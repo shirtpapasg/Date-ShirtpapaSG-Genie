@@ -1,928 +1,2201 @@
-  11.58 momo single pull-back: lim face under the HUD at 12.5
-  11.58 momo single pan right: lim face under the HUD at 12.5
-  11.58 momo single pan left: basil head cut at 11.5
-  11.58 momo single push-in: lim face under the HUD at 12.5
-  11.58 momo with the card pull-back: card [706, 18, 1214, 106] cut at 12.25
-  13.33 pip single push-in: pip head out at 13.25
-  13.33 pip single pull-back: pip head out at 13.25
-  13.33 pip single pan right: pip head out at 13.25
-  13.33 pip single pan left: pip head out at 13.25
-  13.33 pip with the card pull-back: pip head out at 13.25
-  13.33 pip single push-in: pip head out at 13.25
-  13.33 pip single pull-back: pip head out at 13.25
-  13.33 pip single pan right: pip head out at 13.25
-  13.33 pip single pan left: pip head out at 13.25
-  13.33 pip medium push-in: pip head out at 13.25
-  13.33 pip medium pull-back: pip head out at 13.25
-  13.33 pip medium pan right: pip head out at 13.25
-  13.33 pip medium pan left: pip head out at 13.25
-  13.33 two-shot pip + basil push-in: pip head out at 13.25
-  13.33 two-shot pip + basil pull-back: pip head out at 13.25
-  13.33 two-shot pip + basil pan right: pip head out at 13.25
-  13.33 two-shot pip + basil pan left: pip head out at 13.25
-  13.33 two-shot pip + momo pull-back: pip head out at 13.25
-  13.33 two-shot pip + momo pan left: pip head out at 13.25
-  13.33 group pull-back: pip head out at 13.25
-  13.33 wide, pull-back x1.12 (fallback): pip head out at 13.25
-  13.33 wide, pull-back x1.12 (fallback): pip head out at 13.25
-  13.33 wide, pull-back x1.08 (fallback): pip head out at 13.25
-  13.33 wide, pull-back x1.08 (fallback): pip head out at 13.25
-  13.33 wide, pull-back x1.05 (fallback): pip head out at 13.25
-  13.33 wide, pull-back x1.05 (fallback): pip head out at 13.25
-  13.33 wide, push-in x1.12 (fallback): card [721, 20, 1199, 104] cut at 14.25
-  13.33 wide, push-in x1.12 (fallback): card [728, 22, 1192, 102] cut at 15
-  13.33 wide, push-in x1.08 (fallback): card [730, 22, 1190, 102] cut at 14.5
-  13.33 wide, push-in x1.08 (fallback): card [721, 20, 1199, 104] cut at 15.25
-  13.33 wide, push-in x1.05 (fallback): card [728, 22, 1192, 102] cut at 15
-  16.93 basil single pull-back: label [809, 252, 1423, 459] cut at 17.5
-  16.93 basil single pan right: label [1208, 948, 1312, 982] cut at 17
-  16.93 basil single pan left: pip head cut at 17
-  16.93 basil single push-in: momo head cut at 17
-  16.93 basil single pull-back: label [641, 776, 800, 793] cut at 17
-  16.93 basil single pan right: label [641, 776, 800, 793] cut at 17
-  16.93 basil single pan left: label [1208, 948, 1312, 982] cut at 17
-  16.93 basil single push-in: label [641, 776, 800, 793] cut at 17
-  16.93 basil medium pull-back: pip head cut at 17
-  16.93 basil medium pan right: label [809, 252, 1423, 459] cut at 17.5
-  16.93 basil medium pan left: pip head cut at 17
-  16.93 basil medium push-in: pip head cut at 17
-  16.93 two-shot basil + pip pull-back: label [641, 776, 800, 793] cut at 17
-  16.93 two-shot basil + pip pan right: label [641, 776, 800, 793] cut at 17
-  16.93 two-shot basil + pip pan left: label [641, 776, 800, 793] cut at 17
-  16.93 two-shot basil + pip push-in: label [641, 776, 800, 793] cut at 17
-  16.93 two-shot basil + momo pull-back: label [987, 234, 1133, 285] cut at 17
-  16.93 two-shot basil + momo pan right: label [987, 234, 1133, 285] cut at 17
-  16.93 two-shot basil + momo pan left: label [987, 234, 1133, 285] cut at 17
-  16.93 two-shot basil + momo push-in: label [987, 234, 1133, 285] cut at 17
-  16.93 wide, push-in x1.12 (fallback): card [730, 22, 1190, 102] cut at 17.75
-  16.93 wide, pull-back x1.12 (fallback): card [727, 22, 1193, 102] cut at 17
-  16.93 wide, push-in x1.12 (fallback): card [727, 22, 1193, 102] cut at 18
-  16.93 wide, pull-back x1.12 (fallback): card [727, 22, 1193, 102] cut at 17
-  16.93 wide, push-in x1.08 (fallback): card [727, 22, 1193, 102] cut at 18
-  16.93 wide, pull-back x1.08 (fallback): card [727, 22, 1193, 102] cut at 17
-  16.93 wide, push-in x1.08 (fallback): card [721, 20, 1199, 104] cut at 18.25
-  16.93 wide, pull-back x1.08 (fallback): card [727, 22, 1193, 102] cut at 17
-  16.93 wide, push-in x1.05 (fallback): card [721, 20, 1199, 104] cut at 18.25
-  16.93 wide, pull-back x1.05 (fallback): card [727, 22, 1193, 102] cut at 17
-  18.90 wide, push-in x1.12 (fallback): card [730, 22, 1190, 102] cut at 20.75
-  18.90 wide, pull-back x1.12 (fallback): card [727, 21, 1193, 103] cut at 19
-  18.90 wide, push-in x1.12 (fallback): card [730, 22, 1190, 102] cut at 20.75
-  18.90 wide, pull-back x1.12 (fallback): card [727, 21, 1193, 103] cut at 19
-  18.90 wide, push-in x1.08 (fallback): card [730, 22, 1190, 102] cut at 21.5
-  18.90 wide, pull-back x1.08 (fallback): card [727, 21, 1193, 103] cut at 19
-  18.90 wide, push-in x1.08 (fallback): card [727, 21, 1193, 103] cut at 21
-  18.90 wide, pull-back x1.08 (fallback): card [727, 21, 1193, 103] cut at 19
-  28.35 basil single push-in: momo head cut at 28.25
-  28.35 basil single pull-back: card [391, 185, 705, 526] cut at 29
-  28.35 basil single pan right: card [426, 214, 691, 502] cut at 28.75
-  28.35 basil single pan left: card [426, 214, 691, 502] cut at 28.75
-  28.35 basil with the card push-in: card [395, 181, 725, 539] cut at 30.25
-  28.35 basil with the card pull-back: card [426, 214, 691, 502] cut at 28.75
-  32.07 pip single pull-back: card [407, 198, 705, 522] cut at 32
-  32.07 pip single pan right: card [407, 198, 705, 522] cut at 32
-  32.07 pip single pan left: basil head cut at 32
-  32.07 pip single push-in: card [407, 198, 705, 522] cut at 32
-  32.07 pip single pull-back: momo head cut at 32
-  32.07 pip single pan right: card [407, 198, 705, 522] cut at 32
-  32.07 pip single pan left: card [407, 198, 705, 522] cut at 32
-  32.07 pip single push-in: momo head cut at 32
-  32.07 pip medium pull-back: card [407, 198, 705, 522] cut at 32
-  32.07 pip medium pan right: card [407, 198, 705, 522] cut at 32
-  32.07 pip medium pan left: card [407, 198, 705, 522] cut at 32
-  32.07 pip medium push-in: card [407, 198, 705, 522] cut at 32
-  32.07 two-shot pip + basil pull-back: momo head cut at 32
-  32.07 two-shot pip + basil pan right: card [407, 198, 705, 522] cut at 32
-  32.07 two-shot pip + basil pan left: card [407, 198, 705, 522] cut at 32
-  32.07 two-shot pip + basil push-in: momo head cut at 32
-  32.07 two-shot pip + momo pull-back: card [407, 198, 705, 522] cut at 32
-  32.07 two-shot pip + momo pan right: card [407, 198, 705, 522] cut at 32
-  32.07 two-shot pip + momo pan left: basil head cut at 32
-  32.07 two-shot pip + momo push-in: card [407, 198, 705, 522] cut at 32
-  32.07 group pull-back: card [407, 198, 705, 522] cut at 32
-  32.07 group pan left: card [407, 198, 705, 522] cut at 32
-  32.07 group push-in: card [407, 198, 705, 522] cut at 32
-  36.63 basil single push-in: momo head cut at 36.75
-  36.63 basil single pull-back: card [347, 181, 677, 539] cut at 36.75
-  36.63 basil single pan right: card [347, 181, 677, 539] cut at 36.75
-  36.63 basil single pan left: card [347, 181, 677, 539] cut at 36.75
-  36.63 basil with the card push-in: card [347, 181, 677, 539] cut at 37.75
-  36.63 basil with the card pull-back: card [347, 181, 677, 539] cut at 36.75
-  38.59 pip single pull-back: momo head cut at 38.5
-  38.59 pip single pan right: card [347, 181, 677, 539] cut at 38.5
-  38.59 pip single pan left: card [347, 181, 677, 539] cut at 38.5
-  38.59 pip single push-in: momo head cut at 38.5
-  38.59 pip single pull-back: basil head cut at 38.5
-  38.59 pip single pan right: card [347, 181, 677, 539] cut at 38.5
-  38.59 pip single pan left: card [795, 181, 1125, 539] cut at 38.5
-  38.59 pip single push-in: basil head cut at 38.5
-  38.59 pip medium pull-back: card [347, 181, 677, 539] cut at 38.5
-  38.59 pip medium pan right: momo head cut at 38.5
-  38.59 pip medium push-in: card [347, 181, 677, 539] cut at 38.5
-  38.59 two-shot pip + momo pull-back: basil head cut at 38.5
-  38.59 two-shot pip + momo pan right: card [347, 181, 677, 539] cut at 38.5
-  38.59 two-shot pip + momo pan left: card [795, 181, 1125, 539] cut at 38.5
-  38.59 two-shot pip + momo push-in: basil head cut at 38.5
-  38.59 two-shot pip + basil pull-back: card [347, 181, 677, 539] cut at 38.5
-  38.59 two-shot pip + basil pan right: card [347, 181, 677, 539] cut at 38.5
-  38.59 two-shot pip + basil pan left: card [347, 181, 677, 539] cut at 38.5
-  38.59 two-shot pip + basil push-in: momo head cut at 38.5
-  38.59 group pull-back: card [347, 181, 677, 539] cut at 38.5
-  38.59 group pan left: card [347, 181, 677, 539] cut at 38.5
-  38.59 group push-in: card [347, 181, 677, 539] cut at 38.5
-  40.54 momo single push-in: basil head cut at 40.5
-  40.54 momo single pull-back: card [813, 200, 1107, 520] cut at 40.5
-  40.54 momo single pan right: card [413, 200, 707, 520] cut at 40.5
-  40.54 momo single pan left: card [813, 200, 1107, 520] cut at 40.5
-  40.54 momo with the card push-in: card [299, 181, 629, 539] cut at 43.75
-  40.54 momo with the card pull-back: card [413, 200, 707, 520] cut at 40.5
-  46.38 group pan right: card [413, 200, 707, 520] cut at 46.5
-  46.38 group pan left: card [413, 200, 707, 520] cut at 46.5
-  46.38 group push-in: card [413, 200, 707, 520] cut at 46.5
-  71.09 basil single pull-back: label [818, 287, 1375, 474] cut at 71
-  71.09 basil single pan right: label [818, 287, 1375, 474] cut at 71
-  71.09 basil single pan left: lim head cut at 71
-  71.09 basil single push-in: label [818, 287, 1375, 474] cut at 71
-  71.09 basil with the card pull-back: momo head cut at 72.25
-  71.09 basil with the card pan right: pip head cut at 71
-  71.09 basil with the card pan left: label [1740, 970, 1849, 1018] cut at 71.75
-  71.09 basil with the card push-in: momo head cut at 71.25
-  71.09 basil single pull-back: label [818, 287, 1375, 474] cut at 71
-  71.09 basil single pan right: label [818, 287, 1375, 474] cut at 71
-  71.09 basil single pan left: lim head cut at 71
-  71.09 basil single push-in: label [818, 287, 1375, 474] cut at 71
-  71.09 basil medium pull-back: label [874, 184, 1334, 361] cut at 71
-  71.09 basil medium pan right: label [874, 184, 1334, 361] cut at 71
-  71.09 basil medium pan left: lim head cut at 71
-  71.09 basil medium push-in: label [874, 184, 1334, 361] cut at 71
-  74.20 pip single push-in: momo head cut at 74.25
-  74.20 pip single pull-back: momo head cut at 74.25
-  74.20 pip single pan right: pip face under the HUD at 74.25
-  74.20 pip single pan left: momo head cut at 74.25
-  74.20 pip with the card push-in: basil head cut at 74.75
-  74.20 pip with the card pull-back: basil head cut at 75
-  74.20 pip with the card pan left: basil head cut at 74.25
-  74.20 pip single push-in: momo face under the HUD at 74.25
-  74.20 pip single pull-back: momo face under the HUD at 74.25
-  74.20 pip single pan right: momo face under the HUD at 74.25
-  74.20 pip single pan left: momo face under the HUD at 74.25
-  74.20 pip medium push-in: momo head cut at 74.25
-  74.20 pip medium pull-back: momo head cut at 74.25
-  74.20 pip medium pan right: momo head cut at 74.25
-  74.20 pip medium pan left: momo face under the HUD at 74.25
-  74.20 two-shot pip + momo push-in: momo face under the HUD at 74.25
-  74.20 two-shot pip + momo pull-back: momo face under the HUD at 74.25
-  74.20 two-shot pip + momo pan right: momo face under the HUD at 74.25
-  74.20 two-shot pip + momo pan left: momo face under the HUD at 74.25
-  74.20 group pull-back: basil head cut at 74.25
-  77.28 basil single pull-back: label [212, 934, 295, 980] cut at 77.5
-  77.28 basil single pan right: basil head out at 78.5
-  77.28 basil single pan left: basil head out at 77.25
-  77.28 basil single push-in: label [209, 933, 297, 981] cut at 78.25
-  79.90 momo single push-in: momo face under the HUD at 80
-  79.90 momo single pull-back: momo face under the HUD at 80
-  79.90 momo single pan right: momo head out at 80
-  79.90 momo single pan left: momo face under the HUD at 80
-  79.90 momo with the card push-in: momo head out at 80.25
-  79.90 momo with the card pull-back: basil head cut at 80
-  79.90 momo with the card pan right: momo head out at 80
-  79.90 momo with the card pan left: momo head out at 80.25
-  79.90 momo single push-in: momo face under the HUD at 80
-  79.90 momo single pull-back: momo face under the HUD at 80
-  79.90 momo single pan right: momo head out at 80
-  79.90 momo single pan left: momo face under the HUD at 80
-  79.90 momo medium push-in: momo face under the HUD at 80
-  79.90 momo medium pull-back: momo face under the HUD at 80
-  79.90 momo medium pan right: momo head out at 80
-  79.90 momo medium pan left: momo face under the HUD at 80
-  79.90 two-shot momo + pip push-in: momo face under the HUD at 80
-  79.90 two-shot momo + pip pull-back: momo face under the HUD at 80
-  79.90 two-shot momo + pip pan right: momo head out at 80
-  79.90 two-shot momo + pip pan left: momo face under the HUD at 80
-  79.90 two-shot momo + basil push-in: momo head out at 80
-  79.90 two-shot momo + basil pull-back: momo head out at 80.25
-  79.90 two-shot momo + basil pan left: momo head out at 80
-  79.90 group push-in: momo head out at 80
-  79.90 group pull-back: basil head cut at 80
-  79.90 group pan left: momo head out at 80.25
-  79.90 wide pull-back: momo head out at 80.25
-  79.90 wide slow pan left: momo head out at 80
-  79.90 wide, pull-back x1.12 (fallback): basil head cut at 80
-  79.90 wide, pull-back x1.12 (fallback): momo head out at 80
-  79.90 wide, pull-back x1.08 (fallback): momo head out at 80.25
-  79.90 wide, pull-back x1.08 (fallback): momo head out at 80
-  79.90 wide, pull-back x1.05 (fallback): momo head out at 80.25
-  79.90 wide, pull-back x1.05 (fallback): momo head out at 80
-  79.90 wide, push-in x1.12 (fallback): momo head out at 80.25
-  79.90 wide, push-in x1.12 (fallback): momo head out at 80.25
-  79.90 wide, push-in x1.08 (fallback): momo head out at 80.25
-  79.90 wide, push-in x1.08 (fallback): momo head out at 80.25
-  79.90 wide, push-in x1.05 (fallback): momo head out at 80.25
-  79.90 wide, push-in x1.05 (fallback): momo head out at 80.25
-  81.82 basil single pull-back: label [210, 933, 297, 981] cut at 82.25
-  81.82 basil single pan right: basil head out at 83
-  81.82 basil single pan left: basil head out at 81.75
-  81.82 basil single push-in: label [209, 933, 297, 981] cut at 82.75
-  81.82 basil single pull-back: label [210, 933, 297, 981] cut at 82.25
-  81.82 basil single pan right: basil head out at 83
-  81.82 basil single pan left: basil head out at 81.75
-  81.82 basil single push-in: label [209, 933, 297, 981] cut at 82.75
-  81.82 basil medium pull-back: pip head cut at 82.25
-  81.82 basil medium pan right: pip head cut at 81.75
-  81.82 basil medium pan left: basil head out at 81.75
-  81.82 basil medium push-in: pip head cut at 81.75
-  81.82 two-shot basil + pip pull-back: label [1224, 843, 1746, 1051] cut at 84
-  81.82 two-shot basil + momo pull-back: basil head out at 82.5
-  81.82 wide, push-in x1.12 (fallback): momo head cut at 83.25
-  81.82 wide, pull-back x1.12 (fallback): momo head cut at 81.75
-  81.82 wide, push-in x1.12 (fallback): basil head out at 82.75
-  81.82 wide, pull-back x1.12 (fallback): basil head out at 81.75
-  81.82 wide, push-in x1.08 (fallback): momo head cut at 83.5
-  90.32 with the card push-in: pip head cut at 90.75
-  90.32 with the card pull-back: basil head cut at 90.25
-  90.32 with the card pan right: pip head cut at 91.25
-  90.32 with the card pan left: pip head cut at 90.75
-  90.32 group push-in: pip head cut at 90.75
-  90.32 group pull-back: pip head cut at 91
-  90.32 group pan right: label [1230, 176, 1810, 222] cut at 90.75
-  90.32 group pan left: pip head cut at 90.75
-  90.32 wide, push-in x1.12 (fallback): pip head cut at 90.75
-  90.32 wide, pull-back x1.12 (fallback): pip head cut at 91.5
-  90.32 wide, push-in x1.12 (fallback): pip head cut at 90.75
-  90.32 wide, pull-back x1.12 (fallback): pip head cut at 91.5
-  90.32 wide, push-in x1.08 (fallback): pip head cut at 90.75
-  90.32 wide, pull-back x1.08 (fallback): pip head cut at 91
-  90.32 wide, push-in x1.08 (fallback): pip head cut at 90.75
-  90.32 wide, pull-back x1.08 (fallback): pip head cut at 91
-  90.32 wide, push-in x1.05 (fallback): pip head cut at 91
-  90.32 wide, pull-back x1.05 (fallback): pip head cut at 91
-  90.32 wide, push-in x1.05 (fallback): pip head cut at 91
-  90.32 wide, pull-back x1.05 (fallback): pip head cut at 91
-  96.45 basil single pull-back: momo head cut at 96.5
-  96.45 basil single pan right: momo head cut at 97
-  96.45 basil single pan left: momo head cut at 97.5
-  96.45 basil single push-in: momo head cut at 96.5
-  98.79 basil single pull-back: label [454, 879, 542, 927] cut at 100.25
-  98.79 basil single pan right: label [471, 922, 558, 970] cut at 100
-  98.79 basil single pan left: momo head cut at 99.75
-  98.79 basil single push-in: momo head cut at 99
-  98.79 basil with the card pull-back: label [1230, 176, 1810, 222] cut at 98.75
-  98.79 basil with the card pan right: pip head cut at 100
-  98.79 basil with the card pan left: pip head cut at 100.25
-  98.79 basil with the card push-in: pip head cut at 100
-  98.79 basil single pull-back: label [454, 879, 542, 927] cut at 100.25
-  98.79 basil single pan right: label [471, 922, 558, 970] cut at 100
-  98.79 basil single pan left: momo head cut at 99
-  98.79 basil single push-in: label [471, 922, 558, 970] cut at 100
-  98.79 basil medium pull-back: momo head cut at 99
-  98.79 basil medium pan right: label [1263, 939, 1371, 987] cut at 100
-  98.79 basil medium pan left: momo head cut at 98.75
-  98.79 basil medium push-in: label [1233, 985, 1342, 1033] cut at 99.75
-  98.79 two-shot basil + momo pull-back: card [500, 165, 1420, 259] cut at 99
-  98.79 two-shot basil + momo pan right: card [500, 165, 1420, 259] cut at 99
-  98.79 two-shot basil + momo pan left: card [500, 165, 1420, 259] cut at 99
-  98.79 two-shot basil + momo push-in: pip head cut at 99
-  98.79 two-shot basil + pip pull-back: label [1230, 176, 1810, 222] cut at 98.75
-  98.79 two-shot basil + pip pan right: pip head cut at 100.25
-  98.79 two-shot basil + pip pan left: label [222, 562, 638, 706] cut at 98.75
-  98.79 two-shot basil + pip push-in: label [222, 562, 638, 706] cut at 98.75
-  98.79 group pull-back: label [1230, 176, 1810, 222] cut at 98.75
-  98.79 group pan right: pip head cut at 100.25
-  98.79 group pan left: pip head cut at 100.25
-  98.79 group push-in: pip head cut at 100
-  98.79 wide pull-back: pip head cut at 98.75
-  98.79 wide slow pan right: pip head cut at 98.75
-  98.79 wide slow pan left: label [488, 969, 576, 1017] cut at 99.75
-  98.79 wide push-in: pip head cut at 100
-  98.79 wide, push-in x1.12 (fallback): pip head cut at 100
-  98.79 wide, pull-back x1.12 (fallback): label [1230, 176, 1810, 222] cut at 98.75
-  98.79 wide, push-in x1.12 (fallback): pip head cut at 100.25
-  98.79 wide, pull-back x1.12 (fallback): pip head cut at 98.75
-  98.79 wide, push-in x1.08 (fallback): pip head cut at 100
-  98.79 wide, pull-back x1.08 (fallback): pip head cut at 98.75
-  98.79 wide, push-in x1.08 (fallback): pip head cut at 100.25
-  98.79 wide, pull-back x1.08 (fallback): pip head cut at 100.25
-  98.79 wide, push-in x1.05 (fallback): pip head cut at 100.25
-  98.79 wide, pull-back x1.05 (fallback): pip head cut at 100
-  98.79 wide, push-in x1.05 (fallback): pip head cut at 100.25
-  98.79 wide, pull-back x1.05 (fallback): pip head cut at 100.25
- 102.01 pip single push-in: pip head out at 102
- 102.01 pip single pull-back: pip head out at 102
- 102.01 pip single pan right: pip head out at 102
- 102.01 pip single pan left: pip head out at 102
- 102.01 pip with the card pull-back: pip head out at 102
- 102.01 pip single push-in: pip head out at 102
- 102.01 pip single pull-back: pip head out at 102
- 102.01 pip single pan right: pip head out at 102
- 102.01 pip single pan left: pip head out at 102
- 102.01 pip medium push-in: pip head out at 102
- 102.01 pip medium pull-back: pip head out at 102
- 102.01 pip medium pan right: pip head out at 102
- 102.01 pip medium pan left: pip head out at 102
- 102.01 two-shot pip + momo push-in: pip head out at 102
- 102.01 two-shot pip + momo pull-back: pip head out at 102
- 102.01 two-shot pip + momo pan right: pip head out at 102
- 102.01 two-shot pip + momo pan left: pip head out at 102
- 102.01 two-shot pip + basil pull-back: pip head out at 102
- 102.01 wide, push-in x1.12 (fallback): pip head out at 102.25
- 102.01 wide, pull-back x1.12 (fallback): pip head out at 102
- 102.01 wide, push-in x1.12 (fallback): pip head out at 102.25
- 102.01 wide, pull-back x1.12 (fallback): pip head out at 102
- 102.01 wide, push-in x1.08 (fallback): pip head out at 102.25
- 102.01 wide, pull-back x1.08 (fallback): pip head out at 102
- 102.01 wide, push-in x1.08 (fallback): pip head out at 102.25
- 102.01 wide, pull-back x1.08 (fallback): pip head out at 102
- 102.01 wide, push-in x1.05 (fallback): pip head out at 102.25
- 102.01 wide, pull-back x1.05 (fallback): pip head out at 102
- 102.01 wide, push-in x1.05 (fallback): pip head out at 102.25
- 102.01 wide, pull-back x1.05 (fallback): pip head out at 102
- 104.66 basil single pull-back: label [493, 984, 582, 1033] cut at 105
- 104.66 basil single pan right: momo head cut at 105.75
- 104.66 basil single pan left: momo face under the HUD at 104.75
- 104.66 basil single push-in: momo head cut at 104.75
- 104.66 basil with the card pull-back: momo head cut at 106.5
- 104.66 basil with the card pan right: momo head cut at 104.75
- 104.66 basil with the card pan left: momo head cut at 105.75
- 104.66 basil with the card push-in: momo head cut at 104.75
- 104.66 basil single pull-back: label [493, 984, 582, 1033] cut at 105
- 107.71 momo single push-in: basil head cut at 107.75
- 107.71 momo single pull-back: basil head cut at 109.25
- 107.71 momo single pan right: basil head cut at 108
- 107.71 momo single pan left: pip head cut at 107.75
- 107.71 momo single push-in: pip face under the HUD at 107.75
- 107.71 momo single pull-back: pip face under the HUD at 107.75
- 107.71 momo single pan right: pip face under the HUD at 107.75
- 107.71 momo single pan left: pip face under the HUD at 107.75
- 107.71 momo medium push-in: pip head cut at 107.75
- 107.71 momo medium pull-back: basil head cut at 107.75
- 107.71 momo medium pan right: pip head cut at 108.25
- 107.71 momo medium pan left: basil head cut at 107.75
- 107.71 two-shot momo + pip push-in: pip face under the HUD at 107.75
- 107.71 two-shot momo + pip pull-back: pip face under the HUD at 107.75
- 107.71 two-shot momo + pip pan right: pip face under the HUD at 107.75
- 107.71 two-shot momo + pip pan left: pip face under the HUD at 107.75
- 110.12 basil single pull-back: momo head cut at 112
- 110.12 basil single pan right: momo head cut at 111.25
- 110.12 basil single pan left: momo face under the HUD at 110
- 110.12 basil single push-in: momo head cut at 110
- 133.09 basil single pull-back: basil head out at 133
- 133.09 basil single pan right: basil head out at 133.25
- 133.09 basil single pan left: basil head out at 133.25
- 133.09 basil single push-in: basil head out at 133.25
- 133.09 basil with the card pull-back: basil head out at 133.25
- 133.09 basil with the card pan right: basil head out at 133.25
- 133.09 basil with the card pan left: pip head cut at 133
- 133.09 basil with the card push-in: basil head out at 133.25
- 133.09 basil single pull-back: basil head out at 133
- 133.09 basil single pan right: basil head out at 133.25
- 133.09 basil single pan left: basil head out at 133.25
- 133.09 basil single push-in: basil head out at 133.25
- 133.09 basil medium pull-back: momo head cut at 133
- 133.09 basil medium pan right: basil head out at 133.25
- 133.09 basil medium pan left: basil head out at 133.25
- 133.09 basil medium push-in: basil head out at 133.25
- 133.09 two-shot basil + pip pull-back: basil head out at 133.25
- 133.09 two-shot basil + pip pan right: basil head out at 133.25
- 133.09 two-shot basil + pip pan left: basil head out at 133.25
- 133.09 two-shot basil + pip push-in: basil head out at 133.25
- 133.09 two-shot basil + momo pull-back: basil head out at 133.25
- 133.09 two-shot basil + momo pan right: basil head out at 133.25
- 133.09 two-shot basil + momo pan left: basil head out at 133.25
- 133.09 two-shot basil + momo push-in: pip head cut at 133
- 133.09 group pull-back: basil head out at 133.25
- 133.09 group pan right: pip head cut at 133
- 133.09 group pan left: basil head out at 133.25
- 133.09 group push-in: pip head cut at 133
- 133.09 wide pull-back: pip head cut at 133
- 133.09 wide slow pan right: basil head out at 133.25
- 133.09 wide slow pan left: basil head out at 133.25
- 133.09 wide push-in: basil head out at 133.5
- 133.09 wide, push-in x1.12 (fallback): basil head out at 133.25
- 133.09 wide, pull-back x1.12 (fallback): basil head out at 133.25
- 133.09 wide, push-in x1.12 (fallback): basil head out at 133.25
- 133.09 wide, pull-back x1.12 (fallback): pip head cut at 133
- 133.09 wide, push-in x1.08 (fallback): basil head out at 133.5
- 133.09 wide, pull-back x1.08 (fallback): pip head cut at 133
- 133.09 wide, push-in x1.08 (fallback): basil head out at 133.5
- 133.09 wide, pull-back x1.08 (fallback): pip head cut at 133
- 133.09 wide, push-in x1.05 (fallback): basil head out at 133.5
- 133.09 wide, pull-back x1.05 (fallback): pip head cut at 133
- 133.09 wide, push-in x1.05 (fallback): basil head out at 133.5
- 133.09 wide, pull-back x1.05 (fallback): basil head out at 133.25
- 137.56 pip single push-in: momo head cut at 137.5
- 137.56 pip single pull-back: momo head cut at 137.5
- 137.56 pip single pan right: pip face under the HUD at 137.5
- 137.56 pip single pan left: momo head cut at 139
- 137.56 pip with the card push-in: basil head cut at 137.5
- 137.56 pip with the card pull-back: card [356, 166, 1564, 258] cut at 137.5
- 137.56 pip with the card pan right: basil head cut at 139
- 137.56 pip with the card pan left: basil head cut at 137.5
- 145.21 momo single push-in: momo face under the HUD at 145.25
- 145.21 momo single pull-back: momo face under the HUD at 145.25
- 145.21 momo single pan right: momo face under the HUD at 145.25
- 145.21 momo single pan left: momo face under the HUD at 145.25
- 145.21 momo with the card push-in: momo face under the HUD at 145.25
- 145.21 momo with the card pull-back: momo face under the HUD at 145.25
- 145.21 momo with the card pan right: momo face under the HUD at 145.25
- 145.21 momo with the card pan left: momo face under the HUD at 145.25
- 145.21 momo single push-in: momo face under the HUD at 145.25
- 145.21 momo single pull-back: momo face under the HUD at 145.25
- 145.21 momo single pan right: momo face under the HUD at 145.25
- 145.21 momo single pan left: momo face under the HUD at 145.25
- 145.21 momo medium push-in: momo face under the HUD at 145.25
- 145.21 momo medium pull-back: momo face under the HUD at 145.25
- 145.21 momo medium pan right: momo face under the HUD at 145.25
- 145.21 momo medium pan left: momo face under the HUD at 145.25
- 145.21 two-shot momo + pip push-in: momo face under the HUD at 145.25
- 145.21 two-shot momo + pip pull-back: momo face under the HUD at 145.5
- 145.21 two-shot momo + pip pan right: momo face under the HUD at 145.25
- 145.21 two-shot momo + pip pan left: momo face under the HUD at 145.25
- 145.21 two-shot momo + basil push-in: momo head out at 145.25
- 145.21 two-shot momo + basil pull-back: basil head cut at 145.75
- 145.21 two-shot momo + basil pan right: momo head out at 145.25
- 145.21 two-shot momo + basil pan left: momo head out at 146
- 145.21 group push-in: momo head out at 145.5
- 145.21 group pull-back: basil head cut at 145.25
- 145.21 group pan right: momo head out at 145.25
- 145.21 group pan left: momo head out at 146.5
- 147.94 basil single pull-back: basil head out at 151.75
- 147.94 basil single pan right: basil head out at 151.75
- 147.94 basil single pan left: basil head out at 148
- 147.94 basil single push-in: basil head out at 151.75
- 147.94 basil with the card pull-back: basil head out at 151.75
- 147.94 basil with the card pan right: pip head cut at 149.75
- 147.94 basil with the card pan left: basil head out at 148
- 147.94 basil with the card push-in: basil head out at 151.75
- 147.94 basil single pull-back: basil head out at 151.75
- 147.94 basil single pan right: basil head out at 151.75
- 147.94 basil single pan left: basil head out at 148
- 147.94 basil single push-in: basil head out at 151.75
- 147.94 basil medium pull-back: pip head cut at 148.5
- 147.94 basil medium pan right: pip head cut at 148
- 147.94 basil medium pan left: basil head out at 148
- 147.94 basil medium push-in: pip head cut at 148
- 147.94 two-shot basil + pip pull-back: momo head cut at 151
- 147.94 two-shot basil + pip pan right: momo head cut at 148
- 147.94 two-shot basil + pip push-in: momo head cut at 148
- 147.94 two-shot basil + momo pull-back: momo head cut at 149.75
- 147.94 group pull-back: momo head cut at 148.75
- 147.94 wide, pull-back x1.12 (fallback): momo head cut at 148
- 147.94 wide, pull-back x1.12 (fallback): basil head out at 148
- 147.94 wide, pull-back x1.08 (fallback): basil head out at 151.75
- 147.94 wide, pull-back x1.08 (fallback): basil head out at 151.75
- 147.94 wide, pull-back x1.05 (fallback): basil head out at 151.75
- 147.94 wide, pull-back x1.05 (fallback): basil head out at 151.75
- 147.94 wide, push-in x1.12 (fallback): basil head out at 151.75
- 147.94 wide, push-in x1.12 (fallback): basil head out at 151.75
- 147.94 wide, push-in x1.08 (fallback): basil head out at 151.75
- 147.94 wide, push-in x1.08 (fallback): basil head out at 151.75
- 147.94 wide, push-in x1.05 (fallback): basil head out at 151.75
- 147.94 wide, push-in x1.05 (fallback): basil head out at 151.75
- 172.56 with the card pull-back: pip head cut at 172.5
- 172.56 with the card pan right: pip head cut at 173
- 172.56 with the card pan left: pip head cut at 172.75
- 172.56 with the card push-in: pip head cut at 172.5
- 173.50 with the card pull-back: card [703, 17, 1217, 107] cut at 173.75
- 195.97 with the card push-in: label [120, 182, 220, 218] cut at 196
- 195.97 with the card pull-back: card [730, 22, 1190, 102] cut at 196
- 195.97 with the card pan right: label [1574, 602, 1924, 715] cut at 196.75
- 195.97 with the card pan left: label [120, 182, 220, 218] cut at 196
- 195.97 group push-in: lim face under the HUD at 196.25
- 195.97 group pull-back: lim face under the HUD at 196.25
- 195.97 group pan right: lim face under the HUD at 196
- 195.97 group pan left: lim face under the HUD at 196.5
- 195.97 wide push-in: lim head cut at 197.25
- 195.97 wide pull-back: card [730, 22, 1190, 102] cut at 196
- 195.97 wide slow pan right: card [730, 22, 1190, 102] cut at 196
- 195.97 wide slow pan left: card [730, 22, 1190, 102] cut at 196
- 195.97 wide, pull-back x1.12 (fallback): card [730, 22, 1190, 102] cut at 196
- 195.97 wide, pull-back x1.12 (fallback): card [730, 22, 1190, 102] cut at 196
- 195.97 wide, pull-back x1.08 (fallback): card [730, 22, 1190, 102] cut at 196
- 195.97 wide, pull-back x1.08 (fallback): card [730, 22, 1190, 102] cut at 196
- 195.97 wide, pull-back x1.05 (fallback): label [1574, 602, 1924, 715] cut at 196.75
- 195.97 wide, pull-back x1.05 (fallback): label [1574, 602, 1924, 715] cut at 196.75
- 195.97 wide, push-in x1.12 (fallback): label [1574, 602, 1924, 715] cut at 196.75
- 195.97 wide, push-in x1.12 (fallback): label [1574, 602, 1924, 715] cut at 196.75
- 195.97 wide, push-in x1.08 (fallback): lim head cut at 197.25
- 195.97 wide, push-in x1.08 (fallback): lim head cut at 197.25
- 201.23 lim single pull-back: card [317, 593, 522, 726] cut at 202.25
- 201.23 lim single pan right: card [317, 593, 522, 726] cut at 201.25
- 201.23 lim single pan left: card [318, 594, 522, 725] cut at 202.5
- 201.23 lim single push-in: basil head cut at 201.25
- 201.23 lim with the card pull-back: card [730, 22, 1190, 102] cut at 201.25
- 207.27 momo single push-in: basil face under the HUD at 207.25
- 207.27 momo single pull-back: basil head cut at 207.25
- 207.27 momo single pan right: basil head cut at 207.25
- 207.27 momo single pan left: basil face under the HUD at 207.25
- 207.27 momo with the card push-in: basil face under the HUD at 207.25
- 207.27 momo with the card pull-back: basil face under the HUD at 207.25
- 207.27 momo with the card pan right: basil face under the HUD at 207.25
- 207.27 momo with the card pan left: basil face under the HUD at 209.25
- 207.27 momo single push-in: card [1042, 657, 1282, 812] cut at 207.25
- 207.27 momo single pull-back: card [1041, 657, 1281, 812] cut at 209.25
- 207.27 momo single pan right: card [1042, 657, 1282, 812] cut at 207.25
- 207.27 momo single pan left: basil head cut at 207.25
- 207.27 momo medium push-in: basil face under the HUD at 207.25
- 207.27 momo medium pull-back: basil face under the HUD at 207.25
- 207.27 momo medium pan right: basil face under the HUD at 207.25
- 207.27 momo medium pan left: basil face under the HUD at 208.5
- 207.27 two-shot momo + basil push-in: basil face under the HUD at 208
- 207.27 two-shot momo + basil pull-back: basil face under the HUD at 207.25
- 207.27 two-shot momo + basil pan right: basil face under the HUD at 207.25
- 207.27 two-shot momo + basil pan left: basil face under the HUD at 209.5
- 207.27 two-shot momo + pip push-in: pip head cut at 210.5
- 207.27 two-shot momo + pip pull-back: pip head cut at 207.25
- 211.32 momo single pull-back: basil head cut at 211.25
- 211.32 momo single pan right: card [1041, 657, 1282, 813] cut at 211.25
- 211.32 momo single pan left: basil head cut at 211.25
- 211.32 momo single push-in: basil head cut at 211.25
- 211.32 momo with the card pull-back: basil face under the HUD at 211.25
- 211.32 momo with the card pan right: basil face under the HUD at 211.25
- 211.32 momo with the card pan left: basil face under the HUD at 212
- 211.32 momo with the card push-in: basil face under the HUD at 211.25
- 211.32 momo single pull-back: card [1041, 656, 1283, 813] cut at 212.5
- 211.32 momo single pan right: card [1041, 657, 1282, 813] cut at 211.25
- 211.32 momo single pan left: basil head cut at 211.25
- 211.32 momo single push-in: card [1041, 657, 1282, 813] cut at 211.25
- 211.32 momo medium pull-back: basil face under the HUD at 211.25
- 211.32 momo medium pan right: basil face under the HUD at 211.25
- 211.32 momo medium pan left: basil face under the HUD at 212
- 211.32 momo medium push-in: basil face under the HUD at 211.25
- 211.32 two-shot momo + basil pull-back: basil face under the HUD at 211.25
- 211.32 two-shot momo + basil pan right: basil face under the HUD at 211.25
- 211.32 two-shot momo + basil pan left: basil face under the HUD at 212
- 211.32 two-shot momo + basil push-in: basil face under the HUD at 211.75
- 213.50 basil single push-in: momo head cut at 214.75
- 213.50 basil single pull-back: momo head cut at 213.5
- 213.50 basil single pan right: basil face under the HUD at 213.5
- 213.50 basil single pan left: momo head cut at 213.5
- 213.50 basil with the card push-in: momo head cut at 213.5
- 213.50 basil with the card pull-back: momo head cut at 213.5
- 213.50 basil with the card pan right: pip head cut at 213.5
- 213.50 basil with the card pan left: momo head cut at 214
- 213.50 basil single push-in: pip head cut at 215
- 215.26 with the card pull-back: card [110, 198, 890, 706] cut at 215.5
- 215.26 with the card pan right: card [1030, 198, 1810, 706] cut at 215.5
- 215.26 with the card pan left: card [110, 198, 890, 706] cut at 215.5
- 215.26 with the card push-in: card [113, 200, 887, 704] cut at 218
- 215.26 group pull-back: card [110, 198, 890, 706] cut at 215.5
- 215.26 group pan right: card [113, 200, 887, 704] cut at 216.25
- 215.26 group pan left: card [110, 198, 890, 706] cut at 215.5
- 215.26 group push-in: card [110, 198, 890, 706] cut at 215.5
- 222.97 momo single pull-back: basil head cut at 223
- 222.97 momo single pan right: card [1042, 658, 1281, 811] cut at 223
- 222.97 momo single pan left: basil head cut at 223
- 222.97 momo single push-in: basil head cut at 223
- 222.97 momo with the card pull-back: basil face under the HUD at 223
- 222.97 momo with the card pan right: basil face under the HUD at 223
- 222.97 momo with the card pan left: basil face under the HUD at 224.5
- 222.97 momo with the card push-in: basil face under the HUD at 223
- 222.97 momo single pull-back: card [1041, 657, 1281, 812] cut at 224.5
- 222.97 momo single pan right: card [1042, 658, 1281, 811] cut at 223
- 222.97 momo single pan left: card [1042, 658, 1281, 811] cut at 223
- 222.97 momo single push-in: card [1042, 658, 1281, 811] cut at 223
- 222.97 momo medium pull-back: basil face under the HUD at 223
- 222.97 momo medium pan right: basil face under the HUD at 223
- 222.97 momo medium pan left: basil face under the HUD at 224
- 222.97 momo medium push-in: basil face under the HUD at 223
- 222.97 two-shot momo + basil pull-back: basil face under the HUD at 223
- 222.97 two-shot momo + basil pan right: basil face under the HUD at 223
- 222.97 two-shot momo + basil pan left: basil face under the HUD at 224.75
- 222.97 two-shot momo + basil push-in: basil face under the HUD at 223.75
- 222.97 wide, pull-back x1.12 (fallback): pip head cut at 223
- 225.94 the panel pull-back: the lcbike panel cut at 226
- 225.94 the panel pan right: momo head cut at 226
- 225.94 the panel pan left: pip head cut at 226
- 225.94 the panel push-in: the lcbike panel cut at 228
- 225.94 group pull-back: momo head cut at 226
- 225.94 group pan right: pip head cut at 226
- 225.94 group pan left: momo head cut at 226
- 225.94 group push-in: momo head cut at 226
- 228.56 pip single push-in: pip head out at 228.5
- 228.56 pip single pull-back: pip head out at 228.5
- 228.56 pip single pan right: pip head out at 228.5
- 228.56 pip single pan left: pip head out at 228.5
- 228.56 pip with the card push-in: pip head out at 228.5
- 228.56 pip with the card pull-back: pip head out at 228.5
- 228.56 pip with the card pan right: pip head out at 228.5
- 228.56 pip with the card pan left: pip head out at 228.5
- 228.56 pip single push-in: pip head out at 228.5
- 228.56 pip single pull-back: pip head out at 228.5
- 228.56 pip single pan right: pip head out at 228.5
- 228.56 pip single pan left: pip head out at 228.5
- 228.56 pip medium push-in: pip head out at 228.5
- 228.56 pip medium pull-back: pip head out at 228.5
- 228.56 pip medium pan right: pip head out at 228.5
- 228.56 pip medium pan left: pip head out at 228.5
- 228.56 two-shot pip + basil pull-back: pip head out at 228.5
- 228.56 two-shot pip + momo pull-back: pip head out at 228.5
- 228.56 wide, push-in x1.12 (fallback): pip head out at 229
- 228.56 wide, pull-back x1.12 (fallback): pip head out at 228.5
- 228.56 wide, push-in x1.12 (fallback): pip head out at 229
- 228.56 wide, pull-back x1.12 (fallback): pip head out at 228.5
- 228.56 wide, push-in x1.08 (fallback): pip head out at 229
- 228.56 wide, pull-back x1.08 (fallback): pip head out at 228.5
- 228.56 wide, push-in x1.08 (fallback): pip head out at 229
- 228.56 wide, pull-back x1.08 (fallback): pip head out at 228.5
- 228.56 wide, push-in x1.05 (fallback): pip head out at 229
- 228.56 wide, pull-back x1.05 (fallback): pip head out at 228.5
- 228.56 wide, push-in x1.05 (fallback): pip head out at 229
- 228.56 wide, pull-back x1.05 (fallback): pip head out at 228.5
- 234.12 momo single pull-back: label [657, 883, 1104, 926] cut at 234.75
- 234.12 momo single pan right: momo head out at 234.75
- 234.12 momo single pan left: momo head out at 234
- 234.12 momo single push-in: label [657, 883, 1104, 926] cut at 234.75
- 234.12 momo with the card pull-back: label [854, 228, 1146, 271] cut at 234
- 234.12 momo with the card pan right: momo head out at 234.75
- 234.12 momo with the card pan left: momo head out at 234
- 237.47 pip single push-in: pip head out at 237.5
- 237.47 pip single pull-back: pip head out at 237.5
- 237.47 pip single pan right: pip head out at 237.5
- 237.47 pip single pan left: pip head out at 237.5
- 237.47 pip with the card push-in: pip head out at 237.5
- 237.47 pip with the card pull-back: pip head out at 237.5
- 237.47 pip with the card pan right: pip head out at 237.5
- 237.47 pip with the card pan left: pip head out at 237.5
- 237.47 pip single push-in: pip head out at 237.5
- 237.47 pip single pull-back: pip head out at 237.5
- 237.47 pip single pan right: pip head out at 237.5
- 237.47 pip single pan left: pip head out at 237.5
- 237.47 pip medium push-in: pip head out at 237.5
- 237.47 pip medium pull-back: pip head out at 237.5
- 237.47 pip medium pan right: pip head out at 237.5
- 237.47 pip medium pan left: pip head out at 237.5
- 237.47 two-shot pip + basil push-in: pip head out at 237.5
- 237.47 two-shot pip + basil pull-back: pip head out at 237.5
- 237.47 two-shot pip + basil pan right: pip head out at 237.5
- 237.47 two-shot pip + basil pan left: pip head out at 237.5
- 237.47 two-shot pip + momo push-in: pip head out at 237.5
- 237.47 two-shot pip + momo pull-back: pip head out at 237.5
- 237.47 two-shot pip + momo pan right: pip head out at 237.5
- 237.47 two-shot pip + momo pan left: pip head out at 237.5
- 237.47 group push-in: pip head out at 237.5
- 237.47 group pull-back: pip head out at 237.5
- 237.47 group pan right: pip head out at 237.5
- 237.47 group pan left: pip head out at 237.5
- 237.47 wide push-in: pip head out at 238
- 237.47 wide pull-back: pip head out at 237.5
- 237.47 wide slow pan right: pip head out at 237.5
- 237.47 wide slow pan left: pip head out at 237.5
- 237.47 wide, pull-back x1.12 (fallback): pip head out at 237.5
- 237.47 wide, pull-back x1.12 (fallback): pip head out at 237.5
- 237.47 wide, pull-back x1.08 (fallback): pip head out at 237.5
- 237.47 wide, pull-back x1.08 (fallback): pip head out at 237.5
- 237.47 wide, pull-back x1.05 (fallback): pip head out at 237.5
- 237.47 wide, pull-back x1.05 (fallback): pip head out at 237.5
- 237.47 wide, push-in x1.12 (fallback): pip head out at 238
- 237.47 wide, push-in x1.12 (fallback): pip head out at 238
- 237.47 wide, push-in x1.08 (fallback): pip head out at 238
- 237.47 wide, push-in x1.08 (fallback): pip head out at 238
- 237.47 wide, push-in x1.05 (fallback): pip head out at 238
- 237.47 wide, push-in x1.05 (fallback): pip head out at 238
- 242.45 basil single pull-back: momo head cut at 242.5
- 242.45 basil single pan right: momo head cut at 243.75
- 242.45 basil single pan left: momo head cut at 243
- 242.45 basil single push-in: momo head cut at 242.5
- 245.26 pip single push-in: pip head out at 245.25
- 245.26 pip single pull-back: pip head out at 245.25
- 245.26 pip single pan right: pip head out at 245.25
- 245.26 pip single pan left: pip head out at 245.25
- 245.26 pip single push-in: pip head out at 245.25
- 245.26 pip single pull-back: pip head out at 245.25
- 245.26 pip single pan right: pip head out at 245.25
- 245.26 pip single pan left: pip head out at 245.25
- 245.26 pip medium push-in: pip head out at 245.25
- 245.26 pip medium pull-back: pip head out at 245.25
- 245.26 pip medium pan right: pip head out at 245.25
- 245.26 pip medium pan left: pip head out at 245.25
- 245.26 two-shot pip + basil push-in: pip head out at 245.25
- 245.26 two-shot pip + basil pull-back: pip head out at 245.25
- 245.26 two-shot pip + basil pan right: pip head out at 245.25
- 245.26 two-shot pip + basil pan left: pip head out at 245.25
- 245.26 two-shot pip + momo push-in: pip head out at 245.25
- 245.26 two-shot pip + momo pull-back: pip head out at 245.25
- 245.26 two-shot pip + momo pan right: pip head out at 245.25
- 245.26 two-shot pip + momo pan left: pip head out at 245.25
- 245.26 group push-in: pip head out at 245.25
- 245.26 group pull-back: pip head out at 245.25
- 245.26 group pan right: pip head out at 245.25
- 245.26 group pan left: pip head out at 245.25
- 245.26 wide push-in: pip head out at 245.5
- 245.26 wide pull-back: pip head out at 245.25
- 245.26 wide slow pan right: pip head out at 245.25
- 245.26 wide slow pan left: pip head out at 245.25
- 245.26 wide, pull-back x1.12 (fallback): pip head out at 245.25
- 245.26 wide, pull-back x1.12 (fallback): pip head out at 245.25
- 245.26 wide, pull-back x1.08 (fallback): pip head out at 245.25
- 245.26 wide, pull-back x1.08 (fallback): pip head out at 245.25
- 245.26 wide, pull-back x1.05 (fallback): pip head out at 245.25
- 245.26 wide, pull-back x1.05 (fallback): pip head out at 245.25
- 245.26 wide, push-in x1.12 (fallback): pip head out at 245.5
- 245.26 wide, push-in x1.12 (fallback): pip head out at 245.5
- 245.26 wide, push-in x1.08 (fallback): pip head out at 245.5
- 245.26 wide, push-in x1.08 (fallback): pip head out at 245.5
- 245.26 wide, push-in x1.05 (fallback): pip head out at 245.75
- 245.26 wide, push-in x1.05 (fallback): pip head out at 245.75
- 249.11 the panel pull-back: the lcbike panel cut at 249
- 249.11 the panel pan right: momo head cut at 249
- 249.11 the panel pan left: pip head cut at 249
- 249.11 the panel push-in: the lcbike panel cut at 253
- 249.11 with the card pull-back: the lcbike panel cut at 249
- 249.11 with the card pan right: the lcbike panel cut at 249
- 249.11 with the card pan left: the lcbike panel cut at 249
- 249.11 with the card push-in: the lcbike panel cut at 249
- 249.11 wide, push-in x1.12 (fallback): pip head cut at 253.25
- 249.11 wide, pull-back x1.12 (fallback): pip head cut at 249
- 249.11 wide, push-in x1.12 (fallback): pip head cut at 253.25
- 249.11 wide, pull-back x1.12 (fallback): pip head cut at 249
- 254.15 basil single push-in: momo head cut at 254.25
- 254.15 basil single pull-back: momo head cut at 254.25
- 254.15 basil single pan right: momo head cut at 255.5
- 254.15 basil single pan left: momo head cut at 254.75
- 293.25 basil single pull-back: basil head out at 293.25
- 293.25 basil single pan right: basil head out at 293.25
- 293.25 basil single pan left: basil head out at 293.25
- 293.25 basil single push-in: basil head out at 293.25
- 293.25 basil with the card pull-back: momo head cut at 293.25
- 298.23 momo single push-in: momo head out at 298.25
- 298.23 momo single pull-back: momo head out at 298.25
- 298.23 momo single pan right: momo head out at 298.25
- 298.23 momo single pan left: momo head out at 298.25
- 298.23 momo single push-in: momo head out at 298.25
- 298.23 momo single pull-back: momo head out at 298.25
- 298.23 momo single pan right: momo head out at 298.25
- 298.23 momo single pan left: momo head out at 298.25
- 298.23 momo medium push-in: basil head cut at 298.25
- 298.23 momo medium pull-back: basil head cut at 298.25
- 298.23 momo medium pan right: card [1620, 663, 1756, 842] cut at 298.25
- 298.23 momo medium pan left: basil head cut at 298.25
- 298.23 two-shot momo + pip push-in: pip face under the HUD at 298.25
- 298.23 two-shot momo + pip pull-back: pip head cut at 298.25
- 298.23 two-shot momo + pip pan right: pip head cut at 298.25
- 298.23 two-shot momo + pip pan left: pip face under the HUD at 298.25
- 298.23 two-shot momo + basil push-in: momo face under the HUD at 298.25
- 298.23 two-shot momo + basil pull-back: basil head cut at 298.25
- 298.23 two-shot momo + basil pan right: momo head out at 298.25
- 298.23 two-shot momo + basil pan left: label [1577, 821, 1648, 838] cut at 298.75
- 298.23 wide slow pan right: pip head cut at 298.25
- 303.74 pip single pull-back: card [822, 311, 1098, 676] cut at 304
- 303.74 pip single pan right: card [822, 311, 1098, 676] cut at 304
- 303.74 pip single pan left: card [822, 311, 1098, 676] cut at 304
- 303.74 pip single push-in: card [822, 311, 1098, 676] cut at 304
- 303.74 pip with the card pull-back: card [806, 291, 1114, 695] cut at 304.25
- 303.74 pip with the card pan right: basil head cut at 303.75
- 303.74 pip with the card pan left: basil head cut at 307
- 303.74 pip with the card push-in: card [806, 290, 1114, 696] cut at 306.75
- 303.74 pip single pull-back: card [822, 311, 1098, 676] cut at 304
- 303.74 pip single pan right: card [822, 311, 1098, 676] cut at 304
- 303.74 pip single pan left: card [822, 311, 1098, 676] cut at 304
- 303.74 pip single push-in: card [822, 311, 1098, 676] cut at 304
- 303.74 pip medium pull-back: card [822, 311, 1098, 676] cut at 304
- 303.74 pip medium pan right: card [822, 311, 1098, 676] cut at 304
- 303.74 pip medium pan left: basil head cut at 303.75
- 303.74 pip medium push-in: basil head cut at 303.75
- 303.74 two-shot pip + momo pull-back: card [822, 311, 1098, 676] cut at 304
- 303.74 two-shot pip + momo pan right: card [822, 311, 1098, 676] cut at 304
- 303.74 two-shot pip + momo pan left: card [822, 311, 1098, 676] cut at 304
- 303.74 two-shot pip + momo push-in: card [822, 311, 1098, 676] cut at 304
- 307.97 basil single push-in: momo head cut at 308
- 307.97 basil single pull-back: momo head cut at 308.25
- 307.97 basil single pan right: momo head cut at 308.25
- 307.97 basil single pan left: momo head cut at 308.75
- 318.04 pip single pull-back: card [260, 170, 1460, 830] cut at 318
- 318.04 pip single pan right: card [260, 170, 1460, 830] cut at 318
- 318.04 pip single pan left: card [260, 170, 1460, 830] cut at 318
- 318.04 pip single push-in: card [260, 170, 1460, 830] cut at 318
- 318.04 pip with the card pull-back: card [260, 170, 1460, 830] cut at 318
- 320.80 wide, pull-back x1.12 (fallback): card [1655, 417, 1845, 623] cut at 322
- 320.80 wide, pull-back x1.12 (fallback): card [1655, 417, 1845, 623] cut at 322
- 331.85 pip single pull-back: pip head out at 331.75
- 331.85 pip single pan right: pip head out at 331.75
- 331.85 pip single pan left: pip head out at 331.75
- 331.85 pip single push-in: pip head out at 331.75
- 331.85 pip with the card pull-back: pip head out at 331.75
- 331.85 pip with the card pan right: pip head out at 334
- 331.85 pip with the card pan left: momo head cut at 331.75
- 331.85 pip with the card push-in: label [1518, 937, 1627, 985] cut at 333
- 331.85 pip single pull-back: pip head out at 331.75
- 331.85 pip single pan right: pip head out at 331.75
- 331.85 pip single pan left: pip head out at 331.75
- 331.85 pip single push-in: pip head out at 331.75
- 331.85 pip medium pull-back: pip head out at 331.75
- 331.85 pip medium pan right: pip head out at 331.75
- 331.85 pip medium pan left: pip head out at 331.75
- 331.85 pip medium push-in: pip head out at 331.75
- 331.85 two-shot pip + basil pull-back: pip head out at 331.75
- 331.85 two-shot pip + basil pan right: pip head out at 331.75
- 331.85 two-shot pip + basil pan left: pip head out at 331.75
- 331.85 two-shot pip + basil push-in: pip head out at 331.75
- 331.85 two-shot pip + momo pull-back: pip head out at 331.75
- 331.85 two-shot pip + momo pan right: pip head out at 334
- 338.88 two-shot basil + pip push-in: pip face under the HUD at 339.5
- 338.88 two-shot basil + pip pull-back: label [636, 978, 724, 1026] cut at 339
- 338.88 two-shot basil + pip pan right: pip face under the HUD at 339.5
- 338.88 basil with the card push-in: label [474, 48, 1459, 365] cut at 341.5
- 338.88 basil with the card pull-back: label [636, 978, 724, 1026] cut at 339
- 338.88 basil with the card pan right: label [18, 178, 1890, 588] cut at 341.5
- 338.88 basil with the card pan left: label [18, 178, 1890, 588] cut at 341.5
- 338.88 two-shot basil + momo push-in: pip head cut at 339
- 338.88 two-shot basil + momo pull-back: pip head cut at 340
- 338.88 two-shot basil + momo pan right: pip head cut at 340.5
- 338.88 two-shot basil + momo pan left: pip head cut at 339
- 338.88 basil single push-in: pip face under the HUD at 339.5
- 338.88 basil single pull-back: label [636, 978, 724, 1026] cut at 339
- 338.88 basil single pan right: pip face under the HUD at 339.5
- 338.88 basil single pan left: pip face under the HUD at 339.5
- 338.88 basil medium push-in: momo head cut at 339
- 338.88 basil medium pan right: label [474, 48, 1459, 365] cut at 341.5
- 338.88 basil medium pan left: momo head cut at 339
- 338.88 group push-in: card [1568, 320, 1752, 520] cut at 341.5
- 338.88 group pull-back: card [1563, 315, 1757, 525] cut at 340.5
- 338.88 group pan right: label [474, 48, 1459, 365] cut at 341.5
- 338.88 group pan left: label [474, 48, 1459, 365] cut at 341.5
- 338.88 wide push-in: label [18, 178, 1890, 588] cut at 341.5
- 349.87 the panel pull-back: the inbasil panel cut at 349.75
- 349.87 the panel pan right: momo head cut at 350
- 349.87 the panel pan left: momo head cut at 349.75
- 349.87 the panel push-in: the inbasil panel cut at 353.75
- 349.87 with the card pull-back: the inbasil panel cut at 349.75
- 349.87 with the card pan right: the inbasil panel cut at 349.75
- 349.87 with the card pan left: the inbasil panel cut at 349.75
- 349.87 with the card push-in: the inbasil panel cut at 349.75
- 349.87 group pull-back: pip head cut at 349.75
- 349.87 group pan right: pip head cut at 349.75
- 349.87 group pan left: momo head cut at 350
- 349.87 group push-in: momo head cut at 352.75
- 354.77 the panel push-in: the inbasil panel cut at 359.75
- 354.77 the panel pull-back: the inbasil panel cut at 354.75
- 354.77 the panel pan right: momo head cut at 354.75
- 354.77 the panel pan left: pip head cut at 354.75
- 354.77 with the card push-in: the inbasil panel cut at 354.75
- 354.77 with the card pull-back: the inbasil panel cut at 354.75
- 354.77 with the card pan right: the inbasil panel cut at 354.75
- 354.77 with the card pan left: the inbasil panel cut at 354.75
- 381.40 basil single push-in: label [679, 405, 767, 469] cut at 381.5
- 381.40 basil single pull-back: label [679, 405, 767, 469] cut at 381.5
- 381.40 basil single pan right: label [679, 405, 767, 469] cut at 381.5
- 381.40 basil single pan left: basil head out at 381.5
- 381.40 basil single push-in: label [679, 405, 767, 469] cut at 381.5
- 381.40 basil single pull-back: label [679, 405, 767, 469] cut at 381.5
- 381.40 basil single pan right: label [679, 405, 767, 469] cut at 381.5
- 381.40 basil single pan left: basil head out at 381.5
- 381.40 basil medium push-in: label [955, 332, 1052, 396] cut at 381.5
- 381.40 basil medium pull-back: label [955, 332, 1052, 396] cut at 381.5
- 381.40 basil medium pan right: label [955, 332, 1052, 396] cut at 381.5
- 381.40 basil medium pan left: basil head out at 381.5
- 381.40 group push-in: label [955, 332, 1052, 396] cut at 381.5
- 381.40 group pull-back: label [955, 332, 1052, 396] cut at 381.5
- 381.40 group pan right: label [955, 332, 1052, 396] cut at 381.5
- 381.40 group pan left: basil head out at 381.5
- 386.62 with the card pull-back: basil head cut at 386.5
- 386.62 with the card pan right: pip head cut at 386.75
- 386.62 with the card pan left: basil head cut at 386.5
- 386.62 with the card push-in: basil head cut at 386.5
- 386.62 group pull-back: pip head cut at 386.75
- 386.62 group pan right: momo head cut at 386.75
- 386.62 group pan left: label [1703, 878, 1812, 926] cut at 388.25
- 386.62 group push-in: momo head cut at 386.75
- 389.96 with the card pull-back: pip head cut at 392.5
- 389.96 with the card pan left: pip head cut at 391.75
- 393.83 lim single pull-back: basil face under the HUD at 393.75
- 393.83 lim single pan right: momo head cut at 393.75
- 393.83 lim single pan left: momo head cut at 393.75
- 393.83 lim single push-in: momo head cut at 393.75
- 393.83 lim with the card pull-back: momo face under the HUD at 393.75
- 393.83 lim with the card pan right: momo face under the HUD at 393.75
- 393.83 lim with the card pan left: momo face under the HUD at 393.75
- 393.83 lim with the card push-in: momo face under the HUD at 393.75
- 393.83 lim single pull-back: basil face under the HUD at 393.75
- 393.83 lim single pan right: momo head cut at 393.75
- 393.83 lim single pan left: momo head cut at 393.75
- 393.83 lim single push-in: momo head cut at 393.75
- 393.83 lim medium pull-back: lim head out at 394.5
- 393.83 lim medium pan right: momo face under the HUD at 393.75
- 393.83 lim medium pan left: lim head out at 394.5
- 393.83 lim medium push-in: lim head out at 394.5
- 393.83 two-shot lim + momo pull-back: momo face under the HUD at 393.75
- 393.83 two-shot lim + momo pan right: momo head cut at 393.75
- 393.83 two-shot lim + momo pan left: momo head cut at 393.75
- 393.83 two-shot lim + momo push-in: momo head cut at 393.75
- 393.83 two-shot lim + basil pull-back: momo head cut at 393.75
- 393.83 two-shot lim + basil pan right: momo head cut at 394
- 393.83 two-shot lim + basil pan left: momo head cut at 393.75
- 393.83 two-shot lim + basil push-in: momo head cut at 393.75
- 393.83 wide, pull-back x1.12 (fallback): pip head cut at 393.75
- 393.83 wide, pull-back x1.12 (fallback): lim head out at 394.5
- 393.83 wide, pull-back x1.08 (fallback): pip head cut at 393.75
- 393.83 wide, pull-back x1.08 (fallback): lim head out at 394.5
- 393.83 wide, pull-back x1.05 (fallback): lim head out at 394.5
- 393.83 wide, pull-back x1.05 (fallback): lim head out at 394.5
- 393.83 wide, push-in x1.12 (fallback): lim head out at 394.5
- 393.83 wide, push-in x1.12 (fallback): lim head out at 394.5
- 393.83 wide, push-in x1.08 (fallback): lim head out at 394.5
- 393.83 wide, push-in x1.08 (fallback): lim head out at 394.5
- 393.83 wide, push-in x1.05 (fallback): lim head out at 394.5
- 393.83 wide, push-in x1.05 (fallback): lim head out at 394.5
- 401.59 with the card pull-back: momo head cut at 401.5
- 401.59 with the card pan right: basil head cut at 401.5
- 401.59 with the card pan left: basil head cut at 401.5
- 401.59 with the card push-in: basil head cut at 401.5
+  11.57 momo close-up: lim face under the HUD at 12.5
+  11.57 momo close-up: lim face under the HUD at 12.5
+  11.57 momo close-up: basil head cut at 11.75
+  11.57 momo close-up: lim face under the HUD at 12.5
+  11.57 momo close-up: lim face under the HUD at 12.5
+  11.57 momo close-up: lim face under the HUD at 12.5
+  11.57 momo close-up: lim face under the HUD at 12.5
+  11.57 momo close-up: basil head cut at 11.75
+  11.57 momo close-up: lim face under the HUD at 12.5
+  11.57 momo close-up: lim face under the HUD at 12.5
+  11.57 momo close-up: lim face under the HUD at 12.5
+  11.57 momo close-up: lim face under the HUD at 12.5
+  11.57 momo close-up: basil head cut at 11.75
+  11.57 momo close-up: lim face under the HUD at 12.5
+  11.57 momo close-up: lim face under the HUD at 12.5
+  11.57 momo close-up: basil head cut at 11.75
+  11.57 momo close-up: basil head cut at 11.75
+  11.57 momo close-up: basil head cut at 11.75
+  11.57 momo close-up: basil head cut at 11.75
+  11.57 momo close-up: basil head cut at 11.75
+  11.57 momo close-up: basil head cut at 11.75
+  11.57 momo close-up: basil head cut at 11.75
+  11.57 momo close-up: basil head cut at 11.75
+  11.57 momo close-up: basil head cut at 11.75
+  11.57 momo close-up: basil head cut at 11.75
+  11.57 momo close-up: basil head cut at 11.75
+  11.57 momo close-up: basil head cut at 11.75
+  11.57 momo close-up: basil head cut at 11.75
+  11.57 momo close-up: basil head cut at 11.75
+  11.57 momo close-up: basil head cut at 11.75
+  11.57 momo medium: basil head cut at 11.75
+  11.57 momo medium: basil head cut at 11.75
+  18.90 the sound-word: words [641, 776, 800, 793] cut at 19
+  28.37 basil with the card: words [746, 54, 1174, 126] cut at 28.5
+  28.37 basil with the card: words [746, 54, 1174, 126] cut at 28.5
+  28.37 basil close-up: momo head cut at 28.5
+  28.37 basil close-up: card [412, 197, 708, 519] cut at 28.75
+  28.37 basil close-up: card [412, 197, 708, 519] cut at 28.75
+  28.37 basil close-up: card [412, 197, 708, 519] cut at 28.75
+  28.37 basil close-up: card [412, 197, 708, 519] cut at 28.75
+  28.37 basil close-up: momo head cut at 28.5
+  28.37 basil close-up: card [412, 197, 708, 519] cut at 28.75
+  28.37 basil close-up: card [412, 197, 708, 519] cut at 28.75
+  28.37 basil close-up: card [412, 197, 708, 519] cut at 28.75
+  28.37 basil close-up: card [412, 197, 708, 519] cut at 28.75
+  28.37 basil close-up: momo head cut at 28.5
+  28.37 basil close-up: card [412, 197, 708, 519] cut at 28.75
+  28.37 basil close-up: card [412, 197, 708, 519] cut at 28.75
+  28.37 basil close-up: card [412, 197, 708, 519] cut at 28.75
+  28.37 basil close-up: card [412, 197, 708, 519] cut at 28.75
+  28.37 basil close-up: momo head cut at 28.5
+  28.37 basil close-up: card [412, 197, 708, 519] cut at 28.75
+  28.37 basil close-up: same as the shot before
+  28.37 basil close-up: card [412, 197, 708, 519] cut at 28.75
+  28.37 basil close-up: card [412, 197, 708, 519] cut at 28.75
+  28.37 basil close-up: momo head cut at 28.5
+  28.37 basil close-up: card [412, 197, 708, 519] cut at 28.75
+  28.37 basil close-up: same as the shot before
+  28.37 basil close-up: card [412, 197, 708, 519] cut at 28.75
+  28.37 basil close-up: card [412, 197, 708, 519] cut at 28.75
+  28.37 basil close-up: momo head cut at 28.5
+  28.37 basil close-up: card [412, 197, 708, 519] cut at 28.75
+  28.37 basil close-up: same as the shot before
+  28.37 basil close-up: card [412, 197, 708, 519] cut at 28.75
+  28.37 basil close-up: card [412, 197, 708, 519] cut at 28.75
+  28.37 basil medium: card [412, 197, 708, 519] cut at 28.75
+  28.37 basil medium: momo head cut at 28.5
+  28.37 basil medium: same as the shot before
+  28.37 basil medium: momo head cut at 28.5
+  28.37 basil medium: momo head cut at 28.5
+  28.37 basil medium: card [412, 197, 708, 519] cut at 28.75
+  28.37 basil medium: momo head cut at 28.5
+  28.37 basil medium: same as the shot before
+  28.37 basil medium: momo head cut at 28.5
+  28.37 basil medium: momo head cut at 28.5
+  28.37 basil medium: card [412, 197, 708, 519] cut at 28.75
+  28.37 basil medium: momo head cut at 28.5
+  28.37 basil medium: same as the shot before
+  28.37 basil medium: momo head cut at 28.5
+  28.37 basil medium: momo head cut at 28.5
+  28.37 basil medium-wide: card [412, 197, 708, 519] cut at 28.75
+  28.37 basil medium-wide: card [412, 197, 708, 519] cut at 28.75
+  28.37 basil medium-wide: same as the shot before
+  28.37 basil medium-wide: card [412, 197, 708, 519] cut at 28.75
+  28.37 basil medium-wide: card [412, 197, 708, 519] cut at 28.75
+  28.37 basil medium-wide: card [412, 197, 708, 519] cut at 28.75
+  28.37 basil medium-wide: card [412, 197, 708, 519] cut at 28.75
+  28.37 basil medium-wide: same as the shot before
+  28.37 basil medium-wide: card [412, 197, 708, 519] cut at 28.75
+  28.37 basil medium-wide: card [412, 197, 708, 519] cut at 28.75
+  28.37 basil medium-wide: card [412, 197, 708, 519] cut at 28.75
+  28.37 basil medium-wide: card [412, 197, 708, 519] cut at 28.75
+  28.37 basil medium-wide: same as the shot before
+  28.37 basil medium-wide: card [412, 197, 708, 519] cut at 28.75
+  28.37 basil medium-wide: card [412, 197, 708, 519] cut at 28.75
+  32.07 pip with the card: words [746, 54, 1174, 126] cut at 32.25
+  32.07 pip with the card: words [746, 54, 1174, 126] cut at 32.25
+  32.07 pip close-up: basil head cut at 32.25
+  32.07 pip close-up: card [347, 181, 677, 539] cut at 32.25
+  32.07 pip close-up: basil head cut at 32.25
+  32.07 pip close-up: momo head cut at 32.25
+  32.07 pip close-up: card [347, 181, 677, 539] cut at 32.25
+  32.07 pip close-up: basil head cut at 32.25
+  32.07 pip close-up: card [347, 181, 677, 539] cut at 32.25
+  32.07 pip close-up: basil head cut at 32.25
+  32.07 pip close-up: momo head cut at 32.25
+  32.07 pip close-up: card [347, 181, 677, 539] cut at 32.25
+  32.07 pip close-up: basil head cut at 32.25
+  32.07 pip close-up: card [347, 181, 677, 539] cut at 32.25
+  32.07 pip close-up: basil head cut at 32.25
+  32.07 pip close-up: momo head cut at 32.25
+  32.07 pip close-up: card [347, 181, 677, 539] cut at 32.25
+  32.07 pip close-up: basil head cut at 32.25
+  32.07 pip close-up: card [347, 181, 677, 539] cut at 32.25
+  32.07 pip close-up: basil head cut at 32.25
+  32.07 pip close-up: momo head cut at 32.25
+  32.07 pip close-up: card [347, 181, 677, 539] cut at 32.25
+  32.07 pip close-up: basil head cut at 32.25
+  32.07 pip close-up: card [347, 181, 677, 539] cut at 32.25
+  32.07 pip close-up: basil head cut at 32.25
+  32.07 pip close-up: momo head cut at 32.25
+  32.07 pip close-up: card [347, 181, 677, 539] cut at 32.25
+  32.07 pip close-up: basil head cut at 32.25
+  32.07 pip close-up: card [347, 181, 677, 539] cut at 32.25
+  32.07 pip close-up: basil head cut at 32.25
+  32.07 pip close-up: momo head cut at 32.25
+  32.07 pip close-up: card [347, 181, 677, 539] cut at 32.25
+  32.07 pip medium: card [347, 181, 677, 539] cut at 32.25
+  32.07 pip medium: card [347, 181, 677, 539] cut at 32.25
+  32.07 pip medium: basil head cut at 32.25
+  32.07 pip medium: momo head cut at 32.25
+  32.07 pip medium: momo head cut at 32.25
+  32.07 pip medium: card [347, 181, 677, 539] cut at 32.25
+  32.07 pip medium: card [347, 181, 677, 539] cut at 32.25
+  32.07 pip medium: basil head cut at 32.25
+  32.07 pip medium: momo head cut at 32.25
+  32.07 pip medium: momo head cut at 32.25
+  32.07 pip medium: card [347, 181, 677, 539] cut at 32.25
+  32.07 pip medium: card [347, 181, 677, 539] cut at 32.25
+  32.07 pip medium: basil head cut at 32.25
+  32.07 pip medium: momo head cut at 32.25
+  32.07 pip medium: momo head cut at 32.25
+  32.07 pip medium-wide: card [347, 181, 677, 539] cut at 32.25
+  32.07 pip medium-wide: same as the shot before
+  32.07 pip medium-wide: card [347, 181, 677, 539] cut at 32.25
+  32.07 pip medium-wide: card [347, 181, 677, 539] cut at 32.25
+  32.07 pip medium-wide: card [347, 181, 677, 539] cut at 32.25
+  32.07 pip medium-wide: card [347, 181, 677, 539] cut at 32.25
+  32.07 pip medium-wide: same as the shot before
+  32.07 pip medium-wide: card [347, 181, 677, 539] cut at 32.25
+  32.07 pip medium-wide: card [347, 181, 677, 539] cut at 32.25
+  32.07 pip medium-wide: card [347, 181, 677, 539] cut at 32.25
+  32.07 pip medium-wide: card [347, 181, 677, 539] cut at 32.25
+  32.07 pip medium-wide: same as the shot before
+  32.07 pip medium-wide: card [347, 181, 677, 539] cut at 32.25
+  32.07 pip medium-wide: card [347, 181, 677, 539] cut at 32.25
+  32.07 pip medium-wide: card [347, 181, 677, 539] cut at 32.25
+  36.63 basil with the card: words [746, 54, 1174, 126] cut at 36.75
+  36.63 basil with the card: words [746, 54, 1174, 126] cut at 36.75
+  36.63 basil close-up: momo head cut at 36.75
+  36.63 basil close-up: card [347, 181, 677, 539] cut at 36.75
+  36.63 basil close-up: card [347, 181, 677, 539] cut at 36.75
+  36.63 basil close-up: pip head cut at 36.75
+  36.63 basil close-up: pip head cut at 36.75
+  36.63 basil close-up: momo head cut at 36.75
+  36.63 basil close-up: card [347, 181, 677, 539] cut at 36.75
+  36.63 basil close-up: card [347, 181, 677, 539] cut at 36.75
+  36.63 basil close-up: pip head cut at 36.75
+  36.63 basil close-up: pip head cut at 36.75
+  36.63 basil close-up: momo head cut at 36.75
+  36.63 basil close-up: card [347, 181, 677, 539] cut at 36.75
+  36.63 basil close-up: card [347, 181, 677, 539] cut at 36.75
+  36.63 basil close-up: pip head cut at 36.75
+  36.63 basil close-up: pip head cut at 36.75
+  36.63 basil close-up: momo head cut at 36.75
+  36.63 basil close-up: card [347, 181, 677, 539] cut at 36.75
+  36.63 basil close-up: card [347, 181, 677, 539] cut at 36.75
+  36.63 basil close-up: card [347, 181, 677, 539] cut at 36.75
+  36.63 basil close-up: card [347, 181, 677, 539] cut at 36.75
+  36.63 basil close-up: momo head cut at 36.75
+  36.63 basil close-up: card [347, 181, 677, 539] cut at 36.75
+  36.63 basil close-up: card [347, 181, 677, 539] cut at 36.75
+  36.63 basil close-up: card [347, 181, 677, 539] cut at 36.75
+  36.63 basil close-up: card [347, 181, 677, 539] cut at 36.75
+  36.63 basil close-up: momo head cut at 36.75
+  36.63 basil close-up: card [347, 181, 677, 539] cut at 36.75
+  36.63 basil close-up: card [347, 181, 677, 539] cut at 36.75
+  36.63 basil close-up: card [347, 181, 677, 539] cut at 36.75
+  36.63 basil close-up: card [347, 181, 677, 539] cut at 36.75
+  36.63 basil medium: card [347, 181, 677, 539] cut at 36.75
+  36.63 basil medium: momo head cut at 36.75
+  36.63 basil medium: card [347, 181, 677, 539] cut at 36.75
+  36.63 basil medium: momo head cut at 36.75
+  36.63 basil medium: momo head cut at 36.75
+  36.63 basil medium: card [347, 181, 677, 539] cut at 36.75
+  36.63 basil medium: momo head cut at 36.75
+  36.63 basil medium: card [347, 181, 677, 539] cut at 36.75
+  36.63 basil medium: momo head cut at 36.75
+  36.63 basil medium: momo head cut at 36.75
+  36.63 basil medium: card [347, 181, 677, 539] cut at 36.75
+  36.63 basil medium: momo head cut at 36.75
+  36.63 basil medium: card [347, 181, 677, 539] cut at 36.75
+  36.63 basil medium: momo head cut at 36.75
+  36.63 basil medium: momo head cut at 36.75
+  36.63 basil medium-wide: card [347, 181, 677, 539] cut at 36.75
+  36.63 basil medium-wide: card [347, 181, 677, 539] cut at 36.75
+  36.63 basil medium-wide: card [347, 181, 677, 539] cut at 36.75
+  36.63 basil medium-wide: card [347, 181, 677, 539] cut at 36.75
+  36.63 basil medium-wide: card [347, 181, 677, 539] cut at 36.75
+  36.63 basil medium-wide: card [347, 181, 677, 539] cut at 36.75
+  36.63 basil medium-wide: card [347, 181, 677, 539] cut at 36.75
+  36.63 basil medium-wide: card [347, 181, 677, 539] cut at 36.75
+  36.63 basil medium-wide: card [347, 181, 677, 539] cut at 36.75
+  36.63 basil medium-wide: card [347, 181, 677, 539] cut at 36.75
+  36.63 basil medium-wide: card [347, 181, 677, 539] cut at 36.75
+  36.63 basil medium-wide: card [347, 181, 677, 539] cut at 36.75
+  36.63 basil medium-wide: card [347, 181, 677, 539] cut at 36.75
+  36.63 basil medium-wide: card [347, 181, 677, 539] cut at 36.75
+  36.63 basil medium-wide: card [347, 181, 677, 539] cut at 36.75
+  40.53 momo with the card: words [746, 54, 1174, 126] cut at 40.75
+  40.53 momo with the card: words [746, 54, 1174, 126] cut at 40.75
+  46.37 with the card: words [746, 54, 1174, 126] cut at 46.5
+  71.09 basil with the sound-word: pip head cut at 71.25
+  71.09 basil with the sound-word: pip head cut at 71.25
+  71.09 basil with the sound-word: card [495, 163, 1425, 261] cut at 71.25
+  71.09 basil close-up: sound-word ting! off its spot at 71.75
+  71.09 basil close-up: sound-word ting! off its spot at 71.75
+  71.09 basil close-up: sound-word ting! off its spot at 71.75
+  71.09 basil close-up: sound-word ting! off its spot at 71.75
+  71.09 basil close-up: sound-word ting! off its spot at 71.75
+  71.09 basil close-up: words [209, 933, 297, 981] cut at 71.25
+  71.09 basil close-up: words [209, 933, 297, 981] cut at 71.25
+  71.09 basil close-up: words [209, 933, 297, 981] cut at 71.25
+  71.09 basil close-up: words [209, 933, 297, 981] cut at 71.25
+  71.09 basil close-up: words [209, 933, 297, 981] cut at 71.25
+  71.09 basil close-up: sound-word ting! off its spot at 71.75
+  71.09 basil close-up: sound-word ting! off its spot at 71.75
+  71.09 basil close-up: sound-word ting! off its spot at 71.75
+  71.09 basil close-up: sound-word ting! off its spot at 71.75
+  71.09 basil close-up: sound-word ting! off its spot at 71.75
+  74.20 pip with the card: basil head cut at 74.25
+  74.20 pip with the card: basil head cut at 74.25
+  74.20 pip with the card: momo head cut at 74.25
+  74.20 pip close-up: momo head cut at 74.25
+  74.20 pip close-up: momo head cut at 74.25
+  74.20 pip close-up: pip face under the HUD at 74.25
+  74.20 pip close-up: momo face under the HUD at 74.25
+  74.20 pip close-up: momo face under the HUD at 74.25
+  74.20 pip close-up: momo head cut at 74.25
+  74.20 pip close-up: momo head cut at 74.25
+  74.20 pip close-up: pip face under the HUD at 74.25
+  74.20 pip close-up: momo face under the HUD at 74.25
+  74.20 pip close-up: momo face under the HUD at 74.25
+  74.20 pip close-up: momo head cut at 74.25
+  74.20 pip close-up: momo head cut at 74.25
+  79.90 momo close-up: momo head out at 80
+  79.90 momo close-up: momo head out at 80
+  79.90 momo close-up: momo head out at 80
+  79.90 momo close-up: momo head out at 80
+  79.90 momo close-up: momo head out at 80
+  79.90 momo close-up: momo face under the HUD at 80
+  79.90 momo close-up: momo face under the HUD at 80
+  79.90 momo close-up: momo face under the HUD at 80
+  79.90 momo close-up: momo face under the HUD at 80
+  79.90 momo close-up: momo face under the HUD at 80
+  79.90 momo close-up: momo face under the HUD at 80
+  79.90 momo close-up: momo face under the HUD at 80
+  79.90 momo close-up: momo face under the HUD at 80
+  79.90 momo close-up: momo face under the HUD at 80
+  79.90 momo close-up: momo face under the HUD at 80
+  79.90 momo close-up: momo head out at 80
+  79.90 momo close-up: momo head out at 80
+  79.90 momo close-up: momo head out at 80
+  79.90 momo close-up: momo head out at 80
+  79.90 momo close-up: momo head out at 80
+  79.90 momo close-up: momo face under the HUD at 80
+  79.90 momo close-up: momo face under the HUD at 80
+  79.90 momo close-up: momo face under the HUD at 80
+  79.90 momo close-up: momo face under the HUD at 80
+  79.90 momo close-up: momo face under the HUD at 80
+  79.90 momo close-up: momo face under the HUD at 80
+  79.90 momo close-up: momo face under the HUD at 80
+  79.90 momo close-up: momo face under the HUD at 80
+  79.90 momo close-up: momo face under the HUD at 80
+  79.90 momo close-up: momo face under the HUD at 80
+  79.90 momo medium: momo face under the HUD at 80
+  79.90 momo medium: momo face under the HUD at 80
+  79.90 momo medium: momo face under the HUD at 80
+  79.90 momo medium: momo face under the HUD at 80
+  79.90 momo medium: momo face under the HUD at 80
+  79.90 momo medium: momo face under the HUD at 80
+  79.90 momo medium: momo face under the HUD at 80
+  79.90 momo medium: momo face under the HUD at 80
+  79.90 momo medium: momo face under the HUD at 80
+  79.90 momo medium: momo face under the HUD at 80
+  79.90 momo medium: momo face under the HUD at 80
+  79.90 momo medium: momo face under the HUD at 80
+  79.90 momo medium: momo face under the HUD at 80
+  79.90 momo medium: momo face under the HUD at 80
+  79.90 momo medium: momo face under the HUD at 80
+  79.90 momo medium-wide: momo face under the HUD at 80
+  79.90 momo medium-wide: momo face under the HUD at 80
+  79.90 momo medium-wide: momo face under the HUD at 80
+  79.90 momo medium-wide: momo face under the HUD at 80
+  79.90 momo medium-wide: momo face under the HUD at 80
+  79.90 momo medium-wide: momo face under the HUD at 80
+  79.90 momo medium-wide: momo face under the HUD at 80
+  79.90 momo medium-wide: momo face under the HUD at 80
+  79.90 momo medium-wide: momo face under the HUD at 80
+  79.90 momo medium-wide: momo face under the HUD at 80
+  79.90 momo medium-wide: momo face under the HUD at 80
+  79.90 momo medium-wide: momo face under the HUD at 80
+  79.90 momo medium-wide: momo face under the HUD at 80
+  79.90 momo medium-wide: momo face under the HUD at 80
+  79.90 momo medium-wide: momo face under the HUD at 80
+  79.90 momo medium-wide: basil head cut at 80
+  79.90 momo medium-wide: basil head cut at 80
+  79.90 momo medium-wide: basil head cut at 80
+  79.90 momo medium-wide: basil head cut at 80
+  79.90 momo medium-wide: basil head cut at 80
+  79.90 momo medium-wide: basil head cut at 80
+  79.90 momo medium-wide: basil head cut at 80
+  79.90 momo medium-wide: basil head cut at 80
+  79.90 momo medium-wide: basil head cut at 80
+  79.90 momo medium-wide: basil head cut at 80
+  79.90 momo medium-wide: basil head cut at 80
+  79.90 momo medium-wide: basil head cut at 80
+  79.90 momo medium-wide: basil head cut at 80
+  79.90 momo medium-wide: basil head cut at 80
+  79.90 momo medium-wide: basil head cut at 80
+  79.90 two-shot momo + pip: momo face under the HUD at 80
+  79.90 two-shot momo + pip: momo face under the HUD at 80
+  79.90 two-shot momo + pip: momo face under the HUD at 80
+  79.90 two-shot momo + basil: momo head out at 80
+  79.90 wide (closer): momo head out at 80
+  79.90 wide (closer): same as the shot before
+  79.90 wide (closer): momo head out at 80
+  79.90 wide (closer): same as the shot before
+  79.90 wide (closer): basil head cut at 80
+  79.90 wide (closer): momo head out at 80
+  79.90 wide (closer): same as the shot before
+  79.90 wide (closer): momo head out at 80
+  79.90 wide (closer): same as the shot before
+  79.90 wide (closer): basil head cut at 80
+  79.90 wide (closer): momo head out at 80
+  79.90 wide (closer): same as the shot before
+  79.90 wide (closer): momo head out at 80
+  79.90 wide (closer): same as the shot before
+  79.90 wide (closer): basil head cut at 80
+  79.90 wide (closer): momo head out at 80
+  79.90 wide (closer): same as the shot before
+  79.90 wide (closer): momo head out at 80
+  79.90 wide (closer): same as the shot before
+  79.90 wide (closer): words [1723, 933, 1832, 981] cut at 80.25
+  79.90 wide (closer): momo head out at 80
+  79.90 wide (closer): same as the shot before
+  79.90 wide (closer): momo head out at 80
+  79.90 wide (closer): same as the shot before
+  81.83 basil close-up: sound-word CLINK! off its spot at 84
+  81.83 basil close-up: sound-word CLINK! off its spot at 84
+  81.83 basil close-up: sound-word CLINK! off its spot at 84
+  81.83 basil close-up: sound-word CLINK! off its spot at 84
+  81.83 basil close-up: sound-word CLINK! off its spot at 84
+  81.83 basil close-up: sound-word CLINK! off its spot at 84
+  81.83 basil close-up: sound-word CLINK! off its spot at 84
+  81.83 basil close-up: sound-word CLINK! off its spot at 84
+  81.83 basil close-up: sound-word CLINK! off its spot at 84
+  81.83 basil close-up: sound-word CLINK! off its spot at 84
+  81.83 basil close-up: sound-word CLINK! off its spot at 84
+  81.83 basil close-up: sound-word CLINK! off its spot at 84
+  81.83 basil close-up: sound-word CLINK! off its spot at 84
+  81.83 basil close-up: sound-word CLINK! off its spot at 84
+  81.83 basil close-up: sound-word CLINK! off its spot at 84
+  81.83 basil close-up: sound-word CLINK! off its spot at 84
+  81.83 basil close-up: sound-word CLINK! off its spot at 84
+  81.83 basil close-up: pip head cut at 82
+  81.83 basil close-up: sound-word CLINK! off its spot at 84
+  81.83 basil close-up: sound-word CLINK! off its spot at 84
+  81.83 basil close-up: sound-word CLINK! off its spot at 84
+  81.83 basil close-up: sound-word CLINK! off its spot at 84
+  81.83 basil close-up: pip head cut at 82
+  81.83 basil close-up: sound-word CLINK! off its spot at 84
+  81.83 basil close-up: sound-word CLINK! off its spot at 84
+  81.83 basil close-up: sound-word CLINK! off its spot at 84
+  81.83 basil close-up: sound-word CLINK! off its spot at 84
+  81.83 basil close-up: pip head cut at 82
+  81.83 basil close-up: sound-word CLINK! off its spot at 84
+  81.83 basil close-up: sound-word CLINK! off its spot at 84
+  81.83 basil medium: pip head cut at 82
+  81.83 basil medium: pip head cut at 82
+  81.83 basil medium: pip head cut at 82
+  81.83 basil medium: pip head cut at 82
+  81.83 basil medium: pip head cut at 82
+  81.83 basil medium: pip head cut at 82
+  81.83 basil medium: pip head cut at 82
+  81.83 basil medium: pip head cut at 82
+  81.83 basil medium: pip head cut at 82
+  81.83 basil medium: pip head cut at 82
+  81.83 basil medium: pip head cut at 82
+  81.83 basil medium: pip head cut at 82
+  81.83 basil medium: pip head cut at 82
+  81.83 basil medium: pip head cut at 82
+  81.83 basil medium: pip head cut at 82
+  81.83 basil medium-wide: pip head cut at 82
+  81.83 basil medium-wide: pip head cut at 82
+  89.03 with the card: basil face under the HUD at 89.25
+  89.03 with the card: basil face under the HUD at 89.25
+  89.03 with the card: basil face under the HUD at 89.25
+  89.03 group: basil face under the HUD at 89.25
+  89.03 group: basil face under the HUD at 89.25
+  89.03 wide (closer): basil face under the HUD at 89.25
+  89.03 wide (closer): basil head cut at 89.25
+  89.03 wide (closer): basil face under the HUD at 89.25
+  89.03 wide (closer): basil head cut at 89.25
+  89.03 wide (closer): basil face under the HUD at 89.25
+  89.03 wide (closer): basil face under the HUD at 89.25
+  89.03 wide (closer): basil head cut at 89.25
+  89.03 wide (closer): basil face under the HUD at 89.25
+  89.03 wide (closer): basil head cut at 89.25
+  89.03 wide (closer): basil face under the HUD at 89.25
+  89.03 wide (closer): basil face under the HUD at 89.25
+  89.03 wide (closer): basil head cut at 89.25
+  89.03 wide (closer): basil face under the HUD at 89.25
+  89.03 wide (closer): basil head cut at 89.25
+  89.03 wide (closer): basil face under the HUD at 89.25
+  89.03 wide (closer): basil head cut at 89.25
+  89.03 wide (closer): basil head cut at 89.25
+  89.03 wide (closer): basil face under the HUD at 89.25
+  89.03 wide (closer): basil head cut at 89.25
+  89.03 wide (closer): basil face under the HUD at 89.25
+  89.03 wide (closer): basil head cut at 89.25
+  89.03 wide (closer): basil head cut at 89.25
+  89.03 wide (closer): basil face under the HUD at 89.25
+  89.03 wide (closer): basil head cut at 89.25
+  89.03 wide (closer): basil face under the HUD at 89.25
+  89.03 wide (closer): basil head cut at 89.25
+  89.03 wide (closer): basil head cut at 89.25
+  89.03 wide (closer): basil face under the HUD at 89.25
+  89.03 wide (closer): basil head cut at 89.25
+  89.03 wide (closer): basil face under the HUD at 89.25
+  89.03 wide: same as the shot before
+  93.87 with the card: sound-word koo! off its spot at 96
+  93.87 with the card: basil head cut at 94
+  93.87 with the card: basil head cut at 94
+  96.47 basil with the card: pip head cut at 96.5
+ 104.67 basil with the card: momo head cut at 104.75
+ 104.67 basil with the card: momo head cut at 104.75
+ 107.70 momo close-up: basil head cut at 107.75
+ 107.70 momo close-up: pip head cut at 107.75
+ 107.70 momo close-up: basil head cut at 107.75
+ 107.70 momo close-up: pip face under the HUD at 107.75
+ 107.70 momo close-up: pip face under the HUD at 107.75
+ 107.70 momo close-up: basil head cut at 107.75
+ 107.70 momo close-up: pip head cut at 107.75
+ 107.70 momo close-up: basil head cut at 107.75
+ 107.70 momo close-up: pip face under the HUD at 107.75
+ 107.70 momo close-up: pip face under the HUD at 107.75
+ 107.70 momo close-up: basil head cut at 107.75
+ 107.70 momo close-up: pip head cut at 107.75
+ 107.70 momo close-up: basil head cut at 107.75
+ 107.70 momo close-up: pip face under the HUD at 107.75
+ 107.70 momo close-up: pip face under the HUD at 107.75
+ 107.70 momo close-up: basil head cut at 107.75
+ 107.70 momo close-up: pip head cut at 107.75
+ 110.13 basil with the card: momo head cut at 110.25
+ 110.13 basil with the card: momo head cut at 110.25
+ 133.09 basil close-up: card [312, 163, 1608, 261] cut at 133.25
+ 133.09 basil close-up: card [312, 163, 1608, 261] cut at 133.25
+ 133.09 basil close-up: card [312, 163, 1608, 261] cut at 133.25
+ 133.09 basil close-up: card [312, 163, 1608, 261] cut at 133.25
+ 133.09 basil close-up: card [312, 163, 1608, 261] cut at 133.25
+ 133.09 basil close-up: card [312, 163, 1608, 261] cut at 133.25
+ 133.09 basil close-up: card [312, 163, 1608, 261] cut at 133.25
+ 133.09 basil close-up: card [312, 163, 1608, 261] cut at 133.25
+ 133.09 basil close-up: card [312, 163, 1608, 261] cut at 133.25
+ 133.09 basil close-up: card [312, 163, 1608, 261] cut at 133.25
+ 133.09 basil close-up: card [312, 163, 1608, 261] cut at 133.25
+ 133.09 basil close-up: card [312, 163, 1608, 261] cut at 133.25
+ 133.09 basil close-up: card [312, 163, 1608, 261] cut at 133.25
+ 133.09 basil close-up: card [312, 163, 1608, 261] cut at 133.25
+ 133.09 basil close-up: card [312, 163, 1608, 261] cut at 133.25
+ 133.09 basil close-up: card [312, 163, 1608, 261] cut at 133.25
+ 133.09 basil close-up: card [312, 163, 1608, 261] cut at 133.25
+ 133.09 basil close-up: card [312, 163, 1608, 261] cut at 133.25
+ 133.09 basil close-up: card [312, 163, 1608, 261] cut at 133.25
+ 133.09 basil close-up: card [312, 163, 1608, 261] cut at 133.25
+ 133.09 basil close-up: card [312, 163, 1608, 261] cut at 133.25
+ 133.09 basil close-up: card [312, 163, 1608, 261] cut at 133.25
+ 133.09 basil close-up: card [312, 163, 1608, 261] cut at 133.25
+ 133.09 basil close-up: card [312, 163, 1608, 261] cut at 133.25
+ 133.09 basil close-up: card [312, 163, 1608, 261] cut at 133.25
+ 133.09 basil close-up: card [312, 163, 1608, 261] cut at 133.25
+ 133.09 basil close-up: card [312, 163, 1608, 261] cut at 133.25
+ 133.09 basil close-up: card [312, 163, 1608, 261] cut at 133.25
+ 133.09 basil close-up: card [312, 163, 1608, 261] cut at 133.25
+ 133.09 basil close-up: card [312, 163, 1608, 261] cut at 133.25
+ 133.09 basil medium: pip head cut at 133.25
+ 133.09 basil medium: pip head cut at 133.25
+ 133.09 basil medium: pip head cut at 133.25
+ 133.09 basil medium: pip head cut at 133.25
+ 133.09 basil medium: pip head cut at 133.25
+ 133.09 basil medium: pip head cut at 133.25
+ 133.09 basil medium: pip head cut at 133.25
+ 133.09 basil medium: pip head cut at 133.25
+ 133.09 basil medium: pip head cut at 133.25
+ 133.09 basil medium: pip head cut at 133.25
+ 133.09 basil medium: pip head cut at 133.25
+ 133.09 basil medium: pip head cut at 133.25
+ 133.09 basil medium: pip head cut at 133.25
+ 133.09 basil medium: pip head cut at 133.25
+ 133.09 basil medium: pip head cut at 133.25
+ 133.09 basil medium-wide: pip face under the HUD at 133.25
+ 133.09 basil medium-wide: pip face under the HUD at 133.25
+ 133.09 basil medium-wide: pip face under the HUD at 133.25
+ 133.09 basil medium-wide: pip face under the HUD at 133.25
+ 133.09 basil medium-wide: pip face under the HUD at 133.25
+ 133.09 basil medium-wide: card [312, 163, 1608, 261] cut at 133.25
+ 133.09 basil medium-wide: card [312, 163, 1608, 261] cut at 133.25
+ 133.09 basil medium-wide: card [312, 163, 1608, 261] cut at 133.25
+ 133.09 basil medium-wide: card [312, 163, 1608, 261] cut at 133.25
+ 133.09 basil medium-wide: card [312, 163, 1608, 261] cut at 133.25
+ 133.09 basil medium-wide: card [312, 163, 1608, 261] cut at 133.25
+ 133.09 basil medium-wide: card [312, 163, 1608, 261] cut at 133.25
+ 133.09 basil medium-wide: card [312, 163, 1608, 261] cut at 133.25
+ 133.09 basil medium-wide: card [312, 163, 1608, 261] cut at 133.25
+ 133.09 basil medium-wide: card [312, 163, 1608, 261] cut at 133.25
+ 133.09 basil medium-wide: pip face under the HUD at 133.25
+ 133.09 basil medium-wide: pip face under the HUD at 133.25
+ 133.09 basil medium-wide: pip face under the HUD at 133.25
+ 133.09 basil medium-wide: pip face under the HUD at 133.25
+ 133.09 basil medium-wide: pip face under the HUD at 133.25
+ 133.09 basil medium-wide: momo head cut at 133.25
+ 133.09 basil medium-wide: momo head cut at 133.25
+ 133.09 basil medium-wide: momo head cut at 133.25
+ 133.09 basil medium-wide: momo head cut at 133.25
+ 133.09 basil medium-wide: momo head cut at 133.25
+ 133.09 basil medium-wide: momo head cut at 133.25
+ 133.09 basil medium-wide: momo head cut at 133.25
+ 133.09 basil medium-wide: momo head cut at 133.25
+ 133.09 basil medium-wide: momo head cut at 133.25
+ 133.09 basil medium-wide: momo head cut at 133.25
+ 133.09 two-shot basil + pip: momo head cut at 133.25
+ 133.09 two-shot basil + momo: basil head out at 133.25
+ 133.09 wide (closer): basil head out at 133.25
+ 133.09 wide (closer): momo head cut at 134
+ 133.09 wide (closer): basil head out at 133.25
+ 137.57 pip with the card: basil head cut at 137.75
+ 137.57 pip with the card: basil head cut at 137.75
+ 137.57 pip close-up: momo head cut at 137.75
+ 137.57 pip close-up: momo face under the HUD at 141
+ 137.57 pip close-up: pip face under the HUD at 137.75
+ 137.57 pip close-up: momo face under the HUD at 141
+ 137.57 pip close-up: momo face under the HUD at 141
+ 137.57 pip close-up: momo head cut at 137.75
+ 141.73 basil with the card: pip head cut at 141.75
+ 141.73 basil with the card: pip head cut at 141.75
+ 141.73 basil with the card: pip head cut at 141.75
+ 145.20 momo with the card: momo face under the HUD at 145.25
+ 145.20 momo with the card: momo face under the HUD at 145.25
+ 145.20 momo with the card: momo face under the HUD at 145.5
+ 145.20 momo close-up: momo face under the HUD at 145.25
+ 145.20 momo close-up: momo face under the HUD at 145.25
+ 145.20 momo close-up: momo face under the HUD at 145.25
+ 145.20 momo close-up: momo face under the HUD at 145.25
+ 145.20 momo close-up: momo face under the HUD at 145.25
+ 145.20 momo close-up: momo face under the HUD at 145.25
+ 145.20 momo close-up: momo face under the HUD at 145.25
+ 145.20 momo close-up: momo face under the HUD at 145.25
+ 145.20 momo close-up: momo face under the HUD at 145.25
+ 145.20 momo close-up: momo face under the HUD at 145.25
+ 145.20 momo close-up: words [1624, 912, 1740, 963] cut at 145.5
+ 145.20 momo close-up: words [1624, 912, 1740, 963] cut at 145.5
+ 145.20 momo close-up: words [1624, 912, 1740, 963] cut at 145.5
+ 145.20 momo close-up: words [1624, 912, 1740, 963] cut at 145.5
+ 145.20 momo close-up: words [1624, 912, 1740, 963] cut at 145.5
+ 145.20 momo close-up: momo face under the HUD at 145.25
+ 145.20 momo close-up: momo face under the HUD at 145.25
+ 145.20 momo close-up: momo face under the HUD at 145.25
+ 145.20 momo close-up: momo face under the HUD at 145.25
+ 145.20 momo close-up: momo face under the HUD at 145.25
+ 145.20 momo close-up: momo face under the HUD at 145.25
+ 145.20 momo close-up: momo face under the HUD at 145.25
+ 145.20 momo close-up: momo face under the HUD at 145.25
+ 145.20 momo close-up: momo face under the HUD at 145.25
+ 145.20 momo close-up: momo face under the HUD at 145.25
+ 152.93 pip close-up: sound-word WHOOSH! off its spot at 154
+ 152.93 pip close-up: sound-word WHOOSH! off its spot at 154
+ 152.93 pip close-up: momo face under the HUD at 153.75
+ 152.93 pip close-up: sound-word WHOOSH! off its spot at 154
+ 152.93 pip close-up: sound-word WHOOSH! off its spot at 154
+ 152.93 pip close-up: sound-word WHOOSH! off its spot at 154
+ 152.93 pip close-up: sound-word WHOOSH! off its spot at 154
+ 152.93 pip close-up: momo face under the HUD at 153.75
+ 152.93 pip close-up: sound-word WHOOSH! off its spot at 154
+ 152.93 pip close-up: sound-word WHOOSH! off its spot at 154
+ 152.93 pip close-up: sound-word WHOOSH! off its spot at 154
+ 152.93 pip close-up: sound-word WHOOSH! off its spot at 154
+ 152.93 pip close-up: momo face under the HUD at 153.75
+ 152.93 pip close-up: sound-word WHOOSH! off its spot at 154
+ 152.93 pip close-up: sound-word WHOOSH! off its spot at 154
+ 152.93 pip close-up: sound-word WHOOSH! off its spot at 154
+ 152.93 pip close-up: sound-word WHOOSH! off its spot at 154
+ 152.93 pip close-up: sound-word WHOOSH! off its spot at 154
+ 152.93 pip close-up: sound-word WHOOSH! off its spot at 154
+ 152.93 pip close-up: sound-word WHOOSH! off its spot at 154
+ 152.93 pip close-up: sound-word WHOOSH! off its spot at 154
+ 152.93 pip close-up: sound-word WHOOSH! off its spot at 154
+ 152.93 pip close-up: sound-word WHOOSH! off its spot at 154
+ 152.93 pip close-up: sound-word WHOOSH! off its spot at 154
+ 152.93 pip close-up: sound-word WHOOSH! off its spot at 154
+ 152.93 pip close-up: sound-word WHOOSH! off its spot at 154
+ 152.93 pip close-up: sound-word WHOOSH! off its spot at 154
+ 152.93 pip close-up: sound-word WHOOSH! off its spot at 154
+ 152.93 pip close-up: sound-word WHOOSH! off its spot at 154
+ 152.93 pip close-up: sound-word WHOOSH! off its spot at 154
+ 152.93 pip medium: sound-word WHOOSH! off its spot at 154
+ 152.93 pip medium: sound-word WHOOSH! off its spot at 154
+ 152.93 pip medium: sound-word WHOOSH! off its spot at 154
+ 152.93 pip medium: sound-word WHOOSH! off its spot at 154
+ 152.93 pip medium: sound-word WHOOSH! off its spot at 154
+ 152.93 pip medium: sound-word WHOOSH! off its spot at 154
+ 152.93 pip medium: sound-word WHOOSH! off its spot at 154
+ 152.93 pip medium: sound-word WHOOSH! off its spot at 154
+ 152.93 pip medium: sound-word WHOOSH! off its spot at 154
+ 152.93 pip medium: sound-word WHOOSH! off its spot at 154
+ 152.93 pip medium: sound-word WHOOSH! off its spot at 154
+ 152.93 pip medium: sound-word WHOOSH! off its spot at 154
+ 152.93 pip medium: sound-word WHOOSH! off its spot at 154
+ 152.93 pip medium: sound-word WHOOSH! off its spot at 154
+ 152.93 pip medium: sound-word WHOOSH! off its spot at 154
+ 152.93 pip medium-wide: sound-word WHOOSH! off its spot at 154
+ 152.93 pip medium-wide: sound-word WHOOSH! off its spot at 154
+ 152.93 pip medium-wide: sound-word WHOOSH! off its spot at 154
+ 152.93 pip medium-wide: sound-word WHOOSH! off its spot at 154
+ 152.93 pip medium-wide: sound-word WHOOSH! off its spot at 154
+ 152.93 pip medium-wide: sound-word WHOOSH! off its spot at 154
+ 152.93 pip medium-wide: sound-word WHOOSH! off its spot at 154
+ 152.93 pip medium-wide: sound-word WHOOSH! off its spot at 154
+ 152.93 pip medium-wide: sound-word WHOOSH! off its spot at 154
+ 152.93 pip medium-wide: sound-word WHOOSH! off its spot at 154
+ 152.93 pip medium-wide: sound-word WHOOSH! off its spot at 154
+ 152.93 pip medium-wide: sound-word WHOOSH! off its spot at 154
+ 152.93 pip medium-wide: sound-word WHOOSH! off its spot at 154
+ 152.93 pip medium-wide: sound-word WHOOSH! off its spot at 154
+ 152.93 pip medium-wide: sound-word WHOOSH! off its spot at 154
+ 152.93 pip medium-wide: momo head cut at 155.5
+ 152.93 pip medium-wide: momo head cut at 155.5
+ 152.93 pip medium-wide: momo head cut at 155.25
+ 152.93 pip medium-wide: momo head cut at 155.5
+ 152.93 pip medium-wide: momo head cut at 155.5
+ 152.93 pip medium-wide: momo head cut at 155.5
+ 152.93 pip medium-wide: momo head cut at 155.5
+ 152.93 pip medium-wide: momo head cut at 155.25
+ 152.93 pip medium-wide: momo head cut at 155.5
+ 152.93 pip medium-wide: momo head cut at 155.5
+ 152.93 pip medium-wide: momo head cut at 155.5
+ 152.93 pip medium-wide: momo head cut at 155.5
+ 152.93 pip medium-wide: momo head cut at 155.25
+ 152.93 pip medium-wide: momo head cut at 155.5
+ 152.93 pip medium-wide: momo head cut at 155.5
+ 152.93 two-shot pip + momo: sound-word WHOOSH! off its spot at 154
+ 152.93 two-shot pip + momo: sound-word WHOOSH! off its spot at 154
+ 152.93 two-shot pip + momo: sound-word WHOOSH! off its spot at 154
+ 152.93 group: sound-word WHOOSH! off its spot at 154
+ 152.93 group: sound-word WHOOSH! off its spot at 154
+ 152.93 group: momo head cut at 155.5
+ 152.93 wide (closer): momo head cut at 154.75
+ 152.93 wide (closer): momo head cut at 154.25
+ 152.93 wide (closer): momo head cut at 155.5
+ 152.93 wide (closer): momo head cut at 154
+ 152.93 wide (closer): momo head cut at 155.5
+ 152.93 wide (closer): momo head cut at 154.75
+ 152.93 wide (closer): momo head cut at 154.25
+ 152.93 wide (closer): momo head cut at 155.5
+ 152.93 wide (closer): momo head cut at 154
+ 152.93 wide (closer): momo head cut at 155.5
+ 152.93 wide (closer): momo head cut at 154.75
+ 152.93 wide (closer): momo head cut at 154.25
+ 152.93 wide (closer): momo head cut at 155.5
+ 152.93 wide (closer): momo head cut at 154
+ 152.93 wide (closer): momo head cut at 155.5
+ 152.93 wide (closer): momo head cut at 154.75
+ 152.93 wide (closer): momo head cut at 154
+ 152.93 wide (closer): momo head cut at 155.25
+ 152.93 wide (closer): momo head cut at 153.5
+ 152.93 wide (closer): momo head cut at 155.5
+ 152.93 wide (closer): momo head cut at 154.75
+ 152.93 wide (closer): momo head cut at 154
+ 152.93 wide (closer): momo head cut at 155.25
+ 152.93 wide (closer): momo head cut at 153.5
+ 152.93 wide (closer): momo head cut at 155.5
+ 152.93 wide (closer): momo head cut at 154.75
+ 152.93 wide (closer): momo head cut at 154
+ 152.93 wide (closer): momo head cut at 155.25
+ 152.93 wide (closer): momo head cut at 153.5
+ 152.93 wide (closer): momo head cut at 155.5
+ 158.10 momo close-up: basil head cut at 158.25
+ 158.10 momo close-up: basil head cut at 158.25
+ 158.10 momo close-up: basil head cut at 158.25
+ 158.10 momo close-up: basil head cut at 158.25
+ 158.10 momo close-up: basil head cut at 158.25
+ 158.10 momo close-up: basil head cut at 158.25
+ 158.10 momo close-up: basil head cut at 158.25
+ 158.10 momo close-up: basil head cut at 158.25
+ 158.10 momo close-up: basil head cut at 158.25
+ 158.10 momo close-up: basil head cut at 158.25
+ 158.10 momo close-up: basil head cut at 158.25
+ 158.10 momo close-up: basil head cut at 158.25
+ 158.10 momo close-up: basil head cut at 158.25
+ 158.10 momo close-up: basil head cut at 158.25
+ 158.10 momo close-up: basil head cut at 158.25
+ 158.10 momo close-up: card [1044, 330, 1384, 560] cut at 158.25
+ 158.10 momo close-up: card [1044, 330, 1384, 560] cut at 158.25
+ 158.10 momo close-up: card [1044, 330, 1384, 560] cut at 158.25
+ 158.10 momo close-up: card [1044, 330, 1384, 560] cut at 158.25
+ 158.10 momo close-up: card [1044, 330, 1384, 560] cut at 158.25
+ 158.10 momo close-up: card [1044, 330, 1384, 560] cut at 158.25
+ 158.10 momo close-up: card [1044, 330, 1384, 560] cut at 158.25
+ 158.10 momo close-up: card [1044, 330, 1384, 560] cut at 158.25
+ 158.10 momo close-up: card [1044, 330, 1384, 560] cut at 158.25
+ 158.10 momo close-up: card [1044, 330, 1384, 560] cut at 158.25
+ 158.10 momo close-up: card [1044, 330, 1384, 560] cut at 158.25
+ 158.10 momo close-up: card [1044, 330, 1384, 560] cut at 158.25
+ 158.10 momo close-up: card [1044, 330, 1384, 560] cut at 158.25
+ 158.10 momo close-up: card [1044, 330, 1384, 560] cut at 158.25
+ 158.10 momo close-up: card [1044, 330, 1384, 560] cut at 158.25
+ 158.10 momo medium: card [1662, 300, 1922, 490] cut at 159.5
+ 158.10 momo medium: card [1662, 300, 1922, 490] cut at 159.5
+ 158.10 momo medium: card [1662, 300, 1922, 490] cut at 159.5
+ 158.10 momo medium: card [1662, 300, 1922, 490] cut at 159.5
+ 158.10 momo medium: card [1662, 300, 1922, 490] cut at 159.5
+ 158.10 momo medium: card [1662, 300, 1922, 490] cut at 159.5
+ 158.10 momo medium: card [1662, 300, 1922, 490] cut at 159.5
+ 158.10 momo medium: card [1662, 300, 1922, 490] cut at 159.5
+ 158.10 momo medium: card [1662, 300, 1922, 490] cut at 159.5
+ 158.10 momo medium: card [1662, 300, 1922, 490] cut at 159.5
+ 158.10 momo medium: card [1662, 300, 1922, 490] cut at 159.5
+ 158.10 momo medium: card [1662, 300, 1922, 490] cut at 159.5
+ 158.10 momo medium: card [1662, 300, 1922, 490] cut at 159.5
+ 158.10 momo medium: card [1662, 300, 1922, 490] cut at 159.5
+ 158.10 momo medium: card [1662, 300, 1922, 490] cut at 159.5
+ 158.10 momo medium-wide: card [244, 300, 504, 490] cut at 158.25
+ 158.10 momo medium-wide: card [244, 300, 504, 490] cut at 158.25
+ 158.10 momo medium-wide: card [244, 300, 504, 490] cut at 158.25
+ 158.10 momo medium-wide: card [244, 300, 504, 490] cut at 158.25
+ 158.10 momo medium-wide: card [244, 300, 504, 490] cut at 158.25
+ 158.10 momo medium-wide: card [244, 300, 504, 490] cut at 158.25
+ 158.10 momo medium-wide: card [244, 300, 504, 490] cut at 158.25
+ 158.10 momo medium-wide: card [244, 300, 504, 490] cut at 158.25
+ 158.10 momo medium-wide: card [244, 300, 504, 490] cut at 158.25
+ 158.10 momo medium-wide: card [244, 300, 504, 490] cut at 158.25
+ 158.10 momo medium-wide: card [244, 300, 504, 490] cut at 158.25
+ 158.10 momo medium-wide: card [244, 300, 504, 490] cut at 158.25
+ 158.10 momo medium-wide: card [244, 300, 504, 490] cut at 158.25
+ 158.10 momo medium-wide: card [244, 300, 504, 490] cut at 158.25
+ 158.10 momo medium-wide: card [244, 300, 504, 490] cut at 158.25
+ 158.10 momo medium-wide: card [244, 300, 504, 490] cut at 158.25
+ 158.10 momo medium-wide: card [244, 300, 504, 490] cut at 158.25
+ 158.10 momo medium-wide: card [244, 300, 504, 490] cut at 158.25
+ 158.10 momo medium-wide: card [244, 300, 504, 490] cut at 158.25
+ 158.10 momo medium-wide: card [244, 300, 504, 490] cut at 158.25
+ 158.10 momo medium-wide: card [244, 300, 504, 490] cut at 158.25
+ 158.10 momo medium-wide: card [244, 300, 504, 490] cut at 158.25
+ 158.10 momo medium-wide: card [244, 300, 504, 490] cut at 158.25
+ 158.10 momo medium-wide: card [244, 300, 504, 490] cut at 158.25
+ 158.10 momo medium-wide: card [244, 300, 504, 490] cut at 158.25
+ 158.10 momo medium-wide: card [244, 300, 504, 490] cut at 158.25
+ 158.10 momo medium-wide: card [244, 300, 504, 490] cut at 158.25
+ 158.10 momo medium-wide: card [244, 300, 504, 490] cut at 158.25
+ 158.10 momo medium-wide: card [244, 300, 504, 490] cut at 158.25
+ 158.10 momo medium-wide: card [244, 300, 504, 490] cut at 158.25
+ 158.10 two-shot momo + pip: card [1044, 330, 1384, 560] cut at 158.25
+ 158.10 two-shot momo + pip: card [1044, 330, 1384, 560] cut at 158.25
+ 158.10 two-shot momo + pip: card [1662, 300, 1922, 490] cut at 159.5
+ 158.10 two-shot momo + basil: card [1044, 330, 1384, 560] cut at 158.25
+ 158.10 two-shot momo + basil: card [1662, 300, 1922, 490] cut at 159.5
+ 158.10 two-shot momo + basil: card [244, 300, 504, 490] cut at 158.25
+ 158.10 group: card [1662, 300, 1922, 490] cut at 159.5
+ 158.10 group: card [244, 300, 504, 490] cut at 158.25
+ 158.10 group: card [244, 300, 504, 490] cut at 158.25
+ 158.10 wide (closer): momo head out at 158.25
+ 158.10 wide (closer): momo head out at 158.25
+ 158.10 wide (closer): card [244, 300, 504, 490] cut at 158.25
+ 158.10 wide (closer): momo head out at 158.25
+ 158.10 wide (closer): card [244, 300, 504, 490] cut at 158.25
+ 158.10 wide (closer): momo head out at 158.25
+ 158.10 wide (closer): momo head out at 158.25
+ 158.10 wide (closer): card [244, 300, 504, 490] cut at 158.25
+ 158.10 wide (closer): momo head out at 158.25
+ 158.10 wide (closer): card [244, 300, 504, 490] cut at 158.25
+ 158.10 wide (closer): momo head out at 158.25
+ 158.10 wide (closer): momo head out at 158.25
+ 158.10 wide (closer): card [244, 300, 504, 490] cut at 158.25
+ 158.10 wide (closer): momo head out at 158.25
+ 158.10 wide (closer): card [244, 300, 504, 490] cut at 158.25
+ 158.10 wide (closer): momo head out at 158.25
+ 158.10 wide (closer): momo head out at 158.25
+ 158.10 wide (closer): card [244, 300, 504, 490] cut at 158.25
+ 158.10 wide (closer): momo head out at 158.25
+ 158.10 wide (closer): card [244, 300, 504, 490] cut at 158.25
+ 158.10 wide (closer): momo head out at 158.25
+ 158.10 wide (closer): momo head out at 158.25
+ 158.10 wide (closer): card [244, 300, 504, 490] cut at 158.25
+ 158.10 wide (closer): momo head out at 158.25
+ 158.10 wide (closer): card [244, 300, 504, 490] cut at 158.25
+ 158.10 wide (closer): momo head out at 158.25
+ 158.10 wide (closer): momo head out at 158.25
+ 158.10 wide (closer): card [244, 300, 504, 490] cut at 158.25
+ 158.10 wide (closer): momo head out at 158.25
+ 158.10 wide (closer): card [244, 300, 504, 490] cut at 158.25
+ 158.10 wide: same as the shot before
+ 160.83 basil with the card: momo head cut at 161
+ 162.43 pip close-up: momo head cut at 162.5
+ 162.43 pip close-up: card [992, 330, 1332, 560] cut at 162.5
+ 162.43 pip close-up: card [992, 330, 1332, 560] cut at 162.5
+ 162.43 pip close-up: basil head cut at 162.5
+ 162.43 pip close-up: basil head cut at 162.5
+ 162.43 pip close-up: momo head cut at 162.5
+ 162.43 pip close-up: card [992, 330, 1332, 560] cut at 162.5
+ 162.43 pip close-up: card [992, 330, 1332, 560] cut at 162.5
+ 162.43 pip close-up: basil head cut at 162.5
+ 162.43 pip close-up: basil head cut at 162.5
+ 162.43 pip close-up: momo head cut at 162.5
+ 162.43 pip close-up: card [992, 330, 1332, 560] cut at 162.5
+ 162.43 pip close-up: card [992, 330, 1332, 560] cut at 162.5
+ 162.43 pip close-up: basil head cut at 162.5
+ 162.43 pip close-up: basil head cut at 162.5
+ 162.43 pip close-up: momo head cut at 162.5
+ 162.43 pip close-up: card [992, 330, 1332, 560] cut at 162.5
+ 162.43 pip close-up: card [192, 300, 452, 490] cut at 162.5
+ 162.43 pip close-up: card [992, 330, 1332, 560] cut at 162.5
+ 162.43 pip close-up: card [992, 330, 1332, 560] cut at 162.5
+ 162.43 pip close-up: momo head cut at 162.5
+ 162.43 pip close-up: card [992, 330, 1332, 560] cut at 162.5
+ 162.43 pip close-up: card [192, 300, 452, 490] cut at 162.5
+ 162.43 pip close-up: card [992, 330, 1332, 560] cut at 162.5
+ 162.43 pip close-up: card [992, 330, 1332, 560] cut at 162.5
+ 162.43 pip close-up: momo head cut at 162.5
+ 162.43 pip close-up: card [992, 330, 1332, 560] cut at 162.5
+ 162.43 pip close-up: card [192, 300, 452, 490] cut at 162.5
+ 162.43 pip close-up: card [992, 330, 1332, 560] cut at 162.5
+ 162.43 pip close-up: card [992, 330, 1332, 560] cut at 162.5
+ 162.43 pip medium: momo head cut at 162.5
+ 162.43 pip medium: words [514, 471, 726, 507] cut at 162.5
+ 162.43 pip medium: momo head cut at 162.5
+ 162.43 pip medium: words [514, 471, 726, 507] cut at 162.5
+ 162.43 pip medium: words [514, 471, 726, 507] cut at 162.5
+ 162.43 pip medium: momo head cut at 162.5
+ 162.43 pip medium: words [514, 471, 726, 507] cut at 162.5
+ 162.43 pip medium: momo head cut at 162.5
+ 162.43 pip medium: words [514, 471, 726, 507] cut at 162.5
+ 162.43 pip medium: words [514, 471, 726, 507] cut at 162.5
+ 162.43 pip medium: momo head cut at 162.5
+ 162.43 pip medium: words [514, 471, 726, 507] cut at 162.5
+ 162.43 pip medium: momo head cut at 162.5
+ 162.43 pip medium: words [514, 471, 726, 507] cut at 162.5
+ 162.43 pip medium: words [514, 471, 726, 507] cut at 162.5
+ 162.43 pip medium-wide: card [192, 300, 452, 490] cut at 162.5
+ 162.43 pip medium-wide: card [192, 300, 452, 490] cut at 162.5
+ 162.43 pip medium-wide: momo head cut at 162.5
+ 162.43 pip medium-wide: card [192, 300, 452, 490] cut at 162.5
+ 162.43 pip medium-wide: card [192, 300, 452, 490] cut at 162.5
+ 162.43 pip medium-wide: card [192, 300, 452, 490] cut at 162.5
+ 162.43 pip medium-wide: card [192, 300, 452, 490] cut at 162.5
+ 162.43 pip medium-wide: momo head cut at 162.5
+ 162.43 pip medium-wide: card [192, 300, 452, 490] cut at 162.5
+ 162.43 pip medium-wide: card [192, 300, 452, 490] cut at 162.5
+ 162.43 pip medium-wide: card [192, 300, 452, 490] cut at 162.5
+ 162.43 pip medium-wide: card [192, 300, 452, 490] cut at 162.5
+ 162.43 pip medium-wide: momo head cut at 162.5
+ 162.43 pip medium-wide: card [192, 300, 452, 490] cut at 162.5
+ 162.43 pip medium-wide: card [192, 300, 452, 490] cut at 162.5
+ 162.43 pip medium-wide: same as the shot before
+ 162.43 pip medium-wide: card [192, 300, 452, 490] cut at 162.5
+ 162.43 pip medium-wide: momo head cut at 162.5
+ 162.43 pip medium-wide: card [192, 300, 452, 490] cut at 162.5
+ 162.43 pip medium-wide: card [192, 300, 452, 490] cut at 162.5
+ 162.43 pip medium-wide: same as the shot before
+ 162.43 pip medium-wide: card [192, 300, 452, 490] cut at 162.5
+ 162.43 pip medium-wide: momo head cut at 162.5
+ 162.43 pip medium-wide: card [192, 300, 452, 490] cut at 162.5
+ 162.43 pip medium-wide: card [192, 300, 452, 490] cut at 162.5
+ 162.43 pip medium-wide: same as the shot before
+ 162.43 pip medium-wide: card [192, 300, 452, 490] cut at 162.5
+ 162.43 pip medium-wide: momo head cut at 162.5
+ 162.43 pip medium-wide: card [192, 300, 452, 490] cut at 162.5
+ 162.43 pip medium-wide: card [192, 300, 452, 490] cut at 162.5
+ 162.43 two-shot pip + basil: momo head cut at 162.5
+ 162.43 two-shot pip + basil: momo head cut at 162.5
+ 162.43 two-shot pip + basil: card [192, 300, 452, 490] cut at 162.5
+ 162.43 two-shot pip + momo: card [992, 330, 1332, 560] cut at 162.5
+ 162.43 two-shot pip + momo: card [992, 330, 1332, 560] cut at 162.5
+ 162.43 two-shot pip + momo: words [514, 471, 726, 507] cut at 162.5
+ 162.43 group: words [514, 471, 726, 507] cut at 162.5
+ 162.43 group: words [254, 676, 866, 722] cut at 162.75
+ 162.43 group: card [192, 300, 452, 490] cut at 162.5
+ 162.43 wide (closer): same as the shot before
+ 162.43 wide (closer): momo head cut at 162.5
+ 162.43 wide (closer): card [192, 300, 452, 490] cut at 162.5
+ 162.43 wide (closer): momo head cut at 162.5
+ 162.43 wide (closer): card [192, 300, 452, 490] cut at 162.5
+ 162.43 wide (closer): same as the shot before
+ 162.43 wide (closer): momo head cut at 162.5
+ 162.43 wide (closer): card [192, 300, 452, 490] cut at 162.5
+ 162.43 wide (closer): momo head cut at 162.5
+ 162.43 wide (closer): card [192, 300, 452, 490] cut at 162.5
+ 162.43 wide (closer): same as the shot before
+ 162.43 wide (closer): momo head cut at 162.5
+ 162.43 wide (closer): card [192, 300, 452, 490] cut at 162.5
+ 162.43 wide (closer): momo head cut at 162.5
+ 162.43 wide (closer): card [192, 300, 452, 490] cut at 162.5
+ 162.43 wide (closer): same as the shot before
+ 162.43 wide (closer): momo head cut at 162.5
+ 162.43 wide (closer): card [192, 300, 452, 490] cut at 162.5
+ 162.43 wide (closer): card [1452, 300, 1712, 490] cut at 164.5
+ 162.43 wide (closer): card [192, 300, 452, 490] cut at 162.5
+ 162.43 wide (closer): same as the shot before
+ 162.43 wide (closer): momo head cut at 162.5
+ 162.43 wide (closer): card [192, 300, 452, 490] cut at 162.5
+ 162.43 wide (closer): card [1452, 300, 1712, 490] cut at 164.5
+ 162.43 wide (closer): card [192, 300, 452, 490] cut at 162.5
+ 162.43 wide (closer): same as the shot before
+ 162.43 wide (closer): momo head cut at 162.5
+ 162.43 wide (closer): card [192, 300, 452, 490] cut at 162.5
+ 162.43 wide (closer): card [1452, 300, 1712, 490] cut at 164.5
+ 162.43 wide (closer): card [192, 300, 452, 490] cut at 162.5
+ 166.83 momo with the card: momo head out at 167
+ 166.83 momo with the card: basil head cut at 168.75
+ 166.83 momo with the card: basil head cut at 168.5
+ 170.50 with the card: momo head cut at 170.5
+ 170.50 with the card: momo head cut at 170.5
+ 170.50 with the card: pip head cut at 172.25
+ 170.50 the sound-word: basil head cut at 170.5
+ 170.50 the sound-word: basil head cut at 170.5
+ 170.50 the sound-word: pip head cut at 172.25
+ 170.50 group: pip head cut at 172
+ 170.50 wide (closer): pip head cut at 172
+ 170.50 wide (closer): momo head cut at 170.5
+ 170.50 wide (closer): pip head cut at 172
+ 170.50 wide (closer): momo head cut at 170.5
+ 170.50 wide (closer): pip head cut at 172.25
+ 170.50 wide (closer): pip head cut at 172
+ 170.50 wide (closer): momo head cut at 170.5
+ 170.50 wide (closer): pip head cut at 172
+ 170.50 wide (closer): momo head cut at 170.5
+ 170.50 wide (closer): pip head cut at 172.25
+ 170.50 wide (closer): pip head cut at 172
+ 170.50 wide (closer): momo head cut at 170.5
+ 170.50 wide (closer): pip head cut at 172
+ 170.50 wide (closer): momo head cut at 170.5
+ 170.50 wide (closer): pip head cut at 172.25
+ 170.50 wide (closer): momo head cut at 170.5
+ 170.50 wide (closer): momo head cut at 170.5
+ 170.50 wide (closer): words [1309, 948, 1413, 982] cut at 170.5
+ 170.50 wide (closer): words [1309, 948, 1413, 982] cut at 170.5
+ 170.50 wide (closer): words [1309, 948, 1413, 982] cut at 170.5
+ 170.50 wide (closer): momo head cut at 170.5
+ 170.50 wide (closer): momo head cut at 170.5
+ 170.50 wide (closer): pip head cut at 172.25
+ 170.50 wide (closer): pip head cut at 171.75
+ 170.50 wide (closer): pip head cut at 172.25
+ 170.50 wide (closer): momo head cut at 170.5
+ 170.50 wide (closer): momo head cut at 170.5
+ 170.50 wide (closer): pip head cut at 172.25
+ 170.50 wide (closer): pip head cut at 171.75
+ 170.50 wide (closer): pip head cut at 172.25
+ 173.50 the sound-word: words [641, 776, 800, 793] cut at 173.5
+ 207.17 two-shot basil + momo (exchange): basil face under the HUD at 208
+ 211.33 momo with the card: basil face under the HUD at 211.5
+ 211.33 momo with the card: same as the shot before
+ 211.33 momo with the card: same as the shot before
+ 211.33 momo close-up: basil head cut at 211.5
+ 211.33 momo close-up: card [1042, 657, 1282, 813] cut at 211.5
+ 211.33 momo close-up: basil head cut at 211.5
+ 211.33 momo close-up: card [1042, 657, 1282, 813] cut at 211.5
+ 211.33 momo close-up: card [1042, 657, 1282, 813] cut at 211.5
+ 211.33 momo close-up: basil head cut at 211.5
+ 211.33 momo close-up: card [1042, 657, 1282, 813] cut at 211.5
+ 211.33 momo close-up: basil head cut at 211.5
+ 211.33 momo close-up: card [1042, 657, 1282, 813] cut at 211.5
+ 211.33 momo close-up: card [1042, 657, 1282, 813] cut at 211.5
+ 211.33 momo close-up: basil head cut at 211.5
+ 211.33 momo close-up: basil head cut at 211.5
+ 211.33 momo close-up: basil face under the HUD at 211.5
+ 211.33 momo close-up: basil head cut at 211.5
+ 211.33 momo close-up: basil head cut at 211.5
+ 211.33 momo close-up: basil face under the HUD at 211.5
+ 211.33 momo close-up: basil head cut at 211.5
+ 211.33 momo close-up: basil face under the HUD at 211.5
+ 211.33 momo close-up: basil head cut at 211.5
+ 211.33 momo close-up: basil head cut at 211.5
+ 211.33 momo close-up: basil face under the HUD at 211.5
+ 211.33 momo close-up: basil head cut at 211.5
+ 211.33 momo close-up: basil face under the HUD at 211.5
+ 211.33 momo close-up: basil head cut at 211.5
+ 211.33 momo close-up: basil head cut at 211.5
+ 211.33 momo close-up: basil face under the HUD at 211.5
+ 211.33 momo close-up: basil head cut at 211.5
+ 211.33 momo close-up: basil face under the HUD at 211.5
+ 211.33 momo close-up: basil head cut at 211.5
+ 211.33 momo close-up: basil head cut at 211.5
+ 211.33 momo medium: same as the shot before
+ 211.33 momo medium: basil face under the HUD at 211.5
+ 211.33 momo medium: same as the shot before
+ 211.33 momo medium: basil face under the HUD at 211.5
+ 211.33 momo medium: basil face under the HUD at 211.5
+ 211.33 momo medium: same as the shot before
+ 211.33 momo medium: basil face under the HUD at 211.5
+ 211.33 momo medium: same as the shot before
+ 211.33 momo medium: basil face under the HUD at 211.5
+ 211.33 momo medium: basil face under the HUD at 211.5
+ 211.33 momo medium: same as the shot before
+ 211.33 momo medium: basil face under the HUD at 211.5
+ 211.33 momo medium: same as the shot before
+ 211.33 momo medium: basil face under the HUD at 211.5
+ 211.33 momo medium: basil face under the HUD at 211.5
+ 211.33 momo medium-wide: same as the shot before
+ 211.33 momo medium-wide: same as the shot before
+ 211.33 momo medium-wide: pip head cut at 211.5
+ 211.33 momo medium-wide: same as the shot before
+ 211.33 momo medium-wide: same as the shot before
+ 211.33 momo medium-wide: same as the shot before
+ 211.33 momo medium-wide: same as the shot before
+ 211.33 momo medium-wide: pip head cut at 211.5
+ 211.33 momo medium-wide: same as the shot before
+ 211.33 momo medium-wide: same as the shot before
+ 211.33 momo medium-wide: same as the shot before
+ 211.33 momo medium-wide: same as the shot before
+ 211.33 momo medium-wide: pip head cut at 211.5
+ 211.33 momo medium-wide: same as the shot before
+ 211.33 momo medium-wide: same as the shot before
+ 211.33 momo medium-wide: pip head cut at 211.75
+ 211.33 momo medium-wide: pip head cut at 211.75
+ 211.33 momo medium-wide: pip head cut at 211.5
+ 211.33 momo medium-wide: pip head cut at 211.75
+ 211.33 momo medium-wide: pip head cut at 211.75
+ 211.33 momo medium-wide: pip head cut at 211.75
+ 211.33 momo medium-wide: pip head cut at 211.75
+ 211.33 momo medium-wide: pip head cut at 211.5
+ 211.33 momo medium-wide: pip head cut at 211.75
+ 211.33 momo medium-wide: pip head cut at 211.75
+ 211.33 momo medium-wide: pip head cut at 211.75
+ 211.33 momo medium-wide: pip head cut at 211.75
+ 211.33 momo medium-wide: pip head cut at 211.5
+ 211.33 momo medium-wide: pip head cut at 211.75
+ 211.33 momo medium-wide: pip head cut at 211.75
+ 211.33 two-shot momo + basil: same as the shot before
+ 211.33 two-shot momo + basil: same as the shot before
+ 211.33 two-shot momo + basil: same as the shot before
+ 213.50 basil with the card: momo head cut at 213.5
+ 213.50 basil with the card: momo head cut at 213.5
+ 213.50 basil with the card: momo head cut at 213.5
+ 213.50 basil close-up: momo head cut at 213.5
+ 213.50 basil close-up: momo head cut at 213.5
+ 213.50 basil close-up: basil face under the HUD at 213.5
+ 213.50 basil close-up: pip head cut at 213.5
+ 215.27 wide (closer): pip head cut at 215.5
+ 215.27 wide (closer): card [1030, 198, 1810, 706] cut at 215.5
+ 215.27 wide (closer): card [110, 198, 890, 706] cut at 215.5
+ 215.27 wide (closer): card [1030, 198, 1810, 706] cut at 215.5
+ 215.27 wide (closer): card [110, 198, 890, 706] cut at 215.5
+ 215.27 wide (closer): pip head cut at 215.5
+ 215.27 wide (closer): card [1030, 198, 1810, 706] cut at 215.5
+ 215.27 wide (closer): card [110, 198, 890, 706] cut at 215.5
+ 215.27 wide (closer): card [1030, 198, 1810, 706] cut at 215.5
+ 215.27 wide (closer): card [110, 198, 890, 706] cut at 215.5
+ 215.27 wide (closer): pip head cut at 215.5
+ 215.27 wide (closer): card [1030, 198, 1810, 706] cut at 215.5
+ 215.27 wide (closer): card [110, 198, 890, 706] cut at 215.5
+ 215.27 wide (closer): card [1030, 198, 1810, 706] cut at 215.5
+ 215.27 wide (closer): card [110, 198, 890, 706] cut at 215.5
+ 215.27 wide (closer): pip head cut at 215.5
+ 215.27 wide (closer): card [1030, 198, 1810, 706] cut at 215.5
+ 215.27 wide (closer): pip head cut at 215.5
+ 215.27 wide (closer): card [1030, 198, 1810, 706] cut at 215.5
+ 215.27 wide (closer): card [110, 198, 890, 706] cut at 215.5
+ 215.27 wide (closer): pip head cut at 215.5
+ 215.27 wide (closer): card [1030, 198, 1810, 706] cut at 215.5
+ 215.27 wide (closer): pip head cut at 215.5
+ 215.27 wide (closer): card [1030, 198, 1810, 706] cut at 215.5
+ 215.27 wide (closer): card [110, 198, 890, 706] cut at 215.5
+ 215.27 wide (closer): pip head cut at 215.5
+ 215.27 wide (closer): card [1030, 198, 1810, 706] cut at 215.5
+ 215.27 wide (closer): pip head cut at 215.5
+ 215.27 wide (closer): basil face under the HUD at 215.5
+ 215.27 wide (closer): card [110, 198, 890, 706] cut at 215.5
+ 219.43 wide (closer): pip head cut at 219.5
+ 219.43 wide (closer): card [1033, 200, 1807, 704] cut at 219.5
+ 219.43 wide (closer): card [113, 200, 887, 704] cut at 219.5
+ 219.43 wide (closer): card [1033, 200, 1807, 704] cut at 219.5
+ 219.43 wide (closer): card [113, 200, 887, 704] cut at 219.5
+ 219.43 wide (closer): pip head cut at 219.5
+ 219.43 wide (closer): card [1033, 200, 1807, 704] cut at 219.5
+ 219.43 wide (closer): card [113, 200, 887, 704] cut at 219.5
+ 219.43 wide (closer): card [1033, 200, 1807, 704] cut at 219.5
+ 219.43 wide (closer): card [113, 200, 887, 704] cut at 219.5
+ 219.43 wide (closer): pip head cut at 219.5
+ 219.43 wide (closer): card [1033, 200, 1807, 704] cut at 219.5
+ 219.43 wide (closer): card [113, 200, 887, 704] cut at 219.5
+ 219.43 wide (closer): card [1033, 200, 1807, 704] cut at 219.5
+ 219.43 wide (closer): card [113, 200, 887, 704] cut at 219.5
+ 219.43 wide (closer): pip head cut at 219.5
+ 219.43 wide (closer): card [1033, 200, 1807, 704] cut at 219.5
+ 219.43 wide (closer): pip head cut at 219.5
+ 219.43 wide (closer): card [1033, 200, 1807, 704] cut at 219.5
+ 219.43 wide (closer): momo head cut at 219.5
+ 219.43 wide (closer): pip head cut at 219.5
+ 219.43 wide (closer): card [1033, 200, 1807, 704] cut at 219.5
+ 219.43 wide (closer): pip head cut at 219.5
+ 219.43 wide (closer): card [1033, 200, 1807, 704] cut at 219.5
+ 219.43 wide (closer): momo head cut at 219.5
+ 219.43 wide (closer): pip head cut at 219.5
+ 219.43 wide (closer): card [1033, 200, 1807, 704] cut at 219.5
+ 219.43 wide (closer): pip head cut at 219.5
+ 219.43 wide (closer): basil face under the HUD at 219.5
+ 219.43 wide (closer): momo head cut at 219.5
+ 219.43 wide: same as the shot before
+ 222.97 momo with the card: basil face under the HUD at 223
+ 225.94 the look-closer panel: card [776, 70, 1144, 150] cut at 226
+ 225.94 wide (closer): card [776, 70, 1144, 150] cut at 226
+ 225.94 wide (closer): card [776, 70, 1144, 150] cut at 226
+ 225.94 wide (closer): card [776, 70, 1144, 150] cut at 226
+ 225.94 wide (closer): card [776, 70, 1144, 150] cut at 226
+ 225.94 wide (closer): card [776, 70, 1144, 150] cut at 226
+ 228.57 pip with the card: card [330, 170, 1530, 930] cut at 228.75
+ 228.57 pip with the card: card [330, 170, 1530, 930] cut at 228.75
+ 228.57 pip with the card: basil head cut at 228.75
+ 228.57 pip close-up: pip face under the HUD at 228.75
+ 228.57 pip close-up: pip face under the HUD at 228.75
+ 228.57 pip close-up: pip face under the HUD at 228.75
+ 228.57 pip close-up: pip face under the HUD at 228.75
+ 228.57 pip close-up: pip face under the HUD at 228.75
+ 228.57 pip close-up: pip face under the HUD at 228.75
+ 228.57 pip close-up: pip face under the HUD at 228.75
+ 228.57 pip close-up: pip face under the HUD at 228.75
+ 228.57 pip close-up: pip face under the HUD at 228.75
+ 228.57 pip close-up: pip face under the HUD at 228.75
+ 228.57 pip close-up: card [330, 170, 1530, 930] cut at 228.75
+ 228.57 pip close-up: card [330, 170, 1530, 930] cut at 228.75
+ 228.57 pip close-up: card [330, 170, 1530, 930] cut at 228.75
+ 228.57 pip close-up: card [330, 170, 1530, 930] cut at 228.75
+ 228.57 pip close-up: card [330, 170, 1530, 930] cut at 228.75
+ 228.57 pip close-up: card [330, 170, 1530, 930] cut at 228.75
+ 228.57 pip close-up: card [330, 170, 1530, 930] cut at 228.75
+ 228.57 pip close-up: card [330, 170, 1530, 930] cut at 228.75
+ 228.57 pip close-up: card [330, 170, 1530, 930] cut at 228.75
+ 228.57 pip close-up: card [330, 170, 1530, 930] cut at 228.75
+ 228.57 pip close-up: card [330, 170, 1530, 930] cut at 228.75
+ 228.57 pip close-up: card [330, 170, 1530, 930] cut at 228.75
+ 228.57 pip close-up: card [330, 170, 1530, 930] cut at 228.75
+ 228.57 pip close-up: card [330, 170, 1530, 930] cut at 228.75
+ 228.57 pip close-up: card [330, 170, 1530, 930] cut at 228.75
+ 228.57 pip close-up: card [330, 170, 1530, 930] cut at 228.75
+ 228.57 pip close-up: card [330, 170, 1530, 930] cut at 228.75
+ 228.57 pip close-up: card [330, 170, 1530, 930] cut at 228.75
+ 228.57 pip close-up: card [330, 170, 1530, 930] cut at 228.75
+ 228.57 pip close-up: card [330, 170, 1530, 930] cut at 228.75
+ 228.57 pip medium: card [330, 170, 1530, 930] cut at 228.75
+ 228.57 pip medium: card [330, 170, 1530, 930] cut at 228.75
+ 228.57 pip medium: card [330, 170, 1530, 930] cut at 228.75
+ 228.57 pip medium: card [330, 170, 1530, 930] cut at 228.75
+ 228.57 pip medium: card [330, 170, 1530, 930] cut at 228.75
+ 228.57 pip medium: card [330, 170, 1530, 930] cut at 228.75
+ 228.57 pip medium: card [330, 170, 1530, 930] cut at 228.75
+ 228.57 pip medium: card [330, 170, 1530, 930] cut at 228.75
+ 228.57 pip medium: card [330, 170, 1530, 930] cut at 228.75
+ 228.57 pip medium: card [330, 170, 1530, 930] cut at 228.75
+ 228.57 pip medium: card [330, 170, 1530, 930] cut at 228.75
+ 228.57 pip medium: card [330, 170, 1530, 930] cut at 228.75
+ 228.57 pip medium: card [330, 170, 1530, 930] cut at 228.75
+ 228.57 pip medium: card [330, 170, 1530, 930] cut at 228.75
+ 228.57 pip medium: card [330, 170, 1530, 930] cut at 228.75
+ 228.57 pip medium-wide: basil head cut at 228.75
+ 228.57 pip medium-wide: basil head cut at 228.75
+ 228.57 pip medium-wide: basil head cut at 228.75
+ 228.57 pip medium-wide: basil head cut at 228.75
+ 228.57 pip medium-wide: basil head cut at 228.75
+ 228.57 pip medium-wide: basil head cut at 228.75
+ 228.57 pip medium-wide: basil head cut at 228.75
+ 228.57 pip medium-wide: basil head cut at 228.75
+ 228.57 pip medium-wide: basil head cut at 228.75
+ 228.57 pip medium-wide: basil head cut at 228.75
+ 228.57 pip medium-wide: basil head cut at 228.75
+ 228.57 pip medium-wide: basil head cut at 228.75
+ 228.57 pip medium-wide: basil head cut at 228.75
+ 228.57 pip medium-wide: basil head cut at 228.75
+ 228.57 pip medium-wide: basil head cut at 228.75
+ 231.03 pip with the card: same as the shot before
+ 231.03 pip with the card: same as the shot before
+ 231.03 pip close-up: pip face under the HUD at 231.25
+ 231.03 pip close-up: pip face under the HUD at 231.25
+ 231.03 pip close-up: pip face under the HUD at 231.25
+ 231.03 pip close-up: pip face under the HUD at 231.25
+ 231.03 pip close-up: pip face under the HUD at 231.25
+ 231.03 pip close-up: pip face under the HUD at 231.25
+ 231.03 pip close-up: pip face under the HUD at 231.25
+ 231.03 pip close-up: pip face under the HUD at 231.25
+ 231.03 pip close-up: pip face under the HUD at 231.25
+ 231.03 pip close-up: pip face under the HUD at 231.25
+ 231.03 pip close-up: card [330, 170, 1530, 930] cut at 231.25
+ 231.03 pip close-up: card [330, 170, 1530, 930] cut at 231.25
+ 231.03 pip close-up: card [330, 170, 1530, 930] cut at 231.25
+ 231.03 pip close-up: card [330, 170, 1530, 930] cut at 231.25
+ 231.03 pip close-up: card [330, 170, 1530, 930] cut at 231.25
+ 231.03 pip close-up: card [330, 170, 1530, 930] cut at 231.25
+ 231.03 pip close-up: card [330, 170, 1530, 930] cut at 231.25
+ 231.03 pip close-up: card [330, 170, 1530, 930] cut at 231.25
+ 231.03 pip close-up: card [330, 170, 1530, 930] cut at 231.25
+ 231.03 pip close-up: card [330, 170, 1530, 930] cut at 231.25
+ 231.03 pip close-up: card [330, 170, 1530, 930] cut at 231.25
+ 231.03 pip close-up: card [330, 170, 1530, 930] cut at 231.25
+ 231.03 pip close-up: card [330, 170, 1530, 930] cut at 231.25
+ 231.03 pip close-up: card [330, 170, 1530, 930] cut at 231.25
+ 231.03 pip close-up: card [330, 170, 1530, 930] cut at 231.25
+ 231.03 pip close-up: card [330, 170, 1530, 930] cut at 231.25
+ 231.03 pip close-up: card [330, 170, 1530, 930] cut at 231.25
+ 231.03 pip close-up: card [330, 170, 1530, 930] cut at 231.25
+ 231.03 pip close-up: card [330, 170, 1530, 930] cut at 231.25
+ 231.03 pip close-up: card [330, 170, 1530, 930] cut at 231.25
+ 231.03 pip medium: card [330, 170, 1530, 930] cut at 231.25
+ 231.03 pip medium: card [330, 170, 1530, 930] cut at 231.25
+ 231.03 pip medium: card [330, 170, 1530, 930] cut at 231.25
+ 231.03 pip medium: card [330, 170, 1530, 930] cut at 231.25
+ 231.03 pip medium: card [330, 170, 1530, 930] cut at 231.25
+ 231.03 pip medium: card [330, 170, 1530, 930] cut at 231.25
+ 231.03 pip medium: card [330, 170, 1530, 930] cut at 231.25
+ 231.03 pip medium: card [330, 170, 1530, 930] cut at 231.25
+ 231.03 pip medium: card [330, 170, 1530, 930] cut at 231.25
+ 231.03 pip medium: card [330, 170, 1530, 930] cut at 231.25
+ 231.03 pip medium: card [330, 170, 1530, 930] cut at 231.25
+ 231.03 pip medium: card [330, 170, 1530, 930] cut at 231.25
+ 231.03 pip medium: card [330, 170, 1530, 930] cut at 231.25
+ 231.03 pip medium: card [330, 170, 1530, 930] cut at 231.25
+ 231.03 pip medium: card [330, 170, 1530, 930] cut at 231.25
+ 231.03 pip medium-wide: same as the shot before
+ 231.03 pip medium-wide: same as the shot before
+ 231.03 pip medium-wide: same as the shot before
+ 231.03 pip medium-wide: same as the shot before
+ 231.03 pip medium-wide: same as the shot before
+ 231.03 pip medium-wide: same as the shot before
+ 231.03 pip medium-wide: same as the shot before
+ 231.03 pip medium-wide: same as the shot before
+ 231.03 pip medium-wide: same as the shot before
+ 231.03 pip medium-wide: same as the shot before
+ 231.03 pip medium-wide: same as the shot before
+ 231.03 pip medium-wide: same as the shot before
+ 231.03 pip medium-wide: same as the shot before
+ 231.03 pip medium-wide: same as the shot before
+ 231.03 pip medium-wide: same as the shot before
+ 231.03 pip medium-wide: same as the shot before
+ 231.03 pip medium-wide: same as the shot before
+ 231.03 pip medium-wide: same as the shot before
+ 231.03 pip medium-wide: same as the shot before
+ 231.03 pip medium-wide: same as the shot before
+ 231.03 pip medium-wide: same as the shot before
+ 231.03 pip medium-wide: same as the shot before
+ 231.03 pip medium-wide: same as the shot before
+ 231.03 pip medium-wide: same as the shot before
+ 231.03 pip medium-wide: same as the shot before
+ 231.03 pip medium-wide: same as the shot before
+ 231.03 pip medium-wide: same as the shot before
+ 231.03 pip medium-wide: same as the shot before
+ 231.03 pip medium-wide: same as the shot before
+ 231.03 pip medium-wide: same as the shot before
+ 231.03 two-shot pip + basil: same as the shot before
+ 231.03 two-shot pip + momo: same as the shot before
+ 231.03 wide (closer): same as the shot before
+ 231.03 wide (closer): card [776, 70, 1144, 150] cut at 231.25
+ 231.03 wide (closer): same as the shot before
+ 231.03 wide (closer): card [776, 70, 1144, 150] cut at 231.25
+ 231.03 wide (closer): same as the shot before
+ 231.03 wide (closer): basil head cut at 231.25
+ 231.03 wide (closer): basil head cut at 231.25
+ 231.03 wide (closer): same as the shot before
+ 231.03 wide (closer): basil head cut at 231.25
+ 231.03 wide (closer): same as the shot before
+ 231.03 wide (closer): same as the shot before
+ 234.13 momo with the card: basil head cut at 234.25
+ 234.13 momo with the card: same as the shot before
+ 234.13 momo with the card: same as the shot before
+ 234.13 momo close-up: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo close-up: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo close-up: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo close-up: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo close-up: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo close-up: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo close-up: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo close-up: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo close-up: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo close-up: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo close-up: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo close-up: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo close-up: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo close-up: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo close-up: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo close-up: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo close-up: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo close-up: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo close-up: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo close-up: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo close-up: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo close-up: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo close-up: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo close-up: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo close-up: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo close-up: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo close-up: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo close-up: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo close-up: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo close-up: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo medium: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo medium: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo medium: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo medium: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo medium: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo medium: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo medium: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo medium: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo medium: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo medium: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo medium: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo medium: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo medium: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo medium: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo medium: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo medium-wide: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo medium-wide: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo medium-wide: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo medium-wide: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo medium-wide: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo medium-wide: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo medium-wide: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo medium-wide: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo medium-wide: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo medium-wide: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo medium-wide: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo medium-wide: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo medium-wide: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo medium-wide: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo medium-wide: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 momo medium-wide: same as the shot before
+ 234.13 momo medium-wide: same as the shot before
+ 234.13 momo medium-wide: same as the shot before
+ 234.13 momo medium-wide: same as the shot before
+ 234.13 momo medium-wide: same as the shot before
+ 234.13 momo medium-wide: same as the shot before
+ 234.13 momo medium-wide: same as the shot before
+ 234.13 momo medium-wide: same as the shot before
+ 234.13 momo medium-wide: same as the shot before
+ 234.13 momo medium-wide: same as the shot before
+ 234.13 momo medium-wide: same as the shot before
+ 234.13 momo medium-wide: same as the shot before
+ 234.13 momo medium-wide: same as the shot before
+ 234.13 momo medium-wide: same as the shot before
+ 234.13 momo medium-wide: same as the shot before
+ 234.13 momo with the panel: same as the shot before
+ 234.13 two-shot momo + basil: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 two-shot momo + basil: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 two-shot momo + basil: card [330, 170, 1530, 930] cut at 234.25
+ 234.13 two-shot momo + pip: momo head out at 234.25
+ 234.13 wide (closer): momo head out at 234.25
+ 234.13 wide (closer): same as the shot before
+ 234.13 wide (closer): momo head out at 234.25
+ 234.13 wide (closer): same as the shot before
+ 234.13 wide (closer): momo head out at 234.25
+ 234.13 wide (closer): momo head out at 234.25
+ 234.13 wide (closer): same as the shot before
+ 234.13 wide (closer): momo head out at 234.25
+ 234.13 wide (closer): same as the shot before
+ 234.13 wide (closer): momo head out at 234.25
+ 234.13 wide (closer): momo head out at 234.25
+ 234.13 wide (closer): same as the shot before
+ 234.13 wide (closer): momo head out at 234.25
+ 234.13 wide (closer): same as the shot before
+ 234.13 wide (closer): momo head out at 234.25
+ 234.13 wide (closer): momo head out at 234.25
+ 234.13 wide (closer): same as the shot before
+ 234.13 wide (closer): momo head out at 234.25
+ 234.13 wide (closer): basil head cut at 234.25
+ 234.13 wide (closer): momo head out at 234.25
+ 234.13 wide (closer): momo head out at 234.25
+ 234.13 wide (closer): same as the shot before
+ 234.13 wide (closer): momo head out at 234.25
+ 234.13 wide (closer): basil head cut at 234.25
+ 234.13 wide (closer): momo head out at 234.25
+ 234.13 wide (closer): momo head out at 234.25
+ 234.13 wide (closer): same as the shot before
+ 234.13 wide (closer): momo head out at 234.25
+ 234.13 wide (closer): same as the shot before
+ 234.13 wide (closer): momo head out at 234.25
+ 237.47 pip with the card: momo head cut at 237.5
+ 237.47 pip close-up: pip face under the HUD at 237.5
+ 237.47 pip close-up: pip face under the HUD at 237.5
+ 237.47 pip close-up: pip face under the HUD at 237.5
+ 237.47 pip close-up: pip face under the HUD at 237.5
+ 237.47 pip close-up: pip face under the HUD at 237.5
+ 237.47 pip close-up: pip face under the HUD at 237.5
+ 237.47 pip close-up: pip face under the HUD at 237.5
+ 237.47 pip close-up: pip face under the HUD at 237.5
+ 237.47 pip close-up: pip face under the HUD at 237.5
+ 237.47 pip close-up: pip face under the HUD at 237.5
+ 237.47 pip close-up: card [330, 170, 1530, 930] cut at 237.5
+ 237.47 pip close-up: card [330, 170, 1530, 930] cut at 237.5
+ 237.47 pip close-up: card [330, 170, 1530, 930] cut at 237.5
+ 237.47 pip close-up: card [330, 170, 1530, 930] cut at 237.5
+ 237.47 pip close-up: card [330, 170, 1530, 930] cut at 237.5
+ 237.47 pip close-up: card [330, 170, 1530, 930] cut at 237.5
+ 237.47 pip close-up: card [330, 170, 1530, 930] cut at 237.5
+ 237.47 pip close-up: card [330, 170, 1530, 930] cut at 237.5
+ 237.47 pip close-up: card [330, 170, 1530, 930] cut at 237.5
+ 237.47 pip close-up: card [330, 170, 1530, 930] cut at 237.5
+ 237.47 pip close-up: card [330, 170, 1530, 930] cut at 237.5
+ 237.47 pip close-up: card [330, 170, 1530, 930] cut at 237.5
+ 237.47 pip close-up: card [330, 170, 1530, 930] cut at 237.5
+ 237.47 pip close-up: card [330, 170, 1530, 930] cut at 237.5
+ 237.47 pip close-up: card [330, 170, 1530, 930] cut at 237.5
+ 237.47 pip close-up: card [330, 170, 1530, 930] cut at 237.5
+ 237.47 pip close-up: card [330, 170, 1530, 930] cut at 237.5
+ 237.47 pip close-up: card [330, 170, 1530, 930] cut at 237.5
+ 237.47 pip close-up: card [330, 170, 1530, 930] cut at 237.5
+ 237.47 pip close-up: card [330, 170, 1530, 930] cut at 237.5
+ 237.47 pip medium: card [330, 170, 1530, 930] cut at 237.5
+ 237.47 pip medium: card [330, 170, 1530, 930] cut at 237.5
+ 237.47 pip medium: card [330, 170, 1530, 930] cut at 237.5
+ 237.47 pip medium: card [330, 170, 1530, 930] cut at 237.5
+ 237.47 pip medium: card [330, 170, 1530, 930] cut at 237.5
+ 237.47 pip medium: card [330, 170, 1530, 930] cut at 237.5
+ 237.47 pip medium: card [330, 170, 1530, 930] cut at 237.5
+ 237.47 pip medium: card [330, 170, 1530, 930] cut at 237.5
+ 237.47 pip medium: card [330, 170, 1530, 930] cut at 237.5
+ 237.47 pip medium: card [330, 170, 1530, 930] cut at 237.5
+ 237.47 pip medium: card [330, 170, 1530, 930] cut at 237.5
+ 237.47 pip medium: card [330, 170, 1530, 930] cut at 237.5
+ 237.47 pip medium: card [330, 170, 1530, 930] cut at 237.5
+ 237.47 pip medium: card [330, 170, 1530, 930] cut at 237.5
+ 237.47 pip medium: card [330, 170, 1530, 930] cut at 237.5
+ 237.47 pip medium-wide: basil head cut at 237.5
+ 237.47 pip medium-wide: basil head cut at 237.5
+ 237.47 pip medium-wide: basil head cut at 237.5
+ 237.47 pip medium-wide: basil head cut at 237.5
+ 237.47 pip medium-wide: basil head cut at 237.5
+ 237.47 pip medium-wide: basil head cut at 237.5
+ 237.47 pip medium-wide: basil head cut at 237.5
+ 237.47 pip medium-wide: basil head cut at 237.5
+ 237.47 pip medium-wide: basil head cut at 237.5
+ 237.47 pip medium-wide: basil head cut at 237.5
+ 237.47 pip medium-wide: basil head cut at 237.5
+ 237.47 pip medium-wide: basil head cut at 237.5
+ 237.47 pip medium-wide: basil head cut at 237.5
+ 237.47 pip medium-wide: basil head cut at 237.5
+ 237.47 pip medium-wide: basil head cut at 237.5
+ 242.43 basil close-up: momo head cut at 242.5
+ 242.43 basil close-up: card [330, 170, 1530, 930] cut at 242.5
+ 242.43 basil close-up: card [330, 170, 1530, 930] cut at 242.5
+ 242.43 basil close-up: card [330, 170, 1530, 930] cut at 242.5
+ 242.43 basil close-up: card [330, 170, 1530, 930] cut at 242.5
+ 242.43 basil close-up: momo head cut at 242.5
+ 242.43 basil close-up: card [330, 170, 1530, 930] cut at 242.5
+ 242.43 basil close-up: card [330, 170, 1530, 930] cut at 242.5
+ 242.43 basil close-up: card [330, 170, 1530, 930] cut at 242.5
+ 242.43 basil close-up: card [330, 170, 1530, 930] cut at 242.5
+ 242.43 basil close-up: momo head cut at 242.5
+ 242.43 basil close-up: card [330, 170, 1530, 930] cut at 242.5
+ 242.43 basil close-up: card [330, 170, 1530, 930] cut at 242.5
+ 242.43 basil close-up: card [330, 170, 1530, 930] cut at 242.5
+ 242.43 basil close-up: card [330, 170, 1530, 930] cut at 242.5
+ 242.43 basil close-up: momo head cut at 242.5
+ 242.43 basil close-up: card [330, 170, 1530, 930] cut at 242.5
+ 242.43 basil close-up: card [330, 170, 1530, 930] cut at 242.5
+ 242.43 basil close-up: card [330, 170, 1530, 930] cut at 242.5
+ 242.43 basil close-up: card [330, 170, 1530, 930] cut at 242.5
+ 242.43 basil close-up: momo head cut at 242.5
+ 242.43 basil close-up: card [330, 170, 1530, 930] cut at 242.5
+ 242.43 basil close-up: card [330, 170, 1530, 930] cut at 242.5
+ 242.43 basil close-up: card [330, 170, 1530, 930] cut at 242.5
+ 242.43 basil close-up: card [330, 170, 1530, 930] cut at 242.5
+ 242.43 basil close-up: momo head cut at 242.5
+ 242.43 basil close-up: card [330, 170, 1530, 930] cut at 242.5
+ 242.43 basil close-up: card [330, 170, 1530, 930] cut at 242.5
+ 242.43 basil close-up: card [330, 170, 1530, 930] cut at 242.5
+ 242.43 basil close-up: card [330, 170, 1530, 930] cut at 242.5
+ 242.43 basil medium: card [330, 170, 1530, 930] cut at 242.5
+ 242.43 basil medium: card [330, 170, 1530, 930] cut at 242.5
+ 242.43 basil medium: momo head cut at 242.5
+ 242.43 basil medium: card [330, 170, 1530, 930] cut at 242.5
+ 242.43 basil medium: card [330, 170, 1530, 930] cut at 242.5
+ 242.43 basil medium: card [330, 170, 1530, 930] cut at 242.5
+ 242.43 basil medium: card [330, 170, 1530, 930] cut at 242.5
+ 242.43 basil medium: momo head cut at 242.5
+ 242.43 basil medium: card [330, 170, 1530, 930] cut at 242.5
+ 242.43 basil medium: card [330, 170, 1530, 930] cut at 242.5
+ 242.43 basil medium: card [330, 170, 1530, 930] cut at 242.5
+ 242.43 basil medium: card [330, 170, 1530, 930] cut at 242.5
+ 242.43 basil medium: momo head cut at 242.5
+ 242.43 basil medium: card [330, 170, 1530, 930] cut at 242.5
+ 242.43 basil medium: card [330, 170, 1530, 930] cut at 242.5
+ 242.43 basil medium-wide: card [330, 170, 1530, 930] cut at 242.5
+ 242.43 basil medium-wide: card [330, 170, 1530, 930] cut at 242.5
+ 242.43 basil medium-wide: momo head cut at 242.5
+ 242.43 basil medium-wide: card [330, 170, 1530, 930] cut at 242.5
+ 242.43 basil medium-wide: card [330, 170, 1530, 930] cut at 242.5
+ 242.43 basil medium-wide: card [330, 170, 1530, 930] cut at 242.5
+ 242.43 basil medium-wide: card [330, 170, 1530, 930] cut at 242.5
+ 242.43 basil medium-wide: momo head cut at 242.5
+ 242.43 basil medium-wide: card [330, 170, 1530, 930] cut at 242.5
+ 242.43 basil medium-wide: card [330, 170, 1530, 930] cut at 242.5
+ 242.43 basil medium-wide: card [330, 170, 1530, 930] cut at 242.5
+ 242.43 basil medium-wide: card [330, 170, 1530, 930] cut at 242.5
+ 242.43 basil medium-wide: momo head cut at 242.5
+ 242.43 basil medium-wide: card [330, 170, 1530, 930] cut at 242.5
+ 242.43 basil medium-wide: card [330, 170, 1530, 930] cut at 242.5
+ 245.27 pip close-up: pip face under the HUD at 245.5
+ 245.27 pip close-up: pip face under the HUD at 245.5
+ 245.27 pip close-up: pip face under the HUD at 245.5
+ 245.27 pip close-up: pip face under the HUD at 245.5
+ 245.27 pip close-up: pip face under the HUD at 245.5
+ 245.27 pip close-up: pip face under the HUD at 245.5
+ 245.27 pip close-up: pip face under the HUD at 245.5
+ 245.27 pip close-up: pip face under the HUD at 245.5
+ 245.27 pip close-up: pip face under the HUD at 245.5
+ 245.27 pip close-up: pip face under the HUD at 245.5
+ 245.27 pip close-up: card [330, 170, 1530, 930] cut at 245.5
+ 245.27 pip close-up: card [330, 170, 1530, 930] cut at 245.5
+ 245.27 pip close-up: card [330, 170, 1530, 930] cut at 245.5
+ 245.27 pip close-up: card [330, 170, 1530, 930] cut at 245.5
+ 245.27 pip close-up: card [330, 170, 1530, 930] cut at 245.5
+ 245.27 pip close-up: card [330, 170, 1530, 930] cut at 245.5
+ 245.27 pip close-up: card [330, 170, 1530, 930] cut at 245.5
+ 245.27 pip close-up: card [330, 170, 1530, 930] cut at 245.5
+ 245.27 pip close-up: card [330, 170, 1530, 930] cut at 245.5
+ 245.27 pip close-up: card [330, 170, 1530, 930] cut at 245.5
+ 245.27 pip close-up: card [330, 170, 1530, 930] cut at 245.5
+ 245.27 pip close-up: card [330, 170, 1530, 930] cut at 245.5
+ 245.27 pip close-up: card [330, 170, 1530, 930] cut at 245.5
+ 245.27 pip close-up: card [330, 170, 1530, 930] cut at 245.5
+ 245.27 pip close-up: card [330, 170, 1530, 930] cut at 245.5
+ 245.27 pip close-up: card [330, 170, 1530, 930] cut at 245.5
+ 245.27 pip close-up: card [330, 170, 1530, 930] cut at 245.5
+ 245.27 pip close-up: card [330, 170, 1530, 930] cut at 245.5
+ 245.27 pip close-up: card [330, 170, 1530, 930] cut at 245.5
+ 245.27 pip close-up: card [330, 170, 1530, 930] cut at 245.5
+ 245.27 pip medium: card [330, 170, 1530, 930] cut at 245.5
+ 245.27 pip medium: card [330, 170, 1530, 930] cut at 245.5
+ 245.27 pip medium: card [330, 170, 1530, 930] cut at 245.5
+ 245.27 pip medium: card [330, 170, 1530, 930] cut at 245.5
+ 245.27 pip medium: card [330, 170, 1530, 930] cut at 245.5
+ 245.27 pip medium: card [330, 170, 1530, 930] cut at 245.5
+ 245.27 pip medium: card [330, 170, 1530, 930] cut at 245.5
+ 245.27 pip medium: card [330, 170, 1530, 930] cut at 245.5
+ 245.27 pip medium: card [330, 170, 1530, 930] cut at 245.5
+ 245.27 pip medium: card [330, 170, 1530, 930] cut at 245.5
+ 245.27 pip medium: card [330, 170, 1530, 930] cut at 245.5
+ 245.27 pip medium: card [330, 170, 1530, 930] cut at 245.5
+ 245.27 pip medium: card [330, 170, 1530, 930] cut at 245.5
+ 245.27 pip medium: card [330, 170, 1530, 930] cut at 245.5
+ 245.27 pip medium: card [330, 170, 1530, 930] cut at 245.5
+ 245.27 pip medium-wide: basil head cut at 245.5
+ 245.27 pip medium-wide: basil head cut at 245.5
+ 245.27 pip medium-wide: basil head cut at 245.5
+ 245.27 pip medium-wide: basil head cut at 245.5
+ 245.27 pip medium-wide: basil head cut at 245.5
+ 245.27 pip medium-wide: basil head cut at 245.5
+ 245.27 pip medium-wide: basil head cut at 245.5
+ 245.27 pip medium-wide: basil head cut at 245.5
+ 245.27 pip medium-wide: basil head cut at 245.5
+ 245.27 pip medium-wide: basil head cut at 245.5
+ 245.27 pip medium-wide: basil head cut at 245.5
+ 245.27 pip medium-wide: basil head cut at 245.5
+ 245.27 pip medium-wide: basil head cut at 245.5
+ 245.27 pip medium-wide: basil head cut at 245.5
+ 245.27 pip medium-wide: basil head cut at 245.5
+ 249.10 with the card: the lcbike panel cut at 249.25
+ 249.10 with the card: the lcbike panel cut at 249.25
+ 249.10 with the card: the lcbike panel cut at 249.25
+ 249.10 the look-closer panel: card [776, 70, 1144, 150] cut at 249.25
+ 249.10 wide (closer): card [776, 70, 1144, 150] cut at 249.25
+ 249.10 wide (closer): card [776, 70, 1144, 150] cut at 249.25
+ 249.10 wide (closer): same as the shot before
+ 249.10 wide (closer): card [776, 70, 1144, 150] cut at 249.25
+ 249.10 wide (closer): same as the shot before
+ 254.13 basil with the sound-word: card [330, 170, 1530, 930] cut at 254.25
+ 254.13 basil with the sound-word: card [330, 170, 1530, 930] cut at 254.25
+ 254.13 basil with the sound-word: card [330, 170, 1530, 930] cut at 254.25
+ 254.13 basil close-up: momo head cut at 254.25
+ 254.13 basil close-up: card [330, 170, 1530, 930] cut at 254.25
+ 254.13 basil close-up: card [330, 170, 1530, 930] cut at 254.25
+ 254.13 basil close-up: card [330, 170, 1530, 930] cut at 254.25
+ 254.13 basil close-up: card [330, 170, 1530, 930] cut at 254.25
+ 254.13 basil close-up: momo head cut at 254.25
+ 254.13 basil close-up: card [330, 170, 1530, 930] cut at 254.25
+ 254.13 basil close-up: card [330, 170, 1530, 930] cut at 254.25
+ 254.13 basil close-up: card [330, 170, 1530, 930] cut at 254.25
+ 254.13 basil close-up: card [330, 170, 1530, 930] cut at 254.25
+ 254.13 basil close-up: momo head cut at 254.25
+ 254.13 basil close-up: card [330, 170, 1530, 930] cut at 254.25
+ 254.13 basil close-up: card [330, 170, 1530, 930] cut at 254.25
+ 254.13 basil close-up: card [330, 170, 1530, 930] cut at 254.25
+ 254.13 basil close-up: card [330, 170, 1530, 930] cut at 254.25
+ 254.13 basil close-up: momo head cut at 254.25
+ 254.13 basil close-up: card [330, 170, 1530, 930] cut at 254.25
+ 254.13 basil close-up: card [330, 170, 1530, 930] cut at 254.25
+ 254.13 basil close-up: card [330, 170, 1530, 930] cut at 254.25
+ 254.13 basil close-up: card [330, 170, 1530, 930] cut at 254.25
+ 254.13 basil close-up: momo head cut at 254.25
+ 254.13 basil close-up: card [330, 170, 1530, 930] cut at 254.25
+ 254.13 basil close-up: card [330, 170, 1530, 930] cut at 254.25
+ 254.13 basil close-up: card [330, 170, 1530, 930] cut at 254.25
+ 254.13 basil close-up: card [330, 170, 1530, 930] cut at 254.25
+ 254.13 basil close-up: momo head cut at 254.25
+ 254.13 basil close-up: card [330, 170, 1530, 930] cut at 254.25
+ 254.13 basil close-up: card [330, 170, 1530, 930] cut at 254.25
+ 254.13 basil close-up: card [330, 170, 1530, 930] cut at 254.25
+ 254.13 basil close-up: card [330, 170, 1530, 930] cut at 254.25
+ 254.13 basil medium: momo head cut at 254.25
+ 254.13 basil medium: card [330, 170, 1530, 930] cut at 254.25
+ 254.13 basil medium: momo head cut at 254.25
+ 254.13 basil medium: card [330, 170, 1530, 930] cut at 254.25
+ 254.13 basil medium: card [330, 170, 1530, 930] cut at 254.25
+ 254.13 basil medium: momo head cut at 254.25
+ 254.13 basil medium: card [330, 170, 1530, 930] cut at 254.25
+ 254.13 basil medium: momo head cut at 254.25
+ 254.13 basil medium: card [330, 170, 1530, 930] cut at 254.25
+ 254.13 basil medium: card [330, 170, 1530, 930] cut at 254.25
+ 254.13 basil medium: momo head cut at 254.25
+ 254.13 basil medium: card [330, 170, 1530, 930] cut at 254.25
+ 254.13 basil medium: momo head cut at 254.25
+ 254.13 basil medium: card [330, 170, 1530, 930] cut at 254.25
+ 254.13 basil medium: card [330, 170, 1530, 930] cut at 254.25
+ 254.13 basil medium-wide: card [330, 170, 1530, 930] cut at 254.25
+ 254.13 basil medium-wide: card [330, 170, 1530, 930] cut at 254.25
+ 254.13 basil medium-wide: momo head cut at 254.25
+ 254.13 basil medium-wide: card [330, 170, 1530, 930] cut at 254.25
+ 254.13 basil medium-wide: card [330, 170, 1530, 930] cut at 254.25
+ 254.13 basil medium-wide: card [330, 170, 1530, 930] cut at 254.25
+ 254.13 basil medium-wide: card [330, 170, 1530, 930] cut at 254.25
+ 254.13 basil medium-wide: momo head cut at 254.25
+ 254.13 basil medium-wide: card [330, 170, 1530, 930] cut at 254.25
+ 254.13 basil medium-wide: card [330, 170, 1530, 930] cut at 254.25
+ 254.13 basil medium-wide: card [330, 170, 1530, 930] cut at 254.25
+ 254.13 basil medium-wide: card [330, 170, 1530, 930] cut at 254.25
+ 254.13 basil medium-wide: momo head cut at 254.25
+ 254.13 basil medium-wide: card [330, 170, 1530, 930] cut at 254.25
+ 254.13 basil medium-wide: card [330, 170, 1530, 930] cut at 254.25
+ 293.25 basil with the card: pip head cut at 293.5
+ 293.25 basil with the card: pip head cut at 293.5
+ 293.25 basil with the card: same as the shot before
+ 293.25 basil close-up: momo head cut at 293.5
+ 295.03 basil close-up: same as the shot before
+ 295.03 basil close-up: same as the shot before
+ 295.03 basil close-up: momo head cut at 295.25
+ 295.03 basil close-up: same as the shot before
+ 295.03 basil close-up: same as the shot before
+ 295.03 basil close-up: words [381, 877, 469, 925] cut at 295.25
+ 295.03 basil close-up: words [381, 877, 469, 925] cut at 295.25
+ 295.03 basil close-up: momo head cut at 295.25
+ 295.03 basil close-up: words [381, 877, 469, 925] cut at 295.25
+ 295.03 basil close-up: words [381, 877, 469, 925] cut at 295.25
+ 295.03 basil close-up: card [396, 166, 1524, 258] cut at 295.25
+ 295.03 basil close-up: card [396, 166, 1524, 258] cut at 295.25
+ 295.03 basil close-up: momo head cut at 295.25
+ 295.03 basil close-up: card [396, 166, 1524, 258] cut at 295.25
+ 295.03 basil close-up: card [396, 166, 1524, 258] cut at 295.25
+ 295.03 basil close-up: same as the shot before
+ 295.03 basil close-up: same as the shot before
+ 295.03 basil close-up: momo head cut at 295.25
+ 295.03 basil close-up: same as the shot before
+ 295.03 basil close-up: same as the shot before
+ 295.03 basil close-up: momo head cut at 295.75
+ 295.03 basil close-up: momo head cut at 295.75
+ 295.03 basil close-up: momo head cut at 295.25
+ 295.03 basil close-up: momo head cut at 295.75
+ 295.03 basil close-up: momo head cut at 295.75
+ 295.03 basil close-up: card [396, 166, 1524, 258] cut at 295.25
+ 295.03 basil close-up: card [396, 166, 1524, 258] cut at 295.25
+ 295.03 basil close-up: momo head cut at 295.25
+ 295.03 basil close-up: card [396, 166, 1524, 258] cut at 295.25
+ 295.03 basil close-up: card [396, 166, 1524, 258] cut at 295.25
+ 295.03 basil medium: momo head cut at 295.25
+ 295.03 basil medium: momo head cut at 295.25
+ 295.03 basil medium: momo face under the HUD at 295.25
+ 295.03 basil medium: momo head cut at 295.25
+ 295.03 basil medium: momo head cut at 295.25
+ 295.03 basil medium: momo head cut at 295.25
+ 295.03 basil medium: momo head cut at 295.25
+ 295.03 basil medium: momo face under the HUD at 295.25
+ 295.03 basil medium: momo head cut at 295.25
+ 295.03 basil medium: momo head cut at 295.25
+ 295.03 basil medium: momo head cut at 295.25
+ 295.03 basil medium: momo head cut at 295.25
+ 295.03 basil medium: card [396, 166, 1524, 258] cut at 295.25
+ 295.03 basil medium: momo head cut at 295.25
+ 295.03 basil medium: momo head cut at 295.25
+ 295.03 basil medium-wide: momo face under the HUD at 295.25
+ 295.03 basil medium-wide: momo face under the HUD at 295.25
+ 295.03 basil medium-wide: momo face under the HUD at 295.25
+ 295.03 basil medium-wide: momo face under the HUD at 295.25
+ 295.03 basil medium-wide: momo face under the HUD at 295.25
+ 295.03 basil medium-wide: momo face under the HUD at 295.25
+ 295.03 basil medium-wide: momo face under the HUD at 295.25
+ 295.03 basil medium-wide: momo face under the HUD at 295.25
+ 295.03 basil medium-wide: momo face under the HUD at 295.25
+ 295.03 basil medium-wide: momo face under the HUD at 295.25
+ 295.03 basil medium-wide: card [396, 166, 1524, 258] cut at 295.25
+ 295.03 basil medium-wide: card [396, 166, 1524, 258] cut at 295.25
+ 295.03 basil medium-wide: words [387, 147, 565, 176] cut at 295.25
+ 295.03 basil medium-wide: card [396, 166, 1524, 258] cut at 295.25
+ 295.03 basil medium-wide: card [396, 166, 1524, 258] cut at 295.25
+ 295.03 basil medium-wide: card [1624, 654, 1761, 836] cut at 295.25
+ 295.03 basil medium-wide: card [1624, 654, 1761, 836] cut at 295.25
+ 295.03 basil medium-wide: card [1624, 654, 1761, 836] cut at 295.25
+ 295.03 basil medium-wide: card [1624, 654, 1761, 836] cut at 295.25
+ 295.03 basil medium-wide: card [1624, 654, 1761, 836] cut at 295.25
+ 295.03 basil medium-wide: card [1624, 654, 1761, 836] cut at 295.25
+ 295.03 basil medium-wide: card [1624, 654, 1761, 836] cut at 295.25
+ 295.03 basil medium-wide: card [1624, 654, 1761, 836] cut at 295.25
+ 295.03 basil medium-wide: card [1624, 654, 1761, 836] cut at 295.25
+ 295.03 basil medium-wide: card [1624, 654, 1761, 836] cut at 295.25
+ 295.03 basil medium-wide: card [1624, 654, 1761, 836] cut at 295.25
+ 295.03 basil medium-wide: card [1624, 654, 1761, 836] cut at 295.25
+ 295.03 basil medium-wide: card [1624, 654, 1761, 836] cut at 295.25
+ 295.03 basil medium-wide: card [1624, 654, 1761, 836] cut at 295.25
+ 295.03 basil medium-wide: card [1624, 654, 1761, 836] cut at 295.25
+ 295.03 two-shot basil + momo: momo face under the HUD at 295.25
+ 295.03 two-shot basil + momo: card [1624, 654, 1761, 836] cut at 295.25
+ 295.03 two-shot basil + pip: basil head out at 295.25
+ 295.03 wide (closer): pip head cut at 295.25
+ 298.23 momo with the card: basil head cut at 298.25
+ 303.73 pip with the card: words [1541, 890, 1608, 906] cut at 303.75
+ 303.73 pip with the card: basil head cut at 303.75
+ 303.73 pip with the card: basil head cut at 303.75
+ 303.73 pip close-up: card [822, 311, 1098, 676] cut at 304
+ 303.73 pip close-up: card [822, 311, 1098, 676] cut at 304
+ 303.73 pip close-up: card [822, 311, 1098, 676] cut at 304
+ 303.73 pip close-up: card [822, 311, 1098, 676] cut at 304
+ 303.73 pip close-up: card [822, 311, 1098, 676] cut at 304
+ 303.73 pip close-up: card [822, 311, 1098, 676] cut at 304
+ 303.73 pip close-up: card [822, 311, 1098, 676] cut at 304
+ 303.73 pip close-up: card [822, 311, 1098, 676] cut at 304
+ 303.73 pip close-up: card [822, 311, 1098, 676] cut at 304
+ 303.73 pip close-up: card [822, 311, 1098, 676] cut at 304
+ 303.73 pip close-up: card [822, 311, 1098, 676] cut at 304
+ 303.73 pip close-up: card [822, 311, 1098, 676] cut at 304
+ 303.73 pip close-up: card [822, 311, 1098, 676] cut at 304
+ 303.73 pip close-up: card [822, 311, 1098, 676] cut at 304
+ 303.73 pip close-up: card [822, 311, 1098, 676] cut at 304
+ 303.73 pip close-up: card [822, 311, 1098, 676] cut at 304
+ 303.73 pip close-up: card [822, 311, 1098, 676] cut at 304
+ 303.73 pip close-up: card [822, 311, 1098, 676] cut at 304
+ 303.73 pip close-up: card [822, 311, 1098, 676] cut at 304
+ 303.73 pip close-up: card [822, 311, 1098, 676] cut at 304
+ 303.73 pip close-up: card [822, 311, 1098, 676] cut at 304
+ 303.73 pip close-up: card [822, 311, 1098, 676] cut at 304
+ 303.73 pip close-up: card [822, 311, 1098, 676] cut at 304
+ 303.73 pip close-up: card [822, 311, 1098, 676] cut at 304
+ 303.73 pip close-up: card [822, 311, 1098, 676] cut at 304
+ 303.73 pip close-up: card [822, 311, 1098, 676] cut at 304
+ 303.73 pip close-up: card [822, 311, 1098, 676] cut at 304
+ 303.73 pip close-up: card [822, 311, 1098, 676] cut at 304
+ 303.73 pip close-up: card [822, 311, 1098, 676] cut at 304
+ 303.73 pip close-up: card [822, 311, 1098, 676] cut at 304
+ 303.73 pip medium: basil head cut at 303.75
+ 303.73 pip medium: basil head cut at 303.75
+ 303.73 pip medium: basil head cut at 303.75
+ 303.73 pip medium: basil head cut at 303.75
+ 303.73 pip medium: basil head cut at 303.75
+ 303.73 pip medium: basil head cut at 303.75
+ 303.73 pip medium: basil head cut at 303.75
+ 303.73 pip medium: basil head cut at 303.75
+ 303.73 pip medium: basil head cut at 303.75
+ 303.73 pip medium: basil head cut at 303.75
+ 303.73 pip medium: basil head cut at 303.75
+ 303.73 pip medium: basil head cut at 303.75
+ 303.73 pip medium: basil head cut at 303.75
+ 303.73 pip medium: basil head cut at 303.75
+ 303.73 pip medium: basil head cut at 303.75
+ 303.73 pip medium-wide: basil head cut at 303.75
+ 303.73 pip medium-wide: basil head cut at 303.75
+ 303.73 pip medium-wide: basil head cut at 303.75
+ 303.73 pip medium-wide: basil head cut at 303.75
+ 303.73 pip medium-wide: basil head cut at 303.75
+ 303.73 pip medium-wide: basil head cut at 303.75
+ 303.73 pip medium-wide: basil head cut at 303.75
+ 303.73 pip medium-wide: basil head cut at 303.75
+ 303.73 pip medium-wide: basil head cut at 303.75
+ 303.73 pip medium-wide: basil head cut at 303.75
+ 303.73 pip medium-wide: basil head cut at 303.75
+ 303.73 pip medium-wide: basil head cut at 303.75
+ 303.73 pip medium-wide: basil head cut at 303.75
+ 303.73 pip medium-wide: basil head cut at 303.75
+ 303.73 pip medium-wide: basil head cut at 303.75
+ 318.03 pip close-up: card [260, 170, 1460, 830] cut at 318.25
+ 318.03 pip close-up: card [260, 170, 1460, 830] cut at 318.25
+ 318.03 pip close-up: card [260, 170, 1460, 830] cut at 318.25
+ 318.03 pip close-up: card [260, 170, 1460, 830] cut at 318.25
+ 318.03 pip close-up: card [260, 170, 1460, 830] cut at 318.25
+ 318.03 pip close-up: card [260, 170, 1460, 830] cut at 318.25
+ 318.03 pip close-up: card [260, 170, 1460, 830] cut at 318.25
+ 318.03 pip close-up: card [260, 170, 1460, 830] cut at 318.25
+ 318.03 pip close-up: card [260, 170, 1460, 830] cut at 318.25
+ 318.03 pip close-up: card [260, 170, 1460, 830] cut at 318.25
+ 318.03 pip close-up: card [260, 170, 1460, 830] cut at 318.25
+ 318.03 pip close-up: card [260, 170, 1460, 830] cut at 318.25
+ 318.03 pip close-up: card [260, 170, 1460, 830] cut at 318.25
+ 318.03 pip close-up: card [260, 170, 1460, 830] cut at 318.25
+ 318.03 pip close-up: card [260, 170, 1460, 830] cut at 318.25
+ 318.03 pip close-up: card [260, 170, 1460, 830] cut at 318.25
+ 318.03 pip close-up: card [260, 170, 1460, 830] cut at 318.25
+ 318.03 pip close-up: card [260, 170, 1460, 830] cut at 318.25
+ 318.03 pip close-up: card [260, 170, 1460, 830] cut at 318.25
+ 318.03 pip close-up: card [260, 170, 1460, 830] cut at 318.25
+ 318.03 pip close-up: card [260, 170, 1460, 830] cut at 318.25
+ 318.03 pip close-up: card [260, 170, 1460, 830] cut at 318.25
+ 318.03 pip close-up: card [260, 170, 1460, 830] cut at 318.25
+ 318.03 pip close-up: card [260, 170, 1460, 830] cut at 318.25
+ 318.03 pip close-up: card [260, 170, 1460, 830] cut at 318.25
+ 318.03 pip close-up: card [260, 170, 1460, 830] cut at 318.25
+ 318.03 pip close-up: card [260, 170, 1460, 830] cut at 318.25
+ 318.03 pip close-up: card [260, 170, 1460, 830] cut at 318.25
+ 318.03 pip close-up: card [260, 170, 1460, 830] cut at 318.25
+ 318.03 pip close-up: card [260, 170, 1460, 830] cut at 318.25
+ 318.03 pip medium: basil head cut at 318.25
+ 318.03 pip medium: basil head cut at 318.25
+ 318.03 pip medium: basil head cut at 318.25
+ 318.03 pip medium: basil head cut at 318.25
+ 318.03 pip medium: basil head cut at 318.25
+ 318.03 pip medium: basil head cut at 318.25
+ 318.03 pip medium: basil head cut at 318.25
+ 318.03 pip medium: basil head cut at 318.25
+ 318.03 pip medium: basil head cut at 318.25
+ 318.03 pip medium: basil head cut at 318.25
+ 318.03 pip medium: basil head cut at 318.25
+ 318.03 pip medium: basil head cut at 318.25
+ 318.03 pip medium: basil head cut at 318.25
+ 318.03 pip medium: basil head cut at 318.25
+ 318.03 pip medium: basil head cut at 318.25
+ 318.03 pip medium-wide: basil head cut at 318.25
+ 318.03 pip medium-wide: basil head cut at 318.25
+ 318.03 pip medium-wide: basil head cut at 318.25
+ 318.03 pip medium-wide: basil head cut at 318.25
+ 318.03 pip medium-wide: basil head cut at 318.25
+ 318.03 pip medium-wide: basil head cut at 318.25
+ 318.03 pip medium-wide: basil head cut at 318.25
+ 318.03 pip medium-wide: basil head cut at 318.25
+ 318.03 pip medium-wide: basil head cut at 318.25
+ 318.03 pip medium-wide: basil head cut at 318.25
+ 318.03 pip medium-wide: basil head cut at 318.25
+ 318.03 pip medium-wide: basil head cut at 318.25
+ 318.03 pip medium-wide: basil head cut at 318.25
+ 318.03 pip medium-wide: basil head cut at 318.25
+ 318.03 pip medium-wide: basil head cut at 318.25
+ 320.80 group: same as the shot before
+ 320.80 wide (closer): pip head cut at 321
+ 320.80 wide (closer): pip head cut at 321
+ 320.80 wide (closer): same as the shot before
+ 320.80 wide (closer): words [1541, 890, 1608, 906] cut at 321
+ 320.80 wide (closer): same as the shot before
+ 320.80 wide (closer): pip head cut at 321
+ 320.80 wide (closer): pip head cut at 321
+ 320.80 wide (closer): card [240, 303, 800, 697] cut at 322
+ 320.80 wide (closer): words [1541, 890, 1608, 906] cut at 321
+ 320.80 wide (closer): card [240, 303, 800, 697] cut at 322
+ 320.80 wide (closer): pip head cut at 321
+ 320.80 wide (closer): pip head cut at 321
+ 320.80 wide (closer): same as the shot before
+ 320.80 wide (closer): words [1541, 890, 1608, 906] cut at 321
+ 320.80 wide (closer): same as the shot before
+ 320.80 wide (closer): pip head cut at 321
+ 320.80 wide (closer): words [1541, 890, 1608, 906] cut at 321
+ 320.80 wide (closer): same as the shot before
+ 320.80 wide (closer): card [960, 303, 1520, 697] cut at 322
+ 320.80 wide (closer): basil head cut at 321
+ 320.80 wide (closer): pip head cut at 321
+ 320.80 wide (closer): words [1541, 890, 1608, 906] cut at 321
+ 320.80 wide (closer): card [240, 303, 800, 697] cut at 322
+ 320.80 wide (closer): card [960, 303, 1520, 697] cut at 322
+ 320.80 wide (closer): basil head cut at 321
+ 320.80 wide (closer): pip head cut at 321
+ 320.80 wide (closer): words [1541, 890, 1608, 906] cut at 321
+ 320.80 wide (closer): same as the shot before
+ 320.80 wide (closer): card [960, 303, 1520, 697] cut at 322
+ 320.80 wide (closer): same as the shot before
+ 334.50 momo with the card: basil head cut at 334.5
+ 334.50 momo with the card: basil head cut at 334.5
+ 336.67 basil with the card: pip face under the HUD at 339.5
+ 339.97 basil close-up: pip head cut at 340
+ 339.97 basil close-up: basil face under the HUD at 340
+ 339.97 basil close-up: pip head cut at 340
+ 339.97 basil close-up: pip face under the HUD at 340
+ 339.97 basil close-up: pip face under the HUD at 340
+ 339.97 basil close-up: pip head cut at 340
+ 339.97 basil close-up: basil face under the HUD at 340
+ 339.97 basil close-up: pip head cut at 340
+ 339.97 basil close-up: pip face under the HUD at 340
+ 339.97 basil close-up: pip face under the HUD at 340
+ 339.97 basil close-up: pip head cut at 340
+ 339.97 basil close-up: basil face under the HUD at 340.25
+ 339.97 basil close-up: pip head cut at 340
+ 339.97 basil close-up: pip face under the HUD at 340.25
+ 339.97 basil close-up: pip face under the HUD at 340.25
+ 339.97 basil close-up: pip head cut at 340
+ 339.97 basil close-up: same as the shot before
+ 339.97 basil close-up: pip head cut at 340
+ 339.97 basil close-up: same as the shot before
+ 339.97 basil close-up: same as the shot before
+ 339.97 basil close-up: pip head cut at 340
+ 339.97 basil close-up: same as the shot before
+ 339.97 basil close-up: pip head cut at 340
+ 339.97 basil close-up: same as the shot before
+ 339.97 basil close-up: same as the shot before
+ 339.97 basil close-up: pip head cut at 340
+ 339.97 basil close-up: same as the shot before
+ 339.97 basil close-up: pip head cut at 340
+ 339.97 basil close-up: same as the shot before
+ 339.97 basil close-up: same as the shot before
+ 339.97 basil medium: pip head cut at 340
+ 339.97 basil medium: same as the shot before
+ 339.97 basil medium: pip head cut at 340
+ 339.97 basil medium: same as the shot before
+ 339.97 basil medium: same as the shot before
+ 339.97 basil medium: pip head cut at 340
+ 339.97 basil medium: same as the shot before
+ 339.97 basil medium: pip head cut at 340
+ 339.97 basil medium: same as the shot before
+ 339.97 basil medium: same as the shot before
+ 339.97 basil medium: pip head cut at 340
+ 339.97 basil medium: same as the shot before
+ 339.97 basil medium: pip head cut at 340
+ 339.97 basil medium: same as the shot before
+ 339.97 basil medium: same as the shot before
+ 339.97 basil medium-wide: momo head cut at 340
+ 339.97 basil medium-wide: same as the shot before
+ 339.97 basil medium-wide: pip head cut at 340
+ 339.97 basil medium-wide: same as the shot before
+ 339.97 basil medium-wide: same as the shot before
+ 339.97 basil medium-wide: momo head cut at 340
+ 339.97 basil medium-wide: same as the shot before
+ 339.97 basil medium-wide: pip head cut at 340
+ 339.97 basil medium-wide: same as the shot before
+ 339.97 basil medium-wide: same as the shot before
+ 339.97 basil medium-wide: momo head cut at 340
+ 339.97 basil medium-wide: same as the shot before
+ 339.97 basil medium-wide: pip head cut at 340
+ 339.97 basil medium-wide: same as the shot before
+ 339.97 basil medium-wide: same as the shot before
+ 339.97 basil medium-wide: card [1563, 315, 1757, 525] cut at 340.5
+ 339.97 basil medium-wide: momo head cut at 340
+ 339.97 basil medium-wide: pip head cut at 340
+ 339.97 basil medium-wide: momo head cut at 340
+ 339.97 basil medium-wide: momo head cut at 340
+ 339.97 basil medium-wide: card [1563, 315, 1757, 525] cut at 340.5
+ 339.97 basil medium-wide: momo head cut at 340
+ 339.97 basil medium-wide: pip head cut at 340
+ 339.97 basil medium-wide: momo head cut at 340
+ 339.97 basil medium-wide: momo head cut at 340
+ 339.97 basil medium-wide: card [1563, 315, 1757, 525] cut at 340.5
+ 339.97 basil medium-wide: momo head cut at 340
+ 339.97 basil medium-wide: pip head cut at 340
+ 339.97 basil medium-wide: momo head cut at 340
+ 339.97 basil medium-wide: momo head cut at 340
+ 339.97 two-shot basil + pip: same as the shot before
+ 339.97 two-shot basil + pip: same as the shot before
+ 339.97 two-shot basil + pip: same as the shot before
+ 339.97 two-shot basil + momo: pip head cut at 340
+ 339.97 two-shot basil + momo: pip head cut at 340
+ 339.97 wide (closer): pip head cut at 340.5
+ 339.97 wide (closer): momo head cut at 340
+ 339.97 wide (closer): pip head cut at 340
+ 339.97 wide (closer): momo head cut at 340
+ 339.97 wide (closer): pip head cut at 340
+ 339.97 wide (closer): pip head cut at 340.5
+ 339.97 wide (closer): momo head cut at 340
+ 339.97 wide (closer): pip head cut at 340
+ 339.97 wide (closer): momo head cut at 340
+ 339.97 wide (closer): pip head cut at 340
+ 339.97 wide (closer): pip head cut at 340.5
+ 339.97 wide (closer): momo head cut at 340
+ 339.97 wide (closer): pip head cut at 340
+ 339.97 wide (closer): momo head cut at 340
+ 339.97 wide (closer): pip head cut at 340
+ 339.97 wide (closer): pip head cut at 340
+ 339.97 wide (closer): momo head cut at 340
+ 339.97 wide (closer): pip head cut at 340
+ 339.97 wide (closer): words [474, 48, 1459, 365] cut at 341.5
+ 339.97 wide (closer): pip head cut at 340.25
+ 339.97 wide (closer): pip head cut at 340
+ 339.97 wide (closer): momo head cut at 340
+ 339.97 wide (closer): pip head cut at 340
+ 339.97 wide (closer): words [474, 48, 1459, 365] cut at 341.5
+ 339.97 wide (closer): pip head cut at 340.25
+ 339.97 wide (closer): pip head cut at 340
+ 339.97 wide (closer): momo head cut at 340
+ 339.97 wide (closer): pip head cut at 340
+ 339.97 wide (closer): same as the shot before
+ 339.97 wide (closer): pip head cut at 340.25
+ 349.87 with the card: the inbasil panel cut at 350
+ 349.87 with the card: the inbasil panel cut at 350
+ 349.87 with the card: the inbasil panel cut at 350
+ 349.87 the look-closer panel: card [776, 70, 1144, 150] cut at 350
+ 349.87 wide (closer): card [776, 70, 1144, 150] cut at 350
+ 349.87 wide (closer): card [776, 70, 1144, 150] cut at 350
+ 349.87 wide (closer): card [776, 70, 1144, 150] cut at 350
+ 349.87 wide (closer): card [776, 70, 1144, 150] cut at 350
+ 349.87 wide (closer): card [776, 70, 1144, 150] cut at 350
+ 354.77 with the card: the inbasil panel cut at 355
+ 354.77 with the card: the inbasil panel cut at 355
+ 354.77 with the card: same as the shot before
+ 354.77 the look-closer panel: same as the shot before
+ 354.77 wide (closer): same as the shot before
+ 354.77 wide (closer): same as the shot before
+ 354.77 wide (closer): same as the shot before
+ 354.77 wide (closer): card [776, 70, 1144, 150] cut at 355
+ 354.77 wide (closer): card [776, 70, 1144, 150] cut at 355
+ 354.77 wide (closer): same as the shot before
+ 354.77 wide (closer): same as the shot before
+ 354.77 wide (closer): same as the shot before
+ 370.93 basil with the card: card [615, 161, 1685, 797] cut at 371
+ 370.93 basil with the card: card [615, 161, 1685, 797] cut at 371
+ 370.93 basil with the card: card [615, 161, 1685, 797] cut at 371
+ 370.93 basil close-up: words [684, 718, 1256, 760] cut at 371
+ 370.93 basil close-up: words [684, 718, 1256, 760] cut at 371
+ 370.93 basil close-up: basil head out at 371
+ 370.93 basil close-up: words [684, 718, 1256, 760] cut at 371
+ 370.93 basil close-up: words [684, 718, 1256, 760] cut at 371
+ 370.93 basil close-up: words [684, 718, 1256, 760] cut at 371
+ 370.93 basil close-up: words [684, 718, 1256, 760] cut at 371
+ 370.93 basil close-up: basil head out at 371
+ 370.93 basil close-up: words [684, 718, 1256, 760] cut at 371
+ 370.93 basil close-up: words [684, 718, 1256, 760] cut at 371
+ 370.93 basil close-up: words [684, 718, 1256, 760] cut at 371
+ 370.93 basil close-up: words [684, 718, 1256, 760] cut at 371
+ 370.93 basil close-up: basil head out at 371
+ 370.93 basil close-up: words [684, 718, 1256, 760] cut at 371
+ 370.93 basil close-up: words [684, 718, 1256, 760] cut at 371
+ 370.93 basil close-up: card [615, 161, 1685, 797] cut at 371
+ 370.93 basil close-up: card [615, 161, 1685, 797] cut at 371
+ 370.93 basil close-up: card [615, 161, 1685, 797] cut at 371
+ 370.93 basil close-up: card [615, 161, 1685, 797] cut at 371
+ 370.93 basil close-up: card [615, 161, 1685, 797] cut at 371
+ 370.93 basil close-up: card [615, 161, 1685, 797] cut at 371
+ 370.93 basil close-up: card [615, 161, 1685, 797] cut at 371
+ 370.93 basil close-up: card [615, 161, 1685, 797] cut at 371
+ 370.93 basil close-up: card [615, 161, 1685, 797] cut at 371
+ 370.93 basil close-up: card [615, 161, 1685, 797] cut at 371
+ 370.93 basil close-up: card [615, 161, 1685, 797] cut at 371
+ 370.93 basil close-up: card [615, 161, 1685, 797] cut at 371
+ 370.93 basil close-up: card [615, 161, 1685, 797] cut at 371
+ 370.93 basil close-up: card [615, 161, 1685, 797] cut at 371
+ 370.93 basil close-up: card [615, 161, 1685, 797] cut at 371
+ 370.93 basil medium: card [615, 161, 1685, 797] cut at 371
+ 370.93 basil medium: card [615, 161, 1685, 797] cut at 371
+ 370.93 basil medium: card [615, 161, 1685, 797] cut at 371
+ 370.93 basil medium: card [615, 161, 1685, 797] cut at 371
+ 370.93 basil medium: card [615, 161, 1685, 797] cut at 371
+ 370.93 basil medium: card [615, 161, 1685, 797] cut at 371
+ 370.93 basil medium: card [615, 161, 1685, 797] cut at 371
+ 370.93 basil medium: card [615, 161, 1685, 797] cut at 371
+ 370.93 basil medium: card [615, 161, 1685, 797] cut at 371
+ 370.93 basil medium: card [615, 161, 1685, 797] cut at 371
+ 370.93 basil medium: card [615, 161, 1685, 797] cut at 371
+ 370.93 basil medium: card [615, 161, 1685, 797] cut at 371
+ 370.93 basil medium: card [615, 161, 1685, 797] cut at 371
+ 370.93 basil medium: card [615, 161, 1685, 797] cut at 371
+ 370.93 basil medium: card [615, 161, 1685, 797] cut at 371
+ 370.93 basil medium-wide: card [615, 161, 1685, 797] cut at 371
+ 370.93 basil medium-wide: card [615, 161, 1685, 797] cut at 371
+ 370.93 basil medium-wide: card [615, 161, 1685, 797] cut at 371
+ 370.93 basil medium-wide: card [615, 161, 1685, 797] cut at 371
+ 370.93 basil medium-wide: card [615, 161, 1685, 797] cut at 371
+ 370.93 basil medium-wide: card [615, 161, 1685, 797] cut at 371
+ 370.93 basil medium-wide: card [615, 161, 1685, 797] cut at 371
+ 370.93 basil medium-wide: card [615, 161, 1685, 797] cut at 371
+ 370.93 basil medium-wide: card [615, 161, 1685, 797] cut at 371
+ 370.93 basil medium-wide: card [615, 161, 1685, 797] cut at 371
+ 370.93 basil medium-wide: card [615, 161, 1685, 797] cut at 371
+ 370.93 basil medium-wide: card [615, 161, 1685, 797] cut at 371
+ 370.93 basil medium-wide: card [615, 161, 1685, 797] cut at 371
+ 370.93 basil medium-wide: card [615, 161, 1685, 797] cut at 371
+ 370.93 basil medium-wide: card [615, 161, 1685, 797] cut at 371
+ 370.93 basil medium-wide: words [726, 151, 1213, 200] cut at 371
+ 370.93 basil medium-wide: words [726, 151, 1213, 200] cut at 371
+ 370.93 basil medium-wide: words [726, 151, 1213, 200] cut at 371
+ 370.93 basil medium-wide: words [726, 151, 1213, 200] cut at 371
+ 370.93 basil medium-wide: words [726, 151, 1213, 200] cut at 371
+ 370.93 basil medium-wide: words [726, 151, 1213, 200] cut at 371
+ 370.93 basil medium-wide: words [726, 151, 1213, 200] cut at 371
+ 370.93 basil medium-wide: words [726, 151, 1213, 200] cut at 371
+ 370.93 basil medium-wide: words [726, 151, 1213, 200] cut at 371
+ 370.93 basil medium-wide: words [726, 151, 1213, 200] cut at 371
+ 370.93 basil medium-wide: words [726, 151, 1213, 200] cut at 371
+ 370.93 basil medium-wide: words [726, 151, 1213, 200] cut at 371
+ 370.93 basil medium-wide: words [726, 151, 1213, 200] cut at 371
+ 370.93 basil medium-wide: words [726, 151, 1213, 200] cut at 371
+ 370.93 basil medium-wide: words [726, 151, 1213, 200] cut at 371
+ 370.93 group: card [615, 161, 1685, 797] cut at 371
+ 370.93 group: card [615, 161, 1685, 797] cut at 371
+ 370.93 group: card [615, 161, 1685, 797] cut at 371
+ 370.93 wide (closer): basil head out at 371
+ 370.93 wide (closer): basil head out at 371
+ 370.93 wide (closer): basil head out at 371
+ 370.93 wide (closer): card [615, 161, 1685, 797] cut at 371
+ 370.93 wide (closer): basil head out at 371
+ 370.93 wide (closer): basil head out at 371
+ 370.93 wide (closer): basil head out at 371
+ 370.93 wide (closer): basil head out at 371
+ 370.93 wide (closer): card [615, 161, 1685, 797] cut at 371
+ 370.93 wide (closer): basil head out at 371
+ 370.93 wide (closer): basil head out at 371
+ 370.93 wide (closer): basil head out at 371
+ 370.93 wide (closer): basil head out at 371
+ 370.93 wide (closer): card [615, 161, 1685, 797] cut at 371
+ 370.93 wide (closer): basil head out at 371
+ 370.93 wide (closer): basil head out at 371
+ 370.93 wide (closer): basil head out at 371
+ 370.93 wide (closer): basil head out at 371
+ 370.93 wide (closer): card [615, 161, 1685, 797] cut at 371
+ 370.93 wide (closer): basil head out at 371
+ 370.93 wide (closer): basil head out at 371
+ 370.93 wide (closer): basil head out at 371
+ 370.93 wide (closer): basil head out at 371
+ 370.93 wide (closer): card [615, 161, 1685, 797] cut at 371
+ 370.93 wide (closer): basil head out at 371
+ 370.93 wide (closer): basil head out at 371
+ 370.93 wide (closer): basil head out at 371
+ 370.93 wide (closer): basil head out at 371
+ 370.93 wide (closer): card [615, 161, 1685, 797] cut at 371
+ 370.93 wide (closer): basil head out at 371
+ 370.93 wide: same as the shot before
+ 386.62 with the card: momo head cut at 386.75
+ 386.62 wide (closer): pip head cut at 386.75
+ 386.62 wide (closer): pip head cut at 386.75
+ 386.62 wide (closer): momo head cut at 386.75
+ 386.62 wide (closer): pip head cut at 388.25
+ 390.13 with the card: same as the shot before
+ 390.13 the sound-word: pip head cut at 390.25
+ 390.13 the sound-word: pip head cut at 390.25
+ 390.13 the sound-word: pip head cut at 390.25
+ 390.13 wide (closer): pip head cut at 390.25
+ 390.13 wide (closer): pip head cut at 390.25
+ 390.13 wide (closer): same as the shot before
+ 390.13 wide (closer): pip head cut at 390.25
+ 390.13 wide (closer): same as the shot before
+ 390.13 wide (closer): pip head cut at 390.25
+ 390.13 wide (closer): pip head cut at 390.25
+ 390.13 wide (closer): same as the shot before
+ 390.13 wide (closer): pip head cut at 390.25
+ 390.13 wide (closer): same as the shot before
+ 390.13 wide (closer): pip head cut at 390.25
+ 390.13 wide (closer): pip head cut at 390.25
+ 390.13 wide (closer): same as the shot before
+ 390.13 wide (closer): pip head cut at 390.25
+ 390.13 wide (closer): same as the shot before
+ 390.13 wide (closer): pip head cut at 390.25
+ 390.13 wide (closer): pip head cut at 390.25
+ 390.13 wide (closer): same as the shot before
+ 390.13 wide (closer): pip head cut at 390.25
+ 390.13 wide (closer): same as the shot before
+ 390.13 wide (closer): pip head cut at 390.25
+ 390.13 wide (closer): pip head cut at 390.25
+ 390.13 wide (closer): same as the shot before
+ 390.13 wide (closer): pip head cut at 390.25
+ 390.13 wide (closer): same as the shot before
+ 390.13 wide (closer): pip head cut at 390.25
+ 390.13 wide (closer): pip head cut at 390.25
+ 390.13 wide (closer): same as the shot before
+ 390.13 wide (closer): pip head cut at 390.25
+ 390.13 wide (closer): same as the shot before
+ 399.03 lim close-up: same as the shot before
+ 399.03 lim close-up: same as the shot before
+ 399.03 lim close-up: same as the shot before
+ 399.03 lim close-up: same as the shot before
+ 399.03 lim close-up: same as the shot before
+ 399.03 lim close-up: same as the shot before
+ 399.03 lim close-up: same as the shot before
+ 399.03 lim close-up: same as the shot before
+ 399.03 lim close-up: same as the shot before
+ 399.03 lim close-up: same as the shot before
+ 399.03 lim close-up: same as the shot before
+ 399.03 lim close-up: same as the shot before
+ 399.03 lim close-up: same as the shot before
+ 399.03 lim close-up: same as the shot before
+ 399.03 lim close-up: same as the shot before
+ 399.03 lim close-up: same as the shot before
+ 399.03 lim close-up: same as the shot before
+ 399.03 lim close-up: same as the shot before
+ 399.03 lim close-up: same as the shot before
+ 399.03 lim close-up: same as the shot before
+ 399.03 lim close-up: same as the shot before
+ 399.03 lim close-up: same as the shot before
+ 399.03 lim close-up: same as the shot before
+ 399.03 lim close-up: same as the shot before
+ 399.03 lim close-up: same as the shot before
+ 399.03 lim close-up: same as the shot before
+ 399.03 lim close-up: same as the shot before
+ 399.03 lim close-up: same as the shot before
+ 399.03 lim close-up: same as the shot before
+ 399.03 lim close-up: same as the shot before
+ 401.60 the sound-word: momo head cut at 401.75
+ 401.60 the sound-word: basil head cut at 401.75
+ 401.60 the sound-word: pip head cut at 401.75
+ 403.30 group: same as the shot before
+ 403.30 wide (closer): pip head cut at 403.5

@@ -292,10 +292,11 @@ function buddy0(who, x, y, h, t, o = {}) { h *= SIZE_K[who] || 1;
   if (o.shadow !== false) out += `<ellipse cx="${n2(x)}" cy="${n2(y - h * .01)}" rx="${n2(h * .36 * sx * k * (1 + lift / 400))}" ry="${n2(h * .06 * k)}" fill="${P.ink}" opacity="${n2(.3 * (1 + lift / 200))}" filter="url(#b4)"/>`;
   out += `<g transform="translate(${n2(x)} ${n2(y + lift)}) rotate(${n2(rot)}) scale(${n2(s0 * sx * twk * fl * 1000) / 1000} ${n2(s0 * sy * 1000) / 1000}) translate(${-S.ax} ${-S.ay})" ${o.rim === false ? "" : `filter="url(#${o.rim || "rimB"})"`}><use href="#s_${name}"/>${o.items === false ? "" : itemsOf(who, name, Math.sign(sx * twk * fl) || fl, o)}</g>`;   /* v3: the badge counter-flips by the sprite's real facing (mid-turn too): its words never read mirrored */
   if (o.tag !== false) { const sp = speaking(who, t), tI = o.tagIn !== undefined ? o.tagIn : o.in, a = (tI !== undefined ? spring(t, tI + .15, .4) * (1 - ss(tI + 2.4, tI + 2.7, t)) : 0), b = sp ? spring(t, sp.t - .04, .35) : 0, kt = Math.max(a, b) * Math.min(1, k);
-    if (kt > .03) { const size = clamp(h * .115, 26, 40), D = window._DIR;
-      if (!D) out += TF(x, Math.min(y + 4, 1080 - size * .95), kt, nameTag(who, size));
-      else { /* v3: under a director shot the tag is screen-fixed (its own size, inside the frame, never cut by the frame edge) */ const sx = (x - D[1]) * D[0] + 960, sy = (y + 4 - D[2]) * D[0] + 540, hw = (tw(BNAME[who], size, 700) + size * 1.5) / 2 + 12;
-        if (sx > 40 && sx < 1880 && sy < 1080 - size * .95) out += DHUD(   /* (the feet are below the frame: no tag, it would sit on the face) */TF(n2(clamp(sx, hw, 1920 - hw)), n2(Math.min(sy, 1080 - size * .95)), kt, nameTag(who, size))); } } }
+    if (kt > .03) { const size = clamp(h * .115, 26, 40), D = window._DIR, lim = 1080 - size * .95;
+      /* the cut-based director (28 Nov 2026): no tag when the feet are below the frame (a tag pulled up from there sits on the face) */
+      if (!D) { if (y + 4 < lim + size) out += TF(x, Math.min(y + 4, lim), kt, nameTag(who, size)); }
+      else { /* under a director shot the tag is screen-fixed (its own size, inside the frame, never cut by the frame edge) */ const sx = (x - D[1]) * D[0] + 960, sy = (y + 4 - D[2]) * D[0] + 540, hw = (tw(BNAME[who], size, 700) + size * 1.5) / 2 + 12;
+        if (sx > 40 && sx < 1880 && sy < lim + size) out += DHUD(TF(n2(clamp(sx, hw, 1920 - hw)), n2(Math.min(sy, lim)), kt, nameTag(who, size))); } } }
   return out + fx;
 }
 
@@ -309,13 +310,16 @@ function impactFX(t, t0, x, y, word = "BONK!", o = {}) { const u = t - t0, d = o
   let pts = ""; for (let i = 0; i < 24; i++) { const r = i % 2 ? 92 : 170 + 26 * hash(i, 5), an = i * Math.PI / 12 + .1; pts += `${n2(Math.cos(an) * r)},${n2(Math.sin(an) * r * .78)} `; }
   let lines = ""; for (let i = 0; i < 10; i++) { const an = i * Math.PI / 5 + .3, r0 = 200 + 160 * eo(u / .35), r1 = r0 + 90 * (1 - eo(u / .5)); lines += `<path d="M${n2(Math.cos(an) * r0)} ${n2(Math.sin(an) * r0 * .78)} L${n2(Math.cos(an) * r1)} ${n2(Math.sin(an) * r1 * .78)}" stroke="#fff" stroke-width="12" stroke-linecap="round"/>`; }
   const flash = o.flash === false ? "" : `<rect width="1920" height="1080" fill="#fff" opacity="${n2(.55 * pulse(t, t0 + .01, .01, .22))}"/>`;
-  return flash + OP(fade, `<g transform="translate(${n2(x)} ${n2(y)}) scale(${n2(k * sc)}) rotate(${o.rot === undefined ? -8 : o.rot})">${lines}<polygon points="${pts}" fill="${o.col || P.sun}" stroke="${P.ink}" stroke-width="10" stroke-linejoin="round"/>
-    <text x="0" y="${n2(o.size ? o.size * .36 : 26)}" font-family="Fredoka" font-weight="700" font-size="${o.size || 74}" text-anchor="middle" letter-spacing="2" fill="#fff" stroke="${P.ink}" stroke-width="14" stroke-linejoin="round" paint-order="stroke">${word}</text></g>`); }
+  { const D = window._DIR; if (D) { x = D[0] * (x - D[1]) + 960; y = D[0] * (y - D[2]) + 540; }   /* the cut-based director: screen-sized, wholly in the frame */
+    const fs = (o.size || 74) * sc * 1.08, hw = Math.max(175 * sc + 20, tw(String(word), fs, 700) / 2 + 40), hh = Math.max(140 * sc + 20, fs * .8 + 30); x = clamp(x, hw, 1920 - hw); y = clamp(y, hh + 110, 1080 - hh); }
+  return (window.DHUD || ((v) => v))(flash + OP(fade, `<g data-sfx="${word}" transform="translate(${n2(x)} ${n2(y)}) scale(${n2(k * sc)}) rotate(${o.rot === undefined ? -8 : o.rot})">${lines}<polygon points="${pts}" fill="${o.col || P.sun}" stroke="${P.ink}" stroke-width="10" stroke-linejoin="round"/>
+    <text x="0" y="${n2(o.size ? o.size * .36 : 26)}" font-family="Fredoka" font-weight="700" font-size="${o.size || 74}" text-anchor="middle" letter-spacing="2" fill="#fff" stroke="${P.ink}" stroke-width="14" stroke-linejoin="round" paint-order="stroke">${word}</text></g>`)); }
 // a buddy's face close-up, popping in at t0 and out at t1, in a round frame (x, y = centre, r = radius). poses = [[t, pose], ...]
 function faceCam(who, t, t0, t1, x, y, r, poses, o = {}) { if (t < t0 - .01 || t > t1 + .3) return ""; const k = spring(t, t0, .45) * (1 - ei((t - t1) / .25)); if (k < .02) return "";
   const h = r * 3.1, id = "fc" + who + Math.round(x) + Math.round(y);
-  return `<g transform="translate(${n2(x)} ${n2(y)}) scale(${n2(k)}) rotate(${o.rot || 0})"><g filter="url(#drop)"><circle r="${r + 12}" fill="${P[who]}"/></g><clipPath id="${id}"><circle r="${r}"/></clipPath><circle r="${r}" fill="${TINT[who]}"/>
-    <g clip-path="url(#${id})">${buddy(who, (o.dx || 0) * r, h * .93 - r * .25, h, t, { poses, tag: false, shadow: false, flip: o.flip, nofx: true, noreact: !!o.noreact })}</g><circle r="${r}" fill="none" stroke="#fff" stroke-width="6" opacity=".9"/></g>`; }
+  /* the cut-based director: the face cam is a screen overlay (DHUD; census: a fixed card, data-fixcard), never cut by a close-up's edge */
+  return (window.DHUD || ((v) => v))(`<g data-fixcard="1" transform="translate(${n2(x)} ${n2(y)}) scale(${n2(k)}) rotate(${o.rot || 0})"><g filter="url(#drop)"><circle r="${r + 12}" fill="${P[who]}"/></g><clipPath id="${id}"><circle r="${r}"/></clipPath><circle r="${r}" fill="${TINT[who]}"/>
+    <g clip-path="url(#${id})">${buddy(who, (o.dx || 0) * r, h * .93 - r * .25, h, t, { poses, tag: false, shadow: false, flip: o.flip, nofx: true, noreact: !!o.noreact })}</g><circle r="${r}" fill="none" stroke="#fff" stroke-width="6" opacity=".9"/></g>`); }
 /* ---------- speech bubble: white pill, Fredoka 600; a ✗ chip at the START for an idea that is not right ---------- */
 /* P4 EP2 fix (teacher, 28 Nov 2026: "speech bubbles too far off"): a say() bubble carries o.bkey ("<line>#<page>") and o.who; when the
    episode's bubplace_p<part>.js (kit/bubble_layout.js) has a spot for it, the bubble sits there, just above or beside the speaker's head, with

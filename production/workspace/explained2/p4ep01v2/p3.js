@@ -214,7 +214,7 @@ SC.ride = (t, s) => { const tE = LT("e1101") - .5, ride = t < tE;
     const lim = TF(lx, lerp(1170, 860, d), lk, `<!--FACES:away limRear-->` + limRearRideV2(t, { crank: cr * .7 }));
     const pip = SPR.pip_ride ? TF(lerp(560, 840, d), lerp(1180, 860, d), k * .9, bikeRearV2(t, { crank: cr, col: "#3AA6E8" }) + buddy("pip", 0, -330, 300, t, { pose: "ride", tag: false, shadow: false, noreact: true })) : "";
     return w + pg + lim + pip + x2backRider(t, bx, by, k, cr)
-      + comicWord(t, s.t0 + 1.6, 1040, 700, "ring ring!", { size: 40, tiny: true, col: "#fff", d: .7 }) + comicWord(t, s.t0 + 2.6, 1100, 720, "squeak", { size: 34, tiny: true, col: "#fff", d: .5 })
+      + comicWord(t, s.t0 + 1.6, 1100, 735, "ring ring!", { size: 40, tiny: true, col: "#fff", d: .7 }) + comicWord(t, s.t0 + 2.6, 1100, 720, "squeak", { size: 34, tiny: true, col: "#fff", d: .5 })
       + x2bd("momo", 170, 1076, 330, t, { in: s.t0 - .5, poses: [[0, "cheer"]], achieved: true, look: 4, tag: false }) + x2bd("pip", 1760, 1076, 330, t, { in: s.t0 - .5, flip: true, poses: [[0, "cheer"]], achieved: true, look: -4, tag: false })
       + OP(ramp(t, s.t0 + .2, .4) * (1 - ramp(t, s.t0 + 2.4, .4)), TF(960, 200, 1, tpill(0, 0, "THE VICTORY LAP", 40, P.sun, P.ink, { w: 700, ls: 4 }))) + x2HUD(t); }
   const c = camOn([960, 600], 1.0);

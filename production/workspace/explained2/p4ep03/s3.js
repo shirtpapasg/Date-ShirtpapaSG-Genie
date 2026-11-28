@@ -40,7 +40,9 @@ function edgeTrace(t) { const a = LT("q812") - .12, b = MK("clr2") - .17; if (t 
   const uM = clamp((t - (tMs + .15)) / 1.7), uH = clamp((t - (tHs + .55)) / 1.75);
   const both = [1.12, 960, 600], onM = [EDGE.mango.z, ...EDGE.mango.c], onH = [EDGE.hib.z, ...EDGE.hib.c];
   const mixC = (p, q, u) => [lerp(p[0], q[0], u), lerp(p[1], q[1], u), lerp(p[2], q[2], u)];
-  const cam = t < tMs ? mixC(both, onM, eio(clamp((t - a) / (tMs - a)))) : t < tHs ? onM : t < tHs + .5 ? mixC(onM, onH, eio((t - tHs) / .5)) : t < tBack ? onH : mixC(onH, both, eio(clamp((t - tBack) / .7)));
+  /* v3 (the cut-based camera, teacher 28 Nov 2026: "zoom in immediately"): CUTS, no push / pan: straight onto the mango leaf's edge, a cut
+     to the mystery leaf's edge on "mystery", a cut back to both leaves side by side on "teeth" */
+  const cam = t < tHs ? onM : t < tBack ? onH : both;
   const leaf = (kind) => { const E = EDGE[kind], u = kind === "mango" ? uM : uH, inner = kind === "mango" ? mangoLeaf({ id: "etm" }) : hibLeaf({ id: "eth", noMark: true });
     return `<g transform="translate(${E.at[0]} ${E.at[1]}) rotate(${E.rot}) scale(${E.k})">${inner}${edgeTraceLine(kind, u, E.k * cam[0])}</g>`; };
   const world = `<g transform="translate(960 540) scale(${cam[0].toFixed(4)}) translate(${n2(-cam[1])} ${n2(-cam[2])})">` + leaf("mango") + leaf("hib") + `</g>`;
@@ -196,7 +198,7 @@ SC.next = (t, s) => { const tD = MK("ding"), tT = MK("turn"), c = camMix([1, 960
     + x2bc(c, "momo", 460, 1060, 370, t, { in: s.t0 - .5, poses: [[0, "sit"], [tD + .2, "surprised"], [LT("n1202") + .3, "surprised"]], look: look ? 8 : 6 })
     + x2bc(c, "pip", 1450, 1012, 360, t, { in: s.t0 - .5, flip: true, poses: [[0, "sit"], [tD + .2, "surprised"], [tT + .2, "thinking"], [LT("n1202") + .3, "surprised"]], look: -6 })
     + x2glitchAt(t, c, 1840, { tape: true, face: gFace, scr: scrLRS() })
-    + (t >= tD - .05 ? comicWord(t, tD, 1430, 470, "DING!", { size: 80, d: .8, rot: 6 }) : "")
+    + (t >= tD - .05 ? comicWord(t, tD, 1430, 340, "DING!", { size: 80, d: .8, rot: 6 }) : "")
     + (t >= LT("n1201") ? comicWord(t, LT("n1201") - .2, ...camPt(c, [1720, 600]), "beep-boop...", { size: 40, tiny: true, col: "#0E3A3A", d: 1.0 }) : "")
     + x2gSay("n1201", 1500, 380, t) + logo(t); };
 
@@ -227,7 +229,7 @@ SC.blooper = (t, s) => { const tk = MK("take2"), tS = MK("slap"), tF = MK("flutt
 // as EP2: the dim corner of the void-deck science lab, GLITCH alone on his charging dock, lit by his own screen; .6 s still -> 1.0 s THE
 // GLITCH (his sprite only) -> 1.8 s TRUE SILENCE (the calm narrow eyes) -> "New knowledge acquired." -> a hard cut to black. New in EP3 (the
 // cheap readable signs of "stronger"): the log shows 2, the antenna light a touch brighter and steadier, the voice a shade calmer (make_voice)
-SC.glitchend = (t, s) => { const tS = MK("stutter"), tQ = MK("silence"), tA = MK("acq"), tB = MK("black"), z = 1 + .12 * clamp((t - s.t0) / (tB - s.t0));
+SC.glitchend = (t, s) => { const tS = MK("stutter"), tQ = MK("silence"), tA = MK("acq"), tB = MK("black"), z = t >= tQ ? 1.12 : 1;   /* v5 (the cut-based camera, teacher 28 Nov 2026): a CUT to closer on the silence, not a creeping push-in */
   if (t >= tB) return `<rect width="1920" height="1080" fill="#000"/>`;
   const face = t < tS ? "plain" : t < tQ ? (Math.floor(t * 30) % 3 === 0 ? "error" : "plain") : "acquired";
   const glowLog = t >= tA ? pulse(t, tA, .05, .6) : 0;

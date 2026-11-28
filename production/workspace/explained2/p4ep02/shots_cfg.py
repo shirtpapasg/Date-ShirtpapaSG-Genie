@@ -1,6 +1,7 @@
-# shots_cfg.py: P4 EP2 v4's director settings for ../kit/plan_shots.py (the 10-second rule, teacher 28 Nov 2026). See kit/plan_shots.py.
-# Rebuild: ./prep_v4.sh (census of the base staging -> this shot list -> bubbles -> checks -> preview + hold check), then ./run_v4.sh
-AUTO = ['cold', 'fixcards', 'water', 'lunch', 'lcparts', 'lcroots', 'system', 'glitch', 'repair', 'wait', 'transport', 'finish', 'words']
+# shots_cfg.py: P4 EP2's director settings for ../kit/plan_shots.py. v5 (28 Nov 2026): THE CUT-BASED DIRECTOR (the teacher: "I do not like
+# the panning camera shots... Stop doing that."): every shot a still framing, cuts to whoever speaks, at most 2 deliberate moves (MOVES).
+# Rebuild: ./prep_v5.sh (camera probe -> cuts -> census -> framings -> bubbles -> checks -> preview, hold and motion checks), then ./run_v5.sh
+AUTO = ['cold', 'fixcards', 'water', 'lunch', 'lcparts', 'lcroots', 'system', 'glitch', 'repair', 'wait', 'waitw', 'transport', 'finish', 'words']
 SUBJECT = {s: 'chilli' for s in ['cold', 'fixcards', 'water', 'lunch', 'lcparts', 'system', 'repair', 'wait', 'finish', 'glitch']}
 # lib.js SHELF_HIDE: the key-word shelf (top right, under the score bar) shows in every other scene
 SHELF_ON = ['water', 'lunch', 'lcparts', 'lcroots', 'system', 'glitch', 'repair', 'wait', 'transport', 'kwrecap']
@@ -17,26 +18,35 @@ def FORCE(c):
     return [c.LT('r706') - .2]   # Uncle Lim leaves on this cut (after "Okay, can look already.")
 
 def OV(c):
+    """hand-placed STILL framings (v5: the old pushes and pans along the words card are now cuts between still framings)"""
     w0 = c.LT('m903') - .2
     return [
-        # the words that earn marks: Momo reads the card (369.5-389.0); the camera follows the sentence down the card, cuts to the reader
-        (w0, w0 + 4.6, (1.35, 1150, 360), (1.42, 1160, 380), 'push-in on the words card (the first line)', 'words'),
-        (w0 + 4.6, w0 + 9.2, (1.12, 860, 560), (1.12, 1010, 560), 'pan from Momo across the card', 'words'),
-        (w0 + 9.2, w0 + 13.6, (1.4, 1150, 470), (1.46, 1150, 500), 'closer on the card (the middle lines)', 'words'),
-        (w0 + 13.6, w0 + 17.0, (1.3, 1080, 600), (1.3, 1200, 580), 'pan along the last lines of the card', 'words'),
-        (w0 + 17.0, c.SC('words')['t1'], (1.3, 1150, 560), (1.0, 960, 540), 'the whole card, pulling back', 'words'),
+        # the words that earn marks: Momo reads the card (369.5-389.0): close on the first line, Momo with the card, the middle lines,
+        # the last lines, then the whole card
+        (w0, w0 + 4.6, (1.38, 1150, 370), None, 'close on the words card (the first line)', 'words'),
+        (w0 + 4.6, w0 + 9.2, (1.12, 900, 560), None, 'Momo with the card', 'words'),
+        (w0 + 9.2, w0 + 13.6, (1.42, 1150, 480), None, 'closer on the card (the middle lines)', 'words'),
+        (w0 + 13.6, w0 + 17.0, (1.3, 1140, 590), None, 'the last lines of the card', 'words'),
+        (w0 + 17.0, c.SC('words')['t1'], (1.0, 960, 540), None, 'the whole card', 'words'),
         # lunch: after MAKE FOOD has flown to the shelf, Pip ("My lunch only fed the pigeons.") with the leaf card and Chilli
-        (c.MK('kw_make_food') + 1.8, c.SC('lunch')['t1'], (1.4, 686, 590), (1.48, 660, 580), 'Pip, Chilli and the leaf card', 'lunch'),
+        (c.MK('kw_make_food') + 1.8, c.SC('lunch')['t1'], (1.44, 672, 585), None, 'Pip, Chilli and the leaf card', 'lunch'),
         # the cosy end: FAST crossed out, PROPERLY written on the sign
-        (c.MK('sign') - .25, c.MK('clap') - .1, (1.6, 980, 760), (1.7, 980, 770), 'push-in on the sign (FAST -> PROPERLY)', 'finish'),
-        # the key-word read-along: the words are on the screen (fixed); the camera moves on the stage, Pip and the YOU bubble
-        (c.SC('kwrecap')['t0'] + .25, c.LT('hk_make_food') - .15, (1.0, 960, 540), (1.1, 960, 520), 'slow push-in on the read-along', 'kwrecap'),
-        (c.LT('hk_make_food') - .15, c.LT('hk_transport') - .15, (1.55, 620, 700), (1.62, 600, 690), 'Pip and the YOU bubble (say it!)', 'kwrecap'),
-        (c.LT('hk_transport') - .15, c.LT('h864') - .1, (1.14, 960, 560), (1.0, 960, 540), 'pull back to the whole stage', 'kwrecap'),
-        # "Now you know!": a slow push-in on the trio while they get ready; the base staging's slam takes over on "Ready?"
-        (c.SC('nyk')['t0'] + .2, c.LT('h1304a') - .15, (1.5, 1450, 760), (1.58, 1440, 750), 'Momo and Basil getting ready (Say it with us!)', 'nyk'),
-        (c.LE('h1305') + .2, c.SC('nyk')['t1'] - .05, (1.0, 960, 540), (1.18, 960, 470), 'slow push-in on "Now you know!"', 'nyk'),
+        (c.MK('sign') - .25, c.MK('clap') - .1, (1.65, 980, 765), None, 'close on the sign (FAST -> PROPERLY)', 'finish'),
+        # the key-word read-along: the words are on the screen (fixed); the stage, then Pip and the YOU bubble, then the whole stage
+        (c.SC('kwrecap')['t0'] + .25, c.LT('hk_make_food') - .15, (1.0, 960, 540), None, 'the read-along', 'kwrecap'),
+        (c.LT('hk_make_food') - .15, c.LT('hk_transport') - .15, (1.58, 610, 695), None, 'Pip and the YOU bubble (say it!)', 'kwrecap'),
+        (c.LT('hk_transport') - .15, c.LT('h864') - .1, (1.0, 960, 540), None, 'the whole stage', 'kwrecap'),
+        # "Now you know!": the trio getting ready; the base staging's slam takes over on "Ready?"
+        (c.SC('nyk')['t0'] + .2, c.LT('h1304a') - .15, (1.54, 1445, 755), None, 'Momo and Basil getting ready (Say it with us!)', 'nyk'),
+        (c.LE('h1305') + .2, c.SC('nyk')['t1'] - .05, (1.0, 960, 540), None, '"Now you know!"', 'nyk'),
     ]
+
+# the deliberate camera moves (at most 2 in the episode; kit/motion_check.py counts them). EP2 v5 keeps exactly two, both for the journey
+# into the plant: the camera SHRINKS into Chilli's roots (the journey starts) and PULLS BACK out of the plant (it ends). Every other move of
+# the base staging (the cold open's pull-back from Chilli, the look-closer pushes, the system push-in...) is now a cut.
+def MOVES(c):
+    return [(c.MK('shrinkw') - .05, c.SC('waitw')['t1'], 'the shrink into Chilli: the camera dives into the soil (the journey starts)'),
+            (c.SC('pullout')['t0'], c.SC('pullout')['t1'], 'the pull-back out of the plant (the journey ends)')]
 
 # kit/staging_check.py: Uncle Lim on screen only for his moments (the repair he does, up to the cut after "Okay, can look already."; his
 # "Slowly, slowly lah." in the wait scene); no buddy rides a bike in EP2, so no bike helmet at all

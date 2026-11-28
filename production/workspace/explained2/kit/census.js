@@ -4,7 +4,8 @@
 // Per sample: t, sc (scene), chars {who: {name, b: tight body box, h: head box, rows: the alpha extent in 12 row bands}} (buddies, GLITCH,
 // Uncle Lim, Chilli: from the paintings' alpha), cards [boxes of cards / panels, not bubbles; a 5th value 1 = fixed on the screen (DHUD)],
 // labs [boxes of words drawn in the world (not bubbles, not the HUD): label pills, captions, comic words], mir [mirrored words],
-// bub [the speech-bubble page keys on screen], hud (count), faces [data-face boxes of guests], hel [buddy helmet paint found].
+// bub [the speech-bubble page keys on screen], hud (count), faces [data-face boxes of guests], hel [buddy helmet paint found],
+// sfx [[word, l, t, r, b]: the comic sound-words (data-sfx)], dir (the director camera), cam [the base camera values applied in the frame].
 // The checks that read it: kit/plan_shots.py (framing), kit/staging_check.py (GLITCH >= 60 px from a buddy, guests only in their moment,
 // no mirrored words, no bike helmet outside the riding windows).
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
@@ -46,8 +47,10 @@ const [dir0 = '.', out = 'out/census.json', stepS = '.25', nodir = '1', PART = '
           if (isHud) hud++; else if (R.right > 0 && R.left < 1920 && R.bottom > 0 && R.top < 1080) labs.push(B); continue; }
         if (isHud && e.getAttribute('fill') !== 'none' && R.width >= 100 && R.height >= 40 && R.width <= 1800) { cards.push([...B, 1]); continue; }   // a screen-fixed pill (the place chip, the score bar): no face under it in a new framing
         if (e.getAttribute('fill') === 'none' || R.width < 120 || R.height < 80 || R.width > 1800) { if (isHud) hud++; continue; } cards.push(isHud ? [...B, 1] : B); }
+      for (const g of dyn.querySelectorAll('[data-fixcard]')) { if (vis(g) < .3) continue; const R = g.getBoundingClientRect(); if (R.width > 20) cards.push([r1(R.left), r1(R.top), r1(R.right), r1(R.bottom), 1]); }   // a screen overlay (a face cam)
+      const sfx = []; for (const g of dyn.querySelectorAll('[data-sfx]')) { const tx = g.querySelector('text'); if (!tx || vis(tx) < .3) continue; const R = tx.getBoundingClientRect(); if (R.width < 4) continue; sfx.push([g.getAttribute('data-sfx'), r1(R.left), r1(R.top), r1(R.right), r1(R.bottom)]); }
       const bub = [...new Set([...dyn.querySelectorAll('[data-bub]')].map((e) => e.getAttribute('data-bub')))];
       const html = dyn.innerHTML, hel = (html.match(/url\(#(hBas|hLil|hSun)|fill="#8B5CF6" stroke="#2B2147" stroke-width="9"/) || [])[0] || '';
-      res.push({ t: +t.toFixed(2), sc: window._S.name, chars, cards, labs: labs.slice(0, 60), mir: mir.slice(0, 6), hud, bub, faces, hel, dir: window._DIR ? window._DIR.map((v) => +v.toFixed(3)) : null }); }
+      res.push({ t: +t.toFixed(2), sc: window._S.name, chars, cards, labs: labs.slice(0, 250), mir: mir.slice(0, 6), hud, bub, faces, hel, dir: window._DIR ? window._DIR.map((v) => +v.toFixed(3)) : null, sfx, cam: (window._CAMLOG || []).slice(0, 12).map((c) => c.map((v) => +v.toFixed(3))) }); }
     return res; }, [i0, Math.min(N, i0 + 40), step]));
   fs.writeFileSync(path.resolve(out), JSON.stringify(all)); console.log(all.length, 'samples ->', out, errs.length ? 'ERRORS ' + [...new Set(errs)].join(' | ') : 'no page errors'); await b.close(); })();

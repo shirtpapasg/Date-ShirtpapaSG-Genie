@@ -199,7 +199,7 @@ SC.blooper = (t, s) => { const tk = MK("take2"), tsp = MK("splosh"), c = [1, 960
 // elements go in the corners). 0.6 s still (base face, arms down) -> 1.0 s THE GLITCH (his sprite only: bands jump, silver/teal/white
 // tints in at most 3 windows a second, never the full frame) -> 1.8 s TRUE SILENCE (perfectly still, the calm narrow eyes) -> "New
 // knowledge acquired." (calm; the KNOWLEDGE LOG · 1 tag glows once on "acquired") -> a plain hard cut to black (0.5 s)
-SC.glitchend = (t, s) => { const tS = MK("stutter"), tQ = MK("silence"), tA = MK("acq"), tB = MK("black"), z = 1 + .12 * clamp((t - s.t0) / (tB - s.t0));
+SC.glitchend = (t, s) => { const tS = MK("stutter"), tQ = MK("silence"), tA = MK("acq"), tB = MK("black"), z = t >= tQ ? 1.12 : 1;   /* v5 (the cut-based camera, teacher 28 Nov 2026): a CUT to closer on the silence, not a creeping push-in */
   if (t >= tB) return `<rect width="1920" height="1080" fill="#000"/>`;
   const face = t < tS ? "plain" : t < tQ ? (Math.floor(t * 30) % 3 === 0 ? "error" : "plain") : "acquired";
   const glowLog = t >= tA ? pulse(t, tA, .05, .6) : 0;

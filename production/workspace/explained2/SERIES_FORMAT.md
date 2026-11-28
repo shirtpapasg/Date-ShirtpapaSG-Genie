@@ -538,22 +538,37 @@ The teacher: "something is wrong with the direction of the person cycling. Also,
 - QA: `qa/facing_scan.js` (run with the ghost scan) lists every moving drawing whose travel direction disagrees with its facing. A part is not finished until it is clean. Check by eye too: the contact sheet shows anything crossing the frame.
 - Run it from explained2/: `NODE_PATH=$(npm root -g) node qa/facing_scan.js epNN P` (BACKWARDS lines with the 10 s chunks to re-render; exit 1 when any; `--movers` also lists untagged groups that travel; `STATIC=1 node qa/facing_scan.js epNN` is a quick source-only check). A creature drawn inline in a scene gets an SVG note as the first thing in the group that moves it: `` TF(x, y, k, `<!--FACES:right cyclist-->...`) ``.
 
-### 6y. No still frames: the picture changes at least every 10 seconds (teacher, 2026-11-28, P4 EP3)
-The teacher: "I dont like how episode 3 is filmed. Remember one of the rule is not to have still frames or same scene for more than
-10 seconds. This video breaks that rule entirely." (The void-deck wide shot was held for minutes while only the bubbles changed.)
-- **Every 10 s at most, the picture changes meaningfully:** a cut to a new angle or set, a close-up, a camera move (push-in, pan,
-  tilt, a rack between characters), or a full-frame insert (LOOK CLOSER, the journey, a card). Aim for a change every 4-8 s.
-  Holding one wide shot while only bubbles, captions or mouths change does NOT count.
-- **Cover a dialogue scene with shots:** singles and two-shots on the speaker (the cut lands just before the first word, never
-  inside one), the group for the narrator, reaction cuts, inserts of the thing being discussed (a suspect plant, the case board),
-  and a slow push (about 6 %) inside every shot so even a held shot moves. No jump cuts (the next framing changes size or place).
-- **How it is built (P4 EP3 v2 on):** the scene is staged once (the base staging); `plan_shots.py` reads a census of it
-  (`census.js`: who and which cards are where, 4 times a second) and writes the director's shot list (`director_p1.js`); `main.js`
-  films the scene through it. Screen things (logo, score bar, shelf, small print, bubbles, overlay cards) are drawn through
-  `DHUD()` and stay put. A screen-fixed card never covers the speaker's head in the new framing. Re-run `kit/bubble_layout.js` after.
-- **QA:** `python3 qa/hold_check.py <video.mp4>` (from explained2/) measures the longest stretch without a meaningful picture change
-  (frames compared with the start of the shot at 96x54, so bubbles and mouths cannot count); a part does not ship with any hold
-  over 10 s. A 4-fps preview (`prev.js`-style, 2 minutes) is enough to check before the full render.
+### 6y. The camera CUTS, it does not pan; and the picture changes at least every 10 seconds (teacher, 2026-11-28)
+The teacher on P4 EP3: "Remember one of the rule is not to have still frames or same scene for more than 10 seconds." Then, on the re-staged
+P4 EP2/EP3 (whose director panned, pushed and racked inside every shot): **"I do not like the panning camera shots. They are terrible. Is
+either zoom in immediately to show the characters speaking, or at most, 2 scene doing the panning camera shots. They are really poor at
+directing who to direct the user's direction to. And it makes it super low quality. Stop doing that."** (P4 EP1 too: "Remove the panning scene".)
+- **Every shot is a STILL framing; every change of shot is an instant hard CUT:** to a close-up or medium shot of whoever is SPEAKING the
+  moment they start (the cut lands a few frames, .2 s, before the first word, never mid-sentence), so the viewer always knows who is
+  talking; to a two-shot / three-shot for an exchange or a reaction; to a wide establishing shot when a scene starts or the group moves;
+  or to a full-frame insert of the thing being discussed (a card, LOOK CLOSER, the red edge trace).
+- **No slow pans, drifts, creeping push-ins or "racks" between characters.** The base staging's own camera moves are frozen too: each
+  becomes a cut from its start framing to its end framing. **At most 2 deliberate camera moves in a whole episode**, each with a clear
+  purpose (e.g. the dive into the plant for a journey, revealing a new set), listed in the episode's `shots_cfg.py` MOVES and in its
+  STATE.md. Fewer is better; none is fine.
+- **The 10-second rule still holds, met by cuts:** no still frame or same shot for more than 10 s (a held wide shot with only bubbles
+  changing does not count). Do not cut more often than about every 1.5 s, except for a deliberate comic reaction.
+- **Framing quality:** the speaker clearly in frame with headroom (never crop a face, a hat, ears or the speaker's mouth); no half face of a
+  neighbour at the frame edge; don't cut to a buddy who isn't involved; bubbles beside the speaker and on screen; cards and inserts
+  readable and never sliced by the frame edge (words wholly in or wholly out); no jump cuts (the next framing clearly differs).
+- **The comic sound-words stay** (teacher: "I like the joke with the special words in the air. You can continue that"): SPROING!,
+  CLANG!, KOO!, SPLOSH!... are drawn at their screen size in every framing, wholly inside the frame (below the logo and score bar), at
+  their moment, never on a face; a shot that would push a word away from its sound is not used.
+- **How it is built (P4 EP1 v4 / EP2 v5 / EP3 v3 on), `kit/`:** `camprobe.js` records the base staging's camera frame by frame (every
+  `camOn` / `camMix` goes through `CAMHOOK`); `plan_shots.py --cuts` makes the cut list (scene starts, the base's own cuts, its moves
+  turned into cuts, speaker changes, the 10-second split), a census of that picture (`census.js`), then `plan_shots.py` picks a still
+  framing for every shot by who is speaking (`shots_cfg.py`: AUTO scenes, LOCK windows, hand-placed OV stills, MOVES); `director.js`
+  films it: a still framing per shot, the base camera frozen (`dirPrepare`), screen things through `DHUD()`. Then `bubble_layout.js`.
+  Per episode: `prep_vN.sh` (all of it, with the checks) and `run_vN.sh` (the render).
+- **QA:** `python3 qa/hold_check.py <video>` (no hold over 10 s); `python3 kit/motion_check.py <epdir> <camprobe_final.json>` (the camera
+  inside every shot: fails when more than 2 shots move or a moving shot is not a listed MOVE); `python3 qa/camera_motion_check.py
+  <video>` (the same on the video itself, catching a world scrolled by hand); `python3 kit/staging_check.py` (incl. sound-words wholly in
+  frame and off faces); `python3 qa/cut_sheet.py` (each cut's before/after frames for the review).
 
 ### 6z. Staging rules from P4 EP3 v2 (teacher, 2026-11-28)
 - **A costume hat REPLACES the bike helmet, never stacked on it** ("detective needs detective hat... not over his episode bike
