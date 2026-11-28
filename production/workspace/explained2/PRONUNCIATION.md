@@ -55,7 +55,7 @@ P4 EP3 (28 Nov 2026, Opus; the script's question 17; **waiting for the teacher's
 Measured, not only listened: pocketsphinx chose between the two spellings of each word on every use in the episode (15 of 15 heard as
 intended) after moving the child or robot voice to an adult range; scripts in the P4 EP3 build notes (`p4ep03/STATE.md`).
 
-P4 EP4 "The Prickly Patient" (28 Nov 2026; the script v2.1's questions 12 and 19; **waiting for the teacher's listen**; nothing
+P4 EP4 "The Prickly Patient" (28 Nov 2026; the script v2.1's questions 12 and 19; **approved by the teacher 28 Nov ("Pronunciation OK")**; nothing
 built). Clips in `pron_clips/`, each the episode's own lines in the speaker's voice: `p4ep04_cactus_cacti_test.mp3` (Heart l403, Basil
 p303, Pip p301), `p4ep04_spinelike_test.mp3` (Pip l408, Heart w506), `p4ep04_nonwoody_test.mp3` (Momo t804, Heart "Woody, non-woody."),
 `p4ep04_butterflypea_test.mp3` (Basil t805), `p4ep04_DoctorBasil_test.mp3` (Basil c102), `p4ep04_UncleLim_test.mp3` (s601),
