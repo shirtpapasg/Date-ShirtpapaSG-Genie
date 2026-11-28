@@ -25,7 +25,7 @@ const x2lab = (t, t0, t1, c, txt, x, y, wx, wy, size = 38, col = "#fff") => t < 
 const x2limSay = (id, x, y, t, o = {}) => say(id, x, y, t, { size: 40, maxW: 440, tail: 0, ...o });
 // a guest's speech bubble (Chilli, GLITCH): never down over a face; tail towards the speaker
 const x2gSay = (id, x, y, t, o = {}) => say(id, x, y, t, { size: 40, maxW: 520, tail: 0, ...o });
-const slamV2 = (txt, y, size, col, k) => k <= 0 ? "" : TF(960, y, lerp(2.4, 1, eo(k)) * (1 + .05 * wob(k, 1, .4)), `<g transform="translate(0 6)" opacity=".7">${T(0, size * .35, txt, size, P.ink, { ls: 4 })}</g>` + T(0, size * .35 - 6, txt, size, col, { ls: 4 }));
+const slamV2 = (txt, y, size, col, k) => k <= 0 ? "" : TF(960, y, lerp(2.4, 1, eo(k)) * (1 + .05 * wob(k, 1, .4)), `<g transform="translate(0 6)" opacity=".7">${T(0, size * .35, txt, size, P.ink, { ls: 4 })}</g>` + T(0, size * .35 - 6, txt, size, col, { ls: 4, x: `stroke="${P.ink}" stroke-width="${Math.round(size * .09)}" stroke-linejoin="round" paint-order="stroke"` }));   /* v4: + a thick ink outline (contrast) */
 
 /* ---------------------------------------------------------------- the Help Desk set (world coordinates, camera 1) ---------------------------------------------------------------- */
 // the void deck (vdv2), early on a Saturday morning; the Science Help Desk: the table top at y 800, x 640..1320 (k 1.13); the sign at its left
@@ -34,7 +34,7 @@ const DK = { x: 980, y: 800, k: 1.13 }, CHX = 960, CHK = .62, BELLX = DK.x + 232
 const x2desk = (t, o = {}) => TF(DK.x, DK.y, DK.k, deskV3(t, o));
 // GLITCH far back between two pillars (the dramatic irony: nobody notices); he rolls RIGHT, his screen counting down 06:58
 function x2glitchFar(t, t0, t1) { if (t < t0 || t > t1) return ""; const u = (t - t0) / (t1 - t0), x = lerp(-120, 2040, u), d = (x + 120) / .1;
-  return TF(x, 700, .11, `<!--FACES:right glitch-->` + glitchV3(t, { pose: "jug", face: "smug", roll: d, talk: false, scr: scrClock("06:5" + (u < .5 ? "9" : "8")) })); }
+  return TF(x, 560, .085, `<!--FACES:right glitch-->` + glitchV3(t, { pose: "jug", face: "smug", roll: d, talk: false, scr: scrClock("06:5" + (u < .5 ? "9" : "8")) })); }
 
 /* ================================================================ COLD · THE PROBLEM: the Help Desk's first customer ================================================================ */
 const coldCam = (t) => camMix(camOn([900, 680], 1.75, 960, 560), [1, 960, 540], eio(clamp((t - 1.2) / 2.6)));
@@ -76,13 +76,15 @@ function x2fixPic(t, n) {
     + `<g transform="translate(70 -20)"><circle r="62" fill="#E8F6FF" opacity=".55" stroke="${P.ink}" stroke-width="10"/><path d="M42 44 L100 104" stroke="${P.ink}" stroke-width="18" stroke-linecap="round"/></g>`;
   if (n === 2) return TF(-60, 40, .8, `<!--FACES:right can-->` + canV3(t, { tilt: 26 })) + streamV3(t, 60, -40, 110, 110, 1, 18) + [0, 1, 2].map((i) => `<circle cx="${100 + i * 20}" cy="${120 + (i % 2) * 8}" r="8" fill="#5CB8F0"/>`).join("");
   return TF(0, 60, 1.3, lunchboxV3()); }
+// v4 (teacher 28 Nov 2026, "font not clear"; SERIES_FORMAT 6z contrast): white words on a coloured strip or stamp get a thick ink outline
+const INKOUT = `stroke="${P.ink}" stroke-width="9" stroke-linejoin="round" paint-order="stroke"`;
 function x2fixCard(t, n, o = {}) { const col = ["#FF6A3D", "#3AA6E8", "#8B5CF6"][n - 1], [l1, l2] = FIXLAB2[n - 1], k = o.k === undefined ? 1 : o.k;
   let s = `<g filter="url(#drop)"><rect x="-230" y="-250" width="460" height="500" rx="34" fill="#FFF8EA" stroke="${col}" stroke-width="12"/></g><g transform="translate(0 -88) scale(.82)">${x2fixPic(t, n)}</g>`
-    + `<path d="M-230 82 h460 v134 a34 34 0 0 1 -34 34 h-392 a34 34 0 0 1 -34 -34z" fill="${col}"/>` + (l2 ? T(0, 156, l1, 72, "#fff") + T(0, 226, l2, 72, "#fff") : T(0, 192, l1, 80, "#fff"))
+    + `<path d="M-230 82 h460 v134 a34 34 0 0 1 -34 34 h-392 a34 34 0 0 1 -34 -34z" fill="${col}"/>` + (l2 ? T(0, 156, l1, 72, "#fff", { x: INKOUT }) + T(0, 226, l2, 72, "#fff", { x: INKOUT }) : T(0, 192, l1, 80, "#fff", { x: INKOUT }))
     + `<g transform="translate(-180 -196)" filter="url(#dropS)"><circle r="76" fill="${P.sun}" stroke="${P.ink}" stroke-width="8"/></g>` + T(-180, -166, String(n), 92, P.ink);
   if (o.glow) s = `<rect x="-252" y="-272" width="504" height="544" rx="44" fill="none" stroke="${P.sun}" stroke-width="${n2(14 * o.glow)}" opacity="${n2(Math.min(1, o.glow))}"/>` + s;
   if (o.stamp) { const [txt, good, ts] = o.stamp; if (t >= ts) { const ls = txt.split("|"), sz = 64, w = Math.max(...ls.map((l) => tw(l, sz, 700))) + 60, h = ls.length * sz * 1.1 + 30;
-    s += TF(0, -70, lerp(2, 1, eo((t - ts) / .15)), `<g transform="rotate(-12)"><rect x="${n2(-w / 2)}" y="${n2(-h / 2)}" width="${n2(w)}" height="${n2(h)}" rx="18" fill="${good ? P.leaf : "#E5484D"}" stroke="#fff" stroke-width="8"/>${ls.map((l, i) => T(0, n2((i - (ls.length - 1) / 2) * sz * 1.1 + sz * .35), l, sz, "#fff")).join("")}</g>`); } }
+    s += TF(0, -70, lerp(2, 1, eo((t - ts) / .15)), `<g transform="rotate(-12)"><rect x="${n2(-w / 2)}" y="${n2(-h / 2)}" width="${n2(w)}" height="${n2(h)}" rx="18" fill="${good ? P.leaf : "#E5484D"}" stroke="#fff" stroke-width="8"/>${ls.map((l, i) => T(0, n2((i - (ls.length - 1) / 2) * sz * 1.1 + sz * .35), l, sz, "#fff", { x: INKOUT })).join("")}</g>`); } }
   return TF(0, 0, k, s); }
 const CX3 = [560, 960, 1360], CARDY = 315, CARDK = .8;
 const x2cards = (t, y, k, o = {}) => [1, 2, 3].map((n) => { const ti = o.tin ? o.tin[n - 1] : -9, kk = k * (ti > -9 ? spring(t, ti, .45) : 1); if (kk < .02) return "";

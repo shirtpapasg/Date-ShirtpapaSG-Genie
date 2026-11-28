@@ -39,11 +39,11 @@ SC.repair = (t, s) => { const tSc = MK("screen"), tFold = LT("r705") - .1, onScr
   return x2place("vdv2", "", c) + (onScreen ? "" : basilR)
     + CAM(x2desk(t), c[0], c[1], c[2]) + saucer + (sk > .98 ? "" : CAM(TF(CHX, DK.y, CHK, `<g transform="rotate(${n2(-tilt)})">` + chilliV3(t, { body: "wilt", face, win: t >= tT - .2 ? 1 : 0, winSt: "fixed" }) + `</g>`), c[0], c[1], c[2])) + drips
     + (t >= LT("r706") && t < tT + 1.0 ? CAM(TF(1150, 640, .62, `<g transform="scale(-1 1)"><!--FACES:right can-->${canV3(t, { tilt: t > LT("r706") + .5 ? 26 : 6 })}</g>`) + (t > LT("r706") + .5 && t < tT + .6 ? streamV3(t, 1020, 650, CHX + 20, SOILY(CHK), .5, 10) : ""), c[0], c[1], c[2]) : "")
-    + (onScreen ? "" : x2lim(t, c, { bag: true, sip: t < LT("r703") - .5 ? .6 : 0, nod: t > LT("r701") + .5 && t < LT("r701") + 1.5 ? .1 * Math.sin((t - LT("r701")) * 8) : 0 }))
+    + (onScreen || t >= LT("r706") - .2 ? "" : x2lim(t, c, { bag: true,   /* v4 (side characters only for their moment): Uncle Lim leaves on the cut after his "Okay, can look already." */ sip: t < LT("r703") - .5 ? .6 : 0, nod: t > LT("r701") + .5 && t < LT("r701") + 1.5 ? .1 * Math.sin((t - LT("r701")) * 8) : 0 }))
     + (sk > .01 ? CAM(TF(CHX, 1000, 1, foldScreenV3(sk)), c[0], c[1], c[2]) : "") + (onScreen ? basilR : "")
-    + x2bc(c, "momo", row("momo", 470, 600), 1060, 380, t, { in: s.t0 - .5, poses: [[0, "sit"], [LE("r701") + .05, "arms_crossed"], [tSc, "sit"], [tSc + 1.2, "pointing"], [tSc + 1.8, "sit"], [LT("r708") - .1, "pointing"], [LE("r708") + .2, "sit"]], look: onScreen ? 0 : 8 })
+    + x2bc(c, "momo", row("momo", 590, 600), 1060, 380, t,   /* v4: 120 px right (was 470), clear of GLITCH */ { in: s.t0 - .5, poses: [[0, "sit"], [LE("r701") + .05, "arms_crossed"], [tSc, "sit"], [tSc + 1.2, "pointing"], [tSc + 1.8, "sit"], [LT("r708") - .1, "pointing"], [LE("r708") + .2, "sit"]], look: onScreen ? 0 : 8 })
     + x2bc(c, "pip", row("pip", 1470, 960), 1060, 370, t, { in: s.t0 - .5, flip: !onScreen, poses: [[0, "sit"], [LE("r702") + .05, "arms_crossed"], [LT("r703") + .3, "sit"], [tSc + .2, "panic/oops"], [tSc + .9, "sit"], [tSc + 1.3, "panic/oops"], [tSc + 2.0, "sit"], [LT("r708"), "arms_crossed"]], look: onScreen ? 0 : -6 })
-    + CAM(TF(row("glitch", 250, 1500), 1062, .4, `<!--FACES:right glitch-->` + glitchV3(t, { pose: gPose, face: gFace, scr: gScr })), c[0], c[1], c[2])
+    + CAM(TF(190, 1062, .4,   /* v4: GLITCH stays at the left end of the row (was 250, rolling to 1500 across Pip and Basil): >= 60 px clear of Momo */ `<!--FACES:right glitch-->` + glitchV3(t, { pose: gPose, face: gFace, scr: gScr })), c[0], c[1], c[2])
     + (onScreen ? ["BZZZT!", "SNIP! SNIP!", "SPLOSH!", "FLUMP."].map((w, i) => comicWord(t, tSc + i * .6, 760 + 160 * i, 420 - 30 * (i % 2), w, { size: 64, d: .7, rot: i % 2 ? 6 : -6 })).join("") : "")
     + x2inset(t, MK("holes") - .2, LE("r701") + .3, 960, 250, "holes: water drains out", holesPic(t), P.leaf)
     + x2inset(t, MK("cut") - .2, LE("r702") + .4, 960, 250, "cut off the rotting roots", cutPic(), "#FF9A8F") + x2fine(t, MK("cut"), LE("r703"), "Drills and scissors: an adult's job.", 360, 1032)
@@ -135,10 +135,10 @@ SC.words = (t, s) => markScene(t, s, { id: "m903", sayId: "m902", who: "momo", t
 // at the side with his kopi. GLITCH rolls up (from the right, FACES left) with his can, presses one finger on the soil ("...No."), saves
 // the rule and rolls off (FACES right, the way he rolls). Basil crosses out FAST and writes PROPERLY; the high-five LANDS: CLAP!
 SC.finish = (t, s) => { const c = [1, 960, 540], t1 = LT("k1001") - 1.6, tOff = LE("k1005") + .1, tSg = MK("sign"), tCl = MK("clap");
-  const gx = t < tOff ? lerp(2150, 1340, eo(clamp((t - t1) / 1.6))) : lerp(1340, 2300, ei(clamp((t - tOff) / 1.6)));
+  const gx = t < tOff ? lerp(2150, 1760, eo(clamp((t - t1) / 1.6))) : lerp(1760, 2300, ei(clamp((t - tOff) / 1.6)));   /* v4: GLITCH stops at the right (was 1340, in front of Pip), >= 60 px clear */
   const leaving = t >= tOff, gPose = t >= LT("k1003") - .3 && t < tOff - .1 ? "down" : "jug", gFace = t >= LT("k1003") - .3 && t < LT("k1004") + .2 ? "surprised" : "happy";
   const gScr = t >= MK("wet") - .1 && t < LT("k1005") ? `<rect x=".3" y=".06" width=".4" height=".2" rx=".05" fill="#0E3A3A" opacity=".85"/><text x=".5" y=".205" font-family="Fredoka" font-weight="700" font-size=".1" text-anchor="middle" fill="#9FFFE0">WET</text>` : "";
-  const glitch = t >= t1 && gx < 2250 ? (leaving ? TF(gx, 1062, .42, `<!--FACES:right glitch-->` + glitchV3(t, { pose: "jug", face: "happy", roll: (gx - 1340) / .42, talk: false })) : TF(gx, 1062, -.42, `<!--FACES:right glitch-->` + glitchV3(t, { pose: gPose, face: gFace, roll: (2150 - gx) / .42, scr: gScr, mirror: true }), 0, .42)) : "";
+  const glitch = t >= t1 && gx < 2250 ? (leaving ? TF(gx, 1062, .42, `<!--FACES:right glitch-->` + glitchV3(t, { pose: "jug", face: "happy", roll: (gx - 1760) / .42, talk: false })) : TF(gx, 1062, -.42, `<!--FACES:right glitch-->` + glitchV3(t, { pose: gPose, face: gFace, roll: (2150 - gx) / .42, scr: gScr, mirror: true }), 0, .42)) : "";
   const tr0 = tSg - .3, ur = 0, bx = 700, by = 960, runB = false;   // Basil stays behind the desk and points at the sign as FAST is crossed out
   const cross = clamp((t - tSg) / .45), proper = clamp((t - tSg - .45) / .6);
   window._BUBAT = { basil: [560, 330], pip: [1560, 380], momo: [420, 420] };
@@ -147,10 +147,10 @@ SC.finish = (t, s) => { const c = [1, 960, 540], t1 = LT("k1001") - 1.6, tOff = 
   return x2place("vdv2", "", c) + (ur <= 0 ? basilB : "")
     + CAM(TF(DK.x, DK.y, DK.k, deskV3(t, { cross, proper })), c[0], c[1], c[2]) + CAM(TF(CHX, DK.y + 2, CHK * 1.1, saucerV3()) + TF(CHX, DK.y, CHK, chilliV3(t, { body: "tallr", face: t >= LT("k1004") - .1 && t < tCl - .3 ? "smug" : laugh ? "tall_happy" : "tall" })), c[0], c[1], c[2])
     + (laugh && t < tCl + 1.2 ? popSpark(t, tCl, CHX, 560, 140) : "")
-    + x2lim(t, c, { bag: true, laugh, sip: t > s.t0 + .3 && t < t1 ? .6 : 0, nod: laugh ? .06 * Math.sin(t * 9) : 0, wave: t >= tCl - .3 && t < tCl + 1.2 }) + (leaving ? "" : glitch)
+    + (leaving ? "" : glitch)   /* v4 (side characters only for their moment): no Uncle Lim in the cosy end (he has no line here) */
     + (ur > 0 ? basilB : "")
     + x2bc(c, "momo", lerp(420, 470, eio(clamp((t - tCl + 1.0) / .6))), 1060, 370, t, { in: s.t0 - .5, poses: [[0, "sit"], [LT("k1004") + .1, "laugh/cheer"], [LE("k1005") + .2, "sit"], [tCl - .3, "hi5/cheer"], [tCl + .6, "laugh/cheer"], [LT("k1006") + .2, "arms_crossed"]], look: 6, achieved: true })
-    + x2bc(c, "pip", lerp(1560, 1420, eio(clamp((t - tCl + 1.0) / .6))), 1060, 360, t, { in: s.t0 - .5, flip: true, poses: [[0, "sit"], [LT("k1001") + .3, "thinking"], [LT("k1004") + .1, "embarrassed/cheer"], [LE("k1005") + .2, "sit"], [tCl - .3, "hi5/cheer"], [tCl + .6, "proud/cheer"], [LT("k1006") + .3, "sit"]], look: -6, achieved: true })
+    + x2bc(c, "pip", lerp(1360, 1300, eio(clamp((t - tCl + 1.0) / .6))), 1060, 360, t,   /* v4: 200 px left (was 1560 -> 1420): GLITCH parks at the right */ { in: s.t0 - .5, flip: true, poses: [[0, "sit"], [LT("k1001") + .3, "thinking"], [LT("k1004") + .1, "embarrassed/cheer"], [LE("k1005") + .2, "sit"], [tCl - .3, "hi5/cheer"], [tCl + .6, "proud/cheer"], [LT("k1006") + .3, "sit"]], look: -6, achieved: true })
     + (leaving ? glitch : "") + x2gSay("k1001", 1500, 300, t, { tail: 0 }) + x2gSay("k1002", 960, 330, t, {}) + x2gSay("k1003", 1500, 330, t, {}) + x2gSay("k1004", 960, 330, t, {}) + x2gSay("k1005", 1500, 330, t, {})
     + (t >= LE("k1003") - .3 ? comicWord(t, LE("k1003") - .3, 1660, 500, "beep.", { size: 40, tiny: true, col: "#9FFFE0", d: .7 }) : "")
     + (t >= tCl ? comicWord(t, tCl, 760, 420, "CLAP!", { size: 110, d: 1.1 }) : "")

@@ -124,10 +124,10 @@ SC.lcroots = (t, s) => { const k = 1, tT = MK("think0"), tA = MK("air"), tC = MK
   const panelIn = `<g transform="translate(960 560)">${OP(cu, cutawayV3(t, cu))}</g>`;
   const ch = t >= tSo - .2 ? OP(clamp((t - tSo + .2) / .4), TF(960, 880, 1.05, chilliV3(t, { body: "wilt", face: t >= LT("x606") - .2 ? "shy" : "droop" }))) : "";
   const L = (txt, x, y, px, py, a, b, col) => t >= a - .05 && t < b + .35 ? OP(spring(t, a, .4) * (1 - ramp(t, b, .3)), plabel(x, y, txt, px, py, 34, col)) : "";
-  const labs = L("spaces full of water", 560, 230, 640, 420, MK("spaces") - .1, tSo - .3, "#BFE6F7") + L("rotting roots", 830, 880, 590, 700, MK("rot") - .1, tSo - .3, "#FFB3A0")
-    + L("air pockets", 1380, 260, 1270, 430, MK("spaces") + .6, tSo - .3, "#fff") + L("healthy roots", 1250, 900, 1310, 700, MK("rot") + .4, tSo - .3, "#9FE7B0");
+  const labs = L("spaces full of water", 560, 230, 640, 420, MK("spaces") - .1, tSo - .3, "#BFE6F7") + L("rotting roots", 930, 795, 590, 700, MK("rot") - .1, tSo - .3, "#FFB3A0")
+    + L("air pockets", 1380, 260, 1270, 430, MK("spaces") + .6, tSo - .3, "#fff") + L("healthy roots", 1430, 880, 1310, 700, MK("rot") + .4, tSo - .3, "#9FE7B0");
   const arrows = t >= tC - .1 && t < tSo ? OP(spring(t, tC - .1, .4) * (1 - ramp(t, tSo - .3, .3)), [0, 1, 2].map((i) => { const ph = ((t - tC) * .8 + i / 3) % 1; return `<g transform="translate(${n2(520 + 50 * i)} ${n2(560 + 90 * ph)})"><path d="M0 0 L30 0" stroke="#5CB8F0" stroke-width="10" stroke-linecap="round"/><path d="M38 -14 L54 14 M54 -14 L38 14" stroke="#E5484D" stroke-width="7" stroke-linecap="round"/></g>`; }).join("")) : "";
-  const verdict = t >= tV ? TF(960, 900, spring(t, tV, .45) * (1 - ramp(t, tSo - .3, .3)), tpill(0, 0, "TOO MUCH WATER, NO HOLE", 44, "#E5484D", "#fff", { w: 700 })) : "";
+  /* v4: "rotting roots" / "healthy roots" moved out from under the verdict pill (it covered both) */ const verdict = t >= tV ? TF(960, 900, spring(t, tV, .45) * (1 - ramp(t, tSo - .3, .3)), tpill(0, 0, "TOO MUCH WATER, NO HOLE", 44, "#E5484D", "#fff", { w: 700 })) : "";
   const absorb = t >= tB - .2 && t < tSo ? OP(spring(t, tB - .2, .4) * (1 - ramp(t, tSo - .3, .3)), `<circle cx="1290" cy="640" r="120" fill="#FFF6B0" opacity="${n2(.25 + .15 * Math.sin(t * 6))}"/>` + [0, 1, 2, 3].map((i) => { const ph = ((t - tB) * .7 + i / 4) % 1; return `<path d="M${n2(1180 + 70 * ph)} ${620 + i * 22} l20 0" stroke="#5CB8F0" stroke-width="8" stroke-linecap="round"/><circle cx="${n2(1170 + 80 * ph)}" cy="${600 + i * 26}" r="5" fill="#FFE27A"/>`; }).join("") + (t >= MK("salts") ? tpill(1300, 470, "water + mineral salts: in", 30, "#fff", P.ink, { w: 700 }) : "")) : "";
   const think = t >= tT - .1 && t < tA - .2 ? `<rect width="1920" height="1080" fill="${P.night}" opacity="${n2(.45 * spring(t, tT - .1, .4) * (1 - ramp(t, tA - .5, .3)))}"/>` + TF(960, 470, spring(t, tT - .1, .45) * (1 - ramp(t, tA - .5, .3)), `<g filter="url(#drop)"><rect x="-430" y="-230" width="860" height="440" rx="32" fill="#FFF8EA" stroke="${P.sun}" stroke-width="10"/></g>` + tpill(0, -230, "THINK!", 44, P.sun, P.ink, { w: 700 }) + T(0, -120, "Wet soil, but a droopy plant. Why?", 44, P.ink, { w: 700 })
     + TF(-200, 160, .55, chilliV3(t, { body: "wilt", face: "droop", talk: false }) + `<ellipse cx="0" cy="-146" rx="90" ry="12" fill="#5CB8F0" opacity=".8"/>`) + TF(200, 160, .55, chilliV3(t, { body: "wilt", face: "droop", talk: false }))
@@ -163,7 +163,7 @@ SC.system = (t, s) => { const c = camOn([960, 700], 1.0 + .06 * eio(clamp((t - s
 // GLITCH rolls in from the right (FACES left: mirrored, the way he rolls; screen to the front) with his watering can, and stops beside the
 // desk; Momo steps round to stand between him and Chilli; Basil and Pip a step back at the left (a two-shot). His chest display slides out
 // as a second, LOWER screen beside him: the evidence, one picture at a time; then the KNOWLEDGE LOG.
-const GX = 1680, GK = .43, GY = 1040;
+const GX = 1740, GK = .43, GY = 1040;   /* v4 (teacher 28 Nov: GLITCH never too close to the buddies): 60 px right (was 1680); Momo stays at 1280 */
 function x2glitch(t, s) { const tA = s.t0, arrive = clamp((t - tA) / 1.6), x = lerp(2200, GX, eo(arrive)), roll = (x - 2200) * -1 / GK;
   const ev = MK("ev1"), ez = MK("bzzt"), tU = MK("upd"), tSt = MK("stored"), tQ = MK("req");
   let pose = "jug", face = "smug", scr = "";
@@ -185,7 +185,7 @@ SC.glitch = (t, s) => { const tA = s.t0, low = 1 - eio(clamp((t - LT("g451") - 1
   const pk = t >= tSc - .2 && t < ez ? spring(t, tSc - .2, .45) : t >= tU && t < s.t1 ? spring(t, tU, .45) * (1 - ramp(t, s.t1 - .4, .3)) : t >= ez && t < ez + .3 ? 1 - ramp(t, ez, .3) : 0;
   const pic = t < ev2 - .1 ? evRoots() : t < ev3 - .1 ? evPool() : evNoHole();
   const panel = t < tU ? chestPanel(t, 1, pic + (t < ev ? `<rect x="-280" y="-190" width="560" height="380" fill="#DDF5EC"/>` + T(0, 16, "SCANNING...", 52, INKG) : "")) : chestPanel(t, 1, logCard(t, (t - tSt - .2) / .8, t >= MK("req") + .9 ? 1 : 0));
-  const momoX = t < LT("g452") + .4 ? 1360 : lerp(1360, 1420, eo(clamp((t - LT("g452") - .4) / .6)));
+  const momoX = 1280;   /* v4: Momo no longer steps right into GLITCH (>= 60 px clear of him in every pose; was 1360 -> 1420) */
   window._BUBAT = { basil: [480, 400], pip: [760, 330], momo: [640, 300] };
   const pipB = x2bc(c, "pip", 700, 965, 330, t, { in: s.t0 - .5, poses: [[0, "surprised"], [LT("g451") + .5, "sit"], [LE("g454") + .1, "sit"], [LT("g455") - .1, "sit"], [LE("g455") + .1, "thinking"], [LT("g459") + .4, "sit"]], look: 8 });
   return x2place("vdv2", "", c) + pipB + CAM(x2desk(t), c[0], c[1], c[2]) + CAM(TF(CHX, DK.y, CHK, chilliV3(t, { body: "wilt", face: "droop", win: t >= tSc - .3 && t < ez + .5 ? 1 : 0, winSt: "rot" })), c[0], c[1], c[2])

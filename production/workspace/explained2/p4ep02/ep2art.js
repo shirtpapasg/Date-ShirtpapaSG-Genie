@@ -1,3 +1,5 @@
+// v4 (teacher 28 Nov 2026: words never read mirrored): a <text> inside a mirrored group is flipped back about its own x (from P4 EP3 v2 s1.js)
+var unflipText = (s) => s.replace(/<text x="([-\d.]+)" y="([-\d.]+)"[^>]*>[\s\S]*?<\/text>/g, (m, x, y) => `<g transform="translate(${x} ${y}) scale(-1 1) translate(${-x} ${-y})">${m}</g>`);
 // ep2art.js: P4 EP2 "Help! I'm Wilting!": the guests and the new props/sets (script ../p4/p4_ep02_script.md v2.1, sections 6b and 7).
 // CHILLI (the teacher's paintings, 27 Nov 2026; ../characters/chilli/cut_chilli.py): two layers, the PLANT body by story state and the FACE by
 //   emotion, one pot (rim 200 local units wide, the base centre at 0,0). CHILLI_PAINTED = false switches back to EP1's code drawing.
@@ -106,7 +108,7 @@ function glitchV3(t, o = {}) { if (!GM) return "";
   // the screen: the blank glass + a code face (or the painted face, kept), a soft glow, extra content
   const gl = 1 - (o.dim || 0) * .6;
   let S = "";
-  if (!painted) S += `<use href="#s_${pre}screen"/>` + `<g>${glitchFace(face, scr.x, scr.y, scr.w, scr.h, t, { mouth: talk })}</g>`;
+  if (!painted) S += `<use href="#s_${pre}screen"/>` + `<g>${o.mirror ? unflipText(glitchFace(face, scr.x, scr.y, scr.w, scr.h, t, { mouth: talk })) : glitchFace(face, scr.x, scr.y, scr.w, scr.h, t, { mouth: talk })}</g>`;   /* v4: his "?" never reads mirrored */
   S += `<rect x="${scr.x + 6}" y="${scr.y + 6}" width="${scr.w - 12}" height="${scr.h - 12}" rx="30" fill="#E8FFD8" opacity="${n2(.08 * gl)}"/>`;
   if (o.dim) S += `<rect x="${scr.x}" y="${scr.y}" width="${scr.w}" height="${scr.h}" rx="34" fill="#0B1A2A" opacity="${n2(o.dim * .35)}"/>`;
   if (o.scr) S += `<g transform="translate(${scr.x} ${scr.y}) scale(${scr.w} ${scr.h})${o.mirror ? " translate(.5 0) scale(-1 1) translate(-.5 0)" : ""}">${o.scr}</g>`;

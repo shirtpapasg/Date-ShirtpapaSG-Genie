@@ -38,14 +38,14 @@ function tw(s, size, w = 700, fam = "Fredoka", ls = 0) { _cv.font = `${w} ${size
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 // a soft pill sized to its text
 function tpill(x, y, text, size = 32, fill = P.ink, ink = "#fff", o = {}) { const w = tw(text, size, o.w || 600, "Fredoka", o.ls || 0) + size * 1.5, h = size * 1.75;
-  return `<g transform="translate(${n2(x)} ${n2(y)})" ${o.nosh ? "" : 'filter="url(#dropS)"'}><rect x="${n2(-w / 2)}" y="${-h / 2}" width="${n2(w)}" height="${h}" rx="${h / 2}" fill="${fill}" ${o.fo ? `opacity="${o.fo}"` : ""}/><rect x="${n2(-w / 2 + 6)}" y="${-h / 2 + 4}" width="${n2(w - 12)}" height="${h * .4}" rx="${h * .2}" fill="#fff" opacity=".14"/></g>` + T(n2(x), n2(y + size * .35), esc(text), size, ink, { w: o.w || 600, ls: o.ls }); }
+  return `<g transform="translate(${n2(x)} ${n2(y)})" ${o.nosh ? "" : 'filter="url(#dropS)"'}><rect x="${n2(-w / 2)}" y="${-h / 2}" width="${n2(w)}" height="${h}" rx="${h / 2}" fill="${fill}" ${o.fo ? `opacity="${o.fo}"` : ""}/><rect x="${n2(-w / 2 + 6)}" y="${-h / 2 + 4}" width="${n2(w - 12)}" height="${h * .4}" rx="${h * .2}" fill="#fff" opacity=".14"/></g>` + T(n2(x), n2(y + size * .35), esc(text), size, ink, { w: o.w || 600, ls: o.ls, x: ink === "#fff" && fill !== P.ink && !/^#[0-3]/.test(fill) ? `stroke="${P.ink}" stroke-width="${n2(size * .16)}" stroke-linejoin="round" paint-order="stroke"` : "" }); }   /* v4 (contrast, teacher 28 Nov 2026): white words on a coloured pill get an ink outline */
 // a label joined to its part by one plain line that touches it (style 7.8)
 function label(x, y, text, px, py, size = 30) { return `<path d="M${x} ${y} L${px} ${py}" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="${px}" cy="${py}" r="6" fill="#fff"/>` + tpill(x, y, text, size, "#fff", P.ink); }
 // location / tag pill: ink pill, sun dot, white then sun text
 function lowerPill(x, y, a, b) { const wa = tw(a, 30, 600), wb = b ? tw(b, 30, 600) + 14 : 0, w = wa + wb + 86;
   return `<g filter="url(#dropS)"><rect x="${x}" y="${y}" width="${n2(w)}" height="62" rx="31" fill="${P.ink}" opacity=".9"/></g><circle cx="${x + 32}" cy="${y + 31}" r="9" fill="${P.sun}"/>` + T(x + 54, y + 41, `${esc(a)}${b ? `<tspan fill="${P.sun}" dx="14">${esc(b)}</tspan>` : ""}`, 30, "#fff", { a: "start", w: 600 }); }
 // "speeded up" tag (time-lapse shots)
-const speeded = (t, t0, t1, x = 1700, y = 1010) => OP(ramp(t, t0, .25) * (1 - ramp(t, t1, .25)), `<g transform="translate(${x} ${y})"><rect x="-128" y="-27" width="256" height="54" rx="27" fill="${P.ink}" opacity=".85"/><path d="M-98 -11 l14 11 l-14 11z M-82 -11 l14 11 l-14 11z" fill="${P.sun}"/>${T(18, 11, "speeded up", 30, "#fff", { w: 600 })}</g>`);
+const speeded = (t, t0, t1, x = 1700, y = 1010) => DHUD(OP(ramp(t, t0, .25) * (1 - ramp(t, t1, .25)), `<g transform="translate(${x} ${y})"><rect x="-128" y="-27" width="256" height="54" rx="27" fill="${P.ink}" opacity=".85"/><path d="M-98 -11 l14 11 l-14 11z M-82 -11 l14 11 l-14 11z" fill="${P.sun}"/>${T(18, 11, "speeded up", 30, "#fff", { w: 600 })}</g>`));   /* v4: screen-fixed (kit/director.js) */
 
 /* ---------- the buddies: the teacher's painted art as cut-out sprites ---------- */
 // each buddy's SIGNATURE COLOUR (the teacher, 20 Nov: bright and saturated, not pastel; never green or blue: those mean LIVING / NON-LIVING)
@@ -300,7 +300,10 @@ function buddy0(who, x, y, h, t, o = {}) { h *= SIZE_K[who] || 1;
   if (o.shadow !== false) out += `<ellipse cx="${n2(x)}" cy="${n2(y - h * .01)}" rx="${n2(h * .36 * sx * k * (1 + lift / 400))}" ry="${n2(h * .06 * k)}" fill="${P.ink}" opacity="${n2(.3 * (1 + lift / 200))}" filter="url(#b4)"/>`;
   out += `<g transform="translate(${n2(x)} ${n2(y + lift)}) rotate(${n2(rot)}) scale(${n2(s0 * sx * twk * fl * 1000) / 1000} ${n2(s0 * sy * 1000) / 1000}) translate(${-S.ax} ${-S.ay})" ${o.rim === false ? "" : `filter="url(#${o.rim || "rimB"})"`}><use href="#s_${name}"/>${o.items === false ? "" : itemsOf(who, name, fl, o)}</g>`;
   if (o.tag !== false) { const sp = speaking(who, t), tI = o.tagIn !== undefined ? o.tagIn : o.in, a = (tI !== undefined ? spring(t, tI + .15, .4) * (1 - ss(tI + 2.4, tI + 2.7, t)) : 0), b = sp ? spring(t, sp.t - .04, .35) : 0, kt = Math.max(a, b) * Math.min(1, k);
-    if (kt > .03) { const size = clamp(h * .115, 26, 40); out += TF(x, Math.min(y + 4, 1080 - size * .95), kt, nameTag(who, size)); } }
+    if (kt > .03) { const size = clamp(h * .115, 26, 40), D = window._DIR;
+      if (!D) out += TF(x, Math.min(y + 4, 1080 - size * .95), kt, nameTag(who, size));
+      else { /* v4: under a director shot the tag is screen-fixed (its own size, inside the frame, never cut by the frame edge) */ const sx = (x - D[1]) * D[0] + 960, sy = (y + 4 - D[2]) * D[0] + 540, hw = (tw(BNAME[who], size, 700) + size * 1.5) / 2 + 12;
+        if (sx > 40 && sx < 1880) out += DHUD(TF(n2(clamp(sx, hw, 1920 - hw)), n2(Math.min(sy, 1080 - size * .95)), kt, nameTag(who, size))); } } }
   return out + fx;
 }
 
@@ -342,7 +345,7 @@ function bubble(x, y, lines, t, t0, t1, o = {}) {
 function sentPages(id) { const L = TL.lines[id], pages = []; let cur = [], t0 = L.t; L.words.forEach((w, i) => { if (!cur.length) t0 = w.a; cur.push(w.w); if (/[.!?]$/.test(w.w) || i === L.words.length - 1) { pages.push({ text: cur.join(" "), t0, t1: w.b }); cur = []; } }); pages.forEach((p, i) => { p.t1 = pages[i + 1] ? pages[i + 1].t0 - .02 : L.end + .45; }); return pages; }
 function wrap(text, size, maxW, wgt = 600, fam = "Fredoka") { const out = []; let cur = ""; for (const w of text.split(" ")) { const tr = cur ? cur + " " + w : w; if (tw(tr, size, wgt, fam) > maxW && cur) { out.push(cur); cur = w; } else cur = tr; } if (cur) out.push(cur); return out; }
 // a buddy's whole line as a bubble (sentence by sentence, exact words). o.merge = show the whole line at once
-function say(id, x, y, t, o = {}) { const L = TL.lines[id]; if (!L) return ""; if (window._SAID) window._SAID[id] = 1; if (t < L.t - .05 || t > L.end + .8) return ""; let s = "";
+function say(id, x, y, t, o = {}) { const L = TL.lines[id]; if (!L) return ""; if (window._SAID) window._SAID[id] = 1; if (t < L.t - .05 || t > L.end + .8) return ""; if (t > L.end && window.dirCutBetween && dirCutBetween(L.end, t)) return "";   /* director: a finished line's bubble ends at the next cut */ let s = "";
   const pages = o.merge ? [{ text: L.text, t0: L.t, t1: L.end + .45 }] : sentPages(id);
   if (!o.merge) for (let i = pages.length - 1; i > 0; i--) if (pages[i].text.split(" ").length + pages[i - 1].text.split(" ").length <= 5) { pages[i - 1].text += " " + pages[i].text; pages[i - 1].t1 = pages[i].t1; pages.splice(i, 1); }
   const mw = (i) => { const Q = !window._BUBORIG && window.BUBPLACE && BUBPLACE[id + "#" + i]; return (Q && Q.mw) || o.maxW || 560; };   // the layout may wrap a page narrower to fit beside its speaker

@@ -230,3 +230,39 @@ GLY4mDzxdaA's (the audio stream is COPIED); bubbles beside the speakers; one 214
   except frames 0-249 and 3900-5349. Crops of Momo every 2 s (217) and Pip / Basil every 4 s checked by eye. Review folder: previews
   re-cut (6.9 / 6.2 / 5.8 / 6.1 MB), momo_fix_before_after.jpg, basil_helmet_before_after.jpg, costumes_on.jpg and before_after_04.jpg
   rebuilt, two lines under "What is new".
+
+## v4: RE-STAGED for the teacher's 28 Nov rules (the director; 28 Nov 2026; NOT uploaded)
+The teacher chose "Fix EP1 and EP2" after setting the 28 Nov rules (`../SERIES_FORMAT.md` 6y/6z, `../MOTION_GUIDE.md` 3, the vault's
+House-Rules). Script, voices, music and timing are EXACTLY v3's / the live GLY4mDzxdaA's: the v4 file carries the live `p4ep02.mp4`'s audio
+stream copied bit for bit. Only the picture changes. Result: `/dev/shm/p4ep02v4/p4ep02_v4.mp4` (RAM; the v3 file is kept). Review: scratchpad
+`p4ep02_v4_review/` (media symlinked into `/dev/shm/p4ep02v4/review/`).
+- **The 10-second rule (THE DIRECTOR):** the same method as P4 EP3 v2 (p4ep03/director_p1.js, census.js), made shareable in `../kit/`:
+  `kit/director.js` (runtime: dirAt / dirFrame / DHUD / dirWrapHud / dirCutBetween; screen things through DHUD stay put),
+  `kit/census.js` (where every character, card and label is, 4 a second), `kit/plan_shots.py` + this folder's `shots_cfg.py` (the shot
+  list: singles, two-shots, the group, Chilli as the subject of Heart's lines, the look-closer panel whole for Heart, slow push-ins /
+  pull-backs / pans on every shot, cuts just before a new speaker, no jump cuts, every framing checked on every census sample: the
+  speaker's head in, no half faces, no face under the HUD, a card or label that comes and goes wholly in or wholly out; LOCK windows: the
+  cold-open hop, the freeze-frame, the THINK card, GLITCH's arrival; hand-placed shots: the words card, the sign, the read-along, "Now you
+  know!", Pip with the leaf card), `kit/preview.js` (a 4 fps 480x270 preview for `../qa/hold_check.py` before the full render),
+  `kit/staging_check.py` (the staging rules on a census). `qa/shotlist.txt`: **97 director shots** (+ the base staging's own cuts).
+  main.js render -> `dirFrame`; page.html loads `director_p1.js` + `../kit/director.js`; common.js finePrint and lib.js speeded go through
+  DHUD; lib.js name tags are screen-fixed under a director shot (never cut by the frame edge); lib.js say(): a finished line's bubble ends
+  at the next cut (no bubble left pointing at someone off screen).
+- **GLITCH >= 60 px from every buddy:** p2.js GX 1680 -> 1740, Momo stays at 1280 (no step into him); p3.js repair: GLITCH stays at the
+  row's left end (190; he no longer rolls across Pip and Basil to 1500), Momo 470 -> 590; finish: GLITCH parks at 1760 (was 1340, in front
+  of Pip), Pip 1560 -> 1360; the cold open's far GLITCH rolls along a higher, farther lane (p1.js y 560, scale .085) above the heads.
+- **Side characters only for their moment:** Uncle Lim is no longer in the cosy end (no line there); in the repair he leaves on the cut
+  after "Okay, can look already." (shots_cfg FORCE); his "Slowly, slowly lah" two-shot is unchanged.
+- **Contrast:** the fix cards' white words, their stamps and the title slam get a thick ink outline (p1.js INKOUT, slamV2); lib.js tpill:
+  white words on a coloured pill get an ink outline. **No mirrored words:** GLITCH's screen face ("?") is flipped back when he is mirrored
+  (ep2art.js unflipText). LOOK CLOSER 2: "rotting roots" / "healthy roots" moved out from under the verdict pill.
+- Rebuild: `prep_v4.sh` (census -> plan_shots -> bubble_layout -> census of the final picture -> staging_check -> preview -> hold
+  check), then `run_v4.sh` (full render on the lock, RAM, audio copied from p4ep02.mp4).
+- **Result (28 Nov, 11:17-11:35 UTC render, second full render after the "a finished bubble ends at the cut" fix):**
+  `/dev/shm/p4ep02v4/p4ep02_v4.mp4` (296.2 MB, RAM; the disk had 3084 MB free, so it stays in RAM: copy it here only when there is room,
+  BEFORE a reboot) 1920x1080, 30 fps, 13596 frames = 7:33.2, decode 0 errors; audio stream md5 234633d23520c4e646c99def2fd4d195 = the
+  live p4ep02.mp4's (bit-identical); -16.0 LUFS, -2.4 dBTP; **hold_check: longest 8.25 s (438.75-447.00, the blooper), 0 holds over 10 s,
+  293 picture changes** (v3: 28.0 s, 18 over); blackdetect: only the planned 0.47 s at the end. staging_check on the final picture: GLITCH
+  >= 60 px from every buddy, Uncle Lim only in his moments, 0 mirrored words, 0 bike helmets. face_cover_scan: the by-design runs only
+  (+ one frame of Pip's name tag at 289.4 s). facing_scan: no backwards movers. Stills every 2.5 s checked by eye (preview) and every 5 s
+  (final). NOT uploaded: upload as a NEW video replacing GLY4mDzxdaA after the teacher's "OK" (upload_v2.json is the metadata model).
