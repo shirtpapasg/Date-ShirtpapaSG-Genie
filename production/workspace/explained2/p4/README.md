@@ -9,6 +9,8 @@ rendered or uploaded.
 | `p4_ep02_script.md` | EP2 The plant system (**v2, 27 Nov**: "Help! I'm Wilting!", villain GLITCH; v1 kept as `p4_ep02_script_v1.md`) | D Help Desk | Chilli the chilli plant: "I'm watered every single day, in my beautiful new pot. So WHY am I wilting?" | 7:54 model (about 7:30 built) |
 | `p4_ep03_script.md` | EP3 Read a leaf like a scientist (**v2, 28 Nov**: "The Case of the Mystery Leaf", villain GLITCH with his colour-and-size scanner and sticky tape, knowledge log entry 2; v1 kept as `p4_ep03_script_v1.md`) | A Case File | EP2's leaf on the Help Desk; GLITCH: "Owner: the mango tree." and a roll of tape | 7:54 model (about 7:30 built) |
 | `p4_ep04_script.md` | EP4 Plants with superpowers: cactus, climbers, carrots (**v2, 28 Nov**: "The Prickly Patient", the Plant Clinic in doctor costumes, villain GLITCH (he taped the plastic leaves), knowledge log entry 3, the four-face score bar with a bonus point; **v2.1, 28 Nov**: the shot plan (138 shots, none over 6.9 s), 13 red-trace zooms for the comparisons, no bike helmets, GLITCH 60 px clear, Uncle Lim only for his moment and his hint #1, the log's BEATEN BY methods; v1 kept as `p4_ep04_script_v1.md`) | D Help Desk | Spike the cactus: "Doctor, my family loves me too much!" Watered every day, kept in the dark bathroom, plastic leaves taped on; GLITCH: "...Not me." | 7:57 model (about 7:41 built) |
+| `p4_ep05_script.md` | EP5 The five human systems (**v1, 28 Nov**: "The Great Body Race", the first Challenge: a relay obstacle race on the school field; villain Duchess the posh cat ("Muscles do all the work."), GLITCH the timekeeper with the habit seed BASIL: ACTS FIRST · PIP: CHECKLIST · MOMO: FOLLOWS SNACKS and knowledge log entry 4 (BEATEN BY: CLASSIFY); a fair test breaks the tie (breaths and heartbeats, resting and after the run); the 28 Nov camera rule (148 still shots, 2 camera moves), 7 red-trace zooms, normal P4 look, the mock-epic moment once; 23 questions) | C Challenge | Duchess: "Darlings, this table is in the perfect light." She bets the Help Desk on a race; Basil: "Deal!" | 7:56 model (about 7:40 built) |
+| `p4_ep06_script.md` | EP6 Chicken rice, Part 1: mouth to stomach (**v1, 28 Nov**: "The Case of the Missing Chicken Rice", the second Case File; villain Kopi the Macaque ("Chewing is for slowpokes!"), the snail witness, the chewing test and the cube model (infer from evidence), GLITCH at his dock (the copying-Heart seed, knowledge log entry 5, BEATEN BY: INFER FROM EVIDENCE), Heart hint #5, Uncle Lim hint #2, the approved burp gag; 132 still shots, 2 camera moves, 7 red-trace zooms; 23 questions) | A Case File | Kopi: "Five seconds, lizard! Go!" Four seconds later the plate is empty and Basil feels like he swallowed a brick | 7:45 model (about 7:25 built) |
 
 **Read first, in this order:** SecondBrain `Plans/videos/P4-new-direction.md` (the brief: problem first, three fix cards, the story spine,
 the four formats, humour by age, Heart's arc) · `Plans/videos/P4-series-plan.md` (topics, cast) · `../p3_ep27_bridge_script.md` (the pilot:
@@ -49,7 +51,8 @@ Each script has the same sections, so any agent can find anything:
   Macaque, GLITCH the Robot, Duchess) causes or worsens the problem in a way that IS the science, stays funny and never truly mean or
   scary, is won over by that episode's scientific method (never beaten by force), and leaves a hook to return. EP2: GLITCH.
 - **Episodes link by story:** EP1 ends with Chilli hopping up to the new Science Help Desk → EP2; EP2 ends with a leaf that is not Chilli's
-  → EP3; EP3 ends with Spike at the desk → EP4; EP4 teases EP5's obstacle race (the Challenge format).
+  → EP3; EP3 ends with Spike at the desk → EP4; EP4 teases EP5's obstacle race (the Challenge format); EP5 ends on Basil's boast and Kopi's "...Prove it." → EP6; EP6 ends on "the
+  case continues: six and a half metres of tube!" → EP7.
 - **The Science Help Desk** (a folding table with a desk bell at the void deck) is the buddies' P4 club corner: the home of every Help Desk
   (D) episode and the place a Case File (A) starts.
 
@@ -60,11 +63,14 @@ Each script has the same sections, so any agent can find anything:
 | 2 (v2) | 3 (wrong) | 1 (right) | 2 (wrong) | 1 | Momo |
 | 3 (v2) | 2 (wrong) | 1 (wrong) | 3 (right; rushes CASE CLOSED! once) | 3 | Pip |
 | 4 (v2) | 2 (right) | 3 (wrong) | 2 (right card, **wrong reason: no point**; scores in the bonus) | 2 | Basil |
-The right card so far: 2, 1, 3, 2 (EP1-EP4 v2); keep varying it so children cannot learn a position. **EP4 v2 adds a bonus point** (a two-chip
-pick with reasons, root or stem?), so the four-face score bar tells a story: Pip 1 · Momo 1 · Basil 1 at the end.
+| 5 (v1) | 2 (wrong) | 3 (right) | 1 (wrong; all three score in the bonus) | 3 | Momo |
+| 6 (v1) | 3 (wrong) | 2 (wrong) | 1 (right; "Right card. Wrong lunch."; Pip and Momo score in the bonus) | 1 | Pip |
+The right card so far: 2, 1, 3, 2, 3, 1 (EP1-EP4 v2, EP5-EP6 v1); keep varying it so children cannot learn a position. **EP4 v2 adds a bonus point** (a two-chip
+pick with reasons, root or stem?), so the four-face score bar tells a story: Pip 1 · Momo 1 · Basil 1 at the end. EP5 ends Momo 2 · Pip 1 ·
+Basil 1 (a three-choice bonus prediction); EP6 ends Basil 1 · Pip 1 · Momo 1 (a two-chip bonus on the cube model).
 The right buddy explains the right answer; a wrong buddy speaks only to fix their own idea or to teach a term in a later scene. Basil has at
 the most lines of the three buddies in every episode (lines: EP1 Basil 16, Pip 14, Momo 13; EP2 Basil 12, Pip 11, Momo 9; EP3 Basil 14,
-Momo 11, Pip 7; EP4 v2 Basil 17, Momo 13, Pip 13); in EP2 the right buddy, Pip, speaks the most words, because he leads the diagnosis.
+Momo 11, Pip 7; EP4 v2 Basil 17, Momo 13, Pip 13; EP5 v1 Basil 16, Pip 13, Momo 10; EP6 v1 Basil 16, Pip 14, Momo 11); in EP2 the right buddy, Pip, speaks the most words, because he leads the diagnosis.
 
 ## 4. Pacing (the teacher: "the rhythm of P3 EP1-10")
 - **Target:** about 105-117 spoken words a minute; voice on about 70% of the time; real think time on every choice. The four scripts:
@@ -102,6 +108,8 @@ Momo 11, Pip 7; EP4 v2 Basil 17, Momo 13, Pip 13); in EP2 the right buddy, Pip, 
 | 3 | P4 EP2 | Chilli: "Thank you for listening. Nobody ever listens to a plant." Heart: "I know the feeling." (v2: about 5:45 by the model) |
 | - | P4 EP3 | none, on purpose (a gap keeps them rare) |
 | 4 | P4 EP4 | Spike looks around for the voice: "Where are you, exactly?" Heart: "Right here." |
+| - | P4 EP5 | none, on purpose (the "Not you, Heart." name joke is not a hint) |
+| 5 | P4 EP6 | Momo: "Heart, what's your favourite food?" Heart: "...I've read that the chicken rice here is very good." |
 - Ahead: EP15 a buddy asks why Heart never makes mistakes; EP20-EP22 glitches with "Spot Heart's mistake!" (every mistake caught on screen
   within seconds, ideally by the viewer first).
 
@@ -109,8 +117,9 @@ Momo 11, Pip 7; EP4 v2 Basil 17, Momo 13, Pip 13); in EP2 the right buddy, Pip, 
 - Pip (grey), Momo (coral), Basil (teal), in the teacher's coloured paintings; each with their P4 item from the pilot (Pip's goggles,
   Basil's P4 LAB SCIENTIST badge, Momo's magnifier) where it fits.
 - **Guests only where they teach, living in their own topic:** Chilli (a chilli-padi plant, EP2; mentioned in EP4) and Spike (a cactus,
-  EP4). Faces sit on the pot, never on a leaf or a body part. Each needs a new Kokoro guest voice, tested for the teacher before use.
-- **The hidden animal returns in Case File (A) episodes only** (EP3: the garden snail "witness", named with its picture, a new fair spot
+  EP4). **Villains of the week (approved troublemakers):** Duchess the posh cat (EP5) and Kopi the Macaque (EP5's last line; EP6, EP7), each
+  with 8 paintings and a new voice tested for the teacher first; GLITCH files a log entry in every episode he appears in. Faces sit on the pot, never on a leaf or a body part. Each needs a new Kokoro guest voice, tested for the teacher before use.
+- **The hidden animal returns in Case File (A) episodes only** (EP3 and EP6: the garden snail "witness" with its crown, named with its picture, a new fair spot
   per scene, revealed with a true fun fact). Fix-It, Help Desk and Challenge episodes leave it out.
 
 ## 8. Words, science and the book
