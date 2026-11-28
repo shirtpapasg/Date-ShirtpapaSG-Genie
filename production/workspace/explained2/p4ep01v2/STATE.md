@@ -319,3 +319,13 @@ copied bit for bit; only the picture changes. Result: `/dev/shm/p4ep01v3/p4ep01v
   windows. face_cover_scan: the live cut's by-design runs + one frame (399.2 s) of Uncle Lim's bubble edge. facing_scan: no backwards
   movers. Stills every 2.5 s (preview) and every 5 s (final) checked by eye. NOT uploaded: upload as a NEW video replacing c4ZDCAD2vPM
   after the teacher's "OK" (upload_fix.json is the metadata model).
+- **v3 uploaded 28 Nov (~13:55 UTC, the teacher's "Ok" to replace c4ZDCAD2vPM):** a container restart at ~13:12 UTC wiped /dev/shm, so
+  `run_v3.sh` re-rendered the file first (committed code, no change): 273,200,423 bytes, 13086 frames = 7:16.2, decode 0 errors, audio
+  md5 732ed80971ee808d71dee27d6d643bcd, hold_check 262 picture changes / longest 9.0 s (0-9 s) / 0 over 10 s: the same numbers as the
+  reviewed render. Live as **oVgwxdDzXqQ** (https://youtu.be/oVgwxdDzXqQ), public, Made for Kids, Education, English (config
+  `upload_v3.json`: c4ZDCAD2vPM's title, description with chapters, tags; same timing). Thumbnail **`thumb_v3.jpg`** (`thumbP4v3.js`:
+  thumb.jpg showed Basil in his bike helmet in the ice box, off the bike; now bare-headed with his P4 LAB badge as in the v3 cold open,
+  the pigeon on his head; `qa/thumb_v3_320.jpg`). It replaces c4ZDCAD2vPM at position 1 in PLK9BW3T6kXx4 and PLPfEuT7l4KjI
+  (oVgwxdDzXqQ, tNLnE7X8zk8, 8mQZiunF-W8, ...). c4ZDCAD2vPM STAYS PUBLIC with a NEW VERSION line; XkBQqzYyMdM's, 7OBnZam5Xzs's,
+  22u5mW_m9y8's and FOvUezOZJbo's NEW VERSION lines now point to oVgwxdDzXqQ. Chapters: key oVgwxdDzXqQ in `chapters_p3.json`.
+  TheOneApp #288 (P4 no. 1), merged (a211894), not deployed. The mp4 is only in RAM (`/dev/shm/p4ep01v3/p4ep01v3.mp4`).

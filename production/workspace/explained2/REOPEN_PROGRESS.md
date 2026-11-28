@@ -225,3 +225,8 @@
   - It replaces KLHY6W_dTR4 at position 2 in PLK9BW3T6kXx4 and PLPfEuT7l4KjI (after GLY4mDzxdaA). KLHY6W_dTR4 gets the NEW VERSION line and STAYS PUBLIC (the teacher decides).
   - PNe2DU8sFTI's NEW VERSION line now points to 8mQZiunF-W8. Chapters: key 8mQZiunF-W8.
   - The app: TheOneApp #287 (P4 no. 3 = 8mQZiunF-W8), merged by Claude (02d6264); not deployed.
+- 2026-11-28 ~13:40-13:55 UTC: P4 EP2 v4 and P4 EP1 v3 (re-filmed for the teacher's 28 Nov rules; script, voices, music and timing unchanged) are live, public (the teacher's "Ok").
+  - A container restart (~13:12 UTC) had wiped /dev/shm (the reviewed v4/v3 files, and the RAM copies of p4ep03_v2 / p4ep01v2_fix / p4ep02 v3); run_v4.sh and run_v3.sh re-rendered both from the committed code, checked identical in frames, audio md5 and hold_check to the reviewed renders.
+  - EP2 v4 = tNLnE7X8zk8 (replaces GLY4mDzxdaA; thumbnail p4ep02/thumb_v4.jpg, doctor coat). EP1 v3 = oVgwxdDzXqQ (replaces c4ZDCAD2vPM; thumbnail p4ep01v2/thumb_v3.jpg, no helmet). Same titles, descriptions (chapters), tags, Made for Kids, Education. Configs p4ep02/upload_v4.json, p4ep01v2/upload_v3.json.
+  - Both P4 playlists now start oVgwxdDzXqQ, tNLnE7X8zk8, 8mQZiunF-W8. GLY4mDzxdaA and c4ZDCAD2vPM get NEW VERSION lines and STAY PUBLIC; E-HFXLaeP94, loaPYprOWDQ -> tNLnE7X8zk8; XkBQqzYyMdM, 7OBnZam5Xzs, 22u5mW_m9y8, FOvUezOZJbo -> oVgwxdDzXqQ. Chapters: keys tNLnE7X8zk8, oVgwxdDzXqQ.
+  - The app: TheOneApp #288 (P4 no. 1 and no. 2), merged by Claude (a211894); not deployed.

@@ -266,3 +266,13 @@ stream copied bit for bit. Only the picture changes. Result: `/dev/shm/p4ep02v4/
   >= 60 px from every buddy, Uncle Lim only in his moments, 0 mirrored words, 0 bike helmets. face_cover_scan: the by-design runs only
   (+ one frame of Pip's name tag at 289.4 s). facing_scan: no backwards movers. Stills every 2.5 s checked by eye (preview) and every 5 s
   (final). NOT uploaded: upload as a NEW video replacing GLY4mDzxdaA after the teacher's "OK" (upload_v2.json is the metadata model).
+- **v4 uploaded 28 Nov (~13:40 UTC, the teacher's "Ok" to replace GLY4mDzxdaA):** a container restart at ~13:12 UTC wiped /dev/shm, so
+  `run_v4.sh` re-rendered the file first (committed code, no change): 296,191,959 bytes, 13596 frames = 7:33.2, decode 0 errors, audio
+  md5 234633d23520c4e646c99def2fd4d195, hold_check 293 picture changes / longest 8.25 s (438.75-447.00) / 0 over 10 s: the same numbers
+  as the reviewed render, and its 125-245 s contact sheet matches the review's frame for frame. Live as **tNLnE7X8zk8**
+  (https://youtu.be/tNLnE7X8zk8), public, Made for Kids, Education, English (config `upload_v4.json`: GLY4mDzxdaA's title, description
+  with chapters, tags; same timing). Thumbnail **`thumb_v4.jpg`** (`thumbP4ep02_v4.js`: thumb.jpg's layout, Basil in his doctor coat
+  and stethoscope, no helmet; `qa/thumb_v4_320.jpg`). It replaces GLY4mDzxdaA at position 2 in PLK9BW3T6kXx4 and PLPfEuT7l4KjI
+  (oVgwxdDzXqQ, tNLnE7X8zk8, 8mQZiunF-W8, ...). GLY4mDzxdaA STAYS PUBLIC with a NEW VERSION line; E-HFXLaeP94's and loaPYprOWDQ's NEW
+  VERSION lines now point to tNLnE7X8zk8. Chapters: key tNLnE7X8zk8 in `chapters_p3.json`. TheOneApp #288 (P4 no. 2), merged
+  (a211894), not deployed. The mp4 is only in RAM (`/dev/shm/p4ep02v4/p4ep02_v4.mp4`): the disk has about 3.0 GB free.
