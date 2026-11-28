@@ -282,3 +282,40 @@ the runaway track's every pillar). Built on the live version (fix pass 8 + the l
 - Review (scratchpad `p4ep01_fix_review/`, not committed): index.html, 720p preview in 3 parts (13.3 / 14.1 / 10.9 MB), before/after
   stills (5:37 void deck, 2:26 ramp, 2:39 runaway), 76-bubble contact sheets. Upload as a NEW video only after the teacher's OK.
 - **Uploaded 28 Nov (the teacher's "ok"):** `p4ep01v2_fix.mp4` is live as c4ZDCAD2vPM (config `upload_fix.json`); it replaces XkBQqzYyMdM in both playlists (XkBQqzYyMdM stays public with a NEW VERSION line). TheOneApp #284.
+
+## v3: RE-STAGED for the teacher's 28 Nov rules (the director; 28 Nov 2026; NOT uploaded)
+The teacher chose "Fix EP1 and EP2" after setting the 28 Nov rules (`../SERIES_FORMAT.md` 6y/6z, `../MOTION_GUIDE.md` 3, the vault's
+House-Rules). Script, voices, music and timing are EXACTLY the live c4ZDCAD2vPM's: the v3 file carries `p4ep01v2_fix.mp4`'s audio stream
+copied bit for bit; only the picture changes. Result: `/dev/shm/p4ep01v3/p4ep01v3.mp4` (RAM). Review: scratchpad `p4ep01_v3_review/`.
+- **The 10-second rule (THE DIRECTOR):** the shared kit from P4 EP2 v4 (`../kit/director.js`, `census.js`, `plan_shots.py`, `preview.js`,
+  `staging_check.py`; see `../p4ep02/STATE.md` v4) with this folder's `shots_cfg.py`: AUTO scenes (cold after the pull-back, fix cards,
+  bell, chain, brakes, runaway's end, race, the look-closer at Uncle Lim's bike and at Basil's body (the panel whole for Heart), the
+  turned-round chain, system, words, finish); LOCK windows (the cold open's freeze and pull-back, the ride-off from behind and the round
+  face close-up, the runaway's four rolling-bike shots, Heart's trailer, the THINK card); hand-placed shots (the split-screen race: close
+  on Basil's half, then Uncle Lim's half for his line; a slow push-in on the THINK card's silent countdown; the words card; the
+  read-along; "Now you know!"). `qa/shotlist.txt`: **79 director shots** (+ the base staging's own cuts). Same engine hooks as EP2 v4:
+  main.js dirFrame (+ window._T), page.html, common.js finePrint / lib.js speeded through DHUD, screen-fixed name tags (none when the
+  feet are below the frame), say(): a finished line's bubble ends at the next cut, tpill outlines.
+- **Bike helmets only while cycling (`helmets.js`):** Basil wears his orange helmet only on the bike: the ride-off from behind (bell scene),
+  the whole race (from "Helmets on"'s scene: he sits on the bike throughout), the victory lap; otherwise his badge, bare-headed (the cold
+  open's ice box, the bay, the runaway, the look-closers...). Pip never rides in EP1: goggles only (items option C) everywhere. **Pip's
+  painted run frames had the helmet painted on**: `pip_run_nohelmet.py` (heart-tts venv python, cv2) takes the helmet, goggles and chin
+  strap off (the strap in-painted) and sets on the head of the teacher's own "surprised" painting (same scale, eyes on the run face's eyes,
+  faded into the neck); items_options.js PIPH run_a / run_b give it the option-C goggles. The originals: `spr/pip_run_a_helmet.png`,
+  `pip_run_b_helmet.png`. Uncle Lim (a human guest) keeps his own painted helmet.
+- **Side characters only for their moment (`guests.js`):** Uncle Lim is on screen only while Momo says "Your race with Uncle Lim starts in
+  three minutes!" (the pull-back reveals him; he leaves on the cut), the flashback ride past the bay, the race, the victory lap, and his
+  "Slowly, slowly also can win one, mah." (he leaves on the cut after it). Gone from the fix cards' and title's background, the runaway's
+  end, the look-closer at his bike (the bike stays) and the push into the chain.
+- **No mirrored words:** lib.js buddy0 passes the sprite's real facing (mid-turn too) to the items, so Basil's P4 LAB badge never reads
+  mirrored (it did for .4 s at 284 s). **Contrast:** tpill white words on colour get an ink outline. The safety caption at the runaway's
+  end moved right (1400, 1040) off the snail.
+- Rebuild: `prep_v3.sh`, then `run_v3.sh` (audio copied from `p4ep01v2_fix.mp4`).
+- **Result (28 Nov, 11:35-11:55 UTC render):** `/dev/shm/p4ep01v3/p4ep01v3.mp4` (273.2 MB, RAM; the disk had 3082 MB free, so it stays in
+  RAM: copy it here only when there is room, BEFORE a reboot) 1920x1080, 30 fps, 13086 frames = 7:16.2 (as live), decode 0 errors; audio
+  stream md5 732ed80971ee808d71dee27d6d643bcd = the live p4ep01v2_fix.mp4's (bit-identical); -16.0 LUFS, -2.4 dBTP; **hold_check: longest
+  9.0 s (0-9 s: the cold open's tight shot and PAUSED freeze, LOCKed), 0 holds over 10 s, 262 picture changes** (live: 22.0 s, 12 over);
+  blackdetect: none. staging_check on the final picture: Uncle Lim only in his moments, 0 mirrored words, no bike helmet outside the riding
+  windows. face_cover_scan: the live cut's by-design runs + one frame (399.2 s) of Uncle Lim's bubble edge. facing_scan: no backwards
+  movers. Stills every 2.5 s (preview) and every 5 s (final) checked by eye. NOT uploaded: upload as a NEW video replacing c4ZDCAD2vPM
+  after the teacher's "OK" (upload_fix.json is the metadata model).

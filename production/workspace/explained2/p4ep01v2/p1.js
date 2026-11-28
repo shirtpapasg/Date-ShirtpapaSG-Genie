@@ -93,7 +93,7 @@ const CB = { box: [1260, 1062], bike: [802, 1050], bk: .75, lim: [230, 940], lim
 const x2bikeLean = (t, o = {}) => `<g transform="translate(${CB.bike[0]} ${CB.bike[1]}) rotate(-1.5) scale(${CB.bk})">${bikeP4(t, { chain: false, brakes: 0, bell: 0, crank: .5, sh: 0, g2: 0, stand: false, ...o })}</g>`;
 // the cold-open set as a world group (also the runaway's last shot, which ends on exactly this layout)
 function x2coldSet(t, o = {}) { const ice = o.iceT !== undefined ? o.iceT : t;
-  return (o.noStool ? "" : TF(...CB.stool, .9, crownStoolV2(1))) + TF(...CB.lim, CB.limk, limRideV2(t, { crank: .4, sip: o.limSip === undefined ? .3 + .7 * (.5 + .5 * Math.sin(t * .8)) : o.limSip, stand: true }))
+  return (o.noStool ? "" : TF(...CB.stool, .9, crownStoolV2(1))) + (!limOK(t) ? "" : TF(...CB.lim, CB.limk, limRideV2(t, { crank: .4, sip: o.limSip === undefined ? .3 + .7 * (.5 + .5 * Math.sin(t * .8)) : o.limSip, stand: true })))   /* v3: guests.js (only for his moment) */
     + TF(...CB.snail, .62, snailV2(t)) + (o.noBike ? "" : x2bikeLean(t)) + TF(...CB.box, 1, iceBoxBackV2(ice)); }
 const coldCam = (t) => { const s = SCN.cold, u = eio(clamp((t - MK("thaw") - .2) / 3.2)); return camMix(camOn([1310, 820], 1.85, 960, 600), camOn([960, 700], 1.0), u); };
 // Basil in the box: his painting with its feet inside the box (the front wall drawn over him)

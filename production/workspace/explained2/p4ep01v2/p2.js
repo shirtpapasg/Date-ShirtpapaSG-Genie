@@ -213,7 +213,7 @@ function x2runD(t, s) { const tD = LT("k611") - .15, tP = MK("push"), tBk = MK("
   const boxX = lerp(1540, CB.box[0], eio(clamp((t - tP + .5) / .9))), fwX = CB.bike[0] + CB.bk * (BK.FA[0]), endX = CB.bike[0];   // the bike's origin when its wheel touches the box
   const bx = t < tBk ? lerp(-500, endX, clamp((t - tD) / (tBk - tD))) : endX, wh = (bx + 500) / (BK.R * CB.bk), stopped = t >= tBk, jolt_ = stopped ? jolt(t, tBk, 14) : [0, 0];
   const bike = stopped ? `<g transform="translate(${jolt_[0]} 0)">${x2bikeLean(t, { rw: wh, fw: wh })}</g>` : TF(bx, CB.bike[1], CB.bk, `<!--FACES:right bikeP4-->` + bikeP4(t, { chain: false, brakes: 0, bell: 0, crank: .5, sh: 0, g2: 0, rw: wh, fw: wh, stand: false, blur: .4, fblur: .4 }).replace(/<path d="M[^"]*" stroke="#2B2F36" stroke-width="15"[^>]*>/, (m) => m));
-  const set = TF(...CB.stool, .9, crownStoolV2(1)) + TF(...CB.lim, CB.limk, limRideV2(t, { crank: .4, sip: .4 + .6 * (.5 + .5 * Math.sin(t * .8)), stand: true })) + TF(...CB.snail, .62, snailV2(t)) + TF(boxX, CB.box[1], 1, iceBoxBackV2(t));
+  const set = TF(...CB.stool, .9, crownStoolV2(1)) + (!limOK(t) ? "" : TF(...CB.lim, CB.limk, limRideV2(t, { crank: .4, sip: .4 + .6 * (.5 + .5 * Math.sin(t * .8)), stand: true })))   /* v3: guests.js */ + TF(...CB.snail, .62, snailV2(t)) + TF(boxX, CB.box[1], 1, iceBoxBackV2(t));
   // Basil runs in from the left behind the bike, trips over the rim at the splash and lands sitting in the ice (an arc)
   const bU = clamp((t - tD) / (tSp - tD)), basX = t < tSp - .45 ? lerp(80, CB.box[0] - 260, bU) : CB.box[0] + 10, inBox = t >= tSp;
   let basil; if (!inBox) { const fall = clamp((t - (tSp - .45)) / .45), x = lerp(CB.box[0] - 260, CB.box[0] + 10, fall), y = lerp(1066, 1040, fall) - 160 * Math.sin(Math.PI * fall);
@@ -235,7 +235,7 @@ function x2runD(t, s) { const tD = LT("k611") - .15, tP = MK("push"), tBk = MK("
     + comicWord(t, tBk, CB.box[0] - 160, 470, "BONK!", { size: 84, d: .7 }) + comicWord(t, tSp, CB.box[0] + 60, 400, "KER-SPLOOSH!", { size: 92, d: 1.0 }) + comicWord(t, tSp + 1.1, CB.box[0] + 160, 820, "plip.", { size: 40, tiny: true, col: "#BFE6F7", d: .8 })
     + x2lab(t, MK("brkl"), MK("cold") - .3, c, "brakes: help the bike slow down and stop safely", 760, 300, CB.bike[0] + CB.bk * (BK.HT[0] - 76), CB.bike[1] + CB.bk * (BK.HT[1] - 34), 36)
     + (t >= LT("k612") - .1 ? x2raceClock(t, 180, spring(t, LT("k612") - .1, .45)) : "")
-    + x2fine(t, LT("k613"), s.t1 - .1, "Ride safely; check your brakes.") + OP(ramp(t, MK("cold") - .1, .2) * (1 - ramp(t, LE("k612"), .3)), TF(1480, 980, 1, tpill(0, 0, "brrr...", 30, "#BFE6F7", P.ink, { w: 700 })))
+    + x2fine(t, LT("k613"), s.t1 - .1, "Ride safely; check your brakes.", 1400, 1040)   /* v3: right of the snail (the director's close shots bring it to the bottom left) */ + OP(ramp(t, MK("cold") - .1, .2) * (1 - ramp(t, LE("k612"), .3)), TF(1480, 980, 1, tpill(0, 0, "brrr...", 30, "#BFE6F7", P.ink, { w: 700 })))
     + x2HUD(t); }
 
 /* ================================================================ RACE · FIX 1, TESTED (the twist) ================================================================ */

@@ -28,6 +28,9 @@ const PIPH = {   // vx = how far the face (visor) sits right of the skull's midd
   sit: { cx: 514, rim: 190, hw: 168, vx: 26, tilt: -7, chin: [566, 336], ears: [[350, 146, 54, 80, -14], [612, 116, 46, 76, 10]] },
   oops: { cx: 368, rim: 177, hw: 170, vx: 20, tilt: -2, chin: [410, 308], ears: [[206, 114, 62, 70, -25], [458, 88, 48, 76, 14]], paws: [[497, 160, 44, 44]] },
   surprised: { cx: 354, rim: 183, hw: 166, vx: 22, tilt: -4, chin: [386, 344], ears: [[191, 114, 64, 72, -25], [440, 94, 50, 80, 12]] },
+  // P4 EP1 v3: the run frames wear the surprised painting's head (pip_run_nohelmet.py: moved 94 right, 26 down), so their goggles (option C) sit as on surprised
+  run_a: { cx: 448, rim: 209, hw: 166, vx: 22, tilt: -4, chin: [480, 370], ears: [[285, 140, 64, 72, -25], [534, 120, 50, 80, 12]] },
+  run_b: { cx: 448, rim: 209, hw: 166, vx: 22, tilt: -4, chin: [480, 370], ears: [[285, 140, 64, 72, -25], [534, 120, 50, 80, 12]] },
   thinking: { cx: 364, rim: 180, hw: 166, vx: 24, tilt: -9, chin: [418, 302], ears: [[213, 111, 72, 72, -25], [460, 90, 50, 74, 12]], paws: [[474, 324, 38, 46]] },
   cheer: { cx: 370, rim: 174, hw: 168, vx: 24, tilt: -9, chin: [404, 322], ears: [[220, 106, 70, 72, -25], [475, 91, 50, 74, 12]] },
   // P4 EP1 v2 (measured 26 Nov 2026 on the spr paintings, grid crops): the three poses v1 did not use

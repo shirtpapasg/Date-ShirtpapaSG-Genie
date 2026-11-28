@@ -25,7 +25,7 @@ SC.lcbike = (t, s) => { const k = ramp(t, s.t0, .45), tB = MK("lbell"), tK = MK(
   const F = foc(LPT([RD.HT[0] - 40, RD.HT[1] - 92]), tB - .2, tK - .1, 1.35) || foc(LPT([RD.HT[0] - 100, RD.HT[1] - 40]), tK - .2, tC - .2, 1.3) || foc(LPT([(RD.RA[0] + RD.BB[0]) / 2, RD.BB[1] - 30]), tC - .2, tV + .6, 1.35);
   const c = F ? camMix([1, 960, 540], camOn(F[0], F[1], 960, 520), F[2]) : [1, 960, 540];
   const cr = (t - s.t0) * .9, lit = { bell: t >= tB - .1 && t < tV ? .9 : 0, brakes: t >= tK - .1 && t < tV ? .9 : 0, chain: t >= tC - .1 && t < tF ? .9 : 0 };
-  const lim = TF(1420, 900, .7, limStand(t, { sip: t > s.t0 + 1 && t < tB - .2 ? .5 + .5 * Math.sin((t - s.t0) * 1.4) : (t >= tM && t < tM + 1.2 ? 1 : 0), bag: true, nod: t > LT("l808") + .3 && t < LT("l808") + 1.2 ? .12 * Math.sin((t - LT("l808")) * 8) : 0 }));
+  const lim = !limOK(t) ? "" : TF(1420, 900, .7, limStand(t, { sip: t > s.t0 + 1 && t < tB - .2 ? .5 + .5 * Math.sin((t - s.t0) * 1.4) : (t >= tM && t < tM + 1.2 ? 1 : 0), bag: true, nod: t > LT("l808") + .3 && t < LT("l808") + 1.2 ? .12 * Math.sin((t - LT("l808")) * 8) : 0 }));
   const bike = TF(...LCR, LCK, roadsterV2(t, { crank: cr, lit, stand: true, kopi: false }));
   let body = lim + bike;
   const L = (txt, x, y, p, a, b, col) => t >= a - .05 && t < b + .35 ? OP(spring(t, a, .4) * (1 - ramp(t, b, .3)), plabel(x, y, txt, ...camPt(c, LPT(p)), 36, col)) : "";
@@ -59,7 +59,7 @@ SC.lcbike = (t, s) => { const k = ramp(t, s.t0, .45), tB = MK("lbell"), tK = MK(
 /* ================================================================ BE THE THING: a link of Uncle Lim's chain ================================================================ */
 // waitw: the look-closer's roadster stays; the camera pushes into the TOP run of his chain; the buddies pop out in turn (no fading)
 SC.waitw = (t, s) => { const tS = MK("shrinkw"), z = 1 + 7 * ei(clamp((t - tS) / Math.max(.6, s.t1 - tS))), top = LPT([(RD.RA[0] + RD.BB[0]) / 2, RD.BB[1] - RD.r1 - 6]);
-  const pic = TF(...LCR, LCK, roadsterV2(t, { crank: (t - SCN.lcbike.t0) * .9, stand: true, kopi: false })) + TF(1420, 900, .7, limStand(t, { bag: true })), c = camOn(top, z, 960, 540), u = eio(clamp((t - tS) / .8)), cc = camMix([1, 960, 540], c, u);
+  const pic = TF(...LCR, LCK, roadsterV2(t, { crank: (t - SCN.lcbike.t0) * .9, stand: true, kopi: false })) + (!limOK(t) ? "" : TF(1420, 900, .7, limStand(t, { bag: true }))), c = camOn(top, z, 960, 540), u = eio(clamp((t - tS) / .8)), cc = camMix([1, 960, 540], c, u);
   return `<g filter="url(#b10)">${x2place("vdv2", "", [1.1, 960, 600])}</g><rect width="1920" height="1080" fill="${P.night}" opacity=".25"/>` + CAM(panelV2(1) + pic, cc[0], cc[1], cc[2])
     + OP(1 - ramp(t, tS, .3), TF(960, 110, 1, tpill(0, 0, "LOOK CLOSER", 46, P.ink, P.sun, { w: 700 })))
     + x2bd("momo", 140, 1076, 330, t, { ...watchO(140, 800), poses: [[0, "sit"]], out: MK("be") + 2.6, in: s.t0 - .5 })
@@ -270,7 +270,7 @@ SC.finish = (t, s) => { const tX = MK("cross"), tCl = MK("clap"), c = camMix(cam
   const laugh = t >= tCl;
   window._BUBAT = { pip: [520, 380], momo: [1440, 380], basil: [960, 330] };
   return x2place("vdv2", set, c)
-    + CAM(TF(1620, 1070, .78, limStand(t, { bag: true, laugh: laugh, wave: t >= tCl - .3 && t < tCl + 1.2, sip: t > s.t0 + .5 && t < LT("e1301") ? .6 : 0, nod: laugh ? .06 * Math.sin(t * 9) : 0 })), c[0], c[1], c[2])
+    + (!limOK(t) ? "" : CAM(TF(1620, 1070, .78, limStand(t, { bag: true, laugh: laugh, wave: t >= tCl - .3 && t < tCl + 1.2, sip: t > s.t0 + .5 && t < LT("e1301") ? .6 : 0, nod: laugh ? .06 * Math.sin(t * 9) : 0 })), c[0], c[1], c[2]))   /* v3: guests.js: only for his line */
     + (t >= LT("e1303") - .05 ? x2limSay("e1303", Math.min(1560, camPt(c, [1500, 520])[0]), Math.max(300, camPt(c, [1500, 520])[1]), t) : "")
     + x2bc(c, "pip", 240, 1076, 360, t, { in: s.t0 - .5, poses: [[0, "sit"], [LT("e1301") + .4, "surprised"], [LT("e1302") - .1, "cheer"], [tX + 1.5, "sit"], [tCl - .3, "hi5/cheer"], [tCl + .6, "proud/cheer"], [LT("e1304") + .4, "proud/arms_crossed"]], look: 6, achieved: true })
     + x2bc(c, "basil", 1040, 1090, 380, t, { in: s.t0 - .5, poses: [[0, "sit"], [LT("e1301") + .5, "surprised"], [LT("e1302") - .1, "cheer"], [tX + .2, "pointing"], [tX + 1.4, "sit"], [LE("e1303") - .6, "laugh"], [tCl - .3, "hi5/cheer"], [tCl + .6, "laugh"]], look: -4, achieved: true, ...x2grease(t) })
