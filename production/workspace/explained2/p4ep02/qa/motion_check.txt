@@ -1,0 +1,6 @@
+/dev/shm/p4ep02v5/camprobe_final.json: 112 shots; camera travel inside a shot > 2 px = a MOVING shot
+moving shots: 2 (allowed: 2, each one of the listed MOVES)
+   335.23 -  337.67  travel 4057.7 px  listed MOVE  MOVE: the shrink into Chilli: the camera dives into the soil (the journey starts)
+   354.55 -  355.73  travel 4058.0 px  listed MOVE  MOVE: the pull-back out of the plant (the journey ends)
+still shots: 110; the largest travel in a still shot: 0.00 px
+RESULT: PASS

@@ -175,3 +175,23 @@ To rebuild: the voice WAVs are in `/dev/shm/p4ep03/voice` (RAM; `voice/` here ke
   with a NEW VERSION line; PNe2DU8sFTI's NEW VERSION line now points to 8mQZiunF-W8. Chapters: key 8mQZiunF-W8 in `chapters_p3.json`.
   TheOneApp #287 (P4 no. 3 = 8mQZiunF-W8, moments unchanged), merged (02d6264), not deployed. The v2 mp4 is still only in RAM
   (`/dev/shm/p4ep03/p4ep03_v2.mp4`, 318 MB): the disk has about 3.0 GB free. `thumb_v2.jpg` is not committed (media).
+
+## v3: CUT, DON'T PAN (the cut-based director; 28 Nov 2026; NOT uploaded: the sound needs the teacher's OK)
+The teacher: "I do not like the panning camera shots... Stop doing that." Same kit as `../p4ep02/STATE.md` v5; EP3 now uses the shared kit
+(`shots_cfg.py`, `prep_v3.sh`, `run_v3.sh`; main.js / page.html load `../kit/director.js`; v2's own plan_shots.py / census.js kept for the record).
+- **The 2 moves (shots_cfg.py MOVES):** the dive into the leaf (186.1-188.5, the journey starts) and the pull-back out of it (211.6-212.8;
+  hand-drawn in SC.pullout, so the camera-value check sees only the dive). Everything else is still. The red-trace edge insert (s3.js
+  edgeTrace) is now CUTS: straight onto the mango edge, a cut to the mystery leaf's on "mystery", a cut to both on "teeth". GLITCH's sting:
+  a cut to 1.12 on the silence. DING! (next) moved above Pip's head; CASE CLOSED! moved off the snail (980, 220). The planner and
+  staging_check now keep the guests' faces (the snail witness, Uncle Lim, the cactus) clear of screen cards and sound-words.
+- **THE SOUND:** the live v2 file and its voice WAVs were in RAM and were wiped by the 13:12 UTC restart, so the audio could not be copied.
+  Rebuilt: `make_voice.py` re-recorded all 99 lines (into /dev/shm/p4ep03/voice; `voice/` keeps the committed JSONs), `song.js` mixed them at
+  the COMMITTED timeline (tl_p1.json, cues_p1.json unchanged), encoded as finish.sh does. Kokoro is not bit-exact: line lengths differ by
+  median 0, at most 16 ms; same text. Not bit-identical: audio md5 (packets) 5840c5be3f8867f9f162a8c3262a3ad8 (live bd10cc44...).
+- **Result (render 28 Nov, 18:40-18:58 UTC):** 183,033,374 bytes, 13771 frames = 7:39.0, decode 0 errors; -16.0 LUFS (as live), true peak
+  -1.5 dBTP (live -2.7). **105 shots; moving shots: 2 (the listed MOVES)** (live v2: 79); camera_motion_check on the video: 0;
+  **hold_check: longest 9.25 s (201.25-210.50, the journey), 0 over 10 s**. staging_check all OK (15 sound-words: 0 cut, 0 on a face).
+  face_cover_scan: exactly v2's by-design runs. facing: no backwards movers. Every cut and a still every 2.5 s checked by eye.
+  Review: scratchpad `p4ep03_v3_review/` (asks the teacher: reply "OK EP3 sound").
+- To upload after the OK: `python3 explained_upload.py ../workspace/explained2/p4ep03/upload_v3.json` (replaces 8mQZiunF-W8), re-point
+  KLHY6W_dTR4's and PNe2DU8sFTI's NEW VERSION lines, chapters_p3.json, TheOneApp videos.js (P4 no. 3).

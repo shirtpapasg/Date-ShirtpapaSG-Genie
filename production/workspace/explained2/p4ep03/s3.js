@@ -89,7 +89,7 @@ SC.suspects = (t, s) => { const tH = MK("hib") - .8, cA = camOn([220, 660], 1.25
     + cmp + think + edgeTrace(t)
     + (t >= MK("rush") ? battleCry(t, MK("rush"), 1150, 250, "CASE CLOSED!", { d: 1.0, k: .5 }) : "") + x2said("q806")
     + (t >= MK("clr1") && t < MK("clr1") + .8 ? comicWord(t, MK("clr1"), cardAt(0)[0] + 90, cardAt(0)[1] - 120, "THUMP!", { size: 44, tiny: true, col: P.ink, d: .6 }) : "")
-    + (t >= MK("stamp") ? comicWord(t, MK("stamp"), 560, 220, "CASE CLOSED!", { size: 70, d: 1.2, rot: -6 }) : "")
+    + (t >= MK("stamp") ? comicWord(t, MK("stamp"), 980, 220, "CASE CLOSED!", { size: 70, d: 1.2, rot: -6 }) : "")
     + (t >= MK("clap") ? comicWord(t, MK("clap"), 930, 330, "CLAP!", { size: 110, d: 1.1 }) + popSpark(t, MK("clap"), 930, 420, 160) : "")
     + x2gSay("q807", 1600, 380, t) + x2frozen(frz ? 1 : 0) + x2HUD(t); };
 

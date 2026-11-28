@@ -276,3 +276,33 @@ stream copied bit for bit. Only the picture changes. Result: `/dev/shm/p4ep02v4/
   (oVgwxdDzXqQ, tNLnE7X8zk8, 8mQZiunF-W8, ...). GLY4mDzxdaA STAYS PUBLIC with a NEW VERSION line; E-HFXLaeP94's and loaPYprOWDQ's NEW
   VERSION lines now point to tNLnE7X8zk8. Chapters: key tNLnE7X8zk8 in `chapters_p3.json`. TheOneApp #288 (P4 no. 2), merged
   (a211894), not deployed. The mp4 is only in RAM (`/dev/shm/p4ep02v4/p4ep02_v4.mp4`): the disk has about 3.0 GB free.
+
+## v5: CUT, DON'T PAN (the cut-based director; 28 Nov 2026; NOT uploaded yet)
+The teacher on the re-staged EP2/EP3: "I do not like the panning camera shots. They are terrible. Is either zoom in immediately to show the
+characters speaking, or at most, 2 scene doing the panning camera shots... Stop doing that." (`../SERIES_FORMAT.md` 6y, `../MOTION_GUIDE.md` 3,
+the vault's House-Rules.) Script, voices, music and timing are EXACTLY the live tNLnE7X8zk8's: the v5 file carries `p4ep02.mp4`'s audio stream
+copied bit for bit; only the picture changes. Result: `/dev/shm/p4ep02v5/p4ep02_v5.mp4` (RAM; the disk has about 3.06 GB free).
+- **The kit is now CUT-BASED** (`../kit/`): `camprobe.js` (the base staging's own camera frame by frame: every camOn / camMix goes through
+  `CAMHOOK`, art22.js) → `plan_shots.py --cuts` (scene starts, the base's own cuts, its moves turned into cuts, speaker changes .2 s before the
+  first word, 10-second splits, MINCUT 1.5 s) → `census.js` of that picture → `plan_shots.py` (one STILL framing per shot by who speaks;
+  sound-words at their spot and off faces; words never sliced; guests' faces kept clear) → `director.js` (still framing, the base camera FROZEN
+  per shot by `dirPrepare`, a camera that only appears later in a shot resolved on its first frame) → `bubble_layout.js` → `staging_check.py`
+  → `camprobe.js final=1` + `motion_check.py` → `preview.js` + `qa/hold_check.py` + `qa/camera_motion_check.py`. `prep_v5.sh`, `run_v5.sh`.
+- **The 2 moves (shots_cfg.py MOVES):** the shrink into Chilli (335.2-337.7: the camera dives into the soil; the journey starts) and the
+  pull-back out of the plant (354.5-355.7). Everything else is still: the cold open's pull-back, the look-closer pushes, the system push-in are
+  cuts; GLITCH's final sting is a cut to 1.12 on the silence (p3.js glitchend; it was a creeping push-in).
+- Sound-words (artv2.js comicWord, lib.js impactFX): screen-sized in every framing, pulled wholly inside the frame (below the HUD), never on a
+  face (`data-sfx`, census `sfx`); BEEP-BOOP! (g451) moved in from the right edge. The face cam (lib.js faceCam) is a screen overlay (DHUD,
+  data-fixcard). Name tags (lib.js): screen-fixed under a framing, and none when the feet are below the frame (a tag pulled up sat on Momo's mouth).
+- **Result (render 28 Nov, 19:15-19:32 UTC):** 155,465,099 bytes, 1920x1080, 30 fps, 13596 frames = 7:33.2, decode 0 errors; audio md5
+  (packets) 234633d23520c4e646c99def2fd4d195 = the live file's; -16.0 LUFS, -2.4 dBTP. **112 shots; moving shots: 2 (the listed MOVES)**
+  (`qa/motion_check.txt`; the live v4 had 97 moving shots by the same measure); `qa/camera_motion_check.txt` on the video: 0 moving shots;
+  **hold_check: longest 8.25 s (438.75-447.00, the blooper), 0 over 10 s**. staging_check: all OK (GLITCH gap, Lim only in his moments,
+  0 mirrored words, 0 helmets, 17 sound-words: 0 cut, 0 on a face). face_cover_scan: v4's by-design runs + the FOUND IT stamp over the
+  pot picture on fix card 1 (not Chilli). facing: no backwards movers. Stills every 2.5 s and the frame before / after every cut checked by eye.
+  Review: scratchpad `p4ep02_v5_review/` (real files).
+- **Upload: NOT done.** The teacher pre-approved ("upload straight, no need to send me for episode 1 to 3"), but the upload command was refused
+  by this session's permission check. To finish: `cd production/youtube && python3 explained_upload.py
+  ../workspace/explained2/p4ep02/upload_v5.json` (replaces tNLnE7X8zk8 in PLK9BW3T6kXx4 and PLPfEuT7l4KjI; NEW VERSION line on it), then
+  re-point GLY4mDzxdaA's, E-HFXLaeP94's and loaPYprOWDQ's NEW VERSION lines, add the new id to `chapters_p3.json` (tNLnE7X8zk8's chapters),
+  and the TheOneApp videos.js PR (P4 no. 2). The mp4 is in RAM only: re-render with `run_v5.sh` after a restart (deterministic).

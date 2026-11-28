@@ -329,3 +329,25 @@ copied bit for bit; only the picture changes. Result: `/dev/shm/p4ep01v3/p4ep01v
   (oVgwxdDzXqQ, tNLnE7X8zk8, 8mQZiunF-W8, ...). c4ZDCAD2vPM STAYS PUBLIC with a NEW VERSION line; XkBQqzYyMdM's, 7OBnZam5Xzs's,
   22u5mW_m9y8's and FOvUezOZJbo's NEW VERSION lines now point to oVgwxdDzXqQ. Chapters: key oVgwxdDzXqQ in `chapters_p3.json`.
   TheOneApp #288 (P4 no. 1), merged (a211894), not deployed. The mp4 is only in RAM (`/dev/shm/p4ep01v3/p4ep01v3.mp4`).
+
+## v4: CUT, DON'T PAN (the cut-based director; 28 Nov 2026; NOT uploaded yet)
+The teacher: "I do not like the panning camera shots... Stop doing that." and, for EP1, "episode 1 too. Remove the panning scene". Same
+kit as `../p4ep02/STATE.md` v5 (`../kit/`, `prep_v4.sh`, `run_v4.sh`). Script, voices, music and timing are EXACTLY the live oVgwxdDzXqQ's:
+the v4 file carries `p4ep01v2_fix.mp4`'s audio stream copied bit for bit. Result: `/dev/shm/p4ep01v4/p4ep01v4.mp4` (RAM).
+- **The 2 moves (shots_cfg.py MOVES):** (1) the mock-epic moment (teacher: "this scene where it sets an entirely serious tone, one something
+  comical is also well done"): the solemn slow push on the KING OF THE VOID DECK crown in the trailer's letterbox inset under ONE CROWN.
+  (185.7-188.3; bars, insets and captions untouched); (2) the ride along the chain inside the bike (262.0-273.7, the journey, out to the whole
+  wheel). Everything else is still: the runaway's following camera, the cold open's pull-back, the tree pull-back, the look-closer pushes,
+  the dive into the chain and the pull-out are cuts.
+- The race: the split screen stays whole while Uncle Lim rides (ring ring!, squeak, zoom. stay in), then his half for r703, then close on
+  Basil's half for the slump. The THINK card: the card, then closer for the countdown (a cut). "ring ring!" in the ride (p3.js) moved off
+  Basil's face. Name tags: none when the feet are below the frame (lib.js).
+- **Result (render 28 Nov, 18:58-19:15 UTC):** 180,853,879 bytes, 13086 frames = 7:16.2, decode 0 errors; audio md5 (packets)
+  732ed80971ee808d71dee27d6d643bcd = the live file's; -16.0 LUFS, -2.4 dBTP. **115 shots; moving shots: 2 (the listed MOVES)** (live v3: 83);
+  camera_motion_check on the video: 1 flag, 0-9 s (the 0.12 s 3 % zoom-punch on the PAUSED freeze, a comic beat, not a pan);
+  **hold_check: longest 9.0 s (0-9 s), 0 over 10 s**. staging_check all OK (26 sound-words: 0 cut, 0 on a face). face_cover_scan: v3's
+  by-design runs (the snail hiding, the pick cards, the checklist). facing: no backwards movers. Every cut and a still every 2.5 s checked by eye.
+  Review: scratchpad `p4ep01_v4_review/`.
+- **Upload: NOT done** (the permission check refused it; the teacher pre-approved). To finish: `python3 explained_upload.py
+  ../workspace/explained2/p4ep01v2/upload_v4.json` (replaces oVgwxdDzXqQ), re-point c4ZDCAD2vPM's, XkBQqzYyMdM's, 7OBnZam5Xzs's, 22u5mW_m9y8's
+  and FOvUezOZJbo's NEW VERSION lines, chapters_p3.json, TheOneApp videos.js (P4 no. 1).
