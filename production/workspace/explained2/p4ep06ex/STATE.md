@@ -1,7 +1,7 @@
 # P4 EP6 "Digestion Part 1: Mouth, Gullet and Stomach | Where Does Digestion Begin? | P4 Science": the fourth new-style TheOneApp, Explained episode. STATE (29 Nov 2026)
 Built line for line from the build-ready script (vault `Plans/videos/P4-new/p4_ep06_explained_script.md`, re-timed from 0:00.3); the
 teacher: "so far this format is stable. Go ahead and create all the way to episode 10. put them live" (later EP15; no review round).
-**LIVE: (filled in at upload)**. Copied from `../p4ep05ex/` (the live 5B, the template) and changed only here; no shared kit file was
+**LIVE: https://youtu.be/pml6jyfGV2M** (29 Nov 2026; both P4 playlists after 5mfLjtlkhx4, position 6; TheOneApp PR #294, entry 6B: opened, its merge was refused by the session's permission check, so it waits for the teacher or a later session to merge). Copied from `../p4ep05ex/` (the live 5B, the template) and changed only here; no shared kit file was
 changed (the score bar's smaller bump stays a local copy in `s1.js`).
 
 ## The episode
@@ -34,7 +34,23 @@ Basil +1; Momo chews, MUNCH!) · the words (Pip reads, 5 sentences) · tell some
   `voice_json/`.
 
 ## Checks (qa/)
-(filled in after the render)
+`shot_rules.txt` ALL RULES PASS on the census and the video: 0 cuts inside a line (all 64 cuts in gaps); 0 faces / bubbles / sound-words
+cropped; no near-duplicate cuts (the first render had seven: the MED on the bite vs the mouth room, four stomach shots in a row, the big
+cube vs the cut, the score wide vs Momo's close-up; restaged: a dark wash on the on-the-bite mediums, the CHURN! shot as a top-down
+whirlpool, the breaking bite at eye level with the juices high, the cube cut on a purple field, Momo's close-up on the day stage);
+longest shot 8.59 s; 2 moves; no frozen pose, no still raised arm; Basil only from his painted sprites; Pip's goggles whole in every
+sample. `hold_check.txt`: longest hold 7.25 s, 0 over 10 s (the first render had a 17 s hold in the stomach, fixed by the restaging
+above). `camera_motion_check.txt`: PASS. `face_cover_scan.txt`: no face covered (the riders on the bite were spread out after the first
+scan found faces overlapping; SHRINK! moved off Basil). `finish.txt`: 249.6 s, -16.0 LUFS, true peak -3.8 dBTP, 0 decode errors, 7489
+frames. `apply_chapters.py --only pml6jyfGV2M`: nothing to change (the chapters are in the description).
+Visual review: stills every 2 s before each render, then a contact sheet every 2 s of the video and the six cut sheets
+(`../qa/stage_cut_sheet.py`). Fixed on the way: the mouth (the teeth hung outside the cavity, a boxy throat, a saliva film floating over
+the tongue), the plate and then the spoon on the desk in front of Pip's / Basil's face, the empty first seconds of the cube shot, an 8-cube
+stack where one cube hid behind another (now a clean exploded stack and a flat 4 x 2 row), pale rice bits, a small "digestion begins"
+shot, the crumb into the windpipe too small, UH-OH! / SQUEEZE! / SPLOOSH! at the frame edge, Basil's cheer held 1.6 s, Pip's close-up
+ears at the top edge, a 0.39 s gap cut before POP! (r112's pause lengthened).
+- **App comb note:** the 6B comb reuses no. 6's pairs (clips exist); no. 6's saliva sentence says "contains digestive juices" (saliva IS a
+  digestive juice): worth rewording when Heart's clips can be made.
 
 ## Rebuild
 `make_voice.py` -> `build_tl.py 1` -> `dump_cues.js 1` -> `song.js 1` -> `../kit/bubble_layout.js . 1` -> `python3 fixbub.py` ->
