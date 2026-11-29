@@ -25,7 +25,8 @@ function hookPic(t) { const X = 960, Y = 1150, K = .86;
   s += `<ellipse cx="${X}" cy="${Y - 60}" rx="560" ry="420" fill="#FFF6D0" opacity=".35" filter="url(#b60)"/>`;
   s += TF(X, Y - 372 * K + 18, K * 1.15, `<g transform="translate(0 -150)"><rect x="-390" y="-46" width="780" height="34" rx="10" fill="#B9773E" stroke="${INK5}" stroke-width="7"/><rect x="-390" y="0" width="780" height="34" rx="10" fill="#B9773E" stroke="${INK5}" stroke-width="7"/></g>`);
   s += TF(X, Y - 372 * K + 18, K * 1.15, `<rect x="-400" y="-12" width="800" height="40" rx="12" fill="#D08A4C" stroke="${INK5}" stroke-width="7"/><rect x="-350" y="28" width="26" height="240" fill="#7E8B96" stroke="${INK5}" stroke-width="6"/><rect x="324" y="28" width="26" height="240" fill="#7E8B96" stroke="${INK5}" stroke-width="6"/>`);
-  s += TF(X, Y, K, bodyE5(t, { sit: 1, lit: glowAll(t), flow: 1, food: 1, blink: blinkE5(t, .3) }));
+  const gl = glowAll(t); gl.skel *= .45; gl.musc *= .45;   // the organs glow brightest; the bones and muscles stay softer, so the child still reads as a child
+  s += TF(X, Y, K, bodyE5(t, { sit: 1, lit: gl, base: .22, flow: 1, food: 1, blink: blinkE5(t, .3) }));
   return s + slamV2("HOW MANY SYSTEMS", 104, 88, P.sun, clamp((t - .05) / .2)) + slamV2("ARE WORKING IN YOU?", 212, 88, P.sun, clamp((t - .25) / .2)); }
 // the diagram child blinks now and then (it is a picture of a child sitting still: the eyes blink, nothing else)
 const blinkE5 = (t, ph = 0) => { const u = ((t + ph) % 3.7); return u < .12 ? Math.sin(u / .12 * Math.PI) : 0; };

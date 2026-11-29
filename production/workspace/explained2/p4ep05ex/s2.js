@@ -51,7 +51,7 @@ function shotHeartLungs(t) { const hk = MK("hpb") - .2, lk = MK("lungs") - .2;
     + chip(t, hk, 480, 900, "pumps blood", 50) + chip(t, lk, 1440, 900, "help you breathe", 50); }
 // 23: SKELETAL SYSTEM (the skeleton lit; a red trace along it)
 function shotSkel(t) { const u = clamp((t - MK("skel") + .3) / 1.6), z = { X: 700, Y: 1050, K: 1.0 };
-  return plainBackdrop({ c0: "#F7F4EC", c1: "#DCD6C6" }) + TF(z.X, z.Y, z.K, bodyE5(t, { lit: { skel: 1 }, base: .15, blink: blinkE5(t, .5) }) + redTrace(SKEL_TRACE, u, 10, z.K))
+  return plainBackdrop({ c0: "#D6E4F2", c1: "#7F9CBC" }) + TF(z.X, z.Y, z.K, bodyE5(t, { lit: { skel: 1 }, base: .15, blink: blinkE5(t, .5) }) + redTrace(SKEL_TRACE, u, 10, z.K))
     + LAB(partTag(t, MK("skel") - .1, 1440, 400, "SKELETAL SYSTEM", "supports the body", "#C4170F", ...zpt([200, -640], z), { size: 54, lsize: 38 })) + kwChip(t, MK("skel") + .4, 1440, 240)
     + chip(t, MK("shape") - .3, 1440, 620, "gives the body its shape", 44, "#fff"); }
 // 24: the bones round the chest glow over the heart and lungs (PROTECTS THE ORGANS)

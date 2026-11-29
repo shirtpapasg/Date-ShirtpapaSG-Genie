@@ -19,8 +19,9 @@ function shotBones(t) { const u = clamp((t - MK("bones") + .3) / 1.2), b = .2;
     + chip(t, MK("ashape") - .3, 1500, 560, "give the arm its shape", 44, "#fff"); }
 // 42: the arm: MUSCLES (red trace along the muscle), MUSCULAR SYSTEM; the arm bends as the muscle pulls
 function shotMuscles(t) { const pu = MK("pull") - .1, b = .12 + .42 * eio(clamp((t - pu) / .9)) - .15 * eio(clamp((t - pu - 2.2) / .8)), u = clamp((t - MK("muscles") + .3) / 1.0), g = armGeo(b);
-  return plainBackdrop({ c0: "#FFF2EE", c1: "#F2D2C8" }) + TF(AZ.X, AZ.Y, AZ.K, armE5(t, b, { musOp: 1, boneOp: .35 }) + redTrace(armMusTrace(b), u, 10, AZ.K))
-    + LAB(partTag(t, MK("muscles") - .1, 1520, 300, "MUSCLES", "muscular system", "#C4170F", AZ.X + AZ.K * 80, AZ.Y + AZ.K * 230, { size: 60, lsize: 38 }))
+  const MZ = { X: 640, Y: 40, K: 1.9 };
+  return plainBackdrop({ c0: "#8E2F3E", c1: "#3E1220" }) + TF(MZ.X, MZ.Y, MZ.K, armE5(t, b, { musOp: 1, boneOp: .35 }) + redTrace(armMusTrace(b), u, 10, MZ.K))
+    + LAB(partTag(t, MK("muscles") - .1, 1520, 300, "MUSCLES", "muscular system", "#C4170F", MZ.X + MZ.K * 80, MZ.Y + MZ.K * 230, { size: 60, lsize: 38 }))
     + chip(t, pu - .1, 1520, 560, "they pull", 46, "#fff") + chip(t, MK("moves") - .2, 1520, 680, "and the arm moves", 46); }
 /* ---------------------------------------------------------------- resting and running: the meters ---------------------------------------------------------------- */
 const meters = (t, lv, o = {}) => TF(o.x || 960, o.y || 600, o.k || 1, TF(-290, 0, 1, meterE5(t, "BREATHING", "lungs", lv, o)) + TF(290, 0, 1, meterE5(t, "HEARTBEAT", "heart", lv, o)));
@@ -58,13 +59,13 @@ const SH_SIDE = () => [
 ];
 /* ---------------------------------------------------------------- the answer ---------------------------------------------------------------- */
 // 51/52: the systems light up one by one at Heart's words
-function shotLightUp(t, keys) { const z = { X: 960, Y: 1050, K: .98 }, lit = {}; let s = plainBackdrop({ c0: "#FFFBEF", c1: "#EADFC6" });
+function shotLightUp(t, keys) { const two = keys.length === 2, z = two ? { X: 960, Y: 1640, K: 1.6 } : { X: 960, Y: 1050, K: .98 }, lit = {}; let s = two ? plainBackdrop({ c0: "#FFE9D6", c1: "#E8A57E" }) : plainBackdrop({ c0: "#FFFBEF", c1: "#EADFC6" });
   const at = { resp: MK("abreathe"), circ: MK("apumps"), skel: MK("askel"), musc: MK("ablink"), dig: MK("adig") };
   for (const k of SYS) lit[k] = clamp((t - at[k] + .25) / .4) * (keys.includes(k) ? 1 : .55);
   const bl = MK("ablink"), bk = t >= bl && t < bl + .3;
   s += bigBody(t, { lit, base: .22, flow: lit.circ, food: lit.dig, blink: bk ? 1 : blinkE5(t) }, z);
   const lab = { resp: [380, 330, "you breathe"], circ: [1540, 330, "your heart pumps"], skel: [1540, 470, "your skeleton holds you up"], musc: [380, 470, "your muscles help you blink"], dig: [380, 610, "your digestive system works"] };
-  for (const k of keys) s += chip(t, at[k] - .1, lab[k][0], lab[k][1], lab[k][2], 38, "#fff");
+  for (const k of keys) s += chip(t, at[k] - .1, two ? 330 : lab[k][0], lab[k][1], lab[k][2], 38, "#fff");
   if (keys.includes("musc")) s += sfxWord(t, bl, 1480, 640, "BLINK!", { size: 80, d: .75, rot: 6, col: "#9FD8FF" });
   return s; }
 const SH_ANSWER = () => [
@@ -105,7 +106,7 @@ const SH_END = () => [
   { t0: gapCut("m102", "m103"), kind: "INS", subj: ["words-1", "momo"], scene: "words", label: "INSERT: sentence 1, close (Momo reading, lower left)",
     render: (t) => plainBackdrop() + LAB(wordsCard(t, 1180, 560, 1.06)) + stageCast("momo", 260, 1330, 540, t, { poses: [[0, "sit"]] }) + logo(t) },
   { t0: gapCut("m103", "m104"), kind: "MED", subj: ["basil", "momo", "pip"], scene: "words", label: "MEDIUM: the trio say it along; sentence 2",
-    render: (t) => plainBackdrop() + LAB(wordsCard(t, 960, 390, .74)) + stageCast("momo", 400, 1140, 330, t, { poses: [[0, "sit"]] }) + stageCast("pip", 960, 1140, 320, t, { poses: [[0, "sit"]] }) + stageCast("basil", 1520, 1140, 330, t, { flip: true, poses: [[0, "sit"]] }) + logo(t) },
+    render: (t) => bg("daystage") + LAB(wordsCard(t, 960, 390, .74)) + stageCast("momo", 400, 1140, 330, t, { poses: [[0, "sit"]] }) + stageCast("pip", 960, 1140, 320, t, { poses: [[0, "sit"]] }) + stageCast("basil", 1520, 1140, 330, t, { flip: true, poses: [[0, "sit"]] }) + logo(t) },
   { t0: gapCut("m104", "m105"), kind: "INS", subj: ["words-3", "momo"], scene: "words", label: "INSERT: sentence 3, close (Momo at the right)",
     render: (t) => plainBackdrop() + LAB(wordsCard(t, 740, 560, 1.06)) + stageCast("momo", 1660, 1330, 540, t, { flip: true, poses: [[0, "sit"]] }) + logo(t) },
   { t0: gapCut("m105", "m106"), kind: "MED", subj: ["basil", "momo", "pip", "w4"], scene: "words", label: "MEDIUM: the trio say it along; sentence 4",
@@ -151,7 +152,7 @@ for (const s of TL.scenes) SC[s.name] = (t) => stageRender(t);
 /* the thumbnail (P3 style: one big picture, 2-3 words, the P4 Science chip): window.THUMB() draws it into the page (1920x1080; saved at 1280x720) */
 window.THUMB = () => { const z = { X: 1330, Y: 1250, K: 1.22 };
   const s = `<defs><radialGradient id="thG" cx=".66" cy=".5" r=".75"><stop offset="0" stop-color="#FFE2E6"/><stop offset=".55" stop-color="#F28BA0"/><stop offset="1" stop-color="#A3192F"/></radialGradient></defs><rect width="1920" height="1080" fill="url(#thG)"/>`
-  + `<ellipse cx="1330" cy="560" rx="620" ry="520" fill="#FFF6D0" opacity=".45" filter="url(#b60)"/>` + TF(z.X, z.Y, z.K, bodyE5(1.3, { lit: { resp: 1, circ: 1, skel: .9, musc: .8, dig: 1 }, base: .3, flow: 1, food: 1 }))
+  + `<ellipse cx="1330" cy="560" rx="620" ry="520" fill="#FFF6D0" opacity=".45" filter="url(#b60)"/>` + TF(z.X, z.Y, z.K, bodyE5(1.3, { lit: { resp: 1, circ: 1, skel: .25, musc: .3, dig: 1 }, base: .2, flow: 1, food: 1 }))
   + TF(500, 380, 1, `<g transform="rotate(-6)">${T(0, 0, "5 SYSTEMS", 180, P.ink, { ls: 6, x: `stroke="${P.ink}" stroke-width="44" stroke-linejoin="round" paint-order="stroke"` })}${T(0, -8, "5 SYSTEMS", 180, "#fff", { ls: 6 })}</g>`)
   + TF(520, 610, 1, `<g transform="rotate(-6)">${T(0, 0, "IN YOU!", 200, P.ink, { ls: 6, x: `stroke="${P.ink}" stroke-width="44" stroke-linejoin="round" paint-order="stroke"` })}${T(0, -8, "IN YOU!", 200, P.sun, { ls: 6 })}</g>`)
   + TF(330, 830, 1, tpill(0, 0, "P4 Science", 56, "#fff", P.ink, { w: 700 })) + TF(60, 60, 1.6, logo(0, 0, 0, 1));
