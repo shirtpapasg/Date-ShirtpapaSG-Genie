@@ -70,7 +70,7 @@ def upload(p):
 import urllib.parse
 # 1. upload the parts
 for p in cfg['parts']:
-    if not os.path.exists(p['file']) or (p.get('thumb') and not os.path.exists(p['thumb'])): sys.exit(f"missing file for {p['key']}")
+    if (p['key'] not in done and not os.path.exists(p['file'])) or (p.get('thumb') and not os.path.exists(p['thumb'])): sys.exit(f"missing file for {p['key']}")  # an uploaded part no longer needs its video file
     if p['key'] in done: print("already up:", p['key'], done[p['key']]['videoId'])
     elif CHECK:
         print("would upload:", p['key'], p['title'], "|", f"private until {p['publishAt']}" if p.get('publishAt') else "public",
