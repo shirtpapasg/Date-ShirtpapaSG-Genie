@@ -53,7 +53,7 @@ def is_short(p): return '#shorts' in p['title'].lower()
 def goes_in(p, pl): return (pl['id'] in SHORTS_PL or pl.get('shorts')) if is_short(p) else True
 
 def upload(p):
-    st = {"privacyStatus": "public", "selfDeclaredMadeForKids": True, "embeddable": True}
+    st = {"privacyStatus": "public", "selfDeclaredMadeForKids": True, "embeddable": True, "containsSyntheticMedia": False}  # AI use: No (clearly animated cartoon; synthetic voices of made-up characters; background music)
     if p.get('publishAt'): st.update(privacyStatus="private", publishAt=p['publishAt'])
     meta = {"snippet": {"title": p['title'][:100], "description": p['description'], "tags": p.get('tags', []), "categoryId": "27",
                         "defaultLanguage": "en", "defaultAudioLanguage": "en"},

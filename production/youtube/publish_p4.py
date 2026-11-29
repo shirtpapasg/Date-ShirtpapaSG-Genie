@@ -125,6 +125,7 @@ def update_video(video, ep, privacy):
         "status": {
             "privacyStatus": privacy,
             "selfDeclaredMadeForKids": True,
+            "containsSyntheticMedia": False,
             "embeddable": True,
             "license": "youtube",
             "publicStatsViewable": True,
