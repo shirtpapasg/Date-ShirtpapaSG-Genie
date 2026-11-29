@@ -1,4 +1,4 @@
-// thumb.js (P4 EP5 Explained): draws window.THUMB() (s3.js: P3 style, one big object, 2-3 words, the P4 Science chip) and saves
+// thumb.js (P4 EP6 Explained): draws window.THUMB() (s3.js: P3 style, one big object, 2-3 words, the P4 Science chip) and saves
 // thumb_ex.jpg at 1280x720 (media: not committed).   NODE_PATH=$(npm root -g) node thumb.js
 const { chromium } = require('playwright'); const path = require('path'); const { execFileSync } = require('child_process');
 (async () => { const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
