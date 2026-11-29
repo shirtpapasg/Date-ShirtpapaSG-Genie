@@ -109,7 +109,28 @@ function shotPath(t) { const z = { X: 960, Y: 1060, K: 1.0 }, t0 = LA("r110") - 
   const da = u >= 1 ? "" : ` pathLength="1" stroke-dasharray="${n2(u)} 2"`; d = smoothD(PATH_PTS.map((p) => zpt(p, z)));
   s += `<path d="${d}"${da} stroke="#FFE36E" stroke-width="34" fill="none" opacity=".55" filter="url(#bdGlow)" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}"${da} stroke="#FFF3B0" stroke-width="12" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`;
   if (u > 0) { const k = (u * 4) % 1, i = Math.min(PATH_PTS.length - 2, Math.floor(k * (PATH_PTS.length - 1))), f = k * (PATH_PTS.length - 1) - i, p = zpt([lerp(PATH_PTS[i][0], PATH_PTS[i + 1][0], f), lerp(PATH_PTS[i][1], PATH_PTS[i + 1][1], f)], z); s += TF(p[0], p[1] + 20, .55, bloodDrop(1)); }
-  return s + chip(t, MK("carries") - .1, 1500, 360, "carries digested food", 44, "#fff") + chip(t, MK("carries") + .9, 1500, 470, "and oxygen", 44, "#fff") + chip(t, LB("r110") - 1.4, 1500, 580, "to all parts of the body", 44); }
+  return s + chip(t, MK("carries") - .1, 1500, 330, "carries digested food", 44, "#fff") + chip(t, MK("carries") + .9, 1500, 440, "and oxygen", 44, "#fff") + chip(t, MK("allp") - .2, 1500, 550, "to all parts of the body", 44)
+    + chip(t, MK("wasteaway") - .2, 1500, 690, "and carries waste away", 44, "#ECEAF2", INK5); }
+// v2 (30 Nov 2026; the teacher: "during 2:18, you did not include bringing the waste away from the body"): at the leg muscle, carbon dioxide
+// (waste) hops on; the drop carries it away; past the lungs it WHOOSH!es out (the lungs breathe it out: ZOOM IN!'s CARBON DIOXIDE: OUT)
+const CO2_AT = [[330, 470], [470, 430], [610, 480], [750, 440]];             // the four puffs waiting by the muscle
+const LUNG_AT = [1480, 420];                                                   // the lungs beyond the wall (right)
+function wasteBeyond(t) {   // the view beyond the stream's wall: the leg muscle on the left, the lungs on the right
+  let m = `<rect x="0" y="0" width="1100" height="620" fill="url(#bdMus)"/>`; for (let i = 0; i < 16; i++) { const y = 20 + i * 38; m += `<path d="M-40 ${y} Q540 ${y + 40 * Math.sin(i)} 1120 ${y}" stroke="${i % 2 ? "#C95443" : "#FFB3A6"}" stroke-width="${i % 2 ? 8 : 5}" fill="none" opacity=".8"/>`; }
+  const fade = `<linearGradient id="wbFade" x1="0" x2="1"><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="wbMask"><rect width="1100" height="640" fill="url(#wbFade)"/></mask>`;
+  return `<defs>${fade}</defs><g mask="url(#wbMask)">${m}</g>` + TF(LUNG_AT[0], LUNG_AT[1], .78, `<g transform="scale(2.6) translate(0 650)">${bdLungs(t, {})}</g>`); }
+function shotWaste(t) { const ta = MK("takeaway") - .35, x = lerp(560, 1360, eio(clamp((t - ta) / 1.5))), y = 820, on = MK("co2on") - .2, out = MK("blungs") - .15;
+  let s = flowSet(t, { view: "waste" }).replace(/^(<rect[^>]*\/>)/, "$1" + wasteBeyond(t));
+  let n = 0; for (let i = 0; i < 4; i++) { const [px, py] = CO2_AT[i], u = clamp((t - on - .15 * i) / .7), v = clamp((t - out - .12 * i) / .9);
+    if (u <= 0) s += co2Bubble(px, py + 8 * Math.sin(t * 3 + i), 1.5);
+    else if (u < 1) s += co2Bubble(lerp(px, x, eio(u)), lerp(py, y + 80, eio(u)) - 140 * Math.sin(u * Math.PI), 1.5);
+    else if (v <= 0) n++;
+    else if (v < 1) s += co2Bubble(lerp(x - 70 + 46 * i, LUNG_AT[0] - 90 + 60 * i, eio(v)), lerp(y + 80, LUNG_AT[1] + 40 - 30 * (i % 2), eio(v)) - 200 * Math.sin(v * Math.PI * .5), 1.5, 1 - .5 * v);
+    else { const w = clamp((t - out - .12 * i - .9) / 1.2); if (w < 1) s += co2Bubble(LUNG_AT[0] - 90 + 60 * i + 120 * w, LUNG_AT[1] + 40 - 30 * (i % 2) - 300 * w, 1.5 + .6 * w, .5 * (1 - w)); } }
+  return s + dropE5(t, x, y, 170, ["momo", "basil", "pip"], 1, { cargo: { co2: n } })
+    + signE5(t, LA("r108c") + .2, 440, 160, "LEG MUSCLE", "carbon dioxide hops on") + signE5(t, MK("blungs") - .5, 1480, 160, "LUNGS", "carbon dioxide out")
+    + chip(t, on - .1, 560, 590, "CARBON DIOXIDE", 40, "#ECEAF2", INK5) + chip(t, MK("waste") + .15, 560, 330, "WASTE", 44, "#fff", INK5)
+    + chip(t, out + .2, 1480, 590, "CARBON DIOXIDE: OUT", 40, "#ECEAF2", INK5) + sfxWord(t, out + .3, 1010, 400, "WHOOSH!", { size: 84, d: .85, rot: -6, col: "#9FD8FF" }); }
 const SH_RIDE = () => [
   /* 29 WIDE (the ride opens on its wide): the body model on the desk, a glowing drop by its heart */
   { t0: SCN.ride.t0, kind: "WIDE", subj: ["basil", "momo", "pip"], scene: "ride", label: "WIDE: the see-through body, a glowing drop by the heart", render: (t) => deskSrc(t, { drop: 1, mp: [[0, "sit"]], bp: [[0, "thinking"]], pp: [[0, "surprised"]] }) + HUD(t) },
@@ -142,7 +163,12 @@ const SH_RIDE = () => [
       for (let i = 0; i < 3; i++) { const u = gone(i + 4); if (u <= 0) fd++; else if (u < 1) s += foodCrumb(lerp(x, 1250 + 140 * i, eio(u)), lerp(y + 80, 420, eio(u)) - 120 * Math.sin(u * Math.PI), 1.6); }
       return s + dropE5(t, x, y, 170, ["momo", "basil", "pip"], 1, { cargo: { ox, food: fd } }) + signE5(t, LA("r108") + .2, 1420, 160, "LEG MUSCLE", "food and oxygen hop off") + sfxWord(t, off, 660, 400, "DING!", { size: 92, d: .8, rot: 6 })
         + chip(t, MK("needs") - .2, 1300, 610, "every part needs food and oxygen", 40, "#fff") + HUD(t); } },
-  { t0: gapCut("r108", "r109"), kind: "MED", subj: ["momo", "basil", "pip"], scene: "ride", label: "MEDIUM: inside the drop (Pip points the way home)",
+  /* v2: Momo asks what they carry back (close, at the muscle); carbon dioxide hops on, is carried away and WHOOSH!es out at the lungs */
+  { t0: gapCut("r108", "r108b"), kind: "CU", subj: ["momo"], scene: "ride", label: "CLOSE-UP: Momo in the drop at the muscle: what do we carry back? (v2)",
+    render: (t) => `<g filter="url(#stB6)">${flowSet(t, { view: "muscle", speed: 120 })}</g><rect width="1920" height="1080" fill="#3A0610" opacity=".25"/>` + [0, 1, 2].map((i) => co2Bubble(1500 + 130 * i, 300 + 60 * (i % 2) + 10 * Math.sin(t * 2.6 + i), 1.6, .9)).join("")
+      + dropE5(t, 1160, 700, 360, ["momo"], -1, { look: -6, poses: { momo: [[0, "sit"], [LB("r108b") + .05, "thinking"]] } }) + say("r108b", 520, 420, t) + HUD(t) },
+  { t0: gapCut("r108b", "r108c"), kind: "WIDE", subj: ["drop-waste"], scene: "ride", label: "WIDE: carbon dioxide hops on at the muscle; past the lungs it goes out (WHOOSH!) (v2)", render: (t) => shotWaste(t) + HUD(t) },
+  { t0: gapCut("r108c", "r109"), kind: "MED", subj: ["momo", "basil", "pip"], scene: "ride", label: "MEDIUM: inside the drop (Pip points the way home)",
     render: (t) => rideInDrop(t, { poses: { pip: [[0, "sit"], [LB("r109") + .05, "pointing"]] } }) + say("r109", 1520, 200, t) + HUD(t) },
   { t0: gapCut("r109", "r110"), kind: "WIDE", subj: ["path"], scene: "ride", label: "WIDE: the view rises: the whole body, the drop's path glowing", render: (t) => shotPath(t) + HUD(t) },
   { t0: gapCut("r110", "r111"), kind: "INS", subj: ["loop"], scene: "ride", label: "INSERT: the five systems linked by one glowing loop",

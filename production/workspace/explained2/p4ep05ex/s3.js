@@ -1,6 +1,6 @@
 // s3.js: P4 EP5 Explained: SIDE BY SIDE (an arm: BONES vs MUSCLES, zoom + red trace + label; Basil sitting vs after one lap of the void
 // deck: two meters, BREATHING and HEARTBEAT, slow vs fast), THE ANSWER (card 1, all five; the systems light up one by one; the score:
-// YOU +1, Momo +1), THE WORDS THAT EARN MARKS (Momo reads), THE CLOSE (tell someone at home, the key-word read-along, "Now you know!",
+// YOU +1, Momo +1), THE WORDS THAT EARN MARKS (v2: the P3 Mark Sentence cards, the buddies read in turn), THE CLOSE (tell someone at home, the key-word read-along, "Now you know!",
 // the end-screen time). Then the shot list is assembled (stageShots) and window.THUMB (the thumbnail) is defined.
 
 /* ---------------------------------------------------------------- side by side: the arm ---------------------------------------------------------------- */
@@ -82,15 +82,39 @@ const SH_ANSWER = () => [
       return bg("stage") + stageCast("pip", 760, 1340, 1220, t, { poses: [[0, "sit"]], eyes: bl ? "shut" : undefined }) + say("a106", 1350, 220, t) + sfxWord(t, b0, 1420, 520, "BLINK!", { size: 80, d: .45, rot: -6, col: "#9FD8FF" }) + sfxWord(t, b0 + .5, 1500, 700, "BLINK!", { size: 80, d: .5, rot: 6, col: "#9FD8FF" }) + HUD(t); } },
 ];
 /* ---------------------------------------------------------------- the words that earn marks ---------------------------------------------------------------- */
-const WSENT = ["m103", "m104", "m105", "m106", "m107"];
-function wordsCard(t, x, y, k) { const w = 1240, fs = 39, lh = 50, lines = WSENT.map((id) => wrap(TL.lines[id].text, fs, w - 110, 700, "Atkinson Hyperlegible"));
-  const hgt = 120 + lines.reduce((a, l) => a + l.length * lh + 20, 0) + 46, top = -hgt / 2;
-  let s = `<g filter="url(#drop)"><rect x="${-w / 2}" y="${top}" width="${w}" height="${hgt}" rx="34" fill="#FFF8EA" stroke="${P.ink}" stroke-width="7"/></g>` + T(0, top + 70, "THE WORDS THAT EARN MARKS", 48, P.sun, { ls: 3, x: `stroke="${P.ink}" stroke-width="10" stroke-linejoin="round" paint-order="stroke"` });
-  let yy = top + 146; lines.forEach((ls, i) => { const id = WSENT[i], L = TL.lines[id], on = t >= L.t - .1, cur = t >= L.t - .1 && t <= L.end + .4;
-    if (cur) s += `<rect x="${-w / 2 + 24}" y="${yy - 40}" width="${w - 48}" height="${ls.length * lh + 14}" rx="16" fill="${P.sun}" opacity=".35"/>`;
-    ls.forEach((l, j) => { s += T(-w / 2 + 50, yy + j * lh, l, fs, on ? P.ink : "#8A84A6", { a: "start", w: 700, read: true }); }); yy += ls.length * lh + 20; });
-  s += T(0, top + hgt - 20, "Primary 4 Science · Systems · Human System: the five systems and their functions", 24, "#6E6890", { w: 600 });
-  return TF(x, y, k, s); }
+// v2 (30 Nov 2026): the P3 "Mark Sentence" card (frames/e_mark_sentence.png; SERIES_FORMAT 7; the teacher: "i also do not like the latest 'Say
+// it with me' layout. it looks so amazing and well presented while now is just a white sheets"). ONE sentence a card, big type, "n of 5"; the
+// cream card with the sun "MARK SENTENCE" tab (lib.js markCard: the words light up as the buddy reads them, the key words highlighted); a dotted
+// rule and the footer; "Write it this way in your exam." under it; the reading buddy big in a coloured disc at the left with "Say it with me!".
+// Each card is two shots: (A) the buddy close in the disc SAYS "Say it with me!" (with a wave after it), cut in the 0.8 s pause, (B) the card
+// while the same buddy reads it (never Heart), held about 1.9 s after the last word. The readers rotate: Pip, Momo, Basil, Pip, Basil.
+const MSC = [
+  { id: "m103", say: "ws1", who: "pip", size: 70, keys: ["respiratory", "oxygen", "carbon", "dioxide"] },
+  { id: "m104", say: "m102", who: "momo", size: 62, keys: ["circulatory", "digested", "food", "oxygen", "waste"] },
+  { id: "m105", say: "ws3", who: "basil", size: 66, keys: ["skeletal", "supports", "shape", "protects"] },
+  { id: "m106", say: "ws4", who: "pip", size: 70, keys: ["muscular", "skeletal", "move"] },
+  { id: "m107", say: "ws5", who: "basil", size: 70, keys: ["digestive", "breaks", "down", "simpler", "substances"] }];
+const MS_FOOT = "Primary 4 Science · Systems · Human system: body systems", MSX = 560, MSW = 1180;
+const msTint = { pip: ["#D9CCFF", "#9F86F2"], momo: ["#FFD2B8", "#EE9A72"], basil: ["#BFF2E0", "#5FC7A6"] };
+const msBG = () => `<defs><radialGradient id="msBg" cx=".62" cy=".45" r=".8"><stop offset="0" stop-color="#5B45C9"/><stop offset=".6" stop-color="#2B1F6B"/><stop offset="1" stop-color="#150F38"/></radialGradient></defs><rect width="1920" height="1080" fill="url(#msBg)"/>`
+  + `<g opacity=".35">${[...Array(9)].map((_, i) => `<circle cx="${n2(1100 + Math.cos(i) * 700)}" cy="${n2(520 + Math.sin(i * 1.7) * 420)}" r="${60 + (i % 4) * 34}" fill="#8E7BFF" opacity=".25" filter="url(#b10)"/>`).join("")}</g>`;
+const msDisc = (who, x, y, r) => `<defs><radialGradient id="msD_${who}" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="${msTint[who][0]}"/><stop offset="1" stop-color="${msTint[who][1]}"/></radialGradient></defs><circle cx="${x}" cy="${y}" r="${r}" fill="url(#msD_${who})"/>`;
+const msTab = (x, y, k, n) => TF(x, y, k, `<g filter="url(#dropS)"><rect x="0" y="-33" width="${n2(tw("MARK SENTENCE", 34, 700, "Fredoka", 3) + 110)}" height="66" rx="33" fill="url(#gSun)"/></g><g transform="translate(38 0)"><circle r="20" fill="${P.ink}"/><path d="M-9 0 L-2 7 L10 -7" fill="none" stroke="${P.sun}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>${T(72, 12, "MARK SENTENCE", 34, P.ink, { a: "start", ls: 3 })}` + T(16, 96, n, 36, "#DDD3FF", { a: "start", w: 600 }));
+// a drawn "Say it with me!" bubble on the card shot (the line itself was said on the shot before)
+const msBubble = (x, y) => `<g filter="url(#dropS)"><rect x="${x - 190}" y="${y - 48}" width="380" height="96" rx="48" fill="#fff"/><path d="M${x + 70} ${y + 40} L${x + 110} ${y + 92} L${x + 120} ${y + 40}Z" fill="#fff"/></g>` + T(x, y + 15, "Say it with me!", 42, P.ink, { w: 700 });
+function msCardH(c) { const L = TL.lines[c.id], size = c.size, sp = tw(" ", size, 700, "Atkinson Hyperlegible"); let n = 1, cx = 0;
+  L.text.split(" ").forEach((w) => { const ww = tw(w, size, 700, "Atkinson Hyperlegible"); if (cx + ww > MSW - 130 && cx > 0) { n++; cx = 0; } cx += ww + sp; });
+  return n * size * 1.36 + 210; }
+// (A) the buddy close in the disc: "Say it with me!", then a wave
+function msSay(t, k) { const c = MSC[k], L = TL.lines[c.say];
+  return msBG() + msDisc(c.who, 700, 540, 420) + stageCast(c.who, 700, 990, 760, t, { poses: [[0, "sit"], ...waveOnce(L.end + .05)], look: 3 })
+    + msTab(1180, 700, 1.15, `${k + 1} of ${MSC.length}`) + say(c.say, 1440, 330, t) + HUD(t); }
+// (B) the card while the buddy reads it
+function msCard(t, k, t0) { const c = MSC[k], L = TL.lines[c.id], Hc = msCardH(c), y0 = Math.max(170, 515 - Hc / 2);
+  return msBG() + `<ellipse cx="1120" cy="560" rx="760" ry="360" fill="#FFE9A8" opacity=".14" filter="url(#b10)"/>`
+    + markCard(t, { id: c.id, text: L.text, keys: c.keys, n: `${k + 1} of ${MSC.length}`, t0, x: MSX, y: y0, w: MSW, size: c.size, footer: MS_FOOT })
+    + msDisc(c.who, 300, 735, 245) + stageCast(c.who, 300, 975, 440, t, { poses: [[0, "sit"], [L.end + .2, "cheer"], [L.end + 1.3, "sit"]], look: 3 }) + msBubble(330, 330)
+    + T(MSX + MSW / 2, Math.min(1040, y0 + Hc + 86), "Write it this way in your exam.", 36, "#DDD3FF", { w: 500 }) + HUD(t); }
 /* ---------------------------------------------------------------- the close ---------------------------------------------------------------- */
 const KWS = ["Respiratory system", "Circulatory system", "Skeletal system", "Muscular system", "Digestive system"];   /* script.py KEYWORDS */
 const kslug = (w) => w.toLowerCase().replace(/[^a-z]+/g, "_").replace(/^_|_$/g, "");
@@ -100,19 +124,10 @@ const sunburst = (t) => bg("stage") + `<g opacity=".25" transform="translate(960
 // buddies cheering in short bursts (never a raised arm held still): cheer, back to sit, then a wave, etc.
 const cheerBursts = (t0, off = 0) => [[0, "sit"], [t0 + off, "cheer"], [t0 + off + 1.5, "sit"], [t0 + off + 2.2, "waving"], [t0 + off + 3.4, "sit"]];
 const SH_END = () => [
-  /* 56 CARD (the words open on the card): Momo big at the left, the card at the right */
-  { t0: SCN.words.t0, kind: "CARD", subj: ["words", "momo"], scene: "words", label: "CARD: the words that earn marks, Momo at the left",
-    render: (t) => plainBackdrop() + LAB(wordsCard(t, 1230, 540, .86)) + stageCast("momo", 360, 1260, 700, t, { poses: [[0, "sit"], ...waveOnce(LB("m102") + .05)] }) + say("m102", 380, 300, t) + logo(t) },
-  { t0: gapCut("m102", "m103"), kind: "INS", subj: ["words-1", "momo"], scene: "words", label: "INSERT: sentence 1, close (Momo reading, lower left)",
-    render: (t) => plainBackdrop() + LAB(wordsCard(t, 1180, 560, 1.06)) + stageCast("momo", 260, 1330, 540, t, { poses: [[0, "sit"]] }) + logo(t) },
-  { t0: gapCut("m103", "m104"), kind: "MED", subj: ["basil", "momo", "pip"], scene: "words", label: "MEDIUM: the trio say it along; sentence 2",
-    render: (t) => bg("daystage") + LAB(wordsCard(t, 960, 390, .74)) + stageCast("momo", 400, 1140, 330, t, { poses: [[0, "sit"]] }) + stageCast("pip", 960, 1140, 320, t, { poses: [[0, "sit"]] }) + stageCast("basil", 1520, 1140, 330, t, { flip: true, poses: [[0, "sit"]] }) + logo(t) },
-  { t0: gapCut("m104", "m105"), kind: "INS", subj: ["words-3", "momo"], scene: "words", label: "INSERT: sentence 3, close (Momo at the right)",
-    render: (t) => plainBackdrop() + LAB(wordsCard(t, 740, 560, 1.06)) + stageCast("momo", 1660, 1330, 540, t, { flip: true, poses: [[0, "sit"]] }) + logo(t) },
-  { t0: gapCut("m105", "m106"), kind: "MED", subj: ["basil", "momo", "pip", "w4"], scene: "words", label: "MEDIUM: the trio say it along; sentence 4",
-    render: (t) => sunburst(t) + LAB(wordsCard(t, 960, 390, .74)) + stageCast("momo", 400, 1140, 330, t, { poses: [[0, "sit"]] }) + stageCast("pip", 960, 1140, 320, t, { poses: [[0, "sit"]] }) + stageCast("basil", 1520, 1140, 330, t, { flip: true, poses: [[0, "sit"]] }) + logo(t) },
-  { t0: gapCut("m106", "m107"), kind: "INS", subj: ["words-5", "momo"], scene: "words", label: "INSERT: sentence 5, close (Momo reading, lower left)",
-    render: (t) => `<rect width="1920" height="1080" fill="#FFF3DC"/>` + LAB(wordsCard(t, 1180, 520, 1.06)) + stageCast("momo", 260, 1330, 540, t, { poses: [[0, "sit"]] }) + logo(t) },
+  /* the words that earn marks (v2): five Mark Sentence cards, each (A) the reader says "Say it with me!", (B) the card as they read it */
+  ...MSC.flatMap((c, k) => { const tA = k === 0 ? SCN.words.t0 : gapCut(MSC[k - 1].id, c.say, .8), tB = gapCut(c.say, c.id);
+    return [{ t0: tA, kind: "CARD", subj: ["say-" + (k + 1), c.who], scene: "words", label: `CARD: ${c.who} in the disc: Say it with me! (Mark Sentence ${k + 1} of 5)`, render: (t) => msSay(t, k) },
+      { t0: tB, kind: "CARD", subj: ["mark-" + (k + 1), c.who], scene: "words", label: `CARD: Mark Sentence ${k + 1} of 5, ${c.who} reads it`, render: (t) => msCard(t, k, tB + .05) }]; }),
   /* 62 WIDE: tell someone at home (the trio wave: 2-3 swings, then paws down) */
   { t0: SCN.home.t0, kind: "WIDE", subj: ["basil", "momo", "pip"], scene: "home", label: "WIDE: tell someone at home!",
     render: (t) => stageBG("vd3", [960, 700], 1.3, [960, 600]) + homeCast(t) + logo(t) },

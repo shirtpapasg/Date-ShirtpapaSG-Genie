@@ -157,17 +157,20 @@ function meterE5(t, label, kind, level, o = {}) { const R = 190, a0 = 200, a1 = 
   return s; }
 
 /* ---------------------------------------------------------------- the ride ---------------------------------------------------------------- */
-// a drop of blood: a clear red bubble-car, the riders inside facing the way it goes; cargo = { ox: n, food: n } (riding at its floor)
+// a drop of blood: a clear red bubble-car, the riders inside facing the way it goes; cargo = { ox: n, food: n, co2: n } (riding at its floor)
 function dropE5(t, x, y, r, cast = ["momo", "basil", "pip"], dir = 1, o = {}) { const id = "de" + Math.round(x) + Math.round(y) + cast.join("").length;
   const xs = cast.length === 1 ? [0] : cast.length === 2 ? [-.4, .4] : [-.6, 0, .6], h = r * (cast.length === 1 ? 1.25 : cast.length === 2 ? .9 : .74);
   let inn = ""; cast.forEach((w, i) => { inn += stageCast(w, x + xs[i] * r, y + r * .62, h * (w === "basil" ? 1.06 : 1), t, { flip: dir < 0, poses: o.poses && o.poses[w] ? o.poses[w] : [[0, "sit"]], look: (o.look || 3) * dir, shadow: false, achieved: true, eyes: o.eyes && o.eyes[w] ? o.eyes[w](t) : undefined }); });
   const cg = o.cargo || {}; let cargo = "";
   for (let i = 0; i < (cg.ox || 0); i++) cargo += oxBubble(x + r * (-.5 + i * .17), y + r * .8 + 6 * Math.sin(t * 3 + i), r / 150);
   for (let i = 0; i < (cg.food || 0); i++) cargo += foodCrumb(x + r * (.2 + i * .17), y + r * .8 + 5 * Math.sin(t * 3.4 + i), r / 150);
+  for (let i = 0; i < (cg.co2 || 0); i++) cargo += co2Bubble(x + r * (-.42 + i * .28), y + r * .8 + 6 * Math.sin(t * 3.2 + i), r / 150);   // v2: carbon dioxide (waste) riding back
   return `<ellipse cx="${n2(x)}" cy="${n2(y + r * .98)}" rx="${n2(r * .8)}" ry="${n2(r * .12)}" fill="#3A0610" opacity=".25" filter="url(#b4)"/>`
     + `<clipPath id="${id}"><circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(r)}"/></clipPath><circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(r)}" fill="#FFE3E7" opacity=".6"/><g clip-path="url(#${id})">${inn}${cargo}</g>`
     + `<circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(r)}" fill="#FF8A9A" opacity=".14" stroke="#B3122E" stroke-width="${n2(Math.max(4, r * .04))}"/><path d="M${n2(x - r * .62)} ${n2(y - r * .45)} A${n2(r * .78)} ${n2(r * .78)} 0 0 1 ${n2(x - r * .05)} ${n2(y - r * .78)}" stroke="#fff" stroke-width="${n2(r * .07)}" fill="none" opacity=".75" stroke-linecap="round"/>`; }
 const oxBubble = (x, y, k = 1) => `<g transform="translate(${n2(x)} ${n2(y)}) scale(${n2(k)})"><circle r="22" fill="#BFE9FF" stroke="#2F7FC0" stroke-width="4"/><ellipse cx="-7" cy="-8" rx="6" ry="4" fill="#fff"/></g>`;
+// v2 (30 Nov 2026): carbon dioxide, the waste the drop carries away: the grey-lilac puff of ZOOM IN!'s CARBON DIOXIDE: OUT (#B9B4C6 / #6E6890)
+const co2Bubble = (x, y, k = 1, op = 1) => `<g transform="translate(${n2(x)} ${n2(y)}) scale(${n2(k)})" opacity="${n2(op)}"><circle r="24" fill="#B9B4C6" stroke="#6E6890" stroke-width="4"/><ellipse cx="-8" cy="-9" rx="6" ry="4" fill="#fff" opacity=".8"/></g>`;
 const foodCrumb = (x, y, k = 1) => `<g transform="translate(${n2(x)} ${n2(y)}) scale(${n2(k)})"><path d="M-18 -4 Q-14 -20 4 -18 Q22 -14 18 4 Q12 20 -6 16 Q-22 12 -18 -4Z" fill="#FFC94A" stroke="#B5762A" stroke-width="4"/><circle cx="-4" cy="-4" r="4" fill="#FFF1B8"/></g>`;
 // the blood stream: deep red, soft walls, red cells drifting past (they move left: the drop goes right); o.view = what lies beyond the wall
 function flowSet(t, o = {}) { const sp = o.speed === undefined ? 260 : o.speed;
