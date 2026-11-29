@@ -47,8 +47,9 @@ function shotTorch(t) { const b = MK("book") - .2, sh = MK("shadow") - .2;
   return torchScene(t) + chip(t, b, BOOKP[0], 960, "a book", 50, "#fff") + chip(t, sh, SHX, 160, "its shadow", 50, "#fff") + chip(t, b - .2, 300, 470, "a torch", 44, "#fff"); }
 // 40: side by side: BOOK: MATTER (red trace) vs SHADOW and LIGHT: NOT MATTER (red traces)
 function shotNotMatter(t) { const m = MK("bmass") - .3, sh = MK("sshadow") - .2, li = MK("light") - .2;
-  return torchScene(t, { book: clamp((t - m) / .8), shadow: clamp((t - sh) / .8), light: clamp((t - li) / .6) })
-    + chip(t, m, BOOKP[0], 960, "BOOK: MATTER", 52) + chip(t, sh, SHX - 60, 160, "SHADOW: NOT MATTER", 48, "#fff", "#9E1328") + chip(t, li, 520, 960, "LIGHT: NOT MATTER", 48, "#fff", "#9E1328"); }
+  // closer on the book and its shadow than the shot before (the same set): the picture scaled 1.3 about (1150, 560), a cooler light
+  return `<g transform="translate(960 540) scale(1.3) translate(-1150 -560)">${torchScene(t, { book: clamp((t - m) / .8), shadow: clamp((t - sh) / .8), light: clamp((t - li) / .6) })}</g><rect width="1920" height="1080" fill="#5B6FB0" opacity=".16"/>`
+    + chip(t, m, 960 + 1.3 * (BOOKP[0] - 1150), 1000, "BOOK: MATTER", 52) + chip(t, sh, 1340, 150, "SHADOW: NOT MATTER", 48, "#fff", "#9E1328") + chip(t, li, 420, 300, "LIGHT: NOT MATTER", 48, "#fff", "#9E1328"); }
 // 41: Basil and his shadow on the wall behind him (a dark, faint copy of his own painting, under .3 opacity: not a second Basil)
 const shadowOf = (t, who, x, y, h, o) => `<g opacity=".26" filter="url(#e8Shadow)">${stageCast(who, x, y, h, t, o)}</g>`;
 window.XDEFSE4C = ((prev) => () => (prev ? prev() : "") + `<filter id="e8Shadow" x="-10%" y="-10%" width="120%" height="120%"><feColorMatrix type="matrix" values="0 0 0 0 .1 0 0 0 0 .08 0 0 0 0 .2 0 0 0 1 0"/><feGaussianBlur stdDeviation="6"/></filter>`)(window.XDEFSE4C);

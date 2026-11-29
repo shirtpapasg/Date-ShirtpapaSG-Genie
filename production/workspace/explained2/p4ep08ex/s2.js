@@ -31,7 +31,7 @@ function shotMatter(t) { const a = MK("matter") - .3;
 // 16: MATTER is anything that HAS MASS and OCCUPIES SPACE (two chips, each with a small picture)
 function shotDef(t) { const m = MK("mass") - .2, oc = MK("occupies") - .2;
   const massPic = TF(560, 640, .7, balanceE8(t, 10 * eo(clamp((t - m - .2) / .6)), "", TF(0, 0, .9, blockE8(150)))), spPic = TF(1370, 690, 1, `<rect x="-130" y="-260" width="260" height="260" fill="none" stroke="${P.ink}" stroke-width="6" stroke-dasharray="18 14"/>` + TF(0, 0, 1.3, blockE8(200)) );
-  return plainBackdrop({ c0: "#FFFBEF", c1: "#EADFC6" }) + LAB(TF(960, 150, 1, tpill(0, 0, "MATTER is anything that", 60, "#fff", P.ink, { w: 700 })))
+  return plainBackdrop({ c0: "#EAF7E4", c1: "#A9D49A" }) + LAB(TF(960, 150, 1, tpill(0, 0, "MATTER is anything that", 60, "#fff", P.ink, { w: 700 })))
     + OP(clamp((t - m) / .3), massPic) + chip(t, m, 560, 880, "HAS MASS", 64) + OP(clamp((t - oc) / .3), spPic) + chip(t, oc, 1370, 880, "OCCUPIES SPACE", 64) + `<path d="M960 300 V960" stroke="${P.ink}" stroke-width="4" stroke-dasharray="12 14" opacity=".3"/>`; }
 // 18: two blocks try to share one spot: the second slides in and bumps the first aside (BONK!)
 function shotBump(t) { const t2 = MK("twothings") - .3, hit = t2 + .7, u = clamp((t - t2) / .7), k = clamp((t - hit) / .6), xb = lerp(1900, 1080, ei(u)) - 240 * eio(k), xa = 840 - 240 * eio(k) + (t > hit ? 8 * wob(t, hit, .4) : 0);
@@ -52,11 +52,12 @@ function shotLevel(t) { const r = MK("rim") - .4, al = MK("already") - .2;
   const E = window._E8, lp = zpt([CUP.R - 30, E.lvl], { X: ZR.X, Y: ZR.Y + 0, K: ZR.K });
   return plainBackdrop({ c0: "#F2FAFF", c1: "#CFE6F5" }) + s + LAB(partTag(t, r, 1560, 860, "the water stops", "near the rim", "#C4170F", lp[0] + 20, lp[1], { size: 46, lsize: 36 })) + chip(t, al, 1560, 200, "something is already inside", 44, "#fff"); }
 // 23: AIR: a red trace round the air in the cup (it glows); the air occupies space, so the water can't get in
+const ZA = { X: 1000, Y: 540 + 3.3 * 300, K: 3.3 };
 function shotAir(t) { const a = MK("air") - .2, oc = MK("zocc") - .2;
-  const s = TF(ZR.X, ZR.Y, ZR.K, tankE8(t, { cup: true, stand: false, airLit: clamp((t - a) / .4) * (.6 + .3 * Math.sin(t * 4)), airTrace: clamp((t - a) / 1.0), k: ZR.K }));
-  const E = window._E8, ap = zpt([-CUP.R + 40, E.lvl - 90], ZR);
-  return plainBackdrop({ c0: "#FFFBEA", c1: "#F2E4B8" }) + s + LAB(partTag(t, a, 380, 330, "AIR", "", "#C4170F", ap[0], ap[1], { size: 72 })) + kwChip(t, a + .4, 380, 170)
-    + chip(t, oc, 1560, 330, "AIR OCCUPIES SPACE", 50) + chip(t, oc + .9, 1560, 990, "the water can't get in", 44, "#fff"); }
+  const s = TF(ZA.X, ZA.Y, ZA.K, tankE8(t, { cup: true, stand: false, airLit: clamp((t - a) / .4) * (.6 + .3 * Math.sin(t * 4)), airTrace: clamp((t - a) / 1.0), k: ZA.K }));
+  const E = window._E8, ap = zpt([-CUP.R + 40, E.lvl - 90], ZA);
+  return plainBackdrop({ c0: "#FFFBEA", c1: "#F2E4B8" }) + s + `<rect width="1920" height="1080" fill="#FFD866" opacity=".22"/>` + LAB(partTag(t, a, 330, 420, "AIR", "", "#C4170F", ap[0], ap[1], { size: 72 })) + kwChip(t, a + .4, 330, 260)
+    + chip(t, oc, 1600, 330, "AIR OCCUPIES SPACE", 50) + chip(t, oc + .9, 1600, 990, "the water can't get in", 44, "#fff"); }
 // a buddy's reaction close-up: back in the room (the void deck behind the desk, blurred: depth of field)
 const zoomCU = (t, who, x, y, h, o = {}, extra = "") => stageBG("vd3", [o.wx || 980, 700], 2.0, [960, 540], { blur: 4 }) + extra + stageCast(who, x, y, h, t, { poses: [[0, "sit"]], ...o });
 
@@ -102,9 +103,9 @@ function shotAirFill(t) { const v = [.8, 960, 600], a = MK("rtakes") - .3;
     + LAB(partTag(t, a, 960, 860, "AIR", "takes up this space", "#C4170F", 1240, 760, { size: 60, lsize: 38 })) + chip(t, MK("stays") - .2, 1560, 200, "the water stays out", 44, "#fff", "#1D5E93"); }
 // 31: the cup tips: the whole cup turns, the water stays level and the air pocket slides (CREAK!)
 const TILT = (t) => 13 * eio(clamp((t - MK("tilt") - .2) / 1.2));
-function shotTilt(t) { const v = [.8, 960, 600], ang = TILT(t);
+function shotTilt(t) { const v = [1.08, 960, 520], ang = TILT(t);
   return airPocket(t, { view: v, ang, floor: 1100 }) + hamCast(t, { view: v, ang, h: 300, poses: { pip: [[0, "surprised"]], momo: [[0, "surprised"]], basil: [[0, "sit"], [MK("tilt") + .6, "surprised"]] } })
-    + sfxWord(t, MK("tilt") + .3, 1480, 880, "CREAK!", { size: 92, d: .9, rot: 8, col: "#FFB347" }); }
+    + `<rect width="1920" height="1080" fill="#3A5FA0" opacity=".18"/>` + sfxWord(t, MK("tilt") + .3, 1500, 860, "CREAK!", { size: 92, d: .9, rot: 8, col: "#FFB347" }); }
 // 32: down at the raised rim: a big bubble of air slips out under it (BLOOP!); Momo points at it
 function shotBubble(t) { const v = [.85, 760, 700], a = LA("r107") - .3, u = clamp((t - a) / 1.8);
   return airPocket(t, { view: v, ang: 13, floor: 962, rimY: 1120, bub: u }) + hamCast(t, { view: v, ang: 13, h: 300, cast: ["momo", "pip"], poses: { momo: [[0, "surprised"], [W1("r107")[1].a, "pointing"]], pip: [[0, "surprised"]] } })
