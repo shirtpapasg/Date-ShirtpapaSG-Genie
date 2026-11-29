@@ -1,6 +1,6 @@
 # P4 EP4 "Why Do Plant Parts Look So Different? | Cactus, Stems, Climbers, Roots | P4 Science": the second new-style TheOneApp, Explained episode. STATE (29 Nov 2026)
 Built line for line from the build-ready script (vault `Plans/videos/P4-new/p4_ep04_explained_script.md`, re-timed from 0:00.3); the
-teacher: "so far this format is stable. Go ahead and create all the way to episode 10. put them live" (no review round). Copied from
+teacher: "so far this format is stable. Go ahead and create all the way to episode 10. put them live" (no review round). **LIVE: https://youtu.be/ewzdbEf_wiM** (29 Nov 2026; both P4 playlists after 4DpzX-8Jmxk; TheOneApp PR #292, entry 4B). Copied from
 `../p4ep03ex/` (the live 3B, the template) and changed only here; no shared kit file was changed.
 
 ## The episode
