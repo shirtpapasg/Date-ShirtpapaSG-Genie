@@ -3,7 +3,7 @@ The teacher OK'd the v4 test, then decided ("Go") to split the series: **TheOneA
 **TheOneApp, Adventure** (the story). P4 EP3 becomes the first new-style Explained episode, about 5:00, a NEW upload; outline for the teacher's
 OK: the vault's `Plans/videos/P4-new/p4_ep03_explained_outline.md`. **Paused until that OK: nothing rendered here.**
 - Done: `script.py` (THE LAB, Heart-led, 41 lines, 385 words), all 41 lines recorded (`make_voice.py`, P4 EP3 recipes; WAVs in RAM
-  `/dev/shm/p4ep03lab/voice`, JSONs in `voice_json/`); timeline built at about 3:20 (`build_tl.py`). r102 ("un-shrink") and r105 ("Wheee!")
+  `/dev/shm/p4ep03lab/voice`, JSONs in `voice_json/`); timeline built at 2:47.7 (`build_tl.py`). r102 ("un-shrink") and r105 ("Wheee!")
   were spread by word length (pocketsphinx has no entry for "un-shrink" / "wheee"): add EXTRA entries or respell before the build.
 - To change for the 5-min episode: l101 "for our case" and a106 "Now, back to the case!" go; the hook, the GLITCH gag, the welcome, the
   hibiscus match, the words card and the P3 close are added (outline).
