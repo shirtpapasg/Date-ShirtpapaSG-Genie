@@ -559,16 +559,41 @@ directing who to direct the user's direction to. And it makes it super low quali
 - **The comic sound-words stay** (teacher: "I like the joke with the special words in the air. You can continue that"): SPROING!,
   CLANG!, KOO!, SPLOSH!... are drawn at their screen size in every framing, wholly inside the frame (below the logo and score bar), at
   their moment, never on a face; a shot that would push a word away from its sound is not used.
-- **How it is built (P4 EP1 v4 / EP2 v5 / EP3 v3 on), `kit/`:** `camprobe.js` records the base staging's camera frame by frame (every
-  `camOn` / `camMix` goes through `CAMHOOK`); `plan_shots.py --cuts` makes the cut list (scene starts, the base's own cuts, its moves
-  turned into cuts, speaker changes, the 10-second split), a census of that picture (`census.js`), then `plan_shots.py` picks a still
-  framing for every shot by who is speaking (`shots_cfg.py`: AUTO scenes, LOCK windows, hand-placed OV stills, MOVES); `director.js`
-  films it: a still framing per shot, the base camera frozen (`dirPrepare`), screen things through `DHUD()`. Then `bubble_layout.js`.
-  Per episode: `prep_vN.sh` (all of it, with the checks) and `run_vN.sh` (the render).
-- **QA:** `python3 qa/hold_check.py <video>` (no hold over 10 s); `python3 kit/motion_check.py <epdir> <camprobe_final.json>` (the camera
-  inside every shot: fails when more than 2 shots move or a moving shot is not a listed MOVE); `python3 qa/camera_motion_check.py
-  <video>` (the same on the video itself, catching a world scrolled by hand); `python3 kit/staging_check.py` (incl. sound-words wholly in
-  frame and off faces); `python3 qa/cut_sheet.py` (each cut's before/after frames for the review).
+- **STAGE shots, don't crop them (teacher, 2026-11-29, after the P4 EP3 v3 cut: "the crop in and crop out doesnt seems to function well
+  in some of the scenes. But overall is still an improvement compared to the slow panning shots." and "Do not change the scenes midway when
+  the character is still speaking. Do the transition only when the speech is complete by the character, and before the next character
+  speaks.").** The crop director (P4 EP1 v4 / EP2 v5 / EP3 v3: every "shot" a 1.00-1.80 crop of ONE wide master frame) cut off heads, hats,
+  ears and bubbles, sliced characters at the edge, made 1.0 -> 1.2 "wide (closer)" jump cuts and sometimes framed the wrong character. It
+  is RETIRED for new builds (kit/director.js, plan_shots.py and census.js stay for the record). From P4 EP3 v4 on (`kit/stage.js`):
+  1. **A shot list per scene,** written by hand in the scene file (`stageShots([...])`: start, size, subject, label, render). Shot sizes:
+     **WIDE** (establishing: everyone, the set readable), **MEDIUM / TWO-SHOT**, **CLOSE-UP** (ONE character: the full head with ears /
+     hat / goggles / antenna inside the frame, headroom about 8-12 % of the height, the bubble inside the frame), **INSERT** (an object, a
+     diagram, a card; the speaking buddy may stand at its side as the host, Dr Binocs style), **REACTION** (silent), **CARD**, **MOVE**.
+  2. **Every shot is composed for itself:** its own background layer (`stageBG`: the set behind the subject at the shot's own scale,
+     blurred a little for a close-up as depth of field; a plain backdrop for a ZOOM IN!) and its own cast in screen coordinates at the
+     shot's own size (`stageCast`: the painting itself drawn big for a close-up, never a scaled finished frame). Only the shot's cast is
+     drawn.
+  3. **A cut only in a gap between lines:** after one character's line ends and before the next line starts; the same speaker going on keeps
+     the same shot unless there is a pause of at least 0.4 s. Lines are written short (about 8 s at most) so no shot ever needs a cut inside a
+     line; a long line gets acting, a prop or a label pop inside the same shot. A silent beat (an arrival, a reaction, an insert) is cut on
+     its action.
+  4. **Consecutive shots differ clearly:** a new subject, or a shot size at least one step apart (WIDE -> MEDIUM/TWO -> CLOSE-UP), or an
+     insert. Never a small zoom step. **Every scene opens on its WIDE** (or a full-frame insert / card). **No shot over 10 s.** **At most
+     2 camera moves** (MOVE shots) in the episode; a ZOOM IN! may be one.
+  5. **Grammar from the teacher's examples** (Baby Shark, Wings, Perseverance, CEREAL!, The Monster Under My Bed, Dr Binocs, The Magic School
+     Bus): shot / reverse-shot for an exchange; reaction shots in the gaps; a held wide for a physical gag; a tight close-up for a punchline;
+     ZOOM IN! onto the object on a plain backdrop with parts lit and labelled one at a time (red traces on line-shaped parts); a ride inside
+     where it helps, naming each part as you pass it.
+- **QA (staged shots, every build):** `node kit/shot_check.js <epdir> out/shot_census.json .1` then `python3 qa/shot_rules.py <epdir>
+  out/shot_census.json --video <mp4>`: (i) no cut inside a voiced line (the cut times against the timeline's word times), (ii) no
+  near-duplicate consecutive framings (declared subject + size, and the picture change at each cut measured on the video), (iii) every face,
+  hat, bubble and sound-word wholly inside the frame (entrances listed apart; close-up headroom reported), (iv) the speaking character in the
+  shot, (v) no shot over 10 s, (vi) moves <= 2, plus scenes opening on a wide and GLITCH >= 60 px from every buddy. Then `qa/hold_check.py`,
+  `qa/camera_motion_check.py` and `qa/face_cover_scan.js` on the video, and `qa/stage_cut_sheet.py` (the frame before and after every cut
+  with the line timing around it) for the review.
+- *The crop director (P4 EP1 v4 / EP2 v5 / EP3 v3, retired 29 Nov 2026), for the record:* `camprobe.js` recorded the base staging's camera;
+  `plan_shots.py --cuts` made the cut list, `census.js` a census, `plan_shots.py` a still crop per shot (`shots_cfg.py`), `director.js`
+  filmed it; checks `kit/motion_check.py`, `kit/staging_check.py`, `qa/cut_sheet.py`.
 
 ### 6z. Staging rules from P4 EP3 v2 (teacher, 2026-11-28)
 - **A costume hat REPLACES the bike helmet, never stacked on it** ("detective needs detective hat... not over his episode bike
