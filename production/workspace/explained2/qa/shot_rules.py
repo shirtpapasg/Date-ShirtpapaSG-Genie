@@ -7,7 +7,7 @@ The six rules of the STAGED-SHOT method (teacher, 29 Nov 2026, P4 EP3; kit/stage
         a cut between two lines of the SAME speaker needs a pause of at least 0.4 s.
   (ii)  no near-duplicate consecutive framings: two shots in a row need a new subject or a shot size at least one step apart
         (WIDE > MED / TWO > CU; INS, CARD, REACT, MOVE count as their own kind); on the video, the frames either side of a cut must differ
-        (more than 35 % of the pixels by more than 18 grey levels, at 96x54).
+        (more than 35 % of the pixels by more than 18 levels in any colour channel, at 96x54).
   (iii) every face (head box: the painted top of a buddy, Basil's hat, GLITCH's top half with the antenna, a guest's face box), every speech
         bubble and every comic sound-word wholly inside the frame (a 2 px margin), in every sample outside a MOVE; a character still
         rolling or walking in or out (its box moving > 15 px per sample at the edge) is listed apart as an entrance, not a crop.
@@ -53,11 +53,12 @@ for p_, s in zip(shots, shots[1:]):
 vid = {}
 if a.video:
     w, h = 96, 54
-    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', a.video, '-vf', f'scale={w}:{h}:flags=area,format=gray', '-f', 'rawvideo', '-'], capture_output=True, check=True).stdout
-    F = np.frombuffer(raw, np.uint8).reshape(-1, h, w).astype(np.int16)
+    # colour, not grey: a change of backdrop hue (cream -> pale green) is a real change of picture even at the same brightness
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', a.video, '-vf', f'scale={w}:{h}:flags=area,format=rgb24', '-f', 'rawvideo', '-'], capture_output=True, check=True).stdout
+    F = np.frombuffer(raw, np.uint8).reshape(-1, h, w, 3).astype(np.int16)
     for s in shots[1:]:   # (a cut out of a MOVE is skipped: the move lands on its next framing by design)
         k = int(np.ceil(s['t0'] * 30 - 1e-6))
-        if 0 < k < len(F): d = float((np.abs(F[k] - F[k - 1]) > 18).mean()); vid[s['i']] = d
+        if 0 < k < len(F): d = float((np.abs(F[k] - F[k - 1]).max(axis=2) > 18).mean()); vid[s['i']] = d
         if s['i'] in vid and vid[s['i']] < .35 and s['kind'] != 'MOVE' and shots[s['i'] - 2]['kind'] != 'MOVE': fail('ii', f"shot {s['i']} at {s['t0']:.2f}: only {vid[s['i']] * 100:.0f} % of the picture changes at the cut")
 for p_, s in zip(shots, shots[1:]):
     P(f"  {'ok  ' if not any(f'shots {p_[chr(105)]}->' in m or f'shot {s[chr(105)]} at' in m for m in fails.get('ii', [])) else 'FAIL'} {p_['i']:>2} {p_['kind']:5} {'+'.join(p_['subj']):22} -> {s['i']:>2} {s['kind']:5} {'+'.join(s['subj']):22}" + (f"  picture change {vid[s['i']] * 100:.0f} %" if s['i'] in vid else ''))

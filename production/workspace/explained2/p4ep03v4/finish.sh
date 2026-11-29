@@ -3,7 +3,7 @@
 # the 15 kHz low-pass before the AAC encode keeps the true peak under -2 dBTP, as P4 EP3), p4ep03_v4_test.srt; then the checks: a full
 # decode (0 errors), integrated loudness and true peak, the frame count
 cd "$(dirname "$0")"; P=${1:-1}; RO=${RENDER_OUT:-out}; F=${FINAL:-/dev/shm/p4ep03v4}; mkdir -p $F
-ffmpeg -y -loglevel error -i $RO/video_p$P.mp4 -i out/mix_p$P.wav -c:v copy -af lowpass=f=15000:p=2,alimiter=limit=0.72:attack=2:release=60:level=disabled -c:a aac -b:a 192k -movflags +faststart -shortest $F/_s.mp4 && mv $F/_s.mp4 $F/p4ep03_v4_test.mp4
+ffmpeg -y -loglevel error -i $RO/video_p$P.mp4 -i out/mix_p$P.wav -c:v copy -af lowpass=f=15000:p=2,alimiter=limit=0.62:attack=1:release=60:level=disabled -c:a aac -b:a 192k -movflags +faststart -shortest $F/_s.mp4 && mv $F/_s.mp4 $F/p4ep03_v4_test.mp4
 D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $F/p4ep03_v4_test.mp4); echo "p4ep03_v4_test.mp4 $D s"
 python3 - <<'P'
 import json; tl = json.load(open('tl_p1.json'))

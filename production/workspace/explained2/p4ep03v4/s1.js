@@ -42,7 +42,8 @@ const SH = () => [
   /* 1 WIDE: establishing. The whole void deck: the pandan by the letterboxes (a mango leaf already taped on it), the mango tree, the
      hibiscus hedge; the trio at the Help Desk; the mystery leaf on the desk. Basil speaks in the first second; the hat plops on (FLUMP!) */
   { t0: 0, kind: "WIDE", subj: ["basil", "momo", "pip"], scene: "cold", label: "WIDE: the void deck, the Help Desk, the leaf (establishing)",
-    render: (t) => worldWide(t, [1, 960, 540], ["basil", "momo", "pip"]) + say("c101", 1300, 430, t) + sfxWord(t, MK("cap") + .02, 1460, 330, "FLUMP!", { size: 76, d: .8, rot: 8 }) + LOGO(t) },
+    render: (t) => worldWide(t, [1, 960, 540], ["basil", "momo", "pip"]) + say("c101", 1300, 430, t) + sfxWord(t, MK("cap") + .02, 1460, 330, "FLUMP!", { size: 76, d: .8, rot: 8 })
+      + `<g data-lab="1">${OP(ramp(t, .2, .3) * (1 - ramp(t, 3.4, .3)), tpill(1560, 1020, "PART 1 · THE CASE", 40, P.ink, "#fff", { w: 700 }))}</g>` + LOGO(t) },
   /* 2 TWO-SHOT, cut on the action: Pip turns as GLITCH rolls in from the right with his tape roll: SKRRRITCH! (Pip 60+ px clear) */
   { t0: gapCut("c101", "c103", .2), kind: "TWO", subj: ["pip", "glitch"], scene: "cold", label: "TWO-SHOT: Pip turns, GLITCH rolls in (cut on the action)",
     render: (t) => { const u = clamp((t - MK("skr")) / 1.0), gx = lerp(2350, 1390, eo(u));
@@ -64,26 +65,31 @@ const SH = () => [
     render: (t) => { const ta = LB("c105") > 0 ? W1("c105")[0].b + .05 : 0, st = clamp((t - ta) / .45);
       return stageBG("vd3", [1760, 700], 1.55, [1100, 540], { world: () => tapedLeaves(t) }) + glitchAt(t, 760, 1240, .9, { face: t < LB("c105") ? "smug" : "happy", strip: st, scr: scrLRS() })
         + sfxWord(t, ta + .1, 1250, 560, "SKRITCH!", { size: 84, d: .85, rot: 7 }) + say("c105", 1250, 260, t) + LOGO(t); } },
-  /* 7 CARD: the bridge (the test clip jumps to the middle of the episode) */
-  { t0: MK("later"), kind: "CARD", subj: ["later"], scene: "later", label: "CARD: LATER IN THE CASE",
-    render: (t) => `<rect width="1920" height="1080" fill="${P.night || "#221A57"}"/>` + slamV2("LATER IN THE CASE...", 520, 110, "#fff", clamp((t - MK("later")) / .18))
-      + OP(ramp(t, MK("later") + .3, .3), T(960, 660, "(after clue 1, the colour, and clue 2, the size)", 46, "#E9E2FF", { w: 600 })) + LOGO(t) },
+  /* 7 REACTION (silent, cut on the gap after GLITCH's line): Pip and Momo, horrified, looking right at GLITCH (a two-shot reaction) */
+  { t0: MK("react") - .05, kind: "REACT", subj: ["pip", "momo"], scene: "cold", label: "REACTION: Pip and Momo, horrified (silent)",
+    render: (t) => stageBG("vd3", [760, 760], 1.8, [960, 540], { blur: 3 }) + stageCast("momo", 560, 1330, 900, t, { poses: [[0, "horrified/surprised"]], look: 4 })
+      + stageCast("pip", 1300, 1340, 880, t, { poses: [[0, "surprised"]], look: 4 }) + sfxWord(t, MK("react") + .1, 960, 230, "GASP!", { size: 80, d: .9, rot: -4 }) + LOGO(t) },
+  /* 8 CARD: the part card (the new P4 format: PART 1 THE CASE, PART 2 THE LAB, PART 3 CASE CLOSED; the test clip jumps to THE LAB) */
+  { t0: MK("later"), kind: "CARD", subj: ["part2"], scene: "later", label: "CARD: PART 2 · THE LAB",
+    render: (t) => `<rect width="1920" height="1080" fill="${P.night || "#221A57"}"/>` + slamV2("PART 2", 420, 90, P.sun, clamp((t - MK("later")) / .16)) + slamV2("THE LAB", 580, 150, "#fff", clamp((t - MK("later") - .12) / .18))
+      + OP(ramp(t, MK("later") + .3, .3), T(960, 720, "the science, explained", 50, "#E9E2FF", { w: 600 })) + LOGO(t) },
   /* 8 WIDE (the zoom scene opens on its wide): the trio round the leaf on the desk; Momo's magnifier over it; Basil calls ZOOM IN! */
   { t0: SCN.zoom.t0, kind: "WIDE", subj: ["basil", "momo", "pip"], scene: "zoom", label: "WIDE: the trio round the leaf; Basil: ZOOM IN!", render: (t) => zoomSrc(t) + say("z701", 1320, 300, t) + HUD(t) },
   /* 9 MOVE 1 of 2: ZOOM IN! through the leaf to the leaf big on a plain backdrop */
   { t0: MK("move") - .05, kind: "MOVE", subj: ["leaf"], scene: "zoom", label: "MOVE 1/2: ZOOM IN! into the leaf",
-    render: (t) => { const u = clamp((t - MK("move") + .05) / .7), [lx, ly] = camPt(ZC, [LEAFDESK[0] + 40, LEAFDESK[1] - 6]);
-      return zoomThrough(u, lx, ly, zoomSrc(t), shotStalk(MK("move") + .7, true)) + sfxWord(t, MK("move") + .02, 1420, 260, "ZOOM!", { size: 110, d: .75, rot: -8 }) + HUD(t); } },
-  /* 10 INSERT + HOST (Pip): the leaf stalk: a RED TRACE along it, LEAF STALK, "attaches the leaf to the stem" */
-  { t0: MK("move") + .7, kind: "INS", subj: ["leaf-stalk", "pip"], scene: "zoom", label: "INSERT + Pip: the LEAF STALK (red trace)", render: (t) => shotStalk(t) + say("z703", 1380, 250, t) + HUD(t) },
+    render: (t) => { if (window._SAID) window._SAID.z701 = 1;   /* Basil's "ZOOM IN!" bubble ends with the wide shot: never redrawn by autoSay over the move */
+      const u = clamp((t - MK("move") + .05) / .7), [lx, ly] = camPt(ZC, [LEAFDESK[0] + 40, LEAFDESK[1] - 6]);
+      return zoomThrough(u, lx, ly, zoomSrc(t), shotBlade(MK("move") + .7, true)) + sfxWord(t, MK("move") + .02, 1420, 260, "ZOOM!", { size: 110, d: .75, rot: -8 }) + HUD(t); } },
+  /* 10 INSERT + HOST (Basil, at the left): the LEAF BLADE fills with light green, LEAF BLADE, "the flat, wide part" */
+  { t0: MK("move") + .7, kind: "INS", subj: ["leaf-blade", "basil"], scene: "zoom", label: "INSERT + Basil: the LEAF BLADE (lit green)", render: (t) => shotBlade(t) + say("z702", 560, 230, t) + HUD(t) },
+  /* 11 INSERT + HOST (Pip): the leaf stalk: a RED TRACE along it, LEAF STALK, "attaches the leaf to the stem" */
+  { t0: gapCut("z702", "z703"), kind: "INS", subj: ["leaf-stalk", "pip"], scene: "zoom", label: "INSERT + Pip: the LEAF STALK (red trace)", render: (t) => shotStalk(t) + say("z703", 1380, 250, t) + HUD(t) },
   /* 11 INSERT (a diagram): a hibiscus twig: the STEM belongs to the plant, the LEAF STALK belongs to the leaf */
   { t0: gapCut("z703", "z704", .45), kind: "INS", subj: ["stem-vs-stalk"], scene: "zoom", label: "INSERT: STEM (the plant's) vs LEAF STALK (the leaf's)", render: (t) => shotStemStalk(t) + HUD(t) },
   /* 12 INSERT + HOST (Momo, at the left): the MAIN VEIN, a red trace from the leaf stalk to the tip */
   { t0: gapCut("z704", "z706"), kind: "INS", subj: ["leaf-vein", "momo"], scene: "zoom", label: "INSERT + Momo: the MAIN VEIN (red trace)", render: (t) => shotVein(t) + say("z706", 560, 230, t) + HUD(t) },
   /* 13 INSERT + HOST (Basil, at the right): the EDGE, a red trace all the way round the leaf blade */
   { t0: gapCut("z706", "z708"), kind: "INS", subj: ["leaf-edge", "basil"], scene: "zoom", label: "INSERT + Basil: the EDGE (red trace all round)", render: (t) => shotEdge(t) + say("z708", 1380, 230, t) + HUD(t) },
-  /* 14 CLOSE-UP: Momo, her fingertip on the edge: "tiny teeth" (a magnifier ring on the teeth) */
-  { t0: gapCut("z708", "z709"), kind: "CU", subj: ["momo"], scene: "zoom", label: "CLOSE-UP: Momo feels the edge: tiny teeth", render: (t) => shotTeeth(t) + say("z709", 1350, 300, t) + HUD(t) },
 ];
 
 /* ---------------------------------------------------------------- the ZOOM IN! shots ---------------------------------------------------------------- */
@@ -101,7 +107,15 @@ const LEAF = { L: 300, W: 108, stalk: "M2 0 Q-40 6 -78 18", vein: "M-2 0 Q150 -4
 const EDGE_D = () => leafOutline(300, 108, PROF_HIB, { teeth: 19, tAmp: 9 });
 const leafAt = (x, y, k, r, o = {}, extra = "") => TF(x, y, k, `<g transform="rotate(${r})">${hibLeaf({ id: o.id || "zl", noMark: false, ...o })}${extra}</g>`);
 const lpt = (x, y, k, r, p) => { const a = r * Math.PI / 180; return [x + k * (p[0] * Math.cos(a) - p[1] * Math.sin(a)), y + k * (p[0] * Math.sin(a) + p[1] * Math.cos(a))]; };
-// shot 10: the stalk (the leaf big, its stalk at the lower left; Pip at the right as the host)
+// the blade shot: the leaf big and level at the right, the blade glowing light green; Basil at the left as the host
+function shotBlade(t, still) { const X = 930, Y = 560, K = 2.6, R = -10, t1 = still ? 9e9 : MK("blade") - .25, g = clamp((t - t1) / .6);
+  const bladeGlow = g > 0 ? `<path d="${EDGE_D()}" fill="#C9F27A" opacity="${n2(.55 * g)}"/>` : "";
+  let s = plainBackdrop() + leafAt(X, Y, K, R, { id: "zb" }, bladeGlow);
+  const [bx, by] = lpt(X, Y, K, R, [190, 40]);
+  if (!still) s += `<g data-lab="1">${partTag(t, t1 + .2, 1520, 900, "LEAF BLADE", "the flat, wide part", "#2E7D1F", bx, by)}</g>`;
+  if (!still) s += stageCast("basil", 460, 1260, 800, t, { poses: [[0, "pointing"]], look: 3 });
+  return s; }
+// shot 11: the stalk (the leaf big, its stalk at the lower left; Pip at the right as the host)
 function shotStalk(t, still) { const X = 560, Y = 600, K = 2.7, R = -28, t1 = still ? 0 : WA("z703", "leaf"), uS = still ? 0 : clamp((t - t1 - .05) / .8);
   const [px, py] = lpt(X, Y, K, R, [-40, 8]), tStem = still ? 9e9 : MK("stem");
   let s = plainBackdrop() + leafAt(X, Y, K, R, { id: "zs" }, redTrace(LEAF.stalk, uS, 14));

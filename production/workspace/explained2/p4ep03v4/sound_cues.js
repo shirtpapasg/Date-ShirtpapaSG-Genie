@@ -23,6 +23,7 @@ window.CUES = (() => { const ev = [], E = (t, k, v) => { if (isFinite(t)) ev.pus
   lab(mk("plant") - .45); E(W("z704").find((w) => w.w.toLowerCase() === "leaf").a, "marker"); lab(W("z704").find((w) => w.w.toLowerCase() === "leaf").a + .15); lab(B("z704") - .2);
   E(mk("main") - .1, "marker"); lab(mk("main") + .2); lab(mk("starts") + .05);
   E(mk("round") - .1, "marker"); lab(mk("round") + .5);
-  E(TL.lines.z709.t - .3, "shing"); lab(mk("teeth") - .05);
+  E(mk("react") + .05, "uhoh");                                       // the reaction shot: GASP!
+  lab(mk("blade") - .05);                                              // LEAF BLADE
   for (const k of Object.keys(R)) R[k].sort((a, b) => a[0] - b[0]);
   return { ev: ev.sort((a, b) => a.t - b.t), R, END: TL.END, lines: TL.order.map((id) => ({ id, t: TL.lines[id].t, who: TL.lines[id].who })) }; })();
