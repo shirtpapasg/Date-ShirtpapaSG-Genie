@@ -24,9 +24,9 @@ const airBarrel = () => camPt(ZC, [SYA[0], SYA[1]]);
 // 14: SOLID · LIQUID · GAS (three chips, each with its picture)
 function shotStates(t) { const a = MK("solid") - .2, b = MK("liquid") - .2, c = MK("gas") - .2;
   return plainBackdrop({ c0: "#FFF8EA", c1: "#F2DDB8" }) + LAB(TF(960, 150, 1, tpill(0, 0, "THREE STATES OF MATTER", 56, "#fff", P.ink, { w: 700 })))
-    + OP(clamp((t - a) / .3), TF(400, 700, 1.2, blockE8(200))) + chip(t, a, 400, 860, "SOLID", 70)
-    + OP(clamp((t - b) / .3), TF(960, 720, 1.5, glassE8(t, 1))) + chip(t, b, 960, 860, "LIQUID", 70)
-    + OP(clamp((t - c) / .3), TF(1520, 770, 1.1, balloonE9(t, 1), 90)) + chip(t, c, 1520, 860, "GAS", 70); }
+    + OP(clamp((t - a) / .3), TF(400, 700, 1.2, blockE8(200)))   /* SOLID, LIQUID, GAS: the key-word pops below each (s3.js KW) */
+    + OP(clamp((t - b) / .3), TF(960, 720, 1.5, glassE8(t, 1)))
+    + OP(clamp((t - c) / .3), TF(1520, 770, 1.1, balloonE9(t, 1), 90)); }
 // 15: SOLID: the wooden block in a cup, then in a box (a red trace round its outline in both: unchanged)
 const BLK = 100;
 function shotSolid(t) { const bx = MK("inbox") - .2, k = MK("keeps") - .2, u = clamp((t - k) / .8);
@@ -39,7 +39,7 @@ function shotDefinite(t) { const s_ = MK("dshape") - .3, v = MK("dvol") - .3, S 
   return plainBackdrop({ c0: "#EAF7E4", c1: "#A9D49A" }) + LAB(TF(960, 140, 1, tpill(0, 0, "A SOLID has", 60, "#fff", P.ink, { w: 700 })))
     + TF(520, 760, 1, blockE8(S) + redTrace(blockOutline(S), clamp((t - s_) / .8), 12))
     + TF(1380, 760, 1, `<path d="${blockOutline(S)}" fill="#fff" fill-opacity=".35" stroke="${P.ink}" stroke-width="7" stroke-dasharray="22 16"/>` + OP(clamp((t - v) / .4), blockE8(S)))
-    + chip(t, v + .5, 1400, 320, "the space it takes up", 42, "#fff") + `<path d="M960 260 V960" stroke="${P.ink}" stroke-width="4" stroke-dasharray="12 14" opacity=".3"/>`; }
+    + chip(t, v + .5, 1100, 300, "the space it takes up", 42, "#fff") + `<path d="M960 260 V960" stroke="${P.ink}" stroke-width="4" stroke-dasharray="12 14" opacity=".3"/>`; }
 // 18: definite = FIXED: the block lifted from the cup into the box (CLONK!), its red outline the same all the way
 function shotFixed(t) { const f = MK("fixed") - .1, u = clamp((t - f) / 1.0), e = eio(u), p0 = [560 - 16 * 2, 860 - CUP.bt * 2], p1 = [1360 - 10 * 2, 880 - 20 * 2];
   const x = lerp(p0[0], p1[0], e), y = lerp(p0[1], p1[1], e) - 380 * Math.sin(Math.PI * e), blk = TF(x, y, 2, blockE8(BLK) + redTrace(blockOutline(BLK), 1, 10, 2), 10 * Math.sin(Math.PI * e));
@@ -54,7 +54,7 @@ function shotPour(t) { const t0 = MK("hundred") - .1, u = clamp((t - t0) / 3.2);
 // 20: the water in the bowl: still 200 ml (a red trace round the water), a new shape
 function shotBowl(t) { const v = MK("lvol") - .3, s_ = MK("lshape") - .3;
   return plainBackdrop({ c0: "#F4F0FF", c1: "#CFC4F0" }) + TF(1040, 900, 2.1, bowlE9(t, { fill: 1, trace: clamp((t - v) / .8), k: 2.1 })) + TF(300, 920, .95, tallGlassE9(t, { fill: 0 }))
-    + LAB(TF(300, 980, 1, tpill(0, 0, "empty now", 38, "#fff", P.ink, { w: 600 }))) + chip(t, v, 860, 170, "DEFINITE VOLUME: still 200 mℓ", 56); }
+    + LAB(TF(300, 980, 1, tpill(0, 0, "empty now", 38, "#fff", P.ink, { w: 600 }))) + chip(t, v, 860, 170, "DEFINITE VOLUME: still 200 mℓ", 56) + chip(t, s_, 860, 310, "NO DEFINITE SHAPE", 56, "#fff", "#9E1328"); }
 // 22: GAS: the air from a small balloon let into a big box (a soft glow: a picture of the invisible air) (FWOOSH!)
 const BOXP = [1080, 860, 1.25];
 function shotBalloon(t) { const t0 = MK("bigbox") - .1, u = clamp((t - t0) / 2.4), e = eo(u), mx = BOXP[0] + BOXP[2] * (-CB.w / 2 - 60), my = BOXP[1] + BOXP[2] * (-CB.h / 2);
@@ -77,7 +77,7 @@ const SH_ZOOM = () => [
     render: (t) => { const u = clamp((t - MK("move") + .05) / .7), [lx, ly] = deskTop();
       return zoomThrough(u, lx, ly, deskSrc(t), shotStates(MK("move") + .7)) + sfxWord(t, MK("move") + .02, 1420, 300, "ZOOM!", { size: 100, d: .75, rot: -8 }) + HUD(t); } },
   { t0: MK("move") + .7, kind: "INS", subj: ["states"], scene: "zoom", label: "INSERT: SOLID · LIQUID · GAS (three chips on a plain backdrop)", render: (t) => shotStates(t) + HUD(t) },
-  { t0: gapCut("z102", "z103"), kind: "INS", subj: ["solid"], scene: "zoom", label: "INSERT: SOLID: the block in a cup, then in a box (red trace round its outline, unchanged)", render: (t) => shotSolid(t) + HUD(t) },
+  { t0: gapCut("z102", "z103", .9), kind: "INS", subj: ["solid"], scene: "zoom", label: "INSERT: SOLID: the block in a cup, then in a box (red trace round its outline, unchanged)", render: (t) => shotSolid(t) + HUD(t) },
   { t0: gapCut("z103", "z104"), kind: "INS", subj: ["definite"], scene: "zoom", label: "INSERT: DEFINITE SHAPE · DEFINITE VOLUME (chips)", render: (t) => shotDefinite(t) + HUD(t) },
   { t0: gapCut("z104", "z105", .9), kind: "CU", subj: ["momo"], scene: "zoom", label: "CLOSE-UP: Momo: but WHAT does definite mean?",
     render: (t) => zoomCU(t, "momo", 1240, 1430, 1250, { look: -2, poses: [[0, "thinking"], [LB("z105") + .05, "surprised"], [LB("z105") + .8, "sit"]] }) + say("z105", 600, 220, t, { maxW: 700 }) + HUD(t) },
@@ -112,7 +112,7 @@ function shotPush(t) { const w = wallAt(t), p = MK("pushed");
 function shotCompressed(t) { const sq = MK("squashed") - .2, c = MK("compressed") - .3;
   return barrelE9(t, { wall: WALL1, lit: 1.4, trace: clamp((t - sq) / .6) }) + `<rect width="1920" height="1080" fill="#FFB86B" opacity=".12"/>`
     + barCast(t, { h: 280, xs: { momo: 1060, pip: 1300, basil: 1540 }, poses: { momo: [[0, "surprised"]], pip: [[0, "thinking"]], basil: [[0, "worried"]] } })
-    + chip(t, sq, 1000, 200, "the same air, a smaller space", 46, "#fff") + LAB(partTag(t, sq + .3, 400, 560, "the plunger", "pushed in", "#C4170F", WALL1 + 14, 560, { size: 54 })); }
+    + chip(t, sq, 1000, 200, "the same air, a smaller space", 46, "#fff") + LAB(partTag(t, c, 400, 560, "COMPRESSED", "the plunger pushed in", "#C4170F", WALL1 + 14, 560, { size: 60 })); }
 // 31: let go: the plunger springs back (BOING!)
 function shotSpring(t) { const s_ = MK("springs") - .1;
   return barrelE9(t, { view: [1.08, 960, 560], wall: wallAt(t), lit: 1 }) + barCast(t, { view: [1.08, 960, 560], h: 280, xs: { momo: 1060, pip: 1300, basil: 1540 }, ach: { momo: true, pip: true, basil: true },
@@ -126,7 +126,7 @@ function shotNextDoor(t) { return bigDesk(t) + TF(1060, 520, 1.6, syrE9(t, { wat
 // 33: the hand pushes the water syringe's plunger: it does not move (CLUNK!); Pip in front
 function shotStuck(t) { const p = LA("r109") - .3, sh = t > p && t < p + .5 ? 3 * Math.sin((t - p) * 60) : 0;
   return bigDesk(t, "#D6F0E8") + `<rect width="1920" height="1080" fill="#BFE8D8" opacity=".35"/>` + TF(1250 + sh, 400, 1.5, syrE9(t, { water: true })) + TF(1250 + 1.5 * (syrThumbX(0) - 22) + sh, 400, 1, handE9(1.35, { press: 1 }))
-    + sfxWord(t, p, 760, 230, "CLUNK!", { size: 96, d: .9, rot: 8, col: "#FFB347" }) + stageCast("pip", 1450, 1240, 600, t, { flip: true, look: -3, poses: [[0, "surprised"], [W1("r109")[2].a, "pointing"]] }) + say("r109", 900, 800, t); }
+    + sfxWord(t, p, 780, 310, "CLUNK!", { size: 96, d: .9, rot: 8, col: "#FFB347" }) + stageCast("pip", 1450, 1240, 600, t, { flip: true, look: -3, poses: [[0, "surprised"], [W1("r109")[2].a, "pointing"]] }) + say("r109", 900, 800, t); }
 // 34: NOT COMPRESSED (a label on the water syringe, close), POP! on the word
 function shotNotComp(t) { const c = MK("cannot") - .3;
   return plainBackdrop({ c0: "#EAF4FF", c1: "#9CC6EA" }) + TF(900, 560, 2.5, syrE9(t, { water: true, sealTrace: clamp((t - c) / .6), k: 2.5 }))

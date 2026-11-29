@@ -28,7 +28,7 @@ NYK = [("scene", "nyk"),
  ("say", "h1305", H, "Now you know!", {"after": ["h1304t", 1.0], "shout": True}),
  ("unison", "u1305", "Now you know!", {"sync": True, "crowd": "h1305"}),
  ("wait", 4.0)]
-KEYWORDS = ["Definite shape", "Definite volume", "No definite shape", "Compressed"]
+KEYWORDS = ["Solid", "Liquid", "Gas", "Definite shape", "Definite volume"]   # = the 9B spelling list (TheOneApp spell-words.js), in the order they are first said: the shelf and the read-along
 
 SEQ1 = [
  # ---- 0:00 THE HOOK: two capped syringes (one of air, one of water), a hand on each plunger, WHICH ONE CAN YOU SQUASH? (Heart at 0.3 s)
@@ -60,7 +60,7 @@ SEQ1 = [
  ("scene", "zoom"), ("wait", .25),
  ("say", "z101", H, "Let's find out. ZOOM IN!", o(pre=.2, post=.1, kw=[["zoomin", "zoom"]])),
  ("mark", "move"), ("wait", .75),                                   # CAMERA MOVE 1 of 2: the dive onto the desk
- ("say", "z102", H, "Matter comes in three states: solid, liquid and gas.", o(pre=.4, term=["solid"], kw=[["solid", "solid"], ["liquid", "liquid"], ["gas", "gas"]])),
+ ("say", "z102", H, "Matter comes in three states: solid, liquid and gas.", o(pre=.4, post=2.6, term=["solid"], kw=[["solid", "solid"], ["liquid", "liquid"], ["gas", "gas"]])),
  ("say", "z103", H, "First, a wooden block. In a cup, or in a box, it keeps its shape.", o(pre=.6, kw=[["wooden", "wooden"], ["incup", "cup"], ["inbox", "box"], ["keeps", "keeps"]])),
  ("say", "z104", H, "A solid has a definite shape and a definite volume.", o(pre=.6, post=2.0, term=["definite"], kw=[["dshape", "shape"], ["dvol", "volume"], ["kwds", "definite"], ["kwdv", "definite", 1]])),
  ("say", "z105", M, "But WHAT does definite mean?", o(pre=.5)),

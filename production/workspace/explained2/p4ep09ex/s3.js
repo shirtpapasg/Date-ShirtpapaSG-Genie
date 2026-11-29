@@ -19,7 +19,7 @@ function shotSameVol(t) { const a = MK("stall") - .2, b = MK("swide") - .2, sm =
 // 37: side by side: the two syringes after the push: the air plunger in, the water plunger where it was (red traces on both plungers)
 function shotAfterPush(t) { const a = MK("after") - .3, pu = eio(clamp((t - a) / 1.0)), tr = clamp((t - a - 1.0) / .6);
   return plainBackdrop({ c0: "#FFF6EC", c1: "#F2D2B4" }) + syrHand(t, 960, 420, 1.2, .9 * pu, { sealTrace: tr }) + syrHand(t, 960, 790, 1.2, 0, { water: true, sealTrace: tr })
-    + chip(t, a + 1.0, 1700, 420, "COMPRESSED", 50) + chip(t, a + 1.2, 1690, 790, "NOT COMPRESSED", 42, "#fff", "#1D5E93")
+    + chip(t, a + 1.0, 1700, 490, "COMPRESSED", 50) + chip(t, a + 1.2, 1690, 790, "NOT COMPRESSED", 42, "#fff", "#1D5E93")
     + chip(t, LA("s103") - .1, 860, 160, "after the push", 46, "#fff"); }
 // 39: a bicycle tyre being pumped (HISS-HISS!): more air goes into a tyre already full of air: COMPRESSED AIR
 function shotTyre(t) { const p = MK("pump") - .2, st = t > p ? .5 + .5 * Math.cos((t - p) * Math.PI * 1.6) : 1, W = [1180, 560], R = 330, PU = [520, 1020];
@@ -60,20 +60,20 @@ const SH_ANSWER = () => [
    exam." under it; the reading buddy big in a coloured disc at the left says "Say it with me!" (a bubble), then reads the card (lib.js
    markCard: the words light up as the buddy says them). The reader rotates: Pip, Momo, Basil, Pip. One card a shot (each under 10 s). */
 const MSC = [
-  { say: "m102", id: "m103", who: "pip", keys: ["definite", "shape", "volume."], disc: "#F5B98A", bgc: "#2A2266", size: 68 },
-  { say: "m102m", id: "m104", who: "momo", keys: ["definite", "volume", "no", "shape."], disc: "#F2A7B8", bgc: "#173F55", size: 58 },
-  { say: "m102b", id: "m105", who: "basil", keys: ["no", "definite", "shape", "volume."], disc: "#A8DDB0", bgc: "#4A1F4F", size: 68 },
-  { say: "m102p", id: "m106", who: "pip", keys: ["compressed."], disc: "#F5B98A", bgc: "#1E3A6E", size: 76 }];
+  { say: "m102", id: "m103", who: "pip", keys: ["solid", "definite", "shape", "volume."], disc: "#F5B98A", bgc: "#2A2266", size: 68 },
+  { say: "m102m", id: "m104", who: "momo", keys: ["liquid", "definite", "volume", "shape."], disc: "#F2A7B8", bgc: "#173F55", size: 58 },
+  { say: "m102b", id: "m105", who: "basil", keys: ["gas", "definite", "shape", "volume."], disc: "#A8DDB0", bgc: "#4A1F4F", size: 68 },
+  { say: "m102p", id: "m106", who: "pip", keys: ["gas"], disc: "#F5B98A", bgc: "#1E3A6E", size: 76 }];
 const msT0 = (i) => i === 0 ? SCN.words.t0 : gapCut(MSC[i - 1].id, MSC[i].say);
 function msShot(t, i) { const m = MSC[i], S = TL.lines[m.say], R = TL.lines[m.id], t0 = msT0(i);
   const deco = `<rect width="1920" height="1080" fill="${m.bgc}"/><g opacity=".18">${[...Array(6)].map((_, j) => `<circle cx="${200 + j * 330}" cy="${n2(540 + 330 * Math.sin(j * 1.9 + i))}" r="${130 + 50 * (j % 3)}" fill="#fff"/>`).join("")}</g>`;
   const poses = [[0, "sit"], [S.end + .1, "pointing"], [R.t - .12, "sit"]];
   return deco + `<circle cx="300" cy="700" r="250" fill="${m.disc}"/><circle cx="300" cy="700" r="250" fill="none" stroke="#fff" stroke-width="6" opacity=".5"/>`
     + stageCast(m.who, 300, 930, 470, t, { poses, jump: [[S.t - .1, 20]] })
-    + LAB(markCard(t, { id: m.id, text: R.text, keys: m.keys, n: `${i + 1} of ${MSC.length}`, t0: t0 + .1, x: 640, y: 210, w: 1120, size: m.size, footer: "Primary 4 Science · Matter · Solids, liquids and gases" }))
+    + LAB(markCard(t, { id: m.id, text: R.text, keys: m.keys, n: `${i + 1} of ${MSC.length}`, t0: t0 + .1, x: 640, y: 210, w: 1120, size: m.size, footer: "Primary 4 Science · Cycles · Matter: states of matter" }))
     + LAB(T(1200, 985, "Write it this way in your exam.", 42, "#E4DEFF", { w: 600 })) + say(m.say, 330, 330, t, { size: 44 }) + HUD(t); }
 /* ---------------------------------------------------------------- the close ---------------------------------------------------------------- */
-const KWS = ["Definite shape", "Definite volume", "No definite shape", "Compressed"];   /* script.py KEYWORDS */
+const KWS = ["Solid", "Liquid", "Gas", "Definite shape", "Definite volume"];   /* script.py KEYWORDS */
 const kslug = (w) => w.toLowerCase().replace(/[^a-z]+/g, "_").replace(/^_|_$/g, "");
 const sunburst = (t) => bg("stage") + `<g opacity=".25" transform="translate(960 540) rotate(${n2(t * 6)})">${[...Array(16)].map((_, i) => `<path d="M0 0 L${n2(1400 * Math.cos(i * Math.PI / 8))} ${n2(1400 * Math.sin(i * Math.PI / 8))} L${n2(1400 * Math.cos(i * Math.PI / 8 + .12))} ${n2(1400 * Math.sin(i * Math.PI / 8 + .12))}Z" fill="${P.sun}"/>`).join("")}</g>`;
 // buddies cheering in short bursts (never a raised arm held still): cheer, back to sit, then a wave, etc.
@@ -87,10 +87,10 @@ const SH_END = () => [
   /* the read-along: the key-word SHELF itself comes to the centre and grows (lib.js shelf, window.KWRC); two shots (1-2, then the trio closer for 3-4 and Well done!) */
   { t0: SCN.kwrecap.t0, kind: "CARD", subj: ["kw-1"], scene: "kwrecap", label: "CARD: the key-word read-along (1, 2)",
     render: (t) => sunburst(t) + stageCast("momo", 250, 1060, 320, t, { poses: [[0, "sit"]] }) + stageCast("basil", 1670, 1060, 320, t, { flip: true, poses: [[0, "sit"]] }) + logo(t) },
-  { t0: gapCut("uk_definite_volume", "hk_no_definite_shape"), kind: "MED", subj: ["kw-2", "pip", "momo", "basil"], scene: "kwrecap", label: "MEDIUM: the trio read along (3, 4, Well done!)",
+  { t0: gapCut("uk_liquid", "hk_gas"), kind: "MED", subj: ["kw-2", "pip", "momo", "basil"], scene: "kwrecap", label: "MEDIUM: the trio read along (3, 4, 5, Well done!)",
     render: (t) => `<rect width="1920" height="1080" fill="#2A2266"/>` + `<g opacity=".3" transform="translate(960 540) rotate(${n2(-t * 8)})">${[...Array(12)].map((_, i) => `<path d="M0 0 L${n2(1400 * Math.cos(i * Math.PI / 6))} ${n2(1400 * Math.sin(i * Math.PI / 6))} L${n2(1400 * Math.cos(i * Math.PI / 6 + .16))} ${n2(1400 * Math.sin(i * Math.PI / 6 + .16))}Z" fill="#8B5CF6"/>`).join("")}</g>`
       + stageCast("momo", 380, 1410, 680, t, { poses: [[0, "sit"]] }) + stageCast("pip", 960, 1410, 660, t, { poses: [[0, "sit"]] }) + stageCast("basil", 1530, 1410, 680, t, { flip: true, poses: [[0, "sit"]] })
-      + (t >= LA("h864") - .1 ? slamV2("Well done!", 690, 96, P.sun, clamp((t - LA("h864") + .1) / .18)) : "") + logo(t) },
+      + (t >= LA("h864") - .1 ? slamV2("Well done!", 705, 92, P.sun, clamp((t - LA("h864") + .1) / .18)) : "") + logo(t) },
   /* "Say it with us!" ... "Now you know!" and the end-screen time (cheers in short bursts, then waves) */
   { t0: SCN.nyk.t0, kind: "WIDE", subj: ["momo", "pip", "basil"], scene: "nyk", label: "WIDE: Say it with us! Ready? One! Two!",
     render: (t) => sunburst(t) + stageCast("momo", 560, 1040, 420, t, { poses: [[0, "sit"]], look: 3 }) + stageCast("pip", 960, 1040, 410, t, { poses: [[0, "sit"]] }) + stageCast("basil", 1360, 1040, 420, t, { flip: true, poses: [[0, "sit"]], look: -3 })
@@ -108,12 +108,12 @@ const confettiBurst = (t, t0) => { if (t < t0) return ""; let s = ""; for (let i
 // spot the shot keeps free for it, no dimming), with the "term" chime (sound_cues.js), holds KWHOLD = 2.0 s, then flies to the shelf. The
 // shelf slides aside in the cold open (scene hook), the lock-in, the picks and the words card (SHELF_HIDE), and in every MOVE and full-frame
 // CARD shot and the answer cards (SHELF_AWAY below); in the read-along (scene kwrecap) the shelf itself comes to the centre (window.KWRC).
-// The words: the episode's key words (script.py KEYWORDS, the read-along), spelt exactly so.
-[["DEFINITE SHAPE", "kwds", { at: [540, 905], size: 72 }], ["DEFINITE VOLUME", "kwdv", { at: [1400, 905], size: 72 }], ["NO DEFINITE SHAPE", "kwnds", { at: [860, 330], size: 72 }], ["COMPRESSED", "compressed", { at: [1250, 420], size: 90 }]]
+// The words: EXACTLY the 9B spelling list (TheOneApp spell-words.js 9B: solid, liquid, gas, definite shape, definite volume; the coordinator, 29 Nov: a key word that is not in the spelling list gets no pill), spelt the same; = script.py KEYWORDS (the read-along).
+[["SOLID", "solid", { at: [400, 870], size: 70 }], ["LIQUID", "liquid", { at: [960, 870], size: 70 }], ["GAS", "gas", { at: [1520, 870], size: 70 }], ["DEFINITE SHAPE", "kwds", { at: [540, 905], size: 72 }], ["DEFINITE VOLUME", "kwdv", { at: [1400, 905], size: 72 }]]
   .forEach(([w, mk, o], i) => KW.push({ w, t: MK(mk) - .05, big: 1, from: o.at, i, o, tl: MK(mk) - .05 + KWHOLD + .5 }));
-KWLINE.push("hk_definite_shape", "hk_definite_volume", "hk_no_definite_shape", "hk_compressed");
+KWLINE.push("hk_solid", "hk_liquid", "hk_gas", "hk_definite_shape", "hk_definite_volume");
 SHELF_HIDE.hook = 1;
-window.KWRC = { y0: 210, gap: 108, max: 1.7 };
+window.KWRC = { y0: 200, gap: 96, max: 1.6 };
 window.SHELF_AWAY = (t) => { const L = STAGE.shots; if (!L.length) return 0; const { i, s } = stageAt(t), h = (x) => !!x && (x.kind === "MOVE" || (x.kind === "CARD" && x.scene !== "kwrecap") || !!x.away), prev = i > 0 && h(L[i - 1]);
   return h(s) ? (prev ? 1 : eo((t - s.t0) / .3)) : (prev ? 1 - eo((t - s.t0) / .35) : 0); };
 
