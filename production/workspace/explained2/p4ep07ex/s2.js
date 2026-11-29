@@ -61,7 +61,7 @@ function shotComplete(t) { const ju = MK("juices") - .2, co = MK("completed") - 
     if (br > 0) for (let k = 0; k < 7; k++) s += tinyBit(xx + Math.cos(k * .9 + i) * 95 * eo(br), yy + Math.sin(k * .9 + i) * 70 * eo(br), 1.5); });
   if (t > ju) for (let i = 0; i < 16; i++) { const v = ((t - ju) * .6 + hash(i, 3)) % 1, x = 120 + hash(i, 5) * 1680, top = i % 2 === 0, y = top ? lerp(250, 520, v) : lerp(860, 620, v);
     s += `<circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(12 + 5 * Math.sin(v * Math.PI))}" fill="${SAL.fill}" stroke="${SAL.stroke}" stroke-width="3" opacity="${n2(.95 * Math.sin(v * Math.PI) * clamp((t - ju) / .4))}"/>`; }
-  return s + chip(t, ju, 520, 130, "more digestive juices", 46, "#fff", "#1D5E93") + LAB(TF(1260, 130, spring(t, co, .45), tpill(0, 0, "DIGESTION IS COMPLETED", 56, P.sun, P.ink, { w: 700 })))
+  return s + chip(t, ju, 960, 975, "more digestive juices", 46, "#fff", "#1D5E93") + LAB(TF(1260, 130, spring(t, co, .45), tpill(0, 0, "DIGESTION IS COMPLETED", 56, P.sun, P.ink, { w: 700 })))
     + sfxWord(t, co + .05, 1560, 860, "FIZZ!", { size: 84, d: .8, rot: 6, col: "#9FD8FF" }); }
 // 19: the digested food is absorbed into the blood through the small intestine's walls (a red trace along the wall)
 function shotAbsorb(t, o = {}) { const ab = o.ab || MK("absorbed") - .2, bl = o.bl || MK("blood") - .1, wl = o.wl || MK("walls") - .3, y0 = 640;
@@ -72,7 +72,7 @@ function shotAbsorb(t, o = {}) { const ab = o.ab || MK("absorbed") - .2, bl = o.
     if (x < 1960) s += tinyBit(x, y + 4 * Math.sin(t * 5 + i), 1.6); }
   s += redTrace(`M0 ${y0 + 24} H1920`, clamp((t - wl) / 1.0), 12);
   if (o.nochip) return s;
-  return s + chip(t, ab, 520, 120 + (o.dy || 0), o.c1 || "absorbed", 52) + chip(t, bl, 1320, 120 + (o.dy || 0), o.c2 || "into the blood", 50, "#fff", "#9E1328") + (o.wall === false ? "" : chip(t, wl + .2, 1500, 560, "through its walls", 44, "#fff")); }
+  return s + chip(t, ab, 720, 120 + (o.dy || 0), o.c1 || "absorbed", 52) + chip(t, bl, 1320, 120 + (o.dy || 0), o.c2 || "into the blood", 50, "#fff", "#9E1328") + (o.wall === false ? "" : chip(t, wl + .2, 1500, 560, "through its walls", 44, "#fff")); }
 // 21: LARGE INTESTINE (lit; a red trace round the wider tube)
 function shotLarge(t) { const z = { X: 900, Y: 540 + 3.0 * 505, K: 3.0 }, a = MK("li") - .2, u = clamp((t - a) / 1.6);
   return plainBackdrop({ c0: "#FFF2EA", c1: "#F2CDBD" }) + TF(z.X, z.Y, z.K, frontE7(t, { lit: { large: clamp((t - a + .2) / .5) }, base: .8, blink: blinkE7(t) }) + redTrace(LI7_D, u, 10, z.K))
@@ -127,7 +127,7 @@ function shotFizz(t) { const fz = MK("breaks") - .1, u = clamp((t - fz) / 1.3);
   for (let i = 0; i < 18; i++) { const v = ((t * .5 + hash(i, 3)) % 1), x = 140 + hash(i, 5) * 1640, top = i % 2 === 0, y = top ? lerp(160, 460, v) : lerp(940, 700, v); if (t > MK("finish") - .4) s += `<circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(14 + 5 * Math.sin(v * Math.PI))}" fill="${SAL.fill}" stroke="${SAL.stroke}" stroke-width="3" opacity="${n2(.9 * Math.sin(v * Math.PI))}"/>`; }
   s += bitAround(t, 960, 640, 300, u) + skinE7(t, 960, 600, 260, ["momo", "basil", "pip"], { poses: { momo: [[0, "surprised"]], pip: [[0, "surprised"]], basil: [[0, "sit"], [fz + 1.2, "laughing"]] } });
   s += `<clipPath id="fzC"><rect x="0" y="690" width="1920" height="400"/></clipPath><g clip-path="url(#fzC)">${bitAround(t, 960, 640, 300, u)}</g>` + bitsOut(t, 960, 600, 300, u);
-  return s + sfxWord(t, fz + .1, 1560, 330, "FIZZ!", { size: 100, d: .9, rot: 8, col: "#9FD8FF" }) + chip(t, MK("finish") - .2, 420, 80, "digestive juices finish the job", 42, "#fff", "#1D5E93"); }
+  return s + sfxWord(t, fz + .1, 1560, 330, "FIZZ!", { size: 100, d: .9, rot: 8, col: "#9FD8FF" }) + chip(t, MK("finish") - .2, 900, 80, "digestive juices finish the job", 42, "#fff", "#1D5E93"); }
 // 30: the tiny digested bits pass through the wall into the blood; the trio on the skin, up and to the left
 function shotPass(t) { return shotAbsorb(t, { ab: LA("r106") - .3, bl: MK("rblood") - .1, wl: MK("pass") - .2, c1: "the tiny bits pass through", c2: "into the blood", wall: false, dy: 0, col: "#EFA595" })
   + skinE7(t, 380, 340, 150, ["momo", "basil", "pip"], { poses: { momo: [[0, "surprised"]] } }); }
@@ -143,7 +143,9 @@ function shotWiden(t) { const a = gapCut("r108", "r109"), u = clamp((t - a) / 3.
   return junctionE7(t) + skinE7(t, x, 560 + 20 * Math.sin(t * 2), r, ["momo", "basil", "pip"], { poses: { momo: [[0, "sit"], [a + 2.0, "cheer"], [a + 3.2, "sit"]] } }) + sign7(t, LA("r109") + .3, 1480, 230, "LARGE INTESTINE", "wide") + chip(t, MK("wide") - .1, 520, 160, "wide", 52); }
 // 34: water is absorbed: drops leave through the walls (DRIP! DRIP!); the piece gets drier
 function shotDrip(t) { const w0 = MK("rwater") - .2, dry = clamp((t - w0) / 3.2);
-  return largeTunnel(t, { drops: clamp((t - w0 + .4) / .5) }) + skinE7(t, 960, 640, 240, ["momo", "basil", "pip"], { dry: dry * .85, poses: { pip: [[0, "surprised"]] } })
+  // a closer, low view on the bottom wall (the pouches big), washed water-blue: the drops leave through the wall under the skin
+  return `<g transform="translate(960 760) scale(1.5) translate(-960 -760)">${largeTunnel(t, { drops: clamp((t - w0 + .4) / .5) })}</g><rect width="1920" height="1080" fill="#3A8FD0" opacity=".22"/>`
+    + skinE7(t, 960, 560, 300, ["momo", "basil", "pip"], { dry: dry * .85, poses: { pip: [[0, "surprised"]] } })
     + sfxWord(t, w0 + .2, 420, 300, "DRIP!", { size: 84, d: 1.0, rot: -8, col: "#9FD8FF" }) + sfxWord(t, w0 + .75, 1500, 300, "DRIP!", { size: 84, d: 1.0, rot: 8, col: "#9FD8FF" })
     + chip(t, MK("drier") - .2, 960, 980, "our piece gets drier", 46, "#fff"); }
 const SH_RIDE = () => [

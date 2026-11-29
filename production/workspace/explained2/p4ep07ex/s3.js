@@ -91,7 +91,7 @@ const SH_END = () => [
   { t0: SCN.words.t0, kind: "CARD", subj: ["words", "basil"], scene: "words", label: "CARD: the words that earn marks, Basil at the left",
     render: (t) => plainBackdrop() + LAB(wordsCard(t, 1230, 540, .9)) + stageCast("basil", 420, 1240, 680, t, { poses: [[0, "sit"], ...waveOnce(LB("m102") + .05)] }) + say("m102", 380, 300, t) + logo(t) },
   { t0: gapCut("m102", "m103"), kind: "INS", subj: ["words-1", "basil"], scene: "words", label: "INSERT: sentence 1, close (Basil reading, lower left)",
-    render: (t) => plainBackdrop() + LAB(wordsCard(t, 1180, 520, 1.12)) + stageCast("basil", 310, 1250, 520, t, { poses: [[0, "sit"]] }) + logo(t) },
+    render: (t) => `<rect width="1920" height="1080" fill="#2A2266"/><g opacity=".25">${[...Array(6)].map((_, i) => `<circle cx="${200 + i * 320}" cy="${n2(540 + 300 * Math.sin(i * 1.7))}" r="${120 + 40 * (i % 3)}" fill="#8B5CF6"/>`).join("")}</g>` + LAB(wordsCard(t, 1180, 520, 1.12)) + stageCast("basil", 310, 1250, 520, t, { poses: [[0, "sit"]] }) + logo(t) },
   { t0: gapCut("m103", "m104"), kind: "MED", subj: ["basil", "momo", "pip"], scene: "words", label: "MEDIUM: the trio say it along; sentence 2",
     render: (t) => bg("daystage") + LAB(wordsCard(t, 960, 380, .8)) + stageCast("momo", 400, 1140, 330, t, { poses: [[0, "sit"]] }) + stageCast("pip", 960, 1140, 320, t, { poses: [[0, "sit"]] }) + stageCast("basil", 1520, 1140, 330, t, { flip: true, poses: [[0, "sit"]] }) + logo(t) },
   { t0: gapCut("m104", "m105"), kind: "INS", subj: ["words-3", "basil"], scene: "words", label: "INSERT: sentence 3, close (Basil at the right)",
