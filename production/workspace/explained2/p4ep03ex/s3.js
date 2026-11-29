@@ -59,7 +59,7 @@ const SH_SIDE = () => [
   { t0: SCN.compare.t0, kind: "INS", subj: ["pandan-vs-ours"], scene: "compare", label: "INSERT: a pandan leaf beside ours (side by side)", render: (t) => shotPandan(t, false) + HUD(t) },
   { t0: gapCut("v101", "v102"), kind: "CU", subj: ["momo"], scene: "compare", label: "CLOSE-UP: Momo: like lanes on a running track!", render: (t) => zoomCU(t, "momo", 1300, 1400, 1250, { look: -2, lx: -520 }, LAB(TF(480, 380, spring(t, LA("v102") + .6, .4), trackInset()))) + say("v102", 1300, 200, t) + HUD(t) },
   { t0: gapCut("v102", "v103"), kind: "INS", subj: ["parallel-vs-net"], scene: "compare", label: "INSERT: PARALLEL VEINS vs NET VEINS (red traces)", render: (t) => shotPandan(t, true) + HUD(t) },
-  { t0: gapCut("v103", "e101"), kind: "CU", subj: ["basil"], scene: "compare", label: "CLOSE-UP: Basil: a mango leaf has net veins too", render: (t) => zoomCU(t, "basil", 1280, 1540, 1150, { flip: true, look: -2, lx: -200 }) + say("e101", 640, 200, t) + HUD(t) },
+  { t0: gapCut("v103", "e101"), kind: "CU", subj: ["basil"], scene: "compare", label: "CLOSE-UP: Basil: a mango leaf has net veins too", render: (t) => zoomCU(t, "basil", 1110, 1739, 1552, { flip: true, look: -2, lx: -200 }) + say("e101", 640, 200, t) + HUD(t) },
   { t0: gapCut("e101", "e102"), kind: "INS", subj: ["mango-edge"], scene: "compare", label: "INSERT: the mango leaf: STRAIGHT EDGE (red trace)", render: (t) => shotMangoEdge(t) + HUD(t) },
   { t0: gapCut("e102", "e103"), kind: "INS", subj: ["jagged-edge"], scene: "compare", label: "INSERT: our leaf: JAGGED EDGE (red trace)", render: (t) => shotJagged(t) + HUD(t) },
   { t0: MK("both") - .05, kind: "INS", subj: ["both-edges"], scene: "compare", label: "INSERT: both edges side by side", render: (t) => shotBothEdges(t) + HUD(t) },
@@ -80,7 +80,7 @@ const SH_ANSWER = () => [
     render: (t) => bg("stage") + stageCast("momo", 560, 1040, 400, t, { poses: [[0, "sit"]], look: 3 }) + stageCast("pip", 960, 1040, 390, t, { poses: [[0, "sit"]] }) + stageCast("basil", 1360, 1040, 400, t, { flip: true, nofx: true, poses: [[0, "sit"], ...detSwing(MK("coin"), "det_cheer", 2, .42, "det_happy")], look: -3 }) + coin(t, MK("coin"), 960, 360) + HUD(t) },
   { t0: gapCut("a104", "a105"), kind: "CU", subj: ["momo"], scene: "answer", label: "CLOSE-UP: Momo: next time, I'm reading the parts!", render: (t) => bg("stage") + stageCast("momo", 1240, 1400, 1250, t, { poses: [[0, "sit"]], look: -2 }) + say("a105", 640, 200, t) + HUD(t) },
   { t0: gapCut("a105", "a106"), kind: "CU", subj: ["basil"], scene: "answer", label: "CLOSE-UP: Basil: Detective Basil reads every part",
-    render: (t) => bg("stage") + stageCast("basil", 700, 1530, 1150, t, { flip: false, poses: [[0, "sit"], [LB("a106") + .05, "det_happy"]], look: 2 }) + say("a106", 1350, 200, t) + HUD(t) },
+    render: (t) => bg("stage") + stageCast("basil", 810, 1729, 1552, t, { flip: false, poses: [[0, "sit"], [LB("a106") + .05, "det_happy"]], look: 2 }) + say("a106", 1350, 200, t) + HUD(t) },
 ];
 const SH_END = () => [
   /* W1 CARD (the words open on the card): Pip big at the left, the card at the right */

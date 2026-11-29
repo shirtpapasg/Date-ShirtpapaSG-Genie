@@ -113,7 +113,7 @@ const SH_ZOOM = () => [
   { t0: gapCut("z105", "z106"), kind: "INS", subj: ["stem-vs-stalk"], scene: "zoom", label: "INSERT: STEM (the plant's) vs LEAF STALK (the leaf's)", render: (t) => shotStemStalk(t) + HUD(t) },
   { t0: gapCut("z106", "z107"), kind: "INS", subj: ["leaf-vein"], scene: "zoom", label: "INSERT: MAIN VEIN (red trace)", render: (t) => shotVein(t) + HUD(t) },
   { t0: gapCut("z107", "z108"), kind: "INS", subj: ["leaf-small"], scene: "zoom", label: "INSERT (closer): SMALLER VEINS light up", render: (t) => shotSmall(t) + HUD(t) },
-  { t0: gapCut("z108", "z109"), kind: "CU", subj: ["basil"], scene: "zoom", label: "CLOSE-UP: Basil: like the branches of a tree!", render: (t) => zoomCU(t, "basil", 1300, 1540, 1150, { flip: true, look: -2 }, LAB(TF(400, 430, spring(t, MK("smaller") + 1.5, .4), treeInset()))) + say("z109", 760, 860, t) + HUD(t) },
+  { t0: gapCut("z108", "z109"), kind: "CU", subj: ["basil"], scene: "zoom", label: "CLOSE-UP: Basil: like the branches of a tree!", render: (t) => zoomCU(t, "basil", 1110, 1733, 1552, { flip: true, look: -2 }, LAB(TF(400, 430, spring(t, MK("smaller") + 1.5, .4), treeInset()))) + say("z109", 760, 860, t) + HUD(t) },
   { t0: gapCut("z109", "z110"), kind: "INS", subj: ["leaf-edge"], scene: "zoom", label: "INSERT: EDGE (red trace all round)", render: (t) => shotEdge(t) + HUD(t) },
   { t0: gapCut("z110", "z111"), kind: "CU", subj: ["momo"], scene: "zoom", label: "CLOSE-UP: Momo: but WHERE do the little veins go?", render: (t) => zoomCU(t, "momo", 1240, 1400, 1250, { look: -2, poses: [[0, "sit"], [LB("z111") + .05, "thinking"]] }) + say("z111", 1300, 200, t) + HUD(t) },
 ];

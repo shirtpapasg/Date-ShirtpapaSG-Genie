@@ -69,13 +69,13 @@ const SH_OPEN = () => [
       + sfxWord(t, MK("tape") + .3, 1290, 330, "SKRITCH!", { size: 92, d: .85, rot: 7 }) + LOGO(t) },
   /* 5b REACTION (silent, a quick cut on the SKRITCH!): Basil, shocked (the teacher's painted pose) */
   { t0: MK("tape") + .72, kind: "REACT", subj: ["basil"], scene: "hook", label: "REACTION: Basil, shocked (the tape)",
-    render: (t) => stageBG("vd3", [1170, 720], 2.0, [960, 540], { blur: 4 }) + stageCast("basil", 1000, 1400, 1000, t, { flip: true, nofx: true, poses: [[0, "det_shocked"]], look: -2 }) + LOGO(t) },
+    render: (t) => stageBG("vd3", [1170, 720], 2.0, [960, 540], { blur: 4 }) + stageCast("basil", 1000, 1426, 1300, t, { flip: true, nofx: true, poses: [[0, "det_shocked"]], look: -2 }) + LOGO(t) },
   /* 6 CLOSE-UP: Pip, careful and polite */
   { t0: gapCut("g001", "g002", .9), kind: "CU", subj: ["pip"], scene: "hook", label: "CLOSE-UP: Pip: you can't just tape it on!",
     render: (t) => stageBG("vd3", [1500, 760], 2.0, [960, 540], { blur: 4 }) + stageCast("pip", 900, 1340, 1220, t, { flip: true, poses: [[0, "sit"]], look: -2 }) + say("g002", 1450, 300, t) + LOGO(t) },
   /* 7 CLOSE-UP: Basil, deadpan, in his deerstalker (the hat wholly in the frame) */
   { t0: gapCut("g002", "g003"), kind: "CU", subj: ["basil"], scene: "hook", label: "CLOSE-UP: Basil: not even a mango leaf (deadpan)",
-    render: (t) => stageBG("vd3", [1170, 720], 2.0, [960, 540], { blur: 4 }) + stageCast("basil", 1000, 1530, 1150, t, { flip: true, poses: [[0, "sit"]], look: -2 }) + say("g003", 520, 300, t) + LOGO(t) },
+    render: (t) => stageBG("vd3", [1170, 720], 2.0, [960, 540], { blur: 4 }) + stageCast("basil", 1000, 1739, 1552, t, { flip: true, poses: [[0, "sit"]], look: -2 })   /* (29 Nov) restaged for the painted idle pose: hat top ~10 % */ + say("g003", 520, 300, t) + LOGO(t) },
   /* 8 MEDIUM: GLITCH at the trunk: "...Removing tape." He peels the leaf off (SKRITCH!) and rolls away, facing the way he goes */
   { t0: gapCut("g003", "g004"), kind: "MED", subj: ["glitch"], scene: "hook", label: "MEDIUM: GLITCH peels the tape off and rolls away",
     render: (t) => { const pe = clamp((t - MK("peel") - .1) / .45), go = clamp((t - MK("peel") - .55) / .7), gx = lerp(820, 1500, ei(go));
@@ -131,7 +131,7 @@ const SH_PICK = () => [
     render: (t) => bg("stage") + TF(1500, 300, .7, x2fixCard(t, 2)) + stageCast("pip", 760, 1340, 1220, t, { poses: [[0, "sit"]] }) + say("p102", 1300, 700, t) + HUD(t) },
   /* K3 CLOSE-UP: Basil (smug: "Obviously.") */
   { t0: gapCut("p102", "p103"), kind: "CU", subj: ["basil"], scene: "picks", label: "CLOSE-UP: Basil picks 3 (parts)",
-    render: (t) => bg("stage") + TF(420, 300, .7, x2fixCard(t, 3)) + stageCast("basil", 1150, 1530, 1150, t, { flip: true, poses: [[0, "sit"]], look: -2 }) + say("p103", 640, 720, t) + HUD(t) },
+    render: (t) => bg("stage") + TF(420, 300, .7, x2fixCard(t, 3)) + stageCast("basil", 1100, 1739, 1552, t, { flip: true, poses: [[0, "sit"]], look: -2 }) + say("p103", 640, 720, t) + HUD(t) },
 ];
 // the lock-in card (P4 EP3's ring and timing; Pip big at the left, peeking over his clipboard held BELOW his eyes)
 function lockCard(t) { const r0 = MK("ring0"), bell = MK("bell"), D = Math.round(bell - r0), rs = ringState(t, r0, D), inT = t >= r0 && t < bell, shut = pulse(t, bell, .01, .6), b = Math.floor(t - r0), RC = [960, 345], RR = 228, s0 = SCN.lock.t0;

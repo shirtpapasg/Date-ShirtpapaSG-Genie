@@ -38,3 +38,29 @@ cut-out sheet, shot_rules.txt). Known: m103 (Pip's long card sentence) is word-t
 ## Rebuild
 `make_voice.py` -> `build_tl.py 1` -> `dump_cues.js 1` -> `song.js 1` -> `../kit/bubble_layout.js . 1` -> `python3 fixbub.py` ->
 `../kit/shot_check.js . out/shot_census.json .1` -> `../qa/shot_rules.py . out/shot_census.json` -> `./run_render.sh` -> the checks on the video.
+
+## v2: THE ART FIXES (29 Nov 2026, after the live 3B oMi6vRYXjy8, uploaded 07:42 UTC)
+The teacher: "Why is basil's hat like this? need to do something about it. Attached is the correct hat." and "did you also realised pip's
+goggle's glasses is cut off, not full".
+- **Basil = the teacher's painted deerstalker poses ONLY** (idle, smile, think, happy, wave, cheer, shocked; `basil_det.js`): every other
+  Basil painting name points at a painted pose; talking = the idle painting with a painted-style mouth flap (half / wide) and eyelids
+  (blink) drawn on it; no code hat (`window.CAP = null`), no badge (itemsOf draws nothing else on Basil); the score chip uses idle
+  (S4FACE.basil). The two new paintings (idle, smile) cut out like the others (poses.py ADJ idle 1.082, smile 1.062). His close-ups
+  restaged for the painted proportions (x1.35, hat top ~10 %).
+- **Pip's goggles whole** (`items_options.js` option C): the ears were redrawn AFTER the goggles (to hide the band's ends) and cut a lens;
+  now the ears are redrawn BEFORE the goggles. Every Pip pose.
+- **New checks** (`kit/shot_check.js`, `qa/shot_rules.py --basil-set basil_det_`): every Basil sprite on screen comes from the painted set,
+  no code hat anywhere, nothing drawn over Pip's lenses (validated: the old order fails in 732 samples). Also every shot now places its own
+  bubbles (autoSay off: a lingering page had landed on the riders in the ride for a frame), and the count-in "1" moved up off Pip's face.
+- **The replacement (the teacher chose to replace the live 3B; pre-approved to go live once every check and a visual review pass):**
+  `upload_ex_v2.json` (key explained-p4-ep03-parts-of-a-leaf-v2, the same title / description / chapters / tags, "replaces":
+  ["oMi6vRYXjy8"], "retire_old": true, both P4 playlists "after": "oMi6vRYXjy8"); `rebuild_and_upload_v2.sh` rebuilds from the repo if
+  /dev/shm/p4ep03ex/p4ep03_ex.mp4 is missing (stops at the first failed check), runs the video checks, then explained_upload.py.
+  After the upload: oMi6vRYXjy8 -> Unlisted (teacher approved; production/youtube/set_unlisted.py), TheOneApp videos.js 3B -> the new id.
+- **v2 result (29 Nov 2026, 12:32 UTC):** /dev/shm/p4ep03ex/p4ep03_ex.mp4 (RAM), 7515 frames = 4:10.5, -16.0 LUFS, true peak -2.0 dBTP, decode 0
+  errors. qa/: shot_rules ALL PASS on the census and the video (1117 Basil sprite draws all basil_det_*, no code hat, Pip's goggles whole in
+  3061 samples, 0 cuts inside lines, no frozen pose, GLITCH's eyes clear); hold_check (longest hold: 7.25 s (32.25 - 39.50)), camera_motion_check PASS; face_cover_scan only
+  the score bar's own "1" badge (195.8 s). Visual review: a contact sheet every 2 s (125 frames) and before/after of all 36 Basil/Pip shots.
+  Review: scratchpad p4ep03_ex_fix_review/. **NOT uploaded:** the run of rebuild_and_upload_v2.sh was refused by the session's permission
+  check (an upload needs the user's own approval in this session). To finish: bash rebuild_and_upload_v2.sh (it rebuilds from the repo if the
+  RAM file is gone), then set_unlisted.py --apply on ["oMi6vRYXjy8"], check the chapters, and TheOneApp videos.js 3B -> the new id.
