@@ -1,7 +1,7 @@
 # P4 EP8 "What Is Matter? Has Mass, Occupies Space | Is Air Matter? | P4 Science": the sixth new-style TheOneApp, Explained episode. STATE (29 Nov 2026)
 Built line for line from the build-ready script (vault `Plans/videos/P4-new/p4_ep08_explained_script.md`, re-timed from 0:00.3); the
 teacher: "so far this format is stable. Go ahead and create all the way to episode 10. put them live" (later EP15; no review round).
-**UPLOAD: see "Result" at the end.** Copied from `../p4ep07ex/` (the live 7B, the template; GLITCH's roll-in / roll-off and screen kit from
+**LIVE: https://youtu.be/pT04zqL8ZQw** (29 Nov 2026; both P4 playlists after LQUOXWfJK9E, position 8; TheOneApp PR #296, entry 8B + its spelling comb: merged, not deployed). Copied from `../p4ep07ex/` (the live 7B, the template; GLITCH's roll-in / roll-off and screen kit from
 `../p4ep04ex/`) and changed only here; no shared kit file was changed.
 
 ## The episode
@@ -37,7 +37,15 @@ home · the key-word read-along (2 shots) · "Now you know!" + 4 s.
   from EP7's voice folder.
 
 ## Checks (qa/)
-See the files: `shot_rules.txt` (census and video), `hold_check.txt`, `camera_motion_check.txt`, `face_cover_scan.txt`, `finish.txt`.
+`shot_rules.txt` ALL RULES PASS on the census and the video: 0 cuts inside a line (all 60 cuts in gaps); 0 faces / bubbles / sound-words
+cropped; no near-duplicate cuts (the lowest picture changes are the cuts into and out of the two moves, by design); longest shot 7.83 s
+(the read-along card); 2 moves; GLITCH >= 60 px from every buddy and his screen eyes clear in all 111 samples; no frozen pose, no still
+raised arm; Basil only from his painted sprites; Pip's goggles whole in every sample. `hold_check.txt`: longest hold 7.0 s, 0 over 10 s
+(the first render's longest was 9.25 s). `camera_motion_check.txt`: PASS. `face_cover_scan.txt`: no face covered. `finish.txt`: 217.5 s,
+-16.1 LUFS, true peak -3.8 dBTP, 0 decode errors, 6526 frames. `apply_chapters.py --only pT04zqL8ZQw`: nothing to change (the chapters are
+in the description). The first render failed the near-duplicate test on the video four times (MATTER -> the definition, 20 %; the water
+level -> AIR, 7 %; the air fill -> the tilt, 33 %; the torch -> BOOK/SHADOW, 3 %): the definition now on a pale green board, AIR closer
+and lower with a warm light, the tilt closer with a cooler light, BOOK/SHADOW closer (x1.3) with a cool light. Second render: every check passes.
 Visual review: stills every 2 s before the render (109 frames), then a contact sheet every 2 s of the video and the cut sheets
 (`../qa/stage_cut_sheet.py`). Fixed on the way: the hook (the cup small under a big hand: now close and big, the title at the left); the
 bump (the second block now takes the space and pushes the first aside); the air pocket (white tissue on white air: the air now pale blue
@@ -55,4 +63,9 @@ edge, Pip's ears near the top in two close-ups; from the face-cover scan: CREAK!
 -> the checks on the video. All of it, then the upload: `bash rebuild_and_upload.sh`.
 
 ## Result
-(filled in after the render and the upload)
+Uploaded 29 Nov 2026 as pT04zqL8ZQw (public, Made for Kids, thumbnail set, both P4 playlists at position 8 after EP7 Explained). The old
+no. 8 P-pFh1Ywo6o stays live. TheOneApp PR #296 (8B + the comb: matter, mass, volume, balance, gas, shadow, pairs with Heart clips
+already; the moment at 2:17 is worded "A book, its shadow and the light: which is matter?" for the positive-words test) merged; npm test
+643 pass, 3 fail (208, 634, 637, as main).
+- **App comb note:** the episode's own key words "occupies space" and "air" (in a matter sentence) have no Heart clip yet, so the comb uses
+  the nearest existing pairs: worth adding when Heart's clips can be made.
