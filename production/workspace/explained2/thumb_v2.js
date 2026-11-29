@@ -12,12 +12,13 @@ const FRED = path.join(ROOT, 'fonts/node_modules/@fontsource/fredoka/files/fredo
 const TMP = path.join(os.tmpdir(), 'thumb_v2'); fs.mkdirSync(TMP, { recursive: true });
 
 /* One entry per thumbnail.
-   ep, part      the episode folder and the part (the engine page that draws the cuts; the small chip shows the part; chip: false for none)
+   ep, part      the episode folder and the part (the engine page that draws the cuts; the small chip shows the part; chip: false for none,
+                 or a short text such as 'P4' for a small pill instead)
    out, old      the JPG to write; the old thumbnail (for the comparison sheet)
    bg            { c: [centre, middle, edge] colours of the burst, at: [x, y] its centre, rays: ray opacity }
    cuts          name -> SVG expression (a string of JavaScript, run in the engine page; world 1920x1080; t = 1)
    layers        back to front, each one of
-                   { cut, x, y, w, rot, flip, line, lw, glow }   a cut-out: left, top, width in px; line = sticker outline colour (or none)
+                   { cut, x, y, w, rot, flip, line, lw, glow }   a cut-out: left, top, width in px (or h: the height); line = sticker outline colour (or none)
                    { buddy, x, y, h, flip, rot, line, lw, glow }      a buddy pose file name without .png (or "pip_sit_wide" etc. from sprites/)
                    { svg }                                             raw SVG in the 1280x720 frame (a sea band, a floor line)
    words         [{ t, x, y, size, fill, rot, anchor }]: 0-3 words in all, white #FFFFFF or yellow #FFD60A, thick dark outline
@@ -331,12 +332,12 @@ async function make(b, key) { const th = THUMBS[key]; if (!th) throw new Error('
   th.cuts._tag = TAG; const tag = await cutOut(b, th, '_tag'); delete th.cuts._tag;
   let defs = '', body = '', i = 0;
   for (const L of th.layers) { if (L.svg) { body += L.svg; continue; } const id = 'f' + (i++); let src, w, h;
-    if (L.cut) { const c = cuts[L.cut]; src = c.png; w = L.w; h = L.w * c.h / c.w; }
+    if (L.cut) { const c = cuts[L.cut]; src = c.png; if (L.w) { w = L.w; h = L.w * c.h / c.w; } else { h = L.h; w = L.h * c.w / c.h; } }
     else { src = ['poses', '.'].map((d) => path.join(ROOT, 'characters/sprites', d, L.buddy + '.png')).find((f) => fs.existsSync(f)); if (!src) throw new Error('no buddy art: ' + L.buddy); const [pw, ph] = size(src); h = L.h; w = L.h * pw / ph; }
     defs += fx(id, L.line, L.lw || 8, L.glow);
     body += `<g transform="translate(${L.x + w / 2} ${L.y + h / 2}) rotate(${L.rot || 0}) scale(${L.flip ? -1 : 1} 1)" filter="url(#${id})"><image href="${file(src)}" x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}"/></g>`; }
   const tw = 250, tagS = `<image href="${file(tag.png)}" x="14" y="12" width="${tw}" height="${tw * tag.h / tag.w}"/>`;
-  const chip = th.chip === false ? '' : `<g transform="translate(${14 + tw + 22} ${12 + tw * tag.h / tag.w / 2})"><circle r="19" fill="#fff" stroke="${INK}" stroke-width="5"/><text y="10" text-anchor="middle" font-family="NunitoB" font-weight="900" font-size="28" fill="${INK}">${th.part}</text></g>`;
+  const chip = th.chip === false ? '' : typeof th.chip === 'string' ? `<g transform="translate(${14 + tw + 12} ${12 + tw * tag.h / tag.w / 2})"><rect x="0" y="-19" width="${22 + 19 * th.chip.length}" height="38" rx="19" fill="#fff" stroke="${INK}" stroke-width="5"/><text x="${11 + 9.5 * th.chip.length}" y="10" text-anchor="middle" font-family="NunitoB" font-weight="900" font-size="28" fill="${INK}">${esc(th.chip)}</text></g>` : `<g transform="translate(${14 + tw + 22} ${12 + tw * tag.h / tag.w / 2})"><circle r="19" fill="#fff" stroke="${INK}" stroke-width="5"/><text y="10" text-anchor="middle" font-family="NunitoB" font-weight="900" font-size="28" fill="${INK}">${th.part}</text></g>`;
   const html = `<!doctype html><meta charset="utf-8"><style>@font-face{font-family:NunitoB;font-weight:900;src:url(${file(FONT)})}@font-face{font-family:Fredoka;font-weight:700;src:url(${file(FRED)})}html,body{margin:0;background:#000}svg{display:block}</style>
   <svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${burst(th.bg)}<defs>${defs}<filter id="wsh" x="-20%" y="-30%" width="140%" height="170%"><feDropShadow dx="0" dy="9" stdDeviation="5" flood-color="${INK}" flood-opacity=".55"/></filter></defs>
   ${body}${(th.words || []).map(word).join('')}${tagS}${chip}</svg>`;

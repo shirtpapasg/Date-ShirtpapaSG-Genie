@@ -1,0 +1,80 @@
+// thumb_p4ex.js: the P4 "TheOneApp, Explained" thumbnails in the proven P3 v2 buddy style (THUMBNAIL_V2.md, "P4 Explained thumbnails").
+//   NODE_PATH=$(npm root -g) node thumb_p4ex.js all | p4ep05ex [p4ep06ex ...]   writes p4epNNex/thumb_buddy.jpg (1280x720; thumb_ex.jpg is kept)
+//   NODE_PATH=$(npm root -g) node thumb_p4ex.js sheet                            qa/thumb_p4ex_sheet.jpg: old thumb_ex.jpg vs new, 640 px + 320 px
+// It reuses thumb_v2.js (make(): the cut-outs from the episode's own engine page, the burst, the sticker outline, the words, the tag).
+// Nothing here uploads anything: putting a thumbnail on YouTube is a separate, deliberate step after the teacher's OK.
+// Buddies: the P4 episodes use the v2 paintings of Momo and Basil (p4ep02/spr = characters/sprites/poses/*_v2_* at x.75), Basil's painted
+// detective set (basil_det_*) only in P4 EP3, and Pip's plain painting with his P4 goggles (items_options.js option C), which the engine
+// draws on the painting: so Pip is cut out of the episode's own page with buddy0() (the painting + goggles, nothing redrawn).
+process.env.TMPDIR = '/dev/shm';   // scratch cut-outs in RAM, not on the (nearly full) disk
+const path = require('path'), fs = require('fs');
+const { chromium } = require('playwright');
+const V2 = require('./thumb_v2.js');
+const ROOT = __dirname, INK = '#1E1638';
+
+// Pip as the episode draws him: the painting plus his goggles (item C), still, no shadow, no name tag, no rim light
+const PIP = `buddy0("pip", 960, 1040, 680, -5, { pose: "surprised", keepPose: true, still: true, shadow: false, tag: false, notag: true, rim: false, nofx: true })`;
+// the buddy at the left, as in every P3 v2 thumbnail
+const BUD = { line: '#fff', lw: 9, glow: INK };
+const buddy = (name) => name === 'pip' ? { cut: '_pip', x: -24, y: 128, h: 630, ...BUD } : { buddy: name, x: name.startsWith('basil') ? -40 : -30, y: 128, h: 630, ...BUD };
+const W2 = (a, b, o = {}) => [{ t: a, x: 1250, y: o.y1 || 112, size: o.s1 || 116, fill: '#FFFFFF', rot: -3, anchor: 'end' }, { t: b, x: 1256, y: o.y2 || 240, size: o.s2 || 146, fill: '#FFD60A', rot: -3, anchor: 'end' }];
+
+/* One entry per episode (add EP9-EP15 the same way):
+   ep        the episode folder (its page.html draws the cuts: every drawing function of that episode is available; see its s3.js window.THUMB)
+   buddy     a pose file in characters/sprites/poses/ without .png (basil_v2_surprised, momo_v2_surprised, basil_det_shocked) or 'pip'
+   bg        the burst: { c: [centre, middle, edge], at: [x, y], rays }: a different colour from the episode before
+   cuts      name -> SVG expression run in the episode page (world 1920x1080; the cut is clipped to that frame)
+   layers    the subject cut-outs (back to front); the buddy is added on top
+   words     1-3 words, a question that never gives the answer */
+const P4 = {
+  p4ep03ex: { buddy: 'basil_det_shocked',
+    bg: { c: ['#FFF3A6', '#FFB21F', '#D9480F'], at: [860, 430], rays: .22 },
+    cuts: { leaf: `TF(960, 540, 2.9, '<g transform="rotate(-14) translate(-150 0)">' + hibLeaf({ id: "th", glow: 1 }) + '</g>')` },
+    layers: [{ cut: 'leaf', x: 470, y: 250, w: 730, line: '#fff', lw: 8, glow: INK }],
+    words: W2('WHOSE', 'LEAF?') },
+  p4ep04ex: { buddy: 'pip',
+    bg: { c: ['#EBD9FF', '#8B4DF0', '#3F1C96'], at: [860, 430], rays: .22 },
+    cuts: { cactus: `TF(960, 1060, 1.55, cactusE4(0, { spineHi: .7 }))` },
+    layers: [{ cut: 'cactus', x: 630, y: 262, h: 540, line: '#fff', lw: 8, glow: INK }],
+    words: W2('CACTUS', 'LEAVES?!', { s1: 112, s2: 136 }) },
+  p4ep05ex: { buddy: 'momo_v2_surprised',
+    bg: { c: ['#D8F6FF', '#38B6FF', '#1B3FA0'], at: [860, 430], rays: .22 },
+    cuts: { body: `TF(960, 2272, 2.3, bodyE5(1.3, { lit: { resp: 1, circ: 1, skel: .25, musc: .3, dig: 1 }, base: .2, flow: 1, food: 1 }))` },
+    layers: [{ cut: 'body', x: 530, y: 252, h: 480, line: '#fff', lw: 8, glow: INK }],
+    words: W2('HOW MANY', 'SYSTEMS?', { s1: 104, s2: 128, y1: 106, y2: 226 }) },
+  p4ep06ex: { buddy: 'basil_v2_surprised',
+    bg: { c: ['#FFE6F2', '#FF6FA8', '#7A1E5A'], at: [860, 430], rays: .22 },
+    cuts: { side: `TF(1000, 1180, 1.5, sideE6(1.3, { lit: { mouth: .7, teeth: .6, saliva: .8, gullet: 1, stomach: 1 }, base: .6, open: 1 })) + TF(1000 + 1.5 * 250, 1180 - 1.5 * 476, .95, '<g transform="rotate(-8)">' + spoonE6(1) + '</g>')` },
+    layers: [{ cut: 'side', x: 600, y: 240, h: 490, line: '#fff', lw: 8, glow: INK }],
+    words: W2('STARTS', 'WHERE?') },
+  p4ep07ex: { buddy: 'momo_v2_surprised',
+    bg: { c: ['#EFFFD2', '#7CCB2E', '#1F5A1E'], at: [860, 430], rays: .22 },
+    cuts: { gut: `'<defs><clipPath id="thz"><circle cx="1330" cy="560" r="470"/></clipPath></defs><circle cx="1330" cy="560" r="470" fill="#FFF1DA"/><g clip-path="url(#thz)">' + TF(1360, 500 + 2.5 * 520, 2.5, frontE7(1.3, { lit: { small: 1, large: .8, stomach: .3 }, base: .7, food: .4 })) + '</g>'` },
+    layers: [{ cut: 'gut', x: 570, y: 244, h: 470, line: '#fff', lw: 8, glow: INK }],
+    words: W2('WHERE', 'NEXT?') },
+  p4ep08ex: { buddy: 'pip',
+    bg: { c: ['#FFF27A', '#FF9A1F', '#D9480F'], at: [860, 430], rays: .22 },
+    cuts: { tank: `TF(960, 1000, 1.25, tankE8(1.3, { cup: true, airLit: .55, stand: false }))` },
+    layers: [{ cut: 'tank', x: 545, y: 266, h: 458, line: '#fff', lw: 8, glow: INK }],
+    words: W2('IS AIR', 'MATTER?', { s2: 140 }) },
+};
+const OUT = (ep) => `${ep}/thumb_buddy.jpg`, OLD = (ep) => `${ep}/thumb_ex.jpg`;
+// register each entry with thumb_v2.js under its folder name
+for (const [ep, e] of Object.entries(P4)) {
+  const cuts = { ...e.cuts }; if (e.buddy === 'pip') cuts._pip = PIP;
+  V2.THUMBS[ep] = { ep, part: 1, chip: 'P4', out: OUT(ep), old: OLD(ep), bg: e.bg, cuts, layers: [...e.layers, buddy(e.buddy)], words: e.words };
+}
+
+// the sheet: one row per episode: OLD (thumb_ex.jpg) and NEW (thumb_buddy.jpg) at 640 px, then a row of every NEW at 320 px
+async function sheet(b) { const eps = Object.keys(P4).filter((ep) => fs.existsSync(path.join(ROOT, OUT(ep)))), u = (f) => 'file://' + path.join(ROOT, f) + '?' + Date.now();
+  const rows = eps.map((ep) => `<div class="r"><div><p>${ep}: OLD (thumb_ex.jpg)</p><img src="${u(OLD(ep))}" width="640" height="360"></div><div><p>NEW: ${P4[ep].words.map((w) => w.t).join(' ')} · ${P4[ep].buddy.replace(/_/g, ' ')}</p><img src="${u(OUT(ep))}" width="640" height="360"></div></div>`).join('');
+  const small = `<p style="padding:0 25px">at 320 px (a phone feed)</p><div class="r" style="flex-wrap:wrap">${eps.map((ep) => `<div><img src="${u(OUT(ep))}" width="320" height="180"><p style="font-size:16px">${ep}</p></div>`).join('')}</div>`;
+  const W = 1360, html = `<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#0F0F0F;font:700 20px sans-serif;color:#fff;width:${W}px}.r{display:flex;gap:25px;padding:10px 25px}p{margin:8px 0 6px}img{display:block;border-radius:10px}</style>${rows}${small}`;
+  const tmp = path.join(process.env.TMPDIR, 'thumb_p4ex_sheet.html'); fs.writeFileSync(tmp, html);
+  const p = await b.newPage({ viewport: { width: W, height: 300 } }); await p.goto('file://' + tmp); await p.waitForLoadState('networkidle');
+  fs.mkdirSync(path.join(ROOT, 'qa'), { recursive: true }); await p.screenshot({ path: path.join(ROOT, 'qa/thumb_p4ex_sheet.jpg'), type: 'jpeg', quality: 85, fullPage: true }); await p.close(); console.log('qa/thumb_p4ex_sheet.jpg'); }
+
+if (require.main === module) (async () => { let a = process.argv.slice(2); if (!a.length) { console.log('node thumb_p4ex.js <' + Object.keys(P4).join('|') + '|all|sheet> ...'); return; }
+  if (a.includes('all')) a = [...Object.keys(P4), 'sheet']; const b = await chromium.launch();
+  try { for (const k of a) if (k === 'sheet') await sheet(b); else { if (!P4[k]) throw new Error('no entry: ' + k); await V2.make(b, k); } } finally { await b.close(); } })();
+module.exports = { P4, sheet };
