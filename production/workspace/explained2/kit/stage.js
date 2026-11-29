@@ -54,8 +54,11 @@ const plainBackdrop = (o = {}) => `<defs><radialGradient id="pbG" cx=".5" cy=".4
   + `<rect width="1920" height="1080" fill="url(#pbG)"/><rect width="1920" height="1080" fill="url(#pbD)"/>`;
 // a RED TRACE along a path d (the path's own units; it draws itself from 0 to u of its length): white under-stroke, red line, never scaled
 const TRACE_RED = "#E1251B";
-const redTrace = (d, u, w = 12) => u <= 0 ? "" : `<path d="${d}" pathLength="1" stroke-dasharray="${n2(Math.min(1, u) * 1.0005)} 2" stroke="#fff" stroke-width="${w + 8}" fill="none" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`
-  + `<path d="${d}" pathLength="1" stroke-dasharray="${n2(Math.min(1, u) * 1.0005)} 2" stroke="${TRACE_RED}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
+// k = the scale the path is drawn at (stroke widths stay w px on screen). (29 Nov: a non-scaling stroke with pathLength drew only the two
+// ends of a trace on a scaled leaf in Chromium, so the stroke is scaled by hand instead.) u >= 1 draws the whole line without a dash.
+const redTrace = (d, u, w = 12, k = 1) => { if (u <= 0) return ""; const da = u >= 1 ? "" : ` pathLength="1" stroke-dasharray="${n2(u)} 2"`;
+  return `<path d="${d}"${da} stroke="#fff" stroke-width="${n2((w + 8) / k)}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
+    + `<path d="${d}"${da} stroke="${TRACE_RED}" stroke-width="${n2(w / k)}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`; };
 // a part label: a white card with a coloured border, the part's name in that colour (dark enough to read), one plain line under it;
 // joined to the part by a plain line ending in a small dot (the house rule: plain lines, no arrowheads, no numbers)
 function partTag(t, t0, x, y, title, line, col, px, py, o = {}) { if (t < t0 - .02) return ""; const k = spring(t, t0, .45), size = o.size || 52, ls = o.lsize || 36;

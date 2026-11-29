@@ -7,22 +7,22 @@
 const PAN = { L: 780, W: 62 }, panOutline = () => { const L = PAN.L, W = PAN.W; return `M0 ${-W} L${L * .82} ${-W * .8} Q${L * .95} ${-W * .4} ${L} 0 Q${L * .95} ${W * .4} ${L * .82} ${W * .8} L0 ${W} Z`; };
 const panVeins = () => [-.62, -.31, 0, .31, .62].map((f) => `M0 ${n2(PAN.W * f)} L${n2(PAN.L * .86)} ${n2(PAN.W * f * .55)}`);
 const pandanStrap = (o = {}) => `<path d="${panOutline()}" fill="#3F8F2E" stroke="${INK3}" stroke-width="6" stroke-linejoin="round"/>` + panVeins().map((d) => `<path d="${d}" stroke="#2C6A1C" stroke-width="3.5" fill="none"/>`).join("")
-  + (o.tr ? panVeins().map((d, i) => redTrace(d, clamp(o.tr * 1.4 - i * .1), 8)).join("") : "");
+  + (o.tr ? panVeins().map((d, i) => redTrace(d, clamp(o.tr * 1.4 - i * .1), 8, 1)).join("") : "");
 const NETP = "M-2 0 Q150 -4 291 0 M70 -2 Q110 -40 150 -70 M140 -2 Q185 -36 220 -58 M90 2 Q130 40 170 66 M170 2 Q210 34 240 50";
 const MANGO_EDGE = () => leafOutline(400, 58, PROF_MANGO, { wav: 2.2 });
 const divider = `<path d="M960 170 V1000" stroke="${P.ink}" stroke-width="4" stroke-dasharray="12 14" opacity=".35"/>`;
 function shotPandan(t, tr) { const tL = MK("parv") - .2, u = tr ? clamp((t - tL) / 1.2) : 0;
-  let s = plainBackdrop() + divider + TF(120, 600, 1.0, `<g transform="rotate(-8)">${pandanStrap({ tr: u })}</g>`) + leafAt(1220, 600, 2.1, -10, { id: "cm" }, tr ? redTrace(NETP, u, 9) : "");
+  let s = plainBackdrop() + divider + TF(120, 600, 1.0, `<g transform="rotate(-8)">${pandanStrap({ tr: u })}</g>`) + leafAt(1220, 600, 2.1, -10, { id: "cm" }, tr ? redTrace(NETP, u, 9, 2.1) : "");
   s += LAB(TF(480, 930, 1, tpill(0, 0, "pandan leaf", 44, "#fff", P.ink, { w: 700 }))) + LAB(TF(1440, 930, 1, tpill(0, 0, "our mystery leaf", 44, "#fff", P.ink, { w: 700 })));
   if (tr) s += LAB(partTag(t, tL + .3, 480, 300, "PARALLEL VEINS", "run side by side", "#C4170F")) + LAB(partTag(t, tL + .6, 1440, 300, "NET VEINS", "split and join", "#C4170F")) + kwChip(t, tL + .9, 480, 170);
   return s; }
 const trackInset = () => `<g filter="url(#dropS)"><rect x="-230" y="-150" width="460" height="300" rx="26" fill="#fff" stroke="${P.ink}" stroke-width="7"/></g><clipPath id="tkC"><rect x="-222" y="-142" width="444" height="284" rx="20"/></clipPath><g clip-path="url(#tkC)"><rect x="-230" y="-150" width="460" height="300" fill="#D9573B"/>`
   + [-90, -30, 30, 90].map((y) => `<path d="M-240 ${y} H240" stroke="#fff" stroke-width="8"/>`).join("") + `</g>` + T(0, 200, "running-track lanes", 34, P.ink, { w: 600 });
 function shotMangoEdge(t) { const tS = MK("straight") - .3, u = clamp((t - tS) / 1.6);
-  return plainBackdrop() + TF(330, 560, 2.95, `<g transform="rotate(-6)">${mangoLeaf({ id: "me" })}${redTrace(MANGO_EDGE(), u, 11)}</g>`) + LAB(partTag(t, tS + .5, 960, 880, "STRAIGHT EDGE", "smooth all the way round", "#C4170F")) + kwChip(t, tS + .8, 960, 740); }
+  return plainBackdrop({ c0: "#E6F1FF", c1: "#A9C6E8" }) + TF(330, 560, 2.95, `<g transform="rotate(-6)">${mangoLeaf({ id: "me" })}${redTrace(MANGO_EDGE(), u, 11, 2.95)}</g>`) + LAB(partTag(t, tS + .5, 960, 880, "STRAIGHT EDGE", "smooth all the way round", "#C4170F")) + kwChip(t, tS + .8, 960, 740); }
 function shotJagged(t) { const tJ = MK("jagged") - .3, u = clamp((t - tJ) / 1.6);
-  return plainBackdrop() + leafAt(560, 540, 3.2, -6, { id: "mj" }, redTrace(EDGE_D(), u, 11)) + LAB(partTag(t, tJ + .5, 960, 920, "JAGGED EDGE", "tiny teeth, like a saw", "#C4170F")) + kwChip(t, tJ + .8, 960, 780); }
-const shotBothEdges = (t) => plainBackdrop() + divider + TF(80, 520, 1.85, `<g transform="rotate(-6)">${mangoLeaf({ id: "mb" })}${redTrace(MANGO_EDGE(), 1, 9)}</g>`) + leafAt(1140, 540, 2.2, -6, { id: "jb" }, redTrace(EDGE_D(), 1, 9))
+  return plainBackdrop() + leafAt(560, 540, 3.2, -6, { id: "mj" }, redTrace(EDGE_D(), u, 11, 3.2)) + LAB(partTag(t, tJ + .5, 960, 920, "JAGGED EDGE", "tiny teeth, like a saw", "#C4170F")) + kwChip(t, tJ + .8, 960, 780); }
+const shotBothEdges = (t) => plainBackdrop({ c0: "#F4ECFF", c1: "#C9B6E6" }) + divider + TF(80, 520, 1.85, `<g transform="rotate(-6)">${mangoLeaf({ id: "mb" })}${redTrace(MANGO_EDGE(), 1, 9, 1.85)}</g>`) + leafAt(1140, 540, 2.2, -6, { id: "jb" }, redTrace(EDGE_D(), 1, 9, 2.2))
   + LAB(TF(480, 900, 1, tpill(0, 0, "mango: STRAIGHT EDGE", 44, "#fff", P.ink, { w: 700 }))) + LAB(TF(1440, 900, 1, tpill(0, 0, "ours: JAGGED EDGE", 44, "#fff", P.ink, { w: 700 })));
 
 /* ---------------------------------------------------------------- the answer ---------------------------------------------------------------- */
@@ -74,7 +74,7 @@ const SH_ANSWER = () => [
     render: (t) => stageBG("vd3", HEDGEP, 2.0, [700, 540], { blur: 4 }) + stageCast("momo", 1260, 1400, 1250, t, { poses: [[0, "sit"], [LB("x103") + .05, "cheer"], [LB("x103") + 1.4, "sit"]], look: -2 }) + say("x103", 640, 200, t) + HUD(t) },
   /* A1 INSERT (the answer opens on the cards): card 3 glows: THEIR PARTS */
   { t0: SCN.answer.t0, kind: "INS", subj: ["cards-answer"], scene: "answer", label: "INSERT: the answer: card 3 (their parts)",
-    render: (t) => bg("stage") + stageQ(t, "What can tell two leaves apart?") + cards3(t, [480, 960, 1440], 600, .95, { glow: (n) => n === 3 && t >= MK("three") - .1 ? 1 : 0, stamp: (n) => n === 3 ? ["THE ANSWER", MK("three")] : null }) + HUD(t) },
+    render: (t) => bg("daystage") + stageQ(t, "What can tell two leaves apart?") + cards3(t, [480, 960, 1440], 600, .95, { glow: (n) => n === 3 && t >= MK("three") - .1 ? 1 : 0, stamp: (n) => n === 3 ? ["THE ANSWER", MK("three")] : null }) + HUD(t) },
   { t0: gapCut("a101", "a102"), kind: "INS", subj: ["weak-clues"], scene: "answer", label: "INSERT: colour and size are weak clues", render: (t) => weakClues(t) + HUD(t) },
   { t0: gapCut("a103", "a104"), kind: "WIDE", subj: ["basil", "momo", "pip"], scene: "answer", label: "WIDE: the score: YOU +1, Basil +1",
     render: (t) => bg("stage") + stageCast("momo", 560, 1040, 400, t, { poses: [[0, "sit"]], look: 3 }) + stageCast("pip", 960, 1040, 390, t, { poses: [[0, "sit"]] }) + stageCast("basil", 1360, 1040, 400, t, { flip: true, poses: [[0, "sit"], [MK("coin"), "cheer"], [MK("coin") + 1.4, "arms_crossed"]], look: -3 }) + coin(t, MK("coin"), 960, 360) + HUD(t) },
@@ -104,7 +104,7 @@ const SH_END = () => [
   { t0: SCN.nyk.t0, kind: "WIDE", subj: ["momo", "pip", "basil"], scene: "nyk", label: "WIDE: Say it with us! Ready? One! Two!",
     render: (t) => sunburst(t) + stageCast("momo", 560, 1040, 420, t, { poses: [[0, "sit"]], look: 3 }) + stageCast("pip", 960, 1040, 410, t, { poses: [[0, "sit"]] }) + stageCast("basil", 1360, 1040, 420, t, { flip: true, poses: [[0, "sit"]], look: -3 })
       + (t >= LA("h1304o") - .05 ? slamV2("1", 380, 220, P.sun, clamp((t - LA("h1304o") + .05) / .15)) : "") + logo(t) },
-  { t0: LA("h1304t") - .25, kind: "CARD", subj: ["two"], scene: "nyk", label: "CARD: two!", render: (t) => sunburst(t) + slamV2("2", 520, 380, P.sun, clamp((t - LA("h1304t") + .05) / .15)) + logo(t) },
+  { t0: LA("h1304t") - .25, kind: "CARD", subj: ["two"], scene: "nyk", label: "CARD: two!", render: (t) => `<rect width="1920" height="1080" fill="${P.sun}"/>` + slamV2("2", 520, 380, "#fff", clamp((t - LA("h1304t") + .05) / .15)) + logo(t) },
   { t0: LA("h1305") - .15, kind: "CARD", subj: ["nyk"], scene: "nyk", label: "CARD: NOW YOU KNOW! (the trio cheer in bursts, then wave)",
     render: (t) => { const k = LA("h1305"); return sunburst(t) + confettiBurst(t, k) + slamV2("NOW YOU KNOW!", 300, 150, P.sun, clamp((t - k) / .18))
       + stageCast("momo", 520, 1080, 470, t, { poses: cheerBursts(k) }) + stageCast("pip", 960, 1080, 455, t, { poses: cheerBursts(k, .25) }) + stageCast("basil", 1400, 1080, 470, t, { flip: true, poses: cheerBursts(k, .5) }) + logo(t); } },

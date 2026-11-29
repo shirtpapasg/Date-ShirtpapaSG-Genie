@@ -1,0 +1,7 @@
+p4ep03_ex.mp4 250.466667 s
+    I:         -16.0 LUFS
+decode check:
+decode errors: 0
+    Peak:       -2.6 dBFS
+1920,1080,30/1,7514
+FINISHED

@@ -27,10 +27,10 @@ function shotBlade(t, still) { const X = 760, Y = 560, K = 2.75, R = -10, t1 = s
   return s; }
 const miniTwig = () => `<g filter="url(#dropS)"><circle r="150" fill="#fff" stroke="${P.ink}" stroke-width="7"/></g><clipPath id="mtC"><circle r="143"/></clipPath><g clip-path="url(#mtC)"><rect x="-150" y="-150" width="300" height="300" fill="#EAF6DE"/>`
   + `<path d="M-30 160 Q-20 0 -40 -160" stroke="#6E4628" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M-30 160 Q-20 0 -40 -160" stroke="#9A6A3E" stroke-width="12" fill="none" stroke-linecap="round"/>`
-  + TF(-14, -10, .52, `<g transform="rotate(-40) translate(78 -18)">${hibLeaf({ id: "mt", noMark: true })}${redTrace(LEAF.stalk, 1, 10)}</g>`) + `</g>` + T(0, 205, "on the plant", 34, P.ink, { w: 600 });
+  + TF(-14, -10, .52, `<g transform="rotate(-40) translate(78 -18)">${hibLeaf({ id: "mt", noMark: true })}${redTrace(LEAF.stalk, 1, 10, .52)}</g>`) + `</g>` + T(0, 205, "on the plant", 34, P.ink, { w: 600 });
 function shotStalk(t) { const X = 700, Y = 560, K = 2.7, R = -28, t1 = MK("stalk"), uS = clamp((t - t1 - .05) / .8), tStem = MK("stem");
   const [px, py] = lpt(X, Y, K, R, [-40, 8]);
-  let s = plainBackdrop() + leafAt(X, Y, K, R, { id: "zs" }, redTrace(LEAF.stalk, uS, 14));
+  let s = plainBackdrop() + leafAt(X, Y, K, R, { id: "zs" }, redTrace(LEAF.stalk, uS, 14, K));
   s += LAB(partTag(t, t1 + .3, 560, 900, "LEAF STALK", "attaches the leaf to the stem", "#C4170F", px, py + 10)) + kwChip(t, t1 + .6, 560, 760);
   if (t >= tStem - .05) s += LAB(TF(1560, 780, spring(t, tStem - .05, .4), miniTwig()));
   return s; }
@@ -40,13 +40,14 @@ function shotStemStalk(t) { const tS = MK("plant") - .45, tL = MK("leafst"), tX 
   if (t >= tS) s += `<path d="${twig}" stroke="#FFB347" stroke-width="12" fill="none" stroke-linecap="round" opacity="${n2(.85 * clamp((t - tS) / .4))}"/>`;
   const A = { k: 1.55, r: -30 }, B = { k: 1.4, r: 205 }, place = (L, jx, jy) => { const [ex, ey] = lpt(0, 0, L.k, L.r, [-78, 18]); return [jx - ex, jy - ey]; };
   const [ax, ay] = place(A, 765, 560), [bx, by] = place(B, 752, 760), uL = clamp((t - tL - .05) / .7);
-  s += TF(ax, ay, A.k, `<g transform="rotate(${A.r})">${hibLeaf({ id: "ta", noMark: true })}${redTrace(LEAF.stalk, uL, 13)}</g>`) + TF(bx, by, B.k, `<g transform="rotate(${B.r}) scale(1 -1)">${hibLeaf({ id: "tb", noMark: true })}${redTrace(LEAF.stalk, uL, 13)}</g>`);
+  s += TF(ax, ay, A.k, `<g transform="rotate(${A.r})">${hibLeaf({ id: "ta", noMark: true })}${redTrace(LEAF.stalk, uL, 13, A.k)}</g>`) + TF(bx, by, B.k, `<g transform="rotate(${B.r}) scale(1 -1)">${hibLeaf({ id: "tb", noMark: true })}${redTrace(LEAF.stalk, uL, 13, B.k)}</g>`);
   const [sxA, syA] = lpt(ax, ay, A.k, A.r, [-40, 8]);
   s += LAB(partTag(t, tS, 1340, 330, "STEM", "part of the PLANT", "#8A4F12", 770, 330)) + LAB(partTag(t, tL + .1, 1380, 640, "LEAF STALK", "part of the LEAF", "#C4170F", sxA, syA));
   if (t >= tX) s += LAB(TF(1380, 900, spring(t, tX, .4), tpill(0, 0, "✗ \"leaf stem\"   ✓ leaf stalk", 54, "#fff", P.ink, { w: 700 })));
   return s; }
 function shotVein(t) { const X = 560, Y = 640, K = 2.6, R = -28, tM = MK("main") - .1, uM = clamp((t - tM) / 1.1), tS = MK("starts");
-  let s = plainBackdrop() + leafAt(X, Y, K, R, { id: "zv" }, redTrace(LEAF.vein, uM, 14) + (t >= tS ? `<circle cx="0" cy="0" r="${n2(14 + 4 * pulse(t, tS, .05, .5))}" fill="none" stroke="${TRACE_RED}" stroke-width="7"/>` : ""));
+  const dark = `<defs><radialGradient id="dvG" cx=".42" cy=".58" r=".75"><stop offset="0" stop-color="#2E8A7A"/><stop offset=".6" stop-color="#16413F"/><stop offset="1" stop-color="#0B1E22"/></radialGradient></defs><rect width="1920" height="1080" fill="url(#dvG)"/>`;   // backlit (a clearly different picture from the green twig diagram before it)
+  let s = dark + leafAt(X, Y, K, R, { id: "zv", glow: .5 }, redTrace(LEAF.vein, uM, 14, K) + (t >= tS ? `<circle cx="0" cy="0" r="${n2((14 + 4 * pulse(t, tS, .05, .5)) / K * 2)}" fill="none" stroke="${TRACE_RED}" stroke-width="${n2(7 / K)}"/>` : ""));
   const [mx, my] = lpt(X, Y, K, R, [170, -3]), [jx, jy] = lpt(X, Y, K, R, [0, 0]);
   s += LAB(partTag(t, tM + .3, 1500, 560, "MAIN VEIN", "runs down the middle", "#C4170F", mx, my));
   if (t >= tS) s += LAB(partTag(t, tS + .05, 800, 950, "starts at the leaf stalk", "", "#C4170F", jx + 8, jy + 10, { size: 40 }));
@@ -57,18 +58,19 @@ function shotSmall(t) { const t0 = MK("smaller") - .2, u = clamp((t - t0) / 1.4)
   s += LAB(partTag(t, t0 + .4, 1450, 880, "SMALLER VEINS", "branch out all over the blade", "#A66A00", 1180, 640));
   return s; }
 function shotEdge(t) { const X = 540, Y = 560, K = 2.75, R = -8, tR = MK("round") - .1, uE = clamp((t - tR) / 1.7), tE = MK("edge");
-  let s = plainBackdrop() + leafAt(X, Y, K, R, { id: "ze" }, redTrace(EDGE_D(), uE, 12));
+  let s = plainBackdrop() + leafAt(X, Y, K, R, { id: "ze" }, redTrace(EDGE_D(), uE, 12, K));
   const [ex, ey] = lpt(X, Y, K, R, [150, -104]);
   return s + LAB(partTag(t, Math.min(tE, tR + .6), 1300, 190, "EDGE", "the outline of the leaf blade", "#C4170F", ex, ey - 8)); }
 // a buddy's reaction close-up in the ZOOM IN! world: the plain backdrop, the leaf's corner in the foreground
-const zoomCU = (t, who, x, y, h, o = {}, extra = "") => plainBackdrop() + leafAt(o.lx === undefined ? -60 : o.lx, 900, 2.6, o.lr === undefined ? -18 : o.lr, { id: "zc" + who, noMark: true }) + extra + stageCast(who, x, y, h, t, { poses: [[0, "sit"]], ...o });
+// a buddy's reaction close-up: back in the room (the void deck behind the desk, blurred: depth of field), so the picture clearly changes from the insert
+const zoomCU = (t, who, x, y, h, o = {}, extra = "") => stageBG("vd3", [o.wx || 980, 700], 2.0, [960, 540], { blur: 4 }) + extra + stageCast(who, x, y, h, t, { poses: [[0, "sit"]], ...o });
 const treeInset = () => `<g filter="url(#dropS)"><circle r="150" fill="#fff" stroke="${P.ink}" stroke-width="7"/></g><clipPath id="trC"><circle r="143"/></clipPath><g clip-path="url(#trC)"><rect x="-150" y="-150" width="300" height="300" fill="#E8F4FF"/>`
   + `<path d="M0 150 V20 M0 60 L-60 -10 M0 40 L55 -30 M-60 -10 L-90 -60 M-60 -10 L-40 -70 M55 -30 L30 -90 M55 -30 L95 -70 M0 20 L0 -80" stroke="#6E4628" stroke-width="16" fill="none" stroke-linecap="round"/></g>` + T(0, 205, "branches", 34, P.ink, { w: 600 });
 
 /* ---------------------------------------------------------------- THE RIDE: the drop and the vein world ---------------------------------------------------------------- */
 // the drop: a clear bubble-car; the trio inside, facing the way it goes (dir 1 = right); cast = which buddies ride in it
 function dropCar(t, x, y, r, cast = ["momo", "basil", "pip"], dir = 1, o = {}) { const id = "dc" + Math.round(x) + Math.round(y) + cast.join("").length;
-  const xs = cast.length === 1 ? [0] : cast.length === 2 ? [-.33, .33] : [-.52, 0, .52], h = r * (cast.length === 1 ? 1.25 : 1.0);
+  const xs = cast.length === 1 ? [0] : cast.length === 2 ? [-.4, .4] : [-.6, 0, .6], h = r * (cast.length === 1 ? 1.25 : cast.length === 2 ? .9 : .74);   // spaced so no face sits behind another
   let inn = ""; cast.forEach((w, i) => { inn += stageCast(w, x + xs[i] * r, y + r * .62, h * (w === "basil" ? 1.06 : 1), t, { flip: dir < 0, poses: o.poses && o.poses[w] ? o.poses[w] : [[0, "sit"]], look: 3 * dir, shadow: false }); });
   return `<ellipse cx="${n2(x)}" cy="${n2(y + r * .98)}" rx="${n2(r * .8)}" ry="${n2(r * .12)}" fill="#0B3A2A" opacity=".25" filter="url(#b4)"/>`
     + `<clipPath id="${id}"><circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(r)}"/></clipPath><circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(r)}" fill="#DFF4FF" opacity=".55"/><g clip-path="url(#${id})">${inn}</g>`
@@ -81,7 +83,8 @@ function tunnelBG(t) { let s = `<defs><radialGradient id="tnG" cx=".5" cy=".46" 
   for (let i = 0; i < 9; i++) { const k = Math.pow(.72, i), ph = (t * .6) % 1; s += `<ellipse cx="960" cy="500" rx="${n2(1150 * k * (1 + .18 * ph))}" ry="${n2(700 * k * (1 + .18 * ph))}" fill="none" stroke="#C8F08A" stroke-width="${n2(18 * k)}" opacity="${n2(.55 * (1 - i / 10))}"/>`; }
   return s + `<path d="M0 1080 Q960 820 1920 1080" fill="#2F6B22" opacity=".35"/>`; }
 // the leaf blade seen from above: a green field, a wide pale main vein across it, side veins branching off
-function veinField(o = {}) { let s = `<defs><linearGradient id="vfG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4FA23A"/><stop offset=".5" stop-color="#6CBF46"/><stop offset="1" stop-color="#3F8F2E"/></linearGradient></defs><rect width="1920" height="1080" fill="url(#vfG)"/>`;
+function veinField(o = {}) { const dk = o.loop;   /* the fork is deeper in the leaf: a darker field (a clearly new picture) */
+  let s = `<defs><linearGradient id="vfG${dk ? "d" : ""}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${dk ? "#245E1E" : "#4FA23A"}"/><stop offset=".5" stop-color="${dk ? "#2F7428" : "#6CBF46"}"/><stop offset="1" stop-color="${dk ? "#1C4A17" : "#3F8F2E"}"/></linearGradient></defs><rect width="1920" height="1080" fill="url(#vfG${dk ? "d" : ""})"/>`;
   for (let i = 0; i < 26; i++) { const x = hash(i, 3) * 1920, y = hash(i, 7) * 1080; s += `<circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(30 + 40 * hash(i, 9))}" fill="#9BE06A" opacity=".12"/>`; }
   const side = (x0, y0, dx, dy, w) => `<path d="M${x0} ${y0} q${dx * .5} ${dy * .2} ${dx} ${dy}" stroke="#B9F08A" stroke-width="${w}" fill="none" stroke-linecap="round" opacity=".9"/><path d="M${x0} ${y0} q${dx * .5} ${dy * .2} ${dx} ${dy}" stroke="#E6FFC8" stroke-width="${w * .45}" fill="none" stroke-linecap="round"/>`;
   if (o.main) { for (const [x, sg] of [[300, -1], [620, 1], [940, -1], [1260, 1], [1580, -1]]) s += side(x, 560, 320, sg * 420, 34);
@@ -132,8 +135,8 @@ const SH_RIDE = () => [
       return veinField({ branch: 1 }) + dropCar(t, x, y, r) + stationSign(t, LA("r106") + .3, 420, 860, "SMALLER VEINS", "narrower and narrower") + HUD(t); } },
   { t0: gapCut("r106", "r107"), kind: "WIDE", subj: ["drop-split"], scene: "ride", label: "WIDE: the drop splits at a fork, the paths join again (BLOOP!)",
     render: (t) => { const t0 = LA("r107") - .3, tj = MK("join"), u = clamp((t - t0) / (tj + .3 - t0)); let s = veinField({ loop: 1 });
-      if (u <= 0) s += dropCar(t, 380, 560, 92); else if (u < 1) { const [ax, ay] = loopPt(u, 1), [bx, by] = loopPt(u, -1); s += dropCar(t, ax, ay, 78, ["momo", "basil"]) + dropCar(t, bx, by, 64, ["pip"]); }
-      else s += dropCar(t, lerp(1360, 1600, clamp((t - tj - .3) / 2)), 560, 92);
+      if (u <= .14) s += dropCar(t, u <= 0 ? 380 : loopPt(u, 0)[0], 560, 125); else if (u < .86) {   /* one drop until the two paths have pulled apart (no rider ever behind another) */ const [ax, ay] = loopPt(u, 1), [bx, by] = loopPt(u, -1); s += dropCar(t, ax, ay, 78, ["momo", "basil"]) + dropCar(t, bx, by, 64, ["pip"]); }
+      else s += dropCar(t, u < 1 ? loopPt(u, 0)[0] : lerp(1360, 1600, clamp((t - tj - .3) / 2)), 560, 125);
       return s + sfxWord(t, tj + .32, 1360, 300, "BLOOP!", { size: 80, d: .8, rot: 6 }) + say("r107", 560, 170, t, { maxW: 700 }) + say("r108", 1500, 860, t) + HUD(t); } },
   { t0: gapCut("r108", "r109"), kind: "WIDE", subj: ["net"], scene: "ride", label: "WIDE: the view rises: the whole web glows like a net", render: (t) => netView(t, LA("r109")) + HUD(t) },
   /* POP! back to full size at the desk */
@@ -143,6 +146,6 @@ const SH_RIDE = () => [
     render: (t) => { const tk = MK("netv") - .2; return plainBackdrop() + leafAt(700, 560, 2.8, -10, { id: "nl", glow: .6, hi: { small: 1 } }) + LAB(partTag(t, tk, 1480, 860, "NET VEINS", "split and join, like a net", "#A66A00", 1100, 560)) + kwChip(t, tk + .3, 1480, 720) + HUD(t); } },
 ];
 // inside the drop (the MEDIUM): the drop big at the stalk's cut end, the tunnel mouth beyond
-const rideInDrop = (t, still) => tunnelBG(still ? 0 : t) + dropCar(t, 900, 600, 430, ["momo", "basil", "pip"], 1, { poses: { pip: [[0, "surprised"]], momo: [[0, "surprised"]] } });
+const rideInDrop = (t, still) => stageBG("vd3", [LEAFDESK[0] - 70, LEAFDESK[1] - 20], 3.2, [960, 600], { blur: 6 }) + dropCar(t, 900, 600, 430, ["momo", "basil", "pip"], 1, { poses: { pip: [[0, "surprised"]], momo: [[0, "surprised"]] } });
 // the front of the drop, close: Basil and Momo (the main vein rushing past)
 const rideFront = (t) => veinField({ main: 1 }) + `<g opacity=".5">${[0, 1, 2, 3, 4].map((i) => `<path d="M${n2(((i * 430 - t * 900) % 2200 + 2200) % 2200 - 200)} ${300 + i * 110} h160" stroke="#fff" stroke-width="10" stroke-linecap="round"/>`).join("")}</g>` + dropCar(t, 960, 640, 560, ["momo", "basil"], 1, { poses: { momo: [[0, "cheer"], [LB("r105") - .3, "sit"]] } });

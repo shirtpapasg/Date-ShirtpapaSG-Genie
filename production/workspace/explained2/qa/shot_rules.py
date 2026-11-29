@@ -157,6 +157,11 @@ for k in list(cur_a): close_run(k, cur_a.pop(k))
 for (sh, who), a0, a1, pose in frozen: fail('+', f"shot {sh}: {who} frozen {a1 - a0:.1f} s ({a0:.2f}-{a1:.2f}, {pose})"); P(f"  FAIL shot {sh}: {who} frozen (same pixels) {a1 - a0:.1f} s, {a0:.2f}-{a1:.2f} ({pose})")
 for (sh, who), a0, a1, pose in armup: fail('+', f"shot {sh}: {who} raised arm still {a1 - a0:.1f} s ({pose})"); P(f"  FAIL shot {sh}: {who} raised arm without motion {a1 - a0:.1f} s, {a0:.2f}-{a1:.2f} ({pose})")
 if not frozen and not armup: P('  ok: every character on screen keeps moving (no frozen pose over 1.0 s, no still raised arm over 1.5 s)')
+# (+) GLITCH'S EYES (teacher, 29 Nov 2026: "fix the eyes"): nothing in his screen readout may cover his screen eyes (a face like any other)
+P("\n(+) GLITCH's screen eyes never covered by his screen readout")
+ge = [(smp['t'], smp['shot'], g[4]) for smp in S for g in smp.get('geyes', []) if g[4] > .02]
+if ge: fail('+', f"GLITCH's eyes covered in {len(ge)} samples (e.g. shot {ge[0][1]} at {ge[0][0]:.2f}, {ge[0][2] * 100:.0f} %)"); P(f"  FAIL GLITCH's eyes covered in {len(ge)} samples, e.g. shot {ge[0][1]} at {ge[0][0]:.2f} ({ge[0][2] * 100:.0f} % of the eye area)")
+else: P(f"  ok: his eyes are clear in all {sum(len(smp.get('geyes', [])) for smp in S)} samples where he is on screen")
 # (+) scenes open on a wide
 P('\n(+) every scene opens on its WIDE (or a full-frame INS / CARD)')
 seen = set()

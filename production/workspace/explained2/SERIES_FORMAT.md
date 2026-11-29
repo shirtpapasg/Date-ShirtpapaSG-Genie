@@ -594,7 +594,10 @@ directing who to direct the user's direction to. And it makes it super low quali
   hat, bubble and sound-word wholly inside the frame (entrances listed apart; close-up headroom reported), (iv) the speaking character in the
   shot, (v) no shot over 10 s, (vi) moves <= 2, plus scenes opening on a wide, GLITCH >= 60 px from every buddy, and **no frozen pose**: no character on screen shows the same painting at the
   same screen transform (the same pixels) for more than 1.0 s, and no raised-arm pose (waving, cheer) is held more than 1.5 s without its body
-  rocking (rotation range under 1.5 deg). Then `qa/hold_check.py`,
+  rocking (rotation range under 1.5 deg).
+  **GLITCH's screen eyes are a face** (teacher, 2026-11-29: "fix the eyes"): his screen readouts (scan results, OWNER, meters) go in the header
+  row or the bottom panel row, never over his eyes; `ep2art.js` marks the eyes (`data-geyes`) and the readout (`data-gscr`), and
+  `qa/shot_rules.py` fails any overlap. Then `qa/hold_check.py`,
   `qa/camera_motion_check.py` and `qa/face_cover_scan.js` on the video, and `qa/stage_cut_sheet.py` (the frame before and after every cut
   with the line timing around it) for the review.
 - *The crop director (P4 EP1 v4 / EP2 v5 / EP3 v3, retired 29 Nov 2026), for the record:* `camprobe.js` recorded the base staging's camera;

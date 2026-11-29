@@ -20,10 +20,13 @@ const glitchAt = (t, x, y, k, o = {}) => TF(x, y + 3 * k * Math.sin(t * 2.7), o.
 const waveOnce = (t0, d = 1.35) => [[t0, "waving"], [t0 + d, "sit"]];
 const LOGO = (t) => logo(t);
 // his screen fills in as he reads: GREEN · BIG · MANGO TREE (each as he says it)
+// his screen while he reads (teacher, 29 Nov: "fix the eyes": the readout never covers his eyes): the header LEAF RETURN SERVICE on top, his
+// eyes free in the middle, the readout on the BOTTOM panel row only: "COLOUR: GREEN" -> "GREEN · BIG" -> "OWNER: MANGO TREE"
 const scrRead1 = (t) => { const w = W1("g001"); let s = scrLRS();
-  if (t >= w[0].a) s += `<rect x=".12" y=".33" width=".2" height=".14" rx=".03" fill="#4FA23A" stroke="#0E3A3A" stroke-width=".012"/>`;
-  if (t >= w[1].a) s += `<rect x=".68" y=".36" width=".22" height=".08" rx=".01" fill="#F2C94C" stroke="#0E3A3A" stroke-width=".01"/>`;
-  if (t >= w[2].a) s += scrOwner("MANGO TREE"); return s; };
+  if (t >= w[2].a) return s + scrOwner("MANGO TREE");
+  if (t >= w[0].a) s += scrBox(.72, .2) + `<rect x=".14" y=".775" width=".09" height=".09" rx=".015" fill="#4FA23A" stroke="#9FFFE0" stroke-width=".008"/>` + scrTxt(.845, t >= w[1].a ? "GREEN · BIG" : "COLOUR: GREEN", .068)
+    + (t >= w[1].a ? `<rect x=".78" y=".8" width=".1" height=".04" rx=".01" fill="#F2C94C"/>` : "");
+  return s; };
 // the mystery leaf taped onto the mango trunk (world coordinates; on = 0..1 the slap; off = 0..1 the peel)
 const tapedOn = (t, on, off) => { if (on <= 0 || off >= 1) return ""; const k = lerp(1.25, 1, eo(on)), dy = 60 * eo(off);
   return OP(1 - off, TF(TRUNK[0] + 10, TRUNK[1] + dy, .62 * k, `<g transform="rotate(-62) translate(-40 0)">${hibLeaf({ id: "tk" })}</g>` + (off < .3 ? tapeX(-4, -20, 1.3, 20) + tapeX(70, -120, 1.1, -14) : ""))); };
@@ -106,7 +109,7 @@ const SH_PICK = () => [
     render: (t) => bg("stage") + stageQ(t, "THE BIG QUESTION") + stageCast("momo", 560, 1040, 400, t, { poses: [[0, "thinking"]], look: 3 }) + stageCast("pip", 960, 1040, 390, t, { poses: [[0, "thinking"]] }) + stageCast("basil", 1360, 1040, 400, t, { flip: true, poses: [[0, "thinking"]], look: -3 }) + HUD(t) },
   /* P2 INSERT: the three cards pop as Heart names them */
   { t0: gapCut("l101", "l102"), kind: "INS", subj: ["cards"], scene: "pick", label: "INSERT: the three cards (colour, size, parts)",
-    render: (t) => bg("stage") + stageQ(t, "What can tell two leaves apart?") + cards3(t, [480, 960, 1440], 600, .95, { tin: [MK("c1") - .1, MK("c2") - .1, MK("c3") - .1] }) + HUD(t) },
+    render: (t) => bg("daystage") + stageQ(t, "What can tell two leaves apart?") + cards3(t, [480, 960, 1440], 600, .95, { tin: [MK("c1") - .1, MK("c2") - .1, MK("c3") - .1] }) + HUD(t) },
   /* P3 MEDIUM: the trio turn to the viewer; the YOU hand counts one, two, three */
   { t0: gapCut("l102", "l103"), kind: "MED", subj: ["basil", "momo", "pip"], scene: "pick", label: "MEDIUM: the trio to the viewer; the YOU hand counts",
     render: (t) => bg("stage") + stageCast("momo", 330, 1330, 760, t, { poses: [[0, "sit"]], look: 3 }) + stageCast("pip", 900, 1330, 740, t, { poses: [[0, "sit"]] }) + stageCast("basil", 1400, 1330, 760, t, { flip: true, poses: [[0, "sit"]], look: -3 })

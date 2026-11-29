@@ -109,7 +109,9 @@ function glitchV3(t, o = {}) { if (!GM) return "";
   if (!painted) S += `<use href="#s_${pre}screen"/>` + `<g>${o.mirror && typeof unflipText === "function" ? unflipText(glitchFace(face, scr.x, scr.y, scr.w, scr.h, t, { mouth: talk })) : glitchFace(face, scr.x, scr.y, scr.w, scr.h, t, { mouth: talk })}</g>`   /* P4 EP3 v2: his "?" never reads mirrored */;
   S += `<rect x="${scr.x + 6}" y="${scr.y + 6}" width="${scr.w - 12}" height="${scr.h - 12}" rx="30" fill="#E8FFD8" opacity="${n2(.08 * gl)}"/>`;
   if (o.dim) S += `<rect x="${scr.x}" y="${scr.y}" width="${scr.w}" height="${scr.h}" rx="34" fill="#0B1A2A" opacity="${n2(o.dim * .35)}"/>`;
-  if (o.scr) S += `<g transform="translate(${scr.x} ${scr.y}) scale(${scr.w} ${scr.h})${o.mirror ? " translate(.5 0) scale(-1 1) translate(-.5 0)" : ""}">${o.scr}</g>`;
+  if (o.scr) S += `<g data-gscr="1" transform="translate(${scr.x} ${scr.y}) scale(${scr.w} ${scr.h})${o.mirror ? " translate(.5 0) scale(-1 1) translate(-.5 0)" : ""}">${o.scr}</g>`;   /* P4 EP3 Explained (teacher, 29 Nov: "fix the eyes"): his screen readout is marked for the eyes check */
+  { const ex = scr.w * .22, er = scr.w * .075, cx = scr.x + scr.w / 2, ey = scr.y + scr.h * .44;   // his two screen eyes (glitchFace's geometry): a face for the checks
+    S += `<rect data-geyes="1" x="${n2(cx - ex - er * 1.3)}" y="${n2(ey - er * 1.5)}" width="${n2(2 * (ex + er * 1.3))}" height="${n2(er * 3)}" fill="none" stroke="none"/>`; }
   L += S + glitchFaceBox(scr.x, scr.y, scr.w, scr.h);
   // the GLITCH stutter (his signature): horizontal bands of his own picture jump sideways; silver / teal / white tints in at most 3 windows a second
   if (o.stutter && t >= o.stutter[0] && t < o.stutter[1]) { const fr = Math.floor(t * 30), u = t - o.stutter[0], bh = (P_ ? P_.h : GM.h) / 7, id = "gs" + pose + fr;

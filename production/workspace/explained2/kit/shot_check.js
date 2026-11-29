@@ -50,7 +50,13 @@ const [dir0 = '.', out = 'out/shot_census.json', stepS = '.1', PART = '1'] = pro
     for (const f of dyn.querySelectorAll('[data-face]')) { const who = f.getAttribute('data-face'); if (who === 'glitch' || vis(f) < .3) continue; const R = f.getBoundingClientRect(); if (R.width > 2) merge(who, 'head', R4(R)); }
     const bub = []; for (const g of dyn.querySelectorAll('[data-bub]')) { if (vis(g) < .3) continue; const R = g.getBoundingClientRect(); if (R.width > 4) bub.push([g.getAttribute('data-bub'), ...R4(R)]); }
     const sfx = []; for (const g of dyn.querySelectorAll('[data-sfx]')) { const tx = g.querySelector('text'); if (!tx || vis(tx) < .3) continue; const R = g.getBoundingClientRect(); if (R.width > 4) sfx.push([g.getAttribute('data-sfx'), ...R4(R)]); }
+    // GLITCH's screen eyes are a face (teacher, 29 Nov: "fix the eyes"): anything in his screen readout (data-gscr) that overlaps them
+    const geyes = []; for (const e of dyn.querySelectorAll('[data-geyes]')) { if (vis(e) < .3) continue; const E = e.getBoundingClientRect(); if (E.width < 2) continue; let cov = 0;
+      const g = e.parentNode.querySelector('[data-gscr]');
+      if (g) for (const q of g.querySelectorAll('rect, path, text, circle, ellipse')) { const Q = q.getBoundingClientRect(); const ix = Math.max(0, Math.min(E.right, Q.right) - Math.max(E.left, Q.left)), iy = Math.max(0, Math.min(E.bottom, Q.bottom) - Math.max(E.top, Q.top));
+        if (ix * iy > 0 && !(q.tagName === 'rect' && Q.width > E.width * 1.5 && Q.height > E.height * 1.5 && q.getAttribute('opacity') && +q.getAttribute('opacity') < .2)) cov = Math.max(cov, ix * iy / (E.width * E.height)); }
+      geyes.push([...R4(E), +cov.toFixed(3)]); }
     const lab = []; for (const g of dyn.querySelectorAll('[data-lab]')) { if (vis(g) < .3) continue; const R = g.getBoundingClientRect(); if (R.width > 4) lab.push(R4(R)); }
-    return { t, shot: sh ? +sh.getAttribute('data-shot') : 0, kind: sh ? sh.getAttribute('data-kind') : '', chars, bub, sfx, lab }; }), ts.slice(i, i + 50)));
+    return { t, shot: sh ? +sh.getAttribute('data-shot') : 0, kind: sh ? sh.getAttribute('data-kind') : '', chars, bub, sfx, lab, geyes }; }), ts.slice(i, i + 50)));
   fs.writeFileSync(path.resolve(out), JSON.stringify({ shots, END, samples, errors: errs.slice(0, 20) }));
   console.log(samples.length, 'samples,', shots.length, 'shots,', errs.length, 'page errors'); await b.close(); })();

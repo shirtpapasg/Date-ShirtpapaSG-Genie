@@ -1,4 +1,6 @@
-/dev/shm/p4ep03ex/p4ep03_ex_test.mp4: 94 frames at 4 fps (23.5 s); 8 picture changes; mean hold 2.6 s
-longest hold: 5.50 s (17.75 - 23.25)
-top 8 holds: 5.5 s @ 17.8, 4.0 s @ 4.8, 2.8 s @ 10.0, 2.8 s @ 15.0, 2.2 s @ 12.8, 2.0 s @ 0.0, 1.8 s @ 2.0, 1.2 s @ 8.8
-holds over 10 s: 0
+/dev/shm/p4ep03ex/p4ep03_ex.mp4: 1002 frames at 4 fps (250.5 s); 92 picture changes; mean hold 2.7 s
+longest hold: 10.75 s (152.75 - 163.50)
+top 8 holds: 10.8 s @ 152.8, 10.5 s @ 70.2, 8.0 s @ 98.8, 7.2 s @ 32.2, 7.0 s @ 118.8, 7.0 s @ 187.0, 6.2 s @ 207.8, 5.8 s @ 53.5
+holds over 10 s: 2
+    70.25 -   80.75  (10.5 s)
+   152.75 -  163.50  (10.8 s)
