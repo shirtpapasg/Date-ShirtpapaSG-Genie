@@ -57,6 +57,11 @@ const P4 = {
     cuts: { tank: `TF(960, 1000, 1.25, tankE8(1.3, { cup: true, airLit: .55, stand: false }))` },
     layers: [{ cut: 'tank', x: 545, y: 266, h: 458, line: '#fff', lw: 8, glow: INK }],
     words: W2('IS AIR', 'MATTER?', { s2: 140 }) },
+  p4ep09ex: { buddy: 'basil_v2_surprised',
+    bg: { c: ['#FFE1E1', '#FF3B3B', '#7A0F1C'], at: [860, 430], rays: .22 },
+    cuts: { syr: `syrHand(1.3, 1000, 380, 1.2, 0) + syrHand(1.3, 1000, 720, 1.2, 0, { water: true })` },
+    layers: [{ cut: 'syr', x: 520, y: 300, w: 740, line: '#fff', lw: 8, glow: INK }],
+    words: W2('WHICH ONE', 'SQUASHES?', { s1: 108, s2: 128 }) },
 };
 const OUT = (ep) => `${ep}/thumb_buddy.jpg`, OLD = (ep) => `${ep}/thumb_ex.jpg`;
 // register each entry with thumb_v2.js under its folder name
