@@ -9,3 +9,6 @@ OK: the vault's `Plans/videos/P4-new/p4_ep03_explained_outline.md`. **Paused unt
   hibiscus match, the words card and the P3 close are added (outline).
 - Engine and files copied from `../p4ep03v4/` (the staged-shot test: `s1.js` there is the model for the shot lists); `out` and `voice` are
   RAM symlinks.
+- **29 Nov, later:** l101 is now "Here's the big question." and a106 "Detective Basil reads every part." (no "case"); the aligner has
+  EXTRA entries for "un-shrink" and "wheee" (spellings for alignment only; the spoken words unchanged): r102 and r105 now align word by
+  word. A container restart wiped /dev/shm: all 41 lines were re-recorded (all aligned); timeline 2:47.8.
