@@ -27,7 +27,7 @@ function shotCube(t) { const c0 = MK("cube") - .1, s0 = gapCut("s104", "s105");
     + cubeCount(t, c0 + .6, 1460, 420, 24, 1.6, "outside squares: ") + chip(t, c0 + 1.0, 1460, 560, "6 faces × 4 squares", 44, "#fff") + LAB(TF(760, 130, 1, tpill(0, 0, "1 BIG CUBE", 54, "#fff", INK5, { w: 700 }))); }
 // 41: side by side: 1 BIG CUBE (24) vs 8 SMALL CUBES (48) (CHOP!)
 function shotCut(t) { const cu = MK("cut"), g = 70 * eio(clamp((t - cu) / .6)), co = MK("count") - .1;
-  return plainBackdrop({ c0: "#FFFBEF", c1: "#EADFC6" }) + divider + TF(480, 0, 1, cubeE6(0, 820, 200, 2)) + cubes8(1440, 900, 92, g)
+  return plainBackdrop({ c0: "#5B4A9E", c1: "#2A2266" }) + divider.replace(P.ink, "#fff") + TF(480, 0, 1, cubeE6(0, 820, 200, 2)) + cubes8(1440, 900, 92, g)
     + LAB(TF(480, 150, 1, tpill(0, 0, "1 BIG CUBE", 50, "#fff", INK5, { w: 700 }))) + LAB(TF(1440, 150, 1, tpill(0, 0, "8 SMALL CUBES", 50, "#fff", "#C4170F", { w: 700 })))
     + LAB(TF(480, 960, 1, tpill(0, 0, "24 squares", 50, P.sun, P.ink, { w: 700 }))) + cubeCount(t, co, 1440, 960, 48, 1.4, "", "#C4170F")
     + sfxWord(t, cu, 1440, 360, "CHOP!", { size: 96, d: .8, rot: 6, col: "#FFB347" }) + (t >= co ? "" : ""); }
@@ -60,7 +60,7 @@ const SH_ANSWER = () => [
   { t0: gapCut("a102", "a103"), kind: "WIDE", subj: ["score", "basil"], scene: "answer", label: "WIDE: the score: YOU +1, Basil +1",
     render: (t) => bg("stage") + stageCast("momo", 560, 1040, 400, t, { poses: [[0, "sit"]], look: 3 }) + stageCast("pip", 960, 1040, 390, t, { poses: [[0, "sit"]] }) + stageCast("basil", 1360, 1040, 400, t, { flip: true, achieved: true, poses: [[0, "sit"], [MK("coin"), "cheer"], [MK("coin") + 1.4, "sit"]], look: -3 }) + coin(t, MK("coin"), 1360, 360) + HUD(t) },
   { t0: gapCut("a103", "a104"), kind: "CU", subj: ["momo"], scene: "answer", label: "CLOSE-UP: Momo: so the stomach isn't the start! (surprised)",
-    render: (t) => bg("stage") + stageCast("momo", 1240, 1430, 1250, t, { look: -2, poses: [[0, "surprised"], [LB("a104") + .2, "sit"]] }) + say("a104", 600, 240, t) + HUD(t) },
+    render: (t) => bg("daystage") + stageCast("momo", 1240, 1430, 1250, t, { look: -2, poses: [[0, "surprised"], [LB("a104") + .2, "sit"]] }) + say("a104", 600, 240, t) + HUD(t) },
   { t0: gapCut("a104", "a105"), kind: "CU", subj: ["basil"], scene: "answer", label: "CLOSE-UP: Basil: mouth first. Obviously. (arms crossed)",
     render: (t) => sunburst(t) + stageCast("basil", 1150, 1310, 1150, t, { flip: true, poses: [[0, "sit"], [W1("a105")[2].a - .1, "arms_crossed"]], look: -2 }) + say("a105", 640, 260, t) + HUD(t) },
   { t0: gapCut("a105", "a106"), kind: "TWO", subj: ["momo", "pip"], scene: "answer", label: "TWO-SHOT: Momo chews her chicken rice, Pip gives a thumbs-up (MUNCH!)",

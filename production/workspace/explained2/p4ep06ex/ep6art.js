@@ -143,10 +143,10 @@ function gulletTube(t, o = {}) { const ry = o.ring === undefined ? -1 : o.ring, 
   for (const side of [-1, 1]) for (let i = 0; i < 8; i++) { const y = ((i * 150 + t * 160) % 1200) - 60; s += `<path d="M${n2(cx + side * (half + 40))} ${n2(y)} q${side * 60} 30 ${side * 140} 0" stroke="#F4A07A" stroke-width="8" fill="none" opacity=".6"/>`; }
   return s; }
 // the stomach from inside: a big chamber, folded walls, a pool of clear digestive juices that swirls and sloshes (CHURN!)
-function stomachRoom(t, o = {}) { const ch = o.churn === undefined ? 1 : o.churn, sl = Math.sin(t * 2.4) * 40 * ch;
+function stomachRoom(t, o = {}) { const ch = o.churn === undefined ? 1 : o.churn, sl = Math.sin(t * 2.4) * 40 * ch, lv = (o.level || 720) - 720;
   let s = `<rect width="1920" height="1080" fill="url(#e6StoRoom)"/>`;
   for (let i = 0; i < 7; i++) { const y = 120 + i * 70; s += `<path d="M-40 ${y} Q480 ${n2(y - 60 + 20 * Math.sin(t * 2 + i))} 960 ${y + 10} Q1440 ${n2(y + 70 + 20 * Math.sin(t * 2.3 + i))} 1960 ${y}" stroke="#C8583F" stroke-width="16" fill="none" opacity=".55" stroke-linecap="round"/><path d="M-40 ${y - 8} Q480 ${n2(y - 68 + 20 * Math.sin(t * 2 + i))} 960 ${y + 2} Q1440 ${n2(y + 62 + 20 * Math.sin(t * 2.3 + i))} 1960 ${y - 8}" stroke="#FFC6AE" stroke-width="5" fill="none" opacity=".5"/>`; }
-  s += `<path d="M-40 ${n2(720 + sl)} C400 ${n2(660 - sl)} 700 ${n2(700 - sl * .5)} 960 ${n2(720 + sl * .5)} S1600 ${n2(760 - sl)} 1960 ${n2(700 + sl)} V1120 H-40Z" fill="url(#e6Juice)" stroke="${SAL.stroke}" stroke-width="6" opacity=".95"/>`;
+  s += `<path d="M-40 ${n2(720 + lv + sl)} C400 ${n2(660 + lv - sl)} 700 ${n2(700 + lv - sl * .5)} 960 ${n2(720 + lv + sl * .5)} S1600 ${n2(760 + lv - sl)} 1960 ${n2(700 + lv + sl)} V1120 H-40Z" fill="url(#e6Juice)" stroke="${SAL.stroke}" stroke-width="6" opacity=".95"/>`;
   for (let i = 0; i < 5; i++) { const a = t * 1.6 * ch + i * 1.25, cx = 960 + 620 * Math.cos(a * .5 + i), cy = 900 + 90 * Math.sin(a); s += `<path d="M${n2(cx - 90)} ${n2(cy)} q45 -40 90 0 t90 0" stroke="#fff" stroke-width="7" fill="none" opacity=".75" stroke-linecap="round"/>`; }
   for (let i = 0; i < 12; i++) { const u = (t * .3 + hash(i, 4)) % 1, x = 100 + hash(i, 2) * 1720, y = 1060 - 330 * u; s += `<circle cx="${n2(x + 20 * Math.sin(t * 2 + i))}" cy="${n2(y)}" r="${n2(8 + 8 * hash(i, 6))}" fill="#fff" stroke="${SAL.stroke}" stroke-width="3" opacity="${n2(.8 * (1 - u))}"/>`; }
   return s; }
@@ -157,6 +157,12 @@ function bloodWall(t, y0 = 700) { let s = `<rect x="0" y="${y0}" width="1920" he
   let wall = ""; for (let x = 0; x < 1920; x += 120) wall += `<rect x="${x + 14}" y="${y0 - 16}" width="92" height="32" rx="14" fill="#F2A0AC" stroke="#9E1328" stroke-width="5"/>`;
   return s + wall; }
 // a red blood vessel seen as a horizontal tube (for the definition shot: the tiny bits ride away in it)
+// the stomach seen from above: the folded wall all round, the pool of clear juices swirling (CHURN!); the bite rides the swirl
+function stomachSwirl(t, o = {}) { const C = [960, 560]; let s = `<rect width="1920" height="1080" fill="#8E3424"/>`;
+  for (let i = 0; i < 9; i++) { const r = 900 - i * 40; s += `<ellipse cx="${C[0]}" cy="${C[1]}" rx="${r * 1.25}" ry="${r * .78}" fill="${i % 2 ? "#D0684C" : "#E88A6C"}"/>`; }
+  s += `<ellipse cx="${C[0]}" cy="${C[1]}" rx="700" ry="410" fill="#DFF3FB" stroke="${SAL.stroke}" stroke-width="8"/>`;
+  for (let k = 0; k < 5; k++) { let d = ""; for (let i = 0; i <= 40; i++) { const a = i / 40 * Math.PI * 1.6 + t * 2.2 + k * 1.26, r = 30 + i * 10; d += (i ? "L" : "M") + n2(C[0] + Math.cos(a) * r * 1.6) + " " + n2(C[1] + Math.sin(a) * r * .9); } s += `<path d="${d}" stroke="#fff" stroke-width="10" fill="none" opacity=".8" stroke-linecap="round"/><path d="${d}" stroke="${SAL.stroke}" stroke-width="3" fill="none" opacity=".5" transform="translate(0 6)"/>`; }
+  return s; }
 /* ---------------------------------------------------------------- the cube model ---------------------------------------------------------------- */
 // an isometric cube of side a at (x, y) (the near top corner's foot point = the bottom-front vertex), n x n squares on each visible face;
 // o.fill = [top, left, right] colours; o.trace = 0..1 red trace round the visible faces
@@ -173,7 +179,7 @@ function cubeE6(x, y, a, n = 2, o = {}) { const c = Math.cos(Math.PI / 6), s = .
 // (x, y) = the front-bottom vertex of the front cube; i goes back to the right, j back to the left, k up
 function cubes8(x, y, a, g, o = {}) { const c = Math.cos(Math.PI / 6), d = a + g, list = [];
   if (o.flat) { for (let r = 0; r < 2; r++) for (let q = 0; q < 4; q++) list.push({ i: 0, j: -r, k: 0, x: x + (q - 1.5) * a * 2.3 + (r ? a * .9 : 0), y: y - (1 - r) * a * 2.2 }); return list.map((p) => cubeE6(p.x, p.y, a, 1, { ...o, sw: o.sw || 5 })).join(""); }
-  for (const k of [0, 1]) for (const j of [0, 1]) for (const i of [0, 1]) list.push({ i, j, k, x: x + (i - j) * d * c, y: y - (i + j) * d * .5 - k * d * 1.7 });
+  for (const k of [0, 1]) for (const j of [0, 1]) for (const i of [0, 1]) list.push({ i, j, k, x: x + (i - j) * d * c, y: y - (i + j) * d * .5 - k * (a + g * 1.7) });
   list.sort((p, q) => ((q.i + q.j) - (p.i + p.j)) || (p.k - q.k));
   return list.map((p) => cubeE6(p.x, p.y, a, 1, { ...o, sw: o.sw || 5 })).join(""); }
 

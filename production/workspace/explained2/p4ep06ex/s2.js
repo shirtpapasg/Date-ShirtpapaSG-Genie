@@ -12,11 +12,11 @@ const ZC = [1.35, 960, 690];
 function deskSrc(t, o = {}) { const c = ZC, at = (p) => camPt(c, p);
   let s = `<g data-layer="bg">${CAM(bg("vd3"), c[0], c[1], c[2])}</g>`;
   { const [x, y] = at(BAS); s += stageCast("basil", x, y, BAS[2] * c[0], t, { flip: true, poses: o.bp || [[0, "pointing"]], look: -4 }); }
-  s += CAM(deskW(t) + deskSide(t, { ph: 1.1, open: 1 }) + (o.spoon ? TF(SPOON_W[0], SPOON_W[1], SPOON_W[2], `<circle cx="0" cy="-20" r="110" fill="#FFF6B0" opacity="${n2(.35 + .2 * Math.sin(t * 5))}" filter="url(#b22)"/>` + spoonE6(1)) : deskPlate(t)), c[0], c[1], c[2]);
+  s += CAM(deskW(t) + deskSide(t, { ph: 1.1, open: 1 }) + (o.spoon ? TF(SPOON_W[0], SPOON_W[1], SPOON_W[2], `<circle cx="0" cy="-20" r="95" fill="#FFF6B0" opacity="${n2(.55 + .25 * Math.sin(t * 5))}" filter="url(#b22)"/>` + spoonE6(1)) : deskPlate(t)), c[0], c[1], c[2]);
   { const [x, y] = at(MOM); s += stageCast("momo", x + 120, y, MOM[2] * c[0], t, { poses: o.mp || [[0, "pointing"]], look: 4 }); }
   { const [x, y] = at(PIP); s += stageCast("pip", x - 40, y, PIP[2] * c[0], t, { flip: true, poses: o.pp || [[0, "thinking"]], look: -4 }); }
   return s; }
-const SPOON_W = [1010, 776, .6];                                  // the spoon (with the glowing bite) on the desk, world
+const SPOON_W = [995, 792, .85];                                  // the spoon (with the glowing bite) on the desk, world
 // the model's mouth on the desk (world) -> screen through ZC: the point the ZOOM IN! dives into
 const deskMouth = () => camPt(ZC, [BDESK[0] + BDESK[2] * 110, BDESK[1] + BDESK[2] * -466]);
 // the big side view on a clean backdrop: the origin at (X, Y), scale K; the screen point of a local point
@@ -89,7 +89,7 @@ const SH_ZOOM = () => [
 
 /* ---------------------------------------------------------------- THE RIDE ---------------------------------------------------------------- */
 // on the bite in the mouth (the medium shots): the mouth behind, blurred; the bite big with the trio in it
-const onBite = (t, bgf, o = {}) => `<g filter="url(#stB6)">${bgf(t)}</g>` + biteE6(t, o.x || 900, o.y || 760, o.r || 360, o.cast || ["momo", "basil", "pip"], { poses: o.poses || { pip: [[0, "surprised"]], momo: [[0, "surprised"]] }, dir: o.dir });
+const onBite = (t, bgf, o = {}) => `<g filter="url(#stB6)">${bgf(t)}</g><rect width="1920" height="1080" fill="#3A0610" opacity=".5"/>` + biteE6(t, o.x || 900, o.y || 760, o.r || 360, o.cast || ["momo", "basil", "pip"], { poses: o.poses || { pip: [[0, "surprised"]], momo: [[0, "surprised"]] }, dir: o.dir });
 const sign6 = (t, t0, x, y, title, line) => signE5(t, t0, x, y, title, line);
 // 26: inside the mouth: the tongue rolls the bite back to the throat and it drops in (GULP!)
 function shotTongueRoll(t) { const sw = MK("swallow"), pu = MK("pushes"), u = clamp((t - pu + .4) / (sw - pu + .3)), x = lerp(1380, 330, eio(u)), y = lerp(560, 520, u) + (t > sw ? 500 * ei(clamp((t - sw) / .6)) : 0);
@@ -105,8 +105,8 @@ function shotDrop(t) { const t0 = LA("r107") - .2, u = clamp((t - t0) / .9), y =
   return s + sfxWord(t, t0 + .9, 1220, 330, "SPLOOSH!", { size: 80, d: .9, rot: 6, col: "#9FD8FF" }) + sign6(t, LA("r107") + .1, 470, 170, "STOMACH", ""); }
 // 33: the bite breaks into smaller bits round the trio (digestion continues)
 function shotBreak(t) { const t0 = MK("continues") - .3, u = clamp((t - t0) / 1.2);
-  let s = stomachRoom(t); for (let i = 0; i < 7; i++) { const a = i / 7 * Math.PI * 2 + t * .4, r = 160 + 300 * eo(u), x = 960 + Math.cos(a) * r * 1.4, y = 640 + Math.sin(a) * r * .45; if (u > .02) s += bolusE6(x, y, lerp(1.4, 1.0, u), t); }
-  return s + biteE6(t, 960, 640, lerp(170, 130, u), ["momo", "basil", "pip"], { poses: { momo: [[0, "surprised"]], pip: [[0, "sit"]], basil: [[0, "sit"]] } })
+  let s = stomachRoom(t, { level: 330 }); for (let i = 0; i < 7; i++) { const a = i / 7 * Math.PI * 2 + t * .4, r = 160 + 300 * eo(u), x = 960 + Math.cos(a) * r * 1.4, y = 560 + Math.sin(a) * r * .55; if (u > .02) s += bolusE6(x, y, lerp(1.4, 1.0, u), t); }
+  return s + biteE6(t, 960, 470, lerp(170, 130, u), ["momo", "basil", "pip"], { poses: { momo: [[0, "surprised"]], pip: [[0, "sit"]], basil: [[0, "sit"]] } })
     + chip(t, MK("continues") - .1, 960, 150, "digestion continues here", 46, "#fff") + chip(t, MK("more") - .2, 960, 960, "broken down even more", 46); }
 const SH_RIDE = () => [
   /* 24 WIDE (the ride opens on its wide): the trio at the desk, the spoon with a glowing bite of chicken rice */
@@ -128,9 +128,9 @@ const SH_RIDE = () => [
         + chip(t, MK("nodig") - .1, 420, 860, "no digestion here", 46) + HUD(t); } },
   { t0: gapCut("r106", "r107"), kind: "WIDE", subj: ["stomach-drop"], scene: "ride", label: "WIDE: the bite drops into the stomach (SPLOOSH!)", render: (t) => shotDrop(t) + HUD(t) },
   { t0: gapCut("r107", "r108"), kind: "MED", subj: ["momo", "basil", "pip"], scene: "ride", label: "MEDIUM: on the bite, churning (Momo: like a washing machine!)",
-    render: (t) => { const r = 7 * Math.sin(t * 2.6); return `<g filter="url(#stB6)">${stomachRoom(t, { churn: 1.6 })}</g>` + `<g transform="rotate(${n2(r)} 900 760)">${biteE6(t, 900, 760, 360, ["momo", "basil", "pip"], { poses: { momo: [[0, "surprised"], [LB("r108") + .05, "cheer"], [LB("r108") + 1.3, "sit"]], pip: [[0, "surprised"]], basil: [[0, "surprised"]] } })}</g>` + say("r108", 1500, 200, t) + HUD(t); } },
+    render: (t) => { const r = 7 * Math.sin(t * 2.6); return `<g filter="url(#stB6)">${stomachRoom(t, { churn: 1.6 })}</g><rect width="1920" height="1080" fill="#3A0610" opacity=".5"/>` + `<g transform="rotate(${n2(r)} 900 760)">${biteE6(t, 900, 760, 360, ["momo", "basil", "pip"], { poses: { momo: [[0, "surprised"], [LB("r108") + .05, "cheer"], [LB("r108") + 1.3, "sit"]], pip: [[0, "surprised"]], basil: [[0, "surprised"]] } })}</g>` + say("r108", 1500, 200, t) + HUD(t); } },
   { t0: gapCut("r108", "r109"), kind: "WIDE", subj: ["stomach-churn"], scene: "ride", label: "WIDE: the stomach churns; clear digestive juices swirl (CHURN!)",
-    render: (t) => { const a = t * 1.2; return stomachRoom(t, { churn: 1.8 }) + biteE6(t, 960 + 260 * Math.cos(a), 700 + 60 * Math.sin(a), 130, ["momo", "basil", "pip"]) + sfxWord(t, LA("r109") + .1, 1500, 260, "CHURN!", { size: 96, d: .9, rot: -6, col: "#FFB347" })
+    render: (t) => { const a = t * 2.2; return stomachSwirl(t) + biteE6(t, 960 + 420 * Math.cos(a), 600 + 230 * Math.sin(a), 120, ["momo", "basil", "pip"]) + sfxWord(t, LA("r109") + .1, 1500, 260, "CHURN!", { size: 96, d: .9, rot: -6, col: "#FFB347" })
       + chip(t, MK("smix") - .1, 420, 200, "mixes the food", 46, "#fff") + chip(t, MK("juices") - .1, 420, 320, "with digestive juices", 46, "#fff", "#1D5E93") + HUD(t); } },
   { t0: gapCut("r109", "r110"), kind: "WIDE", subj: ["stomach-break"], scene: "ride", label: "WIDE: the bite breaks into smaller bits round the trio", render: (t) => shotBreak(t) + HUD(t) },
   { t0: gapCut("r110", "r111"), kind: "MED", subj: ["momo", "basil", "pip"], scene: "ride", label: "MEDIUM: on a smaller bit (Pip: and after the stomach?)",
