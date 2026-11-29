@@ -18,6 +18,9 @@ const glitchAt = (t, x, y, k, o = {}) => TF(x, y + 3 * k * Math.sin(t * 2.7), o.
 // A WAVE THAT MOVES (the teacher, 29 Nov: "the pet buddies are raising their hands for so long without moving"): the paw goes up, the body
 // rocks side to side 2-3 times (about 0.45 s a swing; lib.js buddy0's waving rock), then the arm comes down. Never a raised arm held still.
 const waveOnce = (t0, d = 1.35) => [[t0, "waving"], [t0 + d, "sit"]];
+// Basil's painted deerstalker poses (the teacher, 29 Nov 2026: basil_det_*): a wave or a cheer ALTERNATES with his happy pose, 2-3 swings of
+// about 0.4 s, then the arm comes down (no raised paw is ever held still)
+const detSwing = (t0, up = "det_wave", n = 3, step = .42, end = "sit") => { const P = []; for (let i = 0; i < n; i++) P.push([t0 + 2 * i * step, up], [t0 + (2 * i + 1) * step, "det_happy"]); P.push([t0 + 2 * n * step, end]); return P; };
 const LOGO = (t) => logo(t);
 // his screen fills in as he reads: GREEN · BIG · MANGO TREE (each as he says it)
 // his screen while he reads (teacher, 29 Nov: "fix the eyes": the readout never covers his eyes): the header LEAF RETURN SERVICE on top, his
@@ -32,7 +35,7 @@ const tapedOn = (t, on, off) => { if (on <= 0 || off >= 1) return ""; const k = 
   return OP(1 - off, TF(TRUNK[0] + 10, TRUNK[1] + dy, .62 * k, `<g transform="rotate(-62) translate(-40 0)">${hibLeaf({ id: "tk" })}</g>` + (off < .3 ? tapeX(-4, -20, 1.3, 20) + tapeX(70, -120, 1.1, -14) : ""))); };
 const worldW = (t, c, who) => { const at = (p) => camPt(c, p);
   let s = `<g data-layer="bg">${CAM(bg("vd3"), c[0], c[1], c[2])}</g>`;
-  if (who.includes("basil")) { const [x, y] = at(BAS); s += stageCast("basil", x, y, BAS[2] * c[0], t, { flip: true, poses: [[0, "sit"]], look: -4 }); }
+  if (who.includes("basil")) { const [x, y] = at(BAS); s += stageCast("basil", x, y, BAS[2] * c[0], t, { flip: true, poses: [[0, "sit"], [WA2("h002") + .2, "det_think"]], look: -4 }); }
   s += CAM(deskW(t) + deskLeaf(), c[0], c[1], c[2]);
   if (who.includes("momo")) { const [x, y] = at(MOM); s += stageCast("momo", x, y, MOM[2] * c[0], t, { poses: [[0, "sit"]], look: 6 }); }
   if (who.includes("pip")) { const [x, y] = at(PIP); s += stageCast("pip", x, y, PIP[2] * c[0], t, { flip: true, poses: [[0, "sit"]], look: -6 }); }
@@ -64,6 +67,9 @@ const SH_OPEN = () => [
   { t0: gapCut("g001", "g002", .15), kind: "INS", subj: ["trunk"], scene: "hook", label: "INSERT: the leaf taped onto the mango tree (SKRITCH!)",
     render: (t) => stageBG("vd3", [150, 330], 2.4, [900, 600], { world: () => tapedOn(t, clamp((t - MK("tape") - .15) / .18), 0) })
       + sfxWord(t, MK("tape") + .3, 1400, 330, "SKRITCH!", { size: 92, d: .85, rot: 7 }) + LOGO(t) },
+  /* 5b REACTION (silent, a quick cut on the SKRITCH!): Basil, shocked (the teacher's painted pose) */
+  { t0: MK("tape") + .72, kind: "REACT", subj: ["basil"], scene: "hook", label: "REACTION: Basil, shocked (the tape)",
+    render: (t) => stageBG("vd3", [1170, 720], 2.0, [960, 540], { blur: 4 }) + stageCast("basil", 1000, 1400, 1000, t, { flip: true, nofx: true, poses: [[0, "det_shocked"]], look: -2 }) + LOGO(t) },
   /* 6 CLOSE-UP: Pip, careful and polite */
   { t0: gapCut("g001", "g002", .9), kind: "CU", subj: ["pip"], scene: "hook", label: "CLOSE-UP: Pip: you can't just tape it on!",
     render: (t) => stageBG("vd3", [1500, 760], 2.0, [960, 540], { blur: 4 }) + stageCast("pip", 900, 1340, 1220, t, { flip: true, poses: [[0, "sit"]], look: -2 }) + say("g002", 1450, 300, t) + LOGO(t) },
@@ -81,7 +87,7 @@ const SH_OPEN = () => [
 ];
 const WA2 = (id) => W1(id)[0].a;
 function welcomeCast(t) { const c = stageCam([960, 700], 1.3, [960, 600]), at = (p) => camPt(c, p); let s = "";
-  const w0 = LA("h003") + .05; { const [x, y] = at(BAS); s += stageCast("basil", x, y, BAS[2] * c[0], t, { flip: true, poses: [[0, "sit"], ...waveOnce(w0 + .5)], look: -4 }); }
+  const w0 = LA("h003") + .05; { const [x, y] = at(BAS); s += stageCast("basil", x, y, BAS[2] * c[0], t, { flip: true, nofx: true, poses: [[0, "sit"], ...detSwing(w0 + .5)], look: -4 }); }
   s += CAM(deskW(t) + deskLeaf(.5), c[0], c[1], c[2]);
   { const [x, y] = at(MOM); s += stageCast("momo", x + 110, y, MOM[2] * c[0], t, { poses: [[0, "sit"], ...waveOnce(w0)], look: 4 }); }
   { const [x, y] = at(PIP); s += stageCast("pip", x - 40, y, PIP[2] * c[0], t, { flip: true, poses: [[0, "sit"], ...waveOnce(w0 + 1.0)], look: -4 }); }
@@ -106,7 +112,7 @@ const stageQ = (t, txt) => DHUD(T(960, 70, txt, 50, "#fff", { ls: 2, x: `stroke=
 const SH_PICK = () => [
   /* P1 WIDE (the pick opens on its wide): the trio on the game stage; the score bar appears */
   { t0: SCN.pick.t0, kind: "WIDE", subj: ["basil", "momo", "pip"], scene: "pick", label: "WIDE: the game stage, the trio (the score bar appears)",
-    render: (t) => bg("stage") + stageQ(t, "THE BIG QUESTION") + stageCast("momo", 560, 1040, 400, t, { poses: [[0, "thinking"]], look: 3 }) + stageCast("pip", 960, 1040, 390, t, { poses: [[0, "thinking"]] }) + stageCast("basil", 1360, 1040, 400, t, { flip: true, poses: [[0, "thinking"]], look: -3 }) + HUD(t) },
+    render: (t) => bg("stage") + stageQ(t, "THE BIG QUESTION") + stageCast("momo", 560, 1040, 400, t, { poses: [[0, "thinking"]], look: 3 }) + stageCast("pip", 960, 1040, 390, t, { poses: [[0, "thinking"]] }) + stageCast("basil", 1360, 1040, 400, t, { flip: true, poses: [[0, "det_think"]], look: -3 }) + HUD(t) },
   /* P2 INSERT: the three cards pop as Heart names them */
   { t0: gapCut("l101", "l102"), kind: "INS", subj: ["cards"], scene: "pick", label: "INSERT: the three cards (colour, size, parts)",
     render: (t) => bg("daystage") + stageQ(t, "What can tell two leaves apart?") + cards3(t, [480, 960, 1440], 600, .95, { tin: [MK("c1") - .1, MK("c2") - .1, MK("c3") - .1] }) + HUD(t) },

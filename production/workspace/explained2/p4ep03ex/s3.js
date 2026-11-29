@@ -77,10 +77,10 @@ const SH_ANSWER = () => [
     render: (t) => bg("daystage") + stageQ(t, "What can tell two leaves apart?") + cards3(t, [480, 960, 1440], 600, .95, { glow: (n) => n === 3 && t >= MK("three") - .1 ? 1 : 0, stamp: (n) => n === 3 ? ["THE ANSWER", MK("three")] : null }) + HUD(t) },
   { t0: gapCut("a101", "a102"), kind: "INS", subj: ["weak-clues"], scene: "answer", label: "INSERT: colour and size are weak clues", render: (t) => weakClues(t) + HUD(t) },
   { t0: gapCut("a103", "a104"), kind: "WIDE", subj: ["basil", "momo", "pip"], scene: "answer", label: "WIDE: the score: YOU +1, Basil +1",
-    render: (t) => bg("stage") + stageCast("momo", 560, 1040, 400, t, { poses: [[0, "sit"]], look: 3 }) + stageCast("pip", 960, 1040, 390, t, { poses: [[0, "sit"]] }) + stageCast("basil", 1360, 1040, 400, t, { flip: true, poses: [[0, "sit"], [MK("coin"), "cheer"], [MK("coin") + 1.4, "arms_crossed"]], look: -3 }) + coin(t, MK("coin"), 960, 360) + HUD(t) },
+    render: (t) => bg("stage") + stageCast("momo", 560, 1040, 400, t, { poses: [[0, "sit"]], look: 3 }) + stageCast("pip", 960, 1040, 390, t, { poses: [[0, "sit"]] }) + stageCast("basil", 1360, 1040, 400, t, { flip: true, nofx: true, poses: [[0, "sit"], ...detSwing(MK("coin"), "det_cheer", 2, .42, "det_happy")], look: -3 }) + coin(t, MK("coin"), 960, 360) + HUD(t) },
   { t0: gapCut("a104", "a105"), kind: "CU", subj: ["momo"], scene: "answer", label: "CLOSE-UP: Momo: next time, I'm reading the parts!", render: (t) => bg("stage") + stageCast("momo", 1240, 1400, 1250, t, { poses: [[0, "sit"]], look: -2 }) + say("a105", 640, 200, t) + HUD(t) },
   { t0: gapCut("a105", "a106"), kind: "CU", subj: ["basil"], scene: "answer", label: "CLOSE-UP: Basil: Detective Basil reads every part",
-    render: (t) => bg("stage") + stageCast("basil", 700, 1530, 1150, t, { flip: false, poses: [[0, "sit"]], look: 2 }) + say("a106", 1350, 200, t) + HUD(t) },
+    render: (t) => bg("stage") + stageCast("basil", 700, 1530, 1150, t, { flip: false, poses: [[0, "sit"], [LB("a106") + .05, "det_happy"]], look: 2 }) + say("a106", 1350, 200, t) + HUD(t) },
 ];
 const SH_END = () => [
   /* W1 CARD (the words open on the card): Pip big at the left, the card at the right */
@@ -107,7 +107,7 @@ const SH_END = () => [
   { t0: LA("h1304t") - .25, kind: "CARD", subj: ["two"], scene: "nyk", label: "CARD: two!", render: (t) => `<rect width="1920" height="1080" fill="${P.sun}"/>` + slamV2("2", 520, 380, "#fff", clamp((t - LA("h1304t") + .05) / .15)) + logo(t) },
   { t0: LA("h1305") - .15, kind: "CARD", subj: ["nyk"], scene: "nyk", label: "CARD: NOW YOU KNOW! (the trio cheer in bursts, then wave)",
     render: (t) => { const k = LA("h1305"); return sunburst(t) + confettiBurst(t, k) + slamV2("NOW YOU KNOW!", 300, 150, P.sun, clamp((t - k) / .18))
-      + stageCast("momo", 520, 1080, 470, t, { poses: cheerBursts(k) }) + stageCast("pip", 960, 1080, 455, t, { poses: cheerBursts(k, .25) }) + stageCast("basil", 1400, 1080, 470, t, { flip: true, poses: cheerBursts(k, .5) }) + logo(t); } },
+      + stageCast("momo", 520, 1080, 470, t, { poses: cheerBursts(k) }) + stageCast("pip", 960, 1080, 455, t, { poses: cheerBursts(k, .25) }) + stageCast("basil", 1400, 1080, 470, t, { flip: true, nofx: true, poses: [[0, "sit"], ...detSwing(k + .5, "det_cheer", 2), ...detSwing(k + 2.6, "det_wave", 2)] }) + logo(t); } },
 ];
 const homeCast = (t) => { const c = stageCam([960, 700], 1.3, [960, 600]), at = (p) => camPt(c, p); let s = "";
   { const [x, y] = at(BAS); s += stageCast("basil", x, y, BAS[2] * c[0], t, { flip: true, poses: [[0, "sit"]], look: -4 }); }

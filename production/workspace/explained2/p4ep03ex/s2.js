@@ -119,7 +119,7 @@ const SH_ZOOM = () => [
 ];
 const SH_RIDE = () => [
   /* R1 WIDE (the ride opens on its wide): the trio at the desk; a drop of water at the leaf stalk's cut end */
-  { t0: SCN.ride.t0, kind: "WIDE", subj: ["basil", "momo", "pip"], scene: "ride", label: "WIDE: the desk, a drop of water by the leaf stalk", render: (t) => deskSrc(t, { drop: 1, mp: [[0, "sit"]], bp: [[0, "sit"]], pp: [[0, "surprised"]] }) + HUD(t) },
+  { t0: SCN.ride.t0, kind: "WIDE", subj: ["basil", "momo", "pip"], scene: "ride", label: "WIDE: the desk, a drop of water by the leaf stalk", render: (t) => deskSrc(t, { drop: 1, mp: [[0, "sit"]], bp: [[0, "det_think"]], pp: [[0, "surprised"]] }) + HUD(t) },
   /* R2 MOVE 2 of 2: SHRINK! into the drop */
   { t0: MK("shrinkmove") - .05, kind: "MOVE", subj: ["drop"], scene: "ride", label: "MOVE 2/2: SHRINK! into the drop",
     render: (t) => { const u = clamp((t - MK("shrinkmove") + .05) / .85), [lx, ly] = camPt(ZC, [LEAFDESK[0] - 70, LEAFDESK[1] - 12]);
@@ -141,7 +141,7 @@ const SH_RIDE = () => [
   { t0: gapCut("r108", "r109"), kind: "WIDE", subj: ["net"], scene: "ride", label: "WIDE: the view rises: the whole web glows like a net", render: (t) => netView(t, LA("r109")) + HUD(t) },
   /* POP! back to full size at the desk */
   { t0: MK("pop") - .02, kind: "MED", subj: ["basil", "momo", "pip"], scene: "ride", label: "MEDIUM: POP! back to full size at the desk",
-    render: (t) => stageBG("vd3", [980, 760], 1.6, [960, 560], { blur: 2 }) + stageCast("momo", 420, 1240, 700, t, { in: MK("pop"), poses: [[0, "surprised"]] }) + stageCast("basil", 960, 1240, 640, t, { in: MK("pop") + .1, poses: [[0, "surprised"]] }) + stageCast("pip", 1500, 1240, 680, t, { in: MK("pop") + .2, flip: true, poses: [[0, "surprised"]] }) + sfxWord(t, MK("pop") + .05, 960, 250, "POP!", { size: 110, d: .85 }) + HUD(t) },
+    render: (t) => stageBG("vd3", [980, 760], 1.6, [960, 560], { blur: 2 }) + stageCast("momo", 420, 1240, 700, t, { in: MK("pop"), poses: [[0, "surprised"]] }) + stageCast("basil", 960, 1240, 640, t, { in: MK("pop") + .1, poses: [[0, "det_shocked"]] }) + stageCast("pip", 1500, 1240, 680, t, { in: MK("pop") + .2, flip: true, poses: [[0, "surprised"]] }) + sfxWord(t, MK("pop") + .05, 960, 250, "POP!", { size: 110, d: .85 }) + HUD(t) },
   { t0: gapCut("r109", "r110", .99) > MK("pop") + .9 ? MK("pop") + .95 : MK("pop") + .95, kind: "INS", subj: ["net-veins"], scene: "ride", label: "INSERT: NET VEINS (the leaf, its veins glowing)",
     render: (t) => { const tk = MK("netv") - .2; return plainBackdrop() + leafAt(700, 560, 2.8, -10, { id: "nl", glow: .6, hi: { small: 1 } }) + LAB(partTag(t, tk, 1480, 860, "NET VEINS", "split and join, like a net", "#A66A00", 1100, 560)) + kwChip(t, tk + .3, 1480, 720) + HUD(t); } },
 ];

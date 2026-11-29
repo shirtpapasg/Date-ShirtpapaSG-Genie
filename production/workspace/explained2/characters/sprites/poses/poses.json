@@ -1031,5 +1031,76 @@
    "body_h": 791,
    "hips_above_feet": 6
   }
+ },
+ "basil_det": {
+  "shocked": {
+   "file": "poses/basil_det_shocked.png",
+   "src": "basil_det_shocked.jpg",
+   "anchor": [
+    553.4,
+    854.6
+   ],
+   "scale": 0.9737,
+   "size": [
+    832,
+    878
+   ]
+  },
+  "think": {
+   "file": "poses/basil_det_think.png",
+   "src": "basil_det_think.jpg",
+   "anchor": [
+    474.2,
+    894.1
+   ],
+   "scale": 0.8692,
+   "size": [
+    812,
+    918
+   ]
+  },
+  "happy": {
+   "file": "poses/basil_det_happy.png",
+   "src": "basil_det_happy.jpg",
+   "anchor": [
+    469.4,
+    876.7
+   ],
+   "scale": 0.8401,
+   "size": [
+    786,
+    900
+   ]
+  },
+  "wave": {
+   "file": "poses/basil_det_wave.png",
+   "src": "basil_det_wave.jpg",
+   "anchor": [
+    454.9,
+    868.0
+   ],
+   "scale": 0.8315,
+   "size": [
+    847,
+    891
+   ]
+  },
+  "cheer": {
+   "file": "poses/basil_det_cheer.png",
+   "src": "basil_det_cheer.jpg",
+   "anchor": [
+    345.1,
+    858.5
+   ],
+   "scale": 0.8271,
+   "size": [
+    840,
+    882
+   ]
+  },
+  "_sit": {
+   "body_h": 791,
+   "hips_above_feet": 6
+  }
  }
 }

@@ -143,7 +143,7 @@ for smp in S:
         R = cur_f.get(key)
         if R and R['sig'] == c['sig']: R['t1'] = smp['t']
         else: close_run(key, R); cur_f[key] = {'kind': 'f', 'sig': c['sig'], 't0': smp['t'], 't1': smp['t'], 'pose': c['pose']}
-        raised = any(x in c['pose'] for x in ('waving', 'cheer', 'hi5'))
+        raised = any(x in c['pose'] for x in ('waving', 'wave', 'cheer', 'hi5'))
         A_ = cur_a.get(key)
         if raised and A_ and A_['pose'] == c['pose']:
             A_['t1'] = smp['t']; A_['rmin'] = min(A_['rmin'], c['rot']); A_['rmax'] = max(A_['rmax'], c['rot']); A_['xmin'] = min(A_['xmin'], c['tx']); A_['xmax'] = max(A_['xmax'], c['tx']); A_['ymin'] = min(A_['ymin'], c['ty']); A_['ymax'] = max(A_['ymax'], c['ty'])

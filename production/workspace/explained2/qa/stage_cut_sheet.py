@@ -38,4 +38,4 @@ for si in range(0, len(cuts), a.per):
         for m, kk in enumerate((k - 1, k)):
             if kk in imgs: sheet.paste(imgs[kk], (x + m * (W + 8), y + cap))
         d.rectangle([x + W + 8 - 2, y + cap - 2, x + 2 * W + 8 + 1, y + cap + H + 1], outline=col, width=3)
-    sheet.save(f"{a.out}_{si // a.per + 1}.jpg", quality=86); print(f"{a.out}_{si // a.per + 1}.jpg", len(part), 'cuts')
+    sheet.save(f"{a.out}_{si // a.per + 1}.jpg", quality=int(os.environ.get("Q", 86))); print(f"{a.out}_{si // a.per + 1}.jpg", len(part), 'cuts')
