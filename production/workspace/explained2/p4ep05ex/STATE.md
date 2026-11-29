@@ -1,11 +1,11 @@
 # P4 EP5 "Human Body Systems: Respiratory, Circulatory, Skeletal, Muscular, Digestive | P4 Science": the third new-style TheOneApp, Explained episode. STATE (29 Nov 2026)
 Built line for line from the build-ready script (vault `Plans/videos/P4-new/p4_ep05_explained_script.md`, re-timed from 0:00.3); the
-teacher: "so far this format is stable. Go ahead and create all the way to episode 10. put them live" (no review round). Copied from
+teacher: "so far this format is stable. Go ahead and create all the way to episode 10. put them live" (no review round). **LIVE: https://youtu.be/5mfLjtlkhx4** (29 Nov 2026; both P4 playlists after ewzdbEf_wiM, position 5; TheOneApp PR #293, entry 5B). Copied from
 `../p4ep04ex/` (the live 4B, the template) and changed only here; no shared kit file was changed (the score bar's smaller bump is a local
 copy in `s1.js`).
 
 ## The episode
-4:38.3 (8349 frames, 1920x1080, 30 fps). File in RAM: `/dev/shm/p4ep05ex/p4ep05_ex.mp4` (rebuilt by `rebuild_and_upload.sh` if missing).
+4:38.3 (8350 frames, 1920x1080, 30 fps). File in RAM: `/dev/shm/p4ep05ex/p4ep05_ex.mp4` (rebuilt by `rebuild_and_upload.sh` if missing).
 72 staged shots, 71 cuts, 2 camera moves (the ZOOM IN! dive into the body, the shrink into a drop of blood). Scenes: hook (the see-through
 child sitting on a void deck bench, five systems glowing, HOW MANY SYSTEMS ARE WORKING IN YOU?, Heart's voice at 0.3 s) + the quick trio
 beat (no GLITCH: Basil "resting" with his eyes shut, Momo's tummy GRRRUMBLE!) · welcome · pick (1 ALL FIVE, 2 JUST TWO, 3 NONE; the
@@ -31,7 +31,19 @@ of the void deck (ZOOM!), puffing; SITTING vs AFTER A LAP, both faster) · the a
   `window.THUMB`), `ep5art.js`, `sound_cues.js` (+ `song.js` cue `tummy` for GRRRUMBLE!), `thumb.js` (-> `thumb_ex.jpg`), `upload_ex.json`,
   `rebuild_and_upload.sh`, `qa/`, `voice_json/`.
 ## Checks (qa/)
-(filled in after the render)
+`shot_rules.txt` ALL RULES PASS on the census and the video: 0 cuts inside a line (all 71 cuts in gaps); 0 faces / bubbles / sound-words
+cropped; no near-duplicate cuts (the first render had three: heart-vs-lungs -> skeleton, bones -> muscles, the two light-up inserts;
+restaged: a blue-grey field for the skeleton, a close deep-red view for the muscles, a closer warm view for the last two systems);
+longest shot 9.13 s; 2 moves; no frozen pose, no still raised arm; Basil only from his painted sprites; Pip's goggles whole in every
+sample. `hold_check.txt`: longest hold 8.25 s, 0 over 10 s (the first render had an 11.8 s hold in the words: sentence 2's medium is now
+on the day stage). `camera_motion_check.txt`: PASS. `face_cover_scan.txt`: no face covered (the kit's 1.35x score-badge bump covered
+Momo's face chip for a moment; a local 1.12x bump in `s1.js`). `finish.txt`: 278.3 s, -15.9 LUFS, true peak -3.8 dBTP, 0 decode errors,
+8350 frames. `apply_chapters.py --only 5mfLjtlkhx4`: nothing to change (the chapters are in the description).
+Visual review: stills every 2 s before each render, then a contact sheet every 2 s of the video and the four cut sheets
+(`../qa/stage_cut_sheet.py`). Fixed on the way: Basil's run paintings wear a bike helmet + badge (replaced by a speed blur), the oversized
+cargo bubbles that hid the riders, the question line running into the score bar, card 2's icons spilling out, the skull's eye sockets
+(a second face), the loop's icons and labels, the arm board's title, the drop's path (now a smooth glowing loop), the digestive close-up
+cut off at the bottom, two sound-words at the frame edge, a 10.2 s read-along shot (now four shots).
 
 ## Rebuild
 `make_voice.py` -> `build_tl.py 1` -> `dump_cues.js 1` -> `song.js 1` -> `../kit/bubble_layout.js . 1` -> `python3 fixbub.py` ->
