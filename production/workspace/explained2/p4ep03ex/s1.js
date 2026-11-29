@@ -66,7 +66,7 @@ const SH_OPEN = () => [
   /* 5 INSERT: the leaf slapped onto the mango tree's trunk with sticky tape: SKRITCH! */
   { t0: gapCut("g001", "g002", .15), kind: "INS", subj: ["trunk"], scene: "hook", label: "INSERT: the leaf taped onto the mango tree (SKRITCH!)",
     render: (t) => stageBG("vd3", [150, 330], 2.4, [900, 600], { world: () => tapedOn(t, clamp((t - MK("tape") - .15) / .18), 0) })
-      + sfxWord(t, MK("tape") + .3, 1400, 330, "SKRITCH!", { size: 92, d: .85, rot: 7 }) + LOGO(t) },
+      + sfxWord(t, MK("tape") + .3, 1290, 330, "SKRITCH!", { size: 92, d: .85, rot: 7 }) + LOGO(t) },
   /* 5b REACTION (silent, a quick cut on the SKRITCH!): Basil, shocked (the teacher's painted pose) */
   { t0: MK("tape") + .72, kind: "REACT", subj: ["basil"], scene: "hook", label: "REACTION: Basil, shocked (the tape)",
     render: (t) => stageBG("vd3", [1170, 720], 2.0, [960, 540], { blur: 4 }) + stageCast("basil", 1000, 1400, 1000, t, { flip: true, nofx: true, poses: [[0, "det_shocked"]], look: -2 }) + LOGO(t) },
