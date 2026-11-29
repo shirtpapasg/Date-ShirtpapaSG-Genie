@@ -60,9 +60,10 @@ POSES["basil_doc"] = {  # Basil as a DOCTOR (teacher, 28 Nov 2026): white coat, 
 POSES["basil_det"] = {  # Basil in the DEERSTALKER, painted by the teacher (29 Nov 2026, ../teacher_detective_2026-11-29/): the hat painted in (no
   # code hat on these), no badge; for P4 EP3 "Parts of a Leaf" (Explained)
   "shocked": ("basil_det_shocked.jpg", None), "think": ("basil_det_think.jpg", None), "happy": ("basil_det_happy.jpg", None),
-  "wave": ("basil_det_wave.jpg", None), "cheer": ("basil_det_cheer.jpg", None)}
+  "wave": ("basil_det_wave.jpg", None), "cheer": ("basil_det_cheer.jpg", None),
+  "idle": ("basil_det_idle.jpg", None), "smile": ("basil_det_smile.jpg", None)}   # + idle and smile (the teacher, 29 Nov: listening and talking)
 SITREF = {"basil_det": "basil_v2", "momo_nk": "momo_v2", "momo_doc": "momo_v2", "pip_doc": "pip", "basil_doc": "basil_v2", "pip_run": "pip", "momo_run": "momo_v2", "basil_run": "basil_v2"}   # which sitting sprite sets the scale and foot line (default: the buddy's own; basil_c / momo_c: their coloured sets, *_c_sit.json, from align_set.py)
-SEAL = {**{("basil_det", p): 6 for p in ("shocked", "think", "happy", "wave", "cheer")}, ("pip", "cheer"): 4, ("pip", "waving"): 4}   # Pip's cheer: the outline has a small break, the flood would empty the white belly
+SEAL = {**{("basil_det", p): 6 for p in ("shocked", "think", "happy", "wave", "cheer", "idle", "smile")}, ("pip", "cheer"): 4, ("pip", "waving"): 4}   # Pip's cheer: the outline has a small break, the flood would empty the white belly
 HOLES = {("momo_run", "run_b"): [(483, 508)], ("momo_run", "run_a"): [(579, 540)], ("pip", "waving"): [(150, 590)], ("basil_c", "waving"): [(768, 342)], ("basil_v2", "cheer"): [(221, 473), (183, 303)]}   # paper showing through a closed gap (between tail and body): seed points in the output PNG
 FLIPX = {("momo_nk", "cheer")}   # painted facing the other way (tail on her left, knot on the right): mirrored to match momo_v2_cheer and her other poses
 SOLO = {("momo_run", "run_b")}   # fix pass 8: motion lines erased
@@ -78,7 +79,7 @@ try: exec(open(f"{H}/poses_adj.py").read())
 except FileNotFoundError: pass
 # basil_det (29 Nov 2026): the painted deerstalker is the top of these silhouettes, so the head-height scale shrinks him; matched instead by
 # the cream belly's width to his plain poses (v2 thinking .97, sit 1.0, waving 1.02, cheer .89 of the sitting belly; shocked as surprised)
-ADJ.update({("basil_det", "think"): 1.10, ("basil_det", "happy"): 1.078, ("basil_det", "wave"): 1.067, ("basil_det", "cheer"): 1.055, ("basil_det", "shocked"): 1.05})
+ADJ.update({("basil_det", "think"): 1.10, ("basil_det", "happy"): 1.078, ("basil_det", "wave"): 1.067, ("basil_det", "cheer"): 1.055, ("basil_det", "shocked"): 1.05, ("basil_det", "idle"): 1.082, ("basil_det", "smile"): 1.062})
 HOLES[("basil_det", "cheer")] = [(223, 514), (146, 282)]   # paper between the raised arm, the tail and the body (seeds in the output png)
 
 def body_cx(alpha, y0, y1):

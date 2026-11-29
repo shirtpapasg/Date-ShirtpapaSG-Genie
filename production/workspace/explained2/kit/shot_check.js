@@ -56,7 +56,17 @@ const [dir0 = '.', out = 'out/shot_census.json', stepS = '.1', PART = '1'] = pro
       if (g) for (const q of g.querySelectorAll('rect, path, text, circle, ellipse')) { const Q = q.getBoundingClientRect(); const ix = Math.max(0, Math.min(E.right, Q.right) - Math.max(E.left, Q.left)), iy = Math.max(0, Math.min(E.bottom, Q.bottom) - Math.max(E.top, Q.top));
         if (ix * iy > 0 && !(q.tagName === 'rect' && Q.width > E.width * 1.5 && Q.height > E.height * 1.5 && q.getAttribute('opacity') && +q.getAttribute('opacity') < .2)) cov = Math.max(cov, ix * iy / (E.width * E.height)); }
       geyes.push([...R4(E), +cov.toFixed(3)]); }
+    // ART CHECKS (29 Nov 2026, the live P4 EP3): Basil painted only (each Basil sprite's image file; any code-drawn hat), Pip's goggles whole
+    const art = { basilSprites: [], codeHat: 0, gog: [] };
+    for (const u of dyn.querySelectorAll('use[href^="#s_basil"]')) { if (vis(u) < .3 || u.closest('[data-hud]')) continue; const cp = u.closest('[clip-path]'); if (cp && /#s4|#fc|hatPaw/.test(cp.getAttribute('clip-path'))) continue;
+      const im = document.getElementById(u.getAttribute('href').slice(1)); art.basilSprites.push((im && (im.getAttribute('href') || '')).replace(/^.*\//, '')); }
+    for (const h of dyn.querySelectorAll('[data-hat]')) if (vis(h) >= .3 && !h.closest('[data-hud]')) art.codeHat++;
+    for (const g of dyn.querySelectorAll('[data-gog]')) { if (vis(g) < .3) continue; const L = [...g.querySelectorAll('rect')].filter((r) => (r.getAttribute('fill') || '').includes('gLens')).map((r) => r.getBoundingClientRect());
+      if (!L.length) continue; const top = g.parentNode; let cov = 0, after = false;
+      for (const e of top.querySelectorAll('*')) { if (e === g) { after = true; continue; } if (!after || g.contains(e) || !['path', 'ellipse', 'circle', 'rect', 'use'].includes(e.tagName)) continue;
+        const Q = e.getBoundingClientRect(); for (const R of L) { const ix = Math.max(0, Math.min(R.right, Q.right) - Math.max(R.left, Q.left)), iy = Math.max(0, Math.min(R.bottom, Q.bottom) - Math.max(R.top, Q.top)); cov = Math.max(cov, ix * iy / Math.max(1, R.width * R.height)); } }
+      art.gog.push(+cov.toFixed(3)); }
     const lab = []; for (const g of dyn.querySelectorAll('[data-lab]')) { if (vis(g) < .3) continue; const R = g.getBoundingClientRect(); if (R.width > 4) lab.push(R4(R)); }
-    return { t, shot: sh ? +sh.getAttribute('data-shot') : 0, kind: sh ? sh.getAttribute('data-kind') : '', chars, bub, sfx, lab, geyes }; }), ts.slice(i, i + 50)));
+    return { t, shot: sh ? +sh.getAttribute('data-shot') : 0, kind: sh ? sh.getAttribute('data-kind') : '', chars, bub, sfx, lab, geyes, art }; }), ts.slice(i, i + 50)));
   fs.writeFileSync(path.resolve(out), JSON.stringify({ shots, END, samples, errors: errs.slice(0, 20) }));
   console.log(samples.length, 'samples,', shots.length, 'shots,', errs.length, 'page errors'); await b.close(); })();

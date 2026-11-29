@@ -74,7 +74,7 @@ function pipItem(op, name, H) { const top = redraw(name, "e", H.ears.map(ell).jo
   if (op === "A") return inHead(H, helmetP(PIPCOL.sun, { vx: H.vx })) + strapP(H) + holes + top;
   if (op === "B") return inHead(H, helmetP(PIPCOL.lilac, { visor: false }) + TF(-6, -44, .95, gogglesP({ frame: "#FF8A3D", band: [[-150, 18], [150, 18]], bandCol: "#5B3FB8" }))) + strapP(H) + holes + top;
   if (op === "C") { const [m, id] = silMask(name); return `<defs>${m}</defs><g mask="url(#${id})">${inHead(H, `<path d="M-170 2 C-110 -40 110 -40 170 2" stroke="${INK.pip}" stroke-width="22" fill="none"/><path d="M-170 2 C-110 -40 110 -40 170 2" stroke="#3E4460" stroke-width="14" fill="none"/>`)}</g>`
-    + inHead(H, TF(H.vx * .6, -30, 1.18, gogglesP({ frame: "#2BB5A3" }))) + top; }
+    + top + `<g data-gog="1">${inHead(H, TF(H.vx * .6, -30, 1.18, gogglesP({ frame: "#2BB5A3" })))}</g>`; }   /* P4 EP3 Explained (teacher, 29 Nov: "pip's goggle's glasses is cut off"): the ears are redrawn BEFORE the goggles (they still hide the band's ends), so no ear ever cuts a lens */
   return ""; }
 
 /* ================================================================ MOMO ================================================================ */

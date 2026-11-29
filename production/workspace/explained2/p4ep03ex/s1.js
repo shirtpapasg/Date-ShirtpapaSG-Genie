@@ -12,7 +12,7 @@ const deskW = (t) => TF(DK.x, DK.y, DK.k, deskV3(t, { cross: 1, proper: 1 }));
 const deskLeaf = (k = .44) => TF(LEAFDESK[0], LEAFDESK[1], k, `<g transform="rotate(-6) scale(1 .42) translate(-120 0)">${hibLeaf({ id: "dl" })}</g>`);
 const BAS = [1170, 960, 380], MOM = [500, 1010, 380], PIP = [1505, 1012, 370];
 const TRUNK = [118, 390];                                    // the mango tree's trunk in the void deck's open side (world, vd3)
-window.CAP = () => .25;                                     // Basil's deerstalker, worn from the first frame (tipped back)
+window.CAP = () => null;                                    // (29 Nov, the teacher: the painted deerstalker only; basil_det.js)                                     // Basil's deerstalker, worn from the first frame (tipped back)
 // GLITCH, with a little idle life (the teacher, 29 Nov: no character holds a frozen pose): a slow hover bob and a slight sway
 const glitchAt = (t, x, y, k, o = {}) => TF(x, y + 3 * k * Math.sin(t * 2.7), o.right ? k : -k, `<!--FACES:right glitch-->` + glitchTape(t, { mirror: !o.right, ...o }), .8 * Math.sin(t * 1.9), k);
 // A WAVE THAT MOVES (the teacher, 29 Nov: "the pet buddies are raising their hands for so long without moving"): the paw goes up, the body
@@ -87,7 +87,7 @@ const SH_OPEN = () => [
 ];
 const WA2 = (id) => W1(id)[0].a;
 function welcomeCast(t) { const c = stageCam([960, 700], 1.3, [960, 600]), at = (p) => camPt(c, p); let s = "";
-  const w0 = LA("h003") + .05; { const [x, y] = at(BAS); s += stageCast("basil", x, y, BAS[2] * c[0], t, { flip: true, nofx: true, poses: [[0, "sit"], ...detSwing(w0 + .5)], look: -4 }); }
+  const w0 = LA("h003") + .05; { const [x, y] = at(BAS); s += stageCast("basil", x, y, BAS[2] * c[0], t, { flip: true, nofx: true, poses: [[0, "sit"], ...detSwing(w0 + .5, "det_wave", 3, .42, "det_smile")], look: -4 }); }
   s += CAM(deskW(t) + deskLeaf(.5), c[0], c[1], c[2]);
   { const [x, y] = at(MOM); s += stageCast("momo", x + 110, y, MOM[2] * c[0], t, { poses: [[0, "sit"], ...waveOnce(w0)], look: 4 }); }
   { const [x, y] = at(PIP); s += stageCast("pip", x - 40, y, PIP[2] * c[0], t, { flip: true, poses: [[0, "sit"], ...waveOnce(w0 + 1.0)], look: -4 }); }

@@ -103,7 +103,7 @@ const SH_END = () => [
   /* "Say it with us!" ... "Now you know!" and the end-screen time (cheers in short bursts, then waves) */
   { t0: SCN.nyk.t0, kind: "WIDE", subj: ["momo", "pip", "basil"], scene: "nyk", label: "WIDE: Say it with us! Ready? One! Two!",
     render: (t) => sunburst(t) + stageCast("momo", 560, 1040, 420, t, { poses: [[0, "sit"]], look: 3 }) + stageCast("pip", 960, 1040, 410, t, { poses: [[0, "sit"]] }) + stageCast("basil", 1360, 1040, 420, t, { flip: true, poses: [[0, "sit"]], look: -3 })
-      + (t >= LA("h1304o") - .05 ? slamV2("1", 380, 220, P.sun, clamp((t - LA("h1304o") + .05) / .15)) : "") + logo(t) },
+      + (t >= LA("h1304o") - .05 ? slamV2("1", 250, 180, P.sun, clamp((t - LA("h1304o") + .05) / .15)) : "") + logo(t) },
   { t0: LA("h1304t") - .25, kind: "CARD", subj: ["two"], scene: "nyk", label: "CARD: two!", render: (t) => `<rect width="1920" height="1080" fill="${P.sun}"/>` + slamV2("2", 520, 380, "#fff", clamp((t - LA("h1304t") + .05) / .15)) + logo(t) },
   { t0: LA("h1305") - .15, kind: "CARD", subj: ["nyk"], scene: "nyk", label: "CARD: NOW YOU KNOW! (the trio cheer in bursts, then wave)",
     render: (t) => { const k = LA("h1305"); return sunburst(t) + confettiBurst(t, k) + slamV2("NOW YOU KNOW!", 300, 150, P.sun, clamp((t - k) / .18))
@@ -120,7 +120,7 @@ const confettiBurst = (t, t0) => { if (t < t0) return ""; let s = ""; for (let i
 
 // lines shown another way (the words card; the chanted read-along) are marked as said, so lib.js autoSay never draws a bubble for them
 const SHOWN = ["m103", "m104", "m105", "uk_leaf_blade", "uk_leaf_stalk", "uk_net_veins", "uk_parallel_veins", "u1300", "u1305"];
-{ const r0 = stageRender; stageRender = function (t) { if (window._SAID) for (const id of SHOWN) window._SAID[id] = 1; return r0(t); }; }
+{ const r0 = stageRender; stageRender = function (t) { if (window._SAID) for (const id of TL.order) window._SAID[id] = 1; return r0(t); }; }   // every shot places its own bubbles: autoSay never draws one (a lingering page landed on the riders in the next shot)
 /* ---------------------------------------------------------------- the whole episode ---------------------------------------------------------------- */
 stageShots([...SH_OPEN(), ...SH_PICK(), ...SH_ZOOM(), ...SH_RIDE(), ...SH_SIDE(), ...SH_ANSWER(), ...SH_END()]);
 for (const s of TL.scenes) SC[s.name] = (t) => stageRender(t);

@@ -20,7 +20,7 @@ The six rules of the STAGED-SHOT method (teacher, 29 Nov 2026, P4 EP3; kit/stage
 Exit 1 when any rule fails."""
 import sys, json, argparse, subprocess, os
 import numpy as np
-ap = argparse.ArgumentParser(); ap.add_argument('epdir'); ap.add_argument('census'); ap.add_argument('--video'); ap.add_argument('--part', default='1'); ap.add_argument('--out')
+ap = argparse.ArgumentParser(); ap.add_argument('epdir'); ap.add_argument('census'); ap.add_argument('--video'); ap.add_argument('--part', default='1'); ap.add_argument('--out'); ap.add_argument('--basil-set', default='')
 a = ap.parse_args()
 C = json.load(open(a.census)); TL = json.load(open(os.path.join(a.epdir, f'tl_p{a.part}.json')))
 shots = C['shots']; S = C['samples']; W, H, M = 1920, 1080, 2
@@ -162,6 +162,23 @@ P("\n(+) GLITCH's screen eyes never covered by his screen readout")
 ge = [(smp['t'], smp['shot'], g[4]) for smp in S for g in smp.get('geyes', []) if g[4] > .02]
 if ge: fail('+', f"GLITCH's eyes covered in {len(ge)} samples (e.g. shot {ge[0][1]} at {ge[0][0]:.2f}, {ge[0][2] * 100:.0f} %)"); P(f"  FAIL GLITCH's eyes covered in {len(ge)} samples, e.g. shot {ge[0][1]} at {ge[0][0]:.2f} ({ge[0][2] * 100:.0f} % of the eye area)")
 else: P(f"  ok: his eyes are clear in all {sum(len(smp.get('geyes', [])) for smp in S)} samples where he is on screen")
+# (+) ART (teacher, 29 Nov 2026, on the live P4 EP3: "Why is basil's hat like this?" and "pip's goggle's glasses is cut off"): when an episode
+#     draws Basil from a painted set (--basil-set, e.g. basil_det_), every Basil sprite on screen must come from it and no code-drawn hat may
+#     show; Pip's goggles (data-gog) must never have anything drawn over their lenses
+if a.basil_set or any(smp.get('art') for smp in S):
+    P(f"\n(+) art: Basil painted only{' (' + a.basil_set + '*)' if a.basil_set else ''}; no code hat; Pip's goggles whole")
+    if a.basil_set:
+        bad = sorted({(smp['shot'], f) for smp in S for f in smp.get('art', {}).get('basilSprites', []) if not f.startswith(a.basil_set)})
+        nb = sum(len(smp.get('art', {}).get('basilSprites', [])) for smp in S)
+        if bad: fail('+', f"Basil drawn with non-painted sprites: {bad[:5]}"); P(f"  FAIL Basil not from the painted set in {len(bad)} shot/sprite pairs, e.g. {bad[:4]}")
+        else: P(f"  ok: all {nb} Basil sprite draws come from {a.basil_set}*")
+    hats = sum(smp.get('art', {}).get('codeHat', 0) for smp in S)
+    if a.basil_set and hats: fail('+', f"a code-drawn hat in {hats} samples"); P(f"  FAIL a code-drawn hat shows in {hats} samples")
+    elif a.basil_set: P("  ok: no code-drawn hat anywhere")
+    gog = [(smp['t'], smp['shot'], c) for smp in S for c in smp.get('art', {}).get('gog', []) if c > .01]
+    ng = sum(len(smp.get('art', {}).get('gog', [])) for smp in S)
+    if gog: fail('+', f"Pip's goggles covered in {len(gog)} samples (e.g. shot {gog[0][1]} at {gog[0][0]:.2f}, {gog[0][2] * 100:.0f} %)"); P(f"  FAIL Pip's lenses covered in {len(gog)} samples, e.g. shot {gog[0][1]} at {gog[0][0]:.2f}")
+    else: P(f"  ok: Pip's goggles whole in all {ng} samples where he is on screen")
 # (+) scenes open on a wide
 P('\n(+) every scene opens on its WIDE (or a full-frame INS / CARD)')
 seen = set()

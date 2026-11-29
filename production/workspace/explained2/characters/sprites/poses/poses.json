@@ -1101,6 +1101,32 @@
   "_sit": {
    "body_h": 791,
    "hips_above_feet": 6
+  },
+  "idle": {
+   "file": "poses/basil_det_idle.png",
+   "src": "basil_det_idle.jpg",
+   "anchor": [
+    473.2,
+    879.9
+   ],
+   "scale": 0.8482,
+   "size": [
+    793,
+    903
+   ]
+  },
+  "smile": {
+   "file": "poses/basil_det_smile.png",
+   "src": "basil_det_smile.jpg",
+   "anchor": [
+    465.0,
+    864.0
+   ],
+   "scale": 0.8325,
+   "size": [
+    780,
+    888
+   ]
   }
  }
 }
