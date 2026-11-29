@@ -1,0 +1,50 @@
+STAGED-SHOT CHECK: 9 shots, 8 cuts, 8 voiced lines, 251 samples, END 23.52 s
+
+(i) cuts inside voiced lines
+  ok   shot  2 WIDE : gap h001 ends 1.69 | cut 2.01 | h002 starts 2.33
+  ok   shot  3 TWO  : gap h002 ends 3.69 | cut 3.80 | g001 starts 5.00
+  ok   shot  4 CU   : gap h002 ends 3.69 | cut 4.80 | g001 starts 5.00
+  ok   shot  5 INS  : gap g001 ends 8.54 | cut 8.76 | g002 starts 10.06
+  ok   shot  6 CU   : gap g001 ends 8.54 | cut 9.91 | g002 starts 10.06
+  ok   shot  7 CU   : gap g002 ends 12.54 | cut 12.84 | g003 starts 13.14
+  ok   shot  8 MED  : gap g003 ends 14.72 | cut 15.04 | g004 starts 15.36
+  ok   shot  9 WIDE : gap g004 ends 16.70 | cut 17.84 | h003 starts 18.20
+
+(ii) consecutive framings
+  ok    1 INS   hook-leaf              ->  2 WIDE  basil+momo+pip          picture change 99 %
+  ok    2 WIDE  basil+momo+pip         ->  3 TWO   glitch+momo             picture change 80 %
+  ok    3 TWO   glitch+momo            ->  4 CU    glitch                  picture change 75 %
+  ok    4 CU    glitch                 ->  5 INS   trunk                   picture change 82 %
+  ok    5 INS   trunk                  ->  6 CU    pip                     picture change 89 %
+  ok    6 CU    pip                    ->  7 CU    basil                   picture change 72 %
+  ok    7 CU    basil                  ->  8 MED   glitch                  picture change 88 %
+  ok    8 MED   glitch                 ->  9 WIDE  basil+momo+pip          picture change 83 %
+
+(iii) faces / hats / bubbles / sound-words inside the frame (every sample outside a MOVE)
+  entrance (allowed): shot 3 glitch rolling / walking in, 4.00-4.10 s
+  ok: no face, hat, bubble or sound-word cut by the frame edge
+  close-up shot 4: headroom 10.2-10.2 % of the height (target about 8-12 %)
+  close-up shot 6: headroom 9.4-12.8 % of the height (target about 8-12 %)
+  close-up shot 7: headroom 7.2-12.6 % of the height (target about 8-12 %)
+
+(iv) the speaking character is in the shot
+  ok   g001   glitch  100.0 % of 35 samples
+  ok   g002   pip     100.0 % of 25 samples
+  ok   g003   basil   100.0 % of 16 samples
+  ok   g004   glitch  100.0 % of 13 samples
+
+(v) shot lengths (<= 10 s)
+  longest shot 5.67 s (shot 9, WIDE: welcome: the trio at the Help Desk); mean 2.61 s
+
+(vi) camera moves (<= 2 in the episode)
+  0 move(s)
+
+(+) GLITCH >= 60 px from every buddy (painted body boxes)
+  ok: GLITCH is never within 60 px of a buddy
+
+(+) every scene opens on its WIDE (or a full-frame INS / CARD)
+  ok   hook: opens on shot 1 INS
+  ok   welcome: opens on shot 9 WIDE
+
+SUMMARY: ALL RULES PASS
+  cuts inside lines: 0 · cropped faces/hats/bubbles/sound-words: 0 runs · longest shot 5.67 s · moves 0

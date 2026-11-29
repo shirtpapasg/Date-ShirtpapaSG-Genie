@@ -19,7 +19,7 @@ SEQ1 = [
  ("say", "l100", H, "Welcome to the Lab!", o(pre=.2, post=.4)),
  # ---- the one pick: what can tell two leaves apart?
  ("scene", "pick"), ("wait", .2),
- ("say", "l101", H, "Here's the big question for our case.", o(pre=.2)),
+ ("say", "l101", H, "Here's the big question.", o(pre=.2)),
  ("say", "l102", H, "What can tell two leaves apart: their colour, their size, or their parts?", o(pre=.5, kw=[["c1", "colour"], ["c2", "size"], ["c3", "parts"]])),
  ("say", "l103", H, "Show me one, two or three fingers!", o(pre=.5, post=.3, kw=[["f1", "one"], ["f2", "two"], ["f3", "three"]])),
  # ---- the lock-in (6.5 s: the ring, the ticks, the bell, LOCKED IN!)
@@ -76,7 +76,7 @@ SEQ1 = [
  ("say", "a103", H, "So colour and size are weak clues.", o(pre=.4)),
  ("say", "a104", H, "Picked three? You win a point, and so does Basil!", o(pre=.5, kw=[["coin", "point"]])),
  ("say", "a105", M, "Next time, I'm reading the parts!", o(pre=.5)),
- ("say", "a106", B, "Now, back to the case!", o(pre=.45, post=1.0)),
+ ("say", "a106", B, "Detective Basil reads every part.", o(pre=.45, post=1.0)),
 ]
 # PACING (as EP3): a buddy line with two or more sentences keeps .38 s between its sentences
 for _i, _it in enumerate(SEQ1):

@@ -10,7 +10,7 @@ The six rules of the STAGED-SHOT method (teacher, 29 Nov 2026, P4 EP3; kit/stage
         (more than 35 % of the pixels by more than 18 levels in any colour channel, at 96x54).
   (iii) every face (head box: the painted top of a buddy, Basil's hat, GLITCH's top half with the antenna, a guest's face box), every speech
         bubble and every comic sound-word wholly inside the frame (a 2 px margin), in every sample outside a MOVE; a character still
-        rolling or walking in or out (its box moving > 15 px per sample at the edge) is listed apart as an entrance, not a crop.
+        rolling or walking in or out (its head box travelling sideways > 15 px per sample at the edge) is listed apart as an entrance, not a crop.
         Close-ups: the headroom (frame top to the top of the head / hat) is reported, target about 8-12 % of the height.
   (iv)  the speaking character is in the shot (head inside the frame) for at least 90 % of their voiced span (Heart, the off-screen
         narrator, is exempt).
@@ -72,7 +72,7 @@ for smp in S:
     for who, c in smp['chars'].items():
         hb = c.get('head')
         if not hb: continue
-        key = (smp['shot'], who); moving = key in prevpos and abs(prevpos[key][0] - hb[0]) + abs(prevpos[key][2] - hb[2]) > 15; prevpos[key] = hb
+        key = (smp['shot'], who); moving = key in prevpos and abs((prevpos[key][0] + prevpos[key][2]) - (hb[0] + hb[2])) / 2 > 15; prevpos[key] = hb   # an entrance travels sideways (a pose swap's stretch does not count)
         offscreen = hb[2] < 0 or hb[0] > W or hb[3] < 0 or hb[1] > H
         if not inside(hb) and not offscreen:
             (enter if moving else crop).setdefault(key, []).append((smp['t'], hb))
