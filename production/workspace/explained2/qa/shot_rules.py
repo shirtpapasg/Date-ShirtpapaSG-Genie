@@ -47,7 +47,7 @@ n_i = len(fails.get('i', []))
 P('\n(ii) consecutive framings')
 STEP = {'WIDE': 0, 'MED': 1, 'TWO': 1, 'CU': 2}
 for p_, s in zip(shots, shots[1:]):
-    same_subj = sorted(p_['subj']) == sorted(s['subj'])
+    same_subj = sorted(p_['subj']) == sorted(s['subj']) and p_['scene'] == s['scene']   # across a change of scene (a new set) the measured picture change decides
     if same_subj and p_['kind'] == s['kind']: fail('ii', f"shots {p_['i']}->{s['i']}: same subject and size ({s['kind']})")
     elif same_subj and p_['kind'] in STEP and s['kind'] in STEP and abs(STEP[p_['kind']] - STEP[s['kind']]) < 1: fail('ii', f"shots {p_['i']}->{s['i']}: same subject, size step < 1")
 vid = {}
@@ -120,6 +120,43 @@ for smp in S:
         if gap < 60: near.setdefault((smp['shot'], who), []).append((smp['t'], gap))
 for (sh, who), L in sorted(near.items()): fail('+', f"shot {sh}: GLITCH {min(x[1] for x in L)} px from {who}"); P(f"  FAIL shot {sh}: GLITCH {min(x[1] for x in L)} px from {who} ({L[0][0]:.2f}-{L[-1][0]:.2f} s)")
 if not near: P('  ok: GLITCH is never within 60 px of a buddy')
+# (+) NO FROZEN POSE (teacher, 29 Nov 2026: "the pet buddies are raising their hands for so long without moving"): a character on screen
+#     never holds one exact picture (the same painting at the same screen transform, i.e. the same pixels) for more than 1.0 s, and never
+#     holds a raised-arm pose (waving, cheer, hi5) for more than 1.5 s without moving (its body's rotation range under 1.5 deg)
+P('\n(+) no frozen pose (same pixels > 1.0 s) and no still raised arm (> 1.5 s)')
+runs = {}; frozen = []; armup = []
+def close_run(key, R):
+    if not R: return
+    if R['kind'] == 'f' and R['t1'] - R['t0'] > 1.0: frozen.append((key, R['t0'], R['t1'], R['pose']))
+    # a wave rocks about +-4.6 deg, a cheer hops and tilts; the idle breathing sway (+-0.35 deg) does not count
+    if R['kind'] == 'a' and R['t1'] - R['t0'] > 1.5 and R['rmax'] - R['rmin'] < 1.5: armup.append((key, R['t0'], R['t1'], R['pose']))
+cur_f, cur_a = {}, {}
+for smp in S:
+    if smp['kind'] == 'MOVE': 
+        for k in list(cur_f): close_run(k, cur_f.pop(k))
+        for k in list(cur_a): close_run(k, cur_a.pop(k))
+        continue
+    seen = set()
+    for who, c in smp['chars'].items():
+        if 'sig' not in c or not c.get('body') or c['body'][2] < 0 or c['body'][0] > W: continue
+        key = (smp['shot'], who); seen.add(key)
+        R = cur_f.get(key)
+        if R and R['sig'] == c['sig']: R['t1'] = smp['t']
+        else: close_run(key, R); cur_f[key] = {'kind': 'f', 'sig': c['sig'], 't0': smp['t'], 't1': smp['t'], 'pose': c['pose']}
+        raised = any(x in c['pose'] for x in ('waving', 'cheer', 'hi5'))
+        A_ = cur_a.get(key)
+        if raised and A_ and A_['pose'] == c['pose']:
+            A_['t1'] = smp['t']; A_['rmin'] = min(A_['rmin'], c['rot']); A_['rmax'] = max(A_['rmax'], c['rot']); A_['xmin'] = min(A_['xmin'], c['tx']); A_['xmax'] = max(A_['xmax'], c['tx']); A_['ymin'] = min(A_['ymin'], c['ty']); A_['ymax'] = max(A_['ymax'], c['ty'])
+        else:
+            close_run(key, A_); cur_a.pop(key, None)
+            if raised: cur_a[key] = {'kind': 'a', 'pose': c['pose'], 't0': smp['t'], 't1': smp['t'], 'rmin': c['rot'], 'rmax': c['rot'], 'xmin': c['tx'], 'xmax': c['tx'], 'ymin': c['ty'], 'ymax': c['ty']}
+    for k in [k for k in cur_f if k not in seen]: close_run(k, cur_f.pop(k))
+    for k in [k for k in cur_a if k not in seen]: close_run(k, cur_a.pop(k))
+for k in list(cur_f): close_run(k, cur_f.pop(k))
+for k in list(cur_a): close_run(k, cur_a.pop(k))
+for (sh, who), a0, a1, pose in frozen: fail('+', f"shot {sh}: {who} frozen {a1 - a0:.1f} s ({a0:.2f}-{a1:.2f}, {pose})"); P(f"  FAIL shot {sh}: {who} frozen (same pixels) {a1 - a0:.1f} s, {a0:.2f}-{a1:.2f} ({pose})")
+for (sh, who), a0, a1, pose in armup: fail('+', f"shot {sh}: {who} raised arm still {a1 - a0:.1f} s ({pose})"); P(f"  FAIL shot {sh}: {who} raised arm without motion {a1 - a0:.1f} s, {a0:.2f}-{a1:.2f} ({pose})")
+if not frozen and not armup: P('  ok: every character on screen keeps moving (no frozen pose over 1.0 s, no still raised arm over 1.5 s)')
 # (+) scenes open on a wide
 P('\n(+) every scene opens on its WIDE (or a full-frame INS / CARD)')
 seen = set()

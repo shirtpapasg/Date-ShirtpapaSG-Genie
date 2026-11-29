@@ -580,7 +580,11 @@ directing who to direct the user's direction to. And it makes it super low quali
   4. **Consecutive shots differ clearly:** a new subject, or a shot size at least one step apart (WIDE -> MEDIUM/TWO -> CLOSE-UP), or an
      insert. Never a small zoom step. **Every scene opens on its WIDE** (or a full-frame insert / card). **No shot over 10 s.** **At most
      2 camera moves** (MOVE shots) in the episode; a ZOOM IN! may be one.
-  5. **Grammar from the teacher's examples** (Baby Shark, Wings, Perseverance, CEREAL!, The Monster Under My Bed, Dr Binocs, The Magic School
+  5. **Nothing holds still (teacher, 2026-11-29, on the hook test: "the last 3 seconds where the pet buddies are raising their hands for so
+     long without moving").** A wave MOVES: the paw goes up, the body rocks side to side 2-3 times (about 0.45 s a swing), then the arm comes
+     down (`waveOnce(t0)` in the scene: the waving pose for about 1.35 s, then sit). Cheers come in short bursts (cheer, sit, wave). Every
+     character on screen keeps small life in any hold (breathing, blinks; GLITCH a slow hover bob). No raised-arm pose is ever held still.
+  6. **Grammar from the teacher's examples** (Baby Shark, Wings, Perseverance, CEREAL!, The Monster Under My Bed, Dr Binocs, The Magic School
      Bus): shot / reverse-shot for an exchange; reaction shots in the gaps; a held wide for a physical gag; a tight close-up for a punchline;
      ZOOM IN! onto the object on a plain backdrop with parts lit and labelled one at a time (red traces on line-shaped parts); a ride inside
      where it helps, naming each part as you pass it.
@@ -588,7 +592,9 @@ directing who to direct the user's direction to. And it makes it super low quali
   out/shot_census.json --video <mp4>`: (i) no cut inside a voiced line (the cut times against the timeline's word times), (ii) no
   near-duplicate consecutive framings (declared subject + size, and the picture change at each cut measured on the video), (iii) every face,
   hat, bubble and sound-word wholly inside the frame (entrances listed apart; close-up headroom reported), (iv) the speaking character in the
-  shot, (v) no shot over 10 s, (vi) moves <= 2, plus scenes opening on a wide and GLITCH >= 60 px from every buddy. Then `qa/hold_check.py`,
+  shot, (v) no shot over 10 s, (vi) moves <= 2, plus scenes opening on a wide, GLITCH >= 60 px from every buddy, and **no frozen pose**: no character on screen shows the same painting at the
+  same screen transform (the same pixels) for more than 1.0 s, and no raised-arm pose (waving, cheer) is held more than 1.5 s without its body
+  rocking (rotation range under 1.5 deg). Then `qa/hold_check.py`,
   `qa/camera_motion_check.py` and `qa/face_cover_scan.js` on the video, and `qa/stage_cut_sheet.py` (the frame before and after every cut
   with the line timing around it) for the review.
 - *The crop director (P4 EP1 v4 / EP2 v5 / EP3 v3, retired 29 Nov 2026), for the record:* `camprobe.js` recorded the base staging's camera;

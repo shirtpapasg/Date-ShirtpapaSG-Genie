@@ -39,6 +39,10 @@ const [dir0 = '.', out = 'out/shot_census.json', stepS = '.1', PART = '1'] = pro
       const box = (xa, xb, ya, yb2) => { const P = [pt(xa, ya), pt(xb, ya), pt(xa, yb2), pt(xb, yb2)]; return [Math.round(Math.min(...P.map((q) => q[0]))), Math.round(Math.min(...P.map((q) => q[1]))), Math.round(Math.max(...P.map((q) => q[0]))), Math.round(Math.max(...P.map((q) => q[1])))]; };
       const sx = +((document.getElementById('s_' + id) || {}).getAttribute ? document.getElementById('s_' + id).getAttribute('width') : A.W) / A.W, sy = sx;
       merge(who, 'body', box(A.x0 * sx, A.x1 * sx, A.y0 * sy, A.y1 * sy));
+      // the frozen-pose check (29 Nov 2026): the painting drawn and its exact screen transform. The same painting with the same transform is
+      // the same pixels, so a run of equal signatures is a frozen pose; rot / tx / ty measure the motion of a raised-arm pose
+      { const c = chars[who]; c.sig = (c.sig || '') + id + ':' + [M.a, M.b, M.c, M.d].map((v) => v.toFixed(4)).join(',') + ',' + M.e.toFixed(1) + ',' + M.f.toFixed(1) + ';';
+        if (!c.pose) { c.pose = id; c.rot = +(Math.atan2(M.b, M.a) * 180 / Math.PI).toFixed(2); c.tx = +M.e.toFixed(1); c.ty = +M.f.toFixed(1); } }
       if (who === 'glitch') merge(who, 'parts', box(A.x0 * sx, A.x1 * sx, A.y0 * sy, A.y1 * sy)); else merge(who, 'head', box(A.hl * sx, A.hr * sx, A.y0 * sy, A.yb * sy)); }
     if (chars.glitch) { const g = chars.glitch.body; chars.glitch.head = [g[0], g[1], g[2], Math.round(g[1] + .5 * (g[3] - g[1]))]; }
     for (const h of dyn.querySelectorAll('[data-hat]')) { if (vis(h) < .3 || h.closest('[data-hud]')) continue; const hc = h.closest('[clip-path]'); if (hc && /#s4|#fc/.test(hc.getAttribute('clip-path'))) continue; let hb = null; for (const q of h.querySelectorAll('path, circle')) { const cq = q.closest('[clip-path]'); if (cq && h.contains(cq)) continue; const R = q.getBoundingClientRect(); if (R.width < 1) continue; const r = R4(R); hb = hb ? [Math.min(hb[0], r[0]), Math.min(hb[1], r[1]), Math.max(hb[2], r[2]), Math.max(hb[3], r[3])] : r; }   // the hat's visible outline only (the tweed stripes inside its clip paths are not measured)
