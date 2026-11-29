@@ -183,12 +183,12 @@ function rootTunnel(t) { let s = `<rect width="1920" height="1080" fill="url(#so
   for (let i = 0; i < 6; i++) { const ph = ((t * .35 + i / 6) % 1); s += `<circle cx="${n2(lerp(150, 1650, ph))}" cy="${n2(lerp(1000, 0, ph) + 30 * Math.sin(i))}" r="14" fill="#7CC8F2" opacity=".75"/>`; }
   return s; }
 // inside the thick green stem: big pale, juicy cells; o.drops = how full they are (0..1), o.glow
-function stemCells(t, o = {}) { let s = `<rect width="1920" height="1080" fill="#BFE39A"/>`; const full = o.drops === undefined ? .3 : o.drops;
+function stemCells(t, o = {}) { let s = `<rect width="1920" height="1080" fill="${o.bgc || "#BFE39A"}"/>`; const full = o.drops === undefined ? .3 : o.drops;
   const C = []; for (let r = 0; r < 6; r++) for (let c = 0; c < 9; c++) C.push([c * 240 + (r % 2) * 120 - 60, r * 210 - 40]);
-  C.forEach(([x, y], i) => { const rx = 128, ry = 112; s += `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#EAF7CF" stroke="#7DB24E" stroke-width="10"/>`;
+  C.forEach(([x, y], i) => { const rx = 128, ry = 112; s += `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${o.cell || "#EAF7CF"}" stroke="${o.wall || "#7DB24E"}" stroke-width="10"/>`;
     if (hash(i, 4) < full) s += `<circle cx="${n2(x + 30 * (hash(i, 6) - .5))}" cy="${n2(y + 24 + 4 * Math.sin(t * 2 + i))}" r="${n2(34 + 14 * hash(i, 8))}" fill="#8ED0F5" stroke="#3C8FCB" stroke-width="4" opacity=".85"/><ellipse cx="${n2(x - 8)}" cy="${n2(y + 10)}" rx="8" ry="12" fill="#fff" opacity=".8"/>`; });
   if (o.glow) s += `<rect width="1920" height="1080" fill="#9FE0FF" opacity="${n2(.18 * o.glow)}"/>`;
-  return s; }
+  return o.k ? `<g transform="translate(960 540) scale(${o.k}) translate(-960 -540)">${s}</g>` : s; }
 // the stem's skin from inside, at the top of the frame, with a spine (a spine-like leaf) standing out of it: the drop meets it
 function spineBase(t) { let s = stemCells(t, { drops: .55 });
   s += `<path d="M0 0 H1920 V250 Q1440 300 960 280 Q480 300 0 250Z" fill="#2E7A2A" stroke="${INK4}" stroke-width="8"/><path d="M0 250 Q480 300 960 280 Q1440 300 1920 250" stroke="#6CC04A" stroke-width="10" fill="none"/>`;

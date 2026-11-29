@@ -88,7 +88,7 @@ const SH_ANSWER = () => [
     render: (t) => worldW(t, [1, 960, 540], ["basil", "momo", "pip"], { leaves: false }) + chip(t, LA("a103") + 1.3, 960, 250, "A CACTUS IS A PLANT: it makes its own food", 46) + HUD(t) },
   { t0: gapCut("a103", "a104"), kind: "WIDE", subj: ["score", "pip"], scene: "answer", label: "WIDE: the score: YOU +1, Pip +1",
     render: (t) => bg("stage") + stageCast("momo", 560, 1040, 400, t, { poses: [[0, "sit"]], look: 3 }) + stageCast("pip", 960, 1040, 390, t, { achieved: true, poses: [[0, "sit"], [MK("coin"), "cheer"], [MK("coin") + 1.4, "sit"]] }) + stageCast("basil", 1360, 1040, 400, t, { flip: true, poses: [[0, "sit"]], look: -3 }) + coin(t, MK("coin"), 960, 360) + HUD(t) },
-  { t0: gapCut("a104", "a105"), kind: "CU", subj: ["momo"], scene: "answer", label: "CLOSE-UP: Momo: next time, I'm looking for green!", render: (t) => bg("stage") + stageCast("momo", 1240, 1430, 1250, t, { poses: [[0, "sit"]], look: -2 }) + say("a105", 640, 200, t) + HUD(t) },
+  { t0: gapCut("a104", "a105"), kind: "CU", subj: ["momo"], scene: "answer", label: "CLOSE-UP: Momo: next time, I'm looking for green!", render: (t) => sunburst(t) + stageCast("momo", 1240, 1430, 1250, t, { poses: [[0, "sit"]], look: -2 }) + say("a105", 640, 200, t) + HUD(t) },
   { t0: gapCut("a105", "a106"), kind: "CU", subj: ["basil"], scene: "answer", label: "CLOSE-UP: Basil: I'll check what the roots really do (oops)",
     render: (t) => bg("stage") + stageCast("basil", 700, 1310, 1150, t, { flip: false, poses: [[0, "sit"], [LB("a106") + .05, "oops"]], look: 2 }) + say("a106", 1350, 200, t) + HUD(t) },
 ];
@@ -137,7 +137,7 @@ const SH_END = () => [
   { t0: LA("h1304t") - .25, kind: "CARD", subj: ["two"], scene: "nyk", label: "CARD: two!", render: (t) => `<rect width="1920" height="1080" fill="${P.sun}"/>` + slamV2("2", 520, 380, "#fff", clamp((t - LA("h1304t") + .05) / .15)) + logo(t) },
   { t0: LA("h1305") - .15, kind: "CARD", subj: ["nyk"], scene: "nyk", label: "CARD: NOW YOU KNOW! (the trio cheer in bursts, then wave)",
     render: (t) => { const k = LA("h1305"); return sunburst(t) + confettiBurst(t, k) + slamV2("NOW YOU KNOW!", 300, 150, P.sun, clamp((t - k) / .18))
-      + stageCast("momo", 520, 1080, 470, t, { poses: cheerBursts(k) }) + stageCast("pip", 960, 1080, 455, t, { poses: cheerBursts(k, .25) }) + stageCast("basil", 1400, 1080, 470, t, { flip: true, poses: cheerBursts(k, .5) }) + logo(t); } },
+      + stageCast("momo", 520, 1080, 470, t, { keepPose: true, achieved: true, poses: cheerBursts(k) }) + stageCast("pip", 960, 1080, 455, t, { keepPose: true, achieved: true, poses: cheerBursts(k, .25) }) + stageCast("basil", 1400, 1080, 470, t, { keepPose: true, achieved: true, flip: true, poses: cheerBursts(k, .5) }) + logo(t); } },
 ];
 const homeCast = (t) => { const c = stageCam([960, 700], 1.3, [960, 600]), at = (p) => camPt(c, p); let s = "";
   { const [x, y] = at(BAS); s += stageCast("basil", x, y, BAS[2] * c[0], t, { flip: true, poses: [[0, "sit"], ...waveOnce(SCN.home.t0 + .5)], look: -4 }); }
