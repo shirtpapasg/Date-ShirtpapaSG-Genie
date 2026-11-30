@@ -1,6 +1,7 @@
 # P4 EP17 "Shape of Shadows: Triangular, Circular, Sundial | Can a Cone Make a Circle? | P4 EP17": the fifteenth new-style TheOneApp, Explained episode and the FIRST WITH THE COLD OPEN. STATE (30 Nov 2026)
 
 ## v2 (30 Nov 2026): THE FIX THE TEACHER ASKED FOR, replacing ww4BkS7NwrU
+**LIVE v2: https://youtu.be/QfiVqBOuTdk** (public, Made for Kids, both P4 playlists at position 17; ww4BkS7NwrU Unlisted, never deleted; TheOneApp PR #309 merged).
 The teacher, 30 Nov, on the live EP17 (a close-up of Momo, paw on her head): "fix the scarf. EP17. Also, the "say it with me" is once again
 all 3 back to back. Anyway to split them?"; then "you can return back to the pet buddies not wearing any items"; then "Is the video once
 again in 30 or 60 fps?"; and the pre-upload checklist (vault `Reference/Explained-Checklist.md`, below, every item PASS before the upload).
@@ -51,8 +52,8 @@ again in 30 or 60 fps?"; and the pre-upload checklist (vault `Reference/Explaine
 | 15 | Science | PASS | unchanged from v1 (no line changed) |
 | 16 | Spelling list | PASS | unchanged: SHAPE, TRIANGULAR, CIRCULAR, OPPOSITE, SUNDIAL (comb 17; Heart's clips in spell.pack) |
 | 17 | Title | PASS | "Shape of Shadows: Triangular, Circular, Sundial \| Can a Cone Make a Circle? \| P4 EP17" (85 characters) |
-| 18 | Upload | UPLOAD_PENDING | upload_ex_v2.json: public, Made for Kids (explained_upload.py), both playlists right after ww4BkS7NwrU, chapters in the description; the old one replaced at the teacher's request: out of both playlists, Unlisted, never deleted |
-| 19 | App | APP_PENDING | TheOneApp P4 no. 17 url -> the new id (was: 'n-zv_M6pGlM' kept), comb 17 unchanged; never deployed |
+| 18 | Upload | PASS | QfiVqBOuTdk (30 Nov, 14:37 UTC): public, madeForKids true, 4:53, the buddy thumbnail set (maxres checked: Pip, no goggles); both P4 playlists at position 17 between 1VadnajkzCU and CHAXJoRGXgU; chapters in the description; ww4BkS7NwrU: NEW VERSION first line, out of both playlists, Unlisted (set_unlisted.py), never deleted; apply_chapters.py --only QfiVqBOuTdk: 0 of 0 |
+| 19 | App | PASS | TheOneApp PR #309 MERGED: P4 no. 17 url -> QfiVqBOuTdk (was: 'n-zv_M6pGlM' kept), moments re-timed (2:31, 3:03, 3:10), comb 17 unchanged; npm test 645 pass, 3 fail (208, 636, 639) = main; not deployed |
 Built line for line from the build-ready script (vault `Plans/videos/P4-new/p4_ep17_explained_script.md`, **v4**: the cold open with a
 buddy's mistake, Basil's shadow show, and its payoff; v3: the Mark Sentence cards spread out; spot the mistake with Momo's notes). The
 teacher: "so far this format is stable. Go ahead and create all the way to episode 10. put them live" (later EP15 and on; no review round).
