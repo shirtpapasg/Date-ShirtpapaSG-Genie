@@ -1,4 +1,58 @@
 # P4 EP17 "Shape of Shadows: Triangular, Circular, Sundial | Can a Cone Make a Circle? | P4 EP17": the fifteenth new-style TheOneApp, Explained episode and the FIRST WITH THE COLD OPEN. STATE (30 Nov 2026)
+
+## v2 (30 Nov 2026): THE FIX THE TEACHER ASKED FOR, replacing ww4BkS7NwrU
+The teacher, 30 Nov, on the live EP17 (a close-up of Momo, paw on her head): "fix the scarf. EP17. Also, the "say it with me" is once again
+all 3 back to back. Anyway to split them?"; then "you can return back to the pet buddies not wearing any items"; then "Is the video once
+again in 30 or 60 fps?"; and the pre-upload checklist (vault `Reference/Explained-Checklist.md`, below, every item PASS before the upload).
+- **The scarf: the cause.** `spr/momo_nkt_oops.png` and `spr/momo_nkt_waving.png` (`../p4ep02/nk_talk.py`, 27 Nov) are not paintings: the
+  teacher painted the neckerchief only on arms_crossed / thinking / pointing / cheer / surprised (`momo_nk_*`); for oops and waving the script
+  cut the scarf out of the arms-crossed painting by pixel difference and pasted it at a fixed offset. In the arms-crossed painting the band's
+  end is tucked under her crossed arm; on oops / waving that arm is raised, so the pasted band runs out straight across it as a flat strip
+  (mirrored, to the LEFT: v1 shot 53, the 3:40 close-up the teacher sent). In v1: oops in shots 53-55 (3:40.3-3:51.4), waving in shots 5
+  (0:16.6-0:17.8) and 62 (4:18.8-4:20.0).
+- **The fix (no redrawing): the buddies wear NO items** (`noitems.js`, loaded after items_options.js): Momo's manifest entries point at the
+  teacher's plain paintings (`spr/momo_<pose>.png`, ep00's anchors; the shared manifest is NOT changed, so the earlier episodes' builds are
+  as they were), and `itemsOf` draws nothing on anyone (no goggles on Pip, no scarf / medal / magnifier on Momo, Basil plain). The score bar
+  faces, the card discs, the subscribe beat and the thumbnail follow (the thumbnail cuts Pip out of this page: no goggles now).
+- **The same pasted sprites in the other LIVE P4 Explained episodes (NOT changed, report only)**: every one uses `momo_nkt_waving` in its
+  welcome / tell-someone / end waves and most use `momo_nkt_oops` in the spot-the-mistake: EP3 0:18, 3:42, 4:08 · EP4 0:20, 4:27, 4:53 · EP5 0:11
+  (oops), 0:11, 3:55, 4:30, 5:01 · EP6 0:09, 3:43, 4:07 · EP7 0:09, 3:08 (oops), 3:32, 3:59 · EP8 0:17, 2:55, 3:11, 3:35 · EP9 0:11, 2:51
+  (oops), 3:23, 3:50 · EP10 0:10, 1:55, 3:19 (oops), 3:54, 4:18 · EP11 0:09, 2:48-2:60 (oops, shots 45-47), 3:48, 4:18 · EP12 0:06-0:09
+  (oops), 0:10, 4:04, 4:33 · EP13 0:09, 4:00, 4:29 · EP14 0:15, 3:19-3:30 (oops, shots 52-54), 3:54, 4:23 · EP15 0:12, 3:42-3:45 (oops),
+  3:58, 4:27 · EP16 0:11, 3:44-3:47 (oops), 4:01, 4:27 (each its shot census). Not fixed in the shared file: the shared manifest stays.
+- **The cards (script v6): never two back to back.** Card 1 after the ZOOM IN! (unchanged, 1:33); card 2 straight after s101 "Now, side by
+  side. The same hat, turned three ways." (2:21, over the three panels, set "three"); card 3 straight after s104 "In the morning and late
+  afternoon..." (2:43); card 4 straight after Pip's s105 "And around noon..." (2:58). Each opens with Momo's own "Say it with me!", n of 4 in
+  order. Same lines and voices (make_voice: all cached); the length is unchanged (292.04 s); the chapters too (the scene starts did not move).
+  Re-timed: shotBalls / shotOpposite and two sound cues now start from the card before them (gapCut("m102", "s102"), gapCut("m104", "s106")).
+- **60 fps:** render.js `FPS = +(process.env.FPS || 60)`; 17523 frames; `../qa/shot_rules.py` now reads the video's own rate with ffprobe
+  for the cut test (it assumed 30; backward compatible). hold_check / camera_motion_check sample at 4 fps (rate-independent).
+- **Files:** `p4ep17_ex.mp4` in RAM (99 MB; v1 kept as `p4ep17_ex_v1.mp4`); `upload_ex_v2.json` (key ...-v2, same title, tags, thumbnail, the
+  description + the grown-ups like-and-subscribe paragraph the kit requires, `replaces` / `retire_old`, both playlists after ww4BkS7NwrU);
+  `rebuild_and_upload_v2.sh` (stops unless ffprobe says 1920,1080,60/1; then the upload and set_unlisted.py for the old one).
+
+### The pre-upload checklist (vault Reference/Explained-Checklist.md), filled for v2
+| # | Item | Result | Evidence |
+|---|---|---|---|
+| 1 | Cold open | PASS | shots 1-5 (qa/v2_shots_0.jpg): Basil's shadow show at 0:00 with CAN A CONE MAKE A CIRCLE? and TA-DA! in frame 0; Momo "What are you doing, Basil?"; Heart "...Let's investigate!" at 0:16; Basil picks his wrong idea (1) |
+| 2 | The pick | PASS | shots 8-13: three numbered cards, the 6.5 s ring + LOCKED IN!, the four-face score bar (item-free faces); Basil 1, Momo 2, Pip 3, one line each |
+| 3 | ZOOM IN! (move 1) | PASS | shots 15-22 (qa/v2_shots_1.jpg): lit part, red traces, labels; camera_motion_check: 2 moves allowed, PASS |
+| 4 | The ride, Shrink Ray (light) | PASS | shots 25-34 (qa/v2_shots_2.jpg): SHRINK IN, ride, POP! back (TRS "ray"); shot_rules: moves 2 |
+| 5 | Side by side | PASS | shots 35, 38-40, 43, 46-47: zoom, red trace, labels |
+| 6 | Spot the mistake | PASS | shots 48-55 (qa/v2_shots_4.jpg): Momo's MY NOTES, one mistake (noon longest; not the cold open's), the ring (the 5 s count, the bell and the stamp: shot 51, 6.1 s on screen, as EP10-EP16), red strike then green "the shortest.", Momo shy (oops), YOU 1 and the buddies 0 at 3:50 |
+| 7 | Answer and score | PASS | shots 56-60: card 2 lights, YOU 2, Momo 1 |
+| 8 | "Say it with me" cards | PASS | qa/v2_cards_cutsheet.jpg: 1 of 4 at 1:33, 2 of 4 at 2:21, 3 of 4 at 2:43, 4 of 4 at 2:58; each card alone, a picture shot between every two (shots 35 / 36-37 / 38-40 / 41-42 / 43 / 44-45 / 46); read by Momo, never Heart |
+| 9 | Key-word shelf | PASS | window.KWLAND: SHAPE 22.25 < cut 23.58, TRIANGULAR 77.01 < 77.51, CIRCULAR 86.21 < 86.56, OPPOSITE 190.88 < 191.13, SUNDIAL 196.79 < 197.89 (each 2 s); the five = comb 17 |
+| 10 | The close | PASS | qa/v2_shots_5.jpg: the payoff 4:11 (Basil's moon), Tell someone at home! 4:18, the read-along, NOW YOU KNOW! held about 2 s, the like / bell / SUBSCRIBE beat to grown-ups |
+| 11 | Thumbnail | PASS | thumb_buddy.jpg (rebuilt): Pip surprised, no goggles; sky-blue burst; WHICH SHAPE?; EP16 was Basil on coral |
+| 12 | No items, painted only | PASS | qa/v2_momo_stills.jpg + qa/v2_shots_0-5.jpg (a still of every shot): Momo no scarf / medal, Pip no goggles, Basil plain; census poses all plain (`momo_*`, `pip_*`, `basil_*`, no nk / nkt / doc / det / run); nothing cut off |
+| 13 | Shots and timing | PASS | shot_rules census + video ALL RULES PASS: cuts inside lines 0, crops 0, longest shot 8.30 s; longest line 6.04 s (h004); hold_check longest 7.50 s, 0 over 10 s; face_cover_scan "no face covered" |
+| 14 | The file | PASS | ffprobe `1920,1080,60/1,17523`; -16.1 LUFS; true peak -3.8 dBTP; decode errors 0; the mix: no gap under -45 dB for 0.5 s (music under all of it) |
+| 15 | Science | PASS | unchanged from v1 (no line changed) |
+| 16 | Spelling list | PASS | unchanged: SHAPE, TRIANGULAR, CIRCULAR, OPPOSITE, SUNDIAL (comb 17; Heart's clips in spell.pack) |
+| 17 | Title | PASS | "Shape of Shadows: Triangular, Circular, Sundial \| Can a Cone Make a Circle? \| P4 EP17" (85 characters) |
+| 18 | Upload | UPLOAD_PENDING | upload_ex_v2.json: public, Made for Kids (explained_upload.py), both playlists right after ww4BkS7NwrU, chapters in the description; the old one replaced at the teacher's request: out of both playlists, Unlisted, never deleted |
+| 19 | App | APP_PENDING | TheOneApp P4 no. 17 url -> the new id (was: 'n-zv_M6pGlM' kept), comb 17 unchanged; never deployed |
 Built line for line from the build-ready script (vault `Plans/videos/P4-new/p4_ep17_explained_script.md`, **v4**: the cold open with a
 buddy's mistake, Basil's shadow show, and its payoff; v3: the Mark Sentence cards spread out; spot the mistake with Momo's notes). The
 teacher: "so far this format is stable. Go ahead and create all the way to episode 10. put them live" (later EP15 and on; no review round).

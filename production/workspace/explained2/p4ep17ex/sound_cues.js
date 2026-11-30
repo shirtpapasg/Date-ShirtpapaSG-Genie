@@ -39,10 +39,10 @@ window.CUES = (() => { const ev = [], E = (t, k, v) => { if (isFinite(t)) ev.pus
   // ---- side by side: the three panels pop and their shadows are traced; the balls; the lawn (the Sun); morning | late afternoon; noon; the
   //      Sun moving across the sky; the sundial
   [0, 1, 2].forEach((i) => { E(S.side.t0 + .2 + i * .5, "softpop", i); E(S.side.t0 + 1.0 + i * .85, "marker"); });
-  E(gapCut("s101", "s102") + .9, "marker"); E(B("s102") + .1, "cheerhit"); E(mk("sturn") - .1, "softpop", 2);
+  E(gapCut("m102", "s102") + .9, "marker"); E(B("s102") + .1, "cheerhit"); E(mk("sturn") - .1, "softpop", 2);
   E(mk("ssun") - .2, "tagpop", 1); E(mk("smorn") - .2, "tagpop", 1); E(mk("slate") - .2, "tagpop", 2); E(mk("slong") - .2, "marker"); E(mk("slow") - .2, "softpop", 3);
   E(mk("snoon") - .2, "tagpop", 1); E(mk("sshort") - .3, "marker"); E(B("s105") + .1, "cheerhit");
-  E(gapCut("s105", "s106") + .3, "whoosh"); E(mk("kwopp") + 2.2, "tagpop", 2);
+  E(gapCut("m104", "s106") + .3, "whoosh"); E(mk("kwopp") + 2.2, "tagpop", 2);
   E(mk("stime") - .3, "marker"); E(mk("stime") - .1, "softpop", 1);
   // ---- spot the mistake: Momo's easel (paper); the prompt (slam, the arms pop); the ring (ticks, the bell, the stamp); the strike (a marker
   //      scribble) and the green rewrite (a soft chime); Momo's oops (the sad trombone); the strip; the coin

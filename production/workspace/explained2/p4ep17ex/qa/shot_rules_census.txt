@@ -35,19 +35,19 @@ STAGED-SHOT CHECK: 69 shots, 68 cuts, 75 voiced lines, 3057 samples, END 292.04 
   ok   shot 33 INS  : gap r107 ends 132.12 | cut 133.60 | s101 starts 136.66
   ok   shot 34 WIDE : gap r107 ends 132.12 | cut 135.20 | s101 starts 136.66
   ok   shot 35 INS  : gap r107 ends 132.12 | cut 136.25 | s101 starts 136.66
-  ok   shot 36 INS  : gap s101 ends 140.36 | cut 140.68 | s102 starts 141.00
-  ok   shot 37 WIDE : gap s102 ends 144.16 | cut 144.48 | s103 starts 144.80
-  ok   shot 38 INS  : gap s103 ends 149.22 | cut 149.55 | s104 starts 149.87
-  ok   shot 39 INS  : gap s104 ends 154.20 | cut 154.50 | s105 starts 154.80
-  ok   shot 40 INS  : gap s105 ends 159.53 | cut 159.84 | s106 starts 160.16
-  ok   shot 41 INS  : gap s106 ends 163.63 | cut 164.78 | s107 starts 165.93
-  ok   shot 42 CARD : gap s107 ends 168.76 | cut 170.44 | m2s starts 172.11
-  ok   shot 43 CARD : gap m2s ends 173.15 | cut 173.66 | m102 starts 174.18
-  ok   shot 44 CARD : gap m102 ends 177.78 | cut 179.19 | m3s starts 180.60
-  ok   shot 45 CARD : gap m3s ends 181.64 | cut 182.16 | m103 starts 182.67
-  ok   shot 46 CARD : gap m103 ends 186.82 | cut 188.23 | m4s starts 189.65
-  ok   shot 47 CARD : gap m4s ends 190.69 | cut 191.20 | m104 starts 191.71
-  ok   shot 48 INS  : gap m104 ends 195.63 | cut 197.89 | n101 starts 198.30
+  ok   shot 36 CARD : gap s101 ends 140.36 | cut 140.78 | m2s starts 141.20
+  ok   shot 37 CARD : gap m2s ends 142.24 | cut 142.76 | m102 starts 143.27
+  ok   shot 38 INS  : gap m102 ends 146.87 | cut 148.18 | s102 starts 149.50
+  ok   shot 39 WIDE : gap s102 ends 152.66 | cut 152.97 | s103 starts 153.29
+  ok   shot 40 INS  : gap s103 ends 157.72 | cut 158.04 | s104 starts 158.36
+  ok   shot 41 CARD : gap s104 ends 162.69 | cut 163.11 | m3s starts 163.53
+  ok   shot 42 CARD : gap m3s ends 164.57 | cut 165.08 | m103 starts 165.59
+  ok   shot 43 INS  : gap m103 ends 169.74 | cut 171.04 | s105 starts 172.33
+  ok   shot 44 CARD : gap s105 ends 177.06 | cut 177.48 | m4s starts 177.90
+  ok   shot 45 CARD : gap m4s ends 178.94 | cut 179.45 | m104 starts 179.96
+  ok   shot 46 INS  : gap m104 ends 183.88 | cut 185.20 | s106 starts 186.51
+  ok   shot 47 INS  : gap s106 ends 189.98 | cut 191.13 | s107 starts 192.28
+  ok   shot 48 INS  : gap s107 ends 195.11 | cut 197.89 | n101 starts 198.30
   ok   shot 49 INS  : gap n101 ends 202.99 | cut 203.34 | n102 starts 203.70
   ok   shot 50 INS  : gap n102 ends 206.09 | cut 206.41 | n103 starts 206.73
   ok   shot 51 CARD : gap n103 ends 210.88 | cut 211.08 | n104 starts 217.32
@@ -105,19 +105,19 @@ STAGED-SHOT CHECK: 69 shots, 68 cuts, 75 voiced lines, 3057 samples, END 292.04 
   ok   32 MED   momo+basil+pip+small-wall -> 33 INS   pop-back              
   ok   33 INS   pop-back               -> 34 WIDE  momo+basil+pip+show   
   ok   34 WIDE  momo+basil+pip+show    -> 35 INS   three-ways            
-  ok   35 INS   three-ways             -> 36 INS   balls+momo            
-  ok   36 INS   balls+momo             -> 37 WIDE  lawn+momo+pip+basil   
-  ok   37 WIDE  lawn+momo+pip+basil    -> 38 INS   morn-aft              
-  ok   38 INS   morn-aft               -> 39 INS   noon+pip              
-  ok   39 INS   noon+pip               -> 40 INS   opposite+momo         
-  ok   40 INS   opposite+momo          -> 41 INS   sundial+basil         
-  ok   41 INS   sundial+basil          -> 42 CARD  mark-intro-2+momo     
-  ok   42 CARD  mark-intro-2+momo      -> 43 CARD  mark-2+momo           
-  ok   43 CARD  mark-2+momo            -> 44 CARD  mark-intro-3+momo     
-  ok   44 CARD  mark-intro-3+momo      -> 45 CARD  mark-3+momo           
-  ok   45 CARD  mark-3+momo            -> 46 CARD  mark-intro-4+momo     
-  ok   46 CARD  mark-intro-4+momo      -> 47 CARD  mark-4+momo           
-  ok   47 CARD  mark-4+momo            -> 48 INS   easel+momo            
+  ok   35 INS   three-ways             -> 36 CARD  mark-intro-2+momo     
+  ok   36 CARD  mark-intro-2+momo      -> 37 CARD  mark-2+momo           
+  ok   37 CARD  mark-2+momo            -> 38 INS   balls+momo            
+  ok   38 INS   balls+momo             -> 39 WIDE  lawn+momo+pip+basil   
+  ok   39 WIDE  lawn+momo+pip+basil    -> 40 INS   morn-aft              
+  ok   40 INS   morn-aft               -> 41 CARD  mark-intro-3+momo     
+  ok   41 CARD  mark-intro-3+momo      -> 42 CARD  mark-3+momo           
+  ok   42 CARD  mark-3+momo            -> 43 INS   noon+pip              
+  ok   43 INS   noon+pip               -> 44 CARD  mark-intro-4+momo     
+  ok   44 CARD  mark-intro-4+momo      -> 45 CARD  mark-4+momo           
+  ok   45 CARD  mark-4+momo            -> 46 INS   opposite+momo         
+  ok   46 INS   opposite+momo          -> 47 INS   sundial+basil         
+  ok   47 INS   sundial+basil          -> 48 INS   easel+momo            
   ok   48 INS   easel+momo             -> 49 INS   easel-line2+momo      
   ok   49 INS   easel-line2+momo       -> 50 INS   prompt                
   ok   50 INS   prompt                 -> 51 CARD  spot-ring             
@@ -168,15 +168,15 @@ STAGED-SHOT CHECK: 69 shots, 68 cuts, 75 voiced lines, 3057 samples, END 292.04 
   ok   r103   basil   100.0 % of 24 samples
   ok   r105   momo    100.0 % of 35 samples
   ok   r107   pip     100.0 % of 24 samples
-  ok   s102   momo    100.0 % of 31 samples
-  ok   s105   pip     100.0 % of 48 samples
-  ok   s107   basil   100.0 % of 28 samples
   ok   m2s    momo    100.0 % of 10 samples
   ok   m102   momo    100.0 % of 36 samples
+  ok   s102   momo    100.0 % of 32 samples
   ok   m3s    momo    100.0 % of 10 samples
   ok   m103   momo    100.0 % of 42 samples
-  ok   m4s    momo    100.0 % of 10 samples
+  ok   s105   pip     100.0 % of 47 samples
+  ok   m4s    momo    100.0 % of 11 samples
   ok   m104   momo    100.0 % of 39 samples
+  ok   s107   basil   100.0 % of 29 samples
   ok   n101   momo    100.0 % of 47 samples
   ok   n102   momo    100.0 % of 23 samples
   ok   n104   basil   100.0 % of 27 samples
@@ -204,9 +204,9 @@ STAGED-SHOT CHECK: 69 shots, 68 cuts, 75 voiced lines, 3057 samples, END 292.04 
   ok: his eyes are clear in all 0 samples where he is on screen
 
 (+) art: Basil painted only (basil_*); no code hat; Pip's goggles whole
-  ok: all 1547 Basil sprite draws come from basil_*
+  ok: all 1539 Basil sprite draws come from basil_*
   ok: no code-drawn hat anywhere
-  ok: Pip's goggles whole in all 3778 samples where he is on screen
+  ok: Pip's goggles whole in all 0 samples where he is on screen
 
 (+) every scene opens on its WIDE (or a full-frame INS / CARD)
   ok   hook: opens on shot 1 INS

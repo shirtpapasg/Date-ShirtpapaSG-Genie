@@ -29,7 +29,7 @@ function shotThreeWays(t) { const t0 = SCN.side.t0, kinds = ["up", "tip", "botto
 // and to the left of its ball, a little bigger (the ball is nearer the torch), still round; Momo points
 const ellD = (cx, cy, rx, ry, rot) => { const c = Math.cos(rot), s = Math.sin(rot), P = (a) => [cx + rx * Math.cos(a) * c - ry * Math.sin(a) * s, cy + rx * Math.cos(a) * s + ry * Math.sin(a) * c];
   return "M" + [...Array(49)].map((_, i) => P(i * Math.PI / 24)).map((q) => `${n2(q[0])} ${n2(q[1])}`).join(" L") + "Z"; };
-function shotBalls(t) { const t0 = gapCut("s101", "s102"), xs = [380, 800, 1220], BY = 680, R = 105, OFF = [-190, -200], rot = Math.atan2(OFF[1], OFF[0]);
+function shotBalls(t) { const t0 = gapCut("m102", "s102"), xs = [380, 800, 1220], BY = 680, R = 105, OFF = [-190, -200], rot = Math.atan2(OFF[1], OFF[0]);
   let wall = ""; xs.forEach((x) => { wall += `<path d="${ellD(x + OFF[0], BY + OFF[1], R * 1.3, R * 1.22, rot)}" fill="${SHC}"/>`; });
   let s = litWall(t, { cx: 760, cy: 470, r: 760, floor: 900, lampX: 1300, shadow: wall });
   xs.forEach((x, i) => { const ti = t0 + .3 + i * .45, ang = [0, 1.3, 2.6][i] + .4 * Math.sin(t * .8 + i);
@@ -69,7 +69,7 @@ const NOON_EL = 1.25;
 function shotNoon(t) { return lawnOne(t, "pip", NOON_EL, -1, { x: 1060, y: 960, h: 380, dist: 400, sunR: 70, trace: clamp((t - MK("sshort") + .3) / .7), poses: [[0, "pointing"], [LB("s105") + .1, "cheer"], [LB("s105") + 1.1, "sit"]] })
     + chip(t, MK("snoon") - .2, 480, 260, "AROUND NOON", 58, "#fff", "#C2410C") + chip(t, MK("sshort") - .2, 1500, 1010, "the SHORTEST shadow", 50, P.sun) + say("s105", 520, 560, t, { maxW: 600 }); }
 // 36: the Sun moves across the sky from the east to the west; Momo's shadow swings round to the OPPOSITE side, short around noon, long when low
-function shotOpposite(t) { const t0 = gapCut("s105", "s106"), u = clamp((t - t0 - .2) / 4.6), az = lerp(-1, .75, u), el = lerp(.52, 1.3, Math.cos(az * Math.PI / 2)), side = az < 0 ? -1 : 1, x = 900, y = 930, h = 320;
+function shotOpposite(t) { const t0 = gapCut("m104", "s106"), u = clamp((t - t0 - .2) / 4.6), az = lerp(-1, .75, u), el = lerp(.52, 1.3, Math.cos(az * Math.PI / 2)), side = az < 0 ? -1 : 1, x = 900, y = 930, h = 320;
   const S = sunFor(x, y, h, el, -side, 520 + 140 * Math.abs(az));
   const mix = (a, b, f) => '#' + [0, 1, 2].map((i) => Math.round(lerp(parseInt(a.substr(1 + 2 * i, 2), 16), parseInt(b.substr(1 + 2 * i, 2), 16), f)).toString(16).padStart(2, '0')).join('');
   const SK = [['#F59A7A', '#FFE1C2'], ['#4FAEEB', '#D6F0FF'], ['#F2994A', '#FFE3A8']], f = u * 2, sky = f < 1 ? [mix(SK[0][0], SK[1][0], f), mix(SK[0][1], SK[1][1], f)] : [mix(SK[1][0], SK[2][0], f - 1), mix(SK[1][1], SK[2][1], f - 1)];
@@ -84,13 +84,15 @@ function shotSundial(t) { const t0 = gapCut("s106", "s107"), u = clamp((t - t0) 
     + chip(t, MK("stime") - .1, 820, 1010, "the shadow moves as the Sun moves", 46, "#fff", "#1F5FD0"); }
 const SH_SIDE = () => [
   { t0: SCN.side.t0, kind: "INS", subj: ["three-ways"], scene: "side", label: "INSERT: one hat, three ways: SIDE ON: TRIANGULAR · TIP TO THE LIGHT: CIRCULAR · BOTTOM TO THE LIGHT: CIRCULAR (traced)", render: (t) => shotThreeWays(t) + HUD(t) },
-  { t0: gapCut("s101", "s102"), kind: "INS", subj: ["balls", "momo"], scene: "side", label: "INSERT: a ball turned three ways, three round shadows (traced); Momo", render: (t) => shotBalls(t) + HUD(t) },
+  ...msCard(1, "s101"),   /* v6 (30 Nov, the teacher: "once again all 3 back to back. Anyway to split them?"): card 2 alone, straight after the three ways */
+  { t0: gapCut("m102", "s102"), kind: "INS", subj: ["balls", "momo"], scene: "side", label: "INSERT: a ball turned three ways, three round shadows (traced); Momo", render: (t) => shotBalls(t) + HUD(t) },
   { t0: gapCut("s102", "s103"), kind: "WIDE", subj: ["lawn", "momo", "pip", "basil"], scene: "side", label: "WIDE: the void deck lawn by day, the trio in the sun, their shadows on the grass", render: (t) => shotLawn(t) + HUD(t) },
   { t0: gapCut("s103", "s104"), kind: "INS", subj: ["morn-aft"], scene: "side", label: "INSERT: MORNING (the Sun low in the east) | LATE AFTERNOON (low in the west): long shadows, traced", render: (t) => shotMornAft(t) + HUD(t) },
-  { t0: gapCut("s104", "s105"), kind: "INS", subj: ["noon", "pip"], scene: "side", label: "INSERT: AROUND NOON: the Sun high, Pip's short shadow (traced)", render: (t) => shotNoon(t) + HUD(t) },
-  { t0: gapCut("s105", "s106"), kind: "INS", subj: ["opposite", "momo"], scene: "side", label: "INSERT: the Sun moves across the sky; the shadow swings to the OPPOSITE side (OPPOSITE pops)", render: (t) => shotOpposite(t) + HUD(t) },
+  ...msCard(2, "s104"),   /* v6: card 3 alone, straight after MORNING | LATE AFTERNOON */
+  { t0: gapCut("m103", "s105"), kind: "INS", subj: ["noon", "pip"], scene: "side", label: "INSERT: AROUND NOON: the Sun high, Pip's short shadow (traced)", render: (t) => shotNoon(t) + HUD(t) },
+  ...msCard(3, "s105"),   /* v6: card 4 alone, straight after AROUND NOON (Pip's noon line sits between cards 3 and 4) */
+  { t0: gapCut("m104", "s106"), kind: "INS", subj: ["opposite", "momo"], scene: "side", label: "INSERT: the Sun moves across the sky; the shadow swings to the OPPOSITE side (OPPOSITE pops)", render: (t) => shotOpposite(t) + HUD(t) },
   { t0: gapCut("s106", "s107"), kind: "INS", subj: ["sundial", "basil"], scene: "side", label: "INSERT: a sundial: the rod's shadow moves round the dial (traced; SUNDIAL pops); Basil", render: (t) => shotSundial(t) + HUD(t) },
-  ...msCard(1, "s107"), ...msCard(2, "m102"), ...msCard(3, "m103"),
 ];
 /* ---------------------------------------------------------------- spot the mistake: Momo's notes ---------------------------------------------------------------- */
 // the line Momo reads glows: line 1 through n101, line 2 through n102
@@ -181,19 +183,19 @@ const SH_PAYOFF = () => [
 ];
 /* ---------------------------------------------------------------- the MARK SENTENCE cards (v3, 30 Nov: SPREAD through the episode) ----------------------------------------------------------------
    One sentence a card in big type, "n of 4" top right, a cream card with the yellow "✔ MARK SENTENCE" tab, the key words highlighted as they
-   are read, a dotted rule and the footer, "Write it this way in your exam." under it. Each placement (the script v3: card 1 after the ZOOM
-   IN!, cards 2, 3 and 4 after the side by side) is two shots per card: the card flies in over the scene's set (not yet lit) while Momo pops
+   are read, a dotted rule and the footer, "Write it this way in your exam." under it. Each placement (the script v6: card 1 after the ZOOM
+   IN!, card 2 after the three ways, card 3 after MORNING | LATE AFTERNOON, card 4 after AROUND NOON; never two back to back) is two shots per card: the card flies in over the scene's set (not yet lit) while Momo pops
    big into his coral disc at the left and says "Say it with me!" (a bubble; one per card, the brief), then the card alone on its own colour,
    read by Momo (lib.js markCard: the words light up as they are said), held about 2.5 s. */
 const MSC = [
   { sid: "m1s", id: "m101", who: "momo", disc: "#FF7A59", keyAt: [1, 7, 8, 12, 13, 14, 15], bgc: "#2A2266", size: 60, set: "zoom" },
-  { sid: "m2s", id: "m102", who: "momo", disc: "#FF7A59", keyAt: [5, 9], bgc: "#2F86A8", size: 72, others: ["pip", "basil"], set: "dial" },
+  { sid: "m2s", id: "m102", who: "momo", disc: "#FF7A59", keyAt: [5, 9], bgc: "#2F86A8", size: 72, others: ["pip", "basil"], set: "three" },
   { sid: "m3s", id: "m103", who: "momo", disc: "#FF7A59", keyAt: [3, 11, 12, 13, 14], bgc: "#4A1F4F", size: 62, set: "morn" },
   { sid: "m4s", id: "m104", who: "momo", disc: "#FF7A59", keyAt: [3, 4, 5], bgc: "#3C9A5F", size: 62, others: ["pip", "basil"], set: "noon" }];
 const MSFOOT = "Primary 4 Science · Energy · Light: the shape of a shadow";
 const msDeco = (i, c) => `<rect width="1920" height="1080" fill="${c}"/><g opacity=".18">${[...Array(6)].map((_, j) => `<circle cx="${200 + j * 330}" cy="${n2(540 + 330 * Math.sin(j * 1.9 + i))}" r="${130 + 50 * (j % 3)}" fill="#fff"/>`).join("")}</g>`;
 const msBuddy = (t, m, poses, jump) => `<circle cx="300" cy="700" r="250" fill="${m.disc}"/><circle cx="300" cy="700" r="250" fill="none" stroke="#fff" stroke-width="6" opacity=".5"/>` + stageCast(m.who, 300, 930, 470, t, { poses, jump });
-const msSet = (t, m) => `<g filter="url(#stB6)">${m.set === "zoom" ? rig17(t, { ...ZR, bgc: "#252C63" }) : m.set === "dial" ? dayLawn(t, { gy: 640, noBlock: 1 }) + sundialP(t, { cx: 820, cy: 800, rx: 470, ry: 150, hg: 230, az: -.45, el: .95 }).s
+const msSet = (t, m) => `<g filter="url(#stB6)">${m.set === "three" ? shotThreeWays(t) : m.set === "zoom" ? rig17(t, { ...ZR, bgc: "#252C63" }) : m.set === "dial" ? dayLawn(t, { gy: 640, noBlock: 1 }) + sundialP(t, { cx: 820, cy: 800, rx: 470, ry: 150, hg: 230, az: -.45, el: .95 }).s
   : m.set === "morn" ? lawnOne(t, "basil", LOW_EL, -1, { x: 620, h: 420, y: 960, noBlock: 1 }) : lawnOne(t, "pip", NOON_EL, -1, { x: 1060, y: 960, h: 380, dist: 400, sunR: 70 })}</g>`;
 function msShot(t, i) { const m = MSC[i], R = TL.lines[m.id], t0 = gapCut(m.sid, m.id, .5);
   return msDeco(i, m.bgc) + msBuddy(t, m, [[0, "sit"]], [])
@@ -205,7 +207,7 @@ function msIntro(t, i) { const m = MSC[i], S = TL.lines[m.sid], t0 = gapCut(MSC_
   return msSet(t, m) + `<rect width="1920" height="1080" fill="${P.night}" opacity=".35"/>`
     + OP(clamp((t - t0 - .1) / .3), msBuddy(t, m, [[0, "sit"], [S.end + .1, "pointing"], [S.end + 1.0, "sit"]], [[S.t - .1, 20]]))
     + LAB(markCard(t, { id: m.id, text: R.text, keys: m.keys, keyAt: m.keyAt, n: `${i + 1} of ${MSC.length}`, t0: t0 + .3, x: 640, y: 210, w: 1120, size: m.size, footer: MSFOOT })) + say(m.sid, 330, 330, t, { size: 44 }) + HUD(t); }
-const MSC_PREV = ["z108", "s107", "m102", "m103"];
+const MSC_PREV = ["z108", "s101", "s104", "s105"];   // v6: never two cards back to back
 // the two shots of card i (placed by the shot lists straight after the line prev)
 const msCard = (i, prev) => { const m = MSC[i]; return [
   { t0: gapCut(prev, m.sid, .5), kind: "CARD", subj: ["mark-intro-" + (i + 1), m.who], scene: i ? "side" : "zoom", label: `CARD: Mark Sentence card ${i + 1} of 4 flies in over the set; ${BNAME[m.who]} in the disc: Say it with me!`, render: (t) => msIntro(t, i) },

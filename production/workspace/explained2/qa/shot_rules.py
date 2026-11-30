@@ -56,8 +56,11 @@ if a.video:
     # colour, not grey: a change of backdrop hue (cream -> pale green) is a real change of picture even at the same brightness
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', a.video, '-vf', f'scale={w}:{h}:flags=area,format=rgb24', '-f', 'rawvideo', '-'], capture_output=True, check=True).stdout
     F = np.frombuffer(raw, np.uint8).reshape(-1, h, w, 3).astype(np.int16)
+    # the video's own frame rate (30 Nov: Explained renders at 60 fps; earlier episodes 30): the cut's first frame is t0 x that rate
+    _r = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=r_frame_rate', '-of', 'csv=p=0', a.video], capture_output=True, text=True).stdout.strip() or '30/1'
+    VFPS = (lambda n, d=1: float(n) / float(d))(*_r.split('/'))
     for s in shots[1:]:   # (a cut out of a MOVE is skipped: the move lands on its next framing by design)
-        k = int(np.ceil(s['t0'] * 30 - 1e-6))
+        k = int(np.ceil(s['t0'] * VFPS - 1e-6))
         if 0 < k < len(F): d = float((np.abs(F[k] - F[k - 1]).max(axis=2) > 18).mean()); vid[s['i']] = d
         # the transition kit (../transitions.js, 30 Nov): a POP! back (subj "pop-back") is not a cut: it grows out of the shot before it and
         # lands on the shot after it, like a MOVE (backward compatible: no earlier episode has that subject)

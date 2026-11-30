@@ -4,7 +4,10 @@ Plans/videos/P4-new/p4_ep17_explained_script.md, 30 Nov 2026): v4 the cold open 
 idea "a cone only makes triangle shadows"; Momo and Pip come in; Heart: "Hello, I'm Heart! Hmm... what decides the shape of a shadow? Let's
 investigate!") replaces the hook, the trio beat and the welcome; Basil turns the hat in the pick; Basil's answer line before Pip's; THE
 PAYOFF before "Tell someone at home!" (Basil turns the hat tip to the torch: a round moon, "So THAT's how!"). v3: the four Mark Sentence cards
-spread out (card 1 after the ZOOM IN!, cards 2-4 after the side by side), all read by Momo, each opening with his own "Say it with me!".
+spread out, all read by Momo, each opening with her own "Say it with me!". v6 (30 Nov: the teacher, "the 'say it with me' is once
+again all 3 back to back. Anyway to split them?"; "fix the scarf"; "you can return back to the pet buddies not wearing any items"): NO two
+cards back to back: card 1 after the ZOOM IN!, card 2 straight after s101 (the hat three ways), card 3 after s104 (MORNING | LATE
+AFTERNOON), card 4 after s105 (AROUND NOON); the buddies wear no items (noitems.js); rendered at 60 fps.
 The spot the mistake: Momo's notes ("Around noon, my shadow is the longest." -> "the shortest"), a different misconception from the cold open.
 The ride uses the shared SHRINK / POP! transition kit (../transitions.js): ("mark", "shrinkmove") + 1.85 s, ("mark", "popmove") + 1.75 s.
 NO GLITCH; no costumes; no guest. Every line is the script's.
@@ -99,16 +102,18 @@ SEQ1 = [
  #      from the Sun (OPPOSITE pops); a sundial (SUNDIAL pops); then cards 2, 3 and 4
  ("scene", "side"), ("wait", .25),
  ("say", "s101", H, "Now, side by side. The same hat, turned three ways.", o(pre=.2, kw=[["sthree", "three"]])),
+ # ---- MARK SENTENCE CARD 2 of 4 (v6: alone, straight after the three ways that show it: side on TRIANGULAR, tip / bottom CIRCULAR)
+ *card(2, "m102", "A cone can form a triangular shadow or a circular shadow."),
  ("say", "s102", M, "And a ball makes a round shadow, whichever way you turn it!", o(pre=.5, kw=[["sball", "ball"], ["sturn", "turn"]])),
  ("say", "s103", H, "Outdoors, the Sun is the source of light, and shadows change during the day.", o(pre=.5, kw=[["ssun", "sun"], ["sday", "day"]])),
  ("say", "s104", H, "In the morning and late afternoon, the Sun is low. Our shadows are long.", o(pre=.5, kw=[["smorn", "morning"], ["slate", "afternoon"], ["slow", "low"], ["slong", "long"]])),
+ # ---- CARD 3 of 4 (v6: alone, straight after MORNING | LATE AFTERNOON)
+ *card(3, "m103", "Our shadows are longest in the morning and late afternoon, when the Sun is low."),
  ("say", "s105", P, "And around noon, the Sun is high in the sky. Our shadows are shortest!", o(pre=.45, kw=[["snoon", "noon"], ["shigh", "high"], ["sshort", "shortest"]])),
+ # ---- CARD 4 of 4 (v6: alone, straight after AROUND NOON; Pip's noon line sits between cards 3 and 4)
+ *card(4, "m104", "Our shadows are shortest around noon, when the Sun is high in the sky."),
  ("say", "s106", H, "Your shadow always falls on the opposite side from the Sun.", o(pre=.5, post=2.6, term=["opposite"], kw=[["kwopp", "opposite"]])),
  ("say", "s107", B, "So a shadow can tell the time. A sundial!", o(pre=.45, post=3.7, kw=[["stime", "time"], ["kwsund", "sundial"]])),
- # ---- MARK SENTENCE CARDS 2, 3 and 4 of 4 (v3: after the side by side); Momo reads them
- *card(2, "m102", "A cone can form a triangular shadow or a circular shadow."),
- *card(3, "m103", "Our shadows are longest in the morning and late afternoon, when the Sun is low."),
- *card(4, "m104", "Our shadows are shortest around noon, when the Sun is high in the sky."),
  # ---- SPOT THE MISTAKE: Momo's MY NOTES easel, one mistake ("Around noon, my shadow is the longest."); cross your arms (the ring);
  #      "the longest." struck through in red, "the shortest." written under it in green (Basil says why); Momo shy; Pip reads the mark
  #      sentence; YOU +1
