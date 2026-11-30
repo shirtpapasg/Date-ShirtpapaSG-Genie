@@ -105,7 +105,7 @@ const SH_SPOT = () => [
   { t0: LB("n103") + .2, kind: "CARD", subj: ["spot-ring"], scene: "spot", label: "CARD: the arms-crossed ring (5 s), both lines of the notes big beside it", render: (t) => shotSpotRing(t) + HUD(t) },
   /* 46 INSERT: the strike and the rewrite: "closer to the object." struck through in red, "further away from the object." in green (Momo says why) */
   { t0: MK("bells") + .9, kind: "INS", subj: ["easel-fix", "momo"], scene: "spot", label: "INSERT: 'closer to the object' struck through in red; 'further away from the object' in green; Momo says why", away: 1,
-    render: (t) => spotBG(t, 1300) + TF(1180, 1250, .96, easel16(t, { lit: [0, 0], ...fixState(t) })) + stageCast("momo", 200, 1080, 320, t, { look: 3, poses: [[0, "pointing"], [LB("n104") + .1, "arms_crossed"]] }) + say("n104", 270, 430, t, { maxW: 400, size: 40 }) + HUD(t) },
+    render: (t) => spotBG(t, 1300) + TF(1120, 1250, .92, easel16(t, { lit: [0, 0], ...fixState(t) })) + stageCast("momo", 200, 1080, 320, t, { look: 3, poses: [[0, "pointing"], [LB("n104") + .1, "arms_crossed"]] }) + say("n104", 270, 430, t, { maxW: 400, size: 40 }) + HUD(t) },
   /* 47 CLOSE-UP: Pip shy (oops), the corrected line beside him */
   { t0: gapCut("n104", "n105"), kind: "CU", subj: ["pip"], scene: "spot", label: "CLOSE-UP: Pip shy (oops), the green line beside him",
     render: (t) => spotBG(t, 1300) + LAB(TF(580, 640, .95, fixedCard())) + stageCast("pip", 1360, 1380, 1120, t, { flip: true, look: -2, poses: [[0, "oops"]] }) + say("n105", 760, 160, t, { maxW: 640 }) + HUD(t) },

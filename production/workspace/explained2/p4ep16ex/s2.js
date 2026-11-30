@@ -99,7 +99,7 @@ function shotSpread(t) { const t0 = gapCut("r103", "r104"), f = lerp(.55, .97, e
   const [px, py] = rideAt(RIDE_FAR, f, "top"), [mx, my] = rideAt(RIDE_FAR, f, "bot");
   return rig16(t, { ...RIDE_FAR, bgc: "#151A3E", fan: [0] }) + stageCast("pip", px, py + 4, 120, t, { look: -3, poses: [[0, "pointing"]] }) + stageCast("momo", mx, my + 4, 120, t, { look: 3, poses: [[0, "surprised"]] })
     + stageCast("basil", RIDE_FAR.ox - 140, RIDE_FAR.by + 4, 110, t, { poses: [[0, "sit"]], look: 3 })
-    + sfxWord(t, t0 + .3, 560, 250, "ZOOM!", { size: 92, d: 1.0, rot: -6 }) + chip(t, MK("rmiss") - .2, 820, 1020, "just miss the paws", 48, "#fff") + chip(t, MK("rspread") - .2, 1350, 120, "spread apart", 52); }
+    + sfxWord(t, t0 + .3, 560, 250, "ZOOM!", { size: 92, d: 1.0, rot: -6 }) + chip(t, MK("rmiss") - .2, 820, 1020, "just miss the paws", 48, "#fff") + chip(t, MK("rspread") - .2, 1000, 170, "spread apart", 52); }
 // 29 WIDE: the wall face on: the dragon shadow (the paws' outline, x 1.2), Pip at its top edge, Momo at its bottom edge (DING!); the edge traced
 const WALLK = .42, WC = [900, 540];
 const wallShadowShot = (t, K, o) => { const s = WALLK * K, top = WC[1] + (DR.top - DR.cy) * s, bot = WC[1] + (DR.bot - DR.cy) * s, tx = WC[0] + DR.topX * s;

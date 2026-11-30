@@ -36,7 +36,7 @@ function wallWide(t, o = {}) { let s = litWall(t, { cx: SPOT_W[0], cy: SPOT_W[1]
 
 // the hook picture (full frame): the lit wall, the tiny dragon shadow in the middle of the light, the question words from the first frame
 function hookPic(t) { return litWall(t, { cx: 960, cy: 640, r: 460, floor: 1010, nolamp: 1, shadow: dragonOn(t, 940, 620, .2, DR_TINY, .35 * pulse(t, 1.0, .1, 1.2)) })
-    + slamV2("HOW DO YOU MAKE A", 120, 96, "#fff", clamp((t - .02) / .2)) + slamV2("SHADOW BIGGER?", 250, 116, P.sun, clamp((t - .22) / .2)); }
+    + slamV2("HOW DO YOU MAKE A", 120, 96, "#fff", clamp((t + .2) / .3)) + slamV2("SHADOW BIGGER?", 250, 116, P.sun, clamp((t + .1) / .3)); }
 const hookWords = () => T(960, 96, "HOW DO YOU MAKE A SHADOW BIGGER?", 64, P.sun, { ls: 3, x: `stroke="${P.ink}" stroke-width="12" stroke-linejoin="round" paint-order="stroke"` });
 
 const SH_OPEN = () => [
