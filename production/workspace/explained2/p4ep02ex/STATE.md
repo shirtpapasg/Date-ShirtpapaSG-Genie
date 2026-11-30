@@ -10,7 +10,9 @@ videos on Primary 4 following the same concepts" and new Explained episodes for 
 built as the script stands: six key words (FLAG 1), the 'transport' spelling sentence verbatim (FLAG 2), "a plant makes its own food in its
 leaves" (FLAG 3), Basil and his basil plant (FLAG 4); the thumbnail uses FLAG 5's alternative, Pip on purple (EP1 before is Momo on cyan, 3B
 after is Basil on orange). The buddies wear NO items (Pip has no goggles; the script's one goggles mention is out of date).
-**LIVE: TBD**
+**LIVE: https://youtu.be/n81LoS00DXE** (30 Nov 2026 UTC; public, Made for Kids; both P4 playlists at position 4, right after the new EP1
+-xmVg8DZO7s and right before 3B 4DpzX-8Jmxk; the old story EP2 GxL7QnGjaMc stays live where it is). TheOneApp PR #316 (no. 2 edited in place,
+`was: 'GxL7QnGjaMc'`, comb 2 = the six key words): OPEN (not merged here; the main session merges it under the teacher's standing OK).
 Copied from `../p4ep01ex/` (the key-word shelf, the P3 Mark Sentence cards, the spot-the-mistake easel / ring / strike, the cold open recipe with
 a held prop, the subscribe beat, `noitems.js`, the 60 fps `render.js`, lib.js buddy0 `o.held`); `ep01art.js` swapped for the new `ep02art.js`.
 Shared files used, not changed: `../transitions.js` + `../transitions_sfx.js` (style **"flow", Flow Rush, tint "water"**: the theme map's style
@@ -163,3 +165,12 @@ items PASS; filled in BEFORE the upload.
    mix:plants:38/39/40, lab:p4-1-1/2/4, lab:p4-2-3), comb 2 = the six key words; tests that pinned the old no. 2's times re-pointed to the new
    moments (moments.test.mjs: M-20 -> 1:03, lab p4-1-2 -> 1:03, the stem question -> 1:20, the button label; moments-tags.test.mjs: 'P4 2 1:03',
    "Roots absorb food" -> the roots moment 1:33); npm test with a real-format id: only 208, 636, 639 fail (as main); the website never deployed.
+
+## Result
+4:49 on YouTube (288.55 s, 1920x1080, **60 fps**, 17313 frames), 70 staged shots, 2 camera moves. Uploaded 30 Nov 2026 as **n81LoS00DXE** (public,
+Made for Kids, the buddy thumbnail: Pip, purple burst, WHERE'S ITS FOOD?), both P4 playlists at position 4 right after -xmVg8DZO7s (`--check`
+first: "would insert at position 4 (after -xmVg8DZO7s before 4DpzX-8Jmxk)" in both; read back after: ... hFAqFuGjwsk, -xmVg8DZO7s, n81LoS00DXE,
+4DpzX-8Jmxk ...; no other video moved). Chapters in the description (0:00, 0:22, 0:56, 1:55, 2:39, 2:59, 3:33, 4:04); `apply_chapters.py --only
+n81LoS00DXE`: 0 of 0. Checks on the final video: shot_rules ALL PASS; hold_check longest 7.25 s, 0 over 10 s; camera_motion_check PASS;
+face_cover_scan no face covered (census); -16.1 LUFS, true peak -3.7 dBTP, 0 decode errors; ffprobe 1920,1080,60/1. The first render passed
+every check and is the one uploaded.
