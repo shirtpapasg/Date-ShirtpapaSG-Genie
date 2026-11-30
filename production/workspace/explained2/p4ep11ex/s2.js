@@ -27,7 +27,7 @@ function shotVolume(t) { const sp = MK("vspace") - .2, X = 1330, Y = 600, K = 3.
     + chip(t, sp, 520, 760, "the amount of space", 50, "#fff") + chip(t, MK("occupies") - .2, 520, 880, "an object occupies", 50, "#fff"); }
 // 16: the MEASURING CYLINDER (a red trace up its side), the scale in millilitres (mℓ)
 function shotCylinder(t) { const X = 1220, Y = 1020, K = 1.5, s0 = MK("kwmc") + .2;
-  return plainBackdrop({ c0: "#EEF7FF", c1: "#BCD6EE" }) + TF(X, Y, K, cylE11(t, { v: 50, trace: { side: clamp((t - s0) / 1.0) }, k: K }))
+  return plainBackdrop({ c0: "#2F6474", c1: "#123844" }) + TF(X, Y, K, cylE11(t, { v: 50, trace: { side: clamp((t - s0) / 1.0) }, k: K }))
     + chip(t, MK("liquid") - .2, 560, 720, "the volume of a liquid", 50, "#fff", "#1D5E93")
     + LAB(partTag(t, MK("kwml") + .1, 1640, 560, "mℓ", "millilitres", "#C2410C", X + K * (CYL.w - 30), Y + K * (cylY(100) - 24), { size: 64 })); }
 // 17: 1 mℓ = 1 cm³: a 1 cm cube of wood (drawn big, its edges marked 1 cm) and the same cube of water

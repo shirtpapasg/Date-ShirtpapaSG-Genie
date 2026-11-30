@@ -84,7 +84,7 @@ const SH_SPOT = () => [
     render: (t) => spotBG(t) + TF(1270, 1150, .88, easelE11(t, { lit: noteLit(t) })) + stageCast("momo", 370, 1360, 1000, t, { look: 3, poses: [[0, "pointing"], [LB("n101") + .1, "sit"]] }) + say("n101", 700, 200, t, { maxW: 680 }) + HUD(t) },
   /* 40 INSERT: the easel close: line 2 lit (the top of the curved surface); Momo small at the side */
   { t0: gapCut("n101", "n102"), kind: "INS", subj: ["easel-line2", "momo"], scene: "spot", label: "INSERT: the easel close: line 2 lit (at the top of the curved surface); Momo small at the side",
-    render: (t) => spotBG(t, 1200) + TF(1050, 1290, 1.1, easelE11(t, { lit: noteLit(t) })) + stageCast("momo", 140, 1092, 400, t, { look: 3, poses: [[0, "thinking"]] }) + say("n102", 700, 205, t, { maxW: 1000, size: 40 }) + HUD(t) },
+    render: (t) => spotBG(t, 1200) + TF(1110, 1290, 1.1, easelE11(t, { lit: noteLit(t) })) + stageCast("momo", 125, 1092, 370, t, { look: 3, poses: [[0, "thinking"]] }) + say("n102", 700, 205, t, { maxW: 1000, size: 40 }) + HUD(t) },
   /* 41 INSERT: the prompt card SPOT THE MISTAKE? CROSS YOUR ARMS! (the shelf slides aside) */
   { t0: gapCut("n102", "n103"), kind: "INS", subj: ["prompt"], scene: "spot", label: "INSERT: SPOT THE MISTAKE? CROSS YOUR ARMS! (the YOU arms crossed; the easel small behind)", away: 1, render: (t) => shotPrompt(t) + HUD(t) },
   /* 42 CARD: the arms-crossed ring (5 s), the two lines big beside it, Momo small and worried */

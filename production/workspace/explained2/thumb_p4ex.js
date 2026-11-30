@@ -67,6 +67,11 @@ const P4 = {
     cuts: { rig: `TF(880, 980, 1.25, rigE10(1.3, { read: "?", soft: .3, pumpX: 430 }))` },
     layers: [{ cut: 'rig', x: 480, y: 300, w: 600, line: '#fff', lw: 8, glow: INK }],
     words: W2('CAN YOU', 'WEIGH AIR?', { s1: 112, s2: 132 }) },
+  p4ep11ex: { buddy: 'pip',
+    bg: { c: ['#D8F6FF', '#38B6FF', '#1B3FA0'], at: [860, 430], rays: .22 },
+    cuts: { cyl: `TF(960, 1075, 1.55, cylE11(1.3, { v: 50, rock: { y: -430 }, strTop: -700 }))` },
+    layers: [{ cut: 'cyl', x: 640, y: 236, h: 476, line: '#fff', lw: 8, glow: INK }],
+    words: W2('HOW MUCH', 'SPACE?', { s1: 116, s2: 150 }) },
 };
 const OUT = (ep) => `${ep}/thumb_buddy.jpg`, OLD = (ep) => `${ep}/thumb_ex.jpg`;
 // register each entry with thumb_v2.js under its folder name
