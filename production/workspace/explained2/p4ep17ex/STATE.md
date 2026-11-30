@@ -6,8 +6,18 @@ teacher: "so far this format is stable. Go ahead and create all the way to episo
 An earlier EP17 build (the old hook / trio beat / welcome) was stopped before upload; this folder reuses its art (`ep17art.js`: the party
 hat as a real cone, every shadow its projection; the side views; the lawn by day; the sundial; Momo's easel) and rebuilds the opening, the
 pick shot, the POP! back, the answer order, the payoff and the close. Copied from `../p4ep16ex/` (the key-word shelf, the P3 Mark Sentence
-cards, the spot-the-mistake easel / ring / strike, the buddy thumbnail). Shared files used, not changed: `../transitions.js`,
-`../transitions_sfx.js` (the SHRINK / POP! kit, `../TRANSITIONS.md`), `../thumb_p4ex.js` (its p4ep17ex entry was added by the stopped build).
+cards, the spot-the-mistake easel / ring / strike, the buddy thumbnail). Shared files: `../transitions.js` + `../transitions_sfx.js`
+(the SHRINK / POP! kit, `../TRANSITIONS.md`; used, not changed), **`../subscribe_end.js` + `../SUBSCRIBE.md` (NEW here: the like and
+subscribe end beat, shared)**, `../qa/shot_rules.py` (changed, backward compatible: the kit's POP! back is not a cut, skipped like a MOVE in
+the near-duplicate test), `../thumb_p4ex.js` (its p4ep17ex entry was added by the stopped build).
+**The transition style: Shrink Ray (`TRS = "ray"` in s2.js)**, the teacher, 30 Nov: "For light, I will choose shrink ray. For water cycle, I
+will choose bubble pop. For life cycles, I will choose Sparkle warp." Both moments: the SHRINK IN (camera move 2: the trio dive into the
+light rays at the bulb) and the POP! back (the trio, small at the wall by the round shadow after Pip's "A circle! Not a dot! POP!", burst out
+at full size at the void deck wall, Basil holding the hat tip to the torch).
+**The end line (the teacher, 30 Nov: "yes, add the subscribe line", then "do some amazing animation for the like and subscribe line too"):**
+after "Now you know!", Heart: "Grown-ups, if this helped, like and subscribe for the next adventure!" (h1306) over `SUBX.shot` (Pip boops
+LIKE on "like", Momo rings the bell, Basil pushes SUBSCRIBE: SUBSCRIBED ✓ and confetti; then cheers and waves); its sounds `SUBX.cues`;
+a calm bed under it to the end.
 
 ## THE COLD OPEN AND THE PAYOFF (new from EP17: copy this for EP18 on)
 The teacher, 30 Nov: "...we have one or two of the pet buddy(ies) doing something. Then the other one/ two coming in to find out what

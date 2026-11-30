@@ -35,7 +35,10 @@ NYK = [("scene", "nyk"),
  ("say", "h1304t", H, "two!", {"after": ["h1304o", 1.0]}),
  ("say", "h1305", H, "Now you know!", {"after": ["h1304t", 1.0], "shout": True}),
  ("unison", "u1305", "Now you know!", {"sync": True, "crowd": "h1305"}),
- ("wait", 4.0)]
+ # the teacher, 30 Nov ("yes, add the subscribe line", then "do some amazing animation for the like and subscribe line too"): one Heart line to
+ #   the grown-ups under the shared LIKE / bell / SUBSCRIBE beat (../subscribe_end.js, ../SUBSCRIBE.md)
+ ("say", "h1306", H, "Grown-ups, if this helped, like and subscribe for the next adventure!", {"pre": 2.0, "post": .3, "kw": [["klike", "like"], ["ksub", "subscribe"]]}),
+ ("wait", 2.6)]
 KEYWORDS = ["Shape", "Triangular", "Circular", "Opposite", "Sundial"]   # = the 17B spelling list (TheOneApp spell-words.js), in the order first said: the shelf and the read-along
 
 def card(n, line_id, text):   # a Mark Sentence card (v3): Momo's own "Say it with me!", then the card read by Momo, held about 2.5 s

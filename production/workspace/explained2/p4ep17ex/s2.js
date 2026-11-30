@@ -8,7 +8,7 @@
 // NOTHING OF THE PICK'S ANSWER BEFORE THE RIDE: the zoom turns the hat BOTTOM to the light (never tip on); the ride shows the tip.
 // Every shadow is the projection from the bulb (ep17art.js). Camera moves: the two of the episode (the ZOOM IN! dive onto the hat, the
 // shrink onto the rays at the bulb).
-const TRS = "warp";   // the SHRINK / POP! transition style (../transitions.js; the teacher's pick, 30 Nov)
+const TRS = "ray";   // the SHRINK / POP! transition style (../transitions.js): the teacher, 30 Nov: "For light, I will choose shrink ray" (EP17 is Light: Shrink Ray)
 const chip = (t, t0, x, y, txt, size = 50, fill = P.sun, ink = P.ink) => t < t0 ? "" : LAB(TF(x, y, spring(t, t0, .4), tpill(0, 0, txt, size, fill, ink, { w: 700 })));
 const divider = `<path d="M960 170 V1000" stroke="${P.ink}" stroke-width="4" stroke-dasharray="12 14" opacity=".35"/>`;
 // the zoom scene's wide: the trio at the lit wall, Pip's torch on, the hat side-on and its triangle shadow

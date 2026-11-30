@@ -14,7 +14,7 @@ window.CUES = (() => { const ev = [], E = (t, k, v) => { if (isFinite(t)) ev.pus
   add("theme", .05, S.pick.t1 + .2);
   add("theme", S.picks.t0 + .1, S.picks.t1 + .2); add("lite", S.zoom.t0 + .1, S.ride.t0 - .2); add("wonder", S.ride.t0 + .2, S.side.t0 - .2);
   add("lite", S.side.t0 + .3, mk("ring0s") - .4); add("lite", mk("bells") + .8, S.spot.t1 + .2);
-  add("theme", S.answer.t0 + .1, S.home.t1 + .2); add("calm", S.kwrecap.t0, S.nyk.t0 + 3);
+  add("theme", S.answer.t0 + .1, S.home.t1 + .2); add("calm", S.kwrecap.t0, S.nyk.t0 + 3); add("calm", A("h1306") - .6, TL.END);   /* the like and subscribe beat: the calm bed back under Heart's line to the end */
   // ---- the cold open (v4): TA-DA! from the first frame (the fanfare under Basil's first words); Pip's "always pointy" (a rimshot); Momo's
   //      "round moon?" (hmm); Heart arrives (a soft pop)
   E(.02, "tadaa"); E(B("o003") + .05, "rimshot"); E(B("o004") + .1, "hmm"); E(SCN.welcome.t0 + .05, "softpop", 1);
@@ -58,6 +58,6 @@ window.CUES = (() => { const ev = [], E = (t, k, v) => { if (isFinite(t)) ev.pus
   for (let i = 1; i <= 4; i++) E(mk("card" + i) + .1, "paper");
   for (const k of KW) E(k.t, "term");
   for (const id of KWLINE) E(TL.lines[id].t - .05, "term");
-  E(A("h1305"), "blast"); E(A("h1305") + .05, "confetti");
+  E(A("h1305"), "blast"); E(A("h1305") + .05, "confetti"); for (const c of SUBX.cues(SUBT())) E(c.t, c.k, c.v);   // the like and subscribe beat (../subscribe_end.js)
   for (const k of Object.keys(R)) R[k].sort((a, b) => a[0] - b[0]);
   return { ev: ev.sort((a, b) => a.t - b.t), R, END: TL.END, lines: TL.order.map((id) => ({ id, t: TL.lines[id].t, who: TL.lines[id].who })) }; })();

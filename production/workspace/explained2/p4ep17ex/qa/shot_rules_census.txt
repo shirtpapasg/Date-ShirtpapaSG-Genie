@@ -1,4 +1,4 @@
-STAGED-SHOT CHECK: 68 shots, 67 cuts, 74 voiced lines, 3012 samples, END 287.74 s
+STAGED-SHOT CHECK: 69 shots, 68 cuts, 75 voiced lines, 3057 samples, END 292.04 s
 
 (i) cuts inside voiced lines
   ok   shot  2 WIDE : gap o001 ends 5.26 | cut 5.56 | o002 starts 5.86
@@ -26,14 +26,14 @@ STAGED-SHOT CHECK: 68 shots, 67 cuts, 74 voiced lines, 3012 samples, END 287.74 
   ok   shot 24 CARD : gap m1s ends 94.11 | cut 94.63 | m101 starts 95.14
   ok   shot 25 WIDE : gap m101 ends 99.54 | cut 101.79 | r101 starts 102.20
   ok   shot 26 MOVE : gap r101 ends 105.58 | cut 105.89 | r102 starts 108.04
-  ok   shot 27 MED  : gap r101 ends 105.58 | cut 107.49 | r102 starts 108.04
+  ok   shot 27 MED  : gap r101 ends 105.58 | cut 107.59 | r102 starts 108.04
   ok   shot 28 TWO  : gap r102 ends 112.77 | cut 113.07 | r103 starts 113.37
   ok   shot 29 WIDE : gap r103 ends 115.74 | cut 116.04 | r104 starts 116.34
   ok   shot 30 WIDE : gap r104 ends 119.97 | cut 120.27 | r105 starts 120.58
   ok   shot 31 WIDE : gap r105 ends 124.02 | cut 124.34 | r106 starts 124.66
   ok   shot 32 MED  : gap r106 ends 129.11 | cut 129.41 | r107 starts 129.72
   ok   shot 33 INS  : gap r107 ends 132.12 | cut 133.60 | s101 starts 136.66
-  ok   shot 34 WIDE : gap r107 ends 132.12 | cut 135.10 | s101 starts 136.66
+  ok   shot 34 WIDE : gap r107 ends 132.12 | cut 135.20 | s101 starts 136.66
   ok   shot 35 INS  : gap r107 ends 132.12 | cut 136.25 | s101 starts 136.66
   ok   shot 36 INS  : gap s101 ends 140.36 | cut 140.68 | s102 starts 141.00
   ok   shot 37 WIDE : gap s102 ends 144.16 | cut 144.48 | s103 starts 144.80
@@ -68,6 +68,7 @@ STAGED-SHOT CHECK: 68 shots, 67 cuts, 74 voiced lines, 3012 samples, END 287.74 
   ok   shot 66 WIDE : gap h864 ends 276.69 | cut 277.22 | u1300 starts 277.93
   ok   shot 67 CARD : gap h1304o ends 281.12 | cut 281.46 | h1304t starts 281.71
   ok   shot 68 CARD : gap h1304t ends 282.16 | cut 282.57 | h1305 starts 282.71
+  ok   shot 69 WIDE : gap u1305 ends 283.64 | cut 284.44 | h1306 starts 285.24
 
 (ii) consecutive framings
   ok    1 INS   show+basil             ->  2 WIDE  basil+momo+pip+show   
@@ -137,9 +138,9 @@ STAGED-SHOT CHECK: 68 shots, 67 cuts, 74 voiced lines, 3012 samples, END 287.74 
   ok   65 WIDE  kw-3+momo+pip+basil    -> 66 WIDE  momo+pip+basil        
   ok   66 WIDE  momo+pip+basil         -> 67 CARD  two                   
   ok   67 CARD  two                    -> 68 CARD  nyk                   
+  ok   68 CARD  nyk                    -> 69 WIDE  like-subscribe+pip+momo+basil
 
 (iii) faces / hats / bubbles / sound-words inside the frame (every sample outside a MOVE)
-  entrance (allowed): shot 33 pip rolling / walking in, 134.30-134.30 s
   ok: no face, hat, bubble or sound-word cut by the frame edge
   close-up shot 3: headroom 3.9-23.7 % of the height (target about 8-12 %)
   close-up shot 4: headroom 8.4-23.4 % of the height (target about 8-12 %)
@@ -190,7 +191,7 @@ STAGED-SHOT CHECK: 68 shots, 67 cuts, 74 voiced lines, 3012 samples, END 287.74 
 
 (vi) camera moves (<= 2 in the episode)
   MOVE shot 15 62.19-62.94: MOVE 1/2: ZOOM IN! onto the hat
-  MOVE shot 26 105.89-107.49: MOVE 2/2: SHRINK! in (Sparkle Warp): the trio dive into the light rays at the bulb
+  MOVE shot 26 105.89-107.59: MOVE 2/2: SHRINK! in (Shrink Ray): the trio dive into the light rays at the bulb
   2 move(s)
 
 (+) GLITCH >= 60 px from every buddy (painted body boxes)
@@ -203,9 +204,9 @@ STAGED-SHOT CHECK: 68 shots, 67 cuts, 74 voiced lines, 3012 samples, END 287.74 
   ok: his eyes are clear in all 0 samples where he is on screen
 
 (+) art: Basil painted only (basil_*); no code hat; Pip's goggles whole
-  ok: all 1503 Basil sprite draws come from basil_*
+  ok: all 1547 Basil sprite draws come from basil_*
   ok: no code-drawn hat anywhere
-  ok: Pip's goggles whole in all 3734 samples where he is on screen
+  ok: Pip's goggles whole in all 3778 samples where he is on screen
 
 (+) every scene opens on its WIDE (or a full-frame INS / CARD)
   ok   hook: opens on shot 1 INS
