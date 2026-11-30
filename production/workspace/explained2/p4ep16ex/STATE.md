@@ -1,13 +1,15 @@
 # P4 EP16 "Size of Shadows: Distance, Source of Light, Screen | How Do You Make a Shadow Bigger? | P4 Science": the fourteenth new-style TheOneApp, Explained episode. STATE (30 Nov 2026)
 Built line for line from the build-ready script (vault `Plans/videos/P4-new/p4_ep16_explained_script.md`, v3: the Mark Sentence cards spread
 out; spot the mistake with Pip's notes). The teacher: "so far this format is stable. Go ahead and create all the way to episode 10. put them
-live" (later EP15, then EP16; no review round). **LIVE: __LIVE__**
+live" (later EP15, then EP16; no review round). **LIVE: https://youtu.be/1VadnajkzCU** (30 Nov 2026 UTC; both P4 playlists after 4iyIphTDlp0,
+position 16; the old no. 16 yp6sv1oSdjY stays live). TheOneApp PR #306 (entry 16B + its comb, branched from main after #303-#305 merged):
+OPEN, the merge was refused by the session's permission check.**
 Copied from `../p4ep15ex/` (the key-word shelf, the P3 Mark Sentence cards, the spot-the-mistake easel / ring / strike, the buddy thumbnail)
 and changed only here; the one shared file changed is `../thumb_p4ex.js` (an entry added for p4ep16ex). New here: `ep16art.js` (loaded after
 `ep15art.js`; reuses litWall / SHC from ep15art.js, torchP / e13Warm from ep13art.js, rayP / beamP from ep14art.js).
 
 ## The episode
-__LEN__ (END 270.09 s, 1920x1080, 30 fps). File in RAM: `/dev/shm/p4ep16ex/p4ep16_ex.mp4` (rebuilt by `rebuild_and_upload.sh`).
+4:30 (END 270.09 s, 1920x1080, 30 fps). File in RAM: `/dev/shm/p4ep16ex/p4ep16_ex.mp4` (rebuilt by `rebuild_and_upload.sh`).
 66 staged shots, 2 camera moves (the ZOOM IN! dive onto the paws' shadow, the SHRINK! onto the light rays at the bulb). No GLITCH, no
 costumes, no guest: Pip in his goggles (items_options C), Basil and Momo bare; no run poses. Scenes: hook (the void deck wall at night,
 Basil's paw-shadow dragon TINY in the torch light, HOW DO YOU MAKE A SHADOW BIGGER? from the first frame, Heart at 0.3 s; Basil wants a
@@ -56,7 +58,13 @@ edge rays ending on it (it was cut off at the board's edge), every screen moved 
 the side-by-side panels lower), the card pictures bigger, the ride's torch moved in from the left edge, the riders spaced on their rays,
 Basil's ray now reaching the paws, Momo's wall bubble off the shadow, the easel close-up with Pip at the right, the hook words on screen
 from frame 0, sound-words and Basil's close-up inside the frame (shot_rules), SHRINK! / BONK! / ZOOM! off faces (face scan).
-__VIDEO_CHECKS__
+On the video (render 1): `hold_check` longest hold 7.75 s, 0 over 10 s; `camera_motion_check` PASS; `shot_rules` FAILED one
+near-duplicate cut (the paws-slide insert -> card 3's intro, both a purple side view: 32 %). Fixed: card 3's intro now flies in over the
+blurred lit wall with the GIANT dragon; only frames 4800-5100 (160-170 s) re-rendered (`render.js 1 3 160 170`) and spliced in (the video
+re-encoded once, crf 17), then `finish.sh` again. On the final video: `shot_rules` ALL RULES PASS; `hold_check` longest hold 7.75 s
+(10.25-18.00, the welcome), 0 over 10 s; `camera_motion_check` PASS; `finish.txt` 270.10 s, -16.1 LUFS, true peak -3.5 dBTP, 0 decode
+errors, 8103 frames. Visual review of the render: a contact sheet every 2 s (135 frames) and the six cut sheets (65 cuts, every cut in a
+gap between lines): nothing else to fix.
 
 ## Rebuild
 `make_voice.py` -> `build_tl.py 1` -> `dump_cues.js 1` -> `song.js 1` -> `../kit/bubble_layout.js . 1` -> `python3 fixbub.py` ->
@@ -64,4 +72,9 @@ __VIDEO_CHECKS__
 -> the checks on the video. All of it, then the upload: `bash rebuild_and_upload.sh`.
 
 ## Result
-__RESULT__
+Uploaded 30 Nov 2026 as 1VadnajkzCU (public, Made for Kids, the buddy thumbnail set, both P4 playlists at position 16 after EP15 Explained
+4iyIphTDlp0). Chapters are in the description (0:00, 0:17, 0:54, 1:44, 2:15, 2:54, 3:31, 4:00); `apply_chapters.py --only 1VadnajkzCU`: 0 of
+0 (the id is not in chapters_p3.json, so nothing to change). TheOneApp PR #306 (16B + the comb), npm test 643 pass, 3 fail (208, 634, 637,
+as main); merge refused by the permission check: OPEN.
+- **For EP17 (shadow shape):** `rig16` (any bulb / object / screen distances; the shadow is drawn from the edge rays), `DRAGON_D` (swap in
+  another outline: the object, its shadow and its trace share one path), `bar16`, `torchStand`, `easel16` are ready to reuse.

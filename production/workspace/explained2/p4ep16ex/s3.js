@@ -153,7 +153,7 @@ const MSC = [
 const MSFOOT = "Primary 4 Science · Energy · Light: the size of a shadow";
 const msDeco = (i, c) => `<rect width="1920" height="1080" fill="${c}"/><g opacity=".18">${[...Array(6)].map((_, j) => `<circle cx="${200 + j * 330}" cy="${n2(540 + 330 * Math.sin(j * 1.9 + i))}" r="${130 + 50 * (j % 3)}" fill="#fff"/>`).join("")}</g>`;
 const msBuddy = (t, m, poses, jump) => `<circle cx="300" cy="700" r="250" fill="${m.disc}"/><circle cx="300" cy="700" r="250" fill="none" stroke="#fff" stroke-width="6" opacity=".5"/>` + stageCast(m.who, 300, 930, 470, t, { poses, jump });
-const msSet = (t, m) => m.set === "zoom" ? `<g filter="url(#stB6)">${rig16(t, { ...ZR, bgc: "#252C63" })}</g>` : m.set === "side" ? `<g filter="url(#stB6)">${rig16(t, { ...TNEAR, bgc: "#3B2A6E", bars: { u1: 1, u2: 1 } })}</g>` : `<g filter="url(#stB6)">${bg("daystage")}</g>`;
+const msSet = (t, m) => m.set === "zoom" ? `<g filter="url(#stB6)">${rig16(t, { ...ZR, bgc: "#252C63" })}</g>` : m.set === "side" ? `<g filter="url(#stB6)">${litWall(t, { cx: 820, cy: 430, r: 520, floor: 940, lampX: 1300, shadow: dragonOn(t, 820, 430, .2, DR_GIANT) })}</g>` : `<g filter="url(#stB6)">${bg("daystage")}</g>`;
 function msShot(t, i) { const m = MSC[i], R = TL.lines[m.id], t0 = gapCut(m.sid, m.id, .5);
   return msDeco(i, m.bgc) + msBuddy(t, m, [[0, "sit"]], [])
     + LAB(markCard(t, { id: m.id, text: R.text, keys: m.keys, keyAt: m.keyAt, n: `${i + 1} of ${MSC.length}`, t0: t0 - 1, x: 640, y: 210, w: 1120, size: m.size, footer: MSFOOT }))
