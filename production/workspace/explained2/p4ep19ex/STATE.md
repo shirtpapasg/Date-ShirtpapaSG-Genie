@@ -77,4 +77,57 @@ read-along (five) · "Now you know!" (about 2 s) · the like and subscribe beat.
 (60 fps) -> the checks on the video. All of it, then the upload: `bash rebuild_and_upload.sh` (it also stops unless ffprobe reads
 1920,1080,60/1).
 
-__CHECKLIST__
+## THE PRE-UPLOAD CHECKLIST (vault `Reference/Explained-Checklist.md`, copied and filled before the upload)
+Evidence: the stills (scratchpad `ep19x/`: `sh/` every 2 s before the render (144 frames), `fx*` every fixed shot, `vsheet_*` every 2 s
+from the render, `cutsheet_*` two frames per cut (67 cuts) from the final render), `qa/` (every check's output), the ffprobe line.
+1. **Cold open: PASS.** 0:00 Momo's paw on the big mug's handle, the mug just slid to her, the small cup pushed away (shot 1; WHICH CUP IS
+   / HOTTER? and SLIDE! in frame 0, so the question is on screen inside 5 s); her line (o001, 0.95 s); Pip "Momo, what are you doing?" (6.8
+   s); Basil (bigger is hotter), Pip doubts; Heart: "Hello, I'm Heart! Hmm... which cup is hotter? Let's investigate!" (h004, 15.9 s);
+   her mistake leads to the pick (Momo picks 3).
+2. **The pick: PASS.** Three numbered cards (1 THE BIG MUG · 2 THE SAME · 3 THE SMALL CUP), the ring (6 s + bell, 7.2 s scene), LOCKED IN!,
+   the four-face score bar from the pick to the answer; the buddies reveal after the viewer with one line each (Basil 1, Pip 2, Momo 3);
+   the cold-open buddy picks her wrong idea; the wrong idea rotates (EP17 Basil, EP18 Pip, EP19 Momo).
+3. **ZOOM IN! (move 1): PASS.** The dive onto the big mug's thermometer; one idea at a time, lit / traced / labelled (the 60 °C level
+   traced on the upright thermometer; HEAT chip and the heat lines; the milk's and the water's readings traced on the close stems; LOSES
+   HEAT · GAINS HEAT part tags with plain lines; TEMPERATURE | HEAT side by side).
+4. **The ride (move 2): PASS.** Heat Wave shrink in and POP! back (`TRS = "heat"`, the theme map: Heat); `shot_rules`: moves 2;
+   `camera_motion_check` RESULT: PASS.
+5. **Side by side: PASS.** BIG MUG 60 °C · SMALL CUP 60 °C (each reading traced, the "?" tags flip); the cooling graph and the warming graph
+   (each line red-traced, ROOM TEMPERATURE 30 °C dashed); both graphs side by side, LOSES HEAT: goes DOWN | GAINS HEAT: goes UP.
+6. **Spot the mistake: PASS.** Pip's MY NOTES easel, one real mistake ("Temperature is a form of energy.": a different misconception from
+   the cold open's "a small amount is hotter"); "Spot the mistake? Cross your arms!" and the ring (5 s count + bell); red strike through
+   "Temperature", then the green "Heat"; Pip surprised in the ring and shy (oops) in every later shot of the beat; YOU +1, the buddies
+   nothing (SCORE4 [1, 0, 0, 0] at the coin).
+7. **The answer and the score: PASS.** Card 2 (THE ANSWER stamp), the two cups at 60 °C and 60 °C, the pot beside them; YOU +1, Pip +1
+   (2 : 1 : 0 : 0).
+8. **Say it with me: PASS.** Four P3 Mark Sentence cards, one sentence each, "1 of 4" ... "4 of 4", read by Basil (never Heart), each with
+   his own "Say it with me!"; each alone right after the line or beat that shows its idea: card 1 after "Temperature is a measure of how
+   hot or cold an object is." (1:05), card 2 after the ZOOM IN! (1:44), card 3 after the ride (2:32), card 4 after the side by side
+   (3:02); never two back to back.
+9. **The key-word shelf: PASS.** Top right under the score pill; the pills are exactly comb 19 (TEMPERATURE, FORM OF ENERGY, GAINS HEAT,
+   LOSES HEAT, SURROUNDINGS), each pops with the "term" chime and lands before the next cut (KWLAND: lands 31.44 / 77.97 / 85.18 / 90.51 /
+   125.90 s, cuts 33.90 / 78.05 / 86.29 / 91.69 / 125.98 s).
+10. **The close: PASS.** The payoff (4:03, Momo: a thermometer in each cup, both 60 °C, "So THAT's how!"); "Tell someone at home!"; the
+   read-along (five); "Now you know!" held 2.0 s (278.1 -> 280.1) before the like and subscribe beat for grown-ups (`../subscribe_end.js`).
+11. **Thumbnail: PASS.** Basil (his plain painting, no items) big at the left, surprised; a saturated violet-purple burst; WHICH IS
+   HOTTER? (no answer); the big mug and the small cup with heat lines and a ?; the buddy and the colour differ from EP18 (Momo,
+   orange-red). `thumb_buddy.jpg`.
+12. **No items: PASS.** `noitems.js`; the stills and sheets: Pip without goggles, Momo plain, Basil plain, only the teacher's paintings
+   (shot_rules: every Basil draw `basil_*`, no code-drawn hat); no broken or cut-off parts seen on any buddy shot.
+13. **Shots and timing: PASS.** `shot_rules` ALL RULES PASS on the census and on the video (0 cuts inside lines, 0 cropped faces /
+   bubbles / sound-words, longest shot 9.14 s, no near-duplicate cut, no frozen pose or still raised arm); every line under 8 s (longest
+   6.14 s); `hold_check` longest hold 9.25 s, 0 over 10 s; `face_cover_scan`: no face covered; sound-words inside the frame, off faces.
+14. **The file: PASS.** ffprobe `1920,1080,60/1,17246` (287.43 s); -15.9 LUFS, true peak -3.5 dBTP, 0 decode errors; music under the
+   whole episode (the beds cover every scene, a soft calm bed under both countdown rings; no NaN, quietest second of the mix -32.6 dB).
+15. **Science: PASS.** Heat is a form of energy; temperature is a measure of how hot or cold an object is, in °C on a laboratory
+   thermometer (red liquid); drinks from the same pot read the same, 60 °C; the milk GAINS heat (8 -> 25 °C) from the hot water, which
+   LOSES heat (60 -> 48 °C): heat lines from the water into the carton; the hot cocoa loses heat to its surroundings (wiggly lines with
+   arrowheads outward in all directions, into the air and the table); the iced drink gains heat from the warmer air (lines inward, 5 -> 15
+   °C); both graphs level at room temperature 30 °C; no steam, no particles, no "cold flows"; every reading drawn = said.
+16. **Spelling list: PASS.** Five words, all real key words, every pair already has Heart's clips (`add_spell_clips.py --dry-run`: 10 of
+   10 lines have a clip); no sentence holds another form of its word (spell-complete test passes).
+17. **Title: PASS.** "Heat and Temperature: Form of Energy, Gains Heat, Loses Heat | Which Cup Is Hotter? | P4 EP19" (93 characters).
+18. **Upload: PASS (prepared).** A new upload, public, Made for Kids (set by explained_upload.py), both P4 playlists right after the live
+   EP18 hx2xNbC-1EQ, chapters in the description (8, every one at least 10 s), the grown-ups line after the first paragraph.
+19. **App: PASS (prepared).** TheOneApp no. 19 edited in place (`was: 'hWOS74hn6Bk'`, eight moments, the old keys moved), comb 19 = the
+   five key words; npm test 645 pass, 3 fail (208, 636, 639: as main); the website never deployed.
