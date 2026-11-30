@@ -1,7 +1,8 @@
 # P4 EP13 "Sources of Light: Natural and Man-Made | Which Things Make Their Own Light? | P4 Science": the eleventh new-style TheOneApp, Explained episode. STATE (30 Nov 2026)
 Built line for line from the build-ready script (vault `Plans/videos/P4-new/p4_ep13_explained_script.md`, v2 with Pip's spot-the-mistake,
 **v3: the Mark Sentence cards spread out**); the teacher: "so far this format is stable. Go ahead and create all the way to episode 10. put
-them live" (later EP15; no review round). RESULT: see "Result" below. Copied from `../p4ep12ex/` (the live 12B: the key-word shelf, the P3
+them live" (later EP15; no review round). **LIVE: https://youtu.be/-CzXOJxsUNc** (30 Nov 2026 UTC; both P4 playlists after qGGT8SioHv0,
+position 13; TheOneApp PR #303, entry 13B + its comb: open, the merge was refused by the session's permission check). Copied from `../p4ep12ex/` (the live 12B: the key-word shelf, the P3
 Mark Sentence cards, the spot-the-mistake easel / ring / strike, the buddy thumbnail) and changed only here; the one shared file changed is
 `../thumb_p4ex.js` (an entry added for p4ep13ex). New here: `ep13art.js` (all the episode's code art).
 
@@ -69,5 +70,19 @@ firefly (shot_rules; now sitting); Basil out of frame in his mirror close-up and
 `../kit/shot_check.js . out/shot_census.json .1` -> `../qa/shot_rules.py . out/shot_census.json --basil-set basil_` -> `./run_render.sh`
 -> the checks on the video. All of it, then the upload: `bash rebuild_and_upload.sh`.
 
+On the video (the first render): `shot_rules` ALL RULES PASS (the near-duplicate test included); `hold_check` longest hold 7.25 s (the
+lock-in), 0 over 10 s; `camera_motion_check` PASS (1 moving shot of 2 allowed); `finish.txt` 271.97 s, -16.1 LUFS, true peak -3.7 dBTP,
+0 decode errors, 8159 frames. Visual review of the render: a contact sheet every 2 s (136 frames) and the six cut sheets (71 cuts): nothing
+to fix. Known, left: each key-word pop in the pick (SOURCE OF LIGHT, FIREFLY) is still flying to the shelf for a moment after the cut
+into the next shot (as EP12's VARIABLE); nothing is covered for long.
+
 ## Result
-(filled in after the render and upload)
+Uploaded 30 Nov 2026 as -CzXOJxsUNc (public, Made for Kids, the buddy thumbnail set, both P4 playlists at position 13 after EP12
+Explained qGGT8SioHv0). The old no. 13 XDLRqeMHpF0 stays live. `apply_chapters.py --only -CzXOJxsUNc`: nothing to change (the id is not in
+chapters_p3.json; the chapters are in the description: 0:00, 0:13, 0:47, 1:45, 2:19, 3:00, 3:33, 4:00).
+TheOneApp PR #303 (13B + the comb: source of light, firefly, energy, natural, lightning, man-made; no new Heart clips: every pair is no.
+13's), branched from PR #302's head `p4-12b-hypothesis` (still open), so it carries 12B too: npm test 643 pass, 3 fail (208, 634, 637, as
+main). The merge was refused by this session's permission check: PR #303 is OPEN (merge #302 then #303, never deploy).
+- **For EP14+:** the night void deck (`nightBG`) and the light-source art in `ep13art.js` (Moon, Sun, torch, lamp, candle, mirror) suit
+  the Light episodes; copy what is needed into the next episode's own art file. Text drawn after a struck word must not start with a space
+  (SVG drops it): place it with tw(" ").
