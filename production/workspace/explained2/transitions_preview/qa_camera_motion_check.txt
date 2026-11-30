@@ -1,0 +1,4 @@
+/dev/shm/trx_preview/transitions_preview.mp4: 141 frames at 4 fps; 18 shots (cuts found in the picture)
+moving shots (camera travel > 24 px on 3+ frames in a row): 0 (allowed: 3)
+still shots: 18; the largest travel in a still shot: 13 px (single frames: shakes, animation)
+RESULT: PASS
