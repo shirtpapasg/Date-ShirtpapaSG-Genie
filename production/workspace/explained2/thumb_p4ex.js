@@ -22,6 +22,7 @@ const W2 = (a, b, o = {}) => [{ t: a, x: 1250, y: o.y1 || 112, size: o.s1 || 116
 /* One entry per episode (EP15 added 30 Nov: Momo surprised, a lime burst, WHICH SHADOW?, the torch and the three objects, no shadows shown;
    EP16 added 30 Nov: Basil surprised, a coral burst, GIANT SHADOW?, the torch and Basil's tiny paw-shadow dragon on the lit wall;
    EP18 added 30 Nov: Momo surprised (plain painting), an orange-red burst, HOW HOT?, an iced and a warm bowl and a thermometer;
+   EP19 added 30 Nov: Basil surprised (plain painting), a violet-purple burst, WHICH IS HOTTER?, the big mug and the small cup with heat lines and a ?;
    EP17 added 30 Nov: Pip surprised (goggles whole), a sky-blue burst, WHICH SHAPE?, the party hat in the torch beam, tip to the torch, a ? where
    its shadow would be: nothing of the answer):
    ep        the episode folder (its page.html draws the cuts: every drawing function of that episode is available; see its s3.js window.THUMB)
@@ -113,6 +114,13 @@ const P4 = {
     cuts: { bowls: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#23305E"/>' + bowlAt(1.3, -90, 280, 1.2, { kind: "iced", tag: "ICED", tagX: 0 }) + bowlAt(1.3, 640, 280, 1.2, { kind: "warm", tag: "WARM", tagX: 0 }) + TF(275, 250, .62, thermoE18(1.3, { T: 30, numSize: 24 })) + T(940, -40, '?', 300, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
     layers: [{ cut: 'bowls', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
     words: W2('HOW', 'HOT?', { s1: 130, s2: 170 }) },
+  // EP19 added 30 Nov: Basil surprised (basil_v2_surprised: his plain painting, no items), a violet-purple burst (EP18 orange-red), WHICH IS
+  // HOTTER?, the big mug and the small cup of cocoa with wiggly heat lines (as in the video; no steam) and a ?: nothing of the answer (the same)
+  p4ep19ex: { buddy: 'basil_v2_surprised',
+    bg: { c: ['#F3E6FF', '#9B4DFF', '#3A0F8C'], at: [860, 430], rays: .22 },
+    cuts: { cups: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#2A1F5E"/>' + heatOut19(1.3, -40, -40, [-150, -115, -80, -45, -15], 190, 330, { w: 16, amp: 16 }) + heatOut19(1.3, 640, 90, [-150, -115, -80, -45, -15], 130, 250, { w: 14, amp: 14 }) + vesAt(mugE19(1.3), -40, 290, 1.45) + vesAt(cupE19(1.3, { hs: -1 }), 640, 290, 1.45) + T(320, 40, '?', 300, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'cups', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('WHICH IS', 'HOTTER?', { s1: 118, s2: 160 }) },
 };
 const OUT = (ep) => `${ep}/thumb_buddy.jpg`, OLD = (ep) => `${ep}/thumb_ex.jpg`;
 // register each entry with thumb_v2.js under its folder name
