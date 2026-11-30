@@ -1,0 +1,38 @@
+{
+ "key": "explained-p4-ep11-measure-volume",
+ "parts": [
+  {
+   "key": "explained-p4-ep11-measure-volume",
+   "file": "/dev/shm/p4ep11ex/p4ep11_ex.mp4",
+   "thumb": "/home/user/Date-ShirtpapaSG-Genie/production/workspace/explained2/p4ep11ex/thumb_buddy.jpg",
+   "title": "How to Measure Volume: Measuring Cylinder, Eye Level, Displacement | P4 Science",
+   "description": "A bumpy rock: how much space does it take up? A ruler won't do it! Zoom in with Heart, Pip, Momo and Basil and learn to measure volume: the measuring cylinder, millilitres and cubic centimetres, and why you read it at eye level. Then shrink down, ride the rock into the water and watch it displace the water!\n\nIn this video:\n0:00 How much space does this rock take up?\n0:14 The big question: pick 1, 2 or 3\n0:49 ZOOM IN! Volume and the measuring cylinder\n1:32 Ride the rock into the water\n1:59 Eye level; before and after; big and small\n2:24 Spot the mistake: Momo's notes\n2:59 The answer: the rock's volume\n3:17 The words that earn marks\n3:47 Key words and Now you know!\n\nKey words: volume, measuring cylinder, millilitre, cubic centimetre, eye level, displaces.\nThe words that earn marks: Volume is the amount of space an object occupies. Volume is measured in millilitres or cubic centimetres. Read a measuring cylinder at eye level, at the bottom of the curved surface. The volume of the rock is the volume of water it displaces.\n\nFor parents: children pick an answer with their fingers before it is explained, then compare readings side by side. Primary 4 Science (Singapore Primary Science Syllabus 2023), Matter: measuring volume using appropriate apparatus. Also fits US NGSS 5-PS1-2 (Grade 5).\nTry it: put water in a clear cup and mark the level with tape. Drop in a few marbles or stones. Mark the new level. The rise is the space the stones take up.\n\nTheOneApp, Explained: Singapore primary science, made fun. Play along with Pip, Basil and Momo: show fingers to lock in and see whose score is highest at the end!\n\n#PrimaryScience #Singapore #Matter #TheOneAppExplained",
+   "tags": [
+    "how to measure volume",
+    "measuring cylinder",
+    "read at eye level",
+    "volume by displacement",
+    "volume of an irregular object",
+    "millilitres and cubic centimetres",
+    "rock volume with water",
+    "primary 4 science matter",
+    "P4 science volume",
+    "grade 4 science",
+    "science for kids",
+    "singapore science",
+    "theoneapp explained"
+   ]
+  }
+ ],
+ "playlists": [
+  {
+   "id": "PLK9BW3T6kXx4",
+   "after": "JulvuEmao6s"
+  },
+  {
+   "id": "PLPfEuT7l4KjI",
+   "after": "JulvuEmao6s"
+  }
+ ],
+ "_note": "P4 EP11 'How to Measure Volume', the ninth new-style TheOneApp, Explained episode (30 Nov 2026). A NEW upload, NOT a replacement: no 'replaces', no 'retire_old' (the old P4 no. 11 KkbiCJj0h68 'How To Measure A Rock's Volume With Water' stays live). Made for Kids and containsSyntheticMedia false are set by explained_upload.py. The teacher (29 Nov): 'Go ahead and create all the way to episode 10. put them live' (later EP15). Both P4 playlists right after the live P4 EP10 Explained (JulvuEmao6s). Chapters re-timed from the built timeline (tl_p1.json scene starts). Thumbnail: the buddy style (THUMBNAIL_V2.md, ../thumb_p4ex.js: Pip surprised, a blue burst (EP10 teal), HOW MUCH SPACE?, the rock on its string over the measuring cylinder at 50 ml)."
+}
