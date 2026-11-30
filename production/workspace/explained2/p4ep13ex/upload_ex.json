@@ -1,0 +1,38 @@
+{
+ "key": "explained-p4-ep12-hypothesis-fair-test",
+ "parts": [
+  {
+   "key": "explained-p4-ep12-hypothesis-fair-test",
+   "file": "/dev/shm/p4ep12ex/p4ep12_ex.mp4",
+   "thumb": "/home/user/Date-ShirtpapaSG-Genie/production/workspace/explained2/p4ep12ex/thumb_buddy.jpg",
+   "title": "Hypothesis and Fair Test: Does Squashing Plasticine Change Its Mass? | P4 Science",
+   "description": "A ball of plasticine has a mass of 50 grams. Squash it flat: does its mass change? Zoom in with Heart, Pip, Momo and Basil and think like a scientist: make a hypothesis, plan a fair test (change one thing, keep the rest the same, measure the result) and let the evidence decide. Then shrink down and ride the plasticine as it's squashed!\n\nIn this video:\n0:00 Does squashing change its mass?\n0:14 The big question: pick 1, 2 or 3\n0:50 ZOOM IN! Hypothesis and fair test\n1:59 Ride the plasticine as it's squashed\n2:27 Same mass; an unfair test; same size, different mass\n2:59 Spot the mistake: Basil's notes\n3:31 The answer: the same, more or less?\n4:04 Key words and Now you know!\n\nKey words: mass, hypothesis, fair test, variable, result, evidence.\nThe words that earn marks: A hypothesis is what you think will happen, based on what you already know. In a fair test, we change only one variable and keep the others the same. Then we measure the result. Changing the shape of the plasticine does not change its mass.\n\nFor parents: children pick an answer with their fingers before it is explained, then plan and judge a fair test. Primary 4 Science (Singapore Primary Science Syllabus 2023), Matter and the practices of science: hypothesis, fair test, variables. Also fits US NGSS 3-5-ETS1-3.\nTry it: weigh a ball of plasticine or play dough on a kitchen scale. Squash it, roll it into a snake, then weigh it again. Write your hypothesis first!\n\nTheOneApp, Explained: Singapore primary science, made fun. Play along with Pip, Basil and Momo: show fingers to lock in and see whose score is highest at the end!\n\n#PrimaryScience #Singapore #ScienceSkills #TheOneAppExplained",
+   "tags": [
+    "hypothesis for kids",
+    "fair test",
+    "what is a variable",
+    "think like a scientist",
+    "does changing shape change mass",
+    "plasticine experiment",
+    "same volume different mass",
+    "primary 4 science matter",
+    "P4 science fair test",
+    "grade 4 science",
+    "science for kids",
+    "singapore science",
+    "theoneapp explained"
+   ]
+  }
+ ],
+ "playlists": [
+  {
+   "id": "PLK9BW3T6kXx4",
+   "after": "Nl6slGCZGO4"
+  },
+  {
+   "id": "PLPfEuT7l4KjI",
+   "after": "Nl6slGCZGO4"
+  }
+ ],
+ "_note": "P4 EP12 'Hypothesis and Fair Test', the tenth new-style TheOneApp, Explained episode (30 Nov 2026). A NEW upload, NOT a replacement: no 'replaces', no 'retire_old' (the old P4 no. 12 TlI_2TqstAs 'The Plasticine Trick: Think Like A Scientist' stays live). Made for Kids and containsSyntheticMedia false are set by explained_upload.py. The teacher (29 Nov): 'Go ahead and create all the way to episode 10. put them live' (later EP15). Both P4 playlists right after the live P4 EP11 Explained (Nl6slGCZGO4). Chapters re-timed from the built timeline (tl_p1.json scene starts); v3 (30 Nov): the Mark Sentence cards are spread through the episode, so there is no 'words that earn marks' chapter. Thumbnail: the buddy style (THUMBNAIL_V2.md, ../thumb_p4ex.js: Momo surprised, a magenta burst, SAME MASS?, the plasticine ball and pancake)."
+}
