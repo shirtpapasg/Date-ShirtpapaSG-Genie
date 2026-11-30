@@ -8,7 +8,7 @@ P3 Mark Sentence cards, the spot-the-mistake easel / ring / strike, the buddy th
 
 ## The episode
 4:35.5 (END 275.5 s, 1920x1080, 30 fps). File in RAM: `/dev/shm/p4ep12ex/p4ep12_ex.mp4` (rebuilt by `rebuild_and_upload.sh` if missing).
-73 staged shots, 2 camera moves (the ZOOM IN! dive through the balance onto the plan board, the SHRINK! onto the ball). No GLITCH, no
+70 staged shots, 2 camera moves (the ZOOM IN! dive through the balance onto the plan board, the SHRINK! onto the ball). No GLITCH, no
 costumes, no guest: Pip in his goggles (items_options C), Basil and Momo bare; no run poses (nobody runs; the riders slide standing).
 Scenes: hook (a ball of green plasticine on an electronic balance, 50 g, beside the same plasticine squashed flat on a second balance, its
 display under a yellow ? note; DOES SQUASHING / CHANGE ITS MASS?, SQUISH!; Heart at 0.2 s) + the trio beat (Momo presses the ball flat,
