@@ -1,7 +1,8 @@
 # P4 EP10 "How to Measure Mass: Electronic Balance, Zero Error, Grams | Can You Weigh Air? | P4 Science": the eighth new-style TheOneApp, Explained episode. STATE (30 Nov 2026)
 Built line for line from the build-ready script v2 (vault `Plans/videos/P4-new/p4_ep10_explained_script.md`, with the spot-the-mistake beat);
 the teacher: "so far this format is stable. Go ahead and create all the way to episode 10. put them live" (later EP15; no review round).
-Copied from `../p4ep09ex/` (the live 9B: the key-word shelf, the P3 Mark Sentence cards) and changed only here; the one shared file changed
+**LIVE: https://youtu.be/JulvuEmao6s** (30 Nov 2026 UTC; both P4 playlists after m05nOtJkFTA, position 10; TheOneApp PR #299, entry 10B +
+its spelling comb: merged, not deployed). Copied from `../p4ep09ex/` (the live 9B: the key-word shelf, the P3 Mark Sentence cards) and changed only here; the one shared file changed
 is `../thumb_p4ex.js` (an entry added for p4ep10ex). `lib.js` here (the episode's own copy) gained `markCard` `o.keyAt` (highlight words by
 index: card 4 lights only AIR HAS MASS, not the repeats of "has", "mass", "air").
 
@@ -40,6 +41,12 @@ yet lit; 2.5 s hold after each sentence) · tell someone at home · the read-alo
   balance reading "? g" and the pump), `qa/`, `voice_json/`.
 
 ## Checks (qa/)
+On the video (the second render): `shot_rules` ALL RULES PASS (the near-duplicate test included); `hold_check` longest hold 9.5 s (the zero
+error -> rule 2), 0 over 10 s; `camera_motion_check` PASS; `finish.txt` 261.2 s, -16.1 LUFS, true peak -2.8 dBTP, 0 decode errors, 7837
+frames. The first render failed two video checks and was fixed: a 13.5 s hold (Mark Sentence cards 3 -> 4: both dark backgrounds of the
+same grey; now card 2 sky blue, card 4 green, "Write it this way" outlined) and three near-duplicate cuts inside the ball (all orange; now
+the puff shot brighter, the firm-skin shot deeper, the goodbye warm and soft). Visual review of the render: the 2 s contact sheets and the
+four cut sheets (64 shots), nothing else to fix.
 Before the render: `shot_rules` ALL RULES PASS on the census (0 cuts inside a line, 0 crops, longest shot 7.85 s (the read-along card), 2
 moves; Basil only from his painted sprites; Pip's goggles whole in 3680 samples); `face_cover_scan`: no face covered.
 Visual review before the render: stills every 2 s (contact sheets), three rounds. Fixed: the hook's pump handle under the title (lowered,
@@ -54,3 +61,11 @@ last pill (pills raised); three sound-words at the frame edge (moved in); WHOOSH
 `make_voice.py` -> `build_tl.py 1` -> `dump_cues.js 1` -> `song.js 1` -> `../kit/bubble_layout.js . 1` -> `python3 fixbub.py` ->
 `../kit/shot_check.js . out/shot_census.json .1` -> `../qa/shot_rules.py . out/shot_census.json --basil-set basil_` -> `./run_render.sh`
 -> the checks on the video. All of it, then the upload: `bash rebuild_and_upload.sh`.
+
+## Result
+Uploaded 30 Nov 2026 as JulvuEmao6s (public, Made for Kids, the buddy thumbnail set, both P4 playlists at position 10 after EP9 Explained).
+The old no. 10 TfMFAyP6vx0 stays live. `apply_chapters.py --only JulvuEmao6s`: nothing to change (the chapters are in the description).
+TheOneApp PR #299 (10B + the comb: mass, gram, electronic balance, zero error) merged; npm test 643 pass, 3 fail (208, 634, 637, as main).
+The comb has 4 words (= the shelf): `tests/spell-complete.test.mjs` SHORT gained `'P4:10B': 4` (the test wants 5 unless listed).
+- **For EP11+:** the moments test rejects "mistake" and "not" in moment names ("Fix <buddy>'s notes: <topic>"); a comb under 5 words
+  needs a SHORT entry, or pick 5 shelf words that have Heart clips.
