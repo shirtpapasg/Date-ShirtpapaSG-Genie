@@ -4,7 +4,7 @@
 // red-traced), KEPT THE SAME (the same plasticine, the same balance), MARK SENTENCE CARD 2, 3 MEASURED: THE RESULT (the mass: the display
 // red-traced), Momo's "But WHY?", the plain line from CHANGED to MEASURED, MARK SENTENCE CARD 3) and THE RIDE ON THE PLASTICINE (The Magic
 // School Bus: shrink onto the ball; a rolling pin comes down (SQUASH!); the trio slide outwards as it spreads (WHEEE!); the whole pancake,
-// nothing falls off, nothing is added; onto the balance pan (BEEP!), 50 g (POP! back to size), MARK SENTENCE CARD 4).
+// nothing falls off, nothing is added; onto the balance pan (BEEP!), 50 g (POP! back to size); card 4 comes after the answer, s3.js).
 // Camera moves: the two of the episode (the ZOOM IN! dive onto the ball, the shrink onto the ball). The Mark Sentence card shots are made
 // in s3.js (msCard(i): the card flies in, the reader's "Say it with me!", then the card read).
 const chip = (t, t0, x, y, txt, size = 50, fill = P.sun, ink = P.ink) => t < t0 ? "" : LAB(TF(x, y, spring(t, t0, .4), tpill(0, 0, txt, size, fill, ink, { w: 700 })));
@@ -112,12 +112,12 @@ function shotOnBall(t) { return rideScene(t, C24(), 260, { pip: [[0, "surprised"
 // 25 WIDE: the rolling pin comes down on the middle and squashes it (SQUASH!)
 function shotSquash(t) { const c = [1, 960, 540], h0 = MK("hold") + .35;
   return rideScene(t, c, 150, { momo: [[0, "surprised"]], pip: [[0, "worried"]], basil: [[0, "surprised"]] }, { pin: 1 })
-    + sfxWord(t, h0 + .05, 480, 300, "SQUASH!", { size: 90, d: 1.2, rot: 8 }); }
+    + sfxWord(t, h0 + .05, 960, 700, "SQUASH!", { size: 70, d: 1.2, rot: 8 }); }
 // 26 TWO: Momo and Basil slide outwards on the spreading plasticine (WHEEE!), streaks running outwards under them
 const C26 = () => camOn([680, 700], 1.9, 900, 640);
 function shotSlide(t) { const c = C26(), sl = (t - LA("r104"));
   return rideScene(t, c, 330, { momo: [[0, "surprised"], [LB("r104") + .1, "cheer"]], basil: [[0, "surprised"]] }, { cast: ["momo", "basil"], streak: 1, ach: { momo: true } })
-    + say("r104", 1300, 200, t, { maxW: 700 }) + sfxWord(t, LA("r104") + .3, 520, 300, "WHEEE!", { size: 92, d: 1.4, rot: -8 }); }
+    + say("r104", 1300, 200, t, { maxW: 700 }) + sfxWord(t, LA("r104") + .3, 1500, 640, "WHEEE!", { size: 92, d: 1.4, rot: -8 }); }
 // 27 WIDE: the whole pancake below the trio, every edge in view (nothing falls off, nothing is added)
 const C27 = () => camOn([960, 760], 1.05, 960, 640);
 function shotWhole(t) { const c = C27(), fa = MK("falls") - .2, ad = MK("added") - .2, W = rideW(1);
@@ -144,7 +144,7 @@ function shotLand(t) { const c = [1, 960, 540], land = LA("r107") + 1.1, pw = pa
 function shotRead50(t) { const c = camOn([600, 760], 1.8, 1100, 680), pw = panWorld(t, {}), p = MK("pop") + .1;
   let s = stageBG("vd3", [900, 700], 5.0, [960, 300], { blur: 8 }) + CAM(pw.w, c[0], c[1], c[2]);
   for (const [who, wx] of [["momo", 520], ["pip", 700], ["basil", 880]]) { const [x, y] = camPt(c, [wx, rideTopY(1, wx) + 8 + pw.dy]); s += stageCast(who, x, y, 270, t, { flip: who === "basil", look: who === "basil" ? -3 : 3, achieved: true, poses: who === "pip" ? [[0, "pointing"], [LB("r108") + .1, "cheer"], [LB("r108") + 1.4, "sit"]] : [[0, "surprised"], [LA("r108") + .8, "cheer"], [LA("r108") + 2.2, "sit"]] }); }
-  return s + panDisplay(t, "50", 400, 930, .95) + say("r108", 1240, 220, t, { maxW: 640 }) + sfxWord(t, p, 330, 330, "POP!", { size: 120, d: .9 }); }
+  return s + panDisplay(t, "50", 400, 930, .95) + say("r108", 1240, 220, t, { maxW: 640 }) + sfxWord(t, p, 400, 360, "POP!", { size: 100, d: .9 }); }
 const SH_RIDE = () => [
   /* 23 WIDE (the ride opens on its wide): the trio at the desk; the ball on the board (Heart: shrink!) */
   { t0: SCN.ride.t0, kind: "WIDE", subj: ["basil", "momo", "pip"], scene: "ride", label: "WIDE: the ball on the desk (Heart: shrink!)", away: 1, render: (t) => deskSrc(t, { lit: 1, mp: [[0, "sit"]], bp: [[0, "thinking"]], pp: [[0, "surprised"]] }) + HUD(t) },
@@ -159,5 +159,4 @@ const SH_RIDE = () => [
   { t0: gapCut("r105", "r106"), kind: "CU", subj: ["basil"], scene: "ride", label: "CLOSE-UP: Basil: every bit is still here!", away: 1, render: (t) => shotBasilBit(t) + HUD(t) },
   { t0: gapCut("r106", "r107"), kind: "WIDE", subj: ["pan-land"], scene: "ride", label: "WIDE: the pancake lands on the balance pan (BEEP!), the display 50 g", away: 1, render: (t) => shotLand(t) + HUD(t) },
   { t0: gapCut("r107", "r108"), kind: "MED", subj: ["momo", "basil", "pip"], scene: "ride", label: "MEDIUM: the trio read the display: 50 g (POP! back to size)", away: 1, render: (t) => shotRead50(t) + HUD(t) },
-  ...msCard(3, "r108", "s101"),
 ];

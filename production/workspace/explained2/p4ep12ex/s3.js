@@ -27,7 +27,7 @@ function shotMomo45(t) { const r = MK("s45") - .1;
 // 34: Momo's pancake close, a bite-sized piece missing (the gap red-traced), the piece lying beside it
 function shotPiece(t) { const p = MK("piece") - .2, K = 2.1;
   return plainBackdrop({ c0: "#FFF0F0", c1: "#F2C4C4" }) + TF(780, 760, K, pancakeP(t, { r: 92, id: "m2", bite: 1, biteTrace: clamp((t - p) / .7), k: K }))
-    + TF(1300, 900, 2.0, pieceP(1, { trace: clamp((t - p - .5) / .6), k: 2.0 })) + chip(t, p + .3, 1290, 1010, "the piece pinched off", 44, "#fff", "#9E1328") + chip(t, LA("s104"), 560, 1010, "Momo's pancake: 45 g", 46, "#fff")
+    + TF(1300, 900, 2.0, pieceP(1, { trace: clamp((t - p - .5) / .6), k: 2.0 })) + chip(t, p + .3, 1140, 1010, "the piece pinched off", 44, "#fff", "#9E1328") + chip(t, LA("s104"), 560, 1010, "Momo's pancake: 45 g", 46, "#fff")
     + stageCast("pip", 1610, 1100, 420, t, { flip: true, look: -3, poses: [[0, "thinking"], [LB("s104") + .1, "pointing"]] }); }
 // 35: TWO THINGS CHANGED: ✗ NOT A FAIR TEST (the two changes listed)
 function shotTwo(t) { const w = MK("two") - .2, n = MK("notfair") - .3;
@@ -124,19 +124,20 @@ const SH_ANSWER = () => [
   { t0: gapCut("a104", "a105"), kind: "WIDE", subj: ["momo", "pip", "basil", "balances"], scene: "answer", label: "WIDE: the trio round the two balances (EVIDENCE)",
     render: (t) => bg("daystage") + `<rect x="0" y="880" width="1920" height="200" fill="url(#e12Desk)"/>` + stageCast("momo", 250, 910, 360, t, { look: 3, poses: [[0, "sit"]] }) + stageCast("basil", 560, 900, 380, t, { look: 3, poses: [[0, "sit"]] }) + balOn(t, 960, 980, .6, "50", ballP(t, { r: 92 })) + balOn(t, 1330, 980, .6, "50", pancakeP(t, { r: 92, id: "a5" }))
       + stageCast("pip", 1680, 910, 350, t, { flip: true, look: -3, poses: [[0, "thinking"]] }) + HUD(t) },
+  ...msCard(3, "a105"),
 ];
 /* ---------------------------------------------------------------- the MARK SENTENCE cards (v3, 30 Nov: SPREAD through the episode) ----------------------------------------------------------------
    One sentence a card in big type, "n of 4" top right, a cream card with the yellow "✔ MARK SENTENCE" tab, the key words highlighted as they
    are read, a dotted rule and the footer, "Write it this way in your exam." under it. Each card sits straight after the beat that showed its
    idea (card 1 HYPOTHESIS after Basil's hypothesis; card 2 FAIR TEST after KEPT THE SAME; card 3 MEASURE THE RESULT at the end of ZOOM IN!;
-   card 4 SHAPE AND MASS at the end of the ride) and is two shots: the card flies in over the scene's set (not yet lit) while its reader
+   card 4 SHAPE AND MASS after the answer: the later of the two beats that show it, the House Rules) and is two shots: the card flies in over the scene's set (not yet lit) while its reader
    pops big into a coloured disc at the left and says "Say it with me!" (a bubble), then the card alone on its own colour, read by that buddy
-   (lib.js markCard: the words light up as they are said), held about 2.5 s. The readers rotate: Pip, Basil, Momo, Pip. */
+   (lib.js markCard: the words light up as they are said), held about 2.5 s. All four read by Pip (the script's reader: one buddy, one purple disc). */
 const MSC = [
   { sid: "m1s", id: "m103", who: "pip", disc: "#A78BFA", keys: ["hypothesis"], bgc: "#2A2266", size: 68, set: "zoom" },
-  { sid: "m2s", id: "m104", who: "basil", disc: "#5CC8B8", keyAt: [2, 3, 7, 8], bgc: "#2F86A8", size: 64, others: ["pip", "momo"], set: "zoom" },
-  { sid: "m3s", id: "m105", who: "momo", disc: "#FF8A73", keyAt: [2, 3, 4], bgc: "#4A1F4F", size: 80, set: "zoom" },
-  { sid: "m4s", id: "m106", who: "pip", disc: "#A78BFA", keyAt: [6, 7, 8, 9, 10], bgc: "#3C9A5F", size: 66, others: ["momo", "basil"], set: "ride" }];
+  { sid: "m2s", id: "m104", who: "pip", disc: "#A78BFA", keyAt: [2, 3, 7, 8], bgc: "#2F86A8", size: 64, others: ["momo", "basil"], set: "zoom" },
+  { sid: "m3s", id: "m105", who: "pip", disc: "#A78BFA", keyAt: [2, 3, 4], bgc: "#4A1F4F", size: 80, set: "zoom" },
+  { sid: "m4s", id: "m106", who: "pip", disc: "#A78BFA", keyAt: [6, 7, 8, 9, 10], bgc: "#3C9A5F", size: 66, others: ["momo", "basil"], set: "answer" }];
 const MSFOOT = "Primary 4 Science · Cycles · Matter: hypothesis and fair test";
 const msDeco = (i, c) => `<rect width="1920" height="1080" fill="${c}"/><g opacity=".18">${[...Array(6)].map((_, j) => `<circle cx="${200 + j * 330}" cy="${n2(540 + 330 * Math.sin(j * 1.9 + i))}" r="${130 + 50 * (j % 3)}" fill="#fff"/>`).join("")}</g>`;
 const msBuddy = (t, m, poses, jump) => `<circle cx="300" cy="700" r="250" fill="${m.disc}"/><circle cx="300" cy="700" r="250" fill="none" stroke="#fff" stroke-width="6" opacity=".5"/>` + stageCast(m.who, 300, 930, 470, t, { poses, jump });
@@ -151,7 +152,7 @@ function msIntro(t, i) { const m = MSC[i], S = TL.lines[m.sid], t0 = gapCut(MSC_
   return msSet(t, m) + `<rect width="1920" height="1080" fill="${P.night}" opacity=".35"/>`
     + OP(clamp((t - t0 - .1) / .3), msBuddy(t, m, [[0, "sit"], [S.end + .1, "pointing"], [S.end + 1.0, "sit"]], [[S.t - .1, 20]]))
     + LAB(markCard(t, { id: m.id, text: R.text, keys: m.keys, keyAt: m.keyAt, n: `${i + 1} of ${MSC.length}`, t0: t0 + .3, x: 640, y: 210, w: 1120, size: m.size, footer: MSFOOT })) + say(m.sid, 330, 330, t, { size: 44 }) + HUD(t); }
-const MSC_PREV = ["z104", "z107", "z110", "r108"];
+const MSC_PREV = ["z104", "z107", "z110", "a105"];
 // the two shots of card i (placed by the shot lists straight after the line prev)
 const msCard = (i, prev) => { const m = MSC[i]; return [
   { t0: gapCut(prev, m.sid, .5), kind: "CARD", subj: ["mark-intro-" + (i + 1), m.who], scene: m.set, label: `CARD: Mark Sentence card ${i + 1} of 4 flies in over the set; ${BNAME[m.who]} in the disc: Say it with me!`, render: (t) => msIntro(t, i) },

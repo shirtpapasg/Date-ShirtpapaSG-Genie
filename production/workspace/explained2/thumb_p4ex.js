@@ -72,6 +72,11 @@ const P4 = {
     cuts: { cyl: `TF(960, 1075, 1.55, cylE11(1.3, { v: 50, rock: { y: -430 }, strTop: -700 }))` },
     layers: [{ cut: 'cyl', x: 640, y: 236, h: 476, line: '#fff', lw: 8, glow: INK }],
     words: W2('HOW MUCH', 'SPACE?', { s1: 116, s2: 150 }) },
+  p4ep12ex: { buddy: 'momo_v2_surprised',
+    bg: { c: ['#FFE0F6', '#E8259B', '#5E0B4A'], at: [860, 430], rays: .22 },
+    cuts: { pair: `TF(600, 960, 1.05, ebalE10(1.3, { read: "50", on: ballP(1.3, { r: 92 }) })) + TF(1330, 960, 1.05, ebalE10(1.3, { read: "?", on: pancakeP(1.3, { r: 92, id: "th" }) }))` },
+    layers: [{ cut: 'pair', x: 470, y: 330, w: 770, line: '#fff', lw: 8, glow: INK }],
+    words: W2('SAME', 'MASS?', { s1: 124, s2: 160 }) },
 };
 const OUT = (ep) => `${ep}/thumb_buddy.jpg`, OLD = (ep) => `${ep}/thumb_ex.jpg`;
 // register each entry with thumb_v2.js under its folder name

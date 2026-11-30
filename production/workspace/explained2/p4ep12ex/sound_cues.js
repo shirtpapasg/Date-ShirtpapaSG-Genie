@@ -1,7 +1,7 @@
 // sound_cues.js: P4 EP12 Explained "Hypothesis and Fair Test" (30 Nov 2026), built on P4 EP11's. Runs in the page; dump_cues.js -> cues_p1.json -> song.js.
 // The ORIGINAL series music, as P4 EP4 Explained (the P4 Scoop Parade family; never Kampong Walk), one bar clock, ducked under every voice:
 //   theme (help-desk voicing): the hook, the welcome, the pick, the picks, the answer · lite: ZOOM IN! (its Mark Sentence cards too), side
-//   by side, the spot the mistake · the micro-world pad ALONE: the ride (its Mark Sentence card: lite) · silence: the lock-in and the
+//   by side, the spot the mistake · the micro-world pad ALONE: the ride · the answer's Mark Sentence card: theme · silence: the lock-in and the
 //   arms-crossed ring (ticks, the bell, LOCKED IN!) · calm: the close · the BLAST on "Now you know!"
 // Comic sounds on the humour bus, each in a gap or on its sound-word, never on a word; label pops and red-trace markers are soft.
 // The key-word shelf: the "term" chime as each key word pops large (s3.js KW). Each Mark Sentence card: a soft paper sound as it flies in.
@@ -12,8 +12,8 @@ window.CUES = (() => { const ev = [], E = (t, k, v) => { if (isFinite(t)) ev.pus
   const ring = (r0, d) => { for (let s = 0; s < d - .01; s += .5) E(r0 + s, "tick", Math.abs(s - Math.round(s)) < .01 ? 1 : 0); for (let s = d - 2; s < d - .01; s += .25) if (Math.abs((s * 2) - Math.round(s * 2)) > .01) E(r0 + s, "tick", 0); };
   // ---- the beds
   add("theme", .05, S.pick.t1 + .2); add("deck", (B("h001") + A("h002")) / 2, S.welcome.t1);
-  add("theme", S.picks.t0 + .1, S.picks.t1 + .2); add("lite", S.zoom.t0 + .1, S.ride.t0 + 1.0); add("wonder", S.ride.t0 + 1.2, mk("card4") + .4);
-  add("lite", mk("card4") + .1, mk("ring0s") - .4); add("lite", mk("bells") + .8, S.spot.t1 + .2);
+  add("theme", S.picks.t0 + .1, S.picks.t1 + .2); add("lite", S.zoom.t0 + .1, S.ride.t0 + 1.0); add("wonder", S.ride.t0 + 1.2, mk("pop") + .6);
+  add("lite", S.side.t0 + .3, mk("ring0s") - .4); add("lite", mk("bells") + .8, S.spot.t1 + .2);
   add("theme", S.answer.t0 + .1, S.home.t1 + .2); add("calm", S.kwrecap.t0, S.nyk.t0 + 3);
   // ---- the hook: the slam; the chips (soft pops); the squish; Momo's SPLAT (a squelch, a flump), her oops (the sad trombone)
   E(0, "glow", 0); E(.05, "slam", 0); E(mk("ball") - .1, "softpop", 0); E(mk("squash") - .1, "squelch"); E(mk("squash"), "softpop", 1);

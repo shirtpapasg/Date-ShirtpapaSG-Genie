@@ -2,8 +2,9 @@
 "TheOneApp, Explained" episode (script about 4:11 before the key-word pops and the card holds). Built line for line from the build-ready
 script v3 (vault Plans/videos/P4-new/p4_ep12_explained_script.md, 30 Nov 2026: + the spot-the-mistake beat, Basil's notes; v3: the four
 Mark Sentence cards SPREAD through the episode, each straight after the beat that showed its idea, each with its reader's own "Say it with
-me!"; the old block near the end is gone: card 1 (hypothesis, Pip) after Basil's hypothesis, card 2 (fair test, Basil) after the KEPT
-THE SAME step, card 3 (measure the result, Momo) at the end of ZOOM IN!, card 4 (shape and mass, Pip) at the end of the ride).
+me!"; the old block near the end is gone: all four read by Pip (the script's reader): card 1 (hypothesis) after Basil's hypothesis, card 2 (fair test)
+after the KEPT THE SAME step, card 3 (measure the result) at the end of ZOOM IN!, card 4 (shape and mass) after the answer (the later of
+the two beats that show it: the House Rules)).
 Modelled on P4 EP11 Explained (../p4ep11ex): the same hook, pick, ZOOM IN!, ride, side by side, spot the mistake, answer, Mark Sentence
 cards and close, the key-word shelf. NO GLITCH; no costumes; no guest.
 THE SHELF AND THE READ-ALONG are the 12B spelling list (TheOneApp spell-words.js), the script's six comb words, each said in the episode:
@@ -77,17 +78,17 @@ SEQ1 = [
  ("say", "z105", H, "Step two: a fair test. We change only one variable.", o(pre=.6, post=2.8, term=["fair test", "variable"], kw=[["kwfair", "fair"], ["kwvar", "variable"]])),
  ("say", "z106", H, "A variable is a thing that can change. We change the shape.", o(pre=.6, kw=[["thing", "thing"], ["shape", "shape"]])),
  ("say", "z107", H, "We keep the rest the same: the same plasticine, and the same balance.", o(pre=.6, kw=[["keep", "keep"], ["kplas", "plasticine"], ["kbal", "balance"]])),
- # ---- MARK SENTENCE CARD 2 of 4 (v3, 30 Nov: the cards spread out): straight after the beat that showed its idea; Basil reads it
+ # ---- MARK SENTENCE CARD 2 of 4 (v3, 30 Nov: the cards spread out): straight after the beat that showed its idea; Pip reads it
  ("mark", "card2"), ("wait", .2),
- ("say", "m2s", B, "Say it with me!", o(pre=.5)), ("wait", .6),
- ("say", "m104", B, "In a fair test, we change only one variable and keep the others the same.", o(pre=.2, post=3.0)),
+ ("say", "m2s", P, "Say it with me!", o(pre=.5)), ("wait", .6),
+ ("say", "m104", P, "In a fair test, we change only one variable and keep the others the same.", o(pre=.2, post=3.0)),
  ("say", "z108", H, "Step three: we measure the result. Here, the mass.", o(pre=.6, post=1.4, term=["result"], kw=[["kwres", "result"], ["zmass", "mass"]])),
  ("say", "z109", M, "But WHY change only one thing?", o(pre=.5)),
  ("say", "z110", H, "Then we know that one thing caused the result.", o(pre=.5, post=.4, kw=[["caused", "caused"]])),
- # ---- MARK SENTENCE CARD 3 of 4 (v3, 30 Nov: the cards spread out): straight after the beat that showed its idea; Momo reads it
+ # ---- MARK SENTENCE CARD 3 of 4 (v3, 30 Nov: the cards spread out): straight after the beat that showed its idea; Pip reads it
  ("mark", "card3"), ("wait", .2),
- ("say", "m3s", M, "Say it with me!", o(pre=.5)), ("wait", .6),
- ("say", "m105", M, "Then we measure the result.", o(pre=.2, post=3.0)),
+ ("say", "m3s", P, "Say it with me!", o(pre=.5)), ("wait", .6),
+ ("say", "m105", P, "Then we measure the result.", o(pre=.2, post=3.0)),
  # ---- THE RIDE ON THE PLASTICINE (camera move 2): shrink onto the ball; a rolling pin flattens it (SQUASH!); the trio slide as it spreads
  #      (WHEEE!); nothing falls off, nothing is added; onto the balance pan (BEEP!): 50 g (POP! back to size)
  ("scene", "ride"), ("wait", .25),
@@ -100,10 +101,6 @@ SEQ1 = [
  ("say", "r106", B, "Every bit is still here!", o(pre=.45)),
  ("say", "r107", H, "Now onto the balance pan.", o(pre=.5, post=.5, kw=[["pan", "pan"]], **RIDE)),
  ("say", "r108", P, "Fifty grams! Just like before! POP!", o(pre=.5, post=.5, kw=[["r50", "fifty"], ["pop", "pop"]])),
- # ---- MARK SENTENCE CARD 4 of 4 (v3, 30 Nov: the cards spread out): straight after the beat that showed its idea; Pip reads it
- ("mark", "card4"), ("wait", .2),
- ("say", "m4s", P, "Say it with me!", o(pre=.5)), ("wait", .6),
- ("say", "m106", P, "Changing the shape of the plasticine does not change its mass.", o(pre=.2, post=3.0)),
  # ---- SIDE BY SIDE: BALL 50 g vs PANCAKE 50 g (same mass, different shape); Momo's test: squashed AND a piece pinched off, 45 g (two things
  #      changed: an unfair test); a plasticine cube and a wooden cube of the same size, about 45 g and about 15 g (BOING!)
  ("scene", "side"), ("wait", .25),
@@ -135,6 +132,10 @@ SEQ1 = [
  ("say", "a103", H, "Picked one? You win a point, and so does Basil!", o(pre=.6, kw=[["coin", "point"]])),
  ("say", "a104", M, "My hypothesis was wrong. So I change it!", o(pre=.5)),
  ("say", "a105", H, "That's what scientists do. The evidence decides.", o(pre=.5, post=2.8, term=["evidence"], kw=[["kwev", "evidence"]])),
+ # ---- MARK SENTENCE CARD 4 of 4 (v3, 30 Nov: the cards spread out): straight after the beat that showed its idea; Pip reads it
+ ("mark", "card4"), ("wait", .2),
+ ("say", "m4s", P, "Say it with me!", o(pre=.5)), ("wait", .6),
+ ("say", "m106", P, "Changing the shape of the plasticine does not change its mass.", o(pre=.2, post=3.0)),
  # ---- THE CLOSE (the P3 ritual)
  ("scene", "home"), ("wait", .2),
  ("say", "c901", H, "Tell someone at home!", o(pre=.2, post=.5)),
