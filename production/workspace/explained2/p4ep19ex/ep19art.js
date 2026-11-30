@@ -91,7 +91,7 @@ const stream19 = (t, x0, y0, x1, y1, u = 1) => u <= 0 ? "" : `<path d="M${n2(x0)
 // a small milk carton (origin: the middle of its base): 150 wide, 250 tall to the gable's top; the gable open (the thermometer goes in)
 const cartonE19 = () => `<path d="M-75 0 V-170 L-75 -200 L0 -250 L75 -200 V0Z" fill="#FFFFFF" stroke="${P.ink}" stroke-width="7" stroke-linejoin="round"/>`
   + `<path d="M-75 -170 H75 V-200 L0 -250 L-75 -200Z" fill="#E6F2FB" stroke="${P.ink}" stroke-width="6" stroke-linejoin="round"/><path d="M-20 -238 L20 -238 L10 -214 H-10Z" fill="#7FB6DA" stroke="${P.ink}" stroke-width="4"/>`
-  + `<rect x="-75" y="-164" width="150" height="58" fill="#2F7FD0"/><text x="0" y="-121" font-family="${FAM19}" font-weight="700" font-size="40" fill="#fff" text-anchor="middle">MILK</text>`
+  + `<rect x="-75" y="-169" width="150" height="46" fill="#2F7FD0"/><text x="0" y="-132" font-family="${FAM19}" font-weight="700" font-size="36" fill="#fff" text-anchor="middle">MILK</text>`
   + `<path d="M-55 -98 V-20" stroke="#EAF4FB" stroke-width="10" stroke-linecap="round"/>`;
 // a wide basin of hot water (origin: the middle of its foot; rim at y -170, rx 330; the water at y -110); { back, front } as the bowls
 function basinE19(t, o = {}) { const rx = 330, rim = -170, wy = -110, fx = 250, wob = 1.4 * Math.sin(t * 2.1);

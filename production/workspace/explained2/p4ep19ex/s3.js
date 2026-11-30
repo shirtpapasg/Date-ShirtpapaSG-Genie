@@ -19,11 +19,14 @@ function shotPipSame(t) { return deskCU(1300) + stageCast("pip", 700, 1400, 1150
   + chip(t, MK("s60") - .2, 1450, 560, "60 °C = 60 °C", 64, P.sun) + say("s102", 1260, 300, t, { maxW: 600 }); }
 // 38 / 39: the cooling graph (the cocoa from 60) and the warming graph (the iced drink from 5), each line drawn and red-traced as Heart says it
 function shotGraph(t, which) { const id = which === "cool" ? "s103" : "s104", a = LA(id) + .2, b = LB(id) - .3, u = clamp((t - a) / (b - a)), cool = which === "cool";
-  return `<rect width="1920" height="1080" fill="${cool ? "#4A1F2A" : "#173C5A"}"/>` + TF(560, 300, 1, graphE19(t, { T0: cool ? 60 : 5, u, tr: clamp((t - b) / .6), col: cool ? "#C2410C" : "#1F5FD0", start: 1 }))
-    + (cool ? TF(1560, 900, 1.05, (() => { const m = mugE19(t); return m.back + m.front; })()) + heatOut19(t, 1560, 730, [-150, -90, -30], 80, 230, { w: 10, amp: 10, wl: 40 })
-      : TF(1560, 900, 1.0, (() => { const g = glassE19(t); return g.back + g.front; })()) + heatIn19(t, 1560, 700, [-150, -90, -30], 110, 260, { w: 10, amp: 10, wl: 40 }))
-    + chip(t, MK(cool ? "sloses" : "sgains") - .2, 1560, 1005, cool ? "LOSES HEAT" : "GAINS HEAT", 52, "#fff", cool ? "#C2410C" : "#1F5FD0")
-    + chip(t, MK(cool ? "sroom" : "sroom2") - .2, 960, 150, cool ? "it cools to ROOM TEMPERATURE" : "it warms up to ROOM TEMPERATURE", 48, P.sun); }
+  // the cooling graph at the left on a dark red; the warming graph at the right on a pale blue, the glass at the left (the two must not
+  // read as one held picture: hold_check)
+  if (cool) return `<rect width="1920" height="1080" fill="#4A1F2A"/>` + TF(560, 300, 1, graphE19(t, { T0: 60, u, tr: clamp((t - b) / .6), col: "#C2410C", start: 1 }))
+    + TF(1560, 900, 1.05, (() => { const m = mugE19(t); return m.back + m.front; })()) + heatOut19(t, 1560, 730, [-150, -90, -30], 80, 230, { w: 10, amp: 10, wl: 40 })
+    + chip(t, MK("sloses") - .2, 1560, 1005, "LOSES HEAT", 52, "#fff", "#C2410C") + chip(t, MK("sroom") - .2, 960, 150, "it cools to ROOM TEMPERATURE", 48, P.sun);
+  return `<rect width="1920" height="1080" fill="#9FD3EE"/><rect x="0" y="960" width="1920" height="120" fill="#7FB9DA"/>` + TF(930, 440, .88, graphE19(t, { T0: 5, u, tr: clamp((t - b) / .6), col: "#1F5FD0", start: 1 }))
+    + TF(400, 930, 1.15, (() => { const g = glassE19(t); return g.back + g.front; })()) + heatIn19(t, 400, 700, [-150, -90, -30], 120, 280, { w: 11, amp: 11, wl: 40 })
+    + chip(t, MK("sgains") - .2, 400, 1010, "GAINS HEAT", 52, "#fff", "#1F5FD0") + chip(t, MK("sroom2") - .2, 720, 150, "it warms up to ROOM TEMPERATURE", 48, P.sun); }
 // 40: the two graphs side by side, LOSES HEAT under the falling line, GAINS HEAT under the rising one; Momo small at the right
 function shotGraphs(t) { return `<rect width="1920" height="1080" fill="#2A5A3A"/>` + TF(170, 260, .78, graphE19(t, { T0: 60, u: 1, tr: 1, col: "#C2410C", start: 1 })) + TF(1010, 260, .78, graphE19(t, { T0: 5, u: 1, tr: 1, col: "#1F5FD0", start: 1 }))
   + chip(t, MK("sdown") - .2, 450, 840, "LOSES HEAT: goes DOWN", 44, "#fff", "#C2410C") + chip(t, MK("sup") - .2, 1290, 840, "GAINS HEAT: goes UP", 44, "#fff", "#1F5FD0") + chip(t, MK("send") - .2, 860, 960, "both end at ROOM TEMPERATURE", 44, P.sun)
@@ -123,7 +126,7 @@ const MSC = [
 const MSFOOT = "Primary 4 Science · Energy · Heat: heat and temperature";
 const msDeco = (i, c) => `<rect width="1920" height="1080" fill="${c}"/><g opacity=".18">${[...Array(6)].map((_, j) => `<circle cx="${200 + j * 330}" cy="${n2(540 + 330 * Math.sin(j * 1.9 + i))}" r="${130 + 50 * (j % 3)}" fill="#fff"/>`).join("")}</g>`;
 const msBuddy = (t, m, poses, jump) => `<circle cx="300" cy="700" r="250" fill="${m.disc}"/><circle cx="300" cy="700" r="250" fill="none" stroke="#fff" stroke-width="6" opacity=".5"/>` + stageCast(m.who, 300, 930, 470, t, { poses, jump });
-const msSet = (t, m) => `<g filter="url(#stB6)">${m.set === "zoom1" ? shotTemp(LB("z102")) : m.set === "zoom2" ? shotVs(LB("z108") + .5) : m.set === "ride" ? popDst(t) : shotGraphs(t)}</g>`;
+const msSet = (t, m) => `<g filter="url(#stB6)">${m.set === "zoom1" ? deskSrc(t) : m.set === "zoom2" ? shotVs(LB("z108") + .5) : m.set === "ride" ? popDst(t) : shotGraphs(t)}</g>`;
 function msShot(t, i) { const m = MSC[i], R = TL.lines[m.id], t0 = gapCut(m.sid, m.id, .5);
   return msDeco(i, m.bgc) + msBuddy(t, m, [[0, "sit"]], [])
     + LAB(markCard(t, { id: m.id, text: R.text, keys: m.keys, keyAt: m.keyAt, n: `${i + 1} of ${MSC.length}`, t0: t0 - 1, x: 640, y: 210, w: 1120, size: m.size, footer: MSFOOT }))
