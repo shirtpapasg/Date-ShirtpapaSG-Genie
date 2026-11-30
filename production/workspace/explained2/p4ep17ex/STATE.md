@@ -94,5 +94,5 @@ sheet every 2 s (146 frames), the transition frames every 0.3 s and the six cut 
 ## Result
 Uploaded 30 Nov 2026 as ww4BkS7NwrU (public, Made for Kids, the buddy thumbnail set (Pip surprised, sky-blue burst, WHICH SHAPE?),
 both P4 playlists at position 17 after 1VadnajkzCU). Chapters in the description (0:00, 0:23, 0:59, 1:41, 2:16, 3:17, 3:51, 4:11);
-`apply_chapters.py --only ww4BkS7NwrU`: 0 of 0. TheOneApp PR #308 (no. 17 in place + comb 17), npm test 645 pass, 3 fail (208, 636, 637-639
+`apply_chapters.py --only ww4BkS7NwrU`: 0 of 0. TheOneApp PR #308 (no. 17 in place + comb 17), npm test 645 pass, 3 fail (208, 636, 639:
 welcome tour, as main); the merge was refused by the permission check: OPEN.
