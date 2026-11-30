@@ -9,7 +9,10 @@ import sys, json, subprocess, argparse, math, os
 from PIL import Image, ImageDraw, ImageFont
 ap = argparse.ArgumentParser(); ap.add_argument('video'); ap.add_argument('epdir'); ap.add_argument('census'); ap.add_argument('out')
 ap.add_argument('--per', type=int, default=12); ap.add_argument('--w', type=int, default=400); ap.add_argument('--part', default='1')
-a = ap.parse_args(); FPS = 30
+a = ap.parse_args()
+# the video's own frame rate (P4 EP22, 30 Nov: the Explained episodes render at 60 fps; a fixed 30 picked frames at half the time)
+try: _r = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=r_frame_rate', '-of', 'csv=p=0', a.video], capture_output=True, text=True).stdout.strip().split('/'); FPS = float(_r[0]) / float(_r[1] if len(_r) > 1 else 1)
+except Exception: FPS = 30
 shots = json.load(open(a.census))['shots']; TL = json.load(open(os.path.join(a.epdir, f'tl_p{a.part}.json')))
 NM = {'heart': 'Heart', 'pip': 'Pip', 'momo': 'Momo', 'basil': 'Basil', 'glitch': 'GLITCH', 'lim': 'Uncle Lim'}
 lines = sorted([dict(id=i, who=TL['lines'][i]['who'], a=TL['lines'][i]['words'][0]['a'], b=TL['lines'][i]['words'][-1]['b']) for i in TL['order']], key=lambda L: L['a'])

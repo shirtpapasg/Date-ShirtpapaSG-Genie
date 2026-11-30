@@ -32,13 +32,13 @@ function shotRoads(t) { const a = MK("sroads") - .2, gT = clamp((t - MK("sgaps")
     + chip(t, MK("sgaps") + .1, 490, 960, "a wider gap", 42, "#fff") + chip(t, MK("sgaps") + .4, 1430, 960, "the road EXPANDS: a narrower gap", 40, P.sun) + divider; }
 // 34: a road with no gap, pushed up and cracked (CRACKS: the crack red-traced); Basil small at the right, the host
 function shotCrack(t) { const tr = clamp((t - MK("scrack") + .1) / .7);
-  return `<rect width="1920" height="1080" fill="#FFE3B8"/><circle cx="1600" cy="210" r="90" fill="${P.sun}" stroke="#E8A400" stroke-width="8"/>` + TF(820, 700, 1.1, roadE22(t, { crack: 1 }))
-    + (tr > 0 ? TF(820, 700, 1.1, redTrace("M-8 -90 L14 -40 L-10 0 L18 10 L-6 60 L10 140", tr, 9)) : "")
-    + chip(t, LA("s103") + .1, 820, 300, "NO GAP", 52, "#fff", P.ink) + partTag(t, MK("scrack") - .1, 340, 380, "CRACKS", "", TRACE_RED, 800, 640, { size: 52 })
+  return `<rect width="1920" height="1080" fill="#FFE3B8"/><circle cx="1240" cy="200" r="90" fill="${P.sun}" stroke="#E8A400" stroke-width="8"/>` + TF(960, 700, 1.1, roadE22(t, { crack: 1 }))
+    + (tr > 0 ? TF(960, 700, 1.1, redTrace("M-8 -90 L14 -40 L-10 0 L18 10 L-6 60 L10 140", tr, 9)) : "")
+    + chip(t, LA("s103") + .1, 760, 300, "NO GAP", 52, "#fff", P.ink) + partTag(t, MK("scrack") - .1, 420, 380, "CRACKS", "", TRACE_RED, 940, 640, { size: 52 })
     + stageCast("basil", 1660, 1080, 420, t, { flip: true, look: -3, poses: [[0, "pointing"]] }) + say("s103", 1300, 380, t, { maxW: 520 }); }
 // 35: the state card: CHANGE IN THE STATE OF MATTER over three boxes ICE · WATER · STEAM (a cream backdrop)
 const STX = [380, 960, 1540];
-function shotState(t) { return plainBackdrop({ c0: "#FFFBEF", c1: "#E8D9B8" }) + ["ICE", "WATER", "STEAM"].map((k, i) => TF(STX[i], 640, .85, stateBoxE22(t, k, { lit: clamp((t - LA("s104") - .2 - i * .3) / .3) }))).join("")
+function shotState(t) { return plainBackdrop({ c0: "#FFFBEF", c1: "#E8D9B8" }) + ["ICE", "WATER", "STEAM"].map((k, i) => TF(STX[i], 640, .85, stateBoxE22(t, k, { lit: .45 + .55 * clamp((t - LA("s104") - .2 - i * .3) / .3) }))).join("")
     + chip(t, MK("sstate") - .2, 960, 300, "CHANGE IN THE STATE OF MATTER", 54, P.sun); }
 // 38: ICE -> WATER -> STEAM, each step HEAT GAINED (the ice cube melting on its plate; MELT pops) (a warm orange backdrop)
 function shotGain(t) { const a = LA("s105"), m = clamp((t - MK("kwmelt") + .2) / 2.0), u1 = clamp((t - a) / .7), u2 = clamp((t - MK("swater")) / .7);

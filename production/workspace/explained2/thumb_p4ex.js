@@ -25,6 +25,7 @@ const W2 = (a, b, o = {}) => [{ t: a, x: 1250, y: o.y1 || 112, size: o.s1 || 116
    EP19 added 30 Nov: Basil surprised (plain painting), a violet-purple burst, WHICH IS HOTTER?, the big mug and the small cup with heat lines and a ?;
    EP20 added 30 Nov: Pip surprised (plain painting, no goggles), an icy teal burst, DOES COLD FLOW?, a big ice cube on a paw and a ?;
    EP21 added 30 Nov: Momo surprised (plain painting), a lime burst, WHY PLASTIC?, a metal pot with its long plastic handle and a ?;
+   EP22 added 30 Nov: Basil surprised (plain painting), a hot magenta burst, STUCK LID?, the kaya jar with its metal lid and a ?;
    EP17 added 30 Nov: Pip surprised (goggles whole), a sky-blue burst, WHICH SHAPE?, the party hat in the torch beam, tip to the torch, a ? where
    its shadow would be: nothing of the answer):
    ep        the episode folder (its page.html draws the cuts: every drawing function of that episode is available; see its s3.js window.THUMB)
@@ -137,6 +138,13 @@ const P4 = {
     cuts: { pot: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#22304F"/>' + TF(20, 280, 1.35, potStove21(1.3, { flame: false })) + T(560, -110, '?', 260, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
     layers: [{ cut: 'pot', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
     words: W2('WHY', 'PLASTIC?', { s1: 140, s2: 150 }) },
+  // EP22 added 30 Nov: Basil surprised (basil_v2_surprised: his plain painting, no items), a hot magenta burst (EP21 lime), STUCK LID?, the kaya
+  // jar close up with its metal lid on (no water, no heat lines, no arrows) and a ?: nothing of the answer
+  p4ep22ex: { buddy: 'basil_v2_surprised',
+    bg: { c: ['#FFE3F6', '#F0289A', '#6E0A4A'], at: [860, 430], rays: .22 },
+    cuts: { jar: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#3A1F4F"/>' + TF(330, 320, 2.25, jarE22(1.3, {})) + T(800, 0, '?', 320, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'jar', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('STUCK', 'LID?', { s1: 140, s2: 176 }) },
 };
 const OUT = (ep) => `${ep}/thumb_buddy.jpg`, OLD = (ep) => `${ep}/thumb_ex.jpg`;
 // register each entry with thumb_v2.js under its folder name

@@ -186,19 +186,19 @@ function flaskInE22(t, o = {}) { const g = clamp(o.glow === undefined ? 1 : o.gl
 function balloonInE22(t, o = {}) { const inf = clamp(o.inf === undefined ? 1 : o.inf), sag = 1 - inf, br = 2 * Math.sin(t * 1.4);
   let s = `<rect width="1920" height="1080" fill="#FFD4C8"/><ellipse cx="960" cy="${n2(1150 - 420 * inf)}" rx="${n2(820 + 300 * inf + br)}" ry="${n2(700 + 360 * inf + br)}" fill="#FFE9DE"/>`;
   s += `<path d="M0 0 H1920 V1080 H0Z M960 ${n2(80 + 600 * sag)} C${n2(1500 + 200 * inf)} ${n2(80 + 600 * sag)} ${n2(1820 - 200 * sag)} ${n2(700 - 100 * sag)} 1800 1080 H120 C${n2(100 + 200 * sag)} ${n2(700 - 100 * sag)} ${n2(420 - 200 * inf)} ${n2(80 + 600 * sag)} 960 ${n2(80 + 600 * sag)}Z" fill="url(#e22Balloon)" fill-rule="evenodd" opacity=".92"/>`;
-  if (sag > .3) s += [[-1, 380], [1, 460], [-1, 1500], [1, 1560]].map(([d, x], i) => `<path d="M${x} ${n2(lerp(500, 300, sag))} q${d * 60} ${n2(200 * sag)} ${d * 10} ${n2(420 * sag)}" stroke="#A8141E" stroke-width="10" fill="none" opacity=".6"/>`).join("");
+  if (sag > .6) s += [[-1, 380], [1, 460], [-1, 1500], [1, 1560]].map(([d, x], i) => `<path d="M${x} ${n2(lerp(500, 300, sag))} q${d * 60} ${n2(200 * sag)} ${d * 10} ${n2(420 * sag)}" stroke="#A8141E" stroke-width="10" fill="none" opacity=".6"/>`).join("");
   s += `<path d="M700 1080 Q960 1040 1220 1080" fill="#C8202A"/>`;
   return s; }
 
 /* ---------------------------------------------------------------- liquids, roads ---------------------------------------------------------------- */
 // a test tube of coloured water (origin: its round bottom), 120 wide, 420 tall, a rubber stopper, a thin glass tube up through it; o.level
 // 0..1: the water's height up the thin tube above the stopper (0 the starting mark)
-function tubeE22(t, o = {}) { const lv = clamp(o.level || 0), top = -420, th = -560 - 300 * lv;
+function tubeE22(t, o = {}) { const lv = clamp(o.level || 0), top = -420, th = -560 - 130 * lv;
   return `<path d="M-60 ${top} V-60 A60 60 0 0 0 60 -60 V${top}" fill="#7B5CF6" opacity=".85"/><path d="M-60 ${top} V-60 A60 60 0 0 0 60 -60 V${top}" fill="none" stroke="#5E95B8" stroke-width="8"/>`
     + `<rect x="-14" y="-760" width="28" height="${760 + top + 20}" fill="#EAF6FD" stroke="#5E95B8" stroke-width="5"/><rect x="-8" y="${n2(th)}" width="16" height="${n2(-th + top)}" fill="#7B5CF6"/>`
     + `<path d="M-70 ${top - 50} H70 L62 ${top + 10} H-62Z" fill="#4A4F57" stroke="${P.ink}" stroke-width="6" stroke-linejoin="round"/>`
     + `<path d="M-30 -560 H30" stroke="${P.ink}" stroke-width="5"/><path d="M-40 ${top + 40} V-80" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".5"/>`; }
-const tubeLevelY = (lv) => -560 - 300 * clamp(lv);
+const tubeLevelY = (lv) => -560 - 130 * clamp(lv);
 // a road seen from the side (origin: the middle of the joint, on the road's top), 1600 wide, the slabs 140 deep with soil under them;
 // o.gap the joint's gap (px), o.crack: no gap, the slabs pushed up and cracked
 function roadE22(t, o = {}) { const g = o.gap === undefined ? 40 : o.gap, d = 140;
