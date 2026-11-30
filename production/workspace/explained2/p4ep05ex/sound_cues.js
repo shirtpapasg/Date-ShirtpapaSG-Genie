@@ -31,7 +31,10 @@ window.CUES = (() => { const ev = [], E = (t, k, v) => { if (isFinite(t)) ev.pus
   E(mk("shrinkmove") - .02, "shrink"); E(mk("shrinkmove") + .05, "bloop"); E(mk("squeeze") - .05, "heartbeat"); E(mk("away") - .3, "whoosh");
   E(A("r104") - .1, "whistle"); [A("r105") + .3, A("r106") + .3, A("r108") + .2].forEach((t) => E(t, "softpop", 2));
   [0, 1, 2, 3].forEach((i) => E(mk("oxon") - .1 + .15 * i + .7, "bloop", i)); [0, 1, 2].forEach((i) => E(mk("foodon") - .1 + .15 * i + .7, "bloop", i + 2));
-  E(mk("ding") + .1, "bellting"); E(mk("needs") - .2, "softpop", 3); E(mk("carries") - .1, "softpop", 4); E(gapCutS("r110", "r111") + .1, "glow", 1); E(mk("together") - .3, "softpop", 5); E(A("r112") + .02, "boing");
+  E(mk("ding") + .1, "bellting"); E(mk("needs") - .2, "softpop", 3);
+  // v2 (30 Nov 2026): the waste beat: the two signs, WASTE, carbon dioxide hops on (bloops), WHOOSH! out at the lungs (the breath of ZOOM IN!)
+  E(A("r108c") + .2, "softpop", 2); E(mk("waste") + .15, "softpop", 1); [0, 1, 2, 3].forEach((i) => E(mk("co2on") - .2 + .15 * i + .7, "bloop", i)); E(mk("blungs") - .5, "softpop", 2);
+  E(mk("blungs") - .15 + .3, "breathe"); E(mk("wasteaway") - .2, "softpop", 5); E(mk("carries") - .1, "softpop", 4); E(gapCutS("r110", "r111") + .1, "glow", 1); E(mk("together") - .3, "softpop", 5); E(A("r112") + .02, "boing");
   // ---- side by side: the red traces and labels; Basil's lap (ZOOM! and his steps); the meters
   E(mk("bones") - .3, "marker"); E(mk("bones") - .1, "softpop", 1); E(mk("muscles") - .3, "marker"); E(mk("muscles") - .1, "softpop", 2); E(mk("pull") - .1, "softpop", 3);
   E(B("s104") + .05, "cheerhit"); E(LA_("s105") + .2, "softpop", 0);
@@ -41,7 +44,7 @@ window.CUES = (() => { const ev = [], E = (t, k, v) => { if (isFinite(t)) ev.pus
   E(mk("five") - .05, "stamp"); [mk("abreathe"), mk("apumps"), mk("askel"), mk("adig")].forEach((t, i) => E(t - .1, "softpop", i)); E(mk("ablink"), "hint"); E(mk("coin") - .05, "coin");
   E(B("a106") + .15, "hint"); E(B("a106") + .65, "hint");
   // ---- the words (a soft paper sound); the close: the read-along chimes, the count-in, the BLAST and confetti
-  E(S.words.t0 + .1, "paper");
+  E(S.words.t0 + .1, "paper"); [["m103", "ws1"], ["m104", "m102"], ["m105", "ws3"], ["m106", "ws4"], ["m107", "ws5"]].forEach(([r, w]) => E(gapCutS(w, r) + .05, "paper"));   // v2: each Mark Sentence card slides in
   for (const id of ["hk_respiratory_system", "hk_circulatory_system", "hk_skeletal_system", "hk_muscular_system", "hk_digestive_system"]) E(TL.lines[id].t - .05, "term");
   E(A("h1305"), "blast"); E(A("h1305") + .05, "confetti");
   for (const k of Object.keys(R)) R[k].sort((a, b) => a[0] - b[0]);

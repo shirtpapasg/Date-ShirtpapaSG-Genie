@@ -1,6 +1,6 @@
 # P4 EP5 "Human Body Systems: Respiratory, Circulatory, Skeletal, Muscular, Digestive | P4 Science": the third new-style TheOneApp, Explained episode. STATE (29 Nov 2026)
 Built line for line from the build-ready script (vault `Plans/videos/P4-new/p4_ep05_explained_script.md`, re-timed from 0:00.3); the
-teacher: "so far this format is stable. Go ahead and create all the way to episode 10. put them live" (no review round). **LIVE: https://youtu.be/5mfLjtlkhx4** (29 Nov 2026; both P4 playlists after ewzdbEf_wiM, position 5; TheOneApp PR #293, entry 5B). Copied from
+teacher: "so far this format is stable. Go ahead and create all the way to episode 10. put them live" (no review round). **LIVE (v2, 30 Nov 2026): https://youtu.be/_rMXW-HS1as** (replaced 5mfLjtlkhx4, now Unlisted; both P4 playlists at position 5, after ewzdbEf_wiM; TheOneApp PR #297, entry 5B). v1 was live 29 Nov as 5mfLjtlkhx4 (PR #293). See v2 below. Copied from
 `../p4ep04ex/` (the live 4B, the template) and changed only here; no shared kit file was changed (the score bar's smaller bump is a local
 copy in `s1.js`).
 
@@ -49,3 +49,33 @@ cut off at the bottom, two sound-words at the frame edge, a 10.2 s read-along sh
 `make_voice.py` -> `build_tl.py 1` -> `dump_cues.js 1` -> `song.js 1` -> `../kit/bubble_layout.js . 1` -> `python3 fixbub.py` ->
 `../kit/shot_check.js . out/shot_census.json .1` -> `../qa/shot_rules.py . out/shot_census.json --basil-set basil_` -> `./run_render.sh`
 -> the checks on the video. All of it, then the upload: `bash rebuild_and_upload.sh`.
+
+## v2: THE WASTE FIX + THE MARK SENTENCE CARDS (30 Nov 2026), LIVE https://youtu.be/_rMXW-HS1as
+The teacher: "during 2:18, you did not include bringing the waste away from the body" and "i also do not like the latest 'Say it with me'
+layout ... now is just a white sheets". The replacement of the live 5mfLjtlkhx4 was approved ("ok").
+- **The waste beat (the ride):** after "Every part of the body needs food and oxygen." two new lines: r108b Momo "What do we carry back?"
+  (CU: Momo in the drop at the muscle, grey puffs beyond) and r108c Heart "Waste, like carbon dioxide! We take it away, and the lungs
+  breathe it out." (WIDE `shotWaste`: the leg muscle at the left, the lungs at the right beyond the stream's wall; the grey carbon dioxide
+  puffs of the ZOOM IN's CARBON DIOXIDE: OUT (`co2Bubble` in ep5art.js, `dropE5` cargo `co2`) hop on at the muscle, ride across, WHOOSH!
+  out into the lungs; signs LEG MUSCLE "carbon dioxide hops on" / LUNGS "carbon dioxide out"; chips WASTE, CARBON DIOXIDE, CARBON DIOXIDE:
+  OUT). r110 (Heart's summary) and m104 (Mark Sentence 2) now end "..., and carries waste away." (the path shot's fourth chip "and carries
+  waste away").
+- **The words = the P3 Mark Sentence cards** (frames/e_mark_sentence.png; SERIES_FORMAT 7): one sentence a card (lib.js `markCard`: "n of
+  5", the sun MARK SENTENCE tab, the key words highlighted as read, the dotted rule, the footer "Primary 4 Science · Systems · Human system:
+  body systems"), "Write it this way in your exam." under it, the reader big in a coloured disc at the left with "Say it with me!". Each
+  card is two shots: (A) the reader close in the disc SAYS "Say it with me!" (then a wave), cut in the 0.8 s pause, (B) the card while the
+  same buddy reads it, about 1.9 s held after the last word. Readers rotate: Pip (ws1, m103), Momo (m102, m104), Basil (ws3, m105), Pip (ws4,
+  m106), Basil (ws5, m107). `s3.js` MSC / msSay / msCard; the old one-sheet `wordsCard` is gone.
+- **Voices:** only the changed lines were recorded (make_voice.py, the series recipes): r108b, r108c, r110, m104, ws1/ws3/ws4/ws5, and
+  m103/m105/m106/m107 for their new readers. NOTE: make_voice.py's cache checks the text, not the speaker: when a line changes speaker,
+  delete its voice/<id>.json first.
+- **Result:** /dev/shm/p4ep05ex/p4ep05_ex.mp4, 5:03.6 (9108 frames), -15.9 LUFS, true peak -3.9 dBTP, 0 decode errors. 78 staged shots,
+  77 cuts, 2 moves. qa/: shot_rules ALL PASS on the census and the video (0 cuts inside lines, nothing cropped, longest shot 9.23 s (card
+  2), Basil painted only, Pip's goggles whole); hold_check longest 9.0 s (card 2), 0 over 10 s; camera_motion_check PASS; face_cover_scan
+  no face covered. Visual review: stills of every new shot before the render, then a contact sheet of the ride (136-166 s) and the words
+  (220-270 s) and the cut sheets of the video. Fixed on the way: the muscle backdrop's hard edge in the waste shot (now a soft fade), WHOOSH!
+  over the LUNGS sign (moved left), a name clash (`MS` was already sets22.js's; now `MSC`).
+- **Upload:** upload_ex_v2.json (key explained-p4-ep05-human-body-systems-v2, chapters re-timed 0:00 · 0:16 · 0:52 · 1:52 · 2:46 · 3:18 ·
+  3:41 · 4:29, the circulatory sentence updated, thumb_buddy.jpg, replaces 5mfLjtlkhx4, retire_old) -> _rMXW-HS1as; the old one got the NEW
+  VERSION line, left both playlists and was set Unlisted (set_unlisted.py). `rebuild_and_upload_v2.sh` rebuilds from the repo if the RAM
+  file is gone, checks, uploads and unlists. youtube/set_buddy_thumbs.py MAP p4ep05ex -> _rMXW-HS1as.

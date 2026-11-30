@@ -1,0 +1,43 @@
+{
+ "key": "explained-p4-ep05-human-body-systems-v2",
+ "parts": [
+  {
+   "key": "explained-p4-ep05-human-body-systems-v2",
+   "file": "/dev/shm/p4ep05ex/p4ep05_ex.mp4",
+   "thumb": "/home/user/Date-ShirtpapaSG-Genie/production/workspace/explained2/p4ep05ex/thumb_buddy.jpg",
+   "title": "Human Body Systems: Respiratory, Circulatory, Skeletal, Muscular, Digestive | P4 Science",
+   "description": "Sitting still, doing nothing: how many systems are working inside you right now? Basil says zero, but Momo's tummy disagrees! Zoom in with Heart, Pip, Momo and Basil and meet your five body systems and their jobs: respiratory, circulatory, skeletal, muscular and digestive. Then shrink down and ride a drop of blood round the body!\n\nIn this video:\n0:00 How many systems are working in you?\n0:16 The big question: pick 1, 2 or 3\n0:52 ZOOM IN! The five systems and their jobs\n1:52 Ride a drop of blood round the body\n2:46 Bones and muscles; resting and running\n3:18 The answer: how many?\n3:41 The words that earn marks\n4:29 Key words and Now you know!\n\nKey words: respiratory system, circulatory system, skeletal system, muscular system, digestive system.\nThe words that earn marks: The respiratory system takes in oxygen and gives out carbon dioxide. The circulatory system carries digested food and oxygen to all parts of the body, and carries waste away. The skeletal system supports the body, gives it its shape and protects the organs. The muscular system works with the skeletal system to move the body. The digestive system breaks down food into simpler substances.\n\nFor parents: children pick an answer with their fingers before it is explained, then see each system light up with its job. Primary 4 Science (Singapore Primary Science Syllabus 2023), Human System: the human systems and their functions. Also fits US NGSS 4-LS1-1 (Grade 4).\nTry it: sit still for 30 seconds and count your breaths. Then hop on the spot for 30 seconds and count again. What changed? Which systems were working together?\n\nTheOneApp, Explained: Singapore primary science, made fun. Play along with Pip, Basil and Momo: show fingers to lock in and see whose score is highest at the end!\n\n#PrimaryScience #Singapore #HumanBody #TheOneAppExplained",
+   "tags": [
+    "human body systems",
+    "respiratory system",
+    "circulatory system",
+    "skeletal system",
+    "muscular system",
+    "digestive system",
+    "body systems and their functions",
+    "body systems for kids",
+    "primary 4 science human system",
+    "P4 science body systems",
+    "grade 4 science",
+    "science for kids",
+    "singapore science",
+    "theoneapp explained"
+   ]
+  }
+ ],
+ "playlists": [
+  {
+   "id": "PLK9BW3T6kXx4",
+   "after": "5mfLjtlkhx4"
+  },
+  {
+   "id": "PLPfEuT7l4KjI",
+   "after": "5mfLjtlkhx4"
+  }
+ ],
+ "_note": "P4 EP5 'Human Body Systems' v2 (30 Nov 2026): the teacher's science fix (\"during 2:18, you did not include bringing the waste away from the body\": the ride now carries carbon dioxide away to the lungs; the summary and Mark Sentence 2 end '..., and carries waste away.') and the P3 Mark Sentence cards for the words (one sentence a card, the buddies read in turn). REPLACES the live 5mfLjtlkhx4 (the teacher approved the replacement, 30 Nov: 'ok'): retire_old gives it the NEW VERSION line and takes it out of both P4 playlists; then set it Unlisted with set_unlisted.py (never deleted), and point TheOneApp videos.js 5B at the new id. The buddy thumbnail (thumb_buddy.jpg).",
+ "replaces": [
+  "5mfLjtlkhx4"
+ ],
+ "retire_old": true
+}

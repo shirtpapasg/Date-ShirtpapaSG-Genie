@@ -1,5 +1,4 @@
-/dev/shm/p4ep05ex/p4ep05_ex.mp4: 1113 frames at 4 fps; 64 shots (cuts found in the picture)
-moving shots (camera travel > 24 px on 3+ frames in a row): 1 (allowed: 2)
-   185.25 -  189.25  travel up to     35 px
-still shots: 63; the largest travel in a still shot: 47 px (single frames: shakes, animation)
+/dev/shm/p4ep05ex/p4ep05_ex.mp4: 1214 frames at 4 fps; 73 shots (cuts found in the picture)
+moving shots (camera travel > 24 px on 3+ frames in a row): 0 (allowed: 2)
+still shots: 73; the largest travel in a still shot: 47 px (single frames: shakes, animation)
 RESULT: PASS

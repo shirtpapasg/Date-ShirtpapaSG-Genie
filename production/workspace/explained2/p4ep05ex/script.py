@@ -73,7 +73,8 @@ SEQ1 = [
  ("say", "z113", M, "But WHY do I need muscles when I'm sitting still?", o(pre=.5)),
  ("say", "z114", H, "To hold you up, to blink, and to turn your head!", o(pre=.5, kw=[["holdup", "hold"], ["blink", "blink"], ["turn", "turn"]])),
  ("say", "z115", H, "Last, the digestive system. It breaks down food into simpler substances.", o(pre=.6, term=["digestive system"], kw=[["dig", "digestive"], ["breaks", "breaks"]])),
- # ---- THE RIDE IN A DROP OF BLOOD (camera move 2): heart -> past the lungs (oxygen on) -> past the digestive system (food on) -> a leg muscle -> back
+ # ---- THE RIDE IN A DROP OF BLOOD (camera move 2): heart -> past the lungs (oxygen on) -> past the digestive system (food on) -> a leg muscle (food and
+ #      oxygen off; v2: carbon dioxide on) -> past the lungs (v2: carbon dioxide out, WHOOSH!) -> back
  ("scene", "ride"), ("wait", .25),
  ("say", "r101", H, "Hop into a drop of blood, everyone, and shrink!", o(pre=.2, post=.1, kw=[["shrink", "shrink"]])),
  ("mark", "shrinkmove"), ("wait", .9),                              # CAMERA MOVE 2 of 2: into the drop
@@ -84,8 +85,11 @@ SEQ1 = [
  ("say", "r106", H, "Past the digestive system. Digested food hops on too.", o(pre=.5, kw=[["foodon", "hops"]], **RIDE)),
  ("say", "r107", M, "Where are we taking all this?", o(pre=.5)),
  ("say", "r108", H, "To a leg muscle! Every part of the body needs food and oxygen.", o(pre=.5, kw=[["ding", "muscle"], ["needs", "needs"]], **RIDE)),
+ # v2, 30 Nov 2026 (the teacher: "during 2:18, you did not include bringing the waste away from the body"): the drop also carries waste away
+ ("say", "r108b", M, "What do we carry back?", o(pre=.5)),
+ ("say", "r108c", H, "Waste, like carbon dioxide! We take it away, and the lungs breathe it out.", o(pre=.5, kw=[["waste", "waste"], ["co2on", "carbon"], ["takeaway", "away"], ["blungs", "lungs"], ["bout", "out"]], **RIDE)),
  ("say", "r109", P, "And now... back to the heart!", o(pre=.45)),
- ("say", "r110", H, "The circulatory system carries digested food and oxygen to all parts of the body.", o(pre=.5, kw=[["carries", "carries"]], **RIDE)),
+ ("say", "r110", H, "The circulatory system carries digested food and oxygen to all parts of the body, and carries waste away.", o(pre=.5, kw=[["carries", "carries"], ["allp", "all"], ["wasteaway", "waste"]], **RIDE)),
  ("say", "r111", H, "Your systems work together.", o(pre=.6, kw=[["together", "together"]])),
  ("say", "r112", H, "POP!", o(pre=.4, post=.2)),
  ("mark", "pop"), ("wait", .9),                                     # back to full size at the Help Desk
@@ -109,15 +113,21 @@ SEQ1 = [
  ("say", "a104", H, "Picked one? You win a point, and so does Momo!", o(pre=.6, kw=[["coin", "point"]])),
  ("say", "a105", B, "Even resting, my skeleton holds me up!", o(pre=.5)),
  ("say", "a106", P, "And my muscles help me blink!", o(pre=.45, post=.6)),
- # ---- THE WORDS THAT EARN MARKS (Momo reads, one sentence a line)
+ # ---- THE WORDS THAT EARN MARKS: v2 (30 Nov 2026), the P3 "Mark Sentence" cards (the teacher: "i also do not like the latest 'Say it with
+ #      me' layout"): ONE sentence a card, read by a buddy (never Heart) who first SAYS "Say it with me!", 0.8 s, then reads it word for word;
+ #      the reading buddy rotates (Pip, Momo, Basil, Pip, Basil); each card holds about 2.4 s after the reading. Sentence 2 has the v2 fix.
  ("scene", "words"), ("wait", .25),
  ("say", "m101", H, "Now, here are the words that earn marks.", o(pre=.2)),
- ("say", "m102", M, "Say it with me!", o(pre=.45)), ("wait", .6),
- ("say", "m103", M, "The respiratory system takes in oxygen and gives out carbon dioxide.", o(pre=.2)),
- ("say", "m104", M, "The circulatory system carries digested food and oxygen to all parts of the body.", o(pre=.6)),
- ("say", "m105", M, "The skeletal system supports the body, gives it its shape and protects the organs.", o(pre=.6)),
- ("say", "m106", M, "The muscular system works with the skeletal system to move the body.", o(pre=.6)),
- ("say", "m107", M, "The digestive system breaks down food into simpler substances.", o(pre=.6, post=1.0)),
+ ("say", "ws1", P, "Say it with me!", o(pre=.6)), ("wait", .4),
+ ("say", "m103", P, "The respiratory system takes in oxygen and gives out carbon dioxide.", o(pre=.2, post=2.6)),
+ ("say", "m102", M, "Say it with me!", o(pre=.6)), ("wait", .4),
+ ("say", "m104", M, "The circulatory system carries digested food and oxygen to all parts of the body, and carries waste away.", o(pre=.2, post=2.6)),
+ ("say", "ws3", B, "Say it with me!", o(pre=.6)), ("wait", .4),
+ ("say", "m105", B, "The skeletal system supports the body, gives it its shape and protects the organs.", o(pre=.2, post=2.6)),
+ ("say", "ws4", P, "Say it with me!", o(pre=.6)), ("wait", .4),
+ ("say", "m106", P, "The muscular system works with the skeletal system to move the body.", o(pre=.2, post=2.6)),
+ ("say", "ws5", B, "Say it with me!", o(pre=.6)), ("wait", .4),
+ ("say", "m107", B, "The digestive system breaks down food into simpler substances.", o(pre=.2, post=2.6)),
  # ---- THE CLOSE (the P3 ritual)
  ("scene", "home"), ("wait", .2),
  ("say", "c901", H, "Tell someone at home!", o(pre=.2, post=.5)),

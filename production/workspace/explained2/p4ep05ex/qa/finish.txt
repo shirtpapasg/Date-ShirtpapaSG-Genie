@@ -1,7 +1,7 @@
-p4ep05_ex.mp4 278.333333 s
+p4ep05_ex.mp4 303.600000 s
     I:         -15.9 LUFS
 decode check:
 decode errors: 0
-    Peak:       -3.8 dBFS
-1920,1080,30/1,8350
+    Peak:       -3.9 dBFS
+1920,1080,30/1,9108
 FINISHED
