@@ -14,6 +14,7 @@ window.CUES = (() => { const ev = [], E = (t, k, v) => { if (isFinite(t)) ev.pus
   add("theme", .05, S.pick.t1 + .2);
   add("theme", S.picks.t0 + .1, S.picks.t1 + .2); add("lite", S.zoom.t0 + .1, S.ride.t0 - .2); add("wonder", S.ride.t0 + .2, mk("popmove") + 1.6); add("lite", mk("popmove") + 1.6, S.side.t0 - .1);
   add("lite", S.side.t0 + .1, mk("ring0s") - .4); add("lite", mk("bells") + .8, S.spot.t1 + .2);
+  add("calm", S.lock.t0 + .05, S.picks.t0 + .1); add("calm", mk("ring0s") - .4, mk("bells") + .8);   /* the checklist: music under the whole episode: a soft calm bed under the two countdown rings (their ticks and bell on top) */
   add("theme", S.answer.t0 + .1, S.home.t1 + .2); add("calm", S.kwrecap.t0, S.nyk.t0 + 3); add("calm", A("h1306") - .6, TL.END);   /* the like and subscribe beat: the calm bed back under Heart's line to the end */
   // ---- the cold open (v4): SPLOSH! from the first frame (a splash under Pip's first words); his "Twenty degrees!" (a ding); Momo's "Ooh!"
   //      (a cheer hit); Basil's "Paws as thermometers?" (hmm); Heart arrives (a soft pop)

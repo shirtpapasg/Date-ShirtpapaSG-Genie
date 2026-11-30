@@ -21,7 +21,7 @@ function shotTemp(t) { const a = MK("zhot") - .2, b = MK("zcold") - .2;
 // 17: the thermometer on a plain backdrop, upright, big: its scale and °C traced; THERMOMETER and DEGREE CELSIUS pop at the sides
 function shotThermo(t) { const k = 1.02, X = 960, Y = 1010, a = MK("kwtherm") - .3, b = MK("kwdeg") - .2;
   return plainBackdrop({ c0: "#FFF8E6", c1: "#EED2A0" }) + TF(X, Y, k, thermoE18(t, { T: 30, k, numSize: 30, trace: { stem: clamp((t - a) / 1.0), scale: clamp((t - b) / .9) } }))
-    + chip(t, b + 2.4, 1440, 940, "°C = degree Celsius", 52, "#fff", "#9E1328"); }
+    + chip(t, b + .4, 1440, 940, "°C = degree Celsius", 52, "#fff", "#9E1328"); }
 // 18: the LABORATORY THERMOMETER lying across, big: traced; BULB and RED LIQUID labelled (plain lines); liquids and gases
 function shotLab(t) { const a = MK("kwlab") - .2, k = 1.65, X = 260, Y = 600, rot = 90, P0 = (u, v) => [X - v * k, Y + u * k];   // the thermometer turned on its side: the bulb at the left
   const bulb = P0(0, 0), liq = P0(-22, thY(10));
@@ -118,7 +118,7 @@ function shotFall(t) { const Y = 300; return tubeWorld(t, { l: 720, r: 1200, Y, 
 function shotFive(t) { const Y = 880, sh = (i) => ({ rock: 1.2 }); return tubeWorld(t, { l: 520, r: 1400, Y, D: 70, T: 5, out: "iced" }) + riders18(t, Y, [1200, 960, 720], 330, { mo: { rock: 1.4, flip: true, look: -3 }, po: { rock: 1.2 }, bo: { rock: 1.3, flip: false, look: 3 }, mp: [[0, "sit"], [LB("r106") + .05, "cheer"]] }) + say("r106", 960, 200, t, { maxW: 620 })
   + sfxWord(t, MK("rbrr") + .1, 1580, 560, "BRRR!", { size: 84, d: 1.2, rot: 8, col: "#BFE6FF" }); }
 // 32 MED: the trio at 5 wave goodbye to the tube: "Time to get out! POP!" (the kit's POP! back follows his "POP!")
-function shotBye(t) { const Y = 900; return tubeWorld(t, { l: 440, r: 1480, Y, D: 76, T: 5, out: "iced" }) + riders18(t, Y, [1220, 960, 700], 340, { mo: { flip: true, look: -3 }, bo: { flip: false, look: 3 }, mp: [[0, "sit"], ...waveOnce(LA("r107") + .1)], bp: [[0, "sit"], ...waveOnce(LA("r107") + .3)], pp: [[0, "pointing"]] }); }
+function shotBye(t) { const Y = 760; return tubeWorld(t, { l: 720, r: 1200, Y, D: 44, T: 5, out: "iced" }) + riders18(t, Y, [1090, 960, 830], 190, { mo: { flip: true, look: -3 }, bo: { flip: false, look: 3 }, mp: [[0, "sit"], ...waveOnce(LA("r107") + .1)], bp: [[0, "sit"], ...waveOnce(LA("r107") + .3)], pp: [[0, "pointing"]] }); }
 // the POP! back's destination: the Help Desk wide, the trio at full size
 const popDst = (t) => deskWide(t, { pipFront: 1, px: 1250, mx: 1500, th: 1, bp: [[0, "cheer"], [MK("popmove") + TRX.dur(TRS, "pop") + .6, "sit"]], bo: { achieved: true }, mp: [[0, "sit"]], pp: [[0, "sit"]] });
 
@@ -132,7 +132,7 @@ const SH_RIDE = () => [
   { t0: gapCut("r103", "r104"), kind: "TWO", subj: ["basil", "momo"], scene: "ride", label: "TWO-SHOT: Basil and Momo at the 40 mark, the red liquid still (DING!)", away: 1, render: (t) => shotForty(t) + HUD(t) },
   { t0: gapCut("r104", "r105"), kind: "WIDE", subj: ["tube-fall"], scene: "ride", label: "WIDE: into the iced water: the trio slide down past 30, 20, 10 (WHEEE!)", away: 1, render: (t) => shotFall(t) + HUD(t) },
   { t0: gapCut("r105", "r106"), kind: "MED", subj: ["momo", "pip", "basil", "five"], scene: "ride", label: "MEDIUM: the trio at the 5 mark, shivering, grinning (BRRR!)", away: 1, render: (t) => shotFive(t) + HUD(t) },
-  { t0: gapCut("r106", "r107"), kind: "MED", subj: ["momo", "pip", "basil", "bye"], scene: "ride", label: "MEDIUM: the trio wave goodbye to the tube; Pip: Time to get out! POP!", away: 1, render: (t) => shotBye(t) + say("r107", 960, 200, t, { maxW: 520 }) + HUD(t) },
+  { t0: gapCut("r106", "r107"), kind: "WIDE", subj: ["momo", "pip", "basil", "bye"], scene: "ride", label: "WIDE: the trio small at the 5 mark wave goodbye to the tube; Pip: Time to get out! POP!", away: 1, render: (t) => shotBye(t) + say("r107", 960, 420, t, { maxW: 520 }) + HUD(t) },
   /* the POP! back (the kit; still framings, not a camera move): the riders burst out at full size at the Help Desk */
   TRX.shot("pop", TRS, MK("popmove"), { src: shotBye, dst: popDst, from: [1337, 330], scene: "ride", label: `INSERT: POP! back (${TRX.name(TRS)}): the trio burst out at full size at the Help Desk` }),
   { t0: MK("popmove") + TRX.dur(TRS, "pop"), kind: "WIDE", subj: ["momo", "basil", "pip", "desk"], scene: "ride", label: "WIDE: back to size at the Help Desk", away: 1, render: (t) => popDst(t) + HUD(t) },

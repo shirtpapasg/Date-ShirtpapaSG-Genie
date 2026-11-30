@@ -2,7 +2,7 @@
 # rebuild_and_upload.sh (P4 EP18 Explained "Temperature", 30 Nov 2026): if the final video is missing from RAM
 # (/dev/shm is wiped on a container restart), rebuild it from the repo exactly as STATE.md says, STOPPING at the first failed check; then
 # re-check the video (holds, camera moves, the shot rules on the picture, loudness / true peak / decode) and upload it with upload_ex.json
-# (a NEW video, both P4 playlists after the live P4 EP17 Explained ww4BkS7NwrU). Safe to re-run: the uploader skips what is already up.
+# (a NEW video, both P4 playlists after the live P4 EP17 Explained v2 QfiVqBOuTdk). Safe to re-run: the uploader skips what is already up.
 #   bash rebuild_and_upload.sh            (from anywhere)
 set -euo pipefail
 cd "$(dirname "$0")"; export NODE_PATH=$(npm root -g) PYTHONDONTWRITEBYTECODE=1; F=/dev/shm/p4ep18ex/p4ep18_ex.mp4
