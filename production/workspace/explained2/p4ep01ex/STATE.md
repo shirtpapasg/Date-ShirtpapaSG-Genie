@@ -8,7 +8,10 @@ The teacher (30 Nov): "once ready, you may continue for all videos on Primary 4 
 older story versions. Shall I make new Explained episodes for them too? (yes)" (no review round). The script's FLAGS are built as the script
 stands: FRONT GEAR / BACK GEAR labels (FLAG 1), "likely" in the spot-the-mistake strip (FLAG 2), the body card kept (FLAG 4), the thumbnail Momo on
 cyan (FLAG 5). The buddies wear NO items (Pip has no goggles; House-Rules overrides any script line about goggles).
-{{LIVE}}
+**LIVE: https://youtu.be/-xmVg8DZO7s** (30 Nov 2026 UTC; public, Made for Kids; both P4 playlists at position 3, right before 3B 4DpzX-8Jmxk
+(after the old story EP3 hFAqFuGjwsk); the old story EP1 SRCSU1cqStI stays live where it is). TheOneApp PR #315 (no. 1 edited in place,
+`was: 'SRCSU1cqStI'`, comb 1 = the key words, interact's Heart clips): OPEN (this helper's merge was refused by the permission check; the main
+session has the teacher's standing OK to merge it). The id starts with a dash: pass it as `--only -xmVg8DZO7s` (not `--only=`).
 Copied from `../p4ep22ex/` (the key-word shelf, the P3 Mark Sentence cards, the spot-the-mistake easel / ring / strike, the cold open recipe,
 the subscribe beat, `noitems.js`, the 60 fps `render.js`, lib.js with buddy0 `o.held`). Shared files used, not changed: `../transitions.js` +
 `../transitions_sfx.js` (style **"warp", Sparkle Warp**: the script's choice for the systems opener, a ride on a metal chain: the theme map gives
@@ -150,12 +153,19 @@ Evidence: the stills (scratchpad `ep01/`, in RAM `/dev/shm/p4ep01ex/`: `sh/` eve
    comb's pairs verbatim; interact's two lines recorded with `add_spell_clips.py` (2 clips appended, then `--check 6`: "VERDICT: the recipe
    reproduces Heart's spelling voice"); no sentence holds another form of its word (spell-complete test passes).
 17. **Title: PASS.** "Systems: Parts, Function, Work Together, Interact | Does Every Part of a Bike Matter? | P4 EP1" (94 characters).
-18. **Upload: PASS (prepared).** A new upload (no replaces / retire_old), public, Made for Kids (set by explained_upload.py); both P4 playlists RIGHT
+18. **Upload: PASS.** A new upload (no replaces / retire_old), public, Made for Kids (set by explained_upload.py); both P4 playlists RIGHT
    BEFORE 3B 4DpzX-8Jmxk ('after' hFAqFuGjwsk, the video just before it in both, listed read-only); chapters in the description (8, every one at
    least 10 s), the grown-ups line after the first paragraph. Old videos untouched (SRCSU1cqStI stays live).
-19. **App: PASS (prepared).** TheOneApp no. 1 edited in place (`was: 'SRCSU1cqStI'`, nine moments, the old keys moved: 'lab:p4-2-3', 'lab:p4-2-1',
+19. **App: PASS.** TheOneApp no. 1 edited in place (`was: 'SRCSU1cqStI'`, nine moments, the old keys moved: 'lab:p4-2-3', 'lab:p4-2-1',
    O.respCirc, O.plant, 'lab:p4-1-1'), comb 1 = the five key words, interact's clips in spell.pack; npm test: only 208, 636, 639 fail (as main)
-   plus 612 while the url is the NEW_ID placeholder (filled after the upload); the website never deployed.
+   (612 failed only while the url was a placeholder; with -xmVg8DZO7s it passes; 12 intermittent, passed on reruns); the website never
+   deployed; PR #315 opened (the merge was refused by the permission check: left open for the main session).
 
 ## Result
-{{RESULT}}
+4:49 (289.40 s, 1920x1080, **60 fps**, 17364 frames), 70 staged shots, 2 camera moves. Uploaded 30 Nov 2026 as **-xmVg8DZO7s** (public, Made
+for Kids, the buddy thumbnail: Momo, cyan burst, EVERY PART?), both P4 playlists at position 3 right before 3B 4DpzX-8Jmxk (`--check` first:
+"would insert at position 3 (after hFAqFuGjwsk before 4DpzX-8Jmxk)" in both; read back after: ... hFAqFuGjwsk, -xmVg8DZO7s, 4DpzX-8Jmxk ...;
+no other video moved). Chapters in the description (0:00, 0:23, 1:04, 1:41, 2:28, 3:03, 3:39, 4:07); `apply_chapters.py --only -xmVg8DZO7s`:
+0 of 0. Checks on the final video: shot_rules ALL PASS; hold_check longest 8.75 s, 0 over 10 s; camera_motion_check PASS; face_cover_scan no
+face covered (census); -16.1 LUFS, true peak -3.6 dBTP, 0 decode errors; ffprobe 1920,1080,60/1. The first render passed every check and is
+the one uploaded.
