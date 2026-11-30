@@ -163,12 +163,21 @@ const P4 = {
     cuts: { plant: `TF(620, 540, 1, '<rect x="-200" y="-300" width="1000" height="600" rx="60" fill="#FFF3DC"/>' + TF(250, 285, .8, potPlant02(1.3, { biscuit: [-96, 1.55] })) + T(640, 60, '?', 260, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
     layers: [{ cut: 'plant', x: 480, y: 262, w: 740, line: '#fff', lw: 8, glow: INK }],
     words: W2("WHERE'S", 'ITS FOOD?', { s1: 136, s2: 150 }) },
+  // P5 EP1 added 30 Nov (the new Explained P5 EP1, reproduction; chip 'P5'): Basil surprised (basil_v2_surprised: his plain painting, no items),
+  // a saturated orange burst (the video before it in both playlists, the old P5 "Why Does Ice Stay At 0 °C" Lfl_1J8Wgjo, has no buddy and a
+  // grey-lavender picture), MORE GUPPIES?, the class guppy tank with a thick cloud of fish food on the water and a ?: nothing of the answer
+  // (no newborns, no parents)
+  p5ep01ex: { buddy: 'basil_v2_surprised', chip: 'P5',
+    bg: { c: ['#FFF0D6', '#FF8A1F', '#9A3A06'], at: [860, 430], rays: .22 },
+    cuts: { tank: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#FFF3DC"/>' + TF(300, 300, 2.0, tank51(1.3, { flakes: 1 })) + T(860, 40, '?', 300, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'tank', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('MORE', 'GUPPIES?', { s1: 150, s2: 150 }) },
 };
 const OUT = (ep) => `${ep}/thumb_buddy.jpg`, OLD = (ep) => `${ep}/thumb_ex.jpg`;
 // register each entry with thumb_v2.js under its folder name
 for (const [ep, e] of Object.entries(P4)) {
   const cuts = { ...e.cuts }; if (e.buddy === 'pip') cuts._pip = PIP;
-  V2.THUMBS[ep] = { ep, part: 1, chip: 'P4', out: OUT(ep), old: OLD(ep), bg: e.bg, cuts, layers: [...e.layers, buddy(e.buddy)], words: e.words };
+  V2.THUMBS[ep] = { ep, part: 1, chip: e.chip || 'P4', out: OUT(ep), old: OLD(ep), bg: e.bg, cuts, layers: [...e.layers, buddy(e.buddy)], words: e.words };
 }
 
 // the sheet: one row per episode: OLD (thumb_ex.jpg) and NEW (thumb_buddy.jpg) at 640 px, then a row of every NEW at 320 px
