@@ -20,11 +20,11 @@
 // flash per transition at most (no strobe, never red); everything moves (nothing frozen).
 (function () {
   const TRX = window.TRX = {};
-  const STY = { a: "warp", A: "warp", warp: "warp", b: "ray", B: "ray", ray: "ray", c: "bubble", C: "bubble", bubble: "bubble" };
-  const DUR = { warp: { shrink: 1.6, pop: 1.5 }, ray: { shrink: 1.7, pop: 1.6 }, bubble: { shrink: 1.7, pop: 1.6 } };
-  const NAME = { warp: "Sparkle Warp", ray: "Shrink Ray", bubble: "Bubble Pop" };
+  const STY = { a: "warp", A: "warp", warp: "warp", b: "ray", B: "ray", ray: "ray", c: "bubble", C: "bubble", bubble: "bubble", heat: "heat", zap: "zap", flow: "flow" };
+  const DUR = { warp: { shrink: 1.6, pop: 1.5 }, ray: { shrink: 1.7, pop: 1.6 }, bubble: { shrink: 1.7, pop: 1.6 }, heat: { shrink: 1.6, pop: 1.5 }, zap: { shrink: 1.6, pop: 1.5 }, flow: { shrink: 1.7, pop: 1.6 } };
+  const NAME = { warp: "Sparkle Warp", ray: "Shrink Ray", bubble: "Bubble Pop", heat: "Heat Wave", zap: "Spark Zap", flow: "Flow Rush" };
   const sty = (s) => { const k = STY[s]; if (!k) throw new Error("TRX: unknown style " + s); return k; };
-  TRX.styles = ["warp", "ray", "bubble"]; TRX.name = (s) => NAME[sty(s)];
+  TRX.styles = ["warp", "ray", "bubble"]; TRX.themeStyles = ["heat", "zap", "flow"]; TRX.name = (s) => NAME[sty(s)];
   TRX.dur = (s, kind) => DUR[sty(s)][kind === "pop" ? "pop" : "shrink"];
   const RAIN = ["#FFC83A", "#FF6F61", "#FF8FB1", "#9B6BFF", "#3A8DFF", "#2EC4B6", "#43BF6C"];
   const INK = P.ink, TAU = Math.PI * 2, frac = (x) => x - Math.floor(x);
@@ -202,8 +202,161 @@
     s += burstOut(t, t0, D.buds, Cb, tp + .03, .065) + "</g>";
     return s + word(t, t0 + tp, wordSpot(D.buds, [Cb]), o.word || "POP!", -6); }
 
+
+  /* =============================================== THEME STYLES (30 Nov 2026, the teacher: "Mix and match depending on the theme ...
+     If there's more depending on the theme, do it!") =============================================== */
+  const hexMix = (a, b, u) => { const pa = [1, 3, 5].map((i) => parseInt(a.substr(i, 2), 16)), pb = [1, 3, 5].map((i) => parseInt(b.substr(i, 2), 16)); return "#" + pa.map((v, i) => Math.round(v + (pb[i] - v) * clamp(u)).toString(16).padStart(2, "0")).join(""); };
+  const HEATC = ["#FF5A36", "#FF9838", "#FFC83A", "#7FE3C4", "#3A8DFF"];   // hot -> cool (an orange-red at the hot end, never a full-screen red)
+  const heatCol = (u) => { const x = clamp(u) * 4, i = Math.min(3, Math.floor(x)); return hexMix(HEATC[i], HEATC[i + 1], x - i); };
+  // the screen side (x) furthest from every face, for a gauge standing at the edge
+  const sideX = (buds) => { const F = buds.filter((b) => b.h > 60).map(faceBox); const dl = Math.min(1e9, ...F.map((f) => Math.max(0, f.l - 180))), dr = Math.min(1e9, ...F.map((f) => Math.max(0, 1740 - f.r))); return dl >= dr ? 110 : 1810; };
+  const sortBy = (buds, P0) => buds.map((b, i) => ({ b, i, d: Math.hypot(b.x - P0[0], b.y - .5 * b.h - P0[1]) })).sort((a, c) => a.d - c.d);
+
+  /* ---------- HEAT: a heat shimmer, a thermometer rising, warm-to-cool colour waves ---------- */
+  // the picture shimmers like air over a hot road: a rising turbulence displaces it by sc px (the buddies are never displaced: drawn after)
+  const shimmer = (id, u, sc, inner) => sc < .5 ? "" : `<filter id="${id}" filterUnits="userSpaceOnUse" x="-100" y="-760" width="2120" height="2600"><feTurbulence type="turbulence" baseFrequency="0.003 0.011" numOctaves="2" seed="5" result="n"/><feOffset in="n" dy="${n2(-u * 400)}" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="${n2(sc)}" xChannelSelector="R" yChannelSelector="G"/></filter><g filter="url(#${id})">${inner}</g>`;
+  // a thermometer at the screen edge: lvl 0..1 the red column, k the pop-in scale, o opacity
+  const thermo = (x, lvl, k = 1, o = 1) => { if (o < .02 || k < .02) return ""; const y0 = 300, y1 = 800, top = y1 - (y1 - y0 - 30) * clamp(lvl); let tk = ""; for (let i = 0; i < 9; i++) { const y = y1 - 30 - i * 55; tk += `<path d="M${x + 30} ${y} H${x + (i % 2 ? 44 : 54)}" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`; }
+    return `<g opacity="${n2(o)}" transform="translate(${x} 560) scale(${n2(k)}) translate(${-x} -560)"><g filter="url(#dropS)"><rect x="${x - 30}" y="${y0 - 30}" width="60" height="${y1 - y0 + 60}" rx="30" fill="#fff" stroke="${INK}" stroke-width="8"/><circle cx="${x}" cy="${y1 + 44}" r="52" fill="#FF5A36" stroke="${INK}" stroke-width="8"/></g>`
+      + `<rect x="${x - 14}" y="${n2(top)}" width="28" height="${n2(y1 + 20 - top)}" rx="14" fill="#FF5A36"/><circle cx="${x}" cy="${y1 + 44}" r="40" fill="#FF5A36"/><circle cx="${x - 14}" cy="${y1 + 30}" r="11" fill="#fff" opacity=".7"/><path d="M${x - 15} ${y0} V${y1 - 40}" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".6"/>${tk}</g>`; };
+  // colour waves: rings travelling out (dir 1) or in (dir -1) from (x, y), each coloured by its radius (hot in the middle, cool outside)
+  const heatWaves = (x, y, u, o, dir = 1) => { if (o < .02) return ""; let r = ""; for (let k = 0; k < 6; k++) { const f = dir > 0 ? frac(u * 1.1 + k / 6) : 1 - frac(u * 1.4 + k / 6), rr = 40 + 1500 * f;
+      r += `<circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(rr)}" fill="none" stroke="${heatCol(f)}" stroke-width="${n2(24 + 70 * f)}" opacity="${n2(.6 * Math.sin(Math.PI * f))}"/>`; } return `<g opacity="${n2(o)}" style="mix-blend-mode:screen">${r}</g>`; };
+  const heatRing = (x, y, r, o, cool) => o < .02 || r < 2 ? "" : `<g fill="none" opacity="${n2(o)}">${(cool ? ["#FFC83A", "#7FE3C4", "#3A8DFF"] : ["#3A8DFF", "#FFC83A", "#FF5A36"]).map((c, i) => r - i * 30 > 2 ? `<circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(r - i * 30)}" stroke="${c}" stroke-width="30"/>` : "").join("")}<circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(r + 16)}" stroke="#fff" stroke-width="7"/></g>`;
+  const steam = (x, y, dt, n = 7, seed = 1, sp = 1) => { if (dt < 0 || dt > .9) return ""; let s = ""; for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + (hash(i, seed) - .5) * 2.2, d = (40 + 160 * hash(i, seed + 1)) * eo(dt / .9) * sp, r = (14 + 22 * hash(i, seed + 2)) * (.5 + dt);
+      s += `<circle cx="${n2(x + Math.cos(a) * d)}" cy="${n2(y + Math.sin(a) * d - 60 * dt)}" r="${n2(r)}" fill="#fff" opacity="${n2(.5 * (1 - dt / .9))}"/>`; } return s; };
+  // the heat lines rising round a buddy (wavy strokes, behind it)
+  const heatLines = (b, u, o) => { if (o < .02) return ""; let s = ""; for (let j = 0; j < 3; j++) { const x = b.x + (j - 1) * .36 * b.h, y0 = b.y - .15 * b.h - frac(u * 1.5 + j / 3) * .8 * b.h, w = .07 * b.h;
+      s += `<path d="M${n2(x)} ${n2(y0)} q${n2(w)} ${n2(-1.4 * w)} 0 ${n2(-2.8 * w)} q${n2(-w)} ${n2(-1.4 * w)} 0 ${n2(-2.8 * w)}" stroke="${heatCol(.05 + .12 * j)}" stroke-width="${n2(Math.max(4, .022 * b.h))}" fill="none" stroke-linecap="round" opacity="${n2(o * .85)}"/>`; } return s; };
+
+  // HEAT, SHRINK IN (1.6 s): the air shimmers and the thermometer at the side shoots up; warm-to-cool colour waves roll out of the target;
+  // the buddies wobble in the heat and float up on wavy paths, shrinking, into it; the camera dives in through the shimmer; a hot-to-cool
+  // colour ring opens on the ride; the riders arrive with a puff of steam.
+  function shrinkHeat(t, t0, o) { const u = t - t0, S = split(o.src, t), D = split(o.dst, t), T = o.at, dv = clamp((u - .56) / .6), dz = diveTF(T, dv, 10), C = dz.c;
+    const L = `<g transform="${dz.tf}">${S.bg}</g>`, sc = 20 * ss(0, .3, u) + 14 * ss(.5, 1.0, u) * (1 - ss(1.05, 1.25, u));
+    let s = L + shimmer("trxSh", u, sc, L) + heatWaves(C[0], C[1], u, ss(.05, .3, u) * (1 - ss(1.05, 1.35, u)), 1);
+    const rv = clamp((u - 1.02) / .38), R = 2300 * Math.pow(eo(rv), 1.3);
+    if (rv > 0) s += clipC("trxHr", C[0], C[1], R, D.bg) + heatRing(C[0], C[1], R, 1 - ss(1.3, 1.55, u), true) + glow(C[0], C[1], 400, .5 * Math.sin(Math.PI * clamp((u - 1.0) / .3)));
+    s += thermo(sideX(S.buds), .12 + .88 * eo(clamp((u - .05) / .6)) + .04 * Math.sin(u * 20) * ss(.4, .7, u), spring(t, t0, .4), 1 - ss(.95, 1.15, u));   // behind the buddies
+    S.buds.forEach((b, i) => { const a = .16 + .08 * i, v = clamp((u - a) / .5); s += heatLines(b, u, ss(0, .12, u) * (1 - ss(a, a + .15, u)));
+      if (u < a) { const q = .045 * Math.sin(u * 28 + i * 2); s += budTF(b, b.x, b.y, 1 + q, 1 - q, 2.5 * Math.sin(u * 17 + i)); return; }
+      if (v >= 1) return; const c = ctrl([b.x, b.y], C, 360), path = (w) => { const [x, y] = qb([b.x, b.y], c, [C[0], C[1] + 10], Math.pow(w, 1.4)); return [x + 46 * Math.sin(w * 15) * (1 - w), y]; }, [px, py] = path(v), k = lerp(1, .05, ss(0, .75, v));
+      for (let j = 1; j <= 5; j++) { const w = v - j * .06; if (w <= 0) break; const [x, y] = path(w); s += `<circle cx="${n2(x)}" cy="${n2(y - .45 * b.h * lerp(1, .05, ss(0, .75, w)))}" r="${n2(16 * (1 - j / 6))}" fill="${heatCol(j / 6)}" opacity="${n2(.85 * (1 - j / 6))}"/>`; }
+      s += budTF(b, px, py, k * (1 + .07 * Math.sin(v * 30)), k * (1 - .07 * Math.sin(v * 30)), 10 * Math.sin(v * 15)); });
+    s += arrive(t, t0, D.buds, 1.15) + D.buds.map((b, i) => steam(b.x, b.y - 1.2 * b.h, u - 1.15 - .07 * i, 6, 40 + i, b.h / 400)).join("");
+    return s + word(t, t0 + .05, wordSpot(S.buds, [T]), o.word || "SHRINK!"); }
+  // HEAT, POP! BACK (1.5 s): the little world shimmers and the thermometer climbs while the colour waves close in on the riders; BURST:
+  // a hot-to-cool ring rushes out with the big world inside it, the thermometer cools back down, the riders shoot out in puffs of steam.
+  function popHeat(t, t0, o) { const u = t - t0, S = split(o.src, t), D = split(o.dst, t), F = o.from || centroid(S.buds), tb = .4;
+    const sc = 26 * ss(0, tb, u) * (1 - ss(tb, tb + .3, u)); let s = S.bg + shimmer("trxSp", u, sc, S.bg) + heatWaves(F[0], F[1], u, ss(0, .12, u) * (1 - ss(tb - .06, tb + .04, u)), -1);
+    if (u < tb) S.buds.forEach((b, i) => { const g = ss(.14, tb, u), k = 1 - .6 * g, q = .05 * Math.sin(u * 40 + i); s += heatLines(b, u, ss(0, .1, u) * (1 - g)) + budTF(b, lerp(b.x, F[0], g * .6), lerp(b.y, F[1] + .5 * b.h * k, g * .6), k * (1 + q), k * (1 - q)); });
+    const R = 2500 * Math.pow(eo(clamp((u - tb) / .62)), 1.2);
+    if (u >= tb) s += clipC("trxPh", F[0], F[1], R, D.bg) + heatRing(F[0], F[1], R, 1 - ss(.8, 1.2, u), true) + steam(F[0], F[1], u - tb, 14, 7, 2.4);
+    s += glow(F[0], F[1], 60 + 220 * ss(0, tb, u), u < tb ? .55 * ss(.1, tb, u) : .55 * (1 - ss(tb, tb + .2, u)));
+    const lvl = u < tb ? .55 + .45 * ss(0, tb, u) : lerp(1, .4, eo((u - tb) / .55));
+    s += thermo(sideX([...S.buds, ...D.buds]), lvl, spring(t, t0, .4), 1 - ss(1.0, 1.3, u));   // behind the riders
+    s += confetti(F[0], F[1], u - tb, 18, 23, 850) + burstOut(t, t0, D.buds, F, tb + .04) + D.buds.map((b, i) => steam(b.x, b.y - 1.15 * b.h, u - tb - .5 - .07 * i, 5, 50 + i, b.h / 400)).join("");
+    return s + word(t, t0 + tb, wordSpot(D.buds, [F]), o.word || "POP!", -6); }
+
+  /* ---------- ZAP: an electric spark along a glowing wire ---------- */
+  const fr15 = (t) => Math.floor(t * 15);   // the crackles re-shape 15 times a second; their brightness stays steady (no flashing)
+  const jag = (x0, y0, x1, y1, n, amp, seed) => { const L = Math.hypot(x1 - x0, y1 - y0) || 1, nx = -(y1 - y0) / L, ny = (x1 - x0) / L; let d = `M${n2(x0)} ${n2(y0)}`;
+    for (let i = 1; i < n; i++) { const f = i / n, off = (hash(i, seed) - .5) * 2 * amp * Math.sin(Math.PI * f); d += ` L${n2(x0 + (x1 - x0) * f + nx * off)} ${n2(y0 + (y1 - y0) * f + ny * off)}`; } return d + ` L${n2(x1)} ${n2(y1)}`; };
+  const bolt = (d, w, o) => o < .02 ? "" : `<path d="${d}" stroke="#7FF0FF" stroke-width="${n2(w * 2.6)}" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity="${n2(o * .42)}"/><path d="${d}" stroke="#FFF7B0" stroke-width="${n2(w)}" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity="${n2(o)}"/>`;
+  const sparkBall = (x, y, r, t, seed = 1) => { let s = `<circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(r * 1.9)}" fill="#7FF0FF" opacity=".35"/><circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(r)}" fill="#FFF7B0" stroke="#fff" stroke-width="3"/>`;
+    for (let i = 0; i < 6; i++) { const a = i / 6 * TAU + hash(fr15(t), seed + i) * .8; s += bolt(jag(x, y, x + Math.cos(a) * r * 3.2, y + Math.sin(a) * r * 3.2, 4, r * .6, fr15(t) * 7 + i + seed), Math.max(2, r * .16), .9); } return s; };
+  const wireOf = (buds, T) => { const xs = buds.map((b) => b.x - .5 * b.h), ys = buds.map((b) => b.y); const A = [Math.max(70, Math.min(...xs, T[0] - 400)), Math.min(1045, Math.max(...ys, 700) - 30)], c = [lerp(A[0], T[0], .55), Math.max(A[1], T[1]) + 40];
+    return { A, c, at: (v) => qb(A, c, T, v), d: `M${n2(A[0])} ${n2(A[1])} Q${n2(c[0])} ${n2(c[1])} ${n2(T[0])} ${n2(T[1])}` }; };
+  const wireG = (W, grow, live) => { const da = grow >= 1 ? "" : ` pathLength="1" stroke-dasharray="${n2(grow)} 2" stroke-dashoffset="${n2(grow - 1)}"`;   // it grows from the target end
+    return grow <= 0 ? "" : `<path d="${W.d}"${da} stroke="#7FF0FF" stroke-width="46" fill="none" stroke-linecap="round" opacity="${n2(.4 * live)}"/><path d="${W.d}"${da} stroke="${INK}" stroke-width="26" fill="none" stroke-linecap="round"/><path d="${W.d}"${da} stroke="#E3893B" stroke-width="15" fill="none" stroke-linecap="round"/><path d="${W.d}"${da} transform="translate(-2 -3)" stroke="#FFE0B0" stroke-width="4" fill="none" stroke-linecap="round" opacity=".9"/>`; };
+  const nearestV = (W, p) => { let bv = 0, bd = 1e9; for (let i = 0; i <= 40; i++) { const q = W.at(i / 40), d = Math.hypot(q[0] - p[0], q[1] - p[1]); if (d < bd) { bd = d; bv = i / 40; } } return bv; };
+  const jagRing = (x, y, R, seed) => { let d = ""; for (let i = 0; i <= 64; i++) { const a = i / 64 * TAU, r = R * (1 + (i % 64 ? (hash(i, seed) - .5) * .09 : 0)); d += `${i ? "L" : "M"}${n2(x + Math.cos(a) * r)} ${n2(y + Math.sin(a) * r)}`; } return d + "Z"; };
+  // ZAP, SHRINK IN (1.6 s): a copper wire runs from the buddies to the target and a spark races down it; ZAP! each buddy crackles,
+  // shrinks to a spark and zig-zags along the glowing wire into the target; the camera dives along the wire through crackling bolts; a
+  // jagged electric ring opens on the ride; the riders land with tiny crackles.
+  function shrinkZap(t, t0, o) { const u = t - t0, S = split(o.src, t), D = split(o.dst, t), T = o.at, W = wireOf(S.buds, T), dv = clamp((u - .82) / .5), dz = diveTF(T, dv, 10), C = dz.c;
+    const scr = (p) => [C[0] + dz.s * (p[0] - T[0]), C[1] + dz.s * (p[1] - T[1])], live = ss(.08, .3, u);
+    let s = `<g transform="${dz.tf}">${S.bg}${wireG(W, eo(clamp(u / .18)), live)}</g>`;
+    if (u > .08 && u < .34) { const [x, y] = scr(W.at(1 - eio(clamp((u - .08) / .24)))); s += sparkBall(x, y, 18, t, 3); }
+    // the dive: bolts and speed lines streaming out of the target
+    const A = ss(.8, .95, u) * (1 - ss(1.2, 1.45, u)); if (A > .01) { for (let k = 0; k < 10; k++) { const a = k / 10 * TAU + hash(k, 2), r0 = 90 + 120 * hash(fr15(t), k), r1 = r0 + 500 + 500 * hash(k, fr15(t) + 3); s += bolt(jag(C[0] + Math.cos(a) * r0, C[1] + Math.sin(a) * r0, C[0] + Math.cos(a) * r1, C[1] + Math.sin(a) * r1, 7, 40, fr15(t) * 11 + k), 6, A); }
+      s += speedLines(C[0], C[1], u, A * .8, 28, 120, 1400, 0, "#BFF8FF"); }
+    const rv = clamp((u - 1.12) / .36), R = 2300 * Math.pow(eo(rv), 1.3), sd = fr15(t);
+    if (rv > 0) { const J = jagRing(C[0], C[1], R, sd); s += `<clipPath id="trxZr"><path d="${J}"/></clipPath><g clip-path="url(#trxZr)">${D.bg}</g>` + OP(1 - ss(1.35, 1.58, u), `<path d="${J}" fill="none" stroke="#7FF0FF" stroke-width="34" opacity=".45"/><path d="${J}" fill="none" stroke="#FFF7B0" stroke-width="10"/>`) + glow(C[0], C[1], 420, .45 * Math.sin(Math.PI * clamp((u - 1.1) / .3))); }
+    // the buddies: a crackle, then a spark zig-zagging along the wire
+    sortBy(S.buds, W.A).forEach(({ b, i }, r) => { const a = .32 + .09 * r, v = clamp((u - a) / .44), v0 = nearestV(W, [b.x, b.y - .2 * b.h]);
+      if (u < a) { const cr = ss(a - .16, a, u); if (cr > .01) { const B = mid(b); for (let j = 0; j < 3; j++) { const a1 = hash(j, sd + i) * TAU, a2 = a1 + 1.2; s += bolt(jag(B[0] + Math.cos(a1) * .55 * b.h, B[1] + Math.sin(a1) * .6 * b.h, B[0] + Math.cos(a2) * .55 * b.h, B[1] + Math.sin(a2) * .6 * b.h, 5, 18, sd * 5 + j + i), 4, cr); } }
+        const q = .05 * cr * Math.sin(u * 60 + i); s += budTF(b, b.x, b.y, 1 + q, 1 - q); return; }
+      if (v >= 1) return; const k = lerp(1, .05, ss(0, .4, v)), w = lerp(v0, 1, Math.pow(ss(0, 1, v), 1.3)), base = v < .25 ? [lerp(b.x, W.at(v0)[0], v / .25), lerp(b.y - .5 * b.h * k, W.at(v0)[1], v / .25)] : W.at(w), [sx, sy] = scr(base), zz = (Math.floor(v * 16) % 2 ? 1 : -1) * 22 * (1 - v);
+      s += budTF(b, sx + zz * .5, sy + zz + .5 * b.h * k * (v < .25 ? 1 : 0), k, k);
+      if (v > .2) s += sparkBall(sx + zz * .5, sy + zz, 14 * (1 - .4 * v), t, 9 + i); });
+    s += arrive(t, t0, D.buds, 1.22) + D.buds.map((b, i) => { const dt = u - 1.22 - .07 * i; if (dt < 0 || dt > .35) return ""; const B = mid(b); let z = ""; for (let j = 0; j < 4; j++) { const a = j / 4 * TAU + i; z += bolt(jag(B[0] + Math.cos(a) * .6 * b.h, B[1] + Math.sin(a) * .65 * b.h, B[0] + Math.cos(a) * .95 * b.h, B[1] + Math.sin(a) * 1.0 * b.h, 4, 10, sd + j), 3, 1 - dt / .35); } return z; }).join("");
+    return s + word(t, t0 + .3, wordSpot(S.buds, [T]), o.word || "ZAP!"); }
+  // ZAP, POP! BACK (1.5 s): electricity crackles round the riders and they buzz together; ZAP: a jagged electric ring bursts out with the
+  // big world inside it, bolts fly out, the riders zip out to full size and land with a crackle.
+  function popZap(t, t0, o) { const u = t - t0, S = split(o.src, t), D = split(o.dst, t), F = o.from || centroid(S.buds), tb = .38, sd = fr15(t);
+    let s = S.bg;
+    if (u < tb) S.buds.forEach((b, i) => { const g = ss(.12, tb, u), k = 1 - .6 * g, cr = ss(0, .12, u), B = mid(b);
+      for (let j = 0; j < 3; j++) { const a1 = hash(j, sd + i) * TAU, a2 = a1 + 1.3; s += bolt(jag(B[0] + Math.cos(a1) * .55 * b.h, B[1] + Math.sin(a1) * .6 * b.h, B[0] + Math.cos(a2) * .55 * b.h, B[1] + Math.sin(a2) * .6 * b.h, 5, 16, sd * 5 + j + i), 4, cr * (1 - g)); }
+      const q = .06 * Math.sin(u * 60 + i); s += budTF(b, lerp(b.x, F[0], g * .6), lerp(b.y, F[1] + .5 * b.h * k, g * .6), k * (1 + q), k * (1 - q)); });
+    if (u < tb + .04) s += sparkBall(F[0], F[1], 10 + 30 * ss(.1, tb, u), t, 5);
+    const R = 2500 * Math.pow(eo(clamp((u - tb) / .62)), 1.2);
+    if (u >= tb) { const J = jagRing(F[0], F[1], R, sd), dt = u - tb; s += `<clipPath id="trxZp"><path d="${J}"/></clipPath><g clip-path="url(#trxZp)">${D.bg}</g>` + OP(1 - ss(.8, 1.15, u), `<path d="${J}" fill="none" stroke="#7FF0FF" stroke-width="36" opacity=".45"/><path d="${J}" fill="none" stroke="#FFF7B0" stroke-width="11"/>`);
+      if (dt < .35) for (let k = 0; k < 8; k++) { const a = k / 8 * TAU + .3, r0 = 60 + R * .2, r1 = r0 + 300 + 600 * dt; s += bolt(jag(F[0] + Math.cos(a) * r0, F[1] + Math.sin(a) * r0, F[0] + Math.cos(a) * r1, F[1] + Math.sin(a) * r1, 6, 34, sd * 3 + k), 6, 1 - dt / .35); } }
+    s += glow(F[0], F[1], 60 + 200 * ss(0, tb, u), u < tb ? .5 * ss(.1, tb, u) : .5 * (1 - ss(tb, tb + .2, u)));
+    s += burstOut(t, t0, D.buds, F, tb + .04) + D.buds.map((b, i) => { const dt = u - tb - .04 - .07 * i - .42; if (dt < 0 || dt > .3) return ""; let z = ""; for (let j = 0; j < 4; j++) { const a = -Math.PI / 2 + (j - 1.5) * .7; z += bolt(jag(b.x + Math.cos(a) * .45 * b.h, b.y - .5 * b.h + Math.sin(a) * .55 * b.h, b.x + Math.cos(a) * .8 * b.h, b.y - .5 * b.h + Math.sin(a) * .9 * b.h, 4, 10, sd + j + i), 3, 1 - dt / .3); } return z; }).join("");
+    return s + word(t, t0 + tb, wordSpot(D.buds, [F]), o.word || "POP!", -6); }
+
+  /* ---------- FLOW: a whoosh down a flowing tube; a gush and a splash back ---------- */
+  const FLOWC = { water: { fl: "#5BB8FF", dk: "#1F5FD0", lt: "#DDF4FF" }, blood: { fl: "#E8636B", dk: "#9E1328", lt: "#FFE0E2" }, sap: { fl: "#7FD67A", dk: "#2E8A3A", lt: "#E6FADF" } };
+  const tubeOf = (buds, T) => { const xs = buds.map((b) => b.x + .55 * b.h), ys = buds.map((b) => b.y); const A = [Math.min(1840, Math.max(...xs)), Math.min(1035, Math.max(...ys, 700) - 45)], c = [Math.min(1880, Math.max(A[0], T[0]) + 220), lerp(A[1], T[1], .45) + 80];
+    return { A, c, at: (v) => qb(A, c, T, v), d: `M${n2(A[0])} ${n2(A[1])} Q${n2(c[0])} ${n2(c[1])} ${n2(T[0])} ${n2(T[1])}` }; };
+  const tubeG = (W, u, grow, K) => { if (grow <= 0) return ""; const da = grow >= 1 ? "" : ` pathLength="1" stroke-dasharray="${n2(grow)} 2"`; let s = `<path d="${W.d}"${da} stroke="${K.dk}" stroke-width="100" fill="none" stroke-linecap="round" opacity=".5"/><path d="${W.d}"${da} stroke="${K.fl}" stroke-width="76" fill="none" stroke-linecap="round" opacity=".62"/>`;
+    if (grow >= 1) { s += `<path d="${W.d}" stroke="${K.lt}" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="36 70" stroke-dashoffset="${n2(-u * 760)}" opacity=".75"/>`; for (let k = 0; k < 8; k++) { const [x, y] = W.at(frac(u * 1.3 + k / 8)); s += `<circle cx="${n2(x + 14 * Math.sin(k * 2))}" cy="${n2(y)}" r="${n2(7 + 6 * hash(k, 4))}" fill="${K.lt}" opacity=".85"/>`; } }
+    return s + `<path d="${W.d}"${da} transform="translate(-8 -22)" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".45"/><ellipse cx="${n2(W.A[0])}" cy="${n2(W.A[1])}" rx="${n2(58 * clamp(grow * 4))}" ry="${n2(22 * clamp(grow * 4))}" fill="${K.fl}" stroke="${K.dk}" stroke-width="8"/>`; };
+  const wavyC = (x, y, R, u, amp = .045) => { let d = ""; for (let i = 0; i <= 72; i++) { const a = i / 72 * TAU, r = R * (1 + amp * Math.sin(8 * a + u * 12) + amp * .5 * Math.sin(13 * a - u * 9)); d += `${i ? "L" : "M"}${n2(x + Math.cos(a) * r)} ${n2(y + Math.sin(a) * r)}`; } return d + "Z"; };
+  const splashDrops = (x, y, dt, K, n = 14, seed = 3, v0 = 700) => { if (dt < 0 || dt > .8) return ""; let s = ""; for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + (hash(i, seed) - .5) * 2.6, v = v0 * (.4 + .6 * hash(i, seed + 1)), px = x + Math.cos(a) * v * dt, py = y + Math.sin(a) * v * dt + 1400 * dt * dt, r = (7 + 9 * hash(i, seed + 2)) * (1 - dt * .6);
+      if (py > 1100) continue; s += `<ellipse cx="${n2(px)}" cy="${n2(py)}" rx="${n2(r * .8)}" ry="${n2(r)}" fill="${K.fl}" stroke="#fff" stroke-width="3" opacity="${n2(1 - ss(.45, .8, dt))}"/>`; } return s; };
+  // FLOW, SHRINK IN (1.7 s): a see-through tube grows from beside the buddies to the target, its stream rushing (dashes, bubbles); each
+  // buddy hops into the mouth with a splash, shrinks and is whooshed along the stream into the target; the camera dives down the tube
+  // (its wall rings and streaks rush past); a wavy splash front opens on the ride. o.tint: "water" (default), "blood", "sap".
+  function shrinkFlow(t, t0, o) { const u = t - t0, K = FLOWC[o.tint] || FLOWC.water, S = split(o.src, t), D = split(o.dst, t), T = o.at, W = tubeOf(S.buds, T), dv = clamp((u - .9) / .5), dz = diveTF(T, dv, 10), C = dz.c;
+    const scr = (p) => [C[0] + dz.s * (p[0] - T[0]), C[1] + dz.s * (p[1] - T[1])];
+    let s = `<g transform="${dz.tf}">${S.bg}${tubeG(W, u, eo(clamp(u / .2)), K)}</g>`;
+    const A = ss(.88, 1.02, u) * (1 - ss(1.3, 1.5, u));
+    if (A > .01) { let r = ""; const ph = u * 3.4, f = frac(ph); for (let k = 0; k < 10; k++) { const rr = 24 * Math.pow(1.6, k + f); if (rr > 2300) break; r += `<ellipse cx="${n2(C[0])}" cy="${n2(C[1])}" rx="${n2(rr)}" ry="${n2(rr * .86)}" fill="none" stroke="${(k - Math.floor(ph)) % 2 ? K.dk : K.fl}" stroke-width="${n2(rr * .09)}" opacity="${n2(.6 * Math.min(1, rr / 120))}"/>`; }
+      s += `<rect width="1920" height="1080" fill="${K.fl}" opacity="${n2(.25 * A)}"/><g opacity="${n2(A)}">${r}</g>` + speedLines(C[0], C[1], u, A * .9, 30, 120, 1400, u * 2.2, K.lt);
+      for (let i = 0; i < 16; i++) { const g = frac(u * 1.4 + hash(i, 6)), a = hash(i, 7) * TAU + u * 3, rr = 60 + 1400 * g * g; s += `<circle cx="${n2(C[0] + Math.cos(a) * rr)}" cy="${n2(C[1] + Math.sin(a) * rr)}" r="${n2(6 + 30 * g)}" fill="${K.lt}" stroke="#fff" stroke-width="3" opacity="${n2(A * .8 * Math.sin(Math.PI * g))}"/>`; } }
+    const rv = clamp((u - 1.24) / .38), R = 2300 * Math.pow(eo(rv), 1.3);
+    if (rv > 0) { const P = wavyC(C[0], C[1], R, u); s += `<clipPath id="trxFr"><path d="${P}"/></clipPath><g clip-path="url(#trxFr)">${D.bg}</g>` + OP(1 - ss(1.45, 1.68, u), `<path d="${P}" fill="none" stroke="${K.fl}" stroke-width="40" opacity=".7"/><path d="${P}" fill="none" stroke="#fff" stroke-width="13"/>`) + glow(C[0], C[1], 380, .4 * Math.sin(Math.PI * clamp((u - 1.22) / .3))); }
+    sortBy(S.buds, W.A).forEach(({ b, i }, r) => { const a = .2 + .1 * r, v = clamp((u - a) / .66), hop = .3;
+      if (u < a) { const q = Math.sin(Math.PI * clamp((u - a + .14) / .14)); s += budTF(b, b.x, b.y, 1 + .1 * q, 1 - .12 * q); return; }
+      if (v >= 1) return; let px, py, k;
+      if (v < hop) { const w = v / hop, M = scr(W.A); [px, py] = qb([b.x, b.y], ctrl([b.x, b.y], M, 180), [M[0], M[1] + 10], w); k = lerp(1, .32, ss(0, 1, w)); }
+      else { const w = (v - hop) / (1 - hop); [px, py] = scr(W.at(Math.pow(w, 1.6))); py += 10; k = lerp(.32, .05, w); }
+      s += budTF(b, px, py, k * (1 - .12 * Math.sin(v * 25)), k * (1 + .12 * Math.sin(v * 25)), v < hop ? 18 * Math.sin(Math.PI * v / hop) : 0);
+      const M = scr(W.A); s += splashDrops(M[0], M[1], u - a - hop * .66, K, 8, 30 + i, 520); });
+    s += arrive(t, t0, D.buds, 1.32) + D.buds.map((b, i) => splashDrops(b.x, b.y - .05 * b.h, u - 1.32 - .07 * i, K, 9, 60 + i, 480 * b.h / 300)).join("");
+    return s + word(t, t0 + .1, wordSpot(S.buds, [T]), o.word || "WHOOSH!"); }
+  // FLOW, POP! BACK (1.6 s): a gush of water surges up under the riders and lifts them; SPLASH: a crown of drops flies, a wavy splash
+  // front rushes out with the big world inside it, and the riders ride out on the splash to full size; drops rain down.
+  function popFlow(t, t0, o) { const u = t - t0, K = FLOWC[o.tint] || FLOWC.water, S = split(o.src, t), D = split(o.dst, t), F = o.from || centroid(S.buds), tb = .5;
+    const hb = S.buds.length ? Math.max(...S.buds.map((b) => b.h)) : 150, lift = 110 * ss(.22, tb, u), Hy = lerp(1130, F[1] + .55 * hb - lift, eo(clamp(u / .42)));
+    let s = S.bg;
+    if (u < tb + .1) { const co = 1 - ss(tb, tb + .1, u); let L = "", Rr = ""; for (let i = 0; i <= 20; i++) { const y = lerp(1130, Hy, i / 20), w = 120 + 60 * (1 - i / 20) + 18 * Math.sin(y * .03 + u * 20); L += `${i ? "L" : "M"}${n2(F[0] - w)} ${n2(y)}`; Rr = `L${n2(F[0] + w)} ${n2(y)}` + Rr; }
+      const P = `${L} Q${n2(F[0])} ${n2(Hy - 110)} ${n2(F[0] + 120)} ${n2(Hy)} ${Rr}Z`.replace(/Z$/, "Z");
+      s += OP(co, `<path d="${P}" fill="${K.fl}" stroke="${K.dk}" stroke-width="7" opacity=".85"/><path d="M${n2(F[0] - 30)} 1100 Q${n2(F[0] - 50)} ${n2((Hy + 1100) / 2)} ${n2(F[0] - 20)} ${n2(Hy + 10)}" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" opacity=".55"/>`
+        + [0, 1, 2, 3, 4, 5, 6].map((k) => `<circle cx="${n2(F[0] - 105 + 35 * k)}" cy="${n2(Hy - 8 + 8 * Math.sin(u * 25 + k))}" r="${n2(20 + 6 * Math.sin(u * 18 + k * 2))}" fill="#fff" opacity=".9"/>`).join("")); }
+    if (u < tb) S.buds.forEach((b, i) => { const g = ss(.25, tb, u), k = 1 - .45 * g, q = .06 * Math.sin(u * 30 + i); s += budTF(b, lerp(b.x, F[0], g * .5), lerp(b.y - lift, F[1] + .5 * b.h * k - lift, g * .5), k * (1 + q), k * (1 - q)); });
+    const R = 2500 * Math.pow(eo(clamp((u - tb) / .64)), 1.2), C = [F[0], F[1] - lift];
+    if (u >= tb) { const P = wavyC(C[0], C[1], R, u, .05); s += `<clipPath id="trxFp"><path d="${P}"/></clipPath><g clip-path="url(#trxFp)">${D.bg}</g>` + OP(1 - ss(.9, 1.25, u), `<path d="${P}" fill="none" stroke="${K.fl}" stroke-width="44" opacity=".7"/><path d="${P}" fill="none" stroke="#fff" stroke-width="14"/>`)
+      + splashDrops(C[0], C[1], u - tb, K, 30, 11, 1250) + splashDrops(C[0], C[1] + 60, u - tb - .05, K, 16, 17, 800); }
+    s += glow(C[0], C[1], 260, u < tb ? .35 * ss(.3, tb, u) : .4 * (1 - ss(tb, tb + .2, u)));
+    s += burstOut(t, t0, D.buds, C, tb + .04) + D.buds.map((b, i) => splashDrops(b.x, b.y - .05 * b.h, u - tb - .5 - .07 * i, K, 8, 70 + i, 420 * b.h / 300)).join("");
+    return s + word(t, t0 + tb, wordSpot(D.buds, [C]), o.word || "POP!", -6); }
+
   /* =============================================== the calls =============================================== */
-  const SHR = { warp: shrinkWarp, ray: shrinkRay, bubble: shrinkBubble }, POPF = { warp: popWarp, ray: popRay, bubble: popBubble };
+  const SHR = { warp: shrinkWarp, ray: shrinkRay, bubble: shrinkBubble, heat: shrinkHeat, zap: shrinkZap, flow: shrinkFlow }, POPF = { warp: popWarp, ray: popRay, bubble: popBubble, heat: popHeat, zap: popZap, flow: popFlow };
   TRX.shrinkIn = (style, t, t0, o) => { const k = sty(style); if (t < t0) return o.src(t); if (t >= t0 + DUR[k].shrink) return o.dst(t); return SHR[k](t, t0, o); };
   TRX.popBack = (style, t, t0, o) => { const k = sty(style); if (t < t0) return o.src(t); if (t >= t0 + DUR[k].pop) return o.dst(t); return POPF[k](t, t0, o); };
   // a staged shot for stageShots: the transition itself (HUD on top; the shelf slides aside: away). Follow it with the dst shot at
@@ -211,5 +364,10 @@
   TRX.shot = (kind, style, t0, o) => ({ t0, kind: kind === "pop" ? "INS" : "MOVE", away: 1, subj: o.subj || [kind === "pop" ? "pop-back" : "shrink-in"], scene: o.scene,
     label: o.label || (kind === "pop" ? `POP! back (${TRX.name(style)}): still framings, the riders burst out` : `MOVE: SHRINK! in (${TRX.name(style)})`),
     render: (t) => (kind === "pop" ? TRX.popBack : TRX.shrinkIn)(style, t, t0, o) + (o.hud === false ? "" : HUD(t)) });
+  // THE THEME MAP (teacher, 30 Nov 2026: "I love all three transitions. Mix and match depending on the theme. For light, I will choose shrink ray.
+  // For water cycle, I will choose bubble pop. For life cycles, I will choose Sparkle warp. If there's more depending on the theme, do it!")
+  TRX.THEMES = { light: "ray", shadows: "ray", water: "bubble", watercycle: "bubble", life: "warp", lifecycles: "warp", reproduction: "warp", plants: "warp", matter: "bubble",
+    heat: "heat", electric: "zap", electricity: "zap", systems: "flow", transport: "flow", respiratory: "flow", circulatory: "flow" };
+  TRX.forTheme = (theme) => TRX.THEMES[String(theme).toLowerCase().replace(/[^a-z]/g, "")] || "warp";
   TRX.cue = (kind, style, t0) => ({ t: t0, k: `trx_${sty(style)}_${kind === "pop" ? "pop" : "shrink"}` });
 })();

@@ -3,7 +3,7 @@
 // (../transitions_sfx.js), a soft two-chord pad under the scenes (ducked under the voices) and a marimba sting on each caption card.
 const path = require('path'), fs = require('fs');
 const { SR, Bus, reverb } = require('./audio/dsp'); const I = require('./audio/instruments'); const MIX = require('./audio/mix'); const { m } = require('../p4ep13ex/music');
-const C = JSON.parse(fs.readFileSync(path.join(__dirname, 'out', 'pv_cues.json'))), DUR = C.END + .3, N = Math.ceil(DUR * SR), bus = () => new Bus(N);
+const PRE = (process.env.PVSET || '1') === '1' ? 'pv' : 'pv' + process.env.PVSET, C = JSON.parse(fs.readFileSync(path.join(__dirname, 'out', PRE + '_cues.json'))), DUR = C.END + .3, N = Math.ceil(DUR * SR), bus = () => new Bus(N);
 const voice = bus(), game = bus(), verb = bus(), pad = bus(), sting = bus();
 // voices: a slice [from, to] of each take, 15 ms fades, at its preview time
 const VOICE = path.join(__dirname, '..', 'p4ep13ex', 'voice');
@@ -18,4 +18,4 @@ for (const s of C.seg) if (s.k === 'shrink' || s.k === 'pop') { const ch = s.k =
 MIX.duck([pad], voice, { depth: .5, release: .3 }); MIX.duck([game], voice, { depth: .2, release: .2 });
 const mix = MIX.mixdown({ voice, game, pad, sting, verb: reverb(verb, { room: .7, damp: .4 }) }, { voice: 2.3, game: .75, pad: 1.2, sting: .9, verb: .9 }); MIX.highpass(mix, 30);
 MIX.fadeOut(mix, C.END - .35, C.END - .02); const M = MIX.master(mix, .8, .66, { lufs: -16 });
-MIX.writeWav(path.join(__dirname, 'out', 'pv_mix.wav'), mix); console.log('wrote out/pv_mix.wav', DUR.toFixed(2), 's', M && M.lufs !== undefined ? M.lufs.toFixed(1) + ' LUFS' : '');
+MIX.writeWav(path.join(__dirname, 'out', PRE + '_mix.wav'), mix); console.log('wrote out/' + PRE + '_mix.wav', DUR.toFixed(2), 's', M && M.lufs !== undefined ? M.lufs.toFixed(1) + ' LUFS' : '');

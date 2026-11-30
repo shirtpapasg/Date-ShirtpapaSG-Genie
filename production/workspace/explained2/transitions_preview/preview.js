@@ -6,8 +6,10 @@
 // window.render(t) draws preview second t; window.PV_AUDIO (voice clips, sound cues, cards) is read by render_preview.js -> preview_song.js.
 (function () {
   const CARD = 1.3, LS = 2.85, HS = 1.2, LP = 1.5, HP = 1.3, ENDC = 1.2;
+  // ?set=1 (default): the first three styles, A / B / C; ?set=2: the theme styles (Heat, Zap, Flow), 30 Nov 2026
+  const SET = new URLSearchParams(location.search).get("set") === "2" ? 2 : 1, STYLES = SET === 2 ? TRX.themeStyles : TRX.styles;
   const SEG = []; let p = 0;
-  TRX.styles.forEach((st, i) => { const ds = TRX.dur(st, "shrink"), dp = TRX.dur(st, "pop");
+  STYLES.forEach((st, i) => { const ds = TRX.dur(st, "shrink"), dp = TRX.dur(st, "pop");
     SEG.push({ k: "card", st, i, t0: p, t1: (p += CARD) });
     SEG.push({ k: "shrink", st, i, t0: p, d: ds, t1: (p += LS + ds + HS) });
     SEG.push({ k: "pop", st, i, t0: p, d: dp, t1: (p += LP + dp + HP) }); });
@@ -33,17 +35,21 @@
     else return { card: s.k === "end" ? endCard(t, s) : card(t, s) };
     return { body, te, away, scene }; }
   // the caption card between the styles: a sunburst, "Style A" big, the style's name, what it shows
-  const LET = ["A", "B", "C"], CCOL = [["#3B2A8C", "#120E2E"], ["#0D5E73", "#082A3A"], ["#8C2A6B", "#2A0E2E"]];
+  const LET = SET === 2 ? ["Heat", "Zap", "Flow"] : ["A", "B", "C"], CCOL = SET === 2 ? [["#A2401F", "#2A0E08"], ["#1C3D8C", "#081430"], ["#0D6A73", "#062834"]] : [["#3B2A8C", "#120E2E"], ["#0D5E73", "#082A3A"], ["#8C2A6B", "#2A0E2E"]];
+  const THEME = ["for HEAT (P4 EP18-22)", "for ELECTRICAL SYSTEMS (P5 EP22-28)", "for PLANT and HUMAN SYSTEMS (P5 EP15-21)"];
   function burst(t, c0, c1) { let r = ""; for (let i = 0; i < 18; i++) { const a = i / 18 * Math.PI * 2 + t * .35; r += `<path d="M960 540 L${n2(960 + Math.cos(a - .09) * 1500)} ${n2(540 + Math.sin(a - .09) * 1500)} L${n2(960 + Math.cos(a + .09) * 1500)} ${n2(540 + Math.sin(a + .09) * 1500)}Z" fill="#fff" opacity=".07"/>`; }
     return `<defs><radialGradient id="pvC" cx=".5" cy=".5" r=".7"><stop offset="0" stop-color="${c0}"/><stop offset="1" stop-color="${c1}"/></radialGradient></defs><rect width="1920" height="1080" fill="url(#pvC)"/>${r}`; }
   const twinkles = (t, n = 16) => { let s = ""; for (let i = 0; i < n; i++) { const x = 120 + hash(i, 31) * 1680, y = 90 + hash(i, 33) * 900, ph = t * 2.2 + hash(i, 35) * 6; if (Math.abs(x - 960) < 620 && Math.abs(y - 520) < 330) continue;
     s += `<path transform="translate(${n2(x)} ${n2(y)}) rotate(${n2(t * 90 + i * 20)}) scale(${n2(10 + 16 * (.5 + .5 * Math.sin(ph)))})" d="M0 -1 Q.16 -.16 1 0 Q.16 .16 0 1 Q-.16 .16 -1 0 Q-.16 -.16 0 -1Z" fill="${["#FFC83A", "#FF8FB1", "#7FE3C4", "#BFE6FF"][i % 4]}" opacity=".85"/>`; } return s; };
   const big = (x, y, txt, size, fill, sw = 16) => `<text x="${x}" y="${y}" font-family="Fredoka" font-weight="700" font-size="${size}" text-anchor="middle" fill="${fill}" stroke="${P.ink}" stroke-width="${sw}" stroke-linejoin="round" paint-order="stroke" letter-spacing="3">${esc(txt)}</text>`;
   function card(t, s) { const u = t - s.t0, k = spring(t, s.t0 + .05, .5), k2 = spring(t, s.t0 + .22, .5), k3 = spring(t, s.t0 + .38, .5), [c0, c1] = CCOL[s.i];
-    return burst(t, c0, c1) + twinkles(t) + (s.i === 0 ? OP(ramp(t, s.t0, .3), tpill(960, 150, "NEW: the SHRINK in + POP! back transitions", 40, P.sun, P.ink, { w: 700 })) : "")
-      + TF(960, 470, k * (1 + .02 * Math.sin(u * 5)), big(0, 80, `Style ${LET[s.i]}`, 230, P.sun, 20)) + TF(960, 680, k2, big(0, 40, TRX.name(s.st).toUpperCase(), 104, "#fff", 14))
-      + OP(clamp(k3), tpill(960, 860, "SHRINK in, then POP! back", 44, "#fff", P.ink, { w: 700 })); }
-  function endCard(t, s) { const u = t - s.t0; return burst(t, "#3B2A8C", "#120E2E") + twinkles(t) + TF(960, 380, spring(t, s.t0 + .05, .5), big(0, 50, "Which one?", 150, P.sun, 18))
+    return burst(t, c0, c1) + twinkles(t) + (s.i === 0 ? OP(ramp(t, s.t0, .3), tpill(960, 150, SET === 2 ? "NEW: theme transitions" : "NEW: the SHRINK in + POP! back transitions", 40, P.sun, P.ink, { w: 700 })) : "")
+      + TF(960, 470, k * (1 + .02 * Math.sin(u * 5)), big(0, 80, SET === 2 ? LET[s.i] : `Style ${LET[s.i]}`, 230, P.sun, 20)) + TF(960, 680, k2, big(0, 40, TRX.name(s.st).toUpperCase(), 104, "#fff", 14))
+      + OP(clamp(k3), tpill(960, 860, SET === 2 ? THEME[s.i] : "SHRINK in, then POP! back", 44, "#fff", P.ink, { w: 700 })); }
+  function endCard(t, s) { const u = t - s.t0; if (SET === 2) return burst(t, "#3B2A8C", "#120E2E") + twinkles(t) + TF(960, 330, spring(t, s.t0 + .05, .5), big(0, 50, "The theme map", 130, P.sun, 18))
+      + [["LIGHT", "Shrink Ray"], ["WATER CYCLE · MATTER", "Bubble Pop"], ["LIFE CYCLES", "Sparkle Warp"], ["HEAT", "Heat Wave"], ["ELECTRICITY", "Spark Zap"], ["PLANT & BODY SYSTEMS", "Flow Rush"]].map(([a, b], i) =>
+        TF(500 + (i % 2) * 920, 560 + Math.floor(i / 2) * 150, spring(t, s.t0 + .15 + .07 * i, .5) * (1 + .02 * Math.sin(u * 6 + i)), tpill(0, 0, `${a}: ${b}`, 44, ["#FFC83A", "#7FE3C4", "#FF8FB1", "#FF9838", "#BFF4FF", "#9FD8FF"][i], P.ink, { w: 700 }))).join("");
+    return burst(t, "#3B2A8C", "#120E2E") + twinkles(t) + TF(960, 380, spring(t, s.t0 + .05, .5), big(0, 50, "Which one?", 150, P.sun, 18))
       + LET.map((l, i) => TF(480 + i * 480, 700, spring(t, s.t0 + .2 + .12 * i, .5) * (1 + .03 * Math.sin(u * 6 + i)), tpill(0, 0, `${l}  ${TRX.name(TRX.styles[i])}`, 54, ["#FFC83A", "#7FE3C4", "#FF8FB1"][i], P.ink, { w: 700 }))).join(""); }
   const dyn = () => document.getElementById("dyn");
   window.PV = { SEG, END, segAt };

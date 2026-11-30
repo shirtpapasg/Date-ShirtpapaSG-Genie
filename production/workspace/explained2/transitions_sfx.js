@@ -11,7 +11,7 @@ module.exports = function trxSfx(I, ctx) {
   // an oscillator glide f0 -> f1 (exponential) with vibrato, tremolo and a soft attack / release; wave sine | tri
   const tone = (len, f0, f1, o = {}) => { const n = Math.max(1, Math.round(len * SR)), x = new Float32Array(n); let ph = 0;
     for (let i = 0; i < n; i++) { const u = i / n, s = i / SR, f = (o.lin ? f0 + (f1 - f0) * u : f0 * Math.pow(f1 / f0, u)) * (1 + (o.vib || 0) * Math.sin(2 * Math.PI * (o.vr || 8) * s)); ph += f / SR;
-      const w = o.wave === 'tri' ? (2 / Math.PI) * Math.asin(Math.sin(2 * Math.PI * ph)) : Math.sin(2 * Math.PI * ph) + (o.h2 || 0) * Math.sin(4 * Math.PI * ph);
+      const w = o.wave === 'tri' ? (2 / Math.PI) * Math.asin(Math.sin(2 * Math.PI * ph)) : o.wave === 'saw' ? 2 * (ph - Math.floor(ph)) - 1 : Math.sin(2 * Math.PI * ph) + (o.h2 || 0) * Math.sin(4 * Math.PI * ph);
       const env = Math.min(1, s / (o.att || .01)) * Math.min(1, (n - i) / SR / (o.rel || .06)) * (o.am ? 1 - o.am * (.5 + .5 * Math.sin(2 * Math.PI * (o.amr || 6) * s)) : 1); x[i] = w * env; } return x; };
   const add = (x, t, g, pan = 0) => G().addMono(x, t, g, pan), rv = (x, t, g) => { if (V) V.addMono(x, t, g); };
   const mb = (n, t, g = .12, pan = 0) => { const x = I.musicBox(m(n), { decay: 1.1 }); add(x, t, g, pan); rv(x, t, g * .8); };
@@ -54,5 +54,32 @@ module.exports = function trxSfx(I, ctx) {
       add(tone(.2, 300, 1100, { vib: .03, att: .02 }), t + .42, .1);
       add(I.pop(320, 31), t + .62, 1.0); add(I.pop(650, 32), t + .63, .6); add(I.thud(70, .14, 33), t + .62, .8); add(I.subBoom(.45, 95, 40), t + .62, .32); whoosh(t + .63, .45, 5000, 500, .22);
       drops(t + .64, 18, 9, .07, .35); [0, 1, 2].forEach((k) => { add(tone(.3, 600, 1600, { att: .02 }), t + .65 + .065 * k, .05, (k - 1) * .5); land(t + 1.07 + .065 * k, k); }); mb('C7', t + .9, .08); mb('G6', t + .97, .07); },
+    // THEME STYLES (30 Nov 2026). HEAT, Heat Wave (1.6 s): a warm hum and a sizzle, the thermometer's rising whistle, the dive whoosh, a cool chime
+    trx_heat_shrink: (t) => { add(tone(1.0, 110, 150, { am: .5, amr: 9, att: .2, rel: .2 }), t, .1); whoosh(t + .05, .9, 2500, 6000, .07, { q: .7 });
+      add(tone(.62, 500, 1900, { vib: .015, vr: 9, att: .05, rel: .08 }), t + .06, .07); ['F5', 'A5', 'C6', 'F6'].forEach((n, k) => mb(n, t + .2 + .08 * k, .09));
+      whoosh(t + .52, .62, 250, 4800, .3); add(I.subBoom(.6, 75, 38), t + 1.02, .28); bellC([1568, 1976, 2349], t + 1.04, .07);
+      [0, 1, 2].forEach((k) => { add(I.noiseSweep(.35, 5000, 2500, { q: .6, pink: true, seed: 70 + k }), t + 1.15 + .07 * k, .08); add(I.pop(1300 + 200 * k, 72 + k), t + 1.15 + .07 * k, .18); }); },
+    // HEAT, POP! back (1.5 s): the hum swells, a boiling bubble run, the POP and a hiss of steam, the thermometer's whistle falling, the landings
+    trx_heat_pop: (t) => { add(tone(.4, 120, 220, { am: .6, amr: 14, att: .1 }), t, .1); for (let k = 0; k < 6; k++) add(I.pop(260 + 60 * k, 110 + k), t + .05 + .055 * k, .16);
+      add(I.pop(520, 113), t + .4, .85); add(I.thud(85, .12, 114), t + .4, .65); add(I.subBoom(.5, 90, 45), t + .4, .26); whoosh(t + .41, .7, 6000, 2500, .14, { pink: true, q: .6 });
+      add(tone(.6, 1700, 600, { att: .02, rel: .1 }), t + .45, .05); [0, 1, 2].forEach((k) => land(t + .86 + .07 * k, k)); },
+    // ZAP, Spark Zap (1.6 s): an electric buzz on the wire, the spark's crackle racing down it, three zips (ZAP!), the dive, a bright "ting"
+    trx_zap_shrink: (t) => { add(tone(.75, 100, 100, { wave: 'saw', am: .5, amr: 50, att: .05, rel: .1 }), t + .05, .05); drops(t + .08, 14, 21, .05, .26, 3000, 7000);
+      [0, 1, 2].forEach((k) => { add(tone(.4, 300, 2600, { wave: 'saw', att: .01, rel: .05 }), t + .32 + .09 * k, .035, (k - 1) * .5); drops(t + .32 + .09 * k, 4, 30 + k, .07, .06, 4000, 8000); });
+      whoosh(t + .82, .5, 300, 5200, .28); add(I.subBoom(.6, 80, 40), t + 1.12, .28); bellC([2093, 2637], t + 1.13, .08);
+      [0, 1, 2].forEach((k) => drops(t + 1.22 + .07 * k, 3, 40 + k, .06, .05, 4000, 8000)); },
+    // ZAP, POP! back (1.5 s): the crackle builds round the riders, the ZAP-pop with a buzz, zips out, little crackles on landing
+    trx_zap_pop: (t) => { add(tone(.38, 90, 160, { wave: 'saw', am: .4, amr: 40, att: .05 }), t, .05); drops(t, 16, 51, .05, .36, 3000, 7000);
+      add(I.pop(600, 53), t + .38, .85); add(I.thud(80, .1, 54), t + .38, .6); add(tone(.25, 140, 90, { wave: 'saw', att: .005 }), t + .38, .06); add(I.subBoom(.45, 90, 45), t + .38, .24);
+      [0, 1, 2].forEach((k) => { add(tone(.3, 500, 2200, { wave: 'saw', att: .01 }), t + .42 + .07 * k, .03, (k - 1) * .5); drops(t + .84 + .07 * k, 4, 60 + k, .06, .06, 4000, 8000); land(t + .84 + .07 * k, k); }); },
+    // FLOW, Flow Rush (1.7 s): gurgles, three splashy hops in, the stream's rushing whoosh down the tube, the splash on arrival
+    trx_flow_shrink: (t) => { for (let k = 0; k < 5; k++) add(I.pop(180 + 50 * (k % 3), 120 + k), t + .02 + .07 * k, .14); whoosh(t, 1.3, 400, 900, .07, { pink: true, q: .6 });
+      [0, 1, 2].forEach((k) => { const h = t + .2 + .1 * k + .2; add(I.noiseSweep(.25, 2500, 700, { pink: true, q: .7, seed: 130 + k }), h, .2); add(I.pop(700 + 120 * k, 133 + k), h, .2); });
+      whoosh(t + .9, .55, 200, 3200, .3, { pink: true, q: .8 }); add(I.subBoom(.5, 70, 38), t + 1.24, .24); add(I.noiseSweep(.55, 3200, 500, { pink: true, q: .6, seed: 140 }), t + 1.25, .3); drops(t + 1.27, 10, 141, .06, .3);
+      [0, 1, 2].forEach((k) => add(I.noiseSweep(.22, 2600, 900, { pink: true, q: .7, seed: 150 + k }), t + 1.32 + .07 * k, .12)); },
+    // FLOW, POP! back (1.6 s): a gush rising, the SPLASH (a pop, a thump, a big wash), drops raining down, the landings
+    trx_flow_pop: (t) => { add(I.noiseSweep(.5, 200, 1800, { pink: true, q: .7, seed: 160 }), t, .3); for (let k = 0; k < 4; k++) add(I.pop(200 + 40 * k, 161 + k), t + .1 + .08 * k, .14);
+      add(I.pop(380, 165), t + .5, .8); add(I.thud(75, .14, 166), t + .5, .7); add(I.noiseSweep(.8, 3500, 400, { pink: true, q: .5, seed: 167 }), t + .5, .4); add(I.subBoom(.45, 90, 45), t + .5, .22);
+      drops(t + .62, 16, 168, .07, .5, 1500, 4000); [0, 1, 2].forEach((k) => land(t + .96 + .07 * k, k)); },
   };
 };
