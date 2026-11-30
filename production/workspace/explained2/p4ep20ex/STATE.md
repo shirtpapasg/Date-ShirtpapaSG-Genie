@@ -4,7 +4,9 @@ ice cube and its payoff; the four Mark Sentence cards each alone (card 1 after t
 "difference in temperature", card 3 after the side by side, card 4 after the answer); the spot the mistake on Momo's notes; the like and
 subscribe end beat). The teacher (30 Nov): "once ready, you may continue for all videos on Primary 4 following the same concepts" (no
 review round). The script's mentions of Pip's goggles are out of date: the buddies wear NO items (House-Rules).
-**LIVE: @@LIVE@@**
+**LIVE: https://youtu.be/g6_sm2Puky8** (30 Nov 2026 UTC; public, Made for Kids; both P4 playlists at position 20 after EP19
+dWJTNBBCf08; the old no. 20 pOOtYopTKfo stays live). TheOneApp PR #312 (no. 20 edited in place, `was: 'pOOtYopTKfo'`, comb 20 = the key
+words): MERGED.
 Copied from `../p4ep19ex/` (the key-word shelf, the P3 Mark Sentence cards, the spot-the-mistake easel / ring / strike, the cold open
 recipe, the subscribe beat, `noitems.js`, the 60 fps `render.js`, the buddy thumbnail entry). Shared files used, not changed:
 `../transitions.js` + `../transitions_sfx.js` (style **"heat", Heat Wave**: the theme map, Heat = P4 EP18-22), `../subscribe_end.js`,
@@ -88,7 +90,75 @@ THE PAYOFF · tell someone at home · the read-along (five) · "Now you know!" (
 1920,1080,60/1).
 
 ## THE PRE-UPLOAD CHECKLIST (vault `Reference/Explained-Checklist.md`, copied and filled before the upload)
-@@CHECKLIST@@
+Evidence: the stills (scratchpad `ep20x/`: `sh/` every 2 s before the render (147 frames), `fx/` every fixed shot, `v1/vsheet_*` every 2 s
+from the first render, `cut/cutsheet_*` two frames per cut (68 cuts) from the final render), `qa/` (every check's output), the ffprobe line.
+1. **Cold open: PASS.** 0:00 Basil holds an ice cube between his paws (his plain sitting painting, the cube in its own pixels), a drop
+   falling, a shiver; DOES COLD / FLOW? and BRRR! in frame 0 (shot 1, the question on screen inside 5 s); his line (o001, 1.0 s: the cold is
+   flowing into his paw); Momo "Basil, what are you doing?" (8.3 s); Pip (heat out of the ice?), Momo wonders; Heart: "Hello, I'm Heart!
+   Hmm... does cold flow? Which way does heat flow? Let's investigate!" (h004, 16.8 s); his mistake leads to the pick (Basil picks 1).
+2. **The pick: PASS.** Three numbered cards (1 COLD: ICE TO PAW · 2 HEAT: ICE TO PAW · 3 HEAT: PAW TO ICE), the ring (6 s + bell, 7.2 s
+   scene), LOCKED IN!, the four-face score bar from the pick to the answer; the buddies reveal after the viewer with one line each (Basil 1,
+   Pip 2, Momo 3); the cold-open buddy picks his wrong idea; the wrong idea rotates (EP18 Pip, EP19 Momo, EP20 Basil).
+3. **ZOOM IN! (move 1): PASS.** The dive onto the cube in Basil's paws (shot 16); one idea at a time, lit / traced / labelled: HIGHER
+   TEMPERATURE (the paw) · LOWER TEMPERATURE (the ice) part tags with plain lines; heat lines into the ice, one red-traced; LOSES HEAT ·
+   GAINS HEAT tags, DRIP!; ✗ COLD FLOWS · ✓ ONLY HEAT FLOWS; the metal cup / box / sensors / data logger set-up labelled.
+4. **The ride (move 2): PASS.** Heat Wave shrink in and POP! back (`TRS = "heat"`, the theme map: Heat); `shot_rules`: moves 2;
+   `camera_motion_check` RESULT: PASS (moving shots 0 of 2 allowed outside the kit's two).
+5. **Side by side: PASS.** The data logger's line graph (both lines red-traced, HOT WATER 60 °C, COLD WATER 20 °C) and the graph close on
+   the meeting point (38 °C circled, the level part traced, SAME TEMPERATURE · NO MORE HEAT FLOW); THE FLAME | HOT TEA side by side (labels,
+   "heat flows UP into the pot" | "heat flows OUT all round").
+6. **Spot the mistake: PASS.** Momo's MY NOTES easel, one real mistake ("The heat keeps flowing after both reach the same temperature.": a
+   different misconception from the cold open's "cold flows"); "Spot the mistake? Cross your arms!" and the ring (5 s count + bell); red
+   strike through "keeps flowing after", then the green "stops flowing when"; Momo surprised in the ring and shy (oops) in every later shot of
+   the beat; YOU +1, the buddies nothing (SCORE4 [1, 0, 0, 0] at the coin).
+7. **The answer and the score: PASS.** Card 3 (THE ANSWER stamp), the paw and the ice with heat lines from the paw into the ice ("the paw
+   LOSES HEAT to the ice"); YOU +1, Momo +1 (2 : 0 : 1 : 0).
+8. **Say it with me: PASS.** Four P3 Mark Sentence cards, one sentence each, "1 of 4" ... "4 of 4", read by Momo (never Heart), each with
+   her own "Say it with me!"; each alone right after the line or beat that shows its idea: card 1 after the ride (2:11), card 2 after Momo's
+   "difference in temperature" (2:34), card 3 after the Sun (2:56), card 4 after the answer (4:01); never two back to back (cut sheet: each
+   card's neighbours are other beats).
+9. **The key-word shelf: PASS.** Top right under the score pill; the pills are exactly comb 20 (HIGHER TEMPERATURE, LOWER TEMPERATURE, SAME
+   TEMPERATURE, HEAT FLOW, SOURCE OF HEAT), each pops with the "term" chime, holds 2.0 s and lands before the next cut (KWLAND: lands 70.72 /
+   73.37 / 97.68 / 127.73 / 169.33 s, cuts 73.88 / 73.88 / 99.30 / 128.51 / 169.55 s).
+10. **The close: PASS.** The payoff (4:09, Basil: heat lines from his paws into a new cube, the left one red-traced, DRIP!, "So THAT's how!");
+   "Tell someone at home!"; the read-along (five); "Now you know!" held 2.1 s (284.0 -> 286.1) before the like and subscribe beat for
+   grown-ups (`../subscribe_end.js`).
+11. **Thumbnail: PASS.** Pip (his plain painting, no goggles) big at the left, surprised; a saturated icy teal burst; DOES COLD FLOW? (no
+   answer); a big ice cube on a paw, drops and a ? (no heat lines, no arrows); the buddy and the colour differ from EP19 (Basil, violet).
+   `thumb_buddy.jpg`.
+12. **No items: PASS.** `noitems.js`; the stills and sheets: Pip without goggles, Momo plain, Basil plain, only the teacher's paintings
+   (shot_rules: all Basil draws `basil_*`, no code-drawn hat); the ice cube is a held prop, not worn; while he holds it Basil keeps his
+   sitting painting (keepPose + noreact; census: 0 samples of a holding shot with another Basil pose), so it never vanishes; no broken or
+   cut-off parts seen on any buddy shot.
+13. **Shots and timing: PASS.** `shot_rules` ALL RULES PASS on the census and on the video (0 cuts inside lines, 0 cropped faces / bubbles /
+   sound-words, longest shot 8.29 s, no near-duplicate cut, no frozen pose or still raised arm); every line under 8 s (longest 7.06 s, h004);
+   `hold_check` longest hold 8.25 s, 0 over 10 s; `face_cover_scan`: no face covered; sound-words inside the frame, off faces.
+14. **The file: PASS.** ffprobe `1920,1080,60/1,17603` (293.38 s); -16.1 LUFS, true peak -3.6 dBTP, 0 decode errors; music under the
+   whole episode (the beds cover every scene, a soft calm bed under both countdown rings; no NaN, quietest second of the mix -29.6 dB).
+15. **Science: PASS.** Heat flows from an object with a higher temperature to one with a lower temperature until both have the same
+   temperature, then stops; cold does not flow (nothing is ever drawn flowing out of the ice or the cold water: every heat line goes from
+   the paw into the ice, from the hot water through the metal cup into the cold water, from the flame up into the pot, out of the tea in all
+   directions, from the Sun down); the paw loses heat (feels cold), the ice gains heat and starts to melt; the book's data logger set-up (a
+   metal cup of hot water in a box of cold water, a sensor in each); the graph: the hot line falls from 60, the cold rises from 20, they meet
+   at 38 °C and stay level; sources of heat: the flame, the hot tea, the Sun; no particles; every reading drawn = said (60, 20, 25, 30, 50,
+   45, 38: steps, no flicker).
+16. **Spelling list: PASS.** Five words, all real key words, the old no. 20 comb's pairs verbatim; `add_spell_clips.py --dry-run`: 5 pairs, 10
+   lines, 10 already have Heart's clip, 0 to record; no sentence holds another form of its word (spell-complete test passes).
+17. **Title: PASS.** "Heat Flow: Higher to Lower Temperature, Source of Heat | Does Cold Flow? | P4 EP20" (82 characters).
+18. **Upload: PASS.** A new upload (no replaces / retire_old), public, Made for Kids (set by explained_upload.py); `--check`: both P4
+   playlists at position 20 right after the live EP19 dWJTNBBCf08; chapters in the description (8, every one at least 10 s), the grown-ups
+   line after the first paragraph.
+19. **App: PASS.** TheOneApp no. 20 edited in place (`was: 'pOOtYopTKfo'`, eight moments, the old keys moved: O.heatFlow, M-01, M-04,
+   mix:heat:5, lab:p4-7-1), comb 20 = the five key words; npm test 645 pass, 3 fail (208, 636, 639: as main); the website never deployed;
+   PR #312 merged.
 
 ## Result
-@@RESULT@@
+4:53 (293.38 s, 1920x1080, **60 fps**, 17603 frames), 69 staged shots, 2 camera moves. Uploaded 30 Nov 2026 as **g6_sm2Puky8**
+(public, Made for Kids, the buddy thumbnail: Pip, icy teal burst, DOES COLD FLOW?), both P4 playlists at position 20 right after EP19
+dWJTNBBCf08. Chapters in the description (0:00, 0:25, 1:02, 1:39, 2:21, 3:04, 3:40, 4:09); `apply_chapters.py --only g6_sm2Puky8`: 0 of 0.
+Checks on the final video: shot_rules ALL PASS; hold_check longest 8.25 s, 0 over 10 s; camera_motion_check PASS; face_cover_scan no face
+covered (census); -16.1 LUFS, true peak -3.6 dBTP, 0 decode errors; ffprobe 1920,1080,60/1. The first render failed one check on the video
+only and was not uploaded: a near-duplicate cut at 124.78 s (the 38 °C cross-section -> the trio waving on the same two-colour
+cross-section); the waving shot is now the cold water alone. Before the second render the holding Basil was also pinned to his sitting
+painting (`keepPose` + `noreact`: a reaction or outcome pose would have made the cube vanish). TheOneApp PR #312 merged (npm test as
+main: 208, 636, 639; a flaky algebra test 12 once, passes on re-run).

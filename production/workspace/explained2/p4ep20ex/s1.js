@@ -21,7 +21,7 @@ function sprPt(who, x, y, h, px, py, pose = "sit_closed") { const S = SPR[`${who
 // Basil holding the ice cube: his sitting painting (the cube moves with it); o.ice the heldIce20 options. Only "sit" poses hold the cube
 // (his other paintings have a paw raised or the arms crossed), so a Basil with the ice never changes pose: he hops and shivers instead.
 const ICE = (o = {}) => heldIce20(o);
-const basilIce = (x, y, h, t, o = {}) => stageCast("basil", x, y, h, t, { poses: [[0, "sit"]], held: ICE(o.ice || {}), ...o });
+const basilIce = (x, y, h, t, o = {}) => stageCast("basil", x, y, h, t, { poses: [[0, "sit"]], held: ICE(o.ice || {}), keepPose: true, noreact: true, ...o });   // keepPose + noreact: no outcome or reaction pose swaps the sitting painting away (the cube would vanish); the sitting painting still lip-syncs
 const icePt = (x, y, h) => sprPt("basil", x, y, h, ...ICE_AT);
 
 /* ---------------------------------------------------------------- THE HELP DESK BY DAY (world vd3, P4 EP11's desk) ---------------------------------------------------------------- */

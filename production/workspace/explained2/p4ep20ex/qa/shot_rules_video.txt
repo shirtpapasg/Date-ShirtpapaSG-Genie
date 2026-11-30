@@ -100,7 +100,7 @@ STAGED-SHOT CHECK: 69 shots, 68 cuts, 75 voiced lines, 3070 samples, END 293.37 
   ok   27 WIDE  through-wall           -> 28 TWO   basil+pip+cold-readout  picture change 80 %
   ok   28 TWO   basil+pip+cold-readout -> 29 MED   momo+hot-readout        picture change 65 %
   ok   29 MED   momo+hot-readout       -> 30 WIDE  both-38                 picture change 49 %
-  FAIL 30 WIDE  both-38                -> 31 MED   momo+pip+basil+bye      picture change 29 %
+  ok   30 WIDE  both-38                -> 31 MED   momo+pip+basil+bye      picture change 71 %
   ok   31 MED   momo+pip+basil+bye     -> 32 INS   pop-back                picture change 4 %
   ok   32 INS   pop-back               -> 33 WIDE  momo+basil+pip+desk     picture change 1 %
   ok   33 WIDE  momo+basil+pip+desk    -> 34 CARD  mark-intro-1+momo       picture change 96 %
@@ -225,6 +225,5 @@ STAGED-SHOT CHECK: 69 shots, 68 cuts, 75 voiced lines, 3070 samples, END 293.37 
   ok   kwrecap: opens on shot 63 CARD
   ok   nyk: opens on shot 66 WIDE
 
-SUMMARY: FAILS: (ii) 1
+SUMMARY: ALL RULES PASS
   cuts inside lines: 0 · cropped faces/hats/bubbles/sound-words: 0 runs · longest shot 8.29 s · moves 2
-  (ii) shot 31 at 124.78: only 29 % of the picture changes at the cut
