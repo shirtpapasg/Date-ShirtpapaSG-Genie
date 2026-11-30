@@ -20,7 +20,9 @@ const buddy = (name) => name === 'pip' ? { cut: '_pip', x: -24, y: 128, h: 630, 
 const W2 = (a, b, o = {}) => [{ t: a, x: 1250, y: o.y1 || 112, size: o.s1 || 116, fill: '#FFFFFF', rot: -3, anchor: 'end' }, { t: b, x: 1256, y: o.y2 || 240, size: o.s2 || 146, fill: '#FFD60A', rot: -3, anchor: 'end' }];
 
 /* One entry per episode (EP15 added 30 Nov: Momo surprised, a lime burst, WHICH SHADOW?, the torch and the three objects, no shadows shown;
-   EP16 added 30 Nov: Basil surprised, a coral burst, GIANT SHADOW?, the torch and Basil's tiny paw-shadow dragon on the lit wall):
+   EP16 added 30 Nov: Basil surprised, a coral burst, GIANT SHADOW?, the torch and Basil's tiny paw-shadow dragon on the lit wall;
+   EP17 added 30 Nov: Pip surprised (goggles whole), a sky-blue burst, WHICH SHAPE?, the party hat in the torch beam, tip to the torch, a ? where
+   its shadow would be: nothing of the answer):
    ep        the episode folder (its page.html draws the cuts: every drawing function of that episode is available; see its s3.js window.THUMB)
    buddy     a pose file in characters/sprites/poses/ without .png (basil_v2_surprised, momo_v2_surprised, basil_det_shocked) or 'pip'
    bg        the burst: { c: [centre, middle, edge], at: [x, y], rays }: a different colour from the episode before
@@ -98,6 +100,11 @@ const P4 = {
     cuts: { wall: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#232A5A"/><ellipse cx="520" cy="0" rx="430" ry="290" fill="url(#e15Spot)"/><path d="M-160 40 L1000 -250 L1000 330 L-160 80Z" fill="#FFF3C0" opacity=".16"/><clipPath id="thw16"><ellipse cx="520" cy="0" rx="410" ry="270"/></clipPath><g clip-path="url(#thw16)">' + TF(540, 10, .3, shDragon(1.3, SHC, .5)) + '</g>' + TF(-300, 60, 1.05, torchP(1.3, { on: 1 })) + T(150, -120, '?', 220, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
     layers: [{ cut: 'wall', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
     words: W2('GIANT', 'SHADOW?', { s1: 124, s2: 140 }) },
+  p4ep17ex: { buddy: 'pip',
+    bg: { c: ['#E0F4FF', '#3BA9F5', '#123E8C'], at: [860, 430], rays: .22 },
+    cuts: { hat: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#232A5A"/><ellipse cx="560" cy="0" rx="420" ry="290" fill="url(#e15Spot)"/><path d="M-160 40 L1000 -250 L1000 330 L-160 80Z" fill="#FFF3C0" opacity=".18"/>' + TF(-300, 60, 1.05, torchP(1.3, { on: 1 })) + hatP(1.3, coneG([300, 40, 0], [-1, -.12, -.5], 150, 330), {}) + T(820, 110, '?', 340, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'hat', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('WHICH', 'SHAPE?', { s1: 124, s2: 150 }) },
 };
 const OUT = (ep) => `${ep}/thumb_buddy.jpg`, OLD = (ep) => `${ep}/thumb_ex.jpg`;
 // register each entry with thumb_v2.js under its folder name

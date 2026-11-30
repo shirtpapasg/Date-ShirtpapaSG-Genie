@@ -71,9 +71,11 @@ function shotNoon(t) { return lawnOne(t, "pip", NOON_EL, -1, { x: 1060, y: 960, 
 // 36: the Sun moves across the sky from the east to the west; Momo's shadow swings round to the OPPOSITE side, short around noon, long when low
 function shotOpposite(t) { const t0 = gapCut("s105", "s106"), u = clamp((t - t0 - .2) / 4.6), az = lerp(-1, .75, u), el = lerp(.52, 1.3, Math.cos(az * Math.PI / 2)), side = az < 0 ? -1 : 1, x = 900, y = 930, h = 320;
   const S = sunFor(x, y, h, el, -side, 520 + 140 * Math.abs(az));
-  return dayLawn(t, { gy: 720, blockX: 1380 }) + `<g transform="translate(${n2(S.sun[0])} ${n2(S.sun[1])})">${sunE17(t, 66)}</g>`
+  const mix = (a, b, f) => '#' + [0, 1, 2].map((i) => Math.round(lerp(parseInt(a.substr(1 + 2 * i, 2), 16), parseInt(b.substr(1 + 2 * i, 2), 16), f)).toString(16).padStart(2, '0')).join('');
+  const SK = [['#F59A7A', '#FFE1C2'], ['#4FAEEB', '#D6F0FF'], ['#F2994A', '#FFE3A8']], f = u * 2, sky = f < 1 ? [mix(SK[0][0], SK[1][0], f), mix(SK[0][1], SK[1][1], f)] : [mix(SK[1][0], SK[2][0], f - 1), mix(SK[1][1], SK[2][1], f - 1)];
+  return dayLawn(t, { gy: 720, blockX: 1380, sky, pave: 1 }) + `<g transform="translate(${n2(S.sun[0])} ${n2(S.sun[1])})">${sunE17(t, 66)}</g>`
     + `<path d="M${n2(S.sun[0])} ${n2(S.sun[1])} L${n2(S.tip[0])} ${n2(S.tip[1])}" stroke="#FFF3B0" stroke-width="7" stroke-dasharray="16 12" opacity=".85"/>`
-    + figShadow(x, y, h, el, -side, { trace: 1 }) + stageCast("momo", x, y, h, t, { look: 0, poses: [[0, "sit"]] })
+    + figShadow(x, y, h, el, -side, { trace: 1, op: .5 }) + stageCast("momo", x, y, h, t, { look: 0, poses: [[0, "sit"]] })
     + chip(t, MK("kwopp") + 2.2, 960, 1015, "OPPOSITE SIDE FROM THE SUN", 46, "#fff", "#9E1328"); }
 // 37: a sundial: the Sun moves slowly across the sky, the rod's shadow moves round the marked dial (traced); Basil beside it
 function shotSundial(t) { const t0 = gapCut("s106", "s107"), u = clamp((t - t0) / 6), az = lerp(-1.05, -.45, u), el = lerp(.62, .95, u), D = sundialP(t, { cx: 820, cy: 800, rx: 470, ry: 150, hg: 230, az, el, sunDist: 560, trace: clamp((t - MK("stime") + .3) / .8) });
