@@ -401,6 +401,7 @@ Object.assign(P, {
 // HUMOUR) are drawn on their own, each set 3 dB above the dialogue around it, on their own bus (ducked under the voice, peak-limited); the
 // beds duck under it. Every other event goes to the sfx bus as before.
 const HS = require('../kit/humour_sfx'); for (const k of ['glug', 'pffrt', 'bzzt', 'beepboop', 'drill', 'snip', 'splashsmall', 'flump', 'skid', 'cricket', 'smugding', 'taperip', 'tapestrip', 'leafflop', 'folderslap', 'tummy']) HS.HUMOUR.add(k);   /* P4 EP2: the new comic cues (loud, +3 dB over the dialogue, never on a word) */ const QUIET = process.env.HUMOUR_OLD === '1';
+Object.assign(P, require('../transitions_sfx')(I, { SR, game: () => game, verb, m }));   // the SHRINK / POP! transition kit's sounds (../TRANSITIONS.md)
 let miss = new Set(); C.ev.forEach((e, i) => { if (!QUIET && HS.HUMOUR.has(e.k)) return; if (P[e.k]) P[e.k](e.t, e.v, i); else miss.add(e.k); }); if (miss.size) console.log('no sound for', [...miss]);
 const GAME0 = game; const HUM = QUIET ? null : HS.render(C.ev, P, HS.HUMOUR, { setBus: (b) => { game = b || GAME0; }, makeBus: bus, N, SR, voice, voiceGain: 2.3, sfxGain: .75,
   lines: TL.order.filter((id) => TL.lines[id].who !== 'chant').map((id) => ({ t: TL.lines[id].t, end: TL.lines[id].end })) });

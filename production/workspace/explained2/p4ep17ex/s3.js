@@ -35,7 +35,7 @@ function shotBalls(t) { const t0 = gapCut("s101", "s102"), xs = [380, 800, 1220]
   xs.forEach((x, i) => { const ti = t0 + .3 + i * .45, ang = [0, 1.3, 2.6][i] + .4 * Math.sin(t * .8 + i);
     s += `<path d="M${x} ${BY + 60} V960" stroke="#9CC8E0" stroke-width="16" opacity=".6"/><ellipse cx="${x}" cy="962" rx="60" ry="12" fill="#8E9AA8" stroke="${P.ink}" stroke-width="5"/>` + TF(x, BY, 1, ballE17(t, R, ang))
       + redTrace(ellD(x + OFF[0], BY + OFF[1], R * 1.3, R * 1.22, rot), clamp((t - ti - .6) / .7), 9); });
-  return s + stageCast("momo", 1560, 1060, 380, t, { flip: true, look: -3, poses: [[0, "pointing"], [LB("s102") + .1, "cheer"], [LB("s102") + 1.1, "sit"]] }) + say("s102", 1380, 560, t, { maxW: 440 })
+  return s + stageCast("momo", 1560, 1060, 380, t, { flip: true, look: -3, poses: [[0, "pointing"], [LB("s102") + .1, "cheer"], [LB("s102") + 1.1, "sit"]] }) + say("s102", 1560, 420, t, { maxW: 440 })
     + chip(t, MK("sturn") - .1, 800, 1010, "ROUND from every side", 50, P.sun); }
 // THE LAWN BY DAY. The buddies stand on the grass (feet at y), the Sun's height el; their shadows point away from the Sun.
 // 33 WIDE: outdoors, the Sun is the source of light: the trio on the void deck lawn, the Sun up at the left, their shadows on the grass
@@ -162,10 +162,22 @@ const SH_ANSWER = () => [
   { t0: gapCut("a101", "a102"), kind: "INS", subj: ["answer-rig"], scene: "answer", label: "INSERT: the hat tip on; the round bottom blocks the light; the round shadow traced", render: (t) => shotAnswerRig(t) + HUD(t) },
   { t0: gapCut("a102", "a103"), kind: "WIDE", subj: ["score", "momo"], scene: "answer", label: "WIDE: the score: YOU +1, Momo +1",
     render: (t) => bg("stage") + stageCast("pip", 560, 1040, 380, t, { poses: [[0, "sit"]], look: 3 }) + stageCast("momo", 960, 1040, 380, t, { achieved: true, poses: [[0, "sit"], [MK("coin"), "cheer"], [MK("coin") + 1.4, "sit"]] }) + stageCast("basil", 1360, 1040, 400, t, { flip: true, poses: [[0, "sit"]], look: -3 }) + coin(t, MK("coin"), 960, 360) + HUD(t) },
-  { t0: gapCut("a103", "a104"), kind: "CU", subj: ["pip"], scene: "answer", label: "CLOSE-UP: Pip: not a dot, the sides block the light too! (oops, then a grin)",
+  { t0: gapCut("a105", "a104"), kind: "CU", subj: ["pip"], scene: "answer", label: "CLOSE-UP: Pip: not a dot, the sides block the light too! (oops, then a grin)",
     render: (t) => bg("daystage") + `<rect width="1920" height="1080" fill="#FFD9A0" opacity=".22"/>` + TF(420, 330, .7, x2fixCard(t, 3)) + stageCast("pip", 1300, 1420, 1180, t, { flip: true, look: -2, poses: [[0, "oops"], [LB("a104") - .6, "cheer"], [LB("a104") + .6, "pointing"]] }) + say("a104", 600, 660, t, { maxW: 560 }) + HUD(t) },
-  { t0: gapCut("a104", "a105"), kind: "CU", subj: ["basil"], scene: "answer", label: "CLOSE-UP: Basil: a cone made a circle. I'll allow it. (oops)",
+  { t0: gapCut("a103", "a105"), kind: "CU", subj: ["basil"], scene: "answer", label: "CLOSE-UP: Basil: a cone made a circle. I'll allow it. (oops)",
     render: (t) => cuWall(t, 640, 450, "tip", 1.1, { lampX: 1250 }) + stageCast("basil", 1320, 1330, 1120, t, { flip: true, look: -2, poses: [[0, "oops"], [LB("a105") + .1, "arms_crossed"]] }) + say("a105", 980, 130, t, { maxW: 520 }) + HUD(t) },
+];
+/* ---------------------------------------------------------------- THE PAYOFF (v4, 30 Nov) ----------------------------------------------------------------
+   Back at the night wall, the same show set as the cold open (the BASIL'S SHADOW SHOW card, Pip's torch on its stool): Basil turns the hat on
+   its stick, tip to the torch; its shadow (the true projection all the way) goes from the triangle mountain through a teardrop to a round
+   moon; TA-DA! (the fanfare) in the gap; then "So THAT's how! ..." Basil in his plain sit pose (the stick in his paw), hopping on TA-DA! */
+const PAYOFF = { torch: [1660, 1000, .86], spot: [800, 470, 360], R: 92, H: 220, floor: 990, card: [1420, 300, .72, 5], basil: { x: 470, y: 1070, h: 480 } };
+function shotPayoff(t) { const u = (t - MK("yturn")) / 1.3, ta = MK("ytada");
+  return showSet(t, { ...PAYOFF, nolamp: 1, turn: u, basil: { ...PAYOFF.basil, jump: [[ta + .05, 18], [MK("ymoon"), 12]] } })
+    + sfxWord(t, ta, 1240, 640, "TA-DA!", { size: 92, d: 1.6, rot: 7 }) + say("y101", 460, 250, t, { maxW: 560 }) + HUD(t); }
+const SH_PAYOFF = () => [
+  /* 55 WIDE (the payoff opens on its wide: the whole show set): Basil turns the hat tip to the torch; a round shadow grows on the wall; TA-DA!; "So THAT's how!" */
+  { t0: SCN.payoff.t0, kind: "WIDE", subj: ["basil", "show"], scene: "payoff", label: "WIDE (the payoff: the show set): back at the wall, Basil turns the hat tip to the torch, a round moon grows on the wall, TA-DA!", render: (t) => shotPayoff(t) },
 ];
 /* ---------------------------------------------------------------- the MARK SENTENCE cards (v3, 30 Nov: SPREAD through the episode) ----------------------------------------------------------------
    One sentence a card in big type, "n of 4" top right, a cream card with the yellow "✔ MARK SENTENCE" tab, the key words highlighted as they
@@ -205,7 +217,7 @@ const cheerBursts = (t0, off = 0) => [[0, "sit"], [t0 + off, "cheer"], [t0 + off
 const SH_END = () => [
   /* 55 WIDE: tell someone at home (the trio wave: 2-3 swings, then paws down); the hat tip on, its round shadow on the wall */
   { t0: SCN.home.t0, kind: "WIDE", subj: ["basil", "momo", "pip"], scene: "home", label: "WIDE: tell someone at home!",
-    render: (t) => wallWide(t, { ax: hatAxis("tip", HAT_W, NS.S), bp: [[0, "sit"], ...waveOnce(SCN.home.t0 + .5)], mp: [[0, "sit"], ...waveOnce(SCN.home.t0 + .2)], pp: [[0, "sit"], ...waveOnce(SCN.home.t0 + .35)] }) + logo(t) },
+    render: (t) => wallWide(t, { ax: "tip", bj: [[SCN.home.t0 + .4, 14]], mp: [[0, "sit"], ...waveOnce(SCN.home.t0 + .2)], pp: [[0, "sit"], ...waveOnce(SCN.home.t0 + .35)] }) + logo(t) },
   /* the read-along: the key-word SHELF itself comes to the centre and grows (lib.js shelf, window.KWRC); three shots (1-2, the trio closer for 3-4, then 5 and Well done!) */
   { t0: SCN.kwrecap.t0, kind: "CARD", subj: ["kw-1"], scene: "kwrecap", label: "CARD: the key-word read-along (1, 2)",
     render: (t) => sunburst(t) + stageCast("momo", 250, 1060, 320, t, { poses: [[0, "sit"]] }) + stageCast("basil", 1670, 1060, 320, t, { flip: true, poses: [[0, "sit"]] }) + logo(t) },
@@ -222,7 +234,7 @@ const SH_END = () => [
     render: (t) => sunburst(t) + stageCast("momo", 560, 1040, 420, t, { poses: [[0, "sit"]], look: 3 }) + stageCast("pip", 960, 1040, 410, t, { poses: [[0, "sit"]] }) + stageCast("basil", 1360, 1040, 420, t, { flip: true, poses: [[0, "sit"]], look: -3 })
       + (t >= LA("h1304o") - .05 ? slamV2("1", 250, 180, P.sun, clamp((t - LA("h1304o") + .05) / .15)) : "") + logo(t) },
   { t0: LA("h1304t") - .25, kind: "CARD", subj: ["two"], scene: "nyk", label: "CARD: two!", render: (t) => `<rect width="1920" height="1080" fill="${P.sun}"/>` + slamV2("2", 520, 380, "#fff", clamp((t - LA("h1304t") + .05) / .15)) + logo(t) },
-  { t0: LA("h1305") - .15, kind: "CARD", subj: ["nyk"], scene: "nyk", label: "CARD: NOW YOU KNOW! (the trio cheer in bursts, then wave)",
+  { t0: LA("h1305") - .14, kind: "CARD", subj: ["nyk"], scene: "nyk", label: "CARD: NOW YOU KNOW! (the trio cheer in bursts, then wave)",
     render: (t) => { const k = LA("h1305"); return sunburst(t) + confettiBurst(t, k) + slamV2("NOW YOU KNOW!", 300, 150, P.sun, clamp((t - k) / .18))
       + stageCast("momo", 520, 1080, 470, t, { keepPose: true, achieved: true, poses: cheerBursts(k) }) + stageCast("pip", 960, 1080, 455, t, { keepPose: true, achieved: true, poses: cheerBursts(k, .25) }) + stageCast("basil", 1400, 1080, 470, t, { keepPose: true, achieved: true, flip: true, poses: cheerBursts(k, .5) }) + logo(t); } },
 ];
@@ -250,7 +262,7 @@ window.SHELF_AWAY = (t) => { const L = STAGE.shots; if (!L.length) return 0; con
 
 { const r0 = stageRender; stageRender = function (t) { if (window._SAID) for (const id of TL.order) window._SAID[id] = 1; return r0(t); }; }   // every shot places its own bubbles: autoSay never draws one
 /* ---------------------------------------------------------------- the whole episode ---------------------------------------------------------------- */
-stageShots([...SH_OPEN(), ...SH_PICK(), ...SH_ZOOM(), ...msCard(0, "z108"), ...SH_RIDE(), ...SH_SIDE(), ...SH_SPOT(), ...SH_ANSWER(), ...SH_END()]);
+stageShots([...SH_OPEN(), ...SH_PICK(), ...SH_ZOOM(), ...msCard(0, "z108"), ...SH_RIDE(), ...SH_SIDE(), ...SH_SPOT(), ...SH_ANSWER(), ...SH_PAYOFF(), ...SH_END()]);
 for (const s of TL.scenes) SC[s.name] = (t) => stageRender(t);
 // every key-word pop lands on the shelf BEFORE the next cut (EP12/EP13 left them flying for a moment after a cut): its hold is shortened if
 // it must be; window.KWLAND lists the hold of each, for the checks

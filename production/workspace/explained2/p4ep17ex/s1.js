@@ -30,38 +30,83 @@ const NS = { S: [1690 - 124 * .9, 990 - 227 * .9, 2000] };
 function nightSet(t, o = {}) { const S = o.S || NS.S, g = coneG(o.M, o.ax || [0, -1, 0], o.R || 72, o.H || 170), sp = o.spot || [860, 470, 400];
   return litWall(t, { cx: sp[0], cy: sp[1], r: sp[2], floor: o.floor || 860, lampX: o.lampX || 200, nolamp: o.nolamp, shadow: o.noShadow ? "" : hatShadowSvg(g, S, o.fl || 930) })
     + (o.extraWall || "") + (o.torch === false ? "" : torchStool(t, 1690, 990, .9, sp)) + clearStand(g, o.fl || 930, o.standK || 1) + hatP(t, g, { k: 1 }); }
-// the wide at the wall: the hat side-on (o.ax), its shadow on the wall, Basil at the left, Momo by the hat, Pip by his torch
-const HAT_W = [1030, 785 - 85, 300];   // the hat's round bottom at the bulb's height: side-on, its shadow is a clean triangle
-function wallWide(t, o = {}) { let s = nightSet(t, { M: HAT_W, ax: o.ax, spot: [860, 500, 400] });
-  s += stageCast("basil", 430, 1010, 370, t, { poses: o.bp || [[0, "sit"]], look: 3 }) + stageCast("momo", 1230, 1010, 360, t, { flip: true, poses: o.mp || [[0, "sit"]], look: -3 })
-    + stageCast("pip", 1500, 1010, 350, t, { flip: true, poses: o.pp || [[0, "sit"]], look: -3 });
+// ================================================================ THE SHOW SET (v4, 30 Nov: the cold open, the payoff, the night-wall wides)
+// Basil's shadow show at the void deck wall at night: Pip's torch on its stool (its bulb S, depth SZ in front of the wall), the lit spot on
+// the wall, the party hat held up on a thin wooden PUPPET STICK by Basil (his plain painted sit pose: the stick's foot in his front paw; a
+// long stick, so Basil himself stands OUTSIDE the beam and casts no shadow on the lit spot; checked: every point of him projects from the
+// bulb to outside the spot). The hat, the stick and Basil stand at one depth HZ. The hat's shadow and the stick's thin shadow are their
+// TRUE projections from the bulb (ep17art.js coneShadow / projS): side-on (sideAxis: tip up, the round bottom's plane through the bulb) a
+// clean triangle, tip to the torch a circle, in between a teardrop.
+const SZ = 1800, HZ = 540, SFR = (SZ - HZ) / SZ;   // the bulb near the camera, a little to the side: tip to the torch, the shadow is round (x 1.1 at most) and the hat still shows a little of its side   // SFR: a thing at depth HZ sits SFR of the way from the bulb to the wall (its shadow x 1/SFR)
+// Basil's front paw (the sit paintings, 768 px canvas: the paw nearer the way he faces at (535, 485)), through the same breathing / nod
+// transform as lib.js buddy0, so the stick stays in his paw
+function basilPaw(x, y, h, t, flip, look = 0) { const s0 = h * (SIZE_K.basil || 1) / 593.2, br = Math.sin(2 * Math.PI * t / 3), nod = nodOf("basil", t), q = .016 * nod, fl = flip ? -1 : 1;
+  const sy = (1 + .012 * br) * (1 - q), sx = (1 - .004 * br) * (1 + .8 * q), rot = (.35 * Math.sin(2 * Math.PI * t / 4.6) + 1.1 * nod * fl + look) * Math.PI / 180;
+  const px = (535 - 423.8) * s0 * sx * fl, py = (485 - 683.2) * s0 * sy; return [x + px * Math.cos(rot) - py * Math.sin(rot), y + px * Math.sin(rot) + py * Math.cos(rot)]; }
+// the axis of a hat side-on to the bulb: tip up, the plane of its round bottom through the bulb (so its shadow is a clean triangle)
+function sideAxis(M, S, H) { const up = [0, -1, 0]; let a = up; for (let i = 0; i < 4; i++) { const C = V3a(M, V3m(a, -H / 2)), d = V3n(V3s(S, C)); a = V3n(V3s(up, V3m(d, V3d(up, d)))); } return a; }
+// the hand-lettered card BASIL'S SHADOW SHOW, taped to the wall (cream paper, two strips of tape, dark marker letters)
+const showCard = (x, y, k = 1, rot = -5) => TF(x, y, k, `<g filter="url(#dropS)"><rect x="-200" y="-96" width="400" height="192" rx="14" fill="#FFF4D8" stroke="#C9A86A" stroke-width="5"/></g>`
+  + `<rect x="-150" y="-112" width="88" height="30" rx="4" fill="#E8DDB0" opacity=".85" transform="rotate(-8 -106 -97)"/><rect x="66" y="-112" width="88" height="30" rx="4" fill="#E8DDB0" opacity=".85" transform="rotate(7 110 -97)"/>`
+  + T(0, -14, "BASIL'S", 62, "#7A2E8C", { ls: 3 }) + T(0, 62, "SHADOW SHOW", 54, P.ink, { ls: 2 }) + `<path d="M-150 80 Q0 96 150 78" stroke="#E0457B" stroke-width="6" fill="none" stroke-linecap="round"/>`, rot);
+// the show set. o.torch [x, y, k] (the stool; S = its bulb), o.spot [cx, cy, r], o.R / o.H the hat, o.ax its axis ("side", "tip", a vector,
+// or o.turn u: side -> tip), o.basil {x, y, h, flip, poses, jump, look} holds the stick, o.card [x, y, k, rot], o.floor, o.cast (drawn after the
+// hat: the others), o.beamOff (no torch beam wedge). Returns the svg; o.out gets { S, M, g, paw } for the caller.
+function showSet(t, o = {}) { const [tx, ty, tk] = o.torch || [1700, 1010, .95], S = [tx - 124 * tk, ty - 227 * tk, SZ], sp = o.spot || [860, 520, 400];
+  const M = [S[0] + (sp[0] - S[0]) * SFR, S[1] + (sp[1] - S[1]) * SFR + (o.dy || 0), HZ], R = o.R || 105, H = o.H || 250;
+  const side = sideAxis(M, S, H), tip = V3n(V3s(S, M)), ax = o.turn !== undefined ? axisTurn(side, tip, o.turn) : o.ax === "tip" ? tip : Array.isArray(o.ax) ? o.ax : side;
+  const g = coneG(M, ax, R, H), B = o.basil;
+  const paw = B ? basilPaw(B.x, B.y, B.h, t, B.flip, B.look || 0) : [M[0], M[1] + 400];
+  const dv = V3n([paw[0] - M[0], paw[1] - M[1], 0]), foot = [paw[0] + dv[0] * 30 * (B ? B.h / 500 : 1), paw[1] + dv[1] * 30 * (B ? B.h / 500 : 1)], sw = o.stickW || 12;
+  const pa = projS(S, M), pb = projS(S, [foot[0], foot[1], HZ]);
+  const shadow = `<path d="M${n2(pa[0])} ${n2(pa[1])} L${n2(pb[0])} ${n2(pb[1])}" stroke="${SHC}" stroke-width="${n2(sw / SFR)}" stroke-linecap="round"/>` + `<path d="${polyD(coneShadow(g, S))}" fill="${SHC}"/>`;
+  if (o.out) Object.assign(o.out, { S, M, g, paw });
+  let s = litWall(t, { cx: sp[0], cy: sp[1], r: sp[2], floor: o.floor || 1010, lampX: o.lampX || 200, nolamp: o.nolamp, shadow });
+  if (o.card) s += showCard(...o.card);
+  s += (o.under || "");
+  s += `<path d="M${n2(foot[0])} ${n2(foot[1])} L${n2(M[0])} ${n2(M[1])}" stroke="#7A4A22" stroke-width="${sw}" stroke-linecap="round"/><path d="M${n2(foot[0])} ${n2(foot[1])} L${n2(M[0])} ${n2(M[1])}" stroke="#B07A44" stroke-width="${n2(sw * .4)}" stroke-linecap="round" transform="translate(-${n2(sw * .18)} 0)"/>`;
+  if (B) s += stageCast("basil", B.x, B.y, B.h, t, { flip: B.flip, look: B.look || 0, poses: B.poses || [[0, "sit"]], jump: B.jump || [], noreact: true });
+  s += hatP(t, g, { k: 1 }) + (o.cast || "");
+  if (o.torch !== false) s += (o.beamOff ? "" : beamTo(S, M, R * 1.25)) + torchStool(t, tx, ty, tk, null);
   return s; }
-
-// the hook picture (full frame): the lit wall, the hat big in the front, side-on, its triangle shadow behind it; the question words
-const HOOK = { M: [1180, 720, 520], S: [1180 + 760, 720 + 145, 1900] };   // the bulb level with the round bottom (a clean triangle)
-function hookPic(t) { return nightSet(t, { M: HOOK.M, S: HOOK.S, R: 118, H: 290, fl: 1120, spot: [900, 600, 470], floor: 1010, nolamp: 1, torch: false, standK: 1.3 })
-    + slamV2("CAN A CONE", 120, 104, "#fff", clamp((t + .2) / .3)) + slamV2("MAKE A CIRCLE?", 250, 116, P.sun, clamp((t + .1) / .3)); }
-const hookWords = () => T(960, 96, "CAN A CONE MAKE A CIRCLE?", 64, P.sun, { ls: 3, x: `stroke="${P.ink}" stroke-width="12" stroke-linejoin="round" paint-order="stroke"` });
+// the torch's faint beam in the air: from the bulb to the hat (a circle c, r round the hat), its two tangent lines and the near arc (it stops
+// at the hat: nothing pale is ever drawn over the shadow on the wall)
+function beamTo(S, c, r) { const dx = c[0] - S[0], dy = c[1] - S[1], d = Math.hypot(dx, dy); if (d <= r) return ""; const a = Math.atan2(dy, dx), b = Math.asin(r / d), L = Math.sqrt(d * d - r * r);
+  const p1 = [S[0] + L * Math.cos(a - b), S[1] + L * Math.sin(a - b)], p2 = [S[0] + L * Math.cos(a + b), S[1] + L * Math.sin(a + b)];
+  return `<path d="M${n2(S[0])} ${n2(S[1])} L${n2(p1[0])} ${n2(p1[1])} A${n2(r)} ${n2(r)} 0 0 0 ${n2(p2[0])} ${n2(p2[1])}Z" fill="#FFF3C0" opacity=".09"/>`; }
+// the trio at the wall (the welcome, the ZOOM IN! wide, POP! back, tell someone at home): Basil holds the hat up, Momo at the left edge of the
+// light, Pip by his torch at the right. o.turn / o.ax the hat; o.bj Basil's hops; o.mp / o.pp the others' poses
+const WALL = { torch: [1560, 990, .72], spot: [760, 430, 300], R: 72, H: 172, floor: 935, card: [1290, 420, .62, 4] };
+function wallWide(t, o = {}) { return showSet(t, { ...WALL, turn: o.turn, ax: o.ax, basil: { x: 600, y: 1000, h: 330, poses: [[0, "sit"]], jump: o.bj || [] },
+    cast: stageCast("momo", o.mx || 210, 1000, 330, t, { poses: o.mp || [[0, "sit"]], look: 3, ...(o.mo || {}) }) + stageCast("pip", o.px || 1760, 1000, 320, t, { flip: true, look: -3, poses: o.pp || [[0, "sit"]], ...(o.po || {}) }) }); }
+const HAT_W = (() => { const S = [WALL.torch[0] - 124 * WALL.torch[2], WALL.torch[1] - 227 * WALL.torch[2]]; return [S[0] + (WALL.spot[0] - S[0]) * SFR, S[1] + (WALL.spot[1] - S[1]) * SFR, HZ]; })();
+// the first frame (shot 1, INS): the show big; CAN A CONE MAKE A CIRCLE? and TA-DA! from frame 0
+const SHOW1 = { torch: [1720, 1015, .95], spot: [880, 540, 400], R: 105, H: 250, floor: 1030, card: [1660, 560, .74, 5], basil: { x: 470, y: 1085, h: 560 } };
+const hookBig = (t) => slamV2("CAN A CONE", 92, 88, "#fff", clamp((t + .25) / .3)) + slamV2("MAKE A CIRCLE?", 196, 100, P.sun, clamp((t + .15) / .3));
+const hookWords = () => T(960, 82, "CAN A CONE MAKE A CIRCLE?", 64, P.sun, { ls: 3, x: `stroke="${P.ink}" stroke-width="12" stroke-linejoin="round" paint-order="stroke"` });
 // a close-up's wall: a triangle (or another) shadow on the lit wall, the hat itself out of the frame (nearer the camera)
 const cuWall = (t, cx, cy, kind = "up", k = .95, o = {}) => litWall(t, { cx, cy, r: o.r || 430, floor: o.floor || 1000, lampX: o.lampX || 1250, shadow: stdShadow(kind, cx + (o.dx || 0), cy + (o.dy || 0), k).svg });
 
 const SH_OPEN = () => [
-  /* 1 INSERT, THE HOOK (0:00): the hat side-on in the torch light, its triangle shadow; CAN A CONE MAKE A CIRCLE? */
-  { t0: 0, kind: "INS", subj: ["hook-hat"], scene: "hook", label: "INSERT: the hook: the party hat side-on in the torch light, a triangle shadow on the wall, CAN A CONE MAKE A CIRCLE?",
-    render: (t) => hookPic(t) + say("h001", 1500, 420, t, { maxW: 520 }) + LOGO(t) },
-  /* 2 WIDE: the void deck at night, the trio at the wall, Pip by his torch, Momo by the hat, the triangle shadow on the wall */
-  { t0: gapCut("h001", "h002"), kind: "WIDE", subj: ["basil", "momo", "pip"], scene: "hook", label: "WIDE: the trio at the lit wall at night, Pip's torch, Momo by the hat, its triangle shadow",
-    render: (t) => wallWide(t, { bp: [[0, "thinking"]], mp: [[0, "pointing"]], pp: [[0, "sit"]] }) + hookWords() + say("h002", 600, 330, t, { maxW: 560 }) + LOGO(t) },
-  /* 3 CLOSE-UP: Basil, arms crossed, sure of himself: "A triangle is a triangle. Easy." */
-  { t0: gapCut("h002", "p001"), kind: "CU", subj: ["basil", "triangle-shadow"], scene: "hook", label: "CLOSE-UP: Basil, arms crossed: a triangle is a triangle. Easy.",
-    render: (t) => cuWall(t, 620, 470, "up", 1.15) + stageCast("basil", 1330, 1330, 1120, t, { flip: true, look: -2, poses: [[0, "arms_crossed"]] }) + say("p001", 900, 150, t, { maxW: 560 }) + LOGO(t) },
-  /* 4 CLOSE-UP: Pip, thinking, by his torch: "Um... unless we turn it?" */
-  { t0: gapCut("p001", "p002"), kind: "CU", subj: ["pip"], scene: "hook", label: "CLOSE-UP: Pip, thinking, by his torch: unless we turn it?",
+  /* 1 INSERT, THE COLD OPEN'S FIRST FRAME (0:00): Basil's shadow show: the hat side-on on its stick in the torch light, the triangle
+     "mountain" on the wall, the BASIL'S SHADOW SHOW card; CAN A CONE MAKE A CIRCLE? and TA-DA! from frame 0 (a fanfare) */
+  { t0: 0, kind: "INS", subj: ["show", "basil"], scene: "hook", label: "INSERT (the first frame): Basil's shadow show: the hat side-on on its stick in the torch light, a triangle mountain on the wall, BASIL'S SHADOW SHOW, CAN A CONE MAKE A CIRCLE?, TA-DA!",
+    render: (t) => showSet(t, { ...SHOW1, nolamp: 1, basil: { ...SHOW1.basil, jump: [[MK("otada") - .1, 16]] } }) + hookBig(t)
+      + sfxWord(t, -.12, 1350, 395, "TA-DA!", { size: 84, d: 2.4, rot: 7 }) + sfxWord(t, MK("otada") - .05, 1350, 395, "TA-DA!", { size: 84, d: 1.0, rot: 7 })
+      + say("o001", 330, 420, t, { maxW: 520 }) + LOGO(t) },
+  /* 2 WIDE: Momo and Pip have come in at the edge of the light (a cut: no walk or run poses); Basil beaming beside his mountain */
+  { t0: gapCut("o001", "o002"), kind: "WIDE", subj: ["basil", "momo", "pip", "show"], scene: "hook", label: "WIDE: Momo and Pip have come in at the edge of the light; Basil and his triangle mountain on the wall",
+    render: (t) => wallWide(t, { mp: [[0, "sit"], [LB("o002") + .1, "pointing"]], pp: [[0, "surprised"]] }) + hookWords() + say("o002", 420, 560, t, { maxW: 520 }) + LOGO(t) },
+  /* 3 CLOSE-UP: Pip, happy, nodding at the mountain (goggles whole): "Ooh, a pointy mountain! A cone's shadow is always pointy." */
+  { t0: gapCut("o002", "o003"), kind: "CU", subj: ["pip"], scene: "hook", label: "CLOSE-UP: Pip, happy, nodding at the mountain: a cone's shadow is always pointy",
     render: (t) => cuWall(t, 1300, 440, "up", 1.05, { lampX: 200 }) + TF(1880, 1060, 1.35, `<g transform="rotate(26) scale(-1 1)">${torchP(t, { on: 1 })}</g>`)
-      + stageCast("pip", 560, 1400, 1180, t, { look: 3, poses: [[0, "thinking"]] }) + say("p002", 1300, 860, t, { maxW: 600 }) + LOGO(t) },
-  /* 5 WIDE (the welcome opens on its wide): the trio at the lit wall, the torch on (waves that move); SHAPE pops */
-  { t0: SCN.welcome.t0, kind: "WIDE", subj: ["basil", "momo", "pip"], scene: "welcome", label: "WIDE: welcome: the trio at the wall at night, the torch on (SHAPE pops)",
-    render: (t) => { const w0 = LA("h003") + .05; return wallWide(t, { bp: [[0, "sit"], ...waveOnce(w0 + .5)], mp: [[0, "sit"], ...waveOnce(w0)], pp: [[0, "sit"], ...waveOnce(w0 + 1.0)] }) + LOGO(t); } },
+      + stageCast("pip", 560, 1400, 1180, t, { look: 3, poses: [[0, "sit"], [LB("o003") + .1, "pointing"]], jump: [[LA("o003") + .25, 10], [MK("opointy") + .05, 10], [LB("o003") - .5, 8]] }) + say("o003", 1300, 860, t, { maxW: 600 }) + LOGO(t) },
+  /* 4 CLOSE-UP: Momo (painted think pose), puzzled: "Only triangles? How will you make a round moon?" */
+  { t0: gapCut("o003", "o004"), kind: "CU", subj: ["momo"], scene: "hook", label: "CLOSE-UP: Momo, puzzled (think pose): how will you make a round moon?",
+    render: (t) => cuWall(t, 600, 450, "up", 1.1) + stageCast("momo", 1320, 1380, 1150, t, { flip: true, look: -2, poses: [[0, "thinking"]] }) + say("o004", 640, 900, t, { maxW: 600 }) + LOGO(t) },
+  /* 5 WIDE (the welcome): the trio at the wall, the triangle mountain still on it, the torch on its stool; Heart arrives: SHAPE pops */
+  { t0: SCN.welcome.t0, kind: "WIDE", subj: ["basil", "momo", "pip", "show"], scene: "welcome", label: "WIDE: Heart arrives: the trio at the wall, the triangle mountain still on it (SHAPE pops)",
+    render: (t) => { const w0 = LA("h004") + .05; return wallWide(t, { mx: 300, px: 1700, bj: [[w0 + .4, 14], [MK("hinv"), 12]], mp: [[0, "sit"], ...waveOnce(w0)], pp: [[0, "sit"], ...waveOnce(w0 + .5), [MK("hinv") - .1, "pointing"]] }) + LOGO(t); } },
 ];
 /* ================================================================ THE PICK, THE LOCK-IN, THE PICKS (the score bar appears here) ================================================================ */
 // the three cards (P4 EP3's readable card design): 1 A TRIANGLE, 2 A CIRCLE, 3 A TINY DOT (ep17art.js cardPic17)
@@ -79,19 +124,21 @@ const cards3 = (t, xs, y, k, o = {}) => [1, 2, 3].map((n) => { const ti = o.tin 
   return TF(xs[n - 1], y, kk, x2fixCard(t, n, { glow: o.glow ? o.glow(n) : 0, stamp: o.stamp ? o.stamp(n) : null, note: o.note ? o.note(n) : null })); }).join("");
 const stageQ = (t, txt) => DHUD(T(tw(txt, 50, 700) > 900 ? 880 : 960, 70, txt, tw(txt, 50, 700) > 900 ? 42 : 50, "#fff", { ls: 2, x: `stroke="${P.ink}" stroke-width="10" stroke-linejoin="round" paint-order="stroke"` }));
 const QTXT = "Tip to the torch: what shape is the shadow?";
-// 7: Momo turns the hat on its stand so its tip points at the torch (off the frame at the right); the wall behind hidden by a big "?" panel
-const PICK_M = [1060, 560, 300], PICK_S = [2050, 760, 1300];
-function shotTurn(t) { const u = (t - MK("ptip") + 1.4) / 1.3, ax = axisTurn([0, -1, 0], V3n(V3s(PICK_S, PICK_M)), u), sp = [800, 470, 470];
-  const panel = `<g filter="url(#drop)"><rect x="${sp[0] - 330}" y="${sp[1] - 300}" width="660" height="600" rx="40" fill="#3B2F7A" stroke="#fff" stroke-width="10"/></g>` + T(sp[0], sp[1] + 110, "?", 340, P.sun, { x: `stroke="${P.ink}" stroke-width="18" stroke-linejoin="round" paint-order="stroke"` });
-  return nightSet(t, { M: PICK_M, S: PICK_S, ax, R: 110, H: 260, fl: 1010, spot: sp, floor: 900, torch: false, noShadow: true, extraWall: panel, lampX: 1300 })
-    + `<path d="M1920 640 L1180 520 L1180 640Z" fill="#FFF3C0" opacity=".1"/>`
-    + stageCast("momo", 1560, 1200, 780, t, { flip: true, look: -2, poses: [[0, "pointing"], [LB("l102") + .2, "thinking"]] }) + HUD(t); }
+// 7: Basil turns the hat on its puppet stick so its tip points at the torch (off the frame at the left, its faint beam coming in); the wall
+// behind hidden by a big "?" panel (no shadow shown). Basil at the right, outside the beam, the stick's foot in his paw
+const PICK = { S: [-150, 780, 1300], M: [820, 560, 300], R: 110, H: 260, B: { x: 1480, y: 1180, h: 700 } };
+function shotTurn(t) { const u = (t - MK("ptip") + 1.4) / 1.3, side = sideAxis(PICK.M, PICK.S, PICK.H), tip = V3n(V3s(PICK.S, PICK.M)), g = coneG(PICK.M, axisTurn(side, tip, u), PICK.R, PICK.H), sp = [900, 470, 470];
+  const panel = `<g filter="url(#drop)"><rect x="${sp[0] - 330}" y="${sp[1] - 300}" width="660" height="600" rx="40" fill="#3B2F7A" stroke="#fff" stroke-width="10"/></g>` + T(sp[0] + 150, sp[1] + 110, "?", 340, P.sun, { x: `stroke="${P.ink}" stroke-width="18" stroke-linejoin="round" paint-order="stroke"` });
+  const paw = basilPaw(PICK.B.x, PICK.B.y, PICK.B.h, t, true, -2), dv = V3n([paw[0] - PICK.M[0], paw[1] - PICK.M[1], 0]), ft = [paw[0] + dv[0] * 45, paw[1] + dv[1] * 45];
+  return litWall(t, { cx: sp[0], cy: sp[1], r: sp[2], floor: 900, lampX: 1300 }) + panel + beamTo(PICK.S, PICK.M, PICK.R * 1.25)
+    + `<path d="M${n2(ft[0])} ${n2(ft[1])} L${n2(PICK.M[0])} ${n2(PICK.M[1])}" stroke="#7A4A22" stroke-width="16" stroke-linecap="round"/><path d="M${n2(ft[0])} ${n2(ft[1])} L${n2(PICK.M[0])} ${n2(PICK.M[1])}" stroke="#B07A44" stroke-width="6" stroke-linecap="round" transform="translate(-3 0)"/>`
+    + stageCast("basil", PICK.B.x, PICK.B.y, PICK.B.h, t, { flip: true, look: -2, poses: [[0, "sit"]], noreact: true }) + hatP(t, g, { k: 1 }) + HUD(t); }
 const SH_PICK = () => [
   /* 6 WIDE (the pick opens on its wide): the trio on the game stage; the score bar appears */
   { t0: SCN.pick.t0, kind: "WIDE", subj: ["basil", "momo", "pip"], scene: "pick", label: "WIDE: the game stage, the trio (the score bar appears)",
     render: (t) => bg("stage") + stageQ(t, "THE BIG QUESTION") + stageCast("momo", 560, 1040, 400, t, { poses: [[0, "thinking"]], look: 3 }) + stageCast("pip", 960, 1040, 390, t, { poses: [[0, "thinking"]] }) + stageCast("basil", 1360, 1040, 400, t, { flip: true, poses: [[0, "thinking"]], look: -3 }) + HUD(t) },
-  /* 7 MEDIUM: Momo turns the hat so its tip points at the torch; the wall behind hidden by a "?" panel (no shadow shown) */
-  { t0: gapCut("l101", "l102"), kind: "MED", subj: ["momo", "hat"], scene: "pick", label: "MEDIUM: Momo turns the hat, tip to the torch; the wall hidden by a ? panel",
+  /* 7 MEDIUM: Basil turns the hat on its stick so its tip points at the torch; the wall behind hidden by a "?" panel (no shadow shown) */
+  { t0: gapCut("l101", "l102"), kind: "MED", subj: ["basil", "hat"], scene: "pick", label: "MEDIUM: Basil turns the hat on its stick, tip to the torch; the wall hidden by a ? panel",
     render: (t) => shotTurn(t) },
   /* 8 INSERT: the three cards in a row; each lights up as Heart names it */
   { t0: gapCut("l102", "l103"), kind: "INS", subj: ["cards"], scene: "pick", label: "INSERT: the three cards (1 A TRIANGLE, 2 A CIRCLE, 3 A TINY DOT), each lit as named",

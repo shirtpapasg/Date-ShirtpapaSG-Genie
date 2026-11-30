@@ -8,10 +8,11 @@
 // NOTHING OF THE PICK'S ANSWER BEFORE THE RIDE: the zoom turns the hat BOTTOM to the light (never tip on); the ride shows the tip.
 // Every shadow is the projection from the bulb (ep17art.js). Camera moves: the two of the episode (the ZOOM IN! dive onto the hat, the
 // shrink onto the rays at the bulb).
+const TRS = "warp";   // the SHRINK / POP! transition style (../transitions.js; the teacher's pick, 30 Nov)
 const chip = (t, t0, x, y, txt, size = 50, fill = P.sun, ink = P.ink) => t < t0 ? "" : LAB(TF(x, y, spring(t, t0, .4), tpill(0, 0, txt, size, fill, ink, { w: 700 })));
 const divider = `<path d="M960 170 V1000" stroke="${P.ink}" stroke-width="4" stroke-dasharray="12 14" opacity=".35"/>`;
 // the zoom scene's wide: the trio at the lit wall, Pip's torch on, the hat side-on and its triangle shadow
-function wallSrc(t, o = {}) { return wallWide(t, { mp: o.mp || [[0, "pointing"]], bp: o.bp || [[0, "thinking"]], pp: o.pp || [[0, "pointing"]] }); }
+function wallSrc(t, o = {}) { return wallWide(t, { mp: o.mp || [[0, "pointing"]], pp: o.pp || [[0, "pointing"]] }); }   // v4: Basil holds the hat up on its stick
 const zoomPt = () => [HAT_W[0], HAT_W[1] - 20];   // the ZOOM IN! dive: onto the hat (clear of every face)
 
 // THE ZOOM IN! RIG (the side view, ep17art.js rig17): the bulb at (330, 560); the hat upright, its round bottom level with the bulb (so its
@@ -87,9 +88,9 @@ function shotOnRays(t) { const beam = (a, h) => `<g transform="translate(${OR_B[
 const BK_G = coneG([1330, 560, 0], [-1, 0, 0], 290, 560);
 function shotBonk(t) { const hit = gapCut("r102", "r103") + .4, sil = coneSil(BK_G), hb = hitCone(sil, [-60, 440], [2000, 440]), hp = hitCone(sil, [-60, 690], [2000, 690]);
   const L = (x) => lerp(-60, x, clamp((t - hit + .7) / .7));
-  let s = `<rect width="1920" height="1080" fill="#1B1F48"/>` + hatP(t, BK_G, {}) + beamP(t, -60, L(hb[0]), 440, 38, { speed: 900 }) + beamP(t, -60, L(hp[0]), 690, 38, { speed: 900 });
+  let s = `<rect width="1920" height="1080" fill="#4A2A78"/><circle cx="1330" cy="560" r="520" fill="#6A3D9A" opacity=".55"/>` + hatP(t, BK_G, {}) + beamP(t, -60, L(hb[0]), 440, 38, { speed: 900 }) + beamP(t, -60, L(hp[0]), 690, 38, { speed: 900 });
   if (t >= hit) for (const h of [hb, hp]) s += `<circle cx="${n2(h[0])}" cy="${n2(h[1])}" r="${n2(60 * (1 - clamp((t - hit) / .6)) + 24)}" fill="#FFF3C0" opacity="${n2(.8 - .5 * clamp((t - hit) / .6))}"/>`;
-  return s + stageCast("basil", hb[0] - 190, 440 + 14, 280, t, { look: 3, poses: [[0, "surprised"], ...waveOnce(LB("r103") + .1)] }) + stageCast("pip", hp[0] - 300, 690 + 14, 250, t, { look: 3, poses: [[0, "surprised"]] })
+  return s + stageCast("basil", hb[0] - 190, 440 + 14, 280, t, { look: 3, poses: [[0, "surprised"], ...waveOnce(LB("r103") + .1)] }) + stageCast("pip", hp[0] - 440, 690 + 14, 250, t, { look: 3, poses: [[0, "surprised"]] })
     + sfxWord(t, hit + .05, 1470, 890, "BONK!", { size: 76, d: .9, rot: 8 }) + say("r103", 460, 200, t, { maxW: 520 }); }
 // 27 WIDE: the side view: rays all round the tip land on the sloping sides and stop there (sparks); only the edge rays go on to the wall
 const RING = { bx: 260, by: 540, g: coneG([1000, 540, 0], [-1, 0, 0], 170, 400), sx: 1640, fl: 980, scrH: 900, scrY: 90, scrW: 150, wz: 200, scrS: 50, wall: 1 };
@@ -108,24 +109,30 @@ function shotCircleWall(t) { const t0 = gapCut("r105", "r106");
   return rig17(t, { ...RIDE, bgc: "#22184A", outer: [.02, .98], trace: clamp((t - MK("rcircle") + .2) / .9) })
     + chip(t, MK("rpast") - .2, 760, 1010, "only rays PAST THE ROUND EDGE", 48, "#fff", "#1F5FD0") + chip(t, MK("rcircle") - .1, 1330, 170, "a CIRCLE", 56, P.sun); }
 // 30 MED: back to size at the void deck wall: the hat tip to Pip's torch, its round shadow on the wall; POP!
-function shotPopBack(t) { const p = MK("pop") + .05;
-  return nightSet(t, { M: HAT_W, ax: hatAxis("tip", HAT_W, NS.S), spot: [860, 520, 420] })
-    + stageCast("basil", 300, 1060, 380, t, { poses: [[0, "surprised"]], look: 3 })
-    + stageCast("momo", 1250, 1060, 370, t, { flip: true, look: -3, poses: [[0, "pointing"]] })
-    + stageCast("pip", 640, 1060, 360, t, { look: 3, achieved: true, poses: [[0, "pointing"], [LB("r107") + .1, "cheer"], [LB("r107") + 1.2, "sit"]], jump: [[gapCut("r106", "r107") + .1, 16]] })
-    + say("r107", 1450, 330, t, { maxW: 480 }) + sfxWord(t, p, 400, 330, "POP!", { size: 100, d: .9 }); }
+// 30 MED (the small world, v4 + the kit): the trio small at the wall by the round shadow (Momo landed there; Pip and Basil slid down off
+// the hat's sides to join him); Pip: "A circle! Not a dot! POP!" (the kit's POP! back follows his "POP!")
+function shotTrioWall(t) { const sh = stdShadow("tip", 700, 470, 1.5), gy = 800;
+  const glow = (x) => `<ellipse cx="${n2(x)}" cy="${n2(gy + 4)}" rx="90" ry="16" fill="#FFF8D0" opacity=".55"/>`;
+  return litWall(t, { cx: 760, cy: 500, r: 620, floor: 1080, nolamp: 1, shadow: sh.svg }) + glow(1100) + glow(1400) + glow(1700)
+    + stageCast("momo", 1100, gy, 300, t, { flip: true, look: -2, poses: [[0, "pointing"]] })
+    + stageCast("pip", 1400, gy, 290, t, { flip: true, look: -2, achieved: true, poses: [[0, "pointing"], [LB("r107") + .05, "cheer"]], jump: [[LA("r107") + .1, 14]] })
+    + stageCast("basil", 1700, gy, 305, t, { flip: true, look: -2, poses: [[0, "surprised"]] }); }
+// 31 WIDE (the POP! back's destination): back to size at the void deck wall: Basil holds the hat up on its stick, tip to the torch, its
+// round shadow on the wall; Momo and Pip at full size (the kit lands them)
+const popDst = (t) => wallWide(t, { ax: "tip", mp: [[0, "pointing"]], pp: [[0, "cheer"], [MK("popmove") + TRX.dur(TRS, "pop") + .6, "sit"]], po: { achieved: true } });
 
 const SH_RIDE = () => [
   /* 24 WIDE (the ride opens on its wide): the torch, the hat tip on and the wall from the side; the trio (Heart: shrink!) */
   { t0: SCN.ride.t0, kind: "WIDE", subj: ["basil", "momo", "pip", "rig"], scene: "ride", label: "WIDE: the torch, the hat tip on and the wall from the side, the rays; the trio (Heart: shrink!)", away: 1, render: (t) => shotRideWide(t) + HUD(t) },
-  /* MOVE 2 of 2: SHRINK! onto the rays at the bulb */
-  { t0: MK("shrinkmove") - .05, kind: "MOVE", subj: ["rays"], scene: "ride", label: "MOVE 2/2: SHRINK! onto the light rays at the bulb",
-    render: (t) => { const u = clamp((t - MK("shrinkmove") + .05) / .85), [lx, ly] = rayPt(), t1 = MK("shrinkmove") + .9;
-      return zoomThrough(u, lx, ly, shotRideWide(t), shotOnRays(t1)) + sfxWord(t, MK("shrinkmove") + .02, 1480, 800, "SHRINK!", { size: 100, d: .8, rot: -8 }) + HUD(t); } },
-  { t0: MK("shrinkmove") + .85, kind: "MED", subj: ["momo", "pip", "basil"], scene: "ride", label: "MEDIUM: the trio on three rays, the hat's tip ahead", away: 1, render: (t) => shotOnRays(t) + say("r102", 620, 150, t, { maxW: 640 }) + HUD(t) },
+  /* MOVE 2 of 2: SHRINK! in (the transition kit, ../transitions.js: the trio shrink and dive into the light rays at the bulb) */
+  TRX.shot("shrink", TRS, MK("shrinkmove"), { src: shotRideWide, dst: shotOnRays, at: rayPt(), scene: "ride", label: `MOVE 2/2: SHRINK! in (${TRX.name(TRS)}): the trio dive into the light rays at the bulb` }),
+  { t0: MK("shrinkmove") + TRX.dur(TRS, "shrink"), kind: "MED", subj: ["momo", "pip", "basil"], scene: "ride", label: "MEDIUM: the trio on three rays, the hat's tip ahead", away: 1, render: (t) => shotOnRays(t) + say("r102", 620, 150, t, { maxW: 640 }) + HUD(t) },
   { t0: gapCut("r102", "r103"), kind: "TWO", subj: ["basil", "pip"], scene: "ride", label: "TWO-SHOT: Basil's and Pip's rays land on the sloping sides (BONK!)", away: 1, render: (t) => shotBonk(t) + HUD(t) },
   { t0: gapCut("r103", "r104"), kind: "WIDE", subj: ["ring-of-rays"], scene: "ride", label: "WIDE: rays all round the tip stop on the hat's sides; only the edge rays reach the wall", away: 1, render: (t) => shotRing(t) + HUD(t) },
   { t0: gapCut("r104", "r105"), kind: "WIDE", subj: ["land", "momo"], scene: "ride", label: "WIDE: Momo lands on the wall just outside the round shadow (DING!)", away: 1, render: (t) => shotLand(t) + HUD(t) },
   { t0: gapCut("r105", "r106"), kind: "WIDE", subj: ["circle-wall"], scene: "ride", label: "WIDE: only rays past the round edge reach the wall; the round shadow traced", away: 1, render: (t) => shotCircleWall(t) + HUD(t) },
-  { t0: gapCut("r106", "r107"), kind: "MED", subj: ["momo", "basil", "pip"], scene: "ride", label: "MEDIUM: back to size by the round shadow (POP!)", away: 1, render: (t) => shotPopBack(t) + HUD(t) },
+  { t0: gapCut("r106", "r107"), kind: "MED", subj: ["momo", "basil", "pip", "small-wall"], scene: "ride", label: "MEDIUM: the trio small at the wall by the round shadow; Pip: A circle! Not a dot! POP!", away: 1, render: (t) => shotTrioWall(t) + say("r107", 1400, 330, t, { maxW: 520 }) + HUD(t) },
+  /* the POP! back (the kit; still framings, not a camera move): the riders burst out at full size at the wall */
+  TRX.shot("pop", TRS, MK("popmove"), { src: shotTrioWall, dst: popDst, scene: "ride", label: `INSERT: POP! back (${TRX.name(TRS)}): the trio burst out at full size at the void deck wall` }),
+  { t0: MK("popmove") + TRX.dur(TRS, "pop"), kind: "WIDE", subj: ["momo", "basil", "pip", "show"], scene: "ride", label: "WIDE: back to size at the wall, Basil's hat tip to the torch, its round shadow", away: 1, render: (t) => popDst(t) + HUD(t) },
 ];

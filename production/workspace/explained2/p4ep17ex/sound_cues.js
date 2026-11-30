@@ -1,6 +1,6 @@
 // sound_cues.js: P4 EP17 Explained "Shape of Shadows" (30 Nov 2026), built on P4 EP16's. Runs in the page; dump_cues.js -> cues_p1.json -> song.js.
 // The ORIGINAL series music, as P4 EP4 Explained (the P4 Scoop Parade family; never Kampong Walk), one bar clock, ducked under every voice:
-//   theme (help-desk voicing): the hook, the welcome, the pick, the picks, the answer · lite: ZOOM IN!, side by side, the spot the mistake
+//   theme (help-desk voicing): the cold open, the welcome, the pick, the picks, the answer, the payoff · lite: ZOOM IN!, side by side, the spot the mistake
 //   · the micro-world pad ALONE: the ride · silence: the lock-in and the arms-crossed ring (ticks, the bell, LOCKED IN!) · calm: the close
 //   · the BLAST on "Now you know!"
 // Comic sounds on the humour bus, each in a gap or on its sound-word, never on a word; label pops and red traces / rays are soft markers.
@@ -15,8 +15,9 @@ window.CUES = (() => { const ev = [], E = (t, k, v) => { if (isFinite(t)) ev.pus
   add("theme", S.picks.t0 + .1, S.picks.t1 + .2); add("lite", S.zoom.t0 + .1, S.ride.t0 - .2); add("wonder", S.ride.t0 + .2, S.side.t0 - .2);
   add("lite", S.side.t0 + .3, mk("ring0s") - .4); add("lite", mk("bells") + .8, S.spot.t1 + .2);
   add("theme", S.answer.t0 + .1, S.home.t1 + .2); add("calm", S.kwrecap.t0, S.nyk.t0 + 3);
-  // ---- the hook: the slam; Basil's sure "Easy." (a rimshot); Pip's "unless we turn it?" (hmm)
-  E(.05, "slam", 0); E(B("h001") + .1, "flutter"); E(B("p001") + .05, "rimshot"); E(B("p002") + .1, "hmm");
+  // ---- the cold open (v4): TA-DA! from the first frame (the fanfare under Basil's first words); Pip's "always pointy" (a rimshot); Momo's
+  //      "round moon?" (hmm); Heart arrives (a soft pop)
+  E(.02, "tadaa"); E(B("o003") + .05, "rimshot"); E(B("o004") + .1, "hmm"); E(SCN.welcome.t0 + .05, "softpop", 1);
   // ---- the pick: the hat turns (a whoosh); the cards pop; the lock-in (silent but for the ticks, the bell and the stamp); the picks
   E(mk("ptip") - 1.35, "whoosh"); ["c1", "c2", "c3"].forEach((k, i) => E(mk(k) - .1, "cardpop", i));
   ring(mk("ring0"), mk("bell") - mk("ring0")); E(mk("bell"), "bell"); E(mk("bell") + .05, "stamp");
@@ -30,11 +31,11 @@ window.CUES = (() => { const ev = [], E = (t, k, v) => { if (isFinite(t)) ev.pus
   E(B("z107") + .1, "flump"); E(gapCut("z107", "z108") + .4, "whoosh"); E(mk("zturn") - .2, "tagpop", 1); E(mk("zchange") - .2, "tagpop", 2);
   // ---- the ride (move 2): SHRINK! onto the rays; the tip ahead; BONK! two rays land on the sloping sides; the ring of stopped rays (markers);
   //      DING! on the wall; only the rays past the round edge; the circle traced; POP! back to size
-  E(mk("shrinkmove") - .02, "shrink"); E(mk("shrinkmove") + .05, "bloop"); E(mk("rsmall") - .2, "softpop", 1);
+  { const c = TRX.cue("shrink", TRS, mk("shrinkmove")); E(c.t, c.k); } /* the transition kit's SHRINK IN sound */ E(mk("rsmall") - .2, "softpop", 1);
   E(gapCut("r102", "r103") + .4, "bonk"); E(B("r103") + .1, "flump");
   for (let i = 0; i < 4; i++) E(gapCut("r103", "r104") + .2 + i * .3, "marker"); E(mk("rround") - .2, "softpop", 1); E(mk("rblocked") - .2, "tagpop", 2);
   E(gapCut("r104", "r105") + .25, "bellting"); E(mk("rpast") - .2, "softpop", 1); E(mk("rcircle") - .2, "marker"); E(mk("rcircle") - .1, "tagpop", 2);
-  E(gapCut("r106", "r107") + .1, "flump"); E(mk("pop") + .05, "bloop", 1); E(mk("pop") + .15, "boing");
+  E(gapCut("r106", "r107") + .1, "flump"); { const c = TRX.cue("pop", TRS, mk("popmove")); E(c.t, c.k); } /* the kit's POP! BACK sound (after Pip's voiced "POP!") */
   // ---- side by side: the three panels pop and their shadows are traced; the balls; the lawn (the Sun); morning | late afternoon; noon; the
   //      Sun moving across the sky; the sundial
   [0, 1, 2].forEach((i) => { E(S.side.t0 + .2 + i * .5, "softpop", i); E(S.side.t0 + 1.0 + i * .85, "marker"); });
@@ -49,8 +50,10 @@ window.CUES = (() => { const ev = [], E = (t, k, v) => { if (isFinite(t)) ev.pus
   ring(mk("ring0s"), mk("bells") - mk("ring0s")); E(mk("bells"), "bell"); E(mk("bells") + .05, "stamp");
   E(mk("strike") - .1, "marker"); E(mk("fixw") - .1, "marker"); E(mk("fixw") + .9, "bellting");
   E(B("n105") + .1, "sadtrombone"); E(A("n106") - .3, "paper"); E(mk("coin1") - .05, "coin");
-  // ---- the answer: the card 2 stamp; the rig (the round bottom, the circle traced); the coin; Pip's oops then grin; Basil's "I'll allow it" (a rimshot)
-  E(mk("two") + .1, "stamp"); E(mk("atip") - .2, "softpop", 1); E(mk("ablocks") - .2, "marker"); E(mk("coin") - .05, "coin"); E(B("a104") + .1, "cheerhit"); E(B("a105") + .05, "rimshot");
+  // ---- the answer: the card 2 stamp; the rig (the round bottom, the circle traced); the coin; Basil's "I'll allow it" (a rimshot); Pip's oops then grin
+  E(mk("two") + .1, "stamp"); E(mk("atip") - .2, "softpop", 1); E(mk("ablocks") - .2, "marker"); E(mk("coin") - .05, "coin"); E(B("a105") + .05, "rimshot"); E(B("a104") + .1, "cheerhit");
+  // ---- the payoff (v4): the hat turns (a whoosh), TA-DA! (the fanfare, in the gap before Basil's line), his "A moon!" (a cheer hit)
+  E(mk("yturn"), "whoosh"); E(mk("ytada"), "tadaa"); E(B("y101") + .1, "cheerhit");
   // ---- the Mark Sentence cards (a soft paper sound as each flies in); the close: the read-along chimes, the count-in, the BLAST and confetti
   for (let i = 1; i <= 4; i++) E(mk("card" + i) + .1, "paper");
   for (const k of KW) E(k.t, "term");

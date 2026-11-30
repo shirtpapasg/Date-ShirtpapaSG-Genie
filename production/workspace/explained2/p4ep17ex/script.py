@@ -40,21 +40,21 @@ def card(n, line_id, text):   # a Mark Sentence card (v3): Momo's own "Say it wi
     return [("mark", f"card{n}"), ("wait", .2), ("say", f"m{n}s", M, "Say it with me!", o(pre=.5)), ("wait", .6), ("say", line_id, M, text, o(pre=.2, post=3.0))]
 
 SEQ1 = [
- # ---- 0:00 THE HOOK: the void deck wall at night, the party hat side-on in the torch light, a triangle shadow; CAN A CONE MAKE A CIRCLE?
+ # ---- 0:00 THE COLD OPEN (v4, 30 Nov: replaces the hook, the trio beat and the welcome): Basil's shadow show at the night void deck wall,
+ #      the party hat side-on on its puppet stick in Pip's torch light, a triangle "mountain" on the wall; CAN A CONE MAKE A CIRCLE? and
+ #      TA-DA! from the first frame; Basil says what and why (his wrong idea: a cone only makes triangle shadows); Momo and Pip come in;
+ #      Heart arrives (the welcome + the call to investigate; SHAPE pops on "shape": the first time a key word is said)
  ("scene", "hook"), ("wait", .12),
- ("say", "h001", H, "A party hat makes a triangle shadow.", {"pre": .1, "post": .3, "kw": [["htri", "triangle"]]}),
- ("say", "h002", H, "Can the same hat make a circle?", o(pre=.5, post=.2, kw=[["hcircle", "circle"]])),
- # ---- the quick trio beat (no GLITCH): Basil sure of himself; Pip: unless we turn it?
- ("say", "p001", B, "A triangle is a triangle. Easy.", o(pre=.4, kw=[["easy", "easy"]])),
- ("say", "p002", P, "Um... unless we turn it?", o(pre=.5, post=.5, kw=[["turn0", "turn"]])),
- # ---- WELCOME (SHAPE pops on "shape")
+ ("say", "o001", B, "My shadow show! A cone only makes triangle shadows. TA-DA, a mountain!", {"pre": .2, "post": .3, "kw": [["otada", "ta-da"], ["omount", "mountain"]]}),
+ ("say", "o002", M, "What are you doing, Basil?", o(pre=.5)),
+ ("say", "o003", P, "Ooh, a pointy mountain! A cone's shadow is always pointy.", o(pre=.45, kw=[["opointy", "pointy"]])),
+ ("say", "o004", M, "Only triangles? How will you make a round moon?", o(pre=.45, post=.3, kw=[["omoon", "moon"]])),
  ("scene", "welcome"), ("wait", .2),
- ("say", "h003", H, "I'm Heart, and I'm so happy you're here.", o(pre=.2)),
- ("say", "h004", H, "Let's find out what decides the shape of a shadow.", o(pre=.5, post=2.6, kw=[["kwshape", "shape"]])),
- # ---- the one pick: Momo turns the hat, tip to the torch: 1 a triangle, 2 a circle, 3 a tiny dot
+ ("say", "h004", H, "Hello, I'm Heart! Hmm... what decides the shape of a shadow? Let's investigate!", o(pre=.3, post=1.4, kw=[["kwshape", "shape"], ["hinv", "investigate"]])),
+ # ---- the one pick: Basil turns the hat, tip to the torch: 1 a triangle, 2 a circle, 3 a tiny dot
  ("scene", "pick"), ("wait", .2),
  ("say", "l101", H, "Here's the big question.", o(pre=.2, post=.2)),
- ("say", "l102", H, "Momo turns the hat, so its pointy tip faces the torch.", o(pre=.5, kw=[["ptip", "tip"]])),
+ ("say", "l102", H, "Basil turns the hat, so its pointy tip faces the torch.", o(pre=.5, kw=[["ptip", "tip"]])),
  ("say", "l103", H, "What shape is the shadow now? A triangle, a circle, or a tiny dot?", o(pre=.5, post=.3, kw=[["c1", "triangle"], ["c2", "circle"], ["c3", "dot"]])),
  ("say", "l105", H, "Show me one, two or three fingers!", o(pre=.6, post=.3, kw=[["f1", "one"], ["f2", "two"], ["f3", "three"]])),
  # ---- the lock-in (6.5 s: the ring, the ticks, the bell, LOCKED IN!)
@@ -82,13 +82,14 @@ SEQ1 = [
  #      the sloping sides (BONK!); rays all round the tip are blocked; Momo's ray just misses the round edge (DING!); the shadow is a circle
  ("scene", "ride"), ("wait", .25),
  ("say", "r101", H, "Shrink down, everyone, and ride the light to the pointy tip!", o(pre=.2, post=.4, kw=[["shrink", "shrink"]])),
- ("mark", "shrinkmove"), ("wait", .9),                              # CAMERA MOVE 2 of 2: onto the rays at the bulb
+ ("mark", "shrinkmove"), ("wait", 1.85),                             # CAMERA MOVE 2 of 2: the SHRINK IN of the transition kit (../transitions.js, ../TRANSITIONS.md)
  ("say", "r102", P, "Um... the tip is so small. We'll fly right past it!", o(pre=.4, kw=[["rsmall", "small"]])),
  ("say", "r103", B, "We hit the side of the hat! BONK!", o(pre=.45, post=.3, kw=[["bonk", "bonk"]])),
  ("say", "r104", H, "Rays all round the tip hit the sloping sides, and are blocked.", o(pre=.5, kw=[["rround", "round"], ["rblocked", "blocked"]], **RIDE)),
  ("say", "r105", M, "Mine just missed the round edge! I made it to the wall!", o(pre=.45, kw=[["redge", "edge"], ["rwall", "wall"]])),
  ("say", "r106", H, "Only rays past the round edge reach the wall. The shadow is a circle.", o(pre=.5, kw=[["rpast", "past"], ["rcircle", "circle"]], **RIDE)),
- ("say", "r107", P, "A circle! Not a dot! POP!", o(pre=.45, post=.5, kw=[["pop", "pop"]])),
+ ("say", "r107", P, "A circle! Not a dot! POP!", o(pre=.45, post=.2, kw=[["pop", "pop"]])),   # said small at the wall; his "POP!" cues the kit's POP! back
+ ("mark", "popmove"), ("wait", 1.75 + .9),                          # the POP! BACK (the kit; not a camera move), then the trio at full size at the wall
  # ---- SIDE BY SIDE: one hat, three ways; a ball; outdoors: the Sun low (long shadows), high around noon (the shortest); the opposite side
  #      from the Sun (OPPOSITE pops); a sundial (SUNDIAL pops); then cards 2, 3 and 4
  ("scene", "side"), ("wait", .25),
@@ -115,13 +116,17 @@ SEQ1 = [
  ("say", "n105", M, "Oops. Shortest, not longest!", o(pre=.5)),
  ("say", "n106", P, "Our shadows are shortest around noon, when the Sun is high in the sky.", o(pre=.5, post=.8)),
  ("say", "n107", H, "Crossed your arms? You win a point!", o(pre=.5, post=.4, kw=[["coin1", "point"]])),
- # ---- THE ANSWER: the pick and the score (YOU +1, Momo +1)
+ # ---- THE ANSWER: the pick and the score (YOU +1, Momo +1); v4: Basil (a105) before Pip (a104)
  ("scene", "answer"), ("wait", .25),
  ("say", "a101", H, "So, what shape is the shadow? Number two: a circle!", o(pre=.2, kw=[["two", "two"]])),
  ("say", "a102", H, "The tip faces the light, but the round bottom still blocks it.", o(pre=.6, kw=[["atip", "tip"], ["ablocks", "blocks"]])),
  ("say", "a103", H, "Picked two? You win a point, and so does Momo!", o(pre=.6, kw=[["coin", "point"]])),
- ("say", "a104", P, "Not a dot. The sides block the light too!", o(pre=.5)),
- ("say", "a105", B, "A cone made a circle. I'll allow it.", o(pre=.5, post=1.0, kw=[["allow", "allow"]])),
+ ("say", "a105", B, "A cone made a circle. I'll allow it.", o(pre=.5, kw=[["allow", "allow"]])),     # v4: Basil before Pip (Basil speaks the payoff next)
+ ("say", "a104", P, "Not a dot. The sides block the light too!", o(pre=.5, post=.8)),
+ # ---- THE PAYOFF (v4): back at the night wall: Basil turns the hat on its stick, tip to the torch; the round shadow grows on the wall
+ #      (its true projection all the way), TA-DA! (the fanfare) in the gap; then his line
+ ("scene", "payoff"), ("wait", .3), ("mark", "yturn"), ("wait", 1.5), ("mark", "ytada"),
+ ("say", "y101", B, "So THAT's how! Tip to the torch, and its shadow is round. A moon!", o(pre=.6, post=.9, kw=[["ytip", "tip"], ["yround", "round"], ["ymoon", "moon"]])),
  # ---- THE CLOSE (the P3 ritual)
  ("scene", "home"), ("wait", .2),
  ("say", "c901", H, "Tell someone at home!", o(pre=.2, post=.5)),
