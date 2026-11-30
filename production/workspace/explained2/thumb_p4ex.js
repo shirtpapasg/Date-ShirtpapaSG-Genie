@@ -62,6 +62,11 @@ const P4 = {
     cuts: { syr: `syrHand(1.3, 1000, 380, 1.2, 0) + syrHand(1.3, 1000, 720, 1.2, 0, { water: true })` },
     layers: [{ cut: 'syr', x: 520, y: 300, w: 740, line: '#fff', lw: 8, glow: INK }],
     words: W2('WHICH ONE', 'SQUASHES?', { s1: 108, s2: 128 }) },
+  p4ep10ex: { buddy: 'momo_v2_surprised',
+    bg: { c: ['#D9FFF6', '#1FC9B0', '#0B4F57'], at: [860, 430], rays: .22 },
+    cuts: { rig: `TF(880, 980, 1.25, rigE10(1.3, { read: "?", soft: .3, pumpX: 430 }))` },
+    layers: [{ cut: 'rig', x: 480, y: 300, w: 600, line: '#fff', lw: 8, glow: INK }],
+    words: W2('CAN YOU', 'WEIGH AIR?', { s1: 112, s2: 132 }) },
 };
 const OUT = (ep) => `${ep}/thumb_buddy.jpg`, OLD = (ep) => `${ep}/thumb_ex.jpg`;
 // register each entry with thumb_v2.js under its folder name

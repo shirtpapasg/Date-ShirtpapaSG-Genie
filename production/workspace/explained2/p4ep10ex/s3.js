@@ -119,9 +119,9 @@ const SH_ANSWER = () => [
    (not yet lit) with Heart's line and his "Say it with me!"; each card is its own CARD shot with its own background colour. */
 const MSC = [
   { id: "m103", keys: ["mass", "matter"], bgc: "#2A2266", size: 70 },
-  { id: "m104", keys: ["grams", "kilograms", "balance"], bgc: "#173F55", size: 64, others: 1 },
+  { id: "m104", keys: ["grams", "kilograms", "balance"], bgc: "#2F86A8", size: 64, others: 1 },
   { id: "m105", keys: ["electronic", "balance", "zero"], bgc: "#4A1F4F", size: 64 },
-  { id: "m106", keys: ["air", "has", "mass"], keyAt: [0, 1, 2], bgc: "#1E3A6E", size: 60, others: 1 }];
+  { id: "m106", keys: ["air", "has", "mass"], keyAt: [0, 1, 2], bgc: "#3C9A5F", size: 60, others: 1 }];
 const DISC = "#5CC8B8", MSFOOT = "Primary 4 Science · Cycles · Matter: measuring mass";
 const msT0 = (i) => i === 0 ? gapCut("m102b", "m103", .5) : gapCut(MSC[i - 1].id, MSC[i].id, .5);
 const msDeco = (i, c) => `<rect width="1920" height="1080" fill="${c}"/><g opacity=".18">${[...Array(6)].map((_, j) => `<circle cx="${200 + j * 330}" cy="${n2(540 + 330 * Math.sin(j * 1.9 + i))}" r="${130 + 50 * (j % 3)}" fill="#fff"/>`).join("")}</g>`;
@@ -129,7 +129,7 @@ const msBasil = (t, poses, jump) => `<circle cx="300" cy="700" r="250" fill="${D
 function msShot(t, i) { const m = MSC[i], R = TL.lines[m.id], t0 = msT0(i);
   return msDeco(i, m.bgc) + msBasil(t, [[0, "sit"]], [])
     + LAB(markCard(t, { id: m.id, text: R.text, keys: m.keys, keyAt: m.keyAt, n: `${i + 1} of ${MSC.length}`, t0: t0 - 1, x: 640, y: 210, w: 1120, size: m.size, footer: MSFOOT }))
-    + LAB(T(1200, 985, "Write it this way in your exam.", 42, "#E4DEFF", { w: 600 }))
+    + LAB(T(1200, 985, "Write it this way in your exam.", 42, "#FFF6DA", { w: 600, x: `stroke="${P.ink}" stroke-width="8" stroke-linejoin="round" paint-order="stroke"` }))
     + (m.others ? stageCast("momo", 1600, 1085, 250, t, { flip: true, look: -2, poses: [[0, "sit"]] }) + stageCast("pip", 1780, 1085, 240, t, { flip: true, look: -2, poses: [[0, "sit"]] }) : "") + HUD(t); }
 // 52: the card flies in over the set (1 of 4, not yet lit); Basil pops big into his teal disc at the left: "Say it with me!"
 function msIntro(t) { const S = TL.lines.m102b, t0 = SCN.words.t0, R = TL.lines.m103;

@@ -100,13 +100,13 @@ const BX = { momo: 700, pip: 960, basil: 1220 }, BY = { momo: bFloorAt(700) + 6,
 function shotInBall(t) { return ballInside(t, { air: .45 }) + rideCast(t, BX, BY, 290, { momo: [[0, "surprised"], [LA("r105") + 1.6, "sit"]], pip: [[0, "thinking"]], basil: [[0, "sit"]] })
   + chip(t, MK("already") - .2, 960, 280, "the air already in the ball", 46, "#fff"); }
 function shotPuff(t) { const a = MK("another") - .3;
-  return ballInside(t, { air: .45 + .3 * clamp((t - a) / 1.6), puff: a }) + rideCast(t, { momo: 500, pip: 960, basil: 1420 }, { momo: 1250, pip: 1256, basil: 1250 }, 640, { momo: [[0, "surprised"]], pip: [[0, "surprised"]], basil: [[0, "worried"]] })
+  return ballInside(t, { air: .45 + .3 * clamp((t - a) / 1.6), puff: a }) + `<rect width="1920" height="1080" fill="#FFF6D8" opacity=".38"/>` + rideCast(t, { momo: 500, pip: 960, basil: 1420 }, { momo: 1250, pip: 1256, basil: 1250 }, 640, { momo: [[0, "surprised"]], pip: [[0, "surprised"]], basil: [[0, "worried"]] })
     + sfxWord(t, a + .1, 1400, 270, "PSHHH!", { size: 84, d: 1.0, rot: 6, col: "#BFF3FF" }) + say("r106", 560, 280, t); }
 function shotFirm(t) { const f = MK("adds") - .3, m = MK("hasmass") - .3;
-  return ballInside(t, { air: .8, firm: clamp((t - f) / 1.4) }) + rideCast(t, BX, BY, 290, { momo: [[0, "surprised"]], pip: [[0, "thinking"], [m + .3, "pointing"]], basil: [[0, "thinking"]] })
+  return ballInside(t, { air: .8, firm: clamp((t - f) / 1.4) }) + `<rect width="1920" height="1080" fill="#7A1E06" opacity=".38"/>` + rideCast(t, BX, BY, 290, { momo: [[0, "surprised"]], pip: [[0, "thinking"], [m + .3, "pointing"]], basil: [[0, "thinking"]] })
     + chip(t, f + .2, 960, 260, "MORE AIR", 66) + chip(t, m, 960, 400, "MORE MASS", 66, "#fff", "#9E1328"); }
 function shotBye(t) { const w = LA("r108") + .2;
-  return `<g filter="url(#stB4)">${ballInside(t, { air: .85, firm: 1 })}</g>` + rideCast(t, { momo: 560, pip: 960, basil: 1360 }, { momo: 1240, pip: 1246, basil: 1240 }, 600, { momo: [[0, "sit"], ...waveOnce(w)], pip: [[0, "sit"], ...waveOnce(w + .3)], basil: [[0, "sit"], ...waveOnce(w + .15)] })
+  return `<g filter="url(#stB4)">${ballInside(t, { air: .85, firm: 1 })}</g><rect width="1920" height="1080" fill="#FFE7B0" opacity=".42"/>` + rideCast(t, { momo: 560, pip: 960, basil: 1360 }, { momo: 1240, pip: 1246, basil: 1240 }, 600, { momo: [[0, "sit"], ...waveOnce(w)], pip: [[0, "sit"], ...waveOnce(w + .3)], basil: [[0, "sit"], ...waveOnce(w + .15)] })
     + say("r108", 960, 230, t) + sfxWord(t, MK("pop") + .25, 1440, 560, "POP!", { size: 100, d: .85 }); }
 const SH_RIDE = () => [
   /* 23 WIDE (the ride opens on its wide): the trio at the desk; the pump */
