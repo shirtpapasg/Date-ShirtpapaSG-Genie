@@ -126,9 +126,9 @@ function shotBoth(t) { const d = MK("r38") - .1, lv = clamp((t - d - .3) / .5);
     + riders20(t, [[1160, 984], [1340, 984], [1520, 984]], 220, { mo: { flip: true, look: -3 }, po: { flip: true, look: -3 } })
     + sfxWord(t, d + .1, 960, 160, "DING!", { size: 96, d: 1.2, rot: 6 }); }
 // 29 MED: the heat lines gone; the trio on the cup's floor wave goodbye: "And the heat flow stopped! POP!" (HEAT FLOW pops; the shelf shows)
-function shotBye(t) { const floor = 940;
-  return crossSec(t) + `<rect x="0" y="${floor}" width="1920" height="140" fill="#8E9AA8" stroke="${P.ink}" stroke-width="6"/>`
-    + TF(470, 860, .62, readout20(38, { col: HOTC })) + TF(1450, 860, .62, readout20(38, { col: COLDC }))
+function shotBye(t) { const floor = 940;   // the cold water close (all blue: not the two-colour cross-section of the shot before it), the cup's wall at the left edge
+  return water(t, 0) + steelWall(60, 200) + `<rect x="0" y="${floor}" width="1920" height="140" fill="#7FA8C4" stroke="${P.ink}" stroke-width="6"/>`
+    + TF(1640, 820, .7, readout20(38, { tag: "COLD WATER", col: COLDC }))
     + riders20(t, [[700, floor + 4], [960, floor + 4], [1220, floor + 4]], 300, { mp: [[0, "sit"], ...waveOnce(MK("pop") - .2)], bp: [[0, "sit"], ...waveOnce(MK("pop"))], pp: [[0, "pointing"]] }); }
 // the POP! back's destination: the Help Desk wide, the trio at full size (Momo in front of the desk), Basil with the ice again
 const popDst = (t) => deskWide(t, { momoFront: 1, mx: 1180, bj: [[MK("popmove") + TRX.dur(TRS, "pop") + .1, 16]], mp: [[0, "sit"]], pp2: [[0, "sit"]] });
