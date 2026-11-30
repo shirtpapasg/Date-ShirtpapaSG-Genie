@@ -3,7 +3,9 @@ Built line for line from the build-ready script (vault `Plans/videos/P4-new/p4_e
 big mug and its payoff; the four Mark Sentence cards each alone (card 1 inside the ZOOM IN!); the spot the mistake on Pip's notes; the like
 and subscribe end beat). The teacher: "so far this format is stable. Go ahead and create all the way to episode 10. put them live" (later
 EP15 and on; no review round).
-__RESULT_HEAD__
+**LIVE: https://youtu.be/dWJTNBBCf08** (30 Nov 2026 UTC; public, Made for Kids; both P4 playlists at position 19 after EP18
+hx2xNbC-1EQ; the old no. 19 hWOS74hn6Bk stays live). TheOneApp PR #311 (no. 19 edited in place, `was: 'hWOS74hn6Bk'`, comb 19 = the key
+words): MERGED.
 Copied from `../p4ep18ex/` (the key-word shelf, the P3 Mark Sentence cards, the spot-the-mistake easel / ring / strike, the cold open
 recipe, the subscribe beat, `noitems.js`, the 60 fps `render.js`, the buddy thumbnail entry). Shared files used, not changed:
 `../transitions.js` + `../transitions_sfx.js` (style **"heat", Heat Wave**: the theme map, Heat = P4 EP18-22), `../subscribe_end.js`,
@@ -127,7 +129,18 @@ from the render, `cutsheet_*` two frames per cut (67 cuts) from the final render
 16. **Spelling list: PASS.** Five words, all real key words, every pair already has Heart's clips (`add_spell_clips.py --dry-run`: 10 of
    10 lines have a clip); no sentence holds another form of its word (spell-complete test passes).
 17. **Title: PASS.** "Heat and Temperature: Form of Energy, Gains Heat, Loses Heat | Which Cup Is Hotter? | P4 EP19" (93 characters).
-18. **Upload: PASS (prepared).** A new upload, public, Made for Kids (set by explained_upload.py), both P4 playlists right after the live
+18. **Upload: PASS.** dWJTNBBCf08: A new upload, public, Made for Kids (set by explained_upload.py), both P4 playlists right after the live
    EP18 hx2xNbC-1EQ, chapters in the description (8, every one at least 10 s), the grown-ups line after the first paragraph.
-19. **App: PASS (prepared).** TheOneApp no. 19 edited in place (`was: 'hWOS74hn6Bk'`, eight moments, the old keys moved), comb 19 = the
+19. **App: PASS.** TheOneApp PR #311 (merged): no. 19 edited in place (`was: 'hWOS74hn6Bk'`, eight moments, the old keys moved), comb 19 = the
    five key words; npm test 645 pass, 3 fail (208, 636, 639: as main); the website never deployed.
+
+## Result
+4:47 (287.43 s, 1920x1080, **60 fps**, 17246 frames), 68 staged shots, 2 camera moves. Uploaded 30 Nov 2026 as **dWJTNBBCf08**
+(public, Made for Kids, the buddy thumbnail: Basil, violet-purple burst, WHICH IS HOTTER?), both P4 playlists at position 19 right after
+EP18 hx2xNbC-1EQ. Chapters in the description (0:00, 0:22, 0:57, 1:51, 2:38, 3:09, 3:42, 4:03); `apply_chapters.py --only dWJTNBBCf08`:
+0 of 0. Checks on the final video: shot_rules ALL PASS; hold_check longest 9.25 s, 0 over 10 s; camera_motion_check PASS; face_cover_scan
+no face covered (census); -15.9 LUFS, true peak -3.5 dBTP, 0 decode errors; ffprobe 1920,1080,60/1. The first render failed two checks on
+the video only and was not uploaded: a 10.0 s hold (the cooling graph -> the warming graph: two dark panels with a white graph in the same
+place; the warming graph is now on a pale blue with the glass at the left) and a near-duplicate cut at 65.12 s (card 1's intro was drawn
+over the blurred shot before it; now over the Help Desk); the MILK label was also raised above the basin's rim; re-rendered. TheOneApp
+PR #311 merged (npm test as main).
