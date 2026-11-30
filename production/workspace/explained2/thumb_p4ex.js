@@ -19,7 +19,7 @@ const BUD = { line: '#fff', lw: 9, glow: INK };
 const buddy = (name) => name === 'pip' ? { cut: '_pip', x: -24, y: 128, h: 630, ...BUD } : { buddy: name, x: name.startsWith('basil') ? -40 : -30, y: 128, h: 630, ...BUD };
 const W2 = (a, b, o = {}) => [{ t: a, x: 1250, y: o.y1 || 112, size: o.s1 || 116, fill: '#FFFFFF', rot: -3, anchor: 'end' }, { t: b, x: 1256, y: o.y2 || 240, size: o.s2 || 146, fill: '#FFD60A', rot: -3, anchor: 'end' }];
 
-/* One entry per episode (add EP9-EP15 the same way):
+/* One entry per episode (EP15 added 30 Nov: Momo surprised, a lime burst, WHICH SHADOW?, the torch and the three objects, no shadows shown):
    ep        the episode folder (its page.html draws the cuts: every drawing function of that episode is available; see its s3.js window.THUMB)
    buddy     a pose file in characters/sprites/poses/ without .png (basil_v2_surprised, momo_v2_surprised, basil_det_shocked) or 'pip'
    bg        the burst: { c: [centre, middle, edge], at: [x, y], rays }: a different colour from the episode before
@@ -87,6 +87,11 @@ const P4 = {
     cuts: { pair: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#16205A"/>' + TF(60, 300, 1.55, bookP(1.3)) + TF(700, -10, 1.75, eyeP(1.3, { look: -30, ph: 2 })) + T(390, 40, '?', 240, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
     layers: [{ cut: 'pair', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
     words: W2('SEE', 'HOW?', { s1: 130, s2: 170 }) },
+  p4ep15ex: { buddy: 'momo_v2_surprised',
+    bg: { c: ['#F4FFD9', '#8BD62A', '#2F6B0E'], at: [860, 430], rays: .22 },
+    cuts: { trio: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#232A5A"/><ellipse cx="330" cy="-40" rx="640" ry="300" fill="url(#e15Spot)"/><path d="M-130 40 L1000 -250 L1000 330 L-130 80Z" fill="#FFF3C0" opacity=".22"/>' + TF(-290, 60, 1.05, torchP(1.3, { on: 1 })) + TF(90, 300, .66, boardP(1.3, "wood")) + TF(380, 300, .66, boardP(1.3, "paper")) + TF(670, 300, .66, boardP(1.3, "glass")) + T(380, -110, '?', 230, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'trio', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('WHICH', 'SHADOW?', { s1: 122, s2: 140 }) },
 };
 const OUT = (ep) => `${ep}/thumb_buddy.jpg`, OLD = (ep) => `${ep}/thumb_ex.jpg`;
 // register each entry with thumb_v2.js under its folder name
