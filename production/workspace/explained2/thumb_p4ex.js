@@ -24,6 +24,7 @@ const W2 = (a, b, o = {}) => [{ t: a, x: 1250, y: o.y1 || 112, size: o.s1 || 116
    EP18 added 30 Nov: Momo surprised (plain painting), an orange-red burst, HOW HOT?, an iced and a warm bowl and a thermometer;
    EP19 added 30 Nov: Basil surprised (plain painting), a violet-purple burst, WHICH IS HOTTER?, the big mug and the small cup with heat lines and a ?;
    EP20 added 30 Nov: Pip surprised (plain painting, no goggles), an icy teal burst, DOES COLD FLOW?, a big ice cube on a paw and a ?;
+   EP21 added 30 Nov: Momo surprised (plain painting), a lime burst, WHY PLASTIC?, a metal pot with its long plastic handle and a ?;
    EP17 added 30 Nov: Pip surprised (goggles whole), a sky-blue burst, WHICH SHAPE?, the party hat in the torch beam, tip to the torch, a ? where
    its shadow would be: nothing of the answer):
    ep        the episode folder (its page.html draws the cuts: every drawing function of that episode is available; see its s3.js window.THUMB)
@@ -129,6 +130,13 @@ const P4 = {
     cuts: { ice: `TF(620, 540, 1, '<defs><clipPath id="th20c"><rect x="-430" y="-330" width="1460" height="660" rx="60"/></clipPath></defs><rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#163A5E"/><g clip-path="url(#th20c)">' + TF(330, 180, 1.05, pawUp20()) + TF(342, 180 - 160, 1, iceCube20(1.3, 310)) + TF(330, 180, 1.05, pawUp20({ front: 1 })) + drop20(250, 270, 20) + drop20(420, 300, 16) + '</g>' + T(820, 40, '?', 320, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
     layers: [{ cut: 'ice', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
     words: W2('DOES COLD', 'FLOW?', { s1: 112, s2: 170 }) },
+  // EP21 added 30 Nov: Momo surprised (momo_v2_surprised: her plain orange painting, no items), a lime burst (EP20 icy teal), WHY PLASTIC?, a metal pot
+  // with its long plastic handle close up (no flame, no heat lines) and a ?: nothing of the answer
+  p4ep21ex: { buddy: 'momo_v2_surprised',
+    bg: { c: ['#F6FFD9', '#8CD42A', '#2C6A10'], at: [860, 430], rays: .22 },
+    cuts: { pot: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#22304F"/>' + TF(20, 280, 1.35, potStove21(1.3, { flame: false })) + T(560, -110, '?', 260, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'pot', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('WHY', 'PLASTIC?', { s1: 140, s2: 150 }) },
 };
 const OUT = (ep) => `${ep}/thumb_buddy.jpg`, OLD = (ep) => `${ep}/thumb_ex.jpg`;
 // register each entry with thumb_v2.js under its folder name

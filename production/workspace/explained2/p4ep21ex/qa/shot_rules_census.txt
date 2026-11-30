@@ -1,4 +1,4 @@
-STAGED-SHOT CHECK: 67 shots, 66 cuts, 73 voiced lines, 3043 samples, END 291.04 s
+STAGED-SHOT CHECK: 68 shots, 67 cuts, 73 voiced lines, 3045 samples, END 291.04 s
 
 (i) cuts inside voiced lines
   ok   shot  2 WIDE : gap o001 ends 6.21 | cut 6.51 | o002 starts 6.81
@@ -59,14 +59,15 @@ STAGED-SHOT CHECK: 67 shots, 66 cuts, 73 voiced lines, 3043 samples, END 291.04 
   ok   shot 57 CARD : gap a105 ends 236.74 | cut 237.16 | m4s starts 237.59
   ok   shot 58 CARD : gap m4s ends 238.57 | cut 239.08 | m104 starts 239.59
   ok   shot 59 WIDE : gap m104 ends 244.11 | cut 246.37 | y101 starts 248.34
-  ok   shot 60 WIDE : gap y101 ends 254.41 | cut 255.09 | c901 starts 255.45
-  ok   shot 61 CARD : gap c901 ends 256.48 | cut 256.86 | h860 starts 257.38
-  ok   shot 62 MED  : gap uk_plastic ends 264.70 | cut 265.03 | hk_good_conductor_of_heat starts 265.35
-  ok   shot 63 WIDE : gap uk_poor_conductor_of_heat ends 271.88 | cut 272.21 | hk_trapped_air starts 272.53
-  ok   shot 64 WIDE : gap h864 ends 275.69 | cut 276.21 | u1300 starts 276.92
-  ok   shot 65 CARD : gap h1304o ends 280.11 | cut 280.45 | h1304t starts 280.70
-  ok   shot 66 CARD : gap h1304t ends 281.15 | cut 281.56 | h1305 starts 281.70
-  ok   shot 67 WIDE : gap u1305 ends 282.63 | cut 283.73 | h1306 starts 284.23
+  ok   shot 60 CU   : gap m104 ends 244.11 | cut 248.09 | y101 starts 248.34
+  ok   shot 61 WIDE : gap y101 ends 254.41 | cut 255.09 | c901 starts 255.45
+  ok   shot 62 CARD : gap c901 ends 256.48 | cut 256.86 | h860 starts 257.38
+  ok   shot 63 MED  : gap uk_plastic ends 264.70 | cut 265.03 | hk_good_conductor_of_heat starts 265.35
+  ok   shot 64 WIDE : gap uk_poor_conductor_of_heat ends 271.88 | cut 272.21 | hk_trapped_air starts 272.53
+  ok   shot 65 WIDE : gap h864 ends 275.69 | cut 276.21 | u1300 starts 276.92
+  ok   shot 66 CARD : gap h1304o ends 280.11 | cut 280.45 | h1304t starts 280.70
+  ok   shot 67 CARD : gap h1304t ends 281.15 | cut 281.56 | h1305 starts 281.70
+  ok   shot 68 WIDE : gap u1305 ends 282.63 | cut 283.73 | h1306 starts 284.23
 
 (ii) consecutive framings
   ok    1 INS   pip+milo               ->  2 WIDE  pip+basil+momo+kitchen
@@ -126,15 +127,16 @@ STAGED-SHOT CHECK: 67 shots, 66 cuts, 73 voiced lines, 3043 samples, END 291.04 
   ok   55 CU    momo                   -> 56 CU    pip                   
   ok   56 CU    pip                    -> 57 CARD  mark-intro-4+pip      
   ok   57 CARD  mark-intro-4+pip       -> 58 CARD  mark-4+pip            
-  ok   58 CARD  mark-4+pip             -> 59 WIDE  pip+milo+plastic-spoon+kitchen
-  ok   59 WIDE  pip+milo+plastic-spoon+kitchen -> 60 WIDE  basil+momo+pip+kitchen
-  ok   60 WIDE  basil+momo+pip+kitchen -> 61 CARD  kw-1                  
-  ok   61 CARD  kw-1                   -> 62 MED   kw-2+pip+momo+basil   
-  ok   62 MED   kw-2+pip+momo+basil    -> 63 WIDE  kw-3+momo+pip+basil   
-  ok   63 WIDE  kw-3+momo+pip+basil    -> 64 WIDE  momo+pip+basil        
-  ok   64 WIDE  momo+pip+basil         -> 65 CARD  two                   
-  ok   65 CARD  two                    -> 66 CARD  nyk                   
-  ok   66 CARD  nyk                    -> 67 WIDE  like-subscribe+pip+momo+basil
+  ok   58 CARD  mark-4+pip             -> 59 WIDE  pip+basil+momo+milo+kitchen
+  ok   59 WIDE  pip+basil+momo+milo+kitchen -> 60 CU    pip+plastic-spoon     
+  ok   60 CU    pip+plastic-spoon      -> 61 WIDE  basil+momo+pip+kitchen
+  ok   61 WIDE  basil+momo+pip+kitchen -> 62 CARD  kw-1                  
+  ok   62 CARD  kw-1                   -> 63 MED   kw-2+pip+momo+basil   
+  ok   63 MED   kw-2+pip+momo+basil    -> 64 WIDE  kw-3+momo+pip+basil   
+  ok   64 WIDE  kw-3+momo+pip+basil    -> 65 WIDE  momo+pip+basil        
+  ok   65 WIDE  momo+pip+basil         -> 66 CARD  two                   
+  ok   66 CARD  two                    -> 67 CARD  nyk                   
+  ok   67 CARD  nyk                    -> 68 WIDE  like-subscribe+pip+momo+basil
 
 (iii) faces / hats / bubbles / sound-words inside the frame (every sample outside a MOVE)
   entrance (allowed): shot 32 pip rolling / walking in, 134.40-134.40 s
@@ -147,6 +149,7 @@ STAGED-SHOT CHECK: 67 shots, 66 cuts, 73 voiced lines, 3043 samples, END 291.04 
   close-up shot 47: headroom 18.1-32.9 % of the height (target about 8-12 %)
   close-up shot 55: headroom 9.7-30.8 % of the height (target about 8-12 %)
   close-up shot 56: headroom 9.0-31.4 % of the height (target about 8-12 %)
+  close-up shot 60: headroom 16.2-18.8 % of the height (target about 8-12 %)
 
 (iv) the speaking character is in the shot
   ok   o001   pip     100.0 % of 53 samples
@@ -181,7 +184,7 @@ STAGED-SHOT CHECK: 67 shots, 66 cuts, 73 voiced lines, 3043 samples, END 291.04 
   ok   y101   pip     100.0 % of 61 samples
 
 (v) shot lengths (<= 10 s)
-  longest shot 8.72 s (shot 59, WIDE (the payoff): back in the kitchen, Pip stirs his hot Milo with the plastic spoon (STIR-STIR!); So THAT's how!); mean 4.34 s
+  longest shot 8.17 s (shot 62, CARD: the key-word read-along (1, 2)); mean 4.28 s
 
 (vi) camera moves (<= 2 in the episode)
   MOVE shot 15 64.80-65.55: MOVE 1/2: ZOOM IN! onto the rods' bottom ends in the hot water
@@ -198,7 +201,7 @@ STAGED-SHOT CHECK: 67 shots, 66 cuts, 73 voiced lines, 3043 samples, END 291.04 
   ok: his eyes are clear in all 0 samples where he is on screen
 
 (+) art: Basil painted only (basil_*); no code hat; Pip's goggles whole
-  ok: all 1318 Basil sprite draws come from basil_*
+  ok: all 1337 Basil sprite draws come from basil_*
   ok: no code-drawn hat anywhere
   ok: Pip's goggles whole in all 0 samples where he is on screen
 
@@ -214,9 +217,9 @@ STAGED-SHOT CHECK: 67 shots, 66 cuts, 73 voiced lines, 3043 samples, END 291.04 
   ok   spot: opens on shot 42 INS
   ok   answer: opens on shot 52 INS
   ok   payoff: opens on shot 59 WIDE
-  ok   home: opens on shot 60 WIDE
-  ok   kwrecap: opens on shot 61 CARD
-  ok   nyk: opens on shot 64 WIDE
+  ok   home: opens on shot 61 WIDE
+  ok   kwrecap: opens on shot 62 CARD
+  ok   nyk: opens on shot 65 WIDE
 
 SUMMARY: ALL RULES PASS
-  cuts inside lines: 0 · cropped faces/hats/bubbles/sound-words: 0 runs · longest shot 8.72 s · moves 2
+  cuts inside lines: 0 · cropped faces/hats/bubbles/sound-words: 0 runs · longest shot 8.17 s · moves 2

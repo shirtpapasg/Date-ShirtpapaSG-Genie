@@ -62,8 +62,8 @@ const deskCU = (wx, z = 2.0, blur = 4) => stageBG("vd3", [wx, 700], z, [960, 560
 // the first frame (shot 1, INS): the kitchen close (blurred), Pip big on the table stirring his hot Milo with the metal teaspoon, the plastic
 // spoon pushed aside on the table; WHY DOES A POT HAVE A PLASTIC HANDLE? slammed in by frame 0, CLINK-CLINK! in the air from frame 0
 const OPEN1 = { x: 560, y: 1040, h: 860 };
-function openFirst(t) { return kitchenBG(1.6, 760, 640, 6) + `<rect width="1920" height="1080" fill="#FFF6E8" opacity=".15"/>` + tableTop21(880)
-  + spoon21(980, 1050, 1270, 1000, "plastic", 20) + pipStir(t, OPEN1.x, OPEN1.y, OPEN1.h, "metal"); }
+function openFirst(t, kind = "metal") { return kitchenBG(1.6, 760, 640, 6) + `<rect width="1920" height="1080" fill="#FFF6E8" opacity=".15"/>` + tableTop21(880)
+  + (kind === "metal" ? spoon21(980, 1050, 1270, 1000, "plastic", 20) : TF(1180, 1030, 1.1, saucer21("metal"))) + pipStir(t, OPEN1.x, OPEN1.y, OPEN1.h, kind); }
 const hookBig = (t) => slamV2("WHY DOES A POT HAVE", 100, 70, "#fff", clamp((t + .25) / .3), 1350) + slamV2("A PLASTIC HANDLE?", 210, 92, P.sun, clamp((t + .15) / .3), 1350);
 const hookWords = () => T(960, 80, "WHY DOES A POT HAVE A PLASTIC HANDLE?", 50, P.sun, { ls: 2, x: `stroke="${P.ink}" stroke-width="12" stroke-linejoin="round" paint-order="stroke"` });
 const SH_OPEN = () => [

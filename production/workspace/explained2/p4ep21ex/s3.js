@@ -113,12 +113,17 @@ const SH_ANSWER = () => [
 /* ---------------------------------------------------------------- THE PAYOFF (v4) ----------------------------------------------------------------
    Back in the kitchen: Pip stirs his hot Milo with the PLASTIC spoon (STIR-STIR!), the metal teaspoon resting on a saucer; a chip: the
    plastic handle stays COOL to hold; "So THAT's how! The plastic spoon stays cool to hold. Heat flows through it slowly!" */
+// the payoff opens on the kitchen wide (Pip stirring with the plastic spoon, Momo and Basil watching: STIR-STIR!), then Pip close for his line
+// (the first frame's framing, now with the plastic spoon and the metal teaspoon resting on a saucer): a real change of shot, never one long hold
 function shotPayoff(t) { const y0 = MK("ystir");
-  return kitchenWide(t, { kind: "plastic", saucer: [1250, 1010], noOthers: 1, px: 640, ph: 620 })
-    + sfxWord(t, y0 + .1, 1300, 540, "STIR-STIR!", { size: 84, d: 1.4, rot: -6 }) + chip(t, y0 + .8, 1420, 760, "plastic handle: COOL to hold", 46, "#fff", "#5B3FD6")
+  return kitchenWide(t, { kind: "plastic", saucer: [360, 1030], mp: [[0, "surprised"]], bp: [[0, "sit"]] })
+    + sfxWord(t, y0 + .1, 960, 520, "STIR-STIR!", { size: 84, d: 1.4, rot: -6 }) + LOGO(t); }
+function shotPayoffCU(t) { const y0 = MK("ystir");
+  return openFirst(t, "plastic") + chip(t, LA("y101") + .4, 1420, 860, "plastic handle: COOL to hold", 46, "#fff", "#5B3FD6")
     + say("y101", 1340, 260, t, { maxW: 700 }) + LOGO(t); }
 const SH_PAYOFF = () => [
-  { t0: SCN.payoff.t0, kind: "WIDE", subj: ["pip", "milo", "plastic-spoon", "kitchen"], scene: "payoff", label: "WIDE (the payoff): back in the kitchen, Pip stirs his hot Milo with the plastic spoon (STIR-STIR!); So THAT's how!", render: (t) => shotPayoff(t) },
+  { t0: SCN.payoff.t0, kind: "WIDE", subj: ["pip", "basil", "momo", "milo", "kitchen"], scene: "payoff", label: "WIDE (the payoff): back in the kitchen, Pip stirs his hot Milo with the plastic spoon (STIR-STIR!), Momo and Basil watch", render: (t) => shotPayoff(t) },
+  { t0: LA("y101") - .25, kind: "CU", subj: ["pip", "plastic-spoon"], scene: "payoff", label: "CLOSE-UP: Pip stirs with the plastic spoon, the metal teaspoon on a saucer: So THAT's how! The plastic spoon stays cool to hold", render: (t) => shotPayoffCU(t) },
 ];
 /* ---------------------------------------------------------------- the MARK SENTENCE cards (v6: SPREAD; never two back to back) ----------------------------------------------------------------
    One sentence a card, "n of 4", the cream card with the yellow "✔ MARK SENTENCE" tab, the key words highlighted as read, the footer, "Write
