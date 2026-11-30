@@ -77,6 +77,11 @@ const P4 = {
     cuts: { pair: `TF(600, 960, 1.05, ebalE10(1.3, { read: "50", on: ballP(1.3, { r: 92 }) })) + TF(1330, 960, 1.05, ebalE10(1.3, { read: "?", on: pancakeP(1.3, { r: 92, id: "th" }) }))` },
     layers: [{ cut: 'pair', x: 470, y: 330, w: 770, line: '#fff', lw: 8, glow: INK }],
     words: W2('SAME', 'MASS?', { s1: 124, s2: 160 }) },
+  p4ep13ex: { buddy: 'basil_v2_surprised',
+    bg: { c: ['#FFF6C2', '#FFB000', '#A8430A'], at: [860, 430], rays: .22 },
+    cuts: { pair: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#16205A"/>' + TF(0, 0, 1, moonP(190)) + TF(640, 120, 1.25, '<g transform="rotate(-8)">' + leafP(460) + '</g>') + TF(650, 30, 1.0, fireflyP(1.3, { lit: 1 })))` },
+    layers: [{ cut: 'pair', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('OWN', 'LIGHT?', { s1: 124, s2: 160 }) },
 };
 const OUT = (ep) => `${ep}/thumb_buddy.jpg`, OLD = (ep) => `${ep}/thumb_ex.jpg`;
 // register each entry with thumb_v2.js under its folder name
