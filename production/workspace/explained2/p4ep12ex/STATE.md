@@ -1,13 +1,14 @@
 # P4 EP12 "Hypothesis and Fair Test: Does Squashing Plasticine Change Its Mass? | P4 Science": the tenth new-style TheOneApp, Explained episode. STATE (30 Nov 2026)
 Built line for line from the build-ready script (vault `Plans/videos/P4-new/p4_ep12_explained_script.md`, v2 with Basil's spot-the-mistake,
 **v3: the Mark Sentence cards spread out**); the teacher: "so far this format is stable. Go ahead and create all the way to episode 10. put
-them live" (later EP15; no review round). **LIVE: see "Result" below.** Copied from `../p4ep11ex/` (the live 11B: the key-word shelf, the
+them live" (later EP15; no review round). **LIVE: https://youtu.be/qGGT8SioHv0** (30 Nov 2026 UTC; both P4 playlists after Nl6slGCZGO4,
+position 12; TheOneApp PR #302, entry 12B + its comb + Heart's RESULT clips: open, the merge was refused by the session's permission check). Copied from `../p4ep11ex/` (the live 11B: the key-word shelf, the
 P3 Mark Sentence cards, the spot-the-mistake easel / ring / strike, the buddy thumbnail) and changed only here; the one shared file changed is
 `../thumb_p4ex.js` (an entry added for p4ep12ex). New here: `ep12art.js` (all the episode's code art).
 
 ## The episode
 4:35.5 (END 275.5 s, 1920x1080, 30 fps). File in RAM: `/dev/shm/p4ep12ex/p4ep12_ex.mp4` (rebuilt by `rebuild_and_upload.sh` if missing).
-72 staged shots, 2 camera moves (the ZOOM IN! dive through the balance onto the plan board, the SHRINK! onto the ball). No GLITCH, no
+73 staged shots, 2 camera moves (the ZOOM IN! dive through the balance onto the plan board, the SHRINK! onto the ball). No GLITCH, no
 costumes, no guest: Pip in his goggles (items_options C), Basil and Momo bare; no run poses (nobody runs; the riders slide standing).
 Scenes: hook (a ball of green plasticine on an electronic balance, 50 g, beside the same plasticine squashed flat on a second balance, its
 display under a yellow ? note; DOES SQUASHING / CHANGE ITS MASS?, SQUISH!; Heart at 0.2 s) + the trio beat (Momo presses the ball flat,
@@ -64,9 +65,16 @@ pops; **card 4**) · tell someone at home · the read-along (six words, three sh
   blue), SAME MASS?, the ball on a balance at 50 g beside the pancake on a balance reading ? g), `qa/`, `voice_json/`.
 
 ## Checks (qa/)
-Before the render: `shot_rules` ALL RULES PASS on the census (0 cuts inside a line, 0 crops, longest shot 8.63 s, 2 moves; 1463+ Basil
-draws all painted `basil_*`, no code hat, Pip's goggles whole); `face_cover_scan`: no face covered. On the video: see `qa/` (filled in by
-the render run below).
+Before the render: `shot_rules` ALL RULES PASS on the census (0 cuts inside a line, 0 crops, longest shot 8.63 s, 2 moves; every Basil
+draw a painted `basil_*`, no code hat, Pip's goggles whole); `face_cover_scan`: no face covered.
+On the video (the fourth render): `shot_rules` ALL RULES PASS (the near-duplicate test included); `hold_check` longest hold 7.75 s, 0 over
+10 s; `camera_motion_check` PASS (2 moving: the SHRINK! landing with the pin coming down, Momo's close-up on the turning sunburst);
+`finish.txt` 275.6 s, -16.1 LUFS, true peak -3.2 dBTP, 0 decode errors, 8267 frames.
+Renders 1-3 failed checks and were fixed: render 1 (cards then still in the old placement) stopped for the v3 change; render 2 a 16.8 s
+hold (FAIR TEST / CHANGED / KEPT, three pale inserts: CHANGED now dark navy) and a 9.8 s run (the piece / TWO THINGS CHANGED: now dark plum);
+render 3 two near-duplicate cuts (the ball -> the cards: the cards on the dark stage; the squash -> the slide: the slide on its own
+backdrop) and a third "moving" shot (the cards scaled as they lit: now only brighten; the on-ball shot on its own backdrop so the cut reads).
+Visual review of the renders: the 2 s contact sheets and the six cut sheets (69 cuts).
 Visual review before the render: stills every 2 s (contact sheets), four rounds. Fixed: the plan boxes showed their neighbours and the
 title ran into the number (o.only, the number above the title); the pick's cards insert opened empty for a second (the cards now show dim
 until named); VARIABLE's pop flew across the next shot (longer post, a later cut); the RESULT display flickered made-up numbers (now ? g);
@@ -83,4 +91,11 @@ through the balance); the WHEEE! word over Momo's bubble; the evidence wide's Pi
 -> the checks on the video. All of it, then the upload: `bash rebuild_and_upload.sh`.
 
 ## Result
-(filled in after the upload)
+Uploaded 30 Nov 2026 as qGGT8SioHv0 (public, Made for Kids, the buddy thumbnail set, both P4 playlists at position 12 after EP11
+Explained Nl6slGCZGO4). The old no. 12 TlI_2TqstAs stays live. `apply_chapters.py --only qGGT8SioHv0`: nothing to change (the chapters
+are in the description: 0:00, 0:14, 0:50, 1:59, 2:27, 2:59, 3:31, 4:04; no "words that earn marks" chapter).
+TheOneApp PR #302 (12B + the comb: mass, hypothesis, fair test, variable, result, evidence; 2 new Heart clips for result): npm test 643
+pass, 3 fail (208, 634, 637, as main). The merge was refused by this session's permission check: PR #302 is OPEN (merge it, never deploy).
+- **For EP13+:** copy the v3 card placement above (msCard / MSC / MSC_PREV, a mark + "Say it with me!" per card in script.py). Two pale
+  plain-backdrop inserts in a row fail hold_check: alternate a dark backdrop. A cards insert that opens on the same set as the shot before
+  fails the near-duplicate test: change the backdrop. Do not scale whole cards as they light (camera_motion_check reads it as a zoom).

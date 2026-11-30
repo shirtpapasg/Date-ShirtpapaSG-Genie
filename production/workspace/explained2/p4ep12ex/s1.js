@@ -101,7 +101,7 @@ const SH_PICK = () => [
     render: (t) => shotBall50(t) + HUD(t) },
   /* 7b INSERT: the three cards (1 THE SAME, 2 MORE, 3 LESS) pop as Heart names them */
   { t0: gapCut("l102", "l102b"), kind: "INS", subj: ["cards"], scene: "pick", label: "INSERT: the three cards (1 THE SAME, 2 MORE, 3 LESS)",
-    render: (t) => bg("stage") + stageQ(t, QTXT) + [1, 2, 3].map((n) => { const ti = MK("c" + n) - .1, x = [480, 960, 1440][n - 1]; return t < ti ? OP(.35, TF(x, 600, .95 * .9, x2fixCard(t, n))) : TF(x, 600, .95 * (.9 + .1 * spring(t, ti, .45)), x2fixCard(t, n, { glow: .8 * pulse(t, ti, .02, .5) })); }).join("") + HUD(t) },
+    render: (t) => bg("stage") + stageQ(t, QTXT) + [1, 2, 3].map((n) => { const ti = MK("c" + n) - .1, x = [480, 960, 1440][n - 1]; return t < ti ? OP(.35, TF(x, 600, .95, x2fixCard(t, n))) : OP(Math.min(1, .35 + .65 * clamp((t - ti) / .15)), TF(x, 600 - 18 * pulse(t, ti, .02, .25), .95, x2fixCard(t, n, { glow: .8 * pulse(t, ti, .02, .5) }))); }).join("") + HUD(t) },
   /* 8 MEDIUM: the trio turn to the viewer; the YOU hand counts one, two, three */
   { t0: gapCut("l102b", "l103"), kind: "MED", subj: ["basil", "momo", "pip"], scene: "pick", label: "MEDIUM: the trio to the viewer; the YOU hand counts",
     render: (t) => bg("stage") + stageCast("momo", 330, 1330, 760, t, { poses: [[0, "sit"]], look: 3 }) + stageCast("pip", 900, 1330, 740, t, { poses: [[0, "sit"]] }) + stageCast("basil", 1400, 1330, 760, t, { flip: true, poses: [[0, "sit"]], look: -3 })

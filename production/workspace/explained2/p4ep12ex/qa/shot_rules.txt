@@ -78,8 +78,8 @@ STAGED-SHOT CHECK: 70 shots, 69 cuts, 80 voiced lines, 2894 samples, END 275.54 
   ok    4 CU    momo                   ->  5 WIDE  basil+momo+pip          picture change 87 %
   ok    5 WIDE  basil+momo+pip         ->  6 WIDE  basil+momo+pip          picture change 99 %
   ok    6 WIDE  basil+momo+pip         ->  7 INS   ball-50g                picture change 98 %
-  FAIL  7 INS   ball-50g               ->  8 INS   cards                   picture change 28 %
-  ok    8 INS   cards                  ->  9 MED   basil+momo+pip          picture change 97 %
+  ok    7 INS   ball-50g               ->  8 INS   cards                   picture change 97 %
+  ok    8 INS   cards                  ->  9 MED   basil+momo+pip          picture change 53 %
   ok    9 MED   basil+momo+pip         -> 10 CARD  lock                    picture change 39 %
   ok   10 CARD  lock                   -> 11 WIDE  basil+momo+pip          picture change 56 %
   ok   11 WIDE  basil+momo+pip         -> 12 CU    momo                    picture change 47 %
@@ -104,9 +104,9 @@ STAGED-SHOT CHECK: 70 shots, 69 cuts, 80 voiced lines, 2894 samples, END 275.54 
   ok   30 CARD  mark-3+pip             -> 31 WIDE  basil+momo+pip          picture change 94 %
   ok   31 WIDE  basil+momo+pip         -> 32 MOVE  ball                    picture change 1 %
   ok   32 MOVE  ball                   -> 33 MED   momo+pip+basil          picture change 0 %
-  ok   33 MED   momo+pip+basil         -> 34 WIDE  squash                  picture change 43 %
-  FAIL 34 WIDE  squash                 -> 35 TWO   momo+basil              picture change 35 %
-  ok   35 TWO   momo+basil             -> 36 WIDE  pancake-whole           picture change 43 %
+  ok   33 MED   momo+pip+basil         -> 34 WIDE  squash                  picture change 59 %
+  ok   34 WIDE  squash                 -> 35 TWO   momo+basil              picture change 68 %
+  ok   35 TWO   momo+basil             -> 36 WIDE  pancake-whole           picture change 72 %
   ok   36 WIDE  pancake-whole          -> 37 CU    basil                   picture change 47 %
   ok   37 CU    basil                  -> 38 WIDE  pan-land                picture change 82 %
   ok   38 WIDE  pan-land               -> 39 MED   momo+basil+pip          picture change 52 %
@@ -223,7 +223,5 @@ STAGED-SHOT CHECK: 70 shots, 69 cuts, 80 voiced lines, 2894 samples, END 275.54 
   ok   kwrecap: opens on shot 65 CARD
   ok   nyk: opens on shot 68 WIDE
 
-SUMMARY: FAILS: (ii) 2
+SUMMARY: ALL RULES PASS
   cuts inside lines: 0 · cropped faces/hats/bubbles/sound-words: 0 runs · longest shot 8.63 s · moves 2
-  (ii) shot 8 at 21.80: only 28 % of the picture changes at the cut
-  (ii) shot 35 at 129.72: only 35 % of the picture changes at the cut

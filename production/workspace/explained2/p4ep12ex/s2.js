@@ -108,7 +108,7 @@ function rideScene(t, c, h, poses = {}, o = {}) { const f = o.f === undefined ? 
   return s; }
 // 24 MED: the trio on top of the ball; a rolling pin hovering above (Pip: a rolling pin?)
 const C24 = () => camOn([960, 330], 1.7, 960, 600);
-function shotOnBall(t) { return rideScene(t, C24(), 260, { pip: [[0, "surprised"], [W1("r102")[1].a, "worried"]], momo: [[0, "surprised"]], basil: [[0, "thinking"]] }, { pin: 1, f: 0 }); }
+function shotOnBall(t) { return rideScene(t, C24(), 260, { pip: [[0, "surprised"], [W1("r102")[1].a, "worried"]], momo: [[0, "surprised"]], basil: [[0, "thinking"]] }, { pin: 1, f: 0, bg: { wp: [1300, 330], z: 2.6 } }); }
 // 25 WIDE: the rolling pin comes down on the middle and squashes it (SQUASH!)
 function shotSquash(t) { const c = [1, 960, 540], h0 = MK("hold") + .35;
   return rideScene(t, c, 150, { momo: [[0, "surprised"]], pip: [[0, "worried"]], basil: [[0, "surprised"]] }, { pin: 1 })
