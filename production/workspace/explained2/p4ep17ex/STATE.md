@@ -1,66 +1,51 @@
-# P4 EP17 "Shape of Shadows: Triangular, Circular, Sundial | Can a Cone Make a Circle? | P4 Science": the fifteenth new-style TheOneApp, Explained episode. STATE (30 Nov 2026)
-Built line for line from the build-ready script (vault `Plans/videos/P4-new/p4_ep17_explained_script.md`, v3: the Mark Sentence cards spread
-out; spot the mistake with Momo's notes). The teacher: "so far this format is stable. Go ahead and create all the way to episode 10. put them
-live" (later EP15 and on; no review round). **LIVE: RESULT_PENDING**
-Copied from `../p4ep16ex/` (the key-word shelf, the P3 Mark Sentence cards, the spot-the-mistake easel / ring / strike, the buddy thumbnail)
-and changed only here; the one shared file changed is `../thumb_p4ex.js` (an entry added for p4ep17ex). New here: `ep17art.js` (loaded after
-`ep16art.js`; reuses litWall / SHC / e15Spot from ep15art.js, torchP / e13Warm from ep13art.js, rayP / beamP from ep14art.js, torchStand
-from ep16art.js, polyD from ep8art.js).
+# P4 EP17 "Shape of Shadows: Triangular, Circular, Sundial | Can a Cone Make a Circle? | P4 EP17": the fifteenth new-style TheOneApp, Explained episode and the FIRST WITH THE COLD OPEN. STATE (30 Nov 2026)
+Built line for line from the build-ready script (vault `Plans/videos/P4-new/p4_ep17_explained_script.md`, **v4**: the cold open with a
+buddy's mistake, Basil's shadow show, and its payoff; v3: the Mark Sentence cards spread out; spot the mistake with Momo's notes). The
+teacher: "so far this format is stable. Go ahead and create all the way to episode 10. put them live" (later EP15 and on; no review round).
+**LIVE: RESULT_PENDING**
+An earlier EP17 build (the old hook / trio beat / welcome) was stopped before upload; this folder reuses its art (`ep17art.js`: the party
+hat as a real cone, every shadow its projection; the side views; the lawn by day; the sundial; Momo's easel) and rebuilds the opening, the
+pick shot, the POP! back, the answer order, the payoff and the close. Copied from `../p4ep16ex/` (the key-word shelf, the P3 Mark Sentence
+cards, the spot-the-mistake easel / ring / strike, the buddy thumbnail). Shared files used, not changed: `../transitions.js`,
+`../transitions_sfx.js` (the SHRINK / POP! kit, `../TRANSITIONS.md`), `../thumb_p4ex.js` (its p4ep17ex entry was added by the stopped build).
+
+## THE COLD OPEN AND THE PAYOFF (new from EP17: copy this for EP18 on)
+The teacher, 30 Nov: "...we have one or two of the pet buddy(ies) doing something. Then the other one/ two coming in to find out what
+happen. Let the current pet buddy do something that might be wrong, and that's where the investigation take place..." (House-Rules: the
+cold open). How it is built here:
+- **script.py:** scene `hook` = the cold open's buddy lines (o001 Basil does it and says why, one cheerful line with his wrong idea;
+  o002 Momo "What are you doing, Basil?"; o003 Pip agrees; o004 Momo doubts), then scene `welcome` = Heart's ONE line
+  ("Hello, I'm Heart! Hmm... what decides the shape of a shadow? Let's investigate!", h004), which carries the first key word (SHAPE: the
+  shelf is hidden in `hook`, `SHELF_HIDE.hook = 1`, and shows in `welcome`). Heart is first heard at 0:16; the hook rule (the question in 5 s)
+  is met by the picture + the big words + a sound-word in frame 0. The payoff is its own scene `payoff` between the answer and `home`:
+  `("mark", "yturn")` (the prop turns, 1.5 s, no voice), `("mark", "ytada")` (TA-DA! + the fanfare in the gap), then the buddy's line
+  y101 "So THAT's how! ..." (about 7.5 s in all).
+- **The first frame (shot 1, INS):** the whole action readable as a still: the set, the buddy doing the wrong thing, its result (the
+  triangle "mountain" on the wall), a hand-lettered sign (`showCard`: BASIL'S SHADOW SHOW), the question words big at the top
+  (`hookBig`, slammed in by frame 0) and a comic word (`sfxWord(t, -.12, ...)`: already there at frame 0, popping again when he says it).
+- **The others arrive by a CUT** (shot 2 WIDE: already standing at the edge of the light; no walk or run poses), then one close-up each
+  (shots 3-4), then Heart's wide (shot 5: the trio at the set, waves that move, the key word pops).
+- **The payoff (shot 55, a WIDE of the same set, so the scene opens on a wide):** the same set, prop and sign as the first frame, framed a
+  little differently; the buddy does it the right way while the result changes on screen (here the hat's axis eases from side-on to tip to
+  the torch: `showSet({ turn: u })`, the shadow its true projection all the way: triangle, teardrop, round moon), TA-DA!, then the line.
+- **Acting with painted poses only:** Basil holds the hat on a thin wooden puppet stick in his plain SIT painting (`basilPaw()` puts the
+  stick's foot in his front paw through the same breathing / nod transform as lib.js; `noreact: true` keeps him in that painting; he hops
+  on TA-DA!). The stick is drawn behind him (it comes out of his paw), the hat in front.
+- **The show set (`showSet`, `wallWide`, s1.js):** the bulb at depth SZ 1800 in front of the wall (the torch on its stool), the hat, the
+  stick and Basil at depth HZ 540: the hat sits on the beam's axis at the spot's centre, the shadow of the hat AND of the stick are their
+  projections from the bulb (x 1/0.7), Basil stands outside the beam (checked: his outline projects outside the lit spot, so he casts no
+  visible shadow), the beam in the air (`beamTo`) stops at the hat so nothing pale crosses the shadow. Side-on = `sideAxis()` (tip up, the
+  round bottom's plane through the bulb: a clean triangle). The same set is the welcome, the ZOOM IN! wide, the POP! back's destination, the
+  payoff and "Tell someone at home!", so the episode returns to the show.
+- **Checks:** the payoff scene must open on a WIDE (shot_rules: "every scene opens on its WIDE"); the cold-open buddy's pick is the wrong
+  idea (Basil 1); the spot the mistake uses a different misconception (Momo's noon) and a buddy who picked right; the moment name for the
+  payoff has no "not / no / never / mistake".
 
 ## The episode
-4:32 (END 272.08 s, 1920x1080, 30 fps). File in RAM: `/dev/shm/p4ep17ex/p4ep17_ex.mp4` (rebuilt by `rebuild_and_upload.sh`).
-65 staged shots, 2 camera moves (the ZOOM IN! dive onto the hat, the SHRINK! onto the light rays at the bulb). No GLITCH, no costumes, no
-guest: Pip in his goggles (items_options C), Basil and Momo bare; no run poses. Scenes: hook (the void deck wall at night, the party hat
-side-on in the torch light, a clean TRIANGLE shadow, CAN A CONE MAKE A CIRCLE? from the first frame, Heart at 0.3 s; Basil: a triangle is a
-triangle; Pip: unless we turn it?) · welcome (SHAPE pops) · pick (Momo turns the hat, tip to the torch, the wall hidden by a "?" panel;
-cards 1 A TRIANGLE, 2 A CIRCLE, 3 A TINY DOT) + lock-in · picks (Basil 1, Momo 2, Pip 3) · ZOOM IN! (the side view: rays land on the hat's
-side, it glows: THE PART THAT LIGHT SHINES ONTO; the hat as the torch sees it: a triangle, traced; its shadow: TRIANGULAR pops, traced; Momo:
-but WHAT if...; the hat BOTTOM to the torch (the rim traced) | its CIRCULAR shadow (CIRCULAR pops, traced); Basil: one hat, two shapes?; the
-hat turns on its stand, its shadow goes from a triangle through a teardrop to a circle) · **card 1** · the ride (the side view, the hat TIP
-ON; SHRINK!; the trio on three rays; Basil's and Pip's rays land on the sloping sides, BONK!; rays all round the tip stop there (sparks);
-Momo lands on the wall just outside the round shadow, DING!; only rays past the round edge reach the wall, the round shadow traced; POP! back
-by the round shadow) · side by side (one hat, three ways: SIDE ON: TRIANGULAR · TIP TO THE LIGHT: CIRCULAR · BOTTOM TO THE LIGHT: CIRCULAR,
-each a mini side view over its traced shadow; a beach ball three ways, three round shadows (Momo); the void deck lawn by day, the Sun the
-source of light, the trio's shadows on the grass; MORNING | LATE AFTERNOON (EAST / WEST on the horizon, the Sun low, long shadows traced);
-AROUND NOON (Pip, the Sun high, the shortest shadow); the Sun moves across the sky and Momo's shadow swings round to the OPPOSITE side
-(OPPOSITE pops); a sundial whose rod's shadow moves round the marked dial (Basil; SUNDIAL pops)) · **cards 2, 3, 4** · SPOT THE MISTAKE
-(Momo's MY NOTES easel: 1 "A cone can make a triangular / or a circular shadow." + a cone, a triangle and a circle; 2 "Around noon, my shadow
-/ is the longest." + a stick figure under a high Sun with a long shadow; the ring 5 s; "the longest." struck in red, "the shortest." in green
-while Basil says why, the little shadow shrinks; Momo shy (oops) throughout; Pip reads the cream MARK SENTENCE strip; YOU +1, the buddies
-nothing) · the answer (card 2 THE ANSWER; the side view: the tip faces the light, the round bottom still blocks it, the round shadow traced;
-YOU +1, Momo +1; Pip: the sides block the light too; Basil: I'll allow it, by the round shadow) · tell someone at home · the read-along (five
-words, three shots) · "Now you know!" + 4 s.
-- **Mark Sentence cards (v3, spread out):** all four read by Momo (coral disc), each with his own "Say it with me!" (m1s..m4s, EP11's Momo
-  clip); card 1 after the ZOOM IN!, cards 2, 3 and 4 after the side by side (each intro over its own set: the zoom rig, the sundial, the
-  morning lawn, the noon lawn). `MSC_PREV` = z108, s107, m102, m103. Footer "Primary 4 Science · Energy · Light: the shape of a shadow".
-- **The key-word shelf = EXACTLY the 17B comb:** SHAPE (welcome, h004), TRIANGULAR (z104), CIRCULAR (z106), OPPOSITE (s106), SUNDIAL (s107).
-  All five pairs are no. 17's verbatim (10 of 10 lines already have Heart's clips: the clip kit's `--dry-run`). `window.KWLAND`: every pop
-  holds the full 2.0 s and lands before its cut.
-- **The science pictures** (`ep17art.js`): the party hat is a REAL CONE in 3D (apex, round bottom, axis; FLAG 2: drawn closed); the camera
-  sees it straight on; EVERY shadow is its projection from the bulb (the convex hull of the projected apex and rim), so side-on it is a
-  triangle (the bulb level with the round bottom: a clean triangle), tip on or bottom on a circle, in between a teardrop. Side views (`rig17`)
-  project on to a screen turned towards us; the edge rays end at the shadow's top and bottom; fan rays stop where they meet the hat's
-  outline (`hitCone`). Outdoors: every shadow points AWAY from the Sun, length h / tan(the Sun's height) (`figShadow`), the Sun drawn on the
-  straight line from the shadow's tip past the top of the head (`sunFor`); the Sun low in the east (left) in the morning, high around noon,
-  low in the west (right) in the late afternoon; no clock times anywhere (FLAG 1). The sundial's rod shadow points away from the Sun and
-  moves as it moves (`sundialP`). The ball: round from every side, its shadows a little bigger and up-left of it (the torch low in front).
-- Files: `script.py`, `make_voice.py` (EP16's), `s1.js`, `s2.js`, `s3.js`, `ep17art.js`, `sound_cues.js`, `fixbub.py` (the four "Say it with
-  me!" bubbles kept above Momo in the disc), `upload_ex.json`, `rebuild_and_upload.sh`, `thumb_buddy.jpg` (`../thumb_p4ex.js p4ep17ex`: Pip
-  surprised, goggles whole, a sky-blue burst (EP16 coral), WHICH SHAPE?, the party hat in the torch beam, tip to the torch, a ? where its
-  shadow would be: nothing of the answer), `qa/`, `voice_json/`.
+RESULT_EPISODE
 
 ## Checks (qa/)
-Before the render: `shot_rules` ALL RULES PASS on the census (0 cuts inside a line, 0 crops, longest shot 8.30 s, 2 moves, every Basil draw
-`basil_*`, no code hat, Pip's goggles whole); `face_cover_scan`: no face covered; the mix: no NaN, music under every second but the last.
-Visual review before the render: a still at every shot's middle (65) and every 2 s (137), contact sheets. Fixed: the hat bottom view (only a
-cream disc: now seen a little from the side so the pink cone shows behind its round bottom), the ball shadows (behind the balls: now up-left
-of each, apart), the grass shadows (too thin to see: thicker), the morning / afternoon figures (bigger), the sundial's shadow (thin: wider,
-the trace thinner), Momo's easel drawing (the long shadow pointed towards the Sun: the Sun now high on the other side), the riders on the
-rays (Momo standing on Basil: spaced), the ring of stopped rays (a bigger hat, bigger sparks), the side-view screens (the dark wedge drawn
-over the board cut the round shadow: the wedge now behind the board), the moving Sun (into the score bar's corner: Momo moved left, the arc
-stops past noon), bubbles off cards and easels, BONK! inside the frame, the three panels popping in from the cut (a blank frame), the still
-side-on hat (now a gentle sway).
-RESULT_CHECKS_PENDING
+RESULT_CHECKS
 
 ## Rebuild
 `make_voice.py` -> `build_tl.py 1` -> `dump_cues.js 1` -> `song.js 1` -> `../kit/bubble_layout.js . 1` -> `python3 fixbub.py` ->
@@ -68,4 +53,4 @@ RESULT_CHECKS_PENDING
 -> the checks on the video. All of it, then the upload: `bash rebuild_and_upload.sh`.
 
 ## Result
-RESULT_UPLOAD_PENDING
+RESULT_UPLOAD

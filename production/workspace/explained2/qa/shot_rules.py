@@ -59,7 +59,10 @@ if a.video:
     for s in shots[1:]:   # (a cut out of a MOVE is skipped: the move lands on its next framing by design)
         k = int(np.ceil(s['t0'] * 30 - 1e-6))
         if 0 < k < len(F): d = float((np.abs(F[k] - F[k - 1]).max(axis=2) > 18).mean()); vid[s['i']] = d
-        if s['i'] in vid and vid[s['i']] < .35 and s['kind'] != 'MOVE' and shots[s['i'] - 2]['kind'] != 'MOVE': fail('ii', f"shot {s['i']} at {s['t0']:.2f}: only {vid[s['i']] * 100:.0f} % of the picture changes at the cut")
+        # the transition kit (../transitions.js, 30 Nov): a POP! back (subj "pop-back") is not a cut: it grows out of the shot before it and
+        # lands on the shot after it, like a MOVE (backward compatible: no earlier episode has that subject)
+        trx = lambda x: x['kind'] == 'MOVE' or 'pop-back' in x['subj'] or 'shrink-in' in x['subj']
+        if s['i'] in vid and vid[s['i']] < .35 and not trx(s) and not trx(shots[s['i'] - 2]): fail('ii', f"shot {s['i']} at {s['t0']:.2f}: only {vid[s['i']] * 100:.0f} % of the picture changes at the cut")
 for p_, s in zip(shots, shots[1:]):
     P(f"  {'ok  ' if not any(f'shots {p_[chr(105)]}->' in m or f'shot {s[chr(105)]} at' in m for m in fails.get('ii', [])) else 'FAIL'} {p_['i']:>2} {p_['kind']:5} {'+'.join(p_['subj']):22} -> {s['i']:>2} {s['kind']:5} {'+'.join(s['subj']):22}" + (f"  picture change {vid[s['i']] * 100:.0f} %" if s['i'] in vid else ''))
 # (iii) faces, bubbles, sound-words in frame

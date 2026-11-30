@@ -1,14 +1,16 @@
-"""script.py: P4 EP17 "Shape of Shadows: Triangular, Circular, Sundial | Can a Cone Make a Circle? | P4 Science", the fifteenth new-style
-"TheOneApp, Explained" episode (script about 4:28 before the key-word pops and the card holds). Built line for line from the build-ready
-script v3 (vault Plans/videos/P4-new/p4_ep17_explained_script.md, 30 Nov 2026: the spot-the-mistake beat with Momo's notes ("Around noon, my
-shadow is the longest." -> "the shortest"); v3: the four Mark Sentence cards SPREAD through the episode: card 1 after the ZOOM IN!, cards 2, 3
-and 4 after the side by side; all four read by Momo (the script's reader); each card opens with his own "Say it with me!" (the brief: one per
-card)).
-Modelled on P4 EP16 Explained (../p4ep16ex): the same hook, pick, ZOOM IN!, ride, side by side, spot the mistake, answer, Mark Sentence
-cards and close, the key-word shelf. NO GLITCH; no costumes; no guest. Every line is the script's.
+"""script.py: P4 EP17 "Shape of Shadows: Triangular, Circular, Sundial | Can a Cone Make a Circle? | P4 EP17", the fifteenth new-style
+"TheOneApp, Explained" episode and the FIRST WITH THE COLD OPEN. Built line for line from the build-ready script v4 (vault
+Plans/videos/P4-new/p4_ep17_explained_script.md, 30 Nov 2026): v4 the cold open (Basil's shadow show at the night void deck wall, his wrong
+idea "a cone only makes triangle shadows"; Momo and Pip come in; Heart: "Hello, I'm Heart! Hmm... what decides the shape of a shadow? Let's
+investigate!") replaces the hook, the trio beat and the welcome; Basil turns the hat in the pick; Basil's answer line before Pip's; THE
+PAYOFF before "Tell someone at home!" (Basil turns the hat tip to the torch: a round moon, "So THAT's how!"). v3: the four Mark Sentence cards
+spread out (card 1 after the ZOOM IN!, cards 2-4 after the side by side), all read by Momo, each opening with his own "Say it with me!".
+The spot the mistake: Momo's notes ("Around noon, my shadow is the longest." -> "the shortest"), a different misconception from the cold open.
+The ride uses the shared SHRINK / POP! transition kit (../transitions.js): ("mark", "shrinkmove") + 1.85 s, ("mark", "popmove") + 1.75 s.
+NO GLITCH; no costumes; no guest. Every line is the script's.
 THE SHELF AND THE READ-ALONG are the 17B spelling list (TheOneApp spell-words.js), five of no. 17's pairs verbatim (Heart's clips already in
-spell.pack): SHAPE, TRIANGULAR, CIRCULAR, OPPOSITE, SUNDIAL, in the order first said (SHAPE in the welcome's "the shape of a shadow": the
-shelf is hidden in the hook; TRIANGULAR at the end of z104; CIRCULAR at the end of z106; OPPOSITE in s106; SUNDIAL at the end of s107).
+spell.pack): SHAPE, TRIANGULAR, CIRCULAR, OPPOSITE, SUNDIAL, in the order first said (SHAPE in Heart's cold-open line h004, in the welcome
+scene where the shelf shows; TRIANGULAR at the end of z104; CIRCULAR at the end of z106; OPPOSITE in s106; SUNDIAL at the end of s107).
 SEQ items as P4 EP3: ("scene", name) · ("say", id, who, text, {opts}) · ("wait", s) · ("mark", name)."""
 import re
 H, P, B, M, G = "heart", "pip", "basil", "momo", "glitch"

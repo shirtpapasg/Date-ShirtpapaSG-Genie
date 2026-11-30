@@ -1,8 +1,9 @@
-// s1.js: P4 EP17 Explained "Shape of Shadows: Can a Cone Make a Circle?" (30 Nov 2026): THE HOOK (the void deck wall at night, the party
-// hat side-on in the torch light, a TRIANGLE shadow on the wall; CAN A CONE MAKE A CIRCLE? from the first frame; Heart's voice at 0.3 s), the
-// quick trio beat (Basil: a triangle is a triangle; Pip: unless we turn it?; NO GLITCH in this episode), the welcome (the trio at the lit
-// wall; SHAPE pops), THE PICK (Momo turns the hat, tip to the torch; the wall hidden by a "?" panel: 1 A TRIANGLE, 2 A CIRCLE, 3 A TINY DOT),
-// THE LOCK-IN and THE PICKS (Basil 1, Momo 2, Pip 3).
+// s1.js: P4 EP17 Explained "Shape of Shadows: Can a Cone Make a Circle?" (30 Nov 2026, script v4): THE COLD OPEN (the first in the series:
+// Basil's shadow show at the void deck wall at night: the party hat side-on on a puppet stick in Pip's torch light, a triangle "mountain" on
+// the wall, the BASIL'S SHADOW SHOW card; CAN A CONE MAKE A CIRCLE? and TA-DA! from the first frame; Basil: "a cone only makes triangle
+// shadows"; Momo and Pip come in (a cut: no walk poses); Heart arrives: the welcome + "Let's investigate!", SHAPE pops), THE PICK (Basil
+// turns the hat on its stick, tip to the torch; the wall hidden by a "?" panel: 1 A TRIANGLE, 2 A CIRCLE, 3 A TINY DOT), THE LOCK-IN and
+// THE PICKS (Basil 1, Momo 2, Pip 3). The show set (showSet, wallWide) is also the ZOOM IN! wide, the POP! back, the payoff and the close.
 // STAGED SHOTS (../kit/stage.js): every shot composed for itself; cuts only in the gaps between lines. No costumes: the buddies in their
 // painted P4 look (Pip's goggles; Basil and Momo bare). Built on P4 EP16 Explained's s1.js; the wall is ep15art.js, the hat ep17art.js.
 // EVERY SHADOW OF THE HAT is the true projection from the torch's bulb (ep17art.js coneShadow): nothing drawn by hand.
