@@ -1,7 +1,7 @@
 # P4 EP9 "Solid, Liquid or Gas? Definite Shape, Definite Volume, Compressed | P4 Science": the seventh new-style TheOneApp, Explained episode. STATE (29 Nov 2026)
 Built line for line from the build-ready script (vault `Plans/videos/P4-new/p4_ep09_explained_script.md`, re-timed from 0:00.3); the
 teacher: "so far this format is stable. Go ahead and create all the way to episode 10. put them live" (later EP15; no review round).
-**Status: see "Result" at the end.** Copied from `../p4ep08ex/` (the live 8B, the template) and changed only here; the one shared file changed
+**LIVE: https://youtu.be/m05nOtJkFTA** (30 Nov 2026 UTC; both P4 playlists after pT04zqL8ZQw, position 9; TheOneApp PR #298, entry 9B + its spelling comb: merged, not deployed). Copied from `../p4ep08ex/` (the live 8B, the template) and changed only here; the one shared file changed
 is `../thumb_p4ex.js` (an entry added for p4ep09ex). `lib.js` here (the episode's own copy) gained `window.KWRC` (the read-along pill spots).
 
 ## TWO NEW STANDING PIECES (the teacher, 29 Nov 2026, for EP9 on): EP10+ COPY THEM FROM HERE
@@ -31,7 +31,7 @@ is `../thumb_p4ex.js` (an entry added for p4ep09ex). `lib.js` here (the episode'
    Note: the house rule "No coloured circles/discs behind buddies" vs the teacher's reference picture (a disc): the disc follows the picture.
 
 ## The episode
-3:52.5 (about 6977 frames, 1920x1080, 30 fps). File in RAM: `/dev/shm/p4ep09ex/p4ep09_ex.mp4` (rebuilt by `rebuild_and_upload.sh` if missing).
+3:52.6 (6977 frames, 1920x1080, 30 fps). File in RAM: `/dev/shm/p4ep09ex/p4ep09_ex.mp4` (rebuilt by `rebuild_and_upload.sh` if missing).
 57 staged shots, 2 camera moves (the ZOOM IN! dive onto the desk, the SHRINK! through the cap into the syringe of air). No GLITCH, no
 costumes, no guest: Pip in his goggles (items_options C; his "squeamish" painting wears a bike helmet: NOT used), Basil and Momo bare.
 Scenes: hook (two capped plastic syringes, no needles, one of air and one of water, a child's hand on each plunger, WHICH ONE CAN YOU
@@ -62,7 +62,10 @@ home · the read-along (the shelf in the middle) · "Now you know!" + 4 s.
 ## Checks (qa/)
 Before the render: `shot_rules` ALL RULES PASS on the census (0 cuts inside a line, 0 crops, longest shot 9.52 s (the read-along card),
 2 moves; Basil only from his painted sprites; Pip's goggles whole in 3084 samples); `face_cover_scan`: no face covered.
-The video checks: see "Result".
+On the video: `shot_rules` ALL RULES PASS (the near-duplicate test included); `hold_check` longest hold 8.75 s (the first Mark Sentence card),
+0 over 10 s; `camera_motion_check` PASS; `finish.txt` 232.6 s, -16.1 LUFS, true peak -3.5 dBTP, 0 decode errors, 6977 frames. Two earlier
+renders failed and were fixed: a 10.25 s hold (the balloon -> the full box: both pale) and a 10.0 s one (the block -> the pour -> the bowl),
+and a near-duplicate cut (THREE STATES -> the solid: both cream): the solid, the pour and the full box now on dark backdrops.
 Visual review: stills every 2 s before the render (115 frames, contact sheets), then the contact sheet and the cut sheets of the render.
 Fixed on the way: Pip's "squeamish" pose (a bike helmet: now surprised); the balloon in THREE STATES (neck up: now neck down); the pour
 (cut off mid-way: now starts on "two hundred" and ends inside its shot); the ride's medium and spring shots (the edge of the set showed:
@@ -77,4 +80,7 @@ face: raised, Well done! above them); the Mark Sentence "Say it with me!" bubble
 -> the checks on the video. All of it, then the upload: `bash rebuild_and_upload.sh`.
 
 ## Result
-(filled in after the render and the upload)
+Uploaded 30 Nov 2026 as m05nOtJkFTA (public, Made for Kids, the buddy thumbnail set, both P4 playlists at position 9 after EP8 Explained).
+The old no. 9 h1hh1VGfmFk stays live. `apply_chapters.py --only m05nOtJkFTA`: nothing to change (the chapters are in the description).
+TheOneApp PR #298 (9B + the comb: solid, liquid, gas, definite shape, definite volume) merged; npm test 643 pass, 3 fail (208, 634, 637, as main).
+- **To add later:** Heart's spelling clips for "compressed" and "no definite shape" (then they can join the comb and a later shelf).
