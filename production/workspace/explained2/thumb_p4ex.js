@@ -23,6 +23,7 @@ const W2 = (a, b, o = {}) => [{ t: a, x: 1250, y: o.y1 || 112, size: o.s1 || 116
    EP16 added 30 Nov: Basil surprised, a coral burst, GIANT SHADOW?, the torch and Basil's tiny paw-shadow dragon on the lit wall;
    EP18 added 30 Nov: Momo surprised (plain painting), an orange-red burst, HOW HOT?, an iced and a warm bowl and a thermometer;
    EP19 added 30 Nov: Basil surprised (plain painting), a violet-purple burst, WHICH IS HOTTER?, the big mug and the small cup with heat lines and a ?;
+   EP20 added 30 Nov: Pip surprised (plain painting, no goggles), an icy teal burst, DOES COLD FLOW?, a big ice cube on a paw and a ?;
    EP17 added 30 Nov: Pip surprised (goggles whole), a sky-blue burst, WHICH SHAPE?, the party hat in the torch beam, tip to the torch, a ? where
    its shadow would be: nothing of the answer):
    ep        the episode folder (its page.html draws the cuts: every drawing function of that episode is available; see its s3.js window.THUMB)
@@ -121,6 +122,13 @@ const P4 = {
     cuts: { cups: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#2A1F5E"/>' + heatOut19(1.3, -40, -40, [-150, -115, -80, -45, -15], 190, 330, { w: 16, amp: 16 }) + heatOut19(1.3, 640, 90, [-150, -115, -80, -45, -15], 130, 250, { w: 14, amp: 14 }) + vesAt(mugE19(1.3), -40, 290, 1.45) + vesAt(cupE19(1.3, { hs: -1 }), 640, 290, 1.45) + T(320, 40, '?', 300, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
     layers: [{ cut: 'cups', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
     words: W2('WHICH IS', 'HOTTER?', { s1: 118, s2: 160 }) },
+  // EP20 added 30 Nov: Pip surprised (his plain painting: noitems.js, no goggles), an icy teal burst (EP19 violet-purple), DOES COLD FLOW?, a big ice
+  // cube held in Basil's paw (the episode's paw, palm up), drops falling, and a ?: no heat lines and no arrows, so nothing of the answer
+  p4ep20ex: { buddy: 'pip',
+    bg: { c: ['#E3FFFC', '#19C3C8', '#0B4F66'], at: [860, 430], rays: .22 },
+    cuts: { ice: `TF(620, 540, 1, '<defs><clipPath id="th20c"><rect x="-430" y="-330" width="1460" height="660" rx="60"/></clipPath></defs><rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#163A5E"/><g clip-path="url(#th20c)">' + TF(330, 180, 1.05, pawUp20()) + TF(342, 180 - 160, 1, iceCube20(1.3, 310)) + TF(330, 180, 1.05, pawUp20({ front: 1 })) + drop20(250, 270, 20) + drop20(420, 300, 16) + '</g>' + T(820, 40, '?', 320, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'ice', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('DOES COLD', 'FLOW?', { s1: 112, s2: 170 }) },
 };
 const OUT = (ep) => `${ep}/thumb_buddy.jpg`, OLD = (ep) => `${ep}/thumb_ex.jpg`;
 // register each entry with thumb_v2.js under its folder name
