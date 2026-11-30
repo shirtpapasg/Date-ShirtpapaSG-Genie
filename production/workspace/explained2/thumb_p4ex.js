@@ -21,6 +21,7 @@ const W2 = (a, b, o = {}) => [{ t: a, x: 1250, y: o.y1 || 112, size: o.s1 || 116
 
 /* One entry per episode (EP15 added 30 Nov: Momo surprised, a lime burst, WHICH SHADOW?, the torch and the three objects, no shadows shown;
    EP16 added 30 Nov: Basil surprised, a coral burst, GIANT SHADOW?, the torch and Basil's tiny paw-shadow dragon on the lit wall;
+   EP18 added 30 Nov: Momo surprised (plain painting), an orange-red burst, HOW HOT?, an iced and a warm bowl and a thermometer;
    EP17 added 30 Nov: Pip surprised (goggles whole), a sky-blue burst, WHICH SHAPE?, the party hat in the torch beam, tip to the torch, a ? where
    its shadow would be: nothing of the answer):
    ep        the episode folder (its page.html draws the cuts: every drawing function of that episode is available; see its s3.js window.THUMB)
@@ -105,6 +106,13 @@ const P4 = {
     cuts: { hat: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#232A5A"/><ellipse cx="560" cy="0" rx="420" ry="290" fill="url(#e15Spot)"/><path d="M-160 40 L1000 -250 L1000 330 L-160 80Z" fill="#FFF3C0" opacity=".18"/>' + TF(-300, 60, 1.05, torchP(1.3, { on: 1 })) + hatP(1.3, coneG([300, 40, 0], [-1, -.12, -.5], 150, 330), {}) + T(820, 110, '?', 340, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
     layers: [{ cut: 'hat', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
     words: W2('WHICH', 'SHAPE?', { s1: 124, s2: 150 }) },
+  // EP18 added 30 Nov: Momo surprised (momo_v2_surprised: her plain orange painting, = p4ep02/spr/momo_surprised; the buddies wear no items), a warm orange-red burst (EP17 sky-blue), HOW HOT?,
+  // an ICED bowl and a WARM bowl with a laboratory thermometer between them: nothing of the answer (one warm, one cool)
+  p4ep18ex: { buddy: 'momo_v2_surprised',
+    bg: { c: ['#FFF0D6', '#FF6A1A', '#9A2208'], at: [860, 430], rays: .22 },
+    cuts: { bowls: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#23305E"/>' + bowlAt(1.3, -90, 280, 1.2, { kind: "iced", tag: "ICED", tagX: 0 }) + bowlAt(1.3, 640, 280, 1.2, { kind: "warm", tag: "WARM", tagX: 0 }) + TF(275, 250, .62, thermoE18(1.3, { T: 30, numSize: 24 })) + T(940, -40, '?', 300, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'bowls', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('HOW', 'HOT?', { s1: 130, s2: 170 }) },
 };
 const OUT = (ep) => `${ep}/thumb_buddy.jpg`, OLD = (ep) => `${ep}/thumb_ex.jpg`;
 // register each entry with thumb_v2.js under its folder name
