@@ -167,6 +167,6 @@ function rideBlob(t, f, o = {}) { const W = rideW(f), Hh = rideH(f), cy = RDK - 
     s += OP(o.streak * (1 - ph), `<path d="M${n2(x - sgn * 70)} ${n2(y)} H${n2(x)}" stroke="#E8FFD0" stroke-width="8" stroke-linecap="round"/>`); }
   return s; }
 // the world behind the blob: the void deck huge and blurred, the desk's top (wood) from RDK down
-function rideWorld12(t, o = {}) { return stageBG("vd3", [700, 380], 3.0, [960, 420], { blur: 8 }) + `<rect width="1920" height="1080" fill="#FFF3DC" opacity=".2"/>`
+function rideWorld12(t, o = {}) { return stageBG("vd3", o.wp || [700, 380], o.z || 3.0, [960, 420], { blur: 8 }) + `<rect width="1920" height="1080" fill="#FFF3DC" opacity=".2"/>`
   + `<rect x="-200" y="${RDK - 10}" width="2320" height="400" fill="url(#e12Desk)"/><path d="M-200 ${RDK - 10} H2120" stroke="#A3865A" stroke-width="6"/>`
   + [0, 1, 2].map((i) => `<path d="M-200 ${RDK + 50 + i * 45} H2120" stroke="#B89466" stroke-width="3" opacity=".5"/>`).join(""); }

@@ -41,7 +41,7 @@ function shotBasilHyp(t) { const u = LA("z104") + .4;
 function shotFair(t) { return plainBackdrop({ c0: "#EAF2FF", c1: "#B9CEF2" }) + planBox(t, 1, 1330, 560, 1.15) + chip(t, MK("kwvar") + 2.4, 520, 920, "change only ONE", 50, "#fff", "#1F5FD0"); }
 // 18: CHANGED: THE SHAPE: the ball and the pancake side by side, each outline red-traced (a variable: a thing that can change)
 function shotChanged(t) { const th = MK("thing") - .2, sh = MK("shape") - .2;
-  return plainBackdrop({ c0: "#F4F0FF", c1: "#CFC4F0" }) + divider + TF(520, 800, 1.6, ballP(t, { r: 92 }) + redTrace(`M${-92 * 1.03 - 12} ${-92 * .97} a${92 * 1.03 + 12} ${92 * .97 + 12} 0 1 0 ${2 * (92 * 1.03 + 12)} 0 a${92 * 1.03 + 12} ${92 * .97 + 12} 0 1 0 ${-2 * (92 * 1.03 + 12)} 0`, clamp((t - sh) / .7), 10, 1.6))
+  return plainBackdrop({ c0: "#3A2F7A", c1: "#17123A" }) + divider.replace(P.ink, "#fff") + TF(520, 800, 1.6, ballP(t, { r: 92 }) + redTrace(`M${-92 * 1.03 - 12} ${-92 * .97} a${92 * 1.03 + 12} ${92 * .97 + 12} 0 1 0 ${2 * (92 * 1.03 + 12)} 0 a${92 * 1.03 + 12} ${92 * .97 + 12} 0 1 0 ${-2 * (92 * 1.03 + 12)} 0`, clamp((t - sh) / .7), 10, 1.6))
     + TF(1400, 760, 1.05, pancakeP(t, { r: 92, id: "ch", trace: clamp((t - sh - .4) / .7), k: 1.05 }))
     + chip(t, th, 960, 160, "VARIABLE: a thing that can change", 50, "#fff") + chip(t, sh, 960, 300, "CHANGED: THE SHAPE", 60) + chip(t, sh + .2, 520, 960, "ball", 46, "#fff") + chip(t, sh + .5, 1400, 960, "pancake", 46, "#fff"); }
 // 19: KEPT THE SAME: the same plasticine, the same balance (chips; the plasticine and the balance)
@@ -102,7 +102,7 @@ const RU = { momo: -.74, basil: -.5, pip: .62 };
 const rideAt = (who, f) => { const x = RCX + RU[who] * rideW(f); return [x, rideTopY(f, x) + 8]; };
 function rideScene(t, c, h, poses = {}, o = {}) { const f = o.f === undefined ? rideF(t) : o.f;
   let w = rideBlob(t, f, { streak: o.streak || 0 }); if (o.pin) w += TF(RCX - 40, pinY(t), 1, pinPersp(PR, { rot: pinRot(t) }));
-  let s = rideWorld12(t) + CAM(w, c[0], c[1], c[2]);
+  let s = rideWorld12(t, o.bg || {}) + CAM(w, c[0], c[1], c[2]);
   for (const who of o.cast || ["momo", "basil", "pip"]) { const [x, y] = camPt(c, rideAt(who, f)), dx = (o.slide || {})[who] || 0;
     s += stageCast(who, x + dx, y, h, t, { flip: who === "basil" || RU[who] > 0, look: who === "pip" ? -3 : 3, poses: poses[who] || [[0, "sit"]], achieved: (o.ach || {})[who] }); }
   return s; }
@@ -116,7 +116,7 @@ function shotSquash(t) { const c = [1, 960, 540], h0 = MK("hold") + .35;
 // 26 TWO: Momo and Basil slide outwards on the spreading plasticine (WHEEE!), streaks running outwards under them
 const C26 = () => camOn([680, 700], 1.9, 900, 640);
 function shotSlide(t) { const c = C26(), sl = (t - LA("r104"));
-  return rideScene(t, c, 330, { momo: [[0, "surprised"], [LB("r104") + .1, "cheer"]], basil: [[0, "surprised"]] }, { cast: ["momo", "basil"], streak: 1, ach: { momo: true } })
+  return rideScene(t, c, 330, { momo: [[0, "surprised"], [LB("r104") + .1, "cheer"]], basil: [[0, "surprised"]] }, { cast: ["momo", "basil"], streak: 1, ach: { momo: true }, bg: { wp: [1560, 600], z: 3.2 } })
     + say("r104", 1300, 200, t, { maxW: 700 }) + sfxWord(t, LA("r104") + .3, 1500, 640, "WHEEE!", { size: 92, d: 1.4, rot: -8 }); }
 // 27 WIDE: the whole pancake below the trio, every edge in view (nothing falls off, nothing is added)
 const C27 = () => camOn([960, 760], 1.05, 960, 640);

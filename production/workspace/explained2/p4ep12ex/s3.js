@@ -31,7 +31,7 @@ function shotPiece(t) { const p = MK("piece") - .2, K = 2.1;
     + stageCast("pip", 1610, 1100, 420, t, { flip: true, look: -3, poses: [[0, "thinking"], [LB("s104") + .1, "pointing"]] }); }
 // 35: TWO THINGS CHANGED: ✗ NOT A FAIR TEST (the two changes listed)
 function shotTwo(t) { const w = MK("two") - .2, n = MK("notfair") - .3;
-  return plainBackdrop({ c0: "#F4F0FF", c1: "#CFC4F0" }) + TF(520, 720, 1.45, pancakeP(t, { r: 92, id: "m3", bite: 1 })) + TF(560, 930, 1.6, pieceP(1))
+  return plainBackdrop({ c0: "#5A2350", c1: "#24102A" }) + TF(520, 720, 1.45, pancakeP(t, { r: 92, id: "m3", bite: 1 })) + TF(560, 930, 1.6, pieceP(1))
     + chip(t, w, 1300, 470, "1. the shape", 52, "#fff") + chip(t, w + .4, 1300, 600, "2. a piece taken off", 52, "#fff")
     + chip(t, w + .1, 960, 200, "TWO THINGS CHANGED", 66) + chip(t, n, 1300, 800, "✗ not a fair test", 60, "#fff", "#9E1328"); }
 // 36: side by side: a PLASTICINE CUBE and a WOODEN CUBE, the same size (red outlines; 3 cm marked on each)
