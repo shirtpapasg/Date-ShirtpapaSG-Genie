@@ -32,7 +32,7 @@ const BLK = 100;
 function shotSolid(t) { const bx = MK("inbox") - .2, k = MK("keeps") - .2, u = clamp((t - k) / .8);
   const cup = TF(560, 860, 2.2, cupE8(t, {}) + TF(-16, -CUP.bt, 1, blockE8(BLK)) + (u > 0 ? redTrace(blockOutline(BLK, -16, -CUP.bt), u, 10, 2.2) : ""));
   const box = OP(clamp((t - bx) / .3), TF(1360, 880, 2.2, boxBack9(240, 70, 70) + TF(-10, -20, 1, blockE8(BLK)) + boxFront9(240, 70, 70) + (u > 0 ? redTrace(blockOutline(BLK, -10, -20), u, 10, 2.2) : "")));
-  return plainBackdrop({ c0: "#FFFBE6", c1: "#F2E2A6" }) + divider + cup + box + chip(t, LA("z103"), 960, 120, "SOLID: a wooden block", 54) + chip(t, MK("incup") - .2, 560, 990, "in a cup", 46, "#fff") + chip(t, bx, 1360, 990, "in a box", 46, "#fff")
+  return plainBackdrop({ c0: "#4A3466", c1: "#24163A" }) + divider + cup + box + chip(t, LA("z103"), 960, 120, "SOLID: a wooden block", 54) + chip(t, MK("incup") - .2, 560, 990, "in a cup", 46, "#fff") + chip(t, bx, 1360, 990, "in a box", 46, "#fff")
     + chip(t, k + .3, 1500, 300, "it keeps its shape", 46, "#fff", "#9E1328"); }
 // 16: DEFINITE SHAPE · DEFINITE VOLUME (the block big; its outline traced; the space it takes up, dashed)
 function shotDefinite(t) { const s_ = MK("dshape") - .3, v = MK("dvol") - .3, S = 300;
@@ -48,9 +48,9 @@ function shotFixed(t) { const f = MK("fixed") - .1, u = clamp((t - f) / 1.0), e 
     + chip(t, f, 960, 130, "DEFINITE = FIXED", 64) + chip(t, MK("change") - .2, 960, 1000, "the same shape, the same volume", 46, "#fff"); }
 // 19: LIQUID: 200 ml poured from a tall glass into a wide bowl (GLUG-GLUG!)
 function shotPour(t) { const t0 = MK("hundred") - .1, u = clamp((t - t0) / 3.2);
-  return plainBackdrop({ c0: "#FFF3EA", c1: "#F2C9A8" }) + pourE9(t, u, 1250, 960, 520, 960, 1.25) + chip(t, LA("z107"), 960, 110, "LIQUID: water", 54)
+  return plainBackdrop({ c0: "#2F6474", c1: "#123844" }) + pourE9(t, u, 1250, 960, 520, 960, 1.25) + chip(t, LA("z107"), 960, 110, "LIQUID: water", 54)
     + (u < .25 ? chip(t, MK("hundred") - .2, 520, 330, "200 mℓ", 52, "#fff", "#1D5E93") : "") + chip(t, MK("wide") - .2, 1250, 1010, "a wide bowl", 46, "#fff")
-    + sfxWord(t, t0 + 1.3, 1480, 640, "GLUG-GLUG!", { size: 84, d: 1.0, rot: 7, col: "#9FD8FF" }); }
+    + sfxWord(t, t0 + 1.3, 600, 560, "GLUG-GLUG!", { size: 84, d: 1.0, rot: 7, col: "#9FD8FF" }); }
 // 20: the water in the bowl: still 200 ml (a red trace round the water), a new shape
 function shotBowl(t) { const v = MK("lvol") - .3, s_ = MK("lshape") - .3;
   return plainBackdrop({ c0: "#F4F0FF", c1: "#CFC4F0" }) + TF(1040, 900, 2.1, bowlE9(t, { fill: 1, trace: clamp((t - v) / .8), k: 2.1 })) + TF(300, 920, .95, tallGlassE9(t, { fill: 0 }))
@@ -64,7 +64,7 @@ function shotBalloon(t) { const t0 = MK("bigbox") - .1, u = clamp((t - t0) / 2.4
     + chip(t, t0 + .8, 1080, 1010, "the glow shows the air (air is invisible)", 40, "#fff"); }
 // 23: the glow fills the whole box (a red trace round the box): no definite shape, no definite volume, it fills its container
 function shotBoxFull(t) { const s_ = MK("gshape") - .3, v = MK("gvol") - .3, f = MK("gfill") - .3, K = 1.5, X = 900, Y = 930;
-  return plainBackdrop({ c0: "#FFF0F2", c1: "#F2C4CC" }) + TF(X, Y, K, clearBoxE9(t, { glow: 1, full: .6 + .3 * Math.sin(t * 2), trace: clamp((t - f) / .9), k: K })) + TF(X + K * (-CB.w / 2 - 60), Y + K * (-CB.h / 2), K, balloonE9(t, 0))
+  return plainBackdrop({ c0: "#3A3F7A", c1: "#171A3E" }) + TF(X, Y, K, clearBoxE9(t, { glow: 1, full: .6 + .3 * Math.sin(t * 2), trace: clamp((t - f) / .9), k: K })) + TF(X + K * (-CB.w / 2 - 60), Y + K * (-CB.h / 2), K, balloonE9(t, 0))
     + chip(t, s_, 520, 1010, "NO DEFINITE SHAPE", 50, "#fff", "#9E1328") + chip(t, v, 1340, 1010, "NO DEFINITE VOLUME", 50, "#fff", "#9E1328") + chip(t, f, 900, 80, "it spreads out to fill its container", 44); }
 // a buddy's reaction close-up: back in the room (the void deck behind the desk, blurred: depth of field)
 const zoomCU = (t, who, x, y, h, o = {}, extra = "") => stageBG("vd3", [o.wx || 980, 700], 2.0, [960, 540], { blur: 4 }) + extra + stageCast(who, x, y, h, t, { poses: [[0, "sit"]], ...o });
@@ -125,12 +125,12 @@ function shotNextDoor(t) { return bigDesk(t) + TF(1060, 520, 1.6, syrE9(t, { wat
   + barCast(t, { h: 230, xs: { momo: 420, pip: 640, basil: 860 }, view: [1, 960, 540 + (BR.floor + 6 - 1000)], poses: { momo: [[0, "pointing"]], pip: [[0, "thinking"]], basil: [[0, "thinking"]] } }); }
 // 33: the hand pushes the water syringe's plunger: it does not move (CLUNK!); Pip in front
 function shotStuck(t) { const p = LA("r109") - .3, sh = t > p && t < p + .5 ? 3 * Math.sin((t - p) * 60) : 0;
-  return bigDesk(t, "#D6F0E8") + `<rect width="1920" height="1080" fill="#BFE8D8" opacity=".35"/>` + TF(1250 + sh, 400, 1.5, syrE9(t, { water: true })) + TF(1250 + 1.5 * (syrThumbX(0) - 22) + sh, 400, 1, handE9(1.35, { press: 1 }))
+  return bigDesk(t, "#D6F0E8") + `<rect width="1920" height="1080" fill="#BFE8D8" opacity=".35"/>` + TF(1200 + sh, 540, 1.5, syrE9(t, { water: true })) + TF(1200 + 1.5 * (syrThumbX(0) - 22) + sh, 540, 1, handE9(1.35, { press: 1 }))
     + sfxWord(t, p, 780, 310, "CLUNK!", { size: 96, d: .9, rot: 8, col: "#FFB347" }) + stageCast("pip", 1450, 1240, 600, t, { flip: true, look: -3, poses: [[0, "surprised"], [W1("r109")[2].a, "pointing"]] }) + say("r109", 900, 800, t); }
 // 34: NOT COMPRESSED (a label on the water syringe, close), POP! on the word
 function shotNotComp(t) { const c = MK("cannot") - .3;
-  return plainBackdrop({ c0: "#EAF4FF", c1: "#9CC6EA" }) + TF(900, 560, 2.5, syrE9(t, { water: true, sealTrace: clamp((t - c) / .6), k: 2.5 }))
-    + LAB(partTag(t, c, 560, 190, "NOT COMPRESSED", "the plunger stays put", "#1D5E93", 900 + 2.5 * (sealX(0) - 20), 560 - 2.5 * SY.r, { size: 60 }))
+  return plainBackdrop({ c0: "#EAF4FF", c1: "#9CC6EA" }) + TF(900, 630, 2.5, syrE9(t, { water: true, sealTrace: clamp((t - c) / .6), k: 2.5 }))
+    + LAB(partTag(t, c, 560, 190, "NOT COMPRESSED", "the plunger stays put", "#1D5E93", 900 + 2.5 * (sealX(0) - 20), 630 - 2.5 * SY.r, { size: 60 }))
     + chip(t, c + .8, 760, 960, "water cannot be compressed like air", 44, "#fff", "#1D5E93") + sfxWord(t, MK("pop") - .05, 1620, 920, "POP!", { size: 110, d: .85 }); }
 const SH_RIDE = () => [
   /* 25 WIDE (the ride opens on its wide): the trio at the desk; the air syringe glows */

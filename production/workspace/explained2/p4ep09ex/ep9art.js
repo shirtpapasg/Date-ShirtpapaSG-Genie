@@ -123,7 +123,7 @@ function bowlE9(t, o = {}) { const { r, d } = BW, f = o.fill === undefined ? 1 :
   return s; }
 // THE POUR (screen units): the bowl at (bx, by) scale k, the glass starting upright at (gx, gy); u 0..1 over the shot: lift and tip the
 // glass over the bowl (0 .. .3), pour (.3 .. .85: the water leaves the glass and fills the bowl), back upright and empty (.85 .. 1)
-function pourE9(t, u, bx, by, gx, gy, k = 1) { const tip = eio(clamp(u / .3)) * (1 - eio(clamp((u - .85) / .15))), f = clamp((u - .3) / .55), pour = u > .3 && u < .87;
+function pourE9(t, u, bx, by, gx, gy, k = 1) { const tip = eio(clamp(u / .3)), f = clamp((u - .3) / .55), pour = u > .3 && u < .87;   // the empty glass stays tipped over the bowl (set upright there it stood inside the bowl)
   const ang = -108 * tip, lip = [-TG.w - 8, -TG.h - 6];                // tips to the LEFT (the left lip over the bowl)
   const lipW = [lerp(gx + k * lip[0], bx + k * 60, eio(clamp(u / .3))), lerp(gy + k * lip[1], by - k * (BW.d + 70), eio(clamp(u / .3)))];
   // the glass's base in the world: lip + R(ang) * (0 - lip) * k
