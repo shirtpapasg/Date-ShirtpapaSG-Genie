@@ -52,7 +52,7 @@ function shotCurve(t) { const X = 960, K = 5.0, Y = 620 + K * 284, b = MK("botto
 function shotEyeLevel(t) { const X = 1150, K = 3.2, Y = 600 + K * 284, e = MK("eye") - .2, ex = 300, ey = 600;
   return plainBackdrop({ c0: "#FFF6EC", c1: "#F2D2B4" }) + TF(X, Y, K, cylE11(t, { v: 50, trace: { men: 1 }, k: K }))
     + eyeLine(ex + 80, ey, X, ey, clamp((t - e - .3) / .6)) + TF(ex, ey, 1.4 * spring(t, e, .4), eyeE11(t, 1))
-    + chip(t, e + .2, 520, 840, "EYE LEVEL", 64) + chip(t, MK("withwater") - .2, 520, 960, "level with the water", 46, "#fff"); }
+    + chip(t, MK("withwater") - .2, 640, 960, "level with the water", 46, "#fff"); }
 // 23: the eye moves above, then below the level (WOBBLE!): from there the reading looks wrong
 function shotWobble(t) { const X = 1150, K = 3.2, Y = 600 + K * 284, ab = MK("above") - .2, bl = MK("below") - .2, ex = 300, ey0 = 600;
   const ey = t < ab ? ey0 : t < bl ? lerp(ey0, 300, eio(clamp((t - ab) / .5))) : lerp(300, 880, eio(clamp((t - bl) / .7)));
@@ -75,7 +75,7 @@ const SH_ZOOM = () => [
     render: (t) => zoomCU(t, "pip", 1340, 1430, 1170, { flip: true, look: -5, wx: 700, poses: [[0, "thinking"], [MK("curved0") - .1, "surprised"], [LB("z106") + .6, "thinking"]] }, pipPeer(t)) + say("z106", 1300, 230, t, { maxW: 720 }) + HUD(t) },
   { t0: gapCut("z106", "z107"), kind: "INS", subj: ["curve"], scene: "zoom", label: "INSERT: CURVED SURFACE: the bottom of the curve on the 50 mark (red trace)", render: (t) => shotCurve(t) + HUD(t) },
   { t0: gapCut("z107", "z108"), kind: "INS", subj: ["eye-level"], scene: "zoom", label: "INSERT: EYE LEVEL (a dotted line from an eye to the bottom of the curve)", render: (t) => shotEyeLevel(t) + HUD(t) },
-  { t0: gapCut("z108", "z109"), kind: "CU", subj: ["momo"], scene: "zoom", label: "CLOSE-UP: Momo: but WHY at eye level?",
+  { t0: gapCut("z108", "z109", .9), kind: "CU", subj: ["momo"], scene: "zoom", label: "CLOSE-UP: Momo: but WHY at eye level?",
     render: (t) => zoomCU(t, "momo", 1240, 1430, 1250, { look: -2, poses: [[0, "thinking"], [LB("z109") + .05, "surprised"], [LB("z109") + .8, "sit"]] }) + say("z109", 600, 220, t, { maxW: 700 }) + HUD(t) },
   { t0: gapCut("z109", "z110"), kind: "INS", subj: ["wobble"], scene: "zoom", label: "INSERT: the eye moves above, then below, the level (WOBBLE!)", render: (t) => shotWobble(t) + HUD(t) },
 ];
@@ -94,12 +94,12 @@ function rideCast(t, c, h, poses = {}, o = {}) { let s = ""; const cy = rideCy(t
   return s; }
 const rideSet = (t, c, o = {}) => CAM(rideWorld(t, { v: rideLevel(rideCy(t)), rock: rideCy(t), flow: o.flow }), c[0], c[1], c[2]);
 // 25 MED: the trio on top of the rock, the glass and the scale beside them (Pip: waterproof?)
-const C25 = () => camOn([1000, 200], 2.2, 820, 900);
+const C25 = () => camOn([1000, 200], 2.2, 820, 860);
 function shotOnRock(t) { const c = C25(); return rideSet(t, c) + rideCast(t, c, 330, { pip: [[0, "surprised"], [W1("r102")[1].a, "worried"]], momo: [[0, "surprised"]], basil: [[0, "thinking"]] }); }
 // 26 WIDE: the rock sinks into the water (SPLOOSH!)
 function shotSink(t) { const c = [1, 960, 540], sp = rideSplash();
   return rideSet(t, c) + rideCast(t, c, 130, { momo: [[0, "sit"], [sp, "surprised"]], pip: [[0, "worried"]], basil: [[0, "sit"], [sp + .1, "surprised"]] })
-    + splash(t, sp, 700, rideY(50) - 10, 1.4) + splash(t, sp + .05, 1220, rideY(50) - 10, 1.4) + sfxWord(t, sp, 330, 520, "SPLOOSH!", { size: 92, d: 1.1, rot: -8, col: "#BFF3FF" }); }
+    + splash(t, sp, 700, rideY(50) - 10, 1.4) + splash(t, sp + .05, 1220, rideY(50) - 10, 1.4) + sfxWord(t, sp, 400, 520, "SPLOOSH!", { size: 80, d: 1.1, rot: -8, col: "#BFF3FF" }); }
 // 27 TWO: Basil and Momo on the rock, the water swirling aside below them
 const C27 = () => camOn([960, 330], 1.6, 960, 560);
 function shotSwirl(t) { const c = C27(), cy = rideCy(t);
@@ -109,7 +109,7 @@ function shotSwirl(t) { const c = C27(), cy = rideCy(t);
 function shotFlow(t) { const c = [1, 960, 540], p = MK("pushes") - .2;
   return rideSet(t, c, { flow: clamp((t - p) / .5) }) + rideCast(t, c, 130, { momo: [[0, "surprised"]], pip: [[0, "thinking"]], basil: [[0, "surprised"]] }) + chip(t, p + .3, 260, 820, "pushed aside", 46, "#fff", "#1D5E93") + chip(t, MK("occ2") - .2, 260, 700, "the rock occupies space", 40, "#fff"); }
 // 29 MED: the water level climbs past the trio (GLUG!)
-const C29 = () => camOn([1000, 520], 2.0, 820, 700);
+const C29 = () => camOn([1000, 520], 2.0, 820, 760);
 function shotRise(t) { const c = C29(), u = MK("up") - .3;
   return rideSet(t, c) + rideCast(t, c, 320, { momo: [[0, "pointing"], [LB("r106") + .4, "surprised"]], pip: [[0, "surprised"]], basil: [[0, "surprised"]] }, { xs: { momo: 815, pip: 965, basil: 1110 } }) + say("r106", 820, 150, t, { maxW: 760 })
     + sfxWord(t, u, 1280, 520, "GLUG!", { size: 96, d: 1.0, rot: 8, col: "#BFF3FF" }); }
@@ -122,20 +122,20 @@ function shotStop(t) { const c = [1, 960, 540], d = MK("newlvl") - .1;
 function shotDisplaced(t) { const X = 1100, Y = 1030, K = 1.55, d = MK("displaces") - .2, y50 = Y + K * cylY(50), y80 = Y + K * cylY(80), bx = X + K * (CYL.w + 40);
   return plainBackdrop({ c0: "#EEF7FF", c1: "#BCD6EE" }) + TF(X, Y, K, cylE11(t, { v: 80, rock: { y: -250 }, strTop: -1000, k: K }))
     + (t > d ? `<path d="M${bx} ${n2(y50)} h24 V${n2(y80)} h-24" stroke="${TRACE_RED}" stroke-width="9" fill="none" stroke-linejoin="round"/>` : "")
-    + LAB(partTag(t, d, 1560, 600, "DISPLACES", "30 mℓ of water", "#9E1328", bx + 24, (y50 + y80) / 2, { size: 58 }))
-    + chip(t, LA("r108"), 520, 380, "the rise: from 50 mℓ to 80 mℓ", 44, "#fff") + sfxWord(t, MK("pop") + .2, 560, 760, "POP!", { size: 110, d: .9 }); }
+    + LAB(partTag(t, d + .3, 1560, 640, "30 mℓ", "of water pushed up", "#9E1328", bx + 24, (y50 + y80) / 2, { size: 64 }))
+    + chip(t, LA("r108"), 520, 330, "the rise: from 50 mℓ to 80 mℓ", 44, "#fff") + sfxWord(t, MK("pop") + .2, 560, 860, "POP!", { size: 110, d: .9 }); }
 const SH_RIDE = () => [
   /* 24 WIDE (the ride opens on its wide): the trio at the desk; the rock on its string over the cylinder */
-  { t0: SCN.ride.t0, kind: "WIDE", subj: ["basil", "momo", "pip"], scene: "ride", label: "WIDE: the rock on its string over the cylinder (Heart: shrink!)", render: (t) => deskSrc(t, { mp: [[0, "sit"]], bp: [[0, "thinking"]], pp: [[0, "surprised"]] }) + HUD(t) },
+  { t0: SCN.ride.t0, kind: "WIDE", subj: ["basil", "momo", "pip"], scene: "ride", label: "WIDE: the rock on its string over the cylinder (Heart: shrink!)", away: 1, render: (t) => deskSrc(t, { mp: [[0, "sit"]], bp: [[0, "thinking"]], pp: [[0, "surprised"]] }) + HUD(t) },
   /* MOVE 2 of 2: SHRINK! onto the rock */
   { t0: MK("shrinkmove") - .05, kind: "MOVE", subj: ["rock"], scene: "ride", label: "MOVE 2/2: SHRINK! onto the rock",
     render: (t) => { const u = clamp((t - MK("shrinkmove") + .05) / .85), [lx, ly] = rigRock(), t1 = MK("shrinkmove") + .9;
       return zoomThrough(u, lx, ly, deskSrc(t, { mp: [[0, "sit"]], bp: [[0, "sit"]], pp: [[0, "surprised"]] }), shotOnRock(t1)) + sfxWord(t, MK("shrinkmove") + .02, 420, 300, "SHRINK!", { size: 100, d: .8, rot: -8 }) + HUD(t); } },
-  { t0: MK("shrinkmove") + .85, kind: "MED", subj: ["momo", "pip", "basil"], scene: "ride", label: "MEDIUM: the trio on top of the rock (Pip: waterproof?)", render: (t) => shotOnRock(t) + say("r102", 700, 230, t) + HUD(t) },
-  { t0: gapCut("r102", "r103"), kind: "WIDE", subj: ["sink"], scene: "ride", label: "WIDE: the rock sinks into the water (SPLOOSH!)", render: (t) => shotSink(t) + HUD(t) },
-  { t0: gapCut("r103", "r104"), kind: "TWO", subj: ["momo", "basil"], scene: "ride", label: "TWO-SHOT: Basil and Momo watch the water swirl aside", render: (t) => shotSwirl(t) + HUD(t) },
-  { t0: gapCut("r104", "r105"), kind: "WIDE", subj: ["flow"], scene: "ride", label: "WIDE: the water flows round the rock, up the sides (arrows up)", render: (t) => shotFlow(t) + HUD(t) },
-  { t0: gapCut("r105", "r106"), kind: "MED", subj: ["momo", "pip", "basil"], scene: "ride", label: "MEDIUM: the water level climbs past the trio (GLUG!)", render: (t) => shotRise(t) + HUD(t) },
-  { t0: gapCut("r106", "r107"), kind: "WIDE", subj: ["level-80"], scene: "ride", label: "WIDE: the rock fully under; the level stops at 80 (DING!)", render: (t) => shotStop(t) + HUD(t) },
+  { t0: MK("shrinkmove") + .85, kind: "MED", subj: ["momo", "pip", "basil"], scene: "ride", label: "MEDIUM: the trio on top of the rock (Pip: waterproof?)", away: 1, render: (t) => shotOnRock(t) + say("r102", 700, 230, t) + HUD(t) },
+  { t0: gapCut("r102", "r103"), kind: "WIDE", subj: ["sink"], scene: "ride", label: "WIDE: the rock sinks into the water (SPLOOSH!)", away: 1, render: (t) => shotSink(t) + HUD(t) },
+  { t0: gapCut("r103", "r104"), kind: "TWO", subj: ["momo", "basil"], scene: "ride", label: "TWO-SHOT: Basil and Momo watch the water swirl aside", away: 1, render: (t) => shotSwirl(t) + HUD(t) },
+  { t0: gapCut("r104", "r105"), kind: "WIDE", subj: ["flow"], scene: "ride", label: "WIDE: the water flows round the rock, up the sides (arrows up)", away: 1, render: (t) => shotFlow(t) + HUD(t) },
+  { t0: gapCut("r105", "r106"), kind: "MED", subj: ["momo", "pip", "basil"], scene: "ride", label: "MEDIUM: the water level climbs past the trio (GLUG!)", away: 1, render: (t) => shotRise(t) + HUD(t) },
+  { t0: gapCut("r106", "r107"), kind: "WIDE", subj: ["level-80"], scene: "ride", label: "WIDE: the rock fully under; the level stops at 80 (DING!)", away: 1, render: (t) => shotStop(t) + HUD(t) },
   { t0: gapCut("r107", "r108"), kind: "INS", subj: ["displaced"], scene: "ride", label: "INSERT: DISPLACES 30 mℓ (label), POP! back to size", render: (t) => shotDisplaced(t) + HUD(t) },
 ];

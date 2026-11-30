@@ -23,10 +23,10 @@ function shotBeforeAfter(t) { const b = MK("before") - .2, a = MK("s80") - .2, K
   return plainBackdrop({ c0: "#EEF7FF", c1: "#BCD6EE" }) + divider + TF(620, Y, K, cylE11(t, { v: 50, trace: { lvl: clamp((t - MK("s50") + .2) / .6) }, k: K })) + TF(1300, Y, K, cylE11(t, { v: 80, rock: { y: -250 }, strTop: -760, trace: { lvl: clamp((t - a) / .6) }, k: K }))
     + chip(t, b, 620, 1045, "BEFORE: 50 mℓ", 50, "#fff") + chip(t, a, 1300, 1045, "AFTER: 80 mℓ", 50, "#fff", "#C2410C"); }
 // 35: 80 mℓ − 50 mℓ = 30 mℓ = 30 cm³ (the two cylinders small, the sum big)
-function shotSum(t) { const s_ = MK("s30") - .6;
+function shotSum(t) { const s_ = LA("s104") + .15;
   return plainBackdrop({ c0: "#EAF7E4", c1: "#A9D49A" }) + TF(330, 1010, .8, cylE11(t, { v: 80, rock: { y: -250 }, strTop: -700 })) + TF(1590, 1010, .8, cylE11(t, { v: 50 }))
     + chip(t, LA("s104"), 330, 1040, "after", 44, "#fff") + chip(t, LA("s104") + .2, 1590, 1040, "before", 44, "#fff")
-    + chip(t, s_, 960, 300, "80 mℓ − 50 mℓ = 30 mℓ", 76) + chip(t, s_ + .8, 960, 450, "= 30 cm³", 70, "#fff", "#1D5E93") + chip(t, s_ + 1.4, 960, 590, "the rock's volume", 52, "#fff", "#9E1328")
+    + chip(t, s_, 960, 300, "80 mℓ − 50 mℓ = 30 mℓ", 76) + chip(t, MK("s30") + .1, 960, 450, "= 30 cm³", 70, "#fff", "#1D5E93") + chip(t, MK("s30") + .8, 960, 590, "the rock's volume", 52, "#fff", "#9E1328")
     + stageCast("momo", 960, 1085, 380, t, { look: 0, achieved: true, poses: [[0, "pointing"], [LB("s104") + .1, "cheer"], [LB("s104") + 1.3, "sit"]] }); }
 // 36: side by side: a BIG ROCK and a SMALL ROCK lowered into two cylinders of 50 mℓ (SPLOOSH! SPLOSH!): 50 to 80, 50 to 60
 const BS = { big: [560, 1.0, 30], small: [1360, .62, 10] };
@@ -36,7 +36,7 @@ function bsCyl(t, which, t0, K, o = {}) { const [X, k, add] = BS[which], ry = o.
   return TF(X, 1010, K, cylE11(t, { v, rock: { y: ry, k, seed: which === "big" ? 3 : 8 }, strTop: -880, trace: o.trace, k: K })); }
 function shotBigSmall(t) { const gb = MK("big") - .1, gs = MK("small") - .1, K = 1.12;
   return plainBackdrop({ c0: "#FFF6EC", c1: "#F2D2B4" }) + divider + bsCyl(t, "big", gb, K) + bsCyl(t, "small", gs, K)
-    + sfxWord(t, bsEntry(gb, 1), 360, 300, "SPLOOSH!", { size: 68, d: 1.0, rot: -8, col: "#BFF3FF" }) + sfxWord(t, bsEntry(gs, .62), 1610, 560, "SPLOSH!", { size: 62, d: 1.0, rot: 8, col: "#BFF3FF" })
+    + sfxWord(t, bsEntry(gb, 1), 400, 330, "SPLOOSH!", { size: 56, d: 1.0, rot: -8, col: "#BFF3FF" }) + sfxWord(t, bsEntry(gs, .62), 1590, 680, "SPLOSH!", { size: 54, d: 1.0, rot: 8, col: "#BFF3FF" })
     + chip(t, gb, 560, 1045, "BIG ROCK", 48, "#fff") + chip(t, gs, 1360, 1045, "SMALL ROCK", 48, "#fff"); }
 // 38: BIGGER VOLUME, MORE WATER DISPLACED: both at their new levels (80 and 60), red traces along both curved surfaces
 function shotBigger(t) { const m = MK("more") - .2, bg_ = MK("bigger") - .2, K = 1.0;
@@ -81,10 +81,10 @@ function markStrip(t, id, y, keys, x = 960) { const L = TL.lines[id], a = ramp(t
 const SH_SPOT = () => [
   /* 39 INSERT (the beat opens on Momo with her easel): MY NOTES; line 1 lights as she reads */
   { t0: SCN.spot.t0, kind: "INS", subj: ["easel", "momo"], scene: "spot", label: "INSERT (Momo the host): Momo beside her easel MY NOTES; line 1 lights as she reads",
-    render: (t) => spotBG(t) + TF(1270, 1110, .88, easelE11(t, { lit: noteLit(t) })) + stageCast("momo", 370, 1360, 1000, t, { look: 3, poses: [[0, "pointing"], [LB("n101") + .1, "sit"]] }) + say("n101", 700, 200, t, { maxW: 680 }) + HUD(t) },
+    render: (t) => spotBG(t) + TF(1270, 1150, .88, easelE11(t, { lit: noteLit(t) })) + stageCast("momo", 370, 1360, 1000, t, { look: 3, poses: [[0, "pointing"], [LB("n101") + .1, "sit"]] }) + say("n101", 700, 200, t, { maxW: 680 }) + HUD(t) },
   /* 40 INSERT: the easel close: line 2 lit (the top of the curved surface); Momo small at the side */
   { t0: gapCut("n101", "n102"), kind: "INS", subj: ["easel-line2", "momo"], scene: "spot", label: "INSERT: the easel close: line 2 lit (at the top of the curved surface); Momo small at the side",
-    render: (t) => spotBG(t, 1200) + TF(1070, 1235, 1.1, easelE11(t, { lit: noteLit(t) })) + stageCast("momo", 140, 1092, 400, t, { look: 3, poses: [[0, "thinking"]] }) + say("n102", 700, 205, t, { maxW: 1000, size: 40 }) + HUD(t) },
+    render: (t) => spotBG(t, 1200) + TF(1050, 1290, 1.1, easelE11(t, { lit: noteLit(t) })) + stageCast("momo", 140, 1092, 400, t, { look: 3, poses: [[0, "thinking"]] }) + say("n102", 700, 205, t, { maxW: 1000, size: 40 }) + HUD(t) },
   /* 41 INSERT: the prompt card SPOT THE MISTAKE? CROSS YOUR ARMS! (the shelf slides aside) */
   { t0: gapCut("n102", "n103"), kind: "INS", subj: ["prompt"], scene: "spot", label: "INSERT: SPOT THE MISTAKE? CROSS YOUR ARMS! (the YOU arms crossed; the easel small behind)", away: 1, render: (t) => shotPrompt(t) + HUD(t) },
   /* 42 CARD: the arms-crossed ring (5 s), the two lines big beside it, Momo small and worried */
@@ -92,11 +92,11 @@ const SH_SPOT = () => [
   /* 43 INSERT: the strike and the rewrite: "top" struck through in red, "bottom" above it in green; beside it the cylinder, a red trace along the bottom of the curve; Pip says why */
   { t0: MK("bells") + 1.0, kind: "INS", subj: ["easel-fix", "pip"], scene: "spot", label: "INSERT: top struck through in red; bottom written above it in green; the cylinder's curve traced (Pip says why)",
     render: (t) => spotBG(t, 1200) + TF(1200, 1250, 1.0, easelE11(t, { lit: [0, 0], ...fixState(t) })) + TF(150, 1040, .95, cylE11(t, { v: 50, trace: { men: clamp((t - MK("fixw") + .1) / .6) }, k: .95 }))
-      + stageCast("pip", 360, 1090, 360, t, { look: 2, poses: [[0, "thinking"], [MK("fixw") - .1, "pointing"]] }) + say("n104", 560, 200, t, { maxW: 700 }) + HUD(t) },
+      + stageCast("pip", 360, 1090, 360, t, { look: 2, poses: [[0, "thinking"], [MK("fixw") - .1, "pointing"]] }) + say("n104", 640, 270, t, { maxW: 760 }) + HUD(t) },
   /* 44 CLOSE-UP: Momo shy (oops), the green rewrite beside her */
   { t0: gapCut("n104", "n105"), kind: "CU", subj: ["momo"], scene: "spot", label: "CLOSE-UP: Momo shy (oops), the green line beside her",
-    render: (t) => spotBG(t, 1300) + LAB(TF(560, 640, 1, `<g filter="url(#drop)"><rect x="-330" y="-130" width="660" height="240" rx="24" fill="#FFFDF6"/></g><text x="-250" y="-34" font-family="Atkinson Hyperlegible" font-weight="700" font-size="64" fill="#1F8A4C">bottom</text><path d="M-254 -18 q110 10 220 0" stroke="#1F8A4C" stroke-width="5" fill="none"/><text x="-250" y="70" font-family="Atkinson Hyperlegible" font-weight="700" font-size="58" fill="#8E86A8">top</text><path d="M-258 50 H-140" stroke="${TRACE_RED}" stroke-width="9" stroke-linecap="round"/>` + T(170, -34, "✔", 70, "#1F8A4C")))
-      + stageCast("momo", 1300, 1430, 1250, t, { flip: true, look: -2, poses: [[0, "oops"]] }) + say("n105", 860, 300, t, { maxW: 480 }) + HUD(t) },
+    render: (t) => spotBG(t, 1300) + LAB(TF(460, 680, 1, `<g filter="url(#drop)"><rect x="-330" y="-130" width="660" height="240" rx="24" fill="#FFFDF6"/></g><text x="-250" y="-34" font-family="Atkinson Hyperlegible" font-weight="700" font-size="64" fill="#1F8A4C">bottom</text><path d="M-254 -18 q110 10 220 0" stroke="#1F8A4C" stroke-width="5" fill="none"/><text x="-250" y="70" font-family="Atkinson Hyperlegible" font-weight="700" font-size="58" fill="#8E86A8">top</text><path d="M-258 50 H-140" stroke="${TRACE_RED}" stroke-width="9" stroke-linecap="round"/>` + T(170, -34, "✔", 70, "#1F8A4C")))
+      + stageCast("momo", 1200, 1430, 1250, t, { flip: true, look: -2, poses: [[0, "oops"]] }) + say("n105", 760, 300, t, { maxW: 480 }) + HUD(t) },
   /* 45 MEDIUM: the easel, the cream MARK SENTENCE strip under it; Basil reads it (confident), Pip arms crossed, Momo still shy */
   { t0: gapCut("n105", "n106"), kind: "MED", subj: ["basil", "pip", "momo", "easel"], scene: "spot", label: "MEDIUM: the easel, the MARK SENTENCE strip; Basil reads it, Pip arms crossed, Momo shy",
     render: (t) => spotBG(t, 1000) + TF(1000, 800, .56, easelE11(t, { strike: 1, fix: 1 })) + markStrip(t, "n106", 985, ["eye", "level", "bottom", "curved", "surface"], 960)
@@ -156,13 +156,17 @@ const SH_END = () => [
   /* 57 WIDE: tell someone at home (the trio wave: 2-3 swings, then paws down) */
   { t0: SCN.home.t0, kind: "WIDE", subj: ["basil", "momo", "pip"], scene: "home", label: "WIDE: tell someone at home!",
     render: (t) => deskWide(t, { bp: [[0, "sit"], ...waveOnce(SCN.home.t0 + .5)], mp: [[0, "sit"], ...waveOnce(SCN.home.t0 + .2)], pp: [[0, "sit"], ...waveOnce(SCN.home.t0 + .35)] }) + logo(t) },
-  /* the read-along: the key-word SHELF itself comes to the centre and grows (lib.js shelf, window.KWRC); two shots (1-2, then the trio closer for 3-5 and Well done!) */
+  /* the read-along: the key-word SHELF itself comes to the centre and grows (lib.js shelf, window.KWRC); three shots (1-2, the trio closer for 3-4, then 5-6 and Well done!) */
   { t0: SCN.kwrecap.t0, kind: "CARD", subj: ["kw-1"], scene: "kwrecap", label: "CARD: the key-word read-along (1, 2)",
     render: (t) => sunburst(t) + stageCast("momo", 250, 1060, 320, t, { poses: [[0, "sit"]] }) + stageCast("basil", 1670, 1060, 320, t, { flip: true, poses: [[0, "sit"]] }) + logo(t) },
-  { t0: gapCut("uk_measuring_cylinder", "hk_millilitre"), kind: "MED", subj: ["kw-2", "pip", "momo", "basil"], scene: "kwrecap", label: "MEDIUM: the trio read along (3, 4, 5, Well done!)",
+  { t0: gapCut("uk_measuring_cylinder", "hk_millilitre"), kind: "MED", subj: ["kw-2", "pip", "momo", "basil"], scene: "kwrecap", label: "MEDIUM: the trio read along (3, 4)",
     render: (t) => `<rect width="1920" height="1080" fill="#2A2266"/>` + `<g opacity=".3" transform="translate(960 540) rotate(${n2(-t * 8)})">${[...Array(12)].map((_, i) => `<path d="M0 0 L${n2(1400 * Math.cos(i * Math.PI / 6))} ${n2(1400 * Math.sin(i * Math.PI / 6))} L${n2(1400 * Math.cos(i * Math.PI / 6 + .16))} ${n2(1400 * Math.sin(i * Math.PI / 6 + .16))}Z" fill="#8B5CF6"/>`).join("")}</g>`
       + stageCast("momo", 380, 1410, 680, t, { poses: [[0, "sit"]] }) + stageCast("pip", 960, 1410, 660, t, { poses: [[0, "sit"]] }) + stageCast("basil", 1530, 1410, 680, t, { flip: true, poses: [[0, "sit"]] })
-      + (t >= LA("h864") - .1 ? slamV2("Well done!", 660, 88, P.sun, clamp((t - LA("h864") + .1) / .18)) : "") + logo(t) },
+      + logo(t) },
+  { t0: gapCut("uk_cubic_centimetre", "hk_eye_level"), kind: "WIDE", subj: ["kw-3", "momo", "pip", "basil"], scene: "kwrecap", label: "WIDE: the trio read along (5, 6, Well done!)",
+    render: (t) => `<rect width="1920" height="1080" fill="#B8430F"/>` + `<g opacity=".28" transform="translate(960 540) rotate(${n2(t * 7)})">${[...Array(14)].map((_, i) => `<path d="M0 0 L${n2(1400 * Math.cos(i * Math.PI / 7))} ${n2(1400 * Math.sin(i * Math.PI / 7))} L${n2(1400 * Math.cos(i * Math.PI / 7 + .14))} ${n2(1400 * Math.sin(i * Math.PI / 7 + .14))}Z" fill="${P.sun}"/>`).join("")}</g>`
+      + stageCast("momo", 1170, 1070, 360, t, { flip: true, poses: [[0, "sit"]], look: -3 }) + stageCast("pip", 1430, 1070, 345, t, { flip: true, poses: [[0, "sit"]], look: -3 }) + stageCast("basil", 1690, 1070, 360, t, { flip: true, poses: [[0, "sit"]], look: -3 })
+      + (t >= LA("h864") - .1 ? slamV2("Well done!", 860, 96, "#fff", clamp((t - LA("h864") + .1) / .18), 430) : "") + logo(t) },
   /* "Say it with us!" ... "Now you know!" and the end-screen time (cheers in short bursts, then waves) */
   { t0: SCN.nyk.t0, kind: "WIDE", subj: ["momo", "pip", "basil"], scene: "nyk", label: "WIDE: Say it with us! Ready? One! Two!",
     render: (t) => sunburst(t) + stageCast("momo", 560, 1040, 420, t, { poses: [[0, "sit"]], look: 3 }) + stageCast("pip", 960, 1040, 410, t, { poses: [[0, "sit"]] }) + stageCast("basil", 1360, 1040, 420, t, { flip: true, poses: [[0, "sit"]], look: -3 })
@@ -181,14 +185,15 @@ const confettiBurst = (t, t0) => { if (t < t0) return ""; let s = ""; for (let i
 // shelf slides aside in the cold open, the lock-in, the picks, the ride and the words cards (SHELF_HIDE), and in every MOVE and full-frame
 // CARD shot and the away shots (the spot-the-mistake prompt, the answer cards) (SHELF_AWAY below); in the read-along (scene kwrecap) the
 // shelf itself comes to the centre (window.KWRC).
-// The words: EXACTLY the 11B spelling list (TheOneApp spell-words.js 11B: volume, measuring cylinder, millilitre, cubic centimetre, water
-// level: the words that already have Heart's spelling clips), spelt the same; = script.py KEYWORDS (the read-along). "millilitres" is
-// shown as MILLILITRE, the list's word (as EP10's GRAM). EYE LEVEL and DISPLACES stay plain labels (no clip yet: no pill).
-[["VOLUME", "kwvol", { at: [520, 480], size: 110 }], ["MEASURING CYLINDER", "kwmc", { at: [560, 330], size: 70 }], ["MILLILITRE", "kwml", { at: [560, 500], size: 80 }], ["CUBIC CENTIMETRE", "kwcc", { at: [960, 400], size: 72 }], ["WATER LEVEL", "kwwl", { at: [960, 250], size: 80 }]]
+// The words: EXACTLY the 11B spelling list (TheOneApp spell-words.js 11B: volume, measuring cylinder, millilitre, cubic centimetre, eye
+// level, displaces), spelt the same; = script.py KEYWORDS (the read-along). "millilitres" is shown as MILLILITRE, the list's word (as
+// EP10's GRAM). The ride slides the shelf aside shot by shot (away) instead of hiding the whole scene, so DISPLACES can pop in the ride's
+// last shot (back outside, the rock in the cylinder), where it is first said.
+[["VOLUME", "kwvol", { at: [520, 480], size: 110 }], ["MEASURING CYLINDER", "kwmc", { at: [560, 330], size: 70 }], ["MILLILITRE", "kwml", { at: [560, 500], size: 80 }], ["CUBIC CENTIMETRE", "kwcc", { at: [960, 400], size: 72 }], ["EYE LEVEL", "eye", { at: [640, 820], size: 90 }], ["DISPLACES", "displaces", { at: [520, 560], size: 96 }]]
   .forEach(([w, mk, o], i) => KW.push({ w, t: MK(mk) - .05, big: 1, from: o.at, i, o, tl: MK(mk) - .05 + KWHOLD + .5 }));
-KWLINE.push("hk_volume", "hk_measuring_cylinder", "hk_millilitre", "hk_cubic_centimetre", "hk_water_level");
-SHELF_HIDE.hook = 1; SHELF_HIDE.ride = 1;
-window.KWRC = { y0: 200, gap: 96, max: 1.6 };
+KWLINE.push("hk_volume", "hk_measuring_cylinder", "hk_millilitre", "hk_cubic_centimetre", "hk_eye_level", "hk_displaces");
+SHELF_HIDE.hook = 1;
+window.KWRC = { y0: 170, gap: 88, max: 1.5 };
 window.SHELF_AWAY = (t) => { const L = STAGE.shots; if (!L.length) return 0; const { i, s } = stageAt(t), h = (x) => !!x && (x.kind === "MOVE" || (x.kind === "CARD" && x.scene !== "kwrecap") || !!x.away), prev = i > 0 && h(L[i - 1]);
   return h(s) ? (prev ? 1 : eo((t - s.t0) / .3)) : (prev ? 1 - eo((t - s.t0) / .35) : 0); };
 

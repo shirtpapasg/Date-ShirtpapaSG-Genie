@@ -20,7 +20,7 @@ window.CUES = (() => { const ev = [], E = (t, k, v) => { if (isFinite(t)) ev.pus
   E(B("p001") + .08, "rimshot"); E(B("p002") + .08, "hmm");
   // ---- the pick: 50 mℓ (a marker); the rock lowered in (SPLOOSH!); 80 mℓ; the cards pop; the lock-in (silent but for the ticks, the bell
   //      and the stamp); the picks
-  E(mk("w50") - .1, "marker"); { const lo = mk("lower") - .1; for (let u = 0; u < 2; u += .02) if (lerp(-700, -250, eio(clamp(u / 1.5))) + RK.ry >= cylY(50)) { E(lo + u, "splash"); break; } }
+  E(mk("w50") - .1, "marker"); { const lo = mk("lower") - .1; for (let u = 0; u < 2; u += .02) if (lerp(-640, -250, eio(clamp(u / 1.5))) + RK.ry >= cylY(50)) { E(lo + u, "splash"); break; } }
   E(mk("w80") - .2, "tagpop", 1); ["c1", "c2", "c3"].forEach((k, i) => E(mk(k) - .1, "cardpop", i));
   ring(mk("ring0"), mk("bell") - mk("ring0")); E(mk("bell"), "bell"); E(mk("bell") + .05, "stamp");
   [0, 1, 2].forEach((i) => E(S.picks.t0 + .2 + i * .25, "pick", i)); E(B("p101") + .05, "rimshot"); E(B("p103") + .05, "boing");
@@ -42,7 +42,7 @@ window.CUES = (() => { const ev = [], E = (t, k, v) => { if (isFinite(t)) ev.pus
   [0, 1, 2].forEach((i) => E(LA("s101") + .2 + i * .25, "softpop", i)); E(mk("s3eyes") - .2, "softpop", 3);
   E(mk("sabove") - .1, "marker"); E(mk("sbelow") - .1, "marker"); E(mk("seye") - .1, "marker"); E(mk("seye") + .3, "bellting");
   E(mk("before") - .2, "softpop", 0); E(mk("s50") - .2, "marker"); E(mk("s80") - .2, "marker"); E(mk("s80"), "softpop", 1);
-  E(mk("s30") - .6, "tagpop", 1); E(mk("s30") + .2, "tagpop", 2); E(B("s104") + .1, "cheerhit");
+  E(A("s104") + .15, "tagpop", 1); E(mk("s30") + .1, "tagpop", 2); E(mk("s30") + .8, "softpop", 3); E(B("s104") + .1, "cheerhit");
   E(bsEntry(mk("big") - .1, 1), "splash"); E(bsEntry(mk("small") - .1, .62), "splashsmall"); E(mk("big") - .1, "softpop", 2); E(mk("small") - .1, "softpop", 3);
   E(mk("more") - .2, "marker"); E(mk("more") + .1, "marker"); E(mk("bigger") - .2, "tagpop", 1); E(mk("bigger") + .3, "tagpop", 2);
   // ---- spot the mistake: Momo's easel (paper); the prompt (slam, the arms pop); the ring (ticks, the bell, the stamp); the strike (a marker

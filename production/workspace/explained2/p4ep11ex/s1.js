@@ -85,12 +85,12 @@ const SH_PICK = () => [
     render: (t) => bg("stage") + stageQ(t, "THE BIG QUESTION") + stageCast("momo", 560, 1040, 400, t, { poses: [[0, "thinking"]], look: 3 }) + stageCast("pip", 960, 1040, 390, t, { poses: [[0, "thinking"]] }) + stageCast("basil", 1360, 1040, 400, t, { flip: true, poses: [[0, "thinking"]], look: -3 }) + HUD(t) },
   /* 7 INSERT: the cylinder at 50 mℓ; the rock lowered in on its string, the water climbs to 80 mℓ; then the three cards pop as Heart names them */
   { t0: gapCut("l101", "l102"), kind: "INS", subj: ["cylinder-pick"], scene: "pick", label: "INSERT: the cylinder: 50 mℓ, then 80 mℓ with the rock in; then the three cards (1 80 mℓ, 2 50 mℓ, 3 30 mℓ)",
-    render: (t) => { const lo = MK("lower") - .1, ry = lerp(-700, -250, eio(clamp((t - lo) / 1.5))), v = cylLevel(50, 30, ry), X = 960, Y = 1040, K = 1.35;
-      const ent = (() => { for (let u = 0; u < 2; u += .02) if (lerp(-700, -250, eio(clamp(u / 1.5))) + RK.ry >= cylY(50)) return lo + u; return lo + .8; })();
+    render: (t) => { const lo = MK("lower") - .1, ry = lerp(-640, -250, eio(clamp((t - lo) / 1.5))), v = cylLevel(50, 30, ry), X = 1300, Y = 1050, K = 1.25;
+      const ent = (() => { for (let u = 0; u < 2; u += .02) if (lerp(-640, -250, eio(clamp(u / 1.5))) + RK.ry >= cylY(50)) return lo + u; return lo + .8; })();
       return bg("daystage") + (t < MK("c1") - .1 ? TF(X, Y, K, cylE11(t, { v, rock: { y: ry }, strTop: -1000, lvlLit: t > MK("w80") - .2 ? .6 : 0 }))
-        + LAB(partTag(t, MK("w50") - .1, 520, 600, "50 mℓ", "the water", "#1D5E93", X - K * CYL.w - 10, Y + K * cylY(50), { size: 60 }))
-        + LAB(partTag(t, MK("w80") - .2, 1420, 420, "80 mℓ", "with the rock in", "#C2410C", X + K * CYL.w + 10, Y + K * cylY(80), { size: 60 }))
-        + splash(t, ent, X, Y + K * cylY(50) - 10, 1) + sfxWord(t, ent, 1500, 760, "SPLOOSH!", { size: 84, d: 1.0, rot: 7, col: "#BFF3FF" }) : "")
+        + LAB(partTag(t, MK("w50") - .1, 720, 640, "50 mℓ", "the water", "#1D5E93", X - K * CYL.w - 10, Y + K * cylY(50), { size: 60 }))
+        + LAB(partTag(t, MK("w80") - .2, 1680, 470, "80 mℓ", "with the rock in", "#C2410C", X + K * CYL.w + 10, Y + K * cylY(80), { size: 60 }))
+        + splash(t, ent, X, Y + K * cylY(50) - 10, 1) + sfxWord(t, ent, 720, 380, "SPLOOSH!", { size: 84, d: 1.0, rot: -7, col: "#BFF3FF" }) : "")
         + stageQ(t, QTXT) + cards3(t, [480, 960, 1440], 600, .95, { tin: [MK("c1") - .1, MK("c2") - .1, MK("c3") - .1] }) + HUD(t); } },
   /* 8 MEDIUM: the trio turn to the viewer; the YOU hand counts one, two, three */
   { t0: gapCut("l102b", "l103"), kind: "MED", subj: ["basil", "momo", "pip"], scene: "pick", label: "MEDIUM: the trio to the viewer; the YOU hand counts",

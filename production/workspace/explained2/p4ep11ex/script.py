@@ -3,11 +3,11 @@
 script v2 (vault Plans/videos/P4-new/p4_ep11_explained_script.md, 30 Nov 2026: + the spot-the-mistake beat, Momo's notes).
 Modelled on P4 EP10 Explained (../p4ep10ex): the same hook, pick, ZOOM IN!, ride, side by side, spot the mistake, answer, Mark Sentence
 cards and close, the key-word shelf. NO GLITCH; no costumes; no guest.
-THE SHELF AND THE READ-ALONG are the 11B spelling list (TheOneApp spell-words.js), which can hold only words that already have Heart's
-spelling clips (the Heart clip kit was not there on 30 Nov): VOLUME, MEASURING CYLINDER, MILLILITRE, CUBIC CENTIMETRE, WATER LEVEL (no. 11's
-word + sentence pairs). EYE LEVEL (its only clip says "the top of the red liquid") and DISPLACES (no clip) stay plain labels.
-The one change of words, so every shelf word is said where it pops: s103 "Now before and after. Fifty, then eighty." became "Now the water
-level, before and after. Fifty, then eighty." (WATER LEVEL pops there; the ride, where the level rises, hides the shelf).
+THE SHELF AND THE READ-ALONG are the 11B spelling list (TheOneApp spell-words.js), six words of the script's seven, each said in the
+episode and each with Heart's spelling clips: VOLUME, MEASURING CYLINDER, MILLILITRE, CUBIC CENTIMETRE (no. 11's word + sentence pairs),
+EYE LEVEL (the Heart clip kit's pair: "...look at eye level and read at the bottom of the curved surface.") and DISPLACES (its clips made
+with the kit's add_spell_clips.py in the same TheOneApp PR). CURVED SURFACE stays a plain label (a 7-pill shelf is too tall). Every line is
+the script's.
 SEQ items as P4 EP3: ("scene", name) · ("say", id, who, text, {opts}) · ("wait", s) · ("mark", name)."""
 import re
 H, P, B, M, G = "heart", "pip", "basil", "momo", "glitch"
@@ -32,7 +32,7 @@ NYK = [("scene", "nyk"),
  ("say", "h1305", H, "Now you know!", {"after": ["h1304t", 1.0], "shout": True}),
  ("unison", "u1305", "Now you know!", {"sync": True, "crowd": "h1305"}),
  ("wait", 4.0)]
-KEYWORDS = ["Volume", "Measuring cylinder", "Millilitre", "Cubic centimetre", "Water level"]   # = the 11B spelling list (TheOneApp spell-words.js), in the order they pop: the shelf and the read-along
+KEYWORDS = ["Volume", "Measuring cylinder", "Millilitre", "Cubic centimetre", "Eye level", "Displaces"]   # = the 11B spelling list (TheOneApp spell-words.js), in the order they pop: the shelf and the read-along
 
 SEQ1 = [
  # ---- 0:00 THE HOOK: a bumpy rock on a thin string lowered into a tall measuring cylinder (SPLOOSH!), HOW MUCH SPACE DOES THIS ROCK TAKE UP?
@@ -70,7 +70,7 @@ SEQ1 = [
  ("say", "z105", H, "Each mark on the scale is a step. Count the marks carefully.", o(pre=.6, kw=[["step", "step"], ["count", "count"]])),
  ("say", "z106", P, "Um... the water's surface is curved!", o(pre=.5, kw=[["curved0", "curved"]])),
  ("say", "z107", H, "Yes! Read it at the bottom of the curved surface.", o(pre=.5, kw=[["bottom", "bottom"], ["curved", "curved"]])),
- ("say", "z108", H, "And always read it with your eye level with the water.", o(pre=.6, kw=[["eye", "eye"], ["withwater", "water"]])),
+ ("say", "z108", H, "And always read it with your eye level with the water.", o(pre=.6, post=1.4, term=["eye level"], kw=[["eye", "eye"], ["withwater", "water"]])),
  ("say", "z109", M, "But WHY at eye level?", o(pre=.5)),
  ("say", "z110", H, "Look from above or below, and the reading looks wrong. We'll compare soon!", o(pre=.5, post=.4, kw=[["above", "above"], ["below", "below"], ["soon", "compare"]])),
  # ---- THE RIDE ON THE ROCK (camera move 2): shrink onto the rock; down into the water (SPLOOSH!); the water moves aside and rises (GLUG!);
@@ -90,7 +90,7 @@ SEQ1 = [
  ("scene", "side"), ("wait", .25),
  ("say", "s101", H, "First, where to look. Three eyes, one cylinder.", o(pre=.2, kw=[["s3eyes", "three"]])),
  ("say", "s102", H, "From above, or from below, the reading is wrong. At eye level, it's right.", o(pre=.5, kw=[["sabove", "above"], ["sbelow", "below"], ["seye", "eye"]])),
- ("say", "s103", H, "Now the water level, before and after. Fifty, then eighty.", o(pre=.6, post=1.4, kw=[["kwwl", "water"], ["before", "before"], ["s50", "fifty"], ["s80", "eighty"]])),
+ ("say", "s103", H, "Now before and after. Fifty, then eighty.", o(pre=.6, kw=[["before", "before"], ["s50", "fifty"], ["s80", "eighty"]])),
  ("say", "s104", M, "Eighty take away fifty is thirty!", o(pre=.5, kw=[["s30", "thirty"]])),
  ("say", "s105", H, "Now a big rock and a small rock, in two cylinders.", o(pre=.5, kw=[["big", "big"], ["small", "small"]])),
  ("say", "s106", B, "The big one made the water go higher!", o(pre=.5)),
