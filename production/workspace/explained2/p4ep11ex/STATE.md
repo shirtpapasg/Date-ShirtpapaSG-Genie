@@ -1,7 +1,8 @@
 # P4 EP11 "How to Measure Volume: Measuring Cylinder, Eye Level, Displacement | P4 Science": the ninth new-style TheOneApp, Explained episode. STATE (30 Nov 2026)
 Built line for line from the build-ready script v2 (vault `Plans/videos/P4-new/p4_ep11_explained_script.md`, with Momo's spot-the-mistake);
 the teacher: "so far this format is stable. Go ahead and create all the way to episode 10. put them live" (later EP15; no review round).
-**LIVE: (see Result)**. Copied from `../p4ep10ex/` (the live 10B: the key-word shelf, the P3 Mark Sentence cards, the spot-the-mistake
+**LIVE: https://youtu.be/Nl6slGCZGO4** (30 Nov 2026 UTC; both P4 playlists after JulvuEmao6s, position 11; TheOneApp PR #301, entry 11B +
+its spelling comb + Heart's DISPLACES clips: merged, not deployed). Copied from `../p4ep10ex/` (the live 10B: the key-word shelf, the P3 Mark Sentence cards, the spot-the-mistake
 easel / ring / strike, the buddy thumbnail) and changed only here; the one shared file changed is `../thumb_p4ex.js` (an entry added for
 p4ep11ex). New here: `ep11art.js` (all the episode's code art).
 
@@ -55,7 +56,11 @@ over the set first; 2.5 s hold after each) · tell someone at home · the read-a
 ## Checks (qa/)
 Before the render: `shot_rules` ALL RULES PASS on the census (0 cuts inside a line, 0 crops, longest shot 9.89 s (the pick insert: the
 cylinder, then the cards), 2 moves; Basil only from his painted sprites; Pip's goggles whole); `face_cover_scan`: no face covered.
-On the video: see qa/ (filled in after the render).
+On the video (the second render): `shot_rules` ALL RULES PASS (the near-duplicate test included); `hold_check` longest hold 9.0 s (the
+three eyes -> the lines of sight), 0 over 10 s; `camera_motion_check` PASS; `finish.txt` 261.0 s, -16.1 LUFS, true peak -3.7 dBTP, 0
+decode errors, 7830 frames. The first render failed one check and was fixed: an 11.8 s hold (VOLUME on cream -> the MEASURING CYLINDER on a
+pale blue: now on a dark teal backdrop); its cut sheets also showed Momo's head over the "R" of line 2 on the easel close (moved apart).
+Visual review of the renders: the 2 s contact sheets and the four cut sheets (64 shots).
 Visual review before the render: stills every 2 s (contact sheets), three rounds. Fixed: the ride set's top edge (dark band) and the scale
 numbers cut at the frame edge or under the score bar (cameras moved); the pick insert's rock under the question (cylinder moved right,
 lower start); "top of" run together on the easel (the space after "top"); Momo's line 2 bubble cut at the top; the fix shot's easel too
@@ -71,4 +76,10 @@ Momo missing from her own line in the sum shot (she hosts it now).
 -> the checks on the video. All of it, then the upload: `bash rebuild_and_upload.sh`.
 
 ## Result
-(filled in after the upload)
+Uploaded 30 Nov 2026 as Nl6slGCZGO4 (public, Made for Kids, the buddy thumbnail set, both P4 playlists at position 11 after EP10 Explained).
+The old no. 11 KkbiCJj0h68 stays live. `apply_chapters.py --only Nl6slGCZGO4`: nothing to change (the chapters are in the description).
+TheOneApp PR #301 (11B + the comb: volume, measuring cylinder, millilitre, cubic centimetre, eye level, displaces; 2 new Heart clips for
+displaces) merged; npm test 643 pass, 3 fail (208, 634, 637, as main). No SHORT exception: the comb has 6 words.
+- **For EP12+:** the Heart clip kit is on the vault's main (`tools/kits/heart-spell-clips/`): copy pairs from `new_pairs.json`, and make a
+  missing word's clips with `add_spell_clips.py --check 6` in the same app PR. With six pills the shelf reaches y 420: keep labels out of
+  x > 1400, y < 430. A word first said in the ride: use `away: 1` per ride shot instead of `SHELF_HIDE.ride`.
