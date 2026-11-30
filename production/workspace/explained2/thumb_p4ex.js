@@ -27,6 +27,7 @@ const W2 = (a, b, o = {}) => [{ t: a, x: 1250, y: o.y1 || 112, size: o.s1 || 116
    EP21 added 30 Nov: Momo surprised (plain painting), a lime burst, WHY PLASTIC?, a metal pot with its long plastic handle and a ?;
    EP22 added 30 Nov: Basil surprised (plain painting), a hot magenta burst, STUCK LID?, the kaya jar with its metal lid and a ?;
    EP1 (the new Explained P4 EP1) added 30 Nov: Momo surprised (plain painting), a cyan burst, EVERY PART?, her bike upside down with its chain off and a ?;
+   EP2 (the new Explained P4 EP2) added 30 Nov: Pip surprised (plain painting, no goggles), a purple burst, WHERE'S ITS FOOD?, the basil plant with the biscuit in its soil and a ?;
    EP17 added 30 Nov: Pip surprised (goggles whole), a sky-blue burst, WHICH SHAPE?, the party hat in the torch beam, tip to the torch, a ? where
    its shadow would be: nothing of the answer):
    ep        the episode folder (its page.html draws the cuts: every drawing function of that episode is available; see its s3.js window.THUMB)
@@ -154,6 +155,14 @@ const P4 = {
     cuts: { bike: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#EAF6FF"/>' + TF(280, 270, 1.4, matE01(900) + bikeUD01(1.3, { chain: 0 })) + T(880, 40, '?', 300, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
     layers: [{ cut: 'bike', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
     words: W2('EVERY', 'PART?', { s1: 140, s2: 176 }) },
+  // EP2 added 30 Nov (the new Explained P4 EP2, the plant system): Pip surprised (his plain painting from the episode's page: no goggles), a
+  // saturated purple burst (EP1 before it is Momo on cyan, 3B after it Basil on orange), WHERE'S ITS FOOD?, the potted sweet basil plant with
+  // the biscuit pressed into its soil, and a ?: nothing of the answer (no light, no leaf glow)
+  p4ep02ex: { buddy: 'pip',
+    bg: { c: ['#F3E4FF', '#9B3DF0', '#3E0E7A'], at: [860, 430], rays: .22 },
+    cuts: { plant: `TF(620, 540, 1, '<rect x="-200" y="-300" width="1000" height="600" rx="60" fill="#FFF3DC"/>' + TF(250, 285, .8, potPlant02(1.3, { biscuit: [-96, 1.55] })) + T(640, 60, '?', 260, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'plant', x: 480, y: 262, w: 740, line: '#fff', lw: 8, glow: INK }],
+    words: W2("WHERE'S", 'ITS FOOD?', { s1: 136, s2: 150 }) },
 };
 const OUT = (ep) => `${ep}/thumb_buddy.jpg`, OLD = (ep) => `${ep}/thumb_ex.jpg`;
 // register each entry with thumb_v2.js under its folder name
