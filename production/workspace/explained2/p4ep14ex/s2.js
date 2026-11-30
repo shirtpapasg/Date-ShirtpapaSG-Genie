@@ -107,14 +107,14 @@ function shotMoonAhead(t) { const u = clamp((t - gapCut("r104", "r105")) / 3.4),
   return spaceBG(t) + moonSide(1400, 520, 330) + beamP(t, -60, X, 520, 50, { speed: 900, head: 1 }) + beamRiders(t, X - 80, 520, 70, {})
     + chip(t, MK("rno") - .2, 1400, 950, "no light of its own", 52, "#fff", "#9E1328"); }
 // 28 WIDE: the beam hits the Moon and bounces off it, away to the lower left (BOINK!); the trio ride the bounced light (Momo)
-const HIT = [1110, 420];
-function shotBounce(t) { const t0 = gapCut("r105", "r106"), hitT = t0 + .5, u = clamp((t - hitT) / 2.2), out = [lerp(HIT[0], 380, eio(u)), lerp(HIT[1], 900, eio(u))], fx = lerp(-60, HIT[0], clamp((t - t0) / .5));
-  let s = spaceBG(t) + moonSide(1400, 400, 300) + beamP(t, -60, fx, HIT[1], 50, { speed: 900, head: t < hitT });
-  if (t < hitT) return s + beamRiders(t, fx - 80, HIT[1], 70, {}) + say("r106", 520, 260, t, { maxW: 520 });
+const HIT = [610, 420];   // the left (sunlit) edge of the Moon, drawn closer here than in the shot before (a clear change of picture)
+function shotBounce(t) { const t0 = gapCut("r105", "r106"), hitT = t0 + .5, u = clamp((t - hitT) / 2.2), out = [lerp(HIT[0], 260, eio(u)), lerp(HIT[1], 940, eio(u))], fx = lerp(-60, HIT[0], clamp((t - t0) / .5));
+  let s = spaceBG(t) + `<rect width="1920" height="1080" fill="#3A1F5A" opacity=".35"/>` + moonSide(1000, 330, 400) + beamP(t, -60, fx, HIT[1], 50, { speed: 900, head: t < hitT });
+  if (t < hitT) return s + beamRiders(t, fx - 80, HIT[1], 70, {}) + say("r106", 300, 200, t, { maxW: 440 });
   const ang = Math.atan2(out[1] - HIT[1], out[0] - HIT[0]) * 180 / Math.PI, L = Math.hypot(out[0] - HIT[0], out[1] - HIT[1]);
   s += `<g transform="translate(${HIT[0]} ${HIT[1]}) rotate(${n2(ang)})">${beamP(t, 0, L, 0, 44, { speed: 900, head: 1 })}</g>`;
   return s + beamRiders(t, out[0] + 60, out[1] - 10, 84, { momo: [[0, "surprised"], [LB("r106") + .1, "cheer"], [LB("r106") + 1.2, "sit"]] }, { left: true, ach: { momo: true } })
-    + sfxWord(t, hitT, 1480, 880, "BOINK!", { size: 96, d: .9, rot: -8 }) + say("r106", 520, 260, t, { maxW: 520 }); }
+    + sfxWord(t, hitT, 1560, 860, "BOINK!", { size: 96, d: .9, rot: -8 }) + say("r106", 300, 200, t, { maxW: 440 }); }
 // 29 WIDE: the bounced light heads down to the Earth (big, lower left); the Moon small at the top right; the trio on the front
 function shotToEarth(t) { const t0 = gapCut("r106", "r107"), u = clamp((t - t0) / 3.6), M0 = [1560, 250], E0 = [600, 760], X = lerp(M0[0] - 70, E0[0] + 330, eio(u)), Y = lerp(M0[1] + 40, E0[1] - 170, eio(u));
   const ang = Math.atan2(Y - M0[1], X - M0[0]) * 180 / Math.PI, L = Math.hypot(X - M0[0], Y - M0[1]);

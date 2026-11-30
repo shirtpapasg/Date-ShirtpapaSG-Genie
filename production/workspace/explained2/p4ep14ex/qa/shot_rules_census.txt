@@ -139,7 +139,8 @@ STAGED-SHOT CHECK: 68 shots, 67 cuts, 80 voiced lines, 2791 samples, END 265.67 
   ok   67 CARD  two                    -> 68 CARD  nyk                   
 
 (iii) faces / hats / bubbles / sound-words inside the frame (every sample outside a MOVE)
-  entrance (allowed): shot 30 basil rolling / walking in, 112.00-112.00 s
+  entrance (allowed): shot 30 momo rolling / walking in, 112.10-112.10 s
+  entrance (allowed): shot 30 pip rolling / walking in, 112.00-112.00 s
   ok: no face, hat, bubble or sound-word cut by the frame edge
   close-up shot 2: headroom 12.0-29.4 % of the height (target about 8-12 %)
   close-up shot 11: headroom 15.5-23.6 % of the height (target about 8-12 %)

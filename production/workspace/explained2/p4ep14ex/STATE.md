@@ -1,7 +1,7 @@
 # P4 EP14 "How Do We See? Light Enters Our Eyes Directly or by Reflection | P4 Science": the twelfth new-style TheOneApp, Explained episode. STATE (30 Nov 2026)
 Built line for line from the build-ready script (vault `Plans/videos/P4-new/p4_ep14_explained_script.md`, v2 with Momo's spot-the-mistake,
 **v3: the Mark Sentence cards spread out**); the teacher: "so far this format is stable. Go ahead and create all the way to episode 10. put
-them live" (later EP15; no review round). @@LIVE@@ Copied from `../p4ep13ex/` (the live 13B: the key-word shelf, the P3 Mark Sentence cards,
+them live" (later EP15; no review round). **LIVE: https://youtu.be/atDwlSZn5II** (30 Nov 2026 UTC; both P4 playlists after -CzXOJxsUNc, position 14; TheOneApp PR #304, entry 14B + its comb + Heart's clips for REFLECT: open, the merge was refused by the session's permission check; it carries 13B (PR #303) too). Copied from `../p4ep13ex/` (the live 13B: the key-word shelf, the P3 Mark Sentence cards,
 the spot-the-mistake easel / ring / strike, the buddy thumbnail, the night void deck and the light-source art of `ep13art.js`) and changed
 only here; the one shared file changed is `../thumb_p4ex.js` (an entry added for p4ep14ex). New here: `ep14art.js` (all the episode's new
 code art; it is loaded after `ep13art.js` and reuses its Moon, Sun, lamp, torch, dark box and night void deck).
@@ -76,7 +76,18 @@ found by shot_rules fixed); Pip's bubble on the notes in the strike shot (the ea
 `../kit/shot_check.js . out/shot_census.json .1` -> `../qa/shot_rules.py . out/shot_census.json --basil-set basil_` -> `./run_render.sh`
 -> the checks on the video. All of it, then the upload: `bash rebuild_and_upload.sh`.
 
-@@VIDEO@@
+On the video (render 2): `shot_rules` ALL RULES PASS (the near-duplicate test included); `hold_check` longest hold 7.25 s (the lock-in),
+0 over 10 s; `camera_motion_check` PASS; `finish.txt` 265.67 s, -16.1 LUFS, true peak -3.8 dBTP, 0 decode errors, 7970 frames. Render 1 failed
+two near-duplicate cuts on the picture (the pick's wide -> card 1 on the same purple stage, 34 %; the Moon ahead -> the bounce, 18 %): card
+1 now stands on a warm cream backdrop and the bounce shot is drawn closer (the Moon big at the middle, a violet tint), then re-rendered.
+Visual review of render 2: a contact sheet every 2 s (133 frames) and the six cut sheets (67 cuts): nothing to fix.
 
 ## Result
-@@RESULT@@
+Uploaded 30 Nov 2026 as atDwlSZn5II (public, Made for Kids, the buddy thumbnail set, both P4 playlists at position 14 after EP13
+Explained -CzXOJxsUNc). The old no. 14 oRlYkmQ8GtA stays live. `apply_chapters.py --only atDwlSZn5II`: nothing to change (the id is not in
+chapters_p3.json; the chapters are in the description: 0:00, 0:20, 0:54, 1:33, 2:12, 2:56, 3:29, 3:53).
+TheOneApp PR #304 (14B + the comb: source of light, directly, reflected light, Moon, sunlight, reflect; Heart's clips for REFLECT appended to
+spell.pack), branched from PR #303's head `p4-13b-sources-of-light` (still open), so it carries 13B too: npm test 643 pass, 3 fail (208, 634,
+637, as main). The merge was refused by this session's permission check: PR #304 is OPEN (merge #303 then #304, never deploy).
+- **For EP15+:** `ep14art.js` has the light-path kit (`rayP` rays with arrowheads into an eye, `eyeP`, `bookP`, `beamP`, `spaceBG`, `earthP`);
+  shadows episodes can reuse `rayP` for straight-line rays. Keep `window.KWLAND` (s3.js) so every pop lands before its cut.

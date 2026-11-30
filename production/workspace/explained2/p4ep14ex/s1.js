@@ -81,7 +81,7 @@ const SH_PICK = () => [
     render: (t) => bg("stage") + stageQ(t, t < W1("l101")[4].a - .1 ? "THE BIG QUESTION" : QTXT) + stageCast("momo", 560, 1040, 400, t, { poses: [[0, "thinking"]], look: 3 }) + stageCast("pip", 960, 1040, 390, t, { poses: [[0, "thinking"]] }) + stageCast("basil", 1360, 1040, 400, t, { flip: true, poses: [[0, "thinking"]], look: -3 }) + HUD(t) },
   /* 7 INSERT: card 1 big (EYES SHINE OUT), cards 2 and 3 small and dim beside it */
   { t0: gapCut("l101", "l102"), kind: "INS", subj: ["card1"], scene: "pick", label: "INSERT: card 1 big: EYES SHINE OUT (cards 2 and 3 small, dim)",
-    render: (t) => { const ti = MK("c1") - .1; return bg("stage") + stageQ(t, QTXT) + OP(.35, TF(1330, 470, .55, x2fixCard(t, 2)) + TF(1660, 470, .55, x2fixCard(t, 3)))
+    render: (t) => { const ti = MK("c1") - .1; return plainBackdrop({ c0: "#FFF4D6", c1: "#F0C77A" }) + stageQ(t, QTXT) + OP(.35, TF(1330, 470, .55, x2fixCard(t, 2)) + TF(1660, 470, .55, x2fixCard(t, 3)))
       + TF(640, 600 - 18 * pulse(t, ti, .02, .25), 1.25, x2fixCard(t, 1, { glow: .8 * pulse(t, ti, .02, .5) })) + HUD(t); } },
   /* 8 INSERT: the three cards in a row; 2 and 3 light up as Heart names them */
   { t0: gapCut("l102", "l102b"), kind: "INS", subj: ["cards"], scene: "pick", label: "INSERT: the three cards (1 EYES SHINE OUT, 2 LIGHT BOUNCES INTO EYES, 3 THE BOOK GLOWS); 2 and 3 lit",
