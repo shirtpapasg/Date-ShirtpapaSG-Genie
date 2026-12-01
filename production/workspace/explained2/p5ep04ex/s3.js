@@ -214,7 +214,7 @@ window.SHELF_AWAY = (t) => { const L = STAGE.shots; if (!L.length) return 0; con
 
 { const r0 = stageRender; stageRender = function (t) { if (window._SAID) for (const id of TL.order) window._SAID[id] = 1; return r0(t); }; }   // every shot places its own bubbles
 /* ---------------------------------------------------------------- the whole episode ---------------------------------------------------------------- */
-stageShots([...SH_OPEN(), ...SH_PICK(), ...SH_ZOOM(), ...SH_RIDE(), ...msCard(0, MK("card1") + .05), ...SH_SIDE(), ...msCard(1, MK("card2") + .05), ...SH_SIDE2(), ...msCard(2, MK("card3") + .05),
+stageShots([...SH_OPEN(), ...SH_PICK(), ...SH_ZOOM(), ...SH_RIDE(), ...msCard(0, MK("card1") + .05), ...SH_SIDE(), ...msCard(1, MK("card2") + .06), ...SH_SIDE2(), ...msCard(2, MK("card3") + .05),
   ...SH_SPOT(), ...SH_ANSWER(), ...SH_PAYOFF(), ...SH_END()]);
 for (const s of TL.scenes) SC[s.name] = (t) => stageRender(t);
 // every key-word pop lands on the shelf BEFORE the next cut: its hold is shortened if it must be; window.KWLAND lists each hold
