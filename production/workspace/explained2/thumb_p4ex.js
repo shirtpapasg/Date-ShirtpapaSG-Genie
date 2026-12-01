@@ -180,6 +180,14 @@ const P4 = {
     cuts: { bee: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#E4F5FF"/>' + TF(200, 120, .68, lily53(1.3, { stem: false, dust: 1 })) + TF(330, -40, 1.75, bee53(1.3, { legs: "land", dust: 14, dustR: 9 }), -8) + T(880, 40, '?', 300, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
     layers: [{ cut: 'bee', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
     words: W2('WHAT', 'JOB?', { s1: 150, s2: 170 }) },
+  // P5 EP4 added 1 Dec (the new Explained P5 EP4, fertilisation in plants; chip 'P5'): Basil surprised (basil_v2_surprised: his plain painting,
+  // no items), a saturated magenta burst (P5 EP3 before it is Momo on lime), SEEDS FIRST? (Basil's wrong idea as a question), a white chilli
+  // flower on its branch, the little SEEDS bag and a ?: nothing of the answer (no fruit, no withering, no cells)
+  p5ep04ex: { buddy: 'basil_v2_surprised', chip: 'P5',
+    bg: { c: ['#FFE3F6', '#E8249A', '#650A48'], at: [860, 430], rays: .22 },
+    cuts: { flower: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#FFF3DC"/>' + '<path d="M-420 -250 Q100 -300 560 -230" stroke="#3E7A2A" stroke-width="40" fill="none" stroke-linecap="round"/><path d="M-420 -250 Q100 -300 560 -230" stroke="#6FB04A" stroke-width="24" fill="none" stroke-linecap="round"/>' + TF(-250, -268, 2.4, leaf54(120), 25) + TF(430, -236, 2.2, leaf54(110), -30) + '<path d="M180 -262 Q220 -240 210 -200" stroke="#4E8A35" stroke-width="16" fill="none" stroke-linecap="round"/>' + TF(210, -200, 4.6, flowerHang54(1.3, { grains: 3 })) + TF(660, 70, 1.5, seedsBag54(), 6) + T(900, 40, '?', 300, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'flower', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('SEEDS', 'FIRST?', { s1: 150, s2: 160 }) },
 };
 const OUT = (ep) => `${ep}/thumb_buddy.jpg`, OLD = (ep) => `${ep}/thumb_ex.jpg`;
 // register each entry with thumb_v2.js under its folder name
