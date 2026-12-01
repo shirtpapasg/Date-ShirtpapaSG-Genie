@@ -56,13 +56,14 @@ function leafWorld(t, o = {}) { const L = o.light === undefined ? 1 : o.light, G
   // the shafts of light
   for (let i = 0; i < 5; i++) { const x = 260 + i * 350 + 40 * Math.sin(t * .5 + i * 1.7), w = 120 + 30 * Math.sin(t * .8 + i);
     s += `<path d="M${n2(x - w / 2)} 60 L${n2(x + w / 2)} 60 L${n2(x + w * 1.4 + 160)} 980 L${n2(x - w * .6 + 120)} 980 Z" fill="#FFF8C8" opacity="${n2(L * (1 - .8 * D) * (.24 + .08 * Math.sin(t * 1.3 + i)))}"/>`;
-    if (G > 0) s += `<ellipse cx="${n2(x + 160)}" cy="930" rx="${n2(230 + 20 * Math.sin(t * 2 + i))}" ry="90" fill="url(#lwGlow)" opacity="${n2(G * (1 - .85 * D) * (.7 + .3 * Math.sin(t * 2.4 + i)))}"/>`; }
+    if (G > 0) s += `<ellipse cx="${n2(x + 160)}" cy="900" rx="${n2(300 + 30 * Math.sin(t * 2 + i))}" ry="150" fill="url(#lwGlow)" opacity="${n2(Math.min(1, 1.3 * G) * (1 - .85 * D) * (.8 + .2 * Math.sin(t * 2.4 + i)))}"/>`; }
+  if (G > 0) s += `<rect width="1920" height="1080" fill="#FFF6A8" opacity="${n2(.12 * G * (1 - D))}"/>`;
   // the vein floor
   s += `<path d="M-40 1000 Q960 900 1960 1000 L1960 1120 L-40 1120 Z" fill="#7ED46F" stroke="#2E8A44" stroke-width="10"/><path d="M-40 1040 Q960 950 1960 1040" stroke="#B9F09A" stroke-width="12" fill="none" opacity=".7"/>`;
   // floating specks of light (life)
   for (let i = 0; i < 18; i++) { const u = (t * .07 + hash(i, 2)) % 1; s += `<circle cx="${n2(100 + hash(i, 5) * 1720 + 30 * Math.sin(t + i))}" cy="${n2(900 - u * 800)}" r="${n2(3 + 4 * hash(i, 9))}" fill="#FFFDE0" opacity="${n2(.5 * Math.sin(Math.PI * u) * L * (1 - D))}"/>`; }
   // air bubbles drifting through (from o.bubbles)
-  if (o.bubbles !== undefined && t >= o.bubbles) for (let i = 0; i < 22; i++) { const u = ((t - o.bubbles) * .16 + hash(i, 4)) % 1, a = clamp((t - o.bubbles) / .6), x = 80 + hash(i, 7) * 1760 + 40 * Math.sin(t * 1.2 + i * 2), y = 1040 - u * 1000, r = 9 + 16 * hash(i, 3);
+  if (o.bubbles !== undefined && t >= o.bubbles) for (let i = 0; i < 30; i++) { const u = ((t - o.bubbles) * .16 + hash(i, 4)) % 1, a = clamp((t - o.bubbles) / .6), x = 80 + hash(i, 7) * 1760 + 40 * Math.sin(t * 1.2 + i * 2), y = 1040 - u * 1000, r = 16 + 26 * hash(i, 3);
     s += `<g opacity="${n2(a * Math.sin(Math.PI * u) * .9)}"><circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(r)}" fill="#E8FBFF" fill-opacity=".35" stroke="#fff" stroke-width="4"/><circle cx="${n2(x - r * .35)}" cy="${n2(y - r * .35)}" r="${n2(r * .25)}" fill="#fff"/></g>`; }
   // the cloud passing over (dims the light)
   if (D > 0) s += `<rect width="1920" height="1080" fill="#1E3A4A" opacity="${n2(.42 * D)}"/>` + TF(960 + 500 * (1 - D) * Math.sign(D), 80, 1, `<g opacity="${n2(.95 * D)}"><ellipse cx="-160" cy="0" rx="230" ry="110" fill="#E9EEF5" ${OL(8)}/><ellipse cx="120" cy="-30" rx="260" ry="140" fill="#F4F7FB" ${OL(8)}/><ellipse cx="360" cy="10" rx="190" ry="100" fill="#E9EEF5" ${OL(8)}/></g>`);

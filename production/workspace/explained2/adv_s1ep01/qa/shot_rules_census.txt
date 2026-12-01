@@ -391,7 +391,7 @@ STAGED-SHOT CHECK: 192 shots, 191 cuts, 153 voiced lines, 7516 samples, END 713.
   ok: no face, hat, bubble or sound-word cut by the frame edge
   close-up shot 6: headroom 9.4-24.5 % of the height (target about 8-12 %)
   close-up shot 8: headroom 12.5-27.0 % of the height (target about 8-12 %)
-  close-up shot 12: headroom 27.0-29.4 % of the height (target about 8-12 %)
+  close-up shot 12: headroom 14.8-37.5 % of the height (target about 8-12 %)
   close-up shot 13: headroom 19.1-34.4 % of the height (target about 8-12 %)
   close-up shot 19: headroom 21.6-24.4 % of the height (target about 8-12 %)
   close-up shot 20: headroom 16.4-35.6 % of the height (target about 8-12 %)

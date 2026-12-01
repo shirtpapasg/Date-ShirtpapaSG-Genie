@@ -47,7 +47,7 @@ window.CUES = (() => { const ev = [], E = (t, k, v) => { if (isFinite(t)) ev.pus
   E(mk("glug") + .1, "glug", 0); E(mk("glug") + .35, "glug", 1);
   E(mk("trom1") + .1, "sadtrombone"); E(mk("twink") - .2, "sparkle");
   { const c = TRX.cue("shrink", "warp", MK("shrinkmove1")); E(c.t, c.k); }
-  E(mk("glow") + .3, "sparkle"); E(mk("kwFood") - .1, "term"); E(LT("a217") + .2, "uhoh"); E(mk("dim") + .1, "softwhoo"); E(mk("bubbles") - .5, "plip"); E(mk("bubbles") + .4, "plip"); E(mk("bubbles") + 1.3, "plip");
+  E(LT("a2s3") + .5, "sparkle"); E(LT("a2s4") + 1.5, "term"); E(LT("a217") + .2, "uhoh"); E(mk("dim") + .1, "softwhoo"); E(mk("bubbles") - .5, "plip"); E(mk("bubbles") + .4, "plip"); E(mk("bubbles") + 1.3, "plip");
   { const c = TRX.cue("pop", "warp", MK("popmove1")); E(c.t, c.k); }
   E(S.pp2.t0, "whoosh"); think(mk("think2")); E(mk("ding2") + .1, "coin"); E(mk("coin2") + .05, "coin"); E(mk("coin2") + .3, "levelup");
   E(mk("bzzt2") + .05, "bzzt"); E(mk("log2") + .1, "upgrade");

@@ -9,7 +9,17 @@
 // between the paws (lib.js buddy0 o.held). The sets: the void deck (bg vdp4), the estate garden (bg gardenv2), the game stage (bg stage),
 // the dark storeroom (adv1art.js), plain backdrops for the inserts.
 window.PIP_HELMET = false; window.BASIL_HELMET = false; window.CAP = () => null;
-window.SERIES_NAME = "Adventure";                          // the corner logo reads "TheOneApp, Adventure"
+window.SERIES_NAME = "Adventure";
+// the score bar (../kit/score4.js, unchanged) with a gentler +1 bump in this episode: the kit's 1.35x badge bump covered 14 % of the buddy's
+// chip face for one frame (qa/face_cover_scan.js); 1.12x keeps it clear
+scoreboard4 = function (t, x = 1888, y = 66, s = 1, o = {}) { const sc = score4At(t), v = o.v || sc.v, bump = (i) => 1 + .12 * pulse(t, sc.tb[i], .01, .3) * (sc.tb[i] > 0 ? 1 : 0);
+  const H = 76, r = 28, gap = 92, youW = 150, W = youW + 3 * gap + 20, x0 = -W;
+  let g = `<g filter="url(#drop)"><rect x="${x0}" y="${-H / 2}" width="${W}" height="${H}" rx="${H / 2}" fill="${P.ink}"/></g>`
+    + `<rect x="${x0 + 8}" y="${-H / 2 + 8}" width="${youW - 6}" height="${H - 16}" rx="${(H - 16) / 2}" fill="url(#gSun)"/>` + T(x0 + 58, 11, "YOU", 30, P.ink, { ls: 2 })
+    + TF(x0 + 116, 0, bump(0), `<rect x="-24" y="-24" width="48" height="48" rx="14" fill="${P.ink}"/>` + T(0, 15, v[0], 42, P.sun));
+  ["pip", "momo", "basil"].forEach((who, i) => { const cx = x0 + youW + 30 + i * gap;
+    g += TF(cx, 0, 1, s4chip(who, t, r)) + TF(cx + 26, 18, bump(i + 1), `<rect x="-17" y="-16" width="34" height="32" rx="10" fill="url(#gSun)" stroke="${P.ink}" stroke-width="4"/>` + T(0, 10, v[i + 1], 26, P.ink)); });
+  return TF(x, y, s, g); };                          // the corner logo reads "TheOneApp, Adventure"
 const W1 = (id) => TL.lines[id].words, LA = (id) => W1(id)[0].a, LB = (id) => W1(id)[W1(id).length - 1].b;
 const gapCut = (a, b, f = .5) => LB(a) + (LA(b) - LB(a)) * f;
 // the cut just before line id (in the gap after the line before it): f = where in the gap
@@ -118,8 +128,8 @@ const SH_COLD = () => [
     render: (t) => vdWorld(t, VD_WIDE(), { poses: { momo: [[0, "surprised"]], pip: [[0, "surprised"]], basil: [[0, "surprised"]] }, g: { faces: [[0, "proud"]], poses: [[0, "proud"]] } }) + SFX(t, MK("reveal"), 960, 560, "WHOOSH!", { size: 100, d: 1.2, rot: -4 }) },
   { t0: CB("c09"), kind: "MED", subj: ["glitch", "boxes"], scene: "cold", label: "MEDIUM: GLITCH beams beside the box tower: Plants never move. So they are non-living!",
     render: (t) => { const c = cam([1800, 820], 1.9, [1100, 600]); return setBG(t, "vd", c, { blur: 2, props: () => vdProps(t) }) + g3(t, 640, 1040, 520, { poses: [[0, "point"], [LA("c09") + 1.5, "proud"]], faces: [[0, "proud"]] }); } },
-  { t0: CB("c10"), kind: "CU", subj: ["momo", "box"], scene: "cold", label: "CLOSE-UP: Momo hugging the sunflower box: Are my sunflowers even alive? They never move!",
-    render: (t) => vdCU(t, 1100, 760, 2.0, 6) + carry("momo", 1240, 1360, 1050, t, "sun", { flip: true, look: -3 }) },
+  { t0: CB("c10"), kind: "CU", subj: ["momo", "box"], scene: "cold", label: "CLOSE-UP: Momo with the sunflower box (the hug pose is not painted yet: her painting beside the box): Are my sunflowers even alive? They never move!",
+    render: (t) => vdCU(t, 1100, 760, 2.0, 6) + stageCast("momo", 820, 1400, 1080, t, { look: 4, poses: [[0, "surprised"], [LA("c10") + 2.0, "thinking"]] }) + TF(1460, 1120, 1.55, boxC(t, { label: "NON-LIVING", tape: 1, plant: "sun" })) },
   { t0: CB("c11"), kind: "CU", subj: ["basil"], scene: "cold", label: "CLOSE-UP: Basil, chest out (Leave it to the expert!), then a gulp (GULP!): We have until five o'clock.",
     render: (t) => buCU(t, "basil", { side: "L", poses: [[0, "arms_crossed"], [MK("chest") + .7, "worried"]] }) + SFX(t, MK("gulp") + .05, 1300, 560, "GULP!", { size: 96 }) },
 ];
@@ -200,7 +210,7 @@ const SH_A1 = () => [
   { t0: CB("a119"), kind: "INS", subj: ["word-class", "pip"], scene: "pp1", label: "INSERT: the word card CLASSIFICATION, Pip beside it: Grouping things like that is called classification.",
     render: (t) => insP(t, TF(760, 820, .8, `<g opacity=".95">${[["cat", -725], ["plant", -435], ["mushroom", -145], ["fan", 145], ["ball", 435], ["dog", 725]].map(([k, x]) => TF(x, 0, .95, picCardA1(k))).join("")}</g>`) + wordCard(t, MK("kwClass") - .15, "CLASSIFICATION", { x: 760, y: 360, size: 120, sub: "grouping things by how they are the same and different" }) + stageCast("pip", 1700, 1120, 560, t, { flip: true, look: -3, poses: [[0, "pointing"]] })) },
   { t0: CB("a120"), kind: "WIDE", subj: ["trio", "cards", "clipboard"], scene: "pp1", label: "WIDE: Pip with a clipboard (Let me check my list! First, pictures.); the trio lay picture cards on the floor",
-    render: (t) => { const c = VD_WIDE(); return vdWorld(t, c, { po: { held: heldThing("pip", () => TF(0, 0, .9, clipboardP("MY LIST"))), keepPose: true, noreact: true }, poses: { pip: [[0, "sit"]] } }) + W_(c, [["cat", 600], ["plant", 780], ["mushroom", 960], ["fan", 1180], ["ball", 1360]].map(([k, x], i) => t < LA("a120") + .3 + i * .25 ? "" : TF(x, 960, .42 * spring(t, LA("a120") + .3 + i * .25, .4), `<g transform="skewX(-8) scale(1 .62)">${picCardA1(k)}</g>`)).join("")); } },
+    render: (t) => { const c = VD_WIDE(); return vdWorld(t, c, { po: { held: heldThing("pip", () => TF(0, 0, .62, clipboardP("MY LIST")), 0, 190), keepPose: true, noreact: true }, poses: { pip: [[0, "sit"]] } }) + W_(c, [["cat", 600], ["plant", 780], ["mushroom", 960], ["fan", 1180], ["ball", 1360]].map(([k, x], i) => t < LA("a120") + .3 + i * .25 ? "" : TF(x, 960, .42 * spring(t, LA("a120") + .3 + i * .25, .4), `<g transform="skewX(-8) scale(1 .62)">${picCardA1(k)}</g>`)).join("")); } },
   { t0: CB("a121"), kind: "INS", subj: ["row-living", "momo"], scene: "pp1", label: "INSERT: the picture row LIVING (cat, plant, mushroom): Momo: They all need water, food and air.",
     render: (t) => insP(t, chipIn(t, LA("a121") - .2, 760, 170, "LIVING", 64, "#2FA84F", "#fff") + [["cat", "pr1"], ["plant", "pr2"], ["mushroom", "pr3"]].map(([k, m], i) => t < MK(m) - .1 ? "" : TF(360 + i * 400, 560, spring(t, MK(m) - .1, .4) * 1.1, picCardA1(k))).join("") + stageCast("momo", 1580, 1180, 600, t, { flip: true, look: -3, poses: [[0, "sit"]] }), { c0: "#EAFBEA", c1: "#BFE8C4" }) },
   { t0: CB("a122"), kind: "INS", subj: ["row-nonliving", "basil"], scene: "pp1", label: "INSERT: the picture row NON-LIVING (fan, ball, toy dog): Basil: They don't.",

@@ -14,8 +14,8 @@ const mimFold = (t) => t < MK("fwip") ? 0 : t < SCN.pick3.t0 ? eo(clamp((t - MK(
 const MIMC = () => cam([700, 780], 1.3, [960, 560]);
 function voidMim(t, o = {}) { const c = MIMC(), bw = (who, x, h, oo) => { const [X, Y] = camPt(c, [x, 1040]); return stageCast(who, X, Y, h * c[0], t, oo); };
   return setBG(t, "vd", c, { props: () => vdProps(t, { fold: 0 }) }) + W_(c, TF(500, 1000, .9, mimosaP(t, 0))) + (o.sparkle !== undefined ? sparkRing(t, o.sparkle, 900, 980, 820, 120, false) : "")
-    + bw("momo", 200, 330, { poses: o.mp || [[0, "sit"]], look: 4 }) + bw("pip", 760, 320, { flip: true, poses: o.pp || [[0, "sit"]] }) + bw("basil", 935, 330, { flip: true, poses: o.bp || [[0, "sit"]] })
-    + (o.gd ? g3(t, ...camPt(c, [1310, 1040]), 215 * c[0], { flip: true, faces: [[0, "happy"]], poses: [[0, "idle"]] }) : bw("glitch3", 1310, 215, { flip: true, faces: [[0, "happy"]], poses: [[0, "idle"]] })) + (o.sparkle !== undefined ? sparkRing(t, o.sparkle, 900, 980, 820, 120, true) : ""); }
+    + bw("momo", 200, 330, { poses: o.mp || [[0, "sit"]], look: 4 }) + bw("pip", 700, 320, { flip: true, poses: o.pp || [[0, "sit"]] }) + bw("basil", 945, 330, { flip: true, poses: o.bp || [[0, "sit"]] })
+    + (o.gd ? g3(t, ...camPt(c, [1318, 1040]), 200 * c[0], { flip: true, faces: [[0, "happy"]], poses: [[0, "idle"]] }) : bw("glitch3", 1318, 200, { flip: true, faces: [[0, "happy"]], poses: [[0, "idle"]] })) + (o.sparkle !== undefined ? sparkRing(t, o.sparkle, 900, 980, 820, 120, true) : ""); }
 // the ride's WIDE on the mimosa leaf: the riders on the midrib (fold: (i) -> 0..1 for each leaflet pair)
 function rideMimWide(t, o = {}) { const f = o.fold || (() => 0), dk = o.dark === undefined ? 0 : o.dark;
   return mimWorld(t, { fold: f, dark: dk }) + stageCast("momo", 560, 1010, 290, t, { look: 3, poses: o.mp || [[0, "sit"]], ...(o.mo || {}) }) + stageCast("pip", 820, 1010, 280, t, { poses: o.pp || [[0, "sit"]] })
@@ -99,7 +99,7 @@ const SH_A3 = () => [
     render: (t) => { const cl = MK("clap"), sit = eo(clamp((t - cl - .2) / .4)); return gdCU(t, 900, 760, 2.0, 6, { plants: false }) + TF(620, 1060, 1.9, toyDog(t, { sticker: false, sit })) + g3(t, 1420, 1080, 480, { flip: true, poses: [[0, "idle"], [cl - .15, "hold"], [cl + .3, "up"]], faces: [[0, "happy"]] })
       + SFX(t, cl + .02, 1420, 360, "CLAP!", { size: 88 }) + SFX(t, cl + .35, 620, 420, "WHIRR!", { size: 76, rot: 6 }); } },
   { t0: CB("a318"), kind: "TWO", subj: ["pip", "glitch"], scene: "a3b", label: "TWO-SHOT: Pip and GLITCH: Let me check my list. There are more clues first.",
-    render: (t) => gdCU(t, 900, 740, 1.6, 4) + stageCast("pip", 560, 1180, 720, t, { look: 4, poses: [[0, "sit"]], held: heldThing("pip", () => TF(0, 0, .9, clipboardP("MY LIST"))), keepPose: true, noreact: true }) + g3(t, 1380, 1110, 430, { flip: true, faces: [[0, "curious"]] }) },
+    render: (t) => gdCU(t, 900, 740, 1.6, 4) + stageCast("pip", 560, 1180, 720, t, { look: 4, poses: [[0, "sit"]], held: heldThing("pip", () => TF(0, 0, .62, clipboardP("MY LIST")), 0, 190), keepPose: true, noreact: true }) + g3(t, 1380, 1110, 430, { flip: true, faces: [[0, "curious"]] }) },
   { t0: CB("a319"), kind: "WIDE", subj: ["height-chart"], scene: "a3", label: "WIDE: the kindergarten's height chart on the wall (Heart: Living things also grow.)",
     render: (t) => { const c = cam([600, 760], 1.25, [960, 560]); return setBG(t, "vd", c, { props: () => vdProps(t) }) + W_(c, TF(420, 902, .6, heightChart(t))) + budW(c, "momo", 720, 1040, 340, t, { flip: true, poses: [[0, "pointing"]] }) + budW(c, "pip", 960, 1040, 330, t, { flip: true, poses: [[0, "sit"]] }) + budW(c, "basil", 1180, 1040, 340, t, { flip: true, poses: [[0, "sit"]] }); } },
   { t0: CB("a320"), kind: "INS", subj: ["chart-marks", "momo"], scene: "a3", label: "INSERT: two marks on the height chart: The kindergarten kids were this short in January. Now they're this tall!",
@@ -131,7 +131,7 @@ const SH_A3 = () => [
       : TF(960, 560, 1.15 * (t < tn + .25 ? Math.max(.05, Math.abs(Math.cos((t - tn) / .25 * Math.PI))) : 1), bookPage(t, t < tn + .125 ? "cat" : "hen", clamp((t - MK("crack") + .5) / 1.2))) + chipIn(t, tn + .4, 960, 980, "EGGS", 52, "#E36A12", "#fff"))
       + SFX(t, MK("crack") + .1, 1620, 600, "CRACK!", { size: 80 }), { c0: "#FFF4E0", c1: "#F5D3A8" }); } },
   { t0: CB("a334"), kind: "INS", subj: ["extinct"], scene: "a3", label: "INSERT: a museum sign with a dodo outline: EXTINCT (Living things that cannot survive become extinct. That means they all die out.)",
-    render: (t) => insP(t, TF(960, 560, 1.15 * spring(t, LA("a334") - .2, .45), extinctSign()), { c0: "#EDEAF2", c1: "#C9C2D8" }) },
+    render: (t) => insP(t, TF(960, 560, 1.15 * spring(t, CB("a334") + .05, .45), extinctSign()), { c0: "#EDEAF2", c1: "#C9C2D8" }) },
   { t0: CB("a335"), kind: "CU", subj: ["pip"], scene: "a3", label: "CLOSE-UP: Pip, thinking: That's why reproducing is so important.",
     render: (t) => buCU(t, "pip", { side: "L", set: "gd", poses: [[0, "thinking"]], so: { plants: false } }) },
   { t0: CB("a336"), kind: "MED", subj: ["glitch", "surprised"], scene: "a3b", label: "MEDIUM: GLITCH, surprised: So seeds are living things too! Not stones!",
@@ -175,7 +175,7 @@ const SH_A3 = () => [
   { t0: CB("x09"), kind: "INS", subj: ["one-dog"], scene: "clim", label: "INSERT: one toy dog, no puppies; a ✗ (CRICKET CHIRP) (Momo: Can it reproduce?)",
     render: (t) => vdCU(t, 1000, 820, 2.2, 6) + TF(960, 1060, 1.6, toyDog(t, { sticker: false })) + chipIn(t, MK("cricket"), 960, 260, "NO PUPPIES", 56, "#fff", INK4) + markIn(t, MK("cricket") + .1, 1460, 520, 2.2) + SFX(t, MK("cricket") + .2, 600, 420, "CHIRP... CHIRP...", { size: 60, d: 1.2 }) + stageCast("momo", 260, 1240, 620, t, { look: 3, poses: [[0, "thinking"]] }) },
   { t0: CB("x10"), kind: "CARD", subj: ["word-nonliving"], scene: "clim", label: "CARD: the toy sits only when its batteries make it; the word card NON-LIVING; score: YOU +1 (DING!) (It moves only when its batteries make it move. The robot dog is non-living.)",
-    render: (t) => insP(t, TF(960, 1020, 1.4, toyDog(t, { sticker: t >= MK("coin4") ? "NON-LIVING" : false, stickerCol: "#E36A12", sit: 1, wag: .4 })) + TF(1520, 820, .8, batteryP()) + wordCard(t, MK("coin4") - .2, "NON-LIVING", { y: 420 }) + SFX(t, MK("coin4") + .05, 1660, 300, "DING!", { size: 84 }), { c0: "#FFF1E4", c1: "#FFD2AE" }) },
+    render: (t) => insP(t, TF(960, 1020, 1.4, toyDog(t, { sticker: t >= MK("coin4") ? "NON-LIVING" : false, stickerCol: "#E36A12", sit: .5 + .5 * Math.sin((t - LA("x10")) * 3), wag: .6 })) + TF(1520, 860, 1.3, batteryP()) + chipIn(t, LA("x10") + .5, 960, 200, "IT MOVES ONLY WHEN ITS BATTERIES MAKE IT MOVE", 46, "#fff", INK4) + wordCard(t, MK("coin4") - .2, "NON-LIVING", { y: 470 }) + SFX(t, MK("coin4") + .05, 1660, 300, "DING!", { size: 84 }), { c0: "#FFF1E4", c1: "#FFD2AE" }) },
   { t0: CB("x12"), kind: "MED", subj: ["glitch", "methods"], scene: "clim", label: "MEDIUM: GLITCH counts the three methods on his screen ✓ ✓ ✓: Same and different. Test it and watch. Check every clue!",
     render: (t) => gCU(t, { side: "R", x: 1360, h: 600, y: 1050, g: { poses: [[0, "up"]], faces: [[0, "proud"]], head: t >= MK("t3") ? "✓ ✓ ✓" : t >= MK("t2") ? "✓ ✓" : t >= MK("t1") ? "✓" : "" } })
       + [["SORT BY SAME AND DIFFERENT", "t1"], ["TEST IT AND WATCH", "t2"], ["CHECK EVERY CLUE", "t3"]].map(([s, m], i) => t < MK(m) - .1 ? "" : `<g data-lab="1">${TF(560, 330 + i * 170, spring(t, MK(m) - .1, .4), tpill(0, 0, s, 46, "#fff", P.leafDeep, { w: 700 }) + tickA1(-tw(s, 46, 700) / 2 - 80, 0, .9))}</g>`).join("") },
@@ -216,7 +216,7 @@ const SH_A3 = () => [
   // ================= BLOOPER + STING =================
   { t0: SCN.blooper.t0, kind: "INS", subj: ["lens"], scene: "blooper", label: "INSERT (blooper): GLITCH sticks a LIVING sticker on the lens: Is the camera living?",
     render: (t) => { const s = MK("stick") + .3, u = clamp((t - s) / .3); return lensP(t) + g3(t, 1420, 1240, 980, { flip: true, poses: [[0, "point"]], faces: [[0, "curious"]] }) + (t >= s ? TF(960, 540, lerp(2.2, 1.6, eo(u)), sticker("LIVING")) : "")
-      + `<g data-lab="1">${tpill(300, 120, "BLOOPER", 48, "#E5484D", "#fff")}</g>` + SFX(t, s + .05, 640, 820, "SLAP!", { size: 76 }); } },
+      + `<g data-lab="1">${tpill(300, 170, "BLOOPER", 48, "#E5484D", "#fff")}</g>` + SFX(t, s + .05, 640, 820, "SLAP!", { size: 76 }); } },
   { t0: CB("z02"), kind: "CU", subj: ["pip", "deadpan"], scene: "blooper", label: "CLOSE-UP: Pip, deadpan: No.",
     render: (t) => buCU(t, "pip", { side: "L", poses: [[0, "sit"]] }) },
   { t0: CB("z03"), kind: "CU", subj: ["basil", "asleep"], scene: "blooper", label: "CLOSE-UP: Basil asleep on a bench (SNORE.) (GLITCH: Is Basil living?)",
