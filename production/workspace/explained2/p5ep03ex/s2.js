@@ -59,6 +59,13 @@ const OVC = { x: 820, y: 960, k: 3.0 };
 function shotOvary(t) { const { x, y, k } = OVC, a = MK("zovary") - .1, b = MK("zovules") - .1;
   return plainBackdrop({ c0: "#FFFDF4", c1: "#E8DDB6" }) + TF(x, y, k, cutLily53(t, { lit: "ovary" })) + cutTrace(t, a, "ovary", x, y, k, 1, .8) + cutTrace(t, b, "ovules", x, y, k, 1, .7)
     + partTag(t, a + .2, 330, 420, "OVARY", "", BLACK53, x - 62 * k, y - 140 * k, { size: 60 }) + partTag(t, b + .2, 1480, 760, "OVULES", "inside the ovary", BLACK53, x + 16 * k, y - 104 * k, { size: 58 }); }
+// 23 as filmed (the render's hold check: the pistil insert and the ovary close read as one 12.5 s picture): the ovary close seen through a big
+// magnifying-glass lens on a deep blue ground, the labels outside the lens
+function shotOvaryLens(t) { const { x, y, k } = OVC, a = MK("zovary") - .1, b = MK("zovules") - .1, L = [x, 600, 450];
+  return `<rect width="1920" height="1080" fill="#1E2A4A"/><g opacity=".14">${[...Array(7)].map((_, i) => `<circle cx="${160 + i * 280}" cy="${n2(540 + 380 * Math.sin(i * 1.7))}" r="${90 + 40 * (i % 3)}" fill="#fff"/>`).join("")}</g>`
+    + `<clipPath id="ovl53"><circle cx="${L[0]}" cy="${L[1]}" r="${L[2]}"/></clipPath><g clip-path="url(#ovl53)"><rect width="1920" height="1080" fill="#FFFDF4"/>${TF(x, y, k, cutLily53(t, { lit: "ovary" }))}${cutTrace(t, a, "ovary", x, y, k, 1, .8)}${cutTrace(t, b, "ovules", x, y, k, 1, .7)}</g>`
+    + `<circle cx="${L[0]}" cy="${L[1]}" r="${L[2]}" fill="none" stroke="#2B2147" stroke-width="34"/><circle cx="${L[0]}" cy="${L[1]}" r="${L[2] - 20}" fill="none" stroke="#9FB6D6" stroke-width="6"/><path d="M${L[0] + 330} ${L[1] + 330} L${L[0] + 520} ${L[1] + 520}" stroke="#2B2147" stroke-width="60" stroke-linecap="round"/>`
+    + partTag(t, a + .2, 250, 330, "OVARY", "", BLACK53, x - 62 * k, y - 140 * k, { size: 60 }) + partTag(t, b + .2, 1560, 640, "OVULES", "inside the ovary", BLACK53, x + 16 * k, y - 104 * k, { size: 58 }); }
 // 24: Pip close, counting the parts (the pistil set blurred behind)
 function shotPipCount(t) { return `<g filter="url(#stB6)">${pistilSet(t)}</g><rect width="1920" height="1080" fill="#FFF8EC" opacity=".2"/>` + stageCast("pip", 1260, 1420, 1160, t, { flip: true, look: -2, poses: [[0, "pointing"]], keepPose: false })
   + chip(t, MK("zmalep") - .1, 520, 640, "MALE: anther, filament", 44, "#fff", BLUE53) + chip(t, MK("zfemp") - .1, 520, 760, "FEMALE: stigma, style, ovary", 44, "#fff", BLACK53) + say("z108", 640, 300, t, { maxW: 720 }); }
@@ -76,7 +83,7 @@ const SH_ZOOM2 = () => [
   { t0: gapCut("z103", "z104"), kind: "INS", subj: ["anther-grains"], scene: "zoom", label: "INSERT: the anther close, yellow pollen grains on it: POLLEN GRAINS (blue label)", render: (t) => shotAnther(t) + HUD(t) },
   { t0: gapCut("z104", "z105"), kind: "CU", subj: ["momo"], scene: "zoom", label: "CLOSE-UP: Momo: so what's in the very middle?", render: (t) => shotMomoMid(t) + HUD(t) },
   { t0: gapCut("z105", "z106"), kind: "INS", subj: ["pistil-lit"], scene: "zoom", label: "INSERT: the pistil lit, a red trace round it: PISTIL, STIGMA, STYLE (black labels, plain lines)", render: (t) => shotPistil(t) + HUD(t) },
-  { t0: gapCut("z106", "z107"), kind: "INS", subj: ["ovary-ovules"], scene: "zoom", label: "INSERT: the ovary cut open, the ovules inside: OVARY, OVULES (black labels)", render: (t) => shotOvary(t) + HUD(t) },
+  { t0: gapCut("z106", "z107"), kind: "INS", subj: ["ovary-ovules"], scene: "zoom", label: "INSERT: the ovary cut open, seen through a big magnifying-glass lens on a deep blue ground: OVARY, OVULES (black labels)", render: (t) => shotOvaryLens(t) + HUD(t) },
   { t0: gapCut("z107", "z108"), kind: "CU", subj: ["pip"], scene: "zoom", label: "CLOSE-UP: Pip counting: male parts, female parts", render: (t) => shotPipCount(t) + HUD(t) },
 ];
 

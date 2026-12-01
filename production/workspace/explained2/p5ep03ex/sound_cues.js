@@ -20,7 +20,7 @@ window.CUES = (() => { const ev = [], E = (t, k, v) => { if (isFinite(t)) ev.pus
   //      pop); Pip hopeful (a sparkle); Basil's doubt (hmm); Heart arrives (a soft pop)
   E(.02, "softpop", 1); E(.08, "flutter"); E(mk("obees") - .1, "flutter"); E(B("o001") + .1, "clink"); E(B("o002") + .1, "softpop", 2); E(mk("obutter") + .1, "sparkle"); E(B("o004") + .1, "hmm"); E(SCN.welcome.t0 + .05, "softpop", 1);
   // ---- the pick: the maize chips; the tassel chips; the cards light; the lock-in; the picks
-  E(mk("ltiny") - .1, "tagpop", 1); E(mk("lscent") - .1, "tagpop", 2); E(mk("lnectar") - .1, "tagpop", 3); E(mk("lmaize") + .3, "tagpop", 1); E(mk("ltips") - .1, "tagpop", 2); E(mk("lbreeze") - .1, "softwhoo");
+  E(mk("ltiny") - .1, "tagpop", 1); E(mk("lscent") - .1, "tagpop", 2); E(mk("lnectar") - .1, "tagpop", 3); E(mk("lmaize") + .3, "tagpop", 1); E(mk("ltips") - .1, "tagpop", 2); E(mk("lbreeze") - .1, "softwhoo", 1);
   [mk("c1") - .1, mk("c2") - .1, mk("c3") - .1].forEach((t, i) => E(t, "cardpop", i));
   ring(mk("ring0"), mk("bell") - mk("ring0")); E(mk("bell"), "bell"); E(mk("bell") + .05, "stamp");
   [0, 1, 2].forEach((i) => E(S.picks.t0 + .2 + i * .25, "pick", i)); E(B("p101") + .05, "cheerhit"); E(B("p102") + .1, "rimshot"); E(B("p103") + .1, "hmm");
@@ -35,7 +35,7 @@ window.CUES = (() => { const ev = [], E = (t, k, v) => { if (isFinite(t)) ev.pus
   // ---- the ride (move 2): the Sparkle Warp SHRINK in; ACHOO!; the bee lands (BZZZ!); the flight (WHOOSH!); STICK!; stuck (laughter); the path
   //      traced (POLLINATION); goodbye; the POP! back
   { const c = TRX.cue("shrink", TRS, mk("shrinkmove")); E(c.t, c.k); } /* the transition kit's SHRINK IN sound */
-  E(mk("rachoo") - .05, "pffrt"); E(LA("r103") - .1, "flutter"); E(LA("r103") + .3, "whirr"); E(LA("r104") - .1, "whoosh"); E(mk("rlands") - .1, "flutter");
+  E(mk("rachoo") - .05, "pffrt"); E(LA("r103") - .1, "flutter"); E(LA("r103") + .3, "whirr", 1.2); E(LA("r104") - .1, "whoosh"); E(mk("rlands") - .1, "flutter");
   E(mk("rsticky") - .1, "squelch"); E(B("r106") + .1, "laughter"); E(mk("rtrans") - .2, "marker"); E(mk("ranther") - .1, "tagpop", 1); E(mk("rstigma") - .1, "tagpop", 2); E(mk("rtrans") + .4, "tagpop", 3);
   { const c = TRX.cue("pop", TRS, mk("popmove")); E(c.t, c.k); } /* the kit's POP! BACK sound */
   // ---- side by side: the panels' chips; the orchid (trace, tags, the sunbird); the grass (chips); Momo; the stigmas; Pip
@@ -52,7 +52,7 @@ window.CUES = (() => { const ev = [], E = (t, k, v) => { if (isFinite(t)) ev.pus
   E(mk("a2") + .2, "stamp"); E(mk("acolour") - .1, "tagpop", 1); E(mk("ascent") - .1, "tagpop", 2); E(mk("anectar") - .1, "tagpop", 3); E(mk("ahang") - .1, "tagpop", 1); E(mk("ahang") + .7, "tagpop", 2); E(mk("coin") - .05, "coin");
   E(B("a104") + .1, "cheerhit"); E(B("a105") + .05, "rimshot");
   // ---- the payoff: the breeze (WHOOSH!), the puff (a sparkle), the chips, Momo's cheer
-  E(mk("ybreeze") + .2, "softwhoo"); E(mk("ybreeze") + 1.2, "sparkle"); E(mk("ybreeze2") - .1, "tagpop", 1); E(mk("ysilks") - .1, "tagpop", 2); E(B("y101") + .15, "cheerhit");
+  E(mk("ybreeze") + .2, "softwhoo", 2); E(mk("ybreeze") + 1.2, "sparkle"); E(mk("ybreeze2") - .1, "tagpop", 1); E(mk("ysilks") - .1, "tagpop", 2); E(B("y101") + .15, "cheerhit");
   // ---- the Mark Sentence cards (a soft paper sound as each flies in); the close: the read-along chimes, the count-in, the BLAST and confetti
   for (let i = 1; i <= 4; i++) E(mk("card" + i) + .1, "paper");
   for (const k of KW) E(k.t, "term");
