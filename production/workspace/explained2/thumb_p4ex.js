@@ -196,6 +196,14 @@ const P4 = {
     cuts: { eggs: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#FFF3DC"/>' + TF(-60, 300, 1.5, lamp52(1.3, { on: 1 })) + TF(450, 310, 1.8, tray52(1.3, { warm: 1 })) + T(960, 20, '?', 280, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
     layers: [{ cut: 'eggs', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
     words: W2('WILL THEY', 'HATCH?', { s1: 128, s2: 170 }) },
+  // P5 EP5 added 1 Dec (the new Explained P5 EP5, seed dispersal; chip 'P5'): Pip big and surprised (his plain painting, no goggles: the page's
+  // noitems.js), a saturated SKY-BLUE burst (P5 EP4 before it is Basil on magenta), WHO PLANTED IT? (never the answer), the subject: a young
+  // berry tree sprouting alone on the lawn, a winged angsana fruit spinning in, a few red berries and a ? (p5ep05ex/p5e05art.js)
+  p5ep05ex: { buddy: 'pip', chip: 'P5',
+    bg: { c: ['#E3F6FF', '#1E9BF0', '#0A3A78'], at: [860, 430], rays: .22 },
+    cuts: { sprout: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#DDF3FF"/><path d="M-430 120 Q300 60 1030 120 V270 Q1030 330 970 330 H-370 Q-430 330 -430 270Z" fill="#7CC44E"/>' + TF(300, 150, 3.6, seedling55(1.3)) + TF(700, -150, 1, angsanaFruit55(110, { sx: .8, rot: 25 })) + TF(-200, -60, 1.8, berries55(1)) + T(900, 60, '?', 300, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'sprout', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('WHO', 'PLANTED IT?', { s1: 150, s2: 140 }) },
 };
 const OUT = (ep) => `${ep}/thumb_buddy.jpg`, OLD = (ep) => `${ep}/thumb_ex.jpg`;
 // register each entry with thumb_v2.js under its folder name
