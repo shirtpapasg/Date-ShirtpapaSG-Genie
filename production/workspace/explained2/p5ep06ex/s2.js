@@ -25,18 +25,18 @@ const BN56 = { x: 900, y: 560, a: 300 };
 function shotGerm(t, o = {}) { return plainBackdrop({ c0: "#FFFBEF", c1: "#EEDDBA" }) + cottonBand56(760) + TF(BN56.x, BN56.y, 1, bean56(t, { a: BN56.a }))
   + (o.bare ? "" : chip(t, MK("zgrow") - .1, 900, 200, "a seed STARTS TO GROW", 50, "#fff", "#2F7A3A")); }
 // 17: the time-lapse (soft blue ground: water): it takes in water and SWELLS, the coat SPLITS (CRACK!, the split red-traced)
-const BS56 = { x: 1080, y: 540, a: 300 };
+const BS56 = { x: 1120, y: 500, a: 340 };
 function shotSwell(t) { const BN56 = BS56, s0 = MK("zwater"), s = clamp((t - s0) / 1.6), sp = MK("zsplit") - .1, u = clamp((t - sp) / .35);
   let d = ""; for (let i = 0; i < 7; i++) { const v = ((t - s0) * .7 + i / 7) % 1; if (t < s0 || s >= 1) break; const x = BN56.x - 260 + i * 85, y = 820 - v * 200; d += `<path d="M${n2(x)} ${n2(y - 18)} q10 12 0 20 q-10 -8 0 -20z" fill="#4FA8E8" stroke="#1F5FA0" stroke-width="3" opacity="${n2(Math.sin(v * Math.PI))}"/>`; }
-  return plainBackdrop({ c0: "#EEF7FF", c1: "#BFDDF5" }) + cottonBand56(780) + d + TF(BN56.x, BN56.y, 1, bean56(t, { a: BN56.a, s, u }))
+  return `<rect width="1920" height="1080" fill="#1E4E96"/><g opacity=".16">${[...Array(9)].map((_, i) => `<circle cx="${n2(120 + i * 220)}" cy="${n2(300 + 200 * Math.sin(i * 1.3 + t * .6))}" r="${60 + 30 * (i % 3)}" fill="#BFE6FF"/>`).join("")}</g>` + cottonBand56(820) + d + TF(BN56.x, BN56.y, 1, bean56(t, { a: BN56.a, s, u }))
     + (t > sp + .2 ? TF(BN56.x, BN56.y, 1.22, redTrace(BEANCRACK56(BN56.a), clamp((t - sp - .2) / .6), 8, 1.22)) : "") + sfxWord(t, sp + .05, 1600, 840, "CRACK!", { size: 86, d: 1.4, rot: -8 })
     + chip(t, s0 - .1, 520, 300, "it TAKES IN WATER", 46, "#fff", "#1F6FB0") + chip(t, MK("zswell") - .1, 520, 420, "it SWELLS", 46, P.sun) + chip(t, sp + .3, 560, 640, "it SPLITS open", 46, "#fff", "#2F7A3A"); }
 // 18: the ROOT comes out first and grows down, then the curved SHOOT grows up (soft green ground)
-const BR56 = { x: 760, y: 360, a: 210 };
+const BR56 = { x: 640, y: 300, a: 180 };
 function shotRoot(t) { const r = clamp((t - MK("zroot") + .2) / 1.4), h = clamp((t - MK("zshoot") + .2) / 1.6) * .75;
-  return plainBackdrop({ c0: "#F4FBEA", c1: "#CDE8B0" }) + cottonBand56(640) + TF(BR56.x, BR56.y, 1, bean56(t, { a: BR56.a, s: 1, u: 1, r, h }))
+  return `<rect width="1920" height="1080" fill="#8ED36A"/><rect width="1920" height="1080" fill="url(#e56Beam)"/>` + cottonBand56(560) + TF(BR56.x, BR56.y, 1, bean56(t, { a: BR56.a, s: 1, u: 1, r, h }))
     + partTag(t, MK("zroot") + .4, 380, 860, "ROOT", "out first, grows down", "#8A5A20", BR56.x - .14 * BR56.a * 1.22 + 6, BR56.y + .5 * BR56.a * 1.22 + 1.5 * BR56.a * r, { size: 56 })
-    + partTag(t, MK("zshoot") + .6, 1150, 560, "SHOOT", "then grows up", "#2F7A3A", BR56.x + 1.1 * BR56.a * 1.22, BR56.y + .52 * BR56.a * 1.22 - 1.2 * BR56.a * h, { size: 56 }); }
+    + partTag(t, MK("zshoot") + .6, 1080, 600, "SHOOT", "then grows up", "#2F7A3A", BR56.x + 1.1 * BR56.a * 1.22, BR56.y + .52 * BR56.a * 1.22 - 1.2 * BR56.a * h, { size: 56 }); }
 // 19 CU: Momo curious, the classroom soft behind
 function shotMomoNeed(t) { return classCU(400, 700, 2.0, 6) + stageCast("momo", 1280, 1430, 1170, t, { flip: true, look: -2, poses: [[0, "thinking"]] }) + say("z105", 620, 300, t, { maxW: 620 }); }
 // 20: the three needs pop round the bean (warm peach ground): WATER · AIR · WARMTH

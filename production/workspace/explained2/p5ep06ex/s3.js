@@ -53,7 +53,7 @@ const SH_SIDE = () => [
   { t0: gapCut("s105", "s106"), kind: "INS", subj: ["dark-plate"], scene: "side", label: "INSERT: the cupboard plate close: pale, longer shoots, all five germinated; LIGHT NOT NEEDED (label)", render: (t) => shotNoLight(t) + HUD(t) },
 ];
 /* ---------------------------------------------------------------- spot the mistake: Basil's notes ---------------------------------------------------------------- */
-const noteLit = (t) => [t >= LA("n101") - .1 && t < LB("n101") + .3 ? 1 : 0, t >= LA("n102") - .1 && t < LB("n102") + .6 ? 1 : 0];
+const noteLit = (t) => [t >= LA("n101") - .1 && t < LB("n101") + .3 ? 1 : 0, t >= LA("n102") - .1 && t < LB("n102") + .3 ? 1 : 0, t >= LA("n102b") - .1 && t < LB("n102b") + .6 ? 1 : 0];
 const fixState = (t) => ({ strike: clamp((t - MK("strike") + .1) / .45), fix: clamp((t - MK("fixw") + .1) / 1.3) });
 function shotPrompt(t) { const c = MK("cross") - .2;
   return bg("stage") + `<g filter="url(#stB4)">${TF(960, 1180, .85, easelB56(t, {}))}</g><rect width="1920" height="1080" fill="${P.night}" opacity=".45"/>`
@@ -62,8 +62,8 @@ function shotPrompt(t) { const c = MK("cross") - .2;
 function shotSpotRing(t) { const r0 = MK("ring0s"), bell = MK("bells"), rs = ringState(t, r0, 5), inT = t >= r0 && t < bell, RC = [1480, 470], RR = 220;
   const fam = "Atkinson Hyperlegible", tx = (x, y, s, c = P.ink) => `<text x="${x}" y="${y}" font-family="${fam}" font-weight="700" font-size="40" fill="${c}">${esc(s)}</text>`;
   const lines = `<g filter="url(#drop)"><rect x="40" y="200" width="1080" height="560" rx="28" fill="#FFFDF6"/></g>` + T(80, 270, "MY NOTES", 44, "#1F7A6A", { a: "start", ls: 4 })
-    + [["1", "Seeds germinate when water,", "air and warmth are present."], ["2", "My fair test changes", "the light and the water."]].map(([n, a, b], i) => { const y = 360 + i * 190;
-      return `<circle cx="108" cy="${y - 2}" r="30" fill="#4FA23A"/>` + T(108, y + 13, n, 40, "#fff") + tx(160, y + 12, a) + tx(160, y + 72, b); }).join("");
+    + [["1", "Seeds germinate when water,", "air and warmth are present."], ["2", "My fair test changes", "the light and the water."], ["3", "Light is not needed for the", "germination of seeds."]].map(([n, a, b], i) => { const y = 345 + i * 140;
+      return `<circle cx="108" cy="${y - 2}" r="30" fill="#4FA23A"/>` + T(108, y + 13, n, 40, "#fff") + tx(160, y + 12, a) + tx(160, y + 62, b); }).join("");
   const inner = `<circle cx="${RC[0]}" cy="${RC[1]}" r="${RR - 26}" fill="#CFE4FF"/>` + TF(RC[0], RC[1] + 10 + (inT ? 8 * Math.sin((t - r0) * Math.PI * 2) : 0), .8, `<g filter="url(#dropS)">${crossedArms()}</g>`);
   const ring = ringTimer(RC[0], RC[1], t < bell ? rs.frac : 0, t < bell ? rs.secs : 0, t, { R: RR, sw: 34, tick: rs.tick, shut: pulse(t, bell, .01, .6), chg: inT || (t >= bell && t < bell + .5) ? (t >= bell ? bell : rs.chg) : -9, ns: 1.25, inner });
   return bg("stage") + lines + TF(RC[0], RC[1], spring(t, SCN.spot.t0 + .1, .45) * (1 + .03 * (inT ? rs.tick : 0)), `<g transform="translate(${-RC[0]} ${-RC[1]})">${ring}</g>`)
@@ -80,14 +80,14 @@ const fixedCard = () => { const f = "Atkinson Hyperlegible", z = 46, row = (x, y
 const SH_SPOT = () => [
   { t0: SCN.spot.t0, kind: "INS", subj: ["easel", "basil"], scene: "spot", label: "INSERT (Basil the host): Basil beside his easel MY NOTES; line 1 lights as he reads",
     render: (t) => spotBG(t) + TF(1300, 1185, .66, easelB56(t, { lit: noteLit(t) })) + stageCast("basil", 470, 1350, 860, t, { look: 3, noreact: true, poses: [[0, "pointing"], [LB("n101") + .1, "sit"]] }) + say("n101", 640, 170, t, { maxW: 760, size: 40 }) + HUD(t) },
-  { t0: gapCut("n101", "n102"), kind: "INS", subj: ["easel-line2", "basil"], scene: "spot", label: "INSERT: the easel close: line 2 lit (two small plates: one dry on the table, one damp in a cupboard); Basil small at the side",
-    render: (t) => spotBG(t, 800) + TF(860, 1390, .92, easelB56(t, { lit: noteLit(t) })) + stageCast("basil", 1700, 1092, 300, t, { flip: true, look: -3, poses: [[0, "pointing"]] }) + say("n102", 880, 250, t, { maxW: 600, size: 40 }) + HUD(t) },
-  { t0: gapCut("n102", "n103"), kind: "INS", subj: ["prompt"], scene: "spot", label: "INSERT: SPOT THE MISTAKE? CROSS YOUR ARMS! (the YOU arms crossed; the easel small behind)", away: 1, render: (t) => shotPrompt(t) + HUD(t) },
-  { t0: LB("n103") + .2, kind: "CARD", subj: ["spot-ring"], scene: "spot", label: "CARD: the arms-crossed ring (5 s), both lines of the notes big beside it; Basil small, worried", render: (t) => shotSpotRing(t) + HUD(t) },
+  { t0: gapCut("n101", "n102"), kind: "INS", subj: ["easel-line2", "basil"], scene: "spot", label: "INSERT: the easel close: line 2 lit (two small plates: one dry on the table, one damp in a cupboard), then line 3 lit (a dark cupboard with sprouts); Basil small at the side",
+    render: (t) => spotBG(t, 800) + TF(860, 1390, .92, easelB56(t, { lit: noteLit(t) })) + stageCast("basil", 1700, 1092, 300, t, { flip: true, look: -3, poses: [[0, "pointing"]] }) + say("n102", 880, 250, t, { maxW: 600, size: 40 }) + say("n102b", 880, 250, t, { maxW: 600, size: 40 }) + HUD(t) },
+  { t0: gapCut("n102b", "n103"), kind: "INS", subj: ["prompt"], scene: "spot", label: "INSERT: SPOT THE MISTAKE? CROSS YOUR ARMS! (the YOU arms crossed; the easel small behind)", away: 1, render: (t) => shotPrompt(t) + HUD(t) },
+  { t0: LB("n103") + .2, kind: "CARD", subj: ["spot-ring"], scene: "spot", label: "CARD: the arms-crossed ring (5 s), all three lines of the notes big beside it; Basil small, worried", render: (t) => shotSpotRing(t) + HUD(t) },
   { t0: MK("bells") + .9, kind: "INS", subj: ["easel-fix", "basil"], scene: "spot", label: "INSERT: 'the light and the water.' struck through in red; 'only the light.' in green under it (Heart says why); Basil shy at the side", away: 1,
     render: (t) => spotBG(t, 1300) + TF(1060, 1190, .78, easelB56(t, { lit: [0, 0], ...fixState(t) })) + stageCast("basil", 1690, 1080, 300, t, { flip: true, look: -3, poses: [[0, "oops"]], keepPose: true }) + HUD(t) },
   { t0: gapCut("n104", "n105"), kind: "CU", subj: ["basil"], scene: "spot", label: "CLOSE-UP: Basil shy (oops), the corrected line beside him",
-    render: (t) => spotBG(t, 1300) + LAB(TF(1340, 770, .76, fixedCard())) + stageCast("basil", 620, 1440, 1100, t, { look: 2, poses: [[0, "oops"]], keepPose: true }) + say("n105", 1160, 170, t, { maxW: 700 }) + HUD(t) },
+    render: (t) => classCU(260, 560, 2.0, 6) + `<rect width="1920" height="1080" fill="#FFF3DC" opacity=".12"/>` + LAB(TF(1450, 770, .64, fixedCard())) + stageCast("basil", 570, 1440, 1080, t, { look: 2, poses: [[0, "oops"]], keepPose: true }) + say("n105", 1160, 170, t, { maxW: 700 }) + HUD(t) },
   { t0: gapCut("n105", "n106"), kind: "MED", subj: ["pip", "momo", "basil", "easel"], scene: "spot", label: "MEDIUM: the easel, the MARK SENTENCE strip; Pip reads it, Momo arms crossed, Basil shy",
     render: (t) => spotBG(t, 1000) + TF(1000, 860, .46, easelB56(t, { strike: 1, fix: 1 })) + markStrip(t, "n106", 985, ["only", "one", "variable", "changed."], 960)
       + stageCast("pip", 230, 900, 320, t, { look: 3, poses: [[0, "pointing"]] }) + stageCast("momo", 1470, 900, 330, t, { flip: true, look: -3, poses: [[0, "arms_crossed"]] }) + stageCast("basil", 1720, 900, 320, t, { flip: true, look: -3, poses: [[0, "oops"]], keepPose: true })
@@ -117,7 +117,7 @@ const SH_ANSWER = () => [
     render: (t) => `<g filter="url(#stB6)">${outside56(0, 0, 1920, 1080)}</g><rect width="1920" height="1080" fill="#FFF8EC" opacity=".1"/>` + stageCast("momo", 1280, 1430, 1170, t, { flip: true, look: -2, poses: [[0, "thinking"], [MK("awater") - .3, "pointing"]] }) + say("a104", 620, 300, t, { maxW: 620 }) + HUD(t) },
   { t0: gapCut("a104", "a105"), kind: "CU", subj: ["pip", "taugeh"], scene: "answer", label: "CLOSE-UP: Pip pleased beside a bowl of taugeh: and the taugeh grew in the dark. It all fits.",
     render: (t) => `<rect width="1920" height="1080" fill="#E6F2DA"/><g opacity=".45">${[...Array(8)].map((_, i) => `<circle cx="${n2(200 + h56x(i, 41) * 1600)}" cy="${n2(120 + h56x(i, 42) * 600)}" r="${n2(70 + 50 * h56x(i, 43))}" fill="#fff"/>`).join("")}</g><rect y="900" width="1920" height="180" fill="url(#e56Wood)"/><path d="M0 900 H1920" stroke="#7E4F27" stroke-width="8"/>`
-      + LAB(TF(1400, 820, 1.15, taugeh56(t))) + chipA(t, LA("a105") + .6, 1400, 560, "TAUGEH: grown in the dark", 42, "#fff", P.ink)
+      + LAB(TF(1400, 820, 1.15, taugeh56(t))) + chipA(t, LA("a105") + .6, 1400, 1012, "TAUGEH: grown in the dark", 42, "#fff", P.ink)
       + stageCast("pip", 560, 1430, 1160, t, { look: 2, achieved: true, poses: [[0, "pointing"], [MK("afits") - .3, "cheer"], [LB("a105") + .4, "sit"]] }) + say("a105", 1300, 260, t, { maxW: 620 }) + HUD(t) },
 ];
 /* ---------------------------------------------------------------- THE PAYOFF ----------------------------------------------------------------
@@ -142,14 +142,14 @@ const SH_PAYOFF = () => [
    and says "Say it with me!", then the card alone, read by Momo (lib.js markCard), held about 2.5 s. Card 1 after the ride, card 2 after the
    side by side, card 3 after the answer. */
 const MSC = [
-  { sid: "m1s", id: "m101", who: "momo", disc: P.momo, keyAt: [0, 4, 5], bgc: "#7A5A12", size: 60, set: "leaves" },
+  { sid: "m1s", id: "m101", who: "pip", disc: P.pip, keyAt: [0, 4, 5], bgc: "#7A5A12", size: 60, set: "leaves" },   /* the teacher, 1 Dec: read by the buddy who learnt it (Pip saw the seed leaves shrink) */
   { sid: "m2s", id: "m102", who: "momo", disc: P.momo, keyAt: [0, 1, 2, 3, 6], bgc: "#2B2A5E", size: 64, others: ["pip", "basil"], set: "dark" },
   { sid: "m3s", id: "m103", who: "momo", disc: P.momo, keyAt: [1, 3, 4, 6], bgc: "#1F5A3A", size: 60, set: "xy" }];
 const MSFOOT = "Primary 5 Science · Cycles · Reproduction: germination";
 const msDeco = (i, c) => `<rect width="1920" height="1080" fill="${c}"/><g opacity=".18">${[...Array(6)].map((_, j) => `<circle cx="${200 + j * 330}" cy="${n2(540 + 330 * Math.sin(j * 1.9 + i))}" r="${130 + 50 * (j % 3)}" fill="#fff"/>`).join("")}</g>`;
 const msBuddy = (t, m, poses, jump) => `<circle cx="300" cy="700" r="250" fill="${m.disc}"/><circle cx="300" cy="700" r="250" fill="none" stroke="#fff" stroke-width="6" opacity=".5"/>` + stageCast(m.who, 300, 930, 470, t, { poses, jump });
 // each card's intro is drawn LIVE over its own set, never the shot just before it (EP19: a near-duplicate cut)
-const msSet = (t, m) => `<g filter="url(#stB6)">${m.set === "leaves" ? seedLeaves(t, { cast: false }) : m.set === "dark" ? `<rect width="1920" height="1080" fill="url(#e56Inside)"/>` + TF(1300, 820, 2.0, plate56(t, { wet: 1, g: 1, pale: true, L: 1.2 })) : `<rect width="1920" height="1080" fill="#3A2A58"/>` + panel(60, 300, 880, 600, cupX(t), "msx56") + panel(980, 300, 880, 600, sillLit(t), "msy56")}</g>`;
+const msSet = (t, m) => `<g filter="url(#stB6)">${m.set === "leaves" ? seedLeaves(t, { cast: false }) : m.set === "dark" ? `<rect width="1920" height="1080" fill="url(#e56Wood)"/>` + TF(1000, 840, 1.5, plate56(t, { wet: 1, g: 1 })) + TF(1600, 840, 1.5, plate56(t, { wet: 1, g: 1, pale: true, L: 1.15 })) : `<rect width="1920" height="1080" fill="#3A2A58"/>` + panel(60, 300, 880, 600, cupX(t), "msx56") + panel(980, 300, 880, 600, sillLit(t), "msy56")}</g>`;
 function msShot(t, i) { const m = MSC[i], R = TL.lines[m.id], t0 = gapCut(m.sid, m.id, .5);
   return msDeco(i, m.bgc) + msBuddy(t, m, [[0, "sit"]], [])
     + LAB(markCard(t, { id: m.id, text: R.text, keys: m.keys, keyAt: m.keyAt, n: `${i + 1} of ${MSC.length}`, t0: t0 - 1, x: 640, y: 210, w: 1120, size: m.size, footer: MSFOOT }))

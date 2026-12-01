@@ -165,28 +165,34 @@ function cardPic56(t, n) { const y = n === 1 || n === 3, x = n === 2 || n === 3;
     + [[-46, "Y", "#C2410C"], [170, "X", "#3A2F8A"]].map(([x0, l, c]) => `<g transform="translate(${x0} -100)"><rect x="-36" y="-34" width="72" height="68" rx="12" fill="#fff" stroke="${INK56}" stroke-width="5"/>${T(0, 18, l, 52, c)}</g>`).join(""); }
 
 /* ================================================================ Basil's MY NOTES easel ================================================================ */
-const NTS56 = 50, NX56 = -650;
-function easelB56(t, o = {}) { const lit = o.lit || [0, 0], st = clamp(o.strike || 0), fx = clamp(o.fix || 0); let s = "";
+const NTS56 = 44, NX56 = -650;
+// THREE statements (the teacher, 1 Dec: "revert 'My notes' to 3 options so this reduces 50% guessing"): 1 and 3 correct (syllabus wording),
+// 2 the mistake; o.lit = [l1, l2, l3]
+function easelB56(t, o = {}) { const lit = o.lit || [0, 0, 0], st = clamp(o.strike || 0), fx = clamp(o.fix || 0); let s = "";
   const row = (x, y, txt, col = INK56, z = NTS56) => `<text x="${n2(x)}" y="${y}" font-family="${FAM22}" font-weight="700" font-size="${z}" fill="${col}" xml:space="preserve">${esc(txt)}</text>`;
-  if (lit[0] > .02) s += `<rect x="-728" y="-808" width="1180" height="136" rx="18" fill="${P.sun}" opacity="${n2(.4 * lit[0])}"/>`;
-  s += `<circle cx="-694" cy="-764" r="28" fill="#4FA23A"/>` + T(-694, -751, "1", 38, "#fff") + row(NX56, -748, "Seeds germinate when water,") + row(NX56, -690, "air and warmth are present.") + `<path d="M-720 -662 H700" stroke="#D9C9A8" stroke-width="3"/>`;
-  if (lit[1] > .02) s += `<rect x="-728" y="-648" width="1180" height="136" rx="18" fill="${P.sun}" opacity="${n2(.4 * lit[1])}"/>`;
+  const num = (n, y) => `<circle cx="-694" cy="${y}" r="26" fill="#4FA23A"/>` + T(-694, y + 13, String(n), 36, "#fff");
+  if (lit[0] > .02) s += `<rect x="-728" y="-818" width="1180" height="124" rx="18" fill="${P.sun}" opacity="${n2(.4 * lit[0])}"/>`;
+  s += num(1, -784) + row(NX56, -770, "Seeds germinate when water,") + row(NX56, -722, "air and warmth are present.") + `<path d="M-720 -698 H700" stroke="#D9C9A8" stroke-width="3"/>`;
+  if (lit[1] > .02) s += `<rect x="-728" y="-688" width="1180" height="124" rx="18" fill="${P.sun}" opacity="${n2(.4 * lit[1])}"/>`;
   const wrong = "the light and the water.", ww = tw(wrong, NTS56, 700, FAM22);
-  s += `<circle cx="-694" cy="-604" r="28" fill="#4FA23A"/>` + T(-694, -591, "2", 38, "#fff") + row(NX56, -588, "My fair test changes") + row(NX56, -530, wrong, st > .5 ? "#8E86A8" : INK56);
-  if (st > .02) s += `<path d="M${NX56 - 6} -546 H${n2(NX56 - 6 + (ww + 12) * st)}" stroke="${TRACE_RED}" stroke-width="9" stroke-linecap="round"/>`;
+  s += num(2, -654) + row(NX56, -640, "My fair test changes") + row(NX56, -592, wrong, st > .5 ? "#8E86A8" : INK56);
+  if (st > .02) s += `<path d="M${NX56 - 6} -606 H${n2(NX56 - 6 + (ww + 12) * st)}" stroke="${TRACE_RED}" stroke-width="8" stroke-linecap="round"/>`;
   if (fx > .02) { const f1 = "only the light.", w1 = tw(f1, NTS56, 700, FAM22), cid = e22id("nfx56");
-    s += `<clipPath id="${cid}"><rect x="${NX56 - 40}" y="-500" width="${n2(clamp(fx * 1.2) * (w1 + 60))}" height="80"/></clipPath>`
-      + `<g clip-path="url(#${cid})"><text x="${NX56}" y="-446" font-family="${FAM22}" font-weight="700" font-size="${NTS56}" fill="#1F8A4C">${esc(f1)}</text><path d="M${NX56 - 30} -488 l14 -16 l14 16" stroke="#1F8A4C" stroke-width="6" fill="none" stroke-linecap="round"/></g>`; }
-  s += `<path d="M-720 -400 H700" stroke="#D9C9A8" stroke-width="3"/>`;
-  // the doodles: line 1 a small germinating bean; line 2 two small plates (one DRY on the table, one damp in a cupboard), cross-fading after the
-  // fix to two damp plates (one on the table, one in the cupboard: only the light is different)
-  s += TF(560, -730, .16, bean56(0, { a: 260, s: 1, u: 1, r: .6, h: .3 }));
-  const sw = clamp((fx - .3) / .5), cupM = (inner) => `<rect x="-60" y="-110" width="120" height="120" rx="6" fill="#1E1A33" stroke="#7E8C9A" stroke-width="5"/>` + inner;
-  s += OP(1 - sw, TF(470, -520, .3, plate56(0, { wet: 0 })) + TF(640, -540, 1, cupM(TF(0, -20, .22, plate56(0, { wet: 1 })))))
-    + OP(sw, TF(470, -520, .3, plate56(0, { wet: 1 })) + TF(640, -540, 1, cupM(TF(0, -20, .22, plate56(0, { wet: 1 })))) + `<text x="560" y="-430" text-anchor="middle" font-family="${FAM22}" font-weight="700" font-size="24" fill="#1F8A4C">only the light differs</text>`);
+    s += `<clipPath id="${cid}"><rect x="${NX56 - 40}" y="-578" width="${n2(clamp(fx * 1.2) * (w1 + 60))}" height="62"/></clipPath>`
+      + `<g clip-path="url(#${cid})"><text x="${NX56}" y="-534" font-family="${FAM22}" font-weight="700" font-size="${NTS56}" fill="#1F8A4C">${esc(f1)}</text><path d="M${NX56 - 30} -568 l12 -14 l12 14" stroke="#1F8A4C" stroke-width="5" fill="none" stroke-linecap="round"/></g>`; }
+  s += `<path d="M-720 -508 H700" stroke="#D9C9A8" stroke-width="3"/>`;
+  if (lit[2] > .02) s += `<rect x="-728" y="-498" width="1180" height="124" rx="18" fill="${P.sun}" opacity="${n2(.4 * lit[2])}"/>`;
+  s += num(3, -464) + row(NX56, -450, "Light is not needed for the") + row(NX56, -402, "germination of seeds.") + `<path d="M-720 -370 H700" stroke="#D9C9A8" stroke-width="3"/>`;
+  // the doodles: 1 a small germinating bean; 2 two small plates (one DRY on the table, one damp in a cupboard), cross-fading after the fix to two
+  // damp plates (only the light differs); 3 a small dark cupboard with sprouting beans
+  s += TF(560, -762, .13, bean56(0, { a: 260, s: 1, u: 1, r: .6, h: .3 }));
+  const sw = clamp((fx - .3) / .5), cupM = (inner) => `<rect x="-52" y="-96" width="104" height="104" rx="6" fill="#1E1A33" stroke="#7E8C9A" stroke-width="5"/>` + inner;
+  s += OP(1 - sw, TF(470, -588, .26, plate56(0, { wet: 0 })) + TF(640, -596, 1, cupM(TF(0, -18, .19, plate56(0, { wet: 1 })))))
+    + OP(sw, TF(470, -588, .26, plate56(0, { wet: 1 })) + TF(640, -596, 1, cupM(TF(0, -18, .19, plate56(0, { wet: 1 })))) + `<text x="560" y="-520" text-anchor="middle" font-family="${FAM22}" font-weight="700" font-size="22" fill="#1F8A4C">only the light differs</text>`);
+  s += TF(560, -408, 1, cupM(TF(0, -18, .19, plate56(0, { wet: 1, g: 1, pale: true }))));
   return `<ellipse cx="0" cy="2" rx="500" ry="18" fill="${INK56}" opacity=".22"/><path d="M-300 -800 L-470 0 M300 -800 L470 0 M0 -820 L0 -60" stroke="#8A5A36" stroke-width="22" stroke-linecap="round"/><rect x="-500" y="-176" width="1000" height="26" rx="10" fill="#A9703C" stroke="#7E4F27" stroke-width="4"/>`
-    + `<g filter="url(#drop)"><rect x="-760" y="-930" width="1520" height="740" rx="18" fill="#FFFDF6"/></g><rect x="-760" y="-930" width="1520" height="100" rx="18" fill="#D8F1EA"/><circle cx="-700" cy="-916" r="12" fill="#C9D2DC" stroke="#8E9AA8" stroke-width="4"/><circle cx="700" cy="-916" r="12" fill="#C9D2DC" stroke="#8E9AA8" stroke-width="4"/>`
-    + T(-700, -858, "MY NOTES", 58, "#1F7A6A", { a: "start", ls: 5 }) + s; }
+    + `<g filter="url(#drop)"><rect x="-760" y="-930" width="1520" height="590" rx="18" fill="#FFFDF6"/></g><rect x="-760" y="-930" width="1520" height="96" rx="18" fill="#D8F1EA"/><circle cx="-700" cy="-916" r="12" fill="#C9D2DC" stroke="#8E9AA8" stroke-width="4"/><circle cx="700" cy="-916" r="12" fill="#C9D2DC" stroke="#8E9AA8" stroke-width="4"/>`
+    + T(-700, -860, "MY NOTES", 54, "#1F7A6A", { a: "start", ls: 5 }) + s; }
 
 /* ================================================================ a bowl of taugeh ================================================================ */
 function taugeh56(t) { let s = `<ellipse cx="0" cy="96" rx="250" ry="26" fill="${INK56}" opacity=".2"/>`;

@@ -43,8 +43,10 @@ NYK = [("scene", "nyk"),
  ("wait", 2.6)]
 KEYWORDS = ["Germination", "Warmth", "Changed variable", "Measured variable", "Constant variables", "Seed leaves"]   # = P5 spelling list 6 (TheOneApp spell-words.js), the script's read-along order
 
-def card(n, line_id, text):   # a Mark Sentence card (v6): Momo's own "Say it with me!", then the card read by Momo, held about 2.5 s
-    return [("mark", f"card{n}"), ("wait", .2), ("say", f"m{n}s", M, "Say it with me!", o(pre=.5)), ("wait", .6), ("say", line_id, M, text, o(pre=.2, post=3.0))]
+def card(n, line_id, text, who=M):   # a Mark Sentence card (v6): the reader's own "Say it with me!", then the card read by that buddy, held about 2.5 s
+    # the teacher, 1 Dec: each card is read by the buddy who LEARNT that fact in the beat just before it (card 1 Pip: he discovered the seed leaves
+    # shrinking, used up; card 2 Momo: "Even in the dark cupboard?!", she thought seeds need the Sun; card 3 Momo: "Sunshine isn't on the list.")
+    return [("mark", f"card{n}"), ("wait", .2), ("say", f"m{n}s", who, "Say it with me!", o(pre=.5)), ("wait", .6), ("say", line_id, who, text, o(pre=.2, post=3.0))]
 
 SEQ1 = [
  # ---- 0:00 THE COLD OPEN: the classroom by day; Momo sets a plate of green bean seeds on DRY cotton wool on the sunniest windowsill, her water
@@ -97,7 +99,7 @@ SEQ1 = [
  ("say", "r107", H, "Once its first green leaves open, the young plant can make its own food.", o(pre=.5, kw=[["rgreen", "green"], ["rown", "own"]], **RIDE)),
  ("say", "r108", B, "Time to go, before our cushion is used up!", o(pre=.45, post=.6, kw=[["rbye", "time"]])),
  ("mark", "popmove"), ("wait", 1.75 + 1.0),                         # the POP! BACK (the kit; not a camera move), then the trio at full size
- *card(1, "m101", "Food stored in the seed leaves is used up by the germinating seed."),
+ *card(1, "m101", "Food stored in the seed leaves is used up by the germinating seed.", P),
  # ---- SIDE BY SIDE: a fair test on light: TABLE (LIGHT) vs CUPBOARD (DARK); CONSTANT VARIABLES; CHANGED VARIABLE, MEASURED VARIABLE; a few
  #      days later both have germinated; Momo: even in the dark?!; LIGHT NOT NEEDED; card 2
  ("scene", "side"), ("wait", .25),
@@ -112,6 +114,8 @@ SEQ1 = [
  ("scene", "spot"), ("wait", .25),
  ("say", "n101", B, "My notes! One: seeds germinate when water, air and warmth are present.", o(pre=.2, kw=[["l1", "one"]])),
  ("say", "n102", B, "Two: my fair test changes the light and the water.", o(pre=.6, kw=[["l2", "two"]])),
+ # the teacher, 1 Dec ("revert 'My notes' to 3 options so this reduces 50% guessing"): three statements, one wrong (line 2), two in syllabus wording
+ ("say", "n102b", B, "Three: light is not needed for the germination of seeds.", o(pre=.6, kw=[["l3", "three"]])),
  ("say", "n103", H, "One of these is wrong. Spot the mistake? Cross your arms!", o(pre=.5, post=.1, kw=[["wrong", "wrong"], ["cross", "cross"]])),
  ("wait", .3), ("mark", "ring0s"), ("wait", 5.0), ("mark", "bells"), ("wait", .9),
  ("say", "n104", H, "Two changes! Then we can't tell which one made the difference.", o(pre=.2, kw=[["strike", "two"], ["fixw", "tell"]])),
