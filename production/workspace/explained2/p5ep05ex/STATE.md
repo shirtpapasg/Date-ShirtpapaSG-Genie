@@ -85,3 +85,77 @@ words added: angsana, wing-like). `voice/` and `out/` are links into /dev/shm/p5
   young tree's crown in the payoff (moved off to the right, the bench and the young tree re-placed); Basil's mark-sentence bubble over the
   easel's fix and Pip in front of its doodle (easel smaller, the trio spread); FIBROUS HUSK's pop held only 1.64 s (the next cut later); two
   crops (Basil's close-up and the zoom wide at the frame edge). Then shot_rules ALL RULES PASS, face_cover_scan no face covered.
+- **After the first render:** hold_check's longest hold was exactly 10.0 s at 149.75 (the landing wide, Basil's close-up over the blurred open
+  field and the goodbye on the same field) and shot_rules on the video found a near-duplicate cut (34 -> 35: only 35 % of the picture changed):
+  Basil's ride close-up now has its own warm sun-ray ground. The second render passes everything.
+
+## THE PRE-UPLOAD CHECKLIST (vault `Reference/Explained-Checklist.md`, copied and filled BEFORE the upload)
+Evidence: RAM `/dev/shm/p5ep05ex/` (`sh1/`, `sh2/` stills every 2 s before the render (159 + 158 frames, offsets 0 and 1 s), `v1/` + `vsheet_1..4`
+every 2 s from the final render (158 frames), `cut/cutsheet_1..6` two frames per cut (70 cuts)), `qa/` (every check's output), the ffprobe line.
+All 19 items PASS; filled in BEFORE the upload.
+1. **Cold open: PASS.** 0:00 Pip in the park by the void deck sitting right under the berry tree, peering at the ground, the empty pot marked
+   MY TREE beside him, a bulbul eating a berry above (shot 1; HOW DO SEEDS / TRAVEL WITHOUT / LEGS? and RUSTLE! in frame 0, so the question is
+   on screen inside 5 s); his line (o001 from 0.96 s); Momo "Pip, what are you doing?"; Basil "Check in a neat ring round the trunk. Trees are
+   tidy."; Momo "Hmm. Any luck so far?"; Heart: "Hello, I'm Heart! Hmm... how do seeds travel without legs? Let's investigate!" (15.1 s); his
+   mistake leads to the pick (Pip picks 1, right under the parent). Safe: a park; nothing is dug up.
+2. **The pick: PASS.** Three numbered cards with pictures (the field from above: 1 RIGHT UNDER THE PARENT, 2 IN A NEAT RING, 3 SCATTERED,
+   SOME FAR AWAY), the ring (6 s + bell, 7.2 s scene), LOCKED IN!, the four-face score bar from the pick to the answer; the buddies reveal after
+   the viewer with a reason each (Pip 1, Basil 2, Momo 3); the cold-open buddy picks his wrong idea; the wrong idea rotates (EP4 Basil's, here
+   Pip's).
+3. **ZOOM IN! (move 1): PASS.** The dive onto the four fruits on the picnic mat (shot 16); one fruit at a time, lit / red-traced / labelled:
+   SEED DISPERSAL; WIND: the angsana fruit's wing traced, WING-LIKE; WATER: the coconut's husk traced, FIBROUS HUSK; the air spaces traced,
+   TRAPS AIR; ANIMALS: the burr's hooks circled, HOOKS, JUICY FRUITS; SPLITTING: the pod splits, EXPLOSIVE ACTION.
+4. **The ride (move 2): PASS.** Sparkle Warp shrink in onto a winged fruit on the angsana tree and POP! back (`TRS = "warp"`: the theme map's
+   style for reproduction; the script names none); `shot_rules` moves 2; `camera_motion_check` RESULT: PASS (64 still shots, largest travel
+   58 px: single-frame shakes and animation).
+5. **Side by side: PASS.** UNDER THE PARENT | SPREAD OUT, then the crowd of seedlings red-traced in the shade with the four needs (LIGHT,
+   MINERAL SALTS, WATER, SPACE: COMPETITION), the bird paths with the young plants far apart.
+6. **Spot the mistake: PASS.** Momo's MY NOTES easel, one real mistake ("Seeds are dispersed so that they can germinate.": M-32, a different
+   misconception from the cold open's "young plants grow right under their parent"); "Spot the mistake? Cross your arms!" and the ring (5 s count
+   + bell); red strike through "so that they can germinate.", the green "to reduce competition."; the doodle cross-fades from one sprouting seed
+   to young plants with room to grow; Momo worried in the ring and shy (oops) through the fix, her close-up, the strip and the score; Basil reads
+   the mark sentence (definition 1.17); YOU +1, the buddies nothing (SCORE4 [1, 0, 0, 0]).
+7. **The answer and the score: PASS.** Card 3 (THE ANSWER stamp); the field from above, young plants scattered, some far away (birds CARRY the
+   seeds, many different places); YOU +1, Momo +1 (2 : 0 : 1 : 0); Pip: they hitch a ride!; Basil: trees are not tidy. Noted.
+8. **Say it with me: PASS.** Four P3 Mark Sentence cards, one sentence each (1.19 rewritten as the script has it, 1.18 with "or", 1.19, 1.17
+   word for word as the script), "1 of 4" ... "4 of 4", read by Pip (never Heart), each with his own "Say it with me!"; each alone right after
+   the beat that shows its idea (1:33 after "Its fibrous husk traps air, so it floats.", 2:02 after Basil's "Four ways.", 2:42 after the ride,
+   3:18 after the side by side); never two back to back (cut sheets: each card's neighbours are other beats).
+9. **The key-word shelf: PASS.** Top right under the score pill; the pills are exactly comb 5 (SEED DISPERSAL, COMPETITION, WING-LIKE, FIBROUS
+   HUSK, HOOKS, EXPLOSIVE ACTION, SPLITTING); each pops with the "term" chime, holds 2.0 s and lands before the next cut (KWLAND: all seven 2.0);
+   nothing kept under the pills (x > 1260, y < 505 kept clear).
+10. **The close: PASS.** The payoff (4:29: the park wide, the bench with a bulbul, TWEET!, the young tree, then the medium: "So THAT's how!",
+   FAR from the parent tree); "Tell someone at home!"; the read-along (seven, lit in Heart's order); "Now you know!" held about 2 s on its card
+   (the trio cheering) before the like and subscribe beat for grown-ups (`../subscribe_end.js`).
+11. **Thumbnail: PASS.** Pip (his plain painting, no goggles) big at the left, surprised; a saturated sky-blue burst; WHO PLANTED IT? (a
+   question, no answer); a young plant on the lawn, a bunch of red berries, a winged angsana fruit and a ?; chip P5. The video before it in both
+   playlists (ZBXZveXny1k, P5 EP4) is Basil on magenta: buddy and colour differ. `thumb_buddy.jpg`.
+12. **No items: PASS.** `noitems.js`; the stills and sheets: Pip without goggles, Momo plain, Basil plain, only the teacher's paintings
+   (shot_rules: all 1449 Basil draws `basil_*`, no code hat); no broken or cut-off parts seen on any buddy shot.
+13. **Shots and timing: PASS.** `shot_rules` ALL RULES PASS on the census and on the video (0 cuts inside lines, 0 cropped faces / bubbles /
+   sound-words, longest shot 9.49 s (card 4), no near-duplicate cut, no frozen pose or still raised arm); every line under 8 s (longest 7.01 s,
+   n106); `hold_check` longest hold 9.5 s, 0 over 10 s; `face_cover_scan`: no face covered; sound-words inside the frame, off faces and bubbles.
+14. **The file: PASS.** ffprobe `1920,1080,60/1,18997` (316.62 s); -16.1 LUFS, true peak -3.7 dBTP, 0 decode errors; music under the whole
+   episode (theme / lite / wonder / calm beds, a calm bed under both rings and the end; 0 NaN samples in the mix; the quietest second -30.2 dB,
+   none below -40 dB; no cue without a sound).
+15. **Science: PASS.** Seeds are dispersed by wind (the angsana's round flat pod with a papery wing), water (the coconut's fibrous husk traps
+   air, so it floats: never "because it is light"), animals (hooks that catch on fur; juicy berries eaten, the seeds passed out far away) and
+   splitting (a dry balsam pod splits along its seams and flings its seeds out: explosive action, never "explosion"); the seed or fruit is
+   dispersed, never the plant; seeds always drawn inside or with their fruits; dispersal reduces competition between parent and young plants for
+   light, mineral salts, water and space (never food, air or oxygen); seeds can germinate under the parent too. P5 vocabulary rules: no
+   particles, no energy, no xylem / phloem / stomata; no germination details (EP6).
+16. **Spelling list: PASS.** Seven words, all real key words; four pairs are the old no. 5's and three (seed dispersal, competition, explosive
+   action) the new_pairs.json pairs; `add_spell_clips.py --dry-run`: "7 pairs, 14 lines: 14 already have Heart's clip, 0 to record"; no sentence
+   holds another form of its word (the tool's lint).
+17. **Title: PASS.** "Seed Dispersal: Wind, Water, Animals, Splitting | How Do Seeds Travel Without Legs? | P5 EP5" (92 characters).
+18. **Upload: PASS (as configured).** A new upload (no replaces / retire_old), Made for Kids; SCHEDULED (the teacher, 1 Dec: P5 from EP3 on, one
+   a day): `publishAt` 2026-12-03T01:30:00Z, private until then; no EP5 copy on the channel (read-only listing of the recent uploads); the
+   playlists listed read-only on 1 Dec ~05:50 UTC: PLNNQRWTNOoB8 (12 items, ZBXZveXny1k last at 11) and PLPfEuT7l4KjI (123 items, ZBXZveXny1k
+   last at 122; the new P5 EP2 AXKGsV1Oj3U had just been added after uPq6vPW_V_k); 'after' ZBXZveXny1k in both; `--check`: "private until
+   2026-12-03T01:30:00Z", "would insert at position 12 (after ZBXZveXny1k before the end)" and "at position 123 (after ZBXZveXny1k before the
+   end)"; chapters in the description (8, each at least 10 s), the grown-ups line after the first paragraph. Old Xxf4oH0qFQg untouched (at 3
+   and 37, live and public).
+19. **App: PASS (the PR is opened after the upload, with the new id; npm test: only 208, 636, 639 fail).** TheOneApp P5 no. 5 edited in place
+   (`was: 'Xxf4oH0qFQg'`, nine moments, every old key kept: O.plantRepro, CH.reproduction, 'M-32', 'mix:reproduction:48', 'mix:reproduction:49',
+   'mix:reproduction:51', 'lab:p5-1-5b'); comb 5 = the seven key words (same number, new title, replaced in place, no 'NB'); no test pinned to
+   the old no. 5; the website never deployed; the PR is not merged here (the main session merges it on the day the video goes public).
