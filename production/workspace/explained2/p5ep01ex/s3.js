@@ -30,11 +30,13 @@ const resChips = (t, title, tcol, n, c1, c2, o = {}) => chip(t, o.t0 || SCN.side
 function shotNoYoung(t) { const a = LA("s102") - .3, yr = clamp((t - a) / 4.8) * 10, n = deerN(yr, "no");
   return reservePanel(t, 0, 0, 1920, 1080, yr, "no") + TF(230, 330, .95, yearClock51(yr))
     + resChips(t, "NO YOUNG BORN", "#C2410C", n, chip(t, MK("sold") - .1, 1060, 300, "old deer grow old", 42, "#fff", P.ink), chip(t, MK("sstop") - .1, 1060, 400, "and STOP LIVING", 42, P.sun), { trace: MK("sone") }); }
-// 38: YOUNG BORN big: spotted fawns appear beside the adults, 8 -> 8 -> 9 (labels)
+// 38: YOUNG BORN: the reserve in a big panel on a deep green (a different picture from the NO YOUNG BORN insert before it): spotted fawns appear
+// beside the adults, 8 -> 8 -> 9; the clock, the count and the chips in the column at the right (below the key-word shelf); Momo hosts
 function shotYoung(t) { const a = LA("s103") - .3, yr = clamp((t - a) / 2.8) * 10, n = deerN(yr, "yes");
-  return reservePanel(t, 0, 0, 1920, 1080, yr, "yes") + TF(230, 330, .95, yearClock51(yr))
-    + resChips(t, "YOUNG BORN", "#2E8B3A", n, chip(t, MK("sfawns") - .1, 1060, 300, "FAWNS: their young", 44, P.sun), chip(t, MK("sfull") - .1, 1060, 400, "the reserve stays full", 42, "#fff", P.ink))
-    + stageCast("momo", 190, 1075, 330, t, { look: 3, poses: [[0, "pointing"], [LB("s103") + .1, "sit"]] }) + say("s103", 520, 560, t, { maxW: 520 }); }
+  return `<rect width="1920" height="1080" fill="#21473A"/><g opacity=".15">${[0, 1, 2, 3].map((i) => `<circle cx="${1500 + i * 120}" cy="${200 + 260 * i}" r="${110 + 30 * i}" fill="#fff"/>`).join("")}</g>`
+    + reservePanel(t, 50, 300, 1200, 675, yr, "yes") + chip(t, SCN.side.t0, 650, 220, "YOUNG BORN", 54, "#fff", "#2E8B3A")
+    + `<rect x="1290" y="580" width="220" height="250" rx="30" fill="#FFF8E6" opacity=".92"/>` + TF(1400, 700, .8, yearClock51(yr)) + LAB(TF(1680, 700, 1.0, deerCount51(n))) + chip(t, MK("sfawns") - .1, 1580, 880, "FAWNS: their young", 42, P.sun) + chip(t, MK("sfull") - .1, 1580, 980, "the reserve stays full", 40, "#fff", P.ink)
+    + stageCast("momo", 190, 1075, 330, t, { look: 3, poses: [[0, "pointing"], [LB("s103") + .1, "sit"]] }) + say("s103", 560, 560, t, { maxW: 520 }); }
 // 39: Basil close, pleased (the reserve blurred behind): continuity!
 function shotBasilCont(t) { return `<g filter="url(#stB6)">${reservePanel(t, 0, 0, 1920, 1080, 10, "yes")}</g><rect width="1920" height="1080" fill="#FFF8EC" opacity=".2"/>`
   + stageCast("basil", 1300, 1430, 1150, t, { flip: true, look: -2, poses: [[0, "sit"], [MK("scont") - .1, "cheer"], [MK("scont") + 1.2, "sit"]], achieved: true }) + say("s104", 640, 280, t, { maxW: 600 }); }
@@ -99,7 +101,7 @@ const fixedCard = () => { const f = "Atkinson Hyperlegible", z = 44, row = (x, y
     + row(-470, -40, "A young one gets its characteristics", "#1F8A4C", 46) + row(-470, 26, "from both its parents.", "#1F8A4C", 46) + T(430, 150, "✔", 64, "#1F8A4C"); };
 const SH_SPOT = () => [
   { t0: SCN.spot.t0, kind: "INS", subj: ["easel", "pip"], scene: "spot", label: "INSERT (Pip the host): Pip beside his easel MY NOTES; line 1 lights as he reads",
-    render: (t) => spotBG(t) + TF(1300, 1185, .66, easelP51(t, { lit: noteLit(t) })) + stageCast("pip", 470, 1350, 880, t, { look: 3, poses: [[0, "pointing"], [LB("n101") + .1, "sit"]] }) + say("n101", 640, 170, t, { maxW: 760, size: 40 }) + HUD(t) },
+    render: (t) => spotBG(t) + TF(1300, 1185, .66, easelP51(t, { lit: noteLit(t) })) + stageCast("pip", 470, 1350, 880, t, { look: 3, noreact: true, poses: [[0, "pointing"], [LB("n101") + .1, "sit"]] }) + say("n101", 640, 170, t, { maxW: 760, size: 40 }) + HUD(t) },
   { t0: gapCut("n101", "n102"), kind: "INS", subj: ["easel-line2", "pip"], scene: "spot", label: "INSERT: the easel close: line 2 lit (a small panda cub); Pip small at the side",
     render: (t) => spotBG(t, 800) + TF(860, 1390, .92, easelP51(t, { lit: noteLit(t) })) + stageCast("pip", 1730, 1092, 300, t, { flip: true, look: -3, poses: [[0, "pointing"]] }) + say("n102", 880, 250, t, { maxW: 600, size: 40 }) + HUD(t) },
   { t0: gapCut("n102", "n103"), kind: "INS", subj: ["prompt"], scene: "spot", label: "INSERT: SPOT THE MISTAKE? CROSS YOUR ARMS! (the YOU arms crossed; the easel small behind)", away: 1, render: (t) => shotPrompt(t) + HUD(t) },
@@ -215,7 +217,7 @@ const confettiBurst = (t, t0) => { if (t < t0) return ""; let s = ""; for (let i
    (r108); the read-along (script.py KEYWORDS) is in the script's order (lib.js stands the pills in the order Heart reads them). Each pops where
    the shot keeps a space free (o.at), with the chime. */
 [["REPRODUCE", "kwrepro", { at: [1130, 215], size: 84 }], ["OFFSPRING", "kwoffspring", { at: [1440, 420], size: 92 }], ["CONTINUITY", "kwcontinuity", { at: [960, 210], size: 92 }],
- ["CHARACTERISTICS", "kwcharacteristics", { at: [960, 560], size: 80 }], ["CELL", "kwcell", { at: [1340, 700], size: 100 }], ["BASIC UNIT OF LIFE", "kwbasic", { at: [960, 560], size: 72 }], ["MICROSCOPE", "kwmicroscope", { at: [960, 440], size: 88 }]]
+ ["CHARACTERISTICS", "kwcharacteristics", { at: [1610, 640], size: 52 }], ["CELL", "kwcell", { at: [1340, 700], size: 100 }], ["BASIC UNIT OF LIFE", "kwbasic", { at: [960, 560], size: 72 }], ["MICROSCOPE", "kwmicroscope", { at: [960, 440], size: 88 }]]
   .forEach(([w, mk, o], i) => KW.push({ w, t: MK(mk) - .05, big: 1, from: o.at, i, o, tl: MK(mk) - .05 + KWHOLD + .5 }));
 KWLINE.push("hk_reproduce", "hk_offspring", "hk_continuity", "hk_characteristics", "hk_cell", "hk_basic_unit_of_life", "hk_microscope");
 SHELF_HIDE.hook = 1;
