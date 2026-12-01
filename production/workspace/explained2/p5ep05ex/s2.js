@@ -123,7 +123,9 @@ function shotLand(t) { const a = MK("rland") - .3, u = clamp((t - a) / 1.0), y =
   return openField(t) + fruitRide(t, 1000, y, 380, { h: 170, spin: u < 1 ? 1 : .0, shadow: u > .9, mp: [[0, "surprised"]] }) + sfxWord(t, thud, 1500, 620, "THUD!", { size: 80, d: 1.4, rot: -6 })
     + chip(t, MK("rsun") - .1, 560, 300, "SUNLIGHT", 52, P.sun) + chip(t, MK("rspace") - .1, 960, 420, "PLENTY OF SPACE", 52, "#fff", "#2F7A3A"); }
 // 29 CU: Basil pleased on the open grass (soft behind): nice spot
-function shotNice(t) { return `<g filter="url(#stB6)">${openField(t)}</g>` + stageCast("basil", 1280, 1430, 1150, t, { flip: true, look: -2, achieved: true, poses: [[0, "thinking"], [MK("rnice") - .3, "laughing"]] }) + say("r106", 620, 300, t, { maxW: 620 }); }
+// (a ground of its own: a warm sun-ray sky, so the close-up never reads as the landing wide again: the render's near-duplicate check)
+const sunRays = (t) => `<rect width="1920" height="1080" fill="#FFB347"/><g opacity=".35" transform="translate(1500 160) rotate(${n2(t * 5)})">${[...Array(14)].map((_, i) => `<path d="M0 0 L${n2(2400 * Math.cos(i * Math.PI / 7))} ${n2(2400 * Math.sin(i * Math.PI / 7))} L${n2(2400 * Math.cos(i * Math.PI / 7 + .14))} ${n2(2400 * Math.sin(i * Math.PI / 7 + .14))}Z" fill="#FFF3B0"/>`).join("")}</g><circle cx="1500" cy="160" r="150" fill="#FFE36A" opacity=".9"/><path d="M0 980 Q960 930 1920 980 V1080 H0Z" fill="#6DB346"/>`;
+function shotNice(t) { return sunRays(t) + stageCast("basil", 1280, 1430, 1150, t, { flip: true, look: -2, achieved: true, poses: [[0, "thinking"], [MK("rnice") - .3, "laughing"]] }) + say("r106", 620, 300, t, { maxW: 620 }); }
 // 30 MED: the trio on the grass beside the landed fruit wave goodbye
 function rideBye(t, o = {}) { const w0 = LA("r107") - .2;
   return openField(t) + `<g transform="translate(980 900) scale(1 .34)">${angsanaFruit55(330)}</g>` + stageCast("momo", 540, 1000, 340, t, { poses: [[0, "sit"], ...waveOnce(w0 + .1)], look: 2 })
