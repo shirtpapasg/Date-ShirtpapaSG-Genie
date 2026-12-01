@@ -34,7 +34,7 @@ function shotChilliCut(t) { const a = MK("sseed") - .3, P_ = seedPts54(1100).sli
   if (t > a) s += TF(CX, CY, 1, redTrace(P_.map(([x, y]) => ell53(x, y, 34, 28)).join(" "), clamp((t - a) / 1.0), 8));
   return s + partTag(t, MK("sovule") + .1, 620, 260, "OVULE → SEED", "", "#C2410C", CX + P_[2][0], CY + P_[2][1] - 26, { size: 56 }) + chip(t, MK("sinside") - .1, 1300, 1020, "the seeds are INSIDE the fruit", 42, "#fff", P.ink); }
 // 34: Momo close, the cut chilli blurred behind: so the chilli WAS the ovary!
-function shotMomoWas(t) { return `<g filter="url(#stB6)">${branchSet(t, 1, { top: 200, k: 3.2 })}</g><rect width="1920" height="1080" fill="#FFF8EC" opacity=".15"/>` + stageCast("momo", 1280, 1430, 1170, t, { flip: true, look: -2, poses: [[0, "surprised"], [MK("swas") + .2, "cheer"], [LB("s104") + .5, "sit"]], achieved: true }) + say("s104", 620, 300, t, { maxW: 620 }); }
+function shotMomoWas(t) { return `<g filter="url(#stB6)">${shotSide(SCN.side.t0 - .5)}</g><rect width="1920" height="1080" fill="#FFF8EC" opacity=".06"/>` + stageCast("momo", 1280, 1430, 1170, t, { flip: true, look: -2, poses: [[0, "surprised"], [MK("swas") + .2, "cheer"], [LB("s104") + .5, "sit"]], achieved: true }) + say("s104", 620, 300, t, { maxW: 620 }); }
 // 37: plants and humans: two panels, the same two cells fusing in each: FERTILISATION in both
 function fuseIcon(t, t0, x, y, k) { const u = clamp((t - t0) / 1.4); return TF(x - 90 * (1 - eo(u)), y, k, maleCell54(40)) + TF(x + 90 * (1 - eo(u)), y, k, femaleCell54(48)) + (u >= 1 ? TF(x, y, k, `<circle r="${n2(60 + 30 * Math.sin(t * 3))}" fill="none" stroke="#FFE36A" stroke-width="6" opacity=".7"/><circle r="50" fill="url(#e54Fused)" stroke="#9A6A08" stroke-width="4"/>`) : ""); }
 function shotBoth(t) { const a = LA("s105");
@@ -46,8 +46,8 @@ function shotBoth(t) { const a = LA("s105");
 function shotTable(t) { const a = SCN.side.t0, rows = [1, 1, ramp(t, MK("spoll") - .2, .3), ramp(t, MK("sdisp") - .2, .3), ramp(t, LB("s106") - .3, .3)];
   return plainBackdrop({ c0: "#FFF7E6", c1: "#EFD9AE" }) + TF(110, 480, .9, table54(t, { rows })); }
 // 39: Pip close, the table blurred behind: the same fertilisation, different parts
-function shotPipParts(t) { return `<g filter="url(#stB6)">${plainBackdrop({ c0: "#FFF7E6", c1: "#EFD9AE" }) + TF(110, 480, .9, table54(t, { rows: [1, 1, 1, 1, 1] }))}</g><rect width="1920" height="1080" fill="#FFF8EC" opacity=".2"/>`
-  + stageCast("pip", 1260, 1420, 1160, t, { flip: true, look: -2, poses: [[0, "thinking"], [MK("ssame") - .2, "pointing"], [LB("s107") + .2, "sit"]] }) + chip(t, MK("ssame") - .1, 560, 640, "SAME: fertilisation", 46, "#fff", "#1F6B2A") + chip(t, MK("sparts") - .1, 560, 780, "DIFFERENT: parts", 46, "#fff", "#C2410C") + say("s107", 640, 300, t, { maxW: 700 }); }
+function shotPipParts(t) { return `<g filter="url(#stB6)">${shotBoth(LA("s105") - 1)}</g><rect width="1920" height="1080" fill="#FFF8EC" opacity=".06"/>`
+  + stageCast("pip", 1150, 1520, 1100, t, { flip: true, look: -2, poses: [[0, "thinking"], [MK("ssame") - .2, "pointing"], [LB("s107") + .2, "sit"]] }) + chip(t, MK("ssame") - .1, 460, 560, "SAME: fertilisation", 46, "#fff", "#1F6B2A") + chip(t, MK("sparts") - .1, 460, 700, "DIFFERENT: parts", 46, "#fff", "#C2410C") + say("s107", 640, 300, t, { maxW: 700 }); }
 const SH_SIDE = () => [
   { t0: SCN.side.t0, kind: "INS", subj: ["flower-vs-chilli"], scene: "side", label: "INSERT: side by side: FLOWER (the white chilli flower) vs A FEW WEEKS LATER (a young green chilli where the flower was)", render: (t) => shotSide(t) + HUD(t) },
   { t0: gapCut("s101", "s102"), kind: "INS", subj: ["time-lapse"], scene: "side", label: "INSERT: the time-lapse: the petals drop; the ovary swells into the chilli; OVARY -> FRUIT (red trace round the ovary, then the fruit)", render: (t) => shotTimeLapse(t) + HUD(t) },

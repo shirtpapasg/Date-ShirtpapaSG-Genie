@@ -47,7 +47,7 @@ function cellsPanel(t, o = {}) { const m = MK("kwmale") - .1, f = MK("kwfemale")
   return s + gm + gf + chip(t, LA("z104") - .1, 500, 290, "a POLLEN GRAIN", 44, "#fff", P.ink) + chip(t, MK("kwfemale") - 1.6, 1100, 290, "an OVULE", 44, "#fff", P.ink)
     + chip(t, m + 2.2, 500, 990, "MALE REPRODUCTIVE CELL", 38, "#fff", BLUE54) + chip(t, f + 2.2, 1180, 990, "FEMALE REPRODUCTIVE CELL", 38, "#fff", "#C25A00"); }
 // 18: Momo close, the cells blurred behind: so how do they meet?
-function shotMomoMeet(t) { return `<g filter="url(#stB6)">${cellsPanel(t, { bare: 1 })}</g><rect width="1920" height="1080" fill="#FFF8EC" opacity=".2"/>` + stageCast("momo", 640, 1430, 1170, t, { look: 2, poses: [[0, "thinking"]] }) + say("z105", 1320, 300, t, { maxW: 600 }); }
+function shotMomoMeet(t) { return `<g filter="url(#stB6)">${shotOvaryLens(MK("kwovary") + .5)}</g><rect width="1920" height="1080" fill="#FFF8EC" opacity=".08"/>` + stageCast("momo", 640, 1430, 1170, t, { look: 2, poses: [[0, "thinking"]] }) + say("z105", 1320, 300, t, { maxW: 600 }); }
 // 19: the whole cut flower again, on a soft blue ground: a glowing dot from a pollen grain on the stigma down the style to one ovule (no tube)
 const GLC = { x: 760, y: 900, k: 1.25 };
 function shotGlowPath(t) { const { x, y, k } = GLC, a = LA("z106") - .1, g = eio(clamp((t - a) / 3.6)), st = cfPt([12, -230], x, y, k), ov = cfPt(CF54.target, x, y, k);
@@ -103,21 +103,22 @@ function shotStyle(t) { const w = 14 * Math.sin(t * 4);
   return styleDown(t) + TF(960, 860 + w * .5, 1, maleCell54(56)) + stageCast("momo", 820 + w, 640, 260, t, { poses: [[0, "surprised"]], shadow: false }) + stageCast("pip", 1080 - w, 520, 250, t, { flip: true, poses: [[0, "surprised"]], shadow: false })
     + stageCast("basil", 940, 380 + w, 255, t, { poses: [[0, "surprised"]], shadow: false }) + chip(t, LA("r103") + .2, 330, 540, "THE STYLE", 50, "#fff", BLACK53) + sfxWord(t, LA("r103") - .05, 1340, 760, "WHOOSH!", { size: 76, d: 1.6, rot: -6 }); }
 // 25 TWO: Momo and Basil inside the ovary: its pale wall round them, rows of big cream ovules on the middle column
-function ovaryRoom(t, o = {}) { let s = `<rect width="1920" height="1080" fill="#DDF0C2"/><ellipse cx="960" cy="540" rx="1100" ry="760" fill="#F4FBE6" stroke="#8AB45A" stroke-width="30"/><rect x="900" y="-40" width="120" height="1160" rx="50" fill="#CFE6A0" stroke="#8AB45A" stroke-width="8"/>`;
+// o.c: the room's colours [ground, room, its edge, the middle column, the floor] (the video's hold check: the ride's ovary shots need different looks)
+function ovaryRoom(t, o = {}) { const [c0, c1, c2, c3, c4] = o.c || ["#DDF0C2", "#F4FBE6", "#8AB45A", "#CFE6A0", "#C9E39A"]; let s = `<rect width="1920" height="1080" fill="${c0}"/><ellipse cx="960" cy="540" rx="1100" ry="760" fill="${c1}" stroke="${c2}" stroke-width="30"/><rect x="900" y="-40" width="120" height="1160" rx="50" fill="${c3}" stroke="${c2}" stroke-width="8"/>`;
   const OV = o.ov || [[700, 180], [700, 470], [1220, 180], [1220, 470], [470, 330], [1450, 330], [470, 620], [1450, 620]];
   OV.forEach(([x, y], i) => { const lf = o.fert ? o.fert(i) : 0; s += `<path d="M${x < 960 ? 900 : 1020} ${y} L${x} ${y}" stroke="#B7C98A" stroke-width="10"/>` + TF(x, y, .42, ovuleBig54(200, { fuse: lf }), x < 960 ? 90 : -90); });
-  return s + `<path d="M0 900 Q960 840 1920 900 V1080 H0Z" fill="#C9E39A" stroke="#8AB45A" stroke-width="8"/>`; }
+  return s + `<path d="M0 900 Q960 840 1920 900 V1080 H0Z" fill="${c4}" stroke="${c2}" stroke-width="8"/>`; }
 function shotOvaryIn(t) { return ovaryRoom(t) + stageCast("momo", 560, 1000, 380, t, { poses: [[0, "surprised"], [MK("rovules") - .2, "pointing"]], look: 3 }) + stageCast("basil", 1380, 1004, 390, t, { flip: true, poses: [[0, "surprised"]], look: -3 })
   + chip(t, MK("rovary") - .1, 960, 760, "THE OVARY", 50, "#fff", BLACK53) + say("r104", 1500, 760, t, { maxW: 520 }); }
 // 26 WIDE: one ovule big at the right: the male reproductive cell enters it, the two cells fuse (a gentle glow ring, ZING!); the trio small at the left
 function shotFuseRide(t) { const t0 = LA("r105") + .6;
-  return ovaryRoom(t, { ov: [[470, 330], [470, 620]] }) + TF(1260, 470, 1.05, ovuleBig54(300, { male: clamp((t - t0) / 1.8), fuse: clamp((t - MK("rfuse") + .3) / 1.6) }))
+  return ovaryRoom(t, { ov: [[470, 330], [470, 620]], c: ["#2E1640", "#4A2862", "#B98AD0", "#6A4A86", "#5A3A78"] }) + TF(1260, 470, 1.05, ovuleBig54(300, { male: clamp((t - t0) / 1.8), fuse: clamp((t - MK("rfuse") + .3) / 1.6) }))
     + stageCast("pip", 260, 1000, 240, t, { poses: [[0, "surprised"]], look: 3 }) + stageCast("momo", 480, 1004, 250, t, { poses: [[0, "surprised"]], look: 3 }) + stageCast("basil", 700, 1002, 250, t, { poses: [[0, "pointing"]], look: 3 })
     + chip(t, MK("rholds") - .1, 520, 160, "FEMALE REPRODUCTIVE CELL", 34, "#fff", "#C25A00") + sfxWord(t, MK("rfuse") + .3, 1440, 860, "ZING!", { size: 78, d: 1.4, rot: -8 }) + chip(t, MK("rfert") - .1, 1260, 1000, "FERTILISATION!", 48, P.sun); }
 // 27 WIDE: more glowing cells reach the other ovules, one each; each fertilised ovule glows (one ovule, one seed)
 function shotMoreOvules(t) { const t0 = LA("r106") - .2, arr = (i) => t0 + .3 + i * .45;
   const OV = [[470, 330], [700, 200], [700, 470], [470, 620], [1220, 560], [1220, 760], [1450, 620], [1450, 800]];
-  let s = ovaryRoom(t, { ov: OV, fert: (i) => clamp((t - arr(i) - 1.0) / 1.2) });
+  let s = ovaryRoom(t, { ov: OV, fert: (i) => clamp((t - arr(i) - 1.0) / 1.2), c: ["#12321E", "#1F4A2C", "#6FB04A", "#2E6A3A", "#2A5A34"] });
   OV.forEach(([x, y], i) => { const u = clamp((t - arr(i)) / 1.0); if (u <= 0 || u >= 1) return; s += TF(lerp(960, x, eo(u)), lerp(-60, y, eo(u)), 1, maleCell54(22)); });
   return s + chip(t, MK("revery") - .1, 640, 820, "ONE OVULE, ONE FERTILISATION", 44, "#fff", P.ink) + chip(t, MK("kwseed") + 2.2, 640, 960, "each becomes a SEED", 46, P.sun); }
 // 28 MED: the trio wave goodbye to the ovules
