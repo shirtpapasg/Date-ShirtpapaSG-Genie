@@ -17,4 +17,8 @@ Nothing else is voiced or rendered until the teacher approves the two diagrams. 
   ending in a dot; no arrowheads, no numbers): TESTES; OVARIES (line to one ovary); WOMB. Beside each diagram the cell big in a circle: a SPERM
   (oval head, long wavy tail) / an EGG (large, round, a soft outer layer) with its label (shots 18 and 22). The stills show the diagrams as
   they appear in the ZOOM IN! (male = shot 18; female = shots 22 + 26 together), everything clear of the key-word shelf (x > 1380, y < 540).
-- Status: stills rendered and sent to the teacher (1 Dec); WAITING for the OK. Not yet voiced or rendered.
+- Round 1 stills sent to the teacher (1 Dec). The teacher: "shift the ovaries and womb lower, closer to the bottom. testes shift down by a
+  little too." Done (`p5e02art.js` WOMB52_DY = 100: the womb and both ovaries 100 local units (155 px) lower, in the lower belly above where the
+  legs meet; the testes 14 lower (22 px); the legs' arch 10 lower to keep the testes inside; the OVARIES / WOMB tags moved down with them, the
+  lines still on their parts and clear of each other).
+- Status: round 2 stills rendered (1 Dec); WAITING for the OK. Not yet voiced or rendered.

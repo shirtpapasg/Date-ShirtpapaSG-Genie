@@ -25,8 +25,8 @@
   } else {
     s += boardP52(t, "female", { lit: { ovaries: 1, womb: 1 }, trace: { ovaries: 1, womb: 1 } });
     const o = diagPt52("ovaries"), w = diagPt52("womb");
-    s += partTag(t, 0, 1190, 400, "OVARIES", "", "#C2410C", o[0], o[1], { size: 54 });
-    s += partTag(t, 0, 1190, 640, "WOMB", "", "#B0306A", w[0], w[1], { size: 54 });
+    s += partTag(t, 0, 1190, 500, "OVARIES", "", "#C2410C", o[0], o[1], { size: 54 });
+    s += partTag(t, 0, 1190, 770, "WOMB", "", "#B0306A", w[0], w[1], { size: 54 });
     s += cellDisc52(t, "egg", 1610, 760, 190) + partTag(t, 0, 1610, 1004, "EGG", "", "#1F5FD0", undefined, undefined, { size: 50 });
   }
   document.getElementById("dyn").innerHTML = s;

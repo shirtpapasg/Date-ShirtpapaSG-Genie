@@ -22,7 +22,7 @@
 // local units: x = 0 the body's middle; the legs meet at y 148 (a smooth arch). Visible on the board: about y -360 .. 230.
 // The right half of the trunk + leg (x > 0), top to bottom; mirrored for the left half.
 const TRUNK52 = [[150, -620], [160, -470], [154, -330], [146, -250], [150, -170], [172, -80], [186, 0], [186, 90], [178, 200], [170, 320], [164, 440]];
-const LEGIN52 = [[44, 440], [36, 320], [28, 222], [17, 168], [0, 148], [-17, 168], [-28, 222], [-36, 320], [-44, 440]];   // the inner legs: one smooth arch where the legs meet (no point)
+const LEGIN52 = [[44, 440], [36, 320], [28, 230], [17, 178], [0, 158], [-17, 178], [-28, 230], [-36, 320], [-44, 440]];   // the inner legs: one smooth arch where the legs meet (no point)
 // the arm (the body's left = the viewer's right; mirrored): a long rounded band hanging at the side, a gap under the armpit
 const ARM52 = { top: -640, bot: 70, xo: [224, 240, 248, 252, 246], xi: [178, 190, 202, 212, 210] };
 const ARM52Y = [-640, -420, -200, -20, 70];
@@ -48,26 +48,29 @@ function trunkP52() { const parts = (pad, col, fill) => `<path d="${TRUNK52_D}" 
 /* ---------------------------------------------------------------- the parts (local units) ---------------------------------------------------------------- */
 const ORG52 = { fill: "#F6A9A0", deep: "#E07F74", stroke: "#B5523A", hi: "#FFD9D2" };
 // the TESTES: two small ovals at the base of the trunk, side by side, a little apart
-const TESTIS52 = [{ x: -21, y: 106, rx: 17, ry: 25, r: 8 }, { x: 21, y: 106, rx: 17, ry: 25, r: -8 }];   // just above where the legs meet
+const TESTIS52 = [{ x: -21, y: 120, rx: 17, ry: 25, r: 8 }, { x: 21, y: 120, rx: 17, ry: 25, r: -8 }];   // just above where the legs meet
+// (teacher 1 Dec: "shift the ovaries and womb lower, closer to the bottom. testes shift down by a little too": the womb and ovaries drawn
+// WOMB52_DY lower than first drawn, the testes 14 lower, the legs' arch 10 lower)
+const WOMB52_DY = 100;
 // the WOMB: a pear shape, the wide part up, the narrow end down; a paler hollow inside
 const WOMB52_D = "M0 -58 Q-17 -60 -20 -82 Q-24 -110 -46 -138 Q-66 -164 -56 -186 Q-44 -206 0 -204 Q44 -206 56 -186 Q66 -164 46 -138 Q24 -110 20 -82 Q17 -60 0 -58Z";
 const WOMB52_IN = "M0 -92 Q-6 -112 -24 -148 Q-34 -170 -20 -178 Q0 -184 20 -178 Q34 -170 24 -148 Q6 -112 0 -92Z";
 // the OVARIES: two small ovals, one each side of the womb's top (not joined to it: no tube is drawn)
-const OVARY52 = [{ x: -108, y: -176, rx: 28, ry: 18, r: 18 }, { x: 108, y: -176, rx: 28, ry: 18, r: -18 }];
+const OVARY52 = [{ x: -108, y: -176 + WOMB52_DY, rx: 28, ry: 18, r: 18 }, { x: 108, y: -176 + WOMB52_DY, rx: 28, ry: 18, r: -18 }];
 const ellPath52 = (e, pad = 0) => { const a = e.r * Math.PI / 180, rx = e.rx + pad, ry = e.ry + pad, P = (u) => [e.x + rx * Math.cos(u) * Math.cos(a) - ry * Math.sin(u) * Math.sin(a), e.y + rx * Math.cos(u) * Math.sin(a) + ry * Math.sin(u) * Math.cos(a)];
   let d = ""; for (let i = 0; i <= 36; i++) { const [x, y] = P(i / 36 * Math.PI * 2); d += (i ? " L" : "M") + n2(x) + " " + n2(y); } return d + " Z"; };
 const ovalOrgan52 = (e) => `<ellipse cx="${e.x}" cy="${e.y}" rx="${e.rx}" ry="${e.ry}" transform="rotate(${e.r} ${e.x} ${e.y})" fill="${ORG52.fill}" stroke="${ORG52.stroke}" stroke-width="5"/>`
   + `<ellipse cx="${n2(e.x - e.rx * .25)}" cy="${n2(e.y - e.ry * .35)}" rx="${n2(e.rx * .35)}" ry="${n2(e.ry * .22)}" transform="rotate(${e.r} ${e.x} ${e.y})" fill="${ORG52.hi}" opacity=".85"/>`;
 function partsP52(sex) { const L = {};
   if (sex === "male") L.testes = TESTIS52.map(ovalOrgan52).join("");
-  else { L.womb = `<path d="${WOMB52_D}" fill="${ORG52.fill}" stroke="${ORG52.stroke}" stroke-width="5" stroke-linejoin="round"/><path d="${WOMB52_IN}" fill="${ORG52.hi}" stroke="${ORG52.deep}" stroke-width="3"/>`;
+  else { L.womb = `<g transform="translate(0 ${WOMB52_DY})"><path d="${WOMB52_D}" fill="${ORG52.fill}" stroke="${ORG52.stroke}" stroke-width="5" stroke-linejoin="round"/><path d="${WOMB52_IN}" fill="${ORG52.hi}" stroke="${ORG52.deep}" stroke-width="3"/></g>`;
     L.ovaries = OVARY52.map(ovalOrgan52).join(""); }
   return L; }
 // the red-trace outlines (just outside each part)
 const TRACE52 = { testes: TESTIS52.map((e) => ellPath52(e, 7)).join(" "), ovaries: OVARY52.map((e) => ellPath52(e, 7)).join(" "),
-  womb: "M0 -50 Q-22 -52 -27 -80 Q-31 -106 -53 -134 Q-76 -164 -63 -191 Q-48 -214 0 -212 Q48 -214 63 -191 Q76 -164 53 -134 Q31 -106 27 -80 Q22 -52 0 -50Z" };
+  womb: "M0 50 Q-22 48 -27 20 Q-31 -6 -53 -34 Q-76 -64 -63 -91 Q-48 -114 0 -112 Q48 -114 63 -91 Q76 -64 53 -34 Q31 -6 27 20 Q22 48 0 50 Z " };
 // a part's label point (local): where its plain label line ends (on the body's left = the viewer's right, towards the labels)
-const PARTPT52 = { testes: [34, 120], ovaries: [132, -172], womb: [28, -94] };
+const PARTPT52 = { testes: [34, 134], ovaries: [132, -72], womb: [28, 6] };
 
 /* ---------------------------------------------------------------- the board ---------------------------------------------------------------- */
 // the board on screen (the ZOOM IN! science board): x 70..990, y 190..1040; the body drawn at scale 1.55 with local y -60 at the board's middle
