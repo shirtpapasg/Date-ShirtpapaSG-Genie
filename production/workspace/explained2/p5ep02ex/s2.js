@@ -75,7 +75,7 @@ function shotEggBig(t) { const { x, y, r } = EGGM;
   return microBG52(t, { fy: 1010 }) + eggP52(t, x, y, r) + stageCast("basil", 170, 990, 250, t, { poses: [[0, "sit"]], look: 3 }) + stageCast("momo", 440, 990, 260, t, { poses: [[0, "surprised"]], look: 3 }) + stageCast("pip", 710, 990, 240, t, { poses: [[0, "sit"]], look: 3 }); }
 // 29 WIDE: many tiny sperms swim in from the left, tails moving, towards the big egg (the egg much bigger)
 function shotSwim(t) { const u = clamp((t - LA("r103") - .3) / 5.6);   /* the sperms drift in from the start of the shot (nothing still) */
-  return microBG52(t, { floor: false }) + eggP52(t, 1300, 540, 300) + swimSperms52(t, 1300, 540, 300, { u, n: 16, k: .45 })
+  return microBG52(t, { floor: false, tone: "deep" }) + eggP52(t, 1300, 540, 300) + swimSperms52(t, 1300, 540, 300, { u, n: 16, k: .45 })
     + chip(t, MK("rbigger") - .1, 1300, 960, "AN EGG IS MUCH BIGGER THAN A SPERM", 40, "#fff", P.ink) + chip(t, MK("rtails") - .1, 420, 960, "swimming with their TAILS", 40, P.sun); }
 // 30 TWO: Pip and Basil watch the sperms pass (calm, attentive), a few swimming by behind them
 function shotWatch(t) { return microBG52(t, { fy: 1010 }) + swimSperms52(t, 2400, 380, 60, { u: clamp((t - LA("r104") + 1) / 6), n: 7, k: .34 })
@@ -90,7 +90,7 @@ function shotFert(t, o = {}) { const { x, y, r } = { x: 760, y: 600, r: 280 };
   return microBG52(t, { floor: false }) + `<circle cx="${x}" cy="${y}" r="${r * 1.25}" fill="#FFF3B8" opacity="${n2(.25 + .08 * Math.sin(t * 2))}"/>` + eggP52(t, x, y, r) + fuseRing52(t, -10, x, y, r)
     + (o.bare ? "" : partTag(t, MK("kwfert") + 2.3, 1420, 720, "FERTILISATION", "", "#7A3FB8", x + r * .72, y + r * .5, { size: 56 }) + chip(t, MK("rone2") - .1, 1420, 900, "1 SPERM + 1 EGG", 54, P.sun)); }
 // 35 CU: Basil, a thoughtful nod (the fertilised egg blurred behind)
-function shotBasilOne(t) { return `<g filter="url(#stB6)">${shotFert(t, { bare: 1 })}</g><rect width="1920" height="1080" fill="#FFF0F4" opacity=".2"/>` + stageCast("basil", 1300, 1430, 1150, t, { flip: true, look: -2, poses: [[0, "thinking"], [MK("rgot") - .1, "sit"]], jump: [[MK("rgot"), 8]] }) + say("r107", 640, 280, t, { maxW: 560 }); }
+function shotBasilOne(t) { return `<g filter="url(#stB6)">${microBG52(t, { floor: false, tone: "deep" })}<circle cx="420" cy="420" r="230" fill="#FFF3B8" opacity=".25"/>${eggP52(t, 420, 420, 180)}</g>` + stageCast("basil", 1300, 1430, 1150, t, { flip: true, look: -2, poses: [[0, "thinking"], [MK("rgot") - .1, "sit"]], jump: [[MK("rgot"), 8]] }) + say("r107", 640, 280, t, { maxW: 560 }); }
 // 36 MED: the trio wave goodbye to the fertilised egg (2-3 swings), standing on the soft floor
 function rideBye(t, o = {}) { const w0 = LA("r108");
   return microBG52(t, { fy: 1010 }) + `<circle cx="1250" cy="650" r="300" fill="#FFF3B8" opacity=".25"/>` + eggP52(t, 1250, 650, 240) + fuseRing52(t, -10, 1250, 650, 240)

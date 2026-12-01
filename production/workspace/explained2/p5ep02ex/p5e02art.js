@@ -133,6 +133,7 @@ window.XDEFSE4C = ((prev) => () => (prev ? prev() : "")
   + `<linearGradient id="k52Pulp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9CBB2"/><stop offset="1" stop-color="#B8A88C"/></linearGradient>`
   + `<linearGradient id="k52Shop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6DEC0"/><stop offset="1" stop-color="#D9AE80"/></linearGradient>`
   + `<radialGradient id="m52Bg" cx=".5" cy=".45" r=".8"><stop offset="0" stop-color="#FFF1E6"/><stop offset=".55" stop-color="#F7D4DD"/><stop offset="1" stop-color="#C9B6E4"/></radialGradient>`
+  + `<radialGradient id="m52Deep" cx=".62" cy=".5" r=".85"><stop offset="0" stop-color="#7A5BC4"/><stop offset=".55" stop-color="#43307E"/><stop offset="1" stop-color="#21184A"/></radialGradient>`
   + `<radialGradient id="m52Floor" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".75"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>`)(window.XDEFSE4C);
 
 /* ---- the kitchen (world coordinates = screen coordinates, the bake margin -192..2112 x -108..1188) ---- */
@@ -242,7 +243,8 @@ function sciBoard52(t) { return `<ellipse cx="0" cy="4" rx="200" ry="14" fill="$
 const SCIB_SCREEN = (x, y, k) => [x, y - 440 * k];   // the board's middle on screen (the dive's point)
 
 /* ---- the plain soft micro-world (no body drawn): a soft glow, floating soft dots, a pale glowing floor to stand on ---- */
-function microBG52(t, o = {}) { let s = `<rect width="1920" height="1080" fill="url(#m52Bg)"/>`;
+// o.tone "deep" (a deep violet field: two neighbouring ride shots must not read as one picture, the hold check) or the default soft pink
+function microBG52(t, o = {}) { let s = o.tone === "deep" ? `<rect width="1920" height="1080" fill="url(#m52Deep)"/>` : `<rect width="1920" height="1080" fill="url(#m52Bg)"/>`;
   for (let i = 0; i < 26; i++) { const x = (hash(i, 3) * 2200 - 140 + t * (8 + 10 * hash(i, 4))) % 2200 - 140, y = 60 + hash(i, 5) * 760 + 14 * Math.sin(t * .8 + i), r = 10 + 38 * hash(i, 6);
     s += `<circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(r)}" fill="#fff" opacity="${n2(.12 + .2 * hash(i, 7))}"/>`; }
   if (o.floor !== false) s += `<ellipse cx="960" cy="${o.fy || 1010}" rx="1200" ry="150" fill="url(#m52Floor)"/>`;
