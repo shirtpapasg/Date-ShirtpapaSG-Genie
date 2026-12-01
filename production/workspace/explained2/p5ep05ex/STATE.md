@@ -159,3 +159,15 @@ All 19 items PASS; filled in BEFORE the upload.
    (`was: 'Xxf4oH0qFQg'`, nine moments, every old key kept: O.plantRepro, CH.reproduction, 'M-32', 'mix:reproduction:48', 'mix:reproduction:49',
    'mix:reproduction:51', 'lab:p5-1-5b'); comb 5 = the seven key words (same number, new title, replaced in place, no 'NB'); no test pinned to
    the old no. 5; the website never deployed; the PR is not merged here (the main session merges it on the day the video goes public).
+
+## Result
+5:17 (316.62 s, 1920x1080, **60 fps**, 18997 frames), 71 staged shots, 2 camera moves. Uploaded as **C16xqUl30dQ** (https://youtu.be/C16xqUl30dQ),
+**SCHEDULED**: read back after the upload: privacyStatus private, publishAt **2026-12-03T01:30:00Z** (public then, the teacher's one-a-day P5
+release; EP4 goes public 2026-12-02T01:30Z), madeForKids true; the buddy thumbnail (Pip, sky blue, WHO PLANTED IT?, chip P5). Playlists (`--check`
+first, then read back): PLNNQRWTNOoB8 "TheOneApp, Explained · Primary 5" at position **12** and PLPfEuT7l4KjI "TheOneApp, Explained" at position
+**123** (0-based), both right after the new P5 EP4 ZBXZveXny1k (11 / 122), at the end; no other video moved (Xxf4oH0qFQg still at 3 and 37, live
+and public). Chapters in the description (0:00, 0:22, 1:02, 2:13, 2:52, 3:30, 4:10, 4:29); `apply_chapters.py --only C16xqUl30dQ`: 0 of 0 (as
+EP4). Checks on the final video: shot_rules ALL PASS (census and video); hold_check longest 9.5 s, 0 over 10 s; camera_motion_check PASS;
+face_cover_scan no face covered; -16.1 LUFS, true peak -3.7 dBTP, 0 decode errors; ffprobe 1920,1080,60/1. TheOneApp PR #321 (P5 no. 5 in place,
+`was: 'Xxf4oH0qFQg'`, comb 5 = the seven key words; npm test: only 208, 636, 639 fail): OPEN (not merged here; the main session merges it on the
+day the video goes public, 3 Dec). The final mp4 stays in RAM: `/dev/shm/p5ep05ex/p5ep05_ex.mp4`.
