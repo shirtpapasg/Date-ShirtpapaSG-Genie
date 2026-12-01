@@ -8,6 +8,24 @@ const PAWS = { basil: [484, 480], pip: [540, 450], momo: [520, 400] };
 const heldBox = (who, plant) => (name, t) => { if (!name.includes("_sit")) return ""; const [x, y] = PAWS[who]; return TF(x, y + 120, 1.15, boxC(t, { w: 240, h: 150, open: 1, plant })); };
 const carry = (who, X, Y, h, t, plant, o = {}) => stageCast(who, X, Y, h, t, { poses: [[0, "sit"]], held: heldBox(who, plant), keepPose: true, noreact: true, ...o });
 const heldThing = (who, svg, dx = 0, dy = 0) => (name, t) => { if (!name.includes("_sit")) return ""; const [x, y] = PAWS[who]; return TF(x + dx, y + dy, 1, svg(t)); };
+// v2: THE SHRINK RIDE 1 (inside Momo's sunflower leaf). TRS = the transition style (../transitions.js): Sparkle Warp, the plants / life
+// theme's style (TRANSITIONS.md); one style for both rides. The shrink IN is a camera move (2 in the episode: this and the mimosa); the POP!
+// back is not.
+const TRS = "warp";
+// the sparkle ring round the riders (Heart's "Hold on tight!"): stars orbiting an ellipse; back half behind the cast, front half in front
+const sparkRing = (t, t0, cx, cy, rx, ry, front) => { if (t < t0) return ""; const a0 = ramp(t, t0, .4); let s = "";
+  for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2 + (t - t0) * 2.2, y = cy + Math.sin(a) * ry; if ((Math.sin(a) > 0) !== front) continue; const r = 14 + 6 * Math.sin(t * 7 + i);
+    s += TF(cx + Math.cos(a) * rx, y, 1, `<path d="M0 ${-r} L${r * .3} ${-r * .3} L${r} 0 L${r * .3} ${r * .3} L0 ${r} L${-r * .3} ${r * .3} L${-r} 0 L${-r * .3} ${-r * .3} Z" fill="#FFF2A8" stroke="#FFC83A" stroke-width="3" opacity="${n2(a0)}"/>`); }
+  return s; };
+// the garden WIDE by Momo's sunflower: the trio and GLITCH (drawn through buddy(), so the transition can lift them all out)
+function gardenSun(t, o = {}) { const c = VD_WIDE(), dr = o.tall ? 0 : .5;
+  return setBG(t, "gd", c, { props: () => "" }) + TF(1720, 1010, 1.5, sunflowerP(t, dr)) + (o.sparkle !== undefined ? sparkRing(t, o.sparkle, 820, 900, 640, 110, false) : "")
+    + stageCast("momo", 360, 1040, 330, t, { look: 3, poses: o.mp || [[0, "sit"]] }) + stageCast("pip", 700, 1040, 320, t, { poses: o.pp || [[0, "sit"]] }) + stageCast("basil", 1040, 1040, 330, t, { flip: true, look: -2, poses: o.bp || [[0, "sit"]] })
+    + (o.gd ? g3(t, 1420, 1040, 210, { flip: true, faces: [[0, "happy"]], poses: [[0, "idle"]] }) : stageCast("glitch3", 1420, 1040, 210, t, { flip: true, faces: [[0, "happy"]], poses: [[0, "idle"]] })) + (o.sparkle !== undefined ? sparkRing(t, o.sparkle, 820, 900, 640, 110, true) : ""); }
+// the ride's WIDE inside the leaf: the riders on the vein floor
+function rideLeafWide(t, o = {}) { return leafWorld(t, { light: 1, glow: o.glow === undefined ? .35 : o.glow, dim: o.dim || 0, bubbles: o.bubbles })
+  + stageCast("momo", 520, 1000, 300, t, { look: 3, poses: o.mp || [[0, "surprised"]] }) + stageCast("pip", 860, 1000, 290, t, { poses: o.pp || [[0, "sit"]] }) + stageCast("basil", 1200, 1000, 300, t, { flip: true, look: -2, poses: o.bp || [[0, "surprised"]] })
+  + (o.gd ? g3(t, 1560, 1000, 200, { flip: true, faces: [[0, o.gface || "surprised"]], poses: [[0, "up"]] }) : stageCast("glitch3", 1560, 1000, 200, t, { flip: true, faces: [[0, o.gface || "surprised"]], poses: [[0, "up"]] })); }
 const SH_A2 = () => [
   // ================= ACT BREAK 1 · 12:00 NOON =================
   { t0: MK("clk2"), kind: "CARD", subj: ["clock"], scene: "clk2", label: "CARD: the clock card 12:00 NOON · TRUCK AT 5:00 P.M. (TICK! TICK!)", nologo: true,
@@ -16,15 +34,13 @@ const SH_A2 = () => [
     render: (t) => { const d = clamp((t - MK("creak")) / 1.2), inBox = (x, k, plant) => TF(x, 1010, k, plant + boxC(t, { label: "NON-LIVING", tape: 1, w: 300, h: 190 }));
       return storeroom(t, { door: eo(d) }) + inBox(640, 1.25, TF(0, -60, 1.0, sunflowerP(t, 1))) + inBox(1120, 1.05, TF(0, -60, .9, beanP(t, "dry"))) + inBox(1520, 1.0, TF(0, -60, .8, beanP(t, "pale")))
       + TF(1120, 1010 - 1.05 * 210, 1.0, biscuitPlate(.8)) + SFX(t, MK("creak") + .1, 480, 300, "CREEEAK!", { size: 84, col: "#FFE9A8" }); } },
-  { t0: CB("b01"), kind: "CU", subj: ["momo"], scene: "brk1", label: "CLOSE-UP: Momo, worried: The sunflowers are drooping!",
+  { t0: CB("b01"), kind: "CU", subj: ["momo"], scene: "brk1", label: "CLOSE-UP: Momo, worried: My sunflowers are drooping!",
     render: (t) => buCU(t, "momo", { side: "L", set: (t) => storeroom(t, { door: 1 }), poses: [[0, "surprised"]], look: 3 }) },
   { t0: CB("b02"), kind: "MED", subj: ["glitch", "rule3"], scene: "brk1", label: "MEDIUM: GLITCH; header RULE 3 · LIVING THINGS EAT: PLANTS NEED BISCUITS",
     render: (t) => gCU(t, { side: "R", set: (t) => storeroom(t, { door: 1 }), h: 540, y: 1040, x: 1300, g: { poses: [[0, "proud"]], faces: [[0, "proud"]] }, sign: [MK("r3") - .3, "RULE 3 · LIVING THINGS EAT: PLANTS NEED BISCUITS", { k: .95 }], under: TF(520, 900, 1.4, biscuitPlate()) }) },
   // ================= PICK 2 =================
-  { t0: SCN.pick2.t0, kind: "WIDE", subj: ["board"], scene: "pick2", label: "WIDE: pick board (DING!): Pick two!",
-    render: (t) => bg("stage") + pickBoard(t, PICK2, { slide: 1, t0: SCN.pick2.t0 + .15, id: "p2" }) + SFX(t, MK("pk2"), 1700, 200, "DING!", { size: 84 }) },
-  { t0: CB("a202"), kind: "INS", subj: ["question2"], scene: "pick2", label: "INSERT: the question on screen: What do these plants need? (the drooping sunflower)",
-    render: (t) => insP(t, TF(1500, 980, .95, sunflowerP(t, 1)) + wordCard(t, LA("a202") - .1, "What do these", { y: 360, x: 820, size: 104, ink: "#fff", col: "#5B3FD9" }) + wordCard(t, LA("a202") + .4, "plants need?", { y: 620, x: 820, size: 104, ink: P.sun, col: "#5B3FD9" }), { c0: "#EDE6FF", c1: "#BFAEFF" }) },
+  { t0: SCN.pick2.t0, kind: "WIDE", subj: ["board"], scene: "pick2", label: "WIDE: pick board (DING!): Pick two! What do these plants need? (the question on screen)",
+    render: (t) => bg("stage") + (t >= LA("a201") + 1.0 ? qLine(PICK2.q) : "") + pickBoard(t, PICK2, { slide: 1, t0: SCN.pick2.t0 + .15, id: "p2" }) + SFX(t, MK("pk2"), 1700, 200, "DING!", { size: 84 }) },
   { t0: CB("a203"), kind: "MED", subj: ["card1", "glitch"], scene: "pick2", label: "MEDIUM: card 1: One: more biscuits! (GLITCH)",
     render: (t) => bg("stage") + TF(620, 600, 1.05, pkCard(t, 1, PICK2.L[0], PICK2.ic[0](t), { glow: .8, id: "q" })) + g3(t, 1380, 1050, 560, { flip: true, faces: [[0, "happy"]], poses: [[0, "up"], [LA("a203") + 1.2, "idle"]] }) },
   { t0: CB("a204"), kind: "MED", subj: ["card2", "basil"], scene: "pick2", label: "MEDIUM: card 2: Two: nothing. They're just plants. (Basil)",
@@ -35,40 +51,53 @@ const SH_A2 = () => [
     render: (t) => bg("stage") + qLine(PICK2.q) + pickBoard(t, PICK2, { y: 560, k: .78, lit: [MK("f2a"), MK("f2b"), MK("f2c")], id: "w2" }) + (t >= MK("f2a") - .1 ? TF(1730, 760, spring(t, MK("f2a") - .1, .4) * .62, countHand(t < MK("f2b") ? 1 : t < MK("f2c") ? 2 : 3, {}) + youPill(0, -170, .9)) : "") },
   { t0: SCN.lock2.t0, kind: "CARD", subj: ["lock"], scene: "lock2", label: "CARD: the lock-in (6 s ring, ticking; LOCKED IN!)", render: (t) => lockCard(t, 2, PICK2, TF(960, 470, .55, sunflowerP(t, 1))) },
   // ================= ACT 2 =================
-  { t0: SCN.a2.t0, kind: "INS", subj: ["sunflower", "pip"], scene: "a2", label: "INSERT: the drooping sunflower (Pip: Look closely at the sunflower.)",
-    render: (t) => gdCU(t, 400, 760, 2.2, 6, { plants: false }) + TF(820, 1010, 1.7, sunflowerP(t, 1)) + stageCast("pip", 1560, 1260, 800, t, { flip: true, look: -3, poses: [[0, "thinking"]] }) },
-  { t0: CB("a208"), kind: "CU", subj: ["momo"], scene: "a2", label: "CLOSE-UP: Momo: Is it sad?",
-    render: (t) => buCU(t, "momo", { side: "R", set: "gd", poses: [[0, "thinking"]], so: { plants: false } }) },
+  { t0: SCN.a2.t0, kind: "INS", subj: ["sunflower", "momo"], scene: "a2", label: "INSERT: Momo beside the drooping sunflower in the storeroom: Is my sunflower sad?",
+    render: (t) => storeroom(t, { door: 1 }) + TF(1180, 1010, 1.7, sunflowerP(t, 1)) + stageCast("momo", 470, 1260, 800, t, { look: 4, poses: [[0, "thinking"]] }) },
   { t0: CB("a209"), kind: "INS", subj: ["wilting"], scene: "a2", label: "INSERT: a red trace on the drooping stem; the word card WILTING (It's not sad. It is wilting. It does not have enough water.)",
     render: (t) => { const L = LA("a209"), tr = clamp((t - L - .6) / 1.2); return insP(t, TF(620, 1040, 2.1, sunflowerP(t, 1)) + TF(620, 1040, 2.1, redTrace("M-30 -120 Q-20 -360 30 -200", tr, 12, 2.1)) + wordCard(t, MK("kwWilt") - .1, "WILTING", { x: 1340, y: 420, size: 120 })
       + chipIn(t, LA("a209") + 3.0, 1340, 700, "NOT ENOUGH WATER", 50, "#3A8DFF", "#fff"), { c0: "#E9F5FF", c1: "#BFDDF5" }); } },
-  { t0: CB("a210"), kind: "WIDE", subj: ["trio", "carry"], scene: "a2", label: "WIDE: the trio carry the boxes out into the light (code-drawn boxes between their paws): All living things, like plants and animals, need water.",
-    render: (t) => { const c = VD_WIDE(), u = clamp((t - LA("a210")) / 4.5); return setBG(t, "gd", c, { props: () => "" }) + carry("momo", 360 + 300 * u, 1040, 340, t, "sun") + carry("pip", 820 + 300 * u, 1040, 330, t, "bean") + carry("basil", 1280 + 300 * u, 1040, 340, t, "mimosa", { flip: true })
-      + chipIn(t, LA("a210") + 2.2, 960, 200, "ALL LIVING THINGS NEED WATER", 52, "#3A8DFF", "#fff"); } },
-  { t0: CB("a211"), kind: "INS", subj: ["pip-bottle"], scene: "a2", label: "INSERT: Pip drinks from his bottle (GLUG!): We need water to digest food, and to remove waste from our body.",
+  // ---- MUSIC ONLY (about 7 s, no words): the boxes out into the sun; Momo waters each pot (SPLOOSH!); the sunflower lifts a little
+  { t0: MK("mont2"), kind: "WIDE", subj: ["trio", "carry"], scene: "a2", label: "WIDE (MUSIC ONLY): the trio carry the boxes out of the storeroom into the sun (the carry pose is not painted yet: the sitting paintings, code boxes between the paws)",
+    render: (t) => { const c = VD_WIDE(), u = clamp((t - MK("mont2")) / 2.8); return setBG(t, "gd", c, { props: () => "" }) + carry("momo", 360 + 300 * u, 1040, 340, t, "sun") + carry("pip", 820 + 300 * u, 1040, 330, t, "bean") + carry("basil", 1280 + 300 * u, 1040, 340, t, "bean", { flip: true })
+      + SFX(t, MK("mont2") + .6, 1500, 300, "HUP!", { size: 70 }); } },
+  { t0: MK("mont2") + 2.6, kind: "INS", subj: ["momo-water", "pots"], scene: "a2", label: "INSERT (MUSIC ONLY): Momo waters each pot (SPLOOSH! SPLOOSH!)",
+    render: (t) => { const m = MK("mont2") + 2.6; return gdCU(t, 500, 760, 2.0, 6, { plants: false }) + TF(1150, 1080, 1.1, beanP(t, "dry")) + TF(1550, 1080, 1.1, beanP(t, t < m + 1.4 ? "dry" : "healthy")) + stageCast("momo", 560, 1300, 900, t, { poses: [[0, "sit"]], held: heldThing("momo", (tt) => canP(tt, 25, 1), 40, 40), keepPose: true, noreact: true })
+      + SFX(t, m + .2, 1150, 380, "SPLOOSH!", { size: 80, col: "#9DDCFF" }) + SFX(t, m + 1.2, 1560, 330, "SPLOOSH!", { size: 80, col: "#9DDCFF", rot: 6 }); } },
+  { t0: MK("mont2") + 5.0, kind: "INS", subj: ["sunflower-lift"], scene: "a2", label: "INSERT (MUSIC ONLY): in the sun, watered, the sunflower lifts a little",
+    render: (t) => { const m = MK("mont2") + 5.0, u = clamp((t - m - .2) / 1.8); return gdCU(t, 1200, 700, 2.2, 6, { plants: false }) + TF(1680, 140, .8, sunLeaf(t, 1).split("</g>")[0] + "</g>") + TF(960, 1040, 1.8, sunflowerP(t, 1 - .5 * eo(u))) + SFX(t, m + 1.0, 1440, 420, "TA-DA!", { size: 66 }); } },
+  { t0: CB("a211"), kind: "INS", subj: ["pip-bottle"], scene: "a2", label: "INSERT: Pip drinks from his bottle (GLUG!): All living things need water. We need water to digest food.",
     render: (t) => gdCU(t, 800, 760, 2.0, 6, { plants: false }) + stageCast("pip", 760, 1300, 980, t, { poses: [[0, "sit"]], held: heldThing("pip", () => `<g transform="rotate(-25)">${bottleP()}</g>`, 0, 40), keepPose: true, noreact: true })
       + SFX(t, MK("glug") + .1, 1400, 460, "GLUG!", { size: 92 }) },
-  { t0: CB("a212"), kind: "INS", subj: ["momo-water"], scene: "a2", label: "INSERT: Momo waters the sunflower (SPLOOSH!): And plants need water to make food.",
-    render: (t) => gdCU(t, 500, 760, 2.0, 6, { plants: false }) + TF(1320, 1080, 1.6, sunflowerP(t, 1 - .5 * clamp((t - MK("splo1")) / 2))) + stageCast("momo", 560, 1300, 900, t, { poses: [[0, "sit"]], held: heldThing("momo", (tt) => canP(tt, 25, tt >= MK("splo1") - .2 ? 1 : 0), 40, 40), keepPose: true, noreact: true })
-      + SFX(t, MK("splo1") + .1, 1320, 360, "SPLOOSH!", { size: 88, col: "#9DDCFF" }) },
-  { t0: CB("a213"), kind: "CARD", subj: ["word-food"], scene: "a2", label: "CARD: the word card FOOD = ENERGY (All living things need food too. Food gives living things energy.)",
-    render: (t) => insP(t, wordCard(t, LA("a213") + 1.4, "FOOD = ENERGY", { sub: "All living things need food." }) + chipIn(t, LA("a213") + .2, 960, 160, "ALL LIVING THINGS NEED FOOD", 50, "#E36A12", "#fff"), { c0: "#FFF4E0", c1: "#FFD49A" }) },
-  { t0: CB("a214"), kind: "CU", subj: ["basil"], scene: "a2", label: "CLOSE-UP: Basil, pointing, triumphant: So the plants DO need biscuits!",
+  { t0: CB("a212"), kind: "CU", subj: ["momo-can"], scene: "a2", label: "CLOSE-UP: Momo with the watering can: And plants need water to make food.",
+    render: (t) => gdCU(t, 1300, 760, 2.0, 6, { plants: false }) + stageCast("momo", 1240, 1420, 1080, t, { flip: true, poses: [[0, "sit"]], held: heldThing("momo", (tt) => canP(tt, 10, 0), 40, 40), keepPose: true, noreact: true }) },
+  { t0: CB("a214"), kind: "CU", subj: ["basil"], scene: "a2", label: "CLOSE-UP: Basil, pointing, triumphant: So the plants DO need biscuits! Leave it to the expert!",
     render: (t) => buCU(t, "basil", { side: "R", set: "gd", poses: [[0, "pointing"]], look: -2 }) },
   { t0: CB("a215"), kind: "CU", subj: ["basil", "deflate"], scene: "a2", label: "CLOSE-UP: Basil deflates (Heart: No biscuits. Plants do not eat.); sad trombone (1 of 3)",
     render: (t) => buCU(t, "basil", { side: "L", set: "gd", h: 1250, y: 1500, poses: [[0, "sit"], [LA("a215") + .6, "worried"]], look: 3 }) + chipIn(t, LA("a215") + 1.2, 1300, 300, "✗ PLANTS EAT", 54, "#fff", "#E1251B") + SFX(t, MK("trom1") + .1, 1320, 620, "WAH-WAH...", { size: 70, d: 1.3 }) },
-  { t0: CB("a216"), kind: "INS", subj: ["leaf-light"], scene: "a2", label: "INSERT: sun rays on a leaf; the leaf glows softly (TWINKLE!): Plants make their own food when there is light.",
-    render: (t) => insP(t, TF(1000, 560, .95, sunLeaf(t, 1)) + chipIn(t, MK("twink") - .1, 1200, 900, "PLANTS MAKE THEIR OWN FOOD", 50, P.leafDeep, "#fff") + SFX(t, MK("twink") + .1, 1560, 240, "TWINKLE!", { size: 70, col: "#FFF2A8" }), { c0: "#FFFBE6", c1: "#FFE79A" }) },
-  { t0: CB("a217"), kind: "CU", subj: ["glitch"], scene: "a2", label: "CLOSE-UP: GLITCH, oops pose: And in the dark storeroom, there was no light!",
-    render: (t) => gCU(t, { side: "R", set: "gd", g: { poses: [[0, "out"]], faces: [[0, "oops"]], head: "!" } }) },
-  { t0: CB("a218"), kind: "INS", subj: ["lid", "pip"], scene: "a2", label: "INSERT: the taped lid, Pip peels it (RIIIP!): And the lids were taped shut. No air!",
-    render: (t) => { const r = MK("riip2"); return gdCU(t, 900, 760, 2.2, 6, { plants: false }) + TF(900, 1080, 2.1, boxC(t, { label: "NON-LIVING", tape: t < r + .2, open: t >= r + .2 ? eo(clamp((t - r - .2) / .4)) : 0, plant: "bean" })) + stageCast("pip", 1600, 1280, 760, t, { flip: true, look: -3, poses: [[0, "pointing"]] }) + SFX(t, r + .1, 560, 380, "RIIIP!", { size: 90 }); } },
-  { t0: CB("a219"), kind: "MED", subj: ["momo-breath"], scene: "a2", label: "MEDIUM: Momo takes a big breath, cheeks puffed (HAAA!): All living things need air. They breathe in air that contains oxygen.",
-    render: (t) => { const h0 = MK("haaa"), puff = ss(h0 - .2, h0 + .4, t) * (1 - ss(h0 + 1.4, h0 + 1.8, t)); return gdCU(t, 1100, 760, 1.6, 4) + stageCast("momo", 900, 1160, 760 * (1 + .05 * puff), t, { poses: [[0, "sit"], [h0 - .2, "surprised"], [h0 + 1.8, "sit"]] })
-      + SFX(t, h0 + 1.5, 1380, 420, "HAAA!", { size: 92 }) + chipIn(t, LA("a219") + .4, 1420, 220, "ALL LIVING THINGS NEED AIR", 46, "#2EC4B6", "#fff") + chipIn(t, h0 + .3, 1420, 330, "AIR CONTAINS OXYGEN", 44); } },
-  { t0: CB("a220"), kind: "INS", subj: ["lids-open"], scene: "a2", label: "INSERT: the box lids open, leaves lift a little: Without air, plants and animals cannot stay alive.",
-    render: (t) => { const u = clamp((t - LA("a220")) / 2.5); return gdCU(t, 900, 760, 2.0, 6, { plants: false }) + TF(560, 1060, 1.5, boxC(t, { open: 1, plant: "bean" })) + TF(1060, 1060, 1.5, boxC(t, { open: 1, plant: "sun" })) + TF(1500, 1060, 1.5, boxC(t, { open: 1, plant: "mimosa" }))
-      + [560, 1060, 1500].map((x, i) => `<path d="M${x - 40} ${700 - 30 * u} q20 -30 40 0 t40 0" stroke="#fff" stroke-width="8" fill="none" opacity="${n2(.7 * u)}"/>`).join(""); } },
+  { t0: CB("a216"), kind: "WIDE", subj: ["trio", "glitch", "sunflower", "sparkle"], scene: "a2", label: "WIDE: a sparkle rings the trio and GLITCH by the sunflower (TWINKLE!): Want to see how a plant gets its food? Hold on tight!",
+    render: (t) => gardenSun(t, { sparkle: MK("twink") - .3 }) + SFX(t, MK("twink") + .1, 760, 250, "TWINKLE!", { size: 70, col: "#FFF2A8" }) },
+  // ---- MOVE 1 (camera move 1 of 2): THE SHRINK into Momo's sunflower leaf (Sparkle Warp; WHOOSH!)
+  TRX.shot("shrink", TRS, MK("shrinkmove1"), { src: (t) => gardenSun(t, {}), dst: (t) => rideLeafWide(t), at: [1700, 720], word: "WHOOSH!", scene: "a2", hud: false, label: "MOVE 1 (camera move 1 of 2): THE SHRINK: the camera dives with the trio and GLITCH into Momo's sunflower leaf (Sparkle Warp, leaf-green tunnel; WHOOSH!)" }),
+  { t0: MK("shrinkmove1") + TRX.dur(TRS, "shrink"), kind: "WIDE", subj: ["leaf-inside", "trio", "glitch"], scene: "ride1", label: "WIDE (the ride): a green world, light streaming down through the leaf: We're inside Momo's sunflower leaf!",
+    render: (t) => rideLeafWide(t, { pp: [[0, "surprised"], [LA("a2s1") + .4, "pointing"]] }) },
+  { t0: CB("a2s2"), kind: "INS", subj: ["light-shafts", "momo"], scene: "ride1", label: "INSERT: the shafts of sunlight pour in; the leaf glows; Momo points up: Look! The light is pouring in!",
+    render: (t) => leafWorld(t, { light: 1, glow: .5 * ramp(t, LA("a2s2"), 1.5) }) + stageCast("momo", 1500, 1240, 780, t, { flip: true, look: -2, poses: [[0, "pointing"]] }) },
+  { t0: CB("a2s3"), kind: "INS", subj: ["glow", "food-star"], scene: "ride1", label: "INSERT: a soft glow builds where the light lands; a small food-star (TWINKLE!): Plants do not eat, but they can make their own food when there is light.",
+    render: (t) => leafWorld(t, { light: 1, glow: .5 + .5 * ramp(t, LA("a2s3"), 2), star: MK("glow") + .2, sx: 960, sy: 640 }) + chipIn(t, LA("a2s3") + 2.6, 960, 200, "FOOD MADE WHEN THERE IS LIGHT", 50, P.leafDeep, "#fff") + SFX(t, MK("glow") + .3, 1400, 520, "TWINKLE!", { size: 66, col: "#FFF2A8" }) },
+  { t0: CB("a2s4"), kind: "CARD", subj: ["word-food"], scene: "ride1", label: "CARD: the word card FOOD = ENERGY (All living things need food. Food provides living things with energy.)",
+    render: (t) => leafWorld(t, { light: 1, glow: 1, star: -9, sx: 1640, sy: 860 }) + chipIn(t, LA("a2s4") + .1, 960, 170, "ALL LIVING THINGS NEED FOOD", 50, "#E36A12", "#fff") + wordCard(t, MK("kwFood") - .1, "FOOD = ENERGY", { y: 560 }) },
+  { t0: CB("a217"), kind: "CU", subj: ["glitch"], scene: "ride1", label: "CLOSE-UP: GLITCH, oops pose: In the dark storeroom, there was no light!",
+    render: (t) => leafWorld(t, { light: 1, glow: .6 }) + g3(t, 1260, 1060, 720, { flip: true, poses: [[0, "out"]], faces: [[0, "oops"]], head: "!" }) },
+  { t0: MK("dim") + .02, kind: "WIDE", subj: ["cloud", "trio", "glitch"], scene: "ride1", label: "WIDE: a cloud passes over: the light dims, the glow fades; the riders look up",
+    render: (t) => rideLeafWide(t, { dim: ramp(t, MK("dim"), .7), mp: [[0, "surprised"]], pp: [[0, "surprised"]], bp: [[0, "worried"]], gface: "oops" }) + SFX(t, MK("dim") + .2, 1500, 300, "WHOOO...", { size: 66, col: "#DDE8F2" }) },
+  { t0: CB("a218"), kind: "MED", subj: ["pip"], scene: "ride1", label: "MEDIUM: Pip gasps for effect, then laughs (still dim): And the lids were taped shut. No air!",
+    render: (t) => leafWorld(t, { light: 1, dim: 1 }) + stageCast("pip", 900, 1180, 720, t, { look: 2, poses: [[0, "surprised"], [LB("a218") - .4, "cheer"]], achieved: true }) },
+  { t0: CB("a219"), kind: "INS", subj: ["air-bubbles"], scene: "ride1", label: "INSERT: tiny air bubbles drift through the leaf: All living things need air. They breathe in air that contains oxygen.",
+    render: (t) => leafWorld(t, { light: 1, dim: 1 - ramp(t, LA("a219") + 2.5, 2.5) * .5, bubbles: MK("bubbles") - .6 }) + chipIn(t, LA("a219") + .4, 960, 180, "ALL LIVING THINGS NEED AIR", 50, "#2EC4B6", "#fff") + chipIn(t, MK("bubbles") + 1.2, 960, 300, "AIR CONTAINS OXYGEN", 46) },
+  { t0: CB("a220"), kind: "WIDE", subj: ["glow-returns", "trio", "glitch"], scene: "ride1", label: "WIDE: the glow returns as the cloud passes: Without air, plants and animals cannot stay alive.",
+    render: (t) => rideLeafWide(t, { dim: .5 * (1 - ramp(t, LA("a220") + .3, 1.6)), glow: ramp(t, LA("a220") + .6, 1.4), bubbles: LA("a220") - 3 }) },
+  // ---- POP! back (not a camera move): full size, beside the sunflower
+  TRX.shot("pop", TRS, MK("popmove1"), { src: (t) => rideLeafWide(t, { glow: 1, gd: 1 }), dst: (t) => gardenSun(t, { after: 1, gd: 1 }), scene: "ride1", hud: false, label: "POP! back (Sparkle Warp; not a camera move): the riders burst out of the leaf, full size, beside the sunflower" }),
   // ---- PAUSE & PREDICT 2: the bean test
   { t0: SCN.pp2.t0, kind: "CARD", subj: ["pp"], scene: "pp2", label: "CARD: PAUSE & PREDICT: Let's check! Think about this first.", nologo: true, render: (t) => ppCard(t, SCN.pp2.t0) },
   { t0: CB("a222"), kind: "INS", subj: ["think-beans"], scene: "pp2", label: "INSERT: the 4-s Think! (the question stays on screen): three pots DARK CUPBOARD · NO WATER · WATER AND LIGHT",
@@ -86,17 +115,12 @@ const SH_A2 = () => [
       + chipIn(t, MK("coin2") + .8, 1100, 1000, "WATER · FOOD · AIR", 52, P.leafDeep, "#fff") + SFX(t, MK("coin2") + .05, 1700, 300, "DING!", { size: 84 }) },
   { t0: CB("a228"), kind: "CU", subj: ["momo"], scene: "pp2", label: "CLOSE-UP: Momo, cheer pose: We tested it, and we watched what happened.",
     render: (t) => buCU(t, "momo", { side: "L", set: "gd", poses: [[0, "cheer"], [LB("a228") + .6, "sit"]], co: { achieved: true } }) },
-  { t0: MK("water") - .05, kind: "WIDE", subj: ["trio", "plants-sun"], scene: "pp2", label: "WIDE: the trio set every plant in the sun, watering cans going (SPLOOSH! SPLOOSH!)",
-    render: (t) => { const c = VD_WIDE(); return setBG(t, "gd", c, { props: () => gdProps(t) }) + budW(c, "momo", 440, 1040, 340, t, { poses: [[0, "sit"]], held: heldThing("momo", (tt) => canP(tt, 25, 1), 40, 40), keepPose: true, noreact: true })
-      + budW(c, "pip", 900, 1040, 330, t, { poses: [[0, "sit"]], held: heldThing("pip", (tt) => canP(tt, 25, 1), 40, 40), keepPose: true, noreact: true }) + budW(c, "basil", 1300, 1040, 340, t, { flip: true, poses: [[0, "cheer"]], achieved: true })
-      + SFX(t, MK("water") + .1, 480, 380, "SPLOOSH!", { size: 80, col: "#9DDCFF" }) + SFX(t, MK("water") + 1.0, 1000, 340, "SPLOOSH!", { size: 80, col: "#9DDCFF", rot: 6 }); } },
-  { t0: CB("a229"), kind: "MED", subj: ["lim"], scene: "pp2", label: "MEDIUM: Uncle Lim with his kopi: Wah, who put my money plant in box?",
-    render: (t) => gdCU(t, 1200, 740, 1.6, 4) + TF(500, 1080, 1.1, moneyP(t, 0)) + limAt(t, 1150, 1180, 1.25, {}) },
-  { t0: CB("a230"), kind: "CU", subj: ["glitch", "droop"], scene: "pp2", label: "CLOSE-UP: GLITCH, drooping: Me. Sorry, Uncle Lim.",
-    render: (t) => gCU(t, { side: "L", set: "gd", g: { poses: [[0, "droop"]], faces: [[0, "sad"]] } }) },
-  { t0: CB("a231"), kind: "MED", subj: ["lim", "glitch"], scene: "pp2", label: "MEDIUM: Uncle Lim pats GLITCH's head (PAT PAT): Never mind lah. You learning, right?",
-    render: (t) => gdCU(t, 1000, 740, 1.6, 4) + limAt(t, 760, 1180, 1.25, { wave: t >= MK("pat1"), flip: 1 }) + g3(t, 1120, 1100, 500, { poses: [[0, "droop"], [LB("a231") - .4, "idle"]], faces: [[0, "sad"], [MK("pat1") + .8, "happy"]], flip: true }) + SFX(t, MK("pat1") + .1, 1180, 420, "PAT PAT", { size: 76 }) },
-  { t0: CB("a232"), kind: "CU", subj: ["glitch", "perk"], scene: "pp2", label: "CLOSE-UP: GLITCH perks up: Yes! Show me the data.",
+  // ---- (B-PLOT) Uncle Lim peers into the lift, the letterboxes, a dustbin (on screen only for his own lines)
+  { t0: CB("l03"), kind: "WIDE", subj: ["lim", "lift"], scene: "pp2", label: "WIDE (B-PLOT cutaway): Uncle Lim peers into the lift and the letterboxes: Money plant! Where are you?",
+    render: (t) => lobby(t) + limAt(t, 1180, 1120, .95, { flip: Math.floor((t - LA("l03")) / 1.2) % 2 === 1 }) },
+  { t0: CB("l04"), kind: "MED", subj: ["lim", "dustbin"], scene: "pp2", label: "MEDIUM (B-PLOT): Uncle Lim looks in a dustbin, scratches his head: Last time it never run away one.",
+    render: (t) => lobby(t, { cam: 1 }) + limAt(t, 1180, 1250, 1.3, { flip: 1 }) + SFX(t, LA("l04") + .3, 600, 420, "HMM?", { size: 66 }) },
+  { t0: CB("a232"), kind: "CU", subj: ["glitch"], scene: "pp2", label: "CLOSE-UP: GLITCH: Show me the data.",
     render: (t) => gCU(t, { side: "R", set: "gd", g: { poses: [[0, "up"], [LA("a232") + 1.2, "idle"]], faces: [[0, "happy"]], hop: [LA("a232")] } }) },
   { t0: CB("a233"), kind: "INS", subj: ["three-photos"], scene: "pp2", label: "INSERT: the three photos side by side: Dark, no water: weak. Water and light: strong.",
     render: (t) => insP(t, TF(390, 520, .9, photoP(`<g transform="translate(0 110) scale(.8)">${beanP(t, "pale")}</g>`, "DARK CUPBOARD", { id: "pa3", bg: "#3A3354", rot: -3 })) + TF(860, 520, .9, photoP(`<g transform="translate(-20 110) scale(.9)">${beanP(t, "dry")}</g>`, "NO WATER", { id: "dr3", bg: "#F7E9C8", rot: 2 }))
@@ -107,11 +131,11 @@ const SH_A2 = () => [
     render: (t) => logCardP3(t, MK("log2"), 2, ["LIVING THINGS NEED WATER, FOOD AND AIR.", "PLANTS MAKE THEIR OWN FOOD", "WHEN THERE IS LIGHT."], ["TEST IT AND WATCH"]) },
   { t0: CB("a235"), kind: "MED", subj: ["glitch", "momo", "plate"], scene: "pp2", label: "MEDIUM: GLITCH hands Momo the biscuit plate: No more biscuits. Biscuits are for Momo.",
     render: (t) => gdCU(t, 900, 740, 1.6, 4) + stageCast("momo", 560, 1180, 720, t, { look: 4, poses: [[0, "surprised"]] }) + g3(t, 1320, 1110, 540, { flip: true, poses: [[0, "hold"]], faces: [[0, "happy"]], held: TF(250, 480, 1.3, biscuitPlate()) }) },
-  { t0: CB("a236"), kind: "CU", subj: ["momo", "crunch"], scene: "pp2", label: "CLOSE-UP: Momo, cheer, crumbs (CRUNCH!): Best. Lesson. Ever.",
+  { t0: CB("a236"), kind: "CU", subj: ["momo", "crunch"], scene: "pp2", label: "CLOSE-UP: Momo, cheer, crumbs (CRUNCH!): Snack break! Best. Lesson. Ever.",
     render: (t) => buCU(t, "momo", { side: "R", set: "gd", poses: [[0, "cheer"], [LB("a236") + .8, "sit"]], co: { achieved: true } }) + SFX(t, MK("crunch") + .2, 560, 420, "CRUNCH!", { size: 92 })
       + [...Array(6)].map((_, i) => { const u = (t * 1.3 + i / 6) % 1; return `<circle cx="${n2(1200 + 40 * Math.sin(i * 2))}" cy="${n2(640 + 200 * u)}" r="7" fill="#E0A458" opacity="${n2(1 - u)}"/>`; }).join("") },
-  { t0: CB("a237"), kind: "MED", subj: ["glitch", "zoom"], scene: "pp2", label: "MEDIUM: GLITCH zips off (ZOOM!): Now I will finish the sorting by myself!",
-    render: (t) => gCU(t, { side: "L", set: "gd", x: 760, h: 560, y: 1040, g: { poses: [[0, "up"]], faces: [[0, "proud"]], zip: (t - MK("zoom") - .3) / .6, zipDir: 1 } }) + SFX(t, MK("zoom") + .35, 1300, 520, "ZOOM!", { size: 100 }) },
+  { t0: CB("a237"), kind: "MED", subj: ["glitch", "zoom"], scene: "pp2", label: "MEDIUM: GLITCH zips off after his line (ZOOM!): Now I will finish the sorting by myself! Helping: one hundred percent!",
+    render: (t) => gCU(t, { side: "L", set: "gd", x: 760, h: 560, y: 1040, g: { poses: [[0, "up"]], faces: [[0, "proud"]], zip: (t - LB("a237") - .05) / .45, zipDir: 1.7 } }) + SFX(t, LB("a237") + .05, 1300, 520, "ZOOM!", { size: 100 }) },
   { t0: CB("a238"), kind: "TWO", subj: ["pip", "basil"], scene: "pp2", label: "TWO-SHOT: Pip and Basil reach after him: GLITCH, wait!",
     render: (t) => gdCU(t, 900, 740, 1.6, 4) + stageCast("pip", 760, 1180, 720, t, { poses: [[0, "pointing"]], look: 6 }) + stageCast("basil", 1240, 1180, 740, t, { poses: [[0, "surprised"]], look: 6 }) },
 ];
