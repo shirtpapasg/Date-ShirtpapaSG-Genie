@@ -52,3 +52,6 @@ the template `../p5ep05ex/` (copied; never edited p4ep* or other p5ep*). Shared 
 
 ## Card readers (teacher, 1 Dec; apply on resume)
 Each "Say it with me" card is read by the buddy who LEARNT that fact in the beat just before it (had it wrong, asked, or discovered it); never Heart. Re-check the four card readers against this before the render (re-voice any card whose reader changes) and record the choice per card here.
+
+## MY NOTES: three statements (teacher, 1 Dec; apply on resume)
+"revert 'My notes' to 3 options so this reduces 50% guessing." The easel must show THREE numbered statements, exactly one wrong (the script's mistake), two correct in syllabus wording; the wrong one need not be last. Add the third line (and its voice if the buddy reads it) before the render.
