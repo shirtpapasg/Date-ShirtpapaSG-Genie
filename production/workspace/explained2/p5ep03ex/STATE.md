@@ -173,4 +173,13 @@ items PASS; filled in BEFORE the upload.
    updated to the new entry ('3:01'); the website never deployed; the PR is not merged here (the main session merges it).
 
 ## Result
-Rendered and checked; the checklist above filled BEFORE the upload (upload next: `explained_upload.py ../workspace/explained2/p5ep03ex/upload_ex.json`).
+5:11 on YouTube (310.68 s, 1920x1080, **60 fps**, 18641 frames), 71 staged shots, 2 camera moves. Uploaded as **lLCYHCcVHpc**
+(https://youtu.be/lLCYHCcVHpc; public, Made for Kids, the buddy thumbnail: Momo, lime burst, WHAT JOB?, chip P5). Playlists (`--check` first,
+then read back after): PLNNQRWTNOoB8 "TheOneApp, Explained · Primary 5" at position **9** and PLPfEuT7l4KjI "TheOneApp, Explained" at
+position **120**, both right after the new P5 EP1 uPq6vPW_V_k (8 and 119), at the end; no other video moved (qaNS254YqrA still at 2 and 36,
+Lfl_1J8Wgjo at 7 and 118); the old video qaNS254YqrA stays live and public. P5 EP2 (held for the teacher's diagram approval) will go after
+uPq6vPW_V_k too, landing between EP1 and EP3. Chapters in the description (0:00, 0:21, 1:03, 2:01, 2:49, 3:18, 4:04, 4:26);
+`apply_chapters.py --only lLCYHCcVHpc`: 0 of 0. Checks on the final video: shot_rules ALL PASS (census and video); hold_check longest 7.75 s, 0
+over 10 s; camera_motion_check PASS; face_cover_scan no face covered; -16.1 LUFS, true peak -2.6 dBTP, 0 decode errors; ffprobe 1920,1080,60/1.
+TheOneApp PR #318 (P5 no. 3 in place, `was: 'qaNS254YqrA'`, comb 3 = the six key words; npm test: only 208, 636, 639 fail): OPEN (not merged
+here; the main session merges it). The final mp4 stays in RAM: `/dev/shm/p5ep03ex/p5ep03_ex.mp4`.
