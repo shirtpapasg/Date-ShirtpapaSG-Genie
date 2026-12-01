@@ -5,7 +5,7 @@ working on the primary 5 TheOneApp Explained episodes to replace the old ones", 
 videos". The buddies wear NO items (Pip has no goggles; the script's goggles mentions are out of date). SENSITIVE TOPIC (the script): only the
 syllabus parts, plain outlines, the ride in a plain soft micro-world (no body), no jokes and no comic sound-words near the human content, no
 rimshot / sad trombone / uh-oh anywhere (sound_cues.js), calm poses on the diagram shots.
-**LIVE: __LIVE__**
+**LIVE: https://youtu.be/AXKGsV1Oj3U** (1 Dec 2026; public now, Made for Kids; outside the daily P5 schedule, as planned; PLNNQRWTNOoB8 "TheOneApp, Explained · Primary 5" at position 9 and PLPfEuT7l4KjI "TheOneApp, Explained" at position 120, both right after the new P5 EP1 uPq6vPW_V_k and before EP3 lLCYHCcVHpc; the old P5 EP2 aAmlnce-j1s stays live and public where it is). TheOneApp PR #320 (no. 2 edited in place, `was: 'aAmlnce-j1s'`, comb 2 = the six key words): OPEN (not merged here; the main session merges it).
 Copied from `../p5ep01ex/` (the key-word shelf, the P3 Mark Sentence cards, the spot-the-mistake easel / ring / strike, the subscribe beat,
 `noitems.js`, the 60 fps `render.js`); `p5e02art.js` added after `p5e01art.js` (EP1's art is loaded for `easelP51`'s helpers only).
 Shared files used, not changed: `../transitions.js` + `../transitions_sfx.js` (style **"warp", Sparkle Warp**: the theme map's style for
@@ -81,6 +81,15 @@ the gate stills.
   whole render chunks) were re-rendered and spliced in by packet count (6900 + 1200 + 900 + 300 + 8772 = 18072 frames, `splice_fix.sh`); the
   frames either side of the spans decode identically to the first render (framemd5); then the mux and every check again. The first render is
   kept in RAM as `p5ep02_ex_v1.mp4` until the upload is done.
+
+## Result
+5:02 on YouTube (301.20 s, 1920x1080, **60 fps**, 18072 frames), 73 staged shots, 2 camera moves. Uploaded as **AXKGsV1Oj3U** (public, Made for
+Kids, the buddy thumbnail: Pip, teal burst, WILL THEY HATCH?, chip P5). Playlists (`--check` first: "would insert at position 9 (after uPq6vPW_V_k
+before lLCYHCcVHpc)" in PLNNQRWTNOoB8 and "at position 120" in PLPfEuT7l4KjI; read back after: uPq6vPW_V_k 8, AXKGsV1Oj3U 9, lLCYHCcVHpc 10,
+ZBXZveXny1k 11 / 119, 120, 121, 122; aAmlnce-j1s still at 1 and 35; no other video moved). Chapters in the description (0:00, 0:20, 1:02, 1:54,
+2:45, 3:15, 3:56, 4:17); `apply_chapters.py --only AXKGsV1Oj3U`: 0 of 0. Checks on the final video: shot_rules ALL PASS (census and video);
+hold_check longest 7.50 s, 0 over 10 s; camera_motion_check PASS; face_cover_scan no face covered; -16.1 LUFS, true peak -3.7 dBTP, 0 decode
+errors; ffprobe 1920,1080,60/1. TheOneApp PR #320 (npm test: only 208, 636, 639 fail).
 
 ## THE PRE-UPLOAD CHECKLIST (vault `Reference/Explained-Checklist.md`, copied and filled BEFORE the upload)
 Evidence: the stills (RAM `/dev/shm/p5ep02ex/`: `st1/` one per shot, `sh/` every 2 s before the render, `sh2/` offset 1 s with the bubbles laid
