@@ -188,3 +188,17 @@ final video (151 frames); `cut/cutsheet_1..6` two frames per cut), `qa/` (every 
    every old key kept: CH.reproduction, O.plantRepro, 'mix:reproduction:47', 'mix:reproduction:50', 'lab:p5-1-5c'); comb 6 = the six key words
    (same number, new title, replaced in place, no 'NB'); npm test must show only 208, 636, 639 failing; the website never deployed; the PR is not
    merged here (the main session merges it on the day the video goes public, 4 Dec).
+
+## Result
+5:01 (301.32 s, 1920x1080, **60 fps**, 18079 frames), 70 staged shots, 2 camera moves. Uploaded as **Fy8RV0Lh6n0** (https://youtu.be/Fy8RV0Lh6n0),
+**SCHEDULED**: read back after the upload: privacyStatus private, publishAt **2026-12-04T01:30:00Z** (public then; EP5 goes public 2026-12-03T01:30Z),
+madeForKids true; the buddy thumbnail (Momo, golden yellow, IN THE DARK?, chip P5). Playlists (`--check` first, then read back):
+PLNNQRWTNOoB8 "TheOneApp, Explained · Primary 5" at position **13** and PLPfEuT7l4KjI "TheOneApp, Explained" at position **124** (0-based), both
+right after the new P5 EP5 C16xqUl30dQ (12 / 123), at the end; no other video moved (uN2MKDO1gRU still at 4 and 38, live and public). Chapters in the
+description (0:00, 0:23, 1:08, 1:41, 2:24, 3:06, 3:44, 4:15); `apply_chapters.py --only Fy8RV0Lh6n0`: 0 of 0 (as EP4 / EP5). Checks on the final
+video: shot_rules ALL PASS (census and video); hold_check longest 8.0 s, 0 over 10 s; camera_motion_check PASS; face_cover_scan no face covered;
+-16.1 LUFS, true peak -3.6 dBTP, 0 decode errors; ffprobe 1920,1080,60/1; music x0.10 under both countdown rings. TheOneApp **PR #322**
+(https://github.com/shirtpapasg/TheOneApp/pull/322: P5 no. 6 in place, `was: 'uN2MKDO1gRU'`, comb 6 = the six key words; one test that pinned the
+old no. 6 moment updated to the new pick, 'P5 6 0:23'; npm test: 644 pass, 208 / 636 / 639 fail as on main, plus once the unrelated, flaky
+algebra test 12, which passes 3 of 3 alone): OPEN, not merged here (the main session merges it on 4 Dec). Vault: journal, YouTube-Upload-Kit-P5,
+Projects-and-Status, P5-new README (commit 065a8b9). The final mp4 stays in RAM: `/dev/shm/p5ep06ex/p5ep06_ex.mp4`.
