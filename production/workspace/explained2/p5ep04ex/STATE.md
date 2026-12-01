@@ -169,3 +169,15 @@ Evidence: RAM `/dev/shm/p5ep04ex/` (`sh*/` stills before the render, `v1/` + `vs
    'mix:reproduction:46', 'lab:p5-1-5d', 'lab:p5-1-6'); comb 4 = the seven key words (same number, new title); the test pinned to the old no.
    4's M-31 moment ('1:21') updated to the new entry ('2:30'); the website never deployed; the PR is not merged here (the main session merges it
    on the day the video goes public).
+
+## Result
+5:13 (312.92 s, 1920x1080, **60 fps**, 18775 frames), 69 staged shots, 2 camera moves. Uploaded as **ZBXZveXny1k** (https://youtu.be/ZBXZveXny1k),
+**SCHEDULED**: read back after the upload: privacyStatus private, publishAt **2026-12-02T01:30:00Z** (public then, the teacher's one-a-day P5
+release; EP3 went public 2026-12-01T01:30Z), madeForKids true; the buddy thumbnail (Basil, magenta, SEEDS FIRST?, chip P5). Playlists (`--check`
+first, then read back): PLNNQRWTNOoB8 "TheOneApp, Explained · Primary 5" at position **10** and PLPfEuT7l4KjI "TheOneApp, Explained" at position
+**121** (0-based), both right after the new P5 EP3 lLCYHCcVHpc, at the end; no other video moved (4eCBoyLL3OE still at 6 and 117, live and
+public). Chapters in the description (0:00, 0:22, 1:02, 1:42, 2:26, 3:21, 4:01, 4:24); `apply_chapters.py --only ZBXZveXny1k`: 0 of 0.
+Checks on the final video: shot_rules ALL PASS (census and video); hold_check longest 8.8 s, 0 over 10 s; camera_motion_check PASS;
+face_cover_scan no face covered; -16.1 LUFS, true peak -3.8 dBTP, 0 decode errors; ffprobe 1920,1080,60/1. TheOneApp PR #319 (P5 no. 4 in
+place, `was: '4eCBoyLL3OE'`, comb 4 = the seven key words; npm test: only 208, 636, 639 fail): OPEN (not merged here; the main session merges it
+on the day the video goes public). The final mp4 stays in RAM: `/dev/shm/p5ep04ex/p5ep04_ex.mp4`.
