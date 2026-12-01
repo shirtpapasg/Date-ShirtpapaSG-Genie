@@ -9,7 +9,10 @@ characteristics from its mother." -> "A young one gets its characteristics from 
 no guest (the pandas, the deer and the family are code art). The teacher (30 Nov): "continue working on the primary 5 TheOneApp Explained
 episodes to replace the old ones", then "i need a full replacement of all the primary 5 and 6 videos". The buddies wear NO items (Pip has no
 goggles; the script's goggles mentions are out of date; Momo's "magnifier up" in shot 17 is out too: her plain thinking painting).
-STATUS: see "Result" at the end.
+**LIVE: https://youtu.be/uPq6vPW_V_k** (1 Dec 2026 SGT / 30 Nov UTC; public, Made for Kids; PLNNQRWTNOoB8 "TheOneApp, Explained · Primary 5" at
+position 8 and PLPfEuT7l4KjI "TheOneApp, Explained" at position 119, both right after the last old P5 video Lfl_1J8Wgjo; the old P5 EP1
+6nN7Gq9nC_w stays live and public where it is). TheOneApp PR #317 (no. 1 edited in place, `was: '6nN7Gq9nC_w'`, comb 1 = the seven key words):
+OPEN (not merged here; the main session merges it under the teacher's standing OK).
 Copied from `../p4ep02ex/` (the key-word shelf, the P3 Mark Sentence cards, the spot-the-mistake easel / ring / strike, the cold open recipe
 with a held prop, the subscribe beat, `noitems.js`, the 60 fps `render.js`, lib.js buddy0 `o.held`); `p5e01art.js` added after `ep02art.js`.
 Shared files used, not changed: `../transitions.js` + `../transitions_sfx.js` (style **"warp", Sparkle Warp**: the theme map's style for life
@@ -179,7 +182,18 @@ items PASS; filled in BEFORE the upload.
    4eCBoyLL3OE and Lfl_1J8Wgjo at 117-118); 'after' Lfl_1J8Wgjo (the LAST old P5 video) in both; `--check`: "would insert at position 8 (after
    Lfl_1J8Wgjo before the end)" and "at position 119 (after Lfl_1J8Wgjo before the end)"; chapters in the description (8, every one at least 10 s),
    the grown-ups line after the first paragraph. Old videos untouched (6nN7Gq9nC_w stays live and public).
-19. **App: PASS (prepared; the PR is opened after the upload, with the new id).** TheOneApp P5 no. 1 edited in place (`was: '6nN7Gq9nC_w'`, nine
+19. **App: PASS (PR #317 opened after the upload, with the new id; npm test: only 208, 636, 639 fail).** TheOneApp P5 no. 1 edited in place (`was: '6nN7Gq9nC_w'`, nine
    moments, the old keys moved: O.cell, CH.reproduction, lab:p5-1-1/2/3, mix:lifecycles:66); comb 1 = the seven key words (same number, new title);
    npm test: only 208, 636, 639 may fail (519 fails until the video title is changed with the comb: checked after the edit); the website never
    deployed; the PR is not merged here (the main session merges it).
+
+## Result
+5:10 on YouTube (309.58 s, 1920x1080, **60 fps**, 18575 frames), 73 staged shots, 2 camera moves. Uploaded as **uPq6vPW_V_k** (public, Made for
+Kids, the buddy thumbnail: Basil, orange burst, MORE GUPPIES?, chip P5). Playlists (`--check` first: "would insert at position 8 (after
+Lfl_1J8Wgjo before the end)" in PLNNQRWTNOoB8 and "at position 119" in PLPfEuT7l4KjI; read back after: ... 4eCBoyLL3OE, Lfl_1J8Wgjo,
+uPq6vPW_V_k at the end of both; no other video moved; 6nN7Gq9nC_w still at 0 and 34). Why there: the brief puts the new P5 run right after the
+LAST old P5 video in each playlist that holds them, and Lfl_1J8Wgjo is the last one in both. Chapters in the description (0:00, 0:24, 1:05,
+1:48, 2:40, 3:26, 4:02, 4:21); `apply_chapters.py --only uPq6vPW_V_k`: 0 of 0. Checks on the final video: shot_rules ALL PASS (census and
+video); hold_check longest 8.25 s, 0 over 10 s; camera_motion_check PASS; face_cover_scan no face covered; -16.1 LUFS, true peak -3.3 dBTP, 0
+decode errors; ffprobe 1920,1080,60/1. The first render failed one video check (a near-duplicate cut at 171.01); fixed by re-rendering 170-180 s
+and splicing (see above); the spliced file is the one uploaded.
