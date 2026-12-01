@@ -1,18 +1,18 @@
 #!/bin/bash
-# rebuild_and_upload.sh (P5 EP1 Explained "Reproduction: Why Do Living Things Reproduce?", 30 Nov 2026): if the final video is missing from RAM
+# rebuild_and_upload.sh (P5 EP2 Explained "Human Reproduction: How Does a Human Life Begin?", 1 Dec 2026; copied from P5 EP1's): if the final video is missing from RAM
 # (/dev/shm is wiped on a container restart), rebuild it from the repo exactly as STATE.md says, STOPPING at the first failed check; then
 # re-check the video (holds, camera moves, the shot rules on the picture, loudness / true peak / decode) and upload it with upload_ex.json
-# (a NEW video, both playlists that hold the old P5 videos (PLNNQRWTNOoB8, PLPfEuT7l4KjI) right after the last old P5 video, Lfl_1J8Wgjo). Safe to re-run: the uploader skips what is already up.
+# (a NEW video, PUBLIC, both playlists (PLNNQRWTNOoB8, PLPfEuT7l4KjI) right after the new P5 EP1, uPq6vPW_V_k). Safe to re-run: the uploader skips what is already up.
 #   bash rebuild_and_upload.sh            (from anywhere)
 set -euo pipefail
-cd "$(dirname "$0")"; export NODE_PATH=$(npm root -g) PYTHONDONTWRITEBYTECODE=1; F=/dev/shm/p5ep01ex/p5ep01_ex.mp4
-mkdir -p /dev/shm/p5ep01ex/voice /dev/shm/p5ep01ex/out
+cd "$(dirname "$0")"; export NODE_PATH=$(npm root -g) PYTHONDONTWRITEBYTECODE=1; F=/dev/shm/p5ep02ex/p5ep02_ex.mp4
+mkdir -p /dev/shm/p5ep02ex/voice /dev/shm/p5ep02ex/out
 if [ ! -s "$F" ]; then
   /home/user/heart-tts/venv/bin/python make_voice.py | tail -1 | grep -q "not aligned: \[\]" || { echo "STOP: a voice line did not align"; exit 1; }
   python3 build_tl.py 1 && node dump_cues.js 1 && node song.js 1
   node ../kit/bubble_layout.js . 1 > out/bub.log 2>&1 && python3 fixbub.py
   node ../kit/shot_check.js . out/shot_census.json .1 && python3 ../qa/shot_rules.py . out/shot_census.json --basil-set basil_ > out/rules_pre.txt || { echo "STOP: shot rules failed"; tail -5 out/rules_pre.txt; exit 1; }
-  (cd .. && node qa/face_cover_scan.js p5ep01ex 1 0-$(python3 -c "import json;print(json.load(open('p5ep01ex/tl_p1.json'))['END'])") > p5ep01ex/out/fcs.txt 2>&1)
+  (cd .. && node qa/face_cover_scan.js p5ep02ex 1 0-$(python3 -c "import json;print(json.load(open('p5ep02ex/tl_p1.json'))['END'])") > p5ep02ex/out/fcs.txt 2>&1)
   grep -q "no face covered" out/fcs.txt || { echo "STOP: a face is covered"; tail -5 out/fcs.txt; exit 1; }
   rm -f out/finish.log; ./run_render.sh
   grep -q "decode errors: 0" out/finish.log || { echo "STOP: decode errors"; exit 1; }
@@ -27,4 +27,4 @@ o = subprocess.run(["ffmpeg", "-hide_banner", "-i", sys.argv[1], "-af", "ebur128
 I = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", o)[-1]); TP = float(re.findall(r"Peak:\s+(-?[\d.]+) dBFS", o)[-1]); print("loudness", I, "LUFS, true peak", TP, "dBTP")
 sys.exit(0 if abs(I + 16) <= 1 and TP <= -1.0 else 1)
 P
-cd ../../../youtube && python3 explained_upload.py ../workspace/explained2/p5ep01ex/upload_ex.json
+cd ../../../youtube && python3 explained_upload.py ../workspace/explained2/p5ep02ex/upload_ex.json

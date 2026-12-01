@@ -188,6 +188,14 @@ const P4 = {
     cuts: { flower: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#FFF3DC"/>' + '<path d="M-420 -250 Q100 -300 560 -230" stroke="#3E7A2A" stroke-width="40" fill="none" stroke-linecap="round"/><path d="M-420 -250 Q100 -300 560 -230" stroke="#6FB04A" stroke-width="24" fill="none" stroke-linecap="round"/>' + TF(-250, -268, 2.4, leaf54(120), 25) + TF(430, -236, 2.2, leaf54(110), -30) + '<path d="M180 -262 Q220 -240 210 -200" stroke="#4E8A35" stroke-width="16" fill="none" stroke-linecap="round"/>' + TF(210, -200, 4.6, flowerHang54(1.3, { grains: 3 })) + TF(660, 70, 1.5, seedsBag54(), 6) + T(900, 40, '?', 300, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
     layers: [{ cut: 'flower', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
     words: W2('SEEDS', 'FIRST?', { s1: 150, s2: 160 }) },
+  // P5 EP2 added 1 Dec (the new Explained P5 EP2, human reproduction; chip 'P5'): Pip surprised (his plain painting, no goggles: the page's
+  // noitems.js), a saturated teal burst (P5 EP1 before it is Basil on orange; P5 EP3 after it is Momo on lime), WILL THEY HATCH? (the pick's
+  // question, never the answer), Pip's tray of shop eggs under the warm desk lamp and a ?: nothing from the human diagrams
+  p5ep02ex: { buddy: 'pip', chip: 'P5',
+    bg: { c: ['#DDFBF6', '#14B8A6', '#0B4F4A'], at: [860, 430], rays: .22 },
+    cuts: { eggs: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#FFF3DC"/>' + TF(-60, 300, 1.5, lamp52(1.3, { on: 1 })) + TF(450, 310, 1.8, tray52(1.3, { warm: 1 })) + T(960, 20, '?', 280, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'eggs', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('WILL THEY', 'HATCH?', { s1: 128, s2: 170 }) },
 };
 const OUT = (ep) => `${ep}/thumb_buddy.jpg`, OLD = (ep) => `${ep}/thumb_ex.jpg`;
 // register each entry with thumb_v2.js under its folder name

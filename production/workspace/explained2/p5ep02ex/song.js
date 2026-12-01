@@ -299,6 +299,7 @@ Object.assign(P, {
   creak: (t) => { game.addMono(I.noiseSweep(.6, 300, 180, { q: 6 }), t, .08); },
   clang: (t) => { const a = I.bell(780, .4, 3.1, 3.4), b = I.bell(1240, .3, 2.6, 2.9); game.addMono(a, t, .3); game.addMono(b, t, .2); game.addMono(I.thud(160, .05), t, .3); },
   click: (t) => { game.addMono(I.rim(2.6, 33), t, .4); },
+  cluck: (t) => { [0, .13, .29].forEach((d, i) => { game.addMono(I.pop(760 - 90 * i, 61 + i), t + d, .38); game.addMono(I.woodTick(1.3 - .1 * i), t + d + .01, .14); }); },   /* P5 EP2: the hens (CLUCK!) */
   standdown: (t) => { game.addMono(I.rim(1.6, 34), t, .2); },
   whooshbig: (t) => { game.addMono(I.noiseSweep(.8, 300, 3600, { q: 1.2 }), t - .3, .3); game.addMono(I.subBoom(.8, 60, 40), t, .3); },
   rollrumble: (t) => { game.addMono(I.noiseSweep(.65, 140, 180, { q: .6, pink: true }), t, .05); for (let k = 0; k < 3; k++) game.addMono(I.rim(2.8, 900 + k), t + k * .2, .05); },
