@@ -49,3 +49,6 @@ the template `../p5ep05ex/` (copied; never edited p4ep* or other p5ep*). Shared 
 - The script's Pip line "the taugeh grew in the dark" refers to a taugeh beat the v4 cold open removed: shot 53 puts a bowl of taugeh beside Pip
   with the chip "TAUGEH: grown in the dark".
 - SEED LEAVES pops in the ride: that one ride shot keeps the shelf in (not `away`) so the pill lands visibly.
+
+## Card readers (teacher, 1 Dec; apply on resume)
+Each "Say it with me" card is read by the buddy who LEARNT that fact in the beat just before it (had it wrong, asked, or discovered it); never Heart. Re-check the four card readers against this before the render (re-voice any card whose reader changes) and record the choice per card here.
