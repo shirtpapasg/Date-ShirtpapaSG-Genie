@@ -71,7 +71,28 @@ stand-in), `page.html` (+ `adv1v2.js`, `../transitions.js`), `lib.js`, `noitems.
 `NODE_PATH=$(npm root -g)`.
 
 ## Checks (1 Dec 2026)
-CHECKS_PLACEHOLDER
+Output: `/dev/shm/adv_s1ep01/adv_s1ep01.mp4` (RAM), copied to the session scratchpad as `adventure_s1ep01.mp4` (186 MB; not committed).
+- ffprobe `h264 1920,1080,60/1, 42803 frames` (713.38 s = 11:53.4); **-16.0 LUFS integrated, true peak -1.7 dBTP, 0 decode errors**.
+- `shot_rules` on the census (`qa/shot_rules_census.txt`) and on the video (`qa/shot_rules_video.txt`): **ALL RULES PASS**: 0 cuts inside
+  lines, 0 cropped faces / bubbles / sound-words, longest declared shot 8.26 s, 2 moves (the two shrinks), every cut changes > 35 % of the
+  picture, GLITCH >= 60 px from every buddy, his eyes never covered, no frozen pose, Basil painted only, every scene opens on a WIDE / INS / CARD.
+- `hold_check` (`qa/hold_check.txt`): longest hold 8.25 s, **0 over 10 s**. `camera_motion_check` (`qa/camera_motion_check.txt`): **PASS**,
+  0 moving shots measured on the video (the two shrinks are 1.6 s dives inside a burst of sparkles; the check reads them as cuts), largest travel
+  in a still shot 78 px (single frames: the pop-ins).
+- `face_cover_scan` (0-713.3 s, `qa/face_cover_scan_page.txt`): **no face covered**. Every line under 8 s (longest 6.29 s, c05).
+- **Looked at:** stills every 1 s before the render (two passes, 714 frames) and every 1 s of the rendered video (`/dev/shm/adv_s1ep01/vs2/`).
+  Fixed after looking: Momo's sunflower box over her face (c10: she stands beside it); Pip's clipboard over his chin (moved down, smaller);
+  the ride's glow and air bubbles too faint (stronger glow, bigger bubbles); the food-star and FOOD = ENERGY came in late (now from the line);
+  the robot dog's batteries line had no picture (a caption and the toy sitting / standing); the EXTINCT card, the exam card and the blooper
+  sticker grew from small (read as push-ins: now fade in); GLITCH cut by the frame edge in four shots; GLITCH too near Basil in five shots;
+  the pick 2 / pick 3 score badge bump covering a chip face for one frame (gentler bump).
+- **Fixed after the first render's checks** (re-rendered only the changed spans, spliced, the rest checked frame-identical by framemd5):
+  the mix had silent NaN from 5:10 to the end (two sound cues, `softwhoo` and `flap`, were sent without a value: the synth's pan became NaN;
+  now each passes its value), so the whole audio was re-mixed; the ride's first minute held 11.5 s without a clear change (Momo's close-up and
+  the food-star are now close shots); four full-frame cards read as camera moves (fade-ins now); 17 cuts changed too little of the picture
+  (close-ups inside the storeroom and both rides now have their own nearer, blurred backgrounds; the pick-4 cards their own board; the money
+  plant its own spotlight insert).
+- Not done here (the main session's job): the Explained-Checklist, a thumbnail, the review page, the upload.
 
 ## Shots (192 staged shots; cuts only in the gaps between lines; 2 camera moves)
 | # | Start | Kind | Scene | What |

@@ -250,11 +250,11 @@ STAGED-SHOT CHECK: 192 shots, 191 cuts, 153 voiced lines, 7516 samples, END 713.
   ok   54 MED   glitch                 -> 55 CU    glitch+proud            picture change 49 %
   ok   55 CU    glitch+proud           -> 56 CU    pip                     picture change 73 %
   ok   56 CU    pip                    -> 57 INS   biscuits                picture change 99 %
-  FAIL 57 INS   biscuits               -> 58 CU    momo+biscuits           picture change 32 %
+  ok   57 INS   biscuits               -> 58 CU    momo+biscuits           picture change 83 %
   ok   58 CU    momo+biscuits          -> 59 CARD  clock                   picture change 100 %
   ok   59 CARD  clock                  -> 60 INS   storeroom               picture change 99 %
-  FAIL 60 INS   storeroom              -> 61 CU    momo                    picture change 29 %
-  FAIL 61 CU    momo                   -> 62 MED   glitch+rule3            picture change 34 %
+  ok   60 INS   storeroom              -> 61 CU    momo                    picture change 86 %
+  ok   61 CU    momo                   -> 62 MED   glitch+rule3            picture change 86 %
   ok   62 MED   glitch+rule3           -> 63 WIDE  board                   picture change 97 %
   ok   63 WIDE  board                  -> 64 MED   card1+glitch            picture change 39 %
   ok   64 MED   card1+glitch           -> 65 MED   card2+basil             picture change 42 %
@@ -273,14 +273,14 @@ STAGED-SHOT CHECK: 192 shots, 191 cuts, 153 voiced lines, 7516 samples, END 713.
   ok   77 CU    basil+deflate          -> 78 WIDE  trio+glitch+sunflower+sparkle  picture change 89 %
   ok   78 WIDE  trio+glitch+sunflower+sparkle -> 79 MOVE  shrink-in               picture change 3 %
   ok   79 MOVE  shrink-in              -> 80 WIDE  leaf-inside+trio+glitch  picture change 0 %
-  ok   80 WIDE  leaf-inside+trio+glitch -> 81 CU    light-shafts+momo       picture change 35 %
-  ok   81 CU    light-shafts+momo      -> 82 INS   glow+food-star          picture change 87 %
+  ok   80 WIDE  leaf-inside+trio+glitch -> 81 CU    light-shafts+momo       picture change 71 %
+  ok   81 CU    light-shafts+momo      -> 82 INS   glow+food-star          picture change 91 %
   ok   82 INS   glow+food-star         -> 83 CARD  word-food               picture change 89 %
-  ok   83 CARD  word-food              -> 84 CU    glitch                  picture change 37 %
-  FAIL 84 CU    glitch                 -> 85 WIDE  cloud+trio+glitch       picture change 35 %
-  FAIL 85 WIDE  cloud+trio+glitch      -> 86 MED   pip                     picture change 20 %
-  FAIL 86 MED   pip                    -> 87 INS   air-bubbles             picture change 18 %
-  FAIL 87 INS   air-bubbles            -> 88 WIDE  glow-returns+trio+glitch  picture change 23 %
+  ok   83 CARD  word-food              -> 84 CU    glitch                  picture change 79 %
+  ok   84 CU    glitch                 -> 85 WIDE  cloud+trio+glitch       picture change 88 %
+  ok   85 WIDE  cloud+trio+glitch      -> 86 MED   pip                     picture change 54 %
+  ok   86 MED   pip                    -> 87 INS   air-bubbles             picture change 97 %
+  ok   87 INS   air-bubbles            -> 88 WIDE  glow-returns+trio+glitch  picture change 96 %
   ok   88 WIDE  glow-returns+trio+glitch -> 89 INS   pop-back                picture change 4 %
   ok   89 INS   pop-back               -> 90 CARD  pp                      picture change 100 %
   ok   90 CARD  pp                     -> 91 INS   think-beans             picture change 99 %
@@ -313,16 +313,16 @@ STAGED-SHOT CHECK: 192 shots, 191 cuts, 153 voiced lines, 7516 samples, END 713.
   ok   117 CARD  lock                   -> 118 WIDE  trio+glitch+mimosa+sparkle  picture change 97 %
   ok   118 WIDE  trio+glitch+mimosa+sparkle -> 119 MOVE  shrink-in               picture change 8 %
   ok   119 MOVE  shrink-in              -> 120 WIDE  mimosa-leaf+trio+glitch  picture change 2 %
-  FAIL 120 WIDE  mimosa-leaf+trio+glitch -> 121 CU    basil+leaflet           picture change 30 %
-  FAIL 121 CU    basil+leaflet          -> 122 WIDE  leaflets-fold+trio+glitch  picture change 33 %
-  FAIL 122 WIDE  leaflets-fold+trio+glitch -> 123 CU    momo                    picture change 34 %
+  ok   120 WIDE  mimosa-leaf+trio+glitch -> 121 CU    basil+leaflet           picture change 85 %
+  ok   121 CU    basil+leaflet          -> 122 WIDE  leaflets-fold+trio+glitch  picture change 85 %
+  ok   122 WIDE  leaflets-fold+trio+glitch -> 123 CU    momo                    picture change 70 %
   ok   123 CU    momo                   -> 124 INS   mimosa-trace            picture change 98 %
   ok   124 INS   mimosa-trace           -> 125 CU    pip                     picture change 98 %
-  FAIL 125 CU    pip                    -> 126 CARD  word-respond            picture change 27 %
-  FAIL 126 CARD  word-respond           -> 127 WIDE  waiting+trio+glitch     picture change 30 %
-  FAIL 127 WIDE  waiting+trio+glitch    -> 128 CU    glitch+counting         picture change 25 %
-  FAIL 128 CU    glitch+counting        -> 129 WIDE  leaflets-open+trio+glitch  picture change 20 %
-  FAIL 129 WIDE  leaflets-open+trio+glitch -> 130 CU    momo                    picture change 27 %
+  ok   125 CU    pip                    -> 126 CARD  word-respond            picture change 98 %
+  ok   126 CARD  word-respond           -> 127 WIDE  waiting+trio+glitch     picture change 99 %
+  ok   127 WIDE  waiting+trio+glitch    -> 128 CU    glitch+counting         picture change 72 %
+  ok   128 CU    glitch+counting        -> 129 WIDE  leaflets-open+trio+glitch  picture change 68 %
+  ok   129 WIDE  leaflets-open+trio+glitch -> 130 CU    momo                    picture change 78 %
   ok   130 CU    momo                   -> 131 INS   card3-answer3           picture change 98 %
   ok   131 INS   card3-answer3          -> 132 INS   pop-back                picture change 98 %
   ok   132 INS   pop-back               -> 133 INS   window-plant+pip        picture change 84 %
@@ -356,8 +356,8 @@ STAGED-SHOT CHECK: 192 shots, 191 cuts, 153 voiced lines, 7516 samples, END 713.
   ok   160 CARD  clock                  -> 161 CU    basil                   picture change 100 %
   ok   161 CU    basil                  -> 162 MED   glitch+toydog           picture change 59 %
   ok   162 MED   glitch+toydog          -> 163 WIDE  trio+you-pick           picture change 98 %
-  FAIL 163 WIDE  trio+you-pick          -> 164 WIDE  board4                  picture change 21 %
-  ok   164 WIDE  board4                 -> 165 MED   trio+you                picture change 46 %
+  ok   163 WIDE  trio+you-pick          -> 164 WIDE  board4                  picture change 97 %
+  ok   164 WIDE  board4                 -> 165 MED   trio+you                picture change 97 %
   ok   165 MED   trio+you               -> 166 CARD  lock                    picture change 39 %
   ok   166 CARD  lock                   -> 167 INS   checklist+pip           picture change 98 %
   ok   167 INS   checklist+pip          -> 168 INS   bowl-full               picture change 96 %
@@ -368,8 +368,8 @@ STAGED-SHOT CHECK: 192 shots, 191 cuts, 153 voiced lines, 7516 samples, END 713.
   ok   172 CARD  word-nonliving         -> 173 MED   glitch+methods          picture change 79 %
   ok   173 MED   glitch+methods         -> 174 WIDE  trio+glitch+truck+loading  picture change 71 %
   ok   174 WIDE  trio+glitch+truck+loading -> 175 INS   glitch+last-box         picture change 76 %
-  FAIL 175 INS   glitch+last-box        -> 176 INS   money-plant+glitch      picture change 20 %
-  ok   176 INS   money-plant+glitch     -> 177 MED   lim+money-plant         picture change 67 %
+  ok   175 INS   glitch+last-box        -> 176 INS   money-plant+glitch      picture change 97 %
+  ok   176 INS   money-plant+glitch     -> 177 MED   lim+money-plant         picture change 98 %
   ok   177 MED   lim+money-plant        -> 178 CU    glitch+droop            picture change 62 %
   ok   178 CU    glitch+droop           -> 179 MED   lim+glitch+truck        picture change 62 %
   ok   179 MED   lim+glitch+truck       -> 180 WIDE  voiddeck-sun+sunflowers  picture change 69 %
@@ -400,7 +400,7 @@ STAGED-SHOT CHECK: 192 shots, 191 cuts, 153 voiced lines, 7516 samples, END 713.
   close-up shot 43: headroom 15.0-26.9 % of the height (target about 8-12 %)
   close-up shot 55: headroom 17.8-20.5 % of the height (target about 8-12 %)
   close-up shot 56: headroom 10.4-27.0 % of the height (target about 8-12 %)
-  close-up shot 58: headroom 15.1-30.2 % of the height (target about 8-12 %)
+  close-up shot 58: headroom 14.9-30.1 % of the height (target about 8-12 %)
   close-up shot 61: headroom 10.7-26.2 % of the height (target about 8-12 %)
   close-up shot 76: headroom 19.4-33.0 % of the height (target about 8-12 %)
   close-up shot 77: headroom 15.4-28.8 % of the height (target about 8-12 %)
@@ -590,22 +590,5 @@ STAGED-SHOT CHECK: 192 shots, 191 cuts, 153 voiced lines, 7516 samples, END 713.
   ok   blooper: opens on shot 188 INS
   ok   sting: opens on shot 192 WIDE
 
-SUMMARY: FAILS: (ii) 17
+SUMMARY: ALL RULES PASS
   cuts inside lines: 0 · cropped faces/hats/bubbles/sound-words: 0 runs · longest shot 8.26 s · moves 2
-  (ii) shot 58 at 217.34: only 32 % of the picture changes at the cut
-  (ii) shot 61 at 225.98: only 29 % of the picture changes at the cut
-  (ii) shot 62 at 228.31: only 34 % of the picture changes at the cut
-  (ii) shot 85 at 310.20: only 35 % of the picture changes at the cut
-  (ii) shot 86 at 311.49: only 20 % of the picture changes at the cut
-  (ii) shot 87 at 315.13: only 18 % of the picture changes at the cut
-  (ii) shot 88 at 320.31: only 23 % of the picture changes at the cut
-  (ii) shot 121 at 444.48: only 30 % of the picture changes at the cut
-  (ii) shot 122 at 445.55: only 33 % of the picture changes at the cut
-  (ii) shot 123 at 447.41: only 34 % of the picture changes at the cut
-  (ii) shot 126 at 455.38: only 27 % of the picture changes at the cut
-  (ii) shot 127 at 460.77: only 30 % of the picture changes at the cut
-  (ii) shot 128 at 464.12: only 25 % of the picture changes at the cut
-  (ii) shot 129 at 466.97: only 20 % of the picture changes at the cut
-  (ii) shot 130 at 468.43: only 27 % of the picture changes at the cut
-  (ii) shot 164 at 597.94: only 21 % of the picture changes at the cut
-  (ii) shot 176 at 645.32: only 20 % of the picture changes at the cut
