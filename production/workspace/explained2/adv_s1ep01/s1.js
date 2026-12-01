@@ -266,5 +266,5 @@ const SH_A1 = () => [
   { t0: CB("a142"), kind: "INS", subj: ["biscuits"], scene: "pp1", label: "INSERT: a plate of biscuits on top of a plant box (GLITCH: Biscuits!)",
     render: (t) => storeroom(t, { door: .6 }) + TF(760, 1060, 2.4, boxC(t, { label: "NON-LIVING", tape: 1, plant: "sun" })) + TF(760, 1060 - 2.4 * 192, 2.0, biscuitPlate()) + g3(t, 1500, 1060, 480, { flip: true, poses: [[0, "up"]], faces: [[0, "proud"]] }) },
   { t0: CB("a143"), kind: "CU", subj: ["momo", "biscuits"], scene: "pp1", label: "CLOSE-UP: Momo eyes the biscuits, then shakes her head: Snack break? ...No. Not now, Momo.",
-    render: (t) => storeroom(t, { door: .6 }) + stageCast("momo", 600, 1420, 1100, t, { look: 6, poses: [[0, "pointing"], [LA("a143") + 1.5, "arms_crossed"]] }) + TF(1400, 1040, 2.2, biscuitPlate()) },
+    render: (t) => storeCU(t, { door: 1 }, 400, 600, 2.0) + stageCast("momo", 1300, 1420, 1100, t, { flip: true, look: -6, poses: [[0, "pointing"], [LA("a143") + 1.5, "arms_crossed"]] }) + TF(480, 1040, 2.2, biscuitPlate()) },
 ];

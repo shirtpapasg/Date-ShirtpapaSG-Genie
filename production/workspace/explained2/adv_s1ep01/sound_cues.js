@@ -47,18 +47,18 @@ window.CUES = (() => { const ev = [], E = (t, k, v) => { if (isFinite(t)) ev.pus
   E(mk("glug") + .1, "glug", 0); E(mk("glug") + .35, "glug", 1);
   E(mk("trom1") + .1, "sadtrombone"); E(mk("twink") - .2, "sparkle");
   { const c = TRX.cue("shrink", "warp", MK("shrinkmove1")); E(c.t, c.k); }
-  E(LT("a2s3") + .5, "sparkle"); E(LT("a2s4") + 1.5, "term"); E(LT("a217") + .2, "uhoh"); E(mk("dim") + .1, "softwhoo"); E(mk("bubbles") - .5, "plip"); E(mk("bubbles") + .4, "plip"); E(mk("bubbles") + 1.3, "plip");
+  E(LT("a2s3") + .5, "sparkle"); E(LT("a2s4") + 1.5, "term"); E(LT("a217") + .2, "uhoh"); E(mk("dim") + .1, "softwhoo", 1); E(mk("bubbles") - .5, "plip"); E(mk("bubbles") + .4, "plip"); E(mk("bubbles") + 1.3, "plip");
   { const c = TRX.cue("pop", "warp", MK("popmove1")); E(c.t, c.k); }
   E(S.pp2.t0, "whoosh"); think(mk("think2")); E(mk("ding2") + .1, "coin"); E(mk("coin2") + .05, "coin"); E(mk("coin2") + .3, "levelup");
   E(mk("bzzt2") + .05, "bzzt"); E(mk("log2") + .1, "upgrade");
   E(mk("crunch") + .2, "snap"); E(LB("a237") + .05, "whoosh"); E(LB("a237"), "servo");
   // ---- Act break 2
-  E(mk("clk3") + .2, "clocktick"); E(mk("clk3") + .8, "clocktick"); E(mk("fwip") + .05, "flap"); E(mk("r4") - .2, "tagpop", 0); E(mk("r5") - .2, "tagpop", 1);
+  E(mk("clk3") + .2, "clocktick"); E(mk("clk3") + .8, "clocktick"); E(mk("fwip") + .05, "flap", 0); E(mk("r4") - .2, "tagpop", 0); E(mk("r5") - .2, "tagpop", 1);
   // ---- Act 3
   E(mk("pk3"), "coin"); ring(mk("ring3"), mk("bell3") - mk("ring3")); E(mk("bell3"), "bell"); E(mk("bell3") + .05, "stamp");
   E(LT("a3n1") + .8, "sparkle"); { const c = TRX.cue("shrink", "warp", MK("shrinkmove2")); E(c.t, c.k); }
-  E(mk("boop") + .15, "bonk"); [0, .55, 1.1].forEach((d) => E(mk("fwip3") + d, "flap")); E(mk("kwResp") - .1, "term");
-  E(mk("wait3") + .3, "clocktick"); E(mk("wait3") + 1.2, "tick"); E(mk("wait3") + 1.8, "tick"); E(mk("wait3") + 3.6, "tick"); E(mk("wait3") + 5.0, "tick"); E(mk("fwoop") + .3, "flap"); E(mk("fwoop") + .4, "sparkle");
+  E(mk("boop") + .15, "bonk"); [0, .55, 1.1].forEach((d, i) => E(mk("fwip3") + d, "flap", i)); E(mk("kwResp") - .1, "term");
+  E(mk("wait3") + .3, "clocktick"); E(mk("wait3") + 1.2, "tick"); E(mk("wait3") + 1.8, "tick"); E(mk("wait3") + 3.6, "tick"); E(mk("wait3") + 5.0, "tick"); E(mk("fwoop") + .3, "flap", 3); E(mk("fwoop") + .4, "sparkle");
   E(mk("coin3") + .05, "coin"); E(mk("coin3") + .3, "levelup"); { const c = TRX.cue("pop", "warp", MK("popmove2")); E(c.t, c.k); }
   E(mk("shing") + .05, "shing"); E(mk("clap") + .02, "snap"); E(mk("clap") + .35, "servo"); E(mk("rim2") + .02, "rimshot"); E(mk("pat2") + .3, "pat");
   E(mk("lapse") + 1.0, "softpop", 0); E(mk("lapse") + 1.7, "softpop", 2); E(mk("kwRepro") - .1, "term"); E(mk("spores") - .1, "tagpop", 0); E(mk("turn") - .3, "paper"); E(mk("crack") + .1, "snap");

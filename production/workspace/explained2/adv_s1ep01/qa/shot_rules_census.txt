@@ -80,7 +80,7 @@ STAGED-SHOT CHECK: 192 shots, 191 cuts, 153 voiced lines, 7516 samples, END 713.
   ok   shot 78 WIDE : gap a215 ends 284.74 | cut 286.09 | a216 starts 286.44
   ok   shot 79 MOVE : gap a216 ends 289.88 | cut 290.15 | a2s1 starts 292.16
   ok   shot 80 WIDE : gap a216 ends 289.88 | cut 291.75 | a2s1 starts 292.16
-  ok   shot 81 INS  : gap a2s1 ends 294.19 | cut 294.56 | a2s2 starts 294.91
+  ok   shot 81 CU   : gap a2s1 ends 294.19 | cut 294.56 | a2s2 starts 294.91
   ok   shot 82 INS  : gap a2s2 ends 297.22 | cut 297.70 | a2s3 starts 298.05
   ok   shot 83 CARD : gap a2s3 ends 301.80 | cut 302.17 | a2s4 starts 302.52
   ok   shot 84 CU   : gap a2s4 ends 306.77 | cut 307.13 | a217 starts 307.48
@@ -273,8 +273,8 @@ STAGED-SHOT CHECK: 192 shots, 191 cuts, 153 voiced lines, 7516 samples, END 713.
   ok   77 CU    basil+deflate          -> 78 WIDE  trio+glitch+sunflower+sparkle
   ok   78 WIDE  trio+glitch+sunflower+sparkle -> 79 MOVE  shrink-in             
   ok   79 MOVE  shrink-in              -> 80 WIDE  leaf-inside+trio+glitch
-  ok   80 WIDE  leaf-inside+trio+glitch -> 81 INS   light-shafts+momo     
-  ok   81 INS   light-shafts+momo      -> 82 INS   glow+food-star        
+  ok   80 WIDE  leaf-inside+trio+glitch -> 81 CU    light-shafts+momo     
+  ok   81 CU    light-shafts+momo      -> 82 INS   glow+food-star        
   ok   82 INS   glow+food-star         -> 83 CARD  word-food             
   ok   83 CARD  word-food              -> 84 CU    glitch                
   ok   84 CU    glitch                 -> 85 WIDE  cloud+trio+glitch     
@@ -400,10 +400,11 @@ STAGED-SHOT CHECK: 192 shots, 191 cuts, 153 voiced lines, 7516 samples, END 713.
   close-up shot 43: headroom 15.0-26.9 % of the height (target about 8-12 %)
   close-up shot 55: headroom 17.8-20.5 % of the height (target about 8-12 %)
   close-up shot 56: headroom 10.4-27.0 % of the height (target about 8-12 %)
-  close-up shot 58: headroom 15.1-30.2 % of the height (target about 8-12 %)
+  close-up shot 58: headroom 14.9-30.1 % of the height (target about 8-12 %)
   close-up shot 61: headroom 10.7-26.2 % of the height (target about 8-12 %)
   close-up shot 76: headroom 19.4-33.0 % of the height (target about 8-12 %)
   close-up shot 77: headroom 15.4-28.8 % of the height (target about 8-12 %)
+  close-up shot 81: headroom 16.9-31.5 % of the height (target about 8-12 %)
   close-up shot 84: headroom 22.6-25.1 % of the height (target about 8-12 %)
   close-up shot 97: headroom 16.9-34.5 % of the height (target about 8-12 %)
   close-up shot 100: headroom 10.9-24.0 % of the height (target about 8-12 %)

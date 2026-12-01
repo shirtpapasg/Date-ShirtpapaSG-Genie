@@ -53,31 +53,31 @@ const SH_A3 = () => [
   { t0: MK("shrinkmove2") + TRX.dur(TRS, "shrink"), kind: "WIDE", subj: ["mimosa-leaf", "trio", "glitch"], scene: "ride2", label: "WIDE (the ride): the trio and GLITCH on the mimosa leaf, the leaflets like green walls: Don't touch anything.",
     render: (t) => rideMimWide(t, { pp: [[0, "pointing"]], mp: [[0, "surprised"]] }) },
   { t0: CB("a3n3"), kind: "CU", subj: ["basil", "leaflet"], scene: "ride2", label: "CLOSE-UP: Basil pokes a leaflet (BOOP.): What, this?",
-    render: (t) => mimWorld(t, {}) + `<rect width="1920" height="1080" fill="#fff" opacity=".1"/>` + TF(1340, 1000, 1, `<g transform="rotate(${n2(-70 + 3 * Math.sin(t * 2) - 8 * pulse(t, MK("boop") + .1, .02, .4))})"><path d="M0 0 C 200 -160 640 -150 760 0 C 640 150 200 160 0 0 Z" fill="#7ED46F" stroke="#2E8A44" stroke-width="9"/><path d="M0 0 L720 0" stroke="#2E8A44" stroke-width="7"/></g>`)
+    render: (t) => mimCU(t, {}, 500, 760) + `<rect width="1920" height="1080" fill="#fff" opacity=".1"/>` + TF(1340, 1000, 1, `<g transform="rotate(${n2(-70 + 3 * Math.sin(t * 2) - 8 * pulse(t, MK("boop") + .1, .02, .4))})"><path d="M0 0 C 200 -160 640 -150 760 0 C 640 150 200 160 0 0 Z" fill="#7ED46F" stroke="#2E8A44" stroke-width="9"/><path d="M0 0 L720 0" stroke="#2E8A44" stroke-width="7"/></g>`)
       + stageCast("basil", 700, 1420, 1100, t, { look: 4, poses: [[0, "sit"], [LA("a3n3") - .1, "pointing"]] }) + SFX(t, MK("boop") + .15, 1160, 300, "BOOP.", { size: 72 }) },
   { t0: MK("fwip3") - .05, kind: "WIDE", subj: ["leaflets-fold", "trio", "glitch"], scene: "ride2", label: "WIDE: the leaflets fold inwards one by one and close over them like a green roof (FWIP! FWIP! FWIP!)",
     render: (t) => { const f = MIMF()(t), d = clamp((t - MK("fwip3")) / 2); return rideMimWide(t, { fold: f, dark: d, mp: [[0, "surprised"]], pp: [[0, "surprised"]], bp: [[0, "worried"]], gface: "surprised" })
       + [0, .55, 1.1].map((dd, i) => SFX(t, MK("fwip3") + dd, [420, 1500, 960][i], [300, 260, 180][i], "FWIP!", { size: 76, d: .6, rot: [-6, 6, -2][i] })).join(""); } },
   { t0: CB("a3n4"), kind: "CU", subj: ["momo"], scene: "ride2", label: "CLOSE-UP: Momo, surprised, under the green roof: We're trapped!",
-    render: (t) => mimWorld(t, { fold: () => 1, dark: 1 }) + stageCast("momo", 640, 1420, 1100, t, { look: 3, poses: [[0, "surprised"]] }) },
+    render: (t) => mimCU(t, { fold: () => 1, dark: 1 }, 1300, 700) + stageCast("momo", 640, 1420, 1100, t, { look: 3, poses: [[0, "surprised"]] }) },
   { t0: CB("a309"), kind: "INS", subj: ["mimosa-trace"], scene: "ride2", label: "INSERT: a red trace on the folded leaflets: The mimosa folds its leaves to protect itself from harm.",
     render: (t) => { const L = LA("a309"); return insP(t, TF(960, 560, 3.2, mimFrond(220, -10, 1, 3.2, true)) + TF(960, 560, 3.2, `<g transform="rotate(-10)">${redTrace("M20 0 L200 0", clamp((t - L - .3) / 1), 12, 3.2)}</g>`)
       + chipIn(t, L + 1.0, 960, 200, "THE LEAFLETS FOLD", 52, "#fff", INK4) + chipIn(t, L + 2.2, 960, 900, "TO PROTECT ITSELF FROM HARM", 50, P.leafDeep, "#fff"), { c0: "#EEFBEF", c1: "#C2E8C8" }); } },
   { t0: CB("a3n5"), kind: "CU", subj: ["pip"], scene: "ride2", label: "CLOSE-UP: Pip, worried: So how do we get out?",
-    render: (t) => mimWorld(t, { fold: () => 1, dark: 1 }) + stageCast("pip", 1240, 1420, 1080, t, { flip: true, look: -3, poses: [[0, "thinking"]] }) },
+    render: (t) => mimCU(t, { fold: () => 1, dark: 1 }, 600, 700) + stageCast("pip", 1240, 1420, 1080, t, { flip: true, look: -3, poses: [[0, "thinking"]] }) },
   { t0: CB("a310"), kind: "CARD", subj: ["word-respond"], scene: "ride2", label: "CARD: the word card RESPOND TO CHANGES (Living things respond to changes. And the leaves re-open after a few minutes.)",
-    render: (t) => mimWorld(t, { fold: () => 1, dark: 1 }) + wordCard(t, MK("kwResp") - .15, "RESPOND TO CHANGES", { size: 120, y: 470 }) + chipIn(t, LA("a310") + 2.6, 960, 820, "THE LEAVES RE-OPEN AFTER A FEW MINUTES", 46, P.leafDeep, "#fff") },
+    render: (t) => insP(t, TF(960, 900, 2.6, mimFrond(220, -10, 1, 2.6, true)) + wordCard(t, CB("a310") + .02, "RESPOND TO CHANGES", { size: 120, y: 420 }), { c0: "#EEFBEF", c1: "#9FDCAA" }) + chipIn(t, LA("a310") + 2.6, 960, 820, "THE LEAVES RE-OPEN AFTER A FEW MINUTES", 46, P.leafDeep, "#fff") },
   // ---- MUSIC ONLY (about 6 s, no words): they wait
   { t0: MK("wait3") - .05, kind: "WIDE", subj: ["waiting", "trio", "glitch"], scene: "ride2", label: "WIDE (MUSIC ONLY): they wait under the green roof: Momo taps her foot, Basil whistles, GLITCH counts 1...; A FEW MINUTES LATER (TICK-TOCK)",
     render: (t) => { const w = MK("wait3"); return rideMimWide(t, { fold: () => 1, dark: 1, mo: { jump: [0, 1, 2, 3, 4].map((i) => [w + .2 + i * .6, 8]) }, mp: [[0, "arms_crossed"]], bp: [[0, "sit"]], gpose: "idle", ghead: "1..." })
       + [0, 1, 2].map((i) => { const u = ((t - w) * .7 + i / 3) % 1; return t < w ? "" : `<text x="${n2(1150 + 60 * u + 20 * Math.sin(u * 9))}" y="${n2(700 - 200 * u)}" font-family="Fredoka" font-weight="700" font-size="${n2(44 + 20 * u)}" fill="#FFF2A8" stroke="${INK4}" stroke-width="7" paint-order="stroke" opacity="${n2(Math.sin(Math.PI * u))}">♪</text>`; }).join("")
       + laterCap(t, w + .3, "A FEW MINUTES LATER") + SFX(t, w + 1.2, 420, 420, "TICK-TOCK", { size: 66, d: 1.4 }); } },
   { t0: MK("wait3") + 3.3, kind: "CU", subj: ["glitch", "counting"], scene: "ride2", label: "CLOSE-UP (MUSIC ONLY): GLITCH counts on his screen: 2... 3...",
-    render: (t) => { const w = MK("wait3") + 3.3; return mimWorld(t, { fold: () => 1, dark: 1 }) + g3(t, 1180, 1060, 700, { flip: true, poses: [[0, "idle"]], faces: [[0, "happy"]], head: t < w + 1.4 ? "2..." : "3..." }) + SFX(t, w + .3, 500, 380, "TICK...", { size: 60 }) + SFX(t, w + 1.7, 560, 640, "TOCK...", { size: 60, rot: 6 }); } },
+    render: (t) => { const w = MK("wait3") + 3.3; return mimCU(t, { fold: () => 1, dark: 1 }, 500, 700) + g3(t, 1180, 1060, 700, { flip: true, poses: [[0, "idle"]], faces: [[0, "happy"]], head: t < w + 1.4 ? "2..." : "3..." }) + SFX(t, w + .3, 500, 380, "TICK...", { size: 60 }) + SFX(t, w + 1.7, 560, 640, "TOCK...", { size: 60, rot: 6 }); } },
   { t0: MK("fwoop") - .05, kind: "WIDE", subj: ["leaflets-open", "trio", "glitch"], scene: "ride2", label: "WIDE: the leaflets open; sunlight floods in (FWOOP!)",
     render: (t) => { const f = MIMF()(t), d = 1 - clamp((t - MK("fwoop")) / 1); return rideMimWide(t, { fold: f, dark: d, mp: [[0, "surprised"]], pp: [[0, "surprised"]], bp: [[0, "surprised"]], gface: "surprised" }) + `<rect width="1920" height="1080" fill="#FFF6C8" opacity="${n2(.25 * pulse(t, MK("fwoop") + .5, .2, 1.2))}"/>` + SFX(t, MK("fwoop") + .3, 1500, 300, "FWOOP!", { size: 92 }); } },
   { t0: CB("a308"), kind: "CU", subj: ["momo"], scene: "ride2", label: "CLOSE-UP: Momo, cheer: It opened again! It's not broken!",
-    render: (t) => mimWorld(t, {}) + stageCast("momo", 680, 1420, 1100, t, { look: 3, poses: [[0, "cheer"], [LB("a308") + .6, "sit"]], achieved: true }) },
+    render: (t) => mimCU(t, {}, 1400, 700) + stageCast("momo", 680, 1420, 1100, t, { look: 3, poses: [[0, "cheer"], [LB("a308") + .6, "sit"]], achieved: true }) },
   { t0: CB("a311"), kind: "INS", subj: ["card3-answer3"], scene: "ride2", label: "INSERT: card 3; score: YOU and Pip +1 (DING!): Card three!",
     render: (t) => bg("stage") + TF(330, 470, .5, pkCard(t, 1, PICK3.L[0], PICK3.ic[0](t), { id: "c" })) + TF(330, 850, .5, pkCard(t, 2, PICK3.L[1], PICK3.ic[1](t), { id: "c" })) + TF(1100, 600, 1.15, pkCard(t, 3, PICK3.L[2], PICK3.ic[2](t), { glow: .9, stamp: MK("coin3"), id: "c" })) + SFX(t, MK("coin3") + .05, 1700, 300, "DING!", { size: 84 }) },
   // ---- POP! back (not a camera move): full size, by the mimosa
@@ -131,7 +131,7 @@ const SH_A3 = () => [
       : TF(960, 560, 1.15 * (t < tn + .25 ? Math.max(.05, Math.abs(Math.cos((t - tn) / .25 * Math.PI))) : 1), bookPage(t, t < tn + .125 ? "cat" : "hen", clamp((t - MK("crack") + .5) / 1.2))) + chipIn(t, tn + .4, 960, 980, "EGGS", 52, "#E36A12", "#fff"))
       + SFX(t, MK("crack") + .1, 1620, 600, "CRACK!", { size: 80 }), { c0: "#FFF4E0", c1: "#F5D3A8" }); } },
   { t0: CB("a334"), kind: "INS", subj: ["extinct"], scene: "a3", label: "INSERT: a museum sign with a dodo outline: EXTINCT (Living things that cannot survive become extinct. That means they all die out.)",
-    render: (t) => insP(t, TF(960, 560, 1.15 * spring(t, CB("a334") + .05, .45), extinctSign()), { c0: "#EDEAF2", c1: "#C9C2D8" }) },
+    render: (t) => insP(t, OP(ramp(t, CB("a334") + .02, .3), TF(960, 560, 1.15, extinctSign())), { c0: "#EDEAF2", c1: "#C9C2D8" }) },
   { t0: CB("a335"), kind: "CU", subj: ["pip"], scene: "a3", label: "CLOSE-UP: Pip, thinking: That's why reproducing is so important.",
     render: (t) => buCU(t, "pip", { side: "L", set: "gd", poses: [[0, "thinking"]], so: { plants: false } }) },
   { t0: CB("a336"), kind: "MED", subj: ["glitch", "surprised"], scene: "a3b", label: "MEDIUM: GLITCH, surprised: So seeds are living things too! Not stones!",
@@ -139,7 +139,7 @@ const SH_A3 = () => [
   { t0: CB("a337"), kind: "CARD", subj: ["three-words"], scene: "a3", label: "CARD: the three words with icons: GROW · RESPOND TO CHANGES · REPRODUCE",
     render: (t) => insP(t, TF(960, 580, 1, threeWords(t, [MK("w3a") - .1, MK("w3b") - .1, MK("w3c") - .1])) + chipIn(t, LA("a337") - .1, 960, 140, "LIVING THINGS...", 56, P.leafDeep, "#fff"), { c0: "#EEFBEF", c1: "#9FDCAA" }) },
   { t0: MK("bzzt3") - .05, kind: "CU", subj: ["glitch-screen"], scene: "a3", label: "CLOSE-UP: GLITCH's screen (BZZT!): Updating! Lesson stored!",
-    render: (t) => gCU(t, { side: "R", set: "gd", x: 1180, h: 900, y: 1180, g: { bzzt: MK("bzzt3"), faces: [[0, "happy"]] } }) + SFX(t, MK("bzzt3") + .05, 520, 420, "BZZT!", { size: 96 }) },
+    render: (t) => gCU(t, { side: "R", set: "gd", x: 1180, h: 720, y: 1080, g: { bzzt: MK("bzzt3"), faces: [[0, "happy"]] } }) + SFX(t, MK("bzzt3") + .05, 520, 420, "BZZT!", { size: 96 }) },
   { t0: MK("log3") - .05, kind: "CARD", subj: ["log3"], scene: "a3", label: "CARD (full frame): P3 LOG · ENTRY 3 · LESSON: LIVING THINGS GROW, RESPOND TO CHANGES AND REPRODUCE · BEATEN BY: CHECK EVERY CLUE", nologo: true,
     render: (t) => logCardP3(t, MK("log3"), 3, ["LIVING THINGS GROW,", "RESPOND TO CHANGES", "AND REPRODUCE."], ["CHECK EVERY CLUE"]) },
   // ---- (B-PLOT) Uncle Lim waving at the street (on screen only for his own line)
@@ -158,7 +158,7 @@ const SH_A3 = () => [
   { t0: SCN.pick4.t0, kind: "WIDE", subj: ["trio", "you-pick"], scene: "pick4", label: "WIDE: the trio turn to camera: You pick! (DING!): Pick four! This time, you decide. Is the robot dog living or non-living?",
     render: (t) => stageWide(t, { q: t >= LA("x01") + 2.6 ? PICK4.q : "", mp: [[0, "pointing"]], pp: [[0, "pointing"]], bp: [[0, "pointing"]], gp: [[0, "point"]], gf: [[0, "happy"]], under: chipIn(t, MK("pk4") + .2, 960, 330, "YOU PICK!", 90, P.sun, INK4) }) + SFX(t, MK("pk4"), 1700, 220, "DING!", { size: 84 }) },
   { t0: CB("x03"), kind: "WIDE", subj: ["board4"], scene: "pick4", label: "WIDE: cards 1-3: One: living, it moves. Two: living, it responds. Three: check every clue.",
-    render: (t) => bg("stage") + qLine(PICK4.q) + pickBoard(t, PICK4, { y: 600, k: .85, slide: 1, t0: CB("x03"), lit: [MK("c4a"), MK("c4b"), MK("c4c")], id: "p4" }) },
+    render: (t) => plainBackdrop({ c0: "#F1ECFF", c1: "#B9A8F2" }) + qLine(PICK4.q) + pickBoard(t, PICK4, { y: 600, k: .85, slide: 1, t0: CB("x03") - .3, lit: [MK("c4a"), MK("c4b"), MK("c4c")], id: "p4" }) },
   { t0: CB("x04"), kind: "MED", subj: ["trio", "you"], scene: "pick4", label: "MEDIUM: the trio to the viewer; the YOU hand counts: One, two or three fingers!",
     render: (t) => bg("stage") + qLine(PICK4.q) + stageCast("momo", 330, 1330, 760, t, { poses: [[0, "sit"]], look: 3 }) + stageCast("pip", 860, 1330, 740, t, { poses: [[0, "sit"]] }) + stageCast("basil", 1360, 1330, 760, t, { flip: true, poses: [[0, "sit"]], look: -3 })
       + (t >= MK("f4a") - .1 ? TF(1720, 600, spring(t, MK("f4a") - .1, .4) * .8, countHand(t < MK("f4b") ? 1 : t < MK("f4c") ? 2 : 3, {}) + youPill(0, -170, .9)) : "") },
@@ -187,7 +187,7 @@ const SH_A3 = () => [
   { t0: MK("mont4") + 3.0, kind: "INS", subj: ["glitch", "last-box"], scene: "clim", label: "INSERT (MUSIC ONLY): GLITCH lifts the last taped box and peeks in (RIIIP!)",
     render: (t) => { const m = MK("mont4") + 3.0, op = t >= m + .9; return vdCU(t, 1900, 800, 2.2, 6) + TF(760, 1060, 1.9, boxC(t, { label: "NON-LIVING", tape: !op, open: op ? eo(clamp((t - m - .9) / .4)) : 0 })) + g3(t, 1380, 1080, 520, { flip: true, poses: [[0, "hold"], [m + 1.0, "idle"]], faces: [[0, "curious"], [m + 1.2, "surprised"]], head: t >= m + 1.2 ? "!" : undefined }) + SFX(t, m + .85, 760, 420, "RIIIP!", { size: 80 }); } },
   { t0: MK("mont4") + 5.1, kind: "INS", subj: ["money-plant", "glitch"], scene: "clim", label: "INSERT (MUSIC ONLY): GLITCH pulls out Uncle Lim's money plant in its bottle (TA-DA!)",
-    render: (t) => { const m = MK("mont4") + 5.1, u = eo(clamp((t - m - .1) / .6)); return vdCU(t, 1700, 800, 2.2, 6) + TF(700, 1080, 1.8, boxC(t, { label: "NON-LIVING", open: 1 })) + TF(lerp(700, 980, u), lerp(980, 700, u), 1.3, moneyP(t, 0)) + g3(t, 1440, 1080, 520, { flip: true, poses: [[0, "up"]], faces: [[0, "surprised"], [m + .7, "happy"]] }) + SFX(t, m + .6, 1080, 260, "TA-DA!", { size: 76 }); } },
+    render: (t) => { const m = MK("mont4") + 5.1, u = eo(clamp((t - m - .1) / .6)); return plainBackdrop({ c0: "#FFF8D8", c1: "#F2C96A" }) + TF(560, 1080, 1.8, boxC(t, { label: "NON-LIVING", open: 1 })) + TF(lerp(560, 960, u), lerp(980, 760, u), 1.5, moneyP(t, 0)) + g3(t, 1500, 1080, 600, { flip: true, poses: [[0, "up"]], faces: [[0, "surprised"], [m + .7, "happy"]] }) + SFX(t, m + .6, 1080, 260, "TA-DA!", { size: 76 }); } },
   { t0: CB("x13"), kind: "MED", subj: ["lim", "money-plant"], scene: "clim", label: "MEDIUM: Uncle Lim hugs his money plant's bottle: Wah! My money plant!",
     render: (t) => vdCU(t, 1500, 760, 1.4, 3) + limAt(t, 820, 1180, 1.25, {}) + TF(820, 1010, 1.05, moneyP(t, 0)) + SFX(t, LA("x13") + .2, 1400, 380, "WAH!", { size: 84 }) },
   { t0: CB("x14"), kind: "CU", subj: ["glitch", "droop"], scene: "clim", label: "CLOSE-UP: GLITCH, drooping: Sorry, Uncle Lim. I'm still learning.",
@@ -208,14 +208,14 @@ const SH_A3 = () => [
   { t0: CB("m03"), kind: "WIDE", subj: ["trio", "garden"], scene: "mission", label: "WIDE: Adventure complete! (the garden in the sun, the trio wave)",
     render: (t) => { const c = VD_WIDE(); return setBG(t, "gd", c, { props: () => gdProps(t) }) + budW(c, "momo", 600, 1040, 360, t, { poses: [[0, "sit"], ...waveOnce(LA("m03"))] }) + budW(c, "pip", 960, 1040, 350, t, { poses: [[0, "sit"], ...waveOnce(LA("m03") + .2)] }) + budW(c, "basil", 1320, 1040, 360, t, { flip: true, poses: [[0, "sit"], ...waveOnce(LA("m03") + .4)] }); } },
   { t0: MK("exam") - .05, kind: "CARD", subj: ["exam-card"], scene: "mission", label: "CARD: Learn it for your exam: TheOneApp, Explained · P3 EP1-EP3",
-    render: (t) => insP(t, TF(960, 540, spring(t, MK("exam"), .45), `<rect x="-700" y="-260" width="1400" height="520" rx="40" fill="#FFF8EA" ${OL(10)} filter="url(#drop)"/>` + T(0, -120, "Learn it for your exam:", 70, INK4) + `<g transform="translate(0 30)"><rect x="-470" y="-66" width="940" height="132" rx="66" fill="${INK4}"/>${T(0, 22, "TheOneApp, <tspan fill=\"#FFC83A\">Explained</tspan>", 72, "#fff")}</g>` + T(0, 190, "P3 EP1-EP3", 66, "#5B3FD9", { ls: 3 })), { c0: "#FFF4D6", c1: "#F0C77A" }) },
+    render: (t) => insP(t, OP(ramp(t, MK("exam") - .03, .3), TF(960, 540, 1, `<rect x="-700" y="-260" width="1400" height="520" rx="40" fill="#FFF8EA" ${OL(10)} filter="url(#drop)"/>` + T(0, -120, "Learn it for your exam:", 70, INK4) + `<g transform="translate(0 30)"><rect x="-470" y="-66" width="940" height="132" rx="66" fill="${INK4}"/>${T(0, 22, "TheOneApp, <tspan fill=\"#FFC83A\">Explained</tspan>", 72, "#fff")}</g>` + T(0, 190, "P3 EP1-EP3", 66, "#5B3FD9", { ls: 3 }))), { c0: "#FFF4D6", c1: "#F0C77A" }) },
   { t0: CB("m04"), kind: "INS", subj: ["teaser"], scene: "mission", label: "INSERT (teaser): GLITCH holding a mushroom in the PLANTS box (Next time: millions of living things, only four groups! Can GLITCH sort them?)",
     render: (t) => insP(t, chipIn(t, LA("m04") - .1, 960, 140, "NEXT TIME", 64, "#E5484D", "#fff") + TF(700, 980, 1.5, boxC(t, { label: "PLANTS", labInk: P.leafDeep, open: 1 })) + g3(t, 1260, 1000, 520, { flip: true, poses: [[0, "hold"]], faces: [[0, "happy"]], held: TF(250, 560, 1.1, `<rect x="-14" y="-60" width="28" height="60" fill="#F4E7D2" ${OL(4)}/><path d="M-60 -52 Q0 -128 60 -52 Z" fill="#C8702E" ${OL(5)}/>`) })
       + chipIn(t, LA("m04") + 3.4, 960, 290, "4 GROUPS?", 56), { c0: "#EDE6FF", c1: "#BFAEFF" }) },
   SUBX.shot(SCN.sub.t0, { scene: "sub", like: MK("klike") - .55, bell: MK("klike") + .7, sub: MK("klike") + 1.95 }),
   // ================= BLOOPER + STING =================
   { t0: SCN.blooper.t0, kind: "INS", subj: ["lens"], scene: "blooper", label: "INSERT (blooper): GLITCH sticks a LIVING sticker on the lens: Is the camera living?",
-    render: (t) => { const s = MK("stick") + .3, u = clamp((t - s) / .3); return lensP(t) + g3(t, 1420, 1240, 980, { flip: true, poses: [[0, "point"]], faces: [[0, "curious"]] }) + (t >= s ? TF(960, 540, lerp(2.2, 1.6, eo(u)), sticker("LIVING")) : "")
+    render: (t) => { const s = MK("stick") + .3, u = clamp((t - s) / .3); return lensP(t) + g3(t, 1460, 1200, 820, { flip: true, poses: [[0, "point"]], faces: [[0, "curious"]] }) + (t >= s ? OP(clamp(u * 3), TF(760, 540, 1.6, sticker("LIVING"))) : "")
       + `<g data-lab="1">${tpill(300, 170, "BLOOPER", 48, "#E5484D", "#fff")}</g>` + SFX(t, s + .05, 640, 820, "SLAP!", { size: 76 }); } },
   { t0: CB("z02"), kind: "CU", subj: ["pip", "deadpan"], scene: "blooper", label: "CLOSE-UP: Pip, deadpan: No.",
     render: (t) => buCU(t, "pip", { side: "L", poses: [[0, "sit"]] }) },

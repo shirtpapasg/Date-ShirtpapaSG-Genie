@@ -62,6 +62,7 @@ function leafWorld(t, o = {}) { const L = o.light === undefined ? 1 : o.light, G
   s += `<path d="M-40 1000 Q960 900 1960 1000 L1960 1120 L-40 1120 Z" fill="#7ED46F" stroke="#2E8A44" stroke-width="10"/><path d="M-40 1040 Q960 950 1960 1040" stroke="#B9F09A" stroke-width="12" fill="none" opacity=".7"/>`;
   // floating specks of light (life)
   for (let i = 0; i < 18; i++) { const u = (t * .07 + hash(i, 2)) % 1; s += `<circle cx="${n2(100 + hash(i, 5) * 1720 + 30 * Math.sin(t + i))}" cy="${n2(900 - u * 800)}" r="${n2(3 + 4 * hash(i, 9))}" fill="#FFFDE0" opacity="${n2(.5 * Math.sin(Math.PI * u) * L * (1 - D))}"/>`; }
+  s += "<!--B-->";   // (a marker: what follows is the bubbles layer alone, for the air insert)
   // air bubbles drifting through (from o.bubbles)
   if (o.bubbles !== undefined && t >= o.bubbles) for (let i = 0; i < 30; i++) { const u = ((t - o.bubbles) * .16 + hash(i, 4)) % 1, a = clamp((t - o.bubbles) / .6), x = 80 + hash(i, 7) * 1760 + 40 * Math.sin(t * 1.2 + i * 2), y = 1040 - u * 1000, r = 16 + 26 * hash(i, 3);
     s += `<g opacity="${n2(a * Math.sin(Math.PI * u) * .9)}"><circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(r)}" fill="#E8FBFF" fill-opacity=".35" stroke="#fff" stroke-width="4"/><circle cx="${n2(x - r * .35)}" cy="${n2(y - r * .35)}" r="${n2(r * .25)}" fill="#fff"/></g>`; }
@@ -96,3 +97,9 @@ function leanPlant(t, lean = 1) { const sw = Math.sin(t * 1.2) * 1.5; let s = sh
   s += `<path d="M${pts.map((p) => `${n2(p[0])} ${n2(p[1])}`).join(" L")}" stroke="${LEAFD}" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
   pts.slice(1).forEach((p, i) => { const sg = i % 2 ? 1 : -1; s += `<g transform="translate(${n2(p[0])} ${n2(p[1])}) rotate(${n2(-150 + sg * 30 + sw)})"><path d="M0 0 C 24 -34 86 -28 96 0 C 86 28 24 34 0 0 Z" fill="${LEAFG}" stroke="${LEAFD}" stroke-width="4"/><path d="M4 0 H88" stroke="${LEAFD}" stroke-width="3"/></g>`; });
   return s + `<path d="M-74 -120 L74 -120 L58 0 L-58 0 Z" fill="#3A8DFF" ${OL(7)}/><rect x="-84" y="-138" width="168" height="26" rx="8" fill="#5BA4FF" ${OL(6)}/>`; }
+// a close-up's background: the same world seen closer and out of focus (zoom k about (cx, cy), blur b px), so a cut from the WIDE to a
+// close-up changes the picture clearly (qa/shot_rules.py --video: more than 35 % of the frame must change at a cut)
+const zoomBlur = (svg, cx, cy, k = 2, b = 6) => `<g filter="url(#stB${b})"><g transform="translate(${cx} ${cy}) scale(${k}) translate(${-cx} ${-cy})">${svg}</g></g>`;
+const leafCU = (t, o = {}, cx = 960, cy = 760, k = 2.2) => zoomBlur(leafWorld(t, o), cx, cy, k, 6);
+const mimCU = (t, o = {}, cx = 960, cy = 700, k = 2.4) => zoomBlur(mimWorld(t, o), cx, cy, k, 6);
+const storeCU = (t, o = {}, cx = 1500, cy = 620, k = 1.9) => zoomBlur(storeroom(t, o), cx, cy, k, 6) + `<rect width="1920" height="1080" fill="#FFE9A8" opacity=".10"/>`;
