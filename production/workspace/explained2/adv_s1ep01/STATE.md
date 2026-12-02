@@ -109,36 +109,46 @@ stand-in), `page.html` (+ `adv1v2.js`, `../transitions.js`), `lib.js`, `noitems.
 
 ## Rebuild
 `mkdir -p /dev/shm/adv_s1ep01/{voice,out}` -> `/home/user/heart-tts/venv/bin/python make_voice.py` (about 4 min) -> `python3 build_tl.py 1` ->
-`node dump_cues.js 1` -> `node song.js 1` (about 3.5 min) -> `node ../kit/bubble_layout.js . 1` -> `node ../kit/shot_check.js . out/shot_census.json .1`
+`node dump_cues.js 1` -> `node song.js 1` (about 4 min; run it alone: it needs about 10 GB) -> `node ../kit/bubble_layout.js . 1` -> `node ../kit/shot_check.js . out/shot_census.json .1`
 -> `python3 ../qa/shot_rules.py . out/shot_census.json --basil-set basil_` -> (from explained2/) `node qa/face_cover_scan.js adv_s1ep01 1 0-713.3`
 -> `./run_render.sh` (flock /tmp/explained_render.lock; 3 workers) -> `/dev/shm/adv_s1ep01/adv_s1ep01.mp4`. All node commands with
 `NODE_PATH=$(npm root -g)`.
 
-## Checks (1 Dec 2026)
-Output: `/dev/shm/adv_s1ep01/adv_s1ep01.mp4` (RAM), copied to the session scratchpad as `adventure_s1ep01.mp4` (186 MB; not committed).
-- ffprobe `h264 1920,1080,60/1, 42803 frames` (713.38 s = 11:53.4); **-16.0 LUFS integrated, true peak -1.7 dBTP, 0 decode errors**.
-- `shot_rules` on the census (`qa/shot_rules_census.txt`) and on the video (`qa/shot_rules_video.txt`): **ALL RULES PASS**: 0 cuts inside
-  lines, 0 cropped faces / bubbles / sound-words, longest declared shot 8.26 s, 2 moves (the two shrinks), every cut changes > 35 % of the
-  picture, GLITCH >= 60 px from every buddy, his eyes never covered, no frozen pose, Basil painted only, every scene opens on a WIDE / INS / CARD.
-- `hold_check` (`qa/hold_check.txt`): longest hold 8.25 s, **0 over 10 s**. `camera_motion_check` (`qa/camera_motion_check.txt`): **PASS**,
-  0 moving shots measured on the video (the two shrinks are 1.6 s dives inside a burst of sparkles; the check reads them as cuts), largest travel
-  in a still shot 78 px (single frames: the pop-ins).
-- `face_cover_scan` (0-713.3 s, `qa/face_cover_scan_page.txt`): **no face covered**. Every line under 8 s (longest 6.29 s, c05).
-- **Looked at:** stills every 1 s before the render (two passes, 714 frames) and every 1 s of the rendered video (`/dev/shm/adv_s1ep01/vs2/`).
-  Fixed after looking: Momo's sunflower box over her face (c10: she stands beside it); Pip's clipboard over his chin (moved down, smaller);
-  the ride's glow and air bubbles too faint (stronger glow, bigger bubbles); the food-star and FOOD = ENERGY came in late (now from the line);
-  the robot dog's batteries line had no picture (a caption and the toy sitting / standing); the EXTINCT card, the exam card and the blooper
-  sticker grew from small (read as push-ins: now fade in); GLITCH cut by the frame edge in four shots; GLITCH too near Basil in five shots;
-  the pick 2 / pick 3 score badge bump covering a chip face for one frame (gentler bump).
-- **Fixed after the first render's checks** (re-rendered only the changed spans, spliced, the rest checked frame-identical by framemd5):
-  the mix had silent NaN from 5:10 to the end (two sound cues, `softwhoo` and `flap`, were sent without a value: the synth's pan became NaN;
-  now each passes its value), so the whole audio was re-mixed; the ride's first minute held 11.5 s without a clear change (Momo's close-up and
-  the food-star are now close shots); four full-frame cards read as camera moves (fade-ins now); 17 cuts changed too little of the picture
-  (close-ups inside the storeroom and both rides now have their own nearer, blurred backgrounds; the pick-4 cards their own board; the money
-  plant its own spotlight insert).
+## Checks (v3, 2 Dec 2026; the v2 checks of 1 Dec are in git history)
+Output: `/dev/shm/adv_s1ep01/adv_s1ep01.mp4` (RAM). Copied to the session scratchpad as `adventure_s1ep01_v3.mp4` (207 MB) and
+`adventure_s1ep01_v3_preview720.mp4` (1280x720 at 30 fps, CRF 27, 41.9 MB; 30 fps because 60 fps at CRF 27 came to 52 MB). Neither is committed.
+- ffprobe: `h264 1920,1080,60/1, 45995 frames` (766.58 s = 12:46.6). **-16.0 LUFS integrated, true peak -2.7 dBTP, 0 decode errors**;
+  the mix has no NaN or Inf samples.
+- `shot_rules`: on the census (`qa/shot_rules_census.txt`, 202 shots, 8068 samples) and on the video (`qa/shot_rules_video.txt`)
+  **ALL RULES PASS**:
+  - 0 cuts inside lines; 0 cropped faces, bubbles or sound-words;
+  - longest declared shot 8.26 s; 2 moves (the two shrinks);
+  - every cut changes more than 35 % of the picture;
+  - GLITCH stays at least 60 px from every buddy, his eyes are never covered, and no pose freezes;
+  - every scene opens on a WIDE, INS or CARD.
+- `hold_check`: longest hold 8.25 s, **0 over 10 s**.
+- `camera_motion_check`: **PASS** (2 moving shots allowed, 2 measured). Both are false readings from character animation in shots that have
+  no camera in their code and are unchanged from v2: Basil's pointing close-up at 5:12 (49 px) and GLITCH's BZZT! close-up at 6:47 (41 px).
+  As in v2, the two real shrink dives read as cuts. So the measured count is not the episode's real count of camera moves, which is 2.
+- `face_cover_scan` (0-766.5 s, `qa/face_cover_scan_page.txt`): **no face covered**.
+- Every line is under 8 s (longest 6.30 s, c05). Every wrong idea of GLITCH's is answered 0.49 s after he stops (table in the v3
+  section above).
+- **Looked at:** stills every 1 s from the page before the render (767 frames; the new shots also at full size) and every 1 s of the
+  rendered video. Fixed after looking:
+  - the rule tags under the corner logo (now kept clear of it) and over the score bar (moved down);
+  - the ✗ over the rule's first letters (now a red ✗ badge before the sign);
+  - speech bubbles over the new tags and insets (the tags carry data-obst marks for kit/bubble_layout.js);
+  - Grandpa too small in his inset;
+  - the toy car running into the dog;
+  - the DING! over the batteries caption;
+  - two ? badges at once in GLITCH's sign shots (the floating badge is left out when his sign is shown).
+- After the render: `shot_rules --video` found the cut into the toy-car insert changing only 27 % of the picture. I re-rendered 9:05-9:10 on
+  a plain backdrop and spliced it in. Frame hashes elsewhere match the first render, the audio stream is unchanged, and all checks
+  above are on the spliced video.
+- The mux (finish.sh) waited for the shared render lock behind two other sessions' renders.
 - Not done here (the main session's job): the Explained-Checklist, a thumbnail, the review page, the upload.
 
-## Shots (192 staged shots; cuts only in the gaps between lines; 2 camera moves)
+## Shots (v3: 202 staged shots; cuts only in the gaps between lines; 2 camera moves)
 | # | Start | Kind | Scene | What |
 |---|---|---|---|---|
 | 1 | 0:00.0 | INS | cold | INSERT (0:00, the hook): the robot dog toy with a green LIVING sticker, a bowl of water in front of it; IS IT ALIVE? and BOING! in frame 0 |
@@ -151,185 +161,195 @@ Output: `/dev/shm/adv_s1ep01/adv_s1ep01.mp4` (RAM), copied to the session scratc
 | 8 | 0:26.4 | CU | cold | CLOSE-UP: Momo looks round, worried: Wait. Where are my sunflowers? For the kindergarten's show at five! |
 | 9 | 0:32.0 | INS | cold | INSERT: a taped box marked NON-LIVING; sunflower heads poke out (Pip: Um... Momo?) |
 | 10 | 0:34.1 | WIDE | cold | WIDE (the reveal, WHOOSH): every plant taped into boxes; the toys and the fan wear LIVING stickers; CLEAN-UP DAY · RECYCLING TRUCK 5:00 P.M. |
-| 11 | 0:35.8 | MED | cold | MEDIUM: GLITCH beams beside the box tower: Plants never move. So they are non-living! |
-| 12 | 0:40.2 | CU | cold | CLOSE-UP: Momo with the sunflower box (the hug pose is not painted yet: her painting beside the box): Are my sunflowers even alive? They never move! |
-| 13 | 0:44.4 | CU | cold | CLOSE-UP: Basil, chest out (Leave it to the expert!), then a gulp (GULP!): We have until five o'clock. |
-| 14 | 0:49.0 | CARD | title | CARD: THE GREAT VOID DECK SORT! stamped on a recycling box; the TheOneApp, Adventure card (EP1, SEASON 1) |
-| 15 | 0:52.6 | CARD | clk1 | CARD: the clock card 9:00 A.M. · TRUCK AT 5:00 P.M. (TICK!) |
-| 16 | 0:54.8 | WIDE | a1 | WIDE: the void deck at 9:00; Pip to GLITCH: GLITCH, how did you sort them? |
-| 17 | 0:57.4 | MED | a1 | MEDIUM: GLITCH; his header row lights: RULE 1 · IT MOVES = LIVING |
-| 18 | 1:02.4 | INS | a1 | INSERT: the fan turning, the ball rolling (WHIRR!) |
-| 19 | 1:07.5 | CU | a1 | CLOSE-UP: GLITCH; header RULE 2 · IT IS STILL = NON-LIVING |
-| 20 | 1:11.8 | CU | a1 | CLOSE-UP: Momo, thinking pose: Hmm. That doesn't sound right. |
-| 21 | 1:14.8 | WIDE | pick1 | WIDE: the pick board slides in (DING!): Let's help GLITCH. Pick one! |
-| 22 | 1:18.0 | INS | pick1 | INSERT: the question on screen: How do we know what is living? |
-| 23 | 1:20.2 | MED | pick1 | MEDIUM: card 1 lights, GLITCH's icon: One: if it moves, it's alive! |
-| 24 | 1:23.3 | MED | pick1 | MEDIUM: card 2, Basil's icon: Two: if it's big, it's alive! |
-| 25 | 1:25.4 | MED | pick1 | MEDIUM: card 3, Pip's icon: Three: look at what things have in common, and how they are different. |
-| 26 | 1:29.5 | WIDE | pick1 | WIDE: the three cards; Show me one, two or three fingers! (the YOU hand counts) |
-| 27 | 1:32.0 | CARD | lock1 | CARD: the lock-in (6 s ring, ticking; LOCKED IN!) |
-| 28 | 1:39.0 | CARD | pp1 | CARD: PAUSE & PREDICT: Let's check! Think about this first. |
-| 29 | 1:42.5 | INS | pp1 | INSERT: the 4-s Think! (the question stays on screen, the ball): The ball rolls. Is the ball alive? |
-| 30 | 1:49.9 | MED | pp1 | MEDIUM: Momo taps the ball; it rolls and stops (BOP!): The ball only rolls when I kick it! |
-| 31 | 1:52.5 | INS | pp1 | INSERT: the mimosa in its box (Pip: And the mimosa doesn't walk around. But it's alive.) |
-| 32 | 1:56.8 | CU | pp1 | CLOSE-UP: GLITCH, oops pose, screen ?: Oh! So "it moves" is not a good rule? |
-| 33 | 2:01.3 | INS | pp1 | INSERT: card 3 glows; score bar: YOU and Pip +1 (DING!): Card three! What do they have in common? How are they different? |
-| 34 | 2:06.2 | INS | pp1 | INSERT: the word card CLASSIFICATION, Pip beside it: Grouping things like that is called classification. |
-| 35 | 2:10.0 | WIDE | pp1 | WIDE: Pip with a clipboard (Let me check my list! First, pictures.); the trio lay picture cards on the floor |
-| 36 | 2:13.9 | INS | pp1 | INSERT: the picture row LIVING (cat, plant, mushroom): Momo: They all need water, food and air. |
-| 37 | 2:18.4 | INS | pp1 | INSERT: the picture row NON-LIVING (fan, ball, toy dog): Basil: They don't. |
-| 38 | 2:21.6 | INS | pp1 | INSERT: the table fills in, then the graphic organiser: THINGS AROUND US, LIVING / NON-LIVING (TAP TAP!) (Pip) |
-| 39 | 2:26.3 | WIDE | pp1 | WIDE: all three side by side: Pictures, a table, or a graphic organiser. Three ways to show the same groups. |
-| 40 | 2:32.2 | MED | pp1 | MEDIUM: GLITCH turns, looking around, amazed: So many different things at one void deck! |
-| 41 | 2:36.0 | INS | pp1 | INSERT: the void deck's variety, then the word card DIVERSITY (SPARKLE!), Pip beside it: That great variety of living and non-living things is call... |
-| 42 | 2:40.9 | CU | pp1 | CLOSE-UP: Basil, arms crossed: Diversity. Leave it to the expert. |
-| 43 | 2:44.1 | CU | pp1 | CLOSE-UP: Basil, side-eye (Heart: Basil learnt that word four seconds ago.); rimshot |
-| 44 | 2:47.9 | WIDE | pp1 | WIDE (MUSIC ONLY): the trio peel the tape off box after box (RIIIP!); GLITCH copies them a beat behind on his own box (RIIIP!) |
-| 45 | 2:50.8 | INS | pp1 | INSERT (MUSIC ONLY): Momo lifts the mushroom log out of its box into the light |
-| 46 | 2:53.4 | INS | pp1 | INSERT (MUSIC ONLY): Basil peels the LIVING sticker off the broken fan and drops it in the recycling box (PEEL!); GLITCH copies him on the toy dog,... |
-| 47 | 2:56.2 | MED | pp1 | MEDIUM: GLITCH, screen face curious: Show me how you know. |
-| 48 | 2:58.4 | TWO | pp1 | TWO-SHOT: Pip shows the table: We compared them. Same and different. Not "it moves". |
-| 49 | 3:03.5 | CU | pp1 | CLOSE-UP: GLITCH's screen flickers (BZZT!, 2.5 flashes a second): Updating! Lesson stored! |
-| 50 | 3:07.7 | CARD | pp1 | CARD (full frame): P3 LOG · ENTRY 1 · LESSON: SORT BY SAME AND DIFFERENT, NOT BY "IT MOVES" · BEATEN BY: SORT BY WHAT IS THE SAME AND WHAT IS DIFFE... |
-| 51 | 3:13.9 | WIDE | pp1 | WIDE (B-PLOT cutaway): Uncle Lim at his corridor plant rack, an empty spot, kopi in hand; he looks under the rack: Eh, where my money plant? Just n... |
-| 52 | 3:18.5 | MED | pp1 | MEDIUM (B-PLOT): Uncle Lim shuffles off, still looking: Aiyoh. Slowly find lah. |
-| 53 | 3:21.6 | TWO | pp1 | TWO-SHOT: Momo and Pip look around: But my sunflowers aren't here. Where are the garden plants? |
-| 54 | 3:25.8 | MED | pp1 | MEDIUM: GLITCH points off: Oh! I put them somewhere safe. In the storeroom. |
-| 55 | 3:31.2 | CU | pp1 | CLOSE-UP: GLITCH, proud: And I fed them! |
-| 56 | 3:33.2 | CU | pp1 | CLOSE-UP: Pip, worried: Fed them... what? |
-| 57 | 3:35.7 | INS | pp1 | INSERT: a plate of biscuits on top of a plant box (GLITCH: Biscuits!) |
-| 58 | 3:37.3 | CU | pp1 | CLOSE-UP: Momo eyes the biscuits, then shakes her head: Snack break? ...No. Not now, Momo. |
-| 59 | 3:41.9 | CARD | clk2 | CARD: the clock card 12:00 NOON · TRUCK AT 5:00 P.M. (TICK! TICK!) |
-| 60 | 3:44.2 | INS | brk1 | INSERT: the storeroom door opens (CREAK): dark; the boxed sunflowers and beans drooping, lids taped |
-| 61 | 3:46.0 | CU | brk1 | CLOSE-UP: Momo, worried: My sunflowers are drooping! |
-| 62 | 3:48.3 | MED | brk1 | MEDIUM: GLITCH; header RULE 3 · LIVING THINGS EAT: PLANTS NEED BISCUITS |
-| 63 | 3:53.2 | WIDE | pick2 | WIDE: pick board (DING!): Pick two! What do these plants need? (the question on screen) |
-| 64 | 3:56.7 | MED | pick2 | MEDIUM: card 1: One: more biscuits! (GLITCH) |
-| 65 | 3:59.0 | MED | pick2 | MEDIUM: card 2: Two: nothing. They're just plants. (Basil) |
-| 66 | 4:02.0 | MED | pick2 | MEDIUM: card 3: Three: water, air, and light, so they can make their own food. (Momo) |
-| 67 | 4:05.9 | WIDE | pick2 | WIDE: the three cards: One, two or three fingers! |
-| 68 | 4:08.0 | CARD | lock2 | CARD: the lock-in (6 s ring, ticking; LOCKED IN!) |
-| 69 | 4:15.0 | INS | a2 | INSERT: Momo beside the drooping sunflower in the storeroom: Is my sunflower sad? |
-| 70 | 4:17.4 | INS | a2 | INSERT: a red trace on the drooping stem; the word card WILTING (It's not sad. It is wilting. It does not have enough water.) |
-| 71 | 4:22.7 | WIDE | a2 | WIDE (MUSIC ONLY): the trio carry the boxes out of the storeroom into the sun (the carry pose is not painted yet: the sitting paintings, code boxes... |
-| 72 | 4:25.3 | INS | a2 | INSERT (MUSIC ONLY): Momo waters each pot (SPLOOSH! SPLOOSH!) |
-| 73 | 4:27.7 | INS | a2 | INSERT (MUSIC ONLY): in the sun, watered, the sunflower lifts a little |
-| 74 | 4:30.0 | INS | a2 | INSERT: Pip drinks from his bottle (GLUG!): All living things need water. We need water to digest food. |
-| 75 | 4:35.0 | CU | a2 | CLOSE-UP: Momo with the watering can: And plants need water to make food. |
-| 76 | 4:37.7 | CU | a2 | CLOSE-UP: Basil, pointing, triumphant: So the plants DO need biscuits! Leave it to the expert! |
-| 77 | 4:41.7 | CU | a2 | CLOSE-UP: Basil deflates (Heart: No biscuits. Plants do not eat.); sad trombone (1 of 3) |
-| 78 | 4:46.1 | WIDE | a2 | WIDE: a sparkle rings the trio and GLITCH by the sunflower (TWINKLE!): Want to see how a plant gets its food? Hold on tight! |
-| 79 | 4:50.1 | MOVE | a2 | MOVE 1 (camera move 1 of 2): THE SHRINK: the camera dives with the trio and GLITCH into Momo's sunflower leaf (Sparkle Warp, leaf-green tunnel; WHO... |
-| 80 | 4:51.7 | WIDE | ride1 | WIDE (the ride): a green world, light streaming down through the leaf: We're inside Momo's sunflower leaf! |
-| 81 | 4:54.6 | INS | ride1 | INSERT: the shafts of sunlight pour in; the leaf glows; Momo points up: Look! The light is pouring in! |
-| 82 | 4:57.7 | INS | ride1 | INSERT: a soft glow builds where the light lands; a small food-star (TWINKLE!): Plants do not eat, but they can make their own food when there is l... |
-| 83 | 5:02.2 | CARD | ride1 | CARD: the word card FOOD = ENERGY (All living things need food. Food provides living things with energy.) |
-| 84 | 5:07.1 | CU | ride1 | CLOSE-UP: GLITCH, oops pose: In the dark storeroom, there was no light! |
-| 85 | 5:10.2 | WIDE | ride1 | WIDE: a cloud passes over: the light dims, the glow fades; the riders look up |
-| 86 | 5:11.5 | MED | ride1 | MEDIUM: Pip gasps for effect, then laughs (still dim): And the lids were taped shut. No air! |
-| 87 | 5:15.1 | INS | ride1 | INSERT: tiny air bubbles drift through the leaf: All living things need air. They breathe in air that contains oxygen. |
-| 88 | 5:20.3 | WIDE | ride1 | WIDE: the glow returns as the cloud passes: Without air, plants and animals cannot stay alive. |
-| 89 | 5:24.0 | INS | ride1 | POP! back (Sparkle Warp; not a camera move): the riders burst out of the leaf, full size, beside the sunflower |
-| 90 | 5:25.7 | CARD | pp2 | CARD: PAUSE & PREDICT: Let's check! Think about this first. |
-| 91 | 5:29.3 | INS | pp2 | INSERT: the 4-s Think! (the question stays on screen): three pots DARK CUPBOARD · NO WATER · WATER AND LIGHT |
-| 92 | 5:37.5 | MED | pp2 | MEDIUM: Pip holds up a clipboard: Our class did this test. Here are the photos from a week later! |
-| 93 | 5:43.9 | INS | pp2 | INSERT: the pale, thin seedling: Momo: The one in the dark cupboard is pale and weak. |
-| 94 | 5:46.9 | INS | pp2 | INSERT: the wilted seedling: Basil: The one with no water is dry and drooping. |
-| 95 | 5:49.8 | INS | pp2 | INSERT: the healthy seedling (DING!): Pip: The one with water and light is green and strong! |
-| 96 | 5:52.8 | INS | pp2 | INSERT: card 3 glows; score: YOU and Momo +1: Card three! Living things need water, food and air. |
-| 97 | 5:57.2 | CU | pp2 | CLOSE-UP: Momo, cheer pose: We tested it, and we watched what happened. |
-| 98 | 6:00.0 | WIDE | pp2 | WIDE (B-PLOT cutaway): Uncle Lim peers into the lift and the letterboxes: Money plant! Where are you? |
-| 99 | 6:03.6 | MED | pp2 | MEDIUM (B-PLOT): Uncle Lim looks in a dustbin, scratches his head: Last time it never run away one. |
-| 100 | 6:06.8 | CU | pp2 | CLOSE-UP: GLITCH: Show me the data. |
-| 101 | 6:08.6 | INS | pp2 | INSERT: the three photos side by side: Dark, no water: weak. Water and light: strong. |
-| 102 | 6:12.7 | CU | pp2 | CLOSE-UP: GLITCH's screen (BZZT!): Updating! Lesson stored! |
-| 103 | 6:16.9 | CARD | pp2 | CARD (full frame): P3 LOG · ENTRY 2 · LESSON: LIVING THINGS NEED WATER, FOOD AND AIR · PLANTS MAKE THEIR OWN FOOD WHEN THERE IS LIGHT · BEATEN BY: ... |
-| 104 | 6:24.0 | MED | pp2 | MEDIUM: GLITCH hands Momo the biscuit plate: No more biscuits. Biscuits are for Momo. |
-| 105 | 6:28.6 | CU | pp2 | CLOSE-UP: Momo, cheer, crumbs (CRUNCH!): Snack break! Best. Lesson. Ever. |
-| 106 | 6:33.7 | MED | pp2 | MEDIUM: GLITCH zips off after his line (ZOOM!): Now I will finish the sorting by myself! Helping: one hundred percent! |
-| 107 | 6:40.3 | TWO | pp2 | TWO-SHOT: Pip and Basil reach after him: GLITCH, wait! |
-| 108 | 6:41.9 | CARD | clk3 | CARD: the clock card 3:30 P.M. · TRUCK AT 5:00 P.M. (TICK! TICK! TICK!) |
-| 109 | 6:43.9 | INS | brk2 | INSERT: GLITCH taps the mimosa; its leaves fold inwards and droop (FWIP!) |
-| 110 | 6:46.2 | CU | brk2 | CLOSE-UP: GLITCH; header RULE 4 · IT FOLDS = BROKEN: It folded up! It is broken! To the truck! |
-| 111 | 6:51.4 | INS | brk2 | INSERT: a seed tray, label SMALL STONES; header RULE 5 · A SEED IS A SMALL STONE (Basil: And why are these seeds marked "small stones"?) |
-| 112 | 6:54.5 | WIDE | pick3 | WIDE: pick board (DING!): Pick three! The mimosa folded its leaves. What does that tell us? (the question on screen) |
-| 113 | 7:00.2 | MED | pick3 | MEDIUM: card 1: One: it is broken. (GLITCH) |
-| 114 | 7:02.5 | MED | pick3 | MEDIUM: card 2: Two: it is shy. (Basil) |
-| 115 | 7:04.2 | MED | pick3 | MEDIUM: card 3: Three: it responded to a change, like a living thing does. (Pip) |
-| 116 | 7:08.2 | WIDE | pick3 | WIDE: the three cards: One, two or three fingers! |
-| 117 | 7:10.3 | CARD | lock3 | CARD: the lock-in (6 s ring, ticking; LOCKED IN!) |
-| 118 | 7:17.3 | WIDE | a3 | WIDE: by the mimosa, open again; Basil grins at Heart's sparkle (TWINKLE!): Leave it to the expert. Let's look up close! |
-| 119 | 7:20.8 | MOVE | a3 | MOVE 2 (camera move 2 of 2): THE SHRINK: down onto a mimosa leaf; the leaflets tower round them like green walls (Sparkle Warp; WHOOSH!) |
-| 120 | 7:22.4 | WIDE | ride2 | WIDE (the ride): the trio and GLITCH on the mimosa leaf, the leaflets like green walls: Don't touch anything. |
-| 121 | 7:24.5 | CU | ride2 | CLOSE-UP: Basil pokes a leaflet (BOOP.): What, this? |
-| 122 | 7:25.5 | WIDE | ride2 | WIDE: the leaflets fold inwards one by one and close over them like a green roof (FWIP! FWIP! FWIP!) |
-| 123 | 7:27.4 | CU | ride2 | CLOSE-UP: Momo, surprised, under the green roof: We're trapped! |
-| 124 | 7:29.0 | INS | ride2 | INSERT: a red trace on the folded leaflets: The mimosa folds its leaves to protect itself from harm. |
-| 125 | 7:33.2 | CU | ride2 | CLOSE-UP: Pip, worried: So how do we get out? |
-| 126 | 7:35.4 | CARD | ride2 | CARD: the word card RESPOND TO CHANGES (Living things respond to changes. And the leaves re-open after a few minutes.) |
-| 127 | 7:40.8 | WIDE | ride2 | WIDE (MUSIC ONLY): they wait under the green roof: Momo taps her foot, Basil whistles, GLITCH counts 1...; A FEW MINUTES LATER (TICK-TOCK) |
-| 128 | 7:44.1 | CU | ride2 | CLOSE-UP (MUSIC ONLY): GLITCH counts on his screen: 2... 3... |
-| 129 | 7:47.0 | WIDE | ride2 | WIDE: the leaflets open; sunlight floods in (FWOOP!) |
-| 130 | 7:48.4 | CU | ride2 | CLOSE-UP: Momo, cheer: It opened again! It's not broken! |
-| 131 | 7:52.0 | INS | ride2 | INSERT: card 3; score: YOU and Pip +1 (DING!): Card three! |
-| 132 | 7:53.3 | INS | ride2 | POP! back (Sparkle Warp; not a camera move): the riders burst out of the mimosa leaf, full size |
-| 133 | 7:55.3 | INS | a3b | INSERT: the potted plant by the window bends towards the light (Pip: And the potted plant by the window leans towards the light.) |
-| 134 | 7:59.1 | INS | a3b | INSERT: an arrow along the stem, to the sun: The plant grows towards sunlight. It is responding to light. |
-| 135 | 8:03.2 | CU | a3 | CLOSE-UP: the sun comes out from a cloud (SHING!); Momo squeezes her eyes shut |
-| 136 | 8:04.5 | CU | a3 | CLOSE-UP: Momo, eyes shut: Too bright! |
-| 137 | 8:06.1 | MED | a3b | MEDIUM: Momo opens her eyes again (Heart: Shutting our eyes in bright light keeps too much light out, and keeps our eyes safe.) |
-| 138 | 8:11.3 | INS | a3 | INSERT: GLITCH claps, the toy dog sits (CLAP! WHIRR!): Is the robot dog living? It sits when I clap! |
-| 139 | 8:16.3 | TWO | a3b | TWO-SHOT: Pip and GLITCH: Let me check my list. There are more clues first. |
-| 140 | 8:20.5 | WIDE | a3 | WIDE: the kindergarten's height chart on the wall (Heart: Living things also grow.) |
-| 141 | 8:22.7 | INS | a3 | INSERT: two marks on the height chart: The kindergarten kids were this short in January. Now they're this tall! |
-| 142 | 8:27.7 | INS | a3 | INSERT: a row of photos: seed, seedling, young plant with leaves, plant with flowers (bigger, and more complex) |
-| 143 | 8:32.8 | CU | a3 | CLOSE-UP: Basil, proud: More complex. Like me. Every day. |
-| 144 | 8:36.9 | CU | a3 | CLOSE-UP: Basil, side-eye (Heart: Basil is the same size as yesterday.); rimshot |
-| 145 | 8:40.9 | MED | a3 | MEDIUM: Basil holds up the seed tray: Now, these "small stones". |
-| 146 | 8:43.0 | TWO | a3 | TWO-SHOT: Momo and Basil plant seeds in a pot (sitting stand-in) (PAT PAT): Those are seeds! Let's plant them. |
-| 147 | 8:46.0 | INS | a3 | INSERT: ONE WEEK LATER (speeded up): time-lapse, the shoots push up (POP! POP!) |
-| 148 | 8:48.9 | CU | a3 | CLOSE-UP: Pip, pointing: A stone would never do that! |
-| 149 | 8:51.2 | INS | a3b | INSERT: REPRODUCE; the seeds, then the underside of a fern leaf, tiny brown dots, red trace: Some plants reproduce by producing seeds. Other plants... |
-| 150 | 8:58.0 | CU | a3 | CLOSE-UP: Momo: And animals? |
-| 151 | 8:59.7 | INS | a3b | INSERT: a picture-book page: a cat with kittens; the page turns: a hen, eggs, a chick hatching (CRACK!): Some animals give birth to their young ali... |
-| 152 | 9:05.4 | INS | a3 | INSERT: a museum sign with a dodo outline: EXTINCT (Living things that cannot survive become extinct. That means they all die out.) |
-| 153 | 9:10.9 | CU | a3 | CLOSE-UP: Pip, thinking: That's why reproducing is so important. |
-| 154 | 9:13.9 | MED | a3b | MEDIUM: GLITCH, surprised: So seeds are living things too! Not stones! |
-| 155 | 9:18.6 | CARD | a3 | CARD: the three words with icons: GROW · RESPOND TO CHANGES · REPRODUCE |
-| 156 | 9:22.3 | CU | a3 | CLOSE-UP: GLITCH's screen (BZZT!): Updating! Lesson stored! |
-| 157 | 9:26.5 | CARD | a3 | CARD (full frame): P3 LOG · ENTRY 3 · LESSON: LIVING THINGS GROW, RESPOND TO CHANGES AND REPRODUCE · BEATEN BY: CHECK EVERY CLUE |
-| 158 | 9:33.0 | WIDE | a3b | WIDE (B-PLOT cutaway): Uncle Lim at the kerb, waving at the street: Truck uncle, wait ah! My money plant still missing! |
-| 159 | 9:37.9 | WIDE | a3 | WIDE: the recycling truck reverses into the void deck (BEEP! BEEP! BEEP!) |
-| 160 | 9:40.5 | CARD | clk4 | CARD: the clock card 4:55 P.M. (TICK!) |
-| 161 | 9:42.9 | CU | clk4 | CLOSE-UP: Basil, worried: The truck! It's early! |
-| 162 | 9:45.5 | MED | clk4 | MEDIUM: GLITCH hugs the toy dog: Quick! The robot dog sits when I clap. Is it living? |
-| 163 | 9:51.6 | WIDE | pick4 | WIDE: the trio turn to camera: You pick! (DING!): Pick four! This time, you decide. Is the robot dog living or non-living? |
-| 164 | 9:57.9 | WIDE | pick4 | WIDE: cards 1-3: One: living, it moves. Two: living, it responds. Three: check every clue. |
-| 165 | 10:04.1 | MED | pick4 | MEDIUM: the trio to the viewer; the YOU hand counts: One, two or three fingers! |
-| 166 | 10:06.2 | CARD | lock4 | CARD: the lock-in (6 s ring, ticking; LOCKED IN!) |
-| 167 | 10:13.2 | INS | clim | INSERT: Pip with the big checklist: NEEDS water · food · air / CAN grow · respond · reproduce: Card three! Let me check my list! |
-| 168 | 10:17.1 | INS | clim | INSERT: the toy's water bowl, still full; a ✗ (Momo: Does it need water?) |
-| 169 | 10:19.1 | INS | clim | INSERT: a battery icon ✗ (Basil: Does it need food? It needs batteries. That's not food.) |
-| 170 | 10:23.9 | INS | clim | INSERT: the toy beside last year's photo: the same size ✗ (Pip: Does it grow?) |
-| 171 | 10:25.6 | INS | clim | INSERT: one toy dog, no puppies; a ✗ (CRICKET CHIRP) (Momo: Can it reproduce?) |
-| 172 | 10:28.6 | CARD | clim | CARD: the toy sits only when its batteries make it; the word card NON-LIVING; score: YOU +1 (DING!) (It moves only when its batteries make it move.... |
-| 173 | 10:34.1 | MED | clim | MEDIUM: GLITCH counts the three methods on his screen ✓ ✓ ✓: Same and different. Test it and watch. Check every clue! |
-| 174 | 10:40.2 | WIDE | clim | WIDE (MUSIC ONLY): the trio and GLITCH load ONLY the cans, bottles and the broken fan on the truck (CLANK! CLUNK!) |
-| 175 | 10:43.2 | INS | clim | INSERT (MUSIC ONLY): GLITCH lifts the last taped box and peeks in (RIIIP!) |
-| 176 | 10:45.3 | INS | clim | INSERT (MUSIC ONLY): GLITCH pulls out Uncle Lim's money plant in its bottle (TA-DA!) |
-| 177 | 10:47.2 | MED | clim | MEDIUM: Uncle Lim hugs his money plant's bottle: Wah! My money plant! |
-| 178 | 10:50.7 | CU | clim | CLOSE-UP: GLITCH, drooping: Sorry, Uncle Lim. I'm still learning. |
-| 179 | 10:54.7 | MED | clim | MEDIUM: Uncle Lim pats GLITCH's head (PAT PAT) and waves the truck off (VROOM!): Never mind lah. Learning is good. Truck uncle, can go already! |
-| 180 | 11:01.4 | WIDE | clim | WIDE: the void deck in the sun, every plant out, the sunflowers upright (SPARKLE!): And my sunflowers are standing tall! Just in time for the show! |
-| 181 | 11:06.0 | INS | mission | INSERT: the stamp on the Clean-Up Day sheet: MISSION COMPLETE! WE WON WITH: SORT BY SAME AND DIFFERENT · TEST IT AND WATCH · CHECK EVERY CLUE (THUNK!) |
-| 182 | 11:10.7 | MED | mission | MEDIUM: Momo, cheer: Living things need water, food and air. And they grow, respond, and reproduce! |
-| 183 | 11:16.6 | WIDE | mission | WIDE: the trio cheer; GLITCH hops: Science wins again! |
-| 184 | 11:18.6 | WIDE | mission | WIDE: Adventure complete! (the garden in the sun, the trio wave) |
-| 185 | 11:20.5 | CARD | mission | CARD: Learn it for your exam: TheOneApp, Explained · P3 EP1-EP3 |
-| 186 | 11:23.9 | INS | mission | INSERT (teaser): GLITCH holding a mushroom in the PLANTS box (Next time: millions of living things, only four groups! Can GLITCH sort them?) |
-| 187 | 11:29.6 | WIDE | sub | WIDE: like and subscribe: Pip boops LIKE, Momo rings the bell, Basil pushes SUBSCRIBE (confetti) |
-| 188 | 11:36.8 | INS | blooper | INSERT (blooper): GLITCH sticks a LIVING sticker on the lens: Is the camera living? |
-| 189 | 11:39.4 | CU | blooper | CLOSE-UP: Pip, deadpan: No. |
-| 190 | 11:40.8 | CU | blooper | CLOSE-UP: Basil asleep on a bench (SNORE.) (GLITCH: Is Basil living?) |
-| 191 | 11:43.0 | CU | blooper | CLOSE-UP: Momo: ...Let me check my list. (rimshot) |
-| 192 | 11:45.9 | WIDE | sting | WIDE: GLITCH alone at his little charging dock at dusk; three log cards glow in turn |
+| 11 | 0:35.8 | MED | cold | MEDIUM: GLITCH beams beside the box tower; his header RULE 2 · IT IS STILL = NON-LIVING: Plants never move. So they are non-living! |
+| 12 | 0:40.1 | TWO | cold | TWO-SHOT (v3 COUNTER-EXAMPLE): Pip turns to GLITCH at once (HUH?!); an inset: Grandpa Chinchilla snoozing in his armchair, ZZZ, a green tag LIVING:... |
+| 13 | 0:46.1 | CU | cold | CLOSE-UP (v3 NEW IDEA): Momo, thinking, then pointing; GLITCH's RULE 2 tag gets the big orange ?: So not moving doesn't mean non-living. Maybe livi... |
+| 14 | 0:52.6 | CU | cold | CLOSE-UP: Momo with the sunflower box (the hug pose is not painted yet: her painting beside the box): And my sunflowers ARE living. They can't go i... |
+| 15 | 0:56.8 | CU | cold | CLOSE-UP: Basil, chest out (Leave it to the expert!), then a gulp (GULP!): We have until five o'clock. |
+| 16 | 1:01.4 | CARD | title | CARD: THE GREAT VOID DECK SORT! stamped on a recycling box; the TheOneApp, Adventure card (EP1, SEASON 1) |
+| 17 | 1:05.0 | CARD | clk1 | CARD: the clock card 9:00 A.M. · TRUCK AT 5:00 P.M. (TICK!) |
+| 18 | 1:07.2 | WIDE | a1 | WIDE: the void deck at 9:00; Pip to GLITCH: GLITCH, how did you sort them? |
+| 19 | 1:09.8 | MED | a1 | MEDIUM: GLITCH; his header row lights: RULE 1 · IT MOVES = LIVING |
+| 20 | 1:14.8 | INS | a1 | INSERT: the fan turning, the ball rolling (WHIRR!) |
+| 21 | 1:19.8 | INS | a1 | INSERT (v3 COUNTER-EXAMPLE): Basil clicks the fan off; it slows and stops (CLICK!); the orange ? on RULE 1: But the fan only moves when you switch ... |
+| 22 | 1:24.3 | CU | a1 | CLOSE-UP: GLITCH; header RULE 2 · IT IS STILL = NON-LIVING |
+| 23 | 1:28.5 | INS | a1 | INSERT (v3 COUNTER-EXAMPLE): the mushroom log; the orange ? on RULE 2: And mushrooms never walk around. They're living things too! |
+| 24 | 1:33.2 | CU | a1 | CLOSE-UP (v3 NEW IDEA): Momo, pointing: Moving isn't the clue. Let's compare things: what's the same, what's different? |
+| 25 | 1:38.4 | WIDE | pick1 | WIDE: the pick board slides in (DING!): Let's help GLITCH. Pick one! |
+| 26 | 1:41.6 | INS | pick1 | INSERT: the question on screen: How do we know what is living? |
+| 27 | 1:43.8 | MED | pick1 | MEDIUM: card 1 lights, GLITCH's icon: One: if it moves, it's alive! |
+| 28 | 1:46.9 | MED | pick1 | MEDIUM: card 2, Basil's icon: Two: if it's big, it's alive! |
+| 29 | 1:49.0 | MED | pick1 | MEDIUM: card 3, Pip's icon: Three: look at what things have in common, and how they are different. |
+| 30 | 1:53.1 | WIDE | pick1 | WIDE: the three cards; Show me one, two or three fingers! (the YOU hand counts) |
+| 31 | 1:55.6 | CARD | lock1 | CARD: the lock-in (6 s ring, ticking; LOCKED IN!) |
+| 32 | 2:02.6 | CARD | pp1 | CARD: PAUSE & PREDICT: Let's check! Think about this first. |
+| 33 | 2:06.1 | INS | pp1 | INSERT: the 4-s Think! (the question stays on screen, the ball): The ball rolls. Is the ball alive? |
+| 34 | 2:13.5 | MED | pp1 | MEDIUM: Momo taps the ball; it rolls and stops (BOP!): The ball only rolls when I kick it! |
+| 35 | 2:16.1 | INS | pp1 | INSERT: the mimosa in its box (Pip: And the mimosa doesn't walk around. But it's alive.) |
+| 36 | 2:20.4 | CU | pp1 | CLOSE-UP: GLITCH, oops pose, screen ?: Oh! So "it moves" is not a good rule? |
+| 37 | 2:24.9 | INS | pp1 | INSERT: card 3 glows; score bar: YOU and Pip +1 (DING!): Card three! What do they have in common? How are they different? |
+| 38 | 2:29.8 | INS | pp1 | INSERT: the word card CLASSIFICATION, Pip beside it: Grouping things like that is called classification. |
+| 39 | 2:33.6 | WIDE | pp1 | WIDE: Pip with a clipboard (Let me check my list! First, pictures.); the trio lay picture cards on the floor |
+| 40 | 2:37.5 | INS | pp1 | INSERT: the picture row LIVING (cat, plant, mushroom): Momo: They all need water, food and air. |
+| 41 | 2:42.0 | INS | pp1 | INSERT: the picture row NON-LIVING (fan, ball, toy dog): Basil: They don't. |
+| 42 | 2:45.2 | INS | pp1 | INSERT: the table fills in, then the graphic organiser: THINGS AROUND US, LIVING / NON-LIVING (TAP TAP!) (Pip) |
+| 43 | 2:49.9 | WIDE | pp1 | WIDE: all three side by side: Pictures, a table, or a graphic organiser. Three ways to show the same groups. |
+| 44 | 2:55.8 | MED | pp1 | MEDIUM: GLITCH turns, looking around, amazed: So many different things at one void deck! |
+| 45 | 2:59.6 | INS | pp1 | INSERT: the void deck's variety, then the word card DIVERSITY (SPARKLE!), Pip beside it: That great variety of living and non-living things is call... |
+| 46 | 3:04.5 | CU | pp1 | CLOSE-UP: Basil, arms crossed: Diversity. Leave it to the expert. |
+| 47 | 3:07.7 | CU | pp1 | CLOSE-UP: Basil, side-eye (Heart: Basil learnt that word four seconds ago.); rimshot |
+| 48 | 3:11.5 | WIDE | pp1 | WIDE (MUSIC ONLY): the trio peel the tape off box after box (RIIIP!); GLITCH copies them a beat behind on his own box (RIIIP!) |
+| 49 | 3:14.4 | INS | pp1 | INSERT (MUSIC ONLY): Momo lifts the mushroom log out of its box into the light |
+| 50 | 3:17.0 | INS | pp1 | INSERT (MUSIC ONLY): Basil peels the LIVING sticker off the broken fan and drops it in the recycling box (PEEL!); GLITCH copies him on the toy dog,... |
+| 51 | 3:19.8 | MED | pp1 | MEDIUM: GLITCH, screen face curious: Show me how you know. |
+| 52 | 3:22.0 | TWO | pp1 | TWO-SHOT: Pip shows the table: We compared them. Same and different. Not "it moves". |
+| 53 | 3:27.1 | CU | pp1 | CLOSE-UP: GLITCH's screen flickers (BZZT!, 2.5 flashes a second): Updating! Lesson stored! |
+| 54 | 3:31.3 | CARD | pp1 | CARD (full frame): P3 LOG · ENTRY 1 · LESSON: SORT BY SAME AND DIFFERENT, NOT BY "IT MOVES" · BEATEN BY: SORT BY WHAT IS THE SAME AND WHAT IS DIFFE... |
+| 55 | 3:37.5 | WIDE | pp1 | WIDE (B-PLOT cutaway): Uncle Lim at his corridor plant rack, an empty spot, kopi in hand; he looks under the rack: Eh, where my money plant? Just n... |
+| 56 | 3:42.1 | MED | pp1 | MEDIUM (B-PLOT): Uncle Lim shuffles off, still looking: Aiyoh. Slowly find lah. |
+| 57 | 3:45.2 | TWO | pp1 | TWO-SHOT: Momo and Pip look around: But my sunflowers aren't here. Where are the garden plants? |
+| 58 | 3:49.4 | MED | pp1 | MEDIUM: GLITCH points off: Oh! I put them somewhere safe. In the storeroom. |
+| 59 | 3:54.8 | CU | pp1 | CLOSE-UP: GLITCH, proud: And I fed them! |
+| 60 | 3:56.8 | CU | pp1 | CLOSE-UP: Pip, worried: Fed them... what? |
+| 61 | 3:59.3 | INS | pp1 | INSERT: a plate of biscuits on top of a plant box (GLITCH: Biscuits!) |
+| 62 | 4:00.9 | CU | pp1 | CLOSE-UP: Momo eyes the biscuits, then shakes her head: Snack break? ...No. Not now, Momo. |
+| 63 | 4:05.4 | CARD | clk2 | CARD: the clock card 12:00 NOON · TRUCK AT 5:00 P.M. (TICK! TICK!) |
+| 64 | 4:07.8 | INS | brk1 | INSERT: the storeroom door opens (CREAK): dark; the boxed sunflowers and beans drooping, lids taped |
+| 65 | 4:09.6 | CU | brk1 | CLOSE-UP: Momo, worried: My sunflowers are drooping! |
+| 66 | 4:11.9 | MED | brk1 | MEDIUM: GLITCH; header RULE 3 · LIVING THINGS EAT: PLANTS NEED BISCUITS |
+| 67 | 4:16.5 | TWO | brk1 | TWO-SHOT (v3 COUNTER-EXAMPLE): Momo holds a biscuit to the sunflower; nothing happens (CHIRP... CHIRP...); the orange ? on RULE 3: But plants don't... |
+| 68 | 4:21.6 | CU | brk1 | CLOSE-UP (v3 NEW IDEA): Pip, thinking: Maybe plants get what they need another way. Water? Light? |
+| 69 | 4:27.5 | WIDE | pick2 | WIDE: pick board (DING!): Pick two! What do these plants need? (the question on screen) |
+| 70 | 4:31.1 | MED | pick2 | MEDIUM: card 1: One: more biscuits! (GLITCH) |
+| 71 | 4:33.4 | MED | pick2 | MEDIUM: card 2: Two: nothing. They're just plants. (Basil) |
+| 72 | 4:36.4 | MED | pick2 | MEDIUM: card 3: Three: water, air, and light, so they can make their own food. (Momo) |
+| 73 | 4:40.2 | WIDE | pick2 | WIDE: the three cards: One, two or three fingers! |
+| 74 | 4:42.4 | CARD | lock2 | CARD: the lock-in (6 s ring, ticking; LOCKED IN!) |
+| 75 | 4:49.4 | INS | a2 | INSERT: Momo beside the drooping sunflower in the storeroom: Is my sunflower sad? |
+| 76 | 4:51.8 | INS | a2 | INSERT: a red trace on the drooping stem; the word card WILTING (It's not sad. It is wilting. It does not have enough water.) |
+| 77 | 4:57.1 | WIDE | a2 | WIDE (MUSIC ONLY): the trio carry the boxes out of the storeroom into the sun (the carry pose is not painted yet: the sitting paintings, code boxes... |
+| 78 | 4:59.7 | INS | a2 | INSERT (MUSIC ONLY): Momo waters each pot (SPLOOSH! SPLOOSH!) |
+| 79 | 5:02.1 | INS | a2 | INSERT (MUSIC ONLY): in the sun, watered, the sunflower lifts a little |
+| 80 | 5:04.4 | INS | a2 | INSERT: Pip drinks from his bottle (GLUG!): All living things need water. We need water to digest food. |
+| 81 | 5:09.4 | CU | a2 | CLOSE-UP: Momo with the watering can: And plants need water to make food. |
+| 82 | 5:12.1 | CU | a2 | CLOSE-UP: Basil, pointing, triumphant: So the plants DO need biscuits! Leave it to the expert! |
+| 83 | 5:16.1 | CU | a2 | CLOSE-UP: Basil deflates (Heart: No biscuits. Plants do not eat.); sad trombone (1 of 3) |
+| 84 | 5:20.5 | WIDE | a2 | WIDE: a sparkle rings the trio and GLITCH by the sunflower (TWINKLE!): Want to see how a plant gets its food? Hold on tight! |
+| 85 | 5:24.5 | MOVE | a2 | MOVE 1 (camera move 1 of 2): THE SHRINK: the camera dives with the trio and GLITCH into Momo's sunflower leaf (Sparkle Warp, leaf-green tunnel; WHO... |
+| 86 | 5:26.1 | WIDE | ride1 | WIDE (the ride): a green world, light streaming down through the leaf: We're inside Momo's sunflower leaf! |
+| 87 | 5:28.9 | CU | ride1 | CLOSE-UP: Momo, big, points up at the shafts of sunlight pouring in: Look! The light is pouring in! |
+| 88 | 5:32.1 | INS | ride1 | INSERT: a soft glow builds where the light lands; a small food-star (TWINKLE!): Plants do not eat, but they can make their own food when there is l... |
+| 89 | 5:36.6 | CARD | ride1 | CARD: the word card FOOD = ENERGY (All living things need food. Food provides living things with energy.) |
+| 90 | 5:41.5 | CU | ride1 | CLOSE-UP: GLITCH, oops pose: In the dark storeroom, there was no light! |
+| 91 | 5:44.6 | WIDE | ride1 | WIDE: a cloud passes over: the light dims, the glow fades; the riders look up |
+| 92 | 5:45.9 | MED | ride1 | MEDIUM: Pip gasps for effect, then laughs (still dim): And the lids were taped shut. No air! |
+| 93 | 5:49.5 | INS | ride1 | INSERT: tiny air bubbles drift through the leaf: All living things need air. They breathe in air that contains oxygen. |
+| 94 | 5:54.7 | WIDE | ride1 | WIDE: the glow returns as the cloud passes: Without air, plants and animals cannot stay alive. |
+| 95 | 5:58.4 | INS | ride1 | POP! back (Sparkle Warp; not a camera move): the riders burst out of the leaf, full size, beside the sunflower |
+| 96 | 6:00.1 | CARD | pp2 | CARD: PAUSE & PREDICT: Let's check! Think about this first. |
+| 97 | 6:03.7 | INS | pp2 | INSERT: the 4-s Think! (the question stays on screen): three pots DARK CUPBOARD · NO WATER · WATER AND LIGHT |
+| 98 | 6:11.9 | MED | pp2 | MEDIUM: Pip holds up a clipboard: Our class did this test. Here are the photos from a week later! |
+| 99 | 6:18.3 | INS | pp2 | INSERT: the pale, thin seedling: Momo: The one in the dark cupboard is pale and weak. |
+| 100 | 6:21.3 | INS | pp2 | INSERT: the wilted seedling: Basil: The one with no water is dry and drooping. |
+| 101 | 6:24.1 | INS | pp2 | INSERT: the healthy seedling (DING!): Pip: The one with water and light is green and strong! |
+| 102 | 6:27.2 | INS | pp2 | INSERT: card 3 glows; score: YOU and Momo +1: Card three! Living things need water, food and air. |
+| 103 | 6:31.6 | CU | pp2 | CLOSE-UP: Momo, cheer pose: We tested it, and we watched what happened. |
+| 104 | 6:34.4 | WIDE | pp2 | WIDE (B-PLOT cutaway): Uncle Lim peers into the lift and the letterboxes: Money plant! Where are you? |
+| 105 | 6:38.0 | MED | pp2 | MEDIUM (B-PLOT): Uncle Lim looks in a dustbin, scratches his head: Last time it never run away one. |
+| 106 | 6:41.1 | CU | pp2 | CLOSE-UP: GLITCH: Show me the data. |
+| 107 | 6:43.0 | INS | pp2 | INSERT: the three photos side by side: Dark, no water: weak. Water and light: strong. |
+| 108 | 6:47.1 | CU | pp2 | CLOSE-UP: GLITCH's screen (BZZT!): Updating! Lesson stored! |
+| 109 | 6:51.3 | CARD | pp2 | CARD (full frame): P3 LOG · ENTRY 2 · LESSON: LIVING THINGS NEED WATER, FOOD AND AIR · PLANTS MAKE THEIR OWN FOOD WHEN THERE IS LIGHT · BEATEN BY: ... |
+| 110 | 6:58.4 | MED | pp2 | MEDIUM: GLITCH hands Momo the biscuit plate: No more biscuits. Biscuits are for Momo. |
+| 111 | 7:02.9 | CU | pp2 | CLOSE-UP: Momo, cheer, crumbs (CRUNCH!): Snack break! Best. Lesson. Ever. |
+| 112 | 7:08.0 | MED | pp2 | MEDIUM: GLITCH zips off after his line (ZOOM!): Now I will finish the sorting by myself! Helping: one hundred percent! |
+| 113 | 7:14.6 | TWO | pp2 | TWO-SHOT: Pip and Basil reach after him: GLITCH, wait! |
+| 114 | 7:16.3 | CARD | clk3 | CARD: the clock card 3:30 P.M. · TRUCK AT 5:00 P.M. (TICK! TICK! TICK!) |
+| 115 | 7:18.3 | INS | brk2 | INSERT: GLITCH taps the mimosa; its leaves fold inwards and droop (FWIP!) |
+| 116 | 7:20.6 | CU | brk2 | CLOSE-UP: GLITCH; header RULE 4 · IT FOLDS = BROKEN: It folded up! It is broken! To the truck! |
+| 117 | 7:25.6 | TWO | brk2 | TWO-SHOT (v3 COUNTER-EXAMPLE): Pip and GLITCH; an inset: Pip's paw jumps back from a steaming cup (YIPE!); the orange ? on RULE 4: When I touch a h... |
+| 118 | 7:31.1 | CU | brk2 | CLOSE-UP (v3 NEW IDEA): Momo: Maybe the mimosa folded because something touched it. Let's watch! |
+| 119 | 7:36.0 | INS | brk2 | INSERT: a seed tray, label SMALL STONES; header RULE 5 · A SEED IS A SMALL STONE (Basil: And why are these seeds marked "small stones"?) |
+| 120 | 7:38.9 | CU | brk2 | CLOSE-UP (v3 COUNTER-EXAMPLE): Momo; an inset: a pebble in a pot (nothing) beside a bean seedling; the orange ? on RULE 5: A stone never grows. Pla... |
+| 121 | 7:43.7 | WIDE | pick3 | WIDE: pick board (DING!): Pick three! The mimosa folded its leaves. What does that tell us? (the question on screen) |
+| 122 | 7:49.4 | MED | pick3 | MEDIUM: card 1: One: it is broken. (GLITCH) |
+| 123 | 7:51.7 | MED | pick3 | MEDIUM: card 2: Two: it is shy. (Basil) |
+| 124 | 7:53.4 | MED | pick3 | MEDIUM: card 3: Three: it responded to a change, like a living thing does. (Pip) |
+| 125 | 7:57.4 | WIDE | pick3 | WIDE: the three cards: One, two or three fingers! |
+| 126 | 7:59.5 | CARD | lock3 | CARD: the lock-in (6 s ring, ticking; LOCKED IN!) |
+| 127 | 8:06.5 | WIDE | a3 | WIDE: by the mimosa, open again; Basil grins at Heart's sparkle (TWINKLE!): Leave it to the expert. Let's look up close! |
+| 128 | 8:10.0 | MOVE | a3 | MOVE 2 (camera move 2 of 2): THE SHRINK: down onto a mimosa leaf; the leaflets tower round them like green walls (Sparkle Warp; WHOOSH!) |
+| 129 | 8:11.6 | WIDE | ride2 | WIDE (the ride): the trio and GLITCH on the mimosa leaf, the leaflets like green walls: Don't touch anything. |
+| 130 | 8:13.7 | CU | ride2 | CLOSE-UP: Basil pokes a leaflet (BOOP.): What, this? |
+| 131 | 8:14.8 | WIDE | ride2 | WIDE: the leaflets fold inwards one by one and close over them like a green roof (FWIP! FWIP! FWIP!) |
+| 132 | 8:16.6 | CU | ride2 | CLOSE-UP: Momo, surprised, under the green roof: We're trapped! |
+| 133 | 8:18.2 | INS | ride2 | INSERT: a red trace on the folded leaflets: The mimosa folds its leaves to protect itself from harm. |
+| 134 | 8:22.5 | CU | ride2 | CLOSE-UP: Pip, worried: So how do we get out? |
+| 135 | 8:24.6 | CARD | ride2 | CARD: the word card RESPOND TO CHANGES (Living things respond to changes. And the leaves re-open after a few minutes.) |
+| 136 | 8:30.0 | WIDE | ride2 | WIDE (MUSIC ONLY): they wait under the green roof: Momo taps her foot, Basil whistles, GLITCH counts 1...; A FEW MINUTES LATER (TICK-TOCK) |
+| 137 | 8:33.3 | CU | ride2 | CLOSE-UP (MUSIC ONLY): GLITCH counts on his screen: 2... 3... |
+| 138 | 8:36.2 | WIDE | ride2 | WIDE: the leaflets open; sunlight floods in (FWOOP!) |
+| 139 | 8:37.6 | CU | ride2 | CLOSE-UP: Momo, cheer: It opened again! It's not broken! |
+| 140 | 8:41.2 | INS | ride2 | INSERT: card 3; score: YOU and Pip +1 (DING!): Card three! |
+| 141 | 8:42.5 | INS | ride2 | POP! back (Sparkle Warp; not a camera move): the riders burst out of the mimosa leaf, full size |
+| 142 | 8:44.5 | INS | a3b | INSERT: the potted plant by the window bends towards the light (Pip: And the potted plant by the window leans towards the light.) |
+| 143 | 8:48.3 | INS | a3b | INSERT: an arrow along the stem, to the sun: The plant grows towards sunlight. It is responding to light. |
+| 144 | 8:52.4 | CU | a3 | CLOSE-UP: the sun comes out from a cloud (SHING!); Momo squeezes her eyes shut |
+| 145 | 8:53.7 | CU | a3 | CLOSE-UP: Momo, eyes shut: Too bright! |
+| 146 | 8:55.3 | MED | a3b | MEDIUM: Momo opens her eyes again (Heart: Shutting our eyes in bright light keeps too much light out, and keeps our eyes safe.) |
+| 147 | 9:00.5 | INS | a3 | INSERT: GLITCH claps, the toy dog sits (CLAP! WHIRR!): Is the robot dog living? It sits when I clap! |
+| 148 | 9:05.4 | INS | a3 | INSERT (v3 COUNTER-EXAMPLE): Basil pushes a toy car; it rolls and stops (VROOM...); the orange ? on the robot dog: A toy car moves when I push it. ... |
+| 149 | 9:09.5 | TWO | a3b | TWO-SHOT: Pip and GLITCH: Let me check my list. There are more clues first. |
+| 150 | 9:13.7 | WIDE | a3 | WIDE: the kindergarten's height chart on the wall (Heart: Living things also grow.) |
+| 151 | 9:15.9 | INS | a3 | INSERT: two marks on the height chart: The kindergarten kids were this short in January. Now they're this tall! |
+| 152 | 9:20.8 | INS | a3 | INSERT: a row of photos: seed, seedling, young plant with leaves, plant with flowers (bigger, and more complex) |
+| 153 | 9:25.9 | CU | a3 | CLOSE-UP: Basil, proud: More complex. Like me. Every day. |
+| 154 | 9:30.0 | CU | a3 | CLOSE-UP: Basil, side-eye (Heart: Basil is the same size as yesterday.); rimshot |
+| 155 | 9:34.1 | MED | a3 | MEDIUM: Basil holds up the seed tray: Now, these "small stones". |
+| 156 | 9:36.2 | TWO | a3 | TWO-SHOT: Momo and Basil plant seeds in a pot (sitting stand-in) (PAT PAT): Those are seeds! Let's plant them. |
+| 157 | 9:39.2 | INS | a3 | INSERT: ONE WEEK LATER (speeded up): time-lapse, the shoots push up (POP! POP!) |
+| 158 | 9:42.1 | CU | a3 | CLOSE-UP: Pip, pointing: A stone would never do that! |
+| 159 | 9:44.4 | INS | a3b | INSERT: REPRODUCE; the seeds, then the underside of a fern leaf, tiny brown dots, red trace: Some plants reproduce by producing seeds. Other plants... |
+| 160 | 9:51.2 | CU | a3 | CLOSE-UP: Momo: And animals? |
+| 161 | 9:52.9 | INS | a3b | INSERT: a picture-book page: a cat with kittens; the page turns: a hen, eggs, a chick hatching (CRACK!): Some animals give birth to their young ali... |
+| 162 | 9:58.6 | INS | a3 | INSERT: a museum sign with a dodo outline: EXTINCT (Living things that cannot survive become extinct. That means they all die out.) |
+| 163 | 10:04.1 | CU | a3 | CLOSE-UP: Pip, thinking: That's why reproducing is so important. |
+| 164 | 10:07.1 | MED | a3b | MEDIUM: GLITCH, surprised: So seeds are living things too! Not stones! |
+| 165 | 10:11.8 | CARD | a3 | CARD: the three words with icons: GROW · RESPOND TO CHANGES · REPRODUCE |
+| 166 | 10:15.5 | CU | a3 | CLOSE-UP: GLITCH's screen (BZZT!): Updating! Lesson stored! |
+| 167 | 10:19.7 | CARD | a3 | CARD (full frame): P3 LOG · ENTRY 3 · LESSON: LIVING THINGS GROW, RESPOND TO CHANGES AND REPRODUCE · BEATEN BY: CHECK EVERY CLUE |
+| 168 | 10:26.2 | WIDE | a3b | WIDE (B-PLOT cutaway): Uncle Lim at the kerb, waving at the street: Truck uncle, wait ah! My money plant still missing! |
+| 169 | 10:31.1 | WIDE | a3 | WIDE: the recycling truck reverses into the void deck (BEEP! BEEP! BEEP!) |
+| 170 | 10:33.7 | CARD | clk4 | CARD: the clock card 4:55 P.M. (TICK!) |
+| 171 | 10:36.1 | CU | clk4 | CLOSE-UP: Basil, worried: The truck! It's early! |
+| 172 | 10:38.7 | MED | clk4 | MEDIUM: GLITCH hugs the toy dog: Quick! The robot dog sits when I clap. Is it living? |
+| 173 | 10:44.7 | WIDE | pick4 | WIDE: the trio turn to camera: You pick! (DING!): Pick four! This time, you decide. Is the robot dog living or non-living? |
+| 174 | 10:51.1 | WIDE | pick4 | WIDE: cards 1-3: One: living, it moves. Two: living, it responds. Three: check every clue. |
+| 175 | 10:57.2 | MED | pick4 | MEDIUM: the trio to the viewer; the YOU hand counts: One, two or three fingers! |
+| 176 | 10:59.3 | CARD | lock4 | CARD: the lock-in (6 s ring, ticking; LOCKED IN!) |
+| 177 | 11:06.3 | INS | clim | INSERT: Pip with the big checklist: NEEDS water · food · air / CAN grow · respond · reproduce: Card three! Let me check my list! |
+| 178 | 11:10.3 | INS | clim | INSERT: the toy's water bowl, still full; a ✗ (Momo: Does it need water?) |
+| 179 | 11:12.3 | INS | clim | INSERT: a battery icon ✗ (Basil: Does it need food? It needs batteries. That's not food.) |
+| 180 | 11:17.1 | INS | clim | INSERT: the toy beside last year's photo: the same size ✗ (Pip: Does it grow?) |
+| 181 | 11:18.8 | INS | clim | INSERT: one toy dog, no puppies; a ✗ (CRICKET CHIRP) (Momo: Can it reproduce?) |
+| 182 | 11:21.7 | CARD | clim | CARD: the toy sits only when its batteries make it; the word card NON-LIVING; score: YOU +1 (DING!) (It moves only when its batteries make it move.... |
+| 183 | 11:27.3 | MED | clim | MEDIUM: GLITCH counts the three methods on his screen ✓ ✓ ✓: Same and different. Test it and watch. Check every clue! |
+| 184 | 11:33.4 | WIDE | clim | WIDE (MUSIC ONLY): the trio and GLITCH load ONLY the cans, bottles and the broken fan on the truck (CLANK! CLUNK!) |
+| 185 | 11:36.4 | INS | clim | INSERT (MUSIC ONLY): GLITCH lifts the last taped box and peeks in (RIIIP!) |
+| 186 | 11:38.5 | INS | clim | INSERT (MUSIC ONLY): GLITCH pulls out Uncle Lim's money plant in its bottle (TA-DA!) |
+| 187 | 11:40.4 | MED | clim | MEDIUM: Uncle Lim hugs his money plant's bottle: Wah! My money plant! |
+| 188 | 11:43.9 | CU | clim | CLOSE-UP: GLITCH, drooping: Sorry, Uncle Lim. I'm still learning. |
+| 189 | 11:47.9 | MED | clim | MEDIUM: Uncle Lim pats GLITCH's head (PAT PAT) and waves the truck off (VROOM!): Never mind lah. Learning is good. Truck uncle, can go already! |
+| 190 | 11:54.6 | WIDE | clim | WIDE: the void deck in the sun, every plant out, the sunflowers upright (SPARKLE!): And my sunflowers are standing tall! Just in time for the show! |
+| 191 | 11:59.3 | INS | mission | INSERT: the stamp on the Clean-Up Day sheet: MISSION COMPLETE! WE WON WITH: SORT BY SAME AND DIFFERENT · TEST IT AND WATCH · CHECK EVERY CLUE (THUNK!) |
+| 192 | 12:04.0 | MED | mission | MEDIUM: Momo, cheer: Living things need water, food and air. And they grow, respond, and reproduce! |
+| 193 | 12:09.8 | WIDE | mission | WIDE: the trio cheer; GLITCH hops: Science wins again! |
+| 194 | 12:11.8 | WIDE | mission | WIDE: Adventure complete! (the garden in the sun, the trio wave) |
+| 195 | 12:13.7 | CARD | mission | CARD: Learn it for your exam: TheOneApp, Explained · P3 EP1-EP3 |
+| 196 | 12:17.2 | INS | mission | INSERT (teaser): GLITCH holding a mushroom in the PLANTS box (Next time: millions of living things, only four groups! Can GLITCH sort them?) |
+| 197 | 12:22.8 | WIDE | sub | WIDE: like and subscribe: Pip boops LIKE, Momo rings the bell, Basil pushes SUBSCRIBE (confetti) |
+| 198 | 12:30.0 | INS | blooper | INSERT (blooper): GLITCH sticks a LIVING sticker on the lens: Is the camera living? |
+| 199 | 12:32.7 | CU | blooper | CLOSE-UP: Pip, deadpan: No. |
+| 200 | 12:34.0 | CU | blooper | CLOSE-UP: Basil asleep on a bench (SNORE.) (GLITCH: Is Basil living?) |
+| 201 | 12:36.3 | CU | blooper | CLOSE-UP: Momo: ...Let me check my list. (rimshot) |
+| 202 | 12:39.1 | WIDE | sting | WIDE: GLITCH alone at his little charging dock at dusk; three log cards glow in turn |
