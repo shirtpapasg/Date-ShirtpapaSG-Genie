@@ -1,4 +1,4 @@
-// song.js (Adventure S1 EP1 "The Great Void Deck Sort", 1 Dec 2026): the Adventure S1 EP4 test clip's song.js unchanged but for one guard:
+// song.js (Adventure S1 EP2 "The Nature Trail Mix-Up", 2 Dec 2026): S1 EP1's song.js unchanged but for memory: the ambience loop reads one copy at an offset (not a full-length copy per repeat; the same sound), and an unused bed (action, noir) makes no buses (6 full-length stereo buses each). Earlier: song.js (Adventure S1 EP1 "The Great Void Deck Sort", 1 Dec 2026): the Adventure S1 EP4 test clip's song.js unchanged but for one guard:
 // a sound file from the sau sfx library that is not on this machine is skipped (silence) instead of stopping the mix (MISSING_SFX lists
 // them); every cue of this episode uses the series' own synth one-shots and beds. Earlier headers follow.
 // song.js (P4 EP4 SAMPLE, 28 Nov 2026: P4 EP3's soundtrack engine unchanged + "dingdong", the help-desk voicing's two-note title sting
@@ -32,7 +32,13 @@ const { SR, Bus, reverb } = require('./audio/dsp'); const I = require('./audio/i
 { const _la = MIX.loadAudio, MISS = new Set(); MIX.loadAudio = (f, o = {}) => { if (fs.existsSync(f)) return _la(f, o); MISS.add(path.basename(f)); return new Bus(Math.max(1, Math.ceil((o.length || 1) * SR))); }; process.on('exit', () => { if (MISS.size) console.log('MISSING_SFX (silent):', [...MISS].join(' ')); }); }
 const PART = process.argv[2] || 1;
 const C = JSON.parse(fs.readFileSync(path.join(__dirname, `cues_p${PART}.json`))), TL = JSON.parse(fs.readFileSync(path.join(__dirname, `tl_p${PART}.json`)));
-const DUR = C.END + .2, N = Math.ceil(DUR * SR), bus = () => new Bus(N), SFX = path.join(__dirname, '..', '..', 'sau', 'sfx');
+// Adventure S1 EP2 (memory): a bus allocates its two full-length channels only when something is first written to it, and the beds'
+// sub-buses that stay empty (e.g. the lite bed's drums) are left out of the envelopes, the ducking and the mixdown (silent either way)
+class LazyBus extends Bus { constructor(n) { super(0); this._L = null; this._R = null; this.n = n; }
+  get L() { if (!this._L) { this._L = new Float32Array(this.n); this._R = new Float32Array(this.n); } return this._L; } set L(v) { this._L = v; }
+  get R() { if (!this._R) { this._L = new Float32Array(this.n); this._R = new Float32Array(this.n); } return this._R; } set R(v) { this._R = v; }
+  get used() { return !!(this._L && this._L.length); } }
+const DUR = C.END + .2, N = Math.ceil(DUR * SR), bus = () => new LazyBus(N), SFX = path.join(__dirname, '..', '..', 'sau', 'sfx');
 const voice = bus(), amb = bus(), verb = bus(), wonder = bus(); let game = bus();   // game: the sfx bus (a let: the humour pass draws its events into its own bus)
 const BPM = 112, BEAT = 60 / BPM, BAR = 4 * BEAT, FADE = .8;
 const beds = {}; const B = (name) => (beds[name] = { drums: bus(), bass: bus(), keys: bus(), lead: bus(), pad: bus(), brass: bus() });
@@ -105,9 +111,9 @@ const R = C.R;
 { const b = B('lite'); for (const k of barsIn(R.lite)) themeBar(b, k, { full: false }); }
 { const b = B('party'); for (const k of barsIn(R.party)) themeBar(b, k, { party: true }); }
 { const b = B('tense'); for (const k of barsIn(R.tense)) tenseBar(b, k); }
-{ const b = B('action'); for (const k of barsIn(R.action || [])) actionBar(b, k); }
-{ const b = B('noir'); for (const k of barsIn(R.noir || [])) noirBar(b, k); }   // P4 EP3
-for (const [name, bd] of Object.entries(beds)) { const e = envelope(R[name]); for (const x of Object.values(bd)) applyEnv(x, e); }
+if ((R.action || []).length) { const b = B('action'); for (const k of barsIn(R.action || [])) actionBar(b, k); }   // Adventure S1 EP2: an unused bed makes no buses (memory)
+if ((R.noir || []).length) { const b = B('noir'); for (const k of barsIn(R.noir || [])) noirBar(b, k); }   // P4 EP3
+for (const [name, bd] of Object.entries(beds)) { const e = envelope(R[name]); for (const x of Object.values(bd)) if (x.used) applyEnv(x, e); }
 // ---------- the journey pad (EP1-EP10's micro-world: a slow warm pad with soft bell tones, no rhythm)
 for (const [a, b] of R.wonder) { const prog = [['D3', 'A3', 'F#4', 'A4'], ['B2', 'F#3', 'D4', 'A4'], ['G2', 'D3', 'B3', 'G4'], ['A2', 'E3', 'C#4', 'A4']]; const step = 5.6;
   for (let t = a, i = 0; t < b; t += step, i++) { const d = Math.min(step + 1.6, b - t + 1.2); for (const n of prog[i % 4]) { const { L, R: Rr } = I.padNote(m(n), d, { cutoff: 700, attack: 1.6, release: 2.2, detune: .16 }); wonder.addStereo(L, Rr, t, .16); }
@@ -115,8 +121,10 @@ for (const [a, b] of R.wonder) { const prog = [['D3', 'A3', 'F#4', 'A4'], ['B2',
 { const e = new Float32Array(N); for (const [a, b] of R.wonder) for (let i = Math.max(0, Math.round(a * SR)); i < Math.min(N, Math.round((b + 1.2) * SR)); i++) { const t = i / SR; e[i] = Math.min(1, (t - a) / 1.2, (b + 1.2 - t) / 1.5); } applyEnv(wonder, e); }
 // ---------- ambiences
 const sfxLen = {}; const loop = (file, a, b, g, fade = 1.0, into = amb) => { const x0 = MIX.loadAudio(path.join(SFX, file), { at: 0, length: 60 }); let len = 0; for (let i = x0.L.length - 1; i > 0; i--) if (Math.abs(x0.L[i]) > 1e-4) { len = i / SR; break; } len = Math.max(1, len - .15);
-  for (let t = a; t < b; t += len) { const x = MIX.loadAudio(path.join(SFX, file), { at: t, length: DUR }); const i0 = Math.round(a * SR), i1 = Math.round(b * SR);
-    for (let i = Math.round(t * SR); i < Math.min(N, Math.round((t + len + .15) * SR)); i++) { const e = Math.min(1, (i - i0) / (fade * SR), (i1 - i) / (fade * SR)); if (e <= 0) continue; into.L[i] += x.L[i] * g * e; into.R[i] += x.R[i] * g * e; } } };
+  // Adventure S1 EP2 (2 Dec 2026): the loop reads the one copy x0 at an offset instead of loading a full-length copy of the file for every
+  // repeat (the same samples; a 13-min episode with long ambiences made ~20 full-length copies and ran the machine out of memory)
+  for (let t = a; t < b; t += len) { const off = Math.round(t * SR), i0 = Math.round(a * SR), i1 = Math.round(b * SR);
+    for (let i = off; i < Math.min(N, Math.round((t + len + .15) * SR), off + x0.L.length); i++) { const e = Math.min(1, (i - i0) / (fade * SR), (i1 - i) / (fade * SR)); if (e <= 0) continue; into.L[i] += x0.L[i - off] * g * e; into.R[i] += x0.R[i - off] * g * e; } } };
 const P = {};
 // cicadas in the afternoon sun: a soft fast rim roll that swells and fades (synth, as EP18's)
 P.cicada = (t, d = 2.4, g = 1) => { for (let x = 0; x < d; x += .018) amb.addMono(I.rim(1.25 + .05 * Math.sin(x * 40), 400 + Math.round(x * 100)), t + x, .03 * g * Math.sin(Math.PI * x / d), .5); };
@@ -412,14 +420,14 @@ const GAME0 = game; const HUM = QUIET ? null : HS.render(C.ev, P, HS.HUMOUR, { s
 if (HUM) { MIX.duck([HUM.bus], voice, { depth: HUM.D.DUCK_UNDER_VOICE, release: .2 }); HS.limit(HUM.bus, HUM.D.LIMIT / .75, SR);
   if (process.env.HUMOUR_REPORT) fs.writeFileSync(path.join(__dirname, 'out', 'humour_report.json'), JSON.stringify(HUM.report, null, 1)); console.log('humour events', HUM.report.length); }
 // ---------- mix: the music ducks under every voice line; the ambience and the journey pad duck a little
-const music = []; for (const bd of Object.values(beds)) music.push(...Object.values(bd));
+const music = []; for (const bd of Object.values(beds)) music.push(...Object.values(bd).filter((x) => x.used));
 MIX.duck(music, voice, { depth: .62, release: .3 }); MIX.duck([amb], voice, { depth: .4, release: .3 }); MIX.duck([wonder], voice, { depth: .35, release: .5 }); MIX.duck([game], voice, { depth: .25, release: .2 });
 MIX.duck([calm], voice, { depth: .4, release: .3 });
 if (HUM) MIX.duck([...music, amb, wonder, calm, game], HUM.bus, { depth: HUM.D.BED_DUCK, release: .25 });   // the beds make room for a gag
 const stems = { amb, wonder, game, voice, calm, verb: reverb(verb, { room: .7, damp: .4 }) }; const GAIN = { amb: 2.0, wonder: .85, game: .75, voice: 2.3, calm: 1.5, verb: .9 };
 if (HUM) { stems.humour = HUM.bus; GAIN.humour = .75; }
 const BG = { drums: .5, bass: .55, keys: 1.6, lead: .9, pad: 1.4, brass: 1.0 };
-for (const [name, bd] of Object.entries(beds)) for (const [k, x] of Object.entries(bd)) { stems[name + '_' + k] = x; GAIN[name + '_' + k] = BG[k] * (name === 'lite' ? .9 : name === 'tense' ? 1.5 : name === 'action' ? 1.15 : name === 'noir' ? 1.1 : 1); }
+for (const [name, bd] of Object.entries(beds)) for (const [k, x] of Object.entries(bd)) { if (!x.used) continue; stems[name + '_' + k] = x; GAIN[name + '_' + k] = BG[k] * (name === 'lite' ? .9 : name === 'tense' ? 1.5 : name === 'action' ? 1.15 : name === 'noir' ? 1.1 : 1); }
 const mix = MIX.mixdown(stems, GAIN, { stemDir: process.env.STEMS ? path.join(__dirname, "out", "stems") : null }); MIX.highpass(mix, 30);
 // GLITCH's final sting (script 7:53.7): TRUE SILENCE (every bus at zero) for 1.8 s before his line, and silence over the black end card:
 // both spans hard-muted in the mix (10 ms ramps), so no reverb tail or bed leaks in

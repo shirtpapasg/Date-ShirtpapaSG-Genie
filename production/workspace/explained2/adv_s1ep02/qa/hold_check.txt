@@ -1,0 +1,4 @@
+/dev/shm/adv_s1ep02/adv_s1ep02.mp4: 3121 frames at 4 fps (780.2 s); 220 picture changes; mean hold 3.5 s
+longest hold: 9.50 s (155.25 - 164.75)
+top 8 holds: 9.5 s @ 155.2, 9.2 s @ 122.0, 9.0 s @ 560.2, 8.5 s @ 38.8, 7.8 s @ 302.2, 7.8 s @ 674.0, 7.5 s @ 72.0, 7.5 s @ 111.0
+holds over 10 s: 0
