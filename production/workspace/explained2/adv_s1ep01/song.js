@@ -35,6 +35,8 @@ const C = JSON.parse(fs.readFileSync(path.join(__dirname, `cues_p${PART}.json`))
 const DUR = C.END + .2, N = Math.ceil(DUR * SR), bus = () => new Bus(N), SFX = path.join(__dirname, '..', '..', 'sau', 'sfx');
 const voice = bus(), amb = bus(), verb = bus(), wonder = bus(); let game = bus();   // game: the sfx bus (a let: the humour pass draws its events into its own bus)
 const BPM = 112, BEAT = 60 / BPM, BAR = 4 * BEAT, FADE = .8;
+// (v3, 2 Dec: the episode grew to 12:47, so the empty 'action' and 'noir' beds are no longer allocated: 12 silent stereo busses, about
+// 3.5 GB, pushed the mix past the session's memory limit; the sound is unchanged)
 const beds = {}; const B = (name) => (beds[name] = { drums: bus(), bass: bus(), keys: bus(), lead: bus(), pad: bus(), brass: bus() });
 // ---------- voices
 for (const id of TL.order) MIX.loadAudio(path.join(__dirname, 'voice', id + '.wav'), { at: TL.lines[id].t, length: DUR }).mixInto(voice, TL.lines[id].who === 'heart' ? 1 : TL.lines[id].who === 'chant' ? (TL.lines[id].gain || .8) : .78);
@@ -105,8 +107,8 @@ const R = C.R;
 { const b = B('lite'); for (const k of barsIn(R.lite)) themeBar(b, k, { full: false }); }
 { const b = B('party'); for (const k of barsIn(R.party)) themeBar(b, k, { party: true }); }
 { const b = B('tense'); for (const k of barsIn(R.tense)) tenseBar(b, k); }
-{ const b = B('action'); for (const k of barsIn(R.action || [])) actionBar(b, k); }
-{ const b = B('noir'); for (const k of barsIn(R.noir || [])) noirBar(b, k); }   // P4 EP3
+if ((R.action || []).length) { const b = B('action'); for (const k of barsIn(R.action || [])) actionBar(b, k); }
+if ((R.noir || []).length) { const b = B('noir'); for (const k of barsIn(R.noir || [])) noirBar(b, k); }   // P4 EP3
 for (const [name, bd] of Object.entries(beds)) { const e = envelope(R[name]); for (const x of Object.values(bd)) applyEnv(x, e); }
 // ---------- the journey pad (EP1-EP10's micro-world: a slow warm pad with soft bell tones, no rhythm)
 for (const [a, b] of R.wonder) { const prog = [['D3', 'A3', 'F#4', 'A4'], ['B2', 'F#3', 'D4', 'A4'], ['G2', 'D3', 'B3', 'G4'], ['A2', 'E3', 'C#4', 'A4']]; const step = 5.6;

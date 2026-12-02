@@ -1,4 +1,4 @@
-/dev/shm/adv_s1ep01/adv_s1ep01.mp4: 2854 frames at 4 fps (713.5 s); 232 picture changes; mean hold 3.1 s
-longest hold: 8.25 s (329.25 - 337.50)
-top 8 holds: 8.2 s @ 329.2, 7.2 s @ 102.5, 7.0 s @ 14.0, 7.0 s @ 92.0, 7.0 s @ 248.0, 7.0 s @ 377.0, 7.0 s @ 430.2, 7.0 s @ 606.2
+/dev/shm/adv_s1ep01/render/video_p1.mp4: 3066 frames at 4 fps (766.5 s); 241 picture changes; mean hold 3.2 s
+longest hold: 8.25 s (363.75 - 372.00)
+top 8 holds: 8.2 s @ 363.8, 7.8 s @ 157.5, 7.2 s @ 126.2, 7.0 s @ 14.0, 7.0 s @ 115.5, 7.0 s @ 282.2, 7.0 s @ 479.5, 7.0 s @ 659.2
 holds over 10 s: 0

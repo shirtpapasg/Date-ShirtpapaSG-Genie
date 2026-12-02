@@ -1,4 +1,6 @@
-/dev/shm/adv_s1ep01/adv_s1ep01.mp4: 2854 frames at 4 fps; 195 shots (cuts found in the picture)
-moving shots (camera travel > 24 px on 3+ frames in a row): 0 (allowed: 2)
-still shots: 195; the largest travel in a still shot: 78 px (single frames: shakes, animation)
+/dev/shm/adv_s1ep01/render/video_p1.mp4: 3066 frames at 4 fps; 203 shots (cuts found in the picture)
+moving shots (camera travel > 24 px on 3+ frames in a row): 2 (allowed: 2)
+   312.00 -  316.00  travel up to     49 px
+   407.00 -  411.25  travel up to     41 px
+still shots: 201; the largest travel in a still shot: 140 px (single frames: shakes, animation)
 RESULT: PASS

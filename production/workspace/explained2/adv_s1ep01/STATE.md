@@ -1,8 +1,52 @@
-# TheOneApp, ADVENTURE S1 EP1 "The Great Void Deck Sort": THE FULL EPISODE. STATE (1 Dec 2026)
+# TheOneApp, ADVENTURE S1 EP1 "The Great Void Deck Sort": THE FULL EPISODE. STATE (v3, 2 Dec 2026; v2 1 Dec)
 The teacher, 1 Dec 2026: "do 1 episode in full"; the script v2 OK'd ("ok"; vault `Plans/videos/Adventure/s1_ep01_void_deck_sort_script.md`,
 craft notes `reference_episodes_notes.md`). **Built: the whole episode, 11:53.4 (713.4 s), 1920x1080 at 60 fps**, P3 Chapter 1 (living and
 non-living things), Season 1 (P3). **NOT uploaded; nothing on YouTube, in TheOneApp or on the website changed.** A first build of the v1
 script was stopped part-way (commit 82207be); this build continues its code, updated line for line to v2.
+
+## v3 (2 Dec 2026): the counter-examples (CURRENT BUILD: 12:46.6, 766.6 s)
+The teacher watched v2 (live as MhVV40bkWEI) and asked: "When Glitch mentioned a misconception, make sure a pet buddy immediately question
+him back with a counter example... Then another pet buddy can come up with another hypothesis. make this interaction obvious so students who
+pause and stop watching the front part of the show does not walk away with a misconception." The vault script is v3 (rows marked v3). Built:
+- **10 new lines** (script.py, ids c09a, c09b, a103b, a104b, b03, b04, d01b, d01c, d03, a317b) and **2 changed lines**: c10 is now "And my
+  sunflowers ARE living. They can't go in the truck!" (was "Are my sunflowers even alive? They never move!"); a106 is Momo's new idea
+  "Moving isn't the clue. Let's compare things: what's the same, what's different?" (was "Hmm. That doesn't sound right.").
+- **The orange ? (`adv1v3.js`):** each wrong rule gets a big orange ? 1.0 s into the buddy's counter-example line. The ? stays on the rule
+  until the rule is beaten, in three places: his header signs, a floating badge above his head in every shot he is in, and a rule tag at the
+  top of the counter-example and new-idea shots. When the rule is beaten, the tag shows a red ✗ at its start and the right idea in a green
+  pill under it:
+  - rules 1 and 2: at "Card three!" of pick 1 (✓ SORT BY SAME AND DIFFERENT);
+  - rule 3: at "No biscuits. Plants do not eat." (✓ PLANTS DO NOT EAT);
+  - rule 4: at "It opened again!" (✓ IT RESPONDS TO CHANGES);
+  - rule 5: at "A stone would never do that!" (✓ A SEED IS A LIVING THING);
+  - the robot dog: at "The robot dog is non-living." (✓ THE ROBOT DOG IS NON-LIVING).
+- **Obvious on screen:** each counter-example carries an orange BUT WAIT! pill; each new idea carries a NEW IDEA: ... pill with a light bulb
+  (WATER? FOOD? / SAME? DIFFERENT? / WATER? LIGHT? / SOMETHING TOUCHED IT?).
+- **New code art:** Grandpa Chinchilla asleep in his armchair (an older grey chinchilla, little glasses, a cardigan, breathing, ZZZ; no
+  painting), a steaming cup with a paw that jumps back (YIPE!), a pebble pot beside a bean seedling, a toy car (VROOM...). The fan clicks
+  off and slows to a stop (CLICK!).
+- **Every wrong idea answered at once (gaps measured on the timeline; the counter-example always starts 0.49 s after GLITCH stops):**
+
+| Wrong idea (GLITCH) | ends | Counter-example | starts | gap | New idea |
+|---|---|---|---|---|---|
+| c09: Plants never move. So they are non-living! | 0:39.8 | c09a Pip: grandpa asleep | 0:40.3 | 0.49 s | c09b Momo: water and food? |
+| a102+a103: Rule one: if it moves, it is living. / The fan moves. The ball rolls. Living! | 1:19.5 | a103b Basil: the fan switched off | 1:20.0 | 0.49 s | a106 Momo: compare same / different |
+| a104: Rule two: if it stays still, it is non-living. | 1:28.2 | a104b Pip: mushrooms never walk | 1:28.7 | 0.49 s | a106 Momo: compare same / different |
+| b02: Living things eat. So I gave them biscuits. | 4:16.3 | b03 Momo: plants have no mouths | 4:16.8 | 0.49 s | b04 Pip: water? light? |
+| d01: It folded up! It is broken! To the truck! | 7:25.4 | d01b Pip: paw jumps back from a hot cup | 7:25.9 | 0.49 s | d01c Momo: something touched it? |
+| d02: (RULE 5 · A SEED IS A SMALL STONE, on Basil's seed tray) | 7:38.7 | d03 Momo: a stone never grows | 7:39.2 | 0.49 s | —  |
+| a317: Is the robot dog living? It sits when I clap! | 9:05.1 | a317b Basil: a toy car moves when pushed | 9:05.6 | 0.49 s | a318 Pip: more clues first |
+
+longest line 6.30 s; END 766.57 s
+
+  Not counted: the pick cards' "One: ..." options GLITCH reads out (the viewer's choices, answered at each pick's reveal; by then their rule
+  is already marked with the ?) and the blooper's questions (answered at once).
+- **The voices:** the RAM voice folder had been cleared (a container restart), so every line was voiced again with the same recipe
+  (the timeline was rebuilt from the new files, so every time after 0:39 shifted; a120 is again spread by word length).
+- **song.js:** the empty 'action' and 'noir' music beds are no longer allocated. At 12:47 those 12 silent stereo busses, about 3.5 GB,
+  pushed the mix past the session's memory limit (the mix was killed twice). The sound is unchanged.
+- The robot-dog toy-car insert sits on a plain warm backdrop. The first render cut from the clapping garden insert to a near-identical
+  framing, and `shot_rules --video` found only 27 % of the picture changing. The span 9:05-9:10 was re-rendered and spliced in.
 
 ## STAND-INS (say so to the teacher)
 - **GLITCH v0.3 is a CODE STAND-IN** (`glitch3.js`, baked to `art/glitch_v3<pose>.png` by `bake_glitch3.js`): smaller, rounder and newer-looking
