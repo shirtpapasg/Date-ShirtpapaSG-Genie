@@ -1,0 +1,96 @@
+{
+ "name": "basil",
+ "pad": 120,
+ "src_scale": 0.5,
+ "size": [
+  731,
+  774
+ ],
+ "order": [
+  "far_arm",
+  "far_leg",
+  "near_leg",
+  "tail",
+  "body",
+  "near_arm"
+ ],
+ "pivot": {
+  "root": [
+   285,
+   420
+  ],
+  "hip": [
+   285,
+   373
+  ],
+  "far_hip_offset": [
+   14,
+   0
+  ],
+  "far_floor_offset": -5,
+  "ankle": [
+   345,
+   487
+  ],
+  "near_shoulder": [
+   288,
+   268
+  ],
+  "far_shoulder": [
+   402,
+   290
+  ],
+  "tail_root": [
+   200,
+   400
+  ]
+ },
+ "tail_line": [
+  [
+   200,
+   400
+  ],
+  [
+   150,
+   400
+  ],
+  [
+   100,
+   395
+  ],
+  [
+   60,
+   360
+  ],
+  [
+   45,
+   320
+  ],
+  [
+   55,
+   280
+  ],
+  [
+   70,
+   240
+  ],
+  [
+   65,
+   200
+  ],
+  [
+   40,
+   170
+  ],
+  [
+   10,
+   160
+  ]
+ ],
+ "outline_bgr": [
+  51.0,
+  33.5,
+  17.0
+ ],
+ "note": "part PNGs share one canvas = (source picture * src_scale) + pad px margin; pivots are in scaled source picture pixels"
+}
