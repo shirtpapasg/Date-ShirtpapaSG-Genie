@@ -38,6 +38,11 @@ const SH_A2 = () => [
     render: (t) => buCU(t, "momo", { side: "L", set: (t) => storeCU(t, { door: 1 }), poses: [[0, "surprised"]], look: 3 }) },
   { t0: CB("b02"), kind: "MED", subj: ["glitch", "rule3"], scene: "brk1", label: "MEDIUM: GLITCH; header RULE 3 · LIVING THINGS EAT: PLANTS NEED BISCUITS",
     render: (t) => gCU(t, { side: "R", set: (t) => storeroom(t, { door: 1 }), h: 540, y: 1040, x: 1300, g: { poses: [[0, "proud"]], faces: [[0, "proud"]] }, sign: [MK("r3") - .3, "RULE 3 · LIVING THINGS EAT: PLANTS NEED BISCUITS", { k: .95 }], under: TF(520, 900, 1.4, biscuitPlate()) }) },
+  { t0: CB("b03"), kind: "TWO", subj: ["momo", "sunflower", "biscuit"], scene: "brk1", label: "TWO-SHOT (v3 COUNTER-EXAMPLE): Momo holds a biscuit to the sunflower; nothing happens (CHIRP... CHIRP...); the orange ? on RULE 3: But plants don't have mouths! Have you ever seen a sunflower chew?",
+    render: (t) => storeCU(t, { door: 1 }, 1200, 620, 1.7) + TF(1300, 1040, 1.6, sunflowerP(t, 1)) + stageCast("momo", 560, 1300, 900, t, { look: 4, poses: [[0, "sit"]], held: heldThing("momo", () => `<g transform="translate(150 -40)"><circle r="44" fill="#E0A458" ${OL(6)}/>${[[-14, -10], [12, -14], [0, 12], [18, 10]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="5" fill="#9A6230"/>`).join("")}</g>`), keepPose: true, noreact: true })
+      + ruleTag(t, "r3", CB("b03"), 960, 90) + butWait(t, LA("b03") - .05, 600, 220, .9) + SFX(t, MK("chirpB") + .1, 1500, 300, "CHIRP... CHIRP...", { size: 56, d: 1.2 }) },
+  { t0: CB("b04"), kind: "CU", subj: ["pip"], scene: "brk1", label: "CLOSE-UP (v3 NEW IDEA): Pip, thinking: Maybe plants get what they need another way. Water? Light?",
+    render: (t) => buCU(t, "pip", { side: "R", set: (t) => storeCU(t, { door: 1 }, 500, 600), poses: [[0, "thinking"]], look: -3, extra: ruleTag(t, "r3", CB("b04"), 760, 90) + ideaTag(t, LA("b04") + 1.8, 680, 330, "WATER? LIGHT?", .95) }) },
   // ================= PICK 2 =================
   { t0: SCN.pick2.t0, kind: "WIDE", subj: ["board"], scene: "pick2", label: "WIDE: pick board (DING!): Pick two! What do these plants need? (the question on screen)",
     render: (t) => bg("stage") + (t >= LA("a201") + 1.0 ? qLine(PICK2.q) : "") + pickBoard(t, PICK2, { slide: 1, t0: SCN.pick2.t0 + .15, id: "p2" }) + SFX(t, MK("pk2"), 1700, 200, "DING!", { size: 84 }) },
@@ -73,7 +78,7 @@ const SH_A2 = () => [
   { t0: CB("a214"), kind: "CU", subj: ["basil"], scene: "a2", label: "CLOSE-UP: Basil, pointing, triumphant: So the plants DO need biscuits! Leave it to the expert!",
     render: (t) => buCU(t, "basil", { side: "R", set: "gd", poses: [[0, "pointing"]], look: -2 }) },
   { t0: CB("a215"), kind: "CU", subj: ["basil", "deflate"], scene: "a2", label: "CLOSE-UP: Basil deflates (Heart: No biscuits. Plants do not eat.); sad trombone (1 of 3)",
-    render: (t) => buCU(t, "basil", { side: "L", set: "gd", h: 1250, y: 1500, poses: [[0, "sit"], [LA("a215") + .6, "worried"]], look: 3 }) + chipIn(t, LA("a215") + 1.2, 1300, 300, "✗ PLANTS EAT", 54, "#fff", "#E1251B") + SFX(t, MK("trom1") + .1, 1320, 620, "WAH-WAH...", { size: 70, d: 1.3 }) },
+    render: (t) => buCU(t, "basil", { side: "L", set: "gd", h: 1250, y: 1500, poses: [[0, "sit"], [LA("a215") + .6, "worried"]], look: 3 }) + ruleTag(t, "r3", LA("a215") - .1, 900, 150, { k: .7 }) + SFX(t, MK("trom1") + .1, 1320, 620, "WAH-WAH...", { size: 70, d: 1.3 }) },
   { t0: CB("a216"), kind: "WIDE", subj: ["trio", "glitch", "sunflower", "sparkle"], scene: "a2", label: "WIDE: a sparkle rings the trio and GLITCH by the sunflower (TWINKLE!): Want to see how a plant gets its food? Hold on tight!",
     render: (t) => gardenSun(t, { sparkle: MK("twink") - .3 }) + SFX(t, MK("twink") + .1, 760, 250, "TWINKLE!", { size: 70, col: "#FFF2A8" }) },
   // ---- MOVE 1 (camera move 1 of 2): THE SHRINK into Momo's sunflower leaf (Sparkle Warp; WHOOSH!)

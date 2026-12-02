@@ -4,6 +4,8 @@ Plans/videos/Adventure/s1_ep01_void_deck_sort_script.md; outline s1_ep01_pilot_o
 The build sets the real times (the script's times are the model's); no science wording is changed. v2 adds Momo's stake (her
 sunflowers for the kindergarten's show), the two shrink rides (the episode's only camera moves: ../transitions.js, Sparkle Warp),
 the Uncle Lim B-plot, the catchphrases and four wordless MUSIC ONLY beats (marks mont1, mont2, wait3, mont4).
+v3 (teacher, 2 Dec 2026): each wrong idea of GLITCH's is answered at once by a buddy's counter-example, then another buddy's new idea
+(c09a/c09b/c10, a103b, a104b/a106, b03/b04, d01b/d01c, d03, a317b); his rule gets a big orange ? until the rule is beaten.
 SEQ items: ("scene", name) · ("say", id, who, text, {opts}) · ("unison", id, text, {opts}) (the trio together) · ("wait", s) · ("mark", name).
 Speakers: heart, pip, basil, momo, glitch (little GLITCH v0.3: the series GLITCH recipe), lim (Uncle Lim)."""
 import re
@@ -31,7 +33,10 @@ SEQ1 = [
  ("say", "c08", P, "Um... Momo?", o(post=.1)),
  ("mark", "reveal"), ("wait", 1.9),
  ("say", "c09", G, "Plants never move. So they are non-living!", o(pre=.2)),
- ("say", "c10", M, "Are my sunflowers even alive? They never move!", o()),
+ # v3 (teacher, 2 Dec): every wrong idea of GLITCH's is answered AT ONCE by a buddy's counter-example, then another buddy's new idea
+ ("say", "c09a", P, "Wait! My grandpa doesn't move when he's asleep. But he's still living!", o(pre=.3, kw=[["huh", "wait"]])),
+ ("say", "c09b", M, "So not moving doesn't mean non-living. Maybe living things need something, like water and food?", o()),
+ ("say", "c10", M, "And my sunflowers ARE living. They can't go in the truck!", o(pre=S2)),
  ("say", "c11", B, "Leave it to the expert! We have until five o'clock.", o(post=.2, kw=[["chest", "expert!"]])),
  ("mark", "gulp"), ("wait", 1.0),
  # ================= TITLE =================
@@ -42,8 +47,10 @@ SEQ1 = [
  ("say", "a101", P, "GLITCH, how did you sort them?", o()),
  ("say", "a102", G, "Easy! Rule one: if it moves, it is living.", o(kw=[["r1", "rule"]])),
  ("say", "a103", G, "The fan moves. The ball rolls. Living!", o(pre=S2, kw=[["whirr", "fan"], ["roll", "ball"]])),
- ("say", "a104", G, "Rule two: if it stays still, it is non-living.", o(pre=S2, kw=[["r2", "rule"]])),
- ("say", "a106", M, "Hmm. That doesn't sound right.", o()),
+ ("say", "a103b", B, "But the fan only moves when you switch it on. Off, it just sits there!", o(pre=.3, kw=[["click", "off"]])),
+ ("say", "a104", G, "Rule two: if it stays still, it is non-living.", o(kw=[["r2", "rule"]])),
+ ("say", "a104b", P, "And mushrooms never walk around. They're living things too!", o(pre=.3)),
+ ("say", "a106", M, "Moving isn't the clue. Let's compare things: what's the same, what's different?", o()),
  ("scene", "pick1"), ("wait", .2),
  ("say", "a107", H, "Let's help GLITCH. Pick one!", o(kw=[["pk1", "pick"]])),
  ("say", "a108", H, "How do we know what is living?", o()),
@@ -93,7 +100,10 @@ SEQ1 = [
  ("scene", "clk2"), ("mark", "clk2"), ("wait", 2.3),
  ("scene", "brk1"), ("mark", "creak"), ("wait", 2.0),
  ("say", "b01", M, "My sunflowers are drooping!", o(pre=.2)),
- ("say", "b02", G, "Living things eat. So I gave them biscuits.", o(post=.6, kw=[["r3", "eat."]])),
+ ("say", "b02", G, "Living things eat. So I gave them biscuits.", o(kw=[["r3", "eat."]])),
+ ("say", "b03", M, "But plants don't have mouths! Have you ever seen a sunflower chew?", o(pre=.3, kw=[["chew", "chew?"]], post=.2)),
+ ("mark", "chirpB"), ("wait", .9),
+ ("say", "b04", P, "Maybe plants get what they need another way. Water? Light?", o(pre=.2, post=.6)),
  # ================= ACT 2 "The Biscuit Garden" =================
  ("scene", "pick2"), ("wait", .2),
  ("say", "a201", H, "Pick two! What do these plants need?", o(kw=[["pk2", "pick"]])),
@@ -152,7 +162,10 @@ SEQ1 = [
  ("scene", "clk3"), ("mark", "clk3"), ("wait", 2.3),
  ("scene", "brk2"), ("mark", "fwip"), ("wait", 2.2),
  ("say", "d01", G, "It folded up! It is broken! To the truck!", o(pre=.2, kw=[["r4", "broken!"]])),
- ("say", "d02", B, "And why are these seeds marked \"small stones\"?", o(post=.6, kw=[["r5", "marked"]])),
+ ("say", "d01b", P, "When I touch a hot cup, my paw jumps back. That doesn't mean I'm broken!", o(pre=.3, kw=[["yipe", "back."]])),
+ ("say", "d01c", M, "Maybe the mimosa folded because something touched it. Let's watch!", o()),
+ ("say", "d02", B, "And why are these seeds marked \"small stones\"?", o(kw=[["r5", "marked"]])),
+ ("say", "d03", M, "A stone never grows. Plant a seed, and a little plant comes up!", o(pre=.3, post=.6, kw=[["seedl", "plant"]])),
  # ================= ACT 3 "Grow, Respond, Reproduce" =================
  ("scene", "pick3"), ("wait", .2),
  ("say", "a301", H, "Pick three! The mimosa folded its leaves. What does that tell us?", o(kw=[["pk3", "pick"]])),
@@ -185,6 +198,7 @@ SEQ1 = [
  ("say", "a314", M, "Too bright!", o(pre=.2)),
  ("say", "a315", H, "Shutting our eyes in bright light keeps too much light out, and keeps our eyes safe.", o()),
  ("say", "a317", G, "Is the robot dog living? It sits when I clap!", o(kw=[["clap", "clap!"]])),
+ ("say", "a317b", B, "A toy car moves when I push it. That doesn't make it alive!", o(pre=.3, kw=[["push", "push"]])),
  ("say", "a318", P, "Let me check my list. There are more clues first.", o()),
  ("say", "a319", H, "Living things also grow.", o()),
  ("say", "a320", M, "The kindergarten kids were this short in January. Now they're this tall!", o(kw=[["hShort", "short"], ["hTall", "tall!"]])),

@@ -94,7 +94,7 @@ function buCU(t, who, o = {}) { const side = o.side || "L", x = o.x || (side ===
 // a CLOSE-UP of GLITCH v0.3: the set blurred behind, him big (o.h 760 px); o.side, o.pose(s), o.face(s), o.head, o.sign [t0, text, opts]
 function gCU(t, o = {}) { const side = o.side || "R", x = o.x || (side === "L" ? 660 : 1260), h = o.h || 720, y = o.y || 1050;
   const back = typeof o.set === "function" ? o.set(t) : o.set === "gd" ? gdCU(t, o.wx || 1300, 720, 2.0, 6) : o.set === "st" ? storeroom(t, { door: 1 }) : vdCU(t, o.wx || (side === "L" ? 1300 : 1500), 720, 2.0, 6, o.so || {});
-  return back + (o.under || "") + g3(t, x, y, h, { flip: side === "R", ...(o.g || {}) }) + (o.sign ? g3Sign(t, o.sign[0], x, y - h * 1.18 - 60, o.sign[1], o.sign[2] || {}) : "") + (o.extra || ""); }
+  return back + (o.under || "") + g3(t, x, y, h, { flip: side === "R", noq: !!o.sign, ...(o.g || {}) }) + (o.sign ? g3Sign(t, o.sign[0], x, y - h * 1.18 - 60, o.sign[1], o.sign[2] || {}) : "") + (o.extra || ""); }
 // an INSERT on a plain backdrop (Dr Binocs style): inner svg, o.c0 o.c1 backdrop colours
 const insP = (t, inner, o = {}) => plainBackdrop({ c0: o.c0 || "#FFFBEF", c1: o.c1 || "#F3E3C2" }) + inner;
 
@@ -126,10 +126,17 @@ const SH_COLD = () => [
     render: (t) => vdCU(t, 1350, 800, 2.4, 6) + TF(820, 1060, 2.0, boxC(t, { label: "NON-LIVING", tape: 1, plant: "sun" })) + stageCast("pip", 1560, 1280, 820, t, { flip: true, look: -4, poses: [[0, "thinking"]] }) },
   { t0: MK("reveal") - .05, kind: "WIDE", subj: ["momo", "pip", "basil", "glitch", "boxes"], scene: "cold", label: "WIDE (the reveal, WHOOSH): every plant taped into boxes; the toys and the fan wear LIVING stickers; CLEAN-UP DAY · RECYCLING TRUCK 5:00 P.M.",
     render: (t) => vdWorld(t, VD_WIDE(), { poses: { momo: [[0, "surprised"]], pip: [[0, "surprised"]], basil: [[0, "surprised"]] }, g: { faces: [[0, "proud"]], poses: [[0, "proud"]] } }) + SFX(t, MK("reveal"), 960, 560, "WHOOSH!", { size: 100, d: 1.2, rot: -4 }) },
-  { t0: CB("c09"), kind: "MED", subj: ["glitch", "boxes"], scene: "cold", label: "MEDIUM: GLITCH beams beside the box tower: Plants never move. So they are non-living!",
-    render: (t) => { const c = cam([1800, 820], 1.9, [1100, 600]); return setBG(t, "vd", c, { blur: 2, props: () => vdProps(t) }) + g3(t, 640, 1040, 520, { poses: [[0, "point"], [LA("c09") + 1.5, "proud"]], faces: [[0, "proud"]] }); } },
-  { t0: CB("c10"), kind: "CU", subj: ["momo", "box"], scene: "cold", label: "CLOSE-UP: Momo with the sunflower box (the hug pose is not painted yet: her painting beside the box): Are my sunflowers even alive? They never move!",
-    render: (t) => vdCU(t, 1100, 760, 2.0, 6) + stageCast("momo", 820, 1400, 1080, t, { look: 4, poses: [[0, "surprised"], [LA("c10") + 2.0, "thinking"]] }) + TF(1460, 1120, 1.55, boxC(t, { label: "NON-LIVING", tape: 1, plant: "sun" })) },
+  { t0: CB("c09"), kind: "MED", subj: ["glitch", "boxes"], scene: "cold", label: "MEDIUM: GLITCH beams beside the box tower; his header RULE 2 · IT IS STILL = NON-LIVING: Plants never move. So they are non-living!",
+    render: (t) => { const c = cam([1800, 820], 1.9, [1100, 600]); return setBG(t, "vd", c, { blur: 2, props: () => vdProps(t) }) + g3(t, 640, 1040, 520, { poses: [[0, "point"], [LA("c09") + 1.5, "proud"]], faces: [[0, "proud"]] }) + g3Sign(t, LA("c09") + .4, 760, 330, "RULE 2 · IT IS STILL = NON-LIVING", { k: .85 }); } },
+  // ---- v3: the COUNTER-EXAMPLE at once (Pip's grandpa), then the NEW IDEA (Momo); the orange ? on GLITCH's rule from Pip's example
+  { t0: CB("c09a"), kind: "TWO", subj: ["pip", "glitch", "grandpa-inset"], scene: "cold", label: "TWO-SHOT (v3 COUNTER-EXAMPLE): Pip turns to GLITCH at once (HUH?!); an inset: Grandpa Chinchilla snoozing in his armchair, ZZZ, a green tag LIVING: Wait! My grandpa doesn't move when he's asleep. But he's still living!",
+    render: (t) => vdCU(t, 1500, 760, 1.6, 4) + stageCast("pip", 470, 1200, 760, t, { look: 5, poses: [[0, "surprised"], [LA("c09a") + 1.2, "pointing"]] }) + g3(t, 1600, 1100, 470, { flip: true, poses: [[0, "proud"], [RQ("c09a"), "out"]], faces: [[0, "proud"], [RQ("c09a"), "surprised"]] })
+      + inset(t, LA("c09a") + .5, 1010, 330, 1.0, TF(-20, 230, .88, grandpaChair(t)) + `<rect x="-300" y="150" width="600" height="50" fill="#E9D6B8"/>`, "#F6E7CF") + chipIn(t, LA("c09a") + 2.6, 1010, 560, "LIVING", 46, "#2FA84F", "#fff")
+      + butWait(t, LA("c09a") - .05, 300, 120) + SFX(t, MK("huh") + .05, 1560, 330, "HUH?!", { size: 76 }) },
+  { t0: CB("c09b"), kind: "CU", subj: ["momo"], scene: "cold", label: "CLOSE-UP (v3 NEW IDEA): Momo, thinking, then pointing; GLITCH's RULE 2 tag gets the big orange ?: So not moving doesn't mean non-living. Maybe living things need something, like water and food?",
+    render: (t) => vdCU(t, 1300, 760, 2.0, 6) + stageCast("momo", 1240, 1420, 1080, t, { flip: true, look: -3, poses: [[0, "thinking"], [LA("c09b") + 2.6, "pointing"]] }) + ruleTag(t, "r2", CB("c09b"), 700, 100) + ideaTag(t, LA("c09b") + 2.6, 640, 330, "WATER? FOOD?", .95) },
+  { t0: CB("c10"), kind: "CU", subj: ["momo", "box"], scene: "cold", label: "CLOSE-UP: Momo with the sunflower box (the hug pose is not painted yet: her painting beside the box): And my sunflowers ARE living. They can't go in the truck!",
+    render: (t) => vdCU(t, 1100, 760, 2.0, 6) + stageCast("momo", 820, 1400, 1080, t, { look: 4, poses: [[0, "pointing"], [LA("c10") + 1.8, "arms_crossed"]] }) + TF(1460, 1120, 1.55, boxC(t, { label: "NON-LIVING", tape: 1, plant: "sun" })) + chipIn(t, LA("c10") + .9, 1460, 520, "LIVING!", 50, "#2FA84F", "#fff") },
   { t0: CB("c11"), kind: "CU", subj: ["basil"], scene: "cold", label: "CLOSE-UP: Basil, chest out (Leave it to the expert!), then a gulp (GULP!): We have until five o'clock.",
     render: (t) => buCU(t, "basil", { side: "L", poses: [[0, "arms_crossed"], [MK("chest") + .7, "worried"]] }) + SFX(t, MK("gulp") + .05, 1300, 560, "GULP!", { size: 96 }) },
 ];
@@ -177,10 +184,15 @@ const SH_A1 = () => [
   { t0: CB("a103"), kind: "INS", subj: ["fan", "ball"], scene: "a1", label: "INSERT: the fan turning, the ball rolling (WHIRR!)",
     render: (t) => { const u = clamp((t - MK("roll")) / 2.2); return vdCU(t, 300, 800, 2.2, 6) + TF(560, 1040, 1.7, fanP(t, { on: 1, sticker: "LIVING" })) + TF(1000 + 380 * eo(u), 1040, 1.6, ballP(-360 * eo(u) * 1.2))
       + g3(t, 1700, 1060, 380, { flip: true, poses: [[0, "point"]], faces: [[0, "proud"]] }) + SFX(t, MK("whirr") + .1, 560, 300, "WHIRR!", { size: 84 }) + chipIn(t, MK("whirr") - .1, 900, 220, "✗ IT MOVES = LIVING?", 46, "#fff", "#E1251B"); } },
+  { t0: CB("a103b"), kind: "INS", subj: ["fan-off", "basil"], scene: "a1", label: "INSERT (v3 COUNTER-EXAMPLE): Basil clicks the fan off; it slows and stops (CLICK!); the orange ? on RULE 1: But the fan only moves when you switch it on. Off, it just sits there!",
+    render: (t) => { const off = MK("click") - .1, sp = t < off ? 760 * t : 760 * off + 760 * .6 * (1 - Math.exp(-(t - off) / .6)); return vdCU(t, 300, 800, 2.2, 6) + TF(1000, 1060, 1.7, fanP(t, { spin: sp, sticker: "LIVING" })) + stageCast("basil", 450, 1280, 820, t, { look: 3, poses: [[0, "sit"], [off - .3, "pointing"], [off + 1.2, "arms_crossed"]] })
+      + ruleTag(t, "r1", CB("a103b"), 1180, 100) + butWait(t, LA("a103b") - .05, 1180, 220, .9) + SFX(t, off + .05, 1480, 560, "CLICK!", { size: 80 }); } },
   { t0: CB("a104"), kind: "CU", subj: ["glitch", "rule2"], scene: "a1", label: "CLOSE-UP: GLITCH; header RULE 2 · IT IS STILL = NON-LIVING",
     render: (t) => gCU(t, { side: "L", g: { faces: [[0, "happy"]], poses: [[0, "idle"]] }, sign: [MK("r2") - .1, "RULE 2 · IT IS STILL = NON-LIVING", { k: .9 }], x: 700 }) },
-  { t0: CB("a106"), kind: "CU", subj: ["momo"], scene: "a1", label: "CLOSE-UP: Momo, thinking pose: Hmm. That doesn't sound right.",
-    render: (t) => buCU(t, "momo", { side: "L", poses: [[0, "thinking"]], look: 3 }) },
+  { t0: CB("a104b"), kind: "INS", subj: ["mushlog", "pip"], scene: "a1", label: "INSERT (v3 COUNTER-EXAMPLE): the mushroom log; the orange ? on RULE 2: And mushrooms never walk around. They're living things too!",
+    render: (t) => vdCU(t, 300, 800, 2.4, 6) + TF(820, 1010, 1.9, mushLog()) + stageCast("pip", 1560, 1280, 800, t, { flip: true, look: -4, poses: [[0, "pointing"]] }) + ruleTag(t, "r2", CB("a104b"), 820, 100) + butWait(t, LA("a104b") - .05, 820, 220, .9) + chipIn(t, LA("a104b") + 2.4, 820, 560, "LIVING", 50, "#2FA84F", "#fff") },
+  { t0: CB("a106"), kind: "CU", subj: ["momo"], scene: "a1", label: "CLOSE-UP (v3 NEW IDEA): Momo, pointing: Moving isn't the clue. Let's compare things: what's the same, what's different?",
+    render: (t) => buCU(t, "momo", { side: "L", poses: [[0, "thinking"], [LA("a106") + 1.6, "pointing"]], look: 3, extra: ideaTag(t, LA("a106") + 1.6, 1230, 300, "SAME? DIFFERENT?", .95) }) },
   // ---- PICK 1
   { t0: SCN.pick1.t0, kind: "WIDE", subj: ["board"], scene: "pick1", label: "WIDE: the pick board slides in (DING!): Let's help GLITCH. Pick one!",
     render: (t) => bg("stage") + pickBoard(t, PICK1, { slide: 1, t0: SCN.pick1.t0 + .15 }) + SFX(t, MK("pk1"), 1700, 200, "DING!", { size: 84 }) },
@@ -206,7 +218,8 @@ const SH_A1 = () => [
   { t0: CB("a117"), kind: "CU", subj: ["glitch"], scene: "pp1", label: "CLOSE-UP: GLITCH, oops pose, screen ?: Oh! So \"it moves\" is not a good rule?",
     render: (t) => gCU(t, { side: "R", g: { poses: [[0, "out"]], faces: [[0, "oops"]], head: "?" } }) },
   { t0: CB("a118"), kind: "INS", subj: ["card3-answer"], scene: "pp1", label: "INSERT: card 3 glows; score bar: YOU and Pip +1 (DING!): Card three! What do they have in common? How are they different?",
-    render: (t) => bg("stage") + TF(330, 470, .5, pkCard(t, 1, PICK1.L[0], PICK1.ic[0](t), { id: "a" })) + TF(330, 850, .5, pkCard(t, 2, PICK1.L[1], PICK1.ic[1](t), { id: "a" })) + TF(1100, 600, 1.15, pkCard(t, 3, PICK1.L[2], PICK1.ic[2](t), { glow: .9, stamp: MK("coin1"), id: "a" })) + SFX(t, MK("coin1") + .05, 1700, 300, "DING!", { size: 84 }) },
+    render: (t) => bg("stage") + TF(330, 470, .5, pkCard(t, 1, PICK1.L[0], PICK1.ic[0](t), { id: "a" })) + TF(330, 850, .5, pkCard(t, 2, PICK1.L[1], PICK1.ic[1](t), { id: "a" })) + TF(1100, 600, 1.15, pkCard(t, 3, PICK1.L[2], PICK1.ic[2](t), { glow: .9, stamp: MK("coin1"), id: "a" })) + SFX(t, MK("coin1") + .05, 1700, 300, "DING!", { size: 84 })
+      + ruleTag(t, "r1", MK("coin1") - .2, 1600, 470, { k: .6, noRight: 1 }) + ruleTag(t, "r2", MK("coin1") - .2, 1600, 610, { k: .6, noRight: 1 }) + chipIn(t, MK("coin1") + .3, 1600, 760, "✓ SORT BY SAME AND DIFFERENT", 38, P.leafDeep, "#fff") },
   { t0: CB("a119"), kind: "INS", subj: ["word-class", "pip"], scene: "pp1", label: "INSERT: the word card CLASSIFICATION, Pip beside it: Grouping things like that is called classification.",
     render: (t) => insP(t, TF(760, 820, .8, `<g opacity=".95">${[["cat", -725], ["plant", -435], ["mushroom", -145], ["fan", 145], ["ball", 435], ["dog", 725]].map(([k, x]) => TF(x, 0, .95, picCardA1(k))).join("")}</g>`) + wordCard(t, MK("kwClass") - .15, "CLASSIFICATION", { x: 760, y: 360, size: 120, sub: "grouping things by how they are the same and different" }) + stageCast("pip", 1700, 1120, 560, t, { flip: true, look: -3, poses: [[0, "pointing"]] })) },
   { t0: CB("a120"), kind: "WIDE", subj: ["trio", "cards", "clipboard"], scene: "pp1", label: "WIDE: Pip with a clipboard (Let me check my list! First, pictures.); the trio lay picture cards on the floor",

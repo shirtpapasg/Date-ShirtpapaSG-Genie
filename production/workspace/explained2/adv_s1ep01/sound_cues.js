@@ -70,6 +70,11 @@ window.CUES = (() => { const ev = [], E = (t, k, v) => { if (isFinite(t)) ev.pus
   E(mk("coin4") + .05, "coin"); E(mk("coin4") + .3, "levelup"); ["t1", "t2", "t3"].forEach((k, i) => E(mk(k) - .1, "softpop", i));
   E(mk("mont4") + .5, "clang"); E(mk("mont4") + 1.7, "clunk", 0); E(mk("mont4") + 3.85, "taperip"); E(mk("mont4") + 4.2, "curious"); E(mk("mont4") + 5.7, "sparkle");
   E(mk("pat1") - .3, "pat"); E(mk("vroom") + .2, "whoosh"); E(mk("safe") + .2, "sparkle");
+  // ---- v3: the counter-examples and new ideas (the orange ? pops as each counter-example lands; a click when a rule is beaten)
+  E(mk("huh") + .05, "uhoh"); E(LT("c09a") + 2.0, "sigh"); E(mk("click") - .05, "click"); E(mk("click") + .3, "servo"); E(mk("chirpB") + .1, "cricket"); E(mk("chirpB") + .6, "cricket");
+  E(mk("yipe") - .4, "boing"); E(mk("push") + .25, "roll"); E(mk("seedl"), "softpop", 1);
+  for (const r of RULES()) { E(r.q, "tagpop", 2); E(r.beat + .15, "softpop", 0); }
+  for (const id of ["c09b", "a106", "b04", "d01c"]) E(LT(id) + 1.5, "sparkle");
   // ---- MISSION COMPLETE, the close, the subscribe beat, the blooper, the sting
   E(mk("stamp") + .62, "bigstamp"); E(mk("stamp") + .8, "fanfare"); E(A("m02") - .05, "cheerhit"); E(mk("exam") + .05, "tagpop", 1);
   for (const c of SUBX.cues({ like: MK("klike") - .55, bell: MK("klike") + .7, sub: MK("klike") + 1.95 })) E(c.t, c.k, c.v);
