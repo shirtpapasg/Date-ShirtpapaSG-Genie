@@ -222,6 +222,14 @@ const P4 = {
     cuts: { mango: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#FFF3DC"/><path d="M-420 250 Q-60 200 320 270" stroke="#5E4634" stroke-width="40" fill="none" stroke-linecap="round"/>' + TF(-330, 238, 2.0, leaf57(150, "#2F6E2C"), 30) + TF(150, 250, 2.0, leaf57(140, "#3E8A36"), 20) + TF(-80, 222, 2.5, panicle57(0, 1, {})) + TF(760, -120, 1, mango57(330, 1, { stalk: 40 }), 10) + T(330, 140, '?', 300, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
     layers: [{ cut: 'mango', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
     words: W2('WHAT COMES', 'FIRST?', { s1: 118, s2: 176 }) },
+  // P5 EP8 added 3 Dec (the new Explained P5 EP8, a new plant moves in; chip 'P5'): Pip big and surprised (his plain painting, no goggles: the
+  // page's noitems.js), a saturated CORAL-RED burst (P5 EP7 before it is Basil on violet), WHERE DID THEY GO? (the question, never the answer),
+  // the subject: Pip's small pot crammed with seedlings, a leafy plant C with its dark berries looming beside it, and a ? (p5ep08ex/p5e08art.js)
+  p5ep08ex: { buddy: 'pip', chip: 'P5',
+    bg: { c: ['#FFE8E0', '#FF4D3A', '#7A1408'], at: [860, 430], rays: .22 },
+    cuts: { pot: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#FFF3DC"/><rect x="-430" y="170" width="1460" height="160" rx="0" fill="#E6D3B0"/>' + TF(80, 260, 1.55, crowdPot58(0, {})) + TF(620, 270, 1.05, plantC58(0, 1, {})) + T(960, 60, '?', 300, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'pot', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('WHERE DID', 'THEY GO?', { s1: 128, s2: 156 }) },
 };
 const OUT = (ep) => `${ep}/thumb_buddy.jpg`, OLD = (ep) => `${ep}/thumb_ex.jpg`;
 // register each entry with thumb_v2.js under its folder name
