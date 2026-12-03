@@ -43,7 +43,7 @@ A.box('wall_front_above_door', (1.2, 0.2, 0.7), (0, -0.1, 2.45), WALL, bevel=0.0
 A.box('door_frame_left', (0.08, 0.26, 2.1), (-0.64, -0.1, 1.05), '#F4F1E8', bevel=0.02); A.box('door_frame_right', (0.08, 0.26, 2.1), (0.64, -0.1, 1.05), '#F4F1E8', bevel=0.02)
 A.box('door_frame_top', (1.36, 0.26, 0.08), (0, -0.1, 2.14), '#F4F1E8', bevel=0.02)
 def make_door(name, angle, coll):
-    d = A.box(name, (1.18, 0.05, 2.06), (0, -0.2, 1.05), 'blue', bevel=0.03, hero=True); A.set_origin(d, (-0.59, -0.2, 0.02))
+    d = A.box(name, (1.18, 0.05, 2.06), (0, -0.2, 1.05), 'blue', bevel=0.03); A.set_origin(d, (-0.59, -0.2, 0.02))
     k = A.ball(name + '_knob', 0.04, (0.48, -0.26, 1.0), 'gold'); A.parent(k, d)
     k2 = A.ball(name + '_knob_inside', 0.04, (0.48, -0.14, 1.0), 'gold'); A.parent(k2, d)
     d.rotation_euler.z = R(-angle)       # swings outwards, hinge on the left jamb
