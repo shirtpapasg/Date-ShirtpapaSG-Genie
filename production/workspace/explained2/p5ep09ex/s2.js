@@ -95,7 +95,7 @@ function shotCart(t, o = {}) { const tr = trackAt(t, .02, 2.2, 760, 860, "#2A6A9
 // a melting ice block beside the track (screen x, y foot; m 0..1 melted), heat lines pointing in
 const iceBlock = (t, x, y, k, m) => `<ellipse cx="${x}" cy="${y}" rx="${n2((90 + 120 * m) * k)}" ry="${n2((14 + 10 * m) * k)}" fill="#9FD6F2" stroke="#3E83B5" stroke-width="4" opacity="${n2(.3 + .7 * m)}"/>` + (m < .98 ? TF(x, y - 70 * k * (1 - .5 * m), k * (1 - .6 * m), iceCube20(t, 140, { melt: m })) : "");
 // 26 WIDE: the cart climbs the first slope (WHOOSH!); a little ice block beside the track, wiggly heat lines pointing in
-function shotUp1(t) { const t0 = LA("r103") - .3, u = lerp(.0, gU59(1), clamp((t - t0) / 3.6)), tr = trackAt(t, u, 1.6, 860, 640, "#1E5A8A"), [cx, cy] = [860, 640];
+function shotUp1(t) { const t0 = LA("r103") - .3, u = lerp(.055, gU59(1), clamp((t - t0) / 3.6)), tr = trackAt(t, u, 1.6, 860, 640, "#5A3A8A"), [cx, cy] = [860, 640];
   return tr.s + iceBlock(t, 1460, 900, 1.2, 0) + heatIn19(t, 1460, 830, [180, 225, 315, 0, 270], 120, 260, { w: 10, u: clamp((t - MK("rgain") + .2) / .8) })
     + cartRide(t, cx, cy, .42, { bob: 1, roll: 1, ang: tr.ang }) + sfxWord(t, MK("rup") + .1, 420, 260, "WHOOSH!", { size: 70, d: 1.4, rot: -8 })
     + chip(t, MK("rgain") - .1, 1460, 1010, "the ice GAINS HEAT", 42, P.sun) + chip(t, MK("rrise") - .2, 520, 980, "temperature rises", 42, "#fff", "#C2410C"); }
@@ -116,7 +116,7 @@ function shotUp2(t) { const t0 = LA("r106") - .3, u = lerp(gU59(2), gU59(3) - .0
 function shotClunk(t) { return softGround("#5A1E2A", "#8A3A4A", 101) + `<path d="M-40 900 H1960" stroke="#6E5A48" stroke-width="30"/><path d="M-40 900 H1960" stroke="#FFD34D" stroke-width="8"/>`
   + cartRide(t, 960, 890, 1.3, { who: ["pip", "basil"], look: 1, poses: { pip: [[0, "surprised"]], basil: [[0, "surprised"]] } }) + sfxWord(t, MK("rclunk") - .4, 330, 380, "CLUNK!", { size: 76, d: 1.4, rot: -8 }) + say("r107", 1420, 230, t, { maxW: 520 }); }
 // 31 WIDE: the flat stretch at 100 °C, the cart rolling along it; the water beside the track BOILING, big bubbles (BLOOP-BLOOP!); BOILING pops
-function shotFlat100(t) { const t0 = LA("r108") - .3, u = lerp(gU59(3) + .01, gU59(3) + .35 * (1 - gU59(3)), clamp((t - t0) / 4)), tr = trackAt(t, u, 1.5, 640, 420, "#8A2A3A", { lit: [0, 1] });
+function shotFlat100(t) { const t0 = LA("r108") - .3, u = lerp(gU59(3) + .01, gU59(3) + .35 * (1 - gU59(3)), clamp((t - t0) / 4)), tr = trackAt(t, u, 1.5, 640, 420, "#6A2A6A", { lit: [0, 1] });
   return tr.s + TF(1480, 1050, .62, boilRig59(t, { flame: "high", T: 100, boil: 1 })) + cartRide(t, 640, 420, .42, { bob: 1, roll: 1, ang: tr.ang })
     + sfxWord(t, MK("kwboil") + .4, 1180, 260, "BLOOP-BLOOP!", { size: 58, d: 1.8, rot: 6 }) + chip(t, LA("r108") + .3, 640, 640, "100 °C", 56, "#fff", "#C2410C"); }
 // 31b INSERT: the boiling beaker beside the track close (a dark ground): big bubbles from the bottom, all through the water; the thermometer at 100
