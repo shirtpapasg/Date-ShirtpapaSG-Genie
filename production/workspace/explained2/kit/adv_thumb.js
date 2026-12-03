@@ -14,6 +14,10 @@ const SCENES = {
   2: { q: 'IS BASIL A PLANT?', scene: `gdCU(5, 400, 820, 2.2, 8)
         + basilPot(5, 860, 1260, 1.1, { poses: [[0, "surprised"]], sign: false })
         + TF(1430, 480, 1.1, sprinkle(5.3))` },
+  // EP3: IS A FERN A FUNGUS? with Basil hugging the air beside Fernando in the dark shed, its FUNGI sign with the orange ?
+  3: { q: 'IS A FERN A FUNGUS?', scene: `shedSet(5, { door: .6 })
+        + stageCast("basil", 560, 1300, 1000, 5, { poses: [[0, "surprised"]], look: 5 })
+        + TF(1320, 1060, 1.9, fernando(5, { tag: trailSign(5, "FUNGI", "#B0703A", { q: 1, qk: .8 }) }))` },
 };
 (async () => {
   const [ep, out] = process.argv.slice(2); const S = SCENES[+ep];
