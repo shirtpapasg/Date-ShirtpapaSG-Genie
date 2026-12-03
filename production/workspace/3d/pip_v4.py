@@ -184,9 +184,6 @@ print('EYES', {k: ([round(x, 2) for x in v[0]], round(v[1], 3)) for k, v in EYES
 parts = [
     hd,
     ell('neckfill', (0, -0.08, 1.12), (0.46, 0.42, 0.20)),
-    # Forehead: fitted to the teacher's blue line (side view), measured at 156 px per unit: the profile runs through
-    # (y -0.04, z 1.86), (-0.34, 1.79), (-0.55, 1.59) and meets the nose at (-0.63, 1.37): one smooth convex arc.
-    ell('forehead_fill', (0, -0.04, 1.37), (0.60, 0.59, 0.49)),
     ell('chest', (0, -0.14, 0.88), (0.46, 0.42, 0.34)),
     ell('body', (0, 0.02, 0.54), (0.55, 0.55, 0.50)),
     ell('hips', (0, 0.06, 0.32), (0.62, 0.56, 0.32)),
@@ -196,6 +193,32 @@ for sx in (-1, 1):
 bpy.ops.object.select_all(action='DESELECT')
 body = fuse('pip_body', parts[1:] + [parts[0]], BODY, smooth=10)
 me = body.data
+# ---- Face profile fitted to the teacher's side painting, by measurement (measure_profile.py, 439 px per unit) ----
+# (z, front y) of the painted outline from chin to forehead; the head front is stretched so its centre-line profile
+# lands on these points exactly, with the sides following in proportion (gives the painting's wedge, not a ball).
+PAINT = [(1.00, -0.549), (1.04, -0.540), (1.08, -0.602), (1.12, -0.649), (1.16, -0.686), (1.20, -0.711), (1.24, -0.731), (1.28, -0.745), (1.32, -0.750), (1.36, -0.745),
+         (1.40, -0.727), (1.44, -0.700), (1.48, -0.681), (1.52, -0.668), (1.56, -0.652), (1.60, -0.634), (1.64, -0.611), (1.68, -0.586), (1.72, -0.549), (1.76, -0.508), (1.80, -0.451), (1.86, -0.33), (1.92, -0.15)]
+def lerp(tab, z):
+    if z <= tab[0][0]: return tab[0][1]
+    for (z0, y0), (z1, y1) in zip(tab[:-1], tab[1:]):
+        if z <= z1: return y0 + (y1 - y0)*(z - z0)/(z1 - z0)
+    return tab[-1][1]
+def centre_profile():
+    tab = []
+    for k_ in range(24):
+        z = 1.00 + k_*0.04; ys_ = [v.co.y for v in me.vertices if abs(v.co.z - z) < 0.02 and abs(v.co.x) < 0.05 and v.co.y < 0]
+        if ys_: tab.append((z, min(ys_)))
+    return tab
+Y0 = -0.10                                         # nothing behind this line moves (ears and back of the head stay)
+for _ in range(3):                                 # three passes: measure the model, move it onto the painting, re-measure
+    cur = centre_profile()
+    for v in me.vertices:
+        z = v.co.z
+        if z < 1.08 or z > 1.96 or v.co.y > Y0: continue
+        yc, yt = lerp(cur, z), lerp(PAINT, z); fz = min(1.0, (z - 1.08)/0.14)*min(1.0, (1.96 - z)/0.08); fz = fz*fz*(3 - 2*fz)      # fades in above the chest, so the bib and chest keep their shape
+        if yc < Y0: v.co.y = Y0 + (v.co.y - Y0)*(1 + fz*((yt - Y0)/(yc - Y0) - 1))
+print('PROFILE FIT (z, painted y, model y):', [(round(z, 2), yt, round(lerp(centre_profile(), z), 3)) for z, yt in PAINT[::3]])
+sm = body.modifiers.new('sm', 'CORRECTIVE_SMOOTH'); sm.iterations = 12; sm.factor = 0.5; bpy.context.view_layer.objects.active = body; bpy.ops.object.modifier_apply(modifier='sm')
 rp = me.attributes.new('rest_pos', 'FLOAT_VECTOR', 'POINT')
 for i_, v_ in enumerate(me.vertices): rp.data[i_].vector = v_.co
 bvh = BVHTree.FromPolygons([v.co.copy() for v in me.vertices], [tuple(pl.vertices) for pl in me.polygons])
@@ -207,8 +230,11 @@ def on_head(az_deg, z, cy=-0.10):
 
 # ---------------- face: the model's own eyes (as glossy dark eyes), nose and whiskers ----------
 for sx, (cen, rad) in EYES.items():
-    # Eye position: the teacher's blue circle (side view) = y -0.32, z 1.46, on the side of the head
-    hit, n, _, _ = bvh.ray_cast(Vector((sx*3.0, -0.32, 1.46)), Vector((-sx, 0, 0))); ES = 0.80
+    # Eye position measured on the side painting: centre y -0.362, z 1.452 (dark eye radius 0.073)
+    # Eye spacing from the teacher's FRONT painting: the eye centres are 0.40 of the head's width apart (172 of 430 px),
+    # so each eye sits 0.20 head-widths from the middle; height from the side painting (z 1.452).
+    HW = max(v.co.x for v in me.vertices if abs(v.co.z - 1.452) < 0.03)*2
+    hit, n, _, _ = bvh.ray_cast(Vector((sx*0.20*HW, -4, 1.452)), Vector((0, 1, 0))); ES = 0.70
     # Flat eyes lying on the face (house style, same as Momo): white, a large coloured iris, dark pupil, two white
     # shines; no outline, no bulge. Each piece is its own flat object that hugs the head, so expressions are made
     # by moving, squashing or swapping flat pieces. The brow is separate too.

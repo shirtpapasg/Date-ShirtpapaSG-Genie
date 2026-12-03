@@ -185,15 +185,18 @@ def on_side(sx, y, z):             # the point on the side of the head seen at (
     return hit, n
 # Eyes at the teacher's black circle (side view): centre y -0.13, z 1.775, radius 0.11. Flat pieces on the head.
 for side, sx in (('L', 1), ('R', -1)):
-    centre, _ = on_side(sx, -0.13, 1.775)
-    _, hit, n, q = flat_piece(f'Eye_Socket_{side}', head, HB, centre, (0.125, 0.125), M_SOCKET, 0.004)
+    # Eye placement from the teacher's FRONT painting, measured as fractions of the head: the eye centres are 0.74 of the
+    # head's width apart (270 of 365 px), 0.51 of the way down from the head top to the mouth line, radius 0.10 head-widths.
+    EZ = 2.0 - 0.51*(2.0 - 1.50); HW = max(v.co.x for v in head.data.vertices if abs(v.co.z - EZ) < 0.03)*2
+    centre = HB.ray_cast(Vector((sx*0.37*HW, -4, EZ)), Vector((0, 1, 0)))[0]; ER = 0.10*HW
+    _, hit, n, q = flat_piece(f'Eye_Socket_{side}', head, HB, centre, (ER*1.12, ER*1.12), M_SOCKET, 0.004)
     tx, ty = q @ Vector((1, 0, 0)), q @ Vector((0, 1, 0)); inw = -sx*0.008
-    for k, (nm, half, m, (u, v)) in enumerate((('Eye_Iris', (0.105, 0.105), M_IRIS, (inw, 0.0)), ('Eye_Pupil', (0.070, 0.070), M_PUPIL, (inw, 0.0)),
+    for k, (nm, half, m, (u, v)) in enumerate((('Eye_Iris', (ER*0.95, ER*0.95), M_IRIS, (inw, 0.0)), ('Eye_Pupil', (ER*0.66, ER*0.66), M_PUPIL, (inw, 0.0)),
                                               ('Eye_Shine', (0.030, 0.030), M_SHINE, (inw - 0.032, 0.038)), ('Eye_Shine_Small', (0.013, 0.013), M_SHINE, (inw + 0.035, -0.035)))):
         flat_piece(f'{nm}_{side}', head, HB, hit + tx*u + ty*v, half, m, 0.007 + 0.003*k)
     flat_piece(f'Blush_{side}', head, HB, on_side(sx, -0.10, 1.50)[0], (0.085, 0.05), M_BLUSH, 0.003)
     hn, _, _, _ = HB.find_nearest(Vector((sx*0.10, -0.66, 1.80))); flat_piece(f'Nostril_{side}', head, HB, hn, (0.020, 0.013), M_NOSTRIL, 0.003)
-    tube(f'Brow_{side}', [on_side(sx, y, z)[0] + on_side(sx, y, z)[1]*0.008 for y, z in ((0.03, 1.877), (-0.118, 1.93), (-0.29, 1.885))], 0.013, M_BROW)   # the blue brow arc
+    tube(f'Brow_{side}', [on_side(sx, y, z)[0] + on_side(sx, y, z)[1]*0.008 for y, z in ((0.03, 1.877), (-0.118, 1.93), (-0.29, 1.885))], 0.013, M_BROW).hide_render = True   # the blue brow arc
 # Mouth opening on the teacher's red line: from behind the eye (y -0.19, z 1.53), dipping to z 1.50, up to the snout tip (z 1.57)
 MOUTH = ((-0.194, 1.529), (-0.33, 1.508), (-0.464, 1.50), (-0.60, 1.525))
 mp = [on_side(1, y, z) for y, z in MOUTH] + [HB.ray_cast(Vector((0, -4, 1.566)), Vector((0, 1, 0)))[:2]] + [on_side(-1, y, z) for y, z in reversed(MOUTH)]
@@ -264,14 +267,14 @@ def profile(tree, el_deg, c):          # ray in the middle (x = 0) plane; elevat
     a = math.radians(el_deg); d = Vector((0, -math.cos(a), -math.sin(a))); return tree.ray_cast(Vector(c) - d*4, d)[:2]
 for el in (112, 97, 82, 67, 52, 37, 22, 7):                                         # over the head: turquoise
     hit, n = profile(HB, el, (0, -0.05, 1.55))
-    if hit is not None: n_sp += 1; spike(f'Dorsal_Spike_{n_sp:02d}_head', hit - n*0.03, n + Vector((0, 0.25, 0)), 0.17, 0.085, M_TURQ)
+    if hit is not None: n_sp += 1; spike(f'Dorsal_Spike_{n_sp:02d}_head', hit - n*0.03, n + Vector((0, 0.75, 0)), 0.11, 0.095, M_TURQ, flat=0.4)      # short, wide triangles leaning back along the curve
 for el in (38, 22, 6, -10):                                                        # down the back: turquoise
     hit, n = profile(BOB, el, (0, 0.0, 0.75))
-    if hit is not None and hit.z < 1.16: n_sp += 1; spike(f'Dorsal_Spike_{n_sp:02d}_back', hit - n*0.03, n + Vector((0, 0, 0.2)), 0.15, 0.08, M_TURQ)
+    if hit is not None and hit.z < 1.16: n_sp += 1; spike(f'Dorsal_Spike_{n_sp:02d}_back', hit - n*0.03, n + Vector((0, 0, -0.6)), 0.10, 0.09, M_TURQ, flat=0.4)
 for j in range(10, len(path) - 6, 11):                                             # along the tail's outer edge: muted sage-teal, smaller toward the tip
     tan = (path[j + 1] - path[j - 1]).normalized(); out = -tan.cross(Vector((1, 0, 0))).normalized(); tt = seg[j]/seg[-1]
     r = 0.25*(TAIL_RAD[min(int(tt*(len(TAIL_RAD) - 1)), len(TAIL_RAD) - 2)]*(1 - (tt*(len(TAIL_RAD) - 1)) % 1) + TAIL_RAD[min(int(tt*(len(TAIL_RAD) - 1)) + 1, len(TAIL_RAD) - 1)]*((tt*(len(TAIL_RAD) - 1)) % 1))
-    n_sp += 1; spike(f'Dorsal_Spike_{n_sp:02d}_tail', path[j] + out*(r - 0.02), out + tan*0.35, 0.05 + 0.09*(1 - tt), 0.03 + 0.04*(1 - tt), M_TSPK)
+    n_sp += 1; spike(f'Dorsal_Spike_{n_sp:02d}_tail', path[j] + out*(r - 0.02), out + tan*0.8, 0.035 + 0.05*(1 - tt), 0.035 + 0.045*(1 - tt), M_TSPK, flat=0.4)
 
 # ----------------------------------------------------------------------------- scene: white background, three-point studio light, camera, outline
 S.world = bpy.data.worlds.new('White'); S.world.use_nodes = True
