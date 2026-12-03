@@ -160,4 +160,13 @@ before the upload. All 19 PASS.
    the PR is opened after the upload, never merged here (merged after #329, on 12 Dec); the website never deployed.
 
 ## Result
-TBD
+5:04 (304.13 s, 1920x1080, **60 fps**, 18248 frames), 67 staged shots, 2 camera moves. Uploaded as **dsPk_46l_Po** (https://youtu.be/dsPk_46l_Po),
+**SCHEDULED**: read back after the upload (`qa/readback.txt`): privacyStatus private, publishAt **2026-12-12T01:30:00Z** (public then; EP13 goes
+public 2026-12-11T01:30Z), madeForKids true; the buddy thumbnail set (Pip, lime green, HOW DOES IT CLIMB?, chip P5). Playlists (`--check` first,
+then read back): PLNNQRWTNOoB8 "TheOneApp, Explained · Primary 5" at position **21** and PLPfEuT7l4KjI "TheOneApp, Explained" at position
+**132** (0-based), both right after the new P5 EP13 p0Rzhp6wjjY (20 / 131), at the end, once each; no other video moved. Chapters in the
+description (0:00, 0:21, 1:00, 1:50, 2:26, 3:00, 3:50, 4:18); `apply_chapters.py --only dsPk_46l_Po`: 0 of 0 would change (as EP4-EP13).
+TheOneApp **PR #330** (https://github.com/shirtpapasg/TheOneApp/pull/330), branch `p5-14-water-tubes-explained` STACKED on #329
+(`p5-13-water-conservation-explained`, its history untouched): spelling list 14 (386ee7b) and the new no. 14 entry on a new Plant Transport
+System shelf between no. 13 and no. 16 (3209dfe); npm test 654: 651 pass, 208 / 642 / 645 fail (as on #323-#329): OPEN, not merged here (merge
+after #329, on 12 Dec). The shared checkout left clean, detached at 1dc5ebe as found. The final mp4 stays in RAM: `/dev/shm/p5ep14ex/p5ep14_ex.mp4`.
