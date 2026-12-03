@@ -204,7 +204,7 @@ STAGED-SHOT CHECK: 186 shots, 185 cuts, 142 voiced lines, 8172 samples, END 780.
   ok   14 CU    basil+pot              -> 15 CARD  title                   picture change 99 %
   ok   15 CARD  title                  -> 16 CARD  clock                   picture change 97 %
   ok   16 CARD  clock                  -> 17 WIDE  trio-walk+trail         picture change 100 %
-  ok   17 WIDE  trio-walk+trail        -> 18 MED   glitch+rule2            picture change 85 %
+  ok   17 WIDE  trio-walk+trail        -> 18 MED   glitch+rule2            picture change 81 %
   ok   18 MED   glitch+rule2           -> 19 INS   basil+bottle+rain-tree  picture change 79 %
   ok   19 INS   basil+bottle+rain-tree -> 20 INS   grasshopper+leaf+momo   picture change 95 %
   ok   20 INS   grasshopper+leaf+momo  -> 21 INS   red-leaf-plant+pip      picture change 99 %
@@ -259,19 +259,19 @@ STAGED-SHOT CHECK: 186 shots, 185 cuts, 142 voiced lines, 8172 samples, END 780.
   ok   69 MED   card3+pip              -> 70 WIDE  board+you               picture change 44 %
   ok   70 WIDE  board+you              -> 71 CARD  lock                    picture change 40 %
   ok   71 CARD  lock                   -> 72 WIDE  walk-carry+log          picture change 99 %
-  ok   72 WIDE  walk-carry+log         -> 73 INS   momo-sprinkle+log-shade+glitch-leaf  picture change 89 %
+  ok   72 WIDE  walk-carry+log         -> 73 INS   momo-sprinkle+log-shade+glitch-leaf  picture change 91 %
   ok   73 INS   momo-sprinkle+log-shade+glitch-leaf -> 74 WIDE  trio+glitch+log+sparkle  picture change 69 %
   ok   74 WIDE  trio+glitch+log+sparkle -> 75 MOVE  shrink-in               picture change 3 %
   ok   75 MOVE  shrink-in              -> 76 WIDE  log-inside+trio+glitch  picture change 0 %
   ok   76 WIDE  log-inside+trio+glitch -> 77 INS   white-threads+momo      picture change 76 %
   ok   77 INS   white-threads+momo     -> 78 INS   trace-threads-mushroom  picture change 82 %
   ok   78 INS   trace-threads-mushroom -> 79 CU    basil+pointing-up       picture change 69 %
-  ok   79 CU    basil+pointing-up      -> 80 WIDE  floor-crumble+riders    picture change 91 %
-  ok   80 WIDE  floor-crumble+riders   -> 81 CU    momo                    picture change 76 %
-  ok   81 CU    momo                   -> 82 INS   crumbs-threads+pip      picture change 62 %
+  ok   79 CU    basil+pointing-up      -> 80 WIDE  floor-crumble+riders    picture change 90 %
+  ok   80 WIDE  floor-crumble+riders   -> 81 CU    momo                    picture change 84 %
+  ok   81 CU    momo                   -> 82 INS   crumbs-threads+pip      picture change 65 %
   ok   82 INS   crumbs-threads+pip     -> 83 WIDE  soil-under+dead-leaves+riders  picture change 98 %
-  ok   83 WIDE  soil-under+dead-leaves+riders -> 84 WIDE  giant-earthworm+riders  picture change 77 %
-  ok   84 WIDE  giant-earthworm+riders -> 85 CU    basil+earthworm-giant   picture change 62 %
+  ok   83 WIDE  soil-under+dead-leaves+riders -> 84 WIDE  giant-earthworm+riders  picture change 63 %
+  ok   84 WIDE  giant-earthworm+riders -> 85 CU    basil+earthworm-giant   picture change 57 %
   ok   85 CU    basil+earthworm-giant  -> 86 INS   earthworm-munch+pip     picture change 77 %
   ok   86 INS   earthworm-munch+pip    -> 87 CARD  word-animals-food+basil  picture change 99 %
   ok   87 CARD  word-animals-food+basil -> 88 INS   pop-back                picture change 99 %
@@ -296,7 +296,7 @@ STAGED-SHOT CHECK: 186 shots, 185 cuts, 142 voiced lines, 8172 samples, END 780.
   ok   106 CARD  log5                   -> 107 MED   glitch+three-crates     picture change 99 %
   ok   107 MED   glitch+three-crates    -> 108 MED   glitch-zip+map          picture change 82 %
   ok   108 MED   glitch-zip+map         -> 109 TWO   pip+momo+reach          picture change 85 %
-  ok   109 TWO   pip+momo+reach         -> 110 WIDE  run+pip+momo            picture change 92 %
+  ok   109 TWO   pip+momo+reach         -> 110 WIDE  run+pip+momo            picture change 77 %
   ok   110 WIDE  run+pip+momo           -> 111 CARD  clock                   picture change 100 %
   ok   111 CARD  clock                  -> 112 INS   map-torn+soil-sign      picture change 97 %
   ok   112 INS   map-torn+soil-sign     -> 113 CU    glitch+rule4            picture change 86 %
@@ -355,8 +355,8 @@ STAGED-SHOT CHECK: 186 shots, 185 cuts, 142 voiced lines, 8172 samples, END 780.
   ok   165 INS   microscope-view-moss   -> 166 CARD  word-moss-plant         picture change 97 %
   ok   166 CARD  word-moss-plant        -> 167 MED   glitch+methods          picture change 98 %
   ok   167 MED   glitch+methods         -> 168 INS   moss-sign+printer       picture change 70 %
-  ok   168 INS   moss-sign+printer      -> 169 WIDE  walk-pip-maps+families  picture change 90 %
-  ok   169 WIDE  walk-pip-maps+families -> 170 INS   grandpa+fungi-box+thumbs-up  picture change 97 %
+  ok   168 INS   moss-sign+printer      -> 169 WIDE  walk-pip-maps+families  picture change 89 %
+  ok   169 WIDE  walk-pip-maps+families -> 170 INS   grandpa+fungi-box+thumbs-up  picture change 96 %
   ok   170 INS   grandpa+fungi-box+thumbs-up -> 171 MED   lim+chipped-cup         picture change 82 %
   ok   171 MED   lim+chipped-cup        -> 172 CU    pip+notebook-tabs       picture change 95 %
   ok   172 CU    pip+notebook-tabs      -> 173 TWO   momo+basil+animal-sign  picture change 86 %

@@ -1,8 +1,20 @@
-# TheOneApp, ADVENTURE S1 EP1 "The Great Void Deck Sort": THE FULL EPISODE. STATE (v3, 2 Dec 2026; v2 1 Dec)
+# TheOneApp, ADVENTURE S1 EP1 "The Great Void Deck Sort": THE FULL EPISODE. STATE (v4, 3 Dec 2026; v3 2 Dec; v2 1 Dec)
 The teacher, 1 Dec 2026: "do 1 episode in full"; the script v2 OK'd ("ok"; vault `Plans/videos/Adventure/s1_ep01_void_deck_sort_script.md`,
 craft notes `reference_episodes_notes.md`). **Built: the whole episode, 11:53.4 (713.4 s), 1920x1080 at 60 fps**, P3 Chapter 1 (living and
 non-living things), Season 1 (P3). **NOT uploaded; nothing on YouTube, in TheOneApp or on the website changed.** A first build of the v1
 script was stopped part-way (commit 82207be); this build continues its code, updated line for line to v2.
+
+
+## v4 (3 Dec 2026): the ambience made in code (CURRENT BUILD; the picture is v3's, unchanged)
+- The teacher heard the silent ambiences (the sau sfx library is not on this machine). `../kit/synth_sfx.py` makes the library's files in
+  code (soft wind, sparse bird chirps, a distant playground murmur, the lift chime, a sparkle, a chuckle, a pant, stand-ins for the rest;
+  see adv_s1ep02/STATE.md v2), and `SFX_DIR=/dev/shm/advsfx node song.js 1` re-mixed the episode (voices re-made with make_voice.py:
+  all 153 lines aligned). The video stream was copied from v3 (stream md5 identical: a0065eaec6b54d728178c4dc3a9ab00c), so every picture
+  check of v3 stands (shot_rules ALL PASS, holds, camera, faces).
+- Mux: the limiter's attack 0.1 ms (finish.sh; at 1 ms one tape-rip click overshot to +3.2 dBTP after AAC).
+- Checks: 1920x1080, 60/1, 45995 frames, 766.58 s; **-16.0 LUFS, true peak -2.9 dBTP, 0 decode errors**; the mix has no NaN and no silent
+  5-s window. Output `adventure_s1ep01_v4.mp4` + `adventure_s1ep01_v4_preview720.mp4`, thumbnail `adventure_s1ep01_thumb.jpg`
+  (`../kit/adv_thumb.js 1`: IS IT ALIVE? with the robot dog), session scratchpad. Not uploaded.
 
 ## v3 (2 Dec 2026): the counter-examples (CURRENT BUILD: 12:46.6, 766.6 s)
 The teacher watched v2 (live as MhVV40bkWEI) and asked: "When Glitch mentioned a misconception, make sure a pet buddy immediately question

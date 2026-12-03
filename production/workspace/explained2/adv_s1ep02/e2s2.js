@@ -47,8 +47,8 @@ const SH_A2 = () => [
   { t0: SCN.lock2.t0, kind: "CARD", subj: ["lock"], scene: "lock2", label: "CARD: the lock-in (6.5 s ring, ticking; LOCKED IN!)", render: (t) => lockCard(t, 2, PICK2, TF(960, 400, .55, logP(t, { dry: .6 }))) },
   // ---- MUSIC ONLY (about 6 s): WALK: Pip and Basil carry the log back into the shade, Momo behind with the watering can; then Momo sprinkles
   { t0: MK("mont2"), kind: "WIDE", subj: ["walk-carry", "log"], scene: "a2", label: "WIDE (MUSIC ONLY, WALK): Pip and Basil carry the log back into the cool shade under the rain tree, the log between them; Momo walks behind with the watering can (the cut-out puppet walk; feet planted)",
-    render: (t) => { const m = MK("mont2") - .2, c = WIDE(), xb = walkX("basil", 640, 330, t, m), xp = walkX("pip", 330, 320, t, m), lx = (xb + xp) / 2 + 40;
-      return setBG(t, "gd", c, { props: () => gdTrail(t, { nolog: 1, nopond: 1 }) }) + walker("momo", 0, 1050, 310, t, m, { ph: .7 }) + walker("pip", 330, 1050, 320, t, m, { ph: 0 }) + TF(lx, 880 + 4 * Math.sin(t * 14), .55, logP(t, { dry: .8 })) + walker("basil", 640, 1050, 330, t, m, { ph: .45 })
+    render: (t) => { const m = MK("mont2") - .2, c = walkCam(900), xb = walkX("basil", 860, 480, t, m), xp = walkX("pip", 300, 470, t, m), lx = (xb + xp) / 2 + 30;
+      return setBG(t, "gd", c, { props: () => gdTrail(t, { nolog: 1, nopond: 1 }) }) + walker("momo", -200, 1045, 460, t, m, { ph: .7 }) + walker("pip", 300, 1045, 470, t, m, { ph: 0 }) + TF(lx, 800 + 6 * Math.sin(t * 14), .85, logP(t, { dry: .8 })) + walker("basil", 860, 1045, 480, t, m, { ph: .45 })
         + SFX(t, m + .6, 1500, 300, "HUP!", { size: 70 }); } },
   { t0: MK("mont2") + 3.2, kind: "INS", subj: ["momo-sprinkle", "log-shade", "glitch-leaf"], scene: "a2", label: "INSERT (MUSIC ONLY): in the shade, Momo sprinkles the log (SPRITZ!); the mushrooms lift a little; GLITCH holds a leaf over them like an umbrella",
     render: (t) => { const m = MK("mont2") + 3.4, u = clamp((t - m - .8) / 1.6); return gdCU(t, 1500, 820, 2.2, 6, { nolog: 1 }) + `<rect width="1920" height="1080" fill="#1E5A3A" opacity=".12"/>` + TF(880, 1040, 1.8, logP(t, { dry: .8 * (1 - u) }))
@@ -68,7 +68,7 @@ const SH_A2 = () => [
   { t0: CB("a210"), kind: "CU", subj: ["basil", "pointing-up"], scene: "ride1", label: "CLOSE-UP: Basil, pointing up into the dark: No leaves. No light down here. So it doesn't make its own food!",
     render: (t) => logCU(t, { dark: .35 }, 1200, 600, 2.4) + stageCast("basil", 900, 1420, 1080, t, { look: -2, poses: [[0, "pointing"]] }) + chipIn(t, LA("a210") + 2.4, 1500, 260, "NO LIGHT, NO LEAVES", 46, INK4, "#fff") },
   { t0: MK("crumble") - .05, kind: "WIDE", subj: ["floor-crumble", "riders"], scene: "ride1", label: "WIDE: the floor of soft wood gives way under them (CRRRUMBLE!)",
-    render: (t) => JOLT(t, [MK("crumble"), MK("crumble") + .5], rideLogWide(t, { crumble: clamp((t - MK("crumble")) / 4), mp: [[0, "surprised"]], pp: [[0, "surprised"]], bp: [[0, "worried"]] }), 8) + SFX(t, MK("crumble") + .05, 960, 360, "CRRRUMBLE!", { size: 92 }) },
+    render: (t) => JOLT(t, [MK("crumble"), MK("crumble") + .5], rideLogWide(t, { crumble: .1 + .9 * clamp((t - MK("crumble") + .1) / 1.3), mp: [[0, "surprised"]], pp: [[0, "surprised"]], bp: [[0, "worried"]] }), 8) + SFX(t, MK("crumble") + .05, 960, 360, "CRUMBLE!", { size: 96 }) },
   { t0: CB("a211"), kind: "CU", subj: ["momo"], scene: "ride1", label: "CLOSE-UP: Momo, surprised: The floor is crumbling!",
     render: (t) => buCU(t, "momo", { side: "R", set: (tt) => logCU(tt, { crumble: .5 }, 700, 800, 2.4), poses: [[0, "surprised"]] }) },
   { t0: CB("a212"), kind: "INS", subj: ["crumbs-threads", "pip"], scene: "ride1", label: "INSERT: crumbs of wood fall away round the threads: The mushroom is breaking the log down. That's why the wood is so crumbly!",
@@ -77,8 +77,8 @@ const SH_A2 = () => [
   { t0: MK("whump") - .05, kind: "WIDE", subj: ["soil-under", "dead-leaves", "riders"], scene: "ride1", label: "WIDE: they drop through into the soil under the log, onto a soft pile of dead leaves (WHUMP!)",
     render: (t) => { const u = clamp((t - MK("whump") + .3) / .4); return `<g transform="translate(0 ${n2(-500 * (1 - eo(u)))})">${rideSoilWide(t, { dim: .45 })}</g>` + SFX(t, MK("whump") + .05, 960, 380, "WHUMP!", { size: 96 }); } },
   { t0: MK("rumble") - .05, kind: "WIDE", subj: ["giant-earthworm", "riders"], scene: "ride1", label: "WIDE: a giant earthworm slides past like a train; they flatten against the soil wall (RUMBLE RUMBLE)",
-    render: (t) => JOLT(t, [MK("rumble") + .2, MK("rumble") + .9], soilUnder(t, { worm: clamp((t - MK("rumble")) / 3.4) }) + stageCast("momo", 420, 470, 240, t, { poses: [[0, "surprised"]] }) + stageCast("pip", 700, 470, 230, t, { poses: [[0, "surprised"]] }) + stageCast("basil", 1000, 470, 240, t, { flip: true, poses: [[0, "worried"]] }) + stageCast("glitch3", 1300, 470, 170, t, { flip: true, faces: [[0, "surprised"]], poses: [[0, "out"]] }), 7)
-      + SFX(t, MK("rumble") + .05, 960, 980, "RUMBLE RUMBLE", { size: 76 }) },
+    render: (t) => JOLT(t, [MK("rumble") + .2, MK("rumble") + .9], soilUnder(t, { low: 1, worm: clamp((t - MK("rumble")) / 3.4) }) + [[420, 300], [760, 290], [1100, 300], [1450, 210]].map(([x, h]) => shadowAt(x, 925, h)).join("") + stageCast("momo", 420, 925, 300, t, { poses: [[0, "surprised"]] }) + stageCast("pip", 760, 925, 290, t, { poses: [[0, "surprised"]] }) + stageCast("basil", 1100, 925, 300, t, { flip: true, poses: [[0, "worried"]] }) + stageCast("glitch3", 1450, 925, 210, t, { flip: true, faces: [[0, "surprised"]], poses: [[0, "out"]] }), 7)
+      + SFX(t, MK("rumble") + .05, 760, 230, "RUMBLE RUMBLE", { size: 76 }) },
   { t0: CB("a213"), kind: "CU", subj: ["basil", "earthworm-giant"], scene: "ride1", label: "CLOSE-UP: Basil, nose to nose with the earthworm: Basil's earthworm! Now it's a giant!",
     render: (t) => soilCU(t, {}, 960, 640, 2.0) + TF(1560, 640, 1.0, earthworm(t, { L: 900, w: 230, amp: .6 })) + stageCast("basil", 620, 1420, 1080, t, { flip: false, look: 2, poses: [[0, "surprised"], [LA("a213") + 1.2, "laughing"]] }) },
   { t0: CB("a214"), kind: "INS", subj: ["earthworm-munch", "pip"], scene: "ride1", label: "INSERT: the earthworm munches through a dead leaf (MUNCH.) (Pip: It eats the dead leaves in the soil. It can't make its own food.)",
@@ -135,5 +135,5 @@ const SH_A2 = () => [
     render: (t) => gdCU(t, 1500, 780, 1.6, 4) + stageCast("pip", 560, 1200, 740, t, { look: 6, poses: [[0, "pointing"]] }) + stageCast("momo", 1100, 1200, 760, t, { look: 6, poses: [[0, "surprised"]] }) + TF(1600, 1080, .7, crateP(t, "BACTERIA")) },
   // ---- RUN (the cut-out puppet walk, sped up: the feet still planted): Pip and Momo run after him
   { t0: MK("run1"), kind: "WIDE", subj: ["run", "pip", "momo"], scene: "pp2", label: "WIDE (RUN): Pip and Momo run after GLITCH along the trail (the cut-out puppet walk at 1.6x: cycle and travel sped up together, feet planted)",
-    render: (t) => setBG(t, "gd", WIDE(), { props: () => gdTrail(t, { nopond: 1 }) }) + walker("momo", 260, 1050, 320, t, MK("run1"), { speed: 1.6, ph: .5 }) + walker("pip", 560, 1050, 310, t, MK("run1"), { speed: 1.6, ph: 0 }) + SFX(t, MK("run1") + .2, 1400, 380, "DASH!", { size: 76 }) },
+    render: (t) => setBG(t, "gd", walkCam(1000), { props: () => gdTrail(t, { nopond: 1 }) }) + walker("momo", 260, 1045, 545, t, MK("run1"), { speed: 1.6, ph: .5 }) + walker("pip", 660, 1045, 527, t, MK("run1"), { speed: 1.6, ph: 0 }) + SFX(t, MK("run1") + .2, 1400, 380, "DASH!", { size: 76 }) },
 ];

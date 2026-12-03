@@ -7,6 +7,31 @@ plants, animals, fungi, bacteria), Season 1 (P3). **NOT uploaded; nothing on You
 Built on S1 EP1's code (`adv_s1ep01/`, untouched): the GLITCH v0.3 stand-in, picks, score bar, P3 LOG cards, clock cards, the Adventure
 card, the decided ending, the Sparkle Warp rides.
 
+
+## v2 (3 Dec 2026): the teacher's fixes after the previews ("fix them and make EP1, and EP 2 live"). CURRENT BUILD
+- **Ambience made in code** (`../kit/synth_sfx.py` -> `/dev/shm/advsfx`; `SFX_DIR=/dev/shm/advsfx node song.js 1`): the sau sfx library is
+  not on this machine, so the files song.js asks for are synthesized with numpy under the same names: soft wind (pink noise under 650 Hz,
+  slow gusts), sparse light bird chirps (short FM sweeps, panned), a distant playground murmur (babble-like band-passed noise, a far shout
+  now and then), the lift chime, a short sparkle (high bells), a soft chuckle (heh-heh-heh through two formants) and a pant, plus simple
+  stand-ins for the rest. They play at the library's gains (3-7 %), under the dialogue. No silent ambience any more (MISSING_SFX: none).
+- **Walking buddies bigger**: every walk / run shot is now seen closer (`walkCam`, advbase.js: the set zoomed 1.7x about the ground line),
+  the walkers 460-480 px tall, as tall as the standing buddies in the shots round them; same planted cycle (travel = the cycle's own
+  speed at that size), phases still apart. walk1, the mont2 log carry (the log carried at waist height between Pip and Basil), run1, Pip
+  with the maps (the families beside him).
+- **The crumble, clearly**: cracks run across the soft-wood floor, slabs of its edge break off and tumble out of the frame with dust puffs,
+  the sound-word CRUMBLE! (was CRRRUMBLE!).
+- **The earthworm tunnel**: a taller tunnel with a floor; the riders stand on it with contact shadows; the earthworm slides past behind them
+  (no floating). RUMBLE RUMBLE moved up off their heads.
+- **Mux**: the limiter's attack 0.1 ms and ceiling 0.56 (finish.sh) keep the AAC true peak under -2 dBTP with the new ambience.
+- Re-rendered only the changed 5-s chunks (65-75, 310-315, 335-350, 460-470, 705-710 s) and spliced them in at their keyframes (frame
+  counts checked: 46809); the whole audio re-mixed.
+- **Checks (v2)**: ffprobe 1920x1080, 60/1, 46809 frames, 780.15 s; **-16.2 LUFS, true peak -3.2 dBTP, 0 decode errors**; cues all valid,
+  mix without NaN or a silent 5-s window; `shot_rules` census and video: **ALL RULES PASS** (0 cuts in lines, 0 crops, longest shot 9.33 s,
+  2 moves, every cut > 35 %); `hold_check` longest 9.50 s, 0 over 10 s; `camera_motion_check` PASS (largest travel in a still shot 42 px);
+  `face_cover_scan` no face covered; counter-example check PASS (4 wrong ideas, each answered 0.42 s after the wrong line). Stills every
+  1 s on the changed spans looked at. Output `adventure_s1ep02_v2.mp4` + `adventure_s1ep02_v2_preview720.mp4`, thumbnail
+  `adventure_s1ep02_thumb.jpg` (`../kit/adv_thumb.js 2`), all in the session scratchpad. Not uploaded.
+
 ## STAND-INS (say so to the teacher)
 - **GLITCH v0.3 is a CODE STAND-IN** (as EP1: `glitch3.js`, `art/glitch_v3<pose>.png`), and **every frame he is in carries the corner tag
   "GLITCH v0.3: stand-in until the paintings arrive"**.
@@ -19,7 +44,7 @@ card, the decided ending, the Sparkle Warp rides.
 - **Uncle Lim** is the teacher's painted Lim and **still wears his bike helmet** (no plain-head painting exists; flag, as EP1).
 - Every set prop (the trail, signs, the torn map, crates, Basil's pot, the log and soil ride worlds, bacteria, microscope, the moss wall,
   printer, the blooper maps) is code art (`e2art.js`).
-- **Ambience samples are missing on this machine** (`../../sau/sfx` is absent: birds, kids, wind, sparkle.wav, the laugh): song.js leaves
+- (v1 only, fixed in v2) **Ambience samples were missing on this machine** (`../../sau/sfx` is absent: birds, kids, wind, sparkle.wav, the laugh): song.js leaves
   those silent and says so (`MISSING_SFX`). The music beds, synth effects and voices are all there. The same is true of EP1's mix here.
 
 ## The look

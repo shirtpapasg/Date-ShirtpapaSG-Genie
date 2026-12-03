@@ -38,7 +38,7 @@ class LazyBus extends Bus { constructor(n) { super(0); this._L = null; this._R =
   get L() { if (!this._L) { this._L = new Float32Array(this.n); this._R = new Float32Array(this.n); } return this._L; } set L(v) { this._L = v; }
   get R() { if (!this._R) { this._L = new Float32Array(this.n); this._R = new Float32Array(this.n); } return this._R; } set R(v) { this._R = v; }
   get used() { return !!(this._L && this._L.length); } }
-const DUR = C.END + .2, N = Math.ceil(DUR * SR), bus = () => new LazyBus(N), SFX = path.join(__dirname, '..', '..', 'sau', 'sfx');
+const DUR = C.END + .2, N = Math.ceil(DUR * SR), bus = () => new LazyBus(N), SFX = process.env.SFX_DIR || path.join(__dirname, '..', '..', 'sau', 'sfx');   // 3 Dec 2026: SFX_DIR=/dev/shm/advsfx (../kit/synth_sfx.py) when the sau library is missing
 const voice = bus(), amb = bus(), verb = bus(), wonder = bus(); let game = bus();   // game: the sfx bus (a let: the humour pass draws its events into its own bus)
 const BPM = 112, BEAT = 60 / BPM, BAR = 4 * BEAT, FADE = .8;
 const beds = {}; const B = (name) => (beds[name] = { drums: bus(), bass: bus(), keys: bus(), lead: bus(), pad: bus(), brass: bus() });

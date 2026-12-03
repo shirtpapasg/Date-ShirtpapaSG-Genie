@@ -32,7 +32,7 @@ const { SR, Bus, reverb } = require('./audio/dsp'); const I = require('./audio/i
 { const _la = MIX.loadAudio, MISS = new Set(); MIX.loadAudio = (f, o = {}) => { if (fs.existsSync(f)) return _la(f, o); MISS.add(path.basename(f)); return new Bus(Math.max(1, Math.ceil((o.length || 1) * SR))); }; process.on('exit', () => { if (MISS.size) console.log('MISSING_SFX (silent):', [...MISS].join(' ')); }); }
 const PART = process.argv[2] || 1;
 const C = JSON.parse(fs.readFileSync(path.join(__dirname, `cues_p${PART}.json`))), TL = JSON.parse(fs.readFileSync(path.join(__dirname, `tl_p${PART}.json`)));
-const DUR = C.END + .2, N = Math.ceil(DUR * SR), bus = () => new Bus(N), SFX = path.join(__dirname, '..', '..', 'sau', 'sfx');
+const DUR = C.END + .2, N = Math.ceil(DUR * SR), bus = () => new Bus(N), SFX = process.env.SFX_DIR || path.join(__dirname, '..', '..', 'sau', 'sfx');   // 3 Dec 2026: SFX_DIR=/dev/shm/advsfx (../kit/synth_sfx.py) when the sau library is missing
 const voice = bus(), amb = bus(), verb = bus(), wonder = bus(); let game = bus();   // game: the sfx bus (a let: the humour pass draws its events into its own bus)
 const BPM = 112, BEAT = 60 / BPM, BAR = 4 * BEAT, FADE = .8;
 // (v3, 2 Dec: the episode grew to 12:47, so the empty 'action' and 'noir' beds are no longer allocated: 12 silent stereo busses, about

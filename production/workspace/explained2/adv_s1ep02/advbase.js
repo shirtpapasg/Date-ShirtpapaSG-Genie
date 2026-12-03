@@ -33,6 +33,10 @@ const budW = (c, who, x, y, h, t, o = {}) => { const [X, Y] = camPt(c, [x, y]); 
 const g3W = (c, x, y, h, t, o = {}) => { const [X, Y] = camPt(c, [x, y]); return g3(t, X, Y, h * c[0], o); };
 const limAt = (t, x, y, k, o = {}) => TF(x, y, k, `<g transform="scale(${o.flip ? -1 : 1} 1) rotate(${n2(1.2 * Math.sin(t * 1.5))}) translate(0 ${n2(-4 * (.5 + .5 * Math.sin(t * 2.2)))})">${limStand(t, o)}</g>`);
 const WIDE = () => [1, 960, 540];
+// a WALK shot (3 Dec 2026, the teacher: the walkers were too small): the set seen closer, zoomed about the ground line, so the walking
+// buddies are drawn as tall as the standing buddies of the shots round them; world x wx sits at the frame's centre, the ground at y 1045
+const walkCam = (wx = 960, z = 1.7) => cam([wx, 1050], z, [960, 1045]);
+const shadowAt = (x, y, h) => `<ellipse cx="${n2(x)}" cy="${n2(y + 4)}" rx="${n2(h * .34)}" ry="${n2(h * .055)}" fill="#1A1208" opacity=".28"/>`;
 // a set, blurred, behind a close-up (depth of field): window.SETPROPS[set](t, o) are the episode's props on that set
 const setCU = (t, set, wx, wy = 700, z = 2.0, blur = 6, o = {}) => setBG(t, set, cam([wx, wy], z, [960, 560]), { blur, props: () => ((window.SETPROPS || {})[set] ? SETPROPS[set](t, o) : "") }) + `<rect width="1920" height="1080" fill="#FFF6E8" opacity=".07"/>`;
 const backOf = (t, o, wxDef) => typeof o.set === "function" ? o.set(t) : setCU(t, o.set || window.DEFSET || "gd", o.wx || wxDef, o.wy || 700, o.z || 2.0, o.blur || 6, o.so || {});

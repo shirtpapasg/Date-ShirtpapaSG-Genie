@@ -144,14 +144,23 @@ function logWorld(t, o = {}) { const cr = o.crumble || 0; let s = `<defs><linear
   s += `<path d="M0 880 Q480 860 960 885 T1920 870 V1080 H0 Z" fill="#B88A5A" ${OL(6)}/>`;
   for (let i = 0; i < 18; i++) { const x = 60 + i * 105, f = clamp(cr * 1.6 - (i % 5) * .12); if (f <= 0) { s += `<rect x="${x}" y="${900 + (i % 3) * 40}" width="40" height="26" rx="8" fill="#9A6E44" opacity=".7"/>`; continue; }
     s += `<rect x="${x}" y="${n2(900 + (i % 3) * 40 + 400 * f * f)}" width="40" height="26" rx="8" fill="#9A6E44" transform="rotate(${n2(f * 90 * (i % 2 ? 1 : -1))} ${x + 20} ${900 + (i % 3) * 40})"/>`; }
+  if (cr > 0) { // 3 Dec 2026 (the teacher: make the crumble clearly visible): cracks, falling slabs, dust
+    s += `<path d="M0 960 Q960 1000 1920 950 V1080 H0 Z" fill="#2A1A0E" opacity="${n2(clamp(cr * 3))}"/>`;
+    for (let i = 0; i < 7; i++) { const x0 = 80 + i * 270, g = clamp(cr * 4 - i * .25); if (g <= 0) continue;
+      s += `<path d="M${x0} 884 l${n2(30 * g)} ${n2(25 * g)} l${n2(-20 * g)} ${n2(28 * g)} l${n2(36 * g)} ${n2(30 * g)}" stroke="#4A2E1A" stroke-width="7" fill="none" stroke-linecap="round"/>`; }
+    for (let i = 0; i < 12; i++) { const x = 20 + i * 160, d = (i * .37) % 1 * .45, f = clamp((cr * 1.4 - d) / .8); if (f <= 0) { s += `<path d="M${x} 960 h150 l-10 120 h-130 Z" fill="#A87A4A" ${OL(5)}/>`; continue; }
+      const y = 960 + 520 * f * f, r = (i % 2 ? 1 : -1) * 70 * f;
+      s += `<g transform="translate(${x + 75} ${n2(y + 60)}) rotate(${n2(r)})"><path d="M-75 -60 h150 l-10 120 h-130 Z" fill="#A87A4A" ${OL(5)}/><path d="M-50 -20 h60 M-30 20 h70" stroke="#7A5232" stroke-width="6"/></g>`;
+      if (f < 1) for (let k = 0; k < 3; k++) s += `<circle cx="${n2(x + 30 + k * 45)}" cy="${n2(930 - 70 * f - k * 16)}" r="${n2(34 + 110 * f)}" fill="#F2DFC0" opacity="${n2(.75 * (1 - f * .8))}"/>`; } }
   for (let i = 0; i < 24; i++) { const x = (i * 83 + 40) % 1920, y = ((t * 30 + i * 47) % 1080); s += `<circle cx="${x}" cy="${n2(y)}" r="${3 + i % 3}" fill="#F6E2C0" opacity=".35"/>`; }
   return s + (o.dark ? `<rect width="1920" height="1080" fill="#1A1006" opacity="${o.dark}"/>` : ""); }
 // under the log: the soil, a soft pile of dead leaves, the earthworm's tunnel; o.worm 0..1 (the giant earthworm slides past like a train)
 function soilUnder(t, o = {}) { let s = `<rect width="1920" height="1080" fill="#5A3A22"/>` + [...Array(60)].map((_, i) => `<ellipse cx="${(i * 197) % 1920}" cy="${(i * 113) % 1080}" rx="${10 + i % 14}" ry="${7 + i % 9}" fill="${["#6E4A2E", "#4A2E1A", "#7A5638"][i % 3]}" opacity=".8"/>`).join("")
     + `<rect x="0" y="0" width="1920" height="140" fill="#8A5E3E" ${OL(6)}/>` + T(960, 90, "", 10, "#fff");
-  s += `<path d="M-50 520 Q480 440 960 520 T1970 520 V760 Q1440 840 960 760 T-50 760 Z" fill="#3E2614"/>`;   // the tunnel
+  if (o.low) s += `<path d="M-50 420 Q480 360 960 420 T1970 420 V900 Q1440 930 960 905 T-50 900 Z" fill="#3E2614"/><path d="M-50 900 Q480 885 960 905 T1970 900 V1090 H-50 Z" fill="#6E4A2E" ${OL(5)}/>`;   // a taller tunnel with a floor
+  else s += `<path d="M-50 520 Q480 440 960 520 T1970 520 V760 Q1440 840 960 760 T-50 760 Z" fill="#3E2614"/>`;   // the tunnel
   for (let i = 0; i < 16; i++) { const x = 300 + (i % 8) * 170, y = 960 - Math.floor(i / 8) * 40; s += `<path d="M${x} ${y} q60 -50 120 0 q-60 40 -120 0 Z" fill="${["#B5682E", "#C88A3A", "#8A5A2A", "#D9A24A"][i % 4]}" ${OL(4)} transform="rotate(${(i * 23) % 50 - 25} ${x + 60} ${y})"/>`; }
-  if (o.worm !== undefined) { const x = lerp(2600, -900, o.worm); s += TF(x, 640, 1, earthworm(t, { L: 1500, w: 190, amp: 1.2 })); }
+  if (o.worm !== undefined) { const x = lerp(2600, -900, o.worm); s += TF(x, o.low ? 600 : 640, 1, earthworm(t, { L: 1500, w: 190, amp: 1.2 })); }
   return s; }
 // MOVE 2: the scoop of soil, down to bacteria size: soil grains like boulders, a pale root, white threads, the trickle, the pool
 function soilWorld(t, o = {}) { let s = `<rect width="1920" height="1080" fill="#3E2A18"/>`;
