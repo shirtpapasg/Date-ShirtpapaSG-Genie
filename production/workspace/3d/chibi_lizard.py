@@ -65,10 +65,11 @@ def mat_head():
     m = new_mat('Skin_Head', SKIN); n = Nodes(m); P = n.attr('rest'); X, Y, Z = n.xyz(P)
     vor = n.N('ShaderNodeTexVoronoi'); vor.inputs['Scale'].default_value = 7.5; n.L(P, vor.inputs['Vector'])
     dots = n.ramp(vor.outputs['Distance'], 0.17, 0.11)
-    forehead = n.math('MULTIPLY', n.ramp(Z, 1.74, 1.86), n.ramp(n.math('ABSOLUTE', X), 0.50, 0.38))
-    cheeks = n.math('MULTIPLY', n.math('MULTIPLY', n.ramp(n.math('ABSOLUTE', X), 0.40, 0.50), n.ramp(Y, -0.20, -0.05)), n.math('MULTIPLY', n.ramp(Z, 1.36, 1.44), n.ramp(Z, 1.72, 1.62)))
+    forehead = n.math('MULTIPLY', n.ramp(Z, 1.86, 1.94), n.ramp(n.math('ABSOLUTE', X), 0.40, 0.28))
+    cheeks = n.math('MULTIPLY', n.math('MULTIPLY', n.ramp(n.math('ABSOLUTE', X), 0.40, 0.50), n.ramp(Y, -0.02, 0.12)), n.math('MULTIPLY', n.ramp(Z, 1.40, 1.48), n.ramp(Z, 1.80, 1.70)))
     col = n.mix(SKIN, SPOT, n.math('MULTIPLY', dots, n.math('MAXIMUM', forehead, cheeks)))
-    jaw = n.math('MULTIPLY', n.ramp(Z, 1.335, 1.30), n.ramp(Y, 0.18, 0.02))            # cream under the mouth line
+    mz = n.math('ADD', n.math('MULTIPLY', n.math('POWER', n.math('ABSOLUTE', n.math('ADD', Y, v=0.44)), v=2.0), v=0.72), v=1.497)   # the red mouth line's height at each y
+    jaw = n.math('MULTIPLY', n.ramp(n.math('SUBTRACT', Z, mz), 0.0, -0.03), n.ramp(Y, -0.12, -0.22))            # everything below the mouth is cream
     n.out(n.mix(col, CREAM, jaw)); return m
 
 def mat_body():
@@ -164,12 +165,13 @@ def tree_of(ob): me = ob.data; return BVHTree.FromPolygons([v.co.copy() for v in
 
 # ----------------------------------------------------------------------------- HEAD (about 45% of the height with the beard)
 P_ = False
+# Head outline measured from the teacher's blue line on the side view (markup px -> units, 0.8 markup px per render px,
+# 345 render px per unit): back (y +0.41, z 1.60), top (-0.07, 2.00), (-0.28, 1.96), (-0.48, 1.85), (-0.63, 1.74),
+# snout tip (-0.74, 1.61), under-jaw (-0.63, 1.32), (-0.45, 1.26). A longer lizard head with a tapering snout.
 head = fuse('Head', [
-    quad_ball('h_skull', (0, -0.04, 1.60), (0.62, 0.54, 0.40), parent=P_),          # oversized, wide, rounded
-    quad_ball('h_snout', (0, -0.44, 1.52), (0.46, 0.30, 0.25), parent=P_),          # broad blunt snout
-    quad_ball('h_jaw', (0, -0.30, 1.36), (0.52, 0.38, 0.17), parent=P_),
-    quad_ball('h_cheek_L', (0.38, -0.12, 1.44), (0.27, 0.32, 0.23), parent=P_), quad_ball('h_cheek_R', (-0.38, -0.12, 1.44), (0.27, 0.32, 0.23), parent=P_),
-    quad_ball('h_brow_L', (0.34, -0.16, 1.90), (0.19, 0.18, 0.08), parent=P_), quad_ball('h_brow_R', (-0.34, -0.16, 1.90), (0.19, 0.18, 0.08), parent=P_),   # brow ridges
+    quad_ball('h_skull', (0, -0.03, 1.655), (0.56, 0.45, 0.35), parent=P_),
+    quad_ball('h_snout', (0, -0.42, 1.60), (0.42, 0.33, 0.24), parent=P_),
+    quad_ball('h_jaw', (0, -0.36, 1.42), (0.42, 0.34, 0.17), parent=P_),
 ], M_HEAD); head.parent = ROOT
 HB = tree_of(head)
 def on_head(az_deg, z, cy=-0.10):
@@ -177,22 +179,28 @@ def on_head(az_deg, z, cy=-0.10):
     if hit is None: hit, n, _, _ = HB.find_nearest(Vector((0, cy, z)) - d*0.7)
     return hit, n
 
-# eyes: large, wide-set, flat on the head. Cream socket, grey-teal iris, dark glossy pupil, white highlights.
+def on_side(sx, y, z):             # the point on the side of the head seen at (y, z) in the side view
+    hit, n, _, _ = HB.ray_cast(Vector((sx*3.0, y, z)), Vector((-sx, 0, 0)))
+    if hit is None: hit, n, _, _ = HB.find_nearest(Vector((sx*0.5, y, z)))
+    return hit, n
+# Eyes at the teacher's black circle (side view): centre y -0.13, z 1.775, radius 0.11. Flat pieces on the head.
 for side, sx in (('L', 1), ('R', -1)):
-    centre, _ = on_head(sx*38, 1.585)
-    _, hit, n, q = flat_piece(f'Eye_Socket_{side}', head, HB, centre, (0.175, 0.180), M_SOCKET, 0.004)
-    tx, ty = q @ Vector((1, 0, 0)), q @ Vector((0, 1, 0)); inw = -sx*0.012
-    for k, (nm, half, m, (u, v)) in enumerate((('Eye_Iris', (0.140, 0.145), M_IRIS, (inw, 0.0)), ('Eye_Pupil', (0.092, 0.097), M_PUPIL, (inw, 0.0)),
-                                              ('Eye_Shine', (0.042, 0.042), M_SHINE, (inw - 0.045, 0.055)), ('Eye_Shine_Small', (0.018, 0.018), M_SHINE, (inw + 0.05, -0.05)))):
+    centre, _ = on_side(sx, -0.13, 1.775)
+    _, hit, n, q = flat_piece(f'Eye_Socket_{side}', head, HB, centre, (0.125, 0.125), M_SOCKET, 0.004)
+    tx, ty = q @ Vector((1, 0, 0)), q @ Vector((0, 1, 0)); inw = -sx*0.008
+    for k, (nm, half, m, (u, v)) in enumerate((('Eye_Iris', (0.105, 0.105), M_IRIS, (inw, 0.0)), ('Eye_Pupil', (0.070, 0.070), M_PUPIL, (inw, 0.0)),
+                                              ('Eye_Shine', (0.030, 0.030), M_SHINE, (inw - 0.032, 0.038)), ('Eye_Shine_Small', (0.013, 0.013), M_SHINE, (inw + 0.035, -0.035)))):
         flat_piece(f'{nm}_{side}', head, HB, hit + tx*u + ty*v, half, m, 0.007 + 0.003*k)
-    flat_piece(f'Blush_{side}', head, HB, on_head(sx*60, 1.42)[0], (0.105, 0.062), M_BLUSH, 0.003)
-    flat_piece(f'Nostril_{side}', head, HB, on_head(sx*8, 1.60)[0], (0.022, 0.014), M_NOSTRIL, 0.003)
-    tube(f'Brow_{side}', [on_head(sx*a, z)[0] + on_head(sx*a, z)[1]*0.008 for a, z in ((25, 1.815), (38, 1.845), (52, 1.815))], 0.014, M_BROW)
-# mouth: a wide, gentle closed smile curving up at the corners
-tube('Mouth', [on_head(a, z)[0] + on_head(a, z)[1]*0.006 for a, z in ((-66, 1.43), (-48, 1.375), (-24, 1.345), (0, 1.335), (24, 1.345), (48, 1.375), (66, 1.43))], 0.011, M_LINE)
+    flat_piece(f'Blush_{side}', head, HB, on_side(sx, -0.10, 1.50)[0], (0.085, 0.05), M_BLUSH, 0.003)
+    hn, _, _, _ = HB.find_nearest(Vector((sx*0.10, -0.66, 1.80))); flat_piece(f'Nostril_{side}', head, HB, hn, (0.020, 0.013), M_NOSTRIL, 0.003)
+    tube(f'Brow_{side}', [on_side(sx, y, z)[0] + on_side(sx, y, z)[1]*0.008 for y, z in ((0.03, 1.877), (-0.118, 1.93), (-0.29, 1.885))], 0.013, M_BROW)   # the blue brow arc
+# Mouth opening on the teacher's red line: from behind the eye (y -0.19, z 1.53), dipping to z 1.50, up to the snout tip (z 1.57)
+MOUTH = ((-0.194, 1.529), (-0.33, 1.508), (-0.464, 1.50), (-0.60, 1.525))
+mp = [on_side(1, y, z) for y, z in MOUTH] + [HB.ray_cast(Vector((0, -4, 1.566)), Vector((0, 1, 0)))[:2]] + [on_side(-1, y, z) for y, z in reversed(MOUTH)]
+tube('Mouth', [h + n*0.006 for h, n in mp], 0.011, M_LINE)
 
 # ----------------------------------------------------------------------------- BEARD: spiky cream frill round the lower jaw and neck
-beard = fuse('Beard', [quad_ball('b_ring', (0, -0.12, 1.20), (0.60, 0.50, 0.17), parent=P_), quad_ball('b_chin', (0, -0.36, 1.26), (0.44, 0.30, 0.12), parent=P_)], M_CREAM, smooth=8); beard.parent = ROOT
+beard = fuse('Beard', [quad_ball('b_ring', (0, -0.12, 1.20), (0.60, 0.50, 0.17), parent=P_), quad_ball('b_chin', (0, -0.36, 1.22), (0.42, 0.30, 0.12), parent=P_)], M_CREAM, smooth=8); beard.parent = ROOT
 BB = tree_of(beard)
 k = 0
 for row, (z, ln, wd, n_) in enumerate(((1.10, 0.20, 0.10, 17), (1.19, 0.15, 0.085, 15))):      # two rows of soft jagged spikes
