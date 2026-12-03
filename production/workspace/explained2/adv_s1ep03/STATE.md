@@ -7,6 +7,26 @@ non-flowering plants, seeds in fruits, spores in spore bags, plant parts and "us
 **NOT uploaded; nothing on YouTube, in TheOneApp, on the website or in the vault changed.** Built on S1 EP2's code (`adv_s1ep02/`), which
 is built on EP1's (`adv_s1ep01/`, untouched).
 
+
+## v2 (3 Dec 2026): the teacher's fixes after the previews. CURRENT BUILD
+- **Ambience made in code** (`../kit/synth_sfx.py`, `SFX_DIR=/dev/shm/advsfx node song.js 1`; see adv_s1ep02/STATE.md v2): wind, sparse
+  bird chirps, a distant playground murmur, the chime, sparkle, chuckle and pant, at the library's gains under the dialogue.
+- **Walking buddies bigger** (`walkCam`): mont1 (the carry out of the dark shed), run1, mont4 (the carry to the FLOWERING bed): walkers
+  460-480 px tall, the carried plants scaled with them; planted feet, phases apart.
+- **The judges** (`judgesP`, e3art.js): friendly faces (eyes, rosy cheeks, a smile), each blinks now and then and gives a small nod;
+  plain residents in sun hats with clipboards, no logos or uniforms.
+- **Inserts on a soft blurred garden** (`insP` / `gardenBack`, advbase.js): every insert sits on the garden set, blurred, seen through its
+  own tint; each tint picks its own framing (place and zoom) of the garden, so the cuts between inserts still change the picture (every
+  cut measured > 35 % before and after the render). The NON-FLOWERING PLANTS word card stays plain (`plain: 1`); the blooper's FLOP and
+  ride 1's close-ups keep their own backdrops.
+- Basil moved in from the edge in the chilli-parts insert (his bubble was cut by the frame for one sample).
+- The whole episode re-rendered (most inserts changed); mux limiter attack 0.1 ms.
+- **Checks (v2)**: ffprobe 1920x1080, 60/1, 46621 frames, 777.02 s; **-16.0 LUFS, true peak -3.8 dBTP, 0 decode errors**; 306 cues all
+  valid, mix without NaN or a silent 5-s window; `shot_rules` census and video **ALL RULES PASS** (0 cuts in lines, 0 crops, longest shot
+  9.68 s, 2 moves); `hold_check` longest 9.75 s, 0 over 10 s; `camera_motion_check` PASS; `face_cover_scan` no face covered;
+  counter-example check PASS (6 wrong ideas, each answered 0.42-0.47 s after the wrong line). Stills every 1 s of the whole video looked
+  at. Output `adventure_s1ep03_v2.mp4` + `adventure_s1ep03_v2_preview720.mp4` (session scratchpad). Not uploaded.
+
 ## STAND-INS (say so to the teacher)
 - **GLITCH v0.3 is a CODE STAND-IN** (as EP1 and EP2), and **every frame he is in carries the corner tag "GLITCH v0.3: stand-in until
   the paintings arrive"**.

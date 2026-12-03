@@ -206,19 +206,19 @@ STAGED-SHOT CHECK: 181 shots, 180 cuts, 142 voiced lines, 8130 samples, END 777.
   ok   21 MED   card3+pip              -> 22 WIDE  board+you               picture change 45 %
   ok   22 WIDE  board+you              -> 23 CARD  lock                    picture change 41 %
   ok   23 CARD  lock                   -> 24 WIDE  walk-carry+fern+clover  picture change 99 %
-  ok   24 WIDE  walk-carry+fern+clover -> 25 INS   basil-polish+glitch-can  picture change 91 %
+  ok   24 WIDE  walk-carry+fern+clover -> 25 INS   basil-polish+glitch-can  picture change 81 %
   ok   25 INS   basil-polish+glitch-can -> 26 CARD  pp                      picture change 100 %
   ok   26 CARD  pp                     -> 27 INS   think-fern-mushroom     picture change 99 %
   ok   27 INS   think-fern-mushroom    -> 28 MED   pip+clipboard           picture change 98 %
-  ok   28 MED   pip+clipboard          -> 29 INS   fern-roots+mushroom-cap  picture change 95 %
-  ok   29 INS   fern-roots+mushroom-cap -> 30 INS   fern-sun+food-star      picture change 97 %
-  ok   30 INS   fern-sun+food-star     -> 31 INS   log-threads+pip         picture change 97 %
+  ok   28 MED   pip+clipboard          -> 29 INS   fern-roots+mushroom-cap  picture change 94 %
+  ok   29 INS   fern-roots+mushroom-cap -> 30 INS   fern-sun+food-star      picture change 94 %
+  ok   30 INS   fern-sun+food-star     -> 31 INS   log-threads+pip         picture change 96 %
   ok   31 INS   log-threads+pip        -> 32 INS   card3-answer            picture change 97 %
   ok   32 INS   card3-answer           -> 33 CU    glitch+oops             picture change 99 %
   ok   33 CU    glitch+oops            -> 34 CU    basil+kiss-pot          picture change 86 %
   ok   34 CU    basil+kiss-pot         -> 35 WIDE  two-beds-glow           picture change 93 %
-  ok   35 WIDE  two-beds-glow          -> 36 INS   hibiscus-flower+pip     picture change 97 %
-  ok   36 INS   hibiscus-flower+pip    -> 37 INS   sunflowers+momo         picture change 98 %
+  ok   35 WIDE  two-beds-glow          -> 36 INS   hibiscus-flower+pip     picture change 92 %
+  ok   36 INS   hibiscus-flower+pip    -> 37 INS   sunflowers+momo         picture change 97 %
   ok   37 INS   sunflowers+momo        -> 38 MED   basil+fern+nf-bed       picture change 80 %
   ok   38 MED   basil+fern+nf-bed      -> 39 WIDE  two-beds                picture change 66 %
   ok   39 WIDE  two-beds               -> 40 CU    momo+cheer              picture change 93 %
@@ -241,8 +241,8 @@ STAGED-SHOT CHECK: 181 shots, 180 cuts, 142 voiced lines, 8130 samples, END 777.
   ok   56 MED   card3+pip              -> 57 WIDE  board+you               picture change 47 %
   ok   57 WIDE  board+you              -> 58 CARD  lock                    picture change 41 %
   ok   58 CARD  lock                   -> 59 INS   frond-flip+basil-claw   picture change 99 %
-  ok   59 INS   frond-flip+basil-claw  -> 60 INS   frond-underside+brown-dots+momo  picture change 97 %
-  ok   60 INS   frond-underside+brown-dots+momo -> 61 WIDE  trio+glitch+fern+sparkle  picture change 96 %
+  ok   59 INS   frond-flip+basil-claw  -> 60 INS   frond-underside+brown-dots+momo  picture change 95 %
+  ok   60 INS   frond-underside+brown-dots+momo -> 61 WIDE  trio+glitch+fern+sparkle  picture change 95 %
   ok   61 WIDE  trio+glitch+fern+sparkle -> 62 MOVE  shrink-in               picture change 3 %
   ok   62 MOVE  shrink-in              -> 63 WIDE  spore-bags+riders       picture change 4 %
   ok   63 WIDE  spore-bags+riders      -> 64 CU    basil+guarding          picture change 68 %
@@ -256,27 +256,27 @@ STAGED-SHOT CHECK: 181 shots, 180 cuts, 142 voiced lines, 8130 samples, END 777.
   ok   71 CU    glitch+dusted          -> 72 INS   time-lapse+new-fern     picture change 98 %
   ok   72 INS   time-lapse+new-fern    -> 73 INS   new-fern-trace          picture change 98 %
   ok   73 INS   new-fern-trace         -> 74 CU    basil+happy-tears       picture change 71 %
-  ok   74 CU    basil+happy-tears      -> 75 WIDE  momo+spore-carpet       picture change 74 %
+  ok   74 CU    basil+happy-tears      -> 75 WIDE  momo+spore-carpet       picture change 75 %
   ok   75 WIDE  momo+spore-carpet      -> 76 INS   pop-back                picture change 4 %
   ok   76 INS   pop-back               -> 77 CARD  pp                      picture change 100 %
   ok   77 CARD  pp                     -> 78 INS   think-clover            picture change 100 %
-  ok   78 INS   think-clover           -> 79 INS   clover-cases+momo       picture change 49 %
-  ok   79 INS   clover-cases+momo      -> 80 INS   card3-answer            picture change 95 %
-  ok   80 INS   card3-answer           -> 81 INS   hyacinth-clover+pip     picture change 95 %
-  ok   81 INS   hyacinth-clover+pip    -> 82 INS   same-board+basil        picture change 67 %
+  ok   78 INS   think-clover           -> 79 INS   clover-cases+momo       picture change 94 %
+  ok   79 INS   clover-cases+momo      -> 80 INS   card3-answer            picture change 98 %
+  ok   80 INS   card3-answer           -> 81 INS   hyacinth-clover+pip     picture change 99 %
+  ok   81 INS   hyacinth-clover+pip    -> 82 INS   same-board+basil        picture change 71 %
   ok   82 INS   same-board+basil       -> 83 INS   different-board+momo    picture change 79 %
-  ok   83 INS   different-board+momo   -> 84 MED   glitch+two-pots         picture change 99 %
-  ok   84 MED   glitch+two-pots        -> 85 MED   glitch+moss-wall        picture change 85 %
-  ok   85 MED   glitch+moss-wall       -> 86 INS   moss-spore-cases+pip    picture change 67 %
-  ok   86 INS   moss-spore-cases+pip   -> 87 WIDE  lim+radio+papaya        picture change 79 %
+  ok   83 INS   different-board+momo   -> 84 MED   glitch+two-pots         picture change 98 %
+  ok   84 MED   glitch+two-pots        -> 85 MED   glitch+moss-wall        picture change 83 %
+  ok   85 MED   glitch+moss-wall       -> 86 INS   moss-spore-cases+pip    picture change 83 %
+  ok   86 INS   moss-spore-cases+pip   -> 87 WIDE  lim+radio+papaya        picture change 93 %
   ok   87 WIDE  lim+radio+papaya       -> 88 CU    lim+sigh                picture change 49 %
   ok   88 CU    lim+sigh               -> 89 CU    glitch                  picture change 95 %
-  ok   89 CU    glitch                 -> 90 INS   spore-bags-new-fern+pip  picture change 95 %
-  ok   90 INS   spore-bags-new-fern+pip -> 91 CU    glitch-screen           picture change 96 %
+  ok   89 CU    glitch                 -> 90 INS   spore-bags-new-fern+pip  picture change 94 %
+  ok   90 INS   spore-bags-new-fern+pip -> 91 CU    glitch-screen           picture change 94 %
   ok   91 CU    glitch-screen          -> 92 CARD  log8                    picture change 100 %
   ok   92 CARD  log8                   -> 93 MED   glitch-zip              picture change 99 %
   ok   93 MED   glitch-zip             -> 94 TWO   basil+momo+reach        picture change 82 %
-  ok   94 TWO   basil+momo+reach       -> 95 WIDE  run+basil+momo          picture change 91 %
+  ok   94 TWO   basil+momo+reach       -> 95 WIDE  run+basil+momo          picture change 74 %
   ok   95 WIDE  run+basil+momo         -> 96 CARD  clock                   picture change 100 %
   ok   96 CARD  clock                  -> 97 INS   glitch-drags-chilli+tree-sign  picture change 100 %
   ok   97 INS   glitch-drags-chilli+tree-sign -> 98 CU    glitch+rule3            picture change 82 %
@@ -302,16 +302,16 @@ STAGED-SHOT CHECK: 181 shots, 180 cuts, 142 voiced lines, 8130 samples, END 777.
   ok   117 WIDE  chilli-grows-round+seeds -> 118 CU    basil+fanning           picture change 61 %
   ok   118 CU    basil+fanning          -> 119 CU    momo+achoo              picture change 46 %
   ok   119 CU    momo+achoo             -> 120 INS   trace-flower-chilli+momo  picture change 98 %
-  ok   120 INS   trace-flower-chilli+momo -> 121 CARD  word-flower-fruit-seeds  picture change 95 %
+  ok   120 INS   trace-flower-chilli+momo -> 121 CARD  word-flower-fruit-seeds  picture change 79 %
   ok   121 CARD  word-flower-fruit-seeds -> 122 INS   pop-back                picture change 99 %
   ok   122 INS   pop-back               -> 123 WIDE  trio+glitch+pip+chilli-arm  picture change 2 %
   ok   123 WIDE  trio+glitch+pip+chilli-arm -> 124 MED   glitch+three-fruits     picture change 86 %
-  ok   124 MED   glitch+three-fruits    -> 125 INS   fruits-cut+seeds-traced  picture change 97 %
+  ok   124 MED   glitch+three-fruits    -> 125 INS   fruits-cut+seeds-traced  picture change 93 %
   ok   125 INS   fruits-cut+seeds-traced -> 126 CARD  pp                      picture change 100 %
   ok   126 CARD  pp                     -> 127 INS   think-papaya            picture change 99 %
   ok   127 INS   think-papaya           -> 128 MED   lim+papaya-cut          picture change 99 %
-  ok   128 MED   lim+papaya-cut         -> 129 INS   papaya-seeds+momo       picture change 80 %
-  ok   129 INS   papaya-seeds+momo      -> 130 MED   lim+proud+papaya-flowers  picture change 78 %
+  ok   128 MED   lim+papaya-cut         -> 129 INS   papaya-seeds+momo       picture change 79 %
+  ok   129 INS   papaya-seeds+momo      -> 130 MED   lim+proud+papaya-flowers  picture change 75 %
   ok   130 MED   lim+proud+papaya-flowers -> 131 INS   answer3+score           picture change 98 %
   ok   131 INS   answer3+score          -> 132 CU    momo+papaya-slice       picture change 99 %
   ok   132 CU    momo+papaya-slice      -> 133 INS   cactus-rocks            picture change 96 %
@@ -319,14 +319,14 @@ STAGED-SHOT CHECK: 181 shots, 180 cuts, 142 voiced lines, 8130 samples, END 777.
   ok   134 MED   glitch+rule5           -> 135 CU    momo+tail               picture change 86 %
   ok   135 CU    momo+tail              -> 136 CU    pip                     picture change 82 %
   ok   136 CU    pip                    -> 137 INS   basil-claw+spine        picture change 95 %
-  ok   137 INS   basil-claw+spine       -> 138 INS   cactus-trace            picture change 98 %
+  ok   137 INS   basil-claw+spine       -> 138 INS   cactus-trace            picture change 97 %
   ok   138 INS   cactus-trace           -> 139 CARD  word-usually+pip        picture change 99 %
-  ok   139 CARD  word-usually+pip       -> 140 INS   cactus-bud-bloom+momo   picture change 94 %
-  ok   140 INS   cactus-bud-bloom+momo  -> 141 CU    glitch+scrolling        picture change 97 %
-  ok   141 CU    glitch+scrolling       -> 142 INS   plant-parts-labels+basil  picture change 95 %
-  ok   142 INS   plant-parts-labels+basil -> 143 CARD  word-plants-usually     picture change 57 %
+  ok   139 CARD  word-usually+pip       -> 140 INS   cactus-bud-bloom+momo   picture change 93 %
+  ok   140 INS   cactus-bud-bloom+momo  -> 141 CU    glitch+scrolling        picture change 95 %
+  ok   141 CU    glitch+scrolling       -> 142 INS   plant-parts-labels+basil  picture change 94 %
+  ok   142 INS   plant-parts-labels+basil -> 143 CARD  word-plants-usually     picture change 81 %
   ok   143 CARD  word-plants-usually    -> 144 CU    glitch                  picture change 98 %
-  ok   144 CU    glitch                 -> 145 INS   three-photos            picture change 98 %
+  ok   144 CU    glitch                 -> 145 INS   three-photos            picture change 97 %
   ok   145 INS   three-photos           -> 146 CU    glitch-screen           picture change 96 %
   ok   146 CU    glitch-screen          -> 147 CARD  log9                    picture change 100 %
   ok   147 CARD  log9                   -> 148 CARD  clock                   picture change 100 %
@@ -336,16 +336,16 @@ STAGED-SHOT CHECK: 181 shots, 180 cuts, 142 voiced lines, 8130 samples, END 777.
   ok   151 WIDE  trio+you-pick          -> 152 WIDE  board4                  picture change 97 %
   ok   152 WIDE  board4                 -> 153 MED   trio+you                picture change 97 %
   ok   153 MED   trio+you               -> 154 CARD  lock                    picture change 39 %
-  ok   154 CARD  lock                   -> 155 INS   checklist+pip           picture change 96 %
-  ok   155 INS   checklist+pip          -> 156 INS   grass-clump-roots+momo  picture change 97 %
-  ok   156 INS   grass-clump-roots+momo -> 157 INS   grass-blade-under+basil  picture change 98 %
-  ok   157 INS   grass-blade-under+basil -> 158 INS   tall-grass-fence+pip    picture change 96 %
-  ok   158 INS   tall-grass-fence+pip   -> 159 INS   rice-plant+rice-bowl+momo  picture change 98 %
-  ok   159 INS   rice-plant+rice-bowl+momo -> 160 CARD  word-grass-flowering    picture change 99 %
-  ok   160 CARD  word-grass-flowering   -> 161 INS   grass-cutter+heads-tumble  picture change 98 %
+  ok   154 CARD  lock                   -> 155 INS   checklist+pip           picture change 99 %
+  ok   155 INS   checklist+pip          -> 156 INS   grass-clump-roots+momo  picture change 98 %
+  ok   156 INS   grass-clump-roots+momo -> 157 INS   grass-blade-under+basil  picture change 97 %
+  ok   157 INS   grass-blade-under+basil -> 158 INS   tall-grass-fence+pip    picture change 95 %
+  ok   158 INS   tall-grass-fence+pip   -> 159 INS   rice-plant+rice-bowl+momo  picture change 95 %
+  ok   159 INS   rice-plant+rice-bowl+momo -> 160 CARD  word-grass-flowering    picture change 90 %
+  ok   160 CARD  word-grass-flowering   -> 161 INS   grass-cutter+heads-tumble  picture change 97 %
   ok   161 INS   grass-cutter+heads-tumble -> 162 MED   glitch+methods          picture change 78 %
-  ok   162 MED   glitch+methods         -> 163 WIDE  walk-carry+chilli+grass-tray  picture change 89 %
-  ok   163 WIDE  walk-carry+chilli+grass-tray -> 164 INS   lim-cactus-newspaper    picture change 91 %
+  ok   162 MED   glitch+methods         -> 163 WIDE  walk-carry+chilli+grass-tray  picture change 83 %
+  ok   163 WIDE  walk-carry+chilli+grass-tray -> 164 INS   lim-cactus-newspaper    picture change 85 %
   ok   164 INS   lim-cactus-newspaper   -> 165 INS   best-fern-rosette+judge  picture change 61 %
   ok   165 INS   best-fern-rosette+judge -> 166 MED   lim+papaya-plate+judges-table  picture change 63 %
   ok   166 MED   lim+papaya-plate+judges-table -> 167 CU    basil+fernando-rosette  picture change 95 %
@@ -359,7 +359,7 @@ STAGED-SHOT CHECK: 181 shots, 180 cuts, 142 voiced lines, 8130 samples, END 777.
   ok   174 CARD  exam-card              -> 175 INS   teaser                  picture change 99 %
   ok   175 INS   teaser                 -> 176 WIDE  like-subscribe+pip+momo+basil  picture change 99 %
   ok   176 WIDE  like-subscribe+pip+momo+basil -> 177 INS   basil-speech+rosette    picture change 99 %
-  ok   177 INS   basil-speech+rosette   -> 178 INS   frond-flop              picture change 88 %
+  ok   177 INS   basil-speech+rosette   -> 178 INS   frond-flop              picture change 87 %
   ok   178 INS   frond-flop             -> 179 CU    pip+deadpan             picture change 99 %
   ok   179 CU    pip+deadpan            -> 180 WIDE  glitch+dock             picture change 99 %
   ok   180 WIDE  glitch+dock            -> 181 CU    glitch+happy            picture change 87 %

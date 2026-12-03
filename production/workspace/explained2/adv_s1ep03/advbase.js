@@ -33,6 +33,10 @@ const budW = (c, who, x, y, h, t, o = {}) => { const [X, Y] = camPt(c, [x, y]); 
 const g3W = (c, x, y, h, t, o = {}) => { const [X, Y] = camPt(c, [x, y]); return g3(t, X, Y, h * c[0], o); };
 const limAt = (t, x, y, k, o = {}) => TF(x, y, k, `<g transform="scale(${o.flip ? -1 : 1} 1) rotate(${n2(1.2 * Math.sin(t * 1.5))}) translate(0 ${n2(-4 * (.5 + .5 * Math.sin(t * 2.2)))})">${limStand(t, o)}</g>`);
 const WIDE = () => [1, 960, 540];
+// a WALK shot (3 Dec 2026, the teacher: the walkers were too small): the set seen closer, zoomed about the ground line, so the walking
+// buddies are drawn as tall as the standing buddies of the shots round them; world x wx sits at the frame's centre, the ground at y 1045
+const walkCam = (wx = 960, z = 1.7) => cam([wx, 1050], z, [960, 1045]);
+const shadowAt = (x, y, h) => `<ellipse cx="${n2(x)}" cy="${n2(y + 4)}" rx="${n2(h * .34)}" ry="${n2(h * .055)}" fill="#1A1208" opacity=".28"/>`;
 // a set, blurred, behind a close-up (depth of field): window.SETPROPS[set](t, o) are the episode's props on that set
 const setCU = (t, set, wx, wy = 700, z = 2.0, blur = 6, o = {}) => setBG(t, set, cam([wx, wy], z, [960, 560]), { blur, props: () => ((window.SETPROPS || {})[set] ? SETPROPS[set](t, o) : "") }) + `<rect width="1920" height="1080" fill="#FFF6E8" opacity=".07"/>`;
 const backOf = (t, o, wxDef) => typeof o.set === "function" ? o.set(t) : setCU(t, o.set || window.DEFSET || "gd", o.wx || wxDef, o.wy || 700, o.z || 2.0, o.blur || 6, o.so || {});
@@ -42,7 +46,11 @@ function buCU(t, who, o = {}) { const side = o.side || "L", x = o.x || (side ===
 // a CLOSE-UP / MEDIUM of GLITCH v0.3; o.sign [t0, text, opts] = his header sign above him
 function gCU(t, o = {}) { const side = o.side || "R", x = o.x || (side === "L" ? 660 : 1260), h = o.h || 720, y = o.y || 1050;
   return backOf(t, o, side === "L" ? 1300 : 1500) + (o.under || "") + g3(t, x, y, h, { flip: side === "R", noq: !!o.sign, ...(o.g || {}) }) + (o.sign ? (() => { const k = (o.sign[2] || {}).k || 1, hw = (tw(o.sign[1], 44, 700) + 70) * k / 2; return g3Sign(t, o.sign[0], clamp(x, hw + 130 * k + 20, 1920 - hw - 130 * k - 20), y - h * 1.18 - 60, o.sign[1], o.sign[2] || {}); })() : "") + (o.extra || ""); }
-const insP = (t, inner, o = {}) => plainBackdrop({ c0: o.c0 || "#FFFBEF", c1: o.c1 || "#F3E3C2" }) + inner;
+// an INSERT's backdrop (3 Dec 2026, the teacher: no plain gradients): the garden, softly blurred, seen through the insert's own tint;
+// each tint picks its own framing of the garden (where and how close), so a cut between two inserts still changes the picture
+const gardenBack = (t, c0, c1) => { let h = 7; for (const ch of c0 + c1) h = (h * 31 + ch.charCodeAt(0)) % 9973;
+  return setCU(t, "gd", 380 + (h % 11) * 115, 600 + (h % 4) * 55, 1.7 + (h % 5) * .22, 10) + `<g opacity=".58">${plainBackdrop({ c0, c1 })}</g>`; };
+const insP = (t, inner, o = {}) => (o.plain ? plainBackdrop({ c0: o.c0 || "#FFFBEF", c1: o.c1 || "#F3E3C2" }) : gardenBack(t, o.c0 || "#FFFBEF", o.c1 || "#F3E3C2")) + inner;
 /* ---------------- the pick board, the lock-in ---------------- */
 const qLine = (txt, y = 168) => `<g data-lab="1">${T(960, y, txt, Math.min(60, 60 * 1700 / tw(txt, 60, 700)), "#fff", { x: `stroke="${P.ink}" stroke-width="12" stroke-linejoin="round" paint-order="stroke"` })}</g>`;
 // the orange ? on a wrong pick card (the review note: a wrong idea always carries its ?)
