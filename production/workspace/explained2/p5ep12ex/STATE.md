@@ -185,3 +185,15 @@ items) and filled before the upload. All 19 PASS.
    episode in videos.js" beyond the known three, as the entry comes after the upload); after the upload, a NEW `no: 12` entry between no. 11 and
    no. 16 (no `was`, nothing to fold); npm test, the PR and its number are recorded under "Result" (the PR is opened after the upload, never
    merged here; merged after #327, on 10 Dec); the website never deployed.
+
+## Result
+5:01 (300.97 s, 1920x1080, **60 fps**, 18058 frames), 69 staged shots, 2 camera moves. Uploaded as **6d9aPMu2Kuc** (https://youtu.be/6d9aPMu2Kuc),
+**SCHEDULED**: read back after the upload (`qa/readback.txt`): privacyStatus private, publishAt **2026-12-10T01:30:00Z** (public then; EP11 goes
+public 2026-12-09T01:30Z), madeForKids true; the buddy thumbnail (Momo, sunset orange, WHERE WAS IT?, chip P5). Playlists (`--check` first, then
+read back): PLNNQRWTNOoB8 "TheOneApp, Explained · Primary 5" at position **19** and PLPfEuT7l4KjI "TheOneApp, Explained" at position **130**
+(0-based), both right after the new P5 EP11 yA9IZriBTsM (18 / 129), at the end; no other video moved. Chapters in the description (0:00, 0:24,
+1:09, 1:46, 2:35, 3:12, 3:53, 4:17); `apply_chapters.py --only 6d9aPMu2Kuc`: 0 of 0 (as EP4-EP11). TheOneApp **PR #328**
+(https://github.com/shirtpapasg/TheOneApp/pull/328), branch `p5-12-water-cycle-explained` STACKED on #327 (`p5-11-evaporation-explained`, its
+history untouched): spelling list 12 (4c43a9a) and the new no. 12 entry between no. 11 and no. 16 (23bcdee); npm test 654: 651 pass, 208 / 642 /
+645 fail (as on #323-#327): OPEN, not merged here (merged after #327, on 10 Dec). The shared checkout left clean, detached at 1dc5ebe as found. The
+final mp4 stays in RAM: `/dev/shm/p5ep12ex/p5ep12_ex.mp4`.
