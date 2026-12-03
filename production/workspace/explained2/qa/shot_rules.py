@@ -17,6 +17,8 @@ The six rules of the STAGED-SHOT method (teacher, 29 Nov 2026, P4 EP3; kit/stage
   (v)   no shot longer than 10 s (the declared shot list; qa/hold_check.py measures the video).
   (vi)  at most 2 camera moves in the episode (MOVE shots; qa/camera_motion_check.py measures the video).
   (+)   every scene opens on its WIDE (or a full-frame INS / CARD).
+  (+)   a buddy never speaks without a moving mouth (teacher, 3 Dec 2026): through its own lines (and chants) only its talking paintings
+        (<who>_sit_closed / _half / _wide [_blink]) are on screen, never a mouthless pose painting (keepPose, cheer, oops, pointing, ...).
 Exit 1 when any rule fails."""
 import sys, json, argparse, subprocess, os
 import numpy as np
@@ -185,6 +187,49 @@ if a.basil_set or any(smp.get('art') for smp in S):
     ng = sum(len(smp.get('art', {}).get('gog', [])) for smp in S)
     if gog: fail('+', f"Pip's goggles covered in {len(gog)} samples (e.g. shot {gog[0][1]} at {gog[0][0]:.2f}, {gog[0][2] * 100:.0f} %)"); P(f"  FAIL Pip's lenses covered in {len(gog)} samples, e.g. shot {gog[0][1]} at {gog[0][0]:.2f}")
     else: P(f"  ok: Pip's goggles whole in all {ng} samples where he is on screen")
+# (+) A BUDDY NEVER SPEAKS WITHOUT A MOVING MOUTH (teacher, 3 Dec 2026, P5 EP7 0:07: "Basil mouth not moving as he speaks"; before that
+#     22 Nov: "both pip and basil mouth not moving"). The pose paintings have no lip-sync mouths: only the talking paintings
+#     (<who>_[set_]sit_closed / _half / _wide, with or without _blink) move the mouth. In every sample inside a buddy's own voiced line (first
+#     word to last word; a chant counts for each buddy in it), every painting of that buddy on screen must be a talking one. A back view
+#     (<who>_back: the face turned away) is listed, not failed. A census without painting ids (older kits) is reported as not checked.
+P('\n(+) a buddy never speaks without a moving mouth (the talking painting on screen through every own line)')
+import re
+BUDS = ('pip', 'momo', 'basil')
+def _talk(who, sp): return re.match(rf'^{who}_(?:[a-z0-9]+_)*sit_(?:blink|(?:closed|half|wide)(?:_blink)?)$', sp) is not None
+def _sprites(c):
+    if c.get('sig'): return [x.split(':')[0] for x in c['sig'].split(';') if x]
+    return [c['pose']] if c.get('pose') else None
+mute = []; backs = []; unchecked = 0; nchk = 0
+for i in TL['order']:
+    L0 = TL['lines'][i]; wv = L0['who']
+    if wv == 'chant': whos = [w for w in (L0.get('tracks') or {w: 1 for w in BUDS}) if w in BUDS]
+    elif wv in BUDS: whos = [wv]
+    else: continue
+    ws = L0.get('words') or []
+    la, lb = (ws[0]['a'], ws[-1]['b']) if ws else (L0['t'], L0.get('end', L0['t'] + L0.get('dur', 0)))
+    for who in whos:
+        bad = []
+        for smp in S:
+            if not (la <= smp['t'] <= lb): continue
+            c = smp['chars'].get(who)
+            if not c or not c.get('head'): continue
+            hb = c['head']
+            if hb[2] < 0 or hb[0] > W or hb[3] < 0 or hb[1] > H: continue
+            sp = _sprites(c)
+            if sp is None: unchecked += 1; continue
+            nchk += 1
+            nt = [x for x in sp if not _talk(who, x)]
+            if nt and all(re.search(r'_back$', x) for x in nt): backs.append((i, who, smp['t'], nt[0])); continue
+            nt = [x for x in nt if not re.search(r'_back$', x)]
+            if nt: bad.append((smp['t'], smp['shot'], nt[0]))
+        if bad: mute.append((i, who, la, lb, bad))
+for i, who, la, lb, bad in mute:
+    sps = sorted({b[2] for b in bad}); shs = sorted({b[1] for b in bad})
+    fail('+', f"{i} ({who}, {la:.2f}-{lb:.2f} s): speaks without a moving mouth in {len(bad)} samples ({bad[0][0]:.2f}-{bad[-1][0]:.2f} s, shot {', '.join(map(str, shs))}, painting {', '.join(sps)})")
+    P(f"  FAIL {i:8} {who:6} {la:7.2f}-{lb:7.2f}: no moving mouth {bad[0][0]:.2f}-{bad[-1][0]:.2f} s in {len(bad)} samples (shot {', '.join(map(str, shs))}; {', '.join(sps)})")
+if backs: P(f"  note: a back view (face turned away) during its own line in {len(backs)} samples, e.g. {backs[0][0]} {backs[0][1]} at {backs[0][2]:.2f} ({backs[0][3]})")
+if unchecked: P(f"  note: {unchecked} speaking samples not checked (this census has no painting ids; re-run ../kit/shot_check.js)")
+if not mute: P(f"  ok: every buddy line shows the talking painting ({nchk} speaking samples on screen checked)")
 # (+) scenes open on a wide
 P('\n(+) every scene opens on its WIDE (or a full-frame INS / CARD)')
 seen = set()

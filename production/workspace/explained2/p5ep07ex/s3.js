@@ -89,8 +89,10 @@ const SH_SPOT = () => [
   { t0: LB("n103") + .2, kind: "CARD", subj: ["spot-ring"], scene: "spot", label: "CARD: the arms-crossed ring (5 s), all three lines of the notes big beside it; Pip small, worried", render: (t) => shotSpotRing(t) + HUD(t) },
   { t0: MK("bells") + .9, kind: "INS", subj: ["easel-fix", "pip"], scene: "spot", label: "INSERT: 'before' struck through in red; 'after fertilisation.' in green under it (Heart says why); Pip shy at the side", away: 1,
     render: (t) => spotBG(t, 1300) + TF(1060, 1190, .78, easelP57(t, { lit: [0, 0, 0], ...fixState(t) })) + stageCast("pip", 1690, 1080, 290, t, { flip: true, look: -3, poses: [[0, "oops"]], keepPose: true }) + HUD(t) },
-  { t0: gapCut("n104", "n105"), kind: "CU", subj: ["pip"], scene: "spot", label: "CLOSE-UP: Pip shy (oops), the corrected line beside him",
-    render: (t) => gardenCU(1700, 620, 2.0, 6) + `<rect width="1920" height="1080" fill="#FFF3DC" opacity=".12"/>` + LAB(TF(1450, 770, .64, fixedCard())) + stageCast("pip", 570, 1440, 1080, t, { look: 2, poses: [[0, "oops"]], keepPose: true }) + say("n105", 1160, 170, t, { maxW: 700 }) + HUD(t) },
+  /* REDO 3 Dec (a buddy never speaks without a moving mouth): Pip SAYS "Oops. Fertilisation first..." here, so his talking painting (lip-sync);
+     shy (oops) again in the shots either side */
+  { t0: gapCut("n104", "n105"), kind: "CU", subj: ["pip"], scene: "spot", label: "CLOSE-UP: Pip says oops (his talking painting), the corrected line beside him",
+    render: (t) => gardenCU(1700, 620, 2.0, 6) + `<rect width="1920" height="1080" fill="#FFF3DC" opacity=".12"/>` + LAB(TF(1450, 770, .64, fixedCard())) + stageCast("pip", 570, 1440, 1080, t, { look: 2, poses: [[0, "sit"]], keepPose: true }) + say("n105", 1160, 170, t, { maxW: 700 }) + HUD(t) },
   { t0: gapCut("n105", "n106"), kind: "MED", subj: ["pip", "momo", "basil", "easel"], scene: "spot", label: "MEDIUM: the easel, the MARK SENTENCE strip; Momo reads it, Basil arms crossed, Pip shy",
     render: (t) => spotBG(t, 1000) + TF(1000, 800, .42, easelP57(t, { strike: 1, fix: 1 })) + markStrip2(t, ["n106", "n106b"], 930, ["pollination,", "fertilisation,", "seed", "dispersal", "germination."], 960)
       + stageCast("momo", 230, 900, 330, t, { look: 3, poses: [[0, "pointing"]] }) + stageCast("basil", 1500, 900, 330, t, { flip: true, look: -3, poses: [[0, "arms_crossed"]] }) + stageCast("pip", 1740, 900, 300, t, { flip: true, look: -3, poses: [[0, "oops"]], keepPose: true })
@@ -167,6 +169,9 @@ const msCard = (i, t0) => { const m = MSC[i]; return [
 /* ---------------------------------------------------------------- the close ---------------------------------------------------------------- */
 const sunburst = (t) => bg("stage") + `<g opacity=".25" transform="translate(960 540) rotate(${n2(t * 6)})">${[...Array(16)].map((_, i) => `<path d="M0 0 L${n2(1400 * Math.cos(i * Math.PI / 8))} ${n2(1400 * Math.sin(i * Math.PI / 8))} L${n2(1400 * Math.cos(i * Math.PI / 8 + .12))} ${n2(1400 * Math.sin(i * Math.PI / 8 + .12))}Z" fill="${P.sun}"/>`).join("")}</g>`;
 const cheerBursts = (t0, off = 0) => [[0, "sit"], [t0 + off, "cheer"], [t0 + off + 1.5, "sit"], [t0 + off + 2.2, "waving"], [t0 + off + 3.4, "sit"]];
+// REDO 3 Dec (a buddy never speaks without a moving mouth): the trio SAY "Now you know!" in their talking paintings (a hop on "Now"), and the
+// cheer bursts the moment the chant ends (the cheer paintings have no lip-sync mouth)
+const nykEnd = () => TL.lines.u1305.end;   // the last word ends (.dur includes the tail)
 const SH_END = () => [
   { t0: SCN.home.t0, kind: "WIDE", subj: ["basil", "momo", "pip", "stage"], scene: "home", label: "WIDE: tell someone at home! (the trio wave, then paws down)",
     render: (t) => bg("daystage") + stageCast("momo", 560, 1040, 400, t, { poses: [[0, "sit"], ...waveOnce(SCN.home.t0 + .2)], look: 3 }) + stageCast("pip", 960, 1040, 380, t, { poses: [[0, "sit"], ...waveOnce(SCN.home.t0 + .35)] }) + stageCast("basil", 1360, 1040, 400, t, { flip: true, look: -3, poses: [[0, "sit"], ...waveOnce(SCN.home.t0 + .5)], jump: [[SCN.home.t0 + .4, 14]] }) + logo(t) },
@@ -185,7 +190,7 @@ const SH_END = () => [
   { t0: LA("h1304t") - .25, kind: "CARD", subj: ["two"], scene: "nyk", label: "CARD: two!", render: (t) => `<rect width="1920" height="1080" fill="${P.sun}"/>` + slamV2("2", 520, 380, "#fff", clamp((t - LA("h1304t") + .05) / .15)) + logo(t) },
   { t0: LA("h1305") - .14, kind: "CARD", subj: ["nyk"], scene: "nyk", label: "CARD: NOW YOU KNOW! (the trio cheer in bursts, then wave)",
     render: (t) => { const k = LA("h1305"); return sunburst(t) + confettiBurst(t, k) + slamV2("NOW YOU KNOW!", 300, 150, P.sun, clamp((t - k) / .18))
-      + stageCast("momo", 520, 1080, 470, t, { keepPose: true, achieved: true, poses: cheerBursts(k) }) + stageCast("pip", 960, 1080, 455, t, { keepPose: true, achieved: true, poses: cheerBursts(k, .25) }) + stageCast("basil", 1400, 1080, 470, t, { keepPose: true, achieved: true, flip: true, poses: cheerBursts(k, .5) }) + logo(t); } },
+      + stageCast("momo", 520, 1080, 470, t, { keepPose: true, achieved: true, poses: cheerBursts(nykEnd()), jump: [[k - .02, 26]] }) + stageCast("pip", 960, 1080, 455, t, { keepPose: true, achieved: true, poses: cheerBursts(nykEnd(), .12), jump: [[k + .06, 26]] }) + stageCast("basil", 1400, 1080, 470, t, { keepPose: true, achieved: true, flip: true, poses: cheerBursts(nykEnd(), .24), jump: [[k + .14, 26]] }) + logo(t); } },
   /* the like and subscribe beat (the shared kit ../subscribe_end.js): Pip boops LIKE on "like", Momo rings the bell, Basil pushes SUBSCRIBE */
   SUBX.shot(LA("h1306") - .5, { scene: "nyk", ...SUBT() }),   // "Now you know!" holds about 2 s first
 ];

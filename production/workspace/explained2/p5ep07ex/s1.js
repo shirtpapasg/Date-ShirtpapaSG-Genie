@@ -43,7 +43,9 @@ function gardenWide(t, o = {}) { let s = gardenW() + TF(POT57[0], POT57[1], .62,
 function openFirst(t) { return stageBG("garden57", [700, 640], 1.6, [960, 540], { blur: 4 }) + `<rect width="1920" height="1080" fill="#FFF6E0" opacity=".1"/>`
   + `<path d="M0 860 Q960 830 1920 860 V1080 H0Z" fill="url(#e57Lawn)"/>` + [...Array(18)].map((_, i) => `<path d="M${40 + i * 110} ${n2(900 + 120 * h57(i, 21))} l-8 -22 m8 22 l8 -20" stroke="#3E8A36" stroke-width="5" fill="none"/>`).join("")
   + TF(1040, 1010, 1.25, pot57(t, { flower: 1, fk: .6 })) + TF(1560, 960, 1.05, plate57(t, { mango: 1 }))
-  + stageCast("basil", 560, 1230, 780, t, { poses: [[0, "pointing"]], look: 2, keepPose: true, jump: pats(0, 3, .5).concat(pats(2.6, 3, .5)) }); }
+  // REDO 3 Dec (teacher, the live copy at 0:07: "Basil mouth not moving as he speaks"): he pats with his pointing paw until his line, then
+  // turns to us in his TALKING painting (lip-sync + blinks) for the whole line and the rest of the shot; the flower stays stuck in the soil
+  + stageCast("basil", 560, 1230, 780, t, { poses: [[0, "pointing"], [TL.lines.o001.t - .04, "sit"]], look: 2, keepPose: true, jump: pats(0, 3, .5).concat(pats(2.6, 3, .5)) }); }
 const hookBig = (t) => slamV2("FROM FLOWER TO MANGO:", 110, 76, "#fff", clamp((t + .25) / .3), 1100) + slamV2("WHAT COMES FIRST?", 230, 100, P.sun, clamp((t + .15) / .3), 1100);
 const hookWords = () => T(960, 80, "FROM FLOWER TO MANGO: WHAT COMES FIRST?", 46, P.sun, { ls: 2, x: `stroke="${P.ink}" stroke-width="12" stroke-linejoin="round" paint-order="stroke"` });
 const SH_OPEN = () => [
