@@ -32,8 +32,8 @@ def mat(name, col, rough=0.85, emit=0.0):
 
 def body_mat():
     """Grey fur with the white chin, lower cheeks and belly painted in object space."""
-    m = mat('fur_body', '#a6adc2'); nt = m.node_tree; N = nt.nodes.new; L = nt.links.new
-    tc = N('ShaderNodeTexCoord'); sp = N('ShaderNodeSeparateXYZ'); L(tc.outputs['Object'], sp.inputs[0])
+    m = mat('fur_body', '#9199b4'); nt = m.node_tree; N = nt.nodes.new; L = nt.links.new
+    tc = N('ShaderNodeAttribute'); tc.attribute_name = 'rest_pos'   # where each point sat when built, so the patch stays put when Pip moves
     def mr(inp, a, b, c=0.0, d=1.0):
         n = N('ShaderNodeMapRange'); n.interpolation_type = 'SMOOTHSTEP'
         n.inputs['From Min'].default_value = a; n.inputs['From Max'].default_value = b
@@ -44,25 +44,40 @@ def body_mat():
         if b is not None: L(b, n.inputs[1])
         if v is not None: n.inputs[1].default_value = v
         return n.outputs[0]
-    yth = mr(sp.outputs['Z'], 0.92, 1.06, -0.30, -0.02)
-    front = mr(op('SUBTRACT', yth, sp.outputs['Y']), 0.0, 0.06)
-    narrow = mr(op('ABSOLUTE', sp.outputs['X']), 0.46, 0.38)
-    below = mr(sp.outputs['Z'], 1.37, 1.31)
-    mask = op('MULTIPLY', op('MULTIPLY', front, narrow), below)
+    # The white under-patch, shaped like the paintings (checked against the side and 3/4 drawings):
+    # white muzzle and lower cheeks under the eyes, chin, a fluffy bib, and an egg-shaped belly on the
+    # front only. Each area is a soft 3D egg; a little noise makes the edge furry, not ruler-straight.
+    P = tc.outputs['Vector']
+    nzm = N('ShaderNodeTexNoise'); nzm.inputs['Scale'].default_value = 9; L(P, nzm.inputs['Vector'])
+    wob = op('MULTIPLY', op('SUBTRACT', nzm.outputs['Fac'], v=0.5), v=0.22)
+    def egg(c, r):
+        sub = N('ShaderNodeVectorMath'); sub.operation = 'SUBTRACT'; L(P, sub.inputs[0]); sub.inputs[1].default_value = c
+        div = N('ShaderNodeVectorMath'); div.operation = 'DIVIDE'; L(sub.outputs[0], div.inputs[0]); div.inputs[1].default_value = r
+        ln = N('ShaderNodeVectorMath'); ln.operation = 'LENGTH'; L(div.outputs[0], ln.inputs[0])
+        return mr(op('ADD', ln.outputs['Value'], wob), 1.04, 0.94)
+    areas = [egg((0, -0.48, 0.60), (0.43, 0.42, 0.56)),      # belly: egg on the front, grey sides and back
+             egg((0, -0.44, 1.07), (0.36, 0.30, 0.17)),      # bib under the chin
+             egg((0, -0.40, 1.265), (0.53, 0.50, 0.125)),    # lower cheeks and chin, up to just under the eyes
+             egg((0, -0.74, 1.34), (0.19, 0.20, 0.13))]      # muzzle round the nose
+    mask = areas[0]
+    for a_ in areas[1:]: mask = op('MAXIMUM', mask, a_)
     mix = N('ShaderNodeMix'); mix.data_type = 'RGBA'
-    mix.inputs['A'].default_value = hexc('#a6adc2'); mix.inputs['B'].default_value = hexc('#f1f2f7')
-    L(mask, mix.inputs['Factor']); L(mix.outputs['Result'], nt.nodes['Principled BSDF'].inputs['Base Color'])
+    mix.inputs['A'].default_value = hexc('#9199b4'); mix.inputs['B'].default_value = hexc('#f1f2f7')
+    L(mask, mix.inputs['Factor'])
+    ear = op('MAXIMUM', egg((0.47, 0.08, 1.87), (0.17, 0.10, 0.19)), egg((-0.47, 0.08, 1.87), (0.17, 0.10, 0.19)))   # soft pink inside the ears
+    mix2 = N('ShaderNodeMix'); mix2.data_type = 'RGBA'; L(mix.outputs['Result'], mix2.inputs['A']); mix2.inputs['B'].default_value = hexc('#d7bccb'); L(ear, mix2.inputs['Factor'])
+    L(mix2.outputs['Result'], nt.nodes['Principled BSDF'].inputs['Base Color'])
     nz = N('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 60; bump = N('ShaderNodeBump')
     bump.inputs['Strength'].default_value = 0.12; L(nz.outputs['Fac'], bump.inputs['Height'])
     L(bump.outputs['Normal'], nt.nodes['Principled BSDF'].inputs['Normal'])
     return m
 
 def tail_mat():
-    m = mat('tail', '#bcc2d2'); m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 0.08; nt = m.node_tree
+    m = mat('tail', '#9ba3bc'); nt = m.node_tree
     tc = nt.nodes.new('ShaderNodeTexCoord'); sep = nt.nodes.new('ShaderNodeSeparateXYZ')
     ramp = nt.nodes.new('ShaderNodeValToRGB')
-    ramp.color_ramp.elements[0].position = 0.55; ramp.color_ramp.elements[0].color = hexc('#b4bacc')
-    ramp.color_ramp.elements[1].position = 0.95; ramp.color_ramp.elements[1].color = hexc('#eef0f6')
+    ramp.color_ramp.elements[0].position = 0.55; ramp.color_ramp.elements[0].color = hexc('#959db8')
+    ramp.color_ramp.elements[1].position = 1.0; ramp.color_ramp.elements[1].color = hexc('#d9dcea')
     nt.links.new(tc.outputs['Generated'], sep.inputs[0]); nt.links.new(sep.outputs['Z'], ramp.inputs[0])
     nt.links.new(ramp.outputs['Color'], nt.nodes['Principled BSDF'].inputs['Base Color'])
     nt.links.new(ramp.outputs['Color'], nt.nodes['Principled BSDF'].inputs['Emission Color'])
@@ -70,10 +85,10 @@ def tail_mat():
 
 NOLINE = bpy.data.collections.new('noline')
 BODY = body_mat()
-GREY = mat('fur_grey', '#a6adc2')
+GREY = mat('fur_grey', '#9199b4')
 WHITE = mat('fur_white', '#f1f2f7')
 EARIN = mat('ear_inner', '#d2c2cf')
-PINK = mat('nose', '#e7aeb4')
+PINK = mat('nose', '#e89aa8')
 EYE = mat('eye', '#22232f', rough=0.1)
 SHINE = mat('shine', '#ffffff', emit=3)
 LINE = mat('line', '#3d4257')
@@ -177,6 +192,8 @@ for sx in (-1, 1):
 bpy.ops.object.select_all(action='DESELECT')
 body = fuse('pip_body', parts[1:] + [parts[0]], BODY, smooth=8)
 me = body.data
+rp = me.attributes.new('rest_pos', 'FLOAT_VECTOR', 'POINT')
+for i_, v_ in enumerate(me.vertices): rp.data[i_].vector = v_.co
 bvh = BVHTree.FromPolygons([v.co.copy() for v in me.vertices], [tuple(pl.vertices) for pl in me.polygons])
 
 def on_head(az_deg, z, cy=-0.10):
@@ -195,8 +212,11 @@ for sx, (cen, rad) in EYES.items():
         sh.rotation_mode = 'QUATERNION'; sh.rotation_quaternion = q
 tip = min((v.co for v in me.vertices if abs(v.co.x) < 0.08 and v.co.z > 1.1), key=lambda c: c.y)
 nh, nn = on_head(0, tip.z + 0.03)
-nose = ell('nose', nh + nn*0.005, (0.05, 0.035, 0.03), PINK, line=False, seg=16)
-nose.rotation_mode = 'QUATERNION'; nose.rotation_quaternion = nn.to_track_quat('Z', 'Y')
+bpy.ops.mesh.primitive_cylinder_add(vertices=3, radius=0.062, depth=0.035, location=nh + nn*0.004)   # nose: a soft inverted triangle
+nose = bpy.context.object; nose.name = 'nose'; nose.data.materials.append(PINK); NOLINE.objects.link(nose)
+bv = nose.modifiers.new('round', 'BEVEL'); bv.width = 0.016; bv.segments = 4; bpy.ops.object.shade_smooth()
+nose.rotation_mode = 'QUATERNION'; nose.rotation_quaternion = nn.to_track_quat('Z', 'Y') @ __import__('mathutils').Quaternion((0, 0, 1), math.radians(180))
+nose.scale = (1.0, 0.8, 1.0)
 for sx in (-1, 1):
     root_, _ = on_head(sx*26, tip.z - 0.05)
     for dz, ang in ((0.02, 0.10), (-0.01, -0.02), (-0.04, -0.14)):
@@ -237,16 +257,8 @@ tail = bpy.data.objects.new('tail', curve); S.collection.objects.link(tail); tai
 bpy.context.view_layer.objects.active = tail; tail.select_set(True)
 bpy.ops.object.convert(target='MESH'); bpy.ops.object.shade_smooth()
 pass
-# soft clumped fur on the plume, plus a few big locks at the curled tip (painted strokes)
-ps = fur(tail, 0.05, 1500, 12, rough=0.08, clump=0.85)
-ps.clump_shape = 0.4
-for k, i in enumerate(range(len(tpts) - 9, len(tpts) - 1, 2)):
-    p, r = tpts[i]; tng = (tpts[i+1][0] - tpts[i-1][0]).normalized()
-    u = tng.cross(Vector((1, 0, 0))).normalized()
-    for sgn in (-1, 1):
-        d = (u*sgn + tng*1.3).normalized()
-        t = tuft(f'tiplock{k}{sgn}', p + u*sgn*0.26*r*0.6, d, 0.20, 0.12, TAIL)
-        t.scale = (0.7, 1.0, 1.0)
+# the tail is left smooth and clean, like fondant: no fur strands, no tip locks; the outline does the work
+
 # ---------------- root, lights, camera, render ----------------
 root = bpy.data.objects.new('Pip', None); S.collection.objects.link(root)
 for ob in list(S.collection.objects):

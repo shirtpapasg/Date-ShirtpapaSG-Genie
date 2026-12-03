@@ -101,9 +101,13 @@ bpy.context.view_layer.update()
 
 # ---------------- controls ----------------
 EYE0 = {sx: D[f'eye{sx}'].scale.copy() for sx in ('-1', '1')}; M0 = mouth.scale.copy()
+EYEL = {sx: D[f'eye{sx}'].location.copy() for sx in ('-1', '1')}
+EYED = {sx: (D[f'eye{sx}'].matrix_basis.to_quaternion() @ Vector((0, -1, 0))).normalized() for sx in ('-1', '1')}
 def blink(f, closed):
     for sx in ('-1', '1'):
         e = D[f'eye{sx}']; e.scale = (EYE0[sx].x, EYE0[sx].y*(0.07 if closed else 1), EYE0[sx].z); e.keyframe_insert('scale', frame=f)
+        # the closed lid line sits low, where the bottom of the eye meets the cheek (not across the middle)
+        e.location = EYEL[sx] + (EYED[sx]*EYE0[sx].y*0.78 if closed else Vector((0, 0, 0))); e.keyframe_insert('location', frame=f)
 def talk(f, openness):          # 0 = closed (smile shows), 1 = wide open
     mouth.scale = (M0.x*(0.6 + 0.4*openness), M0.y*max(0.02, openness), M0.z); mouth.keyframe_insert('scale', frame=f)
     smile.scale = (1, 1, 1) if openness < 0.15 else (0.001, 0.001, 0.001); smile.keyframe_insert('scale', frame=f)
