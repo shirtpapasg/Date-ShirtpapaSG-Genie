@@ -169,3 +169,15 @@ from the final video; `cut_*` two frames per cut), `qa/` (every check's output),
    `p5-10-condensation-explained` (PR #326): spelling list 11 = the six key words (commit 77e260a; npm test then: only test 526 "every comb
    belongs to an episode in videos.js" beyond the known three, as the entry comes after the upload); after the upload, a NEW `no: 11` entry
    between no. 10 and no. 16 (no `was`, nothing to fold); npm test, the PR and its number are recorded under "Result" (the PR is opened after the upload, never merged here; merged after #326, on 9 Dec); the website never deployed.
+
+## Result
+5:13 (312.58 s, 1920x1080, **60 fps**, 18755 frames), 69 staged shots, 2 camera moves. Uploaded as **yA9IZriBTsM** (https://youtu.be/yA9IZriBTsM),
+**SCHEDULED**: read back after the upload (`qa/readback.txt`): privacyStatus private, publishAt **2026-12-09T01:30:00Z** (public then; EP10 goes
+public 2026-12-08T01:30Z), madeForKids true; the buddy thumbnail (Pip, hot pink, WHERE DID IT GO?, chip P5). Playlists (`--check` first, then
+read back): PLNNQRWTNOoB8 "TheOneApp, Explained · Primary 5" at position **18** and PLPfEuT7l4KjI "TheOneApp, Explained" at position **129**
+(0-based), both right after the new P5 EP10 OJNYv3QQJJ0 (17 / 128), at the end; no other video moved. Chapters in the description (0:00, 0:24,
+1:04, 1:35, 2:17, 3:14, 3:57, 4:28); `apply_chapters.py --only yA9IZriBTsM`: 0 of 0 (as EP4-EP10). TheOneApp **PR #327**
+(https://github.com/shirtpapasg/TheOneApp/pull/327), branch `p5-11-evaporation-explained` STACKED on #326 (`p5-10-condensation-explained`, its
+history untouched): spelling list 11 (77e260a) and the new no. 11 entry between no. 10 and no. 16 (0d7bef7); npm test 654: 651 pass, 208 / 642 /
+645 fail (as on #323-#326): OPEN, not merged here (merged after #326, on 9 Dec). The shared checkout left clean, detached at 1dc5ebe as found. The
+final mp4 stays in RAM: `/dev/shm/p5ep11ex/p5ep11_ex.mp4`.
