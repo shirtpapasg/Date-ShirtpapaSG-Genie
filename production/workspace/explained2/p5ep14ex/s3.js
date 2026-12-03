@@ -36,7 +36,7 @@ function shotFair(t) { const f = MK("sfair") - .1;
     + chip(t, MK("sfew") - .1, 580, 1020, "FEW LEAVES", 44, P.sun) + chip(t, MK("smany") - .1, 1220, 1020, "MANY LEAVES", 44, P.sun); }
 // 35: the jars close after one day (a warm ground): the water levels red-traced from the 100 ML line: 18 ML | 42 ML TAKEN IN
 function shotJars(t) { const a = LA("s105") - .2, u = eio(clamp((t - a) / 1.6)), A = MK("s18") - .2, B = MK("s42") - .2;
-  return softGround("#FFE6BE", "#FFF6E2", 351) + tableTop(1040, "#D9A86A") + TF(600, 1042, 1.1, jarShoot514(t, { n: 2, ml: 100 - 18 * u, from: 1, trace: clamp((t - A) / .6) }))
+  return softGround("#1E3A5A", "#2E5478", 351) + tableTop(1040, "#6A4A2E") + TF(600, 1042, 1.1, jarShoot514(t, { n: 2, ml: 100 - 18 * u, from: 1, trace: clamp((t - A) / .6) }))
     + TF(1180, 1042, 1.1, jarShoot514(t, { n: 8, ml: 100 - 42 * u, from: 1, trace: clamp((t - B) / .6), ph: 1 }))
     + chip(t, A + .2, 300, 600, "18 ML", 56, "#fff", DYE514.red) + chip(t, B + .2, 1620, 700, "42 ML", 56, "#fff", DYE514.red) + chip(t, a, 960, 120, "IN ONE DAY: WATER TAKEN IN", 40, "#fff", "#2F5F88"); }
 // 36: three runs in a table (a mint ground), the AVERAGE row appearing; MORE RELIABLE (AVERAGE and RELIABLE pop low)

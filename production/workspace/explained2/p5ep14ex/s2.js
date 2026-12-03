@@ -26,7 +26,7 @@ const CLOCK514 = (t, t0) => t < t0 ? "" : LAB(TF(560, 190, spring(t, t0, .45), `
   + T(60, 14, "A FEW HOURS LATER", 40, P.ink, { w: 700 })));
 function shotWater(t) { const p0 = LA("z102") - .4, pour = clamp((t - p0) / .3) * (1 - clamp((t - p0 - 2.4) / .3)), h0 = MK("zhours") - .2, up = eio(clamp((t - h0 - .5) / 1.4)), r = MK("kwabs") - .5;
   const rootsIn = TF(0, -150, 1.1, `<rect x="-440" y="290" width="880" height="420" fill="#4E3420"/>` + flowerPlant514(t, { flow: clamp((t - p0 - .6) / .6) }) + `<g>${FPROOTS514.map((d, i) => redTrace(d, clamp((t - r - i * .08) / .6), 7)).join("")}</g>`);
-  let s = softGround("#E4F2FF", "#FFFFFF", 151) + tableTop(940, "#C8955E") + TF(500, 945, 1.35, potPlant513(t, { droop: .85 * (1 - up), wet: t > p0 + .8 ? 1 : 0 }));
+  let s = softGround("#8FC0E6", "#B5D8F2", 151) + tableTop(940, "#C8955E") + TF(500, 945, 1.35, potPlant513(t, { droop: .85 * (1 - up), wet: t > p0 + .8 ? 1 : 0 }));
   if (pour > 0) s += OP(pour, TF(230, 560, 1.1, canV3(t, { tilt: 20 })) + streamV3(t, 431, 509, 500, 700, pour, 16));
   return s + roundPanel(1240, 560, 300, `<rect x="900" y="200" width="700" height="760" fill="#BFE3FF"/>` + TF(1240, 560, 1, rootsIn), "#BFE3FF", "rt514")
     + LAB(OP(clamp((t - r) / .3), `<path d="M1000 890 L1085 690" stroke="${P.ink}" stroke-width="6"/><circle cx="1085" cy="690" r="9" fill="${P.ink}"/>`)) + chip(t, r, 1000, 920, "ROOTS", 42, "#fff", "#7A4A1E")
