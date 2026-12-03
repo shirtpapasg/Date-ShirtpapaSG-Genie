@@ -239,6 +239,14 @@ const P4 = {
     cuts: { jug: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#FFF3DC"/><rect x="-430" y="200" width="1460" height="130" fill="#F7D3E2"/>' + jugAt(0, 260, 300, 1.55, { hide: true, ice: 4 }) + T(860, 60, '?', 300, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
     layers: [{ cut: 'jug', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
     words: W2("WON'T IT", 'BUDGE?', { s1: 128, s2: 176 }) },
+  // P5 EP10 added 3 Dec (the new Explained P5 EP10, condensation; chip 'P5'): Basil big and surprised (basil_v2_surprised: his plain
+  // painting, no items), a saturated MINT-GREEN burst (P5 EP9 before it is Momo on icy blue), WHERE FROM? (the question, never the answer),
+  // the subject: the cold steel bottle FROM THE FRIDGE beaded with droplets on a kopitiam marble table, and a big ? (p5ep10ex/p5e10art.js)
+  p5ep10ex: { buddy: 'basil_v2_surprised', chip: 'P5',
+    bg: { c: ['#E6FFF4', '#19CF8F', '#04563F'], at: [860, 430], rays: .22 },
+    cuts: { bottle: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#EAF6FF"/><rect x="-430" y="200" width="1460" height="130" fill="#ECE8E2"/><path d="M-430 200 H1030" stroke="#C9C2B8" stroke-width="8"/>' + TF(300, 296, 1.62, bottle510(0, { tag: 1, frost: 1, drops: 1 })) + [[250, -150, 22], [345, -60, 19], [232, 30, 24], [352, 120, 21], [268, 210, 19], [330, -200, 17]].map(([x, y, r]) => drop510(x, y, r)).join('') + T(860, 60, '?', 300, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'bottle', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('WHERE', 'FROM?', { s1: 150, s2: 176 }) },
 };
 const OUT = (ep) => `${ep}/thumb_buddy.jpg`, OLD = (ep) => `${ep}/thumb_ex.jpg`;
 // register each entry with thumb_v2.js under its folder name

@@ -36,7 +36,7 @@ window.XDEFSE4C = ((prev) => () => (prev ? prev() : "")
   + lg("e510Can", [[0, "#6E7FA0"], [.2, "#D5DEEC"], [.45, "#9AA9C4"], [.8, "#C9D3E4"], [1, "#5E6E8E"]], 1, 0)
   + lg("e510Wall", [[0, "#B9C6DA"], [.3, "#E6EEF8"], [.7, "#AFBCD2"], [1, "#8E9CB6"]], 1, 0)
   + lg("e510Blue", [[0, "#6FB8F2"], [1, "#2F76C8"]]) + lg("e510Soup", [[0, "#E9B86A"], [1, "#C98A3A"]])
-  + lg("e510Hot", [[0, "#FFF1D6"], [1, "#F6D7A6"]]) + lg("e510Warm", [[0, "#FFE7CF"], [1, "#FFC69A"]]))(window.XDEFSE4C);
+  + lg("e510Hot", [[0, "#DDF0FB"], [1, "#A9D4F0"]]) + lg("e510Warm", [[0, "#FFE7CF"], [1, "#FFC69A"]]))(window.XDEFSE4C);
 const INK510 = "#2B2147", FAM510 = "Atkinson Hyperlegible";
 const h510 = (i, s = 1) => hash(i, s);
 
@@ -73,7 +73,7 @@ function marble510(ty) { let s = `<path d="M-20 ${ty} H1940 V1100 H-20Z" fill="#
 const napkin510 = (o = {}) => `<path d="M-130 0 L-40 -40 L130 -36 L60 8Z" fill="#FFFFFF" stroke="#B9C3CD" stroke-width="4" stroke-linejoin="round"/><path d="M-90 -4 L-30 -30 M-20 -2 L44 -28" stroke="#E3E8EE" stroke-width="3"/><path d="M60 8 L130 -36 L112 -6Z" fill="#E9EEF3" stroke="#B9C3CD" stroke-width="3" stroke-linejoin="round"/>`
   + (o.wet ? `<ellipse cx="0" cy="-14" rx="${n2(40 * o.wet)}" ry="${n2(12 * o.wet)}" fill="#C9D6E2" opacity=".8"/>` : "");
 // one colourless droplet (centre x, y; radius r): clear, a thin grey-blue rim, a white highlight; o.op
-const drop510 = (x, y, r, op = 1) => op <= .02 ? "" : `<g opacity="${n2(op)}"><ellipse cx="${n2(x)}" cy="${n2(y)}" rx="${n2(r * .82)}" ry="${n2(r)}" fill="#F2FAFF" fill-opacity=".55" stroke="#7FA8C6" stroke-width="${n2(Math.max(1.5, r * .16))}"/><ellipse cx="${n2(x - r * .3)}" cy="${n2(y - r * .35)}" rx="${n2(r * .22)}" ry="${n2(r * .3)}" fill="#FFFFFF"/></g>`;
+const drop510 = (x, y, r, op = 1) => op <= .02 ? "" : `<g opacity="${n2(op)}"><ellipse cx="${n2(x)}" cy="${n2(y)}" rx="${n2(r * .82)}" ry="${n2(r)}" fill="#CFE8F8" fill-opacity=".85" stroke="#5E8DB0" stroke-width="${n2(Math.max(1.5, r * .14))}"/><path d="M${n2(x - r * .55)} ${n2(y + r * .35)} Q${n2(x)} ${n2(y + r * .95)} ${n2(x + r * .55)} ${n2(y + r * .35)}" fill="none" stroke="#FFFFFF" stroke-width="${n2(Math.max(1, r * .12))}" stroke-linecap="round" opacity=".8"/><ellipse cx="${n2(x - r * .3)}" cy="${n2(y - r * .35)}" rx="${n2(r * .22)}" ry="${n2(r * .3)}" fill="#FFFFFF"/></g>`;
 // n droplet spots spread over a w x h patch (x0, y0 its top-left), the i-th appearing at u = i / n (o.d 0..1); seed
 const dropField510 = (x0, y0, w, h, n, d, seed = 1, r = 9) => { let s = ""; for (let i = 0; i < n; i++) { const a = clamp(d * n - i); if (a <= 0) continue;
   s += drop510(x0 + w * h510(i, seed), y0 + h * h510(i, seed + 1), r * (.75 + .5 * h510(i, seed + 2)) * (.6 + .4 * a), a); } return s; };

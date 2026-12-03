@@ -13,8 +13,8 @@ const chip = (t, t0, x, y, txt, size = 50, fill = P.sun, ink = P.ink) => t < t0 
 /* ---------------------------------------------------------------- ZOOM IN! ---------------------------------------------------------------- */
 // 16 WIDE: the trio round Basil's cold can on the kopitiam table (the can wet with droplets)
 const ZCAN = [960, 1000, 1.3];
-function zoomSrc(t) { return kopiBG510([960, 480], 1.25, 2) + marble510(870) + bottleAt(t, 1250, 990, .8, {}) + canAt(t, ZCAN[0], ZCAN[1], ZCAN[2], { drops: .75 })
-  + stageCast("pip", 360, 1040, 320, t, { poses: [[0, "thinking"]], look: 3 }) + stageCast("momo", 620, 1046, 330, t, { poses: [[0, "surprised"]], look: 3 }) + stageCast("basil", 1620, 1050, 340, t, { flip: true, poses: [[0, "pointing"]], look: -3 }); }
+function zoomSrc(t) { return kopiBG510([960, 480], 1.25, 2) + marble510(870) + bottleAt(t, 770, 990, .8, {}) + canAt(t, ZCAN[0], ZCAN[1], ZCAN[2], { drops: .75 })
+  + stageCast("pip", 300, 1040, 320, t, { poses: [[0, "thinking"]], look: 3 }) + stageCast("momo", 540, 1046, 330, t, { poses: [[0, "surprised"]], look: 3 }) + stageCast("basil", 1620, 1050, 340, t, { flip: true, poses: [[0, "pointing"]], look: -3 }); }
 const zoomPt = () => [ZCAN[0] + 20, ZCAN[1] - 110 * ZCAN[2]];
 // 17: the can's side, huge (a slate ground): the droplets red-traced: LIQUID WATER; the sealed ring-pull red-traced: SEALED
 function shotCanSide(t, o = {}) { const k = 3.9, cx = 760, cy = 1070, a = MK("zliquid") - .2, b = MK("zsealed") - .2;
@@ -111,7 +111,7 @@ function shotTouch(t) { const a = MK("rtouch") - .2, l = MK("rloses") - .2;
     + carpetRide(t, 280, 960, .42, { look: 3 }) + chip(t, l, 700, 940, "LOSES HEAT to the can", 46, "#fff", "#C2410C")
     + chip(t, MK("kwcool") + 2.6, WX + 330, 900, "the COOLER SURFACE", 42, P.sun); }
 // 29 WIDE: close to the wall (a night-blue ground): droplets appear on it one by one (PLINK! PLINK!); GAS TO LIQUID; WATER DROPLETS pops
-const DROPS29 = (t0) => [[1100, 300, 30, t0], [1300, 520, 34, t0 + .5], [1180, 760, 30, t0 + 1.0], [1420, 330, 28, t0 + 1.5], [1500, 640, 32, t0 + 2.0], [1260, 900, 28, t0 + 2.5], [1650, 450, 30, t0 + 3.0], [1700, 820, 32, t0 + 3.4]];
+const DROPS29 = (t0) => [[1110, 300, 46, t0], [1320, 520, 52, t0 + .5], [1180, 760, 46, t0 + 1.0], [1440, 300, 42, t0 + 1.5], [1520, 660, 48, t0 + 2.0], [1290, 920, 44, t0 + 2.5], [1680, 450, 46, t0 + 3.0], [1720, 840, 48, t0 + 3.4]];
 function shotDroplets(t) { const t0 = MK("rcond") - .1;
   return softGround("#1E2A5A", "#2F3F7A", 171) + canWall510(t, 900, { drops: DROPS29(t0) }) + vapourZone510(t, `M80 220 Q480 140 880 230 Q850 540 880 860 Q480 940 80 860 Q20 540 80 220Z`, { w: 8, op: .6 })
     + sfxWord(t, t0 + .05, 700, 300, "PLINK!", { size: 58, d: .9, rot: -8 }) + sfxWord(t, t0 + 1.05, 760, 800, "PLINK!", { size: 58, d: .9, rot: 8 })
@@ -123,7 +123,7 @@ function shotPoke(t) { const p0 = kwCut("r105", "r106", "kwdrop") + .15;
     + sfxWord(t, p0, 1360, 280, "BOING!", { size: 62, d: 1.1, rot: 8 }) + say("r106", 760, 200, t, { maxW: 560 }); }
 // 31 MED: a row of droplets down the can (a teal ground); the trio on the carpet; Pip: CONDENSATION pops; the trio wave goodbye after
 function shotRow(t, o = {}) { const w0 = LB("r107") + .1;
-  let s = softGround("#0F5A6A", "#1E7A86", 191) + canWall510(t, 1300, { drops: [300, 440, 580, 720, 860].map((y, i) => [1420 + 60 * (i % 2), y, 30, -9]) });
+  let s = softGround("#0F5A6A", "#1E7A86", 191) + canWall510(t, 1300, { drops: [300, 440, 580, 720, 860].map((y, i) => [1430 + 60 * (i % 2), y, 42, -9]) });
   if (o.bare) return s + TF(700, 860, .9, carpet510(t, 1));
   return s + carpetRide(t, 700, 860, .9, { look: 2, poses: { momo: [[0, "sit"], ...waveOnce(w0 - .3)], pip: [[0, "sit"], ...waveOnce(w0)], basil: [[0, "sit"], ...waveOnce(w0 + .3)] } })
     + chip(t, MK("kwcond") + 2.6, 1500, 990, "CONDENSATION", 44, P.sun) + say("r107", 700, 330, t, { maxW: 520 }); }

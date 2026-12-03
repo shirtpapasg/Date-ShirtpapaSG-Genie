@@ -53,7 +53,7 @@ window.CUES = (() => { const ev = [], E = (t, k, v) => { if (isFinite(t)) ev.pus
   E(mk("strike") - .1, "marker"); E(mk("fixw") - .1, "marker"); E(mk("fixw") + 1.3, "bellting");
   E(B("n105") + .1, "sadtrombone"); E(A("n106") - .3, "paper"); E(mk("coin1") - .05, "coin");
   // ---- the answer: the card 1 stamp; the two bottles (PLIP!), COOLER THAN THE AIR, AS WARM AS THE AIR; the coin; Momo (softpop); Basil (hmm)
-  E(mk("a1") + .2, "stamp"); E(S.answer.t0 + .6, "plip", 0); E(mk("asurf") - .2, "tagpop", 1); E(mk("asurf") + .3, "tagpop", 2);
+  E(mk("a1") + .2, "stamp"); E(A("a102") - .2, "plip", 0); E(mk("asurf") - .2, "tagpop", 1); E(mk("asurf") + .3, "tagpop", 2);
   E(mk("coin") - .05, "coin"); E(B("a104") + .1, "softpop", 1); E(B("a105") + .1, "hmm");
   // ---- the payoff: SWISH! (both napkins slide under the cold can), PLIP!; the chip; a cheer hit after Momo's line
   E(mk("ycan") + .2, "zip"); E(mk("ycan") + 1.0, "plip", 1); E(mk("yonly") - .2, "tagpop", 1); E(B("y101") + .15, "cheerhit");

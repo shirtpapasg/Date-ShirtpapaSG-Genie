@@ -16,14 +16,14 @@ function panel(x0, y0, w, h, inner, id) { return `<clipPath id="${id}"><rect x="
 const lidWorld = (t, cold, d) => softGround(cold ? "#D8ECFA" : "#FFE2C8", "#FFFFFF", cold ? 211 : 201) + `<rect y="940" width="1920" height="140" fill="#C8955E"/>` + TF(960, 990, 2.3, lidBeaker510(t, { cold, n: cold ? 30 : 8, d }));
 // 32: side by side: WARM LID | COLD LID over the same hot water
 function shotLids(t) { const d = clamp((t - SCN.side.t0 - .5) / 3);
-  return `<rect width="1920" height="1080" fill="#2A3A58"/>` + panel(60, 300, 720, 405, lidWorld(t, 0, d), "sbs510a") + panel(820, 300, 720, 405, lidWorld(t, 1, d), "sbs510b")
-    + chip(t, SCN.side.t0 + .1, 800, 150, "SIDE BY SIDE", 56, P.sun) + chip(t, MK("swarm") - .1, 420, 790, "WARM LID", 46, "#fff", "#C2410C") + chip(t, MK("scold") - .1, 1180, 790, "COLD LID", 46, "#fff", "#2F6FA8")
-    + chip(t, MK("swarm") + .6, 800, 950, "the same hot water under each", 44, P.sun); }
+  return `<rect width="1920" height="1080" fill="#2A3A58"/>` + panel(50, 430, 840, 472, lidWorld(t, 0, d), "sbs510a") + panel(1030, 430, 840, 472, lidWorld(t, 1, d), "sbs510b")
+    + chip(t, SCN.side.t0 + .1, 760, 160, "SIDE BY SIDE", 56, P.sun) + chip(t, MK("swarm") - .1, 470, 970, "WARM LID", 46, "#fff", "#C2410C") + chip(t, MK("scold") - .1, 1450, 970, "COLD LID", 46, "#fff", "#2F6FA8")
+    + chip(t, MK("swarm") + .6, 760, 300, "the same hot water under each", 44, P.sun); }
 // 33: under each lid close (a dark slate ground): the droplets red-traced: WARM LID ABOUT 8 · COLD LID ABOUT 30
 function shotCounts(t) { const k = 1.85, by = 1060, top = by - 300 * k, a = MK("s8") - .3, b = MK("s30") - .3;
   const tr = (cx, u) => u > 0 ? redTrace(`M${n2(cx - 132 * k)} ${n2(top + 4)} H${n2(cx + 132 * k)} V${n2(top + 70)} H${n2(cx - 132 * k)}Z`, u, 8, 1) : "";
-  return softGround("#26303E", "#3A4656", 221) + TF(520, by, k, lidBeaker510(t, { cold: 0, n: 8 })) + TF(1290, by, k, lidBeaker510(t, { cold: 1, n: 30 }))
-    + tr(520, clamp((t - a) / .7)) + tr(1290, clamp((t - b) / .7))
+  return softGround("#26303E", "#3A4656", 221) + TF(520, by, k, lidBeaker510(t, { cold: 0, n: 8 })) + TF(1200, by, k, lidBeaker510(t, { cold: 1, n: 30 }))
+    + tr(520, clamp((t - a) / .7)) + tr(1200, clamp((t - b) / .7))
     + chip(t, a + .2, 520, 160, "WARM LID: ABOUT 8", 46, "#fff", "#C2410C") + chip(t, b + .2, 1150, 150, "COLD LID: ABOUT 30", 46, "#fff", "#2F6FA8"); }
 // 34 CU: Momo counting it out (her talking painting on her line, pointing after; a mint ground of her own)
 function shotMomoMore(t) { return softGround("#1F6A5A", "#3F9A7A", 231) + TF(480, 1000, 1.3, lidBeaker510(t, { cold: 1, n: 30 }))
@@ -109,8 +109,8 @@ const SH_SPOT = () => [
 // 48: the two bottles on the table (a soft sky ground): droplets on the cold one only; COOLER THAN THE AIR · AS WARM AS THE AIR
 function shotBottlesA(t) { const a = MK("asurf") - .2;
   return softGround("#DDEEFB", "#FFFFFF", 271) + `<rect y="900" width="1920" height="180" fill="#C8955E"/><path d="M0 900 H1920" stroke="#7E4F27" stroke-width="8"/>`
-    + TF(620, 960, 1.4, bottle510(t, { tag: 1, frost: 1, drops: clamp((t - SCN.answer.t0) / 2.5) })) + TF(1260, 960, 1.4, bottle510(t, {}))
-    + sfxWord(t, SCN.answer.t0 + .6, 380, 560, "PLIP!", { size: 54, d: 1.0, rot: -8 })
+    + TF(620, 960, 1.4, bottle510(t, { tag: 1, frost: 1, drops: clamp((t - LA("a102") + .5) / 2.0) })) + TF(1260, 960, 1.4, bottle510(t, {}))
+    + sfxWord(t, LA("a102") - .2, 380, 560, "PLIP!", { size: 54, d: 1.0, rot: -8 })
     + chip(t, a, 620, 1010, "COOLER THAN THE AIR", 42, "#fff", "#2F6FA8") + chip(t, a + .5, 1260, 1010, "AS WARM AS THE AIR", 42, "#fff", "#C2410C"); }
 const SH_ANSWER = () => [
   { t0: SCN.answer.t0, kind: "INS", subj: ["cards-answer"], scene: "answer", label: "INSERT: the answer: card 1 (only on the cold bottle) lights up", away: 1,

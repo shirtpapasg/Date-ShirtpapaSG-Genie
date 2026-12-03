@@ -51,7 +51,7 @@ function openFirst(t) { const m0 = LA("o001") - .15, m1 = LB("o001") + .15;
     + bottleAt(t, 470, 1010, 1.25, {}) + canAt(t, 820, 1010, 1.25, { drops: canDrops(t), nap: NAP0 })
     + stageCast("momo", 1480, 1040, 660, t, { flip: true, look: -2, poses: [[0, "pointing"], [m0, "sit"], [m1, "pointing"]] }); }
 const hookBig = (t) => slamV2("WHERE DO THE DROPS ON", 110, 74, "#fff", clamp((t + .25) / .3), 860) + slamV2("A COLD CAN COME FROM?", 224, 80, P.sun, clamp((t + .15) / .3), 860);
-const hookWords = () => T(960, 80, "WHERE DO THE DROPS ON A COLD CAN COME FROM?", 46, P.sun, { ls: 2, x: `stroke="${P.ink}" stroke-width="12" stroke-linejoin="round" paint-order="stroke"` });
+const hookWords = () => T(960, 128, "WHERE DO THE DROPS ON A COLD CAN COME FROM?", 42, P.sun, { ls: 2, x: `stroke="${P.ink}" stroke-width="12" stroke-linejoin="round" paint-order="stroke"` });
 const SH_OPEN = () => [
   /* 1 INSERT, THE COLD OPEN'S FIRST FRAME (0:00): Momo tucks the napkins under the two drinks; the big words, SWISH! from frame 0 */
   { t0: 0, kind: "INS", subj: ["momo", "drinks"], scene: "hook", label: "INSERT (the first frame): a kopitiam marble table; Momo tucks a paper napkin under each of two drinks (her steel bottle, Basil's cold can, the second napkin sliding in); WHERE DO THE DROPS ON A COLD CAN COME FROM?, SWISH!",
@@ -92,7 +92,7 @@ function shotTwoBottles(t) { const tg = MK("lfridge") - .2;
 // 8 INSERT: the two bottles close (a deep teal ground), a "?" on each; ON THE TABLE ALL DAY on the right one; the question
 function shotBottlesQ(t) { return softGround("#174A5A", "#2F6F7F", 41) + `<rect y="940" width="1920" height="140" fill="#A9703C"/>`
   + TF(560, 1000, 1.55, bottle510(t, { tag: 1, frost: 1 })) + TF(1300, 1000, 1.55, bottle510(t, {})) + qBadge(t, 560, 270, 1.0) + qBadge(t, 1300, 270, 1.0)
-  + chipA(t, MK("lday") - .3, 1300, 1020, "ON THE TABLE ALL DAY", 42, "#fff", "#C2410C") + stageQ(t, QTXT); }
+  + chipA(t, MK("lday") - .3, 1650, 640, "ON THE TABLE ALL DAY", 40, "#fff", "#C2410C") + stageQ(t, QTXT); }
 const SH_PICK = () => [
   /* 6 WIDE (the pick opens on its wide): the trio on the game stage; the score bar appears */
   { t0: SCN.pick.t0, kind: "WIDE", subj: ["basil", "momo", "pip"], scene: "pick", label: "WIDE: the game stage, the trio (the score bar appears)",
