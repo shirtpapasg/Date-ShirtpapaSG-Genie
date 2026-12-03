@@ -293,6 +293,15 @@ const P4 = {
     cuts: { branch: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#EAF6FF"/><rect x="-430" y="250" width="1460" height="80" fill="#7CC45E"/><path d="M-430 250 H1030" stroke="#4FA23A" stroke-width="8"/>' + TF(300, 262, .86, '<path d="M-26 0 C-24 -220 -16 -420 -12 -560 L12 -560 C16 -420 24 -220 26 0Z" fill="url(#e515Bark)" stroke="#5A361C" stroke-width="5"/><path d="M0 -440 Q84 -456 154 -420" stroke="#7A4A2A" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M-26 -96 L26 -96 L25 -144 L-25 -144Z" fill="url(#e515Wood)" stroke="#8A5A30" stroke-width="3"/>' + [...Array(16)].map((_, i) => leaf515((i % 2 ? 1 : -1) * (10 + 6 * (i % 3)), -560 + i * 14, (i % 2 ? -40 : -140) - 10 * (i % 3), 1.15, i % 3 ? 'url(#e515Leaf)' : '#6CC24A')).join('') + TF(154, -422, 1, starfruit515(220, {}))) + T(820, 60, '?', 360, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
     layers: [{ cut: 'branch', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
     words: W2('WHY', 'SO BIG?', { s1: 150, s2: 176 }) },
+  // P5 EP16 added 3 Dec (the new Explained P5 EP16, the respiratory system and what most of the air is; chip 'P5'): Basil big and surprised
+  // (basil_v2_surprised: his plain painting, no items), a saturated CORAL-RED burst (P5 EP15 before it is Momo on golden yellow), WHAT'S INSIDE?
+  // (the question, never the answer: no gas named), the subject: a clear glass jar with its lid screwed on, nothing drawn inside and no label,
+  // standing on a table edge, and a big ? (p5ep16ex/p5e16art.js)
+  p5ep16ex: { buddy: 'basil_v2_surprised', chip: 'P5',
+    bg: { c: ['#FFE8E0', '#FF4D3A', '#7A1408'], at: [860, 430], rays: .22 },
+    cuts: { jar: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#EAF6FF"/><rect x="-430" y="230" width="1460" height="100" fill="#C98A52"/><path d="M-430 230 H1030" stroke="#8A5A30" stroke-width="10"/>' + TF(300, 236, 1, jar516(0.4, 380, {})) + T(800, 60, '?', 360, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'jar', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('WHAT\'S', 'INSIDE?', { s1: 140, s2: 168 }) },
 };
 const OUT = (ep) => `${ep}/thumb_buddy.jpg`, OLD = (ep) => `${ep}/thumb_ex.jpg`;
 // register each entry with thumb_v2.js under its folder name

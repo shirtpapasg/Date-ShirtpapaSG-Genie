@@ -1,0 +1,7 @@
+p5ep16_ex.mp4 308.283333 s
+    I:         -16.1 LUFS
+decode check:
+decode errors: 0
+    Peak:       -3.8 dBFS
+1920,1080,60/1,18497
+FINISHED
