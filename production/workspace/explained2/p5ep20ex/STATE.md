@@ -175,5 +175,18 @@ output), the ffprobe line. Copied from the vault's `Reference/Explained-Checklis
    OPEN and NOT merged here (the brief: it merges after #335, on 18 Dec); the website never deployed.
 
 ## Result
-Not uploaded yet: the 19 items above were filled from render 2 before the upload; `--check` (`qa/upload_check.txt`) prints
-"private until 2026-12-18T01:30:00Z" and positions 27 / 138.
+4:47 (286.68 s, 1920x1080, **60 fps**, 17201 frames), 62 staged shots, 2 camera moves, two renders (the second is the upload). Uploaded as
+**sCYKA1nptTE** (https://youtu.be/sCYKA1nptTE), **SCHEDULED**: read back after the upload (`qa/readback.txt`): privacyStatus private, publishAt
+**2026-12-18T01:30:00Z** (public then; EP19 goes public 2026-12-17T01:30Z), madeForKids true, duration PT4M47S; the buddy thumbnail set (Pip,
+hot magenta pink, A TREE HEART?, a tembusu with a toy stethoscope, chip P5); title 92 characters. Playlists (`--check` first, then read back):
+PLNNQRWTNOoB8 "TheOneApp, Explained · Primary 5" at position **27** (28 items) and PLPfEuT7l4KjI "TheOneApp, Explained" at position **138** (139
+items) (0-based), both right after the new P5 EP19 WFH85F1K9sA (26 / 137), at the end, once each; no other video moved. Chapters in the
+description (0:00, 0:28, 1:07, 1:44, 2:11, 2:44, 3:39, 4:03); `apply_chapters.py --only sCYKA1nptTE`: 0 of 0 would change, so no `--apply`
+(`qa/apply_chapters.txt`).
+TheOneApp **PR #336** (https://github.com/shirtpapasg/TheOneApp/pull/336), branch `p5-20-transport-plants-humans-explained` STACKED on #335
+(`p5-19-circulatory-heart-explained`, its history untouched): a0260ff (a new no. 20 entry right after no. 19 on the Respiratory System shelf,
+the shelf reads 16, 17, 18, 19, 20; nine moments; spelling list 20, five pairs, 6 new Heart clips appended to spell.pack, 19,211,267 ->
+19,281,255 bytes, 1153 clips) and a second commit with the link to sCYKA1nptTE. npm test 654: 651 pass; only 208 / 642 / 645 fail. OPEN, not
+merged here (merge after #335, on 18 Dec). The shared checkout left clean, detached at 1dc5ebe as found; the lock released only after. The
+website never deployed.
+The final mp4 stays in RAM: `/dev/shm/p5ep20ex/p5ep20_ex.mp4`.
