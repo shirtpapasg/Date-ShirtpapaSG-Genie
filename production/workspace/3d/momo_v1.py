@@ -9,7 +9,7 @@ from mathutils.bvhtree import BVHTree
 OUT = sys.argv[1]; SAMPLES = int(sys.argv[2]) if len(sys.argv) > 2 else 32
 bpy.ops.wm.read_factory_settings(use_empty=True)
 S = bpy.context.scene
-ORANGE, STRIPE, CREAM, EARPINK, BLUSH, NOSE, DARK, LINEC = '#EE6C3C', '#C8452D', '#F8E4C4', '#F195AE', '#F59AA2', '#EA7C9C', '#2B1E2A', '#3A2530'
+ORANGE, STRIPE, CREAM, EARPINK, BLUSH, NOSE, DARK, LINEC = '#EE6C3C', '#C8452D', '#F8E4C4', '#F195AE', '#F59AA2', '#B8505E', '#2B1E2A', '#3A2530'
 
 def hexc(h, a=1):
     h = h.lstrip('#'); r, g, b = (int(h[i:i+2], 16)/255 for i in (0, 2, 4))
@@ -56,7 +56,7 @@ def fur_mat(name, kind):
         cream = mx(egg((0, -0.46, 0.60), (0.40, 0.42, 0.54)), egg((0, -0.42, 1.02), (0.30, 0.30, 0.16)),
                    egg((0, -0.44, 1.235), (0.47, 0.44, 0.155)), egg((0, -0.60, 1.30), (0.22, 0.2, 0.15)))
     elif kind == 'tail':
-        stripes = mul(bands('Z', 1.5, 3.0, 0.52, 0.62), mr(Z, 1.36, 1.28)); cream = mr(op('ADD', Z, op('MULTIPLY', wob, v=0.5)), 1.33, 1.38)
+        stripes = bands('Z', 1.5, 3.0, 0.52, 0.62); cream = mul(mr(op('ADD', X, op('MULTIPLY', wob, v=0.5)), -0.86, -0.78), mr(Z, 1.0, 1.1))
     else:   # limb: stripes round the arm, cream paw end (local -Z end)
         stripes = mul(bands('Z', 1.4, 2.0, 0.52, 0.62), mr(Z, -0.45, -0.30)); cream = mr(Z, -0.55, -0.70)
     c1 = N('ShaderNodeMix'); c1.data_type = 'RGBA'; c1.inputs['A'].default_value = hexc(ORANGE); c1.inputs['B'].default_value = hexc(STRIPE); L(stripes, c1.inputs['Factor'])
@@ -66,7 +66,7 @@ def fur_mat(name, kind):
 NOLINE = bpy.data.collections.new('noline')
 BODY, TAIL, LIMB = fur_mat('fur_body', 'body'), fur_mat('fur_tail', 'tail'), fur_mat('fur_limb', 'limb')
 CREAMM = mat('cream', CREAM); PINKM = mat('ear_pink', EARPINK); BLUSHM = mat('blush', BLUSH); NOSEM = mat('nose', NOSE)
-EYE = mat('eye', DARK, rough=0.1); SHINE = mat('shine', '#ffffff', emit=3); LINE = mat('line', LINEC); WHISK = mat('whisker', '#FDF6EA')
+EYE = mat('eye', DARK, rough=0.1); WHITE_EYE = mat('eye_white', '#FFFFFF', rough=0.3); IRIS = mat('iris', '#8E1F2F', rough=0.25); BROWM = mat('brow', '#9C2F22'); SHINE = mat('shine', '#ffffff', emit=3); LINE = mat('line', LINEC); WHISK = mat('whisker', '#FDF6EA')
 
 def ell(name, loc, half, m=None, rot=(0, 0, 0), seg=40, line=True):
     bpy.ops.mesh.primitive_uv_sphere_add(segments=seg, ring_count=seg//2, location=loc); ob = bpy.context.object
@@ -98,7 +98,7 @@ parts = [ell('head', (0, -0.08, 1.44), (0.66, 0.58, 0.50)), ell('muzzle', (0, -0
          ell('chest', (0, -0.12, 0.90), (0.43, 0.40, 0.32)), ell('body', (0, 0.02, 0.54), (0.53, 0.52, 0.50)), ell('hips', (0, 0.06, 0.31), (0.60, 0.54, 0.31))]
 for sx in (-1, 1):
     parts += [ell(f'cheek{sx}', (sx*0.40, -0.20, 1.29), (0.31, 0.31, 0.23)), ell(f'haunch{sx}', (sx*0.42, 0.06, 0.33), (0.25, 0.31, 0.27)),
-              cone(f'ear{sx}', (sx*0.40, 0.02, 1.68), (sx*0.5, -0.02, 0.866), 0.56, 0.36, flat=0.62, tip=0.24),      # rounded tip, leaning out: 60 degrees up from level
+              cone(f'ear{sx}', (sx*0.40, 0.02, 1.68), (sx*0.16, -0.02, 1.0), 0.60, 0.44, flat=0.62, tip=0.20),      # large, both pointing straight up      # rounded tip, leaning out: 60 degrees up from level
               cone(f'cheekfluff{sx}a', (sx*0.60, -0.10, 1.30), (sx*1.0, 0.1, -0.35), 0.20, 0.12, flat=0.6),
               cone(f'cheekfluff{sx}b', (sx*0.60, -0.08, 1.42), (sx*1.0, 0.1, 0.05), 0.17, 0.10, flat=0.6)]
 body = fuse('momo_body', parts, BODY)
@@ -116,23 +116,27 @@ def curve(name, pts, rad, m):
 
 # ---------------- face: big dark eyes with shines, pink triangle nose, 'w' smile, blush, whiskers ----------------
 for sx in (-1, 1):
-    e, hit, n, q = stick(f'eye{sx}', sx*31, 1.47, (0.145, 0.115, 0.05), EYE)      # wider apart, oval sideways
-    tx = q @ Vector((1, 0, 0)); ty = q @ Vector((0, 1, 0))
-    for nm, (u, v, r) in {'shine': (-0.055, 0.04, 0.04), 'shineb': (0.055, -0.04, 0.018)}.items():
-        sh = ell(f'{nm}{sx}', hit + n*0.045 + tx*u + ty*v, (r, r, 0.01), SHINE, line=False, seg=16); sh.rotation_mode = 'QUATERNION'; sh.rotation_quaternion = q
+    # big round cartoon eye: white, a large coloured iris (Momo: maroon red), dark pupil, two white shines
+    e, hit, n, q = stick(f'eye{sx}', sx*30, 1.47, (0.165, 0.175, 0.045), WHITE_EYE)
+    tx = q @ Vector((1, 0, 0)); ty = q @ Vector((0, 1, 0)); inw = -sx*0.018
+    for nm, half, out, m, (u, v) in (('iris', (0.125, 0.135, 0.02), 0.034, IRIS, (inw, -0.012)), ('pupil', (0.070, 0.078, 0.012), 0.050, EYE, (inw, -0.012)),
+                                     ('shine', (0.040, 0.040, 0.008), 0.062, SHINE, (inw - 0.045, 0.050)), ('shineb', (0.018, 0.018, 0.006), 0.062, SHINE, (inw + 0.05, -0.06))):
+        o = ell(f'{nm}{sx}', hit + n*out + tx*u + ty*v, half, m, line=False, seg=24); o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = q
+    rim = ell(f'eyerim{sx}', hit - n*0.006, (0.178, 0.188, 0.045), LINE, line=False, seg=24); rim.rotation_mode = 'QUATERNION'; rim.rotation_quaternion = q
+    # eyebrow: its own object above each eye, so it can lift, drop and tilt to show feelings
+    bpts = [on_head(sx*a, z)[0] + on_head(sx*a, z)[1]*0.006 for a, z in ((20, 1.725), (30, 1.755), (40, 1.735))]
+    brow = curve(f'brow{sx}', bpts, 0.016, BROWM)
     stick(f'blush{sx}', sx*47, 1.27, (0.10, 0.06, 0.012), BLUSHM)
     for k, (dz, ang) in enumerate(((0.03, 0.10), (-0.02, -0.06))):
         root, _ = on_head(sx*36, 1.30 + dz); d = Vector((sx*1.0, -0.12, ang)).normalized(); Lw = 0.36
         bpy.ops.mesh.primitive_cylinder_add(radius=0.004, depth=Lw, location=root + d*Lw*0.5); w = bpy.context.object; w.name = f'whisker{sx}{k}'
         w.rotation_euler = d.to_track_quat('Z', 'Y').to_euler(); w.data.materials.append(WHISK); NOLINE.objects.link(w)
-nh, nn = on_head(0, 1.375)
-bpy.ops.mesh.primitive_cylinder_add(vertices=3, radius=0.055, depth=0.03, location=nh + nn*0.004); nose = bpy.context.object; nose.name = 'nose'
-nose.data.materials.append(NOSEM); NOLINE.objects.link(nose); bv = nose.modifiers.new('round', 'BEVEL'); bv.width = 0.014; bv.segments = 4; bpy.ops.object.shade_smooth()
-nose.rotation_mode = 'QUATERNION'; nose.rotation_quaternion = nn.to_track_quat('Z', 'Y') @ Quaternion((0, 0, 1), math.radians(180)); nose.scale = (1.0, 0.8, 1.0)
+nh, nn = on_head(0, 1.365)      # nose: a soft rounded button, wider than tall
+nose = ell('nose', nh + nn*0.012, (0.062, 0.045, 0.03), NOSEM, line=False, seg=24); nose.rotation_mode = 'QUATERNION'; nose.rotation_quaternion = nn.to_track_quat('Z', 'Y')
 for side in (-1, 1): curve(f'smile{side}', [on_head(0, 1.30)[0] + Vector((0, -0.004, 0)), on_head(side*8, 1.255)[0] + Vector((0, -0.004, 0)), on_head(side*16, 1.285)[0] + Vector((0, -0.004, 0))], 0.008, LINE)
 curve('smile_mid', [on_head(0, 1.345)[0] + Vector((0, -0.004, 0)), on_head(0, 1.30)[0] + Vector((0, -0.004, 0))], 0.008, LINE)
 for sx in (-1, 1):   # pink inside the ears
-    ell(f'earin{sx}', (sx*0.535, -0.125, 1.90), (0.125, 0.035, 0.20), PINKM, rot=(math.radians(8), sx*math.radians(30), 0), line=False)
+    ell(f'earin{sx}', (sx*0.475, -0.150, 1.93), (0.15, 0.035, 0.23), PINKM, rot=(math.radians(10), sx*math.radians(9), 0), line=False)
 
 # ---------------- arms (resting, paws at the tummy), feet, tail ----------------
 for sx in (-1, 1):
@@ -141,7 +145,7 @@ for sx in (-1, 1):
     foot = ell(f'foot{sx}', (sx*0.30, -0.36, 0.075), (0.17, 0.25, 0.08), CREAMM)
     for t in (-1, 1): curve(f'toe_line{sx}{t}', [(sx*0.30 + t*0.055, -0.60, 0.10), (sx*0.30 + t*0.055, -0.613, 0.045)], 0.006, LINE)
 cv = bpy.data.curves.new('tail', 'CURVE'); cv.dimensions = '3D'; sp = cv.splines.new('BEZIER')
-pts = [(-0.15, 0.48, 0.24), (-0.62, 0.74, 0.26), (-0.92, 0.68, 0.62), (-0.86, 0.60, 1.02), (-1.00, 0.56, 1.34), (-0.86, 0.54, 1.50)]
+pts = [(-0.15, 0.48, 0.24), (-0.72, 0.66, 0.22), (-1.10, 0.62, 0.52), (-1.16, 0.60, 0.96), (-0.92, 0.60, 1.30), (-0.58, 0.60, 1.30)]      # a C curl, open toward the body
 sp.bezier_points.add(len(pts)-1)
 for bp, p, r in zip(sp.bezier_points, pts, (0.95, 1.0, 1.0, 1.0, 1.1, 0.95)): bp.co = p; bp.handle_left_type = bp.handle_right_type = 'AUTO'; bp.radius = r
 cv.bevel_depth = 0.155; cv.use_fill_caps = True; cv.bevel_resolution = 8; cv.resolution_u = 24
