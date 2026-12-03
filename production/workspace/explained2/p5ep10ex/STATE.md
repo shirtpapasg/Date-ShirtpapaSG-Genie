@@ -163,8 +163,17 @@ from the final video (150 frames); `cut_1..6` two frames per cut), `qa/` (every 
    10 s), the grown-ups line after the first paragraph.
 19. **App: PASS (the entry is written after the upload, with the new id).** TheOneApp branch `p5-10-condensation-explained`, STACKED on EP9's
    `p5-9-melting-explained` (PR #325): comb 10 = the five key words (commit 3f6d0b1); after the upload, a NEW `no: 10` entry between no. 9 and
-   no. 16 (no `was`, nothing to fold); npm test must show only the three known failures (208, 642, 645); the website never deployed; the PR is
+   no. 16 (no `was`, nothing to fold; 4ea82a9); npm test 654: 651 pass, only the three known failures (208, 642, 645); PR #326; the website never deployed; the PR is
    not merged here (merged after #325, on 8 Dec).
 
 ## Result
-(filled after the upload)
+5:00 (300.02 s, 1920x1080, **60 fps**, 18001 frames), 71 staged shots, 2 camera moves. Uploaded as **OJNYv3QQJJ0** (https://youtu.be/OJNYv3QQJJ0),
+**SCHEDULED**: read back after the upload (`qa/readback.txt`): privacyStatus private, publishAt **2026-12-08T01:30:00Z** (public then; EP9 goes
+public 2026-12-07T01:30Z), madeForKids true; the buddy thumbnail (Basil, mint green, WHERE FROM?, chip P5). Playlists (`--check` first, then
+read back): PLNNQRWTNOoB8 "TheOneApp, Explained · Primary 5" at position **17** and PLPfEuT7l4KjI "TheOneApp, Explained" at position **128**
+(0-based), both right after the new P5 EP9 nKrVO7WjC5k (16 / 127), at the end; no other video moved. Chapters in the description (0:00, 0:22,
+1:08, 1:40, 2:26, 3:04, 3:46, 4:16); `apply_chapters.py --only OJNYv3QQJJ0`: 0 of 0 (as EP4-EP9). TheOneApp **PR #326**
+(https://github.com/shirtpapasg/TheOneApp/pull/326), branch `p5-10-condensation-explained` STACKED on #325 (`p5-9-melting-explained`): comb 10
+(3f6d0b1) and the new no. 10 entry between no. 9 and no. 16 (4ea82a9); npm test 654: 651 pass, 208 / 642 / 645 fail (as on #323-#325): OPEN, not
+merged here (merged after #325, on 8 Dec). The shared checkout left clean, detached at 1dc5ebe as found. The final mp4 stays in RAM:
+`/dev/shm/p5ep10ex/p5ep10_ex.mp4`.
