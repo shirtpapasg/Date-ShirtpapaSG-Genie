@@ -230,6 +230,15 @@ const P4 = {
     cuts: { pot: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#FFF3DC"/><rect x="-430" y="170" width="1460" height="160" rx="0" fill="#E6D3B0"/>' + TF(80, 260, 1.55, crowdPot58(0, {})) + TF(620, 270, 1.05, plantC58(0, 1, {})) + T(960, 60, '?', 300, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
     layers: [{ cut: 'pot', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
     words: W2('WHERE DID', 'THEY GO?', { s1: 128, s2: 156 }) },
+  // P5 EP9 added 3 Dec (the new Explained P5 EP9, melting, freezing and boiling; chip 'P5'): Momo big and surprised (momo_v2_surprised: her
+  // plain orange painting, no items), a saturated ICY-BLUE burst (P5 EP8 before it is Pip on coral red), WON'T BUDGE? (the question, never the
+  // answer), the subject: Pip's party jug of water with ice cubes still floating and the lab thermometer in it, its reading hidden by a "?" tag,
+  // and a big ? (p5ep09ex/p5e09art.js; jugAt in p5ep09ex/s1.js)
+  p5ep09ex: { buddy: 'momo_v2_surprised', chip: 'P5',
+    bg: { c: ['#E6FAFF', '#22B8F0', '#06407A'], at: [860, 430], rays: .22 },
+    cuts: { jug: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#FFF3DC"/><rect x="-430" y="200" width="1460" height="130" fill="#F7D3E2"/>' + jugAt(0, 260, 300, 1.55, { hide: true, ice: 4 }) + T(860, 60, '?', 300, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'jug', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2("WON'T IT", 'BUDGE?', { s1: 128, s2: 176 }) },
 };
 const OUT = (ep) => `${ep}/thumb_buddy.jpg`, OLD = (ep) => `${ep}/thumb_ex.jpg`;
 // register each entry with thumb_v2.js under its folder name
