@@ -155,7 +155,26 @@ check's output), the ffprobe line. Copied from the vault's `Reference/Explained-
 19. **App: PASS (the entry is written after the upload, with the new id).** TheOneApp branch `p5-16-respiratory-air-explained`, STACKED on
    EP15's `p5-15-food-tubes-explained` (PR #331): a NEW `no: '16B'` entry right after the old no. 16 (Xsq8cdiGUzs, unchanged) on the
    'Respiratory System' shelf (no `was`), and spelling list 16B = the eight key words after the old no. 16 list; npm test: only 208 / 642 / 645
-   may fail; the PR is opened after the upload, never merged here (merged after #331, on 14 Dec); the website never deployed.
+   may fail; the PR is opened after the upload, never merged here (merged after #331, on 14 Dec); the website never deployed. (After the upload:
+   npm test also fails 616, 'P4 and P5: one entry per number', on the briefed '16B' entry: the brief wins over the checklist's "replaces the old
+   one in its slot"; the PR asks for the decision before merging. See Result.)
 
 ## Result
-(filled after the upload)
+5:08 (308.28 s, 1920x1080, **60 fps**, 18497 frames), 66 staged shots, 2 camera moves, two renders (v2 the final). Uploaded as **ArU3N4RM46E**
+(https://youtu.be/ArU3N4RM46E), **SCHEDULED**: read back after the upload (`qa/readback.txt`): privacyStatus private, publishAt
+**2026-12-14T01:30:00Z** (public then; EP15 goes public 2026-12-13T01:30Z), madeForKids true; the buddy thumbnail set (Basil, coral red, WHAT'S
+INSIDE?, chip P5). Playlists (`--check` first, then read back): PLNNQRWTNOoB8 "TheOneApp, Explained · Primary 5" at position **23** (24 items)
+and PLPfEuT7l4KjI "TheOneApp, Explained" at position **134** (135 items) (0-based), both right after the new P5 EP15 7yF3D6EaH-0 (22 / 133), at
+the end, once each; no other video moved. The OLD Xsq8cdiGUzs read back untouched: public, its title and description as before, PLNNQRWTNOoB8 at 5
+and PLPfEuT7l4KjI at 39. Chapters in the description (0:00, 0:27, 1:07, 1:39, 2:29, 2:50, 3:33, 4:17); `apply_chapters.py --only ArU3N4RM46E`:
+0 of 0 would change, so no `--apply`.
+TheOneApp **PR #332** (https://github.com/shirtpapasg/TheOneApp/pull/332), branch `p5-16-respiratory-air-explained` STACKED on #331
+(`p5-15-food-tubes-explained`, its history untouched): one commit 1aff87d, the new no. '16B' entry right after the old no. 16 (unchanged) on the
+Respiratory System shelf (the P5 shelves read Reproduction 1-8 | Water 9-13 | Plant Transport System 14, 15 | Respiratory System 16, 16B; ten
+moments, keys O.respCirc, CH.respCirc, M-26, M-27, mix:respcirc:55/56/58/59, lab:p5-4-1, lab:p5-4-2a) and spelling list 16B (the eight pairs
+verbatim from the old no. 16 list; `add_spell_clips.py --dry-run`: 16 lines, all with Heart's clip, 0 to record; spell.pack unchanged). npm test
+654: 650 pass; 208 / 642 / 645 fail (as on #323-#331) and **616 fails on the '16B' entry** ("P4 and P5: one entry per number": the teacher's 30
+Nov rule that a new episode takes over slot N with `was`); the brief asked for '16B' beside the unchanged old entry, so the PR names the conflict
+and asks for the decision (keep '16B' and relax the test, or fold into no. 16 with `was: 'Xsq8cdiGUzs'`) before merging. OPEN, not merged here
+(merge after #331, on 14 Dec). The shared checkout left clean, detached at 1dc5ebe as found; the lock released only after. The final mp4 stays
+in RAM: `/dev/shm/p5ep16ex/p5ep16_ex.mp4`.
