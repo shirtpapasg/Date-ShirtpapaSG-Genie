@@ -213,6 +213,15 @@ const P4 = {
     cuts: { plates: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#FFF3DC"/><rect x="-380" y="-290" width="640" height="580" rx="24" fill="#1E1A33" stroke="#7E8C9A" stroke-width="16"/><rect x="-370" y="120" width="620" height="20" fill="#4A4468"/>' + TF(-60, 100, 1.35, plate56(0, { wet: 1 })) + '<circle cx="860" cy="-200" r="70" fill="#FFE36A"/>' + TF(600, 160, 1.35, plate56(0, { wet: 0 })) + T(960, 40, '?', 280, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
     layers: [{ cut: 'plates', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
     words: W2('IN THE', 'DARK?', { s1: 124, y1: 132, s2: 176, y2: 262 }) },
+  // P5 EP7 added 3 Dec (the new Explained P5 EP7, the four processes and spores; chip 'P5'): Basil big and surprised (basil_v2_surprised: his
+  // plain painting, no items), a saturated VIOLET burst (P5 EP6 before it is Momo on golden yellow), WHAT COMES FIRST? (the question, never the
+  // answer), the subject: a cluster of tiny mango flowers on its branch and a ripe mango, a ? between them, nothing of the four processes shown
+  // (p5ep07ex/p5e07art.js)
+  p5ep07ex: { buddy: 'basil_v2_surprised', chip: 'P5',
+    bg: { c: ['#F1E6FF', '#8B2BE2', '#3A0A6E'], at: [860, 430], rays: .22 },
+    cuts: { mango: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#FFF3DC"/><path d="M-420 250 Q-60 200 320 270" stroke="#5E4634" stroke-width="40" fill="none" stroke-linecap="round"/>' + TF(-330, 238, 2.0, leaf57(150, "#2F6E2C"), 30) + TF(150, 250, 2.0, leaf57(140, "#3E8A36"), 20) + TF(-80, 222, 2.5, panicle57(0, 1, {})) + TF(760, -120, 1, mango57(330, 1, { stalk: 40 }), 10) + T(330, 140, '?', 300, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'mango', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('WHAT COMES', 'FIRST?', { s1: 118, s2: 176 }) },
 };
 const OUT = (ep) => `${ep}/thumb_buddy.jpg`, OLD = (ep) => `${ep}/thumb_ex.jpg`;
 // register each entry with thumb_v2.js under its folder name

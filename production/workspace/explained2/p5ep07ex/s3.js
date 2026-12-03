@@ -200,7 +200,7 @@ const confettiBurst = (t, t0) => { if (t < t0) return ""; let s = ""; for (let i
    FERN (s101) and SPORES (s104) in the side by side; the read-along (script.py KEYWORDS) is in the script's order (lib.js stands the pills in
    the order Heart reads them). Each pops where the shot keeps a space free (o.at), with the chime. */
 [["POLLINATION", "kwpoll", { at: [860, 930], size: 84 }], ["FERTILISATION", "kwfert", { at: [1250, 210], size: 80 }], ["SEED DISPERSAL", "kwdisp", { at: [960, 880], size: 80 }],
- ["GERMINATION", "kwgerm", { at: [960, 160], size: 84 }], ["FERN", "kwfern", { at: [960, 220], size: 90 }], ["SPORES", "kwspore", { at: [960, 980], size: 90 }]]
+ ["GERMINATION", "kwgerm", { at: [960, 160], size: 84 }], ["FERN", "kwfern", { at: [960, 220], size: 90 }], ["SPORES", "kwspore", { at: [960, 920], size: 90 }]]
   .forEach(([w, mk, o], i) => KW.push({ w, t: MK(mk) - .05, big: 1, from: o.at, i, o, tl: MK(mk) - .05 + KWHOLD + .5 }));
 KWLINE.push("hk_pollination", "hk_fertilisation", "hk_seed_dispersal", "hk_germination", "hk_fern", "hk_spores");   // KWLINE[i] = the read-along line of KW[i] (the pop order); lib.js stands the pills in the order Heart reads them
 SHELF_HIDE.hook = 1;

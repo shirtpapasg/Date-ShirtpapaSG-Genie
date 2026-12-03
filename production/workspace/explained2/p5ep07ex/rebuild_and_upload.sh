@@ -1,8 +1,8 @@
 #!/bin/bash
-# rebuild_and_upload.sh (P5 EP7 Explained "Germination: Can a Seed Grow in the Dark?", 1 Dec 2026): if the final video is missing from RAM
+# rebuild_and_upload.sh (P5 EP7 Explained "Flowering Plants: What Comes First?", 3 Dec 2026): if the final video is missing from RAM
 # (/dev/shm is wiped on a container restart), rebuild it from the repo exactly as STATE.md says, STOPPING at the first failed check; then
 # re-check the video (holds, camera moves, the shot rules on the picture, loudness / true peak / decode) and upload it with upload_ex.json
-# (a NEW video, both playlists that hold the old P5 videos (PLNNQRWTNOoB8, PLPfEuT7l4KjI) right after the new P5 EP5, C16xqUl30dQ; scheduled publishAt 2026-12-04T01:30:00Z). Safe to re-run: the uploader skips what is already up.
+# (a NEW video, both playlists that hold the old P5 videos (PLNNQRWTNOoB8, PLPfEuT7l4KjI) right after the new P5 EP6, Fy8RV0Lh6n0; scheduled publishAt 2026-12-05T01:30:00Z). Safe to re-run: the uploader skips what is already up.
 #   bash rebuild_and_upload.sh            (from anywhere)
 set -euo pipefail
 cd "$(dirname "$0")"; export NODE_PATH=$(npm root -g) PYTHONDONTWRITEBYTECODE=1; F=/dev/shm/p5ep07ex/p5ep07_ex.mp4
