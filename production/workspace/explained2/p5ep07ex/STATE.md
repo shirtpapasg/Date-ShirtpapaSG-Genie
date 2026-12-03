@@ -177,3 +177,47 @@ new P5 EP6 Fy8RV0Lh6n0 (13 / 124), at the end; no other video moved (Lfl_1J8Wgjo
 (https://github.com/shirtpapasg/TheOneApp/pull/323): new no. 7, the ice entry and comb renumbered to 9, the one-time progress fold 7 -> 9 with
 tests/p5-renumber.test.mjs; npm test 654: 651 pass, 208 / 642 / 645 fail (= 208 / 636 / 639 on main, renumbered by the six new tests): OPEN,
 not merged here (the main session merges it on 5 Dec). The final mp4 stays in RAM: `/dev/shm/p5ep07ex/p5ep07_ex.mp4`.
+
+## v2: THE REDO (3 Dec 2026): "redo EP7. Basil mouth not moving as he speaks."
+The teacher's screenshot of the cold open at 0:07 on the scheduled copy NEHUZBuYyBc. **Cause:** `lib.js` buddy0(): a SPEAKING buddy swaps to its
+talking painting (`<who>_sit_closed/half/wide`, lip-sync + blinks; the pose paintings have no lip-sync mouth), but `o.keepPose` skips that swap,
+so a buddy held in a pose by keepPose spoke with a still mouth. The new shot rule found THREE such places in v1 (not only Basil's):
+o001 Basil in his POINTING painting (0.96-6.25 s, shot 1), n105 Pip in OOPS ("Oops. Fertilisation first...", 212.40-216.37 s, shot 48) and the
+"Now you know!" chant u1305 with the trio in their CHEER paintings (301.25-302.18 s, shot 67).
+**The fix (a: the talking painting for every line; lib.js and the shared kit unchanged):**
+- **Cold open (s1.js `openFirst`):** Basil pats the soil with his pointing paw until his line (frame 0 unchanged: pointing at the pot, the
+  flower stuck stalk-down in the soil, PAT-PAT!), then pops into his TALKING painting at the line's start (0.92 s) and stays in it to the cut
+  (6.55 s); the flower stays in the pot's soil (it was never held), the little pats (hops) go on. Shot 2 (the wide) still has him pointing.
+- **Shot 48 (s3.js):** Pip SAYS "Oops..." in his talking painting (shy/oops in the shots either side, 47 and 49-50).
+- **Shot 67 (s3.js `nykEnd`):** the trio SAY "Now you know!" in their talking paintings (a staggered hop on "Now"); the cheer bursts start the
+  moment the chant ends (302.28 s; Momo, Pip +0.12, Basil +0.24), then sit / wave as before.
+- Everything else as v1: script, voices, timeline (tl_p1.json unchanged), the mix (`out/mix_p1.wav` unchanged; the final audio streams of v1 and
+  v2 decode to the same MD5), cards, the three 1 Dec rules, chapters, title, description, tags, thumbnail. Only the bubbles of shots 1 and 48
+  moved a few px with the talking head (bubble_layout re-run; `bubplace_p1.js` o001, n105).
+- **New QA rule (shared `../qa/shot_rules.py`, backward compatible):** "a buddy never speaks without a moving mouth": in every census sample
+  inside a buddy's own line (first word to last word; a chant counts for each buddy in it), every painting of that buddy on screen must be a
+  talking one; a back view is listed, not failed. v1's census: FAILS (5: o001 Basil, n105 Pip, u1305 x3). v2: ok, 1161 speaking samples.
+- **Census-only scan of earlier episodes (no renders, nothing changed):** `qa/mouth_scan_others.txt` (P4 EP19-22, EP1-2, P5 EP1-6).
+
+### THE PRE-UPLOAD CHECKLIST v2 (filled BEFORE the upload; items not touched by the fix re-checked on the new file)
+Evidence: RAM `/dev/shm/p5ep07ex/` (`v2st/` page stills of the changed moments, `v2vid/vsheet1.jpg`, `vsheet2.jpg`: 28 stills from the final
+video of every Basil line and every buddy line that was in keepPose), `qa/` (each check's output). All 19 PASS.
+1. **Cold open: PASS** (v2): frame 0 as v1 (Basil pointing at the pot, PAT-PAT!, the big words); from 0.92 s his talking painting, the mouth
+   moving through "Mango flowers have seeds in them already. Plant one, get a tree. Obviously." (stills 1.5, 3.0, 4.6, 6.2 s: half / wide / closed).
+2. **The pick: PASS** (unchanged). 3. **ZOOM IN!: PASS** (unchanged). 4. **The ride: PASS**: camera_motion_check RESULT: PASS (66 still shots,
+   largest travel 46 px); 2 moves. 5. **Side by side: PASS** (unchanged). 6. **Spot the mistake: PASS**: as v1; Pip says "Oops..." in his talking
+   painting (CU 48), shy in 47 and 49-50. 7. **Answer and score: PASS** (unchanged). 8. **Say it with me: PASS** (unchanged; Momo, Basil in their
+   discs, lip-sync). 9. **Key-word shelf: PASS** (unchanged). 10. **The close: PASS**: the payoff (Basil talking, mouth moving), the read-along,
+   "Now you know!" said by the trio with moving mouths, then the cheer bursts (302.3-303.3 s), like and subscribe. 11. **Thumbnail: PASS**
+   (unchanged, `thumb_buddy.jpg`). 12. **No items; a buddy never speaks without a moving mouth: PASS**: shot_rules' new rule ok on the census
+   and on the video run (1161 speaking samples); stills of every Basil line (o001, p102, z108, r106, s106, a105, m2s, m102, m102b, y101) and the
+   former keepPose lines (o001, n105, u1305) all show the talking painting with the mouth open / closed in turn; 0 crops.
+13. **Shots and timing: PASS**: shot_rules ALL RULES PASS on the census and the video (0 cuts inside lines, 0 crops, longest shot 9.27 s, no
+   near-duplicate cut, nothing frozen); hold_check longest 9.25 s, 0 over 10 s; face_cover_scan no face covered.
+14. **The file: PASS**: ffprobe `1920,1080,60/1,18636` (310.60 s); -16.1 LUFS, true peak -3.6 dBTP, decode errors 0; the audio identical to v1
+   (same MD5), so the countdown music at 10 % holds as measured (ring 1 -43.5 dB vs -23.5 dB, ring 2 -43.4 vs -23.4; ticks + bell on top; 0 NaN).
+15. **Science: PASS** (unchanged). 16. **Spelling list: PASS** (unchanged). 17. **Title: PASS** (unchanged, 91 characters).
+18. **Upload: PASS (as configured)**: `upload_ex_v2.json`: a NEW scheduled upload, same title / description / tags / thumbnail, publishAt
+   2026-12-05T01:30:00Z, right after Fy8RV0Lh6n0 in PLNNQRWTNOoB8 and PLPfEuT7l4KjI; `--check` first (`qa/upload_check_v2.txt`); then the faulty
+   NEHUZBuYyBc retired by `qa/retire_v1.py` (`--check` first): private, NO publishAt, out of both playlists; never deleted.
+19. **App: PASS (after the upload)**: PR #323 gets one added commit with the new id (no force-push; moments unchanged: the timeline did not move).
