@@ -179,4 +179,13 @@ before the upload. All 19 PASS.
    the upload, never merged here; merged after #328, on 11 Dec); the website never deployed.
 
 ## Result
-(filled after the upload)
+4:59 (298.68 s, 1920x1080, **60 fps**, 17921 frames), 69 staged shots, 2 camera moves. Uploaded as **p0Rzhp6wjjY** (https://youtu.be/p0Rzhp6wjjY),
+**SCHEDULED**: read back after the upload (`qa/readback.txt`): privacyStatus private, publishAt **2026-12-11T01:30:00Z** (public then; EP12 goes
+public 2026-12-10T01:30Z), madeForKids true; the buddy thumbnail (Basil, turquoise, DOES IT MATTER?, chip P5). Playlists (`--check` first, then
+read back): PLNNQRWTNOoB8 "TheOneApp, Explained · Primary 5" at position **20** and PLPfEuT7l4KjI "TheOneApp, Explained" at position **131**
+(0-based), both right after the new P5 EP12 6d9aPMu2Kuc (19 / 130), at the end; no other video moved. Chapters in the description (0:00, 0:23,
+1:06, 1:46, 2:20, 3:00, 3:42, 4:14); `apply_chapters.py --only p0Rzhp6wjjY`: 0 of 0 (as EP4-EP12). TheOneApp **PR #329**
+(https://github.com/shirtpapasg/TheOneApp/pull/329), branch `p5-13-water-conservation-explained` STACKED on #328 (`p5-12-water-cycle-explained`, its
+history untouched): spelling list 13 (9bbe3c2) and the new no. 13 entry between no. 12 and no. 16 (7f1e21e); npm test 654: 651 pass, 208 / 642 /
+645 fail (as on #323-#328): OPEN, not merged here (merged after #328, on 11 Dec). The shared checkout left clean, detached at 1dc5ebe as found. The
+final mp4 stays in RAM: `/dev/shm/p5ep13ex/p5ep13_ex.mp4`.
