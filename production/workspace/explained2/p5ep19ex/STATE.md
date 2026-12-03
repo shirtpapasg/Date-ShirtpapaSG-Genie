@@ -176,4 +176,20 @@ check's output), the ffprobe line. Copied from the vault's `Reference/Explained-
    "the PR is merged once npm test shows no new failures" is left to that merge); the website never deployed.
 
 ## Result
-RESULT
+4:50 (289.92 s, 1920x1080, **60 fps**, 17395 frames), 66 staged shots, 2 camera moves, two renders (the second is the upload). Uploaded as
+**WFH85F1K9sA** (https://youtu.be/WFH85F1K9sA), **SCHEDULED**: read back after the upload (`qa/readback.txt`): privacyStatus private, publishAt
+**2026-12-17T01:30:00Z** (public then; EP18 goes public 2026-12-16T01:30Z), madeForKids true, duration PT4M50S; the buddy thumbnail set (Basil,
+tangerine orange, WHAT'S IT PUMPING?, a maroon organ heart, chip P5); title 91 characters. Playlists (`--check` first, then read back):
+PLNNQRWTNOoB8 "TheOneApp, Explained · Primary 5" at position **26** (27 items) and PLPfEuT7l4KjI "TheOneApp, Explained" at position **137** (138
+items) (0-based), both right after the new P5 EP18 YOfStnn1MbY (25 / 136), at the end, once each; no other video moved. Chapters in the
+description (0:00, 0:25, 1:04, 1:43, 2:44, 3:04, 3:43, 4:05); `apply_chapters.py --only WFH85F1K9sA`: 0 of 0 would change, so no `--apply`
+(`qa/apply_chapters.txt`).
+TheOneApp **PR #335** (https://github.com/shirtpapasg/TheOneApp/pull/335), branch `p5-19-circulatory-heart-explained` STACKED on #334
+(`p5-18-respiratory-fish-explained`, its history untouched): two commits, c9b641c (a new no. 19 entry right after no. 18 on the Respiratory
+System shelf, the shelf reads 16, 17, 18, 19; ten moments, keys O.respCirc, CH.respCirc, M-26, mix:respcirc:58, mix:respcirc:59, lab:p5-4-4,
+lab:p5-4-5, lab:p5-4-7; spelling list 19, six pairs, 8 new Heart clips appended to spell.pack, 19,102,233 -> 19,211,267 bytes, 1147 clips) and
+98599a6 (the link to WFH85F1K9sA). npm test 654: 651 pass; only 208 / 642 / 645 fail (616 and 618 pass). OPEN, not merged here (merge after
+#334, on 17 Dec). The shared checkout left clean, detached at 1dc5ebe as found; the lock released only after. The website never deployed.
+Vault: journal 2026-12-03, `Reference/YouTube-Upload-Kit-P5.md`, `Reference/Projects-and-Status.md`, `Plans/videos/P5-new/README.md` (EP19
+built), the five new pairs in `tools/kits/heart-spell-clips/new_pairs.json`, the name-clash lesson in `Reference/Video-Pipeline.md` (5b0a815).
+The final mp4 stays in RAM: `/dev/shm/p5ep19ex/p5ep19_ex.mp4`.
