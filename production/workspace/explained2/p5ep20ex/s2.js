@@ -94,7 +94,7 @@ function shotCrowd(t, o = {}) { if (o.bare) return rideTube519(t, {}); const dx 
 // heart glowing on the beat, the riders' dot): YOU ARE HERE; THE HEART PUMPS
 const surge = (t) => { const b = Math.max(0, t - MK("rthump") + .1); return b <= 0 ? 0 : 140 * (1 - Math.exp(-b * 3)) + 40 * beat519(t); };
 function shotSurge(t) { const s0 = surge(t), sh = 10 * beat519(t) * Math.sin(t * 40);
-  return rideTube519(t, { speed: 2 }) + raft(t, 820 + s0, 720 + sh, 240, { tags: [["DIGESTED FOOD", 1], ["OXYGEN", 1]] }) + crew(t, 800 + s0, 600 + sh, 210, {})
+  return softGround("#4A0F1E", "#6A1A2C", 233) + `<g transform="translate(0 200) scale(1 .66)">${rideTube519(t, { speed: 2 })}</g>` + raft(t, 600 + 1.6 * s0, 560 + sh, 150, { tags: [["DIGESTED FOOD", 1], ["OXYGEN", 1]], tz: 22 }) + crew(t, 588 + 1.6 * s0, 484 + sh, 132, {})
     + sfxWord(t, MK("rthump") - .05, 1300, 330, "THUMP!", { size: 92, d: 1.2, rot: 8 }) + chipA(t, MK("rpumps") - .1, 1350, 1000, "THE HEART PUMPS", 46, "#fff", "#7A1630")
     + TF(40, 660, 1, miniMap520(t, { dot: .12 + .02 * Math.sin(t) })); }
 // 24 TWO: Pip and Momo big on the drop, jolted forward on each beat (streaks); Pip: a push with every beat!

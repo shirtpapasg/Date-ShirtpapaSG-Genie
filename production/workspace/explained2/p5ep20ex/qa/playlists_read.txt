@@ -20,3 +20,8 @@ uploads read: 50 newest: WFH85F1K9sA The Circulatory System: Heart, Blood Vessel
 EP20 copies among the newest 50 uploads: []
 EP18 copies among the newest 50 uploads: [('YOfStnn1MbY', 'Plants, Fish and Humans: Tiny Openings, Gills, Lungs | How D')]
 explained_uploaded.json p5-ep20 keys: []
+-- re-check just before the upload (read-only) --
+explained_uploaded.json EP20 keys: []
+newest 50 uploads with 'P5 EP20': [] | with 'P5 EP18': ['Plants, Fish and Humans: Tiny Openings, Gills, Lungs | How Does a Fish Breathe Underwater? | P5 EP18']
+PLNNQRWTNOoB8 27 items; WFH85F1K9sA at 26 ; any P5 EP20: []
+PLPfEuT7l4KjI 138 items; WFH85F1K9sA at 137 ; any P5 EP20: []
