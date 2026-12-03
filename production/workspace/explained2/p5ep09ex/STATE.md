@@ -181,3 +181,15 @@ line. Copied from the vault's `Reference/Explained-Checklist.md` (19 items) and 
    no. 9 entry (the old ice film Lfl_1J8Wgjo) EDITED IN PLACE (`no: 9`, new title / art / len / url / moments, `was: 'Lfl_1J8Wgjo'`, the old
    moment keys on the new moments); tests/p5-renumber.test.mjs updated to the new entry (never skipped); npm test must show only the three main
    failures; the saved-progress fold 7 -> 9 unchanged; the website never deployed; the PR is not merged here (merged after #324, on 7 Dec).
+
+## Result
+5:24 (323.92 s, 1920x1080, **60 fps**, 19435 frames), 73 staged shots, 2 camera moves. Uploaded as **nKrVO7WjC5k** (https://youtu.be/nKrVO7WjC5k),
+**SCHEDULED**: read back after the upload (`qa/readback.txt`): privacyStatus private, publishAt **2026-12-07T01:30:00Z** (public then; EP8 goes
+public 2026-12-06T01:30Z), madeForKids true; the buddy thumbnail (Momo, icy blue, WON'T IT BUDGE?, chip P5). Playlists (`--check` first, then
+read back): PLNNQRWTNOoB8 "TheOneApp, Explained · Primary 5" at position **16** and PLPfEuT7l4KjI "TheOneApp, Explained" at position **127**
+(0-based), both right after the new P5 EP8 UtFHjl2RB_k (15 / 126), at the end; no other video moved; the old Lfl_1J8Wgjo still public (7 / 118 in
+the playlists, untouched). Chapters in the description (0:00, 0:24, 1:02, 1:47, 2:43, 3:28, 4:09, 4:37); `apply_chapters.py --only nKrVO7WjC5k`:
+0 of 0 (as EP4-EP8). TheOneApp **PR #325** (https://github.com/shirtpapasg/TheOneApp/pull/325), branch `p5-9-melting-explained` STACKED on #324
+(`p5-8-competition-explained`): comb 9 replaced in place (5c783cd), the no. 9 entry edited in place, `was: 'Lfl_1J8Wgjo'`, and the two tests
+pinned to the old ice entry updated (d3f5a5c); npm test 654: 651 pass, 208 / 642 / 645 fail (as on #323 / #324): OPEN, not merged here (merged
+after #324, on 7 Dec). The final mp4 stays in RAM: `/dev/shm/p5ep09ex/p5ep09_ex.mp4`.
