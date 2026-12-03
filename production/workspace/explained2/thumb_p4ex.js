@@ -266,6 +266,15 @@ const P4 = {
     cuts: { drop: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#DDF0FC"/>' + [...Array(11)].map((_, i) => '<path d="M' + (-90 + i * 52) + ' ' + (-10 + (i % 3) * 46) + ' l-16 60" stroke="#3E83B5" stroke-width="11" stroke-linecap="round"/>').join('') + cloud512(0, 170, -120, 320, { grey: 1 }) + bigDrop512(170, 168, 150) + T(760, 100, '?', 380, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
     layers: [{ cut: 'drop', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
     words: W2('WHERE', 'WAS IT?', { s1: 150, s2: 168 }) },
+  // P5 EP13 added 3 Dec (the new Explained P5 EP13, water for life: conserve water, water pollution; chip 'P5'): Basil big and surprised
+  // (basil_v2_surprised: his plain painting, no items), a saturated TURQUOISE burst (P5 EP12 before it is Momo on sunset orange), DOES IT
+  // MATTER? (the question, never the answer: no litres, no 'save'), the subject: a washroom basin with its tap running full, and a big ?
+  // (p5ep13ex/p5e13art.js)
+  p5ep13ex: { buddy: 'basil_v2_surprised', chip: 'P5',
+    bg: { c: ['#E0FFFB', '#00C9BC', '#024F4A'], at: [860, 430], rays: .22 },
+    cuts: { tap: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#E8F6FB"/><rect x="-430" y="150" width="1460" height="180" fill="#DCE3EA"/><path d="M-430 150 H1030" stroke="#AEB9C4" stroke-width="8"/>' + TF(280, 250, 2.1, sink513(0.4, { run: 1, swirl: 1 })) + T(880, 60, '?', 360, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'tap', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('DOES IT', 'MATTER?', { s1: 140, s2: 168 }) },
 };
 const OUT = (ep) => `${ep}/thumb_buddy.jpg`, OLD = (ep) => `${ep}/thumb_ex.jpg`;
 // register each entry with thumb_v2.js under its folder name
