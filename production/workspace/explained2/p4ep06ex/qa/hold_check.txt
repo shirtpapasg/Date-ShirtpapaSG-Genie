@@ -1,0 +1,4 @@
+/dev/shm/p4ep06ex/p4ep06_ex.mp4: 999 frames at 4 fps (249.8 s); 99 picture changes; mean hold 2.5 s
+longest hold: 7.25 s (24.25 - 31.50)
+top 8 holds: 7.2 s @ 24.2, 7.2 s @ 52.2, 6.2 s @ 198.2, 6.2 s @ 207.0, 6.0 s @ 9.0, 6.0 s @ 217.0, 5.5 s @ 67.2, 5.5 s @ 77.2
+holds over 10 s: 0

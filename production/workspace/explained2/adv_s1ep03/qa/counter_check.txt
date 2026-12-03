@@ -1,0 +1,14 @@
+COUNTER-EXAMPLE CHECK (every wrong idea answered within 5 s of the wrong statement)
+  ok   c07 (glitch,   30.12-  37.33) "My log says fungi reproduce by spores. The fern has spores. So it's a fungus!"
+         -> counter c08 (pip) at   37.75: gap after the wrong line 0.42 s, start to start 7.63 s
+  ok   c10 (basil,   48.31-  51.86) "But he never has flowers. What if he's not even a real plant?"
+         -> counter c11 (momo) at   52.29: gap after the wrong line 0.43 s, start to start 3.98 s
+  ok   b01 (glitch,  219.24- 224.09) "Then he can't make new ferns. Fernando is the last fern!"
+         -> counter b02 (momo) at  224.56: gap after the wrong line 0.47 s, start to start 5.32 s
+  ok   d01 (glitch,  407.14- 410.97) "No flowers today. So they are non-flowering!"
+         -> counter d02 (momo) at  411.40: gap after the wrong line 0.43 s, start to start 4.25 s
+  ok   a306 (glitch,  449.82- 453.59) "But chillies are not fruits. Fruits are sweet!"
+         -> counter a307 (basil) at  454.02: gap after the wrong line 0.43 s, start to start 4.20 s
+  ok   a325 (glitch,  554.88- 559.47) "The cactus has no leaves. So it is not a plant!"
+         -> counter a326 (momo) at  559.89: gap after the wrong line 0.42 s, start to start 5.01 s
+SUMMARY: 6 wrong ideas, 0 over 5 s: PASS

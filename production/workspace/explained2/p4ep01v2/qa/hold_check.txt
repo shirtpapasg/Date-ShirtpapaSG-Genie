@@ -1,0 +1,4 @@
+/dev/shm/p4ep01v4/p4ep01v4.mp4: 1745 frames at 4 fps (436.2 s); 138 picture changes; mean hold 3.1 s
+longest hold: 9.00 s (0.00 - 9.00)
+top 8 holds: 9.0 s @ 0.0, 8.2 s @ 275.0, 8.0 s @ 113.2, 8.0 s @ 184.8, 7.5 s @ 63.5, 7.5 s @ 361.0, 7.2 s @ 48.8, 7.0 s @ 215.8
+holds over 10 s: 0

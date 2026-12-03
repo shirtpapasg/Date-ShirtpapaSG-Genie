@@ -1,0 +1,5 @@
+/dev/shm/p4ep01ex/p4ep01_ex.mp4: 1158 frames at 4 fps; 68 shots (cuts found in the picture)
+moving shots (camera travel > 24 px on 3+ frames in a row): 1 (allowed: 2)
+   233.50 -  237.00  travel up to     35 px
+still shots: 67; the largest travel in a still shot: 48 px (single frames: shakes, animation)
+RESULT: PASS

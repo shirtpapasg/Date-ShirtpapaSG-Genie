@@ -1,0 +1,4 @@
+/dev/shm/adv_s1ep01/render/video_p1.mp4: 3066 frames at 4 fps (766.5 s); 241 picture changes; mean hold 3.2 s
+longest hold: 8.25 s (363.75 - 372.00)
+top 8 holds: 8.2 s @ 363.8, 7.8 s @ 157.5, 7.2 s @ 126.2, 7.0 s @ 14.0, 7.0 s @ 115.5, 7.0 s @ 282.2, 7.0 s @ 479.5, 7.0 s @ 659.2
+holds over 10 s: 0

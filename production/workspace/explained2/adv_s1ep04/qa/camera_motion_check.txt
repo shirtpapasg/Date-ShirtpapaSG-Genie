@@ -1,0 +1,4 @@
+/dev/shm/adv_s1ep04/adv_s1ep04_test.mp4: 173 frames at 4 fps; 15 shots (cuts found in the picture)
+moving shots (camera travel > 24 px on 3+ frames in a row): 0 (allowed: 2)
+still shots: 15; the largest travel in a still shot: 18 px (single frames: shakes, animation)
+RESULT: PASS

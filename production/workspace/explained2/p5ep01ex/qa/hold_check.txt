@@ -1,0 +1,4 @@
+/dev/shm/p5ep01ex/p5ep01_ex.mp4: 1238 frames at 4 fps (309.5 s); 121 picture changes; mean hold 2.5 s
+longest hold: 8.25 s (57.25 - 65.50)
+top 8 holds: 8.2 s @ 57.2, 8.0 s @ 16.0, 7.0 s @ 39.5, 6.8 s @ 200.2, 6.5 s @ 145.5, 6.2 s @ 89.8, 6.2 s @ 108.8, 6.2 s @ 184.8
+holds over 10 s: 0

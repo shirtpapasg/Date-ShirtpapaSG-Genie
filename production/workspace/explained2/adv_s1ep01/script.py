@@ -1,0 +1,283 @@
+"""script.py: TheOneApp, ADVENTURE, Season 1 (P3) EP1 "The Great Void Deck Sort": THE FULL EPISODE (1 Dec 2026).
+The teacher, 1 Dec 2026: "do 1 episode in full." Built line for line from the full script v2 (OK'd 1 Dec 2026; vault
+Plans/videos/Adventure/s1_ep01_void_deck_sort_script.md; outline s1_ep01_pilot_outline.md). Science wording from P3-definitions Ch 1.
+The build sets the real times (the script's times are the model's); no science wording is changed. v2 adds Momo's stake (her
+sunflowers for the kindergarten's show), the two shrink rides (the episode's only camera moves: ../transitions.js, Sparkle Warp),
+the Uncle Lim B-plot, the catchphrases and four wordless MUSIC ONLY beats (marks mont1, mont2, wait3, mont4).
+v3 (teacher, 2 Dec 2026): each wrong idea of GLITCH's is answered at once by a buddy's counter-example, then another buddy's new idea
+(c09a/c09b/c10, a103b, a104b/a106, b03/b04, d01b/d01c, d03, a317b); his rule gets a big orange ? until the rule is beaten.
+SEQ items: ("scene", name) · ("say", id, who, text, {opts}) · ("unison", id, text, {opts}) (the trio together) · ("wait", s) · ("mark", name).
+Speakers: heart, pip, basil, momo, glitch (little GLITCH v0.3: the series GLITCH recipe), lim (Uncle Lim)."""
+import re
+H, P, B, M, G, L = "heart", "pip", "basil", "momo", "glitch", "lim"
+CUTS = set()
+CHANT = [("System!", "Function!")]; CHANT_CAPS = ([1.0], [1.2])   # not used; make_voice imports them
+PRON = {}
+D = {"pre": .6, "post": .35}
+def o(**k): return {**D, **k}
+S2 = .7   # the same speaker going on in a new shot: a pause of at least .5 s, so the cut has room (cuts only between lines)
+KEYWORDS = []   # Adventure has no key-word shelf and no read-along
+LOCK = lambda n: [("scene", f"lock{n}"), ("wait", .3), ("mark", f"ring{n}"), ("wait", 6.0), ("mark", f"bell{n}"), ("wait", .7)]
+
+SEQ1 = [
+ # ================= COLD OPEN (0:00) =================
+ # 0:00 the robot dog toy with a green LIVING sticker, a bowl of water in front of it: IS IT ALIVE? and BOING! in the first frame
+ ("scene", "cold"), ("wait", .5),
+ ("say", "c01", M, "Why is the toy dog having lunch?", o(pre=.5)),
+ ("say", "c02", P, "And why does the fan have a water bowl too?", o()),
+ ("say", "c03", H, "Good morning! Today is Clean-Up Day at the void deck.", o(pre=.5)),
+ ("say", "c04", H, "And I have a little helper. Meet my friend, GLITCH!", o(pre=.6, kw=[["gpop", "glitch"]])),
+ ("say", "c05", G, "Hello! I am GLITCH, version zero point three. I love helping!", o(pre=.6, kw=[["ghop", "love"]])),
+ ("say", "c06", G, "I sorted the WHOLE void deck. Helping: one hundred percent!", o(pre=S2, kw=[["sgnL", "sorted"], ["sgnN", "helping"]])),
+ ("say", "c07", M, "Wait. Where are my sunflowers? For the kindergarten's show at five!", o(kw=[["show", "show"]])),
+ ("say", "c08", P, "Um... Momo?", o(post=.1)),
+ ("mark", "reveal"), ("wait", 1.9),
+ ("say", "c09", G, "Plants never move. So they are non-living!", o(pre=.2)),
+ # v3 (teacher, 2 Dec): every wrong idea of GLITCH's is answered AT ONCE by a buddy's counter-example, then another buddy's new idea
+ ("say", "c09a", P, "Wait! My grandpa doesn't move when he's asleep. But he's still living!", o(pre=.3, kw=[["huh", "wait"]])),
+ ("say", "c09b", M, "So not moving doesn't mean non-living. Maybe living things need something, like water and food?", o()),
+ ("say", "c10", M, "And my sunflowers ARE living. They can't go in the truck!", o(pre=S2)),
+ ("say", "c11", B, "Leave it to the expert! We have until five o'clock.", o(post=.2, kw=[["chest", "expert!"]])),
+ ("mark", "gulp"), ("wait", 1.0),
+ # ================= TITLE =================
+ ("scene", "title"), ("mark", "title"), ("wait", 3.6),
+ # ================= ACT 1 "It Moves, So It's Alive?" · 9:00 A.M. =================
+ ("scene", "clk1"), ("mark", "clk1"), ("wait", 2.2),
+ ("scene", "a1"), ("wait", .2),
+ ("say", "a101", P, "GLITCH, how did you sort them?", o()),
+ ("say", "a102", G, "Easy! Rule one: if it moves, it is living.", o(kw=[["r1", "rule"]])),
+ ("say", "a103", G, "The fan moves. The ball rolls. Living!", o(pre=S2, kw=[["whirr", "fan"], ["roll", "ball"]])),
+ ("say", "a103b", B, "But the fan only moves when you switch it on. Off, it just sits there!", o(pre=.3, kw=[["click", "off"]])),
+ ("say", "a104", G, "Rule two: if it stays still, it is non-living.", o(kw=[["r2", "rule"]])),
+ ("say", "a104b", P, "And mushrooms never walk around. They're living things too!", o(pre=.3)),
+ ("say", "a106", M, "Moving isn't the clue. Let's compare things: what's the same, what's different?", o()),
+ ("scene", "pick1"), ("wait", .2),
+ ("say", "a107", H, "Let's help GLITCH. Pick one!", o(kw=[["pk1", "pick"]])),
+ ("say", "a108", H, "How do we know what is living?", o()),
+ ("say", "a109", G, "One: if it moves, it's alive!", o(kw=[["c1a", "one"]])),
+ ("say", "a110", B, "Two: if it's big, it's alive!", o(kw=[["c1b", "two"]])),
+ ("say", "a111", P, "Three: look at what things have in common, and how they are different.", o(kw=[["c1c", "three"]])),
+ ("say", "a112", H, "Show me one, two or three fingers!", o(kw=[["f1a", "one"], ["f1b", "two"], ["f1c", "three"]])),
+ *LOCK(1),
+ ("scene", "pp1"), ("wait", .2),
+ ("say", "a113", H, "Let's check! Think about this first.", o()),
+ ("say", "a114", H, "The ball rolls. Is the ball alive?", o(post=.1)),
+ ("mark", "think1"), ("wait", 4.0), ("mark", "thinkE1"),
+ ("wait", .2),
+ ("say", "a115", M, "The ball only rolls when I kick it!", o(kw=[["kick", "kick"]])),
+ ("say", "a116", P, "And the mimosa doesn't walk around. But it's alive.", o()),
+ ("say", "a117", G, "Oh! So \"it moves\" is not a good rule?", o()),
+ ("say", "a118", H, "Card three! What do they have in common? How are they different?", o(kw=[["coin1", "three!"]])),
+ ("say", "a119", P, "Grouping things like that is called classification.", o(kw=[["kwClass", "classification"]])),
+ ("say", "a120", P, "Let me check my list! First, pictures.", o(pre=S2)),
+ ("say", "a121", M, "Cat, plant, mushroom. They all need water, food and air.", o(kw=[["pr1", "cat"], ["pr2", "plant"], ["pr3", "mushroom"]])),
+ ("say", "a122", B, "Fan, ball, toy dog. They don't.", o(kw=[["pr4", "fan"], ["pr5", "ball"], ["pr6", "toy"]])),
+ ("say", "a123", P, "Now the same groups in a table. And a graphic organiser!", o(kw=[["tap", "table"], ["org", "graphic"]])),
+ ("say", "a125", H, "Pictures, a table, or a graphic organiser. Three ways to show the same groups.", o()),
+ ("say", "a126", G, "So many different things at one void deck!", o()),
+ ("say", "a127", P, "That great variety of living and non-living things is called diversity.", o(kw=[["kwDiv", "diversity"]])),
+ ("say", "a129", B, "Diversity. Leave it to the expert.", o()),
+ ("say", "a130", H, "Basil learnt that word four seconds ago.", o(post=.1)),
+ ("mark", "rim1"), ("wait", 1.2),
+ # MUSIC ONLY (about 8 s): the trio peel tape off box after box (RIIIP!), lift out the mushroom log, peel the LIVING sticker off the broken
+ # fan and drop it in the recycling box; GLITCH copies them, a beat behind
+ ("mark", "mont1"), ("wait", 8.4),
+ ("say", "a134", G, "Show me how you know.", o(pre=.3)),
+ ("say", "a135", P, "We compared them. Same and different. Not \"it moves\".", o(post=.1)),
+ ("mark", "bzzt1"), ("wait", 1.1),
+ ("say", "a136", G, "Updating! Lesson stored!", o(pre=.2, post=.2)),
+ ("mark", "log1"), ("wait", 6.2),
+ # (B-PLOT) Uncle Lim at his corridor rack, an empty spot, kopi in hand
+ ("say", "l01", L, "Eh, where my money plant? Just now here one.", o(pre=.4)),
+ ("say", "l02", L, "Aiyoh. Slowly find lah.", o(pre=S2, post=.3)),
+ ("say", "a138", M, "But my sunflowers aren't here. Where are the garden plants?", o(pre=.5)),
+ ("say", "a139", G, "Oh! I put them somewhere safe. In the storeroom.", o()),
+ ("say", "a140", G, "And I fed them!", o(pre=S2)),
+ ("say", "a141", P, "Fed them... what?", o()),
+ ("say", "a142", G, "Biscuits!", o()),
+ ("say", "a143", M, "Snack break? ...No. Not now, Momo.", o(post=.6)),
+ # ================= ACT BREAK 1 · 12:00 NOON =================
+ ("scene", "clk2"), ("mark", "clk2"), ("wait", 2.3),
+ ("scene", "brk1"), ("mark", "creak"), ("wait", 2.0),
+ ("say", "b01", M, "My sunflowers are drooping!", o(pre=.2)),
+ ("say", "b02", G, "Living things eat. So I gave them biscuits.", o(kw=[["r3", "eat."]])),
+ ("say", "b03", M, "But plants don't have mouths! Have you ever seen a sunflower chew?", o(pre=.3, kw=[["chew", "chew?"]], post=.2)),
+ ("mark", "chirpB"), ("wait", .9),
+ ("say", "b04", P, "Maybe plants get what they need another way. Water? Light?", o(pre=.2, post=.6)),
+ # ================= ACT 2 "The Biscuit Garden" =================
+ ("scene", "pick2"), ("wait", .2),
+ ("say", "a201", H, "Pick two! What do these plants need?", o(kw=[["pk2", "pick"]])),
+ ("say", "a203", G, "One: more biscuits!", o()),
+ ("say", "a204", B, "Two: nothing. They're just plants.", o()),
+ ("say", "a205", M, "Three: water, air, and light, so they can make their own food.", o()),
+ ("say", "a206", H, "One, two or three fingers!", o(kw=[["f2a", "one"], ["f2b", "two"], ["f2c", "three"]])),
+ *LOCK(2),
+ ("scene", "a2"), ("wait", .2),
+ ("say", "a208", M, "Is my sunflower sad?", o()),
+ ("say", "a209", H, "It's not sad. It is wilting. It does not have enough water.", o(term=("wilting",), kw=[["kwWilt", "wilting"]])),
+ # MUSIC ONLY (about 7 s): the trio carry the boxes out of the storeroom into the sun, Momo waters each pot (SPLOOSH!); the sunflower lifts a little
+ ("mark", "mont2"), ("wait", 7.4),
+ ("say", "a211", P, "All living things need water. We need water to digest food.", o(pre=.3, kw=[["glug", "digest"]])),
+ ("say", "a212", M, "And plants need water to make food.", o()),
+ ("say", "a214", B, "So the plants DO need biscuits! Leave it to the expert!", o()),
+ ("say", "a215", H, "No biscuits. Plants do not eat.", o(post=.1)),
+ ("mark", "trom1"), ("wait", 1.4),
+ ("say", "a216", H, "Want to see how a plant gets its food? Hold on tight!", o(pre=.3, kw=[["twink", "hold"]])),
+ ("mark", "shrinkmove1"), ("wait", 1.85),
+ ("scene", "ride1"),
+ ("say", "a2s1", P, "We're inside Momo's sunflower leaf!", o(pre=.2)),
+ ("say", "a2s2", M, "Look! The light is pouring in!", o()),
+ ("say", "a2s3", H, "Plants do not eat, but they can make their own food when there is light.", o(kw=[["glow", "make"]])),
+ ("say", "a2s4", H, "All living things need food. Food provides living things with energy.", o(kw=[["kwFood", "energy."]])),
+ ("say", "a217", G, "In the dark storeroom, there was no light!", o(post=.1)),
+ ("mark", "dim"), ("wait", 1.5),
+ ("say", "a218", P, "And the lids were taped shut. No air!", o(pre=.2)),
+ ("say", "a219", H, "All living things need air. They breathe in air that contains oxygen.", o(kw=[["bubbles", "breathe"]])),
+ ("say", "a220", H, "Without air, plants and animals cannot stay alive.", o(pre=.6, kw=[["unDim", "without"]])),
+ ("mark", "popmove1"), ("wait", 1.75),
+ ("scene", "pp2"), ("wait", .2),
+ ("say", "a221", H, "Let's check! Think about this first.", o()),
+ ("say", "a222", H, "Three bean plants, one week. Which one stays healthy?", o(post=.1)),
+ ("mark", "think2"), ("wait", 4.0), ("mark", "thinkE2"),
+ ("wait", .2),
+ ("say", "a223", P, "Let me check my list! Our class did this test. Photos from a week later.", o()),
+ ("say", "a224", M, "The one in the dark cupboard is pale and weak.", o()),
+ ("say", "a225", B, "The one with no water is dry and drooping.", o()),
+ ("say", "a226", P, "The one with water and light is green and strong!", o(kw=[["ding2", "strong!"]])),
+ ("say", "a227", H, "Card three! Living things need water, food and air.", o(kw=[["coin2", "three!"]])),
+ ("say", "a228", M, "We tested it, and we watched what happened.", o(post=.1)),
+ # (B-PLOT) Uncle Lim peers into the lift, the letterboxes, a dustbin
+ ("say", "l03", L, "Money plant! Where are you?", o(pre=.5)),
+ ("say", "l04", L, "Last time it never run away one.", o(pre=S2, post=.2)),
+ ("say", "a232", G, "Show me the data.", o(pre=.5)),
+ ("say", "a233", P, "Dark, no water: weak. Water and light: strong.", o(post=.1)),
+ ("mark", "bzzt2"), ("wait", 1.1),
+ ("say", "a234", G, "Updating! Lesson stored!", o(pre=.2, post=.2)),
+ ("mark", "log2"), ("wait", 7.0),
+ ("say", "a235", G, "No more biscuits. Biscuits are for Momo.", o()),
+ ("say", "a236", M, "Snack break! Best. Lesson. Ever.", o(kw=[["crunch", "ever."]])),
+ ("say", "a237", G, "Now I will finish the sorting by myself! Helping: one hundred percent!", o(post=.8)),
+ ("say", "a238", P, "GLITCH, wait!", o(post=.5)),
+ # ================= ACT BREAK 2 · 3:30 P.M. =================
+ ("scene", "clk3"), ("mark", "clk3"), ("wait", 2.3),
+ ("scene", "brk2"), ("mark", "fwip"), ("wait", 2.2),
+ ("say", "d01", G, "It folded up! It is broken! To the truck!", o(pre=.2, kw=[["r4", "broken!"]])),
+ ("say", "d01b", P, "When I touch a hot cup, my paw jumps back. That doesn't mean I'm broken!", o(pre=.3, kw=[["yipe", "back."]])),
+ ("say", "d01c", M, "Maybe the mimosa folded because something touched it. Let's watch!", o()),
+ ("say", "d02", B, "And why are these seeds marked \"small stones\"?", o(kw=[["r5", "marked"]])),
+ ("say", "d03", M, "A stone never grows. Plant a seed, and a little plant comes up!", o(pre=.3, post=.6, kw=[["seedl", "plant"]])),
+ # ================= ACT 3 "Grow, Respond, Reproduce" =================
+ ("scene", "pick3"), ("wait", .2),
+ ("say", "a301", H, "Pick three! The mimosa folded its leaves. What does that tell us?", o(kw=[["pk3", "pick"]])),
+ ("say", "a303", G, "One: it is broken.", o()),
+ ("say", "a304", B, "Two: it is shy.", o()),
+ ("say", "a305", P, "Three: it responded to a change, like a living thing does.", o()),
+ ("say", "a306", H, "One, two or three fingers!", o(kw=[["f3a", "one"], ["f3b", "two"], ["f3c", "three"]])),
+ *LOCK(3),
+ ("scene", "a3"), ("wait", .2),
+ ("say", "a3n1", B, "Leave it to the expert. Let's look up close!", o(post=.1)),
+ ("mark", "shrinkmove2"), ("wait", 1.85),
+ ("scene", "ride2"),
+ ("say", "a3n2", P, "Don't touch anything.", o(pre=.2)),
+ ("say", "a3n3", B, "What, this?", o(kw=[["boop", "this?"]], post=.1)),
+ ("mark", "fwip3"), ("wait", 2.0),
+ ("say", "a3n4", M, "We're trapped!", o(pre=.2)),
+ ("say", "a309", H, "The mimosa folds its leaves to protect itself from harm.", o()),
+ ("say", "a3n5", P, "So how do we get out?", o()),
+ ("say", "a310", H, "Living things respond to changes. And the leaves re-open after a few minutes.", o(kw=[["kwResp", "respond"]], post=.1)),
+ # MUSIC ONLY (about 6 s): they wait; Momo taps her foot; GLITCH counts on his screen 1... 2... 3...; Basil whistles; A FEW MINUTES LATER
+ ("mark", "wait3"), ("wait", 6.2),
+ ("mark", "fwoop"), ("wait", 1.6),
+ ("say", "a308", M, "It opened again! It's not broken!", o(pre=.2)),
+ ("say", "a311", H, "Card three!", o(kw=[["coin3", "three!"]], post=.2)),
+ ("mark", "popmove2"), ("wait", 1.75),
+ ("scene", "a3b"), ("wait", .2),
+ ("say", "a312", P, "And the potted plant by the window leans towards the light.", o()),
+ ("say", "a313", H, "The plant grows towards sunlight. It is responding to light.", o(post=.1)),
+ ("mark", "shing"), ("wait", 1.5),
+ ("say", "a314", M, "Too bright!", o(pre=.2)),
+ ("say", "a315", H, "Shutting our eyes in bright light keeps too much light out, and keeps our eyes safe.", o()),
+ ("say", "a317", G, "Is the robot dog living? It sits when I clap!", o(kw=[["clap", "clap!"]])),
+ ("say", "a317b", B, "A toy car moves when I push it. That doesn't make it alive!", o(pre=.3, kw=[["push", "push"]])),
+ ("say", "a318", P, "Let me check my list. There are more clues first.", o()),
+ ("say", "a319", H, "Living things also grow.", o()),
+ ("say", "a320", M, "The kindergarten kids were this short in January. Now they're this tall!", o(kw=[["hShort", "short"], ["hTall", "tall!"]])),
+ ("say", "a321", H, "When living things grow, they get bigger. They also become more complex.", o(kw=[["gr1", "bigger."], ["gr2", "complex."]])),
+ ("say", "a322", B, "More complex. Like me. Every day.", o()),
+ ("say", "a323", H, "Basil is the same size as yesterday.", o(post=.1)),
+ ("mark", "rim2"), ("wait", 1.1),
+ ("say", "a325", B, "Now, these \"small stones\".", o()),
+ ("say", "a326", M, "Those are seeds! Let's plant them.", o(post=.1, kw=[["pat2", "plant"]])),
+ ("mark", "lapse"), ("wait", 3.0),
+ ("say", "a327", P, "A stone would never do that!", o(pre=.2)),
+ ("say", "a328", H, "Some plants reproduce by producing seeds. Other plants, like this fern, reproduce through spores.", o(kw=[["kwRepro", "reproduce"], ["spores", "spores."]])),
+ ("say", "a330", M, "And animals?", o()),
+ ("say", "a331", H, "Some animals give birth to their young alive. Others lay eggs, and their young hatch.", o(kw=[["turn", "others"], ["crack", "hatch."]])),
+ ("say", "a334", H, "Living things that cannot survive become extinct. That means they all die out.", o(pre=.6, kw=[["kwExt", "extinct."]])),
+ ("say", "a335", P, "That's why reproducing is so important.", o()),
+ ("say", "a336", G, "So seeds are living things too! Not stones!", o()),
+ ("say", "a337", H, "Living things grow, respond to changes, and reproduce.", o(kw=[["w3a", "grow,"], ["w3b", "respond"], ["w3c", "reproduce."]], post=.1)),
+ ("mark", "bzzt3"), ("wait", 1.1),
+ ("say", "a340", G, "Updating! Lesson stored!", o(pre=.2, post=.2)),
+ ("mark", "log3"), ("wait", 6.6),
+ # (B-PLOT) Uncle Lim waving at the street
+ ("say", "l05", L, "Truck uncle, wait ah! My money plant still missing!", o(pre=.3, post=.2)),
+ ("mark", "truck"), ("wait", 2.6),
+ ("scene", "clk4"), ("mark", "clk4"), ("wait", 2.1),
+ ("wait", .2),
+ ("say", "a341", B, "The truck! It's early!", o()),
+ ("say", "a342", G, "Quick! The robot dog sits when I clap. Is it living?", o(post=.5)),
+ # ================= CLIMAX · the viewer's pick =================
+ ("scene", "pick4"), ("wait", .2),
+ ("say", "x01", H, "Pick four! This time, you decide. Is the robot dog living or non-living?", o(kw=[["pk4", "pick"]])),
+ ("say", "x03", H, "One: living, it moves. Two: living, it responds. Three: check every clue.", o(kw=[["c4a", "one:"], ["c4b", "two:"], ["c4c", "three:"]])),
+ ("say", "x04", H, "One, two or three fingers!", o(kw=[["f4a", "one"], ["f4b", "two"], ["f4c", "three"]])),
+ *LOCK(4),
+ ("scene", "clim"), ("wait", .2),
+ ("say", "x05", P, "Card three! Let me check my list!", o()),
+ ("say", "x06", M, "Does it need water?", o(post=.5)),
+ ("say", "x07", B, "Does it need food? It needs batteries. That's not food.", o(post=.4, kw=[["batt", "batteries."]])),
+ ("say", "x08", P, "Does it grow?", o(post=.4)),
+ ("say", "x09", M, "Can it reproduce?", o(post=.1)),
+ ("mark", "cricket"), ("wait", 1.3),
+ ("say", "x10", H, "It moves only when its batteries make it move. The robot dog is non-living.", o(kw=[["coin4", "non-living."]])),
+ ("say", "x12", G, "Same and different. Test it and watch. Check every clue!", o(post=.1, kw=[["t1", "same"], ["t2", "test"], ["t3", "check"]])),
+ # MUSIC ONLY (about 7 s): the trio and GLITCH load ONLY the cans, bottles and the broken fan on the truck (CLANK! CLUNK!); GLITCH lifts the
+ # last box, peeks in, and pulls out Uncle Lim's money plant in its bottle
+ ("mark", "mont4"), ("wait", 7.2),
+ ("say", "x13", L, "Wah! My money plant!", o(pre=.2)),
+ ("say", "x14", G, "Sorry, Uncle Lim. I'm still learning.", o()),
+ ("say", "x15", L, "Never mind lah. Learning is good. Truck uncle, can go already!", o(kw=[["pat1", "learning"], ["vroom", "go"]])),
+ ("say", "x16", M, "And my sunflowers are standing tall! Just in time for the show!", o(kw=[["safe", "standing"]])),
+ # ================= MISSION COMPLETE + THE CLOSE =================
+ ("scene", "mission"), ("mark", "stamp"), ("wait", 4.6),
+ ("say", "m01", M, "Living things need water, food and air. And they grow, respond, and reproduce!", o()),
+ ("unison", "m02", "Science wins again!", {"pre": .5}),
+ ("unison", "m03", "Adventure complete!", {"pre": .7, "post": .3}),
+ ("mark", "exam"), ("wait", 3.6),
+ ("say", "m04", H, "Next time: millions of living things, only four groups! Can GLITCH sort them?", o(pre=.2)),
+ ("scene", "sub"), ("wait", .2),
+ ("say", "m05", H, "Grown-ups, if this helped, like and subscribe for the next adventure!", {"pre": .5, "post": .3, "kw": [["klike", "like"], ["ksub", "subscribe"]]}), ("wait", 2.4),
+ # ================= BLOOPER + STING =================
+ ("scene", "blooper"), ("wait", .2),
+ ("say", "z01", G, "Is the camera living?", o(kw=[["stick", "camera"]])),
+ ("say", "z02", P, "No.", o()),
+ ("say", "z03", G, "Is Basil living?", o(kw=[["snore", "basil"]])),
+ ("say", "z04", M, "...Let me check my list.", o(post=.1)),
+ ("mark", "rim3"), ("wait", 1.1),
+ ("scene", "sting"), ("mark", "dock"), ("wait", 2.6),
+ ("say", "z05", G, "New knowledge acquired.", o(pre=.2, post=.2)),
+ ("wait", 1.8), ("mark", "black"), ("wait", .9),
+]
+# PACING (as EP3): a buddy or guest line with two or more sentences keeps .38 s between its sentences
+for _i, _it in enumerate(SEQ1):
+    if _it[0] == "say" and _it[2] in (P, B, M, G, L) and "gap" not in _it[4] and len(re.findall(r"[.!?:](?:\s|$)", _it[3].replace("...", "…"))) >= 2:
+        _it[4]["gap"] = .38
+# kw words are matched without their punctuation (build_tl.py strips .,!?:; from the spoken word)
+for _it in SEQ1:
+    if _it[0] == "say" and "kw" in _it[4]: _it[4]["kw"] = [[k[0], k[1].strip(".,!?:;")] + list(k[2:]) for k in _it[4]["kw"]]
+SEQS = {1: SEQ1, 2: []}
+
+if __name__ == "__main__":
+    s = SEQ1; n = sum(len(it[3].split()) for it in s if it[0] == "say")
+    print(f"{n} words; lines", {w: sum(1 for it in s if it[0] == "say" and it[2] == w) for w in (H, P, B, M, G, L)})

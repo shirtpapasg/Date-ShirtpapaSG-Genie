@@ -1,0 +1,7 @@
+p4ep22_ex.mp4 281.533333 s
+    I:         -16.1 LUFS
+decode check:
+decode errors: 0
+    Peak:       -3.7 dBFS
+1920,1080,60/1,16892
+FINISHED
