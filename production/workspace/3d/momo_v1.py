@@ -66,7 +66,7 @@ def fur_mat(name, kind):
 NOLINE = bpy.data.collections.new('noline')
 BODY, TAIL, LIMB = fur_mat('fur_body', 'body'), fur_mat('fur_tail', 'tail'), fur_mat('fur_limb', 'limb')
 CREAMM = mat('cream', CREAM); PINKM = mat('ear_pink', EARPINK); BLUSHM = mat('blush', BLUSH); NOSEM = mat('nose', NOSE)
-EYE = mat('eye', DARK, rough=0.1); WHITE_EYE = mat('eye_white', '#FFFFFF', rough=0.3); IRIS = mat('iris', '#8E1F2F', rough=0.25); BROWM = mat('brow', '#9C2F22'); SHINE = mat('shine', '#ffffff', emit=3); LINE = mat('line', LINEC); WHISK = mat('whisker', '#FDF6EA')
+EYE = mat('eye', DARK, rough=0.9); WHITE_EYE = mat('eye_white', '#FFFFFF', rough=0.9); IRIS = mat('iris', '#8E1F2F', rough=0.9); BROWM = mat('brow', '#9C2F22'); SHINE = mat('shine', '#ffffff', emit=3); LINE = mat('line', LINEC); WHISK = mat('whisker', '#FDF6EA')
 
 def ell(name, loc, half, m=None, rot=(0, 0, 0), seg=40, line=True):
     bpy.ops.mesh.primitive_uv_sphere_add(segments=seg, ring_count=seg//2, location=loc); ob = bpy.context.object
@@ -116,16 +116,20 @@ def curve(name, pts, rad, m):
 
 # ---------------- face: big dark eyes with shines, pink triangle nose, 'w' smile, blush, whiskers ----------------
 for sx in (-1, 1):
-    # big round cartoon eye: white, a large coloured iris (Momo: maroon red), dark pupil, two white shines
-    e, hit, n, q = stick(f'eye{sx}', sx*30, 1.47, (0.165, 0.175, 0.045), WHITE_EYE)
-    tx = q @ Vector((1, 0, 0)); ty = q @ Vector((0, 1, 0)); inw = -sx*0.018
-    for nm, half, out, m, (u, v) in (('iris', (0.125, 0.135, 0.02), 0.034, IRIS, (inw, -0.012)), ('pupil', (0.070, 0.078, 0.012), 0.050, EYE, (inw, -0.012)),
-                                     ('shine', (0.040, 0.040, 0.008), 0.062, SHINE, (inw - 0.045, 0.050)), ('shineb', (0.018, 0.018, 0.006), 0.062, SHINE, (inw + 0.05, -0.06))):
-        o = ell(f'{nm}{sx}', hit + n*out + tx*u + ty*v, half, m, line=False, seg=24); o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = q
-    rim = ell(f'eyerim{sx}', hit - n*0.006, (0.178, 0.188, 0.045), LINE, line=False, seg=24); rim.rotation_mode = 'QUATERNION'; rim.rotation_quaternion = q
+    # Eyes are FLAT shapes lying on the face (no outline, no bulge): white, a large maroon iris, dark pupil,
+    # two white shines. Each is its own flat piece that hugs the head (shrinkwrap), so expressions are made by
+    # moving, squashing or swapping flat pieces, like a 2D face drawn on the head.
+    hit, n = on_head(sx*30, 1.47)
+    q = n.to_track_quat('Z', 'Y'); tx = q @ Vector((1, 0, 0)); ty = q @ Vector((0, 1, 0)); inw = -sx*0.018
+    for k, (nm, half, m, (u, v)) in enumerate((('eye', (0.165, 0.175), WHITE_EYE, (0, 0)), ('iris', (0.125, 0.135), IRIS, (inw, -0.012)), ('pupil', (0.070, 0.078), EYE, (inw, -0.012)),
+                                              ('shine', (0.040, 0.040), SHINE, (inw - 0.045, 0.050)), ('shineb', (0.018, 0.018), SHINE, (inw + 0.05, -0.06)))):
+        o = ell(f'{nm}{sx}', hit + tx*u + ty*v, (half[0], half[1], 0.002), m, line=False, seg=32); o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = q
+        sw = o.modifiers.new('on_face', 'SHRINKWRAP'); sw.target = body; sw.wrap_method = 'NEAREST_SURFACEPOINT'; sw.wrap_mode = 'ABOVE_SURFACE'; sw.offset = 0.003 + 0.002*k
+        o.visible_shadow = False
     # eyebrow: its own object above each eye, so it can lift, drop and tilt to show feelings
     bpts = [on_head(sx*a, z)[0] + on_head(sx*a, z)[1]*0.006 for a, z in ((20, 1.725), (30, 1.755), (40, 1.735))]
-    brow = curve(f'brow{sx}', bpts, 0.016, BROWM)
+    brow = curve(f'brow{sx}', bpts, 0.016, BROWM); brow.data.bevel_resolution = 2
+    brow.scale = (1, 1, 1)
     stick(f'blush{sx}', sx*47, 1.27, (0.10, 0.06, 0.012), BLUSHM)
     for k, (dz, ang) in enumerate(((0.03, 0.10), (-0.02, -0.06))):
         root, _ = on_head(sx*36, 1.30 + dz); d = Vector((sx*1.0, -0.12, ang)).normalized(); Lw = 0.36
