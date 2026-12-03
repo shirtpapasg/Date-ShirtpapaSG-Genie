@@ -68,8 +68,8 @@ def mat_head():
     forehead = n.math('MULTIPLY', n.ramp(Z, 1.86, 1.94), n.ramp(n.math('ABSOLUTE', X), 0.40, 0.28))
     cheeks = n.math('MULTIPLY', n.math('MULTIPLY', n.ramp(n.math('ABSOLUTE', X), 0.40, 0.50), n.ramp(Y, -0.02, 0.12)), n.math('MULTIPLY', n.ramp(Z, 1.40, 1.48), n.ramp(Z, 1.80, 1.70)))
     col = n.mix(SKIN, SPOT, n.math('MULTIPLY', dots, n.math('MAXIMUM', forehead, cheeks)))
-    mz = n.math('ADD', n.math('MULTIPLY', n.math('POWER', n.math('ABSOLUTE', n.math('ADD', Y, v=0.44)), v=2.0), v=0.72), v=1.497)   # the red mouth line's height at each y
-    jaw = n.math('MULTIPLY', n.ramp(n.math('SUBTRACT', Z, mz), 0.0, -0.03), n.ramp(Y, -0.12, -0.22))            # everything below the mouth is cream
+    mz = n.math('ADD', n.math('MULTIPLY', n.math('POWER', n.math('ABSOLUTE', n.math('ADD', Y, v=0.34)), v=2.0), v=0.72), v=1.497)   # the red mouth line's height at each y
+    jaw = n.math('MULTIPLY', n.ramp(n.math('SUBTRACT', Z, mz), 0.0, -0.03), n.ramp(Y, -0.02, -0.12))            # everything below the mouth is cream
     n.out(n.mix(col, CREAM, jaw)); return m
 
 def mat_body():
@@ -170,8 +170,8 @@ P_ = False
 # snout tip (-0.74, 1.61), under-jaw (-0.63, 1.32), (-0.45, 1.26). A longer lizard head with a tapering snout.
 head = fuse('Head', [
     quad_ball('h_skull', (0, -0.03, 1.655), (0.56, 0.45, 0.35), parent=P_),
-    quad_ball('h_snout', (0, -0.42, 1.60), (0.42, 0.33, 0.24), parent=P_),
-    quad_ball('h_jaw', (0, -0.36, 1.42), (0.42, 0.34, 0.17), parent=P_),
+    quad_ball('h_snout', (0, -0.30, 1.60), (0.46, 0.28, 0.25), parent=P_),      # shortened (teacher, 3 Dec) so the face reads from the front
+    quad_ball('h_jaw', (0, -0.26, 1.42), (0.46, 0.30, 0.17), parent=P_),
 ], M_HEAD); head.parent = ROOT
 HB = tree_of(head)
 def on_head(az_deg, z, cy=-0.10):
@@ -194,16 +194,16 @@ for side, sx in (('L', 1), ('R', -1)):
     for k, (nm, half, m, (u, v)) in enumerate((('Eye_Iris', (ER*0.95, ER*0.95), M_IRIS, (inw, 0.0)), ('Eye_Pupil', (ER*0.66, ER*0.66), M_PUPIL, (inw, 0.0)),
                                               ('Eye_Shine', (0.030, 0.030), M_SHINE, (inw - 0.032, 0.038)), ('Eye_Shine_Small', (0.013, 0.013), M_SHINE, (inw + 0.035, -0.035)))):
         flat_piece(f'{nm}_{side}', head, HB, hit + tx*u + ty*v, half, m, 0.007 + 0.003*k)
-    flat_piece(f'Blush_{side}', head, HB, on_side(sx, -0.10, 1.50)[0], (0.085, 0.05), M_BLUSH, 0.003)
-    hn, _, _, _ = HB.find_nearest(Vector((sx*0.10, -0.66, 1.80))); flat_piece(f'Nostril_{side}', head, HB, hn, (0.020, 0.013), M_NOSTRIL, 0.003)
+    flat_piece(f'Blush_{side}', head, HB, on_side(sx, 0.0, 1.52)[0], (0.085, 0.05), M_BLUSH, 0.003)
+    hn, _, _, _ = HB.find_nearest(Vector((sx*0.10, -0.50, 1.82))); flat_piece(f'Nostril_{side}', head, HB, hn, (0.020, 0.013), M_NOSTRIL, 0.003)
     tube(f'Brow_{side}', [on_side(sx, y, z)[0] + on_side(sx, y, z)[1]*0.008 for y, z in ((0.03, 1.877), (-0.118, 1.93), (-0.29, 1.885))], 0.013, M_BROW).hide_render = True   # the blue brow arc
 # Mouth opening on the teacher's red line: from behind the eye (y -0.19, z 1.53), dipping to z 1.50, up to the snout tip (z 1.57)
-MOUTH = ((-0.194, 1.529), (-0.33, 1.508), (-0.464, 1.50), (-0.60, 1.525))
+MOUTH = ((-0.10, 1.535), (-0.22, 1.508), (-0.34, 1.50), (-0.45, 1.52))
 mp = [on_side(1, y, z) for y, z in MOUTH] + [HB.ray_cast(Vector((0, -4, 1.566)), Vector((0, 1, 0)))[:2]] + [on_side(-1, y, z) for y, z in reversed(MOUTH)]
 tube('Mouth', [h + n*0.006 for h, n in mp], 0.011, M_LINE)
 
 # ----------------------------------------------------------------------------- BEARD: spiky cream frill round the lower jaw and neck
-beard = fuse('Beard', [quad_ball('b_ring', (0, -0.12, 1.20), (0.60, 0.50, 0.17), parent=P_), quad_ball('b_chin', (0, -0.36, 1.22), (0.42, 0.30, 0.12), parent=P_)], M_CREAM, smooth=8); beard.parent = ROOT
+beard = fuse('Beard', [quad_ball('b_ring', (0, -0.12, 1.20), (0.60, 0.50, 0.17), parent=P_), quad_ball('b_chin', (0, -0.30, 1.22), (0.42, 0.28, 0.12), parent=P_)], M_CREAM, smooth=8); beard.parent = ROOT
 BB = tree_of(beard)
 k = 0
 for row, (z, ln, wd, n_) in enumerate(((1.10, 0.20, 0.10, 17), (1.19, 0.15, 0.085, 15))):      # two rows of soft jagged spikes
