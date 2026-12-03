@@ -174,7 +174,7 @@ bpy.context.view_layer.objects.active = hd
 b = hd.modifiers.new('b', 'BOOLEAN'); b.operation = 'INTERSECT'; b.object = cutter; b.solver = 'EXACT'
 bpy.ops.object.modifier_apply(modifier='b'); bpy.data.objects.remove(cutter)
 # fit onto the sculpted body: the model's head centre goes where the sculpted head was
-K = 0.88
+K = 0.88 * 1.2**(1/3)      # head volume +20% (teacher, 3 Dec): 6.3% bigger each way; body unchanged
 T = Vector((0, -0.14, 1.47)) - HC*K
 for v in hd.data.vertices: v.co = v.co*K + T
 EYES = {sx: (sum(p, Vector())/len(p)*K + T, max((q - sum(p, Vector())/len(p)).length for q in p)*K) for sx, p in eye_pts.items() if p}

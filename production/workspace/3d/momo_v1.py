@@ -98,7 +98,7 @@ parts = [ell('head', (0, -0.08, 1.44), (0.66, 0.58, 0.50)), ell('muzzle', (0, -0
          ell('chest', (0, -0.12, 0.90), (0.43, 0.40, 0.32)), ell('body', (0, 0.02, 0.54), (0.53, 0.52, 0.50)), ell('hips', (0, 0.06, 0.31), (0.60, 0.54, 0.31))]
 for sx in (-1, 1):
     parts += [ell(f'cheek{sx}', (sx*0.40, -0.20, 1.29), (0.31, 0.31, 0.23)), ell(f'haunch{sx}', (sx*0.42, 0.06, 0.33), (0.25, 0.31, 0.27)),
-              cone(f'ear{sx}', (sx*0.40, 0.02, 1.68), (sx*0.16, -0.02, 1.0), 0.60, 0.44, flat=0.62, tip=0.20),      # large, both pointing straight up      # rounded tip, leaning out: 60 degrees up from level
+              cone(f'ear{sx}', (sx*0.38, 0.02, 1.66), (sx*0.70, -0.02, 0.72), 0.54, 0.42, flat=0.62, tip=0.20),      # large, pointing outwards (teacher's blue linework)      # rounded tip, leaning out: 60 degrees up from level
               cone(f'cheekfluff{sx}a', (sx*0.60, -0.10, 1.30), (sx*1.0, 0.1, -0.35), 0.20, 0.12, flat=0.6),
               cone(f'cheekfluff{sx}b', (sx*0.60, -0.08, 1.42), (sx*1.0, 0.1, 0.05), 0.17, 0.10, flat=0.6)]
 body = fuse('momo_body', parts, BODY)
@@ -140,10 +140,10 @@ nose = ell('nose', nh + nn*0.012, (0.062, 0.045, 0.03), NOSEM, line=False, seg=2
 for side in (-1, 1): curve(f'smile{side}', [on_head(0, 1.30)[0] + Vector((0, -0.004, 0)), on_head(side*8, 1.255)[0] + Vector((0, -0.004, 0)), on_head(side*16, 1.285)[0] + Vector((0, -0.004, 0))], 0.008, LINE)
 curve('smile_mid', [on_head(0, 1.345)[0] + Vector((0, -0.004, 0)), on_head(0, 1.30)[0] + Vector((0, -0.004, 0))], 0.008, LINE)
 for sx in (-1, 1):   # pink inside the ears: a flat triangle lying on the ear (same idea as the flat eyes)
-    hit, n, _, _ = bvh.ray_cast(Vector((sx*0.49, -5, 1.90)), Vector((0, 1, 0)))
-    bpy.ops.mesh.primitive_circle_add(vertices=3, radius=0.21, fill_type='TRIFAN', location=hit); o = bpy.context.object; o.name = f'earin{sx}'
+    hit, n, _, _ = bvh.ray_cast(Vector((sx*0.585, -5, 1.875)), Vector((0, 1, 0)))      # the middle of the ear
+    bpy.ops.mesh.primitive_circle_add(vertices=3, radius=0.17, fill_type='TRIFAN', location=hit); o = bpy.context.object; o.name = f'earin{sx}'
     bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.mesh.subdivide(number_cuts=6); bpy.ops.object.mode_set(mode='OBJECT')
-    o.scale = (0.72, 1.0, 1.0); o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = n.to_track_quat('Z', 'Y') @ Quaternion((0, 0, 1), -sx*math.radians(9))
+    o.scale = (0.72, 1.0, 1.0); o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = n.to_track_quat('Z', 'Y') @ Quaternion((0, 0, 1), -sx*math.radians(44))
     o.data.materials.append(PINKM); NOLINE.objects.link(o); o.visible_shadow = False
     sw = o.modifiers.new('on_ear', 'SHRINKWRAP'); sw.target = body; sw.wrap_method = 'NEAREST_SURFACEPOINT'; sw.wrap_mode = 'ABOVE_SURFACE'; sw.offset = 0.004
 
