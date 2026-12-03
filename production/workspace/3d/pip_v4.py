@@ -184,6 +184,8 @@ print('EYES', {k: ([round(x, 2) for x in v[0]], round(v[1], 3)) for k, v in EYES
 parts = [
     hd,
     ell('neckfill', (0, -0.08, 1.12), (0.46, 0.42, 0.20)),
+    ell('forehead_fill', (0, -0.22, 1.56), (0.60, 0.47, 0.33)),      # fuller, rounder forehead and face front (teacher's blue outline, side view)
+    ell('snout_tip', (0, -0.69, 1.37), (0.15, 0.13, 0.10)),          # small nose nub a little further forward
     ell('chest', (0, -0.14, 0.88), (0.46, 0.42, 0.34)),
     ell('body', (0, 0.02, 0.54), (0.55, 0.55, 0.50)),
     ell('hips', (0, 0.06, 0.32), (0.62, 0.56, 0.32)),
@@ -191,7 +193,7 @@ parts = [
 for sx in (-1, 1):
     parts.append(ell(f'haunch{sx}', (sx*0.42, 0.10, 0.34), (0.24, 0.30, 0.27)))
 bpy.ops.object.select_all(action='DESELECT')
-body = fuse('pip_body', parts[1:] + [parts[0]], BODY, smooth=8)
+body = fuse('pip_body', parts[1:] + [parts[0]], BODY, smooth=14)
 me = body.data
 rp = me.attributes.new('rest_pos', 'FLOAT_VECTOR', 'POINT')
 for i_, v_ in enumerate(me.vertices): rp.data[i_].vector = v_.co
@@ -204,7 +206,7 @@ def on_head(az_deg, z, cy=-0.10):
 
 # ---------------- face: the model's own eyes (as glossy dark eyes), nose and whiskers ----------
 for sx, (cen, rad) in EYES.items():
-    hit, n, _, _ = bvh.find_nearest(cen); ES = 0.80
+    hit, n, _, _ = bvh.find_nearest(cen + Vector((0, -0.06, 0.0))); ES = 0.92      # bigger eyes, on the new fuller face
     # Flat eyes lying on the face (house style, same as Momo): white, a large coloured iris, dark pupil, two white
     # shines; no outline, no bulge. Each piece is its own flat object that hugs the head, so expressions are made
     # by moving, squashing or swapping flat pieces. The brow is separate too.
