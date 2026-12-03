@@ -320,6 +320,15 @@ const P4 = {
     cuts: { bowl: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#EAF6FF"/><rect x="-430" y="236" width="1460" height="94" fill="#D9B98E"/><path d="M-430 236 H1030" stroke="#A07A50" stroke-width="10"/>' + TF(300, 250, 1, bowl518(0.4, 260, { n: 0 })) + TF(300, -10, .56, goldfish518(0.4, { open: .6 })) + T(830, 60, '?', 360, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
     layers: [{ cut: 'bowl', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
     words: W2('BREATHE', 'UNDERWATER?', { s1: 150, s2: 124 }) },
+  // P5 EP19 added 3 Dec (the new Explained P5 EP19, the circulatory system: heart, blood vessels, blood; chip 'P5'): Basil big and surprised
+  // (basil_v2_surprised: his plain painting, no items), a saturated BRIGHT TANGERINE ORANGE burst (P5 EP18 before it is Momo on deep ocean
+  // blue), WHAT'S IT PUMPING? (the question, never the answer: nothing it carries named), the subject: a cartoon heart, the ORGAN (maroon,
+  // fist-sized, its blood vessels on top: never a love-heart symbol), on a pale pink panel, and a big ? (p5ep19ex/p5e19art.js)
+  p5ep19ex: { buddy: 'basil_v2_surprised', chip: 'P5',
+    bg: { c: ['#FFF0DC', '#FF8A00', '#7A3200'], at: [860, 430], rays: .22 },
+    cuts: { heart: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#FFF0F3"/>' + TF(300, 40, 1.55, heart519(0.4, 1, { still: 1 })) + T(830, 60, '?', 360, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'heart', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('WHAT\'S IT', 'PUMPING?', { s1: 136, s2: 150 }) },
 };
 const OUT = (ep) => `${ep}/thumb_buddy.jpg`, OLD = (ep) => `${ep}/thumb_ex.jpg`;
 // register each entry with thumb_v2.js under its folder name

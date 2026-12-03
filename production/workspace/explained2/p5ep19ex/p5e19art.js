@@ -181,7 +181,7 @@ function rideLung519(t, o = {}) { let s = `<rect width="1920" height="1080" fill
   s += `<rect x="-20" y="470" width="1960" height="610" fill="url(#e519Blood)"/>`;
   for (let i = 0; i < 12; i++) { const u = ((i / 12 + t * .12) % 1), x = u * 2200 - 140, y = 540 + 480 * hash(i, 84), r = 32 + 14 * hash(i, 85); s += `<ellipse cx="${n2(x)}" cy="${n2(y)}" rx="${n2(r)}" ry="${n2(r * .62)}" fill="#F04A60" stroke="#8E1428" stroke-width="5" opacity=".85"/>`; }
   const ox = clamp(o.ox || 0), co = clamp(o.co || 0);
-  s += carrow519(330, 160, 300, 330, 420, 560, OXC519, ox, 30) + carrow519(1560, 560, 1640, 330, 1580, 150, COC519, co, 30);
+  s += carrow519(330, 215, 300, 370, 420, 560, OXC519, ox, 30) + carrow519(1560, 560, 1640, 370, 1585, 225, COC519, co, 30);
   return s; }
 // at the heart: a dark red ground, the heart big and beating at the right; the blood vessel from the lungs comes in at its top
 function rideHeart519(t, o = {}) { let s = `<rect width="1920" height="1080" fill="#4A0E1E"/><g opacity=".22">${[...Array(7)].map((_, i) => `<circle cx="${n2(200 + 260 * i)}" cy="${n2(540 + 380 * Math.sin(i * 1.7))}" r="${n2(110 + 50 * hash(i, 86))}" fill="#C2475A"/>`).join("")}</g>`;
