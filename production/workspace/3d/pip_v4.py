@@ -184,8 +184,9 @@ print('EYES', {k: ([round(x, 2) for x in v[0]], round(v[1], 3)) for k, v in EYES
 parts = [
     hd,
     ell('neckfill', (0, -0.08, 1.12), (0.46, 0.42, 0.20)),
-    ell('forehead_fill', (0, -0.22, 1.56), (0.60, 0.47, 0.33)),      # fuller, rounder forehead and face front (teacher's blue outline, side view)
-    ell('snout_tip', (0, -0.69, 1.37), (0.15, 0.13, 0.10)),          # small nose nub a little further forward
+    # Forehead: fitted to the teacher's blue line (side view), measured at 156 px per unit: the profile runs through
+    # (y -0.04, z 1.86), (-0.34, 1.79), (-0.55, 1.59) and meets the nose at (-0.63, 1.37): one smooth convex arc.
+    ell('forehead_fill', (0, -0.04, 1.37), (0.60, 0.59, 0.49)),
     ell('chest', (0, -0.14, 0.88), (0.46, 0.42, 0.34)),
     ell('body', (0, 0.02, 0.54), (0.55, 0.55, 0.50)),
     ell('hips', (0, 0.06, 0.32), (0.62, 0.56, 0.32)),
@@ -193,7 +194,7 @@ parts = [
 for sx in (-1, 1):
     parts.append(ell(f'haunch{sx}', (sx*0.42, 0.10, 0.34), (0.24, 0.30, 0.27)))
 bpy.ops.object.select_all(action='DESELECT')
-body = fuse('pip_body', parts[1:] + [parts[0]], BODY, smooth=14)
+body = fuse('pip_body', parts[1:] + [parts[0]], BODY, smooth=10)
 me = body.data
 rp = me.attributes.new('rest_pos', 'FLOAT_VECTOR', 'POINT')
 for i_, v_ in enumerate(me.vertices): rp.data[i_].vector = v_.co
@@ -206,7 +207,8 @@ def on_head(az_deg, z, cy=-0.10):
 
 # ---------------- face: the model's own eyes (as glossy dark eyes), nose and whiskers ----------
 for sx, (cen, rad) in EYES.items():
-    hit, n, _, _ = bvh.find_nearest(cen + Vector((0, -0.06, 0.0))); ES = 0.92      # bigger eyes, on the new fuller face
+    # Eye position: the teacher's blue circle (side view) = y -0.32, z 1.46, on the side of the head
+    hit, n, _, _ = bvh.ray_cast(Vector((sx*3.0, -0.32, 1.46)), Vector((-sx, 0, 0))); ES = 0.80
     # Flat eyes lying on the face (house style, same as Momo): white, a large coloured iris, dark pupil, two white
     # shines; no outline, no bulge. Each piece is its own flat object that hugs the head, so expressions are made
     # by moving, squashing or swapping flat pieces. The brow is separate too.
@@ -214,7 +216,7 @@ for sx, (cen, rad) in EYES.items():
     for k, (nm, half, m, (u, v)) in enumerate((('eye', (0.165, 0.175), WHITE_EYE, (0, 0)), ('iris', (0.125, 0.135), IRIS, (inw, -0.012*ES)), ('pupil', (0.070, 0.078), PUPIL, (inw, -0.012*ES)),
                                               ('shine', (0.040, 0.040), SHINE, (inw - 0.045*ES, 0.050*ES)), ('shineb', (0.018, 0.018), SHINE, (inw + 0.05*ES, -0.06*ES)))):
         o = ell(f'{nm}{sx}', hit + tx*u + ty*v, (half[0]*ES, half[1]*ES, 0.002), m, line=False, seg=32); o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = q
-        sw = o.modifiers.new('on_face', 'SHRINKWRAP'); sw.target = body; sw.wrap_method = 'NEAREST_SURFACEPOINT'; sw.wrap_mode = 'ABOVE_SURFACE'; sw.offset = 0.003 + 0.002*k
+        sw = o.modifiers.new('on_face', 'SHRINKWRAP'); sw.target = body; sw.wrap_method = 'NEAREST_SURFACEPOINT'; sw.wrap_mode = 'ABOVE_SURFACE'; sw.offset = 0.006 + 0.004*k
         o.visible_shadow = False
     bc = bpy.data.curves.new(f'brow{sx}', 'CURVE'); bc.dimensions = '3D'; bc.bevel_depth = 0.016*ES; bc.bevel_resolution = 2; bsp = bc.splines.new('BEZIER'); bsp.bezier_points.add(2)
     for bp, (u, v) in zip(bsp.bezier_points, ((-0.13, 0.235), (0.0, 0.275), (0.13, 0.245))):
