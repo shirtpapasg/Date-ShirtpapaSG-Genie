@@ -1,0 +1,9 @@
+p5ep12_ex.mp4 300.966667 s
+    I:         -16.1 LUFS
+decode check:
+decode errors: 0
+    Peak:       -3.7 dBFS
+1920,1080,60/1,18058
+FINISHED
+true peak (ebur128 peak=true):     Peak:       -3.7 dBFS
+1920,1080,60/1,18058

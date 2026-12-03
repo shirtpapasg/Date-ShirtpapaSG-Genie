@@ -257,6 +257,15 @@ const P4 = {
     cuts: { towel: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#FFF3DC"/>' + TF(130, 310, .95, stool511() + TF(0, -250, 1, towelTower511(0.4, { puddle: .9 })) + fallDrop511(-112, -246, 230, .35, 10) + fallDrop511(108, -246, 230, .7, 10)) + '<path d="M420 -300 H760" stroke="#A98A4A" stroke-width="22" stroke-linecap="round"/>' + TF(590, -290, .85, shirt511(0.4, { wet: 1 })) + T(880, 60, '?', 300, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
     layers: [{ cut: 'towel', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
     words: W2('WHERE DID', 'IT GO?', { s1: 128, s2: 176 }) },
+  // P5 EP12 added 3 Dec (the new Explained P5 EP12, the water cycle; chip 'P5'): Momo big and surprised (momo_v2_surprised: her plain
+  // painting, no items), a saturated SUNSET-ORANGE burst (P5 EP11 before it is Pip on hot pink), WHERE WAS IT? (the question, never the answer:
+  // nothing about evaporation, clouds or the sea), the subject: a grey rain cloud with rain falling and one big clear raindrop with its glint
+  // under it, and a big ? (p5ep12ex/p5e12art.js)
+  p5ep12ex: { buddy: 'momo_v2_surprised', chip: 'P5',
+    bg: { c: ['#FFF0DC', '#FF7A1A', '#7A2E04'], at: [860, 430], rays: .22 },
+    cuts: { drop: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#DDF0FC"/>' + [...Array(11)].map((_, i) => '<path d="M' + (-90 + i * 52) + ' ' + (-10 + (i % 3) * 46) + ' l-16 60" stroke="#3E83B5" stroke-width="11" stroke-linecap="round"/>').join('') + cloud512(0, 170, -120, 320, { grey: 1 }) + bigDrop512(170, 168, 150) + T(760, 100, '?', 380, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'drop', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('WHERE', 'WAS IT?', { s1: 150, s2: 168 }) },
 };
 const OUT = (ep) => `${ep}/thumb_buddy.jpg`, OLD = (ep) => `${ep}/thumb_ex.jpg`;
 // register each entry with thumb_v2.js under its folder name
