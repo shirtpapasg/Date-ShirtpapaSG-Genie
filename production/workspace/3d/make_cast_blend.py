@@ -35,7 +35,7 @@ C = bpy.data.objects.new('Camera', cam); S.collection.objects.link(C); S.camera 
 C.location = (0, -20, 1.0); C.rotation_euler = (math.pi/2, 0, 0)
 S.render.engine = 'CYCLES'; S.cycles.samples = 32; S.cycles.use_denoising = True
 S.render.resolution_x = 1920; S.render.resolution_y = 1080; S.view_settings.view_transform = 'Standard'
-S.render.use_freestyle = False; S.render.line_thickness_mode = 'ABSOLUTE'; S.render.line_thickness = 2.0
+S.render.use_freestyle = False; S.render.line_thickness_mode = 'ABSOLUTE'; S.render.line_thickness = 1.7
 ls = S.view_layers[0].freestyle_settings.linesets[0]; ls.select_by_visibility = True; ls.select_crease = False; ls.select_silhouette = True
 ls.linestyle = ls.linestyle or bpy.data.linestyles.new('line'); ls.linestyle.color = (0.12, 0.13, 0.18)
 bpy.ops.file.pack_all()

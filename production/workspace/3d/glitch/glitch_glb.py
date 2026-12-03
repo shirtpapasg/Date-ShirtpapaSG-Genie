@@ -281,6 +281,8 @@ LINE_RGB = tuple(int(255*(c**(1/2.2))) for c in hexc('#1f2a44')[:3])
 idm = bpy.data.materials.new('part_id'); idm.use_nodes = True; _nt = idm.node_tree; _nt.nodes.clear()
 _o = _nt.nodes.new('ShaderNodeOutputMaterial'); _e = _nt.nodes.new('ShaderNodeEmission'); _i = _nt.nodes.new('ShaderNodeObjectInfo')
 _nt.links.new(_i.outputs['Color'], _e.inputs['Color']); _nt.links.new(_e.outputs[0], _o.inputs['Surface'])
+KEEP_PASSES = False
+LINE_PX = 1.7      # house outline: 1.7 px for every character (at 1080p)
 def part_key(o):
     n = o.name.split('.')[0]
     if n in ('eye', 'glint', 'brow', 'smile'): return 'screen'            # no lines round the painted face
@@ -312,12 +314,17 @@ def render_lined(path, px):
     edge = np.zeros(lab.shape, bool)
     edge[:-1, :] |= lab[:-1, :] != lab[1:, :]; edge[1:, :] |= lab[:-1, :] != lab[1:, :]
     edge[:, :-1] |= lab[:, :-1] != lab[:, 1:]; edge[:, 1:] |= lab[:, :-1] != lab[:, 1:]
-    m = Image.fromarray((edge*255).astype('uint8')).filter(ImageFilter.MaxFilter(2*max(1, round(px)) + 1))
-    m = m.filter(ImageFilter.GaussianBlur(0.8)).resize((idp.shape[1]//2, idp.shape[0]//2), Image.LANCZOS)
+    # the raw edge is 2 px wide at double size (= 1 px); widen in 1 px steps and blend two widths to hit px exactly
+    e0 = Image.fromarray((edge*255).astype('uint8')); w2 = max(2.0, 2*px); lo = int(w2//2)*2; f = (w2 - lo)/2
+    wide = lambda n: e0 if n <= 2 else e0.filter(ImageFilter.MaxFilter(n - 1))
+    m = Image.blend(wide(lo), wide(lo + 2), f) if f > 0 else wide(lo)
+    m = m.filter(ImageFilter.GaussianBlur(0.5)).resize((idp.shape[1]//2, idp.shape[0]//2), Image.LANCZOS)
     im = Image.open(path).convert('RGBA'); line = Image.new('RGBA', im.size, LINE_RGB + (255,))
+    if KEEP_PASSES: im.save(path[:-4] + '_beauty.png')      # so the line width can be changed later without re-rendering
     out = Image.composite(line, im, m)
     out.putalpha(Image.fromarray(np.maximum(np.array(im)[..., 3], np.array(m))))
-    out.save(path); os.remove(path[:-4] + '_id.png')
+    out.save(path)
+    if not KEEP_PASSES: os.remove(path[:-4] + '_id.png')
 
 if MODE == 'turn':
     S.cycles.samples = int(a[3]) if len(a) > 3 else 24
@@ -326,7 +333,7 @@ if MODE == 'turn':
     S.render.resolution_x = S.render.resolution_y = 640
     for nm, d in (('front', (0, -1, 0)), ('three_quarter', (0.57, -0.82, 0)), ('side', (1, 0, 0)), ('back', (0, 1, 0))):
         C.location = Vector((0, 0, 1.0)) + Vector(d)*10; C.rotation_euler = (-Vector(d)).to_track_quat('-Z', 'Y').to_euler()
-        render_lined(f'{OUT}/glitch_{nm}.png', 1.8)
+        render_lined(f'{OUT}/glitch_{nm}.png', LINE_PX)
 else:   # the surprise: GLITCH says hello (4 s loop-ish clip, 60 fps)
     F0, F1, W, H = int(a[3]), int(a[4]), int(a[5]), int(a[6]); S.cycles.samples = int(a[7]) if len(a) > 7 else 10
     FPS = 60
@@ -338,7 +345,7 @@ else:   # the surprise: GLITCH says hello (4 s loop-ish clip, 60 fps)
     bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=30)
     fl = new_obj('floor', bm, []); fl.is_shadow_catcher = True
     S.render.film_transparent = False; S.render.resolution_x = W; S.render.resolution_y = H
-    S.render.use_persistent_data = False; tag_parts()
+    S.render.use_persistent_data = False; tag_parts(); KEEP_PASSES = True
     cam.type = 'PERSP'; cam.lens = 50
     for f in range(F0, F1 + 1):
         t = (f - 1)/FPS; pose(t)
@@ -346,5 +353,5 @@ else:   # the surprise: GLITCH says hello (4 s loop-ish clip, 60 fps)
         d = Vector((math.sin(az), -math.cos(az), 0.13)).normalized()
         tgt = Vector((0, 0, 1.02)); C.location = tgt + d*(6.2 - 0.4*math.sin(math.pi*t/4))
         C.rotation_euler = (-d).to_track_quat('-Z', 'Y').to_euler()
-        S.frame_set(f); render_lined(f'{OUT}/f_{f:04d}.png', 3.0*H/1080)
+        S.frame_set(f); render_lined(f'{OUT}/f_{f:04d}.png', LINE_PX*H/1080)
 print('DONE')

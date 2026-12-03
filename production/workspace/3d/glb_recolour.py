@@ -196,7 +196,7 @@ cam = bpy.data.cameras.new('cam'); cam.type = 'ORTHO'; cam.ortho_scale = max(dim
 C = bpy.data.objects.new('cam', cam); S.collection.objects.link(C); S.camera = C
 S.render.engine = 'CYCLES'; S.cycles.device = 'CPU'; S.cycles.samples = SAMPLES; S.cycles.use_denoising = True
 S.render.film_transparent = True; S.view_settings.view_transform = 'Standard'
-S.render.use_freestyle = True; S.render.line_thickness_mode = 'ABSOLUTE'; S.render.line_thickness = 2.2
+S.render.use_freestyle = True; S.render.line_thickness_mode = 'ABSOLUTE'; S.render.line_thickness = 1.7
 ls = S.view_layers[0].freestyle_settings.linesets[0]
 ls.select_by_visibility = True; ls.select_crease = False; ls.select_border = False; ls.select_silhouette = True
 ls.linestyle = ls.linestyle or bpy.data.linestyles.new('line'); ls.linestyle.color = hexc('#3d4257' if WHO == 'pip' else '#3a2420')[:3]

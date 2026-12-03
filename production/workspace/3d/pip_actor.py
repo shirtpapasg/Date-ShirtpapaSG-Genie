@@ -138,6 +138,7 @@ g.data.materials.append(mat('ground', (0.55, 0.72, 0.50), 0.9)); noline.objects.
 cam = D['cam']; cam.data.type = 'PERSP'; cam.data.lens = 75
 cam.location = (-3.3, -10.2, 1.55); cam.rotation_euler = (Vector((-0.15, 0.3, 1.22)) - Vector(cam.location)).to_track_quat('-Z', 'Y').to_euler()
 S.cycles.samples = SAMPLES; S.render.fps = 60
+S.render.line_thickness_mode = 'ABSOLUTE'; S.render.line_thickness = 1.7      # house outline: 1.7 px for every character
 
 if MODE == 'sheet':     # five stills that prove each control
     S.render.resolution_x = 700; S.render.resolution_y = 700

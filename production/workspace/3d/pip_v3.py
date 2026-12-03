@@ -261,7 +261,7 @@ C.location = (0, -10, 1.08); C.rotation_euler = (math.pi/2, 0, 0)
 
 S.render.engine = 'CYCLES'; S.cycles.device = 'CPU'; S.cycles.samples = SAMPLES; S.cycles.use_denoising = True
 S.render.film_transparent = True; S.view_settings.view_transform = 'Standard'
-S.render.use_freestyle = True; S.render.line_thickness_mode = 'ABSOLUTE'; S.render.line_thickness = 2.4
+S.render.use_freestyle = True; S.render.line_thickness_mode = 'ABSOLUTE'; S.render.line_thickness = 1.7
 ls = S.view_layers[0].freestyle_settings.linesets[0]
 ls.select_by_visibility = True; ls.select_crease = False; ls.select_border = True; ls.select_silhouette = True
 ls.select_by_collection = True; ls.collection = NOLINE; ls.collection_negation = 'EXCLUSIVE'
