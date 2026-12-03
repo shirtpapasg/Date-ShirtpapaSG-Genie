@@ -161,3 +161,18 @@ check's output), the ffprobe line. Copied from the vault's `Reference/Explained-
    never an 'NB' entry), and spelling list 18 = the five key words right after list 17, with Heart's clips for the three new pairs; npm test: only
    208 / 642 / 645 may fail; the PR is opened after the upload and is NOT merged here (the brief: it merges after #333, on 16 Dec; the
    checklist's "the PR is merged once npm test shows no new failures" is left to that merge); the website never deployed.
+
+## Result
+4:39 (279.33 s, 1920x1080, **60 fps**, 16760 frames), 62 staged shots, 2 camera moves, three renders (the last is the upload). Uploaded as
+**YOfStnn1MbY** (https://youtu.be/YOfStnn1MbY), **SCHEDULED**: read back after the upload (`qa/readback.txt`): privacyStatus private, publishAt
+**2026-12-16T01:30:00Z** (public then; EP17 goes public 2026-12-15T01:30Z), madeForKids true; the buddy thumbnail set (Momo, deep ocean blue,
+BREATHE UNDERWATER?, chip P5); title 100 characters. Playlists (`--check` first, then read back): PLNNQRWTNOoB8 "TheOneApp, Explained · Primary
+5" at position **25** (26 items) and PLPfEuT7l4KjI "TheOneApp, Explained" at position **136** (137 items) (0-based), both right after the new
+P5 EP17 1q5LMMAw6Ug (24 / 135), at the end, once each; no other video moved. Chapters in the description (0:00, 0:24, 1:03, 1:39, 2:12, 2:57,
+3:37, 3:56); `apply_chapters.py --only YOfStnn1MbY`: 0 of 0 would change, so no `--apply` (`qa/apply_chapters.txt`).
+TheOneApp **PR #334** (https://github.com/shirtpapasg/TheOneApp/pull/334), branch `p5-18-respiratory-fish-explained` STACKED on #333
+(`p5-17-respiratory-exhaled-explained`, its history untouched): one commit 63b741e, a new no. 18 entry right after no. 17 on the Respiratory
+System shelf (the shelf reads 16, 17, 18; nine moments, keys O.respCirc, CH.respCirc, mix:respcirc:56, lab:p5-4-2a, lab:p5-4-3; M-26 and M-27 do
+not fit this episode, so they are left out) and spelling list 18 (five pairs; 6 new Heart clips appended to spell.pack, 19,029,804 -> 19,102,233
+bytes, 1139 clips). npm test 654: 651 pass; only 208 / 642 / 645 fail (616 passes). OPEN, not merged here (merge after #333, on 16 Dec). The
+shared checkout left clean, detached at 1dc5ebe as found; the lock released only after. The final mp4 stays in RAM: `/dev/shm/p5ep18ex/p5ep18_ex.mp4`.
