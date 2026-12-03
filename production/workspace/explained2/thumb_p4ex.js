@@ -275,6 +275,15 @@ const P4 = {
     cuts: { tap: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#E8F6FB"/><rect x="-430" y="150" width="1460" height="180" fill="#DCE3EA"/><path d="M-430 150 H1030" stroke="#AEB9C4" stroke-width="8"/>' + TF(280, 250, 2.1, sink513(0.4, { run: 1, swirl: 1 })) + T(880, 60, '?', 360, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
     layers: [{ cut: 'tap', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
     words: W2('DOES IT', 'MATTER?', { s1: 140, s2: 168 }) },
+  // P5 EP14 added 3 Dec (the new Explained P5 EP14, plant transport: water-carrying tubes; chip 'P5'): Pip big and surprised (his plain
+  // painting, no goggles: the page's noitems.js), a saturated LIME-GREEN burst (P5 EP13 before it is Basil on turquoise), HOW DOES IT CLIMB?
+  // (the question, never the answer: nothing about tubes), the subject: a celery stalk standing in a glass of blue water (its leaves still
+  // plain green), and a big ? (p5ep14ex/p5e14art.js)
+  p5ep14ex: { buddy: 'pip', chip: 'P5',
+    bg: { c: ['#F4FFE0', '#7BE01A', '#2E5A04'], at: [860, 430], rays: .22 },
+    cuts: { celery: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#F3FAEC"/><rect x="-430" y="170" width="1460" height="160" fill="#E6D3B4"/><path d="M-430 170 H1030" stroke="#B89A6E" stroke-width="8"/>' + TF(280, 200, 1.3, celeryGlass514(0, { col: "blue", h: 270 })) + T(860, 60, '?', 360, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'celery', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('HOW DOES', 'IT CLIMB?', { s1: 132, s2: 168 }) },
 };
 const OUT = (ep) => `${ep}/thumb_buddy.jpg`, OLD = (ep) => `${ep}/thumb_ex.jpg`;
 // register each entry with thumb_v2.js under its folder name
