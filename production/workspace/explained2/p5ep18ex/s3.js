@@ -19,14 +19,14 @@ function shotColumns(t, o = {}) { const s = softGround("#FFF6E4", "#FFFFFF", 281
   return s + chipA(t, MK("sside") - .1, 960, 100, "SIDE BY SIDE", 46, P.sun) + chipA(t, MK("splant") - .1, COLX[0], 960, "A PLANT", 50, "#fff", "#3E9A3A")
     + chipA(t, MK("sfish") - .1, COLX[1], 960, "A FISH", 50, "#fff", "#E8650F") + chipA(t, MK("syou") - .1, COLX[2], 960, "YOU", 50, "#fff", "#2F6FD6"); }
 // 29: the PART row in three round panels on a deep navy ground (never the cream look of 28): TINY OPENINGS | GILLS | LUNGS (pops)
-const PRY = 520, PRR = 250;
+const PRY = 560, PRR = 215, PX = [330, 800, 1270];   /* this shot keeps the shelf on screen (LUNGS lands on it): the row sits left of the shelf corner */
 function shotParts(t, o = {}) { const s = softGround("#1E2A5A", "#2E3E7E", 291)
-    + roundPanel(COLX[0], PRY, PRR, TF(COLX[0] - 960 * .42, PRY - 540 * .42, .42, leafSurf518(t, {})), "#6FBF4A", "pa518")
-    + roundPanel(COLX[1], PRY, PRR, `<rect x="${COLX[1] - PRR}" y="${PRY - PRR}" width="${2 * PRR}" height="${2 * PRR}" fill="#BFE6E0"/>` + TF(COLX[1] - 44 * 2.1, PRY + 10, 2.1, goldfish518(t, { cut: 1 })), "#BFE6E0", "pb518")
-    + roundPanel(COLX[2], PRY, PRR, `<rect x="${COLX[2] - PRR}" y="${PRY - PRR}" width="${2 * PRR}" height="${2 * PRR}" fill="#FFF0F3"/>` + TF(COLX[2], PRY + 270 * 1.05, 1.05, resp516(t, { lit: { lungs: 1 }, dim: .5 })), "#FFF0F3", "pc518");
+    + roundPanel(PX[0], PRY, PRR, TF(PX[0] - 960 * .42, PRY - 540 * .42, .42, leafSurf518(t, {})), "#6FBF4A", "pa518")
+    + roundPanel(PX[1], PRY, PRR, `<rect x="${PX[1] - PRR}" y="${PRY - PRR}" width="${2 * PRR}" height="${2 * PRR}" fill="#BFE6E0"/>` + TF(PX[1] - 44 * 2.1, PRY + 10, 2.1, goldfish518(t, { cut: 1 })), "#BFE6E0", "pb518")
+    + roundPanel(PX[2], PRY, PRR, `<rect x="${PX[2] - PRR}" y="${PRY - PRR}" width="${2 * PRR}" height="${2 * PRR}" fill="#FFF0F3"/>` + TF(PX[2], PRY + 270 * 1.05, 1.05, resp516(t, { lit: { lungs: 1 }, dim: .5 })), "#FFF0F3", "pc518");
   if (o.bare) return s;
-  return s + chipA(t, MK("sto") - .1, COLX[0], 860, "TINY OPENINGS", 44, "#fff", "#3E9A3A") + chipA(t, MK("sgills") - .1, COLX[1], 860, "GILLS", 50, "#fff", "#B5162E")
-    + chipA(t, SCN.side.t0, COLX[0], 170, "PLANT", 40, P.sun) + chipA(t, SCN.side.t0, COLX[1], 170, "FISH", 40, P.sun) + chipA(t, SCN.side.t0, COLX[2] - 60, 170, "YOU", 40, P.sun); }
+  return s + chipA(t, MK("sto") - .1, PX[0], 850, "TINY OPENINGS", 44, "#fff", "#3E9A3A") + chipA(t, MK("sgills") - .1, PX[1], 850, "GILLS", 50, "#fff", "#B5162E")
+    + chipA(t, SCN.side.t0, PX[0], 290, "PLANT", 40, P.sun) + chipA(t, SCN.side.t0, PX[1], 290, "FISH", 40, P.sun) + chipA(t, SCN.side.t0, PX[2], 290, "YOU", 40, P.sun); }
 // 30: ALL THREE on a mint ground: each takes in oxygen (a green arrow in) and gives out carbon dioxide (a purple arrow out); words, no dots
 function shotAllThree(t) { const a = clamp((t - MK("soxy") + .2) / .5), b = clamp((t - MK("sco2") + .2) / .5);
   return softGround("#DFF5EA", "#FFFFFF", 301) + TF(COLX[0], 600, .9, leafPic518(1)) + TF(COLX[1], 600, .62, goldfish518(t, {})) + TF(COLX[2], 820, .42, resp516(t, {}))
@@ -47,9 +47,9 @@ function shotWaterAir(t) { return `<rect width="960" height="1080" fill="url(#e5
     + chipA(t, SCN.side.t0, 480, 120, "WATER", 50, "#fff", "#2F5F88") + chipA(t, SCN.side.t0, 1380, 120, "AIR", 50, "#fff", "#2F6FD6")
     + chipA(t, MK("swater") - .1, 480, 900, "OXYGEN FROM THE WATER", 38, "#fff", OXC518) + chipA(t, MK("sair") - .1, 1440, 240, "OXYGEN FROM THE AIR", 38, "#fff", OXC518); }
 const SH_SIDE = () => [
-  { t0: SCN.side.t0, kind: "INS", subj: ["three-columns"], scene: "side", label: "INSERT: side by side: three columns: A PLANT (a leaf) | A FISH (a goldfish) | YOU (the body outline)", away: 1, render: (t) => shotColumns(t) + HUD(t) },
-  { t0: gapCut("s101", "s102"), kind: "INS", subj: ["three-parts"], scene: "side", label: "INSERT: the parts in three round panels: TINY OPENINGS (the leaf surface) | GILLS (the cut-away) | LUNGS (pops)", away: 1, render: (t) => shotParts(t) + HUD(t) },
-  { t0: kwCut("s102", "s103", "kwlungs"), kind: "INS", subj: ["all-three"], scene: "side", label: "INSERT: ALL THREE: each takes in oxygen (a green arrow in) and gives out carbon dioxide (a purple arrow out): TAKE IN OXYGEN, GIVE OUT CARBON DIOXIDE", away: 1, render: (t) => shotAllThree(t) + HUD(t) },
+  { t0: SCN.side.t0, kind: "INS", subj: ["three-columns"], scene: "side", label: "INSERT: side by side: three columns: A PLANT (a leaf) | A FISH (a goldfish) | YOU (the body outline)", render: (t) => shotColumns(t) + HUD(t) },
+  { t0: gapCut("s101", "s102"), kind: "INS", subj: ["three-parts"], scene: "side", label: "INSERT: the parts in three round panels: TINY OPENINGS (the leaf surface) | GILLS (the cut-away) | LUNGS (pops)", render: (t) => shotParts(t) + HUD(t) },
+  { t0: kwCut("s102", "s103", "kwlungs"), kind: "INS", subj: ["all-three"], scene: "side", away: 1, label: "INSERT: ALL THREE: each takes in oxygen (a green arrow in) and gives out carbon dioxide (a purple arrow out): TAKE IN OXYGEN, GIVE OUT CARBON DIOXIDE", render: (t) => shotAllThree(t) + HUD(t) },
   { t0: gapCut("m101", "s104"), kind: "CU", subj: ["basil", "parts"], scene: "side", label: "CLOSE-UP: Basil: Different parts. Same job. Noted. (the three parts beside him: SAME JOB)", render: (t) => shotBasilJob(t) + HUD(t) },
   { t0: gapCut("s104", "s105"), kind: "INS", subj: ["water-air"], scene: "side", label: "INSERT: WATER | AIR: a goldfish in water, the body outline in the air: OXYGEN FROM THE WATER | OXYGEN FROM THE AIR", away: 1, render: (t) => shotWaterAir(t) + HUD(t) },
 ];
@@ -197,7 +197,7 @@ const confettiBurst = (t, t0) => { if (t < t0) return ""; let s = ""; for (let i
    Each pops where the shot keeps a space free (o.at), never over a face, never in the shelf corner, with the chime. No key word in the cold
    open, the pick or the payoff. */
 [["TINY OPENINGS", "kwto", { at: [960, 970], size: 66 }], ["CARBON DIOXIDE", "kwco2", { at: [1490, 900], size: 60 }], ["GILLS", "kwgills", { at: [1520, 860], size: 84 }],
- ["DISSOLVED OXYGEN", "kwdo", { at: [960, 300], size: 60 }], ["LUNGS", "kwlungs", { at: [COLX[2], 900], size: 80 }]]
+ ["DISSOLVED OXYGEN", "kwdo", { at: [960, 300], size: 60 }], ["LUNGS", "kwlungs", { at: [PX[2], 870], size: 80 }]]
   .forEach(([w, mk, o], i) => KW.push({ w, t: MK(mk) - .05, big: 1, from: o.at, i, o, tl: MK(mk) - .05 + KWHOLD + .5 }));
 KWLINE.push("hk_tiny_openings", "hk_carbon_dioxide", "hk_gills", "hk_dissolved_oxygen", "hk_lungs");   // KWLINE[i] = the read-along line of KW[i] (the pop order); lib.js stands the pills in the order Heart reads them
 window.KWRC = { y0: 230, gap: 118, max: 1.5 };
