@@ -125,4 +125,5 @@ S.render.resolution_x = 800; S.render.resolution_y = 800
 for nm, d in (('front', (0, -1, 0)), ('three_quarter', (0.57, -0.82, 0)), ('side', (1, 0, 0)), ('back', (0, 1, 0))):
     C.location = Vector((0, 0, 1.0)) + Vector(d)*10; C.rotation_euler = (-Vector(d)).to_track_quat('-Z', 'Y').to_euler()
     S.render.filepath = f'{OUT}/{WHO}_{nm}.png'; bpy.ops.render.render(write_still=True)
+bpy.ops.wm.save_as_mainfile(filepath=f'{OUT}/{WHO}_glb.blend')
 print('DONE')
