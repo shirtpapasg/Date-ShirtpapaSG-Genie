@@ -158,4 +158,12 @@ Evidence: RAM `/dev/shm/p5ep08ex/` (`sh1/`, `sh2/` stills every 2 s before the r
    only the three main failures; the website never deployed; the PR is not merged here (merged after #323, on 6 Dec).
 
 ## Result
-RESULT_HERE
+5:09 (308.87 s, 1920x1080, **60 fps**, 18532 frames), 69 staged shots, 2 camera moves. Uploaded as **UtFHjl2RB_k** (https://youtu.be/UtFHjl2RB_k),
+**SCHEDULED**: read back after the upload (`qa/readback.txt`): privacyStatus private, publishAt **2026-12-06T01:30:00Z** (public then; EP7 v2
+goes public 2026-12-05T01:30Z), madeForKids true; the buddy thumbnail (Pip, coral red, WHERE DID THEY GO?, chip P5). Playlists (`--check` first,
+then read back): PLNNQRWTNOoB8 "TheOneApp, Explained · Primary 5" at position **15** and PLPfEuT7l4KjI "TheOneApp, Explained" at position **126**
+(0-based), both right after the new P5 EP7 v2 Wiam5-ox6OY (14 / 125), at the end; no other video moved. Chapters in the description (0:00, 0:24,
+1:07, 1:49, 2:31, 3:09, 3:53, 4:23); `apply_chapters.py --only UtFHjl2RB_k`: 0 of 0 (as EP4-EP7). TheOneApp **PR #324**
+(https://github.com/shirtpapasg/TheOneApp/pull/324), branch `p5-8-competition-explained` STACKED on #323 (`p5-7-flower-story-explained`): comb 8
++ two new Heart sentence clips (3783bdd), the new no. 8 between 7 and 9 (1dc5ebe); npm test 654: 651 pass, 208 / 642 / 645 fail (as on #323):
+OPEN, not merged here (merged after #323, on 6 Dec). The final mp4 stays in RAM: `/dev/shm/p5ep08ex/p5ep08_ex.mp4`.
