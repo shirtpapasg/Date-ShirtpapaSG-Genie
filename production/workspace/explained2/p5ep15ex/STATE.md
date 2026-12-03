@@ -154,4 +154,15 @@ the upload. All 19 PASS.
    the upload, never merged here (merged after #330, on 13 Dec); the website never deployed.
 
 ## Result
-**Rendered and checked; the upload follows this checkpoint.** 5:04 (304.25 s, 1920x1080, 60 fps, 18255 frames), 68 staged shots, 2 camera moves.
+5:04 (304.25 s, 1920x1080, **60 fps**, 18255 frames), 68 staged shots, 2 camera moves, one render. Uploaded as **7yF3D6EaH-0** (https://youtu.be/7yF3D6EaH-0),
+**SCHEDULED**: read back after the upload (`qa/readback.txt`): privacyStatus private, publishAt **2026-12-13T01:30:00Z** (public then; EP14 goes
+public 2026-12-12T01:30Z), madeForKids true; the buddy thumbnail set (Momo, golden yellow, WHY SO BIG?, chip P5). Playlists (`--check` first,
+then read back): PLNNQRWTNOoB8 "TheOneApp, Explained · Primary 5" at position **22** (23 items) and PLPfEuT7l4KjI "TheOneApp, Explained" at
+position **133** (134 items) (0-based), both right after the new P5 EP14 dsPk_46l_Po (21 / 132), at the end, once each; no other video moved.
+Chapters in the description (0:00, 0:22, 1:03, 1:40, 2:16, 3:06, 3:52, 4:22); `apply_chapters.py --only 7yF3D6EaH-0`: 0 of 0 would change (as
+EP4-EP14), so no `--apply`.
+TheOneApp **PR #331** (https://github.com/shirtpapasg/TheOneApp/pull/331), branch `p5-15-food-tubes-explained` STACKED on #330
+(`p5-14-water-tubes-explained`, its history untouched): spelling list 15 + Heart's 8 new clips (9473277) and the new no. 15 entry on the Plant
+Transport System shelf between no. 14 and no. 16 (d12e5bb; the P5 shelves read Reproduction 1-8 | Water 9-13 | Plant Transport System 14, 15 |
+Respiratory System 16); npm test 654: 651 pass, 208 / 642 / 645 fail (as on #323-#330): OPEN, not merged here (merge after #330, on 13 Dec). The
+shared checkout left clean, detached at 1dc5ebe as found. The final mp4 stays in RAM: `/dev/shm/p5ep15ex/p5ep15_ex.mp4`.
