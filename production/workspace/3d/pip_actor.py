@@ -123,11 +123,16 @@ def hop(f, height, squash=1.0):
 
 # ---------------- stage ----------------
 S.render.film_transparent = False
-bg = S.world.node_tree.nodes['Background']; bg.inputs['Color'].default_value = (0.80, 0.90, 1.0, 1); bg.inputs['Strength'].default_value = 0.7
+bg = S.world.node_tree.nodes['Background']; bg.inputs['Color'].default_value = (0.80, 0.90, 1.0, 1); bg.inputs['Strength'].default_value = 0.6
+for n, e in (('key', 290), ('fill', 105), ('rim', 190)):
+    if n in D: D[n].data.energy = e
+for o in S.objects:                      # thinner whiskers
+    if o.name.startswith('Cylinder'): o.scale = (o.scale.x*0.6, o.scale.y*0.6, o.scale.z)
+    if o.name.startswith(('Cylinder', 'eye', 'shine', 'nose', 'mouth', 'tongue', 'smile', 'headtuft', 'eartuft', 'tiplock')) and o.name not in noline.objects: noline.objects.link(o)   # no outline on small face parts
 bpy.ops.mesh.primitive_plane_add(size=40, location=(0, 0, 0)); g = bpy.context.object; g.name = 'ground'
 g.data.materials.append(mat('ground', (0.55, 0.72, 0.50), 0.9)); noline.objects.link(g)
 cam = D['cam']; cam.data.type = 'PERSP'; cam.data.lens = 75
-cam.location = (-2.0, -6.2, 1.6); cam.rotation_euler = (Vector((-0.2, 0.3, 1.12)) - Vector(cam.location)).to_track_quat('-Z', 'Y').to_euler()
+cam.location = (-3.3, -10.2, 1.55); cam.rotation_euler = (Vector((-0.15, 0.3, 1.22)) - Vector(cam.location)).to_track_quat('-Z', 'Y').to_euler()
 S.cycles.samples = SAMPLES; S.render.fps = 60
 
 if MODE == 'sheet':     # five stills that prove each control
