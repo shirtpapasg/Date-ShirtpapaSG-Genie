@@ -221,3 +221,13 @@ video of every Basil line and every buddy line that was in keepPose), `qa/` (eac
    2026-12-05T01:30:00Z, right after Fy8RV0Lh6n0 in PLNNQRWTNOoB8 and PLPfEuT7l4KjI; `--check` first (`qa/upload_check_v2.txt`); then the faulty
    NEHUZBuYyBc retired by `qa/retire_v1.py` (`--check` first): private, NO publishAt, out of both playlists; never deleted.
 19. **App: PASS (after the upload)**: PR #323 gets one added commit with the new id (no force-push; moments unchanged: the timeline did not move).
+
+### v2 Result (3 Dec 2026)
+Uploaded as **Wiam5-ox6OY** (https://youtu.be/Wiam5-ox6OY), **SCHEDULED**: read back: private, publishAt **2026-12-05T01:30:00Z**, madeForKids
+true; the same title, description (chapters), tags and buddy thumbnail as v1. Playlists (read back): PLNNQRWTNOoB8 at **14** (15 items) and
+PLPfEuT7l4KjI at **125** (126 items), right after Fy8RV0Lh6n0 (13 / 124), at the end. **The faulty copy NEHUZBuYyBc is retired**
+(`qa/retire_v1.py`, `qa/retire_v1.txt`): read back private, **no publishAt** (it will never go public; it was never public and has no views;
+not deleted), out of both playlists. `apply_chapters.py --only Wiam5-ox6OY`: 0 of 0. TheOneApp PR #323: one added commit **afce8e7** (the EP7
+url -> Wiam5-ox6OY; moments unchanged; npm test 654: 651 pass, 208 / 642 / 645 fail as before), pushed without rewriting history; still
+OPEN (the main session merges it on 5 Dec). The final mp4 in RAM: `/dev/shm/p5ep07ex/p5ep07_ex.mp4` (v1 kept beside it as
+`p5ep07_ex_v1_NEHUZBuYyBc.mp4`).
