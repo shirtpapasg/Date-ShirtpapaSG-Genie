@@ -247,6 +247,16 @@ const P4 = {
     cuts: { bottle: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#EAF6FF"/><rect x="-430" y="200" width="1460" height="130" fill="#ECE8E2"/><path d="M-430 200 H1030" stroke="#C9C2B8" stroke-width="8"/>' + TF(300, 296, 1.62, bottle510(0, { tag: 1, frost: 1, drops: 1 })) + [[250, -150, 22], [345, -60, 19], [232, 30, 24], [352, 120, 21], [268, 210, 19], [330, -200, 17]].map(([x, y, r]) => drop510(x, y, r)).join('') + T(860, 60, '?', 300, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
     layers: [{ cut: 'bottle', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
     words: W2('WHERE', 'FROM?', { s1: 150, s2: 176 }) },
+  // P5 EP11 added 3 Dec (the new Explained P5 EP11, evaporation; chip 'P5'): Pip big and surprised (his plain painting, no goggles: the page's
+  // noitems.js), a saturated HOT-PINK burst (P5 EP10 before it is Basil on mint green), WHERE DID IT GO? (the question, never the answer:
+  // nothing about spreading out, wind or heat), the subject: Basil's wet towel rolled up into a tower on its stool, dripping (his wrong idea, never the answer), a wet school shirt on
+  // a bamboo pole beside it, and a big ?
+  // (p5ep11ex/p5e11art.js)
+  p5ep11ex: { buddy: 'pip', chip: 'P5',
+    bg: { c: ['#FFE6F4', '#FF2E93', '#7A0640'], at: [860, 430], rays: .22 },
+    cuts: { towel: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#FFF3DC"/>' + TF(130, 310, .95, stool511() + TF(0, -250, 1, towelTower511(0.4, { puddle: .9 })) + fallDrop511(-112, -246, 230, .35, 10) + fallDrop511(108, -246, 230, .7, 10)) + '<path d="M420 -300 H760" stroke="#A98A4A" stroke-width="22" stroke-linecap="round"/>' + TF(590, -290, .85, shirt511(0.4, { wet: 1 })) + T(880, 60, '?', 300, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'towel', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('WHERE DID', 'IT GO?', { s1: 128, s2: 176 }) },
 };
 const OUT = (ep) => `${ep}/thumb_buddy.jpg`, OLD = (ep) => `${ep}/thumb_ex.jpg`;
 // register each entry with thumb_v2.js under its folder name
