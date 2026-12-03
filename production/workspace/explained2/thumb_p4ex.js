@@ -329,6 +329,15 @@ const P4 = {
     cuts: { heart: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#FFF0F3"/>' + TF(300, 40, 1.55, heart519(0.4, 1, { still: 1 })) + T(830, 60, '?', 360, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
     layers: [{ cut: 'heart', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
     words: W2('WHAT\'S IT', 'PUMPING?', { s1: 136, s2: 150 }) },
+  // P5 EP20 added 3 Dec (the new Explained P5 EP20, transport in plants and humans: separate tubes, a pump; chip 'P5'): Pip big and surprised
+  // (his plain painting, no items: the page's noitems.js), a saturated HOT MAGENTA PINK burst (P5 EP19 before it is Basil on tangerine),
+  // A TREE HEART? (the question, never the answer: no pump shown or named), the subject: a tall tembusu tree on a sky-and-grass panel with a
+  // toy stethoscope pressed to its trunk, and a big ? (p5ep20ex/p5e20art.js)
+  p5ep20ex: { buddy: 'pip', chip: 'P5',
+    bg: { c: ['#FFE6F4', '#FF1F8E', '#6A0638'], at: [860, 430], rays: .22 },
+    cuts: { tree: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#D6ECFF"/><rect x="-430" y="250" width="1460" height="80" fill="#7CC45E"/><path d="M-430 250 H1030" stroke="#4FA23A" stroke-width="8"/>' + TF(340, 300, 1, tembusu520(0.4, { H: 560 })) + TF(272, 150, .9, stethAlone520(1)) + T(860, 60, '?', 360, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'tree', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('A TREE', 'HEART?', { s1: 150, s2: 176 }) },
 };
 const OUT = (ep) => `${ep}/thumb_buddy.jpg`, OLD = (ep) => `${ep}/thumb_ex.jpg`;
 // register each entry with thumb_v2.js under its folder name
