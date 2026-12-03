@@ -10,7 +10,7 @@
 #   - only features that are in the painting are added: antenna with glowing bulb, two wheels on
 #     struts, battery gauge, red and green buttons
 # Same studio lights / Freestyle outline as glb_recolour.py so GLITCH sits with the buddies.
-import bpy, bmesh, sys, math
+import os, bpy, bmesh, sys, math
 from mathutils import Vector, Matrix
 from mathutils.bvhtree import BVHTree
 a = sys.argv[sys.argv.index(__file__) + 1:] if __file__ in sys.argv else sys.argv[-4:]
@@ -273,19 +273,60 @@ light('key', (-3, -4, 4), 380, 4); light('fill', (4, -3, 2), 140, 5); light('rim
 cam = bpy.data.cameras.new('cam'); C = bpy.data.objects.new('cam', cam); S.collection.objects.link(C); S.camera = C
 S.render.engine = 'CYCLES'; S.cycles.device = 'CPU'; S.cycles.use_denoising = True
 S.view_settings.view_transform = 'Standard'
-S.render.use_freestyle = True; S.render.line_thickness_mode = 'ABSOLUTE'
-ls = S.view_layers[0].freestyle_settings.linesets[0]
-ls.select_by_visibility = True; ls.select_crease = False; ls.select_border = False; ls.select_silhouette = True
-ls.linestyle = ls.linestyle or bpy.data.linestyles.new('line'); ls.linestyle.color = hexc('#1f2a44')[:3]
+# Outline: clean, unbroken navy lines drawn round each PART (not Freestyle, whose lines came out
+# dashed where the bezel and fan geometry overlap). A second, flat "which part is this pixel" render
+# is made at double size; a line is drawn wherever the part changes, then shrunk for smooth edges.
+S.render.use_freestyle = False
+LINE_RGB = tuple(int(255*(c**(1/2.2))) for c in hexc('#1f2a44')[:3])
+idm = bpy.data.materials.new('part_id'); idm.use_nodes = True; _nt = idm.node_tree; _nt.nodes.clear()
+_o = _nt.nodes.new('ShaderNodeOutputMaterial'); _e = _nt.nodes.new('ShaderNodeEmission'); _i = _nt.nodes.new('ShaderNodeObjectInfo')
+_nt.links.new(_i.outputs['Color'], _e.inputs['Color']); _nt.links.new(_e.outputs[0], _o.inputs['Surface'])
+def part_key(o):
+    n = o.name.split('.')[0]
+    if n in ('eye', 'glint', 'brow', 'smile'): return 'screen'            # no lines round the painted face
+    side = 'L' if o.matrix_world.translation.x < 0 else 'R'
+    if n in ('tyre', 'lug', 'bolt', 'hub', 'wheel'): return 'wheel' + side
+    return n + side if n not in ('screen', 'panel', 'panel_back') else n
+def tag_parts():
+    keys = {}
+    for o in S.objects:
+        if o.type not in ('MESH', 'CURVE') or o.name.startswith('floor'): continue
+        i = keys.setdefault(part_key(o), len(keys) + 1)
+        o.color = ((i % 6)/5, ((i//6) % 6)/5, 0.2 + 0.8*((i*7) % 5)/4, 1)
+def render_lined(path, px):
+    """Beauty render, then draw the part outlines over it (px = line width in pixels)."""
+    import numpy as np
+    from PIL import Image, ImageFilter
+    S.render.filepath = path; bpy.ops.render.render(write_still=True)
+    vl = S.view_layers[0]; keep = (S.cycles.samples, S.cycles.use_denoising, S.render.film_transparent, S.render.resolution_percentage, S.cycles.filter_width)
+    fl = bpy.data.objects.get('floor')
+    if fl: fl.hide_render = True
+    vl.material_override = idm; S.cycles.samples = 1; S.cycles.use_denoising = False; S.render.film_transparent = True
+    S.render.resolution_percentage = 200; S.cycles.filter_width = 0.01
+    S.render.filepath = path[:-4] + '_id.png'; bpy.ops.render.render(write_still=True)
+    vl.material_override = None
+    S.cycles.samples, S.cycles.use_denoising, S.render.film_transparent, S.render.resolution_percentage, S.cycles.filter_width = keep
+    if fl: fl.hide_render = False
+    idp = np.array(Image.open(path[:-4] + '_id.png').convert('RGBA')).astype(np.int32)
+    lab = (idp[..., 0]//26)*10000 + (idp[..., 1]//26)*100 + (idp[..., 2]//26); lab[idp[..., 3] < 128] = -1
+    edge = np.zeros(lab.shape, bool)
+    edge[:-1, :] |= lab[:-1, :] != lab[1:, :]; edge[1:, :] |= lab[:-1, :] != lab[1:, :]
+    edge[:, :-1] |= lab[:, :-1] != lab[:, 1:]; edge[:, 1:] |= lab[:, :-1] != lab[:, 1:]
+    m = Image.fromarray((edge*255).astype('uint8')).filter(ImageFilter.MaxFilter(2*max(1, round(px)) + 1))
+    m = m.filter(ImageFilter.GaussianBlur(0.8)).resize((idp.shape[1]//2, idp.shape[0]//2), Image.LANCZOS)
+    im = Image.open(path).convert('RGBA'); line = Image.new('RGBA', im.size, LINE_RGB + (255,))
+    out = Image.composite(line, im, m)
+    out.putalpha(Image.fromarray(np.maximum(np.array(im)[..., 3], np.array(m))))
+    out.save(path); os.remove(path[:-4] + '_id.png')
 
 if MODE == 'turn':
     S.cycles.samples = int(a[3]) if len(a) > 3 else 24
     pose(None)
-    cam.type = 'ORTHO'; cam.ortho_scale = 2.3; S.render.film_transparent = True; S.render.line_thickness = 1.8
+    cam.type = 'ORTHO'; cam.ortho_scale = 2.3; S.render.film_transparent = True; tag_parts()
     S.render.resolution_x = S.render.resolution_y = 640
     for nm, d in (('front', (0, -1, 0)), ('three_quarter', (0.57, -0.82, 0)), ('side', (1, 0, 0)), ('back', (0, 1, 0))):
         C.location = Vector((0, 0, 1.0)) + Vector(d)*10; C.rotation_euler = (-Vector(d)).to_track_quat('-Z', 'Y').to_euler()
-        S.render.filepath = f'{OUT}/glitch_{nm}.png'; bpy.ops.render.render(write_still=True)
+        render_lined(f'{OUT}/glitch_{nm}.png', 1.8)
 else:   # the surprise: GLITCH says hello (4 s loop-ish clip, 60 fps)
     F0, F1, W, H = int(a[3]), int(a[4]), int(a[5]), int(a[6]); S.cycles.samples = int(a[7]) if len(a) > 7 else 10
     FPS = 60
@@ -297,7 +338,7 @@ else:   # the surprise: GLITCH says hello (4 s loop-ish clip, 60 fps)
     bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=30)
     fl = new_obj('floor', bm, []); fl.is_shadow_catcher = True
     S.render.film_transparent = False; S.render.resolution_x = W; S.render.resolution_y = H
-    S.render.line_thickness = 3.0*H/1080; S.render.use_persistent_data = True
+    S.render.use_persistent_data = False; tag_parts()
     cam.type = 'PERSP'; cam.lens = 50
     for f in range(F0, F1 + 1):
         t = (f - 1)/FPS; pose(t)
@@ -305,5 +346,5 @@ else:   # the surprise: GLITCH says hello (4 s loop-ish clip, 60 fps)
         d = Vector((math.sin(az), -math.cos(az), 0.13)).normalized()
         tgt = Vector((0, 0, 1.02)); C.location = tgt + d*(6.2 - 0.4*math.sin(math.pi*t/4))
         C.rotation_euler = (-d).to_track_quat('-Z', 'Y').to_euler()
-        S.frame_set(f); S.render.filepath = f'{OUT}/f_{f:04d}.png'; bpy.ops.render.render(write_still=True)
+        S.frame_set(f); render_lined(f'{OUT}/f_{f:04d}.png', 3.0*H/1080)
 print('DONE')
