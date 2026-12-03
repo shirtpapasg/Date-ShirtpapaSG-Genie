@@ -311,6 +311,15 @@ const P4 = {
     cuts: { balloon: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#FFF0F4"/>' + bunting517(-430, 1030, -300, 30, 14, 1) + TF(300, 230, 1.7, balloon517(0.4, 120, BAL517[0], { half: 1, str: 50 })) + T(820, 60, '?', 360, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
     layers: [{ cut: 'balloon', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
     words: W2('WHAT\'S', 'IN IT?', { s1: 140, s2: 176 }) },
+  // P5 EP18 added 3 Dec (the new Explained P5 EP18, plants, fish and humans: tiny openings, gills, lungs; chip 'P5'): Momo big and surprised
+  // (momo_v2_surprised: her plain painting, no items), a saturated DEEP OCEAN BLUE burst (P5 EP17 before it is Pip on violet), BREATHE
+  // UNDERWATER? (two question words, never the answer: no gills, no oxygen named), the subject: one goldfish in a round goldfish bowl on a
+  // kitchen counter, and a big ? (p5ep18ex/p5e18art.js)
+  p5ep18ex: { buddy: 'momo_v2_surprised', chip: 'P5',
+    bg: { c: ['#DDF3FF', '#0A64D8', '#03214F'], at: [860, 430], rays: .22 },
+    cuts: { bowl: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#EAF6FF"/><rect x="-430" y="236" width="1460" height="94" fill="#D9B98E"/><path d="M-430 236 H1030" stroke="#A07A50" stroke-width="10"/>' + TF(300, 250, 1, bowl518(0.4, 260, { n: 0 })) + TF(300, -10, .56, goldfish518(0.4, { open: .6 })) + T(830, 60, '?', 360, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'bowl', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('BREATHE', 'UNDERWATER?', { s1: 150, s2: 124 }) },
 };
 const OUT = (ep) => `${ep}/thumb_buddy.jpg`, OLD = (ep) => `${ep}/thumb_ex.jpg`;
 // register each entry with thumb_v2.js under its folder name
