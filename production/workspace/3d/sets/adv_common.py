@@ -58,18 +58,18 @@ def _finish(ob, name, color, bevel, hero, smooth):
     return ob
 def box(name, size, loc, color='white', bevel=0.03, hero=False, rot=(0, 0, 0)):
     bpy.ops.mesh.primitive_cube_add(size=1, location=loc, rotation=rot); ob = bpy.context.object
-    ob.scale = size; bpy.ops.object.transform_apply(scale=True)
+    ob.scale = size; bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)   # keep the object's own position, so later turns pivot on the object, not the world centre
     return _finish(ob, name, color, bevel, hero, True)
 def cyl(name, radius, depth, loc, color='white', bevel=0.03, hero=False, rot=(0, 0, 0), verts=32):
     bpy.ops.mesh.primitive_cylinder_add(radius=radius, depth=depth, vertices=verts, location=loc, rotation=rot)
     return _finish(bpy.context.object, name, color, bevel, hero, True)
 def ball(name, radius, loc, color='white', hero=False, scale=(1, 1, 1)):
     bpy.ops.mesh.primitive_uv_sphere_add(radius=radius, segments=32, ring_count=16, location=loc); ob = bpy.context.object
-    ob.scale = scale; bpy.ops.object.transform_apply(scale=True)
+    ob.scale = scale; bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)   # keep the object's own position, so later turns pivot on the object, not the world centre
     return _finish(ob, name, color, 0, hero, True)
 def plane(name, size, loc, color='grass'):
     bpy.ops.mesh.primitive_plane_add(size=1, location=loc); ob = bpy.context.object
-    ob.scale = (size[0], size[1], 1); bpy.ops.object.transform_apply(scale=True)
+    ob.scale = (size[0], size[1], 1); bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)   # keep the object's own position, so later turns pivot on the object, not the world centre
     return _finish(ob, name, color, 0, False, False)
 
 def set_origin(ob, point):

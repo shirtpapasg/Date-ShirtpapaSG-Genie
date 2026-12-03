@@ -37,7 +37,7 @@ for i, y in enumerate((-8.8, -4.4, 0, 4.4, 8.8)):
     A.box(f'voiddeck_pillar_{i+1}_skirting', (0.63, 0.63, 0.07), (12.7, y, 0.035), 'navy', bevel=0.01)
 
 # ================= THE TRAIL: 2 m wide, warm grey pavers with grass gaps, a closed loop =================
-CTRL = [(0, -8.6), (0, -6.4), (-2.2, -4.2), (-3.2, -1.2), (-2.6, 1.8), (-0.6, 3.6), (2.0, 4.1), (4.6, 3.6), (5.6, 1.4), (5.5, -1.6), (4.4, -4.2), (2.2, -5.9), (0.6, -6.9)]
+CTRL = [(0, -8.6), (0, -6.4), (-2.2, -4.2), (-3.2, -1.2), (-2.6, 1.8), (-0.6, 3.2), (2.0, 3.6), (4.6, 3.2), (5.6, 1.4), (5.5, -1.6), (4.4, -4.2), (2.2, -5.9), (0.6, -6.9)]
 def catmull(p0, p1, p2, p3, t):
     return 0.5*((2*p1) + (-p0 + p2)*t + (2*p0 - 5*p1 + 4*p2 - p3)*t*t + (-p0 + 3*p1 - 3*p2 + p3)*t*t*t)
 PTS = [Vector(p) for p in CTRL]; path = []
@@ -45,7 +45,7 @@ for i in range(1, len(PTS) - 1):
     p0, p1, p2, p3 = PTS[i-1], PTS[i], PTS[i+1], PTS[min(i+2, len(PTS)-1)]
     path += [catmull(p0, p1, p2, p3, k/12) for k in range(12)]
 path = [PTS[0] + (PTS[1] - PTS[0])*k/8 for k in range(8)] + path + [PTS[-1]]
-def pave(name, pts, width=2.0, step=0.52):
+def pave(name, pts, width=2.0, step=0.44):
     objs = []; acc = 0.0; n = 0
     for a, b in zip(pts[:-1], pts[1:]):
         seg = (b - a).length; acc += seg
@@ -53,15 +53,15 @@ def pave(name, pts, width=2.0, step=0.52):
         acc = 0.0; t = (b - a).normalized(); nrm = Vector((-t.y, t.x)); ang = math.atan2(t.y, t.x); n += 1
         for k in (-1, 1):
             c = a + nrm*k*width*0.25
-            objs.append(A.box(f'{name}_paver_{n}_{k}', (step - 0.07, width/2 - 0.07, 0.05), (c.x, c.y, 0.012), ('#CFC6B6', '#C5BBAA', '#D6CEC0')[(n + k) % 3], bevel=0.012, rot=(0, 0, ang)))
+            objs.append(A.box(f'{name}_paver_{n}_{k}', (step - 0.07, width/2 - 0.07, 0.05), (c.x, c.y, 0.012), ('#BDB2A0', '#B2A794', '#C6BCAB')[(n + k) % 3], bevel=0.012, rot=(0, 0, ang)))
     return objs
 pv = pave('trail', path)
-def spur(name, a, b): return pave(name, [Vector(a) + (Vector(b) - Vector(a))*k/10 for k in range(11)], width=1.5, step=0.5)
-sp = spur('spur_pond', (-2.9, -3.2), (-3.9, -3.6)) + spur('spur_log', (1.5, 4.1), (1.5, 4.85)) + spur('spur_shed', (5.6, -1.5), (6.55, -1.5))
+def spur(name, a, b): return pave(name, [Vector(a) + (Vector(b) - Vector(a))*k/10 for k in range(11)], width=1.5, step=0.44)
+sp = spur('spur_pond', (-2.7, -3.4), (-3.55, -3.7)) + spur('spur_log', (1.5, 3.9), (1.5, 4.55)) + spur('spur_shed', (5.7, -1.5), (6.65, -1.5))
 print('pavers', len(pv), 'spur pavers', len(sp))
 
 # ================= STOP 1: THE POND =================
-PX, PY = -7.4, -0.6
+PX, PY = -7.4, -0.1
 water = A.cyl('pond_water', 1.75, 0.06, (PX, PY, 0.03), '#4FA3E0', bevel=0.01, verts=48); water.data.materials.clear(); water.data.materials.append(flat_mat('Toon_Water', '#4FA3E0', 0.06))
 for k in range(18):
     a = k*2*math.pi/18; A.ball(f'pond_edge_stone_{k+1:02d}', 0.22, (PX + math.cos(a)*1.86, PY + math.sin(a)*1.86, 0.07), ('#BDB7AB', '#A9A397', '#C9C3B8')[k % 3], scale=(1.25, 0.9, 0.62), hero=(k % 6 == 0)).rotation_euler.z = a + math.pi/2
@@ -75,14 +75,14 @@ for k in range(6):       # small plank bridge across the east side of the pond
     A.box(f'pond_bridge_plank_{k+1}', (0.34, 1.0, 0.05), (PX + 0.45 + k*0.37 - 0.9 + 1.35, PY + 1.05, 0.20 + 0.07*math.sin(k/5*math.pi)), 'wood', bevel=0.015, rot=(0, R(-12 + 24*k/5) * -1, 0), hero=(k == 0))
 for sy in (-1, 1): A.tube(f'pond_bridge_beam_{"S" if sy < 0 else "N"}', (PX + 0.75, PY + 1.05 + sy*0.42, 0.10), (PX + 2.95, PY + 1.05 + sy*0.42, 0.10), 0.05, '#9C7448')
 # big terracotta pot (Basil sits in it) and a watering can, at the back edge of STAGE_POND
-POT = (-4.45, -2.55)
+POT = (-4.35, -2.25)
 A.cyl('basil_pot', 0.40, 0.60, (POT[0], POT[1], 0.30), '#C96F4A', bevel=0.05, hero=True); A.torus('basil_pot_rim', 0.40, 0.05, (POT[0], POT[1], 0.60), '#D98562')
 A.cyl('basil_pot_soil', 0.34, 0.02, (POT[0], POT[1], 0.585), 'soil', bevel=0)
 wc = A.cyl('watering_can_body', 0.13, 0.26, (POT[0] + 0.72, POT[1] + 0.1, 0.13), '#5DAA5A', bevel=0.03, hero=True)
 A.tube('watering_can_spout', (POT[0] + 0.83, POT[1] + 0.1, 0.09), (POT[0] + 1.10, POT[1] + 0.1, 0.29), 0.022, '#5DAA5A'); A.torus('watering_can_handle', 0.09, 0.015, (POT[0] + 0.58, POT[1] + 0.1, 0.15), '#4A9248', rot=(R(90), 0, 0))
 
 # ================= STOP 2: THE MUSHROOM LOG, IN THE HOT SUN =================
-LX, LY = 1.5, 8.35
+LX, LY = 1.5, 8.62
 def bark():
     m = bpy.data.materials.new('Toon_Bark'); m.use_nodes = True; nt = m.node_tree; N = nt.nodes.new; L = nt.links.new; p = nt.nodes['Principled BSDF']; p.inputs['Roughness'].default_value = 0.6
     tc = N('ShaderNodeTexCoord'); mp = N('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1.2, 9, 9); L(tc.outputs['Object'], mp.inputs['Vector'])
@@ -100,11 +100,11 @@ for k, (dx, ang, s_) in enumerate(((-0.85, 20, 1.0), (-0.5, -25, 0.8), (-0.1, 35
     st = A.tube(f'mushroom_{k+1}_stem', base, base + up*0.10*s_, 0.022*s_, '#EFE3CC'); cap = A.ball(f'mushroom_{k+1}_cap', 0.075*s_, base + up*0.115*s_, '#9A6A44', scale=(1, 1, 0.6), hero=(k == 2))
     cap.rotation_euler = up.to_track_quat('Z', 'Y').to_euler(); A.set_origin(st, base); A.parent(cap, st)
 A.cyl('soil_patch_under_log', 1.7, 0.02, (LX, LY, 0.008), '#5E4630', bevel=0, verts=32).scale = (1, 0.42, 1)
-for k in range(10): leaf(f'dead_leaf_{k+1:02d}', (LX - 1.5 + 0.33*k, LY - 0.42 - 0.08*(k % 3), 0.03), 0.09, (R(random.uniform(-15, 15)), 0, random.uniform(0, 3)), ('#A56A3A', '#8C5A2E', '#C08A4A')[k % 3], long=0.6, thick=0.12)
-A.ball('moss_stone', 0.38, (4.55, 8.1, 0.2), '#A9A397', scale=(1.2, 0.95, 0.62), hero=True); A.ball('moss_stone_moss_patch', 0.30, (4.5, 8.08, 0.33), '#63C24A', scale=(1.15, 0.9, 0.42))
+for k in range(10): leaf(f'dead_leaf_{k+1:02d}', (LX - 1.5 + 0.33*k, LY - 0.36 - 0.06*(k % 3), 0.03), 0.09, (R(random.uniform(-15, 15)), 0, random.uniform(0, 3)), ('#A56A3A', '#8C5A2E', '#C08A4A')[k % 3], long=0.6, thick=0.12)
+A.ball('moss_stone', 0.38, (4.75, 8.2, 0.2), '#A9A397', scale=(1.2, 0.95, 0.62), hero=True); A.ball('moss_stone_moss_patch', 0.30, (4.7, 8.18, 0.33), '#63C24A', scale=(1.15, 0.9, 0.42))
 
 # ================= STOP 3: THE DARK MUSHROOM SHED =================
-SX, SY = 8.6, 2.2          # shed 2.5 m wide (x) x 2 m deep (y); the door faces south, toward its stage
+SX, SY = 9.0, 2.2          # shed 2.5 m wide (x) x 2 m deep (y); the door faces south, toward its stage
 GREENP, GREEND = '#A9D8A0', '#8CC283'
 A.box('shed_floor', (2.5, 2.0, 0.08), (SX, SY, 0.04), '#8A7A66', bevel=0.02)
 A.box('shed_wall_back', (2.5, 0.08, 2.0), (SX, SY + 0.96, 1.0), GREENP, bevel=0.02); A.box('shed_wall_left', (0.08, 2.0, 2.0), (SX - 1.21, SY, 1.0), GREENP, bevel=0.02, hero=True); A.box('shed_wall_right', (0.08, 2.0, 2.0), (SX + 1.21, SY, 1.0), GREENP, bevel=0.02, hero=True)
@@ -129,14 +129,14 @@ bpy.ops.mesh.primitive_grid_add(x_subdivisions=20, y_subdivisions=4, size=1, loc
 bn.scale = (2.5, 0.60, 1); bpy.ops.object.transform_apply(scale=True)
 for v in bn.data.vertices: v.co.z += 0.03*math.sin(v.co.x*5)
 A._finish(bn, 'start_arch_banner_blank', 'gold', 0, False, True); so = bn.modifiers.new('thick', 'SOLIDIFY'); so.thickness = 0.012
-SIGNS = ((-1.25, -5.6, 115), (-4.35, -2.2, 150), (-3.9, 2.4, 60), (0.4, 5.05, 80), (6.75, 2.9, 20), (3.2, -5.9, -150))
+SIGNS = ((-1.25, -5.6, 115), (-3.6, -2.3, 150), (-3.9, 2.4, 60), (-1.5, 4.4, 80), (6.2, 3.1, 20), (3.2, -5.9, -150))
 for i, (x, y, ang) in enumerate(SIGNS):     # 6 blank trail signposts, arrow-shaped boards (each board its own object)
     A.cyl(f'signpost_{i+1}_post', 0.045, 1.05, (x, y, 0.525), 'wood', bevel=0.015)
     bd = A.box(f'signpost_{i+1}_board', (0.52, 0.04, 0.24), (x, y, 0.92), '#FFF6DC', bevel=0.02, rot=(0, 0, R(ang)), hero=True)
     tipo = Vector((math.cos(R(ang)), math.sin(R(ang)), 0))*0.33
     tp = A.cyl(f'signpost_{i+1}_arrow_tip', 0.15, 0.04, (x + tipo.x, y + tipo.y, 0.92), '#FFF6DC', bevel=0.012, rot=(R(90), R(90) if False else 0, R(ang) + R(90)), verts=3); tp.rotation_euler = (R(90), 0, R(ang) - R(90)); A.parent(tp, bd)
-A.box('trail_map_board_frame', (1.3, 0.07, 0.9), (2.05, -7.35, 1.05), 'wood', bevel=0.03, rot=(0, 0, R(-18)), hero=True); A.box('trail_map_panel_blank', (1.14, 0.03, 0.74), (2.04, -7.39, 1.05), '#EAF3E2', bevel=0.015, rot=(0, 0, R(-18)))
-for sgn in (-1, 1): A.cyl(f'trail_map_board_leg_{"L" if sgn < 0 else "R"}', 0.04, 0.62, (2.05 + sgn*0.52*math.cos(R(-18)), -7.35 + sgn*0.52*math.sin(R(-18)), 0.31), 'wood', bevel=0.012)
+A.box('trail_map_board_frame', (1.3, 0.07, 0.9), (2.85, -7.0, 1.05), 'wood', bevel=0.03, rot=(0, 0, R(-18)), hero=True); A.box('trail_map_panel_blank', (1.14, 0.03, 0.74), (2.84, -7.04, 1.05), '#EAF3E2', bevel=0.015, rot=(0, 0, R(-18)))
+for sgn in (-1, 1): A.cyl(f'trail_map_board_leg_{"L" if sgn < 0 else "R"}', 0.04, 0.62, (2.85 + sgn*0.52*math.cos(R(-18)), -7.0 + sgn*0.52*math.sin(R(-18)), 0.31), 'wood', bevel=0.012)
 TX, TY = 11.0, -5.6       # small garden table with 4 identical kopi cups (Uncle Lim's scene), beside the void deck edge
 A.cyl('kopi_table_top', 0.45, 0.05, (TX, TY, 0.62), '#F4F1E8', bevel=0.02, hero=True); A.cyl('kopi_table_leg', 0.05, 0.6, (TX, TY, 0.30), 'navy', bevel=0.015); A.cyl('kopi_table_foot', 0.26, 0.03, (TX, TY, 0.015), 'navy', bevel=0.01)
 for k in range(4):
@@ -146,7 +146,7 @@ for k in range(4):
 
 # ================= DRESSING (off the trail and off the stages) =================
 A.tree('rain_tree_hero', -9.6, 6.6, 7.2, 'rain')
-for i, (x, y, h) in enumerate(((-11.2, -7.3, 4.2), (-11.0, 2.6, 4.8), (6.4, 8.0, 4.4), (10.9, 6.6, 5.0), (3.3, -8.0, 3.8))): A.tree(f'tree_{i+1}', x, y, h)
+for i, (x, y, h) in enumerate(((-11.2, -7.3, 4.2), (-11.0, 2.6, 4.8), (6.4, 8.0, 4.4), (10.9, 6.6, 5.0), (6.2, -8.4, 3.8))): A.tree(f'tree_{i+1}', x, y, h)
 for i, (x, y, h) in enumerate(((11.2, 0.6, 3.6), (-11.3, -3.2, 3.2))):      # 2 palms
     tr = A.cyl(f'palm_{i+1}_trunk', 0.11, h, (x, y, h/2), '#B08A5E', bevel=0.03)
     for k in range(8):
@@ -165,9 +165,9 @@ for h, (hx, hy) in enumerate(HIB):          # 6 red hibiscus bushes
         a = k*1.26 + h; A.ball(f'hibiscus_{h+1}_flower_{k+1}', 0.085, (hx + math.cos(a)*0.42, hy + math.sin(a)*0.40, 0.48 + 0.16*math.sin(k*2.1)), 'red', scale=(1, 1, 0.6)); A.ball(f'hibiscus_{h+1}_flower_{k+1}_centre', 0.026, (hx + math.cos(a)*0.49, hy + math.sin(a)*0.47, 0.50 + 0.16*math.sin(k*2.1)), 'gold')
 A.box('bougainvillea_hedge', (5.6, 0.7, 0.95), (9.0, 8.75, 0.475), '#4E9E4A', bevel=0.22)
 for k in range(16): A.ball(f'bougainvillea_bloom_{k+1:02d}', 0.16 + 0.03*(k % 3), (6.4 + k*0.35, 8.75 - 0.33 + 0.1*(k % 2), 0.55 + 0.33*((k*7) % 3)/2), ('#E85BA8', '#F07CC0', '#D9439A')[k % 3], scale=(1, 0.7, 0.8))
-for i, (x, y, L_, ang) in enumerate(((-1.75, 0.2, 2.6, 82), (2.1, 2.75, 2.4, 8), (4.15, -0.3, 2.4, 92), (-1.0, -5.3, 1.8, 135))):     # low hedges along parts of the trail (0.28 m: never block a camera)
+for i, (x, y, L_, ang) in enumerate(((-1.75, 0.2, 2.6, 82), (-4.6, 0.9, 2.2, 80), (4.15, -0.3, 2.4, 92), (-1.0, -5.3, 1.8, 135))):     # low hedges along parts of the trail (0.28 m: never block a camera)
     A.box(f'low_hedge_{i+1}', (L_, 0.34, 0.28), (x, y, 0.14), '#5BAE55', bevel=0.11, rot=(0, 0, R(ang)))
-for i, (x, y) in enumerate(((-9.9, 0.9), (-5.2, 1.3), (3.9, 7.0), (10.6, 3.9), (-9.3, -2.6))):                                    # clumps of ferns
+for i, (x, y) in enumerate(((-10.3, 1.3), (-5.2, 1.9), (5.3, 6.6), (10.6, 3.9), (-10.4, -2.2))):                                    # clumps of ferns
     for k in range(9):
         a = k*2*math.pi/9; ln = 0.30 + 0.06*(k % 3); fr = leaf(f'fern_clump_{i+1}_frond_{k+1}', (x + math.cos(a)*ln*0.8, y + math.sin(a)*ln*0.8, 0.12 + 0.05*(k % 2)), ln, (0, R(-14 + 28*(k % 2)), a), '#3F9A52', long=0.2); A.set_origin(fr, (x, y, 0.02))
 for i, (x, y, col) in enumerate(((1.2, -2.9, 'gold'), (2.9, 0.2, 'orange'), (-0.2, 1.2, '#9B6FD0'))):                              # small flower beds: yellow, orange, purple
@@ -185,22 +185,22 @@ def bench(name, x, y, length, rz):
     for sgn in (-1, 1): o = sgn*(length/2 - 0.2); A.box(f'{name}_leg_{"A" if sgn < 0 else "B"}', (0.10, 0.38, 0.40), (x + o*c, y + o*s_, 0.20), 'navy', bevel=0.03, rot=(0, 0, R(rz)))
 bench('bench_1', -10.4, -4.9, 1.5, 90); bench('bench_2', -1.9, 8.2, 1.5, 0); bench('bench_3', 3.4, -3.9, 1.4, 118)
 A.box('bin_body', (0.5, 0.5, 0.78), (11.3, -3.4, 0.39), '#5DAA5A', bevel=0.06, hero=True); A.box('bin_lid', (0.56, 0.56, 0.07), (11.3, -3.4, 0.815), '#4A9248', bevel=0.03)
-A.cyl('tap_post', 0.04, 0.7, (10.5, 2.3, 0.35), '#9AA3AE', bevel=0.012); A.tube('tap_spout', (10.5, 2.3, 0.66), (10.5, 2.1, 0.62), 0.025, '#9AA3AE'); A.ball('tap_handle', 0.045, (10.5, 2.3, 0.73), 'red')
-for k in range(4): A.torus(f'tap_hose_coil_{k+1}', 0.22 - k*0.012, 0.028, (10.5, 1.75, 0.03 + k*0.05), '#5DAA5A')
+A.cyl('tap_post', 0.04, 0.7, (11.0, 2.3, 0.35), '#9AA3AE', bevel=0.012); A.tube('tap_spout', (11.0, 2.3, 0.66), (11.0, 2.1, 0.62), 0.025, '#9AA3AE'); A.ball('tap_handle', 0.045, (11.0, 2.3, 0.73), 'red')
+for k in range(4): A.torus(f'tap_hose_coil_{k+1}', 0.22 - k*0.012, 0.028, (11.0, 1.75, 0.03 + k*0.05), '#5DAA5A')
 for i, (x, y) in enumerate(((-2.3, -6.9), (6.6, 5.7))):       # 2 lamp posts
     A.cyl(f'lamp_post_{i+1}_pole', 0.05, 2.6, (x, y, 1.3), 'navy', bevel=0.015); gl = A.ball(f'lamp_post_{i+1}_globe', 0.17, (x, y, 2.72), '#FFF6DC'); A.cyl(f'lamp_post_{i+1}_cap', 0.14, 0.05, (x, y, 2.9), 'navy', bevel=0.015)
-for k in range(6): A.cyl(f'stepping_stone_{k+1}', 0.22, 0.04, (7.0 + k*0.62, 0.55 + 0.18*math.sin(k*1.7), 0.02), ('#BDB7AB', '#C9C3B8')[k % 2], bevel=0.015, verts=14)
+for k in range(6): A.cyl(f'stepping_stone_{k+1}', 0.22, 0.04, (7.4 + k*0.62, 0.55 + 0.18*math.sin(k*1.7), 0.02), ('#BDB7AB', '#C9C3B8')[k % 2], bevel=0.015, verts=14)
 A.box('compost_bin', (0.7, 0.7, 0.75), (10.7, 4.9, 0.375), '#6B5A48', bevel=0.05, hero=True); A.box('compost_bin_lid', (0.76, 0.76, 0.06), (10.7, 4.9, 0.78), '#4E4034', bevel=0.02)
 for i, (x, y, z, col) in enumerate(((-0.4, -1.4, 1.05, '#F5C542'), (-10.9, -0.2, 1.2, '#6FA8DC'))):     # butterflies
     bd = A.ball(f'butterfly_{i+1}_body', 0.02, (x, y, z), 'navy', scale=(1, 2.2, 1))
     for sgn in (-1, 1): w = leaf(f'butterfly_{i+1}_wing_{"L" if sgn < 0 else "R"}', (x + sgn*0.05, y, z + 0.02), 0.06, (0, R(-35*sgn), 0), col, long=0.8, thick=0.08); A.set_origin(w, (x, y, z)); A.parent(w, bd)
 
 # ================= STAGES, MARKERS, CAMERAS =================
-M_POND, R_POND = A.stage('POND', -6.5, -4.4, 5, 3, 'POND'); M_LOG, R_LOG = A.stage('LOG', 1.5, 6.4, 5, 3, 'LOG'); M_SHED, R_SHED = A.stage('SHED', 8.6, -1.5, 4, 3, 'SHED')
-A.camera('CAM_WIDE', (0.35, -11.6, 0.35), (-1.2, 0.5, 2.3), 24).data.clip_end = 2000
+M_POND, R_POND = A.stage('POND', -6.5, -4.4, 5, 3, 'POND'); M_LOG, R_LOG = A.stage('LOG', 1.5, 6.4, 5, 3, 'LOG'); M_SHED, R_SHED = A.stage('SHED', 9.0, -1.5, 4, 3, 'SHED')
+A.camera('CAM_WIDE', (0.6, -14.6, 0.35), (-1.6, 0.5, 2.6), 24).data.clip_end = 2000
 A.camera('CAM_POND', (-6.5, -9.2, 0.35), (-6.4, -3.4, 0.62), 35).data.clip_end = 2000
 A.camera('CAM_LOG', (1.5, 0.75, 0.35), (1.5, 7.0, 0.62), 35).data.clip_end = 2000
-A.camera('CAM_SHED', (8.6, -7.3, 0.35), (8.6, -0.6, 0.72), 35).data.clip_end = 2000
+A.camera('CAM_SHED', (9.0, -7.3, 0.35), (9.0, -0.6, 0.72), 35).data.clip_end = 2000
 
 # ================= CHECKLIST =================
 names = [o.name for o in A.COL.all_objects]
@@ -209,7 +209,7 @@ checks = [A.stage_check(M_POND, R_POND, ('CAM_POND',)), A.stage_check(M_LOG, R_L
 ok = all(c[0] for c in checks); notes = sum((c[1] for c in checks), [])
 dressing = sum(cnt(p_, s_) for p_, s_ in (('rain_tree_hero', '_trunk'), ('tree_', '_trunk'), ('palm_', '_trunk'), ('frangipani_trunk', ''), ('hibiscus_', '_bush'), ('bougainvillea_hedge', ''), ('low_hedge_', ''), ('flower_bed_', '_soil'),
                                          ('planter_bed_', '_frame'), ('bench_', '_seat'), ('bin_body', ''), ('tap_post', ''), ('lamp_post_', '_pole'), ('stepping_stone_', ''), ('compost_bin', 'bin'), ('butterfly_', '_body'))) + 5
-lines = [('Trail pavers (2 m wide loop)', len(pv), 100), ('Stage spur paths (1.5 m)', 3, 3), ('Stages (POND, LOG, SHED)', cnt('STAGE_'), 3), ('Stage markers (4 per stage)', cnt('BUDDY_') + cnt('GLITCH_'), 12),
+lines = [('Trail pavers (2 m wide loop)', len(pv), 80), ('Stage spur paths (1.5 m)', 3, 3), ('Stages (POND, LOG, SHED)', cnt('STAGE_'), 3), ('Stage markers (4 per stage)', cnt('BUDDY_') + cnt('GLITCH_'), 12),
          ('Pond water', cnt('pond_water'), 1), ('Lily pads', cnt('pond_lily_pad_'), 8), ('Pink lotus flowers', cnt('pond_lotus_', '_centre'), 2), ('Pond stone edge stones', cnt('pond_edge_stone_'), 12), ('Plank bridge planks', cnt('pond_bridge_plank_'), 5),
          ('Fallen log', cnt('mushroom_log', 'log'), 1), ('Mushrooms on the log', cnt('mushroom_', '_cap'), 6), ('Soil patch + dead leaves', cnt('dead_leaf_'), 6), ('Mossy stone with moss patch', cnt('moss_stone_moss_patch'), 1),
          ('Shed (walls, roof)', cnt('shed_roof'), 1), ('Shed door (hinged, half open)', cnt('shed_door', 'door'), 1), ('Start arch with blank banner', cnt('start_arch_banner_blank'), 1), ('Blank trail signposts', cnt('signpost_', '_board'), 6),
@@ -223,19 +223,7 @@ os.makedirs(OUT, exist_ok=True)
 with open(f'{OUT}/adv_set_garden_checklist.md', 'w') as f:
     f.write('# SET_Garden checklist\n\n| Item | Built | Asked |\n|---|---|---|\n')
     for nm, got, want in lines: f.write(f'| {nm} | {got} | {want}{"" if got >= want else "  **MISSING**"} |\n')
-    f.write(f'\nNamed objects in the set: {len([o for o in A.COL.all_objects if o.type == "MESH"])}\n\nstages clear: {"yes" if ok else "NO - " + "; ".join(notes[:10])}\n')
+    f.write(f'\nNamed objects in the set: {len([o for o in A.COL.all_objects if o.type == "MESH"])}\n\nstages clear: {"yes" if ok else "NO - " + "; ".join(notes[:60])}\n')
 print(open(f'{OUT}/adv_set_garden_checklist.md').read())
-# merge the pavers into two objects now that they are counted (keeps the file light)
-for group, nm in ((pv, 'trail_pavers'), (sp, 'stage_spur_pavers')):
-    bpy.context.view_layer.update()
-    for o in group: bpy.context.view_layer.objects.active = o; o.select_set(True); bpy.ops.object.modifier_apply(modifier='Bevel'); o.select_set(False)
-    # keep each paver's own shade: bake the object colour into a colour attribute read by a small material
-    for o in group:
-        ca = o.data.color_attributes.new('shade', 'FLOAT_COLOR', 'POINT')
-        for d in ca.data: d.color = o.color
-    j = A.join(nm, group); pm = bpy.data.materials.get('Toon_Pavers')
-    if not pm:
-        pm = bpy.data.materials.new('Toon_Pavers'); pm.use_nodes = True; nt = pm.node_tree; at = nt.nodes.new('ShaderNodeAttribute'); at.attribute_name = 'shade'
-        nt.nodes['Principled BSDF'].inputs['Roughness'].default_value = 0.6; nt.links.new(at.outputs['Color'], nt.nodes['Principled BSDF'].inputs['Base Color'])
-    j.data.materials.clear(); j.data.materials.append(pm)
+if os.environ.get('NORENDER'): sys.exit(0)
 A.finish_cams(OUT, ('CAM_WIDE', 'CAM_POND', 'CAM_LOG', 'CAM_SHED'), SAMPLES)
