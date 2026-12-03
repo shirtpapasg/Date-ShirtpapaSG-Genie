@@ -78,7 +78,7 @@ def tail_mat():
     L(c2.outputs['Result'], nt.nodes['Principled BSDF'].inputs['Base Color'])
     return m
 
-NOLINE = bpy.data.collections.new('noline')
+NOLINE = bpy.data.collections.new('noline'); S.collection.children.link(NOLINE)      # linked into the scene, or Blender drops it on save
 BODY = body_mat(); TAIL = tail_mat()
 GREEN = mat('skin_plain', SKIN); BEARD = mat('beard', CREAM, rough=0.9); SPK = mat('spike', SPIKE)
 WHITE_EYE = mat('eye_white', '#FFFFFF', rough=0.9); IRIS = mat('iris', '#2E9E57', rough=0.9); PUPIL = mat('pupil', '#151a22', rough=0.9); BROWM = mat('brow', '#3F6F6C')

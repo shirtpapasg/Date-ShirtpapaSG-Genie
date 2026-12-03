@@ -27,7 +27,7 @@ def rgb(h):
 bpy.ops.wm.read_factory_settings(use_empty=True)
 S = bpy.context.scene
 ROOT = bpy.data.objects.new('Chibi_Lizard', None); S.collection.objects.link(ROOT)
-NOLINE = bpy.data.collections.new('no_outline')          # small face parts get no outline
+NOLINE = bpy.data.collections.new('no_outline'); S.collection.children.link(NOLINE)      # small face parts get no outline; linked into the scene so it survives saving
 
 # ----------------------------------------------------------------------------- materials
 def new_mat(name, col, rough=0.6):

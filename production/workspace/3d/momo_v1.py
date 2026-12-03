@@ -63,7 +63,7 @@ def fur_mat(name, kind):
     c2 = N('ShaderNodeMix'); c2.data_type = 'RGBA'; L(c1.outputs['Result'], c2.inputs['A']); c2.inputs['B'].default_value = hexc(CREAM); L(cream, c2.inputs['Factor'])
     L(c2.outputs['Result'], nt.nodes['Principled BSDF'].inputs['Base Color']); return m
 
-NOLINE = bpy.data.collections.new('noline')
+NOLINE = bpy.data.collections.new('noline'); S.collection.children.link(NOLINE)      # linked into the scene, or Blender drops it on save
 BODY, TAIL, LIMB = fur_mat('fur_body', 'body'), fur_mat('fur_tail', 'tail'), fur_mat('fur_limb', 'limb')
 CREAMM = mat('cream', CREAM); PINKM = mat('ear_pink', EARPINK); BLUSHM = mat('blush', BLUSH); NOSEM = mat('nose', NOSE)
 EYE = mat('eye', DARK, rough=0.9); WHITE_EYE = mat('eye_white', '#FFFFFF', rough=0.9); IRIS = mat('iris', '#8E1F2F', rough=0.9); BROWM = mat('brow', '#9C2F22'); SHINE = mat('shine', '#ffffff', emit=3); LINE = mat('line', LINEC); WHISK = mat('whisker', '#FDF6EA')

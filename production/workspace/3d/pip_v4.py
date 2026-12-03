@@ -83,7 +83,7 @@ def tail_mat():
     nt.links.new(ramp.outputs['Color'], nt.nodes['Principled BSDF'].inputs['Emission Color'])
     return m
 
-NOLINE = bpy.data.collections.new('noline')
+NOLINE = bpy.data.collections.new('noline'); S.collection.children.link(NOLINE)      # linked into the scene, or Blender drops it on save
 BODY = body_mat()
 GREY = mat('fur_grey', '#9199b4')
 WHITE = mat('fur_white', '#f1f2f7')
