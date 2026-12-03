@@ -166,3 +166,14 @@ final video (155 frames); `cut/cutsheet_1..6` two frames per cut), `qa/` (every 
    'P5:7', slips 'spell:P5:7:') moves to 9 ONCE (videos.html, spell.html, mistakes.js, planner.js; marker sm-renumber-v1), tested in
    tests/p5-renumber.test.mjs; the one test pinned to the old no. 7 (M-11 'P5 7 1:39') now reads 'P5 9 1:39'; npm test must show only 208, 636,
    639 failing; the website never deployed; the PR is not merged here (the main session merges it on 5 Dec, when the video goes public).
+
+## Result
+5:11 (310.60 s, 1920x1080, **60 fps**, 18636 frames), 68 staged shots, 2 camera moves. Uploaded as **NEHUZBuYyBc** (https://youtu.be/NEHUZBuYyBc),
+**SCHEDULED**: read back after the upload: privacyStatus private, publishAt **2026-12-05T01:30:00Z** (public then; EP6 goes public 2026-12-04T01:30Z),
+madeForKids true; the buddy thumbnail (Basil, violet, WHAT COMES FIRST?, chip P5). Playlists (`--check` first, then read back): PLNNQRWTNOoB8
+"TheOneApp, Explained · Primary 5" at position **14** and PLPfEuT7l4KjI "TheOneApp, Explained" at position **125** (0-based), both right after the
+new P5 EP6 Fy8RV0Lh6n0 (13 / 124), at the end; no other video moved (Lfl_1J8Wgjo still at 7 and 118, live and public). Chapters in the description
+(0:00, 0:24, 1:08, 1:47, 2:27, 3:04, 3:50, 4:26); `apply_chapters.py --only NEHUZBuYyBc`: 0 of 0 (as EP4-EP6). TheOneApp **PR #323**
+(https://github.com/shirtpapasg/TheOneApp/pull/323): new no. 7, the ice entry and comb renumbered to 9, the one-time progress fold 7 -> 9 with
+tests/p5-renumber.test.mjs; npm test 654: 651 pass, 208 / 642 / 645 fail (= 208 / 636 / 639 on main, renumbered by the six new tests): OPEN,
+not merged here (the main session merges it on 5 Dec). The final mp4 stays in RAM: `/dev/shm/p5ep07ex/p5ep07_ex.mp4`.
