@@ -81,7 +81,7 @@ def tail_mat():
 NOLINE = bpy.data.collections.new('noline')
 BODY = body_mat(); TAIL = tail_mat()
 GREEN = mat('skin_plain', SKIN); BEARD = mat('beard', CREAM, rough=0.9); SPK = mat('spike', SPIKE)
-SCLERA = mat('sclera', '#e8ead9'); IRIS = mat('iris', '#3c5a62', rough=0.2); PUPIL = mat('pupil', '#151a22', rough=0.1)
+WHITE_EYE = mat('eye_white', '#FFFFFF', rough=0.9); IRIS = mat('iris', '#2E9E57', rough=0.9); PUPIL = mat('pupil', '#151a22', rough=0.9); BROWM = mat('brow', '#3F6F6C')
 SHINE = mat('shine', '#ffffff', emit=3); LINE = mat('line', '#1f2c33'); BLUSH = mat('blush', '#ee9f9a')
 CLAW = mat('claw', '#f3efe2'); NOSTRIL = mat('nostril', '#2b3b40')
 
@@ -150,16 +150,20 @@ def place(name, az, z, half, m, out=0.0):
 
 # ---------------- face: big round eyes, wide smile, nostrils, blush ----------------
 for sx in (-1, 1):
-    _, hit, n, q = place(f'sclera{sx}', sx*40, 1.62, (0.13, 0.13, 0.035), SCLERA)
-    for nm, half, out, m in (('iris', (0.10, 0.10, 0.02), 0.03, IRIS), ('pupil', (0.07, 0.07, 0.015), 0.045, PUPIL)):
-        o = ell(f'{nm}{sx}', hit + n*out, half, m, line=False, seg=24); o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = q
-    tx = q @ Vector((1, 0, 0)); ty = q @ Vector((0, 1, 0))
-    for nm, (u, v, r) in {'shine': (-0.03, 0.035, 0.03), 'shineb': (0.03, -0.035, 0.012)}.items():
-        sh = ell(f'{nm}{sx}', hit + n*0.06 + tx*u + ty*v, (r, r, 0.008), SHINE, line=False, seg=16)
-        sh.rotation_mode = 'QUATERNION'; sh.rotation_quaternion = q
-    # dark outline ring around the eye
-    o = ell(f'eyering{sx}', hit - n*0.004, (0.14, 0.14, 0.035), LINE, line=False, seg=24)
-    o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = q
+    hit, n = on_body(sx*40, 1.62); ES = 0.82
+    # Flat eyes lying on the face (house style, same as Momo): white, a large coloured iris, dark pupil, two white
+    # shines; no outline, no bulge. Each piece is its own flat object that hugs the head, so expressions are made
+    # by moving, squashing or swapping flat pieces. The brow is separate too.
+    q = n.to_track_quat('Z', 'Y'); tx = q @ Vector((1, 0, 0)); ty = q @ Vector((0, 1, 0)); inw = -sx*0.018*ES
+    for k, (nm, half, m, (u, v)) in enumerate((('eye', (0.165, 0.175), WHITE_EYE, (0, 0)), ('iris', (0.125, 0.135), IRIS, (inw, -0.012*ES)), ('pupil', (0.070, 0.078), PUPIL, (inw, -0.012*ES)),
+                                              ('shine', (0.040, 0.040), SHINE, (inw - 0.045*ES, 0.050*ES)), ('shineb', (0.018, 0.018), SHINE, (inw + 0.05*ES, -0.06*ES)))):
+        o = ell(f'{nm}{sx}', hit + tx*u + ty*v, (half[0]*ES, half[1]*ES, 0.002), m, line=False, seg=32); o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = q
+        sw = o.modifiers.new('on_face', 'SHRINKWRAP'); sw.target = body; sw.wrap_method = 'NEAREST_SURFACEPOINT'; sw.wrap_mode = 'ABOVE_SURFACE'; sw.offset = 0.003 + 0.002*k
+        o.visible_shadow = False
+    bc = bpy.data.curves.new(f'brow{sx}', 'CURVE'); bc.dimensions = '3D'; bc.bevel_depth = 0.016*ES; bc.bevel_resolution = 2; bsp = bc.splines.new('BEZIER'); bsp.bezier_points.add(2)
+    for bp, (u, v) in zip(bsp.bezier_points, ((-0.13, 0.235), (0.0, 0.275), (0.13, 0.245))):
+        c_, n_, _, _ = bvh.find_nearest(hit + tx*u*ES*sx*-1 + ty*v*ES); bp.co = c_ + n_*0.008; bp.handle_left_type = bp.handle_right_type = 'AUTO'
+    bo = bpy.data.objects.new(f'brow{sx}', bc); S.collection.objects.link(bo); NOLINE.objects.link(bo); bc.materials.append(BROWM)
     place(f'blush{sx}', sx*58, 1.44, (0.07, 0.045, 0.012), BLUSH, out=0.0)
     place(f'nostril{sx}', sx*9, 1.52, (0.02, 0.014, 0.012), NOSTRIL, out=0.0)
 # wide smile from cheek to cheek just above the jaw

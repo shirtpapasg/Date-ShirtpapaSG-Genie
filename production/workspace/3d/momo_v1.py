@@ -139,8 +139,13 @@ nh, nn = on_head(0, 1.365)      # nose: a soft rounded button, wider than tall
 nose = ell('nose', nh + nn*0.012, (0.062, 0.045, 0.03), NOSEM, line=False, seg=24); nose.rotation_mode = 'QUATERNION'; nose.rotation_quaternion = nn.to_track_quat('Z', 'Y')
 for side in (-1, 1): curve(f'smile{side}', [on_head(0, 1.30)[0] + Vector((0, -0.004, 0)), on_head(side*8, 1.255)[0] + Vector((0, -0.004, 0)), on_head(side*16, 1.285)[0] + Vector((0, -0.004, 0))], 0.008, LINE)
 curve('smile_mid', [on_head(0, 1.345)[0] + Vector((0, -0.004, 0)), on_head(0, 1.30)[0] + Vector((0, -0.004, 0))], 0.008, LINE)
-for sx in (-1, 1):   # pink inside the ears
-    ell(f'earin{sx}', (sx*0.475, -0.150, 1.93), (0.15, 0.035, 0.23), PINKM, rot=(math.radians(10), sx*math.radians(9), 0), line=False)
+for sx in (-1, 1):   # pink inside the ears: a flat triangle lying on the ear (same idea as the flat eyes)
+    hit, n, _, _ = bvh.ray_cast(Vector((sx*0.49, -5, 1.90)), Vector((0, 1, 0)))
+    bpy.ops.mesh.primitive_circle_add(vertices=3, radius=0.21, fill_type='TRIFAN', location=hit); o = bpy.context.object; o.name = f'earin{sx}'
+    bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.mesh.subdivide(number_cuts=6); bpy.ops.object.mode_set(mode='OBJECT')
+    o.scale = (0.72, 1.0, 1.0); o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = n.to_track_quat('Z', 'Y') @ Quaternion((0, 0, 1), -sx*math.radians(9))
+    o.data.materials.append(PINKM); NOLINE.objects.link(o); o.visible_shadow = False
+    sw = o.modifiers.new('on_ear', 'SHRINKWRAP'); sw.target = body; sw.wrap_method = 'NEAREST_SURFACEPOINT'; sw.wrap_mode = 'ABOVE_SURFACE'; sw.offset = 0.004
 
 # ---------------- arms (resting, paws at the tummy), feet, tail ----------------
 for sx in (-1, 1):

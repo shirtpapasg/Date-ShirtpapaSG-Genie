@@ -91,23 +91,25 @@ for o in list(S.objects):
     if n.startswith(('arm', 'paw', 'finger')): to_bone(o, f'arm.{sx}')
     elif n.startswith(('foot', 'toe')): to_bone(o, f'foot.{sx}')
     elif n.startswith('tiplock'): to_bone(o, 'tail4')
-    elif n.startswith(('shine',)): pass
     else: to_bone(o, 'head')      # eyes, nose, whiskers, mouth, smile, ear tufts
-for sx in ('-1', '1'):            # shines ride on the eyes so they blink with them
-    for nm in ('shine', 'shineb'):
-        o = D[f'{nm}{sx}']; mw = o.matrix_world.copy(); o.parent = D[f'eye{sx}']; bpy.context.view_layer.update(); o.matrix_world = mw
 tongue_mw = tongue.matrix_world.copy(); tongue.parent = mouth; tongue.parent_type = 'OBJECT'; bpy.context.view_layer.update(); tongue.matrix_world = tongue_mw
 bpy.context.view_layer.update()
 
 # ---------------- controls ----------------
-EYE0 = {sx: D[f'eye{sx}'].scale.copy() for sx in ('-1', '1')}; M0 = mouth.scale.copy()
-EYEL = {sx: D[f'eye{sx}'].location.copy() for sx in ('-1', '1')}
-EYED = {sx: (D[f'eye{sx}'].matrix_basis.to_quaternion() @ Vector((0, -1, 0))).normalized() for sx in ('-1', '1')}
+M0 = mouth.scale.copy()
+# Flat-eye blink: the white, iris and shines shrink away and the dark pupil piece becomes a thin lid line that
+# sits LOW, where the bottom of the eye meets the cheek (the eye closes downwards).
+EP = {sx: {nm: D[f'{nm}{sx}'] for nm in ('eye', 'iris', 'pupil', 'shine', 'shineb')} for sx in ('-1', '1')}
+E_S = {o.name: o.scale.copy() for d in EP.values() for o in d.values()}; E_L = {o.name: o.location.copy() for d in EP.values() for o in d.values()}
 def blink(f, closed):
-    for sx in ('-1', '1'):
-        e = D[f'eye{sx}']; e.scale = (EYE0[sx].x, EYE0[sx].y*(0.07 if closed else 1), EYE0[sx].z); e.keyframe_insert('scale', frame=f)
-        # the closed lid line sits low, where the bottom of the eye meets the cheek (not across the middle)
-        e.location = EYEL[sx] + (EYED[sx]*EYE0[sx].y*0.78 if closed else Vector((0, 0, 0))); e.keyframe_insert('location', frame=f)
+    for sx, d in EP.items():
+        e = d['eye']; down = (e.matrix_basis.to_quaternion() @ Vector((0, -1, 0))).normalized(); low = E_L[e.name] + down*E_S[e.name].y*0.80
+        for nm, o in d.items():
+            s0, l0 = E_S[o.name], E_L[o.name]
+            if not closed: o.scale = s0; o.location = l0
+            elif nm == 'pupil': o.scale = (E_S[e.name].x*0.95, E_S[e.name].y*0.07, s0.z); o.location = low
+            else: o.scale = (s0.x*0.001, s0.y*0.001, s0.z); o.location = low
+            o.keyframe_insert('scale', frame=f); o.keyframe_insert('location', frame=f)
 def talk(f, openness):          # 0 = closed (smile shows), 1 = wide open
     mouth.scale = (M0.x*(0.6 + 0.4*openness), M0.y*max(0.02, openness), M0.z); mouth.keyframe_insert('scale', frame=f)
     smile.scale = (1, 1, 1) if openness < 0.15 else (0.001, 0.001, 0.001); smile.keyframe_insert('scale', frame=f)

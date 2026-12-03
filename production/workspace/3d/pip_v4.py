@@ -65,7 +65,7 @@ def body_mat():
     mix.inputs['A'].default_value = hexc('#9199b4'); mix.inputs['B'].default_value = hexc('#f1f2f7')
     L(mask, mix.inputs['Factor'])
     ear = op('MAXIMUM', egg((0.47, 0.08, 1.87), (0.17, 0.10, 0.19)), egg((-0.47, 0.08, 1.87), (0.17, 0.10, 0.19)))   # soft pink inside the ears
-    mix2 = N('ShaderNodeMix'); mix2.data_type = 'RGBA'; L(mix.outputs['Result'], mix2.inputs['A']); mix2.inputs['B'].default_value = hexc('#d7bccb'); L(ear, mix2.inputs['Factor'])
+    mix2 = N('ShaderNodeMix'); mix2.data_type = 'RGBA'; L(mix.outputs['Result'], mix2.inputs['A']); mix2.inputs['B'].default_value = hexc('#d7bccb'); mix2.inputs['Factor'].default_value = 0.0      # the pink is now a flat piece on each ear (below)
     L(mix2.outputs['Result'], nt.nodes['Principled BSDF'].inputs['Base Color'])
     nz = N('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 60; bump = N('ShaderNodeBump')
     bump.inputs['Strength'].default_value = 0.12; L(nz.outputs['Fac'], bump.inputs['Height'])
@@ -90,6 +90,7 @@ WHITE = mat('fur_white', '#f1f2f7')
 EARIN = mat('ear_inner', '#d2c2cf')
 PINK = mat('nose', '#e89aa8')
 EYE = mat('eye', '#22232f', rough=0.1)
+WHITE_EYE = mat('eye_white', '#FFFFFF', rough=0.9); IRIS = mat('iris', '#6F7890', rough=0.9); PUPIL = mat('pupil', '#22232f', rough=0.9); BROWM = mat('brow', '#6B7390')
 SHINE = mat('shine', '#ffffff', emit=3)
 LINE = mat('line', '#3d4257')
 BROW = mat('brow', '#8a90a6')
@@ -203,13 +204,26 @@ def on_head(az_deg, z, cy=-0.10):
 
 # ---------------- face: the model's own eyes (as glossy dark eyes), nose and whiskers ----------
 for sx, (cen, rad) in EYES.items():
-    hit, n, _, _ = bvh.find_nearest(cen)
-    q = n.to_track_quat('Z', 'Y'); rad = min(max(rad*0.7, 0.07), 0.09)
-    e = ell(f'eye{sx}', hit, (rad, rad*1.1, rad*0.45), EYE, line=False, seg=24); e.rotation_mode = 'QUATERNION'; e.rotation_quaternion = q
-    tx = q @ Vector((1, 0, 0)); ty = q @ Vector((0, 1, 0))
-    for nm, (u, v, r) in {'shine': (-0.3, 0.38, 0.30), 'shineb': (0.3, -0.38, 0.13)}.items():
-        sh = ell(f'{nm}{sx}', hit + n*rad*0.42 + tx*u*rad + ty*v*rad, (r*rad, r*rad, 0.008), SHINE, line=False, seg=16)
-        sh.rotation_mode = 'QUATERNION'; sh.rotation_quaternion = q
+    hit, n, _, _ = bvh.find_nearest(cen); ES = 0.80
+    # Flat eyes lying on the face (house style, same as Momo): white, a large coloured iris, dark pupil, two white
+    # shines; no outline, no bulge. Each piece is its own flat object that hugs the head, so expressions are made
+    # by moving, squashing or swapping flat pieces. The brow is separate too.
+    q = n.to_track_quat('Z', 'Y'); tx = q @ Vector((1, 0, 0)); ty = q @ Vector((0, 1, 0)); inw = -sx*0.018*ES
+    for k, (nm, half, m, (u, v)) in enumerate((('eye', (0.165, 0.175), WHITE_EYE, (0, 0)), ('iris', (0.125, 0.135), IRIS, (inw, -0.012*ES)), ('pupil', (0.070, 0.078), PUPIL, (inw, -0.012*ES)),
+                                              ('shine', (0.040, 0.040), SHINE, (inw - 0.045*ES, 0.050*ES)), ('shineb', (0.018, 0.018), SHINE, (inw + 0.05*ES, -0.06*ES)))):
+        o = ell(f'{nm}{sx}', hit + tx*u + ty*v, (half[0]*ES, half[1]*ES, 0.002), m, line=False, seg=32); o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = q
+        sw = o.modifiers.new('on_face', 'SHRINKWRAP'); sw.target = body; sw.wrap_method = 'NEAREST_SURFACEPOINT'; sw.wrap_mode = 'ABOVE_SURFACE'; sw.offset = 0.003 + 0.002*k
+        o.visible_shadow = False
+    bc = bpy.data.curves.new(f'brow{sx}', 'CURVE'); bc.dimensions = '3D'; bc.bevel_depth = 0.016*ES; bc.bevel_resolution = 2; bsp = bc.splines.new('BEZIER'); bsp.bezier_points.add(2)
+    for bp, (u, v) in zip(bsp.bezier_points, ((-0.13, 0.235), (0.0, 0.275), (0.13, 0.245))):
+        c_, n_, _, _ = bvh.find_nearest(hit + tx*u*ES*sx*-1 + ty*v*ES); bp.co = c_ + n_*0.008; bp.handle_left_type = bp.handle_right_type = 'AUTO'
+    bo = bpy.data.objects.new(f'brow{sx}', bc); S.collection.objects.link(bo); NOLINE.objects.link(bo); bc.materials.append(BROWM)
+EARPINK = mat('ear_pink', '#E8B4C8', rough=0.9)
+for sx in (-1, 1):   # pink inside the ears: a flat piece lying on the ear, like the flat eyes (rounded, to fit Pip's round ears)
+    eh, en, _, _ = bvh.ray_cast(Vector((sx*0.47, -5, 1.86)), Vector((0, 1, 0)))
+    if eh is None: continue
+    o = ell(f'earin{sx}', eh, (0.105, 0.135, 0.002), EARPINK, line=False, seg=32); o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = en.to_track_quat('Z', 'Y')
+    sw = o.modifiers.new('on_ear', 'SHRINKWRAP'); sw.target = body; sw.wrap_method = 'NEAREST_SURFACEPOINT'; sw.wrap_mode = 'ABOVE_SURFACE'; sw.offset = 0.004; o.visible_shadow = False
 tip = min((v.co for v in me.vertices if abs(v.co.x) < 0.08 and v.co.z > 1.1), key=lambda c: c.y)
 nh, nn = on_head(0, tip.z + 0.03)
 bpy.ops.mesh.primitive_cylinder_add(vertices=3, radius=0.062, depth=0.035, location=nh + nn*0.004)   # nose: a soft inverted triangle
