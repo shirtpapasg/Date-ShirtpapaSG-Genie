@@ -156,4 +156,17 @@ output), the ffprobe line. Copied from the vault's `Reference/Explained-Checklis
    642 / 645 may fail; the PR is opened after the upload, never merged here (merged after #332, on 15 Dec); the website never deployed.
 
 ## Result
-(filled after the upload)
+4:47 (286.75 s, 1920x1080, **60 fps**, 17205 frames), 64 staged shots, 2 camera moves, one render. Uploaded as **1q5LMMAw6Ug**
+(https://youtu.be/1q5LMMAw6Ug), **SCHEDULED**: read back after the upload (`qa/readback.txt`): privacyStatus private, publishAt
+**2026-12-15T01:30:00Z** (public then; EP16 goes public 2026-12-14T01:30Z), madeForKids true; the buddy thumbnail set (Pip, violet, WHAT'S IN
+IT?, chip P5). Playlists (`--check` first, then read back): PLNNQRWTNOoB8 "TheOneApp, Explained · Primary 5" at position **24** (25 items)
+and PLPfEuT7l4KjI "TheOneApp, Explained" at position **135** (136 items) (0-based), both right after the new P5 EP16 ArU3N4RM46E (23 / 134), at
+the end, once each; no other video moved. Chapters in the description (0:00, 0:24, 1:06, 1:42, 2:12, 2:41, 3:21, 4:01);
+`apply_chapters.py --only 1q5LMMAw6Ug`: 0 of 0 would change, so no `--apply`.
+TheOneApp **PR #333** (https://github.com/shirtpapasg/TheOneApp/pull/333), branch `p5-17-respiratory-exhaled-explained` STACKED on #332
+(`p5-16-respiratory-air-explained`, its history untouched): one commit 10a3211, a new no. 17 entry right after no. 16 on the Respiratory System
+shelf (the P5 shelves read Reproduction 1-8 | Water 9-13 | Plant Transport System 14, 15 | Respiratory System 16, 17; ten moments, keys
+O.respCirc, CH.respCirc, M-26, M-27, mix:respcirc:56/58/59, lab:p5-4-1, lab:p5-4-2b) and spelling list 17 (six pairs; 8 new Heart clips appended
+to spell.pack, 18,938,588 -> 19,029,804 bytes, 1133 clips). npm test 654: 651 pass; only 208 / 642 / 645 fail (616 passes). OPEN, not merged
+here (merge after #332, on 15 Dec). The shared checkout left clean, detached at 1dc5ebe as found; the lock released only after. The final mp4
+stays in RAM: `/dev/shm/p5ep17ex/p5ep17_ex.mp4`.
