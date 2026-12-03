@@ -68,7 +68,7 @@ STAGED-SHOT CHECK: 66 shots, 65 cuts, 74 voiced lines, 3029 samples, END 289.91 
   ok   shot 66 WIDE : gap u1305 ends 281.51 | cut 282.61 | h1306 starts 283.11
 
 (ii) consecutive framings
-  ok    1 INS   basil+bench            ->  2 WIDE  pip+momo+basil+field    picture change 72 %
+  ok    1 INS   basil+bench            ->  2 WIDE  pip+momo+basil+field    picture change 71 %
   ok    2 WIDE  pip+momo+basil+field   ->  3 CU    momo                    picture change 82 %
   ok    3 CU    momo                   ->  4 CU    pip+lunch               picture change 99 %
   ok    4 CU    pip+lunch              ->  5 WIDE  pip+momo+basil+field    picture change 99 %
