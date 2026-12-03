@@ -1,0 +1,164 @@
+{
+ "episode": "SAU EP14 short1",
+ "title": "Can an animal dry up and wake up?",
+ "tag": "🌏 TheOneApp, Explored",
+ "outro": 2.4,
+ "kws": [
+  [
+   "j1",
+   "bear",
+   "WATER BEAR",
+   "#2d6a4f"
+  ],
+  [
+   "j5",
+   "tun",
+   "TUN",
+   "#bc6c25"
+  ]
+ ],
+ "segments": [
+  {
+   "id": "q1",
+   "scene": "qcard",
+   "text": "Can an animal dry up, and then wake up again?",
+   "new": true
+  },
+  {
+   "id": "j0",
+   "scene": "povShrink",
+   "silent": 2.6,
+   "sfx": [
+    [
+     "space_warp",
+     0.1
+    ],
+    [
+     "sparkle",
+     1.8
+    ],
+    [
+     "drip",
+     2.3
+    ]
+   ]
+  },
+  {
+   "id": "j1",
+   "scene": "povMoss",
+   "soft": true,
+   "text": "You are a water bear. You are no bigger than a full stop. This moss is your forest, and each drop of water is bigger than you.",
+   "sfx": [
+    [
+     "drip",
+     0.4
+    ],
+    [
+     "drip",
+     3.4
+    ],
+    [
+     "drip",
+     6.0
+    ]
+   ]
+  },
+  {
+   "id": "j4",
+   "scene": "povDry",
+   "soft": true,
+   "text": "Day after day, there is no rain. The water around you evaporates. The moss leaves curl up and turn dry.",
+   "sfx": [
+    [
+     "wind",
+     0.0
+    ],
+    [
+     "crackle",
+     4.6
+    ]
+   ]
+  },
+  {
+   "id": "j5",
+   "scene": "povTun",
+   "soft": true,
+   "text": "So you do something amazing. You pull in your legs, curl up into a little ball, and dry out. Now you are a tun.",
+   "sfx": [
+    [
+     "squeeze",
+     2.8
+    ],
+    [
+     "pop",
+     6.2
+    ]
+   ]
+  },
+  {
+   "id": "j6",
+   "scene": "povTun",
+   "soft": true,
+   "text": "You can wait like this for years.",
+   "new_cut": true
+  },
+  {
+   "id": "j8",
+   "scene": "povRain",
+   "silent": 3.0,
+   "sfx": [
+    [
+     "thunder",
+     0.2
+    ],
+    [
+     "rain",
+     0.5
+    ],
+    [
+     "splash",
+     1.5
+    ]
+   ]
+  },
+  {
+   "id": "j9",
+   "scene": "povWake",
+   "soft": true,
+   "text": "Then, rain! Water soaks into the moss, and into you. In a few hours, you swell up, uncurl, stretch your eight legs, and walk away.",
+   "sfx": [
+    [
+     "drip",
+     0.0
+    ],
+    [
+     "bubble",
+     3.0
+    ],
+    [
+     "sparkle",
+     6.4
+    ]
+   ]
+  },
+  {
+   "id": "basil2",
+   "scene": "povWake",
+   "who": "basil",
+   "text": "Best nap ever!",
+   "hold": 0.3
+  },
+  {
+   "id": "watch",
+   "scene": "sgMoss",
+   "text": "Watch the full episode on TheOneApp, Explored.",
+   "hold": 0.3
+  },
+  {
+   "id": "nyk",
+   "scene": "nyk",
+   "excited": true,
+   "text": "Now you know!"
+  }
+ ]
+}
