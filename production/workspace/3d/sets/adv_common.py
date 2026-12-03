@@ -157,7 +157,7 @@ def stage_check(markers, rect, cams=('CAM_WIDE', 'CAM_MED')):
     dg = bpy.context.evaluated_depsgraph_get(); ok = True; notes = []
     x0, x1, y0, y1 = rect
     for o in COL.all_objects:
-        if o.type != 'MESH' or o.name in markers or o.name.endswith('_OUTLINE') or o.name.startswith(('floor', 'ceiling', 'lawn', 'block_above', 'fan_', 'tube_light', 'banner')): continue
+        if o.type != 'MESH' or o.name in markers or o.name.endswith('_OUTLINE') or o.name.startswith(('floor', 'ceiling', 'lawn', 'block_above', 'fan_', 'tube_light', 'banner', 'BUDDY_', 'GLITCH', 'cloud', 'hdb_', 'soil_patch')): continue
         bb = [o.matrix_world @ Vector(c) for c in o.bound_box]
         if max(p.x for p in bb) > x0 and min(p.x for p in bb) < x1 and max(p.y for p in bb) > y0 and min(p.y for p in bb) < y1 and min(p.z for p in bb) < 2.0:
             ok = False; notes.append(f'{o.name} is inside the stage')
@@ -171,3 +171,58 @@ def stage_check(markers, rect, cams=('CAM_WIDE', 'CAM_MED')):
                 hit, loc, nrm, idx, ob, mw = S.ray_cast(dg, c, d.normalized(), distance=d.length + 1)
                 if not hit or ob.name != mn: ok = False; notes.append(f'{cn}: {mn} blocked by {ob.name if hit else "nothing?"}')
     return ok, notes
+
+def finish_cams(outdir, cams, samples=48):
+    """Like finish(), for any list of camera names (first one becomes the scene camera in the saved .blend)."""
+    os.makedirs(outdir, exist_ok=True); S.cycles.samples = samples
+    bpy.context.view_layer.update()
+    for ob in [o for o in COL.all_objects if o.get('hero')]: outline(ob)
+    S.camera = bpy.data.objects[cams[0]]
+    bpy.ops.wm.save_as_mainfile(filepath=f'{outdir}/adv_set_{NAME}.blend', compress=True)
+    for cam in cams:
+        S.camera = bpy.data.objects[cam]; S.render.filepath = f'{outdir}/adv_set_{NAME}_{cam}.png'; bpy.ops.render.render(write_still=True)
+    print('SET DONE', NAME)
+def cone(name, r1, r2, depth, loc, color='leaf', rot=(0, 0, 0), verts=24, hero=False):
+    bpy.ops.mesh.primitive_cone_add(vertices=verts, radius1=r1, radius2=r2, depth=depth, location=loc, rotation=rot)
+    return _finish(bpy.context.object, name, color, 0, hero, True)
+def join(name, objs):
+    """Merge many small pieces into one named object (keeps their colours as vertex... no: use for same-colour pieces)."""
+    bpy.ops.object.select_all(action='DESELECT')
+    for o in objs: o.select_set(True)
+    bpy.context.view_layer.objects.active = objs[0]; bpy.ops.object.join(); o = bpy.context.object; o.name = name; o.data.name = name; return o
+def haze(hexc_, k=0.38): return tuple(a*(1-k) + b*k for a, b in zip(rgb(hexc_), rgb('sky')))
+def hdb_block(nm, x, y, w, floors, wall, stripe, rz):
+    """A far HDB block: storeys of windows with ledges and laundry poles, coloured stripe on top, softened with blue haze.
+    The window face looks along the block's local +X (turn it with rz, in degrees)."""
+    R = math.radians; h = floors*3.0
+    blk = box(f'hdb_{nm}_block', (11, w, h), (x, y, h/2), '#000000', bevel=0.3, rot=(0, 0, R(rz))); blk.color = (*haze(wall)[:3], 1)
+    def on(o): parent(o, blk); return o
+    st = on(box(f'hdb_{nm}_top_stripe', (11.3, w + 0.3, 2.2), (x, y, h - 1.1), '#000000', bevel=0.2, rot=(0, 0, R(rz)))); st.color = (*haze(stripe, 0.25)[:3], 1)
+    on(box(f'hdb_{nm}_roof_tank', (5, 6, 3), (x, y, h + 1.5), '#000000', bevel=0.3, rot=(0, 0, R(rz)))).color = (*haze(wall)[:3], 1)
+    nwin = int(w // 4.2); c, s_ = math.cos(R(rz)), math.sin(R(rz))
+    def face_pt(along, z, out=5.6): return (x + out*c - along*s_, y + out*s_ + along*c, z)
+    wn = box(f'hdb_{nm}_windows', (0.3, 2.2, 1.3), face_pt(-(nwin-1)*2.1, 1.9), '#000000', bevel=0.08, rot=(0, 0, R(rz))); wn.color = (*haze('#6C8FB5', 0.3)[:3], 1)
+    array(wn, ('y', nwin, 4.2), ('z', floors - 1, 3.0)); on(wn)
+    lg = box(f'hdb_{nm}_ledges', (0.7, w - 1.0, 0.22), face_pt(0, 0.95), '#000000', bevel=0.06, rot=(0, 0, R(rz))); lg.color = (*haze('#FFFFFF', 0.3)[:3], 1)
+    array(lg, ('z', floors - 1, 3.0)); on(lg)
+    pl = cyl(f'hdb_{nm}_laundry_poles', 0.07, 2.6, face_pt(-(nwin-1)*2.1 + 1.4, 1.5, 6.9), '#000000', bevel=0, rot=(0, R(90), R(rz)), verts=8); pl.color = (*haze('#C9A36B', 0.3)[:3], 1)
+    array(pl, ('z', nwin, 4.2), ('x', floors - 1, -3.0)); on(pl)
+    return blk
+def tree(name, x, y, h, kind='round'):
+    """kind: 'round' (rounded crown) or 'rain' (wide flat umbrella crown)."""
+    rain = kind == 'rain'
+    t = cyl(f'{name}_trunk', 0.34 if rain else 0.2, h*0.62, (x, y, h*0.31), 'wood', bevel=0.06)
+    blobs = ((0, 0, 0, 2.9, 0.5), (-2.1, 0.5, -0.25, 2.1, 0.5), (2.1, -0.4, -0.2, 2.2, 0.5), (0.3, 1.9, -0.2, 2.0, 0.5), (0, -1.9, -0.25, 2.0, 0.5)) if rain else \
+            ((0, 0, 0, 1.5, 0.85), (-0.9, 0.2, -0.4, 1.1, 0.85), (0.95, -0.2, -0.35, 1.15, 0.85))
+    for k, (dx, dy, dz, r, fl) in enumerate(blobs):
+        parent(ball(f'{name}_crown_{k+1}', r, (x + dx, y + dy, h*0.78 + dz + (0.3 if rain else 0.6)), 'leaf' if k % 2 else '#6DBB62', scale=(1, 1, fl)), t)
+    if rain:
+        for k, a in enumerate((0.6, 2.4, 4.4)): parent(tube(f'{name}_branch_{k+1}', (x, y, h*0.55), (x + math.cos(a)*1.9, y + math.sin(a)*1.9, h*0.78), 0.12, 'wood'), t)
+    return t
+def stage(name, cx, cy, w, d, suffix, face=1):
+    """An empty STAGE_<name> and its 4 markers in a row, 1.2 m apart. Returns (marker names, rect)."""
+    st = bpy.data.objects.new(f'STAGE_{name}', None); st.empty_display_type = 'CUBE'; st.empty_display_size = 0.5; st.location = (cx, cy, 0); st.scale = (w, d, 0.02); COL.objects.link(st)
+    names = []
+    for i, nm in enumerate(('BUDDY_PIP', 'BUDDY_MOMO', 'BUDDY_BASIL', 'GLITCH')):
+        n = f'{nm}_{suffix}'; marker((cx - 1.8 + i*1.2, cy, 0), n, 0.6 if nm == 'GLITCH' else 0.45); names.append(n)
+    return names, (cx - w/2, cx + w/2, cy - d/2, cy + d/2)

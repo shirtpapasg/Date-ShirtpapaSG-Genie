@@ -74,8 +74,8 @@ def ell(name, loc, half, m=None, rot=(0, 0, 0), seg=40, line=True):
     if m: ob.data.materials.append(m)
     if not line: NOLINE.objects.link(ob)
     return ob
-def cone(name, base, direction, length, width, m=None, flat=1.0, line=True):
-    bpy.ops.mesh.primitive_cone_add(vertices=24, radius1=width, radius2=width*0.08, depth=length); ob = bpy.context.object; ob.name = name
+def cone(name, base, direction, length, width, m=None, flat=1.0, line=True, tip=0.08):
+    bpy.ops.mesh.primitive_cone_add(vertices=24, radius1=width, radius2=width*tip, depth=length); ob = bpy.context.object; ob.name = name
     d = Vector(direction).normalized(); ob.rotation_euler = d.to_track_quat('Z', 'Y').to_euler(); ob.location = Vector(base) + d*length*0.5
     ob.scale = (1, flat, 1); bpy.ops.object.shade_smooth()
     if m: ob.data.materials.append(m)
@@ -98,7 +98,7 @@ parts = [ell('head', (0, -0.08, 1.44), (0.66, 0.58, 0.50)), ell('muzzle', (0, -0
          ell('chest', (0, -0.12, 0.90), (0.43, 0.40, 0.32)), ell('body', (0, 0.02, 0.54), (0.53, 0.52, 0.50)), ell('hips', (0, 0.06, 0.31), (0.60, 0.54, 0.31))]
 for sx in (-1, 1):
     parts += [ell(f'cheek{sx}', (sx*0.40, -0.20, 1.29), (0.31, 0.31, 0.23)), ell(f'haunch{sx}', (sx*0.42, 0.06, 0.33), (0.25, 0.31, 0.27)),
-              cone(f'ear{sx}', (sx*0.42, 0.02, 1.70), (sx*0.36, -0.02, 1.0), 0.56, 0.36, flat=0.62),
+              cone(f'ear{sx}', (sx*0.40, 0.02, 1.68), (sx*0.5, -0.02, 0.866), 0.56, 0.36, flat=0.62, tip=0.24),      # rounded tip, leaning out: 60 degrees up from level
               cone(f'cheekfluff{sx}a', (sx*0.60, -0.10, 1.30), (sx*1.0, 0.1, -0.35), 0.20, 0.12, flat=0.6),
               cone(f'cheekfluff{sx}b', (sx*0.60, -0.08, 1.42), (sx*1.0, 0.1, 0.05), 0.17, 0.10, flat=0.6)]
 body = fuse('momo_body', parts, BODY)
@@ -116,11 +116,11 @@ def curve(name, pts, rad, m):
 
 # ---------------- face: big dark eyes with shines, pink triangle nose, 'w' smile, blush, whiskers ----------------
 for sx in (-1, 1):
-    e, hit, n, q = stick(f'eye{sx}', sx*25, 1.47, (0.115, 0.14, 0.05), EYE)
+    e, hit, n, q = stick(f'eye{sx}', sx*31, 1.47, (0.145, 0.115, 0.05), EYE)      # wider apart, oval sideways
     tx = q @ Vector((1, 0, 0)); ty = q @ Vector((0, 1, 0))
-    for nm, (u, v, r) in {'shine': (-0.04, 0.055, 0.04), 'shineb': (0.04, -0.055, 0.018)}.items():
+    for nm, (u, v, r) in {'shine': (-0.055, 0.04, 0.04), 'shineb': (0.055, -0.04, 0.018)}.items():
         sh = ell(f'{nm}{sx}', hit + n*0.045 + tx*u + ty*v, (r, r, 0.01), SHINE, line=False, seg=16); sh.rotation_mode = 'QUATERNION'; sh.rotation_quaternion = q
-    stick(f'blush{sx}', sx*43, 1.27, (0.10, 0.06, 0.012), BLUSHM)
+    stick(f'blush{sx}', sx*47, 1.27, (0.10, 0.06, 0.012), BLUSHM)
     for k, (dz, ang) in enumerate(((0.03, 0.10), (-0.02, -0.06))):
         root, _ = on_head(sx*36, 1.30 + dz); d = Vector((sx*1.0, -0.12, ang)).normalized(); Lw = 0.36
         bpy.ops.mesh.primitive_cylinder_add(radius=0.004, depth=Lw, location=root + d*Lw*0.5); w = bpy.context.object; w.name = f'whisker{sx}{k}'
@@ -132,7 +132,7 @@ nose.rotation_mode = 'QUATERNION'; nose.rotation_quaternion = nn.to_track_quat('
 for side in (-1, 1): curve(f'smile{side}', [on_head(0, 1.30)[0] + Vector((0, -0.004, 0)), on_head(side*8, 1.255)[0] + Vector((0, -0.004, 0)), on_head(side*16, 1.285)[0] + Vector((0, -0.004, 0))], 0.008, LINE)
 curve('smile_mid', [on_head(0, 1.345)[0] + Vector((0, -0.004, 0)), on_head(0, 1.30)[0] + Vector((0, -0.004, 0))], 0.008, LINE)
 for sx in (-1, 1):   # pink inside the ears
-    cone(f'earin{sx}', (sx*0.45, -0.15, 1.80), (sx*0.36, -0.02, 1.0), 0.36, 0.20, PINKM, flat=0.22, line=False)
+    ell(f'earin{sx}', (sx*0.535, -0.125, 1.90), (0.125, 0.035, 0.20), PINKM, rot=(math.radians(8), sx*math.radians(30), 0), line=False)
 
 # ---------------- arms (resting, paws at the tummy), feet, tail ----------------
 for sx in (-1, 1):
