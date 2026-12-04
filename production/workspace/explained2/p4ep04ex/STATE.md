@@ -41,3 +41,23 @@ at the edge, the garden's world edge showing, the rain tree without its crown, t
 `make_voice.py` -> `build_tl.py 1` -> `dump_cues.js 1` -> `song.js 1` -> `../kit/bubble_layout.js . 1` -> `python3 fixbub.py` ->
 `../kit/shot_check.js . out/shot_census.json .1` -> `../qa/shot_rules.py . out/shot_census.json --basil-set basil_` -> `./run_render.sh`
 -> the checks on the video. All of it, then the upload: `bash rebuild_and_upload.sh`.
+
+## 60 fps re-render + the "Now you know!" mouth fix (4 Dec 2026)
+The teacher, 3 Dec: "all should be render at 60fps"; and the 3 Dec rule "a buddy never speaks without a moving mouth" ("redo EP7. Basil mouth
+not moving as he speaks", "please ensure such issues are not made"): today's qa/shot_rules.py failed the census on the chant u1305 (the trio
+in their cheer paintings, 290.6-291.6 s). The coordinator's decision (4 Dec): apply the fix in the same re-render.
+- **The one change besides the frame rate** (s3.js, the NOW YOU KNOW! card, as P5 EP7): the trio SAY "Now you know!" in their talking paintings
+  (lip-sync; a hop on "Now": jump at h1305 -.02 / +.06 / +.14, 26 px) and the cheer bursts start when the chant ends (`nykEnd()` =
+  u1305.end, the same .25 / .5 offsets). Timeline, words, voices, music and length unchanged. render.js `FPS = 60`.
+- **Live now: 0gKd_-KV6AE** (public, Made for Kids, 2026-12-04), replaced **ewzdbEf_wiM** (NEW VERSION first line, out of both P4 playlists,
+  Unlisted with set_unlisted.py, never deleted). PLK9BW3T6kXx4 and PLPfEuT7l4KjI: index 6 in both (the old one's exact slot, after
+  W4oLvrD99XM). Title, description (chapters), tags, category 27 from the live copy (`upload_ex_60.json`); the upload came back without its
+  tags, so they were sent again (videos.update, the whole snippet; read back identical). Buddy thumbnail `thumb_buddy.jpg`.
+  set_buddy_thumbs.py MAP -> 0gKd_-KV6AE; apply_chapters.py --only 0gKd_-KV6AE: 0 of 0.
+- Checks: ffprobe 1920,1080,60/1, 17741 frames; 295.683 s vs 295.700 s at 30 fps; -16.0 LUFS, true peak -1.8 dBTP; 0 decode errors; mix
+  0 NaN; voice clips re-made (largest length change 14 ms; the committed timeline kept); shot_rules ALL PASS on the census and the video;
+  hold_check longest 7.2 s (as at 30 fps); camera_motion_check PASS; no face covered. Compare sheet (9 times): the same pictures (1.1-6.2/255).
+  The first video check failed one cut (shot 1 -> 2 "0 %"): a checker off-by-one at 60 fps (t0 3.1500000000000004 lands a hair after frame
+  189 = 3.15 s, so the cut is frame 190), fixed in qa/shot_rules.py (the cut frame found with the renderer's own float test); 81 % after.
+- Known, NOT changed (outside this fix): Momo wears her scarf and medal and Pip his goggles in this older episode (the 30 Nov "no items" rule
+  came after it), as in the live 30 fps copy.

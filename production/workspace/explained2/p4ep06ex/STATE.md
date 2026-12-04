@@ -56,3 +56,19 @@ ears at the top edge, a 0.39 s gap cut before POP! (r112's pause lengthened).
 `make_voice.py` -> `build_tl.py 1` -> `dump_cues.js 1` -> `song.js 1` -> `../kit/bubble_layout.js . 1` -> `python3 fixbub.py` ->
 `../kit/shot_check.js . out/shot_census.json .1` -> `../qa/shot_rules.py . out/shot_census.json --basil-set basil_` -> `./run_render.sh`
 -> the checks on the video. All of it, then the upload: `bash rebuild_and_upload.sh`.
+
+## 60 fps re-render + the "Now you know!" mouth fix (4 Dec 2026)
+The teacher, 3 Dec: "all should be render at 60fps"; today's qa/shot_rules.py (the 3 Dec rule "a buddy never speaks without a moving mouth")
+failed the census on the chant u1305 (the trio in their cheer paintings, 244.6-245.5 s); the coordinator's decision (4 Dec): fix it in the
+same re-render.
+- **The one change besides the frame rate** (s3.js, the NOW YOU KNOW! card, as P5 EP7): the trio SAY "Now you know!" in their talking
+  paintings (a hop on "Now") and the cheer bursts start when the chant ends (`nykEnd()` = u1305.end). Timeline, words, voices, music and
+  length unchanged. render.js `FPS = 60`.
+- **Live now: PJnYXTPaoiM** (public, Made for Kids, 2026-12-04), replaced **pml6jyfGV2M** (NEW VERSION first line, out of both P4 playlists,
+  Unlisted, never deleted). PLK9BW3T6kXx4 and PLPfEuT7l4KjI: index 8 in both (the old one's slot, after Lt_Xg7oMZ4c). Title, description
+  (chapters), tags, category from the live copy (`upload_ex_60.json`; the upload came back without its tags, sent again); buddy thumbnail
+  `thumb_buddy.jpg`. set_buddy_thumbs.py MAP -> PJnYXTPaoiM; apply_chapters.py --only PJnYXTPaoiM: 0 of 0.
+- Checks: ffprobe 1920,1080,60/1, 14977 frames; 249.617 s vs 249.633 s at 30 fps; -16.0 LUFS, true peak -3.7 dBTP; 0 decode errors; mix
+  0 NaN; voice clips re-made (largest length change 15 ms; the committed timeline kept); shot_rules ALL PASS (census and video); hold_check
+  longest 7.2 s (as at 30 fps); camera_motion_check PASS; no face covered. Compare sheet: the same pictures (1.2-3.1/255).
+- Known, NOT changed: Momo's scarf and medal, Pip's goggles (the 30 Nov "no items" rule came after this episode), as in the live copy.

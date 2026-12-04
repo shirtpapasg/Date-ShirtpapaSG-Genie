@@ -63,6 +63,10 @@ if a.video:
     VFPS = (lambda n, d=1: float(n) / float(d))(*_r.split('/'))
     for s in shots[1:]:   # (a cut out of a MOVE is skipped: the move lands on its next framing by design)
         k = int(np.ceil(s['t0'] * VFPS - 1e-6))
+        # (4 Dec, P4 EP4 at 60 fps) the cut's first frame is the first one the renderer draws in the new shot: render.js draws frame k at
+        # t = k / FPS and kit/stage.js switches when t >= t0, so a t0 a hair above a frame time (3.1500000000000004 at 60 fps: frame 189 is
+        # 3.15, still the old shot) cuts one frame later; step on to that frame (the same float test; nothing changes where it already held)
+        while k / VFPS < s['t0']: k += 1
         if 0 < k < len(F): d = float((np.abs(F[k] - F[k - 1]).max(axis=2) > 18).mean()); vid[s['i']] = d
         # the transition kit (../transitions.js, 30 Nov): a POP! back (subj "pop-back") is not a cut: it grows out of the shot before it and
         # lands on the shot after it, like a MOVE (backward compatible: no earlier episode has that subject)
