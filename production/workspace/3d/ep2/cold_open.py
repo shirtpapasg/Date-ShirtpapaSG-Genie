@@ -258,9 +258,9 @@ def overlay(im, shot, t):
         if kind == 'idea':
             pill(txt, 380, 110, 96, (255, 255, 255, 255), (30, 150, 70, 245))
             pill('RULE 1 · GREEN = PLANT', 1400, 150, 60, (20, 24, 40, 255), (120, 235, 255, 245), 30); qmark(1400, 330, 110 if t - shot['t0'] > 1.0 else 44)
-        if kind == 'page':                                    # the notebook page: Pip's sketch of Grandpa is the teacher's to paint; a plain page for now
-            d.rounded_rectangle([1180, 250, 1800, 900], radius=18, fill=(246, 240, 222, 255), outline=(120, 100, 70, 255), width=8)
-            f = ImageFont.truetype(F, 56); d.text((1250, 290), "GRANDPA", font=f, fill=(70, 60, 50, 255)); f = ImageFont.truetype(F, 330); d.text((1375, 400), "?", font=f, fill=(70, 60, 50, 255))
+        if kind == 'page':                                    # the notebook page, exactly as drawn in the published episode (the teacher: reuse it)
+            pg_ = Image.open(os.path.join(HERE, "ep2/ref/grandpa_page.png")).convert("RGB").resize((760, 560), Image.LANCZOS)
+            im.paste((40, 34, 70), (1090, 250, 1090 + 780, 250 + 580)); im.paste(pg_, (1100, 260))
     if not GL[shot.get('gl', 'idle')].hide_render:           # the stand-in tag, as in the published episode
         f = ImageFont.truetype(F, 26); txt = "GLITCH v0.3: stand-in until the paintings arrive"; w = d.textlength(txt, font=f)
         d.rounded_rectangle([1920 - w - 44, 1030, 1904, 1070], radius=10, fill=(20, 24, 40, 200)); d.text((1920 - w - 30, 1036), txt, font=f, fill=(255, 255, 255, 255))
