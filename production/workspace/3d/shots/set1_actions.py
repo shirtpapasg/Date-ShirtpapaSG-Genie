@@ -36,7 +36,7 @@ S.render.use_border = True; S.render.use_crop_to_border = False
 S.render.border_min_x, S.render.border_max_x, S.render.border_min_y, S.render.border_max_y = 0.0, 1.0, float(os.environ.get("BY0", 0.25)), float(os.environ.get("BY1", 0.80))
 
 R = math.radians
-sys.path.insert(0, os.path.join(HERE, 'shots')); from buddy_motion import walk_arm, clear_arms
+sys.path.insert(0, os.path.join(HERE, 'shots')); from buddy_motion import walk_arm, clear_arms, LEG
 def ss(x): x = max(0.0, min(1.0, x)); return x * x * (3 - 2 * x)
 MODELS = {'Pip': ('Pip_standing.blend', 0.40), 'Momo': ('Momo_standing.blend', 0.40), 'Basil': ('Basil_3D_rig.blend', 0.45)}
 MX = {'Pip': -1.8, 'Momo': -0.6, 'Basil': 0.6}
@@ -65,7 +65,7 @@ def a_walk(u, dirn=1, name='Momo'):
     out = math.sin(math.pi * u / 2.0)                       # walks out for a second, turns, walks back
     xl, ol = walk_arm(name, -s); xr, orr = walk_arm(name, s)
     # the body stays in one piece: it rocks as a whole (roll) instead of bending in the middle
-    return {'leg.L': (30 * s, 0, 0), 'leg.R': (-30 * s, 0, 0), 'arm.L': (xl, 0, -ol), 'arm.R': (xr, 0, orr), 'head': (-2, 0, 2.0 * s)}, \
+    return {'leg.L': (LEG[name] * s, 0, 0), 'leg.R': (-LEG[name] * s, 0, 0), 'arm.L': (xl, 0, -ol), 'arm.R': (xr, 0, orr), 'head': (-2, 0, 2.0 * s)}, \
            {'z': 0.03 * abs(c), 'x': dirn * 0.42 * out, 'yaw': dirn * 78 * math.tanh(6 * math.cos(math.pi * u / 2.0)), 'roll': 3.0 * s}
 def a_hop(u):
     T = 0.7; v = (u % T) / T; up = 4 * v * (1 - v) if v < 1 else 0; sq = math.sin(v * math.pi)

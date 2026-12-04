@@ -4,10 +4,11 @@ Arm clearance was measured with arm_clearance.py (share of the arm inside the bo
   Momo  - safe forward; needs 8 degrees out, plus 1 more degree out per degree of backward swing, back limit 12.
   Basil - safe everywhere once the arm is 8 degrees out.
 Angles are bone Euler degrees: x negative = forward/up, z negative = outward for the LEFT arm (mirrored on the right)."""
-ARM = {'Pip': dict(fwd=-36, back=36, out=0, per_back=0.0),          # re-measured after slimming: clear from 40 forward to 50 back
-       'Momo': dict(fwd=-34, back=30, out=0, per_back=0.0),          # re-measured with her arms lowered: clear across the whole swing
+ARM = {'Pip': dict(fwd=-36, back=36, out=0, per_back=0.0),          # measured on the teacher's final shape: clear across the whole swing
+       'Momo': dict(fwd=-40, back=14, out=0, per_back=0.0),          # measured on the teacher's final shape: her arms start partly tucked into the shoulders, forward is clearest
        'Basil': dict(fwd=-28, back=24, out=8, per_back=0.0),
        'BasilOld': dict(fwd=-24, back=24, out=0, per_back=0.0)}       # one-piece Basil: skinned arms, no clearance rule needed
+LEG = {'Pip': 22, 'Momo': 26, 'BasilOld': 30, 'Basil': 30}      # leg swing each way, degrees: smaller for short, wide legs
 def walk_arm(name, s):
     """Arm angles for a walk swing, s from -1 (forward) to +1 (back). Returns x and the outward angle (positive number)."""
     a = ARM[name]; x = (a['fwd'] + a['back']) / 2 + (a['back'] - a['fwd']) / 2 * s
