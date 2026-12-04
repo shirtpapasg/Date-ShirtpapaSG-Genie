@@ -9,7 +9,7 @@ a = [x for x in sys.argv if x.endswith('.png')]; out = a[0]; spp = int(sys.argv[
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 bpy.ops.wm.open_mainfile(filepath=os.path.join(HERE, 'sets/out/adv_set_garden.blend')); S = bpy.context.scene
 marks = {o.name: tuple(round(v, 2) for v in o.matrix_world.translation) for o in S.objects if o.name.startswith(('BUDDY', 'GLITCH'))}
-print("MARKERS", marks)
+print("ODD", [(o.name, o.type) for o in S.objects if o.type not in ("MESH", "CAMERA", "LIGHT", "EMPTY") or any(k in o.name.lower() for k in ("line", "ray", "guide", "dash", "wire", "path"))][:20])
 for o in S.objects:
     if o.name.startswith(('BUDDY', 'GLITCH')) or o.type in ('CURVE', 'EMPTY') and 'GUIDE' in o.name.upper(): o.hide_render = True
 P = Vector(marks.get('BUDDY_BASIL', (0.6, 0, 0))); P.z = 0
@@ -59,6 +59,7 @@ bpy.ops.mesh.primitive_cone_add(vertices=24, radius1=0.035, radius2=0.02, depth=
 bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.055, depth=0.02, location=C + Vector((-0.345, 0, -0.035))); rose = bpy.context.object; rose.rotation_euler = (0, R(-68), 0); rose.data.materials.append(tin)
 bpy.ops.mesh.primitive_torus_add(major_radius=0.085, minor_radius=0.013, location=C + Vector((0.13, 0, 0.02))); hd = bpy.context.object; hd.rotation_euler = (R(90), 0, 0); hd.data.materials.append(tin)
 grp = bpy.data.objects.new("CAN", None); S.collection.objects.link(grp); grp.location = C
+bpy.context.view_layer.update()
 for o in (can, spout, rose, hd): mw = o.matrix_world.copy(); o.parent = grp; o.matrix_world = mw
 grp.rotation_euler = (0, R(-22), 0)
 random.seed(4); head_top = h.matrix_world @ Vector((0.096, -0.05, 1.0)); src_p = C + Vector((-0.36, 0, -0.06))
