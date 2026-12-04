@@ -1,0 +1,141 @@
+{
+ "episode": "SAU EP15 short1",
+ "title": "Is every germ alive?",
+ "tag": "🌏 TheOneApp, Explored",
+ "outro": 2.4,
+ "kws": [
+  [
+   "j5",
+   "bacterium",
+   "BACTERIUM",
+   "#2a9d8f"
+  ],
+  [
+   "j8",
+   "viruses",
+   "VIRUS",
+   "#7209b7"
+  ]
+ ],
+ "segments": [
+  {
+   "id": "q1",
+   "scene": "qcard",
+   "text": "Is every germ alive?",
+   "new": true
+  },
+  {
+   "id": "j0",
+   "scene": "povShrink",
+   "silent": 2.4,
+   "sfx": [
+    [
+     "breath",
+     0.0
+    ],
+    [
+     "space_warp",
+     0.5
+    ],
+    [
+     "sparkle",
+     1.9
+    ]
+   ]
+  },
+  {
+   "id": "j5",
+   "scene": "povRod",
+   "soft": true,
+   "text": "Inside it is a tiny rod. This is a T B bacterium, a living thing made of just one cell.",
+   "sfx": [
+    [
+     "sparkle",
+     0.4
+    ]
+   ]
+  },
+  {
+   "id": "j6",
+   "scene": "povSplit",
+   "soft": true,
+   "text": "Watch. Slowly, it grows longer. Then it splits into two. A bacterium can grow and reproduce, all by itself.",
+   "sfx": [
+    [
+     "ep09_tick",
+     1.0
+    ],
+    [
+     "ep09_tick",
+     1.6
+    ],
+    [
+     "ep09_tick",
+     2.2
+    ],
+    [
+     "ep08_snap",
+     4.5
+    ]
+   ]
+  },
+  {
+   "id": "j8",
+   "scene": "povVirus",
+   "soft": true,
+   "text": "These tiny balls are measles viruses. More than ten of them could line up along one T B bacterium.",
+   "sfx": [
+    [
+     "pop",
+     6.0
+    ]
+   ],
+   "new_cut": true
+  },
+  {
+   "id": "j9",
+   "scene": "povVirus",
+   "soft": true,
+   "text": "A virus can't grow. It can't make copies by itself. It drifts, until it gets inside a body cell."
+  },
+  {
+   "id": "j10",
+   "scene": "povCopy",
+   "soft": true,
+   "text": "Inside, the virus uses the cell's own parts to make many new viruses. Then they come out, ready to spread.",
+   "sfx": [
+    [
+     "bubble",
+     4.5
+    ],
+    [
+     "bubble",
+     5.3
+    ],
+    [
+     "bubble",
+     6.1
+    ]
+   ]
+  },
+  {
+   "id": "momo1",
+   "scene": "povCopy",
+   "who": "momo",
+   "text": "So a virus needs a cell to make more of itself!",
+   "hold": 0.3
+  },
+  {
+   "id": "watch",
+   "scene": "povGrow",
+   "text": "Watch the full episode on TheOneApp, Explored.",
+   "hold": 0.3
+  },
+  {
+   "id": "nyk",
+   "scene": "nyk",
+   "excited": true,
+   "text": "Now you know!"
+  }
+ ]
+}
