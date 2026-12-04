@@ -21,6 +21,10 @@ CFG = {
     tail=[(0.0, 0.15, 0.08), (-0.2, 0.22, 0.10), (-0.3, 0.26, 0.20), (-0.28, 0.27, 0.35), (-0.3, 0.27, 0.47)],
     shoulder=(0.175, 0.0, 0.50), arm_len=0.30, arm_fwd=0, arm_in=0, arm_yaw=0, arm_mirror_sg=1,
     hip=(0.13, 0.0, 0.10), leg_len=0.34, leg_out=0, leg_flip=False, leg_mirror=True, leg_mirror_sg=1),
+ "Basil3": dict(cx=0.10, hips=(0.03, 0.20), chest=(0.03, 0.48), neck=(0.02, 0.60), top=(0.0, 0.95),      # soft 3D body + the flat-sheet arm and leg
+    tail=[(0.05, 0.12, 0.07), (-0.13, 0.22, 0.08), (-0.28, 0.28, 0.17), (-0.28, 0.29, 0.34), (-0.29, 0.28, 0.47)],
+    shoulder=(0.185, -0.01, 0.535), arm_len=0.29, arm_fwd=0, arm_in=0, arm_yaw=0, arm_mirror_sg=1,
+    hip=(0.145, -0.01, 0.26), leg_len=0.34, leg_out=0, leg_flip=False, leg_mirror=True, leg_mirror_sg=1),
  "Momo": dict(cx=0.10, hips=(0.03, 0.14), chest=(0.02, 0.42), neck=(0.0, 0.52), top=(0.0, 0.92),
     ear=((0.17, 0.0, 0.85), (0.20, 0.0, 0.98)),
     tail=[(-0.10, 0.18, 0.08), (-0.26, 0.17, 0.15), (-0.27, 0.17, 0.32), (-0.22, 0.17, 0.46), (-0.30, 0.17, 0.55)],
