@@ -144,3 +144,19 @@ the video only and was not uploaded: a 10.0 s hold (the cooling graph -> the war
 place; the warming graph is now on a pale blue with the glass at the left) and a near-duplicate cut at 65.12 s (card 1's intro was drawn
 over the blurred shot before it; now over the Help Desk); the MILK label was also raised above the basin's rim; re-rendered. TheOneApp
 PR #311 merged (npm test as main).
+
+## 60 fps + chant fix, 4 Dec 2026 (`bash rerender60.sh 19`)
+- Re-rendered at 60 fps (render.js already `FPS = +(process.env.FPS || 60)`), the committed `tl_p1.json` and cues kept byte-identical;
+  voice clips re-made (largest length change 10 ms).
+- **The one change besides the frame rate** (s3.js, the NOW YOU KNOW! card, as P4 EP4-6, EP17-18): the trio SAY "Now you know!" in
+  their talking paintings (a hop on "Now") and the cheer bursts start when the chant ends (`nykEnd()` = u1305.end). Before the fix the
+  census failed the mouth rule at u1305; after it ALL RULES PASS. Words, art, timeline, voices, music and length unchanged.
+- **Live now: w_N_l9-rhi0** (public, Made for Kids, 2026-12-04), replaced **dWJTNBBCf08** (NEW VERSION first line, out of both P4
+  playlists, Unlisted, never deleted). PLK9BW3T6kXx4 and PLPfEuT7l4KjI: index 21 in both (the old one's slot, after gP7rXXpz4W0; the
+  first read-back of the big playlist lagged, a full re-read shows it right). Title, description, tags (12), category 27 from the live
+  copy (`upload_ex_60.json`); buddy thumbnail `thumb_buddy.jpg` (matches the live one, 0.13/255). set_buddy_thumbs.py: not in MAP;
+  apply_chapters.py --only w_N_l9-rhi0: 0 of 0.
+- Checks: ffprobe 1920,1080,60/1, 17246 frames; 287.433 s vs 287.433 s at 30 fps; -16.1 LUFS, true peak -3.9 dBTP; 0 decode errors;
+  mix 0 NaN; shot_rules ALL PASS (census and video); hold_check longest 9.25 s; camera_motion_check PASS; no face covered. Compare
+  sheet: the same pictures (1.1-3.9/255); the live copy's YouTube frames hq1-3 are the same shots (2.6-11.3; looked at: the same art,
+  the camera and mouth a moment apart).
