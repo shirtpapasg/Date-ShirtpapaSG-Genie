@@ -38,5 +38,15 @@ bpy.context.view_layer.objects.active = rig; bpy.ops.object.mode_set(mode='EDIT'
 for b in rig.data.edit_bones:
     if b.name.startswith("tail"):
         b.head = ri @ (T @ (rig.matrix_world @ b.head)); b.tail = ri @ (T @ (rig.matrix_world @ b.tail))
-bpy.ops.object.mode_set(mode='OBJECT')
+bpy.ops.object.mode_set(mode='OBJECT'); bpy.context.view_layer.update()
+# rebuild the tail bones from the tail's own skin, so they run down the middle of the moved tail
+gn = {g.name: g.index for g in body.vertex_groups}; V = [(mw @ v.co, {g.group: g.weight for g in v.groups}) for v in body.data.vertices]; tj = []
+for k in range(1, 4):
+    pts = [p for p, w in V if w.get(gn[f"tail{k}"], 0) > 0.25 and w.get(gn[f"tail{k+1}"], 0) > 0.25]; tj.append(sum(pts, Vector()) / len(pts) if pts else None)
+t4 = [p for p, w in V if w.get(gn["tail4"], 0) > 0.6]
+if all(p is not None for p in tj) and t4:
+    bpy.ops.object.mode_set(mode='EDIT'); eb = rig.data.edit_bones
+    tip = max(t4, key=lambda p: (p - tj[2]).length); chain = [target] + tj + [tip]
+    for k in range(4): eb[f"tail{k+1}"].head = ri @ chain[k]; eb[f"tail{k+1}"].tail = ri @ chain[k + 1]
+    bpy.ops.object.mode_set(mode='OBJECT'); print("TAIL chain", [tuple(round(c, 3) for c in p) for p in chain])
 bpy.ops.wm.save_as_mainfile(filepath=dst)
