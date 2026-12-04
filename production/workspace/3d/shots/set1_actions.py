@@ -124,7 +124,8 @@ def state(name, t, i):
 if mode == 'a0':
     S.render.filepath = os.path.join(outdir, 'a0.png'); os.makedirs(outdir, exist_ok=True); bpy.ops.render.render(write_still=True); print('A0 DONE'); sys.exit()
 os.makedirs(outdir, exist_ok=True)
-for fr in range(f0, f1 + 1):
+STEP = int(os.environ.get('STEP', 2))      # the 3D picture is rendered at 30 fps (every 2nd frame of the 60 fps timeline); compose.py shows each twice
+for fr in range(f0, f1 + 1, STEP):
     path = os.path.join(outdir, f'f{fr:04d}.png')
     if os.path.exists(path): continue
     t = (fr - 1) / FPS; T0 = time.time()

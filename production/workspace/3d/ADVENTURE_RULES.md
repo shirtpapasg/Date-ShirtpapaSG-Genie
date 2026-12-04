@@ -24,3 +24,9 @@ The teacher gave these 13 rules on 2026-12-04 and asked for them to be added to 
 - Rule 12: no 3D scene is built into an episode before its script is approved. Performance tests of the buddies are allowed.
 - Rule 13: the 3D session does not touch Explained or the other sessions' files.
 - Project note: [[theoneapp-3d]]. Blender method: [[Blender-3D]].
+
+## Frame rate for 3D (the teacher chose option A, 2026-12-04)
+
+- The **3D picture is rendered at 30 fps**. This is an exception to the 3 Dec rule (render everything at 60 fps), for the 3D picture only, to halve the render time.
+- The **video file is still 1920x1080 at 60 fps**: each 3D frame is shown twice.
+- **Flat overlays move at a true 60 fps**: on-screen words, the clock, the orange "?", sound-words, the score bar, and any 2D camera push or pan done when the shot is put together.

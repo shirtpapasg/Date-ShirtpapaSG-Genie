@@ -42,7 +42,8 @@ for name, (x0, y0) in ROW.items():
     h.scale = (1 / top,) * 3                                                 # all three shown at the same standing height
     BUD[name] = (h, rig, x0, y0)
 os.makedirs(outdir, exist_ok=True)
-for fr in range(f0, f1 + 1):
+STEP = int(os.environ.get('STEP', 2))      # 3D picture at 30 fps; the video file stays 60 fps with each frame shown twice
+for fr in range(f0, f1 + 1, STEP):
     path = os.path.join(outdir, f'f{fr:04d}.png')
     if os.path.exists(path): continue
     t = (fr - 1) / FPS; T0 = time.time()
