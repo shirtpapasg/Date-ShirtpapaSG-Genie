@@ -29,7 +29,7 @@ for o in S.objects:
 
 # ---------------------------------------------------------------- the stage (by the trail's start arch)
 P = Vector((0.6, 0.0, 0.0))                       # Basil's pot
-POS = {'Basil': P, 'Momo': P + Vector((1.05, -0.15, 0)), 'Pip': P + Vector((1.95, -0.05, 0)), 'Glitch': P + Vector((-1.15, 0.15, 0))}
+POS = {'Basil': P, 'Momo': P + Vector((0.85, -0.35, 0)), 'Pip': P + Vector((1.45, -0.85, 0)), 'Glitch': P + Vector((-1.05, -0.20, 0))}   # all on clear lawn between the flower beds
 SCALE = {'Basil': 0.55, 'Momo': 0.50, 'Pip': 0.50}
 FILES = {'Basil': 'buddies/final/Basil.blend', 'Momo': 'buddies/final/Momo.blend', 'Pip': 'buddies/final/Pip.blend'}
 CXM = {'Basil': 0.096, 'Momo': 0.082, 'Pip': 0.105}     # each model's own centre line
@@ -112,7 +112,7 @@ for name in ('Basil', 'Momo', 'Pip'):
     h = bpy.data.objects.new(name + "_HOLD", None); S.collection.objects.link(h); inner.parent = h; h.scale = (SCALE[name],) * 3
     BUD[name] = dict(h=h, rig=rig, keys=keys, base=POS[name].copy())
 # Pip's Nature Notebook (held against his chest)
-bpy.ops.mesh.primitive_cube_add(size=1); nb = bpy.context.object; nb.name = "notebook"; nb.scale = (0.30, 0.07, 0.36); nb.data.materials.append(COVER)
+bpy.ops.mesh.primitive_cube_add(size=1); nb = bpy.context.object; nb.name = "notebook"; nb.scale = (0.24, 0.06, 0.26); nb.data.materials.append(COVER)
 bpy.ops.mesh.primitive_cube_add(size=1); pg = bpy.context.object; pg.scale = (0.28, 0.05, 0.34); pg.location = (0.012, 0, 0.01); pg.data.materials.append(PAPER)
 nb.parent = BUD['Pip']['h']; pg.parent = nb; pg.scale = (0.93, 0.75, 0.94)
 # GLITCH v0.3: the flat stand-in paintings (one card per pose; only one is shown at a time)
@@ -120,9 +120,9 @@ GL = {}
 for pose in ('idle', 'proud', 'point', 'up'):
     im = Image.open(os.path.join(HERE, f"ep2/ref/glitch/glitch_v3{pose}.png")).convert("RGBA")
     GL[pose] = card("glitch_" + pose, im, 0.50, POS['Glitch'] + Vector((0, 0, 0.30)), emit=0.25)
-gpost = post_sign("sign_glitchpost", sign_img("TRAIL", "THIS WAY", q=False), POS['Glitch'] + Vector((0.42, 0.25, 0)), 0.36, 0.62)
+gpost = post_sign("sign_glitchpost", sign_img("TRAIL", "THIS WAY", q=False), POS['Glitch'] + Vector((-0.45, 0.55, 0)), 0.26, 0.50)
 # watering can (shot 1 only)
-C = P + Vector((0.34, 0.02, 0.80))
+C = P + Vector((0.34, 0.02, 0.74))
 bpy.ops.mesh.primitive_cylinder_add(vertices=40, radius=0.075, depth=0.14, location=C); can = bpy.context.object; can.data.materials.append(TIN)
 bpy.ops.mesh.primitive_cone_add(vertices=24, radius1=0.024, radius2=0.014, depth=0.22, location=C + Vector((-0.15, 0, 0.015))); sp = bpy.context.object; sp.rotation_euler = (0, R(-68), 0); sp.data.materials.append(TIN)
 bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.04, depth=0.015, location=C + Vector((-0.255, 0, -0.027))); ro = bpy.context.object; ro.rotation_euler = (0, R(-68), 0); ro.data.materials.append(TIN)
@@ -151,10 +151,10 @@ def gl_head(): return POS['Glitch'] + Vector((0, 0, 0.36))
 # ---------------------------------------------------------------- the shots (cuts fall between lines, every shot under 10 s)
 #  t0, t1, camera (position, look-at, lens), who talks (line id), GLITCH's pose, extra action, flat overlay
 SHOTS = [
- dict(n=1,  t0=0.00,  t1=1.45,  cam=(P + Vector((0.28, -1.50, 0.62)), P + Vector((0.05, 0, 0.50)), 42), line=None, act='sploosh', over=('words', 'IS BASIL A PLANT?')),
+ dict(n=1,  t0=0.00,  t1=1.45,  cam=(P + Vector((0.30, -1.75, 0.62)), P + Vector((0.10, 0, 0.52)), 42), line=None, act='sploosh', over=('words', 'IS BASIL A PLANT?')),
  dict(n=2,  t0=1.45,  t1=4.20,  cam=(POS['Momo'] + Vector((0.20, -1.75, 0.42)), (head('Momo') + head('Pip')) / 2, 42), line='c01', act='stare'),
  dict(n=3,  t0=4.20,  t1=8.00,  cam=(P + Vector((0.18, -1.40, 0.62)), head('Basil'), 42), line='c02', act='drip'),
- dict(n=4,  t0=8.00,  t1=12.30, cam=(Vector((1.2, -6.2, 1.25)), Vector((1.0, 0.5, 0.75)), 30), line='c03', act='wide'),
+ dict(n=4,  t0=8.00,  t1=12.30, cam=(Vector((3.4, -5.0, 1.30)), Vector((1.0, 0.2, 0.55)), 32), line='c03', act='wide'),
  dict(n=5,  t0=12.30, t1=17.40, cam=(POS['Pip'] + Vector((-0.10, -1.55, 0.40)), head('Pip', -0.10), 42), line='c04', act='notebook'),
  dict(n=6,  t0=17.40, t1=22.30, cam=(POS['Pip'] + Vector((0.45, -1.30, 0.50)), head('Pip', -0.04), 50), line='c05', act='notebook', over=('page', None)),
  dict(n=7,  t0=22.30, t1=27.20, cam=(POS['Pip'] + Vector((-0.25, -1.40, 0.36)), head('Pip'), 42), line='c06', act='swirl'),
@@ -194,7 +194,7 @@ def pose(shot, t):
         pl.location = POS['Pip'] + Vector((0.42 * math.cos(aa), 0.30 * math.sin(aa) - 0.05, 0.30 + 0.10 * math.sin(aa * 1.3 + i)))
         pl.rotation_euler = (R(70 + 20 * math.sin(aa)), R(15 * math.sin(aa * 2)), aa)
     nb.hide_render = pg.hide_render = shot['act'] not in ('notebook', 'swirl', 'wide', 'reveal', 'idea', 'stare')
-    nb.location = (0.0, -0.36, 0.42); nb.rotation_euler = (R(8), 0, 0)
+    nb.location = (0.0, -0.36, 0.25); nb.rotation_euler = (R(8), 0, 0)      # held low against the belly: it never covers his face
     chest_sign.hide_render = False
     for i, (name, b) in enumerate(BUD.items()):
         h, rig, keys = b['h'], b['rig'], b['keys']; sn = lambda f, ph=0.0: math.sin(t * 2 * math.pi * f + ph + i * 1.9)
@@ -250,7 +250,7 @@ def overlay(im, shot, t):
         f = ImageFont.truetype(F, int(r * 1.5)); d.text((cx - d.textlength("?", font=f) / 2, cy - r * 0.86), "?", font=f, fill="white")
     if ov:
         kind, txt = ov
-        if kind == 'words': pill(txt, 960, 36, 108, (255, 214, 10, 255), (20, 24, 40, 235))
+        if kind == 'words': pill(txt, 960, 930, 100, (255, 214, 10, 255), (20, 24, 40, 235))
         if kind == 'strip': pill(txt, 960, 950, 56, (255, 255, 255, 255), (20, 24, 40, 235), 30)
         if kind == 'rule':                                    # GLITCH's rule: small ? from its first frame
             pill(txt, 1330, 150, 76, (20, 24, 40, 255), (120, 235, 255, 245)); qmark(1330 + 500, 150, 44)
