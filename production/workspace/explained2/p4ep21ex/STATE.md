@@ -169,3 +169,19 @@ covered (census); -16.1 LUFS, true peak -3.8 dBTP, 0 decode errors; ffprobe 1920
 video only and was not uploaded: a 10.5 s hold and a near-duplicate cut at 246-257 s (the payoff's kitchen wide, 8.7 s, cut straight to
 the "Tell someone at home!" kitchen wide: one picture). The payoff is now its kitchen wide (STIR-STIR!, 2.0 s) and then Pip close for
 his line (the first frame's framing with the plastic spoon and the teaspoon on a saucer); re-rendered, all checks pass.
+
+## 60 fps + chant fix, 4 Dec 2026 (`bash rerender60.sh 21`)
+- Re-rendered at 60 fps (render.js already `FPS = +(process.env.FPS || 60)`), the committed `tl_p1.json` and cues kept byte-identical;
+  voice clips re-made (largest length change 21 ms). Built twice: the first final (04:21 UTC) was lost when the container restarted
+  (/dev/shm wiped) while it waited for the 08:00 UTC quota reset; the rebuild gave the same frames, duration and checks.
+- **The one change besides the frame rate** (s3.js, the NOW YOU KNOW! card, as P4 EP4-6, EP17-20): the trio SAY "Now you know!" in
+  their talking paintings (a hop on "Now") and the cheer bursts start when the chant ends (`nykEnd()` = u1305.end). Before the fix the
+  census failed the mouth rule at u1305; after it ALL RULES PASS. Words, art, timeline, voices, music and length unchanged.
+- **Live now: 8efHsNifk5Q** (public, Made for Kids, 2026-12-04), replaced **1Zhj_FDjRaA** (NEW VERSION first line, out of both P4
+  playlists, Unlisted, never deleted). PLK9BW3T6kXx4 and PLPfEuT7l4KjI: index 23 in both (the old one's slot, after OdkGFrAAH_g).
+  Title, description, tags (13), category 27 from the live copy (`upload_ex_60.json`); buddy thumbnail `thumb_buddy.jpg` (matches the
+  live one, 0.11/255). set_buddy_thumbs.py: not in MAP; apply_chapters.py --only 8efHsNifk5Q: 0 of 0.
+- Checks: ffprobe 1920,1080,60/1, 17463 frames; 291.050 s vs 291.050 s at 30 fps; -16.1 LUFS, true peak -3.6 dBTP; 0 decode errors;
+  mix 0 NaN; shot_rules ALL PASS (census and video); hold_check longest 8.0 s; camera_motion_check PASS; no face covered. Compare
+  sheet: the same pictures (1.1-2.0/255); the live copy's YouTube frames hq1-3 are the same shots (2.1, 10.4, 1.3; hq2 looked at: the
+  same art, the camera a moment apart).
