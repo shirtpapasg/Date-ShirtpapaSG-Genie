@@ -56,9 +56,9 @@ for name in ([] if mode == 'a0' else MX):
     BUD[name] = (holder, keys, rig)
 
 # ---- actions: each returns (bone angles in degrees, {'x','z','yaw','talk','oh'}) for local time u (seconds) ----
-def a_wave(u, side='.L'):
+def a_wave(u, side='.L', lift=-125):
     sg = 1 if side == '.L' else -1; w = math.sin(u * 2 * math.pi * 2.6)
-    return {'arm' + side: (-125 + 8 * w, 0, sg * (28 + 22 * w)), 'hand' + side: (-10, 0, sg * 12 * w), 'head': (0, 0, sg * (7 + 3 * w)), 'spine': (0, 0, sg * 3)}, {'talk': 1}
+    return {'arm' + side: (lift + 8 * w, 0, sg * (28 + 22 * w)), 'hand' + side: (-10, 0, sg * 12 * w), 'head': (0, 0, sg * (7 + 3 * w)), 'spine': (0, 0, sg * 3)}, {'talk': 1}
 def a_walk(u, dirn=1):
     ph = u * 2 * math.pi / 0.62; s, c = math.sin(ph), math.cos(ph)
     out = math.sin(math.pi * u / 2.0)                       # walks out for a second, turns, walks back
@@ -84,7 +84,7 @@ def a_look(u):
 PLAN = {   # three 2-second actions each
  'Pip':   [(a_wave, {}), (a_walk, {}), (a_hop, {})],
  'Momo':  [(a_hop, {}), (a_clap, {}), (a_spin, {})],
- 'Basil': [(a_walk, {'dirn': -1}), (a_wave, {'side': '.R'}), (a_look, {})],
+ 'Basil': [(a_walk, {'dirn': -1}), (a_wave, {'side': '.R', 'lift': -78}), (a_look, {})],      # the one-piece Basil lifts his arm less far, so no skin stretches
 }
 SEG = 2.0; XF = 0.22
 def talk(u): return max(0.0, 0.5 + 0.5 * math.sin(u * 2 * math.pi * 4.3 - 1.2)) * (0.7 + 0.3 * math.sin(u * 2 * math.pi * 1.7))
