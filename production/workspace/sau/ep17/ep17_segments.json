@@ -1,7 +1,7 @@
 {
- "episode": "SAU EP14",
+ "episode": "SAU EP17",
  "title": "Water bears! Could this tiny animal survive on Mars?",
- "tag": "🌏 TheOneApp, Explored · EP 14 · Water bears",
+ "tag": "🌏 TheOneApp, Explored · EP 17 · Water bears",
  "intro": {
   "goals": [
    [
@@ -156,19 +156,23 @@
   {
    "id": "answer",
    "scene": "answer",
-   "text": "First, last time's question. Which cup lost more water: the one in the sun, or the one in the shade? The cup in the sun. It gained more heat, so more of its water evaporated. Today: an animal that survives when water dries up.",
+   "text": "First, last time's question. Why can't a mosquito pass on the dengue virus straight away? The virus first has to make copies inside the mosquito's cells, and travel to its spit. That takes about a week. Only then can it pass the virus on. Today: an animal that survives when water dries up.",
    "sfx": [
     [
-     "ep06_plop",
-     1.5
+     "ep09_buzz",
+     1.0
     ],
     [
-     "sun_whoosh",
-     6.5
+     "ep09_tick",
+     7.0
+    ],
+    [
+     "ep09_tick",
+     7.6
     ],
     [
      "ding",
-     7.2
+     12.5
     ]
    ]
   },

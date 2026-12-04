@@ -1,15 +1,15 @@
-"""ep14/make_segments.py: writes ep14_segments.json, EP14 "Water Bears! Could This Tiny Animal Survive On Mars?" (TheOneApp, Explored),
+"""ep17/make_segments.py: writes ep17_segments.json, EP17 "Water Bears! Could This Tiny Animal Survive On Mars?" (TheOneApp, Explored),
 plus short1_segments.json (Fri: the journey, dry out and wake up) and short2_segments.json (Mon: the Mars test).
 
-DRAFT 1 (3 Dec 2026) for the teacher's "go". SCRIPT ONLY: nothing is voiced, built or rendered yet. The breakdown, sources and the
-"to confirm" list are in ep14/SCRIPT.md. Every fact in the narration is from a source listed there.
+DRAFT 1 (3 Dec 2026; renumbered EP14 -> EP17 on 4 Dec 2026: the teacher, "Skip water bear and make it EP 17") for the teacher's "go". SCRIPT ONLY: nothing is voiced, built or rendered yet. The breakdown, sources and the
+"to confirm" list are in ep17/SCRIPT.md. Every fact in the narration is from a source listed there.
 
 Format: the EP13 kit (ep13/make_segments.py). "who": heart (default) | pip | momo | basil (the saved Character Voice Kit recipes, via a
 copy of ep13/voice13.py). "soft": Heart's quiet BE THE THING journey voice. "silent": picture-only seconds with natural sound only.
 Running order (handbook, 19 Nov 2026): cold open -> hook -> last time's answer -> "Today you'll learn" -> countdown -> the first-person
 journey (NO music: teacher, 26 Nov) -> the news -> the science (P3, P6) -> real life in Singapore -> try this -> think about it -> close
 -> "Now you know!".
-    python3 ep14/make_segments.py      (from workspace/sau; prints an estimated running time per part)"""
+    python3 ep17/make_segments.py      (from workspace/sau; prints an estimated running time per part)"""
 import json, os
 H = os.path.dirname(os.path.abspath(__file__))
 
@@ -21,9 +21,9 @@ SEG = [
    "shots": [["moss", 1.5, 600, 520], ["bears", 2.2, 600, 520]]},
   {"id": "pip1", "scene": "voidDeck", "who": "pip", "text": "Bears? At our void deck?"},
   {"id": "basil1", "scene": "voidDeck", "who": "basil", "text": "Maybe they're very, very small.", "hold": 0.3},
-  # ---- LAST TIME'S ANSWER (EP13's Try-this question, which played the "think about it" part in EP13)
-  {"id": "answer", "scene": "answer", "text": "First, last time's question. Which cup lost more water: the one in the sun, or the one in the shade? The cup in the sun. It gained more heat, so more of its water evaporated. Today: an animal that survives when water dries up.",
-   "sfx": [["ep06_plop", 1.5], ["sun_whoosh", 6.5], ["ding", 7.2]]},
+  # ---- LAST TIME'S ANSWER (EP16's "Think about it": ep16/SCRIPT.md section 3, spoken form; until 4 Dec 2026 this answered EP13's cups question)
+  {"id": "answer", "scene": "answer", "text": "First, last time's question. Why can't a mosquito pass on the dengue virus straight away? The virus first has to make copies inside the mosquito's cells, and travel to its spit. That takes about a week. Only then can it pass the virus on. Today: an animal that survives when water dries up.",
+   "sfx": [["ep09_buzz", 1.0], ["ep09_tick", 7.0], ["ep09_tick", 7.6], ["ding", 12.5]]},
   # ---- TODAY YOU'LL LEARN
   {"id": "welcome", "scene": "welcome", "text": "Welcome to TheOneApp, Explored! Today, you'll learn three things. First, what a water bear is. Second, how it survives when its home dries out. And third, what happened when scientists tested it in Mars-like conditions. Let's go!"},
   {"id": "ready", "scene": "countdown", "excited": True, "text": "Are you ready? Three! Two! One! Go!"},
@@ -61,15 +61,15 @@ SEG = [
   # ---- TRY THIS
   {"id": "try", "scene": "try", "text": "Try this at home! Draw a few raisins. Put them in a cup of water overnight, then draw them again. What changed? A raisin is a dried grape, and it can take in water again. But a raisin is not alive. A water bear is!", "hold": 0.6,
    "sfx": [["pop", 3.0], ["ep06_plop", 6.5], ["ep09_tick", 9.0], ["sparkle", 13.0]]},
-  # ---- THINK ABOUT IT (answer, for EP15's opening: SCRIPT.md)
+  # ---- THINK ABOUT IT (answer, for EP18's opening: SCRIPT.md)
   {"id": "think", "scene": "think", "text": "Think about it! A tun can wait for years. So why can't a water bear just stay a tun forever? I'll tell you the answer next time."},
   # ---- CLOSE (back to the opening image: the moss on the void deck wall)
   {"id": "close", "scene": "close", "text": "So remember. When a water bear's moss dries out, it curls into a tun and waits for the rain. And a tun kept out of ultraviolet light may last more than a thousand years on Mars. From your void deck wall, all the way to Mars! Next time: more science from your world!", "hold": 0.4},
   {"id": "nyk", "scene": "nyk", "excited": True, "text": "Now you know!"},
 ]
 
-spec = {"episode": "SAU EP14", "title": "Water bears! Could this tiny animal survive on Mars?",
-        "tag": "🌏 TheOneApp, Explored · EP 14 · Water bears",
+spec = {"episode": "SAU EP17", "title": "Water bears! Could this tiny animal survive on Mars?",
+        "tag": "🌏 TheOneApp, Explored · EP 17 · Water bears",
         "intro": {"goals": [["🔬", "What a water bear is", "first"], ["💧", "How it survives drying out", "second"], ["🔴", "The Mars test", "third"]]},
         "next": ["NEXT TIME", "More science from", "your world! 🌏"], "endChip": "🌏 TheOneApp, Explored · a new episode every Thursday",
         "close": {"rows": [["🐻", "A water bear dries into a tun", "tun", 0.12, "#2d6a4f"],
@@ -94,7 +94,7 @@ for _, _, w, *_ in spec["close"]["rows"]:
 for _, _, w in spec["intro"]["goals"]:
     assert w in next(s for s in SEG if s["id"] == "welcome")["text"].lower(), w
 
-json.dump(spec, open(f"{H}/ep14_segments.json", "w"), indent=1, ensure_ascii=False); print("wrote ep14_segments.json", len(SEG), "segments")
+json.dump(spec, open(f"{H}/ep17_segments.json", "w"), indent=1, ensure_ascii=False); print("wrote ep17_segments.json", len(SEG), "segments")
 
 # ---- the Shorts (SHORTS_BRIEF): the episode's own words wherever possible; "new": a new sentence for the teacher's list
 E = {x["id"]: x for x in SEG}
@@ -114,7 +114,7 @@ S2 = [{"id": "q2", "scene": "qcard", "text": "Could a water bear survive on Mars
       ep("momo3"), ep("news5", hold=0.3), WATCH, E["nyk"]]
 for n, segs, title, kws in (("short1", S1, "Can an animal dry up and wake up?", [["j1", "bear", "WATER BEAR", "#2d6a4f"], ["j5", "tun", "TUN", "#bc6c25"]]),
                             ("short2", S2, "Could a water bear survive on Mars?", [["sci1", "tun", "TUN", "#bc6c25"], ["news3", "ultraviolet", "ULTRAVIOLET LIGHT", "#7b2cbf"]])):
-    json.dump({"episode": f"SAU EP14 {n}", "title": title, "tag": "🌏 TheOneApp, Explored", "outro": 2.4, "kws": kws, "segments": segs},
+    json.dump({"episode": f"SAU EP17 {n}", "title": title, "tag": "🌏 TheOneApp, Explored", "outro": 2.4, "kws": kws, "segments": segs},
               open(f"{H}/{n}_segments.json", "w"), indent=1, ensure_ascii=False); print("wrote", n, len(segs), "segments")
 
 # ---- estimated running time (calibrated on EP13's built timeline: Heart 2.83 words/s, soft 2.59, buddies 3.1, countdown 4.7 s)

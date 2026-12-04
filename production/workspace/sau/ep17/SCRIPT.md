@@ -1,6 +1,6 @@
-# TheOneApp, Explored · EP14 · "Water Bears! Could This Tiny Animal Survive On Mars?"
+# TheOneApp, Explored · EP17 · "Water Bears! Could This Tiny Animal Survive On Mars?"
 
-**DRAFT 1, 3 Dec 2026, for the teacher's "go". SCRIPT ONLY: nothing voiced, built, rendered, uploaded or put on the board.**
+**DRAFT 1, 3 Dec 2026 (renumbered EP14 -> EP17 on 4 Dec 2026), for the teacher's "go". SCRIPT ONLY: nothing voiced, built, rendered, uploaded or put on the board.**
 The teacher (3 Dec 2026): "yes I want an episode on The water bear for TheOneApp Explored". The handbook asks for this breakdown
 (each part, its words, what is on screen, why) before any render.
 
@@ -12,27 +12,30 @@ living things adapt and survive, move to other places, or die).
 **The one question:** *Could a tiny animal that lives in moss survive on Mars?* In one sentence afterwards: "Water bears dry up into a tun
 when their moss dries out, wake up when it rains, and in a lab test on Earth their tuns handled Mars-like air."
 
-**Episode number: EP14.** No Explored EP12 was ever made or planned: EP13's own notes say "no Explored EP12 exists in any branch", the
-handbook's list has no EP12, the vault journal mentions only Explored EP13 (public 27 Nov 2026, REexNUS6HK0; v2 wo8rAuGzrwE), and no
-`ep12/` folder exists. The teacher chose "EP13" for El Niño, so this is the next number: EP14 (TheOneApp NEWS no. 14).
+**Episode number: EP17 (was EP14).** This script was written on 3 Dec 2026 as EP14, the next number after EP13 (no Explored EP12 was ever made:
+EP13's own notes say "no Explored EP12 exists in any branch", and no `ep12/` folder exists). On 4 Dec 2026 the teacher said: "go EP 15 & EP 16.
+Skip water bear and make it EP 17, and go into this EP 15 and 16". So EP15 is "Virus vs Bacteria" (`ep15/`), EP16 is "From animals to people"
+(`ep16/`), and this script moved from `ep14/` to `ep17/` (TheOneApp NEWS no. 17). **EP14 is left unused, like EP12.** Only the numbers, the
+"Last time's answer" row (now EP16's Think-about-it) and the episode that answers this script's own Think-about-it (now EP18) changed; the rest
+of the script is as written on 3 Dec and is not built yet.
 
 ## Files and build (after the "go")
 
-`make_segments.py` -> `ep14_segments.json`, `short1_segments.json`, `short2_segments.json` (it also checks rule 1, the music-free journey,
+`make_segments.py` -> `ep17_segments.json`, `short1_segments.json`, `short2_segments.json` (it also checks rule 1, the music-free journey,
 and that every key word, goal and close row is said, and prints an estimated time per part). `thumb_frame.json`: the thumbnail proposal.
 
 ```
 cd production/workspace/sau; PY=/home/user/heart-tts/venv/bin/python
-python3 ep14/make_segments.py
-# copy ep13/voice13.py, build_tl13.py, mouth13.js, spr13.py -> ep14/*14.* (buddy voices + lip-sync), and add to build_tl14.py's word list:
+python3 ep17/make_segments.py
+# copy ep13/voice13.py, build_tl13.py, mouth13.js, spr13.py -> ep17/*17.* (buddy voices + lip-sync), and add to build_tl17.py's word list:
 #   "tun": "T AH N", "tuns": "T AH N Z", "raintree": "R EY N T R IY", "uncurl": "AH N K ER L",
 #   "unfavourable": "AH N F EY V ER AH B AH L", "mars-like": "M AA R Z L AY K"   (the only words not in the alignment dictionary)
-$PY ep14/voice14.py ep14/ep14_segments.json ep14/aud && $PY ep14/build_tl14.py ep14/ep14_segments.json ep14/aud ep14/ep14
-(render only after the go: flock /tmp/explained_render.lock ./render_all.sh ep14)
+$PY ep17/voice17.py ep17/ep17_segments.json ep17/aud && $PY ep17/build_tl17.py ep17/ep17_segments.json ep17/aud ep17/ep17
+(render only after the go: flock /tmp/explained_render.lock ./render_all.sh ep17)
 ```
 "Tardigrade" is shown on screen only (never spoken), so Kokoro and the aligner never meet it. Check Kokoro says "tun" to rhyme with "sun".
 
-## 1. The breakdown (times are ESTIMATES from EP13's speaking rates: about 5:03 with the end card)
+## 1. The breakdown (times are ESTIMATES from EP13's speaking rates: about 5:03 with the end card; about 5:07 with the new "Last time's answer" (4 Dec), so times after that row move about +4 s)
 
 Voices: HEART (normal), HEART soft (the BE THE THING journey voice), PIP / MOMO / BASIL. Journey = from the countdown to the news:
 **natural sound only, no music** (teacher, 26 Nov 2026; `make_segments.py` refuses any `pad_*` there).
@@ -43,7 +46,7 @@ Voices: HEART (normal), HEART soft (the BE THE THING journey voice), PIP / MOMO 
 | 0:04 | Hook | voidDeck | HEART | After the rain, this moss on a void deck wall looks empty. But tiny animals may be living inside it. They are called water bears, some of the toughest animals on Earth. Could they even survive on Mars? | Camera eases in through the hand lens on "moss", closer on "bears": in a magnifier circle a cartoon water bear, true to shape (plump, segmented, four pairs of stubby legs with claws). Label row: "water bear" above, "tardigrade" below. A small real Mars (drawn) appears top right with "?" | Front-load the two best surprises (an animal in moss, Mars). "may be living": no Singapore record was found (see to-confirm 8). The question is the whole episode |
 | 0:18 | | voidDeck | PIP | Bears? At our void deck? | Pip peers at the moss | Buddy reaction: the pupil's own thought |
 | 0:19 | | voidDeck | BASIL | Maybe they're very, very small. | Basil squints, hand over eyes | Sets up "no bigger than a full stop" |
-| 0:21 | Last time's answer | answer | HEART | First, last time's question. Which cup lost more water: the one in the sun, or the one in the shade? The cup in the sun. It gained more heat, so more of its water evaporated. Today: an animal that survives when water dries up. | EP13's two cups on the HDB ledge, marker lines, Day 1 / Day 3: the sun cup's line is lower. Chip row: "sun cup" / "gained more heat"; "evaporated faster". Card "LAST TIME" | EP13 had no separate "Think about it": its Try-this question ("Which cup lost more water, and why? Hint: which one gained more heat?") played that part, so it is answered here. Its last line bridges to drying out |
+| 0:21 | Last time's answer | answer | HEART | First, last time's question. Why can't a mosquito pass on the dengue virus straight away? The virus first has to make copies inside the mosquito's cells, and travel to its spit. That takes about a week. Only then can it pass the virus on. Today: an animal that survives when water dries up. | EP16's Aedes mosquito (true to life, white markings) with a calendar "about 7 days"; a cut-out view inside it: dengue virus copies made inside its cells (true shape, no faces), then a dotted path to its salivary glands, labelled "spit"; on "pass the virus on" a dotted arrow to a person (silhouette). Chip row: "Day 1" / "picks up the virus"; "about Day 7" / "can pass it on". Card "LAST TIME" | EP16's Think-about-it (ep16/SCRIPT.md section 3, spoken form, after the house opener). NEA: "The mosquito becomes infective about seven days later … the virus multiplies inside the mosquito and reaches its salivary glands." Its last line still bridges to drying out. (Changed 4 Dec 2026: it answered EP13's cups question while this was EP14) |
 | 0:37 | Today you'll learn | welcome | HEART | Welcome to TheOneApp, Explored! Today, you'll learn three things. First, what a water bear is. Second, how it survives when its home dries out. And third, what happened when scientists tested it in Mars-like conditions. Let's go! | The series board, rows light up on "first", "second", "third": 🔬 What a water bear is · 💧 How it survives drying out · 🔴 The Mars test | Running order (19 Nov) |
 | 0:50 | Countdown | countdown | HEART (excited) | Are you ready? Three! Two! One! Go! | Series countdown | Running order |
 | 0:55 | BE THE THING | povShrink | (silent 3.4 s) | | One outside shot that dives INTO the moss: the void deck grows huge, the buddies shrink with us (back view). Tag "You: a water bear 🐻". Sound: space_warp, sparkle, a drip | Handbook: open the journey with one outside shot that dives into the character |
@@ -72,13 +75,13 @@ Voices: HEART (normal), HEART soft (the BE THE THING journey voice), PIP / MOMO 
 | 3:48 | | adapt | HEART | Yes, Basil! The shade helps you cope with the heat. A tun helps a water bear cope with the dry. | One row: "Basil" / "water bear"; one row below: "moves into the shade" / "dries into a tun" (rule 10: one kind of label per row) | "Cope with physical factors" is the P6 syllabus phrase |
 | 3:55 | Real life in Singapore | sgMoss | HEART | Water bears live all over the world, even in moss in parks and gardens. So after it rains, look closely at the moss on a void deck wall or a raintree trunk. A hand lens shows you a tiny green forest. To spot a water bear, you need a microscope. | Moss on a void-deck pillar and on a raintree trunk after rain; a hand-lens circle shows the moss forest; then the school science-room microscope with a drawn slide view. Chip "Just look 👀 Leave the moss where it grows" | Real life, always. True: NHM says parks and gardens; a water bear is seen under a microscope (NHM). Never claims one was found on a Singapore wall |
 | 4:13 | Try this | try | HEART | Try this at home! Draw a few raisins. Put them in a cup of water overnight, then draw them again. What changed? A raisin is a dried grape, and it can take in water again. But a raisin is not alive. A water bear is! | Two drawing cards "BEFORE" / "AFTER (next morning)": wrinkly raisins, then plump raisins in a cup; chip row "raisin: not alive" / "water bear: alive" | Safe, cheap, kitchen-only. The last line stops the wrong idea that a raisin "comes back to life" |
-| 4:30 | Think about it | think | HEART | Think about it! A tun can wait for years. So why can't a water bear just stay a tun forever? I'll tell you the answer next time. | Series think scene, a tun with a "?"; chip "Answer next time!" | Answer below (section 3), for EP15's opening |
+| 4:30 | Think about it | think | HEART | Think about it! A tun can wait for years. So why can't a water bear just stay a tun forever? I'll tell you the answer next time. | Series think scene, a tun with a "?"; chip "Answer next time!" | Answer below (section 3), for EP18's opening |
 | 4:39 | Close | close | HEART | So remember. When a water bear's moss dries out, it curls into a tun and waits for the rain. And a tun kept out of ultraviolet light may last more than a thousand years on Mars. From your void deck wall, all the way to Mars! Next time: more science from your world! | `CFG.close` rows over the void-deck moss: 🐻 A water bear dries into a tun · 💧 Rain wakes it up again · 🔴 A shielded tun may last 1,000+ years on Mars; on "all the way to Mars" the camera rises from the moss up past the HDB block to a small red Mars in the evening sky | Returns to the opening image, then one strong last line |
 | 4:58 | Now you know! | nyk | HEART (excited) | Now you know! | | Rule 1 |
 
 Key words (shelf): WATER BEAR, EVAPORATION, TUN, ULTRAVIOLET LIGHT, RESPOND TO CHANGES, ADAPTATIONS.
 Spoken forms: "twenty twenty-six", "nearly six thousand", "twenty-eight days" (captions show 2026, 6,000, 28).
-Length: about 5:03 estimated (4:59 of picture + the 4.2 s end card). If the teacher wants it shorter: drop Basil's shade line and Heart's reply
+Length: about 5:07 estimated (5:02 of picture + the 4.2 s end card; was 5:03 before the 4 Dec answer row). If the teacher wants it shorter: drop Basil's shade line and Heart's reply
 (about -10 s), or the Mars conditions line (about -8 s).
 
 ## 2. Sources (opened from this cloud session on 3 Dec 2026 unless marked)
@@ -115,7 +118,7 @@ Length: about 5:03 estimated (4:59 of picture + the 4.2 s end card). If the teac
    changes in the environment.", 1.21 and 1.25 (reproduce; grow); `Plans/videos/P6/definitions.md` 5.1 (adaptations enhance survival; "cope with
    physical factors", SYL p. 68) and 5.2 ("organisms adapt and survive; move to other places or die", SYL p. 66).
 
-## 3. "Think about it" answer (say it at the start of EP15)
+## 3. "Think about it" answer (say it at the start of EP18)
 
 *Why can't a water bear just stay a tun forever?* **Answer:** As a tun, a water bear can only wait. It cannot eat, grow or reproduce.
 In Primary Three you learn that living things grow and reproduce, and need water, food and air. So when water comes back, the water bear
@@ -151,14 +154,14 @@ grow, or have young. So when the rain comes, it wakes up to feed, grow, and have
 
 ## 5. Title, description, thumbnail
 
-- **Title (house style, as EP13 "Super El Niño! Why Is Singapore So Hot And Dry?"):** "Water Bears! Could This Tiny Animal Survive On Mars? | TheOneApp, Explored EP14"
+- **Title (house style, as EP13 "Super El Niño! Why Is Singapore So Hot And Dry?"):** "Water Bears! Could This Tiny Animal Survive On Mars? | TheOneApp, Explored EP17"
   Options: "This Tiny Animal Dries Up… And Wakes Up! Could It Survive On Mars?" · "Could A Water Bear Survive On Mars? (It Lives In Moss!)"
 - **Description draft:** "In December 2026, scientists tested whether a tiny animal that lives in moss could survive on Mars. Shrink down with Pip, Momo and Basil
   and BE a water bear: walk through the moss forest on a void deck wall, dry out into a tun when the Sun bakes the moss, and wake up when the rain
   comes. Then see what happened when scientists put nearly 6,000 dried water bears into Mars-like conditions in a lab on Earth, and link it to
   Primary 3 (living things respond to changes) and Primary 6 (adaptations). Try this: the raisin test." + chapters from the timeline + Sources:
   Penn State News 2 Dec 2026; Bakermans et al., Astrobiology 2026 (doi 10.1177/15311074261507683); Natural History Museum, London; NASA JPL.
-- **Thumbnail (unique, `thumb_frame.json`, built with `thumb_frame.py ep14` after the render):** the povWake frame at 72 %: the water bear
+- **Thumbnail (unique, `thumb_frame.json`, built with `thumb_frame.py ep17` after the render):** the povWake frame at 72 %: the water bear
   uncurling on a moss leaf beside a giant raindrop, eight legs and claws clear, no in-scene card. Title "WATER BEARS" (white) "ON MARS?" (yellow);
   banner "Dries up... and wakes up again! 💧". No water bear drawn ON Mars (rule 9: it has never been there).
   Option B: the tun inside the "thought bubble" over a small red Mars, with "1,000 YEARS?".
@@ -196,5 +199,5 @@ shorten the silent shots or holds first (keep "They also tested radiation.": Sho
 
 ## 7. Schedule (proposal)
 
-Upload after the teacher has watched the render: the episode on the next Thursday after the go (e.g. Thu 10 Dec 2026, 5 pm SGT), Short 1 the
-Friday, Short 2 the Monday. Episode in "TheOneApp, Explored"; Shorts ONLY in "TheOneApp Shorts" (rule 8).
+Upload after the teacher has watched the render: the episode on the Thursday after EP16's upload (4 Dec 2026: EP14 was skipped, so this goes
+after EP15 and EP16; it was first proposed for Thu 10 Dec 2026, 5 pm SGT), Short 1 the Friday, Short 2 the Monday. Episode in "TheOneApp, Explored"; Shorts ONLY in "TheOneApp Shorts" (rule 8).

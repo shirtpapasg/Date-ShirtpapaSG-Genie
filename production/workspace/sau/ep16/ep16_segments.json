@@ -1,0 +1,570 @@
+{
+ "episode": "SAU EP16",
+ "title": "The fruit bat mystery! How did a virus get from bats to people?",
+ "tag": "🌏 TheOneApp, Explored · EP 16 · From animals to people",
+ "intro": {
+  "goals": [
+   [
+    "🦇",
+    "From fruit bats to pigs",
+    "first"
+   ],
+   [
+    "🔍",
+    "How doctors solved the mystery",
+    "second"
+   ],
+   [
+    "⛓️",
+    "How you can break the chain",
+    "third"
+   ]
+  ]
+ },
+ "next": [
+  "NEXT TIME",
+  "More science from",
+  "your world! 🌏"
+ ],
+ "endChip": "🌏 TheOneApp, Explored · a new episode every Thursday",
+ "close": {
+  "rows": [
+   [
+    "🦇",
+    "Nipah came from fruit bats, through pigs",
+    "bats",
+    0.12,
+    "#6d597a"
+   ],
+   [
+    "🦟",
+    "Dengue is carried by Aedes mosquitoes",
+    "mosquitoes",
+    0.3,
+    "#e63946"
+   ],
+   [
+    "⛓️",
+    "Break the chain: stop the pigs, stop the water",
+    "chain",
+    0.5,
+    "#2a9d8f"
+   ]
+  ],
+  "tease": "🌏 Next time: more science from your world!",
+  "teaseWord": "next"
+ },
+ "kws": [
+  [
+   "j5",
+   "nipah",
+   "NIPAH VIRUS",
+   "#6d597a"
+  ],
+  [
+   "sci1",
+   "dengue",
+   "DENGUE",
+   "#e63946"
+  ],
+  [
+   "sci2",
+   "life",
+   "LIFE CYCLE",
+   "#3a86ff"
+  ],
+  [
+   "sci4",
+   "deforestation",
+   "DEFORESTATION",
+   "#bc6c25"
+  ],
+  [
+   "sci5",
+   "habitats",
+   "HABITAT",
+   "#2d6a4f"
+  ],
+  [
+   "sg2",
+   "stagnant",
+   "STAGNANT WATER",
+   "#0077b6"
+  ]
+ ],
+ "segments": [
+  {
+   "id": "c0",
+   "scene": "dusk",
+   "silent": 3.6,
+   "sfx": [
+    [
+     "ep08_birds",
+     0.0
+    ],
+    [
+     "whoosh",
+     1.0
+    ],
+    [
+     "ep06_plop",
+     2.3
+    ],
+    [
+     "footsteps",
+     2.8
+    ]
+   ]
+  },
+  {
+   "id": "hook",
+   "scene": "dusk",
+   "text": "Plop! A fruit bat dropped this. Fruit bats spread seeds, and help new trees grow. But in nineteen ninety-nine, a new virus from fruit bats reached people in Singapore, through pigs! How can a germ get from an animal to a person? And how do we stop it?",
+   "hold": 0.5
+  },
+  {
+   "id": "basil1",
+   "scene": "dusk",
+   "who": "basil",
+   "text": "Wait. Should I be scared of that bat?"
+  },
+  {
+   "id": "hook2",
+   "scene": "dusk",
+   "text": "No, Basil! Singapore checks its bats, and hasn't found germs in them that spread to people.",
+   "hold": 0.3
+  },
+  {
+   "id": "answer",
+   "scene": "answer",
+   "text": "First, last time's question. Why keep taking T B medicine for months, even after you feel better? Some T B bacteria are still alive. Stop too early, and they can grow back, and the medicine may stop working. So people finish the whole course.",
+   "sfx": [
+    [
+     "ep09_tick",
+     1.0
+    ],
+    [
+     "ep09_tick",
+     1.6
+    ],
+    [
+     "ding",
+     9.5
+    ]
+   ]
+  },
+  {
+   "id": "welcome",
+   "scene": "welcome",
+   "text": "Welcome to TheOneApp, Explored! Today, you'll learn three things. First, how a virus got from fruit bats to pigs. Second, how doctors solved the mystery. And third, how you can break the chain. Let's go!"
+  },
+  {
+   "id": "ready",
+   "scene": "countdown",
+   "excited": true,
+   "text": "Are you ready? Three! Two! One! Go!"
+  },
+  {
+   "id": "j0",
+   "scene": "povShrink",
+   "silent": 3.4,
+   "sfx": [
+    [
+     "space_warp",
+     0.2
+    ],
+    [
+     "sparkle",
+     2.0
+    ],
+    [
+     "wind",
+     2.6
+    ]
+   ]
+  },
+  {
+   "id": "j1",
+   "scene": "povTree",
+   "soft": true,
+   "text": "Imagine you are a ripe mango, on a tree at a pig farm in Malaysia, in nineteen ninety-eight. It's night. Below you, pigs sleep in their pens.",
+   "sfx": [
+    [
+     "wind",
+     0.0
+    ],
+    [
+     "ep08_ff",
+     4.0
+    ]
+   ]
+  },
+  {
+   "id": "j2",
+   "scene": "povBat",
+   "silent": 3.0,
+   "sfx": [
+    [
+     "blade_whoosh",
+     0.4
+    ],
+    [
+     "whoosh",
+     1.4
+    ],
+    [
+     "ep05_leaf",
+     2.4
+    ]
+   ]
+  },
+  {
+   "id": "j3",
+   "scene": "povBat",
+   "soft": true,
+   "text": "A fruit bat lands beside you. It's a big bat called a flying fox. It nibbles you, and lets you drop!",
+   "sfx": [
+    [
+     "ep08_nibble",
+     3.6
+    ]
+   ]
+  },
+  {
+   "id": "momo1",
+   "scene": "povBat",
+   "who": "momo",
+   "text": "Hey! Don't waste food!"
+  },
+  {
+   "id": "j4",
+   "scene": "povFall",
+   "silent": 2.4,
+   "sfx": [
+    [
+     "whoosh",
+     0.1
+    ],
+    [
+     "thud",
+     1.6
+    ],
+    [
+     "ep05_leaf",
+     1.8
+    ]
+   ]
+  },
+  {
+   "id": "j5",
+   "scene": "povLook",
+   "soft": true,
+   "text": "Look closer. Where the bat nibbled you, its spit has left tiny viruses. Nipah viruses. They are far too small to see.",
+   "sfx": [
+    [
+     "sparkle",
+     2.0
+    ],
+    [
+     "reveal",
+     5.0
+    ]
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "pip1",
+   "scene": "povLook",
+   "who": "pip",
+   "text": "Tiny passengers!"
+  },
+  {
+   "id": "j6",
+   "scene": "povPig",
+   "silent": 2.6,
+   "sfx": [
+    [
+     "ep07_sniff",
+     0.4
+    ],
+    [
+     "ep07_sniff",
+     1.2
+    ],
+    [
+     "footsteps",
+     1.8
+    ],
+    [
+     "ep07_sniff",
+     2.4
+    ]
+   ]
+  },
+  {
+   "id": "j7",
+   "scene": "povPig",
+   "soft": true,
+   "text": "A pig sniffs you, and gobbles you up! Now the virus is inside the pig. Pigs live close together, so it spreads from pig to pig.",
+   "sfx": [
+    [
+     "ep06_chomp",
+     2.4
+    ]
+   ]
+  },
+  {
+   "id": "basil2",
+   "scene": "povPig",
+   "who": "basil",
+   "text": "So the bat never even met the pigs!"
+  },
+  {
+   "id": "j8",
+   "scene": "povTruck",
+   "silent": 2.6,
+   "sfx": [
+    [
+     "rumble",
+     0.0
+    ],
+    [
+     "pass_by",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "j9",
+   "scene": "povTruck",
+   "soft": true,
+   "text": "Some of these pigs were sold, and taken all the way to Singapore."
+  },
+  {
+   "id": "j10",
+   "scene": "povGrow",
+   "silent": 2.8,
+   "sfx": [
+    [
+     "space_warp",
+     0.1
+    ],
+    [
+     "reveal",
+     1.6
+    ],
+    [
+     "sparkle",
+     2.2
+    ]
+   ]
+  },
+  {
+   "id": "news1",
+   "scene": "news",
+   "text": "Now, the news. In December twenty twenty-six, a Singapore documentary called Outbreak told how doctors here solved a mystery, in nineteen ninety-nine.",
+   "hold": 0.4
+  },
+  {
+   "id": "news2",
+   "scene": "caseFile",
+   "text": "In March nineteen ninety-nine, some workers who handled pigs from Malaysia fell ill. The doctors' first suspect was Japanese encephalitis, a virus spread by mosquitoes that bite pigs. But the tests said no. This was something new.",
+   "sfx": [
+    [
+     "ep03_stamp",
+     1.0
+    ],
+    [
+     "ep09_buzz",
+     6.5
+    ],
+    [
+     "ep03_stamp",
+     13.5
+    ]
+   ]
+  },
+  {
+   "id": "pip2",
+   "scene": "caseFile",
+   "who": "pip",
+   "text": "A mystery! Who's the next suspect?"
+  },
+  {
+   "id": "news3",
+   "scene": "newVirus",
+   "text": "Samples were sent to a lab in the USA. It was a virus no one had seen before, and it was named Nipah. Scientists found that it lives in fruit bats, without making the bats sick.",
+   "sfx": [
+    [
+     "ep03_slide",
+     0.8
+    ],
+    [
+     "reveal",
+     6.0
+    ]
+   ],
+   "hold": 0.4
+  },
+  {
+   "id": "news4",
+   "scene": "caseClosed",
+   "text": "So Singapore stopped bringing in live pigs, and closed and cleaned the places where pigs were prepared for meat. After that, there were no new cases. And the virus did not spread from person to person. Case closed!",
+   "sfx": [
+    [
+     "ep03_clank",
+     1.5
+    ],
+    [
+     "ep03_stamp",
+     13.0
+    ],
+    [
+     "tada",
+     13.4
+    ]
+   ]
+  },
+  {
+   "id": "sci1",
+   "scene": "dengue",
+   "text": "Now for the textbook link! Nipah came from an animal. Dengue, another virus, is carried by an animal: the Aedes mosquito. In Primary Three, you learn that dengue fever is spread by infected mosquitoes, such as Aedes aegypti.",
+   "sfx": [
+    [
+     "ep09_buzz",
+     3.0
+    ]
+   ]
+  },
+  {
+   "id": "sci2",
+   "scene": "lifeCycle",
+   "text": "A mosquito's life cycle has four stages: egg, larva, pupa and adult. Its eggs are laid in stagnant water. A female Aedes mosquito that bites a person with dengue picks up the virus, and can later pass it on.",
+   "sfx": [
+    [
+     "ep09_plink",
+     2.0
+    ],
+    [
+     "ep09_plink",
+     3.0
+    ],
+    [
+     "ep09_plink",
+     3.8
+    ],
+    [
+     "ep09_plink",
+     4.6
+    ]
+   ],
+   "hold": 0.4
+  },
+  {
+   "id": "pip3",
+   "scene": "lifeCycle",
+   "who": "pip",
+   "text": "So the mosquito is like a flying taxi for the virus!"
+  },
+  {
+   "id": "sci3",
+   "scene": "wolbachia",
+   "text": "So Singapore releases male Wolbachia mosquitoes, as you saw in Episode Nine, to cut their numbers. By October twenty twenty-six, the releases covered more than half of all homes.",
+   "hold": 0.3
+  },
+  {
+   "id": "sci4",
+   "scene": "habitat",
+   "text": "In Primary Six, you learn how people affect the environment. One example is deforestation, when forests are cut down.",
+   "hold": 0.3
+  },
+  {
+   "id": "sci5",
+   "scene": "habitat",
+   "text": "In the documentary, a doctor said most new diseases come from animals, because we destroy their habitats.",
+   "hold": 0.4
+  },
+  {
+   "id": "sci6",
+   "scene": "habitat",
+   "text": "With Nipah, pig farms had spread close to where fruit bats lived. Bats, pigs and people ended up close together, and the virus could jump.",
+   "sfx": [
+    [
+     "ep05_leaf",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "basil3",
+   "scene": "habitat",
+   "who": "basil",
+   "text": "So the bats were just having dinner!"
+  },
+  {
+   "id": "sg1",
+   "scene": "sgBats",
+   "text": "Exactly, Basil! Fruit bats live all over Singapore, in parks and even near H D B blocks. They pollinate flowers and spread seeds. Enjoy watching them, but never touch one.",
+   "hold": 0.3
+  },
+  {
+   "id": "sg2",
+   "scene": "sgHabits",
+   "text": "And here's how you can break the chain. Wash your hands with soap after touching any animal, even a pet. And every week, tip out stagnant water from flowerpot plates and pails, so mosquitoes can't breed.",
+   "sfx": [
+    [
+     "bubble",
+     3.5
+    ],
+    [
+     "splash",
+     9.0
+    ]
+   ]
+  },
+  {
+   "id": "momo2",
+   "scene": "sgHabits",
+   "who": "momo",
+   "text": "Tip it out, every week!"
+  },
+  {
+   "id": "try",
+   "scene": "try",
+   "text": "Try this at home! Draw two chains. Chain one: fruit bat, fruit, pig, person. Chain two: stagnant water, mosquito, person. Now, with a red pencil, cut each chain where people can break it!",
+   "hold": 0.6,
+   "sfx": [
+    [
+     "pop",
+     3.0
+    ],
+    [
+     "pop",
+     7.5
+    ],
+    [
+     "ep08_snap",
+     13.5
+    ]
+   ]
+  },
+  {
+   "id": "think",
+   "scene": "think",
+   "text": "Think about it! A mosquito that picks up the dengue virus can't pass it on for about a week. Why not? Here's a clue: a virus can only make copies inside a cell. I'll tell you the answer next time."
+  },
+  {
+   "id": "close",
+   "scene": "close",
+   "text": "So remember. Nipah came from fruit bats, through pigs. Dengue is carried by Aedes mosquitoes. And people stop these germs by breaking the chain. From one dropped fruit, to a mystery solved! Next time: more science from your world!",
+   "hold": 0.4
+  },
+  {
+   "id": "nyk",
+   "scene": "nyk",
+   "excited": true,
+   "text": "Now you know!"
+  }
+ ],
+ "outro": 4.2
+}

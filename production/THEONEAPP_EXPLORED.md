@@ -184,6 +184,14 @@ First planned for every 3 days from 18 Nov 2026. On 19 Nov the teacher said "mak
 | 9 | public | Mosquitoes that fight dengue (Project Wolbachia) | Life cycles; people and the environment | P3, P6 |
 | 10 | public 19 Nov | Dead things become your food?! (first person: a nutrient in a dead grasshopper, through a compost bin and a chye sim plant, and back) | Decomposers, the nutrient cycle; food security; Pulau Semakau | P6 |
 
+**Numbering after EP10 (4 Dec 2026).** EP11 and EP13 (Super El Niño, public 27 Nov) have their own folders. **EP12 and EP14 are unused numbers.** The water
+bear script was written as EP14 on 3 Dec; on 4 Dec the teacher said "go EP 15 & EP 16. Skip water bear and make it EP 17", so it moved to
+`workspace/sau/ep17/` (TheOneApp NEWS no. 17). Scripts in the queue: **EP15** "Virus vs Bacteria" (`ep15/`), **EP16** "The Fruit Bat Mystery!
+From animals to people: Nipah 1999 and dengue" (`ep16/`, draft 4 Dec, a mango's-eye journey from a fruit bat to a pig), **EP17** "Water Bears!
+Could This Tiny Animal Survive On Mars?" (`ep17/`). Each opens by answering the one before: EP16 answers EP15's TB-medicine question; EP17
+answers EP16's mosquito question; EP17's own Think-about-it is answered in EP18. **Open point:** EP15's script (4 Dec draft) still opens
+by answering the water bear's question, written when EP14 came first; with EP14 skipped, EP15 follows EP13 and needs a new answer row.
+
 EP01's "Think about it" (answered at the start of EP02): *Why does an N95 mask protect you better than a cloth mask during the haze?* Answer: the gaps between the fibres of a cloth mask are much bigger than PM2.5 particles, so many slip through. An N95 mask has a fine filter that traps at least 95 out of every 100 tiny particles, and it fits closely so air doesn't leak in around the edges.
 
 EP02 Part 1's "Think about it" (answered at the start of Part 2): *The energy in natural gas did not start in the gas. Where did it come from?* Answer: the Sun. Natural gas formed over millions of years from tiny living things that got their energy from sunlight.
