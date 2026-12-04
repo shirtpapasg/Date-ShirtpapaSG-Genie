@@ -185,4 +185,17 @@ All 19 PASS.
    and NOT merged here (the brief: it merges after #336, on 19 Dec); the website never deployed.
 
 ## Result
-@@RESULT@@
+5:15 (314.90 s, 1920x1080, **60 fps**, 18894 frames), 70 staged shots, 2 camera moves, two renders after the restart (the second is the
+upload). Uploaded 4 Dec as **syivgYPHQvc** (https://youtu.be/syivgYPHQvc), **SCHEDULED**: read back after the upload (`qa/readback.txt`):
+privacyStatus private, publishAt **2026-12-19T01:30:00Z** (public then; EP20 goes public 2026-12-18T01:30Z), madeForKids true, category 27;
+the buddy thumbnail set (Momo, bright emerald green, AFTER PE?, a running shoe on a school running track, chip P5); title 96 characters.
+Playlists (`--check` first, then read back): PLNNQRWTNOoB8 "TheOneApp, Explained · Primary 5" at position **28** (29 items) and
+PLPfEuT7l4KjI "TheOneApp, Explained" at position **139** (140 items) (0-based), both right after the new P5 EP20 sCYKA1nptTE (27 / 138), at the
+end, once each; no other video moved. Chapters in the description (0:00, 0:24, 1:03, 1:48, 2:33, 3:14, 3:55, 4:28);
+`apply_chapters.py --only syivgYPHQvc`: 0 of 0 would change, so no `--apply` (`qa/apply_chapters.txt`).
+TheOneApp **PR #337** (https://github.com/shirtpapasg/TheOneApp/pull/337), branch `p5-21-systems-together-explained` STACKED on #336
+(`p5-20-transport-plants-humans-explained`, its history untouched): 9d1a618 (a new no. 21 entry right after no. 20 on the Respiratory System
+shelf; nine moments; spelling list 21, six pairs, 6 new Heart clips appended to spell.pack, 19,281,255 -> 19,345,972 bytes, 1159 clips) and a
+second commit with the link to syivgYPHQvc. npm test 654: 651 pass; only 208 / 642 / 645 fail. OPEN, not merged here (merge after #336, on
+19 Dec). The shared checkout left clean, detached at 1dc5ebe as found; the lock released only after. The website never deployed.
+The final mp4 stays in RAM: `/dev/shm/p5ep21ex/p5ep21_ex.mp4`.
