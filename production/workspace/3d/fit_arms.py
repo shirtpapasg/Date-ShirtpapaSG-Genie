@@ -38,7 +38,7 @@ ri = rig.matrix_world.inverted(); bpy.context.view_layer.objects.active = rig; b
 for s in (".L", ".R"):
     ob, Sh, El, Tip, u = plan[s]; A, Hb = eb["arm" + s], eb["hand" + s]; Hb.use_connect = False
     A.head = ri @ Sh; A.tail = ri @ El; Hb.head = ri @ El; Hb.tail = ri @ Tip; Hb.parent = A; Hb.use_connect = True
-    A.align_roll(Vector((0, 0.3, 1))); Hb.roll = A.roll        # same turning axes on both bones: -X raises / bends forward, -Z (left) goes outward
+    X = Vector((1, 0, 0)); A.align_roll(X.cross(A.tail - A.head)); Hb.align_roll(X.cross(Hb.tail - Hb.head))   # each bone turns about the side-to-side axis whatever way the arm points: -X raises / bends forward, -Z (left arm) goes outward
 bpy.ops.object.mode_set(mode='OBJECT')
 for s in (".L", ".R"):
     ob, Sh, El, Tip, u = plan[s]
@@ -64,10 +64,10 @@ for ob in bpy.data.objects:
         for kb in ob.data.shape_keys.key_blocks: kb.value = 0
 from PIL import Image
 cam = S.camera; cam.data.type = 'ORTHO'; cam.data.ortho_scale = 1.35; S.render.engine = 'CYCLES'; S.cycles.samples = 12; S.render.resolution_x = 500; S.render.resolution_y = 600; R = math.radians
-POSES = [("rest", {}), ("wave", {"arm.L": (-95, 0, -20), "hand.L": (-45, 0, 0), "head": (0, 0, 8)}),
-         ("bend", {"arm.L": (-25, 0, 0), "hand.L": (-75, 0, 0), "arm.R": (-25, 0, 0), "hand.R": (-75, 0, 0)}),
-         ("swing", {"arm.L": (-30, 0, 0), "hand.L": (-10, 0, 0), "arm.R": (25, 0, 0)}),
-         ("out", {"arm.L": (-30, 0, -45), "arm.R": (-30, 0, 45)})]
+POSES = [("rest", {}), ("wave", {"arm.L": (-70, 0, -20), "hand.L": (-40, 0, 0), "head": (0, 0, 8)}),
+         ("bend", {"arm.L": (-15, 0, 0), "hand.L": (-60, 0, 0), "arm.R": (-15, 0, 0), "hand.R": (-60, 0, 0)}),
+         ("swing", {"arm.L": (-25, 0, 0), "arm.R": (25, 0, 0)}),
+         ("out", {"arm.L": (-10, 0, -40), "arm.R": (-10, 0, 40)})]
 ims = []
 for pn, d in POSES:
     for pb in rig.pose.bones: pb.rotation_mode = 'XYZ'; pb.rotation_euler = (0, 0, 0)
