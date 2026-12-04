@@ -1,0 +1,54 @@
+"""Walk test: the three jointed buddies walk across a plain floor. Legs and arms swing, the body bobs and rolls,
+the tail trails and sways. Usage: python3 -I shots/walk_test.py MODEL_DIR OUTDIR FIRST LAST [samples]"""
+import bpy, sys, os, math, time
+mdir, outdir = sys.argv[-5:-3] if sys.argv[-1].isdigit() and sys.argv[-3].isdigit() and len(sys.argv[-1]) < 3 and not sys.argv[-4].isdigit() and False else (None, None)
+a = [x for x in sys.argv if not x.endswith('.py') and x != '-I' and 'python' not in x]
+mdir, outdir, f0, f1 = a[0], a[1], int(a[2]), int(a[3]); spp = int(a[4]) if len(a) > 4 else 8
+FPS = 60; CYC = 0.62; SPEED = 0.62
+bpy.ops.wm.read_factory_settings(use_empty=True); S = bpy.context.scene
+w = bpy.data.worlds.new("W"); S.world = w; w.use_nodes = True
+w.node_tree.nodes["Background"].inputs[0].default_value = (0.93, 0.95, 1, 1); w.node_tree.nodes["Background"].inputs[1].default_value = 0.8
+sun = bpy.data.objects.new("SUN", bpy.data.lights.new("SUN", 'SUN')); sun.data.energy = 2.2; sun.data.angle = 0.2
+sun.rotation_euler = (math.radians(48), 0, math.radians(35)); S.collection.objects.link(sun)
+bpy.ops.mesh.primitive_plane_add(size=60); fl = bpy.context.object; m = bpy.data.materials.new("floor"); m.use_nodes = True
+m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.82, 0.80, 0.72, 1); fl.data.materials.append(m)
+cam = bpy.data.objects.new("CAM", bpy.data.cameras.new("CAM")); cam.data.lens = 44; S.collection.objects.link(cam); S.camera = cam
+from mathutils import Vector
+cam.location = (1.9, -6.4, 1.5); cam.rotation_euler = (Vector((-0.6, 0, 0.6)) - cam.location).to_track_quat('-Z', 'Y').to_euler()
+S.render.engine = 'CYCLES'; S.cycles.samples = spp; S.cycles.use_denoising = True; S.cycles.max_bounces = 3
+S.render.resolution_x = 1920; S.render.resolution_y = 1080; S.render.fps = FPS; S.view_settings.view_transform = 'Standard'
+S.render.use_persistent_data = True
+BUD = {}
+ROW = {'Pip': (-2.9, 0.25), 'Momo': (-1.6, 0.0), 'Basil': (-0.3, -0.25)}       # start x, depth y
+for name, (x0, y0) in ROW.items():
+    with bpy.data.libraries.load(os.path.join(mdir, name + '.blend')) as (src, dst):
+        dst.objects = [n for n in src.objects if n not in ('CAM', 'SUN')]
+    objs = [o for o in dst.objects if o]
+    for o in objs:
+        S.collection.objects.link(o)
+        if o.type == 'MESH' and o.data.shape_keys:
+            o.data.shape_keys.animation_data_clear()
+            for k in o.data.shape_keys.key_blocks: k.value = 0.0
+    root = next(o for o in objs if o.name.startswith('ROOT')); rig = next(o for o in objs if o.type == 'ARMATURE')
+    for pb in rig.pose.bones: pb.rotation_mode = 'XYZ'
+    h = bpy.data.objects.new(name + '_HOLD', None); S.collection.objects.link(h); root.parent = h
+    h.rotation_euler.z = math.radians(90)                                    # face the walking direction (+x)
+    BUD[name] = (h, rig, x0, y0)
+os.makedirs(outdir, exist_ok=True)
+for fr in range(f0, f1 + 1):
+    path = os.path.join(outdir, f'f{fr:04d}.png')
+    if os.path.exists(path): continue
+    t = (fr - 1) / FPS; T0 = time.time()
+    for i, (name, (h, rig, x0, y0)) in enumerate(BUD.items()):
+        ph = 2 * math.pi * (t / CYC + i * 0.31); s, c = math.sin(ph), math.cos(ph)
+        h.location = (x0 + SPEED * t, y0, 0.03 * abs(c))                       # highest when the legs pass each other
+        P = {'leg.L': (30 * s, 0, 0), 'leg.R': (-30 * s, 0, 0),
+             'arm.L': (-26 * s - 6, 0, 0), 'arm.R': (26 * s - 6, 0, 0),
+             'hips': (4, 0, 3.5 * s), 'spine': (3, 4 * s, -3 * s), 'head': (-4 + 2 * math.sin(2 * ph), -3 * s, 2.5 * s),
+             'ear.L': (0, 0, -5 * abs(c)), 'ear.R': (0, 0, 5 * abs(c))}
+        for j in range(1, 5): P[f'tail{j}'] = (0, 4 * math.sin(ph - 0.6 * j), (5 + 3 * j) * math.sin(ph - 0.6 * j))
+        for bn, e in P.items():
+            pb = rig.pose.bones.get(bn)
+            if pb: pb.rotation_euler = tuple(math.radians(v) for v in e)
+    S.frame_set(fr); S.render.filepath = path; bpy.ops.render.render(write_still=True)
+    print('FRAME', fr, round(time.time() - T0, 1), flush=True)
