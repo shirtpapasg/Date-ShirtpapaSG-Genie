@@ -1,10 +1,10 @@
-# Uncle Lim in 3D: not used
+# Uncle Lim in 3D
 
-The teacher tried a 3D Uncle Lim (4 Dec 2026) and decided against it: "uncle lim cannot. Use back the default".
-Uncle Lim appears as the teacher's flat paintings (`ep2/ref/lim/`) standing in the 3D set.
+**Proposed, waiting for the teacher's OK: `UncleLim_3D_v4.blend`** (`lim_build.py`), built fresh from clean shapes after the
+teacher's paintings in `ep2/ref/lim/`: helmet, chin strap, round glasses, checked shirt, olive trousers, brown shoes, iced kopi.
+63 separate pieces ride on a skeleton `RIG` (hips, spine, head, arm.L/R, forearm.L/R, leg.L/R); `Mouth` has an `Open` key.
+1 unit tall, faces -Y. Until the teacher approves it, Uncle Lim appears as the flat paintings in the 3D set.
 
-Kept for reference only, do not use in scenes:
-- `UncleLim_base.glb/.blend`: the teacher's base model (realistic man; its skin is split into patches, so sculpting tears it).
-- `UncleLim_style_v1/v2`: restyle drafts (`lim_style.py`).
-- `UncleLim_teacher_edit1.blend`: the teacher's sculpt of v2 (torn seams).
-- `UncleLim_style_v3`: that sculpt rebuilt as one closed skin (`lim_repair.py`).
+Not used (kept for reference): `UncleLim_base.*` (the teacher's realistic base model; its skin is split into patches, so
+sculpting tears it), `UncleLim_style_v1/v2` (`lim_style.py`), `UncleLim_teacher_edit1.blend` (the teacher's sculpt of v2),
+`UncleLim_style_v3` (that sculpt rebuilt as one closed skin, `lim_repair.py`).
