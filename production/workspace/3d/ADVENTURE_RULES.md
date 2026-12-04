@@ -30,3 +30,10 @@ The teacher gave these 13 rules on 2026-12-04 and asked for them to be added to 
 - The **3D picture is rendered at 30 fps**. This is an exception to the 3 Dec rule (render everything at 60 fps), for the 3D picture only, to halve the render time.
 - The **video file is still 1920x1080 at 60 fps**: each 3D frame is shown twice.
 - **Flat overlays move at a true 60 fps**: on-screen words, the clock, the orange "?", sound-words, the score bar, and any 2D camera push or pan done when the shot is put together.
+
+## How the buddies move (the teacher, 2026-12-04)
+
+- **Walking (normal speed):** Pip and Momo WADDLE, rocking left and right about their feet with their legs still. Basil walks with his legs.
+- **Running:** Pip and Momo may hop a little off the ground to go faster. Small hops only.
+- **Standing and talking:** as in `set1_buddies_test_v2.mp4`: tails wave, heads and bodies sway, ears flick; the speaker beats their arms and nods; the listeners turn towards the speaker.
+- Momo can stand or waddle with her arms bent and crossed over her chest.

@@ -36,7 +36,7 @@ S.render.border_min_x, S.render.border_max_x, S.render.border_min_y, S.render.bo
 BUD = {}
 MX = {'Pip': -1.8, 'Momo': -0.6, 'Basil': 0.6}
 for name in ([] if mode == 'a0' else MX):
-    with bpy.data.libraries.load(os.path.join(HERE, f'buddies/{name}_3D_rig.blend')) as (src, dst):
+    with bpy.data.libraries.load(os.path.join(HERE, f'buddies/final/{name}.blend')) as (src, dst):
         dst.objects = [n for n in src.objects if n not in ('CAM', 'SUN')]
     objs = [o for o in dst.objects if o]
     for o in objs: S.collection.objects.link(o)
@@ -69,7 +69,9 @@ def turn(name, t):
 if mode == 'a0':      # the empty stage through the same pass: what the shadow catcher shows with no buddies, used to cancel it out
     S.render.filepath = os.path.join(outdir, 'a0.png'); os.makedirs(outdir, exist_ok=True); bpy.ops.render.render(write_still=True); print('A0 DONE'); sys.exit()
 os.makedirs(outdir, exist_ok=True)
-for fr in range(f0, f1 + 1):
+STEP = int(os.environ.get('STEP', 2))      # 3D picture at 30 fps; compose.py shows each frame twice in the 60 fps video
+V2 = ('Pip', 'Momo')                        # two-joint arms (outward is -Z on the left arm, arms rest forward); legs are part of the body
+for fr in range(f0, f1 + 1, STEP):
     path = os.path.join(outdir, f'f{fr:04d}.png')
     if os.path.exists(path): continue
     t = (fr - 1) / FPS; T0 = time.time()
@@ -99,6 +101,12 @@ for fr in range(f0, f1 + 1):
         P['leg.L'] = (-14 * tap * (0 if talking else 1), 0, 0); P['leg.R'] = (-10 * max(0.0, sn(0.8, 3.0)) ** 2 * g, 0, 0)
         fl = max(0.0, sn(0.33, 0.9)) ** 8                                       # an ear flick now and then
         P['ear.L'] = (0, 0, -14 * fl + 3 * sn(0.6)); P['ear.R'] = (0, 0, 10 * fl - 3 * sn(0.6, 1.0))
+        if name in V2:
+            for bn in ('arm.L', 'arm.R', 'hand.L', 'hand.R'):
+                x, y, z = P[bn]; P[bn] = (x * 0.7, y, -z)
+            P.pop('leg.L'); P.pop('leg.R')
+            sway = 3.5 * sn(0.8, 0.6) * (0.4 if talking else 1.0)        # listeners rock gently from side to side where the others tap a foot
+            holder.rotation_euler = (0, math.radians(sway), holder.rotation_euler.z)
         for bn, e in P.items():
             pb = rig.pose.bones.get(bn)
             if pb: pb.rotation_euler = tuple(math.radians(a) for a in e)
