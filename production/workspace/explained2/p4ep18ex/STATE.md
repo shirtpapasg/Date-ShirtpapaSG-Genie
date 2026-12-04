@@ -133,3 +133,17 @@ no face covered; -16.1 LUFS, true peak -3.6 dBTP, 0 decode errors; ffprobe 1920,
 only at the cut 134.68 (the trio at 5 °C, two MEDs: 34 % change): the goodbye shot was restaged as a WIDE (44 %) and the "°C = degree
 Celsius" chip (it came after its cut) made to appear in its shot; re-rendered. The calm bed under the two countdown rings was added
 afterwards by a remux (video stream copied). TheOneApp PR #310 merged (npm test as main).
+
+## 60 fps + chant fix, 4 Dec 2026 (`bash rerender60.sh 18`)
+- Re-rendered at 60 fps (render.js already `FPS = +(process.env.FPS || 60)`), the committed `tl_p1.json` and cues kept byte-identical;
+  voice clips re-made (largest length change 27 ms).
+- **The one change besides the frame rate** (s3.js, the NOW YOU KNOW! card, as P4 EP4-6 and EP17): the trio SAY "Now you know!" in
+  their talking paintings (a hop on "Now") and the cheer bursts start when the chant ends (`nykEnd()` = u1305.end). Before the fix the
+  census failed the mouth rule at u1305; after it ALL RULES PASS. Words, art, timeline, voices, music and length unchanged.
+- **Live now: gP7rXXpz4W0** (public, Made for Kids, 2026-12-04), replaced **hx2xNbC-1EQ** (NEW VERSION first line, out of both P4
+  playlists, Unlisted, never deleted). PLK9BW3T6kXx4 and PLPfEuT7l4KjI: index 20 in both (the old one's slot, after -QLVEowokio).
+  Title, description, tags (14), category 27 from the live copy (`upload_ex_60.json`); buddy thumbnail `thumb_buddy.jpg` (matches the
+  live one, 0.12/255). set_buddy_thumbs.py: not in MAP; apply_chapters.py --only gP7rXXpz4W0: 0 of 0.
+- Checks: ffprobe 1920,1080,60/1, 17264 frames; 287.733 s vs 287.733 s at 30 fps; -16.1 LUFS, true peak -3.8 dBTP; 0 decode errors;
+  mix 0 NaN; shot_rules ALL PASS (census and video); hold_check longest 8.25 s; camera_motion_check PASS; no face covered. Compare
+  sheet: the same pictures (1.1-3.9/255); the live copy's YouTube frames hq1-3 match (1.5, 3.5, 2.3).
