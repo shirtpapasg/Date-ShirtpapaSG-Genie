@@ -70,11 +70,12 @@ def a_walk(u, dirn=1, name='Momo'):
     return {'leg.L': (LEG[name] * s, 0, 0), 'leg.R': (-LEG[name] * s, 0, 0), 'arm.L': (xl, 0, -ol), 'arm.R': (xr, 0, orr), 'head': (-2, 0, 2.0 * s)}, \
            {'z': 0.03 * abs(c), 'x': dirn * 0.42 * out, 'yaw': dirn * 78 * math.tanh(6 * math.cos(math.pi * u / 2.0)), 'roll': 3.0 * s}
 def a_hopwalk(u, dirn=1):
-    HOP = 0.5; v = (u % HOP) / HOP; air = min(1.0, v / 0.72); up = 4 * air * (1 - air) if v < 0.72 else 0.0
-    out = math.sin(math.pi * u / 2.0)                       # hops out for a second, turns, hops back; legs stay still
-    return {'arm.L': (-10 - 30 * up, 0, 8 * up), 'arm.R': (-10 - 30 * up, 0, -8 * up), 'hand.L': (-20 * up, 0, 0), 'hand.R': (-20 * up, 0, 0),
-            'head': (-5 * up, 0, 0), 'ear.L': (0, 0, -9 * up), 'ear.R': (0, 0, 9 * up)}, \
-           {'z': 0.16 * up, 'x': dirn * 0.42 * out, 'yaw': dirn * 78 * math.tanh(6 * math.cos(math.pi * u / 2.0))}
+    """Waddle (the teacher, 4 Dec: no hopping): the whole body rocks left and right about the feet, legs still."""
+    wph = 2 * math.pi * u / 0.56; ws = math.sin(wph)
+    out = math.sin(math.pi * u / 2.0)                       # waddles out for a second, turns, waddles back
+    return {'arm.L': (-6 + 9 * ws, 0, 4), 'arm.R': (-6 - 9 * ws, 0, -4), 'hand.L': (-12, 0, 0), 'hand.R': (-12, 0, 0),
+            'head': (0, 0, -5.5 * ws), 'ear.L': (0, 0, 6 * ws), 'ear.R': (0, 0, 6 * ws)}, \
+           {'z': 0.012 * abs(ws), 'x': dirn * 0.42 * out, 'yaw': dirn * 78 * math.tanh(6 * math.cos(math.pi * u / 2.0)), 'roll': 8.5 * ws}
 def a_hop(u):
     T = 0.7; v = (u % T) / T; up = 4 * v * (1 - v) if v < 1 else 0; sq = math.sin(v * math.pi)
     return {'arm.L': (-95 * up - 10, 0, 22 * up), 'arm.R': (-95 * up - 10, 0, -22 * up), 'leg.L': (-18 * up, 0, 0), 'leg.R': (-18 * up, 0, 0),

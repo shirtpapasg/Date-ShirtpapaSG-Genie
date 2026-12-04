@@ -6,6 +6,7 @@ a = [x for x in sys.argv if not x.endswith('.py') and x != '-I' and 'python' not
 mdir, outdir, f0, f1 = a[0], a[1], int(a[2]), int(a[3]); spp = int(a[4]) if len(a) > 4 else 8
 FPS = 60; CYC = 0.62; SPEED = 0.62
 BOUNCE = set(os.environ.get('BOUNCE', '').split(','))     # these buddies hop along with still legs instead of walking
+WADDLE = set(os.environ.get('WADDLE', '').split(','))     # these buddies waddle: the whole body rocks left and right, legs still
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from buddy_motion import walk_arm, LEG
 bpy.ops.wm.read_factory_settings(use_empty=True); S = bpy.context.scene
 w = bpy.data.worlds.new("W"); S.world = w; w.use_nodes = True
@@ -52,7 +53,17 @@ for fr in range(f0, f1 + 1):
         an = 'BasilOld' if name == 'Basil' else name; xl, ol = walk_arm(an, -s); xr, orr = walk_arm(an, s)
         P = {'leg.L': (LEG[an] * s, 0, 0), 'leg.R': (-LEG[an] * s, 0, 0), 'arm.L': (xl, 0, -ol), 'arm.R': (xr, 0, orr),
              'head': (-2, 0, 2.0 * s), 'ear.L': (0, 0, -5 * abs(c)), 'ear.R': (0, 0, 5 * abs(c))}
-        if name in BOUNCE:
+        if name in WADDLE:
+            WP = 0.56; wph = 2 * math.pi * (t / WP + i * 0.37); ws, wc = math.sin(wph), math.cos(wph)
+            h.location = (x0 + SPEED * 0.55 * t, y0 + 0.035 * ws, 0.012 * abs(ws))          # leans onto one side, then the other
+            h.rotation_euler = (0, math.radians(8.5 * ws), math.radians(90 + 5 * wc))           # rocks about the feet, with a small twist
+            if name == 'Momo':                                                                # arms bent and folded across the chest
+                P = {'arm.L': (-20, 0, 6 + 2 * ws), 'arm.R': (-26, 0, -6 + 2 * ws), 'hand.L': (-22, 0, 88), 'hand.R': (-30, 0, -88)}   # forearms lie across the chest, one in front of the other
+            else:
+                P = {'arm.L': (-6 + 9 * ws, 0, -4), 'arm.R': (-6 - 9 * ws, 0, 4), 'hand.L': (-12, 0, 0), 'hand.R': (-12, 0, 0)}
+            P.update({'head': (0, 0, -5.5 * ws), 'ear.L': (0, 0, 6 * ws), 'ear.R': (0, 0, 6 * ws)})   # the head stays nearly upright
+            ph = wph
+        elif name in BOUNCE:
             HOP = 0.52; v = ((t + i * 0.17) % HOP) / HOP; air = min(1.0, v / 0.72); up = 4 * air * (1 - air) if v < 0.72 else 0.0
             land = math.sin(math.pi * (v - 0.72) / 0.28) if v >= 0.72 else 0.0             # squash on landing, stretch in the air
             st = 1 + 0.07 * up - 0.09 * land; b0 = h.get("base", h.scale[0]); h["base"] = b0
