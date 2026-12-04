@@ -67,10 +67,11 @@ for i in range(46):
     t = random.random(); p = src_p.lerp(head_top + Vector((random.uniform(-0.12, 0.12), random.uniform(-0.10, 0.10), 0.02)), t); p.z -= 0.10 * t * (1 - t) * -1
     bpy.ops.mesh.primitive_uv_sphere_add(segments=10, ring_count=6, radius=random.uniform(0.008, 0.014), location=p); dr = bpy.context.object; dr.scale = (1, 1, 1.9); dr.data.materials.append(water)
 cam = bpy.data.objects.new("CAM_EP2_001", bpy.data.cameras.new("CAM_EP2_001")); S.collection.objects.link(cam); S.camera = cam; cam.data.lens = 42
-cam.location = P + Vector((0.45, -2.9, 0.80)); cam.rotation_euler = ((P + Vector((0.14, 0, 0.60))) - cam.location).to_track_quat('-Z', 'Y').to_euler()
+# close enough that Basil's head is about 30% of the frame height (the teacher's reference)
+cam.location = P + Vector((0.30, -1.45, 0.78)); cam.rotation_euler = ((P + Vector((0.10, 0, 0.60))) - cam.location).to_track_quat('-Z', 'Y').to_euler()
 S.render.engine = 'CYCLES'; S.cycles.samples = spp; S.cycles.use_denoising = True; S.render.resolution_x = 1920; S.render.resolution_y = 1080; S.render.resolution_percentage = 100; S.render.film_transparent = False
 tmp = "/home/user/render_scratch/ep2_001_raw.png"; S.render.filepath = tmp; bpy.ops.render.render(write_still=True)
 # words on screen: high contrast, bottom of the frame, clear of Basil's face
-im = Image.open(tmp).convert("RGB"); d = ImageDraw.Draw(im); f = ImageFont.truetype(F, 112); txt = "IS BASIL A PLANT?"; w = d.textlength(txt, font=f); x, y = (1920 - w) / 2, 905
+im = Image.open(tmp).convert("RGB"); d = ImageDraw.Draw(im); f = ImageFont.truetype(F, 112); txt = "IS BASIL A PLANT?"; w = d.textlength(txt, font=f); x, y = (1920 - w) / 2, 915
 d.rounded_rectangle([x - 44, y - 18, x + w + 44, y + 138], radius=30, fill=(20, 24, 40))
 d.text((x, y), txt, font=f, fill=(255, 214, 10)); im.save(out)
