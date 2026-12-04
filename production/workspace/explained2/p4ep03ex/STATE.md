@@ -64,3 +64,20 @@ goggle's glasses is cut off, not full".
   Review: scratchpad p4ep03_ex_fix_review/. **NOT uploaded:** the run of rebuild_and_upload_v2.sh was refused by the session's permission
   check (an upload needs the user's own approval in this session). To finish: bash rebuild_and_upload_v2.sh (it rebuilds from the repo if the
   RAM file is gone), then set_unlisted.py --apply on ["oMi6vRYXjy8"], check the chapters, and TheOneApp videos.js 3B -> the new id.
+
+## 60 fps re-render (3-4 Dec 2026; the teacher, 3 Dec: "all should be render at 60fps", "I have never asked for fps 30 videos")
+- **Live now: W4oLvrD99XM** (public, Made for Kids, uploaded 2026-12-04 00:11 UTC), the SAME episode at 1920x1080 **60 fps**; it replaced
+  **4DpzX-8Jmxk** (30 fps): the NEW VERSION first line ("▶ NEW VERSION: https://youtu.be/W4oLvrD99XM"), out of both P4 playlists, **Unlisted**
+  (set_unlisted.py), never deleted. Playlists read back: PLK9BW3T6kXx4 and PLPfEuT7l4KjI, index 5 in both (the old one's exact slot, between
+  n81LoS00DXE and ewzdbEf_wiM). Title, description (chapters), tags, category 27 read back from the live copy and reused exactly
+  (`upload_ex_60.json`, made by `../rerender60.sh 03 prepare`); the buddy thumbnail `thumb_buddy.jpg` (the one the live copy used).
+  set_buddy_thumbs.py MAP -> W4oLvrD99XM; apply_chapters.py --only W4oLvrD99XM: 0 of 0.
+- Only the frame-rate constant changed (render.js `FPS = 60`). Voice clips (RAM only) re-made with make_voice.py: Kokoro is not bit-exact
+  between runs (lengths within 9 ms; the aligner moved some words), so build_tl.py was NOT re-run: the committed tl_p1.json (the live copy's
+  timeline) is kept, the sound cues rebuilt from it are byte-identical to the committed ones.
+- Checks (60 fps file): ffprobe 1920,1080,60/1, 15029 frames; 250.483 s vs 250.500 s at 30 fps (-0.017 s); -16.0 LUFS, true peak -1.9 dBTP;
+  0 decode errors; mix 0 NaN / 0 inf; shot_rules ALL PASS on the census (incl. the 3 Dec mouth rule) and on the video; hold_check longest
+  7.2 s (the same holds as at 30 fps); camera_motion_check PASS; face_cover_scan only the score bar's own "1" badge (195.8 s). Compare sheet
+  (9 times, the page at the 30 fps frame time vs the 60 fps frame): the same pictures, mean diff 1.3-2.3/255 (4.4 at 41.73 s: Momo's pose pop
+  lands on the 60 fps frame 41.75 s, one 1/30 s step earlier than at 30 fps). The live copy's three YouTube auto-frames (hq1-3) found in the
+  new render at 10.5 / 111.0 / 246.0 s (grey diff 1.6 / 1.4 / 5.1 per 255).

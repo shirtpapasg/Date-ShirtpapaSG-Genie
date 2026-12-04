@@ -1,5 +1,5 @@
 #!/bin/bash
-# finish.sh (P4 EP3 v4 TEST CLIP): $RENDER_OUT/video_p1.mp4 + out/mix_p1.wav -> $FINAL/p4ep03_ex.mp4 (RAM; 1920x1080, 30 fps, about -16 LUFS;
+# finish.sh (P4 EP3 v4 TEST CLIP): $RENDER_OUT/video_p1.mp4 + out/mix_p1.wav -> $FINAL/p4ep03_ex.mp4 (RAM; 1920x1080, 60 fps, about -16 LUFS;
 # the 15 kHz low-pass before the AAC encode keeps the true peak under -2 dBTP, as P4 EP3), p4ep03_ex.srt; then the checks: a full
 # decode (0 errors), integrated loudness and true peak, the frame count
 cd "$(dirname "$0")"; P=${1:-1}; RO=${RENDER_OUT:-out}; F=${FINAL:-/dev/shm/p4ep03ex}; mkdir -p $F
