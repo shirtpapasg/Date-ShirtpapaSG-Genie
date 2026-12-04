@@ -16,12 +16,12 @@ im = next(n.image for m_ in me.materials for n in m_.node_tree.nodes if n.type =
 W, H = im.size; px = np.array(im.pixels[:], dtype=np.float32).reshape(H, W, 4)
 uv = me.uv_layers.active.data
 P = np.array([M @ v.co for v in me.vertices]); yfront = P[P[:, 2] > 0.5][:, 1].min()
-box, lum = [], []
+box, lum, cols = [], [], []
 for l in me.loops:
     p = P[l.vertex_index]
     if p[1] > yfront + 0.10 or not (ZLO < p[2] < ZHI) or abs(p[0] - CX0) > HW0: continue
-    u, v = uv[l.index].uv; box.append(p); lum.append(px[int(v % 1 * (H - 1)), int(u % 1 * (W - 1)), :3].mean())
-box, lum = np.array(box), np.array(lum); D = box[lum < np.median(lum) - 0.22]
+    u, v = uv[l.index].uv; box.append(p); t_ = px[int(v % 1 * (H - 1)), int(u % 1 * (W - 1)), :3]; lum.append(t_.mean()); cols.append(t_)
+cols = np.array(cols); box, lum = np.array(box), np.array(lum); SKIN = np.median(cols[lum > np.median(lum) - 0.05], 0); D = box[lum < np.median(lum) - 0.22]
 CX = (D[:, 0].min() + D[:, 0].max()) / 2; HW = (D[:, 0].max() - D[:, 0].min()) / 2
 zbot = np.percentile(D[:, 2], 8); zcorner = np.median(D[np.abs(D[:, 0] - CX) > 0.75 * HW][:, 2])
 print(f"SMILE points {len(D)}, centre x {CX:.3f}, half width {HW:.3f}, bottom z {zbot:.3f}, corner z {zcorner:.3f}")
@@ -31,15 +31,19 @@ RINGS = 6
 N = 48; TH = [2 * math.pi * i / N for i in range(N)]
 top = lambda x: zbot + 0.004 + (zcorner - zbot) * (x / HW) ** 2          # runs just under the painted smile
 A, B = 0.78 * HW, 1.15 * HW                                              # open smile: half width, depth
-AO, BO = 0.44 * HW, 0.62 * HW; ZO = zbot - 0.75 * HW                      # 'oh': half width, half height, centre
+zpeak = min(D[np.abs(D[:, 0] - CX) < 0.15 * HW][:, 2].max(), zbot + 0.45 * HW)                 # top of the painted mouth line, under the nose (the upper lip)
+AO, BO = 0.70 * HW, 0.86 * HW; ZO = zpeak + 0.004 - BO                   # 'oh' hangs from the upper lip and covers the smile line
 if os.environ.get('OH'):                                                 # measured from the teacher's markup: centre z, half width, half height (outer edge)
     ZO, AO, BO = map(float, os.environ['OH'].split(',')); AO -= 0.007; BO -= 0.007
 OPENE = [float(v) for v in os.environ['OPENE'].split(',')] if os.environ.get('OPENE') else None   # measured oval for the talking mouth: centre z, half width, half height
-def ring(kind, grow=0.0, tongue=False):
+def ring(kind, grow=0.0, tongue=False, cover=False):
     pts = []
     for th in TH:
         c, s = math.cos(th), math.sin(th)
-        if kind == 'closed':
+        if cover and kind == 'oh':                   # a skin-coloured patch hides the painted smile while the mouth says 'oh'
+            zhi_ = zpeak + 0.008; zlo_ = zbot - 0.010                     # stays below the nose
+            x = 1.25 * HW * c; z = (zhi_ + zlo_) / 2 + (zhi_ - zlo_) / 2 * s
+        elif cover or kind == 'closed':
             x = 0.0; z = top(0)                      # every point on one spot: nothing to see when closed
         elif kind == 'open' and OPENE:
             Z, a_, b_ = OPENE[0], OPENE[1] - 0.007, OPENE[2] - 0.007
@@ -62,8 +66,8 @@ def on_face(x, z, off):
     y0 = sy(max(z, top(0))); y = min(sy(z), y0 + WRAP * (sy(z) - y0))
     return Vector((CX + x, y - off, z))
 verts, faces, mats, layers = [], [], [], []
-for li, (grow, tongue, off) in enumerate(((0.007, False, 0.004), (0.0, False, 0.006), (0.0, True, 0.008))):
-    base = len(verts); layers.append((base, grow, tongue, off))
+for li, (grow, tongue, off, cover) in enumerate(((0.0, False, 0.002, True), (0.007, False, 0.004, False), (0.0, False, 0.006, False), (0.0, True, 0.008, False))):
+    base = len(verts); layers.append((base, grow, tongue, off, cover))
     verts += [(0, 0, 0)] * (1 + RINGS * N)
     for i in range(N): faces.append((base, base + 1 + i, base + 1 + (i + 1) % N)); mats.append(li)
     for r in range(1, RINGS):
@@ -71,6 +75,9 @@ for li, (grow, tongue, off) in enumerate(((0.007, False, 0.004), (0.0, False, 0.
         for i in range(N): faces.append((a0 + i, a1 + i, a1 + (i + 1) % N, a0 + (i + 1) % N)); mats.append(li)
 mm = bpy.data.meshes.new('Mouth'); mm.from_pydata(verts, [], faces); mo = bpy.data.objects.new('Mouth', mm)
 bpy.context.scene.collection.objects.link(mo)
+mc = bpy.data.materials.new('MouthCover'); mc.use_nodes = True
+mc.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (*[float(((c + 0.055) / 1.055) ** 2.4 if c > 0.04045 else c / 12.92) for c in SKIN], 1)
+mc.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = 1.0; mm.materials.append(mc)
 for nm, col in (('MouthRim', RIM), ('MouthInside', '5A1522'), ('MouthTongue', 'F08A9C')):
     m = bpy.data.materials.new(nm); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
     rgb = [int(col[i:i + 2], 16) / 255 for i in (0, 2, 4)]; lin = [((c + 0.055) / 1.055) ** 2.4 if c > 0.04045 else c / 12.92 for c in rgb]
@@ -78,8 +85,8 @@ for nm, col in (('MouthRim', RIM), ('MouthInside', '5A1522'), ('MouthTongue', 'F
     nt.links.new(em.outputs[0], nt.nodes.new('ShaderNodeOutputMaterial').inputs[0]); mm.materials.append(m)
 for p, mi in zip(mm.polygons, mats): p.material_index = mi
 def fill(target, kind):
-    for base, grow, tongue, off in layers:
-        pts = ring(kind, grow, tongue); cxm = sum(p[0] for p in pts) / N; czm = sum(p[1] for p in pts) / N
+    for base, grow, tongue, off, cover in layers:
+        pts = ring(kind, grow, tongue, cover); cxm = sum(p[0] for p in pts) / N; czm = sum(p[1] for p in pts) / N
         target[base].co = on_face(cxm, czm, off)
         for r in range(RINGS):
             f_ = (r + 1) / RINGS
