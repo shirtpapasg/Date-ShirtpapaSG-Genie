@@ -346,7 +346,7 @@ const P4 = {
     bg: { c: ['#E2FFEF', '#00C46A', '#004A26'], at: [860, 430], rays: .22 },
     cuts: { shoe: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#D6ECFF"/><rect x="-430" y="0" width="1460" height="330" fill="#7CC45E"/>' + TF(300, 130, 1, track521(1060)) + TF(250, 230, 1.15, shoe521(1)) + T(860, 60, '?', 360, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
     layers: [{ cut: 'shoe', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
-    words: W2('AFTER', 'PE?', { s1: 150, s2: 200 }) },
+    words: W2('AFTER', 'PE?', { y1: 140, s1: 130, y2: 268, s2: 172 }) },
 };
 const OUT = (ep) => `${ep}/thumb_buddy.jpg`, OLD = (ep) => `${ep}/thumb_ex.jpg`;
 // register each entry with thumb_v2.js under its folder name

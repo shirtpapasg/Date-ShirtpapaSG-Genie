@@ -14,14 +14,14 @@
 const TM = { x: 880, y: 620, k: 1.0 };
 function shotTeam(t, o = {}) { return softGround("#FFF6E4", "#FFFFFF", 341) + TF(TM.x, TM.y, TM.k, team521(t, { names: !o.bare }))
     + (o.bare ? "" : chipA(t, MK("sside") - .1, 380, 150, "SIDE BY SIDE", 46, P.sun) + chipA(t, MK("steam") - .1, 1450, 990, "WORKING AS A TEAM", 44, "#fff", "#2F5F88")); }
-// 35: the digestive system big in a round panel on a pale green ground, red-traced: DIGESTIVE SYSTEM; DIGESTED FOOD → BLOOD (DIGESTIVE SYSTEM pops)
+// 35: the digestive system big in a round panel on a deep green ground, red-traced: DIGESTIVE SYSTEM; DIGESTED FOOD → BLOOD (DIGESTIVE SYSTEM pops)
 function shotDig(t) { const r = clamp((t - MK("kwdig") - .2) / .7);
-  return softGround("#E6F6E8", "#FFFFFF", 351) + roundPanel(560, 560, 340, `<rect x="220" y="220" width="680" height="680" fill="#FFFDF6"/>` + TF(560, 520, 2.7, sysIcon(t, 1, "dig")), "#FFFDF6", "dg521")
+  return softGround("#1E6B4A", "#3FA273", 351) + roundPanel(560, 560, 340, `<rect x="220" y="220" width="680" height="680" fill="#FFFDF6"/>` + TF(560, 520, 2.7, sysIcon(t, 1, "dig")), "#FFFDF6", "dg521")
     + LAB(redTrace(ringTrace(560, 560, 372), r, 8)) + chipA(t, MK("kwdig") + 2.5, 560, 960, "DIGESTIVE SYSTEM", 46, "#fff", "#0A8F6A")
     + chipA(t, MK("sdf") - .1, 1250, 560, "DIGESTED FOOD", 46, "#fff", FOODC519) + chipA(t, MK("sblood") - .1, 1250, 700, "→ INTO THE BLOOD", 44, "#fff", "#B5162E"); }
-// 36: the respiratory system big in a round panel on a pale blue ground, red-traced: OXYGEN IN, CARBON DIOXIDE OUT (RESPIRATORY SYSTEM pops)
+// 36: the respiratory system big in a round panel on a deep blue ground, red-traced: OXYGEN IN, CARBON DIOXIDE OUT (RESPIRATORY SYSTEM pops)
 function shotResp(t) { const r = clamp((t - MK("kwresp") - .2) / .7);
-  return softGround("#E2F0FB", "#FFFFFF", 361) + roundPanel(1150, 690, 280, `<rect x="870" y="410" width="560" height="560" fill="#FFFDF6"/>` + TF(1150, 700, 1.25, sysIcon(t * 1.4, 1, "resp")), "#FFFDF6", "rs521")
+  return softGround("#163F78", "#2F72B8", 361) + roundPanel(1150, 690, 280, `<rect x="870" y="410" width="560" height="560" fill="#FFFDF6"/>` + TF(1150, 700, 1.25, sysIcon(t * 1.4, 1, "resp")), "#FFFDF6", "rs521")
     + LAB(redTrace(ringTrace(1150, 690, 310), r, 8)) + chipA(t, MK("kwresp") + 2.5, 1150, 1030, "RESPIRATORY SYSTEM", 42, "#fff", "#1F7FB0")
     + chipA(t, MK("sox") - .1, 470, 620, "OXYGEN IN", 46, "#fff", OXC519) + chipA(t, MK("sco") - .1, 470, 760, "CARBON DIOXIDE OUT", 40, "#fff", COC519); }
 // 37: the team on a deep plum ground: the circulatory panel lit and red-traced (CIRCULATORY SYSTEM pops): TO AND FROM EVERY PART; then all three

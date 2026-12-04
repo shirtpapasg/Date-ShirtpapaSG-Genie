@@ -1,0 +1,4 @@
+/dev/shm/p5ep21ex/p5ep21_ex.mp4: 1260 frames at 4 fps (315.0 s); 109 picture changes; mean hold 2.9 s
+longest hold: 9.50 s (198.25 - 207.75)
+top 8 holds: 9.5 s @ 198.2, 8.8 s @ 25.0, 7.8 s @ 0.0, 7.2 s @ 15.8, 7.2 s @ 39.5, 7.2 s @ 62.8, 7.0 s @ 163.8, 7.0 s @ 170.8
+holds over 10 s: 0

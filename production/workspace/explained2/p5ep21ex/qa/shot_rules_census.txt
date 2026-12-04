@@ -1,75 +1,75 @@
-STAGED-SHOT CHECK: 70 shots, 69 cuts, 78 voiced lines, 3287 samples, END 314.90 s
+STAGED-SHOT CHECK: 70 shots, 69 cuts, 78 voiced lines, 3287 samples, END 314.89 s
 
 (i) cuts inside voiced lines
   ok   shot  2 WIDE : gap o001 ends 7.28 | cut 7.66 | o002 starts 8.04
-  ok   shot  3 CU   : gap o002 ends 9.48 | cut 9.79 | o003 starts 10.08
-  ok   shot  4 CU   : gap o003 ends 12.12 | cut 12.42 | o004 starts 12.72
-  ok   shot  5 WIDE : gap o004 ends 15.56 | cut 15.79 | h005 starts 16.22
-  ok   shot  6 WIDE : gap h005 ends 22.17 | cut 23.08 | l101 starts 23.43
-  ok   shot  7 INS  : gap l101 ends 24.68 | cut 24.94 | l102 starts 25.20
-  ok   shot  8 INS  : gap l102 ends 28.79 | cut 29.14 | l103 starts 29.48
-  ok   shot  9 INS  : gap l103 ends 31.87 | cut 33.76 | l104 starts 34.06
-  ok   shot 10 MED  : gap l104 ends 36.64 | cut 37.02 | l105 starts 37.39
-  ok   shot 11 CARD : gap l105 ends 39.28 | cut 39.52 | p101 starts 47.27
-  ok   shot 12 WIDE : gap l105 ends 39.28 | cut 46.73 | p101 starts 47.27
-  ok   shot 13 CU   : gap p101 ends 52.41 | cut 52.73 | p102 starts 53.02
+  ok   shot  3 CU   : gap o002 ends 9.47 | cut 9.77 | o003 starts 10.07
+  ok   shot  4 CU   : gap o003 ends 12.12 | cut 12.43 | o004 starts 12.72
+  ok   shot  5 WIDE : gap o004 ends 15.56 | cut 15.79 | h005 starts 16.21
+  ok   shot  6 WIDE : gap h005 ends 22.16 | cut 23.06 | l101 starts 23.42
+  ok   shot  7 INS  : gap l101 ends 24.67 | cut 24.94 | l102 starts 25.19
+  ok   shot  8 INS  : gap l102 ends 28.78 | cut 29.13 | l103 starts 29.47
+  ok   shot  9 INS  : gap l103 ends 31.86 | cut 33.74 | l104 starts 34.05
+  ok   shot 10 MED  : gap l104 ends 36.63 | cut 37.01 | l105 starts 37.39
+  ok   shot 11 CARD : gap l105 ends 39.28 | cut 39.51 | p101 starts 47.27
+  ok   shot 12 WIDE : gap l105 ends 39.28 | cut 46.71 | p101 starts 47.27
+  ok   shot 13 CU   : gap p101 ends 52.42 | cut 52.72 | p102 starts 53.02
   ok   shot 14 CU   : gap p102 ends 57.13 | cut 57.43 | p103 starts 57.73
-  ok   shot 15 INS  : gap p103 ends 62.34 | cut 62.64 | z101 starts 63.04
-  ok   shot 16 INS  : gap z101 ends 67.57 | cut 67.93 | z102 starts 68.26
-  ok   shot 17 WIDE : gap z102 ends 71.50 | cut 72.59 | z103 starts 73.69
-  ok   shot 18 MOVE : gap z103 ends 75.96 | cut 75.98 | z104 starts 77.08
-  ok   shot 19 INS  : gap z103 ends 75.96 | cut 76.73 | z104 starts 77.08
-  ok   shot 20 INS  : gap z104 ends 80.79 | cut 81.14 | z105 starts 81.47
-  ok   shot 21 INS  : gap z105 ends 84.76 | cut 85.11 | z106 starts 85.45
-  ok   shot 22 CU   : gap z106 ends 89.12 | cut 89.46 | z107 starts 89.77
-  ok   shot 23 INS  : gap z107 ends 92.16 | cut 92.44 | z108 starts 92.72
-  ok   shot 24 CARD : gap z108 ends 97.07 | cut 98.93 | m1s starts 99.46
-  ok   shot 25 CARD : gap m1s ends 100.44 | cut 100.96 | m101 starts 101.46
-  ok   shot 26 WIDE : gap m101 ends 105.57 | cut 107.83 | r101 starts 108.23
-  ok   shot 27 MOVE : gap r101 ends 111.69 | cut 112.01 | r102 starts 114.25
-  ok   shot 28 MED  : gap r101 ends 111.69 | cut 113.71 | r102 starts 114.25
-  ok   shot 29 WIDE : gap r102 ends 117.10 | cut 117.42 | r103 starts 117.74
-  ok   shot 30 WIDE : gap r103 ends 121.50 | cut 121.82 | r104 starts 122.15
-  ok   shot 31 WIDE : gap r104 ends 127.37 | cut 127.69 | r105 starts 128.02
-  ok   shot 32 TWO  : gap r105 ends 132.34 | cut 132.68 | r106 starts 132.99
-  ok   shot 33 MED  : gap r106 ends 136.50 | cut 136.79 | r107 starts 137.07
-  ok   shot 34 INS  : gap r107 ends 140.61 | cut 140.91 | m2s starts 144.23
-  ok   shot 35 WIDE : gap r107 ends 140.61 | cut 142.51 | m2s starts 144.23
-  ok   shot 36 CARD : gap r107 ends 140.61 | cut 143.71 | m2s starts 144.23
-  ok   shot 37 CARD : gap m2s ends 145.14 | cut 145.65 | m102 starts 146.16
-  ok   shot 38 INS  : gap m102 ends 150.13 | cut 152.38 | s101 starts 152.79
-  ok   shot 39 INS  : gap s101 ends 156.75 | cut 157.09 | s102 starts 157.44
-  ok   shot 40 INS  : gap s102 ends 162.55 | cut 163.64 | s103 starts 164.73
-  ok   shot 41 INS  : gap s103 ends 169.68 | cut 170.77 | s104 starts 171.86
-  ok   shot 42 CU   : gap s104 ends 176.60 | cut 177.66 | s105 starts 178.71
-  ok   shot 43 INS  : gap s105 ends 180.29 | cut 180.59 | s106 starts 180.89
-  ok   shot 44 CARD : gap s106 ends 183.86 | cut 184.21 | m3s starts 184.73
-  ok   shot 45 CARD : gap m3s ends 185.78 | cut 186.29 | m103 starts 186.81
+  ok   shot 15 INS  : gap p103 ends 62.34 | cut 62.64 | z101 starts 63.05
+  ok   shot 16 INS  : gap z101 ends 67.58 | cut 67.92 | z102 starts 68.27
+  ok   shot 17 WIDE : gap z102 ends 71.50 | cut 72.61 | z103 starts 73.69
+  ok   shot 18 MOVE : gap z103 ends 75.96 | cut 75.99 | z104 starts 77.08
+  ok   shot 19 INS  : gap z103 ends 75.96 | cut 76.74 | z104 starts 77.08
+  ok   shot 20 INS  : gap z104 ends 80.79 | cut 81.14 | z105 starts 81.48
+  ok   shot 21 INS  : gap z105 ends 84.77 | cut 85.11 | z106 starts 85.46
+  ok   shot 22 CU   : gap z106 ends 89.13 | cut 89.45 | z107 starts 89.78
+  ok   shot 23 INS  : gap z107 ends 92.17 | cut 92.45 | z108 starts 92.73
+  ok   shot 24 CARD : gap z108 ends 97.08 | cut 98.94 | m1s starts 99.46
+  ok   shot 25 CARD : gap m1s ends 100.46 | cut 100.97 | m101 starts 101.48
+  ok   shot 26 WIDE : gap m101 ends 105.58 | cut 107.84 | r101 starts 108.25
+  ok   shot 27 MOVE : gap r101 ends 111.70 | cut 112.01 | r102 starts 114.26
+  ok   shot 28 MED  : gap r101 ends 111.70 | cut 113.71 | r102 starts 114.26
+  ok   shot 29 WIDE : gap r102 ends 117.11 | cut 117.43 | r103 starts 117.75
+  ok   shot 30 WIDE : gap r103 ends 121.51 | cut 121.84 | r104 starts 122.16
+  ok   shot 31 WIDE : gap r104 ends 127.38 | cut 127.71 | r105 starts 128.03
+  ok   shot 32 TWO  : gap r105 ends 132.35 | cut 132.67 | r106 starts 133.00
+  ok   shot 33 MED  : gap r106 ends 136.51 | cut 136.79 | r107 starts 137.07
+  ok   shot 34 INS  : gap r107 ends 140.61 | cut 140.93 | m2s starts 144.24
+  ok   shot 35 WIDE : gap r107 ends 140.61 | cut 142.53 | m2s starts 144.24
+  ok   shot 36 CARD : gap r107 ends 140.61 | cut 143.73 | m2s starts 144.24
+  ok   shot 37 CARD : gap m2s ends 145.15 | cut 145.66 | m102 starts 146.17
+  ok   shot 38 INS  : gap m102 ends 150.14 | cut 152.40 | s101 starts 152.81
+  ok   shot 39 INS  : gap s101 ends 156.76 | cut 157.11 | s102 starts 157.45
+  ok   shot 40 INS  : gap s102 ends 162.56 | cut 163.65 | s103 starts 164.74
+  ok   shot 41 INS  : gap s103 ends 169.69 | cut 170.80 | s104 starts 171.88
+  ok   shot 42 CU   : gap s104 ends 176.62 | cut 177.67 | s105 starts 178.72
+  ok   shot 43 INS  : gap s105 ends 180.30 | cut 180.60 | s106 starts 180.90
+  ok   shot 44 CARD : gap s106 ends 183.87 | cut 184.22 | m3s starts 184.75
+  ok   shot 45 CARD : gap m3s ends 185.78 | cut 186.31 | m103 starts 186.81
   ok   shot 46 INS  : gap m103 ends 190.76 | cut 193.01 | n101 starts 193.42
-  ok   shot 47 INS  : gap n101 ends 197.99 | cut 198.34 | n102 starts 198.70
-  ok   shot 48 INS  : gap n102b ends 207.47 | cut 207.79 | n103 starts 208.10
-  ok   shot 49 CARD : gap n103 ends 212.25 | cut 212.45 | n104 starts 218.69
-  ok   shot 50 INS  : gap n103 ends 212.25 | cut 218.53 | n104 starts 218.69
-  ok   shot 51 CU   : gap n104 ends 224.12 | cut 224.44 | n105 starts 224.77
-  ok   shot 52 MED  : gap n105 ends 227.77 | cut 228.09 | n106 starts 228.40
-  ok   shot 53 WIDE : gap n106 ends 231.06 | cut 231.56 | n107 starts 232.04
-  ok   shot 54 INS  : gap n107 ends 234.41 | cut 234.70 | a101 starts 235.11
-  ok   shot 55 INS  : gap a101 ends 239.46 | cut 239.82 | a102 starts 240.18
-  ok   shot 56 INS  : gap a102 ends 246.05 | cut 246.37 | a103 starts 246.70
-  ok   shot 57 WIDE : gap a103 ends 250.32 | cut 250.64 | a104 starts 250.97
-  ok   shot 58 CU   : gap a104 ends 254.15 | cut 254.48 | a105 starts 254.78
-  ok   shot 59 CARD : gap a105 ends 258.94 | cut 259.21 | m4s starts 259.73
-  ok   shot 60 CARD : gap m4s ends 260.78 | cut 261.29 | m104 starts 261.81
-  ok   shot 61 WIDE : gap m104 ends 264.81 | cut 267.05 | y101 starts 269.23
-  ok   shot 62 MED  : gap m104 ends 264.81 | cut 268.93 | y101 starts 269.23
+  ok   shot 47 INS  : gap n101 ends 197.99 | cut 198.35 | n102 starts 198.70
+  ok   shot 48 INS  : gap n102b ends 207.46 | cut 207.78 | n103 starts 208.10
+  ok   shot 49 CARD : gap n103 ends 212.25 | cut 212.45 | n104 starts 218.68
+  ok   shot 50 INS  : gap n103 ends 212.25 | cut 218.52 | n104 starts 218.68
+  ok   shot 51 CU   : gap n104 ends 224.11 | cut 224.44 | n105 starts 224.77
+  ok   shot 52 MED  : gap n105 ends 227.77 | cut 228.09 | n106 starts 228.41
+  ok   shot 53 WIDE : gap n106 ends 231.07 | cut 231.55 | n107 starts 232.04
+  ok   shot 54 INS  : gap n107 ends 234.41 | cut 234.71 | a101 starts 235.12
+  ok   shot 55 INS  : gap a101 ends 239.47 | cut 239.82 | a102 starts 240.18
+  ok   shot 56 INS  : gap a102 ends 246.05 | cut 246.38 | a103 starts 246.70
+  ok   shot 57 WIDE : gap a103 ends 250.32 | cut 250.65 | a104 starts 250.97
+  ok   shot 58 CU   : gap a104 ends 254.15 | cut 254.47 | a105 starts 254.79
+  ok   shot 59 CARD : gap a105 ends 258.94 | cut 259.21 | m4s starts 259.74
+  ok   shot 60 CARD : gap m4s ends 260.77 | cut 261.29 | m104 starts 261.80
+  ok   shot 61 WIDE : gap m104 ends 264.80 | cut 267.06 | y101 starts 269.23
+  ok   shot 62 MED  : gap m104 ends 264.80 | cut 268.93 | y101 starts 269.23
   ok   shot 63 WIDE : gap y101 ends 274.52 | cut 275.20 | c901 starts 275.56
-  ok   shot 64 CARD : gap c901 ends 276.59 | cut 276.98 | h860 starts 277.49
-  ok   shot 65 MED  : gap uk_breathing_rate ends 285.57 | cut 285.91 | hk_vigorous starts 286.25
-  ok   shot 66 WIDE : gap uk_digestive_system ends 291.27 | cut 291.61 | hk_respiratory_system starts 291.92
-  ok   shot 67 WIDE : gap h864 ends 299.56 | cut 300.08 | u1300 starts 300.79
-  ok   shot 68 CARD : gap h1304o ends 303.98 | cut 304.32 | h1304t starts 304.56
-  ok   shot 69 CARD : gap h1304t ends 305.01 | cut 305.43 | h1305 starts 305.57
-  ok   shot 70 WIDE : gap u1305 ends 306.50 | cut 307.60 | h1306 starts 308.10
+  ok   shot 64 CARD : gap c901 ends 276.59 | cut 276.97 | h860 starts 277.49
+  ok   shot 65 MED  : gap uk_breathing_rate ends 285.57 | cut 285.91 | hk_vigorous starts 286.24
+  ok   shot 66 WIDE : gap uk_digestive_system ends 291.27 | cut 291.60 | hk_respiratory_system starts 291.92
+  ok   shot 67 WIDE : gap h864 ends 299.55 | cut 300.08 | u1300 starts 300.78
+  ok   shot 68 CARD : gap h1304o ends 303.97 | cut 304.31 | h1304t starts 304.56
+  ok   shot 69 CARD : gap h1304t ends 305.01 | cut 305.42 | h1305 starts 305.56
+  ok   shot 70 WIDE : gap u1305 ends 306.49 | cut 307.59 | h1306 starts 308.09
 
 (ii) consecutive framings
   ok    1 INS   momo+hill              ->  2 WIDE  momo+pip+basil+hill   
@@ -144,17 +144,17 @@ STAGED-SHOT CHECK: 70 shots, 69 cuts, 78 voiced lines, 3287 samples, END 314.90 
 
 (iii) faces / hats / bubbles / sound-words inside the frame (every sample outside a MOVE)
   entrance (allowed): shot 31 basil rolling / walking in, 128.00-132.30 s
-  entrance (allowed): shot 31 momo rolling / walking in, 128.10-130.20 s
+  entrance (allowed): shot 31 momo rolling / walking in, 128.10-132.40 s
   entrance (allowed): shot 31 pip rolling / walking in, 128.20-132.50 s
   ok: no face, hat, bubble or sound-word cut by the frame edge
-  close-up shot 3: headroom 24.8-38.1 % of the height (target about 8-12 %)
-  close-up shot 4: headroom 15.4-28.9 % of the height (target about 8-12 %)
+  close-up shot 3: headroom 25.6-38.6 % of the height (target about 8-12 %)
+  close-up shot 4: headroom 16.4-29.8 % of the height (target about 8-12 %)
   close-up shot 13: headroom 9.0-30.0 % of the height (target about 8-12 %)
-  close-up shot 14: headroom 17.9-37.2 % of the height (target about 8-12 %)
-  close-up shot 22: headroom 15.4-32.0 % of the height (target about 8-12 %)
-  close-up shot 42: headroom 13.8-26.9 % of the height (target about 8-12 %)
-  close-up shot 51: headroom 21.5-40.4 % of the height (target about 8-12 %)
-  close-up shot 58: headroom 13.0-31.9 % of the height (target about 8-12 %)
+  close-up shot 14: headroom 17.4-36.8 % of the height (target about 8-12 %)
+  close-up shot 22: headroom 14.6-31.6 % of the height (target about 8-12 %)
+  close-up shot 42: headroom 13.3-36.6 % of the height (target about 8-12 %)
+  close-up shot 51: headroom 22.3-40.8 % of the height (target about 8-12 %)
+  close-up shot 58: headroom 12.6-31.5 % of the height (target about 8-12 %)
 
 (iv) the speaking character is in the shot
   ok   o001   momo    100.0 % of 62 samples
@@ -172,12 +172,12 @@ STAGED-SHOT CHECK: 70 shots, 69 cuts, 78 voiced lines, 3287 samples, END 314.90 
   ok   r107   pip     100.0 % of 36 samples
   ok   m2s    basil   100.0 % of 9 samples
   ok   m102   basil   100.0 % of 40 samples
-  ok   s105   momo    100.0 % of 15 samples
+  ok   s105   momo    100.0 % of 16 samples
   ok   m3s    momo    100.0 % of 10 samples
   ok   m103   momo    100.0 % of 39 samples
   ok   n101   basil   100.0 % of 45 samples
-  ok   n102   basil   100.0 % of 49 samples
-  ok   n102b  basil   100.0 % of 31 samples
+  ok   n102   basil   100.0 % of 48 samples
+  ok   n102b  basil   100.0 % of 32 samples
   ok   n105   basil   100.0 % of 30 samples
   ok   n106   pip     100.0 % of 26 samples
   ok   a105   momo    100.0 % of 42 samples
@@ -186,10 +186,10 @@ STAGED-SHOT CHECK: 70 shots, 69 cuts, 78 voiced lines, 3287 samples, END 314.90 
   ok   y101   momo    100.0 % of 53 samples
 
 (v) shot lengths (<= 10 s)
-  longest shot 9.45 s (shot 47, INSERT: the easel close: line 2 lit (the respiratory system takes in oxygen and gives out carbon dioxide), then line 3 lit (the heart beats faster to pump more air to the muscles); Basil small at the side, reading); mean 4.50 s
+  longest shot 9.43 s (shot 47, INSERT: the easel close: line 2 lit (the respiratory system takes in oxygen and gives out carbon dioxide), then line 3 lit (the heart beats faster to pump more air to the muscles); Basil small at the side, reading); mean 4.50 s
 
 (vi) camera moves (<= 2 in the episode)
-  MOVE shot 18 75.98-76.73: MOVE 1/2: ZOOM IN! onto the screen's readings
+  MOVE shot 18 75.99-76.74: MOVE 1/2: ZOOM IN! onto the screen's readings
   MOVE shot 27 112.01-113.71: MOVE 2/2: SHRINK! in (Flow Rush): the trio into a blood vessel in the thigh
   2 move(s)
 
@@ -203,12 +203,12 @@ STAGED-SHOT CHECK: 70 shots, 69 cuts, 78 voiced lines, 3287 samples, END 314.90 
   ok: his eyes are clear in all 0 samples where he is on screen
 
 (+) art: Basil painted only (basil_*); no code hat; Pip's goggles whole
-  ok: all 1762 Basil sprite draws come from basil_*
+  ok: all 1758 Basil sprite draws come from basil_*
   ok: no code-drawn hat anywhere
   ok: Pip's goggles whole in all 0 samples where he is on screen
 
 (+) a buddy never speaks without a moving mouth (the talking painting on screen through every own line)
-  ok: every buddy line shows the talking painting (1075 speaking samples on screen checked)
+  ok: every buddy line shows the talking painting (1076 speaking samples on screen checked)
 
 (+) every scene opens on its WIDE (or a full-frame INS / CARD)
   ok   hook: opens on shot 1 INS
@@ -227,4 +227,4 @@ STAGED-SHOT CHECK: 70 shots, 69 cuts, 78 voiced lines, 3287 samples, END 314.90 
   ok   nyk: opens on shot 67 WIDE
 
 SUMMARY: ALL RULES PASS
-  cuts inside lines: 0 · cropped faces/hats/bubbles/sound-words: 0 runs · longest shot 9.45 s · moves 2
+  cuts inside lines: 0 · cropped faces/hats/bubbles/sound-words: 0 runs · longest shot 9.43 s · moves 2

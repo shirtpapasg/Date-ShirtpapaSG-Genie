@@ -20,3 +20,8 @@ uploads read: 50 newest; newest: sCYKA1nptTE Transport in Plants and Humans: Sep
 P5 EP21 copies among the newest 50 uploads: []
 P5 EP18 copies among the newest 50 uploads: [('YOfStnn1MbY', 'Plants, Fish and Humans: Tiny Openings, Gills, Lungs | How D')]
 explained_uploaded.json p5-ep21 keys: []
+-- re-check just before the upload (read-only, 4 Dec) --
+explained_uploaded.json EP21 keys: []
+newest 50 uploads with 'P5 EP21': [] | with 'P5 EP18': ['Plants, Fish and Humans: Tiny Openings, Gills, Lungs | How Does a Fish Breathe Underwater? | P5 EP18']
+PLNNQRWTNOoB8 28 items; sCYKA1nptTE at 27 ; any P5 EP21: []
+PLPfEuT7l4KjI 139 items; sCYKA1nptTE at 138 ; any P5 EP21: []
