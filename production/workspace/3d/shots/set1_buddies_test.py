@@ -36,7 +36,7 @@ S.render.border_min_x, S.render.border_max_x, S.render.border_min_y, S.render.bo
 BUD = {}
 MX = {'Pip': -1.8, 'Momo': -0.6, 'Basil': 0.6}
 for name in ([] if mode == 'a0' else MX):
-    with bpy.data.libraries.load(os.path.join(HERE, f'buddies/{name}_3D.blend')) as (src, dst):
+    with bpy.data.libraries.load(os.path.join(HERE, f'buddies/{name}_3D_rig.blend')) as (src, dst):
         dst.objects = [n for n in src.objects if n not in ('CAM', 'SUN')]
     objs = [o for o in dst.objects if o]
     for o in objs: S.collection.objects.link(o)
@@ -49,7 +49,9 @@ for name in ([] if mode == 'a0' else MX):
             kb = o.data.shape_keys.key_blocks; keys = kb.get('Open') or kb.get('JawOpen') or keys
     holder = bpy.data.objects.new(f'{name}_HOLD', None); S.collection.objects.link(holder); root.parent = holder
     holder.location = (MX[name], 0, 0)
-    BUD[name] = (holder, keys)
+    rig = next(o for o in objs if o.type == 'ARMATURE')
+    for pb in rig.pose.bones: pb.rotation_mode = 'XYZ'
+    BUD[name] = (holder, keys, rig)
 TALK = {'Pip': (0.3, 2.0), 'Momo': (2.2, 3.9), 'Basil': (4.1, 5.8)}
 def ss(x): x = max(0.0, min(1.0, x)); return x * x * (3 - 2 * x)
 def jaw(t, t0, t1):
@@ -71,14 +73,35 @@ for fr in range(f0, f1 + 1):
     path = os.path.join(outdir, f'f{fr:04d}.png')
     if os.path.exists(path): continue
     t = (fr - 1) / FPS; T0 = time.time()
-    for i, (name, (holder, key)) in enumerate(BUD.items()):
+    for i, (name, (holder, key, rig)) in enumerate(BUD.items()):
         t0, t1 = TALK[name]; talking = t0 <= t <= t1
         key.value = jaw(t, t0, t1)
         breathe = 1 + 0.014 * math.sin(t * 2 * math.pi * 0.55 + i * 2.1)
         hop = 0.035 * abs(math.sin((t - t0) * 2 * math.pi * 1.6)) * min(1, (t - t0) / 0.1, (t1 - t) / 0.1) if talking else 0.0
         s = 0.45; holder.scale = (s / math.sqrt(breathe), s / math.sqrt(breathe), s * breathe)
         holder.location.z = hop
-        holder.rotation_euler.z = turn(name, t) + 0.05 * math.sin(t * 2 * math.pi * 0.3 + i * 1.7)
+        holder.rotation_euler.z = 0.6 * turn(name, t)
+        # skeleton: every part keeps moving. Angles in degrees; arms stay moderate because they are joined to the belly.
+        sn = lambda f, ph=0.0: math.sin(t * 2 * math.pi * f + ph + i * 1.9)
+        g = min(1, (t - t0) / 0.25, (t1 - t) / 0.25) if talking else 0.0      # gesture strength while speaking
+        g = max(0.0, g); g = g * g * (3 - 2 * g)
+        P = {}
+        P['spine'] = (2.5 * sn(0.5) + 4 * g * sn(1.6), 0, 2.5 * sn(0.35, 1.0))
+        P['head'] = (4 * sn(0.45, 0.7) + 7 * g * sn(3.2), math.degrees(0.4 * turn(name, t)) * 0 , 5 * sn(0.4, 2.0) + 6 * g * sn(1.6, 0.5))
+        P['head'] = (P['head'][0], 0, P['head'][2] + math.degrees(0.4 * turn(name, t)) * 0.0)
+        for j in range(1, 5):                                                   # tail wave travels from base to tip
+            P[f'tail{j}'] = (0, 6 * sn(0.9, -0.7 * j), (5 + 3 * j) * sn(0.9, -0.7 * j + 1.0))
+        up = 34 * g * (0.6 + 0.4 * sn(1.6, 0.3))                                # the speaker lifts and beats one arm, then the other
+        P['arm.L'] = (-4 + 4 * sn(0.7) - up * max(0, sn(0.4, 0.2)) - 0.35 * up, 0, 0.3 * up)
+        P['arm.R'] = (-4 + 4 * sn(0.7, 2.0) - up * max(0, -sn(0.4, 0.2)) - 0.35 * up, 0, -0.3 * up)
+        P['hand.L'] = (-0.5 * up + 5 * sn(1.1), 0, 0); P['hand.R'] = (-0.5 * up + 5 * sn(1.1, 1.5), 0, 0)
+        tap = max(0.0, sn(1.3, 0.4)) ** 2                                       # listeners tap a foot
+        P['leg.L'] = (-14 * tap * (0 if talking else 1), 0, 0); P['leg.R'] = (-10 * max(0.0, sn(0.8, 3.0)) ** 2 * g, 0, 0)
+        fl = max(0.0, sn(0.33, 0.9)) ** 8                                       # an ear flick now and then
+        P['ear.L'] = (0, 0, -14 * fl + 3 * sn(0.6)); P['ear.R'] = (0, 0, 10 * fl - 3 * sn(0.6, 1.0))
+        for bn, e in P.items():
+            pb = rig.pose.bones.get(bn)
+            if pb: pb.rotation_euler = tuple(math.radians(a) for a in e)
     S.frame_set(fr); S.render.filepath = path; bpy.ops.render.render(write_still=True)
     print('FRAME', fr, round(time.time() - T0, 1), flush=True)
 print('FG DONE', f0, f1)
