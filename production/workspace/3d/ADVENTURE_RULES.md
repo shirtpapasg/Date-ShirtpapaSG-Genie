@@ -1,0 +1,26 @@
+# TheOneApp Adventure: rules for the 3D work
+
+The teacher gave these 13 rules on 2026-12-04 and asked for them to be added to the rules the 3D session follows. They are the teacher's headings, kept as given. The detail behind each one lives in the Adventure plans: [[00_series_plan]] and the README, outlines and scripts in `Plans/videos/Adventure/`. Read those before building a scene; do not fill a gap by guessing.
+
+1. **What Adventure is:** one whole topic in 12–15 minutes, kept separate from Explained.
+2. **Seasons:** S1 is P3 with little GLITCH, through to S4, P6 with Dr Hoax.
+3. **Story:** a big crisis, one buddy's own question, GLITCH's wrong rules, a clock on screen, two shrink-down rides, Uncle Lim's side story, and the viewer's pick wins.
+4. **Science:** every learning outcome is used to win, and the counter-example rule (a "BUT WAIT!", then a "NEW IDEA", and an orange "?" at once).
+5. **Episode shape:** the cold open, the three acts with picks, and the climax.
+6. **The ending:** the teacher's decided order, with no "Now you know!" and no Mark Sentence card.
+7. **Picture:** the teacher's paintings only, buddies the same size when walking and standing, mouths move when they talk, faces never covered, and a clear stage in the 3D sets.
+8. **Sound:** −16 LUFS, no silent places.
+9. **Checks:** what is tested, and the teacher sees the preview before anything goes live.
+10. **Title, thumbnail and description:** the patterns used for EP1–EP3.
+11. **Release:** Wednesday and Saturday at 8 am, never delete a video, how an old version is retired.
+12. **Order of work:** outline, script (the teacher approves it), paintings, build, checks, preview, fixes, upload only after the teacher's "go".
+13. **Never:** copying other shows, saving secrets, touching Explained.
+
+## How these apply to the 3D scenes (the 3D session's own reading, not the teacher's words)
+
+- Rule 7, "paintings only": a 3D buddy counts only once the teacher has approved that model. The approved models on 2026-12-04 are in Genie `production/workspace/3d/buddies/final/` (Pip, Momo, Basil). No new or redrawn character without the teacher's OK.
+- Rule 7, "same size when walking and standing": a buddy's scale does not change between a walking shot and a standing shot. The hop (Pip, Momo) may squash and stretch a little, but returns to the same size.
+- Rule 7, "clear stage": props and set pieces stay out of the area where the buddies stand and move, and nothing covers a face.
+- Rule 12: no 3D scene is built into an episode before its script is approved. Performance tests of the buddies are allowed.
+- Rule 13: the 3D session does not touch Explained or the other sessions' files.
+- Project note: [[theoneapp-3d]]. Blender method: [[Blender-3D]].
