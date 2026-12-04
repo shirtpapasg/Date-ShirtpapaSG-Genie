@@ -8,9 +8,11 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 src, dst, outdir = sys.argv[-8:-5]; CX0, ZLO, ZHI, HW0 = map(float, sys.argv[-5:-1]); RIM = sys.argv[-1]
 bpy.ops.wm.open_mainfile(filepath=src)
-o = next(x for x in bpy.data.objects if x.type == 'MESH'); me = o.data; M = o.matrix_world
+o = bpy.data.objects.get('Body') or bpy.data.objects.get('Mesh_0') or next(x for x in bpy.data.objects if x.type == 'MESH'); me = o.data; M = o.matrix_world
+for old in ('Mouth',):
+    if bpy.data.objects.get(old): bpy.data.objects.remove(bpy.data.objects[old])
 root = next(x for x in bpy.data.objects if x.name.startswith('ROOT'))
-im = next(n.image for n in me.materials[0].node_tree.nodes if n.type == 'TEX_IMAGE' and n.image)
+im = next(n.image for m_ in me.materials for n in m_.node_tree.nodes if n.type == 'TEX_IMAGE' and n.image)
 W, H = im.size; px = np.array(im.pixels[:], dtype=np.float32).reshape(H, W, 4)
 uv = me.uv_layers.active.data
 P = np.array([M @ v.co for v in me.vertices]); yfront = P[P[:, 2] > 0.5][:, 1].min()
@@ -86,6 +88,9 @@ fill(mm.vertices, 'closed'); mo.shape_key_add(name='Basis')
 for kind, nm in (('open', 'Open'), ('oh', 'Oh')):
     k = mo.shape_key_add(name=nm); fill(k.data, kind)
 mo.parent = root; mo.matrix_parent_inverse = root.matrix_world.inverted()
+rig_ = bpy.data.objects.get('RIG')
+if rig_:                                   # jointed buddy: the mouth rides on the head bone
+    bpy.context.view_layer.update(); mw_ = mo.matrix_world.copy(); mo.parent = rig_; mo.parent_type = 'BONE'; mo.parent_bone = 'head'; mo.matrix_world = mw_
 S = bpy.context.scene; S.render.fps = 60; S.frame_start = 1; S.frame_end = 120
 ko = mm.shape_keys.key_blocks['Open']
 for fr, val in ((1, 0), (8, .8), (16, .15), (24, 1), (34, .3), (42, .9), (52, 0), (66, .7), (74, .2), (84, 1), (96, .4), (106, .8), (120, 0)):
