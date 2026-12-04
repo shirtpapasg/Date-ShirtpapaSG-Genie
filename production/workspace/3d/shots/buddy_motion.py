@@ -5,7 +5,7 @@ Arm clearance was measured with arm_clearance.py (share of the arm inside the bo
   Basil - safe everywhere once the arm is 8 degrees out.
 Angles are bone Euler degrees: x negative = forward/up, z negative = outward for the LEFT arm (mirrored on the right)."""
 ARM = {'Pip': dict(fwd=-36, back=36, out=0, per_back=0.0),          # re-measured after slimming: clear from 40 forward to 50 back
-       'Momo': dict(fwd=-45, back=-5, out=0, per_back=0.0),          # re-measured after slimming and resizing: clear when held forward
+       'Momo': dict(fwd=-34, back=30, out=0, per_back=0.0),          # re-measured with her arms lowered: clear across the whole swing
        'Basil': dict(fwd=-28, back=24, out=8, per_back=0.0),
        'BasilOld': dict(fwd=-24, back=24, out=0, per_back=0.0)}       # one-piece Basil: skinned arms, no clearance rule needed
 def walk_arm(name, s):
