@@ -1,6 +1,6 @@
 #!/bin/bash
 # render_all.sh epNN : renders the episode (1920x1080) and its two Shorts (1080x1920) at 30 fps, then mixes voice + sound effects.
-set -e; S=$(cd "$(dirname "$0")" && pwd); EP=$1; cd $S/$EP; FPS=30; export NODE_PATH=$(npm root -g)
+set -e; S=$(cd "$(dirname "$0")" && pwd); EP=$1; cd $S/$EP; FPS=60; export NODE_PATH=$(npm root -g)
 one() { V=$1; W=$2; H=$3; N=$4
   END=$(python3 -c "import json;print(json.load(open('${V}_tl.json'))['END'])"); F=$(python3 -c "import math;print(math.ceil($END*$FPS))"); CH=$(( (F + N - 1) / N ))
   for i in $(seq 0 $((N-1))); do a=$((i*CH)); b=$(( (i+1)*CH < F ? (i+1)*CH : F )); node $S/render.js ${V}_page.html ${V}_part$i.mp4 $a $b $FPS $W $H > ${V}_log$i.txt 2>&1 & done; wait
