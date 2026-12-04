@@ -17,6 +17,10 @@ CFG = {
     tail=[(0.05, 0.12, 0.07), (-0.13, 0.22, 0.08), (-0.28, 0.28, 0.17), (-0.28, 0.29, 0.34), (-0.29, 0.28, 0.47)],
     shoulder=(0.185, -0.01, 0.535), arm_len=0.27, arm_fwd=0, arm_in=0, arm_yaw=0, arm_pivot=0.86,
     hip=(0.14, -0.02, 0.20), leg_len=0.27, leg_out=0, leg_flip=False, leg_mirror=True),
+ "Basil2": dict(cx=0.095, hips=(0.03, 0.15), chest=(0.03, 0.45), neck=(0.02, 0.58), top=(0.0, 0.95),
+    tail=[(0.0, 0.15, 0.08), (-0.2, 0.22, 0.10), (-0.3, 0.26, 0.20), (-0.28, 0.27, 0.35), (-0.3, 0.27, 0.47)],
+    shoulder=(0.175, 0.0, 0.50), arm_len=0.30, arm_fwd=0, arm_in=0, arm_yaw=0, arm_mirror_sg=1,
+    hip=(0.13, 0.0, 0.10), leg_len=0.34, leg_out=0, leg_flip=False, leg_mirror=True, leg_mirror_sg=1),
  "Momo": dict(cx=0.10, hips=(0.03, 0.14), chest=(0.02, 0.42), neck=(0.0, 0.52), top=(0.0, 0.92),
     ear=((0.17, 0.0, 0.85), (0.20, 0.0, 0.98)),
     tail=[(-0.10, 0.18, 0.08), (-0.26, 0.17, 0.15), (-0.27, 0.17, 0.32), (-0.22, 0.17, 0.46), (-0.30, 0.17, 0.55)],
@@ -93,9 +97,9 @@ parts = {}
 for s, sg in ((".L", 1), (".R", -1)):
     sh = (cx + sg * CFG["shoulder"][0], CFG["shoulder"][1], CFG["shoulder"][2])
     rot = Matrix.Rotation(math.radians(-sg * CFG["arm_in"]), 4, 'Y') @ Matrix.Rotation(math.radians(-CFG["arm_fwd"]), 4, 'X') @ Matrix.Rotation(math.radians(sg * CFG.get("arm_yaw", 0)), 4, 'Z')
-    a = place(arm_src, sh, CFG["arm_len"], CFG.get("arm_pivot", 0.90), rot, side=sg, force=(sg < 0) if "arm_yaw" in CFG else None, thick=CFG.get("arm_thick", 1.0)); a.name = "Arm" + s
+    a = place(arm_src, sh, CFG["arm_len"], CFG.get("arm_pivot", 0.90), rot, side=sg, force=(sg == CFG.get("arm_mirror_sg", -1)) if "arm_yaw" in CFG else None, thick=CFG.get("arm_thick", 1.0)); a.name = "Arm" + s
     hp = (cx + sg * CFG["hip"][0], CFG["hip"][1], CFG["hip"][2])
-    l = place(leg_src, hp, CFG["leg_len"], 0.76, Matrix.Rotation(math.radians(sg * CFG["leg_out"]), 4, 'Z'), flip_z180=CFG.get("leg_flip", True), side=sg, want_in=False, force=(sg < 0) if CFG.get("leg_mirror") else None); l.name = "Leg" + s
+    l = place(leg_src, hp, CFG["leg_len"], 0.76, Matrix.Rotation(math.radians(sg * CFG["leg_out"]), 4, 'Z'), flip_z180=CFG.get("leg_flip", True), side=sg, want_in=False, force=(sg == CFG.get("leg_mirror_sg", -1)) if CFG.get("leg_mirror") else None); l.name = "Leg" + s
     parts[s] = (a, sh, l, hp)
 bpy.data.objects.remove(arm_src); bpy.data.objects.remove(leg_src)
 
@@ -123,7 +127,7 @@ for s, sg in ((".L", 1), (".R", -1)):
         m = lambda p: (cx + sg * p[0], p[1], p[2]); bone("ear" + s, m(CFG["ear"][0]), m(CFG["ear"][1]), "head")
     a, sh, l, hp = parts[s]
     lowest = lambda o: Vector(np.array([v.co[:] for v in o.data.vertices])[np.argsort([v.co.z for v in o.data.vertices])[:40]].mean(0))
-    bone("arm" + s, sh, lowest(a), "spine", deform=False); bone("leg" + s, hp, (hp[0], hp[1], 0.02), "hips", deform=False)
+    bone("arm" + s, sh, lowest(a), "spine", deform=False); bone("leg" + s, hp, (hp[0], hp[1], hp[2] - 0.7 * CFG["leg_len"]), "hips", deform=False)
 for i in range(4): bone(f"tail{i+1}", tail[i], tail[i+1], f"tail{i}" if i else "hips", i > 0)
 bpy.ops.object.mode_set(mode='OBJECT')
 MW0 = body.matrix_world.copy()
