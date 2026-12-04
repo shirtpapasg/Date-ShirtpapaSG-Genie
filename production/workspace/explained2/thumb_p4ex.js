@@ -338,6 +338,15 @@ const P4 = {
     cuts: { tree: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#D6ECFF"/><rect x="-430" y="250" width="1460" height="80" fill="#7CC45E"/><path d="M-430 250 H1030" stroke="#4FA23A" stroke-width="8"/>' + TF(340, 300, 1, tembusu520(0.4, { H: 560 })) + TF(272, 150, .9, stethAlone520(1)) + T(860, 60, '?', 360, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
     layers: [{ cut: 'tree', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
     words: W2('A TREE', 'HEART?', { s1: 150, s2: 176 }) },
+  // P5 EP21 added 3 Dec (the new Explained P5 EP21, systems working together: heart rate, breathing rate; chip 'P5'): Momo big and surprised
+  // (momo_v2_surprised: her plain painting, no items), a saturated BRIGHT EMERALD GREEN burst (P5 EP20 before it is Pip on hot magenta),
+  // AFTER PE? (the question, never the answer: nothing said about faster or higher), the subject: a running shoe on a school running track
+  // under a blue sky, and a big ? (p5ep21ex/p5e21art.js)
+  p5ep21ex: { buddy: 'momo_v2_surprised', chip: 'P5',
+    bg: { c: ['#E2FFEF', '#00C46A', '#004A26'], at: [860, 430], rays: .22 },
+    cuts: { shoe: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#D6ECFF"/><rect x="-430" y="0" width="1460" height="330" fill="#7CC45E"/>' + TF(300, 130, 1, track521(1060)) + TF(250, 230, 1.15, shoe521(1)) + T(860, 60, '?', 360, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'shoe', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('AFTER', 'PE?', { s1: 150, s2: 200 }) },
 };
 const OUT = (ep) => `${ep}/thumb_buddy.jpg`, OLD = (ep) => `${ep}/thumb_ex.jpg`;
 // register each entry with thumb_v2.js under its folder name
