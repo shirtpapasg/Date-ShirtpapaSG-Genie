@@ -20,7 +20,7 @@ CFG = {
  "Momo": dict(cx=0.10, hips=(0.03, 0.14), chest=(0.02, 0.42), neck=(0.0, 0.52), top=(0.0, 0.92),
     ear=((0.17, 0.0, 0.85), (0.20, 0.0, 0.98)),
     tail=[(-0.10, 0.18, 0.08), (-0.26, 0.17, 0.15), (-0.27, 0.17, 0.32), (-0.22, 0.17, 0.46), (-0.30, 0.17, 0.55)],
-    shoulder=(0.15, -0.08, 0.46), arm_len=0.30, arm_fwd=35, arm_in=8,
+    shoulder=(0.165, -0.08, 0.46), arm_len=0.30, arm_fwd=35, arm_in=8, arm_thick=1.8,
     hip=(0.215, -0.06, 0.26), leg_len=0.34, leg_out=0, leg_flip=False, leg_slab=0.085),
 }[name]
 cx = CFG["cx"]
@@ -70,7 +70,7 @@ def load_part(part):
     img.pixels.foreach_set(full.ravel()); img.pack(); print(part, "FUR", f.round(3), "gain", gain.round(2))
     return m
 
-def place(m, joint, length, pivot_z, rot, flip_z180=False, side=1, want_in=True, force=None):
+def place(m, joint, length, pivot_z, rot, flip_z180=False, side=1, want_in=True, force=None, thick=1.0):
     """Scale the part to `length`, put its pivot on `joint`, apply the rest rotation; mirror for the other side."""
     co = np.array([v.co[:] for v in m.data.vertices])
     if flip_z180: co[:, 0] *= -1; co[:, 1] *= -1
@@ -79,6 +79,7 @@ def place(m, joint, length, pivot_z, rot, flip_z180=False, side=1, want_in=True,
     mirror = (dx * side > 0) if want_in else False                           # the paw should lean inwards
     if force is not None: mirror = force
     co = (co - piv) * length
+    co[:, 0] *= thick; co[:, 1] *= thick                                    # thicker or thinner without changing the length
     if mirror: co[:, 0] *= -1
     R = np.array(rot.to_3x3()); co = co @ R.T + np.array(joint)
     me = m.data.copy(); o = bpy.data.objects.new("x", me); S.collection.objects.link(o)
@@ -92,7 +93,7 @@ parts = {}
 for s, sg in ((".L", 1), (".R", -1)):
     sh = (cx + sg * CFG["shoulder"][0], CFG["shoulder"][1], CFG["shoulder"][2])
     rot = Matrix.Rotation(math.radians(-sg * CFG["arm_in"]), 4, 'Y') @ Matrix.Rotation(math.radians(-CFG["arm_fwd"]), 4, 'X') @ Matrix.Rotation(math.radians(sg * CFG.get("arm_yaw", 0)), 4, 'Z')
-    a = place(arm_src, sh, CFG["arm_len"], CFG.get("arm_pivot", 0.90), rot, side=sg, force=(sg < 0) if "arm_yaw" in CFG else None); a.name = "Arm" + s
+    a = place(arm_src, sh, CFG["arm_len"], CFG.get("arm_pivot", 0.90), rot, side=sg, force=(sg < 0) if "arm_yaw" in CFG else None, thick=CFG.get("arm_thick", 1.0)); a.name = "Arm" + s
     hp = (cx + sg * CFG["hip"][0], CFG["hip"][1], CFG["hip"][2])
     l = place(leg_src, hp, CFG["leg_len"], 0.76, Matrix.Rotation(math.radians(sg * CFG["leg_out"]), 4, 'Z'), flip_z180=CFG.get("leg_flip", True), side=sg, want_in=False, force=(sg < 0) if CFG.get("leg_mirror") else None); l.name = "Leg" + s
     parts[s] = (a, sh, l, hp)
