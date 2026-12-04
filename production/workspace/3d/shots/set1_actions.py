@@ -36,8 +36,9 @@ S.render.use_border = True; S.render.use_crop_to_border = False
 S.render.border_min_x, S.render.border_max_x, S.render.border_min_y, S.render.border_max_y = 0.0, 1.0, float(os.environ.get("BY0", 0.25)), float(os.environ.get("BY1", 0.80))
 
 R = math.radians
+sys.path.insert(0, os.path.join(HERE, 'shots')); from buddy_motion import walk_arm, clear_arms
 def ss(x): x = max(0.0, min(1.0, x)); return x * x * (3 - 2 * x)
-MODELS = {'Pip': ('Pip_standing.blend', 0.40), 'Momo': ('Momo_standing.blend', 0.40), 'Basil': ('Basil_jointed.blend', 0.45)}
+MODELS = {'Pip': ('Pip_standing.blend', 0.40), 'Momo': ('Momo_standing.blend', 0.40), 'Basil': ('Basil_3D_rig.blend', 0.45)}
 MX = {'Pip': -1.8, 'Momo': -0.6, 'Basil': 0.6}
 BUD = {}
 for name in ([] if mode == 'a0' else MX):
@@ -59,12 +60,13 @@ for name in ([] if mode == 'a0' else MX):
 def a_wave(u, side='.L', lift=-125):
     sg = 1 if side == '.L' else -1; w = math.sin(u * 2 * math.pi * 2.6)
     return {'arm' + side: (lift + 8 * w, 0, sg * (28 + 22 * w)), 'hand' + side: (-10, 0, sg * 12 * w), 'head': (0, 0, sg * (7 + 3 * w)), 'spine': (0, 0, sg * 3)}, {'talk': 1}
-def a_walk(u, dirn=1):
+def a_walk(u, dirn=1, name='Momo'):
     ph = u * 2 * math.pi / 0.62; s, c = math.sin(ph), math.cos(ph)
     out = math.sin(math.pi * u / 2.0)                       # walks out for a second, turns, walks back
-    return {'leg.L': (30 * s, 0, 0), 'leg.R': (-30 * s, 0, 0), 'arm.L': (-24 * s - 5, 0, 0), 'arm.R': (24 * s - 5, 0, 0),
-            'hips': (3, 0, 3.5 * s), 'spine': (3, 4 * s, -3 * s), 'head': (-3, -3 * s, 2.5 * s)}, \
-           {'z': 0.03 * abs(c), 'x': dirn * 0.42 * out, 'yaw': dirn * 78 * math.tanh(6 * math.cos(math.pi * u / 2.0))}
+    xl, ol = walk_arm(name, -s); xr, orr = walk_arm(name, s)
+    # the body stays in one piece: it rocks as a whole (roll) instead of bending in the middle
+    return {'leg.L': (30 * s, 0, 0), 'leg.R': (-30 * s, 0, 0), 'arm.L': (xl, 0, -ol), 'arm.R': (xr, 0, orr), 'head': (-2, 0, 2.0 * s)}, \
+           {'z': 0.03 * abs(c), 'x': dirn * 0.42 * out, 'yaw': dirn * 78 * math.tanh(6 * math.cos(math.pi * u / 2.0)), 'roll': 3.0 * s}
 def a_hop(u):
     T = 0.7; v = (u % T) / T; up = 4 * v * (1 - v) if v < 1 else 0; sq = math.sin(v * math.pi)
     return {'arm.L': (-95 * up - 10, 0, 22 * up), 'arm.R': (-95 * up - 10, 0, -22 * up), 'leg.L': (-18 * up, 0, 0), 'leg.R': (-18 * up, 0, 0),
@@ -82,14 +84,14 @@ def a_look(u):
     return {'head': (n * 0.6, y * 0.55, 0), 'spine': (0, y * 0.35, 0), 'arm.R': (-70, 0, -18), 'hand.R': (-35, 0, 0), 'leg.L': (-12 * max(0, math.sin(u * 2 * math.pi * 1.2)) ** 2, 0, 0),
             'tail1': (0, 0, 22 * math.sin(u * 2 * math.pi * 1.0)), 'tail2': (0, 0, 28 * math.sin(u * 2 * math.pi * 1.0 - 0.6)), 'tail3': (0, 0, 30 * math.sin(u * 2 * math.pi * 1.0 - 1.2))}, {'talk': 1}
 PLAN = {   # three 2-second actions each
- 'Pip':   [(a_wave, {}), (a_walk, {}), (a_hop, {})],
+ 'Pip':   [(a_wave, {}), (a_walk, {'name': 'Pip'}), (a_hop, {})],
  'Momo':  [(a_hop, {}), (a_clap, {}), (a_spin, {})],
- 'Basil': [(a_walk, {'dirn': -1}), (a_wave, {'side': '.R'}), (a_look, {})],
+ 'Basil': [(a_walk, {'dirn': -1, 'name': 'BasilOld'}), (a_wave, {'side': '.R', 'lift': -78}), (a_look, {})],   # the one-piece Basil lifts his arm less far
 }
 SEG = 2.0; XF = 0.22
 def talk(u): return max(0.0, 0.5 + 0.5 * math.sin(u * 2 * math.pi * 4.3 - 1.2)) * (0.7 + 0.3 * math.sin(u * 2 * math.pi * 1.7))
 def state(name, t, i):
-    pose, ex = {}, {'x': 0.0, 'z': 0.0, 'yaw': 0.0, 'talk': 0.0, 'oh': 0.0}
+    pose, ex = {}, {'x': 0.0, 'z': 0.0, 'yaw': 0.0, 'roll': 0.0, 'talk': 0.0, 'oh': 0.0}
     for k, (fn, kw) in enumerate(PLAN[name]):
         t0 = k * SEG; w = ss((t - t0 + XF / 2) / XF) * (1 - ss((t - t0 - SEG + XF / 2) / XF)) if 0 < k < len(PLAN[name]) - 1 else \
             (1 - ss((t - SEG + XF / 2) / XF) if k == 0 else ss((t - t0 + XF / 2) / XF))
@@ -105,7 +107,7 @@ def state(name, t, i):
     for j in range(1, 5): add[f'tail{j}'] = (0, 5 * sn(0.9, -0.7 * j), (4 + 3 * j) * sn(0.9, -0.7 * j + 1.0))
     for b, ang in add.items():
         c = pose.get(b, (0, 0, 0)); pose[b] = tuple(c[j] + ang[j] for j in range(3))
-    return pose, ex
+    return clear_arms('BasilOld' if name == 'Basil' else name, pose), ex
 if mode == 'a0':
     S.render.filepath = os.path.join(outdir, 'a0.png'); os.makedirs(outdir, exist_ok=True); bpy.ops.render.render(write_still=True); print('A0 DONE'); sys.exit()
 os.makedirs(outdir, exist_ok=True)
@@ -118,7 +120,7 @@ for fr in range(f0, f1 + 1):
         br = 1 + 0.012 * math.sin(t * 2 * math.pi * 0.55 + i * 2.1)
         holder.scale = (s / math.sqrt(br), s / math.sqrt(br), s * br)
         holder.location = (MX[name] + ex['x'] * s / 0.45, 0, ex['z'] * s)
-        holder.rotation_euler.z = R(ex['yaw'])
+        holder.rotation_euler = (0, R(ex['roll']), R(ex['yaw']))
         for pb in rig.pose.bones: pb.rotation_euler = tuple(R(v) for v in pose.get(pb.name, (0, 0, 0)))
         tk = ex['talk'] * talk(t) * (1 - min(1.0, ex['oh']))
         for kn, val in (('Open', tk), ('JawOpen', tk), ('Oh', min(1.0, ex['oh']))):

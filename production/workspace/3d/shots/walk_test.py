@@ -5,6 +5,7 @@ mdir, outdir = sys.argv[-5:-3] if sys.argv[-1].isdigit() and sys.argv[-3].isdigi
 a = [x for x in sys.argv if not x.endswith('.py') and x != '-I' and 'python' not in x]
 mdir, outdir, f0, f1 = a[0], a[1], int(a[2]), int(a[3]); spp = int(a[4]) if len(a) > 4 else 8
 FPS = 60; CYC = 0.62; SPEED = 0.62
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from buddy_motion import walk_arm
 bpy.ops.wm.read_factory_settings(use_empty=True); S = bpy.context.scene
 w = bpy.data.worlds.new("W"); S.world = w; w.use_nodes = True
 w.node_tree.nodes["Background"].inputs[0].default_value = (0.93, 0.95, 1, 1); w.node_tree.nodes["Background"].inputs[1].default_value = 0.8
@@ -42,10 +43,10 @@ for fr in range(f0, f1 + 1):
     for i, (name, (h, rig, x0, y0)) in enumerate(BUD.items()):
         ph = 2 * math.pi * (t / CYC + i * 0.31); s, c = math.sin(ph), math.cos(ph)
         h.location = (x0 + SPEED * t, y0, 0.03 * abs(c))                       # highest when the legs pass each other
-        P = {'leg.L': (30 * s, 0, 0), 'leg.R': (-30 * s, 0, 0),
-             'arm.L': (-26 * s - 6, 0, 0), 'arm.R': (26 * s - 6, 0, 0),
-             'hips': (4, 0, 3.5 * s), 'spine': (3, 4 * s, -3 * s), 'head': (-4 + 2 * math.sin(2 * ph), -3 * s, 2.5 * s),
-             'ear.L': (0, 0, -5 * abs(c)), 'ear.R': (0, 0, 5 * abs(c))}
+        h.rotation_euler = (0, math.radians(3.0 * s), math.radians(90))            # the whole body rocks; nothing bends in the middle
+        an = 'BasilOld' if name == 'Basil' else name; xl, ol = walk_arm(an, -s); xr, orr = walk_arm(an, s)
+        P = {'leg.L': (30 * s, 0, 0), 'leg.R': (-30 * s, 0, 0), 'arm.L': (xl, 0, -ol), 'arm.R': (xr, 0, orr),
+             'head': (-2, 0, 2.0 * s), 'ear.L': (0, 0, -5 * abs(c)), 'ear.R': (0, 0, 5 * abs(c))}
         for j in range(1, 5): P[f'tail{j}'] = (0, 4 * math.sin(ph - 0.6 * j), (5 + 3 * j) * math.sin(ph - 0.6 * j))
         for bn, e in P.items():
             pb = rig.pose.bones.get(bn)
