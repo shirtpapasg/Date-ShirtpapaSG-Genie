@@ -22,7 +22,7 @@ def inside_share():
     return n / len(low)
 print("rows: outward angle; columns: forward(-)/back(+) angle")
 xs = list(range(-70, 51, 10)); print("out\\x " + " ".join(f"{x:4d}" for x in xs))
-for z in (12, 0, -10):
+for z in (0, -8, -16):
     row = []
     for x in xs:
         rig.pose.bones["arm.L"].rotation_euler = (math.radians(x), 0, math.radians(z)); row.append(inside_share())
