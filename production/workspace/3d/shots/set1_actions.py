@@ -37,7 +37,7 @@ S.render.border_min_x, S.render.border_max_x, S.render.border_min_y, S.render.bo
 
 R = math.radians
 def ss(x): x = max(0.0, min(1.0, x)); return x * x * (3 - 2 * x)
-MODELS = {'Pip': ('Pip_standing.blend', 0.40), 'Momo': ('Momo_standing.blend', 0.40), 'Basil': ('Basil_3D_rig.blend', 0.45)}
+MODELS = {'Pip': ('Pip_standing.blend', 0.40), 'Momo': ('Momo_standing.blend', 0.40), 'Basil': ('Basil_jointed.blend', 0.45)}
 MX = {'Pip': -1.8, 'Momo': -0.6, 'Basil': 0.6}
 BUD = {}
 for name in ([] if mode == 'a0' else MX):
@@ -84,7 +84,7 @@ def a_look(u):
 PLAN = {   # three 2-second actions each
  'Pip':   [(a_wave, {}), (a_walk, {}), (a_hop, {})],
  'Momo':  [(a_hop, {}), (a_clap, {}), (a_spin, {})],
- 'Basil': [(a_walk, {'dirn': -1}), (a_wave, {'side': '.R', 'lift': -78}), (a_look, {})],      # the one-piece Basil lifts his arm less far, so no skin stretches
+ 'Basil': [(a_walk, {'dirn': -1}), (a_wave, {'side': '.R'}), (a_look, {})],
 }
 SEG = 2.0; XF = 0.22
 def talk(u): return max(0.0, 0.5 + 0.5 * math.sin(u * 2 * math.pi * 4.3 - 1.2)) * (0.7 + 0.3 * math.sin(u * 2 * math.pi * 1.7))
