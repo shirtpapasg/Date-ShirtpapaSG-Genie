@@ -34,6 +34,10 @@ for name, (x0, y0) in ROW.items():
     for pb in rig.pose.bones: pb.rotation_mode = 'XYZ'
     h = bpy.data.objects.new(name + '_HOLD', None); S.collection.objects.link(h); root.parent = h
     h.rotation_euler.z = math.radians(90)                                    # face the walking direction (+x)
+    bpy.context.view_layer.update()
+    from mathutils import Vector as _V
+    top = max((o.matrix_world @ _V(c)).z for o in objs if o.type == 'MESH' for c in o.bound_box)
+    h.scale = (1 / top,) * 3                                                 # all three shown at the same standing height
     BUD[name] = (h, rig, x0, y0)
 os.makedirs(outdir, exist_ok=True)
 for fr in range(f0, f1 + 1):
