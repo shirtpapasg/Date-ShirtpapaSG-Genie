@@ -2,7 +2,8 @@
 The camera is fixed, so the set is rendered once as a background plate and the buddies (with their
 shadows) are rendered per frame over a transparent film; shots/compose.py joins them.
 Usage: python3 -I shots/set1_buddies_test.py bg OUT.png [samples]
-       python3 -I shots/set1_buddies_test.py fg OUTDIR FIRST LAST [samples]     (resumable)"""
+       python3 -I shots/set1_buddies_test.py fg OUTDIR FIRST LAST [samples]     (resumable)
+       python3 -I shots/set1_buddies_test.py a0 OUTDIR 1 1 [samples]            (empty-stage pass)"""
 import bpy, sys, os, math, time
 from mathutils import Vector
 a = sys.argv[1:]; mode = a[0]
@@ -34,7 +35,7 @@ S.render.use_border = True; S.render.use_crop_to_border = False
 S.render.border_min_x, S.render.border_max_x, S.render.border_min_y, S.render.border_max_y = 0.0, 1.0, float(os.environ.get("BY0", 0.25)), float(os.environ.get("BY1", 0.80))
 BUD = {}
 MX = {'Pip': -1.8, 'Momo': -0.6, 'Basil': 0.6}
-for name in MX:
+for name in ([] if mode == 'a0' else MX):
     with bpy.data.libraries.load(os.path.join(HERE, f'buddies/{name}_3D.blend')) as (src, dst):
         dst.objects = [n for n in src.objects if n not in ('CAM', 'SUN')]
     objs = [o for o in dst.objects if o]
@@ -45,7 +46,7 @@ for name in MX:
         if o.type == 'MESH' and o.data.shape_keys:
             o.data.shape_keys.animation_data_clear()   # drop the sample talk; this shot drives the mouth itself
             for k in o.data.shape_keys.key_blocks: k.value = 0.0
-            kb = o.data.shape_keys.key_blocks; keys = kb.get('Open') or kb.get('JawOpen')
+            kb = o.data.shape_keys.key_blocks; keys = kb.get('Open') or kb.get('JawOpen') or keys
     holder = bpy.data.objects.new(f'{name}_HOLD', None); S.collection.objects.link(holder); root.parent = holder
     holder.location = (MX[name], 0, 0)
     BUD[name] = (holder, keys)
@@ -63,6 +64,8 @@ def turn(name, t):
         w = ss((t - t0) / 0.3) * ss((t1 + 0.15 - t) / 0.3)
         r += w * math.copysign(0.38, MX[sp] - MX[name])
     return r
+if mode == 'a0':      # the empty stage through the same pass: what the shadow catcher shows with no buddies, used to cancel it out
+    S.render.filepath = os.path.join(outdir, 'a0.png'); os.makedirs(outdir, exist_ok=True); bpy.ops.render.render(write_still=True); print('A0 DONE'); sys.exit()
 os.makedirs(outdir, exist_ok=True)
 for fr in range(f0, f1 + 1):
     path = os.path.join(outdir, f'f{fr:04d}.png')

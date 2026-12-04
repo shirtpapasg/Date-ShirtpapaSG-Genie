@@ -6,7 +6,10 @@ from PIL import Image
 
 bg_path, fg_dir, out = sys.argv[1:4]
 zoom_end = float(sys.argv[4]) if len(sys.argv) > 4 else 1.07
-bg = Image.open(bg_path).convert("RGBA")
+import numpy as np
+BG = np.asarray(Image.open(bg_path).convert("RGB")).astype(np.float32) / 255
+a0p = os.path.join(fg_dir, "a0.png")
+A0 = np.minimum(np.asarray(Image.open(a0p).convert("RGBA")).astype(np.float32)[:, :, 3:4] / 255, 0.95) if os.path.exists(a0p) else 0.0
 frames = sorted(glob.glob(os.path.join(fg_dir, "f*.png")))
 W, H = 1920, 1080
 CXF, CYF = 0.5, 0.52            # the push-in aims at the buddies, a little below centre
@@ -16,11 +19,16 @@ ff = subprocess.Popen(
     stdin=subprocess.PIPE)
 n = len(frames)
 for i, f in enumerate(frames):
-    im = bg.copy(); im.alpha_composite(Image.open(f).convert("RGBA"))
+    fg = np.asarray(Image.open(f).convert("RGBA")).astype(np.float32) / 255
+    al = fg[:, :, 3:4]
+    # buddies go over the plate; the plate is darkened only by the extra shadow the buddies add
+    # beyond what the empty stage already shows in this pass (A0), so no band appears on the floor
+    px = fg[:, :, :3] * al + BG * np.clip((1 - al) / (1 - A0), 0, 1)
+    im = Image.fromarray((np.clip(px, 0, 1) * 255 + 0.5).astype(np.uint8))
     u = i / max(1, n - 1); e = u * u * (3 - 2 * u); z = 1 + (zoom_end - 1) * e
     cw, ch = im.width / z, im.height / z
     x0 = (im.width - cw) * CXF; y0 = (im.height - ch) * CYF
-    im = im.convert("RGB").resize((W, H), Image.LANCZOS, box=(x0, y0, x0 + cw, y0 + ch))
+    im = im.resize((W, H), Image.LANCZOS, box=(x0, y0, x0 + cw, y0 + ch))
     ff.stdin.write(im.tobytes())
 ff.stdin.close(); ff.wait()
 print("WROTE", out, n, "frames")
