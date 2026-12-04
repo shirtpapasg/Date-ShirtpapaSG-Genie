@@ -162,3 +162,18 @@ only and was not uploaded: a near-duplicate cut at 124.78 s (the 38 °C cross-se
 cross-section); the waving shot is now the cold water alone. Before the second render the holding Basil was also pinned to his sitting
 painting (`keepPose` + `noreact`: a reaction or outcome pose would have made the cube vanish). TheOneApp PR #312 merged (npm test as
 main: 208, 636, 639; a flaky algebra test 12 once, passes on re-run).
+
+## 60 fps + chant fix, 4 Dec 2026 (`bash rerender60.sh 20`)
+- Re-rendered at 60 fps (render.js already `FPS = +(process.env.FPS || 60)`), the committed `tl_p1.json` and cues kept byte-identical;
+  voice clips re-made (largest length change 17 ms).
+- **The one change besides the frame rate** (s3.js, the NOW YOU KNOW! card, as P4 EP4-6, EP17-19): the trio SAY "Now you know!" in
+  their talking paintings (a hop on "Now") and the cheer bursts start when the chant ends (`nykEnd()` = u1305.end). Before the fix the
+  census failed the mouth rule at u1305; after it ALL RULES PASS. Words, art, timeline, voices, music and length unchanged.
+- **Live now: OdkGFrAAH_g** (public, Made for Kids, 2026-12-04), replaced **g6_sm2Puky8** (NEW VERSION first line, out of both P4
+  playlists, Unlisted, never deleted). PLK9BW3T6kXx4 and PLPfEuT7l4KjI: index 22 in both (the old one's slot, after w_N_l9-rhi0).
+  Title, description, tags, category 27 from the live copy (`upload_ex_60.json`); buddy thumbnail `thumb_buddy.jpg` (matches the live
+  one, 0.12/255). set_buddy_thumbs.py: not in MAP; apply_chapters.py --only OdkGFrAAH_g: 0 of 0.
+- Checks: ffprobe 1920,1080,60/1, 17603 frames; 293.383 s vs 293.383 s at 30 fps; -16.1 LUFS, true peak -3.7 dBTP; 0 decode errors;
+  mix 0 NaN; shot_rules ALL PASS (census and video); hold_check longest 8.25 s; camera_motion_check PASS; no face covered. Compare
+  sheet: the same pictures (1.2-3.1/255); the live copy's YouTube frames hq1-3 are the same shots (1.6, 8.7, 1.9; hq2 looked at: the
+  same art, the camera a moment apart).
