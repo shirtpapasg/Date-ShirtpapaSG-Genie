@@ -31,13 +31,13 @@ print("SIZE", tuple(round(v, 3) for v in (hi - lo)), "tris",
 # soft, even light so the painted texture reads true
 w = bpy.data.worlds.new("W"); S.world = w; w.use_nodes = True
 w.node_tree.nodes["Background"].inputs[0].default_value = (1, 1, 1, 1)
-w.node_tree.nodes["Background"].inputs[1].default_value = 1.0
+w.node_tree.nodes["Background"].inputs[1].default_value = 0.75
 sun = bpy.data.objects.new("SUN", bpy.data.lights.new("SUN", 'SUN'))
-sun.data.energy = 1.5; sun.rotation_euler = (math.radians(50), 0, math.radians(30))
+sun.data.energy = 0.8; sun.rotation_euler = (math.radians(50), 0, math.radians(30))
 S.collection.objects.link(sun)
 
 cam = bpy.data.objects.new("CAM", bpy.data.cameras.new("CAM"))
-cam.data.type = 'ORTHO'; cam.data.ortho_scale = 1.9
+cam.data.type = 'ORTHO'; cam.data.ortho_scale = 1.3
 S.collection.objects.link(cam); S.camera = cam
 
 S.render.engine = 'CYCLES'
