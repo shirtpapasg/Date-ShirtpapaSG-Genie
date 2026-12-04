@@ -20,14 +20,17 @@ set -euo pipefail
 NN=$(printf %02d $((10#$1))); STAGE=${2:-build}; E=p4ep${NN}ex; X=$(cd "$(dirname "$0")" && pwd); D=$X/$E; R=/dev/shm/$E; YT=$X/../../youtube
 F=$R/p4ep${NN}_ex.mp4; J=$D/upload_ex_60.json; export NODE_PATH=$(npm root -g) PYTHONDONTWRITEBYTECODE=1
 declare -A OLD=([03]=4DpzX-8Jmxk [04]=ewzdbEf_wiM [05]=_rMXW-HS1as [06]=pml6jyfGV2M [07]=LQUOXWfJK9E [08]=pT04zqL8ZQw [09]=m05nOtJkFTA
-  [10]=JulvuEmao6s [11]=Nl6slGCZGO4 [12]=qGGT8SioHv0 [13]=-CzXOJxsUNc [14]=atDwlSZn5II [15]=4iyIphTDlp0 [16]=1VadnajkzCU)
+  [10]=JulvuEmao6s [11]=Nl6slGCZGO4 [12]=qGGT8SioHv0 [13]=-CzXOJxsUNc [14]=atDwlSZn5II [15]=4iyIphTDlp0 [16]=1VadnajkzCU
+  [17]=QfiVqBOuTdk [18]=hx2xNbC-1EQ [19]=dWJTNBBCf08 [20]=g6_sm2Puky8 [21]=1Zhj_FDjRaA [22]=ip_N1okTrUE)
+# EP17-EP22 were already 60 fps; they are replaced for the "Now you know!" chant fix (4 Dec): a different upload key and note
+KS=$([ $((10#$NN)) -ge 17 ] && echo chantfix || echo 60fps); export KEY=explained-p4-ep$NN-$KS
 OID=${OLD[$NN]}; cd "$D"; mkdir -p $R/voice $R/out $R/render
 say() { echo "[$E] $*"; }
 BSET=$(grep -ho -- "--basil-set [a-z_]*" rebuild_and_upload*.sh | head -1 | awk '{print $2}'); BSET=${BSET:-basil_}
 
 if [ "$STAGE" = build ]; then
   # 1. the frame rate (render.js FPS; finish.sh only copies the video stream, its header comment is updated)
-  sed -i 's/FPS = 30, CH = 300/FPS = 60, CH = 300/' render.js; grep -q "FPS = 60, CH" render.js || { say "STOP: FPS constant not found"; exit 1; }
+  sed -i 's/FPS = 30, CH = 300/FPS = 60, CH = 300/' render.js; grep -qE "FPS = (60|\+\(process\.env\.FPS \|\| 60\)), CH" render.js || { say "STOP: FPS constant not 60"; exit 1; }
   sed -i 's/1920x1080, 30 fps/1920x1080, 60 fps/' finish.sh
   # 2. voices: the clips live only in RAM (lost on a restart), so they are re-made with the episode's own make_voice.py. Kokoro is not
   # bit-exact between runs (a few ms; the aligner can move a word by up to ~0.6 s), so build_tl.py is NOT re-run: the COMMITTED
@@ -126,8 +129,10 @@ assert s['categoryId'] == '27' and s.get('defaultLanguage', 'en') == 'en', "cate
 ch = call("GET", f"{API}/channels", {"part": "contentDetails", "mine": "true"})['items'][0]['contentDetails']['relatedPlaylists']['uploads']
 up = call("GET", f"{API}/playlistItems", {"part": "snippet,contentDetails", "playlistId": ch, "maxResults": 50})['items']
 dup = [i['contentDetails']['videoId'] for i in up if i['snippet']['title'] == s['title'] and i['contentDetails']['videoId'] != OID]
+# a same-title copy that is itself retired (its description starts with the NEW VERSION line, e.g. P4 EP17's first copy ww4BkS7NwrU) is not a new copy
+if dup: dup = [x['id'] for x in call("GET", f"{API}/videos", {"part": "snippet", "id": ",".join(dup)})['items'] if not x['snippet']['description'].startswith("▶ NEW VERSION")]
 done = json.load(open('/home/user/Date-ShirtpapaSG-Genie/production/youtube/explained_uploaded.json'))
-key = f"explained-p4-ep{E[4:6]}-60fps"; print("same-title copies in the newest 50 uploads:", dup or "none", "| key in explained_uploaded.json:", done.get(key, "no"))
+key = os.environ['KEY']; print("same-title copies in the newest 50 uploads:", dup or "none", "| key in explained_uploaded.json:", done.get(key, "no"))
 if dup or key in done: sys.exit("STOP: a copy seems to be up already")
 # the playlists that hold the old one (read-only)
 pls, tok = [], None
@@ -147,7 +152,7 @@ for p in pls:
 thumb = os.path.join(D, 'thumb_buddy.jpg'); assert os.path.exists(thumb)
 cfg = {"key": key, "parts": [{"key": key, "file": F, "thumb": thumb, "title": s['title'], "description": s['description'], "tags": s.get('tags', [])}],
        "playlists": [{"id": p, "after": OID} for p in hold], "replaces": [OID], "retire_old": True, "new_version_line": "▶ NEW VERSION: https://youtu.be/{P1}",
-       "_note": f"P4 EP{int(E[4:6])} re-rendered at 60 fps (3 Dec 2026; the teacher: 'all should be render at 60fps'). The SAME episode; title, description (chapters), tags and category read back from the live {OID} and reused exactly; the buddy thumbnail. Each playlist: right after the old one, which then leaves (so the new one takes its exact position); the old one gets the NEW VERSION first line, then Unlisted (set_unlisted.py). Made by rerender60.sh."}
+       "_note": f"P4 EP{int(E[4:6])} re-rendered at 60 fps (3 Dec 2026; the teacher: 'all should be render at 60fps'){'' if int(E[4:6]) < 17 else ' for the Now-you-know chant fix (4 Dec: the trio say it with moving mouths)'}. The SAME episode; title, description (chapters), tags and category read back from the live {OID} and reused exactly; the buddy thumbnail. Each playlist: right after the old one, which then leaves (so the new one takes its exact position); the old one gets the NEW VERSION first line, then Unlisted (set_unlisted.py). Made by rerender60.sh."}
 json.dump(cfg, open(J, 'w'), indent=1, ensure_ascii=False); print("wrote", J)
 P
   cd $YT && python3 explained_upload.py $J --check
@@ -178,7 +183,7 @@ P
 fi
 
 if [ "$STAGE" = retire ]; then
-  cd $YT; NEW=$(python3 -c "import json;print(json.load(open('explained_uploaded.json'))['explained-p4-ep$NN-60fps']['videoId'])")
+  cd $YT; NEW=$(python3 -c "import json;print(json.load(open('explained_uploaded.json'))['$KEY']['videoId'])")
   echo "[\"$OID\"]" > /tmp/${E}_old60.json; python3 set_unlisted.py /tmp/${E}_old60.json; python3 set_unlisted.py --apply /tmp/${E}_old60.json
   sed -i "s/'$E': '$OID'/'$E': '$NEW'/" set_buddy_thumbs.py; grep -q "'$E': '$NEW'" set_buddy_thumbs.py && say "set_buddy_thumbs.py MAP: $E -> $NEW" || say "set_buddy_thumbs.py: $E not in MAP (nothing to change)"
   python3 apply_chapters.py --only $NEW

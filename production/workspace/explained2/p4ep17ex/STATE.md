@@ -151,3 +151,17 @@ Uploaded 30 Nov 2026 as ww4BkS7NwrU (public, Made for Kids, the buddy thumbnail 
 both P4 playlists at position 17 after 1VadnajkzCU). Chapters in the description (0:00, 0:23, 0:59, 1:41, 2:16, 3:17, 3:51, 4:11);
 `apply_chapters.py --only ww4BkS7NwrU`: 0 of 0. TheOneApp PR #308 (no. 17 in place + comb 17), npm test 645 pass, 3 fail (208, 636, 639:
 welcome tour, as main); the merge was refused by the permission check: OPEN.
+
+## 60 fps + chant fix, 4 Dec 2026 (`bash rerender60.sh 17`)
+- Re-rendered at 60 fps (render.js already `FPS = +(process.env.FPS || 60)`), the committed `tl_p1.json` and cues kept byte-identical;
+  voice clips re-made (largest length change 33 ms).
+- **The one change besides the frame rate** (s3.js, the NOW YOU KNOW! card, as P4 EP4-6 and P5 EP7): the trio SAY "Now you know!" in
+  their talking paintings (a hop on "Now") and the cheer bursts start when the chant ends (`nykEnd()` = u1305.end). Before the fix the
+  census failed the mouth rule at u1305; after it ALL RULES PASS. Words, art, timeline, voices, music and length unchanged.
+- **Live now: -QLVEowokio** (public, Made for Kids, 2026-12-04), replaced **QfiVqBOuTdk** (NEW VERSION first line, out of both P4
+  playlists, Unlisted, never deleted). PLK9BW3T6kXx4 and PLPfEuT7l4KjI: index 19 in both (the old one's slot, after 1VadnajkzCU).
+  Title, description, tags (14), category 27 from the live copy (`upload_ex_60.json`); buddy thumbnail `thumb_buddy.jpg`.
+  set_buddy_thumbs.py: not in MAP; apply_chapters.py --only -QLVEowokio: 0 of 0.
+- Checks: ffprobe 1920,1080,60/1, 17523 frames; 292.050 s vs 292.050 s at 30 fps; -16.1 LUFS, true peak -3.7 dBTP; 0 decode errors;
+  mix 0 NaN; shot_rules ALL PASS (census and video); hold_check longest 7.5 s; camera_motion_check PASS; no face covered. Compare
+  sheet: the same pictures (1.0-3.0/255); the live copy's YouTube frames hq1/hq2 match (3.6, 1.7), hq3 at 282.6 s falls in the chant.
