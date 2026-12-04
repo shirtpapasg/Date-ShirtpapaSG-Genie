@@ -96,7 +96,7 @@
   {
    "id": "c0",
    "scene": "dusk",
-   "silent": 3.6,
+   "silent": 3.2,
    "sfx": [
     [
      "ep08_birds",
@@ -137,7 +137,7 @@
   {
    "id": "answer",
    "scene": "answer",
-   "text": "First, last time's question. Why keep taking T B medicine for months, even after you feel better? Some T B bacteria are still alive. Stop too early, and they can grow back, and the medicine may stop working. So people finish the whole course.",
+   "text": "First, last time's question. Why must a person keep taking T B medicine for months, even after they feel better? Some T B bacteria are still alive. Stop too early, and they can grow back, and the medicine may stop working. So people finish the whole course.",
    "sfx": [
     [
      "ep09_tick",
@@ -149,7 +149,7 @@
     ],
     [
      "ding",
-     9.5
+     15.6
     ]
    ]
   },
@@ -167,7 +167,7 @@
   {
    "id": "j0",
    "scene": "povShrink",
-   "silent": 3.4,
+   "silent": 3.0,
    "sfx": [
     [
      "space_warp",
@@ -202,7 +202,7 @@
   {
    "id": "j2",
    "scene": "povBat",
-   "silent": 3.0,
+   "silent": 2.6,
    "sfx": [
     [
      "blade_whoosh",
@@ -226,7 +226,7 @@
    "sfx": [
     [
      "ep08_nibble",
-     3.6
+     5.85
     ]
    ]
   },
@@ -239,7 +239,7 @@
   {
    "id": "j4",
    "scene": "povFall",
-   "silent": 2.4,
+   "silent": 2.0,
    "sfx": [
     [
      "whoosh",
@@ -263,11 +263,11 @@
    "sfx": [
     [
      "sparkle",
-     2.0
+     2.3
     ],
     [
      "reveal",
-     5.0
+     6.3
     ]
    ],
    "hold": 0.6
@@ -281,7 +281,7 @@
   {
    "id": "j6",
    "scene": "povPig",
-   "silent": 2.6,
+   "silent": 2.2,
    "sfx": [
     [
      "ep07_sniff",
@@ -289,15 +289,15 @@
     ],
     [
      "ep07_sniff",
-     1.2
+     1.1
     ],
     [
      "footsteps",
-     1.8
+     1.5
     ],
     [
      "ep07_sniff",
-     2.4
+     1.9
     ]
    ]
   },
@@ -309,7 +309,7 @@
    "sfx": [
     [
      "ep06_chomp",
-     2.4
+     1.4
     ]
    ]
   },
@@ -322,7 +322,7 @@
   {
    "id": "j8",
    "scene": "povTruck",
-   "silent": 2.6,
+   "silent": 2.2,
    "sfx": [
     [
      "rumble",
@@ -343,7 +343,7 @@
   {
    "id": "j10",
    "scene": "povGrow",
-   "silent": 2.8,
+   "silent": 2.4,
    "sfx": [
     [
      "space_warp",
@@ -372,15 +372,15 @@
    "sfx": [
     [
      "ep03_stamp",
-     1.0
+     0.6
     ],
     [
      "ep09_buzz",
-     6.5
+     7.3
     ],
     [
      "ep03_stamp",
-     13.5
+     13.3
     ]
    ]
   },
@@ -413,15 +413,15 @@
    "sfx": [
     [
      "ep03_clank",
-     1.5
+     1.0
     ],
     [
      "ep03_stamp",
-     13.0
+     12.6
     ],
     [
      "tada",
-     13.4
+     12.9
     ]
    ]
   },
@@ -432,7 +432,7 @@
    "sfx": [
     [
      "ep09_buzz",
-     3.0
+     7.2
     ]
    ]
   },
@@ -443,15 +443,15 @@
    "sfx": [
     [
      "ep09_plink",
-     2.0
+     2.85
     ],
     [
      "ep09_plink",
-     3.0
+     3.4
     ],
     [
      "ep09_plink",
-     3.8
+     4.05
     ],
     [
      "ep09_plink",
@@ -459,12 +459,6 @@
     ]
    ],
    "hold": 0.4
-  },
-  {
-   "id": "pip3",
-   "scene": "lifeCycle",
-   "who": "pip",
-   "text": "So the mosquito is like a flying taxi for the virus!"
   },
   {
    "id": "sci3",
@@ -514,19 +508,13 @@
    "sfx": [
     [
      "bubble",
-     3.5
+     3.4
     ],
     [
      "splash",
-     9.0
+     7.6
     ]
    ]
-  },
-  {
-   "id": "momo2",
-   "scene": "sgHabits",
-   "who": "momo",
-   "text": "Tip it out, every week!"
   },
   {
    "id": "try",
@@ -536,22 +524,22 @@
    "sfx": [
     [
      "pop",
-     3.0
+     3.6
     ],
     [
      "pop",
-     7.5
+     7.3
     ],
     [
      "ep08_snap",
-     13.5
+     11.5
     ]
    ]
   },
   {
    "id": "think",
    "scene": "think",
-   "text": "Think about it! A mosquito that picks up the dengue virus can't pass it on for about a week. Why not? Here's a clue: a virus can only make copies inside a cell. I'll tell you the answer next time."
+   "text": "Think about it! A mosquito that picks up the dengue virus can't pass it on for about a week. Why not? I'll tell you the answer next time."
   },
   {
    "id": "close",
