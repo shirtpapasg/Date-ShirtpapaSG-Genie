@@ -25,18 +25,24 @@ zbot = np.percentile(D[:, 2], 8); zcorner = np.median(D[np.abs(D[:, 0] - CX) > 0
 print(f"SMILE points {len(D)}, centre x {CX:.3f}, half width {HW:.3f}, bottom z {zbot:.3f}, corner z {zcorner:.3f}")
 bvh = BVHTree.FromPolygons([tuple(p) for p in P], [tuple(f.vertices) for f in me.polygons])
 WRAP = 0.35
+RINGS = 6
 N = 48; TH = [2 * math.pi * i / N for i in range(N)]
 top = lambda x: zbot + 0.004 + (zcorner - zbot) * (x / HW) ** 2          # runs just under the painted smile
 A, B = 0.78 * HW, 1.15 * HW                                              # open smile: half width, depth
 AO, BO = 0.44 * HW, 0.62 * HW; ZO = zbot - 0.75 * HW                      # 'oh': half width, half height, centre
 if os.environ.get('OH'):                                                 # measured from the teacher's markup: centre z, half width, half height (outer edge)
     ZO, AO, BO = map(float, os.environ['OH'].split(',')); AO -= 0.007; BO -= 0.007
+OPENE = [float(v) for v in os.environ['OPENE'].split(',')] if os.environ.get('OPENE') else None   # measured oval for the talking mouth: centre z, half width, half height
 def ring(kind, grow=0.0, tongue=False):
     pts = []
     for th in TH:
         c, s = math.cos(th), math.sin(th)
         if kind == 'closed':
             x = 0.0; z = top(0)                      # every point on one spot: nothing to see when closed
+        elif kind == 'open' and OPENE:
+            Z, a_, b_ = OPENE[0], OPENE[1] - 0.007, OPENE[2] - 0.007
+            if tongue: x = 0.5 * a_ * c; z = Z - 0.5 * b_ + 0.36 * b_ * s
+            else: x = (a_ + grow) * c; z = Z + (b_ + grow) * s
         elif kind == 'open':
             if tongue: x = 0.55 * A * c; z = top(0) - 0.68 * B + 0.26 * B * s
             else: x = (A + grow) * c; z = top(A * c) + ((0.10 * B if s > 0 else B) + grow) * s
@@ -51,13 +57,16 @@ def on_face(x, z, off):
     def sy(zz):
         hit = bvh.ray_cast(Vector((CX + x, yfront - 0.4, zz)), Vector((0, 1, 0)))[0]
         return hit.y if hit else yfront
-    y0 = sy(max(z, top(0))); y = y0 + WRAP * (sy(z) - y0)
+    y0 = sy(max(z, top(0))); y = min(sy(z), y0 + WRAP * (sy(z) - y0))
     return Vector((CX + x, y - off, z))
 verts, faces, mats, layers = [], [], [], []
 for li, (grow, tongue, off) in enumerate(((0.007, False, 0.004), (0.0, False, 0.006), (0.0, True, 0.008))):
     base = len(verts); layers.append((base, grow, tongue, off))
-    verts += [(0, 0, 0)] * (N + 1)
+    verts += [(0, 0, 0)] * (1 + RINGS * N)
     for i in range(N): faces.append((base, base + 1 + i, base + 1 + (i + 1) % N)); mats.append(li)
+    for r in range(1, RINGS):
+        a0, a1 = base + 1 + (r - 1) * N, base + 1 + r * N
+        for i in range(N): faces.append((a0 + i, a1 + i, a1 + (i + 1) % N, a0 + (i + 1) % N)); mats.append(li)
 mm = bpy.data.meshes.new('Mouth'); mm.from_pydata(verts, [], faces); mo = bpy.data.objects.new('Mouth', mm)
 bpy.context.scene.collection.objects.link(mo)
 for nm, col in (('MouthRim', RIM), ('MouthInside', '5A1522'), ('MouthTongue', 'F08A9C')):
@@ -70,7 +79,9 @@ def fill(target, kind):
     for base, grow, tongue, off in layers:
         pts = ring(kind, grow, tongue); cxm = sum(p[0] for p in pts) / N; czm = sum(p[1] for p in pts) / N
         target[base].co = on_face(cxm, czm, off)
-        for i, (x, z) in enumerate(pts): target[base + 1 + i].co = on_face(x, z, off)
+        for r in range(RINGS):
+            f_ = (r + 1) / RINGS
+            for i, (x, z) in enumerate(pts): target[base + 1 + r * N + i].co = on_face(cxm + (x - cxm) * f_, czm + (z - czm) * f_, off)
 fill(mm.vertices, 'closed'); mo.shape_key_add(name='Basis')
 for kind, nm in (('open', 'Open'), ('oh', 'Oh')):
     k = mo.shape_key_add(name=nm); fill(k.data, kind)
