@@ -29,6 +29,8 @@ N = 48; TH = [2 * math.pi * i / N for i in range(N)]
 top = lambda x: zbot + 0.004 + (zcorner - zbot) * (x / HW) ** 2          # runs just under the painted smile
 A, B = 0.78 * HW, 1.15 * HW                                              # open smile: half width, depth
 AO, BO = 0.44 * HW, 0.62 * HW; ZO = zbot - 0.75 * HW                      # 'oh': half width, half height, centre
+if os.environ.get('OH'):                                                 # measured from the teacher's markup: centre z, half width, half height (outer edge)
+    ZO, AO, BO = map(float, os.environ['OH'].split(',')); AO -= 0.007; BO -= 0.007
 def ring(kind, grow=0.0, tongue=False):
     pts = []
     for th in TH:
