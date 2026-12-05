@@ -6,6 +6,8 @@ In Primary 6 the mastermind is **Dr Hoax**, the TV "science celebrity". Where Dr
 
 **Dr Hoax's story through the season:** every episode ends with him losing in public, and his viewer count falls each time. Like Dr Shortcut he never reflects. He blames the buddies, first in private, then in videos made against them, and by EP24 he decides to make a trusted voice of his own, which becomes MIRROR.
 
+As in P5, every episode has a clear **win** for the buddies (the cheer, the MISSION COMPLETE stamp, the scoreboard) and a clear public **defeat** for Dr Hoax, both caused by the same real test.
+
 The buddies: **Pip is careful** (observes, measures, records). **Momo is curious** (asks the question, follows the clue). **Basil is bold** (acts first, is often kindly wrong, then does the hardest job).
 
 ---

@@ -14,7 +14,8 @@ Written 5 Dec 2026 for the teacher's check. Status: PROPOSAL. Companion files: `
 | 10:00 | The brave plan | The three use the concept together. Each buddy has one job no other can do |
 | 12:00 | The rescue | The monster is helped, not beaten. The danger ends just in time |
 | 13:30 | Wrap-up | The concept is said once more, the monster is safe in a better place, and Dr Shortcut's shortcut is undone |
-| 14:15 | Dr Shortcut loses | His own shortcut punishes him in public. He blames the buddies and does not reflect |
+| 13:50 | The win | The buddies' victory moment: the people cheer, the three do their team cheer, the MISSION COMPLETE stamp lands, and the season scoreboard ticks up (Buddies 1, Dr Shortcut 0, and so on) |
+| 14:15 | The defeat | Dr Shortcut is beaten in public by his own shortcut, with the buddies and the crowd watching. He blames the buddies and does not reflect |
 
 ## The buddies in every episode
 
@@ -22,6 +23,13 @@ Written 5 Dec 2026 for the teacher's check. Status: PROPOSAL. Companion files: `
 - **Momo is curious.** Momo asks the question nobody asked and follows the clue. Momo's courage is to go first into the unknown.
 - **Basil is bold.** Basil acts first and is often kindly wrong. Basil's courage is to say "I was wrong" and then do the hardest physical job.
 - Nobody is made to feel silly. The wrong idea is tested, not mocked.
+
+## Winning and losing must be clear in every episode
+
+- **The buddies win, and it is shown as a win.** There is one clear moment when the danger ends because of what they did. The people who doubted them cheer, and the scoreboard goes up by one.
+- **Dr Shortcut is defeated, and he knows it.** He is there to see it, or he watches it on his screen. He loses in front of the same people he was showing off to.
+- **The two are tied together.** The same test that saves the monster is the one that proves him wrong.
+- **The scoreboard runs all season,** so viewers come back to see the next score: 26 to 0 by the end of P5.
 
 ## Dr Shortcut's story through the season
 
