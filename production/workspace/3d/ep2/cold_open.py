@@ -16,7 +16,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 a = [x for x in sys.argv[1:] if x != '-I' and not x.endswith('.py')]
 mode, outdir = a[0], a[1]
-HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(HERE, 'glitch')); import glitch_face
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(HERE, 'glitch')); sys.path.insert(0, HERE); import glitch_face, buddy_face
 from mathutils import Matrix
 VOICE = os.environ.get("VOICE", "/home/user/render_scratch/adv_ref/production/workspace/explained2/adv_s1ep02/voice")
 _tl = json.load(open(os.path.join(HERE, "ep2/ref/tl_p1.json"))); TL = _tl["lines"]; MARK = _tl["marks"]
@@ -323,6 +323,16 @@ def pose(shot, t):
         if name in ('Momo', 'Pip') and shot['act'] == 'stare': Pz['head'] = (-3, 0, 0); yaw = 0.42
         h.location = loc; h.rotation_euler = (0, R(roll), yaw)
         for pb in rig.pose.bones: pb.rotation_euler = tuple(R(v) for v in Pz.get(pb.name, (0, 0, 0)))
+        # eyes (the teacher's eye sheets): everyone blinks; the look follows the moment
+        ey = 'open'
+        if shot['act'] == 'stare' and name != 'Basil': ey = 'surprised'
+        if name == 'Basil' and shot['act'] == 'sploosh': ey = 'closed'
+        if name == 'Basil' and shot['act'] == 'drip' and t > TL['c02']['t'] + 0.55 * TL['c02']['dur']: ey = 'half'            # "...Actually, I have no idea."
+        if name == 'Pip' and shot['act'] == 'swirl': ey = 'left' if math.sin(t * 2.2) > 0 else 'right'                          # he watches his drawings fly
+        if name == 'Momo' and shot['act'] == 'counter': ey = 'surprised' if t < TL['c10']['t'] + 0.5 else 'determined'
+        if name == 'Pip' and shot['act'] == 'idea' and talking: ey = 'happy' if t > TL['c11']['t'] + 0.6 * TL['c11']['dur'] else 'open'
+        if name == 'Basil' and shot['act'] == 'climb': ey = 'determined'
+        buddy_face.set_eyes(name, ey, blink=buddy_face.blink_at(t, phase=i * 1.3))
         op = mouth(line, t) if me else 0.0
         for kn, val in (('Open', op), ('JawOpen', op * 0.9 if name == 'Basil' else 0), ('Oh', 0.0)):
             if kn in keys: keys[kn].value = val
