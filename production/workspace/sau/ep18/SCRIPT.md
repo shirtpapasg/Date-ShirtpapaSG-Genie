@@ -44,6 +44,7 @@ Singapore's own harvest festivals named alongside it (Pongal in January).
 | 4:20 | Try this at home | HEART | Shine a torch straight down on paper, then at a slant: trace both circles. Which spot is bigger and dimmer? | paper, torch, pencil |
 | 4:40 | Think about it | HEART | (question for EP19, to set) | |
 | 4:50 | Now you know! | ALL | "Now you know!" then the cheer | |
+| 4:55 | Like and subscribe | HEART | "Grown-ups, if you liked this, click like and subscribe for more science from your world!" (the teacher, 5 Dec 2026: "for ALL videos, add in the 'click like and subscribe' word at the end") | explained2/subscribe_end.js beat: LIKE, the bell, SUBSCRIBE |
 | 5:00 | End card | | Next time | |
 
 **Journey (3:05) why a sunbeam:** it is the real cause of the seasons, it can visit three cities in seconds, it is gentle, and it has
