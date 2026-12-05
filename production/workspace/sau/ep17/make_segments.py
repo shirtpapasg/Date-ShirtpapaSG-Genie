@@ -66,6 +66,9 @@ SEG = [
   # ---- CLOSE (back to the opening image: the moss on the void deck wall)
   {"id": "close", "scene": "close", "text": "So remember. When a water bear's moss dries out, it curls into a tun and waits for the rain. And a tun kept out of ultraviolet light may last more than a thousand years on Mars. From your void deck wall, all the way to Mars! Next time: more science from your world!", "hold": 0.4},
   {"id": "nyk", "scene": "nyk", "excited": True, "text": "Now you know!"},
+  # the teacher, 5 Dec 2026: "for ALL videos, add in the 'click like and subscribe' word at the end of the video": Heart, to the grown-ups
+  # (Made for Kids), after "Now you know!" and the cheer (the hold), before the end card; the beat is S.subx (scenes.js)
+  {"id": "sub", "scene": "subx", "text": "Grown-ups, if you liked this, click like and subscribe for more science from your world!"},
 ]
 
 spec = {"episode": "SAU EP17", "title": "Water bears! Could this tiny animal survive on Mars?",
@@ -84,7 +87,8 @@ spec = {"episode": "SAU EP17", "title": "Water bears! Could this tiny animal sur
 # ---- checks: the teacher's rules the kit can test
 ids = [s["id"] for s in SEG]
 assert len(ids) == len(set(ids)), "duplicate ids"
-assert SEG[-1] == {"id": "nyk", "scene": "nyk", "excited": True, "text": "Now you know!"}, "rule 1"
+assert SEG[-2] == {"id": "nyk", "scene": "nyk", "excited": True, "text": "Now you know!"} and SEG[-1]["id"] == "sub", "rule 1, then like and subscribe"
+E0 = {x["id"]: x for x in SEG}; E0["nyk"]["hold"] = 1.4      # the cheer after "Now you know!" before the like-and-subscribe beat (set after the check)
 j0, j1 = ids.index("ready") + 1, ids.index("news1")
 assert not any(n.startswith("pad_") for s in SEG[j0:j1] for n, _ in s.get("sfx", [])), "journey: natural sound only"
 for sid, w, *_ in spec["kws"]:
@@ -100,21 +104,26 @@ json.dump(spec, open(f"{H}/ep17_segments.json", "w"), indent=1, ensure_ascii=Fal
 E = {x["id"]: x for x in SEG}
 def ep(i, **kw): d = dict(E[i]); d.pop("hold", None); d.pop("shots", None); d.update(kw); return d
 WATCH = {"id": "watch", "scene": "sgMoss", "text": "Watch the full episode on TheOneApp, Explored.", "hold": 0.3}
+# 5 Dec (the teacher: "click like and subscribe" at the end of ALL videos): in a Short the beat is short (about 3 s): a short cheer after
+# "Now you know!", Heart's short line to the grown-ups, a 1.6 s tail. To stay under 60 s: Short 1's silent shots are 0.6 s shorter and
+# Basil's line has no hold; Short 2 drops the last sentence of news5 ("And to wake up, a tun still needs water.").
+NYK_S = dict(E["nyk"], hold=0.6)
+SUB_S = {"id": "sub", "scene": "subx", "text": "Grown-ups, click like and subscribe!"}
 # Short 1 (Fri): one surprising fact: an animal that dries up into a tun and wakes up when it rains
 S1 = [{"id": "q1", "scene": "qcard", "text": "Can an animal dry up, and then wake up again?", "new": True},
-      ep("j0", silent=2.6, sfx=[["space_warp", 0.1], ["sparkle", 1.8], ["drip", 2.3]]),
+      ep("j0", silent=2.0, sfx=[["space_warp", 0.1], ["sparkle", 1.8], ["drip", 2.3]]),
       ep("j1"), ep("j4"), ep("j5"), ep("j6", text="You can wait like this for years.", new_cut=True),
-      ep("j8", silent=3.0, sfx=[["thunder", 0.2], ["rain", 0.5], ["splash", 1.5]]),
-      ep("j9"), ep("basil2", hold=0.3), WATCH, E["nyk"]]
+      ep("j8", silent=2.4, sfx=[["thunder", 0.2], ["rain", 0.4], ["splash", 1.5]]),
+      ep("j9"), ep("basil2"), WATCH, NYK_S, SUB_S]
 # Short 2 (Mon): a second fact: in a lab test, Mars-like air did not harm dried water bears; a model says 1,000+ years if shielded
 S2 = [{"id": "q2", "scene": "qcard", "text": "Could a water bear survive on Mars?", "new": True},
       ep("sci1", scene="povTun", text="When its moss dries out, a water bear responds: it curls into a tun.", new_cut=True, sfx=[["squeeze", 2.6]]),
       ep("news3", text="In a lab on Earth, scientists packed nearly six thousand tuns into small boxes. For twenty-eight days, some got Mars-like air, some got strong ultraviolet light, and some got both. They also tested radiation. Then they added water, and waited a day to see who woke up.", new_cut=True),
       ep("news4"),
-      ep("momo3"), ep("news5"), dict(WATCH, hold=0), E["nyk"]]   # built 5 Dec: it voiced at 60.9 s, so no holds and tighter gaps (below) to stay under 60 s
+      ep("momo3"), ep("news5", text=E["news5"]["text"].replace(" And to wake up, a tun still needs water.", ""), new_cut=True), dict(WATCH, hold=0), NYK_S, SUB_S]   # built 5 Dec: it voiced at 60.9 s, so no holds and tighter gaps (below) to stay under 60 s
 for n, segs, title, kws in (("short1", S1, "Can an animal dry up and wake up?", [["j1", "bear", "WATER BEAR", "#2d6a4f"], ["j5", "tun", "TUN", "#bc6c25"]]),
                             ("short2", S2, "Could a water bear survive on Mars?", [["sci1", "tun", "TUN", "#bc6c25"], ["news3", "ultraviolet", "ULTRAVIOLET LIGHT", "#7b2cbf"]])):
-    json.dump(dict({"episode": f"SAU EP17 {n}", "title": title, "tag": "🌏 TheOneApp, Explored", "outro": 2.4, "kws": kws, "segments": segs},
+    json.dump(dict({"episode": f"SAU EP17 {n}", "title": title, "tag": "🌏 TheOneApp, Explored", "outro": 1.6, "kws": kws, "segments": segs},
                    **({"gaps": [0.4, 0.55]} if n == "short2" else {})),
               open(f"{H}/{n}_segments.json", "w"), indent=1, ensure_ascii=False); print("wrote", n, len(segs), "segments")
 
@@ -125,7 +134,7 @@ def est(s):
     if s["id"] == "nyk": return 0.7
     w = len(s["text"].split()); r = 2.59 if s.get("soft") else 3.1 if s.get("who") else 2.83
     return max(1.3, w / r) + s.get("hold", 0)
-for name, segs, outro in (("episode", SEG, 4.2), ("short1", S1, 2.4), ("short2", S2, 2.4)):
+for name, segs, outro in (("episode", SEG, 4.2), ("short1", S1, 1.6), ("short2", S2, 1.6)):
     t = 0; rows = []
     for s in segs:
         rows.append(f"  {int(t // 60)}:{t % 60:04.1f}  {s['id']:8s} {s['scene']}"); t += est(s)

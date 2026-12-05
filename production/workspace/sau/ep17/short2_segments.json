@@ -2,7 +2,7 @@
  "episode": "SAU EP17 short2",
  "title": "Could a water bear survive on Mars?",
  "tag": "🌏 TheOneApp, Explored",
- "outro": 2.4,
+ "outro": 1.6,
  "kws": [
   [
    "sci1",
@@ -84,7 +84,8 @@
   {
    "id": "news5",
    "scene": "thousand",
-   "text": "Not quite. From their results, the scientists worked out that a tun kept out of the ultraviolet light could last more than a thousand years on Mars. But that is an estimate, from a test on Earth. No water bear has been to Mars. And to wake up, a tun still needs water."
+   "text": "Not quite. From their results, the scientists worked out that a tun kept out of the ultraviolet light could last more than a thousand years on Mars. But that is an estimate, from a test on Earth. No water bear has been to Mars.",
+   "new_cut": true
   },
   {
    "id": "watch",
@@ -96,7 +97,13 @@
    "id": "nyk",
    "scene": "nyk",
    "excited": true,
-   "text": "Now you know!"
+   "text": "Now you know!",
+   "hold": 0.6
+  },
+  {
+   "id": "sub",
+   "scene": "subx",
+   "text": "Grown-ups, click like and subscribe!"
   }
  ],
  "gaps": [

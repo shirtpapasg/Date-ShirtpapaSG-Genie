@@ -233,7 +233,7 @@ S.povRain = (() => { const s = scene("povRain", "#adb5bd", "#6c757d"), st = xWho
   s.B = el("g", {}, st); s.fB = pForest(s.B, {sd: 25, sky: [[0, "#caf0f8"], [.6, "#90e0ef"], [1, "#b7e4c7"]]}); s.water = el("g", {}, s.B);
   el("rect", {x: -900, y: 0, width: 3600, height: 2000, fill: "#48cae4", opacity: .45}, s.water); s.waves = [0, 1, 2].map(i => el("path", {d: "", stroke: "#fff", "stroke-width": 10, fill: "none", opacity: .7, "stroke-linecap": "round"}, s.water));
   s.ring = [0, 1, 2, 3, 4, 5, 6, 7].map(() => wRain(s.B, 26)); s.meB = pYou(s.B); s.spl = xWord(st, "SPLASH!", "#ffd60a", 140);
-  s.run = t => { const t0 = SC.povRain.t0, u = t - t0, tS = 1.75; xVis(s.A, u < tS); xVis(s.B, u >= tS);
+  s.run = t => { const t0 = SC.povRain.t0, u = t - t0, tS = SHORT ? 1.55 : 1.95; xVis(s.A, u < tS); xVis(s.B, u >= tS);
     s.rains.forEach((o, i) => { const q = (u * 1.4 + o.p) % 1; tf(o.e, `translate(${o.x} ${-200 + q * 1300})`); op(o.e, ramp(u, .3, .8)); }); pYouRun(s.me, t, {amp: 0, tuck: 1, pose: ["surprised", "surprised", "surprised"]});
     const q = clamp((u - .5) / (tS - .5)); tf(s.big, `translate(${810 + 40 * (1 - q)} ${lerp(-120, 520, q)}) scale(${lerp(.3, 6.5, q * q)})`); op(s.big, u > .5 && u < tS ? 1 : 0);
     op(s.flash, ramp(u, tS - .12, tS) * (1 - ramp(u, tS, tS + .45)) * .85);

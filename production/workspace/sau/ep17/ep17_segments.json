@@ -530,7 +530,13 @@
    "id": "nyk",
    "scene": "nyk",
    "excited": true,
-   "text": "Now you know!"
+   "text": "Now you know!",
+   "hold": 1.4
+  },
+  {
+   "id": "sub",
+   "scene": "subx",
+   "text": "Grown-ups, if you liked this, click like and subscribe for more science from your world!"
   }
  ],
  "outro": 4.2
