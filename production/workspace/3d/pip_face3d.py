@@ -103,7 +103,7 @@ if not MODE_OLD:
     nt.links.new(tc.outputs["Generated"], tx.inputs["Vector"]); nt.links.new(tx.outputs["Color"], b.inputs["Base Color"])
     b.inputs["Roughness"].default_value = 0.12
     if "Coat Weight" in b.inputs: b.inputs["Coat Weight"].default_value = 1.0; b.inputs["Coat Roughness"].default_value = 0.03
-    lidm = mat_flat("PipLid", furc * 0.9); rimm = mat_flat("PipLidRim", furc * 0.55); lashm = mat_flat("PipLash", (0.06, 0.05, 0.07))
+    lidm = mat_flat("PipLid", furc * np.array([0.80, 0.82, 0.86])); rimm = mat_flat("PipLidRim", furc * 0.55); lashm = mat_flat("PipLash", (0.06, 0.05, 0.07))
     def cap(name, rad, keep, mat, segs=48, rings=32):
         bpy.ops.mesh.primitive_uv_sphere_add(radius=rad, segments=segs, ring_count=rings); o = bpy.context.object; o.name = name
         o.rotation_euler = (0, math.radians(90), 0); bpy.ops.object.transform_apply(rotation=True)   # poles on local X, the lid's hinge
@@ -172,7 +172,10 @@ if MODE_OLD:
     for st in os.environ.get("STATES", "open,happy,closed").split(","):
         buddy_face.set_eyes('Pip', st); sc.render.filepath = os.path.join(OUT, f"pip_old_{st}.png"); bpy.ops.render.render(write_still=True)
 else:
+    mouth = bpy.data.objects["Mouth"]; kb = mouth.data.shape_keys.key_blocks
     for st in os.environ.get("STATES", ",".join(STATES)).split(","):
-        set_state(st); sc.render.filepath = os.path.join(OUT, f"pip_face_{st}.png"); bpy.ops.render.render(write_still=True)
+        talk = st == "talk"; kb["Open"].value = 1.0 if talk else 0.0
+        mouth.hide_render = not talk          # a closed mouth shows no red: the mouth piece is only drawn while it is open
+        set_state("open" if talk else st); sc.render.filepath = os.path.join(OUT, f"pip_face_{st}.png"); bpy.ops.render.render(write_still=True)
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, "Pip_face3d.blend"))
 print("DONE")
