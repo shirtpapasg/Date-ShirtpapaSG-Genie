@@ -4,6 +4,8 @@ Written 5 Dec 2026 for the teacher's check. Status: PROPOSAL. Companion files: `
 
 In Primary 6 the mastermind is **Dr Hoax**, the TV "science celebrity". Where Dr Shortcut skips tests, Dr Hoax fakes them. Each episode has one of his hoax videos or products, and the buddies answer it with a real test.
 
+**Dr Hoax's story through the season:** every episode ends with him losing in public, and his viewer count falls each time. Like Dr Shortcut he never reflects. He blames the buddies, first in private, then in videos made against them, and by EP24 he decides to make a trusted voice of his own, which becomes MIRROR.
+
 The buddies: **Pip is careful** (observes, measures, records). **Momo is curious** (asks the question, follows the clue). **Basil is bold** (acts first, is often kindly wrong, then does the hardest job).
 
 ---
@@ -20,6 +22,8 @@ The buddies: **Pip is careful** (observes, measures, records). **Momo is curious
 - **Teamwork:** Pip compares the foods. Momo tracks the bear and finds the shed. Basil carries the boxes.
 - **Courage:** Momo follows the bear's tracks into the forest at night.
 - **Ending:** The village eats, and the bear and cub feed at the forest edge.
+- **How Dr Hoax loses:** The villagers stick his Zero-Cal labels on his own lunch box. His viewer count drops for the first time.
+- **What he does instead of reflecting:** He tells his viewers the pets "stole" the aid boxes.
 
 ## EP2 · Shade-Maker · Sun-Stopper
 
@@ -33,6 +37,8 @@ The buddies: **Pip is careful** (observes, measures, records). **Momo is curious
 - **Teamwork:** Pip draws the chains. Momo discovers the "beast" appears only at the eclipse. Basil unbolts the dome.
 - **Courage:** Pip stands up at Dr Hoax's live broadcast to show the pinhole card.
 - **Ending:** The Sun returns, the plants green up, and the hens lay.
+- **How Dr Hoax loses:** Pip's pinhole card is shown live on his own broadcast. He cuts the feed.
+- **What he does instead of reflecting:** He orders his team to find out who the three pets are.
 
 ## EP3 · Gloss · Leaf-Gloss
 
@@ -46,6 +52,8 @@ The buddies: **Pip is careful** (observes, measures, records). **Momo is curious
 - **Teamwork:** Pip examines the leaf. Momo follows the silk to find the caterpillars are harmless. Basil runs the hose up the trees.
 - **Courage:** Momo walks into the white silk tunnel.
 - **Ending:** New leaves open. The caterpillars become a cloud of moths.
+- **How Dr Hoax loses:** The sprayer clogs and coats his suit in wax. He sticks to the park bench.
+- **What he does instead of reflecting:** He says the pets damaged his equipment.
 
 ## EP4 · Panic Pete · Blue-Black Scare
 
@@ -59,6 +67,8 @@ The buddies: **Pip is careful** (observes, measures, records). **Momo is curious
 - **Teamwork:** Pip runs the fair test. Momo finds the tapir and her striped calf. Basil stops the fire carts.
 - **Courage:** Basil eats the "poisoned" potato in front of everyone.
 - **Ending:** The harvest is saved, and the tapir family is left in peace.
+- **How Dr Hoax loses:** The clip of Basil eating the potato is watched more than his Scare-Cam video.
+- **What he does instead of reflecting:** He deletes the comments and makes a video calling the buddies "untrained animals".
 
 ## EP5 · Night-Shift Nell · Night-Lights
 
@@ -72,6 +82,8 @@ The buddies: **Pip is careful** (observes, measures, records). **Momo is curious
 - **Teamwork:** Pip takes the readings. Momo finds the nest in the clock tower. Basil climbs to the master switch.
 - **Courage:** Pip walks towards the scream in the dark.
 - **Ending:** The gardens are dark and full of life, and the chicks are fed.
+- **How Dr Hoax loses:** With the lights off, his night broadcast goes dark in mid-sentence. The owl flies off with his microphone cover.
+- **What he does instead of reflecting:** He blames the pets for "sabotaging the show".
 
 ## EP6 · Rush-Hour Rex · Runaway Freight
 
@@ -85,6 +97,8 @@ The buddies: **Pip is careful** (observes, measures, records). **Momo is curious
 - **Teamwork:** Pip runs the ramp test. Momo calms the herd through the calf. Basil unloads the carts.
 - **Courage:** Momo stands on the track beside the calf.
 - **Ending:** The carts stop in the gravel, and the herd walks back to the forest.
+- **How Dr Hoax loses:** The record attempt is cancelled, and the cart carrying his cameras rolls gently into the gravel.
+- **What he does instead of reflecting:** He says the record would have been his.
 
 ## EP7 · Max Wind · Over-Wound
 
@@ -98,6 +112,8 @@ The buddies: **Pip is careful** (observes, measures, records). **Momo is curious
 - **Teamwork:** Pip counts the notches. Momo talks softly to the spider. Basil works the winch.
 - **Courage:** Momo climbs the web to cut the spider free.
 - **Ending:** The spider spins a new web between two trees.
+- **How Dr Hoax loses:** The last notch of the winch drops one soft load: his own banner, on top of him.
+- **What he does instead of reflecting:** He edits the buddies out of the footage.
 
 ## EP8 · Dazzle · The Night of the Nian (Chinese New Year special)
 
@@ -111,6 +127,8 @@ The buddies: **Pip is careful** (observes, measures, records). **Momo is curious
 - **Teamwork:** Pip plans the line of lanterns. Momo finds out the Nian is hungry, not angry. Basil beats the big drum.
 - **Courage:** Basil drums alone at the front as the Nian comes down the street.
 - **Ending:** Midnight strikes, the Nian eats at the gate, and the town celebrates.
+- **How Dr Hoax loses:** The town celebrates without his show, and the Nian eats his snack table.
+- **What he does instead of reflecting:** He calls the buddies "reckless" for using lights and drums.
 
 ## EP9 · Free-Lunch · The Forever Box
 
@@ -124,6 +142,8 @@ The buddies: **Pip is careful** (observes, measures, records). **Momo is curious
 - **Teamwork:** Pip draws the chain. Momo hears splashing inside the box. Basil lifts the tank lid.
 - **Courage:** Basil reaches into the tank with rubber gloves to guide the eel out.
 - **Ending:** The lights come on, and the eel swims upstream.
+- **How Dr Hoax loses:** The box is opened on camera. Everyone sees the empty tank, and the islanders ask for their money back.
+- **What he does instead of reflecting:** He says the pets planted the tank.
 
 ## EP10 · Loop-Lola · The Forever Coaster
 
@@ -137,6 +157,8 @@ The buddies: **Pip is careful** (observes, measures, records). **Momo is curious
 - **Teamwork:** Pip runs the marble test. Momo finds the hidden motors. Basil works the lift lever.
 - **Courage:** Momo rides in the car to keep the otters calm.
 - **Ending:** The otters slide down the water chute home to the river.
+- **How Dr Hoax loses:** With the motors off, the coaster stops at the station with him in it, live on camera, hair flat.
+- **What he does instead of reflecting:** He threatens to sue three pets.
 
 ## EP11 · Gas-Bag · Fuel Blockade
 
@@ -150,6 +172,8 @@ The buddies: **Pip is careful** (observes, measures, records). **Momo is curious
 - **Teamwork:** Pip traces the sources. Momo finds where the barrier is anchored. Basil cuts the ropes.
 - **Courage:** Basil swims under the creature's trailing arms.
 - **Ending:** The channel opens, and the island keeps its solar and wind power.
+- **How Dr Hoax loses:** Nobody buys his fuel, because the island keeps its solar and wind power.
+- **What he does instead of reflecting:** He says the pets are "against progress".
 
 ## EP12 · Always-On Ollie · Always-On
 
@@ -163,6 +187,8 @@ The buddies: **Pip is careful** (observes, measures, records). **Momo is curious
 - **Teamwork:** Pip reads the meter. Momo discovers the "ghost" is the macaques. Basil pulls off the clamps.
 - **Courage:** Pip knocks on every door to ask the residents to switch off.
 - **Ending:** The power holds at 6 p.m., and the macaques are back in the trees.
+- **How Dr Hoax loses:** A macaque switches off his own studio sign, the one light he wanted always on.
+- **What he does instead of reflecting:** Dr Shortcut visits. The two masterminds agree on one thing only: the buddies must be stopped.
 
 ## EP13 · Rope-Trick · Tug-of-Lies
 
@@ -176,6 +202,8 @@ The buddies: **Pip is careful** (observes, measures, records). **Momo is curious
 - **Teamwork:** Pip marks which way each force acts. Momo dives to see what is on the rope. Basil leads the two teams as one.
 - **Courage:** Momo dives beside the octopus to unhook it.
 - **Ending:** The octopus swims off, and the schools share the trophy.
+- **How Dr Hoax loses:** The Magnet Rope sticks to his metal award badge and pulls him off the jetty into the shallows.
+- **What he does instead of reflecting:** He says the schools cheated with the pets' help.
 
 ## EP14 · Gate-Crasher · Flood Gate
 
@@ -189,6 +217,8 @@ The buddies: **Pip is careful** (observes, measures, records). **Momo is curious
 - **Teamwork:** Pip works out where to push and where to pull. Momo calms the crocodile by covering its eyes. Basil swings the lever.
 - **Courage:** Basil stands beside the crocodile's jaws.
 - **Ending:** The gate holds, and the crocodile swims back to the mangrove.
+- **How Dr Hoax loses:** His film boat sits on the mud behind the closed gate until the storm passes.
+- **What he does instead of reflecting:** He films himself as the hero of the flood and leaves the buddies out.
 
 ## EP15 · Lucky-Magnet Mo · Lucky Magnets
 
@@ -202,6 +232,8 @@ The buddies: **Pip is careful** (observes, measures, records). **Momo is curious
 - **Teamwork:** Pip tests the materials. Momo finds Mo under the pile of scrap. Basil swings the big magnet.
 - **Courage:** Pip stays on the track with Mo as the train's whistle sounds.
 - **Ending:** Mo burrows away, and the camp goes ahead.
+- **How Dr Hoax loses:** His box of Mag-Bands sticks to the scrapyard's crane magnet with him holding on. He also catches the sniffles.
+- **What he does instead of reflecting:** He sneezes through a video blaming the pets.
 
 ## EP16 · Slick · Bigfoot's Christmas (Christmas special)
 
@@ -215,6 +247,8 @@ The buddies: **Pip is careful** (observes, measures, records). **Momo is curious
 - **Teamwork:** Pip tests the surfaces. Momo follows the giant footprints to find Bigfoot is frightened. Basil lays the mats up the slope.
 - **Courage:** Momo holds Bigfoot's hand on the first steps.
 - **Ending:** Bigfoot waves from the ridge as the village lights its tree.
+- **How Dr Hoax loses:** The grit on the path stops his stunt sledge dead, and he slides into a snowbank.
+- **What he does instead of reflecting:** He says they ruined Christmas television.
 
 ## EP17 · Grip-Trick · The Roof Monster
 
@@ -228,6 +262,8 @@ The buddies: **Pip is careful** (observes, measures, records). **Momo is curious
 - **Teamwork:** Pip makes the list. Momo finds the cages. Basil, still stuck, guides the children from the wall.
 - **Courage:** Basil lets go first to show the rope is safe.
 - **Ending:** The gecko calls from the roof, and the mosquitoes disappear.
+- **How Dr Hoax loses:** He is stuck to his own stall by his own gloves until Pip brings the powder.
+- **What he does instead of reflecting:** He does not say thank you. He says the powder was his idea.
 
 ## EP18 · Tide-Turner · The Mermaid
 
@@ -241,6 +277,8 @@ The buddies: **Pip is careful** (observes, measures, records). **Momo is curious
 - **Teamwork:** Pip takes the readings. Momo hears the calf calling. Basil stacks sandbags and opens the fence.
 - **Courage:** Momo swims beside the calf to the gap.
 - **Ending:** The village stays dry, and the dugongs graze on the seagrass.
+- **How Dr Hoax loses:** He switches on the dish, live. Nothing happens, and an apple falls on it.
+- **What he does instead of reflecting:** He says the pets tampered with gravity.
 - **Teacher's ruling:** Tides may be mentioned as the setting only.
 
 ## EP19 · Weightless Wanda · Space Seeds
@@ -255,6 +293,8 @@ The buddies: **Pip is careful** (observes, measures, records). **Momo is curious
 - **Teamwork:** Pip measures. Momo finds the old book in the village library. Basil stands in front of the torches.
 - **Courage:** Basil blocks the path of the crowd.
 - **Ending:** The flower opens fully, and the village guards it.
+- **How Dr Hoax loses:** On camera the balance shows his "mutant" seeds are ordinary, and the flower's smell sends his film crew running.
+- **What he does instead of reflecting:** He ends the broadcast early.
 
 ## EP20 · Boing · Spring-Heeled
 
@@ -268,6 +308,8 @@ The buddies: **Pip is careful** (observes, measures, records). **Momo is curious
 - **Teamwork:** Pip decides the order. Momo finds the frog guarding its eggs under a rider. Basil holds each spring down.
 - **Courage:** Basil holds the biggest spring while Pip loosens it.
 - **Ending:** The frog hops home with its eggs safe, and recess begins.
+- **How Dr Hoax loses:** Released slowly, his "biggest bounce" is one small hop. The video gets three views.
+- **What he does instead of reflecting:** He blames the pets for "taking the spring out of it".
 
 ## EP22 · Clean-Sweep Cora · Garden Blight
 
@@ -281,6 +323,8 @@ The buddies: **Pip is careful** (observes, measures, records). **Momo is curious
 - **Teamwork:** Pip records. Momo finds the pangolin eating ants, not leaves. Basil prunes.
 - **Courage:** Pip presents the results to the whole school assembly.
 - **Ending:** The garden stays, and the pangolin keeps the ants in check.
+- **How Dr Hoax loses:** The school cancels the rakes and uses his video in class as an example of a claim with no test.
+- **What he does instead of reflecting:** He hears pupils laughing at it and blames the buddies.
 
 ## EP23 · Sunny-Side Sly · Heat Dome
 
@@ -294,6 +338,8 @@ The buddies: **Pip is careful** (observes, measures, records). **Momo is curious
 - **Teamwork:** Pip measures. Momo counts the animals in the shade. Basil admits he was wrong, in front of the crowd.
 - **Courage:** Momo climbs the first tree marked for cutting.
 - **Ending:** The trees stand, and the colugo glides at dusk.
+- **How Dr Hoax loses:** He is the one overheating in his teal suit, and he ends up resting under the very tree he wanted cut.
+- **What he does instead of reflecting:** He leaves before anyone can film him in the shade.
 
 ## EP24 · Count-Off · Plastic Tide
 
@@ -307,6 +353,8 @@ The buddies: **Pip is careful** (observes, measures, records). **Momo is curious
 - **Teamwork:** Pip designs the count. Momo finds the crabs under the mud. Basil hauls out the plastic.
 - **Courage:** Basil wades into deep mud among the "aliens".
 - **Ending:** The wetland is saved, and the count becomes a yearly event.
+- **How Dr Hoax loses:** The real count is presented, the filling-in is cancelled, and his viewer count is the lowest it has ever been.
+- **What he does instead of reflecting:** "If people trust the pets and Heart, I will make a voice of my own." This leads to MIRROR.
 
 ---
 

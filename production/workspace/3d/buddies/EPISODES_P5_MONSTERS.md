@@ -14,6 +14,7 @@ Written 5 Dec 2026 for the teacher's check. Status: PROPOSAL. Companion files: `
 | 10:00 | The brave plan | The three use the concept together. Each buddy has one job no other can do |
 | 12:00 | The rescue | The monster is helped, not beaten. The danger ends just in time |
 | 13:30 | Wrap-up | The concept is said once more, the monster is safe in a better place, and Dr Shortcut's shortcut is undone |
+| 14:15 | Dr Shortcut loses | His own shortcut punishes him in public. He blames the buddies and does not reflect |
 
 ## The buddies in every episode
 
@@ -22,7 +23,24 @@ Written 5 Dec 2026 for the teacher's check. Status: PROPOSAL. Companion files: `
 - **Basil is bold.** Basil acts first and is often kindly wrong. Basil's courage is to say "I was wrong" and then do the hardest physical job.
 - Nobody is made to feel silly. The wrong idea is tested, not mocked.
 
-Dr Shortcut is seen only in EP21 (and in EP27 and EP28 of the season plan). In the other episodes the buddies find his gadget, his badge, or a recorded message.
+## Dr Shortcut's story through the season
+
+Dr Shortcut is a real scientist with one fault: he will not check his own work. Every episode ends with a short scene of him.
+
+- **He loses every time, in public.** The punishment is always the natural result of his own shortcut: his gadget turns on him, he pays for the damage, or people laugh. Nobody hurts him.
+- **The buddies prove him wrong with a test.** He sees the proof and looks at it for a moment.
+- **Then his pride wins.** He never asks "what did I get wrong?". He says, "It would have worked if those pets had not interfered."
+- **His hate grows in four steps:**
+
+| Episodes | His feeling | What he does |
+|---|---|---|
+| 1 to 7 | Annoyed | Calls it luck. Keeps a tally on his lab board and rubs it out |
+| 8 to 13 | Obsessed | Pins up the buddies' photo, opens "The Pet Problem" file, has them followed |
+| 14 to 20 | Targeting them | Speaks against them by recording, then to reporters. His gadgets are now aimed at the buddies |
+| 21 to 26 | Open war | Meets them face to face, blames them on camera, and decides to act in person |
+
+- **The seed of his change:** in a few episodes (7, 21, 26) he almost looks at his own mistake, then turns away. This pays off when he turns good at the end of P6.
+- He meets the buddies face to face only from EP21. Before that he is seen in his lab, at the edge of the scene, or on a screen.
 
 ---
 
@@ -38,6 +56,8 @@ Dr Shortcut is seen only in EP21 (and in EP27 and EP28 of the season plan). In t
 - **Teamwork:** Pip counts and keeps the tally. Momo spots that the fawn's ear marking matches one doe. Basil carries the fawn across the stream.
 - **Courage:** Pip walks up to the glowing stag alone and finds it is only an old deer dusted with lamp powder.
 - **Ending:** The stag leads the herd over the hill together. The lamps go dark.
+- **How Dr Shortcut loses:** The lamps shut down in a chain and the last one bursts, covering him in glowing powder. The whole herd follows the glowing man down the hill.
+- **What he does instead of reflecting:** "A lucky guess by three pets." He writes "Pets 1" on his lab board, then rubs it out.
 
 ## EP2 · Myth-Maker · The Whispering Hall
 
@@ -51,6 +71,8 @@ Dr Shortcut is seen only in EP21 (and in EP27 and EP28 of the season plan). In t
 - **Teamwork:** Momo follows the whispers to the roof beams. Pip checks each panel against the model. Basil climbs the display to reach the skylight catch.
 - **Courage:** Momo goes alone into the dark hall towards the voices.
 - **Ending:** The birds leave at sunrise as the first pupils walk in.
+- **How Dr Shortcut loses:** The mynahs fly to his window and repeat the correct line all night. He cannot sleep.
+- **What he does instead of reflecting:** He says the pets ruined a perfectly quick exhibit. He does not ask why his recording was wrong.
 - **Note for the teacher:** This topic is told only through the exhibit model, with no characters or bodies shown.
 
 ## EP3 · Buzzkill · The Silent Orchard
@@ -65,6 +87,8 @@ Dr Shortcut is seen only in EP21 (and in EP27 and EP28 of the season plan). In t
 - **Teamwork:** Pip draws the flower and labels the parts so they know where the pollen goes. Momo finds out why the queen came, by tracking the cart wheels to the old nest. Basil carries the fruit bait in front of the swarm.
 - **Courage:** Basil walks slowly, without running, with the queen flying just behind him.
 - **Ending:** The first small green fruits are seen. The queen settles in her new tree.
+- **How Dr Shortcut loses:** The returning bees settle in his cart. He has to leave it and walk the long way round.
+- **What he does instead of reflecting:** "Those pets cost me my short cut." He never mentions the nest he smoked out.
 
 ## EP4 · Quick-Pick · The Durian Vampire
 
@@ -78,6 +102,8 @@ Dr Shortcut is seen only in EP21 (and in EP27 and EP28 of the season plan). In t
 - **Teamwork:** Momo asks why the "picked" flowers still have a small green part. Pip compares a fresh flower with a three-day-old one in the notebook. Basil climbs to free the pups.
 - **Courage:** Basil admits he hung the nets, and climbs the tallest tree in the dark to undo them.
 - **Ending:** The two farmers shake hands under the trees as the bats feed.
+- **How Dr Shortcut loses:** Both farmers bring back every net and light and ask for their money. He pays.
+- **What he does instead of reflecting:** "The petals fell. I was right. The pets twisted it." He pins up the first photo of the buddies.
 
 ## EP5 · Plop · The Seed Route
 
@@ -91,6 +117,8 @@ Dr Shortcut is seen only in EP21 (and in EP27 and EP28 of the season plan). In t
 - **Teamwork:** Pip sorts the fruits by their characteristics. Momo discovers which fruit Plop likes. Basil lays the trail from Plop's nose to the swamp.
 - **Courage:** Momo climbs onto Plop's back to wake it gently before the rain.
 - **Ending:** Plop is home in its swamp, with new seedlings sprouting along its path.
+- **How Dr Shortcut loses:** Plop's walk home goes straight through his camp and flattens his new road. Plop sits on his tent.
+- **What he does instead of reflecting:** He opens a file named "The Pet Problem".
 
 ## EP6 · Sprout-Blaster · Seed-Sharing Day
 
@@ -104,6 +132,8 @@ Dr Shortcut is seen only in EP21 (and in EP27 and EP28 of the season plan). In t
 - **Teamwork:** Pip sets up the fair test. Momo notices the creature is shivering, not angry. Basil turns the hot valve.
 - **Courage:** Basil, who loves heat, has to go right up to the scalding tank.
 - **Ending:** Seed-sharing day goes ahead, and the creature sleeps in the warm mud.
+- **How Dr Shortcut loses:** The cooled tank belches warm mud over his demonstration stage, in front of the seed-sharing crowd.
+- **What he does instead of reflecting:** "My machine worked until they touched it."
 
 ## EP7 · Fast-Forward · Greenhouse Heatwave
 
@@ -117,6 +147,8 @@ Dr Shortcut is seen only in EP21 (and in EP27 and EP28 of the season plan). In t
 - **Teamwork:** Pip puts the stage cards in order. Momo finds the lamp timer. Basil climbs the frame to open the roof vents.
 - **Courage:** Pip stays under the creaking glass to finish the count of flowers that can still be saved.
 - **Ending:** The remaining flowers are pollinated by hand, and the creature becomes the show's centrepiece.
+- **How Dr Shortcut loses:** At the show his "instant fruit" stand holds only dropped flowers. The judges walk past to the garden's display.
+- **What he does instead of reflecting:** He tears Pip's stage cards in half. Alone later, he tapes them together and looks at them, then throws them in a drawer.
 - **Teacher's ruling:** Spores stay out of this story.
 
 ## EP8 · Over-Grow · The Vine
@@ -131,6 +163,8 @@ Dr Shortcut is seen only in EP21 (and in EP27 and EP28 of the season plan). In t
 - **Teamwork:** Pip measures the light under and outside the vine. Momo follows the vine to its one thick root. Basil holds the pod head still.
 - **Courage:** Momo crawls through the tangle to find the root.
 - **Ending:** The park's own plants recover, and the vine lives in its corner, trimmed every week.
+- **How Dr Shortcut loses:** The vine's last tendril drags his Seeder into the fenced corner. The park orders him to trim the vine every week.
+- **What he does instead of reflecting:** He sees the buddies' names on the park's thank-you board. From here he hates them openly.
 
 ## EP9 · Thermo-Tom · Seed Bank Thaw
 
@@ -144,6 +178,8 @@ Dr Shortcut is seen only in EP21 (and in EP27 and EP28 of the season plan). In t
 - **Teamwork:** Pip reads the thermometer every minute. Momo finds what Tom is looking for: somewhere warm. Basil carries the warm stones.
 - **Courage:** Pip stays in the dripping cave to keep the readings going.
 - **Ending:** The door is shut, the ice refreezes, and Tom soaks in the spring.
+- **How Dr Shortcut loses:** The door is shut with him on the cold side. He waits, shivering, until the staff let him out.
+- **What he does instead of reflecting:** "They locked me in!" They did not. He shut it himself.
 
 ## EP10 · Mister Mist · Fog Farm
 
@@ -157,6 +193,8 @@ Dr Shortcut is seen only in EP21 (and in EP27 and EP28 of the season plan). In t
 - **Teamwork:** Pip runs the cold-can test. Momo follows the "ghost" to the cave. Basil hauls the plates up the hill.
 - **Courage:** Momo walks into the mist towards the shape.
 - **Ending:** The salamander slides back into a full pool.
+- **How Dr Shortcut loses:** The unwrapped plates drip on his head all the way down the hill, and the farmers hand back his wrapping.
+- **What he does instead of reflecting:** He blames the pets for "wasting" his plastic.
 
 ## EP11 · Soggy Sam · After the Flood
 
@@ -170,6 +208,8 @@ Dr Shortcut is seen only in EP21 (and in EP27 and EP28 of the season plan). In t
 - **Teamwork:** Pip times the cloths. Momo finds the calf. Basil drags the tarps away.
 - **Courage:** Basil wades into the mud to hold the calf's head up.
 - **Ending:** The buffalo and calf walk to the hillside, and the garden is dry before the rain.
+- **How Dr Shortcut loses:** His boots stay in the mud. The tarps become a dry path for the buffalo, and he walks home in his socks.
+- **What he does instead of reflecting:** He starts planning traps for the buddies instead of checking his tarps.
 
 ## EP12 · Cloud-Snatcher · The Sky Bottle
 
@@ -183,6 +223,8 @@ Dr Shortcut is seen only in EP21 (and in EP27 and EP28 of the season plan). In t
 - **Teamwork:** Pip builds the model. Momo sees the "dragon" only appears where the glass is cool. Basil climbs the dome to open the panels.
 - **Courage:** Basil climbs the high glass roof although he has said he is afraid of the dragon.
 - **Ending:** Clouds gather over the hills and the first rain falls.
+- **How Dr Shortcut loses:** The first rain falls on him. The dome's glass is taken away to build a greenhouse.
+- **What he does instead of reflecting:** He vows to stop "those three" before they reach his next project.
 
 ## EP13 · Litterbug Lou · Litter Tide
 
@@ -196,6 +238,8 @@ Dr Shortcut is seen only in EP21 (and in EP27 and EP28 of the season plan). In t
 - **Teamwork:** Pip counts and sorts the litter. Momo tracks the drone. Basil swims out to the lizard.
 - **Courage:** Basil swims towards the "monster" in the dark.
 - **Ending:** The lizard basks on a clean bank, and the drone now carries the litter to recycling.
+- **How Dr Shortcut loses:** The re-routed drone delivers all the litter to his lab door, sorted. He has to recycle it himself.
+- **What he does instead of reflecting:** He builds a drone to follow the buddies.
 
 ## EP14 · Patch · Wilt (part 1)
 
@@ -209,6 +253,8 @@ Dr Shortcut is seen only in EP21 (and in EP27 and EP28 of the season plan). In t
 - **Teamwork:** Pip runs the coloured-water test. Momo finds the bore holes. Basil lifts Patch out.
 - **Courage:** Momo climbs inside the hollow trunk.
 - **Ending:** The leaves lift. Patch is wrapped in a leaf. It spins a cocoon overnight.
+- **How Dr Shortcut loses:** The garden bans his "living patch".
+- **What he does instead of reflecting:** He says the grub was fine until the pets moved it, and records a message for it.
 
 ## EP15 · Patch · Starve (part 2)
 
@@ -222,6 +268,8 @@ Dr Shortcut is seen only in EP21 (and in EP27 and EP28 of the season plan). In t
 - **Teamwork:** Pip draws the two tubes. Momo finds the hidden lure. Basil props the trunk.
 - **Courage:** Pip disagrees out loud with the recorded voice of the famous scientist.
 - **Ending:** The tree stands. Patch feeds on the weeds.
+- **How Dr Shortcut loses:** His recorded voice saying the tree has "plenty to spare" is played to the whole garden. The visitors boo.
+- **What he does instead of reflecting:** "Next time I will deal with them myself."
 
 ## EP16 · Smog-Hog · Haze Day
 
@@ -235,6 +283,8 @@ Dr Shortcut is seen only in EP21 (and in EP27 and EP28 of the season plan). In t
 - **Teamwork:** Pip explains the path of air on a diagram. Momo finds why the hog rolls: its wallow was filled in. Basil digs the new wallow.
 - **Courage:** Momo walks into the thick haze to guide the hog out.
 - **Ending:** The air clears and the race is run.
+- **How Dr Shortcut loses:** Nobody buys Pure-O. The hog's new wallow is dug where his stall stood, and the cans fizz flat.
+- **What he does instead of reflecting:** He blames the pets for his empty cash box.
 
 ## EP17 · Huff · Breath Panic
 
@@ -248,6 +298,8 @@ Dr Shortcut is seen only in EP21 (and in EP27 and EP28 of the season plan). In t
 - **Teamwork:** Pip reads out the table. Momo notices the toad swells when people shout. Basil opens the high windows.
 - **Courage:** Pip takes the microphone in front of the whole hall.
 - **Ending:** The concert continues with the toad in the front row.
+- **How Dr Shortcut loses:** His Breath-Bags deflate with a rude noise in the middle of his speech. The hall laughs.
+- **What he does instead of reflecting:** He leaves red-faced and writes "They made me a joke" on the board.
 
 ## EP18 · Gill-Bert · The Draining Pond
 
@@ -261,6 +313,8 @@ Dr Shortcut is seen only in EP21 (and in EP27 and EP28 of the season plan). In t
 - **Teamwork:** Pip explains gills. Momo finds the drain valve. Basil carries the fish in buckets.
 - **Courage:** Momo dives into the muddy water to reach the valve.
 - **Ending:** The fish swim, and the mudskippers go back to the bank.
+- **How Dr Shortcut loses:** The farmer asks him to carry the buckets to the new pond, since walking there is so easy. He slips into the mud.
+- **What he does instead of reflecting:** A mudskipper sits on his head. He still says the fish could have walked.
 
 ## EP19 · Clot-Bot · The Blocked Loop
 
@@ -274,6 +328,8 @@ Dr Shortcut is seen only in EP21 (and in EP27 and EP28 of the season plan). In t
 - **Teamwork:** Pip draws the two loops. Momo calms the python. Basil directs the traffic.
 - **Courage:** Momo strokes the python's head while it coughs up the truck.
 - **Ending:** The traffic flows. The python is taken to the forest.
+- **How Dr Shortcut loses:** The python returns his truck, covered in slime. He is given the towing bill.
+- **What he does instead of reflecting:** He says the pets blocked the road, not the snake and not his short cut.
 
 ## EP20 · Pump-King · Tree-Hearts
 
@@ -287,6 +343,8 @@ Dr Shortcut is seen only in EP21 (and in EP27 and EP28 of the season plan). In t
 - **Teamwork:** Pip makes the comparison table. Momo finds the cicadas' flooded burrows. Basil pulls out the pumps.
 - **Courage:** Basil works under the leaning tree.
 - **Ending:** The soil dries, the cicadas return to it, and the avenue is quiet.
+- **How Dr Shortcut loses:** The pumps spray him as they come out, and the coffee shop sends him the bill for the props.
+- **What he does instead of reflecting:** He tells a reporter the pets are "a danger to science".
 
 ## EP21 · Sit-Down Sid · The Glow on Pulau Pintas
 
@@ -300,6 +358,8 @@ Dr Shortcut is seen only in EP21 (and in EP27 and EP28 of the season plan). In t
 - **Teamwork:** Pip takes the pulse and breathing counts. Momo goes ahead to find the glow. Basil persuades Sid to move by walking beside him.
 - **Courage:** All three stand between Dr Shortcut's sprayer and the mangrove.
 - **Ending:** The islanders watch the fireflies, and Dr Shortcut leaves in a hurry.
+- **How Dr Shortcut loses:** The fireflies settle on his coat and he glows. The islanders laugh, and his sprayer is taken away.
+- **What he does instead of reflecting:** Face to face for the first time, he says "Science is about speed." Pip answers quietly, "Science is about checking." He leaves shouting that it is the pets' fault.
 
 ## EP22 · Near-Miss · Hatchery Blackout
 
@@ -313,6 +373,8 @@ Dr Shortcut is seen only in EP21 (and in EP27 and EP28 of the season plan). In t
 - **Teamwork:** Pip tests each section. Momo follows the eyes to the kits. Basil crawls through the roof space.
 - **Courage:** Basil crawls into the dark roof towards the eyes.
 - **Ending:** The incubators warm, and the first chick hatches.
+- **How Dr Shortcut loses:** The bird park confiscates his Gap-Gun and hands him the repair bill. The civet steals his sandwich.
+- **What he does instead of reflecting:** He stops building tools for the island and builds only against the buddies.
 
 ## EP23 · Shiny · Port Freeze
 
@@ -326,6 +388,8 @@ Dr Shortcut is seen only in EP21 (and in EP27 and EP28 of the season plan). In t
 - **Teamwork:** Pip tests and sorts. Momo finds the crab's hoard. Basil makes the trade.
 - **Courage:** Basil reaches between the crab's claws.
 - **Ending:** The cranes work, and the crab decorates its den.
+- **How Dr Shortcut loses:** The port returns a crate of his chrome plastic. The crab pinches the shiny lightning badge off his coat.
+- **What he does instead of reflecting:** He wants the badge back more than he wants to know why the parts failed.
 - **Teacher's ruling:** Graphite may be mentioned in passing only.
 
 ## EP24 · Scribble · Leaf-Spot
@@ -340,6 +404,8 @@ Dr Shortcut is seen only in EP21 (and in EP27 and EP28 of the season plan). In t
 - **Teamwork:** Pip draws. Momo finds the one clean diagram under the slime. Basil does the wiring.
 - **Courage:** Pip corrects the nursery manager's own drawing.
 - **Ending:** The air clears, and the snail's trails are kept as art on one wall.
+- **How Dr Shortcut loses:** The nursery hangs his doodle diagrams on the wall under a sign: "Please do not wire from these".
+- **What he does instead of reflecting:** He is furious about the sign and says nothing about the mould.
 
 ## EP25 · Stack-Attack · Mega-Beam
 
@@ -353,6 +419,8 @@ Dr Shortcut is seen only in EP21 (and in EP27 and EP28 of the season plan). In t
 - **Teamwork:** Pip tests the small circuit. Momo turns the hatchlings round. Basil unstacks the hot batteries.
 - **Courage:** Basil handles the hot tower.
 - **Ending:** The hatchlings reach the sea, and the moths drift away.
+- **How Dr Shortcut loses:** The beam goes dark just as he switches it on for the press. The moths settle on his white coat.
+- **What he does instead of reflecting:** In front of the cameras he blames "three meddling pets".
 
 ## EP26 · Dimmer · Dim Farm
 
@@ -366,3 +434,5 @@ Dr Shortcut is seen only in EP21 (and in EP27 and EP28 of the season plan). In t
 - **Teamwork:** Pip plans the rewiring. Momo finds Dimmer. Basil swaps the wires.
 - **Courage:** Momo reaches into the dark duct to bring Dimmer out.
 - **Ending:** Every row is bright, and Dimmer sleeps in the dark corner.
+- **How Dr Shortcut loses:** In his own lab one bulb blows and the whole chain goes out. The only light left is the news on his screen, showing the buddies.
+- **What he does instead of reflecting:** "No more gadgets. Next time I go myself." This leads into the season finale.
