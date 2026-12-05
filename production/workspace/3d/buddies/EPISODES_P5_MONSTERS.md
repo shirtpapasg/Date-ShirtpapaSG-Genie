@@ -15,7 +15,7 @@ Written 5 Dec 2026 for the teacher's check. Status: PROPOSAL. Companion files: `
 | 12:00 | The rescue | The monster is helped, not beaten. The danger ends just in time |
 | 13:30 | Wrap-up | The concept is said once more, the monster is safe in a better place, and Dr Shortcut's shortcut is undone |
 | 13:50 | The win | The buddies' victory moment: the people cheer, the three do their team cheer, the MISSION COMPLETE stamp lands, and the season scoreboard ticks up (Buddies 1, Dr Shortcut 0, and so on) |
-| 14:15 | The defeat | Dr Shortcut is beaten in public by his own shortcut, with the buddies and the crowd watching. He blames the buddies and does not reflect |
+| 14:15 | The defeat | The showdown: Dr Shortcut is there in person, and the buddies beat him themselves, in public, using the episode's science. He blames the buddies and does not reflect |
 
 ## The buddies in every episode
 
@@ -27,7 +27,7 @@ Written 5 Dec 2026 for the teacher's check. Status: PROPOSAL. Companion files: `
 ## Winning and losing must be clear in every episode
 
 - **The buddies win, and it is shown as a win.** There is one clear moment when the danger ends because of what they did. The people who doubted them cheer, and the scoreboard goes up by one.
-- **Dr Shortcut is defeated, and he knows it.** He is there to see it, or he watches it on his screen. He loses in front of the same people he was showing off to.
+- **The buddies defeat Dr Shortcut directly, and he knows it.** He is there in person at the end of every episode. The buddies challenge him, out-test him or turn his own gadget on him, in front of the same people he was showing off to.
 - **The two are tied together.** The same test that saves the monster is the one that proves him wrong.
 - **The scoreboard runs all season,** so viewers come back to see the next score: 26 to 0 by the end of P5.
 
@@ -35,7 +35,7 @@ Written 5 Dec 2026 for the teacher's check. Status: PROPOSAL. Companion files: `
 
 Dr Shortcut is a real scientist with one fault: he will not check his own work. Every episode ends with a short scene of him.
 
-- **He loses every time, in public.** The punishment is always the natural result of his own shortcut: his gadget turns on him, he pays for the damage, or people laugh. Nobody hurts him.
+- **He loses every time, in public, to the buddies.** They beat him by out-testing him, trapping him or turning his own gadget on him. He ends up soaked, stuck, banned or laughed at, but never injured.
 - **The buddies prove him wrong with a test.** He sees the proof and looks at it for a moment.
 - **Then his pride wins.** He never asks "what did I get wrong?". He says, "It would have worked if those pets had not interfered."
 - **His hate grows in four steps:**
@@ -45,10 +45,10 @@ Dr Shortcut is a real scientist with one fault: he will not check his own work. 
 | 1 to 7 | Annoyed | Calls it luck. Keeps a tally on his lab board and rubs it out |
 | 8 to 13 | Obsessed | Pins up the buddies' photo, opens "The Pet Problem" file, has them followed |
 | 14 to 20 | Targeting them | Speaks against them by recording, then to reporters. His gadgets are now aimed at the buddies |
-| 21 to 26 | Open war | Meets them face to face, blames them on camera, and decides to act in person |
+| 21 to 26 | Open war | Comes for the buddies themselves, blames them on camera, and gives up gadgets to fight them in person |
 
 - **The seed of his change:** in a few episodes (7, 21, 26) he almost looks at his own mistake, then turns away. This pays off when he turns good at the end of P6.
-- He meets the buddies face to face only from EP21. Before that he is seen in his lab, at the edge of the scene, or on a screen.
+- He is present for the showdown at the end of every episode. From EP21 he comes for the buddies themselves.
 
 ---
 
@@ -64,7 +64,7 @@ Dr Shortcut is a real scientist with one fault: he will not check his own work. 
 - **Teamwork:** Pip counts and keeps the tally. Momo spots that the fawn's ear marking matches one doe. Basil carries the fawn across the stream.
 - **Courage:** Pip walks up to the glowing stag alone and finds it is only an old deer dusted with lamp powder.
 - **Ending:** The stag leads the herd over the hill together. The lamps go dark.
-- **How Dr Shortcut loses:** The lamps shut down in a chain and the last one bursts, covering him in glowing powder. The whole herd follows the glowing man down the hill.
+- **How the buddies defeat Dr Shortcut:** He arrives to switch the lamps back on. Momo draws him across the stream, Basil pulls the master plug, and Pip turns the last lamp on him. It bursts and covers him in glowing powder, and the whole herd follows the glowing man down the hill while the islanders cheer.
 - **What he does instead of reflecting:** "A lucky guess by three pets." He writes "Pets 1" on his lab board, then rubs it out.
 
 ## EP2 · Myth-Maker · The Whispering Hall
@@ -79,7 +79,7 @@ Dr Shortcut is a real scientist with one fault: he will not check his own work. 
 - **Teamwork:** Momo follows the whispers to the roof beams. Pip checks each panel against the model. Basil climbs the display to reach the skylight catch.
 - **Courage:** Momo goes alone into the dark hall towards the voices.
 - **Ending:** The birds leave at sunrise as the first pupils walk in.
-- **How Dr Shortcut loses:** The mynahs fly to his window and repeat the correct line all night. He cannot sleep.
+- **How the buddies defeat Dr Shortcut:** He comes at dawn to restart the projector. In front of the arriving school Pip asks him to fit the model together in his order. It will not fit. On Momo's signal the mynahs circle him repeating the correct line, and he runs out.
 - **What he does instead of reflecting:** He says the pets ruined a perfectly quick exhibit. He does not ask why his recording was wrong.
 - **Note for the teacher:** This topic is told only through the exhibit model, with no characters or bodies shown.
 
@@ -95,7 +95,7 @@ Dr Shortcut is a real scientist with one fault: he will not check his own work. 
 - **Teamwork:** Pip draws the flower and labels the parts so they know where the pollen goes. Momo finds out why the queen came, by tracking the cart wheels to the old nest. Basil carries the fruit bait in front of the swarm.
 - **Courage:** Basil walks slowly, without running, with the queen flying just behind him.
 - **Ending:** The first small green fruits are seen. The queen settles in her new tree.
-- **How Dr Shortcut loses:** The returning bees settle in his cart. He has to leave it and walk the long way round.
+- **How the buddies defeat Dr Shortcut:** He returns with his smoker. Pip challenges him: his flower, dusted anywhere, against theirs. Only theirs sets fruit. Basil then leads the queen's fruit trail straight past his cart, and he runs, leaving the cart to the bees.
 - **What he does instead of reflecting:** "Those pets cost me my short cut." He never mentions the nest he smoked out.
 
 ## EP4 · Quick-Pick · The Durian Vampire
@@ -110,7 +110,7 @@ Dr Shortcut is a real scientist with one fault: he will not check his own work. 
 - **Teamwork:** Momo asks why the "picked" flowers still have a small green part. Pip compares a fresh flower with a three-day-old one in the notebook. Basil climbs to free the pups.
 - **Courage:** Basil admits he hung the nets, and climbs the tallest tree in the dark to undo them.
 - **Ending:** The two farmers shake hands under the trees as the bats feed.
-- **How Dr Shortcut loses:** Both farmers bring back every net and light and ask for their money. He pays.
+- **How the buddies defeat Dr Shortcut:** He is selling more nets. Pip shows both farmers the swelling ovary, and Basil drops a net from the tree over him. The farmers ask for their money back while he is still tangled.
 - **What he does instead of reflecting:** "The petals fell. I was right. The pets twisted it." He pins up the first photo of the buddies.
 
 ## EP5 · Plop · The Seed Route
@@ -125,7 +125,7 @@ Dr Shortcut is a real scientist with one fault: he will not check his own work. 
 - **Teamwork:** Pip sorts the fruits by their characteristics. Momo discovers which fruit Plop likes. Basil lays the trail from Plop's nose to the swamp.
 - **Courage:** Momo climbs onto Plop's back to wake it gently before the rain.
 - **Ending:** Plop is home in its swamp, with new seedlings sprouting along its path.
-- **How Dr Shortcut loses:** Plop's walk home goes straight through his camp and flattens his new road. Plop sits on his tent.
+- **How the buddies defeat Dr Shortcut:** He tries to drive Plop back with a horn. The buddies lay the fruit trail through his camp on purpose. Plop follows it, flattens his new road, and sits down on his tent with him inside.
 - **What he does instead of reflecting:** He opens a file named "The Pet Problem".
 
 ## EP6 · Sprout-Blaster · Seed-Sharing Day
@@ -140,7 +140,7 @@ Dr Shortcut is a real scientist with one fault: he will not check his own work. 
 - **Teamwork:** Pip sets up the fair test. Momo notices the creature is shivering, not angry. Basil turns the hot valve.
 - **Courage:** Basil, who loves heat, has to go right up to the scalding tank.
 - **Ending:** Seed-sharing day goes ahead, and the creature sleeps in the warm mud.
-- **How Dr Shortcut loses:** The cooled tank belches warm mud over his demonstration stage, in front of the seed-sharing crowd.
+- **How the buddies defeat Dr Shortcut:** He comes to restart the tank. Pip challenges him to a sprouting race in front of the crowd: his hot tank against Pip's dark cupboard. Pip's seeds sprout and his are cooked. Basil opens the valve and the tank empties its warm mud over his stage and over him.
 - **What he does instead of reflecting:** "My machine worked until they touched it."
 
 ## EP7 · Fast-Forward · Greenhouse Heatwave
@@ -155,7 +155,7 @@ Dr Shortcut is a real scientist with one fault: he will not check his own work. 
 - **Teamwork:** Pip puts the stage cards in order. Momo finds the lamp timer. Basil climbs the frame to open the roof vents.
 - **Courage:** Pip stays under the creaking glass to finish the count of flowers that can still be saved.
 - **Ending:** The remaining flowers are pollinated by hand, and the creature becomes the show's centrepiece.
-- **How Dr Shortcut loses:** At the show his "instant fruit" stand holds only dropped flowers. The judges walk past to the garden's display.
+- **How the buddies defeat Dr Shortcut:** At the show Pip lays out the stage cards and asks him to show one fruit from a flower that skipped a stage. He has none. Momo sets his lamp timer to off, his stand goes dark, and the judges give the ribbon to the flowers the buddies saved.
 - **What he does instead of reflecting:** He tears Pip's stage cards in half. Alone later, he tapes them together and looks at them, then throws them in a drawer.
 - **Teacher's ruling:** Spores stay out of this story.
 
@@ -171,7 +171,7 @@ Dr Shortcut is a real scientist with one fault: he will not check his own work. 
 - **Teamwork:** Pip measures the light under and outside the vine. Momo follows the vine to its one thick root. Basil holds the pod head still.
 - **Courage:** Momo crawls through the tangle to find the root.
 - **Ending:** The park's own plants recover, and the vine lives in its corner, trimmed every week.
-- **How Dr Shortcut loses:** The vine's last tendril drags his Seeder into the fenced corner. The park orders him to trim the vine every week.
+- **How the buddies defeat Dr Shortcut:** He comes to reseed. Momo lures the vine's last tendril to his Seeder. It grabs the machine and his coat, and Basil rolls vine, Seeder and scientist into the fenced corner. The park orders him to trim the vine every week.
 - **What he does instead of reflecting:** He sees the buddies' names on the park's thank-you board. From here he hates them openly.
 
 ## EP9 · Thermo-Tom · Seed Bank Thaw
@@ -186,7 +186,7 @@ Dr Shortcut is a real scientist with one fault: he will not check his own work. 
 - **Teamwork:** Pip reads the thermometer every minute. Momo finds what Tom is looking for: somewhere warm. Basil carries the warm stones.
 - **Courage:** Pip stays in the dripping cave to keep the readings going.
 - **Ending:** The door is shut, the ice refreezes, and Tom soaks in the spring.
-- **How Dr Shortcut loses:** The door is shut with him on the cold side. He waits, shivering, until the staff let him out.
+- **How the buddies defeat Dr Shortcut:** He comes back to prop the door open. In front of the seed bank staff Pip holds the thermometer in the ice: it stays at 0 °C, not climbing as he claimed. Momo leads Tom out past him, Tom sits on his trolley and melts its wheels, and the staff take away his key card.
 - **What he does instead of reflecting:** "They locked me in!" They did not. He shut it himself.
 
 ## EP10 · Mister Mist · Fog Farm
@@ -201,7 +201,7 @@ Dr Shortcut is a real scientist with one fault: he will not check his own work. 
 - **Teamwork:** Pip runs the cold-can test. Momo follows the "ghost" to the cave. Basil hauls the plates up the hill.
 - **Courage:** Momo walks into the mist towards the shape.
 - **Ending:** The salamander slides back into a full pool.
-- **How Dr Shortcut loses:** The unwrapped plates drip on his head all the way down the hill, and the farmers hand back his wrapping.
+- **How the buddies defeat Dr Shortcut:** He is re-wrapping the plates. Pip does the cold-can test with his own drink can and the farmers watch the drops form on the outside. Basil tips the full dew channel, and a night's water lands on him.
 - **What he does instead of reflecting:** He blames the pets for "wasting" his plastic.
 
 ## EP11 · Soggy Sam · After the Flood
@@ -216,7 +216,7 @@ Dr Shortcut is a real scientist with one fault: he will not check his own work. 
 - **Teamwork:** Pip times the cloths. Momo finds the calf. Basil drags the tarps away.
 - **Courage:** Basil wades into the mud to hold the calf's head up.
 - **Ending:** The buffalo and calf walk to the hillside, and the garden is dry before the rain.
-- **How Dr Shortcut loses:** His boots stay in the mud. The tarps become a dry path for the buffalo, and he walks home in his socks.
+- **How the buddies defeat Dr Shortcut:** He comes to peg the tarps down. Momo opens the fence to the wind, Basil pulls the pegs, and the tarp he is standing on sails off with him and drops him in the mud. Pip's three cloths hang dry behind him.
 - **What he does instead of reflecting:** He starts planning traps for the buddies instead of checking his tarps.
 
 ## EP12 · Cloud-Snatcher · The Sky Bottle
@@ -231,7 +231,7 @@ Dr Shortcut is a real scientist with one fault: he will not check his own work. 
 - **Teamwork:** Pip builds the model. Momo sees the "dragon" only appears where the glass is cool. Basil climbs the dome to open the panels.
 - **Courage:** Basil climbs the high glass roof although he has said he is afraid of the dragon.
 - **Ending:** Clouds gather over the hills and the first rain falls.
-- **How Dr Shortcut loses:** The first rain falls on him. The dome's glass is taken away to build a greenhouse.
+- **How the buddies defeat Dr Shortcut:** He stands under the dome telling the crowd no water is wasted. Basil opens the roof panels and all the condensed water pours down on him. Then the first rain falls, on everyone.
 - **What he does instead of reflecting:** He vows to stop "those three" before they reach his next project.
 
 ## EP13 · Litterbug Lou · Litter Tide
@@ -246,7 +246,7 @@ Dr Shortcut is a real scientist with one fault: he will not check his own work. 
 - **Teamwork:** Pip counts and sorts the litter. Momo tracks the drone. Basil swims out to the lizard.
 - **Courage:** Basil swims towards the "monster" in the dark.
 - **Ending:** The lizard basks on a clean bank, and the drone now carries the litter to recycling.
-- **How Dr Shortcut loses:** The re-routed drone delivers all the litter to his lab door, sorted. He has to recycle it himself.
+- **How the buddies defeat Dr Shortcut:** Momo re-sets the drone's route and Pip reads out the litter count at his press event. The drone arrives and unloads every bag at his feet, sorted. The reservoir staff make him recycle it himself.
 - **What he does instead of reflecting:** He builds a drone to follow the buddies.
 
 ## EP14 · Patch · Wilt (part 1)
@@ -261,7 +261,7 @@ Dr Shortcut is a real scientist with one fault: he will not check his own work. 
 - **Teamwork:** Pip runs the coloured-water test. Momo finds the bore holes. Basil lifts Patch out.
 - **Courage:** Momo climbs inside the hollow trunk.
 - **Ending:** The leaves lift. Patch is wrapped in a leaf. It spins a cocoon overnight.
-- **How Dr Shortcut loses:** The garden bans his "living patch".
+- **How the buddies defeat Dr Shortcut:** He comes to put Patch back. Pip repeats the coloured-water test for the garden staff and shows the blocked tubes. Momo hands the warden Patch's release tag with his lightning badge on it. He is banned from the garden and walked to the gate.
 - **What he does instead of reflecting:** He says the grub was fine until the pets moved it, and records a message for it.
 
 ## EP15 · Patch · Starve (part 2)
@@ -276,7 +276,7 @@ Dr Shortcut is a real scientist with one fault: he will not check his own work. 
 - **Teamwork:** Pip draws the two tubes. Momo finds the hidden lure. Basil props the trunk.
 - **Courage:** Pip disagrees out loud with the recorded voice of the famous scientist.
 - **Ending:** The tree stands. Patch feeds on the weeds.
-- **How Dr Shortcut loses:** His recorded voice saying the tree has "plenty to spare" is played to the whole garden. The visitors boo.
+- **How the buddies defeat Dr Shortcut:** He is there with a loudspeaker. Momo finds the lure and Basil slips it into his coat pocket. Patch climbs off the tree and onto him, and he runs out of the garden with the bug clinging to his back while the visitors cheer.
 - **What he does instead of reflecting:** "Next time I will deal with them myself."
 
 ## EP16 · Smog-Hog · Haze Day
@@ -291,7 +291,7 @@ Dr Shortcut is a real scientist with one fault: he will not check his own work. 
 - **Teamwork:** Pip explains the path of air on a diagram. Momo finds why the hog rolls: its wallow was filled in. Basil digs the new wallow.
 - **Courage:** Momo walks into the thick haze to guide the hog out.
 - **Ending:** The air clears and the race is run.
-- **How Dr Shortcut loses:** Nobody buys Pure-O. The hog's new wallow is dug where his stall stood, and the cans fizz flat.
+- **How the buddies defeat Dr Shortcut:** Pip challenges him to the Sports Day race: he breathes from a Pure-O can, Basil breathes the cleared air. Basil wins by half the track. Then the hog trots to its new wallow, which Basil dug where the Pure-O stall stood.
 - **What he does instead of reflecting:** He blames the pets for his empty cash box.
 
 ## EP17 · Huff · Breath Panic
@@ -306,7 +306,7 @@ Dr Shortcut is a real scientist with one fault: he will not check his own work. 
 - **Teamwork:** Pip reads out the table. Momo notices the toad swells when people shout. Basil opens the high windows.
 - **Courage:** Pip takes the microphone in front of the whole hall.
 - **Ending:** The concert continues with the toad in the front row.
-- **How Dr Shortcut loses:** His Breath-Bags deflate with a rude noise in the middle of his speech. The hall laughs.
+- **How the buddies defeat Dr Shortcut:** While Pip speaks at the microphone, Basil pops his Breath-Bags from the windows one by one. Fresh air rushes in, his banner blows down over his head, and the hall laughs.
 - **What he does instead of reflecting:** He leaves red-faced and writes "They made me a joke" on the board.
 
 ## EP18 · Gill-Bert · The Draining Pond
@@ -321,7 +321,7 @@ Dr Shortcut is a real scientist with one fault: he will not check his own work. 
 - **Teamwork:** Pip explains gills. Momo finds the drain valve. Basil carries the fish in buckets.
 - **Courage:** Momo dives into the muddy water to reach the valve.
 - **Ending:** The fish swim, and the mudskippers go back to the bank.
-- **How Dr Shortcut loses:** The farmer asks him to carry the buckets to the new pond, since walking there is so easy. He slips into the mud.
+- **How the buddies defeat Dr Shortcut:** He stands in the pond bed telling the farmer the fish are walking. Momo closes the drain and Basil opens the inlet. The water rises to his waist and the fish swim round him.
 - **What he does instead of reflecting:** A mudskipper sits on his head. He still says the fish could have walked.
 
 ## EP19 · Clot-Bot · The Blocked Loop
@@ -336,7 +336,7 @@ Dr Shortcut is a real scientist with one fault: he will not check his own work. 
 - **Teamwork:** Pip draws the two loops. Momo calms the python. Basil directs the traffic.
 - **Courage:** Momo strokes the python's head while it coughs up the truck.
 - **Ending:** The traffic flows. The python is taken to the forest.
-- **How Dr Shortcut loses:** The python returns his truck, covered in slime. He is given the towing bill.
+- **How the buddies defeat Dr Shortcut:** Pip shows the road chief the two-loop map beside his straight-line map. The traffic flows on Pip's. The python then coughs up his truck at his feet, and the chief takes away his road pass.
 - **What he does instead of reflecting:** He says the pets blocked the road, not the snake and not his short cut.
 
 ## EP20 · Pump-King · Tree-Hearts
@@ -351,7 +351,7 @@ Dr Shortcut is a real scientist with one fault: he will not check his own work. 
 - **Teamwork:** Pip makes the comparison table. Momo finds the cicadas' flooded burrows. Basil pulls out the pumps.
 - **Courage:** Basil works under the leaning tree.
 - **Ending:** The soil dries, the cicadas return to it, and the avenue is quiet.
-- **How Dr Shortcut loses:** The pumps spray him as they come out, and the coffee shop sends him the bill for the props.
+- **How the buddies defeat Dr Shortcut:** Basil pulls out the pumps and Momo turns the hoses away from the roots, towards his van. The water he forced into the trees fills it to the windows.
 - **What he does instead of reflecting:** He tells a reporter the pets are "a danger to science".
 
 ## EP21 · Sit-Down Sid · The Glow on Pulau Pintas
@@ -366,8 +366,8 @@ Dr Shortcut is a real scientist with one fault: he will not check his own work. 
 - **Teamwork:** Pip takes the pulse and breathing counts. Momo goes ahead to find the glow. Basil persuades Sid to move by walking beside him.
 - **Courage:** All three stand between Dr Shortcut's sprayer and the mangrove.
 - **Ending:** The islanders watch the fireflies, and Dr Shortcut leaves in a hurry.
-- **How Dr Shortcut loses:** The fireflies settle on his coat and he glows. The islanders laugh, and his sprayer is taken away.
-- **What he does instead of reflecting:** Face to face for the first time, he says "Science is about speed." Pip answers quietly, "Science is about checking." He leaves shouting that it is the pets' fault.
+- **How the buddies defeat Dr Shortcut:** The three stand between his sprayer and the mangrove. Basil cuts the hose, Momo opens her jar and the fireflies settle on his coat so that he glows, and Pip reads out the pulse counts that beat his claim. The islanders take the sprayer away.
+- **What he does instead of reflecting:** Nose to nose with Pip, he says "Science is about speed." Pip answers quietly, "Science is about checking." He leaves shouting that it is the pets' fault.
 
 ## EP22 · Near-Miss · Hatchery Blackout
 
@@ -381,7 +381,7 @@ Dr Shortcut is a real scientist with one fault: he will not check his own work. 
 - **Teamwork:** Pip tests each section. Momo follows the eyes to the kits. Basil crawls through the roof space.
 - **Courage:** Basil crawls into the dark roof towards the eyes.
 - **Ending:** The incubators warm, and the first chick hatches.
-- **How Dr Shortcut loses:** The bird park confiscates his Gap-Gun and hands him the repair bill. The civet steals his sandwich.
+- **How the buddies defeat Dr Shortcut:** He comes to "fix" it again. Pip wires his own Gap-Gun's lamp "near enough": it stays dark. Then Pip closes the circuit properly, the alarm bell rings, and the keepers arrive and confiscate the gun.
 - **What he does instead of reflecting:** He stops building tools for the island and builds only against the buddies.
 
 ## EP23 · Shiny · Port Freeze
@@ -396,7 +396,7 @@ Dr Shortcut is a real scientist with one fault: he will not check his own work. 
 - **Teamwork:** Pip tests and sorts. Momo finds the crab's hoard. Basil makes the trade.
 - **Courage:** Basil reaches between the crab's claws.
 - **Ending:** The cranes work, and the crab decorates its den.
-- **How Dr Shortcut loses:** The port returns a crate of his chrome plastic. The crab pinches the shiny lightning badge off his coat.
+- **How the buddies defeat Dr Shortcut:** Pip tests his chrome parts in front of the port chief and the bulb stays off. Basil shows the crab his shiny badge and his shiny trolley, and the crab takes both.
 - **What he does instead of reflecting:** He wants the badge back more than he wants to know why the parts failed.
 - **Teacher's ruling:** Graphite may be mentioned in passing only.
 
@@ -412,7 +412,7 @@ Dr Shortcut is a real scientist with one fault: he will not check his own work. 
 - **Teamwork:** Pip draws. Momo finds the one clean diagram under the slime. Basil does the wiring.
 - **Courage:** Pip corrects the nursery manager's own drawing.
 - **Ending:** The air clears, and the snail's trails are kept as art on one wall.
-- **How Dr Shortcut loses:** The nursery hangs his doodle diagrams on the wall under a sign: "Please do not wire from these".
+- **How the buddies defeat Dr Shortcut:** The buddies wire the fans from Pip's diagram. Momo turns the first fan towards his stack of doodles and they blow all over him. The manager puts them in the bin.
 - **What he does instead of reflecting:** He is furious about the sign and says nothing about the mould.
 
 ## EP25 · Stack-Attack · Mega-Beam
@@ -427,7 +427,7 @@ Dr Shortcut is a real scientist with one fault: he will not check his own work. 
 - **Teamwork:** Pip tests the small circuit. Momo turns the hatchlings round. Basil unstacks the hot batteries.
 - **Courage:** Basil handles the hot tower.
 - **Ending:** The hatchlings reach the sea, and the moths drift away.
-- **How Dr Shortcut loses:** The beam goes dark just as he switches it on for the press. The moths settle on his white coat.
+- **How the buddies defeat Dr Shortcut:** He calls the press to switch the beam on. The buddies have already unstacked the tower, so nothing happens. Pip then lights a small bulb correctly with two batteries, in front of the cameras, and Momo's lantern leads the moths onto his white coat.
 - **What he does instead of reflecting:** In front of the cameras he blames "three meddling pets".
 
 ## EP26 · Dimmer · Dim Farm
@@ -442,5 +442,5 @@ Dr Shortcut is a real scientist with one fault: he will not check his own work. 
 - **Teamwork:** Pip plans the rewiring. Momo finds Dimmer. Basil swaps the wires.
 - **Courage:** Momo reaches into the dark duct to bring Dimmer out.
 - **Ending:** Every row is bright, and Dimmer sleeps in the dark corner.
-- **How Dr Shortcut loses:** In his own lab one bulb blows and the whole chain goes out. The only light left is the news on his screen, showing the buddies.
+- **How the buddies defeat Dr Shortcut:** The buddies rewire the farm in parallel but leave his own display sign in series. In front of the buyers Basil unscrews one bulb: his whole sign goes dark and the farm stays bright.
 - **What he does instead of reflecting:** "No more gadgets. Next time I go myself." This leads into the season finale.
