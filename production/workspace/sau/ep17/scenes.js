@@ -419,8 +419,10 @@ S.lab = (() => { const s = scene("lab", "#e0fbfc", "#bde0fe"), st = xWhole(s);
   s.drop = el("g", {}, s.D); el("rect", xA({x: -30, y: -300, width: 60, height: 220, rx: 14, fill: "#e9ecef"}), s.drop); el("rect", xA({x: -44, y: -380, width: 88, height: 90, rx: 30, fill: "#e63946"}), s.drop);
   el("path", xA({d: "M-14 -80 L0 -20 L14 -80 Z", fill: "#e9ecef", "stroke-width": 5}), s.drop); s.dd = wRain(s.D, 18);
   s.clk = wClock(s.D, 100); s.day = chip(s.D, "1 day", "#3a0ca3", {fs: 44}); s.plink = xWord(s.D, "PLINK!", "#90e0ef", 90);
-  s.run = t => { const a = (w, f) => xW("news3", w, f), t0 = SC.lab.t0, tFo = a("for", .28) - .1, tTh = a("they#2", .7) - .1, tTn = a("then", .82) - .1;
+  s.run = t => { const a = (w, f) => xW("news3", w, f), t0 = SC.lab.t0, tFo = a("for", .28) - .1, tTh = ((TL.cues.news3 || {}).scientists !== undefined ? a("they") : a("they#2", .7)) - .1, tTn = a("then", .82) - .1;
     xVis(s.A, t < tFo); xVis(s.B, xIn(t, tFo, tTh)); xVis(s.C, xIn(t, tTh, tTn)); xVis(s.D, t >= tTn);
+    // a cut to a closer framing of the three boxes on "some" (the first one): the bench shots alone held 11.5 s (built 5 Dec)
+    const ZB = SHORT ? 1.12 : 1.28; tf(s.B, t >= a("some", .4) - .1 ? `translate(810 560) scale(${ZB}) translate(-810 -560)` : "");
     // A: tuns packed into boxes on the bench, the count
     const tp = a("packed", .1); s.boxesA.forEach((b, i) => { const k = Math.max(0, pop(t, tp + i * .18)); tf(b, `translate(${190 + i * 310} ${520}) scale(${.85 * k})`); });
     popAt(s.earth, 300, 120, t, t0 + .2); popAt(s.cnt, 1060, 140, t, a("nearly", .2) - .1);
@@ -428,7 +430,9 @@ S.lab = (() => { const s = scene("lab", "#e0fbfc", "#bde0fe"), st = xWhole(s);
     const W = [a("mars-like", .45), a("ultraviolet", .55), a("both", .62)]; s.bx.forEach((b, i) => { const lit = t >= W[i] - .1; tf(b, `translate(${330 + i * 430} 470) scale(${lit ? 1.05 : .95})`); op(b, lit ? 1 : .45); });
     tf(s.air, `translate(${330 + 10 * Math.sin(t * 2)} ${300 + 10 * Math.cos(t * 2)})`); op(s.air, ramp(t, W[0], W[0] + .3)); tf(s.uvB, "translate(760 300)"); set(s.uvB.firstChild, "stroke-dashoffset", -t * 80);
     [...s.uvB.children].forEach(e => set(e, "stroke-dashoffset", -t * 80)); op(s.uvB, ramp(t, W[1], W[1] + .3));
-    popAt(s.calB, SHORT ? 810 : 130, SHORT ? 150 : 230, t, a("twenty-eight", .35) - .1);
+    const zB = t >= a("some", .4) - .1;   // inside the closer framing the calendar keeps its place and size on screen
+    const CX = SHORT ? 810 : zB ? 40 : 130, CY = SHORT ? 150 : zB ? 830 : 230, ZC = zB ? ZB : 1, KC = zB && !SHORT ? .78 : 1;
+    popAt(s.calB, 810 + (CX - 810) / ZC, 560 + (CY - 560) / ZC, t, a("twenty-eight", .35) - .1, KC / ZC);
     // C: radiation: the dose climbs
     const kd = ramp(t, tTh + .3, tTh + 2); tf(s.needle, `rotate(${lerp(-80, 70, kd)})`); op(s.glow, .14 + .08 * Math.sin(t * 6));
     // D: water added; one day later some tuns uncurl and walk
@@ -517,6 +521,8 @@ S.textbook = (() => { const s = scene("textbook", "#caffbf", "#9bf6ff"), st = xW
   s.sunC = el("g", {}, s.C); el("circle", {r: 110, fill: "#ffe14d", stroke: INK, "stroke-width": 6}, s.sunC); s.wbC = wBear(s.C, {sd: 2});
   s.run = t => { const a = (w, f) => xW("sci1", w, f), t0 = SC.textbook.t0, tL = a("living#2", .45) - .1, tW = a("when", .7) - .1;
     xVis(s.A, t < tL); xVis(s.B, xIn(t, tL, tW)); xVis(s.C, t >= tW);
+    // a cut to a closer framing of the three needs on "need" (the card and the change/response cards together held 11 s; built 5 Dec)
+    tf(s.A, t >= a("need", .4) - .1 ? "translate(810 560) scale(1.22) translate(-810 -560)" : "");
     popAt(s.p3, 810, 110, t, a("primary", .12)); op(s.p3, on(t, a("primary", .12), tL, .2));
     s.need.forEach((g, i) => { const tt = a(["water", "food", "air"][i], .3 + i * .03); tf(g, `translate(${g.x} 520) scale(${Math.max(0, pop(t, tt - .1))})`); });
     tf(s.sunB, `translate(0 -20) rotate(${t * 12})`); const kc = ramp(t, a("respond", .55), a("respond", .55) + 1.2); s.wbB.tuck(kc * .55); s.wbB.walk(t * 4, 1 - kc); tf(s.wbB, "translate(0 120) scale(.62)");
@@ -553,14 +559,14 @@ S.adapt = (() => { const s = scene("adapt", "#d8f3dc", "#95d5b2"), st = xWhole(s
   s.cu = xCU(st, "basil", "#ffe8a3", "#f4a259", d => { const g = el("g", {transform: "translate(1250 420)"}, d); el("rect", {x: -420, y: -460, width: 840, height: 260, fill: "#d9cfb6", stroke: INK, "stroke-width": 6}, g);
     el("rect", {x: -420, y: -200, width: 840, height: 560, fill: "#000", opacity: .18}, g); el("rect", xA({x: 300, y: -200, width: 90, height: 560, fill: "#f4efe2"}), g);
     el("circle", {cx: -300, cy: -330, r: 70, fill: "#ffe14d", stroke: INK, "stroke-width": 5}, g); xT(g, -80, -300, "noon", 54, INK, {class: "", "text-anchor": "start"}); });
-  s.run = t => { const a = (w, f) => xW("sci2", w, f), a3 = (w, f) => xW("sci3", w, f), t0 = SC.adapt.t0, tWh = a("when", .3) - .1, tA = a("a#2", .8) - .1;
+  s.run = t => { const a = (w, f) => xW("sci2", w, f), a3 = (w, f) => xW("sci3", w, f), t0 = SC.adapt.t0, tWh = a("when", .3) - .1, tA = a("a", .8) - .1;   // "A water bear can't go far" (built 5 Dec: was "a#2", a hold of 11 s)
     const b3 = xSeg("basil3"), s3 = xSeg("sci3"), tD = s3 ? s3.t0 - .3 : 1e9;
     xVis(s.A, t < tWh); xVis(s.B, xIn(t, tWh, tA)); xVis(s.C, xIn(t, tA, tD)); xVis(s.D, t >= tD);
     popAt(s.p6, 810, 110, t, t0 + .2); op(s.p6, on(t, t0 + .2, tWh, .2));
     tf(s.wbA, `translate(520 620) scale(.7)`); s.wbA.walk(t * 4, 1); tf(s.tunA, `translate(1150 ${540 + 4 * Math.sin(t * 1.5)}) scale(.9)`); popAt(s.rA1, 500, 800, t, a("adaptations", .12)); popAt(s.rA2, 1150, 800, t, a("survive", .25));
     const W = [a("adapt", .6), a("move", .66), a("die", .72)]; s.arms.forEach((g, i) => { const k = Math.max(0, pop(t, W[i] - .1)); tf(g, `translate(${805 + g.d * 30} ${g.y}) scale(${k})`); });
     tf(s.dotB, `translate(${0} 0)`); op(s.dotB, 0);
-    tf(s.wbC, `translate(420 ${700}) scale(.42)`); const kt = ramp(t, a("survives", .95) - .3, a("tun#2", .99) + .3); s.wbC.tuck(kt); s.wbC.walk(t * 6, (1 - kt) * .9);
+    tf(s.wbC, `translate(420 ${700}) scale(.42)`); const kt = ramp(t, a("survives", .95) - .3, a("tun", .99) + .3); s.wbC.tuck(kt); s.wbC.walk(t * 6, (1 - kt) * .9);
     tf(s.dropC, `translate(1360 ${640 + 4 * Math.sin(t * 2)})`); set(s.gap, "stroke-dashoffset", -t * 20); popAt(s.far, 860, 600, t, a("far", .86)); op(s.far, t < a("survives", .95) - .2 ? 1 : 0); popAt(s.ok, 810, 160, t, a("survives", .95));
     xShow(s.bD, 520, 420, 200, "waving", t); tf(s.wbD, `translate(1020 400) scale(.3)`); s.wbD.walk(t * 4, .6); tf(s.tunD, `translate(1100 630) scale(.32)`);
     op(s.n1, ramp(t, a3("basil", .1), a3("basil", .1) + .3)); op(s.d1, ramp(t, a3("shade", .25), a3("shade", .25) + .3)); op(s.n2, ramp(t, a3("bear", .8), a3("bear", .8) + .3)); op(s.d2, ramp(t, a3("tun", .6), a3("tun", .6) + .3));
