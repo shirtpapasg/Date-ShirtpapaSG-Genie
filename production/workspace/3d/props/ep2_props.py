@@ -67,7 +67,7 @@ def repaint(mat, mode):
         for l in list(B.inputs[inp].links): nt.links.remove(l)
     B.inputs['Roughness'].default_value = 0.55; B.inputs['Metallic'].default_value = 0.0
     if mode == 'glass' or tex is None:
-        B.inputs['Base Color'].default_value = A.rgb('#DDF2FA') if mode == 'glass' else B.inputs['Base Color'].default_value
+        B.inputs['Base Color'].default_value = A.rgb('#DDF2FA') if mode == 'glass' else (A.rgb(mode[1]) if isinstance(mode, tuple) and mode[0] == 'flat' else B.inputs['Base Color'].default_value)
         if mode == 'glass': B.inputs['Alpha'].default_value = 0.3; B.inputs['Roughness'].default_value = 0.08
         return
     for l in list(B.inputs['Base Color'].links): nt.links.remove(l)
