@@ -43,3 +43,6 @@ The teacher gave these 13 rules on 2026-12-04 and asked for them to be added to 
 - The teacher pointed to a preschool 3D show as the guide for how big faces should be. Measured on its frames: in a group shot of three or four characters, each **head is about 30% of the frame height** (heads about 18-23% of the frame width).
 - So in the 3D scenes: **dialogue and group shots are framed so a buddy's head is about 30% of the frame height**; a single-buddy shot can go to about 40%. Wide shots that show a whole set are for establishing a place only, and are kept short.
 - Only the framing scale is taken from that show. Nothing else is copied (rule 13).
+
+## Heart
+Heart is voice only in the 3D episodes (teacher, 5 Dec 2026: "voice will do"). No 3D Heart and no flat Heart in 3D scenes.

@@ -1,7 +1,7 @@
 """Build Uncle Lim in 3D from clean shapes, following the teacher's paintings (ep2/ref/lim): stocky cartoon man, big round
 head, white bike helmet with green band and stripes, chin strap, round glasses, blue checked short-sleeved shirt with collar
 and buttons, olive trousers, brown shoes, iced kopi in his left hand. Every part is a separate smooth piece riding on a
-skeleton (hips, spine, head, arm/forearm L+R, leg L+R), so arms, legs and head move freely. Mouth has an 'Open' key.
+skeleton (hips, spine, head, arm/forearm L+R, leg/shin L+R), so arms, legs and head move freely. Mouth has an 'Open' key.
 1 unit tall, faces -Y, his left is +X.   Usage: python3 -I lim_build.py -- LIGHTS.blend OUT.blend OUT.jpg"""
 import bpy, sys, math, bmesh
 import numpy as np
@@ -98,9 +98,11 @@ for s, sd in ((1, "L"), (-1, "R")):
     capsule(f"Sleeve.{sd}", SH[s], SH[s].lerp(EL[s], 0.62), 0.045, 0.049, [SHIRT], round1=False, cap1=False)
     capsule(f"UpperArm.{sd}", SH[s].lerp(EL[s], 0.3), EL[s], 0.033, 0.031, [SKIN])
     capsule(f"Forearm.{sd}", EL[s], WR[s], 0.031, 0.026, [SKIN])
-    ball(f"Hand.{sd}", WR[s] + Vector((s * 0.002, -0.004, -0.030)), (0.021, 0.030, 0.036), [SKIN], 24, 12)
+    ball(f"Hand.{sd}", WR[s] + Vector((s * 0.002, -0.004, -0.028)), (0.019, 0.029, 0.031), [SKIN], 24, 12)
+    for fi, (fy, fl) in enumerate(((-0.0215, 0.027), (-0.0072, 0.033), (0.0072, 0.031), (0.0215, 0.024))):                 # four fingers
+        fb = WR[s] + Vector((s * 0.003, -0.004 + fy, -0.047)); capsule(f"Finger{fi + 1}.{sd}", fb, fb + Vector((s * 0.002, fy * 0.12, -fl)), 0.0068, 0.0060, [SKIN], subsurf=0)
     ball(f"Thumb.{sd}", WR[s] + Vector((-s * 0.006, -0.030, -0.020)), (0.010, 0.012, 0.017), [SKIN], 16, 8)
-    capsule(f"Leg.{sd}", HP[s], AN[s], 0.054, 0.045, [TROU], round1=False)
+    KN = HP[s].lerp(AN[s], 0.5); capsule(f"Leg.{sd}", HP[s], KN, 0.054, 0.050, [TROU]); capsule(f"Shin.{sd}", KN, AN[s], 0.050, 0.045, [TROU], round1=False)   # thigh and shin: he has knees
     ball(f"Shoe.{sd}", (AN[s].x, -0.026, 0.0), (0.047, 0.080, 0.066), [SHOE], 24, 12, keep=lambda c: c.z > -0.001)
     OBJ[f"Shoe.{sd}"].data.vertices.update()
 # ---- head
@@ -186,14 +188,15 @@ def bone(name, h, t, parent=None):
     b = ad.edit_bones.new(name); b.head = h; b.tail = t; b.parent = ad.edit_bones[parent] if parent else None; return b
 bone("hips", (0, 0, 0.44), (0, 0, 0.56)); bone("spine", (0, 0, 0.56), (0, 0, 0.79), "hips"); bone("head", (0, 0, 0.79), (0, 0, 0.96), "spine")
 for s, sd in ((1, "L"), (-1, "R")):
-    bone(f"arm.{sd}", SH[s], EL[s], "spine"); bone(f"forearm.{sd}", EL[s], WR[s], f"arm.{sd}"); bone(f"leg.{sd}", HP[s], AN[s], "hips")
+    bone(f"arm.{sd}", SH[s], EL[s], "spine"); bone(f"forearm.{sd}", EL[s], WR[s], f"arm.{sd}"); bone(f"leg.{sd}", HP[s], HP[s].lerp(AN[s], 0.5), "hips"); bone(f"shin.{sd}", HP[s].lerp(AN[s], 0.5), AN[s], f"leg.{sd}")
 bpy.ops.object.mode_set(mode='OBJECT'); bpy.context.view_layer.update()
 def owner(n):
     sd = n[-1] if n[-2:] in (".L", ".R") else ""
     if n.startswith(("Sleeve", "UpperArm")): return f"arm.{sd}"
-    if n.startswith(("Forearm", "Hand", "Thumb")): return f"forearm.{sd}"
+    if n.startswith(("Forearm", "Hand", "Thumb", "Finger")): return f"forearm.{sd}"
     if n.startswith("Kopi"): return "forearm.L"
-    if n.startswith(("Leg", "Shoe")): return f"leg.{sd}"
+    if n.startswith("Leg"): return f"leg.{sd}"
+    if n.startswith(("Shin", "Shoe")): return f"shin.{sd}"
     if n.startswith(("Head", "Ear", "Hair", "Nose", "Face", "Mouth", "Glasses", "Helmet", "Strap")): return "head"
     if n == "Pelvis": return "hips"
     return "spine"
@@ -213,7 +216,7 @@ for ang in (0, 40, 90, 180): shot(ang, 1.12, 0.5, 520, 800)
 def turn(bname, axis, deg):
     pb = rig.pose.bones[bname]; M = pb.matrix.copy(); h = M.translation.copy()
     pb.matrix = Matrix.Translation(h) @ Matrix.Rotation(math.radians(deg), 4, axis) @ Matrix.Translation(-h) @ M; bpy.context.view_layer.update()
-turn("arm.R", Y, 150); turn("forearm.R", Y, 25); turn("arm.L", Y, -12); turn("forearm.L", X, 35); turn("head", Y, -6); turn("leg.L", X, -14); turn("leg.R", X, 12); ko.value = 0.8
+turn("arm.R", Y, 150); turn("forearm.R", Y, 25); turn("arm.L", Y, -12); turn("forearm.L", X, 35); turn("head", Y, -6); turn("leg.L", X, -14); turn("shin.L", X, 18); turn("leg.R", X, 12); ko.value = 0.8
 shot(20, 1.12, 0.5, 620, 800); shot(0, 0.36, 0.875, 720, 800)
 sh = Image.new("RGB", (sum(i.width for i in ims), 800)); x = 0
 for i in ims: sh.paste(i, (x, 0)); x += i.width
