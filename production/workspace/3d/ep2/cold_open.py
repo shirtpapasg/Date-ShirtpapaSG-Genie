@@ -454,13 +454,23 @@ elif mode == 'plates':                                        # the set alone, o
         S.render.film_transparent = False; S.cycles.samples = int(a[2]) if len(a) > 2 else 48; S.frame_set(1); S.render.filepath = path; bpy.ops.render.render(write_still=True); print("PLATE", sh['n'], flush=True)
 elif mode == 'frames':                                        # the cast alone on a clear background (the set only catches their shadows and hides what is behind it)
     sh = next(s_ for s_ in SHOTS if s_['n'] == int(a[2])); S.cycles.samples = int(a[3]) if len(a) > 3 else 8; S.render.film_transparent = True; S.render.image_settings.color_mode = 'RGBA'
+    S.render.use_persistent_data = not os.environ.get('NOPERSIST')            # keep the set in memory between pictures: only the cast is rebuilt
     for o in S.objects:
         if o.type == 'MESH' and o not in CAST: o.is_shadow_catcher = True
     f0, f1 = int(round(sh['t0'] * FPS)) + 1, int(round(sh['t1'] * FPS))
     for fr in range(f0, f1 + 1, 2):
         path = os.path.join(outdir, f"f{fr:05d}.png")
         if os.path.exists(path): continue
-        t = (fr - 1) / FPS; pose(sh, t); S.frame_set(fr); S.render.filepath = path; bpy.ops.render.render(write_still=True); print("FRAME", fr, flush=True)
+        import time as _tm; _t0 = _tm.time(); t = (fr - 1) / FPS; pose(sh, t); _t1 = _tm.time(); S.frame_set(fr); _t2 = _tm.time(); S.render.filepath = path
+        # render only the part of the picture the cast (and their shadows) are in: the rest of a cast picture is clear anyway
+        from bpy_extras.object_utils import world_to_camera_view as w2c
+        bpy.context.view_layer.update(); uv = [w2c(S, cam, o.matrix_world @ Vector(c)) for o in CAST if o.type == 'MESH' and not o.hide_render for c in o.bound_box]
+        uv = [p for p in uv if p.z > 0]
+        if uv and not os.environ.get('NOBORDER'):
+            x0, x1, y0, y1 = min(p.x for p in uv), max(p.x for p in uv), min(p.y for p in uv), max(p.y for p in uv); mx = 0.10 + 0.25 * (x1 - x0); my = 0.06 + 0.15 * (y1 - y0)
+            S.render.use_border = True; S.render.use_crop_to_border = False
+            S.render.border_min_x, S.render.border_max_x, S.render.border_min_y, S.render.border_max_y = max(0.0, x0 - mx), min(1.0, x1 + mx), max(0.0, y0 - my * 1.6), min(1.0, y1 + my)
+        bpy.ops.render.render(write_still=True); print("FRAME", fr, "border %.2f-%.2f x %.2f-%.2f" % (S.render.border_min_x, S.render.border_max_x, S.render.border_min_y, S.render.border_max_y), "pose %.1fs frame_set %.1fs render %.1fs" % (_t1 - _t0, _t2 - _t1, _tm.time() - _t2), flush=True)
 elif mode == 'compose':                                       # plate + cast + flat overlays at a true 60 fps, with the published soundtrack untouched
     import subprocess
     out = a[2]; snd = os.environ.get("SOUND", "/home/user/render_scratch/ep2/sound/adventure_s1ep02_soundtrack.m4a"); END = SHOTS[-1]['t1']; shots = [s_ for s_ in SHOTS if not os.environ.get("ONLY") or str(s_['n']) in os.environ["ONLY"].split(",")]
