@@ -198,7 +198,7 @@ S.povTun = (() => { const s = scene("povTun", "#e9edc9", "#ccd5ae"), st = xWhole
     // A: first person; the legs pull in and the view curls in at the edges
     const kp = sc ? 0 : ramp(t, a("pull", .2), a("legs", .3) + .4); s.fA.runDrops(t, 1); pYouRun(s.meA, t, {amp: 0, tuck: kp}); s.irA.k(kp * .55); if (sc) s.fA.dry(ramp(t, t0, tCu));
     // B: the tuck (cut-out side view)
-    const kt = ramp(t, tTk0, tTk1); tf(s.wbB, `translate(800 ${820}) scale(.95)`); s.wbB.tuck(kt); s.wbB.walk(t * 4, (1 - kt) * .5); xWordRun(s.sq, 1340, 300, t, tTk0 + .3, 1.2, 6); popAt(s.cut, 400, 140, t, tCu + .2);
+    const kt = ramp(t, tTk0, tTk1); tf(s.wbB, `translate(800 ${820}) scale(.95)`); s.wbB.tuck(kt); s.wbB.walk(t * 4, (1 - kt) * .5); xWordRun(s.sq, SHORT ? 1080 : 1340, SHORT ? 420 : 300, t, tTk0 + .3, 1.2, 6); popAt(s.cut, 400, 140, t, tCu + .2);
     // C: the tun, still: body activity sinks almost to a stop
     tf(s.tunC, `translate(600 ${720}) scale(1.3)`); const ks = ramp(t, b("slows", .2), b("stop", .45) + .4); set(s.arc, "stroke-dashoffset", 472 * lerp(.25, .96, ks)); tf(s.ndl, `rotate(${lerp(-30, -84, ks)} 0 60)`);
     // D: the tun far below the dry shoots, waiting

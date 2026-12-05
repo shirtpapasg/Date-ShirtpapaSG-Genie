@@ -404,7 +404,7 @@ S.lab = (() => { const s = scene("lab", "#e0fbfc", "#bde0fe"), st = xWhole(s);
   s.A = el("g", {}, st); LAB(s.A); s.boxesA = [0, 1, 2, 3, 4].map(i => { const b = boxG(s.A, "tuns", "#8d99ae"); op(b.lab, 0); return b; });
   s.earth = el("g", {}, s.A); tf(wEarth(s.earth, 46), "translate(-150 0)"); xT(s.earth, 40, 18, "EARTH", 52, "#fff", {"text-anchor": "start"});
   s.cnt = el("g", {}, s.A); el("rect", xA({x: -330, y: -70, width: 660, height: 140, rx: 30, fill: "#1b1b3a", "stroke-width": 6}), s.cnt); s.cntT = xT(s.cnt, 0, 22, "nearly 6,000 tuns", 60, "#ffe14d");
-  s.B = el("g", {}, st); LAB(s.B); s.bx = [["MARS-LIKE AIR", "#e76f51"], ["UV LIGHT", "#7b2cbf"], ["BOTH", "#264653"]].map(([l, c]) => boxG(s.B, l, c));
+  s.B = el("g", {}, st); LAB(s.B); s.cuBg = el("rect", {x: -900, y: -1000, width: 3600, height: 3200, opacity: 0}, s.B); s.bx = [["MARS-LIKE AIR", "#e76f51"], ["UV LIGHT", "#7b2cbf"], ["BOTH", "#264653"]].map(([l, c]) => boxG(s.B, l, c));
   s.air = el("g", {}, s.B); for (let i = 0; i < 6; i++) el("circle", {cx: (i % 3) * 40 - 40, cy: Math.floor(i / 3) * 40, r: 12, fill: "#e76f51", opacity: .8}, s.air);
   s.uvB = el("g", {}, s.B); [0, 1, 2].forEach(i => el("path", {d: `M${-60 + i * 60} -120 L${-40 + i * 50} -20`, stroke: "#9d4edd", "stroke-width": 12, "stroke-dasharray": "24 14", "stroke-linecap": "round"}, s.uvB));
   s.calB = wCal(s.B, "DAYS", "28", 230);
@@ -422,7 +422,11 @@ S.lab = (() => { const s = scene("lab", "#e0fbfc", "#bde0fe"), st = xWhole(s);
   s.run = t => { const a = (w, f) => xW("news3", w, f), t0 = SC.lab.t0, tFo = a("for", .28) - .1, tTh = ((TL.cues.news3 || {}).scientists !== undefined ? a("they") : a("they#2", .7)) - .1, tTn = a("then", .82) - .1;
     xVis(s.A, t < tFo); xVis(s.B, xIn(t, tFo, tTh)); xVis(s.C, xIn(t, tTh, tTn)); xVis(s.D, t >= tTn);
     // a cut to a closer framing of the three boxes on "some" (the first one): the bench shots alone held 11.5 s (built 5 Dec)
-    const ZB = SHORT ? 1.12 : 1.28; tf(s.B, t >= a("some", .4) - .1 ? `translate(810 560) scale(${ZB}) translate(-810 -560)` : "");
+    const ZB = 1.28; tf(s.B, t >= a("some", .4) - .1 ? `translate(810 560) scale(${ZB}) translate(-810 -560)` : "");
+    // in a Short: a close-up of each box in turn, cut on "some" / "some" / "some" (the bench shots held 12 s there)
+    if (SHORT && t >= a("some", .4) - .1) { const fx = t < a("some#2", .5) - .1 ? 450 : t < a("some#3", .6) - .1 ? 810 : 1170; tf(s.B, `translate(810 560) scale(1.6) translate(${-fx + 20} -560)`); }
+    if (SHORT) { const cu = t >= a("some", .4) - .1 && t < tTh, f = t < a("some#2", .5) - .1 ? 0 : t < a("some#3", .6) - .1 ? 1 : 2;
+      [...s.bx, s.air, s.uvB].forEach((b, i) => set(b, "visibility", cu && (i < 3 ? i : i - 3) !== f ? "hidden" : "visible"));  op(s.cuBg, cu ? 1 : 0); set(s.cuBg, "fill", ["#ffd8cc", "#e4d4ff", "#cfe3e0"][f]); }   // a close-up backdrop in the box's colour
     // A: tuns packed into boxes on the bench, the count
     const tp = a("packed", .1); s.boxesA.forEach((b, i) => { const k = Math.max(0, pop(t, tp + i * .18)); tf(b, `translate(${190 + i * 310} ${520}) scale(${.85 * k})`); });
     popAt(s.earth, 300, 120, t, t0 + .2); popAt(s.cnt, 1060, 140, t, a("nearly", .2) - .1);
@@ -432,7 +436,7 @@ S.lab = (() => { const s = scene("lab", "#e0fbfc", "#bde0fe"), st = xWhole(s);
     [...s.uvB.children].forEach(e => set(e, "stroke-dashoffset", -t * 80)); op(s.uvB, ramp(t, W[1], W[1] + .3));
     const zB = t >= a("some", .4) - .1;   // inside the closer framing the calendar keeps its place and size on screen
     const CX = SHORT ? 810 : zB ? 40 : 130, CY = SHORT ? 150 : zB ? 830 : 230, ZC = zB ? ZB : 1, KC = zB && !SHORT ? .78 : 1;
-    popAt(s.calB, 810 + (CX - 810) / ZC, 560 + (CY - 560) / ZC, t, a("twenty-eight", .35) - .1, KC / ZC);
+    popAt(s.calB, 810 + (CX - 810) / ZC, 560 + (CY - 560) / ZC, t, a("twenty-eight", .35) - .1, KC / ZC); if (SHORT && zB) op(s.calB, 0);
     // C: radiation: the dose climbs
     const kd = ramp(t, tTh + .3, tTh + 2); tf(s.needle, `rotate(${lerp(-80, 70, kd)})`); op(s.glow, .14 + .08 * Math.sin(t * 6));
     // D: water added; one day later some tuns uncurl and walk
