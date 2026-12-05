@@ -1,6 +1,6 @@
 # Primary 5 monster episodes: detailed breakdown (proposal)
 
-Written 5 Dec 2026 for the teacher's check. Status: PROPOSAL. Companion files: `VILLAINS_AS_MONSTERS.md` (the short list) and `EPISODES_P6_MONSTERS.md`.
+Written 5 Dec 2026. Status: story breakdowns ACCEPTED by the teacher on 5 Dec 2026 ("yes these works"). Characters are still not drawn or modelled until each design is approved. Companion files: `VILLAINS_AS_MONSTERS.md` (the short list) and `EPISODES_P6_MONSTERS.md`.
 
 ## How every episode is built (10 to 15 minutes)
 

@@ -1,6 +1,6 @@
 # Primary 6 monster episodes: detailed breakdown (proposal)
 
-Written 5 Dec 2026 for the teacher's check. Status: PROPOSAL. Companion files: `VILLAINS_AS_MONSTERS.md` (the short list) and `EPISODES_P5_MONSTERS.md` (which also holds the 10 to 15 minute episode plan and the buddies' roles).
+Written 5 Dec 2026. Status: story breakdowns ACCEPTED by the teacher on 5 Dec 2026 ("yes these works"). Characters are still not drawn or modelled until each design is approved. Companion files: `VILLAINS_AS_MONSTERS.md` (the short list) and `EPISODES_P5_MONSTERS.md` (which also holds the 10 to 15 minute episode plan and the buddies' roles).
 
 In Primary 6 the mastermind is **Dr Hoax**, the TV "science celebrity". Where Dr Shortcut skips tests, Dr Hoax fakes them. Each episode has one of his hoax videos or products, and the buddies answer it with a real test.
 
