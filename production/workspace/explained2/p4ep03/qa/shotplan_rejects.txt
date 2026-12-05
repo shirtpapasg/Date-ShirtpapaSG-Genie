@@ -1,0 +1,2455 @@
+   0.00 basil with the card: pip head cut at 0
+   0.00 basil with the card: pip head cut at 0
+   0.00 basil with the card: pip head cut at 0
+   0.00 basil close-up: momo head cut at 0
+   6.30 momo with the sound-word: glitch head cut at 10.75
+   6.30 momo close-up: basil head cut at 6.5
+   6.30 momo close-up: card [803, 796, 1157, 970] cut at 6.5
+   6.30 momo close-up: sound-word SKRRRITCH! off its spot at 10.25
+   6.30 momo close-up: card [803, 796, 1157, 970] cut at 6.5
+   6.30 momo close-up: card [803, 796, 1157, 970] cut at 6.5
+   6.30 momo close-up: basil head cut at 6.5
+   6.30 momo close-up: card [803, 796, 1157, 970] cut at 6.5
+   6.30 momo close-up: sound-word SKRRRITCH! off its spot at 10.25
+   6.30 momo close-up: card [803, 796, 1157, 970] cut at 6.5
+   6.30 momo close-up: card [803, 796, 1157, 970] cut at 6.5
+   6.30 momo close-up: basil head cut at 6.5
+   6.30 momo close-up: card [803, 796, 1157, 970] cut at 6.5
+   6.30 momo close-up: sound-word SKRRRITCH! off its spot at 10.25
+   6.30 momo close-up: card [803, 796, 1157, 970] cut at 6.5
+   6.30 momo close-up: card [803, 796, 1157, 970] cut at 6.5
+   6.30 momo close-up: basil head cut at 6.5
+   6.30 momo close-up: basil head cut at 6.5
+   6.30 momo close-up: sound-word SKRRRITCH! off its spot at 10.25
+   6.30 momo close-up: basil head cut at 6.5
+   6.30 momo close-up: basil head cut at 6.5
+   6.30 momo close-up: basil head cut at 6.5
+   6.30 momo close-up: basil head cut at 6.5
+   6.30 momo close-up: sound-word SKRRRITCH! off its spot at 10.25
+   6.30 momo close-up: basil head cut at 6.5
+   6.30 momo close-up: basil head cut at 6.5
+   6.30 momo close-up: basil head cut at 6.5
+   6.30 momo close-up: basil head cut at 6.5
+   6.30 momo close-up: sound-word SKRRRITCH! off its spot at 10.25
+   6.30 momo close-up: basil head cut at 6.5
+   6.30 momo close-up: basil head cut at 6.5
+   6.30 momo medium: sound-word SKRRRITCH! off its spot at 10.25
+   6.30 momo medium: sound-word SKRRRITCH! off its spot at 10.25
+   6.30 momo medium: pip head cut at 6.5
+   6.30 momo medium: sound-word SKRRRITCH! off its spot at 10.25
+   6.30 momo medium: sound-word SKRRRITCH! off its spot at 10.25
+   6.30 momo medium: sound-word SKRRRITCH! off its spot at 10.25
+   6.30 momo medium: sound-word SKRRRITCH! off its spot at 10.25
+   6.30 momo medium: pip head cut at 6.5
+   6.30 momo medium: sound-word SKRRRITCH! off its spot at 10.25
+   6.30 momo medium: sound-word SKRRRITCH! off its spot at 10.25
+   6.30 momo medium: sound-word SKRRRITCH! off its spot at 10.25
+   6.30 momo medium: sound-word SKRRRITCH! off its spot at 10.25
+   6.30 momo medium: pip head cut at 6.5
+   6.30 momo medium: sound-word SKRRRITCH! off its spot at 10.25
+   6.30 momo medium: sound-word SKRRRITCH! off its spot at 10.25
+   6.30 momo medium-wide: pip head cut at 6.5
+   6.30 momo medium-wide: pip head cut at 6.5
+   6.30 momo medium-wide: pip head cut at 7.25
+   6.30 momo medium-wide: pip head cut at 6.5
+   6.30 momo medium-wide: pip head cut at 6.5
+   6.30 momo medium-wide: pip head cut at 6.5
+   6.30 momo medium-wide: pip head cut at 6.5
+   6.30 momo medium-wide: pip head cut at 7.25
+   6.30 momo medium-wide: pip head cut at 6.5
+   6.30 momo medium-wide: pip head cut at 6.5
+   6.30 momo medium-wide: pip head cut at 6.5
+   6.30 momo medium-wide: pip head cut at 6.5
+   6.30 momo medium-wide: pip head cut at 7.25
+   6.30 momo medium-wide: pip head cut at 6.5
+   6.30 momo medium-wide: pip head cut at 6.5
+   6.30 momo medium-wide: pip head cut at 7.25
+   6.30 momo medium-wide: pip head cut at 7.25
+  11.10 glitch with the card: card [803, 796, 1157, 970] cut at 11.25
+  11.10 glitch with the card: card [803, 796, 1157, 970] cut at 11.25
+  11.10 glitch with the sound-word: card [984, 114, 1376, 386] cut at 11.75
+  11.10 glitch with the sound-word: momo head cut at 11.25
+  11.10 glitch with the sound-word: momo head cut at 11.25
+  11.10 glitch close-up: card [803, 796, 1157, 970] cut at 11.25
+  11.10 glitch close-up: card [803, 796, 1157, 970] cut at 11.25
+  11.10 glitch close-up: card [803, 796, 1157, 970] cut at 11.25
+  11.10 glitch close-up: card [803, 796, 1157, 970] cut at 11.25
+  11.10 glitch close-up: card [803, 796, 1157, 970] cut at 11.25
+  11.10 glitch close-up: card [803, 796, 1157, 970] cut at 11.25
+  11.10 glitch close-up: card [803, 796, 1157, 970] cut at 11.25
+  11.10 glitch close-up: card [803, 796, 1157, 970] cut at 11.25
+  11.10 glitch close-up: card [803, 796, 1157, 970] cut at 11.25
+  11.10 glitch close-up: card [803, 796, 1157, 970] cut at 11.25
+  11.10 glitch close-up: card [803, 796, 1157, 970] cut at 11.25
+  11.10 glitch close-up: card [803, 796, 1157, 970] cut at 11.25
+  11.10 glitch close-up: card [803, 796, 1157, 970] cut at 11.25
+  11.10 glitch close-up: card [803, 796, 1157, 970] cut at 11.25
+  11.10 glitch close-up: card [803, 796, 1157, 970] cut at 11.25
+  17.30 glitch close-up: same as the shot before
+  17.30 glitch close-up: same as the shot before
+  17.30 glitch close-up: same as the shot before
+  17.30 glitch close-up: same as the shot before
+  17.30 glitch close-up: same as the shot before
+  17.30 glitch close-up: same as the shot before
+  17.30 glitch close-up: same as the shot before
+  17.30 glitch close-up: same as the shot before
+  17.30 glitch close-up: same as the shot before
+  17.30 glitch close-up: same as the shot before
+  17.30 glitch close-up: same as the shot before
+  17.30 glitch close-up: same as the shot before
+  17.30 glitch close-up: same as the shot before
+  17.30 glitch close-up: same as the shot before
+  17.30 glitch close-up: same as the shot before
+  17.30 glitch close-up: same as the shot before
+  17.30 glitch close-up: same as the shot before
+  17.30 glitch close-up: same as the shot before
+  17.30 glitch close-up: same as the shot before
+  17.30 glitch close-up: same as the shot before
+  17.30 glitch close-up: same as the shot before
+  17.30 glitch close-up: same as the shot before
+  17.30 glitch close-up: same as the shot before
+  17.30 glitch close-up: same as the shot before
+  17.30 glitch close-up: same as the shot before
+  17.30 glitch close-up: same as the shot before
+  17.30 glitch close-up: same as the shot before
+  17.30 glitch close-up: same as the shot before
+  17.30 glitch close-up: same as the shot before
+  17.30 glitch close-up: same as the shot before
+  17.30 glitch medium: same as the shot before
+  17.30 glitch medium: same as the shot before
+  17.30 glitch medium: same as the shot before
+  17.30 glitch medium: same as the shot before
+  17.30 glitch medium: same as the shot before
+  17.30 glitch medium: same as the shot before
+  17.30 glitch medium: same as the shot before
+  17.30 glitch medium: same as the shot before
+  17.30 glitch medium: same as the shot before
+  17.30 glitch medium: same as the shot before
+  17.30 glitch medium: same as the shot before
+  17.30 glitch medium: same as the shot before
+  17.30 glitch medium: same as the shot before
+  17.30 glitch medium: same as the shot before
+  17.30 glitch medium: same as the shot before
+  17.30 glitch medium-wide: momo head cut at 17.5
+  17.30 glitch medium-wide: momo head cut at 17.5
+  17.30 glitch medium-wide: momo head cut at 17.5
+  17.30 glitch medium-wide: momo head cut at 17.5
+  17.30 glitch medium-wide: momo head cut at 17.5
+  17.30 glitch medium-wide: momo head cut at 17.5
+  17.30 glitch medium-wide: momo head cut at 17.5
+  17.30 glitch medium-wide: momo head cut at 17.5
+  17.30 glitch medium-wide: momo head cut at 17.5
+  17.30 glitch medium-wide: momo head cut at 17.5
+  17.30 glitch medium-wide: momo head cut at 17.5
+  17.30 glitch medium-wide: momo head cut at 17.5
+  17.30 glitch medium-wide: momo head cut at 17.5
+  17.30 glitch medium-wide: momo head cut at 17.5
+  17.30 glitch medium-wide: momo head cut at 17.5
+  17.30 glitch medium-wide: card [996, 122, 1364, 378] cut at 17.5
+  17.30 glitch medium-wide: card [996, 122, 1364, 378] cut at 17.5
+  17.30 glitch medium-wide: card [996, 122, 1364, 378] cut at 17.5
+  17.30 glitch medium-wide: card [996, 122, 1364, 378] cut at 17.5
+  17.30 glitch medium-wide: card [996, 122, 1364, 378] cut at 17.5
+  17.30 glitch medium-wide: card [996, 122, 1364, 378] cut at 17.5
+  17.30 glitch medium-wide: card [996, 122, 1364, 378] cut at 17.5
+  17.30 glitch medium-wide: card [996, 122, 1364, 378] cut at 17.5
+  17.30 glitch medium-wide: card [996, 122, 1364, 378] cut at 17.5
+  17.30 glitch medium-wide: card [996, 122, 1364, 378] cut at 17.5
+  17.30 glitch medium-wide: card [996, 122, 1364, 378] cut at 17.5
+  17.30 glitch medium-wide: card [996, 122, 1364, 378] cut at 17.5
+  17.30 glitch medium-wide: card [996, 122, 1364, 378] cut at 17.5
+  17.30 glitch medium-wide: card [996, 122, 1364, 378] cut at 17.5
+  17.30 glitch medium-wide: card [996, 122, 1364, 378] cut at 17.5
+  17.30 two-shot glitch + pip: same as the shot before
+  17.30 two-shot glitch + pip: same as the shot before
+  17.30 two-shot glitch + pip: same as the shot before
+  17.30 two-shot glitch + basil: same as the shot before
+  17.30 two-shot glitch + basil: same as the shot before
+  17.30 two-shot glitch + basil: same as the shot before
+  21.77 momo with the card: basil head cut at 22
+  21.77 momo with the card: basil head cut at 22
+  21.77 momo with the card: basil head cut at 22
+  21.77 momo close-up: words [1466, 860, 1822, 900] cut at 22
+  21.77 momo close-up: words [1451, 902, 1818, 977] cut at 22
+  21.77 momo close-up: words [1466, 860, 1822, 900] cut at 22
+  24.17 glitch with the sound-word: basil head cut at 24.25
+  24.17 glitch with the sound-word: card [154, 668, 632, 904] cut at 24.25
+  24.17 glitch with the sound-word: card [154, 668, 632, 904] cut at 24.25
+  24.17 glitch close-up: glitch head out at 24.25
+  24.17 glitch close-up: glitch head out at 24.25
+  24.17 glitch close-up: glitch head out at 24.25
+  24.17 glitch close-up: glitch head out at 24.25
+  24.17 glitch close-up: glitch head out at 24.25
+  24.17 glitch close-up: glitch head out at 24.25
+  24.17 glitch close-up: glitch head out at 24.25
+  24.17 glitch close-up: glitch head out at 24.25
+  24.17 glitch close-up: glitch head out at 24.25
+  24.17 glitch close-up: glitch head out at 24.25
+  24.17 glitch close-up: pip face under the HUD at 24.25
+  24.17 glitch close-up: pip face under the HUD at 24.25
+  24.17 glitch close-up: pip face under the HUD at 24.25
+  24.17 glitch close-up: pip face under the HUD at 24.25
+  24.17 glitch close-up: pip face under the HUD at 24.25
+  24.17 glitch close-up: basil head cut at 24.25
+  24.17 glitch close-up: basil head cut at 24.25
+  24.17 glitch close-up: basil head cut at 24.25
+  24.17 glitch close-up: basil head cut at 24.25
+  24.17 glitch close-up: basil head cut at 24.25
+  24.17 glitch close-up: basil head cut at 24.25
+  24.17 glitch close-up: basil head cut at 24.25
+  24.17 glitch close-up: basil head cut at 24.25
+  24.17 glitch close-up: basil head cut at 24.25
+  24.17 glitch close-up: basil head cut at 24.25
+  24.17 glitch close-up: basil head cut at 24.25
+  24.17 glitch close-up: basil head cut at 24.25
+  24.17 glitch close-up: basil head cut at 24.25
+  24.17 glitch close-up: basil head cut at 24.25
+  24.17 glitch close-up: basil head cut at 24.25
+  24.17 glitch medium: basil head cut at 24.25
+  24.17 glitch medium: basil head cut at 24.25
+  24.17 glitch medium: basil head cut at 24.25
+  24.17 glitch medium: basil head cut at 24.25
+  24.17 glitch medium: basil head cut at 24.25
+  24.17 glitch medium: basil head cut at 24.25
+  24.17 glitch medium: basil head cut at 24.25
+  24.17 glitch medium: basil head cut at 24.25
+  24.17 glitch medium: basil head cut at 24.25
+  24.17 glitch medium: basil head cut at 24.25
+  24.17 glitch medium: basil head cut at 24.25
+  24.17 glitch medium: basil head cut at 24.25
+  24.17 glitch medium: basil head cut at 24.25
+  24.17 glitch medium: basil head cut at 24.25
+  24.17 glitch medium: basil head cut at 24.25
+  24.17 glitch medium-wide: card [154, 668, 632, 904] cut at 24.25
+  24.17 glitch medium-wide: card [154, 668, 632, 904] cut at 24.25
+  24.17 glitch medium-wide: card [154, 668, 632, 904] cut at 24.25
+  24.17 glitch medium-wide: card [154, 668, 632, 904] cut at 24.25
+  24.17 glitch medium-wide: card [154, 668, 632, 904] cut at 24.25
+  24.17 glitch medium-wide: card [154, 668, 632, 904] cut at 24.25
+  24.17 glitch medium-wide: card [154, 668, 632, 904] cut at 24.25
+  24.17 glitch medium-wide: card [154, 668, 632, 904] cut at 24.25
+  24.17 glitch medium-wide: card [154, 668, 632, 904] cut at 24.25
+  24.17 glitch medium-wide: card [154, 668, 632, 904] cut at 24.25
+  24.17 glitch medium-wide: card [154, 668, 632, 904] cut at 24.25
+  24.17 glitch medium-wide: card [154, 668, 632, 904] cut at 24.25
+  24.17 glitch medium-wide: card [154, 668, 632, 904] cut at 24.25
+  24.17 glitch medium-wide: card [154, 668, 632, 904] cut at 24.25
+  24.17 glitch medium-wide: card [154, 668, 632, 904] cut at 24.25
+  24.17 glitch medium-wide: card [154, 668, 632, 904] cut at 24.25
+  24.17 glitch medium-wide: card [154, 668, 632, 904] cut at 24.25
+  24.17 glitch medium-wide: card [154, 668, 632, 904] cut at 24.25
+  24.17 glitch medium-wide: card [154, 668, 632, 904] cut at 24.25
+  24.17 glitch medium-wide: card [154, 668, 632, 904] cut at 24.25
+  24.17 glitch medium-wide: card [154, 668, 632, 904] cut at 24.25
+  24.17 glitch medium-wide: card [154, 668, 632, 904] cut at 24.25
+  24.17 glitch medium-wide: card [154, 668, 632, 904] cut at 24.25
+  24.17 glitch medium-wide: card [154, 668, 632, 904] cut at 24.25
+  24.17 glitch medium-wide: card [154, 668, 632, 904] cut at 24.25
+  24.17 glitch medium-wide: card [154, 668, 632, 904] cut at 24.25
+  24.17 glitch medium-wide: card [154, 668, 632, 904] cut at 24.25
+  24.17 glitch medium-wide: card [154, 668, 632, 904] cut at 24.25
+  24.17 glitch medium-wide: card [154, 668, 632, 904] cut at 24.25
+  24.17 glitch medium-wide: card [154, 668, 632, 904] cut at 24.25
+  24.17 two-shot glitch + pip: basil head cut at 24.25
+  24.17 two-shot glitch + pip: basil head cut at 24.25
+  24.17 two-shot glitch + pip: basil head cut at 24.25
+  24.17 two-shot glitch + basil: card [154, 668, 632, 904] cut at 24.25
+  24.17 group: card [154, 668, 632, 904] cut at 24.25
+  24.17 group: card [154, 668, 632, 904] cut at 24.25
+  24.17 wide (closer): card [154, 668, 632, 904] cut at 24.25
+  24.17 wide (closer): glitch head out at 24.25
+  24.17 wide (closer): card [154, 668, 632, 904] cut at 24.25
+  24.17 wide (closer): glitch head out at 24.25
+  24.17 wide (closer): card [154, 668, 632, 904] cut at 24.25
+  24.17 wide (closer): card [154, 668, 632, 904] cut at 24.25
+  24.17 wide (closer): glitch head out at 24.25
+  24.17 wide (closer): card [154, 668, 632, 904] cut at 24.25
+  24.17 wide (closer): glitch head out at 24.25
+  24.17 wide (closer): card [154, 668, 632, 904] cut at 24.25
+  24.17 wide (closer): card [154, 668, 632, 904] cut at 24.25
+  24.17 wide (closer): glitch head out at 24.25
+  24.17 wide (closer): card [154, 668, 632, 904] cut at 24.25
+  24.17 wide (closer): glitch head out at 24.25
+  24.17 wide (closer): card [154, 668, 632, 904] cut at 24.25
+  24.17 wide (closer): glitch head out at 24.25
+  24.17 wide (closer): glitch head out at 24.25
+  24.17 wide (closer): card [154, 668, 632, 904] cut at 24.25
+  24.17 wide (closer): glitch head out at 24.25
+  24.17 wide (closer): card [154, 668, 632, 904] cut at 24.25
+  24.17 wide (closer): glitch head out at 24.25
+  24.17 wide (closer): glitch head out at 24.25
+  24.17 wide (closer): card [154, 668, 632, 904] cut at 24.25
+  24.17 wide (closer): glitch head out at 24.25
+  24.17 wide (closer): card [154, 668, 632, 904] cut at 24.25
+  24.17 wide (closer): glitch head out at 24.25
+  24.17 wide (closer): glitch head out at 24.25
+  24.17 wide (closer): card [154, 668, 632, 904] cut at 24.25
+  24.17 wide (closer): glitch head out at 24.25
+  24.17 wide (closer): card [154, 668, 632, 904] cut at 24.25
+  30.10 basil with the card: glitch head cut at 30.25
+  30.10 basil close-up: momo head cut at 30.25
+  37.86 with the card: pip head cut at 38
+  40.27 with the card: momo head cut at 40.5
+  40.27 with the card: momo head cut at 40.5
+  40.27 with the card: momo head cut at 40.5
+  40.27 wide (closer): momo head cut at 40.5
+  40.27 wide (closer): momo head cut at 40.5
+  40.27 wide (closer): momo head cut at 40.5
+  40.27 wide (closer): momo head cut at 40.5
+  40.27 wide (closer): momo head cut at 40.5
+  40.27 wide (closer): momo head cut at 40.5
+  40.27 wide (closer): momo head cut at 40.5
+  40.27 wide (closer): momo head cut at 40.5
+  40.27 wide (closer): momo head cut at 40.5
+  40.27 wide (closer): momo head cut at 40.5
+  40.27 wide (closer): momo head cut at 40.5
+  40.27 wide (closer): momo head cut at 40.5
+  40.27 wide (closer): momo head cut at 40.5
+  40.27 wide (closer): card [958, 24, 1147, 140] cut at 40.5
+  40.27 wide (closer): momo head cut at 40.5
+  40.27 wide (closer): momo head cut at 40.5
+  40.27 wide (closer): card [958, 24, 1147, 140] cut at 40.5
+  40.27 wide (closer): momo head cut at 40.5
+  40.27 wide (closer): card [958, 24, 1147, 140] cut at 40.5
+  40.27 wide (closer): momo head cut at 40.5
+  40.27 wide (closer): momo head cut at 40.5
+  40.27 wide (closer): momo head cut at 40.5
+  40.27 wide (closer): momo head cut at 40.5
+  40.27 wide (closer): card [958, 24, 1147, 140] cut at 40.5
+  40.27 wide (closer): momo head cut at 40.5
+  40.27 wide (closer): same as the shot before
+  46.13 basil with the card: momo head cut at 46.25
+  46.13 basil with the card: momo head cut at 46.25
+  49.66 momo close-up: words [443, 437, 677, 509] cut at 50.25
+  49.66 momo close-up: words [443, 437, 677, 509] cut at 50.25
+  49.66 momo close-up: pip head cut at 49.75
+  49.66 momo close-up: words [443, 437, 677, 509] cut at 50.25
+  49.66 momo close-up: words [443, 437, 677, 509] cut at 50.25
+  49.66 momo close-up: words [443, 437, 677, 509] cut at 50.25
+  49.66 momo close-up: words [443, 437, 677, 509] cut at 50.25
+  49.66 momo close-up: pip head cut at 49.75
+  49.66 momo close-up: words [443, 437, 677, 509] cut at 50.25
+  49.66 momo close-up: words [443, 437, 677, 509] cut at 50.25
+  49.66 momo close-up: words [443, 437, 677, 509] cut at 50.25
+  49.66 momo close-up: words [443, 437, 677, 509] cut at 50.25
+  49.66 momo close-up: pip head cut at 49.75
+  49.66 momo close-up: words [443, 437, 677, 509] cut at 50.25
+  49.66 momo close-up: words [443, 437, 677, 509] cut at 50.25
+  49.66 momo close-up: pip head cut at 49.75
+  49.66 momo close-up: pip head cut at 49.75
+  49.66 momo close-up: pip head cut at 50.25
+  49.66 momo close-up: pip head cut at 49.75
+  49.66 momo close-up: pip head cut at 49.75
+  49.66 momo close-up: pip head cut at 49.75
+  49.66 momo close-up: pip head cut at 49.75
+  49.66 momo close-up: pip head cut at 50.25
+  49.66 momo close-up: pip head cut at 49.75
+  49.66 momo close-up: pip head cut at 49.75
+  49.66 momo close-up: pip head cut at 49.75
+  49.66 momo close-up: pip head cut at 49.75
+  49.66 momo close-up: pip head cut at 50.25
+  49.66 momo close-up: pip head cut at 49.75
+  49.66 momo close-up: pip head cut at 49.75
+  49.66 momo medium: card [300, 110, 1620, 530] cut at 49.75
+  49.66 momo medium: card [300, 110, 1620, 530] cut at 49.75
+  49.66 momo medium: basil head cut at 49.75
+  49.66 momo medium: card [300, 110, 1620, 530] cut at 49.75
+  49.66 momo medium: card [300, 110, 1620, 530] cut at 49.75
+  49.66 momo medium: card [300, 110, 1620, 530] cut at 49.75
+  49.66 momo medium: card [300, 110, 1620, 530] cut at 49.75
+  49.66 momo medium: basil head cut at 49.75
+  49.66 momo medium: card [300, 110, 1620, 530] cut at 49.75
+  49.66 momo medium: card [300, 110, 1620, 530] cut at 49.75
+  49.66 momo medium: card [300, 110, 1620, 530] cut at 49.75
+  49.66 momo medium: card [300, 110, 1620, 530] cut at 49.75
+  49.66 momo medium: basil head cut at 49.75
+  49.66 momo medium: card [300, 110, 1620, 530] cut at 49.75
+  49.66 momo medium: card [300, 110, 1620, 530] cut at 49.75
+  49.66 momo medium-wide: basil head cut at 49.75
+  49.66 momo medium-wide: basil head cut at 49.75
+  49.66 momo medium-wide: basil head cut at 49.75
+  49.66 momo medium-wide: basil head cut at 49.75
+  49.66 momo medium-wide: basil head cut at 49.75
+  49.66 momo medium-wide: basil head cut at 49.75
+  49.66 momo medium-wide: basil head cut at 49.75
+  49.66 momo medium-wide: basil head cut at 49.75
+  49.66 momo medium-wide: basil head cut at 49.75
+  49.66 momo medium-wide: basil head cut at 49.75
+  49.66 momo medium-wide: basil head cut at 49.75
+  49.66 momo medium-wide: basil head cut at 49.75
+  49.66 momo medium-wide: basil head cut at 49.75
+  49.66 momo medium-wide: basil head cut at 49.75
+  49.66 momo medium-wide: basil head cut at 49.75
+  49.66 momo medium-wide: card [300, 110, 1620, 530] cut at 49.75
+  49.66 momo medium-wide: card [300, 110, 1620, 530] cut at 49.75
+  49.66 momo medium-wide: card [300, 110, 1620, 530] cut at 49.75
+  49.66 momo medium-wide: card [300, 110, 1620, 530] cut at 49.75
+  49.66 momo medium-wide: card [300, 110, 1620, 530] cut at 49.75
+  49.66 momo medium-wide: card [300, 110, 1620, 530] cut at 49.75
+  49.66 momo medium-wide: card [300, 110, 1620, 530] cut at 49.75
+  49.66 momo medium-wide: card [300, 110, 1620, 530] cut at 49.75
+  49.66 momo medium-wide: card [300, 110, 1620, 530] cut at 49.75
+  49.66 momo medium-wide: card [300, 110, 1620, 530] cut at 49.75
+  49.66 momo medium-wide: card [300, 110, 1620, 530] cut at 49.75
+  49.66 momo medium-wide: card [300, 110, 1620, 530] cut at 49.75
+  49.66 momo medium-wide: card [300, 110, 1620, 530] cut at 49.75
+  49.66 momo medium-wide: card [300, 110, 1620, 530] cut at 49.75
+  49.66 momo medium-wide: card [300, 110, 1620, 530] cut at 49.75
+  49.66 two-shot momo + pip: basil head cut at 49.75
+  49.66 two-shot momo + pip: basil head cut at 49.75
+  49.66 two-shot momo + pip: basil head cut at 49.75
+  49.66 two-shot momo + basil: card [300, 110, 1620, 530] cut at 49.75
+  53.67 pip with the card: momo head cut at 53.75
+  53.67 pip with the card: glitch head cut at 53.75
+  57.83 basil with the card: glitch head cut at 58
+  57.83 basil close-up: glitch head cut at 58
+  57.83 basil close-up: card [741, 102, 1131, 526] cut at 58
+  57.83 basil close-up: card [741, 102, 1131, 526] cut at 58
+  57.83 basil close-up: card [741, 102, 1131, 526] cut at 58
+  57.83 basil close-up: card [741, 102, 1131, 526] cut at 58
+  57.83 basil close-up: glitch head cut at 58
+  57.83 basil close-up: card [741, 102, 1131, 526] cut at 58
+  57.83 basil close-up: card [741, 102, 1131, 526] cut at 58
+  57.83 basil close-up: card [741, 102, 1131, 526] cut at 58
+  57.83 basil close-up: card [741, 102, 1131, 526] cut at 58
+  57.83 basil close-up: glitch head cut at 58
+  57.83 basil close-up: card [741, 102, 1131, 526] cut at 58
+  57.83 basil close-up: card [741, 102, 1131, 526] cut at 58
+  57.83 basil close-up: card [741, 102, 1131, 526] cut at 58
+  57.83 basil close-up: card [741, 102, 1131, 526] cut at 58
+  57.83 basil close-up: card [741, 102, 1131, 526] cut at 58
+  57.83 basil close-up: card [741, 102, 1131, 526] cut at 58
+  57.83 basil close-up: card [317, 102, 707, 526] cut at 58
+  57.83 basil close-up: card [741, 102, 1131, 526] cut at 58
+  57.83 basil close-up: card [741, 102, 1131, 526] cut at 58
+  57.83 basil close-up: card [741, 102, 1131, 526] cut at 58
+  57.83 basil close-up: card [741, 102, 1131, 526] cut at 58
+  57.83 basil close-up: card [317, 102, 707, 526] cut at 58
+  57.83 basil close-up: card [741, 102, 1131, 526] cut at 58
+  57.83 basil close-up: card [741, 102, 1131, 526] cut at 58
+  57.83 basil close-up: card [741, 102, 1131, 526] cut at 58
+  57.83 basil close-up: card [741, 102, 1131, 526] cut at 58
+  57.83 basil close-up: card [317, 102, 707, 526] cut at 58
+  57.83 basil close-up: card [741, 102, 1131, 526] cut at 58
+  57.83 basil close-up: card [741, 102, 1131, 526] cut at 58
+  57.83 basil medium: card [300, 110, 1620, 530] cut at 58
+  57.83 basil medium: card [300, 110, 1620, 530] cut at 58
+  57.83 basil medium: momo head cut at 58
+  57.83 basil medium: card [300, 110, 1620, 530] cut at 58
+  57.83 basil medium: card [300, 110, 1620, 530] cut at 58
+  57.83 basil medium: card [300, 110, 1620, 530] cut at 58
+  57.83 basil medium: card [300, 110, 1620, 530] cut at 58
+  57.83 basil medium: momo head cut at 58
+  57.83 basil medium: card [300, 110, 1620, 530] cut at 58
+  57.83 basil medium: card [300, 110, 1620, 530] cut at 58
+  57.83 basil medium: card [300, 110, 1620, 530] cut at 58
+  57.83 basil medium: card [300, 110, 1620, 530] cut at 58
+  57.83 basil medium: momo head cut at 58
+  57.83 basil medium: card [300, 110, 1620, 530] cut at 58
+  57.83 basil medium: card [300, 110, 1620, 530] cut at 58
+  57.83 basil medium-wide: momo head cut at 58
+  57.83 basil medium-wide: momo head cut at 58
+  57.83 basil medium-wide: glitch head cut at 58
+  57.83 basil medium-wide: momo head cut at 58
+  57.83 basil medium-wide: momo head cut at 58
+  57.83 basil medium-wide: momo head cut at 58
+  57.83 basil medium-wide: momo head cut at 58
+  57.83 basil medium-wide: glitch head cut at 58
+  57.83 basil medium-wide: momo head cut at 58
+  57.83 basil medium-wide: momo head cut at 58
+  57.83 basil medium-wide: momo head cut at 58
+  57.83 basil medium-wide: momo head cut at 58
+  57.83 basil medium-wide: glitch head cut at 58
+  57.83 basil medium-wide: momo head cut at 58
+  57.83 basil medium-wide: momo head cut at 58
+  57.83 basil medium-wide: card [300, 110, 1620, 530] cut at 58
+  57.83 basil medium-wide: card [300, 110, 1620, 530] cut at 58
+  57.83 basil medium-wide: glitch head cut at 58
+  57.83 basil medium-wide: card [300, 110, 1620, 530] cut at 58
+  57.83 basil medium-wide: card [300, 110, 1620, 530] cut at 58
+  57.83 basil medium-wide: card [300, 110, 1620, 530] cut at 58
+  57.83 basil medium-wide: card [300, 110, 1620, 530] cut at 58
+  57.83 basil medium-wide: glitch head cut at 58
+  57.83 basil medium-wide: card [300, 110, 1620, 530] cut at 58
+  57.83 basil medium-wide: card [300, 110, 1620, 530] cut at 58
+  57.83 basil medium-wide: card [300, 110, 1620, 530] cut at 58
+  57.83 basil medium-wide: card [300, 110, 1620, 530] cut at 58
+  57.83 basil medium-wide: glitch head cut at 58
+  57.83 basil medium-wide: card [300, 110, 1620, 530] cut at 58
+  57.83 basil medium-wide: card [300, 110, 1620, 530] cut at 58
+  57.83 two-shot basil + pip: card [741, 102, 1131, 526] cut at 58
+  57.83 two-shot basil + pip: card [741, 102, 1131, 526] cut at 58
+  57.83 two-shot basil + pip: card [300, 110, 1620, 530] cut at 58
+  57.83 two-shot basil + glitch: card [741, 102, 1131, 526] cut at 58
+  57.83 two-shot basil + glitch: card [741, 102, 1131, 526] cut at 58
+  57.83 two-shot basil + glitch: card [300, 110, 1620, 530] cut at 58
+  57.83 wide (closer): card [1141, 64, 1579, 540] cut at 58.25
+  57.83 wide (closer): basil head out at 58
+  57.83 wide (closer): same as the shot before
+  57.83 wide (closer): basil head out at 58
+  57.83 wide (closer): same as the shot before
+  62.07 basil close-up: glitch head cut at 62.25
+  62.07 basil close-up: words [903, 440, 1017, 510] cut at 62.25
+  62.07 basil close-up: words [447, 440, 673, 510] cut at 62.25
+  62.07 basil close-up: words [903, 440, 1017, 510] cut at 62.25
+  62.07 basil close-up: words [903, 440, 1017, 510] cut at 62.25
+  62.07 basil close-up: glitch head cut at 62.25
+  62.07 basil close-up: words [903, 440, 1017, 510] cut at 62.25
+  62.07 basil close-up: words [447, 440, 673, 510] cut at 62.25
+  62.07 basil close-up: words [903, 440, 1017, 510] cut at 62.25
+  62.07 basil close-up: words [903, 440, 1017, 510] cut at 62.25
+  62.07 basil close-up: glitch head cut at 62.25
+  62.07 basil close-up: words [903, 440, 1017, 510] cut at 62.25
+  62.07 basil close-up: words [447, 440, 673, 510] cut at 62.25
+  62.07 basil close-up: words [903, 440, 1017, 510] cut at 62.25
+  62.07 basil close-up: words [903, 440, 1017, 510] cut at 62.25
+  62.07 basil close-up: words [408, 384, 712, 454] cut at 62.25
+  62.07 basil close-up: words [792, 391, 1128, 452] cut at 62.25
+  62.07 basil close-up: words [408, 384, 712, 454] cut at 62.25
+  62.07 basil close-up: words [792, 391, 1128, 452] cut at 62.25
+  62.07 basil close-up: words [792, 391, 1128, 452] cut at 62.25
+  62.07 basil close-up: words [408, 384, 712, 454] cut at 62.25
+  62.07 basil close-up: words [792, 391, 1128, 452] cut at 62.25
+  62.07 basil close-up: words [408, 384, 712, 454] cut at 62.25
+  62.07 basil close-up: words [792, 391, 1128, 452] cut at 62.25
+  62.07 basil close-up: words [792, 391, 1128, 452] cut at 62.25
+  62.07 basil close-up: words [408, 384, 712, 454] cut at 62.25
+  62.07 basil close-up: words [792, 391, 1128, 452] cut at 62.25
+  62.07 basil close-up: words [408, 384, 712, 454] cut at 62.25
+  62.07 basil close-up: words [792, 391, 1128, 452] cut at 62.25
+  62.07 basil close-up: words [792, 391, 1128, 452] cut at 62.25
+  62.07 basil medium: card [300, 110, 1620, 530] cut at 62.25
+  62.07 basil medium: card [300, 110, 1620, 530] cut at 62.25
+  62.07 basil medium: momo head cut at 62.25
+  62.07 basil medium: card [300, 110, 1620, 530] cut at 62.25
+  62.07 basil medium: card [300, 110, 1620, 530] cut at 62.25
+  62.07 basil medium: card [300, 110, 1620, 530] cut at 62.25
+  62.07 basil medium: card [300, 110, 1620, 530] cut at 62.25
+  62.07 basil medium: momo head cut at 62.25
+  62.07 basil medium: card [300, 110, 1620, 530] cut at 62.25
+  62.07 basil medium: card [300, 110, 1620, 530] cut at 62.25
+  62.07 basil medium: card [300, 110, 1620, 530] cut at 62.25
+  62.07 basil medium: card [300, 110, 1620, 530] cut at 62.25
+  62.07 basil medium: momo head cut at 62.25
+  62.07 basil medium: card [300, 110, 1620, 530] cut at 62.25
+  62.07 basil medium: card [300, 110, 1620, 530] cut at 62.25
+  62.07 basil medium-wide: momo head cut at 62.25
+  62.07 basil medium-wide: momo head cut at 62.25
+  62.07 basil medium-wide: glitch head cut at 62.25
+  62.07 basil medium-wide: momo head cut at 62.25
+  62.07 basil medium-wide: momo head cut at 62.25
+  62.07 basil medium-wide: momo head cut at 62.25
+  62.07 basil medium-wide: momo head cut at 62.25
+  62.07 basil medium-wide: glitch head cut at 62.25
+  62.07 basil medium-wide: momo head cut at 62.25
+  62.07 basil medium-wide: momo head cut at 62.25
+  62.07 basil medium-wide: momo head cut at 62.25
+  62.07 basil medium-wide: momo head cut at 62.25
+  62.07 basil medium-wide: glitch head cut at 62.25
+  62.07 basil medium-wide: momo head cut at 62.25
+  62.07 basil medium-wide: momo head cut at 62.25
+  62.07 basil medium-wide: card [300, 110, 1620, 530] cut at 62.25
+  62.07 basil medium-wide: card [300, 110, 1620, 530] cut at 62.25
+  62.07 basil medium-wide: same as the shot before
+  62.07 basil medium-wide: card [300, 110, 1620, 530] cut at 62.25
+  62.07 basil medium-wide: card [300, 110, 1620, 530] cut at 62.25
+  62.07 basil medium-wide: card [300, 110, 1620, 530] cut at 62.25
+  62.07 basil medium-wide: card [300, 110, 1620, 530] cut at 62.25
+  62.07 basil medium-wide: same as the shot before
+  62.07 basil medium-wide: card [300, 110, 1620, 530] cut at 62.25
+  62.07 basil medium-wide: card [300, 110, 1620, 530] cut at 62.25
+  62.07 basil medium-wide: card [300, 110, 1620, 530] cut at 62.25
+  62.07 basil medium-wide: card [300, 110, 1620, 530] cut at 62.25
+  62.07 basil medium-wide: same as the shot before
+  62.07 basil medium-wide: card [300, 110, 1620, 530] cut at 62.25
+  62.07 basil medium-wide: card [300, 110, 1620, 530] cut at 62.25
+  62.07 two-shot basil + pip: words [792, 391, 1128, 452] cut at 62.25
+  62.07 two-shot basil + pip: card [776, 115, 1144, 515] cut at 62.25
+  62.07 two-shot basil + pip: card [300, 110, 1620, 530] cut at 62.25
+  62.07 two-shot basil + glitch: words [792, 391, 1128, 452] cut at 62.25
+  62.07 two-shot basil + glitch: card [776, 115, 1144, 515] cut at 62.25
+  62.07 two-shot basil + glitch: card [300, 110, 1620, 530] cut at 62.25
+  62.07 wide (closer): same as the shot before
+  62.07 wide (closer): same as the shot before
+  62.07 wide (closer): same as the shot before
+  62.07 wide (closer): basil head out at 62.25
+  62.07 wide (closer): momo head cut at 62.25
+  62.07 wide (closer): same as the shot before
+  62.07 wide (closer): same as the shot before
+  62.07 wide (closer): same as the shot before
+  62.07 wide (closer): basil head out at 62.25
+  62.07 wide (closer): momo head cut at 62.25
+  62.07 wide (closer): same as the shot before
+  62.07 wide (closer): same as the shot before
+  62.07 wide (closer): same as the shot before
+  62.07 wide (closer): basil head out at 62.25
+  62.07 wide (closer): momo head cut at 62.25
+  62.07 wide (closer): same as the shot before
+  62.07 wide (closer): same as the shot before
+  62.07 wide (closer): same as the shot before
+  62.07 wide (closer): basil head out at 62.25
+  62.07 wide (closer): momo head cut at 62.25
+  62.07 wide (closer): same as the shot before
+  62.07 wide (closer): same as the shot before
+  62.07 wide (closer): same as the shot before
+  62.07 wide (closer): basil head out at 62.25
+  62.07 wide (closer): momo head cut at 62.25
+  62.07 wide (closer): same as the shot before
+  62.07 wide (closer): same as the shot before
+  62.07 wide (closer): same as the shot before
+  62.07 wide (closer): basil head out at 62.25
+  62.07 wide (closer): momo head cut at 62.25
+  63.83 glitch close-up: words [903, 440, 1017, 510] cut at 64
+  63.83 glitch close-up: words [903, 440, 1017, 510] cut at 64
+  63.83 glitch close-up: words [903, 440, 1017, 510] cut at 64
+  63.83 glitch close-up: words [903, 440, 1017, 510] cut at 64
+  63.83 glitch close-up: words [903, 440, 1017, 510] cut at 64
+  63.83 glitch close-up: words [903, 440, 1017, 510] cut at 64
+  63.83 glitch close-up: words [903, 440, 1017, 510] cut at 64
+  63.83 glitch close-up: words [903, 440, 1017, 510] cut at 64
+  63.83 glitch close-up: words [903, 440, 1017, 510] cut at 64
+  63.83 glitch close-up: words [903, 440, 1017, 510] cut at 64
+  63.83 glitch close-up: words [903, 440, 1017, 510] cut at 64
+  63.83 glitch close-up: words [903, 440, 1017, 510] cut at 64
+  63.83 glitch close-up: words [903, 440, 1017, 510] cut at 64
+  63.83 glitch close-up: words [903, 440, 1017, 510] cut at 64
+  63.83 glitch close-up: words [903, 440, 1017, 510] cut at 64
+  63.83 glitch close-up: words [792, 391, 1128, 452] cut at 64
+  63.83 glitch close-up: words [792, 391, 1128, 452] cut at 64
+  63.83 glitch close-up: words [792, 391, 1128, 452] cut at 64
+  63.83 glitch close-up: words [792, 391, 1128, 452] cut at 64
+  63.83 glitch close-up: words [792, 391, 1128, 452] cut at 64
+  63.83 glitch close-up: words [792, 391, 1128, 452] cut at 64
+  63.83 glitch close-up: words [792, 391, 1128, 452] cut at 64
+  63.83 glitch close-up: words [792, 391, 1128, 452] cut at 64
+  63.83 glitch close-up: words [792, 391, 1128, 452] cut at 64
+  63.83 glitch close-up: words [792, 391, 1128, 452] cut at 64
+  63.83 glitch close-up: words [792, 391, 1128, 452] cut at 64
+  63.83 glitch close-up: words [792, 391, 1128, 452] cut at 64
+  63.83 glitch close-up: words [792, 391, 1128, 452] cut at 64
+  63.83 glitch close-up: words [792, 391, 1128, 452] cut at 64
+  63.83 glitch close-up: words [792, 391, 1128, 452] cut at 64
+  63.83 glitch medium: card [300, 110, 1620, 530] cut at 64
+  63.83 glitch medium: card [300, 110, 1620, 530] cut at 64
+  63.83 glitch medium: card [300, 110, 1620, 530] cut at 64
+  63.83 glitch medium: card [300, 110, 1620, 530] cut at 64
+  63.83 glitch medium: card [300, 110, 1620, 530] cut at 64
+  63.83 glitch medium: card [300, 110, 1620, 530] cut at 64
+  63.83 glitch medium: card [300, 110, 1620, 530] cut at 64
+  63.83 glitch medium: card [300, 110, 1620, 530] cut at 64
+  63.83 glitch medium: card [300, 110, 1620, 530] cut at 64
+  63.83 glitch medium: card [300, 110, 1620, 530] cut at 64
+  63.83 glitch medium: card [300, 110, 1620, 530] cut at 64
+  63.83 glitch medium: card [300, 110, 1620, 530] cut at 64
+  63.83 glitch medium: card [300, 110, 1620, 530] cut at 64
+  63.83 glitch medium: card [300, 110, 1620, 530] cut at 64
+  63.83 glitch medium: card [300, 110, 1620, 530] cut at 64
+  63.83 glitch medium-wide: momo head cut at 64
+  63.83 glitch medium-wide: momo head cut at 64
+  63.83 glitch medium-wide: momo head cut at 64
+  63.83 glitch medium-wide: momo head cut at 64
+  63.83 glitch medium-wide: momo head cut at 64
+  63.83 glitch medium-wide: momo head cut at 64
+  63.83 glitch medium-wide: momo head cut at 64
+  63.83 glitch medium-wide: momo head cut at 64
+  63.83 glitch medium-wide: momo head cut at 64
+  63.83 glitch medium-wide: momo head cut at 64
+  63.83 glitch medium-wide: momo head cut at 64
+  63.83 glitch medium-wide: momo head cut at 64
+  63.83 glitch medium-wide: momo head cut at 64
+  63.83 glitch medium-wide: momo head cut at 64
+  63.83 glitch medium-wide: momo head cut at 64
+  63.83 glitch medium-wide: card [300, 110, 1620, 530] cut at 64
+  63.83 glitch medium-wide: card [300, 110, 1620, 530] cut at 64
+  63.83 glitch medium-wide: card [300, 110, 1620, 530] cut at 64
+  63.83 glitch medium-wide: card [300, 110, 1620, 530] cut at 64
+  63.83 glitch medium-wide: card [300, 110, 1620, 530] cut at 64
+  63.83 glitch medium-wide: card [300, 110, 1620, 530] cut at 64
+  63.83 glitch medium-wide: card [300, 110, 1620, 530] cut at 64
+  63.83 glitch medium-wide: card [300, 110, 1620, 530] cut at 64
+  63.83 glitch medium-wide: card [300, 110, 1620, 530] cut at 64
+  63.83 glitch medium-wide: card [300, 110, 1620, 530] cut at 64
+  63.83 glitch medium-wide: card [300, 110, 1620, 530] cut at 64
+  63.83 glitch medium-wide: card [300, 110, 1620, 530] cut at 64
+  63.83 glitch medium-wide: card [300, 110, 1620, 530] cut at 64
+  63.83 glitch medium-wide: card [300, 110, 1620, 530] cut at 64
+  63.83 glitch medium-wide: card [300, 110, 1620, 530] cut at 64
+  63.83 two-shot glitch + basil: words [792, 391, 1128, 452] cut at 64
+  63.83 two-shot glitch + basil: card [776, 115, 1144, 515] cut at 64
+  63.83 two-shot glitch + basil: card [300, 110, 1620, 530] cut at 64
+  63.83 two-shot glitch + pip: words [792, 391, 1128, 452] cut at 64
+  63.83 two-shot glitch + pip: card [776, 115, 1144, 515] cut at 64
+  63.83 two-shot glitch + pip: card [300, 110, 1620, 530] cut at 64
+  63.83 wide (closer): glitch head out at 64
+  63.83 wide (closer): glitch head out at 64
+  63.83 wide (closer): momo head cut at 65.75
+  63.83 wide (closer): glitch head out at 64
+  63.83 wide (closer): momo head cut at 64
+  63.83 wide (closer): glitch head out at 64
+  63.83 wide (closer): glitch head out at 64
+  63.83 wide (closer): momo head cut at 65.75
+  63.83 wide (closer): glitch head out at 64
+  63.83 wide (closer): momo head cut at 64
+  63.83 wide (closer): glitch head out at 64
+  63.83 wide (closer): glitch head out at 64
+  63.83 wide (closer): momo head cut at 65.75
+  63.83 wide (closer): glitch head out at 64
+  63.83 wide (closer): momo head cut at 64
+  63.83 wide (closer): glitch head out at 64
+  63.83 wide (closer): glitch head out at 64
+  63.83 wide (closer): glitch head out at 64
+  63.83 wide (closer): glitch head out at 64
+  63.83 wide (closer): momo head cut at 64
+  63.83 wide (closer): glitch head out at 64
+  63.83 wide (closer): glitch head out at 64
+  63.83 wide (closer): glitch head out at 64
+  63.83 wide (closer): glitch head out at 64
+  63.83 wide (closer): momo head cut at 64
+  63.83 wide (closer): glitch head out at 64
+  63.83 wide (closer): glitch head out at 64
+  63.83 wide (closer): glitch head out at 64
+  63.83 wide (closer): glitch head out at 64
+  63.83 wide (closer): momo head cut at 64
+  63.83 wide: same as the shot before
+  87.00 wide (closer): basil head cut at 87.25
+  87.00 wide (closer): card [1329, 764, 1771, 983] cut at 87.25
+  87.00 wide (closer): basil head cut at 87.25
+  87.00 wide (closer): card [1329, 764, 1771, 983] cut at 87.25
+  87.00 wide (closer): basil head cut at 87.25
+  87.00 wide (closer): basil head cut at 87.25
+  87.00 wide (closer): card [1329, 764, 1771, 983] cut at 87.25
+  87.00 wide (closer): basil head cut at 87.25
+  87.00 wide (closer): card [1329, 764, 1771, 983] cut at 87.25
+  87.00 wide (closer): basil head cut at 87.25
+  87.00 wide (closer): basil head cut at 87.25
+  87.00 wide (closer): card [1329, 764, 1771, 983] cut at 87.25
+  87.00 wide (closer): basil head cut at 87.25
+  87.00 wide (closer): card [1329, 764, 1771, 983] cut at 87.25
+  87.00 wide (closer): basil head cut at 87.25
+  87.00 wide (closer): card [1329, 764, 1771, 983] cut at 87.25
+  87.00 wide (closer): card [1329, 764, 1771, 983] cut at 87.25
+  87.00 wide (closer): basil head cut at 87.25
+  87.00 wide (closer): card [1329, 764, 1771, 983] cut at 87.25
+  87.00 wide (closer): basil head cut at 87.25
+  87.00 wide (closer): card [1329, 764, 1771, 983] cut at 87.25
+  87.00 wide (closer): card [1329, 764, 1771, 983] cut at 87.25
+  87.00 wide (closer): basil head cut at 87.25
+  87.00 wide (closer): card [1329, 764, 1771, 983] cut at 87.25
+  87.00 wide (closer): basil head cut at 87.25
+  87.00 wide (closer): card [1329, 764, 1771, 983] cut at 87.25
+  87.00 wide (closer): card [1329, 764, 1771, 983] cut at 87.25
+  87.00 wide (closer): basil head cut at 87.25
+  87.00 wide (closer): card [1329, 764, 1771, 983] cut at 87.25
+  87.00 wide (closer): basil head cut at 87.25
+  87.00 wide: same as the shot before
+  89.17 momo with the card: card [803, 796, 1157, 970] cut at 89.25
+  89.17 momo with the card: card [803, 796, 1157, 970] cut at 89.25
+  92.73 momo with the card: same as the shot before
+  92.73 momo with the card: same as the shot before
+  92.73 momo with the card: same as the shot before
+  92.73 momo close-up: pip head cut at 92.75
+  92.73 momo close-up: basil head cut at 92.75
+  92.73 momo close-up: pip head cut at 92.75
+  92.73 momo close-up: card [803, 796, 1157, 970] cut at 92.75
+  92.73 momo close-up: card [803, 796, 1157, 970] cut at 92.75
+  92.73 momo close-up: pip head cut at 92.75
+  92.73 momo close-up: basil head cut at 92.75
+  92.73 momo close-up: pip head cut at 92.75
+  92.73 momo close-up: card [803, 796, 1157, 970] cut at 92.75
+  92.73 momo close-up: card [803, 796, 1157, 970] cut at 92.75
+  92.73 momo close-up: pip head cut at 92.75
+  92.73 momo close-up: basil head cut at 92.75
+  92.73 momo close-up: pip head cut at 92.75
+  92.73 momo close-up: card [803, 796, 1157, 970] cut at 92.75
+  92.73 momo close-up: card [803, 796, 1157, 970] cut at 92.75
+  92.73 momo close-up: pip head cut at 92.75
+ 101.23 pip close-up: glitch head cut at 101.25
+ 101.23 pip close-up: momo head cut at 101.25
+ 110.00 basil close-up: pip head cut at 110
+ 110.00 basil close-up: pip face under the HUD at 110
+ 110.00 basil close-up: pip head cut at 110
+ 110.00 basil close-up: momo head cut at 110
+ 110.00 basil close-up: momo head cut at 110
+ 110.00 basil close-up: pip head cut at 110
+ 110.00 basil close-up: pip face under the HUD at 110
+ 110.00 basil close-up: pip head cut at 110
+ 110.00 basil close-up: momo head cut at 110
+ 110.00 basil close-up: momo head cut at 110
+ 110.00 basil close-up: pip head cut at 110
+ 110.00 basil close-up: pip face under the HUD at 110
+ 110.00 basil close-up: pip head cut at 110
+ 110.00 basil close-up: momo head cut at 110
+ 110.00 basil close-up: momo head cut at 110
+ 110.00 basil close-up: pip face under the HUD at 110.5
+ 110.00 basil close-up: pip face under the HUD at 110.5
+ 110.00 basil close-up: pip head cut at 110
+ 110.00 basil close-up: momo head cut at 110
+ 110.00 basil close-up: momo head cut at 110
+ 110.00 basil close-up: pip face under the HUD at 110.5
+ 110.00 basil close-up: pip face under the HUD at 110.5
+ 110.00 basil close-up: pip head cut at 110
+ 110.00 basil close-up: momo head cut at 110
+ 110.00 basil close-up: momo head cut at 110
+ 110.00 basil close-up: pip face under the HUD at 110.5
+ 110.00 basil close-up: pip face under the HUD at 110.5
+ 110.00 basil close-up: pip head cut at 110
+ 110.00 basil close-up: momo head cut at 110
+ 110.00 basil close-up: momo head cut at 110
+ 113.25 pip with the card: basil face under the HUD at 113.25
+ 123.10 pip with the card: basil head cut at 123.25
+ 123.10 pip with the card: basil head cut at 123.25
+ 123.10 pip with the card: basil head cut at 123.25
+ 123.10 pip close-up: basil head cut at 123.25
+ 123.10 pip close-up: momo face under the HUD at 123.25
+ 123.10 pip close-up: basil face under the HUD at 123.25
+ 123.10 pip close-up: momo head cut at 123.25
+ 123.10 pip close-up: pip face under the HUD at 123.25
+ 123.10 pip close-up: basil head cut at 123.25
+ 123.10 pip close-up: momo face under the HUD at 123.25
+ 123.10 pip close-up: basil face under the HUD at 123.25
+ 123.10 pip close-up: momo head cut at 123.25
+ 123.10 pip close-up: pip face under the HUD at 123.25
+ 123.10 pip close-up: basil head cut at 123.25
+ 123.10 pip close-up: basil head cut at 123.25
+ 123.10 pip close-up: momo face under the HUD at 126.5
+ 123.10 pip close-up: momo head cut at 123.25
+ 123.10 pip close-up: momo head cut at 124
+ 123.10 pip close-up: basil face under the HUD at 123.25
+ 123.10 pip close-up: momo face under the HUD at 123.25
+ 123.10 pip close-up: basil face under the HUD at 123.25
+ 123.10 pip close-up: momo head cut at 123.25
+ 123.10 pip close-up: pip face under the HUD at 123.25
+ 123.10 pip close-up: basil face under the HUD at 123.25
+ 123.10 pip close-up: momo face under the HUD at 123.25
+ 123.10 pip close-up: basil face under the HUD at 123.25
+ 123.10 pip close-up: momo head cut at 123.25
+ 123.10 pip close-up: pip face under the HUD at 123.25
+ 123.10 pip close-up: momo face under the HUD at 126.5
+ 123.10 pip close-up: basil head cut at 123.25
+ 123.10 pip close-up: momo face under the HUD at 126.5
+ 123.10 pip close-up: momo head cut at 123.25
+ 123.10 pip close-up: momo head cut at 123.25
+ 123.10 pip medium: momo face under the HUD at 126.5
+ 123.10 pip medium: basil head cut at 123.25
+ 123.10 pip medium: same as the shot before
+ 123.10 pip medium: momo head cut at 123.25
+ 123.10 pip medium: momo head cut at 123.25
+ 123.10 pip medium: momo face under the HUD at 126.5
+ 123.10 pip medium: basil head cut at 123.25
+ 123.10 pip medium: same as the shot before
+ 123.10 pip medium: momo head cut at 123.25
+ 123.10 pip medium: momo head cut at 123.25
+ 123.10 pip medium: momo face under the HUD at 126.5
+ 123.10 pip medium: basil head cut at 123.25
+ 123.10 pip medium: same as the shot before
+ 123.10 pip medium: momo head cut at 123.25
+ 123.10 pip medium: momo head cut at 123.25
+ 123.10 pip medium-wide: momo face under the HUD at 126.5
+ 123.10 pip medium-wide: basil head cut at 123.25
+ 123.10 pip medium-wide: glitch head cut at 123.25
+ 123.10 pip medium-wide: basil head cut at 123.25
+ 123.10 pip medium-wide: basil head cut at 123.25
+ 123.10 pip medium-wide: momo face under the HUD at 126.5
+ 123.10 pip medium-wide: basil head cut at 123.25
+ 123.10 pip medium-wide: glitch head cut at 123.25
+ 123.10 pip medium-wide: basil head cut at 123.25
+ 123.10 pip medium-wide: basil head cut at 123.25
+ 123.10 pip medium-wide: momo face under the HUD at 126.5
+ 123.10 pip medium-wide: basil head cut at 123.25
+ 123.10 pip medium-wide: glitch head cut at 123.25
+ 123.10 pip medium-wide: basil head cut at 123.25
+ 123.10 pip medium-wide: basil head cut at 123.25
+ 123.10 pip medium-wide: glitch head cut at 123.25
+ 123.10 pip medium-wide: pip face under the HUD at 126.5
+ 123.10 pip medium-wide: glitch head cut at 123.25
+ 123.10 pip medium-wide: basil head cut at 123.25
+ 123.10 pip medium-wide: basil head cut at 123.25
+ 123.10 pip medium-wide: glitch head cut at 123.25
+ 123.10 pip medium-wide: pip face under the HUD at 126.5
+ 123.10 pip medium-wide: glitch head cut at 123.25
+ 123.10 pip medium-wide: basil head cut at 123.25
+ 123.10 pip medium-wide: basil head cut at 123.25
+ 123.10 pip medium-wide: glitch head cut at 123.25
+ 123.10 pip medium-wide: pip face under the HUD at 126.5
+ 123.10 pip medium-wide: glitch head cut at 123.25
+ 123.10 pip medium-wide: basil head cut at 123.25
+ 123.10 pip medium-wide: basil head cut at 123.25
+ 123.10 two-shot pip + momo: basil head cut at 123.25
+ 123.10 two-shot pip + momo: basil face under the HUD at 123.25
+ 123.10 two-shot pip + momo: momo face under the HUD at 126.5
+ 123.10 two-shot pip + basil: basil face under the HUD at 123.25
+ 123.10 two-shot pip + basil: momo face under the HUD at 126.5
+ 123.10 two-shot pip + basil: glitch head cut at 123.25
+ 123.10 group: glitch head cut at 123.25
+ 123.10 group: glitch head cut at 123.25
+ 128.77 pip with the card: pip face under the HUD at 129
+ 128.77 pip with the card: pip face under the HUD at 129
+ 128.77 pip with the card: same as the shot before
+ 128.77 pip close-up: momo face under the HUD at 129
+ 128.77 pip close-up: pip face under the HUD at 129
+ 128.77 pip close-up: momo face under the HUD at 129
+ 128.77 pip close-up: pip face under the HUD at 129
+ 128.77 pip close-up: pip face under the HUD at 129
+ 128.77 pip close-up: momo face under the HUD at 129
+ 128.77 pip close-up: pip face under the HUD at 129
+ 128.77 pip close-up: momo face under the HUD at 129
+ 128.77 pip close-up: pip face under the HUD at 129
+ 128.77 pip close-up: pip face under the HUD at 129
+ 128.77 pip close-up: momo face under the HUD at 129
+ 128.77 pip close-up: pip face under the HUD at 129
+ 128.77 pip close-up: momo face under the HUD at 129
+ 128.77 pip close-up: pip face under the HUD at 129
+ 128.77 pip close-up: pip face under the HUD at 129
+ 128.77 pip close-up: momo face under the HUD at 129
+ 128.77 pip close-up: pip face under the HUD at 129
+ 128.77 pip close-up: momo face under the HUD at 129
+ 128.77 pip close-up: pip face under the HUD at 129
+ 128.77 pip close-up: pip face under the HUD at 129
+ 128.77 pip close-up: momo face under the HUD at 129
+ 128.77 pip close-up: pip face under the HUD at 129
+ 128.77 pip close-up: momo face under the HUD at 129
+ 128.77 pip close-up: pip face under the HUD at 129
+ 128.77 pip close-up: pip face under the HUD at 129
+ 128.77 pip close-up: momo face under the HUD at 129
+ 128.77 pip close-up: pip face under the HUD at 129
+ 128.77 pip close-up: momo face under the HUD at 129
+ 128.77 pip close-up: pip face under the HUD at 129
+ 128.77 pip close-up: pip face under the HUD at 129
+ 128.77 pip medium: momo face under the HUD at 129
+ 128.77 pip medium: pip face under the HUD at 129
+ 128.77 pip medium: momo face under the HUD at 129
+ 128.77 pip medium: pip face under the HUD at 129
+ 128.77 pip medium: pip face under the HUD at 129
+ 128.77 pip medium: momo face under the HUD at 129
+ 128.77 pip medium: pip face under the HUD at 129
+ 128.77 pip medium: momo face under the HUD at 129
+ 128.77 pip medium: pip face under the HUD at 129
+ 128.77 pip medium: pip face under the HUD at 129
+ 128.77 pip medium: momo face under the HUD at 129
+ 128.77 pip medium: same as the shot before
+ 128.77 pip medium: momo face under the HUD at 129
+ 128.77 pip medium: pip face under the HUD at 129
+ 128.77 pip medium: pip face under the HUD at 129
+ 128.77 pip medium-wide: momo face under the HUD at 129
+ 128.77 pip medium-wide: same as the shot before
+ 128.77 pip medium-wide: momo face under the HUD at 129
+ 128.77 pip medium-wide: pip face under the HUD at 129
+ 128.77 pip medium-wide: pip face under the HUD at 129
+ 128.77 pip medium-wide: momo face under the HUD at 129
+ 128.77 pip medium-wide: same as the shot before
+ 128.77 pip medium-wide: momo face under the HUD at 129
+ 128.77 pip medium-wide: pip face under the HUD at 129
+ 128.77 pip medium-wide: pip face under the HUD at 129
+ 128.77 pip medium-wide: momo face under the HUD at 129
+ 128.77 pip medium-wide: same as the shot before
+ 128.77 pip medium-wide: momo face under the HUD at 129
+ 128.77 pip medium-wide: pip face under the HUD at 129
+ 128.77 pip medium-wide: pip face under the HUD at 129
+ 128.77 pip medium-wide: same as the shot before
+ 128.77 pip medium-wide: same as the shot before
+ 128.77 pip medium-wide: same as the shot before
+ 128.77 pip medium-wide: same as the shot before
+ 128.77 pip medium-wide: same as the shot before
+ 128.77 pip medium-wide: same as the shot before
+ 128.77 pip medium-wide: same as the shot before
+ 128.77 pip medium-wide: same as the shot before
+ 128.77 pip medium-wide: same as the shot before
+ 128.77 pip medium-wide: same as the shot before
+ 128.77 pip medium-wide: same as the shot before
+ 128.77 pip medium-wide: same as the shot before
+ 128.77 pip medium-wide: same as the shot before
+ 128.77 pip medium-wide: same as the shot before
+ 128.77 pip medium-wide: same as the shot before
+ 128.77 two-shot pip + momo: momo face under the HUD at 129
+ 128.77 two-shot pip + momo: momo face under the HUD at 129
+ 128.77 two-shot pip + momo: momo face under the HUD at 129
+ 128.77 two-shot pip + basil: momo face under the HUD at 129
+ 128.77 two-shot pip + basil: momo face under the HUD at 129
+ 128.77 two-shot pip + basil: momo face under the HUD at 129
+ 128.77 group: momo face under the HUD at 129
+ 128.77 group: same as the shot before
+ 128.77 wide (closer): same as the shot before
+ 128.77 wide (closer): same as the shot before
+ 128.77 wide (closer): same as the shot before
+ 128.77 wide (closer): basil head cut at 129
+ 128.77 wide (closer): glitch head cut at 129
+ 128.77 wide (closer): same as the shot before
+ 128.77 wide (closer): same as the shot before
+ 128.77 wide (closer): same as the shot before
+ 128.77 wide (closer): basil head cut at 129
+ 128.77 wide (closer): glitch head cut at 129
+ 128.77 wide (closer): same as the shot before
+ 128.77 wide (closer): same as the shot before
+ 128.77 wide (closer): same as the shot before
+ 128.77 wide (closer): basil head cut at 129
+ 128.77 wide (closer): glitch head cut at 129
+ 128.77 wide (closer): same as the shot before
+ 128.77 wide (closer): same as the shot before
+ 128.77 wide (closer): same as the shot before
+ 128.77 wide (closer): basil head cut at 129
+ 128.77 wide (closer): glitch head cut at 129
+ 128.77 wide (closer): same as the shot before
+ 128.77 wide (closer): same as the shot before
+ 128.77 wide (closer): same as the shot before
+ 128.77 wide (closer): basil head cut at 129
+ 128.77 wide (closer): glitch head cut at 129
+ 128.77 wide (closer): same as the shot before
+ 128.77 wide (closer): same as the shot before
+ 128.77 wide (closer): same as the shot before
+ 128.77 wide (closer): basil head cut at 129
+ 128.77 wide (closer): glitch head cut at 129
+ 133.40 pip with the card: pip face under the HUD at 133.5
+ 133.40 pip with the card: pip face under the HUD at 133.5
+ 133.40 pip with the card: pip face under the HUD at 133.5
+ 133.40 pip with the sound-word: pip face under the HUD at 133.5
+ 133.40 pip with the sound-word: pip face under the HUD at 133.5
+ 133.40 pip with the sound-word: pip face under the HUD at 133.5
+ 133.40 pip close-up: pip face under the HUD at 133.5
+ 133.40 pip close-up: pip face under the HUD at 133.5
+ 133.40 pip close-up: momo face under the HUD at 133.5
+ 133.40 pip close-up: pip face under the HUD at 133.5
+ 133.40 pip close-up: pip head out at 133.5
+ 133.40 pip close-up: pip face under the HUD at 133.5
+ 133.40 pip close-up: pip face under the HUD at 133.5
+ 133.40 pip close-up: momo face under the HUD at 133.5
+ 133.40 pip close-up: pip face under the HUD at 133.5
+ 133.40 pip close-up: pip head out at 133.5
+ 133.40 pip close-up: pip face under the HUD at 133.5
+ 133.40 pip close-up: pip face under the HUD at 133.5
+ 133.40 pip close-up: momo face under the HUD at 133.5
+ 133.40 pip close-up: pip face under the HUD at 133.5
+ 133.40 pip close-up: pip head out at 133.5
+ 133.40 pip close-up: pip face under the HUD at 133.5
+ 133.40 pip close-up: pip face under the HUD at 133.5
+ 133.40 pip close-up: momo face under the HUD at 133.5
+ 133.40 pip close-up: pip face under the HUD at 133.5
+ 133.40 pip close-up: pip face under the HUD at 133.5
+ 133.40 pip close-up: pip face under the HUD at 133.5
+ 133.40 pip close-up: pip face under the HUD at 133.5
+ 133.40 pip close-up: momo face under the HUD at 133.5
+ 133.40 pip close-up: pip face under the HUD at 133.5
+ 133.40 pip close-up: pip face under the HUD at 133.5
+ 133.40 pip close-up: pip face under the HUD at 133.5
+ 133.40 pip close-up: pip face under the HUD at 133.5
+ 133.40 pip close-up: momo face under the HUD at 133.5
+ 133.40 pip close-up: pip face under the HUD at 133.5
+ 133.40 pip close-up: pip face under the HUD at 133.5
+ 133.40 pip medium: pip face under the HUD at 133.5
+ 133.40 pip medium: pip face under the HUD at 133.5
+ 133.40 pip medium: momo face under the HUD at 133.5
+ 133.40 pip medium: pip face under the HUD at 133.5
+ 133.40 pip medium: pip face under the HUD at 133.5
+ 133.40 pip medium: pip face under the HUD at 133.5
+ 133.40 pip medium: pip face under the HUD at 133.5
+ 133.40 pip medium: momo face under the HUD at 133.5
+ 133.40 pip medium: pip face under the HUD at 133.5
+ 133.40 pip medium: pip face under the HUD at 133.5
+ 133.40 pip medium: pip face under the HUD at 133.5
+ 133.40 pip medium: pip face under the HUD at 133.5
+ 133.40 pip medium: momo face under the HUD at 133.5
+ 133.40 pip medium: pip face under the HUD at 133.5
+ 133.40 pip medium: pip face under the HUD at 133.5
+ 133.40 pip medium-wide: pip face under the HUD at 133.5
+ 133.40 pip medium-wide: pip face under the HUD at 133.5
+ 133.40 pip medium-wide: momo face under the HUD at 133.5
+ 133.40 pip medium-wide: pip face under the HUD at 133.5
+ 133.40 pip medium-wide: pip face under the HUD at 133.5
+ 133.40 pip medium-wide: pip face under the HUD at 133.5
+ 133.40 pip medium-wide: pip face under the HUD at 133.5
+ 133.40 pip medium-wide: momo face under the HUD at 133.5
+ 133.40 pip medium-wide: pip face under the HUD at 133.5
+ 133.40 pip medium-wide: pip face under the HUD at 133.5
+ 133.40 pip medium-wide: pip face under the HUD at 133.5
+ 133.40 pip medium-wide: pip face under the HUD at 133.5
+ 133.40 pip medium-wide: momo face under the HUD at 133.5
+ 133.40 pip medium-wide: pip face under the HUD at 133.5
+ 133.40 pip medium-wide: pip face under the HUD at 133.5
+ 133.40 pip medium-wide: same as the shot before
+ 133.40 pip medium-wide: same as the shot before
+ 133.40 pip medium-wide: same as the shot before
+ 133.40 pip medium-wide: same as the shot before
+ 133.40 pip medium-wide: same as the shot before
+ 133.40 pip medium-wide: same as the shot before
+ 133.40 pip medium-wide: same as the shot before
+ 133.40 pip medium-wide: same as the shot before
+ 133.40 pip medium-wide: same as the shot before
+ 133.40 pip medium-wide: same as the shot before
+ 133.40 pip medium-wide: same as the shot before
+ 133.40 pip medium-wide: same as the shot before
+ 133.40 pip medium-wide: same as the shot before
+ 133.40 pip medium-wide: same as the shot before
+ 133.40 pip medium-wide: same as the shot before
+ 133.40 two-shot pip + momo: pip face under the HUD at 133.5
+ 133.40 two-shot pip + momo: pip face under the HUD at 133.5
+ 133.40 two-shot pip + momo: pip face under the HUD at 133.5
+ 133.40 two-shot pip + basil: momo face under the HUD at 133.5
+ 133.40 two-shot pip + basil: momo face under the HUD at 133.5
+ 133.40 two-shot pip + basil: momo face under the HUD at 133.5
+ 133.40 group: same as the shot before
+ 136.70 momo with the card: pip head cut at 136.75
+ 136.70 momo with the card: glitch head cut at 136.75
+ 136.70 momo with the card: glitch head cut at 136.75
+ 136.70 momo close-up: basil head cut at 136.75
+ 136.70 momo close-up: pip head cut at 136.75
+ 136.70 momo close-up: momo face under the HUD at 136.75
+ 136.70 momo close-up: pip head cut at 136.75
+ 136.70 momo close-up: pip head cut at 136.75
+ 136.70 momo close-up: basil head cut at 136.75
+ 136.70 momo close-up: pip head cut at 136.75
+ 136.70 momo close-up: momo face under the HUD at 136.75
+ 136.70 momo close-up: pip head cut at 136.75
+ 136.70 momo close-up: pip head cut at 136.75
+ 136.70 momo close-up: basil head cut at 136.75
+ 136.70 momo close-up: pip head cut at 136.75
+ 136.70 momo close-up: basil head cut at 136.75
+ 136.70 momo close-up: pip head cut at 136.75
+ 136.70 momo close-up: pip head cut at 136.75
+ 136.70 momo close-up: basil face under the HUD at 136.75
+ 136.70 momo close-up: pip head cut at 136.75
+ 136.70 momo close-up: momo face under the HUD at 136.75
+ 136.70 momo close-up: pip head cut at 136.75
+ 136.70 momo close-up: pip head cut at 136.75
+ 136.70 momo close-up: basil face under the HUD at 136.75
+ 136.70 momo close-up: pip head cut at 136.75
+ 136.70 momo close-up: momo face under the HUD at 136.75
+ 136.70 momo close-up: pip head cut at 136.75
+ 136.70 momo close-up: pip head cut at 136.75
+ 136.70 momo close-up: words [1154, 980, 1270, 1031] cut at 137
+ 136.70 momo close-up: pip head cut at 136.75
+ 136.70 momo close-up: basil head cut at 136.75
+ 136.70 momo close-up: pip head cut at 136.75
+ 136.70 momo close-up: pip head cut at 136.75
+ 136.70 momo medium: basil face under the HUD at 141.25
+ 136.70 momo medium: glitch head cut at 136.75
+ 136.70 momo medium: basil head cut at 136.75
+ 136.70 momo medium: glitch head cut at 136.75
+ 136.70 momo medium: glitch head cut at 136.75
+ 136.70 momo medium: basil face under the HUD at 141.25
+ 136.70 momo medium: glitch head cut at 136.75
+ 136.70 momo medium: basil head cut at 136.75
+ 136.70 momo medium: glitch head cut at 136.75
+ 136.70 momo medium: glitch head cut at 136.75
+ 136.70 momo medium: basil face under the HUD at 141.25
+ 136.70 momo medium: glitch head cut at 136.75
+ 136.70 momo medium: basil head cut at 136.75
+ 136.70 momo medium: glitch head cut at 136.75
+ 136.70 momo medium: glitch head cut at 136.75
+ 141.33 group: glitch head cut at 141.5
+ 141.33 wide (closer): momo face under the HUD at 144.5
+ 141.33 wide (closer): basil head cut at 141.5
+ 141.33 wide (closer): glitch head cut at 141.5
+ 141.33 wide (closer): basil head cut at 141.5
+ 141.33 wide (closer): glitch head cut at 141.5
+ 146.20 group: same as the shot before
+ 146.20 wide (closer): same as the shot before
+ 146.20 wide (closer): same as the shot before
+ 146.20 wide (closer): same as the shot before
+ 146.20 wide (closer): basil head cut at 146.25
+ 146.20 wide (closer): glitch head cut at 146.25
+ 146.20 wide (closer): same as the shot before
+ 146.20 wide (closer): same as the shot before
+ 146.20 wide (closer): same as the shot before
+ 146.20 wide (closer): basil head cut at 146.25
+ 146.20 wide (closer): glitch head cut at 146.25
+ 146.20 wide (closer): same as the shot before
+ 146.20 wide (closer): same as the shot before
+ 146.20 wide (closer): same as the shot before
+ 146.20 wide (closer): basil head cut at 146.25
+ 146.20 wide (closer): glitch head cut at 146.25
+ 146.20 wide (closer): same as the shot before
+ 146.20 wide (closer): same as the shot before
+ 146.20 wide (closer): same as the shot before
+ 146.20 wide (closer): basil head cut at 146.25
+ 146.20 wide (closer): glitch head cut at 146.25
+ 146.20 wide (closer): same as the shot before
+ 146.20 wide (closer): same as the shot before
+ 146.20 wide (closer): same as the shot before
+ 146.20 wide (closer): basil head cut at 146.25
+ 146.20 wide (closer): glitch head cut at 146.25
+ 146.20 wide (closer): same as the shot before
+ 146.20 wide (closer): same as the shot before
+ 146.20 wide (closer): same as the shot before
+ 146.20 wide (closer): basil head cut at 146.25
+ 146.20 wide (closer): glitch head cut at 146.25
+ 149.10 group: same as the shot before
+ 165.93 pip with the card: card [330, 170, 1530, 930] cut at 166
+ 165.93 pip with the card: card [330, 170, 1530, 930] cut at 166
+ 165.93 pip with the card: card [330, 170, 1530, 930] cut at 166
+ 165.93 pip close-up: card [788, 815, 1176, 1007] cut at 166
+ 165.93 pip close-up: card [788, 815, 1176, 1007] cut at 166
+ 165.93 pip close-up: card [788, 815, 1176, 1007] cut at 166
+ 165.93 pip close-up: card [788, 815, 1176, 1007] cut at 166
+ 165.93 pip close-up: card [788, 815, 1176, 1007] cut at 166
+ 165.93 pip close-up: card [788, 815, 1176, 1007] cut at 166
+ 165.93 pip close-up: card [788, 815, 1176, 1007] cut at 166
+ 165.93 pip close-up: card [788, 815, 1176, 1007] cut at 166
+ 165.93 pip close-up: card [788, 815, 1176, 1007] cut at 166
+ 165.93 pip close-up: card [788, 815, 1176, 1007] cut at 166
+ 165.93 pip close-up: card [788, 815, 1176, 1007] cut at 166
+ 165.93 pip close-up: card [788, 815, 1176, 1007] cut at 166
+ 165.93 pip close-up: card [788, 815, 1176, 1007] cut at 166
+ 165.93 pip close-up: card [788, 815, 1176, 1007] cut at 166
+ 165.93 pip close-up: card [788, 815, 1176, 1007] cut at 166
+ 165.93 pip close-up: card [330, 170, 1530, 930] cut at 166
+ 165.93 pip close-up: card [330, 170, 1530, 930] cut at 166
+ 165.93 pip close-up: card [330, 170, 1530, 930] cut at 166
+ 165.93 pip close-up: card [330, 170, 1530, 930] cut at 166
+ 165.93 pip close-up: card [330, 170, 1530, 930] cut at 166
+ 165.93 pip close-up: card [330, 170, 1530, 930] cut at 166
+ 165.93 pip close-up: card [330, 170, 1530, 930] cut at 166
+ 165.93 pip close-up: card [330, 170, 1530, 930] cut at 166
+ 165.93 pip close-up: card [330, 170, 1530, 930] cut at 166
+ 165.93 pip close-up: card [330, 170, 1530, 930] cut at 166
+ 165.93 pip close-up: card [330, 170, 1530, 930] cut at 166
+ 165.93 pip close-up: card [330, 170, 1530, 930] cut at 166
+ 165.93 pip close-up: card [330, 170, 1530, 930] cut at 166
+ 165.93 pip close-up: card [330, 170, 1530, 930] cut at 166
+ 165.93 pip close-up: card [330, 170, 1530, 930] cut at 166
+ 165.93 pip medium: card [330, 170, 1530, 930] cut at 166
+ 165.93 pip medium: card [330, 170, 1530, 930] cut at 166
+ 165.93 pip medium: card [330, 170, 1530, 930] cut at 166
+ 165.93 pip medium: card [330, 170, 1530, 930] cut at 166
+ 165.93 pip medium: card [330, 170, 1530, 930] cut at 166
+ 165.93 pip medium: card [330, 170, 1530, 930] cut at 166
+ 165.93 pip medium: card [330, 170, 1530, 930] cut at 166
+ 165.93 pip medium: card [330, 170, 1530, 930] cut at 166
+ 165.93 pip medium: card [330, 170, 1530, 930] cut at 166
+ 165.93 pip medium: card [330, 170, 1530, 930] cut at 166
+ 165.93 pip medium: card [330, 170, 1530, 930] cut at 166
+ 165.93 pip medium: card [330, 170, 1530, 930] cut at 166
+ 165.93 pip medium: card [330, 170, 1530, 930] cut at 166
+ 165.93 pip medium: card [330, 170, 1530, 930] cut at 166
+ 165.93 pip medium: card [330, 170, 1530, 930] cut at 166
+ 165.93 pip medium-wide: card [330, 170, 1530, 930] cut at 166
+ 165.93 pip medium-wide: card [330, 170, 1530, 930] cut at 166
+ 165.93 pip medium-wide: card [330, 170, 1530, 930] cut at 166
+ 165.93 pip medium-wide: card [330, 170, 1530, 930] cut at 166
+ 165.93 pip medium-wide: card [330, 170, 1530, 930] cut at 166
+ 165.93 pip medium-wide: card [330, 170, 1530, 930] cut at 166
+ 165.93 pip medium-wide: card [330, 170, 1530, 930] cut at 166
+ 165.93 pip medium-wide: card [330, 170, 1530, 930] cut at 166
+ 165.93 pip medium-wide: card [330, 170, 1530, 930] cut at 166
+ 165.93 pip medium-wide: card [330, 170, 1530, 930] cut at 166
+ 165.93 pip medium-wide: card [330, 170, 1530, 930] cut at 166
+ 165.93 pip medium-wide: card [330, 170, 1530, 930] cut at 166
+ 165.93 pip medium-wide: card [330, 170, 1530, 930] cut at 166
+ 165.93 pip medium-wide: card [330, 170, 1530, 930] cut at 166
+ 165.93 pip medium-wide: card [330, 170, 1530, 930] cut at 166
+ 165.93 pip medium-wide: basil head cut at 166
+ 165.93 pip medium-wide: basil head cut at 166
+ 165.93 pip medium-wide: basil head cut at 166
+ 165.93 pip medium-wide: basil head cut at 166
+ 165.93 pip medium-wide: basil head cut at 166
+ 165.93 pip medium-wide: basil head cut at 166
+ 165.93 pip medium-wide: basil head cut at 166
+ 165.93 pip medium-wide: basil head cut at 166
+ 165.93 pip medium-wide: basil head cut at 166
+ 165.93 pip medium-wide: basil head cut at 166
+ 165.93 pip medium-wide: basil head cut at 166
+ 165.93 pip medium-wide: basil head cut at 166
+ 165.93 pip medium-wide: basil head cut at 166
+ 165.93 pip medium-wide: basil head cut at 166
+ 165.93 pip medium-wide: basil head cut at 166
+ 165.93 pip with the panel: basil head cut at 166
+ 165.93 two-shot pip + momo: card [788, 815, 1176, 1007] cut at 166
+ 165.93 two-shot pip + momo: card [330, 170, 1530, 930] cut at 166
+ 165.93 two-shot pip + momo: card [330, 170, 1530, 930] cut at 166
+ 165.93 two-shot pip + basil: pip head out at 166
+ 165.93 wide (closer): pip head out at 166
+ 165.93 wide (closer): pip head out at 166
+ 165.93 wide (closer): same as the shot before
+ 165.93 wide (closer): basil head cut at 166
+ 165.93 wide (closer): same as the shot before
+ 165.93 wide (closer): pip head out at 166
+ 165.93 wide (closer): pip head out at 166
+ 165.93 wide (closer): pip head out at 166
+ 165.93 wide (closer): basil head cut at 166
+ 165.93 wide (closer): same as the shot before
+ 165.93 wide (closer): pip head out at 166
+ 165.93 wide (closer): pip head out at 166
+ 165.93 wide (closer): same as the shot before
+ 165.93 wide (closer): basil head cut at 166
+ 165.93 wide (closer): same as the shot before
+ 165.93 wide (closer): pip head out at 166
+ 165.93 wide (closer): pip head out at 166
+ 165.93 wide (closer): pip head out at 166
+ 165.93 wide (closer): card [788, 815, 1176, 1007] cut at 166
+ 165.93 wide (closer): pip head out at 166
+ 165.93 wide (closer): pip head out at 166
+ 165.93 wide (closer): pip head out at 166
+ 165.93 wide (closer): pip head out at 166
+ 165.93 wide (closer): momo head cut at 166
+ 165.93 wide (closer): pip head out at 166
+ 165.93 wide (closer): pip head out at 166
+ 165.93 wide (closer): pip head out at 166
+ 165.93 wide (closer): pip head out at 166
+ 165.93 wide (closer): words [1000, 957, 1140, 1001] cut at 166
+ 165.93 wide (closer): pip head out at 166
+ 172.27 with the card: the lcleaf panel cut at 172.5
+ 172.27 with the card: the lcleaf panel cut at 172.5
+ 172.27 with the card: the lcleaf panel cut at 172.5
+ 172.27 the look-closer panel: card [788, 815, 1176, 1007] cut at 172.5
+ 172.27 wide (closer): card [788, 815, 1176, 1007] cut at 172.5
+ 172.27 wide (closer): card [788, 815, 1176, 1007] cut at 172.5
+ 172.27 wide (closer): card [788, 815, 1176, 1007] cut at 172.5
+ 172.27 wide (closer): card [788, 815, 1176, 1007] cut at 172.5
+ 172.27 wide (closer): card [788, 815, 1176, 1007] cut at 172.5
+ 172.27 wide (closer): card [788, 815, 1176, 1007] cut at 172.5
+ 172.27 wide (closer): card [788, 815, 1176, 1007] cut at 172.5
+ 172.27 wide (closer): card [788, 815, 1176, 1007] cut at 172.5
+ 172.27 wide (closer): card [788, 815, 1176, 1007] cut at 172.5
+ 172.27 wide (closer): card [788, 815, 1176, 1007] cut at 172.5
+ 218.46 basil close-up: card [84, 315, 576, 676] cut at 218.5
+ 218.46 basil close-up: momo head cut at 218.5
+ 218.46 basil close-up: card [264, 495, 396, 651] cut at 218.5
+ 218.46 basil close-up: card [84, 315, 576, 676] cut at 218.5
+ 218.46 basil close-up: card [84, 315, 576, 676] cut at 218.5
+ 218.46 basil close-up: card [84, 315, 576, 676] cut at 218.5
+ 218.46 basil close-up: momo head cut at 218.5
+ 218.46 basil close-up: card [264, 495, 396, 651] cut at 218.5
+ 218.46 basil close-up: card [84, 315, 576, 676] cut at 218.5
+ 218.46 basil close-up: card [84, 315, 576, 676] cut at 218.5
+ 218.46 basil close-up: card [84, 315, 576, 676] cut at 218.5
+ 218.46 basil close-up: momo head cut at 218.5
+ 218.46 basil close-up: card [264, 495, 396, 651] cut at 218.5
+ 218.46 basil close-up: card [84, 315, 576, 676] cut at 218.5
+ 218.46 basil close-up: card [84, 315, 576, 676] cut at 218.5
+ 218.46 basil close-up: card [84, 315, 576, 676] cut at 218.5
+ 218.46 basil close-up: momo head cut at 218.5
+ 218.46 basil close-up: pip head cut at 218.5
+ 218.46 basil close-up: momo head cut at 218.5
+ 218.46 basil close-up: momo head cut at 218.5
+ 218.46 basil close-up: card [84, 315, 576, 676] cut at 218.5
+ 218.46 basil close-up: momo head cut at 218.5
+ 218.46 basil close-up: pip head cut at 218.5
+ 218.46 basil close-up: momo head cut at 218.5
+ 218.46 basil close-up: momo head cut at 218.5
+ 218.46 basil close-up: card [84, 315, 576, 676] cut at 218.5
+ 218.46 basil close-up: momo head cut at 218.5
+ 218.46 basil close-up: pip head cut at 218.5
+ 218.46 basil close-up: momo head cut at 218.5
+ 218.46 basil close-up: momo head cut at 218.5
+ 218.46 basil medium: same as the shot before
+ 224.33 momo close-up: basil head cut at 224.5
+ 224.33 momo close-up: basil head cut at 224.5
+ 224.33 momo close-up: momo face under the HUD at 224.5
+ 224.33 momo close-up: pip face under the HUD at 224.5
+ 224.33 momo close-up: pip face under the HUD at 224.5
+ 224.33 momo close-up: basil head cut at 224.5
+ 224.33 momo close-up: basil head cut at 224.5
+ 224.33 momo close-up: momo face under the HUD at 224.5
+ 224.33 momo close-up: pip face under the HUD at 224.5
+ 224.33 momo close-up: pip face under the HUD at 224.5
+ 224.33 momo close-up: basil head cut at 224.5
+ 224.33 momo close-up: basil head cut at 224.5
+ 224.33 momo close-up: momo face under the HUD at 224.5
+ 224.33 momo close-up: pip face under the HUD at 224.5
+ 224.33 momo close-up: pip face under the HUD at 224.5
+ 224.33 momo close-up: pip head cut at 224.5
+ 224.33 momo close-up: basil head cut at 224.5
+ 224.33 momo close-up: pip head cut at 224.5
+ 230.27 the sound-word: snail face under the HUD at 230.5
+ 230.27 the sound-word: basil head cut at 230.5
+ 230.27 the sound-word: basil head cut at 230.5
+ 230.27 group: card [84, 315, 576, 676] cut at 230.5
+ 230.27 wide (closer): card [84, 315, 576, 676] cut at 230.5
+ 234.87 momo close-up: basil head cut at 235
+ 234.87 momo close-up: basil head cut at 235
+ 234.87 momo close-up: pip head cut at 235
+ 240.33 pip close-up: same as the shot before
+ 240.33 pip close-up: same as the shot before
+ 240.33 pip close-up: basil head cut at 240.5
+ 240.33 pip close-up: same as the shot before
+ 240.33 pip close-up: same as the shot before
+ 240.33 pip close-up: same as the shot before
+ 240.33 pip close-up: same as the shot before
+ 240.33 pip close-up: basil head cut at 240.5
+ 240.33 pip close-up: same as the shot before
+ 240.33 pip close-up: same as the shot before
+ 240.33 pip close-up: same as the shot before
+ 240.33 pip close-up: same as the shot before
+ 240.33 pip close-up: basil head cut at 240.5
+ 240.33 pip close-up: same as the shot before
+ 240.33 pip close-up: same as the shot before
+ 240.33 pip close-up: same as the shot before
+ 240.33 pip close-up: same as the shot before
+ 240.33 pip close-up: basil head cut at 240.5
+ 240.33 pip close-up: same as the shot before
+ 240.33 pip close-up: same as the shot before
+ 240.33 pip close-up: same as the shot before
+ 240.33 pip close-up: same as the shot before
+ 240.33 pip close-up: basil head cut at 240.5
+ 240.33 pip close-up: same as the shot before
+ 240.33 pip close-up: same as the shot before
+ 240.33 pip close-up: same as the shot before
+ 240.33 pip close-up: same as the shot before
+ 240.33 pip close-up: basil head cut at 240.5
+ 240.33 pip close-up: same as the shot before
+ 240.33 pip close-up: same as the shot before
+ 240.33 pip medium: basil head cut at 240.5
+ 240.33 pip medium: basil head cut at 240.5
+ 240.33 pip medium: card [415, 458, 556, 623] cut at 240.5
+ 240.33 pip medium: basil head cut at 240.5
+ 240.33 pip medium: basil head cut at 240.5
+ 240.33 pip medium: basil head cut at 240.5
+ 240.33 pip medium: basil head cut at 240.5
+ 240.33 pip medium: card [415, 458, 556, 623] cut at 240.5
+ 240.33 pip medium: basil head cut at 240.5
+ 240.33 pip medium: basil head cut at 240.5
+ 240.33 pip medium: basil head cut at 240.5
+ 240.33 pip medium: basil head cut at 240.5
+ 240.33 pip medium: card [415, 458, 556, 623] cut at 240.5
+ 240.33 pip medium: basil head cut at 240.5
+ 240.33 pip medium: basil head cut at 240.5
+ 240.33 pip medium-wide: snail face under the HUD at 240.5
+ 240.33 pip medium-wide: snail face under the HUD at 240.5
+ 240.33 pip medium-wide: glitch head cut at 240.5
+ 240.33 pip medium-wide: snail face under the HUD at 240.5
+ 240.33 pip medium-wide: snail face under the HUD at 240.5
+ 240.33 pip medium-wide: snail face under the HUD at 240.5
+ 240.33 pip medium-wide: snail face under the HUD at 240.5
+ 240.33 pip medium-wide: glitch head cut at 240.5
+ 240.33 pip medium-wide: snail face under the HUD at 240.5
+ 240.33 pip medium-wide: snail face under the HUD at 240.5
+ 240.33 pip medium-wide: snail face under the HUD at 240.5
+ 240.33 pip medium-wide: snail face under the HUD at 240.5
+ 240.33 pip medium-wide: glitch head cut at 240.5
+ 240.33 pip medium-wide: snail face under the HUD at 240.5
+ 240.33 pip medium-wide: snail face under the HUD at 240.5
+ 240.33 pip medium-wide: card [84, 315, 576, 676] cut at 240.5
+ 240.33 pip medium-wide: card [84, 315, 576, 676] cut at 240.5
+ 240.33 pip medium-wide: glitch head cut at 240.5
+ 240.33 pip medium-wide: card [84, 315, 576, 676] cut at 240.5
+ 240.33 pip medium-wide: card [84, 315, 576, 676] cut at 240.5
+ 240.33 pip medium-wide: card [84, 315, 576, 676] cut at 240.5
+ 240.33 pip medium-wide: card [84, 315, 576, 676] cut at 240.5
+ 240.33 pip medium-wide: glitch head cut at 240.5
+ 240.33 pip medium-wide: card [84, 315, 576, 676] cut at 240.5
+ 240.33 pip medium-wide: card [84, 315, 576, 676] cut at 240.5
+ 240.33 pip medium-wide: card [84, 315, 576, 676] cut at 240.5
+ 240.33 pip medium-wide: card [84, 315, 576, 676] cut at 240.5
+ 240.33 pip medium-wide: glitch head cut at 240.5
+ 240.33 pip medium-wide: card [84, 315, 576, 676] cut at 240.5
+ 240.33 pip medium-wide: card [84, 315, 576, 676] cut at 240.5
+ 240.33 two-shot pip + glitch: same as the shot before
+ 245.30 basil with the card: card [84, 315, 576, 676] cut at 245.5
+ 245.30 basil with the card: card [84, 315, 576, 676] cut at 245.5
+ 245.30 basil close-up: card [84, 315, 576, 676] cut at 245.5
+ 245.30 basil close-up: momo head cut at 245.5
+ 245.30 basil close-up: momo face under the HUD at 245.5
+ 245.30 basil close-up: card [84, 315, 576, 676] cut at 245.5
+ 245.30 basil close-up: card [84, 315, 576, 676] cut at 245.5
+ 245.30 basil close-up: card [84, 315, 576, 676] cut at 245.5
+ 245.30 basil close-up: momo head cut at 245.5
+ 245.30 basil close-up: momo face under the HUD at 245.5
+ 245.30 basil close-up: card [84, 315, 576, 676] cut at 245.5
+ 245.30 basil close-up: card [84, 315, 576, 676] cut at 245.5
+ 245.30 basil close-up: card [84, 315, 576, 676] cut at 245.5
+ 245.30 basil close-up: momo head cut at 245.5
+ 245.30 basil close-up: momo face under the HUD at 245.5
+ 245.30 basil close-up: card [84, 315, 576, 676] cut at 245.5
+ 245.30 basil close-up: card [84, 315, 576, 676] cut at 245.5
+ 245.30 basil close-up: card [84, 315, 576, 676] cut at 245.5
+ 245.30 basil close-up: momo head cut at 245.5
+ 245.30 basil close-up: pip head cut at 245.5
+ 245.30 basil close-up: momo head cut at 245.5
+ 245.30 basil close-up: momo head cut at 245.5
+ 245.30 basil close-up: card [84, 315, 576, 676] cut at 245.5
+ 245.30 basil close-up: momo head cut at 245.5
+ 245.30 basil close-up: pip head cut at 245.5
+ 245.30 basil close-up: momo head cut at 245.5
+ 245.30 basil close-up: momo head cut at 245.5
+ 245.30 basil close-up: card [84, 315, 576, 676] cut at 245.5
+ 245.30 basil close-up: momo head cut at 245.5
+ 245.30 basil close-up: pip head cut at 245.5
+ 245.30 basil close-up: momo head cut at 245.5
+ 245.30 basil close-up: momo head cut at 245.5
+ 245.30 basil medium: pip head cut at 245.5
+ 253.23 pip with the card: same as the shot before
+ 253.23 pip with the card: same as the shot before
+ 253.23 pip with the card: basil head cut at 253.25
+ 253.23 pip close-up: same as the shot before
+ 253.23 pip close-up: same as the shot before
+ 253.23 pip close-up: momo face under the HUD at 253.25
+ 253.23 pip close-up: same as the shot before
+ 253.23 pip close-up: same as the shot before
+ 253.23 pip close-up: same as the shot before
+ 253.23 pip close-up: same as the shot before
+ 253.23 pip close-up: momo face under the HUD at 253.25
+ 253.23 pip close-up: same as the shot before
+ 253.23 pip close-up: same as the shot before
+ 253.23 pip close-up: same as the shot before
+ 253.23 pip close-up: same as the shot before
+ 253.23 pip close-up: momo face under the HUD at 253.25
+ 253.23 pip close-up: same as the shot before
+ 253.23 pip close-up: same as the shot before
+ 253.23 pip close-up: same as the shot before
+ 253.23 pip close-up: same as the shot before
+ 253.23 pip close-up: basil head cut at 253.25
+ 253.23 pip close-up: same as the shot before
+ 253.23 pip close-up: same as the shot before
+ 253.23 pip close-up: same as the shot before
+ 253.23 pip close-up: same as the shot before
+ 253.23 pip close-up: basil head cut at 253.25
+ 253.23 pip close-up: same as the shot before
+ 253.23 pip close-up: same as the shot before
+ 253.23 pip close-up: same as the shot before
+ 253.23 pip close-up: same as the shot before
+ 253.23 pip close-up: basil head cut at 253.25
+ 253.23 pip close-up: same as the shot before
+ 253.23 pip close-up: same as the shot before
+ 253.23 pip medium: same as the shot before
+ 253.23 pip medium: same as the shot before
+ 253.23 pip medium: card [415, 458, 556, 623] cut at 253.25
+ 253.23 pip medium: same as the shot before
+ 253.23 pip medium: same as the shot before
+ 253.23 pip medium: same as the shot before
+ 253.23 pip medium: same as the shot before
+ 253.23 pip medium: card [415, 458, 556, 623] cut at 253.25
+ 253.23 pip medium: same as the shot before
+ 253.23 pip medium: same as the shot before
+ 253.23 pip medium: same as the shot before
+ 253.23 pip medium: same as the shot before
+ 253.23 pip medium: card [415, 458, 556, 623] cut at 253.25
+ 253.23 pip medium: same as the shot before
+ 253.23 pip medium: same as the shot before
+ 253.23 pip medium-wide: snail face under the HUD at 253.25
+ 253.23 pip medium-wide: snail face under the HUD at 253.25
+ 253.23 pip medium-wide: glitch head cut at 253.25
+ 253.23 pip medium-wide: snail face under the HUD at 253.25
+ 253.23 pip medium-wide: snail face under the HUD at 253.25
+ 253.23 pip medium-wide: snail face under the HUD at 253.25
+ 253.23 pip medium-wide: snail face under the HUD at 253.25
+ 253.23 pip medium-wide: glitch head cut at 253.25
+ 253.23 pip medium-wide: snail face under the HUD at 253.25
+ 253.23 pip medium-wide: snail face under the HUD at 253.25
+ 253.23 pip medium-wide: snail face under the HUD at 253.25
+ 253.23 pip medium-wide: snail face under the HUD at 253.25
+ 253.23 pip medium-wide: glitch head cut at 253.25
+ 253.23 pip medium-wide: snail face under the HUD at 253.25
+ 253.23 pip medium-wide: snail face under the HUD at 253.25
+ 253.23 pip medium-wide: card [84, 315, 576, 676] cut at 253.25
+ 253.23 pip medium-wide: card [84, 315, 576, 676] cut at 253.25
+ 253.23 pip medium-wide: glitch head cut at 253.25
+ 253.23 pip medium-wide: card [84, 315, 576, 676] cut at 253.25
+ 253.23 pip medium-wide: card [84, 315, 576, 676] cut at 253.25
+ 253.23 pip medium-wide: card [84, 315, 576, 676] cut at 253.25
+ 253.23 pip medium-wide: card [84, 315, 576, 676] cut at 253.25
+ 253.23 pip medium-wide: glitch head cut at 253.25
+ 253.23 pip medium-wide: card [84, 315, 576, 676] cut at 253.25
+ 253.23 pip medium-wide: card [84, 315, 576, 676] cut at 253.25
+ 253.23 pip medium-wide: card [84, 315, 576, 676] cut at 253.25
+ 253.23 pip medium-wide: card [84, 315, 576, 676] cut at 253.25
+ 253.23 pip medium-wide: glitch head cut at 253.25
+ 253.23 pip medium-wide: card [84, 315, 576, 676] cut at 253.25
+ 253.23 pip medium-wide: card [84, 315, 576, 676] cut at 253.25
+ 253.23 two-shot pip + glitch: same as the shot before
+ 253.23 two-shot pip + glitch: same as the shot before
+ 253.23 two-shot pip + glitch: same as the shot before
+ 253.23 two-shot pip + momo: same as the shot before
+ 253.23 two-shot pip + momo: same as the shot before
+ 253.23 two-shot pip + momo: same as the shot before
+ 253.23 group: card [84, 315, 576, 676] cut at 253.25
+ 253.23 wide (closer): card [84, 315, 576, 676] cut at 253.25
+ 253.23 wide (closer): pip head out at 253.25
+ 253.23 wide (closer): card [84, 315, 576, 676] cut at 253.25
+ 253.23 wide (closer): pip head out at 253.25
+ 253.23 wide (closer): card [84, 315, 576, 676] cut at 253.25
+ 253.23 wide (closer): card [84, 315, 576, 676] cut at 253.25
+ 253.23 wide (closer): pip head out at 253.25
+ 253.23 wide (closer): card [84, 315, 576, 676] cut at 253.25
+ 253.23 wide (closer): pip head out at 253.25
+ 253.23 wide (closer): card [84, 315, 576, 676] cut at 253.25
+ 253.23 wide (closer): card [84, 315, 576, 676] cut at 253.25
+ 253.23 wide (closer): pip head out at 253.25
+ 253.23 wide (closer): card [84, 315, 576, 676] cut at 253.25
+ 253.23 wide (closer): pip head out at 253.25
+ 253.23 wide (closer): card [84, 315, 576, 676] cut at 253.25
+ 253.23 wide (closer): card [84, 315, 576, 676] cut at 253.25
+ 253.23 wide (closer): pip head out at 253.25
+ 253.23 wide (closer): glitch head cut at 253.25
+ 253.23 wide (closer): pip head out at 253.25
+ 253.23 wide (closer): card [415, 458, 556, 623] cut at 253.25
+ 253.23 wide (closer): card [84, 315, 576, 676] cut at 253.25
+ 253.23 wide (closer): pip head out at 253.25
+ 253.23 wide (closer): glitch head cut at 253.25
+ 253.23 wide (closer): pip head out at 253.25
+ 253.23 wide (closer): card [415, 458, 556, 623] cut at 253.25
+ 253.23 wide (closer): card [84, 315, 576, 676] cut at 253.25
+ 253.23 wide (closer): pip head out at 253.25
+ 253.23 wide (closer): glitch head cut at 253.25
+ 253.23 wide (closer): pip head out at 253.25
+ 253.23 wide (closer): card [415, 458, 556, 623] cut at 253.25
+ 261.73 group: card [84, 315, 576, 676] cut at 261.75
+ 261.73 wide (closer): card [84, 315, 576, 676] cut at 261.75
+ 264.10 basil close-up: card [84, 315, 576, 676] cut at 264.25
+ 264.10 basil close-up: basil face under the HUD at 264.25
+ 264.10 basil close-up: momo face under the HUD at 264.25
+ 264.10 basil close-up: basil face under the HUD at 264.25
+ 264.10 basil close-up: basil face under the HUD at 264.25
+ 264.10 basil close-up: card [84, 315, 576, 676] cut at 264.25
+ 264.10 basil close-up: basil face under the HUD at 264.25
+ 264.10 basil close-up: momo face under the HUD at 264.25
+ 264.10 basil close-up: basil face under the HUD at 264.25
+ 264.10 basil close-up: basil face under the HUD at 264.25
+ 264.10 basil close-up: card [84, 315, 576, 676] cut at 264.25
+ 264.10 basil close-up: basil face under the HUD at 264.25
+ 264.10 basil close-up: momo face under the HUD at 264.25
+ 264.10 basil close-up: basil face under the HUD at 264.25
+ 264.10 basil close-up: basil face under the HUD at 264.25
+ 264.10 basil close-up: card [84, 315, 576, 676] cut at 264.25
+ 264.10 basil close-up: momo head cut at 264.25
+ 264.10 basil close-up: pip head cut at 264.25
+ 264.10 basil close-up: momo head cut at 264.25
+ 264.10 basil close-up: momo head cut at 264.25
+ 264.10 basil close-up: card [84, 315, 576, 676] cut at 264.25
+ 264.10 basil close-up: momo head cut at 264.25
+ 264.10 basil close-up: pip head cut at 264.25
+ 264.10 basil close-up: momo head cut at 264.25
+ 264.10 basil close-up: momo head cut at 264.25
+ 264.10 basil close-up: card [84, 315, 576, 676] cut at 264.25
+ 264.10 basil close-up: momo head cut at 264.25
+ 264.10 basil close-up: pip head cut at 264.25
+ 264.10 basil close-up: momo head cut at 264.25
+ 264.10 basil close-up: momo head cut at 264.25
+ 264.10 basil medium: pip head cut at 264.25
+ 268.10 momo close-up: basil head cut at 268.25
+ 268.10 momo close-up: basil head cut at 268.25
+ 268.10 momo close-up: pip head cut at 268.25
+ 268.10 momo close-up: pip face under the HUD at 268.75
+ 268.10 momo close-up: pip face under the HUD at 268.75
+ 268.10 momo close-up: basil head cut at 268.25
+ 268.10 momo close-up: basil head cut at 268.25
+ 268.10 momo close-up: pip head cut at 268.25
+ 268.10 momo close-up: pip face under the HUD at 268.75
+ 268.10 momo close-up: pip face under the HUD at 268.75
+ 268.10 momo close-up: basil head cut at 268.25
+ 268.10 momo close-up: basil head cut at 268.25
+ 268.10 momo close-up: pip head cut at 268.25
+ 268.10 momo close-up: pip face under the HUD at 268.75
+ 268.10 momo close-up: pip face under the HUD at 268.75
+ 268.10 momo close-up: pip head cut at 268.25
+ 268.10 momo close-up: basil head cut at 268.25
+ 268.10 momo close-up: pip head cut at 268.25
+ 282.97 basil with the card: momo head cut at 283
+ 282.97 basil with the card: words [165, 338, 495, 364] cut at 283
+ 282.97 basil with the card: pip head cut at 283
+ 282.97 basil close-up: card [84, 315, 576, 676] cut at 283
+ 282.97 basil close-up: momo head cut at 283
+ 282.97 basil close-up: card [219, 744, 678, 971] cut at 283
+ 282.97 basil close-up: card [84, 315, 576, 676] cut at 283
+ 282.97 basil close-up: card [84, 315, 576, 676] cut at 283
+ 282.97 basil close-up: card [84, 315, 576, 676] cut at 283
+ 282.97 basil close-up: momo head cut at 283
+ 282.97 basil close-up: card [219, 744, 678, 971] cut at 283
+ 282.97 basil close-up: card [84, 315, 576, 676] cut at 283
+ 282.97 basil close-up: card [84, 315, 576, 676] cut at 283
+ 282.97 basil close-up: card [84, 315, 576, 676] cut at 283
+ 282.97 basil close-up: momo head cut at 283
+ 282.97 basil close-up: card [219, 744, 678, 971] cut at 283
+ 282.97 basil close-up: card [84, 315, 576, 676] cut at 283
+ 282.97 basil close-up: card [84, 315, 576, 676] cut at 283
+ 282.97 basil close-up: card [84, 315, 576, 676] cut at 283
+ 282.97 basil close-up: momo head cut at 283
+ 282.97 basil close-up: pip head cut at 283
+ 282.97 basil close-up: momo head cut at 283
+ 282.97 basil close-up: momo head cut at 283
+ 282.97 basil close-up: card [84, 315, 576, 676] cut at 283
+ 282.97 basil close-up: momo head cut at 283
+ 282.97 basil close-up: pip head cut at 283
+ 282.97 basil close-up: momo head cut at 283
+ 282.97 basil close-up: momo head cut at 283
+ 282.97 basil close-up: card [84, 315, 576, 676] cut at 283
+ 282.97 basil close-up: momo head cut at 283
+ 282.97 basil close-up: pip head cut at 283
+ 282.97 basil close-up: momo head cut at 283
+ 282.97 basil close-up: momo head cut at 283
+ 282.97 basil medium: pip head cut at 283
+ 286.53 basil with the card: same as the shot before
+ 286.53 basil with the card: same as the shot before
+ 286.53 basil with the card: same as the shot before
+ 286.53 basil close-up: card [84, 315, 576, 676] cut at 286.75
+ 286.53 basil close-up: momo head cut at 286.75
+ 286.53 basil close-up: momo face under the HUD at 286.75
+ 286.53 basil close-up: card [84, 315, 576, 676] cut at 286.75
+ 286.53 basil close-up: card [84, 315, 576, 676] cut at 286.75
+ 286.53 basil close-up: card [84, 315, 576, 676] cut at 286.75
+ 286.53 basil close-up: momo head cut at 286.75
+ 286.53 basil close-up: momo face under the HUD at 286.75
+ 286.53 basil close-up: card [84, 315, 576, 676] cut at 286.75
+ 286.53 basil close-up: card [84, 315, 576, 676] cut at 286.75
+ 286.53 basil close-up: card [84, 315, 576, 676] cut at 286.75
+ 286.53 basil close-up: momo head cut at 286.75
+ 286.53 basil close-up: momo face under the HUD at 286.75
+ 286.53 basil close-up: card [84, 315, 576, 676] cut at 286.75
+ 286.53 basil close-up: card [84, 315, 576, 676] cut at 286.75
+ 286.53 basil close-up: same as the shot before
+ 286.53 basil close-up: same as the shot before
+ 286.53 basil close-up: pip head cut at 286.75
+ 286.53 basil close-up: same as the shot before
+ 286.53 basil close-up: same as the shot before
+ 286.53 basil close-up: same as the shot before
+ 286.53 basil close-up: same as the shot before
+ 286.53 basil close-up: pip head cut at 286.75
+ 286.53 basil close-up: same as the shot before
+ 286.53 basil close-up: same as the shot before
+ 286.53 basil close-up: same as the shot before
+ 286.53 basil close-up: same as the shot before
+ 286.53 basil close-up: pip head cut at 286.75
+ 286.53 basil close-up: same as the shot before
+ 286.53 basil close-up: same as the shot before
+ 286.53 basil medium: same as the shot before
+ 286.53 basil medium: same as the shot before
+ 286.53 basil medium: card [219, 744, 678, 971] cut at 286.75
+ 286.53 basil medium: same as the shot before
+ 286.53 basil medium: same as the shot before
+ 286.53 basil medium: same as the shot before
+ 286.53 basil medium: same as the shot before
+ 286.53 basil medium: card [219, 744, 678, 971] cut at 286.75
+ 286.53 basil medium: same as the shot before
+ 286.53 basil medium: same as the shot before
+ 286.53 basil medium: same as the shot before
+ 286.53 basil medium: same as the shot before
+ 286.53 basil medium: card [219, 744, 678, 971] cut at 286.75
+ 286.53 basil medium: same as the shot before
+ 286.53 basil medium: same as the shot before
+ 286.53 basil medium-wide: same as the shot before
+ 286.53 basil medium-wide: same as the shot before
+ 286.53 basil medium-wide: card [84, 315, 576, 676] cut at 286.75
+ 286.53 basil medium-wide: same as the shot before
+ 286.53 basil medium-wide: same as the shot before
+ 286.53 basil medium-wide: same as the shot before
+ 286.53 basil medium-wide: same as the shot before
+ 286.53 basil medium-wide: card [84, 315, 576, 676] cut at 286.75
+ 286.53 basil medium-wide: same as the shot before
+ 286.53 basil medium-wide: same as the shot before
+ 286.53 basil medium-wide: same as the shot before
+ 286.53 basil medium-wide: same as the shot before
+ 286.53 basil medium-wide: card [84, 315, 576, 676] cut at 286.75
+ 286.53 basil medium-wide: same as the shot before
+ 286.53 basil medium-wide: same as the shot before
+ 292.87 with the card: momo head cut at 293
+ 292.87 with the card: words [165, 338, 495, 364] cut at 293
+ 292.87 with the card: pip head cut at 293
+ 292.87 group: card [84, 315, 576, 676] cut at 293
+ 292.87 wide (closer): card [84, 315, 576, 676] cut at 293
+ 292.87 wide (closer): same as the shot before
+ 292.87 wide (closer): card [219, 744, 678, 971] cut at 293
+ 292.87 wide (closer): pip head cut at 293
+ 292.87 wide (closer): card [219, 744, 678, 971] cut at 293
+ 292.87 wide (closer): card [219, 744, 678, 971] cut at 293
+ 292.87 wide (closer): card [219, 744, 678, 971] cut at 293
+ 292.87 wide (closer): card [219, 744, 678, 971] cut at 293
+ 292.87 wide (closer): pip head cut at 293
+ 292.87 wide (closer): card [219, 744, 678, 971] cut at 293
+ 292.87 wide (closer): card [84, 315, 576, 676] cut at 293
+ 292.87 wide (closer): same as the shot before
+ 292.87 wide (closer): card [219, 744, 678, 971] cut at 293
+ 292.87 wide (closer): same as the shot before
+ 292.87 wide (closer): card [219, 744, 678, 971] cut at 293
+ 292.87 wide (closer): card [219, 744, 678, 971] cut at 293
+ 292.87 wide (closer): same as the shot before
+ 292.87 wide (closer): glitch head cut at 293
+ 292.87 wide (closer): pip head cut at 293
+ 292.87 wide (closer): basil head cut at 293
+ 292.87 wide (closer): card [219, 744, 678, 971] cut at 293
+ 292.87 wide (closer): pip head cut at 293
+ 292.87 wide (closer): glitch head cut at 293
+ 292.87 wide (closer): pip head cut at 293
+ 292.87 wide (closer): basil head cut at 293
+ 292.87 wide (closer): card [84, 315, 576, 676] cut at 293
+ 292.87 wide (closer): same as the shot before
+ 292.87 wide (closer): glitch head cut at 293
+ 292.87 wide (closer): pip head cut at 293
+ 292.87 wide (closer): basil head cut at 293
+ 297.33 basil with the card: momo head cut at 297.5
+ 297.33 basil with the card: words [165, 338, 495, 364] cut at 297.5
+ 297.33 basil with the card: pip head cut at 297.5
+ 297.33 basil close-up: card [84, 315, 576, 676] cut at 297.5
+ 297.33 basil close-up: card [84, 315, 576, 676] cut at 297.5
+ 297.33 basil close-up: card [219, 744, 678, 971] cut at 297.5
+ 297.33 basil close-up: card [84, 315, 576, 676] cut at 297.5
+ 297.33 basil close-up: card [84, 315, 576, 676] cut at 297.5
+ 297.33 basil close-up: card [84, 315, 576, 676] cut at 297.5
+ 297.33 basil close-up: card [84, 315, 576, 676] cut at 297.5
+ 297.33 basil close-up: card [219, 744, 678, 971] cut at 297.5
+ 297.33 basil close-up: card [84, 315, 576, 676] cut at 297.5
+ 297.33 basil close-up: card [84, 315, 576, 676] cut at 297.5
+ 297.33 basil close-up: card [84, 315, 576, 676] cut at 297.5
+ 297.33 basil close-up: card [84, 315, 576, 676] cut at 297.5
+ 297.33 basil close-up: card [219, 744, 678, 971] cut at 297.5
+ 297.33 basil close-up: card [84, 315, 576, 676] cut at 297.5
+ 297.33 basil close-up: card [84, 315, 576, 676] cut at 297.5
+ 297.33 basil close-up: card [84, 315, 576, 676] cut at 297.5
+ 297.33 basil close-up: momo head cut at 297.5
+ 297.33 basil close-up: pip head cut at 297.5
+ 297.33 basil close-up: momo head cut at 297.5
+ 297.33 basil close-up: momo head cut at 297.5
+ 297.33 basil close-up: card [84, 315, 576, 676] cut at 297.5
+ 297.33 basil close-up: momo head cut at 297.5
+ 297.33 basil close-up: pip head cut at 297.5
+ 297.33 basil close-up: momo head cut at 297.5
+ 297.33 basil close-up: momo head cut at 297.5
+ 297.33 basil close-up: card [84, 315, 576, 676] cut at 297.5
+ 297.33 basil close-up: momo head cut at 297.5
+ 297.33 basil close-up: pip head cut at 297.5
+ 297.33 basil close-up: momo head cut at 297.5
+ 297.33 basil close-up: momo head cut at 297.5
+ 297.33 basil medium: pip head cut at 297.5
+ 297.33 basil medium: sound-word CASE CLOSED! off its spot at 298.25
+ 297.33 basil medium: card [219, 744, 678, 971] cut at 297.5
+ 297.33 basil medium: sound-word CASE CLOSED! off its spot at 298.25
+ 297.33 basil medium: sound-word CASE CLOSED! off its spot at 298.25
+ 297.33 basil medium: pip head cut at 297.5
+ 297.33 basil medium: sound-word CASE CLOSED! off its spot at 298.25
+ 297.33 basil medium: card [219, 744, 678, 971] cut at 297.5
+ 297.33 basil medium: sound-word CASE CLOSED! off its spot at 298.25
+ 297.33 basil medium: sound-word CASE CLOSED! off its spot at 298.25
+ 297.33 basil medium: pip head cut at 297.5
+ 297.33 basil medium: sound-word CASE CLOSED! off its spot at 298.25
+ 297.33 basil medium: card [219, 744, 678, 971] cut at 297.5
+ 297.33 basil medium: sound-word CASE CLOSED! off its spot at 298.25
+ 297.33 basil medium: sound-word CASE CLOSED! off its spot at 298.25
+ 297.33 basil medium-wide: pip head cut at 297.5
+ 297.33 basil medium-wide: pip head cut at 297.5
+ 297.33 basil medium-wide: card [84, 315, 576, 676] cut at 297.5
+ 297.33 basil medium-wide: pip head cut at 297.5
+ 297.33 basil medium-wide: pip head cut at 297.5
+ 297.33 basil medium-wide: pip head cut at 297.5
+ 297.33 basil medium-wide: pip head cut at 297.5
+ 297.33 basil medium-wide: card [84, 315, 576, 676] cut at 297.5
+ 297.33 basil medium-wide: pip head cut at 297.5
+ 297.33 basil medium-wide: pip head cut at 297.5
+ 297.33 basil medium-wide: pip head cut at 297.5
+ 297.33 basil medium-wide: pip head cut at 297.5
+ 297.33 basil medium-wide: card [84, 315, 576, 676] cut at 297.5
+ 297.33 basil medium-wide: pip head cut at 297.5
+ 297.33 basil medium-wide: pip head cut at 297.5
+ 300.44 glitch with the sound-word: momo head cut at 300.5
+ 300.44 glitch with the sound-word: momo head cut at 300.5
+ 300.44 glitch close-up: pip head cut at 300.5
+ 300.44 glitch close-up: pip head cut at 300.5
+ 300.44 glitch close-up: glitch head out at 300.75
+ 300.44 glitch close-up: pip head cut at 300.5
+ 300.44 glitch close-up: pip head cut at 300.5
+ 300.44 glitch close-up: pip head cut at 300.5
+ 300.44 glitch close-up: pip head cut at 300.5
+ 300.44 glitch close-up: glitch head out at 300.75
+ 300.44 glitch close-up: pip head cut at 300.5
+ 300.44 glitch close-up: pip head cut at 300.5
+ 300.44 glitch close-up: pip head cut at 300.5
+ 300.44 glitch close-up: pip head cut at 300.5
+ 300.44 glitch close-up: glitch head out at 300.75
+ 300.44 glitch close-up: pip head cut at 300.5
+ 300.44 glitch close-up: pip head cut at 300.5
+ 300.44 glitch close-up: pip head cut at 300.5
+ 300.44 glitch close-up: pip head cut at 300.5
+ 300.44 glitch close-up: glitch head out at 300.75
+ 300.44 glitch close-up: pip head cut at 300.5
+ 300.44 glitch close-up: pip head cut at 300.5
+ 300.44 glitch close-up: pip head cut at 300.5
+ 300.44 glitch close-up: pip head cut at 300.5
+ 300.44 glitch close-up: glitch head out at 300.75
+ 300.44 glitch close-up: pip head cut at 300.5
+ 300.44 glitch close-up: pip head cut at 300.5
+ 300.44 glitch close-up: pip head cut at 300.5
+ 300.44 glitch close-up: pip head cut at 300.5
+ 300.44 glitch close-up: glitch head out at 300.75
+ 300.44 glitch close-up: pip head cut at 300.5
+ 300.44 glitch close-up: pip head cut at 300.5
+ 306.50 basil with the card: momo head cut at 306.5
+ 310.23 pip with the card: momo head cut at 310.25
+ 310.23 pip with the card: same as the shot before
+ 310.23 pip with the card: same as the shot before
+ 310.23 pip close-up: momo head cut at 310.25
+ 314.57 pip with the card: momo head cut at 314.75
+ 314.57 pip with the card: momo head cut at 314.75
+ 318.27 glitch close-up: pip head cut at 318.5
+ 318.27 glitch close-up: pip head cut at 318.5
+ 318.27 glitch close-up: pip head cut at 318.75
+ 318.27 glitch close-up: pip head cut at 318.5
+ 318.27 glitch close-up: pip head cut at 318.5
+ 318.27 glitch close-up: pip head cut at 318.5
+ 318.27 glitch close-up: pip head cut at 318.5
+ 318.27 glitch close-up: pip head cut at 318.75
+ 318.27 glitch close-up: pip head cut at 318.5
+ 318.27 glitch close-up: pip head cut at 318.5
+ 318.27 glitch close-up: pip head cut at 318.5
+ 318.27 glitch close-up: pip head cut at 318.5
+ 318.27 glitch close-up: pip head cut at 318.75
+ 318.27 glitch close-up: pip head cut at 318.5
+ 318.27 glitch close-up: pip head cut at 318.5
+ 318.27 glitch close-up: pip head cut at 318.5
+ 318.27 glitch close-up: pip head cut at 318.5
+ 321.50 glitch close-up: same as the shot before
+ 321.50 glitch close-up: pip head cut at 321.5
+ 321.50 glitch close-up: same as the shot before
+ 321.50 glitch close-up: pip head cut at 321.5
+ 321.50 glitch close-up: pip head cut at 321.5
+ 321.50 glitch close-up: same as the shot before
+ 321.50 glitch close-up: pip head cut at 321.5
+ 321.50 glitch close-up: same as the shot before
+ 321.50 glitch close-up: pip head cut at 321.5
+ 321.50 glitch close-up: pip head cut at 321.5
+ 321.50 glitch close-up: same as the shot before
+ 321.50 glitch close-up: pip head cut at 321.5
+ 321.50 glitch close-up: same as the shot before
+ 321.50 glitch close-up: pip head cut at 321.5
+ 321.50 glitch close-up: pip head cut at 321.5
+ 321.50 glitch close-up: same as the shot before
+ 321.50 glitch close-up: pip head cut at 321.5
+ 321.50 glitch close-up: same as the shot before
+ 321.50 glitch close-up: pip head cut at 321.5
+ 321.50 glitch close-up: pip head cut at 321.5
+ 321.50 glitch close-up: same as the shot before
+ 321.50 glitch close-up: pip head cut at 321.5
+ 321.50 glitch close-up: same as the shot before
+ 321.50 glitch close-up: pip head cut at 321.5
+ 321.50 glitch close-up: pip head cut at 321.5
+ 321.50 glitch close-up: same as the shot before
+ 321.50 glitch close-up: pip head cut at 321.5
+ 321.50 glitch close-up: same as the shot before
+ 321.50 glitch close-up: pip head cut at 321.5
+ 321.50 glitch close-up: pip head cut at 321.5
+ 321.50 glitch medium: same as the shot before
+ 321.50 glitch medium: same as the shot before
+ 321.50 glitch medium: same as the shot before
+ 321.50 glitch medium: same as the shot before
+ 321.50 glitch medium: same as the shot before
+ 321.50 glitch medium: same as the shot before
+ 321.50 glitch medium: same as the shot before
+ 321.50 glitch medium: same as the shot before
+ 321.50 glitch medium: same as the shot before
+ 321.50 glitch medium: same as the shot before
+ 321.50 glitch medium: same as the shot before
+ 321.50 glitch medium: same as the shot before
+ 321.50 glitch medium: same as the shot before
+ 321.50 glitch medium: same as the shot before
+ 321.50 glitch medium: same as the shot before
+ 321.50 glitch medium-wide: momo head cut at 321.5
+ 321.50 glitch medium-wide: momo head cut at 321.5
+ 321.50 glitch medium-wide: momo head cut at 321.5
+ 321.50 glitch medium-wide: momo head cut at 321.5
+ 321.50 glitch medium-wide: momo head cut at 321.5
+ 321.50 glitch medium-wide: momo head cut at 321.5
+ 321.50 glitch medium-wide: momo head cut at 321.5
+ 321.50 glitch medium-wide: momo head cut at 321.5
+ 321.50 glitch medium-wide: momo head cut at 321.5
+ 321.50 glitch medium-wide: momo head cut at 321.5
+ 321.50 glitch medium-wide: momo head cut at 321.5
+ 321.50 glitch medium-wide: momo head cut at 321.5
+ 321.50 glitch medium-wide: momo head cut at 321.5
+ 321.50 glitch medium-wide: momo head cut at 321.5
+ 321.50 glitch medium-wide: momo head cut at 321.5
+ 326.27 basil close-up: momo head cut at 326.5
+ 331.17 glitch with the card: momo head cut at 331.25
+ 331.17 glitch with the card: momo head cut at 331.25
+ 331.17 glitch close-up: pip head cut at 331.25
+ 331.17 glitch close-up: pip head cut at 331.25
+ 331.17 glitch close-up: pip head cut at 334
+ 331.17 glitch close-up: pip head cut at 331.25
+ 331.17 glitch close-up: pip head cut at 331.25
+ 331.17 glitch close-up: pip head cut at 331.25
+ 331.17 glitch close-up: pip head cut at 331.25
+ 331.17 glitch close-up: pip head cut at 334
+ 331.17 glitch close-up: pip head cut at 331.25
+ 331.17 glitch close-up: pip head cut at 331.25
+ 331.17 glitch close-up: pip head cut at 331.25
+ 331.17 glitch close-up: pip head cut at 331.25
+ 331.17 glitch close-up: pip head cut at 334
+ 331.17 glitch close-up: pip head cut at 331.25
+ 331.17 glitch close-up: pip head cut at 331.25
+ 331.17 glitch close-up: pip head cut at 331.25
+ 331.17 glitch close-up: pip head cut at 331.25
+ 331.17 glitch close-up: card [1208, 118, 1730, 482] cut at 331.5
+ 331.17 glitch close-up: pip head cut at 331.25
+ 331.17 glitch close-up: pip head cut at 331.25
+ 331.17 glitch close-up: pip head cut at 331.25
+ 331.17 glitch close-up: pip head cut at 331.25
+ 331.17 glitch close-up: card [1208, 118, 1730, 482] cut at 331.5
+ 331.17 glitch close-up: pip head cut at 331.25
+ 331.17 glitch close-up: pip head cut at 331.25
+ 331.17 glitch close-up: pip head cut at 331.25
+ 331.17 glitch close-up: pip head cut at 331.25
+ 331.17 glitch close-up: card [1208, 118, 1730, 482] cut at 331.5
+ 331.17 glitch close-up: pip head cut at 331.25
+ 331.17 glitch close-up: pip head cut at 331.25
+ 331.17 glitch medium: card [1208, 118, 1730, 482] cut at 331.5
+ 331.17 glitch medium: card [1208, 118, 1730, 482] cut at 331.5
+ 331.17 glitch medium: momo head cut at 331.25
+ 331.17 glitch medium: card [1208, 118, 1730, 482] cut at 331.5
+ 331.17 glitch medium: card [1208, 118, 1730, 482] cut at 331.5
+ 331.17 glitch medium: card [1208, 118, 1730, 482] cut at 331.5
+ 331.17 glitch medium: card [1208, 118, 1730, 482] cut at 331.5
+ 331.17 glitch medium: momo head cut at 331.25
+ 331.17 glitch medium: card [1208, 118, 1730, 482] cut at 331.5
+ 331.17 glitch medium: card [1208, 118, 1730, 482] cut at 331.5
+ 331.17 glitch medium: card [1208, 118, 1730, 482] cut at 331.5
+ 331.17 glitch medium: card [1208, 118, 1730, 482] cut at 331.5
+ 331.17 glitch medium: momo head cut at 331.25
+ 331.17 glitch medium: card [1208, 118, 1730, 482] cut at 331.5
+ 331.17 glitch medium: card [1208, 118, 1730, 482] cut at 331.5
+ 331.17 glitch medium-wide: momo head cut at 331.25
+ 331.17 glitch medium-wide: momo head cut at 331.25
+ 331.17 glitch medium-wide: momo head cut at 331.25
+ 331.17 glitch medium-wide: momo head cut at 331.25
+ 331.17 glitch medium-wide: momo head cut at 331.25
+ 331.17 glitch medium-wide: momo head cut at 331.25
+ 331.17 glitch medium-wide: momo head cut at 331.25
+ 331.17 glitch medium-wide: momo head cut at 331.25
+ 331.17 glitch medium-wide: momo head cut at 331.25
+ 331.17 glitch medium-wide: momo head cut at 331.25
+ 331.17 glitch medium-wide: momo head cut at 331.25
+ 331.17 glitch medium-wide: momo head cut at 331.25
+ 331.17 glitch medium-wide: momo head cut at 331.25
+ 331.17 glitch medium-wide: momo head cut at 331.25
+ 331.17 glitch medium-wide: momo head cut at 331.25
+ 331.17 glitch medium-wide: momo head cut at 331.25
+ 331.17 glitch medium-wide: momo head cut at 331.25
+ 331.17 glitch medium-wide: card [1208, 118, 1730, 482] cut at 331.5
+ 331.17 glitch medium-wide: momo head cut at 331.25
+ 331.17 glitch medium-wide: momo head cut at 331.25
+ 331.17 glitch medium-wide: momo head cut at 331.25
+ 331.17 glitch medium-wide: momo head cut at 331.25
+ 331.17 glitch medium-wide: card [1208, 118, 1730, 482] cut at 331.5
+ 331.17 glitch medium-wide: momo head cut at 331.25
+ 331.17 glitch medium-wide: momo head cut at 331.25
+ 331.17 glitch medium-wide: momo head cut at 331.25
+ 331.17 glitch medium-wide: momo head cut at 331.25
+ 331.17 glitch medium-wide: card [1208, 118, 1730, 482] cut at 331.5
+ 331.17 glitch medium-wide: momo head cut at 331.25
+ 331.17 glitch medium-wide: momo head cut at 331.25
+ 331.17 two-shot glitch + basil: pip head cut at 331.25
+ 331.17 two-shot glitch + basil: card [1208, 118, 1730, 482] cut at 331.5
+ 331.17 two-shot glitch + basil: card [1208, 118, 1730, 482] cut at 331.5
+ 331.17 two-shot glitch + pip: card [1208, 118, 1730, 482] cut at 331.5
+ 331.17 two-shot glitch + pip: momo head cut at 331.25
+ 331.17 two-shot glitch + pip: momo head cut at 331.25
+ 331.17 group: card [1208, 118, 1730, 482] cut at 331.5
+ 337.80 glitch with the card: momo head cut at 340.5
+ 337.80 glitch with the card: momo head cut at 338
+ 337.80 glitch with the card: same as the shot before
+ 337.80 glitch with the sound-word: pip head cut at 338
+ 337.80 glitch with the sound-word: card [1226, 131, 1712, 469] cut at 338
+ 337.80 glitch with the sound-word: card [1226, 131, 1712, 469] cut at 338
+ 337.80 glitch close-up: pip head cut at 338
+ 337.80 glitch close-up: pip head cut at 338
+ 337.80 glitch close-up: pip head cut at 338
+ 337.80 glitch close-up: pip head cut at 338
+ 337.80 glitch close-up: pip head cut at 338
+ 337.80 glitch close-up: pip head cut at 338
+ 337.80 glitch close-up: pip head cut at 338
+ 337.80 glitch close-up: pip head cut at 338
+ 337.80 glitch close-up: pip head cut at 338
+ 337.80 glitch close-up: pip head cut at 338
+ 337.80 glitch close-up: pip head cut at 338
+ 337.80 glitch close-up: pip head cut at 338
+ 337.80 glitch close-up: pip head cut at 338
+ 337.80 glitch close-up: pip head cut at 338
+ 337.80 glitch close-up: pip head cut at 338
+ 337.80 glitch close-up: pip head cut at 338
+ 337.80 glitch close-up: pip head cut at 338
+ 337.80 glitch close-up: card [1226, 131, 1712, 469] cut at 338
+ 337.80 glitch close-up: pip head cut at 338
+ 337.80 glitch close-up: pip head cut at 338
+ 337.80 glitch close-up: pip head cut at 338
+ 337.80 glitch close-up: pip head cut at 338
+ 337.80 glitch close-up: card [1226, 131, 1712, 469] cut at 338
+ 337.80 glitch close-up: pip head cut at 338
+ 337.80 glitch close-up: pip head cut at 338
+ 337.80 glitch close-up: pip head cut at 338
+ 337.80 glitch close-up: pip head cut at 338
+ 337.80 glitch close-up: card [1226, 131, 1712, 469] cut at 338
+ 337.80 glitch close-up: pip head cut at 338
+ 337.80 glitch close-up: pip head cut at 338
+ 337.80 glitch medium: card [1226, 131, 1712, 469] cut at 338
+ 337.80 glitch medium: card [1226, 131, 1712, 469] cut at 338
+ 337.80 glitch medium: card [1226, 131, 1712, 469] cut at 338
+ 337.80 glitch medium: card [1226, 131, 1712, 469] cut at 338
+ 337.80 glitch medium: card [1226, 131, 1712, 469] cut at 338
+ 337.80 glitch medium: card [1226, 131, 1712, 469] cut at 338
+ 337.80 glitch medium: card [1226, 131, 1712, 469] cut at 338
+ 337.80 glitch medium: card [1226, 131, 1712, 469] cut at 338
+ 337.80 glitch medium: card [1226, 131, 1712, 469] cut at 338
+ 337.80 glitch medium: card [1226, 131, 1712, 469] cut at 338
+ 337.80 glitch medium: card [1226, 131, 1712, 469] cut at 338
+ 337.80 glitch medium: card [1226, 131, 1712, 469] cut at 338
+ 337.80 glitch medium: card [1226, 131, 1712, 469] cut at 338
+ 337.80 glitch medium: card [1226, 131, 1712, 469] cut at 338
+ 337.80 glitch medium: card [1226, 131, 1712, 469] cut at 338
+ 337.80 glitch medium-wide: momo head cut at 338
+ 337.80 glitch medium-wide: momo head cut at 338
+ 337.80 glitch medium-wide: momo head cut at 338
+ 337.80 glitch medium-wide: momo head cut at 338
+ 337.80 glitch medium-wide: momo head cut at 338
+ 337.80 glitch medium-wide: momo head cut at 338
+ 337.80 glitch medium-wide: momo head cut at 338
+ 337.80 glitch medium-wide: momo head cut at 338
+ 337.80 glitch medium-wide: momo head cut at 338
+ 337.80 glitch medium-wide: momo head cut at 338
+ 337.80 glitch medium-wide: momo head cut at 338
+ 337.80 glitch medium-wide: momo head cut at 338
+ 337.80 glitch medium-wide: momo head cut at 338
+ 337.80 glitch medium-wide: momo head cut at 338
+ 337.80 glitch medium-wide: momo head cut at 338
+ 337.80 glitch medium-wide: same as the shot before
+ 337.80 glitch medium-wide: same as the shot before
+ 337.80 glitch medium-wide: same as the shot before
+ 337.80 glitch medium-wide: same as the shot before
+ 337.80 glitch medium-wide: same as the shot before
+ 337.80 glitch medium-wide: same as the shot before
+ 337.80 glitch medium-wide: same as the shot before
+ 337.80 glitch medium-wide: same as the shot before
+ 337.80 glitch medium-wide: same as the shot before
+ 337.80 glitch medium-wide: same as the shot before
+ 337.80 glitch medium-wide: same as the shot before
+ 337.80 glitch medium-wide: same as the shot before
+ 337.80 glitch medium-wide: same as the shot before
+ 337.80 glitch medium-wide: same as the shot before
+ 337.80 glitch medium-wide: same as the shot before
+ 337.80 two-shot glitch + basil: pip head cut at 338
+ 337.80 two-shot glitch + basil: card [1226, 131, 1712, 469] cut at 338
+ 337.80 two-shot glitch + basil: card [1226, 131, 1712, 469] cut at 338
+ 337.80 two-shot glitch + pip: card [1226, 131, 1712, 469] cut at 338
+ 337.80 two-shot glitch + pip: momo head cut at 338
+ 337.80 two-shot glitch + pip: momo head cut at 338
+ 337.80 group: same as the shot before
+ 337.80 wide (closer): same as the shot before
+ 337.80 wide (closer): same as the shot before
+ 337.80 wide (closer): same as the shot before
+ 337.80 wide (closer): card [1226, 131, 1712, 469] cut at 338
+ 337.80 wide (closer): momo head cut at 338
+ 337.80 wide (closer): same as the shot before
+ 337.80 wide (closer): same as the shot before
+ 337.80 wide (closer): same as the shot before
+ 337.80 wide (closer): card [1226, 131, 1712, 469] cut at 338
+ 337.80 wide (closer): momo head cut at 338
+ 337.80 wide (closer): same as the shot before
+ 337.80 wide (closer): same as the shot before
+ 337.80 wide (closer): same as the shot before
+ 337.80 wide (closer): card [1226, 131, 1712, 469] cut at 338
+ 337.80 wide (closer): momo head cut at 338
+ 337.80 wide (closer): same as the shot before
+ 337.80 wide (closer): same as the shot before
+ 337.80 wide (closer): same as the shot before
+ 337.80 wide (closer): glitch head out at 338
+ 337.80 wide (closer): momo head cut at 338
+ 337.80 wide (closer): same as the shot before
+ 337.80 wide (closer): same as the shot before
+ 337.80 wide (closer): same as the shot before
+ 337.80 wide (closer): glitch head out at 338
+ 337.80 wide (closer): momo head cut at 338
+ 337.80 wide (closer): same as the shot before
+ 337.80 wide (closer): same as the shot before
+ 337.80 wide (closer): same as the shot before
+ 337.80 wide (closer): glitch head out at 338
+ 337.80 wide (closer): momo head cut at 338
+ 357.19 group: same as the shot before
+ 361.97 momo close-up: card [216, 183, 984, 717] cut at 364
+ 361.97 momo close-up: card [216, 183, 984, 717] cut at 364
+ 361.97 momo close-up: card [216, 183, 984, 717] cut at 364
+ 361.97 momo close-up: card [216, 183, 984, 717] cut at 364
+ 361.97 momo close-up: card [216, 183, 984, 717] cut at 364
+ 361.97 momo close-up: card [216, 183, 984, 717] cut at 364
+ 361.97 momo close-up: card [216, 183, 984, 717] cut at 364
+ 361.97 momo close-up: card [216, 183, 984, 717] cut at 364
+ 361.97 momo close-up: card [216, 183, 984, 717] cut at 364
+ 361.97 momo close-up: card [216, 183, 984, 717] cut at 364
+ 361.97 momo close-up: card [216, 183, 984, 717] cut at 364
+ 361.97 momo close-up: card [216, 183, 984, 717] cut at 364
+ 361.97 momo close-up: card [216, 183, 984, 717] cut at 364
+ 361.97 momo close-up: card [216, 183, 984, 717] cut at 364
+ 361.97 momo close-up: card [216, 183, 984, 717] cut at 364
+ 361.97 momo close-up: card [216, 183, 984, 717] cut at 364
+ 361.97 momo close-up: card [216, 183, 984, 717] cut at 364
+ 361.97 momo close-up: card [216, 183, 984, 717] cut at 364
+ 361.97 momo close-up: card [216, 183, 984, 717] cut at 364
+ 361.97 momo close-up: card [216, 183, 984, 717] cut at 364
+ 361.97 momo close-up: card [216, 183, 984, 717] cut at 364
+ 361.97 momo close-up: card [216, 183, 984, 717] cut at 364
+ 361.97 momo close-up: card [216, 183, 984, 717] cut at 364
+ 361.97 momo close-up: card [216, 183, 984, 717] cut at 364
+ 361.97 momo close-up: card [216, 183, 984, 717] cut at 364
+ 361.97 momo close-up: card [216, 183, 984, 717] cut at 364
+ 361.97 momo close-up: card [216, 183, 984, 717] cut at 364
+ 361.97 momo close-up: card [216, 183, 984, 717] cut at 364
+ 361.97 momo close-up: card [216, 183, 984, 717] cut at 364
+ 361.97 momo close-up: card [216, 183, 984, 717] cut at 364
+ 361.97 momo medium: same as the shot before
+ 361.97 momo medium: same as the shot before
+ 361.97 momo medium: same as the shot before
+ 361.97 momo medium: same as the shot before
+ 361.97 momo medium: same as the shot before
+ 361.97 momo medium: same as the shot before
+ 361.97 momo medium: same as the shot before
+ 361.97 momo medium: same as the shot before
+ 361.97 momo medium: same as the shot before
+ 361.97 momo medium: same as the shot before
+ 361.97 momo medium: same as the shot before
+ 361.97 momo medium: same as the shot before
+ 361.97 momo medium: same as the shot before
+ 361.97 momo medium: same as the shot before
+ 361.97 momo medium: same as the shot before
+ 361.97 momo medium-wide: same as the shot before
+ 361.97 momo medium-wide: same as the shot before
+ 361.97 momo medium-wide: same as the shot before
+ 361.97 momo medium-wide: same as the shot before
+ 361.97 momo medium-wide: same as the shot before
+ 361.97 momo medium-wide: same as the shot before
+ 361.97 momo medium-wide: same as the shot before
+ 361.97 momo medium-wide: same as the shot before
+ 361.97 momo medium-wide: same as the shot before
+ 361.97 momo medium-wide: same as the shot before
+ 361.97 momo medium-wide: same as the shot before
+ 361.97 momo medium-wide: same as the shot before
+ 361.97 momo medium-wide: same as the shot before
+ 361.97 momo medium-wide: same as the shot before
+ 361.97 momo medium-wide: same as the shot before
+ 361.97 momo medium-wide: card [216, 183, 984, 717] cut at 364
+ 361.97 momo medium-wide: card [216, 183, 984, 717] cut at 364
+ 361.97 momo medium-wide: card [216, 183, 984, 717] cut at 364
+ 361.97 momo medium-wide: card [216, 183, 984, 717] cut at 364
+ 361.97 momo medium-wide: card [216, 183, 984, 717] cut at 364
+ 361.97 momo medium-wide: card [216, 183, 984, 717] cut at 364
+ 361.97 momo medium-wide: card [216, 183, 984, 717] cut at 364
+ 361.97 momo medium-wide: card [216, 183, 984, 717] cut at 364
+ 361.97 momo medium-wide: card [216, 183, 984, 717] cut at 364
+ 361.97 momo medium-wide: card [216, 183, 984, 717] cut at 364
+ 361.97 momo medium-wide: card [216, 183, 984, 717] cut at 364
+ 361.97 momo medium-wide: card [216, 183, 984, 717] cut at 364
+ 361.97 momo medium-wide: card [216, 183, 984, 717] cut at 364
+ 361.97 momo medium-wide: card [216, 183, 984, 717] cut at 364
+ 361.97 momo medium-wide: card [216, 183, 984, 717] cut at 364
+ 361.97 two-shot momo + basil: card [216, 183, 984, 717] cut at 364
+ 361.97 two-shot momo + basil: card [216, 183, 984, 717] cut at 364
+ 361.97 two-shot momo + basil: same as the shot before
+ 361.97 group: same as the shot before
+ 361.97 group: same as the shot before
+ 361.97 group: same as the shot before
+ 361.97 wide (closer): momo head out at 366
+ 361.97 wide (closer): momo head out at 366
+ 361.97 wide (closer): card [216, 183, 984, 717] cut at 364
+ 361.97 wide (closer): momo head out at 366
+ 361.97 wide (closer): card [216, 183, 984, 717] cut at 364
+ 361.97 wide (closer): momo head out at 366
+ 361.97 wide (closer): momo head out at 366
+ 361.97 wide (closer): card [216, 183, 984, 717] cut at 364
+ 361.97 wide (closer): momo head out at 366
+ 361.97 wide (closer): card [216, 183, 984, 717] cut at 364
+ 361.97 wide (closer): momo head out at 366
+ 361.97 wide (closer): momo head out at 366
+ 361.97 wide (closer): card [216, 183, 984, 717] cut at 364
+ 361.97 wide (closer): momo head out at 366
+ 361.97 wide (closer): card [216, 183, 984, 717] cut at 364
+ 361.97 wide (closer): momo head out at 366
+ 361.97 wide (closer): momo head out at 366
+ 361.97 wide (closer): card [216, 183, 984, 717] cut at 364
+ 361.97 wide (closer): words [1309, 715, 1531, 763] cut at 362
+ 361.97 wide (closer): card [216, 183, 984, 717] cut at 364
+ 361.97 wide (closer): momo head out at 366
+ 361.97 wide (closer): momo head out at 366
+ 361.97 wide (closer): card [216, 183, 984, 717] cut at 364
+ 361.97 wide (closer): words [1309, 715, 1531, 763] cut at 362
+ 361.97 wide (closer): card [216, 183, 984, 717] cut at 364
+ 361.97 wide (closer): words [288, 156, 528, 208] cut at 364
+ 361.97 wide (closer): words [288, 156, 528, 208] cut at 364
+ 361.97 wide (closer): card [216, 183, 984, 717] cut at 364
+ 361.97 wide (closer): words [1309, 715, 1531, 763] cut at 362
+ 361.97 wide (closer): card [216, 183, 984, 717] cut at 364
+ 366.33 basil with the card: words [1309, 715, 1531, 763] cut at 366.5
+ 369.20 with the card: same as the shot before
+ 369.20 group: card [240, 200, 960, 700] cut at 369.25
+ 369.20 group: card [240, 200, 960, 700] cut at 369.25
+ 369.20 group: card [240, 200, 960, 700] cut at 369.25
+ 369.20 wide (closer): momo head cut at 369.25
+ 369.20 wide (closer): same as the shot before
+ 369.20 wide (closer): momo head cut at 369.25
+ 369.20 wide (closer): same as the shot before
+ 369.20 wide (closer): card [240, 200, 960, 700] cut at 369.25
+ 369.20 wide (closer): momo head cut at 369.25
+ 369.20 wide (closer): same as the shot before
+ 369.20 wide (closer): momo head cut at 369.25
+ 369.20 wide (closer): same as the shot before
+ 369.20 wide (closer): card [240, 200, 960, 700] cut at 369.25
+ 369.20 wide (closer): momo head cut at 369.25
+ 369.20 wide (closer): same as the shot before
+ 369.20 wide (closer): momo head cut at 369.25
+ 369.20 wide (closer): same as the shot before
+ 369.20 wide (closer): card [240, 200, 960, 700] cut at 369.25
+ 369.20 wide (closer): card [671, 931, 1249, 1019] cut at 369.5
+ 369.20 wide (closer): same as the shot before
+ 369.20 wide (closer): momo head cut at 369.25
+ 369.20 wide (closer): same as the shot before
+ 369.20 wide (closer): card [240, 200, 960, 700] cut at 369.25
+ 369.20 wide (closer): momo head cut at 370
+ 369.20 wide (closer): same as the shot before
+ 369.20 wide (closer): momo head cut at 369.25
+ 369.20 wide (closer): same as the shot before
+ 369.20 wide (closer): card [240, 200, 960, 700] cut at 369.25
+ 369.20 wide (closer): card [671, 931, 1249, 1019] cut at 369.5
+ 369.20 wide (closer): same as the shot before
+ 369.20 wide (closer): momo head cut at 369.25
+ 369.20 wide (closer): same as the shot before
+ 369.20 wide (closer): card [240, 200, 960, 700] cut at 369.25
+ 373.23 pip close-up: words [684, 683, 1383, 728] cut at 373.25
+ 373.23 pip close-up: words [684, 683, 1383, 728] cut at 373.25
+ 373.23 pip close-up: words [684, 683, 1383, 728] cut at 373.25
+ 373.23 pip close-up: words [684, 683, 1383, 728] cut at 373.25
+ 373.23 pip close-up: words [684, 683, 1383, 728] cut at 373.25
+ 373.23 pip close-up: words [684, 683, 1383, 728] cut at 373.25
+ 373.23 pip close-up: words [684, 683, 1383, 728] cut at 373.25
+ 373.23 pip close-up: words [684, 683, 1383, 728] cut at 373.25
+ 373.23 pip close-up: words [684, 683, 1383, 728] cut at 373.25
+ 373.23 pip close-up: words [684, 683, 1383, 728] cut at 373.25
+ 373.23 pip close-up: card [615, 161, 1685, 765] cut at 373.25
+ 373.23 pip close-up: card [615, 161, 1685, 765] cut at 373.25
+ 373.23 pip close-up: card [615, 161, 1685, 765] cut at 373.25
+ 373.23 pip close-up: card [615, 161, 1685, 765] cut at 373.25
+ 373.23 pip close-up: card [615, 161, 1685, 765] cut at 373.25
+ 373.23 pip close-up: card [615, 161, 1685, 765] cut at 373.25
+ 373.23 pip close-up: card [615, 161, 1685, 765] cut at 373.25
+ 373.23 pip close-up: card [615, 161, 1685, 765] cut at 373.25
+ 373.23 pip close-up: card [615, 161, 1685, 765] cut at 373.25
+ 373.23 pip close-up: card [615, 161, 1685, 765] cut at 373.25
+ 373.23 pip close-up: card [615, 161, 1685, 765] cut at 373.25
+ 373.23 pip close-up: card [615, 161, 1685, 765] cut at 373.25
+ 373.23 pip close-up: card [615, 161, 1685, 765] cut at 373.25
+ 373.23 pip close-up: card [615, 161, 1685, 765] cut at 373.25
+ 373.23 pip close-up: card [615, 161, 1685, 765] cut at 373.25
+ 373.23 pip close-up: card [615, 161, 1685, 765] cut at 373.25
+ 373.23 pip close-up: card [615, 161, 1685, 765] cut at 373.25
+ 373.23 pip close-up: card [615, 161, 1685, 765] cut at 373.25
+ 373.23 pip close-up: card [615, 161, 1685, 765] cut at 373.25
+ 373.23 pip close-up: card [615, 161, 1685, 765] cut at 373.25
+ 373.23 pip medium: card [615, 161, 1685, 765] cut at 373.25
+ 373.23 pip medium: card [615, 161, 1685, 765] cut at 373.25
+ 373.23 pip medium: card [615, 161, 1685, 765] cut at 373.25
+ 373.23 pip medium: card [615, 161, 1685, 765] cut at 373.25
+ 373.23 pip medium: card [615, 161, 1685, 765] cut at 373.25
+ 373.23 pip medium: card [615, 161, 1685, 765] cut at 373.25
+ 373.23 pip medium: card [615, 161, 1685, 765] cut at 373.25
+ 373.23 pip medium: card [615, 161, 1685, 765] cut at 373.25
+ 373.23 pip medium: card [615, 161, 1685, 765] cut at 373.25
+ 373.23 pip medium: card [615, 161, 1685, 765] cut at 373.25
+ 373.23 pip medium: card [615, 161, 1685, 765] cut at 373.25
+ 373.23 pip medium: card [615, 161, 1685, 765] cut at 373.25
+ 373.23 pip medium: card [615, 161, 1685, 765] cut at 373.25
+ 373.23 pip medium: card [615, 161, 1685, 765] cut at 373.25
+ 373.23 pip medium: card [615, 161, 1685, 765] cut at 373.25
+ 373.23 pip medium-wide: card [615, 161, 1685, 765] cut at 373.25
+ 373.23 pip medium-wide: card [615, 161, 1685, 765] cut at 373.25
+ 373.23 pip medium-wide: card [615, 161, 1685, 765] cut at 373.25
+ 373.23 pip medium-wide: card [615, 161, 1685, 765] cut at 373.25
+ 373.23 pip medium-wide: card [615, 161, 1685, 765] cut at 373.25
+ 373.23 pip medium-wide: card [615, 161, 1685, 765] cut at 373.25
+ 373.23 pip medium-wide: card [615, 161, 1685, 765] cut at 373.25
+ 373.23 pip medium-wide: card [615, 161, 1685, 765] cut at 373.25
+ 373.23 pip medium-wide: card [615, 161, 1685, 765] cut at 373.25
+ 373.23 pip medium-wide: card [615, 161, 1685, 765] cut at 373.25
+ 373.23 pip medium-wide: card [615, 161, 1685, 765] cut at 373.25
+ 373.23 pip medium-wide: card [615, 161, 1685, 765] cut at 373.25
+ 373.23 pip medium-wide: card [615, 161, 1685, 765] cut at 373.25
+ 373.23 pip medium-wide: card [615, 161, 1685, 765] cut at 373.25
+ 373.23 pip medium-wide: card [615, 161, 1685, 765] cut at 373.25
+ 373.23 pip medium-wide: momo head cut at 373.25
+ 373.23 pip medium-wide: momo head cut at 373.25
+ 373.23 pip medium-wide: momo head cut at 373.25
+ 373.23 pip medium-wide: momo head cut at 373.25
+ 373.23 pip medium-wide: momo head cut at 373.25
+ 373.23 pip medium-wide: momo head cut at 373.25
+ 373.23 pip medium-wide: momo head cut at 373.25
+ 373.23 pip medium-wide: momo head cut at 373.25
+ 373.23 pip medium-wide: momo head cut at 373.25
+ 373.23 pip medium-wide: momo head cut at 373.25
+ 373.23 pip medium-wide: momo head cut at 373.25
+ 373.23 pip medium-wide: momo head cut at 373.25
+ 373.23 pip medium-wide: momo head cut at 373.25
+ 373.23 pip medium-wide: momo head cut at 373.25
+ 373.23 pip medium-wide: momo head cut at 373.25
+ 373.23 two-shot pip + momo: pip head out at 373.25
+ 373.23 two-shot pip + basil: pip head out at 373.25
+ 373.23 wide (closer): pip head out at 373.25
+ 373.23 wide (closer): pip head out at 373.25
+ 373.23 wide (closer): pip head out at 373.25
+ 373.23 wide (closer): momo head cut at 373.25
+ 373.23 wide (closer): pip head out at 373.25
+ 373.23 wide (closer): pip head out at 373.25
+ 373.23 wide (closer): pip head out at 373.25
+ 373.23 wide (closer): pip head out at 373.25
+ 373.23 wide (closer): momo head cut at 373.25
+ 373.23 wide (closer): pip head out at 373.25
+ 373.23 wide (closer): pip head out at 373.25
+ 373.23 wide (closer): pip head out at 373.25
+ 373.23 wide (closer): pip head out at 373.25
+ 373.23 wide (closer): momo head cut at 373.25
+ 373.23 wide (closer): pip head out at 373.25
+ 373.23 wide (closer): pip head out at 373.25
+ 373.23 wide (closer): pip head out at 373.25
+ 373.23 wide (closer): pip head out at 373.25
+ 373.23 wide (closer): card [615, 161, 1685, 765] cut at 373.25
+ 373.23 wide (closer): pip head out at 373.25
+ 373.23 wide (closer): pip head out at 373.25
+ 373.23 wide (closer): pip head out at 373.25
+ 373.23 wide (closer): pip head out at 373.25
+ 373.23 wide (closer): card [615, 161, 1685, 765] cut at 373.25
+ 373.23 wide (closer): same as the shot before
+ 373.23 wide (closer): pip head out at 373.25
+ 373.23 wide (closer): pip head out at 373.25
+ 373.23 wide (closer): pip head out at 373.25
+ 373.23 wide (closer): card [615, 161, 1685, 765] cut at 373.25
+ 373.23 wide (closer): pip head out at 373.25
+ 390.33 glitch with the card: basil head cut at 390.5
+ 390.33 glitch with the card: basil head cut at 390.5
+ 393.20 momo with the card: pip head cut at 393.25
+ 393.20 momo with the card: pip head cut at 393.25
+ 394.97 glitch with the card: basil head cut at 395
+ 394.97 glitch with the card: basil head cut at 395
+ 398.57 glitch with the card: same as the shot before
+ 398.57 glitch with the card: same as the shot before
+ 398.57 glitch with the card: same as the shot before
+ 398.57 glitch close-up: momo head cut at 398.75
+ 398.57 glitch close-up: momo head cut at 398.75
+ 405.17 basil with the card: pip head cut at 405.25
+ 405.17 basil with the card: pip head cut at 405.25
+ 406.77 with the card: pip head cut at 409
+ 410.66 with the card: sound-word DING! off its spot at 410.75
+ 410.66 with the card: sound-word DING! off its spot at 410.75
+ 410.66 with the card: sound-word DING! off its spot at 410.75
+ 410.66 the sound-word: words [644, 660, 964, 696] cut at 410.75
+ 410.66 the sound-word: glitch head cut at 410.75
+ 410.66 the sound-word: glitch head cut at 410.75
+ 410.66 wide (closer): momo head cut at 410.75
+ 410.66 wide (closer): momo head cut at 410.75
+ 410.66 wide (closer): glitch head cut at 410.75
+ 410.66 wide (closer): momo head cut at 410.75
+ 410.66 wide (closer): same as the shot before
+ 410.66 wide (closer): momo head cut at 410.75
+ 410.66 wide (closer): momo head cut at 410.75
+ 410.66 wide (closer): glitch head cut at 410.75
+ 410.66 wide (closer): momo head cut at 410.75
+ 410.66 wide (closer): same as the shot before
+ 410.66 wide (closer): momo head cut at 410.75
+ 410.66 wide (closer): momo head cut at 410.75
+ 410.66 wide (closer): glitch head cut at 410.75
+ 410.66 wide (closer): momo head cut at 410.75
+ 410.66 wide (closer): same as the shot before
+ 410.66 wide (closer): momo head cut at 411
+ 410.66 wide (closer): momo head cut at 410.75
+ 413.63 glitch with the sound-word: card [574, 646, 1034, 873] cut at 413.75
+ 415.23 wide (closer): momo head cut at 415.25
+ 415.23 wide (closer): momo head cut at 415.25
+ 415.23 wide (closer): glitch head cut at 415.25
+ 415.23 wide (closer): pip head cut at 415.25
+ 415.23 wide (closer): glitch head cut at 415.25
+ 415.23 wide (closer): momo head cut at 415.25
+ 415.23 wide (closer): momo head cut at 415.25
+ 415.23 wide (closer): glitch head cut at 415.25
+ 415.23 wide (closer): pip head cut at 415.25
+ 415.23 wide (closer): glitch head cut at 415.25
+ 415.23 wide (closer): momo head cut at 415.25
+ 415.23 wide (closer): momo head cut at 415.25
+ 415.23 wide (closer): glitch head cut at 415.25
+ 415.23 wide (closer): pip head cut at 415.25
+ 415.23 wide (closer): glitch head cut at 415.25
+ 415.23 wide (closer): momo head cut at 415.25
+ 415.23 wide (closer): momo head cut at 415.25

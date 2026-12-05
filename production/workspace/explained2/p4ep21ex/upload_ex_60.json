@@ -1,0 +1,43 @@
+{
+ "key": "explained-p4-ep21-chantfix",
+ "parts": [
+  {
+   "key": "explained-p4-ep21-chantfix",
+   "file": "/dev/shm/p4ep21ex/p4ep21_ex.mp4",
+   "thumb": "/home/user/Date-ShirtpapaSG-Genie/production/workspace/explained2/p4ep21ex/thumb_buddy.jpg",
+   "title": "Conductors of Heat: Metal, Plastic, Trapped Air | Why Does a Pot Have a Plastic Handle? | P4 EP21",
+   "description": "Pip stirs his hot Milo with a metal spoon, because plastic melts easily, so it must get hot fast. Why does a pot have a plastic handle? Zoom in with Heart, Pip, Momo and Basil: materials that let heat flow through them quickly are good conductors of heat, and those that do not are poor conductors of heat. Then shrink down and ride the heat up a metal rod and a wooden rod, and find out how trapped air keeps you warm!\n\n👍 Grown-ups: if this helped, please like and subscribe for the next adventure! 🔔\n\nIn this video:\n0:00 What is Pip doing?\n0:23 The big question: pick 1, 2 or 3\n1:02 ZOOM IN! Good and poor conductors of heat\n1:46 Ride the heat up the rods\n2:16 The wax results; pot and handle; trapped air\n2:53 Spot the mistake: Basil's notes\n3:34 The answer: which wax melts first?\n4:06 Pip's Milo, key words and Now you know!\n\nKey words: metal, plastic, good conductor of heat, poor conductor of heat, trapped air.\nThe words that earn marks: Materials that allow heat to flow through them quickly are good conductors of heat. Materials that do not allow heat to flow through them quickly are poor conductors of heat. Metals are good conductors of heat, while plastic and wood are poor conductors of heat. A pot's plastic handle does not get hot quickly, because plastic is a poor conductor of heat.\n\nFor parents: children pick an answer with their fingers before it is explained, compare the wax-rod results side by side, then spot the mistake in a buddy's notes. Primary 4 Science (Singapore Primary Science Syllabus 2023), Energy (Heat): good and poor conductors of heat and their uses. Also fits US NGSS 4-PS3-2 (Grade 4).\nTry it: with an adult, stand a metal spoon and a wooden spoon in a mug of hot water. After a minute, gently touch the top of each handle. Which one feels warmer? Why?\n\nTheOneApp, Explained: Singapore primary science, made fun. Play along with Pip, Basil and Momo: show fingers to lock in and see whose score is highest at the end!\n\n#PrimaryScience #Singapore #Heat #TheOneAppExplained",
+   "tags": [
+    "P4 science conductors",
+    "conductor of heat",
+    "good and poor conductors of heat",
+    "grade 4 science",
+    "polystyrene box",
+    "primary 4 science heat",
+    "science for kids",
+    "singapore science",
+    "theoneapp explained",
+    "trapped air",
+    "wax rod test",
+    "why does a pot have a plastic handle",
+    "why wool keeps you warm"
+   ]
+  }
+ ],
+ "playlists": [
+  {
+   "id": "PLK9BW3T6kXx4",
+   "after": "1Zhj_FDjRaA"
+  },
+  {
+   "id": "PLPfEuT7l4KjI",
+   "after": "1Zhj_FDjRaA"
+  }
+ ],
+ "replaces": [
+  "1Zhj_FDjRaA"
+ ],
+ "retire_old": true,
+ "new_version_line": "▶ NEW VERSION: https://youtu.be/{P1}",
+ "_note": "P4 EP21 re-rendered at 60 fps (3 Dec 2026; the teacher: 'all should be render at 60fps') for the Now-you-know chant fix (4 Dec: the trio say it with moving mouths). The SAME episode; title, description (chapters), tags and category read back from the live 1Zhj_FDjRaA and reused exactly; the buddy thumbnail. Each playlist: right after the old one, which then leaves (so the new one takes its exact position); the old one gets the NEW VERSION first line, then Unlisted (set_unlisted.py). Made by rerender60.sh."
+}

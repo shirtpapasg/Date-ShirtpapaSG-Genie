@@ -1,0 +1,6 @@
+p5ep01_ex.mp4 309.583333 s
+    I:         -16.1 LUFS
+decode check:
+decode errors: 0
+    Peak:       -3.3 dBFS
+1920,1080,60/1,18575
