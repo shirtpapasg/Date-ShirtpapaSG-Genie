@@ -471,6 +471,16 @@ elif mode == 'frames':                                        # the cast alone o
             S.render.use_border = True; S.render.use_crop_to_border = False
             S.render.border_min_x, S.render.border_max_x, S.render.border_min_y, S.render.border_max_y = max(0.0, x0 - mx), min(1.0, x1 + mx), max(0.0, y0 - my * 1.6), min(1.0, y1 + my)
         bpy.ops.render.render(write_still=True); print("FRAME", fr, "border %.2f-%.2f x %.2f-%.2f" % (S.render.border_min_x, S.render.border_max_x, S.render.border_min_y, S.render.border_max_y), "pose %.1fs frame_set %.1fs render %.1fs" % (_t1 - _t0, _t2 - _t1, _tm.time() - _t2), flush=True)
+elif mode == 'saveblend':                                     # one self-contained .blend of a shot's cast picture (for timing on another machine)
+    sh = next(s_ for s_ in SHOTS if s_['n'] == int(a[2])); S.cycles.samples = int(a[3]) if len(a) > 3 else 4; S.render.film_transparent = True; S.render.image_settings.color_mode = 'RGBA'
+    for o in S.objects:
+        if o.type == 'MESH' and o not in CAST: o.is_shadow_catcher = True
+    t = (sh['t0'] + sh['t1']) / 2; pose(sh, t); S.frame_set(int(t * FPS) + 1)
+    for im_ in bpy.data.images:
+        try:
+            if im_.source == 'GENERATED' or im_.is_dirty: im_.pack()
+        except RuntimeError: pass
+    fp_ = os.path.join(outdir, "shot.blend"); bpy.ops.file.pack_all(); bpy.ops.wm.save_as_mainfile(filepath=fp_, compress=True); print("SAVED", fp_, os.path.getsize(fp_) // 1048576, "MB")
 elif mode == 'compose':                                       # plate + cast + flat overlays at a true 60 fps, with the published soundtrack untouched
     import subprocess
     out = a[2]; snd = os.environ.get("SOUND", "/home/user/render_scratch/ep2/sound/adventure_s1ep02_soundtrack.m4a"); END = SHOTS[-1]['t1']; shots = [s_ for s_ in SHOTS if not os.environ.get("ONLY") or str(s_['n']) in os.environ["ONLY"].split(",")]
