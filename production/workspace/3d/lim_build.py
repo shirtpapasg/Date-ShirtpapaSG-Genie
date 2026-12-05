@@ -125,13 +125,24 @@ def stroke(pts, w, mi, lift):
     for i in range(n - 1): ff.append((b + 2 * i, b + 2 * i + 1, b + 2 * i + 3, b + 2 * i + 2)); fm.append(mi)
 smile = lambda x: 0.826 - 0.010 * (1 - (x / 0.024) ** 2)                                # the smile curve (z at x)
 for s in (1, -1):
-    disc(s * EX, EZ, 0.0075, 0.0100, 0, 0.0015); disc(s * EX + 0.0025, EZ + 0.004, 0.0024, 0.0024, 1, 0.0025)
-    stroke([(s * (EX - 0.013 + 0.026 * t), EZ + 0.021 + 0.004 * math.sin(math.pi * t)) for t in np.linspace(0, 1, 9)], 0.0026, 0, 0.0015)
     disc(s * 0.058, EZ - 0.030, 0.013, 0.0085, 2, 0.001)
 stroke([(x, smile(x)) for x in np.linspace(-0.024, 0.024, 15)], 0.0024, 0, 0.004)
 fme = bpy.data.meshes.new("LimFace"); fme.from_pydata(fv, [], ff); [fme.materials.append(m) for m in (EYE, SHINE, CHEEK)]
 for p, mi in zip(fme.polygons, fm): p.material_index = mi
 fo = bpy.data.objects.new("Face", fme); S.collection.objects.link(fo); OBJ["Face"] = fo
+# eyes and brows: a clear picture laid on the face behind the glasses (lim_face.py, after the teacher's eye sheet)
+import os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import lim_face
+from PIL import Image as PI
+GR = 0.0275; eim = lim_face.eyes_image("open").transpose(PI.FLIP_TOP_BOTTOM); eimg = bpy.data.images.new("LimEyes", *eim.size, alpha=True); eimg.pixels.foreach_set((np.asarray(eim, dtype=np.float32) / 255.0).ravel()); eimg.pack()
+EM = bpy.data.materials.new("LimEyesMat"); EM.use_nodes = True; nt = EM.node_tree; nt.nodes.clear(); tx = nt.nodes.new("ShaderNodeTexImage"); tx.image = eimg; tx.extension = 'CLIP'
+em_ = nt.nodes.new("ShaderNodeEmission"); tr_ = nt.nodes.new("ShaderNodeBsdfTransparent"); mx_ = nt.nodes.new("ShaderNodeMixShader"); out_ = nt.nodes.new("ShaderNodeOutputMaterial")
+nt.links.new(tx.outputs["Color"], em_.inputs[0]); nt.links.new(tx.outputs["Alpha"], mx_.inputs[0]); nt.links.new(tr_.outputs[0], mx_.inputs[1]); nt.links.new(em_.outputs[0], mx_.inputs[2]); nt.links.new(mx_.outputs[0], out_.inputs[0])
+bm = bmesh.new(); uvl = bm.loops.layers.uv.new("UV"); NXe, NZe = 48, 20; gridv = [[bm.verts.new(face((-1 + 2 * i / NXe) * lim_face.X0 * GR, EZ + (lim_face.Z0 + (lim_face.Z1 - lim_face.Z0) * j / NZe) * GR, 0.0020)) for i in range(NXe + 1)] for j in range(NZe + 1)]
+for j in range(NZe):
+    for i in range(NXe):
+        f = bm.faces.new((gridv[j][i], gridv[j][i + 1], gridv[j + 1][i + 1], gridv[j + 1][i])); f.smooth = True
+        for l, (ii, jj) in zip(f.loops, ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1))): l[uvl].uv = (ii / NXe, jj / NZe)
+eme = bpy.data.meshes.new("LimEyes"); bm.to_mesh(eme); bm.free(); eme.materials.append(EM); eo = bpy.data.objects.new("Eyes", eme); S.collection.objects.link(eo); OBJ["Eyes"] = eo
 # mouth: closed = nothing (all points on the smile line); 'Open' = the lower lip drops from the smile line
 MN = 28; mv, mf, mm_, mopen = [], [], [], []
 for li, (wf, drop, lift, tongue) in enumerate(((1.0, 0.024, 0.0025, False), (0.5, 0.0, 0.0032, True))):
@@ -197,7 +208,7 @@ def owner(n):
     if n.startswith("Kopi"): return "forearm.L"
     if n.startswith("Leg"): return f"leg.{sd}"
     if n.startswith(("Shin", "Shoe")): return f"shin.{sd}"
-    if n.startswith(("Head", "Ear", "Hair", "Nose", "Face", "Mouth", "Glasses", "Helmet", "Strap")): return "head"
+    if n.startswith(("Head", "Ear", "Hair", "Nose", "Face", "Mouth", "Glasses", "Helmet", "Strap", "Eyes")): return "head"
     if n == "Pelvis": return "hips"
     return "spine"
 for n, o in OBJ.items():
@@ -207,7 +218,7 @@ allp = [o.matrix_world @ v.co for o in OBJ.values() for v in o.data.vertices]
 print(f"MEASURED height {min(p.z for p in allp):.3f} to {max(p.z for p in allp):.3f}; width {min(p.x for p in allp):.3f} to {max(p.x for p in allp):.3f}; pieces {len(OBJ)}; bones {[b.name for b in ad.bones]}")
 bpy.ops.wm.save_as_mainfile(filepath=a[1])
 # ---- pictures: four views at rest, a waving talking pose, and the face
-from PIL import Image
+from PIL import Image, ImageDraw
 cam = S.camera; cam.data.type = 'ORTHO'; S.cycles.samples = 32; ims = []
 def shot(ang, scale, cz, w, h, cx=0.0):
     t = math.radians(ang); cam.data.ortho_scale = scale; cam.location = (cx + math.sin(t) * 5, -math.cos(t) * 5, cz); cam.rotation_euler = (math.radians(90), 0, t)
@@ -218,6 +229,13 @@ def turn(bname, axis, deg):
     pb.matrix = Matrix.Translation(h) @ Matrix.Rotation(math.radians(deg), 4, axis) @ Matrix.Translation(-h) @ M; bpy.context.view_layer.update()
 turn("arm.R", Y, 150); turn("forearm.R", Y, 25); turn("arm.L", Y, -12); turn("forearm.L", X, 35); turn("head", Y, -6); turn("leg.L", X, -14); turn("shin.L", X, 18); turn("leg.R", X, 12); ko.value = 0.8
 shot(20, 1.12, 0.5, 620, 800); shot(0, 0.36, 0.875, 720, 800)
-sh = Image.new("RGB", (sum(i.width for i in ims), 800)); x = 0
-for i in ims: sh.paste(i, (x, 0)); x += i.width
+row1 = ims; ims = []
+for b in rig.pose.bones: b.matrix_basis = Matrix()
+bpy.context.view_layer.update(); ko.value = 0.0; S.cycles.samples = 24
+for st in lim_face.STATES:
+    lim_face.set_eyes(st); ko.value = 0.7 if st in ("surprised", "happy") else 0.0; shot(12 if st in ("left", "sad") else -12 if st == "right" else 0, 0.30, 0.872, 380, 380); ImageDraw.Draw(ims[-1]).text((8, 6), st, fill=(40, 40, 40))
+lim_face.set_eyes("open"); ko.value = 0.0; bpy.data.images["LimEyes"].pack(); bpy.ops.wm.save_as_mainfile(filepath=a[1])
+sh = Image.new("RGB", (max(sum(i.width for i in row1), 380 * 9), 800 + 380), (226, 226, 226)); x = 0
+for i in row1: sh.paste(i, (x, 0)); x += i.width
+for k, i in enumerate(ims): sh.paste(i, (k * 380, 800))
 sh.save(a[2], quality=90)
