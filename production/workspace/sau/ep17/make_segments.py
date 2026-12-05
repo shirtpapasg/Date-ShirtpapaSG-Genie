@@ -1,7 +1,8 @@
 """ep17/make_segments.py: writes ep17_segments.json, EP17 "Water Bears! Could This Tiny Animal Survive On Mars?" (TheOneApp, Explored),
 plus short1_segments.json (Fri: the journey, dry out and wake up) and short2_segments.json (Mon: the Mars test).
 
-DRAFT 1 (3 Dec 2026; renumbered EP14 -> EP17 on 4 Dec 2026: the teacher, "Skip water bear and make it EP 17") for the teacher's "go". SCRIPT ONLY: nothing is voiced, built or rendered yet. The breakdown, sources and the
+DRAFT 1 (3 Dec 2026; renumbered EP14 -> EP17 on 4 Dec 2026: the teacher, "Skip water bear and make it EP 17"). BUILT 5 Dec 2026 after the
+teacher's go ("go EP 15 & EP 16. Skip water bear and make it EP 17" ... "Then EP 17 11/12, Saturday 8am"), words as approved. The breakdown, sources and the
 "to confirm" list are in ep17/SCRIPT.md. Every fact in the narration is from a source listed there.
 
 Format: the EP13 kit (ep13/make_segments.py). "who": heart (default) | pip | momo | basil (the saved Character Voice Kit recipes, via a
@@ -17,8 +18,7 @@ SEG = [
   # ---- 0:00 COLD OPEN (silent): after the rain at a void deck; a pupil kneels by a green patch of moss on the wall with a hand lens
   {"id": "c0", "scene": "voidDeck", "silent": 3.6, "sfx": [["rain", 0.0], ["drip", 1.2], ["ep07_birds", 1.6], ["drip", 2.4], ["footsteps", 2.6]]},
   # ---- HOOK
-  {"id": "hook", "scene": "voidDeck", "text": "After the rain, this moss on a void deck wall looks empty. But tiny animals may be living inside it. They are called water bears, some of the toughest animals on Earth. Could they even survive on Mars?", "hold": 0.6,
-   "shots": [["moss", 1.5, 600, 520], ["bears", 2.2, 600, 520]]},
+  {"id": "hook", "scene": "voidDeck", "text": "After the rain, this moss on a void deck wall looks empty. But tiny animals may be living inside it. They are called water bears, some of the toughest animals on Earth. Could they even survive on Mars?", "hold": 0.6},   # built 5 Dec: the hook's pictures change with cuts on Heart's words in scenes.js (no camera "shots")
   {"id": "pip1", "scene": "voidDeck", "who": "pip", "text": "Bears? At our void deck?"},
   {"id": "basil1", "scene": "voidDeck", "who": "basil", "text": "Maybe they're very, very small.", "hold": 0.3},
   # ---- LAST TIME'S ANSWER (EP16's "Think about it": ep16/SCRIPT.md section 3, spoken form; until 4 Dec 2026 this answered EP13's cups question)
@@ -111,10 +111,11 @@ S2 = [{"id": "q2", "scene": "qcard", "text": "Could a water bear survive on Mars
       ep("sci1", scene="povTun", text="When its moss dries out, a water bear responds: it curls into a tun.", new_cut=True, sfx=[["squeeze", 2.6]]),
       ep("news3", text="In a lab on Earth, scientists packed nearly six thousand tuns into small boxes. For twenty-eight days, some got Mars-like air, some got strong ultraviolet light, and some got both. They also tested radiation. Then they added water, and waited a day to see who woke up.", new_cut=True),
       ep("news4"),
-      ep("momo3"), ep("news5", hold=0.3), WATCH, E["nyk"]]
+      ep("momo3"), ep("news5"), dict(WATCH, hold=0), E["nyk"]]   # built 5 Dec: it voiced at 60.9 s, so no holds and tighter gaps (below) to stay under 60 s
 for n, segs, title, kws in (("short1", S1, "Can an animal dry up and wake up?", [["j1", "bear", "WATER BEAR", "#2d6a4f"], ["j5", "tun", "TUN", "#bc6c25"]]),
                             ("short2", S2, "Could a water bear survive on Mars?", [["sci1", "tun", "TUN", "#bc6c25"], ["news3", "ultraviolet", "ULTRAVIOLET LIGHT", "#7b2cbf"]])):
-    json.dump({"episode": f"SAU EP17 {n}", "title": title, "tag": "🌏 TheOneApp, Explored", "outro": 2.4, "kws": kws, "segments": segs},
+    json.dump(dict({"episode": f"SAU EP17 {n}", "title": title, "tag": "🌏 TheOneApp, Explored", "outro": 2.4, "kws": kws, "segments": segs},
+                   **({"gaps": [0.4, 0.55]} if n == "short2" else {})),
               open(f"{H}/{n}_segments.json", "w"), indent=1, ensure_ascii=False); print("wrote", n, len(segs), "segments")
 
 # ---- estimated running time (calibrated on EP13's built timeline: Heart 2.83 words/s, soft 2.59, buddies 3.1, countdown 4.7 s)

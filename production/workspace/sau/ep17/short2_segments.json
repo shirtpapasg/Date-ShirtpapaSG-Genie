@@ -84,14 +84,13 @@
   {
    "id": "news5",
    "scene": "thousand",
-   "text": "Not quite. From their results, the scientists worked out that a tun kept out of the ultraviolet light could last more than a thousand years on Mars. But that is an estimate, from a test on Earth. No water bear has been to Mars. And to wake up, a tun still needs water.",
-   "hold": 0.3
+   "text": "Not quite. From their results, the scientists worked out that a tun kept out of the ultraviolet light could last more than a thousand years on Mars. But that is an estimate, from a test on Earth. No water bear has been to Mars. And to wake up, a tun still needs water."
   },
   {
    "id": "watch",
    "scene": "sgMoss",
    "text": "Watch the full episode on TheOneApp, Explored.",
-   "hold": 0.3
+   "hold": 0
   },
   {
    "id": "nyk",
@@ -99,5 +98,9 @@
    "excited": true,
    "text": "Now you know!"
   }
+ ],
+ "gaps": [
+  0.4,
+  0.55
  ]
 }

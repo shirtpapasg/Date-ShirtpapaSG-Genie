@@ -124,21 +124,7 @@
    "id": "hook",
    "scene": "voidDeck",
    "text": "After the rain, this moss on a void deck wall looks empty. But tiny animals may be living inside it. They are called water bears, some of the toughest animals on Earth. Could they even survive on Mars?",
-   "hold": 0.6,
-   "shots": [
-    [
-     "moss",
-     1.5,
-     600,
-     520
-    ],
-    [
-     "bears",
-     2.2,
-     600,
-     520
-    ]
-   ]
+   "hold": 0.6
   },
   {
    "id": "pip1",
