@@ -69,3 +69,18 @@ Same steps as phrases 1, 2 and 3 for these 8. Robots and machines may be built f
 | 3 | Start phrase 4 |
 | last 5 days | Start phrase 5 |
 | any spare week | Start villains N |
+
+---
+
+## Which Claude model does what (teacher: do not use Fable all the time)
+
+| Work | Model | Claude usage |
+|---|---|---|
+| Uploading references, submitting Higgsfield jobs, downloading results, updating the list | Sonnet helper | light |
+| Writing the design prompts; judging a sheet or a model against the style | Fable | medium (looking at pictures is the costly part) |
+| Skeleton, eyes and mouth scripts in Blender; fixing a model that fails its checks | Fable | heavy |
+| Rendering | none while the machine renders | light: starting it and checking a contact sheet at the end |
+
+Ways the usage is kept down: one numbered review picture per batch instead of one picture per character; contact sheets
+instead of single frames; routine steps handed to a Sonnet helper; no polling while a render runs.
+There is no usage meter inside the session: the teacher sees the real figure under Settings > Usage in claude.ai.
