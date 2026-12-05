@@ -240,7 +240,7 @@ SHOTS = [
  dict(n=9,  t0=31.40, t1=36.90, kind='CU',   cam=(POS['Glitch'] + Vector((0.08, -1.00, 0.26)), gl_head() + Vector((0, 0, 0.02)), 42), line='c08', act='ghop', gl=('proud', 'proud'), face='proud'),
  dict(n=10, t0=36.90, t1=38.80, kind='WIDE', cam=(Vector((0.4, -7.5, 1.9)), Vector((0.3, 1.2, 0.5)), 28), line=None, act='reveal', gl=('out', 'out'), face='proud', over=('strip', 'NATURE TRAIL DAY · WALK AT 4:00 P.M. · MAPS FOR THE WHOLE ESTATE')),
  dict(n=11, t0=38.80, t1=47.10, kind='MED',  cam=(POS['Glitch'] + Vector((0.40, -1.30, 0.32)), gl_head() + Vector((0.20, 0, 0.03)), 42), line='c09', act='rule', gl=('idle', 'point'), face='happy', over=('rule', 'RULE 1 · GREEN = PLANT')),
- dict(n=12, t0=47.10, t1=53.90, kind='TWO',  cam=(POS['Momo'] + Vector((0.95, -1.25, 0.44)), Vector((0.62, -0.22, 0.27)), 40), line='c10', act='counter', gl=('idle', 'idle'), face='oops', ghead='...', over=('tag', 'BUT WAIT!')),
+ dict(n=12, t0=47.10, t1=53.90, kind='TWO',  cam=(Vector((1.30, -1.90, 0.46)), Vector((0.70, -0.25, 0.29)), 28), line='c10', act='counter', gl=('idle', 'idle'), face='oops', ghead='...', over=('tag', 'BUT WAIT!')),
  dict(n=13, t0=53.90, t1=59.30, kind='CU',   cam=(POS['Pip'] + Vector((-0.15, -1.45, 0.40)), head('Pip'), 42), line='c11', act='idea', gl=('idle', 'idle'), face='curious', ghead='?', over=('idea', 'NEW IDEA')),
  dict(n=14, t0=59.30, t1=63.615, kind='CU',  cam=(P + Vector((0.30, -1.65, 0.55)), head('Basil', -0.12), 42), line='c12', act='climb', gl=('idle', 'idle'), face='surprised'),
  dict(n=15, t0=63.615, t1=67.215, kind='CARD', cam=(Vector((2.4, 3.55, 0.86)), Vector((2.4, 5.2, 0.98)), 50), line=None, act='title', gl=('idle', 'idle'), face='happy', over=('title', 'THE NATURE TRAIL MIX-UP!')),
@@ -421,7 +421,7 @@ def render_full(sh, t, path, samples):
     S.render.film_transparent = False; S.cycles.samples = samples; pose(sh, t); S.frame_set(int(t * FPS) + 1); S.render.filepath = path; bpy.ops.render.render(write_still=True)
 if mode == 'stills':
     thumbs = []; report = []
-    for sh in SHOTS:
+    for sh in [s_ for s_ in SHOTS if not os.environ.get('ONLY') or str(s_['n']) in os.environ['ONLY'].split(',')]:
         ln = sh['line']; t = (TL[ln]['t'] + 0.55 * TL[ln]['dur']) if ln else (sh['t0'] + 0.6 * (sh['t1'] - sh['t0']))
         if sh['act'] == 'climb': t = MARK['plop'] + 0.6
         if sh['act'] == 'gpop': t = 30.2
