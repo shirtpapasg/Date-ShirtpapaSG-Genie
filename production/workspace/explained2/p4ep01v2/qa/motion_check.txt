@@ -1,0 +1,6 @@
+/dev/shm/p4ep01v4/camprobe_final.json: 115 shots; camera travel inside a shot > 2 px = a MOVING shot
+moving shots: 2 (allowed: 2, each one of the listed MOVES)
+   185.73 -  188.33  travel 1793.5 px  listed MOVE  MOVE: the mock-epic crown: a solemn slow push on the KING OF THE VOID DECK crown (ONE CROWN.)
+   262.00 -  273.67  travel 1846.5 px  listed MOVE  MOVE: the ride along the chain (the journey), then out to the whole wheel
+still shots: 113; the largest travel in a still shot: 0.00 px
+RESULT: PASS

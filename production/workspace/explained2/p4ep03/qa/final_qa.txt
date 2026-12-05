@@ -1,0 +1,9 @@
+file: /dev/shm/p4ep03v3/p4ep03_v3.mp4 (183033374 bytes)
+video (w,h,fps,frames): 1920,1080,30/1,13771
+duration: 459.033333 s
+decode errors: 0
+audio md5 (packets), this file: 5840c5be3f8867f9f162a8c3262a3ad8
+loudness:  I: -16.0 LUFS  Peak: -1.5 dBFS 
+blackdetect (>= .3 s): 1 runs
+hold_check exit 0
+camera_motion_check exit 0

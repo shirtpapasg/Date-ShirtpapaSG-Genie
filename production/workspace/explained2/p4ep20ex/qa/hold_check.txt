@@ -1,0 +1,4 @@
+/dev/shm/p4ep20ex/p4ep20_ex.mp4: 1174 frames at 4 fps (293.5 s); 112 picture changes; mean hold 2.6 s
+longest hold: 8.25 s (0.00 - 8.25)
+top 8 holds: 8.2 s @ 0.0, 8.2 s @ 16.8, 8.0 s @ 66.0, 8.0 s @ 133.2, 8.0 s @ 161.5, 7.8 s @ 249.5, 7.2 s @ 41.5, 7.0 s @ 177.8
+holds over 10 s: 0

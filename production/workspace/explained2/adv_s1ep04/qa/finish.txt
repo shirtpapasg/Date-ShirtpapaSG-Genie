@@ -1,0 +1,7 @@
+adv_s1ep04_test.mp4 43.200000 s
+    I:         -16.1 LUFS
+decode check:
+decode errors: 0
+    Peak:       -3.3 dBFS
+1920,1080,60/1,2592
+FINISHED
