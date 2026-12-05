@@ -47,6 +47,7 @@ Dr Shortcut is a real scientist with one fault: he will not check his own work. 
 | 14 to 20 | Targeting them | Speaks against them by recording, then to reporters. His gadgets are now aimed at the buddies |
 | 21 to 26 | Open war | Comes for the buddies themselves, blames them on camera, and gives up gadgets to fight them in person |
 
+- **The chase:** in four episodes (4, 10, 11 and 16) the people he tricked chase him out after the buddies prove him wrong. It is kept to a few episodes so it stays a treat.
 - **The seed of his change:** in a few episodes (7, 21, 26) he almost looks at his own mistake, then turns away. This pays off when he turns good at the end of P6.
 - He is present for the showdown at the end of every episode. From EP21 he comes for the buddies themselves.
 
@@ -110,7 +111,7 @@ Dr Shortcut is a real scientist with one fault: he will not check his own work. 
 - **Teamwork:** Momo asks why the "picked" flowers still have a small green part. Pip compares a fresh flower with a three-day-old one in the notebook. Basil climbs to free the pups.
 - **Courage:** Basil admits he hung the nets, and climbs the tallest tree in the dark to undo them.
 - **Ending:** The two farmers shake hands under the trees as the bats feed.
-- **How the buddies defeat Dr Shortcut:** He is selling more nets. Pip shows both farmers the swelling ovary, and Basil drops a net from the tree over him. The farmers ask for their money back while he is still tangled.
+- **How the buddies defeat Dr Shortcut:** He is selling more nets. Pip shows both farmers the swelling ovary, and Basil drops a net from the tree over him. The farmers ask for their money back while he is still tangled. Then the two farmers, friends again, chase him out of the orchard together, with the net still round his legs.
 - **What he does instead of reflecting:** "The petals fell. I was right. The pets twisted it." He pins up the first photo of the buddies.
 
 ## EP5 · Plop · The Seed Route
@@ -216,7 +217,7 @@ Dr Shortcut is a real scientist with one fault: he will not check his own work. 
 - **Teamwork:** Pip times the cloths. Momo finds the calf. Basil drags the tarps away.
 - **Courage:** Basil wades into the mud to hold the calf's head up.
 - **Ending:** The buffalo and calf walk to the hillside, and the garden is dry before the rain.
-- **How the buddies defeat Dr Shortcut:** He comes to peg the tarps down. Momo opens the fence to the wind, Basil pulls the pegs, and the tarp he is standing on sails off with him and drops him in the mud. Pip's three cloths hang dry behind him.
+- **How the buddies defeat Dr Shortcut:** He comes to peg the tarps down. Momo opens the fence to the wind, Basil pulls the pegs, and the tarp he is standing on sails off with him and drops him in the mud. Pip's three cloths hang dry behind him. The gardeners, who paid for those tarps, chase him out of the garden gate with their rakes and watering cans.
 - **What he does instead of reflecting:** He starts planning traps for the buddies instead of checking his tarps.
 
 ## EP12 · Cloud-Snatcher · The Sky Bottle
@@ -291,7 +292,7 @@ Dr Shortcut is a real scientist with one fault: he will not check his own work. 
 - **Teamwork:** Pip explains the path of air on a diagram. Momo finds why the hog rolls: its wallow was filled in. Basil digs the new wallow.
 - **Courage:** Momo walks into the thick haze to guide the hog out.
 - **Ending:** The air clears and the race is run.
-- **How the buddies defeat Dr Shortcut:** Pip challenges him to the Sports Day race: he breathes from a Pure-O can, Basil breathes the cleared air. Basil wins by half the track. Then the hog trots to its new wallow, which Basil dug where the Pure-O stall stood.
+- **How the buddies defeat Dr Shortcut:** Pip challenges him to the Sports Day race: he breathes from a Pure-O can, Basil breathes the cleared air. Basil wins by half the track. Then the hog trots to its new wallow, which Basil dug where the Pure-O stall stood. The Sports Day parents chase him off the field, waving their empty Pure-O cans and asking for their money.
 - **What he does instead of reflecting:** He blames the pets for his empty cash box.
 
 ## EP17 · Huff · Breath Panic
