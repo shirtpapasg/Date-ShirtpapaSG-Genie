@@ -56,8 +56,9 @@ no face (rule 9). It shows the textbook-honest model: the same beam spread over 
 
 ## 3. Schedule (proposed, 8 am SGT = 00:00 UTC)
 
-- Episode: **Sat 19 Dec** (EP17 the water bear stays Sat 12 Dec).
-- Short 1: Mon 21 Dec. Short 2: **Thu 24 Dec, Christmas Eve.**
+- Episode: **Sat 19 Dec, 8 am** (EP17 the water bear stays Sat 12 Dec).
+- Short 1: **Sat 19 Dec, 8 am** (with the episode). Short 2: **Wed 23 Dec, 8 am**. (The teacher, 5 Dec 2026: Short 1 "make it 19 Dec",
+  Short 2 "make it 23 Dec".)
 - Playlists: the episode only in "TheOneApp, Explored"; Shorts only in "TheOneApp Shorts". 60 fps. Not "AI use" (not OK'd for Explored).
 
 ## 4. Facts to confirm, agency first (rule 5)
