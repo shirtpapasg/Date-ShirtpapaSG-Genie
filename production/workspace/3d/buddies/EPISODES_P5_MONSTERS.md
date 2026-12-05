@@ -201,7 +201,7 @@ Dr Shortcut is a real scientist with one fault: he will not check his own work. 
 - **Teamwork:** Pip runs the cold-can test. Momo follows the "ghost" to the cave. Basil hauls the plates up the hill.
 - **Courage:** Momo walks into the mist towards the shape.
 - **Ending:** The salamander slides back into a full pool.
-- **How the buddies defeat Dr Shortcut:** He is re-wrapping the plates. Pip does the cold-can test with his own drink can and the farmers watch the drops form on the outside. Basil tips the full dew channel, and a night's water lands on him.
+- **How the buddies defeat Dr Shortcut:** He is re-wrapping the plates. Pip does the cold-can test with his own drink can and the farmers watch the drops form on the outside. Basil tips the full dew channel, and a night's water lands on him. The farmers, now sure who wrapped their plates, chase him off the farm and down the hill with their brooms and baskets, his plastic wrap trailing behind him.
 - **What he does instead of reflecting:** He blames the pets for "wasting" his plastic.
 
 ## EP11 · Soggy Sam · After the Flood
