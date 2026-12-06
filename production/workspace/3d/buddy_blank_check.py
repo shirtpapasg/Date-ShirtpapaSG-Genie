@@ -4,7 +4,7 @@ src, jsonp, out, tag = sys.argv[-4:]
 bpy.ops.wm.open_mainfile(filepath=src, use_scripts=False)
 sc = bpy.context.scene; J = json.load(open(jsonp)); fwd = Vector(J["forward"])
 print(tag, "objects", [(o.type, o.name) for o in bpy.data.objects])
-body = bpy.data.objects.get("Body") or next(o for o in bpy.data.objects if o.type == 'MESH' and len(o.data.vertices) > 5000)
+body = bpy.data.objects.get("Body") or bpy.data.objects.get("Mesh_0")
 bw = body.matrix_world; me = body.data; print(tag, "body verts", len(me.vertices), "modifiers", [m.type for m in body.modifiers])
 # measured bumpiness: in a disc round each old eye, fit a smooth quadratic surface and report how far the real surface departs from it
 for s in ("L", "R"):

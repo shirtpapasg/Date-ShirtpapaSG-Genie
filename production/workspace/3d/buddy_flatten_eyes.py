@@ -4,7 +4,7 @@ import bpy, sys, json, numpy as np
 from mathutils import Vector
 src, jsonp, out = sys.argv[-3:]
 bpy.ops.wm.open_mainfile(filepath=src, use_scripts=False); J = json.load(open(jsonp))
-body = bpy.data.objects["Body"]; bw = body.matrix_world; inv = bw.inverted(); me = body.data
+body = bpy.data.objects.get("Body") or bpy.data.objects["Mesh_0"]; bw = body.matrix_world; inv = bw.inverted(); me = body.data
 R_IN, R_OUT, R_FIT = 0.075, 0.10, 0.135
 for s in ("L", "R"):
     c = Vector(J["eye"][s]["surface"]); n = Vector(J["eye"][s]["normal"]); x = Vector((1, 0, 0)); x = (x - n * x.dot(n)).normalized(); y = n.cross(x)

@@ -6,7 +6,7 @@ from PIL import Image as _I, ImageDraw as _D
 from scipy import ndimage as ndi
 src, jsonp, out = sys.argv[-3:]
 bpy.ops.wm.open_mainfile(filepath=src, use_scripts=False); J = json.load(open(jsonp)); fwd = Vector(J["forward"])
-body = bpy.data.objects["Body"]; bw = body.matrix_world; me = body.data
+body = bpy.data.objects.get("Body") or bpy.data.objects["Mesh_0"]; bw = body.matrix_world; me = body.data
 img = next(n.image for n in me.materials[0].node_tree.nodes if n.bl_idname == "ShaderNodeTexImage" and n.image); W, H = img.size
 px = np.array(img.pixels[:], dtype=np.float32).reshape(H, W, 4); rgb = px[..., :3]; uvl = me.uv_layers.active.data
 def tri(dr, poly, val):
