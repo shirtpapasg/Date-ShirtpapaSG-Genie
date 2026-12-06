@@ -49,22 +49,36 @@ cheek = (((np.abs(gu) - BL[0]) / (BL[2] + GAP)) ** 2 + ((gv - BL[1]) / (BL[3] + 
 CLOSED = ("closed", "happy"); OPEN_IDX = [i for i, n_ in enumerate(EYES) if n_ not in CLOSED]
 def ink(im): return np.asarray(im.getchannel("A")) > 128
 # 1. open eyes: all moved up together by the same amount, just far enough that no eye touches a pink cheek
+USE_CHEEK = os.environ.get("CHEEK", "1") == "1"       # only for a buddy with pink cheeks painted on the skin
 ev = EYE_V
 while True:
     eye_layers = make_eyes(ev); over = max(int((ink(eye_layers[i]) & cheek).sum()) for i in OPEN_IDX)
-    if over == 0 or ev < EYE_V - 0.4: break
+    if over == 0 or ev < EYE_V - 0.4 or not USE_CHEEK: break
     ev -= 0.005
 print("EYES moved up %.3f D so that they clear the pink cheeks: eye centre now %.3f D above the eye line (was %.3f)" % (EYE_V - ev, -ev, -EYE_V)); EYE_V = ev
 # 2. closed and happy eyes: moved straight down (no sideways change) until their lowest point is just above the cheeks
 CHEEK_TOP = BL[1] - BL[3]; CLEAR = 0.035
 for i, n_ in enumerate(EYES):
-    if n_ in CLOSED:
+    if n_ in CLOSED and USE_CHEEK:
         m_ = ink(eye_layers[i]); rows_ = np.where(m_.any(1))[0]; low = (rows_.max() + 0.5 - PH / 2) / PPD; dy = int(round((CHEEK_TOP - CLEAR - low) * PPD))
         moved = Image.new("RGBA", (PW, PH), (0, 0, 0, 0)); moved.paste(eye_layers[i], (0, dy)); eye_layers[i] = moved
         print("EYES '%s' moved %s by %.3f D: lowest point now %.3f D above the top of the cheek" % (n_, "down" if dy > 0 else "up", abs(dy) / PPD, CLEAR))
 
+# 3. open, half and surprised eyes: each lowered straight down until it sits just above the pink cheeks (teacher, 6 Dec 2026).
+#    The sad, determined, left and right eyes were approved where they are and are not touched.
+if USE_CHEEK:
+    for i, n_ in enumerate(EYES):
+        if n_ in ("open", "half", "surprised"):
+            base = eye_layers[i]; dy = 0
+            while dy < int(0.4 * PPD):
+                t_ = Image.new("RGBA", (PW, PH), (0, 0, 0, 0)); t_.paste(base, (0, dy + 2))
+                if (ink(t_) & cheek).any(): break
+                dy += 2
+            moved = Image.new("RGBA", (PW, PH), (0, 0, 0, 0)); moved.paste(base, (0, dy)); eye_layers[i] = moved
+            print("EYES '%s' lowered %.3f D to sit just above the cheeks (gap %.2f D)" % (n_, dy / PPD, GAP))
+
 # ---- mouth and eyebrows: drawn here, measured from the reference sheet
-LINE = (46, 20, 33, 255)                          # the dark outline colour of the reference (0.18, 0.08, 0.13)
+LINE = tuple(int(x) for x in os.environ.get("LINE_RGB", "46,20,33").split(",")) + (255,)      # the dark outline colour (Momo's reference: 0.18, 0.08, 0.13)
 INSIDE = (112, 30, 38, 255); TONGUE = (246, 132, 150, 255)
 LW = 0.047                                         # line thickness measured on the reference mouth
 # the closed cat mouth of the reference: a short stem under the nose, then a bowl each side (u, v) measured every 0.04 D
@@ -120,8 +134,13 @@ N = Vector(J["nose_tip"]); xa = Vector(J["x_axis"]); fw = Vector(J["forward"]); 
 mat = me.materials[0]; nt = mat.node_tree; bsdf = next(n for n in nt.nodes if n.bl_idname == "ShaderNodeBsdfPrincipled"); skin = next(n for n in nt.nodes if n.bl_idname == "ShaderNodeTexImage" and n.image)
 W_, H_ = skin.image.size; spx = np.array(skin.image.pixels[:], dtype=np.float32).reshape(H_, W_, 4)[..., :3]
 sm = (spx[..., 0] > 0.45) & (spx[..., 0] < 0.8) & (spx[..., 1] > 0.10) & (spx[..., 1] < 0.26) & (spx[..., 2] < 0.12); stripe_c = np.median(spx[sm], axis=0)
-BROW_C = tuple(int(round(float(v) * 255)) for v in stripe_c) + (255,); print("BROW colour = the model's stripe colour", [round(float(v), 3) for v in stripe_c])
-mouth_layers = [mouth(k) for k in MOUTHS]; brow_layers = [brows(k, BROW_C) for k in BROWS]
+if os.environ.get("BROW_RGB"): stripe_c = np.array([float(x) for x in os.environ["BROW_RGB"].split(",")])
+BROW_C = tuple(int(round(float(v) * 255)) for v in stripe_c) + (255,); print("BROW colour", [round(float(v), 3) for v in stripe_c])
+MS = float(os.environ.get("MOUTH_SCALE", "1.0")); MDV = float(os.environ.get("MOUTH_DV", "0.0"))      # mouth size, and how far it moves down, for a buddy other than Momo
+def place(im):
+    if MS == 1.0 and MDV == 0.0: return im
+    cx, cy = X(0), Y(STEM_TOP); return im.transform(im.size, Image.AFFINE, (1 / MS, 0, cx - cx / MS, 0, 1 / MS, cy - (cy + MDV * PPD) / MS), resample=Image.BICUBIC)      # scaled about the top of the stem, then moved
+mouth_layers = [place(mouth(k)) for k in MOUTHS]; brow_layers = [brows(k, BROW_C) for k in BROWS]
 def atlas(layers, cols, name):
     A = Image.new("RGBA", (PW * cols, PH * ((len(layers) + cols - 1) // cols)), (0, 0, 0, 0)); [A.paste(s, (PW * (i % cols), PH * (i // cols))) for i, s in enumerate(layers)]; A.save(os.path.join(OUT, name)); return A
 atlas(eye_layers, 3, NAME + "_eye_stickers.png"); atlas(mouth_layers, 3, NAME + "_mouth_stickers.png"); atlas(brow_layers, 2, NAME + "_brow_stickers.png")

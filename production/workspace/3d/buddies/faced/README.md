@@ -10,6 +10,8 @@ Placement, in units of D (distance between the eye centres on the reference), ag
 - eye centre 0.572 D from the centre line (from the teacher's blue circles); each eye 0.67 D across (scale 1.0635 of the sheet)
 - open-type eyes moved up 0.110 D so that no eye touches a pink cheek: centre 0.158 D above the eye line
 - closed and happy eyes moved straight down so their lowest point is 0.035 D above the top of the cheek
+- open, half and surprised eyes each lowered straight down (0.129, 0.133 and 0.105 D) until they sit just above the cheeks (gap 0.02 D)
+- sad, determined, left and right eyes: approved by the teacher where they are (6 Dec 2026), not to be moved
 - mouth: stem from 0.44 D, bowls to 0.65 D below the eye line, 0.67 D wide, line 0.047 D thick (the reference's own mouth)
 - eyebrows: 0.29 D long, 0.11 D thick, in the model's stripe colour, centred over each eye
 
