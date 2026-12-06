@@ -32,14 +32,15 @@ def cut(cell):
 al0, bg0 = cut(cells[0]); lab, n = ndi.label(al0 > 0.6); sz = ndi.sum(np.ones_like(lab), lab, range(1, n + 1)); two = np.argsort(sz)[-2:] + 1
 cs = sorted([ndi.center_of_mass(lab == t)[::-1] for t in two]); sep = cs[1][0] - cs[0][0]; ax = (cs[0][0] + cs[1][0]) / 2
 print("SHEET open cell: eye separation %.1f px = 1 D" % sep)
-def make_eyes(ev):
+def make_eyes(ev, eu=None):
+    eu = EYE_U if eu is None else eu
     out = []
     for cell in cells:
         al, bg = cut(cell); rgba = np.dstack([cell, al]); im = Image.fromarray((rgba * 255).astype(np.uint8), "RGBA"); sc = PPD / sep * EYE_SCALE
         canvas = Image.new("RGBA", (PW, PH), (0, 0, 0, 0)); cut_x = int(round(ax))
         for half, (ex, ey), sg in ((im.crop((0, 0, cut_x, im.height)), cs[0], -1), (im.crop((cut_x, 0, im.width, im.height)), (cs[1][0] - cut_x, cs[1][1]), 1)):
             hs = half.resize((max(1, int(half.width * sc)), max(1, int(half.height * sc))), Image.LANCZOS)
-            layer = Image.new("RGBA", (PW, PH), (0, 0, 0, 0)); layer.paste(hs, (int(round(X(sg * EYE_U) - ex * sc)), int(round(Y(ev) - ey * sc)))); canvas.alpha_composite(layer)
+            layer = Image.new("RGBA", (PW, PH), (0, 0, 0, 0)); layer.paste(hs, (int(round(X(sg * eu) - ex * sc)), int(round(Y(ev) - ey * sc)))); canvas.alpha_composite(layer)
         out.append(canvas)
     return out
 # The pink cheeks, as painted on the skin (centre |u|, v, half-width, half-height), plus a small clear gap
@@ -64,18 +65,13 @@ for i, n_ in enumerate(EYES):
         moved = Image.new("RGBA", (PW, PH), (0, 0, 0, 0)); moved.paste(eye_layers[i], (0, dy)); eye_layers[i] = moved
         print("EYES '%s' moved %s by %.3f D: lowest point now %.3f D above the top of the cheek" % (n_, "down" if dy > 0 else "up", abs(dy) / PPD, CLEAR))
 
-# 3. open, half and surprised eyes: each lowered straight down until it sits just above the pink cheeks (teacher, 6 Dec 2026).
-#    The sad, determined, left and right eyes were approved where they are and are not touched.
-if USE_CHEEK:
+# 3. open, half and surprised eyes: placed on the teacher's second set of blue circles (6 Dec 2026): eye centre OPEN_U from
+#    the centre line and OPEN_V from the eye line. The sad, determined, left and right eyes were approved where they are.
+if os.environ.get("OPEN_U"):
+    ou, ov = float(os.environ["OPEN_U"]), float(os.environ["OPEN_V"]); alt = make_eyes(ov, ou)
     for i, n_ in enumerate(EYES):
         if n_ in ("open", "half", "surprised"):
-            base = eye_layers[i]; dy = 0
-            while dy < int(0.4 * PPD):
-                t_ = Image.new("RGBA", (PW, PH), (0, 0, 0, 0)); t_.paste(base, (0, dy + 2))
-                if (ink(t_) & cheek).any(): break
-                dy += 2
-            moved = Image.new("RGBA", (PW, PH), (0, 0, 0, 0)); moved.paste(base, (0, dy)); eye_layers[i] = moved
-            print("EYES '%s' lowered %.3f D to sit just above the cheeks (gap %.2f D)" % (n_, dy / PPD, GAP))
+            eye_layers[i] = alt[i]; print("EYES '%s' placed at %.3f D from the centre line, %.3f D above the eye line; touching a cheek: %s" % (n_, ou, -ov, bool((ink(alt[i]) & cheek).any())))
 
 # ---- mouth and eyebrows: drawn here, measured from the reference sheet
 LINE = tuple(int(x) for x in os.environ.get("LINE_RGB", "46,20,33").split(",")) + (255,)      # the dark outline colour (Momo's reference: 0.18, 0.08, 0.13)
