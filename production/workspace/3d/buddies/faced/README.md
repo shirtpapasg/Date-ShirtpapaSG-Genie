@@ -30,4 +30,5 @@ Rebuild: `CHEEK=0 BROW_RGB=0.20,0.19,0.27 LINE_RGB=46,42,58 MOUTH_SCALE=0.62 MOU
 Pip, teacher's rulings of 6 Dec 2026:
 - open-type eyes on the teacher's blue circles: centre 0.436 D either side of the nose line, 0.073 D below the eye line, 0.283 D across (0.51 of the sheet size)
 - closed and happy eyes: kept as the teacher approved them ("this is ok"): 0.7 of the sheet size, 0.5 D either side, on the eye line
-Rebuild: `KEEP_CLOSED=0.7,0.5,0.0 CHEEK=0 BROW_RGB=0.20,0.19,0.27 LINE_RGB=46,42,58 MOUTH_SCALE=0.62 MOUTH_DV=0.03 EYE_U=0.436 EYE_V=0.073 EYE_DIAM=0.283 python3 -I buddy_face_stick.py Pip buddies/blank/Pip_blank_remade.blend buddies/blank/Pip_blank_remade_face.json buddies/ref_eyes/pip_eye_sheet.jpg OUTDIR`
+- eyebrows 50% thinner (BROW_THICK=0.5)
+Rebuild: `BROW_THICK=0.5 KEEP_CLOSED=0.7,0.5,0.0 CHEEK=0 BROW_RGB=0.20,0.19,0.27 LINE_RGB=46,42,58 MOUTH_SCALE=0.62 MOUTH_DV=0.03 EYE_U=0.436 EYE_V=0.073 EYE_DIAM=0.283 python3 -I buddy_face_stick.py Pip buddies/blank/Pip_blank_remade.blend buddies/blank/Pip_blank_remade_face.json buddies/ref_eyes/pip_eye_sheet.jpg OUTDIR`
