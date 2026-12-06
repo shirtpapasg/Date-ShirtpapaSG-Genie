@@ -31,12 +31,15 @@ def cut(cell):
     al = np.clip((d - 0.07) / 0.09, 0, 1); solid = ndi.binary_fill_holes(al > 0.6); al = np.maximum(al, solid.astype(np.float32)); return al, bg
 al0, bg0 = cut(cells[0]); lab, n = ndi.label(al0 > 0.6); sz = ndi.sum(np.ones_like(lab), lab, range(1, n + 1)); two = np.argsort(sz)[-2:] + 1
 cs = sorted([ndi.center_of_mass(lab == t)[::-1] for t in two]); sep = cs[1][0] - cs[0][0]; ax = (cs[0][0] + cs[1][0]) / 2
-print("SHEET open cell: eye separation %.1f px = 1 D" % sep)
-def make_eyes(ev, eu=None):
-    eu = EYE_U if eu is None else eu
+_ys, _xs = np.where(lab == two[0]); EW = (_xs.max() - _xs.min() + 1) / sep; EH = (_ys.max() - _ys.min() + 1) / sep
+print("SHEET open cell: eye separation %.1f px = 1 D; one open eye is %.3f D wide and %.3f D tall on the sheet" % (sep, EW, EH))
+if os.environ.get("EYE_DIAM"):
+    EYE_SCALE = float(os.environ["EYE_DIAM"]) / max(EW, EH); print("EYE size set so the open eye is %.3f D across: scale %.3f of the sheet" % (float(os.environ["EYE_DIAM"]), EYE_SCALE))
+def make_eyes(ev, eu=None, es=None):
+    eu = EYE_U if eu is None else eu; es = EYE_SCALE if es is None else es
     out = []
     for cell in cells:
-        al, bg = cut(cell); rgba = np.dstack([cell, al]); im = Image.fromarray((rgba * 255).astype(np.uint8), "RGBA"); sc = PPD / sep * EYE_SCALE
+        al, bg = cut(cell); rgba = np.dstack([cell, al]); im = Image.fromarray((rgba * 255).astype(np.uint8), "RGBA"); sc = PPD / sep * es
         canvas = Image.new("RGBA", (PW, PH), (0, 0, 0, 0)); cut_x = int(round(ax))
         for half, (ex, ey), sg in ((im.crop((0, 0, cut_x, im.height)), cs[0], -1), (im.crop((cut_x, 0, im.width, im.height)), (cs[1][0] - cut_x, cs[1][1]), 1)):
             hs = half.resize((max(1, int(half.width * sc)), max(1, int(half.height * sc))), Image.LANCZOS)
@@ -72,6 +75,13 @@ if os.environ.get("OPEN_U"):
     for i, n_ in enumerate(EYES):
         if n_ in ("open", "half", "surprised"):
             eye_layers[i] = alt[i]; print("EYES '%s' placed at %.3f D from the centre line, %.3f D above the eye line; touching a cheek: %s" % (n_, ou, -ov, bool((ink(alt[i]) & cheek).any())))
+
+# 4. closed and happy eyes can keep their own size and place (Pip: the teacher approved them as they were before the
+#    other eyes were moved to the blue circles). KEEP_CLOSED = "scale,u,v"
+if os.environ.get("KEEP_CLOSED"):
+    ks, ku, kv = [float(x) for x in os.environ["KEEP_CLOSED"].split(",")]; alt = make_eyes(kv, ku, ks)
+    for i, n_ in enumerate(EYES):
+        if n_ in CLOSED: eye_layers[i] = alt[i]; print("EYES '%s' kept at scale %.2f of the sheet, %.3f D from the centre line" % (n_, ks, ku))
 
 # ---- mouth and eyebrows: drawn here, measured from the reference sheet
 LINE = tuple(int(x) for x in os.environ.get("LINE_RGB", "46,20,33").split(",")) + (255,)      # the dark outline colour (Momo's reference: 0.18, 0.08, 0.13)
