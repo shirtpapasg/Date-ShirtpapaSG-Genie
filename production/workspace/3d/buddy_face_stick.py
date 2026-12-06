@@ -22,6 +22,7 @@ def cut(cell):
 al0, bg0 = cut(cells[0]); lab, n = ndi.label(al0 > 0.6); sz = ndi.sum(np.ones_like(lab), lab, range(1, n + 1)); two = np.argsort(sz)[-2:] + 1
 cs = sorted([ndi.center_of_mass(lab == t)[::-1] for t in two]); sep = cs[1][0] - cs[0][0]; ax, ay = (cs[0][0] + cs[1][0]) / 2, (cs[0][1] + cs[1][1]) / 2
 ys, xs = np.where(lab == two[0]); print("SHEET open cell: eye centres", [(round(x), round(y)) for x, y in cs], "separation %.1f px = 1 D; one eye is %.2f D wide, %.2f D tall" % (sep, (xs.max() - xs.min()) / sep, (ys.max() - ys.min()) / sep))
+EYE_U = float(os.environ.get("EYE_U", "0.5")); EYE_V = float(os.environ.get("EYE_V", "0.0"))      # where each eye centre goes, in D from the centre line and the eye line
 EYE_SCALE = float(os.environ.get("EYE_SCALE", "1.0"))      # each eye is enlarged about its own centre, so the eyes stay where they are
 stick = []
 for cell in cells:
@@ -29,7 +30,7 @@ for cell in cells:
     canvas = Image.new("RGBA", (PW, PH), (0, 0, 0, 0)); cut_x = int(round(ax))
     for half, (ex, ey), sg in ((im.crop((0, 0, cut_x, im.height)), cs[0], -1), (im.crop((cut_x, 0, im.width, im.height)), (cs[1][0] - cut_x, cs[1][1]), 1)):
         hs = half.resize((max(1, int(half.width * sc)), max(1, int(half.height * sc))), Image.LANCZOS)
-        layer = Image.new("RGBA", (PW, PH), (0, 0, 0, 0)); layer.paste(hs, (int(round(PW / 2 + sg * 0.5 * PPD - ex * sc)), int(round(PH / 2 - ey * sc)))); canvas.alpha_composite(layer)
+        layer = Image.new("RGBA", (PW, PH), (0, 0, 0, 0)); layer.paste(hs, (int(round(PW / 2 + sg * EYE_U * PPD - ex * sc)), int(round(PH / 2 + EYE_V * PPD - ey * sc)))); canvas.alpha_composite(layer)
     stick.append(canvas)
 atlas = Image.new("RGBA", (PW * 3, PH * 3), (0, 0, 0, 0)); [atlas.paste(s, (PW * (i % 3), PH * (i // 3))) for i, s in enumerate(stick)]
 atlas.save(os.path.join(OUT, NAME + "_face_stickers.png")); print("STICKERS", PW, "x", PH, "each; atlas saved")
