@@ -1,0 +1,159 @@
+# Handover note: TheOneApp 3D (Blender)
+
+Written 6 Dec 2026 at the end of a very long session, for the session that takes over. Read this first, then
+`ADVENTURE_RULES.md`, `buddies/faced/README.md` and the vault note `Apps/theoneapp-3d.md`.
+
+The person is a Singapore primary-science teacher (YouTube channel and app "TheOneApp"). This window is only for the
+**3D animation in Blender**. Two other sessions own the 2D "Explained" and "Adventure" work: do not touch their files
+(reading the Adventure branch is allowed).
+
+---
+
+## 1. Standing rules (the teacher's own, still in force)
+
+**How to talk to the teacher**
+- Short, plain messages. A bare "ok" answers only the main question asked.
+- Say which model is being used at the start of each task ("Using Sonnet", "Using Fable 5.2").
+- **Use the simplest model that does the job.** The teacher was unhappy that small questions were answered on Fable.
+  Routine steps and how-to answers are Sonnet work. Say so before starting a step that needs a stronger model.
+- **Measure, do not judge by eye.** Every position, size and surface check is to be measured and the numbers reported.
+- Report faults plainly, including your own mistakes.
+- End every reply with:
+  `Reviews: https://claude.ai/artifact/4LdsCNE87uai78ZDNHTPss · https://claude.ai/artifact/FeGFA7mVV2UL34ZhqR3kcJ`
+
+**Characters**
+- Heart (host) is **voice only** in 3D. Buddies: Pip (grey chinchilla), Momo (orange cat), Basil (green lizard). GLITCH is the robot.
+- The buddies wear NO items. Characters appear only as the teacher's own paintings; never invent or redraw a character
+  without the teacher's explicit OK. A 3D model of a buddy is a redraw: propose it, show stills, get the OK first.
+- No character (monster, Dr Hoax, and so on) is drawn or modelled before the teacher approves its design.
+
+**Content**
+- Correct science at the pupils' level, in the Singapore primary syllabus wording, and in the same words the
+  "TheOneApp Explained" series teaches (`production/workspace/P5/plan/definitions_p5.md`, `P6/plan/definitions_p6.md`).
+- High-contrast text, correctly spelled; nothing frozen; 1920x1080 at 60 fps (3D picture at 30 fps in a 60 fps file);
+  loudness about -16 LUFS, true peak <= -1 dBTP. Do not re-normalise or cut the published soundtrack.
+
+**Money and safety**
+- Higgsfield credits: spend only after showing the cost and getting an explicit OK; submit each job once, never retry.
+  Balance on 6 Dec 2026: **8.95 credits**. The teacher plans 1,000 a month (renews on the 4th), keeping 150 until the last 5 days.
+- **Renting a graphics card always needs its own explicit OK**, every time. One rental was started by mistake and stopped in 2 s.
+- Never ask for secrets in chat; never commit passwords, keys or tokens; the teacher's email is private.
+- Never deploy theoneapp.sg; never upload, retitle, change visibility of, or delete any YouTube video without an explicit OK.
+
+**Repository**
+- Genie repo: commit and push on branch `claude/theoneapp-3d` only, folder `production/workspace/3d/`, draft PR #5.
+  No force-push; never run git gc/repack; never commit mp4, wav, m4a, or any file over 50 MB.
+- Vault (`/home/user/secondbrain`): `git pull --rebase origin main`, then `git push origin HEAD:main`. Keep the project
+  note `Apps/theoneapp-3d.md` and one journal line a day in `Progress/Journal/YYYY-MM-DD.md`.
+- Keep 3 GB free on /; render scratch lives outside the repo in `/home/user/render_scratch/` (it is lost when the
+  container is replaced: everything worth keeping is already in the repo).
+- Background shell jobs are stopped at 2 hours: run long renders in parts (frames already made are skipped).
+
+---
+
+## 2. Where things stand
+
+### A. Stories (finished for now)
+- The teacher rejected the old human and robot villains. Every villain is now a **monster-type creature in a natural
+  setting**, caused by Dr Shortcut (P5) or Dr Hoax (P6). The monster is helped, never beaten. Pip, Momo and Basil solve it
+  with that episode's science. The buddies **win clearly** and **defeat the mastermind directly, in public**, without
+  injuring him. He blames the buddies and never reflects (he turns good only at the end of P6).
+- **Crisis Map v2 is APPROVED** (6 Dec 2026): `buddies/TheOneApp_Crisis_Map_v2_monsters.pdf`
+  (built by `buddies/crisis_map_v2_gen.py` from `buddies/EPISODES_P5_MONSTERS.md` and `EPISODES_P6_MONSTERS.md`;
+  short list in `buddies/VILLAINS_AS_MONSTERS.md`).
+- Teacher's rulings: spores stay out of P5 EP7; tides (P6 EP18) and graphite (P5 EP23) may be mentioned but a rescue
+  must not depend on them; chase scenes in P5 EP4, 10, 11, 16.
+- **Still to be written:** P5 EP27 and EP28, P6 EP21, P6 EP25 to EP30. The teacher has not said whether to draft them
+  or wait for an outline. Ask.
+- The older cast files (`CAST_MASTER_PLAN.md`, `P5_P6_cast_credits.md`, `START_PHRASES.md`, `cast_queue.json`) describe the
+  OLD villains and are marked superseded. The start phrases ("Start phrase 1" ...) still stand as the way the teacher
+  approves a batch, but the cast and the credit figures must be redone for the monsters.
+- Dr Shortcut's design sheet is approved (`buddies/DrShortcut/`). Hunyuan3D v3 is available on Higgsfield; its price
+  has not been checked.
+
+### B. EP2 cold open in 3D (rendered, to be re-rendered)
+- All 15 shots were rendered and joined to the published soundtrack: 67 s, -16.0 LUFS, -3.7 dBTP, no frozen stretch.
+  Script `ep2/cold_open.py` (modes `frames`, `compose`, `saveblend`). The two sync points (1.625 s, 63.665 s) were not measured.
+- The teacher would not commit because of the faces (lines round the mouth, ugly eyes). **It must be re-rendered once
+  all three buddies have their new faces.** The cold open still uses the OLD models in `buddies/final/`.
+- Set and prop faults the teacher asked to be fixed "after the cold open": Set 7 crack edges; Set 8 snout, bite edge,
+  soil layers; Set 9 caustics, dullness, tag board, root hair; black patches on pavers in the garden set; texture
+  SET_VoidDeck; fat notebook swap; water drops drawn badly; GLITCH still carries the "stand-in" label.
+- Rendering is slow here (about 13 s a picture at 4 samples; the cold open took about 8 hours).
+
+### C. The buddies' faces (the current work)
+
+**The method the teacher approved, worked out on Momo:**
+1. **Blank-face model.** The model carries no eyes, eyebrows or mouth.
+2. **Clear the stored shading.** Higgsfield models carry custom normals that keep the old eyes and mouth visible in the
+   light however much the surface is smoothed. This was the hidden cause of many failed attempts. Always clear it.
+3. **Paint the skin by measurement** from the teacher's reference sheet and blue guide drawings, in clean distinct
+   colours with sharp edges (the teacher rejected blended, "smeared" paint).
+4. **Stick the face on as flat pictures** (eyes from the eye sheet; eyebrows and mouths drawn by script), laid on the
+   skin through a second set of skin coordinates named `FaceUV`. Nothing is modelled. Any eyes + any eyebrows + any mouth.
+5. All placement is in **face units**: D = distance between the eye centres, u across from the nose line, v down from the eye line.
+6. The teacher marks corrections with **blue circles and lines on a screenshot**; measure them and apply exactly.
+
+| Buddy | Blank model | Face | State |
+|---|---|---|---|
+| **Momo** | `buddies/blank/Momo_blank_remade.blend` | `buddies/faced/Momo_faced.blend` | Skin, eyes approved. Mouths and eyebrows called "amazing". Done unless the teacher says otherwise |
+| **Pip** | `buddies/blank/Pip_blank_remade.blend` (the teacher's own reworked file) | `buddies/faced/Pip_faced.blend` | Eyes on the teacher's circles; closed and happy eyes kept; eyebrows 50% thinner and as long as the eye. Awaiting a final "ok" |
+| **Basil** | `buddies/blank/Basil_blank_arms.blend` | none | Arms cut free into `Arm.L` / `Arm.R` with shoulder and elbow joints; centre point on his mirror line. **The teacher is smoothing the body and eye areas and will send the file back** |
+
+Every agreed measurement and the exact rebuild commands are in **`buddies/faced/README.md`**. Do not move anything the
+teacher approved there.
+
+**Scripts (all in `production/workspace/3d/`, run as `python3 -I script.py ...`):**
+- `buddy_blank.py` first blanking of a painted model · `buddy_blank_finish.py` clear stored shading and write the face frame (nose found by its pink colour)
+- `buddy_find_eyes.py`, `buddy_flatten_eyes.py`, `buddy_smooth_spots.py` surface work · `buddy_blank_check.py` measures bumps and renders a grey surface view
+- `buddy_face_paint.py` Momo's skin paint from the reference measurements · `buddy_nose_paint.py` a clean rounded-triangle nose
+- `buddy_face_stick.py` builds the eye, eyebrow and mouth stickers and renders the sets (settings by environment variables)
+- `buddy_centre_symmetry.py` puts a model's centre point on its measured mirror plane, so the X mirror in Sculpt Mode works
+- `free_arms.py`, `buddy_split_arms.py`, `fit_arms.py` separate two-joint arms · `buddy_closeups.py` close-up renders
+
+---
+
+## 3. What to do next, in order
+
+1. **Wait for the teacher's Basil file.** When it arrives: copy it to its own folder, open with `use_scripts=False`,
+   measure it (`buddy_blank_check.py` style), clear the stored shading and write the face frame with
+   `buddy_blank_finish.py` (it expects a `Body` object; Basil's is now named `Body`; the old eye places are in
+   `buddies/blank/Basil_blank_face.json`). Check the arms and the jaw still work after the teacher's sculpting.
+2. **Basil's face.** Ask for his reference sheet and blue marks. His skin was only partly blanked (teal eye patches and
+   outlines remain; his mouth line is a real jaw with the shape key `JawOpen`, so mouth stickers may not suit him: ask).
+   Eye sheet: `buddies/ref_eyes/basil_eye_sheet_bigger.jpg` (pupils 15% bigger, as the teacher asked for Momo and Basil).
+3. **Get the final "ok" on Pip**, then copy the three faced models into use.
+4. **A face switch for scenes.** `buddy_face.set_eyes()` drives the OLD eye panels. A new `set_face(name, eyes, mouth, brows)`
+   is needed that composes the three sticker atlases (`buddies/faced/*_stickers.png`) into the image `<Name>Face`.
+   The compose code is inside `buddy_face_stick.py` (`set_face`).
+5. **Re-render the EP2 cold open** with the new faces, then measure the two sync points, loudness and frozen frames.
+6. **Fix the set and prop faults** listed above.
+7. Then EP2 scene by scene, then EP3.
+8. **Monster designs:** only when the teacher asks. Each design needs two pictures: with the face (for approval) and
+   blank-faced (for the 3D model). The teacher says ChatGPT gives better 3D models than the Higgsfield ones: if a model
+   arrives from there (.glb, .fbx, .obj, .blend), measure it against ours and say honestly which is better.
+
+---
+
+## 4. Things that went wrong, so they are not repeated
+
+- **Old eye positions are not reliable.** The split of the old eye panel put Momo's eyes 4 to 6 cm out, and Pip's
+  centre 7 to 13 mm off his nose. Always build the face frame from the nose and the head, measured on the model.
+- **"Most forward point" is not the nose**: whisker tips stick out further. Find the nose by its pink colour.
+- **Script smoothing of a face can make it worse** (Pip twice). The teacher's hand sculpting was better. Prefer handing
+  the file over, with the centre point fixed and the stored shading cleared.
+- **Skin coordinates can lie outside 0..1 and in tiny pieces**; rasterise with a margin of a texel or two.
+- **Symmetrize and Set Origin scrambled a model that has shape keys** (Basil exploded into spikes). Tell the teacher to
+  use only the X mirror button, with Dyntopo and Remesh off.
+- **Basil as one piece**: raising an arm 60 degrees or more crumpled the skin. That is why his arms were separated.
+- A picture sent while a job is running may arrive on screen only, not as a file. Say so if a measurement had to be read off it.
+- The teacher sculpts on a laptop without a number pad and is new to Blender: give short, exact steps.
+- This session cost a great deal of usage. Keep replies short, do not re-render whole sets for a small change, and
+  render only the tiles that changed.
+
+---
+
+## 5. Suggested first message for the new session
+
+> Read `production/workspace/3d/HANDOVER.md` on branch `claude/theoneapp-3d` and the vault note `Apps/theoneapp-3d.md`.
+> Then tell me in five lines where we are and what you need from me. Use Sonnet unless a step needs more.
