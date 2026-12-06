@@ -1,52 +1,70 @@
-"""Paint Momo's blank face in two distinct colours, placed by measurement from the teacher's reference sheet:
-orange over the eye areas, cream (beige) over the muzzle and mouth, with a clean edge between them. Nose and blush stay.
-The boundary was measured on the reference front view in units of D = distance between the eye centres, from the point
-midway between the eyes (u across, v downwards):
-Usage: python3 -I buddy_face_paint.py IN.blend FACE.json OUT.blend"""
-import bpy, sys, json, math, numpy as np
+"""Paint Momo's blank face from measurements of the teacher's reference sheet (buddies/blank/Momo_reference_sheet.webp).
+
+Everything is placed in face units: D = distance between the eye centres, u = across from the centre line,
+v = down from the eye line. The frame is measured on the model itself: centre line through the nose tip, forward from the
+middle of the head to the nose tip, D = head half-width at eye level / 1.496 (the ratio on the reference), eye line
+0.334 D above the nose tip.
+
+Painted, in this order:
+  1. plain orange over the whole front of the face (eye areas included)
+  2. cream (beige) muzzle: the bowl shape measured on the reference (top edge by |u|, half-width by v), clean edge
+  3. three forehead stripes, tapered to points, measured on the reference and scaled to this model's forehead height
+  4. the model's own cheek stripes, put back whole from the original skin
+  5. one soft pink blush oval on each cheek, over the cream
+  6. the original pink nose, where it was
+  7. whiskers pure white; ear insides one flat pink
+Usage: ORIG_SKIN=orig.npy python3 -I buddy_face_paint.py IN.blend FACE.json OUT.blend"""
+import bpy, sys, os, json, math, numpy as np
 from mathutils import Vector
 from scipy import ndimage as ndi
 src, jsonp, out = sys.argv[-3:]
-# |u| : v of the top edge of the cream, measured on the reference (mean of left and right sides)
-BOUND = [(0.0, 0.115), (0.1, 0.127), (0.2, 0.155), (0.3, 0.241), (0.4, 0.302), (0.5, 0.299), (0.6, 0.428), (0.7, 0.624), (0.8, 0.649), (0.9, 0.645), (1.0, 0.581), (1.1, 0.52)]
-U_MAX, V_TOP, V_BOT = 1.05, -0.42, 0.95        # the part of the face that is repainted
-EDGE = 0.012                                    # half-width of the edge between the two colours, in D (about 2 mm): clean, not jagged
+# ---- measurements from the reference sheet (front view), mean of left and right
+CREAM_TOP = [(0.0, 0.049), (0.1, 0.040), (0.2, 0.092), (0.3, 0.236), (0.4, 0.261), (0.5, 0.300), (0.6, 0.279), (0.7, 0.261), (0.8, 0.270), (0.9, 0.276), (1.0, 0.316), (1.1, 0.300), (1.2, 0.297), (1.3, 0.313), (1.4, 0.337)]
+CREAM_HALFWIDTH = [(0.25, 1.22), (0.3, 1.20), (0.4, 1.18), (0.5, 1.15), (0.6, 1.08), (0.7, 1.06), (0.8, 0.975), (0.9, 0.90), (1.0, 0.78), (1.1, 0.63), (1.2, 0.33), (1.25, 0.0)]
+REF_CROWN = -1.19                               # top of the head on the centre line
+MID_STRIPE_HALF = [(-1.25, 0.13), (-1.10, 0.129), (-0.50, 0.033), (-0.45, 0.0)]            # half-width by v: a long taper to a point
+SIDE_STRIPE_CENTRE = [(-1.25, 0.345), (-1.10, 0.343), (-0.70, 0.287)]
+SIDE_STRIPE_HALF = [(-1.25, 0.104), (-1.10, 0.103), (-0.70, 0.020), (-0.67, 0.0)]
+BLUSH = (0.80, 0.447, 0.23, 0.176)              # centre |u|, centre v, half-width, half-height
+BLUSH_C = np.array([0.99, 0.555, 0.575], np.float32); EAR_PINK = np.array([0.988, 0.541, 0.608], np.float32)
+EDGE = 0.005                                    # half-width of every colour edge, in D (under 1 mm, about one texel): sharp
+U_MAX, V_BOT = 1.5, 0.95
+
 bpy.ops.wm.open_mainfile(filepath=src, use_scripts=False); J = json.load(open(jsonp))
 body = bpy.data.objects["Body"]; bw = body.matrix_world; me = body.data; me.calc_loop_triangles()
 img = next(n.image for n in me.materials[0].node_tree.nodes if n.bl_idname == "ShaderNodeTexImage" and n.image); W, H = img.size
 px = np.array(img.pixels[:], dtype=np.float32).reshape(H, W, 4); rgb = px[..., :3]; orig = rgb.copy(); uvl = me.uv_layers.active.data
-# ---- the face frame is measured on the model itself, not taken from the old eye pieces:
-#   centre line = through the nose tip; forward = from the middle of the head to the nose tip;
-#   D = head half-width at eye level / 1.496 (the same ratio measured on the reference); eye line = 0.334 D above the nose
-Vw = np.array([list(bw @ v.co) for v in me.vertices]); gi = body.vertex_groups["head"].index
-hw_ = np.array([next((g.weight for g in v.groups if g.group == gi), 0.0) for v in me.vertices]); head = hw_ > 0.5
+OS = np.load(os.environ["ORIG_SKIN"]) if os.environ.get("ORIG_SKIN") else orig          # the original skin, before any blanking
+
+# ---- the face frame, measured on the model
+Vw = np.array([list(bw @ v.co) for v in me.vertices]); Nw = np.array([list((bw.to_3x3() @ v.normal).normalized()) for v in me.vertices])
+def group(name):
+    g = body.vertex_groups.get(name)
+    if not g: return np.zeros(len(me.vertices), bool)
+    return np.array([next((x.weight for x in v.groups if x.group == g.index), 0.0) for v in me.vertices]) > 0.5
+head = group("head"); ears = group("ear.L") | group("ear.R")
 C = Vw[head].mean(0); f0 = np.array(list(Vector(J["forward"]))); upv = np.array([0.0, 0.0, 1.0])
 cand = np.where(head & (Vw[:, 2] < C[2] + 0.02) & (Vw[:, 2] > C[2] - 0.2))[0]
 for _ in range(3):
     tip = cand[np.argmax((Vw[cand] - C) @ f0)]; N = Vw[tip]; f1 = N - C; f1[2] = 0; f1 /= np.linalg.norm(f1); f0 = f1
-xa_ = np.cross(f1, upv); xa_ /= np.linalg.norm(xa_)
-if xa_ @ np.array(list(Vector(J["eye"]["L"]["surface"]) - Vector(J["eye"]["R"]["surface"]))) < 0: xa_ = -xa_
+xa = np.cross(f1, upv); xa /= np.linalg.norm(xa)
+if xa @ np.array(list(Vector(J["eye"]["L"]["surface"]) - Vector(J["eye"]["R"]["surface"]))) < 0: xa = -xa
 D = 0.149
 for _ in range(4):
     ze = N[2] + 0.334 * D; band = head & (np.abs(Vw[:, 2] - ze) < 0.012) & (((Vw - C) @ f1) > -0.02)
-    xs_ = (Vw[band] - N) @ xa_; halfw = (xs_.max() - xs_.min()) / 2; D = halfw / 1.496
-print("FACE frame: nose tip", [round(float(v), 3) for v in N], "forward", [round(float(v), 2) for v in f1], "head half-width at eye level %.1f mm" % (halfw * 1000), "D = %.1f mm" % (D * 1000), "centre offset of head at eye level %.1f mm" % (((xs_.max() + xs_.min()) / 2) * 1000))
-fw = Vector(f1.tolist()); V = Vw - N; Vu = V @ xa_ / D; Vv = -(Vw[:, 2] - ze) / D; Vf = (Vw - C) @ f1 / D
-# the model's own two colours, measured on clean skin of the face
-def med(mask): return np.median(orig[mask], axis=0)
-r, g, b = orig[..., 0], orig[..., 1], orig[..., 2]
-facemask = np.zeros((H, W), bool)
-tris = []
+    xs_ = (Vw[band] - N) @ xa; halfw = (xs_.max() - xs_.min()) / 2; D = halfw / 1.496
+Vu = (Vw - N) @ xa / D; Vv = -(Vw[:, 2] - ze) / D; Vf = (Vw - C) @ f1 / D; Vn = Nw @ f1
+crown = float(Vv[head & ~ears & (np.abs(Vu) < 0.12) & (Vf > 0)].min()); VS = crown / REF_CROWN       # this model's forehead height against the reference
+print("FRAME nose tip", [round(float(v), 3) for v in N], "D = %.1f mm" % (D * 1000), "head half-width %.1f mm" % (halfw * 1000), "crown at v = %.2f (reference %.2f), stripe height scale %.2f" % (crown, REF_CROWN, VS))
+
+# ---- rasterise the face triangles into the skin picture, with u, v and facing for every texel
+painted = np.zeros((H, W), bool); umap = np.full((H, W), 9.0, np.float32); vmap = np.full((H, W), 9.0, np.float32); nmap = np.zeros((H, W), np.float32); earm = np.zeros((H, W), bool)
+ntri = 0
 for t in me.loop_triangles:
-    vi = t.vertices; u3 = Vu[list(vi)]; v3 = Vv[list(vi)]; f3 = Vf[list(vi)]
-    if np.abs(u3).min() > U_MAX + 0.1 or v3.max() < V_TOP - 0.12 or v3.min() > V_BOT + 0.1 or f3.min() < 0.2: continue
-    n = bw.to_3x3() @ t.normal
-    if n.dot(fw) < (-0.4 if (np.abs(u3).max() < 0.95 and v3.min() > -0.35 and v3.max() < 0.7) else 0.05): continue      # rough spots round the old eyes face any way
-    uv = np.array([list(uvl[li].uv) for li in t.loops]); uv -= np.floor(uv.mean(0)); tris.append((uv * [W, H], u3, v3))
-print("FACE triangles to repaint", len(tris))
-def bound(au): return np.interp(au, [p[0] for p in BOUND], [p[1] for p in BOUND])
-blush = np.zeros((H, W), np.float32); umap = np.full((H, W), 9.0, np.float32); vmap = np.full((H, W), 9.0, np.float32); painted = np.zeros((H, W), bool); cls = np.zeros((H, W), np.float32); wgt = np.zeros((H, W), np.float32)
-for uvp, u3, v3 in tris:
+    vi = list(t.vertices); u3 = Vu[vi]; v3 = Vv[vi]; f3 = Vf[vi]; n3 = Vn[vi]; is_ear = bool(ears[vi].all())
+    if not is_ear:
+        if np.abs(u3).min() > U_MAX + 0.1 or v3.max() < crown - 0.15 or v3.min() > V_BOT + 0.1 or f3.min() < 0.15: continue
+    uvp = np.array([list(uvl[li].uv) for li in t.loops]); uvp -= np.floor(uvp.mean(0)); uvp *= [W, H]
     x0 = max(0, int(np.floor(uvp[:, 0].min())) - 2); x1 = min(W, int(np.ceil(uvp[:, 0].max())) + 3); y0 = max(0, int(np.floor(uvp[:, 1].min())) - 2); y1 = min(H, int(np.ceil(uvp[:, 1].max())) + 3)
     if x1 <= x0 or y1 <= y0: continue
     gx, gy = np.meshgrid(np.arange(x0, x1) + 0.5, np.arange(y0, y1) + 0.5); a, b_, c = uvp
@@ -54,40 +72,66 @@ for uvp, u3, v3 in tris:
     if abs(den) < 1e-9: l1 = l2 = l3 = np.full(gx.shape, 1 / 3); inside = np.ones(gx.shape, bool)
     else:
         l1 = ((b_[1] - c[1]) * (gx - c[0]) + (c[0] - b_[0]) * (gy - c[1])) / den; l2 = ((c[1] - a[1]) * (gx - c[0]) + (a[0] - c[0]) * (gy - c[1])) / den; l3 = 1 - l1 - l2
-        m = 1.5 / max(1.0, math.sqrt(abs(den)))            # a margin of about 1.5 texels so borders between skin pieces are covered too
-        inside = (l1 > -m) & (l2 > -m) & (l3 > -m)
+        m = 1.5 / max(1.0, math.sqrt(abs(den))); inside = (l1 > -m) & (l2 > -m) & (l3 > -m)      # about 1.5 texels of margin, so borders between skin pieces are covered
     l1c, l2c, l3c = np.clip(l1, 0, 1), np.clip(l2, 0, 1), np.clip(l3, 0, 1); s_ = l1c + l2c + l3c + 1e-9
-    uu = (l1c * u3[0] + l2c * u3[1] + l3c * u3[2]) / s_; vv = (l1c * v3[0] + l2c * v3[1] + l3c * v3[2]) / s_
-    cream_amt = np.clip((vv - bound(np.abs(uu))) / (2 * EDGE) + 0.5, 0, 1)                 # 0 = orange, 1 = cream
-    w = np.clip((U_MAX - np.abs(uu)) / 0.10, 0, 1) * np.clip((vv - V_TOP) / 0.10, 0, 1) * np.clip((V_BOT - vv) / 0.10, 0, 1)
-    sub_c = cls[y0:y1, x0:x1]; sub_w = wgt[y0:y1, x0:x1]; sub_p = painted[y0:y1, x0:x1]; upd = inside & (w >= sub_w)
-    sub_c[upd] = cream_amt[upd]; sub_w[upd] = w[upd]; sub_p[upd] = True
-    umap[y0:y1, x0:x1][upd] = uu[upd]; vmap[y0:y1, x0:x1][upd] = vv[upd]
-    # blush: a soft pink oval on each cheek, placed and sized as measured on the reference (centre |u| 0.82, v 0.447; half-size 0.23 x 0.176)
-    bl = np.clip(1 - (((np.abs(uu) - 0.82) / 0.23) ** 2 + ((vv - 0.447) / 0.176) ** 2), 0, 1) ** 0.5 * 1.0
-    blush[y0:y1, x0:x1][upd] = bl[upd]
-zone = painted & (wgt > 0.5)
-orange_c = med(zone & (r > 0.85) & (g > 0.30) & (g < 0.50) & (b < 0.25)); cream_c = med(zone & (r > 0.93) & (g > 0.80) & (b > 0.60) & (b < 0.85))
-print("COLOURS orange", [round(float(v), 3) for v in orange_c], "cream", [round(float(v), 3) for v in cream_c])
-new = orange_c[None, None, :] * (1 - cls[..., None]) + cream_c[None, None, :] * cls[..., None]
-BLUSH_C = np.array([0.99, 0.555, 0.575], np.float32); new = new * (1 - blush[..., None]) + BLUSH_C * blush[..., None]
-# nose: the tip is the most forward point of the muzzle (measured on the model); it is painted pink at the size measured
-# on the reference (half-width 0.135 D, half-height 0.064 D), slightly larger so the whole bump is covered
+    if is_ear: earm[y0:y1, x0:x1][inside] = True; continue
+    sp = painted[y0:y1, x0:x1]; upd = inside & ~sp; ntri += 1
+    umap[y0:y1, x0:x1][upd] = ((l1c * u3[0] + l2c * u3[1] + l3c * u3[2]) / s_)[upd]; vmap[y0:y1, x0:x1][upd] = ((l1c * v3[0] + l2c * v3[1] + l3c * v3[2]) / s_)[upd]
+    nmap[y0:y1, x0:x1][upd] = ((l1c * n3[0] + l2c * n3[1] + l3c * n3[2]) / s_)[upd]; sp[upd] = True
+au = np.abs(umap); print("FACE triangles", ntri, "texels", int(painted.sum()))
+def tab(T, x): return np.interp(x, [p[0] for p in T], [p[1] for p in T])
+def step(d): return np.clip(d / (2 * EDGE) + 0.5, 0, 1)                 # 0 to 1 across a clean edge at d = 0
+
+# ---- colours of this model, measured on its own clean skin
+r, g, b = OS[..., 0], OS[..., 1], OS[..., 2]; fz = painted & (au < 1.2) & (vmap > -0.9) & (vmap < 0.9)
+orange_c = np.median(OS[fz & (r > 0.85) & (g > 0.33) & (g < 0.50) & (b < 0.25)], axis=0); cream_c = np.median(OS[fz & (r > 0.93) & (g > 0.80) & (b > 0.60) & (b < 0.85)], axis=0)
+stripe_src = (r > 0.45) & (r < 0.93) & (g > 0.10) & (g < 0.33) & (b < 0.22) & ((r - g) > 0.3)
+stripe_c = np.median(OS[stripe_src & painted], axis=0)
+print("COLOURS orange", [round(float(v), 3) for v in orange_c], "cream", [round(float(v), 3) for v in cream_c], "stripe", [round(float(v), 3) for v in stripe_c])
+
+# 1 + 2. orange everywhere, cream bowl
+cream = step(vmap - tab(CREAM_TOP, au)) * step(tab(CREAM_HALFWIDTH, vmap) - au) * (vmap < 1.3)
+new = orange_c[None, None, :] * (1 - cream[..., None]) + cream_c[None, None, :] * cream[..., None]
+# 3. forehead stripes: three tapered stripes, reference shape scaled to this forehead
+vr = vmap / VS
+mid = step(tab(MID_STRIPE_HALF, vr) - au) * (tab(MID_STRIPE_HALF, vr) > 0.004)
+side = step(tab(SIDE_STRIPE_HALF, vr) - np.abs(au - tab(SIDE_STRIPE_CENTRE, vr))) * (tab(SIDE_STRIPE_HALF, vr) > 0.004)
+fst = np.clip(np.maximum(mid, side), 0, 1) * (vr > -1.4) * (vr < -0.44)
+new = new * (1 - fst[..., None]) + stripe_c[None, None, :] * fst[..., None]
+# 4. cheek stripes of the original skin, put back whole (outside the forehead, the eyebrow places and the old eye areas)
+eye_d = np.minimum(np.hypot(umap - 0.5, vmap), np.hypot(umap + 0.5, vmap))
+cst = stripe_src & painted & (au > 0.9) & (vmap > -0.25) & (eye_d > 0.36) & (cream < 0.5); cst = ndi.binary_opening(cst, iterations=1)
+cw = np.clip(ndi.gaussian_filter(cst.astype(np.float32), 0.8) * 1.3, 0, 1); new = new * (1 - cw[..., None]) + OS * cw[..., None]
+# 5. blush: one soft pink oval on each cheek, over the cream
+bl = np.clip((1 - (((au - BLUSH[0]) / BLUSH[2]) ** 2 + ((vmap - BLUSH[1]) / BLUSH[3]) ** 2)) / 0.30, 0, 1) * 0.95 * cream      # a full pink oval with a narrow soft rim
+new = new * (1 - bl[..., None]) + BLUSH_C * bl[..., None]
+# 6. nose: the original pink nose, exactly where it was painted on the nose bump
 nu, nv = float(Vu[tip]), float(Vv[tip])
-print("NOSE tip on the model at u %.2f, v %.2f (reference nose centre: 0.00, 0.33)" % (nu, nv))
-nose = np.clip((1 - (((umap - nu) / 0.15) ** 2 + ((vmap - nv) / 0.085) ** 2)) / 0.25, 0, 1) * painted
-NOSE_C = np.array([0.96, 0.46, 0.55], np.float32); new = new * (1 - nose[..., None]) + NOSE_C * nose[..., None]
-wfin = wgt * painted
-rgb[:] = orig * (1 - wfin[..., None]) + new * wfin[..., None]
+npk = (r > 0.85) & (g < 0.72) & (b > 0.38) & ((r - g) > 0.2) & painted & (np.abs(umap - nu) < 0.22) & (np.abs(vmap - nv) < 0.2)
+labn, nn = ndi.label(npk)
+if nn:
+    npk = labn == (int(np.argmax(ndi.sum(npk, labn, range(1, nn + 1)))) + 1)
+    print("NOSE centre u %.2f, v %.2f; half-width %.3f, half-height %.3f (reference: 0.00, 0.33; 0.135, 0.064)" % (float(umap[npk].mean()), float(vmap[npk].mean()), float(np.ptp(umap[npk]) / 2), float(np.ptp(vmap[npk]) / 2)))
+    nose = np.clip(ndi.gaussian_filter(npk.astype(np.float32), 0.8) * 1.4, 0, 1); nose_c = np.median(OS[npk], axis=0); new = new * (1 - nose[..., None]) + nose_c * nose[..., None]
+# 7a. whiskers: every white texel of the original skin stays pure white (not the old eye highlights)
+wh = (OS.min(2) > 0.86) & painted & (eye_d > 0.45) & (au > 0.55) & (vmap > 0.15) & (vmap < 0.95); ww = np.clip(ndi.gaussian_filter(wh.astype(np.float32), 0.6) * 1.5, 0, 1); new = new * (1 - ww[..., None]) + 1.0 * ww[..., None]
+
+# ---- how much of the new paint each texel takes: all of it on the front of the face, fading only where the head turns away
+facing = np.clip((nmap - 0.02) / 0.22, 0, 1); wgt = facing * np.clip((U_MAX - au) / 0.15, 0, 1) * np.clip((V_BOT - vmap) / 0.10, 0, 1) * painted
+wgt = np.maximum(wgt, np.maximum(fst, np.maximum(cream * (vmap < 0.8), ww)) * painted * (nmap > -0.2))      # shapes with clean edges are never half-faded
+wgt = np.where(painted & (eye_d < 0.55), 1.0, wgt)                  # the old eye areas take the new paint fully, whatever way their rough faces point
+rgb[:] = orig * (1 - wgt[..., None]) + new * wgt[..., None]
+# 7b. ears: one flat pink inside
+ep = earm & (r > 0.7) & ((r - g) > 0.12) & (b > 0.3) & (b > g * 0.8); ew = np.clip(ndi.gaussian_filter(ep.astype(np.float32), 0.8) * 1.4, 0, 1)
+rgb[:] = rgb * (1 - ew[..., None]) + EAR_PINK * ew[..., None]
 px[..., :3] = rgb; img.pixels.foreach_set(px.ravel()); img.pack()
-print("PAINTED texels", int((wfin > 0.01).sum()), "of which cream", int(((wfin > 0.5) & (cls > 0.5)).sum()), "orange", int(((wfin > 0.5) & (cls <= 0.5)).sum()), "nose", int((nose > 0.5).sum()))
+print("PAINTED: cream %d, forehead stripes %d, cheek stripes %d, blush %d, whisker white %d, ear pink %d texels" % (int((cream > 0.5).sum()), int((fst > 0.5).sum()), int(cst.sum()), int((bl > 0.3).sum()), int(wh.sum()), int(ep.sum())))
+
 # where the eyes belong on this face (u = +-0.5, v = 0), for the flattening step and for sticking the expressions on later
-J2 = {"forward": [float(v) for v in f1], "D": float(D), "nose_tip": [float(v) for v in N], "eye": {}, "mouth": J.get("mouth")}
+J2 = {"forward": [float(v) for v in f1], "D": float(D), "nose_tip": [float(v) for v in N], "eye_line_z": float(ze), "x_axis": [float(v) for v in xa], "eye": {}, "mouth": J.get("mouth")}
 for s_, sg in (("L", 1), ("R", -1)):
     ok = np.where((Vf > 0.3) & head)[0]; k = ok[np.argmin((Vu[ok] - 0.5 * sg) ** 2 + Vv[ok] ** 2)]
     nb = np.where((np.abs(Vu - Vu[k]) < 0.2) & (np.abs(Vv - Vv[k]) < 0.2) & (Vf > 0.3))[0]
-    nrm = sum(((bw.to_3x3() @ me.vertices[int(i)].normal) for i in nb), Vector()).normalized()
-    J2["eye"][s_] = {"surface": [float(v) for v in Vw[k]], "normal": list(nrm)}
-    print("EYE place", s_, [round(float(v), 3) for v in Vw[k]])
+    nrm = Vector(Nw[nb].sum(0).tolist()).normalized(); J2["eye"][s_] = {"surface": [float(v) for v in Vw[k]], "normal": list(nrm)}
 json.dump(J2, open(out.replace(".blend", "_face.json"), "w"), indent=1)
 bpy.ops.wm.save_as_mainfile(filepath=out); print("DONE")
