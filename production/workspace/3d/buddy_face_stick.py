@@ -143,7 +143,7 @@ atlas(eye_layers, 3, NAME + "_eye_stickers.png"); atlas(mouth_layers, 3, NAME + 
 uvn = me.uv_layers.get("FaceUV") or me.uv_layers.new(name="FaceUV")
 P = [bw @ v.co for v in me.vertices]; U = [(p - N).dot(xa) / D for p in P]; V = [-(p.z - ze) / D for p in P]; F = [(p - N).dot(fw) / D for p in P]
 for poly in me.polygons:
-    front = all(F[i] > -1.0 for i in poly.vertices)
+    front = all(F[i] > -1.7 for i in poly.vertices)      # the front half of the head; the forehead can be well behind the nose tip
     for li, vi in zip(poly.loop_indices, poly.vertices):
         uvn.data[li].uv = ((U[vi] + UW / 2) / UW, 1 - (V[vi] + VH / 2) / VH) if front else (-1.0, -1.0)
 img = bpy.data.images.new(NAME + "Face", PW, PH, alpha=True); img.alpha_mode = 'STRAIGHT'
