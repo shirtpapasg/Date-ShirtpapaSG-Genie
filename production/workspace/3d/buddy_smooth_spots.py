@@ -6,7 +6,9 @@ src, jp, out = sys.argv[-3:]
 bpy.ops.wm.open_mainfile(filepath=src, use_scripts=False); J = json.load(open(jp))
 body = bpy.data.objects["Body"]; bw = body.matrix_world; inv = bw.inverted()
 N = Vector(J["nose_tip"]); xa = Vector(J["x_axis"]); fw = Vector(J["forward"]); D = J["D"]; ze = J["eye_line_z"]
-SPOTS = [("eye L", 0.5, 0.0, 0.48, 90, None), ("eye R", -0.5, 0.0, 0.48, 90, None), ("mouth", 0.0, 0.74, 0.46, 70, 0.47)]   # name, u, v, radius, passes, keep everything above this v (the nose)
+SPOTS = [("eye L", 0.5, 0.0, 0.48, 90, None), ("eye R", -0.5, 0.0, 0.48, 90, None), ("mouth", 0.0, 0.74, 0.46, 70, 0.47)]
+import os
+if os.environ.get("SPOTS"): SPOTS = [tuple(x) for x in json.loads(os.environ["SPOTS"])]      # other buddies give their own places   # name, u, v, radius, passes, keep everything above this v (the nose)
 bm = bmesh.new(); bm.from_mesh(body.data); bm.verts.ensure_lookup_table()
 def uv_of(co):
     p = bw @ co; return (p - N).dot(xa) / D, -(p.z - ze) / D, (p - N).dot(fw) / D
