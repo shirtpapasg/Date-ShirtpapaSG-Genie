@@ -29,9 +29,9 @@ td{{border:1px solid #9aa;padding:4px;vertical-align:top}} tr{{page-break-inside
 td:nth-child(1){{width:2%}} td:nth-child(2){{width:8%}} td:nth-child(3){{width:13%}} td:nth-child(4){{width:9%}}
 </style></head><body>
 <h1>TheOneApp P5 and P6 Crisis Map, version 2: the monster map</h1>
-<p>Draft of 5 Dec 2026, built from the episode breakdowns the teacher accepted. It replaces the Crisis Map of 28 Nov 2026 once approved.</p>
+<p><b>APPROVED by the teacher on 6 Dec 2026.</b> This is the current Crisis Map. It replaces the Crisis Map of 28 Nov 2026. Built from the accepted episode breakdowns (EPISODES_P5_MONSTERS.md and EPISODES_P6_MONSTERS.md).</p>
 <p><b>Rules:</b> every villain is a monster-type creature in a natural setting · Dr Shortcut (P5) or Dr Hoax (P6) causes the trouble · the monster is helped, never beaten · Pip, Momo and Basil solve it with the science taught in TheOneApp Explained · the buddies win clearly and defeat the mastermind directly, in public, without injury · he blames the buddies and does not reflect.</p>
-<p><b>Not yet in this map:</b> P5 EP27 and EP28, P6 EP21, and the finale P6 EP25 to EP30.</p>
+<p><b>Still to be written:</b> P5 EP27 and EP28 (season finale), P6 EP21, and P6 EP25 to EP30 (finale with Dr Hoax, Dr Shortcut, MIRROR and Heart).</p>
 <h2 class="first">Primary 5: Dr Shortcut ({len(p5)} episodes)</h2><table>{head}{rows(p5)}</table>
 <h2>Primary 6: Dr Hoax ({len(p6)} episodes)</h2><table>{head}{rows(p6)}</table>
 </body></html>'''

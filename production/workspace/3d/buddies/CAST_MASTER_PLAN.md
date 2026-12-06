@@ -1,5 +1,8 @@
 # 3D Cast Master Plan (5 Dec 2026, proposal)
 
+> **Superseded in part (6 Dec 2026):** the villains in this file follow the old Crisis Map of 28 Nov 2026. The current villains are the monsters in `TheOneApp_Crisis_Map_v2_monsters.pdf` and `VILLAINS_AS_MONSTERS.md`. The credit and schedule figures here must be redone for the monster cast.
+
+
 56 characters; about 1,636 to 3,378 Higgsfield credits over 7 credit months; finish 3 July 2027 if every batch starts on time. Only Dr Shortcut's look is approved; every other look is a proposal.
 
 ## Schedule

@@ -1,5 +1,8 @@
 # 3D cast list for P5 and P6, with the Higgsfield credit cost
 
+> **Superseded in part (6 Dec 2026):** the villains in this file follow the old Crisis Map of 28 Nov 2026. The current villains are the monsters in `TheOneApp_Crisis_Map_v2_monsters.pdf` and `VILLAINS_AS_MONSTERS.md`. The credit and schedule figures here must be redone for the monster cast.
+
+
 Written 5 Dec 2026 from the teacher's "P5-P6 Crisis Map" (28 Nov 2026). Planning only: nothing here is modelled yet.
 No character is modelled or used without the teacher's OK and a picture of it.
 

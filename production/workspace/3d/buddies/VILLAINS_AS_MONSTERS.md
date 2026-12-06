@@ -1,6 +1,6 @@
 # The 48 villains redone as monsters (proposal for the teacher's check)
 
-Written 5 Dec 2026. Status: PROPOSAL. Nothing is drawn or modelled until the teacher approves this list.
+Written 5 Dec 2026. Status: APPROVED by the teacher on 6 Dec 2026 as part of Crisis Map v2. No character is drawn or modelled until its own design is approved.
 
 ## The rules agreed with the teacher
 
