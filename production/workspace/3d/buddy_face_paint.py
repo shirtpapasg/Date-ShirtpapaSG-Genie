@@ -19,16 +19,22 @@ from mathutils import Vector
 from scipy import ndimage as ndi
 src, jsonp, out = sys.argv[-3:]
 # ---- measurements from the reference sheet (front view), mean of left and right
-CREAM_TOP = [(0.0, 0.049), (0.1, 0.040), (0.2, 0.092), (0.3, 0.236), (0.4, 0.261), (0.5, 0.300), (0.6, 0.279), (0.7, 0.261), (0.8, 0.270), (0.9, 0.276), (1.0, 0.316), (1.1, 0.300), (1.2, 0.297), (1.3, 0.313), (1.4, 0.337)]
-CREAM_HALFWIDTH = [(0.25, 1.22), (0.3, 1.20), (0.4, 1.18), (0.5, 1.15), (0.6, 1.08), (0.7, 1.06), (0.8, 0.975), (0.9, 0.90), (1.0, 0.78), (1.1, 0.63), (1.2, 0.33), (1.25, 0.0)]
+# The cream edge and the blush are measured from the teacher's own drawing over the reference (6 Dec 2026,
+# buddies/blank/Momo_face_guide_from_teacher.webp): the blue line is where the cream stops, the two blue ovals are the blush.
+# Top edge by |u|: a tuft of five fur spikes between the eyes (tips at u = 0, +-0.085, +-0.165), then a level line just under
+# the eyes out to the cheeks, turning down at |u| = 1.0.
+CREAM_TOP = [(0.0, -0.128), (0.045, -0.030), (0.085, -0.062), (0.125, 0.020), (0.165, -0.012), (0.2, 0.045), (0.225, 0.127), (0.25, 0.185), (0.275, 0.218), (0.3, 0.239),
+             (0.35, 0.263), (0.4, 0.280), (0.5, 0.293), (0.6, 0.290), (0.7, 0.280), (0.8, 0.275), (0.9, 0.290), (1.0, 0.350), (1.05, 0.420), (1.085, 0.50)]
+# Side edge: half-width of the cream by v, curving in towards the chin
+CREAM_HALFWIDTH = [(0.0, 1.083), (0.5, 1.083), (0.55, 1.082), (0.6, 1.072), (0.65, 1.058), (0.7, 1.040), (0.75, 1.015), (0.8, 0.985), (0.85, 0.955), (0.9, 0.919), (0.95, 0.882), (1.0, 0.842), (1.05, 0.800), (1.2, 0.68), (1.4, 0.52)]
 REF_CROWN = -1.19                               # top of the head on the centre line
 MID_STRIPE_HALF = [(-1.25, 0.13), (-1.10, 0.129), (-0.50, 0.033), (-0.45, 0.0)]            # half-width by v: a long taper to a point
 SIDE_STRIPE_CENTRE = [(-1.25, 0.345), (-1.10, 0.343), (-0.70, 0.287)]
 SIDE_STRIPE_HALF = [(-1.25, 0.104), (-1.10, 0.103), (-0.70, 0.020), (-0.67, 0.0)]
-BLUSH = (0.80, 0.447, 0.23, 0.176)              # centre |u|, centre v, half-width, half-height
+BLUSH = (0.79, 0.444, 0.203, 0.156)              # centre |u|, centre v, half-width, half-height
 BLUSH_C = np.array([0.99, 0.555, 0.575], np.float32); EAR_PINK = np.array([0.988, 0.541, 0.608], np.float32)
 EDGE = 0.005                                    # half-width of every colour edge, in D (under 1 mm, about one texel): sharp
-U_MAX, V_BOT = 1.5, 0.95
+U_MAX, V_BOT = 1.5, 1.25
 
 bpy.ops.wm.open_mainfile(filepath=src, use_scripts=False); J = json.load(open(jsonp))
 body = bpy.data.objects["Body"]; bw = body.matrix_world; me = body.data; me.calc_loop_triangles()
@@ -90,7 +96,7 @@ stripe_c = np.median(OS[stripe_src & painted], axis=0)
 print("COLOURS orange", [round(float(v), 3) for v in orange_c], "cream", [round(float(v), 3) for v in cream_c], "stripe", [round(float(v), 3) for v in stripe_c])
 
 # 1 + 2. orange everywhere, cream bowl
-cream = step(vmap - tab(CREAM_TOP, au)) * step(tab(CREAM_HALFWIDTH, vmap) - au) * (vmap < 1.3)
+cream = step(vmap - tab(CREAM_TOP, au)) * step(tab(CREAM_HALFWIDTH, vmap) - au) * (au < 1.09)
 new = orange_c[None, None, :] * (1 - cream[..., None]) + cream_c[None, None, :] * cream[..., None]
 # 3. forehead stripes: three tapered stripes, reference shape scaled to this forehead
 vr = vmap / VS
@@ -103,7 +109,7 @@ eye_d = np.minimum(np.hypot(umap - 0.5, vmap), np.hypot(umap + 0.5, vmap))
 cst = stripe_src & painted & (au > 0.9) & (vmap > -0.25) & (eye_d > 0.36) & (cream < 0.5); cst = ndi.binary_opening(cst, iterations=1)
 cw = np.clip(ndi.gaussian_filter(cst.astype(np.float32), 0.8) * 1.3, 0, 1); new = new * (1 - cw[..., None]) + OS * cw[..., None]
 # 5. blush: one soft pink oval on each cheek, over the cream
-bl = np.clip((1 - (((au - BLUSH[0]) / BLUSH[2]) ** 2 + ((vmap - BLUSH[1]) / BLUSH[3]) ** 2)) / 0.30, 0, 1) * 0.95 * cream      # a full pink oval with a narrow soft rim
+bl = np.clip((1 - (((au - BLUSH[0]) / BLUSH[2]) ** 2 + ((vmap - BLUSH[1]) / BLUSH[3]) ** 2)) / 0.12, 0, 1) * 1.0 * cream      # a solid pink oval, as drawn by the teacher
 new = new * (1 - bl[..., None]) + BLUSH_C * bl[..., None]
 # 6. nose: the original pink nose, exactly where it was painted on the nose bump
 nu, nv = float(Vu[tip]), float(Vv[tip])
@@ -118,7 +124,7 @@ wh = (OS.min(2) > 0.86) & painted & (eye_d > 0.45) & (au > 0.55) & (vmap > 0.15)
 
 # ---- how much of the new paint each texel takes: all of it on the front of the face, fading only where the head turns away
 facing = np.clip((nmap - 0.02) / 0.22, 0, 1); wgt = facing * np.clip((U_MAX - au) / 0.15, 0, 1) * np.clip((V_BOT - vmap) / 0.10, 0, 1) * painted
-wgt = np.maximum(wgt, np.maximum(fst, np.maximum(cream * (vmap < 0.8), ww)) * painted * (nmap > -0.2))      # shapes with clean edges are never half-faded
+wgt = np.maximum(wgt, np.maximum(fst, np.maximum(cream * (vmap < 1.0), ww)) * painted * (nmap > -0.2))      # shapes with clean edges are never half-faded
 wgt = np.where(painted & (eye_d < 0.55), 1.0, wgt)                  # the old eye areas take the new paint fully, whatever way their rough faces point
 rgb[:] = orig * (1 - wgt[..., None]) + new * wgt[..., None]
 # 7b. ears: one flat pink inside
