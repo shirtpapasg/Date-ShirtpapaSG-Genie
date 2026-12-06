@@ -34,3 +34,5 @@ Pip, teacher's rulings of 6 Dec 2026:
 Rebuild: `BROW_THICK=0.5 KEEP_CLOSED=0.7,0.5,0.0 CHEEK=0 BROW_RGB=0.20,0.19,0.27 LINE_RGB=46,42,58 MOUTH_SCALE=0.62 MOUTH_DV=0.03 EYE_U=0.436 EYE_V=0.073 EYE_DIAM=0.283 python3 -I buddy_face_stick.py Pip buddies/blank/Pip_blank_remade.blend buddies/blank/Pip_blank_remade_face.json buddies/ref_eyes/pip_eye_sheet.jpg OUTDIR`
 
 Pip, 6 Dec 2026 (later): the blank model is now the teacher's own reworked file (clean white muzzle, repainted nose, smoothed surface), with the face frame re-measured on it (nose 0.348 D below the eye line).
+- eyebrows shortened to the width of the open eye (0.273 D end to end) and centred straight above it (BROW_FIT=1), teacher 6 Dec 2026
+Rebuild: `BROW_FIT=1 BROW_THICK=0.5 KEEP_CLOSED=0.7,0.5,0.0 CHEEK=0 BROW_RGB=0.20,0.19,0.27 LINE_RGB=46,42,58 MOUTH_SCALE=0.62 MOUTH_DV=0.03 EYE_U=0.436 EYE_V=0.073 EYE_DIAM=0.283 python3 -I buddy_face_stick.py Pip buddies/blank/Pip_blank_remade.blend buddies/blank/Pip_blank_remade_face.json buddies/ref_eyes/pip_eye_sheet.jpg OUTDIR`

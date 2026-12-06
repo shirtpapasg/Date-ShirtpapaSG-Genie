@@ -125,6 +125,10 @@ def brows(kind, colour):
     im = new_layer(); d = ImageDraw.Draw(im); length, thick = 0.29, 0.11 * float(os.environ.get("BROW_THICK", "1.0"))      # BROW_THICK: thickness against Momo's
     dv, tilt, arch = {"neutral": (0.0, -6, 0.035), "raised": (-0.10, -4, 0.05), "sad": (0.03, 20, 0.02), "angry": (0.07, -24, 0.0)}[kind]     # tilt: + lifts the inner end
     cu, cv = EYE_U + 0.02, EYE_V - 0.335 * EYE_SCALE / 1.0635 - 0.17 + dv                                   # centred over the eye, clear of its top edge
+    if os.environ.get("BROW_FIT") == "1":          # the eyebrow is exactly as long as the open eye is wide, and sits straight above it
+        m_ = ink(eye_layers[EYES.index("open")]); cols_ = np.where(m_[:, PW // 2:].any(0))[0]; ew_ = (cols_.max() - cols_.min() + 1) / PPD
+        length = max(0.02, ew_ - thick); cu = (cols_.min() + cols_.max() + 1) / 2 / PPD; arch = arch * length / 0.29
+        if kind == "neutral": print("BROW fitted to the eye: eye %.3f D wide, eyebrow %.3f D long end to end, centred %.3f D from the centre line" % (ew_, length + thick, cu))
     for sg in (-1, 1):
         pts = []
         for t in np.linspace(-1, 1, 30):
