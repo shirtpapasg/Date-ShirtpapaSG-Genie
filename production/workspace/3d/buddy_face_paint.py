@@ -111,20 +111,24 @@ cw = np.clip(ndi.gaussian_filter(cst.astype(np.float32), 0.8) * 1.3, 0, 1); new 
 # 5. blush: one soft pink oval on each cheek, over the cream
 bl = np.clip((1 - (((au - BLUSH[0]) / BLUSH[2]) ** 2 + ((vmap - BLUSH[1]) / BLUSH[3]) ** 2)) / 0.12, 0, 1) * 1.0 * cream      # a solid pink oval, as drawn by the teacher
 new = new * (1 - bl[..., None]) + BLUSH_C * bl[..., None]
-# 6. nose: the original pink nose, exactly where it was painted on the nose bump
-nu, nv = float(Vu[tip]), float(Vv[tip])
-npk = (r > 0.85) & (g < 0.72) & (b > 0.38) & ((r - g) > 0.2) & painted & (np.abs(umap - nu) < 0.22) & (np.abs(vmap - nv) < 0.2)
-labn, nn = ndi.label(npk)
-if nn:
-    npk = labn == (int(np.argmax(ndi.sum(npk, labn, range(1, nn + 1)))) + 1)
-    print("NOSE centre u %.2f, v %.2f; half-width %.3f, half-height %.3f (reference: 0.00, 0.33; 0.135, 0.064)" % (float(umap[npk].mean()), float(vmap[npk].mean()), float(np.ptp(umap[npk]) / 2), float(np.ptp(vmap[npk]) / 2)))
-    nose = np.clip(ndi.gaussian_filter(npk.astype(np.float32), 0.8) * 1.4, 0, 1); nose_c = np.median(OS[npk], axis=0); new = new * (1 - nose[..., None]) + nose_c * nose[..., None]
+# 6. nose: one clean pink rounded triangle, point down, at the size and place measured on the reference
+#    (centre on the centre line 0.33 below the eye line; 0.27 D wide, 0.16 D tall)
+NOSE_C = np.array([0.96, 0.46, 0.55], np.float32); TRI = np.array([[-0.105, 0.275], [0.105, 0.275], [0.0, 0.375]]); RND = 0.030
+def sd_tri(px_, py_):
+    dmin = np.full(px_.shape, 1e9, np.float32); inside = np.ones(px_.shape, bool)
+    for i in range(3):
+        ax_, ay_ = TRI[i]; bx_, by_ = TRI[(i + 1) % 3]; ex, ey = bx_ - ax_, by_ - ay_; wx, wy = px_ - ax_, py_ - ay_
+        t_ = np.clip((wx * ex + wy * ey) / (ex * ex + ey * ey), 0, 1); dmin = np.minimum(dmin, np.hypot(wx - ex * t_, wy - ey * t_)); inside &= (ex * wy - ey * wx) >= 0
+    return np.where(inside, -dmin, dmin)
+nose = step(RND - sd_tri(umap, vmap)) * painted
+new = new * (1 - nose[..., None]) + NOSE_C * nose[..., None]
+print("NOSE rounded triangle: texels", int((nose > 0.5).sum()), "; nose tip of the model at u %.2f, v %.2f" % (float(Vu[tip]), float(Vv[tip])))
 # 7a. whiskers: every white texel of the original skin stays pure white (not the old eye highlights)
 wh = (OS.min(2) > 0.86) & painted & (eye_d > 0.45) & (au > 0.55) & (vmap > 0.15) & (vmap < 0.95); ww = np.clip(ndi.gaussian_filter(wh.astype(np.float32), 0.6) * 1.5, 0, 1); new = new * (1 - ww[..., None]) + 1.0 * ww[..., None]
 
 # ---- how much of the new paint each texel takes: all of it on the front of the face, fading only where the head turns away
 facing = np.clip((nmap - 0.02) / 0.22, 0, 1); wgt = facing * np.clip((U_MAX - au) / 0.15, 0, 1) * np.clip((V_BOT - vmap) / 0.10, 0, 1) * painted
-wgt = np.maximum(wgt, np.maximum(fst, np.maximum(cream * (vmap < 1.0), ww)) * painted * (nmap > -0.2))      # shapes with clean edges are never half-faded
+wgt = np.maximum(wgt, np.maximum(fst, np.maximum(np.maximum(cream * (vmap < 1.0), ww), nose)) * painted * (nmap > -0.2))      # shapes with clean edges are never half-faded
 wgt = np.where(painted & (eye_d < 0.55), 1.0, wgt)                  # the old eye areas take the new paint fully, whatever way their rough faces point
 rgb[:] = orig * (1 - wgt[..., None]) + new * wgt[..., None]
 # 7b. ears: one flat pink inside
