@@ -148,3 +148,13 @@ its end, and the tail is a short two-tone stub. Measured: one piece, 31,351 tria
 **Cause:** the side view. In a T-pose seen from the side, the near arm is drawn end-on as a round shape with a pink paw
 in the middle of the body. The model maker read that as a second snout and nose. **Rule: never give a T-pose SIDE view
 with an end-on arm. For the side view, leave the arms out of the picture (or use front + back only).**
+
+## Pip v2 (9 Dec 2026), 35 credits: no trunk, but NO TAIL
+
+Job `5b8d013f-218c-4aab-b1ea-d8f52b335da2`, Meshy multi-image to 3D from front v6, side v5 (no arm), back v4.
+File `Pip_game_v2.glb`, check `Pip_game_v2_check.jpg`. Measured: one piece, 30,000 triangles, 0 open edges, 0 faulty
+edges, 24 standard bones; arms down, arms up, elbow, stride and head turn all bend cleanly.
+Good: the trunk is gone, one small pink nose, big ears with pink insides and white tufts, white chest, fluffy fur.
+Bad: **the tail is missing completely** (the side and back views showed it, the model ignored it); the muzzle is
+flatter than on the sheet; the nose is small and pale.
+Pip so far: views 16.5 + failed model 35 + this model 35 = 86.5 credits.
