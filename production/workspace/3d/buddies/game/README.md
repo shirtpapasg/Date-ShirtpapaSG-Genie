@@ -179,3 +179,7 @@ Teacher: "Yes, build Pip's tail, muzzle and nose here".
 ## Pip v4: tail only (9 Dec 2026)
 
 Teacher: "No need muzzle or nose. I will paint his white mouth area myself." Rebuilt with `TAIL_ONLY=1 MUZZLE_PUSH=0`: the face is exactly as Higgsfield delivered it (no muzzle push, no nose repaint); only the tail and its four bones are added. Files `Pip_game_v4.blend`, `Pip_game_v4.glb`, check `Pip_game_v4_check.jpg` (v3 files removed). The teacher will paint the white mouth area and send the file back.
+
+## Pip tail approved (9 Dec 2026)
+
+Teacher: "The tail you did is amazing." Keep the v4 tail as it is. The teacher also traced the tail centre line in red on my trace picture (`Pip_tail_skeleton_traced_by_teacher.jpg`): up from the root, bowing towards his back, then curling over at the top away from him, the same course the tail and its four bones already follow. Use that picture if the tail or its bones are ever rebuilt.
