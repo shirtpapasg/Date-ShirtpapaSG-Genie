@@ -72,3 +72,7 @@ Front `Pip_tpose3_front_v6.png` (job `0b54a24e-050e-42da-aa3a-ec2ca59907d2`, 1.5
 ### Pip eye places marked by the teacher (9 Dec 2026)
 
 The teacher sent the v6 sheet with a pale dot at each eye place (two on the front, one on the side): `Pip_eye_marks_from_teacher.jpg`. Measured against the views (centre, size, offset from the nose, share of his height) in `Pip_eye_marks_from_teacher.json`. Use these for the flat eye spots on the model and for placing the eye stickers.
+
+### Pip side view without arms, v5 (9 Dec 2026)
+
+`Pip_tpose3_side_v5_no_arm.png`, job `38edc829-5272-498e-ae47-6ab7eae0b40a`, 1.5 credits. The end-on arm is gone. Checked by counting strongly pink patches: two small ones inside the ear and ONE nose at the muzzle tip, nothing on the body. Set for the model: front v6, side v5 (no arm), back v4; sheet `Pip_tpose3_views_v7.jpg`. Pip views total 16.5 credits; failed model 35.
