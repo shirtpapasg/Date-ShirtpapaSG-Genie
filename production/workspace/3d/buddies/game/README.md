@@ -96,3 +96,17 @@ position accurately." (The sticker mouth is rejected. Reference: `refs/basil_tur
 - Files: `Basil_game_v3.glb` (jaw, no stickers), `Basil_game_v3_jaw_faced.blend` (jaw + eye stickers).
 - Still open: iris too big; rough white edges on the surprised and sleepy eyes after enlarging; no pink cheeks (they are
   on the sheet); tail bones; the teacher's verdict.
+
+## Basil v4: upper lip coloured green; jaw accepted (9 Dec 2026)
+
+Teacher: "Good mouth but need to colour the same green for this yellow segment" (the cream strip left on the skin just
+above the mouth line, at the sides).
+
+- `game_lip_colour.py IN.blend OUT.blend OUT.glb` (run after `game_jaw.py`): 12,267 cream texels on the 528 skin
+  triangles above the mouth line were repainted with the face colour (0.459, 0.596, 0.580).
+- Eyes rebuilt on it with `IRIS_TARGET=0.64` (other settings as for v3): achieved iris/eye 0.738 (reference 0.718),
+  pupil/eye 0.513 (reference 0.514), pupil inward 0.233 (reference 0.196).
+- Order of the whole build: `game_snout_spikes.py` -> `game_jaw.py` -> `game_lip_colour.py` -> `game_face_prep.py` ->
+  `buddy_face_stick.py` -> `game_look_face_jaw.py` / `game_look_jaw.py`.
+- Files: `Basil_game_v4.glb`, `Basil_game_v4_jaw_faced.blend`, `Basil_game_v4_face.json`, `Basil_jaw_and_eyes_v2.jpg`.
+  The v3 files were replaced by these.
