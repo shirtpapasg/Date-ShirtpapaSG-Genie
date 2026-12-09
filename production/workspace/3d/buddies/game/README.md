@@ -18,3 +18,17 @@ videos. Source pictures are in `../tpose/`.
 - Still to add here: tail bones, face stickers (eyes, eyebrows, mouth), optional jaw.
 
 Scripts: `game_inspect_glb.py GLB OUTDIR TAG` (import, report, turnaround), `game_pose_test.py IMPORT.blend OUTDIR TAG`.
+
+## Teacher's verdict on Basil v1 (9 Dec 2026): rejected
+
+"No! The spike at the back is missing. Please. This isn't the first time!" The teacher then sent
+`Basil_look_the_teacher_wants_2026-12-09.png`: the earlier approved Basil, with a snout, big rounded teal spikes from the
+crest down the whole back, scale texture on the skin and a slender striped tail. **Any new Basil must keep all of these.**
+
+Cause: the model was made from ONE front-view, blank-face picture, so the maker had to guess the side and back. Never do
+that again for any character: give the model maker front, side and back views.
+
+`game_add_back_spikes.py` adds spikes by measurement (`Basil_game_v1_spikes_check.jpg`), but they are small and thin and
+do not match the approved look, and the snout, scales and tail are still wrong. Not a fix.
+
+Quotes (not spent): Meshy multi-image to 3D with skeleton, T-pose, textured: 35 credits. Hunyuan3D v3 from 4 views: 15.
