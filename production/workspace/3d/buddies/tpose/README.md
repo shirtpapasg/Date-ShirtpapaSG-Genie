@@ -9,6 +9,15 @@ Plan: T-pose blank-face picture -> Higgsfield 3D model with automatic skeleton -
 | `Basil_tpose_blank_v2.png` | Higgsfield Nano Banana 2, job `8b1ed21e-daa8-470a-8b8e-ebc230769c5f` | v1 + `refs/basil_turnaround_sheet.png` | 1.5 credits | waiting for the teacher's OK; striped tail to one side, head spots added |
 | `Momo_tpose_blank_v1.png` | Higgsfield Nano Banana 2, job `251d52c5-b6e2-4c59-a9dd-fce927e1b400` | `refs/momo_turnaround_sheet.png` | 1.5 credits | waiting for the teacher's OK; whiskers left out on purpose (to be added as stickers) |
 | `Pip_tpose_blank_v1.png` | Higgsfield Nano Banana 2, job `4ebbffec-7ca2-4408-935d-ccb656ce5039` | `refs/pip_turnaround_sheet.png` | 1.5 credits | waiting for the teacher's OK; tail passes behind one arm (risk of fusing in 3D) |
+| `Pip_tpose_blank_v2.png` | Higgsfield Nano Banana 2 (Plus account), job `d6ad71a1-737e-4836-aa8f-a7bbb3beea06` | Pip v1 + `refs/pip_turnaround_sheet.png` | 1.5 credits | tail now below and clear of the arm; face shading gone; the pink nose was lost (paint it on the model) |
+
+## 3D models
+
+| Buddy | Job | Settings | Cost |
+|---|---|---|---|
+| Basil | `17d2ebc5-d32d-4221-b422-b3e503452ed1` (Plus account) | Meshy 7 image to 3D from `Basil_tpose_blank_v2.png`: textured, T-pose, skeleton on, symmetry auto, 30000 triangles | 44 credits |
+
+The teacher reconnected Higgsfield to the Plus account on 9 Dec 2026 (1,010 credits before these jobs). Pictures made on the old account are not in the new account's gallery; upload from here again when needed.
 
 `Buddies_tpose_blank.jpg` shows all three side by side. Total spent on these pictures: 6 credits.
 
