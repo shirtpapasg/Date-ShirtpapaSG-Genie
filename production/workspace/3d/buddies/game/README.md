@@ -124,3 +124,12 @@ Check: `Basil_no_white_check.jpg` (close-ups from `game_look_lip.py`). Lesson: v
 look at both mouth corners close up, before showing it.
 
 Files: `Basil_game_v5.glb`, `Basil_game_v5_jaw_faced.blend`, `Basil_game_v5_face.json` (v4 files replaced).
+
+## Teacher's decision, 9 Dec 2026: stop, keep Basil v5
+
+"Save tokens. Stop and revert back to this" (the v5 picture, `Basil_no_white_check.jpg`). **Basil's model is v5**:
+`Basil_game_v5.glb`, `Basil_game_v5_jaw_faced.blend`. `game_jaw.py` is back to the version that built v5.
+A later attempt (v6: painting only the exact region the teacher marked in yellow, `yellow_register.py` +
+`game_paint_marked.py`) was stopped unfinished and is not used; the two scripts are kept only as tools.
+Open, not started: the teacher noted a trace of green on the lower lip ("it should be white"), and asked whether the
+side view of Basil can be fixed to look like the turnaround sheet.
