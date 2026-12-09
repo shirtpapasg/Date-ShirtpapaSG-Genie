@@ -64,3 +64,7 @@ teacher's sheet). The FRONT still shows a tail stub at one side. Removing it her
 is not on his body's centre line), so those attempts were thrown away; the front needs one more edit on Higgsfield.
 The teacher also sent the earlier two-tail back view with the extra tail crossed out: that picture was already
 discarded. Sheet: `Pip_tpose3_views_v4.jpg`. Pip's views have cost 13.5 credits so far.
+
+### Pip three views, FINAL set v6 (9 Dec 2026)
+
+Front `Pip_tpose3_front_v6.png` (job `0b54a24e-050e-42da-aa3a-ec2ca59907d2`, 1.5 credits: tail stub and face patches removed), side `Pip_tpose3_side_v4.png`, back `Pip_tpose3_back_v4.png`. Sheet `Pip_tpose3_views_v6.jpg`. All three agree: T-pose, blank face, pink nose, tail centred behind. Pip views total: 15 credits. Note for the model: the faint shade at the eye place on the side view is only colour, not shape; flatten the two eye places on the 3D model by measurement and even out the skin colour there. Next: multi-view model with skeleton, 35 credits, after the teacher says yes.
