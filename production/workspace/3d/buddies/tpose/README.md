@@ -5,7 +5,8 @@ Plan: T-pose blank-face picture -> Higgsfield 3D model with automatic skeleton -
 
 | File | Made with | Source | Cost | State |
 |---|---|---|---|---|
-| `Basil_tpose_blank_v1.png` | Higgsfield Nano Banana 2, job `67296205-37a7-404a-8cc9-86d229fca2c6` | `refs/basil_turnaround_sheet.png` | 1.5 credits | waiting for the teacher's OK |
+| `Basil_tpose_blank_v1.png` | Higgsfield Nano Banana 2, job `67296205-37a7-404a-8cc9-86d229fca2c6` | `refs/basil_turnaround_sheet.png` | 1.5 credits | replaced by v2 |
+| `Basil_tpose_blank_v2.png` | Higgsfield Nano Banana 2, job `8b1ed21e-daa8-470a-8b8e-ebc230769c5f` | v1 + `refs/basil_turnaround_sheet.png` | 1.5 credits | waiting for the teacher's OK; striped tail to one side, head spots added |
 
 Quotes on 9 Dec 2026 (not spent): Meshy 7 image to 3D, T-pose, textured, with skeleton 44 credits; without skeleton 38;
 Hunyuan3D v3 11; skeleton added to an existing model 5; with one ready action 8.
