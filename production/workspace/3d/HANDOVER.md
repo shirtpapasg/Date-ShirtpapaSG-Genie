@@ -19,7 +19,7 @@ The person is a Singapore primary-science teacher (YouTube channel and app "TheO
 - **Measure, do not judge by eye.** Every position, size and surface check is to be measured and the numbers reported.
 - Report faults plainly, including your own mistakes.
 - End every reply with:
-  `Reviews: https://claude.ai/artifact/4LdsCNE87uai78ZDNHTPss · https://claude.ai/artifact/FeGFA7mVV2UL34ZhqR3kcJ`
+  (cancelled 9 Dec 2026: the teacher said the review links are not useful in this chat. Do NOT end replies with them.)
 
 **Characters**
 - Heart (host) is **voice only** in 3D. Buddies: Pip (grey chinchilla), Momo (orange cat), Basil (green lizard). GLITCH is the robot.

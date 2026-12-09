@@ -46,3 +46,10 @@ not be made with pip and momo. Keep the tail. Is fine."
   so there is no chin or mouth under the muzzle. Scale texture is also still missing.
 - **Rule for Pip and Momo (and every character): never make a model from one front view. Give front, side and back
   views, checked against the approved model for every feature (ears, tail, tufts, stripes on the back) before paying.**
+
+## Teacher's rulings, 9 Dec 2026 (later)
+
+- "Leave the scale out. A clean body is fine": no scale texture on the new models.
+- Use front AND back (and side) views for every 3D model, and use the approved model's own look as the picture reference:
+  `Basil_approved_model_front_side_back.png` (made with `game_ref_views.py`).
+- Do not end replies with the review links any more.
