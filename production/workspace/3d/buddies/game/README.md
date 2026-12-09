@@ -185,3 +185,7 @@ Teacher: "No need muzzle or nose. I will paint his white mouth area myself." Reb
 Teacher: "The tail you did is amazing." Keep the v4 tail as it is. The teacher also traced the tail centre line in red on my trace picture (`Pip_tail_skeleton_traced_by_teacher.jpg`): up from the root, bowing towards his back, then curling over at the top away from him, the same course the tail and its four bones already follow. Use that picture if the tail or its bones are ever rebuilt.
 
 Pip v4 blend tidied (9 Dec): skeleton shown as thin sticks and not drawn in front (the big bone shapes hid the body in the teacher's view); objects renamed `Pip_Skeleton`, `Pip_Body`, `Pip_Tail`; empty import collection removed.
+
+## Pip v5: the teacher's painted file (9 Dec 2026)
+
+Upload `045f605d-Pip_game_v4.blend`, opened with scripts off. The teacher painted the skin picture: white muzzle and mouth area, white feet, white tuft on the head, and small closed-eye lines. Body and tail unchanged (20,182 and 2,862 points). Stored as `Pip_game_v5.blend` / `.glb`, picture `Pip_game_v5_teacher_paint.jpg`. One fix here: the tail's colour layer `Col` was not set as the active and render colour, so the tail could look plain in the Blender view; now set. The tail IS coloured: fur grey at the root to pale at the tip.
