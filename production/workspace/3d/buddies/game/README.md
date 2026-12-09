@@ -201,3 +201,13 @@ Teacher: keep the painted closed-eye lines as the resting face; flatten the eye 
   DEFAULT_BROW= SHOW= python3 -I buddy_face_stick.py Pip PREP.blend Pip_game_v6_face.json buddies/ref_eyes/pip_eye_sheet.jpg OUT 32`
   (no mouth or eyebrow stickers). Pictures: `game_look_eyes.py Pip FACED.blend STICKER_DIR OUT` -> `Pip_game_v6_eyes.jpg`.
 - Files: `Pip_game_v6_faced.blend`, `Pip_eye_stickers.png`, `Pip_game_v6_face.json`. Mouth still to decide.
+
+## Momo v1 (9 Dec 2026), 35 credits: good, tail included; tail follows the arm (to fix here)
+
+Job `62151ad5-6178-44ed-84ff-d0c3a4fe164a`, Meshy multi-image to 3D from the front and back views only (no side view).
+File `Momo_game_v1.glb`, check `Momo_game_v1_check.jpg`. Measured: one piece, 30,000 triangles, 0 open edges, 0 faulty
+edges, 24 standard bones. Good: striped tail with cream tip present and on the right side of her body, blank face with
+pink nose, cream muzzle, pink cheeks and forehead stripes, stripes over her back, cream paws with pads, pink ears.
+Fault: **the tail is tied to the arm bone on that side**, so it drops when the arm goes down and lifts when the arm goes
+up. Fix here (no credits): add tail bones under `Hips` and move the tail's skin weights onto them.
+Momo so far: views 3 + model 35 = 38 credits. The front + back recipe worked first time: use it for other characters.
