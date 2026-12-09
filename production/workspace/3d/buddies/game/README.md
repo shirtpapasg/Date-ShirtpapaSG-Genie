@@ -53,3 +53,19 @@ not be made with pip and momo. Keep the tail. Is fine."
 - Use front AND back (and side) views for every 3D model, and use the approved model's own look as the picture reference:
   `Basil_approved_model_front_side_back.png` (made with `game_ref_views.py`).
 - Do not end replies with the review links any more.
+
+## Basil v2 accepted; sticker face, first version (9 Dec 2026)
+
+Teacher: "Current snout is fine. No need to render again." So `Basil_game_v2.glb` is Basil's game model: no Higgsfield
+remodel, no front and side T-pose views. Then: "Show me the sticker version" (of the mouth).
+
+- `game_face_prep.py IN.blend OUT.blend OUT.json` names the skin `Body`, adds `CAM` and `SUN`, and measures the face frame.
+- `buddy_face_stick.py` now has a lizard mouth (`MOUTH_STYLE=lizard MOUTH_V MOUTH_HW NOSTRILS=u,v`) and `SHOT_DIST`,
+  `SHOT_UP`, `FRONT_DEPTH`.
+- Rebuild: `MOUTH_STYLE=lizard MOUTH_V=0.43 MOUTH_HW=0.70 NOSTRILS=0.13,0.22 CHEEK=0 EYE_U=0.56 EYE_V=-0.10 EYE_DIAM=0.56
+  BROW_FIT=1 BROW_THICK=0.6 BROW_RGB=0.06,0.25,0.27 LINE_RGB=22,52,60 SHOT_DIST=3.1 SHOT_UP=0.20 python3 -I
+  buddy_face_stick.py Basil PREP.blend Basil_game_v2_face.json buddies/ref_eyes/basil_eye_sheet_bigger.jpg OUTDIR 32`
+  (D = 0.346 = 40% of head width; eye line at 82.8% of his height.)
+- Result: `Basil_game_v2_faced.blend`, `Basil_sticker_face_v1.jpg`, `Basil_sticker_face_body.jpg`, three sticker atlases.
+- Own reading: mouth shapes read well from the front and three-quarter view. The eyebrows do not show (to check). The
+  eyes sit partly over his head spots. Waiting for the teacher's verdict and any blue-circle corrections.

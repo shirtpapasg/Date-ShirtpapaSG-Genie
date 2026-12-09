@@ -120,6 +120,30 @@ def mouth(kind):
         d.ellipse([X(cx - rx) * SS, Y(cy - ry) * SS, X(cx + rx) * SS, Y(cy + ry) * SS], fill=INSIDE)
         stroke(d, [(cx + rx * math.cos(t), cy + ry * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 70)])
     return done(im)
+MV = float(os.environ.get("MOUTH_V", "0.6")); MHW = float(os.environ.get("MOUTH_HW", "0.6")); NOS = os.environ.get("NOSTRILS", "")     # lizard mouth: centre v, half width; nostrils "u,v"
+def lizard_mouth(kind):
+    """A snout-wide mouth (Basil): one line across the snout whose corners turn up; open shapes hang a lower lip from it."""
+    im = new_layer(); d = ImageDraw.Draw(im); us = np.linspace(-MHW, MHW, 90)
+    curl = {"smile": 0.10, "flat": 0.0, "sad": -0.08, "open_small": 0.07, "open_wide": 0.08, "oh": 0.03}[kind]
+    top = [(u, MV - curl * (abs(u) / MHW) ** 2.2) for u in us]
+    if kind in ("open_small", "open_wide"):
+        wdt, dep = (MHW * 0.55, 0.10) if kind == "open_small" else (MHW * 0.72, 0.22)
+        up = [(u, v) for u, v in top if abs(u) <= wdt]; arc = [(wdt * math.cos(t), up[-1][1] + dep * math.sin(t)) for t in np.linspace(0, math.pi, 60)]; poly = up + arc
+        d.polygon([(X(u) * SS, Y(v) * SS) for u, v in poly], fill=INSIDE)
+        tg = Image.new("RGBA", im.size, (0, 0, 0, 0)); td = ImageDraw.Draw(tg); cy = up[-1][1] + dep * 0.95; rx, ry = wdt * 0.6, dep * 0.55
+        td.ellipse([X(-rx) * SS, Y(cy - ry) * SS, X(rx) * SS, Y(cy + ry) * SS], fill=TONGUE)
+        msk = Image.new("L", im.size, 0); ImageDraw.Draw(msk).polygon([(X(u) * SS, Y(v) * SS) for u, v in poly], fill=255); im.paste(tg, (0, 0), Image.composite(tg.getchannel("A"), Image.new("L", im.size, 0), msk))
+        d = ImageDraw.Draw(im); stroke(d, arc)
+    elif kind == "oh":
+        rx, ry = MHW * 0.22, 0.11; cy = MV + ry * 0.55
+        d.ellipse([X(-rx) * SS, Y(cy - ry) * SS, X(rx) * SS, Y(cy + ry) * SS], fill=INSIDE); stroke(d, [(rx * math.cos(t), cy + ry * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 70)])
+        top = [(u, v) for u, v in top if abs(u) >= rx * 0.9 and u < 0]; stroke(d, top); stroke(d, [(-u, v) for u, v in top])
+        top = None
+    if top: stroke(d, top)
+    if NOS:
+        nu, nv = [float(x) for x in NOS.split(",")]
+        for sg in (-1, 1): d.ellipse([X(sg * nu - 0.022) * SS, Y(nv - 0.034) * SS, X(sg * nu + 0.022) * SS, Y(nv + 0.034) * SS], fill=LINE)
+    return done(im)
 def brows(kind, colour):
     """A rounded dab above each eye, as on the reference (0.29 D long, 0.11 D thick, gently arched)."""
     im = new_layer(); d = ImageDraw.Draw(im); length, thick = 0.29, 0.11 * float(os.environ.get("BROW_THICK", "1.0"))      # BROW_THICK: thickness against Momo's
@@ -143,21 +167,21 @@ body = bpy.data.objects["Body"]; bw = body.matrix_world; me = body.data
 N = Vector(J["nose_tip"]); xa = Vector(J["x_axis"]); fw = Vector(J["forward"]); D = J["D"]; ze = J["eye_line_z"]
 mat = me.materials[0]; nt = mat.node_tree; bsdf = next(n for n in nt.nodes if n.bl_idname == "ShaderNodeBsdfPrincipled"); skin = next(n for n in nt.nodes if n.bl_idname == "ShaderNodeTexImage" and n.image)
 W_, H_ = skin.image.size; spx = np.array(skin.image.pixels[:], dtype=np.float32).reshape(H_, W_, 4)[..., :3]
-sm = (spx[..., 0] > 0.45) & (spx[..., 0] < 0.8) & (spx[..., 1] > 0.10) & (spx[..., 1] < 0.26) & (spx[..., 2] < 0.12); stripe_c = np.median(spx[sm], axis=0)
+sm = (spx[..., 0] > 0.45) & (spx[..., 0] < 0.8) & (spx[..., 1] > 0.10) & (spx[..., 1] < 0.26) & (spx[..., 2] < 0.12); stripe_c = np.median(spx[sm], axis=0) if sm.any() else np.array([0.2, 0.2, 0.2])
 if os.environ.get("BROW_RGB"): stripe_c = np.array([float(x) for x in os.environ["BROW_RGB"].split(",")])
 BROW_C = tuple(int(round(float(v) * 255)) for v in stripe_c) + (255,); print("BROW colour", [round(float(v), 3) for v in stripe_c])
 MS = float(os.environ.get("MOUTH_SCALE", "1.0")); MDV = float(os.environ.get("MOUTH_DV", "0.0"))      # mouth size, and how far it moves down, for a buddy other than Momo
 def place(im):
     if MS == 1.0 and MDV == 0.0: return im
     cx, cy = X(0), Y(STEM_TOP); return im.transform(im.size, Image.AFFINE, (1 / MS, 0, cx - cx / MS, 0, 1 / MS, cy - (cy + MDV * PPD) / MS), resample=Image.BICUBIC)      # scaled about the top of the stem, then moved
-mouth_layers = [place(mouth(k)) for k in MOUTHS]; brow_layers = [brows(k, BROW_C) for k in BROWS]
+mouth_layers = [lizard_mouth(k) if os.environ.get('MOUTH_STYLE') == 'lizard' else place(mouth(k)) for k in MOUTHS]; brow_layers = [brows(k, BROW_C) for k in BROWS]
 def atlas(layers, cols, name):
     A = Image.new("RGBA", (PW * cols, PH * ((len(layers) + cols - 1) // cols)), (0, 0, 0, 0)); [A.paste(s, (PW * (i % cols), PH * (i // cols))) for i, s in enumerate(layers)]; A.save(os.path.join(OUT, name)); return A
 atlas(eye_layers, 3, NAME + "_eye_stickers.png"); atlas(mouth_layers, 3, NAME + "_mouth_stickers.png"); atlas(brow_layers, 2, NAME + "_brow_stickers.png")
 uvn = me.uv_layers.get("FaceUV") or me.uv_layers.new(name="FaceUV")
 P = [bw @ v.co for v in me.vertices]; U = [(p - N).dot(xa) / D for p in P]; V = [-(p.z - ze) / D for p in P]; F = [(p - N).dot(fw) / D for p in P]
 for poly in me.polygons:
-    front = all(F[i] > -1.7 for i in poly.vertices)      # the front half of the head; the forehead can be well behind the nose tip
+    front = all(F[i] > -float(os.environ.get('FRONT_DEPTH', '1.7')) for i in poly.vertices)      # the front half of the head; the forehead can be well behind the nose tip
     for li, vi in zip(poly.loop_indices, poly.vertices):
         uvn.data[li].uv = ((U[vi] + UW / 2) / UW, 1 - (V[vi] + VH / 2) / VH) if front else (-1.0, -1.0)
 img = bpy.data.images.new(NAME + "Face", PW, PH, alpha=True); img.alpha_mode = 'STRAIGHT'
@@ -177,7 +201,7 @@ w = scn.world or bpy.data.worlds.new("W"); scn.world = w; w.use_nodes = True; w.
 scn.render.engine = 'CYCLES'; scn.cycles.samples = SAMPLES; scn.cycles.use_denoising = True; scn.view_settings.view_transform = 'Standard'
 def shot(ang, name):
     scn.render.resolution_x = 900; scn.render.resolution_y = 760; cam.data.lens = 85
-    d = Matrix.Rotation(math.radians(ang), 3, 'Z') @ fw; tgt = N - fw * 0.06 + Vector((0, 0, 0.07)); cam.location = tgt + d * 1.9 + Vector((0, 0, 0.02)); cam.rotation_euler = (tgt - cam.location).to_track_quat('-Z', 'Y').to_euler()
+    d = Matrix.Rotation(math.radians(ang), 3, 'Z') @ fw; tgt = N - fw * 0.06 + Vector((0, 0, float(os.environ.get('SHOT_UP', '0.07')))); cam.location = tgt + d * float(os.environ.get('SHOT_DIST', '1.9')) + Vector((0, 0, 0.02)); cam.rotation_euler = (tgt - cam.location).to_track_quat('-Z', 'Y').to_euler()
     scn.render.filepath = os.path.join(OUT, name); bpy.ops.render.render(write_still=True)
 WHICH = os.environ.get("SHOW", "mouths,brows,combos,body")
 if "eyes" in WHICH:
