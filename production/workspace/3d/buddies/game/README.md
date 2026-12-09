@@ -133,3 +133,8 @@ A later attempt (v6: painting only the exact region the teacher marked in yellow
 `game_paint_marked.py`) was stopped unfinished and is not used; the two scripts are kept only as tools.
 Open, not started: the teacher noted a trace of green on the lower lip ("it should be white"), and asked whether the
 side view of Basil can be fixed to look like the turnaround sheet.
+
+## Pip (started 9 Dec 2026)
+
+Reference from the approved model (`buddies/faced/Pip_faced.blend`): `Pip_approved_model_front_side_back.png`.
+Plan, as the rule says: three T-pose blank-face views (front, side, back) checked against it, shown to the teacher, then one multi-view model with skeleton. Quote: 4.5 + 35 credits. Waiting for the explicit OK to spend.
