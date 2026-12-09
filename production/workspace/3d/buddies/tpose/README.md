@@ -55,3 +55,12 @@ Back view used instead: `Pip_tpose3_back_v3.png` = the v1 back view mirrored lef
 is on the same side of his body as in the front view. Current set: `front_v2`, `side_v2`, `back_v3`
 (`Pip_tpose3_views_v3.jpg`). The eye places are to be flattened on the 3D model here, by measurement, so stickers lie flat
 with nothing visible on the skin. Spent on Pip's views so far: 9 credits.
+
+### Pip three views, v4: tail centred behind (teacher: "Make the tail Center backwards instead of to the side")
+
+Edits (1.5 credits each): front `6cbd0c37-e020-4e06-a080-c4871b43cae2`, side `335630ee-a819-4056-90a1-50a1b8193525`,
+back `2c1234da-07bb-414c-b2b8-c6980cdd70f9`. Side and back are good (one tail, centred, curling up behind, as on the
+teacher's sheet). The FRONT still shows a tail stub at one side. Removing it here by mirroring distorted him (his nose
+is not on his body's centre line), so those attempts were thrown away; the front needs one more edit on Higgsfield.
+The teacher also sent the earlier two-tail back view with the extra tail crossed out: that picture was already
+discarded. Sheet: `Pip_tpose3_views_v4.jpg`. Pip's views have cost 13.5 credits so far.
