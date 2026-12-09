@@ -26,6 +26,33 @@ def Y(v): return PH / 2 + v * PPD
 # ---- eyes: cut out of every cell of the sheet
 sh = np.asarray(Image.open(sheet).convert("RGB")).astype(np.float32) / 255; SH, SW, _ = sh.shape; cw, chh = SW / 3, SH / 3; M = 8
 cells = [sh[int(r * chh) + M:int((r + 1) * chh) - M, int(c * cw) + M:int((c + 1) * cw) - M] for r in range(3) for c in range(3)]
+if os.environ.get("PUPIL_TARGET"):
+    # Bring the iris and the pupil of every eye to the sizes measured on the teacher's reference (as a fraction of the whole
+    # eye). The iris group is enlarged about its own centre, then the pupil about its centre; both stay inside the eye opening.
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "buddies", "game")); from measure_eyes import eyes as _eyes
+    PT, IT = float(os.environ["PUPIL_TARGET"]), float(os.environ.get("IRIS_TARGET", "0"))
+    _bg = lambda c: tuple(np.median(np.concatenate([c[:6].reshape(-1, 3), c[-6:].reshape(-1, 3)]), axis=0))
+    E0 = _eyes(cells[0], _bg(cells[0]), None, 0.09, 0.22, 4); ed = np.mean([e["eye_d"] for e in E0]); s_i = (IT * ed / np.mean([e["iris_d"] for e in E0])) if IT else 1.0; s_p = PT * ed / (np.mean([e["pupil_d"] for e in E0]) * s_i)
+    print("EYE SHEET before: iris/eye %.3f, pupil/eye %.3f | iris enlarged x%.3f, then pupil x%.3f" % (np.mean([e["iris_d"] for e in E0]) / ed, np.mean([e["pupil_d"] for e in E0]) / ed, s_i, s_p))
+    def _scaled(img, msk, c, k):
+        cy, cx = c[1], c[0]; off = (cy - cy / k, cx - cx / k); m2 = ndi.affine_transform(msk.astype(np.float32), (1 / k, 1 / k), offset=off, order=1) > 0.5
+        return np.dstack([ndi.affine_transform(img[..., ch], (1 / k, 1 / k), offset=off, order=1, mode="nearest") for ch in range(3)]), m2
+    for ci in range(len(cells)):
+        try: Es = _eyes(cells[ci], _bg(cells[ci]), None, 0.09, 0.22, 4)
+        except Exception: continue
+        if len(Es) < 2: continue
+        c = cells[ci].copy()
+        for e in Es:
+            whole, iris, pupil = e["masks"]
+            if pupil.sum() < 30 or iris.sum() < 60: continue
+            inner = ndi.binary_erosion(whole, iterations=max(2, int(round(0.05 * e["eye_w"]))))
+            im2, m2 = _scaled(c, iris, e["iris_c"], s_i); put = m2 & inner; c[put] = im2[put]
+            pm = ndi.affine_transform(pupil.astype(np.float32), (1 / s_i, 1 / s_i), offset=(e["iris_c"][1] - e["iris_c"][1] / s_i, e["iris_c"][0] - e["iris_c"][0] / s_i), order=1) > 0.5
+            if pm.sum() < 30: continue
+            pc = ndi.center_of_mass(pm)[::-1]; im3, m3 = _scaled(c, pm, pc, s_p); put = m3 & m2 & inner; c[put] = im3[put]
+        cells[ci] = c
+    E1 = _eyes(cells[0], _bg(cells[0]), None, 0.09, 0.22, 4); ed1 = np.mean([e["eye_d"] for e in E1])
+    print("EYE SHEET after:  iris/eye %.3f, pupil/eye %.3f (targets %.3f and %.3f) | pupil inward %.3f of the eye width" % (np.mean([e["iris_d"] for e in E1]) / ed1, np.mean([e["pupil_d"] for e in E1]) / ed1, IT, PT, np.mean([(E1[0]["pupil_c"][0] - E1[0]["eye_c"][0]) / E1[0]["eye_w"], -(E1[1]["pupil_c"][0] - E1[1]["eye_c"][0]) / E1[1]["eye_w"]])))
 def cut(cell):
     bg = np.median(np.concatenate([cell[:6].reshape(-1, 3), cell[-6:].reshape(-1, 3)]), axis=0); d = np.abs(cell - bg).max(2)
     al = np.clip((d - 0.07) / 0.09, 0, 1); solid = ndi.binary_fill_holes(al > 0.6); al = np.maximum(al, solid.astype(np.float32)); return al, bg
@@ -124,6 +151,10 @@ MV = float(os.environ.get("MOUTH_V", "0.6")); MHW = float(os.environ.get("MOUTH_
 def lizard_mouth(kind):
     """A snout-wide mouth (Basil): one line across the snout whose corners turn up; open shapes hang a lower lip from it."""
     im = new_layer(); d = ImageDraw.Draw(im); us = np.linspace(-MHW, MHW, 90)
+    if os.environ.get("MOUTH_STYLE_ONLY") == "nostrils":
+        nu, nv = [float(x) for x in NOS.split(",")]
+        for sg in (-1, 1): d.ellipse([X(sg * nu - 0.020) * SS, Y(nv - 0.030) * SS, X(sg * nu + 0.020) * SS, Y(nv + 0.030) * SS], fill=LINE)
+        return done(im)
     curl = {"smile": 0.10, "flat": 0.0, "sad": -0.08, "open_small": 0.07, "open_wide": 0.08, "oh": 0.03}[kind]
     top = [(u, MV - curl * (abs(u) / MHW) ** 2.2) for u in us]
     if kind in ("open_small", "open_wide"):
@@ -204,6 +235,7 @@ def shot(ang, name):
     d = Matrix.Rotation(math.radians(ang), 3, 'Z') @ fw; tgt = N - fw * 0.06 + Vector((0, 0, float(os.environ.get('SHOT_UP', '0.07')))); cam.location = tgt + d * float(os.environ.get('SHOT_DIST', '1.9')) + Vector((0, 0, 0.02)); cam.rotation_euler = (tgt - cam.location).to_track_quat('-Z', 'Y').to_euler()
     scn.render.filepath = os.path.join(OUT, name); bpy.ops.render.render(write_still=True)
 WHICH = os.environ.get("SHOW", "mouths,brows,combos,body")
+DEF_BROW = os.environ.get("DEFAULT_BROW", "neutral") or None
 if "eyes" in WHICH:
     for st in EYES: set_face(st, "smile", "neutral"); shot(0, f"{NAME}_eyes_{st}.png")
 if "mouths" in WHICH:
@@ -219,5 +251,5 @@ if "body" in WHICH:
     for ang, nm in ((0, "front"), (35, "threeq"), (90, "side")):
         d = Matrix.Rotation(math.radians(ang), 3, 'Z') @ fw; cam.location = cen + d * (hgt * 3.0) + Vector((0, 0, hgt * 0.1)); cam.rotation_euler = (cen - cam.location).to_track_quat('-Z', 'Y').to_euler()
         scn.render.filepath = os.path.join(OUT, f"{NAME}_body_{nm}.png"); bpy.ops.render.render(write_still=True)
-set_face("open", "smile", "neutral"); img.pack(); body["face_stickers"] = json.dumps({"eyes": EYES, "mouths": MOUTHS, "brows": BROWS, "PW": PW, "PH": PH})
+set_face("open", "smile", DEF_BROW); img.pack(); body["face_stickers"] = json.dumps({"eyes": EYES, "mouths": MOUTHS, "brows": BROWS, "PW": PW, "PH": PH})
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, NAME + "_face_stick.blend")); print("DONE")

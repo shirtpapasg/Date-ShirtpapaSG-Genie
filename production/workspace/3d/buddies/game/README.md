@@ -69,3 +69,30 @@ remodel, no front and side T-pose views. Then: "Show me the sticker version" (of
 - Result: `Basil_game_v2_faced.blend`, `Basil_sticker_face_v1.jpg`, `Basil_sticker_face_body.jpg`, three sticker atlases.
 - Own reading: mouth shapes read well from the front and three-quarter view. The eyebrows do not show (to check). The
   eyes sit partly over his head spots. Waiting for the teacher's verdict and any blue-circle corrections.
+
+## Basil v3: real jaw, and eyes placed by measurement (9 Dec 2026)
+
+Teacher: "No. Jaw needs to move as the sticker makes Basil a whole new character. When speaking, the Basil needs to move
+his jaw, showing the tongue. No teeth needed. Please arrange the eyes and do measurement about the size of the pupil and
+position accurately." (The sticker mouth is rejected. Reference: `refs/basil_turnaround_sheet.png`, front view.)
+
+- **Jaw**: `game_jaw.py IN.blend OUT.blend OUT.glb`. Mouth line = where the teal snout meets the cream ruff (found from
+  the skin colours, plane fitted, 1.3 degrees). Skin cut along it back to a hinge 0.340 behind the snout tip; `Jaw` bone
+  (child of `Head`); 2,326 skin points follow it with a fade towards the hinge and down the ruff; object `Mouth` holds
+  the dark roof, floor and a pink tongue. No teeth. Open it by turning `Jaw` about the world X axis at its head:
+  10 degrees = talking small, 24 = talking wide, 28 = laughing. Test: `Basil_jaw_test.jpg`.
+- **Eyes measured on the sheet** (`measure_eyes.py`, numbers in `Basil_reference_eye_measurements.json`, check picture
+  `Basil_reference_eye_overlay.jpg`): eye separation 0.610 of the face width at eye level; eye diameter 0.411 of the
+  separation; eye line 0.367 of the way up from the mouth line to the skin top; iris 0.718 and pupil 0.514 of the eye;
+  pupil centre 0.196 of the eye width towards the nose; nostrils 0.141 of the separation either side and 0.205 below.
+- **Mapped to the model** (`game_face_prep.py` with `REF_JSON=`): skin top z 1.615, mouth line z 1.207, face 0.694 wide,
+  so eye line z 1.357, separation 0.423, eye 0.174 across.
+- **Stickers**: `MOUTH_STYLE=lizard MOUTH_STYLE_ONLY=nostrils NOSTRILS=0.141,0.205 CHEEK=0 EYE_U=0.5 EYE_V=0.0
+  EYE_DIAM=0.411 PUPIL_TARGET=0.514 IRIS_TARGET=0.718 DEFAULT_BROW= SHOW= python3 -I buddy_face_stick.py Basil PREP.blend
+  Basil_game_v3_face.json buddies/ref_eyes/basil_eye_sheet_bigger.jpg OUTDIR 32`. The script now enlarges the iris and
+  pupil of the teacher's eye sheet to the measured sizes. Achieved: pupil/eye 0.510 (target 0.514); iris/eye 0.803
+  (target 0.718, too big); pupil inward 0.233 (target 0.196).
+- Pictures: `game_look_face_jaw.py FACED.blend STICKER_DIR OUTDIR TAG` -> `Basil_jaw_and_eyes_v1.jpg`.
+- Files: `Basil_game_v3.glb` (jaw, no stickers), `Basil_game_v3_jaw_faced.blend` (jaw + eye stickers).
+- Still open: iris too big; rough white edges on the surprised and sleepy eyes after enlarging; no pink cheeks (they are
+  on the sheet); tail bones; the teacher's verdict.
