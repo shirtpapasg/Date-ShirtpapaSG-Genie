@@ -35,3 +35,13 @@ Clean skin (no scales), blank face, snout and spikes kept, T-pose.
 | `Basil_tpose3_back_v1.png` | `f68d1b54-83e6-4c97-85e6-1f5f1a390d3e` | 1.5 credits | good: row of big rounded spikes from head to tail root |
 | front view | not made | 1.5 | waiting for the teacher's explicit OK (the permission system refused the call) |
 | side view | not made | 1.5 | waiting for the teacher's explicit OK (the permission system refused the call) |
+
+## Three-view set for Pip, v1 (9 Dec 2026), from `refs/pip_turnaround_sheet.png`
+
+Teacher: "Redo pip's design on Higgs field. Make sure you show all 3 views and no assumption. Follow the snout, and blank
+expression for stickers. Make a vertically blank circle for the eyes so when sticker is on it, it looks natural."
+Jobs (Plus account, 1.5 credits each): front `6fe30834-e1e1-4579-af4c-7004e1d729dc`, side
+`f3432eda-227f-4bc8-a778-bcdacb39e11e`, back `efeac548-d101-47a8-bb3c-9a59824b0348`. Sheet: `Pip_tpose3_views_v1.jpg`.
+Own check: front good (eye pads, nose, tail low to one side). Side: muzzle and eye pad good, but the far arm points
+forward and the tail curls UP behind (the front and back show it LOW). Back: good, but the tail is on the opposite side
+to the front view. The three views do not agree on the tail, so they are not yet fit for a multi-view model.
