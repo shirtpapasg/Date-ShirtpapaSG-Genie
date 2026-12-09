@@ -158,3 +158,20 @@ Good: the trunk is gone, one small pink nose, big ears with pink insides and whi
 Bad: **the tail is missing completely** (the side and back views showed it, the model ignored it); the muzzle is
 flatter than on the sheet; the nose is small and pale.
 Pip so far: views 16.5 + failed model 35 + this model 35 = 86.5 credits.
+
+## Pip v3 (made here, no credits): tail, muzzle and nose added to v2
+
+Teacher: "Yes, build Pip's tail, muzzle and nose here".
+- `measure_pip.py` -> `Pip_reference_measurements.json`: on the teacher's sheet the nose tip is 0.036 of his height in
+  front of the face at eye level, 0.052 below the eye, 0.060 in front of the hollow under the muzzle; the nose is 0.054
+  wide and 0.035 tall. (Its automatic TAIL trace failed and is not used.)
+- `game_pip_parts.py IMPORT.blend REF.json OUT.blend OUT.glb`, run with
+  `MUZZLE_PUSH=0.024 M_SD=0.030 M_SU=0.028 M_SX=0.050` (tail defaults `TAIL_SIZE=0.78 TAIL_DIST=0.72 TUFT=0.26`).
+- Muzzle: the delivered model already stuck out 0.090 at eye level (sheet 0.060) but had no hollow under the muzzle
+  (0.008 against 0.102). Pushed the nose area 0.041: hollow now 0.045, eye level 0.123. A compromise, not a match.
+- Nose: one pink rounded triangle 0.092 x 0.059 (sheet ratios), 837 stray pink texels returned to fur colour.
+- Tail: object `Tail`, root at 10% of his height, top at 70%, reaches 26% of his height behind his back, 0.318 across,
+  fur tufts, paler towards the tip, bones `Tail1`..`Tail4` under `Hips`. **Its curve was read off the T-pose side view
+  by eye, not measured.**
+- Files: `Pip_game_v3.glb`, `Pip_game_v3.blend`, check `Pip_game_v3_check.jpg` (teacher's sheet in the first tile).
+- Still to do: flat eye spots at the teacher's marks (`../tpose/Pip_eye_marks_from_teacher.json`), eye stickers, mouth.
