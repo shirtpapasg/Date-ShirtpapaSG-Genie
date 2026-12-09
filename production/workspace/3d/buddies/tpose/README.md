@@ -24,3 +24,14 @@ The teacher reconnected Higgsfield to the Plus account on 9 Dec 2026 (1,010 cred
 Quotes on 9 Dec 2026 (not spent): Meshy 7 image to 3D, T-pose, textured, with skeleton 44 credits; without skeleton 38;
 Hunyuan3D v3 11; skeleton added to an existing model 5; with one ready action 8.
 Known faults of v1: tail drawn plain (no teal stripes), head spots missing.
+
+## Three-view set for Basil (front, side, back), from the approved model
+
+Reference: `../game/Basil_approved_model_front_side_back.png` (media `37027fe9-b3d3-4279-b1bd-2c4fd7abc3ca` on the Plus account).
+Clean skin (no scales), blank face, snout and spikes kept, T-pose.
+
+| File | Job | Cost | State |
+|---|---|---|---|
+| `Basil_tpose3_back_v1.png` | `f68d1b54-83e6-4c97-85e6-1f5f1a390d3e` | 1.5 credits | good: row of big rounded spikes from head to tail root |
+| front view | not made | 1.5 | waiting for the teacher's explicit OK (the permission system refused the call) |
+| side view | not made | 1.5 | waiting for the teacher's explicit OK (the permission system refused the call) |
