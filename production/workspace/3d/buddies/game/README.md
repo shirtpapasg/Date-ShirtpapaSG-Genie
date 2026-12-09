@@ -110,3 +110,17 @@ above the mouth line, at the sides).
   `buddy_face_stick.py` -> `game_look_face_jaw.py` / `game_look_jaw.py`.
 - Files: `Basil_game_v4.glb`, `Basil_game_v4_jaw_faced.blend`, `Basil_game_v4_face.json`, `Basil_jaw_and_eyes_v2.jpg`.
   The v3 files were replaced by these.
+
+## Basil v5: no trace of cream above the mouth line (9 Dec 2026)
+
+Teacher, on v4: "Do a proper job! There must be no trace of white." (White was left at the mouth corner, behind the
+hinge up to the crest, and as a ragged fringe along the upper lip.)
+
+Cause: the first pass repainted whole triangles in front of the hinge only. `game_lip_colour.py` now works texel by
+texel: every point of the skin picture gets its place on the model, and every pale point above the mouth plane is
+repainted, from the snout tip back to the crest, plus a rim 6.8 mm below the line so the picture's own blur cannot bring
+cream back onto the upper lip. Measured: pale texels above the line 25,486 before, **0 after** (39,809 repainted).
+Check: `Basil_no_white_check.jpg` (close-ups from `game_look_lip.py`). Lesson: verify a colour fix by counting, and
+look at both mouth corners close up, before showing it.
+
+Files: `Basil_game_v5.glb`, `Basil_game_v5_jaw_faced.blend`, `Basil_game_v5_face.json` (v4 files replaced).
