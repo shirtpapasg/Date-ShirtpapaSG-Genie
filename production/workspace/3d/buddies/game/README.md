@@ -189,3 +189,15 @@ Pip v4 blend tidied (9 Dec): skeleton shown as thin sticks and not drawn in fron
 ## Pip v5: the teacher's painted file (9 Dec 2026)
 
 Upload `045f605d-Pip_game_v4.blend`, opened with scripts off. The teacher painted the skin picture: white muzzle and mouth area, white feet, white tuft on the head, and small closed-eye lines. Body and tail unchanged (20,182 and 2,862 points). Stored as `Pip_game_v5.blend` / `.glb`, picture `Pip_game_v5_teacher_paint.jpg`. One fix here: the tail's colour layer `Col` was not set as the active and render colour, so the tail could look plain in the Blender view; now set. The tail IS coloured: fur grey at the root to pale at the tip.
+
+## Pip v6: flat eye spots and eye stickers (9 Dec 2026)
+
+Teacher: keep the painted closed-eye lines as the resting face; flatten the eye spots at the marks; add the eye stickers.
+- `game_pip_eyes.py IN.blend MARKS.json OUT.blend OUT.json`: from the teacher's marks the eyes are 0.179 of his height
+  apart (0.304) and 0.049 above the nose (eye line z 1.299); from the teacher's sheet an eye is 0.361 of the distance
+  between the eyes (0.110). Each spot was flattened to an upright disc 0.137 across (bumpiness 25.9 -> 0.08 mm and
+  30.4 -> 1.23 mm); the discs face about 38 degrees out from straight ahead, following his round head.
+- Stickers: `MOUTH_STYLE=lizard MOUTH_STYLE_ONLY=nostrils NOSTRILS=5,5 CHEEK=0 EYE_U=0.5 EYE_V=0.0 EYE_DIAM=0.361
+  DEFAULT_BROW= SHOW= python3 -I buddy_face_stick.py Pip PREP.blend Pip_game_v6_face.json buddies/ref_eyes/pip_eye_sheet.jpg OUT 32`
+  (no mouth or eyebrow stickers). Pictures: `game_look_eyes.py Pip FACED.blend STICKER_DIR OUT` -> `Pip_game_v6_eyes.jpg`.
+- Files: `Pip_game_v6_faced.blend`, `Pip_eye_stickers.png`, `Pip_game_v6_face.json`. Mouth still to decide.
