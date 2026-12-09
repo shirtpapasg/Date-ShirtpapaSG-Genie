@@ -32,3 +32,17 @@ that again for any character: give the model maker front, side and back views.
 do not match the approved look, and the snout, scales and tail are still wrong. Not a fix.
 
 Quotes (not spent): Meshy multi-image to 3D with skeleton, T-pose, textured: 35 credits. Hunyuan3D v3 from 4 views: 15.
+
+## Basil v2 (made here, no credits): spikes and snout added to v1, tail kept
+
+Teacher, 9 Dec 2026: "Redo with spike and snout on Fable before I see needs a remodel on higgsfield. This mistake must
+not be made with pip and momo. Keep the tail. Is fine."
+
+- `game_snout_spikes.py IMPORT.blend OUT.blend OUT.glb` (replaces the first spike script). Settings used:
+  `SNOUT=0.105 SN_UP=0.060 SN_DN=0.075 SN_ZOFF=0.030 SN_W=0.095`, 9 spikes, each 5.6 to 7.0% of body height.
+- Result: `Basil_game_v2.glb`, check picture `Basil_game_v2_check.jpg` (teacher's reference in the first tile).
+- Own reading: the SPIKES match the reference well (big, rounded, teal, crest to tail root, they follow the bones).
+  The SNOUT does not: it reads as a beak, because the delivered head has the cream ruff where the lower jaw should be,
+  so there is no chin or mouth under the muzzle. Scale texture is also still missing.
+- **Rule for Pip and Momo (and every character): never make a model from one front view. Give front, side and back
+  views, checked against the approved model for every feature (ears, tail, tufts, stripes on the back) before paying.**
