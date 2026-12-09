@@ -76,3 +76,17 @@ The teacher sent the v6 sheet with a pale dot at each eye place (two on the fron
 ### Pip side view without arms, v5 (9 Dec 2026)
 
 `Pip_tpose3_side_v5_no_arm.png`, job `38edc829-5272-498e-ae47-6ab7eae0b40a`, 1.5 credits. The end-on arm is gone. Checked by counting strongly pink patches: two small ones inside the ear and ONE nose at the muzzle tip, nothing on the body. Set for the model: front v6, side v5 (no arm), back v4; sheet `Pip_tpose3_views_v7.jpg`. Pip views total 16.5 credits; failed model 35.
+
+## Momo, two-view set v1 (9 Dec 2026), from `refs/momo_turnaround_sheet.png`
+
+Teacher: "make momo new model now. Remember the mistakes we made with pip and basil. in the prompt to higgsfield,
+remember to mention to include the tail."
+Lessons applied: (1) never one view only (Basil lost his back spikes); (2) no T-pose side view with an end-on arm
+(Pip grew a trunk); (3) the tail must be clearly visible in EVERY view given, on the same side of the body (Pip's model
+came out with no tail when the front view hid it); (4) no visible eye circles; (5) the back view was drawn FROM the front
+view so the two agree. So Momo gets a FRONT and a BACK view only, both showing the tail, and no side view.
+Front `Momo_tpose2_front_v1.png` (job `ae614924-4923-4f88-8ded-826fc6ed85cd`), back `Momo_tpose2_back_v1.png`
+(job `39f99769-fa1f-401a-b29d-8decf1820aaf`), 1.5 credits each; sheet `Momo_tpose2_views_v1.jpg`.
+Checked: T-pose in both; one tail in each, low, clear of arm and leg, picture-left in the front and picture-right in the
+back (the same side of her body); blank face with pink nose, cream muzzle, pink cheeks, forehead stripes; back stripes.
+The 3D model maker takes no written prompt, only pictures, so "include the tail" is carried by the pictures.
