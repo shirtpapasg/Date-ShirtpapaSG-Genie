@@ -183,3 +183,5 @@ Teacher: "No need muzzle or nose. I will paint his white mouth area myself." Reb
 ## Pip tail approved (9 Dec 2026)
 
 Teacher: "The tail you did is amazing." Keep the v4 tail as it is. The teacher also traced the tail centre line in red on my trace picture (`Pip_tail_skeleton_traced_by_teacher.jpg`): up from the root, bowing towards his back, then curling over at the top away from him, the same course the tail and its four bones already follow. Use that picture if the tail or its bones are ever rebuilt.
+
+Pip v4 blend tidied (9 Dec): skeleton shown as thin sticks and not drawn in front (the big bone shapes hid the body in the teacher's view); objects renamed `Pip_Skeleton`, `Pip_Body`, `Pip_Tail`; empty import collection removed.
