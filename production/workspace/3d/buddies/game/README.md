@@ -211,3 +211,26 @@ pink nose, cream muzzle, pink cheeks and forehead stripes, stripes over her back
 Fault: **the tail is tied to the arm bone on that side**, so it drops when the arm goes down and lifts when the arm goes
 up. Fix here (no credits): add tail bones under `Hips` and move the tail's skin weights onto them.
 Momo so far: views 3 + model 35 = 38 credits. The front + back recipe worked first time: use it for other characters.
+
+## Momo v3: tail bones, plain paws, eye stickers (9 Dec 2026)
+
+Model `Momo_game_v1.glb` (front + back views, 35 credits) came with its tail skin tied to the arm on that side.
+- `game_tail_bones.py IMPORT.blend OUT.blend OUT.glb` with `LOW=0.40`: the tail is found as low skin wrongly tied to arm
+  bones (1,308 points, region 1,401), root at 16% of her height, tip z 0.565; bones Tail1..Tail4 under Hips; 1,705 points
+  moved; 0 low points still tied to an arm. Default `LOW=0.53` also took body skin under the arms (wrong). Pose test with
+  arms down: the tail stays in place.
+- Teacher: "the hands are also wrongly spotted" (reference `Momo_arm_reference_from_teacher.png`: plain cream paw).
+  `game_paw_plain.py IN.blend OUT.blend OUT.glb`: every skin-picture point on hand-bone skin that is not fur orange is set
+  to the paw's own cream (1.00, 0.92, 0.76); skin that is fully paw (hand weight 0.8 or more) is all set plain. 62,489 pad
+  or spot points found, 0 left. Lesson: the pad marks were a tan (0.81, 0.51, 0.31) that a loose orange test
+  (b < 0.32, r - g > 0.30) kept; the test is now b < 0.28 and r - g > 0.36. Checked by rays from both sides and by close-ups
+  (`Momo_game_v3_paws.jpg`).
+- `game_momo_face.py IN.blend OUT.blend OUT.json`: cheeks and nose found by colour. Cheek centres 0.397 apart
+  (0.234 of her height), 2.4 mm height difference, so D = 0.2513 and the eye line is z 1.2492 (from the cheeks; the nose
+  gives 1.2286, 0.082 D lower, because the nose on this model sits level with the cheeks). Cheeks used, per the teacher's rule.
+- Stickers, with the settings approved on 6 Dec: `MOUTH_STYLE=lizard MOUTH_STYLE_ONLY=nostrils NOSTRILS=5,5 CHEEK=0
+  OPEN_U=0.545 OPEN_V=-0.067 EYE_U=0.572 EYE_V=-0.048 EYE_SCALE=1.0635 DEFAULT_BROW= SHOW= python3 -I buddy_face_stick.py
+  Momo PREP.blend Momo_game_v3_face.json buddies/ref_eyes/momo_eye_sheet_bigger.jpg OUT 32`; no eye touches a cheek.
+  Pictures: `game_look_eyes.py Momo OUT/Momo_face_stick.blend OUT OUTDIR` -> `Momo_game_v3_eyes.jpg`.
+- Files: `Momo_game_v3.glb` (no stickers), `Momo_game_v3_faced.blend`, `Momo_eye_stickers.png`, `Momo_game_v3_face.json`.
+  Mouth still to decide (stickers or jaw). Teacher's verdict on v3 pending.
