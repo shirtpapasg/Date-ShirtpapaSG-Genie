@@ -175,3 +175,7 @@ Teacher: "Yes, build Pip's tail, muzzle and nose here".
   by eye, not measured.**
 - Files: `Pip_game_v3.glb`, `Pip_game_v3.blend`, check `Pip_game_v3_check.jpg` (teacher's sheet in the first tile).
 - Still to do: flat eye spots at the teacher's marks (`../tpose/Pip_eye_marks_from_teacher.json`), eye stickers, mouth.
+
+## Pip v4: tail only (9 Dec 2026)
+
+Teacher: "No need muzzle or nose. I will paint his white mouth area myself." Rebuilt with `TAIL_ONLY=1 MUZZLE_PUSH=0`: the face is exactly as Higgsfield delivered it (no muzzle push, no nose repaint); only the tail and its four bones are added. Files `Pip_game_v4.blend`, `Pip_game_v4.glb`, check `Pip_game_v4_check.jpg` (v3 files removed). The teacher will paint the white mouth area and send the file back.

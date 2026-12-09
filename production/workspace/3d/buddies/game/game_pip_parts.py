@@ -58,7 +58,7 @@ for p in me.polygons:
 for yy, xx, P in todo:
     c = rgb[yy, xx]; plain = ~((c[:, 0] - c[:, 1] > 0.04) & (c[:, 0] > 0.55)); fur.append(c[plain])
 fur_c = np.median(np.concatenate(fur), axis=0)
-for yy, xx, P in todo:
+for yy, xx, P in ([] if os.environ.get('TAIL_ONLY') else todo):      # TAIL_ONLY=1: leave the face exactly as delivered (the teacher paints it)
     u = P[:, 0] - xc; v = P[:, 2] - N.z; t = np.clip((v + nh / 2) / nh, 0, 1); half = (nw / 2) * (0.30 + 0.70 * t ** 0.8)
     corner = 0.22 * nh; inside = (np.abs(v) <= nh / 2) & (np.abs(u) <= half) & ~((v > nh / 2 - corner) & (np.abs(u) > nw / 2 - corner) & ((np.abs(u) - (nw / 2 - corner)) ** 2 + (v - (nh / 2 - corner)) ** 2 > corner ** 2)) & ~((v < -nh / 2 + corner * 0.7) & (u ** 2 + (v - (-nh / 2 + corner * 0.7)) ** 2 > (0.30 * nw / 2 + corner * 0.5) ** 2))
     c = rgb[yy, xx]; pinkish = (c[:, 0] - c[:, 1] > 0.04) & (c[:, 0] > 0.55)
