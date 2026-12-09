@@ -45,3 +45,13 @@ Jobs (Plus account, 1.5 credits each): front `6fe30834-e1e1-4579-af4c-7004e1d729
 Own check: front good (eye pads, nose, tail low to one side). Side: muzzle and eye pad good, but the far arm points
 forward and the tail curls UP behind (the front and back show it LOW). Back: good, but the tail is on the opposite side
 to the front view. The three views do not agree on the tail, so they are not yet fit for a multi-view model.
+
+### Pip three views, v2/v3 (teacher: "The circle must not be visible")
+
+Edits on Higgsfield (1.5 credits each): front `00e6efa3-5b98-45af-9028-5bada1387458` (circles removed, good), side
+`673fed8d-2bf1-4ffc-bea6-97507ce3be9f` (circle removed, forward arm removed, tail low: good), back
+`005c8e4f-afa3-4650-88c1-75c112ee3ddf` (FAILED: it drew two tails; not used).
+Back view used instead: `Pip_tpose3_back_v3.png` = the v1 back view mirrored left to right here (no credits), so the tail
+is on the same side of his body as in the front view. Current set: `front_v2`, `side_v2`, `back_v3`
+(`Pip_tpose3_views_v3.jpg`). The eye places are to be flattened on the 3D model here, by measurement, so stickers lie flat
+with nothing visible on the skin. Spent on Pip's views so far: 9 credits.
