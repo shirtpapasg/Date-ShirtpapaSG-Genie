@@ -138,3 +138,13 @@ side view of Basil can be fixed to look like the turnaround sheet.
 
 Reference from the approved model (`buddies/faced/Pip_faced.blend`): `Pip_approved_model_front_side_back.png`.
 Plan, as the rule says: three T-pose blank-face views (front, side, back) checked against it, shown to the teacher, then one multi-view model with skeleton. Quote: 4.5 + 35 credits. Waiting for the explicit OK to spend.
+
+## Pip v1: FAILED model (9 Dec 2026), 35 credits
+
+Job `1d6d359a-3e03-49c5-92ac-542dd60471bc`, Meshy multi-image to 3D from the three views (front v6, side v4, back v4),
+T-pose, skeleton. Result (`Pip_game_v1_FAILED_check.jpg`): a long trunk hangs from his face with a second pink nose on
+its end, and the tail is a short two-tone stub. Measured: one piece, 31,351 triangles, 6 open edges, 3 faulty edges,
+24 standard bones; arms and legs bend cleanly. Not usable; the file was not kept.
+**Cause:** the side view. In a T-pose seen from the side, the near arm is drawn end-on as a round shape with a pink paw
+in the middle of the body. The model maker read that as a second snout and nose. **Rule: never give a T-pose SIDE view
+with an end-on arm. For the side view, leave the arms out of the picture (or use front + back only).**

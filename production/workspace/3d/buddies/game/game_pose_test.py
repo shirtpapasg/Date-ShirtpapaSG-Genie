@@ -28,6 +28,7 @@ def bounds():
 lo, hi = bounds(); c = (lo + hi) / 2; size = max(hi - lo); print("BODY BOUNDS", [round(x, 3) for x in lo], [round(x, 3) for x in hi])
 def shot(name, ang, elev=0.12, k=1.75):
     d = Matrix.Rotation(math.radians(ang), 3, 'Z') @ Vector((0, -1, 0)); dist = size * k; cam.location = c + d * dist + Vector((0, 0, dist * elev)); cam.rotation_euler = (c - cam.location).to_track_quat('-Z', 'Y').to_euler(); scn.render.filepath = os.path.join(out, f"{tag}_{name}.png"); bpy.ops.render.render(write_still=True)
+for n, a in (("front", 0), ("threeq", 40), ("side", 90), ("back", 180)): shot(n, a)
 rig.animation_data_clear(); pb = rig.pose.bones
 def rot_world(name, axis, deg):
     b = pb[name]; bpy.context.view_layer.update(); M = rig.matrix_world @ b.matrix; piv = M.to_translation(); R = Matrix.Translation(piv) @ Quaternion(axis, math.radians(deg)).to_matrix().to_4x4() @ Matrix.Translation(-piv); b.matrix = rig.matrix_world.inverted() @ R @ M; bpy.context.view_layer.update()
