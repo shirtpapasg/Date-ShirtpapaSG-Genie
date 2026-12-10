@@ -365,3 +365,114 @@ The buddies: **Pip is careful** (observes, measures, records). **Momo is curious
 - The season plan has no story for P6 EP21, and EP25 to EP30 are the finale with Dr Hoax, Dr Shortcut, MIRROR and Heart. These are not rewritten here.
 - Each buddy has the brave moment about one-third of the time across the two seasons.
 - Every "first try fails" uses a misconception from the present Crisis Map.
+
+---
+
+# DRAFT for the teacher's review (10 Dec 2026): Primary 6 EP21 and the finale, EP25 to EP30
+
+Status: DRAFT, not accepted. Written after the teacher's "yes" to drafting the unwritten episodes. The science lines for these seven episodes are NOT taken from the Explained plan, which has no entry for them here. They use Primary 6 syllabus wording (forces; food chains and food webs; adaptations; Man's impact) and must be checked by the teacher before use. Heart is seen on screen only in EP30 and only from the teacher's own picture of her. Dr Hoax and MIRROR are not designed yet.
+
+## EP21 · Hover-Hank · The Reservoir Monster
+
+- **Science concept (forces round-up, EP13 to EP20):** More than one force can act on an object at the same time. Gravitational force, frictional force, elastic spring force and magnetic force can each be identified by what they do.
+- **Setting:** A reservoir park with a steep boat ramp, during the school kayak camp.
+- **Monster:** "The Reservoir Monster", in the way of the Loch Ness legend: a large water monitor lizard that suns itself on the ramp and swims with only its head and back showing.
+- **How Dr Hoax causes it:** His video "I Filmed the Monster" is a stretched, slowed film of the lizard. He sells Force-Free Hover Trolleys for the boats, "no force acts on them, so they cannot roll away", and has the ramp's rough mats removed to make way for them.
+- **The problem:** A loaded boat trolley is creeping down the wet ramp towards the jetty where the youngest children are waiting, and the monitor lizard is trapped under the jetty by the fallen fence.
+- **First try fails:** Basil thinks only one force acts at a time, so "if I pull up, gravity stops". He lets go of the wedge to pull the rope and the trolley slides faster.
+- **The solution:** Pip draws every force on the trolley: gravitational force pulling it down the ramp, frictional force opposing the motion, the pull of the rope, and the elastic spring force of the bungee line. They put the rough mats back to increase friction, hook the bungee line to slow it, and use the ramp's magnetic latch to hold it. Then they lift the fence off the lizard.
+- **Teamwork:** Pip draws the forces and calls them out. Momo finds the lizard under the jetty and the fallen latch. Basil holds the rope while the mats go down.
+- **Courage:** Momo wades under the jetty beside the "monster" to free it.
+- **Ending:** The trolley stops a boat's length from the children. The monitor lizard swims away, head and back showing, and the children wave.
+- **How the buddies defeat Dr Hoax:** On his own live stream he stands a Hover Trolley on the ramp to prove no force acts on it. Pip lets go. It rolls down and into the water, with his logo showing. His viewer count drops.
+- **What he does instead of reflecting:** He blames "three jealous pets", and edits the film so the trolley seems to float.
+
+## EP25 · MIRROR · MIRROR Says (finale, part 1)
+
+- **Science concept:** A food chain shows the food relationship between living things. It starts with a plant, and energy is passed on from one living thing to the next.
+- **Setting:** The padi fields and storm drains at the edge of the town.
+- **Monster:** "The Drain Dragon": a reticulated python that lives in the big drain and hunts rats.
+- **How Dr Hoax causes it:** He switches on MIRROR, a copy of Heart's voice made from her old backups and GLITCH's copied heartbeat. MIRROR sounds like Heart, and tells the town, "Snakes are dangerous. Remove every snake." The town obeys. Dr Shortcut is seen at the back of the crowd: the heartbeat was copied from his own notes.
+- **The problem:** With the snakes gone the rats have multiplied. They are eating the rice a week before harvest, and the python is cornered in the drain by the catchers.
+- **First try fails:** Basil trusts the familiar voice and helps carry the snake traps.
+- **The solution:** Momo asks MIRROR, "Why?" MIRROR only repeats its sentence. Pip counts rat holes in fields with and without snakes and draws the food chain: rice plant, rat, python. Remove the python and the rats increase. The buddies free the python and take the traps away.
+- **Teamwork:** Pip counts and draws the chain. Momo asks MIRROR the question and tracks the python. Basil opens the drain grate.
+- **Courage:** Basil, who carried the traps, climbs into the drain with the python to undo what he did.
+- **Ending:** The python slides back into the fields and the rats scatter. The real Heart, her voice thin, says, "A voice is not a reason."
+- **How the buddies defeat Dr Hoax:** In front of the farmers Momo asks both voices the same question: "Why?" Heart explains the food chain. MIRROR repeats "Remove every snake" three times. The farmers switch MIRROR off on their speakers.
+- **What he does instead of reflecting:** "Then I will make it louder." He puts MIRROR on every screen in the town.
+
+## EP26 · MIRROR · Bug-Free Bay (finale, part 2)
+
+- **Science concept:** A food web is made up of food chains that are linked. A change in the population of one living thing affects the populations of the others.
+- **Setting:** The bay: a pond, a mangrove edge and the night market.
+- **Monster:** "The Night Cloud": thousands of hungry insect-eating bats swirling round the market lights.
+- **How Dr Hoax causes it:** MIRROR announces Bug-Free Bay and his drones spray every insect. Dr Shortcut built those drones long ago and sold them without testing what they would do.
+- **The problem:** With no insects, the bats, the frogs and the pond fish are starving. The fish farm that feeds the town is failing, and frightened people want the bats' roost burned tonight.
+- **First try fails:** Basil thinks a food chain is one straight line, so losing insects harms only what eats insects. He tells the fish farmer the fish are safe.
+- **The solution:** Pip and Momo link the chains into one food web on a big board: the insects feed the bats, the frogs and the small fish, and the small fish feed the big fish. Take the insects out and every line is hit. They stop the drones, and move the market lights away from the roost.
+- **Teamwork:** Pip builds the web board from the town's own sightings. Momo follows the bats to the roost. Basil brings down the drones' master aerial.
+- **Courage:** Pip stands at the roost's mouth, in front of the torches, and reads the web aloud.
+- **Ending:** The torches go out. The drones are grounded. Insects return to the pond lights and the bats feed over the water.
+- **How the buddies defeat Dr Hoax:** He films a "happy fish farm" for his show. Pip asks him to add one living thing to the web board and say what eats it. He cannot. The fish farmer turns the camera on the empty pond.
+- **What he does instead of reflecting:** He blames the bats. Dr Shortcut, watching his own drones fall, says nothing and keeps a drone's switch in his pocket.
+
+## EP27 · MIRROR · Tidy Shore (finale, part 3)
+
+- **Science concept:** Living things have structural adaptations: body parts that help them survive in their environment.
+- **Setting:** The mangrove shore beside the coastal road.
+- **Monster:** "The Walking Fish": mudskippers crossing the road in hundreds, among the "claws" of the mangrove roots at night.
+- **How Dr Hoax causes it:** MIRROR calls the mangrove "an ugly mess" and orders Tidy Shore: the breathing roots and prop roots are cut flat for a smooth beach, filmed for his show.
+- **The problem:** The trees are dying without their breathing roots, the soft mud is washing away, the mudskippers have lost their burrows, and a king tide tomorrow will reach the road and the houses.
+- **First try fails:** Basil thinks the roots are just untidy and helps saw the first row.
+- **The solution:** Pip compares a cut tree with an uncut one. The breathing roots take in air in the waterlogged mud, and the prop roots hold the tree up in soft mud. The mudskipper's strong fins let it move on mud. These are structural adaptations. The buddies stop the cutting, stake the trees that can be saved and rebuild the mud bank before the tide.
+- **Teamwork:** Pip measures the two trees. Momo finds where the mudskippers' burrows were. Basil drives in the stakes.
+- **Courage:** Basil tells the workers, "I cut the first row. I was wrong," and gives back his saw.
+- **Ending:** The king tide stops at the roots that are left. The mudskippers return to the mud.
+- **How the buddies defeat Dr Hoax:** He stands on his new smooth beach to present the show. The tide comes in over his shoes, then his stage, while the uncut stretch behind the buddies stays dry.
+- **What he does instead of reflecting:** He orders MIRROR to say the flood was the buddies' fault. For the first time Dr Shortcut speaks: "That is not what the test showed."
+
+## EP28 · MIRROR · The Ghost Lights (finale, part 4)
+
+- **Science concept:** Living things have behavioural adaptations: ways of behaving that help them survive and reproduce in their environment.
+- **Setting:** The river at night, where the fireflies gather on the berembang trees.
+- **Monster:** "The Ghost Lights": lights that drift and blink over the river, feared as spirits. They are fireflies.
+- **How Dr Hoax causes it:** MIRROR declares Bright Nights: floodlights along the whole river "to chase the ghosts away and keep everyone safe".
+- **The problem:** Fireflies flash to find their mates. Under the floodlights they cannot see one another, and there will be no young next season. The night boat tours that support the village will end, and the village plans to cut the trees down.
+- **First try fails:** Basil thinks brighter is safer and that the insects will simply get used to it. He helps fix a floodlight.
+- **The solution:** Momo asks why the lights blink together. Pip times the flashes in a dark stretch and in a lit stretch: in the dark the fireflies answer each other, in the light they do not. Flashing to attract a mate is a behavioural adaptation. The buddies switch the floodlights to low shielded path lights, and the river goes dark again.
+- **Teamwork:** Pip times the flashes. Momo paddles into the dark stretch to count answers. Basil takes down the floodlight he put up.
+- **Courage:** Momo goes first into the dark towards the "ghosts".
+- **Ending:** The river trees blink in time. The village watches from the boats in silence.
+- **How the buddies defeat Dr Hoax:** He has promised to film a ghost. The buddies switch his floodlights off in front of his cameras, and the "ghosts" settle on his teal suit. The audience laughs, and then stays to watch the fireflies and not his show.
+- **What he does instead of reflecting:** "Fine. I will give MIRROR the whole hill." Dr Shortcut does not follow him this time.
+
+## EP29 · MIRROR · Clean Slate (finale, part 5)
+
+- **Science concept:** Man's activities, such as cutting down forests and polluting, can harm the environment and the living things in it.
+- **Setting:** The forested hill above the town and its stream.
+- **Monster:** "The Black-and-White Ghost": a Malayan tapir and her calf, driven out of the forest and seen at the edge of the school field at dusk.
+- **How Dr Hoax causes it:** To make MIRROR too big to switch off, he clears the hill for a machine hall and takes the stream to cool it. MIRROR tells the town, "The hill is empty. Nothing lives there."
+- **The problem:** The stream to the town is drying, the bare slope is slipping in the rain, the tapirs have nowhere to go, and heavy rain is forecast tonight.
+- **First try fails:** Basil thinks trees are only scenery and that new ones can be planted later. He marks trees for the cutters.
+- **The solution:** Pip measures the stream above and below the works and the soil washed off the bare slope and the forested slope. Momo follows the tapir tracks and maps what lives on the "empty" hill. They show the town what the clearing has done, block the pipe, and lead the tapirs back through the last strip of forest. MIRROR, asked why, begins to repeat an old recording in Dr Shortcut's own voice: "Skip the test. Launch now."
+- **Teamwork:** Pip measures. Momo tracks and maps. Basil turns the stream back.
+- **Courage:** Pip walks out onto the slipping slope to place the last marker, so the town can see the line for itself.
+- **Ending:** The cutting stops at Pip's line and the stream runs again. Dr Shortcut hears his own words come out of MIRROR and sits down on a tree stump.
+- **How the buddies defeat Dr Hoax:** He broadcasts from the cleared hill, "Nothing lived here." Momo's map goes up behind him, and then the tapir and her calf walk through his shot.
+- **What he does instead of reflecting:** He locks himself in the machine hall with MIRROR and takes GLITCH, to copy the heartbeat completely. Dr Shortcut says, quietly, "I built that heartbeat. I never tested it."
+
+## EP30 · MIRROR · Heart Wakes (finale, part 6)
+
+- **Science concept:** We can reduce our impact on the environment and help to conserve it. A claim is trusted only when it can be tested and explained.
+- **Setting:** The machine hall on the hill, then the whole town.
+- **Monster:** MIRROR itself: a voice that can only repeat and can never say why. Like every monster in the series it is helped, not beaten.
+- **How Dr Hoax causes it:** With GLITCH's whole heartbeat copied, MIRROR goes out on every screen at once: "Trust me. Do not test."
+- **The problem:** Heart's real voice is almost gone, GLITCH's light is fading, and the town is about to follow MIRROR's next order.
+- **First try fails:** Basil tries to shout louder than MIRROR. A louder voice is not a truer one, and the town turns to MIRROR all the more.
+- **The solution:** Dr Shortcut reflects at last. He says, "I was wrong. I skipped the test," and gives Pip the start-up checklist he threw away in Primary 5. The three run every test, each one a piece of science from the two seasons: a complete circuit, a steady heartbeat, a fair comparison. On the last line Heart wakes, and is seen for the first time. The town is then asked to put the same question to both voices: "Why?"
+- **Teamwork:** Pip runs the checklist. Momo teaches the town the question. Basil carries GLITCH out of the machine hall.
+- **Courage:** All three, and Dr Shortcut, who says "I was wrong" in front of everyone he ever showed off to.
+- **Ending:** Heart explains. MIRROR repeats, slower and slower, until Heart says, "You can repeat. Let me show you how to ask." MIRROR's last word is its first question: "Why?" The hill is replanted by the town, with the tapirs watching from the trees.
+- **How the buddies defeat Dr Hoax:** On his own final broadcast the town asks him to explain one of his claims. He has only videos, and nobody is watching them. His viewer count reaches zero. The final scoreboard reads Buddies 30, Dr Hoax 0.
+- **What he does instead of reflecting:** He is still blaming the buddies as his screen goes dark. Dr Shortcut takes off his lightning-bolt badge and asks Pip for a notebook.

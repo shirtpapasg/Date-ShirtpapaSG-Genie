@@ -178,3 +178,11 @@ Teacher: "remember all characters need to have 3 credits spent on a drawing on a
   Draw the side view with the arms left out (or down at the sides), and use it for the profile: nose, belly, hair, tail.
 - Uncle Lim: front and back made (3 credits) and the model was submitted from those two BEFORE this rule was stated;
   his side view is not made yet.
+
+## Finale drafts written (10 Dec 2026)
+
+The teacher said "yes" to drafting the nine unwritten episodes. Drafts are appended at the END of
+`buddies/EPISODES_P5_MONSTERS.md` (P5 EP27, EP28) and `buddies/EPISODES_P6_MONSTERS.md` (P6 EP21, EP25 to EP30), each
+under a heading "DRAFT for the teacher's review". NOT accepted yet. Their science lines are not from the Explained
+plan (none exists for them here) and need her check. The crisis map PDF still says "still to be written": change it
+only when she accepts the drafts.

@@ -445,3 +445,41 @@ Dr Shortcut is a real scientist with one fault: he will not check his own work. 
 - **Ending:** Every row is bright, and Dimmer sleeps in the dark corner.
 - **How the buddies defeat Dr Shortcut:** The buddies rewire the farm in parallel but leave his own display sign in series. In front of the buyers Basil unscrews one bulb: his whole sign goes dark and the farm stays bright.
 - **What he does instead of reflecting:** "No more gadgets. Next time I go myself." This leads into the season finale.
+
+---
+
+# DRAFT for the teacher's review (10 Dec 2026): the Primary 5 season finale, EP27 and EP28
+
+Status: DRAFT, not accepted. Written after the teacher's "yes" to drafting the unwritten episodes. Both episodes revise science already taught this season; no new concept is introduced. The science lines must be checked against the Explained plan before they are used.
+
+In EP26 Dr Shortcut said, "No more gadgets. Next time I go myself." In the finale he does. It is one story in two parts.
+
+## EP27 · The Lightning Bird · The Big Switch-On (finale, part 1)
+
+- **Science concept (revision of EP22 and EP26):** An electric circuit must be a complete path for the current to flow. When everything is arranged in series there is only one path, so one gap stops everything.
+- **Setting:** The town on the night of the Lantern Walk, below the old power tower on the hill.
+- **Monster:** "The Lightning Bird": a white-bellied sea eagle and her two chicks, nesting on the power tower. People say her wings bring the blackouts.
+- **How Dr Shortcut causes it:** He comes himself and rewires the whole town through one Master Shortcut Switch, in a single long loop, "so one hand can run everything". He blames each blackout on the bird and promises to remove the nest.
+- **The problem:** One loose joint anywhere now darkens the whole town. The clinic's fridge and the pumping station are on the same loop, and the Lantern Walk begins at eight.
+- **First try fails:** Basil believes the bird is the cause and climbs to shoo her off. The town still goes dark while she is away fishing.
+- **The solution:** Pip keeps a blackout log and shows the lights fail when a joint works loose, not when the bird lands. On a small board Pip shows one path against many paths. The buddies split the town loop into separate branches, so a gap in one street leaves the others on.
+- **Teamwork:** Pip keeps the log and draws the circuit diagram. Momo follows the cable and finds the loose joint under the nest. Basil remakes the branches on the tower.
+- **Courage:** Pip, who is afraid of heights, climbs to the nest ledge to read the joint, because only Pip's notebook can prove the bird is innocent.
+- **Ending:** The streets light up branch by branch, and the eagle returns to her chicks. Then Heart's voice breaks up in the middle of a sentence.
+- **How the buddies defeat Dr Shortcut:** At the Lantern Walk he pulls his Master Switch to show his power, and only his own stage goes dark, because the buddies left his stage on his single loop. The crowd's lanterns stay bright.
+- **What he does instead of reflecting:** "If the town will not take my shortcut, Heart will." He slips away with GLITCH, who carries Heart's heartbeat. To be continued.
+
+## EP28 · The Lightning Bird · Launch Day (finale, part 2)
+
+- **Science concept (revision of EP19 to EP21 and EP22 to EP26):** A system is made up of parts that work together. Each part has its own function, and if one part does not work, the whole system is affected.
+- **Setting:** Dr Shortcut's hilltop laboratory inside the old power station, with the eagle's tower outside.
+- **Monster:** The Lightning Bird again. The overloaded tower is heating up beside her nest.
+- **How Dr Shortcut causes it:** He built Heart and GLITCH, and he has always wanted to launch Heart early. He plugs GLITCH into the tower to switch Heart on at full power at once, skipping every start-up test.
+- **The problem:** Heart's voice is fading, GLITCH's heartbeat light is racing, and the tower will fail at sunrise with the chicks on it.
+- **First try fails:** Basil thinks more power will wake Heart faster and helps push the big lever. GLITCH's light races faster and Heart's voice breaks up more.
+- **The solution:** Momo asks what each part is for. Pip lists the start-up as a system: the power, the wires, the switch, the heartbeat, the voice. They test one part at a time, as the body's systems were tested in EP21, and find the part Dr Shortcut skipped: the heartbeat must be steady before the voice can start. They lower the power, steady GLITCH, and cool the tower.
+- **Teamwork:** Pip runs the checklist. Momo calms GLITCH and counts the heartbeat aloud. Basil opens the tower's switch by hand to break the circuit.
+- **Courage:** Basil says "I was wrong" in front of Dr Shortcut, then climbs the hot tower.
+- **Ending:** GLITCH's heartbeat steadies and Heart's voice returns: "Thank you for testing." The tower cools and the chicks are safe. Heart is still only a voice.
+- **How the buddies defeat Dr Shortcut:** He has invited the whole town to watch his launch. In front of them Pip reads the checklist he skipped, line by line, and each test passes only when the buddies do it. His own launch button does nothing, because Basil has opened the switch. The season scoreboard reads Buddies 28, Dr Shortcut 0.
+- **What he does instead of reflecting:** "You were lucky. Tests are for people with time." He leaves the town. In the last shot a television shows a man in a teal suit, smiling: "Tests? I can show you a test." This leads into Primary 6 and Dr Hoax.
