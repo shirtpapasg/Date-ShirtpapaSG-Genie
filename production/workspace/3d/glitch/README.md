@@ -117,3 +117,12 @@ at 0.642 H, 0.267 W wide; ink (43, 61, 84). UV layer `FaceUV`, nodes `FaceSticke
 `faces/`: eyes open, half, closed, happy, surprised, left, right; brows neutral, raised, sad, cross; mouths smile,
 flat, open_small, open_wide, oh, sad; screens question, alert; blink set `Glitch_face_open/half/closed.png`.
 Sheet `Glitch_face_expressions_v1.jpg`. The drawings are mine, in the painting's style: waiting for the teacher's OK.
+
+### Wheel shards when rolling (fixed, 10 Dec 2026)
+
+First roll test showed teal shards swinging round with the tyres. Cause: 251 (left) and 165 (right) bridge faces
+weld each tyre to the strut and to the bowl under the body; kept on either side they stretch or swing. They are now
+deleted (`BRIDGE FACES removed`), no teal point (saturation over 0.15) can be wheel, and wheel cuts get no fan caps.
+`glitch_roll_clip.py IN_faced.blend FACES_DIR OUTDIR` (env `FRAMES` 96, `DIST` 1.4, `ONLY`): rolls 1.4 m with
+wheel angle = distance / 0.171 m (469 degrees in all; forward sign Left +1, Right -1, measured from the top of the
+tyre), antenna wobble on `head_end`, wave blended from stored bone matrices, blinks at frames 30 and 82.

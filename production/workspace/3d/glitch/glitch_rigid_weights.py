@@ -81,9 +81,9 @@ for side, sg in (("Left", 1), ("Right", -1)):
     print("  %s leg colours: lightness quartiles %s; grey points %d of %d" % (side, np.round(np.percentile(lum, [10, 25, 50, 75, 90]), 2), grey.sum(), len(k)))
     # the tyre and the strut do not touch along the axle (empty slices between them), so the wheel is simply every
     # leg point outside that gap, within the tyre radius, that is not teal bowl skin above the wheel
-    wm = np.zeros(n, bool); wm[k[(ax >= XI) & (rad <= R * 1.05) & ~((sat > 0.15) & (Q[:, 2] > cz + 0.5 * R))]] = True
+    wm = np.zeros(n, bool); wm[k[(ax >= XI) & (rad <= R * 1.05) & (sat <= 0.15)]] = True      # tyre and hub are grey: no teal point belongs to a wheel
     w = wm[k]; part[k[w]] = side + "Wheel"
-    tb = ~w & (sat > 0.15) & (Q[:, 2] > cz + 0.5 * R); part[k[tb]] = "body"; print("  %s: %d teal points above the wheel go back to the body (they are the bowl under the body)" % (side, tb.sum())); WH[side] = (sg * (XI + ax.max()) / 2, cy, cz)
+    tb = ~w & (sat > 0.15); part[k[tb]] = "body"; print("  %s: %d teal points above the wheel go back to the body (they are the bowl under the body)" % (side, tb.sum())); WH[side] = (sg * (XI + ax.max()) / 2, cy, cz)
     print("%s wheel: %d points; axle centre y %.3f z %.3f, radius %.0f mm, tyre from |x| %.3f to %.3f; strut keeps %d points" % (side, w.sum(), cy, cz, 1000 * R, XI, ax.max(), (~w).sum()))
 bpy.context.view_layer.objects.active = rig; bpy.ops.object.mode_set(mode='EDIT'); RWi = rig.matrix_world.inverted()
 for side, sg in (("Left", 1), ("Right", -1)):
@@ -99,6 +99,11 @@ bm = bmesh.new(); bm.from_mesh(me); lay = bm.verts.layers.int.new("part"); names
 for v in bm.verts: v[lay] = names.index(part[v.index])
 for code in (2, 3, 6, 7, 4, 5):
     fs = [f for f in bm.faces if sum(v[lay] == code for v in f.verts) * 2 > len(f.verts)]; nb = len(bm.verts)
+    if code in (6, 7):
+        # a wheel: the faces that bridge the tyre to the strut or to the bowl under the body are welding leftovers
+        # of the fused model. Kept on either side they become shards that swing round with the tyre, so they go.
+        mixed = [f for f in bm.faces if 0 < sum(v[lay] == code for v in f.verts) < len(f.verts)]; bmesh.ops.delete(bm, geom=mixed, context='FACES'); print("BRIDGE FACES removed at %s: %d" % (names[code], len(mixed)))
+        fs = [f for f in bm.faces if sum(v[lay] == code for v in f.verts) * 2 > len(f.verts)]; nb = len(bm.verts)
     isp = lambda f: sum(v[lay] == code for v in f.verts) * 2 > len(f.verts)
     cutk = {frozenset((tuple(round(c, 6) for c in e.verts[0].co), tuple(round(c, 6) for c in e.verts[1].co))) for e in bm.edges if len(e.link_faces) == 2 and isp(e.link_faces[0]) != isp(e.link_faces[1])}
     bmesh.ops.split(bm, geom=fs, use_only_faces=True)
@@ -117,6 +122,9 @@ for code in (2, 3, 6, 7, 4, 5):
         for e in es: groups.setdefault(find(K(e.verts[0])), []).append(e)
         for g in groups.values():
             if len(g) < 3: continue
+            if code in (6, 7):      # a wheel: cap only a small round cut (the axle); a fan over a long, bent cut becomes a flap that swings round with the tyre
+                vv = np.array([v.co[:] for e in g for v in e.verts]) * ob.matrix_world.to_scale()[0]
+                if np.linalg.norm(vv - vv.mean(0), axis=1).max() > 0.05: continue
             vs = {v for e in g for v in e.verts}; cen = sum((v.co for v in vs), type(g[0].verts[0].co)()) / len(vs); cv = bm.verts.new(cen); cv[lay] = code if side_is_part else 0
             # cap colour, measured: the median skin colour at the cut ring, leaving out the dark outline pixels
             cols = np.array([TEX[min(TH - 1, int(l[uvl].uv.y % 1 * TH)), min(TW - 1, int(l[uvl].uv.x % 1 * TW)), :3] for e in g for l in e.link_loops for l in (l, l.link_loop_next)])
