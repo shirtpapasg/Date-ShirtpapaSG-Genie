@@ -36,3 +36,14 @@ Teacher: "remember all characters need to have 3 credits spent on a drawing on a
 `tpose/Lim_side_v1.png`, job `f2cd8ae2-7fea-4d2b-8bc9-8fd38f1bcc1f`, drawn from the front and back jobs, arms left out. Height 867 px, the same as front (867) and back (866). Fault: it shows a shirt pocket that the front view does not have. Used only as a profile reference (nose, belly, back of head), not given to the model maker. Sheet `tpose/Lim_front_side_back_v1.jpg`.
 
 Also asked (same message): "Make sure uncle lim can also fold his arm." Movement list now: stand, raise hand, fold arms, turn head, run pose, cycle, basic movements.
+
+## Model v1 arrived and measured (10 Dec 2026)
+
+`Lim_game_v1_raw.glb` (as delivered) and `Lim_game_v1.blend` (imported by `lim_import.py`). One piece, 30,000
+triangles, 19,363 points, 0 open edges, 0 faulty edges, 1.70 units tall, arm span 1.60, 24 standard bones (the same
+names as the buddies), one skin picture 2048 x 2048. Front is -y. An `Icosphere` object is only a bone display shape.
+
+Pose test `lim_pose_test.py -- IN.blend OUTDIR [poses]` (bones aimed along world directions). Share of skin edges
+stretched over 1.5 times: stand 0.1%, raise hand 0.2%, fold arms 0.1%, turn head 0.4%, run pose 1.1%, riding seat
+pose 0.5%. Sheets: `Lim_model_v1_front_side_back.jpg`, `Lim_model_v1_poses.jpg`. Shown to the teacher; awaiting her
+verdict. Not done yet: bicycle, cycling, helmet, glasses, cup, blink, walk/run actions, game file.
