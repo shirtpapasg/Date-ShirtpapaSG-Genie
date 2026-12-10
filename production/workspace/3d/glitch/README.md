@@ -22,3 +22,17 @@ Reference for the pose: the fourth robot of `glitch_arms_four.jpg`, cut out as `
 ## 3D model job (30 credits; teacher: "yes to the back. please proceed." 10 Dec 2026; submitted ONCE)
 
 The back design (panel, four screws, vent slots) is APPROVED. Higgsfield job `11f91ec2-df57-4ff4-9a00-aaffd1da9ea7`, meshy_multi_image_to_3d, textured, 30000 polygons, NO automatic skeleton, from front v2 + side v1 + back v1. Do not resubmit; check with jobs_wait. Then: measure, separate or rig wheels, arms and antenna here, add screen face stickers.
+
+## Model v1 arrived and measured (10 Dec 2026)
+
+`Glitch_game_v1_raw.glb` (as delivered), `Glitch_game_v1.blend` (imported by `glitch_import.py IN.glb OUT.blend OUTDIR`).
+One piece, 30,000 triangles, 21,864 points, 0 open edges, 0 faulty edges, no skeleton (as ordered). 1.56 wide, 1.00
+deep, 1.90 tall (z -0.95 to +0.95: his feet are NOT at zero yet), centred left to right within 5 mm. One skin picture
+2048 x 2048. Views `Glitch_model_v1_views.jpg`.
+- Right: front, sides, antenna and bulb, arms and claws, wheels, buttons, cog panel, battery gauge, blank screen.
+- WRONG: the back. The model maker put a second small teal screen on his back, not the approved grey service panel
+  with four screws and vent slots. Fix here: repaint the back from `views/Glitch_back_v1.png` (no credits).
+- His body is whiter than the painting's light grey.
+- Everything is one fused piece: to turn the wheels they must be cut free here; arms can bend with skin weights.
+- To do (all here, no credits): stand him on the ground, repaint the back, cut the wheels free, add a skeleton
+  (body, antenna, two arms with shoulder, elbow and claw, two wheels), add screen face stickers and a blink.
