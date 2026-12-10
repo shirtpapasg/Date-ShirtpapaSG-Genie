@@ -1,0 +1,20 @@
+{
+ "front_landmarks": {
+  "height": 1000.0,
+  "nose": [
+   500.0,
+   500.0
+  ]
+ },
+ "front": [
+  {
+   "x": 411.896318636632,
+   "y": 472.74102706510007
+  },
+  {
+   "x": 576.338881363368,
+   "y": 472.74102706510007
+  }
+ ],
+ "note": "pair shifted -5.9 px (10 mm) off the nose line, as the teacher's orange circles are"
+}

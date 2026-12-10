@@ -170,3 +170,18 @@ the cyan circles are the later instruction and are what v9 follows.
 - Current Pip: `../Pip_game_v9_faced.blend`, `../Pip_game_v9_face.json`; `Pip_game_ready.glb` re-made from v9. Picture
   `../Pip_v9_eyes_on_your_circles.jpg`. Awaiting her verdict. Chin volume still unapproved, not in v9. The four-legged
   bound has not been re-made with the v9 face yet.
+
+### Pip v10: eyes on the teacher's orange circles, "last change" (10 Dec 2026)
+
+Teacher painted two orange discs over her cyan-circle picture (`../Pip_eye_orange_from_teacher.png`): "last change. move
+to the orange position." Size stays at the 15% smaller size she asked for just before.
+
+- Her picture is the cyan-circle picture rescaled by 0.9206 (ears, head top and nose agree within 0.2 px); orange discs
+  in render pixels (287.0, 347.0) and (424.9, 346.2). Traced with `../game_cast_render_pixels.py`: eyes 280 mm apart
+  (v9 265), 46 mm above the nose centre (v9 53), pair 10 mm off the nose line. This time the pair is NOT centred on the
+  nose: it sits exactly where she drew it (marks file `buddies/tpose/Pip_eye_marks_v10_from_orange.json`).
+- Eye 102 mm across as in v9: `EYE_DIAM=0.3667 MOUTH_DV=-0.1982`, other settings as v9.
+- Check in the same front render: right eye centre (424.0, 345.5) against her disc (424.9, 346.2), 45 px wide. The
+  left eye's automatic reading was partial (33 px wide); in the overlay it sits inside her disc.
+- Current Pip: `../Pip_game_v10_faced.blend`, `../Pip_game_v10_face.json`; `Pip_game_ready.glb` re-made from v10.
+  Picture `../Pip_v10_eyes_on_orange.jpg`. Still open: four-legged bound has the old face; chin volume; eyebrows, whiskers.
