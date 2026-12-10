@@ -1,0 +1,108 @@
+{
+ "_note": "P5 EP26 'Series and Parallel: Why Are These Bulbs Dim?': the nine app moments for TheOneApp videos.js (P5 list, Series and Parallel Circuits shelf, entry no. 26 right after the new no. 25), re-timed from the built timeline (tl_p1.json, 1.5 s before each line; the payoff 1.5 s before its scene, which opens on the third lamp's CLICK!). The what and keys are the vault script's, word for word (each 64 characters or fewer, none of the README's banned words). NOT yet in the app: TheOneApp is not touched by the build; fill in NEW_ID after the upload. len is the built length.",
+ "videos_js": {
+  "no": 26,
+  "art": "🔀",
+  "topic": "Series and Parallel Circuits",
+  "title": "Series and Parallel: Why Are These Bulbs Dim?",
+  "len": "4:51",
+  "url": "https://www.youtube.com/watch?v=NEW_ID",
+  "moments": [
+   {
+    "at": "0:23",
+    "what": "Pick: a third lamp on its own path: the first two?",
+    "keys": [
+     "Compare series and parallel circuits",
+     "Series and Parallel Circuits",
+     "lab:p5-6-3"
+    ]
+   },
+   {
+    "at": "1:05",
+    "what": "Bulbs in series: one path for the electricity",
+    "keys": [
+     "Compare series and parallel circuits",
+     "Series and Parallel Circuits",
+     "lab:p5-6-2"
+    ]
+   },
+   {
+    "at": "1:16",
+    "what": "One, two, three bulbs in series: 9, 4, 2",
+    "keys": [
+     "Compare series and parallel circuits",
+     "Series and Parallel Circuits",
+     "lab:p5-6-2"
+    ]
+   },
+   {
+    "at": "1:31",
+    "what": "More bulbs in series, each bulb dimmer",
+    "keys": [
+     "Compare series and parallel circuits",
+     "Series and Parallel Circuits",
+     "lab:p5-6-2"
+    ]
+   },
+   {
+    "at": "1:44",
+    "what": "Ride into a parallel circuit: a separate path for each bulb",
+    "keys": [
+     "Compare series and parallel circuits",
+     "Series and Parallel Circuits",
+     "mix:electrical:23",
+     "lab:p5-6-3"
+    ]
+   },
+   {
+    "at": "2:20",
+    "what": "The two graphs: down for series, flat for parallel",
+    "keys": [
+     "Compare series and parallel circuits",
+     "Series and Parallel Circuits",
+     "lab:p5-6-2",
+     "lab:p5-6-3"
+    ]
+   },
+   {
+    "at": "2:47",
+    "what": "Fix the notes: identical bulbs in series are equally dim",
+    "keys": [
+     "Compare series and parallel circuits",
+     "Series and Parallel Circuits",
+     "lab:p5-6-2"
+    ]
+   },
+   {
+    "at": "3:31",
+    "what": "Each lamp on its own path stays just as bright",
+    "keys": [
+     "Compare series and parallel circuits",
+     "Series and Parallel Circuits",
+     "mix:electrical:23",
+     "lab:p5-6-3"
+    ]
+   },
+   {
+    "at": "4:08",
+    "what": "Pip's model house: a third lamp on its own path",
+    "keys": [
+     "Compare series and parallel circuits",
+     "Series and Parallel Circuits",
+     "lab:p5-6-3"
+    ]
+   }
+  ]
+ },
+ "moment_lines": {
+  "0:23": "l102",
+  "1:05": "z101",
+  "1:16": "z103",
+  "1:31": "z108",
+  "1:44": "r101",
+  "2:20": "s101",
+  "2:47": "n101",
+  "3:31": "a101",
+  "4:08": "y101"
+ }
+}

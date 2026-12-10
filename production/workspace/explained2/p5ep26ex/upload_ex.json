@@ -1,0 +1,39 @@
+{
+ "key": "explained-p5-ep26-series-parallel",
+ "parts": [
+  {
+   "key": "explained-p5-ep26-series-parallel",
+   "file": "/dev/shm/p5ep26ex/p5ep26_ex.mp4",
+   "thumb": "/home/user/Date-ShirtpapaSG-Genie/production/workspace/explained2/p5ep26ex/thumb_buddy.jpg",
+   "title": "Bulbs in Series and Parallel: Dimmer, Separate Paths | Why Are These Bulbs Dim? | P5 EP26",
+   "description": "Pip won't add a third lamp to his model house: they'd all have to share and go dim, right? Why are these bulbs dim? Zoom in with Heart, Pip, Momo and Basil as bulbs are added in series, one at a time. Then shrink down and ride into a parallel circuit, where the path splits and each bulb gets its own. Plus the series graph and the parallel graph side by side: one goes down, one stays flat.\n\n👍 Grown-ups: if this helped, please like and subscribe for the next adventure! 🔔\n\nIn this video:\n0:00 What is Pip doing?\n0:24 The big question: pick 1, 2 or 3\n1:07 ZOOM IN! Bulbs in series\n1:47 Ride into a parallel circuit\n2:22 The series graph and the parallel graph\n2:49 Spot the mistake: Momo's notes\n3:33 The answer: just as bright\n4:11 Pip's third lamp, key words and Now you know!\n\nKey words: series, dimmer, parallel, separate path, remains the same.\nThe words that earn marks: In a series circuit, there is only one path for the electric current to flow. The greater the number of bulbs connected in series, the dimmer each bulb will be. When more bulbs are added in parallel, the brightness of each bulb remains the same.\n\nFor parents: children pick an answer with their fingers before it is explained, then compare the series and parallel graphs side by side. Primary 5 Science (Singapore Primary Science Syllabus 2023), Systems: the greater the number of bulbs connected in series, the dimmer each bulb will be; when more bulbs are added in parallel, the brightness of each bulb remains the same. In an exam answer, say where a new bulb goes: in parallel with the first bulb. Real batteries run down faster when more bulbs are added in parallel. The lights along Orchard Road at Christmas, and string lights on a porch in the United States, use these ideas. Safety: try circuits with batteries only, never the power socket. Also fits US NGSS 4-PS3-2.\nTry it: tell someone at home whether the lights in your rooms are more likely in series or in parallel, and why.\n\nTheOneApp, Explained: Singapore primary science, made fun. Play along with Pip, Basil and Momo: show fingers to lock in and see whose score is highest at the end!\n\n#PrimaryScience #Singapore #SeriesAndParallel #TheOneAppExplained",
+   "tags": [
+    "series and parallel circuits",
+    "bulbs in series dimmer",
+    "bulbs in parallel brightness remains the same",
+    "separate path",
+    "why are bulbs dimmer in series",
+    "parallel circuit",
+    "series circuit",
+    "primary 5 science series and parallel",
+    "P5 science circuits",
+    "grade 5 science",
+    "science for kids",
+    "singapore science",
+    "theoneapp explained"
+   ],
+   "publishAt": "SET_BY_PARENT"
+  }
+ ],
+ "playlists": [
+  {
+   "id": "PLNNQRWTNOoB8",
+   "after": "SET_BY_PARENT"
+  },
+  {
+   "id": "PLPfEuT7l4KjI",
+   "after": "SET_BY_PARENT"
+  }
+ ],
+ "_note": "P5 EP26 'Bulbs in Series and Parallel: why are these bulbs dim?', the new TheOneApp, Explained episode for P5 EP26 (built 10 Dec 2026 from the vault script Plans/videos/P5-new/p5_ep26_explained_script.md: the cold open (Pip pushes a third lamp away from his cardboard model house, sure that all the lamps would have to share and go dim) and its payoff (Pip clips the third lamp in on a path of its own: 'So THAT's how! Its own path, and all three lamps are just as bright!'); three Mark Sentence cards (Pip, Momo, Pip: each read by the buddy who learnt it; never Heart); three MY NOTES statements on Momo's easel (the wrong one, line 2: in series, the first bulb uses up the current, so the next one is dimmer, fixed to: in series, identical bulbs are equally dim); Basil reads the strip; the SAFE HANDS badge after card 3; the music at 10% under both countdown rings; every buddy line in its talking painting; the Spark Zap shrink onto the parallel diagram's battery symbol; standard circuit symbols; P5 textbook level (no electrons, voltage or resistance); the like and subscribe end beat; the title ends '| P5 EP26'). A NEW upload: there is no old P5 no. 26 video, so nothing on YouTube is touched: no 'replaces', no 'retire_old', no edit, no visibility change, no playlist move. Made for Kids and containsSyntheticMedia false are set by explained_upload.py. Playlists: right AFTER the previous Explained episode (P5 EP25) in both 'TheOneApp, Explained · Primary 5' PLNNQRWTNOoB8 and 'TheOneApp, Explained' PLPfEuT7l4KjI; publishAt and each playlist's 'after' are the placeholder SET_BY_PARENT (the parent session sets the schedule and EP25's video id before the upload). Chapters re-timed from the built timeline (tl_p1.json scene starts, rounded up; SAFE HANDS sits inside the answer chapter). The key words are the README's shelf for EP25-28 (five), in the order of the read-along. NGSS 4-PS3-2 cited in the description only, as the script; tag 'grade 5 science'. Thumbnail: the buddy style (THUMBNAIL_V2.md, ../thumb_p4ex.js entry p5ep26ex, chip P5). Rendered at 60 fps. NOT YET RENDERED OR UPLOADED."
+}
