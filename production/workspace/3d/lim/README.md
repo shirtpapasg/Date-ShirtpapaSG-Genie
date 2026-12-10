@@ -47,3 +47,20 @@ Pose test `lim_pose_test.py -- IN.blend OUTDIR [poses]` (bones aimed along world
 stretched over 1.5 times: stand 0.1%, raise hand 0.2%, fold arms 0.1%, turn head 0.4%, run pose 1.1%, riding seat
 pose 0.5%. Sheets: `Lim_model_v1_front_side_back.jpg`, `Lim_model_v1_poses.jpg`. Shown to the teacher; awaiting her
 verdict. Not done yet: bicycle, cycling, helmet, glasses, cup, blink, walk/run actions, game file.
+
+## Bicycle and cycling v1 (10 Dec 2026, teacher: "go"; no credits)
+
+`lim_cycle.py IN.blend OUT.blend` builds the bicycle from tubes (objects Bike_Frame, Bike_WheelFront, Bike_WheelRear,
+Bike_Crank, Bike_PedalLeft, Bike_PedalRight), seats him and animates the action `Lim_Cycling`. Result
+`Lim_cycling_v1.blend`. Renderer `lim_render.py IN.blend OUTDIR` (env STILL=frame for four stills).
+
+- His measurements: thigh 404 mm, shin 296 mm, upper arm 207 mm, forearm 213 mm (short limbs for a 1.70 tall model).
+- A full-size bicycle put the saddle (602 mm) below the wheel tops (660 mm), and a 0.62 scale looked like a child's
+  bicycle; `BIKE_SCALE=0.8` is the default: wheels 528 mm across, wheelbase 720 mm, saddle top 575 mm, grips 1017 mm
+  above the ground and 480 mm apart, crank 128 mm.
+- Fit rules: saddle height solved so the leg is 95% straight at the bottom of the stroke; grips 93% of an arm's
+  length from the shoulders; body leans 14 degrees; hips 50 mm behind the saddle centre (`SEAT_BACK`).
+- Measured over the cycle: one pedal turn 32 frames (1.33 s), leg 59% to 95% straight, knee bends 35 to 110 degrees,
+  ball of foot within 33 mm of the pedal, wrist within 7 mm of its place above the grip.
+- Known faults: his fingers do not wrap the grips (the skeleton has no finger bones); crotch found by a ray straight
+  up between the legs (392 mm below the hip bone, baggy trousers).
