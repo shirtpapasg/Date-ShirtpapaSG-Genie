@@ -22,17 +22,17 @@
     "singapore science",
     "theoneapp explained"
    ],
-   "publishAt": "SET_BY_PARENT"
+   "publishAt": "2026-12-16T10:00:00Z"
   }
  ],
  "playlists": [
   {
    "id": "PLLx5_NpB1UMI",
-   "after": "SET_BY_PARENT"
+   "after": "r0ivBhoD5qA"
   },
   {
    "id": "PLPfEuT7l4KjI",
-   "after": "SET_BY_PARENT"
+   "after": "r0ivBhoD5qA"
   }
  ],
  "app": {
@@ -41,5 +41,5 @@
   "moments": "app_moments.js",
   "_note": "for TheOneApp only (videos.js P6: a NEW entry no. 6 on the Energy Conversion shelf; no old P6 film on this topic, so no 'was'); explained_upload.py does not read this block"
  },
- "_note": "P6 EP6 'Kinetic Energy: Speed, Mass | Same Speed, More Passengers: Which Has More Energy?', the new TheOneApp, Explained episode for P6 EP6 (10 Dec 2026; built from the vault script Plans/videos/P6-new/p6_ep06_explained_script.md: the cold open (Basil's two toy trucks on a ramp, one full of marbles, one empty: 'Same ramp, same speed, same push on the cups. Mass does not matter. Obviously.') and its payoff (the trucks race: the full one knocks its cup much further: 'So THAT's how! Same speed, more mass, more kinetic energy. The full truck wins!'); four Mark Sentence cards (Pip, Pip, Momo, Pip: each read by the buddy who learnt it; never Heart, never back to back); three MY NOTES statements on Momo's easel (the wrong one, line 2: only big things like trains have kinetic energy, not a little rolling marble, fixed to 'All moving objects have kinetic energy, even a marble.'); the music at 10% under both countdown rings; every buddy line in its talking painting; the Spark Zap shrink into an MRT train's cab (a proposed P6 transition: TRANSITIONS.md has no P6 entry yet); the like and subscribe end beat; the title ends '| P6 EP6'). A NEW upload: nothing on YouTube is changed: no 'replaces', no 'retire_old', no edit, no visibility change, no playlist move; there is no old P6 film on this topic (no 'was'). PLAYLISTS: the P6 playlist PLLx5_NpB1UMI and 'TheOneApp, Explained' PLPfEuT7l4KjI, each right after the previous Explained episode: both 'after' values and the part's 'publishAt' are PLACEHOLDERS (SET_BY_PARENT) for the parent to fill in before any upload (as they stand explained_upload.py --check reports them and a real run STOPS). Made for Kids and containsSyntheticMedia false are set by explained_upload.py. Chapters re-timed from the built timeline (tl_p1.json scene starts, rounded up; every chapter at least 10 s). The key words are the TheOneApp spelling comb P6 no. 6 (five); 'speed' and 'moving object' need Heart spell clips. NGSS 4-PS3-1 cited and tag 'grade 4 science', as the script. Thumbnail: the buddy style (THUMBNAIL_V2.md, ../thumb_p4ex.js entry p6ep06ex, chip P6). Rendered at 60 fps. Not rendered yet, not uploaded."
+ "_note": "P6 EP6 'Kinetic Energy: Speed, Mass | Same Speed, More Passengers: Which Has More Energy?', the new TheOneApp, Explained episode for P6 EP6 (10 Dec 2026; built from the vault script Plans/videos/P6-new/p6_ep06_explained_script.md: the cold open (Basil's two toy trucks on a ramp, one full of marbles, one empty: 'Same ramp, same speed, same push on the cups. Mass does not matter. Obviously.') and its payoff (the trucks race: the full one knocks its cup much further: 'So THAT's how! Same speed, more mass, more kinetic energy. The full truck wins!'); four Mark Sentence cards (Pip, Pip, Momo, Pip: each read by the buddy who learnt it; never Heart, never back to back); three MY NOTES statements on Momo's easel (the wrong one, line 2: only big things like trains have kinetic energy, not a little rolling marble, fixed to 'All moving objects have kinetic energy, even a marble.'); the music at 10% under both countdown rings; every buddy line in its talking painting; the Spark Zap shrink into an MRT train's cab (a proposed P6 transition: TRANSITIONS.md has no P6 entry yet); the like and subscribe end beat; the title ends '| P6 EP6'). A NEW upload: nothing on YouTube is changed: no 'replaces', no 'retire_old', no edit, no visibility change, no playlist move; there is no old P6 film on this topic (no 'was'). PLAYLISTS: the P6 playlist PLLx5_NpB1UMI and 'TheOneApp, Explained' PLPfEuT7l4KjI, each right after the previous Explained episode: both 'after' values and the part's 'publishAt' are PLACEHOLDERS (SET_BY_PARENT) for the parent to fill in before any upload (as they stand explained_upload.py --check reports them and a real run STOPS). Made for Kids and containsSyntheticMedia false are set by explained_upload.py. Chapters re-timed from the built timeline (tl_p1.json scene starts, rounded up; every chapter at least 10 s). The key words are the TheOneApp spelling comb P6 no. 6 (five); 'speed' and 'moving object' need Heart spell clips. NGSS 4-PS3-1 cited and tag 'grade 4 science', as the script. Thumbnail: the buddy style (THUMBNAIL_V2.md, ../thumb_p4ex.js entry p6ep06ex, chip P6). Rendered at 60 fps. Not rendered yet, not uploaded. UPDATE 10 Dec: publishAt 2026-12-16T10:00Z (6 pm SGT, two-a-day plan); playlists after P6 EP5 r0ivBhoD5qA."
 }
