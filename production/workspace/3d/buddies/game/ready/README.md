@@ -84,3 +84,11 @@ normal human". So: Momo and Pip walk on four legs; Basil walks upright (his wadd
 - No ready-made action exists for this (the Higgsfield library is human movement); the gait is built here, no credits.
 - The upright walks of Momo and Pip (`walks/Momo_walk_recipe.json`, `walks/Pip_walk_recipe.json`) are kept but superseded
   if the teacher approves the four-legged ones. Not yet seen in motion by the teacher.
+
+### Pip bounds instead of stepping (10 Dec 2026)
+
+Teacher: "For chinchilla, both hands forward and both legs behind together." `walks/Pip_four_legs_recipe.json` is now
+"Pip_Chinchilla_Bound": `"gait": "bound"` (both front paws swing together, both hind legs together, half a cycle apart),
+14 frames per cycle (0.58 s), swing 24, lift 30, hop 0.06 (hips rise 60 mm), rock 7 degrees, tail sway 4. The tool now
+also lifts the hips in any picture where a paw would go below the ground (the first try put the front paws 32 mm under).
+Measured: front paws 0 to 125 mm above the ground, hind paws 8 to 59 mm. Not yet seen by the teacher.
