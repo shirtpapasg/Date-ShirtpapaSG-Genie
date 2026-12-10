@@ -252,3 +252,17 @@ Teacher on v3: "tail still not centered", "the eyes are also wrong" (with her tu
 - Eyes: same settings as v3. The teacher says they are wrong; what exactly is not yet known (asked 10 Dec).
 - Files: `Momo_game_v5.glb` (no stickers), `Momo_game_v5_faced.blend`, `Momo_game_v5_face.json`, `Momo_mouth_stickers.png`.
   v3 model files removed (superseded); v3 pictures kept.
+
+## Momo v6: eyes on the teacher's blue dots (10 Dec 2026)
+
+Teacher: "eyes are too near to each other", then two blue dots on a front picture of the model.
+- By measurement the old spacing already matched the sheet (eye spacing / head width: sheet 0.329, model 0.337), so the
+  complaint was about how it looked: the eyes were too big, leaving a small gap between them.
+- The blue-dot picture reached this session on screen only, not as a file, so it was READ BY EYE (about +-3 px = 0.04 D):
+  dots 94 px apart and 40 px across, cheeks 130 px apart, dots 33 px above the cheek centres. In face units: eye centre
+  0.571 D from the centre line, 0.04 D below the eye line, eye 0.49 D across (was 0.674 D).
+- Settings: `MOUTH_DV=0.10 OPEN_U=0.571 OPEN_V=0.04 EYE_U=0.571 EYE_V=0.04 EYE_SCALE=0.773`. The script then lifted the
+  open eyes 0.065 D so they clear the pink cheeks (teacher's earlier rule). Pictures `Momo_game_v6_eyes.jpg`.
+- Nose shown enlarged (`Momo_game_v6_nose.jpg`): pink triangle with a ragged brown outline and a faint dotted line
+  above it, both from the Higgsfield skin. Not yet cleaned.
+- Files: `Momo_game_v6_faced.blend` (body = v5), `Momo_eye_stickers.png`.
