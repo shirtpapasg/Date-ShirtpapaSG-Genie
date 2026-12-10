@@ -30,7 +30,10 @@ def pose(tip, t=None):
         if FO[s_]: turn(s_ + "UpLeg", tz=g_ * FO[s_])
     nd = NOD * math.sin(ph(0.0) * 2) if t is not None else 0; turn("neck", fx=-tip * 0.45 + nd); turn("Head", fx=-tip * 0.45)
     if "Tail1" in rig.pose.bones:
-        turn("Tail1", fx=-TL)
+        for n_, sh_ in zip(("Tail1", "Tail2", "Tail3", "Tail4"), RC.get("tail_lift_split", [1.0])):          # the lift can be shared along the tail, so the root does not fold
+            if n_ in rig.pose.bones: turn(n_, fx=-TL * sh_)
+        if TP:          # push the lifted tail along its own length into the body, so its thick part (not its thin root end) meets the body
+            pb = rig.pose.bones["Tail1"]; M = pb.matrix.copy(); ax = (M.to_3x3() @ Vector((0, 1, 0))).normalized(); pb.matrix = Matrix.Translation(-ax * TP / rig.matrix_world.to_scale().x) @ M; bpy.context.view_layer.update()
         for k_, n_ in enumerate(("Tail1", "Tail2", "Tail3", "Tail4")):
             if n_ in rig.pose.bones and t is not None: turn(n_, ry=TS * math.sin(ph(0.0) - k_ * 0.6))          # sway from side to side
 FO = {"Left": 0.0, "Right": 0.0}
@@ -43,6 +46,7 @@ def foot_out(tp):          # how far each hind foot points outward, seen from ab
             if math.hypot(d.x, d.y) > 0.3 * d.length: v.append(g_ * math.atan2(d.x, -d.y))
         r[s_] = math.degrees(math.atan2(np.mean(np.sin(v)), np.mean(np.cos(v)))) if v else 0.0
     return r
+TP = float(RC.get("tail_push", 0))
 def pts():
     dg.update(); ev = body.evaluated_get(dg); me = ev.to_mesh(); P = np.array([(ev.matrix_world @ v.co)[:] for v in me.vertices]); ev.to_mesh_clear(); return P
 lo, hi = 20.0, 100.0
@@ -67,12 +71,26 @@ for f in range(1, T + 2):
     for pb in rig.pose.bones:
         pb.keyframe_insert("rotation_quaternion", frame=f)
     rig.pose.bones["Hips"].keyframe_insert("location", frame=f)
+    if "Tail1" in rig.pose.bones: rig.pose.bones["Tail1"].keyframe_insert("location", frame=f)
 tailob = next((o for o in bpy.data.objects if o.type == 'MESH' and "Tail" in o.name), None); gap = None
 if tailob is not None:
     hd = np.where(wsum(G("Head", "head")) > 0.6)[0]; gaps = []
     for f in range(1, T + 2, max(1, N // 6)):
         scn.frame_set(f); dg.update(); Pb = pts(); ev = tailob.evaluated_get(dg); m2 = ev.to_mesh(); Tp = np.array([(ev.matrix_world @ v.co)[:] for v in m2.vertices]); ev.to_mesh_clear(); Hp = Pb[hd][::6]
         d = np.sqrt(((Tp[::4, None, :] - Hp[None, :, :]) ** 2).sum(2)).min(); gaps.append((d, Tp[:, 2].min(), Tp[:, 1].max() - Pb[:, 1].max()))
+    from mathutils.bvhtree import BVHTree
+    jw = []; tg = {g.index: g.name for g in tailob.vertex_groups}; mid = [v.index for v in tailob.data.vertices if max(((g.weight, tg[g.group]) for g in v.groups), default=(0, ""))[1] == "Tail2"]
+    for f in range(1, N + 1, max(1, N // 5)):
+        scn.frame_set(f); dg.update(); Pb = pts(); bv = BVHTree.FromPolygons([Vector(p) for p in Pb], [tuple(p.vertices) for p in body.data.polygons]); ev = tailob.evaluated_get(dg); m2 = ev.to_mesh(); Tp = np.array([(ev.matrix_world @ v.co)[:] for v in m2.vertices]); ev.to_mesh_clear(); ring = []; ins = 0
+        for p in Tp:
+            loc, nor, _, dist = bv.find_nearest(Vector(p)); inside = (Vector(p) - loc).dot(nor) < 0; ins += inside
+            if not inside and dist < 0.03: ring.append(p)
+        ring = np.array(ring); c = Tp[mid]; ax = np.linalg.svd(c - c.mean(0))[2][0]; r = c - c.mean(0); rad = np.linalg.norm(r - np.outer(r @ ax, ax), axis=1)
+        w = 0.0
+        if len(ring) > 2:
+            q = ring - ring.mean(0); w = 2 * np.percentile(np.linalg.norm(q, axis=1), 90)
+        jw.append((w, 2 * np.percentile(rad, 90), ins / len(Tp)))
+    jw = np.array(jw); print("TAIL JOIN: where the tail leaves the body it is %.0f to %.0f mm wide (the tail itself is about %.0f mm wide) | %.0f%% of the tail is inside the body" % (jw[:, 0].min() * 1000, jw[:, 0].max() * 1000, np.median(jw[:, 1]) * 1000, 100 * jw[:, 2].mean()))
     gap = np.array(gaps); print("TAIL: lifted %.0f degrees | smallest gap between tail and head %.0f mm | tail lowest point %.0f mm above the ground | tail reaches %.0f mm behind his body" % (TL, gap[:, 0].min() * 1000, gap[:, 1].min() * 1000, gap[:, 2].max() * 1000))
 R = np.array(rows); scn.frame_start, scn.frame_end = 1, T + 1; rig.animation_data.action.name = RC.get("name", "Four_Legs_Walk")
 print("%s: tipped %.0f degrees | one cycle %d frames = %.2f s at %d per second, %d cycle(s) | lowest front paw %.0f to %.0f mm, lowest hind paw %.0f to %.0f mm from the ground | head top %.2f to %.2f high" % (RC.get("name", "Four_Legs_Walk"), tip, N, N / scn.render.fps, scn.render.fps, CY, R[:, 0].min() * 1000, R[:, 0].max() * 1000, R[:, 1].min() * 1000, R[:, 1].max() * 1000, R[:, 2].min(), R[:, 2].max()))

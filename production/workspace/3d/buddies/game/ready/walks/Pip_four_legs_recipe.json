@@ -1,1 +1,1 @@
-{"name": "Pip_Chinchilla_Bound", "gait": "bound", "frames": 14, "swing": 24, "lift": 30, "sway": 0, "nod": 3, "hop": 0.06, "rock": 7, "tail_sway": 4, "cycles": 6, "tail_lift": 60, "feet_out": 10}
+{"name": "Pip_Chinchilla_Bound", "gait": "bound", "frames": 14, "swing": 24, "lift": 30, "sway": 0, "nod": 3, "hop": 0.06, "rock": 7, "tail_sway": 4, "cycles": 6, "tail_lift": 60, "feet_out": 10, "tail_push": 0.18}

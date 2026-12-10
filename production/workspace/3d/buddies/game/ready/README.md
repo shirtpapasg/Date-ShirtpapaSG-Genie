@@ -207,3 +207,16 @@ the face sticker and make the characters blink when moving" (a STANDING rule: ev
 - Momo and Basil: face pictures for blinking not made yet; make them with FACE_SET before their next moving clip.
 
 Clip checked: 84 of 84 frames, 7.0 s, no frozen stretches; blink on frames 30 to 33 (half, closed, closed, half). Seen in the frames: a small dark patch under his body near a hind foot at the moment the hind legs push; not yet investigated. Awaiting her verdict.
+
+### "Dark patch" and "the tail is not connected" on Pip's bound (10 Dec 2026)
+
+Teacher: "yes, fix the dark patch", then with a side picture: "take note the tail is not connected".
+- Under the belly: no inside-facing surface and no hole (body closed after welding seams; leg skin not dark in the
+  picture). It is shadow where the hind feet tuck under him. Left as it is.
+- Tail root: 748 inside-facing tail pixels in the test view; cause = when Tail1 lifts 60 degrees the tail's thin root
+  end swings out of the body. Measured join width (tail points outside the body within 30 mm of it): 0 to 226 mm
+  against a 347 mm wide tail. Sharing the lift along the bones and re-weighting the root did not fix it.
+- Fix: recipe key `tail_push` (metres; Tail1 moved along its own length into the body after the lift; Tail1 location
+  is now keyframed). Pip `"tail_push": 0.18` -> join 330 to 379 mm wide, 0 inside-facing tail pixels, tail to head gap
+  314 mm, tail lowest point 219 mm above the ground. Tool prints a `TAIL JOIN` line on every build.
+- Rule for Momo and Basil: read the TAIL JOIN line before rendering any four-legged or lifted-tail clip.

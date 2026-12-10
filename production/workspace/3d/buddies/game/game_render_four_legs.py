@@ -1,16 +1,24 @@
 import bpy, sys, math
 from mathutils import Vector
 bpy.ops.wm.open_mainfile(filepath=sys.argv[-1], use_scripts=False); scn = bpy.context.scene; W = "/home/user/render_scratch/walk/" + __import__("os").environ.get("TAG", "") + "/"; __import__("os").makedirs(W + "cs", exist_ok=True); __import__("os").makedirs(W + "fr", exist_ok=True)
+E_ = __import__("os").environ.get
+if E_("FIXN"):          # tail tufts whose faces point inward render black: make every tail face point outward
+    import bmesh
+    for o in bpy.data.objects:
+        if o.type == 'MESH' and "Tail" in o.name:
+            bm = bmesh.new(); bm.from_mesh(o.data); n0 = [f.normal.copy() for f in bm.faces]; bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:]); bm.normal_update(); print("TAIL faces turned outward:", sum(1 for f, n in zip(bm.faces, n0) if f.normal.dot(n) < 0), "of", len(bm.faces)); bm.to_mesh(o.data); bm.free()
 for o in list(bpy.data.objects):
     if o.type in ('CAMERA', 'LIGHT'): bpy.data.objects.remove(o)
     elif o.type == 'ARMATURE': o.hide_render = True
 t = Vector((0.04, -0.25, 0.55)); cam = bpy.data.objects.new("C", bpy.data.cameras.new("C")); scn.collection.objects.link(cam); scn.camera = cam; cam.data.lens = 55
-sun = bpy.data.objects.new("S", bpy.data.lights.new("S", 'SUN')); scn.collection.objects.link(sun); sun.rotation_euler = (math.radians(55), 0, math.radians(-30)); sun.data.energy = 3
+sun = bpy.data.objects.new("S", bpy.data.lights.new("S", 'SUN')); scn.collection.objects.link(sun); sun.rotation_euler = (math.radians(55), 0, math.radians(-30)); sun.data.energy = float(E_("SUN", "3"))
 gme = bpy.data.meshes.new('Ground'); gme.from_pydata([(-15, -15, -0.012), (15, -15, -0.012), (15, 15, -0.012), (-15, 15, -0.012)], [], [(0, 1, 2, 3)]); g = bpy.data.objects.new('Ground', gme); scn.collection.objects.link(g); gm = bpy.data.materials.new("G"); gm.use_nodes = True; gm.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.42, 0.62, 0.36, 1); gm.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.9; g.data.materials.append(gm)
-w = scn.world or bpy.data.worlds.new("W"); scn.world = w; w.use_nodes = True; w.node_tree.nodes["Background"].inputs[0].default_value = (0.75, 0.86, 1.0, 1); w.node_tree.nodes["Background"].inputs[1].default_value = 0.8
+w = scn.world or bpy.data.worlds.new("W"); scn.world = w; w.use_nodes = True; w.node_tree.nodes["Background"].inputs[0].default_value = (0.75, 0.86, 1.0, 1); w.node_tree.nodes["Background"].inputs[1].default_value = float(E_("WORLD", "0.8"))
 scn.render.engine = 'CYCLES'; scn.cycles.samples = 16; scn.cycles.use_denoising = False
 def aim(ang, dist, up=0.25):
     a = math.radians(ang); cam.location = t + Vector((math.sin(a), -math.cos(a), up)) * dist; cam.rotation_euler = (t - cam.location).to_track_quat('-Z', 'Y').to_euler()
+if E_("STILL"):
+    scn.render.resolution_x = 1040; scn.render.resolution_y = 1240; scn.frame_set(int(E_("STILL"))); aim(float(E_("STILL_ANG", "30")), 4.6); scn.render.filepath = W + "still.png"; bpy.ops.render.render(write_still=True); raise SystemExit
 scn.render.resolution_x = 520; scn.render.resolution_y = 620; f0, f1 = scn.frame_start, scn.frame_end
 for k in range(0 if __import__('os').environ.get('SHEET', '1') == '1' else 8, 8):
     f = f0 + round(k * (f1 - f0) / 3 / 8)          # eight frames across one third of the clip (about two steps)
