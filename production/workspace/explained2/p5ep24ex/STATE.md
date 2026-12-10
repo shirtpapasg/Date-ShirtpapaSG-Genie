@@ -193,3 +193,9 @@ loudness, frames every 2 s and the cut sheets), the teacher's OK, EP23's video i
 ## Result
 **Built, checkpoint before the render; not rendered, not uploaded.** Planned length **4:57.8 (297.84 s)**, 1920x1080 at **60 fps** when
 rendered, 68 staged shots, 2 camera moves.
+
+## Rendered and uploaded (10 Dec 2026, parent)
+- Rendered at 60 fps in RAM: `/dev/shm/p5ep24ex/p5ep24_ex.mp4`, 60/1, 17871 frames, 4:57.9, 90 MB; decode errors 0, peak -3.8 dBFS.
+- QA: hold_check --max 10: holds over 10 s 0 (longest 9.0 s at 181.0). Contact sheet and last frame (like-and-subscribe end) looked at.
+- Uploaded **UB1NuVuhOGs**, private, scheduled **2026-12-23T10:00:00Z** (6 pm SGT, two-a-day plan), Made for Kids, buddy thumbnail set; PLNNQRWTNOoB8 at 31 and PLPfEuT7l4KjI at 142, both right after P5 EP23 GGdxpg2kZfg.
+- TheOneApp app PR: not yet.
