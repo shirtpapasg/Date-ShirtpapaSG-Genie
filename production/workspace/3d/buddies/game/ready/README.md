@@ -58,3 +58,13 @@ calls Momo "him".) New recipe `walks/Momo_walk_recipe.json` "Momo_Cute_Walk": 1.
 14 degrees out with paws tucked up 40 degrees and half the swing; tail sway 9 degrees. Measured: 3.33 s, bob 30 mm, feet
 -25 to +18 mm against standing, tail dips 45 mm at worst, loop differs by 10.6 mm in hip height (a tail sway of 13 degrees
 dipped 79 mm, so it was reduced). Not yet seen by the teacher.
+
+### Feet pointed sideways in the walk: fixed for all three (10 Dec 2026)
+
+Teacher, on Pip's clip: "the feet should be moving forward instead of point sideway". Measured from above (0 = straight
+ahead, + = outward), averaged over the walk: Pip 98 and 113 degrees outward, Momo 48 and 41, Basil 70 and 64; at rest
+their feet point only 18 to 52 degrees out. The shared action turns these short, splayed legs outward.
+New recipe value `"feet_out": 12` in `../game_walk_posture.py`: each whole leg (UpLeg) is turned about the upright axis at
+the hip, in two passes, until the foot points 12 degrees outward on average. After: 12 and 12 on all three (Pip's range
+-15 to 48). Lesson: after putting any action on a buddy, measure the foot direction; do not judge it from a small picture.
+Not yet seen by the teacher with the fix.

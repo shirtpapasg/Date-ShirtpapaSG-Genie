@@ -5,6 +5,7 @@ reshaped by a small recipe (JSON):
   "lean":  {"Spine": [12, 0, 0], ...}   a constant extra turn of a bone, in degrees about her own axes:
            first number tips forward (+) or back (-), second rolls to her left (+), third turns to her left (+)
   "bob": 1.8              the hips' up-and-down movement, as a share of the original
+  "feet_out": 12          the feet point this many degrees outward on average (each whole leg is turned at the hip)
   "tail_sway": 5          degrees of sway for Tail1..Tail4 if the buddy has them
 The lean is applied to the bone as it stands in each picture of the walk (so it follows a swinging arm), parents first.
 Reports timing, travel, bob and how the lowest point of the body meets the ground.
@@ -40,8 +41,9 @@ for bone, k in RC.get("swing", {}).items():                           # swing: s
         d = qm.inverted() @ q; ax, an = d.to_axis_angle(); qn = qm @ Quaternion(ax, an * k)
         for c, v in zip(cs, qn): kp = c.keyframe_points[i]; dv = v - kp.co.y; kp.co.y = v; kp.handle_left.y += dv; kp.handle_right.y += dv
     for c in cs: c.update()
-lean = RC.get("lean", {}); order = [b.name for b in rig.data.bones if b.name in lean]      # armature order is parents first
-if order:
+def apply_lean(lean):
+    order = [b.name for b in rig.data.bones if b.name in lean]      # armature order is parents first
+    if not order: return
     basis = {}
     for f in range(f0, f1 + 1):
         scn.frame_set(f); basis[f] = {n: rig.pose.bones[n].matrix_basis.copy() for n in order}
@@ -56,6 +58,19 @@ if order:
             pb = rig.pose.bones[n]; fx, ry, tz = [math.radians(v) for v in lean[n]]; Rw = (Matrix.Rotation(tz, 4, 'Z') @ Matrix.Rotation(ry, 4, 'Y') @ Matrix.Rotation(fx, 4, 'X'))
             M = pb.matrix.copy(); h = M.translation.copy(); pb.matrix = Matrix.Translation(h) @ Rw @ Matrix.Translation(-h) @ M; bpy.context.view_layer.update()
             pb.keyframe_insert("rotation_quaternion", frame=f)
+apply_lean(RC.get("lean", {}))
+def foot_out(side, sg):          # how far the foot points outward, seen from above, averaged over the walk (0 = straight ahead)
+    v = []
+    for f in range(f0, f1 + 1):
+        scn.frame_set(f); d = rig.matrix_world @ rig.pose.bones[side + "ToeBase"].head - rig.matrix_world @ rig.pose.bones[side + "Foot"].head
+        if math.hypot(d.x, d.y) > 0.3 * d.length: v.append(sg * math.atan2(d.x, -d.y))          # skip moments when the foot points nearly straight down
+    return math.degrees(math.atan2(np.mean(np.sin(v)), np.mean(np.cos(v))))
+if "feet_out" in RC:                                                  # feet: turn each whole leg about the upright axis at the hip until the foot points feet_out degrees outward on average
+    tgt = float(RC["feet_out"]); b0 = {s_: foot_out(s_, g_) for s_, g_ in (("Left", 1), ("Right", -1))}
+    for _ in range(2):
+        cur = {s_: foot_out(s_, g_) for s_, g_ in (("Left", 1), ("Right", -1))}; apply_lean({"LeftUpLeg": [0, 0, -(cur["Left"] - tgt)], "RightUpLeg": [0, 0, (cur["Right"] - tgt)]})          # the armature turns the other way to the view from above, so inward is minus on her left
+    b1 = {s_: foot_out(s_, g_) for s_, g_ in (("Left", 1), ("Right", -1))}
+    print("FEET: pointed %.0f (left) and %.0f (right) degrees outward on average; now %.0f and %.0f (target %.0f)" % (b0["Left"], b0["Right"], b1["Left"], b1["Right"], tgt))
 tails = sorted([b for b in rig.pose.bones if b.name.startswith("Tail")], key=lambda b: b.name); SW = float(RC.get("tail_sway", 0))
 for k, b in enumerate(tails):
     b.rotation_mode = 'XYZ'
