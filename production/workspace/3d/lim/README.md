@@ -26,3 +26,7 @@ Blink over his eyes in every moving clip (standing rule).
 ## 3D model job (35 credits, approved "yes." 10 Dec 2026, submitted ONCE)
 
 Higgsfield job `fc3db80a-806a-4bc4-8ba9-9ff3e6d37d8d`, model meshy_multi_image_to_3d, t-pose, rigging on, textured, 30000 polygons, from the two v1 pictures. Do not resubmit; check with jobs_wait.
+
+## Rule stated after the model was submitted (10 Dec 2026)
+
+Teacher: "remember all characters need to have 3 credits spent on a drawing on all sides, front back and side views". Lim has front and back only; side view not made (would be 1.5 credits more; asked). See HANDOVER.md.

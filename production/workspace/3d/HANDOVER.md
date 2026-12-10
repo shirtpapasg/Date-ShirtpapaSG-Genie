@@ -167,3 +167,14 @@ each buddy as a T-pose model with a skeleton; faces, tails, jaw and paint were d
 eye, and say so when a value had to be read off a picture; a 3D model request needs front and back views with every
 feature visible in both, and no T-pose side view; tidy every .blend with `buddies/game/game_tidy_for_teacher.py` and
 render it once before sending; ask a plain "Shall I spend N credits to ...?" before any Higgsfield spend.
+
+## Standing rule from the teacher (10 Dec 2026): drawings of every side before a 3D model
+
+Teacher: "remember all characters need to have 3 credits spent on a drawing on all sides, front back and side views".
+- Every new character gets FRONT, BACK and SIDE drawings (from the teacher's own paintings) before its 3D model is made,
+  and the teacher sees them first. Budget she named: 3 credits. Price seen so far: 1.5 credits per picture, so three
+  separate pictures are 4.5; say so and ask before the third.
+- Side view lesson still holds (Pip's trunk): never give the model maker a T-pose side view with an arm seen end-on.
+  Draw the side view with the arms left out (or down at the sides), and use it for the profile: nose, belly, hair, tail.
+- Uncle Lim: front and back made (3 credits) and the model was submitted from those two BEFORE this rule was stated;
+  his side view is not made yet.
