@@ -157,3 +157,13 @@ teacher approved there.
 
 > Read `production/workspace/3d/HANDOVER.md` on branch `claude/theoneapp-3d` and the vault note `Apps/theoneapp-3d.md`.
 > Then tell me in five lines where we are and what you need from me. Use Sonnet unless a step needs more.
+
+## Update 10 Dec 2026: game-ready buddies approved for use
+
+The teacher's goal is now "usable characters in a 3D RPG game", the same models serving game and videos. Higgsfield remade
+each buddy as a T-pose model with a skeleton; faces, tails, jaw and paint were done here. On 10 Dec 2026 the teacher said
+"can start using the pet buddies already". **Start from `buddies/game/ready/README.md`** (current files) and
+`buddies/game/README.md` (every measurement, command and lesson). Rules learned that still bind: measure, never judge by
+eye, and say so when a value had to be read off a picture; a 3D model request needs front and back views with every
+feature visible in both, and no T-pose side view; tidy every .blend with `buddies/game/game_tidy_for_teacher.py` and
+render it once before sending; ask a plain "Shall I spend N credits to ...?" before any Higgsfield spend.
