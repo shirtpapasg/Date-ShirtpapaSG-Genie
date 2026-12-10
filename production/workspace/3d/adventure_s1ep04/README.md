@@ -6,7 +6,7 @@ Source, read only (the Adventure session owns it): the vault's `Plans/videos/Adv
 script v1 written 10 Dec 2026, status "waiting for the teacher's OK". No line was changed here. Its 3D prompts are in
 the vault's `3d_ep04_kranji_prompts.md`.
 
-- `script_pdf.py SCRIPT.md OUT.html OUT.md` builds `Adventure_S1EP4_Kranji_Flood_Rescue_script.pdf` (12 pages): Part 1
+- `../adventure_script_pdf.py SCRIPT.md config.json OUT.html OUT.md` builds `Adventure_S1EP4_Kranji_Flood_Rescue_script.pdf` (12 pages): Part 1
   what must be designed and built, Part 2 the full script in order, Part 3 the script by character.
 - Counted: 172 rows, 135 spoken lines, about 1,390 words by my count (the script says about 1,530): Heart 47 lines,
   Pip 24, Momo 22, Basil 19, GLITCH 18, Uncle Lim 9.

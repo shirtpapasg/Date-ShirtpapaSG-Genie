@@ -1,0 +1,101 @@
+{
+ "title": "TheOneApp Adventure, Season 1 EP3 “The Pulau Ubin Rescue” (outdoor, 3D)",
+ "intro": "Printed on 10 Dec 2026 from the Adventure session's script: <b>version 2 of 5 Dec 2026, waiting for your OK</b>. Not one line is changed here. It teaches the same learning outcomes as the live 2D EP3 &ldquo;The Garden Show Shuffle&rdquo;, outdoors and with bigger stakes, as you asked on 5 Dec. Part 1 shows who and what must be designed, Part 2 is the full script in order, Part 3 is the script by character.",
+ "footer": "Adventure S1 EP3 outdoor, script v2 (waiting for OK)",
+ "info": {
+  "Heart": [
+   "voice",
+   "Voice only in 3D. Nothing to design."
+  ],
+  "Pip": [
+   "animal",
+   "3D model ready. The script says: plain buddies, no items."
+  ],
+  "Momo": [
+   "animal",
+   "3D model ready. No items."
+  ],
+  "Basil": [
+   "animal",
+   "3D model ready. No items. His question about his fern Fernando drives the episode."
+  ],
+  "GLITCH": [
+   "robot",
+   "Views made and approved; his 3D model is being made now."
+  ],
+  "Uncle Lim": [
+   "human",
+   "3D model ready. Here he is the volunteer captain for the day, with a loudhailer. He grew up on Ubin."
+  ]
+ },
+ "silent": [
+  "<b>Ah Ma</b>, an old kampong lady whose house is right under the bare slope: new, human. The script plans her as silent or with two short lines; in this version she has no lines. <b>She needs a design.</b>",
+  "<b>The volunteers</b> who replant the slope: background people, no lines. A small group to design, human.",
+  "<b>The van driver</b> taking the ferns to the bumboat: can stay unseen inside the old island van."
+ ],
+ "living_title": "Plants and animals (none of them speak)",
+ "living": [
+  [
+   "Fernando, Basil's bird's nest fern in a blue pot, and the other ferns",
+   "\\bferns?\\b|fernando",
+   "The heart of the story: loaded on the compost van by mistake. Spores under the leaves."
+  ],
+  [
+   "Moss",
+   "\\bmoss",
+   "Non-flowering, with spores."
+  ],
+  [
+   "Mushroom logs",
+   "\\bmushrooms?\\b",
+   "Fungi, not plants: where GLITCH sends the ferns."
+  ],
+  [
+   "Uncle Lim's papaya tree and its ripe papaya",
+   "\\bpapayas?\\b",
+   "His side story: the fruit holds the seeds."
+  ],
+  [
+   "Chilli plant, its flower and fruit",
+   "\\bchill?i(es)?\\b",
+   "Ride 2 is inside a chilli flower as it grows into a fruit."
+  ],
+  [
+   "Rain tree and other seedlings",
+   "\\bseedlings?\\b|rain tree",
+   "Dumped in the NOT NEEDED pile: no flowers today does not mean non-flowering."
+  ],
+  [
+   "Meadow grass trays",
+   "\\bgrass",
+   "Marked NEVER FLOWERS by mistake."
+  ],
+  [
+   "Cactus trays",
+   "\\bcactus|\\bcacti",
+   "On the rock pile for the crusher: needle-like leaves."
+  ],
+  [
+   "Ah Ma's chickens",
+   "\\bhens?\\b|\\bchickens?\\b",
+   "At her house under the slope."
+  ],
+  [
+   "Fish in the fish farms (kelongs)",
+   "\\bfish\\b|\\bkelongs?\\b",
+   "The families' livelihood, threatened by the mud."
+  ]
+ ],
+ "places": [
+  "Pulau Ubin: the bumboat jetty, the kampong houses with zinc roofs, the fish farms off the shore",
+  "The volunteer nursery and hut",
+  "The bare, burnt slope above the kampong, with Ah Ma's house under it",
+  "The forest track (the van chase)",
+  "The stream and pond at the foot of the hill; the meadow",
+  "The rock pile and crusher",
+  "Ride 1: under a fern leaf, among the spore bags (SET_FernUnder, already built)",
+  "Ride 2: inside a chilli flower (SET_ChilliFlower, already built)"
+ ],
+ "flat": "Flat overlays: the clock cards (STORM AT 5:00 P.M.), the pick board, word cards, GLITCH's RULE headers and log cards, the orange ?, the score bar, the MISSION COMPLETE stamp.",
+ "md_title": "Adventure S1 EP3 outdoor \"The Pulau Ubin Rescue\""
+}

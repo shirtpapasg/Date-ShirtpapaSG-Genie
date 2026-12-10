@@ -1,4 +1,4 @@
-# Adventure S1 EP4 "The Kranji Flood Rescue": the script by character (10 Dec 2026, from script v1; no line changed)
+# Adventure S1 EP4 "The Kranji Flood Rescue": the script by character (10 Dec 2026; no line changed)
 
 
 ## Momo (animal): 22 lines, 229 words
