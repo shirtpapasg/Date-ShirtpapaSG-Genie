@@ -205,3 +205,5 @@ the face sticker and make the characters blink when moving" (a STANDING rule: ev
   half, closed, closed, half (4 frames at 24 per second) once every BLINK_EVERY frames.
 - A game blinks the same way by swapping the face picture; the baked `*_game_ready.glb` files hold open eyes only.
 - Momo and Basil: face pictures for blinking not made yet; make them with FACE_SET before their next moving clip.
+
+Clip checked: 84 of 84 frames, 7.0 s, no frozen stretches; blink on frames 30 to 33 (half, closed, closed, half). Seen in the frames: a small dark patch under his body near a hind foot at the moment the hind legs push; not yet investigated. Awaiting her verdict.
