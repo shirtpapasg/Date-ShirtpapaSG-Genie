@@ -152,3 +152,21 @@ Teacher painted two darker grey spots on Pip's face in Blender and sent a SCREEN
   under the nose, because the eye line moved down 57 mm).
 - Current Pip: `../Pip_game_v8_faced.blend`, `../Pip_game_v8_face.json`; `Pip_game_ready.glb` re-made. Picture
   `../Pip_v8_eyes_on_your_spots.jpg`. Awaiting her verdict. Chin volume still unapproved and not in v8.
+
+### Pip v9: eyes on the teacher's cyan circles, then 15% smaller (10 Dec 2026)
+
+Teacher drew two cyan circles on my own v8 front render (`../Pip_eye_circles_from_teacher.png`), then: "make the eyes
+15% smaller". She also re-sent the earlier grey-spot screenshot (byte-identical to `../Pip_eye_spots_from_teacher.webp`);
+the cyan circles are the later instruction and are what v9 follows.
+
+- Circles lined up with my render by head height and ear span (scale 1.3474), traced through the render's known camera
+  with `../game_cast_render_pixels.py` onto the model: eyes 265 mm apart (v8 296), 53 mm above the nose centre (v8 26),
+  120 mm across. The circles' middle sat 7.9 mm off the nose line; I centred the pair on the nose.
+- 15% smaller: `EYE_DIAM` 0.455 -> 0.387 (about 102 mm across). Measured in the same front render: eye 53 px -> 45 px
+  wide; eye centre (422.0, 340.2) against her circle (422.2, 343.1).
+- Commands: `game_pip_eyes.py pipeyes/Pip_noline.blend buddies/tpose/Pip_eye_marks_v9_from_circles.json PREP FACE.json`,
+  then `SHOW=mouths CHEEK=0 EYE_U=0.5 EYE_V=0.0 EYE_DIAM=0.387 DEFAULT_BROW= MOUTH_SCALE=0.62 MOUTH_DV=-0.164
+  LINE_RGB=46,42,58 buddy_face_stick.py Pip PREP FACE.json buddies/ref_eyes/pip_eye_sheet.jpg OUT 32`.
+- Current Pip: `../Pip_game_v9_faced.blend`, `../Pip_game_v9_face.json`; `Pip_game_ready.glb` re-made from v9. Picture
+  `../Pip_v9_eyes_on_your_circles.jpg`. Awaiting her verdict. Chin volume still unapproved, not in v9. The four-legged
+  bound has not been re-made with the v9 face yet.
