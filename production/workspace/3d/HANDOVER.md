@@ -186,3 +186,11 @@ The teacher said "yes" to drafting the nine unwritten episodes. Drafts are appen
 under a heading "DRAFT for the teacher's review". NOT accepted yet. Their science lines are not from the Explained
 plan (none exists for them here) and need her check. The crisis map PDF still says "still to be written": change it
 only when she accepts the drafts.
+
+## Standing rule from the teacher (10 Dec 2026): massive stakes
+
+Teacher on the finale drafts: "similar to the previous crisis map, the 'outcome' and 'consequences' are not massive
+enough that threatens the people's live hood or might result in death. This will make the show a bit 'lame'".
+Rule: in every episode the outcome threatens people's lives or their livelihood, against a clock, and the breakdown
+has an "If the buddies fail" line. Applied to the nine drafts (draft 2). The 49 accepted episodes have NOT had this
+pass yet: asked whether she wants it.
