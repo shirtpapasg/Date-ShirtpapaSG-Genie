@@ -220,3 +220,15 @@ Teacher: "yes, fix the dark patch", then with a side picture: "take note the tai
   is now keyframed). Pip `"tail_push": 0.18` -> join 330 to 379 mm wide, 0 inside-facing tail pixels, tail to head gap
   314 mm, tail lowest point 219 mm above the ground. Tool prints a `TAIL JOIN` line on every build.
 - Rule for Momo and Basil: read the TAIL JOIN line before rendering any four-legged or lifted-tail clip.
+
+Clip with the joined tail checked: 84 frames, 7.0 s, no frozen stretches; sent. Awaiting her verdict.
+
+### Uncle Lim in 3D: asked for, priced, waiting for the OK (10 Dec 2026)
+
+Teacher: "i need you to render uncle lim now", "make sure uncle lim can cycle, stand, raise hand, turn head and do basic
+movements and even run pose." Her paintings: `../../../explained2/characters/teacher_uncle_lim_2026-11-27/` (read-only,
+the Explained session's folder); outfit = long green trousers (explained2/p4ep01v2/STATE.md). Plan quoted to her:
+front + back T-pose pictures from `lim_standing_trousers.jpg` and `lim_ride_back.jpg` (3 credits), multi-image model
+with skeleton (35), then poses, bicycle and cycling made here (no ready-made cycling action in the library; only
+"bicycle_crunch"). Helmet, glasses and painted face kept on the model; blink added over the eyes afterwards.
+NOTHING SPENT: the question "Shall I spend 3 credits ..." is unanswered. Balance 830.5.
