@@ -324,3 +324,24 @@ bones drawn as big shapes in front of the body, so only a skeleton is seen (same
 behind the body, parts named NAME_Body / NAME_Tail / NAME_Skeleton, pictures packed, camera and lamp removed. Then render
 the tidied file once as proof that the whole model is in it. The repo keeps the untidied working file (scripts need the
 object name `Body`).
+
+## Momo v11: the teacher's own file, with the back patch rebuilt and the right paw fixed (10 Dec 2026)
+
+The teacher smoothed and coloured the white mouth area herself in `Momo_v9_whole_model.blend` and sent it back
+("help me smoothen the back area", then "fix the right paw"). **`Momo_game_v11_from_teacher.blend` is now the current
+Momo**; it contains her edits. Objects are `Momo_Body`, `Momo_Tail`, `Momo_Skeleton` (the sticker script expects `Body`:
+rename a working copy before running it, and keep `Momo_game_v5_face.json` as the frame).
+- Back: the crumple was the tail stump left by `game_tail_centre.py`. `game_rebuild_patch.py IN OUT` (`RADIUS=0.17`,
+  `EDGE=0.03`): 287 faces within 170 mm of the patch centre removed, the hole (a simple ring of 41 edges) filled with a
+  fan, divided to 667 faces / 314 points, relaxed and laid onto the shape of her other side. In the area: 95% of folds
+  under 46 -> 23 degrees, needle-thin faces 53 -> 7. The new skin has one flat fur colour (no stripes there).
+  `RADIUS=0.23` was tried and left more dents; not used. The tail was pushed 20 mm further into her back to hide its rim.
+  A small rough spot remains where the tail meets the body.
+  Lessons: BMVert objects cannot be trusted as dictionary keys across bmesh operators (identify points by position);
+  `bmesh.ops.triangle_fill` did not fill this ring, a hand-built fan did; mesh edge lengths are in centimetres here
+  (object scale 0.01); `game_smooth_stump.py` (relaxing without rebuilding) did NOT work and is kept only as a record.
+- Right paw: it had a row of small extra lumps under the toes (38 folds over 60 degrees; left paw 16).
+  `game_mirror_paw.py IN OUT Right`: 1,002 points moved onto the mirrored left paw (centres lined up; largest move 34 mm),
+  then folds sharper than 55 degrees ironed. Folds over 60 degrees: 38 -> 0; sharpest 99 -> 55. Picture
+  `Momo_right_paw_before_after.jpg`.
+- Still open on Momo: pupil position (needs the eyes redrawn, awaiting OK); stripes on the rebuilt back patch.
