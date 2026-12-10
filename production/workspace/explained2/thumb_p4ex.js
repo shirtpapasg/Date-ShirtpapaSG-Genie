@@ -400,6 +400,51 @@ const P4 = {
     cuts: { dish: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#FFF7E6"/>' + TF(300, 0, 1, dishTop601(1, { grams: 4, r: 110, R: 300, threads: 1 })) + T(860, 60, '?', 360, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
     layers: [{ cut: 'dish', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
     words: W2('MOULD', 'NEED FOOD?', { y1: 140, s1: 140, y2: 268, s2: 140 }) },
+  // P6 EP5 added 10 Dec (the new Explained P6 EP5, respiration: energy from food, oxygen, carbon dioxide; chip 'P6'): Momo big and surprised
+  // (momo_v2_surprised: her plain painting, no items), a saturated ORANGE burst (the P6-new README rotation), PLANTS SLEEP? (the question,
+  // never the answer: no sparks, no starch shown), the subject: the potted plant tucked in its little blanket with the GOODNIGHT, PLANT note,
+  // under a night sky with the Moon and stars, and a big ? (p6ep05ex/p6e05art.js)
+  p6ep05ex: { buddy: 'momo_v2_surprised', chip: 'P6',
+    bg: { c: ['#FFEBD6', '#FF7A00', '#6A2A00'], at: [860, 430], rays: .22 },
+    cuts: { plant: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#1A2350"/>' + stars605(-400, -300, 1400, 360, 22, 0, 5) + moon605(560, -170, 60) + '<rect x="-430" y="170" width="1460" height="160" fill="#C98A50"/><path d="M-430 170 H1030" stroke="#8A5A30" stroke-width="10"/>' + TF(250, 230, 1.05, potPlant605(0, { blanket: 1, note: 1, dark: .2 })) + T(860, 60, '?', 360, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'plant', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('PLANTS', 'SLEEP?', { y1: 140, s1: 140, y2: 268, s2: 172 }) },
+  // P6 EP4 added 10 Dec (the new Explained P6 EP4, starch and the iodine test: blue-black, light; chip 'P6'): Pip big and surprised (his
+  // plain painting, no items), a saturated LIME GREEN burst (the script; P6 EP3 before it is Basil on hot pink), WHICH PART? (the question,
+  // never the answer: no blue-black shown), the subject: the leaf with Pip's black paper sunhat clipped over its middle and a dropper of
+  // brown iodine solution above it, on a sunny cream panel, and a big ? (p6ep04ex/p6e04art.js)
+  p6ep04ex: { buddy: 'pip', chip: 'P6',
+    bg: { c: ['#F2FFD6', '#7ED321', '#2E5A00'], at: [860, 430], rays: .22 },
+    cuts: { leaf: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#FFF6C8"/>' + TF(250, 90, 1, leaf604(0, { L: 640, band: 1 })) + TF(590, -120, .62, dropper604(0, { drop: .3 }), 18) + T(860, 60, '?', 360, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'leaf', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('WHICH', 'PART?', { y1: 140, s1: 140, y2: 268, s2: 172 }) },
+  // P5 EP26 added 10 Dec (the new Explained P5 EP26, bulbs in series and parallel: dimmer, separate paths; chip 'P5'): Pip big and surprised
+  // (his plain painting, no items), a saturated CRIMSON RED burst, WHY SO DIM? (the question, never the answer: no parallel circuit shown),
+  // the subject: the class's two-bulb series circuit, both bulbs dim, with Pip's loose third lamp beside it, on a cream panel, and a big ?
+  // (p5ep26ex/p5e26art.js)
+  p5ep26ex: { buddy: 'pip', chip: 'P5',
+    bg: { c: ['#FFE0E4', '#E8203A', '#5A0012'], at: [860, 430], rays: .22 },
+    cuts: { dim: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#FFF7E6"/>' + TF(240, 10, .72, seriesBoard526(0, { n: 2 })) + TF(700, 250, 1.5, lampLoose526(0, {})) + T(900, 60, '?', 360, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'dim', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('WHY SO', 'DIM?', { y1: 140, s1: 140, y2: 268, s2: 172 }) },
+  // P5 EP27 added 10 Dec (the new Explained P5 EP27, one bulb out: series, parallel, household circuits; chip 'P5'): Momo big and surprised
+  // (momo_v2_surprised: her plain painting, no items), a saturated ELECTRIC BLUE burst (P5 EP26 before it is Pip on crimson), WHOLE FLAT
+  // DARK? (the question, never the answer: no wiring shown), the subject: the HDB flat cut-away at night, its kitchen bulb out and the other
+  // rooms lit, on a night panel, and a big ? (p5ep27ex/p5e27art.js)
+  p5ep27ex: { buddy: 'momo_v2_surprised', chip: 'P5',
+    bg: { c: ['#DDEBFF', '#1E7BFF', '#062A6A'], at: [860, 430], rays: .22 },
+    cuts: { flat: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#141C40"/>' + TF(250, 20, .82, flat527(0, { rooms: { k: 0, l: 1, b: 1 }, fridge: 1, fusedK: 1 })) + T(900, 60, '?', 360, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'flat', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('WHOLE FLAT', 'DARK?', { y1: 140, s1: 120, y2: 268, s2: 172 }) },
+  // P5 EP25 added 10 Dec (the new Explained P5 EP25, batteries in series: terminals, brightness; chip 'P5'): Basil big and surprised
+  // (basil_v2_surprised: his plain painting, no items), a saturated ELECTRIC PURPLE burst (P5 EP24 before it is Momo on teal, EP26 after
+  // it Pip on crimson), WHY TWO BATTERIES? (the question, never the answer: the torch dark, no bulb brightness shown), the subject: the
+  // pasar malam toy fan and Momo's torch (off) on a cream panel, and a big ? (p5ep25ex/p5e25art.js)
+  p5ep25ex: { buddy: 'basil_v2_surprised', chip: 'P5',
+    bg: { c: ['#F0E2FF', '#8E2BFF', '#2E0A5A'], at: [860, 430], rays: .22 },
+    cuts: { fan: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#FFF7E6"/>' + TF(20, 300, .78, fan525(0, {})) + TF(480, 170, .62, torch525(0, {})) + T(880, 60, '?', 360, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'fan', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('WHY TWO', 'BATTERIES?', { y1: 140, s1: 140, y2: 268, s2: 140 }) },
 };
 const OUT = (ep) => `${ep}/thumb_buddy.jpg`, OLD = (ep) => `${ep}/thumb_ex.jpg`;
 // register each entry with thumb_v2.js under its folder name
