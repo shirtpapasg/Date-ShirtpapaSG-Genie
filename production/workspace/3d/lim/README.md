@@ -22,3 +22,7 @@ Outfit: long green trousers (explained2/p4ep01v2/STATE.md).
 Stand, raise hand, turn head, run pose by posing the skeleton; bicycle built in Blender with turning wheels and
 pedals; cycling animated here (the action library has no cycling). Helmet, glasses and cup added as separate parts.
 Blink over his eyes in every moving clip (standing rule).
+
+## 3D model job (35 credits, approved "yes." 10 Dec 2026, submitted ONCE)
+
+Higgsfield job `fc3db80a-806a-4bc4-8ba9-9ff3e6d37d8d`, model meshy_multi_image_to_3d, t-pose, rigging on, textured, 30000 polygons, from the two v1 pictures. Do not resubmit; check with jobs_wait.
