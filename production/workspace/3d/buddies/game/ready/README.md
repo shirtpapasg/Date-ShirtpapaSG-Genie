@@ -20,3 +20,14 @@ Teacher, 10 Dec 2026: "can start using the pet buddies already". These are the c
   eyes redrawn, awaiting OK); Basil: green trace on the lower lip, pupil 0.233 against 0.196 inward, no pink cheeks.
 - Not yet done with them: ready-made actions (Higgsfield, 8 credits each, needs the teacher's OK), a walk-around game
   test, the EP2 cold open re-render with these models.
+
+## Actions
+
+- `Casual_Walk_action.blend`: Higgsfield action library id 30 "Casual_Walk", made from Momo's own body with `3d_rigging`
+  (8 credits, 10 Dec 2026, job `2a8fda8f-1b4e-44f6-8441-5002288f2916`). The file holds only the action. The service's
+  skeleton has the same 24 bone names as the buddies' and rest directions within 4 degrees, so the action goes straight
+  onto a buddy's own skeleton: `../game_apply_action.py BUDDY.blend Casual_Walk_action.blend OUT.blend [tail sway degrees]`.
+  Measured on Momo: frames 1 to 101 at 24 per second (4.17 s), on the spot, about seven steps, hips bob 16 mm, lowest
+  point within 15 mm of the ground, first and last pose differ by under 6 mm. Importing the service's GLB directly into
+  a full buddy file crashed Blender (exit 139); import it in an empty file, keep the action, then append it.
+  The teacher has not yet seen the walk.
