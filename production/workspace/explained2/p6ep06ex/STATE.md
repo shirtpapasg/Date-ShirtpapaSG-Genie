@@ -181,3 +181,4 @@ TheOneApp changed. Not committed (the parent commits).
 ## Rendered and uploaded (10 Dec 2026)
 - Render: 60/1 fps, 18217 frames, 5:04; 0 decode errors; -16.1 LUFS, peak -3.8 dBFS; hold_check 0 holds over 10 s (longest 9.5 s at 117.0); end card P6 EP6 with like-and-subscribe.
 - YouTube: C2w7Iuw5Zqc, private until 2026-12-16T10:00Z (6 pm SGT); P6 playlist pos 17 and main Explained pos 148, after P6 EP5 r0ivBhoD5qA.
+- App PR: #355, draft (branch explained-p6-ep06-kinetic-energy; merge only after the video is public, 2026-12-16 10:00 UTC).

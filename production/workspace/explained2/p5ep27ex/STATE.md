@@ -224,3 +224,4 @@ rendered, 69 staged shots, 2 camera moves.
 ## Rendered and uploaded (10 Dec 2026)
 - Render: 60/1 fps, 18641 frames; 0 decode errors; -16.1 LUFS, peak -1.7 dBFS; hold_check 0 holds over 10 s (longest 7.5 s); like-and-subscribe end.
 - YouTube: rEVlk_AuaHs, private until 2026-12-25T00:00Z (8 am SGT); P5 playlist pos 34 and main Explained pos 145, after P5 EP26 Jpw_uX2DzsM.
+- App PR: #361, draft (branch explained-p5-ep27-one-bulb-out; merge only after the video is public, 2026-12-25 00:00 UTC).

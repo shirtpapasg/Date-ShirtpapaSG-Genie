@@ -189,3 +189,4 @@ Built, checkpoint before the render; not rendered, not uploaded. TheOneApp not t
 - Release plan (teacher 10 Dec, two a day): P5 EP21 2026-12-22T00:00Z, P5 EP22 2026-12-22T10:00Z, so **EP23 publishAt 2026-12-23T00:00:00Z** (8 am SGT). Playlists `after` = EP21 syivgYPHQvc (EP22 will also go after EP21, landing just before EP23).
 - Uploaded **GGdxpg2kZfg** (private, scheduled 2026-12-23T00:00:00Z, madeForKids true), buddy thumbnail set; PLNNQRWTNOoB8 at 29, PLPfEuT7l4KjI at 140.
 - TheOneApp app PR: not yet (goes after the P5 EP22 app entry; needs the Heart clips listed above).
+- App PR: #357, draft (branch explained-p5-ep23-conductors-insulators; merge only after the video is public, 2026-12-23 00:00 UTC).

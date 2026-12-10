@@ -165,3 +165,4 @@ Then `qa/hold_check.py` and `qa/camera_motion_check.py` on the video before any 
 - Release (teacher 10 Dec, two a day): **publishAt 2026-12-22T10:00:00Z** (6 pm SGT), after EP21 syivgYPHQvc (22 Dec 00:00Z), before EP23 GGdxpg2kZfg (23 Dec 00:00Z).
 - Uploaded **6dOsLt0GiT4** (private, scheduled, madeForKids true), buddy thumbnail set; PLNNQRWTNOoB8 at 29 and PLPfEuT7l4KjI at 140 (between EP21 and EP23).
 - TheOneApp app PR: not yet (data in `app_entry.js`; Heart clips needed as listed above).
+- App PR: #356, draft (branch explained-p5-ep22-closed-circuits; merge only after the video is public, 2026-12-22 10:00 UTC).

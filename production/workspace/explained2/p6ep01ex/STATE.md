@@ -197,3 +197,4 @@ length 5:05 (304.81 s; the script estimated 4:41 before the key-word pop holds a
 - Uploaded **S2IGLHhA-sE**, private, scheduled **2026-12-11T10:00:00Z** (6 pm SGT, two-a-day plan), Made for Kids, buddy thumbnail set.
 - Playlists: PLLx5_NpB1UMI at 12 (right after the last old film XCH2yc8W2cQ, before P6 EP2 EH0eR7rRxb4); PLPfEuT7l4KjI at 143 (after P5 EP24 UB1NuVuhOGs, before P6 EP2). The old film wPL3zDC7OF8 untouched (app-only `was`). No "NEW VERSION" line (needs the teacher's OK).
 - TheOneApp app PR: not yet.
+- App PR: #350, draft (branch explained-p6-ep01-energy-for-life; merge only after the video is public, 2026-12-11 10:00 UTC).

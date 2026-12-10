@@ -199,3 +199,4 @@ rendered, 68 staged shots, 2 camera moves.
 - QA: hold_check --max 10: holds over 10 s 0 (longest 9.0 s at 181.0). Contact sheet and last frame (like-and-subscribe end) looked at.
 - Uploaded **UB1NuVuhOGs**, private, scheduled **2026-12-23T10:00:00Z** (6 pm SGT, two-a-day plan), Made for Kids, buddy thumbnail set; PLNNQRWTNOoB8 at 31 and PLPfEuT7l4KjI at 142, both right after P5 EP23 GGdxpg2kZfg.
 - TheOneApp app PR: not yet.
+- App PR: #358, draft (branch explained-p5-ep24-circuit-diagrams; merge only after the video is public, 2026-12-23 10:00 UTC).

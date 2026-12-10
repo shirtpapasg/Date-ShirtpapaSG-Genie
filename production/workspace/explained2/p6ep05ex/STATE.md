@@ -162,3 +162,4 @@ TheOneApp changed. Not committed (the parent commits).
 ## Rendered and uploaded (10 Dec 2026)
 - Render: 60/1 fps, 19011 frames, 5:17; 0 decode errors; peak -3.8 dBFS; hold_check 0 holds over 10 s (longest 9.5 s at 167.75); end card P6 EP5 with like-and-subscribe.
 - YouTube: r0ivBhoD5qA, private until 2026-12-15T10:00Z (6 pm SGT); P6 playlist pos 16 and main Explained pos 147, after P6 EP4 GJVrXZWW0nc.
+- App PR: #354, draft (branch explained-p6-ep05-respiration; merge only after the video is public, 2026-12-15 10:00 UTC).

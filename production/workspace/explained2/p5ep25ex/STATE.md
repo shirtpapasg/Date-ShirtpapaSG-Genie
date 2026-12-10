@@ -216,3 +216,4 @@ rendered, 69 staged shots, 2 camera moves.
 ## Uploaded (10 Dec 2026)
 - Hold-fixed render (night-blue flat-end shot): 60/1 fps, 18594 frames; 0 holds over 10 s (longest 8.75 s); 0 decode errors; -16.1 LUFS.
 - YouTube: ZW4MNC2Xu6A, private until 2026-12-24T00:00Z (8 am SGT); P5 playlist pos 32 and main Explained pos 143, after P5 EP24 UB1NuVuhOGs, before P5 EP26 Jpw_uX2DzsM.
+- App PR: #359, draft (branch explained-p5-ep25-batteries-in-series; merge only after the video is public, 2026-12-24 00:00 UTC).

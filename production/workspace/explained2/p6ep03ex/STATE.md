@@ -164,3 +164,4 @@ changed. Not committed (the parent commits).
 - QA: hold_check --max 10: holds over 10 s 0 (longest 9.75 s at 144.0). Contact sheet and last frame (like-and-subscribe end, P6 EP3 chip) looked at.
 - Uploaded **h5en7WMx7sk**, private, scheduled **2026-12-13T10:00:00Z** (6 pm SGT), Made for Kids, buddy thumbnail set; PLLx5_NpB1UMI at 13 and PLPfEuT7l4KjI at 144, both right after P6 EP2 EH0eR7rRxb4. The old film iOs97wrKzxY untouched (app-only `was`).
 - TheOneApp app PR: not yet.
+- App PR: #352, draft (branch explained-p6-ep03-photosynthesis; merge only after the video is public, 2026-12-13 10:00 UTC).

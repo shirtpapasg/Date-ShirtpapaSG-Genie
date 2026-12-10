@@ -174,3 +174,4 @@ no git commit (the parent commits).
 - Uploaded **EH0eR7rRxb4**, private, scheduled **2026-12-12T10:00:00Z** (6 pm SGT, the teacher's two-a-day plan of 10 Dec), Made for Kids, buddy thumbnail set.
 - Playlists: 'TheOneApp, Explained · Primary 6' PLLx5_NpB1UMI at 12 (right after the last old film XCH2yc8W2cQ; the 12 old films untouched); 'TheOneApp, Explained' PLPfEuT7l4KjI at 142 (after P5 EP23 GGdxpg2kZfg).
 - The old film OkNtVW2CH1A is untouched (app-only `was`). TheOneApp app PR: not yet.
+- App PR: #351, draft (branch explained-p6-ep02-sun-primary-source; merge only after the video is public, 2026-12-12 10:00 UTC).
