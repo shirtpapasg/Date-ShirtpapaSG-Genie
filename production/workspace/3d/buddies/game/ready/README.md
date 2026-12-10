@@ -4,7 +4,7 @@ Teacher, 10 Dec 2026: "can start using the pet buddies already". These are the c
 
 | Buddy | Working file (Blender, face as stickers) | Game file (GLB, face baked into the skin picture) |
 |---|---|---|
-| Pip | `../Pip_game_v6_faced.blend` | `Pip_game_ready.glb` |
+| Pip | `../Pip_game_v7_faced.blend` | `Pip_game_ready.glb` |
 | Momo | `../Momo_game_v12.blend` | `Momo_game_ready.glb` |
 | Basil | `../Basil_game_v6_tail_faced.blend` | `Basil_game_ready.glb` |
 
@@ -120,3 +120,14 @@ side-to-side turn applied on top of it (the old sway overwrote the lift). Measur
 3 mm, lift 60 = 478 mm, lift 85 = 515 mm, lift 105 = 498 mm. Chosen: 60 (tail stands up behind him and curls, as in the
 teacher's drawing; lowest point 299 mm above the ground). The tool now prints this gap for every four-legged walk.
 Picture `walks/Pip_tail_lifted.jpg`. Momo's four-legged walk was not re-made with the new tail code yet.
+
+### Pip v7: mouth added (10 Dec 2026)
+
+Teacher, asking for Pip's file: "i want the mouth to be in too". Rebuilt from `../Pip_game_v5.blend` with
+`../game_pip_eyes.py` (same eye marks as v6) and then `SHOW=mouths CHEEK=0 EYE_U=0.5 EYE_V=0.0 EYE_DIAM=0.361
+DEFAULT_BROW= MOUTH_SCALE=0.62 MOUTH_DV=-0.11 LINE_RGB=46,42,58 python3 -I buddy_face_stick.py Pip PREP.blend FACE.json
+buddies/ref_eyes/pip_eye_sheet.jpg OUT 32`. His nose is 0.27 D below the eye line, so the mouth's stem starts 0.33 D
+below it (`MOUTH_DV=-0.11` against the default 0.44); the six mouth shapes are 0.62 of Momo's size. The saved file shows
+open eyes and the smile, with no eyebrows (the thick black eyebrows in the mouth test tiles are only in those tiles).
+Current Pip: `../Pip_game_v7_faced.blend`, `../Pip_game_v7_face.json`, `../Pip_mouth_stickers.png`; `Pip_game_ready.glb`
+re-made from v7. Her marks for his eyes are still awaited; the chin volume is still unapproved and not in v7.
