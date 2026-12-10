@@ -445,6 +445,15 @@ const P4 = {
     cuts: { fan: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#FFF7E6"/>' + TF(20, 300, .78, fan525(0, {})) + TF(480, 170, .62, torch525(0, {})) + T(880, 60, '?', 360, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
     layers: [{ cut: 'fan', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
     words: W2('WHY TWO', 'BATTERIES?', { y1: 140, s1: 140, y2: 268, s2: 140 }) },
+  // P6 EP6 added 10 Dec (the new Explained P6 EP6, kinetic energy: speed, mass; chip 'P6'): Basil big and surprised (basil_v2_surprised:
+  // his plain painting, no items), a saturated GRAPE PURPLE burst (the script; P6 EP5 before it is Momo on orange), WHICH HAS MORE? (the
+  // question, never the answer: neither cup knocked over), the subject: Basil's book-stack ramp with the full and the empty truck rolling
+  // down side by side towards their paper cups, on a cream void-deck panel, and a big ? (p6ep06ex/p6e06art.js)
+  p6ep06ex: { buddy: 'basil_v2_surprised', chip: 'P6',
+    bg: { c: ['#F3E0FF', '#9B1FE8', '#33064F'], at: [860, 430], rays: .22 },
+    cuts: { ramp: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#FFF7E6"/><rect x="-430" y="170" width="1460" height="160" fill="#E8DCC8"/>' + TF(-690, -972, 1.2, rampSet606(0, { go: -.8, gate: 1 })) + T(930, 20, '?', 360, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'ramp', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('WHICH HAS', 'MORE?', { y1: 140, s1: 120, y2: 268, s2: 172 }) },
 };
 const OUT = (ep) => `${ep}/thumb_buddy.jpg`, OLD = (ep) => `${ep}/thumb_ex.jpg`;
 // register each entry with thumb_v2.js under its folder name
