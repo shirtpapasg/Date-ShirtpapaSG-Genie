@@ -3,3 +3,18 @@
 Teacher, 10 Dec 2026: "start the character views of glitch and then 3D model". Her paintings (read-only): `../../explained2/characters/teacher_ep02_2026-11-27/glitch_base.jpg` and `glitch_arms_four.jpg` (uploaded as media `ba3475e9-...` and `4932f308-...`).
 
 Front view v1 `views/Glitch_front_v1.png`, job `7182bb81-c6c5-46b3-b986-10db5366694d`, 1.5 credits: screen blank as asked, but still in the three-quarter pose with one arm raised. NOT usable as a front view. Plan for the redo: start from the fourth figure of `glitch_arms_four.jpg`, which is already a straight front view with both arms hanging. Asked the teacher before resubmitting.
+
+## Views v2 (teacher: "yes" to 4.5 credits, 10 Dec 2026; each job submitted once)
+
+Reference for the pose: the fourth robot of `glitch_arms_four.jpg`, cut out as `views/teacher_front_pose_crop.png`
+(straight on, both arms down), media `0dae45f4-...`.
+- Front `views/Glitch_front_v2.png`, job `d1b2be24-c749-40bb-87d9-613fb8e036d6`: straight on, blank screen.
+  Measured: left and right halves have the same area (ratio 1.002), mirror match 0.976.
+- Back `views/Glitch_back_v1.png`, job `e6127985-10e3-4ef5-8b06-1c431f302201`, drawn from the front job. The back is
+  NEW (never painted by the teacher): a plain service panel with four screws and vent slots.
+- Side `views/Glitch_side_v1.png`, job `70684f75-bdaf-4473-890a-604d4d03d263`: the arm hangs straight down, so nothing
+  points at the viewer.
+- Sizes: front 740 x 891 px, back 740 x 892, side 491 x 909 (side 18 px taller: its wheel sits lower).
+- Sheet `views/Glitch_front_side_back_v1.jpg`. GLITCH views have cost 6 credits in all (1.5 wasted on front v1).
+- Next: 3D model. He has wheels on struts and no legs, so the automatic human skeleton does not suit him; plan is a
+  model WITHOUT the automatic skeleton, with wheels, arms and antenna rigged here. Ask before spending.
