@@ -53,6 +53,43 @@ if os.environ.get("PUPIL_TARGET"):
         cells[ci] = c
     E1 = _eyes(cells[0], _bg(cells[0]), None, 0.09, 0.22, 4); ed1 = np.mean([e["eye_d"] for e in E1])
     print("EYE SHEET after:  iris/eye %.3f, pupil/eye %.3f (targets %.3f and %.3f) | pupil inward %.3f of the eye width" % (np.mean([e["iris_d"] for e in E1]) / ed1, np.mean([e["pupil_d"] for e in E1]) / ed1, IT, PT, np.mean([(E1[0]["pupil_c"][0] - E1[0]["eye_c"][0]) / E1[0]["eye_w"], -(E1[1]["pupil_c"][0] - E1[1]["eye_c"][0]) / E1[1]["eye_w"]])))
+if os.environ.get("DISC_TARGET"):
+    # Put the coloured disc (iris with pupil) of each eye where it is on the teacher's turnaround sheet: DISC_TARGET =
+    # "inward,down,size" = disc centre towards the nose (share of the eye's width), down (share of its height; negative is
+    # up) and disc diameter (share of the eye's width). The move is worked out on the open eyes and the same move in
+    # pixels is applied to the other chosen cells (DISC_CELLS, default open, half, surprised, sad, determined).
+    T_IN, T_DN, T_SZ = [float(x) for x in os.environ["DISC_TARGET"].split(",")]; DCELLS = [int(x) for x in os.environ.get("DISC_CELLS", "0,1,4,5,6").split(",")]
+    def _parts(c):
+        bg_ = np.median(np.concatenate([c[:6].reshape(-1, 3), c[-6:].reshape(-1, 3)]), axis=0); solid = ndi.binary_fill_holes(np.abs(c - bg_).max(2) > 0.13); lb, n_ = ndi.label(solid); z_ = ndi.sum(solid, lb, range(1, n_ + 1)); out_ = []
+        lum_ = c.mean(2)
+        for t_ in sorted(np.argsort(z_)[-2:] + 1, key=lambda t_: ndi.center_of_mass(lb == t_)[1]):
+            whole = lb == t_; xs_ = np.where(whole.any(0))[0]; ys_ = np.where(whole.any(1))[0]; ew = xs_.max() - xs_.min() + 1; eh = ys_.max() - ys_.min() + 1
+            k_ = max(2, int(round(0.05 * ew))); core = ndi.binary_opening((lum_ < 0.62) & whole, iterations=k_); l2_, n2_ = ndi.label(core)
+            if not n2_: out_.append(None); continue
+            z2_ = ndi.sum(core, l2_, range(1, n2_ + 1)); raw = ndi.binary_fill_holes(l2_ == (1 + int(np.argmax(z2_)))); dx_ = np.where(raw.any(0))[0]; dy_ = np.where(raw.any(1))[0]
+            # the disc as a clean ellipse fitted to its box (a pixel mask has slits where a highlight touches the rim)
+            ecx, ecy = (dx_.min() + dx_.max() + 1) / 2, (dy_.min() + dy_.max() + 1) / 2; ra, rb = (dx_.max() - dx_.min() + 1) / 2 + 1, (dy_.max() - dy_.min() + 1) / 2 + 1
+            yy_, xx_ = np.mgrid[0:c.shape[0], 0:c.shape[1]]; ell = ((xx_ - ecx) / ra) ** 2 + ((yy_ - ecy) / rb) ** 2 <= 1.0
+            band = max(2, int(round(0.055 * ew))); inside = ndi.binary_erosion(whole, iterations=band) & ((lum_ > 0.80) | ell)          # inside the outline: the white of the eye and the disc, never the outline or a lid
+            disc = ell & ndi.binary_erosion(whole, iterations=band)
+            out_.append(dict(whole=whole, disc=disc, inside=inside, ec=((xs_.min() + xs_.max() + 1) / 2, (ys_.min() + ys_.max() + 1) / 2), ew=ew, eh=eh, dc=(ecx, ecy), dd=float(ra + rb - 2), full=(ra, rb)))
+        return out_
+    P0 = _parts(cells[0]); moves = []
+    for sg, e in zip((1, -1), P0):
+        cur_in = sg * (e["dc"][0] - e["ec"][0]) / e["ew"]; cur_dn = (e["dc"][1] - e["ec"][1]) / e["eh"]
+        moves.append((sg * (T_IN - cur_in) * e["ew"], (T_DN - cur_dn) * e["eh"], T_SZ * e["ew"] / e["dd"]))
+        print("EYE DISC (open, %s eye) before: %.3f of the eye width towards the nose, %.3f of its height down, size %.3f of the eye width -> move %.1f px across, %.1f px down, x%.3f" % ("left" if sg > 0 else "right", cur_in, cur_dn, e["dd"] / e["ew"], moves[-1][0], moves[-1][1], moves[-1][2]))
+    for ci in DCELLS:
+        c = cells[ci].copy(); Pp = _parts(c)
+        for (dx, dy, k), e in zip(moves, Pp):
+            if e is None or e["disc"].sum() < 0.05 * e["whole"].sum(): continue
+            cx_, cy_ = e["dc"]; off = (cy_ - (cy_ + dy) / k, cx_ - (cx_ + dx) / k)
+            m2 = ndi.affine_transform(e["disc"].astype(np.float32), (1 / k, 1 / k), offset=off, order=1) > 0.5
+            im2 = np.dstack([ndi.affine_transform(c[..., ch], (1 / k, 1 / k), offset=off, order=1, mode="nearest") for ch in range(3)])
+            c[e["disc"]] = 1.0; put = m2 & e["inside"]; c[put] = im2[put]
+        cells[ci] = c
+    P1 = _parts(cells[0])
+    for sg, e in zip((1, -1), P1): print("EYE DISC (open, %s eye) after:  %.3f towards the nose (target %.3f), %.3f down (target %.3f), size %.3f (target %.3f)" % ("left" if sg > 0 else "right", sg * (e["dc"][0] - e["ec"][0]) / e["ew"], T_IN, (e["dc"][1] - e["ec"][1]) / e["eh"], T_DN, e["dd"] / e["ew"], T_SZ))
 def cut(cell):
     bg = np.median(np.concatenate([cell[:6].reshape(-1, 3), cell[-6:].reshape(-1, 3)]), axis=0); d = np.abs(cell - bg).max(2)
     al = np.clip((d - 0.07) / 0.09, 0, 1); solid = ndi.binary_fill_holes(al > 0.6); al = np.maximum(al, solid.astype(np.float32)); return al, bg
@@ -201,10 +238,10 @@ W_, H_ = skin.image.size; spx = np.array(skin.image.pixels[:], dtype=np.float32)
 sm = (spx[..., 0] > 0.45) & (spx[..., 0] < 0.8) & (spx[..., 1] > 0.10) & (spx[..., 1] < 0.26) & (spx[..., 2] < 0.12); stripe_c = np.median(spx[sm], axis=0) if sm.any() else np.array([0.2, 0.2, 0.2])
 if os.environ.get("BROW_RGB"): stripe_c = np.array([float(x) for x in os.environ["BROW_RGB"].split(",")])
 BROW_C = tuple(int(round(float(v) * 255)) for v in stripe_c) + (255,); print("BROW colour", [round(float(v), 3) for v in stripe_c])
-MS = float(os.environ.get("MOUTH_SCALE", "1.0")); MDV = float(os.environ.get("MOUTH_DV", "0.0"))      # mouth size, and how far it moves down, for a buddy other than Momo
+MS = float(os.environ.get("MOUTH_SCALE", "1.0")); MDV = float(os.environ.get("MOUTH_DV", "0.0")); MSX = MS * float(os.environ.get("MOUTH_SX", "1.0")); MSY = MS * float(os.environ.get("MOUTH_SY", "1.0"))      # mouth size, and how far it moves down, for a buddy other than Momo
 def place(im):
-    if MS == 1.0 and MDV == 0.0: return im
-    cx, cy = X(0), Y(STEM_TOP); return im.transform(im.size, Image.AFFINE, (1 / MS, 0, cx - cx / MS, 0, 1 / MS, cy - (cy + MDV * PPD) / MS), resample=Image.BICUBIC)      # scaled about the top of the stem, then moved
+    if MSX == 1.0 and MSY == 1.0 and MDV == 0.0: return im
+    cx, cy = X(0), Y(STEM_TOP); return im.transform(im.size, Image.AFFINE, (1 / MSX, 0, cx - cx / MSX, 0, 1 / MSY, cy - (cy + MDV * PPD) / MSY), resample=Image.BICUBIC)      # scaled about the top of the stem, then moved
 mouth_layers = [lizard_mouth(k) if os.environ.get('MOUTH_STYLE') == 'lizard' else place(mouth(k)) for k in MOUTHS]; brow_layers = [brows(k, BROW_C) for k in BROWS]
 def atlas(layers, cols, name):
     A = Image.new("RGBA", (PW * cols, PH * ((len(layers) + cols - 1) // cols)), (0, 0, 0, 0)); [A.paste(s, (PW * (i % cols), PH * (i // cols))) for i, s in enumerate(layers)]; A.save(os.path.join(OUT, name)); return A

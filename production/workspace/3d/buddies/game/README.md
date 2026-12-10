@@ -266,3 +266,27 @@ Teacher: "eyes are too near to each other", then two blue dots on a front pictur
 - Nose shown enlarged (`Momo_game_v6_nose.jpg`): pink triangle with a ragged brown outline and a faint dotted line
   above it, both from the Higgsfield skin. Not yet cleaned.
 - Files: `Momo_game_v6_faced.blend` (body = v5), `Momo_eye_stickers.png`.
+
+## Momo v7: mouth to the sheet's measured size; pupil position measured but NOT yet fixed (10 Dec 2026)
+
+Teacher: "mouth too long and wide. check accurately! this is frustrating. eyes pupil positioning is also wrong."
+- `measure_mouth.py PICTURE [box]`: mouth, nose and cheeks in units of the distance between the pink cheek centres (the one
+  unit the sheet and the model share). Pink is found by hue so a cheek in shade still counts; cheeks are told from ear
+  insides by being wider than tall.
+  | | sheet | model before | model now |
+  |---|---|---|---|
+  | mouth width | 0.410 | 0.476 | 0.410 |
+  | mouth height (stem top to bottom) | 0.125 | 0.166 | 0.124 |
+  | line thickness | 0.033 | 0.033 | 0.024 |
+  | gap from nose bottom to stem top | 0.022 | 0.021 | 0.025 |
+  Settings added: `MOUTH_SX=0.861 MOUTH_SY=0.753` (with `MOUTH_DV=0.10`). The line is now thinner than the sheet's.
+  The nose on this model sits 0.045 lower than on the sheet (centre at the cheek line; sheet 0.048 above it), so the
+  mouth sits lower too, kept the sheet's distance under the nose.
+- `measure_disc_eyes.py`: where the coloured disc (iris with pupil) sits inside each eye.
+  Sheet: 0.104 of the eye's width towards the nose, 0.089 of its height UP, disc 0.834 of the eye's width.
+  Open sticker (from `momo_eye_sheet_bigger.jpg`): 0.024 towards the nose, 0.049 up, 0.862.
+- `DISC_TARGET=in,down,size` in `buddy_face_stick.py` tries to move the disc inside the sticker. TWO attempts FAILED
+  (white streaks, damaged outline): the eye sheet is only about 109 px per eye, too small for cutting and moving parts.
+  Not used. The stickers in v7 are the undamaged ones. Proposed instead: redraw the eyes cleanly at high resolution from
+  the sheet's measurements (needs the teacher's OK, it is a redraw of her eye art).
+- Files: `Momo_game_v7_faced.blend`, `Momo_mouth_stickers.png`, `Momo_game_v7_mouth.jpg`, `Momo_sheet_eye_disc.json`.
