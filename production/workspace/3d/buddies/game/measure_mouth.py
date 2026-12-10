@@ -8,7 +8,7 @@ def mouth(a, box=None):
     x0, y0, x1, y1 = box or (0, 0, a.shape[1], a.shape[0]); f = a[y0:y1, x0:x1, :3]; r, g, b = f[..., 0], f[..., 1], f[..., 2]; lum = f.mean(2)
     pk = (r > 0.55) & (r - g > 0.18) & (b - g > 0.03) & (b > 0.35); pk = ndi.binary_opening(pk, iterations=3); lab, n = ndi.label(pk); sz = ndi.sum(pk, lab, range(1, n + 1))
     bl = [(ndi.center_of_mass(lab == t)[::-1], sz[t - 1], ndi.find_objects((lab == t).astype(int))[0]) for t in np.argsort(sz)[-8:] + 1]
-    bl = [q for q in bl if (q[2][1].stop - q[2][1].start) > 1.15 * (q[2][0].stop - q[2][0].start)]          # cheeks are wider than tall; ear insides are not
+    bl = [q for q in bl if (q[2][1].stop - q[2][1].start) > 0.88 * (q[2][0].stop - q[2][0].start)]          # cheeks are round or wider than tall; ear insides are much taller than wide
     best = None                                                       # the pair of blobs of similar size at the same height, furthest apart
     for i in range(len(bl)):
         for j in range(len(bl)):

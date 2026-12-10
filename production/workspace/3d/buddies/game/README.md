@@ -290,3 +290,28 @@ Teacher: "mouth too long and wide. check accurately! this is frustrating. eyes p
   Not used. The stickers in v7 are the undamaged ones. Proposed instead: redraw the eyes cleanly at high resolution from
   the sheet's measurements (needs the teacher's OK, it is a redraw of her eye art).
 - Files: `Momo_game_v7_faced.blend`, `Momo_mouth_stickers.png`, `Momo_game_v7_mouth.jpg`, `Momo_sheet_eye_disc.json`.
+
+## Momo v9: eyes, cheeks and mouth on the teacher's blue, yellow and green circles; nose repainted (10 Dec 2026)
+
+Teacher's picture `Momo_marks_from_teacher_blue_green.webp` (arrived as a file, measured pixel by pixel): "relocate the eyes
+to the blue circle. the mouth curl follow circumference of the green circles", "yellow will be the pink cheeks", "ignore
+the yellow line". Unit below: the OLD cheek spacing (238.8 px in her picture; 1.58 D on the model). The face frame stays
+`Momo_game_v5_face.json` and must NOT be re-measured (it was derived from the old cheeks).
+| mark | measured in her picture | on the model (D) |
+|---|---|---|
+| blue (eyes) | 154.4 px apart, 75 px across, 52.2 px above the old cheek line | 0.511 out, 0.099 below the eye line, 0.496 across |
+| yellow (cheeks) | 246.1 px apart, 51 px round, 2.9 px below the old cheek line | 0.814 out, 0.463 below the eye line, 0.337 round |
+| green (mouth) | two circles 46 px across, centres 52 px apart, 15.4 px below the old cheek line | radius 0.152, centres 0.172 out, 0.546 below |
+- `game_momo_cheeks.py` (`CHEEKS=0.814,0.463,0.337`), `game_momo_nose.py` (`NOSE=0.387,0.273,0.152 NOSE_RGB=0.945,0.443,0.533`:
+  the sheet's nose size and height above the cheek line, and the sheet's pink). The snout tip (most forward point of her
+  head) is 0.419 D below the eye line; the new nose centre is 0.387 D below it, 8 mm above the tip and 3 mm higher than before.
+- Stickers: `EYE_CLEAR=0 MOUTH_CIRCLES=0.146,0.165,0.519,0.498 MOUTH_DV=0.07 MOUTH_SX=0.83 MOUTH_SY=0.753 OPEN_U=0.511
+  OPEN_V=0.099 EYE_U=0.511 EYE_V=0.099 EYE_SCALE=0.782`. `MOUTH_CIRCLES` draws each curl as the lower half of a circle.
+  The first values (0.152, 0.172, 0.546) rendered 0.019 too wide and 0.021 too low because the snout bulges towards the
+  camera; they were corrected by the measured difference.
+- Check in the render (`Momo_game_v9_face_check.jpg`, her circles drawn over): cheeks 1.031 apart (hers 1.031), 0.198 by
+  0.212 (hers 0.214); right eye centre 0.007 across and 0.002 down from her circle; mouth outer width 0.444 (0.443), bottom
+  0.165 (0.165), line 0.036 (sheet 0.033).
+- Still open: pupil position inside the eyes (sheet 0.104 towards the nose and 0.089 up; stickers 0.024 and 0.049) needs
+  the eyes redrawn at high resolution, awaiting the teacher's OK. Tiny hairlines on the mouth line at high zoom.
+- Files: `Momo_game_v9.glb` (no stickers), `Momo_game_v9_faced.blend`, sticker pictures.

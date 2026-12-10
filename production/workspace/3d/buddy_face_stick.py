@@ -121,7 +121,7 @@ USE_CHEEK = os.environ.get("CHEEK", "1") == "1"       # only for a buddy with pi
 ev = EYE_V
 while True:
     eye_layers = make_eyes(ev); over = max(int((ink(eye_layers[i]) & cheek).sum()) for i in OPEN_IDX)
-    if over == 0 or ev < EYE_V - 0.4 or not USE_CHEEK: break
+    if over == 0 or ev < EYE_V - 0.4 or not USE_CHEEK or os.environ.get('EYE_CLEAR', '1') == '0': break          # EYE_CLEAR=0: the teacher placed the eyes herself
     ev -= 0.005
 print("EYES moved up %.3f D so that they clear the pink cheeks: eye centre now %.3f D above the eye line (was %.3f)" % (EYE_V - ev, -ev, -EYE_V)); EYE_V = ev
 # 2. closed and happy eyes: moved straight down (no sideways change) until their lowest point is just above the cheeks
@@ -167,7 +167,13 @@ def bowls(depth=1.0, lift=0.0, reach=1.0):
     v0 = BOWL[0][1]; R = [(u * reach, v0 + (v - v0) * depth + lift * (u / 0.335) ** 2) for u, v in BOWL]; L = [(-u, v) for u, v in R]; return dense(L[::-1] + R[1:], 90)
 def mouth(kind):
     im = new_layer(); d = ImageDraw.Draw(im)
-    if kind == "smile": stroke(d, [(0, STEM_TOP), (0, BOWL[0][1])]); stroke(d, bowls())
+    if kind == "smile" and os.environ.get("MOUTH_CIRCLES"):
+        # the teacher's two green circles: each curl of the mouth is the lower half of a circle of radius R centred cu
+        # either side of the centre line and cv below the eye line; a short stem comes down from the nose (sv)
+        R_, cu_, cv_, sv_ = [float(x) for x in os.environ["MOUTH_CIRCLES"].split(",")]
+        for sg_ in (-1, 1): stroke(d, [(sg_ * cu_ + R_ * math.cos(t), cv_ + R_ * math.sin(t)) for t in np.linspace(0, math.pi, 60)])
+        stroke(d, [(-(cu_ - R_), cv_), (cu_ - R_, cv_)]); stroke(d, [(0, min(sv_, cv_)), (0, cv_)])
+    elif kind == "smile": stroke(d, [(0, STEM_TOP), (0, BOWL[0][1])]); stroke(d, bowls())
     elif kind == "flat": stroke(d, [(0, STEM_TOP), (0, BOWL[0][1])]); stroke(d, bowls(depth=0.35, lift=0.02, reach=0.8))
     elif kind == "sad": stroke(d, [(0, STEM_TOP), (0, BOWL[0][1])]); stroke(d, bowls(depth=-0.15, lift=0.10, reach=0.75))
     elif kind in ("open_small", "open_wide"):
@@ -242,7 +248,7 @@ MS = float(os.environ.get("MOUTH_SCALE", "1.0")); MDV = float(os.environ.get("MO
 def place(im):
     if MSX == 1.0 and MSY == 1.0 and MDV == 0.0: return im
     cx, cy = X(0), Y(STEM_TOP); return im.transform(im.size, Image.AFFINE, (1 / MSX, 0, cx - cx / MSX, 0, 1 / MSY, cy - (cy + MDV * PPD) / MSY), resample=Image.BICUBIC)      # scaled about the top of the stem, then moved
-mouth_layers = [lizard_mouth(k) if os.environ.get('MOUTH_STYLE') == 'lizard' else place(mouth(k)) for k in MOUTHS]; brow_layers = [brows(k, BROW_C) for k in BROWS]
+mouth_layers = [lizard_mouth(k) if os.environ.get('MOUTH_STYLE') == 'lizard' else (mouth(k) if (k == 'smile' and os.environ.get('MOUTH_CIRCLES')) else place(mouth(k))) for k in MOUTHS]; brow_layers = [brows(k, BROW_C) for k in BROWS]
 def atlas(layers, cols, name):
     A = Image.new("RGBA", (PW * cols, PH * ((len(layers) + cols - 1) // cols)), (0, 0, 0, 0)); [A.paste(s, (PW * (i % cols), PH * (i // cols))) for i, s in enumerate(layers)]; A.save(os.path.join(OUT, name)); return A
 atlas(eye_layers, 3, NAME + "_eye_stickers.png"); atlas(mouth_layers, 3, NAME + "_mouth_stickers.png"); atlas(brow_layers, 2, NAME + "_brow_stickers.png")
