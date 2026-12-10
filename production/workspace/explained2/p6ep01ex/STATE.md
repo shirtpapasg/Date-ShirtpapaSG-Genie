@@ -167,3 +167,33 @@ renders with RENDER_OUT=/dev/shm/p6ep01ex/render `node render.js 1 3`, then `fin
 length 5:05 (304.81 s; the script estimated 4:41 before the key-word pop holds and the build's pauses).
 
 **Status: built, checkpoint before the render; not rendered, not uploaded.**
+
+## Hold fix and re-render (10 Dec)
+- **The failure:** the first render (304.8 s, 60 fps) failed `../qa/hold_check.py --max 10` with two holds of **10.25 s**: 65.75-76.00 (the
+  zoom: the cut from the cream life-process chips to the ENERGY hub, on almost the same cream ground, did not count) and 115.50-125.75 (the
+  ride: `shotRush` and `shotInputs` both inside the green leaf; only the drop and the tags changed).
+- **The fix (`s2.js` only; the two existing cuts kept, no new cut, no camera move; voice, timing and wording unchanged):**
+  - `shotHub` (cut at 71.66 s, in the gap between z102 and z103) on its own **deep night-blue ground** (`#1E2A5E` / `#34479A`) with white
+    lines; the chips and the ENERGY pill as before.
+  - `shotInputs` (cut at 119.22 s, between r102 and r103) redrawn as **a new angle: the whole leaf seen from outside on a pale sky ground**
+    (`leafOut601`): the Sun's light pours onto it (LIGHT), water rises up the stem from the roots and along the midrib (WATER), carbon dioxide
+    drifts in from the air to tiny openings under the leaf (CARBON DIOXIDE); the riders' drop small on the water vein. It fits Heart's r103
+    ("Water flows up from the roots. Carbon dioxide comes in from the air."). The shot's label and the file header updated.
+- **Checks before the render:** the hold simulation (the checker's method on 4 fps page stills, 55-145 s): the hub cut changes **99 %** of
+  the pixels, the leaf cut **78-92 %**; holds there 7.75 s + 4.5 s and 3.5 s + 6.5 s; longest in the window 8.5 s (the card 1 reading).
+  `shot_check`: 3186 samples, 70 shots, 0 page errors; `shot_rules` (`qa/shot_rules_census.txt`): **ALL RULES PASS** (0 cuts inside lines, 0
+  crops, longest shot 9.16 s, 2 moves); `face_cover_scan` 0-304.81: **no face covered**. Stills of both new shots looked at (the tags, the
+  drop, the chips and ENERGY read clearly).
+- **The re-render:** the old video deleted (no old chunks were left); `./run_render.sh` (the shared lock, chunks in RAM, then `finish.sh 1`):
+  `/dev/shm/p6ep01ex/p6ep01_ex.mp4`, **304.817 s, 18289 frames, 1920x1080, 60/1 fps**; -16.1 LUFS, true peak -3.8 dBFS, **decode errors 0**;
+  0 page errors, 0 retries (render 1253 s).
+- **On the video:** `hold_check.py --max 10` (`out/hold.txt`): **holds over 10 s: 0**; 109 picture changes; the zoom now 6.0 + 4.25 s (cut at
+  71.75), the ride 3.75 + 6.5 s (cut at 119.25). Longest hold **9.75 s at 22.75-32.50** (the pick, not changed; close to the limit, it passes).
+  Not run here: `camera_motion_check`, `shot_rules --video` (they run in `rebuild_and_upload.sh`).
+- **Status:** rendered, the 10-second rule passes; not uploaded, nothing committed.
+
+## Uploaded (10 Dec 2026, parent)
+- Re-checked the re-rendered video: 60/1, 18289 frames, 5:04.8; hold_check --max 10: 0 over 10 s (longest 9.75 s at 22.75, the pick). Contact sheet and last frame (like-and-subscribe end) looked at. Note: the end card has no local "P6 EP1" chip (EP2+ added one in s3.js); not required.
+- Uploaded **S2IGLHhA-sE**, private, scheduled **2026-12-11T10:00:00Z** (6 pm SGT, two-a-day plan), Made for Kids, buddy thumbnail set.
+- Playlists: PLLx5_NpB1UMI at 12 (right after the last old film XCH2yc8W2cQ, before P6 EP2 EH0eR7rRxb4); PLPfEuT7l4KjI at 143 (after P5 EP24 UB1NuVuhOGs, before P6 EP2). The old film wPL3zDC7OF8 untouched (app-only `was`). No "NEW VERSION" line (needs the teacher's OK).
+- TheOneApp app PR: not yet.

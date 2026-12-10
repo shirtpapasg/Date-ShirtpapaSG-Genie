@@ -4,7 +4,7 @@
 // the mould close from the top, its threads spreading over the bread (a time-lapse; the patch red-traced): GROWING; Pip: grows with no moving?;
 // the patch spreads to a new spot: REPRODUCING; the trio by a potted plant on the sunny windowsill (SUGAR and PHOTOSYNTHESIS pop)) and THE RIDE
 // (the Flow Rush shrink into a leaf (MOVE 2, tint water); the trio tiny in a water drop riding the stream (WHOOSH!; Momo: so green!); light
-// pours in, water flows in, carbon dioxide drifts in through a tiny opening: LIGHT · WATER · CARBON DIOXIDE; the three meet and SUGAR forms;
+// pours in, water flows up the stem, carbon dioxide drifts in through tiny openings (the whole leaf from outside, a new angle on a sky ground; 10 Dec hold fix): LIGHT · WATER · CARBON DIOXIDE; the three meet and SUGAR forms;
 // the sugar streams to a new bud and a flower: TO GROW, TO REPRODUCE; Basil and Pip by a sugar piece; Pip: time to go! (they wave); the Flow
 // Rush POP! back to the windowsill). Camera moves: the two.
 const TRS = "flow";   // the SHRINK / POP! transition style (../transitions.js): Flow Rush (the P6-new README's proposed style for Ch 1, FLAG 5)
@@ -22,9 +22,10 @@ function shotDishWide(t, o = {}) { const s = bg("daystage") + `<rect x="${TBL.x 
 const LCX = [330, 800, 1270], LCY = 450;
 function shotChips(t, o = {}) { const at = o.bare ? [-9, -9, -9] : [MK("zmove") - .1, MK("zgrow") - .1, MK("kwrep") - .1];
   return softGround("#FFF4E0", "#FFFFFF", 161) + ["move", "grow", "rep"].map((k, i) => { const u = o.bare ? 1 : clamp((t - at[i]) / .3); return TF(LCX[i], LCY - 20 * pulse(t, at[i], .02, .3), .95 + .05 * u, lifeChip601(t, k, { lit: u, label: ["MOVING", "GROWING", "REPRODUCING"][i], g: k === "grow" ? clamp((t - at[1]) / 2) : 1 })); }).join(""); }
-// 17 INSERT: the three chips small at the top joined by plain lines to one sun-yellow ENERGY chip (ENERGY pops; the chip shows once it lands)
+// 17 INSERT: the three chips small at the top joined by plain lines to one sun-yellow ENERGY chip (ENERGY pops; the chip shows once it lands).
+// Hold fix (10 Dec): on its OWN deep night-blue ground (white lines), so the cut from the cream chips is a real picture change (the 10 s rule).
 function shotHub(t) { const xs = [380, 800, 1220], y = 330, hx = 800, hy = 820, a = MK("kwen") - .05;
-  return softGround("#FFF0C8", "#FFFFFF", 171) + xs.map((x, i) => `<path d="M${x} ${y + 120} L${hx} ${hy - 50}" stroke="${P.ink}" stroke-width="6" stroke-linecap="round" opacity="${n2(clamp((t - a + .6) / .3))}"/>`).join("")
+  return softGround("#1E2A5E", "#34479A", 171) + xs.map((x, i) => `<path d="M${x} ${y + 120} L${hx} ${hy - 50}" stroke="#FFF6E0" stroke-width="7" stroke-linecap="round" opacity="${n2(clamp((t - a + .6) / .3))}"/>`).join("")
     + xs.map((x, i) => TF(x, y, .62, lifeChip601(t, ["move", "grow", "rep"][i], {}))).join("")
     + (t >= a ? TF(hx, hy, spring(t, a, .45), `<circle r="120" fill="url(#e601Sun)" opacity=".5"/>` + tpill(0, 0, "ENERGY", 64, P.sun, P.ink, { w: 700 })) : "") }
 // 18 CLOSE-UP: Basil (easy: a confident grin), the hamster on its wheel in a round panel beside him (a warm orange ground)
@@ -56,7 +57,7 @@ const SH_ZOOM = () => [
     render: (t) => { const u = clamp((t - MK("move") + .05) / .7);
       return zoomThrough(u, TBL.x + 200 * 1.15 - 60, TBL.y - 50, shotDishWide(t, { bare: 1 }), shotChips(MK("move") + .7, { bare: 1 })) + sfxWord(t, MK("move") + .02, 560, 300, "ZOOM!", { size: 100, d: .75, rot: -8 }) + HUD(t); } },
   { t0: MK("move") + .7, kind: "INS", subj: ["life-chips"], scene: "zoom", label: "INSERT: three chips light in turn: MOVING (the hamster on its wheel), GROWING (a seedling), REPRODUCING (a hen with her chicks) (LIFE PROCESSES and REPRODUCING pop)", render: (t) => shotChips(t) + HUD(t) },
-  { t0: kwCut("z102", "z103", "kwrep"), kind: "INS", subj: ["energy-hub"], scene: "zoom", label: "INSERT: the three chips joined by plain lines to one sun-yellow ENERGY chip (ENERGY pops)", render: (t) => shotHub(t) + HUD(t) },
+  { t0: kwCut("z102", "z103", "kwrep"), kind: "INS", subj: ["energy-hub"], scene: "zoom", label: "INSERT: on its own deep night-blue ground, the three chips joined by plain white lines to one sun-yellow ENERGY chip (ENERGY pops)", render: (t) => shotHub(t) + HUD(t) },
   { t0: kwCut("z103", "z104", "kwen"), kind: "CU", subj: ["basil", "wheel"], scene: "zoom", label: "CLOSE-UP: Basil: So the hamster needs energy to run. Easy. (the hamster on its wheel in a round panel)", render: (t) => shotBasilRun(t) + HUD(t) },
   { t0: gapCut("z104", "z105"), kind: "INS", subj: ["mould-threads"], scene: "zoom", label: "INSERT: the mould close from the top: its fuzzy threads spread over the bread (a time-lapse, the 4-DAY clock small), its edge red-traced: GROWING", render: (t) => shotThreads(t) + HUD(t) },
   { t0: gapCut("z105", "z106"), kind: "CU", subj: ["pip", "dish"], scene: "zoom", label: "CLOSE-UP: Pip: Um... so it grows, with no moving at all? (thinking; the dish in a round panel)", render: (t) => shotPipGrow(t) + HUD(t) },
@@ -81,12 +82,38 @@ const raft = (t, x, y, h, o = {}) => dropBack02(x, y - h * .45, h * 1.75, h * .7
 function shotRush(t, o = {}) { const base = leafIn601(t, { water: 1, light: .5 }) + streaks518(t, 520, 900, 1, 18, "#E8F8FF", 1400); if (o.bare) return base; const dx = 24 * Math.sin(t * 1.6);
   return base + raft(t, 960 + dx, 820, 270, { mp: [[0, "cheer"], [LA("r102") - .15, "sit"], [LB("r102") + .1, "cheer"]] })
     + sfxWord(t, MK("shrinkmove") + TRX.dur(TRS, "shrink") + .1, 1500, 300, "WHOOSH!", { size: 70, d: 1.2, rot: 6 }) + say("r102", 960, 200, t, { maxW: 560 }); }
-// 27 WIDE: inside the leaf: light pours in (LIGHT), the water stream flows in (WATER), carbon dioxide drifts in through a tiny opening
-// (CARBON DIOXIDE); the drop small on the stream
-function shotInputs(t) { const L = clamp((t - MK("rlight") + .2) / .6), W = clamp((t - MK("rwater") + .2) / 1.2), C = clamp((t - MK("rco2") + .2) / .8), u = ((t * .08) % 1);
-  return leafIn601(t, { light: L, water: W, co2: C }) + (W > .5 ? TF(lerp(200, 1700, u), lerp(930, 520, u), 1, raft(t, 0, 0, 70, {})) : "")
-    + partTag(t, MK("rlight") - .1, 420, 220, "LIGHT", "", "#B8860B", 600, 420) + partTag(t, MK("rwater") - .1, 520, 640, "WATER", "", "#1F6FB8", 560, 860)
-    + partTag(t, MK("rco2") - .1, 1400, 960, "CARBON DIOXIDE", "", "#5A6A7C", 1420, 760); }
+// 27 WIDE (hold fix, 10 Dec: a NEW ANGLE on its own ground, so the picture changes mid-ride: the 10 s rule): the whole leaf seen from
+// outside on a pale sky ground, the riders' drop small on its water vein: the Sun's light pours in (LIGHT), water flows up the stem from the
+// roots (WATER), carbon dioxide drifts in from the air through tiny openings under the leaf (CARBON DIOXIDE)
+const LFQ601 = [[470, 730], [1060, 540], [1720, 300]];                     // the midrib (a quadratic: base, control, tip)
+const LFU601 = [[1720, 300], [1560, 640], [1000, 960], [470, 730]];        // the leaf's lower edge (a cubic, tip to base)
+const qpt601 = (P3, s) => [0, 1].map((k) => (1 - s) * (1 - s) * P3[0][k] + 2 * s * (1 - s) * P3[1][k] + s * s * P3[2][k]);
+const cpt601 = (P4, s) => [0, 1].map((k) => (1 - s) ** 3 * P4[0][k] + 3 * s * (1 - s) ** 2 * P4[1][k] + 3 * s * s * (1 - s) * P4[2][k] + s ** 3 * P4[3][k]);
+function leafOut601(t, L, W, C) { const VEIN = "M230 1110 Q300 880 470 730 Q1060 540 1720 300", BLADE = "M470 730 C560 420 1150 170 1720 300 C1560 640 1000 960 470 730Z", cid = id601("lo"), ST = [.42, .57, .72].map((u) => cpt601(LFU601, u));
+  let s = softGround("#CDEBFF", "#FFFFFF", 271) + `<path d="M-40 1080 Q500 1000 1960 1060 V1120 H-40Z" fill="#9FD88A" opacity=".55"/>`;
+  /* the Sun at the top left and its light pouring onto the leaf */
+  s += `<circle cx="300" cy="210" r="170" fill="#FFF3A0" opacity="${n2(.35 + .35 * L)}"/><circle cx="300" cy="210" r="82" fill="url(#e601Sun)" stroke="#F2A81D" stroke-width="8"/>`;
+  if (L > 0) s += [[640, 470], [930, 360], [1240, 300]].map(([x, y], i) => `<path d="M${300 + 30 * i} 250 L${x - 70} ${y} L${x + 70} ${y + 30}Z" fill="#FFF6B0" opacity="${n2(.55 * L * (.85 + .15 * Math.sin(t * 2 + i)))}"/>`).join("");
+  /* the leaf: stem, blade, midrib and side veins */
+  s += `<path d="M230 1110 Q300 880 470 730" stroke="#3E8A2E" stroke-width="34" fill="none" stroke-linecap="round"/>`
+    + `<g filter="url(#drop)"><path d="${BLADE}" fill="#6CC24A" stroke="#2E6A20" stroke-width="10" stroke-linejoin="round"/></g>`
+    + `<clipPath id="${cid}"><path d="${BLADE}"/></clipPath><g clip-path="url(#${cid})"><path d="M560 640 C760 430 1160 290 1600 300" stroke="#9BDB7A" stroke-width="18" fill="none" opacity=".55" stroke-linecap="round"/>`
+    + [.22, .38, .54, .7, .84].map((u, i) => { const [x, y] = qpt601(LFQ601, u), d = 150 - 40 * u; return `<path d="M${n2(x)} ${n2(y)} Q${n2(x + d * .5)} ${n2(y - d * .9)} ${n2(x + d * 1.2)} ${n2(y - d * 1.3)} M${n2(x)} ${n2(y)} Q${n2(x + d * .9)} ${n2(y + d * .3)} ${n2(x + d * 1.5)} ${n2(y + d * .8)}" stroke="#3E8A2E" stroke-width="6" fill="none" stroke-linecap="round"/>`; }).join("") + `</g>`
+    + `<path d="M470 730 Q1060 540 1720 300" stroke="#3E8A2E" stroke-width="16" fill="none" stroke-linecap="round"/>`;
+  /* tiny openings under the leaf (they let the air in) */
+  s += ST.map(([x, y]) => `<ellipse cx="${n2(x)}" cy="${n2(y - 14)}" rx="22" ry="11" fill="#2E6A20" stroke="#BFE8A8" stroke-width="5"/>`).join("");
+  /* water flows up the stem from the roots and along the vein (revealed from the bottom) */
+  if (W > 0) s += `<path d="${VEIN}" pathLength="1" stroke="#1E6AA8" stroke-width="24" fill="none" stroke-linecap="round" stroke-dasharray="${n2(W)} 2"/><path d="${VEIN}" pathLength="1" stroke="#7CCBFF" stroke-width="14" fill="none" stroke-linecap="round" stroke-dasharray="${n2(W)} 2"/>`
+    + (W > .3 ? `<path d="${VEIN}" stroke="#F2FBFF" stroke-width="5" fill="none" stroke-dasharray="26 70" stroke-dashoffset="${n2(-t * 260)}" stroke-linecap="round" opacity="${n2(clamp((W - .3) / .3) * .9)}"/>` : "");
+  /* carbon dioxide drifts in from the air to the openings */
+  if (C > 0) for (let i = 0; i < 6; i++) { const u = ((t * .2 + i / 6) % 1), [sx, sy] = ST[i % 3], x = lerp(1880 - 40 * (i % 3), sx + 10, u), y = lerp(1010 - 60 * (i % 2), sy + 20, u) + 18 * Math.sin(u * 6 + i), a = C * Math.min(1, Math.sin(Math.PI * u) * 2.2);
+    s += `<g opacity="${n2(a * .9)}" transform="translate(${n2(x)} ${n2(y)}) scale(${n2(1.05 - .45 * u)})"><path d="M-60 10 Q-66 -26 -30 -30 Q-20 -58 12 -50 Q44 -62 56 -30 Q82 -18 66 10Z" fill="#E6ECF2" stroke="#8C9AAC" stroke-width="5"/></g>`; }
+  return s; }
+function shotInputs(t) { const L = clamp((t - MK("rlight") + .2) / .6), W = clamp((t - MK("rwater") + .2) / 1.2), C = clamp((t - MK("rco2") + .2) / .8), u = .1 + .78 * ((t * .07) % 1), [rx, ry] = qpt601(LFQ601, u);
+  return leafOut601(t, L, W, C) + (W > .5 ? OP(clamp((W - .5) / .3), TF(rx, ry + 8, 1, raft(t, 0, 0, 62, {}))) : "")
+    + partTag(t, MK("rlight") - .1, 640, 170, "LIGHT", "", "#B8860B", 760, 470) + partTag(t, MK("rwater") - .1, 200, 640, "WATER", "", "#1F6FB8", 302, 939)
+    + partTag(t, MK("rco2") - .1, 1430, 960, "CARBON DIOXIDE", "", "#5A6A7C", ST601()[0][0], ST601()[0][1] - 14); }
+const ST601 = () => [cpt601(LFU601, .42)];
 // 28 INSERT: the three meet in the green and a glowing SUGAR forms
 function shotMake(t) { const t0 = gapCut("r103", "r104"), m = eio(clamp((t - t0 - .2) / 2.0)), S = clamp((t - MK("rsugar") + .3) / 1.0);
   const tag = (x0, y0, txt, col) => partTag(t, t0, lerp(x0, 760 + (x0 - 760) * .45, m), lerp(y0, 470 + (y0 - 470) * .45, m), txt, "", col);
@@ -116,7 +143,7 @@ const SH_RIDE = () => [
   /* MOVE 2 of 2: the Flow Rush SHRINK in (the transition kit, ../transitions.js): the trio into a leaf */
   TRX.shot("shrink", TRS, MK("shrinkmove"), { src: shotRideWide, dst: (t) => shotRush(t, { bare: 1 }), at: ridePt(), tint: TRT, scene: "ride", label: `MOVE 2/2: SHRINK! in (${TRX.name(TRS)}): the trio into a leaf of the potted plant` }),
   { t0: MK("shrinkmove") + TRX.dur(TRS, "shrink"), kind: "MED", subj: ["pip", "momo", "basil", "drop"], scene: "ride", label: "MEDIUM: the trio tiny in a water drop riding the stream inside the leaf (WHOOSH!); Momo: Ooh! It's so green in here!", away: 1, render: (t) => shotRush(t) + HUD(t) },
-  { t0: gapCut("r102", "r103"), kind: "WIDE", subj: ["leaf-inputs"], scene: "ride", label: "WIDE: inside the leaf: light pours in, the water stream flows in, carbon dioxide drifts in through a tiny opening: LIGHT · WATER · CARBON DIOXIDE", away: 1, render: (t) => shotInputs(t) + HUD(t) },
+  { t0: gapCut("r102", "r103"), kind: "WIDE", subj: ["leaf-inputs"], scene: "ride", label: "WIDE (a new angle, own sky ground): the whole leaf from outside, the drop small on its water vein: the Sun's light pours in, water flows up the stem, carbon dioxide drifts in through tiny openings under the leaf: LIGHT · WATER · CARBON DIOXIDE", away: 1, render: (t) => shotInputs(t) + HUD(t) },
   { t0: gapCut("r103", "r104"), kind: "INS", subj: ["sugar-forms"], scene: "ride", label: "INSERT: the three labels meet in the green; a glowing SUGAR forms", away: 1, render: (t) => shotMake(t) + HUD(t) },
   { t0: gapCut("r104", "r105"), kind: "WIDE", subj: ["sugar-flow", "bud"], scene: "ride", label: "WIDE: sugar pieces stream along the leaf towards a new bud and a flower: ENERGY, TO GROW, TO REPRODUCE", away: 1, render: (t) => shotFlow(t) + HUD(t) },
   { t0: gapCut("r105", "r106"), kind: "TWO", subj: ["basil", "pip", "sugar"], scene: "ride", label: "TWO-SHOT: Basil and Pip beside a glowing sugar piece; Basil: A plant makes its own lunch. Noted.", away: 1, render: (t) => shotLunch(t) + HUD(t) },

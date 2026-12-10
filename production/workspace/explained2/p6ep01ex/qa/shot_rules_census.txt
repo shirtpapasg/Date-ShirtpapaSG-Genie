@@ -202,7 +202,7 @@ STAGED-SHOT CHECK: 70 shots, 69 cuts, 78 voiced lines, 3186 samples, END 304.81 
   ok: his eyes are clear in all 0 samples where he is on screen
 
 (+) art: Basil painted only (basil_*); no code hat; Pip's goggles whole
-  ok: all 1475 Basil sprite draws come from basil_*
+  ok: all 1474 Basil sprite draws come from basil_*
   ok: no code-drawn hat anywhere
   ok: Pip's goggles whole in all 0 samples where he is on screen
 
