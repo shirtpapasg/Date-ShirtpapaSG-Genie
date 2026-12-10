@@ -189,3 +189,19 @@ to the orange position." Size stays at the 15% smaller size she asked for just b
 ### Pip bound re-made with the v10 face (10 Dec 2026)
 
 Teacher: "re-make pip's four-legged walk with the new face". Same recipe on `../Pip_game_v10_faced.blend`: one bound 0.58 s, front paws 0 to 125 mm, hind 8 to 59 mm, tail to head gap 478 mm. Check clip 84 frames, 7.0 s, 960x540 at 24, no frozen stretches. Frames: `walks/Pip_bound_v10_face_frames.jpg`. Awaiting her verdict.
+
+### Four-legged feet forward, and blinking while moving (10 Dec 2026)
+
+Teacher on Pip's bound: "the feets need to point more forward instead of the sides, outwards", then "remember to change
+the face sticker and make the characters blink when moving" (a STANDING rule: every moving clip of a buddy blinks).
+
+- Measured hind feet in the bound: 45 (left) and 62 (right) degrees outward on average. `game_four_legs_walk.py` now
+  takes recipe key `feet_out` (each whole hind leg turned about the upright axis at the hip, found by iteration):
+  `Pip_four_legs_recipe.json` has `"feet_out": 10` -> 10 and 10 degrees (legs turned 35 and 52). Paw/ground and tail
+  numbers unchanged. Front paws point down in this pose, so they have no sideways direction to correct.
+- Blink: `buddy_face_stick.py` env `FACE_SET=open,half,closed` writes whole-face pictures `OUT/faces/NAME_face_STATE.png`
+  (same mouth and eyebrow). Pip's are in `faces/`. The render tool `../game_render_four_legs.py` (copy of the scratch
+  `render_four.py`) takes `BLINK=folder/Name BLINK_EVERY=84 BLINK_AT=30`: it swaps the `FaceSticker` picture
+  half, closed, closed, half (4 frames at 24 per second) once every BLINK_EVERY frames.
+- A game blinks the same way by swapping the face picture; the baked `*_game_ready.glb` files hold open eyes only.
+- Momo and Basil: face pictures for blinking not made yet; make them with FACE_SET before their next moving clip.

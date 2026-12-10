@@ -26,11 +26,23 @@ def pose(tip, t=None):
     for top, low, off, fx0, ry0 in limbs:
         sw = -A * math.sin(ph(off)) if t is not None else 0; lf = B * max(0.0, math.cos(ph(off))) ** 1.5 if t is not None else 0          # swings forward while cos > 0; the paw lifts then
         turn(top, fx=fx0, ry=ry0); turn(top, fx=sw - 0.35 * lf); turn(low, fx=lf)
+    for s_, g_ in (("Left", -1), ("Right", 1)):                      # feet: the whole hind leg is turned about the upright axis at the hip (inward is minus on her left)
+        if FO[s_]: turn(s_ + "UpLeg", tz=g_ * FO[s_])
     nd = NOD * math.sin(ph(0.0) * 2) if t is not None else 0; turn("neck", fx=-tip * 0.45 + nd); turn("Head", fx=-tip * 0.45)
     if "Tail1" in rig.pose.bones:
         turn("Tail1", fx=-TL)
         for k_, n_ in enumerate(("Tail1", "Tail2", "Tail3", "Tail4")):
             if n_ in rig.pose.bones and t is not None: turn(n_, ry=TS * math.sin(ph(0.0) - k_ * 0.6))          # sway from side to side
+FO = {"Left": 0.0, "Right": 0.0}
+def foot_out(tp):          # how far each hind foot points outward, seen from above, averaged over one cycle (0 = straight ahead)
+    r = {}
+    for s_, g_ in (("Left", 1), ("Right", -1)):
+        v = []
+        for k in range(12):
+            pose(tp, k / 12); d = rig.matrix_world @ rig.pose.bones[s_ + "ToeBase"].head - rig.matrix_world @ rig.pose.bones[s_ + "Foot"].head
+            if math.hypot(d.x, d.y) > 0.3 * d.length: v.append(g_ * math.atan2(d.x, -d.y))
+        r[s_] = math.degrees(math.atan2(np.mean(np.sin(v)), np.mean(np.cos(v)))) if v else 0.0
+    return r
 def pts():
     dg.update(); ev = body.evaluated_get(dg); me = ev.to_mesh(); P = np.array([(ev.matrix_world @ v.co)[:] for v in me.vertices]); ev.to_mesh_clear(); return P
 lo, hi = 20.0, 100.0
@@ -39,6 +51,12 @@ for _ in range(14):
     if P[hands][:, 2].min() - P[feet][:, 2].min() > 0: lo = mid
     else: hi = mid
 tip = (lo + hi) / 2; pose(tip); P = pts(); c = -min(P[hands][:, 2].min(), P[feet][:, 2].min()); hb = rig.data.bones["Hips"]; hipsloc = (rig.matrix_world.to_3x3() @ hb.matrix_local.to_3x3()).inverted() @ Vector((0, 0, c))
+if "feet_out" in RC:
+    tgt = float(RC["feet_out"]); b0 = foot_out(tip)
+    for _ in range(4):
+        cur = foot_out(tip)
+        for s_ in FO: FO[s_] += cur[s_] - tgt
+    b1 = foot_out(tip); print("FEET: hind feet pointed %.0f (left) and %.0f (right) degrees outward on average; now %.0f and %.0f (target %.0f) | each leg turned %.0f and %.0f degrees at the hip" % (b0["Left"], b0["Right"], b1["Left"], b1["Right"], tgt, FO["Left"], FO["Right"]))
 tails = sorted([b for b in rig.pose.bones if b.name.startswith("Tail")], key=lambda b: b.name); T = N * CY; rows = []
 for f in range(1, T + 2):
     t = (f - 1) / N; pose(tip, t)

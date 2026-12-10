@@ -294,5 +294,11 @@ if "body" in WHICH:
     for ang, nm in ((0, "front"), (35, "threeq"), (90, "side")):
         d = Matrix.Rotation(math.radians(ang), 3, 'Z') @ fw; cam.location = cen + d * (hgt * 3.0) + Vector((0, 0, hgt * 0.1)); cam.rotation_euler = (cen - cam.location).to_track_quat('-Z', 'Y').to_euler()
         scn.render.filepath = os.path.join(OUT, f"{NAME}_body_{nm}.png"); bpy.ops.render.render(write_still=True)
+if os.environ.get("FACE_SET"):          # whole-face pictures per eye state (same mouth and eyebrow), for blinking: a render or a game swaps the FaceSticker picture
+    os.makedirs(os.path.join(OUT, "faces"), exist_ok=True)
+    for st in os.environ["FACE_SET"].split(","):
+        c = Image.new("RGBA", (PW, PH), (0, 0, 0, 0))
+        if DEF_BROW: c.alpha_composite(brow_layers[BROWS.index(DEF_BROW)])
+        c.alpha_composite(mouth_layers[MOUTHS.index("smile")]); c.alpha_composite(eye_layers[EYES.index(st)]); c.save(os.path.join(OUT, "faces", f"{NAME}_face_{st}.png"))
 set_face("open", "smile", DEF_BROW); img.pack(); body["face_stickers"] = json.dumps({"eyes": EYES, "mouths": MOUTHS, "brows": BROWS, "PW": PW, "PH": PH})
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, NAME + "_face_stick.blend")); print("DONE")
