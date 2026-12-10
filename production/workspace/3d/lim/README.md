@@ -64,3 +64,5 @@ Bike_Crank, Bike_PedalLeft, Bike_PedalRight), seats him and animates the action 
   ball of foot within 33 mm of the pedal, wrist within 7 mm of its place above the grip.
 - Known faults: his fingers do not wrap the grips (the skeleton has no finger bones); crotch found by a ray straight
   up between the legs (392 mm below the hip bone, baggy trousers).
+
+Cycling check clip: 64 frames (two pedal turns) played three times = 8.0 s, 960x540 at 24, no frozen stretches; no blink yet (his face is painted on, not a sticker). Sent with `Lim_cycling_frames.jpg`. Awaiting her verdict. Next: helmet, glasses, cup as separate parts; blink; stand/raise hand/fold arms/turn head/run as saved poses or actions; game file.
