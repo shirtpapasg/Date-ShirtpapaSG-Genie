@@ -372,7 +372,7 @@ The buddies: **Pip is careful** (observes, measures, records). **Momo is curious
 
 Status: DRAFT, not accepted. Written after the teacher's "yes" to drafting the unwritten episodes. The science lines for these seven episodes are NOT taken from the Explained plan, which has no entry for them here. They use Primary 6 syllabus wording (forces; food chains and food webs; adaptations; Man's impact) and must be checked by the teacher before use. Heart is seen on screen only in EP30 and only from the teacher's own picture of her. Dr Hoax and MIRROR are not designed yet.
 
-**Stakes rule (teacher, 10 Dec 2026):** the outcome of every episode must be massive: it threatens people's lives or their livelihood, against a clock. Each episode below says what happens "if the buddies fail".
+**Stakes rule (teacher, 10 Dec 2026):** the outcome of every episode must be massive: it threatens people's lives or their livelihood, against a clock. Each episode below says what happens "if the buddies fail". The disaster must also come back on the mastermind who caused it: his own life or livelihood is caught in it, and he pays for it in public ("How it comes back on him").
 
 ## EP21 · Hover-Hank · The Reservoir Monster
 
@@ -388,6 +388,7 @@ Status: DRAFT, not accepted. Written after the teacher's "yes" to drafting the u
 - **Courage:** Momo wades under the jetty beside the "monster" to free it.
 - **Ending:** The trolley stops a boat's length from the children. The monitor lizard swims away, head and back showing, and the children wave.
 - **How the buddies defeat Dr Hoax:** On his own live stream he stands a Hover Trolley on the ramp to prove no force acts on it. Pip lets go. It rolls down and into the water, with his logo showing. His viewer count drops.
+- **How it comes back on Dr Hoax:** His own film boat is moored at the bottom of the ramp, with him on it, live on air. The runaway fuel trolley is rolling straight at him. The buddies' mats and bungee line stop it a boat's length from his deck, while his viewers watch him scream. The water board fines him, every Hover Trolley is sent back, and the refunds take all the money the video made.
 - **What he does instead of reflecting:** He blames "three jealous pets", and edits the film so the trolley seems to float.
 
 ## EP25 · MIRROR · MIRROR Says (finale, part 1)
@@ -404,6 +405,7 @@ Status: DRAFT, not accepted. Written after the teacher's "yes" to drafting the u
 - **Courage:** Basil, who carried the traps, climbs into the drain with the python to undo what he did.
 - **Ending:** The python slides back into the fields and the rats scatter. The real Heart, her voice thin, says, "A voice is not a reason."
 - **How the buddies defeat Dr Hoax:** In front of the farmers Momo asks both voices the same question: "Why?" Heart explains the food chain. MIRROR repeats "Remove every snake" three times. The farmers switch MIRROR off on their speakers.
+- **How it comes back on Dr Hoax:** With no snakes to stop them, the rats move into his broadcast van. They chew through MIRROR's cables in the middle of his show and spoil his stores, and he is bitten and has to queue at the clinic he mocked, behind the children with rat fever. The farmers' co-operative cancels his advertising contract.
 - **What he does instead of reflecting:** "Then I will make it louder." He puts MIRROR on every screen in the town.
 
 ## EP26 · MIRROR · Bug-Free Bay (finale, part 2)
@@ -420,6 +422,7 @@ Status: DRAFT, not accepted. Written after the teacher's "yes" to drafting the u
 - **Courage:** Pip stands at the roost's mouth, in front of the torches, and reads the web aloud.
 - **Ending:** The torches go out. The drones are grounded and the wells are closed until the water tests clean. Insects return to the pond lights and the bats feed over the water.
 - **How the buddies defeat Dr Hoax:** He films a "happy fish farm" for his show. Pip asks him to add one living thing to the web board and say what eats it. He cannot. The fish farmer turns the camera on the empty pond.
+- **How it comes back on Dr Hoax:** To prove the spray is safe he drinks a glass from the village well on camera. By evening he is as sick as the villagers, and it is the buddies' closed wells and clean water that get him well. The fishing families claim their losses from him, and the spray's maker drops him. Dr Shortcut is named as the builder of the drones and must face the families too.
 - **What he does instead of reflecting:** He blames the bats. Dr Shortcut, watching his own drones fall, says nothing and keeps a drone's switch in his pocket.
 
 ## EP27 · MIRROR · Tidy Shore (finale, part 3)
@@ -436,6 +439,7 @@ Status: DRAFT, not accepted. Written after the teacher's "yes" to drafting the u
 - **Courage:** Basil tells the workers, "I cut the first row. I was wrong," and gives back his saw.
 - **Ending:** The king tide stops at the roots that are left. The mudskippers return to the mud.
 - **How the buddies defeat Dr Hoax:** He stands on his new smooth beach to present the show. The tide comes in over his shoes, then his stage, while the uncut stretch behind the buddies stays dry.
+- **How it comes back on Dr Hoax:** He built his stage and parked his broadcast lorry on the smooth beach he ordered. The king tide takes both. He is left clinging to the lorry's roof until Basil hauls him in on the staking rope, in front of the people whose homes he put in danger. His cameras and his season's filming go out to sea.
 - **What he does instead of reflecting:** He orders MIRROR to say the flood was the buddies' fault. For the first time Dr Shortcut speaks: "That is not what the test showed."
 
 ## EP28 · MIRROR · The Ghost Lights (finale, part 4)
@@ -452,6 +456,7 @@ Status: DRAFT, not accepted. Written after the teacher's "yes" to drafting the u
 - **Courage:** Momo goes first into the dark towards the "ghosts".
 - **Ending:** With the glare gone the ferry pilot sees the rocks and brings all forty passengers in. The river trees blink in time. The village watches from the boats in silence.
 - **How the buddies defeat Dr Hoax:** He has promised to film a ghost. The buddies switch his floodlights off in front of his cameras, and the "ghosts" settle on his teal suit. The audience laughs, and then stays to watch the fireflies and not his show.
+- **How it comes back on Dr Hoax:** He is on the last ferry himself, filming for ghosts, when his own floodlights blind the pilot. He is one of the forty the buddies save, and his viewers hear him beg for the lights to be turned off. The village bans his cameras from the river, and the tour company he owns a share in has to refund every booking.
 - **What he does instead of reflecting:** "Fine. I will give MIRROR the whole hill." Dr Shortcut does not follow him this time.
 
 ## EP29 · MIRROR · Clean Slate (finale, part 5)
@@ -468,6 +473,7 @@ Status: DRAFT, not accepted. Written after the teacher's "yes" to drafting the u
 - **Courage:** Pip walks out onto the slipping slope to place the last marker, so the town can see the line for itself.
 - **Ending:** The school and the houses below the slope are emptied before the rain, and the slope holds where the trees still stand. The cutting stops at Pip's line and the stream runs again. Dr Shortcut hears his own words come out of MIRROR and sits down on a tree stump.
 - **How the buddies defeat Dr Hoax:** He broadcasts from the cleared hill, "Nothing lived here." Momo's map goes up behind him, and then the tapir and her calf walk through his shot.
+- **How it comes back on Dr Hoax:** His machine hall stands on the slope he stripped. The first slip cracks its floor, cuts its power and jams the door with him inside. He is dug out by the town he said did not matter, along the line Pip marked. His backers see the cracked hall on the news and take their money away. Dr Shortcut hears his own skipped test in MIRROR's voice and cannot walk away from it.
 - **What he does instead of reflecting:** He locks himself in the machine hall with MIRROR and takes GLITCH, to copy the heartbeat completely. Dr Shortcut says, quietly, "I built that heartbeat. I never tested it."
 
 ## EP30 · MIRROR · Heart Wakes (finale, part 6)
@@ -484,4 +490,5 @@ Status: DRAFT, not accepted. Written after the teacher's "yes" to drafting the u
 - **Courage:** All three, and Dr Shortcut, who says "I was wrong" in front of everyone he ever showed off to.
 - **Ending:** The town closes the flood barriers with minutes to spare and goes back to the shelters. Heart explains. MIRROR repeats, slower and slower, until Heart says, "You can repeat. Let me show you how to ask." MIRROR's last word is its first question: "Why?" The hill is replanted by the town, with the tapirs watching from the trees.
 - **How the buddies defeat Dr Hoax:** On his own final broadcast the town asks him to explain one of his claims. He has only videos, and nobody is watching them. His viewer count reaches zero. The final scoreboard reads Buddies 30, Dr Hoax 0.
+- **How it comes back on Dr Hoax and Dr Shortcut:** Dr Hoax's studio is the lowest building in the town, the first the flood would reach. He begs MIRROR to cancel the order, and it answers him in his own words: "Trust me. Do not test." The voice he made to control the town will not obey him. He ends with no viewers, no studio and no MIRROR. Dr Shortcut pays in a different way: he must stand in front of the town and own what he skipped, and he stays to rewire it by hand, testing every joint.
 - **What he does instead of reflecting:** He is still blaming the buddies as his screen goes dark. Dr Shortcut takes off his lightning-bolt badge and asks Pip for a notebook.

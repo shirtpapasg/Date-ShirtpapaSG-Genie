@@ -452,7 +452,7 @@ Dr Shortcut is a real scientist with one fault: he will not check his own work. 
 
 Status: DRAFT, not accepted. Written after the teacher's "yes" to drafting the unwritten episodes. Both episodes revise science already taught this season; no new concept is introduced. The science lines must be checked against the Explained plan before they are used.
 
-**Stakes rule (teacher, 10 Dec 2026):** the outcome of every episode must be massive: it threatens people's lives or their livelihood, against a clock. Each episode below says what happens "if the buddies fail".
+**Stakes rule (teacher, 10 Dec 2026):** the outcome of every episode must be massive: it threatens people's lives or their livelihood, against a clock. Each episode below says what happens "if the buddies fail". The disaster must also come back on the mastermind who caused it: his own life or livelihood is caught in it, and he pays for it in public ("How it comes back on him").
 
 In EP26 Dr Shortcut said, "No more gadgets. Next time I go myself." In the finale he does. It is one story in two parts.
 
@@ -470,6 +470,7 @@ In EP26 Dr Shortcut said, "No more gadgets. Next time I go myself." In the final
 - **Courage:** Pip, who is afraid of heights, climbs to the nest ledge to read the joint, because only Pip's notebook can prove the bird is innocent.
 - **Ending:** The hospital's lights come back with four minutes of battery left, the pumps start and the water in the low streets drains away. The streets light up branch by branch, and the eagle returns to her chicks. Then Heart's voice breaks up in the middle of a sentence.
 - **How the buddies defeat Dr Shortcut:** At the Lantern Walk he pulls his Master Switch to show his power, and only his own stage goes dark, because the buddies left his stage on his single loop. The crowd's lanterns stay bright.
+- **How it comes back on Dr Shortcut:** His own stage stands in the lowest street. When the pumps stop, the storm water rises round it and he is stranded on his switch platform in the dark, shouting for help. He is saved only because the buddies' branches bring the pumps back. The town council takes away his licence to wire anything in the town and sends him the hospital's bill.
 - **What he does instead of reflecting:** "If the town will not take my shortcut, Heart will." He slips away with GLITCH, who carries Heart's heartbeat. To be continued.
 
 ## EP28 · The Lightning Bird · Launch Day (finale, part 2)
@@ -486,4 +487,5 @@ In EP26 Dr Shortcut said, "No more gadgets. Next time I go myself." In the final
 - **Courage:** Basil says "I was wrong" in front of Dr Shortcut, then climbs the hot tower.
 - **Ending:** GLITCH's heartbeat steadies and Heart's voice returns: "Thank you for testing." The tower cools and the chicks are safe. Heart is still only a voice.
 - **How the buddies defeat Dr Shortcut:** He has invited the whole town to watch his launch. In front of them Pip reads the checklist he skipped, line by line, and each test passes only when the buddies do it. His own launch button does nothing, because Basil has opened the switch. The season scoreboard reads Buddies 28, Dr Shortcut 0.
+- **How it comes back on Dr Shortcut:** The tower he overloaded sets fire to his own laboratory, the place where he built Heart. Basil pulls him out through the smoke. He loses the laboratory and a lifetime of work, and the voice he made thanks the buddies, not him. He leaves the island with nothing but his badge.
 - **What he does instead of reflecting:** "You were lucky. Tests are for people with time." He leaves the town. In the last shot a television shows a man in a teal suit, smiling: "Tests? I can show you a test." This leads into Primary 6 and Dr Hoax.

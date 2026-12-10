@@ -194,3 +194,8 @@ enough that threatens the people's live hood or might result in death. This will
 Rule: in every episode the outcome threatens people's lives or their livelihood, against a clock, and the breakdown
 has an "If the buddies fail" line. Applied to the nine drafts (draft 2). The 49 accepted episodes have NOT had this
 pass yet: asked whether she wants it.
+
+Added the same day: "then the ending must come back and impact Dr Hoax and Dr Shortcut". Rule: the disaster the
+mastermind causes must rebound on him personally (his own life or livelihood is caught in it, the buddies' fix is what
+saves him, and he pays in public). Each breakdown has a "How it comes back on ..." line. Applied to the nine drafts
+(draft 3). The 49 accepted episodes have had neither pass.
