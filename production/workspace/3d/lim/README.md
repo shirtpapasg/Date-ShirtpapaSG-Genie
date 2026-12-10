@@ -100,3 +100,5 @@ either can be hidden. Result `Lim_game_v3_accessories.blend`, sheet `Lim_helmet_
 his iced coffee `Lim_Cup` stands in the basket (env `CUP=0` leaves it out). New in `lim_render.py`:
 `BLINK=folder/Name BLINK_EVERY=64 BLINK_AT=20` swaps the `FaceSticker` picture (half, closed, closed, half).
 Fit numbers unchanged from v1. Check clip rendering; not yet shown to the teacher.
+
+Cycling v2 check clip: 64 frames played three times = 8.0 s, 960x540 at 24, no frozen stretches; blink on frames 20 to 23. Sent. Fault: from the clip camera (55 degrees to the side) his small eyes are nearly edge-on, so the blink is hard to see; a more frontal camera is needed for shots where the blink matters.
