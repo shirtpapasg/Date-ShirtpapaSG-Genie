@@ -83,3 +83,13 @@ flat, open_small, open_wide, oh, sad. Sheet `Lim_face_expressions_v1.jpg`. Await
 Lessons: this model's mesh object is scaled 0.01, so polygon normals must be used unscaled (p.normal), and the skin
 picture's pixel values are already display colours (no gamma step).
 The cycling file `Lim_cycling_v1.blend` still has the OLD painted face; rebuild it from v2 with a blink.
+
+## Helmet and glasses v1 (10 Dec 2026, no credits)
+
+`lim_accessories.py IN.blend OUT.blend OUTDIR` adds `Lim_Helmet` and `Lim_Glasses`, both parented to the Head bone;
+either can be hidden. Result `Lim_game_v3_accessories.blend`, sheet `Lim_helmet_glasses_v1.jpg`.
+- His head above the rim (1546 mm): 344 mm wide, 358 mm front to back, top 1700 mm. Helmet 384 x 402 mm, 187 mm tall,
+  white with green stripes and rim, dark chin strap laid on his skin.
+- Glasses: rims 62 mm across, centred on his eyes (62.2 mm either side, 1456.5 mm high), 14 mm in front of his face.
+- Faults: the green stripes have stepped edges (they follow the helmet's faces); no lenses. Awaiting her verdict.
+- Not done yet: cup; cycling rebuilt from v3 with the new face and a blink.
