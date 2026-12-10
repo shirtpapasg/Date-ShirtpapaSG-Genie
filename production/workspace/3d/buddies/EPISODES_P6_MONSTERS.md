@@ -1,6 +1,6 @@
 # Primary 6 monster episodes: detailed breakdown (proposal)
 
-Written 5 Dec 2026. Status: story breakdowns ACCEPTED by the teacher on 5 Dec 2026 ("yes these works"). Characters are still not drawn or modelled until each design is approved. Companion files: `VILLAINS_AS_MONSTERS.md` (the short list) and `EPISODES_P5_MONSTERS.md` (which also holds the 10 to 15 minute episode plan and the buddies' roles).
+Written 5 Dec 2026. Status: story breakdowns ACCEPTED by the teacher on 5 Dec 2026 ("yes these works"). Stakes pass ("If the buddies fail", "How it comes back on him", stronger problems) ACCEPTED on 10 Dec 2026. Characters are still not drawn or modelled until each design is approved. Companion files: `VILLAINS_AS_MONSTERS.md` (the short list) and `EPISODES_P5_MONSTERS.md` (which also holds the 10 to 15 minute episode plan and the buddies' roles).
 
 In Primary 6 the mastermind is **Dr Hoax**, the TV "science celebrity". Where Dr Shortcut skips tests, Dr Hoax fakes them. Each episode has one of his hoax videos or products, and the buddies answer it with a real test.
 
@@ -18,13 +18,15 @@ The buddies: **Pip is careful** (observes, measures, records). **Momo is curious
 - **Setting:** An island village store after a storm.
 - **Monster:** "The shaggy night raider" called Label-Liar: a starving sun bear and her cub.
 - **How Dr Hoax causes it:** He swapped the island's food-aid boxes for his Zero-Cal "energy water", with stickers that say it gives all-day energy.
-- **The problem:** The villagers and their animals are weak. The bear breaks into the store every night looking for food. The relief boat is two days away.
+- **The problem:** The storm sank the fishing boats and spoiled the island's own food. The 200 villagers have had nothing but Zero-Cal for three days, and the children and old people are too weak to get out of bed. The relief boat is two days away. The starving bear breaks into the store every night, and the men plan to hunt her down at dusk.
+- **If the buddies fail:** The weakest villagers will not last the two days until the boat comes, and nobody has the strength to row for help. The bear and her cub are hunted down for looking for food.
 - **First try fails:** Basil gives everyone the heaviest bottles, because a heavier food has more energy. Nobody feels stronger.
 - **The solution:** Pip's comparison shows the water gives no energy and the real food does. They find the real boxes hidden in Dr Hoax's shed and share them out, with fruit left at the forest edge for the bear.
 - **Teamwork:** Pip compares the foods. Momo tracks the bear and finds the shed. Basil carries the boxes.
 - **Courage:** Momo follows the bear's tracks into the forest at night.
-- **Ending:** The village eats, and the bear and cub feed at the forest edge.
+- **Ending:** The weakest villagers are fed first and are on their feet before the relief boat comes. The village eats, and the bear and cub feed at the forest edge.
 - **How the buddies defeat Dr Hoax:** Momo and Basil carry the hidden food boxes out of his shed while his camera is live. Pip asks him, on air, to live on Zero-Cal alone for the day. He cannot answer, and his viewer count drops for the first time.
+- **How it comes back on Dr Hoax:** His own boat crew have drunk only Zero-Cal for three days and are too weak to raise the anchor, so he is stranded on the island with everyone else. It is the real food the buddies share out that gets his crew on their feet and his boat away. The relief agency cancels his supply contract on air, and the villagers hand back every bottle.
 - **What he does instead of reflecting:** He tells his viewers the pets "stole" the aid boxes.
 
 ## EP2 · Shade-Maker · Sun-Stopper
@@ -33,13 +35,15 @@ The buddies: **Pip is careful** (observes, measures, records). **Momo is curious
 - **Setting:** A rooftop farm.
 - **Monster:** "The Sun-Eater" called Shade-Maker: the sky beast of the old eclipse stories.
 - **How Dr Hoax causes it:** He uses a real partial eclipse to frighten people, then sells a Sun-Stopper Dome against "dangerous rays".
-- **The problem:** Under the dome the plants are turning yellow. The hens have stopped laying and the rabbits are hungry. In three days the farm has no food.
+- **The problem:** The rooftop farm grows the vegetables and eggs for the whole housing block, and its kitchen cooks a free daily meal for 80 old people who live alone. Under the dome the plants are turning yellow, the hens have stopped laying and the rabbits are starving. In three days there is no food left. Dr Hoax has orders for 500 more domes, one for every farm in the town.
+- **If the buddies fail:** The farm dies, twelve farm workers lose their jobs and 80 old people lose their only hot meal. Then the domes go up over every other farm in the town.
 - **First try fails:** Basil says the animals are safe, because animals get their energy from food, not from the Sun. He gives them the last of the leaves.
 - **The solution:** Pip draws the food chain from each animal back to the plants and then to the Sun. They show the eclipse safely with a pinhole card, and take the dome down.
 - **Teamwork:** Pip draws the chains. Momo discovers the "beast" appears only at the eclipse. Basil unbolts the dome.
 - **Courage:** Pip stands up at Dr Hoax's live broadcast to show the pinhole card.
-- **Ending:** The Sun returns, the plants green up, and the hens lay.
+- **Ending:** The kitchen does not miss a single meal. The Sun returns, the plants green up, and the hens lay.
 - **How the buddies defeat Dr Hoax:** Pip holds up the pinhole card on his live broadcast and Basil unbolts the dome behind him. Sunlight floods his set and the audience sees the eclipse is harmless.
+- **How it comes back on Dr Hoax:** He has put all his money into a warehouse of 500 domes, and his studio canteen under the first dome is fed by the farm. As the plants die his canteen runs out and his crew start to leave. Taking the dome down is what puts food back on his own table. But the town has now seen that the eclipse is harmless, every order is cancelled, and he is left with 500 domes nobody will buy.
 - **What he does instead of reflecting:** He orders his team to find out who the three pets are.
 
 ## EP3 · Gloss · Leaf-Gloss
@@ -48,13 +52,15 @@ The buddies: **Pip is careful** (observes, measures, records). **Momo is curious
 - **Setting:** A town park.
 - **Monster:** "The tree-wrapping phantom" called Gloss: caterpillars that cover whole trees in white silk.
 - **How Dr Hoax causes it:** He sprays Shine-On wax on every leaf "to keep the phantom off and the trees clean".
-- **The problem:** The waxed leaves cannot take in carbon dioxide. The trees are starving, and the park's animals depend on them. A week remains before the leaves fall.
+- **The problem:** The waxed leaves cannot take in carbon dioxide, so the park's trees cannot make sugar and are starving. Dr Hoax has a council contract to spray every tree in the district. At six tomorrow morning his lorries move on to the fruit orchards and vegetable fields that feed the town and pay 60 farming families. In the park a week remains before the leaves fall, and the animals that live on the trees are going hungry.
+- **If the buddies fail:** Every sprayed orchard and field stops making food. The town loses its fruit and vegetables for the season, 60 families lose their income, and the park's trees and animals die.
 - **First try fails:** Basil adds plant food to the soil, because plants get their food from the soil. Nothing changes.
 - **The solution:** Pip's magnifier shows the tiny openings blocked with wax, mostly under the leaf. They wash the undersides, and move the caterpillars to one tree where they can finish growing.
 - **Teamwork:** Pip examines the leaf. Momo follows the silk to find the caterpillars are harmless. Basil runs the hose up the trees.
 - **Courage:** Momo walks into the white silk tunnel.
-- **Ending:** New leaves open. The caterpillars become a cloud of moths.
+- **Ending:** The spray lorries never leave the depot, and the orchards are safe. New leaves open. The caterpillars become a cloud of moths.
 - **How the buddies defeat Dr Hoax:** He comes to spray again. Momo turns the nozzle round and Basil squeezes the trigger. His suit is coated in wax and he sticks to the park bench.
+- **How it comes back on Dr Hoax:** Coated in his own wax, he is stuck fast to the park bench in the midday sun for two hours, in a suit that lets no air through. Basil's hose, the same wash that saved the leaves, is what gets him off. The council cancels his contract in front of the crowd. He must pay for washing every tree, and 3,000 tins of Shine-On go unsold.
 - **What he does instead of reflecting:** He says the pets damaged his equipment.
 
 ## EP4 · Panic Pete · Blue-Black Scare
@@ -63,13 +69,15 @@ The buddies: **Pip is careful** (observes, measures, records). **Momo is curious
 - **Setting:** A tapioca and potato farm at the forest edge.
 - **Monster:** "The half-black beast" called Panic Pete: a tapir feeding in the fields at night.
 - **How Dr Hoax causes it:** His Scare-Cam video shows food turning blue-black in his "poison test" and blames the beast.
-- **The problem:** The farmers will burn the harvest and hunt the tapir by evening.
+- **The problem:** The valley's tapioca and potatoes are its food for the year and its only income. Since the video, families have thrown out their rice and bread as well, because everything turns blue-black in the 'poison test', and children have gone to bed hungry. At six this evening the farmers will burn the whole harvest and hunt the tapir. The next valley is watching the same video.
+- **If the buddies fail:** A year's food burns in one evening. Three hundred families have nothing to eat or sell until the next harvest, and the tapir and her calf are killed.
 - **First try fails:** Basil runs the test on his own lunch, sees blue-black, and throws it away.
 - **The solution:** Pip tests rice, bread and a potato from another island: all turn blue-black, and water does not. The test shows starch, which is stored food. They show the farmers, and fence one row for the tapir.
 - **Teamwork:** Pip runs the fair test. Momo finds the tapir and her striped calf. Basil stops the fire carts.
 - **Courage:** Basil eats the "poisoned" potato in front of everyone.
-- **Ending:** The harvest is saved, and the tapir family is left in peace.
+- **Ending:** The fire carts are turned back with minutes to spare, and families cook their rice again. The harvest is saved, and the tapir family is left in peace.
 - **How the buddies defeat Dr Hoax:** Basil eats the potato on his own live stream. Then Pip tests Dr Hoax's sandwich with iodine: blue-black. "Is your lunch poisoned, Dr Hoax?"
+- **How it comes back on Dr Hoax:** His show is paid for by Crunchy Crisps, whose factory buys this valley's potatoes: burn the harvest and his sponsor has nothing to sell. The buddies save the potatoes, but his own test has already called every one of them poison. Pip's iodine turns his sandwich blue-black on his own stream, and then a packet of the sponsor's crisps. Crunchy Crisps ends his contract that night.
 - **What he does instead of reflecting:** He deletes the comments and makes a video calling the buddies "untrained animals".
 
 ## EP5 · Night-Shift Nell · Night-Lights
@@ -78,13 +86,15 @@ The buddies: **Pip is careful** (observes, measures, records). **Momo is curious
 - **Setting:** Public gardens at night.
 - **Monster:** "The white ghost that screams" called Night-Shift Nell: a barn owl.
 - **How Dr Hoax causes it:** His Lights-Forever switch keeps floodlights on all night. He says plants respire only at night, so the night should be stopped.
-- **The problem:** The night animals cannot hunt. The owl's chicks have not been fed for two nights.
+- **The problem:** The night animals cannot hunt under the floodlights. The owl's chicks have not been fed for two nights and will not last a third. With no owls hunting, rats have got into the rice store beside the gardens, which holds the town's rice for the monsoon months when no boats come. At midnight tomorrow Dr Hoax will switch Lights-Forever on over the whole town.
+- **If the buddies fail:** The rats spoil the rice and the town goes hungry through the monsoon. The chicks starve, and the whole town loses its night.
 - **First try fails:** Basil agrees and adds more lights "to help the plants".
 - **The solution:** Pip's readings show the plants respire in the day as well as at night. They switch the lights off section by section, and the owl hunts again.
 - **Teamwork:** Pip takes the readings. Momo finds the nest in the clock tower. Basil climbs to the master switch.
 - **Courage:** Pip walks towards the scream in the dark.
-- **Ending:** The gardens are dark and full of life, and the chicks are fed.
+- **Ending:** By morning the owls are hunting the rats round the rice store. The gardens are dark and full of life, and the chicks are fed.
 - **How the buddies defeat Dr Hoax:** Basil pulls the master switch in the middle of his night broadcast. The only light left is Pip's screen of readings, and the owl flies off with his microphone cover.
+- **How it comes back on Dr Hoax:** His sponsor's stock, 2,000 boxes of Night-Bite snacks, is stacked behind his stage in the gardens, and the rats find it before they find the rice. Only when the lights go off and the owl hunts again are the rats cleared from his stage. The sponsor sees the chewed boxes live and drops him. The council cancels the town switch-on, for which he has already bought the lamps.
 - **What he does instead of reflecting:** He blames the pets for "sabotaging the show".
 
 ## EP6 · Rush-Hour Rex · Runaway Freight
@@ -93,13 +103,15 @@ The buddies: **Pip is careful** (observes, measures, records). **Momo is curious
 - **Setting:** A hillside depot road above the port.
 - **Monster:** Rush-Hour Rex, a great wild ox (seladang), and its herd.
 - **How Dr Hoax causes it:** His Full-Speed Loader overloads the carts and sends them fast, to break a record on camera.
-- **The problem:** Runaway carts race downhill towards a calf standing on the track, ten minutes away. The frightened herd is charging about.
+- **The problem:** The Full-Speed Loader is filling carts too full and sending them down the hill too fast for their brakes. The road ends at the port gate, where 200 people are queuing for the morning ferry beside the fuel tanks. The first heavy carts will be there in ten minutes. A calf is standing on the track, and the frightened herd is charging about.
+- **If the buddies fail:** The carts hit the calf and then the ferry queue at full speed, with far too much energy for anything to stop them. The port, the town's only link for food and work, is wrecked.
 - **First try fails:** Basil says only speed matters, and tries to slow one full cart by hand.
 - **The solution:** Pip's ramp test with toy carts shows both mass and speed matter. They unload the carts at the top and send them slowly onto a gravel ramp. Momo leads the calf off the track.
 - **Teamwork:** Pip runs the ramp test. Momo calms the herd through the calf. Basil unloads the carts.
 - **Courage:** Momo stands on the track beside the calf.
-- **Ending:** The carts stop in the gravel, and the herd walks back to the forest.
+- **Ending:** Nobody in the ferry queue is touched. The carts stop in the gravel, and the herd walks back to the forest.
 - **How the buddies defeat Dr Hoax:** The buddies unload his record cart before the start. It barely rolls, and his camera cart runs into the gravel ramp they built. The record attempt is over.
+- **How it comes back on Dr Hoax:** For the record run he rides the camera cart himself, loaded with heavy equipment, behind his record cart. Its brakes cannot hold that much mass at that speed, and the road ends at the harbour wall. The buddies' gravel ramp is the only thing that stops him. The port bans the Full-Speed Loader, the freight company cancels his contract, and his cameras are left bent in the gravel.
 - **What he does instead of reflecting:** He says the record would have been his.
 
 ## EP7 · Max Wind · Over-Wound
@@ -108,13 +120,15 @@ The buddies: **Pip is careful** (observes, measures, records). **Momo is curious
 - **Setting:** A durian orchard above a village.
 - **Monster:** Max Wind, a giant orb spider.
 - **How Dr Hoax causes it:** His Mega-Winder winched the spider's huge web tight into a catapult net, to launch durians "to market" for a stunt.
-- **The problem:** The net will snap at dusk and fling the durians at the village. The spider is trapped in the middle.
+- **The problem:** The winched net holds 200 heavy, spiky durians and is stretched as tight as a catapult. It will snap at dusk and fling them at the village below, where 300 people are gathering in the square for the evening market. A falling durian can go through a roof. The spider is trapped in the middle of the net.
+- **If the buddies fail:** Two hundred durians come down on the crowded square and the houses round it, and people are badly hurt. The spider is thrown with them.
 - **First try fails:** Basil says the net is safe because nothing is moving, and leans on it.
 - **The solution:** Pip's stretched rubber band shows that stored energy is there before anything moves. They release the winch one notch at a time, lower the durians in baskets, and free the spider.
 - **Teamwork:** Pip counts the notches. Momo talks softly to the spider. Basil works the winch.
 - **Courage:** Momo climbs the web to cut the spider free.
-- **Ending:** The spider spins a new web between two trees.
+- **Ending:** Dusk comes, and not one durian has fallen on the village. The spider spins a new web between two trees.
 - **How the buddies defeat Dr Hoax:** Pip counts the notches, and Basil lets the last one go when he is standing under the net. It drops one soft load on him: his own banner.
+- **How it comes back on Dr Hoax:** For his close-up he stands right under the net, beside the Mega-Winder. If the net had snapped, the cables and the full load would have come down on him first. Because Basil lets it out one notch at a time, all that lands on him is his own banner. The market traders refuse to work with him again, the orchard sends him the bill for its damaged trees, and the Mega-Winder is taken away.
 - **What he does instead of reflecting:** He edits the buddies out of the footage.
 
 ## EP8 · Dazzle · The Night of the Nian (Chinese New Year special)
@@ -123,13 +137,15 @@ The buddies: **Pip is careful** (observes, measures, records). **Momo is curious
 - **Setting:** A bay town on New Year's Eve, with a mountain behind.
 - **Monster:** Dazzle, the Nian beast.
 - **How Dr Hoax causes it:** He calls the festival lights and drums "deadly rays" and has them all switched off.
-- **The problem:** In the dark and quiet, the hungry Nian comes down the mountain towards the night market and the children's lion dance, before midnight.
+- **The problem:** With every lantern and drum switched off, the town is dark and silent on its busiest night. Two thousand people are packed into the narrow streets of the night market, and thirty children are waiting to start the lion dance. The hungry Nian is coming down the mountain straight towards them and will reach the market before midnight. In the dark nobody can see which way to run.
+- **If the buddies fail:** The Nian walks into a packed, dark market. People are hurt in the rush to get away, with the children at the front in the most danger, and the traders lose the stalls that earn them half their year's money.
 - **First try fails:** Basil says light and sound are just "rays", not energy, and tries to chase the Nian with a stick.
 - **The solution:** Pip shows on a small lamp and buzzer that electrical energy is converted to light and sound energy. They power the lanterns and drums along one road, so the Nian turns away from the market, and they leave a feast for it at the mountain gate.
 - **Teamwork:** Pip plans the line of lanterns. Momo finds out the Nian is hungry, not angry. Basil beats the big drum.
 - **Courage:** Basil drums alone at the front as the Nian comes down the street.
-- **Ending:** Midnight strikes, the Nian eats at the gate, and the town celebrates.
+- **Ending:** The market is lit again and the children finish their lion dance unharmed. Midnight strikes, the Nian eats at the gate, and the town celebrates.
 - **How the buddies defeat Dr Hoax:** The buddies light the road so the Nian's path home runs past his stage. The Nian eats his snack table while he hides under it, and the town cheers the buddies at midnight.
+- **How it comes back on Dr Hoax:** He built his stage at the mountain end of the main street, in the dark he ordered, so he is the first thing the Nian reaches. He is safe only because the buddies' lit road and the feast at the gate lead the Nian on past him. It eats his sponsor's New Year hampers while he hides under the table, live. The sponsor withdraws, and the lantern and drum sellers send him the bill for their lost night.
 - **What he does instead of reflecting:** He calls the buddies "reckless" for using lights and drums.
 
 ## EP9 · Free-Lunch · The Forever Box
@@ -138,13 +154,15 @@ The buddies: **Pip is careful** (observes, measures, records). **Momo is curious
 - **Setting:** An island power station and river.
 - **Monster:** Free-Lunch, a giant electric eel.
 - **How Dr Hoax causes it:** He sells a "Forever Box" that needs no fuel. A captive eel is hidden inside it. The island switches off its power station.
-- **The problem:** The eel is exhausted and starving. The lights are fading, and the clinic's fridge will fail by nightfall.
+- **The problem:** The Forever Box is failing, because the eel hidden inside it is exhausted and starving. The lights are fading across the island. The clinic's fridge holds the medicine for 60 patients and the vaccines for every baby on the island, and it will be warm by nightfall. The next medicine boat is five days away.
+- **If the buddies fail:** The medicine spoils in the warm fridge and 60 patients go five days without it. Some of them may not last that long, and the eel dies in the tank.
 - **First try fails:** Basil says the fan's energy comes from the switch, and flicks it faster.
 - **The solution:** Pip traces the conversion chain backwards from the light to its source and finds the hidden tank. They free the eel into the river, and restart the power station.
 - **Teamwork:** Pip draws the chain. Momo hears splashing inside the box. Basil lifts the tank lid.
 - **Courage:** Basil reaches into the tank with rubber gloves to guide the eel out.
-- **Ending:** The lights come on, and the eel swims upstream.
+- **Ending:** The clinic fridge is cold again with twenty minutes to spare. The lights come on, and the eel swims upstream.
 - **How the buddies defeat Dr Hoax:** Basil lifts the lid on camera, Momo holds the microphone to the splashing, and Pip shows the conversion chain. Everyone sees the hidden tank, and the islanders ask for their money back.
+- **How it comes back on Dr Hoax:** He takes a heart medicine every day, and it is kept in the same clinic fridge. When the Forever Box fails, his own medicine starts to warm with everyone else's. The buddies restarting the power station is what keeps it cold. The islanders get their money back, and the power company cancels its order for Forever Boxes for ten more islands.
 - **What he does instead of reflecting:** He says the pets planted the tank.
 
 ## EP10 · Loop-Lola · The Forever Coaster
@@ -153,13 +171,15 @@ The buddies: **Pip is careful** (observes, measures, records). **Momo is curious
 - **Setting:** A hillside fun park above dry grassland.
 - **Monster:** "The hill serpent" called Loop-Lola: a family of otters swimming in a line, now riding the coaster.
 - **How Dr Hoax causes it:** His Forever Coaster is advertised as never stopping. Hidden motors keep it going.
-- **The problem:** The brakes are overheating above the dry grass, and the otters are stuck on board.
+- **The problem:** The Forever Coaster cannot stop, and its brakes are glowing hot above grass that has had no rain for two months. One spark will start a grass fire, and fire climbs a hill fast. The park is full, with 600 visitors and one road out, and that road runs through the grass. The otters are stuck on board.
+- **If the buddies fail:** The grass catches fire, the only road out is cut, and 600 visitors are trapped on the hill with the fire climbing towards them. The otters cannot get off the ride.
 - **First try fails:** Basil says the car can climb back to its starting height by itself, and waits for it to stop at the top.
 - **The solution:** Pip's marble on a track never rises back to its starting height. They switch off the hidden motors and lower the starting height so the car stops at the station by itself.
 - **Teamwork:** Pip runs the marble test. Momo finds the hidden motors. Basil works the lift lever.
 - **Courage:** Momo rides in the car to keep the otters calm.
-- **Ending:** The otters slide down the water chute home to the river.
+- **Ending:** The brakes cool, no spark falls, and the 600 visitors walk out by the road. The otters slide down the water chute home to the river.
 - **How the buddies defeat Dr Hoax:** He is riding the coaster for the camera. Momo switches off the hidden motors and Pip lowers the start. The car stops at the station with him in it, hair flat, live.
+- **How it comes back on Dr Hoax:** He is on the coaster himself, strapped in for the camera, going round and round above the smoking brakes. If the grass had caught, he would have been circling over the fire with no way off. The buddies' lowered start is what brings his car to rest at the station. The park owner tears up his contract on air, and the safety inspector makes him pay for the ruined brakes.
 - **What he does instead of reflecting:** He threatens to sue three pets.
 
 ## EP11 · Gas-Bag · Fuel Blockade
@@ -168,13 +188,15 @@ The buddies: **Pip is careful** (observes, measures, records). **Momo is curious
 - **Setting:** An island channel and harbour.
 - **Monster:** Gas-Bag, a swollen giant jellyfish-like floater.
 - **How Dr Hoax causes it:** His Hoard Barrier blocks the fuel tankers so he can sell his own fuel. The creature is tangled in it.
-- **The problem:** The island has one day of fuel. The creature is drying in the sun.
+- **The problem:** The island's power station has one day of fuel left, and Dr Hoax's barrier is keeping the tankers out. When the fuel is gone at noon tomorrow, the pumps that lift the island's drinking water stop, and so does the clinic. Then he will sell his own fuel at ten times the price. The creature tangled in the barrier is drying in the sun and will not live past the next low tide.
+- **If the buddies fail:** The island has no power and no running water, and families must hand over their savings for his fuel. The creature dies on the barrier.
 - **First try fails:** Basil says the fan's energy comes from the wall socket and nothing further back, so there is nothing to worry about.
 - **The solution:** Pip traces the socket back to the power station and its fuel. They run the island's clinic and pumps on solar panels, a wind turbine and the stream's water wheel while they cut the creature free at high tide.
 - **Teamwork:** Pip traces the sources. Momo finds where the barrier is anchored. Basil cuts the ropes.
 - **Courage:** Basil swims under the creature's trailing arms.
-- **Ending:** The channel opens, and the island keeps its solar and wind power.
+- **Ending:** The taps keep running and the clinic stays open the whole time. The channel opens, and the island keeps its solar and wind power.
 - **How the buddies defeat Dr Hoax:** Basil cuts the barrier loose and it drifts round his own fuel boat and ties it up. The island keeps its solar and wind power, and nobody buys his fuel.
+- **How it comes back on Dr Hoax:** The loose barrier wraps round his own fuel boat and jams its propeller, and he is stuck in the channel for a day and a night. He runs out of drinking water on board. The water rowed out to him was pumped by the island's wind turbine and solar panels. He borrowed money to fill that boat with fuel, and now nobody will buy a drop.
 - **What he does instead of reflecting:** He says the pets are "against progress".
 
 ## EP12 · Always-On Ollie · Always-On
@@ -183,13 +205,15 @@ The buddies: **Pip is careful** (observes, measures, records). **Momo is curious
 - **Setting:** A housing estate in a heatwave.
 - **Monster:** "The estate poltergeist" called Always-On Ollie: a troop of macaques switching everything on.
 - **How Dr Hoax causes it:** His Never-Off Clamps hold the switches on, and his gadget rewards the macaques with snacks for flicking them.
-- **The problem:** The estate's power will fail at the 6 p.m. peak, in the heat, with elderly residents at home.
+- **The problem:** It is 38 degrees, and the Never-Off Clamps are holding every switch on the estate on. At the 6 p.m. peak the power will fail for all 2,000 residents. The lifts, the fans, the fridges and the water pumps to the upper floors will all stop at once. Hundreds of old people live alone on the high floors and cannot manage the stairs.
+- **If the buddies fail:** The estate goes dark through the hottest night of the year. Old people are shut in hot flats with no fans, no water and no way down, and people are stuck in the lifts.
 - **First try fails:** Basil says saving a little makes no difference, and leaves his block on.
 - **The solution:** Pip's meter shows how much each block uses. They remove the clamps block by block, switch off what is not needed, and move the snack gadget to the forest edge.
 - **Teamwork:** Pip reads the meter. Momo discovers the "ghost" is the macaques. Basil pulls off the clamps.
 - **Courage:** Pip knocks on every door to ask the residents to switch off.
-- **Ending:** The power holds at 6 p.m., and the macaques are back in the trees.
+- **Ending:** The lifts, fans and water pumps all keep running for the old people upstairs. The power holds at 6 p.m., and the macaques are back in the trees.
 - **How the buddies defeat Dr Hoax:** Pip gets the residents to switch off and Basil pulls the clamps. Momo moves the snack gadget so the macaques' new target is his own studio sign, which goes dark.
+- **How it comes back on Dr Hoax:** His rooftop studio is on the same power line as the estate. At 6 p.m. he is in the lift on his way up to his live show, and if the power had failed he would have been shut in it all night in the heat. The lift keeps moving only because the residents switched off. Then the macaques put out his studio sign, his show goes dark at peak time, and the power company sends him the bill for every clamped switch.
 - **What he does instead of reflecting:** Dr Shortcut visits. The two masterminds agree on one thing only: the buddies must be stopped.
 
 ## EP13 · Rope-Trick · Tug-of-Lies
@@ -198,13 +222,15 @@ The buddies: **Pip is careful** (observes, measures, records). **Momo is curious
 - **Setting:** A bay jetty at the inter-school games.
 - **Monster:** "The Kraken" called Rope-Trick: a giant octopus tangled in the tug-of-war rope.
 - **How Dr Hoax causes it:** His Magnet Rope rigs the match for his show, and its far end is anchored in the bay.
-- **The problem:** The two schools accuse each other of cheating. The octopus is pulling the jetty down as the tide rises.
+- **The problem:** Three hundred pupils and parents are packed on the old wooden jetty for the final, and the two schools are busy accusing each other of cheating. The tangled octopus is pulling on the rope, and with every pull another jetty post cracks. The tide is rising: in twenty minutes the water below will be over the children's heads. The jetty is also the bay's only landing for the ferry and the fishing boats.
+- **If the buddies fail:** The jetty goes down into deep water with 300 people on it, many of them children who cannot swim. The octopus is pinned under the wreck, and the bay loses its only landing.
 - **First try fails:** Basil says only a pull can help, and has everyone pull harder. The jetty cracks.
 - **The solution:** Pip shows on clay that a push changes shape too. They push the rope's float towards the octopus to slacken it, and both schools pull together to lift the anchor.
 - **Teamwork:** Pip marks which way each force acts. Momo dives to see what is on the rope. Basil leads the two teams as one.
 - **Courage:** Momo dives beside the octopus to unhook it.
-- **Ending:** The octopus swims off, and the schools share the trophy.
+- **Ending:** The jetty holds, and all 300 people walk off it. The octopus swims off, and the schools share the trophy.
 - **How the buddies defeat Dr Hoax:** Pip shows both schools the magnet in the rope with a steel bucket. The rope then sticks to his metal award badge, the two teams pull together, and he goes off the jetty into the shallows.
+- **How it comes back on Dr Hoax:** His commentary tower stands on the far end of the jetty, over the deepest water, and it is the first part to lean. He is up it, on air, holding on to the rail. It settles only when the buddies slacken the rope. Then his own Magnet Rope pulls him into the shallows in front of both schools, the games committee cancels his broadcast contract, and he must pay for the cracked jetty.
 - **What he does instead of reflecting:** He says the schools cheated with the pets' help.
 
 ## EP14 · Gate-Crasher · Flood Gate
@@ -213,13 +239,15 @@ The buddies: **Pip is careful** (observes, measures, records). **Momo is curious
 - **Setting:** A canal and its flood gate in a storm.
 - **Monster:** "The canal dragon" called Gate-Crasher: a huge crocodile wedged in the gate.
 - **How Dr Hoax causes it:** His Stuck-Open Wedge kept the gate open so his film boat could pass.
-- **The problem:** The storm surge will flood the estate within the hour. The crocodile is trapped.
+- **The problem:** The flood gate is wedged open and a storm surge is coming up the canal. Within the hour it will be in the estate, where 800 families live and the ground-floor flats and the nursery lie below the canal bank. It is night, and most people are asleep. The crocodile is trapped in the gate, and the rising water will cover it.
+- **If the buddies fail:** The surge pours into the ground-floor homes in the dark while families sleep. The crocodile drowns in the gate.
 - **First try fails:** Basil says the rushing water will slow down and stop by itself.
 - **The solution:** Pip shows with a rolling ball that a force is needed to stop it or turn it. They free the crocodile with a lever and a pull together, knock out the wedge, and close the gate.
 - **Teamwork:** Pip works out where to push and where to pull. Momo calms the crocodile by covering its eyes. Basil swings the lever.
 - **Courage:** Basil stands beside the crocodile's jaws.
-- **Ending:** The gate holds, and the crocodile swims back to the mangrove.
+- **Ending:** The surge hits the closed gate with four minutes to spare. The gate holds, and the crocodile swims back to the mangrove.
 - **How the buddies defeat Dr Hoax:** The buddies close the gate. The estate stays dry, and his film boat is left sitting on the mud inside until the storm passes.
+- **How it comes back on Dr Hoax:** His film boat is in the canal just inside the gate, with him on board filming the storm. The surge would have thrown it against the bridge. The closed gate is what saves him, and it leaves his boat sitting on the mud with the whole estate watching. The council fines him for the wedge, and the boat hire company keeps his deposit.
 - **What he does instead of reflecting:** He films himself as the hero of the flood and leaves the buddies out.
 
 ## EP15 · Lucky-Magnet Mo · Lucky Magnets
@@ -228,13 +256,15 @@ The buddies: **Pip is careful** (observes, measures, records). **Momo is curious
 - **Setting:** A town beside a railway and a scrapyard.
 - **Monster:** Lucky-Magnet Mo, a clanking burrowing beast covered in iron scraps.
 - **How Dr Hoax causes it:** He sells Mag-Bands that "stop germs", made from scrap he dumped where Mo lives.
-- **The problem:** People have stopped washing their hands and sniffles are spreading before the school camp. Mo is too heavy to burrow and is stuck on the railway line before the morning train.
+- **The problem:** People have stopped washing their hands because they trust the Mag-Bands, and a heavy flu is running through the town. Forty children are ill in bed two days before the school camp, and babies and old people get it worst. Mo, weighed down with iron scrap, is stuck on the railway line on a blind bend. The morning train, with 300 workers and pupils on board, is due at 7.10.
+- **If the buddies fail:** The train hits Mo on the bend and may leave the rails with 300 people on board. The flu spreads through the whole town, and the weakest end up in hospital.
 - **First try fails:** Basil wears six bands and does not wash. He catches the sniffles.
 - **The solution:** Pip's test shows a magnet attracts iron without touching it, and does nothing to soap, cloth or germs. They pull the scraps off Mo with a strong magnet from a distance, and bring back hand washing.
 - **Teamwork:** Pip tests the materials. Momo finds Mo under the pile of scrap. Basil swings the big magnet.
 - **Courage:** Pip stays on the track with Mo as the train's whistle sounds.
-- **Ending:** Mo burrows away, and the camp goes ahead.
+- **Ending:** The 7.10 passes safely, and with soap back at every sink the flu stops spreading. Mo burrows away, and the camp goes ahead.
 - **How the buddies defeat Dr Hoax:** Basil swings the big magnet. His crate of Mag-Bands flies to it with him holding on. Pip hands him a bar of soap.
+- **How it comes back on Dr Hoax:** The 7.10 is carrying his crew and 5,000 Mag-Bands to the camp, and he is filming beside the line on the bend. The train gets through only because the buddies have cleared Mo and the scrap off the track. He has trusted his own bands and not washed, so he has the flu himself, and soap is what stops it going through his crew. The camp cancels its order, parents queue for refunds, and the railway bills him for the dumped scrap.
 - **What he does instead of reflecting:** He sneezes through a video blaming the pets.
 
 ## EP16 · Slick · Bigfoot's Christmas (Christmas special)
@@ -243,13 +273,15 @@ The buddies: **Pip is careful** (observes, measures, records). **Momo is curious
 - **Setting:** A snowy mountain village on Christmas Eve.
 - **Monster:** Slick, a Bigfoot whose fur is soaked in oil.
 - **How Dr Hoax causes it:** His Oil Jet sprayed the mountain path for a "fastest sledge" stunt.
-- **The problem:** Bigfoot cannot climb home and keeps sliding towards the village and its Christmas market. A snowstorm arrives tonight.
+- **The problem:** The oiled path is the only road in or out of the village, and nothing on it can grip. The lorry bringing the winter's food and heating fuel cannot climb it, and a snowstorm arrives tonight. Bigfoot cannot climb home either. It keeps sliding down towards the Christmas market, where 400 people are packed in the square at the foot of the path.
+- **If the buddies fail:** The village is cut off in the storm with no food or fuel for a week. Bigfoot slides into the crowded square, and is then left to freeze on the open slope.
 - **First try fails:** Basil says friction is always bad, and polishes the path smoother to help Bigfoot along.
 - **The solution:** Pip's block test on smooth, oily and rough boards shows the rough one holds. They lay rough mats and grit up the path, wash the oil from Bigfoot's feet, and it climbs home.
 - **Teamwork:** Pip tests the surfaces. Momo follows the giant footprints to find Bigfoot is frightened. Basil lays the mats up the slope.
 - **Courage:** Momo holds Bigfoot's hand on the first steps.
-- **Ending:** Bigfoot waves from the ridge as the village lights its tree.
+- **Ending:** The supply lorry grips the gritted road and reaches the village before the storm. Bigfoot waves from the ridge as the village lights its tree.
 - **How the buddies defeat Dr Hoax:** The buddies grit the whole path before his sledge stunt. The sledge stops dead and he goes head first into a snowbank, live on Christmas Eve.
+- **How it comes back on Dr Hoax:** His sledge run is down the same oiled path, which ends at the stone wall of the market square. With no friction he could never have stopped before the wall. The buddies' grit stops the sledge dead and puts him in a snowbank, live on Christmas Eve. The toy company that paid for the stunt drops him, and the village sends him the bill for cleaning the oil off its only road.
 - **What he does instead of reflecting:** He says they ruined Christmas television.
 
 ## EP17 · Grip-Trick · The Roof Monster
@@ -258,13 +290,15 @@ The buddies: **Pip is careful** (observes, measures, records). **Momo is curious
 - **Setting:** A housing estate with a climbing wall.
 - **Monster:** "The roof monster" called Grip-Trick: a giant tokay gecko with a booming call.
 - **How Dr Hoax causes it:** He cages lizards as "mutant super-grip geckos" and sells Gecko Gloves, saying more grip is always better.
-- **The problem:** The caged lizards are dying and mosquitoes are multiplying. Children wearing the gloves are stuck high on the climbing wall.
+- **The problem:** Six children wearing Gecko Gloves are stuck twelve metres up the climbing wall in the afternoon sun. Their arms are tiring, a thunderstorm is due at four, and if they pull their hands out of the gloves they will fall. With the lizards caged, the estate's mosquitoes have multiplied, and nine people already have dengue fever. The caged lizards are dying.
+- **If the buddies fail:** A tired child slips out of the gloves and falls, or the storm catches all six on the wall. The lizards die, and dengue spreads from block to block.
 - **First try fails:** Basil puts on two pairs of gloves to rescue them, and sticks to the wall too.
 - **The solution:** Pip lists where friction helps and where it is a problem. They reduce the grip with powder so the children can slide down the rope, and release the lizards.
 - **Teamwork:** Pip makes the list. Momo finds the cages. Basil, still stuck, guides the children from the wall.
 - **Courage:** Basil lets go first to show the rope is safe.
-- **Ending:** The gecko calls from the roof, and the mosquitoes disappear.
+- **Ending:** All six children are on the ground before the first thunder. The gecko calls from the roof, and the mosquitoes disappear.
 - **How the buddies defeat Dr Hoax:** He is stuck to his own stall by his own gloves. The buddies free the children first and leave him until last. Pip brings the powder only when he says out loud that the gloves stick too well.
+- **How it comes back on Dr Hoax:** He is stuck to his own stall by his own gloves, out in the open, while the mosquitoes his cages let multiply bite him and the storm clouds come over. He cannot swat one. Pip's powder is the only thing that gets him off. Parents bring back every pair of gloves, and the town council fines him for caging wild lizards and closes the stall.
 - **What he does instead of reflecting:** He does not say thank you. He says the powder was his idea.
 
 ## EP18 · Tide-Turner · The Mermaid
@@ -273,13 +307,15 @@ The buddies: **Pip is careful** (observes, measures, records). **Momo is curious
 - **Setting:** A seagrass bay and a seaside village.
 - **Monster:** "The mermaid" called Tide-Turner: a dugong and her calf.
 - **How Dr Hoax causes it:** His Anti-Gravity Dish will "switch off gravity" to stop the flood. Its platform has fenced in the shallows.
-- **The problem:** High water will flood the village tonight. The calf is trapped behind the platform in water too shallow to swim.
+- **The problem:** The highest water of the year reaches the village at ten tonight. Because Dr Hoax has promised to switch off gravity, nobody has stacked a sandbag or moved to higher ground, and 150 families plan to sleep at home beside the sea. His dish platform has fenced in the shallows. The dugong calf is trapped behind it in water too shallow to swim, cut off from its mother.
+- **If the buddies fail:** The sea comes into 150 homes in the dark while families sleep, trusting a dish that does nothing. The calf, cut off from its mother and the seagrass, dies.
 - **First try fails:** Basil says gravity pulls only on falling things, and waits for the dish to work.
 - **The solution:** Pip shows gravitational force acting on a resting object with a spring balance. The dish cannot work, so they protect the village with sandbags, open the platform fence, and let the rising water float the dugongs free.
 - **Teamwork:** Pip takes the readings. Momo hears the calf calling. Basil stacks sandbags and opens the fence.
 - **Courage:** Momo swims beside the calf to the gap.
-- **Ending:** The village stays dry, and the dugongs graze on the seagrass.
+- **Ending:** The water rises to the top row of sandbags and stops there. The village stays dry, and the dugongs graze on the seagrass.
 - **How the buddies defeat Dr Hoax:** He switches on the dish, live. Pip drops an apple above it. It falls.
+- **How it comes back on Dr Hoax:** His platform is the lowest thing in the bay. As the water rises it covers the deck, the cables and his shoes, live, and he has to wade ashore and stand behind the buddies' sandbags with the villagers. The dish is ruined by sea water. The village council refuses to pay him and asks for its deposit back.
 - **What he does instead of reflecting:** He says the pets tampered with gravity.
 - **Teacher's ruling:** Tides may be mentioned as the setting only.
 
@@ -289,13 +325,15 @@ The buddies: **Pip is careful** (observes, measures, records). **Momo is curious
 - **Setting:** A rainforest clearing.
 - **Monster:** "The mutant space plant" called Weightless Wanda: a giant Rafflesia flower.
 - **How Dr Hoax causes it:** He says seeds flown in space "gain mutant mass and turn giant", and points to the flower as proof.
-- **The problem:** The villagers plan to burn the forest patch before the flower finishes its few days of bloom.
+- **The problem:** It is the dry season, and the forest floor is as dry as paper. Frightened of the 'mutant plant', the villagers will set fire to the forest patch at sunset, before the flower finishes its few days of bloom. The patch joins the forest round the village, where 80 families earn their living from honey, fruit and rattan. Their wooden houses stand at its edge.
+- **If the buddies fail:** The fire cannot be held to one patch. It takes the forest the village lives on and reaches the wooden houses, and one of the rarest flowers in the world is gone.
 - **First try fails:** Basil says the seeds must have gained mass in space, and backs away from them.
 - **The solution:** Pip measures the seeds' mass on a balance: it is the same as ordinary seeds. They show the flower in an old nature book, drawn long before any rocket.
 - **Teamwork:** Pip measures. Momo finds the old book in the village library. Basil stands in front of the torches.
 - **Courage:** Basil blocks the path of the crowd.
-- **Ending:** The flower opens fully, and the village guards it.
+- **Ending:** The torches are put out in the stream. The flower opens fully, and the village guards it.
 - **How the buddies defeat Dr Hoax:** Pip puts his "mutant" seeds on the balance on camera: ordinary. Momo opens the old book, and Basil fans the flower's smell towards his film crew, who run.
+- **How it comes back on Dr Hoax:** His film camp and lorries are parked in the clearing beside the flower, with one track out through the dry forest. If the torches had been lit, the fire would have closed that track with him and his crew inside. Basil standing in front of the torches is what saves them. Then the flower's smell sends his crew running, the channel cancels his Space Seeds series, and he has to hand back the sponsor's money.
 - **What he does instead of reflecting:** He ends the broadcast early.
 
 ## EP20 · Boing · Spring-Heeled
@@ -304,13 +342,15 @@ The buddies: **Pip is careful** (observes, measures, records). **Momo is curious
 - **Setting:** A school playground beside a small wood.
 - **Monster:** "Spring-heeled Jack" called Boing: a giant tree frog bounding over the rooftops.
 - **How Dr Hoax causes it:** His Super-Squash Clamps hold every spring rider and nest-box pole compressed, for a "biggest bounce" video.
-- **The problem:** The clamps are failing. The nest boxes have chicks in them, and recess is in twenty minutes.
+- **The problem:** Forty steel spring riders and nest-box poles are clamped flat, each one holding a huge force, and the clamps are slipping. When a clamp fails, the rider is thrown as high as the school roof. The bell rings for recess in twenty minutes, and 300 children will run straight onto the playground. The nest boxes have chicks in them, and the frog's eggs are under a rider.
+- **If the buddies fail:** The springs go off among 300 children at play. The chicks are thrown from their boxes and the frog's eggs are crushed.
 - **First try fails:** Basil says a spring exerts a force only once it is released, and sits on one. The clamp slips.
 - **The solution:** Pip's spring and weights show the force is there while it is compressed. They release each spring slowly with a second clamp, lowest first.
 - **Teamwork:** Pip decides the order. Momo finds the frog guarding its eggs under a rider. Basil holds each spring down.
 - **Courage:** Basil holds the biggest spring while Pip loosens it.
-- **Ending:** The frog hops home with its eggs safe, and recess begins.
+- **Ending:** Every spring is safely released two minutes before the bell. The frog hops home with its eggs safe, and recess begins.
 - **How the buddies defeat Dr Hoax:** The buddies release his biggest spring slowly, on camera. His "biggest bounce" is one small hop.
+- **How it comes back on Dr Hoax:** For his 'biggest bounce' he is sitting on the biggest spring himself, with its clamp slipping under him. If it had failed he would have been thrown over the school roof. The buddies' slow release lets him down with one small hop, on camera. The school sends him the bill for forty riders, his toy sponsor pulls out, and he is banned from every school in the district.
 - **What he does instead of reflecting:** He blames the pets for "taking the spring out of it".
 
 ## EP22 · Clean-Sweep Cora · Garden Blight
@@ -319,13 +359,15 @@ The buddies: **Pip is careful** (observes, measures, records). **Momo is curious
 - **Setting:** A school eco-garden.
 - **Monster:** "The garden dragon" called Clean-Sweep Cora: a pangolin and her pup.
 - **How Dr Hoax causes it:** His video blames her for a leaf mould and tells the school to pull out every plant. His Rip-It-All Rakes are booked.
-- **The problem:** The garden will be stripped on Friday. The pangolin, the pond life and the shade would all be lost.
+- **The problem:** It is the hottest week of the year, and the eco-garden is the only shade the school has: its trees cool the playground, the canteen and the kindergarten rooms. Dr Hoax says the 'garden dragon' spreads a deadly mould. On Friday morning his rakes will strip every plant and the pond with them, and on Friday afternoon 600 children have sports day on that bare ground. Forty more schools have booked the rakes.
+- **If the buddies fail:** Six hundred children spend sports day in full sun with no shade anywhere, and the youngest fall ill from the heat. The pangolin and her pup are driven out, and forty more school gardens are stripped.
 - **First try fails:** Basil says an environment is only its living things, and starts pulling plants.
 - **The solution:** Pip records light, water and air movement at each bed. The mould grows where it is damp, still and shady. They prune for light and air and water less. The mould stops.
 - **Teamwork:** Pip records. Momo finds the pangolin eating ants, not leaves. Basil prunes.
 - **Courage:** Pip presents the results to the whole school assembly.
-- **Ending:** The garden stays, and the pangolin keeps the ants in check.
+- **Ending:** Sports day goes ahead in the shade of the pruned trees. The garden stays, and the pangolin keeps the ants in check.
 - **How the buddies defeat Dr Hoax:** He is the guest speaker at the assembly. Pip presents the readings, the pupils vote to keep the garden, and the rakes are sent away. Ants from the pangolin's corner find his podium.
+- **How it comes back on Dr Hoax:** The same mould is on the plants at the garden centre that sponsors his show: by his own rule, every plant there must be ripped out too. Pip's method of more light, more air and less water is what saves the sponsor's stock. But the sponsor has watched the assembly and ends his contract. All forty schools cancel the rakes he has already paid to hire.
 - **What he does instead of reflecting:** He hears pupils laughing at it and blames the buddies.
 
 ## EP23 · Sunny-Side Sly · Heat Dome
@@ -334,13 +376,15 @@ The buddies: **Pip is careful** (observes, measures, records). **Momo is curious
 - **Setting:** A wooded stream in a heatwave.
 - **Monster:** "The gliding ghost" called Sunny-Side Sly: a colugo at dusk.
 - **How Dr Hoax causes it:** He says cutting the trees will give more sun and more life, and brings his Shade-Shredder.
-- **The problem:** The shade trees fall at noon. The stream is drying.
+- **The problem:** The stream is the only water for the 90 families of the village and their animals, and in the heatwave it is down to a trickle. The trees keep it cool and damp. At noon, three hours from now, Dr Hoax's Shade-Shredder will cut them all down. The colugo and every animal on the stream live in that shade.
+- **If the buddies fail:** In full sun the last pools dry up within days. The village has no water in the hottest week of the year and the families must leave, and the stream's animals die.
 - **First try fails:** Basil, who loves heat, says more light always means more living things, and lies in the sun until even he is too hot.
 - **The solution:** Pip's thermometer shows it is much cooler and damper under the trees, and they count far more living things there. They show the readings, and the shredder is stopped.
 - **Teamwork:** Pip measures. Momo counts the animals in the shade. Basil admits he was wrong, in front of the crowd.
 - **Courage:** Momo climbs the first tree marked for cutting.
-- **Ending:** The trees stand, and the colugo glides at dusk.
+- **Ending:** The stream keeps running, and the village keeps its water. The trees stand, and the colugo glides at dusk.
 - **How the buddies defeat Dr Hoax:** The buddies invite him to stand in his cleared sunny patch with a thermometer, for his own show. He gives up and sits in the shade of the tree Momo is guarding.
+- **How it comes back on Dr Hoax:** For his own show he stands in the patch he has already cleared, in his thick suit, holding a thermometer. Within minutes he is dizzy with the heat. What saves him is the shade of the tree Momo is guarding and a cup of water from the stream he wanted to open to the sun. The crowd sees it all: the village sends the Shade-Shredder away, the timber buyer cancels, and he is left with the hire bill.
 - **What he does instead of reflecting:** He leaves before anyone can film him in the shade.
 
 ## EP24 · Count-Off · Plastic Tide
@@ -349,28 +393,30 @@ The buddies: **Pip is careful** (observes, measures, records). **Momo is curious
 - **Setting:** A wetland reserve.
 - **Monster:** "The mud aliens" led by Count-Off: horseshoe crabs tangled in plastic.
 - **How Dr Hoax causes it:** His Fake-Census Drone counts at the wrong time and place and reports the wetland empty, so it can be filled in.
-- **The problem:** The diggers arrive at low tide tomorrow.
+- **The problem:** Sixty fishing families live on the fish, prawns and crabs that grow up in the wetland. Dr Hoax's fake count says nothing lives there, so the council has agreed to fill it in with sand. The diggers arrive at low tide tomorrow, at six in the morning. The horseshoe crabs are tangled in plastic under the mud and cannot move out of the way.
+- **If the buddies fail:** The wetland and every population in it are buried under sand within a week. The fishing boats come home empty, sixty families lose their living, and the horseshoe crabs are buried with it.
 - **First try fails:** Basil counts from the boardwalk at midday, sees little, and agrees it is empty.
 - **The solution:** Pip sets out a proper count: the mud, the water and the trees, at low water and at dusk. They record each population and present the whole community. They free the crabs from the plastic.
 - **Teamwork:** Pip designs the count. Momo finds the crabs under the mud. Basil hauls out the plastic.
 - **Courage:** Basil wades into deep mud among the "aliens".
-- **Ending:** The wetland is saved, and the count becomes a yearly event.
+- **Ending:** The diggers are turned back at the gate, and the fishing boats go out as usual. The wetland is saved, and the count becomes a yearly event.
 - **How the buddies defeat Dr Hoax:** The buddies present the real count at the hearing, and Basil tips the recovered plastic, with his logo on it, at his feet. The filling-in is cancelled and his viewer count is the lowest ever.
+- **How it comes back on Dr Hoax:** His drone comes down in the mud, tangled in his own plastic, and he wades out to fetch it as the tide turns. He sinks to the waist. Basil, who knows the mud from the count, hauls him out on a rope of the recovered plastic. At the hearing the developer cancels his fee, the council fines him for the plastic with his logo on it, and his viewer count is the lowest ever.
 - **What he does instead of reflecting:** "If people trust the pets and Heart, I will make a voice of my own." This leads to MIRROR.
 
 ---
 
 ## Notes for the review
 
-- The season plan has no story for P6 EP21, and EP25 to EP30 are the finale with Dr Hoax, Dr Shortcut, MIRROR and Heart. These are not rewritten here.
+- P6 EP21 and the finale EP25 to EP30 are written below (accepted 10 Dec 2026).
 - Each buddy has the brave moment about one-third of the time across the two seasons.
 - Every "first try fails" uses a misconception from the present Crisis Map.
 
 ---
 
-# DRAFT for the teacher's review (10 Dec 2026): Primary 6 EP21 and the finale, EP25 to EP30
+# ACCEPTED by the teacher on 10 Dec 2026: Primary 6 EP21 and the finale, EP25 to EP30
 
-Status: DRAFT, not accepted. Written after the teacher's "yes" to drafting the unwritten episodes. The science lines for these seven episodes are NOT taken from the Explained plan, which has no entry for them here. They use Primary 6 syllabus wording (forces; food chains and food webs; adaptations; Man's impact) and must be checked by the teacher before use. Heart is seen on screen only in EP30 and only from the teacher's own picture of her. Dr Hoax and MIRROR are not designed yet.
+Status: ACCEPTED on 10 Dec 2026 ("accepted, rebuild the crisis map with all 58 episodes"). Written after the teacher's "yes" to drafting the unwritten episodes. The science lines for these seven episodes are NOT taken from the Explained plan, which has no entry for them here. They use Primary 6 syllabus wording (forces; food chains and food webs; adaptations; Man's impact) and must be checked by the teacher before use. Heart is seen on screen only in EP30 and only from the teacher's own picture of her. Dr Hoax and MIRROR are not designed yet.
 
 **Stakes rule (teacher, 10 Dec 2026):** the outcome of every episode must be massive: it threatens people's lives or their livelihood, against a clock. Each episode below says what happens "if the buddies fail". The disaster must also come back on the mastermind who caused it: his own life or livelihood is caught in it, and he pays for it in public ("How it comes back on him").
 
