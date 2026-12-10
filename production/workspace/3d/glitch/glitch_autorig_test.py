@@ -20,7 +20,11 @@ def both_up(): [(aim(n + "Arm", (s * 0.7, -0.1, 0.7)), aim(n + "ForeArm", (s * 0
 def reach(): [(aim(n + "Arm", (s * 0.25, -1, -0.15)), aim(n + "ForeArm", (s * 0.05, -1, 0.1)), aim(n + "Hand", (0, -1, 0.1))) for n, s in (("Left", 1), ("Right", -1))]
 def head_turn(): turn("Head", tz=35)
 def step(): turn("LeftUpLeg", fx=-30); turn("RightUpLeg", fx=30)
-POSES = {"rest": lambda: None, "wave": wave, "both_up": both_up, "reach": reach, "head_turn": head_turn, "leg_step": step}
+def spin():
+    for n in ("LeftWheel", "RightWheel"):
+        pb = rig.pose.bones[n]; pb.rotation_mode = 'XYZ'; pb.rotation_euler = (0, math.radians(float(os.environ.get("SPIN", 60))), 0)
+    upd()
+POSES = {"rest": lambda: None, "wave": wave, "both_up": both_up, "reach": reach, "head_turn": head_turn, "leg_step": step, **({"wheel_spin": spin} if "LeftWheel" in rig.pose.bones else {})}
 me0 = body.data; E = np.array([e.vertices[:] for e in me0.edges]); P0 = np.array([(body.matrix_world @ v.co)[:] for v in me0.vertices]); L0 = np.linalg.norm(P0[E[:, 0]] - P0[E[:, 1]], axis=1); gi = {g.index: g.name for g in body.vertex_groups}
 share = {}
 for v in me0.vertices:

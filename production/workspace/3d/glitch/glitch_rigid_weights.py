@@ -56,15 +56,48 @@ for side, sg in (("Left", 1), ("Right", -1)):
     s = flood((P[:, 2] < 0.05) & (sg * P[:, 0] > 0), (LW[side] > LEGW) & (sg * P[:, 0] > 0) & (part == "body")); part[s] = side + "Leg"
     print("%s leg: %d points, |x| %.3f to %.3f, z up to %.3f" % (side, s.sum(), np.abs(P[s, 0]).min(), np.abs(P[s, 0]).max(), P[s, 2].max()))
 a = (P[:, 2] > ANT) & (part == "body"); part[a] = "antenna"; print("antenna: %d points, |x| up to %.3f" % (a.sum(), np.abs(P[a, 0]).max()))
+# Wheels that turn. Each wheel = the leg points from the tyre's inner face outwards, within the tyre radius of the axle.
+# Axle centre and radius are measured from the outer 5 cm of the tyre; the inner face is the last slice (going inwards)
+# that still has skin all the way round the axle (11 of 12 sectors); beyond it is strut. A Wheel bone lies along the axle.
+from mathutils import Vector as _V
+_ti = next(nd.image for m in me.materials if m and m.use_nodes for nd in m.node_tree.nodes if nd.type == 'TEX_IMAGE' and nd.image and nd.image.size[0] > 256)
+_tw, _th = _ti.size; _tx = np.array(_ti.pixels[:], dtype=np.float32).reshape(_th, _tw, -1); VCOL = np.zeros((n, 3)); _uv = me.uv_layers[0].data; GREY_L = float(os.environ.get("GREY_L", 0.62)); TY_IN = float(os.environ.get("TY_IN", 0.0))
+for l in me.loops: u = _uv[l.index].uv; VCOL[l.vertex_index] = _tx[min(_th - 1, int(u.y % 1 * _th)), min(_tw - 1, int(u.x % 1 * _tw)), :3]
+WH = {}
+for side, sg in (("Left", 1), ("Right", -1)):
+    k = np.where(part == side + "Leg")[0]; Q = P[k]; ax = sg * Q[:, 0]; ty = ax > ax.max() - 0.05
+    cy = (Q[ty, 1].min() + Q[ty, 1].max()) / 2; cz = (Q[ty, 2].min() + Q[ty, 2].max()) / 2; R = (Q[ty, 2].max() - Q[ty, 2].min()) / 2; rad = np.hypot(Q[:, 1] - cy, Q[:, 2] - cz)
+    XI = ax.max(); cov = []; seen_tyre = False
+    for x in np.arange(ax.max(), ax.min(), -0.005):
+        sl = (ax <= x) & (ax > x - 0.005); big = sl & (rad > 0.6 * R)
+        # a tyre slice has skin all the way round the axle; a strut slice only above it
+        c = len(set((np.degrees(np.arctan2(Q[big, 2] - cz, Q[big, 1] - cy)) // 30).astype(int))) if big.sum() else 0; cov.append((round(float(x), 3), c))
+        if c >= 6: XI = x - 0.005; seen_tyre = True
+        elif c < 3 and seen_tyre: break      # the empty gap between tyre and strut (measured: about 10 mm wide)
+    print("  %s sectors (of 12) with skin, slice by slice inwards: %s" % (side, " ".join("%.3f:%d" % t for t in cov[::2])))
+    # the strut runs down into the hub inside this region, so colour decides: tyre and hub are grey (dark, no hue),
+    # the strut is light silver and teal. Wheel = grey points joined to the tyre through grey points.
+    col = VCOL[k]; lum = col @ [0.3, 0.6, 0.1]; sat = col.max(1) - col.min(1); grey = (lum < GREY_L) & (sat < 0.10)
+    print("  %s leg colours: lightness quartiles %s; grey points %d of %d" % (side, np.round(np.percentile(lum, [10, 25, 50, 75, 90]), 2), grey.sum(), len(k)))
+    # the tyre and the strut do not touch along the axle (empty slices between them), so the wheel is simply every
+    # leg point outside that gap, within the tyre radius, that is not teal bowl skin above the wheel
+    wm = np.zeros(n, bool); wm[k[(ax >= XI) & (rad <= R * 1.05) & ~((sat > 0.15) & (Q[:, 2] > cz + 0.5 * R))]] = True
+    w = wm[k]; part[k[w]] = side + "Wheel"
+    tb = ~w & (sat > 0.15) & (Q[:, 2] > cz + 0.5 * R); part[k[tb]] = "body"; print("  %s: %d teal points above the wheel go back to the body (they are the bowl under the body)" % (side, tb.sum())); WH[side] = (sg * (XI + ax.max()) / 2, cy, cz)
+    print("%s wheel: %d points; axle centre y %.3f z %.3f, radius %.0f mm, tyre from |x| %.3f to %.3f; strut keeps %d points" % (side, w.sum(), cy, cz, 1000 * R, XI, ax.max(), (~w).sum()))
+bpy.context.view_layer.objects.active = rig; bpy.ops.object.mode_set(mode='EDIT'); RWi = rig.matrix_world.inverted()
+for side, sg in (("Left", 1), ("Right", -1)):
+    eb = rig.data.edit_bones.new(side + "Wheel"); c = _V(WH[side]); eb.head = RWi @ c; eb.tail = RWi @ (c + _V((sg * 0.12, 0, 0))); eb.parent = rig.data.edit_bones[side + "Foot"]; eb.use_deform = True
+bpy.ops.object.mode_set(mode='OBJECT')
 # Cut each arm and each wheel free of the body skin along its join, so the join cannot stretch into a wedge when the
 # part turns (the two edges stay where they are, pushed into each other, as the wheels and claws already are).
 import bmesh
 timg = next(nd.image for m in me.materials if m and m.use_nodes for nd in m.node_tree.nodes if nd.type == 'TEX_IMAGE' and nd.image and nd.image.size[0] > 256)
 TW, TH = timg.size; TEX = np.array(timg.pixels[:], dtype=np.float32).reshape(TH, TW, -1); TEX_SRGB = False   # pixel values are already what the shader uses
 print("SKIN PICTURE %s %dx%d colourspace %s" % (timg.name, TW, TH, timg.colorspace_settings.name))
-bm = bmesh.new(); bm.from_mesh(me); lay = bm.verts.layers.int.new("part"); names = ["body", "antenna", "LeftArm", "RightArm", "LeftLeg", "RightLeg"]
+bm = bmesh.new(); bm.from_mesh(me); lay = bm.verts.layers.int.new("part"); names = ["body", "antenna", "LeftArm", "RightArm", "LeftLeg", "RightLeg", "LeftWheel", "RightWheel"]
 for v in bm.verts: v[lay] = names.index(part[v.index])
-for code in (2, 3, 4, 5):
+for code in (2, 3, 6, 7, 4, 5):
     fs = [f for f in bm.faces if sum(v[lay] == code for v in f.verts) * 2 > len(f.verts)]; nb = len(bm.verts)
     isp = lambda f: sum(v[lay] == code for v in f.verts) * 2 > len(f.verts)
     cutk = {frozenset((tuple(round(c, 6) for c in e.verts[0].co), tuple(round(c, 6) for c in e.verts[1].co))) for e in bm.edges if len(e.link_faces) == 2 and isp(e.link_faces[0]) != isp(e.link_faces[1])}
@@ -116,10 +149,11 @@ for v in bm.verts:        # a point left with the part's label but no face of th
 bm.verts.index_update(); codes = [v[lay] for v in bm.verts]; bm.to_mesh(me); bm.free(); me.update()
 part = np.array([names[c] for c in codes], dtype=object); P = np.array([(ob.matrix_world @ v.co)[:] for v in me.vertices]); n = len(P)
 print("body: %d points" % (part == "body").sum())
-for nm in ("head_end", "Hips"):
+for nm in ("head_end", "Hips", "LeftWheel", "RightWheel"):
     if nm not in ob.vertex_groups: ob.vertex_groups.new(name=nm)
 G = {g.name: g for g in ob.vertex_groups}; gi = {g.index: g.name for g in ob.vertex_groups}
 own = {"LeftArm": ("LeftArm", "LeftForeArm", "LeftHand"), "RightArm": ("RightArm", "RightForeArm", "RightHand"),
+       "LeftWheel": ("LeftWheel",), "RightWheel": ("RightWheel",),
        "LeftLeg": ("LeftUpLeg", "LeftLeg", "LeftFoot", "LeftToeBase"), "RightLeg": ("RightUpLeg", "RightLeg", "RightFoot", "RightToeBase")}
 ch = 0; AWLW = np.zeros(n)
 for v in me.vertices: AWLW[v.index] = sum(g.weight for g in v.groups if part[v.index] in own and gi[g.group] in own[part[v.index]])
@@ -138,7 +172,7 @@ print("WEIGHTS: %d of %d points changed" % (ch, n))
 body = part == "body"
 def pts():
     dg = bpy.context.evaluated_depsgraph_get(); ev = ob.evaluated_get(dg); m = ev.to_mesh(); q = np.array([(ev.matrix_world @ v.co)[:] for v in m.vertices]); ev.to_mesh_clear(); return q
-for nm, rot in (("LeftArm", (70, 0, 40)), ("RightArm", (70, 0, 40)), ("LeftUpLeg", (30, 0, 0)), ("RightUpLeg", (-30, 0, 0)), ("Head", (0, 35, 0)), ("Spine01", (20, 0, 0)), ("head_end", (0, 0, 15))):
+for nm, rot in (("LeftArm", (70, 0, 40)), ("RightArm", (70, 0, 40)), ("LeftUpLeg", (30, 0, 0)), ("RightUpLeg", (-30, 0, 0)), ("Head", (0, 35, 0)), ("Spine01", (20, 0, 0)), ("head_end", (0, 0, 15)), ("LeftWheel", (0, 90, 0)), ("RightWheel", (0, 90, 0))):
     pb = rig.pose.bones[nm]; pb.rotation_mode = 'XYZ'; pb.rotation_euler = [math.radians(r) for r in rot]; bpy.context.view_layer.update(); d = np.linalg.norm(pts() - P, axis=1)
     print("CHECK %-10s turned: body moves at most %.2f mm; other parts move up to %.0f mm" % (nm, 1000 * d[body].max(), 1000 * d[~body].max()))
     pb.rotation_euler = (0, 0, 0); bpy.context.view_layer.update()

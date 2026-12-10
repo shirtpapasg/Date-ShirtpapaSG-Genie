@@ -94,3 +94,26 @@ over 1.5 times: 0.0% in rest, wave, both arms up, reach, leg step (0.1% head tur
 `Glitch_full_movement_test_v3.jpg` (each label inside its own picture's box). Teacher: "great. run a full movement
 test again". The ready-made human walk still does not suit him (arms fold in front, wheels cross).
 Still to do: wheels that spin (Wheel bones), screen face with blink, his own actions.
+
+## v4 wheels that turn, v5 screen face (10 Dec 2026, no credits)
+
+Teacher: "He should roll." and "His wheels do not spin yet, and his screen face and blink are not added. (add them)".
+
+**Wheels (`Glitch_game_v4_wheels.blend`, same script `glitch_rigid_weights.py`).** Axle centre and radius measured from
+the outer 5 cm of each tyre: left y -0.038 z 0.175 radius 171 mm, right y -0.033 z 0.174 radius 172 mm. Going inwards
+slice by slice, the tyre has skin in at least 6 of 12 sectors round the axle down to |x| 0.230; then two empty slices
+(the gap between tyre and strut); the strut has skin in 2 sectors only. Wheel = leg points outside that gap, within
+1.05 radius, not teal bowl skin. Bones `LeftWheel` / `RightWheel` lie along the axles (children of the Foot bones);
+turn them about their own Y axis. Check: body moves 0.00 mm when a wheel turns. Test pose `wheel_spin` (env `SPIN`).
+Lessons: colour tests (grey tyre) left tread highlights behind; the gap along the axle is the clean boundary.
+
+**Screen face (`Glitch_game_v5_faced.blend`, `glitch_face.py IN.blend OUTDIR`, env `SCREEN_BOX`).**
+`glitch_screen_scan.py` scans his front straight on (2 mm per pixel); the glass = the light region enclosed by the
+dark frame: x -312 to 310 mm, z 680 to 1164 mm (622 x 484 mm), saved in `Glitch_screen_box.json`. Colour thresholds
+on the skin failed twice (whole white front, then a thin band), the scan worked.
+Painting measurements (`Glitch_painting_face_measurements.json`, from `glitch_base.jpg`, three-quarter view, so left
+and right were averaged): eyes 0.2465 W either side at 0.395 H, 0.172 W wide; brows at 0.20 H, 0.145 W wide; smile
+at 0.642 H, 0.267 W wide; ink (43, 61, 84). UV layer `FaceUV`, nodes `FaceSticker` / `FaceStickerMix`.
+`faces/`: eyes open, half, closed, happy, surprised, left, right; brows neutral, raised, sad, cross; mouths smile,
+flat, open_small, open_wide, oh, sad; screens question, alert; blink set `Glitch_face_open/half/closed.png`.
+Sheet `Glitch_face_expressions_v1.jpg`. The drawings are mine, in the painting's style: waiting for the teacher's OK.
