@@ -51,3 +51,7 @@ and `glitch_pose_test.py`. Arms wave, lift and reach with under 1% of skin stret
 finished: the wheel cut (last edit of `glitch_rig.py` stops with an error in the hole-closing step; the last good
 output has stray pieces under the body when the wheels turn). Sheet `Glitch_pose_tests_v1.jpg`.
 STOPPED here until she chooses how to go on. Do not spend credits on GLITCH without her explicit OK.
+
+## Choice A: automatic skeleton added to the model already paid for (5 credits; teacher: "yes, go with A and we test", 10 Dec 2026; submitted ONCE)
+
+Higgsfield job `2196d0ff-afa0-499a-88d4-a686d9122b0b`, model 3d_rigging, model_url = the delivered GLB of job `11f91ec2-...`. Do not resubmit; check with jobs_wait. Then: import with `../lim/lim_import.py`, list the bones, pose-test (arms, and what the leg bones do to the struts and wheels), show her. Risk told to her: the skeleton is for two-legged bodies.
