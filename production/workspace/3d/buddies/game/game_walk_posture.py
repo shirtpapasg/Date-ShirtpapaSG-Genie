@@ -4,6 +4,7 @@ reshaped by a small recipe (JSON):
   "swing": {"LeftArm": 0.4, ...}   how big a bone's own movement is, as a share of the original (about its average pose)
   "lean":  {"Spine": [12, 0, 0], ...}   a constant extra turn of a bone, in degrees about her own axes:
            first number tips forward (+) or back (-), second rolls to her left (+), third turns to her left (+)
+  "bob": 1.8              the hips' up-and-down movement, as a share of the original
   "tail_sway": 5          degrees of sway for Tail1..Tail4 if the buddy has them
 The lean is applied to the bone as it stands in each picture of the walk (so it follows a swinging arm), parents first.
 Reports timing, travel, bob and how the lowest point of the body meets the ground.
@@ -20,6 +21,13 @@ for fc in cb.fcurves:                                                 # speed: e
     for k in fc.keyframe_points: k.co.x = f0 + (k.co.x - f0) / sp; k.handle_left.x = f0 + (k.handle_left.x - f0) / sp; k.handle_right.x = f0 + (k.handle_right.x - f0) / sp
     fc.update()
 f1 = f0 + int(round((f1 - f0) / sp)); scn.frame_start, scn.frame_end = f0, f1
+if RC.get("bob"):                                                     # bob: the hips' own up-and-down (and side) movement grows or shrinks about its average
+    for i in range(3):
+        fc = next((f_ for f_ in cb.fcurves if f_.data_path == 'pose.bones["Hips"].location' and f_.array_index == i), None)
+        if fc is None: continue
+        m = float(np.mean([k.co.y for k in fc.keyframe_points]))
+        for k in fc.keyframe_points: k.co.y = m + (k.co.y - m) * RC["bob"]; k.handle_left.y = m + (k.handle_left.y - m) * RC["bob"]; k.handle_right.y = m + (k.handle_right.y - m) * RC["bob"]
+        fc.update()
 def qcurves(bone): return [next((fc for fc in cb.fcurves if fc.data_path == 'pose.bones["%s"].rotation_quaternion' % bone and fc.array_index == i), None) for i in range(4)]
 for bone, k in RC.get("swing", {}).items():                           # swing: shrink or grow the bone's own movement about its average pose
     cs = qcurves(bone)

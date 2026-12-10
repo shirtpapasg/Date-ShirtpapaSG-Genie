@@ -1,1 +1,4 @@
-{"name": "Momo_Casual_Walk", "tail_sway": 7}
+{"name": "Momo_Cute_Walk", "speed": 1.25, "bob": 1.9,
+ "swing": {"Hips": 1.25, "Spine02": 1.9, "Spine01": 1.6, "Head": 2.2, "neck": 1.6, "LeftArm": 0.5, "RightArm": 0.5, "LeftForeArm": 0.5, "RightForeArm": 0.5, "LeftUpLeg": 0.85, "RightUpLeg": 0.85},
+ "lean": {"LeftArm": [0, -14, 0], "RightArm": [0, 14, 0], "LeftForeArm": [-40, 0, 0], "RightForeArm": [-40, 0, 0], "neck": [-4, 0, 0]},
+ "tail_sway": 9}

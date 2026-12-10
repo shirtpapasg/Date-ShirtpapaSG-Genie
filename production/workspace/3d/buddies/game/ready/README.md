@@ -49,3 +49,12 @@ RECIPE.json OUT.blend` with the recipes in `walks/`:
   folder is still v5 and must be re-made from v6.
 - Lesson: on every Higgsfield auto-rigged buddy, check which bones the tail follows before animating (Momo: an arm; Basil: a leg).
 - The teacher has not yet seen Pip's and Basil's walks.
+
+### Momo's walk changed to a cuter one (10 Dec 2026)
+
+Teacher, after seeing the casual walk: "momo's walk seems too casual. i want him to be cuter when walking." (The teacher
+calls Momo "him".) New recipe `walks/Momo_walk_recipe.json` "Momo_Cute_Walk": 1.25 times faster; bounce 1.9 times
+(`bob`, new in the tool: scales the hips' own movement); hip wiggle 1.25, spine sway 1.6 to 1.9, head sway 2.2; arms held
+14 degrees out with paws tucked up 40 degrees and half the swing; tail sway 9 degrees. Measured: 3.33 s, bob 30 mm, feet
+-25 to +18 mm against standing, tail dips 45 mm at worst, loop differs by 10.6 mm in hip height (a tail sway of 13 degrees
+dipped 79 mm, so it was reduced). Not yet seen by the teacher.
