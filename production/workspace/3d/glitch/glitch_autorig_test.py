@@ -29,7 +29,7 @@ tot = sum(share.values()); print("SKIN: share of the body following each bone:",
 cam = bpy.data.objects.new("C", bpy.data.cameras.new("C")); scn.collection.objects.link(cam); scn.camera = cam; cam.data.lens = 60
 sun = bpy.data.objects.new("S", bpy.data.lights.new("S", 'SUN')); scn.collection.objects.link(sun); sun.rotation_euler = (math.radians(55), 0, math.radians(25)); sun.data.energy = 2.2; sun.data.angle = math.radians(12)
 w = scn.world or bpy.data.worlds.new("W"); scn.world = w; w.use_nodes = True; w.node_tree.nodes["Background"].inputs[0].default_value = (0.8, 0.86, 0.93, 1); w.node_tree.nodes["Background"].inputs[1].default_value = 0.9
-scn.render.engine = 'CYCLES'; scn.cycles.samples = 24; scn.cycles.use_denoising = False; scn.view_settings.view_transform = 'Standard'; scn.render.resolution_x = 480; scn.render.resolution_y = 560; t = Vector((0, 0, 0.85))
+scn.render.engine = 'CYCLES'; scn.cycles.samples = 24; scn.cycles.use_denoising = False; scn.view_settings.view_transform = 'Standard'; scn.render.resolution_x = 480; scn.render.resolution_y = 560; scn.render.resolution_percentage = int(os.environ.get("PCT", 100)); t = Vector((0, 0, 0.85))
 def measure(tag):
     dg = bpy.context.evaluated_depsgraph_get(); ev = body.evaluated_get(dg); m_ = ev.to_mesh(); P = np.array([(ev.matrix_world @ v.co)[:] for v in m_.vertices]); ev.to_mesh_clear(); r = np.linalg.norm(P[E[:, 0]] - P[E[:, 1]], axis=1) / np.maximum(L0, 1e-9)
     print("%-16s: skin edges stretched over 1.5 times: %.1f%% | squashed under 0.5: %.1f%% | lowest point %.0f mm, highest %.0f mm" % (tag, 100 * (r > 1.5).mean(), 100 * (r < 0.5).mean(), P[:, 2].min() * 1000, P[:, 2].max() * 1000))
@@ -39,6 +39,7 @@ for nm, fn in POSES.items():
     for pb in rig.pose.bones: pb.matrix_basis = Matrix.Identity(4)
     upd(); fn(); upd(); measure("POSE " + nm); shot(nm + "_q", 30); shot(nm + "_s", 90)
 for pb in rig.pose.bones: pb.matrix_basis = Matrix.Identity(4)
+if os.environ.get("POSES_ONLY"): print("DONE"); sys.exit()
 with bpy.data.libraries.load(actf) as (df, dt): dt.actions = list(df.actions)
 act = dt.actions[0]; rig.animation_data_create(); rig.animation_data.action = act
 try: rig.animation_data.action_slot = act.slots[0]

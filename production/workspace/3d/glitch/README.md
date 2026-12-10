@@ -73,3 +73,24 @@ Test `glitch_autorig_test.py IN.blend WALK_ACTION.blend OUTDIR`, sheet `Glitch_a
 - Wheels do not turn with this skeleton (they are part of the foot bones).
 Verdict to give her: good for posing and for actions animated here; ready-made human actions need per-action fixing
 or do not suit a wheeled robot. Wheels turning still needs my cut (unfinished in `glitch_rig.py`).
+
+## v3: rigid parts (10 Dec 2026, no credits)
+
+The teacher marked three faults on the automatic-skeleton test: body side "dented in" (reach), teal band "smeared
+upwards" (both arms up), bottom "shape is irregular" (leg step); then "there's still metal scrap".
+Cause, measured: the automatic skeleton had blended the body box between bones (30 to 40% to the arm bones, about
+35% to the leg bones, the rest split along spine and head), and the skin is split into 363 pieces along picture
+seams, so plain edge floods stop at every seam.
+
+`glitch_rigid_weights.py IN.blend OUT.blend` (env `X_CUT` 0.47, `FAR` 0.56, `ARM_W` 0.6, `LEG_W` 0.8, `ANT_Z` 1.42):
+welds points by position for the flood; arm = joined to the far arm, beyond the wall line, original arm weight
+over 0.6 (plus inward claw fingers); leg = joined to the wheel bottom with original leg weight over 0.8; antenna
+above 1.42 follows `head_end`; body follows `Hips` 100%. Arms and wheels are cut free along their joins, the cuts
+are capped in the measured ring colour, and a teal ball (radius 95 / 91 mm = 0.85 of the measured arm ball) sits
+fixed in each shoulder socket.
+
+Result `Glitch_game_v3_rigid.blend`: body moves 0.00 mm when arm, leg, head or spine bones turn; skin stretched
+over 1.5 times: 0.0% in rest, wave, both arms up, reach, leg step (0.1% head turn). Sheet
+`Glitch_full_movement_test_v3.jpg` (each label inside its own picture's box). Teacher: "great. run a full movement
+test again". The ready-made human walk still does not suit him (arms fold in front, wheels cross).
+Still to do: wheels that spin (Wheel bones), screen face with blink, his own actions.
