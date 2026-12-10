@@ -68,3 +68,19 @@ New recipe value `"feet_out": 12` in `../game_walk_posture.py`: each whole leg (
 the hip, in two passes, until the foot points 12 degrees outward on average. After: 12 and 12 on all three (Pip's range
 -15 to 48). Lesson: after putting any action on a buddy, measure the foot direction; do not judge it from a small picture.
 Not yet seen by the teacher with the fix.
+
+### Four-legged walks for Momo and Pip (10 Dec 2026)
+
+Teacher: "are you able to render their movement like a normal chinchilla and cat walking? Only basil will walk like a
+normal human". So: Momo and Pip walk on four legs; Basil walks upright (his waddle, or plainer if she prefers).
+- Pose test `../game_four_legs_pose.py BUDDY.blend OUT.blend PREFIX` (picture `walks/Four_legs_pose_test.jpg`): the hips
+  are tipped forward until the lowest hand and foot points are level (Momo 81 degrees, Pip 85), thighs turned back, arms
+  turned down as front legs, neck and head lifted. Both stand with hands and feet at 0 mm. Back slopes up to the shoulders
+  by 12 degrees (Momo) and 9 (Pip). Skin edges stretched over 1.5 times: Momo 4.8%, Pip 6.3%.
+- Walk `../game_four_legs_walk.py BUDDY.blend RECIPE.json OUT.blend`, recipes `walks/Momo_four_legs_recipe.json`
+  (30 frames per cycle = 1.25 s, swing 20, lift 32, tail sway 9) and `walks/Pip_four_legs_recipe.json` (16 frames =
+  0.67 s, swing 16, lift 28). Limb order: left hind, left front, right hind, right front, a quarter cycle apart.
+  Measured: Momo front paws -4 to +9 mm, hind -13 to +3; Pip front 0 to +17, hind -7 to +8.
+- No ready-made action exists for this (the Higgsfield library is human movement); the gait is built here, no credits.
+- The upright walks of Momo and Pip (`walks/Momo_walk_recipe.json`, `walks/Pip_walk_recipe.json`) are kept but superseded
+  if the teacher approves the four-legged ones. Not yet seen in motion by the teacher.
