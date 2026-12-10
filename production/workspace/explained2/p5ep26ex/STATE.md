@@ -210,3 +210,7 @@ loudness, frames every 2 s and the cut sheets), the teacher's OK, `publishAt` an
 ## Result
 **Built, checkpoint before the render; not rendered, not uploaded.** Planned length **4:51.2 (291.25 s)**, 1920x1080 at **60 fps** when
 rendered, 67 staged shots, 2 camera moves.
+
+## Rendered and uploaded (10 Dec 2026)
+- Render: 60/1 fps, 17475 frames; 0 decode errors; -16.1 LUFS, peak -3.8 dBFS; hold_check 0 holds over 10 s (longest 9.0 s at 173.25); like-and-subscribe end (no level chip on the end card, as P6 EP1).
+- YouTube: Jpw_uX2DzsM, private until 2026-12-24T10:00Z (6 pm SGT); P5 playlist pos 32 and main Explained pos 143, after P5 EP24 UB1NuVuhOGs (EP25 to be inserted after EP24, before this).
