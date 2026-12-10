@@ -158,3 +158,7 @@ SET_BY_PARENT placeholders and upload (`bash rebuild_and_upload.sh --upload`).
 ## Result
 **Status: built, checkpoint before the render; not rendered, not uploaded.** Planned length 5:17 (5:16.8, 60 fps). Nothing on YouTube or in
 TheOneApp changed. Not committed (the parent commits).
+
+## Rendered and uploaded (10 Dec 2026)
+- Render: 60/1 fps, 19011 frames, 5:17; 0 decode errors; peak -3.8 dBFS; hold_check 0 holds over 10 s (longest 9.5 s at 167.75); end card P6 EP5 with like-and-subscribe.
+- YouTube: r0ivBhoD5qA, private until 2026-12-15T10:00Z (6 pm SGT); P6 playlist pos 16 and main Explained pos 147, after P6 EP4 GJVrXZWW0nc.
