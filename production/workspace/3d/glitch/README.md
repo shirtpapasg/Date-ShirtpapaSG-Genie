@@ -55,3 +55,21 @@ STOPPED here until she chooses how to go on. Do not spend credits on GLITCH with
 ## Choice A: automatic skeleton added to the model already paid for (5 credits; teacher: "yes, go with A and we test", 10 Dec 2026; submitted ONCE)
 
 Higgsfield job `2196d0ff-afa0-499a-88d4-a686d9122b0b`, model 3d_rigging, model_url = the delivered GLB of job `11f91ec2-...`. Do not resubmit; check with jobs_wait. Then: import with `../lim/lim_import.py`, list the bones, pose-test (arms, and what the leg bones do to the struts and wheels), show her. Risk told to her: the skeleton is for two-legged bodies.
+
+## Automatic skeleton arrived and tested (10 Dec 2026)
+
+`Glitch_game_v2_autorig_raw.glb` (as delivered), `Glitch_game_v2_autorig.blend` (imported with `../lim/lim_import.py`).
+Same mesh (21,864 points, 30,000 triangles, one piece, 0 open edges), now 1.70 tall with feet at 0, and the standard
+24 bones with the same names as the buddies and Uncle Lim.
+Where the bones were put: Hips at z 0.38, the spine squeezed into 0.38 to 0.59, Head from 0.66 to 1.26 (his body box
+is treated as a head), arms on his arms (shoulder 0.74, elbow 0.59, hand 0.41), leg bones down each strut to the wheel.
+Test `glitch_autorig_test.py IN.blend WALK_ACTION.blend OUTDIR`, sheet `Glitch_automatic_skeleton_test.jpg`:
+- Arm poses are clean: wave 0.6% of skin stretched, both arms up 1.5%, reach 0.7%. Better than my own skeleton
+  (no stray pieces).
+- Leg bones stepped: 0.1%; the struts swing like short legs.
+- Head bone turned 35 degrees: the cog panel on his front skews, because the box is split between several bones.
+- The ready-made walk (Casual_Walk) plays, but does NOT suit him: his arms fold in front of his chest and his wheels
+  cross, because the action expects a T-pose human. Skin stretched 1.1 to 1.4%.
+- Wheels do not turn with this skeleton (they are part of the foot bones).
+Verdict to give her: good for posing and for actions animated here; ready-made human actions need per-action fixing
+or do not suit a wheeled robot. Wheels turning still needs my cut (unfinished in `glitch_rig.py`).
