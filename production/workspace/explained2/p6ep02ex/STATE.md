@@ -148,3 +148,29 @@ stops while the playlist placeholder is there): `bash rebuild_and_upload.sh`. `v
 ## Result
 **Status: built, checkpoint before the render; not rendered, not uploaded.** Nothing on YouTube or in TheOneApp was touched; nothing deployed;
 no git commit (the parent commits).
+
+## Hold fix and re-render (10 Dec)
+- **The failure:** the first render (288.2 s, 60 fps) failed `../qa/hold_check.py --max 10` with one hold of **10.5 s at 142.25-152.75** (the side by
+  side): the cut from the wheat insert (DIRECTLY, pale sky over sand) to the hen insert (INDIRECTLY, the same pale sky over a thin green
+  strip) changed only **25 %** of the checker's pixels (it needs 30 %), so it did not count.
+- **The fix (one change, `s3.js` `shotSideHen` only; as P5 EP26's "clearly different grounds"):** the hen's meadow now rises to the middle of
+  the frame (a far green `#86C152` from y 600, a near green `#69A63E` from y 860) under the same sky and Sun glow; the hen and the small wheat
+  stand on it. No cut, no camera move, no timing, wording or voice changed; the cut stays at 147.15 s, in the gap between s102 and s103.
+- **Checks before the render:** the hold simulation (the checker's method on 4 fps page stills, 130-186 s): the hen cut now changes **51-53 %**
+  (anchor 142.25 s); holds there 5.0 s (142.25) and 5.5 s (147.25), the longest in the window 7.5 s. `shot_check`: 3014 samples, 67 shots, 0
+  page errors; `shot_rules` (`qa/shot_rules_census.txt`): **ALL RULES PASS** (0 cuts inside lines, 0 crops, longest shot 7.70 s, 2 moves);
+  `face_cover_scan` 0-288.204 (`qa/face_cover_scan.txt`): **no face covered**. Stills of the new hen shot (147.3, 150.5, 152.5 s) looked at:
+  the red trace, the chips and the wheat leaves read clearly on the green.
+- **The re-render:** the old video and chunks deleted; `./run_render.sh` (on the shared lock, chunks in RAM, then `finish.sh 1`):
+  `/dev/shm/p6ep02ex/p6ep02_ex.mp4`, **288.217 s, 17293 frames, 1920x1080, 60/1 fps**; -16.1 LUFS, true peak -3.6 dBFS, **decode errors 0**;
+  0 page errors, 0 retries in the render log.
+- **On the video:** `hold_check.py --max 10` (`out/hold.txt`): **holds over 10 s: 0**; 108 picture changes; the longest hold 7.50 s (18.5 s, and
+  7.5 s at 28.0 and 160.8). Not run here: `camera_motion_check`, `shot_rules --video` (they run in `rebuild_and_upload.sh`).
+- **Status:** rendered, the 10-second rule passes; not uploaded, nothing committed (the parent commits; the upload still stops at the P6
+  playlist placeholder).
+
+## Uploaded (10 Dec 2026, parent)
+- Re-checked the re-rendered video: 60/1 fps, 17293 frames, 4:48.2; hold_check --max 10: holds over 10 s 0 (longest 7.5 s); contact sheet and the last frame (like-and-subscribe end, "P6 EP2" chip) looked at.
+- Uploaded **EH0eR7rRxb4**, private, scheduled **2026-12-12T10:00:00Z** (6 pm SGT, the teacher's two-a-day plan of 10 Dec), Made for Kids, buddy thumbnail set.
+- Playlists: 'TheOneApp, Explained · Primary 6' PLLx5_NpB1UMI at 12 (right after the last old film XCH2yc8W2cQ; the 12 old films untouched); 'TheOneApp, Explained' PLPfEuT7l4KjI at 142 (after P5 EP23 GGdxpg2kZfg).
+- The old film OkNtVW2CH1A is untouched (app-only `was`). TheOneApp app PR: not yet.

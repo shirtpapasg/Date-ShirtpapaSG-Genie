@@ -21,8 +21,10 @@ function shotSideWheat(t) { const r = clamp((t - MK("sdirect") + .1) / .8), W = 
   return `<rect width="1920" height="1080" fill="#DDF0FF"/>` + sunGlow602(40, -40, 210, t, { halo: .8 }) + `<path d="M0 980 Q960 950 1920 990 V1080 H0Z" fill="#D9A13A"/>` + TF(W.x, W.y, W.k, wheat602(t, { lit: r, flow: clamp((t - MK("sfood") + .2) / .5) }))
     + LAB(redTrace(`M170 120 L${n2(lx)} ${n2(ly)}`, r, 9)) + chipA(t, MK("sdirect") - .1, 520, 640, "DIRECTLY", 54, "#fff", "#2E7A28") + chipA(t, MK("slight") - .1, 520, 780, "USES ITS LIGHT TO MAKE FOOD", 40, P.sun); }
 // 33: the hen big on a meadow ground, a two-step line Sun → wheat → hen red-traced: INDIRECTLY, EATS PLANTS, OR ANIMALS THAT ATE PLANTS
+// (10 Dec hold fix: the meadow rises to the middle of the frame, a far and a near green, so the cut from the wheat's sky-and-sand insert
+// counts as a picture change; was a thin green strip under the same pale sky: hold_check found 10.5 s at 142.25-152.75)
 function shotSideHen(t) { const r = clamp((t - MK("sindirect") + .1) / 1.2);
-  return `<rect width="1920" height="1080" fill="#E2F4FF"/>` + sunGlow602(40, -40, 200, t, { halo: .8 }) + `<path d="M0 940 Q960 900 1920 950 V1080 H0Z" fill="#9ED36A"/>` + TF(520, 1000, .48, wheat602(t, { lit: 1 })) + TF(1350, 1010, 1.7, hen602(t, { peck: henPeckAt602(t, .5) }))
+  return `<rect width="1920" height="1080" fill="#E2F4FF"/>` + sunGlow602(40, -40, 200, t, { halo: .8 }) + `<path d="M0 600 Q960 540 1920 610 V1080 H0Z" fill="#86C152"/><path d="M0 860 Q960 820 1920 870 V1080 H0Z" fill="#69A63E"/>` + TF(520, 1000, .48, wheat602(t, { lit: 1 })) + TF(1350, 1010, 1.7, hen602(t, { peck: henPeckAt602(t, .5) }))
     + LAB(redTrace(`M170 120 L440 700 L1130 760`, r, 9)) + chipA(t, MK("sindirect") - .1, 860, 350, "INDIRECTLY", 54, "#fff", "#8A3A1E")
     + chipA(t, MK("splants") - .1, 860, 470, "EATS PLANTS", 44, P.sun) + chipA(t, MK("sate") - .1, 860, 590, "OR ANIMALS THAT ATE PLANTS", 38, "#fff", "#5A5470"); }
 // 34 CU: Momo (my egg too!), the egg glowing in a round panel beside her (a warm ground)

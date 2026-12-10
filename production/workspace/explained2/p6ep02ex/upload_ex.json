@@ -20,13 +20,18 @@
     "science for kids",
     "singapore science",
     "theoneapp explained"
-   ]
+   ],
+   "publishAt": "2026-12-12T10:00:00Z"
   }
  ],
  "playlists": [
   {
+   "id": "PLLx5_NpB1UMI",
+   "after": "XCH2yc8W2cQ"
+  },
+  {
    "id": "PLPfEuT7l4KjI",
-   "after": "FILL_IN_P6_EP1_KEY_OR_VIDEO_ID"
+   "after": "GGdxpg2kZfg"
   }
  ],
  "app": {
@@ -36,5 +41,5 @@
   "moments": "app_moments.js",
   "_note": "for TheOneApp only (videos.js P6 no. 2, an in-place edit of the old no. 3 entry): the old film OkNtVW2CH1A is NEVER deleted, hidden or edited by this upload; explained_upload.py does not read this block"
  },
- "_note": "P6 EP2 'The Sun: Primary Source, Directly, Indirectly | Does Your Breakfast Run on Sunshine?', the new TheOneApp, Explained episode for P6 EP2 (10 Dec 2026; built from the vault script Plans/videos/P6-new/p6_ep02_explained_script.md: the cold open (Momo eating breakfast with the blinds shut, sure the egg has nothing to do with the Sun) and its payoff (the blinds snap open: 'Good morning, Sun!'); two Mark Sentence cards (Momo, Pip: each read by the buddy who learnt it; never Heart); three MY NOTES statements on Basil's easel (the wrong one, line 2: 'light only', fixed to 'The Sun provides the Earth with heat and light.'); the music at 10% under both countdown rings; every buddy line in its talking painting; the Flow Rush shrink (tint water) into a wheat leaf; the like and subscribe end beat; the title ends '| P6 EP2'). A NEW upload: no old P6 video is touched: no 'replaces', no 'retire_old', no edit, no visibility change, no playlist move. The old P6 no. 3 'Every Bite Starts With The Sun' (OkNtVW2CH1A) is recorded under 'app' for TheOneApp only. PLAYLISTS (FILL IN before any upload): there is no 'TheOneApp, Explained · Primary 6' playlist yet; this config puts the video only in 'TheOneApp, Explained' PLPfEuT7l4KjI, right after P6 EP1 once it is up ('after' is a placeholder: set it to P6 EP1's upload key or video ID; as it stands explained_upload.py --check reports it and a real run STOPS at the playlist step). Add the P6 playlist here when it exists. NO publishAt: set one before the upload if the P6 run is scheduled (otherwise it goes up public). Made for Kids and containsSyntheticMedia false are set by explained_upload.py. Chapters re-timed from the built timeline (tl_p1.json scene starts, rounded up). Key words: the TheOneApp spelling comb P6 no. 2 (five), in the order first said. NGSS 5-PS3-1 and 5-LS2-1 cited, as the script; tag 'grade 5 science' (the script's). Thumbnail: the buddy style (THUMBNAIL_V2.md, ../thumb_p4ex.js entry p6ep02ex, chip P6). Rendered at 60 fps."
+ "_note": "P6 EP2 'The Sun: Primary Source, Directly, Indirectly | Does Your Breakfast Run on Sunshine?', the new TheOneApp, Explained episode for P6 EP2 (10 Dec 2026; built from the vault script Plans/videos/P6-new/p6_ep02_explained_script.md: the cold open (Momo eating breakfast with the blinds shut, sure the egg has nothing to do with the Sun) and its payoff (the blinds snap open: 'Good morning, Sun!'); two Mark Sentence cards (Momo, Pip: each read by the buddy who learnt it; never Heart); three MY NOTES statements on Basil's easel (the wrong one, line 2: 'light only', fixed to 'The Sun provides the Earth with heat and light.'); the music at 10% under both countdown rings; every buddy line in its talking painting; the Flow Rush shrink (tint water) into a wheat leaf; the like and subscribe end beat; the title ends '| P6 EP2'). A NEW upload: no old P6 video is touched: no 'replaces', no 'retire_old', no edit, no visibility change, no playlist move. The old P6 no. 3 'Every Bite Starts With The Sun' (OkNtVW2CH1A) is recorded under 'app' for TheOneApp only. PLAYLISTS (FILL IN before any upload): there is no 'TheOneApp, Explained · Primary 6' playlist yet; this config puts the video only in 'TheOneApp, Explained' PLPfEuT7l4KjI, right after P6 EP1 once it is up ('after' is a placeholder: set it to P6 EP1's upload key or video ID; as it stands explained_upload.py --check reports it and a real run STOPS at the playlist step). Add the P6 playlist here when it exists. NO publishAt: set one before the upload if the P6 run is scheduled (otherwise it goes up public). Made for Kids and containsSyntheticMedia false are set by explained_upload.py. Chapters re-timed from the built timeline (tl_p1.json scene starts, rounded up). Key words: the TheOneApp spelling comb P6 no. 2 (five), in the order first said. NGSS 5-PS3-1 and 5-LS2-1 cited, as the script; tag 'grade 5 science' (the script's). Thumbnail: the buddy style (THUMBNAIL_V2.md, ../thumb_p4ex.js entry p6ep02ex, chip P6). Rendered at 60 fps. UPDATE 10 Dec (parent): the P6 playlist EXISTS ('TheOneApp, Explained · Primary 6' PLLx5_NpB1UMI, the 12 old films, untouched); new P6 episodes go at its end, after the last old film XCH2yc8W2cQ (P6 EP1, uploaded later with the same 'after', lands just before EP2). Main playlist: after the P5 block (GGdxpg2kZfg). Two-a-day plan (teacher 10 Dec): publishAt 2026-12-12T10:00:00Z (6 pm SGT). Held 10.5 s at 142-153 s fixed (hen shot ground) and re-rendered before upload."
 }
