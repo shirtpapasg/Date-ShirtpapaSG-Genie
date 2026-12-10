@@ -345,3 +345,22 @@ rename a working copy before running it, and keep `Momo_game_v5_face.json` as th
   then folds sharper than 55 degrees ironed. Folds over 60 degrees: 38 -> 0; sharpest 99 -> 55. Picture
   `Momo_right_paw_before_after.jpg`.
 - Still open on Momo: pupil position (needs the eyes redrawn, awaiting OK); stripes on the rebuilt back patch.
+
+## Momo v12: back stripes from the teacher's simple drawing (10 Dec 2026)
+
+Teacher sent a new, simpler Momo sheet (`refs/momo_simple_sheet_from_teacher.jpg`): "make the strips at the back of the
+model nicer. Make them same as the drawing." She checked the measured stripe mask ("the orange strips are good"; the small
+spots to be REMOVED). **`Momo_game_v12.blend` is now the current Momo** (built on v11, objects `Momo_Body`, `Momo_Tail`,
+`Momo_Skeleton`).
+- Mask and frame: `Momo_back_stripe_mask.npy`, `Momo_back_stripe_frame.json` (back view of the drawing: centre x 1046,
+  neck row 410, bottom row 682, body half-width on each row). 6 stripe pieces kept, 12 spots under 200 px dropped.
+  Stripes, bottom to top (height as a share of body height; across as a share of the half-width): 0.205 (left side only,
+  -0.97 to -0.28), 0.374 (wavy, full width), 0.579, 0.735, 0.898, plus a small wedge at the right edge at 0.614.
+- `game_back_stripes.py IN MASK FRAME OUT.blend OUT.glb`: the 667 rebuilt-patch faces (which had no room on the skin
+  picture) were given a free 212 px block; then every skin-picture point on the back half of her trunk, shoulders and neck
+  (judged point by point: behind the middle of the trunk at that height) was repainted, stripe where the drawing has one,
+  plain fur elsewhere. Frame on the model: trunk bottom z 0.267 to neck z 0.935, centre line x 0.0488.
+  463,236 points repainted, 85,826 of them stripe (0.71, 0.18, 0.06) on fur (1.00, 0.43, 0.17).
+- Two faults fixed on the way: a pale blotch on the patch (its new block was not filled with fur colour first) and odd
+  colours above the top stripe (old stripes on shoulder and neck skin, outside the first repaint).
+- The sides and front of her trunk keep the model's old stripes; thin old streaks can show where they meet the new ones.
