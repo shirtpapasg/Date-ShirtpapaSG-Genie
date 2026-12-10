@@ -1,0 +1,46 @@
+{
+ "key": "explained-p6-ep04-iodine-test",
+ "parts": [
+  {
+   "key": "explained-p6-ep04-iodine-test",
+   "file": "/dev/shm/p6ep04ex/p6ep04_ex.mp4",
+   "thumb": "/home/user/Date-ShirtpapaSG-Genie/production/workspace/explained2/p6ep04ex/thumb_buddy.jpg",
+   "title": "Starch and the Iodine Test: Blue-Black, Light | Can a Leaf Prove It Made Food? | P6 EP4",
+   "description": "Pip clips a black paper sunhat on a leaf: shade helps it make more food, right? Zoom in with Heart, Pip, Momo and Basil on how a leaf stores its extra sugar as starch, and on the iodine test that shows it. Then shrink down and ride into a half-covered leaf to see which part makes food. Plus a water plant with a lamp near and a lamp far: count the bubbles!\n\n👍 Grown-ups: if this helped, please like and subscribe for the next adventure! 🔔\n\nIn this video:\n0:00 What is Pip doing?\n0:22 The big question: pick 1, 2 or 3\n1:11 ZOOM IN! Sugar, starch and the iodine test\n2:05 Ride into a half-covered leaf\n2:35 Lamp near vs lamp far: count the bubbles\n2:59 Spot the mistake: Basil's notes\n3:43 The answer: only where the light got in\n4:12 Pip's leaf in the sun, key words and Now you know!\n\nKey words: sugar, starch, iodine solution, blue-black, oxygen.\nThe words that earn marks: During photosynthesis, sugar is produced. Excess sugar produced is converted to starch. The colour of iodine solution changes from brown to blue-black in the presence of starch.\n\nFor parents: children pick an answer with their fingers before it is explained. Primary 6 Science (Singapore Primary Science Syllabus 2023), Energy: during photosynthesis sugar is produced, and excess sugar is converted to starch; the colour of iodine solution changes from brown to blue-black in the presence of starch; more light and more carbon dioxide give more oxygen bubbles. Idaho potatoes are storage stems full of starch. Iodine solution stains and is not for drinking: a grown-up handles it. Also fits US NGSS 5-LS1-1.\nTry it: with a grown-up, put one drop of iodine solution on a slice of raw potato and one on a slice of cucumber. Which turns blue-black?\n\nTheOneApp, Explained: Singapore primary science, made fun. Play along with Pip, Basil and Momo: show fingers to lock in and see whose score is highest at the end!\n\n#PrimaryScience #Singapore #IodineTest #TheOneAppExplained",
+   "tags": [
+    "iodine test for starch",
+    "starch test leaf",
+    "blue-black iodine",
+    "sugar converted to starch",
+    "half covered leaf experiment",
+    "oxygen bubbles water plant",
+    "light and photosynthesis",
+    "primary 6 science photosynthesis",
+    "P6 science",
+    "PSLE science",
+    "grade 5 science",
+    "science for kids",
+    "singapore science",
+    "theoneapp explained"
+   ],
+   "publishAt": "SET_BY_PARENT"
+  }
+ ],
+ "playlists": [
+  {
+   "id": "PLLx5_NpB1UMI",
+   "after": "SET_BY_PARENT"
+  },
+  {
+   "id": "PLPfEuT7l4KjI",
+   "after": "SET_BY_PARENT"
+  }
+ ],
+ "app": {
+  "level": "P6",
+  "no": 4,
+  "moments": "app_moments.js",
+  "_note": "for TheOneApp only (videos.js P6: a NEW entry no. 4 on the Photosynthesis shelf; no old P6 film on this topic, so no 'was'); explained_upload.py does not read this block"
+ },
+ "_note": "P6 EP4 'Starch and the Iodine Test: Blue-Black, Light | Can a Leaf Prove It Made Food?', the new TheOneApp, Explained episode for P6 EP4 (10 Dec 2026; built from the vault script Plans/videos/P6-new/p6_ep04_explained_script.md: the cold open (Pip clips a black paper sunhat on a leaf of his potted plant, sure that shade helps it make more food) and its payoff (the strip comes off and the pot is turned to the sun: 'So THAT's how! Leaves need light to make food. Off comes the sunhat!'); two Mark Sentence cards, both read by Pip (the buddy who learnt them; never Heart; never back to back); three MY NOTES statements on Basil's easel (the wrong one, line 2: the bubbles from the water plant are carbon dioxide, fixed to 'The bubbles from the water plant are oxygen.'); the music at 10% under both countdown rings; every buddy line in its talking painting; the Flow Rush shrink (tint water) into the half-covered leaf (a proposed P6 transition: TRANSITIONS.md has no P6 entry yet); the like and subscribe end beat; the title ends '| P6 EP4'). A NEW upload: no old P6 video is touched: no 'replaces', no 'retire_old', no edit, no visibility change, no playlist move; there is no old P6 film on this topic (TheOneApp: a new entry no. 4, no 'was'). PLACEHOLDERS (the parent sets them before any upload): publishAt and each playlist's 'after' are SET_BY_PARENT; rebuild_and_upload.sh --upload STOPS while any SET_BY_PARENT is left. Playlists: 'TheOneApp, Explained · Primary 6' PLLx5_NpB1UMI and 'TheOneApp, Explained' PLPfEuT7l4KjI. Made for Kids and containsSyntheticMedia false are set by explained_upload.py. Chapters re-timed from the built timeline (tl_p1.json scene starts, rounded up; every chapter at least 10 s). The key words are the TheOneApp spelling comb P6 no. 4 (five; the description lists them in the script's order, the shelf and read-along in the order first said); sugar, iodine solution and blue-black need Heart spell clips. NGSS 5-LS1-1 cited, as the script; tag 'grade 5 science' as the script. Thumbnail: the buddy style (THUMBNAIL_V2.md, ../thumb_p4ex.js entry p6ep04ex, chip P6). Rendered at 60 fps. Not rendered yet, not uploaded."
+}
