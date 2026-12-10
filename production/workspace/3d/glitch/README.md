@@ -126,3 +126,5 @@ deleted (`BRIDGE FACES removed`), no teal point (saturation over 0.15) can be wh
 `glitch_roll_clip.py IN_faced.blend FACES_DIR OUTDIR` (env `FRAMES` 96, `DIST` 1.4, `ONLY`): rolls 1.4 m with
 wheel angle = distance / 0.171 m (469 degrees in all; forward sign Left +1, Right -1, measured from the top of the
 tyre), antenna wobble on `head_end`, wave blended from stored bone matrices, blinks at frames 30 and 82.
+
+Roll clip check (10 Dec 2026): 96 of 96 frames, 4.0 s, 960x540 at 24 (movement check only). The freeze detector flags 0.75 s (frames 65 to 83) during the wave, because only the small arm moves there; measured between frames 66 and 68: 1,655 pixels change by more than 20 levels, so it is not frozen. Frames 47 to 52 are nearly still (48 pixels). Sheet `Glitch_roll_wave_frames.jpg`.
