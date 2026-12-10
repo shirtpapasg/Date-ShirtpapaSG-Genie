@@ -1,0 +1,34 @@
+{
+ "nose": {
+  "cx": 803.5,
+  "cy": 661.0,
+  "w": 88,
+  "h": 45
+ },
+ "spots": [
+  {
+   "cx": 613.1833255849992,
+   "cy": 588.3982643731598,
+   "w": 87,
+   "h": 98,
+   "n": 6453,
+   "d": 90.6433383221073
+  },
+  {
+   "cx": 998.6130004441343,
+   "cy": 559.0623056912632,
+   "w": 260,
+   "h": 209,
+   "n": 31522,
+   "d": 200.33735779714627
+  }
+ ],
+ "sep_nw": 4.32537896397729,
+ "up_nw": 0.825019723032275,
+ "off_nw": 0.027251852438258662,
+ "d_nw": 1.030037935478492,
+ "sep_over_head": 0.4226202575209814,
+ "note": "left spot measured by pixel (centre 613.2, 588.4; 90.6 px across); the right spot merges with shade in the picture, so the pair is taken as the left spot mirrored about the nose centre (x 803.5); nose 88 px wide",
+ "old_sep": 0.3038870664936907,
+ "old_up": 0.08250284137739583
+}

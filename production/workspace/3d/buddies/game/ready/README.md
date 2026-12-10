@@ -4,7 +4,7 @@ Teacher, 10 Dec 2026: "can start using the pet buddies already". These are the c
 
 | Buddy | Working file (Blender, face as stickers) | Game file (GLB, face baked into the skin picture) |
 |---|---|---|
-| Pip | `../Pip_game_v7_faced.blend` | `Pip_game_ready.glb` |
+| Pip | `../Pip_game_v8_faced.blend` | `Pip_game_ready.glb` |
 | Momo | `../Momo_game_v12.blend` | `Momo_game_ready.glb` |
 | Basil | `../Basil_game_v6_tail_faced.blend` | `Basil_game_ready.glb` |
 
@@ -129,5 +129,26 @@ DEFAULT_BROW= MOUTH_SCALE=0.62 MOUTH_DV=-0.11 LINE_RGB=46,42,58 python3 -I buddy
 buddies/ref_eyes/pip_eye_sheet.jpg OUT 32`. His nose is 0.27 D below the eye line, so the mouth's stem starts 0.33 D
 below it (`MOUTH_DV=-0.11` against the default 0.44); the six mouth shapes are 0.62 of Momo's size. The saved file shows
 open eyes and the smile, with no eyebrows (the thick black eyebrows in the mouth test tiles are only in those tiles).
-Current Pip: `../Pip_game_v7_faced.blend`, `../Pip_game_v7_face.json`, `../Pip_mouth_stickers.png`; `Pip_game_ready.glb`
+Current Pip: `../Pip_game_v8_faced.blend`, `../Pip_game_v7_face.json`, `../Pip_mouth_stickers.png`; `Pip_game_ready.glb`
 re-made from v7. Her marks for his eyes are still awaited; the chin volume is still unapproved and not in v7.
+
+### Pip v8: eyes moved onto the teacher's grey spots (10 Dec 2026)
+
+Teacher painted two darker grey spots on Pip's face in Blender and sent a SCREENSHOT (a perspective view, not the file):
+"follow this position for the eyes. Is in the darker grey region." (`../Pip_eye_spots_from_teacher.webp`)
+- Two simple rulers disagreed, because the view is in perspective: by nose width the spots are 279 mm apart, by head
+  width about 334 mm. So the screenshot's camera was solved: `../game_spot_from_screenshot.py MODEL SCREENSHOT SPOTS.json
+  OUT.json` fits camera position, aim, zoom and picture centre to five landmarks found in both (top of each ear, outer
+  edge of one ear, top of the head tuft, centre of the pink nose). Fit: all within 5.0 px (camera 8.5 degrees to the
+  side, 7.2 above, 1.78 away). A sixth landmark (the other ear's edge, in shade) was found wrongly and gave errors up to
+  91 px until it was dropped: ALWAYS read the fit errors before trusting the result.
+- A ray through the left spot's pixel centre (613.2, 588.4) hits the model 148 mm from the nose line at z 1.241. Mirrored
+  about the nose (the right spot merges with shade in her picture): eyes 296 mm apart (were 304), 26 mm above the nose
+  centre (were 83), spot 89 mm across (eyes were 110). `../Pip_eye_spots_on_model.json`.
+- `../game_pip_eye_spots.py` also painted out the old closed-eye lines at the previous eye places (83 points).
+- Built with `game_pip_eyes.py NOLINE.blend buddies/tpose/Pip_eye_marks_v8_from_spots.json PREP FACE.json` (that script
+  finds `refs/` relative to the marks file, so the marks file must sit in `buddies/tpose/`), then `SHOW=mouths CHEEK=0
+  EYE_U=0.5 EYE_V=0.0 EYE_DIAM=0.30 DEFAULT_BROW= MOUTH_SCALE=0.62 MOUTH_DV=-0.276 LINE_RGB=46,42,58` (mouth re-placed
+  under the nose, because the eye line moved down 57 mm).
+- Current Pip: `../Pip_game_v8_faced.blend`, `../Pip_game_v8_face.json`; `Pip_game_ready.glb` re-made. Picture
+  `../Pip_v8_eyes_on_your_spots.jpg`. Awaiting her verdict. Chin volume still unapproved and not in v8.
