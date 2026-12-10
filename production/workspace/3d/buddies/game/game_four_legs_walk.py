@@ -7,7 +7,7 @@ Recipe (JSON): gait ("walk" or "bound"), hop, rock, frames (per cycle), swing (d
 Reports how the paws meet the ground. Usage: python3 -I game_four_legs_walk.py BUDDY.blend RECIPE.json OUT.blend"""
 import bpy, sys, json, math, numpy as np
 from mathutils import Matrix, Vector
-src, rec, out = sys.argv[-3:]; RC = json.load(open(rec)); N = int(RC.get("frames", 30)); A = float(RC.get("swing", 20)); B = float(RC.get("lift", 30)); SWY = float(RC.get("sway", 3)); NOD = float(RC.get("nod", 3)); TS = float(RC.get("tail_sway", 8)); CY = int(RC.get("cycles", 1)); GAIT = RC.get("gait", "walk"); HOP = float(RC.get("hop", 0)); ROCK = float(RC.get("rock", 0))          # gait "bound": both front paws together, both hind legs together, half a cycle apart; hop = how high the hips rise (metres), rock = how far the body tips to and fro (degrees)
+src, rec, out = sys.argv[-3:]; RC = json.load(open(rec)); N = int(RC.get("frames", 30)); A = float(RC.get("swing", 20)); B = float(RC.get("lift", 30)); SWY = float(RC.get("sway", 3)); NOD = float(RC.get("nod", 3)); TS = float(RC.get("tail_sway", 8)); CY = int(RC.get("cycles", 1)); TL = float(RC.get("tail_lift", 0)); GAIT = RC.get("gait", "walk"); HOP = float(RC.get("hop", 0)); ROCK = float(RC.get("rock", 0))          # gait "bound": both front paws together, both hind legs together, half a cycle apart; hop = how high the hips rise (metres), rock = how far the body tips to and fro (degrees)
 bpy.ops.wm.open_mainfile(filepath=src, use_scripts=False); scn = bpy.context.scene; rig = next(o for o in bpy.data.objects if o.type == 'ARMATURE'); rig.animation_data_clear()
 body = max((o for o in bpy.data.objects if o.type == 'MESH'), key=lambda o: len(o.data.vertices))
 G = lambda *keys: {g.index for g in body.vertex_groups if any(k in g.name for k in keys)}; wsum = lambda S_: np.array([sum(g.weight for g in v.groups if g.group in S_) for v in body.data.vertices])
@@ -17,8 +17,7 @@ def turn(name, fx=0, ry=0, tz=0):
     M = pb.matrix.copy(); h = M.translation.copy(); pb.matrix = Matrix.Translation(h) @ Rw @ Matrix.Translation(-h) @ M; bpy.context.view_layer.update()
 hipsloc = Vector((0, 0, 0)); upvec = (rig.matrix_world.to_3x3() @ rig.data.bones["Hips"].matrix_local.to_3x3()).inverted() @ Vector((0, 0, 1))
 def pose(tip, t=None):
-    for pb in rig.pose.bones:
-        if not pb.name.startswith("Tail"): pb.matrix_basis = Matrix.Identity(4)
+    for pb in rig.pose.bones: pb.matrix_basis = Matrix.Identity(4)
     ph = lambda o: 2 * math.pi * ((t or 0) + o); up = max(0.0, math.sin(ph(0.30))) ** 1.3 * HOP if (t is not None and GAIT == "bound") else 0.0
     rig.pose.bones["Hips"].location = hipsloc + upvec * up; bpy.context.view_layer.update()
     turn("Hips", fx=tip + (ROCK * math.sin(ph(0.05)) if (t is not None and GAIT == "bound") else 0), tz=(SWY * math.sin(ph(0.125)) if t is not None else 0))
@@ -28,6 +27,10 @@ def pose(tip, t=None):
         sw = -A * math.sin(ph(off)) if t is not None else 0; lf = B * max(0.0, math.cos(ph(off))) ** 1.5 if t is not None else 0          # swings forward while cos > 0; the paw lifts then
         turn(top, fx=fx0, ry=ry0); turn(top, fx=sw - 0.35 * lf); turn(low, fx=lf)
     nd = NOD * math.sin(ph(0.0) * 2) if t is not None else 0; turn("neck", fx=-tip * 0.45 + nd); turn("Head", fx=-tip * 0.45)
+    if "Tail1" in rig.pose.bones:
+        turn("Tail1", fx=-TL)
+        for k_, n_ in enumerate(("Tail1", "Tail2", "Tail3", "Tail4")):
+            if n_ in rig.pose.bones and t is not None: turn(n_, ry=TS * math.sin(ph(0.0) - k_ * 0.6))          # sway from side to side
 def pts():
     dg.update(); ev = body.evaluated_get(dg); me = ev.to_mesh(); P = np.array([(ev.matrix_world @ v.co)[:] for v in me.vertices]); ev.to_mesh_clear(); return P
 lo, hi = 20.0, 100.0
@@ -39,14 +42,20 @@ tip = (lo + hi) / 2; pose(tip); P = pts(); c = -min(P[hands][:, 2].min(), P[feet
 tails = sorted([b for b in rig.pose.bones if b.name.startswith("Tail")], key=lambda b: b.name); T = N * CY; rows = []
 for f in range(1, T + 2):
     t = (f - 1) / N; pose(tip, t)
-    for k, b in enumerate(tails): b.rotation_mode = 'XYZ'; b.rotation_euler = (0, 0, math.radians(TS) * math.sin(2 * math.pi * t - k * 0.6))
     bpy.context.view_layer.update(); P = pts(); m = min(P[hands][:, 2].min(), P[feet][:, 2].min())
     if m < 0:                                                         # no paw may go below the ground: lift the hips by the shortfall in this picture
         rig.pose.bones["Hips"].location = rig.pose.bones["Hips"].location + upvec * (-m); bpy.context.view_layer.update(); P = pts()
     rows.append((P[hands][:, 2].min(), P[feet][:, 2].min(), P[:, 2].max()))
     for pb in rig.pose.bones:
-        pb.keyframe_insert("rotation_euler" if pb.name.startswith("Tail") else "rotation_quaternion", frame=f)
+        pb.keyframe_insert("rotation_quaternion", frame=f)
     rig.pose.bones["Hips"].keyframe_insert("location", frame=f)
+tailob = next((o for o in bpy.data.objects if o.type == 'MESH' and "Tail" in o.name), None); gap = None
+if tailob is not None:
+    hd = np.where(wsum(G("Head", "head")) > 0.6)[0]; gaps = []
+    for f in range(1, T + 2, max(1, N // 6)):
+        scn.frame_set(f); dg.update(); Pb = pts(); ev = tailob.evaluated_get(dg); m2 = ev.to_mesh(); Tp = np.array([(ev.matrix_world @ v.co)[:] for v in m2.vertices]); ev.to_mesh_clear(); Hp = Pb[hd][::6]
+        d = np.sqrt(((Tp[::4, None, :] - Hp[None, :, :]) ** 2).sum(2)).min(); gaps.append((d, Tp[:, 2].min(), Tp[:, 1].max() - Pb[:, 1].max()))
+    gap = np.array(gaps); print("TAIL: lifted %.0f degrees | smallest gap between tail and head %.0f mm | tail lowest point %.0f mm above the ground | tail reaches %.0f mm behind his body" % (TL, gap[:, 0].min() * 1000, gap[:, 1].min() * 1000, gap[:, 2].max() * 1000))
 R = np.array(rows); scn.frame_start, scn.frame_end = 1, T + 1; rig.animation_data.action.name = RC.get("name", "Four_Legs_Walk")
 print("%s: tipped %.0f degrees | one cycle %d frames = %.2f s at %d per second, %d cycle(s) | lowest front paw %.0f to %.0f mm, lowest hind paw %.0f to %.0f mm from the ground | head top %.2f to %.2f high" % (RC.get("name", "Four_Legs_Walk"), tip, N, N / scn.render.fps, scn.render.fps, CY, R[:, 0].min() * 1000, R[:, 0].max() * 1000, R[:, 1].min() * 1000, R[:, 1].max() * 1000, R[:, 2].min(), R[:, 2].max()))
 bpy.ops.wm.save_as_mainfile(filepath=out, compress=True); print("DONE")

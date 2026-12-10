@@ -111,3 +111,12 @@ Measured: front paws 0 to 125 mm above the ground, hind paws 8 to 59 mm. Not yet
   model was made from her own painting; the game model was made from a T-pose, blank-face REDRAW of it.
 - Teacher: "the eyes positioning of pip is also weird"; she asked for views to mark. Sent `Pip_views_for_marking.jpg`
   (body and face, front, quarter, side, with and without eye stickers). Waiting for her marks.
+
+### Pip's tail lay over his head on four legs: lifted (10 Dec 2026)
+
+Teacher: "the tail is overlapping the head." Tipping the body forward 85 degrees tips the upright tail with it. New recipe
+value `"tail_lift"` in `../game_four_legs_walk.py`: Tail1 is swung back up by that many degrees; the tail sway is now a
+side-to-side turn applied on top of it (the old sway overwrote the lift). Measured gap between tail and head: lift 0 =
+3 mm, lift 60 = 478 mm, lift 85 = 515 mm, lift 105 = 498 mm. Chosen: 60 (tail stands up behind him and curls, as in the
+teacher's drawing; lowest point 299 mm above the ground). The tool now prints this gap for every four-legged walk.
+Picture `walks/Pip_tail_lifted.jpg`. Momo's four-legged walk was not re-made with the new tail code yet.
