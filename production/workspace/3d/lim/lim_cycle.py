@@ -64,7 +64,7 @@ def arms():
 # ---- build the bicycle
 def mat(name, rgb, rough=0.5, metal=0.0):
     m = bpy.data.materials.new(name); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = (*rgb, 1); b.inputs["Roughness"].default_value = rough; b.inputs["Metallic"].default_value = metal; return m
-MATS = [mat("BikeFrame", (0.10, 0.11, 0.14), 0.35), mat("BikeTyre", (0.03, 0.03, 0.035), 0.8), mat("BikeSteel", (0.72, 0.74, 0.78), 0.3, 0.8), mat("BikeSaddle", (0.36, 0.20, 0.10), 0.6), mat("BikeBasket", (0.72, 0.50, 0.28), 0.8), mat("BikeLamp", (1.0, 0.92, 0.6), 0.2), mat("BikeGrip", (0.05, 0.05, 0.05), 0.7)]
+MATS = [mat("BikeFrame", (0.10, 0.11, 0.14), 0.35), mat("BikeTyre", (0.03, 0.03, 0.035), 0.8), mat("BikeSteel", (0.72, 0.74, 0.78), 0.3, 0.8), mat("BikeSaddle", (0.36, 0.20, 0.10), 0.6), mat("BikeBasket", (0.72, 0.50, 0.28), 0.8), mat("BikeLamp", (1.0, 0.92, 0.6), 0.2), mat("BikeGrip", (0.05, 0.05, 0.05), 0.7), mat("CupCoffee", (0.33, 0.18, 0.09), 0.35), mat("CupLid", (0.86, 0.88, 0.90), 0.2), mat("CupStraw", (0.80, 0.08, 0.08), 0.4)]
 FR, TY, ST, SA, BA, LA, GR = range(7)
 class Part:
     def __init__(self): self.bm = bmesh.new()
@@ -99,6 +99,11 @@ f.box(BK + Vector((0, 0, -bh / 2)), (bw, bd, 0.012), BA); f.tube(BK + Vector((0,
 f.tube(HB + Vector((0, -0.05, 0.0)), HB + Vector((0, -0.10, 0.0)), 0.032, ST); f.tube(HB + Vector((0, -0.10, 0.0)), HB + Vector((0, -0.105, 0.0)), 0.028, LA); f.ball(HC + Vector((0.10, 0.0, 0.03)), (0.024, 0.024, 0.018), ST)
 cgx = -0.055; cr_ = 0.09 * K + 0.008; f.tube(BB + Vector((cgx, 0, cr_)), RA + Vector((cgx, 0, 0.034)), 0.004, TY, 6); f.tube(BB + Vector((cgx, 0, -cr_)), RA + Vector((cgx, 0, -0.034)), 0.004, TY, 6); f.tube(RA + Vector((cgx - 0.004, 0, 0)), RA + Vector((cgx + 0.004, 0, 0)), 0.036, ST, 16)
 frame = f.make("Bike_Frame")
+if E_("CUP", "1") == "1":          # his iced coffee stands in the basket: a tapered cup, a pale lid and a red straw
+    c_ = Part(); base = BK + Vector((0.07, 0.01, -bh / 2 + 0.008)); ch = 0.115
+    for k in range(6): c_.tube(base + Vector((0, 0, ch * k / 6)), base + Vector((0, 0, ch * (k + 1) / 6)), 0.030 + 0.012 * (k + 0.5) / 6, 7, 20)
+    c_.tube(base + Vector((0, 0, ch)), base + Vector((0, 0, ch + 0.006)), 0.045, 8, 20); c_.ball(base + Vector((0, 0, ch + 0.006)), (0.040, 0.040, 0.022), 8); c_.tube(base + Vector((0.005, 0, ch * 0.5)), base + Vector((0.03, -0.005, ch + 0.075)), 0.0045, 9, 8); cup = c_.make("Lim_Cup")
+
 def wheel(name, axle):
     w = Part(); c = Vector((0, 0, 0)); w.ring(c, R - 0.02, 0.02, TY, n=40); w.ring(c, R - 0.045, 0.009, ST, n=40, segs=6); w.tube((-0.04, 0, 0), (0.04, 0, 0), 0.022, ST)
     for k in range(16):

@@ -13,6 +13,14 @@ w = scn.world or bpy.data.worlds.new("W"); scn.world = w; w.use_nodes = True; w.
 scn.render.engine = 'CYCLES'; scn.cycles.samples = 20; scn.cycles.use_denoising = False; scn.view_settings.view_transform = 'Standard'
 def aim(ang, dist, up=0.12):
     a = math.radians(ang); cam.location = t + Vector((math.sin(a), -math.cos(a), up)) * dist; cam.rotation_euler = (t - cam.location).to_track_quat('-Z', 'Y').to_euler()
+BL = E_("BLINK"); faces = {}; fnode = None          # BLINK=folder/Name : swap the face sticker picture so he blinks once every BLINK_EVERY frames
+if BL:
+    faces = {k: bpy.data.images.load(BL + "_face_%s.png" % k) for k in ("open", "half", "closed")}
+    for im in faces.values(): im.alpha_mode = 'STRAIGHT'
+    fnode = next(n for m in bpy.data.materials if m.node_tree for n in m.node_tree.nodes if n.name == "FaceSticker"); EV = int(E_("BLINK_EVERY", "64")); AT = int(E_("BLINK_AT", "20"))
+def blink(i):
+    if fnode is None: return "open"
+    k = (i - AT) % EV; st = "half" if k in (0, 3) else "closed" if k in (1, 2) else "open"; fnode.image = faces[st]; return st
 f0, f1 = scn.frame_start, scn.frame_end
 if E_("STILL"):
     scn.render.resolution_x = 900; scn.render.resolution_y = 900
@@ -28,5 +36,6 @@ if E_("SHEET", "1") == "1":
 if E_("CLIP", "1") == "1":
     scn.render.resolution_x = 960; scn.render.resolution_y = 540; aim(55, D * 0.8, 0.15)
     for f in range(f0, f1 + 1):
-        scn.frame_set(f); scn.render.filepath = W + "/fr/f%04d.png" % (f - f0); bpy.ops.render.render(write_still=True)
+        scn.frame_set(f); st = blink(f - f0); scn.render.filepath = W + "/fr/f%04d.png" % (f - f0); bpy.ops.render.render(write_still=True)
+        if st != "open": print("BLINK frame", f - f0, st)
 print("DONE", f0, f1)

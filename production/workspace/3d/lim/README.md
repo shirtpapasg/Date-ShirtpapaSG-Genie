@@ -93,3 +93,10 @@ either can be hidden. Result `Lim_game_v3_accessories.blend`, sheet `Lim_helmet_
 - Glasses: rims 62 mm across, centred on his eyes (62.2 mm either side, 1456.5 mm high), 14 mm in front of his face.
 - Faults: the green stripes have stepped edges (they follow the helmet's faces); no lenses. Awaiting her verdict.
 - Not done yet: cup; cycling rebuilt from v3 with the new face and a blink.
+
+## Cycling v2 with face, helmet, glasses, cup and blink (10 Dec 2026)
+
+`Lim_cycling_v2.blend` = `lim_cycle.py` run on `Lim_game_v3_accessories.blend` (v1 removed). New in `lim_cycle.py`:
+his iced coffee `Lim_Cup` stands in the basket (env `CUP=0` leaves it out). New in `lim_render.py`:
+`BLINK=folder/Name BLINK_EVERY=64 BLINK_AT=20` swaps the `FaceSticker` picture (half, closed, closed, half).
+Fit numbers unchanged from v1. Check clip rendering; not yet shown to the teacher.
