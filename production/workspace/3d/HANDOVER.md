@@ -199,3 +199,11 @@ Added the same day: "then the ending must come back and impact Dr Hoax and Dr Sh
 mastermind causes must rebound on him personally (his own life or livelihood is caught in it, the buddies' fix is what
 saves him, and he pays in public). Each breakdown has a "How it comes back on ..." line. Applied to the nine drafts
 (draft 3). The 49 accepted episodes have had neither pass.
+
+Stakes pass on the 49 accepted episodes (10 Dec 2026, teacher: "yes"): PROPOSALS only, in
+`buddies/STAKES_PASS_P5.json` (26) and `buddies/STAKES_PASS_P6.json` (23): for each episode a new "problem", "fail"
+(If the buddies fail), "back" (How it comes back on him) and "ending_add". Review PDF built by
+`buddies/stakes_pass_pdf.py OUT.html` then printed to PDF. Written by two helper agents, every line read and a few
+softened by this session. The accepted episode files are NOT changed: merge the lines in, and rebuild the crisis map
+with all 58 episodes, only after the teacher accepts them. Some proposals add new facts (sponsors, storms, deadlines)
+and a few are livelihood-only (P5 EP18, EP24): she has been told.
