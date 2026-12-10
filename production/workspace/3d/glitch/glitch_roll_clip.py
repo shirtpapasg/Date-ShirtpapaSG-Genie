@@ -1,10 +1,10 @@
 """Check clip: GLITCH rolls forward on turning wheels, stops, waves, and blinks twice.
-Wheel angle = distance rolled / wheel radius (0.171 m, measured), so the tyres do not slip on the ground.
+Wheel angle = distance rolled / wheel radius (0.134 m, measured by glitch_round_wheels.py), so the tyres do not slip on the ground.
 Usage: python3 -I glitch_roll_clip.py IN_faced.blend FACES_DIR OUTDIR     env FRAMES (96), DIST (1.4 m), ONLY (frame list, for tests)"""
 import bpy, sys, os, math, numpy as np
 from mathutils import Vector, Matrix
 src, faces, out = sys.argv[-3:]; bpy.ops.wm.open_mainfile(filepath=src, use_scripts=False); scn = bpy.context.scene; os.makedirs(out, exist_ok=True)
-N = int(os.environ.get("FRAMES", 96)); DIST = float(os.environ.get("DIST", 1.4)); R = 0.171; ROLL_END = 47
+N = int(os.environ.get("FRAMES", 96)); DIST = float(os.environ.get("DIST", 1.4)); R = float(os.environ.get("WHEEL_R", 0.134)); ROLL_END = 47
 rig = next(o for o in bpy.data.objects if o.type == 'ARMATURE'); rig.animation_data_clear(); body = max((o for o in bpy.data.objects if o.type == 'MESH' and o.find_armature()), key=lambda o: len(o.data.vertices))
 for o in list(bpy.data.objects):
     if o.type in ('CAMERA', 'LIGHT') or o.name.startswith("Icosphere"): bpy.data.objects.remove(o)

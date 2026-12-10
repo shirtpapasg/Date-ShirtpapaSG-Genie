@@ -128,3 +128,16 @@ wheel angle = distance / 0.171 m (469 degrees in all; forward sign Left +1, Righ
 tyre), antenna wobble on `head_end`, wave blended from stored bone matrices, blinks at frames 30 and 82.
 
 Roll clip check (10 Dec 2026): 96 of 96 frames, 4.0 s, 960x540 at 24 (movement check only). The freeze detector flags 0.75 s (frames 65 to 83) during the wave, because only the small arm moves there; measured between frames 66 and 68: 1,655 pixels change by more than 20 levels, so it is not frozen. Frames 47 to 52 are nearly still (48 pixels). Sheet `Glitch_roll_wave_frames.jpg`.
+
+## v6 round wheels, v7 = v6 with the screen face (10 Dec 2026, no credits)
+
+Teacher: "make the wheels more round". `glitch_round_wheels.py IN.blend OUT.blend` (run on the output of
+`glitch_rigid_weights.py`, before `glitch_face.py`). Measured in 36 sectors round each axle:
+before, outer radius 132 to 172 mm (out of round by 40 / 41 mm); after, 131 to 135 mm (4 mm, the tread).
+The tyre's true centre is y -0.031 z 0.134 and its radius 134 mm; the earlier figures (z 0.175, radius 171 mm) were
+wrong because they included strut skin, so the wheel bones were about 40 mm off centre and the wheels wobbled as
+they turned. Bones are now on the centre, `glitch_roll_clip.py` uses 0.134 m (env `WHEEL_R`), and 80 loose scrap
+points in the tyres' space were removed. Sheet `Glitch_wheels_round_before_after.jpg`.
+Current models: `Glitch_game_v6_round_wheels.blend` (blank screen) and `Glitch_game_v7_faced_round_wheels.blend`.
+The v4 and v5 files were removed (superseded). Build order: v2 autorig -> glitch_rigid_weights -> glitch_round_wheels
+-> glitch_face.
