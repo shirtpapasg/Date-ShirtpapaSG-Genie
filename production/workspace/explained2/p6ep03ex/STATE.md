@@ -158,3 +158,9 @@ the chunks. After it: `python3 ../qa/hold_check.py /dev/shm/p6ep03ex/p6ep03_ex.m
 ## Result
 **Status: built, checkpoint before the render; not rendered, not uploaded.** Planned length 4:59 (60 fps). Nothing on YouTube or in TheOneApp
 changed. Not committed (the parent commits).
+
+## Rendered and uploaded (10 Dec 2026, parent)
+- Rendered at 60 fps in RAM: `/dev/shm/p6ep03ex/p6ep03_ex.mp4`, 60/1, 17946 frames, 4:59.1, 110 MB; decode errors 0, peak -3.3 dBFS.
+- QA: hold_check --max 10: holds over 10 s 0 (longest 9.75 s at 144.0). Contact sheet and last frame (like-and-subscribe end, P6 EP3 chip) looked at.
+- Uploaded **h5en7WMx7sk**, private, scheduled **2026-12-13T10:00:00Z** (6 pm SGT), Made for Kids, buddy thumbnail set; PLLx5_NpB1UMI at 13 and PLPfEuT7l4KjI at 144, both right after P6 EP2 EH0eR7rRxb4. The old film iOs97wrKzxY untouched (app-only `was`).
+- TheOneApp app PR: not yet.
