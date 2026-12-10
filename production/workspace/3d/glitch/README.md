@@ -18,3 +18,7 @@ Reference for the pose: the fourth robot of `glitch_arms_four.jpg`, cut out as `
 - Sheet `views/Glitch_front_side_back_v1.jpg`. GLITCH views have cost 6 credits in all (1.5 wasted on front v1).
 - Next: 3D model. He has wheels on struts and no legs, so the automatic human skeleton does not suit him; plan is a
   model WITHOUT the automatic skeleton, with wheels, arms and antenna rigged here. Ask before spending.
+
+## 3D model job (30 credits; teacher: "yes to the back. please proceed." 10 Dec 2026; submitted ONCE)
+
+The back design (panel, four screws, vent slots) is APPROVED. Higgsfield job `11f91ec2-df57-4ff4-9a00-aaffd1da9ea7`, meshy_multi_image_to_3d, textured, 30000 polygons, NO automatic skeleton, from front v2 + side v1 + back v1. Do not resubmit; check with jobs_wait. Then: measure, separate or rig wheels, arms and antenna here, add screen face stickers.
