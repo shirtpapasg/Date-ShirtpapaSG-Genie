@@ -182,3 +182,10 @@ cd /home/user/Date-ShirtpapaSG-Genie/production/workspace/explained2/p5ep23ex &&
 
 ## Result
 Built, checkpoint before the render; not rendered, not uploaded. TheOneApp not touched; nothing deployed; nothing on YouTube changed.
+
+## Rendered and uploaded (10 Dec 2026, parent)
+- Rendered at 60 fps in RAM: `/dev/shm/p5ep23ex/p5ep23_ex.mp4`, 1920x1080, r_frame_rate 60/1, 19147 frames, 5:19.1, 95 MB. finish.sh decode errors 0, peak -3.2 dBFS.
+- QA: `qa/hold_check.py --max 10`: longest hold 8.75 s (101.0-109.75), holds over 10 s: 0. ebur128 integrated -16.1 LUFS. 40-frame contact sheet looked through: every beat present (cold open, pick, cards, circuit tester, ride through the spoon, wire side by side, MY NOTES fix, SAFE HANDS, payoff, key words, like-and-subscribe end).
+- Release plan (teacher 10 Dec, two a day): P5 EP21 2026-12-22T00:00Z, P5 EP22 2026-12-22T10:00Z, so **EP23 publishAt 2026-12-23T00:00:00Z** (8 am SGT). Playlists `after` = EP21 syivgYPHQvc (EP22 will also go after EP21, landing just before EP23).
+- Uploaded **GGdxpg2kZfg** (private, scheduled 2026-12-23T00:00:00Z, madeForKids true), buddy thumbnail set; PLNNQRWTNOoB8 at 29, PLPfEuT7l4KjI at 140.
+- TheOneApp app PR: not yet (goes after the P5 EP22 app entry; needs the Heart clips listed above).

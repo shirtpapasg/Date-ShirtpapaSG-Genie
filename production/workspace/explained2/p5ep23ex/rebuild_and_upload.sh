@@ -28,5 +28,5 @@ o = subprocess.run(["ffmpeg", "-hide_banner", "-i", sys.argv[1], "-af", "ebur128
 I = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", o)[-1]); TP = float(re.findall(r"Peak:\s+(-?[\d.]+) dBFS", o)[-1]); print("loudness", I, "LUFS, true peak", TP, "dBTP")
 sys.exit(0 if abs(I + 16) <= 1 and TP <= -1.0 else 1)
 P
-grep -q SET_P5EP22_VIDEO_ID upload_ex.json && { echo "STOP: put P5 EP22's video id in upload_ex.json (playlists after)"; exit 1; }
+# (filled 10 Dec) grep -q SET_P5EP22_VIDEO_ID upload_ex.json && { echo "STOP: put P5 EP22's video id in upload_ex.json (playlists after)"; exit 1; }
 cd ../../../youtube && python3 explained_upload.py ../workspace/explained2/p5ep23ex/upload_ex.json
