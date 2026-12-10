@@ -1,0 +1,24 @@
+# Uncle Lim in 3D (TheOneApp 3D session)
+
+Teacher, 10 Dec 2026: "i need you to render uncle lim now"; "make sure uncle lim can cycle, stand, raise hand, turn head
+and do basic movements and even run pose."; "do one without the helmet"; "the helmet and other accessories can be added
+later to the model".
+
+Her paintings (read-only, the Explained session's folder): `../../explained2/characters/teacher_uncle_lim_2026-11-27/`.
+Outfit: long green trousers (explained2/p4ep01v2/STATE.md).
+
+## T-pose pictures v1 (3 credits, approved; each job submitted once)
+
+- Front `tpose/Lim_tpose_front_v1.png`: Higgsfield job `7aa3eeca-09bb-4b6e-84c8-6671b1177581`, from
+  `lim_standing_trousers.jpg` (media `2707b54b-...`) and `lim_ride_back.jpg` (media `41777f58-...`).
+- Back `tpose/Lim_tpose_back_v1.png`: job `6fbc9e2d-af05-4873-a4b9-9c99579a4fc2`, drawn FROM the front job.
+- Measured: both figures fill x 100..924, y 85..952 (arm span 824 px, height 867 px): same size and place.
+- No helmet, no glasses, no drink. The hair on top of his head is NEW (never painted by the teacher: his helmet always
+  covered it); the brown matches the hair under his helmet. He reads younger without glasses and helmet.
+- Waiting for the teacher's OK on the pictures, then: model with skeleton, 35 credits (ask first), front + back only.
+
+## Plan after the model (all here, no credits)
+
+Stand, raise hand, turn head, run pose by posing the skeleton; bicycle built in Blender with turning wheels and
+pedals; cycling animated here (the action library has no cycling). Helmet, glasses and cup added as separate parts.
+Blink over his eyes in every moving clip (standing rule).
