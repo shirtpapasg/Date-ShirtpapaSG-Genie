@@ -158,3 +158,10 @@ YOU +1 and Pip +1 for card 3); the publishAt date (placeholder).
 `/home/user/heart-tts/venv/bin/python make_voice.py` (must print `not aligned: []`), `python3 build_tl.py 1`, `node dump_cues.js 1`,
 `node song.js 1`, `node ../kit/bubble_layout.js . 1`, `python3 fixbub.py` (all with `NODE_PATH=$(npm root -g)`), then `./run_render.sh`.
 Then `qa/hold_check.py` and `qa/camera_motion_check.py` on the video before any upload.
+
+## Rendered and uploaded (10 Dec 2026, parent)
+- Rendered at 60 fps in RAM: `/dev/shm/p5ep22ex/p5ep22_ex.mp4`, r_frame_rate 60/1, 18466 frames, 5:07.8, 97 MB; finish.sh decode errors 0, -16.1 LUFS, peak -3.7 dBFS. (Try 1 crashed, "Target crashed", while six build agents used the RAM; try 2 finished from the kept chunks.)
+- QA: `qa/hold_check.py --max 10`: longest hold 8.5 s (84.0-92.5), holds over 10 s: 0. Contact sheet looked through (cold open, pick, parts, filament, ride, closed/open side by side, cards, MY NOTES fix, SAFE HANDS, payoff, key words, Now you know) and the last frame shows the like-and-subscribe end (LIKED!, bell, SUBSCRIBED).
+- Release (teacher 10 Dec, two a day): **publishAt 2026-12-22T10:00:00Z** (6 pm SGT), after EP21 syivgYPHQvc (22 Dec 00:00Z), before EP23 GGdxpg2kZfg (23 Dec 00:00Z).
+- Uploaded **6dOsLt0GiT4** (private, scheduled, madeForKids true), buddy thumbnail set; PLNNQRWTNOoB8 at 29 and PLPfEuT7l4KjI at 140 (between EP21 and EP23).
+- TheOneApp app PR: not yet (data in `app_entry.js`; Heart clips needed as listed above).
