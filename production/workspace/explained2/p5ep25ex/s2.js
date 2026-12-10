@@ -35,9 +35,13 @@ function shotBump(t, o = {}) { const r = clamp((t - MK("zbump") + .1) / .6), g =
     + chipA(t, MK("kwpos") + 2.3, 1500, 900, "+ POSITIVE TERMINAL", 40, P.sun); }
 // 18 INSERT: the flat end close (the battery lying down, very big, its flat end at the middle): FLAT END, ringed (NEGATIVE TERMINAL pops)
 const FL = { x: 1290, y: 640, k: 3.0 };
+// Hold fix (10 Dec): on its OWN deep night-blue ground (faint white grid lines, a soft light pool under the battery, a white lead), so the
+// cuts from the pale pink bump and to the pale green train are real picture changes (the 10 s rule); the battery, ring and words unchanged.
+const nightGrid = (c = "#FFFFFF", op = .1) => `<g opacity="${op}">${[...Array(32)].map((_, i) => `<path d="M${30 + i * 60} 0 V1080" stroke="${c}" stroke-width="2"/>`).join("")}${[...Array(18)].map((_, i) => `<path d="M0 ${30 + i * 60} H1920" stroke="${c}" stroke-width="2"/>`).join("")}</g>`;
 function shotFlat(t) { const r = clamp((t - MK("zflat") + .1) / .6), g = pulse(t, MK("kwneg") - .1, .05, 2.2);
-  return softGround("#E4ECFA", "#FFFFFF", 181) + gridPaper(1100, 640, 1500, 560) + TF(FL.x, FL.y, FL.k, battery525({ hl: { flat: .8 * g } }))
-    + LAB(redTrace(ringTrace(FL.x - 116 * FL.k, FL.y, 120), r, 8)) + leadA(t, MK("zflat") - .1, 470, 840, FL.x - 116 * FL.k - 40, FL.y + 80) + chipA(t, MK("zflat") - .1, 420, 900, "THE FLAT END", 48, "#fff", "#2F6FD6")
+  return softGround("#1E2A5E", "#34479A", 181) + nightGrid() + `<ellipse cx="${FL.x}" cy="${FL.y + 10}" rx="520" ry="250" fill="#4E66C2" opacity=".55"/><ellipse cx="${FL.x}" cy="${FL.y + 10}" rx="430" ry="190" fill="#6F86DA" opacity=".45"/>`
+    + TF(FL.x, FL.y, FL.k, battery525({ hl: { flat: .8 * g } }))
+    + LAB(redTrace(ringTrace(FL.x - 116 * FL.k, FL.y, 120), r, 8)) + (t < MK("zflat") - .1 ? "" : LAB(OP(clamp((t - MK("zflat") + .1) / .25), `<path d="M470 840 L${n2(FL.x - 116 * FL.k - 40)} ${n2(FL.y + 80)}" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/><circle cx="${n2(FL.x - 116 * FL.k - 40)}" cy="${n2(FL.y + 80)}" r="9" fill="#FFFFFF"/>`))) + chipA(t, MK("zflat") - .1, 420, 900, "THE FLAT END", 48, "#fff", "#2F6FD6")
     + chipA(t, MK("kwneg") + 2.3, 1290, 930, "− NEGATIVE TERMINAL", 40, P.sun); }
 // 19 INSERT: the battery train: three batteries on little wheels (a toy train), each flat end touching the next bump, the joins ringed;
 // FLAT END TO BUMP; CHOO-CHOO!

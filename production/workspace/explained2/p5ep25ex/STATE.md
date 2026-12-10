@@ -201,3 +201,18 @@ loudness, frames every 2 s and the cut sheets), the teacher's OK, `publishAt` an
 ## Result
 **Built, checkpoint before the render; not rendered, not uploaded.** Planned length **5:09.9 (309.89 s)**, 1920x1080 at **60 fps** when
 rendered, 69 staged shots, 2 camera moves.
+
+## Hold fix and re-render (10 Dec)
+- **The failure:** the first render failed `../qa/hold_check.py --max 10` with one hold of **15.0 s** (71.75-86.75): the bump (pale pink),
+  the flat end (pale lilac-blue) and the battery train (pale green) were all pale pastel grounds with a white card, so the cuts did not count.
+- **The fix (`s2.js` `shotFlat` only; no new cut, voice, timing, wording and science unchanged):** the flat-end insert is on its own **deep
+  night-blue ground** (`softGround("#1E2A5E","#34479A")`) with faint white grid lines (`nightGrid`) in place of the white grid card, a soft
+  blue light pool under the battery, and a white lead line to THE FLAT END chip; the battery, the red ring and the chips as before. Both
+  cuts (pink bump -> night blue, night blue -> green train) are now real picture changes.
+- **Re-render:** full (the chunks were already cleared), `node render.js 1 3` + `./finish.sh 1` under `/tmp/explained_render.lock`.
+  `/dev/shm/p5ep25ex/p5ep25_ex.mp4`: 309.9 s, 1920x1080, **60/1 fps**, 18594 frames, -16.1 LUFS, 0 decode errors. hold_check: **0 holds
+  over 10 s**, longest **8.75 s** (245.50-254.25, card 3). Contact sheet 65-95 s checked.
+
+## Uploaded (10 Dec 2026)
+- Hold-fixed render (night-blue flat-end shot): 60/1 fps, 18594 frames; 0 holds over 10 s (longest 8.75 s); 0 decode errors; -16.1 LUFS.
+- YouTube: ZW4MNC2Xu6A, private until 2026-12-24T00:00Z (8 am SGT); P5 playlist pos 32 and main Explained pos 143, after P5 EP24 UB1NuVuhOGs, before P5 EP26 Jpw_uX2DzsM.

@@ -24,18 +24,18 @@
     "singapore science",
     "theoneapp explained"
    ],
-   "publishAt": "SET_BY_PARENT"
+   "publishAt": "2026-12-24T00:00:00Z"
   }
  ],
  "playlists": [
   {
    "id": "PLNNQRWTNOoB8",
-   "after": "SET_BY_PARENT"
+   "after": "UB1NuVuhOGs"
   },
   {
    "id": "PLPfEuT7l4KjI",
-   "after": "SET_BY_PARENT"
+   "after": "UB1NuVuhOGs"
   }
  ],
- "_note": "P5 EP25 'Batteries in Series: Why Does the Fan Need Two Batteries?', the new TheOneApp, Explained episode for P5 EP25 (built 10 Dec 2026 from the vault script Plans/videos/P5-new/p5_ep25_explained_script.md v4). A NEW video: it replaces no old video (P3 no. 23B stays as it is), so there is no retire_old. publishAt and each playlist's 'after' (the P5 EP24 Explained video id) are SET_BY_PARENT placeholders: the parent session sets them before the upload (rebuild_and_upload.sh stops while any SET_BY_PARENT is left). Chapters are the built scene starts (tl_p1.json). NOT rendered, NOT uploaded (checkpoint before the render)."
+ "_note": "P5 EP25 'Batteries in Series: Why Does the Fan Need Two Batteries?', the new TheOneApp, Explained episode for P5 EP25 (built 10 Dec 2026 from the vault script Plans/videos/P5-new/p5_ep25_explained_script.md v4). A NEW video: it replaces no old video (P3 no. 23B stays as it is), so there is no retire_old. publishAt and each playlist's 'after' (the P5 EP24 Explained video id) are SET_BY_PARENT placeholders: the parent session sets them before the upload (rebuild_and_upload.sh stops while any SET_BY_PARENT is left). Chapters are the built scene starts (tl_p1.json). NOT rendered, NOT uploaded (checkpoint before the render). UPDATE 10 Dec: publishAt 2026-12-24T00:00Z (8 am SGT); playlists after P5 EP24 UB1NuVuhOGs (before EP26 Jpw_uX2DzsM)."
 }
