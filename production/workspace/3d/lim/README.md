@@ -66,3 +66,20 @@ Bike_Crank, Bike_PedalLeft, Bike_PedalRight), seats him and animates the action 
   up between the legs (392 mm below the hip bone, baggy trousers).
 
 Cycling check clip: 64 frames (two pedal turns) played three times = 8.0 s, 960x540 at 24, no frozen stretches; no blink yet (his face is painted on, not a sticker). Sent with `Lim_cycling_frames.jpg`. Awaiting her verdict. Next: helmet, glasses, cup as separate parts; blink; stand/raise hand/fold arms/turn head/run as saved poses or actions; game file.
+
+## Changing face v1 (10 Dec 2026; teacher asked "does his expression changes?", then "good" to stickers)
+
+`lim_face_scan.py IN.blend PREFIX` scans the front of his head straight on (one ray every 1.5 mm).
+`lim_face.py IN.blend SCAN_PREFIX OUTDIR` paints the old features out of the skin and adds the sticker layer
+(UV layer `FaceUV`, picture node `FaceSticker`, mix node `FaceStickerMix`, picture `LimFace` 1440 px = 240 mm square).
+Result `Lim_game_v2_faced.blend` (shows open eyes, neutral eyebrows, smile); layers and blink faces in `faces/`.
+
+Measured on the model (mm): eyes 62.2 either side of the centre, 1453.5 above the ground, 19.5 wide, 36.0 tall;
+eyebrows 39.0 to 87.0 out, 1494.8 to 1510.5 high; mouth 47.5 either side, middle at 1351.8, corners at 1362.7;
+ink colour (87, 58, 42) taken from his painted eyes; skin (253, 201, 154).
+Painted out: 11,773 skin-picture points; dark points left in the face area 1,024 -> 16 (re-scan).
+Shapes: eyes open, half, closed, happy, surprised, left, right; eyebrows neutral, raised, sad, cross; mouths smile,
+flat, open_small, open_wide, oh, sad. Sheet `Lim_face_expressions_v1.jpg`. Awaiting the teacher's verdict.
+Lessons: this model's mesh object is scaled 0.01, so polygon normals must be used unscaled (p.normal), and the skin
+picture's pixel values are already display colours (no gamma step).
+The cycling file `Lim_cycling_v1.blend` still has the OLD painted face; rebuild it from v2 with a blink.
