@@ -315,3 +315,12 @@ the yellow line". Unit below: the OLD cheek spacing (238.8 px in her picture; 1.
 - Still open: pupil position inside the eyes (sheet 0.104 towards the nose and 0.089 up; stickers 0.024 and 0.049) needs
   the eyes redrawn at high resolution, awaiting the teacher's OK. Tiny hairlines on the mouth line at high zoom.
 - Files: `Momo_game_v9.glb` (no stickers), `Momo_game_v9_faced.blend`, sticker pictures.
+
+## Files sent to the teacher must be tidied first (10 Dec 2026)
+
+Teacher: "do not provide me a blender file of the skeleton only. I need the entire model". The raw files open with the
+bones drawn as big shapes in front of the body, so only a skeleton is seen (same fault as Pip on 9 Dec). ALWAYS run
+`game_tidy_for_teacher.py NAME IN.blend OUT.blend` before sending a .blend: everything visible, skeleton as thin sticks
+behind the body, parts named NAME_Body / NAME_Tail / NAME_Skeleton, pictures packed, camera and lamp removed. Then render
+the tidied file once as proof that the whole model is in it. The repo keeps the untidied working file (scripts need the
+object name `Body`).
