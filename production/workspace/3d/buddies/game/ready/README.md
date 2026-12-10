@@ -92,3 +92,22 @@ Teacher: "For chinchilla, both hands forward and both legs behind together." `wa
 14 frames per cycle (0.58 s), swing 24, lift 30, hop 0.06 (hips rise 60 mm), rock 7 degrees, tail sway 4. The tool now
 also lifts the hips in any picture where a paw would go below the ground (the first try put the front paws 32 mm under).
 Measured: front paws 0 to 125 mm above the ground, hind paws 8 to 59 mm. Not yet seen by the teacher.
+
+### Pip: chin volume, and why the 4 Dec Pip looks nicer (10 Dec 2026, open)
+
+- Teacher sent a four-legged chinchilla drawing (`refs/pip_four_legs_sheet_from_teacher.jpg`): "add volume under pip's
+  chin" (she first wrote cheeks, then corrected it). On four legs "under the chin" is his UPPER CHEST.
+  `../game_add_chin_fluff.py IN.blend OUT.blend` with `POUCH=none RUFF=-0.36,0.84,0.27,0.21,0.18 RUFF_BONES=Spine02:1.0`
+  adds one white rounded piece `Pip_Chin` (540 x 420 x 360 mm, spans y -0.57 to -0.15, z 0.66 to 1.02) that follows the
+  chest bone. Picture `walks/Pip_chin_volume_before_after.jpg`. It is a smooth shape with no fur tufts yet. NOT approved,
+  not yet saved as a Pip version.
+  Failures on the way: pushing the skin itself outward tore it (the skin is folded inside where head meets body);
+  a piece tied to the Head sat inside the head fur and did not show; a piece parented to the skeleton without
+  `matrix_parent_inverse` was shrunk to a hundredth (the skeleton object is scaled 0.01) and was an invisible speck.
+- Teacher sent `set1_buddies_test_v2.mp4` (the 4 Dec models): "why this model looks so much nicer than the current pip".
+  Measured (`walks/Pip_old_and_new.jpg`): head width 0.64 of his height then, 0.54 now; fur colour (0.73, 0.75, 0.83)
+  then, (0.64, 0.65, 0.75) now. Then: sitting, arms tucked, big low wide-set eyes, eyebrows, whiskers, smiling mouth.
+  Now: T-pose, smaller head, small high close-set eyes, no eyebrows, whiskers or mouth, rougher fur. Cause: the 4 Dec
+  model was made from her own painting; the game model was made from a T-pose, blank-face REDRAW of it.
+- Teacher: "the eyes positioning of pip is also weird"; she asked for views to mark. Sent `Pip_views_for_marking.jpg`
+  (body and face, front, quarter, side, with and without eye stickers). Waiting for her marks.
