@@ -30,3 +30,9 @@ Higgsfield job `fc3db80a-806a-4bc4-8ba9-9ff3e6d37d8d`, model meshy_multi_image_t
 ## Rule stated after the model was submitted (10 Dec 2026)
 
 Teacher: "remember all characters need to have 3 credits spent on a drawing on all sides, front back and side views". Lim has front and back only; side view not made (would be 1.5 credits more; asked). See HANDOVER.md.
+
+## Side view v1 (1.5 credits, approved "yes." 10 Dec 2026, submitted once)
+
+`tpose/Lim_side_v1.png`, job `f2cd8ae2-7fea-4d2b-8bc9-8fd38f1bcc1f`, drawn from the front and back jobs, arms left out. Height 867 px, the same as front (867) and back (866). Fault: it shows a shirt pocket that the front view does not have. Used only as a profile reference (nose, belly, back of head), not given to the model maker. Sheet `tpose/Lim_front_side_back_v1.jpg`.
+
+Also asked (same message): "Make sure uncle lim can also fold his arm." Movement list now: stand, raise hand, fold arms, turn head, run pose, cycle, basic movements.
