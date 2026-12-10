@@ -1,0 +1,36 @@
+{
+ "key": "explained-p6-ep01-energy-for-life",
+ "parts": [
+  {
+   "key": "explained-p6-ep01-energy-for-life",
+   "file": "/dev/shm/p6ep01ex/p6ep01_ex.mp4",
+   "thumb": "/home/user/Date-ShirtpapaSG-Genie/production/workspace/explained2/p6ep01ex/thumb_buddy.jpg",
+   "title": "Energy for Life: Life Processes, Sugar, Calories | Why Does a Mould Need Food? | P6 EP1",
+   "description": "Pip feeds the class hamster but takes the mould's bread away: a mould never moves, so it needs no food, right? Zoom in with Heart, Pip, Momo and Basil on the life processes every living thing carries out, then shrink down and ride inside a leaf to see where a plant's energy comes from. Plus a plant and an animal side by side, and how we measure the energy in our food.\n\n👍 Grown-ups: if this helped, please like and subscribe for the next adventure! 🔔\n\nIn this video:\n0:00 What is Pip doing?\n0:21 The big question: pick 1, 2 or 3\n1:01 ZOOM IN! Life processes need energy\n1:51 Ride into a leaf: sugar from photosynthesis\n2:25 A plant vs an animal: where the energy comes from\n3:04 Spot the mistake: Momo's notes\n3:42 The answer: the 4 g dish, and calories\n4:19 Pip's science corner, key words and Now you know!\n\nKey words: energy, life processes, reproducing, photosynthesis, sugar, calories.\nThe words that earn marks: Living things need energy to carry out life processes such as moving, growing and reproducing. The energy that plants need comes from the sugar produced during photosynthesis. The energy that animals need comes from the food they eat. The amount of energy in food is measured in calories.\n\nFor parents: children pick an answer with their fingers before it is explained. Primary 6 Science (Singapore Primary Science Syllabus 2023), Energy: living things need energy to carry out life processes such as moving, growing and reproducing; plants get it from the sugar they make by photosynthesis, animals from the food they eat. The amount of energy in food is measured in calories, and food with more calories gives us more energy. A US Nutrition Facts label says Calories too. Keep mouldy food covered and throw it away. Also fits US NGSS 5-PS3-1.\nTry it: with an adult, find the energy line on the labels of two snacks at home. Which gives more energy for each serving?\n\nTheOneApp, Explained: Singapore primary science, made fun. Play along with Pip, Basil and Momo: show fingers to lock in and see whose score is highest at the end!\n\n#PrimaryScience #Singapore #EnergyForLife #TheOneAppExplained",
+   "tags": [
+    "energy for life processes",
+    "why do living things need energy",
+    "does mould need food",
+    "life processes moving growing reproducing",
+    "where do plants get energy",
+    "photosynthesis sugar",
+    "calories in food",
+    "primary 6 science photosynthesis",
+    "P6 science energy",
+    "PSLE science",
+    "grade 5 science",
+    "science for kids",
+    "singapore science",
+    "theoneapp explained"
+   ]
+  }
+ ],
+ "playlists": [
+  {
+   "id": "PLPfEuT7l4KjI",
+   "after": "<the previous Explained upload: set at upload time>"
+  }
+ ],
+ "replaces_in_app_only": "wPL3zDC7OF8",
+ "_note": "P6 EP1 'Energy for Life: Why Does a Mould Need Food?', the FIRST TheOneApp, Explained episode for Primary 6 (10 Dec 2026; built from the vault script Plans/videos/P6-new/p6_ep01_explained_script.md on the template ../p5ep21ex/: the cold open (Pip in the science corner feeds the hamster but lifts the mould's bread away with tongs: 'a mould never moves, so it needs no food') and its payoff (Pip puts the bread back: 'Bread for you, mould!'); four Mark Sentence cards (Pip, Basil, Basil, Momo: each read by the buddy who learnt it; never Heart); three MY NOTES statements on Momo's easel (the wrong one, line 2: 'When I am asleep, I need no energy at all.', fixed to 'Even when I am asleep, I need energy.'); the music at 10% under both countdown rings; every buddy line in its talking painting; the Flow Rush shrink (tint water) into a leaf; the like and subscribe end beat; the title ends '| P6 EP1'). IT REPLACES THE OLD P6 no. 1 FILM wPL3zDC7OF8 ('Does Mould Need Food? Why Every Living Thing Eats') IN THE APP ONLY (app_moments.json: was 'wPL3zDC7OF8'). On YouTube the old film is NEVER deleted or hidden (the teacher: 'do not delete the old videos as they have views on YouTube'): no 'retire_old', no edit of the old film, no visibility change, no playlist move; the script's idea of a 'NEW VERSION' first line on the old film or taking it out of the playlists is NOT done here and needs the teacher's own OK. Made for Kids and containsSyntheticMedia false are set by explained_upload.py. Playlists: 'TheOneApp, Explained' PLPfEuT7l4KjI (its 'after' is the newest Explained upload at upload time: fill it in then); the 'TheOneApp, Explained · Primary 6' playlist id is NOT KNOWN yet (FLAG: create or find it, then add it here). Chapters re-timed from the built timeline (tl_p1.json scene starts, rounded up; each at least 10 s). The key words are the P6 spelling comb no. 1 (six), in the order first said. NGSS 5-PS3-1 cited, as the script; tag 'grade 5 science' (the script's). Thumbnail: the buddy style (../thumb_p4ex.js entry p6ep01ex, chip P6). Rendered at 60 fps. NOT SCHEDULED: no publishAt yet (the teacher's 6 Dec rule: one public a day; set publishAt before any upload; rebuild_and_upload.sh refuses to upload without it). Status: built, checkpoint before the render; not rendered, not uploaded."
+}

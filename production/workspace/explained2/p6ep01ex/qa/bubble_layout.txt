@@ -1,0 +1,40 @@
+o001#0     pip     hook          1.1-3.7    above0.2        at 1599,343 tail b 34px moved 845px cost 11.9
+o001#1     pip     hook          3.6-5.9    above0.2        at 1609,324 tail b 34px moved 857px cost 23.7
+o002#0     momo    hook          6.3-7.8    above0.36       at 819,615 tail b 34px moved 96px cost 23.6
+o003#0     basil   hook          8.2-10.5   above0.36/w380  at 821,202 tail b 34px moved 454px cost 43.7
+o003#1     basil   hook         10.4-11.4   above0.36       at 779,260 tail b 34px moved 484px cost 76.5 follows
+o004#0     momo    hook         11.7-13.9   upright         at 1222,244 tail l 22px moved 156px cost 27.8 follows
+p101#0     pip     picks        46.3-50.4   above0          at 480,597 tail b 34px moved 281px cost 0.0
+p101#1     pip     picks        50.3-52.9   above0          at 481,571 tail b 34px moved 279px cost 20.3 follows
+p102#0     basil   picks        53.3-54.5   above0          at 1258,254 tail b 34px moved 483px cost 1.4
+p102#1     basil   picks        54.4-56.6   above0          at 1261,260 tail b 34px moved 485px cost 8.3
+p102#2     basil   picks        56.4-57.4   upleft          at 804,309 tail r 22px moved 25px cost 165.8 follows
+p103#0     momo    picks        57.8-59.1   above0          at 664,146 tail b 34px moved 506px cost 0.2
+p103#1     momo    picks        58.9-60.7   upright/w260    at 1151,156 tail l 22px moved 163px cost 222.3 follows
+z104#0     basil   zoom         76.3-78.9   above0          at 658,236 tail b 34px moved 423px cost 9.1
+z104#1     basil   zoom         78.8-79.6   above0          at 662,246 tail b 34px moved 419px cost 53.5 follows
+z106#0     pip     zoom         84.7-85.8   above0          at 540,237 tail b 34px moved 581px cost 8.1
+z106#1     pip     zoom         85.7-87.9   above0          at 549,193 tail b 34px moved 571px cost 83.3 follows
+m1s#0      pip     zoom         93.6-95.0   above0          at 281,383 tail b 34px moved 60px cost 27.6
+r102#0     momo    ride        116.5-117.7  above0          at 937,476 tail b 34px moved 258px cost 277.0
+r102#1     momo    ride        117.6-119.2  above-0.2       at 890,472 tail b 34px moved 263px cost 829.7
+r106#0     basil   ride        135.0-137.1  upright         at 1170,523 tail l 22px moved 555px cost 922.1
+r106#1     basil   ride        137.0-137.8  upright         at 973,530 tail l 22px moved 417px cost 396.6 follows
+r107#0     pip     ride        138.1-141.9  upleft          at 313,498 tail r 22px moved 705px cost 761.6
+m2s#0      basil   side        153.4-154.7  above-0.36      at 202,396 tail b 34px moved 137px cost 810.0 follows
+m3s#0      basil   side        167.6-169.0  right           at 657,589 tail l 34px moved 406px cost 153.9 follows
+s104#0     momo    side        175.2-177.6  upright/w380    at 1110,204 tail l 22px moved 111px cost 51.9 follows
+n101#0     momo    spot        183.6-185.1  above0          at 455,448 tail b 34px moved 356px cost 0.0
+n101#1     momo    spot        185.0-188.5  above0          at 458,425 tail b 34px moved 339px cost 8.2
+n102#0     momo    spot        188.9-192.2  left/w380       at 1435,867 tail r 34px moved 877px cost 389.0
+n102b#0    momo    spot        192.3-195.1  left/w380       at 1412,867 tail r 34px moved 862px cost 548.5
+n105#0     momo    spot        210.8-214.4  upright/w380    at 1182,243 tail l 22px moved 284px cost 80.2 follows
+n106#0     pip     spot        214.7-218.6  above0.2/w380   at 315,470 tail b 34px moved 430px cost 27.0
+m4s#0      momo    answer      239.1-240.6  above0          at 297,381 tail b 34px moved 46px cost 11.1 follows
+a106#0     pip     answer      253.9-254.5  above0          at 586,223 tail b 34px moved 474px cost 7.2
+a106#1     pip     answer      254.4-257.5  above0          at 585,224 tail b 34px moved 476px cost 7.9
+a106#2     pip     answer      257.4-258.2  upright         at 1056,259 tail l 22px moved 50px cost 167.7 follows
+y101#0     pip     payoff      260.4-262.2  above0          at 1573,248 tail b 34px moved 974px cost 0.0
+y101#1     pip     payoff      262.1-265.5  above0/w320     at 1572,205 tail b 34px moved 973px cost 39.6
+y101#2     pip     payoff      265.4-267.2  above0          at 1576,248 tail b 34px moved 976px cost 13.2
+39 bubble pages, 39 placed next to the speaker -> bubplace_p1.js

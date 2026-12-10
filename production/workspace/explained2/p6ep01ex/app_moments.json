@@ -1,0 +1,128 @@
+{
+ "_note": "P6 EP1 'Energy for Life: Why Does a Mould Need Food?': the eight app moments for TheOneApp videos.js (P6 list, Photosynthesis shelf), an IN-PLACE edit of the old P6 no. 1 entry ('Does Mould Need Food? Why Every Living Thing Eats', wPL3zDC7OF8): the entry keeps its place and becomes no. 1 with the new title, art, len, url and moments and was: 'wPL3zDC7OF8'. The old film wPL3zDC7OF8 is replaced IN THE APP ONLY: it stays live on YouTube and is never deleted or hidden (the teacher: 'do not delete the old videos as they have views on YouTube'). Re-timed from the built timeline (tl_p1.json, 1.5 s before each line; the payoff 1.5 s before its scene). The what and keys are the vault script's, word for word; each what is 64 characters or fewer and has none of not / no / never / mistake. Keys: paste O.respEnergy / O.photo WITHOUT quotes and the 'lab:...' ids WITH their quotes (as written). NOT yet in the app: TheOneApp is not touched by the build; fill in NEW_ID after the upload. len is the built length. spell_words is the P6 comb no. 1 (topic Photosynthesis), copied from the script: reproducing, sugar and calories NEED Heart CLIPS before the app change.",
+ "videos_js": {
+  "no": 1,
+  "art": "🍞",
+  "topic": "Photosynthesis",
+  "title": "Energy for Life: Why Does a Mould Need Food?",
+  "len": "5:05",
+  "url": "https://www.youtube.com/watch?v=NEW_ID",
+  "was": "wPL3zDC7OF8",
+  "moments": [
+   {
+    "at": "0:21",
+    "what": "Pick: which mould covers more area after four days?",
+    "keys": [
+     "O.respEnergy",
+     "'lab:p6-1-1a'"
+    ]
+   },
+   {
+    "at": "1:02",
+    "what": "Life processes: moving, growing and reproducing need energy",
+    "keys": [
+     "O.respEnergy",
+     "'lab:p6-1-1a'"
+    ]
+   },
+   {
+    "at": "1:18",
+    "what": "The mould grows and spreads, so it needs energy too",
+    "keys": [
+     "O.respEnergy",
+     "'lab:p6-1-1a'"
+    ]
+   },
+   {
+    "at": "1:49",
+    "what": "Ride into a leaf: a plant makes sugar for its energy",
+    "keys": [
+     "O.photo",
+     "O.respEnergy"
+    ]
+   },
+   {
+    "at": "2:23",
+    "what": "A plant and an animal: where each gets its energy",
+    "keys": [
+     "O.respEnergy",
+     "'lab:p6-1-1a'"
+    ]
+   },
+   {
+    "at": "3:02",
+    "what": "Fix the notes: we use energy even when asleep",
+    "keys": [
+     "O.respEnergy",
+     "'lab:p6-1-1a'"
+    ]
+   },
+   {
+    "at": "3:40",
+    "what": "More food, a bigger mould; energy in food is in calories",
+    "keys": [
+     "O.respEnergy",
+     "'lab:p6-1-1a'",
+     "'lab:p6-1-1b'"
+    ]
+   },
+   {
+    "at": "4:16",
+    "what": "Pip's science corner: the mould gets its bread back",
+    "keys": [
+     "O.respEnergy",
+     "'lab:p6-1-1a'"
+    ]
+   }
+  ]
+ },
+ "moment_lines": {
+  "0:21": "l102",
+  "1:02": "z102",
+  "1:18": "z105",
+  "1:49": "r101",
+  "2:23": "s101",
+  "3:02": "n101",
+  "3:40": "a101",
+  "4:16": "payoff"
+ },
+ "spell_words": {
+  "no": 1,
+  "title": "Energy for Life: Why Does a Mould Need Food?",
+  "words": [
+   {
+    "w": "energy",
+    "c": "en·er·gy",
+    "s": "Food provides living things with energy to move and grow."
+   },
+   {
+    "w": "life processes",
+    "c": "life·pro·cess·es",
+    "s": "All living things need water to carry out life processes."
+   },
+   {
+    "w": "reproducing",
+    "c": "re·pro·duc·ing",
+    "s": "Living things need energy for moving, growing and reproducing.",
+    "_clip": "NEEDS CLIP"
+   },
+   {
+    "w": "photosynthesis",
+    "c": "pho·to·syn·the·sis",
+    "s": "In photosynthesis, a leaf uses light energy, carbon dioxide and water to make sugar."
+   },
+   {
+    "w": "sugar",
+    "c": "sug·ar",
+    "s": "A plant gets its energy from the sugar it makes in its leaves.",
+    "_clip": "NEEDS CLIP"
+   },
+   {
+    "w": "calories",
+    "c": "cal·o·ries",
+    "s": "The amount of energy in food is measured in calories.",
+    "_clip": "NEEDS CLIP"
+   }
+  ]
+ }
+}
