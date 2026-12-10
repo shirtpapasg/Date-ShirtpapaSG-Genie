@@ -6,7 +6,7 @@ Teacher, 10 Dec 2026: "can start using the pet buddies already". These are the c
 |---|---|---|
 | Pip | `../Pip_game_v6_faced.blend` | `Pip_game_ready.glb` |
 | Momo | `../Momo_game_v12.blend` | `Momo_game_ready.glb` |
-| Basil | `../Basil_game_v5_jaw_faced.blend` | `Basil_game_ready.glb` |
+| Basil | `../Basil_game_v6_tail_faced.blend` | `Basil_game_ready.glb` |
 
 - Each GLB was re-opened after export and rendered (`Pet_buddies_game_files_proof.jpg`); all three in one scene from the
   working files: `Pet_buddies_together.jpg` (`../game_lineup.py`).
@@ -31,3 +31,21 @@ Teacher, 10 Dec 2026: "can start using the pet buddies already". These are the c
   point within 15 mm of the ground, first and last pose differ by under 6 mm. Importing the service's GLB directly into
   a full buddy file crashed Blender (exit 139); import it in an empty file, keep the action, then append it.
   The teacher has not yet seen the walk.
+
+## A walk of its own for each buddy (10 Dec 2026)
+
+Teacher: "apply the walk to pip and basil. But i want them to have their own unique walking posture."
+One shared action, reshaped per buddy at no credits by `../game_walk_posture.py BUDDY.blend Casual_Walk_action.blend
+RECIPE.json OUT.blend` with the recipes in `walks/`:
+| Buddy | Walk | Recipe in short | Measured |
+|---|---|---|---|
+| Momo | casual walk (approved) | unchanged, tail sway 7 degrees | 4.17 s; feet -15 to +13 mm against standing |
+| Pip | scurry | 1.45 times faster; arm swing a quarter; forearms tucked up 70 degrees; chest tipped forward 12 degrees, head lifted 10; tail sway 4 | 2.88 s; hips lifted 51 mm; whole model never below standing |
+| Basil | waddle | 0.82 speed; spine sway 1.8 to 2.6 times; arms held 16 degrees out, swing 1.4; chest back 6 degrees; tail sway 9 | 5.08 s; hips lifted 42 mm; feet -20 to +15 mm; tail tip dips 41 mm at worst |
+- The tool also lifts or lowers the hips so the feet meet the ground on average (the action was made on Momo's body).
+- **Basil v6:** his tail skin was tied to his LEFT LEG bones (found because the tail dipped 219 mm through the ground in
+  the walk). `TAIL_RULE=leg python3 -I ../game_tail_bones.py IN OUT.blend OUT.glb` gave it Tail1..Tail4 under Hips
+  (1,936 points moved, 0 left on the leg). Current Basil file: `../Basil_game_v6_tail_faced.blend`. His game GLB in this
+  folder is still v5 and must be re-made from v6.
+- Lesson: on every Higgsfield auto-rigged buddy, check which bones the tail follows before animating (Momo: an arm; Basil: a leg).
+- The teacher has not yet seen Pip's and Basil's walks.

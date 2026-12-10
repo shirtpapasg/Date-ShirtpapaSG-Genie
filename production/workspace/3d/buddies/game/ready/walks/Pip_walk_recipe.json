@@ -1,0 +1,4 @@
+{"name": "Pip_Scurry", "speed": 1.45,
+ "swing": {"LeftArm": 0.25, "RightArm": 0.25, "LeftForeArm": 0.25, "RightForeArm": 0.25, "Hips": 1.3},
+ "lean": {"Spine02": [12, 0, 0], "neck": [-10, 0, 0], "LeftForeArm": [-70, 0, 0], "RightForeArm": [-70, 0, 0]},
+ "tail_sway": 4}
