@@ -234,3 +234,21 @@ Model `Momo_game_v1.glb` (front + back views, 35 credits) came with its tail ski
   Pictures: `game_look_eyes.py Momo OUT/Momo_face_stick.blend OUT OUTDIR` -> `Momo_game_v3_eyes.jpg`.
 - Files: `Momo_game_v3.glb` (no stickers), `Momo_game_v3_faced.blend`, `Momo_eye_stickers.png`, `Momo_game_v3_face.json`.
   Mouth still to decide (stickers or jaw). Teacher's verdict on v3 pending.
+
+## Momo v5: tail centred, cream lower face, sticker mouths tried (10 Dec 2026)
+
+Teacher on v3: "tail still not centered", "the eyes are also wrong" (with her turnaround sheet), "mouth white too".
+- `game_tail_centre.py IN.blend OUT.blend OUT.glb` (env `CUT`, default 0.02): the tail skin is cut off as object `Tail`
+  (2,711 faces), the hole closed in fur colour, the stump on her hip moved onto the shape of her other side (721 points,
+  largest move 229 mm; 741 faces set to plain fur colour), and the tail and bones Tail1..4 turned 104 degrees about the
+  tail root. Sideways offset from her centre line: root 350 mm -> 0.0 mm, tail middle 631 mm -> 0.0 mm, tip 44 mm.
+  Lesson: centring the ROOT alone is not enough; the tail's middle must also lie on the centre line.
+- `game_momo_cream.py IN.blend FACE.json OUT.blend OUT.glb`: lower face cream. Top edge 0.285 D under the eye line with
+  the five-spike tuft (teacher's blue guide, 6 Dec); outer shape measured on `refs/momo_turnaround_sheet.png`: cream
+  half-width 0.84 D at 0.3 D under the eye line, 1.02 at 0.4, 1.07 at 0.5, 1.20 at 0.6, 1.28 at 0.8. 86,063 points painted.
+  The first try (straight sides at 1.08 D) looked boxy and was replaced.
+- Sticker mouths tried ("just try"): the six approved mouth shapes with `MOUTH_DV=0.10`, because the nose on this model
+  sits 0.082 D lower than on the old one and the mouths touched it at 0. Picture `Momo_game_v5_mouths.jpg`.
+- Eyes: same settings as v3. The teacher says they are wrong; what exactly is not yet known (asked 10 Dec).
+- Files: `Momo_game_v5.glb` (no stickers), `Momo_game_v5_faced.blend`, `Momo_game_v5_face.json`, `Momo_mouth_stickers.png`.
+  v3 model files removed (superseded); v3 pictures kept.
