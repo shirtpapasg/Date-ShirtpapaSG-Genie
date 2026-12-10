@@ -185,3 +185,7 @@ to the orange position." Size stays at the 15% smaller size she asked for just b
   left eye's automatic reading was partial (33 px wide); in the overlay it sits inside her disc.
 - Current Pip: `../Pip_game_v10_faced.blend`, `../Pip_game_v10_face.json`; `Pip_game_ready.glb` re-made from v10.
   Picture `../Pip_v10_eyes_on_orange.jpg`. Still open: four-legged bound has the old face; chin volume; eyebrows, whiskers.
+
+### Pip bound re-made with the v10 face (10 Dec 2026)
+
+Teacher: "re-make pip's four-legged walk with the new face". Same recipe on `../Pip_game_v10_faced.blend`: one bound 0.58 s, front paws 0 to 125 mm, hind 8 to 59 mm, tail to head gap 478 mm. Check clip 84 frames, 7.0 s, 960x540 at 24, no frozen stretches. Frames: `walks/Pip_bound_v10_face_frames.jpg`. Awaiting her verdict.
