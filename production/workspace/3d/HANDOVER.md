@@ -207,3 +207,24 @@ Stakes pass on the 49 accepted episodes (10 Dec 2026, teacher: "yes"): PROPOSALS
 softened by this session. The accepted episode files are NOT changed: merge the lines in, and rebuild the crisis map
 with all 58 episodes, only after the teacher accepts them. Some proposals add new facts (sponsors, storms, deadlines)
 and a few are livelihood-only (P5 EP18, EP24): she has been told.
+
+## Crisis Map version 3, all 58 episodes (10 Dec 2026)
+
+Teacher: "accepted, rebuild the crisis map with all 58 episodes. However, we will need the other characters involved
+in the story. Ensure the dialogues of every character serves it's purpose, no unnecessary speeches", then "also come
+up with the script for each character so we know which are the characters that need to be designed for each episode,
+be it animals or humans".
+- Stakes lines merged into the 49 episodes; the nine finale episodes marked ACCEPTED. Both episode files now hold, for
+  every episode, also "Other characters" (2 to 4 people, each with a purpose and one line) and "Key lines" (Heart,
+  Basil wrong idea, Momo, Pip, Basil change of mind, the mastermind; MIRROR, Dr Shortcut and Heart extra in P6 EP25 to
+  EP30). Source data: `buddies/CAST_P5.json`, `buddies/CAST_P6.json` (written by two helper agents, sampled and
+  checked by this session; the cast and key lines are NOT yet accepted by the teacher).
+- `buddies/TheOneApp_Crisis_Map_v3_all_58_episodes.pdf` (17 pages, A3 landscape) built by
+  `buddies/crisis_map_v3_gen.py OUT.html`, printed to PDF. Version 2 PDF and generator removed.
+- `buddies/TheOneApp_Characters_to_design.pdf`: per episode the monster and the people. 186 speaking people in all,
+  all human: far too many to design one by one; a small company of reusable townspeople was recommended to her.
+- Dialogue rule: every line does one job (stakes or deadline, wrong idea, clue question, concept, change of mind,
+  instruction that moves the plan, or the defeat). Uncle Lim placed in P5 EP8, EP20, EP27 and P6 EP3, EP5, EP12, EP17.
+- Full word-for-word scripts are NOT written. Proposed: one sample script (P5 EP1) for her to fix the format first.
+- GLITCH in 3D started: front view v1 made (1.5 credits) but it came out in the painting's three-quarter pose with one
+  arm raised, not a straight front view: not usable. See `glitch/`. Asked before any redo.
