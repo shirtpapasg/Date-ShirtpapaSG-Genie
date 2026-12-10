@@ -347,6 +347,59 @@ const P4 = {
     cuts: { shoe: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#D6ECFF"/><rect x="-430" y="0" width="1460" height="330" fill="#7CC45E"/>' + TF(300, 130, 1, track521(1060)) + TF(250, 230, 1.15, shoe521(1)) + T(860, 60, '?', 360, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
     layers: [{ cut: 'shoe', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
     words: W2('AFTER', 'PE?', { y1: 140, s1: 130, y2: 268, s2: 172 }) },
+  // P5 EP22 added 10 Dec (the new Explained P5 EP22, closed circuits: battery, bulb, switch, electric current; chip 'P5'): Basil big and
+  // surprised (basil_v2_surprised: his plain painting, no items), a saturated ELECTRIC BLUE burst (P5 EP21 before it is Momo on emerald green),
+  // TORCH DARK? (the question, never the answer: nothing said about the gap), the subject: a dark torch (its cap a little loose) and three
+  // spare bulbs on a table in an evening room, and a big ? (p5ep22ex/p5e22art.js)
+  p5ep22ex: { buddy: 'basil_v2_surprised', chip: 'P5',
+    bg: { c: ['#E0F2FF', '#1E90FF', '#002E6B'], at: [860, 430], rays: .22 },
+    cuts: { torch: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#3B3A78"/><rect x="-430" y="130" width="1460" height="200" fill="#9A6A3C"/><path d="M-430 130 H1030" stroke="#C58E54" stroke-width="16"/>' + TF(330, 60, 1.7, torch522(0, { gap: 1 })) + [0, 1, 2].map((i) => TF(-200 + i * 150, 250, 2.2, spareBulb522(1))).join('') + T(860, 60, '?', 360, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'torch', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('TORCH', 'DARK?', { y1: 140, s1: 140, y2: 268, s2: 172 }) },
+  // P5 EP23 added 10 Dec (the new Explained P5 EP23, electrical conductors and insulators: metal, rubber; chip 'P5'): Pip big and surprised
+  // (his plain painting, no items), a saturated BRIGHT ORANGE burst (P5 EP22 before it is Basil on electric blue), WHICH SPOON? (the
+  // question, never the answer: the bulb stays dark), the subject: a steel spoon and a plastic spoon on a canteen table beside a dark bulb in
+  // its holder, and a big ? (p5ep23ex/p5e23art.js)
+  p5ep23ex: { buddy: 'pip', chip: 'P5',
+    bg: { c: ['#FFF1D6', '#FF8A00', '#7A2E00'], at: [860, 430], rays: .22 },
+    cuts: { spoons: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#E4F1FF"/><rect x="-430" y="150" width="1460" height="180" fill="#D9B98C"/><path d="M-430 150 H1030" stroke="#A9703C" stroke-width="12"/>' + TF(560, 170, 1.25, bulb523(0)) + TF(170, -60, 1.3, OBJ523.steel.draw(), -14) + TF(190, 160, 1.3, OBJ523.plastic.draw(), 8) + T(880, 40, '?', 360, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'spoons', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('WHICH', 'SPOON?', { y1: 140, s1: 140, y2: 268, s2: 160 }) },
+  // P6 EP2 added 10 Dec (the new Explained P6 EP2, the Sun: primary source, directly, indirectly; chip 'P6'): Momo big and surprised
+  // (momo_v2_surprised: her plain painting, no items), a saturated BRIGHT VIOLET burst, RUNS ON SUNSHINE? (the question, never the answer:
+  // nothing said about both), the subject: the breakfast plate (kaya toast and a boiled egg) under a soft Sun glow, and a big ? (p6ep02ex/p6e02art.js)
+  p6ep02ex: { buddy: 'momo_v2_surprised', chip: 'P6',
+    bg: { c: ['#F1E6FF', '#8A2BE2', '#2E0A5C'], at: [860, 430], rays: .22 },
+    cuts: { plate: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#BFE6FF"/><rect x="-430" y="130" width="1460" height="200" fill="url(#e602Ging)"/><path d="M-430 130 H1030" stroke="#1E1638" stroke-width="10"/>' + TF(330, 40, 1, thumbPlate602(0)) + T(860, 60, '?', 360, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'plate', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('RUNS ON', 'SUNSHINE?', { y1: 140, s1: 130, y2: 268, s2: 150 }) },
+  // P6 EP3 added 10 Dec (the new Explained P6 EP3, photosynthesis: chlorophyll, tiny openings; chip 'P6'): Basil big and surprised
+  // (basil_v2_surprised: his plain painting, no items), a saturated HOT PINK burst (P6 EP2 before it is Momo on violet), TREES EAT SOIL? (the
+  // question, never the answer: no light, air or sugar shown), the subject: the open GARDEN SOIL bag, a trowel of soil and the rain tree
+  // sapling in its pot with soil heaped high, on a sky-and-grass panel, and a big ? (p6ep03ex/p6e03art.js)
+  p6ep03ex: { buddy: 'basil_v2_surprised', chip: 'P6',
+    bg: { c: ['#FFE6F2', '#FF2E93', '#6A0636'], at: [860, 430], rays: .22 },
+    cuts: { tree: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#D6ECFF"/><rect x="-430" y="150" width="1460" height="180" fill="#7CC45E"/><path d="M-430 150 H1030" stroke="#4FA23A" stroke-width="8"/>' + TF(40, 300, 1, soilBag603(0, { open: 1 })) + TF(400, 300, .9, sapling603(0, { heap: 1 })) + TF(120, 60, 1.2, trowel603({ soil: 1 }), -25) + T(860, 60, '?', 360, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'tree', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('TREES EAT', 'SOIL?', { y1: 140, s1: 120, y2: 268, s2: 172 }) },
+  // P5 EP24 added 10 Dec (the new Explained P5 EP24, circuit diagrams: circuit symbols, open switch; chip 'P5'): Momo big and surprised
+  // (momo_v2_surprised: her plain painting, no items), a saturated BRIGHT TEAL burst (P5 EP23 before it is Pip on bright orange), FROM A MAP?
+  // (the question, never the answer: no switch or gap shown), the subject: the train-style line map from the cold open beside a dark bulb
+  // in its holder, on a cream panel, and a big ? (p5ep24ex/p5e24art.js)
+  p5ep24ex: { buddy: 'momo_v2_surprised', chip: 'P5',
+    bg: { c: ['#DDFBF6', '#00B8A3', '#00443C'], at: [860, 430], rays: .22 },
+    cuts: { map: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#FFF7E6"/>' + TF(180, 0, .74, trainMap524(0, { m: 0 })) + TF(740, 140, 1.3, bulb524(0, { lit: 0 })) + T(900, -40, '?', 360, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'map', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('FROM A', 'MAP?', { y1: 140, s1: 140, y2: 268, s2: 172 }) },
+  // P6 EP1 added 10 Dec (the new Explained P6 EP1, energy for life: life processes, sugar, calories; chip 'P6'): Pip big and surprised
+  // (his plain painting, no items), a saturated SUN YELLOW burst (the P6-new README rotation; P6 EP2 after it is Momo on violet), MOULD NEED
+  // FOOD? (the question, never the answer: nothing said about energy), the subject: the covered dish of mould spreading over its bread, seen
+  // from the top, on a pale table panel, and a big ? (p6ep01ex/p6e01art.js)
+  p6ep01ex: { buddy: 'pip', chip: 'P6',
+    bg: { c: ['#FFFBD6', '#FFC400', '#8A5200'], at: [860, 430], rays: .22 },
+    cuts: { dish: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#FFF7E6"/>' + TF(300, 0, 1, dishTop601(1, { grams: 4, r: 110, R: 300, threads: 1 })) + T(860, 60, '?', 360, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'dish', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('MOULD', 'NEED FOOD?', { y1: 140, s1: 140, y2: 268, s2: 140 }) },
 };
 const OUT = (ep) => `${ep}/thumb_buddy.jpg`, OLD = (ep) => `${ep}/thumb_ex.jpg`;
 // register each entry with thumb_v2.js under its folder name
