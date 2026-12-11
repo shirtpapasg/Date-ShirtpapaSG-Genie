@@ -110,7 +110,7 @@ elif NAME == "Terrapin":
     walker("Terrapin_Walk", [("LeftArm", "LeftHand", 0.0, None), ("RightUpLeg", "RightFoot", 0.0, None), ("RightArm", "RightHand", 0.5, None), ("LeftUpLeg", "LeftFoot", 0.5, None)], "Shell", 40, 0.7, 0.025, crouch=0.04, extra=lambda t: (turn("Neck", tz=8 * sin(2 * pi * t)), turn("Head", tz=6 * sin(2 * pi * t)), turn("Tail", tz=10 * sin(4 * pi * t))))
 elif NAME == "Hen":
     walker("Hen_Walk", [("R_LeftLeg", None, 0.0, "R_LeftFoot"), ("R_RightLeg", None, 0.5, "R_RightFoot")], "Hips", 16, 0.6, 0.05, bob=0.012, extra=lambda t: (turn("Neck", fx=-9 * sin(4 * pi * t)), turn("Head", fx=7 * sin(4 * pi * t)), turn("R_Tail", fx=4 * sin(4 * pi * t))))
-    def peck(t): w = max(0.0, sin(2 * pi * t)) ** 2 if t < 0.5 else 0.25 * max(0.0, sin(4 * pi * (t - 0.5))); turn("Chest", fx=-18 * w); turn("Neck", fx=-52 * w); turn("Head", fx=-30 * w + 3 * sin(6 * pi * t)); turn("R_Tail", fx=10 * w)
+    def peck(t): w = max(0.0, sin(2 * pi * t)) ** 2 if t < 0.5 else 0.25 * max(0.0, sin(4 * pi * (t - 0.5))); turn("Chest", fx=18 * w); turn("Neck", fx=52 * w); turn("Head", fx=30 * w + 3 * sin(6 * pi * t)); turn("R_Tail", fx=-10 * w)          # head DOWN to the ground (the first try bent it backwards over her back)
     bake("Hen_Peck", peck, 36)
 elif NAME in ("Ant", "Beetle"):
     walker(NAME + "_Walk", insect_legs(), "Thorax", 12 if NAME == "Ant" else 16, 0.55, 0.05, bob=0.006, stride_k=0.35 if NAME == "Ant" else 0.6, extra=lambda t: (turn("R_FeelerL", fx=10 * sin(4 * pi * t)), turn("R_FeelerR", fx=-10 * sin(4 * pi * t)), turn("Head", tz=4 * sin(2 * pi * t)), turn("Abdomen", tz=-4 * sin(2 * pi * t))))
