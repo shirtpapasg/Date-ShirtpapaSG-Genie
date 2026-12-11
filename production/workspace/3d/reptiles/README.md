@@ -16,3 +16,5 @@ size) to show it. Crocodile: back plates, tail plates and teeth are rigid parts;
 far-off animal). Its feet sit 14 mm into the ground at the sized scale: lift the root by 14 mm in scenes.
 First build fault fixed: the snake's tail tip broke into beads (too thin for the remesh); the tip is now 24 mm.
 Not tested: slither and walk.
+
+Teacher (11 Dec 2026): "snake and crocodile approved, move on to the farmers and rangers". Both sized files are APPROVED.
