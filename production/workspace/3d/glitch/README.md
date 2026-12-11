@@ -149,3 +149,18 @@ After the round-wheel roll, wave and blink clip and the face sheet: "great! this
 ## Idle, point and "oops" check clip (11 Dec 2026, no credits)
 
 `glitch_actions_clip.py IN_faced.blend FACES_DIR OUTDIR`: 144 of 144 frames, 6.0 s, 960x540 at 24 (movement check only). Idle frames 0 to 47 (blink at 22), point 48 to 95 (looks left, talks, blink at 88), "oops" 96 to 143 (surprised, "!" screen, worried, blink at 136). Freeze check: one still stretch of 0.5 s at 4.58 s (frames 110 to 122, the "!" screen held with arms up). To fix if the action is kept: keep the antenna or arms moving during the hold. Sheet `Glitch_idle_point_oops_frames.jpg`. Not yet approved.
+
+## GLITCH is live: actions stored and game file made (11 Dec 2026, no credits)
+
+Teacher on the idle, point and "oops" clip: "(nothing. let's make him live!)".
+`glitch_make_game_file.py IN_faced.blend OUT_actions.blend OUT.glb` stores five named actions at 24 pictures per
+second (as NLA tracks, 10 bones keyed: Hips, head_end, both wheels, both arms): `Glitch_Idle` (48, loops),
+`Glitch_Roll` (24, loops, in place: one wheel turn = 0.842 m of travel for the game to apply), `Glitch_Wave` (48),
+`Glitch_Point` (48), `Glitch_Oops` (48; arms tremble and antenna sways through the hold, so nothing freezes).
+Body rocking, hop and jolt are on the Hips bone. Check: longest run of frames with no point moving 0.5 mm:
+Idle 0, Roll 0, Wave 0, Point 0, Oops 2.
+Files: `Glitch_game_v8_actions.blend` (working file, face as stickers, all actions) and
+`../buddies/game/ready/Glitch_game_ready.glb` (1.9 MB: 1 mesh, 23,491 points, 26 bones, one baked 2048 picture with
+his open eyes and smile, 5 actions). Proof `glitch_glb_proof.py IN.glb OUTDIR` re-opens the GLB in an empty file and
+renders one frame of each action: `Glitch_game_file_proof.jpg`. Blink pictures copied to `../buddies/game/ready/faces/`.
+In a game, the face changes by swapping the face picture; the GLB carries the open-eyed smile only.

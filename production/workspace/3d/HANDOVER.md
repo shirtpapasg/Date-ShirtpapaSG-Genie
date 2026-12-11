@@ -228,3 +228,17 @@ be it animals or humans".
 - Full word-for-word scripts are NOT written. Proposed: one sample script (P5 EP1) for her to fix the format first.
 - GLITCH in 3D started: front view v1 made (1.5 credits) but it came out in the painting's three-quarter pose with one
   arm raised, not a straight front view: not usable. See `glitch/`. Asked before any redo.
+
+## State on 11 Dec 2026 (GLITCH live, otters built here)
+
+- **GLITCH is approved and live.** Method note: views -> model -> automatic skeleton (5 credits on the existing
+  model) -> `glitch/glitch_rigid_weights.py` (rigid parts, wheels cut free, bridge faces removed) ->
+  `glitch_round_wheels.py` -> `glitch_face.py` -> `glitch_make_game_file.py`. Working file
+  `glitch/Glitch_game_v8_actions.blend`; game file `buddies/game/ready/Glitch_game_ready.glb` with Idle, Roll, Wave,
+  Point, Oops. He rolls, he does not walk (teacher: "He should roll."). Details in `glitch/README.md`.
+- **Free route for simple and some lead animals.** The teacher chose "(free)" for the otters after a test:
+  `otter/otter_pup_build.py` builds the pup from joined shapes with a 27-bone skeleton
+  (`otter/OtterPup_v2_skeleton.blend`). Design approved ("ok, just keep and add skeleton"). Next: the mother,
+  changing faces and blink, actions. Higgsfield stays for characters that need painted fur, and always asks first.
+- Adventure EP4 "The Kranji Flood Rescue": all speaking characters are ready; its script (v1) and the rain hoods
+  still wait for the teacher's OK.
