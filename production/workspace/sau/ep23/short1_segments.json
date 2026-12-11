@@ -1,0 +1,175 @@
+{
+ "episode": "SAU EP23 short1",
+ "title": "Why don't fish freeze under a frozen lake?",
+ "tag": "🌏 TheOneApp, Explored",
+ "outro": 1.6,
+ "kws": [
+  [
+   "j7",
+   "freeze",
+   "FREEZE",
+   "#0077b6"
+  ],
+  [
+   "j8",
+   "floats",
+   "FLOAT",
+   "#06d6a0"
+  ]
+ ],
+ "gaps": [
+  0.45,
+  0.6
+ ],
+ "segments": [
+  {
+   "id": "q1",
+   "scene": "qcard",
+   "text": "Why don't fish freeze under a frozen lake?",
+   "new": true
+  },
+  {
+   "id": "j0",
+   "scene": "povDive",
+   "silent": 2.0,
+   "sfx": [
+    [
+     "wind@-12",
+     0.0
+    ],
+    [
+     "whoosh",
+     0.45
+    ],
+    [
+     "splash@-4",
+     0.8
+    ],
+    [
+     "sparkle",
+     1.1
+    ],
+    [
+     "underwater@-8",
+     1.3
+    ]
+   ]
+  },
+  {
+   "id": "j7",
+   "scene": "povFreeze",
+   "soft": true,
+   "text": "At zero degrees, you freeze into ice, a solid!",
+   "sfx": [
+    [
+     "crackle@-6",
+     "freeze"
+    ],
+    [
+     "ep09_plink",
+     "solid"
+    ],
+    [
+     "sparkle",
+     "solid+0.4"
+    ]
+   ],
+   "new_cut": true
+  },
+  {
+   "id": "j8",
+   "scene": "lakeLid",
+   "soft": true,
+   "text": "And ice floats! It makes a lid on the lake. Like a blanket, it helps keep the water below from freezing.",
+   "sfx": [
+    [
+     "ep06_plop@-6",
+     "floats"
+    ],
+    [
+     "crackle@-10",
+     "lid"
+    ],
+    [
+     "wind@-12",
+     "blanket"
+    ]
+   ]
+  },
+  {
+   "id": "momo2",
+   "scene": "underIce",
+   "who": "momo",
+   "text": "Look, fish! Are they frozen?",
+   "sfx": [
+    [
+     "underwater@-10",
+     0.0
+    ],
+    [
+     "bubble@-6",
+     0.4
+    ]
+   ]
+  },
+  {
+   "id": "j9",
+   "scene": "underIce",
+   "soft": true,
+   "text": "No! Below the ice, the water is still liquid. Many fish rest there, like these carp.",
+   "sfx": [
+    [
+     "underwater@-12",
+     0.0
+    ],
+    [
+     "bubble@-8",
+     "liquid"
+    ],
+    [
+     "bubble@-10",
+     "carp"
+    ]
+   ],
+   "new_cut": true
+  },
+  {
+   "id": "j10",
+   "scene": "underIce",
+   "soft": true,
+   "text": "Fish are cold-blooded. In cold water, they slow down, move less and need less food. They're resting, not asleep.",
+   "sfx": [
+    [
+     "underwater@-12",
+     0.0
+    ],
+    [
+     "bubble@-10",
+     "slow"
+    ],
+    [
+     "bubble@-12",
+     "resting"
+    ]
+   ]
+  },
+  {
+   "id": "watch",
+   "scene": "watchS",
+   "text": "Watch the full episode on TheOneApp, Explored.",
+   "hold": 0.2
+  },
+  {
+   "id": "nyk",
+   "scene": "nyk",
+   "excited": true,
+   "text": "Now you know!",
+   "hold": 0.6
+  },
+  {
+   "id": "sub",
+   "scene": "subx",
+   "text": "Grown-ups, click like and subscribe!"
+  }
+ ]
+}

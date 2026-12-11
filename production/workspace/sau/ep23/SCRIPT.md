@@ -138,7 +138,7 @@ Names not yet in `explained2/sg_pron.py`, to try with Kokoro before voicing:
 |---|---|---|---|---|---|---|
 | c0 | 0:00 | coldOpen | (silent 3.4 s) | | A Singapore hawker centre; an iced Milo set down, CLINK!; the cubes bob and float, about nine-tenths of each cube under the surface (rule 9). Sound: hawker chatter, CLINK, the fizz of melting ice. No music. Card "📍 A HAWKER CENTRE, SINGAPORE" | Handbook: picture first, a moment every Singapore pupil knows |
 | hook | 0:05 | coldOpen | HEART | Ice floats in your drink. In winter, it floats on lakes too, from Kashmir, India, to Minnesota, USA. And under the ice, fish are still alive! So why does ice float, and how do the fish survive? | Cuts: the drink → Dal Lake at dawn with a thin sheet of ice and houseboats → a Minnesota lake with small ice-fishing shelters → a cut-away of a carp resting under the ice. Chips 🧊 · ❓ · 🐟 | The one question inside 20 s; India and the USA named in the first 10 s for most viewers |
-| answer | 0:19 | answer | HEART | First, last time's question! When a lake freezes in winter, why doesn't the ice sink to the bottom? Water spreads out when it freezes, so ice is lighter for its size, and floats! | EP22's starry sky fades into a frozen lake side-on; ice rises to float on top. Card "LAST TIME" | EP22's Think-about-it, word for word (section 8.1); the short answer, then the episode explains it. USGS: "ice is less dense than liquid water, which causes it to float" |
+| answer | 0:19 | answer | HEART | First, last time's question! Why does ice float? Water spreads out when it freezes, so ice is lighter for its size, and floats! | EP22's starry sky fades into a frozen lake side-on; ice rises to float on top. Card "LAST TIME" | EP22's Think-about-it as EP22 really ends (section 8.1, changed at the build on 11 Dec 2026); the short answer, then the episode explains it. USGS: "ice is less dense than liquid water, which causes it to float" |
 | welcome | 0:32 | welcome | HEART | Welcome to TheOneApp, Explored! Today: be a tiny bit of lake water in winter, and learn a bonus science word: density! | 💧 Be lake water in winter · ⚖️ Bonus word: DENSITY | Running order (19 Nov). The world tour is a surprise, so the board keeps to two items |
 | ready | 0:41 | countdown | HEART (excited) | Are you ready? Three! Two! One! Go! | Series countdown | Running order |
 | j0 | 0:46 | povDive | (silent 3.0 s) | | Late autumn on Dal Lake: a shikara glides past; we dive in and the buddies shrink with us (back view). Tag "You: a tiny bit of lake water 💧". Sound: shrink whoosh, sparkle, lapping water, wind | One outside shot that dives into the character |
@@ -348,8 +348,11 @@ The two Shorts share no line. Spare (not built): "What if ice sank?" from `t1`-`
 
 ## 8. Choices made in this draft (settled, for the teacher to know; no reply needed)
 
-1. **EP22's "Think about it" must be exactly:** *"When a lake freezes in winter, why doesn't the ice sink to the bottom?"* EP23's `answer`
-   line repeats it word for word, so EP22's chip says "Answer next time!". If EP22's wording changes, change EP23's `answer` to match.
+1. **EP22's "Think about it" (as EP22 is built, 11 Dec 2026):** *"In some very cold places, lakes freeze over in winter. But the ice stays
+   on top, and fish keep swimming underneath. Why does ice float? Answer next time!"* EP23's `answer` line therefore asks "Why does ice
+   float?" and answers it: "First, last time's question! Why does ice float? Water spreads out when it freezes, so ice is lighter for its
+   size, and floats!" (changed at the build; the earlier wording "When a lake freezes in winter, why doesn't the ice sink to the bottom?"
+   is not used).
 2. **Density is in** (the teacher's request): named in the welcome, the key-word shelf, the title and the close; defined in P4 words
    ("how much mass is packed into a space"); shown with two same-size blocks on a balance, a float-or-sink glass and a density ladder; and
    tested at home with the plastic-cup fair test (same mass, more space). It is always tagged **"bonus word"**: the P3 syllabus lists density

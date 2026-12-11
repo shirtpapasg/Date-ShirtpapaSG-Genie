@@ -1,0 +1,182 @@
+{
+ "episode": "SAU EP23 short2",
+ "title": "Ice is a solid. So why does it float?",
+ "tag": "🌏 TheOneApp, Explored",
+ "outro": 1.6,
+ "kws": [
+  [
+   "d1",
+   "density",
+   "DENSITY · BONUS WORD",
+   "#7b2cbf"
+  ],
+  [
+   "d4",
+   "less",
+   "LESS DENSE · BONUS WORD",
+   "#9d4edd"
+  ]
+ ],
+ "gaps": [
+  0.45,
+  0.6
+ ],
+ "segments": [
+  {
+   "id": "q2",
+   "scene": "qcard",
+   "text": "Ice is a solid. So why does it float?",
+   "new": true
+  },
+  {
+   "id": "c0",
+   "scene": "coldOpen",
+   "silent": 2.0,
+   "sfx": [
+    [
+     "ep05_kids@-16",
+     0.0
+    ],
+    [
+     "ep06_clink@-2",
+     0.3
+    ],
+    [
+     "ep03_clink@-6",
+     0.35
+    ],
+    [
+     "ep06_plop@-8",
+     0.55
+    ],
+    [
+     "bubble@-14",
+     1.2
+    ]
+   ]
+  },
+  {
+   "id": "basil1",
+   "scene": "shore",
+   "who": "basil",
+   "text": "Wait! Solids are heavier than liquids. Ice should sink!",
+   "sfx": [
+    [
+     "wind@-16",
+     0.0
+    ],
+    [
+     "ep03_stamp@-6",
+     "sink+0.3"
+    ]
+   ]
+  },
+  {
+   "id": "pip1",
+   "scene": "shore",
+   "who": "pip",
+   "text": "Then why does it float in my iced Milo?",
+   "sfx": [
+    [
+     "ep03_clink",
+     "iced"
+    ],
+    [
+     "ep06_plop@-8",
+     "milo"
+    ]
+   ]
+  },
+  {
+   "id": "d1",
+   "scene": "density",
+   "text": "Great question! Scientists have a word for it: density. Density is how much mass is packed into a space.",
+   "sfx": [
+    [
+     "reveal",
+     "density"
+    ],
+    [
+     "pop",
+     "mass"
+    ],
+    [
+     "squeeze@-6",
+     "packed"
+    ],
+    [
+     "pop",
+     "space"
+    ]
+   ]
+  },
+  {
+   "id": "d2",
+   "scene": "density",
+   "text": "Two blocks, the same size: water and ice. The water block has more mass packed in. It's denser!",
+   "sfx": [
+    [
+     "pop",
+     "two"
+    ],
+    [
+     "pop",
+     "water"
+    ],
+    [
+     "ep03_clink",
+     "ice"
+    ],
+    [
+     "thud@-6",
+     "more"
+    ],
+    [
+     "ding",
+     "denser"
+    ]
+   ]
+  },
+  {
+   "id": "d4",
+   "scene": "density",
+   "text": "For most things, Basil's right. But ice is less dense than water! And water is densest at about four degrees: that's the water that sinks to the bottom.",
+   "sfx": [
+    [
+     "pop",
+     "basil's"
+    ],
+    [
+     "ep03_stamp",
+     "less"
+    ],
+    [
+     "pop",
+     "densest"
+    ],
+    [
+     "whoosh@-6",
+     "sinks"
+    ]
+   ]
+  },
+  {
+   "id": "watch",
+   "scene": "watchS",
+   "text": "Watch the full episode on TheOneApp, Explored.",
+   "hold": 0.2
+  },
+  {
+   "id": "nyk",
+   "scene": "nyk",
+   "excited": true,
+   "text": "Now you know!",
+   "hold": 0.6
+  },
+  {
+   "id": "sub",
+   "scene": "subx",
+   "text": "Grown-ups, click like and subscribe!"
+  }
+ ]
+}
