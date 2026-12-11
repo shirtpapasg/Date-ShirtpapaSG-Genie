@@ -111,3 +111,32 @@ Faults fixed on the way: farmer boot height first read as 0.21 of the figure (da
 rims first floated as loose hoops -> fitted as ellipses to each leg; straw hat first swallowed the hair -> sits on top.
 Sheet `EP4_farmers_and_ranger_dressed.jpg`. Waiting for the teacher's verdict.
 NOT DONE: the recolour tool (shirt, trousers, hair, skin by colour class), heights, actions, game files.
+
+Teacher (11 Dec 2026): "faces and dressing approved, build the recolour tool". `*_base_v2_faced.blend`, `EggFarmer_v1.blend`, `Farmer_v1.blend`, `Ranger_v1.blend` are APPROVED.
+
+## Recolour tool (11 Dec 2026, no credits)
+
+`people_recolour.py IN.blend OUT.blend head_landmarks.json BASE [shirt=RRGGBB] [trousers=..] [hair=..] [skin=..] [shoes=..] [pic=OUT.png]`
+Run on a `*_base_v2_faced.blend`; dress the result afterwards with `people_dress.py` if wanted (recolour first, then
+dress, because the dress tool paints boots and belts over the same picture).
+
+How it sorts the skin picture: each kind's colour is measured at a known place (hair above the hairline, skin at the
+nose, shirt on the chest, trousers on the thigh, shoes at the foot); every point takes the nearest of the kinds allowed
+at its height. Measured colours and shares:
+
+| Base | hair | skin | shirt | trousers | shoes | shares (hair, skin, shirt, trousers, shoes) |
+|---|---|---|---|---|---|---|
+| Man | 25,26,26 | 247,173,128 | 126,141,172 | 146,145,145 | 104,104,104 | 11.3, 26.5, 30.2, 25.8, 6.1 % |
+| Older woman | 187,187,187 | 255,197,151 | 254,230,156 | 45,52,84 | 92,94,97 | 18.5, 18.2, 30.0, 29.9, 3.3 % |
+| Young woman | 6,6,7 | 254,199,161 | 185,170,125 | 184,169,125 | 87,89,87 | 14.6, 15.3, 30.3, 32.6, 7.2 % |
+
+The young woman's shirt and trousers are the same khaki, so they are told apart at the measured waist (0.456 of the
+height). Shading, folds, buttons and outlines are kept (new colour x the old point's brightness against its kind's
+median, limited to 0.45 to 1.25).
+
+Six test townspeople (not stored as files; made again in seconds), sheet `Recolour_tool_six_townspeople.jpg`:
+Man shirt=C8463C trousers=2E3A5C hair=5A3A22 | Man shirt=F2F2EC trousers=8A7A56 skin=A9714B hair=1E1A18 shoes=6B4A2E |
+Older woman shirt=B86FA8 trousers=4A4A4E hair=2A2422 | Older woman shirt=3F8F7A trousers=C9B48A skin=8C5A3C hair=E8E4DC |
+Young woman shirt=E88A3C trousers=3B5E8C hair=6B4423 | Young woman shirt=F4F4F0 trousers=2B2B30 skin=B9825A shoes=C03A3A.
+Small faults seen: a few light specks on recoloured hair at the back; the young woman's chest pockets show on every
+shirt; hair SHAPE and body shape cannot be changed by this tool. Waiting for the teacher's verdict.
