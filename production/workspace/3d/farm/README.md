@@ -12,3 +12,5 @@ Every body point follows a bone. Goat's eyes have a wide (horizontal) pupil, as 
 Files `Hen_v1_eyes.blend`, `Goat_v1_eyes.blend`, blink pictures in `faces/`. Sheets `Hen_and_goat_built_here.jpg`,
 `Hen_and_goat_beside_Pip.jpg`. NOT approved yet. First try: the hen's tail feathers were edge-on and looked like a
 stick from the side; they now show their broad side.
+
+Teacher (11 Dec 2026): "Make the hen 1.5 times bigger". `Hen_v3_three_quarter_size.blend` (factor 0.75 of built size, 698 mm to the tail tip) replaces `Hen_v2_half_size.blend`, which is removed.
