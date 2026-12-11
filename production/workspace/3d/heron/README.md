@@ -31,3 +31,16 @@ Teacher (11 Dec 2026) on the faceless heron with sticker eyes: "heron approved".
 
 Teacher on the heron's plain style (11 Dec 2026): "(no issues. this is fine)".
 Pose test `heron_pose_test.py IN_faced.blend OUTDIR`: stand, look down, neck tall calling (beak open), head turn, step, wings up, wings down, glide: body skin stretched over 1.5 times 0.0% in all eight. Sheet `Heron_pose_tests.jpg`. To improve: "look down" tips the head too far (beak points straight down); in "step" the lifted leg hides behind the other from this angle.
+
+## EP4 wing ride (11 Dec 2026, no credits). Teacher: "yes, carry on with the heron's wing ride"
+
+- `heron_storm_flight.py IN_faced.blend FACES_DIR OUTDIR` (env `ONLY`): 96 frames at 24. One wing beat per second
+  (inner wing +/-34 degrees, outer wing following 0.9 radians later), body level (Hips pitched 52 degrees, wings
+  turned back level), neck drawn back, legs trailing; 170 rain streaks, drifting clouds, a lightning flash at
+  frames 60 to 63, blink at 40 to 43.
+- `heron_wing_closeup.py OUT.blend OUTDIR PIP.blend MOMO.blend BASIL.blend`: the wing at the size the shrunk buddies
+  see it. 8 flight feathers 3.4 m long with a pale shaft and fine vane lines, 10 coverts 1.5 m, 11 small coverts
+  1.0 m, 34 down tufts (16 soft strands each) on the wing skin. The buddies' models are placed on the coverts,
+  unposed, only to show the scale. Stills only: `Heron_wing_closeup_set.jpg`. The .blend is not committed (it links
+  nothing and can be rebuilt by the script).
+- To improve: pose the buddies (they stand in their T-pose), thicker and more numerous down tufts, closed shaft ends.
