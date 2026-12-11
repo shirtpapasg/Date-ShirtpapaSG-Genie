@@ -296,3 +296,11 @@ costumes and designs". And: "just make sure Dr Shortcut can be wearing multiple 
 making it worthwhile". So: a Higgsfield model is always a base body (plain clothes, hair, no coat, hat, glasses,
 badge or other accessories). Costumes and accessories are built and fitted here, free. The hooded Salesman model
 (job f39a3883, 35 credits) was sent before this rule, on my misreading of "this is fine"; see `salesman/README.md`.
+
+## EP4 OVERNIGHT BUILD (teacher, 12 Dec 2026, 00:15 SGT)
+
+Teacher: "salesman approved, build the EP4 props", then "do not need to ask for approval for this episode anymore. go
+ahead and built, then render. I want to see it ready in the morning 8am". So for EP4 only: no approval stops. I told
+her plainly what 8 a.m. can be: a FIRST CUT of the whole script (about 5 or 6 pictures a second, 960x540 enlarged,
+captions for lines, no voices, no talking mouths), not the finished 1920x1080 at 60. No graphics card rented (that
+rule needs its own OK). Props: `ep4_props/ep4_props.py OUTDIR` → eleven `.blend` files and `props_sheet.jpg`.
