@@ -37,3 +37,16 @@ under his undercover". So: NO bare Dr Shortcut. His lab coat is part of him; eve
 spent. The hooded Salesman model is the EP4 character. If a Dr Shortcut model is wanted later: the arms-out front
 drawing exists (`../buddies/DrShortcut/DrShortcut_front_arms_out_with_coat.png`); it needs a matching back drawing
 (1.5 credits) and a model (35 credits), both only on her explicit OK. The bare-model rule stays for all other people.
+
+## v2: face in shadow, blink, lab-coat hem (11 Dec 2026, free)
+
+`salesman_face.py IN.blend OUT.blend FACES_DIR SHOTS_DIR` (env DARK=0.25) → `Salesman_v2_shadow_blink_hem.blend`.
+Measured on the model: skin colour (245, 190, 160) from 48,823 hand points; eye centres x +49.7 and -48.7 mm, z 1,442.5
+and 1,443.3 mm, radii 32.1 and 33.2 mm; coat hem at 386 mm, half-width 194 mm.
+- Face shadow: every non-green point on the head inside the hood is darkened as a cast shadow, 25% brightness from the
+  eyes up, rising to 55% at the chin (155,997 picture points). Eye whites kept brighter as a glint behind the glasses.
+- Blink: `faces/Salesman_face_open|half|closed.png` are whole skin pictures; the skin picture node is named
+  `FaceSticker`, so `game_move_clip.py` blinks him with faces prefix `salesman/faces/Salesman`.
+- `LabCoatHem`: a white strip from 316 to 416 mm, on the Hips bone, HIDDEN by default. Unhide it for the script's
+  lab-coat joke shot.
+Known: a small strip of neck in the collar's V is still light. Sheet `Salesman_v2_shadow_blink_hem.jpg`.
