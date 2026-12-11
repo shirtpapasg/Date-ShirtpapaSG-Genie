@@ -141,3 +141,7 @@ points in the tyres' space were removed. Sheet `Glitch_wheels_round_before_after
 Current models: `Glitch_game_v6_round_wheels.blend` (blank screen) and `Glitch_game_v7_faced_round_wheels.blend`.
 The v4 and v5 files were removed (superseded). Build order: v2 autorig -> glitch_rigid_weights -> glitch_round_wheels
 -> glitch_face.
+
+## Approved by the teacher (10 Dec 2026)
+
+After the round-wheel roll, wave and blink clip and the face sheet: "great! this is good". GLITCH v7 (`Glitch_game_v7_faced_round_wheels.blend`), his screen face set, round turning wheels and the roll are approved. Earlier: "amazing! i think the wheels can keep it that way", "He should roll."
