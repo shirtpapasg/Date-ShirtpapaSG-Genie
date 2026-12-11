@@ -6,9 +6,15 @@ UpLeg / Leg / Foot / ToeBase) plus Tail1 to Tail5; the face parts are one object
 Usage: python3 -I otter_pup_build.py OUT.blend OUTDIR [PIP.blend]"""
 import bpy, sys, os, math, bmesh, numpy as np
 from mathutils import Vector, Matrix
-args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[-3:]
+args = sys.argv[next(i for i, a_ in enumerate(sys.argv) if a_.endswith("otter_pup_build.py")) + 1:]
 dst, out = args[0], args[1]; pipf = args[2] if len(args) > 2 else None; os.makedirs(out, exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True); scn = bpy.context.scene
+# The same build makes the mother: NAME=OtterMum STRETCH=1.4 (the torso, between 0.20 and 0.60 m, is made that much
+# longer) SIZE=1.35 (everything larger) LASHES=1 (two small eyelashes at each eye, so she reads as the mother).
+FACELESS = os.environ.get("FACELESS", "1") == "1"      # faceless body: eyes, eyebrows and mouth are stickers added by otter_face.py (nose and whiskers stay solid)
+NAME = os.environ.get("NAME", "OtterPup"); STRETCH = float(os.environ.get("STRETCH", 1.0)); SIZE = float(os.environ.get("SIZE", 1.0)); LASHES = os.environ.get("LASHES", "0") == "1"
+def warp(p_):
+    x, y, z = p_; z2 = z if z < 0.20 else 0.20 + (z - 0.20) * STRETCH if z < 0.60 else 0.20 + 0.40 * STRETCH + (z - 0.60); return Vector((x * SIZE, y * SIZE, z2 * SIZE))
 def ell(c, r, rot=None):
     bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=16, radius=1, location=c); o = bpy.context.object; o.scale = r if hasattr(r, "__len__") else (r, r, r)
     if rot: o.rotation_euler = [math.radians(a) for a in rot]
@@ -35,7 +41,7 @@ for (c0, r0), (c1, r1) in zip(tail[:-1], tail[1:]):                   # thick ta
 A(ell(tail[-1][0], tail[-1][1]))
 bpy.ops.object.select_all(action='DESELECT')
 for o in parts: o.select_set(True)
-bpy.context.view_layer.objects.active = parts[0]; bpy.ops.object.join(); body = bpy.context.object; body.name = "OtterPup_Body"; bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+bpy.context.view_layer.objects.active = parts[0]; bpy.ops.object.join(); body = bpy.context.object; body.name = NAME + "_Body"; bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
 m = body.modifiers.new("R", 'REMESH'); m.mode = 'VOXEL'; m.voxel_size = 0.011; bpy.ops.object.modifier_apply(modifier="R")
 m = body.modifiers.new("S", 'SMOOTH'); m.factor = 0.8; m.iterations = 14; bpy.ops.object.modifier_apply(modifier="S")
 m = body.modifiers.new("D", 'DECIMATE'); m.ratio = 0.35; bpy.ops.object.modifier_apply(modifier="D"); bpy.ops.object.shade_smooth()
@@ -65,32 +71,40 @@ body.data.materials.append(mat("OtterFur", BROWN, 0.85, "Fur", 0.4))
 INK = (0.035, 0.028, 0.03); extra = []
 def surface_y(x, z):          # the body's front surface at this x, z (ray from the front)
     hit, loc, nrm, _ = body.ray_cast(Vector((x, -2, z)), Vector((0, 1, 0))); return loc.y if hit else -0.2
-for s in (-1, 1):
-    ex, ez = s * 0.118, 0.835; y = surface_y(ex, ez); e = ell((ex, y + 0.012, ez), (0.040, 0.030, 0.046)); e.name = "OtterPup_Eye"; e.data.materials.append(mat("Eye", INK, 0.12)); bpy.ops.object.shade_smooth(); extra.append(e)
+for s in (() if FACELESS else (-1, 1)):
+    ex, ez = s * 0.118, 0.835; y = surface_y(ex, ez); e = ell((ex, y + 0.012, ez), (0.040, 0.030, 0.046)); e.name = NAME + "_Eye"; e.data.materials.append(mat("Eye", INK, 0.12)); bpy.ops.object.shade_smooth(); extra.append(e)
     h = ell((ex + 0.012, y - 0.014, ez + 0.017), 0.011); h.data.materials.append(mat("EyeLight", (1, 1, 1), 0.2)); bpy.ops.object.shade_smooth(); extra.append(h)
-ny = surface_y(0, 0.775); n_ = ell((0, ny + 0.012, 0.775), (0.052, 0.030, 0.036)); n_.name = "OtterPup_Nose"; n_.data.materials.append(mat("Nose", (0.07, 0.045, 0.045), 0.3)); bpy.ops.object.shade_smooth(); extra.append(n_)
+ny = surface_y(0, 0.775); n_ = ell((0, ny + 0.012, 0.775), (0.052, 0.030, 0.036)); n_.name = NAME + "_Nose"; n_.data.materials.append(mat("Nose", (0.07, 0.045, 0.045), 0.3)); bpy.ops.object.shade_smooth(); extra.append(n_)
 def tube(pts, r, m_, name):
     cu = bpy.data.curves.new(name, 'CURVE'); cu.dimensions = '3D'; sp = cu.splines.new('NURBS'); sp.points.add(len(pts) - 1)
     for p_, q in zip(sp.points, pts): p_.co = (*q, 1)
     sp.use_endpoint_u = True; sp.order_u = 3; cu.bevel_depth = r; cu.bevel_resolution = 3; o = bpy.data.objects.new(name, cu); scn.collection.objects.link(o); o.data.materials.append(m_); extra.append(o); return o
 mi = mat("Mouth", INK, 0.5)
-for s in (-1, 1):            # the "w" mouth under the nose: a short line down, then a curl up to each side
-    pts = [(s * x, 0, z) for x, z in ((0.0, 0.718), (0.02, 0.700), (0.05, 0.698), (0.075, 0.712))]; tube([(x, surface_y(x, z) - 0.003, z) for x, _, z in pts], 0.0055, mi, "OtterPup_Mouth")
-tube([(0, surface_y(0, z) - 0.003, z) for z in (0.745, 0.730, 0.718)], 0.005, mi, "OtterPup_Mouth")
+for s in (() if FACELESS else (-1, 1)):            # the "w" mouth under the nose: a short line down, then a curl up to each side
+    pts = [(s * x, 0, z) for x, z in ((0.0, 0.718), (0.02, 0.700), (0.05, 0.698), (0.075, 0.712))]; tube([(x, surface_y(x, z) - 0.003, z) for x, _, z in pts], 0.0055, mi, NAME + "_Mouth")
+if not FACELESS: tube([(0, surface_y(0, z) - 0.003, z) for z in (0.745, 0.730, 0.718)], 0.005, mi, NAME + "_Mouth")
 wm = mat("Whisker", (0.96, 0.93, 0.86), 0.5)
 for s in (-1, 1):
     for k, (dz, up) in enumerate(((0.012, 0.035), (-0.004, 0.0), (-0.02, -0.035))):
-        x0, z0 = s * 0.135, 0.728 + dz; y0 = surface_y(x0, z0); tube([(x0, y0, z0), (s * 0.215, y0 - 0.005, z0 + up * 0.5), (s * 0.30, y0 + 0.03, z0 + up)], 0.0028, wm, "OtterPup_Whisker")
-for s in (-1, 1):            # soft eyebrow dots, lighter fur
+        x0, z0 = s * 0.135, 0.728 + dz; y0 = surface_y(x0, z0); tube([(x0, y0, z0), (s * 0.215, y0 - 0.005, z0 + up * 0.5), (s * 0.30, y0 + 0.03, z0 + up)], 0.0028, wm, NAME + "_Whisker")
+for s in (() if FACELESS else (-1, 1)):            # soft eyebrow dots, lighter fur
     y = surface_y(s * 0.115, 0.905); b_ = ell((s * 0.115, y + 0.010, 0.905), (0.026, 0.016, 0.014)); b_.data.materials.append(mat("Brow", (0.62, 0.44, 0.30), 0.85)); bpy.ops.object.shade_smooth(); extra.append(b_)
+if LASHES and not FACELESS:
+    for s in (-1, 1):
+        for dz, ox in ((0.030, 0.055), (0.012, 0.062)):
+            x0 = s * 0.150; y0 = surface_y(x0, 0.84 + dz * 0.5) - 0.004; tube([(x0, y0, 0.838 + dz * 0.4), (s * (0.150 + ox * 0.6), y0 + 0.004, 0.845 + dz * 0.9), (s * (0.150 + ox), y0 + 0.012, 0.852 + dz * 1.3)], 0.0045, mi, NAME + "_Lash")
 # ---- one face object (eyes, nose, mouth, whiskers, brow dots), then the skeleton
 bpy.ops.object.select_all(action='DESELECT')
 for o in extra:
     o.select_set(True); bpy.context.view_layer.objects.active = o
-bpy.ops.object.convert(target='MESH'); bpy.ops.object.join(); face = bpy.context.object; face.name = "OtterPup_Face"; bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
-ad = bpy.data.armatures.new("OtterPup_Skeleton"); rig = bpy.data.objects.new("OtterPup_Skeleton", ad); scn.collection.objects.link(rig); bpy.context.view_layer.objects.active = rig; bpy.ops.object.mode_set(mode='EDIT')
+bpy.ops.object.convert(target='MESH'); bpy.ops.object.join(); face = bpy.context.object; face.name = NAME + "_Face"; bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+for ob_ in (body, face):          # the mother's proportions: stretch the torso, then enlarge (no change for the pup)
+    for v in ob_.data.vertices: v.co = warp(v.co)
+    ob_.data.update()
+P = np.array([v.co[:] for v in body.data.vertices]); print("%s: height %.0f mm, width %.0f mm, length %.0f mm" % (NAME, P[:, 2].max() * 1000, (P[:, 0].max() - P[:, 0].min()) * 1000, (P[:, 1].max() - P[:, 1].min()) * 1000))
+ad = bpy.data.armatures.new(NAME + "_Skeleton"); rig = bpy.data.objects.new(NAME + "_Skeleton", ad); scn.collection.objects.link(rig); bpy.context.view_layer.objects.active = rig; bpy.ops.object.mode_set(mode='EDIT')
 def bone(n, h, t, par=None, con=False):
-    b = ad.edit_bones.new(n); b.head = h; b.tail = t
+    b = ad.edit_bones.new(n); b.head = warp(h); b.tail = warp(t)
     if par: b.parent = ad.edit_bones[par]; b.use_connect = con
     return b
 bone("Hips", (0, 0.01, 0.25), (0, 0.01, 0.35)); bone("Spine02", (0, 0.01, 0.35), (0, 0.005, 0.44), "Hips", True); bone("Spine01", (0, 0.005, 0.44), (0, 0, 0.52), "Spine02", True); bone("Spine", (0, 0, 0.52), (0, -0.005, 0.60), "Spine01", True)
@@ -103,6 +117,7 @@ for i in range(5): bone("Tail%d" % (i + 1), tp[i], tp[i + 1], "Hips" if i == 0 e
 bpy.ops.object.mode_set(mode='OBJECT'); bpy.ops.object.select_all(action='DESELECT'); body.select_set(True); rig.select_set(True); bpy.context.view_layer.objects.active = rig; bpy.ops.object.parent_set(type='ARMATURE_AUTO')
 unw = sum(1 for v in body.data.vertices if sum(g.weight for g in v.groups) < 0.01); print("SKELETON: %d bones; body points with no bone: %d of %d" % (len(ad.bones), unw, len(body.data.vertices)))
 vg = face.vertex_groups.new(name="Head"); vg.add(list(range(len(face.data.vertices))), 1.0, 'REPLACE'); face.parent = rig; md = face.modifiers.new("Armature", 'ARMATURE'); md.object = rig
+body["otter_stretch"] = STRETCH; body["otter_size"] = SIZE; body["otter_lashes"] = int(LASHES)
 ad.display_type = 'STICK'; rig.show_in_front = True; rig.hide_render = True
 print("PARTS: body + %d face parts; height %.0f mm" % (len(extra), P[:, 2].max() * 1000))
 # ---- pictures
@@ -125,9 +140,9 @@ scn.render.engine = 'CYCLES'; scn.cycles.samples = 48; scn.cycles.use_denoising 
 def shot(name, ang, t, dist):
     a = math.radians(ang); cam.location = t + Vector((math.sin(a), -math.cos(a), 0.12)) * dist; cam.rotation_euler = (t - cam.location).to_track_quat('-Z', 'Y').to_euler(); scn.render.filepath = os.path.join(out, name); bpy.ops.render.render(write_still=True)
 if pip: pip.location = (50, 0, 0)
-t = Vector((0, 0.1, 0.5))
-for nm, ang in (("front", 0), ("quarter", 35), ("side", 90), ("back", 180)): shot("pup_%s.png" % nm, ang, t, 4.2)
-shot("pup_face.png", 12, Vector((0, -0.05, 0.8)), 2.0)
+HT = float(P[:, 2].max()); t = Vector((0, 0.1 * SIZE, 0.5 * HT))
+for nm, ang in (("front", 0), ("quarter", 35), ("side", 90), ("back", 180)): shot("pup_%s.png" % nm, ang, t, 4.2 * HT)
+shot("pup_face.png", 12, Vector((0, -0.05 * SIZE, HT * 0.80)), 2.0 * SIZE)
 if pip:
     k = 1.7 / 1.0; pip.location = (0.75, 0, 0); body.location = (-0.55, 0, 0); scn.render.resolution_x = 1100; shot("pup_with_pip.png", 8, Vector((0.15, 0, 0.8)), 8.5); body.location = (0, 0, 0); pip.location = (50, 0, 0)
     for o in list(pip.children_recursive) + [pip]: bpy.data.objects.remove(o)
