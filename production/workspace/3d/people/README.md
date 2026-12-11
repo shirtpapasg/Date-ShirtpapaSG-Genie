@@ -140,3 +140,5 @@ Older woman shirt=B86FA8 trousers=4A4A4E hair=2A2422 | Older woman shirt=3F8F7A 
 Young woman shirt=E88A3C trousers=3B5E8C hair=6B4423 | Young woman shirt=F4F4F0 trousers=2B2B30 skin=B9825A shoes=C03A3A.
 Small faults seen: a few light specks on recoloured hair at the back; the young woman's chest pockets show on every
 shirt; hair SHAPE and body shape cannot be changed by this tool. Waiting for the teacher's verdict.
+
+Teacher (11 Dec 2026): "recolour tool approved". `people_recolour.py` is APPROVED.
