@@ -271,3 +271,12 @@ EP4 script v1 (the six shelter rooms) is therefore NOT to be built. Draft replac
 the Adventure window; Season 1 EP1 to EP5 all share the sorting plot and need the same rethink there.
 Status of the cast (all built, sized, moving, approved): see `animals/README.md`, `buddies/game/ready/README.md`,
 `people/README.md`.
+
+## EP4 "The Monster in the Flood": script DRAFT v1 written (11 Dec 2026)
+
+`ep4_outline/EP4_monster_in_the_flood_SCRIPT_v1.md` and PDF: 111 rows, 9:19, awaiting the teacher's approval. Build no
+scene before she approves it. Teacher asked "how will dr shortcut comes in?": the script brings him in as a hooded,
+unnamed Salesman (lightning-bolt badge) whose QUICKDRAIN pipe floods the farms and nest; this is a PROPOSAL, and it
+needs her OK (and a model of him) because the Adventure season plan has no Dr Shortcut in Season 1. Checked: estuarine
+crocodile mothers carry hatchlings to water in the mouth, and flooded nests kill the eggs (Australian Museum,
+Queensland government). Open science caveat told to her: Singapore nights are warm, so "cold and slow" is exaggerated.
