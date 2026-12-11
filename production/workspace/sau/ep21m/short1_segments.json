@@ -1,0 +1,206 @@
+{
+ "episode": "SAU EP21 short1",
+ "title": "How does sea water become rain?",
+ "tag": "🌏 TheOneApp, Explored",
+ "outro": 1.6,
+ "kws": [
+  [
+   "j1s",
+   "evaporate",
+   "EVAPORATION",
+   "#e85d04"
+  ],
+  [
+   "j5s",
+   "condense",
+   "CONDENSATION",
+   "#0077b6"
+  ]
+ ],
+ "gaps": [
+  0.45,
+  0.6
+ ],
+ "segments": [
+  {
+   "id": "q1",
+   "scene": "qcard",
+   "text": "How does a drop of sea water become rain in Singapore?",
+   "new": true
+  },
+  {
+   "id": "j0",
+   "scene": "povDive",
+   "silent": 1.5,
+   "sfx": [
+    [
+     "sea_wash@-8",
+     0.0
+    ],
+    [
+     "whoosh",
+     0.3
+    ],
+    [
+     "space_warp@-6",
+     0.6
+    ],
+    [
+     "sparkle",
+     1.0
+    ],
+    [
+     "splash",
+     1.25
+    ]
+   ]
+  },
+  {
+   "id": "j1s",
+   "scene": "povSea",
+   "soft": true,
+   "text": "You're a drop of water in the South China Sea. Wind makes water evaporate faster. Now you're water vapour, a gas!",
+   "sfx": [
+    [
+     "sea_wash@-12",
+     0.0
+    ],
+    [
+     "sea_wash@-12",
+     4.6
+    ],
+    [
+     "wind@-6",
+     "wind"
+    ],
+    [
+     "sparkle@-4",
+     "evaporate"
+    ],
+    [
+     "sparkle@-6",
+     "gas"
+    ]
+   ],
+   "new_cut": true
+  },
+  {
+   "id": "j3",
+   "scene": "povSurge",
+   "soft": true,
+   "text": "This is a monsoon surge: extra-strong winds from the northeast, for two or three days. They push you all the way to Singapore.",
+   "sfx": [
+    [
+     "wind@-8",
+     0.0
+    ],
+    [
+     "wind@-8",
+     5.5
+    ],
+    [
+     "whoosh",
+     "surge"
+    ],
+    [
+     "pop",
+     "northeast"
+    ],
+    [
+     "ep09_tick",
+     "two"
+    ],
+    [
+     "ep09_tick",
+     "three"
+    ],
+    [
+     "rush@-10",
+     "push"
+    ],
+    [
+     "ping",
+     "singapore"
+    ]
+   ]
+  },
+  {
+   "id": "j5s",
+   "scene": "povRise",
+   "soft": true,
+   "text": "As you rise, you lose heat and condense into a tiny droplet of water. You're part of a cloud!",
+   "sfx": [
+    [
+     "wind@-12",
+     0.0
+    ],
+    [
+     "riser@-10",
+     "rise"
+    ],
+    [
+     "ep09_tick",
+     "lose"
+    ],
+    [
+     "sparkle",
+     "condense"
+    ],
+    [
+     "bubble",
+     "droplet"
+    ],
+    [
+     "chime@-6",
+     "cloud"
+    ]
+   ],
+   "new_cut": true
+  },
+  {
+   "id": "j7s",
+   "scene": "povFall",
+   "soft": true,
+   "text": "Down you fall as rain!",
+   "sfx": [
+    [
+     "rain@-8",
+     0.0
+    ],
+    [
+     "whoosh",
+     "down"
+    ],
+    [
+     "pass_by",
+     "fall"
+    ]
+   ],
+   "new_cut": true
+  },
+  {
+   "id": "watch1",
+   "scene": "povFall",
+   "text": "Watch the full episode on TheOneApp, Explored.",
+   "hold": 0.2,
+   "sfx": [
+    [
+     "rain@-12",
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "nyk",
+   "scene": "nyk",
+   "excited": true,
+   "text": "Now you know!",
+   "hold": 0.6
+  },
+  {
+   "id": "sub",
+   "scene": "subx",
+   "text": "Grown-ups, if you liked this, click like and subscribe for more science from your world!"
+  }
+ ]
+}
