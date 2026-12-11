@@ -1,0 +1,117 @@
+{
+ "episode": "SAU EP26 short2",
+ "title": "Why let out MORE mosquitoes?",
+ "tag": "🌏 TheOneApp, Explored",
+ "outro": 1.6,
+ "kws": [
+  [
+   "turn",
+   "stagnant",
+   "STAGNANT WATER",
+   "#2a9d8f"
+  ]
+ ],
+ "gaps": [
+  0.45,
+  0.6
+ ],
+ "segments": [
+  {
+   "id": "q2",
+   "scene": "qcard",
+   "text": "Why does Singapore let out more mosquitoes?",
+   "new": true
+  },
+  {
+   "id": "sg3s",
+   "scene": "wolbachia",
+   "text": "Project Wolbachia releases male mosquitoes, carrying a natural bacterium called Wolbachia. Males don't bite. When they mate with wild females, the eggs don't hatch.",
+   "sfx": [
+    [
+     "ep09_swarm@-8",
+     "releases"
+    ],
+    [
+     "sparkle",
+     "bacterium"
+    ],
+    [
+     "pop",
+     "don't"
+    ],
+    [
+     "ep09_tick",
+     "hatch"
+    ]
+   ],
+   "new_cut": true
+  },
+  {
+   "id": "us1s",
+   "scene": "worldUS",
+   "text": "In June twenty twenty-five, the Florida Keys Mosquito Control District, in the USA, released male Wolbachia mosquitoes there too.",
+   "sfx": [
+    [
+     "whoosh",
+     "june"
+    ],
+    [
+     "ping",
+     "keys"
+    ],
+    [
+     "ep09_swarm@-10",
+     "released"
+    ]
+   ],
+   "new_cut": true
+  },
+  {
+   "id": "turn",
+   "scene": "turn",
+   "text": "Aedes mosquitoes breed in clean, stagnant water, even as little as a twenty-cent coin. No water, no new mosquitoes!",
+   "sfx": [
+    [
+     "riser@-8",
+     0.0
+    ],
+    [
+     "drip",
+     "stagnant"
+    ],
+    [
+     "ep03_coin",
+     "coin"
+    ],
+    [
+     "splash@-6",
+     "no"
+    ],
+    [
+     "tada@-4",
+     "mosquitoes#2"
+    ]
+   ],
+   "new_cut": true,
+   "hold": 0.4
+  },
+  {
+   "id": "watch",
+   "scene": "watchS",
+   "text": "Watch the full episode on TheOneApp, Explored.",
+   "hold": 0.2
+  },
+  {
+   "id": "nyk",
+   "scene": "nyk",
+   "excited": true,
+   "text": "Now you know!",
+   "hold": 0.6
+  },
+  {
+   "id": "sub",
+   "scene": "subx",
+   "text": "Grown-ups, click like and subscribe!"
+  }
+ ]
+}

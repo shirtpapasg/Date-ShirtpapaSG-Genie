@@ -1,0 +1,179 @@
+{
+ "episode": "SAU EP26 short1",
+ "title": "How does a mosquito find you?",
+ "tag": "🌏 TheOneApp, Explored",
+ "outro": 1.6,
+ "kws": [
+  [
+   "j10",
+   "carbon",
+   "CARBON DIOXIDE",
+   "#0077b6"
+  ]
+ ],
+ "gaps": [
+  0.45,
+  0.6
+ ],
+ "segments": [
+  {
+   "id": "q1",
+   "scene": "qcard",
+   "text": "How does a mosquito find you, even in the dark?",
+   "new": true
+  },
+  {
+   "id": "j0s",
+   "scene": "povEmerge",
+   "silent": 2.0,
+   "sfx": [
+    [
+     "ep05_crack",
+     0.15
+    ],
+    [
+     "squeeze@-6",
+     0.5
+    ],
+    [
+     "ep09_wings@-6",
+     1.2
+    ]
+   ]
+  },
+  {
+   "id": "j7s",
+   "scene": "povEmerge",
+   "soft": true,
+   "text": "You climb out as an adult, and fly! And you're a female.",
+   "sfx": [
+    [
+     "ep09_wings@-6",
+     "fly"
+    ],
+    [
+     "whoosh",
+     "fly+0.2"
+    ],
+    [
+     "sparkle",
+     "female"
+    ]
+   ],
+   "new_cut": true
+  },
+  {
+   "id": "j8",
+   "scene": "povNeed",
+   "soft": true,
+   "text": "Males drink only plant juices. But you need blood, to make your eggs. So you go looking for a person.",
+   "sfx": [
+    [
+     "ep09_buzz@-14",
+     0.0
+    ],
+    [
+     "ep06_slurp@-8",
+     "juices"
+    ],
+    [
+     "pop",
+     "eggs"
+    ],
+    [
+     "whoosh@-6",
+     "looking"
+    ]
+   ]
+  },
+  {
+   "id": "j10",
+   "scene": "povHunt",
+   "soft": true,
+   "text": "Then you sense it: carbon dioxide, breathed out by someone nearby. Follow it!",
+   "sfx": [
+    [
+     "ep09_buzz@-12",
+     0.0
+    ],
+    [
+     "ep07_exhale@-6",
+     "carbon"
+    ],
+    [
+     "sparkle@-8",
+     "breathed"
+    ],
+    [
+     "whoosh",
+     "follow"
+    ]
+   ]
+  },
+  {
+   "id": "j12",
+   "scene": "povClose",
+   "soft": true,
+   "text": "Closer up, you smell skin, and feel warmth. There! A warm arm!",
+   "sfx": [
+    [
+     "ep09_buzz@-8",
+     0.0
+    ],
+    [
+     "ep07_sniff@-4",
+     "smell"
+    ],
+    [
+     "sun_whoosh@-8",
+     "warmth"
+    ],
+    [
+     "ep09_buzz@-4",
+     "there"
+    ]
+   ]
+  },
+  {
+   "id": "j13",
+   "scene": "povPop",
+   "silent": 1.6,
+   "sfx": [
+    [
+     "space_warp@-6",
+     0.0
+    ],
+    [
+     "pop",
+     0.55
+    ],
+    [
+     "hum@-16",
+     0.7
+    ],
+    [
+     "ep09_buzz@-18",
+     0.9
+    ]
+   ]
+  },
+  {
+   "id": "watch",
+   "scene": "watchS",
+   "text": "Watch the full episode on TheOneApp, Explored.",
+   "hold": 0.2
+  },
+  {
+   "id": "nyk",
+   "scene": "nyk",
+   "excited": true,
+   "text": "Now you know!",
+   "hold": 0.6
+  },
+  {
+   "id": "sub",
+   "scene": "subx",
+   "text": "Grown-ups, click like and subscribe!"
+  }
+ ]
+}
