@@ -271,3 +271,13 @@ Line-up `Sizes_lineup_v2.jpg`. The quarter-size buddy files were removed.
 STILL TO DO: the game files (`*_game_ready.glb`) are at the old sizes; walk and action tools that use distances in
 metres (hop heights, GLITCH's roll distance per wheel turn, the otters' EP4 actions, which place the pup and mother
 by position) must be scaled by the same factors before these sizes are used in motion.
+
+### Sizes, second adjustment (11 Dec 2026)
+
+Teacher: "otter pup X2, Otter mum X2, frog X1.5" (from the sizes just above). These three rows REPLACE the ones above:
+| Character | Factor on the original | Height now | File |
+|---|---|---|---|
+| Otter mother | 2/3 | 1,040 mm | `../../../otter/OtterMum_v2_two_thirds_size.blend` |
+| Otter pup | 0.5 | 498 mm | `../../../otter/OtterPup_v4_half_size.blend` |
+| Frog | 0.75 | 331 mm | `../../../tank/Frog_v2_three_quarter_size.blend` |
+Line-up `Sizes_lineup_v3.jpg` replaces v2. The earlier third / quarter / half-size files of these three were removed.
