@@ -65,3 +65,5 @@ Files: `Heron_v3_actions.blend` (full size), `Heron_v4_two_thirds_size_actions.b
 tall, wingspan 2,211 mm; all three actions present). `Heron_v3_two_thirds_size.blend` has no actions and is superseded.
 A solo sky shot does not change with size, so the approved storm-flight clip stands; not re-rendered.
 Not yet shown to the teacher as pictures: glide and stand.
+
+Proof pictures of the three actions played from the sized file: `heron_actions_proof.py IN.blend OUTDIR`, sheet `Heron_actions_at_size.jpg`. Sent to the teacher; waiting for her verdict.

@@ -46,3 +46,16 @@ Calling pose (11 Dec 2026): first try put the mother's arms over her head (teach
 ## EP4 actions check clip (11 Dec 2026, no credits)
 
 `otter_ep4_actions.py PUP_faced.blend MUM_faced.blend FACES_DIR OUTDIR`: 180 of 180 frames, 7.5 s, 960x540 at 24 (movement check only). A (0 to 59) pup clinging to the floating log, shivering, blink at 40; B (60 to 119) mother calling with hands cupped beside her mouth, blink at 90; C (120 to 179) reunion: the pup hops to her and they hug, both turned part-way to the camera so the sticker faces show. Freeze check (0.5 s): no frozen stretch. Sheet `Otters_EP4_actions_frames.jpg`. Not yet approved as actions.
+
+## EP4 actions at the approved sizes (11 Dec 2026; teacher: "walks approved, move on to the otters and heron")
+
+`otter_ep4_actions.py` now reads each otter's size from its root object's scale (pup 0.500, mother 0.667) and scales
+every distance: the log scene to the pup, the calling scene to the mother. Run it with the SIZED files:
+`python3 -I otter_ep4_actions.py OtterPup_v4_half_size.blend OtterMum_v2_two_thirds_size.blend faces OUTDIR`.
+The reunion was reworked because the pup is now much smaller beside her (498 mm against 1,040; before 998 against
+1,563): the mother bends down (`HUG_LOW`, default 1.0 when the sizes differ), the pup reaches and looks up, and they
+stand a little further apart (`HUG_GAP`, default 0.80).
+The hug is MEASURED (rays forward, sideways and up: odd all three ways = inside): first try 59 of the mother's arm
+points inside the pup (31 mm deep) and 161 of the pup's inside her (33 mm); final 0 and 0 at frames 150, 158, 165, 175.
+Check clip: 180 of 180 frames, 7.5 s, 960x540 at 24, no frozen stretch, a blink in every part. Sheet
+`Otters_EP4_actions_at_size_frames.jpg`. Sent to the teacher; waiting for her verdict.
