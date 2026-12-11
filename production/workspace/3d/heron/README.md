@@ -48,3 +48,20 @@ Pose test `heron_pose_test.py IN_faced.blend OUTDIR`: stand, look down, neck tal
 Storm flight check (11 Dec 2026): 96 of 96 frames, 4.0 s, 960x540 at 24 (movement check only), no frozen stretch (0.5 s test). Sheet `Heron_storm_flight_frames.jpg`. To improve: in flight the neck is tucked so far that the bird reads more like a gull than a long-necked heron; the clouds are flat grey pebbles; the yellow legs show under the body instead of trailing straight behind. Not yet approved.
 
 Storm flight v2 (11 Dec 2026, teacher: "yes, fix the flight"): neck folded in a clear S with the head held forward (herons do fly with the neck folded, unlike storks and cranes), legs trailing straight behind (UpLeg 34, Leg 4, Foot 62 degrees), clouds built as heaps of 7 puffs. 96 of 96 frames, 4.0 s, no frozen stretch. Sheet `Heron_storm_flight_frames_v2.jpg`.
+
+## Named actions at the approved size (11 Dec 2026; teacher: "walks approved, move on to the otters and heron")
+
+`heron_actions.py IN_faced.blend OUT.blend` stores three looping actions on the skeleton (same pose rules as the
+approved storm flight), so a scene or a game can play them at any size:
+
+| Action | Frames | Wing tip travel (full size) | Longest still run |
+|---|---|---|---|
+| Heron_Flap | 24 (1.0 s) | 1,229 mm | 0 frames |
+| Heron_Glide | 48 (2.0 s) | 268 mm | 0 frames |
+| Heron_Stand | 48 (2.0 s) | 12 mm (wings folded) | 0 frames |
+
+Show the `Heron_Wings` object for Flap and Glide, hide it for Stand (facts in `rig["actions"]`).
+Files: `Heron_v3_actions.blend` (full size), `Heron_v4_two_thirds_size_actions.blend` (root scale 0.667: 1,229 mm
+tall, wingspan 2,211 mm; all three actions present). `Heron_v3_two_thirds_size.blend` has no actions and is superseded.
+A solo sky shot does not change with size, so the approved storm-flight clip stands; not re-rendered.
+Not yet shown to the teacher as pictures: glide and stand.
