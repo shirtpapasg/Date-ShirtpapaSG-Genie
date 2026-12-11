@@ -10,3 +10,19 @@ lighter than the numbers suggest) and the head and eyes enlarged.
 Known weak points: plain smooth surface with no feather texture on the body; thin when seen from the front; legs
 are straight tubes; the open wings are flat.
 Pictures: `Heron_test_built_here.jpg`, `Heron_test_wings_open.jpg`, `Heron_test_beside_Pip.jpg`.
+
+## v2: approved, faceless with sticker eyes and eyebrows, skeleton (11 Dec 2026, no credits)
+
+Teacher: "the heron looks amazing! use the free one. Remember to be faceless and use stickers to show expressions".
+- `heron_build.py OUT.blend OUTDIR [PIP.blend]` (env `FACELESS` 1, `WINGS` 1, `SHOW_WINGS` 0): 20 bones (Hips, Chest,
+  Tail, Neck1-5, Head, Jaw, UpLeg / Leg / Foot and Wing1 / Wing2 each side). Body skin: automatic weights on Hips,
+  Chest, Tail, Neck1-5, Head (0 points without a bone). `Heron_Parts` (beak halves, crest, legs, toes) and
+  `Heron_Wings` (open wings; hidden when folded) are rigid parts, each on one bone. Lower beak on `Jaw`
+  (turn about world X, positive opens).
+- `heron_face.py IN.blend OUTDIR`: a heron's eyes are on the sides of its head, so each side has its own flat
+  projection turned 40 degrees outwards and uses one half of the 1920 x 1200 sticker picture (507 faces). Eyes: open,
+  half, closed, happy, surprised, frightened, forward, back. Eyebrows: neutral, raised, sad, cross. No mouth
+  stickers: the beak opens instead. Blink set `faces/Heron_face_open/half/closed.png`.
+- Files: `Heron_v2_faced.blend`; sheet `Heron_face_expressions.jpg`.
+- Still to do: pose and wing tests with the skeleton, the wing-ride actions for EP4, a large wing section with
+  feathers for the close-up ride.
