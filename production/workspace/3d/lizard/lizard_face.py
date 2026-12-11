@@ -11,10 +11,10 @@ rig = next(o for o in bpy.data.objects if o.type == 'ARMATURE'); body = bpy.data
 uvn = me.uv_layers.get("FaceUV") or me.uv_layers.new(name="FaceUV"); V = [v.co / K for v in me.vertices]; nf = 0
 for l in uvn.data: l.uv = (-1.0, -1.0)
 for s in (-1, 1):
-    E = Vector((s * 0.118, -0.90, 0.475)); d = Vector((s * math.sin(TH), -math.cos(TH), 0.55)).normalized(); u = Vector((math.cos(TH), s * math.sin(TH), 0))
+    E = Vector((s * 0.118, -0.90, 0.475)); d = Vector((s * math.sin(TH), -math.cos(TH), float(os.environ.get("TILT", 0.40)))).normalized(); u = Vector((math.cos(TH), s * math.sin(TH), 0)); v_ = d.cross(u); v_ = v_ if v_.z > 0 else -v_      # the sticker's 'up' leans in over the top of the head, so the eyebrow has skin to land on
     for p in me.polygons:
         if p.normal.dot(d) < -0.10: continue          # also take the top of the head beside the eye: the eyebrow lands there
-        ab = [((V[i] - E).dot(u), V[i].z - E.z) for i in p.vertices]
+        ab = [((V[i] - E).dot(u), (V[i] - E).dot(v_)) for i in p.vertices]
         if all(s * V[i].x > 0.003 and V[i].y < -0.70 and abs(a) < BW / 2 and B0 < b < B0 + BH for i, (a, b) in zip(p.vertices, ab)):
             nf += 1
             for li, (a, b) in zip(p.loop_indices, ab): uvn.data[li].uv = ((0.25 if s < 0 else 0.75) + a / (2 * BW), (b - B0) / BH)

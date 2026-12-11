@@ -18,3 +18,5 @@ Teacher: "fruit bat approved, move on to the monitor lizard". Built faceless wit
   NOT approved yet. Still to do: pose test (walk step, basking flat, tongue flick, tail swish).
 
 Eyebrow fix: the eyebrows fall on the top of the head beside the eye, which the first projection left out (faces whose normal was under 0.15 along the projection). The projection now tilts further upwards (0.55) and takes faces down to -0.10.
+
+Eyebrows, final: the real cause was that the eyebrow sat ABOVE the head (the eye is near the top), so there was no skin under it. The sticker's "up" direction now leans in over the top of the head (projection tilt env `TILT` 0.40; 0.80 squashed the eyes and bent the mouth line). 1,554 faces. Eyebrows, round eyes and a clean mouth line all show.
