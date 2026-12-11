@@ -1,0 +1,209 @@
+{
+ "episode": "SAU EP28 short1",
+ "title": "Hot in Singapore, cold in New York?",
+ "tag": "🌏 TheOneApp, Explored",
+ "outro": 1.6,
+ "kws": [
+  [
+   "tilt",
+   "tilted",
+   "TILT",
+   "#3a86ff"
+  ]
+ ],
+ "gaps": [
+  0.45,
+  0.6
+ ],
+ "segments": [
+  {
+   "id": "q1",
+   "scene": "qcard",
+   "text": "Why is Christmas hot in Singapore, but cold in New York?",
+   "new": true
+  },
+  {
+   "id": "j0",
+   "scene": "povDive",
+   "silent": 2.0,
+   "sfx": [
+    [
+     "sun_whoosh",
+     0.05
+    ],
+    [
+     "space_warp",
+     0.7
+    ],
+    [
+     "sparkle",
+     1.4
+    ]
+   ]
+  },
+  {
+   "id": "j2",
+   "scene": "povSG",
+   "soft": true,
+   "text": "First stop: Singapore, near the equator. You come down from high in the sky. All your light lands on one small spot. Warm!",
+   "sfx": [
+    [
+     "whoosh",
+     "first"
+    ],
+    [
+     "ping",
+     "singapore"
+    ],
+    [
+     "rush@-8",
+     "down"
+    ],
+    [
+     "panel_hit@-4",
+     "lands"
+    ],
+    [
+     "sun_whoosh@-4",
+     "warm"
+    ]
+   ]
+  },
+  {
+   "id": "j3",
+   "scene": "povHop",
+   "silent": 1.8,
+   "sfx": [
+    [
+     "whoosh",
+     0.05
+    ],
+    [
+     "pass_by",
+     0.5
+    ],
+    [
+     "ping",
+     1.5
+    ]
+   ]
+  },
+  {
+   "id": "j4",
+   "scene": "povNY",
+   "soft": true,
+   "text": "Now, New York. Here you come in at a low slant. The same light spreads over about twice as much ground. Weaker, so colder!",
+   "sfx": [
+    [
+     "wind@-8",
+     0.0
+    ],
+    [
+     "whoosh",
+     "slant"
+    ],
+    [
+     "squeeze@-6",
+     "spreads"
+    ],
+    [
+     "pop",
+     "twice"
+    ],
+    [
+     "wind@-6",
+     "colder"
+    ]
+   ]
+  },
+  {
+   "id": "j5",
+   "scene": "povSYD",
+   "silent": 1.5,
+   "sfx": [
+    [
+     "whoosh",
+     0.05
+    ],
+    [
+     "pass_by",
+     0.45
+    ],
+    [
+     "sea_wash@-10",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "j6",
+   "scene": "povSYD",
+   "soft": true,
+   "text": "Last stop: Sydney, in Australia. High in the sky again. It's summer there!",
+   "sfx": [
+    [
+     "ping",
+     "sydney"
+    ],
+    [
+     "rush@-8",
+     "high"
+    ],
+    [
+     "sun_whoosh",
+     "summer"
+    ],
+    [
+     "sea_wash@-10",
+     "summer+0.3"
+    ]
+   ]
+  },
+  {
+   "id": "tilt",
+   "scene": "tilt",
+   "text": "Why? The Earth is tilted. In December, the northern half leans away from the Sun: winter in New York. The southern half leans towards it: summer in Sydney.",
+   "sfx": [
+    [
+     "ep03_stamp",
+     "tilted"
+    ],
+    [
+     "whoosh",
+     "away"
+    ],
+    [
+     "wind@-8",
+     "winter"
+    ],
+    [
+     "whoosh",
+     "towards"
+    ],
+    [
+     "sun_whoosh@-4",
+     "summer"
+    ]
+   ],
+   "new_cut": true
+  },
+  {
+   "id": "watch",
+   "scene": "watchS",
+   "text": "Watch the full episode on TheOneApp, Explored.",
+   "hold": 0.2
+  },
+  {
+   "id": "nyk",
+   "scene": "nyk",
+   "excited": true,
+   "text": "Now you know!",
+   "hold": 0.6
+  },
+  {
+   "id": "sub",
+   "scene": "subx",
+   "text": "Grown-ups, click like and subscribe!"
+  }
+ ]
+}

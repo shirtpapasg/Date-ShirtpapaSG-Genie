@@ -1,0 +1,137 @@
+{
+ "episode": "SAU EP28 short2",
+ "title": "Who gets Christmas Day first?",
+ "tag": "🌏 TheOneApp, Explored",
+ "outro": 1.6,
+ "kws": [
+  [
+   "spin1",
+   "spins",
+   "ROTATION",
+   "#e85d04"
+  ]
+ ],
+ "gaps": [
+  0.45,
+  0.6
+ ],
+ "segments": [
+  {
+   "id": "q2",
+   "scene": "qcard",
+   "text": "Which place gets Christmas Day first?",
+   "new": true
+  },
+  {
+   "id": "spin0",
+   "scene": "spin",
+   "silent": 2.2,
+   "sfx": [
+    [
+     "whoosh",
+     0.05
+    ],
+    [
+     "coil_spin@-6",
+     0.3
+    ],
+    [
+     "ep09_tick",
+     1.2
+    ],
+    [
+     "ep09_tick",
+     1.6
+    ],
+    [
+     "ding",
+     2.0
+    ]
+   ]
+  },
+  {
+   "id": "spin1",
+   "scene": "spin",
+   "text": "The Earth spins once every twenty-four hours, so the new day sweeps around the world.",
+   "sfx": [
+    [
+     "coil_spin@-6",
+     "spins"
+    ],
+    [
+     "ep09_tick",
+     "twenty-four"
+    ],
+    [
+     "whoosh",
+     "sweeps"
+    ]
+   ],
+   "new_cut": true
+  },
+  {
+   "id": "spin2",
+   "scene": "kiribati",
+   "text": "Christmas Day starts first in Kiribati, on the island of Kiritimati. Its name means Christmas! Singapore gets there six hours later, and New York, nineteen hours later.",
+   "sfx": [
+    [
+     "ping",
+     "kiribati"
+    ],
+    [
+     "sea_wash@-10",
+     "island"
+    ],
+    [
+     "tada@-4",
+     "means"
+    ],
+    [
+     "ep09_tick",
+     "six"
+    ],
+    [
+     "ep09_tick",
+     "nineteen"
+    ]
+   ]
+  },
+  {
+   "id": "spin3",
+   "scene": "kiribati",
+   "text": "One of the last is American Samoa: twenty-five hours after Kiritimati!",
+   "sfx": [
+    [
+     "ping",
+     "samoa"
+    ],
+    [
+     "ep09_tick",
+     "twenty-five"
+    ],
+    [
+     "ding",
+     "kiritimati"
+    ]
+   ]
+  },
+  {
+   "id": "watch",
+   "scene": "watchS",
+   "text": "Watch the full episode on TheOneApp, Explored.",
+   "hold": 0.2
+  },
+  {
+   "id": "nyk",
+   "scene": "nyk",
+   "excited": true,
+   "text": "Now you know!",
+   "hold": 0.6
+  },
+  {
+   "id": "sub",
+   "scene": "subx",
+   "text": "Grown-ups, click like and subscribe!"
+  }
+ ]
+}
