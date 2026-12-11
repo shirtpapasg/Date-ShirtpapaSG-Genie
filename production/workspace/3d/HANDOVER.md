@@ -258,3 +258,16 @@ be it animals or humans".
   Made with `buddies/game/game_resize.py` (one root empty per file; nothing applied). Use the SIZED files in scenes.
   Still to do: game GLBs at the new sizes; scale the distances in the walk, roll, otter-action and heron-flight
   scripts; hen and goat still wait for an explicit OK; insects, spider, snake, crocodile, farmers not built.
+
+## STANDING RULE for Adventure stories (teacher, 11 Dec 2026)
+
+"This is about TheOneApp Adventure. It should be an adventure. Nothing about the textbook classification anymore. The
+concepts are used to solve a problem and save the day, not sorting." Before this she said: "why are we doing the
+sorting episode again and again. It seems really boring", "episode 1 to 3 are already sorting plants", "why sort
+animals again???". So no Adventure episode sorts, names groups, or asks "is it a fish / bird / insect". Science is a
+tool that removes an obstacle. Textbook coverage belongs to TheOneApp Explained.
+EP4 script v1 (the six shelter rooms) is therefore NOT to be built. Draft replacement outline:
+`ep4_outline/EP4_adventure_outline_DRAFT_v2.md` (+ PDF), waiting for her verdict. The scripts and season plan belong to
+the Adventure window; Season 1 EP1 to EP5 all share the sorting plot and need the same rethink there.
+Status of the cast (all built, sized, moving, approved): see `animals/README.md`, `buddies/game/ready/README.md`,
+`people/README.md`.
