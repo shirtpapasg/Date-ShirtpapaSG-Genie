@@ -1,0 +1,142 @@
+{
+ "episode": "SAU EP24 short2",
+ "title": "Can you recycle nuclear fuel?",
+ "tag": "🌏 TheOneApp, Explored",
+ "outro": 1.6,
+ "kws": [
+  [
+   "in1s",
+   "plutonium",
+   "PLUTONIUM",
+   "#6c757d"
+  ]
+ ],
+ "gaps": [
+  0.45,
+  0.6
+ ],
+ "segments": [
+  {
+   "id": "q2",
+   "scene": "qcard",
+   "text": "Can you recycle nuclear fuel?",
+   "new": true
+  },
+  {
+   "id": "fr1",
+   "scene": "worldFR",
+   "text": "France has recycled used fuel into new fuel for more than fifty years.",
+   "sfx": [
+    [
+     "whoosh",
+     "france"
+    ],
+    [
+     "ping",
+     "france+0.4"
+    ],
+    [
+     "sparkle",
+     "new"
+    ],
+    [
+     "ding",
+     "fifty"
+    ]
+   ]
+  },
+  {
+   "id": "in1s",
+   "scene": "worldIN",
+   "text": "In April twenty twenty-six, India's new reactor at Kalpakkam, in Tamil Nadu, started its first chain reaction. Its fuel uses plutonium recovered from India's used fuel.",
+   "sfx": [
+    [
+     "whoosh",
+     "india's"
+    ],
+    [
+     "ping",
+     "kalpakkam"
+    ],
+    [
+     "power_up@-8",
+     "started"
+    ],
+    [
+     "sparkle",
+     "recovered"
+    ]
+   ],
+   "new_cut": true
+  },
+  {
+   "id": "con1",
+   "scene": "problems",
+   "text": "Recycling is hard, and it has cost more than using new uranium. It separates out plutonium, which must be guarded carefully, because it could be used to make weapons. And some waste is still left, to be stored safely for a very long time.",
+   "sfx": [
+    [
+     "ep03_coin",
+     "cost"
+    ],
+    [
+     "ep03_clank@-6",
+     "guarded"
+    ],
+    [
+     "thud@-8",
+     "waste"
+    ],
+    [
+     "ep03_stamp@-6",
+     "stored"
+    ]
+   ],
+   "new_cut": true
+  },
+  {
+   "id": "open",
+   "scene": "scale",
+   "text": "People still disagree! Some say: so much energy is still inside, let's use it. Others say: it costs a lot, and plutonium must be guarded. What do you think?",
+   "sfx": [
+    [
+     "pop",
+     "some"
+    ],
+    [
+     "ep03_clink",
+     "use"
+    ],
+    [
+     "pop",
+     "others"
+    ],
+    [
+     "ep03_clink",
+     "guarded"
+    ],
+    [
+     "sparkle",
+     "think"
+    ]
+   ]
+  },
+  {
+   "id": "watch",
+   "scene": "watchS",
+   "text": "Watch the full episode on TheOneApp, Explored.",
+   "hold": 0.2
+  },
+  {
+   "id": "nyk",
+   "scene": "nyk",
+   "excited": true,
+   "text": "Now you know!",
+   "hold": 0.6
+  },
+  {
+   "id": "sub",
+   "scene": "subx",
+   "text": "Grown-ups, click like and subscribe!"
+  }
+ ]
+}

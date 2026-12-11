@@ -1,0 +1,201 @@
+{
+ "episode": "SAU EP24 short1",
+ "title": "Nuclear waste: 90%+ energy left?!",
+ "tag": "🌏 TheOneApp, Explored",
+ "outro": 1.6,
+ "kws": [
+  [
+   "j5",
+   "chain",
+   "CHAIN REACTION",
+   "#e85d04"
+  ],
+  [
+   "j14",
+   "recycle",
+   "RECYCLE",
+   "#2d6a4f"
+  ]
+ ],
+ "gaps": [
+  0.45,
+  0.6
+ ],
+ "segments": [
+  {
+   "id": "q1",
+   "scene": "qcard",
+   "text": "Nuclear waste still has most of its energy inside. Really?",
+   "new": true
+  },
+  {
+   "id": "j0",
+   "scene": "povDive",
+   "silent": 2.0,
+   "sfx": [
+    [
+     "hum@-8",
+     0.0
+    ],
+    [
+     "whoosh",
+     0.4
+    ],
+    [
+     "space_warp",
+     0.9
+    ],
+    [
+     "sparkle",
+     1.6
+    ]
+   ]
+  },
+  {
+   "id": "j1s",
+   "scene": "povRod",
+   "soft": true,
+   "text": "You're one tiny fuel pellet, about the size of a pencil eraser.",
+   "sfx": [
+    [
+     "hum@-12",
+     0.0
+    ],
+    [
+     "pop",
+     "pellet"
+    ],
+    [
+     "pop",
+     "eraser"
+    ]
+   ],
+   "new_cut": true
+  },
+  {
+   "id": "j4",
+   "scene": "povSplit",
+   "silent": 1.6,
+   "sfx": [
+    [
+     "split_boom@-10",
+     0.05
+    ],
+    [
+     "neutron_zip@-4",
+     0.2
+    ],
+    [
+     "neutron_zip@-4",
+     0.5
+    ],
+    [
+     "sun_whoosh@-6",
+     0.7
+    ]
+   ]
+  },
+  {
+   "id": "j5",
+   "scene": "povSplit",
+   "soft": true,
+   "text": "As it splits, a tiny bit of its mass turns into a lot of heat. More neutrons fly out and split more atoms: a chain reaction, kept steady and under control.",
+   "sfx": [
+    [
+     "sun_whoosh@-6",
+     "heat"
+    ],
+    [
+     "neutron_zip@-6",
+     "fly"
+    ],
+    [
+     "split_boom@-10",
+     "split"
+    ],
+    [
+     "ep09_tick",
+     "chain"
+    ],
+    [
+     "ep09_tick",
+     "steady"
+    ],
+    [
+     "click",
+     "control"
+    ]
+   ]
+  },
+  {
+   "id": "j9",
+   "scene": "povUsed",
+   "soft": true,
+   "text": "After about five years, you're taken out. Now you're called used fuel. But here's the surprise: more than ninety percent of your energy is still inside you!",
+   "sfx": [
+    [
+     "ep03_slide",
+     "five"
+    ],
+    [
+     "whirr@-8",
+     "taken"
+    ],
+    [
+     "ding",
+     "used"
+    ],
+    [
+     "riser@-6",
+     "surprise"
+    ],
+    [
+     "tada",
+     "inside"
+    ]
+   ]
+  },
+  {
+   "id": "j14",
+   "scene": "povChoice",
+   "soft": true,
+   "text": "And then, a choice. Keep you stored safely for a very long time? Or recycle you into new fuel?",
+   "sfx": [
+    [
+     "stinger@-8",
+     "choice"
+    ],
+    [
+     "thud@-8",
+     "stored"
+    ],
+    [
+     "sparkle",
+     "recycle"
+    ],
+    [
+     "pop",
+     "new"
+    ]
+   ]
+  },
+  {
+   "id": "watch",
+   "scene": "watchS",
+   "text": "Watch the full episode on TheOneApp, Explored.",
+   "hold": 0.2
+  },
+  {
+   "id": "nyk",
+   "scene": "nyk",
+   "excited": true,
+   "text": "Now you know!",
+   "hold": 0.6
+  },
+  {
+   "id": "sub",
+   "scene": "subx",
+   "text": "Grown-ups, click like and subscribe!"
+  }
+ ]
+}
