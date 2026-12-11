@@ -17,3 +17,24 @@ Next, ONLY after the teacher approves the drawings and the cost: one 3D model ea
 (T-pose), 35 credits each, 105 for three (meshy_multi_image_to_3d, should_texture, enable_rigging, pose_mode t-pose,
 front and back images, as for Uncle Lim). The side view is for checking the model. Not started.
 Small difference seen: the ranger's ponytail is longer in the side and back views than in the front view.
+
+## Change of plan (teacher, 11 Dec 2026): reusable BASE people, dressed here
+
+Teacher: "designs approved, yes spend 105 credits for the 3 models. But anyway to develop these characters without cap
+and accessories? just the body and movement. I want you to dres them up for future characters, ok?" Then: "yes, spend
+13.5 credits for the bare-headed drawings".
+
+So the three models are BASE bodies: bare head with full hair, plain clothes, plain dark grey shoes, no hat, belt or
+accessories. Hats, caps, glasses, belts, boots, bags and tools are built here as separate pieces (free), clothes are
+recoloured here (free), faces are stickers. The hatted drawings in `views/` stay as the dressing guide for EP4.
+
+Bare-headed drawings (`views_base/`, sheet `Base_people_bare_headed_views.jpg`), nano_banana_2, each job submitted once:
+
+| Base | Front job | Side job | Back job |
+|---|---|---|---|
+| Older woman | ac7260de-b7de-4ca6-a6a2-949d317ef51a | 61b3368e-5601-4c22-8b07-acc62e946d4d | d6a06294-a982-433a-9cce-025e81e39119 |
+| Man | 609d8ed4-4319-4251-88b7-1d744a513e58 | 4d8a1f5c-74f9-47f1-8d5d-297adcf805ac | 3e0ec733-7a9c-46dd-bc1e-d54949ef9af1 |
+| Young woman | 062196dd-e5df-4ff2-a5ae-aea57428a2d3 | 82709a49-14b0-4c5a-b8ce-ca5f12b8f9e5 | fe55b2c0-eea4-4a0b-aa4a-a9190def756d |
+
+Credits spent on drawings so far: 27 (13.5 hatted + 13.5 bare-headed). Models (105 credits) not started: I told her I
+would show these drawings first.
