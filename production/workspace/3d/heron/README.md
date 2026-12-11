@@ -46,3 +46,5 @@ Pose test `heron_pose_test.py IN_faced.blend OUTDIR`: stand, look down, neck tal
 - To improve: pose the buddies (they stand in their T-pose), thicker and more numerous down tufts, closed shaft ends.
 
 Storm flight check (11 Dec 2026): 96 of 96 frames, 4.0 s, 960x540 at 24 (movement check only), no frozen stretch (0.5 s test). Sheet `Heron_storm_flight_frames.jpg`. To improve: in flight the neck is tucked so far that the bird reads more like a gull than a long-necked heron; the clouds are flat grey pebbles; the yellow legs show under the body instead of trailing straight behind. Not yet approved.
+
+Storm flight v2 (11 Dec 2026, teacher: "yes, fix the flight"): neck folded in a clear S with the head held forward (herons do fly with the neck folded, unlike storks and cranes), legs trailing straight behind (UpLeg 34, Leg 4, Foot 62 degrees), clouds built as heaps of 7 puffs. 96 of 96 frames, 4.0 s, no frozen stretch. Sheet `Heron_storm_flight_frames_v2.jpg`.
