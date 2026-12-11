@@ -61,3 +61,25 @@ Pose test (`../lim/lim_pose_test.py -- IN OUTDIR poses`), share of skin edges st
 Sheets `Base_people_models_views.jpg`, `Base_people_pose_tests.jpg`. Shown to the teacher; waiting for her verdict.
 Not done: sticker faces, hats and boots for EP4 (straw hat, red cap, green cap, belt, rubber boots), recolour tool,
 heights (all three are 1,700 mm like Uncle Lim), actions.
+
+## Folded arms must stay outside the body (teacher, 11 Dec 2026)
+
+Teacher, on the man's fold-arms test: "ensure the arms is outwards while folded. if not will overlap into the model".
+Measured cause: these bodies are deeper (front to back about 200 mm from the shoulder line) than the upper arm is long,
+so forearms laid flat across the chest sink in (old pose: 143 to 235 mm deep, about 950 points per arm).
+
+`fold_arms_fit.py IN.blend OUTDIR NAME` searches 360 poses per person (elbows forward, out, raised; forearms angled
+forward; forearms apart) and keeps the most folded one in which NO forearm or hand point is inside the chest, belly,
+other upper arm or other forearm, with at least 8 mm to spare. Inside is decided by counting surfaces along a ray.
+Results in `fold/NAME_fold.json`; sheet `Folded_arms_before_after.jpg`:
+
+| Person | Clear of body (left, right) | Clear of other arm | Skin stretched over 1.5 times |
+|---|---|---|---|
+| Man | 24, 28 mm | 24 mm | 0.2% |
+| Older woman | 28, 9 mm | 50 mm | 0.1% |
+| Young woman | 19, 20 mm | 16 mm | 0.2% |
+| Uncle Lim | 11, 12 mm | 34 mm | 0.2% |
+
+RULE for every later pose and action with arms near the body (fold arms, hands on hips, hug, carry): measure with the
+same inside test before showing it. The first inside test (nearest face normal) gave false readings at the armholes.
+Uncle Lim's old fold-arms pose in `lim/lim_pose_test.py` has the same fault; use his fitted numbers instead.
