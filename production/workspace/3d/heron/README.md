@@ -26,3 +26,8 @@ Teacher: "the heron looks amazing! use the free one. Remember to be faceless and
 - Files: `Heron_v2_faced.blend`; sheet `Heron_face_expressions.jpg`.
 - Still to do: pose and wing tests with the skeleton, the wing-ride actions for EP4, a large wing section with
   feathers for the close-up ride.
+
+Teacher (11 Dec 2026) on the faceless heron with sticker eyes: "heron approved". `Heron_v2_faced.blend` is the approved heron.
+
+Teacher on the heron's plain style (11 Dec 2026): "(no issues. this is fine)".
+Pose test `heron_pose_test.py IN_faced.blend OUTDIR`: stand, look down, neck tall calling (beak open), head turn, step, wings up, wings down, glide: body skin stretched over 1.5 times 0.0% in all eight. Sheet `Heron_pose_tests.jpg`. To improve: "look down" tips the head too far (beak points straight down); in "step" the lifted leg hides behind the other from this angle.

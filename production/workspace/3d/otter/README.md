@@ -42,3 +42,7 @@ mother. Then use stickers to represent emotions)". Both otters now use the same 
 Teacher on the mother and the sticker faces (11 Dec 2026): "yes, proceed with their actions for EP4". The mother design (`OtterMum_v1_faced.blend`) is approved.
 
 Calling pose (11 Dec 2026): first try put the mother's arms over her head (teacher: "no need to bend the arms of otter mum so close to face, leading to overlapping the head"). The version with hands cupped beside her mouth, below her eyes, is approved ("yes the latest bend are good"). A third try (arms reaching forward) was dropped.
+
+## EP4 actions check clip (11 Dec 2026, no credits)
+
+`otter_ep4_actions.py PUP_faced.blend MUM_faced.blend FACES_DIR OUTDIR`: 180 of 180 frames, 7.5 s, 960x540 at 24 (movement check only). A (0 to 59) pup clinging to the floating log, shivering, blink at 40; B (60 to 119) mother calling with hands cupped beside her mouth, blink at 90; C (120 to 179) reunion: the pup hops to her and they hug, both turned part-way to the camera so the sticker faces show. Freeze check (0.5 s): no frozen stretch. Sheet `Otters_EP4_actions_frames.jpg`. Not yet approved as actions.
