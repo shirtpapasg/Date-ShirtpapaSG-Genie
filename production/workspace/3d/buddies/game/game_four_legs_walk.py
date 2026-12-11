@@ -5,9 +5,9 @@ a cat uses (left hind, left front, right hind, right front, a quarter of the cyc
 elbow while it travels forward so the paw lifts. The hips sway a little, the head nods, the tail sways.
 Recipe (JSON): gait ("walk" or "bound"), hop, rock, frames (per cycle), swing (degrees), lift (degrees of knee/elbow bend), sway, nod, tail_sway, cycles, name.
 Reports how the paws meet the ground. Usage: python3 -I game_four_legs_walk.py BUDDY.blend RECIPE.json OUT.blend"""
-import bpy, sys, json, math, numpy as np
+import os, bpy, sys, json, math, numpy as np
 from mathutils import Matrix, Vector
-src, rec, out = sys.argv[-3:]; RC = json.load(open(rec)); N = int(RC.get("frames", 30)); A = float(RC.get("swing", 20)); B = float(RC.get("lift", 30)); SWY = float(RC.get("sway", 3)); NOD = float(RC.get("nod", 3)); TS = float(RC.get("tail_sway", 8)); CY = int(RC.get("cycles", 1)); TL = float(RC.get("tail_lift", 0)); GAIT = RC.get("gait", "walk"); HOP = float(RC.get("hop", 0)); ROCK = float(RC.get("rock", 0))          # gait "bound": both front paws together, both hind legs together, half a cycle apart; hop = how high the hips rise (metres), rock = how far the body tips to and fro (degrees)
+src, rec, out = sys.argv[-3:]; RC = json.load(open(rec)); HTK = float(os.environ.get("HIND_TUCK", RC.get("hind_tuck", 0.35))); HSW = float(os.environ.get("HIND_SWING", RC.get("hind_swing", 1.0))); N = int(RC.get("frames", 30)); A = float(RC.get("swing", 20)); B = float(RC.get("lift", 30)); SWY = float(RC.get("sway", 3)); NOD = float(RC.get("nod", 3)); TS = float(RC.get("tail_sway", 8)); CY = int(RC.get("cycles", 1)); TL = float(RC.get("tail_lift", 0)); GAIT = RC.get("gait", "walk"); HOP = float(RC.get("hop", 0)); ROCK = float(RC.get("rock", 0))          # gait "bound": both front paws together, both hind legs together, half a cycle apart; hop = how high the hips rise (metres), rock = how far the body tips to and fro (degrees)
 bpy.ops.wm.open_mainfile(filepath=src, use_scripts=False); scn = bpy.context.scene; rig = next(o for o in bpy.data.objects if o.type == 'ARMATURE'); rig.animation_data_clear()
 body = max((o for o in bpy.data.objects if o.type == 'MESH'), key=lambda o: len(o.data.vertices))
 G = lambda *keys: {g.index for g in body.vertex_groups if any(k in g.name for k in keys)}; wsum = lambda S_: np.array([sum(g.weight for g in v.groups if g.group in S_) for v in body.data.vertices])
@@ -24,8 +24,10 @@ def pose(tip, t=None):
     o_ = (0.5, 0.0, 0.5, 0.0) if GAIT == "bound" else (0.0, 0.25, 0.5, 0.75)          # when each limb swings: left hind, left front, right hind, right front
     limbs = (("LeftUpLeg", "LeftLeg", o_[0], -tip, 0), ("LeftArm", "LeftForeArm", o_[1], 0, 90), ("RightUpLeg", "RightLeg", o_[2], -tip, 0), ("RightArm", "RightForeArm", o_[3], 0, -90))
     for top, low, off, fx0, ry0 in limbs:
-        sw = -A * math.sin(ph(off)) if t is not None else 0; lf = B * max(0.0, math.cos(ph(off))) ** 1.5 if t is not None else 0          # swings forward while cos > 0; the paw lifts then
-        turn(top, fx=fx0, ry=ry0); turn(top, fx=sw - 0.35 * lf); turn(low, fx=lf)
+        hind = top.endswith("UpLeg"); sw = -A * (HSW if hind else 1.0) * math.sin(ph(off)) if t is not None else 0; lf = B * max(0.0, math.cos(ph(off))) ** 1.5 if t is not None else 0          # swings forward while cos > 0; the paw lifts then
+        # A bent knee carries the hind paw BACKWARDS, a bent elbow carries the front paw forwards. So while a hind paw is lifted its thigh must come
+        # further forward (hind_tuck), or the paw slides forward on the ground and back in the air (measured 11 Dec 2026: -53 mm per bound).
+        turn(top, fx=fx0, ry=ry0); turn(top, fx=sw - (HTK if hind else 0.35) * lf); turn(low, fx=lf)
     for s_, g_ in (("Left", -1), ("Right", 1)):                      # feet: the whole hind leg is turned about the upright axis at the hip (inward is minus on her left)
         if FO[s_]: turn(s_ + "UpLeg", tz=g_ * FO[s_])
     nd = NOD * math.sin(ph(0.0) * 2) if t is not None else 0; turn("neck", fx=-tip * 0.45 + nd); turn("Head", fx=-tip * 0.45)

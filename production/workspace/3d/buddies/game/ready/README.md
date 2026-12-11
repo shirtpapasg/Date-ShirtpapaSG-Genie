@@ -301,3 +301,32 @@ the sized files are the ones to place in scenes. Scene scripts written for the o
 storm flight, close-up wing set, GLITCH roll) must be updated to load the sized files and scale their distances.
 
 Teacher on the line-up of twelve at these sizes (11 Dec 2026): "great. This works". THE SIZES ABOVE ARE APPROVED.
+
+## Movement at the approved sizes (11 Dec 2026; teacher: "start on the movement work")
+
+Sizes are set by one root empty per character (`../game_resize.py`), so a stored action plays unchanged on the sized
+model; only the distance travelled changes. Pipeline: make the walk on the full-size file, then resize the result.
+
+`../game_move_clip.py OUTDIR FRAMES spec ...` loads several sized characters, MEASURES each walk's ground speed from the
+skin (each paw's lowest point: how far it moves backwards per frame while in the lowest quarter of its lift), moves
+each along a lane at that speed, and renders a check clip with blinks where blink pictures exist.
+
+FAULT FOUND by this measurement: in both four-legged walks the HIND paws slid FORWARD while on the ground (Pip -53 mm
+per bound, Momo -24 and -29 mm per step at half size) and back while lifted. The hind swing was reversed against the
+front. Fixed with a new recipe value `"hind_swing": -1.0` in `../game_four_legs_walk.py` (also `hind_tuck`, default
+0.35), set in `walks/Pip_four_legs_recipe.json` and `walks/Momo_four_legs_recipe.json`.
+
+Measured at the approved (half) sizes after the fix, mm backwards per frame while on the ground:
+
+| Character | Action, loop | Hind paws | Front paws | Ground speed used | Travel per loop |
+|---|---|---|---|---|---|
+| Pip | Pip_Chinchilla_Bound, 84 frames (6 bounds) | +0.8, +1.6 | +7.9, +8.1 | 0.19 m per second | 679 mm |
+| Momo | Momo_Cat_Walk, 90 frames (3 cycles) | +0.9, +1.0 | +3.4, +3.7 | 0.09 m per second | 336 mm |
+| Basil | Basil_Waddle, 122 frames | +3.6, +1.7 | (upright) | 0.09 m per second | 440 mm |
+| GLITCH | Glitch_Roll, 24 frames (one wheel turn) | wheels | | 0.42 m per second | 421 mm (given: 2 x pi x 134 mm x 0.5) |
+
+STILL WRONG, to tell the teacher: (1) the hind paws of Pip and Momo now go the right way but far too little (about a
+tenth and a quarter of the front paws), so they still slide; (2) all three walks are close to on-the-spot: 0.09 to
+0.19 m per second, against GLITCH's 0.42; they need longer strides to travel; (3) the limbs are swung by angle, not
+planted, so some slip is built in. A proper cure is to plant the feet (inverse kinematics) and set the stride from the
+wanted speed. Momo and Basil have no blink pictures yet.
