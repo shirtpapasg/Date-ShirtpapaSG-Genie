@@ -3,12 +3,12 @@ walk (so the feet do not slide), and render a check clip in which each travels a
 Each walk is an on-the-spot cycle; the planted foot (the lowest one) moves backwards under the body, and that backward
 speed is the speed the body must travel forwards. Prints the speed, the travel per cycle and the remaining foot slip.
 Usage: python3 -I game_move_clip.py OUTDIR FRAMES spec ...     (env MEASURE_ONLY=1 to skip the pictures)
-spec = NAME|file.blend|action name contains|lane y in metres|travel per cycle in metres (blank = measure)|blink pictures prefix (blank = none)"""
+spec = NAME|file.blend|action name contains|lane y in metres|travel per cycle in metres (blank = measure)|blink pictures prefix (blank = none)|optional: metres back from the camera line, so walkers of different speeds can pass"""
 import bpy, sys, os, math, json, numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tank"))
 from shapekit import *
 from mathutils import Vector, Matrix
-i0 = next(i for i, a in enumerate(sys.argv) if a.endswith("game_move_clip.py")); OUT = sys.argv[i0 + 1]; F = int(sys.argv[i0 + 2]); specs = [(s.split("|") + ["0"])[:7] for s in sys.argv[i0 + 3:]]          # an optional 7th field: how far back from the camera line (metres), so walkers of different speeds can pass each other; os.makedirs(OUT, exist_ok=True); scn = reset(); C = []
+i0 = next(i for i, a in enumerate(sys.argv) if a.endswith("game_move_clip.py")); OUT = sys.argv[i0 + 1]; F = int(sys.argv[i0 + 2]); specs = [(s.split("|") + ["0"])[:7] for s in sys.argv[i0 + 3:]]; os.makedirs(OUT, exist_ok=True); scn = reset(); C = []
 for nm, path, key, lane, travel, faces, depth in specs:
     a0 = set(bpy.data.actions)
     with bpy.data.libraries.load(path) as (df, dt): dt.objects = [n for n in df.objects if not n.startswith("Icosphere")]; dt.actions = list(df.actions)
