@@ -281,3 +281,21 @@ Teacher: "otter pup X2, Otter mum X2, frog X1.5" (from the sizes just above). Th
 | Otter pup | 0.5 | 498 mm | `../../../otter/OtterPup_v4_half_size.blend` |
 | Frog | 0.75 | 331 mm | `../../../tank/Frog_v2_three_quarter_size.blend` |
 Line-up `Sizes_lineup_v3.jpg` replaces v2. The earlier third / quarter / half-size files of these three were removed.
+
+### Sizes, third adjustment: every EP4 animal now sized (11 Dec 2026)
+
+Teacher: "Seastar mudskipper fish terrapin fruit bat fish follow hen size." (read as the hen's factor, 0.5) and
+"heron, monitor lizard follow otter mum size." (the otter mother's factor, 2/3).
+| Character | Factor on the original | Size now | File |
+|---|---|---|---|
+| Sea star | 0.5 | 439 mm across | `../../../tank/SeaStar_v2_half_size.blend` |
+| Mudskipper | 0.5 | 654 mm long | `../../../tank/Mudskipper_v2_half_size.blend` |
+| Fish | 0.5 | 628 mm long | `../../../tank/Fish_v2_half_size.blend` |
+| Terrapin | 0.5 | 621 mm long | `../../../tank/Terrapin_v2_half_size.blend` |
+| Fruit bat | 0.5 | 719 mm tall, 1,393 mm wingspan | `../../../bat/Bat_v3_half_size.blend` |
+| Heron | 2/3 | 1,232 mm tall | `../../../heron/Heron_v3_two_thirds_size.blend` |
+| Monitor lizard | 2/3 | 1,751 mm long | `../../../lizard/Lizard_v5_two_thirds_size.blend` |
+Goat (1,266 mm) and Uncle Lim (1,700 mm) are unchanged. Line-up `Sizes_lineup_v4.jpg` replaces v3.
+The full-size files (`*_v1_eyes`, `Bat_v2_faced`, `Heron_v2_faced`, `Lizard_v4_...`) stay as the source models;
+the sized files are the ones to place in scenes. Scene scripts written for the old sizes (otter EP4 actions, heron
+storm flight, close-up wing set, GLITCH roll) must be updated to load the sized files and scale their distances.
