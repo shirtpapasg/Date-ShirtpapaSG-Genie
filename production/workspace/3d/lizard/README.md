@@ -39,3 +39,5 @@ location Y = `body["tongue_out"]` (0.225 m at size 0.75), any fraction in betwee
 (diagonal legs together, body bending from side to side), flat and cold. Body skin stretched over 1.5 times: 0.0% in
 all six. Sheet `Monitor_lizard_pose_tests.jpg`. To fix: in "flat and cold" the feet sink 70 mm into the ground
 (the body was lowered without bending the legs).
+
+Teacher (11 Dec 2026): "monitor lizard approved, move on to the tank animals". `Lizard_v4_eyes_tongue_bone.blend` is the approved monitor lizard.
