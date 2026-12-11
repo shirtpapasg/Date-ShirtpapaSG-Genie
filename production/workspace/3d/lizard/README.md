@@ -29,3 +29,13 @@ the others back). `Lizard_v3_eyes_only.blend`, sheet `Monitor_lizard_eyes_only.j
 stay in `faces/` but are not used. RULE going forward: the remaining EP4 animals (frogs, fish, mudskipper,
 terrapin, hens, goats, insects and so on) get eye stickers only. The otters, the bat and the heron keep the fuller
 sets the teacher already approved.
+
+## v4: tongue on its bone, pose test (11 Dec 2026)
+
+Teacher: "(yes bone pls)". The tongue now RESTS drawn back inside the head. The `Tongue` bone slides it out: pose
+location Y = `body["tongue_out"]` (0.225 m at size 0.75), any fraction in between for a flick.
+`Lizard_v4_eyes_tongue_bone.blend` (eye stickers only) replaces v3.
+`lizard_pose_test.py IN_faced.blend OUTDIR`: rest (tongue in), tongue flick, head up, tail swish, walk step
+(diagonal legs together, body bending from side to side), flat and cold. Body skin stretched over 1.5 times: 0.0% in
+all six. Sheet `Monitor_lizard_pose_tests.jpg`. To fix: in "flat and cold" the feet sink 70 mm into the ground
+(the body was lowered without bending the legs).

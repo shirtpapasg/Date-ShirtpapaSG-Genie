@@ -60,8 +60,9 @@ CLAW = mat("Claw", (0.02, 0.02, 0.018), 0.4); TNG = mat("Tongue", (0.10, 0.07, 0
 for key, pts in LEGS.items():
     SD = key[:-5] if key.endswith("Front") else key[:-4]; bone = SD + ("Hand" if key.endswith("Front") else "Foot"); fx, fy, fz = pts[2]; s = 1 if SD == "Left" else -1
     for k in range(5): a = math.radians(-36 + 18 * k); c = Vector((fx + s * 0.02 + math.sin(a) * 0.075, fy - 0.07 - math.cos(a) * 0.115, 0.022)); o = ell(c, (0.010, 0.035, 0.010)); o.rotation_euler = (math.radians(-12), 0, -a); add(o, CLAW, "Lizard_Claw", bone)
-tg = ell((0, -1.36, 0.380), (0.012, 0.10, 0.006)); add(tg, TNG, "Lizard_Tongue", "Tongue")
-for s in (-1, 1): o = ell((s * 0.018, -1.485, 0.380), (0.006, 0.05, 0.005)); o.rotation_euler = (0, 0, math.radians(-s * 20)); add(o, TNG, "Lizard_Tongue", "Tongue")       # the forked tip
+TIN = 0.30          # the tongue rests drawn back inside the head; sliding the Tongue bone 0.30 (times SIZE) along its length flicks it out
+tg = ell((0, -1.36 + TIN, 0.380), (0.012, 0.10, 0.006)); add(tg, TNG, "Lizard_Tongue", "Tongue")
+for s in (-1, 1): o = ell((s * 0.018, -1.485 + TIN, 0.380), (0.006, 0.05, 0.005)); o.rotation_euler = (0, 0, math.radians(-s * 20)); add(o, TNG, "Lizard_Tongue", "Tongue")       # the forked tip
 ad = bpy.data.armatures.new("Lizard_Skeleton"); rig = bpy.data.objects.new("Lizard_Skeleton", ad); scn.collection.objects.link(rig); bpy.context.view_layer.objects.active = rig; bpy.ops.object.mode_set(mode='EDIT')
 def bone(n, h, t, par=None, con=False, deform=True):
     b = ad.edit_bones.new(n); b.head = h; b.tail = t; b.use_deform = deform
@@ -84,7 +85,7 @@ bpy.context.view_layer.objects.active = extra[0]; bpy.ops.object.join(); pj = bp
 rig.scale = (K, K, K); bpy.context.view_layer.update(); bpy.ops.object.select_all(action='DESELECT')
 for o in (rig, body, pj): o.select_set(True)
 bpy.context.view_layer.objects.active = rig; bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
-body["size"] = K; ad.display_type = 'STICK'; rig.show_in_front = True; rig.hide_render = True; bpy.context.view_layer.update()
+body["size"] = K; body["tongue_out"] = TIN * K; ad.display_type = 'STICK'; rig.show_in_front = True; rig.hide_render = True; bpy.context.view_layer.update()
 Q = np.array([(body.matrix_world @ v.co)[:] for v in body.data.vertices])
 print("LIZARD: body %d points (%d with no bone); parts %d points; %d bones; length %.0f mm; width %.0f mm; height %.0f mm; lowest point %.0f mm" % (len(Q), unw, len(pj.data.vertices), len(ad.bones), (Q[:, 1].max() - Q[:, 1].min()) * 1000, (Q[:, 0].max() - Q[:, 0].min()) * 1000, Q[:, 2].max() * 1000, Q[:, 2].min() * 1000))
 cam = bpy.data.objects.new("CAM", bpy.data.cameras.new("CAM")); scn.collection.objects.link(cam); scn.camera = cam; cam.data.lens = 60
