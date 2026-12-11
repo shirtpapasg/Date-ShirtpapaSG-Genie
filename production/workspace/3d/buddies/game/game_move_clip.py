@@ -8,8 +8,8 @@ import bpy, sys, os, math, json, numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tank"))
 from shapekit import *
 from mathutils import Vector, Matrix
-i0 = next(i for i, a in enumerate(sys.argv) if a.endswith("game_move_clip.py")); OUT = sys.argv[i0 + 1]; F = int(sys.argv[i0 + 2]); specs = [s.split("|") for s in sys.argv[i0 + 3:]]; os.makedirs(OUT, exist_ok=True); scn = reset(); C = []
-for nm, path, key, lane, travel, faces in specs:
+i0 = next(i for i, a in enumerate(sys.argv) if a.endswith("game_move_clip.py")); OUT = sys.argv[i0 + 1]; F = int(sys.argv[i0 + 2]); specs = [(s.split("|") + ["0"])[:7] for s in sys.argv[i0 + 3:]]          # an optional 7th field: how far back from the camera line (metres), so walkers of different speeds can pass each other; os.makedirs(OUT, exist_ok=True); scn = reset(); C = []
+for nm, path, key, lane, travel, faces, depth in specs:
     a0 = set(bpy.data.actions)
     with bpy.data.libraries.load(path) as (df, dt): dt.objects = [n for n in df.objects if not n.startswith("Icosphere")]; dt.actions = list(df.actions)
     lane_e = bpy.data.objects.new(nm + "_Lane", None); scn.collection.objects.link(lane_e); rig = None
@@ -49,7 +49,7 @@ for nm, path, key, lane, travel, faces in specs:
     print("%s: action %s, %d frames per loop (%.2f s) | frames followed %d of %d | measured ground speed %.1f mm per frame = %.2f m per second | travel per loop %.0f mm | used %.1f mm per frame%s | mean foot slip %.1f mm per frame" % (nm, act.name, N, N / 24, len(st), N, meas * 1000, meas * 24, spd * N * 1000, spd * 1000, " (given)" if travel else "", slip * 1000))
     tx = next((nd for o in dt.objects if o is not None and o.type == 'MESH' for m in o.data.materials if m and m.node_tree for nd in m.node_tree.nodes if nd.name == "FaceSticker"), None); pics = None
     if faces and tx: pics = {s: bpy.data.images.load(os.path.abspath(faces + "_face_%s.png" % s)) for s in ("open", "half", "closed")}
-    lane_e.rotation_euler = (0, 0, math.radians(90)); C.append(dict(nm=nm, rig=rig, cache=cache, N=N, spd=spd, lane=lane_e, y=float(lane), tx=tx, pics=pics, travel_mm=spd * N * 1000, speed_m_s=spd * 24, slip_mm=slip * 1000, frames=N, action=act.name))
+    lane_e.rotation_euler = (0, 0, math.radians(90)); C.append(dict(depth=float(depth), nm=nm, rig=rig, cache=cache, N=N, spd=spd, lane=lane_e, y=float(lane), tx=tx, pics=pics, travel_mm=spd * N * 1000, speed_m_s=spd * 24, slip_mm=slip * 1000, frames=N, action=act.name))
 json.dump([{k: c[k] for k in ("nm", "action", "frames", "travel_mm", "speed_m_s", "slip_mm")} for c in C], open(os.path.join(OUT, "moves_measured.json"), "w"), indent=1)
 if os.environ.get("MEASURE_ONLY"): print("DONE"); sys.exit(0)
 far = max(c["spd"] * F for c in C); shot, (cam, sun, g) = stage(res=(960, 540)); scn.cycles.samples = 24; X0 = -far / 2 - 0.2
@@ -63,7 +63,7 @@ for f in range(F):
     for c in C:
         k = f % c["N"]
         for pb in c["rig"].pose.bones: pb.matrix_basis = c["cache"][k][pb.name]
-        c["lane"].location = (c["y"] + c["spd"] * f, 0, 0) if FILE_ else (X0 + c["spd"] * f, c["y"], 0)
+        c["lane"].location = (c["y"] + c["spd"] * f, c["depth"], 0) if FILE_ else (X0 + c["spd"] * f, c["y"], 0)
         if c["pics"]: c["tx"].image = c["pics"][BL.get(f, "open")]
     if FILE_: cam.location = (cx + vs * f, -D_, CZ); cam.rotation_euler = (Vector((cx + vs * f, 0, TZ)) - cam.location).to_track_quat('-Z', 'Y').to_euler()
     bpy.context.view_layer.update(); scn.render.filepath = os.path.join(OUT, "f_%03d.png" % f); bpy.ops.render.render(write_still=True)
