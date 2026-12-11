@@ -31,3 +31,9 @@ is now higher than the 36.5 she was shown.
 (worst 6.7 times, at the coat hem between the legs), sit 1.0% (worst 3.8 times). Sheet `Salesman_model_pose_tests.jpg`.
 Faults: the knee-length coat is one skin with the legs, so it stretches in run and sit; his face is readable inside
 the hood (darken the hood interior or use lighting). No face stickers, no blink yet. Not yet approved by the teacher.
+
+Teacher (11 Dec 2026), on my offer of bare Dr Shortcut drawings: "leave it. He will always be having the lab coat
+under his undercover". So: NO bare Dr Shortcut. His lab coat is part of him; every disguise goes OVER it. Nothing more
+spent. The hooded Salesman model is the EP4 character. If a Dr Shortcut model is wanted later: the arms-out front
+drawing exists (`../buddies/DrShortcut/DrShortcut_front_arms_out_with_coat.png`); it needs a matching back drawing
+(1.5 credits) and a model (35 credits), both only on her explicit OK. The bare-model rule stays for all other people.
