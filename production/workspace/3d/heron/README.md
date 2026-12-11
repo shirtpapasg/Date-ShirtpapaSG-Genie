@@ -67,3 +67,5 @@ A solo sky shot does not change with size, so the approved storm-flight clip sta
 Not yet shown to the teacher as pictures: glide and stand.
 
 Proof pictures of the three actions played from the sized file: `heron_actions_proof.py IN.blend OUTDIR`, sheet `Heron_actions_at_size.jpg`. Sent to the teacher; waiting for her verdict.
+
+Teacher (11 Dec 2026): "otters and heron approved". Heron_Flap, Heron_Glide and Heron_Stand are APPROVED.

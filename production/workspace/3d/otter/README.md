@@ -59,3 +59,5 @@ The hug is MEASURED (rays forward, sideways and up: odd all three ways = inside)
 points inside the pup (31 mm deep) and 161 of the pup's inside her (33 mm); final 0 and 0 at frames 150, 158, 165, 175.
 Check clip: 180 of 180 frames, 7.5 s, 960x540 at 24, no frozen stretch, a blink in every part. Sheet
 `Otters_EP4_actions_at_size_frames.jpg`. Sent to the teacher; waiting for her verdict.
+
+Teacher (11 Dec 2026): "otters and heron approved, move on to the newer animals". The otters' EP4 actions at size are APPROVED.
