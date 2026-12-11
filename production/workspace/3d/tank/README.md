@@ -19,3 +19,5 @@ Every body point follows a bone in all five. Files `*_v1_eyes.blend`, blink pict
 (`NAME_face_open/half/closed.png`). Sheets `Tank_animals_built_here.jpg`, `Tank_animals_beside_Pip.jpg`.
 NOT approved yet. Science notes for the teacher: a real sea star has no eyes like these (only a tiny eyespot at the
 tip of each arm), the eyes here are a cartoon choice; the fish is a general farm fish, not one named kind.
+
+Teacher (11 Dec 2026): "tank animals approved, move on to the hens and goats (they are amazing!)". All five `*_v1_eyes.blend` are approved; the sea star keeps its cartoon eyes.
