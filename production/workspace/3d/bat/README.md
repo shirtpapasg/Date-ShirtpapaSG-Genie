@@ -12,3 +12,5 @@ For Adventure S1 EP4 (the bat in the bird aviary: "is a bat a bird?"). Teacher: 
   Same sets as the otters (8 eyes, 4 eyebrows, 7 mouths), blink set `faces/Bat_face_open/half/closed.png`.
 - Files: `Bat_v2_faced.blend`; pictures `Fruit_bat_test_built_here.jpg`, `Fruit_bat_test_beside_Pip.jpg`,
   `Fruit_bat_face_expressions.jpg`. NOT approved yet. Still to do: fold the wings and hang upside down (pose test).
+
+Teacher (11 Dec 2026): "fruit bat approved, move on to the monitor lizard". `Bat_v2_faced.blend` is the approved fruit bat.
