@@ -332,3 +332,14 @@ planted, so some slip is built in. A proper cure is to plant the feet (inverse k
 wanted speed. Momo and Basil have no blink pictures yet.
 
 Teacher (11 Dec 2026): "yes, rebuild the walks with planted feet"; then blink pictures for Momo and Basil; then the otters, the heron and the newer animals ("Yes").
+
+### Blink pictures for Momo and Basil (11 Dec 2026)
+
+`faces/Momo_face_open|half|closed.png`, `faces/Basil_face_open|half|closed.png` (1228 x 1228, same layout as the
+`FaceSticker` picture in each model). Made without re-running the sticker script: the open face is the picture packed
+in the model (`Momo_game_v12.blend`, `Basil_game_v6_tail_faced.blend`); the stored open-eye sticker
+(`../Momo_eye_stickers.png`, `../Basil_eye_stickers.png`, cell 1 of 9) was checked against it (Momo 104,028 eye points,
+Basil 69,159: 100.0% the same), the open eyes were removed, and the teacher's own half-closed and closed eyes (cells 2
+and 3 of the same sheet, same places) were laid in. Eyebrows, mouth and nostrils are kept. Basil's closed-eye cell has
+no eyebrows (they are drawn with his eyes on his sheet), so his eyebrows vanish for the two closed frames.
+All four moving characters can now blink (half, closed, closed, half).
