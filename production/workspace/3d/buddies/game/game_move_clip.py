@@ -41,6 +41,8 @@ for nm, path, key, lane, travel, faces in specs:
     meas = max((r[0] for r in rates.values()), default=0.0); st = np.concatenate([r[1] for r in rates.values()]) if rates else st
     if rates: print("%s paws on the ground move back by (mm per frame): " % nm + ", ".join("%s %+.1f" % (q, r[0] * 1000) for q, r in rates.items()))
     root = next((o for o in dt.objects if o is not None and o.name.endswith("_Root")), None)
+    if not travel and "actions" in rig.keys():          # the newer animals keep each action's facts on the skeleton
+        fa = json.loads(rig["actions"]).get(act.name, {}); travel = str(fa.get("speed_full_size_m_s", 0.0) * (root.scale.x if root else 1.0) * N / 24)
     if not travel and "walk" in rig.keys():          # a planted walk carries its own speed (at full size); the root's scale makes it the speed at the approved size
         travel = str(json.loads(rig["walk"])["speed_full_size_m_s"] * (root.scale.x if root else 1.0) * N / 24)
     spd = float(travel) / N if travel else meas; slip = float(np.abs(st - spd).mean()) if len(st) else 0.0
@@ -54,8 +56,8 @@ far = max(c["spd"] * F for c in C); shot, (cam, sun, g) = stage(res=(960, 540));
 ys = [c['y'] for c in C]; my = (min(ys) + max(ys)) / 2; cam.data.lens = 38; cam.location = (0.0, min(ys) - 4.6, 4.3); cam.rotation_euler = (Vector((0.0, my, 0.35)) - cam.location).to_track_quat('-Z', 'Y').to_euler()          # high and close, so the lanes do not hide each other
 FILE_ = bool(os.environ.get("SINGLE_FILE"))          # single file, seen from the side, the camera travelling with them; each spec's "lane" is then its place along the line (metres)
 if FILE_:
-    xs = [c["y"] for c in C]; cx = (min(xs) + max(xs)) / 2; wide = (max(xs) - min(xs)) + 1.6; D_ = wide / 0.72; cam.data.lens = 50; vs = float(np.mean([c["spd"] for c in C]))
-    m = g.data.materials[0]; nt = m.node_tree; ck = nt.nodes.new("ShaderNodeTexChecker"); ck.inputs["Scale"].default_value = 60; ck.inputs["Color1"].default_value = (0.36, 0.48, 0.33, 1); ck.inputs["Color2"].default_value = (0.47, 0.58, 0.43, 1); nt.links.new(ck.outputs["Color"], nt.nodes["Principled BSDF"].inputs["Base Color"])          # 0.5 m tiles, so travel and any foot slide can be seen
+    xs = [c["y"] for c in C]; cx = (min(xs) + max(xs)) / 2; wide = (max(xs) - min(xs)) + float(os.environ.get("CAM_MARGIN", 1.6)); D_ = wide / 0.72; CZ, TZ = float(os.environ.get("CAM_Z", 0.85)), float(os.environ.get("TGT_Z", 0.42)); cam.data.lens = 50; vs = float(np.mean([c["spd"] for c in C]))
+    m = g.data.materials[0]; nt = m.node_tree; ck = nt.nodes.new("ShaderNodeTexChecker"); ck.inputs["Scale"].default_value = float(os.environ.get("TILES", 60)); ck.inputs["Color1"].default_value = (0.36, 0.48, 0.33, 1); ck.inputs["Color2"].default_value = (0.47, 0.58, 0.43, 1); nt.links.new(ck.outputs["Color"], nt.nodes["Principled BSDF"].inputs["Base Color"])          # 0.5 m tiles, so travel and any foot slide can be seen
 BL = {30: "half", 31: "closed", 32: "closed", 33: "half", 78: "half", 79: "closed", 80: "closed", 81: "half"}
 for f in range(F):
     for c in C:
@@ -63,6 +65,6 @@ for f in range(F):
         for pb in c["rig"].pose.bones: pb.matrix_basis = c["cache"][k][pb.name]
         c["lane"].location = (c["y"] + c["spd"] * f, 0, 0) if FILE_ else (X0 + c["spd"] * f, c["y"], 0)
         if c["pics"]: c["tx"].image = c["pics"][BL.get(f, "open")]
-    if FILE_: cam.location = (cx + vs * f, -D_, 0.85); cam.rotation_euler = (Vector((cx + vs * f, 0, 0.42)) - cam.location).to_track_quat('-Z', 'Y').to_euler()
+    if FILE_: cam.location = (cx + vs * f, -D_, CZ); cam.rotation_euler = (Vector((cx + vs * f, 0, TZ)) - cam.location).to_track_quat('-Z', 'Y').to_euler()
     bpy.context.view_layer.update(); scn.render.filepath = os.path.join(OUT, "f_%03d.png" % f); bpy.ops.render.render(write_still=True)
 print("DONE")

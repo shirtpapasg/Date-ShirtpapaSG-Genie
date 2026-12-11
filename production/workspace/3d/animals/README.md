@@ -37,3 +37,5 @@ bent her head BACKWARDS over her back (sign), now down to the ground. Faults lef
 take very short steps (27, 54 and 85 mm at full size); the bee's legs hang in flight; the bat's wing folds are rough;
 one or two actions each only; no travel is baked in (move the root by the speed in the table).
 Waiting for the teacher's verdict.
+
+Teacher (11 Dec 2026): "first actions approved, make the moving clips". The 20 actions in `sized/` are APPROVED.
