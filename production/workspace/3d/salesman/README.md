@@ -13,3 +13,5 @@ Design: long dark olive raincoat to the knees, hood up, lightning-bolt badge on 
 boots. STATUS: drawings shown to the teacher, awaiting her approval. No model made yet (35 credits: ask first).
 Known: the face is clearer inside the hood than the script wants ("we never see his face"); to be hidden by shadow
 and camera angle in scenes, or by a deeper hood on the model.
+
+Teacher on the drawings (11 Dec 2026): "this is fine". Read as: model the hooded Salesman as drawn. MODEL JOB SUBMITTED ONCE, 35 credits: f39a3883-8061-46a4-9a9d-9280683e9c40 (meshy_multi_image_to_3d, front + back, textured, rigged, t-pose, 30000). DO NOT RESUBMIT.
