@@ -39,3 +39,18 @@ one or two actions each only; no travel is baked in (move the root by the speed 
 Waiting for the teacher's verdict.
 
 Teacher (11 Dec 2026): "first actions approved, make the moving clips". The 20 actions in `sized/` are APPROVED.
+
+## Moving check clips (11 Dec 2026)
+
+Four clips made with `../buddies/game/game_move_clip.py` in `SINGLE_FILE=1` mode from the sized files (the tool now
+reads each action's speed from `rig["actions"]`, takes a depth per character as a 7th spec field, and has
+`CAM_MARGIN`, `CAM_Z`, `TGT_Z`, `TILES`). Each: 96 of 96 frames, 4.0 s, 960x540 at 24, no frozen stretch, every animal
+blinks (frames 30 to 33 and 78 to 81). Sheet `Animals_moving_frames.jpg`.
+- Farm: goat walk (0.54 m/s), hen walk (0.25 m/s), second hen pecking on the spot.
+- Tank: frog hop, fish swim, mudskipper skip (all on the spot), terrapin walk (0.01 m/s).
+- Six legs against eight: ant (0.28 m/s), beetle (0.08), spider (0.09) walking.
+- Fliers: bee, butterfly, dragonfly hovering.
+First staging was poor (the goat walked on to the hens, the frog's legs left the frame, the ant covered the beetle);
+re-staged with the faster animal in front and wider views. A second copy of a file is needed to load the same animal
+twice (the hen): the tool finds an action only on its first load.
+Sent to the teacher; waiting for her verdict.
