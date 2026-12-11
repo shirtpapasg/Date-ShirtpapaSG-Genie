@@ -1,0 +1,184 @@
+{
+ "episode": "SAU EP22 short1",
+ "title": "A shooting star isn't a star. So what is it?",
+ "tag": "🌏 TheOneApp, Explored",
+ "outro": 1.6,
+ "kws": [
+  [
+   "j7",
+   "squashed",
+   "SQUASHED AIR GLOWS",
+   "#e85d04"
+  ]
+ ],
+ "gaps": [
+  0.45,
+  0.6
+ ],
+ "segments": [
+  {
+   "id": "q1",
+   "scene": "qcard",
+   "text": "A shooting star isn't a star. So what is it?",
+   "new": true
+  },
+  {
+   "id": "j0",
+   "scene": "povDive",
+   "silent": 2.0,
+   "sfx": [
+    [
+     "space_warp",
+     0.2
+    ],
+    [
+     "whoosh",
+     0.9
+    ],
+    [
+     "sparkle",
+     1.5
+    ]
+   ]
+  },
+  {
+   "id": "j1",
+   "scene": "povTrail",
+   "soft": true,
+   "text": "You are one tiny grain of space dust.",
+   "sfx": [
+    [
+     "deep@-12",
+     0.0
+    ],
+    [
+     "pass_by@-4",
+     "tiny"
+    ],
+    [
+     "pass_by@-6",
+     "dust"
+    ]
+   ],
+   "new_cut": true
+  },
+  {
+   "id": "j5",
+   "scene": "povApproach",
+   "soft": true,
+   "text": "You hit the top of our air at thirty-five kilometres every second. That's right across Singapore in under two seconds!",
+   "sfx": [
+    [
+     "wind@-10",
+     0.0
+    ],
+    [
+     "ping@-4",
+     "singapore"
+    ],
+    [
+     "ep09_zip",
+     "across"
+    ],
+    [
+     "ding@-6",
+     "seconds"
+    ]
+   ]
+  },
+  {
+   "id": "j6",
+   "scene": "povEntry",
+   "silent": 2.0,
+   "sfx": [
+    [
+     "hiss",
+     0.05
+    ],
+    [
+     "rush@-2",
+     0.3
+    ],
+    [
+     "wind@-6",
+     0.1
+    ]
+   ]
+  },
+  {
+   "id": "j7",
+   "scene": "povEntry",
+   "soft": true,
+   "text": "You slam into the air so fast that the air in front of you gets squashed, and rubs past you. Squashed air heats up, a lot! It gets so hot, it glows.",
+   "sfx": [
+    [
+     "rush@-4",
+     0.0
+    ],
+    [
+     "thud@-6",
+     "slam"
+    ],
+    [
+     "squeeze@-8",
+     "squashed"
+    ],
+    [
+     "hiss@-4",
+     "rubs"
+    ],
+    [
+     "roar@-8",
+     "heats"
+    ],
+    [
+     "flame_roar@-10",
+     "glows"
+    ]
+   ]
+  },
+  {
+   "id": "j10",
+   "scene": "povStreak",
+   "soft": true,
+   "text": "That long, bright streak isn't really you. It's mostly the glowing hot air around you, much bigger than you are.",
+   "sfx": [
+    [
+     "wind@-14",
+     0.0
+    ],
+    [
+     "reveal",
+     "streak"
+    ],
+    [
+     "pop",
+     "air"
+    ],
+    [
+     "chime@-6",
+     "are"
+    ]
+   ],
+   "new_cut": true
+  },
+  {
+   "id": "watch",
+   "scene": "watchS",
+   "text": "Watch the full episode on TheOneApp, Explored.",
+   "hold": 0.2
+  },
+  {
+   "id": "nyk",
+   "scene": "nyk",
+   "excited": true,
+   "text": "Now you know!",
+   "hold": 0.6
+  },
+  {
+   "id": "sub",
+   "scene": "subx",
+   "text": "Grown-ups, click like and subscribe!"
+  }
+ ]
+}
