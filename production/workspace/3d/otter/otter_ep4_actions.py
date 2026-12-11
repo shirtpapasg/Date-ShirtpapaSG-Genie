@@ -62,7 +62,7 @@ for f in only:
     elif f < 120:                                            # B: the mother calls from the bank
         g = f - 60; ground.location = (0, 0, 0); water.location = (0, 0, -5); log.location = FAR; place(pr, FAR); call = 0.5 + 0.5 * math.sin(g / 60 * 6 * math.pi)
         place(mr, (0, 0, 0.012 * call)); turn(mr, "Spine02", fx=6 + 5 * call); turn(mr, "Spine", fx=4)
-        for n, s in (("Left", 1), ("Right", -1)): aim(mr, n + "Arm", (s * 0.80, -0.45, -0.30)); aim(mr, n + "ForeArm", (-s * 0.50, -0.40, 0.80)); aim(mr, n + "Hand", (-s * 0.25, -0.45, 0.85))      # hands cupped beside her mouth, below her eyes
+        for n, s in (("Left", 1), ("Right", -1)): aim(mr, n + "Arm", (s * 0.80, -0.45, -0.30)); aim(mr, n + "ForeArm", (-s * 0.50, -0.40, 0.80)); aim(mr, n + "Hand", (-s * 0.25, -0.45, 0.85))      # hands cupped beside her mouth, below her eyes. APPROVED by the teacher ("yes the latest bend are good"); the first try, with the arms over her head, was rejected
         turn(mr, "neck", tz=12 * math.sin(g / 60 * 2 * math.pi)); turn(mr, "Head", tz=20 * math.sin(g / 60 * 2 * math.pi), fx=-6 * call)
         for i in range(5): turn(mr, "Tail%d" % (i + 1), tz=5 * math.sin(g * 0.3 + i * 0.6))
         face(MUM, blink(g, 30, "open"), "open_wide" if call > 0.55 else "open_small", "sad"); look((1.9, -5.4, 1.45), (0, 0, 0.9))

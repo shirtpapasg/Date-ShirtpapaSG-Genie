@@ -40,3 +40,5 @@ mother. Then use stickers to represent emotions)". Both otters now use the same 
   create folders named like the output files.
 
 Teacher on the mother and the sticker faces (11 Dec 2026): "yes, proceed with their actions for EP4". The mother design (`OtterMum_v1_faced.blend`) is approved.
+
+Calling pose (11 Dec 2026): first try put the mother's arms over her head (teacher: "no need to bend the arms of otter mum so close to face, leading to overlapping the head"). The version with hands cupped beside her mouth, below her eyes, is approved ("yes the latest bend are good"). A third try (arms reaching forward) was dropped.
