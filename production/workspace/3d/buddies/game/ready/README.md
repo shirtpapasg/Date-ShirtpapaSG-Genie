@@ -249,3 +249,25 @@ NOT done yet: the three `*_game_ready.glb` game files are still full size; the w
 (hop heights and so on) and must be scaled by the same factor before the small buddies walk.
 Open question put to the teacher: the animals built here and GLITCH were sized against the old buddies, so they now
 look too big (the otter mother is as tall as Uncle Lim, the frog as big as Pip).
+
+## Sizes set by the teacher (11 Dec 2026), replacing the quarter-size buddies
+
+Teacher: "glitch half, otter mother same 1/3, otter pup 1/4, hen 1/2, pip momo and basil X2, frog 1/2"
+(each measured from its size at that moment; the buddies were at a quarter, so x2 = half of their original size).
+All made with `../game_resize.py` (one root empty per file, nothing applied).
+
+| Character | Factor on the original | Height now | File |
+|---|---|---|---|
+| Pip | 0.5 | 879 mm | `../Pip_game_v11_half_size.blend` |
+| Momo | 0.5 | 850 mm | `../Momo_game_v13_half_size.blend` |
+| Basil | 0.5 | 850 mm | `../Basil_game_v7_half_size.blend` |
+| GLITCH | 0.5 | 850 mm | `../../../glitch/Glitch_game_v9_half_size.blend` (with its five actions) |
+| Otter mother | 1/3 | 520 mm | `../../../otter/OtterMum_v2_third_size.blend` |
+| Otter pup | 1/4 | 249 mm | `../../../otter/OtterPup_v4_quarter_size.blend` |
+| Hen | 0.5 | 465 mm | `../../../farm/Hen_v2_half_size.blend` |
+| Frog | 0.5 | 221 mm | `../../../tank/Frog_v2_half_size.blend` |
+Unchanged: goat 1,266 mm, Uncle Lim 1,700 mm, heron, fruit bat, monitor lizard, fish, mudskipper, terrapin, sea star.
+Line-up `Sizes_lineup_v2.jpg`. The quarter-size buddy files were removed.
+STILL TO DO: the game files (`*_game_ready.glb`) are at the old sizes; walk and action tools that use distances in
+metres (hop heights, GLITCH's roll distance per wheel turn, the otters' EP4 actions, which place the pup and mother
+by position) must be scaled by the same factors before these sizes are used in motion.
