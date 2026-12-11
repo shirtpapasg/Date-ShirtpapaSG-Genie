@@ -47,7 +47,7 @@ for nm, path, key, lane, travel, faces in specs:
 json.dump([{k: c[k] for k in ("nm", "action", "frames", "travel_mm", "speed_m_s", "slip_mm")} for c in C], open(os.path.join(OUT, "moves_measured.json"), "w"), indent=1)
 if os.environ.get("MEASURE_ONLY"): print("DONE"); sys.exit(0)
 far = max(c["spd"] * F for c in C); shot, (cam, sun, g) = stage(res=(960, 540)); scn.cycles.samples = 24; X0 = -far / 2 - 0.2
-cam.data.lens = 50; cam.location = (0.3, -(far + 3.2) * 1.25, 1.9); cam.rotation_euler = (Vector((0.3, 1.2, 0.35)) - cam.location).to_track_quat('-Z', 'Y').to_euler()
+ys = [c['y'] for c in C]; my = (min(ys) + max(ys)) / 2; cam.data.lens = 38; cam.location = (0.0, min(ys) - 4.6, 4.3); cam.rotation_euler = (Vector((0.0, my, 0.35)) - cam.location).to_track_quat('-Z', 'Y').to_euler()          # high and close, so the lanes do not hide each other
 BL = {30: "half", 31: "closed", 32: "closed", 33: "half", 78: "half", 79: "closed", 80: "closed", 81: "half"}
 for f in range(F):
     for c in C:
