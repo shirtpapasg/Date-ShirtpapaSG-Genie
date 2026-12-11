@@ -1,0 +1,194 @@
+{
+ "episode": "SAU EP29 short2",
+ "title": "Why do you see fireworks first?",
+ "tag": "🌏 TheOneApp, Explored",
+ "outro": 1.6,
+ "kws": [
+  [
+   "j13",
+   "three",
+   "SOUND: ABOUT 3 S FOR 1 KM",
+   "#0077b6"
+  ]
+ ],
+ "gaps": [
+  0.45,
+  0.6
+ ],
+ "segments": [
+  {
+   "id": "q2",
+   "scene": "qcard",
+   "text": "Why do you see fireworks before you hear them?",
+   "new": true
+  },
+  {
+   "id": "c0",
+   "scene": "coldOpen",
+   "silent": 4.0,
+   "sfx": [
+    [
+     "water_lap@-6",
+     0.0
+    ],
+    [
+     "crowd_murmur@-12",
+     0.0
+    ],
+    [
+     "fw_launch@-10",
+     0.0
+    ],
+    [
+     "fw_tick@-8",
+     1.3
+    ],
+    [
+     "fw_tick@-8",
+     2.3
+    ],
+    [
+     "fw_boom@-4",
+     3.3
+    ],
+    [
+     "crowd_ooh@-10",
+     3.5
+    ]
+   ]
+  },
+  {
+   "id": "j11",
+   "scene": "povRace",
+   "soft": true,
+   "text": "Now watch closely. Your light zooms away, and reaches people almost at once. The bang sets off too, but sound is much, much slower.",
+   "sfx": [
+    [
+     "ep09_tick",
+     "watch"
+    ],
+    [
+     "zap@-8",
+     "zooms"
+    ],
+    [
+     "ding",
+     "once"
+    ],
+    [
+     "fw_boom@-14",
+     "bang"
+    ],
+    [
+     "wind@-12",
+     "slower"
+    ]
+   ]
+  },
+  {
+   "id": "j12",
+   "scene": "povRace",
+   "silent": 3.4,
+   "sfx": [
+    [
+     "water_lap@-8",
+     0.0
+    ],
+    [
+     "wind@-12",
+     0.0
+    ],
+    [
+     "fw_tick@-8",
+     1.0
+    ],
+    [
+     "fw_tick@-8",
+     2.0
+    ],
+    [
+     "fw_tick@-8",
+     3.0
+    ],
+    [
+     "fw_boom@-4",
+     3.0
+    ]
+   ]
+  },
+  {
+   "id": "j13",
+   "scene": "bayRace",
+   "soft": true,
+   "text": "Across the bay, people see your red light at once. But the bang takes about three seconds to reach someone one kilometre away. Flash first, then bang!",
+   "sfx": [
+    [
+     "zap@-8",
+     "light"
+    ],
+    [
+     "ep09_tick",
+     "three"
+    ],
+    [
+     "ep09_tick",
+     "seconds"
+    ],
+    [
+     "fw_boom@-8",
+     "kilometre+0.4"
+    ],
+    [
+     "ding",
+     "flash"
+    ],
+    [
+     "fw_boom@-10",
+     "bang#2"
+    ]
+   ]
+  },
+  {
+   "id": "count2",
+   "scene": "count",
+   "text": "Count from the flash to the bang, and divide by three. That's about how many kilometres away the firework is. In the USA, divide by five for miles!",
+   "sfx": [
+    [
+     "ep09_tick",
+     "flash"
+    ],
+    [
+     "fw_boom@-12",
+     "bang"
+    ],
+    [
+     "pop",
+     "three"
+    ],
+    [
+     "pop",
+     "five"
+    ]
+   ],
+   "new_cut": true
+  },
+  {
+   "id": "watch",
+   "scene": "watchS",
+   "text": "Watch the full episode on TheOneApp, Explored.",
+   "hold": 0.2
+  },
+  {
+   "id": "nyk",
+   "scene": "nyk",
+   "excited": true,
+   "text": "Now you know!",
+   "hold": 0.6
+  },
+  {
+   "id": "sub",
+   "scene": "subx",
+   "text": "Grown-ups, click like and subscribe!"
+  }
+ ]
+}

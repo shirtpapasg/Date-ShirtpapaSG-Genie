@@ -1,0 +1,14 @@
+stills/
+review/
+*_log*.txt
+*_parts.txt
+*.mp4
+*.wav
+*.m4a
+aud
+aud_s1
+aud_s2
+/thumb_*.png
+thumb_frame.html
+_thumb_*
+sfx29/

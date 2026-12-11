@@ -1,0 +1,1069 @@
+{
+ "episode": "SAU EP29",
+ "title": "Where do firework colours come from? And why is the bang late?",
+ "tag": "🌏 TheOneApp, Explored · EP 29 · New Year fireworks",
+ "intro": {
+  "goals": [
+   [
+    "🎆",
+    "Become a firework star",
+    "star"
+   ],
+   [
+    "🌈",
+    "How you glow",
+    "glow"
+   ],
+   [
+    "🔊",
+    "Why the bang comes late",
+    "late"
+   ],
+   [
+    "🌏",
+    "Singapore, India and the USA",
+    "singapore"
+   ]
+  ]
+ },
+ "next": [
+  "NEXT TIME",
+  "Where do a rainbow's",
+  "colours come from? 🌈"
+ ],
+ "endChip": "🌏 TheOneApp, Explored · a new episode every week",
+ "close": {
+  "rows": [
+   [
+    "🎨",
+    "Different metals, different colours",
+    "metals",
+    0,
+    "#e63946"
+   ],
+   [
+    "⚡",
+    "Chemical potential energy → light, heat, sound, kinetic",
+    "chemical",
+    0,
+    "#7b2cbf"
+   ],
+   [
+    "🔊",
+    "Flash first, then bang",
+    "faster",
+    0,
+    "#0077b6"
+   ]
+  ]
+ },
+ "kws": [
+  [
+   "answer",
+   "metals",
+   "METAL",
+   "#e85d04"
+  ],
+  [
+   "j3",
+   "chemical",
+   "CHEMICAL POTENTIAL ENERGY",
+   "#7b2cbf"
+  ],
+  [
+   "j3",
+   "kinetic",
+   "KINETIC ENERGY",
+   "#2d6a4f"
+  ],
+  [
+   "j10",
+   "light",
+   "LIGHT ENERGY",
+   "#f4a261"
+  ],
+  [
+   "j10",
+   "heat",
+   "HEAT ENERGY",
+   "#e63946"
+  ],
+  [
+   "j10",
+   "sound",
+   "SOUND ENERGY",
+   "#0077b6"
+  ]
+ ],
+ "beds": [
+  [
+   "pad_wonder",
+   "sg1",
+   "count",
+   -16
+  ],
+  [
+   "pad_wonder",
+   "close",
+   "close",
+   -15
+  ]
+ ],
+ "segments": [
+  {
+   "id": "c0",
+   "scene": "coldOpen",
+   "silent": 4.0,
+   "sfx": [
+    [
+     "water_lap@-6",
+     0.0
+    ],
+    [
+     "crowd_murmur@-12",
+     0.0
+    ],
+    [
+     "fw_launch@-10",
+     0.0
+    ],
+    [
+     "fw_tick@-8",
+     1.3
+    ],
+    [
+     "fw_tick@-8",
+     2.3
+    ],
+    [
+     "fw_boom@-4",
+     3.3
+    ],
+    [
+     "crowd_ooh@-10",
+     3.5
+    ]
+   ]
+  },
+  {
+   "id": "hook",
+   "scene": "coldOpen",
+   "text": "A flash of red, high over Marina Bay. And only then... BOOM! On New Year's Eve, fireworks light up skies around the world. But where do their colours come from? And why do we see the flash before we hear the bang?",
+   "sfx": [
+    [
+     "sparkle@-6",
+     "flash"
+    ],
+    [
+     "fw_boom@-6",
+     "boom"
+    ],
+    [
+     "fw_crackle@-10",
+     "fireworks"
+    ],
+    [
+     "ping",
+     "colours"
+    ],
+    [
+     "ep09_tick",
+     "flash#2"
+    ],
+    [
+     "pop",
+     "bang"
+    ]
+   ]
+  },
+  {
+   "id": "basil1",
+   "scene": "coldOpen",
+   "who": "basil",
+   "text": "Easy! The colours are just paint on the outside of the firework!",
+   "sfx": [
+    [
+     "jiggle@-6",
+     0.2
+    ]
+   ]
+  },
+  {
+   "id": "answer",
+   "scene": "answer",
+   "text": "Not paint, Basil! And that was last time's question: where do the colours come from? Different metals glow different colours when they get very hot. Strontium glows red, barium green, copper blue, and sodium a bright yellow. And the gold sparks? Tiny bits of charcoal or iron, glowing hot!",
+   "hold": 0.4,
+   "sfx": [
+    [
+     "ep03_stamp@-4",
+     "paint"
+    ],
+    [
+     "ding",
+     "question"
+    ],
+    [
+     "whoosh",
+     "metals"
+    ],
+    [
+     "pop",
+     "strontium"
+    ],
+    [
+     "pop",
+     "barium"
+    ],
+    [
+     "pop",
+     "copper"
+    ],
+    [
+     "pop",
+     "sodium"
+    ],
+    [
+     "sparkle",
+     "gold"
+    ],
+    [
+     "fw_crackle@-10",
+     "charcoal"
+    ]
+   ]
+  },
+  {
+   "id": "welcome",
+   "scene": "welcome",
+   "text": "Welcome to TheOneApp, Explored! Today, you'll become a tiny firework star, find out how you glow, and why the bang comes late. And we'll see fireworks in Singapore, India and the USA. Let's go!"
+  },
+  {
+   "id": "ready",
+   "scene": "countdown",
+   "excited": true,
+   "text": "Are you ready? Three! Two! One! Go!"
+  },
+  {
+   "id": "j0",
+   "scene": "povDive",
+   "silent": 2.7,
+   "sfx": [
+    [
+     "water_lap@-6",
+     0.0
+    ],
+    [
+     "whoosh",
+     0.8
+    ],
+    [
+     "space_warp",
+     1.4
+    ],
+    [
+     "sparkle",
+     2.1
+    ]
+   ]
+  },
+  {
+   "id": "j1",
+   "scene": "povShell",
+   "soft": true,
+   "text": "You're one tiny firework star: a little pellet of chemicals, packed with lots of other stars inside a round paper shell. And inside you, there's a metal: strontium.",
+   "sfx": [
+    [
+     "pop",
+     "star"
+    ],
+    [
+     "ep03_clink@-6",
+     "packed"
+    ],
+    [
+     "ep03_slide@-8",
+     "shell"
+    ],
+    [
+     "sparkle@-6",
+     "strontium"
+    ]
+   ]
+  },
+  {
+   "id": "j2",
+   "scene": "povLaunch",
+   "silent": 2.0,
+   "sfx": [
+    [
+     "lift_thump",
+     0.1
+    ],
+    [
+     "pipe_rush@-6",
+     0.3
+    ],
+    [
+     "rush@-8",
+     1.1
+    ]
+   ]
+  },
+  {
+   "id": "j3",
+   "scene": "povLaunch",
+   "soft": true,
+   "text": "Whoosh! A lift charge below you burns, and launches your shell high into the sky. Chemical potential energy becomes kinetic energy. You're moving fast!",
+   "sfx": [
+    [
+     "whoosh",
+     "whoosh"
+    ],
+    [
+     "lift_thump@-6",
+     "burns"
+    ],
+    [
+     "rush@-10",
+     "launches"
+    ],
+    [
+     "pop",
+     "chemical"
+    ],
+    [
+     "pop",
+     "kinetic"
+    ],
+    [
+     "pass_by",
+     "fast"
+    ]
+   ]
+  },
+  {
+   "id": "j4",
+   "scene": "povFuse",
+   "silent": 1.8,
+   "sfx": [
+    [
+     "fuse_hiss@-4",
+     0.0
+    ],
+    [
+     "wind@-14",
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "j5",
+   "scene": "povFuse",
+   "soft": true,
+   "text": "Inside the shell, a slow fuse is burning, like a timer. High above the bay, it reaches the bursting charge in the middle.",
+   "sfx": [
+    [
+     "fuse_hiss@-8",
+     0.0
+    ],
+    [
+     "ep09_tick",
+     "timer"
+    ],
+    [
+     "ep09_tick",
+     "timer+0.6"
+    ],
+    [
+     "riser@-8",
+     "reaches"
+    ]
+   ]
+  },
+  {
+   "id": "j6",
+   "scene": "povBurst",
+   "silent": 2.0,
+   "sfx": [
+    [
+     "fw_boom_near@-4",
+     0.15
+    ],
+    [
+     "rush@-8",
+     0.5
+    ],
+    [
+     "fw_crackle@-8",
+     0.9
+    ]
+   ]
+  },
+  {
+   "id": "j7",
+   "scene": "povGlow",
+   "soft": true,
+   "text": "Burst! You fly out, and you start to burn. You get very, very hot, and you glow... red! That's the strontium in you.",
+   "sfx": [
+    [
+     "pass_by",
+     "fly"
+    ],
+    [
+     "fw_crackle@-10",
+     "burn"
+    ],
+    [
+     "sun_whoosh@-6",
+     "hot"
+    ],
+    [
+     "sparkle",
+     "red"
+    ],
+    [
+     "ping",
+     "strontium"
+    ]
+   ]
+  },
+  {
+   "id": "j8",
+   "scene": "povAtom",
+   "soft": true,
+   "text": "Here's an extra idea: everything is made of tiny particles called atoms. When the strontium in you gets very hot, its tiny particles take in energy, and give it out as light, in their own colour: red!",
+   "hold": 0.6,
+   "sfx": [
+    [
+     "space_warp@-6",
+     0.0
+    ],
+    [
+     "sparkle",
+     "atoms"
+    ],
+    [
+     "sun_whoosh@-8",
+     "take"
+    ],
+    [
+     "power_up@-8",
+     "energy"
+    ],
+    [
+     "reveal",
+     "light"
+    ],
+    [
+     "ding",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "j9",
+   "scene": "povWide",
+   "silent": 1.6,
+   "sfx": [
+    [
+     "fw_crackle@-8",
+     0.0
+    ],
+    [
+     "crowd_ooh@-10",
+     0.3
+    ],
+    [
+     "water_lap@-10",
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "j10",
+   "scene": "povEnergy",
+   "soft": true,
+   "text": "As the shell bursts and you burn, chemical potential energy changes into light energy, heat energy, and sound energy. BANG! And you're flying, so you have kinetic energy too.",
+   "hold": 0.4,
+   "sfx": [
+    [
+     "pop",
+     "chemical"
+    ],
+    [
+     "pop",
+     "light"
+    ],
+    [
+     "pop",
+     "heat"
+    ],
+    [
+     "pop",
+     "sound"
+    ],
+    [
+     "fw_boom@-6",
+     "bang"
+    ],
+    [
+     "pass_by",
+     "flying"
+    ],
+    [
+     "pop",
+     "kinetic"
+    ]
+   ]
+  },
+  {
+   "id": "j11",
+   "scene": "povRace",
+   "soft": true,
+   "text": "Now watch closely. Your light zooms away, and reaches people almost at once. The bang sets off too, but sound is much, much slower.",
+   "sfx": [
+    [
+     "ep09_tick",
+     "watch"
+    ],
+    [
+     "zap@-8",
+     "zooms"
+    ],
+    [
+     "ding",
+     "once"
+    ],
+    [
+     "fw_boom@-14",
+     "bang"
+    ],
+    [
+     "wind@-12",
+     "slower"
+    ]
+   ]
+  },
+  {
+   "id": "j12",
+   "scene": "povRace",
+   "silent": 3.4,
+   "sfx": [
+    [
+     "water_lap@-8",
+     0.0
+    ],
+    [
+     "wind@-12",
+     0.0
+    ],
+    [
+     "fw_tick@-8",
+     1.0
+    ],
+    [
+     "fw_tick@-8",
+     2.0
+    ],
+    [
+     "fw_tick@-8",
+     3.0
+    ],
+    [
+     "fw_boom@-4",
+     3.0
+    ]
+   ]
+  },
+  {
+   "id": "j13",
+   "scene": "bayRace",
+   "soft": true,
+   "text": "Across the bay, people see your red light at once. But the bang takes about three seconds to reach someone one kilometre away. Flash first, then bang!",
+   "hold": 0.8,
+   "sfx": [
+    [
+     "zap@-8",
+     "light"
+    ],
+    [
+     "ep09_tick",
+     "three"
+    ],
+    [
+     "ep09_tick",
+     "seconds"
+    ],
+    [
+     "fw_boom@-8",
+     "kilometre+0.4"
+    ],
+    [
+     "ding",
+     "flash"
+    ],
+    [
+     "fw_boom@-10",
+     "bang#2"
+    ]
+   ]
+  },
+  {
+   "id": "j14",
+   "scene": "povPop",
+   "silent": 1.6,
+   "sfx": [
+    [
+     "space_warp@-6",
+     0.0
+    ],
+    [
+     "pop",
+     0.6
+    ],
+    [
+     "crowd_ooh@-10",
+     0.8
+    ]
+   ]
+  },
+  {
+   "id": "momo0",
+   "scene": "promenade",
+   "who": "momo",
+   "text": "Ooh! Which colour is the hardest to make?",
+   "sfx": [
+    [
+     "sparkle@-6",
+     0.1
+    ]
+   ]
+  },
+  {
+   "id": "blue",
+   "scene": "promenade",
+   "text": "Blue! Copper gives blue light, but if the flame gets too hot, the blue fades away. So blue fireworks need very careful work.",
+   "sfx": [
+    [
+     "ping",
+     "blue"
+    ],
+    [
+     "fw_pop@-10",
+     "copper"
+    ],
+    [
+     "sun_whoosh@-8",
+     "hot"
+    ],
+    [
+     "whoosh",
+     "fades"
+    ],
+    [
+     "ep09_tick",
+     "careful"
+    ]
+   ]
+  },
+  {
+   "id": "pip1",
+   "scene": "promenade",
+   "who": "pip",
+   "text": "Remember: fireworks are only for trained grown-ups. We just watch, from far away!",
+   "sfx": [
+    [
+     "ding@-6",
+     "trained"
+    ],
+    [
+     "pop",
+     "far"
+    ]
+   ]
+  },
+  {
+   "id": "momo1",
+   "scene": "promenade",
+   "who": "momo",
+   "text": "I love the colours... but the bangs are so loud! My ears!",
+   "sfx": [
+    [
+     "fw_boom@-16",
+     "bangs"
+    ],
+    [
+     "jiggle@-8",
+     "ears"
+    ]
+   ]
+  },
+  {
+   "id": "pets",
+   "scene": "petsHome",
+   "text": "Lots of pets are scared of the bangs, Momo. On fireworks nights, keep pets indoors, in a quiet room, with some soft music on.",
+   "sfx": [
+    [
+     "fw_boom@-20",
+     "bangs"
+    ],
+    [
+     "door_open@-10",
+     "indoors"
+    ],
+    [
+     "click",
+     "quiet"
+    ],
+    [
+     "chime@-10",
+     "music"
+    ]
+   ]
+  },
+  {
+   "id": "sg1",
+   "scene": "worldSG",
+   "text": "In Singapore, on the thirty-first of December, the Marina Bay Singapore Countdown will light up the bay with a fireworks show in four parts, from ten thirty at night into the first minutes of twenty twenty-seven.",
+   "sfx": [
+    [
+     "whoosh",
+     "singapore"
+    ],
+    [
+     "ping",
+     "singapore+0.4"
+    ],
+    [
+     "ding",
+     "countdown"
+    ],
+    [
+     "fw_pop@-10",
+     "four"
+    ],
+    [
+     "ep09_tick",
+     "ten"
+    ],
+    [
+     "sparkle",
+     "twenty-seven"
+    ]
+   ]
+  },
+  {
+   "id": "sg2",
+   "scene": "worldSG",
+   "text": "Here, fireworks need a licence from the police. So families simply watch, from a safe distance.",
+   "hold": 0.3,
+   "sfx": [
+    [
+     "ep03_stamp@-4",
+     "licence"
+    ],
+    [
+     "pop",
+     "police"
+    ],
+    [
+     "pop",
+     "families"
+    ]
+   ]
+  },
+  {
+   "id": "in1",
+   "scene": "worldIN",
+   "text": "In India, fireworks light up festivals like Diwali. Indian scientists have made green crackers, which give out less dust and smoke. And India has a law that limits how loud crackers can be.",
+   "sfx": [
+    [
+     "whoosh",
+     "india"
+    ],
+    [
+     "ping",
+     "india+0.4"
+    ],
+    [
+     "sparkle",
+     "diwali"
+    ],
+    [
+     "pop",
+     "green"
+    ],
+    [
+     "whoosh",
+     "less"
+    ],
+    [
+     "ep09_tick",
+     "law"
+    ],
+    [
+     "ding",
+     "loud"
+    ]
+   ]
+  },
+  {
+   "id": "us1",
+   "scene": "worldUS",
+   "text": "In the USA, the Fourth of July, Independence Day, is famous for fireworks. Americans have set them off on that day since seventeen seventy-seven, and July twenty twenty-six was the two hundred and fiftieth Independence Day!",
+   "sfx": [
+    [
+     "whoosh",
+     "usa"
+    ],
+    [
+     "ping",
+     "usa+0.4"
+    ],
+    [
+     "fw_pop@-10",
+     "fireworks"
+    ],
+    [
+     "ping",
+     "seventeen"
+    ],
+    [
+     "tada@-6",
+     "fiftieth"
+    ]
+   ]
+  },
+  {
+   "id": "us2",
+   "scene": "worldUS",
+   "text": "The US Consumer Product Safety Commission says the safest way is to leave fireworks to the professionals, and enjoy a public show.",
+   "sfx": [
+    [
+     "ep03_stamp@-4",
+     "safest"
+    ],
+    [
+     "pop",
+     "professionals"
+    ],
+    [
+     "fw_pop@-12",
+     "show"
+    ]
+   ]
+  },
+  {
+   "id": "basil2",
+   "scene": "count",
+   "who": "basil",
+   "text": "Hey, it's just like lightning and thunder! Let's count the seconds!",
+   "sfx": [
+    [
+     "thunder@-18",
+     "thunder"
+    ],
+    [
+     "ep09_tick",
+     "seconds"
+    ]
+   ]
+  },
+  {
+   "id": "count",
+   "scene": "count",
+   "text": "Yes, Basil! Remember our wild weather episode? Count from the flash to the bang, and divide by three. That's about how many kilometres away the firework is. In the USA, divide by five for miles!",
+   "sfx": [
+    [
+     "ding",
+     "yes"
+    ],
+    [
+     "thunder@-16",
+     "weather"
+    ],
+    [
+     "ep09_tick",
+     "flash"
+    ],
+    [
+     "fw_boom@-12",
+     "bang"
+    ],
+    [
+     "pop",
+     "three"
+    ],
+    [
+     "pop",
+     "five"
+    ]
+   ]
+  },
+  {
+   "id": "tb",
+   "scene": "recap",
+   "text": "Textbook links! In Primary Six, you learn that energy can be converted from one form to another. A firework's chemical potential energy becomes light energy, heat energy, sound energy and kinetic energy. And in Primary Four, you learn that we see an object when light from it enters our eyes. The light reaches your eyes long before the sound reaches your ears!",
+   "hold": 0.4,
+   "sfx": [
+    [
+     "ding",
+     "six"
+    ],
+    [
+     "pop",
+     "chemical"
+    ],
+    [
+     "pop",
+     "light"
+    ],
+    [
+     "pop",
+     "heat"
+    ],
+    [
+     "pop",
+     "sound"
+    ],
+    [
+     "pop",
+     "kinetic"
+    ],
+    [
+     "ding",
+     "four"
+    ],
+    [
+     "zap@-10",
+     "enters"
+    ],
+    [
+     "sparkle",
+     "ears"
+    ]
+   ]
+  },
+  {
+   "id": "try",
+   "scene": "try",
+   "text": "Try this, with a grown-up! In a big, open field, stand far apart, about two hundred big steps. The grown-up bangs two pot lids together, just once. Watch closely: you'll see the lids meet, and hear the clang a moment later! Light is faster than sound.",
+   "hold": 0.4,
+   "sfx": [
+    [
+     "ep07_birds@-14",
+     0.0
+    ],
+    [
+     "footsteps@-8",
+     "apart"
+    ],
+    [
+     "ep09_tick",
+     "watch"
+    ],
+    [
+     "lid_clang@-4",
+     "later"
+    ],
+    [
+     "ding",
+     "faster"
+    ]
+   ]
+  },
+  {
+   "id": "think",
+   "scene": "think",
+   "text": "Think about it! Sunlight looks white. But after the rain, a rainbow shows red, orange, yellow, green, blue and violet. Where do a rainbow's colours come from? Answer next time!",
+   "hold": 0.4,
+   "sfx": [
+    [
+     "chime",
+     0.2
+    ],
+    [
+     "rain@-16",
+     "rain"
+    ],
+    [
+     "sparkle",
+     "rainbow"
+    ],
+    [
+     "pop@-6",
+     "red"
+    ],
+    [
+     "pop@-6",
+     "orange"
+    ],
+    [
+     "pop@-6",
+     "yellow"
+    ],
+    [
+     "pop@-6",
+     "green"
+    ],
+    [
+     "pop@-6",
+     "blue"
+    ],
+    [
+     "pop@-6",
+     "violet"
+    ],
+    [
+     "ding",
+     "next"
+    ]
+   ]
+  },
+  {
+   "id": "close",
+   "scene": "close",
+   "text": "So remember. Different metals glow different colours. A firework's chemical potential energy becomes light, heat, sound and kinetic energy. And light is much faster than sound, so you see the flash before you hear the bang. Happy New Year!",
+   "hold": 0.4,
+   "sfx": [
+    [
+     "ding",
+     "remember"
+    ],
+    [
+     "pop",
+     "metals"
+    ],
+    [
+     "pop",
+     "chemical"
+    ],
+    [
+     "pop",
+     "faster"
+    ],
+    [
+     "fw_pop@-10",
+     "happy"
+    ],
+    [
+     "crowd_ooh@-12",
+     "year"
+    ]
+   ]
+  },
+  {
+   "id": "nyk",
+   "scene": "nyk",
+   "excited": true,
+   "text": "Now you know!",
+   "hold": 1.4
+  },
+  {
+   "id": "sub",
+   "scene": "subx",
+   "text": "Grown-ups, if you liked this, click like and subscribe for more science from your world!"
+  }
+ ],
+ "outro": 4.2
+}
