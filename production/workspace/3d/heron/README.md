@@ -44,3 +44,5 @@ Pose test `heron_pose_test.py IN_faced.blend OUTDIR`: stand, look down, neck tal
   unposed, only to show the scale. Stills only: `Heron_wing_closeup_set.jpg`. The .blend is not committed (it links
   nothing and can be rebuilt by the script).
 - To improve: pose the buddies (they stand in their T-pose), thicker and more numerous down tufts, closed shaft ends.
+
+Storm flight check (11 Dec 2026): 96 of 96 frames, 4.0 s, 960x540 at 24 (movement check only), no frozen stretch (0.5 s test). Sheet `Heron_storm_flight_frames.jpg`. To improve: in flight the neck is tucked so far that the bird reads more like a gull than a long-necked heron; the clouds are flat grey pebbles; the yellow legs show under the body instead of trailing straight behind. Not yet approved.
