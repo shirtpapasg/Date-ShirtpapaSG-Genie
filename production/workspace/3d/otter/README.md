@@ -38,3 +38,5 @@ mother. Then use stickers to represent emotions)". Both otters now use the same 
   `Otter_mother_face_expressions.jpg`, `Otter_mother_and_pup.jpg`. The mother's design waits for the teacher's OK.
 - Lesson: the build script reads its arguments after its own name; a missing third argument once made Blender
   create folders named like the output files.
+
+Teacher on the mother and the sticker faces (11 Dec 2026): "yes, proceed with their actions for EP4". The mother design (`OtterMum_v1_faced.blend`) is approved.
