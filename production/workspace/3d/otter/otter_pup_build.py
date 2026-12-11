@@ -1,7 +1,8 @@
 """TEST: an otter pup built here from shapes (no Higgsfield credits), for the teacher to compare with Pip.
 Body = ellipsoids joined into one skin by a voxel remesh and smoothed; fur colour painted per point by position
 (brown coat, cream muzzle, throat and belly, darker paws and tail tip); eyes, nose, mouth and whiskers are separate parts.
-No skeleton yet: this file is only to judge the look.
+Skeleton: the standard bone names (Hips, Spine02, Spine01, Spine, neck, Head, Shoulder / Arm / ForeArm / Hand,
+UpLeg / Leg / Foot / ToeBase) plus Tail1 to Tail5; the face parts are one object that follows the Head bone.
 Usage: python3 -I otter_pup_build.py OUT.blend OUTDIR [PIP.blend]"""
 import bpy, sys, os, math, bmesh, numpy as np
 from mathutils import Vector, Matrix
@@ -22,12 +23,16 @@ A(ell((0, -0.20, 0.745), (0.125, 0.085, 0.080)))            # muzzle
 for s in (-1, 1):
     A(ell((s * 0.105, -0.165, 0.735), (0.085, 0.07, 0.075)))        # whisker pads
     A(ell((s * 0.225, 0.03, 0.915), (0.062, 0.035, 0.058)))         # small round ears, low on the sides
-    for c, r in (((s * 0.205, -0.03, 0.52), 0.068), ((s * 0.235, -0.07, 0.44), 0.062), ((s * 0.245, -0.11, 0.37), 0.06)): A(ell(c, r))   # arm
-    A(ell((s * 0.245, -0.135, 0.335), (0.06, 0.058, 0.045)))        # paw
+    for k in range(7):                                              # arm, held out and down (A-pose) so the skin under it is free
+        t_ = k / 6; A(ell((s * (0.17 + 0.24 * t_), -0.01 - 0.02 * t_, 0.55 - 0.195 * t_), 0.068 - 0.010 * t_))
+    A(ell((s * 0.43, -0.035, 0.34), (0.062, 0.058, 0.048)))         # paw
     A(ell((s * 0.105, 0.0, 0.15), (0.10, 0.105, 0.11)))             # thigh
     A(ell((s * 0.115, -0.10, 0.045), (0.085, 0.135, 0.045)))        # webbed foot, flat and long
 tail = [((0, 0.13, 0.20), 0.105), ((0, 0.22, 0.155), 0.095), ((0, 0.31, 0.115), 0.082), ((0, 0.40, 0.085), 0.068), ((0, 0.48, 0.065), 0.054), ((0, 0.555, 0.05), 0.042), ((0, 0.62, 0.04), 0.03)]
-for c, r in tail: A(ell(c, (r, r * 1.15, r * 0.85)))                  # thick tail, tapering, slightly flattened
+for (c0, r0), (c1, r1) in zip(tail[:-1], tail[1:]):                   # thick tail, tapering, slightly flattened; many close shapes so it is smooth, not ribbed
+    for k in range(5):
+        t_ = k / 5; c = [c0[i] + (c1[i] - c0[i]) * t_ for i in range(3)]; r = r0 + (r1 - r0) * t_; A(ell(c, (r, r * 1.15, r * 0.85)))
+A(ell(tail[-1][0], tail[-1][1]))
 bpy.ops.object.select_all(action='DESELECT')
 for o in parts: o.select_set(True)
 bpy.context.view_layer.objects.active = parts[0]; bpy.ops.object.join(); body = bpy.context.object; body.name = "OtterPup_Body"; bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
@@ -44,7 +49,7 @@ mz = 1 - ss(0.95, 1.25, blob((0, -0.19, 0.725), (0.20, 0.13, 0.10)))            
 th = (1 - ss(0.9, 1.2, blob((0, -0.12, 0.60), (0.13, 0.12, 0.12))))             # throat
 be = (1 - ss(0.85, 1.15, blob((0, -0.14, 0.34), (0.15, 0.13, 0.25)))) * ss(0.0, 0.5, -N[:, 1])   # belly, front side only
 cr = np.clip(np.maximum.reduce([mz, th, be]), 0, 1); col = col * (1 - cr[:, None]) + CREAM * cr[:, None]
-paw = np.maximum.reduce([1 - ss(0.9, 1.5, blob((s * 0.245, -0.135, 0.335), (0.07, 0.07, 0.06))) for s in (-1, 1)] + [1 - ss(0.9, 1.4, blob((s * 0.115, -0.10, 0.045), (0.09, 0.14, 0.05))) for s in (-1, 1)] + [ss(0.45, 0.62, P[:, 1]) * (P[:, 2] < 0.2)])
+paw = np.maximum.reduce([1 - ss(0.9, 1.5, blob((s * 0.43, -0.035, 0.34), (0.07, 0.07, 0.06))) for s in (-1, 1)] + [1 - ss(0.9, 1.4, blob((s * 0.115, -0.10, 0.045), (0.09, 0.14, 0.05))) for s in (-1, 1)] + [ss(0.45, 0.62, P[:, 1]) * (P[:, 2] < 0.2)])
 col = col * (1 - 0.7 * paw[:, None]) + DARK * 0.7 * paw[:, None]
 ear = np.maximum.reduce([(1 - ss(0.5, 1.0, blob((s * 0.232, -0.005, 0.915), (0.04, 0.03, 0.038)))) * ss(0.0, 0.4, -N[:, 1]) for s in (-1, 1)]); col = col * (1 - ear[:, None]) + np.array([0.72, 0.48, 0.42]) * ear[:, None]
 ca = me.color_attributes.new("Fur", 'FLOAT_COLOR', 'POINT'); ca.data.foreach_set("color", np.c_[col, np.ones(len(P))].ravel())
@@ -78,7 +83,27 @@ for s in (-1, 1):
         x0, z0 = s * 0.135, 0.728 + dz; y0 = surface_y(x0, z0); tube([(x0, y0, z0), (s * 0.215, y0 - 0.005, z0 + up * 0.5), (s * 0.30, y0 + 0.03, z0 + up)], 0.0028, wm, "OtterPup_Whisker")
 for s in (-1, 1):            # soft eyebrow dots, lighter fur
     y = surface_y(s * 0.115, 0.905); b_ = ell((s * 0.115, y + 0.010, 0.905), (0.026, 0.016, 0.014)); b_.data.materials.append(mat("Brow", (0.62, 0.44, 0.30), 0.85)); bpy.ops.object.shade_smooth(); extra.append(b_)
-for o in extra: o.parent = body
+# ---- one face object (eyes, nose, mouth, whiskers, brow dots), then the skeleton
+bpy.ops.object.select_all(action='DESELECT')
+for o in extra:
+    o.select_set(True); bpy.context.view_layer.objects.active = o
+bpy.ops.object.convert(target='MESH'); bpy.ops.object.join(); face = bpy.context.object; face.name = "OtterPup_Face"; bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+ad = bpy.data.armatures.new("OtterPup_Skeleton"); rig = bpy.data.objects.new("OtterPup_Skeleton", ad); scn.collection.objects.link(rig); bpy.context.view_layer.objects.active = rig; bpy.ops.object.mode_set(mode='EDIT')
+def bone(n, h, t, par=None, con=False):
+    b = ad.edit_bones.new(n); b.head = h; b.tail = t
+    if par: b.parent = ad.edit_bones[par]; b.use_connect = con
+    return b
+bone("Hips", (0, 0.01, 0.25), (0, 0.01, 0.35)); bone("Spine02", (0, 0.01, 0.35), (0, 0.005, 0.44), "Hips", True); bone("Spine01", (0, 0.005, 0.44), (0, 0, 0.52), "Spine02", True); bone("Spine", (0, 0, 0.52), (0, -0.005, 0.60), "Spine01", True)
+bone("neck", (0, -0.005, 0.60), (0, -0.01, 0.67), "Spine", True); bone("Head", (0, -0.01, 0.67), (0, -0.02, 0.99), "neck", True)
+for n, s in (("Left", 1), ("Right", -1)):
+    bone(n + "Shoulder", (s * 0.05, -0.01, 0.56), (s * 0.15, -0.01, 0.555), "Spine"); bone(n + "Arm", (s * 0.15, -0.01, 0.555), (s * 0.28, -0.02, 0.46), n + "Shoulder", True); bone(n + "ForeArm", (s * 0.28, -0.02, 0.46), (s * 0.39, -0.03, 0.37), n + "Arm", True); bone(n + "Hand", (s * 0.39, -0.03, 0.37), (s * 0.47, -0.04, 0.31), n + "ForeArm", True)
+    bone(n + "UpLeg", (s * 0.105, 0.0, 0.24), (s * 0.108, -0.005, 0.13), "Hips"); bone(n + "Leg", (s * 0.108, -0.005, 0.13), (s * 0.112, -0.03, 0.045), n + "UpLeg", True); bone(n + "Foot", (s * 0.112, -0.03, 0.045), (s * 0.115, -0.15, 0.03), n + "Leg", True); bone(n + "ToeBase", (s * 0.115, -0.15, 0.03), (s * 0.115, -0.23, 0.03), n + "Foot", True)
+tp = [(0, 0.10, 0.22), (0, 0.24, 0.145), (0, 0.36, 0.10), (0, 0.47, 0.068), (0, 0.56, 0.05), (0, 0.65, 0.04)]
+for i in range(5): bone("Tail%d" % (i + 1), tp[i], tp[i + 1], "Hips" if i == 0 else "Tail%d" % i, i > 0)
+bpy.ops.object.mode_set(mode='OBJECT'); bpy.ops.object.select_all(action='DESELECT'); body.select_set(True); rig.select_set(True); bpy.context.view_layer.objects.active = rig; bpy.ops.object.parent_set(type='ARMATURE_AUTO')
+unw = sum(1 for v in body.data.vertices if sum(g.weight for g in v.groups) < 0.01); print("SKELETON: %d bones; body points with no bone: %d of %d" % (len(ad.bones), unw, len(body.data.vertices)))
+vg = face.vertex_groups.new(name="Head"); vg.add(list(range(len(face.data.vertices))), 1.0, 'REPLACE'); face.parent = rig; md = face.modifiers.new("Armature", 'ARMATURE'); md.object = rig
+ad.display_type = 'STICK'; rig.show_in_front = True; rig.hide_render = True
 print("PARTS: body + %d face parts; height %.0f mm" % (len(extra), P[:, 2].max() * 1000))
 # ---- pictures
 pip = None
@@ -106,4 +131,5 @@ shot("pup_face.png", 12, Vector((0, -0.05, 0.8)), 2.0)
 if pip:
     k = 1.7 / 1.0; pip.location = (0.75, 0, 0); body.location = (-0.55, 0, 0); scn.render.resolution_x = 1100; shot("pup_with_pip.png", 8, Vector((0.15, 0, 0.8)), 8.5); body.location = (0, 0, 0); pip.location = (50, 0, 0)
     for o in list(pip.children_recursive) + [pip]: bpy.data.objects.remove(o)
+for o in (cam, sun, g): bpy.data.objects.remove(o)
 bpy.ops.wm.save_as_mainfile(filepath=dst, compress=True); print("DONE")
