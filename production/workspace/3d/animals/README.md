@@ -54,3 +54,5 @@ First staging was poor (the goat walked on to the hens, the frog's legs left the
 re-staged with the faster animal in front and wider views. A second copy of a file is needed to load the same animal
 twice (the hen): the tool finds an action only on its first load.
 Sent to the teacher; waiting for her verdict.
+
+Teacher (11 Dec 2026): "clips approved, make the fifth clip". The four moving clips are APPROVED.
