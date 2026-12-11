@@ -83,3 +83,31 @@ Results in `fold/NAME_fold.json`; sheet `Folded_arms_before_after.jpg`:
 RULE for every later pose and action with arms near the body (fold arms, hands on hips, hug, carry): measure with the
 same inside test before showing it. The first inside test (nearest face normal) gave false readings at the armholes.
 Uncle Lim's old fold-arms pose in `lim/lim_pose_test.py` has the same fault; use his fitted numbers instead.
+
+## Faces and EP4 dressing (11 Dec 2026; teacher: "all ok, lets start")
+
+**Faces.** `head_measure.py NAME=file ...` -> `head_landmarks.json` (neck joint, nose tip, hairline, chin, face
+half-width, skin colour; skin-coloured points only, because a hair fringe was first taken for the nose).
+`people_face.py IN.blend head_landmarks.json NAME OUTDIR` (derived from `../lim/lim_face.py`, nothing painted out)
+places eyes, eyebrows and mouth between that person's nose tip, hairline and chin in Uncle Lim's measured proportions
+(eyes 0.18 of nose-to-hairline above the nose and 0.40 of the face half-width out; eyebrows 0.52 to 0.65 up; mouth
+0.52 of nose-to-chin below the nose, scaled down where the chin is short: man 0.71, young woman 0.79).
+Files `models/*_base_v2_faced.blend`, pictures `faces/` (eyes 7, eyebrows 4, mouths 6, blink faces open/half/closed),
+sheet `Base_people_faces.jpg`.
+
+**Dressing.** `people_dress.py IN_faced.blend head_landmarks.json dress_guide_measured.json BASE ROLE OUT.blend OUTDIR`.
+`dress_guide_measured.json` is measured on the approved hatted drawings in `views/` (boot height as a share of the
+figure, boot, belt and hat colours, hat width). Boots and belt are PAINTED by height onto a copy of the skin picture
+(they bend with the body); each boot has a rim ring fitted to its leg on the LeftLeg / RightLeg bone; the hat or cap
+is ONE separate object `ROLE_Hat` on the Head bone, grown until no head or hair point above its rim is outside it.
+
+| Role | Base | Boots | Hat |
+|---|---|---|---|
+| `models/EggFarmer_v1.blend` | Older woman | green, to 260 mm | straw hat, rim at 1,584 mm (on top of the head, hair shows below), brim 639 mm wide, brown band |
+| `models/Farmer_v1.blend` | Man | black, to 260 mm | dark red cap, rim 1,551 mm |
+| `models/Ranger_v1.blend` | Young woman | brown, to 187 mm, plus brown belt with buckle at 775 mm | green cap, rim 1,532 mm |
+
+Faults fixed on the way: farmer boot height first read as 0.21 of the figure (dark outlines counted) -> 0.153; boot
+rims first floated as loose hoops -> fitted as ellipses to each leg; straw hat first swallowed the hair -> sits on top.
+Sheet `EP4_farmers_and_ranger_dressed.jpg`. Waiting for the teacher's verdict.
+NOT DONE: the recolour tool (shirt, trousers, hair, skin by colour class), heights, actions, game files.
