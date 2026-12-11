@@ -22,3 +22,12 @@ model of Dr Shortcut himself, dressed here in the raincoat. The 35 credits on th
 Dr Shortcut arms-out front drawing submitted ONCE, 1.5 credits: job 70fcac27-26cc-4245-acb4-49d138cb7e0f (reference:
 his approved design sheet). A Dr Shortcut model (35 more credits) is NOT submitted: ask her first, since the total
 is now higher than the 36.5 she was shown.
+
+## Hooded Salesman model received (11 Dec 2026)
+
+`models/Salesman_raw.glb`, `Salesman_v1.blend` (imported with `../lim/lim_import.py`): 1 piece, 30,000 triangles,
+0 open edges, 0 faulty edges, 1,700 mm tall, 24 standard bones, one 2048 picture. Pose test
+(`../lim/lim_pose_test.py`), share of skin edges stretched over 1.5 times: stand 0.1%, raise hand 0.1%, run 2.1%
+(worst 6.7 times, at the coat hem between the legs), sit 1.0% (worst 3.8 times). Sheet `Salesman_model_pose_tests.jpg`.
+Faults: the knee-length coat is one skin with the legs, so it stretches in run and sit; his face is readable inside
+the hood (darken the hood interior or use lighting). No face stickers, no blink yet. Not yet approved by the teacher.
