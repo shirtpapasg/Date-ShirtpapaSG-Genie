@@ -293,7 +293,7 @@ Teacher: "Seastar mudskipper fish terrapin fruit bat fish follow hen size." (rea
 | Fish | 0.5 | 628 mm long | `../../../tank/Fish_v2_half_size.blend` |
 | Terrapin | 0.5 | 621 mm long | `../../../tank/Terrapin_v2_half_size.blend` |
 | Fruit bat | 0.5 | 719 mm tall, 1,393 mm wingspan | `../../../bat/Bat_v3_half_size.blend` |
-| Heron | 2/3 | 1,232 mm tall | `../../../heron/Heron_v3_two_thirds_size.blend` |
+| Heron | 2/3 | 1,232 mm tall | `../../../heron/Heron_v4_two_thirds_size_actions.blend` |
 | Monitor lizard | 2/3 | 1,751 mm long | `../../../lizard/Lizard_v5_two_thirds_size.blend` |
 Goat (1,266 mm) and Uncle Lim (1,700 mm) are unchanged. Line-up `Sizes_lineup_v4.jpg` replaces v3.
 The full-size files (`*_v1_eyes`, `Bat_v2_faced`, `Heron_v2_faced`, `Lizard_v4_...`) stay as the source models;
