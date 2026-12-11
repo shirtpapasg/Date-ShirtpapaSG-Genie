@@ -1,6 +1,6 @@
-# TheOneApp, Adventure · S1 EP4 · "The Monster in the Flood" · SCRIPT v2 (11 Dec 2026)
+# TheOneApp, Adventure · S1 EP4 · "The Monster in the Flood" · SCRIPT v3 (11 Dec 2026)
 
-**Status:** v1 APPROVED by the teacher ("EP4 script is good"). v2 adds her change: the Salesman is Dr Shortcut undercover, finding out about the pet buddies. It replaces the sorting script for EP4; that file is untouched in the Adventure folder.
+**Status:** v1 APPROVED by the teacher ("EP4 script is good"). v2 adds her change: the Salesman is Dr Shortcut undercover, finding out about the pet buddies. v3 adds her joke: Basil spots the lab coat under the raincoat. It replaces the sorting script for EP4; that file is untouched in the Adventure folder.
 
 **In one line:** something huge is taking animals from the flooded Kranji farms at night. The buddies hunt the monster to get the otter pup back, and find a mother guarding her nest from a flood that a man made.
 
@@ -133,7 +133,7 @@
 | 6:29 | Ranger | Cutting that bank is against the law, sir. | MED: the ranger steps onto the bank, torch on the pipe. |
 | 6:34 | Salesman | Blame the pets! Nobody asked them to look! | WIDE: he shoves his boat off into the cut channel. |
 
-## ACT 6 · SAVING THE MONSTER (6:39-8:45)
+## ACT 6 · SAVING THE MONSTER (6:39-8:55)
 | Time | Who | Line | Shot / action |
 |---|---|---|---|
 | 6:39 | Pip | The gap! Plug the gap and the water stops rising. | CU: Pip points at the rushing cut. Clock: **5:42** |
@@ -154,24 +154,26 @@
 | 7:54 | Salesman | Shoo! That's MY lamp! Somebody! Anybody! | CU: the salesman on top of his last cage, knees up. He still scribbles: **BASIL: STRONG WHEN WARM**. |
 | 7:59 | Ranger | Stay right there, sir. I'm coming. With a fine. | MED: the ranger, notebook out, in no hurry. |
 | 8:05 | Egg farmer | And we want our fifty dollars back! | MED: the farmers, arms folded. |
-| 8:09 | Salesman | Those pets! They ruined a perfect shortcut! | CU: the salesman shakes a fist at the buddies. His badge drops into the mud. |
-| 8:14 | Momo | Pip. The pup isn't moving. | CU: the pup in Pip's arms, soaked and limp. |
-| 8:19 | Momo | He's too small and too wet. He can't keep warm by himself. | INS: Momo's paw on the pup. She pulls it back: cold. |
-| 8:25 | Pip | I'm warm-blooded. My body keeps a constant temperature. And I have fur. | CU: Pip tucks the pup deep into his chest fur and wraps both arms round. |
-| 8:32 | (SFX) | ... | WIDE: everyone waits. Rain stops. First grey light. |
-| 8:37 | (SFX) | squeak. | INS: a small nose pokes out of Pip's fur. |
-| 8:40 | (SFX) | SQUEAK! SQUEAK! | WIDE: the otter mother races up. The pup hops to her. She bends right down and holds him. |
+| 8:09 | Basil | Wait. Is that a lab coat under his raincoat? How does that even fit? | INS: a strip of white lab coat hangs out below the raincoat hem. Basil squints at it. |
+| 8:15 | Momo | Maybe it's a very small lab coat. | TWO: Momo shrugs. The salesman tugs his raincoat down, fast. |
+| 8:19 | Salesman | Those pets! They ruined a perfect shortcut! | CU: the salesman shakes a fist at the buddies. His badge drops into the mud. |
+| 8:24 | Momo | Pip. The pup isn't moving. | CU: the pup in Pip's arms, soaked and limp. |
+| 8:29 | Momo | He's too small and too wet. He can't keep warm by himself. | INS: Momo's paw on the pup. She pulls it back: cold. |
+| 8:35 | Pip | I'm warm-blooded. My body keeps a constant temperature. And I have fur. | CU: Pip tucks the pup deep into his chest fur and wraps both arms round. |
+| 8:42 | (SFX) | ... | WIDE: everyone waits. Rain stops. First grey light. |
+| 8:47 | (SFX) | squeak. | INS: a small nose pokes out of Pip's fur. |
+| 8:50 | (SFX) | SQUEAK! SQUEAK! | WIDE: the otter mother races up. The pup hops to her. She bends right down and holds him. |
 
-## CLOSE · DAWN (8:45-9:36)
+## CLOSE · DAWN (8:55-9:46)
 | Time | Who | Line | Shot / action |
 |---|---|---|---|
-| 8:45 | Heart | Seven o'clock. The sun is up, and every body out here can feel it. | WIDE: sunrise over the mangrove. The mother crocodile carries her last hatchling to the pool. |
-| 8:51 | Basil | Finally. | CU: Basil flat on a warm rock, eyes shut, smiling. |
-| 8:55 | GLITCH | Rule deleted: cold and still means sick. New rule: ask what a body needs. | CU: GLITCH's log screen: the old rule crossed out, the new one typed in. |
-| 9:01 | GLITCH | Monsters: zero. Mothers: two. | CU: GLITCH, a small proud hop. |
-| 9:05 | Heart | Know what a body needs, and you know what it will do. | WIDE: the two mothers, each with her young, on opposite banks. |
-| 9:11 | Momo | Who was that man, anyway? | INS: the lightning-bolt badge, half sunk in the mud. |
-| 9:16 | (SFX) | squelch. | INS: a hand in a white sleeve picks the badge up. The hood slips: wild grey hair and round glasses, from behind. |
-| 9:21 | Salesman | Pip plans. Momo spots. Basil hauls. Now I know all three. | CU: the notebook, three pages, three names. He snaps it shut. We never see his face. |
-| 9:28 | (SFX) | bzzt. | CU: GLITCH's screen flickers. For one frame it shows a lightning bolt. Nobody sees. |
-| 9:32 | (music) |  | End card. Small print: **In a real flood, stay out of the water. Follow the adults to high ground.** |
+| 8:55 | Heart | Seven o'clock. The sun is up, and every body out here can feel it. | WIDE: sunrise over the mangrove. The mother crocodile carries her last hatchling to the pool. |
+| 9:01 | Basil | Finally. | CU: Basil flat on a warm rock, eyes shut, smiling. |
+| 9:05 | GLITCH | Rule deleted: cold and still means sick. New rule: ask what a body needs. | CU: GLITCH's log screen: the old rule crossed out, the new one typed in. |
+| 9:11 | GLITCH | Monsters: zero. Mothers: two. | CU: GLITCH, a small proud hop. |
+| 9:15 | Heart | Know what a body needs, and you know what it will do. | WIDE: the two mothers, each with her young, on opposite banks. |
+| 9:21 | Momo | Who was that man, anyway? | INS: the lightning-bolt badge, half sunk in the mud. |
+| 9:26 | (SFX) | squelch. | INS: a hand in a white sleeve picks the badge up. The hood slips: wild grey hair and round glasses, from behind. |
+| 9:31 | Salesman | Pip plans. Momo spots. Basil hauls. Now I know all three. | CU: the notebook, three pages, three names. He snaps it shut. We never see his face. |
+| 9:38 | (SFX) | bzzt. | CU: GLITCH's screen flickers. For one frame it shows a lightning bolt. Nobody sees. |
+| 9:42 | (music) |  | End card. Small print: **In a real flood, stay out of the water. Follow the adults to high ground.** |
