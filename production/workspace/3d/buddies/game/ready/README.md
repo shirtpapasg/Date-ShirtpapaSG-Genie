@@ -367,3 +367,18 @@ Check clip (side view, single file, travelling camera, 0.5 m ground tiles, all f
 960x540 at 24, no frozen stretch; sheet `walks/Buddies_planted_walks_frames.jpg`. `SINGLE_FILE=1` in the clip tool.
 Seen in the frames: Momo and Pip run low and nose-down (the crouch); the old swung walks are superseded. Waiting for
 the teacher's verdict. Sized walk files are made on demand (walk on the full-size file, then `../game_resize.py` 0.5).
+
+### Heads lifted, more bounce, and Basil's arms out of his body (11 Dec 2026)
+
+Teacher on the planted walks: "lift the heads and add more bounce"; then, on Basil: "his hands is in the body. make it
+point outwards at a higher angle then swing the arms".
+- `head_lift` (new recipe value in `../game_planted_walk.py`): Pip 26, Momo 28 degrees, shared by neck and head.
+- Bounce raised: Pip hop 0.09, rock 10, nod 5, step height 0.13, crouch 0.44; Momo bounce 0.05, nod 7, sway 6, tail sway
+  16, step height 0.10, crouch 0.36, 16 frames per cycle; Basil bounce 0.06, sway 12, arm swing 38, tail sway 18, 18 frames.
+  All three still plant at 0.0 mm (Pip's first try with hop 0.09 was 14 mm off at worst until the crouch was deepened).
+- Basil's arms: MEASURED fault, 2,787 forearm and hand points inside his body with the arms hanging straight down. The
+  tool now raises an upright walker's arms outward in 5 degree steps until, through the whole swing (8 moments of the
+  cycle), no forearm or hand point is inside the body (ray count forward and sideways) and the nearest is 12 mm clear.
+  Basil: 60 degrees out from straight down, 0 points inside, 24 mm clear, swing 38 degrees. Recipe value `arm_out`
+  fixes the angle by hand if wanted.
+RULE (already recorded for folded arms): every pose or action with arms near the body is measured this way.

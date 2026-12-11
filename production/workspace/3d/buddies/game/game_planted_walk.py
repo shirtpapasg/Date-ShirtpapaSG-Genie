@@ -10,7 +10,7 @@ step_height, bounce, hop, rock, sway, nod, tail_sway, tail_lift, tail_push, feet
 Usage: python3 -I game_planted_walk.py BUDDY.blend RECIPE.json OUT.blend"""
 import os, bpy, sys, json, math, numpy as np
 from mathutils import Matrix, Vector
-src, rec, out = sys.argv[-3:]; RC = json.load(open(rec)); HTK = float(os.environ.get("HIND_TUCK", RC.get("hind_tuck", 0.35))); HSW = float(os.environ.get("HIND_SWING", RC.get("hind_swing", 1.0))); N = int(RC.get("frames", 30)); A = float(RC.get("swing", 20)); B = float(RC.get("lift", 30)); SWY = float(RC.get("sway", 3)); NOD = float(RC.get("nod", 3)); TS = float(RC.get("tail_sway", 8)); CY = int(RC.get("cycles", 1)); TL = float(RC.get("tail_lift", 0)); GAIT = RC.get("gait", "walk"); HOP = float(RC.get("hop", 0)); ROCK = float(RC.get("rock", 0)); PLANT = True; SPD = float(RC.get("speed", 0.8)); DUTY = float(RC.get("duty", 0.6)); STEP_H = float(RC.get("step_height", 0.06)); BNC = float(RC.get("bounce", 0.0)); BIPED = GAIT == "biped"; ASW = float(RC.get("arm_swing", 25)); A = B = 0.0          # gait "bound": both front paws together, both hind legs together, half a cycle apart; hop = how high the hips rise (metres), rock = how far the body tips to and fro (degrees)
+src, rec, out = sys.argv[-3:]; RC = json.load(open(rec)); HTK = float(os.environ.get("HIND_TUCK", RC.get("hind_tuck", 0.35))); HSW = float(os.environ.get("HIND_SWING", RC.get("hind_swing", 1.0))); N = int(RC.get("frames", 30)); A = float(RC.get("swing", 20)); B = float(RC.get("lift", 30)); SWY = float(RC.get("sway", 3)); NOD = float(RC.get("nod", 3)); TS = float(RC.get("tail_sway", 8)); CY = int(RC.get("cycles", 1)); TL = float(RC.get("tail_lift", 0)); GAIT = RC.get("gait", "walk"); HOP = float(RC.get("hop", 0)); ROCK = float(RC.get("rock", 0)); PLANT = True; SPD = float(RC.get("speed", 0.8)); DUTY = float(RC.get("duty", 0.6)); STEP_H = float(RC.get("step_height", 0.06)); BNC = float(RC.get("bounce", 0.0)); BIPED = GAIT == "biped"; ASW = float(RC.get("arm_swing", 25)); HL = float(RC.get("head_lift", 0)); ARMOUT = 0.0; A = B = 0.0          # gait "bound": both front paws together, both hind legs together, half a cycle apart; hop = how high the hips rise (metres), rock = how far the body tips to and fro (degrees)
 bpy.ops.wm.open_mainfile(filepath=src, use_scripts=False); scn = bpy.context.scene; rig = next(o for o in bpy.data.objects if o.type == 'ARMATURE'); rig.animation_data_clear()
 body = max((o for o in bpy.data.objects if o.type == 'MESH'), key=lambda o: len(o.data.vertices))
 G = lambda *keys: {g.index for g in body.vertex_groups if any(k in g.name for k in keys)}; wsum = lambda S_: np.array([sum(g.weight for g in v.groups if g.group in S_) for v in body.data.vertices])
@@ -25,7 +25,7 @@ def pose(tip, t=None):
     rig.pose.bones["Hips"].location = hipsloc + upvec * up; bpy.context.view_layer.update()
     turn("Hips", fx=tip + (ROCK * math.sin(ph(0.05)) if (t is not None and GAIT == "bound") else 0), tz=(SWY * math.sin(ph(0.125)) if t is not None else 0))
     o_ = (0.5, 0.0, 0.5, 0.0) if GAIT == "bound" else (0.0, 0.25, 0.5, 0.75)          # when each limb swings: left hind, left front, right hind, right front
-    limbs = (("LeftUpLeg", "LeftLeg", o_[0], -tip, 0), ("LeftArm", "LeftForeArm", o_[1], 0, 90), ("RightUpLeg", "RightLeg", o_[2], -tip, 0), ("RightArm", "RightForeArm", o_[3], 0, -90))
+    limbs = (("LeftUpLeg", "LeftLeg", o_[0], -tip, 0), ("LeftArm", "LeftForeArm", o_[1], 0, 90 - ARMOUT), ("RightUpLeg", "RightLeg", o_[2], -tip, 0), ("RightArm", "RightForeArm", o_[3], 0, -(90 - ARMOUT)))
     for top, low, off, fx0, ry0 in limbs:
         hind = top.endswith("UpLeg"); sw = -A * (HSW if hind else 1.0) * math.sin(ph(off)) if t is not None else 0; lf = B * max(0.0, math.cos(ph(off))) ** 1.5 if t is not None else 0          # swings forward while cos > 0; the paw lifts then
         # A bent knee carries the hind paw BACKWARDS, a bent elbow carries the front paw forwards. So while a hind paw is lifted its thigh must come
@@ -33,7 +33,7 @@ def pose(tip, t=None):
         turn(top, fx=fx0, ry=ry0); turn(top, fx=sw - (HTK if hind else 0.35) * lf); turn(low, fx=lf)
     for s_, g_ in (("Left", -1), ("Right", 1)):                      # feet: the whole hind leg is turned about the upright axis at the hip (inward is minus on her left)
         if FO[s_]: turn(s_ + "UpLeg", tz=g_ * FO[s_])
-    nd = NOD * math.sin(ph(0.0) * 2) if t is not None else 0; turn("neck", fx=-tip * 0.45 + nd); turn("Head", fx=-tip * 0.45)
+    nd = NOD * math.sin(ph(0.0) * 2) if t is not None else 0; turn("neck", fx=-tip * 0.45 + nd - HL / 2); turn("Head", fx=-tip * 0.45 - HL / 2)          # head_lift: raise the face so the nose is not pointed at the ground
     if "Tail1" in rig.pose.bones:
         for n_, sh_ in zip(("Tail1", "Tail2", "Tail3", "Tail4"), RC.get("tail_lift_split", [1.0])):          # the lift can be shared along the tail, so the root does not fold
             if n_ in rig.pose.bones: turn(n_, fx=-TL * sh_)
@@ -66,6 +66,35 @@ if "feet_out" in RC and not PLANT:
         cur = foot_out(tip)
         for s_ in FO: FO[s_] += cur[s_] - tgt
     b1 = foot_out(tip); print("FEET: hind feet pointed %.0f (left) and %.0f (right) degrees outward on average; now %.0f and %.0f (target %.0f) | each leg turned %.0f and %.0f degrees at the hip" % (b0["Left"], b0["Right"], b1["Left"], b1["Right"], tgt, FO["Left"], FO["Right"]))
+# ---------------- upright walkers: arms must stay OUTSIDE the body (teacher, 11 Dec 2026: "his hands is in the body. make it point outwards at a higher angle then swing the arms")
+def swing_arms(t):
+    turn("LeftArm", fx=-ASW * math.cos(2 * math.pi * (t + 0.5))); turn("RightArm", fx=-ASW * math.cos(2 * math.pi * t))
+if BIPED:
+    from mathutils.bvhtree import BVHTree
+    gn_ = {g.index: g.name for g in body.vertex_groups}; top_ = np.array([gn_[max(v.groups, key=lambda g: g.weight).group] if v.groups else "" for v in body.data.vertices])
+    TOR = np.isin(top_, ["Hips", "Spine02", "Spine01", "Spine", "neck", "Head", "LeftShoulder", "RightShoulder", "LeftUpLeg", "RightUpLeg", "LeftLeg", "RightLeg"]); ARMV = np.where(np.isin(top_, ["LeftForeArm", "LeftHand", "RightForeArm", "RightHand"]))[0]; tf = [tuple(p_.vertices) for p_ in body.data.polygons if all(TOR[i] for i in p_.vertices)]
+    def arms_inside():
+        worst_in, near = 0, 9.0
+        for t_ in (0.0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875):
+            pose(tip, t_); swing_arms(t_); bpy.context.view_layer.update(); P_ = pts(); bv = BVHTree.FromPolygons([Vector(q) for q in P_], tf); n_in = 0
+            for i in ARMV:
+                o_p = Vector(P_[i]); hits = []
+                for dvec in (Vector((0, -1, 0)), Vector((1 if o_p.x > 0 else -1, 0, 0))):          # count the surfaces passed going forward and going out sideways: odd both ways = inside the body
+                    c_, o2 = 0, o_p.copy()
+                    while c_ < 12:
+                        loc, nor, idx, dist = bv.ray_cast(o2, dvec)
+                        if loc is None: break
+                        c_ += 1; o2 = loc + dvec * 1e-4
+                    hits.append(c_ % 2)
+                if all(hits): n_in += 1
+                else: near = min(near, bv.find_nearest(o_p)[3])
+            worst_in = max(worst_in, n_in)
+        return worst_in, near
+    ARMOUT = 0.0; i0_, n0_ = arms_inside(); found = None
+    for a_ in ([float(RC["arm_out"])] if "arm_out" in RC else list(range(10, 81, 5))):
+        ARMOUT = float(a_); ins_, near_ = arms_inside()
+        if ins_ == 0 and near_ >= 0.012: found = (ARMOUT, near_); break
+    print("ARMS: hanging straight down, %d arm and hand points were inside the body at worst | now held %.0f degrees out from straight down: %d points inside, nearest point %.0f mm clear of the body, through the whole swing of %.0f degrees" % (i0_, ARMOUT, ins_, near_ * 1000, ASW))
 # ---------------- planted feet
 pose(tip); bpy.context.view_layer.update(); MW = rig.matrix_world; RWn = MW.to_quaternion().to_matrix()
 def wp(name): return MW @ rig.pose.bones[name].head
@@ -100,7 +129,7 @@ def plant(t):
         aim(L_["top"], u1); aim(L_["low"], (H + e * dm) - K); pb = rig.pose.bones[L_["end"]]; pb.rotation_mode = 'QUATERNION'; M = pb.matrix.copy(); pb.matrix = Matrix.Translation(M.translation) @ (RWn.inverted() @ L_["RE"]).to_4x4(); bpy.context.view_layer.update()
         if p_ < DUTY: PERR.append((wp(L_["end"]) - E).length)
     if BIPED:          # arms swing against the legs; the chest turns a little against the hips
-        turn("LeftArm", fx=-ASW * math.cos(2 * math.pi * (t + 0.5))); turn("RightArm", fx=-ASW * math.cos(2 * math.pi * t)); turn("Spine", tz=-SWY * 0.8 * math.sin(2 * math.pi * (t + 0.125)))
+        swing_arms(t); turn("Spine", tz=-SWY * 0.8 * math.sin(2 * math.pi * (t + 0.125)))
 tails = sorted([b for b in rig.pose.bones if b.name.startswith("Tail")], key=lambda b: b.name); T = N * CY; rows = []
 for f in range(1, T + 2):
     t = (f - 1) / N; pose(tip, t); plant(t)
