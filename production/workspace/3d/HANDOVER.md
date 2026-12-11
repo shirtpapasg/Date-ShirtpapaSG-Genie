@@ -267,7 +267,7 @@ sorting episode again and again. It seems really boring", "episode 1 to 3 are al
 animals again???". So no Adventure episode sorts, names groups, or asks "is it a fish / bird / insect". Science is a
 tool that removes an obstacle. Textbook coverage belongs to TheOneApp Explained.
 EP4 script v1 (the six shelter rooms) is therefore NOT to be built. Draft replacement outline:
-`ep4_outline/EP4_adventure_outline_DRAFT_v2.md` (+ PDF), waiting for her verdict. The scripts and season plan belong to
+`ep4_outline/EP4_monster_in_the_flood_DRAFT_v3.md` (+ PDF): she called two rescue outlines "way too boring" and chose direction A, a monster in the flood (the crocodile, who turns out to be a mother saving her young). Waiting for her verdict. The scripts and season plan belong to
 the Adventure window; Season 1 EP1 to EP5 all share the sorting plot and need the same rethink there.
 Status of the cast (all built, sized, moving, approved): see `animals/README.md`, `buddies/game/ready/README.md`,
 `people/README.md`.
