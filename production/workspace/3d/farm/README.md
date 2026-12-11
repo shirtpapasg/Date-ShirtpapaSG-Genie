@@ -14,3 +14,5 @@ Files `Hen_v1_eyes.blend`, `Goat_v1_eyes.blend`, blink pictures in `faces/`. She
 stick from the side; they now show their broad side.
 
 Teacher (11 Dec 2026): "Make the hen 1.5 times bigger". `Hen_v3_three_quarter_size.blend` (factor 0.75 of built size, 698 mm to the tail tip) replaces `Hen_v2_half_size.blend`, which is removed.
+
+Teacher (11 Dec 2026): "all approved". Hen (`Hen_v3_three_quarter_size.blend`) and goat (`Goat_v1_eyes.blend`) are APPROVED.

@@ -26,3 +26,5 @@ eyes); sizes are cartoon sizes. The beetle is a seven-spot ladybird; its hind wi
 The spider's two short front "feeding arms" are not legs. Not tested: walking and flying.
 
 Teacher (11 Dec 2026): "both bee and ant 1/3 smaller. Make the hen 1.5 times bigger". Read as two thirds of the third size (factor 0.2222 of built size): `Ant_v3_two_ninths_size.blend` 121 mm high, `Bee_v3_two_ninths_size.blend` 131 mm high. The v2 ant and bee files are removed. Hen: `../farm/Hen_v3_three_quarter_size.blend`, 698 mm to the tail tip. Line-up `Sizes_small_animals_v2.jpg`. Waiting for her OK.
+
+Teacher (11 Dec 2026): "all approved, move on to the snake and crocodile". The six small animals are APPROVED at their current sizes (ant and bee v3, the other four v2).
