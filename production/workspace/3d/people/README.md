@@ -38,3 +38,5 @@ Bare-headed drawings (`views_base/`, sheet `Base_people_bare_headed_views.jpg`),
 
 Credits spent on drawings so far: 27 (13.5 hatted + 13.5 bare-headed). Models (105 credits) not started: I told her I
 would show these drawings first.
+
+Teacher (11 Dec 2026): "yes, go ahead with the 3 models". Submitted once each (35 credits each, meshy_multi_image_to_3d, textured, rigging, t-pose, 30,000 polygons, front + back): older woman 36654ac6-44aa-409b-a696-bd6ddf0305ce, man c3430797-ae8b-4607-9587-9bec5780049f, young woman 5815c2ba-a3cd-4487-8019-361e7b551851. Do NOT submit again.
