@@ -250,3 +250,11 @@ be it animals or humans".
 - **Monster idea (trial, not yet accepted):** `buddies/MONSTER_FORMAT_TRIAL_3_EPISODES.md` and PDF: the cool monster
   is a light projection made by Dr Shortcut ("fear sells"); the real animal stays the victim; one Primary 4 light
   clue and one season clue per episode; reveal in the P5 finale; he helps honestly in P6. Teacher is checking it.
+
+- **Character sizes approved by the teacher (11 Dec 2026, "great. This works").** Table in
+  `buddies/game/ready/README.md`, line-up `buddies/game/ready/Sizes_lineup_v4.jpg`. Buddies and GLITCH 850 to 879 mm,
+  otter mother 1,040, otter pup 498, hen 465, frog 331, fruit bat 719, heron 1,232, monitor lizard 1,751 long,
+  fish / mudskipper / terrapin about 620 to 650 long, sea star 439 across, goat 1,266, Uncle Lim 1,700.
+  Made with `buddies/game/game_resize.py` (one root empty per file; nothing applied). Use the SIZED files in scenes.
+  Still to do: game GLBs at the new sizes; scale the distances in the walk, roll, otter-action and heron-flight
+  scripts; hen and goat still wait for an explicit OK; insects, spider, snake, crocodile, farmers not built.

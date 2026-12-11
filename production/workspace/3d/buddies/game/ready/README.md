@@ -299,3 +299,5 @@ Goat (1,266 mm) and Uncle Lim (1,700 mm) are unchanged. Line-up `Sizes_lineup_v4
 The full-size files (`*_v1_eyes`, `Bat_v2_faced`, `Heron_v2_faced`, `Lizard_v4_...`) stay as the source models;
 the sized files are the ones to place in scenes. Scene scripts written for the old sizes (otter EP4 actions, heron
 storm flight, close-up wing set, GLITCH roll) must be updated to load the sized files and scale their distances.
+
+Teacher on the line-up of twelve at these sizes (11 Dec 2026): "great. This works". THE SIZES ABOVE ARE APPROVED.
