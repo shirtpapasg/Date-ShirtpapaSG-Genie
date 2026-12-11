@@ -1,0 +1,106 @@
+{
+ "episode": "SAU EP25 short2",
+ "title": "Sunglasses: safe to look at the Sun?",
+ "tag": "🌏 TheOneApp, Explored",
+ "outro": 1.6,
+ "kws": [],
+ "gaps": [
+  0.45,
+  0.6
+ ],
+ "segments": [
+  {
+   "id": "q2",
+   "scene": "qcard",
+   "text": "Can you look at the Sun if you wear sunglasses?",
+   "new": true
+  },
+  {
+   "id": "pip1s",
+   "scene": "eyes",
+   "who": "pip",
+   "text": "Never look straight at the Sun. Not even with sunglasses, and never through binoculars!",
+   "sfx": [
+    [
+     "ep03_stamp@-8",
+     "never"
+    ]
+   ],
+   "new_cut": true
+  },
+  {
+   "id": "safe",
+   "scene": "eyes",
+   "text": "Pip's right! Looking at the Sun can hurt your eyes. Sunglasses are not safe for it, and binoculars make it much worse. Scientists use special filters.",
+   "sfx": [
+    [
+     "ding",
+     "right"
+    ],
+    [
+     "ep03_stamp@-6",
+     "sunglasses"
+    ],
+    [
+     "ep03_stamp@-6",
+     "binoculars"
+    ],
+    [
+     "chime@-6",
+     "special"
+    ]
+   ]
+  },
+  {
+   "id": "momo1",
+   "scene": "eyes",
+   "who": "momo",
+   "text": "So how do scientists study the Sun?"
+  },
+  {
+   "id": "us1",
+   "scene": "worldUS",
+   "text": "With spacecraft! In December twenty twenty-four, NASA's Parker Solar Probe, from the USA, flew within about six million kilometres of the Sun's surface, faster than anything people have ever built.",
+   "sfx": [
+    [
+     "whoosh",
+     "spacecraft"
+    ],
+    [
+     "ping",
+     "nasa's"
+    ],
+    [
+     "sun_whoosh@-6",
+     "flew"
+    ],
+    [
+     "ding",
+     "six"
+    ],
+    [
+     "whoosh",
+     "faster"
+    ]
+   ]
+  },
+  {
+   "id": "watch",
+   "scene": "watchS",
+   "text": "Watch the full episode on TheOneApp, Explored.",
+   "hold": 0.2
+  },
+  {
+   "id": "nyk",
+   "scene": "nyk",
+   "excited": true,
+   "text": "Now you know!",
+   "hold": 0.6
+  },
+  {
+   "id": "sub",
+   "scene": "subx",
+   "text": "Grown-ups, click like and subscribe!"
+  }
+ ]
+}

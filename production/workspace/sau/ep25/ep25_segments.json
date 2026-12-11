@@ -1,0 +1,904 @@
+{
+ "episode": "SAU EP25",
+ "title": "Why does the Sun shine? Become an atom inside the Sun!",
+ "tag": "🌏 TheOneApp, Explored · EP 25 · The Sun",
+ "intro": {
+  "goals": [
+   [
+    "☀️",
+    "Become a tiny atom in the Sun",
+    "atom"
+   ],
+   [
+    "🚀",
+    "Ride its energy to Earth",
+    "ride"
+   ],
+   [
+    "🌏",
+    "Singapore, India and the USA",
+    "singapore"
+   ]
+  ]
+ },
+ "next": [
+  "NEXT TIME",
+  "A tiny mosquito can find you,",
+  "even in the dark.",
+  "How does it know where you are?"
+ ],
+ "endChip": "🌏 TheOneApp, Explored · a new episode every week",
+ "close": {
+  "rows": [
+   [
+    "☀️",
+    "Atoms join: fusion",
+    "join",
+    0,
+    "#e85d04"
+   ],
+   [
+    "⚡",
+    "A tiny bit of mass becomes a lot of energy",
+    "mass",
+    0,
+    "#7b2cbf"
+   ],
+   [
+    "🌏",
+    "It warms us, feeds plants, makes electricity",
+    "travels",
+    0,
+    "#2d6a4f"
+   ]
+  ]
+ },
+ "kws": [
+  [
+   "answer",
+   "fusion",
+   "FUSION",
+   "#e85d04"
+  ],
+  [
+   "j1",
+   "hydrogen",
+   "HYDROGEN",
+   "#e63946"
+  ],
+  [
+   "j3",
+   "helium",
+   "HELIUM",
+   "#3a86ff"
+  ],
+  [
+   "j12",
+   "solar",
+   "SOLAR PANEL",
+   "#0077b6"
+  ],
+  [
+   "tb",
+   "primary",
+   "PRIMARY SOURCE OF ENERGY",
+   "#f4a261"
+  ],
+  [
+   "tb",
+   "photosynthesis",
+   "PHOTOSYNTHESIS",
+   "#2d6a4f"
+  ]
+ ],
+ "beds": [
+  [
+   "pad_wonder",
+   "us1",
+   "sg1",
+   -16
+  ],
+  [
+   "pad_wonder",
+   "tb",
+   "tb",
+   -14
+  ]
+ ],
+ "segments": [
+  {
+   "id": "c0",
+   "scene": "coldOpen",
+   "silent": 4.0,
+   "sfx": [
+    [
+     "ep08_birds@-10",
+     0.0
+    ],
+    [
+     "ep05_kids@-16",
+     0.0
+    ],
+    [
+     "footsteps@-6",
+     0.5
+    ],
+    [
+     "whoosh@-10",
+     2.6
+    ],
+    [
+     "pop",
+     3.1
+    ]
+   ]
+  },
+  {
+   "id": "hook",
+   "scene": "coldOpen",
+   "text": "Step into the sunshine in Singapore: warm! That light and heat came all the way from the Sun. So why does the Sun shine? And how does its energy reach you?",
+   "sfx": [
+    [
+     "sun_whoosh@-8",
+     "sunshine"
+    ],
+    [
+     "chime@-6",
+     "warm"
+    ],
+    [
+     "sun_whoosh@-6",
+     "light"
+    ],
+    [
+     "ping",
+     "why"
+    ],
+    [
+     "ping",
+     "how"
+    ]
+   ]
+  },
+  {
+   "id": "basil1",
+   "scene": "coldOpen",
+   "who": "basil",
+   "text": "The Sun's a giant fire, like a barbecue pit!",
+   "sfx": [
+    [
+     "crackle@-14",
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "answer",
+   "scene": "answer",
+   "text": "Not quite, Basil! The Sun isn't burning like a fire. Last time, I asked: what happens to the atoms inside the Sun? They join together! That's called nuclear fusion. In last time's power station, atoms split. In the Sun, they join.",
+   "sfx": [
+    [
+     "ep03_stamp@-4",
+     "quite"
+    ],
+    [
+     "ding",
+     "asked"
+    ],
+    [
+     "sparkle",
+     "join"
+    ],
+    [
+     "reveal@-4",
+     "fusion"
+    ],
+    [
+     "pop",
+     "split"
+    ],
+    [
+     "sparkle",
+     "join#2"
+    ]
+   ]
+  },
+  {
+   "id": "welcome",
+   "scene": "welcome",
+   "text": "Welcome to TheOneApp, Explored! Today, you'll become a tiny atom inside the Sun, ride its energy to Earth, and visit Singapore, India and the USA. Let's go!"
+  },
+  {
+   "id": "ready",
+   "scene": "countdown",
+   "excited": true,
+   "text": "Are you ready? Three! Two! One! Go!"
+  },
+  {
+   "id": "j0",
+   "scene": "povDive",
+   "silent": 3.0,
+   "sfx": [
+    [
+     "sun_whoosh@-6",
+     0.0
+    ],
+    [
+     "space_warp@-4",
+     0.8
+    ],
+    [
+     "deep@-8",
+     1.8
+    ],
+    [
+     "sparkle",
+     2.5
+    ]
+   ]
+  },
+  {
+   "id": "j1",
+   "scene": "povCore",
+   "soft": true,
+   "text": "You're one tiny hydrogen atom, deep in the core of the Sun, our star. It's about fifteen million degrees Celsius here, and you're squeezed on every side!",
+   "sfx": [
+    [
+     "deep@-10",
+     0.0
+    ],
+    [
+     "pop",
+     "hydrogen"
+    ],
+    [
+     "sparkle@-6",
+     "star"
+    ],
+    [
+     "rumble@-10",
+     "fifteen"
+    ],
+    [
+     "squeeze@-8",
+     "squeezed"
+    ]
+   ]
+  },
+  {
+   "id": "j2",
+   "scene": "povCore",
+   "silent": 1.6,
+   "sfx": [
+    [
+     "rumble@-8",
+     0.0
+    ],
+    [
+     "pass_by",
+     0.3
+    ],
+    [
+     "pass_by",
+     0.9
+    ]
+   ]
+  },
+  {
+   "id": "j3",
+   "scene": "povFuse",
+   "soft": true,
+   "text": "Atoms crash together so hard that they join. In a few steps, four hydrogen atoms become one new atom: helium. That's fusion: our extra idea!",
+   "sfx": [
+    [
+     "deep@-12",
+     0.0
+    ],
+    [
+     "pass_by",
+     "crash"
+    ],
+    [
+     "thud@-6",
+     "join"
+    ],
+    [
+     "pop",
+     "four"
+    ],
+    [
+     "thud@-8",
+     "become"
+    ],
+    [
+     "chime@-4",
+     "helium"
+    ],
+    [
+     "sparkle",
+     "extra"
+    ]
+   ]
+  },
+  {
+   "id": "j4",
+   "scene": "povFuse",
+   "silent": 2.0,
+   "sfx": [
+    [
+     "thud@-4",
+     0.1
+    ],
+    [
+     "sun_whoosh@-8",
+     0.3
+    ],
+    [
+     "sparkle@-4",
+     1.1
+    ]
+   ]
+  },
+  {
+   "id": "j5",
+   "scene": "povFuse",
+   "soft": true,
+   "text": "The helium is a tiny bit lighter than the hydrogen that made it. That tiny bit of mass becomes a lot of energy!",
+   "hold": 0.6,
+   "sfx": [
+    [
+     "ep09_tick",
+     "lighter"
+    ],
+    [
+     "ep09_tick",
+     "hydrogen"
+    ],
+    [
+     "sparkle",
+     "mass"
+    ],
+    [
+     "power_up@-8",
+     "energy"
+    ]
+   ]
+  },
+  {
+   "id": "j6",
+   "scene": "povBounce",
+   "soft": true,
+   "text": "You stay in the core. But your energy starts a long trip. Ride along with it!",
+   "sfx": [
+    [
+     "thud@-10",
+     "stay"
+    ],
+    [
+     "sun_whoosh@-6",
+     "energy"
+    ],
+    [
+     "whoosh",
+     "ride"
+    ]
+   ]
+  },
+  {
+   "id": "j7",
+   "scene": "povBounce",
+   "silent": 1.6,
+   "sfx": [
+    [
+     "ep09_plink",
+     0.1
+    ],
+    [
+     "ep09_plink",
+     0.5
+    ],
+    [
+     "ep09_plink",
+     0.9
+    ],
+    [
+     "ep09_plink",
+     1.3
+    ]
+   ]
+  },
+  {
+   "id": "j8",
+   "scene": "povBounce",
+   "soft": true,
+   "text": "You bump and bounce, again and again. Getting out of the Sun takes many thousands of years!",
+   "sfx": [
+    [
+     "ep09_plink",
+     "bump"
+    ],
+    [
+     "ep09_plink",
+     "bounce"
+    ],
+    [
+     "ep09_plink",
+     "again"
+    ],
+    [
+     "ep09_plink",
+     "again#2"
+    ],
+    [
+     "whirr@-10",
+     "getting"
+    ],
+    [
+     "bubble",
+     "thousands"
+    ]
+   ]
+  },
+  {
+   "id": "j9",
+   "scene": "povSpace",
+   "silent": 1.6,
+   "sfx": [
+    [
+     "bubble",
+     0.0
+    ],
+    [
+     "sun_whoosh",
+     0.4
+    ],
+    [
+     "space_warp@-8",
+     0.8
+    ]
+   ]
+  },
+  {
+   "id": "j10",
+   "scene": "povSpace",
+   "soft": true,
+   "text": "At last, you burst out as sunlight. You race across a hundred and fifty million kilometres of space in about eight minutes and twenty seconds!",
+   "hold": 0.4,
+   "sfx": [
+    [
+     "sun_whoosh@-6",
+     "sunlight"
+    ],
+    [
+     "ep09_tick",
+     "race"
+    ],
+    [
+     "ep09_tick",
+     "fifty"
+    ],
+    [
+     "ep09_tick",
+     "space"
+    ],
+    [
+     "ep09_tick",
+     "eight"
+    ],
+    [
+     "ding",
+     "twenty"
+    ]
+   ]
+  },
+  {
+   "id": "j11",
+   "scene": "povEarth",
+   "silent": 1.6,
+   "sfx": [
+    [
+     "wind@-8",
+     0.0
+    ],
+    [
+     "ep08_birds@-10",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "j12",
+   "scene": "povEarth",
+   "soft": true,
+   "text": "You land in Singapore. You warm the land and the sea. A leaf catches you to make food. A solar panel turns you into electricity!",
+   "sfx": [
+    [
+     "ep08_birds@-12",
+     0.0
+    ],
+    [
+     "sea_wash@-10",
+     "warm"
+    ],
+    [
+     "ep05_leaf",
+     "leaf"
+    ],
+    [
+     "panel_hit@-4",
+     "solar"
+    ],
+    [
+     "cable_zip@-6",
+     "electricity"
+    ],
+    [
+     "lamp_click",
+     "electricity+0.6"
+    ]
+   ]
+  },
+  {
+   "id": "j13",
+   "scene": "povPop",
+   "silent": 1.6,
+   "sfx": [
+    [
+     "space_warp@-8",
+     0.0
+    ],
+    [
+     "pop",
+     0.6
+    ],
+    [
+     "ep08_birds@-12",
+     0.7
+    ],
+    [
+     "ep05_kids@-18",
+     0.8
+    ]
+   ]
+  },
+  {
+   "id": "basil2",
+   "scene": "playground",
+   "who": "basil",
+   "text": "Cool! Let's look at the Sun through my binoculars!",
+   "sfx": [
+    [
+     "ep03_clink@-6",
+     0.4
+    ]
+   ]
+  },
+  {
+   "id": "pip1",
+   "scene": "playground",
+   "who": "pip",
+   "text": "No, Basil! Never look straight at the Sun. Not even with sunglasses, and never through binoculars!",
+   "sfx": [
+    [
+     "ep09_slap@-10",
+     0.25
+    ],
+    [
+     "ep03_stamp@-8",
+     "never"
+    ]
+   ]
+  },
+  {
+   "id": "safe",
+   "scene": "eyes",
+   "text": "Pip's right! Looking at the Sun can hurt your eyes. Sunglasses are not safe for it, and binoculars make it much worse. Scientists use special filters.",
+   "sfx": [
+    [
+     "ding",
+     "right"
+    ],
+    [
+     "ep03_stamp@-6",
+     "sunglasses"
+    ],
+    [
+     "ep03_stamp@-6",
+     "binoculars"
+    ],
+    [
+     "chime@-6",
+     "special"
+    ]
+   ]
+  },
+  {
+   "id": "momo1",
+   "scene": "eyes",
+   "who": "momo",
+   "text": "So how do scientists study the Sun?"
+  },
+  {
+   "id": "us1",
+   "scene": "worldUS",
+   "text": "With spacecraft! In December twenty twenty-four, NASA's Parker Solar Probe, from the USA, flew within about six million kilometres of the Sun's surface, faster than anything people have ever built.",
+   "sfx": [
+    [
+     "whoosh",
+     "spacecraft"
+    ],
+    [
+     "ping",
+     "nasa's"
+    ],
+    [
+     "sun_whoosh@-6",
+     "flew"
+    ],
+    [
+     "ding",
+     "six"
+    ],
+    [
+     "whoosh",
+     "faster"
+    ]
+   ]
+  },
+  {
+   "id": "in1",
+   "scene": "worldIN",
+   "text": "In India, ISRO's Aditya L1 watches the Sun all day, every day, from about one point five million kilometres from Earth. In August twenty twenty-six, ISRO said it spotted tiny bright spots that appear hours before big bursts on the Sun. Warnings like these could help keep satellites safe.",
+   "sfx": [
+    [
+     "whoosh",
+     "india"
+    ],
+    [
+     "ping",
+     "isro's"
+    ],
+    [
+     "ep09_tick",
+     "day"
+    ],
+    [
+     "ep09_tick",
+     "day#2"
+    ],
+    [
+     "ding",
+     "earth"
+    ],
+    [
+     "sparkle",
+     "tiny"
+    ],
+    [
+     "sun_whoosh@-8",
+     "bursts"
+    ],
+    [
+     "chime@-6",
+     "safe"
+    ]
+   ]
+  },
+  {
+   "id": "sg1",
+   "scene": "worldSG",
+   "text": "And in Singapore, since twenty twenty-one, solar panels have floated on Tengeh Reservoir, over an area about the size of forty-five football fields: enough for about sixteen thousand four-room HDB flats.",
+   "sfx": [
+    [
+     "whoosh",
+     "singapore"
+    ],
+    [
+     "ping",
+     "tengeh"
+    ],
+    [
+     "panel_hit@-6",
+     "floated"
+    ],
+    [
+     "ding",
+     "forty-five"
+    ],
+    [
+     "power_up@-8",
+     "sixteen"
+    ]
+   ]
+  },
+  {
+   "id": "momo2",
+   "scene": "turn",
+   "who": "momo",
+   "text": "So the sunshine on my face right now: how old is it?",
+   "sfx": [
+    [
+     "ep08_birds@-14",
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "turn",
+   "scene": "turn",
+   "text": "It left the Sun's surface about eight minutes ago. But its energy was made deep in the core, by atoms joining, many thousands of years ago!",
+   "hold": 0.8,
+   "sfx": [
+    [
+     "sun_whoosh@-8",
+     "left"
+    ],
+    [
+     "ding",
+     "eight"
+    ],
+    [
+     "riser@-12",
+     "but"
+    ],
+    [
+     "thud@-6",
+     "core"
+    ],
+    [
+     "stinger@-6",
+     "thousands"
+    ]
+   ]
+  },
+  {
+   "id": "tb",
+   "scene": "recap",
+   "text": "Textbook links! In Primary Six, you learn that the Sun provides the Earth with heat and light. It is our primary source of energy. Plants use light to make food by photosynthesis. A solar panel changes light energy into electrical energy.",
+   "hold": 0.3,
+   "sfx": [
+    [
+     "ding",
+     "six"
+    ],
+    [
+     "pop",
+     "heat"
+    ],
+    [
+     "pop",
+     "light"
+    ],
+    [
+     "sparkle",
+     "primary#2"
+    ],
+    [
+     "ep05_leaf",
+     "plants"
+    ],
+    [
+     "panel_hit@-6",
+     "solar"
+    ],
+    [
+     "pop",
+     "electrical"
+    ]
+   ]
+  },
+  {
+   "id": "try",
+   "scene": "try",
+   "text": "Try this, with a grown-up! Fill two same cups with the same amount of water. Wrap one in a dark cloth, one in a white cloth. Leave both in the morning sun for half an hour, while you wait in the shade. Which water is warmer? Only the colour changed: a fair test! That's why light-coloured clothes help on a hot day. And from eleven to three, find some shade!",
+   "hold": 0.4,
+   "sfx": [
+    [
+     "pop",
+     "fill"
+    ],
+    [
+     "bubble",
+     "water"
+    ],
+    [
+     "pop",
+     "dark"
+    ],
+    [
+     "pop",
+     "white"
+    ],
+    [
+     "ep08_birds@-12",
+     "morning"
+    ],
+    [
+     "ep09_tick",
+     "half"
+    ],
+    [
+     "ep09_tick",
+     "hour"
+    ],
+    [
+     "ding",
+     "warmer"
+    ],
+    [
+     "chime@-6",
+     "fair"
+    ],
+    [
+     "pop",
+     "shade#2"
+    ]
+   ]
+  },
+  {
+   "id": "think",
+   "scene": "think",
+   "text": "Think about it! A tiny mosquito can find you, even in the dark. How does it know where you are? Answer next time!",
+   "hold": 0.4,
+   "sfx": [
+    [
+     "chime",
+     0.2
+    ],
+    [
+     "ep09_wings@-14",
+     "mosquito"
+    ],
+    [
+     "ping",
+     "dark"
+    ],
+    [
+     "sparkle",
+     "know"
+    ]
+   ]
+  },
+  {
+   "id": "close",
+   "scene": "close",
+   "text": "So remember. Deep in the Sun, tiny atoms join: fusion. A tiny bit of mass becomes a lot of energy. It travels here to warm us, feed plants and make electricity. Just never look straight at it!",
+   "hold": 0.4,
+   "sfx": [
+    [
+     "ding",
+     "remember"
+    ],
+    [
+     "pop",
+     "join"
+    ],
+    [
+     "pop",
+     "mass"
+    ],
+    [
+     "pop",
+     "travels"
+    ],
+    [
+     "ep03_stamp@-8",
+     "never"
+    ]
+   ]
+  },
+  {
+   "id": "nyk",
+   "scene": "nyk",
+   "excited": true,
+   "text": "Now you know!",
+   "hold": 1.4
+  },
+  {
+   "id": "sub",
+   "scene": "subx",
+   "text": "Grown-ups, if you liked this, click like and subscribe for more science from your world!"
+  }
+ ],
+ "outro": 4.2
+}
