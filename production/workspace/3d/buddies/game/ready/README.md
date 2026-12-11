@@ -232,3 +232,20 @@ front + back T-pose pictures from `lim_standing_trousers.jpg` and `lim_ride_back
 with skeleton (35), then poses, bicycle and cycling made here (no ready-made cycling action in the library; only
 "bicycle_crunch"). Helmet, glasses and painted face kept on the model; blink added over the eyes afterwards.
 NOTHING SPENT: the question "Shall I spend 3 credits ..." is unanswered. Balance 830.5.
+
+## Buddies a quarter of their size (11 Dec 2026)
+
+Teacher: "pip, basil and momo are too big. Make Pip and the other buddies 4 times smaller."
+`../game_resize.py IN.blend OUT.blend NAME FACTOR` places everything in the file under one empty `NAME_Root` and
+scales that empty (0.25). Nothing is applied, so skin, skeleton, weights and face stickers are untouched and the
+change is undone by setting the root's scale to 1.
+| Buddy | Before | Now | File |
+|---|---|---|---|
+| Pip | 1,757 mm | 439 mm | `../Pip_game_v11_quarter_size.blend` |
+| Momo | 1,700 mm | 425 mm | `../Momo_game_v13_quarter_size.blend` |
+| Basil | 1,700 mm | 425 mm | `../Basil_game_v7_quarter_size.blend` |
+Size line-up `Buddies_quarter_size_lineup.jpg` (`../game_size_lineup.py`).
+NOT done yet: the three `*_game_ready.glb` game files are still full size; the walk tools use distances in metres
+(hop heights and so on) and must be scaled by the same factor before the small buddies walk.
+Open question put to the teacher: the animals built here and GLITCH were sized against the old buddies, so they now
+look too big (the otter mother is as tall as Uncle Lim, the frog as big as Pip).
