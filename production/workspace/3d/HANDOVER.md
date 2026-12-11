@@ -280,3 +280,7 @@ unnamed Salesman (lightning-bolt badge) whose QUICKDRAIN pipe floods the farms a
 needs her OK (and a model of him) because the Adventure season plan has no Dr Shortcut in Season 1. Checked: estuarine
 crocodile mothers carry hatchlings to water in the mouth, and flooded nests kill the eggs (Australian Museum,
 Queensland government). Open science caveat told to her: Singapore nights are warm, so "cold and slow" is exaggerated.
+
+## EP5 outline DRAFT v1 (11 Dec 2026)
+
+`ep5_outline/EP5_ghost_of_camp_pulau_OUTLINE_DRAFT_v1.md` and PDF: "The Ghost of Camp Pulau" (fungi and bacteria, no sorting, the Salesman's fan spreads spores). A proposal awaiting the teacher; the Adventure plan files are untouched.
