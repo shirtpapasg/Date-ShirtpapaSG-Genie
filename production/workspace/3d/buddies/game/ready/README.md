@@ -390,3 +390,5 @@ and head over the walk. Re-tuned with BOTH figures measured:
   His body shape limits his bounce: hop 0.09 with rock 10 cannot both plant and clear the ground.
 - Momo: crouch 0.26, 13 frames per cycle (0.54 s): planted 0.0 mm, trunk 82 to 136 mm above the ground.
 RULE: every four-legged walk is checked for planting AND belly height before it is shown.
+
+Check clip v2 (heads lifted, more bounce, Basil arms out; side view, single file): 96 of 96 frames, 4.0 s, 960x540 at 24, no frozen stretch, all four blink. Sheets `walks/Buddies_planted_walks_v2_frames.jpg`, `walks/Basil_arms_out_close_up.jpg`. Sent to the teacher; waiting for her verdict.
