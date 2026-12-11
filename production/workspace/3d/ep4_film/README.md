@@ -11,3 +11,10 @@ ready in the morning 8am". Told to her: by 8 a.m. this is a first cut, not the f
 - Not in this cut: voices, talking mouths, 60 pictures a second, full 1920x1080 sharpness, hand-set acting.
 - Needs the planted-walk buddy files in /home/user/render_scratch/move (made by `game_planted_walk.py` then
   `game_resize.py ... 0.5`); env MOVE points elsewhere.
+
+## First cut delivered (12 Dec 2026, 4:57 a.m. SGT)
+
+Rendered in three bounded runs (shots 0 to 54, 55 to 87, 88 to 115) because of the 2-hour limit on a background run.
+3,474 rendered pictures plus 42 card pictures = 3,516, none missing. Measured: 1920x1080, 60 fps, 35,160 frames,
+586.0 s (9:46), no frozen stretch of 1.5 s or longer. Silent. The mp4 (424 MB) is not committed.
+Below standard, and said so to the teacher: 6 pictures a second, 960x540 enlarged, no voices, no talking mouths.
