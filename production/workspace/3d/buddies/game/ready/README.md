@@ -343,3 +343,27 @@ Basil 69,159: 100.0% the same), the open eyes were removed, and the teacher's ow
 and 3 of the same sheet, same places) were laid in. Eyebrows, mouth and nostrils are kept. Basil's closed-eye cell has
 no eyebrows (they are drawn with his eyes on his sheet), so his eyebrows vanish for the two closed frames.
 All four moving characters can now blink (half, closed, closed, half).
+
+### Walks rebuilt with planted feet (11 Dec 2026)
+
+Teacher: "yes, rebuild the walks with planted feet", and "impress me. Use the same style as magic school bus" (read as
+the lively, bouncy FEEL of the movement; her own characters unchanged). Tool `../game_planted_walk.py BUDDY.blend
+RECIPE.json OUT.blend`, recipes `walks/Pip_planted_recipe.json`, `walks/Momo_planted_recipe.json`,
+`walks/Basil_planted_recipe.json`. Each paw has a place that moves back at exactly the travelling speed while it is on
+the ground; each leg is bent (two-bone reach) to hold the paw there; the paw keeps its flat stance angle. Stride and
+step rate come from the speed and the measured reach of the legs. The action's facts are stored on the skeleton
+(`rig["walk"]`), and `../game_move_clip.py` reads the speed from there.
+
+| Buddy | Action | Step cycle | On the ground | Stride there (full size) | Ankle or wrist off its place |
+|---|---|---|---|---|---|
+| Pip | Pip_Bound_Planted (bound, hop 0.05, rock 6, crouch 0.30) | 14 frames, 0.58 s | 42% | 196 mm | 0.0 mm |
+| Momo | Momo_Cat_Walk_Planted (bounce 0.025, crouch 0.30) | 19 frames, 0.79 s | 62% | 393 mm | 0.0 mm |
+| Basil | Basil_Waddle_Planted (upright, arm swing 28, bounce 0.03) | 19 frames, 0.79 s | 60% | 380 mm | 0.0 mm |
+
+Speed 0.80 m per second at full size = 0.40 at the approved half size, the same as GLITCH's roll (0.42).
+Skin check at half size: front paws move back 16.7 mm per frame against 16.7 wanted; slip under 1 mm per frame.
+Faults fixed on the way: straight legs on four paws had 2 mm of reach (crouch added); Pip's first bound took 1.0 s.
+Check clip (side view, single file, travelling camera, 0.5 m ground tiles, all four blink): 96 of 96 frames, 4.0 s,
+960x540 at 24, no frozen stretch; sheet `walks/Buddies_planted_walks_frames.jpg`. `SINGLE_FILE=1` in the clip tool.
+Seen in the frames: Momo and Pip run low and nose-down (the crouch); the old swung walks are superseded. Waiting for
+the teacher's verdict. Sized walk files are made on demand (walk on the full-size file, then `../game_resize.py` 0.5).
