@@ -284,3 +284,7 @@ Queensland government). Open science caveat told to her: Singapore nights are wa
 ## EP5 outline DRAFT v1 (11 Dec 2026)
 
 `ep5_outline/EP5_ghost_of_camp_pulau_OUTLINE_DRAFT_v1.md` and PDF: "The Ghost of Camp Pulau" (fungi and bacteria, no sorting, the Salesman's fan spreads spores). A proposal awaiting the teacher; the Adventure plan files are untouched.
+
+## EP4 script APPROVED, v2 (11 Dec 2026)
+
+Teacher: "EP4 script is good. Can the salesman be the undercover for Dr Shortcut, trying to find out more about the pet buddies". `ep4_outline/EP4_monster_in_the_flood_SCRIPT_v2.md` adds his camera, notebook and the closing reveal from behind. Scenes may now be built from v2. The Salesman still needs drawings and a model (credits: ask first).
