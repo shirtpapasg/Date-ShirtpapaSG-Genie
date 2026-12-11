@@ -382,3 +382,11 @@ point outwards at a higher angle then swing the arms".
   Basil: 60 degrees out from straight down, 0 points inside, 24 mm clear, swing 38 degrees. Recipe value `arm_out`
   fixes the angle by hand if wanted.
 RULE (already recorded for folded arms): every pose or action with arms near the body is measured this way.
+
+FAULT FOUND before sending the bouncier clip: Pip's trunk dipped 39 mm into the ground (full size) at the bottom of his
+hop; Momo's belly came within 46 mm. New check `../game_belly_check.py FILE.blend` prints the lowest point of the trunk
+and head over the walk. Re-tuned with BOTH figures measured:
+- Pip: crouch 0.30, hop 0.05, rock 4, 12 frames per bound (0.50 s): planted 0.0 mm, trunk 18 to 76 mm above the ground.
+  His body shape limits his bounce: hop 0.09 with rock 10 cannot both plant and clear the ground.
+- Momo: crouch 0.26, 13 frames per cycle (0.54 s): planted 0.0 mm, trunk 82 to 136 mm above the ground.
+RULE: every four-legged walk is checked for planting AND belly height before it is shown.
