@@ -28,17 +28,21 @@ for nm, path, key, lane, travel, faces in specs:
     PG = {"left hind": ("LeftFoot", "LeftToeBase"), "right hind": ("RightFoot", "RightToeBase"), "left front": ("LeftHand",), "right front": ("RightHand",)}; PG = {k: np.isin(top, g) for k, g in PG.items() if np.isin(top, g).any()}; FP = {k: np.zeros((N + 1, 2)) for k in PG}
     for k in range(N + 1):
         scn.frame_set(f0 + k); bpy.context.view_layer.update(); cache.append({pb.name: pb.matrix_basis.copy() for pb in rig.pose.bones})
-        if not travel:          # each paw's lowest skin point: how far along and how high
+        if True:          # each paw's lowest skin point: how far along and how high
             dg = bpy.context.evaluated_depsgraph_get(); ev = body.evaluated_get(dg); m = ev.to_mesh(); Vv = np.array([(ev.matrix_world @ v.co)[:] for v in m.vertices]); ev.to_mesh_clear()
             for q, msk in PG.items(): Q = Vv[msk]; lo = Q[Q[:, 2] <= Q[:, 2].min() + 0.005]; FP[q][k] = (lo[:, 1].mean(), Q[:, 2].min())
     rig.animation_data_clear(); rates = {}; st = np.zeros(0)
-    if not travel:
+    if True:
         for q in PG:
             z = FP[q][:N, 1]; dy = np.diff(FP[q][:, 0])
             if z.min() > 0.03: continue                                              # this paw never reaches the ground (hands in an upright walk)
-            low = z <= z.min() + 0.25 * (z.max() - z.min()); rates[q] = (float(dy[low].sum() / max(1, low.sum())), dy[low])          # backward step per frame while it is on the ground (the character faces -y)
-    meas = max((r[0] for r in rates.values()), default=0.0); st = max(rates.values(), key=lambda r: r[0])[1] if rates else st
+            low = z <= z.min() + float(os.environ.get("LOW_SHARE", 0.25)) * (z.max() - z.min()); low[:-1] &= low[1:]; low[1:] &= low[:-1];          # on the ground now, just before and just after
+            rates[q] = (float(dy[low].sum() / max(1, low.sum())), dy[low])          # backward step per frame while it is on the ground (the character faces -y)
+    meas = max((r[0] for r in rates.values()), default=0.0); st = np.concatenate([r[1] for r in rates.values()]) if rates else st
     if rates: print("%s paws on the ground move back by (mm per frame): " % nm + ", ".join("%s %+.1f" % (q, r[0] * 1000) for q, r in rates.items()))
+    root = next((o for o in dt.objects if o is not None and o.name.endswith("_Root")), None)
+    if not travel and "walk" in rig.keys():          # a planted walk carries its own speed (at full size); the root's scale makes it the speed at the approved size
+        travel = str(json.loads(rig["walk"])["speed_full_size_m_s"] * (root.scale.x if root else 1.0) * N / 24)
     spd = float(travel) / N if travel else meas; slip = float(np.abs(st - spd).mean()) if len(st) else 0.0
     print("%s: action %s, %d frames per loop (%.2f s) | frames followed %d of %d | measured ground speed %.1f mm per frame = %.2f m per second | travel per loop %.0f mm | used %.1f mm per frame%s | mean foot slip %.1f mm per frame" % (nm, act.name, N, N / 24, len(st), N, meas * 1000, meas * 24, spd * N * 1000, spd * 1000, " (given)" if travel else "", slip * 1000))
     tx = next((nd for o in dt.objects if o is not None and o.type == 'MESH' for m in o.data.materials if m and m.node_tree for nd in m.node_tree.nodes if nd.name == "FaceSticker"), None); pics = None

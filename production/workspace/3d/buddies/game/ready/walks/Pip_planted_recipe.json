@@ -1,0 +1,1 @@
+{"name": "Pip_Bound_Planted", "gait": "bound", "speed": 0.8, "duty": 0.42, "step_height": 0.1, "hop": 0.05, "rock": 6, "sway": 0, "nod": 3, "tail_sway": 5, "tail_lift": 60, "tail_push": 0.18, "feet_out": 10, "crouch": 0.3, "frames": 14}

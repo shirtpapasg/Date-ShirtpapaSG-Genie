@@ -330,3 +330,5 @@ tenth and a quarter of the front paws), so they still slide; (2) all three walks
 0.19 m per second, against GLITCH's 0.42; they need longer strides to travel; (3) the limbs are swung by angle, not
 planted, so some slip is built in. A proper cure is to plant the feet (inverse kinematics) and set the stride from the
 wanted speed. Momo and Basil have no blink pictures yet.
+
+Teacher (11 Dec 2026): "yes, rebuild the walks with planted feet"; then blink pictures for Momo and Basil; then the otters, the heron and the newer animals ("Yes").
