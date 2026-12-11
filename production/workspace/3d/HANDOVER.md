@@ -242,3 +242,11 @@ be it animals or humans".
   changing faces and blink, actions. Higgsfield stays for characters that need painted fur, and always asks first.
 - Adventure EP4 "The Kranji Flood Rescue": all speaking characters are ready; its script (v1) and the rain hoods
   still wait for the teacher's OK.
+
+- **Free route for EP4 animals (11 Dec 2026).** Built here from shapes, faceless, with a skeleton: otter pup and
+  mother (approved, with EP4 actions), grey heron (approved, storm flight and close-up wing set), fruit bat
+  (approved), monitor lizard (eye stickers only). Teacher's rule for the animals still to build: "Just put the eyes
+  will do" (eye stickers only, no mouth or eyebrow stickers). Folders `otter/`, `heron/`, `bat/`, `lizard/`.
+- **Monster idea (trial, not yet accepted):** `buddies/MONSTER_FORMAT_TRIAL_3_EPISODES.md` and PDF: the cool monster
+  is a light projection made by Dr Shortcut ("fear sells"); the real animal stays the victim; one Primary 4 light
+  clue and one season clue per episode; reveal in the P5 finale; he helps honestly in P6. Teacher is checking it.

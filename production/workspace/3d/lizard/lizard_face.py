@@ -72,7 +72,12 @@ def enlarge(im):
 EL = {e: enlarge(eye_layer(e)) for e in EYES}; BL = {b: enlarge(brow_layer(b)) for b in BROWS}; ML = {m: mouth_layer(m) for m in MOUTHS}
 for k_, d_ in (("eyes", EL), ("brow", BL), ("mouth", ML)):
     for n_, im in d_.items(): im.save(f"{OUT}/faces/Lizard_{k_}_{n_}.png")
-def compose(e="open", m="smile", b_="neutral"): c = Image.new("RGBA", (PW, PH), (0, 0, 0, 0)); c.alpha_composite(ML[m]); c.alpha_composite(BL[b_]); c.alpha_composite(EL[e]); return c
+PARTS = os.environ.get("PARTS", "eyes").split(",")          # the teacher: "the mouth is not drawn properly ... Just put the eyes will do": eye stickers only by default
+def compose(e="open", m="smile", b_="neutral"):
+    c = Image.new("RGBA", (PW, PH), (0, 0, 0, 0))
+    if "mouth" in PARTS: c.alpha_composite(ML[m])
+    if "brows" in PARTS: c.alpha_composite(BL[b_])
+    c.alpha_composite(EL[e]); return c
 def put(im): face.pixels.foreach_set((np.asarray(im).astype(np.float32)[::-1] / 255).ravel()); face.update()
 for e in ("open", "half", "closed"): compose(e).save(f"{OUT}/faces/Lizard_face_{e}.png")
 for o in list(bpy.data.objects):
@@ -85,8 +90,9 @@ def shot(ang, name, el=0.12):
     t = Vector((0, -0.98, 0.42)) * K; a = math.radians(ang); cam.location = t + Vector((math.sin(a), -math.cos(a), el)) * 3.0 * K; cam.rotation_euler = (t - cam.location).to_track_quat('-Z', 'Y').to_euler(); scn.render.filepath = os.path.join(OUT, name); bpy.ops.render.render(write_still=True)
 put(Image.new("RGBA", (PW, PH), (0, 0, 0, 0))); shot(48, "blank.png")
 for e in EYES: put(compose(e)); shot(48, f"eyes_{e}.png")
-for b_ in BROWS: put(compose("open", "smile", b_)); shot(48, f"brow_{b_}.png")
-for m in MOUTHS: put(compose("open", m)); shot(48, f"mouth_{m}.png")
-for nm, (e, m, b_) in {"cold_and_slow": ("sleepy_cold", "flat", "sad"), "warm_and_happy": ("happy", "smile", "raised"), "startled": ("surprised", "open", "raised"), "cross": ("open", "flat", "cross")}.items(): put(compose(e, m, b_)); shot(48, f"combo_{nm}.png")
+if "brows" in PARTS:
+    for b_ in BROWS: put(compose("open", "smile", b_)); shot(48, f"brow_{b_}.png")
+if "mouth" in PARTS:
+    for m in MOUTHS: put(compose("open", m)); shot(48, f"mouth_{m}.png")
 put(compose()); shot(0, "open_front.png", 0.25); shot(-48, "open_other_side.png"); shot(90, "open_side.png"); face.pack(); body["face_stickers"] = json.dumps({"eyes": EYES, "brows": BROWS, "mouths": MOUTHS, "PW": PW, "PH": PH})
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, "Lizard_faced.blend"), compress=True); print("DONE")
