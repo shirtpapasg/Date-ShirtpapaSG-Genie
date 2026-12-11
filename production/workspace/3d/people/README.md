@@ -40,3 +40,24 @@ Credits spent on drawings so far: 27 (13.5 hatted + 13.5 bare-headed). Models (1
 would show these drawings first.
 
 Teacher (11 Dec 2026): "yes, go ahead with the 3 models". Submitted once each (35 credits each, meshy_multi_image_to_3d, textured, rigging, t-pose, 30,000 polygons, front + back): older woman 36654ac6-44aa-409b-a696-bd6ddf0305ce, man c3430797-ae8b-4607-9587-9bec5780049f, young woman 5815c2ba-a3cd-4487-8019-361e7b551851. Do NOT submit again.
+
+## Models arrived and measured (11 Dec 2026)
+
+`models/OlderWoman_raw.glb`, `Man_raw.glb`, `YoungWoman_raw.glb` (as delivered) and `*_base_v1.blend` (imported by
+`../lim/lim_import.py`). Each: 1 piece, 30,000 triangles, 0 open edges, 0 faulty edges, 1,700 mm tall, 24 standard
+bones (same names as Uncle Lim and the buddies), one skin picture 2048 x 2048, front is -y. The `Icosphere` object is
+only a bone display shape.
+
+Pose test (`../lim/lim_pose_test.py -- IN OUTDIR poses`), share of skin edges stretched over 1.5 times:
+
+| Pose | Older woman | Man | Young woman |
+|---|---|---|---|
+| stand | 0.2% | 0.1% | 0.2% |
+| raise hand | 0.2% | 0.2% | 0.2% |
+| fold arms | 0.1% | 0.0% | 0.2% |
+| turn head | 0.8% | 0.4% | 0.7% |
+| run pose | 0.4% | 2.0% | 0.5% |
+
+Sheets `Base_people_models_views.jpg`, `Base_people_pose_tests.jpg`. Shown to the teacher; waiting for her verdict.
+Not done: sticker faces, hats and boots for EP4 (straw hat, red cap, green cap, belt, rubber boots), recolour tool,
+heights (all three are 1,700 mm like Uncle Lim), actions.
