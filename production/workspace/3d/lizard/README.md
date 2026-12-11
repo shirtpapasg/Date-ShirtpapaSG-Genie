@@ -16,3 +16,5 @@ Teacher: "fruit bat approved, move on to the monitor lizard". Built faceless wit
   Blink set `faces/Lizard_face_open/half/closed.png`.
 - Files: `Lizard_v2_faced.blend`; pictures `Monitor_lizard_built_here.jpg`, `Monitor_lizard_face_expressions.jpg`.
   NOT approved yet. Still to do: pose test (walk step, basking flat, tongue flick, tail swish).
+
+Eyebrow fix: the eyebrows fall on the top of the head beside the eye, which the first projection left out (faces whose normal was under 0.15 along the projection). The projection now tilts further upwards (0.55) and takes faces down to -0.10.
