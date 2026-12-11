@@ -13,8 +13,9 @@ def load(path):
     for o in dt.objects:
         if o and o.type not in ('CAMERA', 'LIGHT'): scn.collection.objects.link(o)
     rig = next(o for o in dt.objects if o and o.type == 'ARMATURE'); body = next(o for o in dt.objects if o and o.name.split(".")[0].endswith("_Body")); rig.hide_render = True
-    tx = next(nd for m in body.data.materials if m and m.use_nodes for nd in m.node_tree.nodes if nd.name == "FaceSticker"); return rig, body, tx.image
-PUP = load(pupf); MUM = load(mumf)
+    tx = next(nd for m in body.data.materials if m and m.use_nodes for nd in m.node_tree.nodes if nd.name == "FaceSticker"); root = next((o for o in dt.objects if o and o.name.split(".")[0].endswith("_Root")), None); SC[rig] = root.scale.x if root else 1.0; return rig, body, tx.image
+SC = {}; PUP = load(pupf); MUM = load(mumf); SP, SM = SC[PUP[0]], SC[MUM[0]]          # the approved sizes are set by a root object's scale: every distance below is multiplied by it
+print("SIZES: pup scale %.3f, mother scale %.3f" % (SP, SM))
 def upd(): bpy.context.view_layer.update()
 def aim(rig, name, d):
     MW = rig.matrix_world; MWi = MW.inverted(); pb = rig.pose.bones[name]; pb.rotation_mode = 'QUATERNION'; M = pb.matrix.copy(); cur = (MW.to_3x3() @ (M.to_3x3() @ Vector((0, 1, 0)))).normalized(); q = cur.rotation_difference(Vector(d).normalized())
@@ -25,7 +26,7 @@ def turn(rig, name, fx=0, ry=0, tz=0):
 def reset(rig):
     for pb in rig.pose.bones: pb.matrix_basis = Matrix.Identity(4)
     upd()
-def place(rig, loc, rot=(0, 0, 0)): rig.location = loc; rig.rotation_euler = Euler([math.radians(a) for a in rot]); upd()
+def place(rig, loc, rot=(0, 0, 0)): rig.location = Vector(loc) / SC[rig]; rig.rotation_euler = Euler([math.radians(a) for a in rot]); upd()
 cache = {}
 def face(who, e="open", m="smile", b="neutral"):
     name = "OtterPup" if who is PUP else "OtterMum"; key = (name, e, m, b)
@@ -51,36 +52,57 @@ for f in only:
     reset(PUP[0]); reset(MUM[0]); pr, mr = PUP[0], MUM[0]
     if f < 60:                                               # A: the pup on the floating log
         g = f; ground.location = (0, 0, -5); water.location = (0, 0, 0); bob = 0.03 * math.sin(g / 60 * 4 * math.pi); roll = 4 * math.sin(g / 60 * 2 * math.pi); drift = -0.25 + 0.5 * g / 60
-        log.location = (0, drift, 0.07 + bob); log.rotation_euler = (math.radians(90), math.radians(roll), 0); place(mr, FAR)
-        place(pr, (0.02 * math.sin(g * 2.3), drift + 0.34, 0.40 + bob), (78, roll + 1.5 * math.sin(g * 2.6), 0))          # lying along the log, belly down, shivering
+        log.scale = (SP, SP, SP); log.location = Vector((0, drift, 0.07 + bob)) * SP; log.rotation_euler = (math.radians(90), math.radians(roll), 0); place(mr, FAR)
+        place(pr, Vector((0.02 * math.sin(g * 2.3), drift + 0.34, 0.40 + bob)) * SP, (78, roll + 1.5 * math.sin(g * 2.6), 0))          # lying along the log, belly down, shivering
         for n, s in (("Left", 1), ("Right", -1)):
             aim(pr, n + "Arm", (s * 0.75, -0.15, -0.65)); aim(pr, n + "ForeArm", (s * 0.15, -0.2, -1)); aim(pr, n + "Hand", (-s * 0.6, 0, -0.8))
             aim(pr, n + "UpLeg", (s * 0.8, 0.25, -0.55)); aim(pr, n + "Leg", (s * 0.15, 0.4, -0.9))
         turn(pr, "neck", fx=-28); turn(pr, "Head", fx=-40 + 4 * math.sin(g * 0.5), tz=12 * math.sin(g / 60 * 2 * math.pi))                  # head lifted, looking about for help
         for i, a in enumerate((-48, -20, -8, 0, 0)): turn(pr, "Tail%d" % (i + 1), fx=a, tz=6 * math.sin(g * 0.4 + i))
-        face(PUP, blink(g, 40, "teary"), "open_small" if 14 <= g < 30 and (g // 3) % 2 == 0 else "sad", "sad"); look((2.3, drift - 3.1, 1.25), (0, drift, 0.42))
+        face(PUP, blink(g, 40, "teary"), "open_small" if 14 <= g < 30 and (g // 3) % 2 == 0 else "sad", "sad"); look(Vector((2.3, drift - 3.1, 1.25)) * SP, Vector((0, drift, 0.42)) * SP)
     elif f < 120:                                            # B: the mother calls from the bank
         g = f - 60; ground.location = (0, 0, 0); water.location = (0, 0, -5); log.location = FAR; place(pr, FAR); call = 0.5 + 0.5 * math.sin(g / 60 * 6 * math.pi)
-        place(mr, (0, 0, 0.012 * call)); turn(mr, "Spine02", fx=6 + 5 * call); turn(mr, "Spine", fx=4)
+        place(mr, (0, 0, 0.012 * call * SM)); turn(mr, "Spine02", fx=6 + 5 * call); turn(mr, "Spine", fx=4)
         for n, s in (("Left", 1), ("Right", -1)): aim(mr, n + "Arm", (s * 0.80, -0.45, -0.30)); aim(mr, n + "ForeArm", (-s * 0.50, -0.40, 0.80)); aim(mr, n + "Hand", (-s * 0.25, -0.45, 0.85))      # hands cupped beside her mouth, below her eyes. APPROVED by the teacher ("yes the latest bend are good"); the first try, with the arms over her head, was rejected
         turn(mr, "neck", tz=12 * math.sin(g / 60 * 2 * math.pi)); turn(mr, "Head", tz=20 * math.sin(g / 60 * 2 * math.pi), fx=-6 * call)
         for i in range(5): turn(mr, "Tail%d" % (i + 1), tz=5 * math.sin(g * 0.3 + i * 0.6))
-        face(MUM, blink(g, 30, "open"), "open_wide" if call > 0.55 else "open_small", "sad"); look((1.9, -5.4, 1.45), (0, 0, 0.9))
+        face(MUM, blink(g, 30, "open"), "open_wide" if call > 0.55 else "open_small", "sad"); look(Vector((1.9, -5.4, 1.45)) * SM, Vector((0, 0, 0.9)) * SM)
     else:                                                    # C: the reunion
         g = f - 120; ground.location = (0, 0, 0); water.location = (0, 0, -5); log.location = FAR; run = sm(g / 28); hug = sm((g - 26) / 10); sway = math.sin((g - 30) / 30 * 2 * math.pi) if g > 30 else 0
-        px_ = -1.7 + 1.62 * run; hop = 0.07 * abs(math.sin(g / 28 * 5 * math.pi)) * (1 - hug) * (run < 1)
-        place(mr, (0.52, 0, 0), (0, 0, -55)); place(pr, (px_, -0.05, hop), (0, 0, 55))      # both turned part-way to the camera, so their sticker faces show (seen from the side a sticker face is edge-on)
-        turn(mr, "Spine02", ry=-(8 + 10 * hug) + 2 * sway); turn(mr, "Spine", ry=-6 * hug); turn(mr, "Head", ry=-18 * hug)
+        GAP = float(os.environ.get("HUG_GAP", 0.80 if SP != SM else 0.60)) * (SP + SM) / 2; mx_ = 0.52 * SM; px_ = -1.7 * SM + (mx_ - GAP + 1.7 * SM) * run; hop = 0.07 * SP * abs(math.sin(g / 28 * 5 * math.pi)) * (1 - hug) * (run < 1); LOW = float(os.environ.get("HUG_LOW", 1.0 if SP != SM else 0.0)) * hug          # LOW: how much further down the mother reaches, for a pup that is small beside her
+        place(mr, (mx_, 0, 0), (0, 0, -55)); place(pr, (px_, -0.05 * SP, hop), (0, 0, 55))      # both turned part-way to the camera, so their sticker faces show (seen from the side a sticker face is edge-on)
+        turn(mr, "Spine02", ry=-(8 + 10 * hug + 14 * LOW) + 2 * sway); turn(mr, "Spine", ry=-(6 + 10 * LOW) * hug); turn(mr, "Head", ry=-(18 + 10 * LOW) * hug)
         for n, s in (("Left", 1), ("Right", -1)):            # mother's arms: open wide, then close round the pup
-            yo = -s * (0.75 - 0.5 * hug); aim(mr, n + "Arm", (-0.7, yo, 0.25 - 0.75 * hug)); aim(mr, n + "ForeArm", (-0.9, yo * (1 - 0.8 * hug), -0.2 - 0.4 * hug)); aim(mr, n + "Hand", (-0.9, -yo * 0.3 * hug, -0.5))
+            yo = -s * (0.75 - 0.5 * hug); aim(mr, n + "Arm", (-0.7, yo, 0.25 - 0.75 * hug - 0.6 * LOW)); aim(mr, n + "ForeArm", (-0.9, yo * (1 - 0.8 * hug), -0.2 - 0.4 * hug - 0.5 * LOW)); aim(mr, n + "Hand", (-0.9, -yo * 0.3 * hug, -0.5))
         st = math.sin(g / 28 * 5 * math.pi) * (1 - hug) * (run < 1)
         turn(pr, "LeftUpLeg", ry=-28 * st); turn(pr, "RightUpLeg", ry=28 * st); turn(pr, "Spine02", ry=6 * (1 - hug) - 2 * sway)
         for n, s in (("Left", 1), ("Right", -1)):            # pup's arms: reaching forward while it hops, then up round its mother
-            yo = s * (0.45 - 0.2 * hug); aim(pr, n + "Arm", (0.75, yo, 0.25 + 0.35 * hug)); aim(pr, n + "ForeArm", (0.9, yo * 0.6, 0.35 + 0.3 * hug)); aim(pr, n + "Hand", (0.9, -yo * 0.3 * hug, 0.4))
-        turn(pr, "Head", ry=-10 - 12 * hug, tz=14 * hug); turn(mr, "Head", tz=-12 * hug)                    # the pup looks up at her; she looks down at it
+            yo = s * (0.45 - 0.2 * hug); aim(pr, n + "Arm", (0.75, yo, 0.25 + 0.35 * hug + 0.5 * LOW)); aim(pr, n + "ForeArm", (0.9, yo * 0.6, 0.35 + 0.3 * hug + 0.5 * LOW)); aim(pr, n + "Hand", (0.9, -yo * 0.3 * hug, 0.4))
+        turn(pr, "Head", ry=-10 - 12 * hug - 14 * LOW, tz=14 * hug); turn(mr, "Head", tz=-12 * hug)                    # the pup looks up at her; she looks down at it
         for i in range(5): turn(pr, "Tail%d" % (i + 1), tz=18 * math.sin(g * 0.9 + i * 0.5)); turn(mr, "Tail%d" % (i + 1), tz=7 * math.sin(g * 0.35 + i * 0.5))
         if g < 26: face(PUP, "open" if g < 6 else "happy", "open_wide", "raised"); face(MUM, "surprised" if g < 10 else blink(g, 18, "open"), "oh" if g < 10 else "open_wide", "raised")
         else: face(PUP, "happy" if g < 44 else blink(g, 50, "open"), "big_smile", "neutral"); face(MUM, blink(g, 40, "teary") if g < 46 else "happy", "big_smile", "raised" if g < 46 else "neutral")
-        look((-0.2, -5.6, 1.5), (-0.15, 0, 0.72))
+        look(Vector((-0.2, -5.6, 1.5)) * SM, Vector((-0.15, 0, 0.72)) * SM)
+    if f in (150, 165) or (os.environ.get("MEASURE") and f >= 150):          # the hug: are any arm points inside the other otter's body? (rays forward and sideways: odd both ways = inside)
+        from mathutils.bvhtree import BVHTree
+        def ptsf(o):
+            dg = bpy.context.evaluated_depsgraph_get(); ev = o.evaluated_get(dg); m_ = ev.to_mesh(); P_ = [ev.matrix_world @ v.co for v in m_.vertices]; F_ = [tuple(q.vertices) for q in m_.polygons]; ev.to_mesh_clear(); return P_, F_
+        res = []
+        for a_, b_, nm_ in ((MUM, PUP, "mother's arms in the pup"), (PUP, MUM, "pup's arms in the mother")):
+            Pa, _ = ptsf(a_[1]); Pb, Fb = ptsf(b_[1]); bv = BVHTree.FromPolygons(Pb, Fb); gn_ = {g_.index: g_.name for g_ in a_[1].vertex_groups}; n_in = 0; deep = 0.0
+            for v in a_[1].data.vertices:
+                if not v.groups or gn_[max(v.groups, key=lambda q: q.weight).group] not in ("LeftForeArm", "RightForeArm", "LeftHand", "RightHand"): continue
+                odd = []
+                for dv in (Vector((0, -1, 0)), Vector((1, 0, 0)), Vector((0, 0, 1))):
+                    c_, o2 = 0, Pa[v.index].copy()
+                    while c_ < 12:
+                        loc, nor, idx, dist = bv.ray_cast(o2, dv)
+                        if loc is None: break
+                        c_ += 1; o2 = loc + dv * 1e-5
+                    odd.append(c_ % 2)
+                if all(odd): n_in += 1; deep = max(deep, bv.find_nearest(Pa[v.index])[3])
+            res.append("%s: %d points, deepest %.0f mm" % (nm_, n_in, deep * 1000))
+        print("HUG frame %d: " % f + "; ".join(res))
+    if os.environ.get("MEASURE"): continue
     upd(); scn.render.filepath = os.path.join(out, "f_%03d.png" % f); bpy.ops.render.render(write_still=True)
 print("DONE")
