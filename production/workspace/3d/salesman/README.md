@@ -15,3 +15,10 @@ Known: the face is clearer inside the hood than the script wants ("we never see 
 and camera angle in scenes, or by a deeper hood on the model.
 
 Teacher on the drawings (11 Dec 2026): "this is fine". Read as: model the hooded Salesman as drawn. MODEL JOB SUBMITTED ONCE, 35 credits: f39a3883-8061-46a4-9a9d-9280683e9c40 (meshy_multi_image_to_3d, front + back, textured, rigged, t-pose, 30000). DO NOT RESUBMIT.
+
+MISREAD, told to the teacher (11 Dec 2026): after I had submitted the hooded model on "this is fine", she wrote
+"It would need one more drawing of him with his arms out (1.5 credits). (ok can)", which picks the OTHER option: a
+model of Dr Shortcut himself, dressed here in the raincoat. The 35 credits on the hooded model were already spent.
+Dr Shortcut arms-out front drawing submitted ONCE, 1.5 credits: job 70fcac27-26cc-4245-acb4-49d138cb7e0f (reference:
+his approved design sheet). A Dr Shortcut model (35 more credits) is NOT submitted: ask her first, since the total
+is now higher than the 36.5 she was shown.
