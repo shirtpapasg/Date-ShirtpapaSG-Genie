@@ -145,3 +145,7 @@ The v4 and v5 files were removed (superseded). Build order: v2 autorig -> glitch
 ## Approved by the teacher (10 Dec 2026)
 
 After the round-wheel roll, wave and blink clip and the face sheet: "great! this is good". GLITCH v7 (`Glitch_game_v7_faced_round_wheels.blend`), his screen face set, round turning wheels and the roll are approved. Earlier: "amazing! i think the wheels can keep it that way", "He should roll."
+
+## Idle, point and "oops" check clip (11 Dec 2026, no credits)
+
+`glitch_actions_clip.py IN_faced.blend FACES_DIR OUTDIR`: 144 of 144 frames, 6.0 s, 960x540 at 24 (movement check only). Idle frames 0 to 47 (blink at 22), point 48 to 95 (looks left, talks, blink at 88), "oops" 96 to 143 (surprised, "!" screen, worried, blink at 136). Freeze check: one still stretch of 0.5 s at 4.58 s (frames 110 to 122, the "!" screen held with arms up). To fix if the action is kept: keep the antenna or arms moving during the hold. Sheet `Glitch_idle_point_oops_frames.jpg`. Not yet approved.
