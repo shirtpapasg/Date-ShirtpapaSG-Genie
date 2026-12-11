@@ -56,3 +56,11 @@ twice (the hen): the tool finds an action only on its first load.
 Sent to the teacher; waiting for her verdict.
 
 Teacher (11 Dec 2026): "clips approved, make the fifth clip". The four moving clips are APPROVED.
+
+Fifth clip, made as two (11 Dec 2026): `reptiles` (crocodile walk 0.09 m/s, monitor lizard walk 0.21 m/s, snake
+slither at a NOMINAL 0.12 m/s: 0.49 m per 36-frame loop, an estimate, since a snake has no feet to measure from; each
+in its own depth lane) and `others` (pangolin walk 0.05 m/s, a second pangolin curling, sea star crawl, fruit bat flap
+0.5 m up). Each 96 of 96 frames, 4.0 s, no frozen stretch, all blink (the lizard's blink pictures
+`../lizard/faces/Lizard_face_*.png` are its own eye pictures). Sheet `Animals_moving_frames_2.jpg`.
+Faults: the walking pangolin's tail is cut by the left edge of the frame; the bat's pitch was tested both ways
+(`BAT_PITCH` +60 head forward, legs trailing = right; -60 sits back = wrong), so +60 stays.

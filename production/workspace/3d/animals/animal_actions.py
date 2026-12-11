@@ -162,11 +162,11 @@ elif NAME == "Frog":
     bake("Frog_Hop", hop, 30, jump_height_full_size_mm=420)
 elif NAME == "Bat":
     def flap(t):
-        shift("Hips", (0, 0, 1.0 - 0.06 * sin(2 * pi * t - 0.5))); turn("Hips", fx=60); turn("neck", fx=-28); turn("Head", fx=-28)
+        shift("Hips", (0, 0, 1.0 - 0.06 * sin(2 * pi * t - 0.5))); BP = float(os.environ.get("BAT_PITCH", 60)); turn("Hips", fx=BP); turn("neck", fx=-BP * 0.45); turn("Head", fx=-BP * 0.45)
         for s, g in (("Left", 1), ("Right", -1)):
-            turn(s + "Arm", fx=-60); turn(s + "Arm", ry=-g * 36 * sin(2 * pi * t)); turn(s + "ForeArm", ry=-g * 16 * sin(2 * pi * t - 0.8))
+            turn(s + "Arm", fx=-BP); turn(s + "Arm", ry=-g * 36 * sin(2 * pi * t)); turn(s + "ForeArm", ry=-g * 16 * sin(2 * pi * t - 0.8))
             for k in (2, 3, 4, 5): turn(s + "Finger%d" % k, ry=-g * 9 * sin(2 * pi * t - 1.4))
-            turn(s + "UpLeg", fx=25)
+            turn(s + "UpLeg", fx=25 * (1 if BP > 0 else -1))
     bake("Bat_Flap", flap, 14, fly_height_full_size_mm=1000)
 else: raise SystemExit("no actions written for " + NAME)
 reset(); rig["actions"] = json.dumps(FACTS); first = list(FACTS)[0]; rig.animation_data.action = bpy.data.actions[first]; bpy.ops.wm.save_as_mainfile(filepath=out, compress=True)
