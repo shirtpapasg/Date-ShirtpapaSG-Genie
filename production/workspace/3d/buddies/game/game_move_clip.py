@@ -52,12 +52,17 @@ json.dump([{k: c[k] for k in ("nm", "action", "frames", "travel_mm", "speed_m_s"
 if os.environ.get("MEASURE_ONLY"): print("DONE"); sys.exit(0)
 far = max(c["spd"] * F for c in C); shot, (cam, sun, g) = stage(res=(960, 540)); scn.cycles.samples = 24; X0 = -far / 2 - 0.2
 ys = [c['y'] for c in C]; my = (min(ys) + max(ys)) / 2; cam.data.lens = 38; cam.location = (0.0, min(ys) - 4.6, 4.3); cam.rotation_euler = (Vector((0.0, my, 0.35)) - cam.location).to_track_quat('-Z', 'Y').to_euler()          # high and close, so the lanes do not hide each other
+FILE_ = bool(os.environ.get("SINGLE_FILE"))          # single file, seen from the side, the camera travelling with them; each spec's "lane" is then its place along the line (metres)
+if FILE_:
+    xs = [c["y"] for c in C]; cx = (min(xs) + max(xs)) / 2; wide = (max(xs) - min(xs)) + 1.6; D_ = wide / 0.72; cam.data.lens = 50; vs = float(np.mean([c["spd"] for c in C]))
+    m = g.data.materials[0]; nt = m.node_tree; ck = nt.nodes.new("ShaderNodeTexChecker"); ck.inputs["Scale"].default_value = 60; ck.inputs["Color1"].default_value = (0.36, 0.48, 0.33, 1); ck.inputs["Color2"].default_value = (0.47, 0.58, 0.43, 1); nt.links.new(ck.outputs["Color"], nt.nodes["Principled BSDF"].inputs["Base Color"])          # 0.5 m tiles, so travel and any foot slide can be seen
 BL = {30: "half", 31: "closed", 32: "closed", 33: "half", 78: "half", 79: "closed", 80: "closed", 81: "half"}
 for f in range(F):
     for c in C:
         k = f % c["N"]
         for pb in c["rig"].pose.bones: pb.matrix_basis = c["cache"][k][pb.name]
-        c["lane"].location = (X0 + c["spd"] * f, c["y"], 0)
+        c["lane"].location = (c["y"] + c["spd"] * f, 0, 0) if FILE_ else (X0 + c["spd"] * f, c["y"], 0)
         if c["pics"]: c["tx"].image = c["pics"][BL.get(f, "open")]
+    if FILE_: cam.location = (cx + vs * f, -D_, 0.85); cam.rotation_euler = (Vector((cx + vs * f, 0, 0.42)) - cam.location).to_track_quat('-Z', 'Y').to_euler()
     bpy.context.view_layer.update(); scn.render.filepath = os.path.join(OUT, "f_%03d.png" % f); bpy.ops.render.render(write_still=True)
 print("DONE")
