@@ -355,15 +355,15 @@ S.tornadoSafe = (() => { const s = scene("tornadoSafe", "#ffe8d6", "#ddbea9"), s
   el("rect", xA({x: -470, y: 14, width: 236, height: 238, fill: "#dee2e6", stroke: "#495057", "stroke-width": 14}), h); el("rect", xA({x: -300, y: 110, width: 50, height: 136, fill: "#adb5bd", "stroke-width": 5}), h);
   s.fam = [["#e76f51", 230, "#c68642"], ["#2a9d8f", 175, "#c68642"], ["#3a86ff", 140, "#c68642"]].map(([c, ht, sk]) => g19Person(h, {col: c, h: ht, skin: sk, auto: false}));
   // the way down: along the ground floor, down the stairs (front first), then left along the basement floor
-  s.path = [[-440, 0], [300, 0], [470, 250], [-120, 250]]; s.pL = []; let L = 0; s.path.forEach((q, i) => { if (i) L += Math.hypot(q[0] - s.path[i - 1][0], q[1] - s.path[i - 1][1]); s.pL.push(L); });
+  s.path = [[-440, 0], [300, 0], [470, 250], [-250, 250]]; s.pL = []; let L = 0; s.path.forEach((q, i) => { if (i) L += Math.hypot(q[0] - s.path[i - 1][0], q[1] - s.path[i - 1][1]); s.pL.push(L); });
   s.at = d => { d = clamp(d, 0, L); for (let i = 1; i < s.path.length; i++) if (d <= s.pL[i] || i === s.path.length - 1) { const k = (d - s.pL[i - 1]) / (s.pL[i] - s.pL[i - 1]), A = s.path[i - 1], B = s.path[i]; return [lerp(A[0], B[0], k), lerp(A[1], B[1], k), B[0] < A[0] ? -1 : 1]; } };
   s.lab = [g19Label(s.B, "basement", INK, 40), g19Label(s.B, "safe room", INK, 32), g19Label(s.B, "inside room", INK, 32)]; s.xw = g19Label(s.B, "away from windows", "#e63946", 36);
   s.run = t => { const a = (w, f) => xW("f6", w, f), tG = a("go", .38) - .1; xVis(s.A, t < tG); xVis(s.B, t >= tG);
     tf(s.ph, `translate(810 ${500 + 6 * Math.sin(t * 9) * (1 - ramp(t, a("warning", .25) + .6, a("warning", .25) + 1))}) scale(1.3)`);
     s.ring.forEach((r, i) => { const q = ((t - a("warning", .25)) * .7 + i * .5) % 1; set(r, "cx", 810); set(r, "cy", 300); set(r, "r", 40 + q * 300); op(r, t > a("warning", .25) ? (1 - q) * .6 : 0); });
-    // 12 Dec: the family walks one behind the other (130 px apart: no merging), down the stairs, feet always on a floor or a tread (they sank through the floor)
-    const kd = ease(ramp(t, tG + .1, a("basement", .45) + 1.6)), Lt = s.pL[s.pL.length - 1];
-    s.fam.forEach((p, i) => { const d0 = 260 - i * 130, d = lerp(d0, Lt - i * 130, kd), [x, y, f] = s.at(d); xWalk(p, x, y, f, d - d0, Lt - 260); });
+    // 12 Dec: the family walks one behind the other (330 px apart along the way: no one is on the stairs above another, so they never merge), down the stairs, feet always on a floor or a tread (they sank through the floor)
+    const kd = ease(ramp(t, tG + .1, a("windows", .5))), Lt   /* 12 Dec: a walk, not a dash (it took 2 s); they end at the safe room door */ = s.pL[s.pL.length - 1];
+    s.fam.forEach((p, i) => { const d0 = 660 - i * 330, d = lerp(d0, Lt - i * 330, kd), [x, y, f] = s.at(d); xWalk(p, x, y, f, d - d0, Lt - 260); });
     popAt(s.lab[0], 1420, 790, t, a("basement", .45)); popAt(s.lab[1], 457, 722, t, a("safe", .58)); popAt(s.lab[2], 770, 470, t, a("inside", .74)); popAt(s.xw, 810, 120, t, a("windows", .94) - .3); };
   return s; })();
 
