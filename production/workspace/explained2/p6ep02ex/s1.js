@@ -51,7 +51,7 @@ function roomWide(t, o = {}) { return kitchen(t, WIDEC, WIDEZ, WIDES, (W, k) => 
     + stageCast("basil", ...W(1705, 1070), 400 * k, t, { flip: true, poses: o.bp || [[0, "sit"]], look: -3, ...(o.bo || {}) }), o.K || DIM); }
 // a round panel: hens pecking in the sunshine (for Pip's close-up)
 const henPanel = (t) => `<rect x="1080" y="350" width="600" height="600" fill="#BFE6FF"/>` + sunGlow602(1560, 400, 70, t, { halo: .6 }) + `<path d="M1080 760 Q1380 700 1680 760 V950 H1080Z" fill="#9ED36A"/>`
-  + TF(1300, 840, .95, hen602(t, { peck: henPeckAt602(t, .7) })) + TF(1530, 880, .62, hen602(t + .4, { peck: henPeckAt602(t + .4, .9) }));
+  + TF(1300, 840, .95, hen602(t, { peck: henPeckAt602(t, .7), grains: 5 })) + TF(1530, 880, .62, hen602(t + .4, { peck: henPeckAt602(t + .4, .9), grains: 4 }));
 // a round panel: a wheat plant in the sunshine (for Basil's close-up)
 const wheatPanel = (t) => `<rect x="190" y="370" width="600" height="600" fill="#BFE6FF"/>` + sunGlow602(280, 410, 70, t, { halo: .6 }) + `<path d="M190 860 Q490 820 790 860 V970 H190Z" fill="#D9A13A"/>` + TF(520, 930, .55, wheat602(t, {}));
 const SH_OPEN = () => [
@@ -86,15 +86,17 @@ function x2fixCard(t, n, o = {}) { const col = CARDC[n - 1], [l1, l2] = FIXLAB3[
   if (o.glow) s = `<rect x="-252" y="-272" width="504" height="544" rx="44" fill="none" stroke="${P.sun}" stroke-width="${n2(14 * o.glow)}" opacity="${n2(Math.min(1, o.glow))}"/>` + s;
   if (o.stamp && t >= o.stamp[1]) s += TF(0, -70, lerp(2, 1, eo((t - o.stamp[1]) / .15)), `<g transform="rotate(-12)"><rect x="-190" y="-50" width="380" height="100" rx="18" fill="${P.leaf}" stroke="#fff" stroke-width="8"/>${T(0, 22, o.stamp[0], 60, "#fff")}</g>`);
   return s; }
-const cards3 = (t, xs, y, k, o = {}) => [1, 2, 3].map((n) => TF(xs[n - 1], y, k, x2fixCard(t, n, { glow: o.glow ? o.glow(n) : 0, stamp: o.stamp ? o.stamp(n) : null }))).join("");
+// fix pass 12 Dec (audit: still answer cards): o.bob(n) a small up-and-down per card, o.shine(n) 0..1 a light sweeping across a card
+const cards3 = (t, xs, y, k, o = {}) => [1, 2, 3].map((n) => TF(xs[n - 1], y + (o.bob ? o.bob(n) : 0), k, x2fixCard(t, n, { glow: o.glow ? o.glow(n) : 0, stamp: o.stamp ? o.stamp(n) : null })
+  + (o.shine && o.shine(n) > 0 && o.shine(n) < 1 ? `<clipPath id="shn${n}"><rect x="-230" y="-250" width="460" height="500" rx="34"/></clipPath><g clip-path="url(#shn${n})"><path d="M${n2(-420 + 840 * o.shine(n))} -260 l120 0 l-200 520 l-120 0Z" fill="#fff" opacity=".45"/></g>` : ""))).join("");
 const stageQ = (t, txt) => { const z = Math.min(50, 50 * 800 / tw(txt, 50, 700)); return DHUD(T(tw(txt, 50, 700) > 800 ? 870 : 960, 70, txt, z, "#fff", { ls: 2, x: `stroke="${P.ink}" stroke-width="10" stroke-linejoin="round" paint-order="stroke"` })); };   /* the long question shrinks to 800 px, centred between the logo and the score bar */
 const QTXT = "Which one got its energy from the Sun?";
 // 7 INSERT: the breakfast plate on a cream ground: kaya toast on the plate, the egg in its cup; a wheat plant small at the left, a hen at the
 // right; plain-line labels WHEAT → BREAD, HEN → EGG (each as it is said)
 function shotPlate(t) { const eg = LA("l102") + (MK("lhen") - LA("l102")) * .78;
-  return softGround("#FFF4E0", "#FFFFFF", 71) + `<path d="M0 930 H1920 V1080 H0Z" fill="#F2D3B0"/>` + TF(250, 1000, .62, wheat602(t, {})) + TF(1690, 990, .95, hen602(t, { peck: henPeckAt602(t, .5) }))
+  return softGround("#FFF4E0", "#FFFFFF", 71) + `<path d="M0 930 H1920 V1080 H0Z" fill="#F2D3B0"/>` + TF(250, 1000, .62, wheat602(t, {})) + TF(1690, 990, .95, hen602(t, { face: -1, peck: henPeckAt602(t, .5), grains: 5 }))
     + TF(900, 900, 1.55, plate602(1)) + TF(1270, 920, 1.3, egg602(1))
-    + leadA(t, MK("lwheat") - .1, 330, 430, 690, 600) + chipA(t, MK("lwheat") - .1, 250, 400, "WHEAT", 50, "#fff", "#8A5A1E") + chipA(t, MK("lbread") - .1, 820, 600, "BREAD", 50, P.sun)
+    + leadA(t, MK("lwheat") - .1, 340, 430, 690, 600) + chipA(t, MK("lwheat") - .1, 250, 215, "WHEAT", 50, "#fff", "#8A5A1E")   /* fix pass 12 Dec: the chip above the ear, not over it */ + chipA(t, MK("lbread") - .1, 820, 600, "BREAD", 50, P.sun)
     + leadA(t, MK("lhen") - .1, 1660, 560, 1380, 560) + chipA(t, MK("lhen") - .1, 1700, 560, "HEN", 50, "#fff", "#8A3A1E") + chipA(t, eg - .1, 1270, 560, "EGG", 50, P.sun); }
 // 8 INSERT: the plate under a soft Sun glow (top left: never looked at), a big "?" over the toast and the egg (the question on screen)
 function shotSunQ(t) { return `<rect width="1920" height="1080" fill="#DDEFFF"/>` + sunGlow602(60, 20, 200, t, { halo: .9 }) + `<path d="M0 860 H1920 V1080 H0Z" fill="url(#e602Ging)"/><path d="M0 860 H1920" stroke="${P.ink}" stroke-width="6"/>`

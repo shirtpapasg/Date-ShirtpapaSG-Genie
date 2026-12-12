@@ -36,16 +36,28 @@ window.XDEFSE4C = ((prev) => () => (prev ? prev() : "")
   + lg("e602Leaf", [[0, "#7CC860"], [1, "#3E8E3A"]]) + lg("e602Cloth", [[0, "#FFFFFF"], [1, "#F3EEE6"]])
   + rg("e602Sun", [[0, "#FFFBE0", 1], [.28, "#FFE680", .95], [.6, "#FFC23A", .45], [1, "#FFB020", 0]])
   + rg("e602Warm", [[0, "#FFE27A", .7], [1, "#FFB020", 0]])
+  + rg("e602SunBody", [[0, "#FFF8C8"], [.45, "#FFE04A"], [.8, "#FFB81E"], [1, "#F28A12"]]) + rg("e602Gran", [[0, "#FFF6B8", .9], [1, "#FFF6B8", 0]]) + rg("e602Spot", [[0, "#B85A08", .75], [1, "#D9780E", 0]])
   + `<pattern id="e602Ging" width="56" height="56" patternUnits="userSpaceOnUse"><rect width="56" height="56" fill="#FFFFFF"/><rect width="28" height="56" fill="#E8546A" opacity=".55"/><rect width="56" height="28" fill="#E8546A" opacity=".55"/></pattern>`)(window.XDEFSE4C);
 const INK602 = "#2B2147", FAM602 = "Atkinson Hyperlegible";
 let _i602 = 0; const id602 = (p) => p + "602_" + (++_i602);
 const pl602 = (pts) => pts.map((p, i) => (i ? "L" : "M") + n2(p[0]) + " " + n2(p[1])).join(" ");
 const R602 = Math.PI / 180;
 
-/* ================================================================ the Sun (a soft glow) ================================================================ */
-function sunGlow602(x, y, r, t = 0, o = {}) { const b = 1 + .03 * Math.sin(t * 1.3);
-  return `<circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(r * 2.3 * b)}" fill="url(#e602Warm)" opacity="${n2(o.halo === undefined ? .55 : o.halo)}"/><circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(r * b)}" fill="url(#e602Sun)"/>`
-    + `<circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(r * .5)}" fill="#FFF8D2" opacity=".9"/>`; }
+/* ================================================================ the Sun ================================================================ */
+// fix pass (12 Dec, teacher: "the Sun with a glowing, textured surface"): a real-looking Sun, never a face: a glowing disc (body radius
+// .8 r) with a limb-darkened surface, slowly drifting granules and two small sunspots, a corona and rays that turn and shimmer, inside the
+// old warm halo. Used everywhere the old soft glow was (the field's corner, the window, the link card, the doodles), so every line drawn from
+// "the Sun" starts on its disc.
+function sunGlow602(x, y, r, t = 0, o = {}) { const b = 1 + .02 * Math.sin(t * 1.3), R = r * .8 * b, rot = t * 4;
+  let s = `<circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(r * 2.3 * b)}" fill="url(#e602Warm)" opacity="${n2(o.halo === undefined ? .55 : o.halo)}"/>`;
+  let rays = ""; for (let i = 0; i < 16; i++) { const a = (i * 22.5 + rot) * R602, L = R * ((i % 2 ? 1.34 : 1.55) + .06 * Math.sin(t * 2.2 + i * 1.7)), w = R * (i % 2 ? .09 : .13);
+    const c = Math.cos(a), sn = Math.sin(a), px = -sn * w, py = c * w;
+    rays += `<path d="M${n2(x + c * R * .96 + px)} ${n2(y + sn * R * .96 + py)} L${n2(x + c * L)} ${n2(y + sn * L)} L${n2(x + c * R * .96 - px)} ${n2(y + sn * R * .96 - py)}Z" fill="${i % 2 ? "#FFE680" : "#FFC83A"}" opacity="${n2(.75 + .2 * Math.sin(t * 3 + i))}"/>`; }
+  s += rays + `<circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(R * 1.1)}" fill="#FFE680" opacity="${n2(.45 + .1 * Math.sin(t * 2.4))}"/><circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(R)}" fill="url(#e602SunBody)"/>`;
+  if (R > 18) { for (let i = 0; i < 26; i++) { const a = hash(i, 3) * 6.283 + t * .05 * (i % 2 ? 1 : -1), d = R * .86 * Math.sqrt(hash(i, 7)), gr = R * (.07 + .07 * hash(i, 11));
+      s += `<circle cx="${n2(x + Math.cos(a) * d)}" cy="${n2(y + Math.sin(a) * d)}" r="${n2(gr)}" fill="url(#e602Gran)" opacity="${n2(.45 + .35 * Math.sin(t * 1.7 + i * 2.3))}"/>`; }
+    for (const [a0, d0, k] of [[.9, .45, .1], [2.2, .6, .07]]) { const a = a0 + t * .03; s += `<ellipse cx="${n2(x + Math.cos(a) * R * d0)}" cy="${n2(y + Math.sin(a) * R * d0)}" rx="${n2(R * k)}" ry="${n2(R * k * .7)}" fill="url(#e602Spot)"/>`; } }
+  return s + `<circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(R)}" fill="none" stroke="#FFF3B0" stroke-width="${n2(Math.max(2, R * .03))}" opacity=".7"/>`; }
 
 /* ================================================================ the breakfast things ================================================================ */
 // a slice of kaya toast (origin the middle of the slice, about 220 wide at k 1): the crust, the soft bread, the kaya spread
@@ -95,7 +107,10 @@ BG.kitchen602 = () => { const t = window._T || 0, K = window._K602 || {}, open =
   s += `<rect x="${W.x0 - 26}" y="${W.y0 - 26}" width="${W.x1 - W.x0 + 52}" height="${W.y1 - W.y0 + 52}" rx="10" fill="none" stroke="#FFFFFF" stroke-width="26"/><rect x="${W.x0 - 26}" y="${W.y0 - 26}" width="${W.x1 - W.x0 + 52}" height="${W.y1 - W.y0 + 52}" rx="10" fill="none" stroke="${INK602}" stroke-width="5"/>`
     + `<rect x="${W.x0 - 60}" y="${W.y1 + 20}" width="${W.x1 - W.x0 + 120}" height="30" rx="8" fill="#FFFFFF" stroke="${INK602}" stroke-width="5"/>`;
   // the sunshine pouring in (a warm beam from the window down across the room and the table), or the dim room (the blinds shut)
-  if (sun > .02) s += `<path d="M${W.x0} ${W.y0} L${W.x1} ${W.y0} L${W.x1 - 200} 1200 L${W.x0 - 900} 1200Z" fill="#FFE27A" opacity="${n2(.3 * sun)}"/><rect x="-200" y="-120" width="2330" height="1330" fill="#FFD75A" opacity="${n2(.08 * sun)}"/>`;
+  if (sun > .02) s += `<path d="M${W.x0} ${W.y0} L${W.x1} ${W.y0} L${W.x1 - 200} 1200 L${W.x0 - 900} 1200Z" fill="#FFE27A" opacity="${n2(.3 * sun)}"/><rect x="-200" y="-120" width="2330" height="1330" fill="#FFD75A" opacity="${n2(.08 * sun)}"/>`
+    /* fix pass 12 Dec: the sunshine moves: rays slide slowly through the beam and dust motes float in it (never a flat wash) */
+    + [0, 1, 2, 3].map((i) => { const q = ((t * .06 + i / 4) % 1), xa = lerp(W.x0, W.x1, q), w = 50 + 30 * (i % 2); return `<path d="M${n2(xa)} ${W.y0} L${n2(xa + w)} ${W.y0} L${n2(xa + w - 200 - 1100 * q)} 1200 L${n2(xa - 200 - 1100 * q - w * .6)} 1200Z" fill="#FFF4C0" opacity="${n2(.22 * sun * Math.sin(Math.PI * q))}"/>`; }).join("")
+    + [...Array(16)].map((_, i) => { const q = (t * .03 + hash(i, 4)) % 1, x = lerp(W.x0 - 100, W.x0 - 700, hash(i, 6)) + 300 * q + 30 * Math.sin(t * .7 + i), y = lerp(W.y1, 1100, hash(i, 8)) - 260 * q; return `<circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(3 + 3 * hash(i, 2))}" fill="#FFFBE0" opacity="${n2(.8 * sun * Math.sin(Math.PI * q))}"/>`; }).join("");
   if (sun < .98) s += `<rect x="-200" y="-120" width="2330" height="1330" fill="#3A3F6A" opacity="${n2(.3 * (1 - sun))}"/>`;
   return s; };
 // the table in front of the cast (world coordinates; draw through the shot's camera with stageFG): the gingham cloth, the plate, the egg,
@@ -103,7 +118,7 @@ BG.kitchen602 = () => { const t = window._T || 0, K = window._K602 || {}, open =
 function table602(t, o = {}) { const y = TABLE602, K = window._K602 || {}, sun = clamp(K.sun === undefined ? (K.open || 0) : K.sun);
   let s = `<path d="M420 ${y} H1600 L1660 ${y + 120} H360Z" fill="url(#e602Ging)" stroke="${INK602}" stroke-width="6" stroke-linejoin="round"/><path d="M360 ${y + 120} H1660 V1220 H360Z" fill="url(#e602Ging)" stroke="${INK602}" stroke-width="6"/>`
     + `<path d="M360 ${y + 120} H1660" stroke="#B83A50" stroke-width="10" opacity=".5"/>` + [...Array(11)].map((_, i) => `<path d="M${420 + i * 120} ${y + 130} q10 40 0 80" stroke="#C9405A" stroke-width="4" fill="none" opacity=".35"/>`).join("");
-  s += TF(540, y + 40, .9, kayaJar602(1)) + TF(930, y + 70, 1, plate602(1, { toast: o.toast })) + TF(1280, y + 56, 1.05, egg602(1)) + TF(1500, y + 46, .85, mug602(1));
+  s += TF(540, y + 40, .9, kayaJar602(1)) + TF(930, y + 70, 1, plate602(1, { toast: o.toast })) + TF(1280, y + 56, 1.05, egg602(1)) + TF(700, y + 112, .78, mug602(1));   /* fix pass 12 Dec: the mug moved from x 1500 (it sat on Basil's head in the wide shots) to the front left of the plate */
   if (sun < .98) s += `<path d="M360 ${y} H1660 V1220 H360Z" fill="#3A3F6A" opacity="${n2(.3 * (1 - sun))}"/>`;
   if (sun > .02) s += `<path d="M700 ${y} L1500 ${y} L1660 1220 L500 1220Z" fill="#FFE27A" opacity="${n2(.22 * sun)}"/>`;
   return s; }
@@ -159,14 +174,34 @@ function wheat602(t, o = {}) { const sw = 4 * Math.sin(t * 1.1), lit = clamp(o.l
   return s; }
 
 /* ================================================================ the hen, the fox ================================================================ */
-function hen602(t, o = {}) { const pk = clamp(o.peck || 0), ang = 34 * Math.sin(Math.PI * pk);
-  return `<g transform="rotate(${n2(ang)} 40 0)">${hen({ bob: o.bob || 0 })}</g>`; }
-// a pecking hen: o.rate pecks a second
+// fix pass (12 Dec, the teacher's audit: "the hen faces away from the grain it eats"): the hen's own drawing (trail.js hen() made to peck):
+// o.peck 0..1 dips her head down to the ground IN FRONT of her (the beak lands HEN_BEAK602 units ahead of her feet), the body tips a little;
+// o.face -1 turns her to face left; o.grains: a few grains on the ground under her beak (never pecking at nothing); o.eaten: how many of
+// them are gone; o.glow 0..1 a warm glow (the energy has passed to her).
+const HEN_BEAK602 = 172;
+function hen602(t, o = {}) { const d = clamp(o.peck || 0), f = o.face || 1, hx = lerp(86, 132, d), hy = lerp(-190, -52, d), ha = 62 * d;
+  // the neck (under the body and the head): a band from inside the body to the head, only seen as the head goes down
+  const bx = 70, by = -120, vx = hx - bx, vy = hy - by, vl = Math.hypot(vx, vy) || 1, nx = -vy / vl, ny = vx / vl;
+  const neck = `<path d="M${n2(bx + nx * 42)} ${n2(by + ny * 42)} L${n2(hx + nx * 30)} ${n2(hy + ny * 30)} L${n2(hx - nx * 30)} ${n2(hy - ny * 30)} L${n2(bx - nx * 42)} ${n2(by - ny * 42)}Z" fill="#9A5A2E" stroke="#5A3218" stroke-width="5" stroke-linejoin="round"/>`;
+  const body = `<path d="M-20 -40 V0 l-15 7 M-20 0 l13 8 M26 -40 V0 l-15 7 M26 0 l13 8" stroke="#E0A030" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>` + neck
+    + `<g transform="rotate(${n2(12 * d)} 20 0)"><path d="M-92 -112 Q-176 -214 -150 -112 Q-196 -132 -152 -78 Q-120 -62 -88 -76z" fill="#7A4A2A" stroke="#5A3218" stroke-width="5" stroke-linejoin="round"/>`
+    + `<path d="M-112 -100 Q-112 -30 -20 -30 H40 Q112 -34 112 -124 Q110 -176 66 -184 Q40 -150 -20 -150 Q-92 -150 -112 -100z" fill="url(#fHen)" stroke="#5A3218" stroke-width="5" stroke-linejoin="round"/></g>`
+    + `<g transform="translate(${n2(hx)} ${n2(hy)}) rotate(${n2(ha + (o.bob || 0) * 10)})"><path d="M-24 -32 q4 -28 18 -8 q8 -28 20 -4 q16 -18 14 10z" fill="#E8375A" stroke="#A81F3C" stroke-width="4" stroke-linejoin="round"/><circle r="40" fill="url(#fHen)" stroke="#5A3218" stroke-width="5"/><path d="M36 -8 l34 10 l-34 12z" fill="#F7B531" stroke="#C98200" stroke-width="4" stroke-linejoin="round"/><path d="M26 22 q12 26 -6 24 q-8 -8 6 -24z" fill="#E8375A" stroke="#A81F3C" stroke-width="3"/><circle cx="12" cy="-8" r="6.5" fill="${INK602}"/><circle cx="14" cy="-10" r="2.2" fill="#fff"/></g>`
+    + `<g transform="rotate(${n2(12 * d)} 20 0)"><path d="M-72 -112 Q-20 -152 44 -112 Q12 -48 -52 -64z" fill="#8F5A30" stroke="#5A3218" stroke-width="4" stroke-linejoin="round"/><path d="M-44 -102 q24 -14 48 0 M-36 -84 q20 -10 40 0" stroke="#5A3218" stroke-width="3" fill="none" opacity=".6"/></g>`;
+  let gr = ""; const ng = o.grains || 0, eat = o.eaten || 0;
+  for (let i = eat; i < ng; i++) { const gx = HEN_BEAK602 - 26 + 52 * hash(i, 5) + (i - ng / 2) * 6, gy = -4 + 8 * hash(i, 9); gr += `<ellipse cx="${n2(gx)}" cy="${n2(gy)}" rx="10" ry="6.5" fill="url(#e602Wheat)" stroke="#9A6A20" stroke-width="2.5" transform="rotate(${n2(60 * hash(i, 2) - 30)} ${n2(gx)} ${n2(gy)})"/>`; }
+  const glow = clamp(o.glow || 0), gl = glow > .02 ? `<ellipse cx="0" cy="-100" rx="150" ry="110" fill="url(#e602Warm)" opacity="${n2(.9 * glow)}"/>` : "";
+  return `<g transform="scale(${f} 1)">${gl}${gr}${body}</g>`; }
+// a pecking hen: o.rate pecks a second (each peck: the head down to the ground and up again in .44 s)
 const henPeckAt602 = (t, rate = .8) => { const ph = (t * rate) % 1; return ph < .35 ? Math.sin(Math.PI * ph / .35) : 0; };
+// how many pecks have reached the ground by t (a peck lands at phase .175)
+// the beak's tip (hen units, facing right) at dip d
+const henBeak602 = (d) => { const hx = lerp(86, 132, d), hy = lerp(-190, -52, d), a = 62 * d * R602; return [hx + 70 * Math.cos(a) - 2 * Math.sin(a), hy + 70 * Math.sin(a) + 2 * Math.cos(a)]; };
+const henPecks602 = (t, rate = .8) => Math.max(0, Math.floor(t * rate - .175 + 1));
 function fox602(t, o = {}) { const tw = 8 * Math.sin(t * 2);
   return `<ellipse cx="0" cy="4" rx="150" ry="18" fill="${INK602}" opacity=".18"/><path d="M-90 -40 Q-230 ${n2(-60 + tw)} -250 ${n2(-170 + tw)} Q-180 -120 -120 -90Z" fill="#E8742E" stroke="${INK602}" stroke-width="6" stroke-linejoin="round"/><path d="M-250 ${n2(-170 + tw)} Q-236 ${n2(-120 + tw)} -205 ${n2(-118 + tw)}" stroke="#fff" stroke-width="16" fill="none" stroke-linecap="round"/>`
     + `<path d="M-110 0 Q-140 -150 -20 -200 Q90 -220 100 -120 Q110 -40 60 0Z" fill="#E8742E" stroke="${INK602}" stroke-width="6" stroke-linejoin="round"/><path d="M-10 -10 Q10 -120 80 -110 Q90 -40 50 -10Z" fill="#FFF4E6"/>`
-    + `<path d="M20 -6 Q20 -90 40 -120 M64 -6 Q66 -80 76 -110" stroke="${INK602}" stroke-width="30" fill="none" stroke-linecap="round"/><path d="M20 -6 Q20 -90 40 -120 M64 -6 Q66 -80 76 -110" stroke="#E8742E" stroke-width="18" fill="none" stroke-linecap="round"/><ellipse cx="26" cy="-4" rx="24" ry="12" fill="#5A2E1A"/><ellipse cx="70" cy="-4" rx="24" ry="12" fill="#5A2E1A"/>`
+    + [22, 66].map((x) => `<path d="M${x - 15} -128 Q${x - 19} -70 ${x - 13} -14 L${x + 13} -14 Q${x + 17} -70 ${x + 15} -128Z" fill="#E8742E" stroke="${INK602}" stroke-width="5" stroke-linejoin="round"/><path d="M${x - 13} -52 L${x + 15} -52 L${x + 13} -14 L${x - 13} -14Z" fill="#5A2E1A"/><path d="M${x - 22} -2 Q${x - 22} -22 ${x} -22 Q${x + 24} -22 ${x + 24} -2Z" fill="#5A2E1A" stroke="${INK602}" stroke-width="4" stroke-linejoin="round"/><path d="M${x - 8} -12 V-2 M${x + 8} -12 V-2" stroke="#2B1A10" stroke-width="3"/>`).join("")   /* fix pass 12 Dec: real front legs (shaped, dark socks, paws), not stripes */
     + `<g transform="translate(60 -205)"><path d="M-50 -30 L-40 -110 L0 -50Z M20 -50 L50 -116 L60 -30Z" fill="#E8742E" stroke="${INK602}" stroke-width="6" stroke-linejoin="round"/><path d="M-60 -20 Q-40 -70 30 -60 Q90 -50 130 -10 Q90 30 20 30 Q-50 30 -60 -20Z" fill="#E8742E" stroke="${INK602}" stroke-width="6" stroke-linejoin="round"/>`
     + `<path d="M40 10 Q90 20 130 -10 Q100 30 40 30Z" fill="#FFF4E6"/><circle cx="132" cy="-10" r="10" fill="${INK602}"/><circle cx="30" cy="-24" r="8" fill="${INK602}"/><circle cx="32" cy="-27" r="3" fill="#fff"/></g>`; }
 
@@ -174,14 +209,24 @@ function fox602(t, o = {}) { const tw = 8 * Math.sin(t * 2);
 function linkArrow602(x0, y, x1, o = {}) { const c = o.col || P.sun, k = clamp(o.u === undefined ? 1 : o.u), xe = lerp(x0, x1, k);
   if (k <= .02) return ""; return `<path d="M${n2(x0)} ${n2(y)} H${n2(xe - 30)}" stroke="${INK602}" stroke-width="30" stroke-linecap="round"/><path d="M${n2(x0)} ${n2(y)} H${n2(xe - 30)}" stroke="${c}" stroke-width="18" stroke-linecap="round"/>`
     + `<path d="M${n2(xe - 46)} ${n2(y - 34)} L${n2(xe + 6)} ${n2(y)} L${n2(xe - 46)} ${n2(y + 34)}Z" fill="${c}" stroke="${INK602}" stroke-width="7" stroke-linejoin="round"/>`; }
+// fix pass (12 Dec): an arrow between two link cards at any angle (from the edge of one card to the edge of the next), drawn to u 0..1,
+// with its head; o.pulse: glowing energy dots running along it (time t)
+function linkArrowXY602(a, b, o = {}) { const r = o.r || 92, dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, c = o.col || P.sun, k = clamp(o.u === undefined ? 1 : o.u);
+  if (k <= .02) return ""; const x0 = a[0] + ux * r, y0 = a[1] + uy * r, x1 = b[0] - ux * r, y1 = b[1] - uy * r, xe = lerp(x0, x1, k), ye = lerp(y0, y1, k), hx = xe - ux * 30, hy = ye - uy * 30, nx = -uy, ny = ux;
+  let s = `<path d="M${n2(x0)} ${n2(y0)} L${n2(hx)} ${n2(hy)}" stroke="${INK602}" stroke-width="30" stroke-linecap="round"/><path d="M${n2(x0)} ${n2(y0)} L${n2(hx)} ${n2(hy)}" stroke="${c}" stroke-width="18" stroke-linecap="round"/>`
+    + `<path d="M${n2(xe - ux * 52 + nx * 34)} ${n2(ye - uy * 52 + ny * 34)} L${n2(xe + ux * 6)} ${n2(ye + uy * 6)} L${n2(xe - ux * 52 - nx * 34)} ${n2(ye - uy * 52 - ny * 34)}Z" fill="${c}" stroke="${INK602}" stroke-width="7" stroke-linejoin="round"/>`;
+  if (o.pulse !== undefined && k >= 1) for (let i = 0; i < 2; i++) { const q = (o.pulse * .55 + i / 2) % 1, px = lerp(x0, hx, q), py = lerp(y0, hy, q); s += `<circle cx="${n2(px)}" cy="${n2(py)}" r="${n2(11 * Math.sin(Math.PI * q))}" fill="#FFF6C8" stroke="#E08A00" stroke-width="3"/>`; }
+  return s; }
+const linkSeg602 = (a, b, r = 92) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy); return [[a[0] + dx / L * r, a[1] + dy / L * r], [b[0] - dx / L * r, b[1] - dy / L * r]]; };
 // a link card: a round cream disc with a picture and its name under it (o.dim greys it)
 function linkCard602(t, kind, o = {}) { const d = clamp(o.dim || 0); let pic = "";
   if (kind === "sun") pic = sunGlow602(0, -10, 70, t, { halo: .5 });
-  if (kind === "wheat") pic = TF(0, 110, .27, wheat602(t, {}));
+  if (kind === "wheat") pic = TF(0, 122, .19, wheat602(t, {}));   /* fix pass 12 Dec: smaller, so the ear of grain shows in the card */
   if (kind === "grains") pic = TF(0, 130, .5, ear602(t, .6));
-  if (kind === "hen") pic = TF(-10, 90, .62, hen602(t, {}));
+  if (kind === "hen") pic = TF(-20, 90, .62, hen602(t, { peck: henPeckAt602(t, .5), grains: 4 }));
   if (kind === "egg") pic = TF(0, 90, .8, egg602(1));
   if (kind === "toast") pic = TF(0, 0, .8, toast602(1));
+  if (kind === "momo") pic = `<rect x="-130" y="-130" width="260" height="260" fill="#FFF1D6"/>` + stageCast("momo", 0, 150, 250, t, { noreact: true, shadow: false, poses: [[0, "sit"]] });   /* fix pass 12 Dec: Momo herself, not a toast */
   const lab = o.lab || kind.toUpperCase();
   return `<g filter="url(#dropS)"><circle r="130" fill="#FFFDF4" stroke="${INK602}" stroke-width="8"/></g><clipPath id="lk602${kind}"><circle r="122"/></clipPath><g clip-path="url(#lk602${kind})">${pic}</g>`
     + (d > .02 ? `<circle r="126" fill="#4A4A5A" opacity="${n2(.6 * d)}"/>` : "") + tpill(0, 175, lab, 34, d > .5 ? "#8E86A8" : "#fff", INK602, { w: 700 }); }

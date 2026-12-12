@@ -308,7 +308,8 @@
     return s + word(t, t0 + tb, wordSpot(D.buds, [F]), o.word || "POP!", -6); }
 
   /* ---------- FLOW: a whoosh down a flowing tube; a gush and a splash back ---------- */
-  const FLOWC = { water: { fl: "#5BB8FF", dk: "#1F5FD0", lt: "#DDF4FF" }, blood: { fl: "#E8636B", dk: "#9E1328", lt: "#FFE0E2" }, sap: { fl: "#7FD67A", dk: "#2E8A3A", lt: "#E6FADF" } };
+  const FLOWC = { water: { fl: "#5BB8FF", dk: "#1F5FD0", lt: "#DDF4FF" }, blood: { fl: "#E8636B", dk: "#9E1328", lt: "#FFE0E2" }, sap: { fl: "#7FD67A", dk: "#2E8A3A", lt: "#E6FADF" },
+    /* fix pass 12 Dec (P6 EP2): "sun", a ride on sunshine (the energy from the Sun), not a blue water slide; added only, the others unchanged */ sun: { fl: "#FFD34D", dk: "#E08A00", lt: "#FFF6C8" } };
   const tubeOf = (buds, T) => { const xs = buds.map((b) => b.x + .55 * b.h), ys = buds.map((b) => b.y); const A = [Math.min(1840, Math.max(...xs)), Math.min(1035, Math.max(...ys, 700) - 45)], c = [Math.min(1880, Math.max(A[0], T[0]) + 220), lerp(A[1], T[1], .45) + 80];
     return { A, c, at: (v) => qb(A, c, T, v), d: `M${n2(A[0])} ${n2(A[1])} Q${n2(c[0])} ${n2(c[1])} ${n2(T[0])} ${n2(T[1])}` }; };
   const tubeG = (W, u, grow, K) => { if (grow <= 0) return ""; const da = grow >= 1 ? "" : ` pathLength="1" stroke-dasharray="${n2(grow)} 2"`; let s = `<path d="${W.d}"${da} stroke="${K.dk}" stroke-width="100" fill="none" stroke-linecap="round" opacity=".5"/><path d="${W.d}"${da} stroke="${K.fl}" stroke-width="76" fill="none" stroke-linecap="round" opacity=".62"/>`;
