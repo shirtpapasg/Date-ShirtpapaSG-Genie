@@ -42,10 +42,15 @@ const INK527 = INK519, FAM527 = "Atkinson Hyperlegible";
 let _i527 = 0; const id527 = (p) => p + "527_" + (++_i527);
 const glow527 = (x, y, r, a) => a > .02 ? `<circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(r)}" fill="url(#e527Glow)" opacity="${n2(Math.min(1, a))}"/>` : "";
 const pick527 = (v, i, d = 0) => Array.isArray(v) ? (v[i] === undefined ? d : v[i]) : (v === undefined ? d : v);
-// a wire along d: an ink line, and the flow dashes ONLY when on (they all move together; dir: the path's own direction = the way electricity flows)
-const wire527 = (d, w = 12) => `<path d="${d}" stroke="${INK527}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
-const flow527 = (t, d, on, w = 12, speed = 170) => { if (!on || on < .02) return ""; const off = n2(-((t * speed) % 80)), da = `stroke-dasharray="26 54" stroke-dashoffset="${off}"`;
-  return `<path d="${d}" stroke="#FFF6B0" stroke-width="${n2(w * 2)}" fill="none" ${da} stroke-linecap="round" opacity="${n2(on * .5)}"/><path d="${d}" stroke="#FFC21A" stroke-width="${n2(w * 1.1)}" fill="none" ${da} stroke-linecap="round" opacity="${n2(on)}"/>`; };
+// a wire along d: a solid ink line; the flow on top of it as small round beads of light ONLY when on (they all move together; the path's own
+// direction = the way electricity flows). 12 Dec fix: beads, not long dashes (the old 26-on/54-off dashes read as a broken wire)
+// (12 Dec: a wire is an ink edge round a copper core, 16 wide, so it reads as ONE solid wire; the beads sit inside it)
+const wire527 = (d, w = 16) => `<path d="${d}" stroke="${INK527}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="#C9803C" stroke-width="${n2(w * .42)}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+const flow527 = (t, d, on, w = 16, speed = 170) => { if (!on || on < .02) return ""; const b = w * .62, off = n2(-((t * speed) % 80)), da = `stroke-dasharray="0.01 79.99" stroke-dashoffset="${off}"`;
+  return `<path d="${d}" stroke="#FFF6B0" stroke-width="${n2(b * 1.5)}" fill="none" ${da} stroke-linecap="round" opacity="${n2(on * .55)}"/><path d="${d}" stroke="#FFC21A" stroke-width="${n2(b * .95)}" fill="none" ${da} stroke-linecap="round" opacity="${n2(on)}"/>`
+    + `<path d="${d}" stroke="#FFFBE0" stroke-width="${n2(b * .4)}" fill="none" ${da} stroke-linecap="round" opacity="${n2(on * .9)}"/>`; };
+// a polyline's path data
+const pl527 = (pts) => pts.map((p, i) => (i ? "L" : "M") + n2(p[0]) + " " + n2(p[1])).join(" ");
 const dot527 = (x, y, r = 13) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${INK527}"/>`;
 
 /* ================================================================ the real parts ================================================================ */
@@ -61,19 +66,34 @@ function filament527(cy, lit, fz = 0, k = 1) { const c = lit > .02 ? "#FF8A1E" :
   const a = 26 * fz;   // the two halves droop apart: a small clear gap in the middle
   return sup + `<g transform="rotate(${n2(a)} ${-16 * k} ${cy})"><path d="M${-16 * k} ${cy} l${6 * k} ${-10 * k} l${6 * k} ${10 * k} l${3 * k} ${-5 * k}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linejoin="round" stroke-linecap="round"/></g>`
     + `<g transform="rotate(${n2(-a)} ${16 * k} ${cy})"><path d="M${16 * k} ${cy} l${-4 * k} ${6 * k} l${-4 * k} ${-6 * k} l${-3 * k} ${5 * k}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linejoin="round" stroke-linecap="round"/></g>`; }
-// a bulb in a bulb holder, origin the holder's foot; leads at (±62, -24)
-function bulb527(t, o = {}) { const L = clamp(o.lit || 0), fl = L > .02 ? .9 + .1 * Math.sin(t * 11) : 0, u = clamp(o.out || 0), fz = clamp(o.fused || 0);
-  let h = `<rect x="-84" y="-44" width="168" height="44" rx="10" fill="#4A5A6E" stroke="${INK527}" stroke-width="6"/>`
-    + [-62, 62].map((x) => `<circle cx="${x}" cy="-24" r="11" fill="url(#e527Silver)" stroke="${INK527}" stroke-width="4"/><path d="M${x - 6} -24 H${x + 6}" stroke="${INK527}" stroke-width="3"/>`).join("")
+// a bulb in a bulb holder, origin the holder's foot. 12 Dec fix: the two terminals sit on metal tabs OUTSIDE the plate, screws at (±96, -24),
+// so a lead ends visibly at its screw and never runs under the plate; brass strips on the plate join each screw to the socket; inside the
+// glass two lead-in wires hold the filament. BULB527.path: the current's way through the bulb (left screw, up, across the filament, down,
+// right screw). o.lit 0..1 (the glow breathes), o.fused 0..1 (the thin filament BROKEN), o.out 0..1 (unscrewed and lifted out), o.empty (no
+// bulb: two separate terminals, an empty socket, a red X over the gap), o.leads {L, R, from: "side" | "top"}: the two wires clamped under
+// the screws; o.flow {dir, speed, a}: beads through the bulb (dir 1 left to right, -1 right to left; only in a closed circuit)
+const BULB527 = { sx: 96, sy: -24, lead: 34 };
+BULB527.path = [[-96, -24], [-46, -24], [-28, -46], [-14, -94], [-16, -150], [16, -150], [14, -94], [28, -46], [46, -24], [96, -24]];
+BULB527.pt = (dir) => dir < 0 ? BULB527.path.slice().reverse() : BULB527.path;
+// the way through a bulb whose foot is at (x, y), scale k, entering at the screw on side `from` (-1 left, 1 right)
+const thru527 = (x, y, k = 1, from = -1) => BULB527.pt(from < 0 ? 1 : -1).map(([px, py]) => [x + px * k, y + py * k]);
+const gapX527 = (t, a) => a > .02 ? `<g opacity="${n2(a * (.85 + .15 * Math.sin(t * 5)))}"><path d="M-17 -95 L17 -61 M17 -95 L-17 -61" stroke="#FFFFFF" stroke-width="15" stroke-linecap="round"/><path d="M-17 -95 L17 -61 M17 -95 L-17 -61" stroke="${TRACE_RED}" stroke-width="8" stroke-linecap="round"/></g>` : "";
+function bulb527(t, o = {}) { const L = clamp(o.lit || 0), br = .9 + .1 * Math.sin(t * 2.6), fl = L > .02 ? (.95 + .05 * Math.sin(t * 11)) * br : 0, u = clamp(o.out || 0), fz = clamp(o.fused || 0), X = BULB527.sx;
+  let h = [-1, 1].map((d) => `<rect x="${d < 0 ? -X - 18 : 76}" y="-38" width="${X - 58}" height="28" rx="6" fill="url(#e527Silver)" stroke="${INK527}" stroke-width="4"/>`).join("")
+    + `<rect x="-84" y="-44" width="168" height="44" rx="10" fill="#4A5A6E" stroke="${INK527}" stroke-width="6"/>`
+    + [-1, 1].map((d) => `<path d="M${d * (X - 4)} -24 H${d * 46} L${d * 28} -46" stroke="#D9A53A" stroke-width="8" fill="none" stroke-linejoin="round"/><path d="M${d * (X - 4)} -24 H${d * 46} L${d * 28} -46" stroke="${INK527}" stroke-width="2" fill="none" opacity=".45" stroke-linejoin="round"/>`).join("");
+  if (o.leads) h += [["L", -1], ["R", 1]].map(([k, d]) => o.leads[k] ? wire527(o.leads.from === "top" ? `M${d * X} ${-24 - BULB527.lead} V-24` : `M${d * (X + BULB527.lead)} -24 H${d * X}`, o.leads.w || 16) : "").join("");
+  h += [-X, X].map((x) => `<circle cx="${x}" cy="-24" r="13" fill="url(#e527Silver)" stroke="${INK527}" stroke-width="4"/><path d="M${x - 5} -19 L${x + 5} -29" stroke="${INK527}" stroke-width="3" stroke-linecap="round"/>`).join("")
     + `<rect x="-40" y="-58" width="80" height="18" rx="5" fill="#2E3A4A" stroke="${INK527}" stroke-width="5"/>`;
   if (o.empty || u > 0) h += `<ellipse cx="0" cy="-58" rx="30" ry="8" fill="#151225"/>`;
-  if (o.empty) return h;
-  let b = glow527(0, -150, 120 + 90 * L, L * .95 * (fl || 1)) + `<rect x="-34" y="-96" width="68" height="46" rx="6" fill="url(#e527Silver)" stroke="${INK527}" stroke-width="5"/>` + [-84, -72, -60].map((y) => `<path d="M-32 ${y} H32" stroke="#7E8896" stroke-width="4"/>`).join("")
+  if (o.empty) return h + gapX527(t, o.x === undefined ? 1 : o.x);
+  let b = glow527(0, -150, (120 + 90 * L) * (.96 + .04 * br), (L > .02 ? Math.min(1, .1 + L * .9) : 0) * (fl || 1)) + `<rect x="-34" y="-96" width="68" height="46" rx="6" fill="url(#e527Silver)" stroke="${INK527}" stroke-width="5"/>` + [-84, -72, -60].map((y) => `<path d="M-32 ${y} H32" stroke="#7E8896" stroke-width="4"/>`).join("")
     + `<circle cx="0" cy="-150" r="62" fill="${L > .02 ? "#FFF4B8" : "#EAF4FF"}" stroke="${INK527}" stroke-width="6" opacity=".95"/>` + filament527(-150, L, fz)
     + `<path d="M-38 -176 Q-40 -196 -22 -202" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" opacity=".8"/>`;
-  if (L > .3) for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 + .2, r0 = 82, r1 = 82 + 34 * L; b += `<path d="M${n2(Math.cos(a) * r0)} ${n2(-150 + Math.sin(a) * r0)} L${n2(Math.cos(a) * r1)} ${n2(-150 + Math.sin(a) * r1)}" stroke="#FFC21A" stroke-width="8" stroke-linecap="round" opacity="${n2(L * .9)}"/>`; }
+  if (L > .3) for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 + .2; if (Math.sin(a) > .55) continue; const r0 = 82, r1 = 82 + 34 * L * (.8 + .2 * Math.sin(t * 4.2 + i * 1.7)); b += `<path d="M${n2(Math.cos(a) * r0)} ${n2(-150 + Math.sin(a) * r0)} L${n2(Math.cos(a) * r1)} ${n2(-150 + Math.sin(a) * r1)}" stroke="#FFC21A" stroke-width="8" stroke-linecap="round" opacity="${n2(L * .9)}"/>`; }
+  if (o.flow && fz < .5 && u < .02) b += flow527(t, pl527(BULB527.pt(o.flow.dir || 1)), o.flow.a === undefined ? 1 : o.flow.a, 12, o.flow.speed || 170);
   if (u > 0) b = `<g transform="translate(${n2(150 * u)} ${n2(-170 * Math.sin(Math.min(1, u * 1.3) * Math.PI / 2) + 40 * Math.max(0, u - .7))}) rotate(${n2(-200 * u)} 0 -110)">${b}</g>`;
-  return h + b; }
+  return h + gapX527(t, o.x === undefined ? clamp((u - .6) / .3) : o.x * clamp(u / .3)) + b; }
 // a lever switch, origin the base's foot; leads at (±112, -18); o.open 0..1 (copied from switch524)
 function switch527(t, o = {}) { const a = -42 * clamp(o.open || 0);
   return `<rect x="-130" y="-36" width="260" height="36" rx="10" fill="#C8955E" stroke="${INK527}" stroke-width="6"/><path d="M-120 -24 H120" stroke="#E0B47E" stroke-width="5" opacity=".7"/>`
@@ -87,30 +107,39 @@ const board527 = (x0, y0, w, h) => `<g filter="url(#drop)"><rect x="${x0}" y="${
 
 /* ================================================================ the series loop ================================================================ */
 // origin the board's middle (960 x 780: x -480..480, y -470..310): the battery at the bottom (y 230), the rails at x ±400, the top wire at
-// y -224 with two bulbs in holders (feet at y -200) at x ∓190. SER527 = the anchor points (bulb glass centres, the battery)
+// y -224 with two bulbs in holders (feet at y -200) at x ∓190. SER527 = the anchor points (bulb glass centres, the battery). 12 Dec fix:
+// the top wire is three pieces, each ending at a screw (none runs under a holder); the flow beads and SER527.loop() go up through each filament
 const SER527 = { bat: [0, 230], b: [[-190, -200], [190, -200]], glass: [[-190, -350], [190, -350]], top: -224, rail: 400, H: [-470, 310] };
+SER527.loop = () => { const y = SER527.top, R = SER527.rail, [bx, by] = SER527.bat, [[l0, f0], [l1, f1]] = SER527.b;
+  return [[bx + 120, by], [R, by], [R, y], ...thru527(l1, f1, 1, 1), ...thru527(l0, f0, 1, 1), [-R, y], [-R, by], [bx - 120, by]]; };
 function series527(t, o = {}) { const out = [pick527(o.out, 0), pick527(o.out, 1)], fz = [pick527(o.fused, 0), pick527(o.fused, 1)], emp = [pick527(o.empty, 0), pick527(o.empty, 1)];
-  const closed = out[0] < .02 && out[1] < .02 && fz[0] < .5 && fz[1] < .5 && !emp[0] && !emp[1], lit = o.lit === undefined ? (closed ? 1 : 0) : o.lit;
+  const closed = out[0] < .02 && out[1] < .02 && fz[0] < .5 && fz[1] < .5 && !emp[0] && !emp[1], lit = o.lit === undefined ? (closed ? 1 : 0) : o.lit, X = BULB527.sx;
   const y = SER527.top, R = SER527.rail, [bx, by] = SER527.bat, [[l0], [l1]] = SER527.b;
-  const d = `M${bx + 120} ${by} H${R} V${y} H${l1 + 62} M${l1 - 62} ${y} H${l0 + 62} M${l0 - 62} ${y} H${-R} V${by} H${bx - 120}`;
+  // out of + (right), up the right rail, along to the right bulb's right screw; between the bulbs; the left bulb's left screw round to −
+  const segs = [`M${bx + 120} ${by} H${R} V${y} H${l1 + X}`, `M${l1 - X} ${y} H${l0 + X}`, `M${l0 - X} ${y} H${-R} V${by} H${bx - 120}`];
+  const fa = o.flow && closed ? o.flow : 0;
   let s = o.board === false ? "" : board527(-480, -470, 960, 780);
-  s += wire527(d) + flow527(t, d, o.flow && closed ? o.flow : 0) + dot527(R, y, 0) + TF(bx, by, 1, bat527());
-  [0, 1].forEach((i) => { s += TF(SER527.b[i][0], SER527.b[i][1], 1, bulb527(t, { lit: closed ? pick527(lit, i) : 0, out: out[i], fused: fz[i], empty: emp[i] })); });
+  s += segs.map((d) => wire527(d)).join("") + TF(bx, by, 1, bat527());
+  [0, 1].forEach((i) => { s += TF(SER527.b[i][0], SER527.b[i][1], 1, bulb527(t, { lit: closed ? pick527(lit, i) : 0, out: out[i], fused: fz[i], empty: emp[i], leads: { L: 1, R: 1 }, flow: fa ? { dir: -1, a: fa } : 0 })); });
+  s += segs.map((d) => flow527(t, d, fa)).join("");
   return s; }
 
 /* ================================================================ the parallel ladder ================================================================ */
 // origin the board's middle (960 x 1000: x -480..480, y -640..360): the battery at the bottom (y 300), the rails at x ±400; branch 0 (near,
-// "our path") at y 0, branch 1 (far, "the other") at y -360, each with a bulb in its holder at x 0 (feet at y +24). PAR527 = anchor points
+// "our path") at y 0, branch 1 (far, "the other") at y -360, each with a bulb in its holder at x 0 (feet at y +24, screws on the rung).
+// PAR527 = anchor points; PAR527.path(i): out of +, up the right rail, along branch i THROUGH its bulb, down the left rail, back to −.
+// 12 Dec fix: each rung ends at its bulb's screws (none runs under a holder); the beads go up through the filament
 const PAR527 = { bat: [0, 300], y: [0, -360], rail: 400, glass: [[0, -126], [0, -486]], H: [-640, 360] };
+PAR527.path = (i) => { const R = PAR527.rail, [bx, by] = PAR527.bat, y = PAR527.y[i]; return [[bx + 120, by], [R, by], [R, y], ...thru527(0, y + 24, 1, 1), [-R, y], [-R, by], [bx - 120, by]]; };
 function parallel527(t, o = {}) { const out = [pick527(o.out, 0), pick527(o.out, 1)], emp = [pick527(o.empty, 0), pick527(o.empty, 1)], fz = [pick527(o.fused, 0), pick527(o.fused, 1)];
-  const on = [0, 1].map((i) => out[i] < .02 && !emp[i] && fz[i] < .5), R = PAR527.rail, [bx, by] = PAR527.bat, [ya, yb] = PAR527.y, f = o.flow || 0;
+  const on = [0, 1].map((i) => out[i] < .02 && !emp[i] && fz[i] < .5), R = PAR527.rail, [bx, by] = PAR527.bat, [ya, yb] = PAR527.y, f = o.flow || 0, X = BULB527.sx;
   const dShared = `M${bx + 120} ${by} H${R} V${ya}`, dShared2 = `M${-R} ${ya} V${by} H${bx - 120}`;
-  const dA = `M${R} ${ya} H62 M-62 ${ya} H${-R}`, dB = `M${R} ${ya} V${yb} H62 M-62 ${yb} H${-R} V${ya}`;
+  const dA = [`M${R} ${ya} H${X}`, `M${-X} ${ya} H${-R}`], dB = [`M${R} ${ya} V${yb} H${X}`, `M${-X} ${yb} H${-R} V${ya}`];
   let s = o.board === false ? "" : board527(-480, -640, 960, 1000);
-  s += wire527(dShared + " " + dShared2) + wire527(dA) + wire527(dB);
-  s += flow527(t, dShared, f * (on[0] || on[1] ? 1 : 0)) + flow527(t, dShared2, f * (on[0] || on[1] ? 1 : 0)) + flow527(t, dA, f * (on[0] ? 1 : 0)) + flow527(t, dB, f * (on[1] ? 1 : 0));
+  s += wire527(dShared + " " + dShared2) + dA.map((d) => wire527(d)).join("") + dB.map((d) => wire527(d)).join("");
   s += dot527(R, ya) + dot527(-R, ya) + TF(bx, by, 1, bat527());
-  [0, 1].forEach((i) => { s += TF(0, PAR527.y[i] + 24, 1, bulb527(t, { lit: on[i] ? pick527(o.lit === undefined ? 1 : o.lit, i) : 0, out: out[i], empty: emp[i], fused: fz[i] })); });
+  [0, 1].forEach((i) => { s += TF(0, PAR527.y[i] + 24, 1, bulb527(t, { lit: on[i] ? pick527(o.lit === undefined ? 1 : o.lit, i) : 0, out: out[i], empty: emp[i], fused: fz[i], leads: { L: 1, R: 1 }, flow: f && on[i] ? { dir: -1, a: f } : 0 })); });
+  s += flow527(t, dShared, f * (on[0] || on[1] ? 1 : 0)) + flow527(t, dShared2, f * (on[0] || on[1] ? 1 : 0)) + dA.map((d) => flow527(t, d, f * (on[0] ? 1 : 0))).join("") + dB.map((d) => flow527(t, d, f * (on[1] ? 1 : 0))).join("");
   return s; }
 
 /* ================================================================ the toy robot ================================================================ */
@@ -127,7 +156,7 @@ function eye527(t, x, y, o = {}) { const k = o.k || 1, L = clamp(o.lit || 0), r 
 // the robot's head alone, origin its middle (260 x 200 at k 1): the left eye (viewer's left) at (-60, -10), the right at (60, -10)
 const RH527 = { eyes: [[-60, -10], [60, -10]] };
 function robotHead527(t, o = {}) { const k = o.k || 1, E = (i) => ({ lit: pick527(o.eyes, i), fused: pick527(o.fused, i), empty: pick527(o.empty, i), bright: i === 1 && o.bright, k: 1 });
-  let s = `<path d="M0 -100 V-150" stroke="${INK527}" stroke-width="8"/><circle cx="0" cy="-158" r="16" fill="#E8304A" stroke="${INK527}" stroke-width="6"/>`
+  let s = `<g transform="rotate(${n2(6 * Math.sin(t * 2.7))} 0 -100)"><path d="M0 -100 V-150" stroke="${INK527}" stroke-width="8"/><circle cx="0" cy="-158" r="16" fill="#E8304A" stroke="${INK527}" stroke-width="6"/></g>`
     + `<rect x="-130" y="-100" width="260" height="200" rx="18" fill="url(#e527Card)" stroke="${INK527}" stroke-width="7"/><path d="M-118 -70 H118" stroke="#F3D3A2" stroke-width="5" opacity=".7"/>`
     + `<rect x="-60" y="52" width="120" height="26" rx="8" fill="#B27F48" stroke="${INK527}" stroke-width="5"/>` + [-30, 0, 30].map((x) => `<path d="M${x} 54 V76" stroke="${INK527}" stroke-width="4"/>`).join("")
     + `<rect x="-128" y="18" width="40" height="22" rx="4" fill="#BDE3FF" opacity=".55"/><rect x="88" y="18" width="40" height="22" rx="4" fill="#BDE3FF" opacity=".55"/>`;   // two strips of tape
@@ -137,20 +166,23 @@ function robotHead527(t, o = {}) { const k = o.k || 1, E = (i) => ({ lit: pick52
   return k === 1 ? s : `<g transform="scale(${k})">${s}</g>`; }
 // the whole robot, origin its feet (about 300 x 600): the head on a neck; a chest (o.loop: the battery inside, the series loop through both
 // eyes drawn over it; o.flow: dashes only while the loop is closed; o.sw 0..1: a switch in series on the loop's right side, open by o.sw)
-function robot527(t, o = {}) {
+// 12 Dec: idle motion (the arms swing a little, the antenna wobbles, the head tilts when no loop is drawn over it)
+function robot527(t, o = {}) { const aw = (i) => n2((i ? -1 : 1) * (5 + 3 * Math.sin(t * .7)) * Math.sin(t * 1.9 + i * 1.3)), tilt = o.loop ? 0 : n2(2.2 * Math.sin(t * 1.4));
   let s = `<rect x="-78" y="-70" width="56" height="70" rx="10" fill="url(#e527Card)" stroke="${INK527}" stroke-width="6"/><rect x="22" y="-70" width="56" height="70" rx="10" fill="url(#e527Card)" stroke="${INK527}" stroke-width="6"/>`
-    + `<rect x="-168" y="-300" width="44" height="170" rx="18" fill="url(#e527Card)" stroke="${INK527}" stroke-width="6"/><rect x="124" y="-300" width="44" height="170" rx="18" fill="url(#e527Card)" stroke="${INK527}" stroke-width="6"/>`
+    + `<g transform="rotate(${aw(0)} -146 -290)"><rect x="-168" y="-300" width="44" height="170" rx="18" fill="url(#e527Card)" stroke="${INK527}" stroke-width="6"/></g><g transform="rotate(${aw(1)} 146 -290)"><rect x="124" y="-300" width="44" height="170" rx="18" fill="url(#e527Card)" stroke="${INK527}" stroke-width="6"/></g>`
     + `<rect x="-124" y="-330" width="248" height="268" rx="16" fill="url(#e527Card)" stroke="${INK527}" stroke-width="7"/><rect x="-30" y="-366" width="60" height="40" fill="#B27F48" stroke="${INK527}" stroke-width="6"/>`;
   if (o.back) return s + `<rect x="-70" y="-270" width="140" height="110" rx="10" fill="#B27F48" stroke="${INK527}" stroke-width="5"/><circle cx="50" cy="-250" r="7" fill="${INK527}"/><circle cx="-50" cy="-180" r="7" fill="${INK527}"/>`
-    + `<rect x="-110" y="-210" width="40" height="22" rx="4" fill="#BDE3FF" opacity=".55"/>` + TF(0, -466, 1, `<path d="M0 -100 V-150" stroke="${INK527}" stroke-width="8"/><circle cx="0" cy="-158" r="16" fill="#E8304A" stroke="${INK527}" stroke-width="6"/><rect x="-130" y="-100" width="260" height="200" rx="18" fill="url(#e527Card)" stroke="${INK527}" stroke-width="7"/><rect x="-80" y="-40" width="160" height="70" rx="10" fill="#B27F48" stroke="${INK527}" stroke-width="5" opacity=".8"/><path d="M-118 -70 H118" stroke="#F3D3A2" stroke-width="5" opacity=".7"/>`);
+    + `<rect x="-110" y="-210" width="40" height="22" rx="4" fill="#BDE3FF" opacity=".55"/>` + TF(0, -466, 1, `<g transform="rotate(${tilt} 0 100)"><path d="M0 -100 V-150" stroke="${INK527}" stroke-width="8"/><circle cx="0" cy="-158" r="16" fill="#E8304A" stroke="${INK527}" stroke-width="6"/><rect x="-130" y="-100" width="260" height="200" rx="18" fill="url(#e527Card)" stroke="${INK527}" stroke-width="7"/><rect x="-80" y="-40" width="160" height="70" rx="10" fill="#B27F48" stroke="${INK527}" stroke-width="5" opacity=".8"/><path d="M-118 -70 H118" stroke="#F3D3A2" stroke-width="5" opacity=".7"/></g>`);
   // with the loop drawn, the head's own eyes follow the loop (no glow left behind while it is open)
   const lc = !o.loop || ([0, 1].every((i) => pick527(o.fused, i) < .5 && !pick527(o.empty, i)) && clamp(o.sw || 0) < .05);
-  s += TF(0, -466, 1, robotHead527(t, lc ? o : { ...o, eyes: [0, 0] }));
+  s += TF(0, -466, 1, `<g transform="rotate(${tilt} 0 100)">${robotHead527(t, lc ? o : { ...o, eyes: [0, 0] })}</g>`);
   if (o.loop) { const fz = [pick527(o.fused, 0), pick527(o.fused, 1)], emp = [pick527(o.empty, 0), pick527(o.empty, 1)], sw = clamp(o.sw || 0), closed = fz[0] < .5 && fz[1] < .5 && !emp[0] && !emp[1] && sw < .05;
-    const ey = -476, d = `M64 -200 H112 V${ey} H96 M24 ${ey} H-24 M-96 ${ey} H-112 V-200 H-64`, L = d;   // + → up the right side → the right eye → the left eye → down → −
+    // + → up the right side (through the switch, when there is one: its two terminals at (112, -240) and (112, -352)) → the right eye → the left eye → down → −
+    const ey = -476, d = o.sw !== undefined ? `M64 -200 H112 V-240 M112 -352 V${ey} H96 M24 ${ey} H-24 M-96 ${ey} H-112 V-200 H-64` : `M64 -200 H112 V${ey} H96 M24 ${ey} H-24 M-96 ${ey} H-112 V-200 H-64`, L = d;
     s += `<rect x="-96" y="-250" width="192" height="100" rx="12" fill="#FFF8EA" opacity=".85"/>` + TF(0, -200, .55, bat527())
-      + `<path d="${L}" stroke="#fff" stroke-width="20" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity=".85"/>` + wire527(L, 10) + flow527(t, d, o.flow && closed ? o.flow : 0, 10, 140);
-    if (o.sw !== undefined) s += `<rect x="80" y="-360" width="76" height="130" rx="10" fill="#FFF8EA"/>` + TF(112, -296, .4, switch527(t, { open: sw }), -90);
+      + `<path d="${L}" stroke="#fff" stroke-width="20" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity=".85"/>` + wire527(L, 12);
+    if (o.sw !== undefined) s += TF(121, -296, .5, switch527(t, { open: sw }), -90);
+    s += flow527(t, d, o.flow && closed ? o.flow : 0, 12, 140);
     // the eyes go on top of the loop so it reads as running THROUGH each bulb
     s += [0, 1].map((i) => eye527(t, RH527.eyes[i][0], -466 + RH527.eyes[i][1], { lit: closed ? pick527(o.eyes, i, 1) : 0, fused: fz[i], empty: emp[i] })).join(""); }
   return s; }
@@ -172,28 +204,37 @@ function flat527(t, o = {}) { const R = o.rooms || {}, lv = (c) => clamp(R[c] ==
   FL527.rooms.forEach(([cx, c]) => { const L = lv(c);
     s += `<rect x="${cx - 190}" y="-290" width="380" height="590" fill="#1C2452"/>` + (L > .01 ? `<rect x="${cx - 190}" y="-290" width="380" height="590" fill="url(#e527Room)" opacity="${n2(L)}"/>` : "")
       + `<rect x="${cx - 90}" y="-110" width="180" height="140" rx="6" fill="#0E1436" stroke="${INK527}" stroke-width="6"/><path d="M${cx} -110 V30 M${cx - 90} -40 H${cx + 90}" stroke="${INK527}" stroke-width="5"/><circle cx="${cx + 50}" cy="-80" r="4" fill="#fff"/><circle cx="${cx - 40}" cy="0" r="3" fill="#fff"/>`; });
-  // the overlay: a SIMPLE DIAGRAM of plain lines (never real cables): o.wire "series" (one loop through every bulb and the fridge) or
-  // "parallel" (a main line with a branch to each room and to the fridge); o.ov its opacity; o.flow dashes where the path is closed
-  if (o.wire) { const ov = o.ov === undefined ? 1 : o.ov, [sx, sy] = FL527.supply, [fx] = FL527.fridge, by = FL527.bulbY, col = o.wire === "series" ? "#FF7A2E" : "#2EC4B6"; let paths = [];
-    if (o.wire === "series") { const d = `M${sx} ${sy - 50} V${by} H560 V60 H${sx} V${sy + 50}`; paths = [[d, o.fusedK ? 0 : 1]]; }
-    else { const top = -330; paths = [[`M${sx} ${sy - 50} V${top} H400`, 1], [`M-400 ${top} V${by - 28}`, o.fusedK ? 0 : 1], [`M0 ${top} V${by - 28}`, 1], [`M400 ${top} V${by - 28}`, 1], [`M${sx} ${sy + 50} V100 H${fx - 70}`, 1]]; }
-    let ovs = paths.map(([d]) => `<path d="${d}" stroke="${INK527}" stroke-width="18" fill="none" stroke-linejoin="round"/><path d="${d}" stroke="${col}" stroke-width="9" fill="none" stroke-linejoin="round"/>`).join("")
-      + paths.map(([d, on]) => flow527(t, d, (o.flow || 0) * on, 8, 150)).join("");
-    if (o.wire === "parallel") ovs += [-400, 0, 400].map((x) => dot527(x, -330, 12)).join("") + dot527(sx, -330, 0);
-    ovs += `<g filter="url(#dropS)"><rect x="${sx - 52}" y="${sy - 50}" width="104" height="100" rx="14" fill="#5A6478" stroke="${INK527}" stroke-width="7"/></g><rect x="${sx - 32}" y="${sy - 28}" width="64" height="56" rx="6" fill="#3A4256"/><circle cx="${sx}" cy="${sy}" r="12" fill="${P.sun}" stroke="${INK527}" stroke-width="4"/>`;
-    s += OP(ov, ovs); }
+  // the overlay: a SIMPLE DIAGRAM of plain lines (never real cables): o.wire "series" (ONE loop out of the supply box, through every bulb and
+  // the fridge, back to the box) or "parallel" (two lines along the roof from the box; each room's branch goes down from one line, through
+  // its bulb and back up to the other; the fridge has its own branch from the box: every branch a closed path of its own); o.ov its
+  // opacity; o.flow beads only where a path is closed. 12 Dec fix: no dead-end branches; the lines are drawn over the furniture
+  let ovL = "", ovF = "";
+  if (o.wire) { const ov = o.ov === undefined ? 1 : o.ov, [sx, sy] = FL527.supply, [fx, fy] = FL527.fridge, by = FL527.bulbY, col = o.wire === "series" ? "#FF7A2E" : "#2EC4B6"; let paths = [];
+    if (o.wire === "series") { const p0 = [[sx, sy - 50], [sx, by]], rs = FL527.rooms.map(([x]) => x);
+      // along the bulbs (each bulb sits on the line), down the right, back along through the fridge, into the box
+      paths = [[pl527([...p0, [rs[0] - 24, by]]), o.fusedK ? 0 : 1], ...rs.slice(0, -1).map((x, i) => [pl527([[x + 24, by], [rs[i + 1] - 24, by]]), o.fusedK ? 0 : 1]),
+        [pl527([[rs[2] + 24, by], [560, by], [560, 150], [fx + 70, 150]]), o.fusedK ? 0 : 1], [pl527([[fx - 70, 150], [sx, 150], [sx, sy + 50]]), o.fusedK ? 0 : 1]]; }
+    else { const yL = -354, yN = -322, A = sx - 22, B = sx + 22;
+      // the two roof lines (out along the top one, back along the lower one), and each room's branch: down, through the bulb, back up
+      paths = [[pl527([[A, sy - 50], [A, yL], [FL527.rooms[2][0] - 22, yL]]), 1], [pl527([[FL527.rooms[2][0] + 22, yN], [B, yN], [B, sy - 50]]), 1],
+        ...FL527.rooms.map(([x, c]) => [pl527([[x - 22, yL], [x - 22, by - 16], [x, by], [x + 22, by - 16], [x + 22, yN]]), c === "k" && o.fusedK ? 0 : 1]),
+        [pl527([[A, sy + 50], [A, 120], [fx - 70, 120]]), 1], [pl527([[fx - 70, 190], [B, 190], [B, sy + 50]]), 1]]; }
+    ovL = OP(ov, paths.map(([d]) => `<path d="${d}" stroke="${INK527}" stroke-width="18" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" stroke="${col}" stroke-width="9" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`).join("")
+      + (o.wire === "parallel" ? FL527.rooms.map(([x]) => dot527(x - 22, -354, 10) + dot527(x + 22, -322, 10)).join("") : "")
+      + `<g filter="url(#dropS)"><rect x="${sx - 52}" y="${sy - 50}" width="104" height="100" rx="14" fill="#5A6478" stroke="${INK527}" stroke-width="7"/></g><rect x="${sx - 32}" y="${sy - 28}" width="64" height="56" rx="6" fill="#3A4256"/><circle cx="${sx}" cy="${sy}" r="12" fill="${P.sun}" stroke="${INK527}" stroke-width="4"/>`);
+    ovF = OP(ov, paths.map(([d, on]) => flow527(t, d, (o.flow || 0) * on, 12, 150)).join("")); }
   // furniture: the fridge (kitchen), a sofa (living room), a bed (bedroom); each drawn dim in the dark
   const [fx, fy] = FL527.fridge;
   s += `<rect x="${fx - 70}" y="${fy - 250}" width="140" height="250" rx="12" fill="${fr > .02 ? "#F4F8FF" : "#8E96B0"}" stroke="${INK527}" stroke-width="6"/><path d="M${fx - 70} ${fy - 160} H${fx + 70} M${fx + 48} ${fy - 230} V${fy - 180} M${fx + 48} ${fy - 140} V${fy - 70}" stroke="${INK527}" stroke-width="5"/>`
     + `<circle cx="${fx - 44}" cy="${fy - 226}" r="9" fill="${fr > .02 ? "#2EE07A" : "#3A4058"}" stroke="${INK527}" stroke-width="3"/>` + (fr > .02 ? OP(fr, [0, 1, 2].map((i) => `<path d="M${fx - 30 + i * 20} ${fy - 110} l6 -10 l6 10" stroke="#7FD4FF" stroke-width="4" fill="none"/>`).join("")) : "")
     + `<path d="M-160 300 V230 Q-160 200 -130 200 H130 Q160 200 160 230 V300" fill="${lv("l") > .3 ? "#E8604C" : "#5A3A5A"}" stroke="${INK527}" stroke-width="6"/><rect x="-140" y="250" width="280" height="40" rx="10" fill="${lv("l") > .3 ? "#F2826E" : "#6A4A6A"}" stroke="${INK527}" stroke-width="5"/>`
     + `<rect x="260" y="230" width="300" height="70" rx="12" fill="${lv("b") > .3 ? "#7AB8F0" : "#3A4A78"}" stroke="${INK527}" stroke-width="6"/><rect x="260" y="200" width="70" height="40" rx="10" fill="#fff" opacity="${lv("b") > .3 ? 1 : .4}" stroke="${INK527}" stroke-width="4"/>`;
-  s += FL527.rooms.map(([cx, c]) => flatBulb527(t, cx, FL527.bulbY, lv(c), c === "k" ? clamp(o.fusedK || 0) : 0)).join("");
+  s += ovL + FL527.rooms.map(([cx, c]) => flatBulb527(t, cx, FL527.bulbY, lv(c), c === "k" ? clamp(o.fusedK || 0) : 0)).join("") + ovF;
   s += `<path d="M-200 -290 V300 M200 -290 V300" stroke="${INK527}" stroke-width="10"/><path d="M-630 300 H630" stroke="${INK527}" stroke-width="10"/><rect x="-630" y="300" width="1260" height="50" fill="#9C9384"/>`;
   return s; }
 // the Help Desk's wall screen (origin its middle, 660 x 440) showing the flat: kitchen dark (its bulb fused), the rest lit, the fridge on
 function screen527(t, o = {}) { return `<g filter="url(#drop)"><rect x="-330" y="-220" width="660" height="440" rx="26" fill="#2B2F3A"/></g><rect x="-306" y="-196" width="612" height="392" rx="12" fill="#0E1436"/>`
-    + TF(0, 10, .44, flat527(t, { rooms: o.rooms || { k: 0, l: 1, b: 1 }, fridge: 1, fusedK: 1 })) + `<circle cx="${n2(-250 + 20 * Math.sin(t * .3))}" cy="-160" r="18" fill="#FFF6D0" opacity=".9"/>`; }
+    + TF(0, 10, .44, flat527(t, { rooms: o.rooms || { k: 0, l: 1, b: 1 }, fridge: 1, fusedK: 1 })) + TF(-250 + 20 * Math.sin(t * .3), -160, 1, `<circle r="18" fill="#FFF6D0" opacity=".9"/><circle cx="-6" cy="-4" r="5" fill="#E2D6A8"/><circle cx="6" cy="6" r="3.5" fill="#E2D6A8"/><circle cx="5" cy="-8" r="2.5" fill="#E2D6A8"/>`); }   // 12 Dec: the moon has craters
 
 /* ================================================================ the card pictures ================================================================ */
 // 1 IT GOES OUT (the fused left eye, the right eye dark too), 2 IT STAYS LIT (the right eye lit as before), 3 IT GETS BRIGHTER (the right eye
@@ -212,8 +253,10 @@ const NOTES527 = [["A bulb that fuses has a", "broken filament."], ["Bulbs in se
 // the doodles (each about 300 x 130, origin the middle): 1 a bulb with a broken filament; 2 a loop with two bulbs; 3 two branches, one bulb out
 const doodle527 = { 1: () => `<circle cx="0" cy="-10" r="48" fill="#EAF4FF" stroke="${INK527}" stroke-width="6"/><rect x="-22" y="36" width="44" height="26" rx="4" fill="#B8C0CA" stroke="${INK527}" stroke-width="5"/>` + `<g transform="translate(0 0) scale(.9)">${filament527(0, 0, 1)}</g>`,
   2: (t, lit) => `<rect x="-140" y="-46" width="280" height="110" rx="6" fill="none" stroke="${INK527}" stroke-width="6"/>` + [-60, 60].map((x) => `<circle cx="${x}" cy="-46" r="26" fill="${lit ? "#FFF4B8" : "#EAF4FF"}" stroke="${INK527}" stroke-width="6"/>`).join("") + `<rect x="-24" y="48" width="48" height="32" fill="#FFC24A" stroke="${INK527}" stroke-width="5"/>`,
-  3: (t, fx) => `<path d="M-140 64 V-60 H140 V64 Z M-140 0 H140" fill="none" stroke="${INK527}" stroke-width="6"/>` + glow527(0, 0, 70, fx) + `<circle cx="0" cy="0" r="24" fill="${fx > .5 ? "#FFF4B8" : "#EAF4FF"}" stroke="${INK527}" stroke-width="6"/>`
-    + `<circle cx="0" cy="-60" r="24" fill="#FFFDF6" stroke="${INK527}" stroke-width="5" stroke-dasharray="7 7"/><rect x="-24" y="50" width="48" height="30" fill="#FFC24A" stroke="${INK527}" stroke-width="5"/>` };
+  // 3 (12 Dec fix): the top branch is CUT where its bulb was taken out (two wire ends, the dashed ghost bulb lifted above the gap)
+  3: (t, fx) => `<path d="M-140 64 V-60 H-36 M36 -60 H140 V64 H-140 M-140 0 H140" fill="none" stroke="${INK527}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>` + `<circle cx="-36" cy="-60" r="7" fill="${INK527}"/><circle cx="36" cy="-60" r="7" fill="${INK527}"/>`
+    + glow527(0, 0, 70, fx) + `<circle cx="0" cy="0" r="24" fill="${fx > .5 ? "#FFF4B8" : "#EAF4FF"}" stroke="${INK527}" stroke-width="6"/>`
+    + `<circle cx="0" cy="-104" r="24" fill="#FFFDF6" stroke="${INK527}" stroke-width="5" stroke-dasharray="7 7"/><rect x="-24" y="50" width="48" height="30" fill="#FFC24A" stroke="${INK527}" stroke-width="5"/>` };
 function easelB527(t, o = {}) { const lit = o.lit || [0, 0, 0], st = clamp(o.strike || 0), fx = clamp(o.fix || 0); let s = "";
   const row = (x, y, txt, col = INK527, z = NTS527) => `<text x="${n2(x)}" y="${y}" font-family="${FAM527}" font-weight="700" font-size="${z}" fill="${col}" xml:space="preserve">${esc(txt)}</text>`;
   const num = (n, y) => `<circle cx="-694" cy="${y}" r="26" fill="#C2410C"/>` + T(-694, y + 13, String(n), 36, "#fff");
@@ -252,8 +295,9 @@ function safe527(t, o = {}) { const a = clamp(o.a === undefined ? 1 : o.a), b = 
   let s = `<g filter="url(#drop)"><rect x="-750" y="-380" width="1500" height="760" rx="44" fill="#FFF8EA" stroke="${INK527}" stroke-width="10"/></g>`
     + `<rect x="-750" y="-380" width="1500" height="150" rx="44" fill="${P.sun}" stroke="${INK527}" stroke-width="10"/><rect x="-745" y="-290" width="1490" height="56" fill="${P.sun}"/>`
     + TF(-330, -305, .9, warn527()) + T(60, -276, "SAFE HANDS", 92, INK527, { ls: 6 }) + TF(440, -305, .9, warn527());
-  s += OP(a, TF(-370, 60, 1.05, socket527()) + TF(-370, 60, 1, X) + TF(-370, 290, 1, tpill(0, 0, "A SOCKET", 40, "#fff", "#5A5470", { w: 700 })));
-  s += OP(b, TF(370, 40, 1, fitting527()) + TF(370, 60, 1, X) + TF(370, 290, 1, tpill(0, 0, "A LIGHT FITTING", 40, "#fff", "#5A5470", { w: 700 })));
+  const bob = (i) => n2(5 * Math.sin(t * 2.2 + 2.1 * i));
+  s += OP(a, TF(-370, 60 + bob(0), 1.05, socket527()) + TF(-370, 60, 1, X) + TF(-370, 290, 1, tpill(0, 0, "A SOCKET", 40, "#fff", "#5A5470", { w: 700 })));
+  s += OP(b, TF(370, 40 + bob(1), 1, fitting527()) + TF(370, 60, 1, X) + TF(370, 290, 1, tpill(0, 0, "A LIGHT FITTING", 40, "#fff", "#5A5470", { w: 700 })));
   return s; }
 // a wet towel on a rail (origin the rail's middle): drips fall from its hem every 0.8 s
 function towel527(t) { const ph = (t / .8) % 1, ph2 = ((t + .4) / .8) % 1;

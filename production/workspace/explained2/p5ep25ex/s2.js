@@ -46,7 +46,8 @@ function shotFlat(t) { const r = clamp((t - MK("zflat") + .1) / .6), g = pulse(t
 // 19 INSERT: the battery train: three batteries on little wheels (a toy train), each flat end touching the next bump, the joins ringed;
 // FLAT END TO BUMP; CHOO-CHOO!
 function shotTrain(t) { const roll = Math.min(0, -140 + 140 * clamp((t - LA("z105") + .3) / 1.6)), X = (x) => 1000 + roll + x * 1.35, y = 560, r = (i) => clamp((t - MK("ztouch") + .1 - i * .35) / .5);
-  const wheels = [0, 1, 2].map((i) => { const cx = -BR525(3) + 14 + 115 + i * 230; return [-70, 70].map((dx) => `<g transform="translate(${cx + dx} 86) rotate(${n2(t * 240)})"><circle r="34" fill="#3A3550" stroke="${INK525}" stroke-width="6"/><path d="M-26 0 H26 M0 -26 V26" stroke="#C9D2DC" stroke-width="6"/></g>`).join(""); }).join("");
+  const wa = (t * 60 + roll + 140) / (34 * 1.35) * 57.3;   // 12 Dec: the wheels turn with the ground they cover (the sleepers' scroll + the roll in), no spin in place
+  const wheels = [0, 1, 2].map((i) => { const cx = -BR525(3) + 14 + 115 + i * 230; return [-70, 70].map((dx) => `<g transform="translate(${cx + dx} 86) rotate(${n2(wa)})"><circle r="34" fill="#3A3550" stroke="${INK525}" stroke-width="6"/><path d="M-26 0 H26 M0 -26 V26" stroke="#C9D2DC" stroke-width="6"/></g>`).join(""); }).join("");
   return softGround("#E6F6EA", "#FFFFFF", 191) + `<path d="M0 ${y + 175} H1920" stroke="#8A6A4A" stroke-width="14"/>` + [...Array(14)].map((_, i) => `<rect x="${n2(((i * 150 - t * 60) % 2100 + 2100) % 2100 - 90)}" y="${y + 166}" width="70" height="30" rx="6" fill="#A9703C"/>`).join("")
     + TF(1000 + roll, y, 1.35, wheels + batRow525(3, {}))
     + [1, 2].map((i) => r(i - 1) > 0 ? LAB(redTrace(ringTrace(X(-BR525(3) + 14 + i * 230), y, 74), r(i - 1), 8)) : "").join("")
@@ -72,7 +73,7 @@ function shotPipMore(t) { return softGround("#14305A", "#24487A", 221) + roundPa
 // 23 INSERT: the rising line traced through 2, 5, 8 (the graph at the left), three bulbs growing brighter at the right: BRIGHTER
 function shotLine(t) { const ln = clamp((t - MK("zgreat") + .3) / 1.6), b = (i) => clamp((t - MK("zgreat") + .1 - i * .5) / .4);
   return softGround("#FFF0DC", "#FFFFFF", 231) + TF(700, 600, .82, graph525(t, { n: 3, line: ln, bulbs: false }))
-    + [0, 1, 2].map((i) => TF(1520 + (i - 1) * 150, 620 + 140 - i * 0, .62, bulb525(t, { lit: LIT525(i + 1) * b(i) }))).join("")
+    + [0, 1, 2].map((i) => TF(1520 + (i - 1) * 175, 620 + 140 - i * 0, .62, bulb525(t, { lit: LIT525(i + 1) * b(i) }))).join("")
     + (t >= MK("zbrighter") - .2 ? TF(1700, 380, spring(t, MK("zbrighter") - .2, .4) * .7, arrow525(0, 0, 1, "#FF8A1E")) : "")
     + chipA(t, MK("zbrighter") - .1, 1520, 900, "MORE BATTERIES: BRIGHTER", 36, P.sun); }
 const SH_ZOOM = () => [
@@ -100,8 +101,9 @@ function shotRideWide(t) { return bg("daystage") + benchTable(t)
     + stageCast("basil", 700, 1050, 340, t, { poses: [[0, "surprised"]], look: 3 }) + stageCast("momo", 430, 1045, 325, t, { poses: [[0, "surprised"]], look: 3 }) + stageCast("pip", 170, 1040, 305, t, { poses: [[0, "pointing"]], look: 3 }); }
 const ridePt = () => bumpPt();
 // a copper wire, close: a thick wire across the frame at y, the flow dashes running along it (speed px/s; dir 1 = to the right)
-const bigLine = (t, y, w = 64, speed = 520, dir = 1) => { const off = n2(-dir * ((t * speed) % 260)), da = `stroke-dasharray="110 150" stroke-dashoffset="${off}"`;
-  return `<path d="M-120 ${y} H2040" stroke="${INK525}" stroke-width="${w}" stroke-linecap="butt"/><path d="M-120 ${y} H2040" stroke="#E8304A" stroke-width="${w * .72}"/><path d="M-120 ${y} H2040" stroke="#FFF6B0" stroke-width="${w * .7}" ${da} opacity=".55"/><path d="M-120 ${y} H2040" stroke="#FFC21A" stroke-width="${w * .42}" ${da}/>`; };
+// 12 Dec fix: a solid wire with round glowing beads moving along it (no long gaps that read as a broken wire); x0..x1 the wire's ends
+const bigLine = (t, y, w = 64, speed = 520, dir = 1, x0 = -120, x1 = 2040) => { const per = 210, off = n2(-dir * ((t * speed) % per) + (x0 + 120) % per), da = `stroke-dasharray="0.01 ${per - .01}" stroke-dashoffset="${off}" stroke-linecap="round"`, d = `M${x0} ${y} H${x1}`;
+  return `<path d="${d}" stroke="${INK525}" stroke-width="${w}" stroke-linecap="${x0 > -100 || x1 < 2000 ? "round" : "butt"}"/><path d="${d}" stroke="#E8304A" stroke-width="${w * .72}"/><path d="${d}" stroke="#FFF6B0" stroke-width="${w * .66}" ${da} opacity=".55"/><path d="${d}" stroke="#FFC21A" stroke-width="${w * .46}" ${da}/><path d="${d}" stroke="#FFFBE0" stroke-width="${w * .18}" ${da}/>`; };
 // the glowing dash the riders stand on (origin its middle top)
 const dashRaft = (x, y, w) => `<g transform="translate(${n2(x)} ${n2(y)})"><rect x="${-w / 2 - 18}" y="-26" width="${w + 36}" height="52" rx="26" fill="#FFF6B0" opacity=".6"/><rect x="${-w / 2}" y="-16" width="${w}" height="32" rx="16" fill="#FFC21A" stroke="${INK525}" stroke-width="5"/></g>`;
 function crew(t, x, y, h, o = {}) { const bob = 5 * Math.sin(t * 7);
@@ -118,7 +120,8 @@ function shotRush(t, o = {}) { const base = softGround("#16224A", "#24346A", 271
 // the riders' path round the bench loop (n batteries): out of the + end, along the red wire, down to the bulb, through it, along the bottom
 // and up the left side, back to the − end
 const loopAt525 = (n, u) => along525(BENCH525.loop(n), ((u % 1) + 1) % 1);
-const rider = (t, X, Y, n, u, h = 54) => { const [x, y] = loopAt525(n, u); return dashRaft(X(x), Y(y) - 4, h * 2.4) + crew(t, X(x), Y(y) - 12, h, {}); };
+const rider = (t, X, Y, n, u, h = 54) => { const [x, y] = loopAt525(n, u), [x2] = loopAt525(n, u + .004), back = x2 < x - .5;   // 12 Dec: the crew turn to face the way they travel
+  const s = dashRaft(X(x), Y(y) - 4, h * 2.4) + crew(t, X(x), Y(y) - 12, h, {}); return back ? `<g transform="translate(${n2(2 * X(x))} 0) scale(-1 1)">${s}</g>` : s; };
 // 28 WIDE: the bench circuit big, the flow dashes out of the batteries, through the bulb (GLOW!) and back; the riders on their dash
 const D28 = { x: 960, y: 560, k: 1.3 };
 function shotFlowLoop(t) { const X = (x) => D28.x + x * D28.k, Y = (y) => D28.y + y * D28.k, a = LA("r103") - .3, u = .02 + .96 * clamp((t - a) / (LB("r103") - a + .3));
@@ -134,7 +137,9 @@ function shotMore(t) { const n = nMore(t), tn = n === 1 ? -9 : n === 2 ? MK("rmo
     + TF(1720, 230, 1, tpill(0, 0, `${n} ${n > 1 ? "BATTERIES" : "BATTERY"}`, 44, "#fff", "#1F5FA8", { w: 700 }))
     + chipA(t, MK("rcur") - .1, D29.x, 1010, "MORE ELECTRIC CURRENT", 44, P.sun) + sfxWord(t, MK("rglow") - .05, 1480, 290, "GLOW!", { size: 70, d: 1.2, rot: 8 }); }
 // 30 TWO-SHOT: Basil and Pip on the dash, a big bright bulb glowing beside them (Basil: More batteries. More current. Noted.)
-function shotBigBulb(t) { return softGround("#1A2350", "#2A3570", 301) + TF(1480, 1000, 2.1, bulb525(t, { lit: 1 })) + bigLine(t, 900, 64, 420, 1)
+// 12 Dec fix: the wire ends at the holder's two screws (it no longer runs across the holder); the beads go up through the filament and on
+function shotBigBulb(t) { return softGround("#1A2350", "#2A3570", 301) + bigLine(t, 900, 64, 420, 1, -120, 1480 - 104 * 2.1) + bigLine(t, 900, 64, 420, 1, 1480 + 104 * 2.1, 2040)
+    + TF(1480, 900 + 22 * 2.1, 2.1, bulb525(t, { lit: 1, flow: { gap: 74, speed: 200, dir: 1 } }))
     + dashRaft(640, 866, 700) + stageCast("pip", 430, 856, 400, t, { look: 2, shadow: false, noreact: true, poses: [[0, "surprised"]] })
     + stageCast("basil", 850, 860, 440, t, { flip: true, look: -2, shadow: false, poses: [[0, "pointing"], [LA("r105") - .15, "sit"], [LB("r105") + .1, "arms_crossed"]] })
     + say("r105", 640, 170, t, { maxW: 560 }); }

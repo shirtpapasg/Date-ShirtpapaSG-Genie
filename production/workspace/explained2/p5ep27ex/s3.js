@@ -21,8 +21,9 @@ function shotTwoFlats(t) { const a = clamp((t - MK("sser") + .2) / .4), b = clam
 // 31 INSERT: a deep navy ground: the series flat big: the kitchen bulb fuses, and every light in the flat goes dark (the fridge too); the
 // dashes stop: ONE BULB OUT, EVERY LIGHT: DARK
 const F31 = { x: 1030, y: 560, k: 1.1 };
-function shotSerFlat(t) { const f = clamp((t - MK("sout") + .15) / .3), d = clamp((t - MK("sout") - .2) / .3), on = 1 - d;
-  return softGround("#141C40", "#22306A", 311) + flatAt(t, F31.x, F31.y, F31.k, { rooms: { k: 1 - f, l: on, b: on }, fridge: on, fusedK: f, wire: "series", ov: .9, flow: 1 })
+// 12 Dec: a slow push in (the dark flat held still); in series every light goes out TOGETHER (one path), so they do not go out one by one
+function shotSerFlat(t) { const f = clamp((t - MK("sout") + .15) / .3), d = clamp((t - MK("sout") - .2) / .3), on = 1 - d, k = F31.k * (1 + .035 * eio(clamp((t - MK("sout")) / 5)));
+  return softGround("#141C40", "#22306A", 311) + flatAt(t, F31.x, F31.y, k, { rooms: { k: 1 - f, l: on, b: on }, fridge: on, fusedK: f, wire: "series", ov: .9, flow: 1 })
     + chipA(t, LA("s102") + .1, 260, 140, "IN SERIES", 46, "#fff", "#C2410C") + chipA(t, MK("sout") - .1, F31.x - 400 * F31.k, 980, "ONE BULB OUT", 44, "#fff", "#5A5470")
     + chipA(t, MK("sdark") - .1, F31.x + 260, 980, "EVERY LIGHT: DARK", 46, P.sun); }
 // 32 INSERT: a light mint ground: the parallel flat big: the kitchen bulb fuses; only its branch stops, the other rooms stay lit, the fridge
@@ -34,7 +35,9 @@ function shotParFlat(t) { const f = clamp((t - LA("s103") - .3) / .3);
 // 33 INSERT: a deep plum ground: a block of flats at night, every flat lit (no overlay: the real look): USUALLY IN PARALLEL (HOUSEHOLD
 // CIRCUITS pops above the block)
 function shotBlock(t) { let s = softGround("#2A1638", "#3E2252", 331) + `<g filter="url(#drop)"><rect x="200" y="320" width="1520" height="640" rx="18" fill="#B8AE9C" stroke="${INK527}" stroke-width="8"/></g>`;
-  [[0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [2, 1]].forEach(([c, r], i) => { s += flatAt(t, 450 + c * 510, 470 + r * 310, .37, { rooms: { k: i === 4 ? 0 : 1, l: 1, b: i === 2 ? .6 : 1 }, fridge: 1 }); });
+  // 12 Dec: the flats' lights come on one after another as the shot opens (it used to sit still)
+  const on = (i, j) => clamp((t - gapCut("s103", "s104") - .15 - (i * 3 + j) * .07) / .2);
+  [[0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [2, 1]].forEach(([c, r], i) => { s += flatAt(t, 450 + c * 510, 470 + r * 310, .37, { rooms: { k: i === 4 ? 0 : on(i, 0), l: on(i, 1), b: (i === 2 ? .6 : 1) * on(i, 2) }, fridge: 1 }); });
   return s + `<rect x="200" y="960" width="1520" height="40" fill="#8E8576"/>` + chipA(t, MK("spar2") - .1, 960, 1030, "USUALLY IN PARALLEL", 46, P.sun); }
 // 34 CLOSE-UP: Momo big at the left (lights stay on, the fridge stays cold!), the parallel flat's fridge and the lit living room in a round
 // panel (a warm teal ground)
@@ -47,7 +50,7 @@ const R35 = { x: 820, y: 1010, k: 1.42 };
 function shotToySwitch(t) { const o0 = MK("sswitch") + .15, c0 = MK("sctl") + .2, sw = clamp((t - o0) / .2) - clamp((t - c0) / .2), X = (x) => R35.x + x * R35.k, Y = (y) => R35.y + y * R35.k;
   return softGround("#EEE6FA", "#FFFFFF", 351) + TF(R35.x, R35.y, R35.k, robot527(t, { loop: 1, flow: 1, eyes: [1, 1], sw }))
     + (t >= o0 ? sfxWord(t, o0, X(320), Y(-420), "CLICK!", { size: 60, d: .8, rot: 8 }) : "") + (t >= c0 ? sfxWord(t, c0, X(320), Y(-420), "CLICK!", { size: 60, d: .8, rot: -8 }) : "")
-    + chipA(t, MK("stoy") - .1, 330, 160, "IN A TOY", 46, "#fff", "#7A3FB8") + leadA(t, MK("sswitch") - .1, X(330), Y(-210), X(150), Y(-296)) + chipA(t, MK("sswitch") - .1, X(430), Y(-180), "SWITCH IN SERIES", 42, "#fff", "#1F5FA8")
+    + chipA(t, MK("stoy") - .1, 330, 160, "IN A TOY", 46, "#fff", "#7A3FB8") + leadA(t, MK("sswitch") - .1, X(330), Y(-210), X(94), Y(-326)) + chipA(t, MK("sswitch") - .1, X(430), Y(-180), "SWITCH IN SERIES", 42, "#fff", "#1F5FA8")
     + chipA(t, MK("sctl") - .1, 1500, 900, "ONE SWITCH CONTROLS BOTH", 38, P.sun); }
 const SH_SIDE = () => [
   { t0: SCN.side.t0, kind: "INS", subj: ["two-flats"], scene: "side", away: 1, label: "INSERT: side by side: two HDB flats at night, all lit, plain diagram lines over each: IN SERIES (one loop), IN PARALLEL (a branch to each room)", render: (t) => shotTwoFlats(t) + HUD(t) },
@@ -127,7 +130,8 @@ const SH_ANSWER = () => [
 ];
 /* ---------------------------------------------------------------- SAFE HANDS (README EP22-28) ---------------------------------------------------------------- */
 // 53: the yellow ⚠ SAFE HANDS badge: a wall socket and a ceiling light fitting, each with a red cross; ASK AN ADULT
-function shotSafe(t) { const a = clamp((t - MK("fsock") + .3) / .4), b = clamp((t - MK("ffit") + .3) / .4);
+// 12 Dec fix: the first panel is already in as the badge opens (it used to open blank)
+function shotSafe(t) { const a = clamp((t - Math.min(MK("fsock") - .3, SCN.safe.t0 - .3)) / .4), b = clamp((t - MK("ffit") + .3) / .4);
   return softGround("#FFF4CC", "#FFFFFF", 531) + TF(960, 520, spring(t, SCN.safe.t0, .45) * .92, safe527(t, { a, b })) + chipA(t, MK("felec") - .1, 960, 1000, "ASK AN ADULT", 50, "#fff", "#C2183A"); }
 // 54 CU: Momo, serious, beside a dripping wet towel on a rail (water and electricity don't mix!)
 function shotTowel(t) { const tiles = `<rect width="1920" height="1080" fill="#DDEEF2"/>` + [...Array(12)].map((_, i) => `<path d="M${i * 170} 0 V1080" stroke="#C3DCE2" stroke-width="5"/>`).join("") + [...Array(7)].map((_, i) => `<path d="M0 ${i * 170} H1920" stroke="#C3DCE2" stroke-width="5"/>`).join("");
@@ -198,7 +202,7 @@ const SH_END = () => [
     render: (t) => sunburst(t) + stageCast("momo", 230, 1060, 300, t, { poses: [[0, "sit"]] }) + stageCast("basil", 1690, 1060, 300, t, { flip: true, poses: [[0, "sit"]] }) + logo(t) },
   { t0: gapCut("uk_parallel", "hk_fuses"), kind: "MED", subj: ["kw-2", "pip", "basil"], scene: "kwrecap", label: "MEDIUM: Pip and Basil read along (3, 4)",
     render: (t) => `<rect width="1920" height="1080" fill="#1E5A3A"/>` + `<g opacity=".3" transform="translate(960 540) rotate(${n2(-t * 8)})">${[...Array(12)].map((_, i) => `<path d="M0 0 L${n2(1400 * Math.cos(i * Math.PI / 6))} ${n2(1400 * Math.sin(i * Math.PI / 6))} L${n2(1400 * Math.cos(i * Math.PI / 6 + .16))} ${n2(1400 * Math.sin(i * Math.PI / 6 + .16))}Z" fill="#6FCF7A"/>`).join("")}</g>`
-      + stageCast("pip", 300, 1230, 520, t, { poses: [[0, "sit"]] }) + stageCast("basil", 1620, 1230, 520, t, { flip: true, poses: [[0, "sit"]] }) + logo(t) },
+      + stageCast("pip", 300, 1110, 520, t, { poses: [[0, "sit"]] }) + stageCast("basil", 1620, 1110, 520, t, { flip: true, poses: [[0, "sit"]] }) + logo(t) },   // 12 Dec: raised 120 px (Pip was cut off at the bottom)
   { t0: gapCut("uk_open_circuit", "hk_closed_circuit"), kind: "WIDE", subj: ["kw-3", "momo", "pip", "basil"], scene: "kwrecap", label: "WIDE: the read-along, the last two pills (5, 6, Well done!)",
     render: (t) => `<rect width="1920" height="1080" fill="#0F6E8C"/>` + `<g opacity=".28" transform="translate(960 540) rotate(${n2(t * 7)})">${[...Array(14)].map((_, i) => `<path d="M0 0 L${n2(1400 * Math.cos(i * Math.PI / 7))} ${n2(1400 * Math.sin(i * Math.PI / 7))} L${n2(1400 * Math.cos(i * Math.PI / 7 + .14))} ${n2(1400 * Math.sin(i * Math.PI / 7 + .14))}Z" fill="${P.sun}"/>`).join("")}</g>`
       + stageCast("momo", 200, 1070, 280, t, { poses: [[0, "sit"]], look: 3 }) + stageCast("pip", 1510, 1070, 270, t, { flip: true, poses: [[0, "sit"]], look: -3 }) + stageCast("basil", 1750, 1070, 280, t, { flip: true, poses: [[0, "sit"]], look: -3 })

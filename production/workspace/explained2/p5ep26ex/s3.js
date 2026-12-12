@@ -106,7 +106,8 @@ const SH_ANSWER = () => [
 ];
 /* ---------------------------------------------------------------- SAFE HANDS (README EP22-28) ---------------------------------------------------------------- */
 // 53: the yellow ⚠ SAFE HANDS badge: a battery circuit with a tick (BATTERIES ONLY); a wall socket with a cross (NEVER TOUCH)
-function shotSafe(t) { const a = clamp((t - MK("fbat") + .3) / .4), b = clamp((t - MK("fsock") + .3) / .4);
+// 12 Dec: the first panel fills as the badge opens (no blank card)
+function shotSafe(t) { const a = clamp((t - Math.min(MK("fbat") - .3, SCN.safe.t0 - .3)) / .4), b = clamp((t - MK("fsock") + .3) / .4);
   return softGround("#FFF4CC", "#FFFFFF", 531) + TF(960, 560, spring(t, SCN.safe.t0, .45), safe526(t, { a, b })); }
 // 54 CU: Basil, serious, at the left; a watering can kept far away on the floor; the bench circuit on its table at the right; KEEP APART
 function shotCan(t) { const tiles = `<rect width="1920" height="1080" fill="#E6F0E8"/>` + [...Array(12)].map((_, i) => `<path d="M${i * 170} 0 V1080" stroke="#CFE0D2" stroke-width="5"/>`).join("") + `<rect y="900" width="1920" height="180" fill="#C9B79A"/>`;
@@ -176,7 +177,7 @@ const SH_END = () => [
     render: (t) => sunburst(t) + stageCast("momo", 230, 1060, 300, t, { poses: [[0, "sit"]] }) + stageCast("basil", 1690, 1060, 300, t, { flip: true, poses: [[0, "sit"]] }) + logo(t) },
   { t0: gapCut("uk_dimmer", "hk_parallel"), kind: "MED", subj: ["kw-2", "pip", "basil"], scene: "kwrecap", label: "MEDIUM: Pip and Basil read along (3, 4)",
     render: (t) => `<rect width="1920" height="1080" fill="#1E5A3A"/>` + `<g opacity=".3" transform="translate(960 540) rotate(${n2(-t * 8)})">${[...Array(12)].map((_, i) => `<path d="M0 0 L${n2(1400 * Math.cos(i * Math.PI / 6))} ${n2(1400 * Math.sin(i * Math.PI / 6))} L${n2(1400 * Math.cos(i * Math.PI / 6 + .16))} ${n2(1400 * Math.sin(i * Math.PI / 6 + .16))}Z" fill="#6FCF7A"/>`).join("")}</g>`
-      + stageCast("pip", 300, 1230, 520, t, { poses: [[0, "sit"]] }) + stageCast("basil", 1620, 1230, 520, t, { flip: true, poses: [[0, "sit"]] }) + logo(t) },
+      + stageCast("pip", 300, 1110, 520, t, { poses: [[0, "sit"]] }) + stageCast("basil", 1620, 1110, 520, t, { flip: true, poses: [[0, "sit"]] }) + logo(t) },   // 12 Dec: raised 120 px (they were cut off at the bottom)
   { t0: gapCut("uk_separate_path", "hk_remains_the_same"), kind: "WIDE", subj: ["kw-3", "momo", "pip", "basil"], scene: "kwrecap", label: "WIDE: the read-along, the last pill (5, Well done!)",
     render: (t) => `<rect width="1920" height="1080" fill="#0F6E8C"/>` + `<g opacity=".28" transform="translate(960 540) rotate(${n2(t * 7)})">${[...Array(14)].map((_, i) => `<path d="M0 0 L${n2(1400 * Math.cos(i * Math.PI / 7))} ${n2(1400 * Math.sin(i * Math.PI / 7))} L${n2(1400 * Math.cos(i * Math.PI / 7 + .14))} ${n2(1400 * Math.sin(i * Math.PI / 7 + .14))}Z" fill="${P.sun}"/>`).join("")}</g>`
       + stageCast("momo", 200, 1070, 280, t, { poses: [[0, "sit"]], look: 3 }) + stageCast("pip", 1510, 1070, 270, t, { flip: true, poses: [[0, "sit"]], look: -3 }) + stageCast("basil", 1750, 1070, 280, t, { flip: true, poses: [[0, "sit"]], look: -3 })

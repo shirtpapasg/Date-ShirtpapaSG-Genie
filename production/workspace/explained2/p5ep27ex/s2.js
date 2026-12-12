@@ -19,7 +19,8 @@ function shotSer2(t) { const X = (x) => S15.x + x * S15.k, Y = (y) => S15.y + y 
 // 16 INSERT: a deep teal ground: the same board; the one path traced in red round the loop (out of the battery, through both bulbs, back):
 // ELECTRICITY FLOWS, ONE PATH, THROUGH BOTH BULBS
 const S16 = { x: 960, y: 600, k: .92 };
-const SER_LOOP = () => { const y = SER527.top, R = SER527.rail, [bx, by] = SER527.bat; return `M${bx + 120} ${by} H${R} V${y} H${-R} V${by} H${bx - 120}`; };
+// 12 Dec fix: the trace goes up through each bulb's filament (SER527.loop), not along the holders
+const SER_LOOP = () => pl527(SER527.loop());
 function shotSerPath(t) { const u = clamp((t - MK("zone") + .2) / 1.4);
   return softGround("#0F4A5A", "#1E6A7A", 161) + serAt(t, S16.x, S16.y, S16.k, { flow: 1 }) + LAB(TF(S16.x, S16.y, S16.k, redTrace(SER_LOOP(), u, 10)))
     + chipA(t, MK("zflows") - .1, 960, 980, "ELECTRICITY FLOWS", 48, P.sun) + chipA(t, MK("zone") - .1, 1660, 300, "ONE PATH", 50, "#fff", "#C2183A")
@@ -43,8 +44,10 @@ function shotUnscrew(t, o = {}) { const u = clamp((t - MK("move") - .45) / .9), 
     + (u > 0 && u < 1 ? sfxWord(t, MK("move") + .5, 360, 260, "TWIST!", { size: 64, d: .9, rot: -8 }) : ""); }
 // 19 INSERT: a deep navy ground: the whole board, one holder empty, the other bulb dark, no dashes anywhere: NO CURRENT; BULBS LEFT LIT: 0
 const S19 = { x: 960, y: 590, k: .9 };
-function shotAllOut(t) { return softGround("#141C40", "#22306A", 191) + serAt(t, S19.x, S19.y, S19.k, { empty: [1, 0] })
-    + chipA(t, MK("zcur") - .1, 960, 180, "NO ELECTRIC CURRENT", 46, "#fff", "#2F6FD6") + LAB(redTrace(ringTrace(S19.x + SER527.glass[1][0] * S19.k, S19.y + SER527.glass[1][1] * S19.k, 92), clamp((t - MK("zout") + .1) / .5), 8))
+// 12 Dec: a slow push in (the frame held still for about 6 s); the empty holder's red X pulses
+function shotAllOut(t) { const k = S19.k * (1 + .045 * eio(clamp((t - MK("zcur") + 1.2) / 7)));
+  return softGround("#141C40", "#22306A", 191) + serAt(t, S19.x, S19.y, k, { empty: [1, 0] })
+    + chipA(t, MK("zcur") - .1, 960, 180, "NO ELECTRIC CURRENT", 46, "#fff", "#2F6FD6") + LAB(redTrace(ringTrace(S19.x + SER527.glass[1][0] * k, S19.y + SER527.glass[1][1] * k, 92), clamp((t - MK("zout") + .1) / .5), 8))
     + chipA(t, MK("zout") - .1, 960, 1000, "BULBS LEFT LIT: 0", 50, P.sun); }
 // 20 CLOSE-UP: Pip big at the left (one out, all out!), the dark board in a round panel at the right (a warm plum ground)
 function shotPipAll(t) { return softGround("#5A1E4A", "#7A2E6A", 201) + roundPanel(1360, 640, 300, `<rect x="1060" y="340" width="600" height="600" fill="#FFF6E8"/>` + serAt(t, 1360, 700, .5, { empty: [1, 0] }), "#FFF6E8", "pa527")
@@ -84,8 +87,10 @@ function shotRideWide(t) { return bg("daystage") + rbBoard(t)
     + stageCast("basil", 700, 1050, 340, t, { poses: [[0, "surprised"]], look: 3 }) + stageCast("momo", 430, 1045, 325, t, { poses: [[0, "surprised"]], look: 3 }) + stageCast("pip", 170, 1040, 305, t, { poses: [[0, "pointing"]], look: 3 }); }
 const ridePt = () => [RB27.x + PAR527.bat[0] * RB27.k, RB27.y + PAR527.bat[1] * RB27.k];   // the battery
 // a drawn line, close: a thick ink line across the frame at y, the flow dashes running along it (speed px/s; dir 1 = to the right)
-const flowD = (d, t, w, speed, dir) => { const off = n2(-dir * ((t * speed) % 260)), da = `stroke-dasharray="110 150" stroke-dashoffset="${off}"`;
-  return `<path d="${d}" stroke="${INK527}" stroke-width="${w}" fill="none" stroke-linejoin="round"/><path d="${d}" stroke="#FFF6B0" stroke-width="${w * .7}" fill="none" ${da} opacity=".55"/><path d="${d}" stroke="#FFC21A" stroke-width="${w * .42}" fill="none" ${da}/>`; };
+// 12 Dec fix: a solid line with round beads of light moving along it (the old long dashes read as a broken line)
+const flowD = (d, t, w, speed, dir) => { const off = n2(-dir * ((t * speed) % 200)), da = `stroke-dasharray="0.01 199.99" stroke-dashoffset="${off}"`;
+  return `<path d="${d}" stroke="${INK527}" stroke-width="${w}" fill="none" stroke-linejoin="round"/><path d="${d}" stroke="#FFF6B0" stroke-width="${n2(w * .88)}" fill="none" ${da} stroke-linecap="round" opacity=".55"/>`
+    + `<path d="${d}" stroke="#FFC21A" stroke-width="${n2(w * .58)}" fill="none" ${da} stroke-linecap="round"/><path d="${d}" stroke="#FFFBE0" stroke-width="${n2(w * .24)}" fill="none" ${da} stroke-linecap="round" opacity=".9"/>`; };
 const bigLine = (t, y, w = 64, speed = 520, dir = 1) => flowD(`M-120 ${y} H2040`, t, w, speed, dir);
 // the glowing dash the riders stand on (origin its middle top)
 const dashRaft = (x, y, w) => `<g transform="translate(${n2(x)} ${n2(y)})"><rect x="${-w / 2 - 18}" y="-26" width="${w + 36}" height="52" rx="26" fill="#FFF6B0" opacity=".6"/><rect x="${-w / 2}" y="-16" width="${w}" height="32" rx="16" fill="#FFC21A" stroke="${INK527}" stroke-width="5"/></g>`;
@@ -101,7 +106,8 @@ function shotRush(t, o = {}) { const base = paperG() + speedLines(t) + flowD("M1
     + chipA(t, MK("rpaths") - .1, 1560, 560, "TWO PATHS", 50, P.sun)
     + sfxWord(t, MK("shrinkmove") + TRX.dur(TRS, "shrink") + .1, 1560, 300, "WHOOSH!", { size: 64, d: 1.1, rot: -6 }) + say("r102", 820, 200, t, { maxW: 560 }); }
 // the riders' path round OUR branch of the ladder (out of +, up the right rail, through our bulb, down the left rail, back to −)
-const OURPATH = () => { const R = PAR527.rail, [bx, by] = PAR527.bat, y = PAR527.y[0]; return [[bx + 120, by], [R, by], [R, y], [0, y], [-R, y], [-R, by], [bx - 120, by]]; };
+// 12 Dec fix: up through our bulb's filament (PAR527.path), not along its holder
+const OURPATH = () => PAR527.path(0);
 const polyAt = (pts, u) => { const seg = pts.slice(1).map((p, i) => Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1])), L = seg.reduce((a, b) => a + b, 0); let d = clamp(u) * L;
   for (let i = 0; i < seg.length; i++) { if (d <= seg[i] || i === seg.length - 1) { const f = seg[i] ? Math.min(1, d / seg[i]) : 0; return [lerp(pts[i][0], pts[i + 1][0], f), lerp(pts[i][1], pts[i + 1][1], f)]; } d -= seg[i]; } return pts[0]; };
 const rider = (t, X, Y, u, h = 50) => { const [x, y] = polyAt(OURPATH(), u); return dashRaft(X(x), Y(y) - 4, h * 2.4) + crew(t, X(x), Y(y) - 12, h, {}); };
@@ -120,13 +126,17 @@ function shotTaken(t) { const u = clamp((t - MK("rtaken") + .3) / .9), gx = D25.
 // 26 INSERT: a deep navy ground: the ladder, the other holder empty, OUR path still lit, its dashes still running, traced: OUR PATH; CLOSED
 // CIRCUIT (CLOSED CIRCUIT pops); OUR BULB: LIT
 const D26 = { x: 960, y: 660, k: .9 };
-function shotOurLit(t) { const X = (x) => D26.x + x * D26.k, Y = (y) => D26.y + y * D26.k, d = OURPATH().map((p, i) => (i ? "L" : "M") + p.join(" ")).join(" ");
-  return softGround("#1A2350", "#2A3570", 261) + parAt(t, D26.x, D26.y, D26.k, { flow: 1, empty: [0, 1] }) + LAB(TF(D26.x, D26.y, D26.k, redTrace(d, clamp((t - MK("rour") + .2) / 1.2), 10)))
+// 12 Dec: the trace thinner (the beads show either side of it) and a slow push in
+function shotOurLit(t) { const k = D26.k * (1 + .04 * eio(clamp((t - MK("rour") + .6) / 5))), X = (x) => D26.x + x * k, Y = (y) => D26.y + y * D26.k, d = pl527(OURPATH());
+  return softGround("#1A2350", "#2A3570", 261) + parAt(t, D26.x, D26.y, k, { flow: 1, empty: [0, 1] }) + LAB(TF(D26.x, D26.y, k, redTrace(d, clamp((t - MK("rour") + .2) / 1.2), 6)))
     + chipA(t, MK("rour") - .1, 280, Y(-120), "OUR PATH", 48, "#fff", "#1F8A4C") + chipA(t, MK("rlit") - .1, 1640, Y(-120), "OUR BULB: LIT", 44, P.sun)
     + chipA(t, MK("kwclosed") + 2.4, 960, 1020, "CLOSED CIRCUIT", 50, "#fff", "#1F8A4C"); }
 // 27 TWO-SHOT: Basil and Pip big on the dash at a corner of our path, our bulb glowing up the line (Basil arms crossed: noted)
-function shotCorner(t) { const d = "M-120 880 H1400 V-120";
-  return paperG("#FFFDF6") + flowD(d, t, 70, 520, 1) + TF(1400, 640, 1.2, bulb527(t, { lit: 1 }))
+// 12 Dec fix: the bulb stands IN the upright line (turned so both its screws sit on the line, the line cut at each screw), the flow going
+// up the line, into the lower screw, up through the filament and out of the upper screw (it used to sit across an unbroken line)
+const CB27 = { x: 1400 - 24 * 2, y: 430, k: 2 };
+function shotCorner(t) { const k = CB27.k, yb = CB27.y + 96 * k, yt = CB27.y - 96 * k;
+  return paperG("#FFFDF6") + flowD(`M-120 880 H1400 V${n2(yb)}`, t, 70, 520, 1) + flowD(`M1400 ${n2(yt)} V-120`, t, 70, 520, 1) + TF(CB27.x, CB27.y, k, bulb527(t, { lit: 1, flow: { dir: -1, speed: 230 } }), 90)
     + dashRaft(820, 846, 760) + stageCast("pip", 560, 836, 430, t, { look: 2, shadow: false, noreact: true, poses: [[0, "surprised"]] })
     + stageCast("basil", 1010, 840, 460, t, { flip: true, look: 2, shadow: false, poses: [[0, "pointing"], [LA("r106") - .15, "sit"], [LB("r106") + .1, "arms_crossed"]] })
     + chipA(t, MK("rnoted") - .1, 1660, 960, "STILL CLOSED", 44, P.sun) + say("r106", 760, 200, t, { maxW: 520 }); }

@@ -33,7 +33,8 @@ const deskTop = DK.y + 6;
 // Momo's torch lying on the desk (its foot on y; torch525's options: out, wire, lit) and the toy fan lying beside it
 const deskTorch = (t, x, y, k, o = {}) => TF(x, y - 82 * k, k, torch525(t, o));
 const deskFan = (t, x, y, k) => TF(x, y - 64 * k, k, fan525(t, {}), -84);
-function deskWorld(t, o = {}) { return TF(DK.x, DK.y, DK.k, desk514(t, {})) + deskTorch(t, 1010, deskTop, .34, { out: o.out === undefined ? 1 : o.out, wire: o.wire === undefined ? 1 : o.wire, lit: o.lit || 0 })
+// 12 Dec fix: once the battery is out it is TAKEN AWAY (gone: no second battery floating over the torch); the one loose battery lies on the desk
+function deskWorld(t, o = {}) { const out = o.out === undefined ? 1 : o.out; return TF(DK.x, DK.y, DK.k, desk514(t, {})) + deskTorch(t, 1010, deskTop, .34, { out, gone: out >= 1 ? 1 : 0, wire: o.wire === undefined ? 1 : o.wire, lit: o.lit || 0 })
     + (o.out === 0 ? "" : TF(1200, deskTop - 18, .26, battery525({}), 8)) + deskFan(t, 1330, deskTop, .3); }
 const deskW = () => stageBG("vdv2", [960, 540], 1, [960, 540]);
 const deskCU = (wx, wy = 640, z = 2.0, blur = 6, o = {}) => stageBG("vdv2", [wx, wy], z, [960, 560], { blur });
@@ -50,8 +51,13 @@ function deskWide(t, o = {}) { let s = deskW() + deskWorld(t, o);
 // TWO BATTERIES?; CLICK! in the air
 const OS = 950;
 const openOut = (t) => .55 + .45 * clamp(t / 1.4), openWire = (t) => lerp(.3, 1, clamp((t - MK("owire") + .2) / .8));
+// 12 Dec fix: the battery lifts out (0-1.4 s), then drops and lies on the desk in front of the torch (it no longer hangs frozen in the air)
+function openBat(t) { const k = .92, ty = OS - 82 * k, slot = [1110 + TOR525.back * k, ty], up = [1110 + (TOR525.back - 40) * k, ty - 250 * k], rest = [985, OS + 18];
+  if (t < 1.4) { const u = eio(clamp(openOut(t))); return TF(lerp(slot[0], up[0], u), lerp(slot[1], up[1], u), .96 * k, battery525({}), -16 * u); }
+  const f = clamp((t - 1.4) / .75), fx = eio(f), fy = f * f, b = t > 2.15 ? 7 * Math.exp(-(t - 2.15) * 6) * Math.abs(Math.sin((t - 2.15) * 14)) : 0;
+  return TF(lerp(up[0], rest[0], fx), lerp(up[1], rest[1], fy) - b, lerp(.96 * k, .58, fx), battery525({}), lerp(-16, -3, fx)); }
 function openFirst(t) { return deskCU(980, 560, 2.0, 6) + `<rect width="1920" height="1080" fill="#FFF6E8" opacity=".12"/>` + deskStrip(OS)
-    + deskFan(t, 1700, OS, .5) + deskTorch(t, 1110, OS, .92, { out: openOut(t), wire: openWire(t) })
+    + deskFan(t, 1700, OS, .5) + deskTorch(t, 1110, OS, .92, { out: openOut(t), gone: 1, wire: openWire(t) }) + openBat(t)
     + stageCast("momo", 400, 1110, 660, t, { look: 2, poses: [[0, "sit"], [LB("o001") + .1, "cheer"]] }); }
 const hookBig = (t) => slamV2("WHY DOES THE FAN NEED", 104, 70, "#fff", clamp((t + .25) / .3), 1180) + slamV2("TWO BATTERIES?", 208, 92, P.sun, clamp((t + .15) / .3), 1180);
 const hookWords = () => T(960, 70, "WHY DOES THE FAN NEED TWO BATTERIES?", 44, P.sun, { ls: 2, x: `stroke="${P.ink}" stroke-width="12" stroke-linejoin="round" paint-order="stroke"` });
@@ -64,7 +70,7 @@ const SH_OPEN = () => [
     render: (t) => deskWide(t, { pp: [[0, "surprised"], [LA("o002") - .15, "sit"], [LB("o002") + .1, "surprised"]], mp: [[0, "cheer"]], bp: [[0, "thinking"]] }) + hookWords() + say("o002", 1000, 400, t, { maxW: 520 }) + LOGO(t) },
   /* 3 CLOSE-UP: Basil (arms crossed: a battery is a battery), the torch close beside him on the desk */
   { t0: gapCut("o002", "o003"), kind: "CU", subj: ["basil", "torch"], scene: "hook", label: "CLOSE-UP: Basil: Same light, Momo. A battery is a battery. Obviously. (arms crossed before and after; the torch beside him)",
-    render: (t) => deskCU(760, 600, 2.2, 6) + deskStrip(990) + deskTorch(t, 560, 990, .78, { out: 1, wire: 1 }) + TF(470, 990 - 30, .5, battery525({}), 6)
+    render: (t) => deskCU(760, 600, 2.2, 6) + deskStrip(990) + deskTorch(t, 560, 990, .78, { out: 1, gone: 1, wire: 1 }) + TF(400, 1010, .46, battery525({}), -3)
       + stageCast("basil", 1330, 1420, 1100, t, { flip: true, look: -2, poses: [[0, "arms_crossed"], [LA("o003") - .15, "sit"], [LB("o003") + .1, "arms_crossed"]] }) + say("o003", 700, 200, t, { maxW: 560 }) + LOGO(t) },
   /* 4 CLOSE-UP: Pip (thinking: are you sure?), a torch and a "?" in a round panel beside him (a deep blue ground) */
   { t0: gapCut("o003", "o004"), kind: "CU", subj: ["pip", "torch-q"], scene: "hook", label: "CLOSE-UP: Pip: Um... are you sure? (thinking; a torch and a ? in a round panel; goggles whole)",
@@ -84,7 +90,8 @@ function x2fixCard(t, n, o = {}) { const col = CARDC[n - 1], [l1, l2] = FIXLAB3[
   if (o.glow) s = `<rect x="-252" y="-272" width="504" height="544" rx="44" fill="none" stroke="${P.sun}" stroke-width="${n2(14 * o.glow)}" opacity="${n2(Math.min(1, o.glow))}"/>` + s;
   if (o.stamp && t >= o.stamp[1]) s += TF(0, -70, lerp(2, 1, eo((t - o.stamp[1]) / .15)), `<g transform="rotate(-12)"><rect x="-190" y="-50" width="380" height="100" rx="18" fill="${P.leaf}" stroke="#fff" stroke-width="8"/>${T(0, 22, o.stamp[0], 60, "#fff")}</g>`);
   return s; }
-const cards3 = (t, xs, y, k, o = {}) => [1, 2, 3].map((n) => TF(xs[n - 1], y, k, x2fixCard(t, n, { glow: o.glow ? o.glow(n) : 0, stamp: o.stamp ? o.stamp(n) : null }))).join("");
+// 12 Dec: the cards sway a little (they used to sit still)
+const cards3 = (t, xs, y, k, o = {}) => [1, 2, 3].map((n) => TF(xs[n - 1], y + 4 * Math.sin(t * 1.7 + n * 2.1), k, x2fixCard(t, n, { glow: o.glow ? o.glow(n) : 0, stamp: o.stamp ? o.stamp(n) : null }), 1.1 * Math.sin(t * 1.3 + n * 1.9))).join("");
 const stageQ = (t, txt) => { const z = Math.min(50, 50 * 800 / tw(txt, 50, 700)); return DHUD(T(tw(txt, 50, 700) > 800 ? 870 : 960, 70, txt, z, "#fff", { ls: 2, x: `stroke="${P.ink}" stroke-width="10" stroke-linejoin="round" paint-order="stroke"` })); };
 const QTXT = "What happens to the bulb?";
 // 7 INSERT: the torch opened, big on a pale blue ground: TWO BATTERIES, JOINED IN A LINE (bump to flat end); on "She takes one out" the back
@@ -92,7 +99,7 @@ const QTXT = "What happens to the bulb?";
 const PT = { x: 900, y: 600, k: 1.45 };
 const ptX = (x) => PT.x + x * PT.k, ptY = (y) => PT.y + y * PT.k;
 function shotPickTorch(t) { const u = clamp((t - MK("lout") + .2) / .9);
-  return softGround("#E4EEF8", "#FFFFFF", 71) + TF(PT.x, PT.y, PT.k, torch525(t, { out: u }))
+  return softGround("#E4EEF8", "#FFFFFF", 71) + TF(PT.x, PT.y + 5 * Math.sin(t * 1.7), PT.k, torch525(t, { out: u }), .5 * Math.sin(t * 1.1))   // 12 Dec: a gentle float
     + leadA(t, MK("lbat") - .1, ptX(-65), ptY(-190), ptX(-65), ptY(-60)) + chipA(t, MK("lbat") - .1, ptX(-65), ptY(-230), "TWO BATTERIES", 46, P.sun)
     + chipA(t, MK("lline") - .1, ptX(-65), ptY(220), "JOINED IN A LINE", 44, "#fff", "#1F5FA8")
     + (u > 0 ? chipA(t, MK("lout") - .1, 1560, 300, "ONE TAKEN OUT", 44, "#fff", "#C2410C") : ""); }

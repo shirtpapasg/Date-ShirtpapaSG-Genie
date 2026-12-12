@@ -43,10 +43,12 @@ const along526 = (Q, u) => { const L = []; let tot = 0; for (let i = 1; i < Q.le
 const glow526 = (x, y, r, a) => a > .02 ? `<circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(r)}" fill="url(#e526Glow)" opacity="${n2(Math.min(1, a))}"/>` : "";
 const mixC526 = (a, b, u) => { const h = (s) => [1, 3, 5].map((i) => parseInt(s.slice(i, i + 2), 16)); const A = h(a), B = h(b); return "#" + A.map((v, i) => Math.round(lerp(v, B[i], clamp(u))).toString(16).padStart(2, "0")).join(""); };
 // the brightness of each identical bulb: one alone (score 9) = 1; two in series (4) = .42; three in series (2) = .2; parallel always 1
-const SERLIT526 = [0, 1, .36, .13];
-// flow dashes along a path d (all moving together), w the width, sp the speed
-const dashes526 = (t, d, w = 12, sp = 160, a = 1) => { const off = n2(-((t * sp) % 80)), da = `stroke-dasharray="26 54" stroke-dashoffset="${off}"`;
-  return `<path d="${d}" stroke="#FFF6B0" stroke-width="${n2(w * 1.8)}" fill="none" ${da} stroke-linecap="round" opacity="${n2(a * .5)}"/><path d="${d}" stroke="#FFC21A" stroke-width="${w}" fill="none" ${da} stroke-linecap="round" opacity="${n2(a)}"/>`; };
+const SERLIT526 = [0, 1, .36, .2];   // 12 Dec: three in series raised from .13 (it read as unlit); the glow also has a small floor
+// the flow along a path d (all moving together): small glowing beads ON TOP of a solid wire (12 Dec fix: the old 26-on / 54-off dashes read
+// as a broken wire); w the wire's core width, sp the speed
+const dashes526 = (t, d, w = 12, sp = 160, a = 1) => { const off = n2(-((t * sp) % 80)), da = `stroke-dasharray="0.01 79.99" stroke-dashoffset="${off}"`;
+  return `<path d="${d}" stroke="#FFF6B0" stroke-width="${n2(w * 1.5)}" fill="none" ${da} stroke-linecap="round" opacity="${n2(a * .55)}"/><path d="${d}" stroke="#FFC21A" stroke-width="${n2(w * .95)}" fill="none" ${da} stroke-linecap="round" opacity="${n2(a)}"/>`
+    + `<path d="${d}" stroke="#FFFBE0" stroke-width="${n2(w * .4)}" fill="none" ${da} stroke-linecap="round" opacity="${n2(a * .9)}"/>`; };
 
 /* ================================================================ the real parts (EP24's, copied) ================================================================ */
 // a battery (side view), origin its middle, 230 x 84: the + bump end at the right (o.dir -1: at the left); + and − marked
@@ -57,18 +59,35 @@ function battery526(o = {}) { const d = o.dir || 1;
     + T(d * 72, 17, "+", 50, "#fff") + T(-d * 72, 15, "−", 56, INK526); }
 // a battery standing up (+ at the top), origin its middle; for the ladder boards
 const batteryV526 = () => `<g transform="rotate(-90)">${battery526().replace(/<text[^>]*>[^<]*<\/text>/g, "")}</g>` + T(0, -54, "+", 46, "#fff") + T(0, 92, "−", 52, INK526);
-// a bulb in a bulb holder, origin the holder's foot; leads at (±62, -26); o.lit 0..1: everything follows the brightness
-function bulb526(t, o = {}) { const L = clamp(o.lit || 0), fl = L > .02 ? .94 + .06 * Math.sin(t * 11) : 0;
-  let s = glow526(0, -150, 90 + 120 * L, Math.min(1, L * 1.05) * (fl || 1));
-  s += `<rect x="-84" y="-44" width="168" height="44" rx="10" fill="#4A5A6E" stroke="${INK526}" stroke-width="6"/>`
-    + [-62, 62].map((x) => `<circle cx="${x}" cy="-24" r="11" fill="url(#e526Silver)" stroke="${INK526}" stroke-width="4"/><path d="M${x - 6} -24 H${x + 6}" stroke="${INK526}" stroke-width="3"/>`).join("")
-    + `<rect x="-34" y="-92" width="68" height="50" rx="6" fill="url(#e526Silver)" stroke="${INK526}" stroke-width="5"/>` + [-80, -68, -56].map((y) => `<path d="M-32 ${y} H32" stroke="#7E8896" stroke-width="4"/>`).join("");
-  s += `<circle cx="0" cy="-150" r="62" fill="${L > .02 ? mixC526("#F2F2DA", "#FFF4B8", L) : "#EAF4FF"}" stroke="${INK526}" stroke-width="6" opacity=".95"/>`
+// a bulb in a bulb holder, origin the holder's foot (12 Dec fix: the two terminals sit on metal tabs OUTSIDE the plate, screws at (±96, -22),
+// so a lead ends visibly at its screw and never runs under the plate; brass strips on the plate join each screw to the bulb's cap; inside the
+// glass two lead-in wires hold the filament). BULB526.path: the current's way through the bulb (left screw, up, across the filament, down,
+// right screw). o.lit 0..1 (everything follows the brightness; the glow breathes); o.leads {L, R, from: "side" | "top"}: the wire colours of
+// the two leads clamped under the screws, arriving level from outside or straight down from above; o.flow {gap, speed, dir, a}: beads through
+// the bulb (dir 1 left to right, -1 right to left; only in a closed circuit); o.empty: an EMPTY holder (two screws, no bulb, no way across);
+// o.broken: a fused bulb (the filament snapped: no way across)
+const BULB526 = { sx: 96, sy: -22, lead: 30 };
+BULB526.path = [[-96, -22], [-46, -22], [-28, -44], [-14, -94], [-16, -150], [16, -150], [14, -94], [28, -44], [46, -22], [96, -22]];
+BULB526.pt = (dir) => dir < 0 ? BULB526.path.slice().reverse() : BULB526.path;
+function bulb526(t, o = {}) { const L = clamp(o.lit || 0), br = .9 + .1 * Math.sin(t * 2.6), fl = L > .02 ? (.95 + .05 * Math.sin(t * 11)) * br : 0, X = BULB526.sx;
+  let s = o.empty ? "" : glow526(0, -150, (90 + 120 * L) * (.96 + .04 * br), (L > .02 ? Math.min(1, .12 + L) : 0) * (fl || 1));
+  s += [-1, 1].map((d) => `<rect x="${d < 0 ? -X - 18 : 76}" y="-36" width="${X - 58}" height="28" rx="6" fill="url(#e526Silver)" stroke="${INK526}" stroke-width="4"/>`).join("")
+    + `<rect x="-84" y="-44" width="168" height="44" rx="10" fill="#4A5A6E" stroke="${INK526}" stroke-width="6"/>`
+    + [-1, 1].map((d) => `<path d="M${d * (X - 4)} -22 H${d * 46} L${d * 28} -44" stroke="#D9A53A" stroke-width="8" fill="none" stroke-linejoin="round"/><path d="M${d * (X - 4)} -22 H${d * 46} L${d * 28} -44" stroke="${INK526}" stroke-width="2" fill="none" opacity=".45" stroke-linejoin="round"/>`).join("");
+  if (o.leads) s += [["L", -1], ["R", 1]].map(([k, d]) => o.leads[k] ? wireP526(o.leads.from === "top" ? [[d * X, -22 - BULB526.lead], [d * X, -22]] : [[d * (X + BULB526.lead), -22], [d * X, -22]], o.leads[k]) : "").join("");
+  s += [-X, X].map((x) => `<circle cx="${x}" cy="-22" r="13" fill="url(#e526Silver)" stroke="${INK526}" stroke-width="4"/><path d="M${x - 5} -17 L${x + 5} -27" stroke="${INK526}" stroke-width="3" stroke-linecap="round"/>`).join("");
+  if (o.empty) return s + `<rect x="-36" y="-58" width="72" height="16" rx="5" fill="#2A3442" stroke="${INK526}" stroke-width="4"/><ellipse cx="0" cy="-58" rx="30" ry="7" fill="#151A22"/>`;
+  s += `<rect x="-34" y="-92" width="68" height="50" rx="6" fill="url(#e526Silver)" stroke="${INK526}" stroke-width="5"/>` + [-80, -68, -56].map((y) => `<path d="M-32 ${y} H32" stroke="#7E8896" stroke-width="4"/>`).join("");
+  s += `<circle cx="0" cy="-150" r="62" fill="${L > .02 ? mixC526("#F2F2DA", "#FFF4B8", Math.min(1, L * (.92 + .08 * br) + .1)) : "#EAF4FF"}" stroke="${INK526}" stroke-width="6" opacity=".95"/>`
     + `<path d="M-14 -94 L-16 -150 M14 -94 L16 -150" stroke="#6A6A72" stroke-width="5" stroke-linecap="round"/>`
-    + `<path d="M-16 -150 l6 -10 l6 10 l6 -10 l6 10 l6 -10" stroke="${L > .02 ? mixC526("#B8763A", "#FF8A1E", L) : "#7A6A5A"}" stroke-width="${n2(4 + 2.5 * L)}" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`
+    + (o.broken ? `<path d="M-16 -150 l6 -10 l6 10 l3 -5 M8 -158 l4 4 l6 -10" stroke="#7A6A5A" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`
+      : `<path d="M-16 -150 l6 -10 l6 10 l6 -10 l6 10 l6 -10" stroke="${L > .02 ? mixC526("#B8763A", "#FF8A1E", L) : "#7A6A5A"}" stroke-width="${n2(4 + 2.5 * L)}" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`)
     + `<path d="M-38 -176 Q-40 -196 -22 -202" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" opacity=".8"/>`;
-  if (L > .6) for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 + .2, r0 = 82, r1 = 82 + 50 * (L - .4); s += `<path d="M${n2(Math.cos(a) * r0)} ${n2(-150 + Math.sin(a) * r0)} L${n2(Math.cos(a) * r1)} ${n2(-150 + Math.sin(a) * r1)}" stroke="#FFC21A" stroke-width="8" stroke-linecap="round" opacity="${n2(L * .9)}"/>`; }
+  if (L > .6) for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 + .2; if (Math.sin(a) > .55) continue; const r0 = 82, r1 = 82 + 50 * (L - .4) * (.8 + .2 * Math.sin(t * 4.2 + i * 1.7)); s += `<path d="M${n2(Math.cos(a) * r0)} ${n2(-150 + Math.sin(a) * r0)} L${n2(Math.cos(a) * r1)} ${n2(-150 + Math.sin(a) * r1)}" stroke="#FFC21A" stroke-width="8" stroke-linecap="round" opacity="${n2(L * .9)}"/>`; }
+  if (o.flow && !o.broken) s += dashes526(t, pl526(BULB526.pt(o.flow.dir || 1)), 7, o.flow.speed || 160, o.flow.a === undefined ? 1 : o.flow.a);
   return s; }
+// the way through a bulb whose foot is at (x, y), scale k (rot 180: hanging upside down), from the screw on side `from` (-1 left, 1 right)
+const thru526 = (x, y, k = 1, from = -1, rot = 0) => BULB526.pt((rot ? -from : from) < 0 ? 1 : -1).map(([px, py]) => rot ? [x - px * k, y - py * k] : [x + px * k, y + py * k]);
 // a crocodile clip (origin its jaws' tip), pointing along angle a (deg)
 const clip526 = (x, y, a, col = "#C9D2DC") => `<g transform="translate(${n2(x)} ${n2(y)}) rotate(${n2(a)})"><path d="M0 0 L-34 -11 L-52 -8 L-52 8 L-34 11Z" fill="url(#e526Silver)" stroke="${INK526}" stroke-width="4" stroke-linejoin="round"/><path d="M-4 0 L-30 -6 M-4 0 L-30 6" stroke="${INK526}" stroke-width="2.5"/><rect x="-86" y="-10" width="36" height="20" rx="6" fill="${col}" stroke="${INK526}" stroke-width="4"/></g>`;
 // a plastic-covered wire along a polyline (rounded corners), its colour col
@@ -79,31 +98,37 @@ const boardBG526 = (w, h) => `<g filter="url(#drop)"><rect x="${-w / 2}" y="${-h
 
 /* ================================================================ the bench circuits (real parts) ================================================================ */
 // SERIES (origin the board's middle, 1000 x 640): the battery standing at the left, the bulbs in a row along the top, ONE loop of wire:
-// + up and along to the first bulb, bulb to bulb, the last bulb down the right side, along the bottom and back to −
-const SERX526 = { 1: [20], 2: [-130, 170], 3: [-210, 40, 290] };
-// the one loop: out of + (the top of the battery), along the top through every bulb in turn, down the right side, along the bottom, back to −
-const serLoop526 = (n) => { const xs = SERX526[n], y = -66; return [[-380, -60], [-380, y], ...xs.flatMap((x) => [[x - 62, y], [x + 62, y]]), [420, y], [420, 230], [-380, 230], [-380, 172]]; };
-function seriesBoard526(t, o = {}) { const n = o.n || 2, xs = SERX526[n], lit = o.lit === undefined ? SERLIT526[n] : o.lit, y = -66;
+// + up and along to the first bulb's left screw, up through its filament, out of its right screw to the next bulb's left screw, ... the last
+// bulb's right screw along and down the right side, along the bottom and back to −. 12 Dec fix: every lead ends at a screw (none runs under a
+// holder); the flow and the red trace go up through each filament.
+const SERX526 = { 1: [20], 2: [-130, 170], 3: [-200, 45, 290] };
+const SERY526 = -66, SERR526 = 440;
+const serLoop526 = (n) => { const xs = SERX526[n], y = SERY526; return [[-380, -60], [-380, y], ...xs.flatMap((x) => thru526(x, y + 22, 1, -1)), [SERR526, y], [SERR526, 230], [-380, 230], [-380, 172]]; };
+function seriesBoard526(t, o = {}) { const n = o.n || 2, xs = SERX526[n], lit = o.lit === undefined ? SERLIT526[n] : o.lit, y = SERY526, X = BULB526.sx;
   let s = o.board === false ? "" : boardBG526(1000, 640);
   // the wires: + to the first bulb (red), bulb to bulb (short blue links), the last bulb round to − (black)
-  const segs = [[[-380, -60], [-380, y], [xs[0] - 62, y]], ...xs.slice(0, -1).map((x, i) => [[x + 62, y], [xs[i + 1] - 62, y]]), [[xs[n - 1] + 62, y], [420, y], [420, 230], [-380, 230], [-380, 172]]];
-  s += segs.map((p, i) => wireP526(p, i === 0 ? "#E8304A" : i === segs.length - 1 ? "#2B2F3A" : "#2F6FD6")).join("");
-  if (o.flow) s += dashes526(t, pl526(serLoop526(n)), 12, o.speed || 160, o.flow);
+  const segs = [[[-380, -60], [-380, y], [xs[0] - X, y]], ...xs.slice(0, -1).map((x, i) => [[x + X, y], [xs[i + 1] - X, y]]), [[xs[n - 1] + X, y], [SERR526, y], [SERR526, 230], [-380, 230], [-380, 172]]];
+  const col = (i) => i === 0 ? "#E8304A" : i === segs.length - 1 ? "#2B2F3A" : "#2F6FD6";
+  s += segs.map((p, i) => wireP526(p, col(i))).join("");
+  s += TF(-380, 55, 1, batteryV526()) + xs.map((x, i) => TF(x, y + 22, 1, bulb526(t, { lit, leads: { L: col(i), R: col(i + 1) }, flow: o.flow ? { dir: 1, speed: o.speed || 160, a: o.flow } : 0 }))).join("");
+  if (o.flow) s += segs.map((p) => dashes526(t, pl526(p), 12, o.speed || 160, o.flow)).join("");
   if (o.trace) s += redTrace(pl526(serLoop526(n)), o.trace, 10);
-  s += TF(-380, 55, 1, batteryV526()) + xs.map((x) => TF(x, y + 26, 1, bulb526(t, { lit }))).join("");
   return s; }
 // PARALLEL (origin the board's middle, 1000 x 640): the battery standing at the left; a top rail from + and a bottom rail from −; each rung
-// runs down from the top rail, through its own bulb, and down to the bottom rail (a separate path for each bulb)
+// comes straight down from the top rail to its bulb's RIGHT screw, goes up through the filament, and leaves by the LEFT screw straight down
+// to the bottom rail (a separate path for each bulb; 12 Dec fix: no rung runs under a holder)
 const PARX526 = { 1: [60], 2: [-60, 250], 3: [-130, 110, 350] };
-const parBranch526 = (x) => [[-380, -60], [-380, -250], [x + 92, -250], [x + 92, -10], [x + 62, -10], [x - 62, -10], [x - 92, -10], [x - 92, 230], [-380, 230], [-380, 170]];
-function parallelBoard526(t, o = {}) { const n = o.n || 2, xs = PARX526[n], lit = o.lit === undefined ? 1 : o.lit, tr = o.trace || [];
+const PARY526 = 16;
+const parBranch526 = (x) => { const X = BULB526.sx; return [[-380, -60], [-380, -250], [x + X, -250], ...thru526(x, PARY526, 1, 1), [x - X, 230], [-380, 230], [-380, 172]]; };
+function parallelBoard526(t, o = {}) { const n = o.n || 2, xs = PARX526[n], lit = o.lit === undefined ? 1 : o.lit, tr = o.trace || [], X = BULB526.sx, sy = PARY526 - 22;
   let s = o.board === false ? "" : boardBG526(1000, 640);
   const xR = xs[n - 1];
-  s += wireP526([[-380, -60], [-380, -250], [xR + 92, -250]], "#E8304A") + wireP526([[-380, 172], [-380, 230], [xR - 92, 230]], "#2B2F3A");
-  s += xs.map((x) => wireP526([[x + 92, -250], [x + 92, -10], [x + 72, -10]], "#E8304A") + wireP526([[x - 72, -10], [x - 92, -10], [x - 92, 230]], "#2B2F3A")).join("");
-  if (o.flow) s += xs.map((x) => dashes526(t, pl526(parBranch526(x)), 12, o.speed || 160, o.flow)).join("");
+  s += wireP526([[-380, -60], [-380, -250], [xR + X, -250]], "#E8304A") + wireP526([[-380, 172], [-380, 230], [xR - X, 230]], "#2B2F3A");
+  s += xs.map((x) => wireP526([[x + X, -250], [x + X, sy]], "#E8304A") + wireP526([[x - X, sy], [x - X, 230]], "#2B2F3A")).join("");
+  s += TF(-380, 55, 1, batteryV526()) + xs.map((x, i) => TF(x, PARY526, 1, bulb526(t, { lit: Array.isArray(lit) ? lit[i] : lit, leads: { L: "#2B2F3A", R: "#E8304A", from: "top" }, flow: o.flow ? { dir: -1, speed: o.speed || 160, a: o.flow } : 0 }))).join("");
+  if (o.flow) s += dashes526(t, pl526([[-380, -60], [-380, -250], [xR + X, -250]]), 12, o.speed || 160, o.flow) + dashes526(t, pl526([[xR - X, 230], [-380, 230], [-380, 172]]), 12, o.speed || 160, o.flow)
+    + xs.map((x) => dashes526(t, pl526([[x + X, -250], [x + X, sy]]), 12, o.speed || 160, o.flow) + dashes526(t, pl526([[x - X, sy], [x - X, 230]]), 12, o.speed || 160, o.flow)).join("");
   xs.forEach((x, i) => { if (tr[i]) s += redTrace(pl526(parBranch526(x)), tr[i], 10); });
-  s += TF(-380, 55, 1, batteryV526()) + xs.map((x, i) => TF(x, 16, 1, bulb526(t, { lit: Array.isArray(lit) ? lit[i] : lit }))).join("");
   return s; }
 
 /* ================================================================ the circuit symbols (EP24's, to the standard) ================================================================ */
@@ -169,9 +194,11 @@ function graph526(t, o = {}) { const V = o.kind === "parallel" ? [9, 9, 9] : [9,
 // KITCHEN (ground floor); the battery in the attic. Wired as a LADDER: a red wire from + down the right wall, a dark wire from − down the
 // left wall, and each lamp on its OWN rung across its ceiling (its own path from the one battery); a small lamp hangs from each ceiling.
 const HL526 = { bat: [0, -610], ceil: [-560, -380, -190], rail: 290 };
-const houseBranch526 = (i) => { const y = HL526.ceil[i] + 8, R = HL526.rail, [bx, by] = HL526.bat; return [[bx + 92, by], [R, by], [R, y], [26, y], [-26, y], [-R, y], [-R, by], [bx - 92, by]]; };
+// 12 Dec fix: each rung ends at its lamp's two screws (HLS526 from the middle, HLY526 below the ceiling line); the way goes through the filament
+const HLK526 = .56, HLS526 = 96 * .56, HLY526 = 2 + 22 * .56;
+const houseBranch526 = (i) => { const y = HL526.ceil[i] + HLY526, R = HL526.rail, [bx, by] = HL526.bat; return [[bx + 92, by], [R, by], [R, y], ...thru526(0, HL526.ceil[i] + 2, HLK526, 1, 1), [-R, y], [-R, by], [bx - 92, by]]; };
 // a small battery lamp hanging from a ceiling at (0, 0): the holder at the top, the bulb under it (k the scale), lit 0..1
-const lampHang526 = (t, lit, k = .56) => `<g transform="scale(${k}) rotate(180)">${bulb526(t, { lit })}</g>`;
+const lampHang526 = (t, lit, k = HLK526) => `<g transform="scale(${k}) rotate(180)">${bulb526(t, { lit })}</g>`;
 function house526(t, o = {}) { const L = o.lamps || [1, 1, null], wv = clamp(o.wires || 0), tr = o.trace || [], C = HL526.ceil, R = HL526.rail, [bx, by] = HL526.bat;
   const has = (i) => !(L[i] === null || L[i] === undefined);
   let s = `<ellipse cx="0" cy="8" rx="400" ry="20" fill="${INK526}" opacity=".2"/>`;
@@ -184,23 +211,24 @@ function house526(t, o = {}) { const L = o.lamps || [1, 1, null], wv = clamp(o.w
   s += `<rect x="-300" y="-430" width="200" height="50" rx="12" fill="#7A9CE0" stroke="${INK526}" stroke-width="5"/><rect x="-300" y="-456" width="60" height="36" rx="10" fill="#fff" stroke="${INK526}" stroke-width="4"/><rect x="150" y="-470" width="120" height="90" rx="8" fill="#E9B872" stroke="${INK526}" stroke-width="5"/>`
     + `<rect x="100" y="-250" width="200" height="60" rx="16" fill="#E86A5A" stroke="${INK526}" stroke-width="5"/><rect x="100" y="-274" width="200" height="32" rx="12" fill="#C9483A" stroke="${INK526}" stroke-width="5"/><rect x="-290" y="-330" width="110" height="90" rx="6" fill="#BFE6FF" stroke="${INK526}" stroke-width="5"/><path d="M-235 -330 V-240 M-290 -285 H-180" stroke="${INK526}" stroke-width="4"/>`
     + `<rect x="-300" y="-84" width="150" height="84" rx="6" fill="#F4F4F4" stroke="${INK526}" stroke-width="5"/><circle cx="-262" cy="-68" r="11" fill="#555"/><circle cx="-188" cy="-68" r="11" fill="#555"/><rect x="180" y="-150" width="110" height="150" rx="8" fill="#DDE6EE" stroke="${INK526}" stroke-width="5"/><path d="M180 -95 H290 M194 -130 V-110 M194 -80 V-50" stroke="${INK526}" stroke-width="4"/>`;
-  s += T(-180, -530, "BEDROOM", 26, "#8A6A40", { ls: 2 }) + T(190, -350, "LIVING ROOM", 26, "#8A6A40", { ls: 2 }) + T(-190, -160, "KITCHEN", 28, lit(2) ? "#8A6A40" : "#E8E0F0", { ls: 2 });
+  s += T(-180, -496, "BEDROOM", 26, "#8A6A40", { ls: 2 }) + T(160, -312, "LIVING ROOM", 26, "#8A6A40", { ls: 2 }) + T(-190, -112, "KITCHEN", 28, lit(2) ? "#8A6A40" : "#E8E0F0", { ls: 2 });   // 12 Dec: the labels sit clear of the wires
   // the battery in the attic
   s += TF(bx, by, .8, battery526());
   // the wires: the two rails (from + and −) and each lamp's rung (thin, inside the house); the wiring overlay (o.wires): each branch bright
-  const BC = ["#E8304A", "#2F6FD6", "#1F9A4C"], n = L.filter((l, i) => has(i)).length, yLast = Math.max(...[0, 1, 2].filter(has).map((i) => C[i] + 8));
-  if (n) s += `<path d="M${bx + 92} ${by} H${R} V${yLast}" stroke="#C2183A" stroke-width="6" fill="none" stroke-linejoin="round"/><path d="M${bx - 92} ${by} H${-R} V${yLast}" stroke="#2B2F3A" stroke-width="6" fill="none" stroke-linejoin="round"/>`
+  const BC = ["#E8304A", "#2F6FD6", "#1F9A4C"], n = L.filter((l, i) => has(i)).length, yLast = Math.max(...[0, 1, 2].filter(has).map((i) => C[i] + HLY526));
+  if (n) s += `<path d="M${bx + 92} ${by} H${R} V${yLast}" stroke="#C2183A" stroke-width="7" fill="none" stroke-linejoin="round"/><path d="M${bx - 92} ${by} H${-R} V${yLast}" stroke="#2B2F3A" stroke-width="7" fill="none" stroke-linejoin="round"/>`
     + (wv > .02 ? OP(wv, `<path d="M${bx + 92} ${by} H${R} V${yLast} M${bx - 92} ${by} H${-R} V${yLast}" stroke="#FFC21A" stroke-width="14" fill="none" stroke-linejoin="round" opacity=".8"/>`) : "");
-  L.forEach((l, i) => { if (!has(i)) return; const y = C[i] + 8;
-    s += `<path d="M${R} ${y} H26 M-26 ${y} H${-R}" stroke="#4A3A5A" stroke-width="6" fill="none"/>`;
-    if (wv > .02) s += OP(wv, `<path d="M${R} ${y} H26 M-26 ${y} H${-R}" stroke="${BC[i]}" stroke-width="18" fill="none" stroke-linecap="round" opacity=".8"/>`);
-    if (tr[i]) s += redTrace(pl526(houseBranch526(i)), tr[i], 8); });
-  // the lamps (a lamp not in the house is not drawn; o.empty: the kitchen's empty hook)
+  L.forEach((l, i) => { if (!has(i)) return; const y = C[i] + HLY526, S = HLS526;
+    s += `<path d="M${R} ${y} H${n2(S)} M${n2(-S)} ${y} H${-R}" stroke="#4A3A5A" stroke-width="7" fill="none"/>`;
+    if (wv > .02) s += OP(wv, `<path d="M${R} ${y} H${n2(S + 10)} M${n2(-S - 10)} ${y} H${-R}" stroke="${BC[i]}" stroke-width="18" fill="none" stroke-linecap="round" opacity=".8"/>`);
+  });
+  // the lamps (a lamp not in the house is not drawn; o.empty: the kitchen's empty hook); then the red traces on top, through each filament
   L.forEach((l, i) => { if (!has(i)) return; s += TF(0, C[i] + 2, 1, lampHang526(t, l)); });
+  L.forEach((l, i) => { if (has(i) && tr[i]) s += redTrace(pl526(houseBranch526(i)), tr[i], 8); });
   if (!has(2) && o.hook !== false) s += `<path d="M-20 ${C[2] + 8} h40" stroke="${INK526}" stroke-width="6" stroke-linecap="round"/>`;
   return s; }
 // the third little lamp on its own, origin the holder's foot (standing on a desk), with two short loose leads; o.lit
-const lampLoose526 = (t, o = {}) => `<path d="M-26 -10 q-40 10 -70 -6 M26 -10 q40 10 70 -6" stroke="${INK526}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M-26 -10 q-40 10 -70 -6" stroke="#C2183A" stroke-width="4" fill="none"/><path d="M26 -10 q40 10 70 -6" stroke="#4A4660" stroke-width="4" fill="none"/>`
+const lampLoose526 = (t, o = {}) => `<path d="M-40 -9 q-40 12 -72 -4 M40 -9 q40 12 72 -4" stroke="${INK526}" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M-40 -9 q-40 12 -72 -4" stroke="#C2183A" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M40 -9 q40 12 72 -4" stroke="#4A4660" stroke-width="5" fill="none" stroke-linecap="round"/>`
   + TF(0, 0, .42, bulb526(t, { lit: o.lit || 0 }));
 
 /* ================================================================ the card pictures ================================================================ */

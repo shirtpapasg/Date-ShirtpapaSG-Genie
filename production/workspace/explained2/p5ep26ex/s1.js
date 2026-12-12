@@ -51,10 +51,10 @@ function deskWide(t, o = {}) { let s = deskW() + deskWorld(t, { lx: o.lx === und
 // the kitchen dark), the third little lamp being pushed away to the right (NOPE!); behind, propped up, the class's two-bulb series circuit
 // (both dim) and a two-bulb parallel circuit (both bright); Pip big at the left; WHY ARE THESE / BULBS DIM?
 const OS = 960;
-const lampSlide = (t) => 1290 + 90 * eo(clamp((t - .1) / 1.1)) + 6 * Math.sin(t * 9) * (1 - clamp((t - .1) / 1.1));
+const lampSlide = (t) => 1262 + 56 * eo(clamp((t - .1) / 1.1)) + 6 * Math.sin(t * 9) * (1 - clamp((t - .1) / 1.1));   // 12 Dec: it stays clear of the boards behind
 function openFirst(t) { return deskCU(980, 560, 2.0, 6) + `<rect width="1920" height="1080" fill="#FFF6E8" opacity=".12"/>` + deskStrip(OS)
-    + serProp(t, 1500, OS, .4) + parProp(t, 1790, OS, .34)
-    + houseAt(t, 960, OS + 6, .64) + TF(lampSlide(t), OS + 6, 1.15, lampLoose526(t, {}))
+    + serProp(t, 1620, OS, .36) + parProp(t, 1850, OS, .3)
+    + houseAt(t, 960, OS + 6, .64) + TF(lampSlide(t), OS + 6, 1.0, lampLoose526(t, {}))
     + stageCast("pip", 420, 1110, 640, t, { look: 2, poses: [[0, "sit"]] }); }
 const hookBig = (t) => slamV2("WHY ARE THESE", 104, 76, "#fff", clamp((t + .25) / .3), 1220) + slamV2("BULBS DIM?", 210, 92, P.sun, clamp((t + .15) / .3), 1220);
 const hookWords = () => T(960, 70, "WHY ARE THESE BULBS DIM?", 46, P.sun, { ls: 2, x: `stroke="${P.ink}" stroke-width="12" stroke-linejoin="round" paint-order="stroke"` });
@@ -88,7 +88,8 @@ function x2fixCard(t, n, o = {}) { const col = CARDC[n - 1], [l1, l2] = FIXLAB3[
   if (o.glow) s = `<rect x="-252" y="-272" width="504" height="544" rx="44" fill="none" stroke="${P.sun}" stroke-width="${n2(14 * o.glow)}" opacity="${n2(Math.min(1, o.glow))}"/>` + s;
   if (o.stamp && t >= o.stamp[1]) s += TF(0, -70, lerp(2, 1, eo((t - o.stamp[1]) / .15)), `<g transform="rotate(-12)"><rect x="-190" y="-50" width="380" height="100" rx="18" fill="${P.leaf}" stroke="#fff" stroke-width="8"/>${T(0, 22, o.stamp[0], 60, "#fff")}</g>`);
   return s; }
-const cards3 = (t, xs, y, k, o = {}) => [1, 2, 3].map((n) => TF(xs[n - 1], y, k, x2fixCard(t, n, { glow: o.glow ? o.glow(n) : 0, stamp: o.stamp ? o.stamp(n) : null }))).join("");
+// 12 Dec: the cards sway a little (they used to sit still)
+const cards3 = (t, xs, y, k, o = {}) => [1, 2, 3].map((n) => TF(xs[n - 1], y + 4 * Math.sin(t * 1.7 + n * 2.1), k, x2fixCard(t, n, { glow: o.glow ? o.glow(n) : 0, stamp: o.stamp ? o.stamp(n) : null }), 1.1 * Math.sin(t * 1.3 + n * 1.9))).join("");
 const stageQ = (t, txt) => { const z = Math.min(50, 50 * 800 / tw(txt, 50, 700)); return DHUD(T(tw(txt, 50, 700) > 800 ? 870 : 960, 70, txt, z, "#fff", { ls: 2, x: `stroke="${P.ink}" stroke-width="10" stroke-linejoin="round" paint-order="stroke"` })); };
 // squared paper (a diagram's ground; EP24's)
 const gridPaper = (x, y, w, h, c = "#FFFDF6") => `<g filter="url(#drop)"><rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="22" fill="${c}"/></g><g opacity=".5">${[...Array(Math.floor(w / 60))].map((_, i) => `<path d="M${x - w / 2 + 30 + i * 60} ${y - h / 2 + 12} V${y + h / 2 - 12}" stroke="#D8E6F2" stroke-width="2"/>`).join("")}${[...Array(Math.floor(h / 60))].map((_, i) => `<path d="M${x - w / 2 + 12} ${y - h / 2 + 30 + i * 60} H${x + w / 2 - 12}" stroke="#D8E6F2" stroke-width="2"/>`).join("")}</g>`;

@@ -15,7 +15,7 @@
 
 /* ---------------------------------------------------------------- side by side ---------------------------------------------------------------- */
 // 32 INSERT: a torch (cut away, two batteries end to end) and a TV remote (its bay open, two batteries side by side), labelled
-function shotSideBoth(t) { return softGround("#FFF6E4", "#FFFFFF", 321) + TF(620, 560, .95, torch525(t, { lit: 1, beamL: 300 })) + TF(1400, 570, .7, remote525(t, {}))
+function shotSideBoth(t) { return softGround("#FFF6E4", "#FFFFFF", 321) + TF(620, 560, .95, torch525(t, { lit: 1, flow: 1, beamL: 300 })) + TF(1400, 570, .7, remote525(t, { hl: .45 }))
     + chipA(t, MK("storch") - .1, 620, 820, "TORCH", 50, "#fff", "#2270A8") + chipA(t, MK("sremote") - .1, 1400, 1010, "TV REMOTE", 46, "#fff", "#5A5470"); }
 // 33 INSERT: the torch big, cut away: the two batteries end to end, the join ringed red (the front bump to the back flat end): END TO END,
 // BUMP TO FLAT; the bump and the flat end glow at the join
@@ -83,9 +83,9 @@ function flipPanel(t, a) { return OP(a, `<g filter="url(#drop)"><rect x="-330" y
 const EZ = { x: 860, y: 1180, k: .9 };   // the easel close
 const SH_SPOT = () => [
   { t0: SCN.spot.t0, kind: "INS", subj: ["easel", "pip"], scene: "spot", label: "INSERT (Pip the host): Pip beside his easel MY NOTES at the Help Desk; line 1 lights as he reads",
-    render: (t) => spotBG(t) + TF(1180, 1150, .66, easelP525(t, { lit: noteLit(t) })) + stageCast("pip", 430, 1350, 800, t, { look: 3, noreact: true, poses: [[0, "pointing"], [LA("n101") - .15, "sit"]] }) + say("n101", 700, 170, t, { maxW: 660, size: 40 }) + HUD(t) },
+    render: (t) => spotBG(t) + TF(1180, 1150, .66, easelP525(t, { lit: noteLit(t) }), .5 * Math.sin(t * 1.2)) + stageCast("pip", 430, 1350, 800, t, { look: 3, noreact: true, poses: [[0, "pointing"], [LA("n101") - .15, "sit"]] }) + say("n101", 700, 170, t, { maxW: 660, size: 40 }) + HUD(t) },
   { t0: gapCut("n101", "n102"), kind: "INS", subj: ["easel-lines", "pip"], scene: "spot", label: "INSERT: the easel close: line 2 lit (batteries work however they are turned; three batteries, the middle one turned round, a bright bulb), then line 3 lit (the flat end of a battery is its negative terminal); Pip small at the side, reading", away: 1,
-    render: (t) => spotBG(t, 600) + TF(EZ.x, EZ.y, EZ.k, easelP525(t, { lit: noteLit(t) })) + stageCast("pip", 1760, 1092, 290, t, { flip: true, look: -3, poses: [[0, "sit"]] }) + say("n102", 880, 170, t, { maxW: 640, size: 40 }) + say("n102b", 880, 170, t, { maxW: 640, size: 40 }) + HUD(t) },
+    render: (t) => spotBG(t, 600) + TF(EZ.x, EZ.y, EZ.k, easelP525(t, { lit: noteLit(t) }), .5 * Math.sin(t * 1.2)) + stageCast("pip", 1760, 1092, 290, t, { flip: true, look: -3, poses: [[0, "sit"]] }) + say("n102", 880, 170, t, { maxW: 640, size: 40 }) + say("n102b", 880, 170, t, { maxW: 640, size: 40 }) + HUD(t) },
   { t0: gapCut("n102b", "n103"), kind: "INS", subj: ["prompt"], scene: "spot", label: "INSERT: SPOT THE MISTAKE? CROSS YOUR ARMS! (the YOU arms crossed; the easel small behind)", away: 1, render: (t) => shotPrompt(t) + HUD(t) },
   { t0: LB("n103") + .2, kind: "CARD", subj: ["spot-ring"], scene: "spot", label: "CARD: the arms-crossed ring (5 s), all three lines of the notes big beside it; Pip small, shy", render: (t) => shotSpotRing(t) + HUD(t) },
   { t0: MK("bells") + .9, kind: "INS", subj: ["easel-fix", "pip"], scene: "spot", label: "INSERT: 'work however they are turned.' struck through in red; 'Batteries must be joined positive to negative.' in green under it; the doodle's bright bulb goes dim; a panel: three batteries, the middle one turned round: AS DIM AS ONE BATTERY; Pip shy at the side", away: 1,
@@ -113,8 +113,8 @@ function shotTwoTorch(t) { const r = clamp((t - MK("adim2") + .1) / .6), k = .95
 // 49 INSERT: the circuit diagram in standard symbols: one battery, the other's place a plain wire (marked red), the bulb symbol softly lit,
 // the dashes still running round: CLOSED; IT STILL LIGHTS
 const A49 = { x: 860, y: 560, k: 1.3 };
-function shotOneDiag(t) { const tr = clamp((t - MK("aclosed") + .2) / 1.2), W = 320 * A49.k + 30, H = 180 * A49.k + 30;
-  return softGround("#E2F6E8", "#FFFFFF", 491) + gridPaper(A49.x, A49.y, 1100, 700) + TF(A49.x, A49.y, A49.k, diag525(t, { n: 1, lit: .3, flow: 1, gap: 72, speed: 110, wireMark: 1 }))
+function shotOneDiag(t) { const tr = clamp((t - MK("aclosed") + .2) / 1.2), W = (320 + 56) * A49.k + 30, H = (180 + 68) * A49.k + 26;   // 12 Dec: the red loop runs fully OUTSIDE the bulb and battery symbols
+  return softGround("#E2F6E8", "#FFFFFF", 491) + gridPaper(A49.x, A49.y, 1160, 790) + TF(A49.x, A49.y, A49.k, diag525(t, { n: 1, lit: .3, flow: 1, gap: 72, speed: 110, wireMark: 1 }))
     + LAB(OP(.85, redTrace(`M${n2(A49.x - W)} ${n2(A49.y - H)} H${n2(A49.x + W)} V${n2(A49.y + H)} H${n2(A49.x - W)}Z`, tr, 7)))
     + chipA(t, MK("aclosed") - .1, 1640, 590, "CLOSED", 56, "#fff", "#1F8A4C") + chipA(t, MK("alights") - .1, 1640, 750, "IT STILL LIGHTS", 42, P.sun)
     + chipA(t, LB("a103") - .6, 1640, 900, "LESS BRIGHTLY", 42, "#fff", "#5A7AB0"); }
@@ -132,7 +132,8 @@ const SH_ANSWER = () => [
 /* ---------------------------------------------------------------- SAFE HANDS (README EP22-28) ---------------------------------------------------------------- */
 // 53: the yellow ⚠ SAFE HANDS badge: a battery circuit with a tick (BATTERIES ONLY); a wall socket with a cross (NEVER THE SOCKETS); a glass of
 // water with a cross (DON'T MIX)
-function shotSafe(t) { const a = clamp((t - MK("fbat") + .3) / .4), b = clamp((t - MK("fsock") + .3) / .4), c = clamp((t - MK("fwater") + .3) / .4);
+// 12 Dec: the first panel fills as the badge opens (no blank card)
+function shotSafe(t) { const a = clamp((t - Math.min(MK("fbat") - .3, SCN.safe.t0 - .3)) / .4), b = clamp((t - MK("fsock") + .3) / .4), c = clamp((t - MK("fwater") + .3) / .4);
   return softGround("#FFF4CC", "#FFFFFF", 531) + TF(960, 560, spring(t, SCN.safe.t0, .45), safe525(t, { a, b, c })); }
 // 54 CU: Momo, serious, beside a battery with a wire straight across its two ends, crossed out: NEVER ACROSS THE ENDS
 function shotShort(t) { const x = clamp((t - MK("fends") + .1) / .4);

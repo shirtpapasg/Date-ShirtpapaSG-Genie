@@ -98,7 +98,7 @@ function shotBranches(t) { const X = (x) => D27.x + x * D27.k, Y = (y) => D27.y 
 // 28 WIDE: the whole ladder on a lilac ground: dashes along every path at once (ZIP!), every bulb lit: EVERY PATH
 const D28 = { x: 860, y: 540, k: 1.0 };
 function shotEvery(t) { const f = clamp((t - MK("revery") + .2) / .3);
-  return softGround("#ECE4F8", "#FFFFFF", 281) + gridPaper(D28.x - 40, D28.y, 1200, 760) + TF(D28.x, D28.y, D28.k, ladderDiag526(t, { n: 3, flow: [1, f, f], lit: 1, speed: 200 }))
+  return softGround("#ECE4F8", "#FFFFFF", 281) + gridPaper(D28.x - 40, D28.y, 1200, 760) + TF(D28.x, D28.y, D28.k, ladderDiag526(t, { n: 3, flow: [1, f, f], lit: [1, f, f], speed: 200 }))
     + sfxWord(t, MK("revery"), 1640, 330, "ZIP!", { size: 64, d: .9, rot: 8 }) + chipA(t, MK("rcur") - .1, 1640, 820, "CURRENT FLOWS", 38, P.sun) + chipA(t, MK("revery") - .1, 860, 1000, "EVERY PATH", 46, "#fff", "#7A3FB8"); }
 // 29 INSERT: one bulb on its own (left) beside three bulbs in parallel (right), all equally bright: SAME BRIGHTNESS
 function shotSame(t) { const e = clamp((t - MK("rone") + .1) / .4);
