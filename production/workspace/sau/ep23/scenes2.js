@@ -142,7 +142,12 @@ S.try = (() => { const s = scene("try", "#fdf0d5", "#f6d7a7"), st = xWhole(s);
   const kitchen = (p, c1 = "#fdf0d5", c2 = "#f6d7a7", ct = "#dda15e", ln = "#e9c46a") => { kBg(p, c1, c2); for (let i = 0; i < 7; i++) el("rect", {x: -150 + i * 300, y: -60, width: 290, height: 400, fill: "#fff", opacity: .25, stroke: ln, "stroke-width": 4}, p);
     el("rect", xA({x: -700, y: 820, width: 3300, height: 600, fill: ct, "stroke-width": 7}), p); };
   s.A = el("g", {}, st); kitchen(s.A); s.kA = xKidN(s.A); s.cups = [0, 1].map(() => kCup(s.A)); s.cA = chip(s.A, "🔍 TRY THIS WITH A GROWN-UP", "#e63946", {fs: 48}); s.pl = chip(s.A, "PLASTIC CUPS", "#2d6a4f", {fs: 40});
-  s.jug = el("g", {}, s.A); el("path", xA({d: "M-70 -160 H70 L60 0 H-60 Z", fill: "#caf0f8", "stroke-width": 6}), s.jug); el("path", xA({d: "M70 -130 Q120 -110 64 -50", fill: "none", "stroke-width": 10}), s.jug); el("path", {d: "M-62 -100 H62 L58 -6 H-56 Z", fill: "#7cc6f0", opacity: .8}, s.jug);
+  // the jug: handle on the left, a pouring lip on the right, so it tips clockwise and pours from the right (low) side into the cup
+  s.jug = el("g", {}, s.A); { const cp = el("clipPath", {id: "ep23jugclip"}, s.jug); el("path", {d: "M-64 -156 H64 L57 -4 H-57 Z"}, cp); }
+  s.jugW = el("g", {"clip-path": "url(#ep23jugclip)"}, s.jug); s.jugWr = el("rect", {x: -300, y: 0, width: 600, height: 400, fill: "#7cc6f0", opacity: .8}, s.jugW); el("path", xA({d: "M-70 -160 H70 L60 0 H-60 Z", fill: "#caf0f8", "fill-opacity": .55, "stroke-width": 6}), s.jug);
+  el("path", xA({d: "M-70 -130 Q-120 -110 -64 -50", fill: "none", "stroke-width": 10}), s.jug); el("path", xA({d: "M62 -160 L100 -178", "stroke-width": 9, "stroke-linecap": "round"}), s.jug);
+  // the stream: leaves the lip heading down the slope of the jug, then falls under gravity (a vertical-axis parabola) into the cup
+  s.jst = el("g", {}, s.A); s.jstA = el("path", {fill: "none", stroke: "#4ea8de", "stroke-width": 18, "stroke-linecap": "round"}, s.jst); s.jstB = el("path", {fill: "none", stroke: "#a9def9", "stroke-width": 8, "stroke-linecap": "round", "stroke-dasharray": "26 16"}, s.jst);
   s.mk = g19Label(s.A, "mark the level", "#e63946", 40);
   s.B = el("g", {}, st); kitchen(s.B, "#8ecae6", "#219ebc", "#6c757d", "#caf0f8"); s.fr = kFridge(s.B); s.sc = kScale(s.B); s.cB = kCup(s.B); s.cB.setLevel(1); s.cB2 = kCup(s.B); s.cB2.setLevel(1); s.out = g19Label(s.B, "stays on the table", "#457b9d", 38);
   s.C = el("g", {}, st); kitchen(s.C, "#fff3b0", "#ffd166", "#95d5b2", "#ffb703"); s.nd = chip(s.C, "☀️ NEXT DAY", "#ffb703", {fs: 52, ink: INK}); s.sc2 = kScale(s.C); s.sc2.set("152 g"); s.cC1 = kCup(s.C); s.cC1.setLevel(1); s.cC2 = kCup(s.C); s.cC2.setLevel(1);
@@ -157,7 +162,14 @@ S.try = (() => { const s = scene("try", "#fdf0d5", "#f6d7a7"), st = xWhole(s);
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, xIn(t, tC, tD)); xVis(s.D, xIn(t, tD, tE)); xVis(s.E, t >= tE);
     tf(s.kA, "translate(330 1000) scale(.95)"); xBodyLife(s.kA, t); popAt(s.cA, 810, 110, t, t0 + .1); popAt(s.pl, 1140, 300, t, a("plastic", .4));
     const tp = a("pour", .3); s.cups.forEach((c, i) => { tf(c, `translate(${900 + i * 360} 820)`); c.setLevel(ease(ramp(t, tp + i * 1.1, tp + i * 1.1 + 1))); op(c.mark, t > a("mark", .5) ? 1 : 0); });
-    const jx = lerp(900, 1260, ramp(t, tp + .9, tp + 1.2)); tf(s.jug, `translate(${jx - 150} ${560}) rotate(${t > tp && t < tp + 2.2 ? -35 : 0})`); op(s.jug, on(t, tp - .3, a("mark", .5) - .2, .2)); popAt(s.mk, 1080, 420, t, a("mark", .5));
+    { const mv = ramp(t, tp + .9, tp + 1.2), cx = lerp(900, 1260, ease(mv)), X = cx - 255, Y = 480;
+      const th = (t < tp + .9 ? 42 * ease(ramp(t, tp - .35, tp)) + 12 * ramp(t, tp, tp + .9) : lerp(54, 46, mv) - 22 * Math.sin(Math.PI * mv) + 12 * ramp(t, tp + 1.2, tp + 2.1)) * (1 - ease(ramp(t, tp + 2.15, tp + 2.5)));
+      tf(s.jug, `translate(${X} ${Y}) rotate(${th})`); op(s.jug, on(t, tp - .3, a("mark", .5) - .2, .2)); 
+      const r = th * Math.PI / 180, sx = X + 100 * Math.cos(r) + 178 * Math.sin(r), sy = Y + 100 * Math.sin(r) - 178 * Math.cos(r), fl = on(t, tp, tp + .9, .1) + on(t, tp + 1.2, tp + 2.1, .1);
+      const lv = i => ease(ramp(t, tp + i * 1.1, tp + i * 1.1 + 1)), x2 = cx - 20, y2 = 810 - 140 * lv(mv > .5 ? 1 : 0), dx = x2 - sx, sl = Math.min(Math.tan(r * .9), .8 * (y2 - sy) / Math.max(dx, 1)), qx = sx + dx / 2, qy = sy + sl * dx / 2;
+      [s.jstA, s.jstB].forEach(e => { set(e, "d", `M${sx} ${sy} Q${qx} ${qy} ${x2} ${y2}`); set(e, "stroke-dashoffset", -t * 320); set(e, "stroke-width", e === s.jstA ? 18 * clamp(fl) : 8 * clamp(fl)); }); op(s.jst, fl > .02 ? 1 : 0);
+      // the water surface stays level: at the lip while it pours, lower and lower at rest as the jug empties
+      const lip = 100 * Math.sin(r) - 178 * Math.cos(r) - 3; tf(s.jugWr, `rotate(${-th}) translate(0 ${lerp(Math.max(lerp(-100, -30, ramp(t, tp, tp + 2.1)), lip), lip, clamp(fl))})`); } popAt(s.mk, 1080, 420, t, a("mark", .5));
     // B: weigh one, freeze it; leave the other out
     tf(s.fr, "translate(1130 900)"); tf(s.sc, "translate(420 900)"); s.sc.set(t > tB + .5 ? "152 g" : "0 g"); const tf1 = a("freeze", .5), mv = ease(ramp(t, tf1, tf1 + .8));
     tf(s.fr.door, `translate(0 0)`); op(s.fr.door, mv > .05 && mv < .95 ? .4 : 1); tf(s.cB, `translate(${lerp(420, 1130, mv)} ${lerp(805, 580, mv)}) scale(${lerp(1, .6, mv)})`); op(s.cB, mv < 1 ? 1 : 0);
