@@ -18,9 +18,9 @@ const xFIT = {};   // EP19: filled in by scenes.js / pov.js (where each scene si
 const xWhole = s => { const g = el("g", {}, s.stage), f = xFIT[s.name] || (SHORT ? [810, 470, .62] : null); if (SHORT && f) tf(g, `translate(600 450) scale(${f[2]}) translate(${-f[0]} ${-f[1]})`); return g; };
 const xBg = (p, fill) => el("rect", {x: -700, y: -900, width: 3300, height: 3000, fill}, p);
 const xYou = "#FFC83A";
-function xYouTag(p, text) { const g = el("g", {}, p); const w = text.length * 21 + 80;
+function xYouTag(p, text) { const g = el("g", {}, p); const w = text.length * (SHORT ? 24 : 21) + 80;   // 12 Dec: 36 px+ in a Short
   el("rect", {x: -w / 2, y: -36, width: w, height: 72, rx: 36, fill: xYou, stroke: INK, "stroke-width": 6, filter: "url(#sh)"}, g);
-  tx(g, {x: 0, y: 14, "text-anchor": "middle", "font-size": 40, "font-weight": 700, fill: INK}, text); return g; }
+  tx(g, {x: 0, y: 14, "text-anchor": "middle", "font-size": SHORT ? 46 : 40, "font-weight": 700, fill: INK}, text); return g; }
 function xWord(p, text, col = "#ffd60a", fs = 120) { const g = el("g", {}, p); tx(g, {x: 0, y: fs * .36, "text-anchor": "middle", "font-size": fs, "font-weight": 700, fill: col, class: "out", "stroke-width": fs * .24, "letter-spacing": 4}, text); return g; }
 const xWordRun = (g, x, y, t, a, d = 1.3, r = -6) => { const k = Math.max(0, pop(t, a, .3)); tf(g, `translate(${x} ${y}) rotate(${r}) scale(${k * (1 + .05 * Math.sin((t - a) * 18) * (1 - ramp(t, a, a + .6)))})`); op(g, on(t, a - .02, a + d, .15)); };
 function xTick(p, r = 34, col = "#06d6a0") { const g = el("g", {}, p), d = `M${-r} ${r * .1} L${-r * .3} ${r * .8} L${r} ${-r * .8}`;

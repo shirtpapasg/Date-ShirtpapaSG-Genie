@@ -48,7 +48,7 @@ S.magnetTest = (() => { const s = scene("magnetTest", "#e9ecef", "#dee2e6"), st 
   s.B = el("g", {}, st); eBg(s.B, "#fff3c4", "#ffe8a3"); tab(s.B); s.oB = obj.map(o => o[3](s.B)); s.magB = e20Magnet(s.B, 1.1); s.hand = el("g", {}, s.B);
   s.nB = obj.map(o => xT(s.B, 0, 0, o[0], 44, INK, {class: ""}));
   s.D = el("g", {}, st); eBg(s.D, "#e0fbfc", "#caf0f8"); s.oD = obj.map(o => o[3](s.D)); s.mk = obj.map(o => o[2] ? xTick(s.D, 40) : xCross(s.D, 40));
-  s.r1 = obj.map(o => xT(s.D, 0, 0, o[0], 42, INK, {class: ""})); s.r2 = obj.map(o => xT(s.D, 0, 0, o[1], 50, o[2] ? "#457b9d" : "#e85d04", {class: ""})); s.r3 = obj.map(o => g19Label(s.D, o[2] ? "magnetic" : "non-magnetic", o[2] ? "#2d6a4f" : "#7b2cbf", 38));
+  s.r1 = obj.map(o => xT(s.D, 0, 0, o[0], 42, INK, {class: ""})); s.r2 = obj.map(o => xT(s.D, 0, 0, o[1], 50, o[2] ? "#457b9d" : "#e85d04", {class: ""})); s.r3 = obj.map(o => g19Label(s.D, o[2] ? "magnetic" : "non-magnetic", o[2] ? "#2d6a4f" : "#7b2cbf", SHORT ? 46 : 38));
   s.lineD = [0, 1].map(i => el("path", {d: `M-100 ${[560, 700][i]} H1720`, stroke: "#adb5bd", "stroke-width": 4, "stroke-dasharray": "14 10"}, s.D));
   s.E = el("g", {}, st); eBg(s.E, "#3c096c", "#7b2cbf"); s.tipE = el("g", {}, s.E); el("rect", xA({x: -500, y: -110, width: 1000, height: 220, rx: 30, fill: "#faf5ff", "stroke-width": 8}), s.tipE);
   const r = e20Robot(s.tipE); tf(r, "translate(-400 0) scale(.42)"); xT(s.tipE, 70, 20, "“Magnets attract all metals!”", 52, INK, {class: ""});

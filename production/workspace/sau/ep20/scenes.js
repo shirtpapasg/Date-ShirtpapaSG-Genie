@@ -121,7 +121,7 @@ S.answer = (() => { const s = scene("answer", "#8ecae6", "#fefae0"), st = xWhole
 S.picnic = (() => { const s = scene("picnic", "#fdf0d5", "#f6d7a7"), st = xWhole(s);
   s.A = el("g", {}, st); e20Kitchen(s.A); s.cool = e20Cooler(s.A); s.ice = [0, 1, 2].map(() => e20Ice(s.A, 70)); s.pip = xBud(s.A, "pip"); s.momo = xBud(s.A, "momo");
   s.ph = e20App(s.A, {tip: ["Wrap your ice", "in a cloth!"], badge: "NEW VIDEO · just now"});
-  s.card = chip(st, "SATURDAY · PACKING FOR EAST COAST PARK 🧺", "#e76f51", {fs: 40});
+  s.card = chip(st, "SATURDAY · PACKING FOR EAST COAST PARK 🧺", "#e76f51", {fs: SHORT ? 48 : 40});
   s.cuB = xCU(st, "basil", "#2ec4b6", "#cbf3f0", d => { const g = el("g", {transform: "translate(1220 420)"}, d); const c = e20Cloth(g, 130); tf(c, "translate(-90 150)");
     s.qB = eQ(g, 220); tf(s.qB, "translate(190 -30)"); const w = el("g", {transform: "translate(150 -240)"}, g); emo(w, -60, 0, 90, "🧣"); emo(w, 60, 0, 90, "🔥"); });
   s.run = t => { const t0 = SC.picnic.t0, a = (w, f) => xW("momo2", w, f);
@@ -203,7 +203,7 @@ S.iceWhy = (() => { const s = scene("iceWhy", "#cbf3f0", "#2ec4b6"), st = xWhole
     s.air.forEach((e, i) => { set(e, "cx", e.x - 20 * (t - t0) + 6 * Math.sin(t * 2 + i)); set(e, "cy", e.y + 6 * Math.cos(t * 2.4 + i)); tf(e, `scale(1)`); op(e, ramp(t, a("air", .2) + e.p * .4, a("air", .2) + e.p * .4 + .2)); });
     popAt(s.lA, 810, 130, t, a("air", .2) + .2); op(s.lA2, 0);
     popAt(s.warm, 810, 110, t, a("warm", .6));
-    s.cB.forEach((g, i) => { const x = 440 + i * 740; tf(g, `translate(${x} 500)`); g.ar.forEach((e, k) => { const sp = g.slow ? .25 : 1, q = ((t - tB) * sp * .9 + k / g.ar.length) % 1, r = lerp(g.slow ? 330 : 380, g.slow ? 220 : 120, q);
+    s.cB.forEach((g, i) => { const x = SHORT ? 500 + i * 580 : 440 + i * 740;   /* 12 Dec: in a Short the wrapped cube and its label stay inside the frame */ tf(g, `translate(${x} 500)`); g.ar.forEach((e, k) => { const sp = g.slow ? .25 : 1, q = ((t - tB) * sp * .9 + k / g.ar.length) % 1, r = lerp(g.slow ? 330 : 380, g.slow ? 220 : 120, q);
         tf(e, `translate(${r * Math.cos(e.an)} ${r * Math.sin(e.an)}) rotate(${e.an * 180 / Math.PI + 180})`); op(e, (t > tB ? 1 : 0) * Math.sin(q * Math.PI)); });
       popAt(s.nB[i], x, 830, t, tB + .2 + i * .2); popAt(s.rB[i], x, 245, t, a(i ? "slowly" : "flows", .6) - (i ? .1 : 0)); }); };
   return s; })();

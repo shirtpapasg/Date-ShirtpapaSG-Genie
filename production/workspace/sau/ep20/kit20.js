@@ -217,9 +217,9 @@ function e20CheckBox(p, text = "CHECKED BY A SCIENTIST?") { const g = el("g", {}
 // guess bars: one bar per candidate word, the winner tallest; g.k(k) grows them
 function e20Bars(p, items, H = 260) { const g = el("g", {}, p); g.b = items.map(([word, v, col], i) => { const b = el("g", {transform: `translate(${(i - (items.length - 1) / 2) * 190} 0)`}, g);
     b.bar = el("rect", xA({x: -55, y: 0, width: 110, height: 0, rx: 14, fill: col || "#c77dff", "stroke-width": 6}), b); b.v = v; b.H = H;
-    b.lab = xT(b, 0, 60, word, 44, "#fff"); return b; });
+    b.lab = xT(b, 0, 60, word, SHORT ? 50 : 44, "#fff"); return b; });
   g.k = k => g.b.forEach(b => { const h = b.H * b.v * ease(k); set(b.bar, "y", -h); set(b.bar, "height", Math.max(.1, h)); }); g.k(0); return g; }
 // a word stone (a glowing tile with a word on it), for the first-person path of words
 function e20Stone(p, word, col = "#3c096c") { const g = el("g", {}, p), w = Math.max(220, word.length * 42 + 80);
   g.gl = el("rect", {x: -w / 2 - 20, y: -70, width: w + 40, height: 140, rx: 40, fill: "#c77dff", filter: "url(#blur)", opacity: 0}, g);
-  g.r = el("rect", xA({x: -w / 2, y: -55, width: w, height: 110, rx: 30, fill: col, "stroke-width": 8}), g); g.t = xT(g, 0, 22, word, 64, "#fff"); g.w = w; return g; }
+  g.r = el("rect", xA({x: -w / 2, y: -55, width: w, height: 110, rx: 30, fill: col, "stroke-width": 8}), g); g.t = xT(g, 0, 22, word, SHORT ? 72 : 64, "#fff");   /* 12 Dec: 36 px+ in a Short */ g.w = w; return g; }
