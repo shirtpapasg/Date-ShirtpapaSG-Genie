@@ -116,6 +116,6 @@ const SH_RIDE = () => [
   { t0: gapCut("r105", "r106"), kind: "TWO", subj: ["pip", "momo", "sugar"], scene: "ride", label: "TWO-SHOT: Pip and Momo beside a sugar chip inside the leaf; Pip: Um... so the food is made from water, air and light?", away: 1, render: (t) => shotPipSugar(t) + HUD(t) },
   { t0: gapCut("r106", "r107"), kind: "MED", subj: ["pip", "momo", "basil", "drop"], scene: "ride", label: "MEDIUM: the trio wave goodbye from their drop inside the leaf; Basil: Time to go. Hold on!", away: 1, render: (t) => shotWave(t) + HUD(t) },
   /* the POP! back (the kit; still framings, not a camera move): the riders burst out at full size in the garden */
-  TRX.shot("pop", TRS, MK("popmove"), { src: (t) => shotWave(t, { bare: 1 }), dst: shotBackSize, from: [560, 640], tint: TRT, scene: "ride", label: `INSERT: POP! back (${TRX.name(TRS)}): the trio burst out at full size in the garden` }),
+  TRX.shot("pop", TRS, MK("popmove"), { src: (t) => shotWave(t, { bare: 1 }), dst: shotBackSize, from: [360, 640], tint: TRT, scene: "ride", label: `INSERT: POP! back (${TRX.name(TRS)}): the trio burst out at full size in the garden` }),
   { t0: MK("popmove") + TRX.dur(TRS, "pop"), kind: "WIDE", subj: ["pip", "momo", "basil", "garden-back"], scene: "ride", label: "WIDE: back to size: the trio in the garden by the sapling", render: (t) => shotBackSize(t) + HUD(t) },
 ];
