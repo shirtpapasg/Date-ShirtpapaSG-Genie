@@ -146,7 +146,7 @@ S.density = (() => { const s = scene("density", "#e0aaff", "#7b2cbf"), st = xWho
     const tBut = d("but", .3) - .1, tL = d("densest", .62) - .2;
     xShow(s.bD, SHORT ? 760 : 120, SHORT ? 1000 : 990, SHORT ? 440 : 560, t < tBut ? "thinking" : "sit", t); op(s.bD, t < tL ? 1 : 0); popAt(s.most, SHORT ? 760 : 820, SHORT ? 180 : 300, t, d("basil's", .1)); op(s.most, t < tBut ? 1 : 0);
     tf(s.okD, `translate(${t < tL ? (SHORT ? 760 : 800) : 750} ${t < tL ? (SHORT ? 420 : 600) : 110}) scale(${(t < tL ? (SHORT ? 1 : 1.05) : .8) * Math.max(0, pop(t, tBut))})`); op(s.okD, t >= tBut ? 1 : 0); op(s.lad, t >= tL ? 1 : 0);
-    s.cols.forEach((g, i) => popAt(g, SHORT ? 300 + i * 460 : 330 + i * 420, SHORT ? 500 : 480, t, tL + .1 + i * .25)); popAt(s.sinkL, SHORT ? 1220 : 1170, SHORT ? 830 : 750, t, d("sinks", .9)); };
+    s.cols.forEach((g, i) => popAt(g, SHORT ? 300 + i * 460 : 330 + i * 420, SHORT ? 500 : 480, t, tL + .1 + i * .25)); popAt(s.sinkL, SHORT ? 1100 : 1170, SHORT ? 830 : 750, t, d("sinks", .9)); };
   return s; })();
 
 /* ======================================================================================================================
