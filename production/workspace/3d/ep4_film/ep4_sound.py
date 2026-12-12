@@ -139,6 +139,8 @@ def mix(shots_json, aud, outwav):
     if ti: add(snd("stinger"), ti["start"] / fps + .1, .5)
     add(snd("riser"), max(0, next(t0 for n_, t0, t1 in acts if n_.startswith("ACT 4")) - 2.2), .5)
     w = int(.25 * MIX); env = np.convolve(np.abs(vbuf), np.ones(w) / w, "same"); duck = 1 - .55 * np.clip(env / .02, 0, 1); duck = np.convolve(duck, np.ones(w) / w, "same")          # the music drops under speech
+    sp_ = env > .01; qu = ~sp_; r = lambda x_, m_: 20 * np.log10(max(1e-9, float(np.sqrt(np.mean(x_[m_] ** 2)))))
+    print("LEVELS while someone speaks (dB): voice %.1f, rain and effects %.1f, music %.1f | between lines: rain and effects %.1f, music %.1f" % (r(vbuf, sp_), r(buf, sp_), r(mus * duck, sp_), r(buf, qu), r(mus * duck, qu)))
     buf = buf + vbuf + mus * duck
     pk = np.abs(buf).max(); buf = buf / max(1.0, pk / .95); sf.write(outwav, buf.astype(np.float32), MIX); print("MIX done: %.1f s, peak %.2f before limiting" % (len(buf) / MIX, pk))
 if sys.argv[1] == "voices": voices(sys.argv[2])
