@@ -104,7 +104,7 @@ S.povSurge = (() => { const s = scene("povSurge", "#8d99ae", "#cbd5e1"), st = xW
   s.cold = nG(s.cam); el("ellipse", {cx: M.china_c[0], cy: M.china_c[1], rx: 230, ry: 120, fill: "#4361ee", opacity: .28, filter: "url(#blur)"}, s.cold); emo(s.cold, M.china_c[0] - 60, M.china_c[1], 70, "❄️");
   s.fat = vFat(s.cam, M.surge, 52, "#90e0ef"); s.you = nG(s.cam); el("circle", {r: 24, fill: "none", stroke: xYou, "stroke-width": 9}, s.you); el("circle", {r: 10, fill: "#fff", "fill-opacity": .2, stroke: "#fff", "stroke-width": 3, "stroke-dasharray": "3 6"}, s.you);
   s.pin = g19Pin(s.cam, "#e63946", .8); s.lC = g19Label(s.cam, "cold air from central China", "#3a0ca3", 36); s.lS = xT(s.cam, M.scs[0] + 150, M.scs[1] + 20, "South China Sea", SHORT ? 54 : 42, "#fff"); s.lSG = g19Label(s.cam, "Singapore", INK, 36);
-  s.card = povCard17(s.B, "MONSOON SURGE · 2-3 DAYS (MSS)"); s.days = [1, 2, 3].map(i => { const g = nG(s.cam); el("rect", xA(SHORT ? {x: -66, y: -46, width: 132, height: 92, rx: 16, fill: "#fff", "stroke-width": 6} : {x: -46, y: -46, width: 92, height: 92, rx: 16, fill: "#fff", "stroke-width": 6}), g); xT(g, 0, SHORT ? 16 : 22, "DAY " + i, SHORT ? 42 : 26, INK, {class: ""}); return g; });
+  s.card = povCard17(s.B, "MONSOON SURGE · 2-3 DAYS (MSS)"); s.days = [1, 2, 3].map(i => { const g = nG(s.cam); el("rect", xA(SHORT ? {x: -80, y: -46, width: 160, height: 92, rx: 16, fill: "#fff", "stroke-width": 6} : {x: -46, y: -46, width: 92, height: 92, rx: 16, fill: "#fff", "stroke-width": 6}), g); xT(g, 0, SHORT ? 18 : 22, "DAY " + i, SHORT ? 50 : 26, INK, {class: ""}); return g; });
   s.tag = pTag(st);
   s.run = t => { const t0 = SC.povSurge.t0, j3 = xSeg("j3"), tB = j3 ? j3.t0 - .1 : t0 - 1, a = (w, f) => xW("j3", w, f);
     xVis(s.A, t < tB); xVis(s.B, t >= tB);
@@ -114,7 +114,7 @@ S.povSurge = (() => { const s = scene("povSurge", "#8d99ae", "#cbd5e1"), st = xW
     const ku = ease(ramp(t, tp - .2, tp + 2.4)), n = M.surge.length - 1, f = ku * n, i = Math.min(n - 1, Math.floor(f)), r = f - i, P = M.surge[i], Q = M.surge[i + 1];
     tf(s.you, `translate(${lerp(P[0], Q[0], r)} ${lerp(P[1], Q[1], r)}) scale(${Math.max(0, pop(t, tp - .2))})`);
     tf(s.pin, `translate(${M.sg[0]} ${M.sg[1]}) scale(.8)`); popAt(s.lC, M.china_c[0], M.china_c[1] - 110, t, tB + .2); popAt(s.lSG, M.sg[0] - 40, M.sg[1] + 70, t, a("singapore", .9));
-    pCard(s.card, t, a("surge", .35), SC.povSurge.t1 + .5, 820); tf(s.card, s.card.getAttribute("transform").replace("translate(810 820)", SHORT ? "translate(810 -190) scale(1.75)" : "translate(940 4)"));
+    pCard(s.card, t, a("surge", .35), SC.povSurge.t1 + .5, 820); tf(s.card, s.card.getAttribute("transform").replace("translate(810 820)", SHORT ? "translate(810 -190) scale(1.35)" : "translate(940 4)"));
     /* the DAY chips sit along the surge arrow (left of it, over the land), not over India */
     s.days.forEach((g, k) => { const P = M.surge[Math.round((k + 1) * (M.surge.length - 1) / 4)]; popAt(g, P[0] - 120, P[1], t, a(["two", "or", "three"][k], .5 + k * .05)); });
     pTagRun(s.tag, t, t0 - .1, tB); };
@@ -147,9 +147,9 @@ S.povRise = (() => { const s = scene("povRise", "#8d99ae", "#cbd5e1"), st = xWho
     const kb = ramp(t, tB, tB + 1.6); s.wL.grow(kb, t); s.wR.grow(kb, t); popAt(s.lL, 120, 560, t, tB + .2); popAt(s.lR, 1500, 560, t, tB + .3); popAt(s.meet, 810, 110, t, a("pushed", .5)); tf(s.clB, "translate(810 200)"); s.vapB.run(t, ramp(t, tB + 1, tB + 1.6), .6);
     s.mist.run(t, 1.2); const kd = ramp(t, tK - .1, tK + 1); s.vapC.run(t, 1 - kd);
     s.drops.forEach(d => { const k = ramp(t, tK + d.p * .9, tK + .3 + d.p * .9); tf(d.e, `translate(${d.x + 8 * Math.sin(t + d.p * 9)} ${d.y + 10 * Math.sin(t * .8 + d.p * 5)}) scale(${Math.max(0, pop(t, tK + d.p * .9, .3))})`); op(d.e, k); });
-    tf(s.th, "translate(1350 480)"); s.th.at(lerp(30, 12, ramp(t, a("lose", .4), a("lose", .4) + 2))); popAt(s.thL, 1350, 620, t, a("heat", .45)); op(s.th, 1 - ramp(t, tZ, tZ + .3)); op(s.thL, ramp(t, a("heat", .45), a("heat", .45) + .2) * (1 - ramp(t, tZ, tZ + .3)));
+    tf(s.th, SHORT ? "translate(1180 480)" : "translate(1350 480)"); s.th.at(lerp(30, 12, ramp(t, a("lose", .4), a("lose", .4) + 2))); popAt(s.thL, SHORT ? 1180 : 1350, 620, t, a("heat", .45)); op(s.th, 1 - ramp(t, tZ, tZ + .3)); op(s.thL, ramp(t, a("heat", .45), a("heat", .45) + .2) * (1 - ramp(t, tZ, tZ + .3)));
     g19YouRun(s.meC, t, ["vapour", "drop", kd]); popAt(s.labC, 810, 120, t, tK + .2); op(s.labC, ramp(t, tK + .15, tK + .3) * (1 - ramp(t, tZ, tZ + .3)));
-    const zk = Math.max(0, pop(t, tZ)); tf(s.zoom, `translate(560 400) scale(${zk})`); popAt(s.zlab, 560, 720, t, tZ + .3);
+    const zk = Math.max(0, pop(t, tZ)); tf(s.zoom, `translate(560 400) scale(${zk})`); popAt(s.zlab, SHORT ? 810 : 560, 720, t, tZ + .3);
     pTagRun(s.tag, t, t0 - .1, tB > 0 ? tB : t0 + 2); };
   return s; })();
 

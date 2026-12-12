@@ -249,7 +249,7 @@ function g19YouReact(t) { for (const [id, at, d, pose] of (window.YOU_REACT || [
 function g19Thermo(p, h = 360) { const g = el("g", {}, p);
   el("rect", xA({x: -26, y: -h, width: 52, height: h, rx: 26, fill: "#fff"}), g); el("circle", xA({cy: 18, r: 44, fill: "#e63946"}), g);
   g.col = el("rect", {x: -12, y: -h * .5, width: 24, height: h * .5 + 10, rx: 12, fill: "#e63946"}, g);
-  const zy = -h * .5; el("path", {d: `M26 ${zy} H62`, stroke: INK, "stroke-width": 6}, g); xT(g, 120, zy + 14, "0 °C", SHORT ? 54 : 40, INK);
+  const zy = -h * .5; el("path", {d: `M26 ${zy} H62`, stroke: INK, "stroke-width": 6}, g); xT(g, SHORT ? 150 : 120, zy + (SHORT ? 24 : 14), "0 °C", SHORT ? 70 : 40, INK);
   for (let i = 1; i < 8; i++) el("path", {d: `M10 ${-h * i / 8} H26`, stroke: INK, "stroke-width": 3}, g);
   g.at = v => { const top = zy - (v / 40) * (h * .45); set(g.col, "y", top); set(g.col, "height", 10 - top); set(g.col, "fill", v < 0 ? "#4361ee" : "#e63946"); }; g.at(20); return g; }
 
