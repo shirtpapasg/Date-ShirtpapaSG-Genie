@@ -41,8 +41,20 @@ window.XDEFSE4C = ((prev) => () => (prev ? prev() : "")
   + lg("e604Paper", [[0, "#3A3550"], [1, "#16121F"]]) + lg("e604Glass", [[0, "#EAF6FF", .55], [1, "#BFE0F2", .35]], 1, 0) + lg("e604Water", [[0, "#CFEFFF", .85], [1, "#8FCBEA", .9]])
   + lg("e604Amber", [[0, "#B8621E"], [1, "#6A3208"]], 1, 0) + lg("e604Steel", [[0, "#E8EEF3"], [1, "#B9C4CE"]]) + lg("e604Tile", [[0, "#DDF3EE"], [1, "#BFE3DA"]])
   + rg("e604Glow", [[0, "#FFF6A8", .95], [.5, "#FFE97A", .45], [1, "#FFE36E", 0]]) + rg("e604Sun", [[0, "#FFF6B0", .9], [1, "#FFE36E", 0]])
-  + rg("e604Beam", [[0, "#FFF4B0", .75], [1, "#FFF4B0", 0]], .5, 0, .9))(window.XDEFSE4C);
+  + rg("e604Beam", [[0, "#FFF4B0", .75], [1, "#FFF4B0", 0]], .5, 0, .9)
+  + rg("e604SunBody", [[0, "#FFF8C8"], [.45, "#FFE04A"], [.8, "#FFB81E"], [1, "#F28A12"]]) + rg("e604Gran", [[0, "#FFF6B8", .9], [1, "#FFF6B8", 0]]) + rg("e604Spot", [[0, "#B85A08", .75], [1, "#D9780E", 0]]) + rg("e604Warm", [[0, "#FFE27A", .7], [1, "#FFB020", 0]]))(window.XDEFSE4C);
 const INK604 = INK519, FAM604 = "Atkinson Hyperlegible";
+/* fix pass (12 Dec, teacher: "the Sun with a glowing, textured surface"; as P6 EP2's sunGlow602): a real-looking Sun, never a face: a disc
+   (radius .8 r) with a limb-darkened surface, drifting granules and two small sunspots, a corona, turning shimmering rays, a warm halo */
+function sunTex604(x, y, r, t = 0, o = {}) { const b = 1 + .02 * Math.sin(t * 1.3), R = r * .8 * b, rot = t * 4, RD = Math.PI / 180;
+  let s = `<circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(r * 2.3 * b)}" fill="url(#e604Warm)" opacity="${n2(o.halo === undefined ? .55 : o.halo)}"/>`;
+  for (let i = 0; i < 16; i++) { const a = (i * 22.5 + rot) * RD, L = R * ((i % 2 ? 1.34 : 1.55) + .06 * Math.sin(t * 2.2 + i * 1.7)), w = R * (i % 2 ? .09 : .13), c = Math.cos(a), sn = Math.sin(a), px = -sn * w, py = c * w;
+    s += `<path d="M${n2(x + c * R * .96 + px)} ${n2(y + sn * R * .96 + py)} L${n2(x + c * L)} ${n2(y + sn * L)} L${n2(x + c * R * .96 - px)} ${n2(y + sn * R * .96 - py)}Z" fill="${i % 2 ? "#FFE680" : "#FFC83A"}" opacity="${n2(.75 + .2 * Math.sin(t * 3 + i))}"/>`; }
+  s += `<circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(R * 1.1)}" fill="#FFE680" opacity="${n2(.45 + .1 * Math.sin(t * 2.4))}"/><circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(R)}" fill="url(#e604SunBody)"/>`;
+  if (R > 18) { for (let i = 0; i < 26; i++) { const a = hash(i, 3) * 6.283 + t * .05 * (i % 2 ? 1 : -1), d = R * .86 * Math.sqrt(hash(i, 7)), gr = R * (.07 + .07 * hash(i, 11));
+      s += `<circle cx="${n2(x + Math.cos(a) * d)}" cy="${n2(y + Math.sin(a) * d)}" r="${n2(gr)}" fill="url(#e604Gran)" opacity="${n2(.45 + .35 * Math.sin(t * 1.7 + i * 2.3))}"/>`; }
+    for (const [a0, d0, k] of [[.9, .45, .1], [2.2, .6, .07]]) { const a = a0 + t * .03; s += `<ellipse cx="${n2(x + Math.cos(a) * R * d0)}" cy="${n2(y + Math.sin(a) * R * d0)}" rx="${n2(R * k)}" ry="${n2(R * k * .7)}" fill="url(#e604Spot)"/>`; } }
+  return s + `<circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(R)}" fill="none" stroke="#FFF3B0" stroke-width="${n2(Math.max(2, R * .03))}" opacity=".7"/>`; }
 let _i604 = 0; const id604 = (p) => p + "604_" + (++_i604);
 const h604 = (i, s = 1) => hash(i, s + 604);
 const BB604 = "#1E2350", BBD604 = "#0E1130", BROWN604 = "#B0601E", BROWNL604 = "#D08A3A";   // blue-black and the iodine brown
@@ -112,11 +124,38 @@ function lamp604(t, o = {}) { const beam = clamp(o.beam === undefined ? 1 : o.be
     s += OP(beam, `<path d="M${n2(mx + px * w0)} ${n2(my + py * w0)} L${n2(ex + px * w1)} ${n2(ey + py * w1)} L${n2(ex - px * w1)} ${n2(ey - py * w1)} L${n2(mx - px * w0)} ${n2(my - py * w0)}Z" fill="#FFF2A0" opacity="${n2(.32 + .04 * Math.sin(t * 5))}"/>`); }
   s += `<g transform="translate(${n2(hx)} ${n2(hy)}) rotate(${n2(ang)})"><path d="M-10 -34 L90 -70 L90 70 L-10 34Z" fill="#F2B21D" stroke="${INK604}" stroke-width="6" stroke-linejoin="round"/><ellipse cx="90" cy="0" rx="18" ry="70" fill="${beam > .5 ? "#FFF6B8" : "#D9D2B0"}" stroke="${INK604}" stroke-width="5"/><circle cx="-12" cy="0" r="22" fill="#5A6878" stroke="${INK604}" stroke-width="5"/></g>`;
   return s; }
-function dayClock604(t, o = {}) { const u = clamp(o.u === undefined ? 1 : o.u), a = u * 4 * Math.PI, d = u < .5 ? 1 : 2;
-  let s = `<g filter="url(#dropS)"><rect x="-190" y="-230" width="380" height="460" rx="40" fill="#FFF8EA"/></g><circle cx="0" cy="-50" r="130" fill="#fff" stroke="${INK604}" stroke-width="10"/>`
+/* fix pass 12 Dec (audit: "DAY 1 -> DAY 2" but the hands turned only 2 hours): the hour hand (black) now turns FOUR times (48 hours = two
+   days on a 12-hour face), the minute hand spins too fast to see as a hand, so while the clock runs it is a soft spinning blur, crisp again
+   once the two days are done (o.after s: it then ticks on gently); the face tints day / night as the hours pass (o.u 0..1) */
+function dayClock604(t, o = {}) { const u = clamp(o.u === undefined ? 1 : o.u), H = u * 8 * Math.PI, run = u > .002 && u < .998, d = u < .5 ? 1 : 2,
+    a = H * 12 + (o.after || 0) * 1.2, night = .5 - .5 * Math.cos(H / 2), face = run ? `rgb(${Math.round(lerp(255, 150, night))},${Math.round(lerp(255, 160, night))},${Math.round(lerp(255, 215, night))})` : "#fff";
+  let s = `<g filter="url(#dropS)"><rect x="-190" y="-230" width="380" height="460" rx="40" fill="#FFF8EA"/></g><circle cx="0" cy="-50" r="130" fill="${face}" stroke="${INK604}" stroke-width="10"/>`
     + [...Array(12)].map((_, i) => { const b = i * Math.PI / 6; return `<path d="M${n2(108 * Math.sin(b))} ${n2(-50 - 108 * Math.cos(b))} L${n2(122 * Math.sin(b))} ${n2(-50 - 122 * Math.cos(b))}" stroke="${INK604}" stroke-width="${i % 3 ? 4 : 8}" stroke-linecap="round"/>`; }).join("")
-    + `<path d="M0 -50 L${n2(60 * Math.sin(a / 12))} ${n2(-50 - 60 * Math.cos(a / 12))}" stroke="${INK604}" stroke-width="12" stroke-linecap="round"/><path d="M0 -50 L${n2(96 * Math.sin(a))} ${n2(-50 - 96 * Math.cos(a))}" stroke="#E1251B" stroke-width="7" stroke-linecap="round"/><circle cx="0" cy="-50" r="12" fill="${INK604}"/>`;
+    + (run ? `<circle cx="0" cy="-50" r="96" fill="#E1251B" opacity=".13"/><path d="M0 -50 L${n2(96 * Math.sin(t * 9))} ${n2(-50 - 96 * Math.cos(t * 9))} A96 96 0 0 0 ${n2(96 * Math.sin(t * 9 - 1.1))} ${n2(-50 - 96 * Math.cos(t * 9 - 1.1))}Z" fill="#E1251B" opacity=".3"/>`
+      : `<path d="M0 -50 L${n2(96 * Math.sin(a))} ${n2(-50 - 96 * Math.cos(a))}" stroke="#E1251B" stroke-width="7" stroke-linecap="round"/>`)
+    + `<path d="M0 -50 L${n2(64 * Math.sin(H))} ${n2(-50 - 64 * Math.cos(H))}" stroke="${INK604}" stroke-width="13" stroke-linecap="round"/><circle cx="0" cy="-50" r="12" fill="${INK604}"/>`
+    + TF(-118, -168, .55, night > .5 && run ? `<path d="M10 -26 A28 28 0 1 0 10 26 A22 22 0 1 1 10 -26Z" fill="#F4E9B0" stroke="${INK604}" stroke-width="5"/>` : sunTex604(0, 0, 30, t, { halo: .3 }));
   s += `<rect x="-150" y="112" width="300" height="84" rx="42" fill="${P.sun}" stroke="${INK604}" stroke-width="6"/>` + T(0, 170, `DAY ${d}`, 50, INK604, { ls: 3 });
+  return s; }
+
+/* fix pass 12 Dec (audit: the iodine test skipped the step that takes the green out): how the leaf is made ready for the test, three small
+   step tiles (origin the middle tile's centre, 250 px apart): 1 BOIL IN WATER (a beaker on a flame, bubbles rising, the leaf in it),
+   2 ALCOHOL: GREEN OUT (the leaf in a tube of alcohol standing in the hot water; the alcohol turns green as the leaf goes pale),
+   3 ADD IODINE (the pale leaf, a brown drop). o.k [k1, k2, k3] 0..1 each tile in, o.on 1 | 2 | 3 the tile lit now, o.g 0..1 the green out */
+function prepSteps604(t, o = {}) { const k = o.k || [1, 1, 1], g = clamp(o.g === undefined ? 1 : o.g);
+  const glass = (w, h, water) => `<path d="M${-w / 2} ${-h} V-8 Q${-w / 2} 0 ${-w / 2 + 10} 0 H${w / 2 - 10} Q${w / 2} 0 ${w / 2} -8 V${-h}" fill="url(#e604Glass)" stroke="${INK604}" stroke-width="5"/>`
+      + `<path d="M${-w / 2 + 5} ${-h * water} H${w / 2 - 5} V-8 Q${w / 2 - 5} -4 ${w / 2 - 14} -4 H${-w / 2 + 14} Q${-w / 2 + 5} -4 ${-w / 2 + 5} -8Z" fill="url(#e604Water)"/>`;
+  const bub = (w, h, n, sp, seed) => [...Array(n)].map((_, i) => { const q = (t * sp + h604(i, seed)) % 1; return `<circle cx="${n2((h604(i, seed + 1) - .5) * (w - 24))}" cy="${n2(-8 - q * (h - 14))}" r="${n2(3 + 4 * h604(i, seed + 2))}" fill="#fff" stroke="#6AA8C8" stroke-width="2" opacity="${n2(1 - q * .7)}"/>`; }).join("");
+  const flame = (x, y) => `<path d="M${x - 22} ${y} Q${x - 24} ${n2(y - 26 - 6 * Math.sin(t * 13))} ${x} ${n2(y - 46 - 8 * Math.sin(t * 9))} Q${x + 24} ${n2(y - 26 - 6 * Math.sin(t * 11))} ${x + 22} ${y}Z" fill="#FF8A1E"/><path d="M${x - 10} ${y} Q${x - 10} ${n2(y - 14)} ${x} ${n2(y - 26 - 5 * Math.sin(t * 12))} Q${x + 10} ${y - 14} ${x + 10} ${y}Z" fill="#FFE04A"/>`;
+  const lf = (L, pale, rot) => `<g transform="rotate(${n2(rot)})">${leaf604(t, { L, pale })}</g>`;
+  const tile = (i, inner, lab) => { const kk = clamp(k[i - 1]); if (kk < .02) return ""; const lit = o.on === i;
+    return TF(0, (i - 2) * 250, spring(kk, 0, .5) * (lit ? 1.04 : 1), `<g filter="url(#dropS)"><rect x="-150" y="-112" width="300" height="224" rx="26" fill="#FFFFFF" stroke="${lit ? P.sun : "#B9C4CE"}" stroke-width="${lit ? 9 : 5}"/></g>`
+      + inner + `<circle cx="-118" cy="-80" r="24" fill="${P.sun}" stroke="${INK604}" stroke-width="4"/>` + T(-118, -70, String(i), 30, INK604) + T(0, 96, lab, 25, INK604)); };
+  let s = "";
+  for (const yy of [125, 375]) if (k[yy < 200 ? 1 : 2] > .3) s += `<path d="M0 ${yy - 250 + 20} V${yy - 250 + 34}" stroke="${INK604}" stroke-width="6" stroke-linecap="round"/><path d="M-12 ${yy - 250 + 30} L0 ${yy - 250 + 44} L12 ${yy - 250 + 30}" fill="none" stroke="${INK604}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
+  s += tile(1, `<g transform="translate(0 62)"><rect x="-58" y="0" width="116" height="10" rx="5" fill="#5E6A78"/>${flame(-18, 0)}${flame(20, 0)}<g transform="translate(0 -6)">${glass(110, 120, .8)}${TF(0, -46, 1, lf(64, 0, 20 + 8 * Math.sin(t * 3)))}${bub(110, 96, 9, .9, 11)}</g></g>`, "BOIL IN WATER")
+    + tile(2, `<g transform="translate(0 64)">${glass(130, 110, .72)}${bub(130, 80, 5, .6, 21)}<g transform="translate(14 -14) rotate(8)"><rect x="-17" y="-128" width="34" height="122" rx="17" fill="url(#e604Glass)" stroke="${INK604}" stroke-width="4"/><rect x="-13" y="-92" width="26" height="82" rx="13" fill="rgb(${Math.round(lerp(236, 120, g))},${Math.round(lerp(246, 196, g))},${Math.round(lerp(250, 90, g))})" opacity=".9"/>${TF(0, -54, 1, lf(48, g, 90))}</g></g>`, "ALCOHOL: GREEN OUT")
+    + tile(3, `<g transform="translate(0 -14)">${lf(150, 1, 0)}${dropper604(t, { drop: 0 }).replace(/^/, `<g transform="translate(40 -26) scale(.22)">`) + "</g>"}<path d="M40 -14 C33 -4 35 4 40 4 C45 4 47 -4 40 -14Z" fill="${BROWN604}" opacity="${n2(.6 + .4 * Math.sin(t * 4))}"/></g>`, "ADD IODINE");
   return s; }
 
 /* ================================================================ sugar, starch ================================================================ */
@@ -141,14 +180,15 @@ const sweetWhole604 = (k = 1, r = 0) => `<g transform="scale(${n2(k)}) rotate(${
 function stall604(t, o = {}) { let s = `<rect width="1920" height="1080" fill="#CDEBE4"/>`;
   for (let y = 0; y < 640; y += 80) for (let x = (y / 80 % 2) * 40 - 40; x < 1960; x += 80) s += `<rect x="${x}" y="${y}" width="76" height="76" fill="url(#e604Tile)" stroke="#A9D4C8" stroke-width="3"/>`;
   // the hanging lamps, the steel counter
-  s += [520, 1400].map((x) => `<path d="M${x} -10 V120" stroke="${INK604}" stroke-width="5"/><path d="M${x - 90} 200 Q${x} 90 ${x + 90} 200Z" fill="#E03A2E" stroke="${INK604}" stroke-width="6"/><ellipse cx="${x}" cy="208" rx="60" ry="14" fill="#FFF4B0"/><ellipse cx="${x}" cy="260" rx="240" ry="90" fill="url(#e604Sun)" opacity=".5"/>`).join("");
+  // fix pass 12 Dec (audit: the stall was still): the hanging lamps swing a little on their cords, their glow breathing
+  s += [520, 1400].map((x, i) => `<g transform="rotate(${n2(3.2 * Math.sin(t * 1.3 + i * 2.1))} ${x} -10)"><path d="M${x} -10 V120" stroke="${INK604}" stroke-width="5"/><path d="M${x - 90} 200 Q${x} 90 ${x + 90} 200Z" fill="#E03A2E" stroke="${INK604}" stroke-width="6"/><ellipse cx="${x}" cy="208" rx="60" ry="14" fill="#FFF4B0"/><ellipse cx="${x}" cy="260" rx="240" ry="90" fill="url(#e604Sun)" opacity="${n2(.45 + .1 * Math.sin(t * 2.3 + i))}"/></g>`).join("");
   s += `<rect x="-20" y="640" width="1960" height="460" fill="#9AA8B4"/><rect x="-20" y="620" width="1960" height="40" fill="url(#e604Steel)" stroke="#7A8896" stroke-width="5"/><path d="M-20 700 H1940" stroke="#B9C4CE" stroke-width="6"/>`;
   // the baskets: a big round basket heaped with sweet potatoes, a second one behind
   const basket = (x, y, k) => TF(x, y, k, `<path d="M-300 -40 L-250 150 H250 L300 -40Z" fill="#E7B65A" stroke="#8A5A1E" stroke-width="8" stroke-linejoin="round"/>` + [...Array(5)].map((_, i) => `<path d="M-290 ${-10 + i * 34} H290" stroke="#C08A34" stroke-width="5"/>`).join("") + `<rect x="-310" y="-56" width="620" height="30" rx="14" fill="#D9A04A" stroke="#8A5A1E" stroke-width="7"/>`);
   const heap = (x, y, k, n, s0) => [...Array(n)].map((_, i) => { const row = Math.floor(Math.sqrt(i * 2)), j = i - row * (row + 1) / 2; return TF(x + (j - row / 2) * 150 * k + 30 * (h604(i, s0) - .5) * k, y - (4 - row) * 0 - 60 * k * (3 - row), 1, sweetWhole604(.9 * k, (h604(i, s0 + 1) - .5) * 40)); }).reverse().join("");
   s += basket(1350, 560, .8) + heap(1350, 470, .8, 6, 81) + basket(640, 620, 1.05) + heap(640, 520, 1.05, 10, 91);
-  s += TF(1050, 760, 1, sweetWhole604(.9, 14)) + TF(1240, 790, 1, sweetWhole604(.8, -10));
-  return s; }
+  s += TF(1050, 760, 1, sweetWhole604(.9, 14)) + TF(1240, 790, 1, sweetWhole604(.8, -10 + 4 * Math.sin(t * 2.2)));
+  return o.still ? s : `<g transform="translate(${n2(960 - 14 * Math.sin(t * .35))} 540) scale(1.035) translate(-960 -540)">${s}</g>`; }   /* a slow drift along the stall */
 
 /* ================================================================ iodine solution: the bottle, the dropper, the tray, the slice ================================================================ */
 function tray604(w = 900, h = 120) { return `<ellipse cx="0" cy="${h / 2 + 18}" rx="${w * .55}" ry="24" fill="${INK604}" opacity=".18"/><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="26" fill="#FFFFFF" stroke="#9AA6B4" stroke-width="7"/><rect x="${-w / 2 + 22}" y="${-h / 2 + 18}" width="${w - 44}" height="${h - 36}" rx="16" fill="#EEF2F6"/>`; }
@@ -203,9 +243,12 @@ function beakerPlant604(t, o = {}) { const w = BEAKW604, h = BEAKH604, wl = -h *
   s += `<path d="M${-w / 2 + 20} -10 H${w / 2 - 20} V-40 H${-w / 2 + 20}Z" fill="#C9B48E" opacity=".9"/>` + TF(-20, -30, .95, waterWeed604(t));
   if (o.co > .02) { const u = (t * .4) % 1; s += OP(o.co * Math.min(1, 3 * Math.sin(Math.PI * u)), TF(0, lerp(-200, -80, u), .66, tag519("CARBON DIOXIDE", 34))); }
   // the bubbles: each rises from a leaf tip near the top of the plant to the surface
-  if (rate > 0) { const life = 1.6, n = Math.ceil(rate * life) + 1, src = [[-24, -330], [40, -300], [-10, -250], [60, -230]];
+  /* fix pass 12 Dec (audit: the near and far beakers showed the same bubbles): the number of bubbles rising at once now follows the rate
+     (each source used to get the full count, so a slow beaker still showed 16); each bubble keeps its own phase (golden-ratio spaced), so
+     a rising rate adds bubbles without the others jumping */
+  if (rate > 0) { const life = 1.6, n = Math.max(1, Math.round(rate * life * 2.2)), src = [[-24, -330], [40, -300], [-10, -250], [60, -230]];
     s += `<clipPath id="${id}"><rect x="${-w / 2}" y="${n2(wl)}" width="${w}" height="${n2(-wl)}"/></clipPath><g clip-path="url(#${id})">`;
-    for (let i = 0; i < n * 4; i++) { const ph = ((t * rate / 4 + i / (n * 4) * (rate * life / 4)) % (rate * life / 4)) / (rate * life / 4); if (rate * life < 1 && i > 0) break;
+    for (let i = 0; i < n; i++) { const ph = (t / life + i * .618034) % 1;
       const [sx, sy] = src[i % 4], y = lerp(sy, wl + 10, ph), x = sx + 8 * Math.sin(ph * 9 + i), r = 7 + 4 * h604(i, 51);
       s += `<circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(r)}" fill="#F4FCFF" stroke="#5A9AC0" stroke-width="3"/>`; }
     s += `</g>`; }

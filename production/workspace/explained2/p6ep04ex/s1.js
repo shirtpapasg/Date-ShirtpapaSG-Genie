@@ -31,7 +31,11 @@ const ringTrace = (x, y, r) => `M${n2(x - r)} ${n2(y)} a${r} ${r} 0 1 0 ${2 * r}
 /* ---------------------------------------------------------------- THE CLASSROOM WINDOWSILL (BG.class56) ---------------------------------------------------------------- */
 // the classroom through a camera: world point c at screen sp, zoom z; the potted plant is a world prop drawn through the same camera
 const cls = (c, z, sp, o = {}) => stageBG("class56", c, z, sp, o);
-const W2S = (c, z, sp, x, y) => { const C = stageCam(c, z, sp); return [C[0] * x - (C[0] - 1) * C[1], C[0] * y - (C[0] - 1) * C[2]]; };   // a world point -> the screen, through the same (clamped) camera as stageBG
+const W2S = (c, z, sp, x, y) => { const C = stageCam(c, z, sp); return [C[0] * x - (C[0] - 1) * C[1], C[0] * y - (C[0] - 1) * C[2]]; };
+/* fix pass 12 Dec (audit: the Sun in the window was a flat icon): a textured, glowing Sun (sunTex604) over the window's Sun (P5 EP6's outside56:
+   at the window's x + .84 w, y + .16 h), kept inside the window's upper panes; drawn only where the room is sharp (not the blurred backdrops) */
+const winSun = (c, z, sp, t) => { const W = WIN56, k = stageCam(c, z, sp)[0], [x, y] = W2S(c, z, sp, W.x + W.w * .84, W.y + W.h * .16), [x0, y0] = W2S(c, z, sp, W.x + 13, W.y + 13), [x1, y1] = W2S(c, z, sp, W.x + W.w - 13, W.y + W.h * .42);
+  return `<clipPath id="wsun604"><rect x="${n2(x0)}" y="${n2(y0)}" width="${n2(x1 - x0)}" height="${n2(y1 - y0)}"/></clipPath><g clip-path="url(#wsun604)">${sunTex604(x, y, W.h * .09 / .8 * k, t, { halo: .4 })}</g>`; };   // a world point -> the screen, through the same (clamped) camera as stageBG
 // the potted plant on the sill (o: plant604's options)
 const cProps = (c, z, sp, t, o = {}) => stageFG(stageCam(c, z, sp), TF(POT604[0], POT604[1], 1, plant604(t, o)));
 // the paper strip: on (band 1) from the first frames of the cold open; CLIP! at the first frame
@@ -45,14 +49,14 @@ const BASW = [600, 1012], MOMW = [840, 1016];
 // leaf held out toward him; CAN A LEAF / PROVE IT MADE FOOD? big at the top; CLIP! by the paper
 const OPC = [1380, 640], OPZ = 1.7, OPS = [960, 600];
 function openFirst(t) { const [x, y] = W2S(OPC, OPZ, OPS, ...PIPS604);
-  return cls(OPC, OPZ, OPS) + cProps(OPC, OPZ, OPS, t, { band: BANDON(t) }) + stageCast("pip", x, y, PIPH * OPZ, t, { poses: [[0, "pointing"], [LA("o001") - .15, "sit"]], look: 3, noreact: true }); }
+  return cls(OPC, OPZ, OPS) + winSun(OPC, OPZ, OPS, t) + cProps(OPC, OPZ, OPS, t, { band: BANDON(t) }) + stageCast("pip", x, y, PIPH * OPZ, t, { poses: [[0, "pointing"], [LA("o001") - .15, "sit"]], look: 3, noreact: true }); }
 const paperScr = (c, z, sp) => { const [mx, my] = leafMid604(1); return W2S(c, z, sp, POT604[0] + mx, POT604[1] + my); };
 const hookBig = (t) => slamV2("CAN A LEAF", 112, 84, "#fff", clamp((t + .25) / .3), 700) + slamV2("PROVE IT MADE FOOD?", 222, 88, P.sun, clamp((t + .15) / .3), 700);
 const hookWords = () => T(960, 70, "CAN A LEAF PROVE IT MADE FOOD?", 46, P.sun, { ls: 2, x: `stroke="${P.ink}" stroke-width="12" stroke-linejoin="round" paint-order="stroke"` });
 // the classroom wide: Pip on the sill by the plant (the paper on its leaf), Basil and Momo on the floor at the left
 const WIDEC = [960, 640], WIDEZ = 1, WIDES = [960, 640];
 function classWide(t, o = {}) { const P0 = (w) => W2S(WIDEC, WIDEZ, WIDES, ...w);
-  let s = cls(WIDEC, WIDEZ, WIDES) + cProps(WIDEC, WIDEZ, WIDES, t, o.plant || { band: 1 });
+  let s = cls(WIDEC, WIDEZ, WIDES) + winSun(WIDEC, WIDEZ, WIDES, t) + cProps(WIDEC, WIDEZ, WIDES, t, o.plant || { band: 1 });
   s += stageCast("pip", ...P0(o.pipw || PIPS604), PIPH, t, { poses: o.pp || [[0, "sit"]], look: 3, ...(o.po || {}) });
   s += stageCast("basil", ...P0(o.basw || BASW), 380, t, { poses: o.bp || [[0, "sit"]], look: 3, ...(o.bo || {}) });
   s += stageCast("momo", ...P0(o.momw || MOMW), 370, t, { poses: o.mp || [[0, "sit"]], look: 3, ...(o.mo || {}) });
@@ -75,7 +79,7 @@ const SH_OPEN = () => [
   /* 5 WIDE (the welcome): the trio round the potted plant on the sill (another angle: closer, lower); Heart arrives (Momo and Basil wave) */
   { t0: SCN.welcome.t0, kind: "WIDE", subj: ["pip", "momo", "basil", "plant"], scene: "welcome", label: "WIDE: Heart arrives: the trio round the potted plant on the windowsill (Momo and Basil wave; Pip by his plant)",
     render: (t) => { const w0 = LA("h005") + .05, c = [1130, 800], z = 1.3, sp = [960, 640], P0 = (w) => W2S(c, z, sp, ...w);
-      return cls(c, z, sp) + cProps(c, z, sp, t, { band: 1 }) + stageCast("pip", ...P0(PIPS604), PIPH * z, t, { poses: [[0, "sit"]], look: 3, jump: [[MK("hinv"), 10]] })
+      return cls(c, z, sp) + winSun(c, z, sp, t) + cProps(c, z, sp, t, { band: 1 }) + stageCast("pip", ...P0(PIPS604), PIPH * z, t, { poses: [[0, "sit"]], look: 3, jump: [[MK("hinv"), 10]] })
         + stageCast("basil", ...P0([BASW[0], BASW[1]]), 380 * z, t, { poses: [[0, "sit"], ...waveOnce(w0 + .4)], look: 3 })
         + stageCast("momo", ...P0([MOMW[0] + 20, MOMW[1]]), 370 * z, t, { poses: [[0, "sit"], ...waveOnce(w0 + .8)], look: 3, jump: [[w0 + .2, 10]] }) + LOGO(t); } },
 ];
@@ -89,22 +93,33 @@ function x2fixCard(t, n, o = {}) { const col = CARDC[n - 1], [l1, l2] = FIXLAB3[
   if (o.glow) s = `<rect x="-252" y="-272" width="504" height="544" rx="44" fill="none" stroke="${P.sun}" stroke-width="${n2(14 * o.glow)}" opacity="${n2(Math.min(1, o.glow))}"/>` + s;
   if (o.stamp && t >= o.stamp[1]) s += TF(0, -70, lerp(2, 1, eo((t - o.stamp[1]) / .15)), `<g transform="rotate(-12)"><rect x="-190" y="-50" width="380" height="100" rx="18" fill="${P.leaf}" stroke="#fff" stroke-width="8"/>${T(0, 22, o.stamp[0], 60, "#fff")}</g>`);
   return s; }
-const cards3 = (t, xs, y, k, o = {}) => [1, 2, 3].map((n) => TF(xs[n - 1], y, k, x2fixCard(t, n, { glow: o.glow ? o.glow(n) : 0, stamp: o.stamp ? o.stamp(n) : null }))).join("");
+// fix pass 12 Dec (audit: still answer cards): o.bob(n) a small up-and-down per card, o.shine(n) 0..1 a light sweeping across a card
+const cards3 = (t, xs, y, k, o = {}) => [1, 2, 3].map((n) => TF(xs[n - 1], y + (o.bob ? o.bob(n) : 0), k, x2fixCard(t, n, { glow: o.glow ? o.glow(n) : 0, stamp: o.stamp ? o.stamp(n) : null })
+  + (o.shine && o.shine(n) > 0 && o.shine(n) < 1 ? `<clipPath id="shn${n}"><rect x="-230" y="-250" width="460" height="500" rx="34"/></clipPath><g clip-path="url(#shn${n})"><path d="M${n2(-420 + 840 * o.shine(n))} -260 l120 0 l-200 520 l-120 0Z" fill="#fff" opacity=".45"/></g>` : ""))).join("");
 const stageQ = (t, txt) => { const z = Math.min(50, 50 * 800 / tw(txt, 50, 700)); return DHUD(T(tw(txt, 50, 700) > 800 ? 870 : 960, 70, txt, z, "#fff", { ls: 2, x: `stroke="${P.ink}" stroke-width="10" stroke-linejoin="round" paint-order="stroke"` })); };   /* the long question shrinks to 1000 px, centred between the logo and the score bar */
 const QTXT = "Which part turns blue-black?";
 // 7 INSERT: a dark ground: the plant in the open classroom cupboard, in the dark (dimmed); the clock runs round twice: DAY 1, DAY 2; NO STARCH
-function shotDark(t) { const u = clamp((t - LA("l102") - .3) / (LB("l102") - LA("l102") - .4));
-  return softGround("#15122A", "#262046", 71) + TF(640, 1010, 1, cupboard56({ open: 1, inner: TF(0, 0, .5, plant604(t, { dim: 1 })) }))
-    + TF(1420, 470, .95, dayClock604(t, { u })) + chipA(t, MK("ldark") - .1, 640, 150, "IN THE DARK", 46, "#fff", "#2B2147") + chipA(t, MK("lno") - .1, 1420, 740, "NO STARCH", 50, P.sun); }
+/* fix pass 12 Dec (audit: the clock turned 2 hours, the doors stood open "in the dark", the shot went still): the doors swing shut on "dark",
+   the clock runs two whole days (its hour hand round four times, the face going day / night) while they are shut, and they swing open
+   again on "no starch"; after that the clock ticks on and the plant breathes */
+function shotDark(t) { const c0 = MK("ldark") - .25, c1 = MK("lno") - .55, u = clamp((t - c0 - .55) / (c1 - c0 - .6)),
+    door = t < c1 ? 1 - eio(clamp((t - c0) / .5)) : eio(clamp((t - c1) / .55));
+  return softGround("#15122A", "#262046", 71) + TF(640, 1010, 1, cupboard56({ open: door, inner: TF(0, 0, .5 * (1 + .015 * Math.sin(t * 1.6)), plant604(t, { dim: 1 })) }))
+    + TF(1420, 470, .95, dayClock604(t, { u, after: Math.max(0, t - c1) })) + chipA(t, MK("ldark") - .1, 640, 150, "IN THE DARK", 46, "#fff", "#2B2147") + chipA(t, MK("lno") - .1, 1420, 740, "NO STARCH", 50, P.sun); }
 // 8 INSERT: a warm cream ground: the leaf big, its middle band covered by black paper (clipped on as said), under a bright lamp: LIGHT ALL DAY
 const LAMPX = [1640, 1000];
-function shotLamp(t) { const b = clamp((t - MK("lpaper") + .15) / .35), on = clamp((t - MK("llight") + .2) / .3);
+function shotLamp(t) { const b = clamp((t - MK("lpaper") + .15) / .35), on = .85 + .15 * pulse(t, MK("llight") - .1, .02, .6);   /* fix pass 12 Dec: the lamp is on from the start of the shot (it brightens on "light") */
   return softGround("#FFF4DA", "#FFFFFF", 81) + TF(760, 600, 1, leaf604(t, { L: 900, band: b, glow: .6 * on, rays: .7 * on }))
     + `<g transform="translate(${LAMPX[0]} ${LAMPX[1]}) scale(-1 1)">${lamp604(t, { beam: on, ang: 22, reach: 640, h: 620 })}</g>`
     + leadA(t, MK("lpaper") + .2, 760, 190, 760, 380) + chipA(t, MK("lpaper") + .2, 760, 170, "BLACK PAPER", 46, "#fff", "#2B2147") + chipA(t, MK("lday") - .1, 1480, 160, "LIGHT ALL DAY", 46, P.sun); }
 // 9 INSERT: a pale blue ground: the leaf (the paper off, ready for the test) and a dropper of brown iodine solution over it, a drop falling
-function shotDrop(t, o = {}) { const d = o.still ? 0 : ((t - LA("l104") - .4) % 1.8 + 1.8) % 1.8 / 1.4;
-  return softGround("#E6F0FF", "#FFFFFF", 91) + TF(900, 650, 1, leaf604(t, { L: 820, pale: 1 })) + TF(1150, 470, 1, dropper604(t, { drop: Math.min(1, d), fall: 200 })); }
+/* fix pass 12 Dec (audit: the boil-and-alcohol step was never shown): the three step tiles at the left: BOIL IN WATER, ALCOHOL: GREEN OUT
+   (the leaf goes pale here, the green into the alcohol), ADD IODINE; then the drops fall on the pale leaf */
+function shotDrop(t, o = {}) { const d = o.still ? 0 : ((t - LA("l104") - .4) % 1.8 + 1.8) % 1.8 / 1.4, t0 = gapCut("l103", "l104"),
+    g = o.still ? 1 : eio(clamp((t - t0 - .75) / .8)), k = o.still ? [1, 1, 1] : [clamp((t - t0) / .3), clamp((t - t0 - .45) / .3), clamp((t - t0 - 1.5) / .3)],
+    on = o.still ? 0 : t < t0 + .5 ? 1 : t < t0 + 1.6 ? 2 : 3;
+  return softGround("#E6F0FF", "#FFFFFF", 91) + TF(1020, 650, 1, leaf604(t, { L: 760, pale: g })) + TF(1260, 480, 1, dropper604(t, { drop: g > .99 ? Math.min(1, d) : 0, fall: 190 }))
+    + TF(215, 590, 1, prepSteps604(t, { k, on, g })); }
 const SH_PICK = () => [
   /* 6 WIDE (the pick opens on its wide): the trio on the game stage; the score bar appears */
   { t0: SCN.pick.t0, kind: "WIDE", subj: ["pip", "momo", "basil"], scene: "pick", label: "WIDE: the game stage, the trio (the score bar appears)",

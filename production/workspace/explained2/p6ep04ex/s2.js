@@ -16,14 +16,14 @@ const TRT = "water";  // its tint: "water" (the README: the leaf and the water a
 const ZC = [1190, 760], ZZ = 1.35, ZS = [960, 600];
 const ZLEAF = [POT604[0] + 70, POT604[1] - 410];   // the upper sunlit leaf the dive goes into (world)
 const leafScr = () => W2S(ZC, ZZ, ZS, ...ZLEAF);
-function shotSillWide(t, o = {}) { const P0 = (w) => W2S(ZC, ZZ, ZS, ...w), s = cls(ZC, ZZ, ZS) + cProps(ZC, ZZ, ZS, t, { band: 1, sun: .5 });
+function shotSillWide(t, o = {}) { const P0 = (w) => W2S(ZC, ZZ, ZS, ...w), s = cls(ZC, ZZ, ZS) + winSun(ZC, ZZ, ZS, t) + cProps(ZC, ZZ, ZS, t, { band: 1, sun: .5 });
   if (o.bare) return s;
   return s + stageCast("pip", ...P0(PIPS604), PIPH * ZZ, t, { poses: [[0, "pointing"]], look: 3 })
     + stageCast("basil", ...P0([685, 1012]), 380 * ZZ, t, { poses: [[0, "thinking"]], look: 3 }) + stageCast("momo", ...P0([900, 1016]), 370 * ZZ, t, { poses: [[0, "surprised"]], look: 3 }); }
 // 17 INSERT: a pale green ground: one sunlit leaf big; sugar chips form in it (SUGAR pops), then join into starch grains: SUGAR -> STARCH
 const SGP = [[520, 360], [760, 300], [1000, 380], [640, 520], [900, 560]], STP = [[620, 800], [900, 820], [1180, 800]];
 function shotSugar(t, o = {}) { const sg = o.bare ? 0 : clamp((t - MK("kwsugar") + .2) / 1.0), j = o.bare ? 0 : clamp((t - MK("zstarch") + .4) / 1.0);
-  let s = softGround("#EAF8DC", "#FFFFFF", 171) + `<circle cx="1650" cy="170" r="150" fill="url(#e604Sun)"/>` + TF(900, 560, 1.05, leaf604(t, { L: 1300, glow: .7, rays: .6 }));
+  let s = softGround("#EAF8DC", "#FFFFFF", 171) + `<circle cx="1650" cy="170" r="150" fill="url(#e604Sun)"/>` + TF(900, 560, 1.05, `<g transform="rotate(${n2(1.6 * Math.sin(t * .9))}) scale(${n2(1 + .012 * Math.sin(t * 1.3))})">${leaf604(t, { L: 1300, glow: .7 + .12 * Math.sin(t * 2), rays: .6 })}</g>`);   /* fix pass: the leaf sways in the light */
   if (o.bare) return s;
   SGP.forEach(([x, y], i) => { const k = clamp(sg * 3 - i * .4), g = STP[i % 3], m = eio(clamp(j * 1.4 - i * .1)); if (k > .02 && m < .98) s += OP(1 - m, TF(lerp(x, g[0], m), lerp(y, g[1], m) + 6 * Math.sin(t * 2 + i), spring(k, 0, .5) * .8 * (1 - .5 * m), sugar604(1))); });
   STP.forEach(([x, y], i) => { const k = clamp(j * 2 - .5 - i * .25); if (k > .02) s += TF(x, y, spring(k, 0, .5) * .85, starch604(1)); });
@@ -43,15 +43,18 @@ function shotStall(t) { return stall604(t) + chipA(t, MK("zroot") - .1, 1450, 86
 function shotBasilStem(t) { return softGround("#4A2E1E", "#6A4632", 231) + roundPanel(560, 650, 270, `<rect x="290" y="380" width="540" height="540" fill="#FFF3E0"/>` + TF(560, 650, .95, tuber604("potato")), "#FFF3E0", "bp604")
     + stageCast("basil", 1300, 1430, 1170, t, { flip: true, look: -2, poses: [[0, "surprised"], [LA("z106") - .15, "sit"], [LB("z106") + .1, "thinking"]], jump: [[LB("z106") + .3, 8]] }) + say("z106", 860, 170, t, { maxW: 560 }); }
 // 24 INSERT: a lab tray: the dropper bottle of IODINE SOLUTION and its dropper; a brown drop (IODINE SOLUTION, BROWN)
-function shotBottle(t) { const d = ((t - MK("ztest") + .2) % 1.9 + 1.9) % 1.9 / 1.5;
-  return softGround("#EEF2F6", "#FFFFFF", 241) + TF(960, 860, 1, tray604(1300, 140)) + TF(700, 830, 1.15, bottle604())
+/* fix pass 12 Dec (audit: still for 5 s): each drop lands on the tray with a splash ring and the brown pool there spreads, drop by drop */
+function shotBottle(t) { const ph = ((t - MK("ztest") + .2) % 1.9 + 1.9) % 1.9, d = ph / 1.5, nd = Math.floor((t - MK("ztest") + .2) / 1.9), land = clamp((ph - 1.5) / .4),
+    rx = nd < 0 ? 0 : 26 + 15 * Math.min(nd, 5) + (nd < 5 ? 15 * eo(land) : 0), pool = rx > 0 ? `<ellipse cx="1180" cy="818" rx="${n2(rx)}" ry="${n2(rx * .3)}" fill="${BROWN604}" opacity=".9"/><ellipse cx="${n2(1180 - rx * .3)}" cy="814" rx="${n2(rx * .3)}" ry="${n2(rx * .07)}" fill="#fff" opacity=".3"/>` : "",
+    ring = nd >= 0 && land > 0 && land < 1 ? `<ellipse cx="1180" cy="818" rx="${n2(rx + 50 * land)}" ry="${n2((rx + 50 * land) * .3)}" fill="none" stroke="${BROWNL604}" stroke-width="5" opacity="${n2(1 - land)}"/>` : "";
+  return softGround("#EEF2F6", "#FFFFFF", 241) + TF(960, 860, 1, tray604(1300, 140)) + pool + ring + TF(700, 830, 1.15, bottle604())
     + TF(1180, 540, 1.1, dropper604(t, { drop: Math.min(1, d), fall: 220 })) + chipA(t, MK("ziodine") - .1, 700, 190, "IODINE SOLUTION", 46, "#fff", BROWN604) + chipA(t, MK("zbrown") - .1, 1480, 560, "BROWN", 50, "#fff", BROWN604); }
 // 25 INSERT: a slice of sweet potato on the tray; a drop falls (DRIP!) and turns blue-black where there is starch: BLUE-BLACK
 const DROPT = () => LA("z108") + .1;
 function shotSlice(t) { const d0 = DROPT(), d = clamp((t - d0) / .8), st = clamp((t - d0 - .65) / .5), bb = clamp((t - MK("zbb") + .45) / .6);
   return softGround("#EEF2F6", "#FFFFFF", 251) + TF(960, 900, 1, tray604(1300, 140)) + TF(900, 760, 1.15, slice604(t, { r: 300, stain: st, bb }))
     + TF(900, 300, 1.1, dropper604(t, { drop: d < 1 ? d : 0, fall: 360 })) + sfxWord(t, d0 + .62, 1260, 560, "DRIP!", { size: 76, d: 1.1, rot: 8 })
-    + chipA(t, MK("zbb") + .2, 1500, 300, "BLUE-BLACK: STARCH!", 44, "#fff", BB604); }
+    + leadA(t, MK("zbb") + .2, 1275, 720, 1020, 750) + chipA(t, MK("zbb") + .2, 1565, 720, "BLUE-BLACK: STARCH!", 44, "#fff", BB604); }   /* fix pass: clear of the key-word shelf, led to the stain */
 const SH_ZOOM = () => [
   /* 16 WIDE (the zoom opens on its wide): the trio by the plant on the sill; Heart: Let's find out. ZOOM IN! */
   { t0: SCN.zoom.t0, kind: "WIDE", subj: ["pip", "momo", "basil", "plant"], scene: "zoom", label: "WIDE: the trio by the potted plant on the classroom windowsill; Heart: Let's find out. ZOOM IN!", render: (t) => shotSillWide(t) + HUD(t) },
@@ -76,10 +79,10 @@ const SH_ZOOM = () => [
 const RC4 = [1140, 720], RZ = 1.25, RS = [960, 560];
 const leafInScr = () => { const [mx, my] = leafMid604(1); return W2S(RC4, RZ, RS, POT604[0] + mx + LEAFT604.L * BANDX604, POT604[1] + my); };   // the paper's edge on the leaf
 function shotRideWide(t, o = {}) { const P0 = (w) => W2S(RC4, RZ, RS, ...w);
-  return cls(RC4, RZ, RS) + cProps(RC4, RZ, RS, t, { band: o.back ? 1 : 1, sun: .6 })
+  return cls(RC4, RZ, RS) + winSun(RC4, RZ, RS, t) + cProps(RC4, RZ, RS, t, { band: o.back ? 1 : 1, sun: .6 })
     + stageCast("pip", ...P0(PIPS604), PIPH * RZ, t, { poses: o.pp || [[0, "pointing"]], look: 3, ...(o.po || {}) })
-    + stageCast("basil", ...P0([585, 1012]), 380 * RZ, t, { poses: o.bp || [[0, "surprised"]], look: 3, ...(o.bo || {}) })
-    + stageCast("momo", ...P0([850, 1016]), 370 * RZ, t, { poses: o.mp || [[0, "surprised"]], look: 3, ...(o.mo || {}) }); }
+    + stageCast("basil", ...P0(o.bxy || [585, 1012]), 380 * RZ, t, { poses: o.bp || [[0, "surprised"]], look: 3, ...(o.bo || {}) })
+    + stageCast("momo", ...P0(o.mxy || [850, 1016]), 370 * RZ, t, { poses: o.mp || [[0, "surprised"]], look: 3, ...(o.mo || {}) }); }
 // the riders standing on the leaf's vein floor (y about 985)
 const FLOOR4 = 1000;
 // 29 MED: inside the leaf at the edge of the paper's shadow: the trio tiny on the vein, the bright side at the left, the dark side at the right
@@ -93,7 +96,10 @@ function shotBright(t) { const sg = clamp((t - MK("rsugar") + .4) / 1.4), sc = c
   return `<g transform="translate(-60 -120) scale(1.15)">${rideHalf604(t, { sugar: sg, starch: sc })}</g>`
     + chipA(t, MK("rlight") - .1, 300, 160, "LIGHT", 50, P.sun) + chipA(t, MK("rsugar") - .1, 840, 160, "SUGAR", 50, "#fff", "#8A5A00") + chipA(t, MK("rstarch") - .1, 1000, 1010, "STARCH STORED", 46, "#fff", "#6A5A2A"); }
 // 31 WIDE: the covered part (the dark side, closer): dim and quiet under the paper, no grains: NO LIGHT, NO SUGAR, NO STARCH
-function shotDarkSide(t) { return `<g transform="translate(-2860 -150) scale(2.5)">${rideHalf604(t, { sugar: 1, starch: 1 })}</g>`
+/* fix pass 12 Dec (audit: dim and still): the view drifts slowly along the shaded side, and a few faint motes float in the dark */
+function shotDarkSide(t) { const u = clamp((t - gapCut("r103", "r104")) / 6);
+  return `<g transform="translate(${n2(-2860 + 70 * eio(u))} ${n2(-150 - 20 * eio(u))}) scale(${n2(2.5 + .06 * eio(u))})">${rideHalf604(t, { sugar: 1, starch: 1 })}</g>`
+    + [...Array(9)].map((_, i) => { const q = (t * .06 + hash(i, 31)) % 1; return `<circle cx="${n2(200 + 1600 * hash(i, 32) + 40 * Math.sin(t * .7 + i))}" cy="${n2(1000 - 900 * q)}" r="${n2(3 + 4 * hash(i, 33))}" fill="#C8D4FF" opacity="${n2(.28 * Math.sin(Math.PI * q))}"/>`; }).join("")
     + chipA(t, MK("rnolight") - .1, 960, 340, "NO LIGHT", 50, "#fff", "#2B2147") + chipA(t, MK("rnosugar") - .1, 960, 540, "NO SUGAR", 50, "#fff", "#2B2147") + chipA(t, MK("rnostarch") - .1, 960, 740, "NO STARCH", 50, "#fff", "#2B2147"); }
 // 32 TWO-SHOT: Basil and Pip big at the line between light and shadow (Pip in the light at the left, Basil in the shade at the right); Basil:
 // No light, no food. Noted.
@@ -108,7 +114,7 @@ function shotWave(t, o = {}) { const w0 = LA("r106") + .3, base = `<g filter="ur
     + stageCast("basil", 1320, 1002, 360, t, { flip: true, look: -2, shadow: false, poses: [[0, "sit"], ...waveOnce(w0)] }) + say("r106", 960, 250, t, { maxW: 520 }); }
 // back to size: the trio in the classroom by the plant
 function shotBackSize(t) { const a = MK("popmove") + TRX.dur(TRS, "pop");
-  return shotRideWide(t, { bp: [[0, "surprised"]], mp: [[0, "cheer"]], pp: [[0, "cheer"]], po: { jump: [[a + .1, 12]], achieved: true }, back: 1 }); }
+  return shotRideWide(t, { bp: [[0, "surprised"]], mp: [[0, "cheer"]], pp: [[0, "cheer"]], po: { jump: [[a + .1, 12]], achieved: true }, back: 1, bxy: [600, 1012], mxy: [868, 1016] }); }   /* fix pass: Basil a step right, so the POP! burst never pushes him past the frame edge */
 // the shrink's own WHOOSH! word: the kit puts it at the spot farthest from the faces at the start (bottom right here), but the riders slide
 // down the tube right under it; moved (in this folder only) to the top left over the whiteboard, clear of every face all through the move
 function moveSfx604(shot, txt, dx, dy) { const r = shot.render;
