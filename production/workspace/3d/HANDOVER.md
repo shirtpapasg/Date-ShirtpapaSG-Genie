@@ -309,3 +309,8 @@ rule needs its own OK). Props: `ep4_props/ep4_props.py OUTDIR` → eleven `.blen
 
 "you are making the same mistakes where the shots are slowly panning into the characters. I warned you about this."
 Shots hold still. Never add a slow creep, push-in or zoom on the characters. A camera may move only to follow action.
+Her fuller rule, later the same day: "The scene shots can pan to the whichever directions if there is a need to, be it a fast
+panning, or chasing scene where the camera direction is following a running characters etc. But do not make unnecessary slow
+closing in shots as it makes the scene very lousy. I want a few shots where the scenes are taken from the angle of the
+'mistaken' characters, for this case, the crocodile". So: pans and follow shots are fine when the action needs them; no slow
+closing-in; every episode gets a few point-of-view shots from the mistaken character (EP4: shots 22, 50, 53, the crocodile).

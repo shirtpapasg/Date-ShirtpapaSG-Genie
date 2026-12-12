@@ -247,6 +247,9 @@ SH = [
  K("CUT", "INS", (0.0, -2.2, -0.10), D=1.0, low=1, gap=1, only=["Notebook"], set={"Notebook": S_(0.0, -2.2, 0, z=-0.15)}, light="dawn", norain=1, el=0.9, words="PIP PLANS · MOMO SPOTS · BASIL HAULS"), K("BANK", "CU", "Glitch", light="dawn", norain=1, water=-0.30, words="⚡", flash=1),
  K("CARD", "CARD", words="THE END|In a real flood, stay out of the water. Follow the adults to high ground.")]
 assert len(SH) == len(ROWS), (len(SH), len(ROWS))
+# Shots seen through the eyes of the "mistaken" character, the crocodile (teacher, 12 Dec 2026): low on the water, looking where she looks
+for i_, (ey, lk) in {22: ("Croc", "Momo"), 50: ("Croc", "Crate"), 53: ("Croc", "Crate")}.items(): SH[i_].update(kind="POV", eye=ey, look=lk)
+SH[50].update(fwd=0.9, mv={"Croc": (0.5, -0.3)})          # she is already close to the crate here: the camera sits further back on her head
 # ---------------------------------------------------------------- render
 meta = []; g = 0; ALLN = list(C) + list(THINGS)
 def obj(n): return C[n]["lane"] if n in C else THINGS[n]
@@ -396,14 +399,19 @@ for si, (sh, row) in enumerate(zip(SH, ROWS)):
         if kind == "HIGH": Dd = max(Dd, 14) * sh.get("D", 1.0); elv = Dd * 0.75
         else: Dd *= sh.get("D", 1.0); elv = Dd * (0.16 if kind == "GRP" else 0.24) if elv is None else elv
     mall = mv.get("*")
-    # push stays 1.0: NO slow push-in. The teacher forbids shots that creep in on the characters.
+    # push stays 1.0: no UNNECESSARY slow closing-in (teacher). The camera may pan fast or follow a running character when the action needs it.
     frames = [0] if not TEST else [n // 2]
     for j in (range(n) if not TEST else sorted({min(n - 1, int(n * f)) for f in TESTF})):
         fp = os.path.join(OUT, "g_%05d.jpg" % (g0 + j)) if not TEST else os.path.join(OUT, "t_%03d_%03d.jpg" % (si, j))
         if os.path.exists(fp): continue
         t = j / FPS; u = j / max(1, n - 1) if n > 1 else 0.5; sp["tg"] = (g0 + j) / FPS; place(t, u); ripples(t); nz.inputs["W"].default_value = (g0 + j) / FPS * 0.35; wv.inputs["Phase Offset"].default_value = (g0 + j) / FPS * 1.6; push = 1.0; a = math.radians(az); tg = tgt + (Vector((mall[0] * u, mall[1] * u, 0)) if mall else Vector((0, 0, 0)))
         CAM.location = tg + Vector((Dd * push * math.sin(a), -Dd * push * math.cos(a), elv)); CAM.rotation_euler = (tg - CAM.location).to_track_quat('-Z', 'Y').to_euler()
+        if kind == "POV":
+            Lc = obj(sh["eye"]); a_ = Lc.rotation_euler.z; tp = obj(sh["look"]).location + Vector((0, 0, 0.45)); CAM.data.lens = 24; CAM.location = Lc.location + Vector((math.sin(a_), -math.cos(a_), 0)) * sh.get("fwd", 1.8) + Vector((0.04 * math.sin(2.1 * t), 0, 0))
+            CAM.location.z = max(Lc.location.z + 0.5, WATER.location.z + 0.16) + 0.015 * math.sin(2.6 * t); CAM.rotation_euler = (tp - CAM.location).to_track_quat('-Z', 'Y').to_euler()
         RAIN.location = (tg.x + random.uniform(-1, 1), CAM.location.y + 2.2 + random.uniform(0, 1), tg.z - 3.0 + random.uniform(-0.4, 0)); light(sh.get("light", "night"), flash=bool(sh.get("flash")) and j in (1, 2))
+        RAIN.rotation_euler = (0, 0, 0)
+        if kind == "POV": fw = (tp - CAM.location); fw.z = 0; fw.normalize(); RAIN.location = CAM.location + fw * 2.6 + Vector((0, 0, -3.0 + random.uniform(-0.4, 0))); RAIN.rotation_euler = (0, 0, math.atan2(fw.y, fw.x) - math.pi / 2)          # the rain sheet stands in front of her eyes
         bpy.context.view_layer.update(); scn.render.filepath = fp; bpy.ops.render.render(write_still=True)
     print("SHOT %d done (%s, %s, %d pictures)" % (si, stg, kind, n), flush=True)
 json.dump(dict(fps=FPS, total=g, shots=meta), open(os.path.join(OUT, "shots.json"), "w"), indent=1); print("TOTAL pictures %d at %d a second = %.1f s" % (g, FPS, g / FPS)); print("DONE")
