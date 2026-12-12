@@ -381,8 +381,8 @@ function g19BigHail(p, r) { const g = el("g", {}, p); seed = 88; const n = 14, P
 // a ruler in inches (top) and centimetres (bottom), L inches long, k px per cm
 function g19Ruler(p, inches, k) { const g = el("g", {}, p), W = inches * 2.54 * k;
   el("rect", xA({x: -20, y: -70, width: W + 40, height: 140, rx: 10, fill: "#ffe8a3", "stroke-width": 5}), g);
-  for (let i = 0; i <= inches; i++) { const x = i * 2.54 * k; el("path", {d: `M${x} -70 V${i % 4 === 0 ? -22 : -40}`, stroke: INK, "stroke-width": 4}, g); if (i % 2 === 0) xT(g, x, -2, String(i), 24, INK); }
-  for (let c = 0; c <= Math.floor(inches * 2.54); c++) { const x = c * k; el("path", {d: `M${x} 70 V${c % 5 === 0 ? 30 : 50}`, stroke: INK, "stroke-width": c % 5 === 0 ? 4 : 2.5}, g); if (c % 5 === 0) xT(g, x, 26, String(c), 22, INK); }
+  for (let i = 0; i <= inches; i++) { const x = i * 2.54 * k; el("path", {d: `M${x} -70 V${i % 4 === 0 ? -22 : -40}`, stroke: INK, "stroke-width": 4}, g); if (i % 2 === 0) xT(g, x, -2, String(i), SHORT ? 40 : 24, INK); }
+  for (let c = 0; c <= Math.floor(inches * 2.54); c++) { const x = c * k; el("path", {d: `M${x} 70 V${c % 5 === 0 ? 30 : 50}`, stroke: INK, "stroke-width": c % 5 === 0 ? 4 : 2.5}, g); if (c % 5 === 0) xT(g, x, SHORT ? 34 : 26, String(c), SHORT ? 40 : 22, INK); }
   xT(g, W + 70, -28, "in", SHORT ? 50 : 30, INK); xT(g, W + 70, 50, "cm", SHORT ? 50 : 30, INK); return g; }
 // a grey cloud base (flat bottom, lumpy top), w wide, its base at y = 0
 function g19Base(p, w, col = "#6c757d", sd = 5) { const g = el("g", {}, p); seed = sd; const id = "g19b" + (++xUid), cp = el("clipPath", {id}, xDefs()); el("rect", {x: -w, y: -2000, width: 2 * w, height: 2000}, cp);
