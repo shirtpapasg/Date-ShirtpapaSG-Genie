@@ -118,7 +118,7 @@ function vRulerV(p, L = 30, k = 20, o = {}) { const g = nG(p); el("rect", xA({x:
 /* the rain gauge: a clear straight-sided plastic cup with a ruler taped to its side (zero at the cup's floor). k px per cm, H cm tall.
    g.fill(cm) sets the water height; the cup's floor is at y = 0. */
 function vGauge(p, H = 30, k = 20, w = 220, o = {}) { const g = nG(p);
-  g.ruler = vRulerV(g, H, k, SHORT ? {w: 120, fs: 50, nx: 80, cf: 44} : {w: 70, fs: 22}); tf(g.ruler, `translate(${w / 2 + 6} 0)`);
+  g.ruler = vRulerV(g, H, k, SHORT ? {w: 124, fs: 56, nx: 82, cf: 56} : {w: 70, fs: 22}); tf(g.ruler, `translate(${w / 2 + 6} 0)`);
   const id = "vga" + (++xUid), cp = el("clipPath", {id}, xDefs()); el("rect", {x: -w / 2, y: -H * k - 20, width: w, height: H * k + 20}, cp);
   g.wat = el("rect", {x: -w / 2, y: 0, width: w, height: 0, fill: xGrad([[0, "#90e0ef", .85], [1, "#48cae4", .9]]), "clip-path": `url(#${id})`}, g);
   g.top = el("ellipse", {cx: 0, cy: 0, rx: w / 2 - 4, ry: 8, fill: "#caf0f8", stroke: "#48cae4", "stroke-width": 3}, g);

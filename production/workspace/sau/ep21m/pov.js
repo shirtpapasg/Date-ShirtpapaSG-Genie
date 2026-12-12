@@ -136,7 +136,7 @@ S.povRise = (() => { const s = scene("povRise", "#8d99ae", "#cbd5e1"), st = xWho
   s.lL = g19Label(s.B, "wind", INK, 40); s.lR = g19Label(s.B, "wind", INK, 40); s.meet = g19Label(s.B, "the winds meet: the air is pushed up", "#3a0ca3", 42); s.vapB = pVap(s.B, 8, 71, "#ffffff");
   s.C = nG(st); xBg(s.C, xGrad([[0, "#7f8ea3"], [1, "#c9d3de"]])); s.mist = pMist(s.C, 26, "#e9eef3"); s.vapC = pVap(s.C, 14, 67, "#ffffff");
   seed = 3; s.drops = []; for (let i = 0; i < 40; i++) { const d = wDrop(s.C, 12 + rnd() * 20); s.drops.push({e: d, x: -120 + rnd() * 1860, y: 20 + rnd() * 700, p: rnd()}); }
-  s.th = g19Thermo(s.C, 320); s.thL = g19Label(s.C, "you lose heat", "#4361ee", 42); s.meC = g19You(s.C); s.labC = g19Label(s.C, "condensation: vapour → water droplet", "#0077b6", 42);
+  s.th = g19Thermo(s.C, 320, SHORT ? {fs: 54} : {}); s.thL = g19Label(s.C, "you lose heat", "#4361ee", 42); s.meC = g19You(s.C); s.labC = g19Label(s.C, "condensation: vapour → water droplet", "#0077b6", 42);
   s.zoom = nG(s.C); el("circle", {r: 250, fill: "#fff", stroke: INK, "stroke-width": 10}, s.zoom); const zc = xClip(s.zoom, ["circle", {r: 242}]); xBg(zc, "#eef5fb");
   seed = 20; for (let i = 0; i < 46; i++) tf(wDrop(zc, 10 + rnd() * 9), `translate(${(rnd() - .5) * 460} ${(rnd() - .5) * 460})`); s.zlab = g19Label(s.C, "a cloud: tiny water droplets (a liquid)", "#118ab2", 40);
   s.tag = pTag(st);

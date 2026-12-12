@@ -16,7 +16,7 @@ const xVis = (e, v) => set(e, "opacity", v ? 1 : 0);
 /* where each scene sits in a Short (1080 x 1920): the scene point (cx, cy) goes to the box centre at scale k */
 const xFIT = {};   // EP19: filled in by scenes.js / pov.js (where each scene sits in a Short)
 const xWhole = s => { const g = el("g", {}, s.stage), f = xFIT[s.name] || (SHORT ? [810, 470, .62] : null); if (SHORT && f) tf(g, `translate(600 450) scale(${f[2]}) translate(${-f[0]} ${-f[1]})`); return g; };
-const xBg = (p, fill) => el("rect", {x: -700, y: -900, width: 3300, height: 3000, fill}, p);
+const xBg = (p, fill) => el("rect", SHORT ? {x: -1100, y: -1500, width: 4100, height: 4200, fill} : {x: -700, y: -900, width: 3300, height: 3000, fill}, p);   /* 12 Dec: a Short sees further up and down */
 const xYou = "#FFC83A";
 function xYouTag(p, text) { const g = el("g", {}, p); const w = text.length * (SHORT ? 28 : 21) + 80;
   el("rect", {x: -w / 2, y: -36, width: w, height: 72, rx: 36, fill: xYou, stroke: INK, "stroke-width": 6, filter: "url(#sh)"}, g);
@@ -249,7 +249,7 @@ function g19YouReact(t) { for (const [id, at, d, pose] of (window.YOU_REACT || [
 function g19Thermo(p, h = 360) { const g = el("g", {}, p);
   el("rect", xA({x: -26, y: -h, width: 52, height: h, rx: 26, fill: "#fff"}), g); el("circle", xA({cy: 18, r: 44, fill: "#e63946"}), g);
   g.col = el("rect", {x: -12, y: -h * .5, width: 24, height: h * .5 + 10, rx: 12, fill: "#e63946"}, g);
-  const zy = -h * .5; el("path", {d: `M26 ${zy} H62`, stroke: INK, "stroke-width": 6}, g); xT(g, SHORT ? 150 : 120, zy + (SHORT ? 24 : 14), "0 °C", SHORT ? 70 : 40, INK);
+  const zy = -h * .5; el("path", {d: `M26 ${zy} H62`, stroke: INK, "stroke-width": 6}, g); xT(g, 120, zy + 14, "0 °C", 40, INK);
   for (let i = 1; i < 8; i++) el("path", {d: `M10 ${-h * i / 8} H26`, stroke: INK, "stroke-width": 3}, g);
   g.at = v => { const top = zy - (v / 40) * (h * .45); set(g.col, "y", top); set(g.col, "height", 10 - top); set(g.col, "fill", v < 0 ? "#4361ee" : "#e63946"); }; g.at(20); return g; }
 
