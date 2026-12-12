@@ -27,7 +27,7 @@ S.worldUS = (() => { const s = scene("worldUS", "#48cae4", "#90e0ef"), st = xWho
     popAt(s.lbl, 800, 160, t, t0 + .1); op(s.lbl, 1 - ramp(t, tn - .2, tn + .2)); popAt(s.nasa, 520, 820, t, tn + .2); popAt(s.dec, SHORT ? 560 : 1150, SHORT ? 240 : 160, t, a("december", .2));
     // B: the probe near the Sun
     const kf = ease(ramp(t, tf2 - .2, tf2 + 1.6)); eCam(s.camB, t, [[tB, 760, 480, 1.25], [tf2 - .3, 760, 480, 1.25], [tf2 + 1.6, 900, 520, 1.05]]);
-    const py = lerp(480, 860, kf), px = 640 + 60 * Math.sin(kf * 1.2); tf(s.probe, `translate(${px} ${py}) rotate(${-8 * kf})`); popAt(s.lSh, px - 60, py - 140, t, tB + .5); op(s.lSh, 1 - ramp(t, tf2 - .3, tf2));
+    const py = lerp(480, 860, kf), px = 640 + 60 * Math.sin(kf * 1.2); tf(s.probe, `translate(${px} ${py}) rotate(${-8 * kf})`); popAt(s.lSh, px - 60, py - 140, t, tB + .5, SHORT ? 1.3 : 1); op(s.lSh, 1 - ramp(t, tf2 - .3, tf2));
     s.speed.forEach((l, i) => { tf(l, `translate(${px + 330} ${py - 120 + 40 * i}) rotate(${-70})`); op(l, kf > 0 && kf < 1 ? .8 : 0); });
     op(s.dArr, ramp(t, tB + .6, tB + .9) * (1 - ramp(t, tf2 - .3, tf2))); popAt(s.lD, 400, 720, t, a("six", .6)); op(s.lD, 1 - ramp(t, tf2 - .3, tf2)); popAt(s.nts, SHORT ? 600 : 1500, SHORT ? 0 : 740, t, a("six", .6), SHORT ? 1.4 : 1);
     popAt(s.card, SHORT ? 600 : 780, SHORT ? 900 : 150, t, a("parker", .45) > tB ? a("parker", .45) : tB + .2, SHORT ? 1 : .84);
