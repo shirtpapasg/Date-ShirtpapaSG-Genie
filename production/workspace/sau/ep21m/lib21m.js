@@ -122,7 +122,7 @@ const g19Flash = (t, a, d = .5, mx = .42) => (t < a || t > a + d) ? 0 : mx * Mat
    The horizon is at y = 520, the water's edge at y = 760. g.cloud (empty group above the sea, for the storm cloud) at (1160, 330). */
 function g19Park(p, o = {}) { const g = el("g", {}, p);
   g.sky = el("g", {}, g); xBg(g.sky, xGrad(o.sky || SKY));
-  g.sun = el("g", {transform: "translate(260 300)"}, g); el("circle", {r: 150, fill: "#ffe8a3", opacity: .5, filter: "url(#blur)"}, g.sun); el("circle", {r: 70, fill: "#ffd166", stroke: "#f4a261", "stroke-width": 6}, g.sun);
+  g.sun = el("g", {transform: "translate(260 300)"}, g); g19Sun(g.sun, 70);   /* 12 Dec: the kit Sun (texture, limb, glow, animated) */
   g.cloud = el("g", {transform: "translate(1160 330)"}, g);
   g.sea = el("g", {}, g); el("rect", {x: -700, y: 520, width: 3300, height: 300, fill: xGrad([[0, "#1d6fa3"], [.6, "#2a9dc4"], [1, "#7fd1e6"]])}, g.sea);
   // ships at anchor far out (Singapore's anchorage off East Coast): small, on the horizon

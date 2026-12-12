@@ -60,7 +60,7 @@ S.coldOpen = (() => { const s = scene("coldOpen", NIGHT1, NIGHT2), st = xWhole(s
     const sg = xSeg("basil1"), v = sg && xIn(t, sg.t0 - .3, sg.t1 + .3); xVis(s.cuB, v);
     if (v) { const u = t - sg.t0, hop = 60 * Math.abs(Math.sin(clamp(u / 1.3) * Math.PI * 2)), sw = 26 * Math.sin(u * 7) * (1 - ramp(u, 1.6, 2.2));
       xShow(s.cuB.b, SHORT ? 600 : 620, (SHORT ? 1060 : 1000) - hop, SHORT ? 560 : 600, xGest("basil", "basil1", t, ["surprised", "cheer"], {pre: .25, post: .8}), t);   /* 12 Dec: surprised, then a cheer */
-      tf(s.spade, `translate(${(SHORT ? 600 : 620) + 260} ${(SHORT ? 1060 : 1000) - 300 - hop}) rotate(${-20 + sw})`); tf(s.bucket, `translate(${(SHORT ? 600 : 620) - 330} ${SHORT ? 1060 : 1000})`); } };
+      tf(s.spade, `translate(${(SHORT ? 600 + 300 : 620 + 520)} ${(SHORT ? 1060 : 1000) - 105}) rotate(${10 + .4 * sw})`);   /* 12 Dec: stuck in the sand beside him (it floated in the air, held by no one) */ tf(s.bucket, `translate(${(SHORT ? 600 : 620) - 330} ${SHORT ? 1060 : 1000})`); } };
   return s; })();
 
 /* ======================================================================================================================

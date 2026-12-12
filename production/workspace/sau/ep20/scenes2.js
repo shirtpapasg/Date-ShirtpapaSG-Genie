@@ -144,7 +144,7 @@ S.equinox = (() => { const s = scene("equinox", "#fff3c4", "#ffd166"), st = xWho
 /* ======================================================================================================================
    BASIL, BACK IN THE FLAT (basil4): the curtains open, the three fans off, Basil at the window: "I hid indoors for nothing!" */
 S.flatBack = (() => { const s = scene("flatBack", "#f6e8c3", "#e8d5a8"), st = xWhole(s);
-  s.room = e20Living(st, {day: true, sofaX: 560}); s.fans = [0, 1, 2].map((_, i) => e20Fan(st, ["#90e0ef", "#ffafcc", "#caffbf"][i])); s.bas = xBud(st, "basil"); s.sun = el("g", {}, st); emo(s.sun, 0, 0, 120, "🌤️");
+  s.room = e20Living(st, {day: true, sofaX: 560}); s.fans = [0, 1, 2].map((_, i) => e20Fan(st, ["#90e0ef", "#ffafcc", "#caffbf"][i])); s.bas = xBud(st, "basil"); s.sun = el("g", {}, st); g19Sun(s.sun, 45);   /* 12 Dec: the kit Sun, animated (was a still emoji) */
   s.run = t => { s.fans.forEach((f, i) => { tf(f, `translate(${[120, 300, 1660][i]} 900) scale(.85)`); f.spin(i * 40); }); xShow(s.bas, 760, 880, 440, xGest("basil", "basil4", t, "thinking", {post: 1}), t); tf(s.sun, `translate(1330 ${250 + 6 * Math.sin(t * 2)})`); };
   return s; })();
 

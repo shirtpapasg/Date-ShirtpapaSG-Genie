@@ -78,7 +78,7 @@ function k22KidPose(W, pose, t, o = {}) { const K = W.K, sit = pose.startsWith("
 function k22Adult(p, o = {}) { const W = el("g", {}, p); W.P = g19Person(W, Object.assign({col: "#6d597a", h: 420, skin: "#e0ac69", hairCol: "#2b2118"}, o)); return W; }
 function k22AdultPose(W, sit, point, t) { const P = W.P, s = (P.i.getAttribute("transform").match(/scale\(([\d.]+)/) || [0, 1])[1];
   tf(P, sit ? `translate(0 ${104 * s})` : ""); tf(P.legF, sit ? "rotate(-86 0 -110)" : ""); tf(P.legB, sit ? "rotate(-80 0 -110)" : "");
-  tf(P.arm, point ? `translate(0 -210) rotate(${-148 + 3 * Math.sin(t * 2 + 1)})` : sit ? "translate(0 -210) rotate(-38)" : "translate(0 -210)"); }
+  tf(P.arm, point ? `translate(0 -210) rotate(${-128 + 3 * Math.sin(t * 2 + 1)})` : sit ? "translate(0 -210) rotate(-66)" : "translate(0 -210)"); }   /* 12 Dec: the hand rests out on the knee (at -38 the arm hid inside the body) */
 
 /* ---------- a speck of space dust (a grey rock blob with a few pits), about r across */
 function k22Grain(p, r, sd = 3, col = "#8d8d99") { const g = el("g", {}, p); const b = blob(g, r, col, sd); set(b, "stroke-width", Math.max(3, r * .09));

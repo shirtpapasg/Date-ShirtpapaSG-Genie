@@ -134,7 +134,7 @@ S.monsoonMap = (() => { const s = scene("monsoonMap", "#caffbf", "#9bf6ff"), st 
   s.pan = [0, 1].map(i => { const g = nG(s.B); el("rect", xA({x: -340, y: -220, width: 680, height: 440, rx: 30, fill: "#fff", "stroke-width": 7}), g); const c = xClip(g, ["rect", {x: -336, y: -216, width: 672, height: 432, rx: 28}]);
     xBg(c, xGrad([[0, "#bde0fe"], [1, "#e0fbfc"]])); if (i) { el("rect", {x: -400, y: 20, width: 800, height: 300, fill: xGrad([[0, "#48cae4"], [1, "#0077b6"]])}, c); el("path", {d: "M-400 20 Q-200 6 0 20 T400 20", fill: "none", stroke: "#fff", "stroke-width": 6}, c); }
     else { el("path", {d: "M-400 40 Q-150 0 60 30 T400 20 V400 H-400 Z", fill: "#95d5b2", stroke: INK, "stroke-width": 5}, c); el("path", xA({d: "M120 30 L200 -90 L280 30 Z", fill: "#adb5bd", "stroke-width": 5}), c); }
-    emo(c, -220, -130, 110, "☀️"); g.th = g19Thermo(g, 260, {min: 15, max: 40, step: 5, zero: false});   /* 12 Dec: no "0 °C" label (it was cut off and meant nothing here) */ tf(g.th, "translate(250 120) scale(.75)"); return g; });
+    g19Sun(nG(c, {transform: "translate(-220 -130)"}), 46);   /* 12 Dec: the kit Sun, animated (was a still emoji) */ g.th = g19Thermo(g, 260, {min: 15, max: 40, step: 5, zero: false});   /* 12 Dec: no "0 °C" label (it was cut off and meant nothing here) */ tf(g.th, "translate(250 120) scale(.75)"); return g; });
   s.rw = [["land", "sea", INK, 66], ["faster", "slower", "#e85d04", 60]].map(([x, y, c, f]) => [x, y].map(n => xT(s.B, 0, 0, n, f, c, {class: ""})));
   s.rl = [xT(s.B, 0, 0, "", 34, "#6c757d", {class: ""}), xT(s.B, 0, 0, "warms and cools:", 38, "#6c757d", {class: ""})];   /* 12 Dec: the stray "thing:" header removed */
   s.C = nG(st); s.camC = nG(s.C); g19Map(s.camC, M, {main: "china", mainCol: "#d8f3dc", land: "#d8f3dc", sea: "#4ea8de"}); s.coldC = el("path", {d: M.china, fill: "#4361ee", opacity: 0}, s.camC);
@@ -153,13 +153,13 @@ S.monsoonMap = (() => { const s = scene("monsoonMap", "#caffbf", "#9bf6ff"), st 
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, xIn(t, tC, tD)); xVis(s.D, t >= tD);
     // A: the ✗ card shrinks away as the ✓ card arrives; the wind arrow swings round with the seasons
     const tm = a1("monsoon", .25); tf(s.bad, `translate(810 ${lerp(300, 120, ease(ramp(t, t0, tm)))}) scale(${lerp(1, .6, ease(ramp(t, t0, tm)))})`); op(s.bad, 1 - ramp(t, tm - .1, tm + .3));
-    popAt(s.good, 810, 190, t, tm, .9); const tch = a1("changes", .45), sw = ease(ramp(t, tch, tch + 1.4));
+    popAt(s.good, 810, 220, t, tm, .9); const tch = a1("changes", .45), sw = ease(ramp(t, tch, tch + 1.4));
     tf(s.vane, `translate(520 ${600}) scale(${1.25 * Math.max(0, pop(t, tm + .4))})`); tf(s.va, `rotate(${135 + 180 * sw})`);
     s.mon.forEach((c, i) => { tf(c, `translate(1180 ${600}) scale(1.2) scale(${Math.max(0, pop(t, i ? tch + .8 : tm + .6))})`); op(c, i ? ramp(t, tch + .7, tch + .9) : 1 - ramp(t, tch + .5, tch + .7)); });
     eCam(s.camA, t, [[t0, 810, 480, 1], [tch, 810, 480, 1], [tch + 1.4, 860, 520, 1.12]]);
     // B: EXTRA: land and sea
     popAt(s.ex, 810, 70, t, tB + .05); popAt(s.mv, 810, 175, t, a1("moving", .4)); s.wB.run(t, ramp(t, a1("moving", .4), a1("moving", .4) + .4), 1.2, 1);
-    s.pan.forEach((g, i) => { const tw = a1(i ? "sea" : "land", .5); popAt(g, 420 + i * 780, 470, t, tB + .3 + i * .25, 1.12); const tWm = a1("warms", .55), tCo = a1("cools", .62), kW = ease(ramp(t, tWm, tWm + 1.2)), kC = ease(ramp(t, tCo, tCo + 1.2));
+    s.pan.forEach((g, i) => { const tw = a1(i ? "sea" : "land", .5); popAt(g, 380 + i * 680, 470, t, tB + .3 + i * .25, .95);   /* 12 Dec: clear of the KEY WORDS shelf */ const tWm = a1("warms", .55), tCo = a1("cools", .62), kW = ease(ramp(t, tWm, tWm + 1.2)), kC = ease(ramp(t, tCo, tCo + 1.2));
       g.th.at(i ? 25 + 3 * kW - 2 * kC : 25 + 11 * kW - 15 * kC); });   /* 12 Dec: both warm on "warms" and cool on "cools": the land changes much more, both ways (only warming was shown) */
     const at = [[a1("land", .5), a1("sea", .6)], [a1("faster", .55), a1("sea", .7) + .3]];
     s.rw.forEach((R, r) => R.forEach((e, i) => { tf(e, `translate(${420 + i * 780} ${r ? 880 : 800}) scale(${Math.max(0, pop(t, at[r][i]))})`); op(e, ramp(t, at[r][i] - .05, at[r][i] + .1)); }));
