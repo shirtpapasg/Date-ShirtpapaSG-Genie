@@ -159,7 +159,7 @@ S.worldSG = (() => { const s = scene("worldSG", "#48cae4", "#90e0ef"), st = xWho
     eCam(s.camA, t, [[t0, 810, 480, 1.15], [tB, 810, 480, 1]]); g19PinRun(s.pin, 810, 470, t, t0 + .1, 1.2); popAt(s.lbl, 810, 300, t, a("singapore", .05) + .1); popAt(s.noA, 810, 820, t, a("no", .3));
     tf(s.smr, `translate(810 800) scale(${1.6 * Math.max(0, pop(t, tB + .1))})`); const mx = 810 + 260 * Math.sin((t - tB) * 1.1); tf(s.mag, `translate(${mx} ${520 + 40 * Math.cos((t - tB) * 1.3)}) rotate(-20)`);
     popAt(s.lSmr, 810, 140, t, a("modular", .55)); popAt(s.stu, 1350, 330, t, a("studying", .55)); popAt(s.small, 810, 222, t, a("small", .5) + .5);
-    eCam(s.C, t, [[tC, 810, 480, 1], [tD, 810, 470, 1.1]]); popAt(s.qCard, 810, 420, t, tC + .1, .95); popAt(s.nd, 810, 740, t, a("decided", .62)); eQRun(s.qC, 1450, 240, t, a("whether", .65));
+    eCam(s.C, t, [[tC, 810, 480, 1], [tD, 810, 470, 1.1]]); popAt(s.qCard, 810, 420, t, tC + .1, .95); popAt(s.nd, 810, 740, t, a("decided", .62)); eQRun(s.qC, 1440, 610, t, a("whether", .65));
     eCam(s.camD, t, [[tD, 810, 480, 1], [tD + 8, 780, 490, 1.06]]); popAt(s.ck, 640, 470, t, tD + .1, .95);
     s.rows.forEach((g, i) => { const x = [a("experts", .8), a("ready", .82), a("waste", .95)][i]; op(g.tk, ramp(t, x, x + .2)); tf(g.tk, `translate(-20 0) scale(${Math.max(0, pop(t, x))})`); });
     s.exp.forEach((p, i) => { p.go(1300 + i * 130, 880, {dir: -1, walk: false}); op(p, ramp(t, tD + .3 + i * .15, tD + .5 + i * .15)); }); };

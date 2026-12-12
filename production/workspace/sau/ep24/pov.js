@@ -82,7 +82,7 @@ S.povAtom = (() => { const s = scene("povAtom", "#3c096c", "#10002b"), st = xWho
     s.F.slice().sort((p, q) => (((q.z0 - off) % 1 + 1) % 1) - (((p.z0 - off) % 1 + 1) % 1)).forEach(o => s.fly.appendChild(o.e));
     // j3: one atom; the extra-idea card
     const kin = ramp(t, tA - .2, tA + .4); s.bgN.forEach((o, i) => { tf(o.e, `translate(${o.x + 10 * Math.sin(t * .8 + i)} ${o.y}) scale(${.9})`); op(o.e, kin * .9); });
-    popAt(s.ex, 810, 880, t, a("extra", .1)); op(s.ex, on(t, a("extra", .1), a("neutron", .45), .2));
+    popAt(s.ex, 810, 720, t, a("extra", .1)); op(s.ex, on(t, a("extra", .1), a("neutron", .45), .2));
     popAt(s.atoms, 810, 200, t, a("atoms", .3)); op(s.atoms, on(t, a("atoms", .3), a("tiny", .4), .2));
     const wob = t > th ? Math.exp(-(t - th) * 2.2) * Math.sin((t - th) * 22) : 0, stretch = ramp(t, tsp - .55, tsp);
     tf(s.big, `translate(810 480) scale(${(1 + .08 * wob) * (1 + .25 * stretch)} ${(1 - .08 * wob) * (1 - .18 * stretch)}) scale(${kin})`); op(s.big, t < tsp ? kin : 0);
