@@ -45,7 +45,7 @@ const BAS = [260, 1012], PIPW = [1540, 1016], MOMW = [1790, 1018];
 const OPC = [700, 760], OPZ = 1.45, OPS = [1015, 620];   // world x 0 at the frame's left edge: the whole open side (the viaduct) in view
 function openFirst(t) { const [x, y] = W2S(OPC, OPZ, OPS, BAS[0] + 10, BAS[1]);
   return deck(OPC, OPZ, OPS) + rampProps(OPC, OPZ, OPS, t, { rumble: 1 }) + stageCast("basil", x, y, 380 * OPZ, t, { poses: [[0, "pointing"]], look: 3, noreact: true }); }
-const hookBig = (t) => slamV2("SAME SPEED:", 112, 78, "#fff", clamp((t + .25) / .3), 1480) + slamV2("WHICH HAS MORE ENERGY?", 222, 70, P.sun, clamp((t + .15) / .3), 1350);
+const hookBig = (t) => slamV2("SAME SPEED:", 112, 78, "#fff", clamp((t + .25) / .3), 1360) + slamV2("WHICH HAS MORE ENERGY?", 222, 70, P.sun, clamp((t + .15) / .3), 1250);   /* fix pass: moved left, clear of the key-word shelf */
 const hookWords = () => T(960, 70, "SAME SPEED: WHICH HAS MORE ENERGY?", 46, P.sun, { ls: 2, x: `stroke="${P.ink}" stroke-width="12" stroke-linejoin="round" paint-order="stroke"` });
 // the void deck wide: Basil at the left of the ramp, the ramp and the cups, Pip and Momo standing at the right
 const WIDEC = [960, 640], WIDEZ = 1, WIDES = [960, 640];
@@ -89,7 +89,9 @@ function x2fixCard(t, n, o = {}) { const col = CARDC[n - 1], [l1, l2] = FIXLAB3[
   if (o.glow) s = `<rect x="-252" y="-272" width="504" height="544" rx="44" fill="none" stroke="${P.sun}" stroke-width="${n2(14 * o.glow)}" opacity="${n2(Math.min(1, o.glow))}"/>` + s;
   if (o.stamp && t >= o.stamp[1]) s += TF(0, -70, lerp(2, 1, eo((t - o.stamp[1]) / .15)), `<g transform="rotate(-12)"><rect x="-190" y="-50" width="380" height="100" rx="18" fill="${P.leaf}" stroke="#fff" stroke-width="8"/>${T(0, 22, o.stamp[0], 60, "#fff")}</g>`);
   return s; }
-const cards3 = (t, xs, y, k, o = {}) => [1, 2, 3].map((n) => TF(xs[n - 1], y, k, x2fixCard(t, n, { glow: o.glow ? o.glow(n) : 0, stamp: o.stamp ? o.stamp(n) : null }))).join("");
+// fix pass 12 Dec (audit: still answer cards): o.bob(n) a small up-and-down per card, o.shine(n) 0..1 a light sweeping across a card
+const cards3 = (t, xs, y, k, o = {}) => [1, 2, 3].map((n) => TF(xs[n - 1], y + (o.bob ? o.bob(n) : 0), k, x2fixCard(t, n, { glow: o.glow ? o.glow(n) : 0, stamp: o.stamp ? o.stamp(n) : null })
+  + (o.shine && o.shine(n) > 0 && o.shine(n) < 1 ? `<clipPath id="shn${n}"><rect x="-230" y="-250" width="460" height="500" rx="34"/></clipPath><g clip-path="url(#shn${n})"><path d="M${n2(-420 + 840 * o.shine(n))} -260 l120 0 l-200 520 l-120 0Z" fill="#fff" opacity=".45"/></g>` : ""))).join("");
 const stageQ = (t, txt) => { const z = Math.min(50, 50 * 800 / tw(txt, 50, 700)); return DHUD(T(tw(txt, 50, 700) > 800 ? 870 : 960, 70, txt, z, "#fff", { ls: 2, x: `stroke="${P.ink}" stroke-width="10" stroke-linejoin="round" paint-order="stroke"` })); };   /* the long question shrinks to 1000 px, centred between the logo and the score bar */
 const QTXT = "Which train has more kinetic energy?";
 // two trains on two tracks (screen): the packed one above, the empty one below, moving at the SAME speed (the same x at every moment: they run
@@ -101,10 +103,13 @@ function twoTrains(t, o = {}) { const k = o.k || .5, x = o.x !== undefined ? o.x
   return s; }
 // 7 INSERT: a pale sky ground: two MRT trains side by side at the same speed (the packed one above, the empty one below): SAME SPEED, PACKED, EMPTY
 function shotTwoTrains(t) { const u = clamp((t - LA("l102") + .2) / (LB("l102") - LA("l102") + 1));
+  /* fix pass 12 Dec (audit: PACKED sat below the packed train, nearer the empty one; EMPTY came too late to be seen): each label rides just
+     ahead of its own train's nose, on its own track; EMPTY pops a little earlier */
+  const x = lerp(1180, 1620, eio(u) * .6 + .2 * u), lx = Math.min(1790, x + 150);
   return softGround("#E4F3FF", "#FFFFFF", 71) + twoTrains(t, { u: eio(u) * .6 + .2 * u })
-    + chipA(t, MK("lsame") - .1, 960, 160, "SAME SPEED", 50, P.sun) + chipA(t, MK("lpacked") - .1, 1540, 590, "PACKED", 44, "#fff", "#D9452B") + chipA(t, MK("lempty") - .1, 1540, 1020, "EMPTY", 44, "#fff", "#1F7FB0"); }
+    + chipA(t, MK("lsame") - .1, 960, 160, "SAME SPEED", 50, P.sun) + chipA(t, MK("lpacked") - .1, lx, 410, "PACKED", 44, "#fff", "#D9452B") + chipA(t, MK("lempty") - .45, lx, 840, "EMPTY", 44, "#fff", "#1F7FB0"); }
 // 8 INSERT: a deep navy ground: the two trains and a big "?" in a round panel; the question; KINETIC ENERGY pops below it
-function shotQuestion(t) { return softGround("#1A2350", "#2A3570", 81) + roundPanel(960, 470, 330, `<rect x="630" y="140" width="660" height="660" fill="#E6F2FF"/>` + TF(960, 470, 1.05, cardPic606(t, 0)), "#E6F2FF", "q606"); }
+function shotQuestion(t) { return softGround("#1A2350", "#2A3570", 81) + TF(0, 8 * Math.sin(t * 1.7), 1, roundPanel(960, 470, 330, `<rect x="630" y="140" width="660" height="660" fill="#E6F2FF"/>` + TF(960, 470, 1.05 + .02 * Math.sin(t * 2.3), cardPic606(t, 0)), "#E6F2FF", "q606")); }   /* fix pass: the panel bobs */
 const SH_PICK = () => [
   /* 6 WIDE (the pick opens on its wide): the trio on the game stage; the score bar appears */
   { t0: SCN.pick.t0, kind: "WIDE", subj: ["pip", "momo", "basil"], scene: "pick", label: "WIDE: the game stage, the trio (the score bar appears)",

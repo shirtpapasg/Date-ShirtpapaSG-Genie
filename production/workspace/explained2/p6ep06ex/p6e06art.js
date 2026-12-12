@@ -217,7 +217,8 @@ function bird606(t, o = {}) { const fl = Math.sin(t * 9), k = o.k || 1;
     + `<path d="M10 -14 Q${n2(-30)} ${n2(-80 - 70 * fl)} ${n2(-100)} ${n2(-70 - 80 * fl)} Q-40 -10 10 6Z" fill="#9A6A40" stroke="${INK606}" stroke-width="5" stroke-linejoin="round"/></g>`; }
 function pupil606(t, o = {}) { const sw = 22 * Math.sin(t * 6), k = o.k || 1;
   const limb = (x, y, a, L, col, w) => `<path d="M${x} ${y} l${n2(L * Math.sin(a * Math.PI / 180))} ${n2(L * Math.cos(a * Math.PI / 180))}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`;
-  return `<g transform="scale(${k})">` + limb(-10, 40, sw, 110, "#2F4F88", 30) + limb(10, 40, -sw, 110, "#2F4F88", 30)
+  /* fix pass: a step bob with each stride, so the pupil walks rather than waves its legs on the spot */
+  return `<g transform="scale(${k}) translate(0 ${n2(-9 * Math.abs(Math.sin(t * 6)))})">` + limb(-10, 40, sw, 110, "#2F4F88", 30) + limb(10, 40, -sw, 110, "#2F4F88", 30)
     + `<rect x="-46" y="-110" width="92" height="160" rx="30" fill="#FFFFFF" stroke="${INK606}" stroke-width="6"/><rect x="-46" y="10" width="92" height="40" rx="10" fill="#2F4F88" stroke="${INK606}" stroke-width="5"/>`
     + limb(-40, -90, -sw * 1.2, 100, "#F2C9A0", 22) + limb(40, -90, sw * 1.2, 100, "#F2C9A0", 22)
     + `<circle cx="0" cy="-160" r="52" fill="#F2C9A0" stroke="${INK606}" stroke-width="6"/><path d="M-52 -168 Q-40 -226 0 -222 Q44 -224 52 -166 Q20 -196 -52 -168Z" fill="#2B2147"/><circle cx="-18" cy="-158" r="6" fill="${INK606}"/><circle cx="18" cy="-158" r="6" fill="${INK606}"/><path d="M-14 -134 Q0 -124 14 -134" stroke="${INK606}" stroke-width="5" fill="none" stroke-linecap="round"/>`
@@ -279,8 +280,9 @@ function easelM606(t, o = {}) { const lit = o.lit || [0, 0, 0], st = clamp(o.str
   const y2 = y1 + 164, r1a = "Only big things like trains", r1b = " have", r2a = "kinetic energy, ", r2b = "not a little", r3 = "rolling marble.";
   const gone = st > .5 ? "#8E86A8" : INK606;
   s += `<path d="M-720 ${y2 - 14} H700" stroke="#D9C9A8" stroke-width="3"/>` + band(1, y2 - 4, 208 + g) + num(2, y2 + 44)
-    + row(NX606, y2 + 60, r1a, gone) + row(X(r1a), y2 + 60, r1b) + row(NX606, y2 + 118, r2a) + row(X(r2a), y2 + 118, r2b, gone) + row(NX606, y2 + 176, r3, gone);
-  if (st > .02) { const u1 = clamp(st * 3), u2 = clamp(st * 3 - 1), u3 = clamp(st * 3 - 2), xa = X(r1a), xb0 = X(r2a), xb1 = X(r2a + r2b), xc = X("rolling marble");
+    + row(NX606, y2 + 60, r1a, gone) + row(X(r1a), y2 + 60, r1b, gone) + row(NX606, y2 + 118, r2a, gone) + row(X(r2a), y2 + 118, r2b, gone) + row(NX606, y2 + 176, r3, gone);
+  /* fix pass 12 Dec (audit: "have kinetic energy," was left unstruck): the red line runs through the whole old sentence, row by row */
+  if (st > .02) { const u1 = clamp(st * 3), u2 = clamp(st * 3 - 1), u3 = clamp(st * 3 - 2), xa = X(r1a + r1b), xb0 = NX606, xb1 = X(r2a + r2b), xc = X("rolling marble");
     s += `<path d="M${NX606 - 8} ${y2 + 44} H${n2(NX606 - 8 + (xa - NX606 + 16) * u1)}" stroke="${TRACE_RED}" stroke-width="9" stroke-linecap="round"/>`
       + (u2 > .02 ? `<path d="M${n2(xb0 - 8)} ${y2 + 102} H${n2(xb0 - 8 + (xb1 - xb0 + 16) * u2)}" stroke="${TRACE_RED}" stroke-width="9" stroke-linecap="round"/>` : "")
       + (u3 > .02 ? `<path d="M${NX606 - 8} ${y2 + 160} H${n2(NX606 - 8 + (xc - NX606 + 16) * u3)}" stroke="${TRACE_RED}" stroke-width="9" stroke-linecap="round"/>` : ""); }

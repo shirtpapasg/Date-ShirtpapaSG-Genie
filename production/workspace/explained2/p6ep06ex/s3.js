@@ -11,22 +11,31 @@
 // the trio on the platform: SPEED, MASS; the score (YOU +1, Momo +1); Basil: mass matters too), THE PAYOFF (the same void deck: Basil lifts
 // the ruler, both trucks roll down at the same speed, the full one knocks its cup much further (CRASH!): "So THAT's how! Same speed, more
 // mass, more kinetic energy. The full truck wins!"), the MARK SENTENCE cards (4), THE CLOSE, the KEY-WORD SHELF and the shot list.
+/* fix pass (12 Dec, teacher: "no buddy ever frozen"): a bystander's idle on the Explained buddy rig (lib.js stageCast): a slow glance (the lean
+   eases one way and back) and a small nod-hop every 2-3 s at a time of its own. Spread into a stageCast's options: { ...idleBud606(t, 3, -2) } */
+const idleBud606 = (t, seed, look0 = 0) => ({ look: look0 + 3.2 * Math.sin(t * 1.15 + seed) + 1.8 * Math.sin(t * .41 + seed * 2.3),
+  jump: [-1, 0, 1].map((i) => { const k = Math.floor(t / 2.6) + i; return [k * 2.6 + 1.6 * hash(k, seed), 8]; }) });
 /* ---------------------------------------------------------------- side by side ---------------------------------------------------------------- */
 // 32: a pale mint ground: the two trains side by side at the same speed: SIDE BY SIDE, SAME SPEED, DIFFERENT MASS
 function shotSide(t) { const u = clamp((t - SCN.side.t0) / 5);
   return softGround("#E2F6EA", "#FFFFFF", 321) + twoTrains(t, { u: .15 + .7 * u }) + chipA(t, MK("sside") - .1, 960, 160, "SIDE BY SIDE", 50, P.sun)
     + chipA(t, MK("ssame") - .1, 420, 720, "SAME SPEED", 44, "#fff", "#1F7FB0") + chipA(t, MK("smass") - .1, 1480, 720, "DIFFERENT MASS", 44, "#fff", "#D9452B"); }
 // 33: a warm cream ground: the packed train close (one car, passengers at every window): MORE MASS, ALL THOSE PASSENGERS
-function shotPacked(t) { return softGround("#FFEBD0", "#FFFFFF", 331) + `<rect x="0" y="880" width="1920" height="22" fill="#8E97A4"/><path d="M0 880 H1920" stroke="#E8EDF2" stroke-width="4"/>`
-    + TF(1400, 880, .95, train606(t, { cars: 2, pax: 1, rot: t * 120 }))
+/* fix pass 12 Dec (audit: still): the packed train rolls slowly along, riding a little on its springs */
+function shotPacked(t) { const g = t - gapCut("s101", "s102"); return softGround("#FFEBD0", "#FFFFFF", 331) + `<rect x="0" y="880" width="1920" height="22" fill="#8E97A4"/><path d="M0 880 H1920" stroke="#E8EDF2" stroke-width="4"/>`
+    + TF(1300 + 55 * g, 880 + 2.5 * Math.sin(t * 11), .95, train606(t, { cars: 2, pax: 1, rot: (1300 + 55 * g) * 1.6 }))
     + chipA(t, MK("smore") - .1, 960, 160, "MORE MASS", 56, "#fff", "#D9452B") + chipA(t, MK("spass") - .1, 1000, 990, "ALL THOSE PASSENGERS ON BOARD", 42, P.sun); }
 // 34: a deep navy ground: two KINETIC ENERGY bars, THE PACKED TRAIN's taller (red-traced), THE EMPTY TRAIN's shorter; a small train under each
 function shotBars(t, o = {}) { const g = o.all ? 1 : clamp((t - LA("s103") + .2) / 1.2), r = o.all ? 0 : clamp((t - MK("sbar") + .05) / .6), bx = [700, 1220], fill = [.88 * eo(g), .38 * eo(g)];
   let s = softGround(o.bgc || "#1A2350", o.bgc2 || "#2A3570", o.seed || 341);
-  bx.forEach((x, i) => { s += TF(x, 760, 1, keBar606(t, { v: fill[i], h: 560, label: false })) + TF(x + 110, 930, .22, train606(t, { cars: 1, pax: i === 0 ? 1 : 0, rot: t * 200, lines: .8 })) + `<rect x="${x - 120}" y="930" width="240" height="8" fill="#8E97A4"/>`
+  /* fix pass 12 Dec (audit, must: MORE KINETIC ENERGY sat beside the EMPTY train's bar): the chip now sits on top of the PACKED bar; the bars
+     no longer go still: the packed bar glows and breathes, each little train's sleepers run under it */
+  s += OP(g * (.35 + .2 * Math.sin(t * 3.2)), `<rect x="${bx[0] - 80}" y="${n2(760 - 560 * fill[0] - 40)}" width="160" height="${n2(560 * fill[0] + 60)}" rx="40" fill="${P.sun}" opacity=".5" filter="url(#b4)"/>`);
+  bx.forEach((x, i) => { s += TF(x, 760, 1, keBar606(t, { v: fill[i] * (1 + (i === 0 ? .012 * Math.sin(t * 3.2) : 0)), h: 560, label: false })) + TF(x + 110, 930, .22, train606(t, { cars: 1, pax: i === 0 ? 1 : 0, rot: t * 200, lines: .8 })) + `<rect x="${x - 120}" y="930" width="240" height="8" fill="#8E97A4"/>`
+    + [...Array(5)].map((_, j) => `<rect x="${n2(x - 120 + ((j * 56 - t * 160) % 280 + 280) % 280)}" y="936" width="22" height="7" fill="#8A6A48"/>`).join("")
     + T(x, 1010, i === 0 ? "PACKED" : "EMPTY", 44, o.labc || "#fff", { ls: 2 }); });
   if (r > 0) s += LAB(redTrace(`M${bx[0] - 90} 140 H${bx[0] + 90} V780 H${bx[0] - 90}Z`, r, 9));
-  return s + (o.all ? "" : chipA(t, MK("ske") - .1, 1560, 330, "MORE KINETIC ENERGY", 40, P.sun) + chipA(t, LA("s103") + .2, 330, 160, "SAME SPEED", 44, "#fff", "#1F7FB0")); }
+  return s + (o.all ? "" : chipA(t, MK("ske") - .1, bx[0], 92, "MORE KINETIC ENERGY", 40, P.sun) + chipA(t, LA("s103") + .2, 300, 260, "SAME SPEED", 44, "#fff", "#1F7FB0")); }
 // 35 CU: Pip (thinking: so the empty train has less?), the empty train in a round panel beside him (a deep blue ground)
 const trainPanel = (t, pax, x, y, r, bgc, id) => roundPanel(x, y, r, `<rect x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}" fill="${bgc}"/><rect x="${x - r}" y="${y + 80}" width="${2 * r}" height="12" fill="#8E97A4"/>` + TF(x + 300, y + 80, .42, train606(t, { cars: 2, pax, rot: t * 200, lines: .8 })), bgc, id);
 function shotPipLess(t) { return softGround("#1E4A8A", "#3A6AB0", 351) + trainPanel(t, 0, 1360, 650, 280, "#E6F2FF", "pl606")
@@ -40,7 +49,7 @@ function shotMomoBalls(t) { const r = 260, x = 560, y = 640;
 const bowlU = (t) => { const a = LA("s106"), k = MK("sknock") - .2; return t < k ? .62 * clamp((t - a) / (k - a)) : .62 + .38 * clamp((t - k) / 1.2); };
 function shotBowl(t) { return `<rect width="1920" height="1080" fill="#3A2E4A"/><rect y="300" width="1920" height="20" fill="#5A4A6A"/><rect y="690" width="1920" height="20" fill="#5A4A6A"/>` + bowl606(t, { u: bowlU(t) })
     + sfxWord(t, MK("sknock") - .2 + .05, 1500, 230, "CRASH!", { size: 80, d: 1.3, rot: 8 })
-    + chipA(t, MK("sbmass") - .1, 420, 150, "MORE MASS", 48, "#fff", "#2A3FB8") + chipA(t, MK("sknock") - .1, 700, 1010, "KNOCKS DOWN MORE PINS", 44, P.sun); }
+    + chipA(t, MK("sbmass") - .1, 420, 150, "MORE MASS", 48, "#fff", "#2A3FB8") + chipA(t, MK("sknock") - .1, 900, 278, "KNOCKS DOWN MORE PINS", 44, P.sun) /* fix pass: by the bowling-ball lane */; }
 const SH_SIDE = () => [
   { t0: SCN.side.t0, kind: "INS", subj: ["two-trains-side"], scene: "side", label: "INSERT: side by side: the packed train and the empty train at the same speed: SIDE BY SIDE, SAME SPEED, DIFFERENT MASS", away: 1, render: (t) => shotSide(t) + HUD(t) },
   { t0: gapCut("s101", "s102"), kind: "INS", subj: ["packed-train"], scene: "side", label: "INSERT: the packed train close, passengers at every window: MORE MASS, ALL THOSE PASSENGERS ON BOARD", away: 1, render: (t) => shotPacked(t) + HUD(t) },
@@ -84,25 +93,25 @@ const SH_SPOT = () => [
   { t0: SCN.spot.t0, kind: "INS", subj: ["easel", "momo"], scene: "spot", label: "INSERT (Momo the host): Momo beside her easel MY NOTES in the void deck; line 1 lights as she reads",
     render: (t) => spotBG(t) + TF(1200, 1150, .64, easelM606(t, { lit: noteLit(t) })) + stageCast("momo", 430, 1350, 800, t, { look: 3, noreact: true, poses: [[0, "pointing"], [LA("n101") - .15, "sit"]] }) + say("n101", 700, 170, t, { maxW: 660, size: 40 }) + HUD(t) },
   { t0: gapCut("n101", "n102"), kind: "INS", subj: ["easel-lines", "momo"], scene: "spot", label: "INSERT: the easel close: line 2 lit (only big things like trains have kinetic energy, not a little rolling marble; the doodle: a marble rolling), then line 3 lit (a faster train has more kinetic energy); Momo small at the side, reading", away: 1,
-    render: (t) => spotBG(t, 600) + TF(EZ.x, EZ.y, EZ.k, easelM606(t, { lit: noteLit(t) })) + stageCast("momo", 1760, 1092, 300, t, { flip: true, look: -3, poses: [[0, "sit"]] }) + say("n102", 880, 170, t, { maxW: 640, size: 40 }) + say("n102b", 880, 170, t, { maxW: 640, size: 40 }) + HUD(t) },
+    render: (t) => spotBG(t, 600) + TF(EZ.x, EZ.y - 30 * clamp((t - gapCut("n101", "n102")) / 9), EZ.k * (1 + .035 * eio(clamp((t - gapCut("n101", "n102")) / 9))), easelM606(t, { lit: noteLit(t) })) /* fix pass: slow push-in on the easel; Momo fully in frame, idling */ + stageCast("momo", 1735, 1058, 290, t, { flip: true, poses: [[0, "sit"]], ...idleBud606(t, 8, -3) }) + say("n102", 880, 170, t, { maxW: 640, size: 40 }) + say("n102b", 880, 170, t, { maxW: 640, size: 40 }) + HUD(t) },
   { t0: gapCut("n102b", "n103"), kind: "INS", subj: ["prompt"], scene: "spot", label: "INSERT: SPOT THE MISTAKE? CROSS YOUR ARMS! (the YOU arms crossed; the easel small behind)", away: 1, render: (t) => shotPrompt(t) + HUD(t) },
   { t0: LB("n103") + .2, kind: "CARD", subj: ["spot-ring"], scene: "spot", label: "CARD: the arms-crossed ring (5 s), all three lines of the notes big beside it; Momo small, shy", render: (t) => shotSpotRing(t) + HUD(t) },
   { t0: MK("bells") + .9, kind: "INS", subj: ["easel-fix", "momo"], scene: "spot", label: "INSERT: 'Only big things like trains' and 'not a little rolling marble' struck through in red; 'All moving objects have kinetic energy, even a marble.' in green under it; Momo shy at the side", away: 1,
-    render: (t) => spotBG(t, 1300) + TF(EZ.x, EZ.y, EZ.k, easelM606(t, { lit: [0, 0, 0], ...fixState(t) })) + stageCast("momo", 1760, 1080, 300, t, { flip: true, look: -3, poses: [[0, "oops"]], keepPose: true }) + HUD(t) },
+    render: (t) => spotBG(t, 1300) + TF(EZ.x, EZ.y, EZ.k, easelM606(t, { lit: [0, 0, 0], ...fixState(t) })) + stageCast("momo", 1735, 1058, 290, t, { flip: true, poses: [[0, "oops"]], keepPose: true, ...idleBud606(t, 9, -3) }) + HUD(t) },
   { t0: gapCut("n104", "n105"), kind: "CU", subj: ["momo"], scene: "spot", label: "CLOSE-UP: Momo shy (oops before and after her line; her talking painting while she speaks), the corrected line beside her",
     render: (t) => softGround("#2A2A6A", "#3E3E8A", 431) + LAB(TF(1400, 740, .8, fixedCard())) + stageCast("momo", 620, 1430, 1150, t, { look: 2, poses: [[0, "oops"], [LA("n105") - .15, "sit"], [LB("n105") + .1, "oops"]] }) + say("n105", 900, 190, t, { maxW: 560 }) + HUD(t) },
   { t0: gapCut("n105", "n106"), kind: "MED", subj: ["basil", "momo", "pip", "easel"], scene: "spot", label: "MEDIUM: the easel, the MARK SENTENCE strip; Basil reads it (confident), Pip arms crossed, Momo shy",
     render: (t) => spotBG(t, 1000) + TF(920, 800, .4, easelM606(t, { strike: 1, fix: 1 })) + markStrip(t, "n106", 930, ["kinetic", "energy", "speed", "mass"], 960, 7)
-      + stageCast("basil", 230, 900, 310, t, { look: 3, poses: [[0, "pointing"], [LA("n106") - .15, "sit"], [LB("n106") + .1, "arms_crossed"]] }) + stageCast("pip", 1420, 900, 290, t, { flip: true, look: -3, poses: [[0, "arms_crossed"]] }) + stageCast("momo", 1740, 902, 300, t, { flip: true, look: -3, poses: [[0, "oops"]], keepPose: true })
+      + stageCast("basil", 230, 900, 310, t, { look: 3, poses: [[0, "pointing"], [LA("n106") - .15, "sit"], [LB("n106") + .1, "arms_crossed"]] }) + stageCast("pip", 1420, 900, 290, t, { flip: true, poses: [[0, "arms_crossed"]], ...idleBud606(t, 4, -3) }) + stageCast("momo", 1740, 902, 300, t, { flip: true, poses: [[0, "oops"]], keepPose: true, ...idleBud606(t, 6, -3) })
       + say("n106", 640, 170, t, { maxW: 760, size: 38 }) + HUD(t) },
   { t0: gapCut("n106", "n107"), kind: "WIDE", subj: ["score", "pip", "momo", "basil"], scene: "spot", label: "WIDE: the score: YOU +1 (arms crossed); Momo still shy, the other two arms crossed",
-    render: (t) => bg("stage") + TF(290, 1010, .32, easelM606(t, { strike: 1, fix: 1 })) + stageCast("momo", 760, 1040, 390, t, { poses: [[0, "oops"]], look: 3, keepPose: true }) + stageCast("pip", 1080, 1040, 370, t, { flip: true, poses: [[0, "arms_crossed"]], look: -3 }) + stageCast("basil", 1360, 1040, 400, t, { flip: true, poses: [[0, "arms_crossed"]], look: -3 })
+    render: (t) => bg("stage") + TF(290, 1010, .32, easelM606(t, { strike: 1, fix: 1 })) + stageCast("momo", 760, 1040, 390, t, { poses: [[0, "oops"]], keepPose: true, ...idleBud606(t, 2, 3) }) + stageCast("pip", 1080, 1040, 370, t, { flip: true, poses: [[0, "arms_crossed"]], ...idleBud606(t, 5, -3) }) + stageCast("basil", 1360, 1040, 400, t, { flip: true, poses: [[0, "arms_crossed"]], ...idleBud606(t, 7, -3) })
       + coin(t, MK("coin1") - .05, 1080, 380, "+1", "arms crossed") + HUD(t) },
 ];
 /* ---------------------------------------------------------------- the answer ---------------------------------------------------------------- */
 // 47: a pale ground: the two bars again with their trains: SAME SPEED, MORE MASS, MORE KINETIC ENERGY
 function shotAnsBars(t) { return shotBars(t, { all: 1, bgc: "#EAF6DC", bgc2: "#FFFFFF", seed: 471, labc: P.ink })
-    + chipA(t, MK("asame") - .1, 330, 160, "SAME SPEED", 44, "#fff", "#1F7FB0") + chipA(t, MK("amass") - .1, 330, 300, "MORE MASS", 44, "#fff", "#D9452B") + chipA(t, MK("ake") - .1, 1560, 330, "MORE KINETIC ENERGY", 40, P.sun); }
+    + chipA(t, MK("asame") - .1, 300, 260, "SAME SPEED", 44, "#fff", "#1F7FB0") + chipA(t, MK("amass") - .1, 300, 380, "MORE MASS", 44, "#fff", "#D9452B") + chipA(t, MK("ake") - .1, 700, 92, "MORE KINETIC ENERGY", 40, P.sun); }   /* fix pass (must): on top of the PACKED bar */
 // 48: a light steel ground: the packed train and the empty train braking from the same speed; the packed one's brake line longer
 function shotBrake(t) { const u = clamp((t - LA("a103") + .2) / (LB("a103") - LA("a103") + .6));
   return softGround("#DCE6F0", "#FFFFFF", 481) + brake606(t, { u }) + T(1560, 500, "PACKED", 40, INK606, { a: "start", ls: 2 }) + T(1560, 890, "EMPTY", 40, INK606, { a: "start", ls: 2 })
@@ -112,7 +121,7 @@ function shotRemember(t) { return plat() + trainOnTrack(t, 1900, { rot: 0, pax: 
     + chipA(t, MK("aspeed") - .1, 760, 300, "SPEED", 56, "#fff", "#1F7FB0") + chipA(t, MK("amass2") - .1, 1160, 300, "MASS", 56, "#fff", "#D9452B"); }
 const SH_ANSWER = () => [
   { t0: SCN.answer.t0, kind: "INS", subj: ["cards-answer"], scene: "answer", label: "INSERT: the answer: card 1 (the packed train) lights up: THE ANSWER", away: 1,
-    render: (t) => bg("daystage") + stageQ(t, QTXT) + cards3(t, [480, 960, 1440], 600, .95, { glow: (n) => n === 1 && t >= MK("anumber") - .1 ? 1 : 0, stamp: (n) => n === 1 ? ["THE ANSWER", MK("a1") + .2] : null }) + HUD(t) },
+    render: (t) => bg("daystage") + stageQ(t, QTXT) + cards3(t, [480, 960, 1440], 600, .95, { glow: (n) => n === 1 && t >= MK("anumber") - .1 ? 1 : 0, stamp: (n) => n === 1 ? ["THE ANSWER", MK("a1") + .2] : null, bob: (n) => 7 * Math.sin(t * 1.8 + n * 1.3) * (n === 1 ? 1.6 : 1), shine: (n) => n === 1 ? ((t - MK("a1") - .5) / 1.6) % 1 : 0 }) + HUD(t) },
   { t0: gapCut("a101", "a102"), kind: "INS", subj: ["ke-bars-answer"], scene: "answer", label: "INSERT: the two KINETIC ENERGY bars again with their trains: SAME SPEED, MORE MASS, MORE KINETIC ENERGY", away: 1, render: (t) => shotAnsBars(t) + HUD(t) },
   { t0: gapCut("a102", "a103"), kind: "INS", subj: ["braking"], scene: "answer", label: "INSERT: the packed train and the empty train braking from the same speed; the packed one's brake line longer: MORE BRAKING TO STOP", render: (t) => shotBrake(t) + HUD(t) },
   { t0: gapCut("a103", "a104"), kind: "WIDE", subj: ["pip", "momo", "basil", "platform"], scene: "answer", label: "WIDE: the trio on the platform: kinetic energy depends on SPEED and MASS", render: (t) => shotRemember(t) + HUD(t) },
@@ -168,7 +177,7 @@ function msShot(t, i) { const m = MSC[i], R = msLine(m), t0 = gapCut(m.sid, m.id
   return msDeco(i, m.bgc) + msBuddy(t, m, [[0, "sit"]], [])
     + LAB(withLine(m, (id) => markCard(t, { id, text: R.text, keys: m.keys, keyAt: m.keyAt, n: `${i + 1} of ${MSC.length}`, t0: t0 - 1, x: 600, y: 210, w: 1250, size: m.size, footer: MSFOOT })))
     + LAB(T(1200, 985, "Write it this way in your exam.", 42, "#FFF6DA", { w: 600, x: `stroke="${P.ink}" stroke-width="8" stroke-linejoin="round" paint-order="stroke"` }))
-    + (m.others ? stageCast(m.others[0], 1600, 1085, 240, t, { flip: true, look: -2, poses: [[0, "sit"]] }) + stageCast(m.others[1], 1780, 1085, 250, t, { flip: true, look: -2, poses: [[0, "sit"]] }) : "") + HUD(t); }
+    + (m.others ? stageCast(m.others[0], 1600, 1085, 240, t, { flip: true, poses: [[0, "sit"]], ...idleBud606(t, 1, -2) }) + stageCast(m.others[1], 1780, 1085, 250, t, { flip: true, poses: [[0, "sit"]], ...idleBud606(t, 2, -2) }) : "") + HUD(t); }
 function msIntro(t, i, t0) { const m = MSC[i], S = TL.lines[m.sid], R = msLine(m);
   return msSet(t, m) + `<rect width="1920" height="1080" fill="${P.night}" opacity=".35"/>`
     + OP(clamp((t - t0 - .1) / .3), msBuddy(t, m, [[0, "sit"], [S.end + .1, "pointing"], [S.end + 1.0, "sit"]], [[S.t - .1, 20]]))
@@ -187,13 +196,13 @@ const SH_END = () => [
   { t0: SCN.home.t0, kind: "WIDE", subj: ["momo", "pip", "basil", "stage"], scene: "home", label: "WIDE: tell someone at home! (the trio wave, then paws down)",
     render: (t) => bg("daystage") + stageCast("momo", 560, 1040, 400, t, { poses: [[0, "sit"], ...waveOnce(SCN.home.t0 + .2)], look: 3 }) + stageCast("pip", 960, 1040, 380, t, { poses: [[0, "sit"], ...waveOnce(SCN.home.t0 + .35)] }) + stageCast("basil", 1360, 1040, 400, t, { flip: true, look: -3, poses: [[0, "sit"], ...waveOnce(SCN.home.t0 + .5)], jump: [[SCN.home.t0 + .4, 14]] }) + logo(t) },
   { t0: SCN.kwrecap.t0, kind: "CARD", subj: ["kw-1"], scene: "kwrecap", label: "CARD: the key-word read-along (1, 2)",
-    render: (t) => sunburst(t) + stageCast("momo", 230, 1060, 300, t, { poses: [[0, "sit"]] }) + stageCast("basil", 1690, 1060, 300, t, { flip: true, poses: [[0, "sit"]] }) + logo(t) },
+    render: (t) => sunburst(t) + stageCast("momo", 230, 1060, 300, t, { poses: [[0, "sit"]], ...idleBud606(t, 4, 0) }) + stageCast("basil", 1690, 1060, 300, t, { flip: true, poses: [[0, "sit"]], ...idleBud606(t, 5, 0) }) + logo(t) },
   { t0: gapCut("uk_kinetic_energy", "hk_speed"), kind: "MED", subj: ["kw-2", "pip", "basil"], scene: "kwrecap", label: "MEDIUM: Pip and Basil read along (3, 4)",
     render: (t) => `<rect width="1920" height="1080" fill="#1E5A3A"/>` + `<g opacity=".3" transform="translate(960 540) rotate(${n2(-t * 8)})">${[...Array(12)].map((_, i) => `<path d="M0 0 L${n2(1400 * Math.cos(i * Math.PI / 6))} ${n2(1400 * Math.sin(i * Math.PI / 6))} L${n2(1400 * Math.cos(i * Math.PI / 6 + .16))} ${n2(1400 * Math.sin(i * Math.PI / 6 + .16))}Z" fill="#6FCF7A"/>`).join("")}</g>`
-      + stageCast("pip", 300, 1230, 520, t, { poses: [[0, "sit"]] }) + stageCast("basil", 1620, 1230, 520, t, { flip: true, poses: [[0, "sit"]] }) + logo(t) },
+      + stageCast("pip", 300, 1230, 520, t, { poses: [[0, "sit"]], ...idleBud606(t, 6, 0) }) + stageCast("basil", 1620, 1230, 520, t, { flip: true, poses: [[0, "sit"]], ...idleBud606(t, 7, 0) }) + logo(t) },
   { t0: gapCut("uk_mass", "hk_moving_object"), kind: "WIDE", subj: ["kw-3", "momo", "pip", "basil"], scene: "kwrecap", label: "WIDE: the read-along, the last pill (5, Well done!)",
     render: (t) => `<rect width="1920" height="1080" fill="#0F6E8C"/>` + `<g opacity=".28" transform="translate(960 540) rotate(${n2(t * 7)})">${[...Array(14)].map((_, i) => `<path d="M0 0 L${n2(1400 * Math.cos(i * Math.PI / 7))} ${n2(1400 * Math.sin(i * Math.PI / 7))} L${n2(1400 * Math.cos(i * Math.PI / 7 + .14))} ${n2(1400 * Math.sin(i * Math.PI / 7 + .14))}Z" fill="${P.sun}"/>`).join("")}</g>`
-      + stageCast("momo", 200, 1070, 280, t, { poses: [[0, "sit"]], look: 3 }) + stageCast("pip", 1510, 1070, 270, t, { flip: true, poses: [[0, "sit"]], look: -3 }) + stageCast("basil", 1750, 1070, 280, t, { flip: true, poses: [[0, "sit"]], look: -3 })
+      + stageCast("momo", 200, 1070, 280, t, { poses: [[0, "sit"]], ...idleBud606(t, 8, 3) }) + stageCast("pip", 1510, 1070, 270, t, { flip: true, poses: [[0, "sit"]], ...idleBud606(t, 9, -3) }) + stageCast("basil", 1750, 1070, 280, t, { flip: true, poses: [[0, "sit"]], ...idleBud606(t, 10, -3) })
       + (t >= LA("h864") - .1 ? TF(960, 1000, spring(t, LA("h864") - .1, .4), T(0, 34, "Well done!", 96, "#fff", { ls: 4, x: `stroke="${P.ink}" stroke-width="16" stroke-linejoin="round" paint-order="stroke"` })) : "") + logo(t) },
   { t0: SCN.nyk.t0, kind: "WIDE", subj: ["momo", "pip", "basil"], scene: "nyk", label: "WIDE: Say it with us! Ready? One! Two!",
     render: (t) => sunburst(t) + stageCast("momo", 560, 1040, 420, t, { poses: [[0, "sit"]], look: 3 }) + stageCast("pip", 960, 1040, 410, t, { poses: [[0, "sit"]] }) + stageCast("basil", 1360, 1040, 420, t, { flip: true, poses: [[0, "sit"]], look: -3 })
@@ -217,7 +226,7 @@ const confettiBurst = (t, t0) => { if (t < t0) return ""; let s = ""; for (let i
    (z104, the big wheel); the read-along (script.py KEYWORDS) reads the script's order (energy, kinetic energy, speed, mass, moving object):
    KWLINE lists the read lines in the POP order (KWLINE[i] = the read line of KW[i]) and lib.js stands the pills in the order Heart reads them.
    Each pops where the shot keeps a space free (o.at), never over a face, never in the shelf corner, with the chime. */
-[["SPEED", "kwspeed", { at: [880, 330], size: 104 }], ["MASS", "kwmass", { at: [880, 330], size: 110 }], ["ENERGY", "kwenergy", { at: [960, 300], size: 104 }],
+[["SPEED", "kwspeed", { at: [470, 220], size: 104 }], ["MASS", "kwmass", { at: [470, 220], size: 110 }], ["ENERGY", "kwenergy", { at: [960, 300], size: 104 }],
  ["KINETIC ENERGY", "kwke", { at: [960, 920], size: 92 }], ["MOVING OBJECT", "kwmo", { at: [960, 960], size: 92 }]]
   .forEach(([w, mk, o], i) => KW.push({ w, t: MK(mk) - .05, big: 1, from: o.at, i, o, tl: MK(mk) - .05 + KWHOLD + .5 }));
 KWLINE.push("hk_speed", "hk_mass", "hk_energy", "hk_kinetic_energy", "hk_moving_object");   // KWLINE[i] = the read-along line of KW[i] (the pop order)

@@ -39,8 +39,11 @@ function shotWhatItDoes(t) { let w = ""; for (let i = 0; i < 6; i++) { const u =
     + chipA(t, MK("zsee") - .1, 560, 150, "WE CANNOT SEE ENERGY", 46, "#fff", "#2B2147") + chipA(t, MK("zdoes") - .1, 1380, 900, "WE SEE WHAT IT DOES", 46, P.sun); }
 // 18 INSERT: a slate ground: one big train wheel turning on its rail, ringed in red (MOVING OBJECT pops below it): KINETIC ENERGY
 const WHC = [960, 450], WHR = 270;
-function shotWheel(t) { const r = clamp((t - MK("zwheels") + .05) / .6);
-  return softGround("#26324A", "#34425E", 181) + TF(WHC[0], WHC[1], 1, wheel606(t, { R: WHR, rot: t * 260, blur: 1 })) + LAB(redTrace(ringTrace(WHC[0], WHC[1], WHR + 70), r, 10))
+/* fix pass 12 Dec (audit: the wheel spun in place, like wheelspin): the rail and its sleepers run backwards under it at the wheel's own rim
+   speed, so the wheel rolls along the rail (the camera keeps pace with it) */
+function shotWheel(t) { const r = clamp((t - MK("zwheels") + .05) / .6), v = 260 * Math.PI / 180 * (WHR + 26), off = (t * v) % 160;
+  return softGround("#26324A", "#34425E", 181) + TF(WHC[0], WHC[1], 1, wheel606(t, { R: WHR, rot: t * 260, blur: 1 }))
+    + [...Array(16)].map((_, i) => `<rect x="${n2(-160 + i * 160 - off)}" y="${WHC[1] + WHR + 54}" width="70" height="26" rx="4" fill="#6A5038" stroke="${INK606}" stroke-width="4"/><path d="M${n2(-120 + i * 160 - off)} ${WHC[1] + WHR + 10} v26" stroke="#5E6672" stroke-width="5"/>`).join("") + LAB(redTrace(ringTrace(WHC[0], WHC[1], WHR + 70), r, 10))
     + chipA(t, MK("zke") - .1, 380, 150, "KINETIC ENERGY", 46, P.sun); }
 // 19 CLOSE-UP: Pip (wondering: a train standing at the station?), a stopped train at a platform in a round panel beside him (a deep green ground)
 const stoppedPanel = (t, x, y, r, id) => roundPanel(x, y, r, `<rect x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}" fill="#CFEAFF"/><rect x="${x - r}" y="${y + 70}" width="${2 * r}" height="${r}" fill="#CFC8B8"/><rect x="${x - r}" y="${y + 90}" width="${2 * r}" height="10" fill="#FFC83A"/>`
@@ -51,7 +54,7 @@ function shotPipStand(t) { return softGround("#1E5A3A", "#2E7A4A", 191) + stoppe
 // starts to move and the bar begins to fill (ONLY MOVING OBJECTS)
 function shotStill(t) { const g = Math.max(0, t - MK("zonly") - .2), x = 1400 + 26 * g * g, v = clamp(g / 1.6) * .32;
   return plat() + trainOnTrack(t, x, { rot: (x - 1400) * 1.8 }) + TF(1720, 830, .9, keBar606(t, { v, h: 380 }))
-    + chipA(t, MK("zstill") - .1, 560, 230, "STANDING STILL: NO KINETIC ENERGY", 42, "#fff", "#2B2147") + chipA(t, MK("zonly") - .1, 560, 330, "ONLY MOVING OBJECTS HAVE IT", 42, P.sun); }
+    + OP(1 - clamp(g / .35), chipA(t, MK("zstill") - .1, 560, 230, "STANDING STILL: NO KINETIC ENERGY", 42, "#fff", "#2B2147"))   /* fix pass: gone once the train moves */ + chipA(t, MK("zonly") - .1, 560, 330, "ONLY MOVING OBJECTS HAVE IT", 42, P.sun); }
 const SH_ZOOM = () => [
   /* 15 WIDE (the zoom opens on its wide): the trio on the platform, a train pulling along behind them; Heart: Let's find out. ZOOM IN! */
   { t0: SCN.zoom.t0, kind: "WIDE", subj: ["pip", "momo", "basil", "train"], scene: "zoom", label: "WIDE: the trio on an MRT platform, a train pulling slowly along the track behind them; Heart: Let's find out. ZOOM IN!", render: (t) => shotPlatWide(t) + HUD(t) },
@@ -129,6 +132,6 @@ const SH_RIDE = () => [
   { t0: gapCut("r105", "r106"), kind: "TWO", subj: ["momo", "pip", "ke-bar"], scene: "ride", label: "TWO-SHOT: Momo and Pip in the cab, a small meter and bar going up and down between them; Momo: Ooh! Speed up, more energy. Slow down, less!", away: 1, render: (t) => shotMomoBar(t) + HUD(t) },
   { t0: gapCut("r106", "r107"), kind: "MED", subj: ["pip", "momo", "basil", "cab"], scene: "ride", label: "MEDIUM: the trio wave goodbye on the cab's dashboard; Pip: Um... phew! Time to go!", away: 1, render: (t) => shotWave(t) + HUD(t) },
   /* the POP! back (the kit; still framings, not a camera move): the riders burst out at full size on the platform */
-  TRX.shot("pop", TRS, MK("popmove"), { src: (t) => shotWave(t, { bare: 1 }), dst: shotBackSize, from: [960, 640], scene: "ride", label: `INSERT: POP! back (${TRX.name(TRS)}): the trio burst out at full size on the platform` }),
+  TRX.shot("pop", TRS, MK("popmove"), { src: (t) => shotWave(t, { bare: 1 }), dst: shotBackSize, from: [860, 640] /* fix pass: off-centre, so no buddy passes over another's face in the burst */, scene: "ride", label: `INSERT: POP! back (${TRX.name(TRS)}): the trio burst out at full size on the platform` }),
   { t0: MK("popmove") + TRX.dur(TRS, "pop"), kind: "WIDE", subj: ["pip", "momo", "basil", "platform-back"], scene: "ride", label: "WIDE: back to size: the trio on the platform by the train", render: (t) => shotBackSize(t) + HUD(t) },
 ];
