@@ -314,3 +314,12 @@ panning, or chasing scene where the camera direction is following a running char
 closing in shots as it makes the scene very lousy. I want a few shots where the scenes are taken from the angle of the
 'mistaken' characters, for this case, the crocodile". So: pans and follow shots are fine when the action needs them; no slow
 closing-in; every episode gets a few point-of-view shots from the mistaken character (EP4: shots 22, 50, 53, the crocodile).
+
+## STANDING RULE (teacher, 12 Dec 2026): NO enlargement of any model without her permission
+
+"strictly no enlargement in ALL models without my permission.. Add this into the md file"
+Cause: to make Pip's arms reach round the otter pup I enlarged his arms 1.8 times, and he looked muscular.
+Rule: never scale up, lengthen, thicken or stretch any model or any part of a model (body, limb, head, prop) beyond its
+approved size, for any reason, in any shot, unless the teacher has said yes to that exact change. If a pose cannot be
+reached at the approved sizes, pose it as far as the real limbs go and tell her; do not resize to make it work.
+Shrinking is not covered by her words, but ask before any resize that she has not seen.

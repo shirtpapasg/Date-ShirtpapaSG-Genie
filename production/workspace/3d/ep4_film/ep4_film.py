@@ -207,7 +207,7 @@ STG_OF = {"BANK": "MOUND"}
 def K(stg, kind, focus=None, **o): return dict(stg=stg, kind=kind, focus=focus, **o)
 boatmen = {"BoatS": S_(-2.2, -1.2, 10, z=-0.10), "Salesman": S_(-1.9, -1.2, 10, z=-0.04), "BoatF": S_(-5.4, -2.2, 5, z=-0.10), "Farmer": S_(-5.9, -2.2, 15, z=-0.04), "EggFarmer": S_(-4.9, -2.2, 10, z=-0.04), "Net": S_(-6.3, -2.2, 0, z=-0.04), "Ranger": S_(-3.6, 0.9, -10)}
 stuck = {"BoatS": S_(1.6, -1.6, -8, z=-0.14), "Salesman": S_(0.75, -1.6, -8, z=1.20), "Lamp": S_(2.6, -1.6, 180, z=-0.02), "Croc": S_(4.6, -1.2, -90, "stand", z=-0.10), "Ranger": S_(1.6, 1.6, -15), "Farmer": S_(-2.6, 1.3, 10), "EggFarmer": S_(-3.6, 2.3, 12), "Pip": S_(-4.8, 1.1, 0), "Momo": S_(-5.7, 2.2, 0), "Basil": S_(-6.6, 1.3, 0), "Glitch": S_(-7.6, 2.2, 0)}
-pupP = {"OtterPup": S_(-6.104, 0.114, -15, None, 0.60, 0.25)}          # the pup's back against Pip's chest (measured: chest front 0.21 m, pup 0.19 m deep behind its centre)
+pupP = {"OtterPup": S_(-6.082, 0.196, -15, None, 0.75, 0.22)}          # the pup's back against Pip's chest; 0.75 is the size it had in the first cut
 SH = [
  K("FARM", "INS", (-5.4, 2.4, 0.5), D=8.5, words="KRANJI · 4:10 A.M.", flash=1), K("FARM", "HIGH"), K("FARM", "MED", "Farmer", torch=1), K("FARM", "INS", (0.5, 7.0, 0.0), D=7.5, set={"Croc": S_(-2.5, 7.0, 90, "Crocodile_Walk", z=-0.20), "Hatch": S_(-0.42, 7.0, 90, None, 1.0, 0.10)}, mv={"Croc": (3.5, 0), "Hatch": (3.5, 0)}),
  K("FARM", "CU", "EggFarmer", torch=1), K("FARM", "MED", "OtterMum"), K("FARM", "CU", "Pip"), K("FARM", "MED", "Salesman", D=1.25), K("FARM", "CU", "Lim", words="HIGH TIDE 6:00 A.M."), K("FARM", "GRP", ["Pip", "OtterMum"], set={"Pip": S_(3.9, 1.4, 55)}),
@@ -295,12 +295,10 @@ def perform(nme, c, L, t, sp):
         pre = "Left" if s_ > 0 else "Right"; aimb(rig, pre + "Arm", ldir(L, (s_ * up[0], up[1], up[2])), e); aimb(rig, pre + "ForeArm", ldir(L, (s_ * fo[0], fo[1], fo[2])), e)
         if hand: aimb(rig, pre + "Hand", ldir(L, (s_ * hand[0], hand[1], hand[2])), e)
     def head(axis, deg): bone_turn(rig, "Head", Quaternion(axis, math.radians(deg)))
-    if nme == "Pip" and sp["hold"]:          # Pip's arms wrap round the pup he carries (arms 1.8x longer but no thicker: measured 0.21 m, 0.37 m needed)
-        for pre in ("Left", "Right"):          # longer, NOT thicker: each arm bone is stretched along its own length only (a uniform scale made him look muscular)
-            for b_ in ("ForeArm", "Hand"): rig.data.bones[pre + b_].inherit_scale = 'NONE'
-            for b_ in ("Arm", "ForeArm"): B[pre + b_].matrix_basis = B[pre + b_].matrix_basis @ Matrix.Diagonal((1, 1.8, 1, 1))
+    if nme == "Pip" and sp["hold"]:          # Pip's arms wrap round the pup he carries at their real size
+        # NO lengthening or enlarging of his arms (teacher, 12 Dec 2026: strictly no enlargement in any model without her permission).
         bpy.context.view_layer.update()
-        for s_ in (1, -1): arm(s_, (0.35, -0.90, -0.15), (-0.45, -0.85, -0.05), 1.0)
+        for s_ in (1, -1): arm(s_, (0.55, -0.80, -0.20), (0.0, -1.0, -0.10), 1.0)          # paws on the pup's flanks: as far round as his real arms (0.21 m) reach
         if nme == sp["spk"]: head(X, 5 * math.sin(2 * math.pi * 0.9 * t))
         return
     if nme == sp["spk"] and actor:
