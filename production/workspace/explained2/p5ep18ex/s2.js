@@ -81,7 +81,7 @@ function shotMouth(t, o = {}) { if (o.bare) return rideMouth518(t); const bob = 
 // 23 WIDE: over the red feathery gills (SWOOSH!): the trio riding the water over the arches: RED AND FEATHERY
 function shotGills(t) { const bob = 10 * Math.sin(t * 8);
   return rideGills518(t) + ["pip", "momo", "basil"].map((w, i) => stageCast(w, 700 + i * 260, 560 + bob * (i % 2 ? 1 : -1), 230, t, { noreact: true, shadow: false, flip: w === "basil", poses: [[0, i === 1 ? "cheer" : "surprised"]] })).join("")
-    + sfxWord(t, LA("r103") + .1, 420, 260, "SWOOSH!", { size: 72, d: 1.3, rot: -8 }) + chip(t, MK("rflows") - .1, 960, 160, "THE WATER FLOWS OVER THE GILLS", 40, "#fff", "#2F5F88")
+    + sfxWord(t, LA("r103") + .1, 490, 270, "SWOOSH!", { size: 72, d: 1.3, rot: -8 }) + chip(t, MK("rflows") - .1, 960, 160, "THE WATER FLOWS OVER THE GILLS", 40, "#fff", "#2F5F88")
     + chip(t, MK("rred") - .1, 960, 760, "RED AND FEATHERY", 48, "#fff", "#B5162E"); }
 // 24 INSERT: one gill close (a deep water ground): DISSOLVED OXYGEN from the water into the gill (a green arrow; pops), CARBON DIOXIDE out of
 // the gill into the water (a purple arrow): arrows and words only
@@ -95,7 +95,7 @@ function shotHide(t) { return `<rect width="1920" height="1080" fill="#1E5A8A"/>
 // 26 WIDE: out under the gill cover (WHOOSH!): the trio shooting out into the bright tank water
 function shotCover(t) { const u = clamp((t - LA("r106")) / 2.4);
   return rideCover518(t) + ["pip", "momo", "basil"].map((w, i) => stageCast(w, lerp(760, 1260, u) + i * 150, lerp(880, 940, u) - (i % 2) * 30, 200, t, { noreact: true, shadow: false, flip: false, poses: [[0, i === 1 ? "cheer" : "surprised"]] })).join("")
-    + sfxWord(t, LA("r106") + .1, 520, 820, "WHOOSH!", { size: 76, d: 1.3, rot: -8 }) + chip(t, MK("rcover") - .1, 700, 200, "OUT UNDER THE GILL COVER", 44, "#fff", "#C2530A"); }
+    + sfxWord(t, LA("r106") + .1, 540, 780, "WHOOSH!", { size: 76, d: 1.3, rot: -8 }) + chip(t, MK("rcover") - .1, 700, 200, "OUT UNDER THE GILL COVER", 44, "#fff", "#C2530A"); }
 // 27 MED: in the tank outside the fish: the trio on the gravel; Momo: bubbly! time to go! (then they wave)
 function shotTankIn(t, o = {}) { if (o.bare) return rideTank518(t); const w0 = LB("r107") + .1;
   return rideTank518(t) + stageCast("pip", 820, 960, 330, t, { look: -2, poses: [[0, "sit"], ...waveOnce(w0 - .3)] })

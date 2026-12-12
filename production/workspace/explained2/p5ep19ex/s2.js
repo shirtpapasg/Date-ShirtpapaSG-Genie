@@ -37,7 +37,7 @@ const zoomPt = () => B2S({ ...BW19, y: BW19.y - 20 }, ...BODY519.heart);
 const BC = { x: 900, y: 2420, k: 2.9 };
 function shotHeart(t, o = {}) { const s = plainBackdrop({ c0: "#FFF8E2", c1: "#F6DFA8" }) + TF(BC.x, BC.y, BC.k, body519(t, { lungs: .35, dim: .65, lit: { heart: 1 } }));
   if (o.bare) return s; const [hx, hy] = B2S(BC, ...BODY519.heart);
-  return s + LAB(redTrace(ringTrace(hx, hy, 150), clamp((t - LA("z103") - .1) / .7), 10)) + sfxWord(t, MK("zmuscle") - .3, 420, 300, "THUMP-THUMP!", { size: 64, d: 1.4, rot: -8 })
+  return s + LAB(redTrace(ringTrace(hx, hy, 150), clamp((t - LA("z103") - .1) / .7), 10)) + sfxWord(t, MK("zmuscle") - .3, 560, 330, "THUMP-THUMP!", { size: 64, d: 1.4, rot: -8 })
     + chipA(t, LA("z103") - .1, 1500, 560, "HEART", 56, "#fff", "#7A1630") + leadA(t, LA("z103") - .1, 1330, 570, hx + 120, hy)
     + chipA(t, MK("zchest") - .1, 1500, 690, "IN THE CHEST", 42, P.sun) + chipA(t, MK("zmuscle") - .1, 1500, 810, "A STRONG MUSCLE", 42, "#fff", "#2F5F88"); }
 // 17 CLOSE-UP: Pip (wondering: the size of my fist?), the heart in a round panel beside him (a deep teal ground)
@@ -100,11 +100,11 @@ function shotLung(t) { const ox = clamp((t - MK("roxy") + .2) / .6), co = clamp(
 // 23 WIDE: into the heart: the drop rides the blood vessel from the lungs into the big beating heart (THUMP-THUMP!); LUNGS -> HEART
 function shotIntoHeart(t) { const u = clamp((t - LA("r104") + .3) / 3.2);
   return rideHeart519(t) + raft(t, lerp(260, 900, eio(u)), 330 + 6 * Math.sin(t * 6), 120, {}) + crew(t, lerp(250, 890, eio(u)), 270, 110, {})
-    + sfxWord(t, LA("r104") + .4, 560, 760, "THUMP-THUMP!", { size: 70, d: 1.5, rot: -6 }) + chipA(t, MK("rflows") - .1, 560, 600, "LUNGS → HEART", 50, "#fff", RED519); }
+    + sfxWord(t, LA("r104") + .4, 740, 700, "THUMP-THUMP!", { size: 70, d: 1.5, rot: -6 }) + chipA(t, MK("rflows") - .1, 560, 600, "LUNGS → HEART", 50, "#fff", RED519); }
 // 24 WIDE: out along a blood vessel to the body (WHOOSH!): the tube rushing, the drop fast; HEART -> BODY
 function shotOut(t, o = {}) { if (o.bare) return rideTube519(t, { speed: 3 }); const sh = 8 * Math.sin(t * 23);
   return rideTube519(t, { speed: 3 }) + raft(t, 900, 720 + sh, 240, { tags: [["OXYGEN", 1], ["DIGESTED FOOD", 1], ["WATER", 1], ["CARBON DIOXIDE", .6]] })   /* fix 12 Dec: a little carbon dioxide rides too (both gases, as the side scene says) */ + crew(t, 880, 600 + sh, 210, {})
-    + sfxWord(t, LA("r105") + .2, 1500, 330, "WHOOSH!", { size: 80, d: 1.3, rot: 8 }) + chipA(t, MK("rpumps") - .1, 520, 250, "HEART → BODY", 50, "#fff", RED519)
+    + sfxWord(t, LA("r105") + .2, 1430, 340, "WHOOSH!", { size: 80, d: 1.3, rot: 8 }) + chipA(t, MK("rpumps") - .1, 520, 250, "HEART → BODY", 50, "#fff", RED519)
     + chipA(t, MK("rrest") - .1, 1450, 990, "TO THE REST OF THE BODY", 38, P.sun); }
 // 25 TWO: a leg muscle: Momo and Pip big on the drop; OXYGEN, DIGESTED FOOD and WATER hop off up into the muscle, CARBON DIOXIDE hops on
 function shotMuscle(t) { const off = clamp((t - LB("r106") + .2) / 1.0), on = clamp((t - LB("r106") - .4) / .8);
