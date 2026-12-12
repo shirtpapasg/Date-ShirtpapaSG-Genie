@@ -126,7 +126,7 @@ function k22Cal(p, month = "DECEMBER", year = "2026", first = 2, days = 31, col 
   el("rect", xA({x: -W / 2, y: -Hh / 2, width: W, height: Hh, rx: 28, fill: "#fffaf0", "stroke-width": 8, filter: "url(#sh)"}), g);
   el("rect", {x: -W / 2 + 4, y: -Hh / 2 + 4, width: W - 8, height: 110, rx: 24, fill: col}, g); el("rect", {x: -W / 2 + 4, y: -Hh / 2 + 70, width: W - 8, height: 44, fill: col}, g);
   xT(g, 0, -Hh / 2 + 78, `${month} ${year}`, 60, "#fff"); g.cells = {};
-  ["S", "M", "T", "W", "T", "F", "S"].forEach((d, i) => xT(g, -W / 2 + 60 + i * 96.7, -Hh / 2 + 160, d, 30, "#6d597a", {class: ""}));
+  ["S", "M", "T", "W", "T", "F", "S"].forEach((d, i) => xT(g, -W / 2 + 60 + i * 96.7, -Hh / 2 + 160, d, SHORT ? 40 : 30, "#6d597a", {class: ""}));
   for (let d = 1; d <= days; d++) { const k = d - 1 + first, c = k % 7, r = Math.floor(k / 7), x = -W / 2 + 60 + c * 96.7, y = -Hh / 2 + 220 + r * 72;
     g.cells[d] = [x, y - 12]; xT(g, x, y, String(d), 38, INK, {class: ""}); }
   g.ring = (d, c = "#e63946") => { const [x, y] = g.cells[d]; const e = el("circle", {cx: x, cy: y, r: 36, fill: "none", stroke: c, "stroke-width": 8, "stroke-dasharray": "230 230", "stroke-dashoffset": 230}, g); return e; };

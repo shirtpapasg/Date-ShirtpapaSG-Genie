@@ -46,7 +46,7 @@ S.worldSG = (() => { const s = scene("worldSG", "#0b1d3a", "#13214d"), st = xWho
     xPick(t, [[s.A, TL.cues.sg1 && TL.cues.sg1.yes !== undefined ? -1e9 : 1e9], [s.B, tB], [s.C, tC], [s.D, tD], [s.E, tE], [s.F, tF], [s.G, tG]]);
     g19PinRun(s.pin, 810, 470, t, tA + .5); popAt(s.lbl, 810, 300, t, a("singapore", .1) + .1); popAt(s.yes, 810, 830, t, a("yes", .2));
     op(s.glowB, .2 + .3 * ramp(t, a("bright", .3), a("bright", .3) + .8)); popAt(s.brB, 810, 120, t, a("bright", .3));
-    op(s.glC, ramp(t, tC + .1, tC + 1)); popAt(s.atl, 810, 150, t, a("light-polluted", .55) - .2, .9);
+    op(s.glC, ramp(t, tC + .1, tC + 1)); popAt(s.atl, 810, 150, t, a("light-polluted", .55) - .2, SHORT ? 1.25 : .9);
     const PS = SHORT ? [[810, 0], [810, 330, 810, 690], [810, 1020]] : [[380, 420], [380, 830, 1090, 420], [1090, 830]];   /* 12 Dec: clear of the KEY WORDS shelf */
     const sk = SHORT ? .85 : .95; tf(s.sky1, `translate(${PS[0][0]} ${PS[0][1]}) scale(${sk})`); tf(s.sky2, `translate(${PS[1][2]} ${PS[1][3]}) scale(${sk})`); popAt(s.rD[0], PS[1][0], PS[1][1], t, a("only", .5)); popAt(s.rD[1], PS[2][0], PS[2][1], t, a("brightest", .9));
     [s.sky1, s.sky2].forEach((g, k) => g.sk.forEach((sk, i) => { const per = g.sk.length * (k ? .45 : 1.6) + .5; let st0 = tD + .3 + i * (k ? .45 : 1.6); if (t > st0 + per) st0 += per * Math.floor((t - st0) / per);   /* 12 Dec: they keep coming */ k22StreakRun(sk, t, st0, .6, 200 - i * 50, -220 + (i % 3) * 80, -60 - i * 50, -40 + (i % 3) * 80, 200, 5, .9); }));
@@ -54,9 +54,9 @@ S.worldSG = (() => { const s = scene("worldSG", "#0b1d3a", "#13214d"), st = xWho
     g19PinRun(s.pE[0], M.ecp[0], M.ecp[1], t, tE + .2); g19PinRun(s.pE[1], M.changi[0], M.changi[1], t, tE + .5);
     popAt(s.lE[0], M.ecp[0] - 60, M.ecp[1] + 70, t, tE + .4); popAt(s.lE[1], M.changi[0] - 300, M.changi[1] - 140, t, tE + .7);   /* 12 Dec: clear of the shelf and inside a Short */ popAt(s.gu, 640, 880, t, b("grown-up", .2));
     s.bF.run(t); cFamilyRun(s.fF, t, {point: b("night", .5), look: true, adPoint: true, poses: ["sit", "pointing", "sit"]}); popAt(s.lateF, 810, 110, t, b("late", .5));
-    tf(s.cal, "translate(560 520) scale(.85)"); tf(s.cloud, `translate(${1260} ${420}) scale(${Math.max(0, pop(t, b("december", .8) - .1))})`);
+    tf(s.cal, SHORT ? "translate(810 640) scale(1.45)" : "translate(560 520) scale(.85)"); tf(s.cloud, `translate(${SHORT ? 1420 : 1260} ${SHORT ? 250 : 420}) scale(${Math.max(0, pop(t, b("december", .8) - .1))})`);
     s.rn.forEach((r, i) => { const q = (t * 1.3 + i * .37) % 1; tf(r, `translate(${-110 + i * 28} ${30 + q * 220})`); op(r, Math.sin(q * Math.PI)); });
-    popAt(s.clr, 810, 110, t, b("clear", .7)); popAt(s.rainL, SHORT ? 1100 : 1260, 780, t, b("rainiest", .9) - .2); };
+    popAt(s.clr, 810, 110, t, b("clear", .7)); popAt(s.rainL, SHORT ? 810 : 1260, SHORT ? 1180 : 780, t, b("rainiest", .9) - .2); };
   return s; })();
 
 /* ======================================================================================================================
@@ -102,7 +102,7 @@ S.worldUS = (() => { const s = scene("worldUS", "#48cae4", "#90e0ef"), st = xWho
   s.br = [0, 1, 2, 3, 4, 5].map(() => el("circle", {r: 12, fill: "#e0fbfc", opacity: 0}, s.Cg));
   s.hat = [0, 1].map(() => { const g = el("g", {}, s.Cg); el("path", xA({d: "M-48 0 Q-50 -60 0 -62 Q50 -60 48 0 Z", fill: "#ffb703", "stroke-width": 5}), g); el("circle", xA({cy: -66, r: 14, fill: "#fff", "stroke-width": 4}), g); return g; });
   s.clock = el("g", {}, s.C); el("circle", xA({r: 110, fill: "#fff", "stroke-width": 8}), s.clock); s.hand = el("path", {d: "M0 0 V-80", stroke: INK, "stroke-width": 10, "stroke-linecap": "round"}, s.clock);
-  s.arc = el("path", {fill: "#90e0ef", opacity: .8}, s.clock); xT(s.clock, 0, 170, "30 MIN", SHORT ? 60 : 56, "#fff");
+  s.arc = el("path", {fill: "#90e0ef", opacity: .8}, s.clock); xT(s.clock, 0, 170, "30 MIN", 56, "#fff");
   s.ph = el("g", {}, s.C); el("rect", xA({x: -70, y: -24, width: 140, height: 48, rx: 14, fill: "#495057", "stroke-width": 6}), s.ph); xT(s.ph, 0, -50, "📵 face down", SHORT ? 58 : 36, "#fff");
   s.warm = chip(s.C, "🧣 WRAP UP WARM", "#e63946", {fs: SHORT ? 58 : 46}); s.tips = chip(s.C, "NASA'S TIPS", "#0b3d91", {fs: SHORT ? 58 : 50});
   s.cuP = xCU(st, "pip", "#0c1a44", "#3b2f5c", d => { k22Stars(d, 120, 20, 600, -300, 1400, 1000); });
@@ -127,7 +127,7 @@ S.worldUS = (() => { const s = scene("worldUS", "#48cae4", "#90e0ef"), st = xWho
       tf(s.hat[i], `translate(${fx + d * S} ${fy - d * Cs}) rotate(${th}) scale(${k})`);
       const hx = fx + 280 * k * S, hy = fy - 280 * k * Cs; [0, 1, 2].forEach(j => { const e = s.br[i * 3 + j], q = (t * .55 + j / 3 + i * .17) % 1; tf(e, `translate(${hx + 20 * k + 14 * q} ${hy - 60 * k - 90 * q}) scale(${.6 + q})`); op(e, .5 * Math.sin(q * Math.PI) * ramp(t, tC, tC + .5)); }); });
     { const n = Math.floor(Math.max(0, t - tC - .5) / 2.8), a0 = tC + .5 + n * 2.8, x0 = 200 + (n * 610) % 1200; k22StreakRun(s.skC, t, a0, .6, x0 + 240, 60 + (n % 3) * 90, x0 - 50, 220 + (n % 3) * 90, 240, 6, .8); }
-    popAt(s.tips, 810, 90, t, tC + .1); const k30 = ramp(t, a("thirty", .7), a("thirty", .7) + 2.2); tf(s.clock, `translate(1300 330) scale(${.8 * Math.max(0, pop(t, a("thirty", .7) - .1))})`);
+    popAt(s.tips, 810, 90, t, tC + .1); const k30 = ramp(t, a("thirty", .7), a("thirty", .7) + 2.2); tf(s.clock, `translate(${SHORT ? 1180 : 1300} 330) scale(${(SHORT ? 1.25 : .8) * Math.max(0, pop(t, a("thirty", .7) - .1))})`);   /* 12 Dec: bigger in a Short */
     tf(s.hand, `rotate(${180 * k30})`); const an = Math.PI * k30, x = 80 * Math.sin(an), y = -80 * Math.cos(an); set(s.arc, "d", k30 > .001 ? `M0 0 V-80 A80 80 0 ${k30 > 1 ? 1 : 0} 1 ${x.toFixed(1)} ${y.toFixed(1)} Z` : "");
     popAt(s.ph, 1200, 760, t, a("phone", .82)); popAt(s.warm, 380, 320, t, a("warm", .95));
     // Pip's close-up, a grown-up's hand in his paw
@@ -135,7 +135,7 @@ S.worldUS = (() => { const s = scene("worldUS", "#48cae4", "#90e0ef"), st = xWho
     // safe: eyes only; missed the peak; next December
     s.bD.run(t); cFamilyRun(s.fD, t, {point: tD + .4, look: true, adPoint: true, poses: ["pointing", "sit", "pointing"]}); popAt(s.safeC, 810, 110, t, c("safe", .3) - .1); popAt(s.eye, 810, 250, t, c("eyes", .6));
     popAt(s.cal, 810, 540, t, tE + .05, .82); s.cal.ringRun(s.r17, t, c("seventeenth", .75)); popAt(s.mis, 810, 110, t, tE + .1); popAt(s.l17, 810, 850, t, c("seventeenth", .75) + .2);
-    popAt(s.cal2, 810, 540, t, tF + .05, SHORT ? 1.15 : .82); s.st2.forEach((g, i) => tf(g, `translate(${g.c[0]} ${g.c[1]}) scale(${Math.max(0, pop(t, tF + .4 + i * .15))})`)); popAt(s.ev, 810, 110, t, tF + .2); };
+    popAt(s.cal2, 810, SHORT ? 640 : 540, t, tF + .05, SHORT ? 1.45 : .82); s.st2.forEach((g, i) => tf(g, `translate(${g.c[0]} ${g.c[1]}) scale(${Math.max(0, pop(t, tF + .4 + i * .15))})`)); popAt(s.ev, 810, 110, t, tF + .2); };
   return s; })();
 
 /* ======================================================================================================================
@@ -220,7 +220,7 @@ S.close = (() => { const s = scene("close", NIGHT1, NIGHT2), st = xWhole(s), CL 
 
 /* Shorts: "Watch the full episode": the night beach, the buddies pointing at a streak, the episode card */
 S.watchS = (() => { const s = scene("watchS", NIGHT1, NIGHT2), st = xWhole(s);
-  s.bch = k22Beach(st); s.sk = k22Streak(st); s.f = cFamily(st); s.c = chip(st, "▶ TheOneApp, Explored · EP 22", "#f72585", {fs: 52});
+  s.bch = k22Beach(st); s.sk = k22Streak(st); s.f = cFamily(st); s.c = chip(st, "▶ TheOneApp, Explored · EP 22", "#f72585", {fs: SHORT ? 60 : 52});
   s.run = t => { const t0 = SC.watchS.t0; s.bch.run(t); k22StreakRun(s.sk, t, t0 + .1, 1.0, 1400, -200, 800, 200, 460, 8, 1.2);
     cFamilyRun(s.f, t, {point: t0 + .4, look: true, adPoint: true, poses: ["pointing", "cheer", "pointing"]}); popAt(s.c, 760, SHORT ? 200 : 120, t, t0 + .2); };
   return s; })();

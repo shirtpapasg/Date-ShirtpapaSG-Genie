@@ -29,7 +29,7 @@ function cRulerMM(p, L, k) { const g = el("g", {}, p); el("rect", xA({x: -24, y:
    of sand on a millimetre ruler -> on "So how" back on the mat, everyone looking up, "?" -> Basil's close-up: bucket, spade, "A star fell
    down! I'm going to find it!" */
 S.coldOpen = (() => { const s = scene("coldOpen", NIGHT1, NIGHT2), st = xWhole(s);
-  s.A = el("g", {}, st); s.bA = k22Beach(s.A); s.skA = k22Streak(s.A); s.fA = cFamily(s.A); s.cardA = povCard17(st, "📍 EAST COAST PARK, SINGAPORE · DECEMBER 2026");
+  s.A = el("g", {}, st); s.bA = k22Beach(s.A); s.skA = k22Streak(s.A); s.fA = cFamily(s.A); s.cardA = povCard17(st, SHORT ? "📍 EAST COAST PARK · DECEMBER 2026" : "📍 EAST COAST PARK, SINGAPORE · DECEMBER 2026");   /* 12 Dec: shorter in a Short, so it can be big enough to read */
   s.B = el("g", {}, st); s.camB = el("g", {}, s.B); s.bB = k22Beach(s.camB); s.skB = k22Streak(s.camB); s.repB = chip(s.B, "⏪ SLOW REPLAY", "#3a0ca3", {fs: 44});
   s.C = el("g", {}, st); cBg(s.C, "#02010f", "#0b1036"); k22Stars(s.C, 160, 31, -200, -100, 2000, 1200); s.skC = k22Streak(s.C);
   s.lens = el("g", {}, s.C); el("circle", {r: 330, fill: "#120c2e"}, s.lens); el("circle", {r: 300, fill: "#ffd60a", opacity: .35, filter: "url(#blur)"}, s.lens);

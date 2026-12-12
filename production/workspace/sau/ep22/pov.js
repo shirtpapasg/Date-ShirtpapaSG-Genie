@@ -107,7 +107,7 @@ S.povApproach = (() => { const s = scene("povApproach", "#03071e", "#14213d"), s
   s.B = el("g", {}, st); xBg(s.B, "#48cae4"); s.Bm = el("g", {transform: SHORT ? "translate(810 470) scale(.8) translate(-777 -520)" : ""}, s.B); g19Map(s.Bm, M, {land: "#95d5b2", sea: "#48cae4"}); s.dash = el("path", {fill: "none", stroke: "#e85d04", "stroke-width": 16, "stroke-linecap": "round", "stroke-dasharray": "2 28"}, s.Bm);
   s.gB = el("g", {}, s.Bm); k22Grain(s.gB, 22, 4); el("circle", {r: 46, fill: "#ffd60a", opacity: .5, filter: "url(#blur)"}, s.gB);
   s.tm = el("g", {}, s.B); el("rect", xA({x: -150, y: -70, width: 300, height: 140, rx: 30, fill: "#fffaf0", "stroke-width": 7}), s.tm); s.tmT = xT(s.tm, 0, 26, "0.0 s", 76, "#e85d04", {class: ""});
-  s.km = g19Label(s.Bm, "↔ about 49 km", INK, 60); s.lT = g19Label(s.Bm, "Tuas", INK, 34); s.lE = g19Label(s.Bm, "east tip", INK, 34);
+  s.km = g19Label(s.Bm, "↔ about 49 km", INK, 60); s.lT = g19Label(s.Bm, "Tuas", INK, SHORT ? 64 : 34); s.lE = g19Label(s.Bm, "east tip", INK, SHORT ? 64 : 34);
   s.run = t => { const a = (w, f) => xW("j5", w, f), sg = xSeg("j5"), t0 = SC.povApproach.t0, tB = a("that's", .5) - .1;
     xVis(s.A, t < tB); xVis(s.B, t >= tB);
     const k = ease(ramp(t, t0, tB)); tf(s.limb, `translate(810 ${lerp(3880, 3330, k)})`); set(s.air, "stroke-width", lerp(40, 120, k));
@@ -134,7 +134,7 @@ S.povEntry = (() => { const s = scene("povEntry", "#0d1b4a", "#1d3e7a"), st = xW
   s.grain = el("g", {}, s.rig); k22Grain(s.grain, 60, 3);
   s.rubs = [-1, 1].map(k => el("path", {d: `M70 ${k * 95} Q-40 ${k * 150} -380 ${k * 150}`, stroke: "#ffd166", "stroke-width": 12, fill: "none", opacity: 0, "stroke-linecap": "round", "stroke-dasharray": "44 30"}, s.rig));
   s.vA = p22Vig(s.A, xYou, .4); s.tag = p22Tag(st);
-  s.row = el("g", {}, st); s.items = [["squashed air", "#3a86ff", "squashed"], ["hot air", "#e85d04", "heats"], ["glowing air", "#f4a261", "glows"]].map(([n, c, w]) => { const g = chip(s.row, n, c, {fs: 40}); g.w = w; return g; });
+  s.row = el("g", {}, st); s.items = [["squashed air", "#3a86ff", "squashed"], ["hot air", "#e85d04", "heats"], ["glowing air", "#f4a261", "glows"]].map(([n, c, w]) => { const g = chip(s.row, n, c, {fs: SHORT ? 56 : 40}); g.w = w; return g; });
   s.arr = [0, 1].map(() => { const o = el("g", {}, s.row); const ar = p22Arrow(o); if (SHORT) tf(ar, "rotate(90)"); return o; });
   s.run = t => { const t0 = SC.povEntry.t0, b = (w, f) => xW("j7", w, f), tq = b("squashed", .45) - .1, tg = b("glows", .9);
     const kz = ease(ramp(t, tq, tq + 1.4)), ro = 6 * ease(ramp(t, b("rubs", .5), b("rubs", .5) + 1.5)); tf(s.cam, `translate(810 470) rotate(${-ro}) scale(${lerp(.8, 1.45, kz)})`);
@@ -181,8 +181,8 @@ S.povStreak = (() => { const s = scene("povStreak", "#03071e", "#1b263b"), st = 
   s.sk = k22Streak(s.camA); s.mag = el("g", {}, s.camA); el("circle", xA({r: 190, fill: "#0d1b3d", "stroke-width": 10, stroke: "#fff"}), s.mag);
   const mc = xClip(s.mag, ["circle", {r: 185}]); el("ellipse", {cx: 70, cy: -30, rx: 260, ry: 110, fill: "#ff9f1c", opacity: .8, filter: "url(#blur)", transform: "rotate(-24)"}, mc);
   el("ellipse", {cx: 40, cy: -14, rx: 200, ry: 70, fill: "#ffd60a", opacity: .85, transform: "rotate(-24)"}, mc); s.mg = el("g", {transform: "translate(-80 30)"}, mc); k22Grain(s.mg, 16, 3);
-  el("path", xA({d: "M134 134 L250 250", "stroke-width": 26, stroke: "#fff"}), s.mag); s.mgL = g19Label(s.mag, "you", INK, 30, xYou);
-  s.rowA = xRows(s.A, "the streak", "glowing hot air", INK, "#e85d04", 56, 46); s.big = chip(s.A, "🔍 MUCH BIGGER THAN YOU", "#7b2cbf", {fs: 42});
+  el("path", xA({d: "M134 134 L250 250", "stroke-width": 26, stroke: "#fff"}), s.mag); s.mgL = g19Label(s.mag, "you", INK, SHORT ? 46 : 30, xYou);
+  s.rowA = xRows(s.A, "the streak", "glowing hot air", INK, "#e85d04", 56, 46); s.big = chip(s.A, "🔍 MUCH BIGGER THAN YOU", "#7b2cbf", {fs: SHORT ? 56 : 42});
   s.B = el("g", {}, st); xBg(s.B, xGrad([[0, "#0d1b3d"], [.5, "#2a4d8f"], [.85, "#5fa8d3"], [1, "#bde0fe"]])); k22Stars(s.B, 90, 102, -700, -900, 3300, 900);
   s.band = el("rect", {x: -700, y: GY - 120 * PX, width: 3300, height: 40 * PX, fill: "#ffd166", opacity: .14}, s.B);
   [0, 20, 40, 60, 80, 100, 120].forEach(h => { el("path", {d: `M-120 ${GY - h * PX} H-60`, stroke: "#e0fbfc", "stroke-width": 4}, s.B); xT(s.B, -20, GY - h * PX + (h ? 12 : -12), `${h} km`, 32, "#fff", {"text-anchor": "start"}); });   /* 12 Dec: "0 km" above the ground */
@@ -193,7 +193,7 @@ S.povStreak = (() => { const s = scene("povStreak", "#03071e", "#1b263b"), st = 
   s.run = t => { const t0 = SC.povStreak.t0, a = (w, f) => xW("j10", w, f), tB = a("about", .62) - .1;
     xVis(s.A, t < tB); xVis(s.B, t >= tB);
     const kA = ease(ramp(t, t0, tB)); tf(s.camA, `translate(${810 + 60 * kA} ${480 - 30 * kA}) scale(${1.25 - .3 * kA}) translate(-810 -480)`);
-    s.sk.set(860, 430, 154, 1500, 40, 1); tf(s.mag, `translate(860 430) scale(${Math.max(0, pop(t, a("isn't", .2) - .1))})`); tf(s.mgL, "translate(-80 -60)");
+    s.sk.set(860, 430, 154, 1500, 40, 1); tf(s.mag, `translate(860 430) scale(${(SHORT ? 1.25 : 1) * Math.max(0, pop(t, a("isn't", .2) - .1))})`); tf(s.mgL, "translate(-80 -60)");
     popAt(s.rowA, 400, 760, t, a("air", .55)); popAt(s.big, SHORT ? 810 : 1000, SHORT ? 880 : 760, t, a("bigger", .8));
     // B: to scale
     const yS = GY - 100 * PX, fe = SC.povStreak.t1; k22StreakRun(s.skB, t, tB + .1, 4.5, 1500, yS - 40, 600, yS + 25, 600, 14, 1.2);
