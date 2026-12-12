@@ -41,7 +41,7 @@ window.YOU_REACT = [["j1", "wind", 1.3, "surprised"], ["j1", "gas", 1.3, "cheer"
 S.povDive = (() => { const s = scene("povDive", "#48cae4", "#90e0ef"), st = xWhole(s), M = GEO21.EA;
   s.A = nG(st); s.cam = nG(s.A); g19Map(s.cam, M, {main: "china", mainCol: "#c7f9cc", land: "#d8f3dc", sea: "#4ea8de"});
   s.sg = g19Pin(s.cam, "#e63946", .8); tf(s.sg, `translate(${M.sg[0]} ${M.sg[1]})`); s.lsg = g19Label(s.cam, "Singapore", INK, 34); tf(s.lsg, `translate(${M.sg[0] - 30} ${M.sg[1] + 60})`);
-  s.lscs = xT(s.cam, M.scs[0], M.scs[1], "South China Sea", 40, "#fff");
+  s.lscs = xT(s.cam, M.scs[0], M.scs[1], "South China Sea", SHORT ? 52 : 40, "#fff");
   s.arr = [[1100, 170], [1230, 330], [1290, 500]].map(([x, y]) => { const a = vFat(s.cam, [[x, y], [x - 90, y + 80], [x - 190, y + 150]], 30, "#e0fbfc"); return a; });
   s.bud = nG(s.A); s.bb = ["basil", "pip", "momo"].map(w => xBud(s.bud, w, false));
   s.B = nG(st); xBg(s.B, xGrad([[0, "#ffffff"], [.3, "#90e0ef"], [1, "#023e8a"]], "radialGradient", {cx: .5, cy: .5, r: .7}));
@@ -100,11 +100,11 @@ S.povSurge = (() => { const s = scene("povSurge", "#8d99ae", "#cbd5e1"), st = xW
   s.A = nG(st); xBg(s.A, xGrad([[0, "#6c7a8d"], [.4, "#a9b6c5"], [1, "#cfd8e2"]])); s.cl = nG(s.A); [[0, 150, 900], [900, 90, 1100], [1700, 160, 800]].forEach(([x, y, w], i) => tf(g19Base(s.cl, w, "#94a3b5", 8 + i), `translate(${x} ${y})`));
   s.wav = pWaves(s.A, 420, 14); s.spr = pSpray(s.A, 40, 9); s.wnd = pWind(s.A, 22, 33); s.me = g19You(s.A);
   s.B = nG(st); s.cam = nG(s.B); g19Map(s.cam, M, {main: "china", mainCol: "#c7f9cc", land: "#d8f3dc", sea: "#4ea8de"}); el("path", {d: `M-700 ${M.eqY} H2600`, stroke: "#fff", "stroke-width": 4, "stroke-dasharray": "16 14", opacity: .8}, s.cam);
-  xT(s.cam, SHORT ? 1230 : 1500, M.eqY - 14, "Equator", 30, "#fff");
+  xT(s.cam, SHORT ? 1230 : 1500, M.eqY - 14, "Equator", SHORT ? 50 : 30, "#fff");
   s.cold = nG(s.cam); el("ellipse", {cx: M.china_c[0], cy: M.china_c[1], rx: 230, ry: 120, fill: "#4361ee", opacity: .28, filter: "url(#blur)"}, s.cold); emo(s.cold, M.china_c[0] - 60, M.china_c[1], 70, "❄️");
   s.fat = vFat(s.cam, M.surge, 52, "#90e0ef"); s.you = nG(s.cam); el("circle", {r: 24, fill: "none", stroke: xYou, "stroke-width": 9}, s.you); el("circle", {r: 10, fill: "#fff", "fill-opacity": .2, stroke: "#fff", "stroke-width": 3, "stroke-dasharray": "3 6"}, s.you);
-  s.pin = g19Pin(s.cam, "#e63946", .8); s.lC = g19Label(s.cam, "cold air from central China", "#3a0ca3", 36); s.lS = xT(s.cam, M.scs[0] + 150, M.scs[1] + 20, "South China Sea", 42, "#fff"); s.lSG = g19Label(s.cam, "Singapore", INK, 36);
-  s.card = povCard17(s.B, "MONSOON SURGE · 2-3 DAYS (MSS)"); s.days = [1, 2, 3].map(i => { const g = nG(s.cam); el("rect", xA({x: -46, y: -46, width: 92, height: 92, rx: 16, fill: "#fff", "stroke-width": 6}), g); xT(g, 0, 22, "DAY " + i, 26, INK, {class: ""}); return g; });
+  s.pin = g19Pin(s.cam, "#e63946", .8); s.lC = g19Label(s.cam, "cold air from central China", "#3a0ca3", 36); s.lS = xT(s.cam, M.scs[0] + 150, M.scs[1] + 20, "South China Sea", SHORT ? 54 : 42, "#fff"); s.lSG = g19Label(s.cam, "Singapore", INK, 36);
+  s.card = povCard17(s.B, "MONSOON SURGE · 2-3 DAYS (MSS)"); s.days = [1, 2, 3].map(i => { const g = nG(s.cam); el("rect", xA(SHORT ? {x: -66, y: -46, width: 132, height: 92, rx: 16, fill: "#fff", "stroke-width": 6} : {x: -46, y: -46, width: 92, height: 92, rx: 16, fill: "#fff", "stroke-width": 6}), g); xT(g, 0, SHORT ? 16 : 22, "DAY " + i, SHORT ? 42 : 26, INK, {class: ""}); return g; });
   s.tag = pTag(st);
   s.run = t => { const t0 = SC.povSurge.t0, j3 = xSeg("j3"), tB = j3 ? j3.t0 - .1 : t0 - 1, a = (w, f) => xW("j3", w, f);
     xVis(s.A, t < tB); xVis(s.B, t >= tB);

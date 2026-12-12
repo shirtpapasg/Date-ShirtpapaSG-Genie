@@ -113,12 +113,12 @@ function vClock(p, r = 120) { const g = nG(p); el("circle", xA({r, fill: "#fff",
 
 /* ---------- a school ruler standing up, zero at the bottom (y = 0), L cm tall, k px per cm; tall marks every 5 cm, numbers every 5 ---------- */
 function vRulerV(p, L = 30, k = 20, o = {}) { const g = nG(p); el("rect", xA({x: 0, y: -L * k - 24, width: o.w || 86, height: L * k + 40, rx: 8, fill: o.col || "#ffe8a3", "stroke-width": 5}), g);
-  for (let c = 0; c <= L; c++) { el("path", {d: `M0 ${-c * k} H${c % 5 === 0 ? 34 : c % 1 === 0 ? 20 : 12}`, stroke: INK, "stroke-width": c % 5 === 0 ? 4 : 2.5}, g); if (c % 5 === 0) xT(g, 58, -c * k + 9, String(c), o.fs || 26, INK, {class: ""}); }
-  xT(g, (o.w || 86) / 2, 46, "cm", 26, INK, {class: ""}); return g; }
+  for (let c = 0; c <= L; c++) { el("path", {d: `M0 ${-c * k} H${c % 5 === 0 ? 34 : c % 1 === 0 ? 20 : 12}`, stroke: INK, "stroke-width": c % 5 === 0 ? 4 : 2.5}, g); if (c % 5 === 0) xT(g, o.nx || 58, -c * k + (SHORT ? (o.fs || 26) * .35 : 9), String(c), o.fs || 26, INK, {class: ""}); }
+  xT(g, (o.w || 86) / 2, 46 + ((o.cf || 26) - 26) * .6, "cm", o.cf || 26, INK, {class: ""}); return g; }
 /* the rain gauge: a clear straight-sided plastic cup with a ruler taped to its side (zero at the cup's floor). k px per cm, H cm tall.
    g.fill(cm) sets the water height; the cup's floor is at y = 0. */
 function vGauge(p, H = 30, k = 20, w = 220, o = {}) { const g = nG(p);
-  g.ruler = vRulerV(g, H, k, {w: 70, fs: 22}); tf(g.ruler, `translate(${w / 2 + 6} 0)`);
+  g.ruler = vRulerV(g, H, k, SHORT ? {w: 120, fs: 50, nx: 80, cf: 44} : {w: 70, fs: 22}); tf(g.ruler, `translate(${w / 2 + 6} 0)`);
   const id = "vga" + (++xUid), cp = el("clipPath", {id}, xDefs()); el("rect", {x: -w / 2, y: -H * k - 20, width: w, height: H * k + 20}, cp);
   g.wat = el("rect", {x: -w / 2, y: 0, width: w, height: 0, fill: xGrad([[0, "#90e0ef", .85], [1, "#48cae4", .9]]), "clip-path": `url(#${id})`}, g);
   g.top = el("ellipse", {cx: 0, cy: 0, rx: w / 2 - 4, ry: 8, fill: "#caf0f8", stroke: "#48cae4", "stroke-width": 3}, g);
@@ -128,9 +128,9 @@ function vGauge(p, H = 30, k = 20, w = 220, o = {}) { const g = nG(p);
   g.fill = cm => { const h = Math.max(0, cm * k); set(g.wat, "y", -h); set(g.wat, "height", h); set(g.top, "cy", -h); op(g.top, cm > .05 ? 1 : 0); }; g.fill(0); return g; }
 
 /* ---------- a calendar page: month name on top, an icon and a line under it ---------- */
-function vCal(p, month, icon, line, col = "#e63946", w = 300) { const g = nG(p); el("rect", xA({x: -w / 2, y: -w * .6, width: w, height: w * 1.2, rx: 22, fill: "#fff", "stroke-width": 7}), g);
+function vCal(p, month, icon, line, col = "#e63946", w = 300, lf = .1) { const g = nG(p); el("rect", xA({x: -w / 2, y: -w * .6, width: w, height: w * 1.2, rx: 22, fill: "#fff", "stroke-width": 7}), g);
   el("rect", {x: -w / 2 + 4, y: -w * .6 + 4, width: w - 8, height: w * .3, rx: 18, fill: col}, g); el("rect", {x: -w / 2 + 4, y: -w * .6 + w * .16, width: w - 8, height: w * .14, fill: col}, g);
-  xT(g, 0, -w * .6 + w * .23, month, w * .18, "#fff"); g.ic = emo(g, 0, w * .08, w * .38, icon); if (line) xT(g, 0, w * .48, line, w * .1, INK, {class: ""}); return g; }
+  xT(g, 0, -w * .6 + w * .23, month, w * .18, "#fff"); g.ic = emo(g, 0, w * .08, w * .38, icon); if (line) xT(g, 0, w * .48, line, w * lf, INK, {class: ""}); return g; }
 
 /* ---------- Marina Barrage, side elevation (looking along the barrage): the reservoir on the left, the sea on the right, a crest gate (a hinged
    steel flap on top of the dam), the pump house with an outlet pipe into the sea. g.set(t, {gate: 0 up .. 1 down, res: reservoir level,

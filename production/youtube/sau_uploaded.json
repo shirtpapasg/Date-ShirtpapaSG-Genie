@@ -271,16 +271,6 @@
   "publishAt": "2026-12-12T08:00:00Z",
   "url": "https://www.youtube.com/watch?v=RHLu3bR74-4"
  },
- "sau-ep19": {
-  "videoId": "5q4KcznSyXk",
-  "publishAt": "2026-12-13T00:00:00Z",
-  "url": "https://www.youtube.com/watch?v=5q4KcznSyXk"
- },
- "sau-ep19-s1": {
-  "videoId": "Exw9PBXavag",
-  "publishAt": "2026-12-13T04:00:00Z",
-  "url": "https://www.youtube.com/watch?v=Exw9PBXavag"
- },
  "sau-ep19-s2": {
   "videoId": "mdmMxlrWXQI",
   "publishAt": "2026-12-13T08:00:00Z",
@@ -450,5 +440,15 @@
   "videoId": "lUNLKapvM3Y",
   "publishAt": "2026-12-20T08:00:00Z",
   "url": "https://www.youtube.com/watch?v=lUNLKapvM3Y"
+ },
+ "sau-ep19": {
+  "videoId": "vrzSiRythT4",
+  "publishAt": "2026-12-13T00:00:00Z",
+  "url": "https://www.youtube.com/watch?v=vrzSiRythT4"
+ },
+ "sau-ep19-s1": {
+  "videoId": "3sIDmtPko4Y",
+  "publishAt": "2026-12-13T04:00:00Z",
+  "url": "https://www.youtube.com/watch?v=3sIDmtPko4Y"
  }
 }

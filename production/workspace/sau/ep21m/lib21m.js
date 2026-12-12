@@ -18,9 +18,9 @@ const xFIT = {};   // EP19: filled in by scenes.js / pov.js (where each scene si
 const xWhole = s => { const g = el("g", {}, s.stage), f = xFIT[s.name] || (SHORT ? [810, 470, .62] : null); if (SHORT && f) tf(g, `translate(600 450) scale(${f[2]}) translate(${-f[0]} ${-f[1]})`); return g; };
 const xBg = (p, fill) => el("rect", {x: -700, y: -900, width: 3300, height: 3000, fill}, p);
 const xYou = "#FFC83A";
-function xYouTag(p, text) { const g = el("g", {}, p); const w = text.length * 21 + 80;
+function xYouTag(p, text) { const g = el("g", {}, p); const w = text.length * (SHORT ? 28 : 21) + 80;
   el("rect", {x: -w / 2, y: -36, width: w, height: 72, rx: 36, fill: xYou, stroke: INK, "stroke-width": 6, filter: "url(#sh)"}, g);
-  tx(g, {x: 0, y: 14, "text-anchor": "middle", "font-size": 40, "font-weight": 700, fill: INK}, text); return g; }
+  tx(g, {x: 0, y: 14, "text-anchor": "middle", "font-size": SHORT ? 54 : 40, "font-weight": 700, fill: INK}, text); return g; }
 function xWord(p, text, col = "#ffd60a", fs = 120) { const g = el("g", {}, p); tx(g, {x: 0, y: fs * .36, "text-anchor": "middle", "font-size": fs, "font-weight": 700, fill: col, class: "out", "stroke-width": fs * .24, "letter-spacing": 4}, text); return g; }
 const xWordRun = (g, x, y, t, a, d = 1.3, r = -6) => { const k = Math.max(0, pop(t, a, .3)); tf(g, `translate(${x} ${y}) rotate(${r}) scale(${k * (1 + .05 * Math.sin((t - a) * 18) * (1 - ramp(t, a, a + .6)))})`); op(g, on(t, a - .02, a + d, .15)); };
 function xTick(p, r = 34, col = "#06d6a0") { const g = el("g", {}, p), d = `M${-r} ${r * .1} L${-r * .3} ${r * .8} L${r} ${-r * .8}`;
@@ -38,12 +38,12 @@ function xCard(p, head, col, w = 960, h = 600) { const g = el("g", {}, p); el("r
 function xSil(p, col = "#4361ee") { const g = el("g", {}, p); el("circle", xA({cy: -250, r: 52, fill: col, "stroke-width": 5}), g);
   el("path", xA({d: "M-72 0 Q-82 -150 -42 -186 Q0 -200 42 -186 Q82 -150 72 0 Z", fill: col, "stroke-width": 5}), g); return g; }
 // two-row label: the thing's name above, what kind of thing below (rule 10: one kind of label per row)
-function xRows(p, a, b, ca = INK, cb = "#6d597a", fa = 54, fb = 44) { const g = el("g", {}, p); const w = Math.max(a.length * fa * .56, b.length * fb * .56) + 80;
+function xRows(p, a, b, ca = INK, cb = "#6d597a", fa = 54, fb = 44) { if (SHORT) { fa = Math.max(fa * 1.25, 58); fb = Math.max(fb * 1.25, 50); } const g = el("g", {}, p); const w = Math.max(a.length * fa * .56, b.length * fb * .56) + 80;
   el("rect", {x: -w / 2, y: -86, width: w, height: 172, rx: 26, fill: "#fff", stroke: INK, "stroke-width": 6, filter: "url(#sh)"}, g);
   tx(g, {x: 0, y: -16, "text-anchor": "middle", "font-size": fa, "font-weight": 700, fill: ca}, a); el("path", {d: `M${-w / 2 + 30} 8 H${w / 2 - 30}`, stroke: "#dee2e6", "stroke-width": 4}, g);
   tx(g, {x: 0, y: 60, "text-anchor": "middle", "font-size": fb, "font-weight": 700, fill: cb}, b); g.w = w; return g; }
 // a plain label: a thin line from the thing to its words (no arrowheads)
-function pLab(p, dx, dy, text, col = INK, fs = 40) { const g = el("g", {}, p); el("path", {d: `M0 0 L${dx} ${dy}`, stroke: "#fff", "stroke-width": 10, "stroke-linecap": "round"}, g);
+function pLab(p, dx, dy, text, col = INK, fs = 40) { if (SHORT) fs = Math.max(fs * 1.35, 54); const g = el("g", {}, p); el("path", {d: `M0 0 L${dx} ${dy}`, stroke: "#fff", "stroke-width": 10, "stroke-linecap": "round"}, g);
   el("path", {d: `M0 0 L${dx} ${dy}`, stroke: INK, "stroke-width": 4.5, "stroke-linecap": "round"}, g);
   const w = text.length * fs * .56 + 36; el("rect", {x: dx - w / 2, y: dy - fs * 1.1, width: w, height: fs * 1.25, rx: 14, fill: "#fff", stroke: INK, "stroke-width": 4}, g);
   tx(g, {x: dx, y: dy - fs * .25, "text-anchor": "middle", "font-size": fs, "font-weight": 700, fill: col}, text); return g; }
@@ -96,7 +96,7 @@ const pStar = (p, r, col) => el("path", {d: `M0 ${-r} Q${r * .16} ${-r * .16} ${
 function pShock(p) { const g = el("g", {}, p); g.c = [["#FFC83A", 0, 1], ["#FF8FB1", -.9, .75], ["#2EC4B6", -1.7, .55]].map(([c, dr, k]) => { const e = el("circle", {fill: "none", stroke: c}, g); e.dr = dr; e.k = k; return e; });
   g.at = (x, y, r, o, w = 26) => { op(g, o); g.c.forEach(e => { set(e, "cx", x); set(e, "cy", y); set(e, "r", Math.max(1, r + e.dr * w)); set(e, "stroke-width", w * e.k); }); }; return g; }
 const pLabRun = (g, x, y, t, a) => { tf(g, `translate(${x} ${y})`); op(g, ramp(t, a - .1, a + .25)); };
-const povCard17 = (p, text) => chip(p, text, "#1b1b3a", {fs: 36});
+const povCard17 = (p, text) => chip(p, text, "#1b1b3a", {fs: SHORT ? 48 : 36});
 const pCard = (c, t, a, b, y = 820) => { tf(c, `translate(810 ${y}) scale(${Math.max(0, pop(t, a))})`); op(c, on(t, a, b, .3)); };
 
 /* EP17 drawings reused: a water droplet and a raindrop */
@@ -249,7 +249,7 @@ function g19YouReact(t) { for (const [id, at, d, pose] of (window.YOU_REACT || [
 function g19Thermo(p, h = 360) { const g = el("g", {}, p);
   el("rect", xA({x: -26, y: -h, width: 52, height: h, rx: 26, fill: "#fff"}), g); el("circle", xA({cy: 18, r: 44, fill: "#e63946"}), g);
   g.col = el("rect", {x: -12, y: -h * .5, width: 24, height: h * .5 + 10, rx: 12, fill: "#e63946"}, g);
-  const zy = -h * .5; el("path", {d: `M26 ${zy} H62`, stroke: INK, "stroke-width": 6}, g); xT(g, 120, zy + 14, "0 °C", 40, INK);
+  const zy = -h * .5; el("path", {d: `M26 ${zy} H62`, stroke: INK, "stroke-width": 6}, g); xT(g, 120, zy + 14, "0 °C", SHORT ? 54 : 40, INK);
   for (let i = 1; i < 8; i++) el("path", {d: `M10 ${-h * i / 8} H26`, stroke: INK, "stroke-width": 3}, g);
   g.at = v => { const top = zy - (v / 40) * (h * .45); set(g.col, "y", top); set(g.col, "height", 10 - top); set(g.col, "fill", v < 0 ? "#4361ee" : "#e63946"); }; g.at(20); return g; }
 
@@ -258,7 +258,7 @@ function g19Pin(p, col = "#e63946", s = 1) { const g = el("g", {}, p), i = el("g
   el("path", {d: "M0 0 C-14 -26 -30 -40 -30 -62 A30 30 0 1 1 30 -62 C30 -40 14 -26 0 0 Z", fill: col, stroke: "#fff", "stroke-width": 6}, i);
   el("path", {d: "M0 0 C-14 -26 -30 -40 -30 -62 A30 30 0 1 1 30 -62 C30 -40 14 -26 0 0 Z", fill: "none", stroke: INK, "stroke-width": 2.5}, i); el("circle", {cy: -62, r: 11, fill: "#fff"}, i); return g; }
 const g19PinRun = (g, x, y, t, a, s = 1) => { const k = Math.max(0, pop(t, a, .4)); tf(g, `translate(${x} ${y - 50 * (1 - ramp(t, a, a + .3))}) scale(${s * k})`); op(g, ramp(t, a - .05, a + .1)); };
-function g19Label(p, text, col = INK, fs = 40, bg = "#fff") { const g = el("g", {}, p), w = text.length * fs * .56 + 40;
+function g19Label(p, text, col = INK, fs = 40, bg = "#fff") { if (SHORT) fs = Math.max(fs * 1.35, 54); const g = el("g", {}, p), w = text.length * fs * .56 + 40;
   el("rect", {x: -w / 2, y: -fs * .95, width: w, height: fs * 1.35, rx: fs * .4, fill: bg, stroke: INK, "stroke-width": 4, filter: "url(#sh)"}, g);
   tx(g, {x: 0, y: fs * .02, "text-anchor": "middle", "font-size": fs, "font-weight": 700, fill: col}, text); return g; }
 
