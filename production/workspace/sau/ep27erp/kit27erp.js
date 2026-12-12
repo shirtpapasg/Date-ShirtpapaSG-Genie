@@ -255,7 +255,7 @@ function kCarFront(p, col = "#f4a261", tag = "sticker", o = {}) { const g = nG(p
   return g; }
 // a big FASTag-style sticker (generic: no logo), and a big E-ZPass-style transponder (generic: no logo), for close-ups
 function kSticker(p) { const g = nG(p); el("rect", xA({x: -200, y: -120, width: 400, height: 240, rx: 20, fill: "#fff", "stroke-width": 7}), g); el("rect", {x: -170, y: -90, width: 170, height: 180, rx: 12, fill: "#2a9d8f"}, g);
-  el("path", {d: "M30 -70 H160 M30 -30 H160 M30 10 H130", stroke: "#adb5bd", "stroke-width": 14, "stroke-linecap": "round"}, g); g.coil = el("rect", {x: -150, y: -70, width: 130, height: 140, rx: 10, fill: "none", stroke: K27.copper, "stroke-width": 7}, g);
+  el("path", {d: "M30 -70 H160 M30 -30 H160 M30 10 H130", stroke: "#adb5bd", "stroke-width": 14, "stroke-linecap": "round"}, g); g.coil = el("path", {d: "M-108 -8 H-150 V-70 H-20 V70 H-150 V8 H-108", fill: "none", stroke: K27.copper, "stroke-width": 7, "stroke-linejoin": "round"}, g); el("rect", {x: -110, y: -16, width: 34, height: 32, rx: 4, fill: "#212529", stroke: INK, "stroke-width": 3}, g);   /* FIX 12 Dec 2026: the coil's two ends run into the chip */
   xT(g, 50, 80, "RFID tag", 34, "#495057", {class: ""}); return g; }
 function kTransponder(p) { const g = nG(p); el("rect", xA({x: -160, y: -90, width: 320, height: 180, rx: 36, fill: "#f8f9fa", "stroke-width": 7}), g); el("rect", {x: -120, y: -54, width: 240, height: 108, rx: 18, fill: "#dee2e6"}, g);
   g.led = el("circle", {cx: 110, cy: -56, r: 14, fill: "#38b000", stroke: INK, "stroke-width": 4}, g); xT(g, 0, 16, "transponder", 34, "#495057", {class: ""}); return g; }
@@ -272,7 +272,8 @@ function kGate(p) { const g = nG(p); el("rect", xA({x: -110, y: -380, width: 220
   g.light = el("circle", {cx: -60, cy: -300, r: 16, fill: "#adb5bd", stroke: INK, "stroke-width": 4}, g); return g; }
 // a contactless card cut open: a tiny chip and a loop antenna round the edge
 function kCardCut(p) { const g = nG(p); el("rect", xA({x: -260, y: -165, width: 520, height: 330, rx: 34, fill: "#e0fbfc", "stroke-width": 8}), g);
-  g.loop = el("rect", {x: -220, y: -125, width: 440, height: 250, rx: 22, fill: "none", stroke: K27.copper, "stroke-width": 10}, g); el("rect", {x: -200, y: -105, width: 400, height: 210, rx: 18, fill: "none", stroke: K27.copper, "stroke-width": 8}, g);
+  /* FIX 12 Dec 2026: the antenna's turns end in the chip (they were closed loops that never touched it) */
+  g.loop = el("g", {fill: "none", stroke: K27.copper, "stroke-width": 10, "stroke-linejoin": "round"}, g); el("path", {d: "M-150 -30 H-220 V-125 H220 V125 H-220 V10 H-150"}, g.loop); el("path", {d: "M-100 20 V105 H200 V-105 H-200 V-60 H-130 V-40", "stroke-width": 8}, g.loop);
   g.chip = nG(g, {transform: "translate(-120 -10)"}); el("rect", xA({x: -42, y: -34, width: 84, height: 68, rx: 10, fill: "#ffd166", "stroke-width": 5}), g.chip); el("path", {d: "M-42 0 H42 M0 -34 V34", stroke: "#bc6c25", "stroke-width": 4}, g.chip); return g; }
 // a calm cat lying down (side view, facing right) with a vet's hand-held scanner above it
 function kCat(p) { const g = nG(p); el("path", xA({d: "M-200 0 Q-230 -90 -150 -120 Q-40 -150 80 -120 Q140 -110 150 -60 L170 0 Z", fill: "#f4a261", "stroke-width": 7}), g);
@@ -284,7 +285,7 @@ function kScanner(p) { const g = nG(p); el("rect", xA({x: -24, y: 0, width: 48, 
   g.scr = nG(g); el("rect", {x: -100, y: -124, width: 200, height: 76, rx: 10, fill: "#0b3d2e"}, g.scr); g.txt = tx(g.scr, {x: 0, y: -74, "text-anchor": "middle", "font-size": 30, "font-weight": 700, fill: "#5ef2c2"}, ""); return g; }
 // the microchip capsule (glass, the size of a grain of rice) beside a grain of rice, drawn big
 function kCapsule(p) { const g = nG(p); el("rect", xA({x: -120, y: -36, width: 240, height: 72, rx: 36, fill: "#e0fbfc", "fill-opacity": .7, "stroke-width": 6}), g);
-  el("path", {d: "M-80 0 c10 -20 20 20 30 0 s20 -20 30 0 s20 20 30 0 s20 -20 30 0", fill: "none", stroke: K27.copper, "stroke-width": 7}, g); el("rect", {x: 50, y: -16, width: 40, height: 32, rx: 4, fill: "#495057"}, g);
+  el("path", {d: "M-80 0 c10 -20 20 20 30 0 s20 -20 30 0 s20 20 30 0 s20 -20 30 0 H52", fill: "none", stroke: K27.copper, "stroke-width": 7}, g);   /* FIX: the coil runs into the chip */ el("rect", {x: 50, y: -16, width: 40, height: 32, rx: 4, fill: "#495057"}, g);
   el("path", {d: "M-90 -20 H60", stroke: "#fff", "stroke-width": 8, opacity: .8, "stroke-linecap": "round"}, g); return g; }
 function kRice(p) { const g = nG(p); el("ellipse", xA({rx: 120, ry: 38, fill: "#fffcf2", "stroke-width": 6}), g); el("path", {d: "M-80 -10 Q0 -30 80 -10", stroke: "#e9ecef", "stroke-width": 8, fill: "none"}, g); return g; }
 // a green man (pedestrian crossing light) and a closed gadget with a crossed-out screwdriver

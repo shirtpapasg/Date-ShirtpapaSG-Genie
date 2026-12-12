@@ -104,7 +104,7 @@
    "id": "j7",
    "scene": "povAnswer",
    "soft": true,
-   "text": "It sends back a new radio message: its own number. Then the charge is paid, from a card in the unit, or from the family's account. Beep!",
+   "text": "It sends back a new radio message: its own number. Then the charge is paid, from a card in the unit, or from the family's account.",
    "sfx": [
     [
      "radio_whoosh",
@@ -132,9 +132,10 @@
     ],
     [
      "erp_beep",
-     "beep"
+     "end+0.25"
     ]
-   ]
+   ],
+   "hold": 0.6
   },
   {
    "id": "j9",

@@ -81,7 +81,7 @@ S.povRush = (() => { const s = scene("povRush", "#3d3b8e", "#f9a26c"), st = xWho
     // B: the antenna catches us and glows
     const ka = clamp((t - tB) / Math.max(.5, tc - tB)); s.inArc.at([810, 1100], [810, 380], ka, 1.2); op(s.inArc, t < tc + .1 ? 1 : 0);
     op(s.antGlow, .9 * on(t, tc, SC.povRush.t1 + 1, .3)); set(s.antM, "stroke", t > tc ? "#ffe066" : "#ced4da");
-    pLabRun(s.lAnt, 810 + 380, 330 + 30, t, a("antenna", .3)); popAt(s.lSR, 810, 860, t, a("metal", .3), .95); popAt(s.ex, 240, 160, t, a("antenna", .3));
+    pLabRun(s.lAnt, 810 + 380, 330 + 30, t, a("antenna", .3)); popAt(s.lSR, 810, SHORT ? 880 : 860, t, a("metal", .3), SHORT ? 1.4 : .95); popAt(s.ex, SHORT ? 810 : 240, SHORT ? 180 : 160, t, a("antenna", .3), SHORT ? 1.5 : 1);   /* FIX: Short text >= 36 px; the note sits below the antenna */
     const tm = a("metal", .3); eCam(s.camB, t, SHORT ? [[tB, 810, 480, 1.08], [tm - .3, 810, 470, 1.12], [tm + .5, 990, 420, 1.22], [SC.povRush.t1, 990, 410, 1.26]] : [[tB, 810, 480, 1.08], [tm - .3, 810, 470, 1.12], [tm + .5, 960, 400, 1.45], [SC.povRush.t1, 960, 390, 1.5]]); popAt(s.tag, 810, 70, t, t0 - .1); };
   return s; })();
 
@@ -96,8 +96,12 @@ S.povCircuit = (() => { const s = scene("povCircuit", "#081c15", "#1b4332"), st 
   s.B = nG(st); s.camB = nG(s.B); eBg(s.camB, "#e0fbfc", "#bde0fe"); el("rect", {x: -700, y: 940, width: 3300, height: 400, fill: K27.road}, s.camB);
   s.ghost = kCar(s.camB, "#e63946", {people: false}); tf(s.ghost, "translate(810 940) scale(2.6)"); op(s.ghost, .3);
   // the loop: out of the unit, along a wire to the battery's + terminal, through the battery, out of its - terminal, back to the unit
-  s.L = [[1270, 560], [1347, 560], [1347, 625], [1453, 625], [1453, 480], [1200, 480], [1200, 560], [1270, 560]];
-  s.wire = el("path", {d: "M" + s.L.map(p => p.join(" ")).join(" L"), fill: "none", stroke: INK, "stroke-width": 22, "stroke-linejoin": "round"}, s.camB); s.wire2 = el("path", {d: "M" + s.L.map(p => p.join(" ")).join(" L"), fill: "none", stroke: K27.copper, "stroke-width": 11, "stroke-linejoin": "round"}, s.camB);
+  // FIX 12 Dec 2026 (teacher): no wire across the battery top (that was a short circuit). Two wires only: + terminal -> unit (right side),
+  // unit (top) -> - terminal. The current (conventional) leaves +, goes through the wire and the unit, and comes back into -; the dots are
+  // hidden inside the unit and inside the battery (the path through them is not drawn).
+  const WIRES = "M1347 626 V560 H1270 M1200 520 V480 H1453 V626";
+  s.L = [[1347, 626, 1], [1347, 560, 1], [1270, 560, 0], [1200, 560, 0], [1200, 520, 1], [1200, 480, 1], [1453, 480, 1], [1453, 626, 0], [1453, 700, 0], [1347, 700, 0], [1347, 626, 0]];
+  s.wire = el("path", {d: WIRES, fill: "none", stroke: INK, "stroke-width": 22, "stroke-linejoin": "round"}, s.camB); s.wire2 = el("path", {d: WIRES, fill: "none", stroke: K27.copper, "stroke-width": 11, "stroke-linejoin": "round"}, s.camB);
   s.cur = []; for (let i = 0; i < 14; i++) s.cur.push(el("circle", {r: 9, fill: "#ffd60a", stroke: INK, "stroke-width": 2.5}, s.camB));
   s.batB = kCarBattery(s.camB, .6); tf(s.batB, "translate(1400 765)");
   s.unB = nG(s.camB, {transform: "translate(1200 560)"}); el("rect", xA({x: -70, y: -40, width: 140, height: 80, rx: 12, fill: "#212529", "stroke-width": 6}), s.unB); s.ledB = el("circle", {cx: 40, cy: 0, r: 13, fill: "#6c757d"}, s.unB);
@@ -113,10 +117,10 @@ S.povCircuit = (() => { const s = scene("povCircuit", "#081c15", "#1b4332"), st 
     // B: the cut-away: the loop lights up, current all the way round
     eCam(s.camB, t, [[tB, 1300, 620, 1.75], [a("answer", .2), 1300, 610, 1.9], [SC.povCircuit.t1, 1050, 640, 1.2]]);
     const Ls = []; let tot = 0; for (let i = 0; i < s.L.length - 1; i++) { const d = Math.hypot(s.L[i + 1][0] - s.L[i][0], s.L[i + 1][1] - s.L[i][1]); Ls.push(d); tot += d; }
-    s.cur.forEach((c, j) => { let u = (((t - tB) * 150 + j * tot / 14) % tot + tot) % tot, i = 0; while (u > Ls[i]) { u -= Ls[i]; i++; } const p = s.L[i], q = s.L[i + 1]; tf(c, `translate(${lerp(p[0], q[0], u / Ls[i])} ${lerp(p[1], q[1], u / Ls[i])})`); op(c, ramp(t, tB + .2, tB + .5)); });
+    s.cur.forEach((c, j) => { let u = (((t - tB) * 150 + j * tot / 14) % tot + tot) % tot, i = 0; while (u > Ls[i]) { u -= Ls[i]; i++; } const p = s.L[i], q = s.L[i + 1]; tf(c, `translate(${lerp(p[0], q[0], u / Ls[i])} ${lerp(p[1], q[1], u / Ls[i])})`); op(c, p[2] ? ramp(t, tB + .2, tB + .5) : 0); });
     set(s.wire2, "stroke", t > tB + .3 ? "#ffd166" : K27.copper);
     popAt(s.lSrc, 1185, 818, t, a("battery", .4), 1); popAt(s.lBat, 1185, 768, t, a("car's", .4), 1); popAt(s.lCC, 810, 120, t, tB + .3); popAt(s.lUn, 1200, 650, t, tB + .2); popAt(s.lWire, 1530, 545, t, tB + .4);
-    set(s.ledB, "fill", t > a("answer", .4) ? "#38b000" : "#6c757d"); popAt(s.tag, 810, 70, t, t0 - .1); op(s.tag, t < tB ? 1 : 0); };
+    const tL = a("now", .3); set(s.ledB, "fill", t > tL ? "#38b000" : "#6c757d"); tf(s.ledB, `translate(40 0) scale(${t > tL ? 1 + .25 * Math.max(0, Math.sin((t - tL) * 6)) : 1}) translate(-40 0)`);   /* FIX: the light turns green on "Now" (it was on "answer", after the cut) */ popAt(s.tag, 810, 70, t, t0 - .1); op(s.tag, t < tB ? 1 : 0); };
   return s; })();
 
 /* ======================================================================================================================
@@ -127,17 +131,20 @@ S.povAnswer = (() => { const s = scene("povAnswer", "#3d3b8e", "#f9a26c"), st = 
   s.A = nG(st); s.camA = nG(s.A); kSky(s.camA, 1300); s.gan = kGantryF(s.camA, 1700, 700, 3); tf(s.gan, "translate(810 1180) scale(1)"); s.arc = kArc(s.camA, K27.ans, 120, ID); s.ok = xTick(s.camA, 60);
   s.B = nG(st); s.camB = nG(s.B); eBg(s.camB, "#e0fbfc", "#bde0fe"); s.un = kUnitBig(s.camB); tf(s.un, "translate(700 520) scale(1.4)"); s.coin = kCoin(s.camB, 60); s.lCard = g19Label(s.camB, "a card in the unit", INK, 46);
   s.acct = kAccount(s.camB); s.lAcc = g19Label(s.camB, "the family's account", INK, 46); s.orC = xT(s.camB, 0, 0, "or", 70, "#6c757d", {class: ""}); s.beep = eBeep(s.B); s.paid = chip(s.B, "paid ✓", "#2d6a4f", {fs: 56});
+  // FIX 12 Dec 2026: the unit's screen shows the payment on "paid" (a coin and a tick, no amount: rule 4)
+  s.scrPay = nG(s.un.scr); s.scrCoin = kCoin(s.scrPay, 42); tf(s.scrCoin, "translate(-50 0)"); s.scrTick = xTick(s.scrPay, 30); tf(s.scrTick, "translate(55 0)");
   s.tag = pTag(st);
-  s.run = t => { const id = "j7", a = (w, f) => xW(id, w, f), t0 = SC.povAnswer.t0, tB = a("then", .4) - .1, tbp = a("beep", .2);
+  s.run = t => { const id = "j7", a = (w, f) => xW(id, w, f), t0 = SC.povAnswer.t0, tB = a("then", .4) - .1, j7s = xSeg(id), tbp = j7s ? j7s.t1 + .25 : a("account", .9);   // FIX 12 Dec 2026: no spoken "Beep!": the BEEP and erp_beep 0.25 s after the line
     xVis(s.A, t < tB); xVis(s.B, t >= tB);
     // A: the arc rides up to the antenna (the first ~2 s silent, then "its own number")
     const AP = [810 - 60, 1180 - 700 + 76], k = ease(clamp((t - t0) / Math.max(1, a("number", .6) - t0))); s.arc.at([810, 1060], AP, k, lerp(1.4, .7, k)); op(s.arc, k < 1 ? 1 : 0);
     eCam(s.camA, t, [[t0, 810, 620, 1], [a("number", .6), 520, 520, 1.15]]); popAt(s.ok, AP[0] + 160, AP[1] - 60, t, a("number", .6) + .1);
     // B: paid from the card, or from the account; BEEP!
-    const tc = a("card", .4); tf(s.coin, `translate(${(SHORT ? 810 : 700) + 170 * 1.4} ${lerp(SHORT ? 140 : 330, SHORT ? -60 : 120, ease(ramp(t, tc, tc + 1)))}) scale(${Math.max(0, pop(t, tc))})`); op(s.coin, 1 - ramp(t, tc + 1, tc + 1.4));
+    const tpd = a("paid", .3); tf(s.scrCoin, `translate(-50 ${-6 * Math.abs(Math.sin((t - tpd) * 4))}) scale(${Math.max(0, pop(t, tpd))})`); tf(s.scrTick, `translate(55 0) scale(${Math.max(0, pop(t, tpd + .35))})`);
+    const tc = a("card", .4); tf(s.coin, `translate(${(SHORT ? 810 : 700) + 170 * 1.4} ${lerp(SHORT ? 140 : 330, SHORT ? 20 : 220, ease(ramp(t, tc - .15, tc + .7)))}) scale(${Math.max(0, pop(t, tc - .15))})`); op(s.coin, 1 - ramp(t, tc + .9, tc + 1.3));   // FIX: the coin leaves the card slot on "card", below the tag
     popAt(s.lCard, SHORT ? 810 : 700, SHORT ? 600 : 830, t, tc); if (SHORT) tf(s.un, "translate(810 330) scale(1.4)"); const ta = a("account", .4); popAt(s.acct, SHORT ? 810 : 1450, SHORT ? 920 : 440, t, ta - .2, 1.1); op(s.acct.tick, ramp(t, ta, ta + .2)); popAt(s.lAcc, SHORT ? 810 : 1450, SHORT ? 1180 : 700, t, ta); popAt(s.orC, SHORT ? 810 : 1130, SHORT ? 720 : 470, t, a("or", .3));
     set(s.un.led, "fill", t > tbp ? "#5ef2c2" : "#38b000"); xWordRun(s.beep, SHORT ? 560 : 700, SHORT ? 880 : 200, t, tbp, SHORT ? 1.2 : 1.6); popAt(s.paid, SHORT ? 1070 : 700, SHORT ? 960 : 940, t, tbp + .1);
-    eCam(s.camB, t, SHORT ? [[tB, 810, 520, 1], [SC.povAnswer.t1, 810, 540, 1.08]] : [[tB, 810, 480, 1], [SC.povAnswer.t1, 900, 500, 1.1]]); popAt(s.tag, 810, SHORT && t > tB ? -50 : 70, t, t0 - .1); };
+    eCam(s.camB, t, SHORT ? [[tB, 810, 520, 1], [SC.povAnswer.t1, 810, 540, 1.08]] : [[tB, 810, 480, 1], [SC.povAnswer.t1, 900, 500, 1.1]]); popAt(s.tag, 810, SHORT && t > tB ? -50 : 70, t, t0 - .1); op(s.tag, t < tB ? 1 : 1 - ramp(t, tB, tB + .3)); };   // FIX: the tag leaves with the cut to the unit (it hid the coin)
   return s; })();
 
 /* ======================================================================================================================
@@ -150,7 +157,7 @@ S.povPass = (() => { const s = scene("povPass", "#3d3b8e", "#f9a26c"), st = xWho
     // a still camera: the car rolls on under the gantry (depth D) and away, at a steady speed; then the same moment again, slowly
     const zc = t < tR ? .1 + .11 * (t - t0) : .16 + .045 * (t - tR), tb = t < tR ? t0 + (D - .1) / .11 : tR + (D - .16) / .045;
     s.ch.run(t, 0, D, zc, t < tR ? 1e9 : tb, {slow: 2.2}); eCam(s.cam, t, t < tR ? [[t0, 810, 560, 1]] : [[tR, 810, 600, 1.1], [t1, 810, 600, 1.16]]);
-    tf(s.spd, `translate(300 230) scale(${.75 * Math.max(0, pop(t, t0 + .3))})`); tf(s.spd.ndl, `rotate(${10 + 2 * Math.sin(t * 3)})`); op(s.spd, t < tR - .1 ? 1 : 0);
+    tf(s.spd, `translate(300 230) scale(${.75 * Math.max(0, pop(t, t0 + .3))})`); tf(s.spd.ndl, `rotate(${10 + 4 * Math.sin(t * 3) + 2 * Math.sin(t * 7.3)})`); op(s.spd, t < tR - .1 ? 1 : 0);
     popAt(s.rep, 810, 120, t, tR + .05); op(s.rep, t > tR ? 1 : 0); const tcn = tb + .1; tf(s.coin, `translate(1180 ${520 - 80 * ramp(t, tcn, tcn + .9)}) scale(${Math.max(0, pop(t, tcn))})`); op(s.coin, (t > tR ? 1 : 0) * (1 - ramp(t, tcn + .9, tcn + 1.2)));
     xStampRun(s.no, 810, 880, t, a("gantry", .4) - .2); };
   return s; })();

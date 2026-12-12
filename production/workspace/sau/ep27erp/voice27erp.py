@@ -46,7 +46,8 @@ def heart(s):
             sf.write(f, x.astype(np.float32), SR)
         x, _ = sf.read(f); parts += [x, np.zeros(int(SR * gap))]
     x = np.concatenate(parts[:-1]); sp = x[np.abs(x) > 0.003]
-    return np.clip(x * (10 ** ((-21.7 + gain) / 20) / np.sqrt(np.mean(sp ** 2))), -0.98, 0.98)
+    x = np.clip(x * (10 ** ((-21.7 + gain) / 20) / np.sqrt(np.mean(sp ** 2))), -0.98, 0.98)
+    return np.concatenate([np.zeros(int(SR * s.get('lead', 0))), x])   # FIX 12 Dec 2026: "lead": quiet before the words (where a sound word was cut)
 def resample(x, sr, to):
     if sr == to: return x
     n = int(len(x) * to / sr); X = np.fft.rfft(x); Y = np.zeros(n // 2 + 1, complex); m = min(len(X), len(Y)); Y[:m] = X[:m]
@@ -74,7 +75,7 @@ KB = _KB()
 MOUTH = {}
 for s in spec['segments']:
     if s.get('silent'): continue
-    who = s.get('who', 'heart'); f = f"{out}/{s['id']}.wav"; meta = f"{out}/{s['id']}.txt"; key = who + '|' + str(s.get('soft')) + '|' + s['text']
+    who = s.get('who', 'heart'); f = f"{out}/{s['id']}.wav"; meta = f"{out}/{s['id']}.txt"; key = who + '|' + str(s.get('soft')) + '|' + s['text'] + ('|lead%s' % s['lead'] if s.get('lead') else '')
     if os.path.exists(f) and os.path.exists(meta) and open(meta).read() == key: x, _ = sf.read(f)
     else:
         x = heart(s) if who == 'heart' else buddy(who, s['text'])

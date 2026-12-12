@@ -70,6 +70,7 @@ for i, s in enumerate(spec["segments"]):
     for kd, at in s.get("sfx", []):     # EP19: a sound on a word of this segment ("boom", "boom#2", "boom+0.3")
         if isinstance(at, str):
             wd, off = (at.split("+") + ["0"])[:2]; wd, nth = (wd.split("#") + ["1"])[:2]
+            if wd == "end": SEGSFX.append((kd, t + d + float(off))); continue   # FIX 12 Dec 2026: "end+0.25" = 0.25 s after the line ends
             hits = [w["a"] for w in words if re.sub(r"[^a-z'\-]", "", w["t"].lower()) == wd]
             if len(hits) < int(nth): print("WARNING sound word not said:", s["id"], at); continue
             at = hits[int(nth) - 1] - .05 + float(off)
@@ -113,7 +114,7 @@ for s in segs:
     cur = []
     for w in capwords(s["words"]):
         cur.append(w)
-        if w["t"][-1] in ".,?!" or len(cur) >= 5: chunks.append(cur); cur = []
+        if w["t"][-1] in ".,?!" or len(cur) >= 5 or ("short" in spec.get("episode", "") and sum(len(x["t"]) + 1 for x in cur) >= 30): chunks.append(cur); cur = []   # FIX 12 Dec 2026: a Short's caption line stays inside the 1080 px frame
     if cur: chunks.append(cur)
 caps = []
 for i, c in enumerate(chunks):

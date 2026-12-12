@@ -15,8 +15,8 @@ H = os.path.dirname(os.path.abspath(__file__))
 SEG = [
   # ---- 0:00 COLD OPEN (silent): evening on a Singapore expressway, the family car glides under an ERP gantry: BEEP!
   {"id": "c0", "scene": "coldOpen", "silent": 3.4, "sfx": [["traffic@-6", 0.0], ["ep09_tick@-12", 0.5], ["ep09_tick@-12", 0.9], ["pass_by@-10", 1.9], ["erp_beep", 2.55]]},
-  {"id": "hook", "scene": "coldOpen", "text": "Beep! That car just paid to use this road, without stopping. No toll booth, no coins. So how? And the same trick works in India, the USA and Canada!",
-   "sfx": [["traffic@-10", 0.0], ["erp_beep@-4", "beep"], ["ep03_coin@-6", "paid"], ["ep03_stamp@-8", "booth"], ["ep03_coin@-8", "coins"], ["pop", "how"], ["ping", "india"], ["ping", "usa"], ["ping", "canada"]]},
+  {"id": "hook", "scene": "coldOpen", "lead": 0.85, "text": "That car just paid to use this road, without stopping. No toll booth, no coins. So how? And the same trick works in India, the USA and Canada!",
+   "sfx": [["traffic@-10", 0.0], ["erp_beep", 0.1], ["ep03_coin@-6", "paid"], ["ep03_stamp@-8", "booth"], ["ep03_coin@-8", "coins"], ["pop", "how"], ["ping", "india"], ["ping", "usa"], ["ping", "canada"]]},
   {"id": "basil1", "scene": "coldOpen", "who": "basil", "text": "Easy! A camera takes a photo of every car!", "sfx": [["jiggle@-6", 0.2], ["click", "photo"]]},
   # ---- LAST TIME'S ANSWER (EP26's Think-about-it), Basil's idea fixed first
   {"id": "answer", "scene": "answer", "text": "Not quite, Basil! The cameras are only the back-up. Last time, I asked: how does the gantry know? It sends out invisible radio waves. A small unit in the car picks them up and answers with its own number!",
@@ -34,8 +34,8 @@ SEG = [
   {"id": "j5", "scene": "povCircuit", "soft": True, "text": "Inside the unit, electric current flows through a closed circuit. The energy comes from the car's battery. Now the unit can answer!",
    "sfx": [["hum@-14", 0.0], ["cable_zip@-6", "current"], ["click", "closed"], ["power_up@-8", "battery"], ["ping", "answer"]]},
   {"id": "j6", "scene": "povAnswer", "silent": 1.8, "sfx": [["riser@-8", 0.0], ["radio_whoosh", 0.7]]},
-  {"id": "j7", "scene": "povAnswer", "soft": True, "text": "It sends back a new radio message: its own number. Then the charge is paid, from a card in the unit, or from the family's account. Beep!",
-   "sfx": [["radio_whoosh", "sends"], ["ep09_tick", "own"], ["ep09_tick", "number"], ["ep03_coin@-4", "paid"], ["ep03_slide@-6", "card"], ["ding@-6", "account"], ["erp_beep", "beep"]]},
+  {"id": "j7", "scene": "povAnswer", "soft": True, "text": "It sends back a new radio message: its own number. Then the charge is paid, from a card in the unit, or from the family's account.", "hold": 0.7,
+   "sfx": [["radio_whoosh", "sends"], ["ep09_tick", "own"], ["ep09_tick", "number"], ["ep03_coin@-4", "paid"], ["ep03_slide@-6", "card"], ["ding@-6", "account"], ["erp_beep", "end+0.25"]]},   # FIX 12 Dec 2026: no spoken "Beep!", the sound plays after the line
   {"id": "j8", "scene": "povPass", "silent": 1.6, "sfx": [["traffic@-8", 0.0], ["pass_by@-6", 0.3]]},
   {"id": "j9", "scene": "povPass", "soft": True, "text": "The car never slowed down. It was all over while it was still passing under the gantry!", "hold": 0.4,
    "sfx": [["traffic@-12", 0.0], ["radio_whoosh@-8", "over"], ["erp_beep@-6", "passing"], ["pass_by@-8", "gantry"]]},
@@ -116,7 +116,7 @@ SUB_S = dict(E["sub"])
 S1 = [{"id": "q1", "scene": "qcard", "text": "A car drives under a gantry without stopping, and still pays. How?", "new": True, "sfx": [["erp_beep@-6", "pays"], ["pop", "how"]]},
       ep("j0", silent=2.0, sfx=[["hum@-10", 0.0], ["cable_zip@-4", 0.2], ["zap", 0.8], ["sparkle@-6", 1.5]]),
       ep("j1", id="j1s", text="You're a tiny radio message, leaving the gantry's antenna.", new_cut=True, sfx=[["radio_whoosh", 0.0], ["radio_whoosh@-6", "leaving"]]),
-      ep("j3"), ep("j7"), ep("j9"), WATCH, NYK_S, SUB_S]
+      ep("j3"), ep("j7", hold=0.6), ep("j9"), WATCH, NYK_S, SUB_S]
 S2 = [{"id": "q2", "scene": "qcard", "text": "Do other countries have cars that pay without stopping?", "new": True, "sfx": [["ping", "countries"], ["pop", "stopping"]]},
       ep("in1", id="in1s", text="In India, cars, buses and trucks carry a FASTag sticker on the windscreen. At the toll plaza, a reader detects it, and the toll comes off the linked account, with barely a stop!", new_cut=True,
          sfx=[["ping", "india"], ["pop", "cars"], ["pop", "buses"], ["pop", "trucks"], ["ep03_press", "sticker"], ["radio_whoosh@-6", "reader"], ["erp_beep@-6", "detects"], ["ep03_coin@-6", "account"], ["whoosh", "barely"]]),

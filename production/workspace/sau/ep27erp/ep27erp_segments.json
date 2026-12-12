@@ -131,15 +131,16 @@
   {
    "id": "hook",
    "scene": "coldOpen",
-   "text": "Beep! That car just paid to use this road, without stopping. No toll booth, no coins. So how? And the same trick works in India, the USA and Canada!",
+   "lead": 0.85,
+   "text": "That car just paid to use this road, without stopping. No toll booth, no coins. So how? And the same trick works in India, the USA and Canada!",
    "sfx": [
     [
      "traffic@-10",
      0.0
     ],
     [
-     "erp_beep@-4",
-     "beep"
+     "erp_beep",
+     0.1
     ],
     [
      "ep03_coin@-6",
@@ -397,7 +398,8 @@
    "id": "j7",
    "scene": "povAnswer",
    "soft": true,
-   "text": "It sends back a new radio message: its own number. Then the charge is paid, from a card in the unit, or from the family's account. Beep!",
+   "text": "It sends back a new radio message: its own number. Then the charge is paid, from a card in the unit, or from the family's account.",
+   "hold": 0.7,
    "sfx": [
     [
      "radio_whoosh",
@@ -425,7 +427,7 @@
     ],
     [
      "erp_beep",
-     "beep"
+     "end+0.25"
     ]
    ]
   },

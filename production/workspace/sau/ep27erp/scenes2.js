@@ -81,7 +81,7 @@ S.worldUS = (() => { const s = scene("worldUS", "#48cae4", "#90e0ef"), st = xWho
    CLICK; chip "✓ just like ERP's back-up". */
 S.worldCA = (() => { const s = scene("worldCA", "#48cae4", "#90e0ef"), st = xWhole(s), M = GEO27.US, C = GEO27.CA;
   s.A = nG(st); s.camA = nG(s.A); g19Map(s.camA, M, {main: "canada", mainCol: "#ffd6d6", lines: "states"}); s.on = el("path", {d: M.ontario, fill: "#ffd166", stroke: INK, "stroke-width": 3}, s.camA);
-  el("path", {d: M.lakes, fill: "#48cae4", stroke: INK, "stroke-width": 2}, s.camA); s.lCA = g19Label(s.camA, "CANADA", INK, 60); s.pT = g19Pin(s.camA, "#e63946", 1); s.lT = g19Label(s.camA, "Toronto", INK, 44);
+  el("path", {d: M.lakes, fill: "#48cae4", stroke: INK, "stroke-width": 2}, s.camA); s.lCA = g19Label(s.A, "CANADA", INK, 60); s.pT = g19Pin(s.camA, "#e63946", 1); s.lT = g19Label(s.camA, "Toronto", INK, 44);
   s.B = nG(st); s.camB = nG(s.B); xBg(s.camB, "#b7e4c7"); el("path", {d: C.lakes, fill: "#48cae4", stroke: INK, "stroke-width": 4}, s.camB); el("path", {d: C.border, fill: "none", stroke: INK, "stroke-width": 3, "stroke-dasharray": "14 10", opacity: .5}, s.camB);
   s.pins = [[C.burl, "Burlington (QEW)", "#7209b7"], [C.brock, "Brock Road", "#7209b7"], [C.toronto, "Toronto", "#e63946"]].map(([p, n, c]) => { const g = nG(s.camB); g.p = g19Pin(g, c, 1); g.l = g19Label(g, n, INK, 40); tf(g.l, "translate(0 -110)"); g.xy = p; return g; });
   s.lOnt = g19Label(s.camB, "Lake Ontario", "#0077b6", 44, "#e0fbfc"); s.c407 = eNote(s.B, ["HIGHWAY 407 ETR · 108 km", "NO TOLL BOOTHS"], "#7209b7", 52);
@@ -90,7 +90,7 @@ S.worldCA = (() => { const s = scene("worldCA", "#48cae4", "#90e0ef"), st = xWho
   s.click = xWord(s.C, "CLICK", "#fff3b0", 70); s.like = eMark(s.C, xSeg("ca1") ? "just like ERP's back-up" : "just like Singapore's ERP", true, 50); s.lSn = g19Label(s.camC, "sensor", INK, 40); s.noT = g19Label(s.C, "no transponder", "#577590", 46);
   s.run = t => { const a = (w, f) => xW(pId("ca1", "ca1s"), w, f), t0 = SC.worldCA.t0, tB = a("has", .4) - .1, tC = a("sensors", .4) - .1, tN = a("no#2", .45) - .1;
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, t >= tC);
-    const [tx_, ty] = M.toronto; eCam(s.camA, t, [[t0, 810, 380, 1], [tB, tx_, ty + 60, 1.7]]); popAt(s.lCA, 760, 140, t, a("canada", .3)); g19PinRun(s.pT, tx_, ty, t, a("toronto", .3), .8); popAt(s.lT, tx_ + 20, ty - 100, t, a("toronto", .5), .7);
+    const [tx_, ty] = M.toronto; eCam(s.camA, t, [[t0, 810, 380, 1], [tB, tx_, ty + 60, 1.7]]); popAt(s.lCA, 810, 150, t, a("canada", .3)); g19PinRun(s.pT, tx_, ty, t, a("toronto", .3), .8); popAt(s.lT, tx_ + 20, ty - 100, t, a("toronto", .5), .7);
     eCam(s.camB, t, [[tB, 810, 520, 1], [tC, 810, 500, 1.1]]); s.pins.forEach((g, i) => { g19PinRun(g.p, 0, 0, t, tB + .2 + i * .25, 1); tf(g, `translate(${g.xy[0]} ${g.xy[1]})`); op(g.l, ramp(t, tB + .4 + i * .25, tB + .6 + i * .25)); });
     popAt(s.lOnt, 1180, 700, t, tB + .5); popAt(s.c407, SHORT ? 810 : 560, SHORT ? 960 : 840, t, a("booths", .3));
     // C: a car with a transponder, then one with none
@@ -100,7 +100,7 @@ S.worldCA = (() => { const s = scene("worldCA", "#48cae4", "#90e0ef"), st = xWho
     tf(s.wvC, `translate(${AP[0]} ${AP[1]})`); s.wvC.run(t, tr - .5, tr + .7, {dir: 100, spr: 60, R: 330, gap: .35}); popAt(s.lSn, AP[0] - 210, AP[1] - 60, t, a("sensors", .4));
     set(s.c1.tag.lastChild, "fill", xIn(t, tr, tr + 1.2) && Math.floor(t * 6) % 2 ? "#5ef2c2" : "#38b000"); popAt(s.noT, SHORT ? 810 : 1380, SHORT ? 1060 : 470, t, tN + .1); op(s.noT, t < a("just", .3) ? 1 : 0);
     const tph = a("photograph", .5), sc2 = lerp(.45, 1.05, k2); tf(s.glow, `translate(${810 - 230} ${lerp(820, 1100, k2) - 80 * sc2}) scale(${sc2})`); op(s.glow, .8 * on(t, tph, tph + 1.3, .35)); xWordRun(s.click, 1000, 700, t, tph, 1.1);
-    popAt(s.like, SHORT ? 810 : 1150, SHORT ? 1080 : 330, t, a("just", .4)); eCam(s.camC, t, [[tC, 810, 520, 1], [SC.worldCA.t1, 780, 600, 1.12]]); };
+    popAt(s.like, SHORT ? 810 : 1150, SHORT ? 560 : 330, t, a("just", .4));   /* FIX: in the Short the label sits under the gantry, clear of the car */ eCam(s.camC, t, [[tC, 810, 520, 1], [SC.worldCA.t1, 780, 600, 1.12]]); };
   return s; })();
 
 /* ======================================================================================================================
@@ -149,8 +149,10 @@ S.recap = (() => { const s = scene("recap", "#caffbf", "#9bf6ff"), st = xWhole(s
   s.A = nG(st); eBg(s.A, "#caffbf", "#9bf6ff"); s.tA = xT(s.A, 0, 0, "📚 Textbook links!", 110, "#3a0ca3", {class: ""}); s.bk = nG(s.A); el("rect", xA({x: -150, y: -110, width: 300, height: 220, rx: 18, fill: "#f4a261", "stroke-width": 7}), s.bk); el("rect", {x: -150, y: -110, width: 34, height: 220, fill: "#000", opacity: .2}, s.bk); xT(s.bk, 16, 22, "P5 · P6", 60, "#fff");
   s.B = nG(st); s.camB = nG(s.B); eBg(s.camB, "#a2d2ff", "#6fa8dc"); s.cB = chip(s.B, "PRIMARY 5", "#3a86ff", {fs: 52});
   s.bat = kCarBattery(s.camB, 1.1); tf(s.bat, "translate(420 820)"); s.un = kUnitBig(s.camB); tf(s.un, "translate(1200 420) scale(.7)");
-  const loop = "M300 565 V260 H1020 M1380 420 H1560 V700 H540 V565"; s.wire = el("path", {d: loop, fill: "none", stroke: INK, "stroke-width": 26, "stroke-linejoin": "round"}, s.camB); s.wire2 = el("path", {d: loop, fill: "none", stroke: K27.copper, "stroke-width": 14, "stroke-linejoin": "round"}, s.camB);
-  s.cur = []; const P = [[300, 565], [300, 260], [1020, 260], [1380, 420], [1560, 420], [1560, 700], [540, 700], [540, 565]];
+  /* FIX 12 Dec 2026 (teacher): the top wire stopped short of the unit (an open circuit under "CLOSED CIRCUIT"). Now: + terminal -> wire ->
+     the unit's top; the unit's right side -> wire -> - terminal. The dots follow the wires (hidden inside the unit and the battery). */
+  const loop = "M323 565 V260 H1100 V318 M1380 420 H1560 V700 H517 V565"; s.wire = el("path", {d: loop, fill: "none", stroke: INK, "stroke-width": 26, "stroke-linejoin": "round"}, s.camB); s.wire2 = el("path", {d: loop, fill: "none", stroke: K27.copper, "stroke-width": 14, "stroke-linejoin": "round"}, s.camB);
+  s.cur = []; const P = [[323, 565, 1], [323, 260, 1], [1100, 260, 1], [1100, 318, 0], [1100, 420, 0], [1380, 420, 1], [1560, 420, 1], [1560, 700, 1], [517, 700, 1], [517, 565, 0], [517, 680, 0], [323, 680, 0], [323, 565, 0]];
   s.path = P; for (let i = 0; i < 14; i++) s.cur.push(el("circle", {r: 13, fill: "#ffd60a", stroke: INK, "stroke-width": 3}, s.camB));
   s.cc = eMark(s.B, "CLOSED CIRCUIT", true, 56); s.lW = g19Label(s.camB, "wire", INK, 40); s.lS = g19Label(s.camB, "energy source", "#e85d04", 40);
   s.C = nG(st); eBg(s.C, "#fffaf0", "#f1faee"); s.cC = chip(s.C, "PRIMARY 6", "#f4a261", {fs: 52}); const X = [290, 830, 1310], col = ["#e85d04", "#0077b6", "#7209b7"];
@@ -160,17 +162,20 @@ S.recap = (() => { const s = scene("recap", "#caffbf", "#9bf6ff"), st = xWhole(s
   s.ar = [0, 1].map(i => { const q = arrowG(s.C, "#adb5bd"); return q; }); s.rowL = [xT(s.C, 0, 0, "THINGS", 34, "#6c757d", {class: "", "letter-spacing": 4}), xT(s.C, 0, 0, "ENERGY", 34, "#6c757d", {class: "", "letter-spacing": 4})];
   s.run = t => { const a = (w, f) => xW("tb", w, f), t0 = SC.recap.t0, T1 = a("in", .2) - .1, T2 = a("in#3", .5) - .1;
     xVis(s.A, t < T1); xVis(s.B, xIn(t, T1, T2)); xVis(s.C, t >= T2);
-    popAt(s.tA, 810, 300, t, t0 - .1); popAt(s.bk, 810, 640, t, t0 + .3);
+    popAt(s.tA, 810, 300, t, t0 - .65); popAt(s.bk, 810, 640, t, t0 - .35); tf(s.bk, s.bk.getAttribute("transform") + ` rotate(${3 * Math.sin(t * 2)})`);   /* FIX: on screen as the scene lands (no empty frame), the book rocks */
     popAt(s.cB, 810, 90, t, T1 + .1); const tf_ = a("flows", .3), tcl = a("closed", .4); eCam(s.camB, t, [[T1, 930, 500, 1], [a("battery", .5), 900, 520, 1.08], [T2, 760, 540, 1.12]]);
     // the current goes round the loop (dots along the wire), starting on "flows"
-    const L = []; let tot = 0; for (let i = 0; i < s.path.length; i++) { const p = s.path[i], q = s.path[(i + 1) % s.path.length]; const d = Math.hypot(q[0] - p[0], q[1] - p[1]); L.push(d); tot += d; }
-    s.cur.forEach((c, j) => { let u = (((t - tf_) * 260 + j * tot / 14) % tot + tot) % tot, i = 0; while (u > L[i]) { u -= L[i]; i++; } const p = s.path[i], q = s.path[(i + 1) % s.path.length];
-      tf(c, `translate(${lerp(p[0], q[0], u / L[i])} ${lerp(p[1], q[1], u / L[i])})`); op(c, ramp(t, tf_, tf_ + .3)); });
+    const L = []; let tot = 0; for (let i = 0; i < s.path.length - 1; i++) { const p = s.path[i], q = s.path[i + 1]; const d = Math.hypot(q[0] - p[0], q[1] - p[1]); L.push(d); tot += d; }
+    s.cur.forEach((c, j) => { let u = (((t - tf_) * 260 + j * tot / 14) % tot + tot) % tot, i = 0; while (i < L.length - 1 && u > L[i]) { u -= L[i]; i++; } const p = s.path[i], q = s.path[i + 1];
+      tf(c, `translate(${lerp(p[0], q[0], u / L[i])} ${lerp(p[1], q[1], u / L[i])})`); op(c, p[2] ? ramp(t, tf_, tf_ + .3) : 0); });
     set(s.wire2, "stroke", t > tcl ? "#ffd166" : K27.copper); popAt(s.cc, 1150, 860, t, tcl + .3); popAt(s.lW, 640, 330, t, a("circuit", .4)); popAt(s.lS, 420, 960, t, a("source", .4));
     popAt(s.cC, 810, 90, t, T2 + .1);
     s.th.forEach((g, i) => popAt(g, X[i], 330, t, T2 + .3 + i * .2)); s.rowL.forEach((l, i) => popAt(l, 830, [175, 615][i], t, T2 + .5));
     const W = [a("chemical", .4), a("electrical", .4), a("sound", .4)]; s.en.forEach((c, i) => popAt(c, X[i], 700, t, W[i]));
-    s.ar.forEach((q, i) => { tf(q, `translate(${[597, 1093][i]} 700) scale(.3)`); op(q, ramp(t, W[i + 1] - .2, W[i + 1])); });
+    s.ar.forEach((q, i) => { tf(q, `translate(${[597, 1093][i] + 8 * Math.sin(t * 4 - i)} 700) scale(${.3 * (1 + .12 * Math.max(0, Math.sin(t * 4 - i)))})`); op(q, ramp(t, W[i + 1] - .2, W[i + 1])); });
+    /* FIX: the row never stands still: after the last word the energy forms light up in turn (chemical -> electrical -> sound), the things bob */
+    if (t > W[2] + .6) s.en.forEach((c, i) => { const ph = ((t - W[2] - .6) / .7) % 3, k = Math.max(0, 1 - Math.abs(ph - i)); tf(c, c.getAttribute("transform") + ` scale(${1 + .1 * k})`); });
+    s.th.forEach((g, i) => { if (t > T2 + 1) tf(g, g.getAttribute("transform") + ` translate(0 ${-6 * Math.abs(Math.sin(t * 2.2 + i * 1.1))})`); });
     if (s.th[2].bw) xWordRun(s.th[2].bw, -40, -130, t, W[2], 1.4); };
   return s; })();
 
@@ -193,7 +198,7 @@ S.try = (() => { const s = scene("try", "#fdf0d5", "#f6d7a7"), st = xWhole(s);
   s.capB = nG(s.B); el("circle", xA({r: 150, fill: "#fff", "stroke-width": 7}), s.capB); const cp = kCapsule(s.capB); tf(cp, "scale(.9)"); xT(s.capB, 0, 120, "only when asked", 30, INK, {class: ""});
   s.run = t => { const a = (w, f) => xW("try", w, f), t0 = SC.try.t0, tB = a("as", .5) - .1;
     if (xCUrun(s.cuP, "pip2", t)) { const p = (w, f) => xW("pip2", w, f); popAt(s.gm, 1080, 300, t, p("crossings", .35), .9); popAt(s.lGm, 1080, 560, t, p("crossings", .4));
-      popAt(s.gd, 1420, 330, t, p("gadget", .78), .9); popAt(s.lGd, 1420, 560, t, p("gadget", .8)); }
+      popAt(s.gd, 1420, 330, t, p("gadget", .78), .9); popAt(s.lGd, 1420, 640, t, p("gadget", .8));   /* FIX: stacked under the first label (they overlapped) */ }
     xVis(s.A, t < tB); xVis(s.B, t >= tB);
     eCam(s.camA, t, [[t0, 810, 520, 1], [a("everyone", .4) - .3, 810, 520, 1.02], [a("everyone", .4) + .7, 760, 600, 1.22], [tB, 800, 600, 1.25]]); tf(s.kid, "translate(1150 900) scale(.85)"); xBodyLife(s.kid, t); tf(s.kid.armN, "translate(10 -300) rotate(-70)"); tf(s.note, "translate(140 -330)");
     popAt(s.sign, 1150, 470, t, a("gantry", .5)); popAt(s.tryC, 810, 90, t, t0 - .1); pCard(s.cardA, t, a("indoors", .4), tB + .2, 830);
@@ -210,16 +215,17 @@ S.try = (() => { const s = scene("try", "#fdf0d5", "#f6d7a7"), st = xWhole(s);
    next time!". No answer is given (EP28). */
 S.think = (() => { const s = scene("think", "#3a0ca3", "#7209b7"), st = xWhole(s);
   s.cam = nG(st); s.L = xClip(s.cam, ["rect", {x: -700, y: -900, width: 1510, height: 3000}]); s.R = xClip(s.cam, ["rect", {x: 810, y: -900, width: 1700, height: 3000}]);
-  eBg(s.L, "#48cae4", "#caf0f8"); el("circle", {cx: 200, cy: 150, r: 90, fill: "#ffd60a", stroke: INK, "stroke-width": 6}, s.L); kCity(s.L, 760, "#e9c46a"); el("rect", {x: -700, y: 760, width: 1600, height: 600, fill: "#adb5bd"}, s.L);
+  eBg(s.L, "#48cae4", "#caf0f8"); const sunL = g19Sun(s.L, 80, {spots: 0, prom: 0}); tf(sunL, "translate(200 150)");   /* the shared textured Sun */ kCity(s.L, 760, "#e9c46a"); el("rect", {x: -700, y: 760, width: 1600, height: 600, fill: "#adb5bd"}, s.L);
   const xt = kXTree(s.L, 380); tf(xt, "translate(560 820)"); const pm = kPalm(s.L, 440); tf(pm, "translate(120 840)"); s.hot = chip(s.L, "☀️ HOT · Singapore", "#e85d04", {fs: 46});
   eBg(s.R, "#6c757d", "#adb5bd"); kCity(s.R, 760, "#495057"); el("rect", {x: 800, y: 760, width: 1200, height: 600, fill: "#f8f9fa"}, s.R); el("path", {d: "M800 760 Q1300 720 1900 770 L1900 800 H800 Z", fill: "#fff"}, s.R);
-  const bt = nG(s.R, {transform: "translate(1350 820)"}); el("path", xA({d: "M-10 0 V-300 M0 -200 L-80 -280 M0 -240 L70 -320 M-4 -120 L60 -170", fill: "none", stroke: "#6f4518", "stroke-width": 16}), bt);
+  /* FIX (teacher): New York's tree is a snowy, decorated evergreen fir (it was a bare brown stick tree) */
+  const bt = g19Fir(s.R, 470, {snow: true, deco: true, star: true, gifts: 2}); tf(bt, "translate(1370 840)");
   s.flakes = []; seed = 8; for (let i = 0; i < 40; i++) s.flakes.push({e: el("circle", {r: 5 + rnd() * 6, fill: "#fff"}, s.R), x: 820 + rnd() * 1000, v: 60 + rnd() * 80, p: rnd() * 1100});
   s.cold = chip(s.R, "❄️ COLD · New York", "#0077b6", {fs: 46}); s.mid = el("rect", {x: 800, y: -900, width: 20, height: 3000, fill: "#fff"}, s.cam);
   s.title = xT(st, 0, 0, "🤔 Think about it!", 96, "#ffe14d"); s.day = chip(st, "🎄 25 December", "#d62828", {fs: 50}); s.q = eQ(st, 260); s.ans = chip(st, "Answer next time!", "#f72585", {fs: 60});
   s.run = t => { const a = (w, f) => xW("think", w, f), t0 = SC.think.t0;
-    eCam(s.cam, t, [[t0, 810, 480, 1], [a("how", .4) - .3, 810, 490, 1.05], [a("how", .4) + .6, 810, 600, 1.3], [SC.think.t1, 810, 620, 1.34]]); popAt(s.title, 810, 90, t, t0 - .2); popAt(s.day, 810, 210, t, a("christmas", .3));
-    popAt(s.hot, 400, 380, t, a("hot", .3)); popAt(s.cold, 1260, 380, t, a("cold", .3)); op(s.L, 1); s.flakes.forEach(f => { const y = ((f.p + t * f.v) % 1100) - 60; tf(f.e, `translate(${f.x + 10 * Math.sin(t + f.p)} ${y})`); });
+    eCam(s.cam, t, [[t0, 810, 480, 1], [a("how", .4) - .3, 810, 490, 1.05], [a("how", .4) + .6, 810, 520, 1.12], [SC.think.t1, 810, 530, 1.15]]);   /* FIX: zoom capped at 1.15 (1.34 cropped the chips) */ popAt(s.title, 810, 90, t, t0 - .2); popAt(s.day, 810, 210, t, a("christmas", .3));
+    popAt(s.hot, 450, 380, t, a("hot", .3)); popAt(s.cold, 1160, 380, t, a("cold", .3));   /* FIX: the COLD chip stays clear of the KEY WORDS pills under the zoom */ op(s.L, 1); s.flakes.forEach(f => { const y = ((f.p + t * f.v) % 1100) - 60; tf(f.e, `translate(${f.x + 10 * Math.sin(t + f.p)} ${y})`); });
     eQRun(s.q, 810, 560, t, a("how", .4)); popAt(s.ans, 810, 900, t, a("answer", .7)); };
   return s; })();
 
@@ -237,7 +243,7 @@ S.close = (() => { const s = scene("close", "#3a0ca3", "#7209b7"), st = xWhole(s
     const tF = a("and", .4) - .1, tE = a("india", .3) - .25; xVis(s.all, t < tF || t >= tE); xVis(s.full, xIn(t, tF, tE));
     s.ch.run(t, (t - t0) * .7, .1 + (tb - t) * .2, .1, tb); tf(s.inner, "translate(1390 470) scale(.6) translate(-810 -600)"); s.chF.run(t, (t - t0) * .7, .1 + (tb - t) * .2, .1, tb); eCam(s.full, t, [[tF, 810, 600, 1], [tE, 810, 620, 1.1]]);
     eCam(s.all, t, [[t0, 810, 480, 1], [tF, 840, 480, 1.06], [tE, 810, 480, 1.02], [SC.close.t1, 810, 470, 1.1]]); popAt(s.rem, 480, 150, t, t0 - .1);
-    s.rows.forEach((g, i) => { tf(g, `translate(50 ${300 + i * 180})`); op(g, ramp(t, a(g.w, .3) - .15, a(g.w, .3) + .1)); }); };
+    s.rows.forEach((g, i) => { const tr = i ? a(g.w, .3) - .15 : Math.min(a(g.w, .3) - .15, t0 - .3); tf(g, `translate(${50 - 40 * (1 - ease(ramp(t, tr, tr + .3)))} ${300 + i * 180})`); op(g, ramp(t, tr, tr + .25)); }); };   /* FIX: the first row lands with the card */
   return s; })();
 
 /* Shorts: "Watch the full episode": soft rays, the gantry and a radio arc, the buddies, the episode card */

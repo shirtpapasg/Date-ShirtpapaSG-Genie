@@ -50,7 +50,7 @@ S.coldOpen = (() => { const s = scene("coldOpen", "#3d3b8e", "#f9a26c"), st = xW
   s.maps = [[GEO27.IN.india, "India"], [GEO27.US.usa, "USA"], [GEO27.US.canada, "Canada"]].map(([d, n]) => eShape(s.D, d, "#ffd166", 250, n));
   s.cuB = xCU(st, "basil", "#2ec4b6", "#cbf3f0", d => { const c = kCamBox(d, 4.2); tf(c, "translate(1230 40)"); s.cuMark = eMark(d, "A camera photographs every car", false, 40); tf(s.cuMark, "translate(1230 600)"); });
   s.run = t => { const a = (w, f) => xW("hook", w, f), t0 = SC.coldOpen.t0, c0 = xSeg("c0"), tb = c0 ? c0.t0 + 2.55 : t0 + 2.55;
-    const tB = a("beep", .02) - .05, tC = a("no", .45) - .1, tD = a("so", .6) - .1;
+    const hS = xSeg("hook"), tB = (hS ? hS.t0 : t0 + 3.9) + .05, tC = a("no", .45) - .1, tD = a("so", .6) - .1;
     const tA = tb - 1.25; xVis(s.A, xIn(t, tA, tB)); xVis(s.B, t < tA || xIn(t, tB, tC)); xVis(s.C, xIn(t, tC, tD)); xVis(s.D, t >= tD);
     // first, in the back seat: the gantry far ahead; then from just behind the car: it glides under the gantry at a steady speed (the BEEP at tb)
     s.ch.run(t, (t - t0) * .7, .1 + (tb - t) * .22, .1, tb); eCam(s.camA, t, [[tA, 810, 560, 1], [tb + .6, 810, 600, 1.08]]); pCard(s.cardA, t, tA + .1, tB, 960);
@@ -95,7 +95,9 @@ S.answer = (() => { const s = scene("answer", "#e9ecef", "#ced4da"), st = xWhole
   return s; })();
 
 /* the welcome board: a cut to a closer framing on "India" (no picture over 10 s) */
-(function () { const W0 = S.welcome.run; S.welcome.run = t => { W0(t); const c2 = cue("welcome", "india", .7) - .1, c3 = cue("welcome", "go", .5) - .1;
+(function () { const W0 = S.welcome.run; S.welcome.run = t => { W0(t);
+  /* FIX 12 Dec 2026: the board's first row lands with the board (no empty "TODAY YOU'LL LEARN" card) */
+  { const tb = cue("welcome", "today", .25) - .35, r = S.welcome.rows[0]; if (r) { const k = Math.max(0, pop(t, tb + .2)), tw = cue("welcome", r.cw, .5) - .1, bm = .06 * on(t, tw, tw + .5, .15); tf(r.g, `translate(${-60 * (1 - Math.min(1, k))} 0) translate(-450 -120) scale(${1 + bm}) translate(450 120)`); op(r.g, clamp(k)); } } const c2 = cue("welcome", "india", .7) - .1, c3 = cue("welcome", "go", .5) - .1;
   if (xIn(t, c2, c3)) { const b = S.welcome.board; tf(b, b.getAttribute("transform") + " translate(0 12) scale(1.16)"); } }; })();
 
 /* ======================================================================================================================
@@ -121,7 +123,9 @@ S.gantryOut = (() => { const s = scene("gantryOut", "#3d3b8e", "#f9a26c"), st = 
   s.D = nG(st); eBg(s.D, "#f1faee", "#d8e2dc"); s.rd = [0, 1].map(i => { const g = nG(s.D); el("rect", xA({x: -820, y: -70, width: 1640, height: 140, rx: 20, fill: K27.road, "stroke-width": 6}), g);
     el("path", {d: "M-800 0 H800", stroke: K27.lane, "stroke-width": 8, "stroke-dasharray": "50 40"}, g); tf(g, `translate(820 ${[380, 760][i]})`); return g; });
   s.mg = nG(s.D, {transform: "translate(900 380) scale(.36)"}); kGantryF(s.mg, 400, 260, 1);
-  s.cars = []; seed = 12; for (let i = 0; i < 12; i++) { const c = kMiniCar(s.D, ["#e63946", "#4361ee", "#2a9d8f", "#f4a261", "#9b5de5"][i % 5]); c.i = i; c.ph = rnd(); s.cars.push(c); }
+  // FIX 12 Dec 2026: a slip road joins the two roads (the drivers who switch take it; nobody slides across the grass), drawn under the roads
+  s.ramp = el("path", xA({d: "M355 440 L505 440 L705 700 L555 700 Z", fill: K27.road, "stroke-width": 6}), s.D); s.D.insertBefore(s.ramp, s.rd[0]);
+  s.cars = []; seed = 12; for (let i = 0; i < 9; i++) { const c = kMiniCar(s.D, ["#e63946", "#4361ee", "#2a9d8f", "#f4a261", "#9b5de5"][i % 5]); c.i = i; c.ph = rnd(); s.cars.push(c); }
   s.clk = kClock(s.D, 100); s.lRd = [g19Label(s.D, "road with ERP", INK, 36), g19Label(s.D, "another road", INK, 36)]; s.hi = chip(s.D, "busiest: charge higher", "#e85d04", {fs: 40});
   s.run = t => { const a = (w, f) => xW("cam", w, f), b = (w, f) => xW("why", w, f), t0 = SC.gantryOut.t0, tB = a("owner", .8) - .1, tC = b("why", .02) - .05, tD = b("at#2", .45) - .1;
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, xIn(t, tC, tD)); xVis(s.D, t >= tD);
@@ -139,9 +143,16 @@ S.gantryOut = (() => { const s = scene("gantryOut", "#3d3b8e", "#f9a26c"), st = 
     // D: two roads and a clock: jammed, then some cars move to the other road and to a later time; both flow
     const tm = b("some", .4), tf2 = b("keeps", .5), kM = ease(ramp(t, tm, tm + 1.4)); s.clk.set(8, 60 * kM * 1.5);
     tf(s.clk, `translate(1450 ${570}) scale(${.85 * Math.max(0, pop(t, tD))})`); popAt(s.lRd[0], 160, 270, t, tD + .2); popAt(s.lRd[1], 160, 650, t, tD + .3); popAt(s.hi, 900, 120, t, b("higher", .4)); op(s.hi, t < tm + 1 ? 1 : 0);
-    s.cars.forEach(c => { const move = c.i % 3 === 0, jam = 1 - ease(ramp(t, tm + .6, tf2)), sp = lerp(260, 50, jam);
-      const lane = move ? lerp(380, 760, ease(ramp(t, tm + c.ph * .6, tm + .8 + c.ph * .6))) : 380, base = move ? -200 + c.i * 140 : 120 + c.i * 70 * (1 - .55 * jam);
-      const x = ((base + (t - tD) * sp + c.ph * 300) % 1800 + 1800) % 1800 - 60; tf(c, `translate(${x} ${lane + 18}) scale(2)`); op(c, (move && t < tm - .2 && c.i % 2) ? 0 : 1); }); };
+    // FIX 12 Dec 2026: every car keeps its own place in its lane (one speed for all, so the gaps never close); at "some drivers" the three
+    // cars next to reach the slip road turn down it onto the other road; then both roads speed up. Distance = the speed integrated over time.
+    const spd = u => lerp(40, 240, ease(ramp(u, tm + .6, tf2))), Dist = u => { let d = 0; for (let v = tD; v < u; v += 1 / 30) d += spd(v) / 30; return d; };
+    const RL = 1840, xR = d => ((d % RL) + RL) % RL - 100, dNow = Dist(t), dM = Dist(tm), RX = 430, RLEN = Math.hypot(200, 380);
+    const order = s.cars.map(c => ({c, g: ((RX - xR(c.i * 204 + c.ph * 30 + dM)) % RL + RL) % RL})).sort((p, q) => p.g - q.g);
+    s.cars.forEach(c => { const b = c.i * 204 + c.ph * 30, mv = order.findIndex(o => o.c === c) < 3 && t > tm, gap = order.find(o => o.c === c).g, P = dNow - dM;
+      const fadeEnds = x => ramp(x, -70, 30) * (1 - ramp(x, 1610, 1710));   /* the cars come and go at the road's ends */
+      if (!mv || P < gap) { const x = xR(b + dNow); tf(c, `translate(${x} ${380 + 18}) scale(2)`); op(c, fadeEnds(x)); return; } op(c, 1);
+      const q = P - gap; if (q < RLEN) { const k = q / RLEN; tf(c, `translate(${lerp(RX, RX + 200, k)} ${lerp(380, 760, k) + 18}) rotate(${Math.atan2(380, 200) * 180 / Math.PI * .5}) scale(2)`); return; }
+      const x2 = xR(RX + 200 + 100 + q - RLEN); tf(c, `translate(${x2} ${760 + 18}) scale(2)`); op(c, fadeEnds(x2)); }); };
   return s; })();
 
 /* ======================================================================================================================
@@ -169,17 +180,20 @@ S.erp2 = (() => { const s = scene("erp2", "#4cc9f0", "#caf0f8"), st = xWhole(s);
   s.run = t => { const a = (w, f) => xW("erp2", w, f), t0 = SC.erp2.t0, sg = xSeg("erp2"), tA = sg ? sg.t0 - .1 : t0, tB = a("a", .45) - .1, tC = a("no", .9) - .1, tD = xW("erp2b", "by", .02) - .3;
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, xIn(t, tC, tD)); xVis(s.D, t >= tD);
     if (xCUrun(s.cuM, "momo1", t)) eQRun(s.qM, 1500, 120, t, xW("momo1", "always", .6));
-    tf(s.cal, `translate(560 480) rotate(${-4 + 2 * Math.sin(t)}) scale(${Math.max(0, pop(t, a("first", .3)))})`); popAt(s.erp2, 1230, 420, t, a("erp", .75)); popAt(s.sw, 1230, 620, t, a("switches", .7));
+    tf(s.cal, `translate(560 480) rotate(${-4 + 2 * Math.sin(t)}) scale(${Math.max(0, pop(t, tA + .05))})`); /* FIX: the calendar lands with the cut ("Not for long!" no longer shows an empty frame) */ popAt(s.erp2, 1230, 420, t, a("erp", .75)); popAt(s.sw, 1230, 620, t, a("switches", .7));
     // B: satellites, signal lines, the car passes the blue ovals, the new unit works out the charge
     const ks = a("satellites", .6), kc = a("car", .65); eCam(s.camB, t, [[tB, 810, 480, 1], [tC, 860, 520, 1.08]]);
     s.sats.forEach((q, i) => tf(q, `translate(${q.x + 10 * Math.sin(t * .7 + i)} ${q.y}) scale(${.55 * Math.max(0, pop(t, ks - .3 + i * .12))})`));
-    const cx = lerp(-200, 1500, clamp((t - tB) / Math.max(1, tC - tB))); tf(s.carB, `translate(${cx} 860) scale(.7)`); s.carB.spin(cx);
+    const tK = ks + 2.1, cx = t < tK ? lerp(-200, 170, ease(clamp((t - tB) / Math.max(.5, tK - tB)))) : lerp(170, 1500, clamp((t - tK) / Math.max(1, tC - tK)));   /* FIX: the car waits at the left while the SATELLITE key word is in the middle (it covered the car) */ tf(s.carB, `translate(${cx} 860) scale(.7)`); s.carB.spin(cx);
     s.lines.forEach((l, i) => { set(l, "d", `M${s.sats[i].x} ${s.sats[i].y + 30} L${cx + 118} ${860 - 105}`); op(l, .7 * ramp(t, ks, ks + .4)); });
     s.ovals.forEach((o, i) => tf(o, `translate(${300 + i * 560} 900)`)); popAt(s.nts, 810, 470, t, ks + .2); op(s.nts, t < kc ? 1 : 0); popAt(s.lW, cx + 120, 580, t, kc - .1); op(s.lW, on(t, kc - .1, a("works", .3)));
     const tw = a("works", .3); popAt(s.obu, 1150, 420, t, tw); op(s.obuG.msg, ramp(t, a("charge", .5), a("charge", .5) + .3));
     // C: the gantry fades away
     s.chC.run(t, (t - tC) * .7, lerp(.7, .35, clamp((t - tC) / 3)), .1, 1e9); op(s.chC.r.gan, 1 - ease(ramp(t, tC + .5, tC + 1.8))); eCam(s.camCC, t, [[tC, 810, 560, 1], [tD, 810, 520, 1.1]]); popAt(s.noG, 810, 120, t, tC + .2);
     // D: 99 of 100 vehicles light up
-    s.mini.forEach((c, i) => { const ti = tD + .3 + ((i * 37) % 100) / 100 * 2.6; op(c.led, i === 99 ? 0 : ramp(t, ti, ti + .15)); });
+    s.mini.forEach((c, i) => { const ti = tD + .3 + ((i * 37) % 100) / 100 * 2.6; op(c.led, i === 99 ? 0 : ramp(t, ti, ti + .15) * (.75 + .25 * Math.sin(t * 5 + i)));
+      /* FIX: the grid never stands still: each car hops as its new unit lights, then idles on the spot; the one without waits and fidgets */
+      const hp = i === 99 ? 3 * Math.abs(Math.sin(t * 2.4)) : 14 * Math.max(0, Math.sin(Math.PI * clamp((t - ti) / .35))) + 1.5 * Math.sin(t * 3 + i * .7);
+      tf(c, `translate(${330 + (i % 10) * 112 + 2 * Math.sin(t * 1.3 + i)} ${230 + Math.floor(i / 10) * 66 - hp}) scale(1.1)`); });
     popAt(s.pct, 810, 130, t, xW("erp2b", "ninety-nine", .6)); popAt(s.wait, 1340, 860, t, xW("erp2b", "need", .7)); };
   return s; })();
