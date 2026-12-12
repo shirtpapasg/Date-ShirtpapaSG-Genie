@@ -132,6 +132,6 @@ const SH_RIDE = () => [
   { t0: gapCut("r105", "r106"), kind: "TWO", subj: ["momo", "pip", "ke-bar"], scene: "ride", label: "TWO-SHOT: Momo and Pip in the cab, a small meter and bar going up and down between them; Momo: Ooh! Speed up, more energy. Slow down, less!", away: 1, render: (t) => shotMomoBar(t) + HUD(t) },
   { t0: gapCut("r106", "r107"), kind: "MED", subj: ["pip", "momo", "basil", "cab"], scene: "ride", label: "MEDIUM: the trio wave goodbye on the cab's dashboard; Pip: Um... phew! Time to go!", away: 1, render: (t) => shotWave(t) + HUD(t) },
   /* the POP! back (the kit; still framings, not a camera move): the riders burst out at full size on the platform */
-  TRX.shot("pop", TRS, MK("popmove"), { src: (t) => shotWave(t, { bare: 1 }), dst: shotBackSize, from: [860, 640] /* fix pass: off-centre, so no buddy passes over another's face in the burst */, scene: "ride", label: `INSERT: POP! back (${TRX.name(TRS)}): the trio burst out at full size on the platform` }),
+  TRX.shot("pop", TRS, MK("popmove"), { src: (t) => shotWave(t, { bare: 1 }), dst: shotBackSize, from: [660, 640] /* fix pass: off-centre, so no buddy passes over another's face in the burst */, scene: "ride", label: `INSERT: POP! back (${TRX.name(TRS)}): the trio burst out at full size on the platform` }),
   { t0: MK("popmove") + TRX.dur(TRS, "pop"), kind: "WIDE", subj: ["pip", "momo", "basil", "platform-back"], scene: "ride", label: "WIDE: back to size: the trio on the platform by the train", render: (t) => shotBackSize(t) + HUD(t) },
 ];
