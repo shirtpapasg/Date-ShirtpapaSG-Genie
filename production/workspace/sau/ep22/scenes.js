@@ -53,7 +53,7 @@ S.coldOpen = (() => { const s = scene("coldOpen", NIGHT1, NIGHT2), st = xWhole(s
     const kz = ease(ramp(t, tC + .1, tC + .9)); s.skC.set(lerp(1180, 980, kz), lerp(300, 380, kz), 160, lerp(700, 1300, kz), lerp(16, 40, kz), 1 - .6 * kz);
     tf(s.lens, `translate(980 400) scale(${Math.max(0, pop(t, tC + .5, .5))})`); tf(s.grC, `rotate(${(t - tC) * 20})`); popAt(s.lC, 980, 830, t, a("space", .55));
     // D: the speck beside a grain of sand (both about a millimetre), drawn much bigger than real life
-    tf(s.rul, "translate(360 640)"); popAt(s.gD, 560, 460, t, tD + .1); popAt(s.sD, 1070, 460, t, a("sand", .75)); popAt(s.lD[0], 560, 300, t, tD + .2); popAt(s.lD[1], 1070, 300, t, a("sand", .75) + .1); popAt(s.mag, 810, 120, t, tD + .4);
+    tf(s.rul, "translate(360 640)"); popAt(s.gD, 500, 460, t, tD + .1); popAt(s.sD, 1120, 460, t, a("grain", .3)); popAt(s.lD[0], 500, 300, t, tD + .2); popAt(s.lD[1], 1120, 300, t, a("grain", .3) + .1);   /* 12 Dec: on "grain", so the label is seen full size before the cut */ popAt(s.mag, 810, 120, t, tD + .4);
     // E: back on the mat, everyone looking up; "?"
     s.bE.run(t); cFamilyRun(s.fE, t, {point: 1e9, look: true, poses: ["thinking", "thinking", "surprised"]}); cQRun(s.qE, 1100, 260, t, tE + .2);
     // Basil's close-up: he leaps up with his spade (two swings, then down)
@@ -117,9 +117,9 @@ S.energy = (() => { const s = scene("energy", "#caf0f8", "#ade8f4"), st = xWhole
   { const g = s.pics[2]; el("rect", {x: -150, y: -60, width: 300, height: 120, fill: "#03071e", rx: 20}, g); const sk = k22Streak(g); sk.set(110, -10, 160, 240, 12, 1); }
   s.rows = [["moving dust", "kinetic energy", "#3a86ff", "moving"], ["hot air", "heat energy", "#e85d04", "heat"], ["glowing streak", "light energy", "#f4a261", "light"]].map(([a, b, c, w]) => { const g = xRows(s.A, a, b, INK, c, 50, 44); g.w = w; return g; });
   s.arr = [0, 1].map(() => { const g = el("g", {}, s.A); el("path", xA({d: "M-40 -18 H10 V-40 L50 0 L10 40 V18 H-40 Z", fill: "#ffd60a", "stroke-width": 6}), g); return g; });
-  s.run = t => { const a = (w, f) => xW("e1", w, f), t0 = SC.energy.t0; popAt(s.title, 810, 90, t, t0 + .05);
-    const X = [260, 810, 1360]; s.rows.forEach((g, i) => { const tw = i ? a(g.w, .4 + i * .2) : Math.min(a(g.w, .4), t0 + .45); popAt(s.pics[i], X[i], 260, t, tw - .25); popAt(g, X[i], 500, t, tw - .1); });
-    s.arr.forEach((g, i) => popAt(g, (X[i] + X[i + 1]) / 2, 460, t, a(s.rows[i + 1].w, .6) - .3)); };   /* 12 Dec: no blank board; clear of the key-word boxes */
+  s.run = t => { const a = (w, f) => xW("e1", w, f), t0 = SC.energy.t0; popAt(s.title, 810, 90, t, t0 - .55);
+    const X = [260, 810, 1360]; s.rows.forEach((g, i) => { const tw = i ? a(g.w, .4 + i * .2) : Math.min(a(g.w, .4), t0 - .2); popAt(s.pics[i], X[i], 260, t, tw - .25); popAt(g, X[i], 500, t, tw - .1); });
+    s.arr.forEach((g, i) => popAt(g, (X[i] + X[i + 1]) / 2, 460, t, a(s.rows[i + 1].w, .6) - .3)); };   /* 12 Dec: no blank board (title and first row pop during the cross-fade in); clear of the key-word boxes */
   return s; })();
 
 /* ======================================================================================================================

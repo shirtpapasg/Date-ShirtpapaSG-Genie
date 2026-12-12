@@ -197,7 +197,7 @@ S.think = (() => { const s = scene("think", "#3a0ca3", "#7209b7"), st = xWhole(s
   s.run = t => { const a = (w, f) => xW("think", w, f), t0 = SC.think.t0, tB = a("lakes", .25) - .1;
     xVis(s.A, t < tB); xVis(s.B, t >= tB); popAt(s.title, 810, 480, t, t0 - .2);
     s.snow.forEach(o => { const q = (t * .25 + o.p) % 1; tf(o.e, `translate(${o.x + 30 * Math.sin(t + o.p * 6)} ${-80 + q * 1150})`); });
-    popAt(s.lI, 1180, 360, t, a("ice", .45)); popAt(s.lW, 1180, 640, t, a("fish", .55) - .3);   /* 12 Dec: inside the frame when the camera moves in */
+    popAt(s.lI, 430, 400, t, a("ice", .45)); popAt(s.lW, 1180, 640, t, a("fish", .55) - .3);   /* 12 Dec: inside the frame when the camera moves in; "ice" clear of the KEY WORDS shelf */
     s.snB.forEach(o => { const q = (t * .2 + o.p) % 1; tf(o.e, `translate(${o.x + 30 * Math.sin(t + o.p * 6)} ${-80 + q * 1150})`); });
     { const k = .45 + .55 * ease(ramp(t, tB, tB + 7)); tf(s.lake.ice, `translate(0 440) scale(1 ${k.toFixed(3)}) translate(0 -440)`); }
     const fx = 500 + ((t - tB) * 90) % 700; tf(s.lake.fish, `translate(${fx} ${700 + 20 * Math.sin(t * 2)}) scale(${Math.max(0, pop(t, a("fish", .55) - .1))})`);
