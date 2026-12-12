@@ -90,7 +90,7 @@ const cabAt = (t) => cab606(t, { pos: RPOS(t), v: rideV(t), station: rideStation
 function shotCab(t, o = {}) { const base = cabAt(t); if (o.bare) return base;
   return base + stageCast("pip", 640, 1066, 300, t, { noreact: true, poses: [[0, "surprised"]], look: 2 }) + stageCast("momo", 920, 1064, 310, t, { noreact: true, poses: [[0, "cheer"]] })
     + stageCast("basil", 1220, 1062, 320, t, { flip: true, poses: [[0, "surprised"], [LA("r102") - .15, "sit"], [LB("r102") + .1, "cheer"]], look: -2 })
-    + TF(1690, 880, .6, meter606(t, { v: rideV(t) })) + sfxWord(t, RA() + .3, 420, 260, "WHOOSH!", { size: 80, d: 1.3, rot: -8 }) + say("r102", 1240, 300, t, { maxW: 480 }); }
+    + TF(1690, 880, .6, meter606(t, { v: rideV(t) })) + sfxWord(t, RA() + .3, 590, 335, "WHOOSH!", { size: 80, d: 1.3, rot: -8 }) /* fix pass 12 Dec: its slam-in frames inside the frame */ + say("r102", 1240, 300, t, { maxW: 480 }); }
 // 25 INSERT: the cab, no buddies: the speed meter big at the left, the KINETIC ENERGY bar big at the right, rising together
 function shotMeterBar(t) { const v = rideV(t);
   return cabAt(t) + TF(430, 860, .9, meter606(t, { v })) + TF(1560, 915, 1, keBar606(t, { v, h: 500, labc: "#fff" }))
