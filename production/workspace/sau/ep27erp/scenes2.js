@@ -66,8 +66,8 @@ S.worldUS = (() => { const s = scene("worldUS", "#48cae4", "#90e0ef"), st = xWho
     const tr = a("reads", .3), k = clamp((t - tC) / Math.max(1, a("twenty", .5) - tC)); tf(s.carC, `translate(810 ${lerp(820, 1100, k)}) scale(${lerp(.45, 1.05, k)})`);
     const AP = [810 + s.fr.antP[0], 760 + s.fr.antP[1]]; tf(s.wvC, `translate(${AP[0]} ${AP[1]})`); s.wvC.run(t, tr - .5, tr + .8, {dir: 90, spr: 60, R: 300, gap: .35}); popAt(s.lAnt, AP[0] - 210, AP[1] - 60, t, a("antenna", .4));
     set(s.carC.tag.lastChild, "fill", xIn(t, tr, tr + 1) && Math.floor(t * 6) % 2 ? "#5ef2c2" : "#38b000");
-    popAt(s.acct, SHORT ? 1250 : 1450, SHORT ? 250 : 330, t, a("account", .4), .8); op(s.acct.tick, ramp(t, a("account", .6), a("account", .6) + .2)); popAt(s.ez, 810, 120, t, a("twenty", .3));
-    eCam(s.camC, t, [[tC, 810, 520, 1], [tD, 810, 560, 1.12]]);
+    popAt(s.acct, SHORT ? 1250 : 1300, SHORT ? 250 : 330, t, a("account", .4), .8);   /* FIX: clear of the KEY WORDS shelf */ op(s.acct.tick, ramp(t, a("account", .6), a("account", .6) + .2)); popAt(s.ez, 810, SHORT ? 120 : 300, t, a("twenty", .3));   /* FIX: under the TOLL sign, not on it */
+    eCam(s.camC, t, [[tC, 810, 520, 1], [tD, 810, 500, 1.08]]);   /* FIX: the push-in keeps the TOLL sign inside the frame */
     // E: Manhattan and the zone at and below 60th Street
     eCam(s.camE, t, [[tE, 810, 480, .9], [tE + 3, 760, 540, 1.1]]); op(s.zone, .9 * ramp(t, tE + .4, tE + 1)); op(s.st60, ramp(t, tE + .3, tE + .6));
     tf(s.l60, `translate(${s.l60.p[0]} ${s.l60.p[1]})`); op(s.l60, ramp(t, tE + .6, tE + .9)); popAt(s.lMan, 560, 220, t, tE + .2); popAt(s.mta, 810, 900, t, b("busiest", .4)); };
@@ -219,14 +219,14 @@ S.think = (() => { const s = scene("think", "#3a0ca3", "#7209b7"), st = xWhole(s
   const xt = kXTree(s.L, 380); tf(xt, "translate(560 820)"); const pm = kPalm(s.L, 440); tf(pm, "translate(120 840)"); s.hot = chip(s.L, "☀️ HOT · Singapore", "#e85d04", {fs: 46});
   eBg(s.R, "#6c757d", "#adb5bd"); kCity(s.R, 760, "#495057"); el("rect", {x: 800, y: 760, width: 1200, height: 600, fill: "#f8f9fa"}, s.R); el("path", {d: "M800 760 Q1300 720 1900 770 L1900 800 H800 Z", fill: "#fff"}, s.R);
   /* FIX (teacher): New York's tree is a snowy, decorated evergreen fir (it was a bare brown stick tree) */
-  const bt = g19Fir(s.R, 470, {snow: true, deco: true, star: true, gifts: 2}); tf(bt, "translate(1370 840)");
+  const bt = g19Fir(s.R, 400, {snow: true, deco: true, star: true, gifts: 2}); tf(bt, "translate(1300 840)");   /* FIX: the star stays clear of the KEY WORDS shelf */
   s.flakes = []; seed = 8; for (let i = 0; i < 40; i++) s.flakes.push({e: el("circle", {r: 5 + rnd() * 6, fill: "#fff"}, s.R), x: 820 + rnd() * 1000, v: 60 + rnd() * 80, p: rnd() * 1100});
   s.cold = chip(s.R, "❄️ COLD · New York", "#0077b6", {fs: 46}); s.mid = el("rect", {x: 800, y: -900, width: 20, height: 3000, fill: "#fff"}, s.cam);
   s.title = xT(st, 0, 0, "🤔 Think about it!", 96, "#ffe14d"); s.day = chip(st, "🎄 25 December", "#d62828", {fs: 50}); s.q = eQ(st, 260); s.ans = chip(st, "Answer next time!", "#f72585", {fs: 60});
   s.run = t => { const a = (w, f) => xW("think", w, f), t0 = SC.think.t0;
     eCam(s.cam, t, [[t0, 810, 480, 1], [a("how", .4) - .3, 810, 490, 1.05], [a("how", .4) + .6, 810, 520, 1.12], [SC.think.t1, 810, 530, 1.15]]);   /* FIX: zoom capped at 1.15 (1.34 cropped the chips) */ popAt(s.title, 810, 90, t, t0 - .2); popAt(s.day, 810, 210, t, a("christmas", .3));
-    popAt(s.hot, 450, 380, t, a("hot", .3)); popAt(s.cold, 1160, 380, t, a("cold", .3));   /* FIX: the COLD chip stays clear of the KEY WORDS pills under the zoom */ op(s.L, 1); s.flakes.forEach(f => { const y = ((f.p + t * f.v) % 1100) - 60; tf(f.e, `translate(${f.x + 10 * Math.sin(t + f.p)} ${y})`); });
-    eQRun(s.q, 810, 560, t, a("how", .4)); popAt(s.ans, 810, 900, t, a("answer", .7)); };
+    popAt(s.hot, 450, 380, t, a("hot", .3)); popAt(s.cold, 1010, 380, t, a("cold", .3));   /* FIX: the COLD chip stays clear of the KEY WORDS pills under the zoom */ op(s.L, 1); s.flakes.forEach(f => { const y = ((f.p + t * f.v) % 1100) - 60; tf(f.e, `translate(${f.x + 10 * Math.sin(t + f.p)} ${y})`); });
+    eQRun(s.q, 810, 560, t, a("how", .4)); popAt(s.ans, 810, 800, t, a("answer", .7));   /* FIX: clear of the caption */ };
   return s; })();
 
 /* ======================================================================================================================
