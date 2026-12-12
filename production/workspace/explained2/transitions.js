@@ -80,7 +80,10 @@
     for (const [x, y] of SPOTS) { let d = 1e9; for (const f of F) { const dx = Math.max(f.l - (x + 230), (x - 230) - f.r, 0), dy = Math.max(f.t - (y + 120), (y - 120) - f.b, 0); d = Math.min(d, Math.hypot(dx, dy)); }
       for (const [ax, ay] of avoid) d = Math.min(d, Math.hypot(ax - x, ay - y) - 260); if (d > bs) { bs = d; best = [x, y]; } } return best; }
   TRX.wordSpot = wordSpot;
-  const word = (t, t0, at, txt, rot = -8) => sfxWord(t, t0, at[0], at[1], txt, { size: 104, d: .9, rot });
+  // keep the whole burst inside the frame even at its 1.8x slam-in (burst half-width ~ text*.6+60; height ~ .55 of it), with a 24 px margin
+  const word = (t, t0, at, txt, rot = -8) => { const tw0 = 104 * .62 * String(txt).length + 8, hw = 1.8 * (tw0 * .6 + 60) + 24, hh = Math.min(1.8 * .55 * (tw0 * .6 + 60) + 24, 520),
+    x = Math.min(1920 - hw, Math.max(hw, at[0])), y = Math.min(1080 - hh, Math.max(hh, at[1]));
+    return sfxWord(t, t0, x, y, txt, { size: 104, d: .9, rot }); };
 
   /* ---------------- the camera dive (camera move 2): the picture rushes into point T while T drifts to the middle ---------------- */
   const diveTF = (T, dv, zmax) => { const e = dv * dv * (3 - 2 * dv), s = 1 + (zmax - 1) * Math.pow(dv, 2.2), cx = lerp(T[0], 960, e), cy = lerp(T[1], 540, e); return { s, c: [cx, cy], tf: `translate(${n2(cx)} ${n2(cy)}) scale(${n2(s)}) translate(${n2(-T[0])} ${n2(-T[1])})` }; };
