@@ -327,3 +327,8 @@ S.subx = (() => { const s = scene("subx", "#0F6E8C", "#0F6E8C"), st = xWhole(s);
       const pose = t < tb + B - .3 ? "sit" : t < tb + B + .45 ? "pointing" : t < ce ? "sit" : t < ce + 1.4 ? "cheer" : t < ce + 1.9 ? "sit" : t < ce + 3.1 ? "waving" : "sit";
       const k = Math.max(0, pop(t, SC.subx.t0 - .35 + i * .08, .4)); xShow(b, X[i], FY - hop - (pose === "cheer" ? 24 * Math.abs(Math.sin((t - ce) * 6)) : 0), BH * k + .01, pose, t, {flip: i === 2}); }); };
   return s; })();
+
+/* FIX (teacher, 12 Dec 2026): every chip keeps 40 px or more from the frame edge. The engine parks the key-word shelf flush at x 1880 (the
+   pill outline reaches 1882); this nudges every parked pill 12 px further in (right edge 1868, outline 1870: a 50 px margin). It runs
+   just after the engine's own fonts-ready pass that measures the pills. */
+document.fonts.ready.then(() => Promise.resolve().then(() => { if (typeof KW !== "undefined") KW.forEach(K => { K.sw += 24; }); }));

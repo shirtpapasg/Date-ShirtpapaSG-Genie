@@ -512,3 +512,8 @@ S.subx = (() => { const s = scene("subx", "#0F6E8C", "#0F6E8C"), st = xWhole(s);
 /* where each scene sits in a Short (1080 x 1920): the scene point (cx, cy) goes to the box centre at scale k */
 Object.assign(xFIT, {povDive: [810, 480, .95], povSpace: [810, 480, .95], povSG: [810, 480, .9], povHop: [810, 500, .95], povNY: [810, 430, .9], povSYD: [810, 480, .9],
   tilt: [810, 600, .95], spin: [900, 500, .8], kiribati: [870, 480, .95], watchS: [810, 480, .9], subx: [810, 330, .74]});
+
+/* FIX (teacher, 12 Dec 2026): every chip keeps 40 px or more from the frame edge. The engine parks the key-word shelf flush at x 1880 (the
+   pill outline reaches 1882); this nudges every parked pill 12 px further in (right edge 1868, outline 1870: a 50 px margin). It runs
+   just after the engine's own fonts-ready pass that measures the pills. */
+document.fonts.ready.then(() => Promise.resolve().then(() => { if (typeof KW !== "undefined") KW.forEach(K => { K.sw += 24; }); }));

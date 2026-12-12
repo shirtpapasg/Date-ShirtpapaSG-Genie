@@ -146,7 +146,7 @@ S.try = (() => { const s = scene("try", "#bde0fe", "#e0fbfc"), st = xWhole(s);
   s.kid = xKidN(s.cam); s.ad = fAdult(s.cam, {h: 380, col: "#e76f51"}); s.hl = fHeldLids(s.ad); s.clang = xWord(s.cam, "clang!", "#e85d04", 80);
   s.tag = chip(s.A, "🔍 TRY THIS, with a grown-up!", "#e63946", {fs: 54}); s.field = g19Label(s.A, "🌳 a big, open field, far from roads", "#2d6a4f", 40); s.once = g19Label(s.A, "just once", "#e85d04", 40);
   s.S = nG(st); eBg(s.S, "#fdf0d5", "#f6d7a7"); const win = (x0) => { const g = nG(s.S), c = xClip(g, ["rect", {x: x0, y: 280, width: 540, height: 580, rx: 30}]); field(c, [[x0 + 90, 600]]); el("rect", xA({x: x0, y: 280, width: 540, height: 580, rx: 30, fill: "none", "stroke-width": 9}), g); g.c = c; return g; };
-  s.wL = win(160); s.wR = win(780); s.adS = fAdult(s.wL.c, {h: 520, col: "#e76f51"}); tf(s.adS, "translate(600 860) scale(-1 1)"); s.hlS = fHeldLids(s.adS);
+  s.wL = win(160); s.wR = win(780); s.adS = fAdult(s.wL.c, {h: 450, col: "#e76f51"});   /* FIX: the head sits inside the panel */ tf(s.adS, "translate(600 860) scale(-1 1)"); s.hlS = fHeldLids(s.adS);
   s.kS = xKidN(s.wR.c); tf(s.kS, "translate(1120 860) scale(-1.05 1.05)"); s.clS = xWord(s.wR.c, "clang!", "#e85d04", 90);
   s.eyeC = g19Label(s.S, "👀 see the lids meet", "#3a0ca3", 42); s.earC = g19Label(s.S, "👂 hear it a moment later", "#3a0ca3", 40);
   s.B = nG(st); eBg(s.B, "#fff3c4", "#ffe8a3"); s.card = eNote(s.B, ["Light is faster than sound!", "⚡ first, then 🔊"], "#e63946", 66);
@@ -158,7 +158,7 @@ S.try = (() => { const s = scene("try", "#bde0fe", "#e0fbfc"), st = xWhole(s);
     popAt(s.steps, 800, 860, t, a("steps", .6)); popAt(s.tag, 810, 90, t, t0); popAt(s.field, 810, 190, t, a("field", .5)); op(s.field, t < tb - .3 ? 1 : 0);
     popAt(s.once, 1100, 560, t, a("once", .5)); xWordRun(s.clang, 560, 600, t, tb + 1.15, 1.4);
     const km = ease(ramp(t, tm - .3, tm)) * (1 - ramp(t, tm + .2, tm + .7)); s.hlS.set(-78, km, on(t, tm - .02, tm + .25, .06));   /* the lids meet ON "meet", with a flash; the clang comes 0.85 s later */ xBodyLife(s.kS, t);
-    xWordRun(s.clS, 1050, 420, t, tm + .85, 1.8); popAt(s.eyeC, 420, 230, t, tW + .2); popAt(s.earC, 1050, 230, t, a("hear", .5));
+    xWordRun(s.clS, 940, 330, t, tm + .85, 1.8);   /* FIX: beside the pupil's head, not over the face */ popAt(s.eyeC, 420, 230, t, tW + .2); popAt(s.earC, 1050, 230, t, a("hear", .5));
     popAt(s.card, 810, 470, t, tL + .1, .9); };
   return s; })();
 
@@ -166,8 +166,8 @@ S.try = (() => { const s = scene("try", "#bde0fe", "#e0fbfc"), st = xWhole(s);
    THINK ABOUT IT (think): "🤔 Think about it!"; sunlight: a warm pale beam from the Sun (never a flash) -> on "after" an HDB block after
    the rain, puddles, and a rainbow: each colour pops on Heart's word -> on "where" the question card -> "Answer next time!". No answer. */
 S.think = (() => { const s = scene("think", "#3a0ca3", "#7209b7"), st = xWhole(s);
-  s.A = nG(st); eBg(s.A, "#8ecae6", "#fefae0"); s.title = xT(s.A, 0, 0, "🤔 Think about it!", 100, "#3a0ca3", {class: ""}); s.sun = nG(s.A); el("circle", {r: 230, fill: "#fff3b0", opacity: .5, filter: "url(#blur)"}, s.sun);
-  el("circle", xA({r: 140, fill: "#ffd60a", "stroke-width": 7}), s.sun); s.beam = el("path", {d: "M0 0 L1100 300 L1100 520 Z", fill: "#fffbe6", opacity: 0}, s.A); s.white = g19Label(s.A, "sunlight looks white", INK, 50);
+  s.A = nG(st); eBg(s.A, "#8ecae6", "#fefae0"); s.title = xT(s.A, 0, 0, "🤔 Think about it!", 100, "#3a0ca3", {class: ""}); s.sun = nG(s.A); s.sunG = g19Sun(s.sun, 130, {spots: 0});   /* FIX (teacher): a living Sun: glow pulse, turning corona, shimmering surface */
+  s.beam = el("path", {d: "M0 0 L1100 300 L1100 520 Z", fill: "#fffbe6", opacity: 0}, s.A); s.shim = [330, 410, 490].map((y, i) => el("path", {d: `M150 ${(y * 150 / 1100).toFixed(1)} L1100 ${y}`, stroke: "#fff", "stroke-width": 10, "stroke-linecap": "round", "stroke-dasharray": "70 190", fill: "none", opacity: 0}, s.A)); s.white = g19Label(s.A, "sunlight looks white", INK, 50);
   s.B = nG(st); s.camB = nG(s.B); eBg(s.camB, "#a9d6e5", "#e0fbfc"); el("rect", {x: -700, y: 820, width: 3300, height: 600, fill: "#74c69d"}, s.camB);
   s.rb = fRainbow(s.camB, 760); tf(s.rb, "translate(810 820)"); s.hdb = [fHDB(s.camB, 380, 600), fHDB(s.camB, 340, 520, {trim: "#457b9d"})]; tf(s.hdb[0], "translate(260 840)"); tf(s.hdb[1], "translate(1380 840)");
   s.pud = [0, 1, 2].map(i => el("ellipse", {cx: 500 + i * 330, cy: 920 + (i % 2) * 30, rx: 120, ry: 22, fill: "#a8dadc", opacity: .8}, s.camB)); s.rain = g19Label(s.camB, "after the rain", "#457b9d", 44);
@@ -176,7 +176,8 @@ S.think = (() => { const s = scene("think", "#3a0ca3", "#7209b7"), st = xWhole(s
   s.ans = chip(s.C, "Answer next time!", "#f72585", {fs: 60});
   s.run = t => { const a = (w, f) => xW("think", w, f), t0 = SC.think.t0, tB = a("after", .3) - .15, tC = a("where", .62) - .15;
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, t >= tC);
-    popAt(s.title, 810, 120, t, t0 - .2); tf(s.sun, `translate(260 380) scale(${Math.max(0, pop(t, t0 + .2))})`); tf(s.beam, "translate(260 380)"); op(s.beam, .7 * ease(ramp(t, a("sunlight", .3), a("sunlight", .3) + .8)));
+    popAt(s.title, 810, 120, t, t0 - .2); tf(s.sun, `translate(260 380) scale(${Math.max(0, pop(t, t0 + .2))})`); tf(s.beam, "translate(260 380)"); const kbm = ease(ramp(t, a("sunlight", .3), a("sunlight", .3) + .8)); op(s.beam, kbm * (.62 + .08 * Math.sin(t * 2.3) + .04 * Math.sin(t * 5.1)));
+    s.shim.forEach((e, i) => { tf(e, "translate(260 380)"); set(e, "stroke-dashoffset", (-(t * 160 + i * 90)).toFixed(1)); op(e, kbm * (.35 + .15 * Math.sin(t * 3 + i * 2))); });   /* the beam shimmers: soft light moving out along it */
     popAt(s.white, 1100, 640, t, a("white", .4));
     eCam(s.camB, t, [[tB, 810, 600, 1.15], [a("red", .5), 810, 520, 1], [tC, 810, 500, .98]]); popAt(s.rain, 810, 830, t, tB + .2);
     const W = ["red", "orange", "yellow", "green", "blue", "indigo", "violet"]; let n = 0; W.forEach((w, i) => { const x = a(w, .45 + i * .05); n += ramp(t, x - .1, x + .2); popAt(s.cw[i], 150 + i * 180, 130, t, x); }); s.rb.show(n);
@@ -266,3 +267,8 @@ S.subx = (() => { const s = scene("subx", "#0F6E8C", "#0F6E8C"), st = xWhole(s);
       const pose = t < tb + B - .3 ? "sit" : t < tb + B + .45 ? "pointing" : t < ce ? "sit" : t < ce + 1.4 ? "cheer" : t < ce + 1.9 ? "sit" : t < ce + 3.1 ? "waving" : "sit";
       const k = Math.max(0, pop(t, SC.subx.t0 - .35 + i * .08, .4)); xShow(b, X[i], FY - hop - (pose === "cheer" ? 24 * Math.abs(Math.sin((t - ce) * 6)) : 0), BH * k + .01, pose, t, {flip: i === 2}); }); };
   return s; })();
+
+/* FIX (teacher, 12 Dec 2026): every chip keeps 40 px or more from the frame edge. The engine parks the key-word shelf flush at x 1880 (the
+   pill outline reaches 1882); this nudges every parked pill 12 px further in (right edge 1868, outline 1870: a 50 px margin). It runs
+   just after the engine's own fonts-ready pass that measures the pills. */
+document.fonts.ready.then(() => Promise.resolve().then(() => { if (typeof KW !== "undefined") KW.forEach(K => { K.sw += 24; }); }));

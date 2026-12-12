@@ -208,14 +208,29 @@ function fLids(p, s = 1) { const g = fG(p, {transform: `scale(${s})`}); g.L = [-
 
 /* FIX 12 Dec 2026 (teacher): the grown-up HOLDS the two pot lids, one in each hand (knob in the fist), and claps them together.
    h = fHeldLids(adult); h.set(A, k, fl): both arms at angle A (degrees, as tf(g.arm, rotate(A))), k = 0 apart .. 1 the lids meet, fl = flash 0..1 */
-function fHeldLids(ad) { const mk = (arm, sd) => { const q = el("g", {}, arm);
-    el("rect", xA({x: sd < 0 ? -9 : -3, y: 92, width: 12, height: 18, rx: 5, fill: "#343a40", "stroke-width": 3}), q);
-    el("ellipse", xA({cx: sd * 17, cy: 101, rx: 13, ry: 48, fill: "#9aa5b1", "stroke-width": 4.5}), q); el("ellipse", {cx: sd * 18, cy: 101, rx: 8, ry: 38, fill: "#dee2e6", stroke: "#6c757d", "stroke-width": 2.5}, q);
-    el("ellipse", {cx: sd * 16, cy: 84, rx: 3, ry: 12, fill: "#fff", opacity: .8}, q);   /* a metal pot lid, its face turned a little toward us: rim, shine */
-    arm.appendChild(arm.childNodes[1]); arm.appendChild(arm.childNodes[1]); return q; };   /* the fist in front of the knob */
-  const h = {L: mk(ad.arm, -1), R: mk(ad.armB, 1)}; h.fl = el("g", {opacity: 0}, ad.arm);
-  for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; el("path", {d: `M${-30 + Math.cos(a) * 18} ${101 + Math.sin(a) * 18} L${-30 + Math.cos(a) * 48} ${101 + Math.sin(a) * 48}`, stroke: "#ffd60a", "stroke-width": 6, "stroke-linecap": "round"}, h.fl); }
-  h.set = (A, k, fl = 0) => { const d = 17.5 + 28 * (1 - k); tf(ad.arm, `translate(0 -210) rotate(${A - d})`); tf(ad.armB, `translate(0 -210) rotate(${A + d})`); op(h.fl, fl); }; return h; }
+/* FIX (teacher, 12 Dec 2026): the grown-up holds a pot lid in each hand on JOINTED arms: each arm is an upper arm (sleeve) from the shoulder
+   to the elbow and a forearm from the elbow to a fist that grips the lid's knob (two-bone reach, elbows bend down). The near hand holds the
+   top lid (face down), the far hand the bottom lid (face up); on h.set(_, k) they come together (k = 1: the lids touch) with a flash.
+   The kit's one-piece arms are hidden. Side view, facing +x (the person's own flip turns it). */
+function fHeldLids(ad) { const C = "#e76f51", SK = "#c68642", L1 = 62, L2 = 70, S = [4, -206], cx = 108, cy = -206;
+  op(ad.arm, 0); op(ad.armB, 0);
+  const mkArm = (before, back) => { const g = el("g", {}, ad.i); ad.i.insertBefore(g, before); const sl = back ? KF.shade(C, "#000000", .18) : C, sk = back ? KF.shade(SK, "#000000", .12) : SK;
+    const lid = el("g", {}, g); el("ellipse", xA({rx: 50, ry: 12, fill: "#9aa5b1", "stroke-width": 4.5}), lid); el("ellipse", {cy: back ? 3 : -3, rx: 38, ry: 7, fill: "#dee2e6", stroke: "#6c757d", "stroke-width": 2.5}, lid);
+    el("ellipse", {cx: -18, cy: back ? 4 : -4, rx: 12, ry: 2.5, fill: "#fff", opacity: .8}, lid); const kn = el("rect", xA({x: -19, y: back ? 10 : -22, width: 14, height: 12, rx: 4, fill: "#343a40", "stroke-width": 3}), lid);
+    const fo = el("path", {fill: "none", stroke: INK, "stroke-width": 32, "stroke-linecap": "round"}, g), fi = el("path", {fill: "none", stroke: sk, "stroke-width": 22, "stroke-linecap": "round"}, g);
+    const uo = el("path", {fill: "none", stroke: INK, "stroke-width": 40, "stroke-linecap": "round"}, g), ui = el("path", {fill: "none", stroke: sl, "stroke-width": 30, "stroke-linecap": "round"}, g);
+    const fist = el("g", {}, g); el("ellipse", xA({rx: 15, ry: 14, fill: sk, "stroke-width": 4.5}), fist); el("path", {d: "M-6 -8 Q2 -4 -6 2 M2 -10 Q10 -5 2 1", stroke: INK, "stroke-width": 2.5, fill: "none"}, fist);
+    return {g, lid, fo, fi, uo, ui, fist, back}; };
+  const h = {F: mkArm(null, false), B: mkArm(ad.legB, true)};   /* the far arm behind the body and legs, the near arm in front */
+  h.fl = el("g", {opacity: 0}, ad.i); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; el("path", {d: `M${cx + Math.cos(a) * 26} ${cy + Math.sin(a) * 26} L${cx + Math.cos(a) * 62} ${cy + Math.sin(a) * 62}`, stroke: "#ffd60a", "stroke-width": 7, "stroke-linecap": "round"}, h.fl); }
+  const pose = (A, T) => { let dx = T[0] - S[0], dy = T[1] - S[1], d = Math.hypot(dx, dy); const dm = Math.min(d, L1 + L2 - 1), ux = dx / d, uy = dy / d, H = [S[0] + ux * dm, S[1] + uy * dm];
+    const ca = clamp((L1 * L1 + dm * dm - L2 * L2) / (2 * L1 * dm), -1, 1), sa = Math.sqrt(1 - ca * ca); let E = [S[0] + L1 * (ux * ca - uy * sa), S[1] + L1 * (uy * ca + ux * sa)];
+    const E2 = [S[0] + L1 * (ux * ca + uy * sa), S[1] + L1 * (uy * ca - ux * sa)]; if (E2[1] > E[1]) E = E2;   /* the elbows bend down; the hands are held well out in front, so each forearm reaches the knob without crossing its lid */
+    const P = q => `${q[0].toFixed(1)} ${q[1].toFixed(1)}`;
+    [A.uo, A.ui].forEach(e => set(e, "d", `M${P(S)} L${P(E)}`)); [A.fo, A.fi].forEach(e => set(e, "d", `M${P(E)} L${P(H)}`)); tf(A.fist, `translate(${P(H)})`);
+    tf(A.lid, `translate(${(H[0] + 12).toFixed(1)} ${(H[1] + (A.back ? -26 : 26)).toFixed(1)})`); };
+  h.set = (_, k, fl = 0) => { const gap = 24 + 50 * (1 - k); pose(h.F, [cx, cy - gap / 2 - 26]); pose(h.B, [cx, cy + gap / 2 + 26]); op(h.fl, fl); };
+  h.set(0, 0); return h; }
 
 /* a rainbow arc (red outside, violet inside), radius R; g.show(k) grows it band by band (n bands shown) */
 function fRainbow(p, R = 700) { const g = fG(p), C = ["#e63946", "#f77f00", "#fcbf49", "#43aa8b", "#3a86ff", "#3d348b", "#7b2cbf"]; g.b = C.map((c, i) => el("path", {d: `M${-(R - i * 30)} 0 A${R - i * 30} ${R - i * 30} 0 0 1 ${R - i * 30} 0`, fill: "none", stroke: c, "stroke-width": 30, opacity: .85}, g));   /* FIX: seven bands (indigo added) */
