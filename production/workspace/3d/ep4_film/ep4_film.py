@@ -4,7 +4,7 @@ Limited animation: FPS pictures a second (default 6); every character breathes a
 actions (walk, flap, roll) play at their true speed, the camera pushes in slowly and the rain changes every picture.
 Usage: python3 -I ep4_film.py OUTDIR [first_shot last_shot]     env FPS=6, TEST=1 (one picture per shot), SAMPLES=20"""
 import bpy, sys, os, math, json, random, re, numpy as np
-from mathutils import Vector, Matrix, Euler
+from mathutils import Vector, Matrix, Euler, Quaternion
 HERE = os.path.dirname(os.path.abspath(__file__)); D3 = os.path.join(HERE, ".."); i0 = next(i for i, a in enumerate(sys.argv) if a.endswith("ep4_film.py")); OUT = sys.argv[i0 + 1]; rng = [int(a) for a in sys.argv[i0 + 2:i0 + 4]] or [0, 999]
 FPS = int(os.environ.get("FPS", 6)); TEST = bool(os.environ.get("TEST")); os.makedirs(OUT, exist_ok=True); MOVE = os.environ.get("MOVE", "/home/user/render_scratch/move")
 src = open(os.path.join(HERE, "ep4_script_rows.py")).read(); ns = {}; exec(src[src.index("ACTS = ["):src.index("head = open")], ns); ROWS = [(a, *r) for a, rs in ns["ACTS"] for r in rs]
@@ -57,8 +57,10 @@ def load_char(nm):
         bpy.context.view_layer.update(); caches["curl"] = [{pb.name: pb.matrix_basis.copy() for pb in rig.pose.bones}]
     tx = next((nd for o in objs if o.type == 'MESH' for m in o.data.materials if m and m.node_tree for nd in m.node_tree.nodes if nd.name == "FaceSticker"), None); pics = None
     if tx and all(os.path.exists(P(faces + "_face_%s.png" % s)) for s in ("open", "half", "closed")): pics = {s: bpy.data.images.load(P(faces + "_face_%s.png" % s)) for s in ("open", "half", "closed")}
+    talk = None; tp = P("ep4_film/faces/" + os.path.basename(faces))
+    if tx and os.path.exists(tp + "_open_wide.png"): talk = {(e, m): bpy.data.images.load(tp + "_%s_%s.png" % (e, m)) for e in ("open", "half", "closed") for m in ("rest", "small", "wide")}
     hid = {o.name.split(".")[0]: o for o in objs if o.name.split(".")[0] in ("Heron_Wings", "LabCoatHem")}
-    C[nm] = dict(lane=lane, rig=rig, caches=caches, tx=tx, pics=pics, dflt=dflt, extra=hid, ph=random.uniform(0, 6.28), base=BASE_SC.get(nm, 1.0)); lane.location = (0, 0, -300)
+    C[nm] = dict(talk=talk, lane=lane, rig=rig, caches=caches, tx=tx, pics=pics, dflt=dflt, extra=hid, ph=random.uniform(0, 6.28), base=BASE_SC.get(nm, 1.0)); lane.location = (0, 0, -300)
     print("LOADED %s: actions %s, blink %s" % (nm, [k for k in caches], bool(pics)))
 def mat(name, rgb, rough=0.8, emit=None, metal=0.0):
     m = bpy.data.materials.new(name); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = (*rgb, 1); b.inputs["Roughness"].default_value = rough; b.inputs["Metallic"].default_value = metal
@@ -218,6 +220,45 @@ assert len(SH) == len(ROWS), (len(SH), len(ROWS))
 # ---------------------------------------------------------------- render
 meta = []; g = 0; ALLN = list(C) + list(THINGS)
 def obj(n): return C[n]["lane"] if n in C else THINGS[n]
+# ---- talking and gestures -------------------------------------------------------------------------------------
+WHO = {"GLITCH": "Glitch", "Uncle Lim": "Lim", "Egg farmer": "EggFarmer"}; ACTORS = ("Pip", "Momo", "Basil", "Glitch", "Lim", "Farmer", "EggFarmer", "Ranger", "Salesman")
+# gestures: (side, upper-arm direction, forearm direction, forearm wag) in the character's own frame: +x its left, -y forward, +z up
+def two(u, f, w): return [(1, u, f, w), (-1, u, f, w)]
+GEST = {"talkR": [(-1, (0.55, -0.35, -0.75), (0.25, -0.75, 0.45), (0, 0, 0.28))], "talkL": [(1, (0.55, -0.35, -0.75), (0.25, -0.75, 0.45), (0, 0, 0.28))],
+        "both": two((0.60, -0.30, -0.75), (0.45, -0.70, 0.35), (0.10, 0, 0.22)), "point": [(-1, (0.35, -0.90, 0.05), (0.25, -0.95, 0.10), (0, 0, 0.06))], "pointL": [(1, (0.35, -0.90, 0.05), (0.25, -0.95, 0.10), (0, 0, 0.06))],
+        "up": two((0.60, -0.10, 0.80), (0.35, -0.10, 1.0), (0.28, 0, 0)), "shrug": two((0.80, -0.10, -0.55), (0.90, -0.40, 0.30), (0, 0, 0.10)), "none": []}
+def auto_gesture(line, si):
+    l = line.lower(); w = l.replace("!", " ").replace("?", " ").replace(",", " ").replace(".", " ").split()
+    if "!" in line and len(w) <= 4: return "up"
+    if any(k in w for k in ("look", "there", "there's", "that", "this", "here", "see", "those", "his", "her")): return "point" if si % 2 else "pointL"
+    if "?" in line: return "shrug"
+    return ("talkR", "both", "talkL")[si % 3]
+def mouth_state(line, t, dur):
+    nw = len(line.split()); t0 = 0.15; t1 = min(dur - 0.2, t0 + max(0.6, nw * 0.36))
+    if not line or not (t0 <= t < t1): return "rest"
+    ch = line[min(len(line) - 1, int((t - t0) / (t1 - t0) * len(line)))].lower(); k = int((t - t0) * FPS)
+    return "rest" if not ch.isalpha() else "wide" if ch in "ao" else ("small", "wide", "small", "rest")[k % 4]
+def ldir(L, d): return (L.matrix_world.to_3x3() @ Vector(d)).normalized()
+def bone_turn(rig, nm, q):          # turn one bone by a world-space rotation about its own head
+    pb = rig.pose.bones[nm]; M = pb.matrix.copy(); R3 = rig.matrix_world.to_3x3().normalized(); R_ = (R3.inverted() @ q.to_matrix() @ R3).to_4x4(); h = M.translation.copy(); pb.matrix = Matrix.Translation(h) @ R_ @ Matrix.Translation(-h) @ M; bpy.context.view_layer.update()
+def aimb(rig, nm, d, e):            # swing a bone a fraction e of the way towards the world direction d
+    pb = rig.pose.bones[nm]; cur = (rig.matrix_world.to_3x3().normalized() @ (pb.matrix.to_3x3() @ Vector((0, 1, 0)))).normalized(); bone_turn(rig, nm, Quaternion().slerp(cur.rotation_difference(d), e))
+def sm(x): x = min(1.0, max(0.0, x)); return x * x * (3 - 2 * x)
+def perform(nme, c, L, t, sp):
+    rig = c["rig"]; B = rig.pose.bones
+    if nme not in ACTORS or "LeftForeArm" not in B: return
+    bpy.context.view_layer.update()
+    if nme == sp["spk"]:
+        e = sm(min((t - 0.05) / 0.4, (sp["dur"] - 0.1 - t) / 0.4))
+        for s_, up, fo, wg in GEST[sp["g"]]:
+            pre = "Left" if s_ > 0 else "Right"; ph = math.sin(2 * math.pi * 1.5 * t + (0 if s_ > 0 else 1.3))
+            aimb(rig, pre + "Arm", ldir(L, (s_ * up[0], up[1], up[2])), e); aimb(rig, pre + "ForeArm", ldir(L, (s_ * (fo[0] + wg[0] * ph), fo[1] + wg[1] * ph, fo[2] + wg[2] * ph)), e)
+        bone_turn(rig, "Head", Quaternion(ldir(L, (1, 0, 0)), math.radians(5 * math.sin(2 * math.pi * 0.9 * t) * e))); bone_turn(rig, "Head", Quaternion(ldir(L, (0, -1, 0)), math.radians(4 * math.sin(2 * math.pi * 0.45 * t + 1) * e)))
+        if "Jaw" in B: bone_turn(rig, "Jaw", Quaternion(ldir(L, (1, 0, 0)), math.radians(JAW * {"rest": 0, "small": 9, "wide": 18}[mouth_state(sp["line"], t, sp["dur"])])))
+    elif sp["at"] is not None:          # a listener looks at the speaker and nods now and then
+        v = sp["at"] - L.matrix_world.translation; yaw = math.degrees(math.atan2(v.dot(ldir(L, (1, 0, 0))), v.dot(ldir(L, (0, -1, 0))))); yaw = max(-40, min(40, yaw)) * 0.7
+        bone_turn(rig, "Head", Quaternion(Vector((0, 0, 1)), math.radians(yaw))); bone_turn(rig, "Head", Quaternion(ldir(L, (1, 0, 0)), math.radians(3 * max(0, math.sin(1.7 * t + c["ph"])) ** 4 * 2)))
+JAW = float(os.environ.get("JAW", 1)); TESTF = [float(x) for x in os.environ.get("TESTF", "0.5").split(",")]
 for si, (sh, row) in enumerate(zip(SH, ROWS)):
     act_, dur, who, line, note = row; n = max(1, round(dur * FPS)); meta.append(dict(shot=si, start=g, n=n, who=who, line=line, words=sh.get("words", ""), small=sh.get("small", ""), card=sh["kind"] == "CARD", act=act_)); g0 = g; g += n
     if sh["kind"] == "CARD" or not (rng[0] <= si <= rng[1]): continue
@@ -234,28 +275,31 @@ for si, (sh, row) in enumerate(zip(SH, ROWS)):
     for nme in C:
         hem = C[nme]["extra"].get("LabCoatHem")
         if hem: hem.hide_render = not sh.get("hem")
+    SPK = WHO.get(who, who); sp = dict(spk=SPK, g=sh.get("g") or auto_gesture(line, si), dur=dur, line=line, at=None)
     mv = sh.get("mv", {}); foc = sh.get("focus"); kind = sh["kind"]
     def place(t, u):          # t seconds into the shot, u = 0..1
+        sp["at"] = (Vector((ox + pl[SPK][0], pl[SPK][1], pl[SPK][5] + HT.get(SPK, 1.0) * 0.8))) if SPK in pl else None
         for nme, (x, y, rz, mode, sc, z) in pl.items():
             dx, dy = mv.get(nme, mv.get("*", (0, 0))); L = obj(nme); L.location = (ox + x + dx * u, y + dy * u, z); L.rotation_euler = (0, 0, math.radians(rz))
             if nme not in C: L.scale = (sc, sc, sc); continue
             c = C[nme]; s0 = sc * c["base"]
             if sh.get("shrink") and nme in ("Pip", "Momo", "Basil"): a, b = sh["shrink"]; s0 = (a + (b - a) * min(1, u * 1.6)) * (1 + 0.25 * math.sin(u * 20) * (1 - min(1, u * 1.6)))
-            speak = (nme == who or (who == "Egg farmer" and nme == "EggFarmer")); br = 0.012 * math.sin(2.2 * t + c["ph"]) + (0.035 * math.sin(17 * t) if speak else 0); L.scale = (s0 * (1 - br * 0.4), s0 * (1 - br * 0.4), s0 * (1 + br))
-            L.rotation_euler = (math.radians(-82) if nme in sh.get("lie", []) else (0.03 * math.sin(9 * t) if speak else 0), 0, math.radians(rz + 1.5 * math.sin(1.3 * t + c["ph"])))
+            speak = nme == SPK; br = 0.012 * math.sin(2.2 * t + c["ph"]); L.scale = (s0 * (1 - br * 0.4), s0 * (1 - br * 0.4), s0 * (1 + br))
+            L.rotation_euler = (math.radians(-82) if nme in sh.get("lie", []) else (0.02 * math.sin(2.4 * t) if speak else 0), 0, math.radians(rz + 1.5 * math.sin(1.3 * t + c["ph"])))
             if nme in sh.get("hop", []): L.location.z += 0.10 * abs(math.sin(5 * t))
             m_ = sh.get("act", {}).get(nme) or mode or c["dflt"] or "stand"; key = next((k for k in c["caches"] if m_ in k), "stand"); fr = c["caches"][key]; k_ = int(t * 24) % len(fr)
             for pb in c["rig"].pose.bones: pb.matrix_basis = fr[k_][pb.name]
+            perform(nme, c, L, t, sp)
             w = c["extra"].get("Heron_Wings")
             if w: w.hide_render = key == "Heron_Stand" or key == "stand"
             if c["pics"]:
-                tb = (t + c["ph"] * 0.35) % 3.4; c["tx"].image = c["pics"]["closed" if 1.25 <= tb < 1.25 + 1.01 / FPS else "half" if 1.25 + 1.01 / FPS <= tb < 1.25 + 2.02 / FPS else "open"]
+                tb = (t + c["ph"] * 0.35) % 3.4; es = "closed" if 1.25 <= tb < 1.25 + 1.01 / FPS else "half" if 1.25 + 1.01 / FPS <= tb < 1.25 + 2.02 / FPS else "open"; c["tx"].image = c["talk"][(es, mouth_state(line, t, dur) if speak else "rest")] if c["talk"] else c["pics"][es]
     place(0, 0); bpy.context.view_layer.update()
     def centre(nme, t=0):
         x, y, rz, mode, sc, z = pl[nme]; dx, dy = mv.get(nme, mv.get("*", (0, 0))); return Vector((ox + x, y, z)), HT.get(nme, 1.0) * sc, max(WD.get(nme, 0.8) * sc, 0.3)
     az = sh.get("az", (-9, 8, -5, 11)[si % 4]); elv = sh.get("el", None); CAM.data.lens = 50
     if kind in ("CU", "MED"):
-        p, h, w = centre(foc); tgt = p + Vector((0, 0, h * (0.74 if kind == "CU" else 0.55))); Dd = (h * 1.9 + 0.55) if kind == "CU" else (h * 2.6 + 1.2); Dd *= sh.get("D", 1.0); elv = (0.05 if kind == "CU" else 0.25) * h if elv is None else elv; CAM.data.lens = 65 if kind == "CU" else 50
+        p, h, w = centre(foc); tgt = p + Vector((0, 0, h * (0.66 if kind == "CU" else 0.55))); Dd = (h * 2.25 + 0.6) if kind == "CU" else (h * 2.6 + 1.2); Dd *= sh.get("D", 1.0); elv = (0.05 if kind == "CU" else 0.25) * h if elv is None else elv; CAM.data.lens = 65 if kind == "CU" else 50
     elif kind == "INS": tgt = Vector((ox + foc[0], foc[1], foc[2])); Dd = sh.get("D", 3.0); elv = Dd * 0.32 if elv is None else elv
     else:
         names = foc if kind == "GRP" else [k for k in pl if k in C or k in ("BoatS", "BoatF", "Crate")]; ps = [centre(k) for k in names] or [(Vector((ox, 2.0, 0.0)), 1.0, 9.0)]; xs = [p.x - w / 2 for p, h, w in ps] + [p.x + w / 2 for p, h, w in ps]; zs = [p.z + h for p, h, w in ps]; ys = [p.y for p, h, w in ps]
@@ -264,8 +308,8 @@ for si, (sh, row) in enumerate(zip(SH, ROWS)):
         else: Dd *= sh.get("D", 1.0); elv = Dd * (0.16 if kind == "GRP" else 0.24) if elv is None else elv
     mall = mv.get("*")
     frames = [0] if not TEST else [n // 2]
-    for j in (range(n) if not TEST else [n // 2]):
-        fp = os.path.join(OUT, "g_%05d.jpg" % (g0 + j)) if not TEST else os.path.join(OUT, "t_%03d.jpg" % si)
+    for j in (range(n) if not TEST else sorted({min(n - 1, int(n * f)) for f in TESTF})):
+        fp = os.path.join(OUT, "g_%05d.jpg" % (g0 + j)) if not TEST else os.path.join(OUT, "t_%03d_%03d.jpg" % (si, j))
         if os.path.exists(fp): continue
         t = j / FPS; u = j / max(1, n - 1) if n > 1 else 0.5; place(t, u); push = 1 - 0.06 * u; a = math.radians(az); tg = tgt + (Vector((mall[0] * u, mall[1] * u, 0)) if mall else Vector((0, 0, 0)))
         CAM.location = tg + Vector((Dd * push * math.sin(a), -Dd * push * math.cos(a), elv)); CAM.rotation_euler = (tg - CAM.location).to_track_quat('-Z', 'Y').to_euler()

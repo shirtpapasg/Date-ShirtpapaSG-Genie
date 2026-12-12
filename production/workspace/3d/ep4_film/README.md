@@ -18,3 +18,15 @@ Rendered in three bounded runs (shots 0 to 54, 55 to 87, 88 to 115) because of t
 3,474 rendered pictures plus 42 card pictures = 3,516, none missing. Measured: 1920x1080, 60 fps, 35,160 frames,
 586.0 s (9:46), no frozen stretch of 1.5 s or longer. Silent. The mp4 (424 MB) is not committed.
 Below standard, and said so to the teacher: 6 pictures a second, 960x540 enlarged, no voices, no talking mouths.
+
+## Second cut: talking mouths and gestures (12 Dec 2026)
+
+Teacher on the first cut: "what's missing in the videos are mouth movement during conversations and GESTURES!";
+"the characters are standing still and head bouncing instead of mouth moving while talking, and hands not moving";
+mouths should move "like how you animate mouth movement in the 2D TheOneApp explained videos".
+- `make_talk_faces.py` writes `faces/NAME_EYE_MOUTH.png` (3 eye states x 3 mouth states) for Pip, Momo, GLITCH,
+  Uncle Lim and the three people. Basil talks with his jaw bone. The Salesman's face is in shadow (gestures only).
+- `ep4_film.py`: the speaker's mouth cycles with the letters of the line; the speaker gestures (talk, both hands,
+  point, arms up, shrug; chosen from the line, or `g=` on a shot); head nods; listeners turn their heads to the
+  speaker. The old speaking bounce is removed. Close-ups are a little wider so hands are in frame.
+- Rendered into `/home/user/render_scratch/film/frames2` in six bounded ranges, two at a time.
