@@ -48,8 +48,10 @@ function fPromenade(p, o = {}) { const g = fG(p); el("rect", {x: -700, y: 0, wid
 /* a far crowd on the promenade: tiny heads and shoulders from x0 to x1 (base at y = 0); g.lit(col, k) lights the faces in a burst's colour */
 function fCrowd(p, x0, x1, s = 1, sd = 7) { const g = fG(p); seed = sd; g.f = [];
   for (let x = x0; x < x1; x += 22 * s) { const h = (26 + rnd() * 14) * s, c = ["#3a0ca3", "#14213d", "#5f0f40", "#1d3557", "#283618"][Math.floor(rnd() * 5)];
-    el("rect", {x: x - 9 * s, y: -h, width: 18 * s, height: h, rx: 7 * s, fill: c}, g); g.f.push(el("circle", {cx: x, cy: -h - 7 * s, r: 7 * s, fill: "#e0ac69"}, g)); }
-  g.lit = (col, k) => g.f.forEach(f => set(f, "fill", mix("#e0ac69", col, .55 * k))); return g; }
+    el("rect", {x: x - 9 * s, y: -h, width: 18 * s, height: h, rx: 7 * s, fill: c}, g);
+    const sk = FSKIN[Math.floor(rnd() * FSKIN.length)], f = el("circle", {cx: x, cy: -h - 7 * s, r: 7 * s, fill: sk}, g); f.sk = sk; g.f.push(f); }
+  g.lit = (col, k) => g.f.forEach(f => set(f, "fill", mix(f.sk, col, .15 * k))); return g; }   /* FIX (teacher): natural, varied skin tones; the firework only adds a slight rim of light (15 %) */
+const FSKIN = ["#8d5524", "#c68642", "#e0ac69", "#f1c27d", "#ffdbac", "#a0662f", "#5c3a1e", "#d9a066"];
 
 /* a firework BURST, far away (rule 3: it opens over about half a second, in its own colour; a soft glow; never white): radius R.
    g.run(t, x, y, ts, o): the trail rises for .6 s, it bursts at ts, opens (ease-out .5 s), drifts down and fades by ts + 2.4 */
@@ -204,8 +206,19 @@ function fLids(p, s = 1) { const g = fG(p, {transform: `scale(${s})`}); g.L = [-
     el("rect", xA({x: d * 22 - (d < 0 ? 26 : 0), y: -14, width: 26, height: 28, rx: 8, fill: "#343a40", "stroke-width": 4}), q); return q; });
   g.k = v => { tf(g.L[0], `translate(${-140 * (1 - v) - 22} 0)`); tf(g.L[1], `translate(${140 * (1 - v) + 22} 0)`); }; g.k(0); return g; }
 
+/* FIX 12 Dec 2026 (teacher): the grown-up HOLDS the two pot lids, one in each hand (knob in the fist), and claps them together.
+   h = fHeldLids(adult); h.set(A, k, fl): both arms at angle A (degrees, as tf(g.arm, rotate(A))), k = 0 apart .. 1 the lids meet, fl = flash 0..1 */
+function fHeldLids(ad) { const mk = (arm, sd) => { const q = el("g", {}, arm);
+    el("rect", xA({x: sd < 0 ? -9 : -3, y: 92, width: 12, height: 18, rx: 5, fill: "#343a40", "stroke-width": 3}), q);
+    el("ellipse", xA({cx: sd * 17, cy: 101, rx: 13, ry: 48, fill: "#9aa5b1", "stroke-width": 4.5}), q); el("ellipse", {cx: sd * 18, cy: 101, rx: 8, ry: 38, fill: "#dee2e6", stroke: "#6c757d", "stroke-width": 2.5}, q);
+    el("ellipse", {cx: sd * 16, cy: 84, rx: 3, ry: 12, fill: "#fff", opacity: .8}, q);   /* a metal pot lid, its face turned a little toward us: rim, shine */
+    arm.appendChild(arm.childNodes[1]); arm.appendChild(arm.childNodes[1]); return q; };   /* the fist in front of the knob */
+  const h = {L: mk(ad.arm, -1), R: mk(ad.armB, 1)}; h.fl = el("g", {opacity: 0}, ad.arm);
+  for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; el("path", {d: `M${-30 + Math.cos(a) * 18} ${101 + Math.sin(a) * 18} L${-30 + Math.cos(a) * 48} ${101 + Math.sin(a) * 48}`, stroke: "#ffd60a", "stroke-width": 6, "stroke-linecap": "round"}, h.fl); }
+  h.set = (A, k, fl = 0) => { const d = 17.5 + 28 * (1 - k); tf(ad.arm, `translate(0 -210) rotate(${A - d})`); tf(ad.armB, `translate(0 -210) rotate(${A + d})`); op(h.fl, fl); }; return h; }
+
 /* a rainbow arc (red outside, violet inside), radius R; g.show(k) grows it band by band (n bands shown) */
-function fRainbow(p, R = 700) { const g = fG(p), C = ["#e63946", "#f77f00", "#fcbf49", "#43aa8b", "#3a86ff", "#7b2cbf"]; g.b = C.map((c, i) => el("path", {d: `M${-(R - i * 34)} 0 A${R - i * 34} ${R - i * 34} 0 0 1 ${R - i * 34} 0`, fill: "none", stroke: c, "stroke-width": 34, opacity: .85}, g));
+function fRainbow(p, R = 700) { const g = fG(p), C = ["#e63946", "#f77f00", "#fcbf49", "#43aa8b", "#3a86ff", "#3d348b", "#7b2cbf"]; g.b = C.map((c, i) => el("path", {d: `M${-(R - i * 30)} 0 A${R - i * 30} ${R - i * 30} 0 0 1 ${R - i * 30} 0`, fill: "none", stroke: c, "stroke-width": 30, opacity: .85}, g));   /* FIX: seven bands (indigo added) */
   g.show = n => g.b.forEach((e, i) => op(e, clamp(n - i) * .85)); g.show(0); return g; }
 
 /* a storm window (EP19, the wild weather episode): a window frame, a storm cloud and a soft lightning bolt far away (never a strobe) */

@@ -62,7 +62,7 @@ S.coldOpen = (() => { const s = scene("coldOpen", "#0a0f33", "#2a1a6e"), st = xW
   s.run = t => { const a = (w, f) => xW("hook", w, f), t0 = SC.coldOpen.t0, c0 = xSeg("c0"), tc = c0 ? c0.t0 : t0, tB = a("on", .4) - .1, tC = a("where", .62) - .1, tD = a("why", .78) - .1;
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, xIn(t, tC, tD)); xVis(s.D, t >= tD);
     // A: the promenade. c0: the red burst at +0.3 s, counter 1-2-3 (real seconds), BOOM at +3.3 s; the hook's "flash of red" a second burst
-    const tf1 = tc + .3, tf2 = a("flash", .1) + .1, tBoom = a("boom", .8) - .05;
+    const tf1 = tc + .3, tf2 = a("flash", .1) + .1, tBoom = a("then", .3) + .7;   /* FIX: Heart no longer says "BOOM!"; the boom sound and the word art land in the pause after "then..." */
     eCam(s.camA, t, [[tc, 760, 560, 1.12], [tc + 4, 820, 470, 1], [tB, 860, 430, .96]]); s.bay.water.run(t, FW.red, Math.max(s.bA.run(t, 1150, 230, tf1), s.bA2.run(t, 700, 200, tf2)));
     op(s.glowA, .06 * Math.max(clamp(1 - Math.abs(t - tf1 - .8) / 1.4), clamp(1 - Math.abs(t - tf2 - .8) / 1.4))); s.bay.far.lit(FW.red, clamp(1 - Math.abs(t - tf1 - .8) / 1.6));
     tf(s.adult, "translate(230 1010)"); tf(s.kid, "translate(400 1010) scale(.74)"); xBodyLife(s.kid, t); tf(s.kid.head, `rotate(${-10 * ease(ramp(t, tf1, tf1 + .5))} 0 -380)`);
@@ -100,13 +100,13 @@ S.answer = (() => { const s = scene("answer", "#e9ecef", "#ced4da"), st = xWhole
     el("path", {d: "M-24 -10 L10 -26 L28 6", stroke: "#f6b73c", "stroke-width": 6, fill: "none", "stroke-linecap": "round"}, g); g.l = xT(g, 0, 110, n, 50, "#fff"); return g; });
   s.run = t => { const a = (w, f) => xW("answer", w, f), t0 = SC.answer.t0, tB = a("last", .2) - .1, tC = a("different", .3) - .1, tD = a("gold", .85) - .2;
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, xIn(t, tC, tD)); xVis(s.D, t >= tD);
-    popAt(s.paint, 810, 220, t, t0 - .1, 1); tf(s.strike, `scale(${ramp(t, t0 + .3, t0 + .7)} 1)`); tf(s.shA, `translate(560 ${620}) scale(${Math.max(0, pop(t, t0 + .4))})`);
+    popAt(s.paint, 810, 220, t, t0 - .1, 1); op(s.strike, 0);   /* house rule: a ✗ card has no strikeout line */ tf(s.shA, `translate(560 ${620}) scale(${Math.max(0, pop(t, t0 + .4))})`);
     tf(s.star, `translate(1060 600) scale(${Math.max(0, pop(t, t0 + .9))})`); s.star.glow(FW.red, ramp(t, t0 + 1.1, t0 + 1.6)); popAt(s.chem, 1060, 830, t, t0 + 1.1, .8);
     popAt(s.qB, 810, 470, t, tB + .1, .95);
     eCam(s.camC, t, [[tC, 450, 600, 1.4], [a("barium", .5), 450, 600, 1.4], [a("copper", .4), 810, 560, 1], [tD, 810, 520, .96]]);
     s.lamps.forEach((L, i) => { const w = a(L.w, .5 + i * .07), k = ease(ramp(t, w, w + .5)); L.on(Math.max(k, .15 * ramp(t, a("hot", .45), a("hot", .45) + .4)), t);
-      popAt(L.m, [270, 630, 990, 1350][i], 330, t, w - .15, .9); popAt(L.c, [270, 630, 990, 1350][i], 900, t, w + .35); });
-    popAt(s.hot, 810, 120, t, a("hot", .45)); popAt(s.glassC, 810, 830, t, a("hot", .45) + .4);
+      popAt(L.m, [270, 630, 990, 1350][i], 410, t, w - .15, .9);   /* FIX: clear of the top chip under the zoom */ popAt(L.c, [270, 630, 990, 1350][i], 900, t, w + .35); });
+    popAt(s.hot, 810, 120, t, a("hot", .45)); popAt(s.glassC, 810, 830, t, a("hot", .45) + .4); op(s.glassC, Math.min(ramp(t, a("hot", .45) + .35, a("hot", .45) + .5), 1 - ramp(t, a("strontium", .5) - .1, a("strontium", .5) + .1)));   /* FIX: gone before the colour names come in */
     eCam(s.camD, t, [[tD, 810, 480, 1.1], [tD + 5, 810, 480, 1]]); s.sp.forEach((S2, i) => { tf(S2, `translate(${420 + i * 390} ${420 - 60 * (i % 2)})`); S2.run(t + i * .33, ramp(t, tD, tD + .4)); });
     popAt(s.gold, 810, 110, t, tD + .2); s.bits.forEach((g, i) => popAt(g, 560 + i * 500, 800, t, a(i ? "iron" : "charcoal", .6))); };
   return s; })();
@@ -119,7 +119,10 @@ S.answer = (() => { const s = scene("answer", "#e9ecef", "#ced4da"), st = xWhole
     el("circle", {cx: -450, cy: y, r: 50, fill: cols[i], stroke: INK, "stroke-width": 6}, g);
     tx(g, {x: -450, y: y + 22, "text-anchor": "middle", "font-size": 62, "font-weight": 700, fill: "#fff"}, String(i + 1));
     emo(g, -330, y, 76, icon); tx(g, {x: -260, y: y + 19, "font-size": Math.min(52, 780 / (label.length * .53)), "font-weight": 700, fill: INK}, label); return {g, cw}; });
-  const W0 = W.run; W.run = t => { W0(t); const c2 = cue("welcome", "glow", .3) - .1, c3 = cue("welcome", "singapore", .75) - .1;
+  const W0 = W.run; W.run = t => { W0(t);
+    /* FIX: the first row lands with the board (the board was empty for about a second), with a small bump on its own word */
+    { const tb = cue("welcome", "today", .25) - .35, r = W.rows[0]; if (r) { const k = Math.max(0, pop(t, tb + .2)), tw = cue("welcome", r.cw, .5) - .1, bm = .06 * on(t, tw, tw + .5, .15); tf(r.g, `translate(${-60 * (1 - Math.min(1, k))} 0) translate(-450 -165) scale(${1 + bm}) translate(450 165)`); op(r.g, clamp(k)); } }
+    const c2 = cue("welcome", "glow", .3) - .1, c3 = cue("welcome", "singapore", .75) - .1;
     if (xIn(t, c2, c3)) { const b = W.board; tf(b, b.getAttribute("transform") + " translate(0 12) scale(1.16)"); } }; })();
 
 /* ======================================================================================================================

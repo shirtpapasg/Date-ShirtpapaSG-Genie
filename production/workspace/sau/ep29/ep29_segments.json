@@ -148,15 +148,18 @@
   {
    "id": "hook",
    "scene": "coldOpen",
-   "text": "A flash of red, high over Marina Bay. And only then... BOOM! On New Year's Eve, fireworks light up skies around the world. But where do their colours come from? And why do we see the flash before we hear the bang?",
+   "pauses": {
+    "1": 1.0
+   },
+   "text": "A flash of red, high over Marina Bay. And only then... On New Year's Eve, fireworks light up skies around the world. But where do their colours come from? And why do we see the flash before we hear the bang?",
    "sfx": [
     [
      "sparkle@-6",
      "flash"
     ],
     [
-     "fw_boom@-6",
-     "boom"
+     "fw_boom@-2",
+     "then+0.75"
     ],
     [
      "fw_crackle@-10",
@@ -313,11 +316,16 @@
    "id": "j3",
    "scene": "povLaunch",
    "soft": true,
-   "text": "Whoosh! A lift charge below you burns, and launches your shell high into the sky. Chemical potential energy becomes kinetic energy. You're moving fast!",
+   "lead": 0.8,
+   "text": "A lift charge below you burns, and launches your shell high into the sky. Chemical potential energy becomes kinetic energy. You're moving fast!",
    "sfx": [
     [
-     "whoosh",
-     "whoosh"
+     "fw_launch",
+     0.0
+    ],
+    [
+     "lift_thump",
+     0.05
     ],
     [
      "lift_thump@-6",
@@ -483,8 +491,11 @@
    "id": "j10",
    "scene": "povEnergy",
    "soft": true,
-   "text": "As the shell bursts and you burn, chemical potential energy changes into light energy, heat energy, and sound energy. BANG! And you're flying, so you have kinetic energy too.",
+   "text": "As the shell bursts and you burn, chemical potential energy changes into light energy, heat energy, and sound energy. And you're flying, so you have kinetic energy too.",
    "hold": 0.4,
+   "pauses": {
+    "0": 0.8
+   },
    "sfx": [
     [
      "pop",
@@ -503,8 +514,8 @@
      "sound"
     ],
     [
-     "fw_boom@-6",
-     "bang"
+     "fw_boom_near@-2",
+     "energy#4+0.85"
     ],
     [
      "pass_by",
@@ -579,7 +590,7 @@
    "id": "j13",
    "scene": "bayRace",
    "soft": true,
-   "text": "Across the bay, people see your red light at once. But the bang takes about three seconds to reach someone one kilometre away. Flash first, then bang!",
+   "text": "Across the bay, people see your red light at once. But the bang takes about three seconds to reach someone one kilometre away. Flash first, then the bang.",
    "hold": 0.8,
    "sfx": [
     [
@@ -963,8 +974,12 @@
      "watch"
     ],
     [
+     "lid_clang@-8",
+     "bangs+1.15"
+    ],
+    [
      "lid_clang@-4",
-     "later"
+     "meet+0.85"
     ],
     [
      "ding",
@@ -975,7 +990,7 @@
   {
    "id": "think",
    "scene": "think",
-   "text": "Think about it! Sunlight looks white. But after the rain, a rainbow shows red, orange, yellow, green, blue and violet. Where do a rainbow's colours come from? Answer next time!",
+   "text": "Think about it! Sunlight looks white. But after the rain, a rainbow shows red, orange, yellow, green, blue, indigo and violet. Where do a rainbow's colours come from? Answer next time!",
    "hold": 0.4,
    "sfx": [
     [

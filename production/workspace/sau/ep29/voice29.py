@@ -43,8 +43,8 @@ def heart(s):
             call(pt, 'Formula', f'{med * shift} * 2 ^ ({swing} * log2(self / {med}))'); call([pt, m], 'Replace pitch tier')
             x = call(m, 'Get resynthesis (overlap-add)').values[0]; idx = np.where(np.abs(x) > 0.01)[0]; x = x[max(0, idx[0] - 120): idx[-1] + 240]
             sf.write(f, x.astype(np.float32), SR)
-        x, _ = sf.read(f); parts += [x, np.zeros(int(SR * gap))]
-    x = np.concatenate(parts[:-1]); sp = x[np.abs(x) > 0.003]
+        x, _ = sf.read(f); parts += [x, np.zeros(int(SR * (gap + float(s.get('pauses', {}).get(str(i), 0)))))]   # FIX 12 Dec 2026: a held beat after a sentence (the sound effect plays there instead of a spoken sound word)
+    x = np.concatenate([np.zeros(int(SR * s.get('lead', 0)))] + parts[:-1]); sp = x[np.abs(x) > 0.003]   # FIX: a lead-in silence (the launch sound plays first)
     return np.clip(x * (10 ** ((-21.7 + gain) / 20) / np.sqrt(np.mean(sp ** 2))), -0.98, 0.98)
 def resample(x, sr, to):
     if sr == to: return x
@@ -67,7 +67,7 @@ def mouth(x):
 MOUTH = {}
 for s in spec['segments']:
     if s.get('silent'): continue
-    who = s.get('who', 'heart'); f = f"{out}/{s['id']}.wav"; meta = f"{out}/{s['id']}.txt"; key = who + '|' + str(s.get('soft')) + '|' + s['text']
+    who = s.get('who', 'heart'); f = f"{out}/{s['id']}.wav"; meta = f"{out}/{s['id']}.txt"; key = who + '|' + str(s.get('soft')) + '|' + s['text'] + ('|lead%s' % s['lead'] if s.get('lead') else '') + ('|p%s' % json.dumps(s['pauses'], sort_keys=True) if s.get('pauses') else '')
     if os.path.exists(f) and os.path.exists(meta) and open(meta).read() == key: x, _ = sf.read(f)
     else:
         x = heart(s) if who == 'heart' else buddy(who, s['text'])

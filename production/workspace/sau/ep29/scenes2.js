@@ -15,7 +15,7 @@ S.worldSG = (() => { const s = scene("worldSG", "#48cae4", "#90e0ef"), st = xWho
   s.lbl = g19Label(s.A, "📍 MARINA BAY, SINGAPORE", "#e63946", 50); s.sgL = g19Label(s.A, "SINGAPORE", INK, 46); s.date = chip(s.A, "📅 31 DECEMBER 2026", "#3a0ca3", {fs: 54});
   s.B = nG(st); s.camB = nG(s.B); s.bay = eBay(s.camB, {sd: 101, pontoon: 820, yP: 960}); s.bB = [FW.red, FW.green, FW.blue, FW.gold].map(c => fBurst(s.camB, c, 160));
   s.parts = [FW.red, FW.green, FW.blue, FW.gold].map((c, i) => { const g = nG(s.B); el("rect", xA({x: -120, y: -52, width: 240, height: 104, rx: 24, fill: c, "stroke-width": 7}), g); xT(g, 0, 18, `PART ${i + 1}`, 44, "#fff"); return g; });
-  s.from = chip(s.B, "🕥 from 10.30 pm", "#3a0ca3", {fs: 50}); s.y27 = chip(s.B, "→ the first minutes of 2027 🎉", "#f72585", {fs: 50}); s.cd = g19Label(s.B, "MARINA BAY SINGAPORE COUNTDOWN", "#3a0ca3", 44);
+  s.from = chip(s.B, "🕥 from 10.30 pm", "#3a0ca3", {fs: 50}); s.y27 = chip(s.B, "→ the first minutes of 2027 🎉", "#f72585", {fs: 50}); s.cd = g19Label(s.B, "MARINA BAY SINGAPORE COUNTDOWN", "#3a0ca3", 44); { const r = s.cd.firstChild, w = 31 * 44 * .7 + 60; set(r, "x", -w / 2); set(r, "width", w); }   /* FIX: the pill fits its words */
   s.C = nG(st); s.camC = nG(s.C); eBg(s.camC, "#caf0f8", "#90e0ef"); s.lic = xCard(s.camC, "LICENCE", "#1d3557", 900, 560); s.cap = fCap(s.camC); s.tk = xTick(s.camC, 60);
   xT(s.lic, 0, 30, "fireworks need a licence", 54, INK, {class: ""}); xT(s.lic, 0, 120, "from the police", 54, "#1d3557", {class: ""});
   s.D = nG(st); s.camD = nG(s.D); s.bayD = eBay(s.camD, {sd: 103, pontoon: 900, yP: 860}); s.bD = [FW.violet, FW.green].map(c => fBurst(s.camD, c, 150)); s.fam = fCrowd(s.camD, 100, 1700, 2.6, 104);
@@ -63,6 +63,9 @@ S.worldIN = (() => { const s = scene("worldIN", "#48cae4", "#90e0ef"), st = xWho
    professionals · CPSC". */
 S.worldUS = (() => { const s = scene("worldUS", "#48cae4", "#90e0ef"), st = xWhole(s), M = GEO29.US;
   s.A = nG(st); s.camA = nG(s.A); g19Map(s.camA, M, {main: "usa", mainCol: "#bde0fe", lines: "states"}); el("path", {d: M.pa, fill: "#ffb703", stroke: INK, "stroke-width": 3}, s.camA); s.pin = g19Pin(s.camA);
+  /* FIX (static map): small bursts pop over big cities (New York, Washington, Boston, Chicago, Los Angeles, Seattle) */
+  { const P = KF.usProj(M), C = [[-74.0, 40.7], [-77.04, 38.9], [-71.06, 42.36], [-87.63, 41.88], [-118.24, 34.05], [-122.33, 47.6]], cols = [FW.red, FW.blue, FW.gold, FW.green, FW.violet, FW.red];
+    s.cityB = C.map(([lo, la], i) => { const q = P(lo, la), b = fBurst(s.camA, cols[i], 46); b.x = q[0]; b.y = q[1] - 50; b.d = el("circle", {cx: q[0], cy: q[1], r: 7, fill: "#fff", stroke: INK, "stroke-width": 3}, s.camA); return b; }); }
   s.lA = g19Label(s.A, "📍 USA", "#3a0ca3", 56); s.jul = chip(s.A, "🎆 4 JULY · INDEPENDENCE DAY", "#e63946", {fs: 52}); s.phl = xCard(s.A, "SINCE 1777", "#3a0ca3", 900, 280); xT(s.phl, 0, 50, "4 July 1777 · Philadelphia", 52, INK, {class: ""});
   s.B = nG(st); s.camB = nG(s.B); s.bayB = eBay(s.camB, {sd: 121, yP: 2000, h: .8}); s.bB = [FW.red, FW.blue, FW.yellow].map(c => fBurst(s.camB, c, 170)); s.n250 = chip(s.B, "2026: the 250th Independence Day!", "#3a0ca3", {fs: 54});
   s.C = nG(st); s.camC = nG(s.C); eBg(s.camC, "#0a0f33", "#3c1f7a"); el("rect", {x: -700, y: 560, width: 3300, height: 140, fill: "#1b2a6b"}, s.camC); el("rect", {x: -700, y: 690, width: 3300, height: 700, fill: "#2d6a4f"}, s.camC);
@@ -71,6 +74,7 @@ S.worldUS = (() => { const s = scene("worldUS", "#48cae4", "#90e0ef"), st = xWho
   s.run = t => { const a = (w, f) => xW("us1", w, f), b = (w, f) => xW("us2", w, f), t0 = SC.worldUS.t0, tB = a("fiftieth", .82) - .6, s2 = xSeg("us2"), tC = s2 ? s2.t0 - .2 : 1e9, ts = a("seventeen", .6) - .2, P = M.phila;
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, t >= tC);
     eCam(s.camA, t, [[t0, 960, 520, .92], [ts, 960, 520, .92], [ts + 1.2, P[0] - 150, P[1] + 60, 2]]); g19PinRun(s.pin, P[0], P[1], t, a("fourth", .3), t > ts ? .7 : 1.1);
+    s.cityB.forEach((b, i) => { b.run(t, b.x, b.y, fEvery(t, t0 + .6 + i * .55, 3.3), {noTrail: true}); tf(b.d, `translate(${b.x} ${b.y + 50}) scale(${Math.max(0, pop(t, t0 + .4 + i * .55))}) translate(${-b.x} ${-b.y - 50})`); });
     popAt(s.lA, 400, 140, t, t0 + .2); op(s.lA, t < ts ? 1 : 0); popAt(s.jul, 810, 780, t, a("independence", .35)); op(s.jul, t < ts ? 1 : 0); popAt(s.phl, 810, 720, t, ts + .4, .9);
     eCam(s.camB, t, [[tB, 810, 420, 1.15], [tC, 810, 470, 1]]); let mx = 0; s.bB.forEach((q, i) => { mx = Math.max(mx, q.run(t, 450 + i * 360, 220 + 60 * (i % 2), fEvery(t, tB + .2 + i * .5, 2.4))); }); s.bayB.water.run(t, FW.red, mx * .4);
     popAt(s.n250, 810, 860, t, a("fiftieth", .82) - .3);
@@ -97,7 +101,7 @@ S.count = (() => { const s = scene("count", "#14213d", "#3c1f7a"), st = xWhole(s
     const tf1 = tB + .4; eCam(s.camB, t, [[tB, 700, 480, 1.08], [tC, 810, 480, 1]]); const k = s.bB.run(t, 520, 230, tf1, {noTrail: true}); s.bay.water.run(t, FW.green, k); s.bay.far.lit(FW.green, k);
     tf(s.adult, "translate(1250 1010) scale(-1 1)"); tf(s.kid, "translate(1080 1010) scale(-.74 .74)"); xBodyLife(s.kid, t);
     s.cnt.forEach((g, i) => { popAt(g, 1000 + i * 190, 520, t, tf1 + 1 + i, .8); op(g, t >= tf1 + .98 + i && t < tC ? 1 : 0); }); xWordRun(s.boom, 1190, 330, t, tf1 + 3, 1.3); popAt(s.cf, 810, 100, t, tB + .2);
-    popAt(s.r1, 700, 330, t, tC + .1, .95); popAt(s.ex, 700, 520, t, a("kilometres", .7)); popAt(s.r2, 700, 720, t, a("usa", .85), .95);
+    const pu = i => .95 * (1 + .025 * Math.sin(t * 3 + i * 1.5)); popAt(s.r1, 700, 330, t, tC + .1, pu(0)); popAt(s.ex, 700, SHORT ? 540 : 520, t, a("kilometres", .7), SHORT ? 1.8 : 1); popAt(s.r2, 700, 720, t, a("usa", .85), pu(1));   /* FIX: the cards breathe; in the Short the example label is bigger */
     if (xCUrun(s.cuB, "basil2", t)) { const t1 = xSeg("basil2").t0; op(s.wB.bolt, on(t, t1 + .3, t1 + 1, .15)); s.cB.forEach((g, i) => popAt(g, 1050 + i * 200, 240, t, xW("basil2", "count", .7) + i)); } };
   return s; })();
 
@@ -119,10 +123,10 @@ S.recap = (() => { const s = scene("recap", "#caffbf", "#9bf6ff"), st = xWhole(s
   s.run = t => { const a = (w, f) => xW("tb", w, f), t0 = SC.recap.t0, T1 = a("six", .2) - .5, T2 = a("firework's", .32) - .15, T3 = a("four", .62) - .5, tl = a("long", .82);
     xVis(s.A, t < T1); xVis(s.B, xIn(t, T1, T2)); xVis(s.C, xIn(t, T2, T3)); xVis(s.D, t >= T3);
     popAt(s.tA, 810, 300, t, t0 - .1); popAt(s.bk, 810, 640, t, t0 + .3);
-    popAt(s.cB, 810, 100, t, T1 + .1); popAt(s.def, 810, 360, t, a("energy", .4), .95); s.cyc.forEach((e, i) => tf(e, `translate(${360 + i * 300} 700) scale(${Math.max(0, pop(t, a("converted", .5) + i * .25))})`));
+    popAt(s.cB, 810, 100, t, T1 + .1); popAt(s.def, 810, 360, t, a("energy", .4), .95); s.cyc.forEach((e, i) => { const hop = Math.max(0, Math.sin(Math.PI * clamp((t - a("converted", .5) - 1 - i * .45) % 2.2 / .5))); tf(e, `translate(${360 + i * 300} ${700 - 26 * hop}) scale(${Math.max(0, pop(t, a("converted", .5) + i * .25)) * (1 + .05 * Math.sin(t * 3 + i))})`); });   /* FIX: the forms hop in turn, one form becoming the next */
     eCam(s.camC, t, [[T2, 810, 300, 1.25], [a("light", .5), 810, 480, 1], [T3, 810, 500, 1.04]]); popAt(s.src, 810, 330, t, a("chemical", .35)); s.fw.run(t, 810, 140, fEvery(t, T2 + .1, 2.4), {noTrail: true});
-    const W = ["light", "heat", "sound", "kinetic"]; s.en.forEach((g, i) => { const w = a(W[i], .4 + i * .05); popAt(g, 240 + i * 380, 760, t, w); popAt(s.ars[i], lerp(810, 240 + i * 380, .55), 560, t, w - .15, .6);
-      tf(s.ars[i], `translate(${lerp(810, 240 + i * 380, .55)} 560) rotate(${Math.atan2(380, (240 + i * 380) - 810) * 180 / Math.PI}) scale(${.6 * Math.max(0, pop(t, w - .15))})`); });
+    const W = ["light", "heat", "sound", "kinetic"]; s.en.forEach((g, i) => { const w = a(W[i], .4 + i * .05); popAt(g, 240 + i * 380, 760 + 5 * Math.sin(t * 2.2 + i * 1.3), t, w, 1 + .03 * on(t, w + .3, 1e9) * Math.sin(t * 4 - i)); popAt(s.ars[i], lerp(810, 240 + i * 380, .55), 560, t, w - .15, .6);
+      tf(s.ars[i], `translate(${lerp(810, 240 + i * 380, .55)} 560) rotate(${Math.atan2(380, (240 + i * 380) - 810) * 180 / Math.PI}) scale(${.6 * Math.max(0, pop(t, w - .15)) * (1 + .1 * on(t, w + .3, 1e9) * Math.max(0, Math.sin(t * 4 - i * .8)))})`); });   /* FIX: the arrows pulse, energy flowing out */
     eCam(s.camD, t, [[T3, 810, 480, 1], [tl - .2, 810, 500, 1.05], [tl + .8, 1100, 650, 1.35]]); popAt(s.cD, 810, 90, t, T3 + .1); popAt(s.see, 810, 230, t, a("object", .7), .85);
     const tf1 = a("light#2", .72); s.fwD.run(t, 260, 560, fEvery(t, T3 + .4, 3), {noTrail: true}); tf(s.eye, "translate(1300 560) scale(.9)"); tf(s.ear, "translate(1330 820) scale(.6)"); op(s.ear, ramp(t, tl - .2, tl + .2)); op(s.tintD, ramp(t, tl - .2, tl + .4));
     const kr = ramp(t, tf1, tf1 + .3); set(s.ray, "d", `M330 560 L${lerp(330, 1160, kr)} 560`); op(s.ray, kr > 0 ? .9 : 0); popAt(s.lEye, 700, 640, t, tf1 + .3);
@@ -139,22 +143,22 @@ S.try = (() => { const s = scene("try", "#bde0fe", "#e0fbfc"), st = xWhole(s);
     trees.forEach(([x, y]) => { const tr = nG(p, {transform: `translate(${x} ${y})`}); el("rect", xA({x: -16, y: -120, width: 32, height: 120, fill: "#7f5539", "stroke-width": 5}), tr); el("circle", xA({cy: -160, r: 80, fill: "#52b788", "stroke-width": 6}), tr); }); };
   s.A = nG(st); s.cam = nG(s.A); field(s.cam, [[-60, 600], [1700, 600], [820, 560]]);
   el("path", {d: "M360 990 H1200", stroke: "#fff", "stroke-width": 8, "stroke-dasharray": "26 22"}, s.cam); s.steps = g19Label(s.cam, "about 200 big steps", INK, 44);
-  s.kid = xKidN(s.cam); s.ad = fAdult(s.cam, {h: 380, col: "#e76f51"}); s.lids = fLids(s.cam, 1); s.clang = xWord(s.cam, "clang!", "#e85d04", 80);
+  s.kid = xKidN(s.cam); s.ad = fAdult(s.cam, {h: 380, col: "#e76f51"}); s.hl = fHeldLids(s.ad); s.clang = xWord(s.cam, "clang!", "#e85d04", 80);
   s.tag = chip(s.A, "🔍 TRY THIS, with a grown-up!", "#e63946", {fs: 54}); s.field = g19Label(s.A, "🌳 a big, open field, far from roads", "#2d6a4f", 40); s.once = g19Label(s.A, "just once", "#e85d04", 40);
   s.S = nG(st); eBg(s.S, "#fdf0d5", "#f6d7a7"); const win = (x0) => { const g = nG(s.S), c = xClip(g, ["rect", {x: x0, y: 280, width: 540, height: 580, rx: 30}]); field(c, [[x0 + 90, 600]]); el("rect", xA({x: x0, y: 280, width: 540, height: 580, rx: 30, fill: "none", "stroke-width": 9}), g); g.c = c; return g; };
-  s.wL = win(160); s.wR = win(780); s.adS = fAdult(s.wL.c, {h: 520, col: "#e76f51"}); tf(s.adS, "translate(600 860) scale(-1 1)"); tf(s.adS.arm, "translate(0 -210) rotate(-80)"); s.lidS = fLids(s.wL.c, 1.1);
+  s.wL = win(160); s.wR = win(780); s.adS = fAdult(s.wL.c, {h: 520, col: "#e76f51"}); tf(s.adS, "translate(600 860) scale(-1 1)"); s.hlS = fHeldLids(s.adS);
   s.kS = xKidN(s.wR.c); tf(s.kS, "translate(1120 860) scale(-1.05 1.05)"); s.clS = xWord(s.wR.c, "clang!", "#e85d04", 90);
   s.eyeC = g19Label(s.S, "👀 see the lids meet", "#3a0ca3", 42); s.earC = g19Label(s.S, "👂 hear it a moment later", "#3a0ca3", 40);
   s.B = nG(st); eBg(s.B, "#fff3c4", "#ffe8a3"); s.card = eNote(s.B, ["Light is faster than sound!", "⚡ first, then 🔊"], "#e63946", 66);
   s.run = t => { const a = (w, f) => xW("try", w, f), t0 = SC.try.t0, tb = a("bangs", .5), tW = a("watch", .45) - .15, tm = a("meet", .4), tc = tm + .8, tL = a("light", .2) - .1;
     xVis(s.A, t < tW); xVis(s.S, xIn(t, tW, tL)); xVis(s.B, t >= tL);
     eCam(s.cam, t, [[t0, 810, 600, 1], [a("steps", .6), 810, 640, .95], [tb - .3, 1150, 700, 1.3], [tb + .5, 1150, 700, 1.3], [tb + 1.1, 560, 700, 1.2]]);
-    tf(s.kid, "translate(300 1000) scale(.62)"); xBodyLife(s.kid, t); tf(s.ad, "translate(1250 1000) scale(-1 1)"); tf(s.ad.arm, "translate(0 -210) rotate(-80)");
-    const kb = ease(ramp(t, tb, tb + .3)) * (1 - ramp(t, tb + .45, tb + .9)); s.lids.k(kb); tf(s.lids, "translate(1100 740) scale(.55)");
+    tf(s.kid, "translate(300 1000) scale(.62)"); xBodyLife(s.kid, t); tf(s.ad, "translate(1250 1000) scale(-1 1)"); /* FIX: the lids are in the grown-up's hands */
+    const kb = ease(ramp(t, tb, tb + .3)) * (1 - ramp(t, tb + .45, tb + .9)); s.hl.set(-78, kb, on(t, tb + .28, tb + .5, .06));
     popAt(s.steps, 800, 860, t, a("steps", .6)); popAt(s.tag, 810, 90, t, t0); popAt(s.field, 810, 190, t, a("field", .5)); op(s.field, t < tb - .3 ? 1 : 0);
-    popAt(s.once, 1100, 560, t, a("once", .5)); xWordRun(s.clang, 560, 600, t, tb + 1.1, 1.4);
-    const km = ease(ramp(t, tm - .3, tm)) * (1 - ramp(t, tm + .2, tm + .7)); s.lidS.k(km); tf(s.lidS, "translate(390 520) scale(.95)"); xBodyLife(s.kS, t);
-    xWordRun(s.clS, 1050, 420, t, tc, 1.8); popAt(s.eyeC, 420, 230, t, tW + .2); popAt(s.earC, 1050, 230, t, a("hear", .5));
+    popAt(s.once, 1100, 560, t, a("once", .5)); xWordRun(s.clang, 560, 600, t, tb + 1.15, 1.4);
+    const km = ease(ramp(t, tm - .3, tm)) * (1 - ramp(t, tm + .2, tm + .7)); s.hlS.set(-78, km, on(t, tm - .02, tm + .25, .06));   /* the lids meet ON "meet", with a flash; the clang comes 0.85 s later */ xBodyLife(s.kS, t);
+    xWordRun(s.clS, 1050, 420, t, tm + .85, 1.8); popAt(s.eyeC, 420, 230, t, tW + .2); popAt(s.earC, 1050, 230, t, a("hear", .5));
     popAt(s.card, 810, 470, t, tL + .1, .9); };
   return s; })();
 
@@ -167,7 +171,7 @@ S.think = (() => { const s = scene("think", "#3a0ca3", "#7209b7"), st = xWhole(s
   s.B = nG(st); s.camB = nG(s.B); eBg(s.camB, "#a9d6e5", "#e0fbfc"); el("rect", {x: -700, y: 820, width: 3300, height: 600, fill: "#74c69d"}, s.camB);
   s.rb = fRainbow(s.camB, 760); tf(s.rb, "translate(810 820)"); s.hdb = [fHDB(s.camB, 380, 600), fHDB(s.camB, 340, 520, {trim: "#457b9d"})]; tf(s.hdb[0], "translate(260 840)"); tf(s.hdb[1], "translate(1380 840)");
   s.pud = [0, 1, 2].map(i => el("ellipse", {cx: 500 + i * 330, cy: 920 + (i % 2) * 30, rx: 120, ry: 22, fill: "#a8dadc", opacity: .8}, s.camB)); s.rain = g19Label(s.camB, "after the rain", "#457b9d", 44);
-  s.cw = ["red", "orange", "yellow", "green", "blue", "violet"].map((w, i) => xT(s.camB, 0, 0, w, 54, ["#e63946", "#f77f00", "#e9a800", "#2d6a4f", "#3a86ff", "#7b2cbf"][i]));
+  s.cw = ["red", "orange", "yellow", "green", "blue", "indigo", "violet"].map((w, i) => xT(s.camB, 0, 0, w, 50, ["#e63946", "#f77f00", "#e9a800", "#2d6a4f", "#3a86ff", "#3d348b", "#7b2cbf"][i]));
   s.C = nG(st); eBg(s.C, "#3a0ca3", "#7209b7"); s.rbC = fRainbow(s.C, 420); s.q = xCard(s.C, "THINK ABOUT IT", "#f72585", 1150, 300); xT(s.q, 0, 40, "Where do a rainbow's colours come from?", 50, INK, {class: ""}); s.qm = eQ(s.C, 160);
   s.ans = chip(s.C, "Answer next time!", "#f72585", {fs: 60});
   s.run = t => { const a = (w, f) => xW("think", w, f), t0 = SC.think.t0, tB = a("after", .3) - .15, tC = a("where", .62) - .15;
@@ -175,7 +179,7 @@ S.think = (() => { const s = scene("think", "#3a0ca3", "#7209b7"), st = xWhole(s
     popAt(s.title, 810, 120, t, t0 - .2); tf(s.sun, `translate(260 380) scale(${Math.max(0, pop(t, t0 + .2))})`); tf(s.beam, "translate(260 380)"); op(s.beam, .7 * ease(ramp(t, a("sunlight", .3), a("sunlight", .3) + .8)));
     popAt(s.white, 1100, 640, t, a("white", .4));
     eCam(s.camB, t, [[tB, 810, 600, 1.15], [a("red", .5), 810, 520, 1], [tC, 810, 500, .98]]); popAt(s.rain, 810, 830, t, tB + .2);
-    const W = ["red", "orange", "yellow", "green", "blue", "violet"]; let n = 0; W.forEach((w, i) => { const x = a(w, .45 + i * .06); n += ramp(t, x - .1, x + .2); popAt(s.cw[i], 190 + i * 200, 130, t, x); }); s.rb.show(n);
+    const W = ["red", "orange", "yellow", "green", "blue", "indigo", "violet"]; let n = 0; W.forEach((w, i) => { const x = a(w, .45 + i * .05); n += ramp(t, x - .1, x + .2); popAt(s.cw[i], 150 + i * 180, 130, t, x); }); s.rb.show(n);
     tf(s.rbC, "translate(810 1000)"); s.rbC.show(6 * ramp(t, tC, tC + .6)); popAt(s.q, 760, 470, t, tC + .1, .95); eQRun(s.qm, 1500, 620, t, tC + .5); popAt(s.ans, 810, 780, t, a("answer", .95)); };
   return s; })();
 
@@ -192,7 +196,7 @@ S.close = (() => { const s = scene("close", "#3a0ca3", "#7209b7"), st = xWhole(s
   s.run = t => { const a = (w, f) => xW("close", w, f), t0 = SC.close.t0, tB = a("happy", .9) - .15;
     xVis(s.A, t < tB); xVis(s.B, t >= tB);
     eCam(s.camA, t, [[t0, 810, 480, 1], [tB, 700, 520, 1.1]]); popAt(s.rem, 600, 120, t, t0 - .1);
-    s.rows.forEach((g, i) => popAt(g, 30, 320 + i * 220, t, a(g.w, .3 + i * .25) - .1));
+    s.rows.forEach((g, i) => popAt(g, 30, 320 + i * 220, t, i ? a(g.w, .3 + i * .25) - .1 : Math.min(a(g.w, .3) - .1, t0 + .05)));   /* FIX: the first row lands with the card */
     eCam(s.camB, t, [[tB, 810, 420, 1.1], [tB + 4, 810, 480, 1]]); let mx = 0; s.bB.forEach((q, i) => { mx = Math.max(mx, q.run(t, 520 + i * 330, 220 + 40 * (i % 2), fEvery(t, tB + .1 + i * .5, 2.2))); }); s.bay.water.run(t, FW.green, mx * .4);
     tf(s.ad, "translate(200 1010)"); tf(s.kid, "translate(370 1010) scale(.74)"); xBodyLife(s.kid, t);
     s.bud.forEach((b, i) => xShow(b, [800, 1060, 1320][i], 1010 - 20 * Math.abs(Math.sin((t - tB) * 5 + i)), 300, "cheer", t, {flip: i === 2})); popAt(s.hny, 810, 560, t, tB + .2); };

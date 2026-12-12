@@ -70,7 +70,7 @@ S.povLaunch = (() => { const s = scene("povLaunch", "#0a0f33", "#2a1a6e"), st = 
   s.shC = fShell(s.C, 70); s.youC = xYouTag(s.C, "you're in here!"); s.fast = xWord(s.C, "FAST!", "#ffd166", 90);
   s.e1 = chip(s.C, "chemical potential energy", "#7b2cbf", {fs: 40}); s.e2 = chip(s.C, "kinetic energy", "#0077b6", {fs: 40}); s.ar = arrowG(s.C, "#ffd166");
   s.tag = pTag(st);
-  s.run = t => { const j3 = xSeg("j3"), a = (w, f) => xW("j3", w, f), t0 = SC.povLaunch.t0, tW = j3 ? a("whoosh", .2) : pT0("j2") + 1.1, tB = tW + .5, tC = tW + 1.3;
+  s.run = t => { const j3 = xSeg("j3"), a = (w, f) => xW("j3", w, f), t0 = SC.povLaunch.t0, tW = j3 ? j3.t0 + .08 : pT0("j2") + 1.1   /* FIX: Heart no longer says "Whoosh!"; the launch sound opens j3 */, tB = tW + .5, tC = tW + 1.3;
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, t >= tC);
     eCam(s.camA, t, [[t0, 810, 600, 1.1], [tW, 810, 560, 1], [tB, 810, 300, 1]]); const up = ease(ramp(t, tW, tB));
     tf(s.shA, `translate(810 ${790 - 900 * up})`); s.shA.fuse(.05); op(s.shA.spark, 0); tf(s.glowA, "translate(810 860)"); op(s.glowA, .7 * on(t, tW - .15, tW + .6, .15));
@@ -135,7 +135,7 @@ S.povGlow = (() => { const s = scene("povGlow", "#0a0f33", "#2a1a6e"), st = xWho
     set(s.tr, "stroke", kr > .5 ? FW.red : "#ff9f1c");
     s.far.forEach((q, i) => { tf(q, `translate(${q.x + 40 * Math.sin(t * .8 + i)} ${q.y + 30 * Math.cos(t + i)})`); q.glow(q.c, ramp(t, t0 + .5 + i * .3, t0 + 1 + i * .3)); });
     tf(s.th, `translate(1600 ${880}) scale(${.8 * Math.max(0, pop(t, th - .4))})`); s.th.k(lerp(.2, .95, ease(ramp(t, tb, th + .6))));
-    xWordRun(s.hot, 400, 880, t, th, 1.8, -4); xWordRun(s.red, 1240, 260, t, tr, 2.2); showCard(s.card, t, a("strontium", .5), 1e9, 880);
+    xWordRun(s.hot, SHORT ? 810 : 400, SHORT ? 760 : 880, t, th, 1.8, -4);   /* FIX: inside the Short frame */ xWordRun(s.red, 1240, 260, t, tr, 2.2); showCard(s.card, t, a("strontium", .5), 1e9, 880);
     popAt(s.tag, 810, 70, t, t0 - .2); };
   return s; })();
 
@@ -161,7 +161,7 @@ S.povAtom = (() => { const s = scene("povAtom", "#2b1d0e", "#5c3d2e"), st = xWho
     s.rays.forEach((r, i) => { const k = ease(ramp(t, tl + i * .08, tl + .4 + i * .08)); tf(r, `translate(810 480) rotate(${[-30, 30, 150, 210, 90, -90][i]}) scale(${k} 1)`); op(r, k > 0 ? 1 : 0); });
     popAt(s.lP, 810, 820, t, a("atoms", .4)); op(s.lP, t < ti ? 1 : 0); popAt(s.lIn, 400, 820, t, a("take", .5)); popAt(s.lOut, 1220, 820, t, tl);
     showCard(s.ex, t, a("extra", .3) - .1, a("atoms", .4) + 2, 120); xWordRun(s.red, 810, 160, t, tr, 2.5);
-    s.cols.forEach((g, i) => { const w = cs ? xW("cols", g.w, .2 + i * .2) : 1e9; tf(g, SHORT ? `translate(${810 + (i % 2 ? 300 : -300)} ${i < 2 ? 200 : 860})` : `translate(${330 + i * 380} 480)`); popAt(g.p, 0, 0, t, w - .2); popAt(g.m, 0, -200, t, w - .2, .95);
+    s.cols.forEach((g, i) => { const w = cs ? xW("cols", g.w, .2 + i * .2) : 1e9; tf(g, SHORT ? `translate(${810 + (i % 2 ? 300 : -300)} ${i < 2 ? 200 : 860})` : `translate(${330 + i * 380} 480)`); popAt(g.p, 4 * Math.sin(t * 9 + i * 2), 4 * Math.cos(t * 7.5 + i), t, w - .2);   /* FIX: the hot atoms jiggle */ popAt(g.m, 0, -200, t, w - .2, .95);
       const cw = cs ? xW("cols", ["red", "green", "blue", "yellow"][i], .3 + i * .2) : 1e9; popAt(g.c, 0, SHORT ? 20 : 230, t, cw); op(g.p.glow, .7 * ramp(t, cw, cw + .3)); });
     popAt(s.tag, 810, 70, t, t0 - .2); op(s.tag, (t < a("extra", .3) - .1 || t > a("atoms", .4) + 2.2) && t < tB ? 1 : 0); op(s.lB, 0); op(s.lB2, 0); };
   return s; })();
@@ -196,7 +196,7 @@ S.povEnergy = (() => { const s = scene("povEnergy", "#0a0f33", "#2a1a6e"), st = 
     popAt(s.src, 810, 110, t, a("chemical", .4)); const W = ["light", "heat", "sound", "kinetic"];
     s.en.forEach((g, i) => { const w = a(W[i], .4 + i * .1); popAt(g, 240 + i * 380, 640, t, w); const kk = ease(ramp(t, w - .3, w));
       set(s.ars[i], "d", `M810 160 Q${lerp(810, 240 + i * 380, .5)} 380 ${lerp(810, 240 + i * 380, kk)} ${lerp(160, 560, kk)}`); op(s.ars[i], kk > 0 ? .8 : 0); });
-    xWordRun(s.bang, 1400, 360, t, a("bang", .5), 1.4);
+    xWordRun(s.bang, 1400, 360, t, a("energy#4", .5) + .8, 1.4);   /* FIX: on the fw_boom_near sound (Heart no longer says "BANG!") */
     s.spd.forEach((e, i) => { const y = (i * 61) % 1100 - 60, x = 1800 - (((i * 173) + (t - tB) * 1500) % 2100); set(e, "d", `M${x} ${y} L${x + 160} ${y}`); });
     const yy = 480 + 15 * Math.sin(t * 2); tf(s.youB, `translate(700 ${yy})`); s.youB.glow(FW.red, 1); set(s.trB, "d", `M640 ${yy} L120 ${yy + 40}`); popAt(s.kin, 810, 860, t, tB + .2);
     popAt(s.tag, 810, 70, t, t0 - .2); op(s.tag, t >= tB ? 1 : 0); };
@@ -236,10 +236,10 @@ S.bayRace = (() => { const s = scene("bayRace", "#3a4a8c", "#7b6cb0"), st = xWho
   s.cam = nG(st); eBg(s.cam, "#2b3a7a", "#8e7cc3"); s.tint = eTint(s.cam, "#9d8fd0", "#e3d9ff"); el("rect", {x: -700, y: 720, width: 3300, height: 700, fill: "#264b8c"}, s.cam); for (let i = 0; i < 10; i++) el("path", {d: `M${-100 + i * 200} ${780 + (i % 3) * 50} q20 -10 40 0 t40 0`, fill: "none", stroke: "#a8dadc", "stroke-width": 4, opacity: .5}, s.cam);
   el("rect", {x: 1330, y: 700, width: 900, height: 700, fill: "#4a4e69"}, s.cam); s.pp = fCrowd(s.cam, 1380, 1760, 2.2, 81); tf(s.pp, "translate(0 760)");
   s.pon = fPontoon(s.cam, 300, {n: 4}); tf(s.pon, "translate(260 730) scale(.7)"); s.fb = fBurst(s.cam, FW.red, 150);
-  s.ruler = nG(s.cam); el("path", {d: "M260 860 H1500", stroke: "#fff", "stroke-width": 8}, s.ruler); el("path", {d: "M260 830 V890 M1500 830 V890", stroke: "#fff", "stroke-width": 8}, s.ruler); s.km = xT(s.ruler, 880, 840, "about 1 km", 52, "#fff");
+  s.ruler = nG(s.cam); el("path", {d: "M260 860 H1500", stroke: "#fff", "stroke-width": 8}, s.ruler); el("path", {d: "M260 830 V890 M1500 830 V890", stroke: "#fff", "stroke-width": 8}, s.ruler); s.km = xT(s.ruler, 880, 840, "about 1 km", SHORT ? 84 : 52, "#fff");
   s.beam = el("path", {stroke: "#ff8fa3", "stroke-width": 14, "stroke-linecap": "round", opacity: 0}, s.cam); s.ring = fRing(s.cam, "#e9ecef");
-  s.l1 = chip(st, "⚡ light: at once", "#e63946", {fs: 46}); s.clk = nG(st); el("rect", xA({x: -150, y: -70, width: 300, height: 140, rx: 30, fill: "#fff", "stroke-width": 7}), s.clk); s.ct = xT(s.clk, 0, 22, "0 s", 70, INK, {class: ""});
-  s.card = povCard(st, "SOUND: about 3 seconds for 1 km"); s.ff = chip(st, "⚡ Flash first, then 🔊 bang!", "#f72585", {fs: 56});
+  s.l1 = chip(st, "⚡ light: at once", "#e63946", {fs: SHORT ? 84 : 46});   /* FIX: Short text at least 36 px */ s.clk = nG(st); el("rect", xA({x: -150, y: -70, width: 300, height: 140, rx: 30, fill: "#fff", "stroke-width": 7}), s.clk); s.ct = xT(s.clk, 0, 22, "0 s", 70, INK, {class: ""});
+  s.card = povCard(st, "SOUND: about 3 seconds for 1 km"); s.ff = chip(st, "⚡ Flash first, then 🔊 bang!", "#f72585", {fs: SHORT ? 84 : 56});
   s.boom = xWord(st, "boom", "#ffb4a2", 90);
   s.run = t => { const a = (w, f) => xW("j13", w, f), t0 = SC.bayRace.t0, t1 = SC.bayRace.t1, tf0 = t0 + .3, ts = a("takes", .3), tF = a("flash", .3);
     const to = a("once", .4); op(s.tint, on(t, ts - .2, tF - .1, .4) * .9); eCam(s.cam, t, [[t0, 520, 400, 1.35], [to - .3, 520, 400, 1.35], [to + .5, 810, 480, 1], [ts, 810, 480, 1], [ts + 3, 1050, 580, 1.3], [tF - .2, 1050, 580, 1.3], [tF + .6, 810, 480, 1]]);
@@ -247,7 +247,7 @@ S.bayRace = (() => { const s = scene("bayRace", "#3a4a8c", "#7b6cb0"), st = xWho
     const bl = ramp(t, tf0, tf0 + .12); set(s.beam, "d", `M260 230 L${lerp(260, 1560, bl)} ${lerp(230, 680, bl)}`); op(s.beam, on(t, tf0, tf0 + 1.3, .1) * .9);
     const kr = clamp((t - ts) / 3); s.ring.at(260, 230, 20 + 1380 * kr, t > ts ? 1 - ramp(t, ts + 3.1, ts + 3.4) : 0, .45);
     popAt(s.l1, 1000, 330, t, a("once", .4)); popAt(s.clk, 810, 450, t, ts - .1, .9); op(s.clk, on(t, ts - .1, tF - .1)); s.ct.textContent = `${Math.min(3, Math.floor(Math.max(0, t - ts)))} s`;
-    xWordRun(s.boom, 1600, 520, t, ts + 3, 1.2); showCard(s.card, t, a("three", .5), tF - .1, 120); popAt(s.ff, 810, 450, t, tF); };
+    xWordRun(s.boom, SHORT ? 1280 : 1600, 520, t, ts + 3, 1.2);   /* FIX: inside the Short frame */ if (SHORT) op(s.card, 0); else showCard(s.card, t, a("three", .5), tF - .1, 120);   /* FIX: in the Short the big SOUND pill already says this; the small card sat cut off at the left */ popAt(s.ff, 810, 450, t, tF); };
   return s; })();
 
 /* ======================================================================================================================
