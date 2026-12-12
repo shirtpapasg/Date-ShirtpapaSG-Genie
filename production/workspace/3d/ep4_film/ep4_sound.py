@@ -79,7 +79,7 @@ def mix(shots_json, aud, outwav):
     for s in d["shots"]:
         at = s["start"] / fps; ln = s["n"] / fps
         if s.get("rain", True) and not s["card"]:
-            k = int(at * MIX); m = int(ln * MIX) + 1; idx = (np.arange(m) + k) % len(rain); buf[k:k + m] += .16 * rain[idx][:len(buf[k:k + m])]
+            k = int(at * MIX); m = int(ln * MIX) + 1; idx = (np.arange(m) + k) % len(rain); buf[k:k + m] += .30 * rain[idx][:len(buf[k:k + m])]
         if str(s["shot"]) in V: x, _ = sf.read(os.path.join(aud, "v%03d.wav" % s["shot"])); x = resample(x, SR, MIX); i = int((at + 0.15) * MIX); x = x[:max(0, N - i)]; vbuf[i:i + len(x)] += x
         elif s["who"] == "(SFX)":
             l = s["line"].lower()
@@ -134,12 +134,12 @@ def mix(shots_json, aud, outwav):
     for name, t0, t1 in acts:
         key = next((k for k in CUES if name.startswith(k)), None)
         if not key: continue
-        fn, g = CUES[key]; y = fade(resample(fn(t1 - t0), S, MIX), 1.0, 1.5); y = y / max(1e-6, np.sqrt(np.mean(y ** 2))) * 0.10; i = int(t0 * MIX); y = y[:max(0, N - i)]; mus[i:i + len(y)] += g / .42 * y; print("MUSIC %-34s %6.1f to %6.1f s  %s" % (name, t0, t1, fn.__name__))
+        fn, g = CUES[key]; y = fade(resample(fn(t1 - t0), S, MIX), 1.0, 1.5); y = y / max(1e-6, np.sqrt(np.mean(y ** 2))) * 0.08; i = int(t0 * MIX); y = y[:max(0, N - i)]; mus[i:i + len(y)] += g / .42 * y; print("MUSIC %-34s %6.1f to %6.1f s  %s" % (name, t0, t1, fn.__name__))
     ti = next((s_ for s_ in d["shots"] if s_["card"]), None)
     if ti: add(snd("stinger"), ti["start"] / fps + .1, .5)
     add(snd("riser"), max(0, next(t0 for n_, t0, t1 in acts if n_.startswith("ACT 4")) - 2.2), .5)
     w = int(.25 * MIX); avg = lambda x_: (lambda c_: (c_[w:] - c_[:-w]) / w)(np.cumsum(np.concatenate([np.zeros(w // 2 + 1), x_, np.zeros(w - w // 2 - 1)])))          # a fast moving average
-    env = avg(np.abs(vbuf)); duck = avg(1 - .55 * np.clip(env / .02, 0, 1))          # the music drops under speech
+    env = avg(np.abs(vbuf)); duck = avg(1 - .72 * np.clip(env / .02, 0, 1))          # the music drops under speech
     sp_ = env > .01; qu = ~sp_; r = lambda x_, m_: 20 * np.log10(max(1e-9, float(np.sqrt(np.mean(x_[m_] ** 2)))))
     print("LEVELS while someone speaks (dB): voice %.1f, rain and effects %.1f, music %.1f | between lines: rain and effects %.1f, music %.1f" % (r(vbuf, sp_), r(buf, sp_), r(mus * duck, sp_), r(buf, qu), r(mus * duck, qu)))
     buf = buf + vbuf + mus * duck
