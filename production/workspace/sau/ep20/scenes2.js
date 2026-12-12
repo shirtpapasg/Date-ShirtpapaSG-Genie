@@ -23,14 +23,14 @@ S.voidDeck = (() => { const s = scene("voidDeck", "#a8dadc", "#e9f5db"), st = xW
     s.mgM = eMag(g, 1.1); });
   s.run = t => { const a = (w, f) => xW("pip2", w, f), t0 = SC.voidDeck.t0, sm = xSeg("mont"), m0 = sm ? sm.t0 - .25 : 1e9, m1 = m0 + 1.05, m2 = m1 + 1.05, m3 = sm ? sm.t1 + .2 : 1e9;
     xVis(s.A, t < m0); xVis(s.M1, xIn(t, m0, m1)); xVis(s.M2, xIn(t, m1, m2)); xVis(s.M3, xIn(t, m2, m3));
-    xShow(s.pip, 640, 880, 420, "sit", t); tf(s.magA, `translate(860 ${600 + 8 * Math.sin(t * 3)}) rotate(-20) scale(.9)`);
+    xShow(s.pip, 640, 880, 420, xGest("pip", "pip2", t, "pointing", {post: 1}), t); tf(s.magA, `translate(860 ${600 + 8 * Math.sin(t * 3)}) rotate(-20) scale(.9)`);
     tf(s.ph, `translate(1150 380) rotate(6) scale(${.62 * Math.max(0, pop(t, a("tip", .4)))})`); s.ph.big.run(t); s.ph.mini.run(t); s.ph.glowOn(.5);
     pCard(s.card, t, t0 - .2, t0 + 2.6, 120); popAt(s.recy, 1500, 470, t, a("recycling", .9));
     // the montage
     const u1 = t - m0; tf(s.mag1, "translate(810 260)"); tf(s.sar, `translate(810 ${lerp(820, 470, ease(ramp(u1, .3, .45)))}) rotate(${u1 > .45 ? 4 * Math.sin(u1 * 30) * Math.exp(-u1 * 3) : 0}) scale(1.6)`); xWordRun(s.clang, 1240, 330, t, m0 + .45, .7, -8);
     const u2 = t - m1; tf(s.mag2, `translate(${810 + 30 * Math.sin(u2 * 14)} ${300 + 40 * Math.abs(Math.sin(u2 * 7))})`); tf(s.can2, "translate(810 830) scale(1.6)"); eQRun(s.q2, 1250, 360, t, m1 + .45);
     tf(s.heap, "translate(1120 860)"); xShow(s.pip3, 560, 880, 400, "oops", t); tf(s.mag3, "translate(760 620) rotate(40) scale(.8)"); popAt(s.later, 810, 170, t, m2 + .05);
-    xCUrun(s.cuP, "pip3", t); xCUrun(s.cuM, "momo3", t); if (s.phM) { s.phM.big.run(t); s.phM.mini.run(t); tf(s.mgM, `translate(${-60 + 20 * Math.sin(t * 2)} ${-40 + 14 * Math.cos(t * 2)}) scale(1.1)`); } };
+    xCUrun(s.cuP, "pip3", t, {pose: "oops"}); xCUrun(s.cuM, "momo3", t); if (s.phM) { s.phM.big.run(t); s.phM.mini.run(t); tf(s.mgM, `translate(${-60 + 20 * Math.sin(t * 2)} ${-40 + 14 * Math.cos(t * 2)}) scale(1.1)`); } };
   return s; })();
 
 /* ======================================================================================================================
@@ -56,14 +56,14 @@ S.magnetTest = (() => { const s = scene("magnetTest", "#e9ecef", "#dee2e6"), st 
   s.stamp = e20Stamp(s.E, "✗ FALSE", "#d62828");
   s.run = t => { const a = (w, f) => xW("h4", w, f), b = (w, f) => xW("h5", w, f), t0 = SC.magnetTest.t0, tB = a("change", .65) - .1, st0 = xSeg("tests"), tD = xSeg("h5") ? xSeg("h5").t0 - .3 : 1e9, tE = b("but", .75) + .15;
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tD)); xVis(s.D, xIn(t, tD, tE)); xVis(s.E, t >= tE);
-    tf(s.bd, `translate(810 470) scale(${Math.max(0, pop(t, t0 - .1)) * .95})`); op(s.k1, ramp(t, a("same", .35), a("same", .35) + .2)); op(s.k2, 0);
+    tf(s.bd, `translate(810 470) scale(${Math.max(0, pop(t, t0 - .1)) * .95})`); op(s.k1, ramp(t, t0 + .25, t0 + .45)); op(s.k2, 0);   // 12 Dec: the first row lands with the card (it stood blank for 2 s)
     // B: the things on the table; the test passes over them (the steel ones jump up and stick)
-    const X = [330, 650, 970, 1290], T0 = st0 ? st0.t0 : 1e9, D0 = st0 ? (st0.t1 - st0.t0) : 2;
+    /* 12 Dec: closer together in a Short (the copper wire was cut off) */ const X = SHORT ? [420, 680, 940, 1200] : [330, 650, 970, 1290], T0 = st0 ? st0.t0 : 1e9, D0 = st0 ? (st0.t1 - st0.t0) : 2;
     const mx = t < T0 ? 810 : lerp(250, 1370, clamp((t - T0 + .1) / (D0 + .2))); tf(s.magB, `translate(${mx} ${t < T0 ? 300 + 6 * Math.sin(t * 3) : 380})`); tf(s.hand, `translate(${mx} ${t < T0 ? 300 : 380})`);
     s.oB.forEach((g, i) => { const steel = obj[i][2], tp = T0 + (X[i] - 250) / 1120 * (D0 + .2) - .05, up = steel ? ease(ramp(t, tp, tp + .15)) : 0, x = up ? mx : X[i], y = lerp(700, 380 + 108, up);
-      tf(g, `translate(${x} ${y}) scale(${Math.max(0, pop(t, tB + .15 + i * .2)) * 1.1}) rotate(${!steel && xIn(t, tp, tp + .4) ? 3 * Math.sin(t * 40) : 0})`); popAt(s.nB[i], X[i], 830, t, tB + .3 + i * .2); op(s.nB[i], t < T0 ? 1 : 0); });
+      tf(g, `translate(${x} ${y}) scale(${Math.max(0, pop(t, tB + .15 + i * .2)) * (SHORT ? .9 : 1.1)}) rotate(${!steel && xIn(t, tp, tp + .4) ? 3 * Math.sin(t * 40) : 0})`); popAt(s.nB[i], X[i], 830, t, tB + .3 + i * .2); op(s.nB[i], t < T0 ? 1 : 0); });
     // D: rows: thing / material / magnetic or non-magnetic
-    s.oD.forEach((g, i) => { tf(g, `translate(${X[i]} 330) scale(1.05)`); popAt(s.mk[i], X[i] + 100, 180, t, b(i < 2 ? "sticks" : "don't", .5) + (i % 2) * .15); popAt(s.r1[i], X[i], 430, t, tD + .2 + i * .1);
+    s.oD.forEach((g, i) => { tf(g, `translate(${X[i]} 330) scale(${SHORT ? .85 : 1.05})`); popAt(s.mk[i], X[i] + (SHORT ? 75 : 100), 180, t, b(i < 2 ? "sticks" : "don't", .5) + (i % 2) * .15); popAt(s.r1[i], X[i], 430, t, tD + .2 + i * .1);
       popAt(s.r2[i], X[i], 630, t, i < 2 ? b("steel", .1) + i * .15 : b(i === 2 ? "aluminium" : "copper", .3)); popAt(s.r3[i], X[i], 790, t, i < 2 ? b("metals", .65) + i * .1 : b("non-magnetic", .75) + (i - 2) * .15); });
     s.lineD.forEach(e => op(e, .8));
     // E: the tip is false; the true line
@@ -78,7 +78,7 @@ S.magnetTest = (() => { const s = scene("magnetTest", "#e9ecef", "#dee2e6"), st 
 S.voidFlop = (() => { const s = scene("voidFlop", "#ff9f1c", "#ffd166"), st = xWhole(s);
   s.vd = e20VoidDeck(st); op(s.vd.shade, .32); s.heap = el("g", {}, st); seed = 63; for (let i = 0; i < 18; i++) { const c = e20DrinkCan(s.heap); tf(c, `translate(${-300 + rnd() * 600} ${-rnd() * 160}) rotate(${-80 + rnd() * 160}) scale(.75)`); }
   s.pip = xBud(st, "pip"); s.sw = el("g", {}, st); wDrop(s.sw, 26, {col: "#90e0ef"}); s.flop = xWord(st, "FLOP!", "#fff", 110);
-  s.run = t => { const t0 = SC.voidFlop.t0; tf(s.heap, "translate(1200 870)"); xShow(s.pip, 760, 760 + 10 * ease(ramp(t, t0 - .3, t0)), 400, "sit", t, {rot: -8}); tf(s.sw, `translate(920 ${330 + 30 * ramp(t, t0, t0 + 1.6)})`);
+  s.run = t => { const t0 = SC.voidFlop.t0; tf(s.heap, "translate(1200 870)"); xShow(s.pip, 760, 760 + 36 * ease(ramp(t, t0 - .3, t0 + .4)), 400, "sit", t, {rot: -8 - 6 * ease(ramp(t, t0 - .3, t0 + .4))});   /* 12 Dec: he slumps down on the bench */ tf(s.sw, `translate(920 ${330 + 30 * ramp(t, t0, t0 + 1.6)})`);
     xWordRun(s.flop, 400, 260, t, t0 - .3, 1.4, -10); };
   return s; })();
 
@@ -88,7 +88,7 @@ S.voidFlop = (() => { const s = scene("voidFlop", "#ff9f1c", "#ffd166"), st = xW
    between them -> Momo with the weather service's page on her phone: "Today: 26 °C to 32 °C, a few showers". */
 S.flat = (() => { const s = scene("flat", "#f6e8c3", "#e8d5a8"), st = xWhole(s);
   s.cuB = xCU(st, "basil", "#ffadad", "#ffd6a5", d => { const g = el("g", {transform: "translate(1220 420)"}, d); s.phB = e20App(g, {tip: ["EQUINOX ALERT!", "40 °C!", "Stay indoors!"], badge: "NEW VIDEO · just now"}); tf(s.phB, "rotate(8) scale(.85)"); s.phB.glowOn(1);
-    s.th = g19Thermo(g, 260); tf(s.th, "translate(-300 140) scale(.9)"); });
+    s.th = g19Thermo(g, 260, {min: 20, max: 45, step: 5, zero: false, readout: true});   /* 12 Dec: a 20-45 °C scale with a reading (it showed a "0 °C" label) */ tf(s.th, "translate(-300 140) scale(.9)"); });
   s.H = el("g", {}, st); xBg(s.H, "#10002b"); s.hT = [xT(s.H, 0, 0, "THE DAY...", 110, "#fff"), xT(s.H, 0, 0, "OF THE EQUINOX.", 120, "#ffd60a")];
   el("rect", {x: -700, y: -900, width: 3300, height: 1020, fill: "#000"}, s.H); el("rect", {x: -700, y: 860, width: 3300, height: 900, fill: "#000"}, s.H);
   s.R = el("g", {}, st); s.room = e20Living(s.R, {day: true, sofaX: 760}); s.fans = [0, 1, 2].map((_, i) => e20Fan(s.R, ["#90e0ef", "#ffafcc", "#caffbf"][i])); s.bas = xBud(s.R, "basil"); s.curt = el("g", {}, s.R);
@@ -100,7 +100,7 @@ S.flat = (() => { const s = scene("flat", "#f6e8c3", "#e8d5a8"), st = xWhole(s);
     xT(S2, 0, 90, "26 °C to 32 °C", 40, INK, {class: ""}); xT(S2, 0, 150, "a few showers", 34, "#0077b6", {class: ""}); }
   s.src = g19Label(s.M, "✓ a trusted source", "#2d6a4f", 46);
   s.run = t => { const sh = xSeg("hide"), h0 = sh ? sh.t0 - .3 : 1e9, h1 = h0 + 1.5, m0 = xSeg("momo4") ? xSeg("momo4").t0 - .3 : 1e9;
-    if (xCUrun(s.cuB, "basil3", t)) { s.phB.big.run(t); s.phB.mini.run(t); s.th.at(lerp(30, 40, ramp(t, xW("basil3", "forty", .6), xW("basil3", "degrees", .7)))); }
+    if (xCUrun(s.cuB, "basil3", t)) { s.phB.big.run(t); s.phB.mini.run(t); const s3 = xSeg("basil3"); s.th.at(lerp(30, 40, ease(ramp(t, s3.t0 + .4, xW("basil3", "degrees", .7) + .3))) + .4 * Math.sin(t * 6) * ramp(t, xW("basil3", "degrees", .7), xW("basil3", "degrees", .7) + .5)); }   // 12 Dec: the column climbs through the line
     xVis(s.H, xIn(t, h0, h1)); xVis(s.R, xIn(t, h1, m0)); xVis(s.M, t >= m0);
     popAt(s.hT[0], 810, 380, t, h0 + .1); popAt(s.hT[1], 810, 560, t, h0 + .6);
     s.fans.forEach((f, i) => { tf(f, `translate(${[340, 1180, 1440][i]} 900) scale(${[1, .9, 1.05][i]})`); f.spin(t * 900 + i * 40); }); xShow(s.bas, 760, 880, 400, "worried", t);
@@ -118,8 +118,11 @@ S.equinox = (() => { const s = scene("equinox", "#fff3c4", "#ffd166"), st = xWho
       el("rect", {x: -226, y: -216, width: 452, height: 100, rx: 22, fill: i ? "#e76f51" : "#2a9d8f"}, g); xT(g, 0, -148, m, 56, "#fff");
       for (let r = 0; r < 4; r++) for (let c = 0; c < 7; c++) el("rect", {x: -200 + c * 58, y: -90 + r * 70, width: 44, height: 50, rx: 8, fill: "#e9ecef"}, g);
       g.ring = el("circle", {cx: -200 + 5 * 58 + 22, cy: -90 + 2 * 70 + 25, r: 52, fill: "none", stroke: "#e63946", "stroke-width": 12, "stroke-dasharray": 340, "stroke-dashoffset": 340}, g); return g; });
-  s.sun = el("g", {}, s.A); el("circle", {r: 110, fill: "#ffe066", filter: "url(#blur)"}, s.sun); el("circle", xA({r: 70, fill: "#ffd60a"}), s.sun);
-  s.earth = el("g", {}, s.A); el("circle", xA({r: 120, fill: "#48cae4"}), s.earth); el("path", {d: "M-120 0 H120", stroke: "#e63946", "stroke-width": 6, "stroke-dasharray": "14 10"}, s.earth); s.rayA = el("path", {d: "", stroke: "#ffb703", "stroke-width": 10, "stroke-dasharray": "18 12"}, s.A);
+  /* 12 Dec: the kit Sun and a real turning globe (they were plain discs, the frame still); the Sun beside the Earth, level with the equator, its ray
+     straight onto the equator (drawn above the Earth it looked as if the Sun stood over the North Pole) */
+  s.sun = el("g", {}, s.A); g19Sun(s.sun, 70);
+  s.earth = el("g", {}, s.A); s.globe = g19Globe(s.earth, 120, {sunAng: 180, spin: 8, lon0: 60, lat0: 0}); el("path", {d: "M-120 0 H120", stroke: "#e63946", "stroke-width": 6, "stroke-dasharray": "14 10"}, s.earth);
+  s.rayA = g19Head(el("path", {d: "", stroke: "#ffb703", "stroke-width": 10, "stroke-dasharray": "18 12", fill: "none"}, s.A));
   s.eqL = g19Label(s.A, "Sun right above the equator", "#e85d04", 40);
   s.B = el("g", {}, st); eBg(s.B, "#ffd6a5", "#ffadad"); s.thB = el("g", {}, s.B); s.tube = el("rect", xA({x: -50, y: -620, width: 100, height: 620, rx: 50, fill: "#fff", "stroke-width": 9}), s.thB); el("circle", xA({cy: 40, r: 90, fill: "#e63946", "stroke-width": 9}), s.thB);
   s.col = el("rect", {x: -26, y: 0, width: 52, height: 40, rx: 24, fill: "#e63946"}, s.thB); const Y = v => -(v - 20) / 25 * 560;
@@ -130,10 +133,10 @@ S.equinox = (() => { const s = scene("equinox", "#fff3c4", "#ffd166"), st = xWho
   s.nea = g19Label(s.C, "NEA: Singapore's National Environment Agency", "#0077b6", 42); s.yr = chip(s.C, "MARCH 2016", "#3a86ff", {fs: 46}); s.stamp = e20Stamp(s.C, "✗ NOT TRUE", "#d62828");
   s.run = t => { const a = (w, f) => xW("h6", w, f), t0 = SC.equinox.t0, tB = a("singapore's", .25) - .1, tC = a("and#2", .62) - .1;
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, t >= tC);
-    s.cal.forEach((g, i) => { popAt(g, 300 + i * 520, 470, t, t0 - .1 + i * .2, .95); set(g.ring, "stroke-dashoffset", 340 * (1 - ease(ramp(t, a(i ? "september" : "march", .3), a(i ? "september" : "march", .3) + .4)))); });
-    tf(s.sun, `translate(1280 330)`); tf(s.earth, "translate(1280 660)"); set(s.rayA, "d", "M1280 420 V540"); popAt(s.eqL, 1180, 850, t, a("september", .3) + .4);
+    s.cal.forEach((g, i) => { popAt(g, 240 + i * 410, 470, t, t0 - .1 + i * .2, .78); set(g.ring, "stroke-dashoffset", 340 * (1 - ease(ramp(t, a(i ? "september" : "march", .3), a(i ? "september" : "march", .3) + .4)))); });
+    tf(s.sun, `translate(960 560)`); tf(s.earth, "translate(1300 560)"); set(s.rayA, "d", "M1045 560 H1150"); popAt(s.eqL, 1130, 770, t, a("september", .3) + .4);
     tf(s.thB, "translate(560 820)"); const v = lerp(20, 37, ease(ramp(t, tB + .2, a("degrees", .5)))); set(s.col, "y", Y(v)); set(s.col, "height", 40 - Y(v));
-    popAt(s.l37, 1140, 820 + Y(37), t, a("thirty-seven", .45)); popAt(s.l40, 820, 820 + Y(40), t, a("degrees", .5) + .3);
+    popAt(s.l37, 1140, 820 + Y(37), t, a("thirty-seven", .45)); popAt(s.l40, 820, 820 + Y(40) - 42, t, a("degrees", .5) + .3);   // 12 Dec: a little higher: its X covered the "37" label
     popAt(s.yr, 810, 110, t, a("twenty", .65)); tf(s.phC, `translate(810 ${480}) scale(${.92 * Math.max(0, pop(t, tC + .1))})`); popAt(s.nea, 810, 880, t, a("nea", .7));
     xStampRun(s.stamp, 1180, 470, t, a("not", .9), -10); };
   return s; })();
@@ -142,7 +145,7 @@ S.equinox = (() => { const s = scene("equinox", "#fff3c4", "#ffd166"), st = xWho
    BASIL, BACK IN THE FLAT (basil4): the curtains open, the three fans off, Basil at the window: "I hid indoors for nothing!" */
 S.flatBack = (() => { const s = scene("flatBack", "#f6e8c3", "#e8d5a8"), st = xWhole(s);
   s.room = e20Living(st, {day: true, sofaX: 560}); s.fans = [0, 1, 2].map((_, i) => e20Fan(st, ["#90e0ef", "#ffafcc", "#caffbf"][i])); s.bas = xBud(st, "basil"); s.sun = el("g", {}, st); emo(s.sun, 0, 0, 120, "🌤️");
-  s.run = t => { s.fans.forEach((f, i) => { tf(f, `translate(${[120, 300, 1660][i]} 900) scale(.85)`); f.spin(i * 40); }); xShow(s.bas, 760, 880, 440, "sit", t); tf(s.sun, `translate(1330 ${250 + 6 * Math.sin(t * 2)})`); };
+  s.run = t => { s.fans.forEach((f, i) => { tf(f, `translate(${[120, 300, 1660][i]} 900) scale(.85)`); f.spin(i * 40); }); xShow(s.bas, 760, 880, 440, xGest("basil", "basil4", t, "thinking", {post: 1}), t); tf(s.sun, `translate(1330 ${250 + 6 * Math.sin(t * 2)})`); };
   return s; })();
 
 /* ======================================================================================================================
@@ -165,7 +168,7 @@ S.indiaFake = (() => { const s = scene("indiaFake", "#48cae4", "#90e0ef"), st = 
     popAt(s.lbl, 1100, 200, t, a("india", .1)); popAt(s.may, 1100, 330, t, a("may", .4));
     s.bub.forEach(g => { const ti = a("spread", .15) + g.d * .8; tf(g, `translate(${g.q[0]} ${g.q[1] - 10 * Math.sin(t * 3 + g.d * 4)}) scale(${Math.max(0, pop(t, ti)) * 1.2})`); op(g, t > ti - .05 ? 1 : 0); });
     tf(s.post, `translate(810 470) scale(${.95 * Math.max(0, pop(t, tB + .1))})`);
-    s.copies.forEach((g, i) => { const ti = a("claimed", .55) + i * .3, k = ease(ramp(t, ti, ti + .4)); tf(g, `translate(${lerp(810, [330, 1290, 420, 1200][i], k)} ${lerp(470, [280, 280, 690, 690][i], k)}) rotate(${[-10, 8, 6, -8][i] * k}) scale(${.6 + .4 * k})`); op(g, t > ti ? 1 : 0); });
+    s.copies.forEach((g, i) => { const ti = a("claimed", .55) + i * .3, k = ease(ramp(t, ti, ti + .4)); tf(g, `translate(${lerp(810, [330, 1290, 420, 1200][i], k)} ${lerp(470, [280, 280, 690, 690][i], k)}) rotate(${[-10, 8, 6, -8][i] * k + 2.5 * Math.sin(t * 2.2 + i * 1.7) * k}) scale(${(.6 + .4 * k) * (1 + .035 * Math.sin(t * 3.1 + i * 2.3) * k)})`); op(g, t > ti ? 1 : 0); });   /* 12 Dec: the forwarded copies keep jiggling */
     popAt(s.card, 810, 330, t, tC + .1, .95); tf(s.mini, `translate(1380 640) rotate(6)`); xStampRun(s.stamp, 1380, 620, t, a("fake", .95), -12); popAt(s.imd, 700, 770, t, a("fake", .95) + .4); };
   return s; })();
 
@@ -248,7 +251,7 @@ S.worldIN = (() => { const s = scene("worldIN", "#48cae4", "#90e0ef"), st = xWho
     popAt(s.sms, 1080, 400, t, tB + .3); popAt(s.n38, 1080, 760, t, a("million", .2));
     // the rain front moves north from Kerala, then pauses
     const fy = lerp(M.kerala[1] + 40, M.north[1] + 60, ease(ramp(t, tC + .2, tP))), wob = t > tP ? 0 : 6 * Math.sin(t * 3);
-    s.cl.forEach((g, i) => { tf(g, `translate(${M.kerala[0] - 160 + i * 60} ${fy + (i % 2) * 30 + wob})`); g.dr.forEach((r, k) => { const q = (t * 1.5 + k * .5 + i * .2) % 1; tf(r, `translate(${-20 + k * 40} ${20 + q * 60})`); op(r, t > tP + .2 && t < tP + 1.4 ? 0 : Math.sin(q * Math.PI)); }); });
+    s.cl.forEach((g, i) => { tf(g, `translate(${M.kerala[0] - 160 + i * 60 + 14 * Math.sin(t * .7 + i * 1.3)} ${fy + (i % 2) * 30 + wob + 5 * Math.sin(t * 1.1 + i)}) scale(${1 + .04 * Math.sin(t * 1.4 + i * 2)})`);   /* 12 Dec: the clouds drift and breathe */ g.dr.forEach((r, k) => { const q = (t * 1.5 + k * .5 + i * .2) % 1; tf(r, `translate(${-20 + k * 40} ${20 + q * 60})`); op(r, t > tP + .2 && t < tP + 1.4 ? 0 : Math.sin(q * Math.PI)); }); });
     popAt(s.ker, M.kerala[0] - 150, M.kerala[1] + 30, t, tC + .2); popAt(s.monL, 280, 170, t, tC + .1); popAt(s.ahead, 300, 290, t, a("weeks", .45));
     popAt(s.pause, 1080, 600, t, a("pause", .7)); op(s.pause, t < tE - .2 ? 1 : 0); popAt(s.pL, 1050, 760, t, a("did", .9) - .2); };
   return s; })();
@@ -263,11 +266,14 @@ S.worldUS = (() => { const s = scene("worldUS", "#48cae4", "#90e0ef"), st = xWho
   s.B = el("g", {}, st); g19Map(s.B, M, {main: "usa", mainCol: "#e9ecef", land: "#f8f9fa", sea: "#bde0fe", lines: "states"}); s.wx = el("g", {}, s.B); seed = 88;
   for (let i = 0; i < 9; i++) { const e = el("ellipse", {cx: 300 + rnd() * 1100, cy: 260 + rnd() * 420, rx: 90 + rnd() * 110, ry: 50 + rnd() * 60, fill: ["#4cc9f0", "#4361ee", "#90e0ef"][i % 3], opacity: .55}, s.wx); e.p = rnd(); }
   s.noaa = g19Label(s.B, "NOAA: the US weather agency", "#3a0ca3", 50); s.aiL = chip(s.B, "🤖 AI WEATHER MODELS", PUR, {fs: 46});
-  s.C = el("g", {}, st); eBg(s.C, "#e0fbfc", "#caf0f8"); s.bars = [["AI alone", .62, "#9d4edd"], ["older way alone", .6, "#457b9d"], ["the two mixed", .9, "#2d6a4f"]].map(([n, v, c], i) => { const g = el("g", {}, s.C); g.bar = el("rect", xA({x: -110, y: 0, width: 220, height: 0, rx: 18, fill: c, "stroke-width": 7}), g); g.v = v; g.n = xT(g, 0, 60, n, 44, INK, {class: ""}); return g; });
+  s.C = el("g", {}, st); eBg(s.C, "#e0fbfc", "#caf0f8"); s.bars = [["AI alone", .78, "#9d4edd"], ["older way alone", .76, "#457b9d"], ["the two mixed", .88, "#2d6a4f"]].map(([n, v, c], i) => { const g = el("g", {}, s.C); g.bar = el("rect", xA({x: -110, y: 0, width: 220, height: 0, rx: 18, fill: c, "stroke-width": 7}), g); g.v = v; g.n = xT(g, 0, 60, n, 44, INK, {class: ""}); return g; });
   s.cC = chip(s.C, "IN TESTS: HOW GOOD THE FORECASTS WERE", "#3a0ca3", {fs: 42}); s.best = xT(s.C, 0, 0, "🏆", 90, INK);
+  // 12 Dec: an axis from zero (the bars stood on nothing and made the gain look huge); no numbers (none published to quote), "better" upwards
+  s.axC = el("g", {}, s.C); el("path", {d: "M150 820 V300 M120 336 L150 296 L180 336 M150 820 H1500", fill: "none", stroke: INK, "stroke-width": 8, "stroke-linecap": "round", "stroke-linejoin": "round"}, s.axC);
+  xT(s.axC, 110, 834, "0", 40, INK, {class: ""}); xT(s.axC, 150, 270, "better", 38, INK, {class: ""});
   s.D = el("g", {}, st); eBg(s.D, "#1b263b", "#415a77"); s.myth = xCard(s.D, "A FAMOUS MYTH", "#e85d04", 1200, 440); xT(s.myth, 0, 20, "“Lightning never strikes", 64, INK, {class: ""}); xT(s.myth, 0, 100, "the same place twice.”", 64, INK, {class: ""});
   s.bD = g19Bolt(s.D, 30, 300, 5, .7); s.stamp = e20Stamp(s.D, "✗ FALSE", "#d62828");
-  s.E = el("g", {}, st); g19Map(s.E, M, {main: "usa", mainCol: "#ffd166", land: "#d8f3dc", lines: "states"}); s.pNY = g19Pin(s.E); s.lNY = g19Label(s.E, "New York", INK, 44); s.nws = g19Label(s.E, "the US National Weather Service", "#3a0ca3", 46);
+  s.E = el("g", {}, st); g19Map(s.E, M, {main: "usa", mainCol: "#ffd166", land: "#d8f3dc", lines: "states"}); s.pNY = g19Pin(s.E); s.lNY = g19Label(s.E, "New York", INK, 44); if (!SHORT) tf(s.E, "translate(-190 50)");   /* 12 Dec: the map slides left so New York's pin is clear of the KEY WORDS shelf */ s.nws = g19Label(s.E, "the US National Weather Service", "#3a0ca3", 46);
   s.F = el("g", {}, st); eBg(s.F, "#2b2d42", "#8d99ae"); const K = 1.45; s.sky = e20Skyline(s.F, K, [[-120, 160, 180], [60, 130, 120], [600, 120, 140], [930, 150, 210], [1100, 120, 160], [1260, 170, 260], [1450, 140, 130]], "#4a4e69");
   s.esb = e20Empire(s.F, K); s.boltF = g19Bolt(s.F, -20, 0, 9, .7); el("rect", {x: -700, y: 880, width: 3300, height: 400, fill: "#22223b"}, s.F);
   s.n23 = g19Label(s.F, "⚡ about 23 times a year", "#7b2cbf", 50); s.esL = g19Label(s.F, "the Empire State Building", INK, 42); s.hL = [g19Label(s.F, "443 m to the tip", INK, 34)];
@@ -277,13 +283,13 @@ S.worldUS = (() => { const s = scene("worldUS", "#48cae4", "#90e0ef"), st = xWho
     popAt(s.lbl, 760, 470, t, a("usa", .05) + .1); popAt(s.yr, 760, 820, t, a("december", .1));
     popAt(s.noaa, 760, 120, t, a("noaa", .3)); s.wx.childNodes.forEach((e, i) => { tf(e, `translate(${60 * Math.sin(t * .6 + e.p * 6)} ${20 * Math.cos(t * .5 + i)})`); op(e, .55 * ramp(t, a("models", .55) - .6, a("models", .55))); }); popAt(s.aiL, 760, 860, t, a("models", .55));
     s.bars.forEach((g, i) => { const x = 380 + i * 430, h = 470 * g.v * ease(ramp(t, tC + .2 + i * .25, a("better", .85) + (i === 2 ? .2 : 0))); tf(g, `translate(${x} 820)`); set(g.bar, "y", -h); set(g.bar, "height", Math.max(.1, h)); op(g.n, ramp(t, tC + .1 + i * .25, tC + .3 + i * .25)); });
-    popAt(s.cC, 810, 110, t, tC + .1); popAt(s.best, 1240, 290, t, a("better", .85) + .4);
+    popAt(s.cC, 810, 110, t, tC + .1); popAt(s.best, 1240, 330, t, a("better", .85) + .4); op(s.axC, ramp(t, tC + .05, tC + .3));
     popAt(s.myth, 810, 420, t, tD + .2, .95); s.bD.show(t > b("lightning", .2) ? .5 + .3 * Math.max(0, Math.sin((t - tD) * 2)) : 0); tf(s.bD, "translate(1420 -60) scale(.6)"); xStampRun(s.stamp, 1080, 560, t, b("false", .4), -10);
-    g19PinRun(s.pNY, M.ny[0], M.ny[1], t, tE + .2, 1.2); popAt(s.lNY, M.ny[0] - 40, M.ny[1] - 150, t, tE + .4); popAt(s.nws, 760, 860, t, b("national", .5));
+    g19PinRun(s.pNY, M.ny[0], M.ny[1], t, tE + .2, 1.2); popAt(s.lNY, M.ny[0] - 230, M.ny[1] - 40, t, tE + .4);   /* 12 Dec: left of the pin, clear of the KEY WORDS shelf */ popAt(s.nws, SHORT ? 760 : 950, SHORT ? 860 : 790, t, b("national", .5));
     tf(s.sky, "translate(0 880)"); tf(s.esb, "translate(810 880)"); const tip = 880 - 443 * K, th = b("hit", .9);
     tf(s.boltF, `translate(${810 + 20} ${-60}) scale(1 ${(tip + 60) / 1})`); s.boltF.show(0);
     if (!s.boltF2) { s.boltF2 = g19Bolt(s.F, -20, tip + 60, 9, .7); s.F.insertBefore(s.boltF2, s.n23); } tf(s.boltF2, "translate(830 -60)");
-    const t23 = b("twenty-three", .9), fl = Math.max(0, 1 - Math.abs(t - th - .1) / .45, 1 - Math.abs(t - t23 - .1) / .45); s.boltF2.show(t > th - .3 ? .25 + .75 * fl : 0);
+    const t23 = b("twenty-three", .9), fl = Math.max(0, 1 - Math.abs(t - th - .1) / .45, 1 - Math.abs(t - t23 - .1) / .45); const rp = ((t - th) % 2.6 + 2.6) % 2.6, fr = Math.max(0, 1 - Math.abs(rp - .15) / .3) * .6; s.boltF2.show(t > th - .3 ? .25 + .75 * Math.max(fl, fr) : 0);   // 12 Dec: a soft flash again every 2.6 s
     popAt(s.esL, 470, 560, t, tF + .2); popAt(s.hL[0], 1110, tip + 20, t, tF + .5); popAt(s.n23, 1180, 560, t, b("twenty-three", .9)); };
   return s; })();
 
@@ -344,7 +350,7 @@ S.think = (() => { const s = scene("think", "#3a0ca3", "#7209b7"), st = xWhole(s
    CLOSE: "So remember." The flat at night: DING, a new video; the three buddies lean in, Momo with a magnifying glass -> on "who" one card,
    three questions popping on Heart's words: Who made it? Where's the evidence? Does a fair test agree? */
 S.close = (() => { const s = scene("close", "#2b3a67", "#1c2541"), st = xWhole(s), CL = CFG.close || {rows: []};
-  s.A = el("g", {}, st); e20Living(s.A, {sofaX: 810}); s.bA = ["pip", "momo", "basil"].map(w => xBud(s.A, w)); s.glA = e20Glow(s.A, 620, 420); s.phA = e20App(s.A, {tip: ["Your fan makes", "the room colder!"], badge: "NEW VIDEO · just now"});
+  s.A = el("g", {}, st); e20Living(s.A, {sofaX: 810}); s.bA = ["pip", "momo", "basil"].map(w => xBud(s.A, w)); s.glA = e20Glow(s.A, 620, 420); s.phA = e20App(s.A, {tip: ["Lightning never", "strikes the same", "place twice!"], badge: "NEW VIDEO · just now"});   // 12 Dec: a myth the episode checks (the fan tip was false and never checked)
   s.magA = eMag(s.A, .7); s.ding = e20Notif(s.A, "NEW VIDEO · just now", 600); s.rem = chip(s.A, "🧠 So remember!", "#3a0ca3", {fs: 64});
   s.C = el("g", {}, st); eBg(s.C, "#3a0ca3", "#7209b7"); el("rect", xA({x: -60, y: 160, width: 1500, height: 680, rx: 50, fill: "#fffaf0", "stroke-width": 9}), s.C);
   s.rows = (CL.rows.length ? CL.rows : [["🤖", "Who made it?", "who", 0, "#7b2cbf"], ["🔎", "Where's the evidence?", "where's", 0, "#3a86ff"], ["🧪", "Does a fair test agree?", "fair", 0, "#2d6a4f"]]).map(r => { const g = el("g", {}, s.C);

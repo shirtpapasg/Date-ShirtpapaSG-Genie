@@ -87,6 +87,9 @@ US = {"land": pathof(allc, Pus, BOX, 2.0), "usa": pathof([r for f in US_STATES f
       "okLab": r1(Pus(*centroid(sring('United States of America', ['Oklahoma'])))), "ksLab": r1(Pus(*centroid(sring('United States of America', ['Kansas'])))),
       "sdLab": r1(Pus(*centroid(sring('United States of America', ['South Dakota'])))),
       "vivian": r1(Pus(-100.28, 43.89)), "keywest": r1(Pus(-81.78, 24.56)), "plainsLab": r1(Pus(-101.0, 46.5)), "k": 38, "kx": round(kx, 4)}
+# 12 Dec: the Florida Keys (1:10m land islands south-west of the Florida mainland; the 1:50m states have none), and their middle for the pin
+KEYS = [r for f in land['features'] for r in rings(f['geometry']) if all(-82.3 < x < -80.0 and 24.3 < y < 25.4 for x, y in r)]
+US["keys"] = pathof(KEYS, Pus, BOX, 0.25); US["keysMid"] = r1(Pus(-81.25, 24.70))
 PLACES = {"sg": [103.82, 1.35], "kolkata": [88.36, 22.57], "vivian": [-100.28, 43.89], "keywest": [-81.78, 24.56], "ecp": [103.93, 1.30], "bb": [103.75, 1.35]}
 js = ("/* ep19/geo19.js: made by ep19/geo19.py from Natural Earth (rule 9: real coastlines and borders, places at their real longitude and latitude). */\n"
       "const GEO19 = " + json.dumps({"GLOBE": GL, "SG": SG, "IN": IN, "US": US, "PL": PLACES}, separators=(',', ':')) + ";\n")

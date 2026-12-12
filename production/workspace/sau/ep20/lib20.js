@@ -76,7 +76,14 @@ function xShow(g, x, y, h, pose, t, o = {}) { const w = g.who; let name;
 function xCU(st, who, bg1, bg2, decor) { const g = el("g", {opacity: 0}, st.parentNode || st); xBg(g, xGrad([[0, bg1], [1, bg2]]));
   g.dec = el("g", {}, el("g", {transform: SHORT ? "translate(600 170) scale(.8) translate(-1220 -400)" : ""}, g)); if (decor) decor(g.dec); g.b = xBud(g, who); g.who = who; return g; }
 function xCUrun(g, segId, t, o = {}) { const sg = xSeg(segId); const v = sg && xIn(t, sg.t0 - .3, sg.t1 + .3); xVis(g, v);
-  if (v) xShow(g.b, SHORT ? 600 : (o.x || 560), SHORT ? 1060 : 1000, SHORT ? 560 : (o.h || 600), "sit", t, {flip: o.flip}); return v; }
+  if (v) xShow(g.b, SHORT ? 600 : (o.x || 560), SHORT ? 1060 : 1000, SHORT ? 560 : (o.h || 600), o.pose ? xGest(g.who, segId, t, o.pose, o) : "sit", t, {flip: o.flip}); return v; }
+/* 12 Dec: a line's own pose (the quality report's per-line poses) shown where the mouth is still: in the line's pauses of 0.5 s or more and
+   from its last word on (o.post seconds after the line; o.pre before it). While the buddy talks the lip-synced sitting picture stays. */
+function xGest(who, segId, t, pose, o = {}) { const sg = xSeg(segId), M = (window.MOUTH || {})[segId]; if (!sg) return "sit";
+  if (t < sg.t0) return o.pre && t >= sg.t0 - o.pre ? pose : "sit"; if (t > sg.t1 + (o.post === undefined ? .3 : o.post)) return "sit"; if (!M) return "sit";
+  const n = M.m.length, i = Math.floor((t - sg.t0) * 30); let last = -1; for (let k = n - 1; k >= 0; k--) if (M.m[k] > 0) { last = k; break; }
+  if (i > last + 3) return pose; if (M.m[i] > 0) return "sit"; let a = i, b = i; while (a > 0 && !(M.m[a - 1] > 0)) a--; while (b < n - 1 && !(M.m[b + 1] > 0)) b++;
+  return b - a >= 15 && i >= a + 3 && i <= b - 4 && a > 0 ? pose : "sit"; }
 function xKidN(p) { const K = xKid(p); tf(K.legN, "translate(16 -120)"); tf(K.legF, "translate(-14 -120)"); tf(K.armF, "translate(-6 -300) rotate(8)"); tf(K.armN, "translate(10 -300) rotate(-8)"); return K; }
 function xBodyLife(K, t) { tf(K.body, `translate(0 ${-3 * Math.max(0, Math.sin(t * 2.4))}) scale(1 ${1 + .008 * Math.sin(t * 2.4)})`);
   const bl = (t % 3.3) < .12; tf(K.eyes, `translate(0 ${bl ? -404 * .85 : 0}) scale(1 ${bl ? .15 : 1})`); }

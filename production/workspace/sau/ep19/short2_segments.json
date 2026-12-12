@@ -32,8 +32,13 @@
    "id": "j12",
    "scene": "povSpin",
    "soft": true,
-   "text": "Splash! You're back in the sea. But look up! Under the cloud, the rising air has started to spin.",
+   "text": "You're back in the sea. But look up! Under the cloud, the rising air has started to spin.",
+   "pad_to": 8.519,
    "sfx": [
+    [
+     "splash",
+     0.0
+    ],
     [
      "sea_wash",
      0.0

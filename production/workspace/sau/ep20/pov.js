@@ -27,7 +27,7 @@ S.povDive = (() => { const s = scene("povDive", "#10002b", "#3c096c"), st = xWho
     for (let k = 0; k < 6; k++) { const a = k / 6 * Math.PI * 2 + i; tf(pStar(el("g", {}, e), 16, RAIN[(i + k) % 7]), `translate(${300 * Math.cos(a)} ${300 * Math.sin(a)})`); } });
   s.vig = vignette(s.B, "#ffd60a", .45); s.tag = fTag(st);
   s.run = t => { const t0 = SC.povDive.t0, D = SC.povDive.t1 - t0, u = (t - t0) / D; xVis(s.A, u < .55); xVis(s.B, u >= .55);
-    const e = ease(clamp(u / .55)), z = Math.exp(3.2 * e); tf(s.cam, `translate(810 480) scale(${z}) translate(${-lerp(810, 738, e)} ${-lerp(480, 352, e)})`); s.app.big.run(t); s.app.mini.run(t);
+    const e = ease(clamp(u / .55)), z = Math.exp((SHORT ? 2.5 : 3.2) * e);   /* 12 Dec: a Short zooms less ("NEW VIDEO" was cut) */ tf(s.cam, `translate(810 480) scale(${z}) translate(${-lerp(810, SHORT ? 806 : 738, e)} ${-lerp(480, 352, e)})`); s.app.big.run(t); s.app.mini.run(t);
     runTunnel(s.tun, (t - t0) * .9, 420); fTagRun(s.tag, t, t0 + D * .55, SC.povDive.t1 + 3); };
   return s; })();
 
@@ -90,10 +90,10 @@ S.povGuess = (() => { const s = scene("povGuess", "#10002b", "#3c096c"), st = xW
     tf(s.stA[0], `translate(810 700) scale(${1.3 * Math.max(0, pop(t, t0 + .1))})`); op(s.stA[0].gl, .5 + .4 * Math.sin(t * 4)); popAt(s.lA, 810, 160, t, a("word", .3));
     s.barA.b.forEach((b, i) => { b.v = [.9, .55, .3][(i + Math.floor((t - t0) * 1.6)) % 3]; }); tf(s.barA, "translate(810 560) scale(1.1)"); s.barA.k(ramp(t, t0 + .2, t0 + .6));
     // B: side-on: the words land on Heart's words; on "star" the tallest bar wins
-    const W = ["twinkle", "twinkle#2", "little"]; s.stB.forEach((g, i) => { const tw = i < 3 ? a(W[i], .6 + i * .08) : a("little", .8) + .4; const x = 330 + i * 297; tf(g, `translate(${x} 700) scale(${.68 * Math.max(0, pop(t, tw - .1))})`); });
+    const W = ["twinkle", "twinkle#2", "little"]; s.stB.forEach((g, i) => { const tw = i < 3 ? a(W[i], .6 + i * .08) : a("little", .8) + .4; const x = SHORT ? 420 + i * 262 : 330 + i * 297; tf(g, `translate(${x} 700) scale(${(SHORT ? .6 : .68) * Math.max(0, pop(t, tw - .1))})`); });
     const tS = a("star", .95); s.stB[3].t.textContent = t > tS ? "STAR" : "?"; op(s.stB[3].gl, t > tS ? .9 : 0);
-    tf(s.barB, "translate(1221 560) scale(.72)"); s.barB.k(ramp(t, a("little", .8), tS)); op(s.barB, 1 - ramp(t, tS + .8, tS + 1.1));
-    xWordRun(s.starW, 810, 250, t, tS, 9, -6); s.spB.forEach((e, i) => { const q = clamp((t - tS) / 1.2), an = i / 10 * Math.PI * 2; tf(e, `translate(${1221 + Math.cos(an) * 260 * q} ${700 + Math.sin(an) * 200 * q}) scale(${1 - q})`); op(e, t > tS && q < 1 ? 1 : 0); });
+    tf(s.barB, SHORT ? "translate(1206 540) scale(.9)" : "translate(1221 560) scale(.72)");   /* 12 Dec: the row fits a Short (TWINKLE was cut off) */ s.barB.k(ramp(t, a("little", .8), tS)); op(s.barB, 1 - ramp(t, tS + .8, tS + 1.1));
+    xWordRun(s.starW, 810, 250, t, tS, 9, -6); s.spB.forEach((e, i) => { const q = clamp((t - tS) / 1.2), an = i / 10 * Math.PI * 2; tf(e, `translate(${(SHORT ? 1206 : 1221) + Math.cos(an) * 260 * q} ${700 + Math.sin(an) * 200 * q}) scale(${1 - q})`); op(e, t > tS && q < 1 ? 1 : 0); });
     // C: the made-up sentence lights stone by stone (silent), each with its tall guess bar
     const c0 = s3 ? s3.t0 : 1e9; s.stC.forEach((g, i) => { const ti = c0 + .1 + i * .4, x = 320 + i * 245, y = 680 - i * 40; tf(g, `translate(${x} ${y}) scale(${.65 * Math.max(0, pop(t, ti))})`); op(g.gl, t > ti ? .8 : 0);
       const h = 220 * s.barC[i].v * ease(ramp(t, ti, ti + .35)); set(s.barC[i], "x", x - 24); set(s.barC[i], "y", y - 46 - h); set(s.barC[i], "height", Math.max(.1, h)); });

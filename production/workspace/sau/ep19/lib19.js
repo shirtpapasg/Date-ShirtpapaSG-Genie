@@ -169,7 +169,7 @@ const g19Flash = (t, a, d = .5, mx = .42) => (t < a || t > a + d) ? 0 : mx * Mat
    The horizon is at y = 520, the water's edge at y = 760. g.cloud (empty group above the sea, for the storm cloud) at (1160, 330). */
 function g19Park(p, o = {}) { const g = el("g", {}, p);
   g.sky = el("g", {}, g); xBg(g.sky, xGrad(o.sky || SKY));
-  g.sun = el("g", {transform: "translate(260 300)"}, g); el("circle", {r: 150, fill: "#ffe8a3", opacity: .5, filter: "url(#blur)"}, g.sun); el("circle", {r: 70, fill: "#ffd166", stroke: "#f4a261", "stroke-width": 6}, g.sun);
+  g.sun = el("g", {transform: "translate(260 300)"}, g); g19Sun(g.sun, 70);   /* 12 Dec: the kit Sun (texture, limb, glow) */
   g.cloud = el("g", {transform: "translate(1160 330)"}, g);
   g.sea = el("g", {}, g); el("rect", {x: -700, y: 520, width: 3300, height: 300, fill: xGrad([[0, "#1d6fa3"], [.6, "#2a9dc4"], [1, "#7fd1e6"]])}, g.sea);
   // ships at anchor far out (Singapore's anchorage off East Coast): small, on the horizon
@@ -279,11 +279,18 @@ function g19You(p) { const g = el("g", {}, p), RX = 600, RY = 340; g.RX = RX; g.
   [.8, .6].forEach(f => el("ellipse", {cy: RY * (1 - f) * .9, rx: RX * f, ry: RY * f, fill: "none", stroke: "#a0c4ff", "stroke-width": 8, opacity: .7}, g.hail));
   g.buds = ["basil", "pip", "momo"].map(w => xBud(g, w, false)); return g; }
 // state: "vapour" | "drop" | "ice" | "hail" | "rain" (or a mix [a, b, k]); o.y, o.k, o.op, o.rot
-function g19YouRun(g, t, state, o = {}) { const k = o.k || 1, x = o.x === undefined ? 810 : o.x, y = (o.y === undefined ? 1060 + g.RY * k * .42 : o.y) + (SHORT ? 260 : 0) + 4 * Math.sin(t * 1.4);
+function g19YouRun(g, t, state, o = {}) { const k = o.k || 1, x = o.x === undefined ? 810 : o.x, y = (o.y === undefined ? 1060 + g.RY * k * .42 : o.y) + (SHORT ? (o.sy === undefined ? 260 : o.sy) : 0) + 4 * Math.sin(t * 1.4);   /* o.sy: a Short's own drop (12 Dec) */
   tf(g, `translate(${x} ${y}) rotate(${o.rot || 0}) scale(${k})`); op(g, o.op === undefined ? 1 : o.op);
   const lv = {vapour: 0, drop: 0, ice: 0, hail: 0}; if (Array.isArray(state)) { lv[state[0] === "rain" ? "drop" : state[0]] += 1 - state[2]; lv[state[1] === "rain" ? "drop" : state[1]] += state[2]; } else lv[state === "rain" ? "drop" : state] = 1;
   op(g.vap, lv.vapour); op(g.drop, lv.drop); op(g.ice, lv.ice); op(g.hail, lv.hail); set(g.vap, "stroke-dashoffset", -t * 20);
-  [-.5, -.18, .14].forEach((f, i) => { const bx = f * g.RX, by = -g.RY * Math.sqrt(1 - f * f); xShow(g.buds[i], bx, by + 12, (o.h || 190), "back", t, {bob: 2.5, op: o.budOp === undefined ? 1 : o.budOp}); }); }
+  // 12 Dec (teacher: the buddies never change pose on the ride): they lean against the dome's tilt and sway, and on the journey's big moments
+  // (window.YOU_REACT, set in pov.js: [segment, word or seconds, length, pose]) they turn round to react (surprised / cheer), one after another
+  const R = g19YouReact(t);
+  [-.5, -.18, .14].forEach((f, i) => { const bx = f * g.RX, by = -g.RY * Math.sqrt(1 - f * f), P = R && t >= R[0] + i * .14 && t < R[1] + i * .1 ? R[2] : "back";
+    xShow(g.buds[i], bx, by + 12, (o.h || 190), P, t, {bob: 2.5, op: o.budOp === undefined ? 1 : o.budOp, rot: -(o.rot || 0) * .8 + 2.5 * Math.sin(t * .9 + i * 1.9)}); }); }
+function g19YouReact(t) { for (const [id, at, d, pose] of (window.YOU_REACT || [])) { const sg = xSeg(id); if (!sg) continue;
+    const a = typeof at === "string" ? (TL.cues[id] && TL.cues[id][at] !== undefined ? TL.cues[id][at] : null) : sg.t0 + at; if (a === null) continue;
+    if (t >= a - .05 && t < a + d + .4) return [a, a + d, pose]; } return null; }
 
 /* ---------- a thermometer (a red line in a tube; g.at(v) with v in degrees C from -40 to +40); label beside it */
 function g19Thermo(p, h = 360) { const g = el("g", {}, p);

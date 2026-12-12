@@ -22,6 +22,9 @@ function pVap(p, n = 12, sd = 61, col = "#ffffff") { const g = el("g", {}, p); s
 /* ======================================================================================================================
    1. povShrink (silent, 3.0 s): East Coast Park, the camera dives towards the sea; the buddies shrink with us (back view) -> the Sparkle
    Warp -> a splash, and the view opens under the bright water. */
+// 12 Dec: the buddies' reactions on the ride (lib19.js g19YouRun): [segment, word (or seconds after its start), seconds, pose]
+window.YOU_REACT = [["j2", "rises", 1.4, "cheer"], ["j3", "cloud", 1.5, "cheer"], ["j4", "everest", 1.6, "surprised"], ["j5", "rub", 1.4, "surprised"],
+  ["j8", "hit", 1.4, "surprised"], ["j8", "hailstone", 1.8, "cheer"], ["j10", "fall", 1.5, "surprised"], ["j12", 0.15, 1.6, "cheer"]];
 S.povShrink = (() => { const s = scene("povShrink", "#8ecae6", "#fefae0"), st = xWhole(s);
   s.A = el("g", {}, st); s.cam = el("g", {}, s.A); s.park = g19Park(s.cam); s.bud = el("g", {}, s.A); s.bb = ["basil", "pip", "momo"].map(w => xBud(s.bud, w, false));
   s.B = el("g", {}, st); xBg(s.B, xGrad([[0, "#ffffff"], [.3, "#90e0ef"], [1, "#023e8a"]], "radialGradient", {cx: .5, cy: .5, r: .7}));
@@ -55,7 +58,7 @@ S.povSea = (() => { const s = scene("povSea", "#48cae4", "#0077b6"), st = xWhole
   s.meA = g19You(s.A); s.cardA = povCard17(st, "📍 THE SEA OFF EAST COAST PARK");
   s.B = el("g", {}, st); xBg(s.B, xGrad([[0, "#8ecae6"], [1, "#fefae0"]])); el("rect", {x: -700, y: 520, width: 3300, height: 1600, fill: xGrad([[0, "#2a9dc4"], [1, "#03045e"]])}, s.B);
   el("path", {d: "M-700 520 Q-300 505 100 520 T900 520 T1700 520 T2600 520", fill: "none", stroke: "#fff", "stroke-width": 8}, s.B);
-  s.sunB = el("g", {transform: "translate(300 170)"}, s.B); el("circle", {r: 160, fill: "#ffe8a3", opacity: .6, filter: "url(#blur)"}, s.sunB); el("circle", xA({r: 95, fill: "#ffd166"}), s.sunB);
+  s.sunB = el("g", {transform: "translate(300 170)"}, s.B); g19Sun(s.sunB, 95);   /* 12 Dec: the kit Sun */
   s.raysB = [0, 1, 2, 3].map(i => el("path", {d: "M0 0 L-300 0", stroke: "#ffbe0b", "stroke-width": 16, "stroke-linecap": "round", "stroke-dasharray": "36 26", fill: "none"}, s.B));
   seed = 4; s.mol = []; for (let i = 0; i < 40; i++) s.mol.push({e: el("circle", {r: 12, fill: "#90e0ef", stroke: "#023e8a", "stroke-width": 3}, s.B), x: -100 + (i % 10) * 200 + rnd() * 80, y: 560 + Math.floor(i / 10) * 110 + rnd() * 40, p: rnd() * 6});
   s.youB = el("g", {}, s.B); el("circle", {r: 34, fill: "none", stroke: xYou, "stroke-width": 10}, s.youB); el("circle", {r: 15, fill: "#90e0ef", stroke: "#023e8a", "stroke-width": 3}, s.youB);
@@ -170,7 +173,7 @@ S.povTower = (() => { const s = scene("povTower", "#adb5bd", "#e9ecef"), st = xW
   el("path", xA({d: `M-300 0 L-120 ${-eh * .55} L-60 ${-eh * .7} L0 ${-eh} L70 ${-eh * .74} L140 ${-eh * .52} L330 0 Z`, fill: "#8d99ae"}), s.ev);
   el("path", {d: `M-60 ${-eh * .7} L0 ${-eh} L70 ${-eh * .74} L40 ${-eh * .66} L10 ${-eh * .76} L-20 ${-eh * .64} Z`, fill: "#fff", stroke: INK, "stroke-width": 4}, s.ev);
   s.evL = xRows(s.B, "Mount Everest", "8.8 km tall", INK, "#6d597a", 44, 36);
-  s.tw = g19Tower(s.B, {sd: 23}); s.twL = xRows(s.B, "thunderstorm cloud", "about 14 km tall", INK, "#6d597a", 44, 36);
+  s.tw = g19Tower(s.B, {sd: 23}); s.twL = xRows(s.B, "thunderstorm cloud", "about 14 km tall", INK, "#6d597a", 40, 34);
   s.topLine = el("path", {d: "", stroke: INK, "stroke-width": 4, "stroke-dasharray": "12 10"}, s.B);
   // C: the anvil top, close: a wide flat floor of cloud in the high, dark-blue sky; ice sparkles; a window down to sunny Singapore
   s.C = el("g", {}, st); xBg(s.C, xGrad([[0, "#03045e"], [.6, "#0077b6"], [1, "#90e0ef"]]));
@@ -189,7 +192,7 @@ S.povTower = (() => { const s = scene("povTower", "#adb5bd", "#e9ecef"), st = xW
     s.mistA.run(t, 1.4); s.upA.forEach(u => { const q = (t * .6 + u.p) % 1; tf(u.g, `translate(${u.x} ${1000 - q * 1100})`); op(u.g, Math.sin(q * Math.PI)); }); g19YouRun(s.meA, t, "drop"); pCard(s.cardA, t, t0 + .2, tC, 190);
     // B: the cloud grows to true scale beside Everest
     const kg = ease(ramp(t, tC + .1, a("everest", .35) + .2)); s.tw.grow(kg); const sk = 14 * KM / 900; tf(s.tw, `translate(950 ${Y0}) scale(${sk})`);
-    popAt(s.evL, 260, Y0 - eh - 110, t, a("everest", .35)); popAt(s.twL, 980, 110, t, a("everest", .35) + .5);
+    popAt(s.evL, 260, Y0 - eh - 110, t, a("everest", .35)); popAt(s.twL, 1490, 440, t, a("everest", .35) + .5);   // 12 Dec: beside the tower, under the anvil (the dashed cloud-top line ran through it)
     set(s.topLine, "d", `M-40 ${Y0 - s.tw.h * sk} H1500`); op(s.topLine, ramp(t, a("everest", .35) + .4, a("everest", .35) + .8));
     // C: below zero at the top
     tf(s.thC, "translate(1300 470)"); s.thC.at(lerp(5, -30, ramp(t, tN + .2, a("zero", .52) + .3))); popAt(s.thCL, 1300, 590, t, a("zero", .52));
@@ -312,7 +315,7 @@ S.povHail = (() => { const s = scene("povHail", "#adb5bd", "#e9ecef"), st = xWho
     s.mistB.run(t, .8); const kh = ramp(t, tI + .3, tY - .2);
     s.dr.forEach((d, i) => { const q = ((t - tI) * .55 + d.p) % 1; const x = lerp(d.x, 810 + (d.x - 810) * .2, q), y = lerp(d.y, 800, q * q); tf(d.e, `translate(${x} ${y}) scale(${1 - .6 * q})`); op(d.e, t > tI ? (q < .92 ? 1 : 0) : 0); });
     s.splat.forEach((w, i) => xWordRun(w, 400 + (i % 3) * 420, 560 + (i % 2) * 60, t, tI + .5 + i * .6, .6, i % 2 ? 6 : -6));
-    g19YouRun(s.meB, t, ["ice", "hail", kh]); popAt(s.lB, 1250, 120, t, tI + .2);
+    g19YouRun(s.meB, t, ["ice", "hail", kh]); popAt(s.lB, 1030, 150, t, tI + .2);   /* 12 Dec: clear of the KEY WORDS shelf */
     tf(s.cut, `translate(700 470) scale(${Math.max(0, pop(t, tY + .05))})`); s.cut.layers(ramp(t, tY, tY + 1.6)); pLabRun2(s.lc1, 700, 470, t, tY + 1.2); pLabRun2(s.lc2, 700, 470, t, tY + 1.5); };
   return s; })();
 
@@ -383,7 +386,7 @@ S.povSpin = (() => { const s = scene("povSpin", "#48cae4", "#0077b6"), st = xWho
   s.lSpot = pLab(s.C, 260, 120, "a dark spot", INK, 40); s.cardC = povCard17(st, "THE RISING AIR STARTS TO SPIN 🌀");
   s.run = t => { const a = (w, f) => xW("j12", w, f), t0 = SC.povSpin.t0, tL = a("look", .45) - .1, tU = a("under", .62) - .1;
     xVis(s.A, t < tL); xVis(s.B, xIn(t, tL, tU)); xVis(s.C, t >= tU);
-    s.rA.forEach(r => { const q = (t * .7 + r.p) % 1; set(r.e, "cx", r.x); set(r.e, "cy", 116); set(r.e, "rx", 10 + q * 80); set(r.e, "ry", 2 + q * 8); op(r.e, 1 - q); }); g19YouRun(s.meA, t, "rain");
+    s.rA.forEach(r => { const q = (t * .7 + r.p) % 1; set(r.e, "cx", r.x); set(r.e, "cy", 116); set(r.e, "rx", 10 + q * 80); set(r.e, "ry", 2 + q * 8); op(r.e, 1 - q); }); g19YouRun(s.meA, t, "rain", {sy: 100});   /* 12 Dec: in Short 2 the buddies sit above the caption */
     tf(s.baseB, `translate(810 ${360 - 60 * ease(ramp(t, tL, tL + 1.2))})`); s.rnB.forEach(r => { const q = (t * 1.2 + r.p) % 1; tf(r.e, `translate(${r.x + 40 * q} ${380 + q * 500})`); }); g19YouRun(s.meB, t, "rain", {y: 1180 + 340 * .42}); popAt(s.lB, 810, 470, t, a("cloud", .7));
     s.spC.set(t, .1 * ramp(t, a("spin", .9) - .4, a("spin", .9) + .8), {spot: ramp(t, tU + .2, tU + .8), bend: 0}); tf(s.turn, "translate(810 470) scale(1.3 .3)"); tf(s.turnIn, `rotate(${-t * 140})`); op(s.turn, ramp(t, tU + .5, tU + .9));
     pLabRun2(s.lSpot, 810, 620, t, tU + .8); pCard(s.cardC, t, a("spin", .9), SC.povSpin.t1 + .6, 860); };
@@ -427,7 +430,7 @@ S.povSpout = (() => { const s = scene("povSpout", "#6c757d", "#adb5bd"), st = xW
     tf(s.camB, t < tLk ? `translate(700 600) scale(${1.6 + .1 * ramp(t, tW, tLk)}) translate(-700 -600)` : ""); s.wB.sp.set(t, 1, {spray: 1, bend: 30}); popAt(s.lB, 700, 120, t, tW + .2); const ks = Math.max(0, pop(t, tLk)); tf(s.sk, `translate(1220 470) scale(${ks})`);
     const ai = ramp(t, a("pulling", 1.5) - .2, a("pulling", 1.5) + .6), sp = lerp(2, 9, ai); tf(s.skater, `translate(0 20) scale(${Math.cos(t * sp) >= 0 ? 1 : -1} 1)`);
     const ax = lerp(150, 30, ai), ay = lerp(-110, -40, ai); set(s.armL, "d", `M${-ax} ${ay} Q0 -150 ${ax} ${ay}`); set(s.armL2, "d", ""); tf(s.skR, `rotate(${t * sp * 20} 0 170)`);
-    popAt(s.skL, 1220, 760, t, a("faster", 1.5)); s.wB.sp.set(t, 1, {spray: 1, thin: .35 * ai});
+    popAt(s.skL, 1220, 760, t, Math.max(a("faster", 1.5), tLk + .5));   /* 12 Dec: only once the skater is there */ s.wB.sp.set(t, 1, {spray: 1, thin: .35 * ai});
     // C: the cut-away: vapour -> droplets as the air cools
     tf(s.cut, "translate(560 480)"); s.vapC.run(t, 1 - ramp(t, a("condenses", .8) - .2, a("condenses", .8) + 1)); const kc = ramp(t, a("condenses", .8) - .2, a("condenses", .8) + 1.2);
     s.dC.forEach(d => { const r = 40 + 60 * (1 - (d.y + 300) / 600 * .7); tf(d.e, `translate(${Math.cos(d.a + t * 3) * r} ${d.y}) scale(${kc})`); op(d.e, kc > .05 && d.p < kc ? 1 : 0); });
@@ -455,7 +458,7 @@ S.spoutCut = (() => { const s = scene("spoutCut", "#adb5bd", "#e9ecef"), st = xW
   seed = 44; s.zd = []; for (let i = 0; i < 34; i++) s.zd.push({e: wDrop(zc, 10 + rnd() * 9), x: (rnd() - .5) * 380, y: (rnd() - .5) * 380, p: rnd()});
   s.zl = el("path", {d: "M630 450 L1000 330", stroke: INK, "stroke-width": 6, "stroke-dasharray": "14 10"}, s.A); s.rF = xRows(s.A, "funnel", "tiny droplets", INK, "#118ab2", 48, 42);
   s.C = el("g", {}, st); s.cam = el("g", {}, s.C); s.park = g19Park(s.cam, {sky: [[0, "#8d99ae"], [.6, "#ced4da"], [1, "#fefae0"]]}); s.baseC = g19Base(s.cam, 2400, "#6c757d", 21); tf(s.baseC, "translate(1100 230)");
-  s.spC = g19Spout(s.cam, 520); s.sunC = el("g", {}, s.C); el("circle", {r: 160, fill: "#ffe8a3", opacity: .6, filter: "url(#blur)"}, s.sunC); el("circle", xA({r: 70, fill: "#ffd166"}), s.sunC);
+  s.spC = g19Spout(s.cam, 520); s.sunC = el("g", {}, s.C); g19Sun(s.sunC, 70);   /* 12 Dec: the kit Sun */
   s.lC = g19Label(s.C, "it reaches the coast and fades away", INK, 40);
   s.run = t => { const a = (w, f) => xW("j15", w, f), t0 = SC.spoutCut.t0, tT = a("tall", .45) - .1, tM = a("minutes", 1.3) - .1;
     xVis(s.A, t < tM); xVis(s.C, t >= tM);

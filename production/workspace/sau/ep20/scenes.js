@@ -60,7 +60,7 @@ S.coldOpen = (() => { const s = scene("coldOpen", "#2b3a67", "#1c2541"), st = xW
   s.E = el("g", {}, st); s.roomE = e20Living(s.E, {sofaX: 560}); op(s.roomE.dark, .62); s.bE = ["pip", "momo", "basil"].map(w => xBud(s.E, w)); s.glE = e20Glow(s.E, 900, 560);
   s.phE = e20App(s.E, {tip: ["Magnets attract", "all metals!"], badge: "NEW VIDEO · just now"}); s.qE = eQ(s.E, 200);
   s.cuM = xCU(st, "momo", "#3c096c", "#7b2cbf", d => { const g = el("g", {transform: "translate(1250 420)"}, d); el("ellipse", {rx: 420, ry: 460, fill: "#c77dff", opacity: .35, filter: "url(#blur)"}, g);
-    s.phM = e20App(g, {tip: ["Your fan makes", "the room colder!"], badge: "NEW VIDEO · just now"}); tf(s.phM, "rotate(8) scale(.95)"); s.phM.glowOn(1); });
+    s.phM = e20App(g, {tip: ["On the equinox,", "Singapore hits", "40 °C!"], badge: "NEW VIDEO · just now"});   /* 12 Dec: a tip the episode checks (the fan tip was false and never checked) */ tf(s.phM, "rotate(8) scale(.95)"); s.phM.glowOn(1); });
   s.run = t => { const a = (w, f) => xW("hook", w, f), t0 = SC.coldOpen.t0, tB = a("sure-o-matic", .2) - .1, tC = a("a#2", .32) - .1, tD = a("some", .5) - .1, tE = a("so", .9) - .1;
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, xIn(t, tC, tD)); xVis(s.D, xIn(t, tD, tE)); xVis(s.E, t >= tE);
     // A: the flat at night; three DINGs; Pip and Basil lean in towards Momo's phone
@@ -126,10 +126,10 @@ S.picnic = (() => { const s = scene("picnic", "#fdf0d5", "#f6d7a7"), st = xWhole
     s.qB = eQ(g, 220); tf(s.qB, "translate(190 -30)"); const w = el("g", {transform: "translate(150 -240)"}, g); emo(w, -60, 0, 90, "🧣"); emo(w, 60, 0, 90, "🔥"); });
   s.run = t => { const t0 = SC.picnic.t0, a = (w, f) => xW("momo2", w, f);
     tf(s.cool, "translate(980 700) scale(.9)"); s.ice.forEach((g, i) => { tf(g, `translate(${1250 + i * 90} 700)`); g.melt(0); });
-    xShow(s.momo, 500, 900, 430, "sit", t); xShow(s.pip, 1220, 900, 320, "pointing", t, {flip: true});
+    xShow(s.momo, 500, 900, 430, xGest("momo", "momo2", t, "thinking"), t);   /* 12 Dec: report poses in her pauses */ xShow(s.pip, 1220, 900, 320, "pointing", t, {flip: true});
     tf(s.ph, `translate(760 470) rotate(-8) scale(${.62 * Math.max(0, pop(t, a("tip", .3)))})`); s.ph.glowOn(.6); s.ph.big.run(t); s.ph.mini.run(t);
     pCard(s.card, t, t0 - .1, xSeg("basil1") ? xSeg("basil1").t0 - .3 : 1e9, 120);
-    xCUrun(s.cuB, "basil1", t); if (s.qB) tf(s.qB, `translate(190 -30) scale(${1 + .06 * Math.sin(t * 5)})`); };
+    xCUrun(s.cuB, "basil1", t, {pose: "arms_crossed"}); if (s.qB) tf(s.qB, `translate(190 -30) scale(${1 + .06 * Math.sin(t * 5)})`); };
   return s; })();
 
 /* ======================================================================================================================
@@ -162,18 +162,19 @@ S.iceTest = (() => { const s = scene("iceTest", "#fff3c4", "#ffd166"), st = xWho
       tE = xHas("h2", "repeat") ? b("repeat", .55) - .2 : 1e9, tT = b("true", .95);
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, xIn(t, tC, tD)); xVis(s.D, xIn(t, tD, tE)); xVis(s.E, t >= tE);
     // A: two cubes, the same size, the same plates, the same room
-    [480, 1140].forEach((x, i) => { tf(s.plA[i], `translate(${x} 640)`); tf(s.icA[i], `translate(${x} 640) scale(${Math.max(0, pop(t, a("two", .25) + i * .25))})`); s.icA[i].melt(0); popAt(s.nmA[i], x, 400, t, a("cubes", .3) + .2 + i * .2); });
+    [480, 1140].forEach((x, i) => { tf(s.plA[i], `translate(${x} 640)`); tf(s.icA[i], `translate(${x} 640) scale(${Math.max(0, pop(t, a("two", .25) + i * .25))})`); s.icA[i].melt(.05 * ramp(t, t0, tB + 6)); popAt(s.nmA[i], x, 400, t, a("cubes", .3) + .2 + i * .2); });   // 12 Dec: the cubes start to melt (a puddle grows)
     popAt(s.same, 810, 200, t, a("same", .4)); op(s.sameT, 1);
     // B: closer; the cloth folds round cube B on "wrap"
-    const tw = a("wrap", .85), kw = ease(ramp(t, tw - .1, tw + .5)); [440, 1180].forEach((x, i) => { tf(s.plB[i], `translate(${x} 660)`); tf(s.icB[i], `translate(${x} 660)`); s.icB[i].melt(0); });
-    tf(s.clB, `translate(1180 ${lerp(250, 668, kw)}) scale(${lerp(1.3, 1, kw)})`); op(s.clB, t > tw - .15 ? 1 : 0); op(s.icB[1], 1 - ramp(t, tw + .3, tw + .5));
-    popAt(s.rB[0], 440, 330, t, tB + .3); popAt(s.rB[1], 1180, 330, t, tw); popAt(s.chg, 810, 120, t, tB + .1);
+    const XX = SHORT ? [500, 1120] : [440, 1180];   /* 12 Dec: closer in a Short (labels and the cloth were cut at the edges) */
+    const tw = a("wrap", .85), kw = ease(ramp(t, tw - .1, tw + .5)); XX.forEach((x, i) => { tf(s.plB[i], `translate(${x} 660)`); tf(s.icB[i], `translate(${x} 660)`); s.icB[i].melt(.04 + .05 * ramp(t, tB, tC)); });
+    tf(s.clB, `translate(${XX[1]} ${lerp(SHORT ? 420 : 250, 668, kw)}) scale(${lerp(SHORT ? 1.1 : 1.3, 1, kw)})`); op(s.clB, t > tw - .15 ? 1 : 0); op(s.icB[1], 1 - ramp(t, tw + .3, tw + .5));
+    popAt(s.rB[0], XX[0], 330, t, tB + .3); popAt(s.rB[1], XX[1], 330, t, tw); popAt(s.chg, 810, 120, t, tB + .1);
     // C: thirty minutes later
     const kc = clamp((t - tC) / 2.2); tf(s.clk, `translate(810 430) scale(${Math.max(0, pop(t, tC + .25)) * .9})`); tf(s.hand, `rotate(${kc * 360 * 2})`); tf(s.hr, `rotate(${kc * 90})`); popAt(s.later, 810, 820, t, tC + .5);
     // D: the bare one nearly all water; unwrapped, B is still ice
-    const uw = ease(ramp(t, b("wrapped", .2), b("wrapped", .2) + .6)); [440, 1180].forEach((x, i) => { tf(s.plD[i], `translate(${x} 660)`); tf(s.icD[i], `translate(${x} 660)`); });
-    s.icD[0].melt(.92); s.icD[1].melt(.3); op(s.icD[1], uw); tf(s.clD, `translate(1180 ${lerp(668, -400, uw)})`); op(s.clD, 1 - ramp(uw, .8, 1));
-    popAt(s.nmD[0], 440, 300, t, tD + .3); popAt(s.nmD[1], 1180, 300, t, tD + .5); popAt(s.resD[0], 440, 800, t, b("water", .3)); popAt(s.resD[1], 1180, 800, t, b("ice", .5));
+    const uw = ease(ramp(t, b("wrapped", .2), b("wrapped", .2) + .6)); XX.forEach((x, i) => { tf(s.plD[i], `translate(${x} 660)`); tf(s.icD[i], `translate(${x} 660)`); });
+    s.icD[0].melt(lerp(.7, .92, ease(ramp(t, tD + .2, tD + 3)))); s.icD[1].melt(lerp(.2, .3, ease(ramp(t, tD + .2, tD + 3)))); op(s.icD[1], uw);   /* 12 Dec: a time-lapse: the bare cube melts on; the wrapped one is a little smaller, a small puddle */ tf(s.clD, `translate(${XX[1]} ${lerp(668, -400, uw)})`); op(s.clD, 1 - ramp(uw, .8, 1));
+    popAt(s.nmD[0], XX[0], 300, t, tD + .3); popAt(s.nmD[1], XX[1], 300, t, tD + .5); popAt(s.resD[0], XX[0], 800, t, b("water", .3)); popAt(s.resD[1], XX[1], 800, t, b("ice", .5));
     // E: three tries, the same result
     s.tries.forEach((g, i) => { popAt(g, 330 + i * 480, 450, t, tE + .1 + i * .3, .95); tf(g.tk, `translate(0 190) scale(${Math.max(0, pop(t, b("result", .75) - .2 + i * .15))})`); }); popAt(s.sameE, 810, 860, t, b("result", .75));
     xStampRun(s.stamp, 810, 470, t, tT, -8); op(s.stamp, t > tT - .05 && t < SC.iceTest.t1 + .4 ? 1 : 0); };
@@ -214,6 +215,6 @@ S.ecp = (() => { const s = scene("ecp", "#8ecae6", "#fefae0"), st = xWhole(s);
   s.cool = e20Cooler(st, {towel: true}); s.cans = [0, 1].map(() => e20DrinkCan(st)); s.mo = xBud(st, "momo"); s.pi = xBud(st, "pip"); s.ba = xBud(st, "basil");
   s.card = povCard17(st, "📍 EAST COAST PARK, SINGAPORE"); s.cold = g19Label(st, "🧊 still frozen!", "#0077b6", 46);
   s.run = t => { const t0 = SC.ecp.t0; s.park.run(t); tf(s.cool, "translate(1300 850) scale(.75)"); s.cans.forEach((c, i) => tf(c, `translate(${560 + i * 520} 860) scale(.6) rotate(${i ? 8 : -6})`));
-    xShow(s.mo, 420, 880, 330, "sit", t); xShow(s.pi, 810, 880, 400, "sit", t); xShow(s.ba, 1080, 880, 330, "sit", t, {flip: true});
+    xShow(s.mo, 420, 880, 330, "sit", t); xShow(s.pi, 810, 880, 400, xGest("pip", "pip1", t, "cheer", {post: 1}), t); xShow(s.ba, 1080, 880, 330, "sit", t, {flip: true});
     pCard(s.card, t, t0 - .2, t0 + 1.8, 120); popAt(s.cold, 1300, 560, t, t0 + 1.4); };
   return s; })();
