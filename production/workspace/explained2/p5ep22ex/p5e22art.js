@@ -92,7 +92,7 @@ BG.flat522 = () => { const t = window._T || 0; let s = `<rect x="-200" y="-120" 
 /* ================================================================ the torch ================================================================ */
 function torch522(t, o = {}) { const gp = clamp(o.gap || 0), on = clamp(o.on || 0), g = 18 * gp, cid = id522("tc");
   let s = `<ellipse cx="0" cy="44" rx="150" ry="10" fill="${INK522}" opacity="${o.shadow === false ? 0 : .18}"/>`;
-  if (on > .02) s += OP(on, `<path d="M150 -50 L620 -230 L620 230 L150 50Z" fill="url(#e522Beam)"/>`);
+  if (on > .02) s += OP(on * (.88 + .12 * Math.sin(t * 5.3)), `<path d="M150 -50 L620 -230 L620 230 L150 50Z" fill="url(#e522Beam)"/>`);   /* fix 12 Dec: the beam shimmers */
   // the metal thread showing in the gap (a loose cap)
   if (gp > .02) s += `<rect x="${n2(-124 - g)}" y="-24" width="${n2(g + 8)}" height="48" fill="#3A3A44"/>` + [0, 1, 2].map((i) => `<path d="M${n2(-122 - g * (i + .5) / 3)} -24 l-4 48" stroke="#C9D2DC" stroke-width="3"/>`).join("");
   // the body (blue plastic, grip ridges), the switch button
@@ -122,18 +122,21 @@ function spareBulb522(k = 1, o = {}) { const lit = o.lit || 0;
 const BULBP522 = {
   tip: "M-60 -52 H60 V-14 Q60 6 40 6 H-40 Q-60 6 -60 -14Z",
   casing: "M-140 -270 H140 V-84 H-140Z",
-  fil: "M-96 -470 C-70 -530 -40 -530 0 -500 C40 -470 70 -470 96 -530",
+  // fix 12 Dec: the trace follows the real path: up the tip's support wire, along the coil (its centre line), down the casing's support
+  fil: "M0 -40 V-300 Q0 -340 40 -380 L96 -530 " + [...Array(21)].map((_, i) => { const u = 1 - i / 20; return "L" + n2(lerp(-96, 96, u)) + " " + n2(-470 - 60 * u - 30 * Math.sin(u * Math.PI)); }).join(" ") + " L-70 -270",
   glass: "M-120 -270 Q-130 -330 -200 -400 A250 250 0 1 1 200 -400 Q130 -330 120 -270Z" };
 function bulbCut522(t, o = {}) { const lit = clamp(o.lit || 0), w = clamp(o.wires || 0); let s = "";
-  if (lit > .02) s += glowAt522(0, -500, 420, lit);
+  if (lit > .02) s += glowAt522(0, -500, 420, lit * (.86 + .14 * Math.sin(t * 6.2)));   /* fix 12 Dec: a soft glow pulse */
   s += `<path d="${BULBP522.glass}" fill="${lit > .3 ? "#FFF8D0" : "#EAF4FB"}" fill-opacity=".85" stroke="${INK522}" stroke-width="9"/><path d="M-170 -560 q-20 -80 50 -140" stroke="#fff" stroke-width="16" fill="none" stroke-linecap="round" opacity=".8"/>`;
   // the two support wires: one from the casing, one up from the tip through the middle; the filament (a fine coil) between their tops
   s += `<path d="M-70 -270 L-96 -470" stroke="#8A949E" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M0 -40 V-300 Q0 -340 40 -380 L96 -530" stroke="#8A949E" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
   let coil = ""; for (let i = 0; i <= 40; i++) { const u = i / 40, x = lerp(-96, 96, u), yb = -470 - 60 * u + 30 * Math.sin(u * Math.PI) * -1, y = yb + 14 * Math.sin(u * Math.PI * 16); coil += (i ? "L" : "M") + n2(x) + " " + n2(y); }
-  s += `<path d="${coil}" stroke="${lit > .2 ? "#FFB13B" : "#5A6470"}" stroke-width="6" fill="none" stroke-linejoin="round"/>` + (lit > .2 ? `<path d="${coil}" stroke="#FFF6B0" stroke-width="2.5" fill="none" opacity="${n2(lit)}"/>` : "");
+  s += `<path d="${coil}" stroke="${lit > .2 ? "#FFB13B" : "#5A6470"}" stroke-width="6" fill="none" stroke-linejoin="round"/>` + (lit > .2 ? `<path d="${coil}" stroke="#FFF6B0" stroke-width="2.5" fill="none" opacity="${n2(lit * (.7 + .3 * Math.sin(t * 11)))}"/>` : "");
   // the metal casing with its screw threads, the dark band, the metal tip
   s += `<path d="${BULBP522.casing}" fill="url(#e522Steel)" stroke="${INK522}" stroke-width="8"/>` + [0, 1, 2, 3].map((i) => `<path d="M-140 ${-246 + i * 44} Q0 ${-226 + i * 44} 140 ${-252 + i * 44}" stroke="#6A747E" stroke-width="6" fill="none"/>`).join("")
     + `<path d="M-110 -84 H110 L80 -50 H-80Z" fill="#2E2E36" stroke="${INK522}" stroke-width="7" stroke-linejoin="round"/><path d="${BULBP522.tip}" fill="#D9A441" stroke="${INK522}" stroke-width="7"/>`;
+  // fix 12 Dec: the tip's support wire drawn in front of the (cut-away) casing, so it visibly runs down to the metal tip
+  s += `<path d="M0 -34 V-272" stroke="${INK522}" stroke-width="14" stroke-linecap="round"/><path d="M0 -34 V-272" stroke="#8A949E" stroke-width="8" stroke-linecap="round"/>`;
   // wires to the two contacts: red to the casing (from the left), black to the tip (from below)
   if (w > .02) { const ex = lerp(-620, -140, eo(w)), ey = lerp(260, 6, eo(w));
     s += `<path d="M-700 -170 H${n2(ex - 40)}" stroke="${INK522}" stroke-width="30" stroke-linecap="round"/><path d="M-700 -170 H${n2(ex - 40)}" stroke="#E8304A" stroke-width="20" stroke-linecap="round"/>` + TF(ex - 30, -170, 1.4, croc522("#E8304A"), 180)
@@ -169,13 +172,18 @@ const holder522 = (k = 1) => `<g transform="scale(${k})"><rect x="-80" y="-10" w
 function circPath522(o = {}) { const [bx, by] = CIRC522.bat, [sx, sy] = CIRC522.sw, [hx, hy] = CIRC522.bulb, lift = clamp(o.lift || 0);
   const P = [bx + 206, by], S_b = [sx + 96, sy - 26], S_a = [sx - 96, sy - 26], H_r = [hx + 60, hy + 10], H_l = [hx - 60, hy + 10], M = [bx - 206, by];
   return { w1: [P, [470, by], [470, sy - 26], [S_b[0] + 60, sy - 26], S_b], w2: [S_a, [S_a[0] - 60, sy - 26], [S_a[0] - 60, hy + 70], [H_r[0] + 40, hy + 70], [H_r[0], hy + 10 + 40 * 0]], w3: [H_l, [H_l[0] - 40, hy + 70], [-470, hy + 70], [-470, by], M],
-    loop: [P, [470, by], [470, sy - 26], S_b, S_a, [S_a[0] - 60, sy - 26], [S_a[0] - 60, hy + 70], [H_r[0] + 40, hy + 70], H_r, [hx, hy - 60], H_l, [H_l[0] - 40, hy + 70], [-470, hy + 70], [-470, by], M], lift }; }
+    loop: [P, [470, by], [470, sy - 26], S_b, S_a, [S_a[0] - 60, sy - 26], [S_a[0] - 60, hy + 70], [H_r[0] + 40, hy + 70], H_r, ...bulbRoute522(hx, hy - 38, 2), H_l, [H_l[0] - 40, hy + 70], [-470, hy + 70], [-470, by], M], lift }; }
+// fix 12 Dec: the way through a spareBulb522 drawn at (cx, cy) scale k: in at the casing's side, up one support wire, along the filament,
+// down the other support, out at the metal tip (never straight across the holder)
+const bulbRoute522 = (cx, cy, k) => [[15, -19], [6, -30], [6, -56], [-6, -56], [-6, -30], [0, -10], [0, 0]].map(([x, y]) => [cx + x * k, cy + y * k]);
 const wire522 = (P, col, dy = 0) => `<path d="${pl522(P.map(([x, y], i) => [x, y + (i === P.length - 1 ? dy : 0)]))}" stroke="${INK522}" stroke-width="22" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="${pl522(P.map(([x, y], i) => [x, y + (i === P.length - 1 ? dy : 0)]))}" stroke="${col}" stroke-width="13" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`;
 function benchCircuit522(t, o = {}) { const C = circPath522(o), sw = clamp(o.sw || 0), lift = C.lift, closed = sw < .02 && lift < .02, flow = o.flow === undefined ? (closed ? 1 : 0) : o.flow, lit = o.lit === undefined ? (closed ? 1 : 0) : o.lit, lt = o.lt || {};
   let s = o.board === false ? "" : `<g filter="url(#drop)"><rect x="-560" y="-330" width="1120" height="660" rx="30" fill="url(#e522Board)"/></g><rect x="-560" y="-330" width="1120" height="660" rx="30" fill="none" stroke="#A8783E" stroke-width="6"/>`
     + [0, 1, 2, 3].map((i) => `<path d="M-540 ${-250 + i * 160} H540" stroke="#B88A50" stroke-width="3" opacity=".4"/>`).join("");
   const [hx, hy] = CIRC522.bulb, [sx, sy] = CIRC522.sw, [bx, by] = CIRC522.bat;
   if ((lt.wire || 0) > .02) s += `<path d="${pl522(C.loop)}" stroke="${P.sun}" stroke-width="46" fill="none" stroke-linejoin="round" opacity="${n2(.55 * lt.wire)}"/>`;
+  if ((lt.bulb || 0) > .02) s += `<circle cx="${hx}" cy="${hy - 60}" r="120" fill="${P.sun}" opacity="${n2(.45 * lt.bulb)}"/>`;
+  s += TF(hx, hy, 1, holder522(1));   /* fix 12 Dec: the holder under the leads, so each lead visibly ends at its screw */
   s += wire522(C.w1, "#E8304A") + wire522(C.w3, "#2E2E36");
   // the wire to the bulb holder's right screw: its clip lifted off (a gap) by o.lift
   const H_r = C.w2[C.w2.length - 1], liftY = -80 * eo(lift), liftX = 34 * eo(lift), an = lerp(56, 30, eo(lift)), jx = H_r[0] + liftX, jy = H_r[1] + liftY;
@@ -185,8 +193,7 @@ function benchCircuit522(t, o = {}) { const C = circPath522(o), sw = clamp(o.sw 
   s += TF(C.w1[0][0] + 6, by, .8, croc522("#E8304A"), 0) + TF(C.w3[4][0] - 6, by, .8, croc522("#2E2E36"), 180) + TF(C.w3[0][0], hy + 10, .8, croc522("#2E2E36"), 124)
     + TF(sx + 96 + 8, sy - 26, .8, croc522("#E8304A"), 0) + TF(sx - 96 - 8, sy - 26, .8, croc522("#F2A23A"), 180);
   s += TF(bx, by, .98, battery522({ lt: lt.battery || 0 })) + TF(sx, sy, 1, switch522(t, { open: sw, lt: lt.switch || 0 }));
-  if ((lt.bulb || 0) > .02) s += `<circle cx="${hx}" cy="${hy - 60}" r="120" fill="${P.sun}" opacity="${n2(.45 * lt.bulb)}"/>`;
-  s += TF(hx, hy, 1, holder522(1)) + TF(hx, hy - 38, 2.0, spareBulb522(1, { lit }));
+  s += TF(hx, hy - 38, 2.0, spareBulb522(1, { lit }));
   if (lit > .02) s += glowAt522(hx, hy - 154, 220, lit * (.85 + .1 * Math.sin(t * 9)));
   s += dashes522(t, C.loop, { a: flow * (closed ? 1 : 0), v: o.v || 150 });
   return s; }
@@ -208,8 +215,10 @@ function deskLamp522(t, o = {}) { const lit = clamp(o.lit || 0); let s = "";
 const HOLDER522 = { gap: [150, -70], screwR: [118, -96], screwL: [-118, -96] };
 function lampHolder522(t, o = {}) { const p = eio(clamp(o.push || 0)), lit = clamp(o.lit || 0); let s = "";
   s += `<path d="M-520 -420 L520 -420 L620 -260 H-620Z" fill="#2FA88C" stroke="${INK522}" stroke-width="10" stroke-linejoin="round"/>`;
-  if (lit > .02) s += glowAt522(0, 260, 520, lit);
-  s += TF(0, 40, 4.2, `<g transform="rotate(180)">${spareBulb522(1, { lit })}</g>`);
+  if (lit > .02) s += glowAt522(0, 110, 520, lit * (.88 + .12 * Math.sin(t * 6.2)));
+  // fix 12 Dec: the bulb SEATED in the holder (its cap inside, the glass just below the rim); it used to hang 50 px below it
+  const BY = -136; s += TF(0, BY, 4.2, `<g transform="rotate(180)">${spareBulb522(1, { lit })}</g>`);
+  if (o.flow) s += dashes522(t, [[118, -96], ...bulbRoute522(0, BY, -4.2), [-118, -96]], { a: o.flow, v: 120 });
   s += `<rect x="-150" y="-260" width="300" height="250" rx="24" fill="#8A949E" stroke="${INK522}" stroke-width="9"/><path d="M-150 -200 H150 M-150 -140 H150" stroke="#6A747E" stroke-width="6"/>`
     + `<circle cx="${HOLDER522.screwL[0]}" cy="${HOLDER522.screwL[1]}" r="20" fill="#D9A441" stroke="${INK522}" stroke-width="5"/><circle cx="${HOLDER522.screwR[0]}" cy="${HOLDER522.screwR[1]}" r="20" fill="#D9A441" stroke="${INK522}" stroke-width="5"/>`;
   const wb = [[-118, -96], [-230, -96], [-300, -340], [-300, -520]];
@@ -217,7 +226,7 @@ function lampHolder522(t, o = {}) { const p = eio(clamp(o.push || 0)), lit = cla
   const end = [lerp(232, 118, p), lerp(30, -96, p)], wr = [[340, -520], [340, -300], [lerp(300, 200, p), lerp(-60, -96, p)], end];
   s += `<path d="${pl522(wr)}" stroke="${INK522}" stroke-width="24" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="${pl522(wr)}" stroke="#E8304A" stroke-width="15" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`
     + `<path d="M${n2(wr[2][0])} ${n2(wr[2][1])} L${n2(end[0])} ${n2(end[1])}" stroke="#D98A4A" stroke-width="10" stroke-linecap="round"/>`;
-  if (o.flow) s += dashes522(t, [[-300, -520], [-300, -340], [-230, -96], [-118, -96]], { a: o.flow, v: 120 }) + dashes522(t, [[118, -96], [200, -96], [340, -300], [340, -520]], { a: o.flow, v: 120 });
+  if (o.flow) s += dashes522(t, [[340, -520], [340, -300], [200, -96], [118, -96]], { a: o.flow, v: 120 }) + dashes522(t, [[-118, -96], [-230, -96], [-300, -340], [-300, -520]], { a: o.flow, v: 120 });   /* from + (red) round to - (black) */
   return s; }
 
 /* ================================================================ the ride ================================================================ */
@@ -239,9 +248,11 @@ function rideFil522(t, o = {}) { const g = o.glow === undefined ? 1 : o.glow; le
 
 /* ================================================================ the card pictures ================================================================ */
 // a small loop circuit (battery at the bottom, a bulb at the top) used by cards 2 and 3 and the badge; o.gap leaves a gap (top right)
-function miniLoop522(t, o = {}) { const lit = o.lit || 0, gp = o.gap ? 1 : 0, P1 = [[90, 150], [200, 150], [200, -120], gp ? [120, -120] : [40, -120]], P2 = [[-40, -120], [-200, -120], [-200, 150], [-90, 150]];
-  return wire522(P1, "#E8304A") + wire522(P2, "#2E2E36") + TF(0, 150, .45, battery522({})) + TF(0, -104, 2, spareBulb522(1, { lit })) + (lit ? glowAt522(0, -220, 140, lit) : "")
-    + (o.flow ? dashes522(t, [[90, 150], [200, 150], [200, -120], [40, -120]], { a: 1, v: 90, sp: 60 }) + dashes522(t, [[-40, -120], [-200, -120], [-200, 150], [-90, 150]], { a: 1, v: 90, sp: 60 }) : ""); }
+// fix 12 Dec: the red wire ends at the side of the metal casing, the black wire comes up into the metal tip (they used to meet at the
+// casing/tip seam, which read as a short); the flow goes in at the casing, through the filament and out at the tip
+function miniLoop522(t, o = {}) { const lit = o.lit || 0, gp = o.gap ? 1 : 0, P1 = [[90, 150], [200, 150], [200, -142], gp ? [110, -142] : [32, -142]], P2 = [[0, -106], [0, -40], [-200, -40], [-200, 150], [-90, 150]];
+  return wire522(P1, "#E8304A") + wire522(P2, "#2E2E36") + TF(0, 150, .45, battery522({})) + TF(0, -104, 2, spareBulb522(1, { lit })) + (lit ? glowAt522(0, -220, 140, lit * (.85 + .15 * Math.sin(t * 6.2))) : "")
+    + (o.flow && !gp ? dashes522(t, [[90, 150], [200, 150], [200, -142], ...bulbRoute522(0, -104, 2), [0, -40], [-200, -40], [-200, 150], [-90, 150]], { a: 1, v: 90, sp: 60 }) : ""); }
 function cardPic522(t, n) { const bgc = ["#E6F2FF", "#FFF4E6", "#F0F4E8", "#FDEDEF"][n]; let s = `<rect x="-300" y="-300" width="600" height="600" fill="${bgc}"/>`;
   if (n === 0) s += TF(-100, 150, 3.4, spareBulb522(1)) + TF(130, 20, 1, `<circle r="80" fill="${P.sun}" stroke="${INK522}" stroke-width="8"/>` + T(0, 34, "?", 104, INK522));
   if (n === 1) s += TF(-90, 170, 3.4, spareBulb522(1)) + `<path d="M-60 -50 Q20 -150 110 -40 V110" stroke="#E8304A" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M60 60 H180 L166 220 H74Z" fill="#CFE8FF" stroke="${INK522}" stroke-width="7" stroke-linejoin="round"/><path d="M68 120 H172" stroke="#7FB0E0" stroke-width="5"/>`
@@ -249,7 +260,7 @@ function cardPic522(t, n) { const bgc = ["#E6F2FF", "#FFF4E6", "#F0F4E8", "#FDED
   if (n === 2) { let d = "M-170 190"; for (let i = 0; i < 9; i++) d += ` q${i % 2 ? -60 : 60} -18 ${i % 2 ? -10 : 10} -38`; s += `<path d="M-170 190 C-300 120 -300 -200 -60 -200 C200 -200 280 -40 240 80 C200 200 60 220 40 150" stroke="${INK522}" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M-170 190 C-300 120 -300 -200 -60 -200 C200 -200 280 -40 240 80 C200 200 60 220 40 150" stroke="#E8304A" stroke-width="13" fill="none" stroke-linecap="round"/>`
     + [[-240, 0], [-110, -200], [120, -170], [250, 20]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="34" fill="none" stroke="${INK522}" stroke-width="8"/><circle cx="${x}" cy="${y}" r="34" fill="none" stroke="#E8304A" stroke-width="4"/>`).join("")
     + TF(-50, 200, .4, battery522({})) + TF(-40, 40, 2.4, spareBulb522(1)); }
-  if (n === 3) s += TF(0, 10, 1, miniLoop522(t, { gap: 1 })) + `<circle cx="80" cy="-120" r="70" fill="none" stroke="${TRACE_RED}" stroke-width="10"/>`;
+  if (n === 3) s += TF(0, 10, 1, miniLoop522(t, { gap: 1 })) + `<circle cx="70" cy="-142" r="66" fill="none" stroke="${TRACE_RED}" stroke-width="10"/>`;
   return s; }
 
 /* ================================================================ Pip's MY NOTES easel ================================================================ */
@@ -295,5 +306,6 @@ function safeBadge522(t, o = {}) { const a = o.a === undefined ? 1 : o.a, b = o.
   s += OP(a, `<rect x="-640" y="-150" width="600" height="480" rx="36" fill="#FFFDF6" stroke="${INK522}" stroke-width="6"/>` + TF(-340, 70, .78, miniLoop522(t, { lit: 1, flow: 1 })) + TF(-120, -70, .9, tick522(1)) + T(-340, 290, "BATTERIES ONLY", 46, "#1F6A36", { ls: 2 }));
   s += OP(b, `<rect x="40" y="-150" width="600" height="480" rx="36" fill="#FFFDF6" stroke="${INK522}" stroke-width="6"/>` + TF(340, 60, 1, socket522()) + TF(560, -70, .9, cross522(1)) + T(340, 290, "NEVER TOUCH", 50, "#B5161B", { ls: 2 }));
   return s; }
-const glass522 = (k = 1) => `<g transform="scale(${k})"><ellipse cx="0" cy="4" rx="80" ry="12" fill="${INK522}" opacity=".2"/><path d="M-70 -230 L-56 0 H56 L70 -230Z" fill="#E8F4FF" fill-opacity=".7" stroke="${INK522}" stroke-width="7" stroke-linejoin="round"/>`
-  + `<path d="M-64 -150 L-56 0 H56 L64 -150Z" fill="#7FC2F0" opacity=".8"/><path d="M-64 -150 Q0 -138 64 -150" stroke="#4A9AD8" stroke-width="5" fill="none"/><path d="M-44 -210 L-36 -40" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".7"/></g>`;
+const glass522 = (k = 1, t = 0) => { const w = 5 * Math.sin(t * 2.6), v = 4 * Math.sin(t * 3.4 + 1);   /* fix 12 Dec: the water ripples */
+  return `<g transform="scale(${k})"><ellipse cx="0" cy="4" rx="80" ry="12" fill="${INK522}" opacity=".2"/><path d="M-70 -230 L-56 0 H56 L70 -230Z" fill="#E8F4FF" fill-opacity=".7" stroke="${INK522}" stroke-width="7" stroke-linejoin="round"/>`
+  + `<path d="M-64 -150 Q-32 ${n2(-150 + w)} 0 -150 Q32 ${n2(-150 - v)} 64 -150 L56 0 H-56Z" fill="#7FC2F0" opacity=".8"/><path d="M-64 -150 Q-32 ${n2(-150 + w)} 0 -150 Q32 ${n2(-150 - v)} 64 -150" stroke="#4A9AD8" stroke-width="5" fill="none"/><path d="M-44 -210 L-36 -40" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".7"/></g>`; };

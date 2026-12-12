@@ -43,7 +43,7 @@ function shotMomoWire(t) { return softGround("#FFE2CC", "#FFF4EA", 361) + roundP
     + stageCast("momo", 600, 1430, 1150, t, { look: 2, poses: [[0, "pointing"], [LA("s105") - .15, "sit"], [LB("s105") + .1, "cheer"]] }) + say("s105", 1080, 170, t, { maxW: 560 }); }
 const SH_SIDE = () => [
   { t0: SCN.side.t0, kind: "INS", subj: ["wire-end"], scene: "side", label: "INSERT: side by side: a cut wire end on a table (unplugged), copper strands and the coloured coating, joined by plain lines to their labels", render: (t) => shotWire(t) + HUD(t) },
-  { t0: gapCut("s101", "s102"), kind: "INS", subj: ["copper"], scene: "side", label: "INSERT: the copper strands lit, red-traced: COPPER: A METAL, ELECTRICAL CONDUCTOR, THE CURRENT FLOWS THROUGH", render: (t) => shotCopper(t) + HUD(t) },
+  { t0: gapCut("s101", "s102"), kind: "INS", subj: ["copper"], scene: "side", away: 1 /* fix 12 Dec: the shelf slides out (it covered the copper's red trace) */, label: "INSERT: the copper strands lit, red-traced: COPPER: A METAL, ELECTRICAL CONDUCTOR, THE CURRENT FLOWS THROUGH", render: (t) => shotCopper(t) + HUD(t) },
   { t0: gapCut("s102", "s103"), kind: "INS", subj: ["coating"], scene: "side", label: "INSERT: the plastic coating lit, red-traced: PLASTIC COATING, ELECTRICAL INSULATOR, THE CURRENT STAYS INSIDE", render: (t) => shotCoat(t) + HUD(t) },
   { t0: gapCut("s103", "s104"), kind: "INS", subj: ["charger"], scene: "side", label: "INSERT: an unplugged charger cable and plug on a table, the plastic plug and the rubber cable red-traced: PLASTIC · RUBBER", render: (t) => shotCharger(t) + HUD(t) },
   { t0: gapCut("s104", "s105"), kind: "CU", subj: ["momo", "wire-end"], scene: "side", label: "CLOSE-UP: Momo: Metal inside, plastic outside! (the wire end in a round panel beside her)", render: (t) => shotMomoWire(t) + HUD(t) },
@@ -102,13 +102,13 @@ const SH_SPOT = () => [
 // 48: a deep navy ground: the foil in the gap, red-traced, the bulb glowing (GLOW!): A METAL, THE CURRENT FLOWS, CLOSED CIRCUIT
 const FT = { x: 820, y: 600, k: .95 };
 function shotFoil(t, o = {}) { const r = o.bare ? 0 : clamp((t - MK("ametal") + .1) / .7);
-  return softGround("#141E46", "#22306A", 481) + TF(FT.x, FT.y, FT.k, tester523(t, { obj: "foil" }) + (r > 0 ? LAB(redTrace(trObj523("foil"), r, 9 / FT.k)) : ""))
+  return softGround("#141E46", "#22306A", 481) + TF(FT.x, FT.y, FT.k, tester523(t, { halo: 1, obj: "foil" }) + (r > 0 ? LAB(redTrace(trObj523("foil"), r, 9 / FT.k)) : ""))
     + (o.bare ? "" : sfxWord(t, gapCut("a101", "a102") + .3, 1180, 220, "GLOW!", { size: 76, d: 1.2, rot: -6 }) + chipA(t, MK("ametal") - .1, 1480, 560, "ALUMINIUM: A METAL", 42, "#fff", "#5E6A78")
       + chipA(t, MK("aflows") - .1, 1480, 690, "THE CURRENT FLOWS", 42, "#fff", "#7A4A00") + chipA(t, MK("aclosed") - .1, 1480, 820, "CLOSED CIRCUIT", 48, P.sun)); }
 // 49: a pale ground: two testers side by side: the eraser, then the stick in the gap, the bulb dark both times, each red-traced
 function shotTwoDark(t) { const r1 = clamp((t - MK("arub") + .1) / .6), r2 = clamp((t - MK("awood") + .1) / .6), k = .58;
-  return softGround("#F2EEE6", "#FFFFFF", 491) + TF(470, 620, k, tester523(t, { obj: "eraser", lit: 0 }) + LAB(redTrace(trObj523("eraser"), r1, 9 / k)))
-    + TF(1250, 620, k, tester523(t, { obj: "stick", lit: 0 }) + LAB(redTrace(trObj523("stick"), r2, 9 / k)))
+  return softGround("#F2EEE6", "#FFFFFF", 491) + TF(470, 655, k, tester523(t, { obj: "eraser", lit: 0 }) + LAB(redTrace(trObj523("eraser"), r1, 9 / k)))
+    + TF(1250, 655, k, tester523(t, { obj: "stick", lit: 0 }) + LAB(redTrace(trObj523("stick"), r2, 9 / k)))
     + chipA(t, MK("arub") - .1, 530, 900, "RUBBER", 46, "#fff", "#C2185B") + chipA(t, MK("awood") - .1, 1310, 900, "WOOD", 46, "#fff", "#9A6A34")
     + chipA(t, MK("arub") + .6, 960, 1000, "ELECTRICAL INSULATORS", 44, "#fff", "#2B2B33") + chipA(t, MK("adark") - .1, 960, 140, "THE BULB STAYS DARK", 42, P.sun); }
 const SH_ANSWER = () => [
@@ -125,7 +125,7 @@ const SH_ANSWER = () => [
 /* ---------------------------------------------------------------- SAFE HANDS (EP22-EP28) ---------------------------------------------------------------- */
 // 54: a deep navy ground: the yellow ⚠ SAFE HANDS badge; the battery circuit tester with a tick (left); a wall socket with a cross: NEVER TOUCH (right)
 function shotSafe(t) { const t0 = SCN.safe.t0, tk = MK("ftester") - .1, cx = MK("fsocket") - .1;
-  return softGround("#13284A", "#1E3A66", 541) + TF(880, 190, spring(t, t0 + .1, .45), safeBadge523())
+  return softGround("#13284A", "#1E3A66", 541) + TF(880, 190, spring(t, t0 - .2, .45), safeBadge523())   /* fix 12 Dec: already growing at the cut (it opened blank) */
     + TF(560, 640, .56, tester523(t, { obj: "steel" })) + (t >= tk ? TF(800, 480, spring(t, tk, .4), bigTick523(90)) : "")
     + TF(1400, 690, 1.05, socket523()) + (t >= cx ? TF(1400, 690, spring(t, cx, .4), bigCross523(130)) : "")
     + chipA(t, tk, 560, 960, "A BATTERY TESTER ONLY", 40, "#fff", "#2FA65A") + chipA(t, cx, 1400, 960, "NEVER TOUCH A SOCKET", 40, "#fff", "#E1251B"); }
@@ -177,8 +177,8 @@ function msShot(t, i) { const m = MSC[i], R = TL.lines[m.id], t0 = gapCut(m.sid,
     + (m.others ? stageCast(m.others[0], 1600, 1085, 240, t, { flip: true, look: -2, poses: [[0, "sit"]] }) + stageCast(m.others[1], 1780, 1085, 250, t, { flip: true, look: -2, poses: [[0, "sit"]] }) : "") + HUD(t); }
 function msIntro(t, i, t0) { const m = MSC[i], S = TL.lines[m.sid], R = TL.lines[m.id];
   return msSet(t, m) + `<rect width="1920" height="1080" fill="${P.night}" opacity=".35"/>`
-    + OP(clamp((t - t0 - .1) / .3), msBuddy(t, m, [[0, "sit"], [S.end + .1, "pointing"], [S.end + 1.0, "sit"]], [[S.t - .1, 20]]))
-    + LAB(markCard(t, { id: m.id, text: R.text, keys: m.keys, keyAt: m.keyAt, n: `${i + 1} of ${MSC.length}`, t0: t0 + .3, x: 600, y: 210, w: 1250, size: m.size, footer: MSFOOT })) + say(m.sid, 330, 330, t, { size: 44 }) + HUD(t); }
+    + OP(clamp((t - t0 + .3) / .3), msBuddy(t, m, [[0, "sit"], [S.end + .1, "pointing"], [S.end + 1.0, "sit"]], [[S.t - .1, 20]]))
+    + LAB(markCard(t, { id: m.id, text: R.text, keys: m.keys, keyAt: m.keyAt, n: `${i + 1} of ${MSC.length}`, t0: t0 - .15, x: 600, y: 210, w: 1250, size: m.size, footer: MSFOOT })) + say(m.sid, 330, 330, t, { size: 44 }) + HUD(t); }
 const MSC_SCENE = ["ride", "side", "answer"];
 const msCard = (i, t0) => { const m = MSC[i]; return [
   { t0, kind: "CARD", subj: ["mark-intro-" + (i + 1), m.who], scene: MSC_SCENE[i], label: `CARD: Mark Sentence card ${i + 1} of ${MSC.length} flies in over the set; ${BNAME[m.who]} in the disc: Say it with me!`, render: (t) => msIntro(t, i, t0) },
@@ -190,13 +190,13 @@ const SH_END = () => [
   { t0: SCN.home.t0, kind: "WIDE", subj: ["basil", "momo", "pip", "stage"], scene: "home", label: "WIDE: tell someone at home! (the trio wave, then paws down)",
     render: (t) => bg("daystage") + stageCast("momo", 560, 1040, 400, t, { poses: [[0, "sit"], ...waveOnce(SCN.home.t0 + .2)], look: 3 }) + stageCast("pip", 960, 1040, 380, t, { poses: [[0, "sit"], ...waveOnce(SCN.home.t0 + .35)] }) + stageCast("basil", 1360, 1040, 400, t, { flip: true, look: -3, poses: [[0, "sit"], ...waveOnce(SCN.home.t0 + .5)], jump: [[SCN.home.t0 + .4, 14]] }) + logo(t) },
   { t0: SCN.kwrecap.t0, kind: "CARD", subj: ["kw-1"], scene: "kwrecap", label: "CARD: the key-word read-along (1)",
-    render: (t) => sunburst(t) + stageCast("momo", 230, 1060, 300, t, { poses: [[0, "sit"]] }) + stageCast("basil", 1690, 1060, 300, t, { flip: true, poses: [[0, "sit"]] }) + logo(t) },
+    render: (t) => sunburst(t) + stageCast("momo", 230, 1060, 300, t, { poses: [[0, "sit"]] , jump: kwHops(0) }) + stageCast("basil", 1690, 1060, 300, t, { flip: true, poses: [[0, "sit"]] , jump: kwHops(2) }) + logo(t) },
   { t0: gapCut("uk_circuit_tester", "hk_electrical_conductor"), kind: "MED", subj: ["kw-2", "pip", "basil"], scene: "kwrecap", label: "MEDIUM: Pip and Basil read along (2, 3, 4)",
     render: (t) => `<rect width="1920" height="1080" fill="#1E5A3A"/>` + `<g opacity=".3" transform="translate(960 540) rotate(${n2(-t * 8)})">${[...Array(12)].map((_, i) => `<path d="M0 0 L${n2(1400 * Math.cos(i * Math.PI / 6))} ${n2(1400 * Math.sin(i * Math.PI / 6))} L${n2(1400 * Math.cos(i * Math.PI / 6 + .16))} ${n2(1400 * Math.sin(i * Math.PI / 6 + .16))}Z" fill="#6FCF7A"/>`).join("")}</g>`
-      + stageCast("pip", 300, 1230, 520, t, { poses: [[0, "sit"]] }) + stageCast("basil", 1620, 1230, 520, t, { flip: true, poses: [[0, "sit"]] }) + logo(t) },
+      + stageCast("pip", 300, 1230, 520, t, { poses: [[0, "sit"]] , jump: kwHops(1) }) + stageCast("basil", 1620, 1230, 520, t, { flip: true, poses: [[0, "sit"]] , jump: kwHops(2) }) + logo(t) },
   { t0: gapCut("uk_metal", "hk_plastic"), kind: "WIDE", subj: ["kw-3", "momo", "pip", "basil"], scene: "kwrecap", label: "WIDE: the read-along, the last pills (5, 6, Well done!)",
     render: (t) => `<rect width="1920" height="1080" fill="#0F6E8C"/>` + `<g opacity=".28" transform="translate(960 540) rotate(${n2(t * 7)})">${[...Array(14)].map((_, i) => `<path d="M0 0 L${n2(1400 * Math.cos(i * Math.PI / 7))} ${n2(1400 * Math.sin(i * Math.PI / 7))} L${n2(1400 * Math.cos(i * Math.PI / 7 + .14))} ${n2(1400 * Math.sin(i * Math.PI / 7 + .14))}Z" fill="${P.sun}"/>`).join("")}</g>`
-      + stageCast("momo", 200, 1070, 280, t, { poses: [[0, "sit"]], look: 3 }) + stageCast("pip", 1510, 1070, 270, t, { flip: true, poses: [[0, "sit"]], look: -3 }) + stageCast("basil", 1750, 1070, 280, t, { flip: true, poses: [[0, "sit"]], look: -3 })
+      + stageCast("momo", 200, 1070, 280, t, { poses: [[0, "sit"]], look: 3 , jump: kwHops(0) }) + stageCast("pip", 1510, 1070, 270, t, { flip: true, poses: [[0, "sit"]], look: -3 , jump: kwHops(1) }) + stageCast("basil", 1750, 1070, 280, t, { flip: true, poses: [[0, "sit"]], look: -3 , jump: kwHops(2) })
       + (t >= LA("h864") - .1 ? TF(960, 1000, spring(t, LA("h864") - .1, .4), T(0, 34, "Well done!", 96, "#fff", { ls: 4, x: `stroke="${P.ink}" stroke-width="16" stroke-linejoin="round" paint-order="stroke"` })) : "") + logo(t) },
   { t0: SCN.nyk.t0, kind: "WIDE", subj: ["momo", "pip", "basil"], scene: "nyk", label: "WIDE: Say it with us! Ready? One! Two!",
     render: (t) => sunburst(t) + stageCast("momo", 560, 1040, 420, t, { poses: [[0, "sit"]], look: 3 }) + stageCast("pip", 960, 1040, 410, t, { poses: [[0, "sit"]] }) + stageCast("basil", 1360, 1040, 420, t, { flip: true, poses: [[0, "sit"]], look: -3 })
@@ -208,6 +208,8 @@ const SH_END = () => [
   /* the like and subscribe beat (the shared kit ../subscribe_end.js): Pip boops LIKE on "like", Momo rings the bell, Basil pushes SUBSCRIBE */
   SUBX.shot(LA("h1306") - .5, { scene: "nyk", ...SUBT() }),   // "Now you know!" holds about 2 s first
 ];
+// fix 12 Dec: the read-along buddies hop on each chanted word (staggered), so nobody holds one still pose through the read-along
+const kwHops = (k) => TL.order.filter((id) => /^uk_/.test(id)).map((id) => [TL.lines[id].t + .05 + .12 * k, 12]);
 const SUBT = () => { const like = MK("klike") - .55; return { like, bell: like + 1.25, sub: like + 2.5 }; };
 const confettiBurst = (t, t0) => { if (t < t0) return ""; let s = ""; for (let i = 0; i < 46; i++) { const u = t - t0, a = hash(i, 5) * Math.PI * 2, v = 500 + 700 * hash(i, 8), x = 960 + Math.cos(a) * v * u, y = 300 + Math.sin(a) * v * u + 600 * u * u;
   if (y > 1100) continue; s += `<rect x="${n2(x)}" y="${n2(y)}" width="18" height="10" rx="3" fill="${["#FFD34D", "#FF6A3D", "#3AA6E8", "#8B5CF6", "#4FA23A"][i % 5]}" transform="rotate(${n2(u * 400 + i * 30)} ${n2(x)} ${n2(y)})"/>`; } return s; };

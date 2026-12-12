@@ -29,7 +29,7 @@ const B17 = { x: 960, y: 560, k: 1.15 };
 function shotLoop(t) { const sw = t < MK("zon") - .1 ? 1 : t < MK("zoff") - .1 ? 0 : 1, lt = (m, d = 1.6) => t >= MK(m) - .1 && t < MK(m) + d ? 1 : 0;
   return plainBackdrop({ c0: "#FFF8EA", c1: "#EAD8B8" }) + TF(B17.x, B17.y, B17.k, benchCircuit522(t, { sw, lt: { wire: lt("zwire"), bulb: lt("zbulb"), switch: lt("zsw", 2.4) } }))
     + chipA(t, MK("zwire") - .1, 300, 1010, "WIRE", 50, "#fff", "#B5162E") + chipA(t, MK("zbulb") - .1, 960, 1010, "BULB", 50, "#fff", "#8A5A1E") + chipA(t, MK("zsw") - .1, 1620, 1010, "SWITCH", 50, P.sun)
-    + (t >= MK("zon") - .1 && t < MK("zon") + 1 ? sfxWord(t, MK("zon") - .1, 1480, 160, "CLICK!", { size: 54, d: .9, rot: -6 }) : "") + (t >= MK("zoff") - .1 ? sfxWord(t, MK("zoff") - .1, 1480, 160, "CLICK!", { size: 54, d: .9, rot: 6 }) : ""); }
+    + (t >= MK("zon") - .1 && t < MK("zon") + 1 ? sfxWord(t, MK("zon") - .1, 1180, 150, "CLICK!", { size: 54, d: .9, rot: -6 }) : "") + (t >= MK("zoff") - .1 ? sfxWord(t, MK("zoff") - .1, 1180, 150, "CLICK!", { size: 54, d: .9, rot: 6 }) : ""); }
 // 18 WIDE: the stage: the circuit board on a display stand at the right (closed, the bulb lit), the trio at the left; ZOOM IN!
 const STD = { x: 1330, y: 560, k: .62 };
 const standLegs = () => `<path d="M${STD.x - 120} ${STD.y + 200} L${STD.x - 200} 1050 M${STD.x + 120} ${STD.y + 200} L${STD.x + 200} 1050" stroke="#5A4A3A" stroke-width="18" stroke-linecap="round"/>`;
@@ -49,9 +49,10 @@ function shotBulbParts(t, o = {}) { const rc = clamp((t - MK("zcase") + .1) / .6
     + LAB(leadA(t, MK("zcase") - .1, 1280, 640, ...bcPt(144, -180))) + chipA(t, MK("zcase") - .1, 1480, 640, "METAL CASING", 50, "#fff", "#4A5A6A")
     + chipA(t, MK("ztwo") - .1, 1480, 430, "TWO METAL CONTACTS", 44, P.sun); }
 // 20 INSERT: the bulb's filament close on a warm cream ground, red-traced from one contact to the other (FILAMENT pops, then its label)
-function shotFilament(t) { const r = clamp((t - MK("kwfil") + .1) / .8), k = 1.7, x0 = 1000, y0 = 1560;
+// fix 12 Dec: framed wider so the metal tip and the metal casing are in the shot while the trace joins them (they were off the bottom)
+function shotFilament(t) { const r = clamp((t - MK("kwfil") + .1) / .8), k = 1.1, x0 = 720, y0 = 1015;
   return softGround("#FFF4E0", "#FFFFFF", 201) + TF(x0, y0, k, bulbCut522(t, {})) + LAB(TF(x0, y0, k, redTrace(BULBP522.fil, r, 7)))
-    + chipA(t, MK("kwfil") + 2.4, 1000, 120, "FILAMENT", 52, "#fff", "#C2410C") + chipA(t, MK("zjoins") - .1, 1000, 1010, "JOINS THE TIP AND THE CASING", 44, P.sun); }
+    + chipA(t, MK("kwfil") + 2.4, 1380, 520, "FILAMENT", 52, "#fff", "#C2410C") + chipA(t, MK("zjoins") - .1, 1380, 860, "JOINS THE TIP AND THE CASING", 44, P.sun); }
 // 21 CLOSE-UP: Pip big at the left (both contacts must be joined?), the cut-away bulb in a round panel (a deep teal ground)
 function shotPipBulb(t) { return softGround("#0F4A5A", "#1E6A7A", 211) + roundPanel(1330, 640, 280, `<rect x="1050" y="360" width="560" height="560" fill="#EAF4FB"/>` + TF(1330, 900, .42, bulbCut522(t, {})), "#EAF4FB", "pb522")
     + stageCast("pip", 560, 1430, 1150, t, { look: 2, poses: [[0, "thinking"], [LA("z107") - .15, "sit"], [LB("z107") + .1, "thinking"]] }) + say("z107", 1100, 200, t, { maxW: 560 }); }
@@ -65,8 +66,9 @@ function shotJoin(t) { const ct = spring(t, MK("jtip") - .1, .4), cc = spring(t,
   const red = [[bp[0] + 40, by], [bp[0] + 100, by], [bp[0] + 100, cas[1]], [cas[0] - 70, cas[1]]], blk = [[bm[0] - 40, by], [bm[0] - 100, by], [bm[0] - 100, 1040], [tip[0], 1040], [tip[0], tip[1] + 76]];
   s += OP(cc, wire522(red, "#E8304A") + TF(cas[0], cas[1], .9, croc522("#E8304A"), 180)) + OP(ct, wire522(blk, "#2E2E36") + TF(tip[0], tip[1], .9, croc522("#2E2E36"), 90));
   s += OP(ja, TF(bp[0] + 4, by, .9, croc522("#E8304A"), 0) + TF(bm[0] - 4, by, .9, croc522("#2E2E36"), 180));
-  return s + chipA(t, MK("jtip") - .1, 1660, 1010, "TIP", 46, "#fff", "#8A5A1E") + chipA(t, MK("jcase") - .1, 760, 300, "CASING", 46, "#fff", "#4A5A6A")
-    + chipA(t, jt, 520, 690, "+ AND −", 50, P.sun) + sfxWord(t, jt + .3, 1640, 240, "GLOW!", { size: 80, d: 1.3, rot: 8 }); }
+  return s + LAB(leadA(t, MK("jtip") - .1, 1580, 1000, tip[0] + 30, tip[1] - 10)) + chipA(t, MK("jtip") - .1, 1660, 1010, "TIP", 46, "#fff", "#8A5A1E")
+    + LAB(leadA(t, MK("jcase") - .1, 820, 330, cas[0] + 60, cas[1] - 10)) + chipA(t, MK("jcase") - .1, 760, 300, "CASING", 46, "#fff", "#4A5A6A")
+    + chipA(t, jt, 520, 690, "+ AND −", 50, P.sun) + sfxWord(t, jt + .3, 1640, 640, "GLOW!", { size: 80, d: 1.3, rot: 8 }); }
 const SH_ZOOM = () => [
   /* 15 INSERT (the zoom opens on its full-frame insert): the parts laid out on the bench (ELECTRIC CIRCUIT pops) */
   { t0: SCN.zoom.t0, kind: "INS", subj: ["parts"], scene: "zoom", label: "INSERT: the real parts laid out on a wooden bench: a battery in its holder, crocodile-clip wires, a bulb in its holder, a lever switch (ELECTRIC CIRCUIT pops): PARTS, EACH WITH A JOB", render: (t) => shotParts(t) + HUD(t) },
@@ -104,7 +106,9 @@ function shotFilRide(t) { return rideFil522(t, {}) + sfxWord(t, MK("rfil") - .2,
     + chipA(t, MK("rbat") - .1, 420, 170, "OUT OF THE BATTERY", 42, "#fff", "#1E4CA8") + chipA(t, MK("ralong") - .1, 960, 960, "ALONG THE WIRE", 42, "#fff", "#7A3A12") + chipA(t, MK("rfil") - .1, 1500, 960, "THROUGH THE FILAMENT", 42, P.sun); }
 // 26 WIDE: the loop on a copper-brown ground: the dashes run on round the loop and back into the battery (ZIP!); a loop arrow ALL THE WAY ROUND
 const LP = { x: 960, y: 560, k: 1.18 };
-function loopArrow(u) { const r = 330, a0 = -200, a1 = a0 + 330 * clamp(u), Q = []; for (let a = a0; a <= a1; a += 6) Q.push([960 + r * 1.7 * Math.cos(a * R522), 560 + r * Math.sin(a * R522)]);
+// fix 12 Dec: the arrow runs the SAME way as the dashes (out of + at the right of the battery, up, across the top, down the left, into -) and
+// stops at the terminals (it used to run the other way round and through the battery)
+function loopArrow(u) { const r = 330, a0 = 58, a1 = a0 - 296 * clamp(u), Q = []; for (let a = a0; a >= a1; a -= 6) Q.push([960 + r * 1.7 * Math.cos(a * R522), 560 + r * Math.sin(a * R522)]);
   if (Q.length < 2) return ""; const [x, y] = Q[Q.length - 1], an = Math.atan2(Q[Q.length - 1][1] - Q[Q.length - 2][1], Q[Q.length - 1][0] - Q[Q.length - 2][0]) / R522;
   return `<path d="${pl522(Q)}" stroke="${P.sun}" stroke-width="16" fill="none" stroke-linecap="round" opacity=".9"/><g transform="translate(${n2(x)} ${n2(y)}) rotate(${n2(an)})"><path d="M-10 -26 L26 0 L-10 26Z" fill="${P.sun}" stroke="${P.ink}" stroke-width="4"/></g>`; }
 function shotLoopRide(t) { const a = clamp((t - MK("rway") + .3) / 1.6);

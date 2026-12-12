@@ -88,12 +88,17 @@ function realCircuit524(t, o = {}) { const hl = o.hl || {}, open = o.open === un
   s += glow524(bx, by, 330, hl.bat || 0) + glow524(lx, ly - 120, 220, hl.bulb || 0) + glow524(sx, sy - 40, 230, hl.sw || 0);
   // the wires first (under the parts' leads): + of the batteries (right) to the bulb; the bulb to the switch; the switch back to − (left)
   // o.parts {bat, bulb, sw}: which parts are on the board yet (default all); o.wires false: no wires yet (the build-from-a-diagram shot)
-  const pa = o.parts || { bat: 1, bulb: 1, sw: 1 };
+  // fix 12 Dec: every clip faces along its own wire (the blue clip at the bulb's right lead pointed away from its wire, -60, and the black
+  // clip at the batteries' - end pointed across its wire, 0), and the clips are drawn again OVER the parts, so each one visibly bites its screw
+  const pa = o.parts || { bat: 1, bulb: 1, sw: 1 }; let clips = "";
   if (o.wires !== false) { s += wire524(`M${bx + 262} ${by} C${bx + 400} ${by - 40} ${lx - 120} ${ly - 150} ${lx - 62} ${ly - 26}`, [bx + 254, by], 180, [lx - 60, ly - 26], 60, "#E8304A");
-  if (!o.noBulb) s += wire524(`M${lx + 62} ${ly - 26} C${lx + 150} ${ly + 90} ${sx + 260} ${sy - 10} ${sx + 112} ${sy - 18}`, [lx + 60, ly - 26], -60, [sx + 110, sy - 18], 180, "#2F6FD6");
-  else s += wire524(`M${sx + 112} ${sy - 18} C${sx + 300} ${sy - 30} ${sx + 420} ${sy - 160} ${sx + 620} ${sy - 260}`, [sx + 110, sy - 18], 180, [sx + 620, sy - 260], -30, "#2F6FD6");
-  s += wire524(`M${sx - 112} ${sy - 18} C${sx - 320} ${sy} ${bx - 420} ${by + 160} ${bx - 262} ${by}`, [sx - 110, sy - 18], 0, [bx - 254, by], 0, "#2B2F3A"); }
-  s += (pa.bat ? TF(bx, by, 1, batPair524()) : "") + (o.noBulb || !pa.bulb ? "" : TF(lx, ly, 1, bulb524(t, { lit }))) + (pa.sw ? TF(sx, sy, 1, switch524(t, { open })) : "");
+  clips += clip524(bx + 254, by, 180, "#E8304A") + (pa.bulb && !o.noBulb ? clip524(lx - 60, ly - 26, 60, "#E8304A") : "");
+  if (!o.noBulb) { s += wire524(`M${lx + 62} ${ly - 26} C${lx + 150} ${ly + 90} ${sx + 260} ${sy - 10} ${sx + 112} ${sy - 18}`, [lx + 60, ly - 26], -127, [sx + 110, sy - 18], 180, "#2F6FD6");
+    clips += (pa.bulb ? clip524(lx + 60, ly - 26, -127, "#2F6FD6") : "") + clip524(sx + 110, sy - 18, 180, "#2F6FD6"); }
+  else { s += wire524(`M${sx + 112} ${sy - 18} C${sx + 300} ${sy - 30} ${sx + 420} ${sy - 160} ${sx + 620} ${sy - 260}`, [sx + 110, sy - 18], 180, [sx + 620, sy - 260], -30, "#2F6FD6"); clips += clip524(sx + 110, sy - 18, 180, "#2F6FD6"); }
+  s += wire524(`M${sx - 112} ${sy - 18} C${sx - 320} ${sy} ${bx - 420} ${by + 160} ${bx - 262} ${by}`, [sx - 110, sy - 18], 0, [bx - 254, by], -45, "#2B2F3A");
+  clips += clip524(sx - 110, sy - 18, 0, "#2B2F3A") + clip524(bx - 254, by, -45, "#2B2F3A"); }
+  s += (pa.bat ? TF(bx, by, 1, batPair524()) : "") + (o.noBulb || !pa.bulb ? "" : TF(lx, ly, 1, bulb524(t, { lit }))) + (pa.sw ? TF(sx, sy, 1, switch524(t, { open })) : "") + clips;
   return s; }
 
 /* ================================================================ the circuit symbols (to the standard) ================================================================ */
@@ -129,9 +134,10 @@ function diagram524(t, o = {}) { const W = DG524.W, H = DG524.H, open = o.open =
   s += glow524(0, -H, 230, hl.bat || 0) + glow524(W, 0, 190, hl.bulb || 0) + glow524(0, H, 190, hl.sw || 0);
   s += ln524(`M-78 ${-H} H${-W} V${H} H-60 M60 ${H} H${W} V56 M${W} -56 V${-H} H78 M-42 ${-H} H42`, SW524, c);
   // the flow dashes: ONLY in a closed circuit; they all move together (never one part before another)
-  if (o.flow > .02 && open < .03) { const off = n2(-((t * (o.speed || 160)) % 80)), da = `stroke-dasharray="26 54" stroke-dashoffset="${off}"`;
+  // fix 12 Dec: small round beads riding ON the solid ink line (the 26-on / 54-off dashes, wider than the line, read as a broken wire in stills)
+  if (o.flow > .02 && open < .03) { const off = n2(-((t * (o.speed || 160)) % 60)), da = `stroke-dasharray="0.1 59.9" stroke-dashoffset="${off}"`;
     const d = `M78 ${-H} H${W} V${H} H${-W} V${-H} H-78 M-42 ${-H} H42`;
-    s += `<path d="${d}" stroke="#FFF6B0" stroke-width="22" fill="none" ${da} stroke-linecap="round" opacity="${n2(o.flow * .5)}"/><path d="${d}" stroke="#FFC21A" stroke-width="12" fill="none" ${da} stroke-linecap="round" opacity="${n2(o.flow)}"/>`; }
+    s += `<path d="${d}" stroke="#FFF6B0" stroke-width="28" fill="none" ${da} stroke-linecap="round" opacity="${n2(o.flow * .45)}"/><path d="${d}" stroke="#FFC21A" stroke-width="17" fill="none" ${da} stroke-linecap="round" opacity="${n2(o.flow)}"/>`; }
   s += batSym524(-60, -H, { c }) + batSym524(60, -H, { c }) + (o.pm ? pm2524(0, -H) : "") + bulbSym524(W, 0, { c, lit: o.lit || 0 }) + swSym524(0, H, open, { c });
   return s; }
 

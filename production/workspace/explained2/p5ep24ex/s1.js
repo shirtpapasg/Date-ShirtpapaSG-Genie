@@ -62,7 +62,7 @@ const SH_OPEN = () => [
     render: (t) => deskWide(t, { pp: [[0, "surprised"]], mp: [[0, "pointing"]], bp: [[0, "thinking"], [LA("o002") - .15, "sit"], [LB("o002") + .1, "thinking"]] }) + hookWords() + say("o002", 1340, 520, t, { maxW: 520 }) + LOGO(t) },
   /* 3 CLOSE-UP: Pip (thinking: a little light?), a dim bulb in a round panel beside him (a deep blue ground) */
   { t0: gapCut("o002", "o003"), kind: "CU", subj: ["pip", "dim-bulb"], scene: "hook", label: "CLOSE-UP: Pip: Um... maybe just a little light gets past? (thinking; a dim bulb in a round panel; goggles whole)",
-    render: (t) => softGround("#1E3A6A", "#2E5490", 31) + roundPanel(1380, 660, 270, `<rect x="1110" y="390" width="540" height="540" fill="#F4EEFF"/>` + TF(1380, 640, .78, cardPic524(t, 3)), "#F4EEFF", "op524")
+    render: (t) => softGround("#1E3A6A", "#2E5490", 31) + roundPanel(1380, 660, 270, `<rect x="1110" y="390" width="540" height="540" fill="#F4EEFF"/>` + TF(1380, 640, .78, cardPic524(t, 0)), "#F4EEFF", "op524")   /* fix 12 Dec: a dark bulb with a "?" (the switch is open, so no glow at all; it showed a glowing bulb) */
       + stageCast("pip", 600, 1430, 1150, t, { look: 2, poses: [[0, "thinking"], [LA("o003") - .15, "sit"], [LB("o003") + .1, "thinking"]] }) + say("o003", 1080, 160, t, { maxW: 560 }) + LOGO(t) },
   /* 4 CLOSE-UP: Basil (one eyebrow up: any second now... Hmm.), the board close beside him on the desk, the bulb dark */
   { t0: gapCut("o003", "o004"), kind: "CU", subj: ["basil", "circuit-board"], scene: "hook", label: "CLOSE-UP: Basil: Any second now... Hmm. (arms crossed before and after; the board beside him, the bulb dark)",
@@ -80,7 +80,8 @@ function x2fixCard(t, n, o = {}) { const col = CARDC[n - 1], [l1, l2] = FIXLAB3[
     + `<path d="M-230 82 h460 v134 a34 34 0 0 1 -34 34 h-392 a34 34 0 0 1 -34 -34z" fill="${col}"/>` + (l2 ? T(0, 146, l1, fit(l1, 50), "#fff") + T(0, 212, l2, fit(l2, 50), "#fff") : T(0, 190, l1, fit(l1, 64), "#fff"))
     + `<g transform="translate(-180 -196)" filter="url(#dropS)"><circle r="62" fill="${P.sun}" stroke="${P.ink}" stroke-width="8"/></g>` + T(-180, -170, String(n), 78, P.ink);
   if (o.glow) s = `<rect x="-252" y="-272" width="504" height="544" rx="44" fill="none" stroke="${P.sun}" stroke-width="${n2(14 * o.glow)}" opacity="${n2(Math.min(1, o.glow))}"/>` + s;
-  if (o.stamp && t >= o.stamp[1]) s += TF(0, -70, lerp(2, 1, eo((t - o.stamp[1]) / .15)), `<g transform="rotate(-12)"><rect x="-190" y="-50" width="380" height="100" rx="18" fill="${P.leaf}" stroke="#fff" stroke-width="8"/>${T(0, 22, o.stamp[0], 60, "#fff")}</g>`);
+  /* fix 12 Dec: THE ANSWER stamp sits across the card's foot, so it never covers the card's picture */
+  if (o.stamp && t >= o.stamp[1]) s += TF(0, 300, lerp(2, 1, eo((t - o.stamp[1]) / .15)), `<g transform="rotate(-12)"><rect x="-190" y="-50" width="380" height="100" rx="18" fill="${P.leaf}" stroke="#fff" stroke-width="8"/>${T(0, 22, o.stamp[0], 60, "#fff")}</g>`);
   return s; }
 const cards3 = (t, xs, y, k, o = {}) => [1, 2, 3].map((n) => TF(xs[n - 1], y, k, x2fixCard(t, n, { glow: o.glow ? o.glow(n) : 0, stamp: o.stamp ? o.stamp(n) : null }))).join("");
 const stageQ = (t, txt) => { const z = Math.min(50, 50 * 800 / tw(txt, 50, 700)); return DHUD(T(tw(txt, 50, 700) > 800 ? 870 : 960, 70, txt, z, "#fff", { ls: 2, x: `stroke="${P.ink}" stroke-width="10" stroke-linejoin="round" paint-order="stroke"` })); };
@@ -91,7 +92,7 @@ const gridPaper = (x, y, w, h, c = "#FFFDF6") => `<g filter="url(#drop)"><rect x
 const PD = { x: 900, y: 560, k: .92 };
 function shotPickDiagram(t) { const X = (x) => PD.x + x * PD.k, Y = (y) => PD.y + y * PD.k;
   return softGround("#E4EEF8", "#FFFFFF", 71) + gridPaper(PD.x, PD.y, 1080, 760) + TF(PD.x, PD.y, PD.k, diagram524(t, { open: 1 }))
-    + leadA(t, MK("lbat") - .1, X(0), Y(-330), X(0), Y(-262)) + chipA(t, MK("lbat") - .1, X(0), Y(-370), "TWO BATTERIES", 44, P.sun)
+    + leadA(t, MK("lbat") - .1, X(-150), Y(-345), X(-60), Y(-300)) + chipA(t, MK("lbat") - .1, X(-290), Y(-385), "TWO BATTERIES", 44, P.sun)
     + leadA(t, MK("lbulb") - .1, X(560), Y(-140), X(490), Y(-62)) + chipA(t, MK("lbulb") - .1, 1560, Y(-150), "A BULB", 46, "#fff", "#8A5A1E")
     + leadA(t, MK("lsw") - .1, X(0), Y(360), X(0), Y(272)) + chipA(t, MK("lsw") - .1, X(0), Y(395), "A SWITCH", 44, "#fff", "#1F5FA8")
     + chipA(t, MK("lopen") - .1, X(330), Y(395), "DRAWN OPEN", 44, "#fff", "#C2410C"); }

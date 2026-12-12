@@ -71,9 +71,11 @@ const GAP523 = [200, 240];                           // the middle of the test g
 const BATT523 = [-290, 252], BULB523 = [0, -228];      // the battery holder's bottom middle (k 1.2), the bulb holder's top middle
 const TERM523 = { minus: [-426, 206], plus: [-154, 206], bl: [-62, -214], br: [62, -214] };
 const tips523 = (key) => { const L = key ? OBJ523[key].L : 230, a = GAP523[0] - L / 2 + 26, b = GAP523[0] + L / 2 - 26; return [Math.max(-20, a), Math.min(340, b)]; };
-// the loop (from + round the circuit and back through the battery), for the flow dashes
-const loop523 = (key) => { const [a, b] = tips523(key), y = GAP523[1];
-  return pl523([TERM523.plus, [-80, 206], [-80, y], [a, y], [b, y], [470, y], [470, -214], TERM523.br, TERM523.bl, [-500, -214], [-500, 206], TERM523.minus]) + " Z"; };
+// the loop from + round the circuit to - (fix 12 Dec: up the holder's right terminal, through the bulb (a support wire, the filament, the other
+// support) and down to the left terminal, never straight across the holder base; and it ends at - instead of closing through the battery)
+const BULBWAY523 = [[62, -214], [34, -240], [14, -268], [22, -346], [-22, -346], [-14, -268], [-34, -240], [-62, -214]];
+const loopPts523 = (key) => { const [a, b] = tips523(key), y = GAP523[1]; return [TERM523.plus, [-80, 206], [-80, y], [a, y], [b, y], [470, y], [470, -214], ...BULBWAY523, [-500, -214], [-500, 206], TERM523.minus]; };
+const loop523 = (key) => pl523(loopPts523(key));
 // one crocodile clip, pointing right (origin = the jaws' tip): a rubber boot (red or black), steel jaws with teeth, slightly open
 function croc523(col, open = .25) { const a = 8 + 22 * open;
   return `<path d="M-128 -20 Q-140 0 -128 20 L-56 22 Q-48 0 -56 -22Z" fill="${col}" stroke="${INK523}" stroke-width="5" stroke-linejoin="round"/>`
@@ -84,26 +86,33 @@ function croc523(col, open = .25) { const a = 8 + 22 * open;
 function bulb523(lit = 0) { const L = clamp(lit);
   let s = `<rect x="-86" y="0" width="172" height="40" rx="10" fill="#3A3A44" stroke="${INK523}" stroke-width="5"/><circle cx="-60" cy="14" r="9" fill="#C9CED4" stroke="#4A525C" stroke-width="3"/><circle cx="60" cy="14" r="9" fill="#C9CED4" stroke="#4A525C" stroke-width="3"/>`
     + `<rect x="-36" y="-40" width="72" height="42" rx="6" fill="#B8C2CE" stroke="#4A525C" stroke-width="4"/><path d="M-36 -30 H36 M-36 -19 H36 M-36 -8 H36" stroke="#7D8896" stroke-width="3"/>`;
-  if (L > .02) s = `<circle cx="0" cy="-124" r="${n2(150 + 40 * L)}" fill="url(#e523Glow)" opacity="${n2(L)}"/>` + s;
+  const tt = window._T || 0;   /* fix 12 Dec: a lit bulb glows with a soft pulse and its filament shimmers */
+  if (L > .02) s = `<circle cx="0" cy="-124" r="${n2(150 + 40 * L + 10 * Math.sin(tt * 6.2))}" fill="url(#e523Glow)" opacity="${n2(L * (.88 + .12 * Math.sin(tt * 6.2)))}"/>` + s;
   s += `<path d="M-34 -40 Q-80 -80 -78 -128 Q-74 -196 0 -200 Q74 -196 78 -128 Q80 -80 34 -40Z" fill="${L > .02 ? `rgb(${n2(232 + 23 * L)},${n2(244 + 6 * L)},${n2(255 - 105 * L)})` : "url(#e523Glass)"}" stroke="#7FA8CC" stroke-width="5" opacity=".95"/>`
     + `<path d="M-14 -40 L-22 -118 M14 -40 L22 -118" stroke="#6E7A88" stroke-width="4"/>`
-    + `<path d="M-22 -118 q5 -12 9 0 q5 -12 9 0 q5 -12 9 0 q5 -12 9 0 q5 -12 8 0" stroke="${L > .02 ? "#FFF6B8" : "#6E7A88"}" stroke-width="${L > .02 ? 6 : 4}" fill="none"/>`
+    + `<path d="M-22 -118 q5 -12 9 0 q5 -12 9 0 q5 -12 9 0 q5 -12 9 0 q5 -12 8 0" stroke="${L > .02 ? "#FFF6B8" : "#6E7A88"}" stroke-width="${L > .02 ? n2(5.5 + .8 * Math.sin(tt * 11)) : 4}" fill="none"/>`
     + `<path d="M-52 -150 Q-50 -182 -20 -186" stroke="#FFFFFF" stroke-width="8" fill="none" stroke-linecap="round" opacity=".8"/>`;
   return s; }
 // a gentle highlight round a part (the ZOOM IN!'s lit part)
 const hiBox523 = (x, y, w, h, a) => a > .02 ? `<rect x="${n2(x - w / 2)}" y="${n2(y - h / 2)}" width="${w}" height="${h}" rx="30" fill="${P.sun}" opacity="${n2(.35 * a)}"/>` : "";
 function tester523(t, o = {}) { const lo = clamp(o.loose || 0), key = o.obj || null, [a, b] = tips523(key), y = GAP523[1], hi = o.hi || {}, lit = o.lit === undefined ? (key && OBJ523[key].metal ? 1 : 0) : o.lit;
-  const wire = (pts, col) => `<path d="${pl523(pts)}" stroke="${INK523}" stroke-width="20" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="${pl523(pts)}" stroke="${col}" stroke-width="12" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const wire = (pts, col) => (o.halo ? `<path d="${pl523(pts)}" stroke="#C9D3E6" stroke-width="32" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity=".85"/>` : "") + `<path d="${pl523(pts)}" stroke="${INK523}" stroke-width="20" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="${pl523(pts)}" stroke="${col}" stroke-width="12" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`;
   let s = `<ellipse cx="0" cy="300" rx="600" ry="26" fill="${INK523}" opacity=".16"/>`
     + hiBox523(BATT523[0], BATT523[1] - 50, 330, 160, hi.batt || 0) + hiBox523(0, -330, 260, 300, hi.bulb || 0)
     + (hi.wires > .02 ? `<path d="${loop523(key)}" stroke="${P.sun}" stroke-width="44" fill="none" stroke-linejoin="round" opacity="${n2(.4 * hi.wires)}"/>` : "")
     + hiBox523(GAP523[0], y, Math.max(240, b - a + 120), 170, hi.gap || 0);
   s += wire([TERM523.minus, [-500, 206], [-500, -214], TERM523.bl], "#2B2B33") + wire([TERM523.br, [470, -214], [470, y], [b + 128, y]], "#2B2B33") + wire([TERM523.plus, [-80, 206], [-80, y], [a - 128, y]], "#D8333A");
+  // the flow dashes: ONLY in a closed circuit (a metal in the gap); o.still: frozen where they are and greyed, all at once (o.dashA fades them).
+  // fix 12 Dec: small bright beads ON the solid wires (the wire stays visible between them, so it never reads as a broken wire), drawn under the
+  // battery and the bulb so they never cover them; the stretch through the bulb (its supports and filament) drawn over the glass
+  const fl = o.flow === undefined ? (key && OBJ523[key].metal ? 1 : 0) : o.flow, dA = o.dashA === undefined ? 1 : o.dashA;
+  const flowOn = ((fl > 0 && key && OBJ523[key].metal && lo < .5) || o.still) && dA > .02, ph = o.still ? o.still : t * 140 * (o.speed || 1), dcol = o.still ? "#B9B2A5" : "#FFE066";
+  const beads = (d) => `<path d="${d}" stroke="${dcol}" stroke-width="7" fill="none" stroke-dasharray="18 42" stroke-dashoffset="${n2(-ph)}" stroke-linecap="round" opacity="${n2((o.still ? .8 : 1) * dA)}"${o.still ? "" : ' filter="url(#glowS)"'}/>`;
+  if (flowOn) s += beads(loop523(key));
   s += battery22d(BATT523[0], BATT523[1], 1.2) + TF(BULB523[0], BULB523[1], 1, bulb523(lit));
-  // the flow dashes (drawn first: the object and the clips sit on top, so the object stays readable): ONLY in a closed circuit (a metal in the gap); o.still: frozen where they are and greyed, all at once
-  const fl = o.flow === undefined ? (key && OBJ523[key].metal ? 1 : 0) : o.flow;
-  if ((fl > 0 && key && OBJ523[key].metal && lo < .5) || o.still) { const ph = o.still ? o.still : t * 140 * (o.speed || 1), col = o.still ? "#B9B2A5" : "#FFE066";
-    s += `<path d="${loop523(key)}" stroke="${col}" stroke-width="${o.still ? 9 : 11}" fill="none" stroke-dasharray="26 34" stroke-dashoffset="${n2(-ph)}" stroke-linecap="round" opacity="${n2((o.still ? .8 : 1) * (o.dashA === undefined ? 1 : o.dashA))}"${o.still ? "" : ' filter="url(#glowS)"'}/>`; }
+  // the leads drawn over the holder plate, each ending at its screw
+  s += wire([[-112, -214], TERM523.bl], "#2B2B33") + wire([[112, -214], TERM523.br], "#2B2B33") + `<circle cx="${TERM523.bl[0]}" cy="-214" r="9" fill="#C9CED4" stroke="#4A525C" stroke-width="3"/><circle cx="${TERM523.br[0]}" cy="-214" r="9" fill="#C9CED4" stroke="#4A525C" stroke-width="3"/>`;
+  if (flowOn) { const cid = id523("bw"); s += `<clipPath id="${cid}"><rect x="-120" y="-440" width="240" height="240"/></clipPath><g clip-path="url(#${cid})">${beads(loop523(key))}</g>`; }   /* the same beads again, only round the bulb (on its leads, through its filament) */
   if (key) s += TF((a + b) / 2, y + (key === "marble" ? -4 : 0), 1, OBJ523[key].draw());
   // o.loose (0..1): the black clip pulled back off the object's end and open (the gap still open: the cold open's half-clipped stick)
   s += TF(a, y, 1, croc523("#D8333A", key ? .1 : .35)) + TF(b + 90 * lo, y - 34 * lo, 1, croc523("#2B2B33", key ? .1 + .6 * lo : .35), 180 - 14 * lo);
@@ -142,9 +151,10 @@ function charger523(t, o = {}) { let s = `<ellipse cx="300" cy="190" rx="620" ry
   const cable = `M120 60 C260 180 420 -40 560 100 S760 200 860 120`;
   s += `<path d="${cable}" stroke="${INK523}" stroke-width="34" fill="none" stroke-linecap="round"/><path d="${cable}" stroke="#2B2B33" stroke-width="24" fill="none" stroke-linecap="round"/><path d="${cable}" stroke="#5A5A66" stroke-width="6" fill="none" stroke-linecap="round" opacity=".7" transform="translate(-3 -6)"/>`
     + `<rect x="840" y="96" width="90" height="48" rx="12" fill="#2B2B33" stroke="${INK523}" stroke-width="5"/><rect x="926" y="108" width="34" height="24" rx="4" fill="#B8C2CE" stroke="#4A525C" stroke-width="3"/>`;
-  s += `<rect x="-60" y="-210" width="28" height="90" rx="4" fill="#C9CED4" stroke="#4A525C" stroke-width="4"/><rect x="40" y="-170" width="28" height="60" rx="4" fill="#C9CED4" stroke="#4A525C" stroke-width="4" transform="rotate(90 54 -140)"/><rect x="-140" y="-170" width="28" height="60" rx="4" fill="#C9CED4" stroke="#4A525C" stroke-width="4" transform="rotate(90 -126 -140)"/>`
-    + `<g filter="url(#dropS)"><rect x="-170" y="-130" width="300" height="230" rx="34" fill="#F7F7FA" stroke="${INK523}" stroke-width="7"/></g><path d="M-150 -100 H110" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>`
-    + `<rect x="80" y="30" width="70" height="56" rx="18" fill="#2B2B33" stroke="${INK523}" stroke-width="6"/>`;
+  // fix 12 Dec: the plug seen face on, its three rectangular pins in the Singapore layout (it read as one pin)
+  s += `<g filter="url(#dropS)"><rect x="-170" y="-130" width="300" height="230" rx="34" fill="#F7F7FA" stroke="${INK523}" stroke-width="7"/></g><path d="M-150 -100 H110" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>`
+    + `<rect x="-36" y="-104" width="30" height="76" rx="4" fill="#C9CED4" stroke="#4A525C" stroke-width="4"/><rect x="-128" y="10" width="72" height="30" rx="4" fill="#C9CED4" stroke="#4A525C" stroke-width="4"/><rect x="14" y="10" width="72" height="30" rx="4" fill="#C9CED4" stroke="#4A525C" stroke-width="4"/>`
+    + `<rect x="80" y="54" width="70" height="40" rx="14" fill="#2B2B33" stroke="${INK523}" stroke-width="6"/>`;
   return s; }
 const CHG523 = { plug: `M-186 -146 H146 V116 H-186Z`, cable: `M120 60 C260 180 420 -40 560 100 S760 200 860 120` };
 // a wall socket (origin its middle), white, a small switch, three rectangular holes
@@ -189,8 +199,9 @@ function easelM523(t, o = {}) { const lit = o.lit || [0, 0, 0], st = clamp(o.str
   const y3 = y2 + 164 + g;
   s += `<path d="M-720 ${y3 - 14} H700" stroke="#D9C9A8" stroke-width="3"/>` + band(2, y3 - 4, 150) + num(3, y3 + 44) + row(NX523, y3 + 60, "The plastic coating of a wire") + row(NX523, y3 + 118, "is an electrical insulator.");
   const bx = 560, dk = clamp((fx - .3) / .5);
-  s += TF(bx - 40, y1 + 90, .26, OBJ523.steel.draw(), -20) + TF(bx + 80, y1 + 136, .34, bulb523(1));
-  s += TF(bx - 50, y2 + 84, .55, OBJ523.marble.draw()) + TF(bx + 80, y2 + 136, .34, bulb523(1 - dk));
+  // fix 12 Dec: each doodle is a small tester (a lit bulb is always drawn in a circuit)
+  s += TF(bx + 10, y1 + 92, .17, tester523(t, { obj: "steel", flow: 0 }));
+  s += TF(bx + 10, y2 + 88, .17, tester523(t, { obj: "marble", lit: 1 - dk, flow: 0 }));
   s += TF(bx + 20, y3 + 74, .2, wireEnd523(t, {}));
   const Hh = 640 + g;
   return `<ellipse cx="0" cy="2" rx="500" ry="18" fill="${INK523}" opacity=".22"/><path d="M-300 -800 L-470 0 M300 -800 L470 0 M0 -820 L0 -60" stroke="#8A5A36" stroke-width="22" stroke-linecap="round"/><rect x="-500" y="${-930 + Hh + 30}" width="1000" height="26" rx="10" fill="#A9703C" stroke="#7E4F27" stroke-width="4"/>`

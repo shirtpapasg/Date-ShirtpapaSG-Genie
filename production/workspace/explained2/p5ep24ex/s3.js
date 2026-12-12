@@ -18,9 +18,9 @@ const SB = { rx: 520, ry: 560, rk: .78, dx: 1440, dy: 560, dk: .62 };
 const rcPt = (p, x, y, k) => [x + p[0] * k, y + p[1] * k];
 function shotRealDiag(t) { const j = LA("s101") + 1.2, [bx, by] = rcPt(RC524.bat, SB.rx, SB.ry, SB.rk), [lx, ly] = rcPt([RC524.bulb[0], RC524.bulb[1] - 150], SB.rx, SB.ry, SB.rk), [sx, sy] = rcPt(RC524.sw, SB.rx, SB.ry, SB.rk);
   const [Bx, By] = rcPt(DG524.bat, SB.dx, SB.dy, SB.dk), [Lx, Ly] = rcPt(DG524.bulb, SB.dx, SB.dy, SB.dk), [Sx, Sy] = rcPt(DG524.sw, SB.dx, SB.dy, SB.dk);
-  const ln = (t0, a, b, c, d) => t < t0 ? "" : LAB(OP(clamp((t - t0) / .3), `<path d="M${n2(a)} ${n2(b)} L${n2(c)} ${n2(d)}" stroke="${P.ink}" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round" opacity=".6"/>`));
+  const ln = (t0, a, b, c, d, via) => t < t0 ? "" : LAB(OP(clamp((t - t0) / .3), `<path d="M${n2(a)} ${n2(b)} ${via ? `V${via} H${n2(c)} ` : ""}L${n2(c)} ${n2(d)}" fill="none" stroke="${P.ink}" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round" opacity=".6"/>`));
   return softGround("#FFF6E4", "#FFFFFF", 301) + TF(SB.rx, SB.ry, SB.rk, realCircuit524(t, { open: 0 })) + TF(SB.dx, SB.dy, SB.dk, gridPaper(0, 0, 1060, 760) + diagram524(t, { open: 0, lit: 1 }))
-    + ln(j, bx + 200 * SB.rk, by, Bx - 90, By) + ln(j + .3, lx + 70, ly, Lx - 40, Ly) + ln(j + .6, sx + 140 * SB.rk, sy, Sx - 70, Sy)
+    + ln(j, bx, by - 60 * SB.rk, Bx, By - 50, 250) + ln(j + .3, lx + 70, ly, Lx - 40, Ly) + ln(j + .6, sx + 140 * SB.rk, sy, Sx - 70, Sy)
     + chipA(t, MK("sreal") - .1, SB.rx, 900, "REAL CIRCUIT", 46, "#fff", "#8A5A1E") + chipA(t, MK("kwdiag") + 2.4, SB.dx, 900, "CIRCUIT DIAGRAM", 46, P.sun); }
 // 31: each real part lights with its symbol in turn, red-traced: battery, bulb, switch (the diagram at the left this time, a blue ground)
 const SM = { rx: 1330, ry: 600, rk: .82, dx: 520, dy: 560, dk: .72 };
@@ -52,8 +52,8 @@ function shotMomoMap(t) { const m = clamp((t - LA("s105") + .2) / 1.4);
   return softGround("#3A1E4A", "#5A2E6A", 351) + roundPanel(1300, 690, 280, `<rect x="1020" y="410" width="560" height="560" fill="#FFFDF6"/>` + TF(1300, 690, .5, trainMap524(t, { m, open: 0 })), "#FFFDF6", "mm524")
     + stageCast("momo", 560, 1420, 1150, t, { look: 2, poses: [[0, "surprised"], [LA("s105") - .15, "sit"], [LB("s105") + .1, "cheer"]] }) + say("s105", 1000, 200, t, { maxW: 520 }); }
 const SH_SIDE1 = () => [
-  { t0: SCN.side.t0, kind: "INS", subj: ["real-and-diagram"], scene: "side", label: "INSERT: side by side: a real bench circuit (batteries, a bulb, a lever switch, clip wires) and its neat diagram, joined by plain lines: REAL CIRCUIT, CIRCUIT DIAGRAM (CIRCUIT DIAGRAM pops)", render: (t) => shotRealDiag(t) + HUD(t) },
-  { t0: kwCut("s101", "s102", "kwdiag"), kind: "INS", subj: ["match-parts"], scene: "side", label: "INSERT: each real part lights with its symbol in turn, red-traced: battery, bulb, switch: JOINED IN THE SAME ORDER", render: (t) => shotMatch(t) + HUD(t) },
+  { t0: SCN.side.t0, kind: "INS", subj: ["real-and-diagram"], scene: "side", label: "INSERT: side by side: a real bench circuit (batteries, a bulb, a lever switch, clip wires) and its neat diagram, joined by plain lines: REAL CIRCUIT, CIRCUIT DIAGRAM (CIRCUIT DIAGRAM pops)", away: 1, render: (t) => shotRealDiag(t) + HUD(t) },
+  { t0: kwCut("s101", "s102", "kwdiag"), kind: "INS", subj: ["match-parts"], scene: "side", label: "INSERT: each real part lights with its symbol in turn, red-traced: battery, bulb, switch: JOINED IN THE SAME ORDER", away: 1, render: (t) => shotMatch(t) + HUD(t) },
 ];
 const SH_SIDE2 = () => [
   { t0: gapCut("m101", "s103"), kind: "INS", subj: ["curly-wire"], scene: "side", label: "INSERT: a curly real wire straightens into a ruled line with square corners, red-traced: STRAIGHT LINES, NEAT CORNERS", render: (t) => shotStraight(t) + HUD(t) },
@@ -68,7 +68,7 @@ const spotBG = (t, wx = 900) => stageBG("vdv2", [wx, 640], 1.5, [960, 560], { bl
 
 function shotPrompt(t) { const c = MK("cross") - .2;
   return bg("stage") + `<g filter="url(#stB4)">${TF(960, 1180, .7, easelB524(t, {}))}</g><rect width="1920" height="1080" fill="${P.night}" opacity=".45"/>`
-    + slamV2("SPOT THE MISTAKE?", 330, 110, P.sun, clamp((t - MK("wrong") - .3) / .2)) + slamV2("CROSS YOUR ARMS!", 540, 96, "#fff", clamp((t - c) / .2))
+    + slamV2("SPOT THE MISTAKE?", 330, 110, P.sun, clamp((t - Math.min(MK("wrong") + .3, gapCut("n102b", "n103") + .15)) / .2)) + slamV2("CROSS YOUR ARMS!", 540, 96, "#fff", clamp((t - c) / .2))
     + (t >= c ? TF(960, 820, spring(t, c, .45) * (1.35 + .04 * Math.sin(t * 6)), `<g filter="url(#dropS)">${crossedArms()}</g>` + youPill(0, 130, .9)) : ""); }
 const NOTES3 = [["1", "Each part of a circuit has", "its own symbol."], ["2", "A circuit diagram must look like", "a picture of the real parts."], ["3", "The long line of a battery symbol", "is its positive terminal."]];
 function shotSpotRing(t) { const r0 = MK("ring0s"), bell = MK("bells"), rs = ringState(t, r0, 5), inT = t >= r0 && t < bell, RC = [1520, 600], RR = 210;
@@ -109,8 +109,8 @@ const SH_SPOT = () => [
       + stageCast("pip", 230, 900, 300, t, { look: 3, poses: [[0, "pointing"], [LA("n106") - .15, "sit"], [LB("n106") + .1, "cheer"]] }) + stageCast("momo", 1420, 900, 310, t, { flip: true, look: -3, poses: [[0, "arms_crossed"]] }) + stageCast("basil", 1740, 902, 320, t, { flip: true, look: -3, poses: [[0, "oops"]], keepPose: true })
       + say("n106", 640, 170, t, { maxW: 760, size: 38 }) + HUD(t) },
   { t0: gapCut("n106", "n107"), kind: "WIDE", subj: ["score", "pip", "momo", "basil"], scene: "spot", label: "WIDE: the score: YOU +1 (arms crossed); Basil still shy, the other two arms crossed",
-    render: (t) => bg("stage") + TF(290, 1010, .32, easelB524(t, { strike: 1, fix: 1 })) + stageCast("basil", 760, 1040, 400, t, { poses: [[0, "oops"]], look: 3, keepPose: true }) + stageCast("pip", 1080, 1040, 370, t, { flip: true, poses: [[0, "arms_crossed"]], look: -3 }) + stageCast("momo", 1360, 1040, 380, t, { flip: true, poses: [[0, "arms_crossed"]], look: -3 })
-      + coin(t, MK("coin1") - .05, 1080, 380, "+1", "arms crossed") + HUD(t) },
+    render: (t) => bg("stage") + TF(360, 1000, .42, easelB524(t, { strike: 1, fix: 1 })) + stageCast("basil", 860, 1040, 400, t, { poses: [[0, "oops"]], look: 3, keepPose: true }) + stageCast("pip", 1170, 1040, 370, t, { flip: true, poses: [[0, "arms_crossed"]], look: -3 }) + stageCast("momo", 1450, 1040, 380, t, { flip: true, poses: [[0, "arms_crossed"]], look: -3 })
+      + coin(t, MK("coin1") - .05, 1170, 380, "+1", "arms crossed") + HUD(t) },
 ];
 /* ---------------------------------------------------------------- the answer ---------------------------------------------------------------- */
 // 47: the pick's diagram (left), the open switch ringed in red, no dashes anywhere, the bulb symbol dark: OPEN: A GAP; NO ELECTRIC CURRENT
@@ -130,7 +130,7 @@ const SH_ANSWER = () => [
   { t0: SCN.answer.t0, kind: "INS", subj: ["cards-answer"], scene: "answer", label: "INSERT: the answer: card 2 (no: the open switch) lights up: THE ANSWER", away: 1,
     render: (t) => bg("daystage") + stageQ(t, QTXT) + cards3(t, [480, 960, 1440], 600, .95, { glow: (n) => n === 2 && t >= MK("anumber") - .1 ? 1 : 0, stamp: (n) => n === 2 ? ["THE ANSWER", MK("a2") + .2] : null }) + HUD(t) },
   { t0: gapCut("a101", "a102"), kind: "INS", subj: ["open-diagram"], scene: "answer", label: "INSERT: the pick's diagram, the open switch ringed in red, no dashes anywhere, the bulb symbol dark: OPEN SWITCH, A GAP, NO ELECTRIC CURRENT", render: (t) => shotOpenAns(t) + HUD(t) },
-  { t0: gapCut("a102", "a103"), kind: "INS", subj: ["close-diagram"], scene: "answer", label: "INSERT: the switch symbol closes (CLICK!), the dashes run round, the bulb glows (GLOW!): CLOSED, IT LIGHTS!", render: (t) => shotCloseAns(t) + HUD(t) },
+  { t0: gapCut("a102", "a103"), kind: "INS", subj: ["close-diagram"], scene: "answer", label: "INSERT: the switch symbol closes (CLICK!), the dashes run round, the bulb glows (GLOW!): CLOSED, IT LIGHTS!", away: 1, render: (t) => shotCloseAns(t) + HUD(t) },
   { t0: gapCut("a103", "a104"), kind: "WIDE", subj: ["score", "basil"], scene: "answer", label: "WIDE: the score: YOU +1, Basil +1",
     render: (t) => bg("stage") + stageCast("momo", 480, 1040, 390, t, { poses: [[0, "sit"]], look: 3 }) + stageCast("pip", 860, 1040, 380, t, { poses: [[0, "sit"]] }) + stageCast("basil", 1240, 1040, 400, t, { flip: true, achieved: true, look: -3, poses: [[0, "sit"], [MK("coin"), "cheer"], [MK("coin") + 1.4, "sit"]] }) + coin(t, MK("coin"), 1240, 420) + HUD(t) },
   { t0: gapCut("a104", "a105"), kind: "CU", subj: ["pip", "open-switch"], scene: "answer", label: "CLOSE-UP: Pip: Um... a gap means no light at all. Got it. (oops before his line; the open switch and the dark bulb in a round panel beside him; goggles whole)",
@@ -139,8 +139,9 @@ const SH_ANSWER = () => [
 ];
 /* ---------------------------------------------------------------- SAFE HANDS (README EP22-28) ---------------------------------------------------------------- */
 // 53: the yellow ⚠ SAFE HANDS badge: a battery circuit built from a diagram with a tick (BATTERIES ONLY); a wall socket with a cross (NEVER TOUCH)
-function shotSafe(t) { const a = clamp((t - MK("fbat") + .3) / .4), b = clamp((t - MK("fsock") + .3) / .4);
-  return softGround("#FFF4CC", "#FFFFFF", 531) + TF(960, 560, spring(t, SCN.safe.t0, .45), safe524(t, { a, b })); }
+// fix 12 Dec: the badge is already growing at the cut and its panels fill in with it (it opened blank)
+function shotSafe(t) { const s0 = SCN.safe.t0, a = clamp((t - s0 + .1) / .25), b = clamp((t - s0 - .1) / .25);   /* both panels in at the cut, never a blank badge */
+  return softGround("#FFF4CC", "#FFFFFF", 531) + TF(960, 560, spring(t, s0 - .2, .45), safe524(t, { a, b })); }
 // 54 CU: Momo, serious, beside a dripping tap on a tiled wall (water and electricity don't mix!)
 function shotTap(t) { const tiles = `<rect width="1920" height="1080" fill="#DDEEF2"/>` + [...Array(12)].map((_, i) => `<path d="M${i * 170} 0 V1080" stroke="#C3DCE2" stroke-width="5"/>`).join("") + [...Array(7)].map((_, i) => `<path d="M0 ${i * 170} H1920" stroke="#C3DCE2" stroke-width="5"/>`).join("");
   return tiles + TF(1230, 470, 1.4, tap524(t, {})) + chipA(t, MK("fmix") - .1, 1300, 900, "WATER AND ELECTRICITY DON'T MIX", 36, "#fff", "#C2183A")
@@ -186,8 +187,8 @@ function msShot(t, i) { const m = MSC[i], R = TL.lines[m.id], t0 = gapCut(m.sid,
     + (m.others ? stageCast(m.others[0], 1600, 1085, 240, t, { flip: true, look: -2, poses: [[0, "sit"]] }) + stageCast(m.others[1], 1780, 1085, 250, t, { flip: true, look: -2, poses: [[0, "sit"]] }) : "") + HUD(t); }
 function msIntro(t, i, t0) { const m = MSC[i], S = TL.lines[m.sid], R = TL.lines[m.id];
   return msSet(t, m) + `<rect width="1920" height="1080" fill="${P.night}" opacity=".35"/>`
-    + OP(clamp((t - t0 - .1) / .3), msBuddy(t, m, [[0, "sit"], [S.end + .1, "pointing"], [S.end + 1.0, "sit"]], [[S.t - .1, 20]]))
-    + LAB(markCard(t, { id: m.id, text: R.text, keys: m.keys, keyAt: m.keyAt, n: `${i + 1} of ${MSC.length}`, t0: t0 + .3, x: 600, y: 210, w: 1250, size: m.size, footer: MSFOOT })) + say(m.sid, 330, 330, t, { size: 44 }) + HUD(t); }
+    + OP(clamp((t - t0 + .3) / .3), msBuddy(t, m, [[0, "sit"], [S.end + .1, "pointing"], [S.end + 1.0, "sit"]], [[S.t - .1, 20]]))
+    + LAB(markCard(t, { id: m.id, text: R.text, keys: m.keys, keyAt: m.keyAt, n: `${i + 1} of ${MSC.length}`, t0: t0 - .15, x: 600, y: 210, w: 1250, size: m.size, footer: MSFOOT })) + say(m.sid, 330, 330, t, { size: 44 }) + HUD(t); }
 const MSC_SCENE = ["side", "side", "answer"];
 const msCard = (i, t0) => { const m = MSC[i]; return [
   { t0, kind: "CARD", subj: ["mark-intro-" + (i + 1), m.who], scene: MSC_SCENE[i], label: `CARD: Mark Sentence card ${i + 1} of ${MSC.length} flies in over the set; ${BNAME[m.who]} in the disc: Say it with me!`, render: (t) => msIntro(t, i, t0) },
@@ -200,13 +201,13 @@ const SH_END = () => [
   { t0: SCN.home.t0, kind: "WIDE", subj: ["basil", "momo", "pip", "stage"], scene: "home", label: "WIDE: tell someone at home! (the trio wave, then paws down)",
     render: (t) => bg("daystage") + stageCast("momo", 560, 1040, 400, t, { poses: [[0, "sit"], ...waveOnce(SCN.home.t0 + .2)], look: 3 }) + stageCast("pip", 960, 1040, 380, t, { poses: [[0, "sit"], ...waveOnce(SCN.home.t0 + .35)] }) + stageCast("basil", 1360, 1040, 400, t, { flip: true, look: -3, poses: [[0, "sit"], ...waveOnce(SCN.home.t0 + .5)], jump: [[SCN.home.t0 + .4, 14]] }) + logo(t) },
   { t0: SCN.kwrecap.t0, kind: "CARD", subj: ["kw-1"], scene: "kwrecap", label: "CARD: the key-word read-along (1, 2)",
-    render: (t) => sunburst(t) + stageCast("momo", 230, 1060, 300, t, { poses: [[0, "sit"]] }) + stageCast("basil", 1690, 1060, 300, t, { flip: true, poses: [[0, "sit"]] }) + logo(t) },
+    render: (t) => sunburst(t) + stageCast("momo", 230, 1060, 300, t, { poses: [[0, "sit"]] , jump: kwHops(0) }) + stageCast("basil", 1690, 1060, 300, t, { flip: true, poses: [[0, "sit"]] , jump: kwHops(2) }) + logo(t) },
   { t0: gapCut("uk_battery", "hk_closed_circuit"), kind: "MED", subj: ["kw-2", "pip", "basil"], scene: "kwrecap", label: "MEDIUM: Pip and Basil read along (3, 4)",
     render: (t) => `<rect width="1920" height="1080" fill="#1E5A3A"/>` + `<g opacity=".3" transform="translate(960 540) rotate(${n2(-t * 8)})">${[...Array(12)].map((_, i) => `<path d="M0 0 L${n2(1400 * Math.cos(i * Math.PI / 6))} ${n2(1400 * Math.sin(i * Math.PI / 6))} L${n2(1400 * Math.cos(i * Math.PI / 6 + .16))} ${n2(1400 * Math.sin(i * Math.PI / 6 + .16))}Z" fill="#6FCF7A"/>`).join("")}</g>`
-      + stageCast("pip", 300, 1230, 520, t, { poses: [[0, "sit"]] }) + stageCast("basil", 1620, 1230, 520, t, { flip: true, poses: [[0, "sit"]] }) + logo(t) },
+      + stageCast("pip", 300, 1230, 520, t, { poses: [[0, "sit"]] , jump: kwHops(1) }) + stageCast("basil", 1620, 1230, 520, t, { flip: true, poses: [[0, "sit"]] , jump: kwHops(2) }) + logo(t) },
   { t0: gapCut("uk_circuit_diagram", "hk_open_switch"), kind: "WIDE", subj: ["kw-3", "momo", "pip", "basil"], scene: "kwrecap", label: "WIDE: the read-along, the last pill (5, Well done!)",
     render: (t) => `<rect width="1920" height="1080" fill="#0F6E8C"/>` + `<g opacity=".28" transform="translate(960 540) rotate(${n2(t * 7)})">${[...Array(14)].map((_, i) => `<path d="M0 0 L${n2(1400 * Math.cos(i * Math.PI / 7))} ${n2(1400 * Math.sin(i * Math.PI / 7))} L${n2(1400 * Math.cos(i * Math.PI / 7 + .14))} ${n2(1400 * Math.sin(i * Math.PI / 7 + .14))}Z" fill="${P.sun}"/>`).join("")}</g>`
-      + stageCast("momo", 200, 1070, 280, t, { poses: [[0, "sit"]], look: 3 }) + stageCast("pip", 1510, 1070, 270, t, { flip: true, poses: [[0, "sit"]], look: -3 }) + stageCast("basil", 1750, 1070, 280, t, { flip: true, poses: [[0, "sit"]], look: -3 })
+      + stageCast("momo", 200, 1070, 280, t, { poses: [[0, "sit"]], look: 3 , jump: kwHops(0) }) + stageCast("pip", 1510, 1070, 270, t, { flip: true, poses: [[0, "sit"]], look: -3 , jump: kwHops(1) }) + stageCast("basil", 1750, 1070, 280, t, { flip: true, poses: [[0, "sit"]], look: -3 , jump: kwHops(2) })
       + (t >= LA("h864") - .1 ? TF(960, 1000, spring(t, LA("h864") - .1, .4), T(0, 34, "Well done!", 96, "#fff", { ls: 4, x: `stroke="${P.ink}" stroke-width="16" stroke-linejoin="round" paint-order="stroke"` })) : "") + logo(t) },
   { t0: SCN.nyk.t0, kind: "WIDE", subj: ["momo", "pip", "basil"], scene: "nyk", label: "WIDE: Say it with us! Ready? One! Two!",
     render: (t) => sunburst(t) + stageCast("momo", 560, 1040, 420, t, { poses: [[0, "sit"]], look: 3 }) + stageCast("pip", 960, 1040, 410, t, { poses: [[0, "sit"]] }) + stageCast("basil", 1360, 1040, 420, t, { flip: true, poses: [[0, "sit"]], look: -3 })
@@ -218,6 +219,8 @@ const SH_END = () => [
   /* the like and subscribe beat (the shared kit ../subscribe_end.js): Pip boops LIKE on "like", Momo rings the bell, Basil pushes SUBSCRIBE */
   SUBX.shot(LA("h1306") - .5, { scene: "nyk", ...SUBT() }),   // "Now you know!" holds about 2 s first
 ];
+// fix 12 Dec: the read-along buddies hop on each chanted word (staggered), so nobody holds one still pose through the read-along
+const kwHops = (k) => TL.order.filter((id) => /^uk_/.test(id)).map((id) => [TL.lines[id].t + .05 + .12 * k, 12]);
 const SUBT = () => { const like = MK("klike") - .55; return { like, bell: like + 1.25, sub: like + 2.5 }; };
 const confettiBurst = (t, t0) => { if (t < t0) return ""; let s = ""; for (let i = 0; i < 46; i++) { const u = t - t0, a = hash(i, 5) * Math.PI * 2, v = 500 + 700 * hash(i, 8), x = 960 + Math.cos(a) * v * u, y = 300 + Math.sin(a) * v * u + 600 * u * u;
   if (y > 1100) continue; s += `<rect x="${n2(x)}" y="${n2(y)}" width="18" height="10" rx="3" fill="${["#FFD34D", "#FF6A3D", "#3AA6E8", "#8B5CF6", "#4FA23A"][i % 5]}" transform="rotate(${n2(u * 400 + i * 30)} ${n2(x)} ${n2(y)})"/>`; } return s; };
