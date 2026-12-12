@@ -12,7 +12,7 @@ if [ "$1" != "page" ]; then
   python3 ep27erp/make_segments.py > /dev/null; python3 ep27erp/spr27erp.py > /dev/null; [ -f ep27erp/geo27erp.js ] || python3 ep27erp/geo27erp.py
   for V in ep27erp short1 short2; do A=$([ $V = ep27erp ] && echo aud || echo aud_s${V#short}); mkdir -p /dev/shm/ep27erp/$A; [ -e ep27erp/$A ] || ln -s /dev/shm/ep27erp/$A ep27erp/$A
     for X in voice sfx; do [ -L ep27erp/${V}_$X.wav ] || { rm -f ep27erp/${V}_$X.wav; ln -s /dev/shm/ep27erp/${V}_$X.wav ep27erp/${V}_$X.wav; }; done   # the root disk is small: tracks live in /dev/shm
-    $PY ep27erp/voice27erp.py ep27erp/${V}_segments.json ep27erp/$A > /dev/null 2>&1
+    flock /tmp/heavy_prep.lock $PY ep27erp/voice27erp.py ep27erp/${V}_segments.json ep27erp/$A > /dev/null 2>&1
     $PY ep27erp/build_tl27erp.py ep27erp/${V}_segments.json ep27erp/$A ep27erp/$V | grep -E "PROPORTIONAL|WARN|END|stopped" || true; done
 fi
 LIBS=common.js,geo_map.js,ep27erp/geo27erp.js,ep27erp/kid27erp.js,ep27erp/spr27erp.js,ep27erp/mouth27erp.js,ep27erp/lib27erp.js,buddy_motion.js,ep27erp/kit27erp.js,kit_fixes.js,ep27erp/scenes.js,ep27erp/scenes2.js,ep27erp/pov.js

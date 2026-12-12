@@ -12,7 +12,7 @@ if [ "$1" != "page" ]; then
   python3 ep28xmas/make_segments.py > /dev/null; python3 ep28xmas/spr28.py > /dev/null; [ -f ep28xmas/geo28.js ] || python3 ep28xmas/geo28.py
   for V in ep28x short1 short2; do A=$([ $V = ep28x ] && echo aud || echo aud_s${V#short}); mkdir -p /dev/shm/ep28xmas/$A; [ -e ep28xmas/$A ] || ln -s /dev/shm/ep28xmas/$A ep28xmas/$A
     for X in voice sfx; do [ -L ep28xmas/${V}_$X.wav ] || { rm -f ep28xmas/${V}_$X.wav; ln -s /dev/shm/ep28xmas/${V}_$X.wav ep28xmas/${V}_$X.wav; }; done   # the root disk is small: tracks live in /dev/shm
-    $PY ep28xmas/voice28.py ep28xmas/${V}_segments.json ep28xmas/$A > /dev/null 2>&1
+    flock /tmp/heavy_prep.lock $PY ep28xmas/voice28.py ep28xmas/${V}_segments.json ep28xmas/$A > /dev/null 2>&1
     $PY ep28xmas/build_tl28.py ep28xmas/${V}_segments.json ep28xmas/$A ep28xmas/$V | grep -E "PROPORTIONAL|WARN|END|stopped"; done
 fi
 LIBS=common.js,geo_map.js,ep28xmas/geo28.js,ep28xmas/kid28.js,ep28xmas/spr28.js,ep28xmas/mouth28.js,ep28xmas/lib28.js,buddy_motion.js,ep28xmas/kit28.js,ep28xmas/draw28.js,kit_fixes.js,ep28xmas/scenes.js,ep28xmas/scenes2.js,ep28xmas/pov.js
