@@ -61,14 +61,14 @@ S.orchard = (() => { const s = scene("orchard", "#ffd166", "#f77f00"), st = xWho
   s.A = el("g", {}, st); dB(s.A, "#ffd166", "#f77f00"); s.card = el("g", {}, s.A); el("rect", xA({x: -520, y: -250, width: 1040, height: 500, rx: 50, fill: "#fffaf0", "stroke-width": 9, filter: "url(#sh)"}), s.card);
   const sA = dStar(s.card, 62, "#ffd166"); xT(s.card, 0, 90, "CHRISTMAS", 110, "#d62828", {class: ""}); xT(s.card, 0, 190, "25 December", 70, "#2d6a4f", {class: ""});
   s.B = el("g", {}, st); s.rd = oRoad(s.B); s.cB = chip(s.B, "📍 ORCHARD ROAD, SINGAPORE", "#d62828", {fs: 50});
-  s.C = el("g", {}, st); dB(s.C, "#2d6a4f", "#95d5b2"); s.cal = dCal(s.C, "DECEMBER 2026", 2, 31, {col: "#d62828"}); s.ring = dRing(s.cal, 34); s.ph = xRubber(s.C, "PUBLIC HOLIDAY", "#d62828", 80);
+  s.C = el("g", {}, st); dB(s.C, "#2d6a4f", "#95d5b2"); s.cal = dCal(s.C, "DECEMBER 2026", 2, 31, {col: "#d62828"}); s.ring = dRing(s.cal, 34); s.ph = xRubber(s.C, "PUBLIC HOLIDAY", "#d62828", 62);
   s.D = el("g", {}, st); s.cam = el("g", {}, s.D); s.rd2 = oRoad(s.cam); s.since = el("g", {}, s.D); el("rect", xA({x: -330, y: -95, width: 660, height: 190, rx: 40, fill: "#ffd166", "stroke-width": 8, filter: "url(#sh)"}), s.since); xT(s.since, 0, 40, "SINCE 1984", 104, INK, {class: ""});
   s.cuM = xCU(st, "momo", NIGHT1, "#3c096c", d => { s.lM = [0, 1, 2].map(i => dLights(d, [[-200, 120 + i * 170], [300, 220 + i * 170], [800, 130 + i * 170], [1300, 230 + i * 170], [1900, 140 + i * 170]], 16, {r: 16})); const q = xT(d, 1300, 820, "?", 220, "#ffd60a"); s.qM = q; });
   s.run = t => { const a = (w, f) => xW("sg1", w, f), t0 = SC.orchard.t0, tB = a("singapore", .4) - .1, tC = a("christmas#2", .8) - .1, tD = xW("sg2", "since", .1) - .1;
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, xIn(t, tC, tD)); xVis(s.D, t >= tD);
     tf(s.card, `translate(810 470) scale(${Math.max(0, pop(t, t0 - .1))})`); tf(sA, `translate(0 -150) rotate(${4 * Math.sin(t * 2)}) scale(${1 + .06 * Math.sin(t * 3)})`); op(sA.halo, .55 + .3 * Math.sin(t * 3));   /* FIX: the star pulses with its halo */
     s.rd.run(t); popAt(s.cB, 810, 70, t, tB + .2);
-    tf(s.cal, `translate(810 ${490}) scale(${1.25 * Math.max(0, pop(t, tC))})`); const c = s.cal.cell(25); tf(s.ring, `translate(${c[0]} ${c[1] - 12}) scale(${Math.max(0, pop(t, a("public", .9)))})`); xStampRun(s.ph, 1340, 840, t, a("holiday", .95) + .1, -8);
+    tf(s.cal, `translate(810 ${490}) scale(${1.25 * Math.max(0, pop(t, tC))})`); const c = s.cal.cell(25); tf(s.ring, `translate(${c[0]} ${c[1] - 12}) scale(${Math.max(0, pop(t, a("public", .9)))})`); xStampRun(s.ph, 900, 800, t, a("holiday", .95) + .1, -8);   /* FIX: the stamp stays inside the frame, clear of the caption */
     const kD = ramp(t, tD, tD + 3); tf(s.cam, `translate(810 480) scale(${1.25 + .1 * kD}) translate(-810 -440)`); const kl = clamp((t - xW("sg2", "orchard", .5)) / 1.4); s.rd2.run(t, 0);
     s.rd2.L.concat(s.rd2.tL).forEach((l, i) => { const on1 = kl * 8 > i ? 1 : .03; l.glow(on1); if (on1 > .5) l.run(t + i); });
     tf(s.since, `translate(810 ${160}) scale(${Math.max(0, pop(t, tD + .05))})`);
@@ -123,7 +123,7 @@ S.india = (() => { const s = scene("india", "#48cae4", "#90e0ef"), st = xWhole(s
     s.ps.run(t); popAt(s.cC, 810, 70, t, tC + .2);
     s.bb1.pop(t, b("decorate", .5)); s.bb2.pop(t, b("decorate", .5) + .3);
     { const td = b("decorate", .5), kl = ramp(t, td + .6, td + .9); s.mL.glow(kl); s.bL.glow(kl); if (kl > .99) { s.mL.run(t); s.bL.run(t + 1); } op(s.mL, kl > 0 ? 1 : 0); op(s.bL, kl > 0 ? 1 : 0);
-      tf(s.mS, `translate(1180 ${880 - 1.1 * 640} ) scale(${Math.max(0, pop(t, td + 1)) * (1 + .06 * Math.sin(t * 3))})`); op(s.mS.halo, .5 + .3 * Math.sin(t * 3)); } popAt(s.l1, 450, 960, t, b("banana", .55)); popAt(s.l2, 1180, 960, t, b("mango", .75)); popAt(s.cD, 810, 70, t, tD + .2); };
+      tf(s.mS, `translate(1180 ${880 - 1.1 * 640} ) scale(${Math.max(0, pop(t, td + 1)) * (1 + .06 * Math.sin(t * 3))})`); op(s.mS.halo, .5 + .3 * Math.sin(t * 3)); } popAt(s.l1, 450, 870, t, b("banana", .55)); popAt(s.l2, 1180, 870, t, b("mango", .75));   /* FIX: labels off the caption row */ popAt(s.cD, 810, 70, t, tD + .2); };
   return s; })();
 
 /* MANGO (basil2): Basil's close-up in front of the decorated mango tree */

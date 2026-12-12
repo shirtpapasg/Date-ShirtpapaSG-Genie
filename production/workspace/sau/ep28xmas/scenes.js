@@ -169,7 +169,7 @@ S.tilt = (() => { const s = scene("tilt", "#03045e", "#240046"), st = xWhole(s),
     const R = 340, ang = 23.4 * Math.PI / 180, k = ramp(t, a("tilted", .2), a("tilted", .2) + .6);
     set(s.vert, "d", `M1080 ${480 - R * 1.3} V${480 + R * 1.3}`); op(s.vert, k);
     set(s.arc, "d", `M1080 ${480 - R * 1.2} A${R * 1.2} ${R * 1.2} 0 0 1 ${1080 + R * 1.2 * Math.sin(ang * k)} ${480 - R * 1.2 * Math.cos(ang * k)}`); op(s.arc, k);
-    popAt(s.deg, 1250, 70, t, a("tilted", .2) + .4); xStampRun(s.stA, 1500, 870, t, a("tilted", .2) + .15, -8);
+    popAt(s.deg, 1250, 70, t, a("tilted", .2) + .4); xStampRun(s.stA, 1290, 790, t, a("tilted", .2) + .15, -8);   /* FIX: the stamp stays inside the frame */
     // B: New York (the north leans away)
     const lb = lerp(20, -74, ease(ramp(t, tB, tB + 1.4))); tf(s.sunB, `translate(${SX} 480)`); s.sunB.run(t); s.tB.at(800, 500, lb, 0); s.raysB.run(t, RX, 800, 500, 330);
     let q = s.tB.P(-74.0, 40.7); g19PinRun(s.pinB, q[0], q[1], t, tB + 1.2, .8); popAt(s.labB, q[0] + 20, q[1] - 110, t, a("new", .6)); popAt(s.wB, 800, 70, t, a("winter", .7) - .2);
@@ -177,7 +177,7 @@ S.tilt = (() => { const s = scene("tilt", "#03045e", "#240046"), st = xWhole(s),
     // C: Sydney (the south leans towards the Sun)
     const lc = lerp(-74, 151.2, ease(ramp(t, tC, tC + 1.2))); tf(s.sunC, `translate(${SX} 480)`); s.sunC.run(t); const zC = SHORT ? 1 : 1.3; tf(s.tC, `translate(${SHORT ? 0 : 1000 - 800 * zC} ${SHORT ? 0 : 330 - 500 * zC}) scale(${zC})`); s.tC.at(800, 500, lc, 0); s.raysC.run(t, RX, 800, 500, 330); tf(s.raysC, s.tC.getAttribute("transform"));
     q = s.tC.P(151.2, -33.9); if (!SHORT) q = [1000 - 800 * zC + q[0] * zC, 330 - 500 * zC + q[1] * zC]; g19PinRun(s.pinC, q[0], q[1], t, tC + 1.0, .8); popAt(s.labC, q[0] + 40, q[1] + 70, t, tC + 1.2); popAt(s.wC, 800, 70, t, a("summer", .8) - .3);
-    popAt(s.inC, ...(SHORT ? [810, 1000] : [1530, 800]), t, a("summer", .8) - .1, SHORT ? .8 : 1); s.parkC.run(t);
+    popAt(s.inC, ...(SHORT ? [810, 1000] : [1450, 730]), t, a("summer", .8) - .1, SHORT ? .8 : .85);   /* FIX: the inset stays inside the frame */ s.parkC.run(t);
     // D: Singapore (near the equator)
     const ld = lerp(151.2, 103.8, ease(ramp(t, tD, tD + 1.0))); tf(s.sunD, `translate(${SX} 480)`); s.sunD.run(t); s.tD.at(800, 500, ld, 0); s.raysD.run(t, RX, 800, 500, 330);
     q = s.tD.P(103.82, 1.35); g19PinRun(s.pinD, q[0], q[1], t, tD + .8, .8); popAt(s.labD, q[0] - 10, q[1] - 110, t, tD + 1.0); popAt(s.wD, 800, 70, t, a("equator", .6));
