@@ -96,7 +96,7 @@ S.worldIN = (() => { const s = scene("worldIN", "#48cae4", "#90e0ef"), st = xWho
     const tc0 = full ? tC : SC.worldIN.t0 - .2, tk = a("kalpakkam", .55);
     eCam(s.camC, t, [[tc0, 810, 480, 1], [tk - .2, 800, 500, 1.1], [tk + 1, M.kalpakkam[0] - 40, M.kalpakkam[1] - 120, 2.1]]);
     g19PinRun(s.pin, M.kalpakkam[0], M.kalpakkam[1], t, tk, .6); popAt(s.lK, M.kalpakkam[0] + 110, M.kalpakkam[1] - 40, t, tk + .2); popAt(s.lTN, M.tnLab[0] - 170, M.tnLab[1] - 30, t, a("tamil", .65));
-    popAt(s.apr, 1250, 170, t, a("april", .45)); if (SHORT) { popAt(s.cardC, 810, 900, t, a("reactor", .55)); op(s.cardC, 1 - ramp(t, tD - .3, tD)); } else pCard(s.cardC, t, a("reactor", .55), tD, 740); popAt(s.first, 1250, 330, t, a("chain", .75));
+    popAt(s.apr, 1250, 170, t, a("april", .45)); if (SHORT) { popAt(s.cardC, 810, 900, t, a("reactor", .55)); op(s.cardC, 1 - ramp(t, tD - .3, tD)); } else pCard(s.cardC, t, a("reactor", .55), tD, 740); popAt(s.first, SHORT ? 1150 : 1250, 330, t, a("chain", .75));
     if (SHORT) tf(s.D, "translate(810 700) scale(1.45) translate(-810 -700)");
     const SH = SHORT, X0 = SH ? 810 : 1180, Y0 = SH ? 1000 : 720, ku = ease(ramp(t, tD - .3, tD + .5)), kp = ease(ramp(t, a("plutonium", .9) - .2, a("plutonium", .9) + .6));
     tf(s.stD, `translate(${X0} ${Y0})`); [0, 1, 2].forEach(i => s.stD.lit(i, i === 1 ? 1 : 0)); op(s.stD.ar[0], 0); tf(s.wD, `translate(${X0} ${Y0 - 200}) scale(${1 + .06 * Math.sin(t * 3)})`); op(s.wD, .55 * ramp(t, tD + .4, tD + 1));
@@ -121,7 +121,7 @@ S.problems = (() => { const s = scene("problems", "#fff3c4", "#ffe8a3"), st = xW
   s.C = nG(st); s.camC = nG(s.C); eBg(s.camC, "#d8f3dc", "#95d5b2"); s.padC = nPad(s.camC, 1100); s.drum = nDrum(s.camC); s.hC = chip(s.C, "📦 SOME WASTE STILL LEFT", "#2d6a4f", {fs: 60});
   s.lC = g19Label(s.camC, "stored safely for a very long time", "#2d6a4f", 44);
   s.E = nG(st); s.camE = nG(s.E); eBg(s.camE, "#ffd6a5", "#fdffb6"); s.tintE = eTint(s.camE, "#f4b183", "#f6d27a"); s.line = el("path", {d: "M-200 620 H2200", stroke: INK, "stroke-width": 12, "stroke-linecap": "round"}, s.camE);
-  s.ticks = [["1960s", 200], ["1970s", 700], ["1980s", 1200], ["2026", 1900]].map(([n, x]) => { const g = nG(s.camE); el("path", {d: "M0 -26 V26", stroke: INK, "stroke-width": 10}, g); xT(g, 0, 100, n, 56, INK, {class: ""}); tf(g, `translate(${x} 620)`); return g; });
+  s.ticks = [["1960s", 200], ["1970s", 700], ["1980s", 1200], ["2026", 1800]].map(([n, x]) => { const g = nG(s.camE); el("path", {d: "M0 -26 V26", stroke: INK, "stroke-width": 10}, g); xT(g, 0, 100, n, 56, INK, {class: ""}); tf(g, `translate(${x} 620)`); return g; });
   s.span = el("rect", {x: 700, y: 600, width: 650, height: 40, rx: 20, fill: "#e63946", opacity: .8}, s.camE); s.recE = nRecycler(s.camE); s.stop = xRubber(s.camE, "STOPPED", "#d62828", 80);
   s.why = [["💰", "cost"], ["🔒", "plutonium worries"]].map(([e, n]) => g19Label(s.camE, `${e} ${n}`, INK, 44)); s.spL = g19Label(s.camE, "1970s–early 1980s · STOPPED", "#d62828", 44);
   s.F = nG(st); s.camF = nG(s.F); const M = GEO24.US; g19Map(s.camF, M, {main: "usa", mainCol: "#e9ecef", land: "#f8f9fa", lines: "states"});
@@ -130,11 +130,11 @@ S.problems = (() => { const s = scene("problems", "#fff3c4", "#ffe8a3"), st = xW
   s.run = t => { const a = (w, f) => xW("con1", w, f), b = (w, f) => xW("con2", w, f), t0 = SC.problems.t0, tB = a("separates", .3) - .15, tC = a("some", .75) - .15, tE = xSeg("con2") ? xSeg("con2").t0 - .4 : 1e9, tF = b("in#2", .6) - .1;
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, xIn(t, tC, tE)); xVis(s.E, xIn(t, tE, tF)); xVis(s.F, t >= tF);
     eCam(s.camA, t, [[t0, 810, 480, 1], [tB, 860, 520, 1.12]]); tf(s.coN, "translate(470 800)"); tf(s.coR, "translate(1150 800)");
-    s.coN.k(ramp(t, t0 + .5, t0 + 1.1)); s.coR.k(ramp(t, t0 + .7, a("more", .45) + 1.2)); popAt(s.lN, 470, 900, t, t0 + .4); popAt(s.lR, 1150, 900, t, t0 + .6);
+    s.coN.k(ramp(t, t0 + .5, t0 + 1.1)); s.coR.k(ramp(t, t0 + .7, a("more", .45) + 1.2)); popAt(s.lN, SHORT ? 520 : 470, 900, t, t0 + .4); popAt(s.lR, 1150, 900, t, t0 + .6);
     popAt(s.gq, 810, 100, t, t0); op(s.gq, 1 - ramp(t, a("cost", .4) - .3, a("cost", .4))); popAt(s.hA, 810, 120, t, a("cost", .4));
     eCam(s.camB, t, [[tB, 810, 500, 1], [tC, 810, 500, 1.14]]); tf(s.vault, "translate(700 540) scale(.95)"); tf(s.vault.wheel, `rotate(${(t - tB) * 30})`); set(s.lamp, "fill", (t * 1.2) % 1 < .5 ? "#2dc653" : "#1b4332"); popAt(s.hB, 810, 110, t, tB + .1);
     eCam(s.camC, t, [[tC, 810, 480, 1], [tE, 810, 560, 1.12]]); tf(s.padC, "translate(810 820)"); tf(s.drum, `translate(810 ${800}) scale(${1.25 * Math.max(0, pop(t, tC + .2))})`); popAt(s.hC, 810, 120, t, tC + .1); popAt(s.lC, 810, 920, t, a("stored", .85));
-    eCam(s.camE, t, [[tE, 700, 520, 1], [tF, 1000, 520, 1]]); tf(s.recE, `translate(950 ${560}) scale(${Math.max(0, pop(t, tE + .2))})`); xStampRun(s.stop, 1000, 380, t, b("stopped", .3), -8); op(s.tintE, ease(ramp(t, b("stopped", .3), b("stopped", .3) + .8)));
+    eCam(s.camE, t, [[tE, 700, 520, 1], [tF, 1000, 520, 1]]); { const cxE = lerp(700, 1000, ease(clamp((t - tE) / Math.max(.01, tF - tE)))); op(s.ticks[3], SHORT ? 1 : clamp((cxE - 945) / 25)); } /* fix 12 Dec: "2026" shows once it is wholly in frame */ tf(s.recE, `translate(950 ${560}) scale(${Math.max(0, pop(t, tE + .2))})`); xStampRun(s.stop, 1000, 380, t, b("stopped", .3), -8); op(s.tintE, ease(ramp(t, b("stopped", .3), b("stopped", .3) + .8)));
     set(s.span, "width", 650 * ease(ramp(t, b("nineteen", .5), b("eighties", .75)))); op(s.span, ramp(t, b("nineteen", .5) - .1, b("nineteen", .5)));
     s.why.forEach((g, i) => popAt(g, 520 + i * 520, 140, t, b(["cost", "plutonium"][i], .1 + i * .1))); popAt(s.spL, 1050, 820, t, b("early", .7));
     eCam(s.camF, t, [[tF, 810, 480, 1], [tF + 7, 810, 500, 1.1]]); op(s.mou, ramp(t, tF + .3, tF + .8));
@@ -170,7 +170,7 @@ S.worldSG = (() => { const s = scene("worldSG", "#48cae4", "#90e0ef"), st = xWho
    the other; the camera goes to each side as Heart says it; the scale wobbles and stays level; "What do YOU think?". Rule 4: no verdict. */
 S.scale = (() => { const s = scene("scale", "#e0c3fc", "#c8b6ff"), st = xWhole(s);
   s.cam = nG(st); eBg(s.cam, "#e0c3fc", "#c8b6ff"); s.tint = eTint(s.cam, "#b8a6e8", "#a08ad6"); s.sc = nScale(s.cam);
-  const pan = (q, icons, text, col) => { emo(q, 0, 200, 90, icons); const c = chip(q, text, col, {fs: 40}); tf(c, "translate(0 380)"); return c; };
+  const pan = (q, icons, text, col) => { const ic = emo(q, 0, 200, 90, icons); const c = chip(q, text, col, {fs: 40}); tf(c, "translate(0 380)"); c.ic = ic; return c; };
   s.cL = pan(s.sc.L, "🔋⚡", "LOTS OF ENERGY LEFT", "#2d6a4f"); s.cR = pan(s.sc.R, "💰🔒📦", "COST · PLUTONIUM · WASTE LEFT", "#e85d04");
   s.dis = chip(st, "PEOPLE STILL DISAGREE", "#3a0ca3", {fs: 54}); s.you = chip(st, "What do YOU think?", "#f72585", {fs: 66});
   s.cuM = xCU(st, "momo", "#ffd6a5", "#fdffb6", d => { s.scM = nScale(d); tf(s.scM, "translate(1240 330) scale(.55)"); s.qM = eQ(d, 180); tf(s.qM, "translate(1240 130)"); });
@@ -179,6 +179,8 @@ S.scale = (() => { const s = scene("scale", "#e0c3fc", "#c8b6ff"), st = xWhole(s
     eCam(s.cam, t, [[t0 - .3, 810, 480, 1], [tS, 810, 480, 1], [tS + .8, xl, 520, zk], [tO, xl, 520, zk], [tO + .8, xr, 520, zk], [tW - .2, xr, 520, zk], [tW + .6, 810, 480, 1]]);
     op(s.tint, ease(ramp(t, tO, tO + .8))); tf(s.sc, "translate(810 300)"); const tilt = t < tS ? 3 * Math.sin(t * 2) : t < tO ? -9 * ease(ramp(t, tS, tS + .6)) : t < tW ? lerp(-9, 9, ease(ramp(t, tO, tO + .8))) : 9 * Math.exp(-(t - tW) * 1.5) * Math.cos((t - tW) * 6);
     s.sc.tilt(tilt); popAt(s.cL, 0, 380, t, a("energy", .45)); popAt(s.cR, 0, 380, t, a("costs", .7));
+    if (!SHORT) { const onL = ramp(t, tS + .1, tS + .6) * (1 - ramp(t, tO + .1, tO + .5)), onR = ramp(t, tO - .1, tO + .3) * (1 - ramp(t, tW - .2, tW + .3));   // fix 12 Dec: the far pan's words would sit cut at the frame edge while the camera is on the other side
+      const aL = a("energy", .45), aR = a("costs", .7); op(s.cR, ramp(t, aR - .05, aR + .1) * (1 - onL)); op(s.cR.ic, 1 - onL); op(s.cL, ramp(t, aL - .05, aL + .1) * (1 - onR)); op(s.cL.ic, 1 - onR); }
     popAt(s.dis, 810, 100, t, t0 + .1); op(s.dis, 1 - ramp(t, tS - .2, tS)); popAt(s.you, 810, 110, t, tW);
     if (xCUrun(s.cuM, "momo2", t)) { s.scM.tilt(8 * Math.sin(t * 3)); eQRun(s.qM, 1240, 130, t, xW("momo2", "good", .5)); } };
   return s; })();

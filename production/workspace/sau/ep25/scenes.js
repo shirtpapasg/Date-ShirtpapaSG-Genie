@@ -72,7 +72,7 @@ S.coldOpen = (() => { const s = scene("coldOpen", "#48b5e8", "#bde0fe"), st = xW
     // B: the Sun alone, then the long way to a small Earth
     eCam(s.camB, t, [[tB, 560, 480, 1.25], [tH - .2, 560, 480, 1.25], [tH + .8, 810, 480, 1]]); tf(s.sunB, `translate(380 480) scale(${Math.max(0, pop(t, tB - .05))})`);
     tf(s.earthB, `translate(1450 480) scale(${Math.max(0, pop(t, tH))})`); op(s.path, ramp(t, tH + .2, tH + .5)); set(s.path, "stroke-dashoffset", -t * 70);
-    eQRun(s.q1, 380, 130, t, a("why", .62)); eQRun(s.q2, 1450, 330, t, tH + .2); popAt(s.c1, 810, 740, t, a("shine", .7)); op(s.c1, 1 - ramp(t, tH - .1, tH + .1)); popAt(s.c2, 810, 740, t, tH + .1);
+    eQRun(s.q1, 800, 270, t, a("why", .62)); eQRun(s.q2, 1450, 330, t, tH + .2); popAt(s.c1, 810, 740, t, a("shine", .7)); op(s.c1, 1 - ramp(t, tH - .1, tH + .1)); popAt(s.c2, 810, 740, t, tH + .1);
     if (xCUrun(s.cuB, "basil1", t)) { popAt(s.fire, 1230, 260, t, xW("basil1", "fire", .5)); popAt(s.pit, 1230, 560, t, xW("basil1", "barbecue", .75)); } };
   return s; })();
 

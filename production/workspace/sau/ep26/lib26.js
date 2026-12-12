@@ -31,7 +31,7 @@ function xRubber(p, text, col = "#d62828", fs = 96) { const g = el("g", {}, p); 
   el("rect", {x: -w / 2, y: -fs * .85, width: w, height: fs * 1.7, rx: 24, fill: "#fff", "fill-opacity": .6, stroke: col, "stroke-width": 16}, g);
   el("rect", {x: -w / 2 + 18, y: -fs * .85 + 18, width: w - 36, height: fs * 1.7 - 36, rx: 14, fill: "none", stroke: col, "stroke-width": 5}, g);
   tx(g, {x: 0, y: fs * .34, "text-anchor": "middle", "font-size": fs, "font-weight": 700, fill: col, "letter-spacing": 5}, text); return g; }
-const xStampRun = (g, x, y, t, a, r = -8) => { const k = ramp(t, a - .22, a); tf(g, `translate(${x} ${y}) rotate(${r}) scale(${lerp(2.4, 1, k)})`); op(g, t < a - .22 ? 0 : k); };
+const xStampRun = (g, x, y, t, a, r = -8) => { const k = ramp(t, a - .22, a); tf(g, `translate(${x} ${y}) rotate(${r}) scale(${lerp(1.25, 1, k)})`); op(g, t < a - .22 ? 0 : k); };   // fix 12 Dec: a smaller slam, so the stamp never runs past the frame edge
 function xCard(p, head, col, w = 960, h = 600) { const g = el("g", {}, p); el("rect", xA({x: -w / 2, y: -h / 2, width: w, height: h, rx: 34, fill: "#fffaf0", "stroke-width": 8, filter: "url(#sh)"}), g);
   el("rect", {x: -w / 2 + 4, y: -h / 2 + 4, width: w - 8, height: 96, rx: 30, fill: col}, g); el("rect", {x: -w / 2 + 4, y: -h / 2 + 64, width: w - 8, height: 36, fill: col}, g);
   xT(g, 0, -h / 2 + 68, head, 54, "#fff"); g.b = el("g", {}, g); return g; }

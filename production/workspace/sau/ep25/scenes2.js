@@ -23,7 +23,7 @@ S.worldUS = (() => { const s = scene("worldUS", "#48cae4", "#90e0ef"), st = xWho
   s.run = t => { const a = (w, f) => xW("us1", w, f), t0 = SC.worldUS.t0, sg = xSeg("us1"), tB = a("flew", .55) - .15, tn = a("nasa's", .35), tf2 = a("faster", .85);
     xVis(s.A, t < tB); xVis(s.B, t >= tB);
     eCam(s.camA, t, [[t0, 810, 480, 1], [Math.min(tn - .2, t0 + 8), 790, 470, 1.1], [tn + 1, M.dc[0] - 160, M.dc[1] + 40, 1.7]]);
-    g19PinRun(s.pin, M.dc[0], M.dc[1], t, tn, .8); popAt(s.lDC, M.dc[0] - 60, M.dc[1] + 60, t, tn + .3);
+    g19PinRun(s.pin, M.dc[0], M.dc[1], t, tn, .8); popAt(s.lDC, M.dc[0] - (SHORT ? 150 : 60), M.dc[1] + 60, t, tn + .3);
     popAt(s.lbl, 800, 160, t, t0 + .1); op(s.lbl, 1 - ramp(t, tn - .2, tn + .2)); popAt(s.nasa, 520, 820, t, tn + .2); popAt(s.dec, SHORT ? 560 : 1150, SHORT ? 240 : 160, t, a("december", .2));
     // B: the probe near the Sun
     const kf = ease(ramp(t, tf2 - .2, tf2 + 1.6)); eCam(s.camB, t, [[tB, 760, 480, 1.25], [tf2 - .3, 760, 480, 1.25], [tf2 + 1.6, 900, 520, 1.05]]);
@@ -54,7 +54,7 @@ S.worldIN = (() => { const s = scene("worldIN", "#48cae4", "#90e0ef"), st = xWho
   s.flareG = el("path", {d: FL, fill: "none", stroke: "#ff7b00", "stroke-width": 70, "stroke-linecap": "round", opacity: 0, filter: "url(#blur)"}, s.camC);
   s.flare = el("path", {d: FL, fill: "none", stroke: "#ff9e00", "stroke-width": 38, "stroke-linecap": "round", opacity: 0}, s.camC);
   s.flare2 = el("path", {d: FL, fill: "none", stroke: "#fff3b0", "stroke-width": 14, "stroke-linecap": "round", opacity: 0}, s.camC);
-  s.aug = chip(s.C, "AUGUST 2026 · ISRO", "#e85d04", {fs: 50}); s.lDots = g19Label(s.camC, "tiny bright spots", "#e85d04", 40); s.lFl = eNote(s.C, ["SOLAR FLARE", "a sudden burst of energy"], "#d00000", 50);
+  s.aug = chip(s.C, "AUGUST 2026 · ISRO", "#e85d04", {fs: 50}); s.lDots = g19Label(s.C, "tiny bright spots", "#e85d04", 40); s.lFl = eNote(s.C, ["SOLAR FLARE", "a sudden burst of energy"], "#d00000", 50);
   s.hrs = g19Label(s.camC, "⏱️ hours before", "#495057", 40);
   s.D = sG(st); s.camD = sG(s.D); eBg(s.camD, "#03001c", "#240046"); sStars(s.camD, 90, 24); s.earthD = g19Globe(s.camD, 260); tf(s.earthD, "translate(560 700)"); s.earthD.view(78, 10);
   s.sat = sSat(s.camD, 1.1); s.tk = xTick(s.camD, 60); s.safe = chip(s.D, "warnings could help keep satellites safe", "#2d6a4f", {fs: 48});
@@ -68,7 +68,7 @@ S.worldIN = (() => { const s = scene("worldIN", "#48cae4", "#90e0ef"), st = xWho
     popAt(s.all, 810, 120, t, a("all", .35)); pCard(s.cB, t, tB + 2.6, tC, 740);
     const tbu = a("bursts", .75); eCam(s.camC, t, [[tC, 810, 480, 1], [tbu - .3, 810, 480, 1.1], [tbu + .8, 960, 330, 1.25]]);
     s.dots.forEach((d, i) => { const ta = a("tiny", .55) + d.p * 1.6, u = t - ta; op(d.e, u > 0 && u < .9 ? Math.sin(Math.PI * u / .9) : 0); });
-    popAt(s.lDots, 810, 930, t, a("tiny", .55)); op(s.lDots, 1 - ramp(t, tbu - .2, tbu)); popAt(s.hrs, 1250, 820, t, a("hours", .65)); popAt(s.aug, 810, 90, t, tC + .1);
+    popAt(s.lDots, 270, 760, t, a("tiny", .55)); op(s.lDots, 1 - ramp(t, tbu - .2, tbu)); popAt(s.hrs, 1250, 820, t, a("hours", .65)); popAt(s.aug, 810, 90, t, tC + .1);
     const kf = ease(ramp(t, tbu - .1, tbu + 1.1)); [s.flareG, s.flare, s.flare2].forEach((f, i) => { set(f, "stroke-dasharray", `${760 * kf} 800`); op(f, kf > 0 ? [.55, .95, .9][i] * (1 - .15 * Math.sin(t * 6 + i)) : 0); }); popAt(s.lFl, 1350, 640, t, tbu + .3, .85);
     eCam(s.camD, t, [[tD, 810, 480, 1], [tD + 5, 760, 500, 1.1]]); const ang = (t - tD) * .25; tf(s.sat, `translate(${560 + 420 * Math.cos(-1 - ang)} ${700 + 420 * Math.sin(-1 - ang)}) rotate(${-20})`);
     tf(s.tk, `translate(${1300} ${330}) scale(${Math.max(0, pop(t, a("safe", .9)))})`); popAt(s.safe, 1150, 260, t, a("satellites", .85)); };

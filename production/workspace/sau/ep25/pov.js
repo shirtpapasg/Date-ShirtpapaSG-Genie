@@ -27,7 +27,7 @@ S.povDive = (() => { const s = scene("povDive", "#10002b", "#240046"), st = xWho
   s.run = t => { const t0 = SC.povDive.t0, d = SC.povDive.t1 - t0, k = clamp((t - t0) / d);
     xVis(s.A, k < .34); xVis(s.B, xIn(k, .34, .74)); xVis(s.C, k >= .74);
     const ka = ease(k / .34); tf(s.camA, `translate(810 480) scale(${1 + 1.6 * ka * ka}) translate(-810 -480)`);
-    const kb = ease((k - .34) / .4); s.cut.run(t, 1 - kb * 2); tf(s.camB, `translate(810 480) scale(${1 + 9 * kb * kb}) translate(${-810 - 30 * kb} ${-480 + 10 * kb})`);
+    const kb = ease((k - .34) / .4); s.cut.run(t, 1 - kb * 4); tf(s.camB, `translate(810 480) scale(${1 + 9 * kb * kb}) translate(${-810 - 30 * kb} ${-480 + 10 * kb})`);
     const kc = ease((k - .74) / .26); flyField(s.crowd, (t - t0) * .5, 900); tf(s.you, `translate(810 ${520 + 6 * Math.sin(t * 7)}) scale(${lerp(.3, 1, kc)})`); op(s.you.you, ramp(k, .85, .95));
     popAt(s.tag, 810, 70, t, t0 + d * .8); };
   return s; })();
@@ -84,7 +84,7 @@ S.povFuse = (() => { const s = scene("povFuse", "#ffd166", "#f48c06"), st = xWho
     tf(s.p[0], `translate(${P1[0]} ${P1[1]})`); op(s.p[0], xIn(t, T1, T3) ? 1 : 0); tf(s.p[1], `translate(${P2[0]} ${P2[1]})`); op(s.p[1], xIn(t, T2, T3) ? 1 : 0);
     tf(s.he, `translate(810 480) scale(${t >= T3 ? 1 + .25 * Math.exp(-(t - T3) * 4) : 0})`);
     const yr = t < T1 ? [X[0][0] + 8 * Math.sin(t * 6), X[0][1] + 8 * Math.cos(t * 5)] : t < T3 ? P1 : [810, 480]; tf(s.youRing, `translate(${yr[0]} ${yr[1]}) scale(${t < T1 ? .78 : t < T3 ? 1.25 : 1.45})`);
-    [T1, T2, T3].forEach((x, i) => { const pos = [[560, 270], [1050, 500], [810, 250]][i]; popAt(s.steps[i], pos[0], pos[1], t, x - .1); op(s.steps[i], on(t, x - .1, i < 2 ? T3 : t4, .15)); });
+    [T1, T2, T3].forEach((x, i) => { const pos = [[560, 270], [1050, 500], [810, 250]][i]; popAt(s.steps[i], pos[0], pos[1], t, x - .1); op(s.steps[i], on(t, x - .1, i === 0 ? T2 - .35 : i < 2 ? T3 : t4, .15)); /* fix 12 Dec: step 1 goes before the camera pans it off the frame */ });
     popAt(s.lH, 810, 790, t, a("four", .3)); op(s.lH, on(t, a("four", .3), T3, .2)); popAt(s.lHe, 1100, 480, t, a("helium", .65)); op(s.lHe, on(t, a("helium", .65), t5, .2));
     popAt(s.ex, 810, 720, t, tex); op(s.ex, on(t, tex, t5, .2)); xWordRun(s.fz, 810, 150, t, a("fusion", .8), Math.max(1.3, t4 - a("fusion", .8) + 1.2), -5);
     // j4: the warm golden bloom (no flash: slow, never white, never full-screen)

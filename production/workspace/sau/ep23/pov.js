@@ -41,7 +41,7 @@ S.povDive = (() => { const s = scene("povDive", "#9db4c0", "#e0e1dd"), st = xWho
   s.vig = vignette(s.B, "#ffd60a", .4); s.splash = el("g", {}, st); for (let i = 0; i < 12; i++) el("ellipse", {cx: 0, cy: 0, rx: 26, ry: 40, fill: "#e0fbfc", stroke: INK, "stroke-width": 4, transform: `rotate(${i * 30}) translate(0 -170)`}, s.splash);
   s.tag = wTag(st);
   s.run = t => { const t0 = SC.povDive.t0, D = SC.povDive.t1 - t0, u = (t - t0) / D; xVis(s.A, u < .5); xVis(s.B, u >= .5);
-    tf(s.shik, `translate(${lerp(1500, 900, u)} 700) scale(.8)`); set(s.shik.oar, "transform", `rotate(${12 * Math.sin(t * 3)} 220 -5)`);
+    tf(s.shik, `translate(${lerp(1500, 900, u)} 700) scale(.8)`); set(s.shik.oar, "transform", `rotate(${12 * Math.sin(t * 3)} 209.5 -51)`);
     s.bud.forEach((b, i) => { const sh = 1 - .85 * ramp(u, .15, .48); xShow(b, 560 + i * 170, 990 + 40 * ramp(u, .2, .48), 260 * sh, "back", t); });
     const e = ease(clamp(u / .5)), z = Math.exp(2.4 * e); tf(s.cam, `translate(810 480) scale(${z}) translate(${-810} ${-lerp(480, 800, e)})`);
     const ks = ramp(u, .42, .62); tf(s.splash, `translate(810 520) scale(${.3 + 2.4 * ks})`); op(s.splash, ks > 0 && ks < 1 ? 1 - ks : 0);
@@ -218,7 +218,7 @@ S.underIce = (() => { const s = scene("underIce", "#1d4e89", "#0b3d63"), st = xW
     if (xCUrun(s.cuM, "momo2", t)) s.wf.forEach((c, i) => { tf(c, `translate(${[-110, 120][i]} ${[150, 210][i]}) scale(${i ? -.4 : .5} ${i ? .4 : .5})`); c.swim(t, .4); });
     xVis(s.B, xIn(t, t9, tC) && t < tD); xVis(s.C, xIn(t, tC, tD)); xVis(s.D, xIn(t, tD, t10)); xVis(s.E, t >= t10);
     s.carpB.forEach((c, i) => { tf(c, `translate(${c.x + 10 * Math.sin(t * .4 + i)} ${c.y + 6 * Math.sin(t * .7 + i)}) scale(${c.f * c.k} ${c.k})`); c.swim(t, .35); });
-    popAt(s.iceL, 300, 30, t, t9 + .4); popAt(s.liqL, 810, 420, t, a("liquid", .3)); tf(s.B, `translate(810 480) scale(${1 + .08 * ramp(t, t9, t9 + 5)}) translate(-810 -480)`);
+    popAt(s.iceL, 330, 135, t, t9 + .4); popAt(s.liqL, 810, 420, t, a("liquid", .3)); tf(s.B, `translate(810 480) scale(${1 + .08 * ramp(t, t9, t9 + 5)}) translate(-810 -480)`);
     tf(s.cC[0], "translate(640 860) scale(.28)"); tf(s.cC[1], "translate(980 880) scale(-.24 .24)"); s.cC.forEach(c => c.swim(t, .3));
     tf(s.tTop, "translate(470 560) scale(.7)"); s.tTop.at(0.5); tf(s.tBot, "translate(1150 860) scale(.7)"); s.tBot.at(4);
     popAt(s.lTop, 900, 470, t, tC + .2); popAt(s.lBot, 760, 690, t, a("four", .62) + .1);

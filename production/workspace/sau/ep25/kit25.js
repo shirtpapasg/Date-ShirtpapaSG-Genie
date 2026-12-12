@@ -12,14 +12,18 @@ function sGlow(p, r = 400, col = SUN1, a = .85) { return el("circle", {r, fill: 
 
 /* the Sun as seen from far away: a golden disc with a grainy surface and a soft halo (no flames, no rays), radius R, centre (0, 0) */
 function sSun(p, R = 300, o = {}) { const g = sG(p);
+  if (o.halo !== false) { g.cor = sG(g); for (let i = 0; i < 16; i++) { const a = i * 22.5 + (i % 3) * 5, L = R * (1.25 + .22 * ((i * 7) % 5) / 4), w = R * (.22 + .06 * (i % 3));   // turning corona rays
+    el("path", {d: `M${-w} 0 Q${-w * .5} ${-L * .6} 0 ${-L} Q${w * .5} ${-L * .6} ${w} 0 Z`, fill: "#fff1b8", opacity: .1 + .05 * (i % 3), transform: `rotate(${a})`}, g.cor); } }
   if (o.halo !== false) g.halo = el("circle", {r: R * 1.55, fill: xGrad([[0, "#ffe066", .7], [.62, "#ffd166", .28], [1, "#ffd166", 0]], "radialGradient", {cx: .5, cy: .5, r: .5})}, g);
   const id = "s25c" + (++xUid), cp = el("clipPath", {id}, xDefs()); el("circle", {r: R}, cp);
   const C = el("g", {"clip-path": `url(#${id})`}, g); el("circle", {r: R, fill: xGrad([[0, SUN0], [.55, SUN1], [.88, SUN2], [1, SUN3]], "radialGradient", {cx: .5, cy: .5, r: .5})}, C);
   seed = o.sd || 25; const n = Math.round(R * R / 900); g.gran = sG(C);
   for (let i = 0; i < n; i++) { const a = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * R, s = R * (.035 + .03 * rnd());
     el("circle", {cx: Math.cos(a) * r, cy: Math.sin(a) * r, r: s, fill: rnd() < .5 ? "#fff8d6" : "#f4a300", opacity: .35}, g.gran); }
-  el("circle", {r: R, fill: "none", stroke: "#e36414", "stroke-width": Math.max(4, R * .025), opacity: .9}, g);
-  return g; }
+  g.rim = el("circle", {r: R, fill: "none", stroke: "#e36414", "stroke-width": Math.max(4, R * .025), opacity: .9}, g);
+  g.anim = t => { if (g.cor) tf(g.cor, `rotate(${(t * 4) % 360}) scale(${1 + .04 * Math.sin(t * 1.7)})`); if (g.halo) tf(g.halo, `scale(${1 + .05 * Math.sin(t * 2.2)})`);   // never a still Sun
+    tf(g.gran, `rotate(${(t * (R > 600 ? .8 : 3)) % 360})`); op(g.gran, .8 + .2 * Math.sin(t * 2.6)); op(g.rim, .75 + .2 * Math.sin(t * 2.2)); };
+  g.anim(0); if (typeof KF !== "undefined") KF.add(g, g.anim); return g; }
 
 /* the Sun cut open (a wedge from the middle towards the upper right), radius R: the bubbling layer (0.7R..R: rising and sinking bubbles),
    the calm middle layer (0.2R..0.7R), the white-gold core (0..0.2R). g.lab(k) shows the four labels; g.cells for the bubbles. */

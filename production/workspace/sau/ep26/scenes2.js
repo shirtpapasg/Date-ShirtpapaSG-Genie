@@ -52,7 +52,7 @@ S.worldUS = (() => { const s = scene("worldUS", "#48cae4", "#90e0ef"), st = xWho
     xVis(s.A, t < tA2); xVis(s.A2, xIn(t, tA2, tC)); xVis(s.C, t >= tC);
     eCam(s.camA, t, [[t0, 810, 480, 1], [tk - .3, 810, 480, 1], [tA2, M.marathon[0] - 40, M.marathon[1] - 100, 2.4]]); popAt(s.lbl, 700, 300, t, t0 + .1); popAt(s.lFl, M.marathon[0] + 120, M.marathon[1] - 80, t, tk - .2);
     const tj = full ? a("june", .2) : t0 + .2; eCam(s.camA2, t, full ? [[Math.min(tA2, tj), 810, 480, 1], [tj + 3, F.marathon[0], F.marathon[1] - 120, 1.3]] : [[t0, 810, 480, 1], [t0 + 2.5, F.marathon[0] - 60, F.marathon[1] - 140, 1.25], [SC.worldUS.t1, F.marathon[0] - 120, F.marathon[1] - 160, 1.55]]);
-    g19PinRun(s.pin, F.marathon[0], F.marathon[1], t, full ? tA2 + .2 : tj + .3, .9); popAt(s.lM, F.marathon[0], F.marathon[1] - 150, t, full ? tA2 + .4 : tj + .5, SHORT ? 1.7 : 1.3);
+    g19PinRun(s.pin, F.marathon[0], F.marathon[1], t, full ? tA2 + .2 : tj + .3, .9); popAt(s.lM, F.marathon[0], F.marathon[1] - 150, t, full ? tA2 + .4 : tj + .5, SHORT ? 1.5 : 1.3);
     const tr = a("released", .5) - .3, BY = SHORT ? F.marathon[1] + 150 : F.marathon[1] - 60; tf(s.box, `translate(${F.marathon[0] - 300} ${BY}) scale(.5)`); op(s.box, ramp(t, tr - .4, tr - .2)); s.box.open(ease(ramp(t, tr, tr + .4)));
     s.ms.forEach((m, i) => { const u = t - tr - i * .1, k = clamp(u / 1.2); cMozRun(m, F.marathon[0] - 300 + Math.cos(m.a + u) * m.r * k, BY - 100 - 80 * k + Math.sin(m.a + u * 1.4) * m.r * .5 * k, .09, t); op(m, u > 0 ? 1 : 0); });
     if (SHORT) popAt(s.card, 810, 900, t, tj + .1); else pCard(s.card, t, tj + .1, tC, 740);
@@ -133,7 +133,7 @@ S.think = (() => { const s = scene("think", "#3a0ca3", "#7209b7"), st = xWhole(s
   s.lab = g19Label(s.cam, "an ERP gantry", INK, 42);
   s.run = t => { const a = (w, f) => xW("think", w, f), t0 = SC.think.t0, t1 = SC.think.t1; eCam(s.cam, t, [[t0, 810, 520, 1], [a("know", .6), 810, 470, 1.12], [t1, 810, 470, 1.12]]);
     tf(s.gan, "translate(810 900)"); const u = clamp((t - a("drives", .2) + .6) / 5.5); const x = lerp(-500, 2100, u); tf(s.car, `translate(${x} 930)`); s.car.wh.forEach((w, i) => tf(w, `translate(${i ? 140 : -140} -40) rotate(${x * .6})`));
-    eQRun(s.q, 810, 470, t, a("know", .6) - .2); popAt(s.title, 810, 70, t, t0 - .2); popAt(s.lab, 560, 240, t, a("gantry", .3)); op(s.lab, 1 - ramp(t, a("know", .6) - .4, a("know", .6) - .2)); popAt(s.ans, 810, 640, t, a("answer", .95) - .1); };
+    eQRun(s.q, 810, 470, t, a("know", .6) - .2); popAt(s.title, 810, 125, t, t0 - .2); popAt(s.lab, 560, 240, t, a("gantry", .3)); op(s.lab, 1 - ramp(t, a("know", .6) - .4, a("know", .6) - .2)); popAt(s.ans, 810, 640, t, a("answer", .95) - .1); };
   return s; })();
 
 /* ======================================================================================================================

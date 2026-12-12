@@ -113,7 +113,7 @@ function q9Block(p, o = {}) { const g = el("g", {}, p), fl = o.fl || 10, un = o.
   for (let u = 0; u <= un; u++) el("rect", {x: -W / 2 + u * UW - 7, y: top, width: 14, height: fl * FH, fill: "#fbf4e2", stroke: INK, "stroke-width": 3}, g);
   for (let u = 0; u <= un; u += 2) el("rect", q9A({x: -W / 2 + u * UW - 15, y: -VD, width: 30, height: VD, fill: "#efe6cf", "stroke-width": 4}), g);
   el("rect", q9A({x: -W / 2 - 4, y: top, width: 92, height: fl * FH, fill: col, "stroke-width": 5}), g);
-  tx(g, {x: -W / 2 + 42, y: top + 96, "text-anchor": "middle", "font-size": 54, "font-weight": 700, fill: "#fff"}, o.num || "909");
+  tx(g, {x: -W / 2 + 42, y: top + 250, "text-anchor": "middle", "font-size": 54, "font-weight": 700, fill: "#fff"}, o.num || "909");
   el("rect", q9A({x: -W / 2 + 290, y: -52, width: 150, height: 14, rx: 5, fill: "#8d99ae", "stroke-width": 4}), g); [300, 420].forEach(x => el("rect", {x: -W / 2 + x, y: -40, width: 10, height: 40, fill: INK}, g));   // a void-deck table
   g.W = W; g.top = top; return g; }
 // the estate: sky, far blocks, grass, a path, trees, and one block in front (g.block). The ground line is y = 800.
@@ -208,7 +208,7 @@ function cCorr(p, o = {}) { const g = nG(p);
   [[60, "#8d5b3a", "#07-117"], [1460, "#2a9d8f", "#07-119"]].forEach(([x, c, n]) => {
     el("rect", xA({x: x - 16, y: 214, width: 292, height: 600, fill: "#d8cdb2"}), g); el("rect", xA({x, y: 230, width: 260, height: 580, fill: c}), g);
     for (let i = 1; i < 7; i++) el("line", {x1: x + i * 37, y1: 234, x2: x + i * 37, y2: 806, stroke: INK, "stroke-width": 5, opacity: .7}, g);
-    el("rect", xA({x: x + 50, y: 120, width: 160, height: 60, rx: 10, fill: "#fff", "stroke-width": 4}), g); tx(g, {x: x + 130, y: 164, "text-anchor": "middle", "font-size": 36, "font-weight": 700, fill: INK}, n); });
+    const sx = x + 50; if (x < 1000) { el("rect", xA({x: sx, y: 120, width: 160, height: 60, rx: 10, fill: "#fff", "stroke-width": 4}), g); tx(g, {x: sx + 80, y: 164, "text-anchor": "middle", "font-size": 36, "font-weight": 700, fill: INK}, n); } });   // fix 12 Dec: the right door's number sat at the frame edge / under the key-word shelf: only the left door is numbered
   el("rect", xA({x: 470, y: 260, width: 420, height: 270, fill: "#9bd0e8"}), g); for (let i = 1; i < 8; i++) el("line", {x1: 470, y1: 260 + i * 33.7, x2: 890, y2: 260 + i * 33.7, stroke: INK, "stroke-width": 4}, g);
   el("rect", {x: -700, y: 800, width: 3300, height: 800, fill: "#c9c2b2"}, g); el("line", {x1: -700, y1: 800, x2: 2600, y2: 800, stroke: INK, "stroke-width": 6}, g);
   for (let i = 0; i < 16; i++) el("line", {x1: -300 + i * 160, y1: 800, x2: -560 + i * 190, y2: 1100, stroke: INK, "stroke-width": 3, opacity: .25}, g);

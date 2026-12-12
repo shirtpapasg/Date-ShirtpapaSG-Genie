@@ -43,7 +43,7 @@ S.coldOpen = (() => { const s = scene("coldOpen", "#ffe8c2", "#f7c98b"), st = xW
     // A: the glass comes down onto the table (CLINK at t0 + .75), the cubes bob and float; the camera pushes in on the glass
     const tK = t0 + .75, dn = ease(ramp(t, t0 + .05, tK)), gy = lerp(420, 760, dn);
     tf(s.gl, `translate(810 ${gy})`); s.gl.float(1, t, tK); op(s.shd, .18 * dn);
-    const z = lerp(1, 1.55, ease(ramp(t, tK + .8, a("floats", .2) + .4))); tf(s.cam, `translate(810 480) scale(${z}) translate(-810 ${-lerp(480, 560, ramp(t, tK + .8, tK + 3))})`);
+    const z = lerp(1, 1.55, ease(ramp(t, tK + .8, a("floats", .2) + .4))); s.hk.zoom(z); tf(s.cam, `translate(810 480) scale(${z}) translate(-810 ${-lerp(480, 560, ramp(t, tK + .8, tK + 3))})`);
     s.hk.fans.forEach((f, i) => tf(f.b, `rotate(${t * 140 + i * 50})`)); popAt(s.fl, 810, 130, t, a("floats", .15) + .2); pCard(s.card, t, t0 + .2, a("ice", .05) + .8, 740);
     // B, C, D: the world
     tf(s.dal, `translate(${-40 * ramp(t, tB, tC)} 0)`); popAt(s.cB, 810, 140, t, a("kashmir", .3));
@@ -163,7 +163,7 @@ S.whatIf = (() => { const s = scene("whatIf", "#2b2d42", "#5c677d"), st = xWhole
     s.lay.forEach((r, i) => { const ti = tP + i * step, k = ease(ramp(t, ti, ti + step * .8)); set(r, "y", lerp(300, 940 - (i + 1) * 100, k)); set(r, "height", 100); op(r, t >= ti ? 1 : 0); });
     const ci = Math.floor(clamp((t - tP) / step, 0, n - .01)), cq = ((t - tP) / step) % 1; tf(s.sinkC, `translate(${810 + 200 * Math.sin(ci * 2)} ${lerp(300, 890 - ci * 100, ease(clamp(cq * 1.2)))})`); op(s.sinkC, t >= tP && t < t1e + .6 ? 1 : 0);
     s.win.querySelector("text").textContent = "WINTER " + (ci + 1); popAt(s.win, 260, 250, t, tP); op(s.win, t >= tP && t < t1e + .8 ? 1 : 0);
-    popAt(s.wi, 810, 40, t, t0 - .1); popAt(s.solid, 810, 640, t, a("solid", .85)); op(s.solid, t < tEnd - .5 ? 1 : 0);
+    popAt(s.wi, 810, 85, t, t0 - .1); popAt(s.solid, 810, 640, t, a("solid", .85)); op(s.solid, t < tEnd - .5 ? 1 : 0);
     const cr = ramp(t, tEnd - .7, tEnd - .1); tf(s.frame, `translate(810 480) scale(${1 + .3 * cr}) rotate(${4 * cr}) translate(-810 -480)`); op(s.frame, 1 - cr);
     tf(s.cam, `translate(810 480) scale(${1 + .06 * ramp(t, t0, tEnd)}) translate(-810 -480)`); };
   return s; })();

@@ -40,7 +40,9 @@ function pHall(p, sky) { const CX = VP[0], CY = VP[1], H = el("g", {}, p), W = 7
   const poly = (pts, fill, o = {}) => el("path", Object.assign({d: Q(pts), fill, stroke: INK, "stroke-width": 5, "stroke-linejoin": "round"}, o), H);
   fullRect(H, xGrad(sky));
   [[-170, 330, 260], [130, 250, 230], [400, 300, 200]].forEach(([x, y, w]) => { el("rect", {x, y, width: w, height: 800, fill: "#c9a5b4", opacity: .8}, H); for (let r = 0; r < 9; r++) el("rect", {x: x + 12, y: y + 20 + r * 44, width: w - 24, height: 12, fill: "#fff", opacity: .3}, H); });
-  el("circle", {cx: 330, cy: 420, r: 150, fill: "#fff3c4", filter: "url(#blur)", opacity: .9}, H); el("circle", {cx: 330, cy: 420, r: 52, fill: "#fff6d6"}, H);
+  { const sn = el("g", {transform: "translate(330 420)"}, H), gl = el("circle", {r: 150, fill: "#fff3c4", filter: "url(#blur)", opacity: .9}, sn), ry = el("g", {opacity: .55}, sn);   // fix 12 Dec: the low Sun is never still
+    for (let i = 0; i < 12; i++) el("path", {d: "M0 -66 V-92", stroke: "#fff6d6", "stroke-width": 8, "stroke-linecap": "round", transform: `rotate(${i * 30})`}, ry);
+    el("circle", {r: 52, fill: "#fff6d6"}, sn); if (typeof KF !== "undefined") KF.add(sn, t => { tf(gl, `scale(${1 + .1 * Math.sin(t * 2.2)})`); tf(ry, `rotate(${(t * 12) % 360})`); }); }
   poly([P(-W, CE, Z0), P(W, CE, Z0), [CX, CY]], "#efe6cf"); poly([P(-W, FL, Z0), P(W, FL, Z0), [CX, CY]], "#c9c2b2");
   poly([P(W, CE, Z0), P(W, FL, Z0), [CX, CY]], "#f3ead2"); poly([P(-W, PT, Z0), P(-W, FL, Z0), [CX, CY]], "#fffaf0"); poly([P(-W, PT + 90, Z0), P(-W, PT + 170, Z0), [CX, CY]], "#f77f00", {stroke: "none"});
   const a0 = P(-W, CE, ZR), b0 = P(W, FL, ZR); el("rect", {x: a0[0], y: a0[1], width: b0[0] - a0[0], height: b0[1] - a0[1], fill: "#d8cdb2", stroke: INK, "stroke-width": 3}, H);

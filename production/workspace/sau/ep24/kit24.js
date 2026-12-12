@@ -158,7 +158,7 @@ function nWorker(p, h = 320, o = {}) { const g = g19Person(p, {col: o.col || "#4
   el("path", xA({d: "M-54 -292 Q-54 -346 0 -348 Q54 -346 54 -292 Z", fill: "#ffd60a", "stroke-width": 5}), i); el("rect", xA({x: -62, y: -298, width: 132, height: 16, rx: 8, fill: "#ffd60a", "stroke-width": 5}), i);
   i.appendChild(g.arm); tf(g.arm, "translate(0 -210) rotate(-62)"); g.walk = () => {};
   const m = nG(g.arm, {transform: "translate(0 100) rotate(62)"}); el("rect", xA({x: -6, y: -34, width: 60, height: 70, rx: 10, fill: "#ffd166", "stroke-width": 5}), m); el("rect", {x: 4, y: -24, width: 40, height: 24, rx: 4, fill: "#caf0f8"}, m);
-  el("circle", xA({cx: 0, cy: 0, r: 16, fill: "#fff", "stroke-width": 4}), g.arm);
+  el("ellipse", xA({cx: 0, cy: 6, rx: 13, ry: 15, fill: o.skin || "#c68642", "stroke-width": 4.5}), m); el("ellipse", xA({cx: 10, cy: -6, rx: 6, ry: 8, fill: o.skin || "#c68642", "stroke-width": 3.5}), m);   // fix 12 Dec: the hand closes over the meter (no loose white ball at the shoulder)
   return g; }
 
 /* a vault door, round and locked (for "plutonium must be guarded"), with a guard's peaked cap on a hook beside it */

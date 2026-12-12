@@ -155,7 +155,7 @@ S.povPlant = (() => { const s = scene("povPlant", "#e0fbfc", "#bde0fe"), st = xW
   s.cable = el("path", {d: "M1150 330 H1260 Q1330 330 1360 420 L1460 560", fill: "none", stroke: INK, "stroke-width": 12}, s.cam);
   s.dots = []; for (let i = 0; i < 7; i++) s.dots.push(el("circle", {r: 11, fill: "#ffd60a", stroke: INK, "stroke-width": 3}, s.cam));
   s.homes = nHomes(s.cam); tf(s.homes, "translate(1600 700) scale(1.05)");
-  s.L = [["reactor", 40], ["hot water and steam", 400], ["turbine", 730], ["generator", 1040], ["homes far away", 1600]].map(([n, x]) => { const g = g19Label(s.cam, n, INK, 36); g.x = x; return g; });
+  s.L = [["reactor", 40], ["hot water and steam", 400], ["turbine", 730], ["generator", 1040], ["homes far away", 1540]].map(([n, x]) => { const g = g19Label(s.cam, n, INK, 36); g.x = x; return g; });
   s.ring = el("circle", {r: 190, fill: "none", stroke: "#ffd60a", "stroke-width": 16, opacity: 0}, s.cam);
   s.card = povCard(st, "your heat → steam → spinning → electricity");
   s.tag = pTag(st);
@@ -192,7 +192,7 @@ S.povUsed = (() => { const s = scene("povUsed", "#caf0f8", "#90e0ef"), st = xWho
     xVis(s.A, t < tB); xVis(s.B, t >= tB);
     const yr = 1 + Math.min(4, Math.floor(4 * ramp(t, t0 + .1, a("five", .2) + .1))); s.cal.set("YEAR " + yr); tf(s.cal, `translate(1310 ${360}) rotate(${4 * Math.sin(yr * 2)}) scale(.9)`);
     const lift = ease(ramp(t, tL, tL + 1.6)); s.rods.forEach((r, i) => tf(r, `translate(${250 + i * 72} ${600 - (i === 4 ? 420 * lift : 0)})`)); tf(s.hook, `translate(${250 + 4 * 72} ${600 - 260 - 420 * lift})`);
-    popAt(s.used, 1180, 760, t, a("used", .4));
+    popAt(s.used, SHORT ? 1060 : 1180, 760, t, a("used", .4));
     tf(s.rays, `translate(760 470) rotate(${t * 6})`); tf(s.pen, "translate(380 860)"); tf(s.pel, `translate(700 ${560}) scale(${Math.max(0, pop(t, tB + .1))})`);
     tf(s.bar, "translate(1180 840)"); s.bar.k(.95 * ease(ramp(t, a("more", .7) - .1, a("ninety", .78) + .6)));
     popAt(s.still, SHORT ? 1180 : 1480, SHORT ? 150 : 520, t, a("inside", .95) - .2); popAt(s.card, 810, 80, t, a("ninety", .78) + .2, .98);

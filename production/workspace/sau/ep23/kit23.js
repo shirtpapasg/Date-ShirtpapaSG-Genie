@@ -40,7 +40,7 @@ function kGlass(p, o = {}) { const g = el("g", {}, p), W = o.w || 250, Hh = o.h 
   g.float(1, 99); return g; }
 
 /* ---------- a hawker centre in Singapore, afternoon: the roof, ceiling fans, stalls with plain signs, round tables; the table top at y = 760 */
-function kHawker(p, o = {}) { const g = el("g", {}, p); xBg(g, xGrad([[0, "#ffe8c2"], [1, "#f7c98b"]]));
+function kHawker(p, o = {}) { const g = el("g", {}, p); g.names = []; g.zoom = z => g.names.forEach(e => op(e, 1 - ramp(z, 1.15, 1.22)));   // the stall names go before a push-in carries them out of frame xBg(g, xGrad([[0, "#ffe8c2"], [1, "#f7c98b"]]));
   el("rect", {x: -700, y: -900, width: 3300, height: 1040, fill: "#e9c46a", opacity: .25}, g);
   for (let i = 0; i < 9; i++) el("rect", {x: -200 + i * 240, y: -80, width: 30, height: 700, fill: "#cfa66b", stroke: INK, "stroke-width": 4}, g);   // pillars
   el("rect", xA({x: -700, y: -90, width: 3300, height: 70, fill: "#2a9d8f", "stroke-width": 5}), g);
@@ -49,7 +49,7 @@ function kHawker(p, o = {}) { const g = el("g", {}, p); xBg(g, xGrad([[0, "#ffe8
   const ST = [["DRINKS", "#e76f51"], ["CHICKEN RICE", "#f4a261"], ["NOODLES", "#2a9d8f"], ["PRATA", "#e9c46a"], ["FRUIT", "#90be6d"]];
   ST.forEach(([n, c], i) => { const x = -120 + i * 390, s = el("g", {transform: `translate(${x} 150)`}, g);
     el("rect", xA({x: 0, y: 0, width: 360, height: 330, fill: "#fffaf0", "stroke-width": 5}), s); el("rect", xA({x: -6, y: -10, width: 372, height: 84, rx: 10, fill: c, "stroke-width": 5}), s);
-    xT(s, 180, 47, n, 40, "#fff"); el("rect", {x: 20, y: 100, width: 320, height: 150, fill: "#ffd7a8", opacity: .6}, s); el("rect", xA({x: 0, y: 250, width: 360, height: 80, fill: "#adb5bd", "stroke-width": 5}), s);
+    if (i === 2 || (!SHORT && i % 4)) g.names.push(xT(s, 180, 47, n, 40, "#fff")); /* fix 12 Dec: only the stalls that sit fully in frame carry a name */ el("rect", {x: 20, y: 100, width: 320, height: 150, fill: "#ffd7a8", opacity: .6}, s); el("rect", xA({x: 0, y: 250, width: 360, height: 80, fill: "#adb5bd", "stroke-width": 5}), s);
     for (let k = 0; k < 3; k++) el("circle", {cx: 70 + k * 110, cy: 180, r: 30, fill: ["#ffb4a2", "#fcbf49", "#a8dadc"][(i + k) % 3], stroke: INK, "stroke-width": 3}, s); });
   el("rect", {x: -700, y: 480, width: 3300, height: 600, fill: "#d9c7a7"}, g); for (let i = 0; i < 14; i++) el("path", {d: `M${-300 + i * 170} 480 L${-600 + i * 260} 1100`, stroke: "#c2ae8c", "stroke-width": 4}, g);
   [[-20, 560, .7], [1600, 560, .7]].forEach(([x, y, k]) => { const t = el("g", {transform: `translate(${x} ${y}) scale(${k})`}, g); el("ellipse", xA({rx: 260, ry: 60, fill: "#f1faee", "stroke-width": 6}), t); el("rect", xA({x: -24, y: 10, width: 48, height: 220, fill: "#adb5bd", "stroke-width": 5}), t); });
@@ -71,7 +71,8 @@ function kShikara(p, s = 1) { const g = el("g", {transform: `scale(${s})`}, el("
   [-110, 110].forEach(x => el("path", {d: `M${x} -94 V8`, stroke: INK, "stroke-width": 6}, g));
   el("rect", xA({x: -90, y: -40, width: 180, height: 40, rx: 12, fill: "#ffd166", "stroke-width": 4}), g);
   const r = el("g", {transform: "translate(210 4) scale(-1 1)"}, g); o.man = r; g19Person(r, {h: 150, col: "#6c757d", skin: "#c68642", legs: "#495057"});   // the boatman at the stern, facing the bow
-  o.oar = el("path", {d: "M190 -60 L250 50", stroke: "#6b4226", "stroke-width": 10, "stroke-linecap": "round"}, g);
+  o.oar = el("path", {d: "M198 -72 L258 38", stroke: "#6b4226", "stroke-width": 10, "stroke-linecap": "round"}, g);   // fix 12 Dec: the oar runs through the boatman's hand (209.5, -51), and the hand closes over it
+  el("ellipse", xA({cx: 209.5, cy: -51, rx: 7.5, ry: 8.5, fill: "#c68642", "stroke-width": 2.5}), g); el("ellipse", xA({cx: 204, cy: -54, rx: 3.2, ry: 4.2, fill: "#c68642", "stroke-width": 2}), g);
   return o; }
 function kChinar(p, h = 220) { const g = el("g", {}, p); el("path", xA({d: `M-10 0 L-8 ${-h * .55} L10 ${-h * .55} L12 0 Z`, fill: "#5c4033", "stroke-width": 4}), g);
   [[-60, -.9, 6], [50, -.95, 6], [0, -1.05, 7], [-30, -.75, 5], [35, -.72, 5]].forEach(([dx, dy, w]) => el("path", {d: `M0 ${-h * .5} Q${dx * .6} ${h * dy * .7} ${dx} ${h * dy}`, stroke: "#5c4033", "stroke-width": w, fill: "none", "stroke-linecap": "round"}, g)); return g; }
@@ -79,9 +80,15 @@ function kHills(p, o = {}) { const g = el("g", {}, p), sn = o.snow === undefined
   el("path", xA({d: "M-700 520 L-380 220 L-160 330 L120 150 L380 300 L640 170 L900 320 L1180 140 L1480 300 L1760 200 L2600 520 Z", fill: o.far || "#8d99ae", "stroke-width": 5}), g);
   if (sn) el("path", {d: "M-480 314 L-380 220 L-300 282 Z M60 196 L120 150 L190 204 Z M580 214 L640 170 L700 220 Z M1110 194 L1180 140 L1250 196 Z M1700 240 L1760 200 L1820 246 Z", fill: "#fff", opacity: sn}, g);
   el("path", xA({d: "M-700 520 L-300 360 L100 430 L520 340 L980 440 L1380 350 L1900 450 L2600 520 Z", fill: o.near || "#6d7f8f", "stroke-width": 5}), g); return g; }
+/* a pale winter Sun that is never still (fix 12 Dec): a pulsing glow and slowly turning rays */
+function kSunA(p, x, y, r, col) { const sn = el("g", {transform: `translate(${x} ${y})`}, p), gl = el("circle", {r: r * 2.1, fill: col, opacity: .45, filter: "url(#blur)"}, sn), ry = el("g", {opacity: .8}, sn);
+  for (let i = 0; i < 12; i++) el("path", {d: `M0 ${-r * 1.25} V${-r * 1.68}`, stroke: col, "stroke-width": Math.max(5, r * .13), "stroke-linecap": "round", transform: `rotate(${i * 30})`}, ry);
+  el("circle", {r, fill: col, opacity: .95}, sn);
+  if (typeof KF !== "undefined") KF.add(sn, t => { tf(gl, `scale(${1 + .12 * Math.sin(t * 2.2)})`); tf(ry, `rotate(${(t * 12) % 360}) scale(${1 + .05 * Math.sin(t * 3)})`); });
+  return sn; }
 function kDal(p, o = {}) { const g = el("g", {}, p), wy = o.wy || 520;
   xBg(g, xGrad([[0, (o.sky || ["#9db4c0", "#e0e1dd"])[0]], [1, (o.sky || ["#9db4c0", "#e0e1dd"])[1]]]));
-  if (o.sun) { el("circle", {cx: 1300, cy: 170, r: 70, fill: "#fff3c4", opacity: .9}, g); }
+  if (o.sun) g.sun = kSunA(g, 1300, 170, 70, "#fff3c4");
   kHills(g, o); el("rect", {x: -700, y: wy - 40, width: 3300, height: 44, fill: "#a3b18a", stroke: INK, "stroke-width": 4}, g);
   for (let i = 0; i < 10; i++) { const c = kChinar(g, 120 + (i % 3) * 30); tf(c, `translate(${-140 + i * 210} ${wy - 34})`); }
   for (let i = 0; i < 6; i++) el("rect", xA({x: -60 + i * 330, y: wy - 90, width: 80, height: 56, fill: ["#f8edeb", "#e9edc9", "#ffe5d9"][i % 3], "stroke-width": 3}), g);
@@ -190,19 +197,21 @@ function kShelter(p, col = "#e63946", s = 1) { const g = el("g", {transform: `sc
   el("rect", xA({x: -34, y: -110, width: 68, height: 110, rx: 8, fill: "#fff3c4", "stroke-width": 5}), g); el("rect", {x: 50, y: -120, width: 40, height: 34, fill: "#caf0f8", stroke: INK, "stroke-width": 4}, g); return o; }
 function kFisher(p, o = {}) { const g = el("g", {}, p), K = (o.h || 230) / 300; const P = g19Person(g, {h: o.h || 230, col: o.col || "#3a86ff", skin: o.skin || "#e0ac69", legs: "#343a40", hairCol: "#343a40"});
   el("path", xA({d: "M-50 -258 Q-48 -318 0 -322 Q48 -318 50 -258 Z", fill: o.hat || "#e63946", "stroke-width": 5}), el("g", {transform: `scale(${K})`}, g));   // a warm hat
-  g.rod = el("path", {d: "M30 -120 L150 -190", stroke: "#6b4226", "stroke-width": 7, "stroke-linecap": "round"}, g); g.line = el("path", {d: "M150 -190 L160 10", stroke: INK, "stroke-width": 2.5, fill: "none"}, g);
+  const HX = K, HY = -110 * K;   // fix 12 Dec: the rod's butt sits in the front hand, and the hand closes over it (a grip)
+  g.rod = el("path", {d: `M${HX} ${HY} L150 -190`, stroke: "#6b4226", "stroke-width": 7, "stroke-linecap": "round"}, g);
+  g.grip = el("g", {}, g); el("ellipse", xA({cx: HX, cy: HY, rx: 14 * K, ry: 16 * K, fill: o.skin || "#e0ac69", "stroke-width": 4.5 * K}), g.grip); el("ellipse", xA({cx: HX + 11 * K, cy: HY - 6 * K, rx: 6 * K, ry: 8 * K, fill: o.skin || "#e0ac69", "stroke-width": 3.5 * K}), g.grip); g.line = el("path", {d: "M150 -190 L160 10", stroke: INK, "stroke-width": 2.5, fill: "none"}, g);
   g.holeE = el("ellipse", xA({cx: 165, cy: 14, rx: 40, ry: 12, fill: "#14213d", "stroke-width": 4}), g);   // the small hole (o.hole false: the scene draws it)
   if (o.hole === false) op(g.holeE, 0);
   g.bob = el("circle", {r: 7, fill: "#e63946", stroke: INK, "stroke-width": 2}, g); g.depth = o.depth || 10;
   g.puff = [0, 1, 2].map(() => el("circle", {r: 10, fill: "#fff", stroke: "#adb5bd", "stroke-width": 2, opacity: 0}, g));
   // g.run(t): the rod jigs a little, the line and its bob follow, a breath puff now and then (cold air)
-  g.run = (t, ph = 0) => { const j = 4 * Math.sin(t * 2.1 + ph) + 2.5 * Math.max(0, Math.sin(t * 5.3 + ph * 2)), a = -30.3 + j, L = 139;
-    const tx2 = 30 + L * Math.cos(a * Math.PI / 180), ty2 = -120 + L * Math.sin(a * Math.PI / 180); set(g.rod, "d", `M30 -120 L${tx2.toFixed(1)} ${ty2.toFixed(1)}`);
+  g.run = (t, ph = 0) => { const j = 4 * Math.sin(t * 2.1 + ph) + 2.5 * Math.max(0, Math.sin(t * 5.3 + ph * 2)), a = -30.3 + j, L = 165;
+    const tx2 = HX + L * Math.cos(a * Math.PI / 180), ty2 = HY + L * Math.sin(a * Math.PI / 180); set(g.rod, "d", `M${HX} ${HY} L${tx2.toFixed(1)} ${ty2.toFixed(1)}`);
     const by = g.depth + 6 * Math.sin(t * 2.1 + ph - .6); set(g.line, "d", `M${tx2.toFixed(1)} ${ty2.toFixed(1)} Q${tx2 + 6} ${(ty2 + by) / 2} 163 ${by.toFixed(1)}`); tf(g.bob, `translate(163 ${by.toFixed(1)})`); op(g.bob, g.depth > 16 ? 1 : 0);
     g.puff.forEach((e, i) => { const q = ((t + ph) / 3.2 + i * .12) % 1, v = q < .5 ? q / .5 : 0; tf(e, `translate(${K * 60 + 70 * v} ${K * -262 - 30 * v}) scale(${.5 + v})`); op(e, v > 0 ? .75 * (1 - v) : 0); }); };
   g.run(0); return g; }
 function kSnowLake(p, o = {}) { const g = el("g", {}, p); xBg(g, xGrad([[0, "#a2d2ff"], [1, "#e0f2ff"]]));
-  el("circle", {cx: 1350, cy: 150, r: 64, fill: "#fff8d6"}, g);
+  kSunA(g, 1350, 150, 64, "#fff8d6");
   for (let i = 0; i < 16; i++) { const t = kPine(g, 140 + (i % 4) * 30); tf(t, `translate(${-150 + i * 125} ${470 - (i % 3) * 8})`); }
   el("path", xA({d: "M-700 470 Q810 440 2600 470 V1300 H-700 Z", fill: "#f8f9fa", "stroke-width": 5}), g);
   for (let i = 0; i < 6; i++) el("path", {d: `M${-100 + i * 330} ${560 + (i % 2) * 120} q120 -10 240 0`, stroke: "#dee2e6", "stroke-width": 6, fill: "none", "stroke-linecap": "round"}, g);
@@ -210,7 +219,9 @@ function kSnowLake(p, o = {}) { const g = el("g", {}, p); xBg(g, xGrad([[0, "#a2
 
 /* ---------- MacRitchie Reservoir in the sun (drawn): rainforest edge, the water, a boardwalk */
 function kReservoir(p) { const g = el("g", {}, p); xBg(g, xGrad([[0, "#48cae4"], [1, "#caf0f8"]]));
-  const sun = el("g", {transform: "translate(1350 170)"}, g); for (let i = 0; i < 12; i++) el("path", {d: "M0 -110 V-150", stroke: "#ffd60a", "stroke-width": 12, "stroke-linecap": "round", transform: `rotate(${i * 30})`}, sun); el("circle", xA({r: 90, fill: "#ffd60a"}), sun); g.sun = sun;
+  const sun = el("g", {transform: "translate(1180 320)"}, g); for (let i = 0; i < 12; i++) el("path", {d: "M0 -110 V-150", stroke: "#ffd60a", "stroke-width": 12, "stroke-linecap": "round", transform: `rotate(${i * 30})`}, sun); el("circle", xA({r: 90, fill: "#ffd60a"}), sun); g.sun = sun;
+  { const gl = el("circle", {r: 170, fill: "#fff3b0", opacity: .45, filter: "url(#blur)"}); sun.insertBefore(gl, sun.firstChild); const ry = [...sun.querySelectorAll("path")]; const rg = el("g", {}, sun); ry.forEach(e => rg.appendChild(e)); sun.insertBefore(rg, sun.lastChild);
+    if (typeof KF !== "undefined") KF.add(sun, t => { tf(gl, `scale(${1 + .12 * Math.sin(t * 2.2)})`); tf(rg, `rotate(${(t * 12) % 360}) scale(${1 + .05 * Math.sin(t * 3)})`); }); }
   for (let i = 0; i < 14; i++) { const x = -150 + i * 140, r = 90 + (i % 3) * 25; el("circle", xA({cx: x, cy: 430 - (i % 2) * 30, r, fill: ["#2d6a4f", "#40916c", "#52b788"][i % 3], "stroke-width": 5}), g); }
   el("rect", {x: -700, y: 470, width: 3300, height: 900, fill: xGrad([[0, "#3a9bd5"], [1, "#1d6fa3"]])}, g);
   for (let i = 0; i < 10; i++) el("path", {d: `M${-80 + i * 190} ${540 + (i % 3) * 90} h80`, stroke: "#fff", "stroke-width": 5, opacity: .4, "stroke-linecap": "round"}, g);
