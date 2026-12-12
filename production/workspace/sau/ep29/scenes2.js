@@ -50,10 +50,10 @@ S.worldIN = (() => { const s = scene("worldIN", "#48cae4", "#90e0ef"), st = xWho
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, xIn(t, tC, tD)); xVis(s.D, t >= tD);
     eCam(s.camA, t, [[t0, 810, 480, 1.3], [tB, 760, 500, 1]]); popAt(s.lA, 420, 170, t, a("india", .1) + .2);
     eCam(s.camB, t, [[tB, 810, 600, 1.15], [tC, 810, 480, 1]]); s.diyas.forEach((d, i) => { const f = 1 + .08 * Math.sin(t * 7 + i * 1.7); tf(d.f, `translate(0 -16) scale(${1 / f} ${f}) translate(0 16)`); op(d.gl, .3 + .08 * Math.sin(t * 5 + i)); });
-    s.bB.forEach((q, i) => q.run(t, 500 + i * 400, 200 + 50 * (i % 2), fEvery(t, tB + .3 + i * .6, 2.4))); popAt(s.diw, 810, 100, t, tB + .3);
+    s.bB.forEach((q, i) => q.run(t, 500 + i * 400, 200 + 50 * (i % 2), fEvery(t, tB + .3 + i * .6, 2.4))); popAt(s.diw, 690, 100, t, tB + .3);   /* FIX: clear of the KEY WORDS shelf */
     tf(s.box, `translate(560 560) scale(${1.3 * Math.max(0, pop(t, tC + .1))})`); const kp = ease(ramp(t, a("less", .5), a("less", .5) + 1));
     tf(s.puff, `translate(1250 ${520}) scale(${lerp(2, .7, kp)})`); op(s.puff, ramp(t, tC + .2, tC + .5) * lerp(.85, .5, kp)); popAt(s.green, 700, 120, t, a("crackers", .5)); popAt(s.less, 1250, 820, t, a("less", .5)); popAt(s.sci, 560, 820, t, a("scientists", .4));
-    tf(s.met, `translate(810 ${500}) scale(${1.3 * Math.max(0, pop(t, tD + .1))})`); s.met.at(.15 + .55 * ease(ramp(t, tD + .4, tD + 1.8)) + .02 * Math.sin(t * 9)); popAt(s.law, 810, 120, t, a("limits", .6)); };
+    tf(s.met, `translate(810 ${500}) scale(${1.3 * Math.max(0, pop(t, tD + .1))})`); s.met.at(.15 + .55 * ease(ramp(t, tD + .4, tD + 1.8)) + .02 * Math.sin(t * 9)); popAt(s.law, 700, 120, t, a("limits", .6));   /* FIX: clear of the KEY WORDS shelf */ };
   return s; })();
 
 /* ======================================================================================================================
