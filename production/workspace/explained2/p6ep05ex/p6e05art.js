@@ -92,7 +92,7 @@ BG.room605 = () => { const t = window._T || 0, K = window._K605 || {}, day = cla
   const cw = id605("win"), sky = `<rect x="${W.x0}" y="${W.y0}" width="${W.x1 - W.x0}" height="${W.y1 - W.y0}" fill="url(#e605Night)"/>` + stars605(W.x0, W.y0, W.x1 - W.x0, W.y1 - W.y0 - 120, 18, t, 7)
     + moon605(W.x1 - 150, W.y0 + 120, 54) + `<path d="M${W.x0} ${W.y1 - 90} h90 v-70 h70 v100 h110 v-150 h90 v120 h80 v-80 h100 v40 h100 V${W.y1}H${W.x0}Z" fill="#0A0F2A"/>`
     + [...Array(7)].map((_, i) => `<rect x="${W.x0 + 30 + i * 88}" y="${W.y1 - 60 - (i % 3) * 30}" width="14" height="14" fill="#FFD86A" opacity="${i % 2 ? .8 : .5}"/>`).join("")
-    + (day > .01 ? OP(day, `<rect x="${W.x0}" y="${W.y0}" width="${W.x1 - W.x0}" height="${W.y1 - W.y0}" fill="url(#e605Day)"/>` + `<circle cx="${W.x1 - 40}" cy="${W.y0 + 30}" r="220" fill="url(#e605Sun)"/>`
+    + (day > .01 ? OP(day, `<rect x="${W.x0}" y="${W.y0}" width="${W.x1 - W.x0}" height="${W.y1 - W.y0}" fill="url(#e605Day)"/>` + `<circle cx="${W.x1 - 40}" cy="${W.y0 + 30}" r="${n2(220 * (1 + .04 * Math.sin((window._T || 0) * 1.3)))}" fill="url(#e605Sun)" opacity="${n2(.85 + .15 * Math.sin((window._T || 0) * 2.1))}"/>`
       + [[W.x0 + 150, W.y0 + 130, 1], [W.x0 + 360, W.y0 + 80, .8]].map(([x, y, k]) => TF(x, y, k, `<g fill="#fff" opacity=".92"><ellipse cx="0" cy="0" rx="90" ry="36"/><ellipse cx="56" cy="-20" rx="56" ry="36"/><ellipse cx="-50" cy="-12" rx="50" ry="30"/></g>`)).join("")
       + `<path d="M${W.x0} ${W.y1 - 90} h90 v-70 h70 v100 h110 v-150 h90 v120 h80 v-80 h100 v40 h100 V${W.y1}H${W.x0}Z" fill="#B9CAE0"/>`) : "");
   s += `<clipPath id="${cw}"><rect x="${W.x0}" y="${W.y0}" width="${W.x1 - W.x0}" height="${W.y1 - W.y0}"/></clipPath><g clip-path="url(#${cw})">${sky}</g>`;
@@ -256,7 +256,7 @@ function rideNight605(t, o = {}) { const gr = clamp(o.grains === undefined ? 1 :
   return s; }
 
 /* ================================================================ the side by side: photosynthesis and respiration ================================================================ */
-const sunIcon605 = (k = 1) => `<g transform="scale(${n2(k)})"><circle r="40" fill="#FFC83A" stroke="#C98A00" stroke-width="5"/>${[...Array(8)].map((_, i) => { const a = i * Math.PI / 4; return `<path d="M${n2(54 * Math.cos(a))} ${n2(54 * Math.sin(a))} l${n2(18 * Math.cos(a))} ${n2(18 * Math.sin(a))}" stroke="#FFB52E" stroke-width="8" stroke-linecap="round"/>`; }).join("")}</g>`;
+const sunIcon605 = (k = 1, t = window._T || 0) => TF(0, 0, k, sunTex605(0, 0, 46, t, { halo: .35 }));   /* fix pass (teacher: a Sun on screen is never still): the textured, turning Sun (was a flat icon) */
 const plantIcon605 = (k = 1) => `<g transform="scale(${n2(k)})"><path d="M-30 0 L-38 -50 H38 L30 0Z" fill="#D97A4C" stroke="#7A3A1C" stroke-width="5"/><path d="M0 -50 V-120" stroke="#3E7A2A" stroke-width="7"/>${leafOn605(0, -80, 200, 60, "#4FAE3E", "#24601C")}${leafOn605(0, -100, -20, 60, "#4FAE3E", "#24601C")}${leafOn605(0, -118, 250, 44, "#4FAE3E", "#24601C")}</g>`;
 const catIcon605 = (k = 1) => `<g transform="scale(${n2(k)})">${TF(0, 0, .42, catSit605(0))}</g>`;
 const PANX605 = [430, 1490];

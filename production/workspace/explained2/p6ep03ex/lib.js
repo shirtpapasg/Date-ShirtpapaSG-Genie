@@ -479,7 +479,9 @@ function shelf(t, s) { const S = TL.scenes, si = S.indexOf(s), hid = SHELF_HIDE[
   for (const k of KW) { if (t < k.t) continue; const size = 34, ww = tw(k.w, size, 700, "Fredoka", size * .07) + size * 1.3, sx = 1826 - ww / 2 + hide * (ww + 160), sy = 136 + k.i * 57, tf = k.tl - .5;
     if (k.big && t < tf) { // the new term, large, held KWHOLD (2.0 s)
       const a = clamp((t - k.t) / .2), kk = spring(t, k.t, .5); let rays = ""; for (let i = 0; i < 12; i++) { const an = i * 30 * Math.PI / 180 + (t - k.t) * .3; rays += `<path d="M${n2(960 + Math.cos(an) * 330)} ${n2(470 + Math.sin(an) * 150)} L${n2(960 + Math.cos(an) * (400 + 30 * kk))} ${n2(470 + Math.sin(an) * (190 + 20 * kk))}" stroke="${P.sun}" stroke-width="9" stroke-linecap="round" opacity="${n2(.8 * a)}"/>`; }
-      if (k.o.at) { top += TF(k.o.at[0], k.o.at[1], kk * (1 + .02 * Math.sin((t - k.t) * 3)), kwPill(k.w, k.o.size || 110)) + OP(a, tpill(k.o.at[0], k.o.at[1] + (k.o.size || 110) * 1.15, "KEY WORD", 30, P.ink, P.sun, { w: 700, ls: 5 })); continue; }
+      /* fix pass (teacher: every word 40 px inside the frame): a pop placed low is lifted so its KEY WORD tag clears the bottom margin */
+      if (k.o.at) { const AT = [k.o.at[0], Math.min(k.o.at[1], 1040 - 27 - (k.o.size || 110) * 1.15)];
+        top += TF(AT[0], AT[1], kk * (1 + .02 * Math.sin((t - k.t) * 3)), kwPill(k.w, k.o.size || 110)) + OP(a, tpill(AT[0], AT[1] + (k.o.size || 110) * 1.15, "KEY WORD", 30, P.ink, P.sun, { w: 700, ls: 5 })); continue; }
       top += `<rect width="1920" height="1080" fill="${P.night}" opacity="${n2(.5 * a)}"/>` + rays + TF(960, 470, kk * (1 + .02 * Math.sin((t - k.t) * 3)), kwPill(k.w, KWBIG(k.w))) + OP(a, tpill(960, 640, "KEY WORD", 34, P.ink, P.sun, { w: 700, ls: 5 })); continue; }
     const u = clamp((t - tf) / .5);
     if (u < 1) { const e = eio(u), x0 = k.from[0], y0 = k.from[1], x = lerp(x0, sx, e), y = lerp(y0, sy, e) - (k.o.at ? 0 : 120) * Math.sin(Math.PI * e), sc = lerp(k.big ? (k.o.size || KWBIG(k.w)) / size : 1.5, 1, e) * (k.big ? 1 : Math.min(1, spring(t, tf, .25) + .2));

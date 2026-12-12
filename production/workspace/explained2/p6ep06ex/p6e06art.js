@@ -220,7 +220,10 @@ function pupil606(t, o = {}) { const sw = 22 * Math.sin(t * 6), k = o.k || 1;
   /* fix pass: a step bob with each stride, so the pupil walks rather than waves its legs on the spot */
   return `<g transform="scale(${k}) translate(0 ${n2(-9 * Math.abs(Math.sin(t * 6)))})">` + limb(-10, 40, sw, 110, "#2F4F88", 30) + limb(10, 40, -sw, 110, "#2F4F88", 30)
     + `<rect x="-46" y="-110" width="92" height="160" rx="30" fill="#FFFFFF" stroke="${INK606}" stroke-width="6"/><rect x="-46" y="10" width="92" height="40" rx="10" fill="#2F4F88" stroke="${INK606}" stroke-width="5"/>`
-    + limb(-40, -90, -sw * 1.2, 100, "#F2C9A0", 22) + limb(40, -90, sw * 1.2, 100, "#F2C9A0", 22)
+    /* fix pass (teacher: check every person): the arms hang from the shoulders at the sides and swing a little with the stride, each with a
+       hand, instead of crossing in a V over the shirt */
+    + [[-44, -1], [44, 1]].map(([x, d], j) => { const a = d * 9 + 7 * Math.sin(t * 6 + j * Math.PI), r = a * Math.PI / 180, hx = x + 96 * Math.sin(r), hy = -92 + 96 * Math.cos(r);
+        return limb(x, -92, a, 96, "#F2C9A0", 22) + `<circle cx="${n2(hx)}" cy="${n2(hy)}" r="15" fill="#F2C9A0" stroke="${INK606}" stroke-width="4"/>`; }).join("")
     + `<circle cx="0" cy="-160" r="52" fill="#F2C9A0" stroke="${INK606}" stroke-width="6"/><path d="M-52 -168 Q-40 -226 0 -222 Q44 -224 52 -166 Q20 -196 -52 -168Z" fill="#2B2147"/><circle cx="-18" cy="-158" r="6" fill="${INK606}"/><circle cx="18" cy="-158" r="6" fill="${INK606}"/><path d="M-14 -134 Q0 -124 14 -134" stroke="${INK606}" stroke-width="5" fill="none" stroke-linecap="round"/>`
     + `<rect x="-60" y="-120" width="24" height="90" rx="10" fill="#FF6F61" stroke="${INK606}" stroke-width="4"/></g>`; }
 // a chip card: a picture on its own ground and a label under it (o.lit 0..1)

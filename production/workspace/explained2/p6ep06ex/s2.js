@@ -93,7 +93,7 @@ function shotCab(t, o = {}) { const base = cabAt(t); if (o.bare) return base;
     + TF(1690, 880, .6, meter606(t, { v: rideV(t) })) + sfxWord(t, RA() + .3, 420, 260, "WHOOSH!", { size: 80, d: 1.3, rot: -8 }) + say("r102", 1240, 300, t, { maxW: 480 }); }
 // 25 INSERT: the cab, no buddies: the speed meter big at the left, the KINETIC ENERGY bar big at the right, rising together
 function shotMeterBar(t) { const v = rideV(t);
-  return cabAt(t) + TF(430, 860, .9, meter606(t, { v })) + TF(1560, 960, 1, keBar606(t, { v, h: 540, labc: "#fff" }))
+  return cabAt(t) + TF(430, 860, .9, meter606(t, { v })) + TF(1560, 915, 1, keBar606(t, { v, h: 500, labc: "#fff" }))
     + chipA(t, MK("rspeed") - .1, 430, 560, "SPEED UP", 48, "#fff", "#1F7FB0") + chipA(t, MK("rke") - .1, 1120, 300, "MORE KINETIC ENERGY", 46, P.sun); }
 // 26 INSERT: outside, a pale sky ground: the train on its viaduct slowing into the next station (its KINETIC ENERGY bar falling)
 function shotSlowing(t) { const a = LA("r104") - .3, u = clamp((t - a) / (LA("r105") - a)), x = 700 + 820 * (1 - (1 - u) * (1 - u)), v = rideV(t);
@@ -103,7 +103,7 @@ function shotSlowing(t) { const a = LA("r104") - .3, u = clamp((t - a) / (LA("r1
     + TF(x, 810, .5, train606(t, { cars: 3, pax: .5, rot: x * 3.6, lines: v * .9 })) + TF(190, 500, .8, keBar606(t, { v, h: 300 }))
     + chipA(t, MK("rslows") - .1, 960, 150, "SLOWS DOWN", 50, "#fff", "#1F7FB0") + chipA(t, MK("rless") - .1, 620, 300, "LESS KINETIC ENERGY", 44, P.sun); }
 // 27 INSERT: the cab again, stopped at the platform: the meter at 0, the bar empty: STOPPED, NO KINETIC ENERGY
-function shotStopped(t) { return cabAt(t) + TF(430, 860, .9, meter606(t, { v: 0 })) + TF(1560, 960, 1, keBar606(t, { v: 0, h: 540, labc: "#fff" }))
+function shotStopped(t) { return cabAt(t) + TF(430, 860, .9, meter606(t, { v: 0 })) + TF(1560, 915, 1, keBar606(t, { v: 0, h: 500, labc: "#fff" }))
     + chipA(t, MK("rstop") - .1, 430, 560, "STOPPED", 50, "#fff", "#2B2147") + chipA(t, MK("rnone") - .1, 1120, 300, "NO KINETIC ENERGY", 46, P.sun); }
 // 28 TWO-SHOT: Momo and Pip big in the cab (soft behind), a small meter and bar between them going up and down: Momo: speed up, more
 // energy; slow down, less!
