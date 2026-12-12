@@ -250,6 +250,11 @@ assert len(SH) == len(ROWS), (len(SH), len(ROWS))
 # Shots seen through the eyes of the "mistaken" character, the crocodile (teacher, 12 Dec 2026): low on the water, looking where she looks
 for i_, (ey, lk) in {22: ("Croc", "Momo"), 50: ("Croc", "Crate"), 53: ("Croc", "Crate")}.items(): SH[i_].update(kind="POV", eye=ey, look=lk)
 SH[50].update(fwd=0.9, mv={"Croc": (0.5, -0.3)})          # she is already close to the crate here: the camera sits further back on her head
+# Closing shots that measured completely still in the second cut (12 Dec 2026): each gets a moving focus instead of a still insert.
+SH[110].update(kind="GRP", focus=["Pip", "Momo", "Basil"])
+SH[111] = K("BANK", "CU", "Momo", light="dawn", norain=1, water=-0.30, set=dict(SH[110]["set"]))
+SH[112].update(hop=["Salesman"])
+SH[113] = K("CUT", "MED", "Salesman", low=1, gap=1, only=["Salesman", "Badge", "Notebook"], set={"Salesman": S_(0.3, -0.6, 180, z=-0.16), "Badge": S_(0.3, -1.0, 20, z=-0.155), "Notebook": S_(0.0, -2.2, 0, z=-0.15)}, light="dawn", norain=1, hem=1, words="PIP PLANS · MOMO SPOTS · BASIL HAULS")
 # Teacher, 12 Dec 2026: fewer crowd shots. "The most, include 2 to 3 characters in a scene. Use close up during speech to draw audience
 # closer to these characters." So a spoken line is never played on a wide or crowd shot: it becomes a close-up of the speaker, a group
 # shot keeps at most three, and in close, medium and group shots only the three talking characters nearest the subject stay in the picture.
