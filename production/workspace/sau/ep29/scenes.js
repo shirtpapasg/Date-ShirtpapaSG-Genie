@@ -66,7 +66,7 @@ S.coldOpen = (() => { const s = scene("coldOpen", "#0a0f33", "#2a1a6e"), st = xW
     eCam(s.camA, t, [[tc, 760, 560, 1.12], [tc + 4, 820, 470, 1], [tB, 860, 430, .96]]); s.bay.water.run(t, FW.red, Math.max(s.bA.run(t, 1150, 230, tf1), s.bA2.run(t, 700, 200, tf2)));
     op(s.glowA, .06 * Math.max(clamp(1 - Math.abs(t - tf1 - .8) / 1.4), clamp(1 - Math.abs(t - tf2 - .8) / 1.4))); s.bay.far.lit(FW.red, clamp(1 - Math.abs(t - tf1 - .8) / 1.6));
     tf(s.adult, "translate(230 1010)"); tf(s.kid, "translate(400 1010) scale(.74)"); xBodyLife(s.kid, t); tf(s.kid.head, `rotate(${-10 * ease(ramp(t, tf1, tf1 + .5))} 0 -380)`);
-    s.cnt.forEach((g, i) => { const tk = tc + 1.3 + i; popAt(g, 1270 + i * 170, 480, t, tk, .8); op(g, on(t, tk - .05, tc + 4.6, .2)); });
+    s.cnt.forEach((g, i) => { const tk = tc + 1.3 + i; popAt(g, (SHORT ? 1060 : 1270) + i * (SHORT ? 150 : 170), 480, t, tk, .8);   /* FIX: the 3 stays inside the Short frame */ op(g, on(t, tk - .05, tc + 4.6, .2)); });
     xWordRun(s.boom, 1300, 330, t, tc + 3.3, 1.1); if (t > tB - 2) xWordRun(s.boom, 1300, 330, t, tBoom, 1.2);
     pCard(s.cardA, t, tc + .4, tB, 80);
     // B: the three skies
@@ -79,7 +79,7 @@ S.coldOpen = (() => { const s = scene("coldOpen", "#0a0f33", "#2a1a6e"), st = xW
     // D: flash first, the sound still on its way
     const tl = tD + .5; s.bD.run(t, 300, 220, tl, {noTrail: true}); const kb = ramp(t, tl, tl + .12); set(s.beam, "d", `M300 220 L${lerp(300, 1390, kb)} ${lerp(220, 560, kb)}`); op(s.beam, on(t, tl, tl + 1.2, .1) * .9);
     s.ringD.at(300, 220, 40 + 230 * ramp(t, tl, tl + 6), on(t, tl, 1e9, .3), .7); tf(s.kD, "translate(1400 900) scale(.62)"); xBodyLife(s.kD, t);
-    popAt(s.lab1, 1340, 160, t, a("flash#2", .5)); popAt(s.lab2, 560, 600, t, a("hear", .78)); popAt(s.qD, 810, 980, t, a("bang", .85) - .2);
+    popAt(s.lab1, 1340, 160, t, a("flash#2", .5)); popAt(s.lab2, 560, 600, t, a("hear", .78)); popAt(s.qD, 810, 820, t, a("bang", .85) - .2);   /* FIX: off the caption row and the frame edge */
     if (xCUrun(s.cuB, "basil1", t)) { const p = xW("basil1", "paint", .5); tf(s.brush, `translate(${60 + 30 * Math.sin(t * 6)} ${-40 + 20 * Math.cos(t * 6)}) rotate(${-30 + 15 * Math.sin(t * 6)})`); popAt(s.pot, -230, 230, t, p - .2); } };
   return s; })();
 
@@ -100,7 +100,7 @@ S.answer = (() => { const s = scene("answer", "#e9ecef", "#ced4da"), st = xWhole
     el("path", {d: "M-24 -10 L10 -26 L28 6", stroke: "#f6b73c", "stroke-width": 6, fill: "none", "stroke-linecap": "round"}, g); g.l = xT(g, 0, 110, n, 50, "#fff"); return g; });
   s.run = t => { const a = (w, f) => xW("answer", w, f), t0 = SC.answer.t0, tB = a("last", .2) - .1, tC = a("different", .3) - .1, tD = a("gold", .85) - .2;
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, xIn(t, tC, tD)); xVis(s.D, t >= tD);
-    popAt(s.paint, 810, 220, t, t0 - .1, 1); op(s.strike, 0);   /* house rule: a ✗ card has no strikeout line */ tf(s.shA, `translate(560 ${620}) scale(${Math.max(0, pop(t, t0 + .4))})`);
+    popAt(s.paint, 810, 220, t, t0 - .65, 1);   /* FIX: no near-empty frame at the cut */ op(s.strike, 0);   /* house rule: a ✗ card has no strikeout line */ tf(s.shA, `translate(560 ${620}) scale(${Math.max(0, pop(t, t0 - .45))})`);
     tf(s.star, `translate(1060 600) scale(${Math.max(0, pop(t, t0 + .9))})`); s.star.glow(FW.red, ramp(t, t0 + 1.1, t0 + 1.6)); popAt(s.chem, 1060, 830, t, t0 + 1.1, .8);
     popAt(s.qB, 810, 470, t, tB + .1, .95);
     eCam(s.camC, t, [[tC, 450, 600, 1.4], [a("barium", .5), 450, 600, 1.4], [a("copper", .4), 810, 560, 1], [tD, 810, 520, .96]]);

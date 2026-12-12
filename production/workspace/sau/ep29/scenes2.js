@@ -176,7 +176,7 @@ S.think = (() => { const s = scene("think", "#3a0ca3", "#7209b7"), st = xWhole(s
   s.ans = chip(s.C, "Answer next time!", "#f72585", {fs: 60});
   s.run = t => { const a = (w, f) => xW("think", w, f), t0 = SC.think.t0, tB = a("after", .3) - .15, tC = a("where", .62) - .15;
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, t >= tC);
-    popAt(s.title, 810, 120, t, t0 - .2); tf(s.sun, `translate(260 380) scale(${Math.max(0, pop(t, t0 + .2))})`); tf(s.beam, "translate(260 380)"); const kbm = ease(ramp(t, a("sunlight", .3), a("sunlight", .3) + .8)); op(s.beam, kbm * (.62 + .08 * Math.sin(t * 2.3) + .04 * Math.sin(t * 5.1)));
+    popAt(s.title, 810, 120, t, t0 - .6); tf(s.sun, `translate(260 380) scale(${Math.max(0, pop(t, t0 - .45))})`);   /* FIX: no empty frame at the cut */ tf(s.beam, "translate(260 380)"); const kbm = ease(ramp(t, a("sunlight", .3), a("sunlight", .3) + .8)); op(s.beam, kbm * (.62 + .08 * Math.sin(t * 2.3) + .04 * Math.sin(t * 5.1)));
     s.shim.forEach((e, i) => { tf(e, "translate(260 380)"); set(e, "stroke-dashoffset", (-(t * 160 + i * 90)).toFixed(1)); op(e, kbm * (.35 + .15 * Math.sin(t * 3 + i * 2))); });   /* the beam shimmers: soft light moving out along it */
     popAt(s.white, 1100, 640, t, a("white", .4));
     eCam(s.camB, t, [[tB, 810, 600, 1.15], [a("red", .5), 810, 520, 1], [tC, 810, 500, .98]]); popAt(s.rain, 810, 830, t, tB + .2);
