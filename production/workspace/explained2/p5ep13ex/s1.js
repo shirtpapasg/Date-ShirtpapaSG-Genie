@@ -48,7 +48,7 @@ const OS13 = [700, 850, 1.55];
 function openFirst(t) { const [x, y, k] = OS13;
   return washCU(960, 360, 1.5, 5) + counterFG(y - 20 * k + 20 * k, k) + TF(x, y, k, sink513(t, { run: 1, swirl: 1, foam: .6 }))
     + stageCast("basil", 1500, y - 18 * k, 500, t, { flip: true, look: -2, poses: [[0, "sit"]], held: heldBrush513({ scrub: true }) }); }
-const hookBig = (t) => slamV2("DOES A RUNNING TAP", 110, 80, "#fff", clamp((t + .25) / .3), 760) + slamV2("REALLY MATTER?", 226, 90, P.sun, clamp((t + .15) / .3), 760);
+const hookBig = (t) => slamV2("DOES A RUNNING TAP", 136, 80, "#fff", clamp((t + .25) / .3), 760) + slamV2("REALLY MATTER?", 252, 90, P.sun, clamp((t + .15) / .3), 760);   /* lowered to clear the channel badge */
 const hookWords = () => T(800, 1030, "DOES A RUNNING TAP REALLY MATTER?", 46, P.sun, { ls: 2, x: `stroke="${P.ink}" stroke-width="12" stroke-linejoin="round" paint-order="stroke"` });
 const SH_OPEN = () => [
   /* 1 INSERT, THE COLD OPEN'S FIRST FRAME (0:00): the basin big, the tap running full (GUSH!); Basil brushing; the big words */

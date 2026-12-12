@@ -51,7 +51,7 @@ const OS14 = 1000;
 function openFirst(t) { return deskCU(980, 600, 2.0, 6, { t, rose: 0, cel: 0 }) + `<rect width="1920" height="1080" fill="#FFF6E8" opacity=".12"/>` + deskStrip(OS14)
     + TF(700, OS14, 1.05, roseCups514(t, {})) + TF(1110, OS14, .9, celeryGlass514(t, { col: "red", tint: ["red", 1] }))
     + stageCast("pip", 1560, OS14 + 4, 520, t, { flip: true, look: -2, poses: [[0, "pointing"], [LA("o001") - .15, "sit"]] }); }
-const hookBig = (t) => slamV2("HOW DOES WATER CLIMB", 110, 80, "#fff", clamp((t + .25) / .3), 700) + slamV2("A CELERY STALK?", 226, 90, P.sun, clamp((t + .15) / .3), 700);
+const hookBig = (t) => slamV2("HOW DOES WATER CLIMB", 110, 80, "#fff", clamp((t + .25) / .3), 960) + slamV2("A CELERY STALK?", 226, 90, P.sun, clamp((t + .15) / .3), 960);   /* centred so the title clears the channel badge */
 const hookWords = () => T(960, 80, "HOW DOES WATER CLIMB A CELERY STALK?", 46, P.sun, { ls: 2, x: `stroke="${P.ink}" stroke-width="12" stroke-linejoin="round" paint-order="stroke"` });
 const SH_OPEN = () => [
   /* 1 INSERT, THE COLD OPEN'S FIRST FRAME (0:00): the rose in its blue and red cups, the celery glass; Pip on the desk; the big words; PLOP! */

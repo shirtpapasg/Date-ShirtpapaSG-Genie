@@ -275,11 +275,11 @@ const jarShoot514 = (t, o = {}) => TF(0, -24, 1, shoot514(t, { n: o.n, ph: o.ph 
 function jar514(t, o = {}) { const H = 400, y0 = -20, per = (H - 40) / 100, ly = (ml) => y0 - ml * per, ml = o.ml === undefined ? 100 : o.ml;
   let s = `<ellipse cx="0" cy="4" rx="110" ry="12" fill="${INK514}" opacity=".16"/>`;
   s += `<path d="M-90 ${n2(ly(ml))} V-8 Q-90 0 -82 0 H82 Q90 0 90 -8 V${n2(ly(ml))}Z" fill="#7FC4F0" opacity=".8"/><ellipse cx="0" cy="${n2(ly(ml))}" rx="90" ry="10" fill="#A8DAF6"/>`;
+  if (o.oil) s += `<path d="M-90 ${n2(ly(ml) - 12)} H90 V${n2(ly(ml) + 2)} H-90Z" fill="#F2C94C" opacity=".95"/><ellipse cx="0" cy="${n2(ly(ml) - 12)}" rx="90" ry="9" fill="#F8DE7E"/>`;   /* audit: a layer of oil on top stops evaporation (the fair test); drawn under the glass and scale so the 100 mark stays readable */
   s += `<path d="M-96 ${-H - 20} V-10 Q-96 0 -86 0 H86 Q96 0 96 -10 V${-H - 20}" fill="url(#e514Jar)" stroke="#6E98BA" stroke-width="6"/><ellipse cx="0" cy="${-H - 20}" rx="96" ry="12" fill="none" stroke="#6E98BA" stroke-width="5"/>`;
   for (let m = 10; m <= 100; m += 10) { const y = ly(m); s += `<path d="M44 ${n2(y)} H${m % 20 ? 70 : 86}" stroke="#2F5F88" stroke-width="4"/>` + (m % 20 ? "" : T(36, n2(y + 9), String(m), 24, "#2F5F88", { a: "end", w: 700 })); }
-  s += T(0, -H - 40, "ML", 26, "#2F5F88", { w: 700 });
+  s += T(114, n2(ly(100) + 9), "ML", 24, "#2F5F88", { a: "start", w: 700 });   /* beside the 100 mark, clear of the stem */
   if (o.from) s += `<path d="M-100 ${n2(ly(100))} H100" stroke="${INK514}" stroke-width="4" stroke-dasharray="12 8"/>`;
-  if (o.oil) s += `<path d="M-90 ${n2(ly(ml) - 12)} H90 V${n2(ly(ml) + 2)} H-90Z" fill="#F2C94C" opacity=".95"/><ellipse cx="0" cy="${n2(ly(ml) - 12)}" rx="90" ry="9" fill="#F8DE7E"/>`;   /* audit: a layer of oil on top stops evaporation (the fair test) */
   if (o.trace) s += hiTrace514(`M-104 ${n2(ly(100))} V${n2(ly(ml))} H104 V${n2(ly(100))}Z`, clamp(o.trace), 8);
   return s; }
 // the three runs and the AVERAGE row (origin its top-left; 900 x 420): columns FEW LEAVES | MANY LEAVES (ml taken in); o.rows (0..3), o.avg 0..1
