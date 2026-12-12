@@ -57,7 +57,7 @@
   [
    "j3",
    "surge",
-   "MONSOON SURGE · EXTRA",
+   "MONSOON SURGE",
    "#3a86ff"
   ],
   [
@@ -69,7 +69,7 @@
   [
    "sci1",
    "monsoon",
-   "MONSOON · EXTRA",
+   "MONSOON",
    "#7b2cbf"
   ],
   [
@@ -489,7 +489,8 @@
    "id": "j9",
    "scene": "povDrain",
    "soft": true,
-   "text": "Whoosh! A drain carries you to Pelton Canal, then down the Kallang River, all the way to Marina Reservoir.",
+   "text": "A drain carries you to Pelton Canal, then down the Kallang River, all the way to Marina Reservoir.",
+   "pad_to": 8.098,
    "sfx": [
     [
      "rush@-6",
@@ -505,7 +506,7 @@
     ],
     [
      "whoosh",
-     "whoosh"
+     0.05
     ],
     [
      "ping",

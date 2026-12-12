@@ -59,7 +59,7 @@ S.coldOpen = (() => { const s = scene("coldOpen", NIGHT1, NIGHT2), st = xWhole(s
     // Basil's close-up: he leaps up with his spade (two swings, then down)
     const sg = xSeg("basil1"), v = sg && xIn(t, sg.t0 - .3, sg.t1 + .3); xVis(s.cuB, v);
     if (v) { const u = t - sg.t0, hop = 60 * Math.abs(Math.sin(clamp(u / 1.3) * Math.PI * 2)), sw = 26 * Math.sin(u * 7) * (1 - ramp(u, 1.6, 2.2));
-      xShow(s.cuB.b, SHORT ? 600 : 620, (SHORT ? 1060 : 1000) - hop, SHORT ? 560 : 600, "sit", t);
+      xShow(s.cuB.b, SHORT ? 600 : 620, (SHORT ? 1060 : 1000) - hop, SHORT ? 560 : 600, xGest("basil", "basil1", t, ["surprised", "cheer"], {pre: .25, post: .8}), t);   /* 12 Dec: surprised, then a cheer */
       tf(s.spade, `translate(${(SHORT ? 600 : 620) + 260} ${(SHORT ? 1060 : 1000) - 300 - hop}) rotate(${-20 + sw})`); tf(s.bucket, `translate(${(SHORT ? 600 : 620) - 330} ${SHORT ? 1060 : 1000})`); } };
   return s; })();
 
@@ -72,10 +72,10 @@ S.answer = (() => { const s = scene("answer", NIGHT1, NIGHT2), st = xWhole(s);
   s.A = el("g", {}, st); cBg(s.A, "#0c1a44", "#3a0ca3"); k22Stars(s.A, 160, 44, -200, -100, 2000, 1200); s.skA = k22Streak(s.A);
   s.qA = xCard(s.A, "❓ LAST TIME'S QUESTION", "#7b2cbf", 1180, 300); xT(s.qA, 0, 70, "Is a shooting star really a star?", 66, INK, {class: ""}); s.noA = xRubber(s.A, "NO!", "#e63946", 130);
   s.B = el("g", {}, st); cBg(s.B, "#03071e", "#1b263b"); s.fieldB = k22Stars(s.B, 260, 52, -200, -100, 2000, 1200, 1.2);
-  s.sun = el("g", {}, s.B); el("circle", {r: 360, fill: "#ffba08", opacity: .45, filter: "url(#blur)"}, s.sun); el("circle", {r: 250, fill: xGrad([[0, "#fff3b0"], [.6, "#ffd60a"], [1, "#f77f00"]], "radialGradient", {cx: .45, cy: .4, r: .7}), stroke: "#e85d04", "stroke-width": 10}, s.sun);
+  s.sun = el("g", {}, s.B); g19Sun(s.sun, 250);   /* 12 Dec: the kit Sun (granulation, limb darkening, spots, prominences) */
   s.rSun = xRows(s.B, "the Sun", "a star", INK, "#e85d04"); s.far = g19Label(s.B, "⭐ each star: a sun, far, far away", "#3a0ca3", 42);
   s.C = el("g", {}, st); cBg(s.C, "#3c096c", "#9d4edd"); k22Stars(s.C, 120, 53, -200, -100, 2000, 1200);
-  s.sunC = el("g", {}, s.C); el("circle", {r: 230, fill: "#ffba08", opacity: .45, filter: "url(#blur)"}, s.sunC); el("circle", {r: 160, fill: xGrad([[0, "#fff3b0"], [.6, "#ffd60a"], [1, "#f77f00"]], "radialGradient", {cx: .45, cy: .4, r: .7}), stroke: "#e85d04", "stroke-width": 8}, s.sunC);
+  s.sunC = el("g", {}, s.C); g19Sun(s.sunC, 160);
   s.skC = k22Streak(s.C); s.gC = k22Grain(s.C, 16, 4); s.rows = [xRows(s.C, "the Sun", "a star", INK, "#e85d04"), xRows(s.C, "a shooting star", "space dust", INK, "#7b2cbf")];
   s.D = el("g", {}, st); s.bD = k22Beach(s.D, {matX: 810}); s.bud = ["pip", "basil"].map(w => xBud(s.D, w)); s.spD = el("g", {}, s.D);
   el("rect", xA({x: -10, y: -190, width: 20, height: 180, rx: 8, fill: "#bc6c25", "stroke-width": 5}), s.spD); el("path", xA({d: "M-46 -10 H46 L34 80 Q0 112 -34 80 Z", fill: "#e63946", "stroke-width": 6}), s.spD);
@@ -84,11 +84,11 @@ S.answer = (() => { const s = scene("answer", NIGHT1, NIGHT2), st = xWhole(s);
   s.run = t => { const a = (w, f) => xW("answer", w, f), t0 = SC.answer.t0, tB = a("real", .25) - .1, tC = a("shooting#2", .5) - .1, tD = a("sorry", .9) - .1;
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, xIn(t, tC, tD)); xVis(s.D, t >= tD);
     k22StreakRun(s.skA, t, t0 + .2, 1.1, 1500, 60, 900, 260, 380, 6, 1.2); popAt(s.qA, 810, 450, t, a("is", .1) - .1, .95); xStampRun(s.noA, 1250, 700, t, a("no", .2), -10);
-    const kz = ease(ramp(t, a("far", .6), a("far#2", .65) + .6)); tf(s.sun, `translate(${lerp(560, 300, kz)} ${lerp(470, 470, kz)}) scale(${lerp(1, .55, kz) * Math.max(0, pop(t, tB + .05, .5))})`);
+    const kz = ease(ramp(t, a("far", .6), a("far#2", .65) + .6)); tf(s.sun, `translate(${lerp(560, 300, kz)} ${lerp(470, 470, kz)}) scale(${lerp(1, .55, kz) * Math.max(0, pop(t, tB - .2, .5))})`);   /* 12 Dec: already growing at the cut (no blank sky) */
     tf(s.fieldB, `translate(810 480) scale(${lerp(1.6, 1, kz)}) translate(-810 -480)`); popAt(s.rSun, lerp(1180, 300, kz), lerp(470, 820, kz), t, a("giant", .4));
     popAt(s.far, 1080, 160, t, a("far", .6) + .2);
-    tf(s.sunC, "translate(380 400)"); s.skC.set(1290, 430, 160, 620, 12, ramp(t, tC, tC + .3)); tf(s.gC, `translate(1290 430) scale(${ramp(t, tC + .2, tC + .5)})`);
-    popAt(s.rows[0], 380, 780, t, tC + .1); popAt(s.rows[1], 1180, 780, t, a("dust", .7));
+    tf(s.sunC, "translate(380 320)"); s.skC.set(1290, 430, 160, 620, 12, ramp(t, tC, tC + .3)); tf(s.gC, `translate(1290 430) scale(${ramp(t, tC + .2, tC + .5)})`);
+    popAt(s.rows[0], 380, 630, t, tC + .1); popAt(s.rows[1], 1180, 630, t, a("dust", .7));   /* 12 Dec: above the METEOR key-word box */
     s.bD.run(t); const low = ramp(t, tD + .3, tD + 1.2); xShow(s.bud[0], 560, 940, 330, "sit", t); xShow(s.bud[1], 960, 940, 360, low > .5 ? "oops" : "sit", t, {flip: true});
     tf(s.spD, `translate(${1130} ${lerp(640, 900, low)}) rotate(${lerp(-20, 80, low)})`); popAt(s.nD, 810, 140, t, a("nothing", .95));
     popAt(s.last, 810, 70, t, t0 - .2); op(s.last, on(t, t0 - .2, tB, .2)); };
@@ -103,7 +103,7 @@ S.answer = (() => { const s = scene("answer", NIGHT1, NIGHT2), st = xWhole(s);
 S.beach = (() => { const s = scene("beach", NIGHT1, NIGHT2), st = xWhole(s);
   s.cu = xCU(st, "momo", "#0c1a44", "#3b2f5c", d => { k22Stars(d, 120, 18, 600, -300, 1400, 1000); });
   s.sk = k22Streak(s.cu.dec);
-  s.run = t => { xCUrun(s.cu, "momo1", t); const sg = xSeg("momo1"); if (sg) k22StreakRun(s.sk, t, sg.t0 + .1, 1.0, 1650, 120, 1050, 420, 380, 6, 1.2); xVis(s.cu, true); };
+  s.run = t => { xCUrun(s.cu, "momo1", t, {pose: ["surprised", "cheer"], pre: .2, post: .8}); const sg = xSeg("momo1"); if (sg) k22StreakRun(s.sk, t, sg.t0 + .1, 1.0, 1650, 120, 1050, 420, 380, 6, 1.2); xVis(s.cu, true); };
   return s; })();
 
 /* ======================================================================================================================
@@ -118,8 +118,8 @@ S.energy = (() => { const s = scene("energy", "#caf0f8", "#ade8f4"), st = xWhole
   s.rows = [["moving dust", "kinetic energy", "#3a86ff", "moving"], ["hot air", "heat energy", "#e85d04", "heat"], ["glowing streak", "light energy", "#f4a261", "light"]].map(([a, b, c, w]) => { const g = xRows(s.A, a, b, INK, c, 50, 44); g.w = w; return g; });
   s.arr = [0, 1].map(() => { const g = el("g", {}, s.A); el("path", xA({d: "M-40 -18 H10 V-40 L50 0 L10 40 V18 H-40 Z", fill: "#ffd60a", "stroke-width": 6}), g); return g; });
   s.run = t => { const a = (w, f) => xW("e1", w, f), t0 = SC.energy.t0; popAt(s.title, 810, 90, t, t0 + .05);
-    const X = [260, 810, 1360]; s.rows.forEach((g, i) => { const tw = a(g.w, .4 + i * .2); popAt(s.pics[i], X[i], 330, t, tw - .25); popAt(g, X[i], 640, t, tw - .1); });
-    s.arr.forEach((g, i) => popAt(g, (X[i] + X[i + 1]) / 2, 600, t, a(s.rows[i + 1].w, .6) - .3)); };
+    const X = [260, 810, 1360]; s.rows.forEach((g, i) => { const tw = i ? a(g.w, .4 + i * .2) : Math.min(a(g.w, .4), t0 + .45); popAt(s.pics[i], X[i], 260, t, tw - .25); popAt(g, X[i], 500, t, tw - .1); });
+    s.arr.forEach((g, i) => popAt(g, (X[i] + X[i + 1]) / 2, 460, t, a(s.rows[i + 1].w, .6) - .3)); };   /* 12 Dec: no blank board; clear of the key-word boxes */
   return s; })();
 
 /* ======================================================================================================================
@@ -131,7 +131,7 @@ S.energy = (() => { const s = scene("energy", "#caf0f8", "#ade8f4"), st = xWhole
 S.news = (() => { const s = scene("news", NIGHT1, NIGHT2), st = xWhole(s);
   s.A = el("g", {}, st); cBg(s.A, "#03071e", "#240046"); k22Stars(s.A, 220, 71, -200, -100, 2000, 1200); seed = 9; s.skA = [0, 1, 2, 3, 4, 5].map(() => k22Streak(s.A)); s.calA = k22Cal(s.A);
   s.evA = chip(s.A, "📅 EVERY DECEMBER", "#e63946", {fs: 52}); s.nmA = chip(s.A, "✨ THE GEMINID METEOR SHOWER", "#7b2cbf", {fs: 52});
-  s.B = el("g", {}, st); cBg(s.B, "#02010f", "#10002b"); k22Stars(s.B, 200, 72, -200, -100, 2000, 1200); s.gem = k22Gemini(s.B, 30, 700, 470); s.mB = [];
+  s.B = el("g", {}, st); cBg(s.B, "#02010f", "#10002b"); k22Stars(s.B, 200, 72, -200, -100, 2000, 1200); s.gem = k22Gemini(s.B, 30, 700, 470); s.gem.lines.setAttribute("pathLength", "1"); s.mB = [];
   const R = k22GemXY("radiant", 30, 700, 470); s.R = R; for (let i = 0; i < 9; i++) { const an = -2.6 + i * .72, g = el("g", {}, s.B); g.an = an; g.sk = k22Streak(g);
     g.d = el("path", {d: `M${R[0] + Math.cos(an) * 90} ${R[1] + Math.sin(an) * 90} L${R[0] + Math.cos(an) * 700} ${R[1] + Math.sin(an) * 700}`, stroke: "#ffd60a", "stroke-width": 4, "stroke-dasharray": "14 14", opacity: .5}, g); s.mB.push(g); }
   s.lB = [g19Label(s.B, "Castor", INK, 36), g19Label(s.B, "Pollux", INK, 36)]; s.gemL = chip(s.B, "♊ GEMINI", "#3a86ff", {fs: 56});
@@ -155,16 +155,18 @@ S.news = (() => { const s = scene("news", NIGHT1, NIGHT2), st = xWhole(s);
     s.skA.forEach((g, i) => { const st0 = tA + .2 + i * .55, x0 = 300 + i * 260; k22StreakRun(g, t, st0, .7, x0 + 260, -20 + (i % 2) * 60, x0 - 120, 260 + (i % 3) * 50, 300, 6, .9); });
     tf(s.calA, `translate(1250 560) rotate(5) scale(${.6 * Math.max(0, pop(t, tA + .1))})`); popAt(s.evA, 640, 860, t, a("every", .02)); popAt(s.nmA, 810, 120, t, a("geminid", .15));
     // B: Gemini and the radiant: streaks seem to spread from it
-    popAt(s.gemL, 1350, 140, t, a("gemini", .4)); const sp = ramp(t, a("seem", .3), a("seem", .3) + .5);
-    s.mB.forEach((g, i) => { op(g.d, .55 * ramp(t, a("seem", .3) + i * .08, a("seem", .3) + .3 + i * .08)); const st0 = tB + .3 + i * .6, an = g.an;
+    popAt(s.gemL, 1100, 140, t, a("gemini", .4));
+    set(s.gem.lines, "stroke-dasharray", `${ease(ramp(t, tB + .1, tB + 2.2)).toFixed(3)} 1`); Object.values(s.gem.st).forEach((e, i) => op(e, .62 + .38 * Math.sin(t * (2.2 + (i % 4) * .6) + i * 1.7)));   /* 12 Dec: twinkle; the stick figure drawn line by line */ const sp = ramp(t, a("seem", .3), a("seem", .3) + .5);
+    s.mB.forEach((g, i) => { op(g.d, .55 * ramp(t, a("seem", .3) + i * .08, a("seem", .3) + .3 + i * .08)); let st0 = tB + .3 + i * .6; const an = g.an; if (t > st0 + 5.4) st0 += 5.4 * Math.floor((t - st0) / 5.4);   /* they keep coming */
       k22StreakRun(g.sk, t, st0, .6, s.R[0] + Math.cos(an) * 150, s.R[1] + Math.sin(an) * 150, s.R[0] + Math.cos(an) * 560, s.R[1] + Math.sin(an) * 560, 260, 6, .8); });
     const pc = s.gem.P("castor"), pp = s.gem.P("pollux"); popAt(s.lB[0], pc[0] + 20, pc[1] - 50, t, a("gemini", .4) + .3); popAt(s.lB[1], pp[0] - 40, pp[1] + 80, t, a("gemini", .4) + .45);
     // C: a comet and an asteroid
-    tf(s.comet, `translate(380 380) scale(${Math.max(0, pop(t, a("comets", .5) - .1))})`); tf(s.ast, `translate(1240 380) rotate(${(t - tC) * 6}) scale(${Math.max(0, pop(t, a("asteroid", .6) - .1))})`);
+    tf(s.comet, `translate(${380 - 14 * (t - tC)} ${380 + 5 * (t - tC)}) scale(${Math.max(0, pop(t, tC - .1))})`); op(s.comet.childNodes[0], .7 + .3 * Math.sin(t * 7)); op(s.comet.childNodes[1], .78 + .22 * Math.sin(t * 11 + 1));
+    tf(s.ast, `translate(${1240 + 6 * (t - tC)} ${380 + 8 * Math.sin(t * .9)}) rotate(${(t - tC) * 30}) scale(${Math.max(0, pop(t, a("asteroid", .6) - .1))})`);   /* 12 Dec: drift, flicker, tumble */
     popAt(s.rC[0], 380, 720, t, a("comets", .5)); popAt(s.rC[1], 1240, 720, t, a("asteroid", .6));
     // D: the American Meteor Society
     s.skD.forEach((g, i) => { const st0 = tD + .1 + i * .5, x0 = 100 + (i * 233) % 1500; k22StreakRun(g, t, st0, .6, x0 + 240, 40 + (i % 3) * 300, x0 - 60, 160 + (i % 3) * 300, 240, 5, .8); });
-    popAt(s.ams, 810, 480, t, tD + .15, .95); popAt(s.tro, 1300, 230, t, a("strongest", .9));
+    popAt(s.ams, 810, 480, t, tD + .15, .95 + .05 * ease(ramp(t, tD + .6, tE)));   /* a gentle push */ popAt(s.tro, 1300, 230, t, a("strongest", .9));
     // E: the calendar: the nights of the 13th and 14th
     popAt(s.cal, 810, 520, t, tE + .05, .9); s.cal.ringRun(s.r13, t, b("thirteenth", .4)); s.cal.ringRun(s.r14, t, b("fourteenth", .5)); popAt(s.pk, 810, 120, t, b("fourteenth", .5) + .3);
     // F: the thin crescent sinks into the sea before midnight; then a dark sky

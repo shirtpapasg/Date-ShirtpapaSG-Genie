@@ -44,7 +44,7 @@ S.povTrail = (() => { const s = scene("povTrail", "#0b0630", "#24124f"), st = xW
   s.B = el("g", {}, st); p22Space(s.B, "#120a33", "#3a2a6e"); k22Stars(s.B, 160, 52, -700, -900, 3300, 3000);
   s.rock = el("g", {}, s.B); k22Rock(s.rock, 420, 9); s.chunk = el("g", {}, s.B); k22Grain(s.chunk, 46, 21); s.dustB = el("g", {}, s.B); seed = 33;
   for (let i = 0; i < 40; i++) { const e = el("circle", {r: 3 + rnd() * 6, fill: "#bdb7cf", opacity: .7}, s.dustB); e.a = rnd() * 6.28; e.v = .3 + rnd(); }
-  s.card = chip(st, "ASTEROID 3200 PHAETHON · more than 3 miles (5 km) wide", "#1b1b3a", {fs: SHORT ? 50 : 42}); s.C = el("g", {}, st); xBg(s.C, xGrad([[0, "#5a189a"], [1, "#9d4edd"]])); k22Stars(s.C, 80, 54, -700, -900, 3300, 3000); s.rockC = el("g", {transform: "translate(470 500) scale(.62)"}, s.C); k22Rock(s.rockC, 420, 9);
+  s.card = chip(st, "ASTEROID 3200 PHAETHON · more than 5 km (3 miles) wide", "#1b1b3a", {fs: SHORT ? 50 : 42}); s.C = el("g", {}, st); xBg(s.C, xGrad([[0, "#5a189a"], [1, "#9d4edd"]])); k22Stars(s.C, 80, 54, -700, -900, 3300, 3000); s.rockC = el("g", {transform: "translate(470 500) scale(.62)"}, s.C); k22Rock(s.rockC, 420, 9);
   s.q = cQ(s.C, 420); s.qc = chip(s.C, "🔬 Scientists are still finding out", "#3c096c", {fs: 48});
   s.D = el("g", {}, st); p22Space(s.D, "#060a24", "#1b2a5c"); k22Stars(s.D, 160, 53, -700, -900, 3300, 3000); s.cam = el("g", {}, s.D); s.orb = k22Orbits(s.cam, 380, 470, 480, {n: 900, spread: 28});
   s.lab = [["the Sun", "#ffd166"], ["Mercury's path", "#ced4da"], ["Earth's path", "#4cc9f0"], ["Phaethon's path", "#ffd166"]].map(([n, c]) => g19Label(s.D, n, INK, 34, c));
@@ -107,7 +107,7 @@ S.povApproach = (() => { const s = scene("povApproach", "#03071e", "#14213d"), s
   s.B = el("g", {}, st); xBg(s.B, "#48cae4"); s.Bm = el("g", {transform: SHORT ? "translate(810 470) scale(.8) translate(-777 -520)" : ""}, s.B); g19Map(s.Bm, M, {land: "#95d5b2", sea: "#48cae4"}); s.dash = el("path", {fill: "none", stroke: "#e85d04", "stroke-width": 16, "stroke-linecap": "round", "stroke-dasharray": "2 28"}, s.Bm);
   s.gB = el("g", {}, s.Bm); k22Grain(s.gB, 22, 4); el("circle", {r: 46, fill: "#ffd60a", opacity: .5, filter: "url(#blur)"}, s.gB);
   s.tm = el("g", {}, s.B); el("rect", xA({x: -150, y: -70, width: 300, height: 140, rx: 30, fill: "#fffaf0", "stroke-width": 7}), s.tm); s.tmT = xT(s.tm, 0, 26, "0.0 s", 76, "#e85d04", {class: ""});
-  s.km = g19Label(s.Bm, "↔ about 49 km", INK, 44); s.lT = g19Label(s.Bm, "Tuas", INK, 34); s.lE = g19Label(s.Bm, "east tip", INK, 34);
+  s.km = g19Label(s.Bm, "↔ about 49 km", INK, 60); s.lT = g19Label(s.Bm, "Tuas", INK, 34); s.lE = g19Label(s.Bm, "east tip", INK, 34);
   s.run = t => { const a = (w, f) => xW("j5", w, f), sg = xSeg("j5"), t0 = SC.povApproach.t0, tB = a("that's", .5) - .1;
     xVis(s.A, t < tB); xVis(s.B, t >= tB);
     const k = ease(ramp(t, t0, tB)); tf(s.limb, `translate(810 ${lerp(3880, 3330, k)})`); set(s.air, "stroke-width", lerp(40, 120, k));
@@ -135,7 +135,7 @@ S.povEntry = (() => { const s = scene("povEntry", "#0d1b4a", "#1d3e7a"), st = xW
   s.rubs = [-1, 1].map(k => el("path", {d: `M70 ${k * 95} Q-40 ${k * 150} -380 ${k * 150}`, stroke: "#ffd166", "stroke-width": 12, fill: "none", opacity: 0, "stroke-linecap": "round", "stroke-dasharray": "44 30"}, s.rig));
   s.vA = p22Vig(s.A, xYou, .4); s.tag = p22Tag(st);
   s.row = el("g", {}, st); s.items = [["squashed air", "#3a86ff", "squashed"], ["hot air", "#e85d04", "heats"], ["glowing air", "#f4a261", "glows"]].map(([n, c, w]) => { const g = chip(s.row, n, c, {fs: 40}); g.w = w; return g; });
-  s.arr = [0, 1].map(() => p22Arrow(s.row));
+  s.arr = [0, 1].map(() => { const o = el("g", {}, s.row); const ar = p22Arrow(o); if (SHORT) tf(ar, "rotate(90)"); return o; });
   s.run = t => { const t0 = SC.povEntry.t0, b = (w, f) => xW("j7", w, f), tq = b("squashed", .45) - .1, tg = b("glows", .9);
     const kz = ease(ramp(t, tq, tq + 1.4)), ro = 6 * ease(ramp(t, b("rubs", .5), b("rubs", .5) + 1.5)); tf(s.cam, `translate(810 470) rotate(${-ro}) scale(${lerp(.8, 1.45, kz)})`);
     s.flow.forEach(o => { const q = (t * 1.8 + o.p) % 1; tf(o.e, `translate(${1300 - 2600 * q} ${o.y})`); op(o.e, .7 * Math.sin(q * Math.PI)); });
@@ -144,7 +144,8 @@ S.povEntry = (() => { const s = scene("povEntry", "#0d1b4a", "#1d3e7a"), st = xW
     s.rubs.forEach((e, i) => { op(e, .8 * ramp(t, b("rubs", .5) - .1, b("rubs", .5) + .3)); set(e, "stroke-dashoffset", t * 260); });
     tf(s.grain, `translate(${2 * Math.sin(t * 40)} ${2 * Math.cos(t * 37)})`); op(s.vA, 1 - .6 * hot);
     p22TagRun(s.tag, t, t0 + .2, tq);
-    const X = SHORT ? [-380, 0, 380] : [-430, 0, 430]; tf(s.row, `translate(810 ${SHORT ? 1080 : 80}) scale(${SHORT ? 1.15 : 1})`); s.items.forEach((g, i) => popAt(g, X[i], 0, t, b(g.w, .45 + .2 * i) - .05)); s.arr.forEach((g, i) => popAt(g, (X[i] + X[i + 1]) / 2, 0, t, b(s.items[i + 1].w, .5) - .2, .8)); if (window.THUMB) op(s.row, 0); };
+    const X = SHORT ? [0, 0, 0] : [-430, 0, 430], Y = SHORT ? [-170, 0, 170] : [0, 0, 0]; tf(s.row, `translate(810 ${SHORT ? 980 : 80}) scale(${SHORT ? 1.2 : 1})`);   /* 12 Dec: a Short stacks the row (portrait) */
+    s.items.forEach((g, i) => popAt(g, X[i], Y[i], t, b(g.w, .45 + .2 * i) - .05)); s.arr.forEach((g, i) => popAt(g, (X[i] + X[i + 1]) / 2, (Y[i] + Y[i + 1]) / 2, t, b(s.items[i + 1].w, .5) - .2, .8)); if (window.THUMB) op(s.row, 0); };
   return s; })();
 
 /* ======================================================================================================================
@@ -184,16 +185,16 @@ S.povStreak = (() => { const s = scene("povStreak", "#03071e", "#1b263b"), st = 
   s.rowA = xRows(s.A, "the streak", "glowing hot air", INK, "#e85d04", 56, 46); s.big = chip(s.A, "🔍 MUCH BIGGER THAN YOU", "#7b2cbf", {fs: 42});
   s.B = el("g", {}, st); xBg(s.B, xGrad([[0, "#0d1b3d"], [.5, "#2a4d8f"], [.85, "#5fa8d3"], [1, "#bde0fe"]])); k22Stars(s.B, 90, 102, -700, -900, 3300, 900);
   s.band = el("rect", {x: -700, y: GY - 120 * PX, width: 3300, height: 40 * PX, fill: "#ffd166", opacity: .14}, s.B);
-  [0, 20, 40, 60, 80, 100, 120].forEach(h => { el("path", {d: `M-120 ${GY - h * PX} H-60`, stroke: "#e0fbfc", "stroke-width": 4}, s.B); xT(s.B, -20, GY - h * PX + 12, `${h} km`, 32, "#fff", {"text-anchor": "start"}); });
+  [0, 20, 40, 60, 80, 100, 120].forEach(h => { el("path", {d: `M-120 ${GY - h * PX} H-60`, stroke: "#e0fbfc", "stroke-width": 4}, s.B); xT(s.B, -20, GY - h * PX + (h ? 12 : -12), `${h} km`, 32, "#fff", {"text-anchor": "start"}); });   /* 12 Dec: "0 km" above the ground */
   el("rect", {x: -700, y: GY, width: 3300, height: 1200, fill: "#2d6a4f"}, s.B); el("path", {d: `M-700 ${GY} H2600`, stroke: INK, "stroke-width": 6}, s.B);
-  dBlocks(s.B, GY, {list: [[700, 30, 40], [740, 24, 60], [770, 30, 34], [810, 26, 52]]});
+  dBlocks(s.B, GY, {list: [[700, 30, 3], [740, 24, 4], [770, 30, 3], [810, 26, 4]]});   /* 12 Dec: the city to scale: a thin strip (tall buildings are well under 1 km) */
   s.skB = k22Streak(s.B); s.jet = el("g", {}, s.B); k22Jet(s.jet); s.jetL = g19Label(s.B, "a jet: about 11 km up", INK, 34, "#e0fbfc"); s.skL = g19Label(s.B, "the streak: about 100 km up", INK, 36, "#ffd166");
-  s.card = p22Card(st, "80-120 km up · 50-75 miles"); s.sc = chip(s.B, "📏 DRAWN TO SCALE", "#2d6a4f", {fs: 34});
+  s.card = p22Card(st, "80-120 km up · 50-75 miles"); s.sc = chip(s.B, "📏 HEIGHTS DRAWN TO SCALE", "#2d6a4f", {fs: 34});
   s.run = t => { const t0 = SC.povStreak.t0, a = (w, f) => xW("j10", w, f), tB = a("about", .62) - .1;
     xVis(s.A, t < tB); xVis(s.B, t >= tB);
     const kA = ease(ramp(t, t0, tB)); tf(s.camA, `translate(${810 + 60 * kA} ${480 - 30 * kA}) scale(${1.25 - .3 * kA}) translate(-810 -480)`);
     s.sk.set(860, 430, 154, 1500, 40, 1); tf(s.mag, `translate(860 430) scale(${Math.max(0, pop(t, a("isn't", .2) - .1))})`); tf(s.mgL, "translate(-80 -60)");
-    popAt(s.rowA, 400, 760, t, a("air", .55)); popAt(s.big, 1000, 760, t, a("bigger", .8));
+    popAt(s.rowA, 400, 760, t, a("air", .55)); popAt(s.big, SHORT ? 810 : 1000, SHORT ? 880 : 760, t, a("bigger", .8));
     // B: to scale
     const yS = GY - 100 * PX, fe = SC.povStreak.t1; k22StreakRun(s.skB, t, tB + .1, 4.5, 1500, yS - 40, 600, yS + 25, 600, 14, 1.2);
     if (t > a("completely", .8) - .3) { op(s.skB, 1 - ramp(t, a("completely", .8) - .3, a("completely", .8) + .9)); }
@@ -213,3 +214,6 @@ S.povGrow = (() => { const s = scene("povGrow", NIGHT1, NIGHT2), st = xWhole(s);
     s.beach.run(t); k22StreakRun(s.sk, t, t0 + D * .45, 1.0, 1450, 60, 850, 300, 420, 8, 1.0);
     cFamilyRun(s.fam, t, {point: t0 + D * .5, look: true, H: 210 * Math.max(.02, ease(ramp(u, .42, .75)))}); pCard(s.card, t, t0 + D * .5, SC.povGrow.t1 + .6, 150); };
   return s; })();
+
+/* 12 Dec: a Short whose question wraps to three lines: the "TheOneApp, Explored" pill moves up so it no longer sits on the heading */
+if (SHORT && document.getElementById("tag")) KF.add(document.getElementById("tag"), () => { if (CFG.headLines && CFG.headLines.length > 2) document.getElementById("tag").setAttribute("transform", `translate(${W / 2 - 250} -18)`); });

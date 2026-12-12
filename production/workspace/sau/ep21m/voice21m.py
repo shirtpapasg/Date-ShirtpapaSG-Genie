@@ -74,10 +74,12 @@ KB = _KB()
 MOUTH = {}
 for s in spec['segments']:
     if s.get('silent'): continue
-    who = s.get('who', 'heart'); f = f"{out}/{s['id']}.wav"; meta = f"{out}/{s['id']}.txt"; key = who + '|' + str(s.get('soft')) + '|' + s['text']
+    who = s.get('who', 'heart'); f = f"{out}/{s['id']}.wav"; meta = f"{out}/{s['id']}.txt"; key = who + '|' + str(s.get('soft')) + '|' + s['text'] + ('|pad%s' % s['pad_to'] if s.get('pad_to') else '')
     if os.path.exists(f) and os.path.exists(meta) and open(meta).read() == key: x, _ = sf.read(f)
     else:
         x = heart(s) if who == 'heart' else buddy(who, s['text'])
+        if s.get('pad_to'):   # 12 Dec: a line that lost its sound word keeps its old length: silence first, where the word was (the sfx plays there)
+            x = np.concatenate([np.zeros(max(0, int(round(s['pad_to'] * SR)) - len(x))), x])
         sf.write(f, x.astype(np.float32), SR, subtype='PCM_16'); open(meta, 'w').write(key)
     if who != 'heart': MOUTH[s['id']] = {'who': who, 'm': mouth(x)}
     if s['id'] == 'nyk': MOUTH['nyk'] = {'who': 'all', 'm': mouth(x)}     # EP17-EP24: the buddies join in on "Now you know!"

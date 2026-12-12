@@ -163,7 +163,7 @@ function k22Hanle(p) { const g = el("g", {}, p);
 /* ---------- a frozen lake from the side: snowy banks, a layer of ice on top, water below, a fish swimming */
 function k22Lake(p) { const g = el("g", {}, p);
   el("rect", {x: -900, y: -1700, width: 3600, height: 2300, fill: xGrad([[0, "#a9d6e5"], [1, "#e0fbfc"]])}, g);
-  [[-150, 1], [1500, .9]].forEach(([x, k]) => { const tr = el("g", {transform: `translate(${x} 400) scale(${k})`}, g);
+  [[-150, 1], [1400, .75]].forEach(([x, k]) => { const tr = el("g", {transform: `translate(${x} 400) scale(${k})`}, g);   /* 12 Dec: the right tree clear of the shelf */
     el("rect", {x: -12, y: -40, width: 24, height: 60, fill: "#6f4e37"}, tr); [0, 1, 2].forEach(i => el("path", xA({d: `M${-110 + i * 20} ${-30 - i * 90} L0 ${-160 - i * 90} L${110 - i * 20} ${-30 - i * 90} Z`, fill: "#2d6a4f", "stroke-width": 5}), tr)); });
   el("path", xA({d: "M-900 400 H180 Q230 400 260 440 L330 900 H1290 L1360 440 Q1390 400 1440 400 H2700 V2400 H-900 Z", fill: "#f8f9fa", "stroke-width": 7}), g);   // the snowy banks and the lake bed shape
   g.water = el("path", {d: "M262 470 H1358 L1290 900 H330 Z", fill: xGrad([[0, "#48cae4"], [1, "#023e8a"]])}, g);
@@ -176,7 +176,7 @@ function k22Lake(p) { const g = el("g", {}, p);
 /* ---------- a kitchen (the pupil's flat), copied from ep20/kit20.js e20Kitchen (EP20's own drawing, unchanged) */
 function k22Kitchen(p) { const g = el("g", {}, p); xBg(g, xGrad([[0, "#fdf0d5"], [1, "#f6d7a7"]]));
   for (let r = 0; r < 6; r++) for (let c = 0; c < 22; c++) el("rect", {x: -150 + c * 90, y: 420 + r * 50, width: 86, height: 46, fill: "#fff", opacity: .55}, g);
-  const w = el("g", {transform: "translate(1260 220)"}, g); el("rect", xA({x: -260, y: -180, width: 520, height: 330, rx: 8, fill: "#fff", "stroke-width": 8}), w);
+  const w = el("g", {transform: "translate(1080 230)"}, g);   /* 12 Dec: left of the KEY WORDS shelf */ el("rect", xA({x: -260, y: -180, width: 520, height: 330, rx: 8, fill: "#fff", "stroke-width": 8}), w);
   const c = xClip(w, ["rect", {x: -246, y: -166, width: 492, height: 302}]); xBg(c, xGrad([[0, "#8ecae6"], [1, "#e0fbfc"]]));
   [[-200, -60, 160, 320], [10, -120, 180, 380]].forEach(([x, y, bw, bh]) => { el("rect", {x, y, width: bw, height: bh, fill: "#f1faee", stroke: "#adb5bd", "stroke-width": 3}, c); for (let r = 0; r < 8; r++) el("rect", {x: x + 10, y: y + 14 + r * 34, width: bw - 20, height: 14, fill: "#a8dadc"}, c); });
   el("path", {d: "M0 -166 V136", stroke: "#fff", "stroke-width": 10}, w);

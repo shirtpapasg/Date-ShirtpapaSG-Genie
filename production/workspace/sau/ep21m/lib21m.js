@@ -76,7 +76,15 @@ function xShow(g, x, y, h, pose, t, o = {}) { const w = g.who; let name;
 function xCU(st, who, bg1, bg2, decor) { const g = el("g", {opacity: 0}, st.parentNode || st); xBg(g, xGrad([[0, bg1], [1, bg2]]));
   g.dec = el("g", {}, el("g", {transform: SHORT ? "translate(600 170) scale(.8) translate(-1220 -400)" : ""}, g)); if (decor) decor(g.dec); g.b = xBud(g, who); g.who = who; return g; }
 function xCUrun(g, segId, t, o = {}) { const sg = xSeg(segId); const v = sg && xIn(t, sg.t0 - .3, sg.t1 + .3); xVis(g, v);
-  if (v) xShow(g.b, SHORT ? 600 : (o.x || 560), SHORT ? 1060 : 1000, SHORT ? 560 : (o.h || 600), "sit", t, {flip: o.flip}); return v; }
+  if (v) xShow(g.b, SHORT ? 600 : (o.x || 560), SHORT ? 1060 : 1000, SHORT ? 560 : (o.h || 600), o.pose ? xGest(g.who, segId, t, o.pose, o) : "sit", t, {flip: o.flip}); return v; }
+/* 12 Dec: a line's own pose (the quality report's per-line poses) shown where the mouth is still: in the line's pauses of 0.5 s or more and
+   from its last word on (o.post seconds after the line; o.pre before it). While the buddy talks the lip-synced sitting picture stays. */
+function xGest(who, segId, t, pose, o = {}) { const sg = xSeg(segId), M = (window.MOUTH || {})[segId]; if (!sg) return "sit";
+  if (Array.isArray(pose)) pose = pose[t < (sg.t0 + sg.t1) / 2 ? 0 : 1];   /* [first half, second half] e.g. surprised, then pointing */
+  if (t < sg.t0) return o.pre && t >= sg.t0 - o.pre ? pose : "sit"; if (t > sg.t1 + (o.post === undefined ? .3 : o.post)) return "sit"; if (!M) return "sit";
+  const n = M.m.length, i = Math.floor((t - sg.t0) * 30); let last = -1; for (let k = n - 1; k >= 0; k--) if (M.m[k] > 0) { last = k; break; }
+  if (i > last + 3) return pose; if (M.m[i] > 0) return "sit"; let a = i, b = i; while (a > 0 && !(M.m[a - 1] > 0)) a--; while (b < n - 1 && !(M.m[b + 1] > 0)) b++;
+  return b - a >= 15 && i >= a + 3 && i <= b - 4 && a > 0 ? pose : "sit"; }
 function xKidN(p) { const K = xKid(p); tf(K.legN, "translate(16 -120)"); tf(K.legF, "translate(-14 -120)"); tf(K.armF, "translate(-6 -300) rotate(8)"); tf(K.armN, "translate(10 -300) rotate(-8)"); return K; }
 function xBodyLife(K, t) { tf(K.body, `translate(0 ${-3 * Math.max(0, Math.sin(t * 2.4))}) scale(1 ${1 + .008 * Math.sin(t * 2.4)})`);
   const bl = (t % 3.3) < .12; tf(K.eyes, `translate(0 ${bl ? -404 * .85 : 0}) scale(1 ${bl ? .15 : 1})`); }
@@ -228,7 +236,14 @@ function g19YouRun(g, t, state, o = {}) { const k = o.k || 1, x = o.x === undefi
   tf(g, `translate(${x} ${y}) rotate(${o.rot || 0}) scale(${k})`); op(g, o.op === undefined ? 1 : o.op);
   const lv = {vapour: 0, drop: 0, ice: 0, hail: 0}; if (Array.isArray(state)) { lv[state[0] === "rain" ? "drop" : state[0]] += 1 - state[2]; lv[state[1] === "rain" ? "drop" : state[1]] += state[2]; } else lv[state === "rain" ? "drop" : state] = 1;
   op(g.vap, lv.vapour); op(g.drop, lv.drop); op(g.ice, lv.ice); op(g.hail, lv.hail); set(g.vap, "stroke-dashoffset", -t * 20);
-  [-.5, -.18, .14].forEach((f, i) => { const bx = f * g.RX, by = -g.RY * Math.sqrt(1 - f * f); xShow(g.buds[i], bx, by + 12, (o.h || 190), "back", t, {bob: 2.5, op: o.budOp === undefined ? 1 : o.budOp}); }); }
+  /* 12 Dec (teacher: the buddies never change pose on the ride): they lean into the wind (o.lean, degrees) and sway, and on the journey's
+     big moments (window.YOU_REACT, set in pov.js: [segment, word or seconds, length, pose]) they turn round to react, one after another */
+  const R = g19YouReact(t);
+  [-.5, -.18, .14].forEach((f, i) => { const bx = f * g.RX, by = -g.RY * Math.sqrt(1 - f * f), P = R && t >= R[0] + i * .14 && t < R[1] + i * .1 ? R[2] : "back";
+    xShow(g.buds[i], bx, by + 12, (o.h || 190), P, t, {bob: 2.5, op: o.budOp === undefined ? 1 : o.budOp, rot: -(o.rot || 0) * .8 + (o.lean || 0) + 2.5 * Math.sin(t * .9 + i * 1.9)}); }); }
+function g19YouReact(t) { for (const [id, at, d, pose] of (window.YOU_REACT || [])) { const sg = xSeg(id); if (!sg) continue;
+    const a = typeof at === "string" ? (TL.cues[id] && TL.cues[id][at] !== undefined ? TL.cues[id][at] : null) : sg.t0 + at; if (a === null) continue;
+    if (t >= a - .05 && t < a + d + .4) return [a, a + d, pose]; } return null; }
 
 /* ---------- a thermometer (a red line in a tube; g.at(v) with v in degrees C from -40 to +40); label beside it */
 function g19Thermo(p, h = 360) { const g = el("g", {}, p);

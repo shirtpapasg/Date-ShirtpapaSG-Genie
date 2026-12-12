@@ -140,7 +140,10 @@ function vBarrage(p, o = {}) { const g = nG(p); xBg(g, xGrad(o.sky || [[0, "#a9b
   g.res = el("rect", {x: -700, y: 500, width: 1420, height: 1000, fill: xGrad([[0, "#48cae4"], [1, "#0077b6"]])}, g);
   g.sea = el("rect", {x: 880, y: 560, width: 2000, height: 1000, fill: xGrad([[0, "#2a9dc4"], [1, "#023e8a"]])}, g);
   g.seaW = el("path", {fill: "none", stroke: "#fff", "stroke-width": 6, opacity: .7}, g); g.resW = el("path", {fill: "none", stroke: "#fff", "stroke-width": 5, opacity: .6}, g);
-  g.dam = nG(g); el("path", xA({d: "M690 540 L700 820 H930 L910 540 Z", fill: "#ced4da", "stroke-width": 7}), g.dam); el("rect", {x: 700, y: 820, width: 230, height: 700, fill: "#adb5bd"}, g.dam);
+  [1010, 1170].forEach(x => el("rect", xA({x: x - 12, y: 515, width: 24, height: 1000, fill: "#adb5bd", "stroke-width": 5}), g));   /* 12 Dec: the pump house stands on legs, not on the water */
+  g.dam = nG(g); el("path", xA({d: "M685 540 L685 1120 H1010 L925 540 Z", fill: "#ced4da", "stroke-width": 7}), g.dam);   /* 12 Dec: a solid dam wall (straight face to the reservoir, sloping face to the sea) between two water levels */
+  [760, 840].forEach(x => el("path", {d: `M${x} 600 V1100`, stroke: "#adb5bd", "stroke-width": 4}, g.dam)); xT(g.dam, 810, 720, "DAM", 46, "#6c757d", {class: ""});
+  el("rect", {x: 685, y: 1110, width: 325, height: 500, fill: "#adb5bd"}, g.dam);
   el("rect", xA({x: 650, y: 380, width: 330, height: 60, rx: 10, fill: "#e9ecef"}), g.dam); [690, 935].forEach(x => el("rect", xA({x: x - 18, y: 430, width: 36, height: 120, fill: "#dee2e6"}), g.dam));   // the bridge deck on piers
   g.gate = nG(g, {transform: "translate(892 540)"}); el("rect", xA({x: -16, y: -110, width: 32, height: 112, rx: 8, fill: "#6c757d"}), g.gate); el("circle", xA({r: 14, fill: "#495057", "stroke-width": 5}), g.gate);
   g.spill = el("path", {fill: "#90e0ef", stroke: "#48cae4", "stroke-width": 4, opacity: .9}, g);

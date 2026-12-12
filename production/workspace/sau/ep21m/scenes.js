@@ -80,13 +80,13 @@ S.answer = (() => { const s = scene("answer", "#3a0ca3", "#7209b7"), st = xWhole
   s.C = nG(st); s.camC = nG(s.C); eBg(s.camC, "#caffbf", "#9bf6ff"); s.list = xCard(s.camC, "YOU CAN CHECK", "#2d6a4f", 1200, 620);
   s.rows = ["Who made it?", "Where's the evidence?", "Does a fair test agree?"].map((n, i) => { const g = nG(s.list.b); el("rect", xA({x: -500, y: -48, width: 96, height: 96, rx: 18, fill: "#fff", "stroke-width": 6}), g);
     g.tk = xTick(g, 30); tf(g.tk, "translate(-452 0)"); xT(g, 40, 22, n, 64, INK, {class: ""}); tf(g, `translate(0 ${-110 + i * 150})`); return g; });
-  s.run = t => { const a = (w, f) => xW("last", w, f), t0 = SC.answer.t0, tB = a("no", .3) - .1, tC = a("check", .6) - .1;
+  s.run = t => { const a = (w, f) => xW("last", w, f), t0 = SC.answer.t0, tB = a("no", .3) - .1, tC = a("check", .6) - .1, tL = tC - .15;
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, t >= tC);
     eCam(s.camA, t, [[t0, 810, 480, 1], [a("following", .5), 810, 480, 1], [tB, 860, 500, 1.1]]); popAt(s.qA, 810, 300, t, t0 + .1, .95);
     tf(s.ph, `translate(810 ${760}) scale(${.55 * Math.max(0, pop(t, a("following", .5)))}) rotate(${4 * Math.sin(t * 3)})`);
     s.bud.forEach((b, i) => { const k = Math.max(0, pop(t, tB + .1 + i * .3)); xShow(b, 290 + i * 520, 560, 330 * k + .01, ["arms_crossed", "pointing", "thinking"][i], t); });
     s.cards.forEach((g, i) => popAt(g, 290 + i * 520, 690, t, tB + .3 + i * .3, .9)); popAt(s.yours, 810, 110, t, a("answer", .5));
-    eCam(s.camC, t, [[tC, 810, 480, 1.08], [tC + 4, 810, 470, 1]]); popAt(s.list, 810, 480, t, tC + .1, .95);
+    eCam(s.camC, t, [[tC, 810, 480, 1.08], [tC + 4, 810, 470, 1]]); popAt(s.list, 810, 480, t, tL, .95);
     s.rows.forEach((g, i) => { const x = a(["who", "where's", "fair"][i], .55 + i * .15); op(g.tk, ramp(t, x, x + .15)); tf(g.tk, `translate(-452 0) scale(${Math.max(0, pop(t, x))})`); }); };
   return s; })();
 
@@ -109,10 +109,10 @@ S.voidDeck = (() => { const s = scene("voidDeck", "#9aa8b8", "#d7dee5"), st = xW
   s.run = t => { const t0 = SC.voidDeck.t0; s.vd.run(t, {sl: .6, sp: 1.25});
     eCam(s.camA, t, [[t0, 810, 480, 1], [t0 + 8, 760, 520, 1.1]]);
     tf(s.kid, "translate(1020 880) scale(.8)"); xBodyLife(s.kid, t); s.bud.forEach((b, i) => xShow(b, [260, 480, 700][i], 900, 330, "sit", t));
-    if (xCUrun(s.cuM, "momo1", t)) { const a = (w, f) => xW("momo1", w, f); s.rM.run(t, .7, 1.3); eQRun(s.qM, 200, -170, t, a("why", .2)); op(s.arM, ramp(t, a("northeast", .5), a("northeast", .5) + .2)); popAt(s.lM, 0, 330, t, a("northeast", .55)); }
-    if (xCUrun(s.cuB, "basil1", t)) { const a = (w, f) => xW("basil1", w, f); popAt(s.mkB, 1220, 300, t, a("monsoon", .3), .95);
+    if (xCUrun(s.cuM, "momo1", t, {pose: "thinking", post: .8})) { const a = (w, f) => xW("momo1", w, f); s.rM.run(t, .7, 1.3); eQRun(s.qM, 200, -170, t, a("why", .2)); op(s.arM, ramp(t, a("northeast", .5), a("northeast", .5) + .2)); popAt(s.lM, 0, 330, t, a("northeast", .55)); }
+    if (xCUrun(s.cuB, "basil1", t, {pose: "arms_crossed", post: .8})) { const a = (w, f) => xW("basil1", w, f); popAt(s.mkB, 1220, 300, t, a("monsoon", .3), .95);
       s.drB.forEach((d, i) => { const u = ((t * .9 + i / 5) % 1); tf(d, `translate(${960 + i * 130} ${520 + u * 380})`); op(d, ramp(t, a("rain", .8), a("rain", .8) + .2) * Math.sin(u * Math.PI)); }); }
-    if (xCUrun(s.cuP, "pip1", t)) { const a = (w, f) => xW("pip1", w, f); popAt(s.calG, 1220, 380, t, a("end", .3)); s.wdP.forEach((e, i) => { const u = ((t * .8 + i / 3) % 1); tf(e, `translate(${-330 + u * 300} ${-150 + i * 150})`); op(e, ramp(t, a("windy", .8), a("windy", .8) + .2) * Math.sin(u * Math.PI)); }); } };
+    if (xCUrun(s.cuP, "pip1", t, {pose: "pointing", post: .8})) { const a = (w, f) => xW("pip1", w, f); popAt(s.calG, 1220, 380, t, a("end", .3)); s.wdP.forEach((e, i) => { const u = ((t * .8 + i / 3) % 1); tf(e, `translate(${-330 + u * 300} ${-150 + i * 150})`); op(e, ramp(t, a("windy", .8), a("windy", .8) + .2) * Math.sin(u * Math.PI)); }); } };
   return s; })();
 
 /* ======================================================================================================================
@@ -134,9 +134,9 @@ S.monsoonMap = (() => { const s = scene("monsoonMap", "#caffbf", "#9bf6ff"), st 
   s.pan = [0, 1].map(i => { const g = nG(s.B); el("rect", xA({x: -340, y: -220, width: 680, height: 440, rx: 30, fill: "#fff", "stroke-width": 7}), g); const c = xClip(g, ["rect", {x: -336, y: -216, width: 672, height: 432, rx: 28}]);
     xBg(c, xGrad([[0, "#bde0fe"], [1, "#e0fbfc"]])); if (i) { el("rect", {x: -400, y: 20, width: 800, height: 300, fill: xGrad([[0, "#48cae4"], [1, "#0077b6"]])}, c); el("path", {d: "M-400 20 Q-200 6 0 20 T400 20", fill: "none", stroke: "#fff", "stroke-width": 6}, c); }
     else { el("path", {d: "M-400 40 Q-150 0 60 30 T400 20 V400 H-400 Z", fill: "#95d5b2", stroke: INK, "stroke-width": 5}, c); el("path", xA({d: "M120 30 L200 -90 L280 30 Z", fill: "#adb5bd", "stroke-width": 5}), c); }
-    emo(c, -220, -130, 110, "☀️"); g.th = g19Thermo(g, 260); tf(g.th, "translate(250 120) scale(.75)"); return g; });
+    emo(c, -220, -130, 110, "☀️"); g.th = g19Thermo(g, 260, {min: 15, max: 40, step: 5, zero: false});   /* 12 Dec: no "0 °C" label (it was cut off and meant nothing here) */ tf(g.th, "translate(250 120) scale(.75)"); return g; });
   s.rw = [["land", "sea", INK, 66], ["faster", "slower", "#e85d04", 60]].map(([x, y, c, f]) => [x, y].map(n => xT(s.B, 0, 0, n, f, c, {class: ""})));
-  s.rl = [xT(s.B, 0, 0, "thing:", 34, "#6c757d", {class: ""}), xT(s.B, 0, 0, "warms and cools:", 34, "#6c757d", {class: ""})];
+  s.rl = [xT(s.B, 0, 0, "", 34, "#6c757d", {class: ""}), xT(s.B, 0, 0, "warms and cools:", 38, "#6c757d", {class: ""})];   /* 12 Dec: the stray "thing:" header removed */
   s.C = nG(st); s.camC = nG(s.C); g19Map(s.camC, M, {main: "china", mainCol: "#d8f3dc", land: "#d8f3dc", sea: "#4ea8de"}); s.coldC = el("path", {d: M.china, fill: "#4361ee", opacity: 0}, s.camC);
   el("path", {d: `M-700 ${M.eqY} H2600`, stroke: "#fff", "stroke-width": 4, "stroke-dasharray": "16 14", opacity: .8}, s.camC); xT(s.camC, 1480, M.eqY - 14, "Equator", 32, "#fff");
   s.blob = nG(s.camC); seed = 17; s.bl = []; for (let i = 0; i < 9; i++) s.bl.push({e: el("ellipse", {rx: 150, ry: 90, fill: "#3a86ff", opacity: .3}, s.blob), k: i / 8, dx: (rnd() - .5) * 160});
@@ -147,7 +147,7 @@ S.monsoonMap = (() => { const s = scene("monsoonMap", "#caffbf", "#9bf6ff"), st 
   s.D = nG(st); s.camD = nG(s.D); eBg(s.camD, "#e0fbfc", "#a2d2ff"); s.mss = xCard(s.camD, "METEOROLOGICAL SERVICE SINGAPORE", "#0077b6", 1240, 300);
   xT(s.mss.b, 0, 10, "2 DEC 2026:", 50, "#6c757d", {class: ""}); xT(s.mss.b, 0, 90, "SEVERAL MONSOON SURGES MAY COME", 58, INK, {class: ""});
   s.bdg = [["💨", "strong winds"], ["🌡", "cool days"], ["🌧", "lots of rain"]].map(([e, n], i) => eBadge(s.camD, e, n, INK, 105, ["#bde0fe", "#caf0f8", "#a2d2ff"][i]));
-  s.th = g19Thermo(s.camD, 320); s.thL = eNote(s.camD, ["cooler lows of about 22 °C", "on rainy days"], "#4361ee", 40, true);
+  s.th = g19Thermo(s.camD, 320, {min: 15, max: 40, step: 5, zero: false, readout: true});   /* 12 Dec: the reading follows the column to 22 °C (a fixed "0 °C" stood beside "about 22 °C") */ s.thL = eNote(s.camD, ["cooler lows of about 22 °C", "on rainy days"], "#4361ee", 40, true);
   s.run = t => { const a1 = (w, f) => xW("sci1", w, f), a2 = (w, f) => xW("sci2", w, f), a3 = (w, f) => xW("sci3", w, f), t0 = SC.monsoonMap.t0, s2 = xSeg("sci2"), s3 = xSeg("sci3");
     const tB = a1("extra", .45) - .1, tC = s2 ? s2.t0 - .15 : 1e9, tD = s3 ? s3.t0 - .15 : 1e9;
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, xIn(t, tC, tD)); xVis(s.D, t >= tD);
@@ -159,7 +159,8 @@ S.monsoonMap = (() => { const s = scene("monsoonMap", "#caffbf", "#9bf6ff"), st 
     eCam(s.camA, t, [[t0, 810, 480, 1], [tch, 810, 480, 1], [tch + 1.4, 860, 520, 1.12]]);
     // B: EXTRA: land and sea
     popAt(s.ex, 810, 70, t, tB + .05); popAt(s.mv, 810, 175, t, a1("moving", .4)); s.wB.run(t, ramp(t, a1("moving", .4), a1("moving", .4) + .4), 1.2, 1);
-    s.pan.forEach((g, i) => { const tw = a1(i ? "sea" : "land", .5); popAt(g, 420 + i * 780, 470, t, tB + .3 + i * .25, 1.12); g.th.at(lerp(24, i ? 27 : 36, ease(ramp(t, tw, tw + 1.6)))); });
+    s.pan.forEach((g, i) => { const tw = a1(i ? "sea" : "land", .5); popAt(g, 420 + i * 780, 470, t, tB + .3 + i * .25, 1.12); const tWm = a1("warms", .55), tCo = a1("cools", .62), kW = ease(ramp(t, tWm, tWm + 1.2)), kC = ease(ramp(t, tCo, tCo + 1.2));
+      g.th.at(i ? 25 + 3 * kW - 2 * kC : 25 + 11 * kW - 15 * kC); });   /* 12 Dec: both warm on "warms" and cool on "cools": the land changes much more, both ways (only warming was shown) */
     const at = [[a1("land", .5), a1("sea", .6)], [a1("faster", .55), a1("sea", .7) + .3]];
     s.rw.forEach((R, r) => R.forEach((e, i) => { tf(e, `translate(${420 + i * 780} ${r ? 880 : 800}) scale(${Math.max(0, pop(t, at[r][i]))})`); op(e, ramp(t, at[r][i] - .05, at[r][i] + .1)); }));
     s.rl.forEach((e, r) => { tf(e, `translate(810 ${r ? 880 : 800})`); op(e, ramp(t, at[r][0], at[r][0] + .3)); });
@@ -169,13 +170,13 @@ S.monsoonMap = (() => { const s = scene("monsoonMap", "#caffbf", "#9bf6ff"), st 
     s.bl.forEach((b, i) => { const k = clamp(ks * 1.25 - b.k * .25), P = M.surge, f = k * (P.length - 1), j = Math.min(P.length - 2, Math.floor(f)), r = f - j;
       tf(b.e, `translate(${lerp(P[j][0], P[j + 1][0], r) + b.dx} ${lerp(P[j][1], P[j + 1][1], r)}) scale(${.4 + .8 * k})`); op(b.e, k > 0 ? .32 : 0); });
     s.arC.forEach((g, i) => g.grow(ramp(t, tsp + i * .3, tac + .8 + i * .3), t));
-    popAt(s.lCold, M.china_c[0], M.china_c[1] - 120, t, tco); tf(s.pin, `translate(${M.sg[0]} ${M.sg[1]}) scale(.8)`); popAt(s.lSg, M.sg[0] - 40, M.sg[1] + 66, t, tC + .3);
+    popAt(s.lCold, M.china_c[0], M.china_c[1] - 120, t, tco); op(s.lCold, ramp(t, tco - .05, tco + .1) * (1 - ramp(t, tsp + .2, tsp + .8)));   /* 12 Dec: fades as the camera follows the surge south (it ran off the top into the chip) */ tf(s.pin, `translate(${M.sg[0]} ${M.sg[1]}) scale(.8)`); popAt(s.lSg, M.sg[0] - 40, M.sg[1] + 66, t, tC + .3);
     eCam(s.camC, t, [[tC, M.china_c[0], M.china_c[1] + 120, 1.45], [tsp, M.china_c[0], M.china_c[1] + 150, 1.4], [teq, 800, 620, 1.05], [tD, 790, 600, 1]]);
     popAt(s.ne, 810, 80, t, tne); pCard(s.sw, t, tne + .9, tD + .5, 820);
     // D: the MSS card, the three badges, the thermometer
     eCam(s.camD, t, [[tD, 810, 480, 1], [tD + 6, 830, 500, 1.1]]); popAt(s.mss, 760, 260, t, tD + .1, .95);
     s.bdg.forEach((g, i) => popAt(g, 230 + i * 380, 640, t, a3(["strong", "cool", "rain"][i], .5 + i * .1))); tf(s.th, `translate(1370 ${740}) scale(${.9 * Math.max(0, pop(t, a3("cool", .6)))})`);
-    s.th.at(lerp(31, 22, ease(ramp(t, a3("cool", .6) + .2, a3("cool", .6) + 1.6)))); popAt(s.thL, 1370, 900, t, a3("cool", .6) + .3, .85); };
+    s.th.at(lerp(31, 22, ease(ramp(t, a3("cool", .6) + .2, a3("cool", .6) + 1.6)))); popAt(s.thL, 1080, 770, t, a3("cool", .6) + .3, .85);   /* 12 Dec: above the caption */ };
   return s; })();
 
 /* ======================================================================================================================
@@ -207,7 +208,7 @@ S.flood = (() => { const s = scene("flood", "#fdf0d5", "#f6d7a7"), st = xWhole(s
     // C: the roadside drain fills and spills onto the corner
     s.cor.flood(ramp(t, tC - .1, tC + 1.6), t); s.rainC.run(t, .3, 1.5, .9); eCam(s.camC, t, [[tC, 1000, 700, 1.3], [tD, 980, 650, 1.15]]); popAt(s.lC, 1000, 470, t, a("spills", .6) > tC ? a("spills", .6) : tC + .3);
     // D: the clock; the corner drains away again in the inset
-    popAt(s.clk, 470, 480, t, tD + .05); s.clk.at(60 * ease(ramp(t, tD + .4, tD + 2.6))); popAt(s.dc, 1180, 260, t, a("within", .6), .9);
+    popAt(s.clk, 470, 480, t, tD + .05); s.clk.at(60 * ease(ramp(t, tD + .4, tD + 2.6))); popAt(s.dc, 1040, 260, t, a("within", .6), .9);   /* 12 Dec: "(PUB)" clear of the KEY WORDS shelf */
     popAt(s.ins, 1180, 680, t, tD + .5, .95); s.corD.flood(1 - ease(ramp(t, tD + .6, tD + 2.8)), t); };
   return s; })();
 
@@ -223,12 +224,12 @@ S.flood = (() => { const s = scene("flood", "#fdf0d5", "#f6d7a7"), st = xWhole(s
 S.record = (() => { const s = scene("record", "#4ea8de", "#90e0ef"), st = xWhole(s), M = GEO21.SG;
   s.A = nG(st); s.camA = nG(s.A); s.mapA = g19Map(s.camA, M, {land: "#b7e4c7", sea: "#4ea8de"}); s.tintA = eTint(s.mapA, "#2f6f9f", "#3d86b8"); el("path", {d: M.tekong, fill: "#ffd166", stroke: INK, "stroke-width": 4}, s.camA); el("path", {d: M.lakes, fill: "#4ea8de", stroke: INK, "stroke-width": 2}, s.camA);
   s.lSg = xT(s.camA, 800, 560, "SINGAPORE", 60, "#2d6a4f", {class: ""}); s.pin = g19Pin(s.camA, "#e63946", 1); s.lTk = g19Label(s.camA, "Pulau Tekong", INK, 40); s.rainA = vRain(s.A, 60, 23, "#e0fbfc", 4);
-  s.cal = vCal(s.A, "JAN 2025", "🌧", "10 January", "#3a0ca3", 300); s.cardA = eNote(s.A, ["241.8 mm · PULAU TEKONG · 10 JAN 2025", "WETTEST JANUARY DAY ON RECORD (MSS)"], "#0077b6", 44);
+  s.cal = vCal(s.A, "JAN 2025", "🌧", "10 January", "#3a0ca3", 300); s.cardA = eNote(s.A, ["241.8 mm · PULAU TEKONG · 10 JAN 2025", "WETTEST JANUARY DAY ON RECORD (MSS)"], "#0077b6", SHORT ? 68 : 44);
   s.B = nG(st); s.camB = nG(s.B); eBg(s.camB, "#a9b6c5", "#dfe6ee"); el("rect", {x: -700, y: 860, width: 3300, height: 600, fill: GRASS}, s.camB); s.rainB = vRain(s.camB, 80, 29, "#fff", 5);
   s.gau = vGauge(s.camB, 30, 22, 250); s.rul = vRulerV(s.camB, 30, 22, {w: 100, fs: 30, col: "#ffd166"}); s.lRul = g19Label(s.camB, "a 30 cm ruler", INK, 40); s.big = xWord(s.camB, "24 cm!", "#ffd60a", 140);
   s.mark = el("path", {d: "M-20 0 H360", stroke: "#e63946", "stroke-width": 8, "stroke-dasharray": "18 12"}, s.camB);
   s.cuB = xCU(st, "basil", "#2ec4b6", "#cbf3f0", d => { s.exB = xT(d, 0, 108, "!", 300, "#ffd60a"); s.rB = vRain(nG(d, {transform: "translate(500 -300)"}), 40, 51, "#fff", 6); });
-  s.cuP = xCU(st, "pip", "#a8dadc", "#e0fbfc", d => { s.hand = eBadge(d, "✋", "", INK, 120); tf(s.hand, "translate(1220 170)"); s.stay = eNote(d, ["STAY AWAY FROM DRAINS,", "CANALS AND FLOODED ROADS"], "#d62828", 54, true); tf(s.stay, "translate(1220 500)"); });
+  s.cuP = xCU(st, "pip", "#a8dadc", "#e0fbfc", d => { s.hand = eBadge(d, "✋", "", INK, 120); tf(s.hand, "translate(1220 170)"); s.stay = eNote(d, ["STAY AWAY FROM DRAINS,", "CANALS AND FLOODED ROADS"], "#d62828", SHORT ? 64 : 54, true); tf(s.stay, "translate(1220 500)"); });
   s.C = nG(st); s.camC = nG(s.C); eBg(s.camC, "#a9b6c5", "#dfe6ee"); s.cnl = nG(s.camC); el("rect", {x: -700, y: 360, width: 3300, height: 80, fill: GRASS}, s.cnl);
   el("path", xA({d: "M-200 440 L300 900 H1320 L1820 440 Z", fill: CONC, "stroke-width": 7}), s.cnl); const cc = xClip(s.cnl, ["path", {d: "M-200 440 L300 900 H1320 L1820 440 Z"}]);
   s.cw = el("rect", {x: -300, y: 880, width: 2300, height: 600, fill: xGrad([[0, "#48cae4"], [1, "#0077b6"]])}, cc); s.cwl = el("path", {fill: "none", stroke: "#fff", "stroke-width": 6, opacity: .7}, cc);
@@ -239,7 +240,7 @@ S.record = (() => { const s = scene("record", "#4ea8de", "#90e0ef"), st = xWhole
   s.never = chip(s.C, "NEVER WALK THROUGH FLOOD WATER", "#d62828", {fs: 54}); s.tintS = eTint(s.C, "#fff3c4", "#ffe8a3");
   s.D = nG(st); s.camD = nG(s.D); eBg(s.camD, "#fdf0d5", "#f6d7a7"); s.win = nG(s.camD); el("rect", xA({x: -260, y: -220, width: 520, height: 440, rx: 20, fill: "#9aa8b8", "stroke-width": 10}), s.win);
   const wc = xClip(s.win, ["rect", {x: -255, y: -215, width: 510, height: 430, rx: 18}]); s.rainD = vRain(nG(wc, {transform: "translate(-810 -480)"}), 50, 37, "#fff", 5); el("path", {d: "M0 -220 V220 M-260 0 H260", stroke: INK, "stroke-width": 10}, s.win);
-  s.adD = vAdult(s.camD); el("rect", xA({x: 300, y: 760, width: 1100, height: 50, rx: 12, fill: "#bc6c25"}), s.camD); el("rect", {x: 340, y: 810, width: 1020, height: 300, fill: "#99582a", opacity: .5}, s.camD);
+  s.adD = vAdult(s.camD); el("rect", xA({x: 300, y: 760, width: 1100, height: 50, rx: 12, fill: "#bc6c25"}), s.camD); el("rect", xA({x: 340, y: 810, width: 1020, height: 300, fill: "#99582a"}), s.camD);   /* 12 Dec: a solid table front (the grown-up stands behind it) */
   s.kidD = xKidN(s.camD); s.phD = g19Phone(s.camD); emo(s.phD, 0, -40, 200, "🌧"); xT(s.phD, 0, 160, "ALERT", 60, "#e63946", {class: ""}); s.alert = eNote(s.camD, ["Flood alerts: myENV app", "PUB Flood Alerts on Telegram"], "#0077b6", 46, true);
   s.W = nG(st); eBg(s.W, "#240046", "#7b2cbf"); s.rays = el("g", {opacity: .14}, s.W); for (let i = 0; i < 16; i++) { const an = i * Math.PI / 8; el("path", {d: `M0 0 L${1900 * Math.cos(an)} ${1900 * Math.sin(an)} L${1900 * Math.cos(an + .14)} ${1900 * Math.sin(an + .14)} Z`, fill: "#fff"}, s.rays); }
   s.gW = vGauge(s.W, 30, 16, 190); s.bW = ["pip", "momo", "basil"].map(w => xBud(s.W, w)); s.cW = chip(s.W, "▶ TheOneApp, Explored · EP 21", "#f72585", {fs: 52});
@@ -248,7 +249,8 @@ S.record = (() => { const s = scene("record", "#4ea8de", "#90e0ef"), st = xWhole
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, xIn(t, tC, tD)); xVis(s.D, xIn(t, tD, tW)); xVis(s.W, t >= tW);
     // A: the map, the pin on Pulau Tekong, the card
     const tp = a("pulau", .55); s.rainA.run(t, .2, 1.3, .6); popAt(s.cal, 230, 250, t, a("january", .2), .8); op(s.cal, ramp(t, a("january", .2), a("january", .2) + .1) * (1 - ramp(t, tp, tp + .3)));
-    const tab = a("about", .6); op(s.tintA, ramp(t, a("wettest", .1), a("wettest", .1) + 1.2)); eCam(s.camA, t, [[t0, 900, 480, 1.05], [a("surge", .3), 900, 480, 1.05], [a("record", .4), 880, 490, 1.45], [tab - .2, 880, 490, 1.45], [tp + .3, M.tekongPt[0] - 160, M.tekongPt[1] + 130, 1.8]]);
+    const tab = a("about", .6); op(s.tintA, ramp(t, a("wettest", .1), a("wettest", .1) + 1.2)); const sx = SHORT ? 170 : 0;   /* 12 Dec: a Short frames Pulau Tekong from the start */
+    eCam(s.camA, t, [[t0, 900 + sx, 480, 1.05], [a("surge", .3), 900 + sx, 480, 1.05], [a("record", .4), 880 + sx, 490, 1.45], [tab - .2, 880 + sx, 490, 1.45], [tp + .3, M.tekongPt[0] - 160, M.tekongPt[1] + 130, 1.8]]);
     g19PinRun(s.pin, M.tekongPt[0], M.tekongPt[1], t, tp, .7); popAt(s.lTk, M.tekongPt[0] - 20, M.tekongPt[1] + 60, t, tp + .2, .6); op(s.lSg, 1 - ramp(t, tab, tab + .4));
     pCard(s.cardA, t, a("millimetres", .5), tB + .3, 820);
     // B: the gauge fills to 24 cm beside the ruler
@@ -256,18 +258,18 @@ S.record = (() => { const s = scene("record", "#4ea8de", "#90e0ef"), st = xWhole
     const kg = ease(ramp(t, tB + .2, tr)); s.gau.fill(24 * kg); tf(s.mark, `translate(530 ${850 - 24 * 22})`); op(s.mark, ramp(t, tr - .1, tr + .2));
     xWordRun(s.big, SHORT ? 1180 : 1320, 400, t, a("twenty-four", .6) < 1e8 ? a("twenty-four", .6) : tr - .6, 3.5, -6); eCam(s.camB, t, [[tB, 810, 520, 1.12], [tr, 800, 500, 1], [tC, 800, 500, 1]]);
     // the close-ups (Basil, then Pip)
-    if (xCUrun(s.cuB, "basil2", t)) { const sg = xSeg("basil2"); eQRun(s.exB, 1220, 420, t, sg.t0 + .1); s.rB.run(t, .2, 1.4); }
-    const pid = pId("pip2", "pip2s"); if (xCUrun(s.cuP, pid, t)) { const sg = xSeg(pid); popAt(s.hand, 1220, 170, t, sg.t0 + .05); popAt(s.stay, 1220, 500, t, xW(pid, "drains", .5) - .1, .85); }
+    if (xCUrun(s.cuB, "basil2", t, {pose: ["surprised", "pointing"], pre: .25, post: .8})) { const sg = xSeg("basil2"); eQRun(s.exB, 1220, 420, t, sg.t0 + .1); s.rB.run(t, .2, 1.4); }
+    const pid = pId("pip2", "pip2s"); if (xCUrun(s.cuP, pid, t, {pose: "arms_crossed", post: .8})) { const sg = xSeg(pid); popAt(s.hand, 1220, 170, t, sg.t0 + .05); popAt(s.stay, 1220, 500, t, xW(pid, "drains", .5) - .1, .85); }
     // C: the empty canal fills fast; then the sign
     const kc = ease(ramp(t, tC + .3, as("fast", .7) + .5)); set(s.cw, "y", lerp(880, 560, kc)); set(s.cwl, "d", `M-300 ${lerp(880, 560, kc) + 4} Q300 ${lerp(880, 560, kc) - 6 + 4 * Math.sin(t * 3)} 810 ${lerp(880, 560, kc) + 4} T1920 ${lerp(880, 560, kc) + 4}`);
     s.rainC.run(t, .25, 1.5, 1 - ramp(t, tCs, tCs + .3)); popAt(s.lCn, 810, 180, t, as("fill", .4)); xVis(s.cnl, t < tCs); op(s.lCn, ramp(t, as("fill", .4), as("fill", .4) + .1) * (t < tCs ? 1 : 0));
     eCam(s.camC, t, [[tC, 810, 560, 1.15], [tCs, 810, 520, 1]]); op(s.tintS, t >= tCs ? 1 : 0); popAt(s.sign, 810, 420, t, tCs + .1); popAt(s.never, 810, 820, t, as("walk", .7));
     // D: indoors, the grown-up and the pupil look at a phone; the alert card
-    tf(s.win, "translate(1480 300)"); s.rainD.run(t, .3, 1.3); tf(s.adD, "translate(1040 760) scale(-1.05 1.05)"); tf(s.kidD, "translate(700 1010) scale(.75)"); xBodyLife(s.kidD, t);
-    tf(s.phD, `translate(880 ${560}) scale(.4) rotate(${-8})`); eCam(s.camD, t, [[tD, 810, 480, 1], [tD + 5, 860, 520, 1.12]]); popAt(s.alert, 520, 200, t, as("check", .5), .9);
+    tf(s.win, "translate(1050 290)");   /* 12 Dec: clear of the KEY WORDS shelf */ s.rainD.run(t, .3, 1.3); tf(s.adD, "translate(1040 1000) scale(-1.05 1.05)"); tf(s.adD.arm, `translate(0 -210) rotate(${-78 + 3 * Math.sin(t * 1.3)})`);   /* 12 Dec: behind the table (he stood ON it), his arm up holding the phone */ tf(s.kidD, "translate(700 1010) scale(.75)"); xBodyLife(s.kidD, t);
+    tf(s.phD, `translate(${900 - 3 * Math.sin(t * 1.3)} ${640}) scale(.4) rotate(${-8})`);   /* 12 Dec: in the grown-up's hand, at the pupil's eye level (it floated) */ eCam(s.camD, t, [[tD, 810, 480, 1], [tD + 5, 860, 520, 1.12]]); popAt(s.alert, 520, 200, t, as("check", .5), .9);
     // W (Short 2): watch the full episode
     tf(s.rays, `translate(810 330) rotate(${t * 8})`); tf(s.gW, `translate(810 ${560}) scale(${Math.max(0, pop(t, tW))})`); s.gW.fill(24);
-    s.bW.forEach((b, i) => xShow(b, 330 + i * 480, 900, 300, ["thinking", "cheer", "surprised"][i], t, {flip: i === 2})); popAt(s.cW, 810, 1000, t, tW + .2); };
+    s.bW.forEach((b, i) => xShow(b, 330 + i * 480, 900 - 20 * Math.abs(Math.sin((t - tW) * 3.2 + i * 1.1)), 300, ["thinking", "cheer", "surprised"][i], t, {flip: i === 2}));   /* 12 Dec: a small bounce */ popAt(s.cW, 810, 1000, t, tW + .2); };
   return s; })();
 
 /* ======================================================================================================================
@@ -279,6 +281,6 @@ S.reservoir = (() => { const s = scene("reservoir", "#b0c4d8", "#e3eaf1"), st = 
   s.drop = wDrop(s.cam, 50); s.rain = vRain(st, 50, 43, "#fff", 4); s.lab = g19Label(s.cam, "Marina Reservoir", "#0077b6", 46);
   s.card = eNote(st, ["Rain from about two-thirds of", "Singapore's land is collected (PUB)"], "#0077b6", 48, true); s.tw = chip(st, "THE TWIST!", "#f72585", {fs: 56});
   s.run = t => { const a = (w, f) => xW("turn", w, f), t0 = SC.reservoir.t0; eCam(s.cam, t, [[t0, 700, 520, 1.2], [t0 + 6, 900, 500, 1]]); s.rip.run(t, .06, .5);
-    s.rain.run(t, .2, 1.3, .6 * (1 - ramp(t, t0, t0 + 3))); tf(s.drop, `translate(820 ${640 + 8 * Math.sin(t * 1.6)})`); popAt(s.lab, 820, 760, t, t0 + .3);
+    s.rain.run(t, .2, 1.3, .6 * (1 - ramp(t, t0, t0 + 3))); tf(s.drop, `translate(820 ${640 + 8 * Math.sin(t * 1.6)})`); popAt(s.lab, 820, 545, t, t0 + .3);   /* 12 Dec: above the drop (the PUB card covered it) */
     popAt(s.tw, 810, 90, t, a("twist", .5)); pCard(s.card, t, a("fills", .3), SC.reservoir.t1 + .5, 830); };
   return s; })();

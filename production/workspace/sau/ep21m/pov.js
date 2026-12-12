@@ -35,6 +35,9 @@ function pSpray(p, n = 30, sd = 7) { const g = nG(p); seed = sd; g.d = []; for (
 /* ======================================================================================================================
    1. povDive (j0, silent): OUTSIDE: the real map (Natural Earth): the South China Sea with Singapore at its southern end, big wind arrows
    from the northeast; the camera dives at the sea, the buddies shrink with us (back view) -> the Sparkle Warp -> SPLASH into the waves. */
+/* 12 Dec: the buddies' reactions on the ride (lib21m.js g19YouRun): [segment, word (or seconds after its start), seconds, pose] */
+window.YOU_REACT = [["j1", "wind", 1.3, "surprised"], ["j1", "gas", 1.3, "cheer"], ["j2", 0.4, 1.3, "surprised"], ["j3", "push", 1.4, "cheer"], ["j5", "cloud", 1.4, "cheer"],
+  ["j7", "fall", 1.5, "surprised"], ["j9", "drain", 1.3, "surprised"], ["j11", "stay", 1.8, "cheer"]];
 S.povDive = (() => { const s = scene("povDive", "#48cae4", "#90e0ef"), st = xWhole(s), M = GEO21.EA;
   s.A = nG(st); s.cam = nG(s.A); g19Map(s.cam, M, {main: "china", mainCol: "#c7f9cc", land: "#d8f3dc", sea: "#4ea8de"});
   s.sg = g19Pin(s.cam, "#e63946", .8); tf(s.sg, `translate(${M.sg[0]} ${M.sg[1]})`); s.lsg = g19Label(s.cam, "Singapore", INK, 34); tf(s.lsg, `translate(${M.sg[0] - 30} ${M.sg[1] + 60})`);
@@ -49,7 +52,7 @@ S.povDive = (() => { const s = scene("povDive", "#48cae4", "#90e0ef"), st = xWho
   s.run = t => { const t0 = SC.povDive.t0, D = SC.povDive.t1 - t0, u = (t - t0) / D;
     xVis(s.A, u < .45); xVis(s.B, xIn(u, .45, .78)); xVis(s.C, u >= .78);
     const e = ease(clamp((u - .02) / .43)), z = Math.exp(2.4 * e); tf(s.cam, `translate(810 480) scale(${z}) translate(${-lerp(810, 900, e)} ${-lerp(480, 560, e)})`);
-    s.arr.forEach((a, i) => { a.grow(ramp(u, -.2 + i * .05, .12 + i * .05), t); op(a, ramp(u, -.2 + i * .05, -.18 + i * .05) * (1 - ramp(e, .12, .3))); }); op(s.lscs, 1 - ramp(e, .15, .3)); op(s.lsg, 1 - ramp(e, .15, .3));
+    s.arr.forEach((a, i) => { a.grow(ramp(u, -.2 + i * .05, .12 + i * .05), t); op(a, ramp(u, -.2 + i * .05, -.18 + i * .05) * (1 - ramp(e, .12, .3))); }); op(s.lscs, 1 - ramp(e, .15, .3)); op(s.lsg, 1 - ramp(e, .15, .3)); op(s.sg, 1 - ramp(e, .2, .35));
     const kb = 1 - e; s.bb.forEach((b, i) => xShow(b, lerp(430 + i * 170, 900, e), lerp(1010, 640, e), 280 * kb + 4, "back", t, {op: kb > .05 ? 1 : 0}));
     const w = (u - .45) / .33; s.sh.forEach((g, i) => { const q = (w * 1.6 + i / 3) % 1; g.at(810, 480, q * 1300, (1 - q) * .9); });
     s.stars.forEach(o => { const q = (w * 1.4 + o.p) % 1, r = 60 + q * q * 1300; tf(o.e, `translate(${810 + Math.cos(o.a + w) * r} ${480 + Math.sin(o.a + w) * r}) rotate(${q * 360}) scale(${.4 + q * 1.8})`); op(o.e, Math.sin(q * Math.PI)); });
@@ -72,7 +75,7 @@ S.povSea = (() => { const s = scene("povSea", "#8d99ae", "#cbd5e1"), st = xWhole
     const c = xClip(g, ["rect", {x: -376, y: -296, width: 752, height: 592, rx: 28}]); xBg(c, xGrad([[0, "#cfe2f3"], [1, "#eef5fb"]]));
     el("rect", {x: -400, y: 60, width: 800, height: 300, fill: xGrad([[0, "#48cae4"], [1, "#0077b6"]])}, c); el("path", {d: "M-400 60 Q-200 48 0 60 T400 60", fill: "none", stroke: "#fff", "stroke-width": 6}, c);
     g.dots = []; seed = 40 + i; for (let j = 0; j < 14; j++) g.dots.push({e: el("circle", {r: 9, fill: "#90e0ef", stroke: "#023e8a", "stroke-width": 3}, c), x: -340 + rnd() * 680, p: rnd()});
-    g.wind = i ? pWind(c, 6, 55 + i, "#4361ee") : null; g.row1 = xT(g, 0, 380, i ? "wind" : "still air", 50, INK, {class: ""}); g.row2 = xT(g, 0, 450, i ? "faster" : "slower", 46, i ? "#e85d04" : "#6c757d", {class: ""}); return g; });
+    g.wind = i ? pWind(c, 6, 55 + i, "#4361ee") : null; g.row1 = xT(g, 0, SHORT ? 380 : -210, i ? "wind" : "still air", SHORT ? 84 : 54, INK, {class: ""}); g.row2 = xT(g, 0, SHORT ? 470 : -145, i ? "faster" : "slower", SHORT ? 78 : 50, i ? "#e85d04" : "#6c757d", {class: ""}); return g; });
   s.hdr = chip(s.B, "WIND: WATER EVAPORATES FASTER", "#e85d04", {fs: 46});
   s.C = nG(st); s.camC = nG(s.C); xBg(s.camC, xGrad([[0, "#8d9db4"], [.6, "#c3cedb"], [1, "#e3e9f0"]])); s.seaC = nG(s.camC); s.wavC = pWaves(s.seaC, 640);
   s.vapC = pVap(s.C, 14, 61, "#ffffff"); s.windC = pWind(s.C, 10, 37); s.meC = g19You(s.C); s.labC = g19Label(s.C, "water vapour (a gas, can't be seen)", "#118ab2", 44);
@@ -97,21 +100,23 @@ S.povSurge = (() => { const s = scene("povSurge", "#8d99ae", "#cbd5e1"), st = xW
   s.A = nG(st); xBg(s.A, xGrad([[0, "#6c7a8d"], [.4, "#a9b6c5"], [1, "#cfd8e2"]])); s.cl = nG(s.A); [[0, 150, 900], [900, 90, 1100], [1700, 160, 800]].forEach(([x, y, w], i) => tf(g19Base(s.cl, w, "#94a3b5", 8 + i), `translate(${x} ${y})`));
   s.wav = pWaves(s.A, 420, 14); s.spr = pSpray(s.A, 40, 9); s.wnd = pWind(s.A, 22, 33); s.me = g19You(s.A);
   s.B = nG(st); s.cam = nG(s.B); g19Map(s.cam, M, {main: "china", mainCol: "#c7f9cc", land: "#d8f3dc", sea: "#4ea8de"}); el("path", {d: `M-700 ${M.eqY} H2600`, stroke: "#fff", "stroke-width": 4, "stroke-dasharray": "16 14", opacity: .8}, s.cam);
-  xT(s.cam, 1500, M.eqY - 14, "Equator", 30, "#fff");
+  xT(s.cam, SHORT ? 1230 : 1500, M.eqY - 14, "Equator", 30, "#fff");
   s.cold = nG(s.cam); el("ellipse", {cx: M.china_c[0], cy: M.china_c[1], rx: 230, ry: 120, fill: "#4361ee", opacity: .28, filter: "url(#blur)"}, s.cold); emo(s.cold, M.china_c[0] - 60, M.china_c[1], 70, "❄️");
   s.fat = vFat(s.cam, M.surge, 52, "#90e0ef"); s.you = nG(s.cam); el("circle", {r: 24, fill: "none", stroke: xYou, "stroke-width": 9}, s.you); el("circle", {r: 10, fill: "#fff", "fill-opacity": .2, stroke: "#fff", "stroke-width": 3, "stroke-dasharray": "3 6"}, s.you);
   s.pin = g19Pin(s.cam, "#e63946", .8); s.lC = g19Label(s.cam, "cold air from central China", "#3a0ca3", 36); s.lS = xT(s.cam, M.scs[0] + 150, M.scs[1] + 20, "South China Sea", 42, "#fff"); s.lSG = g19Label(s.cam, "Singapore", INK, 36);
-  s.card = povCard17(s.B, "MONSOON SURGE · 2-3 DAYS · STRONG NORTHEAST WINDS (MSS)"); s.days = [1, 2, 3].map(i => { const g = nG(s.B); el("rect", xA({x: -46, y: -46, width: 92, height: 92, rx: 16, fill: "#fff", "stroke-width": 6}), g); xT(g, 0, 22, "DAY " + i, 26, INK, {class: ""}); return g; });
+  s.card = povCard17(s.B, "MONSOON SURGE · 2-3 DAYS (MSS)"); s.days = [1, 2, 3].map(i => { const g = nG(s.cam); el("rect", xA({x: -46, y: -46, width: 92, height: 92, rx: 16, fill: "#fff", "stroke-width": 6}), g); xT(g, 0, 22, "DAY " + i, 26, INK, {class: ""}); return g; });
   s.tag = pTag(st);
   s.run = t => { const t0 = SC.povSurge.t0, j3 = xSeg("j3"), tB = j3 ? j3.t0 - .1 : t0 - 1, a = (w, f) => xW("j3", w, f);
     xVis(s.A, t < tB); xVis(s.B, t >= tB);
-    s.wav.run(t, .9, 1.6); s.spr.run(t, 1); s.wnd.run(t, 1, 1.8); tf(s.cl, `translate(${-((t * 80) % 900)} 0)`); g19YouRun(s.me, t, "vapour", {rot: 4 * Math.sin(t * 2.6), y: 1080 + 20 * Math.sin(t * 5)});
+    s.wav.run(t, .9, 1.6); s.spr.run(t, 1); s.wnd.run(t, 1, 1.8); tf(s.cl, `translate(${-((t * 80) % 900)} 0)`); g19YouRun(s.me, t, "vapour", {rot: 4 * Math.sin(t * 2.6), y: 1080 + 20 * Math.sin(t * 5), lean: -10});
     const tp = a("push", .7); eCam(s.cam, t, [[tB, M.china_c[0] + 60, M.china_c[1] + 160, 1.15], [a("northeast", .3), M.china_c[0] + 60, M.china_c[1] + 200, 1.15], [tp + .2, 780, 560, 1.05]]);
     s.fat.grow(ramp(t, tB + .1, a("northeast", .3) + .6), t); op(s.cold, ramp(t, tB, tB + .4));
     const ku = ease(ramp(t, tp - .2, tp + 2.4)), n = M.surge.length - 1, f = ku * n, i = Math.min(n - 1, Math.floor(f)), r = f - i, P = M.surge[i], Q = M.surge[i + 1];
     tf(s.you, `translate(${lerp(P[0], Q[0], r)} ${lerp(P[1], Q[1], r)}) scale(${Math.max(0, pop(t, tp - .2))})`);
     tf(s.pin, `translate(${M.sg[0]} ${M.sg[1]}) scale(.8)`); popAt(s.lC, M.china_c[0], M.china_c[1] - 110, t, tB + .2); popAt(s.lSG, M.sg[0] - 40, M.sg[1] + 70, t, a("singapore", .9));
-    pCard(s.card, t, a("surge", .35), SC.povSurge.t1 + .5, 820); s.days.forEach((g, k) => popAt(g, 160 + k * 130, 560, t, a(["two", "or", "three"][k], .5 + k * .05)));
+    pCard(s.card, t, a("surge", .35), SC.povSurge.t1 + .5, 820); tf(s.card, s.card.getAttribute("transform").replace("translate(810 820)", SHORT ? "translate(810 -190) scale(1.75)" : "translate(940 4)"));
+    /* the DAY chips sit along the surge arrow (left of it, over the land), not over India */
+    s.days.forEach((g, k) => { const P = M.surge[Math.round((k + 1) * (M.surge.length - 1) / 4)]; popAt(g, P[0] - 120, P[1], t, a(["two", "or", "three"][k], .5 + k * .05)); });
     pTagRun(s.tag, t, t0 - .1, tB); };
   return s; })();
 
@@ -238,7 +243,7 @@ S.povBarrage = (() => { const s = scene("povBarrage", "#a9bcd0", "#e0e7ef"), st 
   s.half = [0, 1].map(i => { const g = nG(s.B); el("rect", xA({x: -420, y: -300, width: 840, height: 520, rx: 30, fill: "#fff", "stroke-width": 7}), g); const c = xClip(g, ["rect", {x: -416, y: -296, width: 832, height: 512, rx: 28}]);
     g.b = vBarrage(nG(c, {transform: "scale(.62) translate(-960 -520)"})); g.hd = chip(g, i ? "HIGH TIDE" : "LOW TIDE", i ? "#3a0ca3" : "#0077b6", {fs: 40}); tf(g.hd, "translate(0 -250)"); return g; });
   s.rows = [["crest gates", "giant pumps", INK], ["low tide", "high tide", "#6d597a"]].map(([x, y, c], r) => [x, y].map((n, i) => { const g = xT(s.B, 0, 0, n, r ? 46 : 54, c, {class: ""}); return g; }));
-  s.rowL = [xT(s.B, 0, 0, "thing:", 34, "#adb5bd", {class: ""}), xT(s.B, 0, 0, "when:", 34, "#adb5bd", {class: ""})];
+  s.rowL = [xT(s.B, 0, 0, "", 34, "#adb5bd", {class: ""}), xT(s.B, 0, 0, "", 34, "#adb5bd", {class: ""})];   /* 12 Dec: the stray "thing:" / "when:" headers removed */
   s.C = nG(st); s.camC = nG(s.C); xBg(s.camC, xGrad([[0, "#b0c4d8"], [1, "#e3eaf1"]])); s.skyC = nG(s.camC); skyline(s.skyC, 100, 520, "#7d8fa3"); skyline(s.skyC, 700, 530, "#95a7bb");
   el("rect", {x: -700, y: 520, width: 3300, height: 1200, fill: xGrad([[0, "#48cae4"], [1, "#0077b6"]])}, s.camC); s.ripC = pWaves(s.camC, 520, 8, "#48cae4", "#0077b6"); s.meC = g19You(s.C); s.labC = g19Label(s.C, "you: safe in Marina Reservoir", "#0077b6", 44);
   s.tag = pTag(st);

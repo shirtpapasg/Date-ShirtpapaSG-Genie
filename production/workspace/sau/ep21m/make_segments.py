@@ -38,8 +38,9 @@ SEG = [
   {"id": "j7", "scene": "povFall", "soft": True, "text": "You join other droplets and grow heavy. Down you fall as rain, onto a rooftop in Bidadari.",
    "sfx": rainbed(2, -8) + [["bubble", "join"], ["thud@-8", "heavy"], ["whoosh", "down"], ["pass_by", "fall"], ["ping", "bidadari"]]},
   {"id": "j8", "scene": "povDrain", "silent": 1.8, "sfx": [["drip", 0.05], ["ep06_plop", 0.15], ["pipe_rush@-6", 0.35], ["splash", 1.35], ["ep06_gurgle@-6", 1.45]]},
-  {"id": "j9", "scene": "povDrain", "soft": True, "text": "Whoosh! A drain carries you to Pelton Canal, then down the Kallang River, all the way to Marina Reservoir.",
-   "sfx": [["rush@-6", 0.0], ["ep07_flow@-8", 1.5], ["ep07_flow@-8", 6.0], ["whoosh", "whoosh"], ["ping", "pelton"], ["ping", "kallang"], ["ping", "marina"]]},
+  {"id": "j9", "scene": "povDrain", "soft": True, "text": "A drain carries you to Pelton Canal, then down the Kallang River, all the way to Marina Reservoir.",
+   "pad_to": 8.098,   # 12 Dec: "Whoosh!" is a sound, not Heart's word (teacher): dropped from the line, the kit whoosh plays there; the line keeps its old length
+   "sfx": [["rush@-6", 0.0], ["ep07_flow@-8", 1.5], ["ep07_flow@-8", 6.0], ["whoosh", 0.05], ["ping", "pelton"], ["ping", "kallang"], ["ping", "marina"]]},
   {"id": "j10", "scene": "povBarrage", "silent": 2.0, "sfx": [["ep08_lap@-6", 0.0], ["hum@-12", 0.3], ["sea_wash@-14", 0.2]]},
   {"id": "j11", "scene": "povBarrage", "soft": True, "text": "Marina Barrage lets extra rainwater out to sea: through its gates at low tide, or with giant pumps at high tide. But you stay in the reservoir!",
    "sfx": [["ep08_lap@-10", 0.0], ["ep08_lap@-10", 3.0], ["ep08_lap@-10", 6.0], ["click", "gates"], ["splash@-6", "low"], ["generator_hum@-8", "pumps"], ["ep07_flow@-10", "high"], ["chime@-6", "stay"]]},
@@ -91,8 +92,8 @@ spec = {"episode": "SAU EP21", "title": "Monsoon Surge! Why does Singapore get s
         "next": ["NEXT TIME", "Is a shooting star", "really a star? 🌠"], "endChip": "🌏 TheOneApp, Explored · a new episode every week",
         "close": {"rows": [["💨", "Northeast winds and monsoon surges", "northeast", 0, "#3a86ff"], ["🌧", "Water vapour rises, cools, condenses: heavy rain", "heavy", 0, "#0077b6"],
                            ["🛡", "Drains carry it away; we stay away", "drains", 0, "#2d6a4f"]]},
-        "kws": [["j1", "evaporate", "EVAPORATION", "#e85d04"], ["j3", "surge", "MONSOON SURGE · EXTRA", "#3a86ff"], ["j5", "condense", "CONDENSATION", "#0077b6"],
-                ["sci1", "monsoon", "MONSOON · EXTRA", "#7b2cbf"], ["flood1", "flash", "FLASH FLOOD", "#d62828"], ["tb", "cycle", "WATER CYCLE", "#2d6a4f"]],
+        "kws": [["j1", "evaporate", "EVAPORATION", "#e85d04"], ["j3", "surge", "MONSOON SURGE", "#3a86ff"], ["j5", "condense", "CONDENSATION", "#0077b6"],
+                ["sci1", "monsoon", "MONSOON", "#7b2cbf"], ["flood1", "flash", "FLASH FLOOD", "#d62828"], ["tb", "cycle", "WATER CYCLE", "#2d6a4f"]],
         "beds": BEDS, "segments": SEG, "outro": 4.2}
 
 ids = [s["id"] for s in SEG]
