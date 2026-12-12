@@ -50,12 +50,30 @@ window.XDEFSE4C = ((prev) => () => (prev ? prev() : "")
   + lg("e605Day", [[0, "#5FB4F0"], [.6, "#A9DBFA"], [1, "#EAF7FF"]]) + lg("e605Pot", [[0, "#E2875A"], [1, "#B8572E"]], 1, 0) + lg("e605Leaf", [[0, "#6BCB4E"], [1, "#2F8A2C"]])
   + lg("e605Wood", [[0, "#B9824E"], [1, "#8A5A30"]], 1, 0) + lg("e605Blank", [[0, "#8EC8F2"], [1, "#5A9AD6"]]) + lg("e605Sky", [[0, "#0B1236"], [1, "#24306A"]])
   + rg("e605Lamp", [[0, "#FFE7A0", .85], [.5, "#FFC870", .35], [1, "#FFB050", 0]]) + rg("e605Sun", [[0, "#FFFBE0", 1], [.3, "#FFE680", .9], [.65, "#FFC23A", .4], [1, "#FFB020", 0]])
-  + rg("e605Glow", [[0, "#FFF6A8", .95], [.5, "#FFE36E", .45], [1, "#FFC83A", 0]]) + rg("e605Moon", [[0, "#FFFBE8", .9], [1, "#C8D8FF", 0]]))(window.XDEFSE4C);
+  + rg("e605Glow", [[0, "#FFF6A8", .95], [.5, "#FFE36E", .45], [1, "#FFC83A", 0]]) + rg("e605Moon", [[0, "#FFFBE8", .9], [1, "#C8D8FF", 0]])
+  + rg("e605SunBody", [[0, "#FFF8C8"], [.45, "#FFE04A"], [.8, "#FFB81E"], [1, "#F28A12"]]) + rg("e605Gran", [[0, "#FFF6B8", .9], [1, "#FFF6B8", 0]]) + rg("e605Spot", [[0, "#B85A08", .75], [1, "#D9780E", 0]]) + rg("e605Warm", [[0, "#FFE27A", .7], [1, "#FFB020", 0]])
+  + rg("e605MoonBody", [[0, "#FFFDF0"], [.6, "#F6ECCB"], [1, "#DCCB9C"]], .38, .34))(window.XDEFSE4C);
 const INK605 = INK519, FAM605 = "Atkinson Hyperlegible";
+/* fix pass (12 Dec, teacher: "the Sun with a glowing, textured surface"; as P6 EP2's sunGlow602): a real-looking Sun, never a face: a disc
+   (radius .8 r) with a limb-darkened surface, drifting granules and two small sunspots, a corona, turning shimmering rays, a warm halo */
+function sunTex605(x, y, r, t = 0, o = {}) { const b = 1 + .02 * Math.sin(t * 1.3), R = r * .8 * b, rot = t * 4, RD = Math.PI / 180;
+  let s = `<circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(r * 2.3 * b)}" fill="url(#e605Warm)" opacity="${n2(o.halo === undefined ? .55 : o.halo)}"/>`;
+  for (let i = 0; i < 16; i++) { const a = (i * 22.5 + rot) * RD, L = R * ((i % 2 ? 1.34 : 1.55) + .06 * Math.sin(t * 2.2 + i * 1.7)), w = R * (i % 2 ? .09 : .13), c = Math.cos(a), sn = Math.sin(a), px = -sn * w, py = c * w;
+    s += `<path d="M${n2(x + c * R * .96 + px)} ${n2(y + sn * R * .96 + py)} L${n2(x + c * L)} ${n2(y + sn * L)} L${n2(x + c * R * .96 - px)} ${n2(y + sn * R * .96 - py)}Z" fill="${i % 2 ? "#FFE680" : "#FFC83A"}" opacity="${n2(.75 + .2 * Math.sin(t * 3 + i))}"/>`; }
+  s += `<circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(R * 1.1)}" fill="#FFE680" opacity="${n2(.45 + .1 * Math.sin(t * 2.4))}"/><circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(R)}" fill="url(#e605SunBody)"/>`;
+  if (R > 18) { for (let i = 0; i < 26; i++) { const a = hash(i, 3) * 6.283 + t * .05 * (i % 2 ? 1 : -1), d = R * .86 * Math.sqrt(hash(i, 7)), gr = R * (.07 + .07 * hash(i, 11));
+      s += `<circle cx="${n2(x + Math.cos(a) * d)}" cy="${n2(y + Math.sin(a) * d)}" r="${n2(gr)}" fill="url(#e605Gran)" opacity="${n2(.45 + .35 * Math.sin(t * 1.7 + i * 2.3))}"/>`; }
+    for (const [a0, d0, k] of [[.9, .45, .1], [2.2, .6, .07]]) { const a = a0 + t * .03; s += `<ellipse cx="${n2(x + Math.cos(a) * R * d0)}" cy="${n2(y + Math.sin(a) * R * d0)}" rx="${n2(R * k)}" ry="${n2(R * k * .7)}" fill="url(#e605Spot)"/>`; } }
+  return s + `<circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(R)}" fill="none" stroke="#FFF3B0" stroke-width="${n2(Math.max(2, R * .03))}" opacity=".7"/>`; }
 let _i605 = 0; const id605 = (p) => p + "605_" + (++_i605);
 const h605 = (i, s = 1) => hash(i, s + 605);
-const moon605 = (x, y, r) => `<circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(r * 2.4)}" fill="url(#e605Moon)" opacity=".55"/><circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(r)}" fill="#FFF6D8" stroke="#E8D9A8" stroke-width="${n2(r * .06 + 2)}"/><circle cx="${n2(x + r * .42)}" cy="${n2(y - r * .1)}" r="${n2(r * .92)}" fill="#1A2560" opacity=".0"/>`
-  + `<circle cx="${n2(x - r * .3)}" cy="${n2(y - r * .25)}" r="${n2(r * .16)}" fill="#E8DDB8"/><circle cx="${n2(x + r * .25)}" cy="${n2(y + r * .3)}" r="${n2(r * .12)}" fill="#E8DDB8"/>`;
+/* fix pass 12 Dec (audit: the Moon was a pale disc with 2 craters): a glow, a shaded body (lit from the upper left), soft grey seas, eight
+   craters with a light rim and a dark inner edge */
+const MOONCR605 = [[-.32, -.28, .17], [.28, .32, .13], [.4, -.2, .09], [-.1, .45, .1], [-.5, .15, .08], [.08, -.5, .07], [.55, .12, .06], [-.2, .05, .06]];
+const moon605 = (x, y, r) => `<circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(r * 2.4)}" fill="url(#e605Moon)" opacity=".55"/><circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(r)}" fill="url(#e605MoonBody)" stroke="#E8D9A8" stroke-width="${n2(r * .05 + 1.5)}"/>`
+  + `<path d="M${n2(x - r * .55)} ${n2(y - r * .05)} q${n2(r * .2)} ${n2(-r * .32)} ${n2(r * .5)} ${n2(-r * .2)} q${n2(r * .2)} ${n2(r * .12)} ${n2(r * .05)} ${n2(r * .34)} q${n2(-r * .25)} ${n2(r * .2)} ${n2(-r * .55)} ${n2(-r * .14)}Z" fill="#D8CDA6" opacity=".7"/><ellipse cx="${n2(x + r * .22)}" cy="${n2(y + r * .05)}" rx="${n2(r * .3)}" ry="${n2(r * .2)}" fill="#D8CDA6" opacity=".6"/>`
+  + MOONCR605.map(([u, v, k]) => `<circle cx="${n2(x + u * r)}" cy="${n2(y + v * r)}" r="${n2(k * r)}" fill="#E2D6AE" stroke="#FFF8E0" stroke-width="${n2(Math.max(1, r * .025))}"/><path d="M${n2(x + u * r - k * r * .8)} ${n2(y + v * r + k * r * .3)} A${n2(k * r)} ${n2(k * r)} 0 0 0 ${n2(x + u * r + k * r * .6)} ${n2(y + v * r + k * r * .7)}" stroke="#BFAF82" stroke-width="${n2(Math.max(1, r * .03))}" fill="none"/>`).join("")
+  + `<path d="M${n2(x + r * .35)} ${n2(y - r * .92)} A${n2(r)} ${n2(r)} 0 0 1 ${n2(x + r * .35)} ${n2(y + r * .92)} A${n2(r * 1.15)} ${n2(r * 1.15)} 0 0 0 ${n2(x + r * .35)} ${n2(y - r * .92)}Z" fill="#B8A878" opacity=".25"/>`;
 const stars605 = (x0, y0, w, h, n, t, seed = 1) => [...Array(n)].map((_, i) => { const x = x0 + w * h605(i, seed), y = y0 + h * h605(i, seed + 1), k = .55 + .45 * Math.sin(t * 2.2 + i * 1.7), r = 3 + 4 * h605(i, seed + 2);
   return `<path d="M${n2(x)} ${n2(y - r * 2)} L${n2(x + r * .5)} ${n2(y - r * .5)} L${n2(x + r * 2)} ${n2(y)} L${n2(x + r * .5)} ${n2(y + r * .5)} L${n2(x)} ${n2(y + r * 2)} L${n2(x - r * .5)} ${n2(y + r * .5)} L${n2(x - r * 2)} ${n2(y)} L${n2(x - r * .5)} ${n2(y - r * .5)}Z" fill="#FFF6C8" opacity="${n2(k)}"/>`; }).join("");
 
@@ -145,10 +163,17 @@ function cupboard605(t, o = {}) { const op = clamp(o.open || 0), W = 440, H = 66
       + `<circle cx="${n2(lerp(x0, x1, .9))}" cy="${-H / 2}" r="10" fill="#E8C060" stroke="${INK605}" stroke-width="4"/>`; };
   s += door(-1) + door(1);
   return s; }
-function dayClock605(t, o = {}) { const u = clamp(o.u === undefined ? 0 : o.u), a = u * 720, ph = (u * 2) % 1, night = ph < .5;
-  let s = `<g filter="url(#drop)"><circle r="150" fill="#FFFDF6"/></g><circle r="150" fill="none" stroke="${INK605}" stroke-width="10"/>` + [...Array(12)].map((_, i) => `<path d="M0 -128 V${i % 3 ? -116 : -106}" stroke="${INK605}" stroke-width="${i % 3 ? 4 : 8}" transform="rotate(${i * 30})"/>`).join("")
-    + `<path d="M0 0 L0 -96" stroke="${INK605}" stroke-width="10" stroke-linecap="round" transform="rotate(${n2(a)})"/><path d="M0 0 L0 -60" stroke="#E1251B" stroke-width="8" stroke-linecap="round" transform="rotate(${n2(a / 12)})"/><circle r="12" fill="${INK605}"/>`;
-  s += TF(190, -120, .9, night ? moon605(0, 0, 40) : `<circle r="40" fill="#FFD23A" stroke="#E0A010" stroke-width="5"/>`);
+/* fix pass 12 Dec (audit: "2 DAYS" but the hand went round twice, about 2 hours): u 0..1 is now 48 hours from 6 am: the short red hour
+   hand turns FOUR times on the 12-hour face; the long hand turns 48 times, so while the clock runs it is a soft spinning blur (crisp when it
+   stops; o.run forces either); the face tints with the hour of day (dark at night, white by day) and the Moon / a textured Sun take turns */
+function dayClock605(t, o = {}) { const u = clamp(o.u === undefined ? 0 : o.u), h = u * 48, hd = (6 + h) % 24, run = o.run === undefined ? u > .002 && u < .998 : o.run,
+    nf = clamp(.5 + .8 * Math.cos(2 * Math.PI * hd / 24)), night = nf > .5, ha = (6 + h) / 12 * 360, ma = h * 360,
+    face = `rgb(${Math.round(lerp(255, 118, nf))},${Math.round(lerp(253, 130, nf))},${Math.round(lerp(246, 196, nf))})`;
+  let s = `<g filter="url(#drop)"><circle r="150" fill="#FFFDF6"/></g><circle r="140" fill="${face}"/><circle r="150" fill="none" stroke="${INK605}" stroke-width="10"/>` + [...Array(12)].map((_, i) => `<path d="M0 -128 V${i % 3 ? -116 : -106}" stroke="${INK605}" stroke-width="${i % 3 ? 4 : 8}" transform="rotate(${i * 30})"/>`).join("")
+    + (run ? `<circle r="96" fill="${INK605}" opacity=".1"/><path d="M0 0 L0 -96 A96 96 0 0 0 ${n2(-96 * Math.sin(1.1))} ${n2(-96 * Math.cos(1.1))}Z" fill="${INK605}" opacity=".28" transform="rotate(${n2(t * 520 % 360)})"/>`
+      : `<path d="M0 0 L0 -96" stroke="${INK605}" stroke-width="10" stroke-linecap="round" transform="rotate(${n2(ma)})"/>`)
+    + `<path d="M0 0 L0 -64" stroke="#E1251B" stroke-width="10" stroke-linecap="round" transform="rotate(${n2(ha)})"/><circle r="12" fill="${INK605}"/>`;
+  s += TF(190, -120, .9, night ? moon605(0, 0, 40) : sunTex605(0, 0, 46, t, { halo: .35 }));
   s += tpill(0, 230, o.label || "2 DAYS", 54, "#fff", INK605, { w: 700 });
   return s; }
 
@@ -166,7 +191,11 @@ function starchLeaf605(t, o = {}) { const L = o.L || 900, W = L * .46, x0 = -L /
     if (sh > 0) { const si = clamp(sh * (N + 2) - i); r *= 1 - .75 * si; if (si > .05 && si < .95) s += OP(Math.sin(Math.PI * si), spark605(x, y - r - L * .03 * si * 2, L / 900 * .9, t)); }
     s += OP(a, `<ellipse cx="${n2(x)}" cy="${n2(y)}" rx="${n2(r * 1.25)}" ry="${n2(r)}" fill="#FFF6D0" stroke="#B89A40" stroke-width="${n2(L * .003 + 1.5)}"/><ellipse cx="${n2(x - r * .3)}" cy="${n2(y - r * .3)}" rx="${n2(r * .4)}" ry="${n2(r * .25)}" fill="#fff" opacity=".8"/>`); });
   if (gl > .02) s += OP(gl * (.5 + .2 * Math.sin(t * 3)), `<ellipse cx="0" cy="0" rx="${n2(L * .45)}" ry="${n2(W * .6)}" fill="url(#e605Glow)"/>`);
-  if (io > .02) s += OP(io, `<ellipse cx="${n2(L * .05)}" cy="${n2(W * .05)}" rx="${n2(L * .2)}" ry="${n2(W * .32)}" fill="#B8862A" opacity=".85"/><ellipse cx="${n2(L * .02)}" cy="0" rx="${n2(L * .13)}" ry="${n2(W * .2)}" fill="#A0701E" opacity=".6"/>`);
+  /* fix pass 12 Dec (audit: iodine on a green leaf): o.pale 0..1 the leaf boiled and soaked in alcohol, its green taken out (a pale cream leaf);
+     o.spread 0..1 the brown iodine stain grows a little more with each drop */
+  const pl = clamp(o.pale || 0); if (pl > .02) s += `<path d="${LEAFP605(L)}" fill="#F2EDC8" opacity="${n2(pl)}"/>` + OP(pl, `<path d="M${n2(x0)} 0 Q0 ${n2(-W * .05)} ${n2(-x0 - 10)} 0" stroke="#FFFFFF" stroke-width="${n2(L * .012 + 2)}" fill="none" opacity=".6"/>`);
+  const sp = 1 + .35 * clamp(o.spread || 0);
+  if (io > .02) s += OP(io, `<ellipse cx="${n2(L * .05)}" cy="${n2(W * .05)}" rx="${n2(L * .2 * sp)}" ry="${n2(W * .32 * sp)}" fill="#B8862A" opacity=".85"/><ellipse cx="${n2(L * .02)}" cy="0" rx="${n2(L * .13 * sp)}" ry="${n2(W * .2 * sp)}" fill="#A0701E" opacity=".6"/>`);
   if (dim > .02) s += `<rect x="${n2(x0 - 10)}" y="${n2(-W)}" width="${n2(L + 20)}" height="${n2(2 * W)}" fill="#0E1238" opacity="${n2(.5 * dim)}"/>`;
   s += `</g>`;
   return s; }
@@ -193,15 +222,22 @@ function nightPair605(t, o = {}) { const sp = clamp(o.spark || 0);
   if (sp > .02) s += OP(sp, glow519(640, 560, 260, .5) + glow519(1240, 640, 240, .5) + sparks605(640, 560, 230, t, 6, 1.2, 1) + sparks605(1240, 640, 210, t, 6, 1.2, 3));
   return s; }
 const foodChip605 = (k = 1, glow = 0) => `<g transform="scale(${n2(k)})">${glow > .02 ? `<circle r="150" fill="url(#e605Glow)" opacity="${n2(glow)}"/>` : ""}<rect x="-90" y="-52" width="180" height="104" rx="30" fill="#FFC83A" stroke="#8A5A00" stroke-width="7"/><path d="M-60 -30 H40" stroke="#FFF0B0" stroke-width="8" stroke-linecap="round" opacity=".8"/>${T(0, 16, "FOOD", 44, "#5A3A00")}</g>`;
+/* fix pass 12 Dec (audit: still arrows): white chevrons that keep running along an arrow518 from its tail to its head (gases are words and
+   arrows, never dots: these are arrow marks); k 0..1 the arrow drawn, ph a phase */
+function flow605(x0, y0, x1, y1, t, k = 1, ph = 0, w = 34) { if (k < .98) return ""; const L = Math.hypot(x1 - x0, y1 - y0) - w * 1.6, ang = Math.atan2(y1 - y0, x1 - x0) * 180 / Math.PI; let s = "";
+  for (let i = 0; i < 3; i++) { const q = (t * .7 + ph + i / 3) % 1, x = 14 + q * (L - 20); s += `<path d="M${n2(x - 9)} ${n2(-w * .3)} L${n2(x + 5)} 0 L${n2(x - 9)} ${n2(w * .3)}" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="${n2(.85 * Math.sin(Math.PI * q))}"/>`; }
+  return `<g transform="translate(${n2(x0)} ${n2(y0)}) rotate(${n2(ang)})">${s}</g>`; }
 // respiration on one card: a leaf cell with a glowing FOOD chip; FOOD and OXYGEN in (left), ENERGY, CARBON DIOXIDE, WATER out (right)
 function respIO605(t, o = {}) { const ia = clamp(o.inA === undefined ? 1 : o.inA), oa = clamp(o.outA === undefined ? 1 : o.outA);
   let s = `<g filter="url(#drop)"><ellipse cx="960" cy="560" rx="330" ry="250" fill="#7CCB5A"/></g><ellipse cx="960" cy="560" rx="330" ry="250" fill="none" stroke="#2E7A22" stroke-width="10"/>`
     + [...Array(7)].map((_, i) => `<ellipse cx="${n2(780 + 360 * h605(i, 71))}" cy="${n2(420 + 280 * h605(i, 72))}" rx="40" ry="26" fill="#5FAE40" opacity=".6"/>`).join("")
     + TF(960, 560, 1.1, foodChip605(1, .6 + .2 * Math.sin(t * 4)));
-  s += arrow518(230, 420, 640, 500, OXC518, ia, 34) + OP(ia, TF(330, 360, 1, tag519("OXYGEN", 40)));
-  s += arrow518(1280, 470, 1700, 300, "#E0A010", oa, 34) + OP(oa, TF(1640, 240, 1, tpill(0, 0, "ENERGY", 40, "#FFE36E", INK605, { w: 700 })) + sparks605(1700, 360, 60, t, 4, .8, 5));
-  s += arrow518(1290, 560, 1700, 560, COC518, oa, 34) + OP(oa, TF(1640, 640, 1, tag519("CARBON DIOXIDE", 36)));
-  s += arrow518(1280, 650, 1700, 820, "#3AA6E8", oa, 34) + OP(oa, TF(1660, 890, 1, tag519("WATER", 38)));
+  /* fix pass 12 Dec (audit, must: the ENERGY pill sat under the key-word shelf at 1640,240, so ENERGY was never seen): the three out-arrows
+     now fan out below the shelf (ENERGY on top, its pill at the arrow's head, sparks rising off it); every arrow carries running chevrons */
+  s += arrow518(230, 420, 640, 500, OXC518, ia, 34) + flow605(230, 420, 640, 500, t, ia, 0) + OP(ia, TF(330, 360, 1, tag519("OXYGEN", 40)));
+  s += arrow518(1285, 480, 1560, 450, "#E0A010", oa, 34) + flow605(1285, 480, 1560, 450, t, oa, .3) + OP(oa, TF(1730, 450, 1, tpill(0, 0, "ENERGY", 40, "#FFE36E", INK605, { w: 700 })) + sparks605(1730, 440, 120, t, 4, .7, 5));
+  s += arrow518(1290, 575, 1640, 600, COC518, oa, 34) + flow605(1290, 575, 1640, 600, t, oa, .6) + OP(oa, TF(1640, 676, 1, tag519("CARBON DIOXIDE", 36)));
+  s += arrow518(1280, 660, 1640, 820, "#3AA6E8", oa, 34) + flow605(1280, 660, 1640, 820, t, oa, .1) + OP(oa, TF(1660, 892, 1, tag519("WATER", 38)));
   return s; }
 
 /* ================================================================ the ride: inside the leaf at night ================================================================ */
@@ -225,38 +261,64 @@ const plantIcon605 = (k = 1) => `<g transform="scale(${n2(k)})"><path d="M-30 0 
 const catIcon605 = (k = 1) => `<g transform="scale(${n2(k)})">${TF(0, 0, .42, catSit605(0))}</g>`;
 const PANX605 = [430, 1490];
 function panels605(t, o = {}) { const a = clamp(o.a === undefined ? 1 : o.a), b = clamp(o.b === undefined ? 1 : o.b), g = clamp(o.gas === undefined ? 1 : o.gas);
-  let s = o.only ? "" : `<path d="M${PANX605[0] + 250} 560 H800 M1120 560 H${PANX605[1] - 250}" stroke="${INK605}" stroke-width="7" stroke-linecap="round"/>` + TF(960, 560, 1, `<g transform="scale(.42)">${starchLeaf605(t, { L: 600, n: 0 })}</g>`);
+  /* fix pass 12 Dec (audit: the panels sat still for 14 s): the links to the leaf carry small arrowheads running into it (photosynthesis) and out
+     of it (respiration), the leaf breathes, the sun turns and glows, the Moon glows, the IN badges pulse; the cat no longer covers its words */
+  let s = o.only ? "" : `<path d="M${PANX605[0] + 250} 560 H800 M1120 560 H${PANX605[1] - 250}" stroke="${INK605}" stroke-width="7" stroke-linecap="round"/>` + TF(960, 560, 1 + .03 * Math.sin(t * 2), `<g transform="scale(.42)">${starchLeaf605(t, { L: 600, n: 0 })}</g>`)
+    + [0, 1].map((j) => [0, .5].map((ph) => { const q = (t * .5 + ph) % 1, x = j ? lerp(1130, PANX605[1] - 262, q) : lerp(PANX605[0] + 262, 790, q);
+      return `<path d="M${n2(x - 10)} 548 L${n2(x + 4)} 560 L${n2(x - 10)} 572" stroke="${INK605}" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="${n2(Math.sin(Math.PI * q))}"/>`; }).join("")).join("");
+  const pul = 1 + .07 * Math.sin(t * 3.2);
   const panel = (x, head, col, k) => `<g filter="url(#drop)"><rect x="${x - 250}" y="200" width="500" height="720" rx="34" fill="#FFFDF6" opacity="${n2(.55 + .45 * k)}"/></g><rect x="${x - 250}" y="200" width="500" height="100" rx="34" fill="${col}"/>` + T(x, 268, head, head.length > 12 ? 44 : 50, "#fff", { ls: 3 });
   const row = (x, y, icon, lab, k, col) => OP(.35 + .65 * k, TF(x - 150, y, 1, icon) + T(x - 62, y + 14, lab, lab.length > 12 ? 30 : 36, col || INK605, { a: "start" }));
   if (o.only !== "re") { const x = PANX605[0];
-    s += panel(x, "PHOTOSYNTHESIS", "#2E8A3A", a) + row(x, 420, TF(0, 60, 1, plantIcon605(.85)), "ONLY PLANTS", a, "#2E6A1C") + row(x, 610, sunIcon605(.8), "ONLY IN LIGHT", a, "#B8860B")
-      + row(x, 790, `<circle r="40" fill="${COC518}" stroke="${INK605}" stroke-width="5"/>` + T(0, 12, "IN", 30, "#fff"), "CARBON DIOXIDE", a * (.3 + .7 * g), "#5A4A8A")
+    s += panel(x, "PHOTOSYNTHESIS", "#2E8A3A", a) + row(x, 420, TF(0, 60, 1, plantIcon605(.85)), "ONLY PLANTS", a, "#2E6A1C") + row(x, 610, sunTex605(0, 0, 46, t, { halo: .35 }), "ONLY IN LIGHT", a, "#B8860B")
+      + row(x, 790, `<g transform="scale(${n2(pul)})"><circle r="40" fill="${COC518}" stroke="${INK605}" stroke-width="5"/>` + T(0, 12, "IN", 30, "#fff") + `</g>`, "CARBON DIOXIDE", a * (.3 + .7 * g), "#5A4A8A")
       + OP(a, T(x + 50, 860, "TAKES IN", 26, "#6A6A7A", { ls: 3 })); }
   if (o.only !== "ph") { const x = PANX605[1];
-    s += panel(x, "RESPIRATION", "#D9622B", b) + row(x, 420, TF(-40, 60, 1, plantIcon605(.7)) + TF(46, 56, .8, catIcon605(1)), "PLANTS, ANIMALS", b, "#A0441A") + row(x, 610, TF(-36, 0, .6, sunIcon605(1)) + moon605(40, 4, 26), "ALL THE TIME", b, "#1E2E6E")
-      + row(x, 790, `<circle r="40" fill="${OXC518}" stroke="${INK605}" stroke-width="5"/>` + T(0, 12, "IN", 30, "#fff"), "OXYGEN", b * (.3 + .7 * g), "#06705A")
+    s += panel(x, "RESPIRATION", "#D9622B", b) + row(x, 420, TF(-54, 60, 1, plantIcon605(.62)) + TF(22, 58, .7, catIcon605(1)), "PLANTS, ANIMALS", b, "#A0441A") + row(x, 610, sunTex605(-34, 0, 28, t, { halo: .3 }) + moon605(40, 4, 26), "ALL THE TIME", b, "#1E2E6E")
+      + row(x, 790, `<g transform="scale(${n2(2 - pul)})"><circle r="40" fill="${OXC518}" stroke="${INK605}" stroke-width="5"/>` + T(0, 12, "IN", 30, "#fff") + `</g>`, "OXYGEN", b * (.3 + .7 * g), "#06705A")
       + OP(b, T(x + 50, 860, "TAKES IN", 26, "#6A6A7A", { ls: 3 })); }
   return s; }
 // the gas rows' places (for the red traces): panel x, row y = 780
 function dayNight605(t, o = {}) { const d = clamp(o.day || 0), nt = clamp(o.night || 0);
-  const cell = (x, y, lab, col, on, k) => { const lit = on * k; return `<g filter="url(#dropS)"><rect x="${x - 250}" y="${y - 70}" width="500" height="140" rx="26" fill="${on ? col : "#4A4A5E"}" opacity="${n2(on ? .35 + .65 * k : .55)}"/></g>`
+  const cell = (x, y, lab, col, on, k) => { const lit = on * k; return lit > .5 ? TF(x, y, 1 + .025 * Math.sin(t * 3.4 + x * .01), cell0(0, 0, lab, col, on, k)) : cell0(x, y, lab, col, on, k); };
+  const cell0 = (x, y, lab, col, on, k) => { const lit = on * k; return `<g filter="url(#dropS)"><rect x="${x - 250}" y="${y - 70}" width="500" height="140" rx="26" fill="${on ? col : "#4A4A5E"}" opacity="${n2(on ? .35 + .65 * k : .55)}"/></g>`
     + (lit > .02 ? OP(lit * (.5 + .2 * Math.sin(t * 4)), `<rect x="${x - 262}" y="${y - 82}" width="524" height="164" rx="34" fill="none" stroke="${P.sun}" stroke-width="10"/>`) : "") + T(x, y + 14, lab, 40, on ? "#fff" : "#B8B8C8", { ls: 2 })
     + (on ? "" : T(x + 200, y + 18, "✗", 50, "#E86A7A")); };
   let s = `<rect width="1920" height="1080" fill="#FFF6E4"/>`;
-  s += `<rect x="0" y="0" width="1920" height="520" fill="#CFEAFF"/><circle cx="160" cy="280" r="150" fill="url(#e605Sun)"/>` + TF(160, 280, 1.1, sunIcon605(1));
-  s += `<rect x="0" y="540" width="1920" height="540" fill="#1A2350"/>` + stars605(0, 560, 340, 500, 10, t, 9) + moon605(160, 800, 64);
+  /* fix pass 12 Dec (audit: the grid sat still): a textured glowing Sun, a glowing Moon, and the lit cells breathe */
+  s += `<rect x="0" y="0" width="1920" height="520" fill="#CFEAFF"/>` + sunTex605(160, 280, 96, t, { halo: .6 });
+  s += `<rect x="0" y="540" width="1920" height="540" fill="#1A2350"/>` + stars605(0, 560, 340, 500, 10, t, 9) + `<circle cx="160" cy="800" r="${n2(150 + 10 * Math.sin(t * 1.8))}" fill="url(#e605Moon)" opacity="${n2(.4 + .15 * Math.sin(t * 1.8))}"/>` + moon605(160, 800, 64);
   s += T(160, 470, "DAY", 52, "#1F4F8A", { ls: 4 }) + T(160, 1010, "NIGHT", 52, "#FFF6C8", { ls: 4 });
   s += cell(720, 280, "PHOTOSYNTHESIS", "#2E8A3A", 1, d) + cell(1400, 280, "RESPIRATION", "#D9622B", 1, d);
   s += cell(720, 800, "PHOTOSYNTHESIS", "#2E8A3A", 0, nt) + cell(1400, 800, "RESPIRATION", "#D9622B", 1, nt);
   return s; }
 
 /* ================================================================ the iodine test, the card pictures ================================================================ */
-function iodine605(t, o = {}) { const dr = clamp(o.drop || 0), st = clamp((dr - .55) / .45);
+/* fix pass 12 Dec (audit: the test was done on a green leaf, the dropper still): o.pale 0..1 the leaf made ready (boiled, then in alcohol:
+   pale), o.drop 0..1 the first drop falling and the brown stain spreading, o.drips the later drops (each one falls and the stain grows) */
+function iodine605(t, o = {}) { const dr = clamp(o.drop || 0), st = clamp((dr - .55) / .45), nd = o.drips || 0, k = Math.floor(nd), q = nd - k;
   let s = `<rect width="1920" height="1080" fill="#EAF2F6"/><g opacity=".35">${[...Array(9)].map((_, i) => `<path d="M${i * 240} 0 V1080 M0 ${i * 240} H1920" stroke="#C8D6DE" stroke-width="6"/>`).join("")}</g>`
-    + `<g filter="url(#drop)"><ellipse cx="900" cy="640" rx="560" ry="300" fill="#FFFFFF"/></g>` + TF(900, 640, 1, starchLeaf605(t, { L: 820, n: 0, iodine: st }));
-  const dy = lerp(0, 300, clamp(dr / .55)), dx = 900;
-  s += `<g transform="translate(${dx} 250)"><rect x="-26" y="-140" width="52" height="150" rx="14" fill="#E8EEF4" stroke="${INK605}" stroke-width="6"/><rect x="-22" y="-60" width="44" height="64" fill="#B8862A" opacity=".85"/><path d="M-12 10 L0 60 L12 10Z" fill="#E8EEF4" stroke="${INK605}" stroke-width="5"/><path d="M-30 -200 Q0 -240 30 -200 V-140 H-30Z" fill="#E1251B" stroke="${INK605}" stroke-width="6"/></g>`;
-  if (dr > .02 && dr < .58) s += `<path d="M${dx} ${n2(320 + dy - 30)} Q${dx + 20} ${n2(320 + dy)} ${dx} ${n2(320 + dy + 16)} Q${dx - 20} ${n2(320 + dy)} ${dx} ${n2(320 + dy - 30)}Z" fill="#B8862A" stroke="${INK605}" stroke-width="4"/>`;
+    + `<g filter="url(#drop)"><ellipse cx="900" cy="640" rx="560" ry="300" fill="#FFFFFF"/></g>` + TF(900, 640, 1, starchLeaf605(t, { L: 820, n: 0, iodine: st, pale: o.pale === undefined ? 1 : o.pale, spread: clamp((k + (q > .55 ? (q - .55) / .45 : 0)) / 4) }));
+  const fall = dr > .02 && dr < .58 ? dr : nd > 0 && q < .58 ? q : -1, dy = lerp(0, 300, clamp(fall / .55)), dx = 900, sq = fall > .4 && fall < .58 ? 1 : 0;
+  s += `<g transform="translate(${dx} 250)"><rect x="-26" y="-140" width="52" height="150" rx="14" fill="#E8EEF4" stroke="${INK605}" stroke-width="6"/><rect x="-22" y="-60" width="44" height="64" fill="#B8862A" opacity=".85"/><path d="M-12 10 L0 60 L12 10Z" fill="#E8EEF4" stroke="${INK605}" stroke-width="5"/><g transform="scale(${n2(1 + .12 * sq)} ${n2(1 - .1 * sq)})" transform-origin="0 -170"><path d="M-30 -200 Q0 -240 30 -200 V-140 H-30Z" fill="#E1251B" stroke="${INK605}" stroke-width="6"/></g></g>`;
+  if (fall >= 0) s += `<path d="M${dx} ${n2(320 + dy - 30)} Q${dx + 20} ${n2(320 + dy)} ${dx} ${n2(320 + dy + 16)} Q${dx - 20} ${n2(320 + dy)} ${dx} ${n2(320 + dy - 30)}Z" fill="#B8862A" stroke="${INK605}" stroke-width="4"/>`;
+  const rq = nd > 0 ? clamp((q - .55) / .4) : dr > .55 ? clamp((dr - .55) / .4) : 0; if (rq > 0 && rq < 1) s += `<ellipse cx="${dx + 40}" cy="645" rx="${n2(60 + 120 * rq)}" ry="${n2(30 + 60 * rq)}" fill="none" stroke="#D8A850" stroke-width="5" opacity="${n2(1 - rq)}"/>`;
+  return s; }
+/* fix pass 12 Dec: how the leaf is made ready for the iodine test, three small step tiles (origin the middle tile's centre, 250 px apart):
+   1 BOIL IN WATER, 2 ALCOHOL: GREEN OUT (the alcohol turns green as the leaf goes pale), 3 ADD IODINE; o.k [k1,k2,k3], o.on the lit tile, o.g 0..1 */
+function prepSteps605(t, o = {}) { const k = o.k || [1, 1, 1], g = clamp(o.g === undefined ? 1 : o.g);
+  const lf = (L, pale, rot) => `<g transform="rotate(${n2(rot)}) translate(${n2(-L / 2)} 0)"><path d="${LEAFPATH605(L)}" fill="rgb(${Math.round(lerp(79, 242, pale))},${Math.round(lerp(174, 237, pale))},${Math.round(lerp(62, 200, pale))})" stroke="${pale > .5 ? "#B8AE80" : "#24601C"}" stroke-width="3"/></g>`;
+  const glass = (w, h, water) => `<path d="M${-w / 2} ${-h} V-8 Q${-w / 2} 0 ${-w / 2 + 10} 0 H${w / 2 - 10} Q${w / 2} 0 ${w / 2} -8 V${-h}" fill="#EAF6FF" fill-opacity=".6" stroke="${INK605}" stroke-width="5"/><rect x="${-w / 2 + 5}" y="${-h * water}" width="${w - 10}" height="${h * water - 5}" rx="6" fill="#A9D8F2" opacity=".85"/>`;
+  const bub = (w, h, n, sp, seed) => [...Array(n)].map((_, i) => { const q = (t * sp + h605(i, seed)) % 1; return `<circle cx="${n2((h605(i, seed + 1) - .5) * (w - 24))}" cy="${n2(-8 - q * (h - 14))}" r="${n2(3 + 4 * h605(i, seed + 2))}" fill="#fff" stroke="#6AA8C8" stroke-width="2" opacity="${n2(1 - q * .7)}"/>`; }).join("");
+  const flame = (x, y) => `<path d="M${x - 22} ${y} Q${x - 24} ${n2(y - 26 - 6 * Math.sin(t * 13))} ${x} ${n2(y - 46 - 8 * Math.sin(t * 9))} Q${x + 24} ${n2(y - 26 - 6 * Math.sin(t * 11))} ${x + 22} ${y}Z" fill="#FF8A1E"/>`;
+  const tile = (i, inner, lab) => { const kk = clamp(k[i - 1]); if (kk < .02) return ""; const lit = o.on === i;
+    return TF(0, (i - 2) * 250, spring(kk, 0, .5) * (lit ? 1.04 : 1), `<g filter="url(#dropS)"><rect x="-150" y="-112" width="300" height="224" rx="26" fill="#FFFFFF" stroke="${lit ? P.sun : "#B9C4CE"}" stroke-width="${lit ? 9 : 5}"/></g>`
+      + inner + `<circle cx="-118" cy="-80" r="24" fill="${P.sun}" stroke="${INK605}" stroke-width="4"/>` + T(-118, -70, String(i), 30, INK605) + T(0, 96, lab, 25, INK605)); };
+  let s = "";
+  for (const yy of [125, 375]) if (k[yy < 200 ? 1 : 2] > .3) s += `<path d="M0 ${yy - 230} V${yy - 216}" stroke="${INK605}" stroke-width="6" stroke-linecap="round"/><path d="M-12 ${yy - 220} L0 ${yy - 206} L12 ${yy - 220}" fill="none" stroke="${INK605}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
+  s += tile(1, `<g transform="translate(0 62)"><rect x="-58" y="0" width="116" height="10" rx="5" fill="#5E6A78"/>${flame(-18, 0)}${flame(20, 0)}<g transform="translate(0 -6)">${glass(110, 120, .8)}${TF(0, -46, 1, lf(64, 0, 20 + 8 * Math.sin(t * 3)))}${bub(110, 96, 9, .9, 11)}</g></g>`, "BOIL IN WATER")
+    + tile(2, `<g transform="translate(0 64)">${glass(130, 110, .72)}${bub(130, 80, 5, .6, 21)}<g transform="translate(14 -14) rotate(8)"><rect x="-17" y="-128" width="34" height="122" rx="17" fill="#EAF6FF" fill-opacity=".6" stroke="${INK605}" stroke-width="4"/><rect x="-13" y="-92" width="26" height="82" rx="13" fill="rgb(${Math.round(lerp(236, 120, g))},${Math.round(lerp(246, 196, g))},${Math.round(lerp(250, 90, g))})" opacity=".9"/>${TF(0, -54, 1, lf(48, g, 90))}</g></g>`, "ALCOHOL: GREEN OUT")
+    + tile(3, `<g transform="translate(0 -14)">${lf(150, 1, 0)}<rect x="30" y="-96" width="18" height="60" rx="6" fill="#E8EEF4" stroke="${INK605}" stroke-width="3"/><path d="M30 -96 Q39 -112 48 -96Z" fill="#E1251B" stroke="${INK605}" stroke-width="3"/><path d="M39 -26 C32 -16 34 -8 39 -8 C44 -8 46 -16 39 -26Z" fill="#B8862A" opacity="${n2(.6 + .4 * Math.sin(t * 4))}"/></g>`, "ADD IODINE");
   return s; }
 function cardPic605(t, n) { const bg = `<rect x="-300" y="-300" width="600" height="600" fill="${["#E6F2FF", "#EAF6DC", "#FFF1E0", "#EAF6DC"][n]}"/>`;
   if (n === 0) return `<rect x="-300" y="-300" width="600" height="600" fill="#1A2350"/>` + TF(0, 250, .62, cupboard605(t, { open: 0 })) + TF(130, -150, .8, `<circle r="70" fill="${P.sun}" stroke="${INK605}" stroke-width="8"/>` + T(0, 32, "?", 96, INK605));

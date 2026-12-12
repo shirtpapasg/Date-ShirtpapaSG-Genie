@@ -24,9 +24,12 @@ function shotCupWide(t, o = {}) { const P0 = (w) => W2S(ZC, ZZ, ZS, ...w), s = r
 function shotNight(t, o = {}) { const sp = o.bare ? 0 : clamp((t - MK("zenergy") + .2) / .6);
   return nightPair605(t, { spark: sp }) + (o.bare ? "" : chipA(t, MK("zenergy") - .1, 940, 700, "ENERGY", 50, P.sun) + chipA(t, MK("zday") - .1, 940, 1010, "DAY AND NIGHT", 46, "#fff", "#1A2350")); }
 // 17 INSERT: a deep green ground: a leaf cell, a FOOD chip glowing, ENERGY sparks leaving it (RESPIRATION pops): ENERGY RELEASED FROM FOOD
+/* fix pass 12 Dec (audit: the food cell was still at first): the cell's green bodies drift round it and the FOOD chip glows softly from the
+   first frame (brighter once energy is released) */
 function shotFood(t) { const g = clamp((t - MK("zrel") + .2) / .6);
   return softGround("#163A22", "#24563A", 171) + `<g filter="url(#drop)"><ellipse cx="900" cy="560" rx="470" ry="330" fill="#7CCB5A"/></g><ellipse cx="900" cy="560" rx="470" ry="330" fill="none" stroke="#2E7A22" stroke-width="12"/>`
-    + TF(900, 560, 1.9, foodChip605(1, g)) + OP(g, sparks605(900, 560, 300, t, 7, 1.5, 4))
+    + [...Array(9)].map((_, i) => { const a = i / 9 * 6.283 + t * .25 * (i % 2 ? 1 : -.8), r = .62 + .22 * hash(i, 41); return `<ellipse cx="${n2(900 + Math.cos(a) * 470 * r)}" cy="${n2(560 + Math.sin(a) * 330 * r)}" rx="46" ry="28" fill="#5FAE40" opacity=".65" transform="rotate(${n2(a * 57.3 + 90)} ${n2(900 + Math.cos(a) * 470 * r)} ${n2(560 + Math.sin(a) * 330 * r)})"/>`; }).join("")
+    + TF(900, 560 + 6 * Math.sin(t * 1.6), 1.9 * (1 + .02 * Math.sin(t * 2.4)), foodChip605(1, Math.max(g, .35 + .1 * Math.sin(t * 3)))) + OP(g, sparks605(900, 560, 300, t, 7, 1.5, 4))
     + chipA(t, MK("zfood") - .1, 900, 990, "ENERGY RELEASED FROM FOOD", 44, P.sun); }
 // 18 CLOSE-UP: Pip (wondering: so plants do it too?), a plant with sparks under the Moon in a round panel (a deep teal ground)
 function shotPipToo(t) { return softGround("#0F4A5A", "#1E6A7A", 181) + roundPanel(1350, 650, 270, nightPanelArt(t, 1350, 650, 270, { spark: 1 }), "#1A2350", "pt605")
@@ -48,7 +51,8 @@ function shotIO(t) { const ia = clamp((t - MK("kwox") + .1) / .6), oa = clamp((t
   return softGround("#EAF2FA", "#FFFFFF", 211) + respIO605(t, { inA: ia, outA: oa }) + chipA(t, LA("z107") - .1, 960, 980, "RESPIRATION", 50, "#fff", "#D9622B"); }
 // 22 CLOSE-UP: Basil (noted: arms crossed, a nod), a FOOD chip and an OXYGEN tag making an ENERGY spark in a round panel (a deep brown ground)
 function shotBasilNoted(t) { const inner = `<rect x="1080" y="390" width="540" height="540" fill="#FFF6DE"/>` + TF(1220, 560, .7, foodChip605(1, .4)) + TF(1485, 560, .95, tag519("OXYGEN", 32)) + T(1346, 582, "+", 64, INK605)
-    + T(1350, 690, "=", 70, INK605) + TF(1350, 790, 1.6, spark605(0, 0, 1, t)) + T(1350, 900, "ENERGY", 40, "#B8860B");
+    + T(1350, 662, "=", 64, INK605) + TF(1350, 728, 1.15, spark605(0, 0, 1, t)) + T(1350, 800, "ENERGY", 38, "#B8860B")
+    + T(1350, 842, "+ carbon dioxide", 24, "#5A4A8A", { read: true, w: 700 }) + T(1350, 874, "+ water", 24, "#1F6FB0", { read: true, w: 700 });   /* fix pass: what else respiration gives out */
   return softGround("#4A2E1E", "#6A4632", 221) + roundPanel(1350, 660, 270, inner, "#FFF6DE", "bn605")
     + stageCast("basil", 650, 1430, 1170, t, { look: 2, poses: [[0, "thinking"], [LA("z108") - .15, "sit"], [LB("z108") + .1, "arms_crossed"]], jump: [[LB("z108") + .3, 8]] }) + say("z108", 1060, 170, t, { maxW: 560 }); }
 const SH_ZOOM = () => [
@@ -103,18 +107,21 @@ function shotBurn(t) { const b = clamp((t - MK("rgoes") + .2) / .6), g = 1 - .45
   return `<g transform="translate(-260 -160) scale(1.25)">${rideNight605(t, { grains: g, burn: b })}</g>`
     + chipA(t, MK("rstarch") - .1, 640, 980, "STORED STARCH", 46, "#fff", "#8A6A20") + chipA(t, MK("renergy") - .1, 1300, 980, "ENERGY", 52, P.sun); }
 // 27 INSERT: the tiny opening close (the dim leaf soft behind): an OXYGEN arrow in, CARBON DIOXIDE and WATER arrows out (PUFF!)
+const drift = (t, x0, y0, x1, y1, w, z, k, ph, dy = -62) => { if (k < .3) return ""; const q = (t * .36 + ph) % 1; return OP(Math.min(1, k * 4 * Math.sin(Math.PI * q)), TF(lerp(x0, x1, .12 + .76 * q), lerp(y0, y1, .12 + .76 * q) + dy, 1, tag519(w, z))); };   /* one word per arrow, drifting along it */
 function shotOpening(t) { const ox = clamp((t - MK("rox") + .2) / .6), co = clamp((t - MK("rco2") + .2) / .6);
   return `<g filter="url(#stB6)">${rideLeaf02(t, {})}</g><rect width="1920" height="1080" fill="#0E1446" opacity=".62"/>`
     + `<g transform="translate(960 600) scale(2.1)"><ellipse rx="190" ry="80" fill="#1E5A22" stroke="#123A16" stroke-width="8"/><path d="M-130 0 C-110 -46 110 -46 130 0 C110 46 -110 46 -130 0Z" fill="#06081C"/><path d="M-130 0 C-110 -46 110 -46 130 0" stroke="#5FA83A" stroke-width="10" fill="none"/></g>`
-    + arrow518(260, 250, 800, 540, OXC518, ox, 34) + (ox > .3 ? TF(330, 190, 1, tag519("OXYGEN", 40)) : "")
-    + arrow518(1120, 540, 1620, 300, COC518, co, 34) + (co > .3 ? TF(1580, 230, 1, tag519("CARBON DIOXIDE", 38)) : "")
-    + arrow518(1120, 680, 1620, 880, "#3AA6E8", co, 34) + (co > .3 ? TF(1620, 950, 1, tag519("WATER", 40)) : "")
-    + sfxWord(t, MK("rco2") + .2, 1380, 460, "PUFF!", { size: 72, d: 1.1, rot: 8 }) + chipA(t, MK("rox") - .1, 400, 1000, "IN", 56, "#fff", OXC518) + chipA(t, MK("rout") - .1, 1180, 1000, "OUT", 56, "#fff", COC518); }
+    /* fix pass 12 Dec (audit: the arrows were still): each gas word drifts along its own arrow (two at a time, as rideNight605), chevrons run
+       on the arrows; the carbon dioxide arrow ends clear of the key-word shelf, PUFF! moved off the arrows */
+    + arrow518(260, 250, 800, 540, OXC518, ox, 34) + flow605(260, 250, 800, 540, t, ox, 0) + drift(t, 260, 250, 800, 540, "OXYGEN", 40, ox, 0)
+    + arrow518(1120, 540, 1440, 330, COC518, co, 34) + flow605(1120, 540, 1440, 330, t, co, .4) + drift(t, 1120, 540, 1440, 330, "CARBON DIOXIDE", 36, co, .2)
+    + arrow518(1120, 680, 1620, 880, "#3AA6E8", co, 34) + flow605(1120, 680, 1620, 880, t, co, .7) + drift(t, 1120, 680, 1620, 880, "WATER", 40, co, .55, 70)
+    + sfxWord(t, MK("rco2") + .2, 1590, 600, "PUFF!", { size: 72, d: 1.1, rot: 8 }) + chipA(t, MK("rox") - .1, 400, 1000, "IN", 56, "#fff", OXC518) + chipA(t, MK("rout") - .1, 1180, 1000, "OUT", 56, "#fff", COC518); }
 // 28 INSERT: the plant under the night sky, sparks all round it; a clock running from night to dawn: ALL NIGHT LONG
 function shotAllNight(t) { const u = clamp((t - LA("r106") + .3) / (LB("r106") - LA("r106") + .6)), dawn = clamp((u - .7) / .3);
   return `<rect width="1920" height="1080" fill="url(#e605Sky)"/>` + stars605(0, 0, 1920, 640, 40, t, 3) + OP(1 - dawn, moon605(980, 150, 60)) + OP(dawn * .55, `<rect width="1920" height="1080" fill="#FFB070"/>`)
     + `<path d="M-20 860 Q480 800 960 840 Q1440 880 1940 830 V1100 H-20Z" fill="#1E3A2A"/><path d="M-20 900 Q600 860 1940 900 V1100 H-20Z" fill="#16301F"/>` + TF(640, 940, 1.25, potPlant605(t, { dark: .3 * (1 - dawn) })) + glow519(640, 560, 260, .5) + OP(.9, sparks605(640, 560, 240, t, 7, 1.2, 6))
-    + TF(1380, 420, 1, dayClock605(t, { u: .25 + .25 * u, label: "NIGHT TO DAWN" })) + chipA(t, MK("rnight") - .1, 1380, 900, "ALL NIGHT LONG", 50, P.sun); }
+    + TF(1380, 420, 1, dayClock605(t, { u: .25 + .25 * u, run: u > 0 && u < 1, label: "NIGHT TO DAWN" })) + chipA(t, MK("rnight") - .1, 1380, 900, "ALL NIGHT LONG", 50, P.sun); }
 // 29 TWO-SHOT: Momo and Pip big inside the dim leaf beside the shrinking grains; Momo: the plant is working all night!
 function shotMomoWork(t) { return `<g filter="url(#stB4)">${rideNight605(t, { grains: .5, burn: 1 })}</g>`
     + stageCast("momo", 560, 1080, 560, t, { look: 3, shadow: false, poses: [[0, "surprised"], [LA("r107") - .15, "sit"], [LB("r107") + .1, "cheer"]] })

@@ -9,6 +9,10 @@
 // sunshine again, new starch glowing; the score (YOU +1, Pip +1); Momo: plants never really rest), THE PAYOFF (the same room next morning:
 // Momo with the blanket folded in her arms, the plant on the sunny sill: "So THAT's how! You respire all night long. Here's your sunshine for
 // the day!"), the MARK SENTENCE cards (3), THE CLOSE, the KEY-WORD SHELF and the shot list.
+/* fix pass (12 Dec, teacher: "no buddy ever frozen"): a bystander's idle on the Explained buddy rig (lib.js stageCast): a slow glance (the lean
+   eases one way and back) and a small nod-hop every 2-3 s at a time of its own. Spread into a stageCast's options: { ...idleBud605(t, 3, -2) } */
+const idleBud605 = (t, seed, look0 = 0) => ({ look: look0 + 3.2 * Math.sin(t * 1.15 + seed) + 1.8 * Math.sin(t * .41 + seed * 2.3),
+  jump: [-1, 0, 1].map((i) => { const k = Math.floor(t / 2.6) + i; return [k * 2.6 + 1.6 * hash(k, seed), 8]; }) });
 /* ---------------------------------------------------------------- side by side ---------------------------------------------------------------- */
 // a row trace inside the panels (panels605's units): a rounded box round one row
 const rowBox = (x, y, w = 460, h = 140) => `M${x - w / 2 + 20} ${y - h / 2} H${x + w / 2 - 20} Q${x + w / 2} ${y - h / 2} ${x + w / 2} ${y - h / 2 + 20} V${y + h / 2 - 20} Q${x + w / 2} ${y + h / 2} ${x + w / 2 - 20} ${y + h / 2} H${x - w / 2 + 20} Q${x - w / 2} ${y + h / 2} ${x - w / 2} ${y + h / 2 - 20} V${y - h / 2 + 20} Q${x - w / 2} ${y - h / 2} ${x - w / 2 + 20} ${y - h / 2}Z`;
@@ -28,7 +32,7 @@ function shotGasRows(t) { const g = clamp((t - MK("sco2") + .2) / .4);
 function shotBasilGas(t) { const inner = `<rect x="1090" y="400" width="540" height="540" fill="#FFF6E4"/>` + T(1360, 520, "PHOTOSYNTHESIS", 30, "#2E6A1C") + TF(1360, 590, 1, tag519("CARBON DIOXIDE", 30))
     + T(1360, 690, "↔", 70, INK605) + T(1360, 780, "RESPIRATION", 30, "#A0441A") + TF(1360, 850, 1, tag519("OXYGEN", 32));
   return softGround("#163F78", "#2F72B8", 351) + roundPanel(1360, 670, 270, inner, "#FFF6E4", "bg605")
-    + stageCast("basil", 650, 1430, 1170, t, { look: 2, poses: [[0, "thinking"], [LA("s105") - .15, "sit"], [LB("s105") + .1, "arms_crossed"]], jump: [[LB("s105") + .3, 8]] }) + say("s105", 1060, 170, t, { maxW: 520 }); }
+    + stageCast("basil", 650, 1430, 1170, t, { look: 2, nofx: true, poses: [[0, "thinking"], [LA("s105") - .15, "sit"], [LB("s105") + .1, "arms_crossed"]], jump: [[LB("s105") + .3, 8]] })   /* fix pass: no pose-swap sparkle ring (at this size it landed on RESPIRATION) */ + say("s105", 1060, 170, t, { maxW: 520 }); }
 // 36 CU: Momo (curious: so in the day, a plant does both?), the plant in the sunshine in a round panel (a deep teal ground)
 function shotMomoBoth(t) { const inner = `<rect x="1080" y="380" width="560" height="560" fill="#CFEAFF"/><circle cx="1500" cy="470" r="120" fill="url(#e605Sun)"/>` + TF(1500, 470, .8, sunIcon605(1))
     + `<path d="M1080 860 Q1360 820 1640 860 V940 H1080Z" fill="#7CC25A"/>` + TF(1330, 880, .62, potPlant605(t, { sun: 1 }));
@@ -81,11 +85,11 @@ const SH_SPOT = () => [
   { t0: SCN.spot.t0, kind: "INS", subj: ["easel", "pip"], scene: "spot", label: "INSERT (Pip the host): Pip beside his easel MY NOTES in the room; line 1 lights as he reads",
     render: (t) => spotBG(t) + TF(1200, 1150, .64, easelP605(t, { lit: noteLit(t) })) + stageCast("pip", 430, 1350, 800, t, { look: 3, noreact: true, poses: [[0, "pointing"], [LA("n101") - .15, "sit"]] }) + say("n101", 700, 170, t, { maxW: 660, size: 40 }) + HUD(t) },
   { t0: gapCut("n101", "n102"), kind: "INS", subj: ["easel-lines", "pip"], scene: "spot", label: "INSERT: the easel close: line 2 lit (respiration is just breathing in and out; the doodle: a pair of lungs), then line 3 lit (photosynthesis happens only in light); Pip small at the side, reading", away: 1,
-    render: (t) => spotBG(t, 600) + TF(EZ.x, EZ.y, EZ.k, easelP605(t, { lit: noteLit(t) })) + stageCast("pip", 1760, 1092, 290, t, { flip: true, look: -3, poses: [[0, "sit"]] }) + say("n102", 880, 170, t, { maxW: 900, size: 44 }) + say("n102b", 880, 170, t, { maxW: 900, size: 44 }) + HUD(t) },
+    render: (t) => spotBG(t, 600) + TF(EZ.x, EZ.y - 30 * clamp((t - gapCut("n101", "n102")) / 9), EZ.k * (1 + .035 * eio(clamp((t - gapCut("n101", "n102")) / 9))), easelP605(t, { lit: noteLit(t) })) /* fix pass: slow push-in on the easel; Pip fully in frame, idling */ + stageCast("pip", 1735, 1058, 290, t, { flip: true, poses: [[0, "sit"]], ...idleBud605(t, 8, -3) }) + say("n102", 880, 170, t, { maxW: 900, size: 44 }) + say("n102b", 880, 170, t, { maxW: 900, size: 44 }) + HUD(t) },
   { t0: gapCut("n102b", "n103"), kind: "INS", subj: ["prompt"], scene: "spot", label: "INSERT: SPOT THE MISTAKE? CROSS YOUR ARMS! (the YOU arms crossed; the easel small behind)", away: 1, render: (t) => shotPrompt(t) + HUD(t) },
   { t0: LB("n103") + .2, kind: "CARD", subj: ["spot-ring"], scene: "spot", label: "CARD: the arms-crossed ring (5 s), all three lines of the notes big beside it; Pip small, shy", render: (t) => shotSpotRing(t) + HUD(t) },
   { t0: MK("bells") + .9, kind: "INS", subj: ["easel-fix", "pip"], scene: "spot", label: "INSERT: 'is just breathing in and out' struck through in red; 'Respiration releases energy from food.' in green under it; Pip shy at the side", away: 1,
-    render: (t) => spotBG(t, 1300) + TF(EZ.x, EZ.y, EZ.k, easelP605(t, { lit: [0, 0, 0], ...fixState(t) })) + stageCast("pip", 1760, 1080, 290, t, { flip: true, look: -3, poses: [[0, "oops"]], keepPose: true }) + HUD(t) },
+    render: (t) => spotBG(t, 1300) + TF(EZ.x, EZ.y - 24 * clamp((t - MK("bells") - .9) / 7), EZ.k * (1 + .03 * eio(clamp((t - MK("bells") - .9) / 7))), easelP605(t, { lit: [0, 0, 0], ...fixState(t) })) + stageCast("pip", 1735, 1058, 290, t, { flip: true, poses: [[0, "oops"]], keepPose: true, ...idleBud605(t, 9, -3) }) + HUD(t) },
   { t0: gapCut("n104", "n105"), kind: "CU", subj: ["pip"], scene: "spot", label: "CLOSE-UP: Pip shy (oops before and after his line; his talking painting while he speaks), the corrected line beside him",
     render: (t) => softGround("#2A2A6A", "#3E3E8A", 431) + LAB(TF(1400, 740, .8, fixedCard())) + stageCast("pip", 620, 1430, 1130, t, { look: 2, poses: [[0, "oops"], [LA("n105") - .15, "sit"], [LB("n105") + .1, "oops"]] }) + say("n105", 900, 190, t, { maxW: 560 }) + HUD(t) },
   { t0: gapCut("n105", "n106"), kind: "MED", subj: ["basil", "momo", "pip", "easel"], scene: "spot", label: "MEDIUM: the easel, the MARK SENTENCE strip; Basil reads it (confident), Momo arms crossed, Pip shy",
@@ -98,21 +102,27 @@ const SH_SPOT = () => [
 ];
 /* ---------------------------------------------------------------- the answer ---------------------------------------------------------------- */
 // 47: the leaf from the dark cupboard on a deep navy ground: its starch grains, many, then few (each shrinking, ENERGY sparks rising)
-function shotFewer(t) { const u = clamp((t - MK("auses") + .1) / 2.4);
-  return softGround("#1A2350", "#2A3570", 471) + TF(900, 580, 1, starchLeaf605(t, { L: 1100, n: 1 - .78 * eio(u), dim: .3, shrink: u > 0 && u < 1 ? 1 : 0 }))
+/* fix pass 12 Dec (audit: the grains jumped from big to tiny): a night clock runs from the first frame, and the grains shrink one after
+   another as it turns (each with its spark), the last ones fading */
+function shotFewer(t) { const t0 = gapCut("a101", "a102"), u = clamp((t - t0 - .3) / (MK("astarch") + .6 - t0 - .3));
+  return softGround("#1A2350", "#2A3570", 471) + TF(860, 580, 1, starchLeaf605(t, { L: 1060, n: 1 - .45 * clamp(u * 1.4 - .4), dim: .3, shrink: .95 * u }))
+    + TF(1660, 640, .62, dayClock605(t, { u: .25 + .25 * u, run: u > 0 && u < 1, label: "IN THE DARK" }))
     + chipA(t, MK("anofood") - .1, 960, 160, "NO LIGHT: NO NEW FOOD", 44, "#fff", "#1A2350") + chipA(t, MK("astarch") - .1, 960, 1000, "THE STORED STARCH IS USED UP", 42, P.sun); }
 // 48: the iodine test: a drop of iodine solution on the leaf; it stays brown: LITTLE OR NO STARCH
-function shotIodine(t) { const d = clamp((t - MK("aiodine") + .1) / 1.6);
-  return iodine605(t, { drop: d }) + chipA(t, MK("aiodine") - .1, 470, 170, "IODINE SOLUTION", 44, "#fff", "#8A5A00") + chipA(t, MK("abrown") - .1, 1500, 900, "STAYS BROWN", 50, "#B8862A", "#fff")
+/* fix pass 12 Dec (audit: iodine on a green leaf, the dropper still): first the step tiles (BOIL IN WATER, ALCOHOL: GREEN OUT, the leaf going
+   pale), then the drops keep falling and the brown stain spreads */
+function shotIodine(t) { const t0 = gapCut("a102", "a103"), d = clamp((t - MK("aiodine") + .1) / 1.6), nd = Math.max(0, (t - MK("aiodine") - 1.5) / 1.3),
+    g = eio(clamp((t - t0 - .6) / .5)), k = [clamp((t - t0) / .3), clamp((t - t0 - .45) / .3), clamp((t - MK("aiodine") + .3) / .3)], on = t < t0 + .55 ? 1 : t < MK("aiodine") - .3 ? 2 : 3;
+  return iodine605(t, { drop: g > .99 ? d : 0, drips: nd, pale: g }) + TF(195, 600, 1, prepSteps605(t, { k, on, g })) + chipA(t, MK("aiodine") - .1, 470, 170, "IODINE SOLUTION", 44, "#fff", "#8A5A00") + chipA(t, MK("abrown") - .1, 1500, 900, "STAYS BROWN", 50, "#B8862A", "#fff")
     + chipA(t, MK("abrown") + .6, 1500, 1000, "LITTLE OR NO STARCH", 40, "#fff", INK605); }
 // 49: back in the sunshine (a sky ground, the Sun): the leaf making food again, new starch grains glowing
 function shotBackLight(t) { const g = clamp((t - MK("astore") + .3) / .8);
-  return `<rect width="1920" height="1080" fill="#CFEAFF"/><circle cx="230" cy="230" r="220" fill="url(#e605Sun)"/>` + TF(230, 230, 1.4, sunIcon605(1))
+  return `<rect width="1920" height="1080" fill="#CFEAFF"/>` + sunTex605(230, 230, 120, t, { halo: .7 })   /* fix pass: a textured, glowing Sun */
     + TF(860, 600, 1, starchLeaf605(t, { L: 1050, n: .22 + .78 * g, glow: g }))
     + chipA(t, MK("aback") - .1, 760, 150, "BACK IN THE LIGHT", 46, P.sun) + chipA(t, MK("astore") - .1, 960, 1000, "STARCH STORED AGAIN", 46, "#fff", "#2E6A1C"); }
 const SH_ANSWER = () => [
   { t0: SCN.answer.t0, kind: "INS", subj: ["cards-answer"], scene: "answer", label: "INSERT: the answer: card 2 (it decreases) lights up: THE ANSWER", away: 1,
-    render: (t) => bg("daystage") + stageQ(t, QTXT) + cards3(t, [480, 960, 1440], 600, .95, { glow: (n) => n === 2 && t >= MK("anumber") - .1 ? 1 : 0, stamp: (n) => n === 2 ? ["THE ANSWER", MK("a2") + .2] : null }) + HUD(t) },
+    render: (t) => bg("daystage") + stageQ(t, QTXT) + cards3(t, [480, 960, 1440], 600, .95, { glow: (n) => n === 2 && t >= MK("anumber") - .1 ? 1 : 0, stamp: (n) => n === 2 ? ["THE ANSWER", MK("a2") + .2] : null, bob: (n) => 7 * Math.sin(t * 1.8 + n * 1.3) * (n === 2 ? 1.6 : 1), shine: (n) => n === 2 ? ((t - MK("a2") - .5) / 1.6) % 1 : 0 }) + HUD(t) },
   { t0: gapCut("a101", "a102"), kind: "INS", subj: ["starch-fewer"], scene: "answer", label: "INSERT: the leaf from the dark cupboard: its starch grains, many then few: NO LIGHT: NO NEW FOOD, THE STORED STARCH IS USED UP", render: (t) => shotFewer(t) + HUD(t) },
   { t0: gapCut("a102", "a103"), kind: "INS", subj: ["iodine"], scene: "answer", label: "INSERT: iodine solution dropped on the leaf after two days in the dark: STAYS BROWN, LITTLE OR NO STARCH", render: (t) => shotIodine(t) + HUD(t) },
   { t0: gapCut("a103", "a104"), kind: "INS", subj: ["leaf-sun"], scene: "answer", label: "INSERT: the leaf back in the sunshine, new starch grains glowing: BACK IN THE LIGHT, STARCH STORED AGAIN", render: (t) => shotBackLight(t) + HUD(t) },
@@ -164,7 +174,7 @@ function msShot(t, i) { const m = MSC[i], R = msLine(m), t0 = gapCut(m.sid, m.id
   return msDeco(i, m.bgc) + msBuddy(t, m, [[0, "sit"]], [])
     + LAB(withLine(m, (id) => markCard(t, { id, text: R.text, keys: m.keys, keyAt: m.keyAt, n: `${i + 1} of ${MSC.length}`, t0: t0 - 1, x: 600, y: 210, w: 1250, size: m.size, footer: MSFOOT })))
     + LAB(T(1200, 985, "Write it this way in your exam.", 42, "#FFF6DA", { w: 600, x: `stroke="${P.ink}" stroke-width="8" stroke-linejoin="round" paint-order="stroke"` }))
-    + (m.others ? stageCast(m.others[0], 1600, 1085, 240, t, { flip: true, look: -2, poses: [[0, "sit"]] }) + stageCast(m.others[1], 1780, 1085, 250, t, { flip: true, look: -2, poses: [[0, "sit"]] }) : "") + HUD(t); }
+    + (m.others ? stageCast(m.others[0], 1600, 1085, 240, t, { flip: true, poses: [[0, "sit"]], ...idleBud605(t, 1, -2) }) + stageCast(m.others[1], 1780, 1085, 250, t, { flip: true, poses: [[0, "sit"]], ...idleBud605(t, 2, -2) }) : "") + HUD(t); }
 function msIntro(t, i, t0) { const m = MSC[i], S = TL.lines[m.sid], R = msLine(m);
   return msSet(t, m) + `<rect width="1920" height="1080" fill="${P.night}" opacity=".35"/>`
     + OP(clamp((t - t0 - .1) / .3), msBuddy(t, m, [[0, "sit"], [S.end + .1, "pointing"], [S.end + 1.0, "sit"]], [[S.t - .1, 20]]))
@@ -183,13 +193,13 @@ const SH_END = () => [
   { t0: SCN.home.t0, kind: "WIDE", subj: ["momo", "pip", "basil", "stage"], scene: "home", label: "WIDE: tell someone at home! (the trio wave, then paws down)",
     render: (t) => bg("daystage") + stageCast("momo", 560, 1040, 400, t, { poses: [[0, "sit"], ...waveOnce(SCN.home.t0 + .2)], look: 3 }) + stageCast("pip", 960, 1040, 380, t, { poses: [[0, "sit"], ...waveOnce(SCN.home.t0 + .35)] }) + stageCast("basil", 1360, 1040, 400, t, { flip: true, look: -3, poses: [[0, "sit"], ...waveOnce(SCN.home.t0 + .5)], jump: [[SCN.home.t0 + .4, 14]] }) + logo(t) },
   { t0: SCN.kwrecap.t0, kind: "CARD", subj: ["kw-1"], scene: "kwrecap", label: "CARD: the key-word read-along (1, 2)",
-    render: (t) => sunburst(t) + stageCast("momo", 230, 1060, 300, t, { poses: [[0, "sit"]] }) + stageCast("basil", 1690, 1060, 300, t, { flip: true, poses: [[0, "sit"]] }) + logo(t) },
+    render: (t) => sunburst(t) + stageCast("momo", 230, 1060, 300, t, { poses: [[0, "sit"]], ...idleBud605(t, 4, 0) }) + stageCast("basil", 1690, 1060, 300, t, { flip: true, poses: [[0, "sit"]], ...idleBud605(t, 5, 0) }) + logo(t) },
   { t0: gapCut("uk_respiration", "hk_oxygen"), kind: "MED", subj: ["kw-2", "pip", "basil"], scene: "kwrecap", label: "MEDIUM: Pip and Basil read along (3, 4)",
     render: (t) => `<rect width="1920" height="1080" fill="#1E5A3A"/>` + `<g opacity=".3" transform="translate(960 540) rotate(${n2(-t * 8)})">${[...Array(12)].map((_, i) => `<path d="M0 0 L${n2(1400 * Math.cos(i * Math.PI / 6))} ${n2(1400 * Math.sin(i * Math.PI / 6))} L${n2(1400 * Math.cos(i * Math.PI / 6 + .16))} ${n2(1400 * Math.sin(i * Math.PI / 6 + .16))}Z" fill="#6FCF7A"/>`).join("")}</g>`
-      + stageCast("pip", 300, 1230, 520, t, { poses: [[0, "sit"]] }) + stageCast("basil", 1620, 1230, 520, t, { flip: true, poses: [[0, "sit"]] }) + logo(t) },
+      + stageCast("pip", 300, 1230, 520, t, { poses: [[0, "sit"]], ...idleBud605(t, 6, 0) }) + stageCast("basil", 1620, 1230, 520, t, { flip: true, poses: [[0, "sit"]], ...idleBud605(t, 7, 0) }) + logo(t) },
   { t0: gapCut("uk_carbon_dioxide", "hk_starch"), kind: "WIDE", subj: ["kw-3", "momo", "pip", "basil"], scene: "kwrecap", label: "WIDE: the read-along, the last pill (5, Well done!)",
     render: (t) => `<rect width="1920" height="1080" fill="#0F6E8C"/>` + `<g opacity=".28" transform="translate(960 540) rotate(${n2(t * 7)})">${[...Array(14)].map((_, i) => `<path d="M0 0 L${n2(1400 * Math.cos(i * Math.PI / 7))} ${n2(1400 * Math.sin(i * Math.PI / 7))} L${n2(1400 * Math.cos(i * Math.PI / 7 + .14))} ${n2(1400 * Math.sin(i * Math.PI / 7 + .14))}Z" fill="${P.sun}"/>`).join("")}</g>`
-      + stageCast("momo", 200, 1070, 280, t, { poses: [[0, "sit"]], look: 3 }) + stageCast("pip", 1510, 1070, 270, t, { flip: true, poses: [[0, "sit"]], look: -3 }) + stageCast("basil", 1750, 1070, 280, t, { flip: true, poses: [[0, "sit"]], look: -3 })
+      + stageCast("momo", 200, 1070, 280, t, { poses: [[0, "sit"]], ...idleBud605(t, 8, 3) }) + stageCast("pip", 1510, 1070, 270, t, { flip: true, poses: [[0, "sit"]], ...idleBud605(t, 9, -3) }) + stageCast("basil", 1750, 1070, 280, t, { flip: true, poses: [[0, "sit"]], ...idleBud605(t, 10, -3) })
       + (t >= LA("h864") - .1 ? TF(960, 1000, spring(t, LA("h864") - .1, .4), T(0, 34, "Well done!", 96, "#fff", { ls: 4, x: `stroke="${P.ink}" stroke-width="16" stroke-linejoin="round" paint-order="stroke"` })) : "") + logo(t) },
   { t0: SCN.nyk.t0, kind: "WIDE", subj: ["momo", "pip", "basil"], scene: "nyk", label: "WIDE: Say it with us! Ready? One! Two!",
     render: (t) => sunburst(t) + stageCast("momo", 560, 1040, 420, t, { poses: [[0, "sit"]], look: 3 }) + stageCast("pip", 960, 1040, 410, t, { poses: [[0, "sit"]] }) + stageCast("basil", 1360, 1040, 420, t, { flip: true, poses: [[0, "sit"]], look: -3 })
