@@ -57,7 +57,7 @@ def voices(out):
 def mix(shots_json, aud, outwav):
     import sfx_lib as L, sfx_ep04
     from sfx_lib import blip, put, fade, noise, filt
-    d = json.load(open(shots_json)); fps = d["fps"]; total = d["total"] / fps; N = int((total + 1.0) * MIX); buf = np.zeros(N); cache = {}
+    d = json.load(open(shots_json)); fps = d["fps"]; total = d["total"] / fps; N = int((total + 1.0) * MIX); buf = np.zeros(N); vbuf = np.zeros(N); cache = {}
     def snd(name):
         if name not in cache: cache[name] = resample(np.asarray(L.render(name), np.float64), L.SR, MIX)
         return cache[name]
@@ -80,8 +80,7 @@ def mix(shots_json, aud, outwav):
         at = s["start"] / fps; ln = s["n"] / fps
         if s.get("rain", True) and not s["card"]:
             k = int(at * MIX); m = int(ln * MIX) + 1; idx = (np.arange(m) + k) % len(rain); buf[k:k + m] += .16 * rain[idx][:len(buf[k:k + m])]
-        if str(s["shot"]) in V: x, _ = sf.read(os.path.join(aud, "v%03d.wav" % s["shot"])); add(resample(x, SR, MIX), at + 0.15, 1.0)
-        elif s["who"] == "(music)": add(fade(snd(pads[min(mi, 2)])[:int(ln * MIX)], .3, 1.0), at, .45); mi += 1
+        if str(s["shot"]) in V: x, _ = sf.read(os.path.join(aud, "v%03d.wav" % s["shot"])); x = resample(x, SR, MIX); i = int((at + 0.15) * MIX); x = x[:max(0, N - i)]; vbuf[i:i + len(x)] += x
         elif s["who"] == "(SFX)":
             l = s["line"].lower()
             for key, acts in RULES:
@@ -90,6 +89,57 @@ def mix(shots_json, aud, outwav):
                     break
         if s.get("flash") and "crack" not in s["line"].lower(): add(snd("thunder"), at + .15, .45)
         if s["card"] and "MONSTER" in s.get("words", "").upper(): add(snd("thunder"), at + .15, .85)          # the title: lightning and a roar of thunder
+    # ---- music: one cue per act, louder and faster in the tense parts, ducked under every spoken line -----------------
+    S = L.SR; from sfx_lib import tone, bell
+    def note(n): return 440.0 * 2 ** ((n - 69) / 12)
+    def kick(): t = np.arange(int(.22 * S)) / S; return np.sin(2 * np.pi * (42 * t + 60 * .03 * (1 - np.exp(-t / .03)))) * np.exp(-t / .10)
+    def hat(): t = np.arange(int(.05 * S)) / S; return filt(noise(.05), 6000, 12000) * np.exp(-t / .012) * .35
+    def steps(dur, bpm, div, fn):          # fn(step number) -> list of (sound, gain); div steps to a beat
+        y = np.zeros(int((dur + 1.5) * S)); st = 60.0 / bpm / div
+        for k in range(int(dur / st)):
+            for x_, g_ in fn(k): put(y, x_, k * st, g_)
+        return y[:int(dur * S)]
+    def loop(name, dur): x_ = np.asarray(L.render(name), np.float64); return np.tile(x_, int(dur * S / len(x_)) + 1)[:int(dur * S)]
+    def cue_sneak(dur):          # tiptoe plucks in D minor over a quiet tense pad
+        pat = [50, None, 53, None, 57, None, 56, None, 55, None, 53, None, 52, None, None, None]
+        return .55 * loop("pad_tension", dur) + steps(dur, 96, 2, lambda k: [(tone(note(pat[k % 16]), .32, K=8, mellow=9.0), .50)] if pat[k % 16] else [])
+    def cue_chase(dur):          # the climax: driving bass, kick and hats, brass stabs
+        bass = [38, 38, 41, 38, 45, 38, 48, 45]; roots = [0, 0, -4, -2]
+        def f(k):
+            bar = k // 8; r = roots[bar % 4]; out = [(tone(note(bass[k % 8] + r), .20, K=6, mellow=5.0), .75), (hat(), .8 if k % 2 else .35)]
+            if k % 2 == 0: out.append((kick(), 1.0))
+            if k % 8 == 0: out += [(tone(note(n_ + r), .34, K=10, mellow=4.0), .28) for n_ in (62, 65, 69)]
+            if k % 16 == 12: out += [(tone(note(n_ + r), .16, K=10, mellow=4.0), .24) for n_ in (69, 72)]
+            return out
+        return steps(dur, 152, 2, f) + .35 * loop("pad_tension", dur)
+    def cue_build(dur):          # the rescue against the clock: an ostinato that climbs and grows
+        arp = [45, 52, 57, 52, 60, 52, 57, 52]
+        def f(k):
+            bar = k // 8; r = (0, 0, 3, 5)[bar % 4]; out = [(tone(note(arp[k % 8] + r), .20, K=7, mellow=7.0), .50)]
+            if k % 4 == 0: out.append((kick(), .8))
+            if k % 4 == 2: out.append((hat(), .6))
+            return out
+        y = steps(dur, 126, 2, f) + .5 * loop("pad_tension", dur); return y * np.linspace(.55, 1.15, len(y))
+    def cue_fly(dur):            # the flight: open and lifting
+        arp = [48, 55, 60, 64, 67, 64, 60, 55]
+        return .8 * loop("pad_wonder", dur) + steps(dur, 104, 2, lambda k: [(tone(note(arp[k % 8] + (0, 5, 7, 0)[(k // 8) % 4]), .30, K=6, mellow=8.0), .32)])
+    def cue_tender(dur):         # the twist and the dawn: warm pad, a slow bell tune
+        mel = [76, 79, 84, 83, 79, 81, 79, 76]
+        return loop("pad_wonder", dur) + steps(dur, 40, 1, lambda k: [(bell(note(mel[k % 8]), 2.2, tau=.8, bright=.6), .30)])
+    CUES = {"COLD OPEN": (cue_sneak, .42), "ACT 1": (cue_sneak, .36), "ACT 2": (cue_fly, .42), "ACT 3": (cue_sneak, .40), "ACT 4": (cue_chase, .62), "ACT 5": (cue_tender, .40), "ACT 6": (cue_build, .55), "CLOSE": (cue_tender, .50)}
+    mus = np.zeros(N); acts = []
+    for s_ in d["shots"]:
+        if not acts or acts[-1][0] != s_["act"]: acts.append([s_["act"], s_["start"] / fps, 0.0])
+        acts[-1][2] = (s_["start"] + s_["n"]) / fps
+    for name, t0, t1 in acts:
+        key = next((k for k in CUES if name.startswith(k)), None)
+        if not key: continue
+        fn, g = CUES[key]; y = fade(resample(fn(t1 - t0), S, MIX), 1.0, 1.5); y = y / max(1e-6, np.sqrt(np.mean(y ** 2))) * 0.10; i = int(t0 * MIX); y = y[:max(0, N - i)]; mus[i:i + len(y)] += g / .42 * y; print("MUSIC %-34s %6.1f to %6.1f s  %s" % (name, t0, t1, fn.__name__))
+    ti = next((s_ for s_ in d["shots"] if s_["card"]), None)
+    if ti: add(snd("stinger"), ti["start"] / fps + .1, .5)
+    add(snd("riser"), max(0, next(t0 for n_, t0, t1 in acts if n_.startswith("ACT 4")) - 2.2), .5)
+    w = int(.25 * MIX); env = np.convolve(np.abs(vbuf), np.ones(w) / w, "same"); duck = 1 - .55 * np.clip(env / .02, 0, 1); duck = np.convolve(duck, np.ones(w) / w, "same")          # the music drops under speech
+    buf = buf + vbuf + mus * duck
     pk = np.abs(buf).max(); buf = buf / max(1.0, pk / .95); sf.write(outwav, buf.astype(np.float32), MIX); print("MIX done: %.1f s, peak %.2f before limiting" % (len(buf) / MIX, pk))
 if sys.argv[1] == "voices": voices(sys.argv[2])
 else: mix(*sys.argv[2:5])
