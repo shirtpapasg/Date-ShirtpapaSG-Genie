@@ -250,6 +250,20 @@ assert len(SH) == len(ROWS), (len(SH), len(ROWS))
 # Shots seen through the eyes of the "mistaken" character, the crocodile (teacher, 12 Dec 2026): low on the water, looking where she looks
 for i_, (ey, lk) in {22: ("Croc", "Momo"), 50: ("Croc", "Crate"), 53: ("Croc", "Crate")}.items(): SH[i_].update(kind="POV", eye=ey, look=lk)
 SH[50].update(fwd=0.9, mv={"Croc": (0.5, -0.3)})          # she is already close to the crate here: the camera sits further back on her head
+# Teacher, 12 Dec 2026: fewer crowd shots. "The most, include 2 to 3 characters in a scene. Use close up during speech to draw audience
+# closer to these characters." So a spoken line is never played on a wide or crowd shot: it becomes a close-up of the speaker, a group
+# shot keeps at most three, and in close, medium and group shots only the three talking characters nearest the subject stay in the picture.
+TALK = ("Pip", "Momo", "Basil", "Glitch", "Lim", "Farmer", "EggFarmer", "Ranger", "Salesman"); CROWD_FIX = []
+for i_, (sh, row) in enumerate(zip(SH, ROWS)):
+    spk = {"GLITCH": "Glitch", "Uncle Lim": "Lim", "Egg farmer": "EggFarmer"}.get(row[2], row[2])
+    if sh["kind"] in ("CARD", "POV", "INS") or spk not in TALK: continue
+    names = set(STAGE[sh["stg"]]) | set(sh.get("set", {})); names -= set(sh.get("hide", []))
+    if "only" in sh: names &= set(sh["only"])
+    if spk not in names: continue
+    if sh["kind"] in ("WIDE", "HIGH") or (sh["kind"] == "GRP" and spk not in sh["focus"]): CROWD_FIX.append((i_, sh["kind"])); sh["kind"] = "CU"; sh["focus"] = spk; sh.pop("D", None); sh.pop("el", None)
+    elif sh["kind"] in ("CU", "MED") and sh["focus"] != spk and sh["focus"] in TALK and spk not in sh.get("mv", {}): CROWD_FIX.append((i_, "focus %s -> %s" % (sh["focus"], spk))); sh["focus"] = spk          # every shot has a focus: usually the one speaking (teacher)
+    elif sh["kind"] == "GRP" and len(sh["focus"]) > 3: CROWD_FIX.append((i_, "GRP%d" % len(sh["focus"]))); sh["focus"] = [spk] + sorted((k for k in sh["focus"] if k != spk), key=lambda k: abs(STAGE[sh["stg"]].get(k, sh.get("set", {}).get(k, [0]))[0] - STAGE[sh["stg"]].get(spk, sh.get("set", {}).get(spk, [0]))[0]))[:2]
+print("CROWD shots changed to close-ups or trimmed:", CROWD_FIX)
 # ---------------------------------------------------------------- render
 meta = []; g = 0; ALLN = list(C) + list(THINGS)
 def obj(n): return C[n]["lane"] if n in C else THINGS[n]
@@ -343,6 +357,11 @@ for si, (sh, row) in enumerate(zip(SH, ROWS)):
     for k, v in sh.get("set", {}).items(): pl[k] = list(v)
     for k in sh.get("hide", []): pl.pop(k, None)
     if "only" in sh: pl = {k: v for k, v in pl.items() if k in sh["only"]}
+    if sh["kind"] in ("CU", "MED", "GRP"):          # at most three talking characters in a close shot: the subject(s), the speaker, then the nearest
+        fc = [sh["focus"]] if isinstance(sh["focus"], str) else list(sh["focus"]); spk_ = {"GLITCH": "Glitch", "Uncle Lim": "Lim", "Egg farmer": "EggFarmer"}.get(row[2], row[2]); keep = [k for k in fc if k in TALK]
+        if spk_ in pl and spk_ in TALK and spk_ not in keep: keep.append(spk_)
+        cx_ = sum(pl[k][0] for k in fc if k in pl) / max(1, len([k for k in fc if k in pl])); rest = sorted((k for k in pl if k in TALK and k not in keep), key=lambda k: abs(pl[k][0] - cx_))
+        for k in rest[max(0, 3 - len(keep)):]: pl.pop(k)
     for nme in ALLN:
         if nme not in pl: obj(nme).location = (0, 0, -300)
     light(sh.get("light", "night")); WATER.location.z = sh.get("water", -0.12) if not sh.get("low") else -0.34; MUDF.location.z = (-0.16 - 0.4 + 0.0) if sh.get("low") else -300; GAPC.location.z = 0 if sh.get("gap") else -300; STACK.location.z = -300 if sh.get("gap") else 0

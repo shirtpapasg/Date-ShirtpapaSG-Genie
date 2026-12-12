@@ -325,3 +325,11 @@ reached at the approved sizes, pose it as far as the real limbs go and tell her;
 Shrinking is not covered by her words, but ask before any resize that she has not seen.
 
 PERMISSION (teacher, 12 Dec 2026): "yes, lengthen Pip's arms for the pup shots only". Pip's arms are 1.8 times longer, same thickness, ONLY in the EP4 shots where he carries the otter pup (shots 100 to 104 and any other shot using `pupP`). This is not a general permission.
+
+## STANDING RULES (teacher, 12 Dec 2026): focus, close-ups, few characters per shot
+
+"try to reduce on these shots where many characters are shown. The most, include 2 to 3 characters in a scene. Use close up
+during speech to draw audience closer to these characters". "there must be 'focus' in a scene. What's the focus? usually is
+the one speaking".
+- Every shot has ONE focus, usually the speaker. A spoken line is played on a close-up of the speaker, not on a wide or crowd shot.
+- At most two to three characters in a shot. Wide shots with everyone are only for a brief establishing moment or action.
