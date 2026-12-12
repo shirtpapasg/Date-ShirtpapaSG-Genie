@@ -132,7 +132,7 @@ const SH_ANSWER = () => [
 function shotPayWide(t) { const a = MK("yta"), c = [1500, 520], z = 1.3, sp = [960, 640], [mx, my] = W2S(c, z, sp, ...SEAT("top"));
   return hill(c, z, sp) + stageCast("pip", ...W2S(c, z, sp, 1000, hillY521(1000) + 40), 300, t, { poses: [[0, "surprised"]], look: 3 }) + stageCast("basil", ...W2S(c, z, sp, 1210, hillY521(1210) + 40), 310, t, { poses: [[0, "thinking"]], look: 3 })
     + stageCast("momo", mx, my + 22, 320, t, { flip: true, look: -3, poses: [[0, "sit"]], noreact: true, achieved: true, held: PULSE_FAST, jump: [[a + .3, 10], [a + .9, 10]] })
-    + sfxWord(t, a + .2, 600, 260, "THUMP-THUMP-THUMP!", { size: 44, d: 1.5, rot: -6 }) + LOGO(t); }
+    + sfxWord(t, a + .2, 1300, 780, "THUMP-THUMP-THUMP!", { size: 32, d: 1.5, rot: -6 }) + LOGO(t); }
 function shotPayoff(t) { const c = [1830, 340], z = 2.1, sp = [1260, 740], [mx, my] = W2S(c, z, sp, ...SEAT("top"));
   return hill(c, z, sp, { blur: 2 }) + stageCast("momo", mx, my + 50, 700, t, { flip: true, look: -3, noreact: true, achieved: true, poses: [[0, "sit"]], held: PULSE_FAST })
     + chipA(t, MK("yhigher") - .1, 520, 880, "HEART RATE: HIGHER", 50, P.sun) + say("y101", 600, 210, t, { maxW: 640 }) + LOGO(t); }
