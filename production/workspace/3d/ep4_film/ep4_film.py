@@ -295,16 +295,18 @@ def perform(nme, c, L, t, sp):
         pre = "Left" if s_ > 0 else "Right"; aimb(rig, pre + "Arm", ldir(L, (s_ * up[0], up[1], up[2])), e); aimb(rig, pre + "ForeArm", ldir(L, (s_ * fo[0], fo[1], fo[2])), e)
         if hand: aimb(rig, pre + "Hand", ldir(L, (s_ * hand[0], hand[1], hand[2])), e)
     def head(axis, deg): bone_turn(rig, "Head", Quaternion(axis, math.radians(deg)))
-    if nme == "Pip" and sp["hold"]:          # Pip's arms wrap round the pup he carries (arms lengthened 1.8x: measured 0.21 m, 0.37 m needed)
-        for pre in ("Left", "Right"): B[pre + "Arm"].matrix_basis = B[pre + "Arm"].matrix_basis @ Matrix.Scale(1.8, 4)
+    if nme == "Pip" and sp["hold"]:          # Pip's arms wrap round the pup he carries (arms 1.8x longer but no thicker: measured 0.21 m, 0.37 m needed)
+        for pre in ("Left", "Right"):          # longer, NOT thicker: each arm bone is stretched along its own length only (a uniform scale made him look muscular)
+            for b_ in ("ForeArm", "Hand"): rig.data.bones[pre + b_].inherit_scale = 'NONE'
+            for b_ in ("Arm", "ForeArm"): B[pre + b_].matrix_basis = B[pre + b_].matrix_basis @ Matrix.Diagonal((1, 1.8, 1, 1))
         bpy.context.view_layer.update()
         for s_ in (1, -1): arm(s_, (0.35, -0.90, -0.15), (-0.45, -0.85, -0.05), 1.0)
         if nme == sp["spk"]: head(X, 5 * math.sin(2 * math.pi * 0.9 * t))
         return
     if nme == sp["spk"] and actor:
         e = sm(min((t - 0.05) / 0.4, (sp["dur"] - 0.1 - t) / 0.4)); tgt = sp["pt"]
-        if tgt:          # present or point at the thing the line is about
-            tp = (obj(tgt).matrix_world @ Vector((-1.0, 0, 0.9))) if tgt == "BoatS" else obj(tgt).matrix_world.translation + Vector((0, 0, 0.45))          # the cages stand at the boat's stern end; v = tp - L.matrix_world.translation; pre = "Left" if v.dot(X) > 0 else "Right"; d = (tp - (rig.matrix_world @ B[pre + "Arm"].head)).normalized(); wg = 0.07 * math.sin(2 * math.pi * 1.2 * t)
+        if tgt:          # present or point at the thing the line is about (the cages stand at the boat's stern end)
+            tp = (obj(tgt).matrix_world @ Vector((-1.0, 0, 0.9))) if tgt == "BoatS" else obj(tgt).matrix_world.translation + Vector((0, 0, 0.45)); v = tp - L.matrix_world.translation; pre = "Left" if v.dot(X) > 0 else "Right"; d = (tp - (rig.matrix_world @ B[pre + "Arm"].head)).normalized(); wg = 0.07 * math.sin(2 * math.pi * 1.2 * t)
             aimb(rig, pre + "Arm", (d + Z * 0.10).normalized(), e); aimb(rig, pre + "ForeArm", (d + Z * (0.16 + wg)).normalized(), e); head(Z, max(-35, min(35, math.degrees(math.atan2(v.dot(X), v.dot(Y))))) * 0.5 * e)
         else:
             for s_, up, fo, wg in GEST[sp["g"]]: ph_ = math.sin(2 * math.pi * 1.5 * t + (0 if s_ > 0 else 1.3)); arm(s_, up, (fo[0] + wg[0] * ph_, fo[1] + wg[1] * ph_, fo[2] + wg[2] * ph_), e)
