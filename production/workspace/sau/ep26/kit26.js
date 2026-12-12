@@ -235,7 +235,19 @@ function cStream(p) { const g = nG(p); g.a = el("path", {fill: "none", stroke: W
   g.d = [0, 1, 2, 3, 4].map(() => el("circle", {r: 7, fill: WAT, stroke: WAT2, "stroke-width": 3}, g));
   g.set = (x1, y1, x2, y2, t, k) => { const d = `M${x1} ${y1} Q${x1 + 30} ${y1 + 20} ${lerp(x1, x2, .8)} ${lerp(y1, y2, .5)} T${x2} ${y2}`; [g.a, g.b].forEach(e => set(e, "d", d)); op(g, k > 0 ? 1 : 0);
     [g.a, g.b].forEach(e => { set(e, "stroke-dasharray", "30 14"); set(e, "stroke-dashoffset", -t * 300); }); g.d.forEach((c, i) => { const u = ((t * 2.4 + i / 5) % 1); set(c, "cx", lerp(x1, x2, u) + 20 * Math.sin(i * 3)); set(c, "cy", lerp(y1, y2, u * u)); op(c, k); }); };
+  // water leaving a rim at (x1, y1), heading ang degrees below the horizontal toward x2, then falling under gravity to (x2, y2):
+  // a parabola with a vertical axis (the control point sits on the exit line, half-way across), the drops move as projectiles
+  g.pour = (x1, y1, x2, y2, t, k, ang = 15) => { const dx = x2 - x1, dy = y2 - y1, A = clamp(ang / 75) * 75 * Math.PI / 180;
+    const sl = Math.min(Math.tan(A), .8 * dy / Math.max(Math.abs(dx), 1)), cx = x1 + dx / 2, cy = y1 + sl * Math.abs(dx) / 2, w = .45 + .55 * clamp(k);
+    const d = `M${x1} ${y1} Q${cx} ${cy} ${x2} ${y2}`; [g.a, g.b].forEach(e => set(e, "d", d)); op(g, k > 0 ? 1 : 0); set(g.a, "stroke-width", 16 * w); set(g.b, "stroke-width", 9 * w);
+    [g.a, g.b].forEach(e => { set(e, "stroke-dasharray", "30 14"); set(e, "stroke-dashoffset", -t * 300); });
+    g.d.forEach((c, i) => { const u = (t * 2.4 + i / 5) % 1, v = 1 - u; set(c, "cx", v * v * x1 + 2 * u * v * cx + u * u * x2 + 5 * Math.sin(i * 3)); set(c, "cy", v * v * y1 + 2 * u * v * cy + u * u * y2); op(c, k); }); };
   return g; }
+// the lowest lip of a pail (cPail) turned clockwise by al degrees about (0, -110) after scale sc, placed at (x, y); returns [x, y]
+const cPailLip = (x, y, al, sc = 1) => [-1, 1].map(s => { const [a, b] = cRot(s * 110 * sc, -220 * sc + 110, al); return [x + a, y - 110 + b]; }).sort((p, q) => q[1] - p[1])[0];
+// pour from a pail turned over by al degrees: water reaches the lip from about 75 degrees and is gone by about 170
+function cPailPour(str, pail, x, y, al, sc, yF, t) { const L = cPailLip(x, y, al, sc), f = clamp((al - 72) / 14) * (1 - clamp((al - 130) / 25));
+  op(pail.w, 1 - clamp((al - 70) / 70)); str.pour(L[0], L[1], L[0] + 60 * sc + 20, yF, t, f, Math.max(5, al - 90)); }
 
 /* one adult Aedes, small, for wide shots: q9Moz with its wings buzzing; the feet stand on y = 120 of the drawing */
 function cMoz(p, o = {}) { const g = nG(p); g.m = q9Moz(g, o); g.m.fly(o.fly === undefined ? 1 : o.fly); return g; }

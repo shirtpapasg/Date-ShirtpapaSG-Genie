@@ -27,10 +27,17 @@ function eSwirl(p, col = "#4cc9f0", w = 1) { const g = nG(p); g.c = [0, 1, 2].ma
 // the plate on its own (a dish seen a little from above), held by a hand at its left rim; g.w = the water; g.tip(k)
 function ePlate(p, o = {}) { const g = nG(p); g.d = nG(g); el("path", xA({d: "M-200 0 A200 44 0 0 0 200 0 L186 26 A186 38 0 0 1 -186 26 Z", fill: "#b5633b"}), g.d);
   el("ellipse", xA({cx: 0, cy: 0, rx: 200, ry: 44, fill: "#d98a5f"}), g.d); g.w = el("ellipse", {cx: 0, cy: 2, rx: 172, ry: 34, fill: WAT, stroke: WAT2, "stroke-width": 4}, g.d);
-  if (o.hands !== false) g.h = [-1, 1].map(sd => { const h = nG(g.d, {transform: `translate(${sd * 196} 8)`});
-    const fa = nG(h, {transform: `rotate(${sd * -8})`}); el("rect", xA({x: -32, y: 0, width: 64, height: 300, rx: 30, fill: SKN, "stroke-width": 6}), fa); el("rect", xA({x: -44, y: 250, width: 88, height: 700, rx: 30, fill: "#3a86ff", "stroke-width": 6}), fa);
+  const gx = o.grip || 196, gy = o.grip ? 44 * Math.sqrt(Math.max(0, 1 - (gx / 200) ** 2)) : 8;
+  if (o.hands !== false) g.h = [-1, 1].map(sd => { const h = nG(g.d, {transform: `translate(${sd * gx} ${gy})`});
+    const fa = nG(h, {transform: `rotate(${sd * -8})`}); el("rect", xA({x: -32, y: 0, width: 64, height: 300, rx: 30, fill: SKN, "stroke-width": 6}), fa); el("rect", xA({x: -44, y: 250, width: 88, height: 1500, rx: 30, fill: "#3a86ff", "stroke-width": 6}), fa);
     el("ellipse", xA({cx: 0, cy: 6, rx: 44, ry: 38, fill: SKN, "stroke-width": 6}), h); el("ellipse", xA({cx: -sd * 18, cy: -26, rx: 24, ry: 14, fill: SKN, "stroke-width": 5}), h); return h; });
   return g; }
+// tip a held plate clockwise by th degrees about its centre (cx, cy): the RIGHT rim goes down, the pool runs to that low side,
+// and the stream leaves the LOWEST point of the rim and falls into (x2, y2). dr = how much has drained (0..1), fl = flow (0..1)
+function ePlateTip(pl, str, cx, cy, th, dr, x2, y2, t, fl) { tf(pl, `translate(${cx} ${cy}) rotate(${th})`); const e = clamp(th / 35);
+  tf(pl.w, `translate(${95 * e + 40 * dr} ${2 * e}) scale(${Math.max(.05, 1 - .5 * e - .4 * dr)} ${Math.max(.05, 1 - .25 * e - .5 * dr)})`); op(pl.w, 1 - ramp(dr, .85, 1));
+  const r = th * Math.PI / 180, ph = Math.atan2(44 * Math.cos(r), 200 * Math.sin(r)), px = 200 * Math.cos(ph), py = 44 * Math.sin(ph);
+  str.pour(cx + px * Math.cos(r) - py * Math.sin(r) + 3, cy + px * Math.sin(r) + py * Math.cos(r), x2, y2, t, fl * (1 - ramp(dr, .9, 1)), th); }
 
 /* ======================================================================================================================
    COLD OPEN (c0 silent, the hook, Basil). An HDB corridor in late-afternoon light: the series pupil waters a potted plant by the door; water
@@ -51,8 +58,8 @@ S.coldOpen = (() => { const s = scene("coldOpen", "#f3ead2", "#e2d8bd"), st = xW
   s.run = t => { const a = (w, f) => xW("hook", w, f), t0 = SC.coldOpen.t0, c0 = xSeg("c0"), tw = c0 ? c0.t0 : t0, tB = a("nursery", .3) - .15, tC = a("breath", .7) - .2;
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, t >= tC);
     // A: watering; the plate fills; the bzzz; the wave
-    const pour = ramp(t, tw + .3, tw + .9) * (1 - ramp(t, tw + 3.2, tw + 3.6)), A = -8 - 62 * ramp(t, tw, tw + .6), R = 50 + 45 * pour;
-    const tip = cKidCanRun(s.kid, 800, 800, .95, A, R); xBodyLife(s.kid, t); s.str.set(tip[0], tip[1], tip[0] + 45, Math.max(tip[1] + 50, 655), t, pour);
+    const pour = ramp(t, tw + .3, tw + .9) * (1 - ramp(t, tw + 3.2, tw + 3.6)), A = -8 - 62 * ramp(t, tw, tw + .6), R = 50 + 65 * pour;
+    const tip = cKidCanRun(s.kid, 800, 800, .95, A, R); xBodyLife(s.kid, t); s.str.pour(tip[0], tip[1], tip[0] + 40, Math.max(tip[1] + 60, 655), t, pour, A + R - 28);
     s.drips.forEach((d, i) => { const u = ((t - tw - 1.2) * 1.6 + i / 3) % 1; set(d, "cx", 1080 + (i - 1) * 30); set(d, "cy", 800 - 20 + 26 * u); op(d, t > tw + 1.2 ? .9 : 0); });
     op(s.cor.pot.water, .35 + .65 * ramp(t, tw + 1, tw + 3.5));
     const fa = ramp(t, tw + 2.1, tw + 2.4), wv = on(t, tw + 2.9, tw + 4.2, .2); tf(s.kid.armF, `translate(-6 -300) rotate(${8 - 150 * wv + 25 * wv * Math.sin(t * 14)})`);
@@ -135,18 +142,19 @@ S.turn = (() => { const s = scene("turn", "#caf0f8", "#ade8f4"), st = xWhole(s);
   s.A = nG(st); s.camA = nG(s.A); eBg(s.camA, "#caf0f8", "#ade8f4"); el("rect", {x: -700, y: 820, width: 3300, height: 600, fill: "#c9c2b2"}, s.camA);
   s.pot = q9Pot(s.camA, {plant: false}); s.loop = cLoop(s.camA, 330, {k: .7}); s.lA = g19Label(s.A, "clean, stagnant water", "#2a9d8f", 52);
   s.B = nG(st); eBg(s.B, "#fff3c4", "#ffe8a3"); s.coin = cCoin(s.B, 150); s.drop = cDrop(s.B, 150); s.eq = xT(s.B, 0, 0, "=", 140, "#6c757d", {class: ""}); s.lB = g19Label(s.B, "as little as a 20-cent coin", "#e85d04", 54);
-  s.C = nG(st); s.camC = nG(s.C); eBg(s.camC, "#caf0f8", "#ade8f4"); el("rect", {x: -700, y: 820, width: 3300, height: 600, fill: "#c9c2b2"}, s.camC);
+  s.C = nG(st); s.camC = nG(s.C); eBg(s.camC, "#caf0f8", "#ade8f4"); el("rect", {x: -700, y: 820, width: 3300, height: 1800, fill: "#c9c2b2"}, s.camC);
   s.trap = nG(s.camC); el("ellipse", xA({cx: 0, cy: 0, rx: 110, ry: 28, fill: "#8d99ae", "stroke-width": 5}), s.trap); for (let i = -3; i <= 3; i++) el("line", {x1: i * 26, y1: -18, x2: i * 26, y2: 18, stroke: INK, "stroke-width": 3}, s.trap);
-  s.pl = ePlate(s.camC); s.str = cStream(s.camC); s.loopC = cLoop(s.camC, 330, {k: .7}); s.stamp = xRubber(s.C, "NO WATER, NO NEW MOSQUITOES!", "#2d6a4f", 64);
+  s.pl = ePlate(s.camC, {grip: 110}); s.str = cStream(s.camC); s.loopC = cLoop(s.camC, 330, {k: .7}); s.stamp = xRubber(s.C, "NO WATER, NO NEW MOSQUITOES!", "#2d6a4f", 64);
   s.run = t => { const a = (w, f) => xW("turn", w, f), t0 = SC.turn.t0, tB = a("even", .5) - .1, tC = a("no", .8) - .15;
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, t >= tC);
     eCam(s.camA, t, [[t0, 810, 480, 1], [tB, 700, 560, 1.12]]); tf(s.pot, "translate(420 830) scale(1.3)"); tf(s.loop, `translate(1180 430) scale(${Math.max(0, pop(t, t0 + .2)) * .95})`);
     s.loop.ar.forEach((q, i) => op(q, .4 + .6 * on(t, t0 + .6 + i * .5, 1e9, .2))); popAt(s.lA, 420, 230, t, a("stagnant", .5));
     const kS = SHORT ? 1.5 : 1; popAt(s.coin, SHORT ? 560 : 500, 460, t, tB + .1, kS); popAt(s.drop, SHORT ? 1190 : 1120, 480, t, tB + .5, kS); popAt(s.eq, SHORT ? 875 : 810, 500, t, tB + .4, kS); popAt(s.lB, SHORT ? 870 : 810, SHORT ? 760 : 800, t, a("coin", .7) - .2, SHORT ? 1.4 : 1);
-    const k = ease(ramp(t, tC + .1, tC + .9)); tf(s.trap, "translate(700 900)"); tf(s.pl, `translate(${lerp(420, 560, k)} ${lerp(830, 640, k)}) rotate(${-38 * ease(ramp(t, tC + .5, tC + 1.2))})`);
-    op(s.pl.w, 1 - ramp(t, tC + 1.1, tC + 2.4)); s.str.set(700, 600, 700, 880, t, on(t, tC + 1.1, tC + 2.6, .2));
+    // the plate is lifted over the drain and tipped more and more: the pool runs to the low (right) rim and pours off it into the drain
+    const k = ease(ramp(t, tC + .1, tC + .7)), th = 46 * ease(ramp(t, tC + .35, tC + 2)); tf(s.trap, "translate(700 900)");
+    ePlateTip(s.pl, s.str, lerp(420, 505, k), lerp(830, 600, k), th, ramp(t, tC + .9, tC + 2.2), 712, 892, t, clamp((th - 16) / 8));
     tf(s.loopC, "translate(1260 430) scale(.85)"); const g = ramp(t, tC + 1.6, tC + 2.4); s.loopC.st.forEach((q, i) => op(q, i === 0 ? 1 : 1 - .72 * g)); s.loopC.ar.forEach(q => op(q, 1 - .8 * g));
-    eCam(s.camC, t, [[tC, 810, 480, 1], [tC + 4, 900, 500, 1.08]]); xStampRun(s.stamp, SHORT ? 870 : 810, 150, t, a("mosquitoes#2", .9) - .1, -4); };
+    eCam(s.camC, t, [[tC, 810, 480, 1], [tC + 4, 900, 500, 1.08]]); xStampRun(s.stamp, SHORT ? 870 : 650, SHORT ? 90 : 125, t, a("mosquitoes#2", .9) - .1, -4); };
   return s; })();
 
 /* ======================================================================================================================
@@ -166,11 +174,11 @@ S.wipeout = (() => { const s = scene("wipeout", "#ffd6a5", "#fdffb6"), st = xWho
   room(s.P[0]); s.hp = cHardPot(s.P[0]); s.trw = cTrowel(s.P[0]); s.hB = cHand(s.P[0], "#3a86ff", SKN);
   // L
   room(s.P[1]); s.trL = nG(s.P[1]); el("ellipse", xA({cx: 0, cy: 0, rx: 110, ry: 28, fill: "#8d99ae", "stroke-width": 5}), s.trL); for (let i = -3; i <= 3; i++) el("line", {x1: i * 26, y1: -18, x2: i * 26, y2: 18, stroke: INK, "stroke-width": 3}, s.trL);
-  s.potL = q9Pot(s.P[1], {plant: true}); s.plL = ePlate(s.P[1]); s.strL = cStream(s.P[1]); s.brL = cBrush(s.P[1]);
+  s.potL = q9Pot(s.P[1], {plant: true}); s.plL = ePlate(s.P[1], {grip: 110}); s.strL = cStream(s.P[1]); s.brL = cBrush(s.P[1]);
   // O
   room(s.P[2]); s.pail = cPail(s.P[2]); s.strO = cStream(s.P[2]);
   // C
-  room(s.P[3]); s.vase = cVase(s.P[3]); s.eod = chip(s.P[3], "every other day", "#3a86ff", {fs: 48}); s.jug = nG(s.P[3]); el("path", xA({d: "M-60 -90 H60 L70 60 H-70 Z", fill: "#bde0fe", "fill-opacity": .7, "stroke-width": 6}), s.jug); el("path", xA({d: "M60 -90 L110 -120", "stroke-width": 10}), s.jug); s.strC = cStream(s.P[3]);
+  room(s.P[3]); s.vase = cVase(s.P[3]); s.eod = chip(s.P[3], "every other day", "#3a86ff", {fs: 48}); s.jug = nG(s.P[3]); el("path", xA({d: "M-60 -90 H60 L70 60 H-70 Z", fill: "#bde0fe", "fill-opacity": .7, "stroke-width": 6}), s.jug); el("path", xA({d: "M-60 -90 L-110 -120", "stroke-width": 10}), s.jug); s.strC = cStream(s.P[3]);
   // K
   eBg(s.P[4], "#8ecae6", "#e0fbfc"); s.gut = cGutter(s.P[4]); s.lad = cLadder(s.P[4], 560); s.gu = cAdult(s.P[4], 400); s.land = chip(s.P[4], "landed homes", "#bc4749", {fs: 44});
   // the letter tiles
@@ -187,14 +195,14 @@ S.wipeout = (() => { const s = scene("wipeout", "#ffd6a5", "#fdffb6"), st = xWho
     op(s.hp.cr, 1 - ramp(u, .8, 1.6)); s.hp.bits.forEach((b, i) => { const k = ramp(u, .5 + i * .08, .9 + i * .08); tf(b, `translate(${(i - 6) * 6 * k} ${-30 * Math.sin(Math.PI * clamp(k)) })`); op(b, ramp(u, .4, .6)); });
     // L: lift, tip into the floor trap, then scrub
     u = t - T[1]; tf(s.potL, "translate(1000 820) scale(1.1)"); op(s.potL.water, 0); tf(s.trL, "translate(560 900)"); const kl = ease(ramp(u, .1, .9));
-    tf(s.plL, `translate(${lerp(1000, 420, kl)} ${lerp(820, 600, kl)}) rotate(${-40 * ease(ramp(u, .9, 1.4)) * (1 - ramp(u, 2.2, 2.6))})`); op(s.plL.w, 1 - ramp(u, 1.2, 2.2)); s.strL.set(560, 590, 560, 880, t, on(u, 1.2, 2.3, .2));
-    tf(s.brL, `translate(${420 + 60 * Math.sin(u * 9)} 560)`); op(s.brL, ramp(u, 2.5, 2.7));
+    const thL = 46 * ease(ramp(u, .55, 1.9)) * (1 - ramp(u, 2.25, 2.6)); ePlateTip(s.plL, s.strL, lerp(1000, 360, kl), lerp(820, 580, kl), thL, ramp(u, 1, 2.15), 568, 892, t, clamp((thL - 16) / 8));
+    tf(s.brL, `translate(${360 + 60 * Math.sin(u * 9)} 540)`); op(s.brL, ramp(u, 2.5, 2.7));
     // O: the pail turns upside down
-    u = t - T[2]; const ko = ease(ramp(u, .3, 1.3)); tf(s.pail, `translate(810 ${lerp(820, 600, ko) + 220 * ko}) rotate(${180 * ko}) translate(0 ${110 * ko})`); op(s.pail.w, 1 - ramp(u, .6, .9)); s.strO.set(900, 560, 980, 820, t, on(u, .6, 1.3, .15));
-    tf(s.pail, `translate(810 ${820 - 110 * Math.sin(Math.PI * ko)}) rotate(${180 * ko} 0 -110)`);
+    u = t - T[2]; const ko = ease(ramp(u, .2, 1.8)), yo = 820 - 110 * Math.sin(Math.PI * ko); tf(s.pail, `translate(810 ${yo}) rotate(${180 * ko} 0 -110)`); cPailPour(s.strO, s.pail, 810, yo, 180 * ko, 1, 835, t);
     // C: the old water goes, fresh water in
     u = t - T[3]; tf(s.vase, "translate(760 820) scale(1.3)"); const kd = ramp(u, .3, 1), kf = ramp(u, 1.4, 2.4); tf(s.vase.w, `translate(0 ${120 * kd - 120 * kf})`); set(s.vase.w, "fill", u > 1.2 ? "#a2e4ff" : WAT);
-    tf(s.jug, `translate(1120 ${lerp(420, 330, ramp(u, 1, 1.3))}) rotate(${-35 * on(u, 1.2, 2.5, .2)})`); op(s.jug, ramp(u, .9, 1.1)); s.strC.set(1040, 300, 830, 560, t, on(u, 1.4, 2.4, .15)); popAt(s.eod, 1150, 720, t, T[3] + .5);
+    { const yj = lerp(420, 330, ramp(u, 1, 1.3)), aj = -(36 * ease(ramp(u, 1.05, 1.4)) + 22 * ramp(u, 1.4, 2.4)) * (1 - ramp(u, 2.45, 2.8)), [sx, sy] = cRot(-110, -120, aj), [ex, ey] = cRot(-50, -30, aj);
+      tf(s.jug, `translate(1120 ${yj}) rotate(${aj})`); op(s.jug, ramp(u, .9, 1.1)); s.strC.pour(1120 + sx, yj + sy, 782, 575, t, on(u, 1.4, 2.4, .15), Math.atan2(ey, Math.abs(ex)) * 180 / Math.PI); } popAt(s.eod, 1150, 720, t, T[3] + .5);
     // K: a grown-up on a ladder clears the gutter
     u = t - T[4]; tf(s.gut, "translate(810 160)"); tf(s.lad, "translate(1050 900)"); tf(s.gu, `translate(1060 ${lerp(900, 650, ease(ramp(u, 0, .8)))})`); s.gu.walk(u < .8 ? u * 10 : 0);
     tf(s.gu.arm, `translate(0 -210) rotate(${-150 + 20 * Math.sin(u * 6) * ramp(u, .8, 1)})`); op(s.gut.leaves, 1 - ramp(u, 1, 2.4)); popAt(s.land, 400, 820, t, T[4] + .3);
