@@ -296,9 +296,12 @@ def perform(nme, c, L, t, sp):
         if hand: aimb(rig, pre + "Hand", ldir(L, (s_ * hand[0], hand[1], hand[2])), e)
     def head(axis, deg): bone_turn(rig, "Head", Quaternion(axis, math.radians(deg)))
     if nme == "Pip" and sp["hold"]:          # Pip's arms wrap round the pup he carries at their real size
-        # NO lengthening or enlarging of his arms (teacher, 12 Dec 2026: strictly no enlargement in any model without her permission).
+        # PERMITTED by the teacher (12 Dec 2026: "yes, lengthen Pip's arms for the pup shots only"): 1.8x longer along each bone, the same thickness, only here
+        for pre in ("Left", "Right"):
+            for b_ in ("ForeArm", "Hand"): rig.data.bones[pre + b_].inherit_scale = 'NONE'
+            for b_ in ("Arm", "ForeArm"): B[pre + b_].matrix_basis = B[pre + b_].matrix_basis @ Matrix.Diagonal((1, 1.8, 1, 1))
         bpy.context.view_layer.update()
-        for s_ in (1, -1): arm(s_, (0.55, -0.80, -0.20), (0.0, -1.0, -0.10), 1.0)          # paws on the pup's flanks: as far round as his real arms (0.21 m) reach
+        for s_ in (1, -1): arm(s_, (0.45, -0.88, -0.15), (-0.50, -0.82, -0.05), 1.0)          # round the pup's middle
         if nme == sp["spk"]: head(X, 5 * math.sin(2 * math.pi * 0.9 * t))
         return
     if nme == sp["spk"] and actor:

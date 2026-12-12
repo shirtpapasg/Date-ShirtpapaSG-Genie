@@ -323,3 +323,5 @@ Rule: never scale up, lengthen, thicken or stretch any model or any part of a mo
 approved size, for any reason, in any shot, unless the teacher has said yes to that exact change. If a pose cannot be
 reached at the approved sizes, pose it as far as the real limbs go and tell her; do not resize to make it work.
 Shrinking is not covered by her words, but ask before any resize that she has not seen.
+
+PERMISSION (teacher, 12 Dec 2026): "yes, lengthen Pip's arms for the pup shots only". Pip's arms are 1.8 times longer, same thickness, ONLY in the EP4 shots where he carries the otter pup (shots 100 to 104 and any other shot using `pupP`). This is not a general permission.
