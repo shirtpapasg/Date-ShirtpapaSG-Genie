@@ -39,12 +39,12 @@ function xCard(p, head, col, w = 960, h = 600) { const g = el("g", {}, p); el("r
 function xSil(p, col = "#4361ee") { const g = el("g", {}, p); el("circle", xA({cy: -250, r: 52, fill: col, "stroke-width": 5}), g);
   el("path", xA({d: "M-72 0 Q-82 -150 -42 -186 Q0 -200 42 -186 Q82 -150 72 0 Z", fill: col, "stroke-width": 5}), g); return g; }
 // two-row label: the thing's name above, what kind of thing below (rule 10: one kind of label per row)
-function xRows(p, a, b, ca = INK, cb = "#6d597a", fa = 54, fb = 44) { const g = el("g", {}, p); const w = Math.max(a.length * fa * .56, b.length * fb * .56) + 80;
+function xRows(p, a, b, ca = INK, cb = "#6d597a", fa = 54, fb = 44) { if (SHORT) { fa = Math.max(fa * 1.25, 58); fb = Math.max(fb * 1.25, 50); } const g = el("g", {}, p); const w = Math.max(a.length * fa * .56, b.length * fb * .56) + 80;
   el("rect", {x: -w / 2, y: -86, width: w, height: 172, rx: 26, fill: "#fff", stroke: INK, "stroke-width": 6, filter: "url(#sh)"}, g);
   tx(g, {x: 0, y: -16, "text-anchor": "middle", "font-size": fa, "font-weight": 700, fill: ca}, a); el("path", {d: `M${-w / 2 + 30} 8 H${w / 2 - 30}`, stroke: "#dee2e6", "stroke-width": 4}, g);
   tx(g, {x: 0, y: 60, "text-anchor": "middle", "font-size": fb, "font-weight": 700, fill: cb}, b); g.w = w; return g; }
 // a plain label: a thin line from the thing to its words (no arrowheads)
-function pLab(p, dx, dy, text, col = INK, fs = 40) { const g = el("g", {}, p); el("path", {d: `M0 0 L${dx} ${dy}`, stroke: "#fff", "stroke-width": 10, "stroke-linecap": "round"}, g);
+function pLab(p, dx, dy, text, col = INK, fs = 40) { if (SHORT) fs = Math.max(fs * 1.3, 50); const g = el("g", {}, p); el("path", {d: `M0 0 L${dx} ${dy}`, stroke: "#fff", "stroke-width": 10, "stroke-linecap": "round"}, g);
   el("path", {d: `M0 0 L${dx} ${dy}`, stroke: INK, "stroke-width": 4.5, "stroke-linecap": "round"}, g);
   const w = text.length * fs * .56 + 36; el("rect", {x: dx - w / 2, y: dy - fs * 1.1, width: w, height: fs * 1.25, rx: 14, fill: "#fff", stroke: INK, "stroke-width": 4}, g);
   tx(g, {x: dx, y: dy - fs * .25, "text-anchor": "middle", "font-size": fs, "font-weight": 700, fill: col}, text); return g; }
@@ -89,7 +89,7 @@ const pStar = (p, r, col) => el("path", {d: `M0 ${-r} Q${r * .16} ${-r * .16} ${
 function pShock(p) { const g = el("g", {}, p); g.c = [["#FFC83A", 0, 1], ["#FF8FB1", -.9, .75], ["#2EC4B6", -1.7, .55]].map(([c, dr, k]) => { const e = el("circle", {fill: "none", stroke: c}, g); e.dr = dr; e.k = k; return e; });
   g.at = (x, y, r, o, w = 26) => { op(g, o); g.c.forEach(e => { set(e, "cx", x); set(e, "cy", y); set(e, "r", Math.max(1, r + e.dr * w)); set(e, "stroke-width", w * e.k); }); }; return g; }
 const pLabRun = (g, x, y, t, a) => { tf(g, `translate(${x} ${y})`); op(g, ramp(t, a - .1, a + .25)); };
-const povCard17 = (p, text) => chip(p, text, "#1b1b3a", {fs: 36});
+const povCard17 = (p, text) => chip(p, text, "#1b1b3a", {fs: SHORT ? 48 : 36});   // 12 Dec: 36 px+ in a Short
 const pCard = (c, t, a, b, y = 820) => { tf(c, `translate(810 ${y}) scale(${Math.max(0, pop(t, a))})`); op(c, on(t, a, b, .3)); };
 
 /* EP17 drawings for last time's answer (the water bear, its tun, moss) */
@@ -305,7 +305,8 @@ function g19Pin(p, col = "#e63946", s = 1) { const g = el("g", {}, p), i = el("g
   el("path", {d: "M0 0 C-14 -26 -30 -40 -30 -62 A30 30 0 1 1 30 -62 C30 -40 14 -26 0 0 Z", fill: col, stroke: "#fff", "stroke-width": 6}, i);
   el("path", {d: "M0 0 C-14 -26 -30 -40 -30 -62 A30 30 0 1 1 30 -62 C30 -40 14 -26 0 0 Z", fill: "none", stroke: INK, "stroke-width": 2.5}, i); el("circle", {cy: -62, r: 11, fill: "#fff"}, i); return g; }
 const g19PinRun = (g, x, y, t, a, s = 1) => { const k = Math.max(0, pop(t, a, .4)); tf(g, `translate(${x} ${y - 50 * (1 - ramp(t, a, a + .3))}) scale(${s * k})`); op(g, ramp(t, a - .05, a + .1)); };
-function g19Label(p, text, col = INK, fs = 40, bg = "#fff") { const g = el("g", {}, p), w = text.length * fs * .56 + 40;
+function g19Label(p, text, col = INK, fs = 40, bg = "#fff") { if (SHORT) fs = Math.max(fs * 1.3, 50);   // 12 Dec: Shorts text at least 36 px after the scene is scaled down
+  const g = el("g", {}, p), w = text.length * fs * .56 + 40;
   el("rect", {x: -w / 2, y: -fs * .95, width: w, height: fs * 1.35, rx: fs * .4, fill: bg, stroke: INK, "stroke-width": 4, filter: "url(#sh)"}, g);
   tx(g, {x: 0, y: fs * .02, "text-anchor": "middle", "font-size": fs, "font-weight": 700, fill: col}, text); return g; }
 
@@ -382,7 +383,7 @@ function g19Ruler(p, inches, k) { const g = el("g", {}, p), W = inches * 2.54 * 
   el("rect", xA({x: -20, y: -70, width: W + 40, height: 140, rx: 10, fill: "#ffe8a3", "stroke-width": 5}), g);
   for (let i = 0; i <= inches; i++) { const x = i * 2.54 * k; el("path", {d: `M${x} -70 V${i % 4 === 0 ? -22 : -40}`, stroke: INK, "stroke-width": 4}, g); if (i % 2 === 0) xT(g, x, -2, String(i), 24, INK); }
   for (let c = 0; c <= Math.floor(inches * 2.54); c++) { const x = c * k; el("path", {d: `M${x} 70 V${c % 5 === 0 ? 30 : 50}`, stroke: INK, "stroke-width": c % 5 === 0 ? 4 : 2.5}, g); if (c % 5 === 0) xT(g, x, 26, String(c), 22, INK); }
-  xT(g, W + 70, -28, "in", 30, INK); xT(g, W + 70, 50, "cm", 30, INK); return g; }
+  xT(g, W + 70, -28, "in", SHORT ? 50 : 30, INK); xT(g, W + 70, 50, "cm", SHORT ? 50 : 30, INK); return g; }
 // a grey cloud base (flat bottom, lumpy top), w wide, its base at y = 0
 function g19Base(p, w, col = "#6c757d", sd = 5) { const g = el("g", {}, p); seed = sd; const id = "g19b" + (++xUid), cp = el("clipPath", {id}, xDefs()); el("rect", {x: -w, y: -2000, width: 2 * w, height: 2000}, cp);
   const c = el("g", {"clip-path": `url(#${id})`}, g), O = el("g", {}, c), F = el("g", {}, c);

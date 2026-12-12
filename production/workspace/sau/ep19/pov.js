@@ -425,7 +425,7 @@ S.povSpout = (() => { const s = scene("povSpout", "#6c757d", "#adb5bd"), st = xW
     xVis(s.A, t < tW); xVis(s.B, xIn(t, tW, tIn)); xVis(s.C, t >= tIn);
     // A: the funnel comes down (picture only)
     const kA = sg13 ? ease(ramp(t, sg13.t0 + .2, sg13.t0 + 2.4)) : 1; s.wA.sp.set(t, kA, {spot: 1 - ramp(kA, .7, 1) * .5, spray: ramp(t, (sg13 ? sg13.t0 : t0) + 2.0, (sg13 ? sg13.t0 : t0) + 2.8)});
-    xWordRun(s.whoosh, 1180, 420, t, (sg13 ? sg13.t0 : t0) + 1.4, 1.8, -6);
+    xWordRun(s.whoosh, SHORT ? 880 : 1180, 420, t, (sg13 ? sg13.t0 : t0) + 1.4, 1.8, -6);
     // B: the full spout; then the skater inset
     tf(s.camB, t < tLk ? `translate(700 600) scale(${1.6 + .1 * ramp(t, tW, tLk)}) translate(-700 -600)` : ""); s.wB.sp.set(t, 1, {spray: 1, bend: 30}); popAt(s.lB, 700, 120, t, tW + .2); const ks = Math.max(0, pop(t, tLk)); tf(s.sk, `translate(1220 470) scale(${ks})`);
     const ai = ramp(t, a("pulling", 1.5) - .2, a("pulling", 1.5) + .6), sp = lerp(2, 9, ai); tf(s.skater, `translate(0 20) scale(${Math.cos(t * sp) >= 0 ? 1 : -1} 1)`);

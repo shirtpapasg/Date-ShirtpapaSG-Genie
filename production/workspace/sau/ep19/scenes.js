@@ -247,10 +247,10 @@ S.safeLightning = (() => { const s = scene("safeLightning", "#6c757d", "#adb5bd"
 S.hailWorld = (() => { const s = scene("hailWorld", "#90e0ef", "#caf0f8"), st = xWhole(s), KCM = 27;
   s.A = el("g", {}, st); s.mapA = g19Map(s.A, GEO19.SG, {sea: "#48cae4", land: "#b7e4c7"}); s.pinA = g19Pin(s.A, "#e63946", 1.2); s.labA = g19Label(s.A, "Bukit Batok", INK, 46);
   s.hA = []; seed = 18; for (let i = 0; i < 14; i++) s.hA.push({e: el("circle", {r: 8, fill: "#fff", stroke: "#5390d9", "stroke-width": 3}, s.A), x: (rnd() - .5) * 220, p: rnd()});
-  s.dA = chip(s.A, "🧊 hail · 25 June 2013", "#118ab2", {fs: 44}); s.rare = chip(s.A, "Hail is rare in Singapore", "#1b1b3a", {fs: 42});
+  s.dA = chip(s.A, "🧊 hail · 25 June 2013", "#118ab2", {fs: SHORT ? 56 : 44}); s.rare = chip(s.A, "Hail is rare in Singapore", "#1b1b3a", {fs: SHORT ? 56 : 42});
   s.B = el("g", {}, st); xBg(s.B, xGrad([[0, "#03045e"], [1, "#3a0ca3"]])); seed = 19; for (let i = 0; i < 70; i++) el("circle", {cx: -150 + rnd() * 1920, cy: -60 + rnd() * 1080, r: 1.5 + rnd() * 2.5, fill: "#fff", opacity: .3 + rnd() * .5}, s.B);
-  s.gl = g19Globe(s.B, 400); tf(s.gl, "translate(810 480)"); s.gV = s.gl.pin(-100.28, 43.89, "#e63946", "USA"); s.dB = chip(s.B, "🧊 July 2010", "#118ab2", {fs: 44});
-  s.C = el("g", {}, st); xBg(s.C, xGrad([[0, "#e0fbfc"], [1, "#a2d2ff"]])); s.hC = g19BigHail(s.C, 10.2 * KCM); s.ruC = g19Ruler(s.C, 8, KCM); s.lC = chip(s.C, "8 inches = 20 cm across", "#3a0ca3", {fs: 46});
+  s.gl = g19Globe(s.B, 400); tf(s.gl, "translate(810 480)"); s.gV = s.gl.pin(-100.28, 43.89, "#e63946", "USA"); s.dB = chip(s.B, "🧊 July 2010", "#118ab2", {fs: SHORT ? 56 : 44});
+  s.C = el("g", {}, st); xBg(s.C, xGrad([[0, "#e0fbfc"], [1, "#a2d2ff"]])); s.hC = g19BigHail(s.C, 10.2 * KCM); s.ruC = g19Ruler(s.C, 8, KCM); s.lC = chip(s.C, "8 inches = 20 cm across", "#3a0ca3", {fs: SHORT ? 56 : 46});
   s.D = el("g", {}, st); s.mapD = el("g", {}, s.D); g19Map(s.mapD, GEO19.US, {main: "usa", lines: "states", sea: "#90e0ef", land: "#e9edc9", mainCol: "#b7e4c7"});
   s.sdD = el("path", {d: GEO19.US.sd, fill: "#ffd166", stroke: INK, "stroke-width": 4}, s.mapD); s.pinD = g19Pin(s.mapD, "#e63946", 1.3); s.labD = g19Label(s.mapD, "Vivian, South Dakota", INK, 46); s.usD = g19Label(s.mapD, "USA", "#386641", 52);
   s.E = el("g", {}, st); xBg(s.E, xGrad([[0, "#fff1e6"], [1, "#ffd6a5"]])); s.hE = g19BigHail(s.E, 10.2 * KCM * .8); s.vbE = g19Volleyball(s.E, 10.5 * KCM * .8); s.ruE = g19Ruler(s.E, 8, KCM * .8);
@@ -266,7 +266,8 @@ S.hailWorld = (() => { const s = scene("hailWorld", "#90e0ef", "#caf0f8"), st = 
     const kU = ease(ramp(t, tU + .1, tU + 1.6)); s.gl.view(g19Lon(103.8, -98, kU, true), lerp(5, 38, kU)); s.gl.lit(0, ramp(kU, .7, 1)); s.gl.pinRun(s.gV, t, tU + 1.5); popAt(s.dB, 810, 960, t, a("july", .45));
     // C: true size (KCM px per cm; drawn at scale it fits the screen)
     tf(s.hC, `translate(640 440) scale(${Math.max(0, pop(t, tH + .05))}) rotate(${4 * Math.sin(t)})`); tf(s.ruC, `translate(${640 - 4 * 2.54 * KCM} 790)`); op(s.ruC, ramp(t, a("eight", .55) - .2, a("eight", .55) + .1));
-    popAt(s.lC, 1150, 200, t, a("inches", .58)); op(s.lC, ramp(t, a("inches", .58) - .05, a("inches", .58) + .1));
+    popAt(s.lC, SHORT ? 810 : 1150, 200, t, a("inches", .58));   // 12 Dec: centred in the Short (it ran off the right edge)
+    op(s.lC, ramp(t, a("inches", .58) - .05, a("inches", .58) + .1));
     // D: Vivian, South Dakota
     const [vx, vy] = GEO19.US.vivian; tf(s.mapD, `translate(810 520) scale(1.5) translate(${-vx} ${-vy})`); op(s.sdD, ramp(t, a("south", .67) - .2, a("south", .67) + .2));
     g19PinRun(s.pinD, vx, vy, t, tV + .2, .8); popAt(s.labD, vx, vy + 56, t, a("vivian", .64), .7); popAt(s.usD, vx + 260, vy + 220, t, tV + .1, .7);
@@ -282,9 +283,9 @@ S.hailWorld = (() => { const s = scene("hailWorld", "#90e0ef", "#caf0f8"), st = 
    round them -> on "mostly" a gentle fair-weather waterspout over turquoise water, flat cloud bases, the Sun out, a boat far away. */
 S.spoutWorld = (() => { const s = scene("spoutWorld", "#90e0ef", "#caf0f8"), st = xWhole(s);
   s.A = el("g", {}, st); s.mapA = el("g", {}, s.A); g19Map(s.mapA, GEO19.SG, {sea: "#48cae4", land: "#b7e4c7"});
-  s.icA = [[-520, 330], [560, 360], [380, -260]].map(([x, y]) => { const g = g19SpoutIcon(s.A, 1.1); g.xy = [810 + x * .9, 480 + y * .9]; return g; }); s.cA = chip(s.A, "🌀 about 3 waterspouts a year", "#2d6a4f", {fs: 46});
+  s.icA = [[-520, 330], [560, 360], [380, -260]].map(([x, y]) => { const g = g19SpoutIcon(s.A, 1.1); g.xy = [810 + x * .9, 480 + y * .9]; return g; }); s.cA = chip(s.A, "🌀 about 3 waterspouts a year", "#2d6a4f", {fs: SHORT ? 56 : 46});
   s.B = el("g", {}, st); s.mapB = el("g", {}, s.B); g19Map(s.mapB, GEO19.SG, {sea: "#48cae4", land: "#b7e4c7"}); s.pinB = g19Pin(s.B, "#e63946", 1.2); s.icB = g19SpoutIcon(s.B, 1.3);
-  s.labB = g19Label(s.B, "East Coast", INK, 46); s.dB = chip(s.B, "🌀 10 July 2021", "#2d6a4f", {fs: 46});
+  s.labB = g19Label(s.B, "East Coast", INK, 46); s.dB = chip(s.B, "🌀 10 July 2021", "#2d6a4f", {fs: SHORT ? 56 : 46});
   s.C = el("g", {}, st); s.mapC = el("g", {}, s.C); g19Map(s.mapC, GEO19.US, {main: "usa", lines: "states", sea: "#90e0ef", land: "#e9edc9", mainCol: "#b7e4c7"}); el("path", {d: GEO19.US.fl, fill: "#ffd166", stroke: INK, "stroke-width": 3}, s.mapC);
   // 12 Dec: the Florida Keys drawn (1:10m islands, they were missing), the map zoomed in on them, strokes kept thin; the pin on the Keys, a ring round the chain
   el("path", {d: GEO19.US.keys, fill: "#ffd166", stroke: INK, "stroke-width": 2}, s.mapC); s.mapC.querySelectorAll("path").forEach(e => e.setAttribute("vector-effect", "non-scaling-stroke"));
@@ -322,7 +323,7 @@ S.tornado = (() => { const s = scene("tornado", "#adb5bd", "#e9ecef"), st = xWho
   el("path", {d: "M810 -900 V2000", stroke: INK, "stroke-width": 10}, s.B); s.rL = xRows(s.B, "waterspout", "over water", INK, "#1d6fa3", 50, 42); s.rR = xRows(s.B, "tornado", "over land", INK, "#9c6644", 50, 42);
   s.C = el("g", {}, st); s.mapC = el("g", {}, s.C); g19Map(s.mapC, GEO19.US, {main: "usa", lines: "states", sea: "#90e0ef", land: "#e9edc9", mainCol: "#b7e4c7"});
   s.icC = []; seed = 70; for (let i = 0; i < 26; i++) { const g = el("g", {}, s.C); emo(g, 0, 0, 74, "🌪️"); s.icC.push({e: g, x: 520 + rnd() * 760, y: 320 + rnd() * 380, p: rnd()}); }
-  s.cC = chip(s.C, "🌪️ about 1,200 tornadoes a year", "#6a040f", {fs: 46});
+  s.cC = chip(s.C, "🌪️ about 1,200 tornadoes a year", "#6a040f", {fs: SHORT ? 56 : 46});
   s.D = el("g", {}, st); s.mapD = el("g", {}, s.D); g19Map(s.mapD, GEO19.US, {main: "usa", lines: "states", sea: "#90e0ef", land: "#e9edc9", mainCol: "#b7e4c7"});
   s.plD = el("path", {d: GEO19.US.plains, fill: "#e9c46a", opacity: .55, stroke: "#9c6644", "stroke-width": 4, "stroke-dasharray": "14 10"}, s.mapD);
   s.okD = el("path", {d: GEO19.US.ok, fill: "#f4a261", stroke: INK, "stroke-width": 4}, s.mapD); s.ksD = el("path", {d: GEO19.US.ks, fill: "#f4a261", stroke: INK, "stroke-width": 4}, s.mapD);
@@ -330,8 +331,8 @@ S.tornado = (() => { const s = scene("tornado", "#adb5bd", "#e9ecef"), st = xWho
   s.run = t => { const a = (w, f) => xW("f5", w, f), t0 = SC.tornado.t0, tW = a("waterspout", .38) - .1, tU = a("usa", 1.5) - .1, tM = a("many", 1.6) - .1, sg = xSeg("f5");
     const cu = xCUrun(s.cuM, "momo3", t); if (s.spM) s.spM.set(t, 1, {spray: 1});
     xVis(s.A, t < tW); xVis(s.B, xIn(t, tW, tU)); xVis(s.C, xIn(t, tU, tM)); xVis(s.D, t >= tM);
-    s.toA.run(t); popAt(s.rA, SHORT ? 900 : 470, SHORT ? 330 : 300, t, a("tornado", .1) + .1);   /* 12 Dec: in a Short, next to the funnel */ popAt(s.far, 470, 470, t, a("ground", .3) - .2);
-    s.wL.sp.set(t, 1, {spray: 1, bend: 20}); s.toR.run(t); popAt(s.rL, 400, 840, t, a("water", .5) - .1); popAt(s.rR, 1170, 840, t, tW + .2);
+    s.toA.run(t); popAt(s.rA, SHORT ? 900 : 470, SHORT ? 330 : 300, t, a("tornado", .1) + .1);   /* 12 Dec: in a Short, next to the funnel */ popAt(s.far, SHORT ? 760 : 470, SHORT ? 540 : 470, t, a("ground", .3) - .2);
+    s.wL.sp.set(t, 1, {spray: 1, bend: 20}); s.toR.run(t); popAt(s.rL, SHORT ? 440 : 400, 840, t, SHORT ? tW + .4 : a("water", .5) - .1);   /* 12 Dec: in the Short the map comes in right after "water", so the label lands with its partner */ popAt(s.rR, 1170, 840, t, tW + .2);
     tf(s.mapC, "translate(810 480) scale(1) translate(-810 -480)"); const n = Math.round(26 * ramp(t, a("twelve", .67) - .3, a("year", .72) + .3)); s.icC.forEach((c, i) => tf(c.e, `translate(${c.x} ${c.y}) rotate(${6 * Math.sin(t * 2.2 + c.p * 6)}) scale(${i < n ? 1 + .06 * Math.sin(t * 6 + c.p * 9) : 0} ${i < n ? 1 : 0})`));   // 12 Dec: each tornado sways and spins
     popAt(s.cC, 810, 110, t, a("about", .64));
     const [ox, oy] = GEO19.US.okLab, [kx, ky] = GEO19.US.ksLab, [lx, ly] = GEO19.US.plainsLab; tf(s.mapD, `translate(810 480) scale(1.45) translate(${-(ox + kx) / 2} ${-(oy + ky) / 2})`);
@@ -501,7 +502,7 @@ S.close = (() => { const s = scene("close", "#8ecae6", "#fefae0"), st = xWhole(s
 /* Shorts: "Watch the full episode": the globe turning slowly over Singapore, India and the USA, the episode card */
 S.watchS = (() => { const s = scene("watchS", "#03045e", "#3a0ca3"), st = xWhole(s);
   xBg(st, xGrad([[0, "#03045e"], [1, "#3a0ca3"]])); seed = 25; for (let i = 0; i < 70; i++) el("circle", {cx: -150 + rnd() * 1920, cy: -60 + rnd() * 1080, r: 1.5 + rnd() * 2.5, fill: "#fff", opacity: .3 + rnd() * .5}, st);
-  s.gl = g19Globe(st, 380); tf(s.gl, "translate(810 430)"); s.pins = [[103.82, 1.35, "Singapore"], [88.36, 22.57, "India"], [-81.4, 24.7, "USA"]].map(([lo, la, l]) => s.gl.pin(lo, la, "#e63946", l));
+  s.gl = g19Globe(st, 380); tf(s.gl, "translate(810 430)"); s.pins = [[103.82, 1.35, "Singapore", {dx: 70, dy: 70}], [88.36, 22.57, "India"], [-81.4, 24.7, "USA"]].map(([lo, la, l, o]) => s.gl.pin(lo, la, "#e63946", l, o));   // 12 Dec: Singapore label below its pin (the bigger Short labels met India's)
   s.c = chip(st, "▶ TheOneApp, Explored · EP 19", "#f72585", {fs: 50});
   s.run = t => { const t0 = SC.watchS.t0, D = SC.watchS.t1 - t0, k = ease(clamp((t - t0) / (D + .6))); s.gl.view(g19Lon(70, -90, k, false), 18); s.gl.lit(1, 1);
     s.pins.forEach((p, i) => s.gl.pinRun(p, t, t0 + .1 + i * .1)); popAt(s.c, 810, 930, t, t0 + .2); };
