@@ -1,0 +1,180 @@
+/* ep23/scenes.js: TheOneApp, Explored EP23 "Why does ice float? Density, and how fish survive a frozen lake" (the narrated scenes from the
+   cold open to the turn; the world, the textbook links and the end are in ep23/scenes2.js, the BE THE THING journey in ep23/pov.js).
+   Load after common.js, geo_map.js, ep23/geo23.js, ep23/kid23.js, ep23/spr23.js, ep23/mouth23.js, ep23/lib23.js and ep23/kit23.js.
+   Built from ep23/SCRIPT.md after the go of 11 Dec 2026.
+   Rule 9: ice cubes float with about nine-tenths under the surface; the water block is about 9 % heavier than the same-size ice block (a
+   small tilt); oil floats on water, a metal spoon sinks, the ice cube floats in water (never shown in the oil); water is densest at about
+   4 °C; the "what if" lake has no fish in it. Rule 10: one kind of label per row. Rule 3: calm and gentle.
+   House rules: cut, don't pan (pictures change on Heart's words, never inside a buddy's line); no still picture over 10 s; the wrong idea
+   gets a ✗ at the start (never a strikeout) and is replaced within 10 s by "Ice is LESS dense than water, so it floats". */
+
+const xHas = (seg, w) => !!(TL.cues[seg] && TL.cues[seg][w] !== undefined);
+const eQ = (p, fs = 220, col = "#ffd60a") => xT(p, 0, fs * .36, "?", fs, col);
+const eQRun = (g, x, y, t, a) => tf(g, `translate(${x} ${y}) scale(${Math.max(0, pop(t, a)) * (1 + .05 * Math.sin(t * 5))})`);
+// the wrong idea (✗ at the start) and the right one (✓, green)
+function eWrong(p) { const g = el("g", {}, p); el("rect", xA({x: -560, y: -70, width: 1120, height: 140, rx: 36, fill: "#fff", stroke: "#e63946", "stroke-width": 10}), g);
+  xT(g, 0, 20, "✗ Solids are always denser, so ice should sink", 50, "#c1121f", {class: ""}); return g; }
+function eRight(p) { const g = el("g", {}, p); el("rect", xA({x: -560, y: -70, width: 1120, height: 140, rx: 36, fill: "#e9f5db", stroke: "#2d6a4f", "stroke-width": 10}), g);
+  xT(g, 0, 20, "✓ Ice is LESS dense than water, so it floats", 52, "#2d6a4f", {class: ""}); return g; }
+// a night sky with stars and a soft meteor streak (EP22, the Geminids, last time)
+function eNight(p) { const g = el("g", {}, p); xBg(g, xGrad([[0, "#0b132b"], [1, "#3a506b"]])); seed = 222;
+  for (let i = 0; i < 70; i++) el("circle", {cx: -150 + rnd() * 1920, cy: -60 + rnd() * 700, r: 1.5 + rnd() * 3, fill: "#fff", opacity: .5 + rnd() * .5}, g);
+  g.m = el("path", {d: "M0 0 L-260 -110", stroke: "#fff", "stroke-width": 7, "stroke-linecap": "round"}, g); el("path", {d: "M-700 760 Q400 700 810 740 T2600 720 V1300 H-700 Z", fill: "#1b263b"}, g); return g; }
+
+/* ======================================================================================================================
+   COLD OPEN (c0 silent, the hook): a Singapore hawker centre in the afternoon: a glass of iced Milo is set down, CLINK!, the cubes bob and
+   float, most of each cube under the surface; card "📍 A HAWKER CENTRE, SINGAPORE" -> on "winter" Dal Lake at dawn, a thin sheet of ice,
+   houseboats ("📍 DAL LAKE, KASHMIR, INDIA") -> on "Minnesota" a frozen lake with small ice-fishing shelters ("📍 MINNESOTA, USA") -> on
+   "under" a cut-away: a carp resting under the ice -> on "So" the question, chips 🧊 · ❓ · 🐟. */
+S.coldOpen = (() => { const s = scene("coldOpen", "#ffe8c2", "#f7c98b"), st = xWhole(s);
+  s.A = el("g", {}, st); s.cam = el("g", {}, s.A); s.hk = kHawker(s.cam); s.gl = kGlass(s.cam);
+  s.shd = el("ellipse", {cx: 810, cy: 765, rx: 150, ry: 26, fill: INK, opacity: .18}, s.cam); s.cam.insertBefore(s.shd, s.gl);
+  s.fl = g19Label(s.A, "most of each cube is UNDER the surface", "#0077b6", 40); s.card = povCard17(st, "📍 A HAWKER CENTRE, SINGAPORE");
+  s.B = el("g", {}, st); s.dal = kDal(s.B, {sky: ["#f4a261", "#fde2c3"], sun: true, ice: .95, snow: 1, w1: "#7fa6bd", w2: "#3f6e8a"}); s.cB = chip(s.B, "📍 DAL LAKE, KASHMIR, INDIA", "#e85d04", {fs: 50});
+  s.C = el("g", {}, st); kSnowLake(s.C); s.sh = [[-40, "#e63946"], [380, "#3a86ff"], [1320, "#ffb703"], [1660, "#2a9d8f"]].map(([x, c]) => { const h = kShelter(s.C, c, .7); tf(h, `translate(${x} ${600 + (x % 3) * 10})`); return h; });
+  s.fC = [[700, "#e76f51"], [1010, "#457b9d"]].map(([x, c]) => { const f = kFisher(s.C, {col: c, h: 260}); tf(f, `translate(${x} 760)`); return f; }); s.cC = chip(s.C, "📍 A LAKE IN MINNESOTA, USA", "#3a86ff", {fs: 50});
+  s.D = el("g", {}, st); xBg(s.D, xGrad([[0, "#a9def9"], [1, "#174a73"]])); el("rect", {x: -700, y: -80, width: 3300, height: 170, fill: "#eaf8ff", stroke: INK, "stroke-width": 6}, s.D);
+  el("path", xA({d: "M-700 880 Q100 840 810 870 T2600 880 V1300 H-700 Z", fill: "#8d6e4f", "stroke-width": 6}), s.D); s.cD = kCarp(s.D, 1); s.lD = chip(s.D, "🐟 still alive, under the ice!", "#0077b6", {fs: 50});
+  s.E = el("g", {}, st); xBg(s.E, xGrad([[0, "#0077b6"], [1, "#023e8a"]])); s.qE = eQ(s.E, 300, "#ffd60a");
+  s.qT = xT(s.E, 0, 0, "Why does ice float?", 96, "#fff"); s.qT2 = xT(s.E, 0, 0, "How do the fish survive?", 80, "#ffd60a");
+  s.chips = ["🧊", "❓", "🐟"].map(e => { const g = el("g", {}, s.E); el("circle", xA({r: 90, fill: "#fff", "stroke-width": 8}), g); emo(g, 0, 0, 100, e); return g; });
+  s.run = t => { const a = (w, f) => xW("hook", w, f), t0 = SC.coldOpen.t0, tB = a("winter", .14) - .15, tC = a("minnesota", .4) - .15, tD = a("under", .52) - .15, tE = a("so", .7) - .15;
+    xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, xIn(t, tC, tD)); xVis(s.D, xIn(t, tD, tE)); xVis(s.E, t >= tE);
+    // A: the glass comes down onto the table (CLINK at t0 + .75), the cubes bob and float; the camera pushes in on the glass
+    const tK = t0 + .75, dn = ease(ramp(t, t0 + .05, tK)), gy = lerp(420, 760, dn);
+    tf(s.gl, `translate(810 ${gy})`); s.gl.float(1, t, tK); op(s.shd, .18 * dn);
+    const z = lerp(1, 1.55, ease(ramp(t, tK + .8, a("floats", .2) + .4))); s.hk.zoom(z); tf(s.cam, `translate(810 480) scale(${z}) translate(-810 ${-lerp(480, 560, ramp(t, tK + .8, tK + 3))})`);
+    s.hk.fans.forEach((f, i) => tf(f.b, `rotate(${t * 140 + i * 50})`)); popAt(s.fl, 810, 130, t, a("floats", .15) + .2); pCard(s.card, t, t0 + .2, a("ice", .05) + .8, 740);
+    // B, C, D: the world
+    tf(s.dal, `translate(${-40 * ramp(t, tB, tC)} 0)`); popAt(s.cB, 810, 140, t, a("kashmir", .3));
+    tf(s.C, `translate(810 480) scale(${1 + .06 * ramp(t, tC, tD)}) translate(-810 -480)`); popAt(s.cC, 810, 140, t, tC + .2); s.fC.forEach((f, i) => f.run(t, i * 1.3));
+    tf(s.cD, `translate(${790 + 10 * Math.sin(t * .4)} ${700 + 6 * Math.sin(t * .7)}) scale(1.05)`); s.cD.swim(t, .35); popAt(s.lD, 810, 300, t, a("alive", .62));
+    // E: the question
+    eQRun(s.qE, 810, 300, t, tE + .05); popAt(s.qT, 810, 560, t, a("float", .8) - .4); popAt(s.qT2, 810, 680, t, a("survive", .9) - .3);
+    s.chips.forEach((c, i) => popAt(c, 470 + i * 340, 860, t, tE + .3 + i * .3)); };
+  return s; })();
+
+/* ======================================================================================================================
+   LAST TIME'S ANSWER (EP22's think question: "Why does ice float?"): EP22's night sky with a meteor; LAST TIME; the question -> on "Water"
+   the lake side-on: a block of ice rises and floats at the top, most of it under the water line; "lighter for its size". */
+S.answer = (() => { const s = scene("answer", "#0b132b", "#3a506b"), st = xWhole(s);
+  s.A = el("g", {}, st); s.nt = eNight(s.A); s.lake = el("g", {}, s.A); el("path", xA({d: "M-700 820 Q810 780 2600 820 V1300 H-700 Z", fill: "#dbe9f4", "stroke-width": 5}), s.lake);
+  s.cq = chip(s.A, "🧊 Why does ice float?", "#0077b6", {fs: 60});
+  s.B = el("g", {}, st); s.L = kLakeX(s.B, {w1: "#5aa9e6", w2: "#1d4e89"}); s.blk = el("g", {}, s.B);
+  el("rect", xA({x: -260, y: -80, width: 520, height: 160, rx: 16, fill: "#eefaff", "stroke-width": 7}), s.blk); el("path", {d: "M-210 -40 H120", stroke: "#fff", "stroke-width": 12, "stroke-linecap": "round"}, s.blk);
+  s.wl = el("path", {d: "M-200 360 H1820", stroke: "#fff", "stroke-width": 5, "stroke-dasharray": "20 14"}, s.B);
+  s.lt = g19Label(s.B, "⬆ lighter for its size: it floats!", "#0077b6", 50); s.sp = chip(s.B, "water spreads out when it freezes", "#7b2cbf", {fs: 46});
+  s.last = chip(st, "✅ LAST TIME", "#06d6a0", {fs: 44, ink: INK});
+  s.run = t => { const a = (w, f) => xW("answer", w, f), t0 = SC.answer.t0, tB = a("water", .35) - .15;
+    xVis(s.A, t < tB); xVis(s.B, t >= tB);
+    const mq = ((t - t0) * .5) % 1; tf(s.nt.m, `translate(${1500 - mq * 600} ${100 + mq * 250})`); op(s.nt.m, Math.sin(mq * Math.PI));
+    popAt(s.cq, 810, 400, t, a("why", .3) - .1);
+    const k = ease(ramp(t, tB + .3, a("floats", .85) + .2)); tf(s.blk, `translate(810 ${lerp(760, 360 + 80 - 160 * .1, k)})`);   // at rest, 9/10 of the block's height is below the water line
+    popAt(s.sp, 810, 130, t, a("spreads", .45)); popAt(s.lt, 810, 250, t, a("lighter", .7));
+    popAt(s.last, 810, 70, t, t0 - .2); op(s.last, on(t, t0 - .2, tB, .2)); };
+  return s; })();
+
+/* the welcome board: a cut to a closer framing on "density" and back (no picture over 10 s) */
+(function () { const W0 = S.welcome.run; S.welcome.run = t => { W0(t); const c2 = cue("welcome", "bonus", .7) - .15;
+  if (t >= c2) { const b = S.welcome.board; if (b) tf(b, b.getAttribute("transform") + " translate(0 12) scale(1.15)"); } }; })();
+
+/* ======================================================================================================================
+   THE SHORE (basil1, pip1): Basil's close-up on the snowy shore of Dal Lake: "Wait! Solids are heavier than liquids. Ice should sink!", the
+   card "✗ Solids are always denser, so ice should sink" -> Pip's close-up with the iced Milo from the cold open, the cubes floating. */
+S.shore = (() => { const s = scene("shore", "#b8c6d1", "#eef2f5"), st = xWhole(s);
+  s.cuB = xCU(st, "basil", "#c9d6df", "#f0f4f8", d => { const g = el("g", {}, d); const dl = kDal(g, {sky: ["#b8c6d1", "#eef2f5"], snow: 1, ice: 1, w1: "#7fa6bd", w2: "#3f6e8a"}); op(dl, .55);
+    s.wr = eWrong(g); tf(s.wr, SHORT ? "translate(1220 230) scale(1.05)" : "translate(960 220) scale(.75)"); s.sink = el("g", {transform: SHORT ? "translate(1220 560)" : "translate(1080 500)"}, g); el("rect", xA({x: -150, y: -150, width: 300, height: 300, rx: 30, fill: "#7cc6f0", "fill-opacity": .6}), s.sink);
+    s.sk = kCube(s.sink, 110); xT(s.sink, 0, 210, "⬇ sink?", 56, "#c1121f"); });
+  s.cuP = xCU(st, "pip", "#ffe8c2", "#f7c98b", d => { const g = el("g", {}, d); s.gP = kGlass(g, {w: 260, h: 420, level: 330}); tf(s.gP, `translate(${SHORT ? 1220 : 1080} 720)`);
+    s.flP = g19Label(g, "⬆ it floats!", "#0077b6", 56); tf(s.flP, `translate(${SHORT ? 1220 : 1080} 190)`); s.qP = eQ(g, 160, "#ffd60a"); });
+  s.run = t => { const t0 = SC.shore.t0;
+    if (xCUrun(s.cuB, "basil1", t)) { const tw = xW("basil1", "solids", .25) - .1; op(s.wr, t >= tw ? 1 : 0); tf(s.wr, `translate(${SHORT ? 1220 : 960} ${SHORT ? 230 : 220}) scale(${(SHORT ? 1.05 : .75) * Math.max(0, pop(t, tw))})`);
+      tf(s.sk, `translate(0 ${Math.max(-40, -40 + 120 * ramp(t, xW("basil1", "sink", .8), xW("basil1", "sink", .8) + .6))})`); }
+    if (xCUrun(s.cuP, "pip1", t)) { s.gP.float(1, t, xSeg("pip1").t0 + .3); op(s.flP, t > xW("pip1", "float", .55) - .1 ? 1 : 0); eQRun(s.qP, 800, 260, t, xW("pip1", "milo", .9)); } };
+  return s; })();
+
+/* ======================================================================================================================
+   DENSITY (d1 to d4): the ✗ card turns into the green "Ice is LESS dense than water, so it floats" -> on "density" the word, with its
+   BONUS WORD tag; on "mass" two same-size boxes: particles packed close, particles spread out -> d2 the pan balance: two same-size clear
+   boxes, water and ice; on "more" the water side dips a LITTLE (about 9 % more mass); label rows "water" / "ice" and "denser" / "less
+   dense" -> d3 two glasses: cooking oil floats on water and a metal spoon sinks; the ice cube floats in plain water -> d4 "For most
+   things, Basil's right" (most solids are denser than their liquid) -> on "But" the green card -> on "densest" the density ladder, one
+   kind of label per row: ice · water at 0 °C · water at 4 °C / solid · liquid · liquid / least dense · less dense · most dense. */
+xFIT.density = [760, 480, .86]; const SF = SHORT ? 1.15 : 1;   // fix 12 Dec: in a Short the density labels were too small to read
+S.density = (() => { const s = scene("density", "#e0aaff", "#7b2cbf"), st = xWhole(s);
+  s.A = el("g", {}, st); kBg(s.A, "#3c096c", "#7b2cbf"); s.wrA = eWrong(s.A); s.okA = eRight(s.A);
+  s.word = xWord(s.A, "DENSITY", "#ffd60a", 170); s.bonus = chip(s.A, "⭐ BONUS WORD", "#f72585", {fs: 44 * SF});
+  s.def = el("g", {}, s.A); el("rect", xA({x: -640, y: -60, width: 1280, height: 120, rx: 30, fill: "#fff", "stroke-width": 6}), s.def); xT(s.def, 0, 18, "how much MASS is packed into a SPACE", 54, "#3c096c", {class: ""});
+  s.bx = [kBox(s.A, "water", 260), el("g", {}, s.A)]; const sp = s.bx[1]; el("rect", xA({x: -130, y: -260, width: 260, height: 260, rx: 14, fill: "#cdeffd", "stroke-width": 7}), sp);
+  seed = 9; for (let i = 0; i < 9; i++) { const d = kDot(sp, 13, "#1d84c6"); tf(d, `translate(${-80 + (i % 3) * 80 + (rnd() - .5) * 20} ${-200 + Math.floor(i / 3) * 75 + (rnd() - .5) * 20})`); }
+  s.rA = [xRows(s.A, "packed close", "more mass", INK, "#7b2cbf", 44 * SF, 40 * SF), xRows(s.A, "spread out", "less mass", INK, "#7b2cbf", 44 * SF, 40 * SF)];
+  s.B = el("g", {}, st); kBg(s.B, "#fff3c4", "#ffd6a5"); el("rect", {x: -700, y: 870, width: 3300, height: 400, fill: "#dda15e"}, s.B); s.bal = kBalance(s.B, {arm: 380, h: 520});
+  s.bW = kBox(s.bal.L, "water", 210); s.bI = kBox(s.bal.R, "ice", 210); s.same = chip(s.B, "THE SAME SIZE", "#3a86ff", {fs: 44});
+  s.nW = xRows(s.B, "water", "denser", "#0077b6", "#2d6a4f", 56 * SF, 46 * SF); s.nI = xRows(s.B, "ice", "less dense", "#457b9d", "#7b2cbf", 56 * SF, 46 * SF);
+  s.ninep = g19Label(s.B, "only a little heavier: about 9 % more mass", "#6d597a", 36 * SF);
+  s.C = el("g", {}, st); kBg(s.C, "#e0fbfc", "#a9def9"); el("rect", {x: -700, y: 860, width: 3300, height: 400, fill: "#bc6c25"}, s.C);
+  s.g1 = kTumbler(s.C, {w: 320, h: 480, level: 300}); s.oil = el("rect", {x: -152, y: -390, width: 304, height: 90, fill: "#ffd166", stroke: "#e09f3e", "stroke-width": 4, opacity: .92}, s.g1.mid);
+  s.spoon = kSpoon(s.g1.mid, .9); s.g1.insertBefore(s.g1.water, s.g1.mid);
+  s.g2 = kTumbler(s.C, {w: 300, h: 420, level: 320}); s.ic = kCube(s.g2.mid, 110); s.g2.insertBefore(s.g2.mid, s.g2.water);
+  s.rO = xRows(s.C, "cooking oil", "floats", INK, "#2d6a4f", 46 * SF, 42 * SF); s.rS = xRows(s.C, "metal spoon", "⬇ sinks", INK, "#c1121f", 46 * SF, 42 * SF); s.rI = xRows(s.C, "ice", "floats", INK, "#2d6a4f", 46 * SF, 42 * SF);
+  s.D = el("g", {}, st); kBg(s.D, "#caffbf", "#9bf6ff"); s.bD = xBud(s.D, "basil"); s.most = SHORT ? eCard(s.D, ["most things: the solid", "is denser than the liquid ✓"], {fs: 56, cols: ["#2d6a4f", "#2d6a4f"]}) : chip(s.D, "most things: the solid is denser than the liquid ✓", "#2d6a4f", {fs: 42}); s.okD = eRight(s.D);
+  s.lad = el("g", {}, s.D); s.cols = [["ice", "solid", "least dense"], ["water at 0 °C", "liquid", "less dense"], ["water at 4 °C", "liquid", "most dense"]].map(([n, st2, dn], i) => { const g = el("g", {}, s.lad);
+      if (i === 0) kBox(g, "ice", 200); else { const b = el("g", {}, g); el("rect", xA({x: -100, y: -200, width: 200, height: 200, rx: 14, fill: "#7cc6f0", "stroke-width": 7}), b); seed = 13 + i;
+        const gp = i === 1 ? 48 : 42; for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) { const d = kDot(b, 12, "#1d84c6"); tf(d, `translate(${-72 + c * gp + (rnd() - .5) * 6 + (i === 2 ? 8 : 0)} ${-170 + r * gp + (rnd() - .5) * 6 + (i === 2 ? 8 : 0)})`); } }
+      g.n = xT(g, 0, 70 * SF, n, 46 * SF, INK, {class: ""}); g.s = xT(g, 0, 130 * SF, st2, 42 * SF, "#457b9d", {class: ""}); g.d = xT(g, 0, 190 * SF, dn, 44 * SF, ["#7b2cbf", "#3a86ff", "#e85d04"][i], {class: ""}); return g; });
+  s.sinkL = g19Label(s.D, "⬇ sinks to the bottom", "#e85d04", 40 * SF);
+  s.run = t => { const t0 = SC.density.t0, a = (w, f) => xW("d1", w, f), b = (w, f) => xW("d2", w, f), c = (w, f) => xW("d3", w, f), d = (w, f) => xW("d4", w, f);
+    const s2 = xSeg("d2"), s3 = xSeg("d3"), s4 = xSeg("d4"), tB = s2 ? s2.t0 - .3 : 1e9, tC = s3 ? s3.t0 - .3 : (s4 ? s4.t0 - .3 : 1e9), tD = s4 ? s4.t0 - .3 : 1e9;
+    xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, xIn(t, tC, tD)); xVis(s.D, t >= tD);
+    // A: the ✗ card becomes the ✓ card, then the word and its meaning
+    const tOk = t0 + .9, tW = a("density", .4) - .05, tM = a("mass", .65) - .1, tU = tM - .5;
+    op(s.wrA, t < tOk + .3 ? 1 : 0); tf(s.wrA, "translate(700 420)"); op(s.okA, xIn(t, tOk, tW) ? 1 : 0); tf(s.okA, `translate(700 420) scale(${(SHORT ? 1 : 1.2) * Math.max(0, pop(t, tOk))})`);
+    popAt(s.bonus, 700, t < tU ? 520 : 290, t, tW + .3); op(s.word, t >= tW ? 1 : 0); tf(s.word, `translate(700 ${t < tU ? 360 : 150}) scale(${Math.max(0, pop(t, tW)) * (t < tU ? 1 : .7)})`);
+    popAt(s.def, 700, 410, t, tU + .1, .95); popAt(s.bx[0], 450, 720, t, tM + .4, .8); popAt(s.bx[1], 950, 720, t, tM + .55, .8); popAt(s.rA[0], 450, 820, t, a("packed", .8), .85); popAt(s.rA[1], 950, 820, t, a("packed", .8) + .2, .85);
+    // B: the balance (the water side dips a little on "more")
+    tf(s.bal, "translate(790 860)"); s.bal.tilt(4 * ramp(t, b("more", .62) - .1, b("more", .62) + .6)); popAt(s.bW, 0, 0, t, b("water", .5) - .1); popAt(s.bI, 0, 0, t, b("ice", .55) - .1);
+    tf(s.bW, `scale(${Math.max(0, pop(t, b("water", .5) - .1))})`); tf(s.bI, `scale(${Math.max(0, pop(t, b("ice", .55) - .1))})`);
+    popAt(s.same, 790, 110, t, b("size", .3)); op(s.same, t < b("more", .62) + .6 ? ramp(t, b("size", .3) - .05, b("size", .3) + .1) : 0); popAt(s.nW, SHORT ? 380 : 360, 200, t, b("water", .5)); popAt(s.nI, SHORT ? 1190 : 1220, 200, t, b("ice", .55));
+    const tDen = b("denser", .9) - .1; [s.nW, s.nI].forEach(r => op(r.lastChild, t >= tDen ? 1 : 0)); popAt(s.ninep, 790, 110, t, b("more", .62) + .7);
+    // C: oil floats on water, the spoon sinks; the ice cube floats in water (9/10 under)
+    const tSk = c("sinks", .7) - .1, sk = ease(ramp(t, tSk, tSk + .9)); tf(s.g1, "translate(560 860)"); tf(s.g2, "translate(1200 860)");
+    tf(s.spoon, `translate(${10 * (1 - sk)} ${lerp(-330, -40, sk)}) rotate(${lerp(-35, -8, sk)}) scale(.9)`); op(s.spoon, t >= tSk - .05 ? 1 : 0);
+    set(s.oil, "y", -390 + 3 * Math.sin(t * 1.7)); set(s.oil, "height", 90 + 3 * Math.sin(t * 2.3));
+    const fy = -320 - 55 + 99; tf(s.ic, `translate(${3 * Math.sin(t * 1.3)} ${fy + 9 * Math.sin(t * 2)}) rotate(${3 * Math.sin(t * 1.6)})`);
+    popAt(s.rO, 560, SHORT ? 130 : 190, t, c("oil", .4)); popAt(s.rS, SHORT ? 560 : 210, SHORT ? 300 : 690, t, c("spoon", .9)); popAt(s.rI, 1200, SHORT ? 130 : 190, t, tC + .4);
+    // D: Basil's half right -> the green card -> the ladder
+    const tBut = d("but", .3) - .1, tL = d("densest", .62) - .2;
+    xShow(s.bD, SHORT ? 760 : 120, SHORT ? 1000 : 990, SHORT ? 440 : 560, t < tBut ? "thinking" : "sit", t); op(s.bD, t < tL ? 1 : 0); popAt(s.most, SHORT ? 760 : 820, SHORT ? 180 : 300, t, d("basil's", .1)); op(s.most, t < tBut ? 1 : 0);
+    tf(s.okD, `translate(${t < tL ? (SHORT ? 760 : 800) : 750} ${t < tL ? (SHORT ? 420 : 600) : 110}) scale(${(t < tL ? (SHORT ? 1 : 1.05) : .8) * Math.max(0, pop(t, tBut))})`); op(s.okD, t >= tBut ? 1 : 0); op(s.lad, t >= tL ? 1 : 0);
+    s.cols.forEach((g, i) => popAt(g, SHORT ? 300 + i * 460 : 330 + i * 420, SHORT ? 500 : 480, t, tL + .1 + i * .25)); popAt(s.sinkL, SHORT ? 1100 : 1170, SHORT ? 830 : 750, t, d("sinks", .9)); };
+  return s; })();
+
+/* ======================================================================================================================
+   THE TURN (t1, t2 silent): no music. A dashed "WHAT IF?" frame around a side-on lake with NO fish in it; ice sinks and piles up on the
+   bottom, winter after winter (WINTER 1, 2, 3...) -> the whole lake is a solid block; a soft buzzer; the frame cracks away. */
+S.whatIf = (() => { const s = scene("whatIf", "#2b2d42", "#5c677d"), st = xWhole(s);
+  s.bg = kBg(st, "#2b2d42", "#5c677d"); s.cam = el("g", {}, st); s.L = kLakeX(s.cam, {sky1: "#6c757d", sky2: "#adb5bd", w1: "#7cc6f0", w2: "#1d4e89"});
+  s.lay = []; for (let i = 0; i < 6; i++) { const r = el("rect", {x: -300, y: 0, width: 2200, height: 100, fill: i % 2 ? "#e3f4fd" : "#d0ecfa", stroke: "#a9def9", "stroke-width": 4}, s.L.inside); s.lay.push(r); }
+  s.sinkC = kCube(s.L.inside, 90); s.win = chip(s.cam, "WINTER 1", "#495057", {fs: 50});
+  s.frame = el("g", {}, st); el("rect", {x: -110, y: -40, width: 1840, height: 1040, rx: 40, fill: "none", stroke: "#ffd60a", "stroke-width": 14, "stroke-dasharray": "50 30"}, s.frame);
+  s.wi = chip(s.frame, "🤔 WHAT IF ICE SANK?", "#e85d04", {fs: 60}); s.solid = chip(s.cam, "FROZEN SOLID", "#1d3557", {fs: 64});
+  s.run = t => { const a = (w, f) => xW("t1", w, f), t0 = SC.whatIf.t0, t1e = xSeg("t1") ? xSeg("t1").t1 : t0 + 6, s2 = xSeg("t2"), tEnd = s2 ? s2.t1 : t1e + 2;
+    const tP = a("each", .3) - .1, n = 6, step = (t1e + .6 - tP) / n;
+    s.lay.forEach((r, i) => { const ti = tP + i * step, k = ease(ramp(t, ti, ti + step * .8)); set(r, "y", lerp(300, 940 - (i + 1) * 100, k)); set(r, "height", 100); op(r, t >= ti ? 1 : 0); });
+    const ci = Math.floor(clamp((t - tP) / step, 0, n - .01)), cq = ((t - tP) / step) % 1; tf(s.sinkC, `translate(${810 + 200 * Math.sin(ci * 2)} ${lerp(300, 890 - ci * 100, ease(clamp(cq * 1.2)))})`); op(s.sinkC, t >= tP && t < t1e + .6 ? 1 : 0);
+    s.win.querySelector("text").textContent = "WINTER " + (ci + 1); popAt(s.win, 260, 250, t, tP); op(s.win, t >= tP && t < t1e + .8 ? 1 : 0);
+    popAt(s.wi, 810, 85, t, t0 - .1); popAt(s.solid, 810, 640, t, a("solid", .85)); op(s.solid, t < tEnd - .5 ? 1 : 0);
+    const cr = ramp(t, tEnd - .7, tEnd - .1); tf(s.frame, `translate(810 480) scale(${1 + .3 * cr}) rotate(${4 * cr}) translate(-810 -480)`); op(s.frame, 1 - cr);
+    tf(s.cam, `translate(810 480) scale(${1 + .06 * ramp(t, t0, tEnd)}) translate(-810 -480)`); };
+  return s; })();
+
+/* ======================================================================================================================
+   BACK TO THE REAL LAKE (t3): a clean cut: the lid floats on top, the carp rest in the liquid water below; one soft chime. */
+S.lakeBack = (() => { const s = scene("lakeBack", "#8fa9bf", "#d6e2ea"), st = xWhole(s);
+  s.L = kLakeX(st, {sky1: "#8ecae6", sky2: "#e0fbfc", w1: "#5aa9e6", w2: "#1d4e89", snow: true}); s.L.lidK(1);
+  s.f = [[620, 820, .42, 1], [1000, 860, .36, -1], [820, 740, .3, 1]].map(([x, y, k, f]) => { const c = kCarp(s.L.inside, 1); c.x = x; c.y = y; c.k = k; c.f = f; return c; });
+  s.lid = g19Label(st, "✓ the lid stays on top", "#2d6a4f", 54); s.fish = g19Label(st, "🐟 the fish rest safely below", "#0077b6", 50);
+  s.run = t => { const a = (w, f) => xW("t3", w, f), t0 = SC.lakeBack.t0;
+    s.f.forEach((c, i) => { tf(c, `translate(${c.x + 10 * Math.sin(t * .4 + i)} ${c.y + 5 * Math.sin(t * .6 + i)}) scale(${c.f * c.k} ${c.k})`); c.swim(t, .3); });
+    popAt(s.lid, 810, 200, t, a("lid", .4)); popAt(s.fish, 810, 640, t, a("fish", .7)); };
+  return s; })();

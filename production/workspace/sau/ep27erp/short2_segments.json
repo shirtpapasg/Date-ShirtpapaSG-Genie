@@ -1,0 +1,166 @@
+{
+ "episode": "SAU EP27 short2",
+ "title": "Is ERP only in Singapore?",
+ "tag": "🌏 TheOneApp, Explored",
+ "outro": 1.6,
+ "kws": [],
+ "gaps": [
+  0.45,
+  0.6
+ ],
+ "segments": [
+  {
+   "id": "q2",
+   "scene": "qcard",
+   "text": "Do other countries have cars that pay without stopping?",
+   "new": true,
+   "sfx": [
+    [
+     "ping",
+     "countries"
+    ],
+    [
+     "pop",
+     "stopping"
+    ]
+   ]
+  },
+  {
+   "id": "in1s",
+   "scene": "worldIN",
+   "text": "In India, cars, buses and trucks carry a FASTag sticker on the windscreen. At the toll plaza, a reader detects it, and the toll comes off the linked account, with barely a stop!",
+   "sfx": [
+    [
+     "ping",
+     "india"
+    ],
+    [
+     "pop",
+     "cars"
+    ],
+    [
+     "pop",
+     "buses"
+    ],
+    [
+     "pop",
+     "trucks"
+    ],
+    [
+     "ep03_press",
+     "sticker"
+    ],
+    [
+     "radio_whoosh@-6",
+     "reader"
+    ],
+    [
+     "erp_beep@-6",
+     "detects"
+    ],
+    [
+     "ep03_coin@-6",
+     "account"
+    ],
+    [
+     "whoosh",
+     "barely"
+    ]
+   ],
+   "new_cut": true
+  },
+  {
+   "id": "us1",
+   "scene": "worldUS",
+   "text": "In the USA, millions of drivers use an E-ZPass transponder inside the windshield. An antenna at the toll reads it, and the toll comes off their account. It works in twenty states!",
+   "sfx": [
+    [
+     "whoosh",
+     "usa"
+    ],
+    [
+     "ping",
+     "usa+0.3"
+    ],
+    [
+     "pop",
+     "transponder"
+    ],
+    [
+     "radio_whoosh@-6",
+     "reads"
+    ],
+    [
+     "erp_beep@-6",
+     "reads+0.4"
+    ],
+    [
+     "ep03_coin@-6",
+     "account"
+    ],
+    [
+     "sparkle",
+     "twenty"
+    ]
+   ]
+  },
+  {
+   "id": "ca1s",
+   "scene": "worldCA",
+   "text": "In Canada, Highway four-oh-seven ETR near Toronto has no toll booths at all. Sensors read a transponder. No transponder? Cameras photograph the licence plate, just like Singapore's ERP!",
+   "sfx": [
+    [
+     "whoosh",
+     "canada"
+    ],
+    [
+     "ping",
+     "toronto"
+    ],
+    [
+     "ep03_stamp@-8",
+     "booths"
+    ],
+    [
+     "radio_whoosh@-6",
+     "sensors"
+    ],
+    [
+     "erp_beep@-6",
+     "transponder"
+    ],
+    [
+     "click",
+     "photograph"
+    ],
+    [
+     "flash@-14",
+     "photograph+0.05"
+    ],
+    [
+     "ding",
+     "erp"
+    ]
+   ],
+   "new_cut": true
+  },
+  {
+   "id": "watch",
+   "scene": "watchS",
+   "text": "Watch the full episode on TheOneApp, Explored.",
+   "hold": 0.2
+  },
+  {
+   "id": "nyk",
+   "scene": "nyk",
+   "excited": true,
+   "text": "Now you know!",
+   "hold": 0.6
+  },
+  {
+   "id": "sub",
+   "scene": "subx",
+   "text": "Grown-ups, if you liked this, click like and subscribe for more science from your world!"
+  }
+ ]
+}

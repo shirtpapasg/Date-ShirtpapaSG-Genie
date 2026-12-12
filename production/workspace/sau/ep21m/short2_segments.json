@@ -1,0 +1,161 @@
+{
+ "episode": "SAU EP21 short2",
+ "title": "Why do flash floods happen?",
+ "tag": "🌏 TheOneApp, Explored",
+ "outro": 1.6,
+ "kws": [
+  [
+   "flood1s",
+   "flash",
+   "FLASH FLOOD",
+   "#d62828"
+  ]
+ ],
+ "gaps": [
+  0.45,
+  0.6
+ ],
+ "segments": [
+  {
+   "id": "q2",
+   "scene": "qcard",
+   "text": "Why do flash floods happen in Singapore?",
+   "new": true
+  },
+  {
+   "id": "flood1s",
+   "scene": "flood",
+   "text": "But if rain falls faster than drains and canals can carry it, water spills over: a flash flood. Most go down within an hour.",
+   "sfx": [
+    [
+     "ep07_flow@-8",
+     "rain"
+    ],
+    [
+     "drip",
+     "faster"
+    ],
+    [
+     "ep08_lap@-6",
+     "spills"
+    ],
+    [
+     "thud@-10",
+     "flash"
+    ],
+    [
+     "ep09_tick",
+     "within"
+    ],
+    [
+     "chime@-8",
+     "hour"
+    ]
+   ],
+   "new_cut": true
+  },
+  {
+   "id": "rec1",
+   "scene": "record",
+   "text": "In January twenty twenty-five, a surge brought Singapore's wettest January day on record: about two hundred and forty-two millimetres of rain at Pulau Tekong. That's up to twenty-four centimetres on your ruler!",
+   "sfx": [
+    [
+     "rain@-16",
+     0.0
+    ],
+    [
+     "rain@-16",
+     4.4
+    ],
+    [
+     "rain@-16",
+     8.8
+    ],
+    [
+     "whoosh",
+     "january"
+    ],
+    [
+     "ping",
+     "pulau"
+    ],
+    [
+     "bubble",
+     "millimetres"
+    ],
+    [
+     "riser@-12",
+     "that's"
+    ],
+    [
+     "tada@-4",
+     "ruler"
+    ]
+   ]
+  },
+  {
+   "id": "pip2s",
+   "scene": "record",
+   "who": "pip",
+   "text": "When it pours, I stay away from drains, canals and flooded roads.",
+   "sfx": [
+    [
+     "pop",
+     "drains"
+    ],
+    [
+     "pop",
+     "canals"
+    ],
+    [
+     "pop",
+     "flooded"
+    ]
+   ],
+   "new_cut": true
+  },
+  {
+   "id": "safe1s",
+   "scene": "record",
+   "text": "In heavy rain, drains and canals can fill up very fast. Never walk through flood water, and ask a grown-up to check PUB's flood alerts.",
+   "sfx": [
+    [
+     "ep07_flow@-12",
+     "fill"
+    ],
+    [
+     "ep03_stamp@-6",
+     "never"
+    ],
+    [
+     "click",
+     "check"
+    ],
+    [
+     "ping",
+     "alerts"
+    ]
+   ],
+   "new_cut": true
+  },
+  {
+   "id": "watch2",
+   "scene": "record",
+   "text": "See the whole story in the full episode on TheOneApp, Explored.",
+   "new": true,
+   "hold": 0.2
+  },
+  {
+   "id": "nyk",
+   "scene": "nyk",
+   "excited": true,
+   "text": "Now you know!",
+   "hold": 0.6
+  },
+  {
+   "id": "sub",
+   "scene": "subx",
+   "text": "Grown-ups, if you liked this, click like and subscribe for more science from your world!"
+  }
+ ]
+}

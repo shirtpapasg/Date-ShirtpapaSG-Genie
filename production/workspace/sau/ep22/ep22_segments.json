@@ -1,0 +1,939 @@
+{
+ "episode": "SAU EP22",
+ "title": "Geminids! How does a speck of dust become a shooting star?",
+ "tag": "🌏 TheOneApp, Explored · EP 22 · Geminids",
+ "intro": {
+  "goals": [
+   [
+    "✨",
+    "Become a speck of space dust",
+    "speck"
+   ],
+   [
+    "🔥",
+    "Why it glows",
+    "glows"
+   ],
+   [
+    "🌏",
+    "Watch in Singapore, India, USA",
+    "singapore"
+   ]
+  ]
+ },
+ "next": [
+  "NEXT TIME",
+  "Why does ice",
+  "float? 🧊"
+ ],
+ "endChip": "🌏 TheOneApp, Explored · a new episode every week",
+ "close": {
+  "rows": [
+   [
+    "✨",
+    "A speck of space dust",
+    "speck",
+    0,
+    "#7b2cbf"
+   ],
+   [
+    "🔥",
+    "Squashed air glows",
+    "glows",
+    0,
+    "#e85d04"
+   ],
+   [
+    "⬆️",
+    "It burns up high above you",
+    "high",
+    0,
+    "#3a86ff"
+   ]
+  ]
+ },
+ "kws": [
+  [
+   "answer",
+   "meteor",
+   "METEOR",
+   "#7b2cbf"
+  ],
+  [
+   "j1",
+   "asteroid",
+   "ASTEROID",
+   "#6c757d"
+  ],
+  [
+   "e1",
+   "kinetic",
+   "KINETIC ENERGY",
+   "#3a86ff"
+  ],
+  [
+   "e1",
+   "heat",
+   "HEAT ENERGY",
+   "#e85d04"
+  ],
+  [
+   "e1",
+   "light",
+   "LIGHT ENERGY",
+   "#f4a261"
+  ],
+  [
+   "sg1",
+   "light-polluted",
+   "LIGHT POLLUTION",
+   "#2d6a4f"
+  ]
+ ],
+ "beds": [
+  [
+   "pad_wonder",
+   "n1",
+   "safe",
+   -15
+  ],
+  [
+   "pad_wonder",
+   "close",
+   "close",
+   -15
+  ]
+ ],
+ "segments": [
+  {
+   "id": "c0",
+   "scene": "coldOpen",
+   "silent": 4.0,
+   "sfx": [
+    [
+     "sea_wash@-8",
+     0.0
+    ],
+    [
+     "crickets@-6",
+     0.0
+    ],
+    [
+     "sea_wash@-10",
+     2.6
+    ],
+    [
+     "gasp",
+     2.35
+    ]
+   ]
+  },
+  {
+   "id": "hook",
+   "scene": "coldOpen",
+   "text": "A shooting star! It zipped across the sky, and it was gone. And it was made by a speck of space dust, maybe no bigger than a grain of sand! So how can something so tiny light up the night sky?",
+   "sfx": [
+    [
+     "sea_wash@-12",
+     0.0
+    ],
+    [
+     "crickets@-10",
+     0.5
+    ],
+    [
+     "sparkle",
+     "speck"
+    ],
+    [
+     "pop",
+     "grain"
+    ],
+    [
+     "reveal",
+     "so"
+    ],
+    [
+     "ping@-4",
+     "sky"
+    ]
+   ]
+  },
+  {
+   "id": "basil1",
+   "scene": "coldOpen",
+   "who": "basil",
+   "text": "A star fell down! I'm going to find it!",
+   "sfx": [
+    [
+     "ep08_hop",
+     0.1
+    ],
+    [
+     "ep03_clank@-6",
+     "find"
+    ],
+    [
+     "footsteps@-8",
+     "it+0.1"
+    ]
+   ]
+  },
+  {
+   "id": "answer",
+   "scene": "answer",
+   "text": "First, last time's question! Is a shooting star really a star? No! A real star is a giant, hot, glowing ball, like our Sun, far, far away. A shooting star, or meteor, is a tiny bit of space dust, burning up high in our air. Sorry, Basil: nothing left to find!",
+   "sfx": [
+    [
+     "chime",
+     0.1
+    ],
+    [
+     "ep03_stamp",
+     "no"
+    ],
+    [
+     "sun_whoosh@-4",
+     "giant"
+    ],
+    [
+     "whoosh",
+     "far#2"
+    ],
+    [
+     "sparkle",
+     "meteor"
+    ],
+    [
+     "pop",
+     "dust"
+    ],
+    [
+     "sad_trombone_quick@-8",
+     "sorry"
+    ]
+   ]
+  },
+  {
+   "id": "welcome",
+   "scene": "welcome",
+   "text": "Welcome to TheOneApp, Explored! Today, you'll become a speck of space dust, find out why it glows, and see how to watch December's Geminid meteor shower in Singapore, India and the USA. Let's go!"
+  },
+  {
+   "id": "ready",
+   "scene": "countdown",
+   "excited": true,
+   "text": "Are you ready? Three! Two! One! Go!"
+  },
+  {
+   "id": "j0",
+   "scene": "povDive",
+   "silent": 3.0,
+   "sfx": [
+    [
+     "deep@-10",
+     0.0
+    ],
+    [
+     "space_warp",
+     0.9
+    ],
+    [
+     "whoosh",
+     1.6
+    ],
+    [
+     "sparkle",
+     2.4
+    ]
+   ]
+  },
+  {
+   "id": "j1",
+   "scene": "povTrail",
+   "soft": true,
+   "text": "You are one tiny grain of space dust. Long ago, you broke off a giant space rock, an asteroid called Phaethon. Scientists are still working out exactly how.",
+   "sfx": [
+    [
+     "deep@-12",
+     0.0
+    ],
+    [
+     "pass_by@-4",
+     "tiny"
+    ],
+    [
+     "pass_by@-6",
+     "dust"
+    ],
+    [
+     "rumble@-10",
+     "giant"
+    ],
+    [
+     "pass_by@-6",
+     "asteroid"
+    ],
+    [
+     "ep09_tick@-6",
+     "scientists"
+    ]
+   ]
+  },
+  {
+   "id": "j2",
+   "scene": "povTrail",
+   "soft": true,
+   "text": "Now you drift round the Sun with lots of other bits of dust, spread out along Phaethon's path, like crumbs left behind.",
+   "sfx": [
+    [
+     "sun_whoosh@-8",
+     "sun"
+    ],
+    [
+     "sparkle@-6",
+     "dust"
+    ],
+    [
+     "pop",
+     "path"
+    ],
+    [
+     "sparkle@-8",
+     "crumbs"
+    ]
+   ]
+  },
+  {
+   "id": "j3",
+   "scene": "povOrbit",
+   "silent": 2.4,
+   "sfx": [
+    [
+     "hum@-6",
+     0.0
+    ],
+    [
+     "riser@-6",
+     0.3
+    ],
+    [
+     "click",
+     1.25
+    ],
+    [
+     "pop",
+     1.3
+    ]
+   ]
+  },
+  {
+   "id": "j4",
+   "scene": "povOrbit",
+   "soft": true,
+   "text": "Every December, Earth ploughs right through this trail of dust. And right now, Earth is heading straight for you!",
+   "sfx": [
+    [
+     "hum@-8",
+     0.0
+    ],
+    [
+     "whoosh",
+     "ploughs"
+    ],
+    [
+     "riser@-4",
+     "right#2"
+    ],
+    [
+     "deep@-6",
+     "heading"
+    ]
+   ]
+  },
+  {
+   "id": "j5",
+   "scene": "povApproach",
+   "soft": true,
+   "text": "You hit the top of our air at thirty-five kilometres every second. That's right across Singapore in under two seconds!",
+   "sfx": [
+    [
+     "wind@-10",
+     0.0
+    ],
+    [
+     "ping@-4",
+     "singapore"
+    ],
+    [
+     "ep09_zip",
+     "across"
+    ],
+    [
+     "ding@-6",
+     "seconds"
+    ]
+   ]
+  },
+  {
+   "id": "j6",
+   "scene": "povEntry",
+   "silent": 2.6,
+   "sfx": [
+    [
+     "hiss",
+     0.1
+    ],
+    [
+     "rush@-2",
+     0.4
+    ],
+    [
+     "wind@-6",
+     0.2
+    ]
+   ]
+  },
+  {
+   "id": "j7",
+   "scene": "povEntry",
+   "soft": true,
+   "hold": 0.6,
+   "text": "You slam into the air so fast that the air in front of you gets squashed, and rubs past you. Squashed air heats up, a lot! It gets so hot, it glows.",
+   "sfx": [
+    [
+     "rush@-4",
+     0.0
+    ],
+    [
+     "thud@-6",
+     "slam"
+    ],
+    [
+     "squeeze@-8",
+     "squashed"
+    ],
+    [
+     "hiss@-4",
+     "rubs"
+    ],
+    [
+     "roar@-8",
+     "heats"
+    ],
+    [
+     "flame_roar@-10",
+     "glows"
+    ]
+   ]
+  },
+  {
+   "id": "j8",
+   "scene": "povBurn",
+   "soft": true,
+   "text": "You heat up too, hotter and hotter, until you melt and turn into hot gas, bit by bit.",
+   "sfx": [
+    [
+     "roar@-4",
+     0.0
+    ],
+    [
+     "flame_roar@-6",
+     "hotter"
+    ],
+    [
+     "crackle@-6",
+     "melt"
+    ],
+    [
+     "hiss@-4",
+     "gas"
+    ]
+   ]
+  },
+  {
+   "id": "j9",
+   "scene": "povBurn",
+   "silent": 2.2,
+   "sfx": [
+    [
+     "breath@-12",
+     0.2
+    ]
+   ]
+  },
+  {
+   "id": "j10",
+   "scene": "povStreak",
+   "soft": true,
+   "hold": 0.8,
+   "text": "That long, bright streak isn't really you. It's mostly the glowing hot air around you, much bigger than you are. About a hundred kilometres up, way higher than any plane flies, you burn up completely.",
+   "sfx": [
+    [
+     "wind@-14",
+     0.0
+    ],
+    [
+     "reveal",
+     "streak"
+    ],
+    [
+     "pop",
+     "air"
+    ],
+    [
+     "whoosh",
+     "hundred"
+    ],
+    [
+     "pass_by@-8",
+     "plane"
+    ],
+    [
+     "chime@-6",
+     "completely"
+    ]
+   ]
+  },
+  {
+   "id": "j11",
+   "scene": "povGrow",
+   "silent": 2.2,
+   "sfx": [
+    [
+     "space_warp@-4",
+     0.0
+    ],
+    [
+     "sparkle",
+     0.8
+    ],
+    [
+     "pop",
+     1.4
+    ],
+    [
+     "sea_wash@-8",
+     0.9
+    ],
+    [
+     "crickets@-6",
+     0.9
+    ]
+   ]
+  },
+  {
+   "id": "momo1",
+   "scene": "beach",
+   "who": "momo",
+   "text": "So the glow is mostly hot air? Wow!",
+   "sfx": [
+    [
+     "sea_wash@-12",
+     0.0
+    ],
+    [
+     "sparkle@-6",
+     "wow"
+    ]
+   ]
+  },
+  {
+   "id": "e1",
+   "scene": "energy",
+   "text": "Yes! And that's energy changing. The moving dust's kinetic energy changes into heat energy and light energy.",
+   "sfx": [
+    [
+     "pop",
+     "moving"
+    ],
+    [
+     "whoosh",
+     "heat"
+    ],
+    [
+     "pop",
+     "heat"
+    ],
+    [
+     "pop",
+     "light"
+    ],
+    [
+     "chime@-4",
+     "light+0.4"
+    ]
+   ]
+  },
+  {
+   "id": "momo2",
+   "scene": "news",
+   "who": "momo",
+   "text": "Does this happen every year?",
+   "sfx": [
+    [
+     "ping@-6",
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "n1",
+   "scene": "news",
+   "text": "Every December! It's called the Geminid meteor shower, because the shooting stars seem to come from the stars of Gemini. Most meteor showers come from comets, but the Geminids come from an asteroid: Phaethon. The American Meteor Society says it's usually the strongest meteor shower of the year.",
+   "sfx": [
+    [
+     "ding",
+     "december"
+    ],
+    [
+     "sparkle",
+     "gemini"
+    ],
+    [
+     "whoosh",
+     "comets"
+    ],
+    [
+     "pop",
+     "asteroid"
+    ],
+    [
+     "ping",
+     "american"
+    ],
+    [
+     "tada@-4",
+     "strongest"
+    ]
+   ]
+  },
+  {
+   "id": "n2",
+   "scene": "news",
+   "text": "In twenty twenty-six, it peaked on the nights of the thirteenth and fourteenth of December. And the Moon was only a thin crescent that set before midnight, so the sky stayed nice and dark.",
+   "sfx": [
+    [
+     "pop",
+     "thirteenth"
+    ],
+    [
+     "pop",
+     "fourteenth"
+    ],
+    [
+     "whoosh",
+     "moon"
+    ],
+    [
+     "sparkle@-6",
+     "dark"
+    ]
+   ]
+  },
+  {
+   "id": "sg1",
+   "scene": "worldSG",
+   "text": "Can you see it from Singapore? Yes! But our city is very bright at night. In twenty sixteen, scientists found Singapore the most light-polluted country in the world. So in the city, you may see only the brightest shooting stars.",
+   "sfx": [
+    [
+     "whoosh",
+     "singapore"
+    ],
+    [
+     "ping",
+     "singapore+0.4"
+    ],
+    [
+     "ding",
+     "yes"
+    ],
+    [
+     "power_up@-8",
+     "bright"
+    ],
+    [
+     "ep03_stamp@-4",
+     "light-polluted"
+    ],
+    [
+     "sparkle@-8",
+     "brightest"
+    ]
+   ]
+  },
+  {
+   "id": "sg2",
+   "scene": "worldSG",
+   "text": "So go with a grown-up to a dark, open place, like a beach park, late at night. And check for clear skies: December is Singapore's rainiest month.",
+   "sfx": [
+    [
+     "sea_wash@-10",
+     "beach"
+    ],
+    [
+     "crickets@-8",
+     "night"
+    ],
+    [
+     "rain@-8",
+     "rainiest"
+    ]
+   ]
+  },
+  {
+   "id": "in1",
+   "scene": "worldIN",
+   "text": "In India, the best nights were the thirteenth and the fourteenth, away from city lights. One of India's darkest places is Hanle, in Ladakh. In twenty twenty-two, it became India's first dark sky reserve, where lights are kept low to protect the night sky.",
+   "sfx": [
+    [
+     "whoosh",
+     "india"
+    ],
+    [
+     "ping",
+     "india+0.4"
+    ],
+    [
+     "ping",
+     "hanle"
+    ],
+    [
+     "wind@-12",
+     "ladakh"
+    ],
+    [
+     "chime",
+     "reserve"
+    ],
+    [
+     "click",
+     "low"
+    ]
+   ]
+  },
+  {
+   "id": "us1",
+   "scene": "worldUS",
+   "text": "In the USA, NASA said that at the peak, under clear, dark skies, you could see about fifty shooting stars an hour. NASA's tips: give your eyes thirty minutes to get used to the dark, stay away from phone screens, and wrap up warm.",
+   "sfx": [
+    [
+     "whoosh",
+     "usa"
+    ],
+    [
+     "ping",
+     "usa+0.4"
+    ],
+    [
+     "ding",
+     "fifty"
+    ],
+    [
+     "sparkle@-6",
+     "hour"
+    ],
+    [
+     "ep09_tick",
+     "thirty"
+    ],
+    [
+     "click",
+     "phone"
+    ],
+    [
+     "wind@-12",
+     "warm"
+    ]
+   ]
+  },
+  {
+   "id": "pip1",
+   "scene": "worldUS",
+   "who": "pip",
+   "text": "And I'll watch with a grown-up, never alone at night!",
+   "sfx": [
+    [
+     "pop",
+     0.1
+    ]
+   ]
+  },
+  {
+   "id": "safe",
+   "scene": "worldUS",
+   "text": "Good plan, Pip! Watching the sky is safe, and you only need your eyes. Missed the peak? NASA says a few Geminids keep coming until the seventeenth of December. And they come back every December!",
+   "sfx": [
+    [
+     "ding",
+     "good"
+    ],
+    [
+     "pop",
+     "eyes"
+    ],
+    [
+     "ep09_tick",
+     "missed"
+    ],
+    [
+     "pop",
+     "seventeenth"
+    ],
+    [
+     "sparkle",
+     "back"
+    ]
+   ]
+  },
+  {
+   "id": "tb",
+   "scene": "recap",
+   "hold": 0.3,
+   "text": "Now for the textbook links! In Primary Four: the Sun and the stars are natural sources of light. A shooting star's glowing air gives out its own light too. In Primary Six: energy conversion. The dust's kinetic energy changes into heat energy and light energy.",
+   "sfx": [
+    [
+     "ding",
+     "four"
+    ],
+    [
+     "pop",
+     "sun"
+    ],
+    [
+     "pop",
+     "stars"
+    ],
+    [
+     "sparkle",
+     "shooting"
+    ],
+    [
+     "ding",
+     "six"
+    ],
+    [
+     "pop",
+     "kinetic"
+    ],
+    [
+     "pop",
+     "heat"
+    ],
+    [
+     "pop",
+     "light#3"
+    ]
+   ]
+  },
+  {
+   "id": "try",
+   "scene": "try",
+   "hold": 0.4,
+   "text": "Try this! Rub your hands together, fast, for ten seconds. Feel them get warm? In Primary Six, you learn that friction changes some kinetic energy into heat energy. Space dust heats up much more, mostly by squashing the air!",
+   "sfx": [
+    [
+     "pop",
+     "rub"
+    ],
+    [
+     "rub",
+     "together"
+    ],
+    [
+     "ep09_tick",
+     "ten"
+    ],
+    [
+     "ding@-6",
+     "warm"
+    ],
+    [
+     "pop",
+     "friction"
+    ],
+    [
+     "whoosh",
+     "space"
+    ],
+    [
+     "roar@-14",
+     "squashing"
+    ]
+   ]
+  },
+  {
+   "id": "think",
+   "scene": "think",
+   "hold": 0.4,
+   "text": "Think about it! In some very cold places, lakes freeze over in winter. But the ice stays on top, and fish keep swimming underneath. Why does ice float? Answer next time!",
+   "sfx": [
+    [
+     "chime",
+     0.2
+    ],
+    [
+     "wind@-10",
+     "cold"
+    ],
+    [
+     "ep03_clink",
+     "ice"
+    ],
+    [
+     "bubble",
+     "fish"
+    ],
+    [
+     "sparkle",
+     "float"
+    ]
+   ]
+  },
+  {
+   "id": "close",
+   "scene": "close",
+   "hold": 0.4,
+   "text": "So remember. A shooting star isn't a star. It's a speck of space dust hitting our air so fast that the air glows, and the dust burns up, high above you.",
+   "sfx": [
+    [
+     "sea_wash@-12",
+     0.0
+    ],
+    [
+     "crickets@-10",
+     0.0
+    ],
+    [
+     "ding",
+     "remember"
+    ],
+    [
+     "pop",
+     "speck"
+    ],
+    [
+     "pop",
+     "glows"
+    ],
+    [
+     "pop",
+     "high"
+    ]
+   ]
+  },
+  {
+   "id": "nyk",
+   "scene": "nyk",
+   "excited": true,
+   "text": "Now you know!",
+   "hold": 1.4
+  },
+  {
+   "id": "sub",
+   "scene": "subx",
+   "text": "Grown-ups, if you liked this, click like and subscribe for more science from your world!"
+  }
+ ],
+ "outro": 4.2
+}

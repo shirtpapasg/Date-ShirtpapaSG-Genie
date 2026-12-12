@@ -1,0 +1,179 @@
+{
+ "episode": "SAU EP25 short1",
+ "title": "Why does the Sun shine?! Not fire!",
+ "tag": "🌏 TheOneApp, Explored",
+ "outro": 1.6,
+ "kws": [
+  [
+   "j1s",
+   "hydrogen",
+   "HYDROGEN",
+   "#e63946"
+  ],
+  [
+   "j3",
+   "helium",
+   "HELIUM",
+   "#3a86ff"
+  ]
+ ],
+ "gaps": [
+  0.45,
+  0.6
+ ],
+ "segments": [
+  {
+   "id": "q1",
+   "scene": "qcard",
+   "text": "The Sun isn't burning like a fire. So why does it shine?",
+   "new": true
+  },
+  {
+   "id": "j0",
+   "scene": "povDive",
+   "silent": 1.5,
+   "sfx": [
+    [
+     "sun_whoosh@-6",
+     0.0
+    ],
+    [
+     "space_warp@-6",
+     0.4
+    ],
+    [
+     "sparkle",
+     1.1
+    ]
+   ]
+  },
+  {
+   "id": "j1s",
+   "scene": "povCore",
+   "soft": true,
+   "text": "You're one tiny hydrogen atom, deep in the core of the Sun, our star.",
+   "sfx": [
+    [
+     "deep@-10",
+     0.0
+    ],
+    [
+     "pop",
+     "hydrogen"
+    ],
+    [
+     "sparkle@-6",
+     "star"
+    ]
+   ],
+   "new_cut": true
+  },
+  {
+   "id": "j3",
+   "scene": "povFuse",
+   "soft": true,
+   "text": "Atoms crash together so hard that they join. In a few steps, four hydrogen atoms become one new atom: helium. That's fusion: our extra idea!",
+   "sfx": [
+    [
+     "deep@-12",
+     0.0
+    ],
+    [
+     "pass_by",
+     "crash"
+    ],
+    [
+     "thud@-6",
+     "join"
+    ],
+    [
+     "pop",
+     "four"
+    ],
+    [
+     "thud@-8",
+     "become"
+    ],
+    [
+     "chime@-4",
+     "helium"
+    ],
+    [
+     "sparkle",
+     "extra"
+    ]
+   ]
+  },
+  {
+   "id": "j5",
+   "scene": "povFuse",
+   "soft": true,
+   "text": "The helium is a tiny bit lighter than the hydrogen that made it. That tiny bit of mass becomes a lot of energy!",
+   "sfx": [
+    [
+     "ep09_tick",
+     "lighter"
+    ],
+    [
+     "ep09_tick",
+     "hydrogen"
+    ],
+    [
+     "sparkle",
+     "mass"
+    ],
+    [
+     "power_up@-8",
+     "energy"
+    ]
+   ]
+  },
+  {
+   "id": "j10s",
+   "scene": "povSpace",
+   "soft": true,
+   "text": "At last, you burst out as sunlight. You reach Earth in about eight minutes and twenty seconds!",
+   "sfx": [
+    [
+     "sun_whoosh@-6",
+     "sunlight"
+    ],
+    [
+     "ep09_tick",
+     "reach"
+    ],
+    [
+     "ep09_tick",
+     "earth"
+    ],
+    [
+     "ep09_tick",
+     "eight"
+    ],
+    [
+     "ding",
+     "twenty"
+    ]
+   ],
+   "new_cut": true
+  },
+  {
+   "id": "watch",
+   "scene": "watchS",
+   "text": "Watch the full episode on TheOneApp, Explored.",
+   "hold": 0.2
+  },
+  {
+   "id": "nyk",
+   "scene": "nyk",
+   "excited": true,
+   "text": "Now you know!",
+   "hold": 0.6
+  },
+  {
+   "id": "sub",
+   "scene": "subx",
+   "text": "Grown-ups, click like and subscribe!"
+  }
+ ]
+}

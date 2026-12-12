@@ -1,0 +1,1 @@
+nan 0 (inf 0) quietest second -29.7 at 106 below -40: 0; peak 0.66; float 48000 Hz 2 ch; 166 sound events, value-taking cues without a value: 0

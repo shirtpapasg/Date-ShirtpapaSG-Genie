@@ -1,0 +1,8 @@
+p5ep09_ex.mp4 323.916667 s
+    I:         -15.9 LUFS
+decode check:
+decode errors: 0
+    Peak:       -3.7 dBFS
+1920,1080,60/1,19435
+FINISHED
+loudness -15.9 LUFS, true peak -3.7 dBTP

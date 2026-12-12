@@ -1,0 +1,871 @@
+1
+00:00:05,040 --> 00:00:06,400
+When a battery runs out,
+
+2
+00:00:06,400 --> 00:00:07,640
+we recycle what it's made
+
+3
+00:00:07,640 --> 00:00:08,490
+of.
+
+4
+00:00:08,490 --> 00:00:09,570
+But used fuel from a
+
+5
+00:00:09,570 --> 00:00:12,320
+nuclear power station is different.
+
+6
+00:00:12,320 --> 00:00:14,280
+People call it nuclear waste,
+
+7
+00:00:14,280 --> 00:00:15,490
+yet most of its energy
+
+8
+00:00:15,490 --> 00:00:17,040
+is still inside!
+
+9
+00:00:17,040 --> 00:00:17,830
+So can we use it
+
+10
+00:00:17,830 --> 00:00:18,779
+again?
+
+11
+00:00:18,779 --> 00:00:19,979
+Nuclear waste?
+
+12
+00:00:19,979 --> 00:00:21,539
+That's glowing green goo!
+
+13
+00:00:21,539 --> 00:00:22,029
+I saw it in a
+
+14
+00:00:22,029 --> 00:00:23,486
+cartoon!
+
+15
+00:00:23,486 --> 00:00:24,036
+Not really,
+
+16
+00:00:24,036 --> 00:00:25,156
+Basil!
+
+17
+00:00:25,156 --> 00:00:27,056
+Used fuel is solid: the
+
+18
+00:00:27,056 --> 00:00:28,566
+same metal rods that went
+
+19
+00:00:28,566 --> 00:00:30,006
+into the reactor.
+
+20
+00:00:30,006 --> 00:00:31,846
+And last time's question: why
+
+21
+00:00:31,846 --> 00:00:33,456
+do we call it waste?
+
+22
+00:00:33,456 --> 00:00:35,316
+Leftover bits build up inside
+
+23
+00:00:35,316 --> 00:00:35,816
+it,
+
+24
+00:00:35,816 --> 00:00:37,076
+so the reactor can't use
+
+25
+00:00:37,076 --> 00:00:38,416
+it well any more.
+
+26
+00:00:38,416 --> 00:00:39,416
+And it gives out strong
+
+27
+00:00:39,416 --> 00:00:40,446
+radiation,
+
+28
+00:00:40,446 --> 00:00:41,476
+so it is stored very
+
+29
+00:00:41,476 --> 00:00:42,758
+carefully.
+
+30
+00:00:42,758 --> 00:00:44,008
+Welcome to TheOneApp,
+
+31
+00:00:44,008 --> 00:00:45,258
+Explored!
+
+32
+00:00:45,258 --> 00:00:45,808
+Today,
+
+33
+00:00:45,808 --> 00:00:46,678
+you'll become a piece of
+
+34
+00:00:46,678 --> 00:00:47,948
+nuclear fuel,
+
+35
+00:00:47,948 --> 00:00:49,378
+find out what's still inside
+
+36
+00:00:49,378 --> 00:00:49,928
+you,
+
+37
+00:00:49,928 --> 00:00:51,488
+and see what Singapore,
+
+38
+00:00:51,488 --> 00:00:52,938
+India and the USA do
+
+39
+00:00:52,938 --> 00:00:54,338
+with used fuel.
+
+40
+00:00:54,338 --> 00:00:55,733
+Let's go!
+
+41
+00:00:55,733 --> 00:00:56,993
+Are you ready?
+
+42
+00:00:56,993 --> 00:00:58,033
+Three!
+
+43
+00:00:58,033 --> 00:00:59,023
+Two!
+
+44
+00:00:59,023 --> 00:01:00,023
+One!
+
+45
+00:01:00,023 --> 00:01:01,183
+Go!
+
+46
+00:01:04,824 --> 00:01:07,054
+You're one tiny fuel pellet,
+
+47
+00:01:07,054 --> 00:01:08,004
+about the size of a
+
+48
+00:01:08,004 --> 00:01:09,854
+pencil eraser.
+
+49
+00:01:10,014 --> 00:01:11,694
+You're made of uranium,
+
+50
+00:01:11,694 --> 00:01:12,984
+stacked with lots of other
+
+51
+00:01:12,984 --> 00:01:14,974
+pellets inside a long metal
+
+52
+00:01:14,974 --> 00:01:16,154
+rod.
+
+53
+00:01:18,609 --> 00:01:21,019
+Here's an extra idea: everything
+
+54
+00:01:21,019 --> 00:01:22,189
+is made of atoms,
+
+55
+00:01:22,189 --> 00:01:24,309
+far too small to see.
+
+56
+00:01:24,489 --> 00:01:25,559
+A tiny bit called a
+
+57
+00:01:25,559 --> 00:01:27,209
+neutron hits one of your
+
+58
+00:01:27,209 --> 00:01:29,289
+uranium atoms.
+
+59
+00:01:29,449 --> 00:01:31,009
+It splits!
+
+60
+00:01:33,449 --> 00:01:34,629
+As it splits,
+
+61
+00:01:34,629 --> 00:01:35,609
+a tiny bit of its
+
+62
+00:01:35,609 --> 00:01:36,939
+mass turns into a lot
+
+63
+00:01:36,939 --> 00:01:38,129
+of heat.
+
+64
+00:01:38,279 --> 00:01:39,729
+More neutrons fly out and
+
+65
+00:01:39,729 --> 00:01:41,819
+split more atoms: a chain
+
+66
+00:01:41,819 --> 00:01:42,759
+reaction,
+
+67
+00:01:42,759 --> 00:01:45,189
+kept steady and under control.
+
+68
+00:01:48,038 --> 00:01:49,488
+Your heat turns water into
+
+69
+00:01:49,488 --> 00:01:50,738
+steam.
+
+70
+00:01:50,908 --> 00:01:53,018
+The steam spins a turbine,
+
+71
+00:01:53,018 --> 00:01:54,828
+and a generator makes electricity
+
+72
+00:01:54,828 --> 00:01:56,934
+for homes far away.
+
+73
+00:01:56,934 --> 00:01:58,404
+After about 5 years,
+
+74
+00:01:58,404 --> 00:01:59,984
+you're taken out.
+
+75
+00:02:00,144 --> 00:02:02,324
+Now you're called used fuel.
+
+76
+00:02:02,464 --> 00:02:04,464
+But here's the surprise: more
+
+77
+00:02:04,464 --> 00:02:06,054
+than 90% of your energy
+
+78
+00:02:06,054 --> 00:02:07,984
+is still inside you!
+
+79
+00:02:11,226 --> 00:02:13,556
+You also give out radiation:
+
+80
+00:02:13,556 --> 00:02:15,556
+invisible energy that can harm
+
+81
+00:02:15,556 --> 00:02:17,196
+living things.
+
+82
+00:02:17,356 --> 00:02:18,276
+So first,
+
+83
+00:02:18,276 --> 00:02:19,156
+you cool down at the
+
+84
+00:02:19,156 --> 00:02:21,266
+bottom of a deep pool.
+
+85
+00:02:21,426 --> 00:02:23,376
+The water blocks it.
+
+86
+00:02:25,621 --> 00:02:26,571
+Years later,
+
+87
+00:02:26,571 --> 00:02:27,691
+you move into a giant
+
+88
+00:02:27,691 --> 00:02:30,381
+cask of steel and concrete.
+
+89
+00:02:30,541 --> 00:02:31,741
+Workers check it all the
+
+90
+00:02:31,741 --> 00:02:32,920
+time.
+
+91
+00:02:32,920 --> 00:02:33,350
+And then,
+
+92
+00:02:33,350 --> 00:02:34,750
+a choice.
+
+93
+00:02:34,930 --> 00:02:36,400
+Keep you stored safely for
+
+94
+00:02:36,400 --> 00:02:38,210
+a very long time?
+
+95
+00:02:38,390 --> 00:02:39,690
+Or recycle you into new
+
+96
+00:02:39,690 --> 00:02:40,900
+fuel?
+
+97
+00:02:43,752 --> 00:02:45,442
+So it's kept behind water,
+
+98
+00:02:45,442 --> 00:02:46,852
+steel and concrete,
+
+99
+00:02:46,852 --> 00:02:48,152
+and only trained workers go
+
+100
+00:02:48,152 --> 00:02:49,165
+near it!
+
+101
+00:02:49,165 --> 00:02:50,395
+Recycle it?
+
+102
+00:02:50,395 --> 00:02:51,495
+Then why don't we always
+
+103
+00:02:51,495 --> 00:02:52,864
+do that?
+
+104
+00:02:52,864 --> 00:02:54,484
+Some places do!
+
+105
+00:02:54,484 --> 00:02:56,044
+In the 1960s,
+
+106
+00:02:56,044 --> 00:02:57,614
+a test reactor in Idaho,
+
+107
+00:02:57,614 --> 00:02:58,864
+in the USA,
+
+108
+00:02:58,864 --> 00:03:00,344
+ran on its own recycled
+
+109
+00:03:00,344 --> 00:03:01,304
+fuel.
+
+110
+00:03:01,304 --> 00:03:02,094
+But today,
+
+111
+00:03:02,094 --> 00:03:03,894
+the USA doesn't recycle fuel
+
+112
+00:03:03,894 --> 00:03:05,734
+from its power stations.
+
+113
+00:03:05,734 --> 00:03:08,810
+It stores about 95,000 tonnes.
+
+114
+00:03:08,810 --> 00:03:10,660
+France has recycled used fuel
+
+115
+00:03:10,660 --> 00:03:12,170
+into new fuel for more
+
+116
+00:03:12,170 --> 00:03:13,813
+than 50 years.
+
+117
+00:03:13,813 --> 00:03:15,923
+India has little uranium,
+
+118
+00:03:15,923 --> 00:03:17,252
+but lots of thorium,
+
+119
+00:03:17,252 --> 00:03:19,192
+so it planned three stages,
+
+120
+00:03:19,192 --> 00:03:20,423
+each using fuel from the
+
+121
+00:03:20,423 --> 00:03:21,692
+one before.
+
+122
+00:03:21,692 --> 00:03:23,602
+In April 2026,
+
+123
+00:03:23,602 --> 00:03:25,493
+its new reactor at Kalpakkam,
+
+124
+00:03:25,493 --> 00:03:26,833
+in Tamil Nadu,
+
+125
+00:03:26,833 --> 00:03:29,273
+started its first chain reaction.
+
+126
+00:03:29,273 --> 00:03:31,583
+Its fuel uses plutonium recovered
+
+127
+00:03:31,583 --> 00:03:33,495
+from India's used fuel.
+
+128
+00:03:33,495 --> 00:03:34,625
+Then let's recycle all of
+
+129
+00:03:34,625 --> 00:03:35,275
+it!
+
+130
+00:03:35,275 --> 00:03:36,446
+Easy!
+
+131
+00:03:36,446 --> 00:03:38,477
+Is it really that easy?
+
+132
+00:03:38,515 --> 00:03:39,265
+Good question,
+
+133
+00:03:39,265 --> 00:03:40,245
+Pip!
+
+134
+00:03:40,245 --> 00:03:41,805
+Recycling is hard,
+
+135
+00:03:41,805 --> 00:03:42,745
+and it has cost more
+
+136
+00:03:42,745 --> 00:03:44,685
+than using new uranium.
+
+137
+00:03:44,685 --> 00:03:46,655
+It separates out plutonium,
+
+138
+00:03:46,655 --> 00:03:48,645
+which must be guarded carefully,
+
+139
+00:03:48,645 --> 00:03:49,535
+because it could be used
+
+140
+00:03:49,535 --> 00:03:50,995
+to make weapons.
+
+141
+00:03:50,995 --> 00:03:52,055
+And some waste is still
+
+142
+00:03:52,055 --> 00:03:52,725
+left,
+
+143
+00:03:52,725 --> 00:03:54,045
+to be stored safely for
+
+144
+00:03:54,045 --> 00:03:55,835
+a very long time.
+
+145
+00:03:56,178 --> 00:03:58,318
+Cost and plutonium worries are
+
+146
+00:03:58,318 --> 00:04:00,308
+why the USA stopped recycling
+
+147
+00:04:00,308 --> 00:04:01,888
+for power stations,
+
+148
+00:04:01,888 --> 00:04:04,698
+in the 1970s and early 1980s.
+
+149
+00:04:04,698 --> 00:04:06,238
+In 2026,
+
+150
+00:04:06,238 --> 00:04:08,138
+the US Department of Energy
+
+151
+00:04:08,138 --> 00:04:10,198
+is exploring places to recycle
+
+152
+00:04:10,198 --> 00:04:12,161
+used fuel one day.
+
+153
+00:04:12,161 --> 00:04:13,631
+And Singapore?
+
+154
+00:04:13,631 --> 00:04:14,861
+We have no nuclear power
+
+155
+00:04:14,861 --> 00:04:16,011
+station.
+
+156
+00:04:16,011 --> 00:04:17,561
+In 2026,
+
+157
+00:04:17,561 --> 00:04:19,051
+Singapore said it is studying
+
+158
+00:04:19,051 --> 00:04:21,291
+small modular reactors,
+
+159
+00:04:21,291 --> 00:04:22,711
+but has not decided whether
+
+160
+00:04:22,711 --> 00:04:24,561
+to use nuclear energy.
+
+161
+00:04:24,561 --> 00:04:26,161
+From 2027,
+
+162
+00:04:26,161 --> 00:04:28,181
+international experts will check if
+
+163
+00:04:28,181 --> 00:04:29,731
+it's ready to decide,
+
+164
+00:04:29,731 --> 00:04:31,261
+including how it would manage
+
+165
+00:04:31,261 --> 00:04:33,325
+radioactive waste.
+
+166
+00:04:33,325 --> 00:04:33,665
+So,
+
+167
+00:04:33,665 --> 00:04:35,075
+is recycling a good idea
+
+168
+00:04:35,075 --> 00:04:36,221
+or not?
+
+169
+00:04:36,221 --> 00:04:38,111
+People still disagree!
+
+170
+00:04:38,111 --> 00:04:39,661
+Some say: so much energy
+
+171
+00:04:39,661 --> 00:04:40,731
+is still inside,
+
+172
+00:04:40,731 --> 00:04:41,961
+let's use it.
+
+173
+00:04:41,961 --> 00:04:43,341
+Others say: it costs a
+
+174
+00:04:43,341 --> 00:04:43,901
+lot,
+
+175
+00:04:43,901 --> 00:04:46,091
+and plutonium must be guarded.
+
+176
+00:04:46,091 --> 00:04:47,681
+What do you think?
+
+177
+00:04:48,226 --> 00:04:49,736
+Textbook links!
+
+178
+00:04:49,736 --> 00:04:51,106
+In Primary Six,
+
+179
+00:04:51,106 --> 00:04:52,326
+you learn that energy can
+
+180
+00:04:52,326 --> 00:04:53,796
+be converted from one form
+
+181
+00:04:53,796 --> 00:04:54,966
+to another.
+
+182
+00:04:54,966 --> 00:04:56,966
+In a nuclear power station,
+
+183
+00:04:56,966 --> 00:04:58,476
+nuclear energy in the fuel
+
+184
+00:04:58,476 --> 00:05:00,156
+becomes heat energy.
+
+185
+00:05:00,156 --> 00:05:01,916
+The steam spins a turbine:
+
+186
+00:05:01,916 --> 00:05:03,406
+kinetic energy.
+
+187
+00:05:03,406 --> 00:05:06,506
+The generator makes electrical energy.
+
+188
+00:05:06,754 --> 00:05:07,994
+Try this!
+
+189
+00:05:07,994 --> 00:05:09,584
+Line up some dominoes and
+
+190
+00:05:09,584 --> 00:05:10,994
+push the first one.
+
+191
+00:05:10,994 --> 00:05:11,914
+It knocks the next,
+
+192
+00:05:11,914 --> 00:05:13,174
+and the next!
+
+193
+00:05:13,174 --> 00:05:15,034
+That's like a chain reaction:
+
+194
+00:05:15,034 --> 00:05:16,344
+one split atom sends out
+
+195
+00:05:16,344 --> 00:05:18,984
+neutrons that split more atoms.
+
+196
+00:05:19,432 --> 00:05:20,832
+Think about it!
+
+197
+00:05:20,832 --> 00:05:22,812
+A nuclear power station gets
+
+198
+00:05:22,812 --> 00:05:24,922
+energy by splitting atoms.
+
+199
+00:05:24,922 --> 00:05:26,152
+The Sun gets its energy
+
+200
+00:05:26,152 --> 00:05:27,422
+from atoms too,
+
+201
+00:05:27,422 --> 00:05:28,912
+but in a different way.
+
+202
+00:05:28,912 --> 00:05:30,182
+What happens to the atoms
+
+203
+00:05:30,182 --> 00:05:31,652
+inside the Sun?
+
+204
+00:05:31,652 --> 00:05:33,462
+Answer next time!
+
+205
+00:05:33,813 --> 00:05:35,163
+So remember.
+
+206
+00:05:35,163 --> 00:05:37,313
+Used nuclear fuel still has
+
+207
+00:05:37,313 --> 00:05:39,333
+most of its energy inside.
+
+208
+00:05:39,333 --> 00:05:41,343
+Some countries recycle it.
+
+209
+00:05:41,343 --> 00:05:42,473
+But it's costly,
+
+210
+00:05:42,473 --> 00:05:44,333
+the plutonium must be guarded,
+
+211
+00:05:44,333 --> 00:05:45,493
+and some waste is still
+
+212
+00:05:45,493 --> 00:05:46,483
+left.
+
+213
+00:05:46,483 --> 00:05:48,193
+What would you choose?
+
+214
+00:05:48,699 --> 00:05:50,858
+Now you know!
+
+215
+00:05:51,398 --> 00:05:52,058
+Grown-ups,
+
+216
+00:05:52,058 --> 00:05:53,358
+if you liked this,
+
+217
+00:05:53,358 --> 00:05:54,838
+click like and subscribe for
+
+218
+00:05:54,838 --> 00:05:56,848
+more science from your world!

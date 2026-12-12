@@ -1,0 +1,212 @@
+{
+ "episode": "SAU EP29 short1",
+ "title": "Why are fireworks red, green or blue?",
+ "tag": "🌏 TheOneApp, Explored",
+ "outro": 1.6,
+ "kws": [
+  [
+   "j8",
+   "atoms",
+   "ATOMS (EXTRA)",
+   "#7b2cbf"
+  ]
+ ],
+ "gaps": [
+  0.45,
+  0.6
+ ],
+ "segments": [
+  {
+   "id": "q1",
+   "scene": "qcard",
+   "text": "Why are fireworks red, green or blue?",
+   "new": true
+  },
+  {
+   "id": "j0",
+   "scene": "povDive",
+   "silent": 2.0,
+   "sfx": [
+    [
+     "water_lap@-6",
+     0.0
+    ],
+    [
+     "whoosh",
+     0.5
+    ],
+    [
+     "space_warp",
+     1.0
+    ],
+    [
+     "sparkle",
+     1.6
+    ]
+   ]
+  },
+  {
+   "id": "j1s",
+   "scene": "povShell",
+   "soft": true,
+   "text": "You're one tiny firework star. And inside you, there's a metal: strontium.",
+   "sfx": [
+    [
+     "pop",
+     "star"
+    ],
+    [
+     "sparkle@-6",
+     "strontium"
+    ]
+   ],
+   "new_cut": true
+  },
+  {
+   "id": "j2",
+   "scene": "povLaunch",
+   "silent": 1.6,
+   "sfx": [
+    [
+     "lift_thump",
+     0.05
+    ],
+    [
+     "pipe_rush@-6",
+     0.2
+    ],
+    [
+     "rush@-8",
+     0.8
+    ]
+   ]
+  },
+  {
+   "id": "j6",
+   "scene": "povBurst",
+   "silent": 2.0,
+   "sfx": [
+    [
+     "fw_boom_near@-4",
+     0.15
+    ],
+    [
+     "rush@-8",
+     0.5
+    ],
+    [
+     "fw_crackle@-8",
+     0.9
+    ]
+   ]
+  },
+  {
+   "id": "j7",
+   "scene": "povGlow",
+   "soft": true,
+   "text": "Burst! You fly out, and you start to burn. You get very, very hot, and you glow... red! That's the strontium in you.",
+   "sfx": [
+    [
+     "pass_by",
+     "fly"
+    ],
+    [
+     "fw_crackle@-10",
+     "burn"
+    ],
+    [
+     "sun_whoosh@-6",
+     "hot"
+    ],
+    [
+     "sparkle",
+     "red"
+    ],
+    [
+     "ping",
+     "strontium"
+    ]
+   ]
+  },
+  {
+   "id": "j8",
+   "scene": "povAtom",
+   "soft": true,
+   "text": "Here's an extra idea: everything is made of tiny particles called atoms. When the strontium in you gets very hot, its tiny particles take in energy, and give it out as light, in their own colour: red!",
+   "sfx": [
+    [
+     "space_warp@-6",
+     0.0
+    ],
+    [
+     "sparkle",
+     "atoms"
+    ],
+    [
+     "sun_whoosh@-8",
+     "take"
+    ],
+    [
+     "power_up@-8",
+     "energy"
+    ],
+    [
+     "reveal",
+     "light"
+    ],
+    [
+     "ding",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "cols",
+   "scene": "povAtom",
+   "text": "Strontium glows red, barium green, copper blue, and sodium a bright yellow.",
+   "new_cut": true,
+   "sfx": [
+    [
+     "pop",
+     "strontium"
+    ],
+    [
+     "pop",
+     "barium"
+    ],
+    [
+     "pop",
+     "copper"
+    ],
+    [
+     "pop",
+     "sodium"
+    ]
+   ]
+  },
+  {
+   "id": "watch",
+   "scene": "povWide",
+   "text": "Watch the full episode on TheOneApp, Explored.",
+   "hold": 0.2,
+   "sfx": [
+    [
+     "crowd_ooh@-12",
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "nyk",
+   "scene": "nyk",
+   "excited": true,
+   "text": "Now you know!",
+   "hold": 0.6
+  },
+  {
+   "id": "sub",
+   "scene": "subx",
+   "text": "Grown-ups, click like and subscribe!"
+  }
+ ]
+}

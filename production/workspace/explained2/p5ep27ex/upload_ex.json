@@ -1,0 +1,41 @@
+{
+ "key": "explained-p5-ep27-one-bulb-out",
+ "parts": [
+  {
+   "key": "explained-p5-ep27-one-bulb-out",
+   "file": "/dev/shm/p5ep27ex/p5ep27_ex.mp4",
+   "thumb": "/home/user/Date-ShirtpapaSG-Genie/production/workspace/explained2/p5ep27ex/thumb_buddy.jpg",
+   "title": "One Bulb Out: Series, Parallel, Household Circuits | Why Didn't the Whole Flat Go Dark? | P5 EP27",
+   "description": "One of the eye bulbs in Momo's toy robot fuses, and she is sure the other eye will shine brighter. Why didn't the whole flat go dark? Zoom in with Heart, Pip, Momo and Basil as one bulb is taken out of a series circuit. Then shrink down and ride a parallel circuit where one path has a gap and the other stays closed. Plus a flat wired in series and a flat wired in parallel, side by side.\n\n👍 Grown-ups: if this helped, please like and subscribe for the next adventure! 🔔\n\nIn this video:\n0:00 What is Momo doing?\n0:22 The big question: pick 1, 2 or 3\n1:06 ZOOM IN! One bulb out in series\n1:37 Ride a parallel circuit\n2:13 A flat wired in series or in parallel\n2:51 Spot the mistake: Basil's notes\n3:43 The answer: the other eye goes out\n4:26 Momo's robot, both eyes on, key words and Now you know!\n\nKey words: series, parallel, fuses, open circuit, closed circuit, household circuits.\nThe words that earn marks: Electrical appliances in household circuits are usually connected in parallel. When one bulb in parallel arrangement fuses or is removed, the other bulbs remain lit as the circuit still forms a closed circuit. When one bulb in series arrangement fuses or is removed, the other bulbs will not remain lit as the circuit forms an open circuit.\n\nFor parents: children pick an answer with their fingers before it is explained, then compare a home wired in series and in parallel side by side. Primary 5 Science (Singapore Primary Science Syllabus 2023), Systems: when one bulb in series fuses or is removed, the circuit becomes open and the other bulbs go out; in parallel, the other bulbs remain lit as their paths still form closed circuits; electrical appliances in household circuits are usually connected in parallel. Old holiday lights in the United States were often wired in series: one dead bulb, and the whole string went dark. The Activity Book's Check for Your Understanding and the Thematic activity 'Working together!' review Chapters 5 and 6. Safety: never open a socket or a light fitting; that is an electrician's job. Also fits US NGSS 4-PS3-2, 3-5-ETS1-1.\nTry it: tell someone at home what would happen if your home were wired in series.\n\nTheOneApp, Explained: Singapore primary science, made fun. Play along with Pip, Basil and Momo: show fingers to lock in and see whose score is highest at the end!\n\n#PrimaryScience #Singapore #ParallelCircuit #TheOneAppExplained",
+   "tags": [
+    "one bulb goes out series parallel",
+    "why are homes wired in parallel",
+    "household circuits",
+    "bulb fuses",
+    "open circuit",
+    "closed circuit",
+    "series circuit",
+    "parallel circuit",
+    "remove a bulb",
+    "primary 5 science series and parallel circuits",
+    "P5 science circuits",
+    "grade 5 science",
+    "science for kids",
+    "singapore science",
+    "theoneapp explained"
+   ],
+   "publishAt": "2026-12-25T00:00:00Z"
+  }
+ ],
+ "playlists": [
+  {
+   "id": "PLNNQRWTNOoB8",
+   "after": "Jpw_uX2DzsM"
+  },
+  {
+   "id": "PLPfEuT7l4KjI",
+   "after": "Jpw_uX2DzsM"
+  }
+ ],
+ "_note": "P5 EP27 'One Bulb Out: why didn't the whole flat go dark?', the new TheOneApp, Explained episode for P5 EP27 (built 10 Dec 2026 from the vault script Plans/videos/P5-new/p5_ep27_explained_script.md v4: the cold open (one eye bulb of Momo's cardboard toy robot has fused; she props up a SUPER EYE SHOW card, sure that the other eye gets its share and shines brighter) and its payoff (a new bulb closes the gap: both eyes shine again); three Mark Sentence cards (Momo, Basil, Pip: each read by the buddy who learnt it; never Heart; cards 2 and 3 read in two breaths, the card held whole); three MY NOTES statements on Basil's easel (the wrong one, line 3: removing one bulb always switches off all the others, fixed to: removing one bulb in parallel leaves the others lit); the SAFE HANDS badge (never open a socket or a light fitting: ASK AN ADULT) after card 3; the music at 10% under both countdown rings; every buddy line in its talking painting; the Spark Zap shrink onto the parallel board's battery; homes shown only as plain diagram lines over a flat; no electrons, voltage, resistance or energy; the like and subscribe end beat; the title ends '| P5 EP27'). A NEW upload: there is no old P5 no. 27 video, so nothing on YouTube is touched: no 'replaces', no 'retire_old', no edit, no visibility change, no playlist move. Made for Kids and containsSyntheticMedia false are set by explained_upload.py. publishAt and each playlist's 'after' are the placeholder SET_BY_PARENT: the parent session sets the schedule (one a day after the episode before) and the previous episode's video id before the upload. Chapters re-timed from the built timeline (tl_p1.json scene starts, rounded up; SAFE HANDS sits inside the answer chapter). The key words are TheOneApp spelling list 27 (six), in the order of the read-along. NGSS 4-PS3-2, 3-5-ETS1-1 cited in the description only, as the script; tag 'grade 5 science'. Thumbnail: the buddy style (THUMBNAIL_V2.md, ../thumb_p4ex.js entry p5ep27ex, chip P5: Momo big and surprised, WHOLE FLAT DARK?, the flat cut-away with its kitchen dark). Rendered at 60 fps. NOT YET RENDERED OR UPLOADED. UPDATE 10 Dec: publishAt 2026-12-25T00:00Z (8 am SGT); playlists after P5 EP26 Jpw_uX2DzsM."
+}

@@ -1,0 +1,43 @@
+{
+ "key": "explained-p4-ep17-shape-of-shadows-v2",
+ "parts": [
+  {
+   "key": "explained-p4-ep17-shape-of-shadows-v2",
+   "file": "/dev/shm/p4ep17ex/p4ep17_ex.mp4",
+   "thumb": "/home/user/Date-ShirtpapaSG-Genie/production/workspace/explained2/p4ep17ex/thumb_buddy.jpg",
+   "title": "Shape of Shadows: Triangular, Circular, Sundial | Can a Cone Make a Circle? | P4 EP17",
+   "description": "Basil is putting on a shadow show: his party hat makes a triangle mountain, and he is sure a cone only makes triangle shadows. So how will he make a round moon? Can a cone make a circle? Zoom in with Heart, Pip, Momo and Basil: the shape of a shadow depends on the part of the object that light shines onto. Then shrink down and ride the light to the tip of the hat, and head outdoors, where our shadows grow long and short as the Sun moves across the sky!\n\n👍 Grown-ups: if this helped, please like and subscribe for the next adventure! 🔔\n\nIn this video:\n0:00 What is Basil doing?\n0:23 The big question: pick 1, 2 or 3\n0:59 ZOOM IN! The part that light shines onto\n1:41 Ride the light to the tip of the hat\n2:16 One hat, three ways; shadows outdoors and the sundial\n3:17 Spot the mistake: Momo's notes\n3:51 The answer: triangle, circle or dot?\n4:11 Basil's moon, key words and Now you know!\n\nKey words: shape, triangular, circular, opposite, sundial.\nThe words that earn marks: The shape of a shadow depends on the part of the object that light shines onto. A cone can form a triangular shadow or a circular shadow. Our shadows are longest in the morning and late afternoon, when the Sun is low. Our shadows are shortest around noon, when the Sun is high in the sky.\n\nFor parents: children pick an answer with their fingers before it is explained, compare shadows side by side, then spot the mistake in a buddy's notes. Primary 4 Science (Singapore Primary Science Syllabus 2023), Energy (Light): the shape of a shadow, and how shadows change outdoors. Also fits US NGSS 5-ESS1-2 (Grade 5: patterns in shadows during the day).\nTry it: with a torch in a dark room, shine it at a paper cone from the side, then at its tip. What shapes do you see? On a sunny day, look at your shadow in the morning and again around lunchtime. Which is longer?\n\nTheOneApp, Explained: Singapore primary science, made fun. Play along with Pip, Basil and Momo: show fingers to lock in and see whose score is highest at the end!\n\n#PrimaryScience #Singapore #Shadows #TheOneAppExplained",
+   "tags": [
+    "shape of shadows",
+    "shadow show",
+    "can a cone make a circle",
+    "triangular shadow",
+    "circular shadow",
+    "shadows during the day",
+    "why is my shadow longest in the morning",
+    "sundial for kids",
+    "primary 4 science shadows",
+    "P4 science light",
+    "grade 4 science",
+    "science for kids",
+    "singapore science",
+    "theoneapp explained"
+   ]
+  }
+ ],
+ "playlists": [
+  {
+   "id": "PLK9BW3T6kXx4",
+   "after": "ww4BkS7NwrU"
+  },
+  {
+   "id": "PLPfEuT7l4KjI",
+   "after": "ww4BkS7NwrU"
+  }
+ ],
+ "_note": "P4 EP17 'Shape of Shadows' v2 (30 Nov 2026): the teacher's fixes on the live ww4BkS7NwrU: \"fix the scarf. EP17. Also, the 'say it with me' is once again all 3 back to back. Anyway to split them?\", then \"you can return back to the pet buddies not wearing any items\" and \"Is the video once again in 30 or 60 fps?\". The buddies wear no items (noitems.js: the teacher's plain paintings; the broken scarf was the pasted cut-out on momo_nkt_oops / momo_nkt_waving); the Mark Sentence cards never back to back (card 2 after the three ways, card 3 after MORNING / LATE AFTERNOON, card 4 after AROUND NOON); rendered at 60 fps. Same title, description (the chapters, re-timed from tl_p1.json's scene starts, are unchanged: the cards moved inside the side-by-side scene), tags and buddy thumbnail (Pip now without goggles). REPLACES the live ww4BkS7NwrU (the teacher asked for the fix): retire_old gives it the NEW VERSION line and takes it out of both P4 playlists, the new one goes right after it; then it is set Unlisted with set_unlisted.py (never deleted), and TheOneApp videos.js P4 no. 17 points at the new id (was: 'n-zv_M6pGlM' kept). The description gains the grown-ups like-and-subscribe paragraph after the first paragraph (YouTube-Upload-Kit: every Explained description carries it; v1's JSON did not).",
+ "replaces": [
+  "ww4BkS7NwrU"
+ ],
+ "retire_old": true
+}

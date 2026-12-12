@@ -1,0 +1,921 @@
+{
+ "episode": "SAU EP26",
+ "title": "How does a mosquito find you in the dark?! Be a mosquito!",
+ "tag": "🌏 TheOneApp, Explored · EP 26 · Dengue mosquitoes",
+ "intro": {
+  "goals": [
+   [
+    "🥚",
+    "Become a mosquito",
+    "become"
+   ],
+   [
+    "👃",
+    "How it finds you",
+    "grown-up"
+   ],
+   [
+    "🌏",
+    "Singapore, India, USA fight back",
+    "singapore"
+   ]
+  ]
+ },
+ "next": [
+  "NEXT TIME",
+  "A car drives under an ERP gantry",
+  "without stopping, but it still pays.",
+  "How does the gantry know?"
+ ],
+ "endChip": "🌏 TheOneApp, Explored · a new episode every week",
+ "close": {
+  "rows": [
+   [
+    "🥚",
+    "It grows up in a little water",
+    "grows",
+    0,
+    "#2d6a4f"
+   ],
+   [
+    "👃",
+    "The female finds you by breath, smell and warmth",
+    "female",
+    0,
+    "#3a86ff"
+   ],
+   [
+    "💧",
+    "Every week, stop the water",
+    "every",
+    0,
+    "#e85d04"
+   ]
+  ]
+ },
+ "kws": [
+  [
+   "answer",
+   "carbon",
+   "CARBON DIOXIDE",
+   "#0077b6"
+  ],
+  [
+   "j3",
+   "larva",
+   "LARVA",
+   "#b5651d"
+  ],
+  [
+   "j5",
+   "pupa",
+   "PUPA",
+   "#7a5a3c"
+  ],
+  [
+   "turn",
+   "stagnant",
+   "STAGNANT WATER",
+   "#2a9d8f"
+  ],
+  [
+   "tb",
+   "life",
+   "LIFE CYCLE",
+   "#2d6a4f"
+  ],
+  [
+   "tb",
+   "population",
+   "POPULATION",
+   "#7b2cbf"
+  ]
+ ],
+ "beds": [
+  [
+   "pad_wonder",
+   "sg2",
+   "pip2",
+   -17
+  ],
+  [
+   "pad_wonder",
+   "tb",
+   "close",
+   -15
+  ]
+ ],
+ "segments": [
+  {
+   "id": "c0",
+   "scene": "coldOpen",
+   "silent": 4.0,
+   "hold": 0.6,
+   "sfx": [
+    [
+     "hum@-16",
+     0.0
+    ],
+    [
+     "rumble@-20",
+     0.2
+    ],
+    [
+     "drip@-6",
+     1.0
+    ],
+    [
+     "drip@-8",
+     1.6
+    ],
+    [
+     "ep09_buzz@-14",
+     2.3
+    ],
+    [
+     "whoosh@-10",
+     3.1
+    ],
+    [
+     "ep09_buzz@-6",
+     3.3
+    ]
+   ]
+  },
+  {
+   "id": "hook",
+   "scene": "coldOpen",
+   "text": "That little bit of water in the flowerpot plate can become a mosquito nursery! And the mosquito that grows there can find you by your breath. So how do we stop it?",
+   "sfx": [
+    [
+     "drip",
+     "water"
+    ],
+    [
+     "sparkle@-6",
+     "nursery"
+    ],
+    [
+     "breath@-8",
+     "breath"
+    ],
+    [
+     "ping",
+     "stop"
+    ]
+   ]
+  },
+  {
+   "id": "basil1",
+   "scene": "coldOpen",
+   "who": "basil",
+   "text": "Easy! Mosquitoes only come out at night. In the daytime, I'm safe!",
+   "sfx": [
+    [
+     "jiggle@-6",
+     0.2
+    ],
+    [
+     "whoosh@-8",
+     "daytime"
+    ]
+   ]
+  },
+  {
+   "id": "answer",
+   "scene": "answer",
+   "text": "Not quite, Basil! The Aedes mosquito, which can spread a disease called dengue, bites mostly in the daytime. And last time's question: how can a mosquito find you, even in the dark? You breathe out a gas called carbon dioxide, and a mosquito senses it from more than nine metres away. Closer up, it smells your skin, and feels your warmth.",
+   "sfx": [
+    [
+     "ep03_stamp@-4",
+     "quite"
+    ],
+    [
+     "sun_whoosh@-8",
+     "daytime"
+    ],
+    [
+     "ding",
+     "question"
+    ],
+    [
+     "breath@-6",
+     "breathe"
+    ],
+    [
+     "pop",
+     "nine"
+    ],
+    [
+     "ep07_sniff@-6",
+     "smells"
+    ],
+    [
+     "sparkle@-6",
+     "warmth"
+    ]
+   ]
+  },
+  {
+   "id": "welcome",
+   "scene": "welcome",
+   "text": "Welcome to TheOneApp, Explored! Today, you'll become a mosquito, from egg to grown-up, and see how Singapore, India and the USA fight back. Let's go!"
+  },
+  {
+   "id": "ready",
+   "scene": "countdown",
+   "excited": true,
+   "text": "Are you ready? Three! Two! One! Go!"
+  },
+  {
+   "id": "j0",
+   "scene": "povDive",
+   "silent": 3.0,
+   "sfx": [
+    [
+     "hum@-14",
+     0.0
+    ],
+    [
+     "whoosh",
+     0.5
+    ],
+    [
+     "space_warp",
+     1.1
+    ],
+    [
+     "sparkle",
+     2.2
+    ],
+    [
+     "drip@-6",
+     2.6
+    ]
+   ]
+  },
+  {
+   "id": "j1",
+   "scene": "povEgg",
+   "soft": true,
+   "text": "You're one tiny mosquito egg, stuck to the wet wall of a flowerpot plate, just above the water.",
+   "sfx": [
+    [
+     "drip@-10",
+     0.0
+    ],
+    [
+     "pop",
+     "egg"
+    ],
+    [
+     "ep03_clink@-8",
+     "stuck"
+    ],
+    [
+     "drip@-6",
+     "water"
+    ]
+   ]
+  },
+  {
+   "id": "j2",
+   "scene": "povSplash",
+   "silent": 2.0,
+   "sfx": [
+    [
+     "splash",
+     0.1
+    ],
+    [
+     "pipe_rush@-8",
+     0.3
+    ],
+    [
+     "ep05_gulp@-6",
+     1.0
+    ],
+    [
+     "underwater@-6",
+     1.2
+    ]
+   ]
+  },
+  {
+   "id": "j3",
+   "scene": "povHatch",
+   "soft": true,
+   "text": "When water covers you, you hatch! Now you're a larva, a wriggler. You wriggle near the water's surface, and grow fast.",
+   "sfx": [
+    [
+     "underwater@-12",
+     0.0
+    ],
+    [
+     "ep05_crack@-6",
+     "hatch"
+    ],
+    [
+     "bubble@-6",
+     "larva"
+    ],
+    [
+     "squeeze@-10",
+     "wriggle"
+    ],
+    [
+     "bubble@-8",
+     "surface"
+    ],
+    [
+     "sparkle@-8",
+     "grow"
+    ]
+   ]
+  },
+  {
+   "id": "j5",
+   "scene": "povPupa",
+   "soft": true,
+   "text": "In about four days, you become a pupa. You don't eat. You float near the surface, and change.",
+   "sfx": [
+    [
+     "underwater@-14",
+     0.0
+    ],
+    [
+     "ep09_tick",
+     "about"
+    ],
+    [
+     "ep09_tick",
+     "four"
+    ],
+    [
+     "ding@-6",
+     "pupa"
+    ],
+    [
+     "bubble@-8",
+     "float"
+    ],
+    [
+     "sparkle@-6",
+     "change"
+    ]
+   ]
+  },
+  {
+   "id": "j6",
+   "scene": "povEmerge",
+   "silent": 2.0,
+   "sfx": [
+    [
+     "ep05_crack",
+     0.2
+    ],
+    [
+     "squeeze@-6",
+     0.6
+    ],
+    [
+     "ep09_wings@-6",
+     1.3
+    ]
+   ]
+  },
+  {
+   "id": "j7",
+   "scene": "povEmerge",
+   "soft": true,
+   "text": "Two days later, you climb out as an adult, and fly! Egg to adult in about a week. And you're a female.",
+   "sfx": [
+    [
+     "ep09_wings@-6",
+     "fly"
+    ],
+    [
+     "whoosh",
+     "fly+0.2"
+    ],
+    [
+     "ding",
+     "week"
+    ],
+    [
+     "sparkle",
+     "female"
+    ]
+   ]
+  },
+  {
+   "id": "j8",
+   "scene": "povNeed",
+   "soft": true,
+   "text": "Males drink only plant juices. But you need blood, to make your eggs. So you go looking for a person.",
+   "sfx": [
+    [
+     "ep09_buzz@-14",
+     0.0
+    ],
+    [
+     "ep06_slurp@-8",
+     "juices"
+    ],
+    [
+     "pop",
+     "eggs"
+    ],
+    [
+     "whoosh@-6",
+     "looking"
+    ]
+   ]
+  },
+  {
+   "id": "j9",
+   "scene": "povHunt",
+   "silent": 2.0,
+   "sfx": [
+    [
+     "ep09_buzz@-10",
+     0.0
+    ],
+    [
+     "wind@-14",
+     0.2
+    ],
+    [
+     "whirr@-16",
+     0.6
+    ]
+   ]
+  },
+  {
+   "id": "j10",
+   "scene": "povHunt",
+   "soft": true,
+   "text": "Then you sense it: carbon dioxide, breathed out by someone nearby. Follow it!",
+   "sfx": [
+    [
+     "ep09_buzz@-12",
+     0.0
+    ],
+    [
+     "ep07_exhale@-6",
+     "carbon"
+    ],
+    [
+     "sparkle@-8",
+     "breathed"
+    ],
+    [
+     "whoosh",
+     "follow"
+    ]
+   ]
+  },
+  {
+   "id": "j11",
+   "scene": "povClose",
+   "silent": 1.6,
+   "sfx": [
+    [
+     "ep09_buzz@-8",
+     0.0
+    ],
+    [
+     "rumble@-12",
+     0.3
+    ],
+    [
+     "riser@-10",
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "j12",
+   "scene": "povClose",
+   "soft": true,
+   "text": "Closer up, you smell skin, and feel warmth. There! A warm arm!",
+   "sfx": [
+    [
+     "ep09_buzz@-8",
+     0.0
+    ],
+    [
+     "ep07_sniff@-4",
+     "smell"
+    ],
+    [
+     "sun_whoosh@-8",
+     "warmth"
+    ],
+    [
+     "ep09_buzz@-4",
+     "there"
+    ]
+   ]
+  },
+  {
+   "id": "j13",
+   "scene": "povPop",
+   "silent": 1.6,
+   "sfx": [
+    [
+     "space_warp@-6",
+     0.0
+    ],
+    [
+     "pop",
+     0.55
+    ],
+    [
+     "hum@-16",
+     0.7
+    ],
+    [
+     "ep09_buzz@-18",
+     0.9
+    ]
+   ]
+  },
+  {
+   "id": "pip1",
+   "scene": "corridor",
+   "who": "pip",
+   "text": "Phew, no bite! And it all started in one little flowerpot plate!",
+   "sfx": [
+    [
+     "pop",
+     "flowerpot"
+    ]
+   ]
+  },
+  {
+   "id": "momo1",
+   "scene": "corridor",
+   "who": "momo",
+   "text": "Then why don't we just stop the water?",
+   "sfx": [
+    [
+     "drip@-6",
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "turn",
+   "scene": "turn",
+   "text": "Exactly! Aedes mosquitoes breed in clean, stagnant water, even as little as a twenty-cent coin. No water, no new mosquitoes!",
+   "hold": 0.6,
+   "sfx": [
+    [
+     "riser@-8",
+     0.0
+    ],
+    [
+     "drip",
+     "stagnant"
+    ],
+    [
+     "ep03_coin",
+     "coin"
+    ],
+    [
+     "splash@-6",
+     "no"
+    ],
+    [
+     "tada@-4",
+     "mosquitoes#2"
+    ]
+   ]
+  },
+  {
+   "id": "sg1",
+   "scene": "wipeout",
+   "text": "In Singapore, NEA, the National Environment Agency, asks every home to do the Mozzie Wipeout, at least once a week. B: break up hardened soil in plant pots. L: lift and empty flowerpot plates. O: overturn pails. C: change the water in vases. K: keep roof gutters clear.",
+   "sfx": [
+    [
+     "whoosh",
+     "singapore"
+    ],
+    [
+     "ep03_stamp@-6",
+     "wipeout"
+    ],
+    [
+     "ding",
+     "week"
+    ],
+    [
+     "ep05_crack@-8",
+     "break"
+    ],
+    [
+     "splash@-8",
+     "empty"
+    ],
+    [
+     "thud@-6",
+     "overturn"
+    ],
+    [
+     "drip",
+     "change"
+    ],
+    [
+     "whoosh@-6",
+     "keep"
+    ]
+   ]
+  },
+  {
+   "id": "sg2",
+   "scene": "wolbachia",
+   "text": "And Singapore has a second trick: more mosquitoes!",
+   "sfx": [
+    [
+     "reveal@-6",
+     "trick"
+    ],
+    [
+     "ep09_swarm@-10",
+     "more"
+    ]
+   ]
+  },
+  {
+   "id": "basil2",
+   "scene": "wolbachia",
+   "who": "basil",
+   "text": "More mosquitoes?! They'll bite everyone!",
+   "sfx": [
+    [
+     "jiggle@-6",
+     0.2
+    ]
+   ]
+  },
+  {
+   "id": "sg3",
+   "scene": "wolbachia",
+   "text": "Not these! Project Wolbachia releases male mosquitoes, carrying a natural bacterium called Wolbachia. Males don't bite. When they mate with wild females, the eggs don't hatch. By October twenty twenty-six, it covered more than half of all homes in Singapore, and in release areas, the risk of dengue fell by more than seventy per cent.",
+   "sfx": [
+    [
+     "ep03_stamp@-6",
+     "these"
+    ],
+    [
+     "ep09_swarm@-8",
+     "releases"
+    ],
+    [
+     "sparkle",
+     "bacterium"
+    ],
+    [
+     "pop",
+     "don't"
+    ],
+    [
+     "ep09_tick",
+     "hatch"
+    ],
+    [
+     "ding",
+     "october"
+    ],
+    [
+     "lamp_click",
+     "half"
+    ],
+    [
+     "tada@-6",
+     "seventy"
+    ]
+   ]
+  },
+  {
+   "id": "in1",
+   "scene": "worldIN",
+   "text": "In India, dengue mosquitoes can breed in water coolers and tanks at home. India's National Center for Vector Borne Diseases Control says: once a week, empty, scrub and dry coolers and containers, and cover water tanks.",
+   "sfx": [
+    [
+     "whoosh",
+     "india"
+    ],
+    [
+     "ping",
+     "india+0.4"
+    ],
+    [
+     "whirr@-10",
+     "coolers"
+    ],
+    [
+     "splash@-6",
+     "empty"
+    ],
+    [
+     "squeeze@-8",
+     "scrub"
+    ],
+    [
+     "thud@-6",
+     "cover"
+    ]
+   ]
+  },
+  {
+   "id": "us1",
+   "scene": "worldUS",
+   "text": "In the USA, the same Aedes mosquito lives in the Florida Keys. In June twenty twenty-five, the Florida Keys Mosquito Control District released male Wolbachia mosquitoes there too. And the US CDC says: once a week, empty and scrub, turn over, cover, or throw out anything that holds water.",
+   "sfx": [
+    [
+     "whoosh",
+     "usa"
+    ],
+    [
+     "ping",
+     "keys"
+    ],
+    [
+     "ep09_swarm@-10",
+     "released"
+    ],
+    [
+     "ding",
+     "cdc"
+    ],
+    [
+     "splash@-8",
+     "empty"
+    ],
+    [
+     "thud@-6",
+     "turn"
+    ],
+    [
+     "pop",
+     "cover"
+    ],
+    [
+     "ep03_clank@-8",
+     "throw"
+    ]
+   ]
+  },
+  {
+   "id": "pip2",
+   "scene": "worldUS",
+   "who": "pip",
+   "text": "Three countries, one rule: stop the water, every week!",
+   "sfx": [
+    [
+     "splash@-8",
+     "stop"
+    ],
+    [
+     "ding",
+     "week"
+    ]
+   ]
+  },
+  {
+   "id": "tb",
+   "scene": "recap",
+   "text": "Textbook links! In Primary Three, you learn that the mosquito has four stages in its life cycle: the egg, the larva, the pupa and the adult. And in Primary Six, you learn about populations. When fewer eggs hatch, the mosquito population gets smaller.",
+   "hold": 0.3,
+   "sfx": [
+    [
+     "ding",
+     "three"
+    ],
+    [
+     "pop",
+     "egg"
+    ],
+    [
+     "pop",
+     "larva"
+    ],
+    [
+     "pop",
+     "pupa"
+    ],
+    [
+     "pop",
+     "adult"
+    ],
+    [
+     "ding",
+     "six"
+    ],
+    [
+     "ep09_tick",
+     "fewer"
+    ],
+    [
+     "ep09_tick",
+     "smaller"
+    ]
+   ]
+  },
+  {
+   "id": "try",
+   "scene": "try",
+   "text": "Try this, with a grown-up! Go on a water hunt at home. Tip out the water in flowerpot plates, pails and vases, and scrub the sides, where eggs stick. Leave anything up high to grown-ups. Every week!",
+   "hold": 0.4,
+   "sfx": [
+    [
+     "pop",
+     "try"
+    ],
+    [
+     "splash@-8",
+     "tip"
+    ],
+    [
+     "squeeze@-8",
+     "scrub"
+    ],
+    [
+     "ding",
+     "every"
+    ]
+   ]
+  },
+  {
+   "id": "think",
+   "scene": "think",
+   "text": "Think about it! A car drives under an ERP gantry without stopping, but it still pays. How does the gantry know? Answer next time!",
+   "hold": 0.4,
+   "sfx": [
+    [
+     "chime",
+     0.2
+    ],
+    [
+     "pass_by@-4",
+     "drives"
+    ],
+    [
+     "ep03_beep@-8",
+     "pays"
+    ],
+    [
+     "sparkle",
+     "know"
+    ]
+   ]
+  },
+  {
+   "id": "close",
+   "scene": "close",
+   "text": "So remember. A mosquito grows up in a little water, and the female finds you by your breath, smell and warmth. So every week, stop the water! From one flowerpot plate, to whole countries fighting back!",
+   "hold": 0.4,
+   "sfx": [
+    [
+     "ding",
+     "remember"
+    ],
+    [
+     "pop",
+     "grows"
+    ],
+    [
+     "pop",
+     "female"
+    ],
+    [
+     "pop",
+     "every"
+    ],
+    [
+     "splash@-8",
+     "stop"
+    ],
+    [
+     "sparkle",
+     "countries"
+    ]
+   ]
+  },
+  {
+   "id": "nyk",
+   "scene": "nyk",
+   "excited": true,
+   "text": "Now you know!",
+   "hold": 1.4
+  },
+  {
+   "id": "sub",
+   "scene": "subx",
+   "text": "Grown-ups, if you liked this, click like and subscribe for more science from your world!"
+  }
+ ],
+ "outro": 4.2
+}

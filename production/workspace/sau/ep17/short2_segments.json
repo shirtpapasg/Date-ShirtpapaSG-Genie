@@ -1,0 +1,113 @@
+{
+ "episode": "SAU EP17 short2",
+ "title": "Could a water bear survive on Mars?",
+ "tag": "🌏 TheOneApp, Explored",
+ "outro": 1.6,
+ "kws": [
+  [
+   "sci1",
+   "tun",
+   "TUN",
+   "#bc6c25"
+  ],
+  [
+   "news3",
+   "ultraviolet",
+   "ULTRAVIOLET LIGHT",
+   "#7b2cbf"
+  ]
+ ],
+ "segments": [
+  {
+   "id": "q2",
+   "scene": "qcard",
+   "text": "Could a water bear survive on Mars?",
+   "new": true
+  },
+  {
+   "id": "sci1",
+   "scene": "povTun",
+   "text": "When its moss dries out, a water bear responds: it curls into a tun.",
+   "new_cut": true,
+   "sfx": [
+    [
+     "squeeze",
+     2.6
+    ]
+   ]
+  },
+  {
+   "id": "news3",
+   "scene": "lab",
+   "text": "In a lab on Earth, scientists packed nearly six thousand tuns into small boxes. For twenty-eight days, some got Mars-like air, some got strong ultraviolet light, and some got both. They also tested radiation. Then they added water, and waited a day to see who woke up.",
+   "sfx": [
+    [
+     "ep03_slide",
+     1.0
+    ],
+    [
+     "click",
+     3.0
+    ],
+    [
+     "ep09_tick",
+     8.0
+    ],
+    [
+     "drip",
+     17.0
+    ]
+   ],
+   "new_cut": true
+  },
+  {
+   "id": "news4",
+   "scene": "results",
+   "text": "The Mars-like air did not harm them. Strong radiation did: the more they got, the fewer woke up.",
+   "sfx": [
+    [
+     "ding",
+     1.4
+    ],
+    [
+     "pop",
+     4.0
+    ]
+   ]
+  },
+  {
+   "id": "momo3",
+   "scene": "results",
+   "who": "momo",
+   "text": "So can water bears live on Mars?"
+  },
+  {
+   "id": "news5",
+   "scene": "thousand",
+   "text": "Not quite. From their results, the scientists worked out that a tun kept out of the ultraviolet light could last more than a thousand years on Mars. But that is an estimate, from a test on Earth. No water bear has been to Mars.",
+   "new_cut": true
+  },
+  {
+   "id": "watch",
+   "scene": "sgMoss",
+   "text": "Watch the full episode on TheOneApp, Explored.",
+   "hold": 0
+  },
+  {
+   "id": "nyk",
+   "scene": "nyk",
+   "excited": true,
+   "text": "Now you know!",
+   "hold": 0.6
+  },
+  {
+   "id": "sub",
+   "scene": "subx",
+   "text": "Grown-ups, click like and subscribe!"
+  }
+ ],
+ "gaps": [
+  0.4,
+  0.55
+ ]
+}
