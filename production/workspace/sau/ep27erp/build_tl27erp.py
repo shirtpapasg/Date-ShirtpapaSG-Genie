@@ -113,6 +113,7 @@ for s in segs:
     if s["scene"] == "nyk": continue                      # the big title says it
     cur = []
     for w in capwords(s["words"]):
+        if cur and "short" in spec.get("episode", "") and sum(len(x["t"]) + 1 for x in cur) + len(w["t"]) > 28: chunks.append(cur); cur = []   # FIX 12 Dec 2026: a Short's caption pill keeps 40 px or more from the frame edges
         cur.append(w)
         if w["t"][-1] in ".,?!" or len(cur) >= 5 or ("short" in spec.get("episode", "") and sum(len(x["t"]) + 1 for x in cur) >= 30): chunks.append(cur); cur = []   # FIX 12 Dec 2026: a Short's caption line stays inside the 1080 px frame
     if cur: chunks.append(cur)
