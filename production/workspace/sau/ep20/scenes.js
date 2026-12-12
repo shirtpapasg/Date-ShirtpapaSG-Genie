@@ -139,7 +139,7 @@ S.picnic = (() => { const s = scene("picnic", "#fdf0d5", "#f6d7a7"), st = xWhole
    -> on "We repeat it" three tries, the same result each time -> on "true" the stamp TRUE. (In Short 2 the repeat is cut: the stamp lands
    on the results.) */
 S.iceTest = (() => { const s = scene("iceTest", "#fff3c4", "#ffd166"), st = xWhole(s);
-  const table = (p, c1, c2) => { eBg(p, c1, c2); el("rect", xA({x: -700, y: 640, width: 3300, height: 60, fill: "#dda15e", "stroke-width": 7}), p); el("rect", {x: -700, y: 700, width: 3300, height: 600, fill: "#bc6c25"}, p); };
+  const table = (p, c1, c2) => { eBg(p, c1, c2); el("rect", xA({x: -700, y: 640, width: 3300, height: 60, fill: "#dda15e", "stroke-width": 7}), p); el("rect", {x: -700, y: 700, width: 3300, height: SHORT ? 1600 : 600, fill: "#bc6c25"}, p); };
   s.A = el("g", {}, st); table(s.A, "#fff3c4", "#ffe8a3"); s.plA = [0, 1].map(() => e20Plate(s.A, 330)); s.icA = [0, 1].map(() => e20Ice(s.A, 130));
   s.nmA = [xT(s.A, 0, 0, "cube A", 60, INK, {class: ""}), xT(s.A, 0, 0, "cube B", 60, INK, {class: ""})];
   s.same = xCard(s.A, "KEPT THE SAME", "#2d6a4f", 1000, 190); s.sameT = xT(s.same, 0, 50, "📏 size  ·  🍽️ plate  ·  🏠 room", 52, INK, {class: ""});

@@ -16,7 +16,7 @@ const xVis = (e, v) => set(e, "opacity", v ? 1 : 0);
 /* where each scene sits in a Short (1080 x 1920): the scene point (cx, cy) goes to the box centre at scale k */
 const xFIT = {};   // EP19: filled in by scenes.js / pov.js (where each scene sits in a Short)
 const xWhole = s => { const g = el("g", {}, s.stage), f = xFIT[s.name] || (SHORT ? [810, 470, .62] : null); if (SHORT && f) tf(g, `translate(600 450) scale(${f[2]}) translate(${-f[0]} ${-f[1]})`); return g; };
-const xBg = (p, fill) => el("rect", {x: -700, y: -900, width: 3300, height: 3000, fill}, p);
+const xBg = (p, fill) => el("rect", SHORT ? {x: -1100, y: -1500, width: 4100, height: 4200, fill} : {x: -700, y: -900, width: 3300, height: 3000, fill}, p);   /* 12 Dec: a Short sees further up and down */
 const xYou = "#FFC83A";
 function xYouTag(p, text) { const g = el("g", {}, p); const w = text.length * (SHORT ? 24 : 21) + 80;   // 12 Dec: 36 px+ in a Short
   el("rect", {x: -w / 2, y: -36, width: w, height: 72, rx: 36, fill: xYou, stroke: INK, "stroke-width": 6, filter: "url(#sh)"}, g);

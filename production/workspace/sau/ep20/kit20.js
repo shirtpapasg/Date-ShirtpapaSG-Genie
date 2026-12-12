@@ -68,7 +68,7 @@ function e20Notif(p, text, w = 560) { const g = el("g", {}, p);
    The buddies sit on the sofa (seat line y = 820). g.room: the room group; g.dark: a dark veil the phone glow cuts through. */
 function e20Living(p, o = {}) { const g = el("g", {}, p);
   xBg(g, xGrad([[0, o.day ? "#f6e8c3" : "#2b3a67"], [1, o.day ? "#e8d5a8" : "#1c2541"]]));
-  el("rect", {x: -700, y: 880, width: 3300, height: 600, fill: o.day ? "#c99a6b" : "#4a3428"}, g);
+  el("rect", {x: -700, y: 880, width: 3300, height: SHORT ? 1600 : 600, fill: o.day ? "#c99a6b" : "#4a3428"}, g);
   for (let i = 0; i < 14; i++) el("path", {d: `M${-200 + i * 150} 880 L${-420 + i * 190} 1100`, stroke: o.day ? "#b4855a" : "#3b281e", "stroke-width": 4}, g);
   // the window and the next blocks
   const w = el("g", {transform: "translate(1330 330)"}, g); el("rect", xA({x: -330, y: -260, width: 660, height: 470, rx: 10, fill: "#e9ecef", "stroke-width": 9}), w);
@@ -152,7 +152,7 @@ function e20Fan(p, col = "#90e0ef") { const g = el("g", {}, p);
 /* ---------- an HDB void deck: the ceiling, square pillars, the letterboxes, a stone bench, the blue recycling bin; between the pillars
    the grass and the next block. The floor line is y = 860. */
 function e20VoidDeck(p, o = {}) { const g = el("g", {}, p);
-  xBg(g, xGrad([[0, "#a8dadc"], [1, "#e9f5db"]])); el("rect", {x: -700, y: 520, width: 3300, height: 400, fill: "#95d5b2"}, g);
+  xBg(g, xGrad([[0, "#a8dadc"], [1, "#e9f5db"]])); el("rect", {x: -700, y: 520, width: 3300, height: SHORT ? 1600 : 400, fill: "#95d5b2"}, g);
   [[-90, 420], [1240, 380]].forEach(([x, h]) => { el("rect", xA({x, y: 520 - h, width: 380, height: h, fill: "#fefae0", "stroke-width": 6}), g);
     for (let r = 0; r < 7; r++) el("rect", {x: x + 20, y: 520 - h + 30 + r * 54, width: 340, height: 22, fill: "#ccd5ae"}, g); });
   [[280, 470], [700, 450], [1050, 480]].forEach(([x, y]) => { el("rect", {x: x - 8, y: y, width: 16, height: 60, fill: "#7f5539"}, g); el("circle", xA({cx: x, cy: y - 20, r: 60, fill: "#52b788", "stroke-width": 5}), g); });
@@ -177,7 +177,7 @@ function e20Kitchen(p) { const g = el("g", {}, p); xBg(g, xGrad([[0, "#fdf0d5"],
   const c = xClip(w, ["rect", {x: -246, y: -166, width: 492, height: 302}]); xBg(c, xGrad([[0, "#8ecae6"], [1, "#e0fbfc"]]));
   [[-200, -60, 160, 320], [10, -120, 180, 380]].forEach(([x, y, bw, bh]) => { el("rect", {x, y, width: bw, height: bh, fill: "#f1faee", stroke: "#adb5bd", "stroke-width": 3}, c); for (let r = 0; r < 8; r++) el("rect", {x: x + 10, y: y + 14 + r * 34, width: bw - 20, height: 14, fill: "#a8dadc"}, c); });
   el("path", {d: "M0 -166 V136", stroke: "#fff", "stroke-width": 10}, w);
-  el("rect", xA({x: -700, y: 700, width: 3300, height: 50, fill: "#f8f9fa", "stroke-width": 7}), g); el("rect", {x: -700, y: 750, width: 3300, height: 400, fill: "#bc6c25"}, g);
+  el("rect", xA({x: -700, y: 700, width: 3300, height: 50, fill: "#f8f9fa", "stroke-width": 7}), g); el("rect", {x: -700, y: 750, width: 3300, height: SHORT ? 1600 : 400, fill: "#bc6c25"}, g);
   for (let i = 0; i < 8; i++) { el("rect", {x: -150 + i * 260, y: 780, width: 240, height: 260, rx: 10, fill: "#dda15e", stroke: "#99582a", "stroke-width": 4}, g); el("rect", {x: -40 + i * 260, y: 820, width: 40, height: 10, rx: 5, fill: "#6c584c"}, g); }
   return g; }
 // a cool box (a blue picnic cooler) about 360 wide, standing on y = 0; g.lid

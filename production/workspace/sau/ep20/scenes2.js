@@ -44,7 +44,7 @@ S.magnetTest = (() => { const s = scene("magnetTest", "#e9ecef", "#dee2e6"), st 
   s.A = el("g", {}, st); eBg(s.A, "#dee2ff", "#b8c0ff"); s.bd = el("g", {}, s.A); el("rect", xA({x: -560, y: -330, width: 1120, height: 660, rx: 36, fill: "#fff", "stroke-width": 9}), s.bd);
   xT(s.bd, 0, -240, "FAIR TEST 🧲", 72, "#3a0ca3", {class: ""}); s.k1 = el("g", {}, s.bd); xT(s.k1, -480, -120, "KEPT THE SAME:", 50, "#2d6a4f", {class: "", "text-anchor": "start"}); xT(s.k1, -480, -40, "🧲 the magnet   ✋ how it's held", 50, INK, {class: "", "text-anchor": "start"});
   s.k2 = el("g", {}, s.bd); xT(s.k2, -480, 90, "CHANGED:", 50, "#e76f51", {class: "", "text-anchor": "start"}); xT(s.k2, -480, 170, "🔩 what the object is made of", 50, INK, {class: "", "text-anchor": "start"});
-  const tab = p => { el("rect", xA({x: -700, y: 700, width: 3300, height: 50, fill: "#ced4da", "stroke-width": 7}), p); el("rect", {x: -700, y: 750, width: 3300, height: 600, fill: "#8d99ae"}, p); };
+  const tab = p => { el("rect", xA({x: -700, y: 700, width: 3300, height: 50, fill: "#ced4da", "stroke-width": 7}), p); el("rect", {x: -700, y: 750, width: 3300, height: SHORT ? 1600 : 600, fill: "#8d99ae"}, p); };
   s.B = el("g", {}, st); eBg(s.B, "#fff3c4", "#ffe8a3"); tab(s.B); s.oB = obj.map(o => o[3](s.B)); s.magB = e20Magnet(s.B, 1.1); s.hand = el("g", {}, s.B);
   s.nB = obj.map(o => xT(s.B, 0, 0, o[0], 44, INK, {class: ""}));
   s.D = el("g", {}, st); eBg(s.D, "#e0fbfc", "#caf0f8"); s.oD = obj.map(o => o[3](s.D)); s.mk = obj.map(o => o[2] ? xTick(s.D, 40) : xCross(s.D, 40));
@@ -211,7 +211,7 @@ S.worldSG = (() => { const s = scene("worldSG", "#48cae4", "#90e0ef"), st = xWho
   s.lB = g19Label(s.B, "learns from past data", "#0077b6", 46); s.nea = chip(s.B, "NEA", "#0077b6", {fs: 50});
   s.C = el("g", {}, st); eBg(s.C, "#fff3c4", "#ffe8a3"); s.ch = e20Chart(s.C, 980, 440); s.ch.fcPath(.2); s.early = g19Label(s.C, "⏰ more than 10 weeks early", "#7b2cbf", 46);
   s.key = [g19Label(s.C, "the program's warning", PUR, 36), g19Label(s.C, "real cases", "#e85d04", 36)]; s.arr = el("path", {d: "", stroke: "#7b2cbf", "stroke-width": 10, "stroke-linecap": "round", fill: "none"}, s.C);
-  s.D = el("g", {}, st); eBg(s.D, "#d8f3dc", "#95d5b2"); el("rect", {x: -700, y: 820, width: 3300, height: 600, fill: "#b7b7a4"}, s.D);
+  s.D = el("g", {}, st); eBg(s.D, "#d8f3dc", "#95d5b2"); el("rect", {x: -700, y: 820, width: 3300, height: SHORT ? 1600 : 600, fill: "#b7b7a4"}, s.D);
   s.off = g19Person(s.D, {col: "#2a9d8f", h: 340, hairCol: "#3d2b1f"}); s.pot = el("g", {}, s.D); el("ellipse", xA({cx: 0, cy: 0, rx: 110, ry: 26, fill: "#bc6c25", "stroke-width": 5}), s.pot); el("path", xA({d: "M-70 0 L-90 -150 H90 L70 0 Z", fill: "#dda15e", "stroke-width": 6}), s.pot); el("path", xA({d: "M0 -150 Q-40 -260 -70 -300 M0 -150 Q30 -280 70 -290", fill: "none", stroke: "#2d6a4f", "stroke-width": 12}), s.pot);
   s.dad = g19Person(s.D, {col: "#e76f51", h: 330, skin: "#c68642"}); s.kid = g19Person(s.D, {col: "#ffd166", h: 220, skin: "#c68642"}); s.pail = el("g", {}, s.D); el("path", xA({d: "M-60 -90 H60 L46 0 H-46 Z", fill: "#3a86ff", "stroke-width": 6}), s.pail);
   s.drop = [0, 1, 2].map(() => wRain(s.D, 14)); s.act = chip(s.D, "✅ ACTING SOONER", "#2d6a4f", {fs: 46});
@@ -275,7 +275,7 @@ S.worldUS = (() => { const s = scene("worldUS", "#48cae4", "#90e0ef"), st = xWho
   s.bD = g19Bolt(s.D, 30, 300, 5, .7); s.stamp = e20Stamp(s.D, "✗ FALSE", "#d62828");
   s.E = el("g", {}, st); g19Map(s.E, M, {main: "usa", mainCol: "#ffd166", land: "#d8f3dc", lines: "states"}); s.pNY = g19Pin(s.E); s.lNY = g19Label(s.E, "New York", INK, 44); if (!SHORT) tf(s.E, "translate(-190 50)");   /* 12 Dec: the map slides left so New York's pin is clear of the KEY WORDS shelf */ s.nws = g19Label(s.E, "the US National Weather Service", "#3a0ca3", 46);
   s.F = el("g", {}, st); eBg(s.F, "#2b2d42", "#8d99ae"); const K = 1.45; s.sky = e20Skyline(s.F, K, [[-120, 160, 180], [60, 130, 120], [600, 120, 140], [930, 150, 210], [1100, 120, 160], [1260, 170, 260], [1450, 140, 130]], "#4a4e69");
-  s.esb = e20Empire(s.F, K); s.boltF = g19Bolt(s.F, -20, 0, 9, .7); el("rect", {x: -700, y: 880, width: 3300, height: 400, fill: "#22223b"}, s.F);
+  s.esb = e20Empire(s.F, K); s.boltF = g19Bolt(s.F, -20, 0, 9, .7); el("rect", {x: -700, y: 880, width: 3300, height: SHORT ? 1600 : 400, fill: "#22223b"}, s.F);
   s.n23 = g19Label(s.F, "⚡ about 23 times a year", "#7b2cbf", 50); s.esL = g19Label(s.F, "the Empire State Building", INK, 42); s.hL = [g19Label(s.F, "443 m to the tip", INK, 34)];
   s.run = t => { const a = (w, f) => xW("w3", w, f), b = (w, f) => xW("w4", w, f), t0 = SC.worldUS.t0, tB = a("noaa", .3) - .1, tC = a("mixing", .72) - .1, s4 = xSeg("w4"), tD = s4 ? s4.t0 - .3 : 1e9,
       tE = b("the#2", .45) - .1, tF = b("empire", .62) - .1;
@@ -320,7 +320,7 @@ S.recap = (() => { const s = scene("recap", "#caffbf", "#9bf6ff"), st = xWhole(s
    Heart's words: a fridge magnet, a paper clip, some foil, a pencil -> on "Guess" each gets a "?" card, the pupil thinks: guess, then test. */
 S.try = (() => { const s = scene("try", "#fdf0d5", "#f6d7a7"), st = xWhole(s);
   s.A = el("g", {}, st); e20Kitchen(s.A); s.kA = xKidN(s.A); s.cA = chip(s.A, "🔍 TRY THIS WITH A GROWN-UP", "#e63946", {fs: 48});
-  s.B = el("g", {}, st); eBg(s.B, "#e9f5db", "#cfe1b9"); el("rect", xA({x: -700, y: 660, width: 3300, height: 600, fill: "#dda15e", "stroke-width": 7}), s.B);
+  s.B = el("g", {}, st); eBg(s.B, "#e9f5db", "#cfe1b9"); el("rect", xA({x: -700, y: 660, width: 3300, height: SHORT ? 1600 : 600, fill: "#dda15e", "stroke-width": 7}), s.B);
   s.it = [["fridge magnet", e20FridgeMag, "magnet"], ["paper clip", e20Clip, "clip"], ["foil", e20Foil, "foil"], ["pencil", e20Pencil, "pencil"]].map(([n, f, w], i) => { const g = el("g", {}, s.B); const d = f(g); tf(d, i === 0 ? "translate(0 -60)" : "scale(1.15)"); xT(g, 0, 110, n, 42, INK, {class: ""}); g.w = w; g.q = el("g", {}, g); el("rect", xA({x: -60, y: -60, width: 120, height: 120, rx: 22, fill: "#ffd60a", "stroke-width": 6}), g.q); xT(g.q, 0, 30, "?", 90, INK, {class: ""}); return g; });
   s.kB = xKidN(s.B); s.gB = chip(s.B, "1. GUESS   2. TEST!", "#3a0ca3", {fs: 50});
   s.run = t => { const a = (w, f) => xW("try", w, f), t0 = SC.try.t0, tB = a("fridge", .25) - .1;
