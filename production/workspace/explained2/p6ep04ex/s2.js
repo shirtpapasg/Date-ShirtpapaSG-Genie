@@ -23,7 +23,7 @@ function shotSillWide(t, o = {}) { const P0 = (w) => W2S(ZC, ZZ, ZS, ...w), s = 
 // 17 INSERT: a pale green ground: one sunlit leaf big; sugar chips form in it (SUGAR pops), then join into starch grains: SUGAR -> STARCH
 const SGP = [[520, 360], [760, 300], [1000, 380], [640, 520], [900, 560]], STP = [[620, 800], [900, 820], [1180, 800]];
 function shotSugar(t, o = {}) { const sg = o.bare ? 0 : clamp((t - MK("kwsugar") + .2) / 1.0), j = o.bare ? 0 : clamp((t - MK("zstarch") + .4) / 1.0);
-  let s = softGround("#EAF8DC", "#FFFFFF", 171) + `<circle cx="1650" cy="170" r="150" fill="url(#e604Sun)"/>` + TF(900, 560, 1.05, `<g transform="rotate(${n2(1.6 * Math.sin(t * .9))}) scale(${n2(1 + .012 * Math.sin(t * 1.3))})">${leaf604(t, { L: 1300, glow: .7 + .12 * Math.sin(t * 2), rays: .6 })}</g>`);   /* fix pass: the leaf sways in the light */
+  let s = softGround("#EAF8DC", "#FFFFFF", 171) + sunTex604(1650, 170, 105, t, { halo: .6 }) /* fix pass: the Sun turns and glows (was a still disc) */ + TF(900, 560, 1.05, `<g transform="rotate(${n2(1.6 * Math.sin(t * .9))}) scale(${n2(1 + .012 * Math.sin(t * 1.3))})">${leaf604(t, { L: 1300, glow: .7 + .12 * Math.sin(t * 2), rays: .6 })}</g>`);   /* fix pass: the leaf sways in the light */
   if (o.bare) return s;
   SGP.forEach(([x, y], i) => { const k = clamp(sg * 3 - i * .4), g = STP[i % 3], m = eio(clamp(j * 1.4 - i * .1)); if (k > .02 && m < .98) s += OP(1 - m, TF(lerp(x, g[0], m), lerp(y, g[1], m) + 6 * Math.sin(t * 2 + i), spring(k, 0, .5) * .8 * (1 - .5 * m), sugar604(1))); });
   STP.forEach(([x, y], i) => { const k = clamp(j * 2 - .5 - i * .25); if (k > .02) s += TF(x, y, spring(k, 0, .5) * .85, starch604(1)); });
@@ -103,7 +103,8 @@ function shotDarkSide(t) { const u = clamp((t - gapCut("r103", "r104")) / 6);
     + chipA(t, MK("rnolight") - .1, 960, 340, "NO LIGHT", 50, "#fff", "#2B2147") + chipA(t, MK("rnosugar") - .1, 960, 540, "NO SUGAR", 50, "#fff", "#2B2147") + chipA(t, MK("rnostarch") - .1, 960, 740, "NO STARCH", 50, "#fff", "#2B2147"); }
 // 32 TWO-SHOT: Basil and Pip big at the line between light and shadow (Pip in the light at the left, Basil in the shade at the right); Basil:
 // No light, no food. Noted.
-function shotLine(t) { return `<g transform="translate(-700 -420) scale(1.6)">${rideHalf604(t, { sugar: 1, starch: 1 })}</g>`
+/* fix pass (teacher: every word whole inside the frame): in this close framing the SUGAR chips sit where the camera sees them whole */
+function shotLine(t) { return `<g transform="translate(-700 -420) scale(1.6)">${rideHalf604(t, { sugar: 1, starch: 1, spots: [[562, 469], [820, 420], [525, 612], [987, 525]] })}</g>`
     + stageCast("pip", 560, 1080, 560, t, { look: 3, shadow: false, poses: [[0, "surprised"]] })
     + stageCast("basil", 1400, 1080, 600, t, { flip: true, look: -3, shadow: false, poses: [[0, "thinking"], [LA("r105") - .15, "sit"], [LB("r105") + .1, "arms_crossed"]] }) + say("r105", 960, 220, t, { maxW: 520 }); }
 // 33 MED: the trio wave goodbye from the leaf, the line of shadow behind them (2-3 swings); Pip: phew! time to go!

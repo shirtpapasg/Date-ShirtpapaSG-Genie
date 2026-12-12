@@ -225,7 +225,7 @@ function rideHalf604(t, o = {}) { const sg = clamp(o.sugar || 0), sc = clamp(o.s
   // the vein floor the riders stand on (both sides)
   s += `<path d="M-40 985 C500 955 1300 1000 1960 975 V1120 H-40Z" fill="#D8F2C0" stroke="#8ACB6A" stroke-width="8"/><path d="M${X} 960 V1120" stroke="#0E1626" stroke-width="0"/><rect x="${X}" y="950" width="${1920 - X + 20}" height="170" fill="#0E1626" opacity=".55"/>`;
   // sugar chips forming on the bright side, starch grains piling up
-  if (sg > .02) [[260, 360], [560, 250], [820, 420], [420, 620]].forEach(([x, y], i) => { const k = clamp(sg * 4 - i); if (k > .02) s += TF(x, y + 8 * Math.sin(t * 2 + i), spring(k, 0, .5) * .75, sugar604(1)); });
+  if (sg > .02) (o.spots || [[260, 360], [560, 250], [820, 420], [420, 620]]).forEach(([x, y], i) => { const k = clamp(sg * 4 - i); if (k > .02) s += TF(x, y + 8 * Math.sin(t * 2 + i), spring(k, 0, .5) * .75, sugar604(1)); });
   if (sc > .02) [[220, 860], [430, 870], [640, 850], [330, 770], [540, 760]].forEach(([x, y], i) => { const k = clamp(sc * 5 - i); if (k > .02) s += TF(x, y, spring(k, 0, .5) * .62, starch604(1, false)); });
   return s; }
 
