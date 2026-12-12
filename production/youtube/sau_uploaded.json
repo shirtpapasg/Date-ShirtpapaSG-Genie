@@ -441,14 +441,14 @@
   "publishAt": "2026-12-14T00:00:00Z",
   "url": "https://www.youtube.com/watch?v=9I-KrIiMg3Y"
  },
- "sau-ep20-s1": {
-  "videoId": "_ABwqvp66SI",
-  "publishAt": "2026-12-14T04:00:00Z",
-  "url": "https://www.youtube.com/watch?v=_ABwqvp66SI"
- },
  "sau-ep20-s2": {
   "videoId": "ylcRbubSwLI",
   "publishAt": "2026-12-14T08:00:00Z",
   "url": "https://www.youtube.com/watch?v=ylcRbubSwLI"
+ },
+ "sau-ep20-s1": {
+  "videoId": "WQNO5HHEz_M",
+  "publishAt": "2026-12-14T04:00:00Z",
+  "url": "https://www.youtube.com/watch?v=WQNO5HHEz_M"
  }
 }
