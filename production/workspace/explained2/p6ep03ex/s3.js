@@ -132,7 +132,7 @@ const SH_ANSWER = () => [
    sapling (GLUG!) and its crown is turned to the sunshine; Pip and Momo watching. Then the MEDIUM: Basil close at the sapling with his can:
    "So THAT's how! Light, water and air. You make your own lunch, little tree!". The can is held in his talking painting, so his mouth moves. */
 const BASPAY = [BAS[0] + 45, BAS[1]];   // the payoff: Basil a step nearer the pot, so the can's water lands in it
-const POUR = heldCan603({ pour: (t) => { const a = MK("yta"); return clamp((t - a - .2) / .4) * (.75 + .25 * Math.sin(t * 3)); } });
+const POUR = heldCan603({ dx: 40, dy: -132, pour: (t) => { const a = MK("yta"); return clamp((t - a - .2) / .4) * (.75 + .25 * Math.sin(t * 3)); } });
 const sapPay = (t) => ({ wet: clamp((t - MK("yta") - .6) / 1.2), lean: -14 * eio(clamp((t - MK("yta") - .3) / 1.4)), sun: clamp((t - MK("yta") - .5) / 1.0) });
 function shotPayWide(t) { const a = MK("yta");
   return gardenWide(t, { sap: sapPay(t), held: POUR, bag: { open: 0 }, bagX: 420, bas: BASPAY, bp: [[0, "sit"]], pp: [[0, "surprised"]], mp: [[0, "cheer"]] })

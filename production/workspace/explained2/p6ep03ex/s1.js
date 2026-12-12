@@ -39,7 +39,7 @@ const gProps = (c, z, sp, t, o = {}) => stageFG(stageCam(c, z, sp), TF(POT603[0]
 // Basil's scoop: every 2.4 s the trowel tips over the pot (SCOOP!) and comes back level, its soil gone, then refilled
 const SCOOP0 = -.72, SCOOPP = 2.4, SCOOPT = (i) => SCOOP0 + SCOOPP * (i + .72);   // the first frame: the trowel level, heaped with soil, about to tip; SCOOP! at each tip
 const scoopPh = (t) => ((t - SCOOP0) % SCOOPP + SCOOPP) % SCOOPP / SCOOPP;
-const TROWEL = heldTrowel603({ tip: (t) => { const p = scoopPh(t); return p < .45 ? 0 : Math.sin(Math.PI * (p - .45) / .55); }, soil: (t) => { const p = scoopPh(t); return p < .6 ? 1 : p < .9 ? 0 : (p - .9) / .1; } });
+const TROWEL = heldTrowel603({ dx: 85, dy: -215, amax: 28, drop: 34, fall: (t) => { const p = scoopPh(t); return p >= .58 && p < .9 ? (p - .58) / .32 : -1; }, tip: (t) => { const p = scoopPh(t); return p < .45 ? 0 : Math.sin(Math.PI * (p - .45) / .55); }, soil: (t) => { const p = scoopPh(t); return p < .6 ? 1 : p < .9 ? 0 : (p - .9) / .1; } });
 // where the buddies stand in the garden (world): Basil to the left of the pot, Pip and Momo to the right of the bag
 const BAS = [800, 1012], PIPW = [1560, 1016], MOMW = [1790, 1018];
 

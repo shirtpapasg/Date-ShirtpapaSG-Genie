@@ -248,7 +248,9 @@ function cardPic02(t, n) { let s = `<rect x="-230" y="-200" width="460" height="
       + [0, 1, 2].map((i) => `<path d="M${-90 + i * 30} ${-90 + i * 10} L${10 + i * 40} ${-20 + i * 20}" stroke="#FFD95A" stroke-width="10" stroke-linecap="round" opacity=".8"/>`).join("")
       + `<g transform="translate(-40 60) rotate(-24)">${leafOne02({ x: 0, y: 0, a: 0, L: 230 }, {})}</g><path d="M-40 60 L-110 110" stroke="#2C6A1C" stroke-width="14" stroke-linecap="round"/><path d="M-40 60 L-110 110" stroke="#4FA83E" stroke-width="8" stroke-linecap="round"/>`; }
   if (n === 2) s += `<path d="M-200 130 Q-150 -40 -20 -70 Q120 -90 200 130Z" fill="url(#e02Soil)" stroke="#2E1E10" stroke-width="6"/>` + [...Array(18)].map((_, i) => `<circle cx="${n2(-150 + hash(i, 81) * 300)}" cy="${n2(-30 + hash(i, 83) * 140)}" r="${n2(5 + 6 * hash(i, 85))}" fill="${i % 2 ? "#3A2616" : "#7E5A3A"}"/>`).join("") + `<path d="M-130 30 l-10 20 M-60 -10 l6 18 M60 20 l10 18" stroke="#FBF6E8" stroke-width="7" stroke-linecap="round"/>`;
-  if (n === 3) s += `<g transform="translate(-60 110) scale(1.25)">${canV3(t, { tilt: 24 })}</g>` + streamV3(t, 150, -50, 190, 120, 1, 14) + `<ellipse cx="180" cy="126" rx="40" ry="10" fill="#5CB8F0" opacity=".6"/>`;
+  /* fix pass 12 Dec (P6 EP3, the pour rule): the can tipped until its spout points down, so the water leaves the rose (its lowest point) and
+     curves down to the ground; the stream used to start in the air above a rose that pointed up */
+  if (n === 3) s += `<g transform="translate(-60 20) scale(1.25)">${canV3(t, { tilt: 48 })}</g>` + streamV3(t, 172, 80, 198, 140, 1, 14) + `<ellipse cx="198" cy="146" rx="${n2(30 + 4 * Math.sin(t * 7))}" ry="8" fill="#5CB8F0" opacity=".6"/>`;
   return s; }
 
 /* ================================================================ Momo's MY NOTES easel ================================================================ */

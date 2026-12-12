@@ -136,10 +136,27 @@ function trowel603(o = {}) { const soil = clamp(o.soil === undefined ? 1 : o.soi
 // Basil's SITTING (talking) painting: his paws meet in front of his tummy (sprite px about 440..530, 470..520): the trowel held there, its
 // scoop out to the side (+x in the sprite; a flipped Basil holds it to the other side), o.tip(t) 0 level .. 1 tipped down over the pot
 function heldTrowel603(o = {}) { return (name, t) => { if (!/^basil_sit_/.test(name)) return ""; const tip = typeof o.tip === "function" ? o.tip(t) : (o.tip || 0), soil = typeof o.soil === "function" ? o.soil(t) : (o.soil === undefined ? 1 : o.soil);
-  return `<g transform="translate(470 520) rotate(${n2(-8 + 38 * tip)})">${trowel603({ soil })}</g>`; }; }
+  /* fix pass 12 Dec (the teacher's pour rule): the trowel is lifted (o.dx, o.dy) so its blade reaches over the pot's rim, and as it tips the
+     soil slides off the LOW end (the blade's tip) and falls in a curve onto the pot's soil (o.fall(t): 0..1 the fall, < 0 none); it used
+     to tip below the rim and the soil just vanished */
+  const AM = o.amax || 38, A = (-8 + AM * tip) * Math.PI / 180, X0 = 470 + (o.dx || 0), Y0 = 520 + (o.dy || 0), f = typeof o.fall === "function" ? o.fall(t) : -1;
+  let cr = ""; if (f >= 0) { const tx = X0 + 238 * Math.cos(A) + 6 * Math.sin(A), ty = Y0 + 238 * Math.sin(A) - 6 * Math.cos(A);
+    for (let i = 0; i < 7; i++) { const u = clamp(f * 1.35 - i * .055); if (u <= 0 || u >= 1) continue;
+      cr += `<circle cx="${n2(tx - 10 + 14 * hash(i, 41) + 26 * u)}" cy="${n2(ty + 4 + (o.drop || 130) * u * u)}" r="${n2(6 + 5 * hash(i, 43))}" fill="${i % 2 ? "#3A2616" : "#6E4A2C"}" opacity="${n2(1 - Math.max(0, u - .85) / .15)}"/>`; } }
+  return `<g transform="translate(${X0} ${Y0}) rotate(${n2(-8 + AM * tip)})">${trowel603({ soil })}</g>` + cr; }; }
 // the small watering can in the same paws (hotel.js wateringCan, mirrored so its spout points to +x, at the pot), o.pour(t) 0..1 (tilts and pours)
 function heldCan603(o = {}) { return (name, t) => { if (!/^basil_sit_/.test(name)) return ""; const pour = typeof o.pour === "function" ? o.pour(t) : (o.pour || 0);
-  return `<g transform="translate(500 540) scale(-1.05 1.05)">${wateringCan(10 * pour, pour, t)}</g>`; }; }   // mirrored: the spout (and the water) toward the pot at his right
+  /* fix pass 12 Dec (the teacher's pour rule: water leaves from the LOWEST point and falls in a curve): the can tips forward until its spout
+     points down (the rose below the spout's root), lifted to chest height so the rose is above the pot's rim; the water is drawn outside the
+     tilted can, so it leaves the rose and falls straight down in a curving stream (hotel.js's own drops tilted with the can and left from
+     a rose that was the can's highest point, below the rim) */
+  const tl = 12 + 34 * pour, th = -tl * Math.PI / 180, X = -20 - 104 * Math.cos(th) + 81 * Math.sin(th), Y = -40 - 104 * Math.sin(th) - 81 * Math.cos(th);
+  let w = ""; if (pour > .05) { const k = clamp((pour - .05) / .4);
+    w += `<path d="M${n2(X - 4)} ${n2(Y + 6)} Q${n2(X - 28)} ${n2(Y + 8)} ${n2(X - 32)} ${n2(Y + 34)}" stroke="#6FC3FF" stroke-width="${n2(9 * k)}" fill="none" stroke-linecap="round" opacity=".8"/>`
+      + `<ellipse cx="${n2(X - 32)}" cy="${n2(Y + 36)}" rx="${n2(14 + 6 * Math.sin(t * 9))}" ry="4" fill="none" stroke="#BFE6F7" stroke-width="3" opacity="${n2(.8 * k)}"/>`;   // it lands on the soil
+    for (let i = 0; i < 6; i++) { const u = ((t * 2.6 + i / 6) % 1), x = X - 6 - 30 * Math.sqrt(u) - 5 * hash(i, 31), y = Y + 8 + 24 * u * u + 4 * u;
+      w += `<ellipse cx="${n2(x)}" cy="${n2(y)}" rx="6" ry="${n2(8 + 5 * u)}" fill="#6FC3FF" opacity="${n2(k * (1 - u * .4))}"/>`; } }
+  return `<g transform="translate(${500 + (o.dx || 0)} ${540 + (o.dy || 0)}) scale(-1.05 1.05)">${wateringCan(tl, 0, t)}${w}</g>`; }; }   // mirrored: the spout (and the water) toward the pot at his right
 
 /* ================================================================ the willow of the story, the five years, the mass bars ================================================================ */
 // a platform scale (origin its foot's middle; 420 wide, 70 tall) with a small dial at the front (no numbers)
