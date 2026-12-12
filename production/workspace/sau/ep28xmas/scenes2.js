@@ -95,7 +95,7 @@ S.circuit = (() => { const s = scene("circuit", "#caf0f8", "#ade8f4"), st = xWho
     s.leds.glow(lit); if (lit > .99) s.leds.run(t);
     const flow = on(t, a("current", .35), tO + .6, .15); s.dots.forEach((d, i) => { const q = at(i / 26 + (t - a("current", .35)) * .09); set(d, "cx", q[0]); set(d, "cy", q[1]); op(d, flow * (q[0] === L && q[1] > BT - 6 && q[1] < BB + 6 ? 0 : 1)); });   /* out of + (top), round, back into - (bottom) */
     s.lab.forEach((g, i) => { popAt(g, g.X, g.Y, t, a(["each", "switch", "lights"][i], .3) + .2 + i * .1); op(g, ramp(t, a(["each", "switch", "lights"][i], .3) + .2 + i * .1, a(["each", "switch", "lights"][i], .3) + .35 + i * .1) * (1 - dark * .6)); });
-    popAt(s.kw2, 810, 520, t, a("gap", .9) + .2); xWordRun(s.gap, 810, B - 110, t, a("gap", .9), 2.5, -4); };
+    popAt(s.kw2, 900, 410, t, a("gap", .9) + .2);   /* FIX: clear of the battery label */ xWordRun(s.gap, 810, B - 110, t, a("gap", .9), 2.5, -4); };
   return s; })();
 
 /* ======================================================================================================================

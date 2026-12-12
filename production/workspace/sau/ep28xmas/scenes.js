@@ -181,7 +181,7 @@ S.tilt = (() => { const s = scene("tilt", "#03045e", "#240046"), st = xWhole(s),
     // D: Singapore (near the equator)
     const ld = lerp(151.2, 103.8, ease(ramp(t, tD, tD + 1.0))); tf(s.sunD, `translate(${SX} 480)`); s.sunD.run(t); s.tD.at(800, 500, ld, 0); s.raysD.run(t, RX, 800, 500, 330);
     q = s.tD.P(103.82, 1.35); g19PinRun(s.pinD, q[0], q[1], t, tD + .8, .8); popAt(s.labD, q[0] - 10, q[1] - 110, t, tD + 1.0); popAt(s.wD, 800, 70, t, a("equator", .6));
-    set(s.tD.eq, "stroke-width", 6 + 6 * on(t, a("equator", .6), 1e9)); popAt(s.inD, ...(SHORT ? [810, 1000] : [1460, 300]), t, a("sky", .7) - .1, SHORT ? .8 : 1); s.sD.run(t); };
+    set(s.tD.eq, "stroke-width", 6 + 6 * on(t, a("equator", .6), 1e9)); popAt(s.inD, ...(SHORT ? [810, 1000] : [1450, 690]), t, a("sky", .7) - .1, SHORT ? .8 : .85);   /* FIX: the inset stays clear of the KEY WORDS shelf */ s.sD.run(t); };
   return s; })();
 
 /* ======================================================================================================================
