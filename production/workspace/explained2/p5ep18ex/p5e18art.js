@@ -115,7 +115,8 @@ function tank518(t, w = 900, h = 560, o = {}) { const n = o.n === undefined ? 4 
 // a small clear bag of water with a goldfish (origin the neck); o.tip 0..1 tipped on its side (the open neck to the right, pouring)
 function fishBag518(t, o = {}) { const id = id518("bg"), fish = o.fish === undefined ? 1 : o.fish;
   const body = "M-22 0 C-120 40 -130 230 -60 270 C-10 300 30 300 80 270 C150 230 130 40 22 0Z";
-  let s = `<clipPath id="${id}"><path d="${body}"/></clipPath><g clip-path="url(#${id})"><rect x="-160" y="110" width="320" height="200" fill="url(#e518Water)"/><path d="M-160 110 H160" stroke="#7FB8DA" stroke-width="4"/>`
+  let s = `<clipPath id="${id}"><path d="${body}"/></clipPath><g clip-path="url(#${id})">` + (o.ang === undefined ? `<rect x="-160" y="110" width="320" height="200" fill="url(#e518Water)"/><path d="M-160 110 H160" stroke="#7FB8DA" stroke-width="4"/>`
+      : `<g transform="rotate(${n2(-o.ang)})"><rect x="-420" y="${n2(o.lv)}" width="840" height="840" fill="url(#e518Water)"/><path d="M-420 ${n2(o.lv)} H420" stroke="#7FB8DA" stroke-width="4"/></g>`)
     + (fish > .02 ? OP(fish, TF(10, 200, .34, goldfish518(t, { ph: 1 }))) : "") + `</g>`;
   s += `<path d="${body}" fill="#FFFFFF" fill-opacity=".3" stroke="#6FA0C0" stroke-width="7"/><path d="M-22 0 Q-30 -30 -40 -44 M22 0 Q30 -30 40 -44" stroke="#8FB8D0" stroke-width="5" fill="none"/><path d="M-80 60 Q-100 150 -66 220" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" fill="none" opacity=".7"/>`;
   return s; }
@@ -123,9 +124,12 @@ function fishBag518(t, o = {}) { const id = id518("bg"), fish = o.fish === undef
 // tipped so its open neck points to her left side of the frame (the bowl), a short stream of water from it; o.tip(t) 0..1
 const BAGAT518 = [512, 372], BAGNECK518 = [700, 318];
 function heldBag518(o = {}) { return (name, t) => { if (!/^momo_sit_/.test(name)) return ""; const tp = typeof o.tip === "function" ? o.tip(t) : (o.tip === undefined ? 1 : o.tip);
-  const [nx, ny] = BAGNECK518, rot = lerp(40, 75, eo(tp)) + 2 * Math.sin(t * 2.2);
-  let s = `<g transform="translate(${nx} ${ny}) rotate(${n2(rot)}) scale(.62)">${fishBag518(t, { fish: o.fish === undefined ? 0 : o.fish })}</g>`;
-  if (tp > .3) { const d = `M${nx + 10} ${ny + 4} Q${nx + 90} ${ny - 10} ${nx + 118} ${ny + 80}`; s += OP(clamp((tp - .3) * 3), `<path d="${d}" stroke="#9FD3F0" stroke-width="24" fill="none" stroke-linecap="round" opacity=".85"/><path d="${d}" stroke="#FFFFFF" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="18 26" stroke-dashoffset="${n2(-t * 120)}" opacity=".8"/>`); }
+  // fix 12 Dec (the teacher's pour rule): the bag tips PAST level so its open neck is its LOWEST point; the water inside keeps a level surface
+  // (o.ang / o.lv in fishBag518) and the stream leaves from the neck's LOWER lip, curving down into the bowl
+  const [nx, ny] = BAGNECK518, rot = lerp(50, 100, eo(tp)) + 2 * Math.sin(t * 2.2), ra = rot * Math.PI / 180, ca = Math.cos(ra), sa = Math.sin(ra);
+  const lip = (x, y) => [x * ca - y * sa, x * sa + y * ca], L1 = lip(40, -44), L2 = lip(-40, -44), low = L1[1] > L2[1] ? L1 : L2, pour = clamp((tp - .62) * 4);
+  let s = `<g transform="translate(${nx} ${ny}) rotate(${n2(rot)}) scale(.62)">${fishBag518(t, { fish: o.fish === undefined ? 0 : o.fish, ang: rot, lv: low[1] - 16 + 60 * (1 - pour) })}</g>`;
+  if (pour > .01) { const sx = nx + .62 * low[0], sy = ny + .62 * low[1], d = `M${n2(sx)} ${n2(sy)} Q${n2(sx + 50)} ${n2(sy + 4)} ${n2(sx + 80)} ${n2(sy + 70)}`; s += OP(pour, `<path d="${d}" stroke="#9FD3F0" stroke-width="24" fill="none" stroke-linecap="round" opacity=".85"/><path d="${d}" stroke="#FFFFFF" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="18 26" stroke-dashoffset="${n2(-t * 120)}" opacity=".8"/>`); }
   return s; }; }   // the bag's body rests on her crossed paws (drawn over them), so it reads as held
 // a small fish net (origin its handle's grip), the net hoop to the right with a goldfish in it (o.fish 0..1)
 function fishNet518(t, o = {}) { const fish = o.fish === undefined ? 1 : o.fish;
