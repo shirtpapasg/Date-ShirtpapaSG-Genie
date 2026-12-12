@@ -15,6 +15,6 @@ if [ "$1" != "page" ]; then
     $PY ep22/voice22.py ep22/${V}_segments.json ep22/$A > /dev/null 2>&1
     $PY ep22/build_tl22.py ep22/${V}_segments.json ep22/$A ep22/$V | grep -E "PROPORTIONAL|WARN|END|stopped|error"; done
 fi
-LIBS=common.js,geo_map.js,ep22/geo22.js,ep22/kid22.js,ep22/spr22.js,ep22/mouth22.js,ep22/lib22.js,ep22/kit22.js,ep22/scenes.js,ep22/scenes2.js,ep22/pov.js
+LIBS=common.js,geo_map.js,ep22/geo22.js,ep22/kid22.js,ep22/spr22.js,ep22/mouth22.js,ep22/lib22.js,buddy_motion.js,ep22/kit22.js,ep22/scenes.js,ep22/scenes2.js,ep22/pov.js
 python3 build_page.py ep22/ep22_segments.json ep22/ep22_tl.json $LIBS ep22/ep22_page.html 1920x1080
 for V in short1 short2; do python3 build_page.py ep22/${V}_segments.json ep22/${V}_tl.json $LIBS ep22/${V}_page.html 1080x1920; done
