@@ -47,3 +47,10 @@ mouths should move "like how you animate mouth movement in the 2D TheOneApp expl
 - Poly Haven (CC0) rocks, ferns and a stump from `assets/polyhaven/models`, repainted flat.
 - Title card: two lightning flashes and thunder.
 - Frames: `/home/user/render_scratch/film/frames3`, six shot ranges, two at a time. Voices: `/home/user/render_scratch/film/aud`.
+
+## Second cut sent (12 Dec 2026, about 5:30 p.m. SGT)
+
+3,568 pictures, 116 shots, 594.7 s; 1920x1080 at 60 fps (6 pictures a second repeated, rendered 960x540). Sound: voices, rain, effects, music;
+-16.5 LUFS, true peak -1.3 dBFS, no silent gap. Per-shot stillness check on the raw pictures: no shot has 1.5 s without change
+(shots 110 to 113 were still at first and were given a moving focus). Not heard by me. Known weak points: shot 1 is a wide shot of eight
+characters under Heart's narration; shot 36 has a blown-out white patch on the bank; the title is pale on the brightest lightning picture.
