@@ -81,7 +81,7 @@ S.povGuess = (() => { const s = scene("povGuess", "#10002b", "#3c096c"), st = xW
     if (k === 0) { el("rect", xA({x: -110, y: -150, width: 220, height: 290, rx: 18, fill: "#e9ecef", "stroke-width": 6}), pic); el("rect", xA({x: 70, y: -60, width: 16, height: 90, rx: 8, fill: SIL2, "stroke-width": 4}), pic); tf(e20FridgeMag(pic), "translate(-30 -40) scale(.7)"); }
     if (k === 1) { tf(e20Clip(pic), "translate(0 30) scale(1.6)"); const m = e20Magnet(pic, .7); tf(m, "translate(10 -90)"); }
     if (k === 2) { el("path", xA({d: "M-120 20 H90 L120 30 L90 40 H-120 Z", fill: "#ced4da", "stroke-width": 6}), pic); el("rect", xA({x: -140, y: 0, width: 26, height: 60, rx: 6, fill: "#adb5bd", "stroke-width": 6}), pic); const m = e20Magnet(pic, .7); tf(m, "translate(-20 -110)"); }
-    const r = e20Rows(g, n, "steel", INK, "#457b9d", 48, 44); tf(r, "translate(0 160) scale(.95)"); return g; });
+    const r = e20Rows(g, n, "steel", INK, "#457b9d", SHORT ? 56 : 48, SHORT ? 52 : 44);   /* 12 Dec: 36 px+ in a Short */ tf(r, "translate(0 160) scale(.95)"); return g; });
   s.F = el("g", {}, st); fBack(s.F, "#1b1b3a", "#3c096c"); s.box = e20CheckBox(s.F); s.box.w2 = ("CHECKED BY A SCIENTIST?".length * 34 + 220) / 2 - 100; s.qF = xT(s.F, 0, 0, "?", 200, "#ffd60a");
   s.tag = fTag(st);
   s.run = t => { const a = (w, f) => xW("j2", w, f), b = (w, f) => xW("j4", w, f), t0 = SC.povGuess.t0, tB = a("like", .5) - .1, s3 = xSeg("j3"), tC = s3 ? s3.t0 - .3 : 1e9, tD = b("magnets", .02) - .3, tE = b("lots", .45) - .1, tF = b("but", .85) - .1;
@@ -90,12 +90,13 @@ S.povGuess = (() => { const s = scene("povGuess", "#10002b", "#3c096c"), st = xW
     tf(s.stA[0], `translate(810 700) scale(${1.3 * Math.max(0, pop(t, t0 + .1))})`); op(s.stA[0].gl, .5 + .4 * Math.sin(t * 4)); popAt(s.lA, 810, 160, t, a("word", .3));
     s.barA.b.forEach((b, i) => { b.v = [.9, .55, .3][(i + Math.floor((t - t0) * 1.6)) % 3]; }); tf(s.barA, "translate(810 560) scale(1.1)"); s.barA.k(ramp(t, t0 + .2, t0 + .6));
     // B: side-on: the words land on Heart's words; on "star" the tallest bar wins
-    const W = ["twinkle", "twinkle#2", "little"]; s.stB.forEach((g, i) => { const tw = i < 3 ? a(W[i], .6 + i * .08) : a("little", .8) + .4; const x = SHORT ? 420 + i * 262 : 330 + i * 297; tf(g, `translate(${x} 700) scale(${(SHORT ? .6 : .68) * Math.max(0, pop(t, tw - .1))})`); });
+    const W = ["twinkle", "twinkle#2", "little"]; s.stB.forEach((g, i) => { const tw = i < 3 ? a(W[i], .6 + i * .08) : a("little", .8) + .4; const x = SHORT ? 384 + i * 262 : 330 + i * 297; tf(g, `translate(${x} 700) scale(${(SHORT ? .6 : .68) * Math.max(0, pop(t, tw - .1))})`); });
     const tS = a("star", .95); s.stB[3].t.textContent = t > tS ? "STAR" : "?"; op(s.stB[3].gl, t > tS ? .9 : 0);
-    tf(s.barB, SHORT ? "translate(1206 540) scale(.9)" : "translate(1221 560) scale(.72)");   /* 12 Dec: the row fits a Short (TWINKLE was cut off) */ s.barB.k(ramp(t, a("little", .8), tS)); op(s.barB, 1 - ramp(t, tS + .8, tS + 1.1));
-    xWordRun(s.starW, 810, 250, t, tS, 9, -6); s.spB.forEach((e, i) => { const q = clamp((t - tS) / 1.2), an = i / 10 * Math.PI * 2; tf(e, `translate(${(SHORT ? 1206 : 1221) + Math.cos(an) * 260 * q} ${700 + Math.sin(an) * 200 * q}) scale(${1 - q})`); op(e, t > tS && q < 1 ? 1 : 0); });
+    tf(s.barB, SHORT ? "translate(1170 540) scale(.9)" : "translate(1221 560) scale(.72)");   /* 12 Dec: the row fits a Short (TWINKLE was cut off) */ s.barB.k(ramp(t, a("little", .8), tS)); op(s.barB, 1 - ramp(t, tS + .8, tS + 1.1));
+    xWordRun(s.starW, 810, 250, t, tS, 9, -6); s.spB.forEach((e, i) => { const q = clamp((t - tS) / 1.2), an = i / 10 * Math.PI * 2; tf(e, `translate(${(SHORT ? 1170 : 1221) + Math.cos(an) * 260 * q} ${700 + Math.sin(an) * 200 * q}) scale(${1 - q})`); op(e, t > tS && q < 1 ? 1 : 0); });
     // C: the made-up sentence lights stone by stone (silent), each with its tall guess bar
-    const c0 = s3 ? s3.t0 : 1e9; s.stC.forEach((g, i) => { const ti = c0 + .1 + i * .4, x = 320 + i * 245, y = 680 - i * 40; tf(g, `translate(${x} ${y}) scale(${.65 * Math.max(0, pop(t, ti))})`); op(g.gl, t > ti ? .8 : 0);
+    const c0 = s3 ? s3.t0 : 1e9, cSc = SHORT ? .6 : .65, cW = s.stC.map(g => g.w * cSc), cT = cW.reduce((u, v) => u + v, 0) + 15 * (cW.length - 1);   /* 12 Dec: in a Short the row is packed by width so MAGNETS and METALS stay inside the frame */
+    s.stC.forEach((g, i) => { const ti = c0 + .1 + i * .4, x = SHORT ? 810 - cT / 2 + cW.slice(0, i).reduce((u, v) => u + v + 15, 0) + cW[i] / 2 : 320 + i * 245, y = 680 - i * 40; tf(g, `translate(${x} ${y}) scale(${cSc * Math.max(0, pop(t, ti))})`); op(g.gl, t > ti ? .8 : 0);
       const h = 220 * s.barC[i].v * ease(ramp(t, ti, ti + .35)); set(s.barC[i], "x", x - 24); set(s.barC[i], "y", y - 46 - h); set(s.barC[i], "height", Math.max(.1, h)); });
     // D: the sentence, sure of itself
     tf(s.rays, `translate(810 480) rotate(${t * 12})`); tf(s.head, `translate(810 ${400}) scale(${Math.max(0, pop(t, tD + .25, .5))})`); popAt(s.sure, 810, 760, t, b("right", .3));
@@ -116,7 +117,7 @@ S.povPost = (() => { const s = scene("povPost", "#240046", "#5a189a"), st = xWho
   s.wave = el("path", {d: "", fill: "none", stroke: "#ffd60a", "stroke-width": 10, "stroke-linecap": "round", "stroke-linejoin": "round"}, s.vid);
   s.pic = el("g", {}, s.vid); const m = e20Magnet(s.pic, 1.1); tf(m, "translate(-260 60)"); [[-60, 120], [60, 100], [180, 130]].forEach(([x, y], i) => { const c = [e20Clip, e20DrinkCan, e20Sardine][i](el("g", {}, s.pic)); tf(c, `translate(${x + 80} ${y + 40}) scale(.75)`); });
   s.robo = e20Robot(s.vid); tf(s.robo, "translate(440 -220) scale(.2)");
-  s.watch = el("g", {}, s.A); el("circle", xA({r: 110, fill: "#fff", "stroke-width": 9}), s.watch); el("rect", xA({x: -26, y: -150, width: 52, height: 40, rx: 8, fill: SIL2, "stroke-width": 6}), s.watch); s.hand = el("path", {d: "M0 0 V-80", stroke: "#e63946", "stroke-width": 12, "stroke-linecap": "round"}, s.watch); xT(s.watch, 0, 70, "0:07", 46, INK);
+  s.watch = el("g", {}, s.A); el("circle", xA({r: 110, fill: "#fff", "stroke-width": 9}), s.watch); el("rect", xA({x: -26, y: -150, width: 52, height: 40, rx: 8, fill: SIL2, "stroke-width": 6}), s.watch); s.hand = el("path", {d: "M0 0 V-80", stroke: "#e63946", "stroke-width": 12, "stroke-linecap": "round"}, s.watch); xT(s.watch, 0, 70, "0:07", SHORT ? 58 : 46, INK);
   s.stamp = e20Stamp(s.A, "POSTED!", "#7b2cbf");
   s.B = el("g", {}, st); e20Living(s.B, {day: true}); s.appB = e20App(s.B, {tip: ["Magnets stick", "to all metals!"], badge: "NEW VIDEO · just now"}); s.waveB = el("path", {d: "", fill: "none", stroke: PUR, "stroke-width": 12, "stroke-linecap": "round"}, s.B);
   s.lbB = [g19Label(s.B, "🔊 a computer voice", PUR2, 46), g19Label(s.B, "🖼️ pictures", PUR2, 46)];
