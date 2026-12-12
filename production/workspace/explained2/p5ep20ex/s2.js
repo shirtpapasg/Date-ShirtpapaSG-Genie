@@ -19,7 +19,7 @@ function shotBoth(t, o = {}) { const lit = o.bare ? 1 : clamp((t - MK("zboth") +
     + TF(TZ.x, TZ.y, 1, tembusu520(t, { H: TZ.H, see: 1, water: lit, food: lit }));
   if (o.bare) return s;
   return s + chipA(t, MK("zboth") - .1, 930, 700, "BOTH", 52, P.sun) + chipA(t, MK("zfood") - .1, 930, 810, "FOOD AND WATER", 40, "#fff", "#2F5F88")
-    + chipA(t, MK("zall") - .1, 930, 920, "TO ALL PARTS", 42, "#fff", "#2E7A28"); }
+    + chipA(t, MK("zall") - .1, 930, 920, "TO ALL PARTS", 42, "#fff", "#2E7A28") + NOTSCALE520(); }
 // 16 WIDE: the stage: a potted sapling on a stand at the right; the trio at the left; Heart: ZOOM IN!
 const SAP = { x: 1150, y: 1040, k: 1.3 };
 function shotSapWide(t, o = {}) { const s = bg("daystage") + `<rect x="${SAP.x - 220}" y="${SAP.y - 6}" width="440" height="40" rx="14" fill="#A9703C" stroke="#7E4F27" stroke-width="6"/>` + TF(SAP.x, SAP.y - 6, SAP.k, sapling520(t));
@@ -31,7 +31,7 @@ const zoomPt = () => [SAP.x + TWIG520[0] * SAP.k, SAP.y - 6 + TWIG520[1] * SAP.k
 // tube; chips WATER-CARRYING TUBES (blue) and FOOD-CARRYING TUBES (orange) with plain lines; a red ring traced round one bundle
 const TC = { x: 560, y: 640, r: 300 };
 const bundlePt = (i, f = .66) => { const a = (i * 45 + 22.5) * Math.PI / 180; return [TC.x + Math.sin(a) * TC.r * f, TC.y - Math.cos(a) * TC.r * f]; };
-function shotTwig(t, o = {}) { const s = softGround("#E4F1FF", "#FFFFFF", 171) + TF(TC.x, TC.y, 1, twigCut520(t, TC.r, {}));
+function shotTwig(t, o = {}) { const s = softGround("#E4F1FF", "#FFFFFF", 171) + TF(TC.x, TC.y, 1 + .015 * Math.sin(t * 2.2), twigCut520(t, TC.r, {}));
   if (o.bare) return s; const [bx, by] = bundlePt(2), [wx, wy] = bundlePt(2, .58), [fx, fy] = bundlePt(3, .78);
   return s + LAB(redTrace(ringTrace(bx, by, 70), clamp((t - MK("kwsep") - 2.6) / .6), 8))
     + chipA(t, MK("zwat") - .1, 1290, 600, "WATER-CARRYING TUBES", 42, "#fff", WAT515.dk) + leadA(t, MK("zwat") - .1, 1000, 612, wx + 18, wy)
@@ -92,10 +92,11 @@ function shotCrowd(t, o = {}) { if (o.bare) return rideTube519(t, {}); const dx 
     + chipA(t, MK("rtogether") - .1, 960, 1010, "EVERYTHING RIDES TOGETHER", 38, P.sun); }
 // 23 WIDE: THUMP! the heart pumps: the drop surges forward on each beat (the tube rushing on the beat); the small map at the bottom left (the
 // heart glowing on the beat, the riders' dot): YOU ARE HERE; THE HEART PUMPS
-const surge = (t) => { const b = Math.max(0, t - MK("rthump") + .1); return b <= 0 ? 0 : 140 * (1 - Math.exp(-b * 3)) + 40 * beat519(t); };
+const THUMPT = () => LA("r103") - 1.02;   /* fix 12 Dec: the THUMP! beat sits in the gap before the line (Heart no longer says it) */
+const surge = (t) => { const b = Math.max(0, t - THUMPT() + .1); return b <= 0 ? 0 : 140 * (1 - Math.exp(-b * 3)) + 40 * beat519(t); };
 function shotSurge(t) { const s0 = surge(t), sh = 10 * beat519(t) * Math.sin(t * 40);
   return softGround("#4A0F1E", "#6A1A2C", 233) + `<g transform="translate(0 200) scale(1 .66)">${rideTube519(t, { speed: 2 })}</g>` + raft(t, 600 + 1.6 * s0, 560 + sh, 150, { tags: [["DIGESTED FOOD", 1], ["OXYGEN", 1]], tz: 22 }) + crew(t, 588 + 1.6 * s0, 484 + sh, 132, {})
-    + sfxWord(t, MK("rthump") - .05, 1300, 330, "THUMP!", { size: 92, d: 1.2, rot: 8 }) + chipA(t, MK("rpumps") - .1, 1350, 1000, "THE HEART PUMPS", 46, "#fff", "#7A1630")
+    + sfxWord(t, THUMPT() - .05, 1300, 330, "THUMP!", { size: 92, d: 1.2, rot: 8 }) + chipA(t, MK("rpumps") - .1, 1350, 1000, "THE HEART PUMPS", 46, "#fff", "#7A1630")
     + TF(40, 660, 1, miniMap520(t, { dot: .12 + .02 * Math.sin(t) })); }
 // 24 TWO: Pip and Momo big on the drop, jolted forward on each beat (streaks); Pip: a push with every beat!
 function shotBeat(t) { const j = 30 * beat519(t);

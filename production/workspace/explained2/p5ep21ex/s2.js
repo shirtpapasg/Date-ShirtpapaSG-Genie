@@ -97,9 +97,12 @@ function shotMuscle(t) { const g = .45 + .3 * Math.sin(t * 6);
 // 28 WIDE: the lungs big on a soft pink ground, filling and emptying fast (PUFF-PUFF!): OXYGEN tags in, CARBON DIOXIDE tags out; the drop
 // passing in the blood vessel below
 const LUNG = { x: 880, y: 600, k: 2.2 };
+// fix 12 Dec (audit): the windpipe, branching into both lungs (the lungs were two floating blobs), in the lungs' own units
+const WPIPE521 = (() => { const d = "M0 -900 V-760 M0 -760 Q-4 -744 -36 -716 M0 -760 Q4 -744 36 -716"; let r = ""; for (let y = -884; y <= -776; y += 18) r += `M-12 ${y} H12 `;
+  return `<path d="${d}" stroke="#B5455F" stroke-width="30" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="#F6C2CD" stroke-width="19" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${r}" stroke="#D98497" stroke-width="5" stroke-linecap="round"/>`; })();
 function shotLungs(t) { const bp = .9, br = Math.sin(2 * Math.PI * t / bp), sc = 1 + .07 * br, inA = clamp((t - MK("rin") + .2) / .3), outA = clamp((t - MK("rout") + .2) / .3);
   let s = softGround("#FBD3DC", "#FFFFFF", 281) + `<path d="M-40 990 H1960" stroke="#8E1428" stroke-width="110"/><path d="M-40 990 H1960" stroke="url(#e519Blood)" stroke-width="86"/>`
-    + TF(LUNG.x, LUNG.y, LUNG.k * sc, `<g transform="translate(0 650)">${bdLungs(t * 3.5, {})}</g>`);
+    + TF(LUNG.x, LUNG.y, LUNG.k * sc, `<g transform="translate(0 650)">${WPIPE521}${bdLungs(t * 3.5, {})}</g>`);
   const u = ((t * .9) % 1), dx = ((t - SCN.ride.t0) * 260) % 2300 - 200;
   s += raft(t, dx, 985, 70, {});
   if (inA > 0) for (let i = 0; i < 2; i++) { const v = (u + i * .5) % 1; s += OP(inA * Math.sin(Math.PI * v), TF(lerp(300, 640, v) + 30 * i, lerp(150, 400, v), 1, tag519("OXYGEN", 36))); }

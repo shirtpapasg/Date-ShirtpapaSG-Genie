@@ -17,7 +17,9 @@ const tubeTrace517 = "M-74 -600 V-60 A74 74 0 0 0 74 -60 V-600Z";   // a red tra
 // 15 WIDE: the party: the cool window pane on its stand (fogged, Pip's smiley in the fog); Pip points at it; Momo; Basil with his balloon
 const PANE517 = { x: 1250, y: GY + 5, k: .62 };   /* kept out of the shelf corner (top right to y 460) */
 function zoomSrc(t) { return partyW() + TF(1730, GY + 20, .55, balloonBunch517(t, 1, {})) + TF(PANE517.x, PANE517.y, PANE517.k, pane517(t, { fog: 1, smile: 1 }))
-  + basilBal(330, GY + 20, 380, t, { cast: { look: 3 } }) + stageCast("momo", 640, GY, 340, t, { poses: [[0, "surprised"]], look: 3 }) + stageCast("pip", 930, GY, 330, t, { poses: [[0, "pointing"]], look: 3 }); }
+  /* fix 12 Dec (audit pattern C): the trio react through Heart's line (pose changes, glances, a hop), never frozen */
+  + basilBal(330, GY + 20, 380, t, { cast: { look: 3 + 2 * Math.sin(t * 1.1), jump: [[SCN.zoom.t0 + 2.7, 14]] } }) + stageCast("momo", 640, GY, 340, t, { poses: [[0, "surprised"], [SCN.zoom.t0 + 1.6, "thinking"], [SCN.zoom.t0 + 3.4, "pointing"]], look: 3 })
+  + stageCast("pip", 930, GY, 330, t, { poses: [[0, "pointing"], [SCN.zoom.t0 + 2.3, "surprised"]], look: 3, jump: [[SCN.zoom.t0 + 3.9, 12]] }); }
 const zoomPt = () => [PANE517.x, PANE517.y - 560 * PANE517.k];
 // 16: the fog close (the cooler glass at the right; the warm breath coming in, dotted; heat lines into the glass; droplets beading; a magnifier)
 const MAG517 = { x: 1380, y: 600, r: 170 };   /* kept out of the shelf corner */
@@ -87,8 +89,8 @@ function shotDown(t, o = {}) { if (o.bare) return rideWind516(t, {}); const bob 
 // 23 WIDE: one tiny blood vessel beside the air in the lungs (the trio small on the vessel): SOME OF THE OXYGEN goes INTO THE BLOOD
 function shotVessel(t, o = {}) { const ox = o.bare ? 1 : clamp((t - MK("roxy") + .2) / .6);
   if (o.bare) return rideVessel516(t, { ox: 1, co: 1 });
-  return rideVessel516(t, { ox, co: 0 }) + ["pip", "momo", "basil"].map((w, i) => stageCast(w, 1420 + i * 170, VES516.y + 6, 200, t, { noreact: true, flip: true, look: -3, poses: [[0, i === 1 ? "pointing" : "surprised"]] })).join("")
-    + chip(t, LA("r103") + .1, 380, 150, "IN THE LUNGS", 44, "#fff", "#B5455F") + chip(t, MK("roxy") - .1, 330, 560, "SOME OF THE OXYGEN", 40, "#fff", GAS516.o)
+  return rideVessel516(t, { ox, co: 0 }) + ["pip", "momo", "basil"].map((w, i) => stageCast(w, 1420 + i * 170, VES516.y + 6, 200, t, { flip: true, look: -3 + 2 * Math.sin(t * 1.3 + i), poses: [[0, i === 1 ? "pointing" : "surprised"], [LA("r103") + .6 + i * .5, i === 1 ? "surprised" : "pointing"]], jump: [[MK("rblood") + i * .2, 10]] })).join("")
+    + chip(t, LA("r103") + .1, 1400, 470, "IN THE LUNGS", 44, "#fff", "#B5455F") + chip(t, MK("roxy") - .1, 330, 560, "SOME OF THE OXYGEN", 40, "#fff", GAS516.o)
     + chip(t, MK("rblood") - .1, 560, 1010, "INTO THE BLOOD", 46, "#fff", "#B5162E"); }
 // 24: carbon dioxide comes out of the blood, into the air (a round panel of the vessel on a pale blue ground: never the look of shot 23)
 function shotCO2Out(t) { const co = clamp((t - MK("rco2") + .2) / .6), k = .8;

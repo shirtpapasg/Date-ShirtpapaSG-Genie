@@ -251,7 +251,8 @@ function buddy0(who, x, y, h, t, o = {}) { h *= SIZE_K[who] || 1;
   let k = o.k || 1; if (o.in !== undefined) { if (t < o.in) return ""; k *= spring(t, o.in, .5); } if (o.out !== undefined && t > o.out) { k *= 1 - eo((t - o.out) / .2); if (k < .02) return ""; }
   const ph = { pip: .9, basil: 0, momo: 1.9 }[who];
   let sy = 1, sx = 1, rot = 0, lift = 0;
-  if (!o.still) { const br = Math.sin(2 * Math.PI * (t + ph) / 3); sy *= 1 + .012 * br; sx *= 1 - .004 * br; rot += .35 * Math.sin(2 * Math.PI * (t + ph) / 4.6); }
+  // fix 12 Dec (audit pattern C, frozen buddies): a bigger idle: breathing about 2.6 %, a sway of about 1 degree and a slow weight shift / head tilt
+  if (!o.still) { const br = Math.sin(2 * Math.PI * (t + ph) / 3); sy *= 1 + .026 * br; sx *= 1 - .009 * br; rot += 1.0 * Math.sin(2 * Math.PI * (t + ph) / 4.6) + .7 * Math.sin(2 * Math.PI * (t + ph * 1.7) / 7.3); }
   if (o.in !== undefined) { const w = wob(t, o.in, .5); sy *= 1 + .09 * w; sx *= 1 - .07 * w; }
   // pose swap, as in the approved pose test: 3 frames of squash on the old picture, a hard cut to the new picture stretched tall,
   // an overshoot that settles in about 0.3 s, a tiny hop, a ring of sparkles and two dust puffs. Never a cross-fade.

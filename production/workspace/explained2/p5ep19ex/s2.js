@@ -103,7 +103,7 @@ function shotIntoHeart(t) { const u = clamp((t - LA("r104") + .3) / 3.2);
     + sfxWord(t, LA("r104") + .4, 560, 760, "THUMP-THUMP!", { size: 70, d: 1.5, rot: -6 }) + chipA(t, MK("rflows") - .1, 560, 600, "LUNGS → HEART", 50, "#fff", RED519); }
 // 24 WIDE: out along a blood vessel to the body (WHOOSH!): the tube rushing, the drop fast; HEART -> BODY
 function shotOut(t, o = {}) { if (o.bare) return rideTube519(t, { speed: 3 }); const sh = 8 * Math.sin(t * 23);
-  return rideTube519(t, { speed: 3 }) + raft(t, 900, 720 + sh, 240, { tags: [["OXYGEN", 1], ["DIGESTED FOOD", 1], ["WATER", 1]] }) + crew(t, 880, 600 + sh, 210, {})
+  return rideTube519(t, { speed: 3 }) + raft(t, 900, 720 + sh, 240, { tags: [["OXYGEN", 1], ["DIGESTED FOOD", 1], ["WATER", 1], ["CARBON DIOXIDE", .6]] })   /* fix 12 Dec: a little carbon dioxide rides too (both gases, as the side scene says) */ + crew(t, 880, 600 + sh, 210, {})
     + sfxWord(t, LA("r105") + .2, 1500, 330, "WHOOSH!", { size: 80, d: 1.3, rot: 8 }) + chipA(t, MK("rpumps") - .1, 520, 250, "HEART → BODY", 50, "#fff", RED519)
     + chipA(t, MK("rrest") - .1, 1450, 990, "TO THE REST OF THE BODY", 38, P.sun); }
 // 25 TWO: a leg muscle: Momo and Pip big on the drop; OXYGEN, DIGESTED FOOD and WATER hop off up into the muscle, CARBON DIOXIDE hops on

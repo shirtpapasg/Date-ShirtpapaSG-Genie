@@ -90,11 +90,12 @@ const SH_SPOT = () => [
   { t0: SCN.spot.t0, kind: "INS", subj: ["easel", "momo"], scene: "spot", label: "INSERT (Momo the host): Momo beside her easel MY NOTES at the party; line 1 lights as she reads",
     render: (t) => spotBG(t) + TF(1270, 1220, .62, easelM517(t, { lit: noteLit(t) })) + stageCast("momo", 540, 1350, 840, t, { look: 3, noreact: true, poses: [[0, "pointing"], [LA("n101") - .15, "sit"]] }) + say("n101", 700, 170, t, { maxW: 660, size: 40 }) + HUD(t) },
   { t0: gapCut("n101", "n102"), kind: "INS", subj: ["easel-lines", "momo"], scene: "spot", label: "INSERT: the easel close: line 2 lit (limewater turns cloudy with carbon dioxide), then line 3 lit (exhaled air has less nitrogen than inhaled air); Momo small at the side, reading",
-    render: (t) => spotBG(t, 600) + TF(860, 1450, .98, easelM517(t, { lit: noteLit(t) })) + stageCast("momo", 1720, 1092, 290, t, { flip: true, look: -3, poses: [[0, "sit"]] }) + say("n102", 880, 200, t, { maxW: 640, size: 40 }) + say("n102b", 880, 200, t, { maxW: 640, size: 40 }) + HUD(t) },
+    /* fix 12 Dec (audit pattern A): the whole board in frame (line 3, the mistake, was below the frame); Momo bigger, leaning to each line she reads, a hop on each, a pointer at the lit line */
+    render: (t) => spotBG(t, 600) + TF(840, 1250, .85, easelM517(t, { lit: noteLit(t), ptr: 1 })) + stageCast("momo", 1715, 1080, 430, t, { flip: true, look: -4 - 3 * Math.sin(t * 1.4), poses: [[0, "sit"]], jump: [[LA("n102") - .12, 12], [LA("n102b") - .12, 12]] }) + say("n102", 880, 200, t, { maxW: 640, size: 40 }) + say("n102b", 880, 200, t, { maxW: 640, size: 40 }) + HUD(t) },
   { t0: gapCut("n102b", "n103"), kind: "INS", subj: ["prompt"], scene: "spot", label: "INSERT: SPOT THE MISTAKE? CROSS YOUR ARMS! (the YOU arms crossed; the easel small behind)", away: 1, render: (t) => shotPrompt(t) + HUD(t) },
   { t0: LB("n103") + .2, kind: "CARD", subj: ["spot-ring"], scene: "spot", label: "CARD: the arms-crossed ring (5 s), all three lines of the notes big beside it; Momo small, shy", render: (t) => shotSpotRing(t) + HUD(t) },
   { t0: MK("bells") + .9, kind: "INS", subj: ["easel-fix", "momo"], scene: "spot", label: "INSERT: 'less nitrogen than' struck through in red; 'The amount of nitrogen stays the same.' in green under it; Momo shy at the side", away: 1,
-    render: (t) => spotBG(t, 1300) + TF(900, 1180, .8, easelM517(t, { lit: [0, 0, 0], ...fixState(t) })) + stageCast("momo", 1760, 1080, 290, t, { flip: true, look: -3, poses: [[0, "oops"]], keepPose: true }) + HUD(t) },
+    render: (t) => spotBG(t, 1300) + TF(900, 1180, .8, easelM517(t, { lit: [0, 0, 0], ...fixState(t) })) + stageCast("momo", 1740, 1080, 330, t, { flip: true, look: -3 - 2 * Math.sin(t * 1.2), poses: [[0, "oops"]], keepPose: true, jump: [[MK("strike") + .1, 10]] }) + HUD(t) },
   { t0: gapCut("n104", "n105"), kind: "CU", subj: ["momo"], scene: "spot", label: "CLOSE-UP: Momo shy (oops before and after her line; her talking painting while she speaks), the corrected line beside her",
     render: (t) => softGround("#1E4A3A", "#2E6A54", 371) + LAB(TF(1480, 770, .66, fixedCard())) + stageCast("momo", 600, 1430, 1150, t, { look: 2, poses: [[0, "oops"], [LA("n105") - .15, "sit"], [LB("n105") + .1, "oops"]] }) + say("n105", 1160, 170, t, { maxW: 700 }) + HUD(t) },
   { t0: gapCut("n105", "n106"), kind: "MED", subj: ["basil", "momo", "pip", "easel"], scene: "spot", label: "MEDIUM: the easel, the MARK SENTENCE strip; Basil reads it (sure), Pip thinking, Momo shy",
@@ -110,7 +111,7 @@ const SH_SPOT = () => [
 const GI = { c: 56, y: 230, xl: 200, xr: 1010 };
 const oxTrace = (x, c) => `M${x - 8} ${GI.y + 7 * c - 8} h${10 * c + 16} v${3 * c + 16} h${-10 * c - 16}Z`;
 function shotGrids(t, o = {}) { const u = o.bare ? 1 : clamp((t - LA("a102") + .3) / 1.2), hl = null, c = GI.c;
-  const s = softGround("#E4F4EE", "#FFFFFF", 441) + TF(GI.xl, GI.y, 1, gridIO517(t, c, "in", { u, hl })) + TF(GI.xr, GI.y, 1, gridIO517(t, c, "out", { u, hl }));
+  const s = softGround("#E4F4EE", "#FFFFFF", 441) + TF(GI.xl, GI.y, 1, gridIO517(t, c, "in", { u, hl, pulse: o.bare ? null : "o" })) + TF(GI.xr, GI.y, 1, gridIO517(t, c, "out", { u, hl, pulse: o.bare ? null : "o", morph: o.bare ? 1 : clamp((t - MK("a16") + .9) / 1.1) }));
   if (o.bare) return s;
   return s + chipA(t, SCN.answer.t0, GI.xl + 5 * c, 150, "INHALED AIR", 44, "#fff", "#2F6FD6") + chipA(t, SCN.answer.t0, GI.xr + 5 * c, 150, "EXHALED AIR", 44, "#fff", "#E8731A")
     + LAB(redTrace(oxTrace(GI.xl, c), clamp((t - MK("a21") + .1) / .6), 8)) + LAB(redTrace(oxTrace(GI.xr, c), clamp((t - MK("a16") + .1) / .6), 8))
@@ -120,7 +121,7 @@ function shotGrids(t, o = {}) { const u = o.bare ? 1 : clamp((t - LA("a102") + .
 // 0.04 IN 100 | ABOUT 4.4 IN 100 (spoken: "about four")
 const GC = { c: 116, y: 480, xl: 140, xr: 1040 };
 function shotCO2Sq(t) { const c = GC.c, clip = (id, x) => `<clipPath id="${id}"><rect x="${x - 10}" y="${GC.y - 10}" width="${6 * c + 20}" height="${2 * c + 20}" rx="16"/></clipPath>`;
-  const part = (id, x, kind) => clip(id, x) + `<g clip-path="url(#${id})">${TF(x - 4 * c, GC.y - 8 * c, 1, gridIO517(t, c, kind, { hl: "c" }))}</g><rect x="${x - 10}" y="${GC.y - 10}" width="${6 * c + 20}" height="${2 * c + 20}" rx="16" fill="none" stroke="#fff" stroke-width="6"/>`;
+  const part = (id, x, kind) => clip(id, x) + `<g clip-path="url(#${id})">${TF(x - 4 * c, GC.y - 8 * c, 1, gridIO517(t, c, kind, { hl: "c", pulse: "c" }))}</g><rect x="${x - 10}" y="${GC.y - 10}" width="${6 * c + 20}" height="${2 * c + 20}" rx="16" fill="none" stroke="#fff" stroke-width="6"/>`;
   return softGround("#1E2A4E", "#2E3E6E", 451) + part("gcl517", GC.xl, "in") + part("gcr517", GC.xr, "out")
     + chipA(t, SCN.answer.t0, GC.xl + 3 * c, 400, "INHALED AIR", 40, "#fff", "#2F6FD6") + chipA(t, SCN.answer.t0, GC.xr + 3 * c, 400, "EXHALED AIR", 40, "#fff", "#E8731A")
     + LAB(redTrace(`M${GC.xl + 5 * c - 8} ${GC.y + c - 8} h${c + 16} v${c + 16} h${-c - 16}Z`, clamp((t - MK("aco2") + .1) / .6), 8))
@@ -148,13 +149,13 @@ const SH_ANSWER = () => [
    tagged bunch: "So THAT's how! My balloons hold exhaled air: less oxygen, more carbon dioxide!". */
 const tagOn = (t) => clamp((t - MK("yta") - .3) / .5);
 // Basil holds one more balloon (his sitting, talking painting) until he ties it to the bunch (STICK!)
-const tiedBalloon517 = (t0) => { const h = heldBalloon517({ col: BAL517[2] }); return (name, t) => t < t0 ? h(name, t) : ""; };
+const tiedBalloon517 = (t0) => { const h = heldBalloon517({ col: BAL517[0] }); return (name, t) => t < t0 ? h(name, t) : ""; };
 function shotPayWide(t) { const a = MK("yta");
-  return stageBG("party517", [1100, 640], 1.15, [960, 560]) + TF(1420, 1040, .74, balloonBunch517(t, 1, { tag: tagOn(t) })) + stageCast("pip", 380, 1000, 380, t, { look: 3, poses: [[0, "surprised"]] }) + stageCast("momo", 740, 1000, 390, t, { look: 3, poses: [[0, "surprised"], [a + .9, "cheer"]] })
+  return stageBG("party517", [1100, 640], 1.15, [960, 560]) + TF(1420, 1040, .74, balloonBunch517(t, 1, { tag: tagOn(t), add: clamp((t - a - .6) / .35) })) + stageCast("pip", 380, 1000, 380, t, { look: 3, poses: [[0, "surprised"]] }) + stageCast("momo", 740, 1000, 390, t, { look: 3, poses: [[0, "surprised"], [a + .9, "cheer"]] })
     + stageCast("basil", 1100, 1030, 430, t, { poses: [[0, "sit"]], noreact: true, held: tiedBalloon517(a + .6), look: 3, achieved: true, jump: [[a + .8, 12]] })
     + sfxWord(t, a + .6, 1420, 560, "STICK!", { size: 64, d: 1.0, rot: -6 }) + LOGO(t); }
 // the MEDIUM: the tagged bunch big at the left (its tag readable: EXHALED AIR, LESS OXYGEN, MORE CARBON DIOXIDE), Basil at the right, proud
-function shotPayoff(t) { return stageBG("party517", [1500, 700], 2.0, [960, 560], { blur: 6 }) + TF(470, 1080, 1.25, balloonBunch517(t, 1, { tag: 1 }))
+function shotPayoff(t) { return stageBG("party517", [1500, 700], 2.0, [960, 560], { blur: 6 }) + TF(470, 1080, 1.25, balloonBunch517(t, 1, { tag: 1, add: 1 }))
     + stageCast("basil", 1260, 1090, 820, t, { flip: true, look: -2, achieved: true, poses: [[0, "sit"]] })
     + say("y101", 1200, 190, t, { maxW: 640 }) + LOGO(t); }
 const SH_PAYOFF = () => [

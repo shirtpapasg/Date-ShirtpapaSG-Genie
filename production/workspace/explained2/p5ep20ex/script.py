@@ -103,7 +103,7 @@ SEQ1 = [
  ("say", "r101", H, "Shrink down, everyone, and ride inside a blood vessel!", o(pre=.2, post=.4, kw=[["shrink", "shrink"], ["rride", "ride"]])),
  ("mark", "shrinkmove"), ("wait", 1.95),                             # CAMERA MOVE 2 of 2: the SHRINK IN of the transition kit
  ("say", "r102", B, "Crowded in here. Everything rides together.", o(pre=.4, kw=[["rcrowd", "crowded"], ["rtogether", "together"]])),
- ("say", "r103", H, "Thump! The heart pumps, and the blood surges along.", o(pre=.5, post=.4, kw=[["rthump", "thump"], ["rpumps", "pumps"], ["rsurges", "surges"]])),
+ ("say", "r103", H, "The heart pumps, and the blood surges along.", o(pre=1.86, post=.4, kw=[["rpumps", "pumps"], ["rsurges", "surges"]])),   # fix 12 Dec (audit): Heart no longer SAYS "Thump!" (a sound word is a sound effect: the heartbeat sfx + the THUMP! word art in the gap before the line); pre +1.36 (x.75 = the 1.02 s "Thump!" took) keeps every later time
  ("say", "r104", P, "Um... a push with every beat!", o(pre=.45, post=.3, kw=[["rpush", "push"], ["rbeat", "beat"]])),
  ("say", "r105", H, "The blood vessels carry the blood to every part of the body, and back to the heart.", o(pre=.4, post=.4, kw=[["revery", "every"], ["rback", "back"], ["rheart", "heart"]])),
  ("say", "r106", M, "Every part! Time to go!", o(pre=.45, post=.4, kw=[["rgo", "go"]])),

@@ -38,7 +38,7 @@ window.CUES = (() => { const ev = [], E = (t, k, v) => { if (isFinite(t)) ev.pus
   //      EVERY PART, AND BACK TO THE HEART); Momo: a cheer hit; POP! back
   { const c = TRX.cue("shrink", TRS, mk("shrinkmove")); E(c.t, c.k); } /* the transition kit's SHRINK IN sound */
   E(mk("shrinkmove") + TRX.dur(TRS, "shrink") + .1, "splash"); E(B("r102") + .1, "softpop", 1); E(mk("rtogether") - .1, "tagpop", 1);
-  E(mk("rthump") - .05, "heartbeat"); E(mk("rpumps") - .1, "tagpop", 2); E(B("r103") + .2, "heartbeat");
+  E(A("r103") - 1.07, "heartbeat");   /* fix 12 Dec: the heartbeat in the gap before the line, where the spoken "Thump!" was */ E(mk("rpumps") - .1, "tagpop", 2); E(B("r103") + .2, "heartbeat");
   E(B("r104") + .1, "softpop", 2); E(mk("rbeat") - .1, "tagpop", 3);
   E(gapCut("r104", "r105") + .2, "whoosh"); E(mk("revery") - .1, "tagpop", 1); E(mk("rback") - .1, "tagpop", 2);
   E(B("r106") + .1, "cheerhit");

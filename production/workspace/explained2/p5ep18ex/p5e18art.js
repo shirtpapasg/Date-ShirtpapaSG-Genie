@@ -68,7 +68,7 @@ function goldfish518(t, o = {}) { const sw = Math.sin(t * 6 + (o.ph || 0)), op =
     s += OP(clamp(cut * 2), `<g clip-path="url(#${id})">${g}</g>`);
     // the gill cover in the cut-away: only its outline is left (dashed), so the gills read under it
     s += `<path d="M20 -70 Q-6 0 18 70 Q50 78 64 76 Q110 -10 70 -74 Q44 -78 20 -70Z" fill="#FF9A3A" fill-opacity="${n2(1 - .9 * clamp(cut * 1.5))}" stroke="${INK518}" stroke-width="5" stroke-dasharray="${cut > .5 ? "14 10" : "none"}"/>`; }
-  else s += `<path d="${GILLC518}" stroke="#C2530A" stroke-width="8" fill="none" stroke-linecap="round"/>`;
+  else s += `<path d="M70 -74 Q${n2(110 + 12 * (1 - op))} -10 64 76" stroke="#C2530A" stroke-width="8" fill="none" stroke-linecap="round"/>`;   // fix 12 Dec: the gill cover pumps with the mouth
   s += `<path d="M-60 44 C-30 64 -10 100 -40 114 C-60 104 -70 74 -60 44Z" fill="#FFB347" stroke="${INK518}" stroke-width="5" opacity=".95"/>`;
   s += `<circle cx="112" cy="-28" r="20" fill="#FFFFFF" stroke="${INK518}" stroke-width="5"/><circle cx="118" cy="-28" r="11" fill="${INK518}"/><circle cx="122" cy="-33" r="4" fill="#FFFFFF"/>`;
   s += `<ellipse cx="166" cy="6" rx="${n2(6 + 8 * op)}" ry="${n2(5 + 12 * op)}" fill="#7A2A1A" stroke="${INK518}" stroke-width="5"/>`;
@@ -77,7 +77,7 @@ function goldfish518(t, o = {}) { const sw = Math.sin(t * 6 + (o.ph || 0)), op =
       + `<path d="M-150 156 l30 -22 l2 46z" fill="${WAT518}" stroke="${INK518}" stroke-width="4" stroke-linejoin="round"/><path d="M262 4 l34 -22 l0 44z" fill="${WAT518}" stroke="${INK518}" stroke-width="4" stroke-linejoin="round"/>`); }
   return s; }
 // a small goldfish swimming to and fro inside a box (x0..x1 at height y); it always faces the way it swims
-function swimFish518(t, x0, x1, y, k, ph = 0, sp = .5) { const u = Math.sin(t * sp + ph), x = lerp(x0, x1, (u + 1) / 2), v = Math.cos(t * sp + ph), dir = v >= 0 ? 1 : -1;
+function swimFish518(t, x0, x1, y, k, ph = 0, sp = .5) { const u = Math.sin(t * sp + ph), x = lerp(x0, x1, (u + 1) / 2), v = Math.cos(t * sp + ph), dir = clamp(v / (sp * .14), -1, 1);   // fix 12 Dec (audit): the turn eases over about .28 s (was an instant flip)
   return `<g transform="translate(${n2(x)} ${n2(y + 8 * Math.sin(t * 1.7 + ph * 2))}) scale(${n2(k * dir)} ${n2(k)})">${goldfish518(t, { ph })}</g>`; }
 
 /* ================================================================ the bowl and the tank ================================================================ */
@@ -98,8 +98,11 @@ function tank518(t, w = 900, h = 560, o = {}) { const n = o.n === undefined ? 4 
   let s = `<ellipse cx="0" cy="6" rx="${w * .56}" ry="${n2(h * .05)}" fill="${INK518}" opacity=".18"/><clipPath id="${id}"><rect x="${-w / 2}" y="${-h}" width="${w}" height="${h}"/></clipPath><g clip-path="url(#${id})">`
     + `<rect x="${-w / 2}" y="${wl}" width="${w}" height="${-wl}" fill="url(#e518Water)"/><path d="M${-w / 2} ${wl} H${w / 2}" stroke="#7FB8DA" stroke-width="5"/>`
     + `<path d="M${-w / 2} -10 Q${-w / 4} -50 0 -34 Q${w / 4} -20 ${w / 2} -50 V0 H${-w / 2}Z" fill="#D9B98E"/>` + [...Array(Math.round(w / 22))].map((_, i) => `<circle cx="${n2(-w / 2 + 10 + hash(i, 41) * (w - 20))}" cy="${n2(-10 - hash(i, 42) * 26)}" r="${n2(6 + 5 * hash(i, 43))}" fill="${["#C9A27A", "#E8D2B0", "#9E7E5A", "#F2C29A"][i % 4]}"/>`).join("");
-  const px = w * .32; s += [0, 1, 2, 3].map((j) => `<path d="M${px + j * 16} -30 Q${n2(px + j * 16 + 30 * Math.sin(t * 1.2 + j))} ${-h * .4} ${n2(px + j * 22 - 20 + 20 * Math.sin(t * 1.1 + j))} ${n2(-h * (.6 + .08 * j))}" stroke="#3E9A3A" stroke-width="16" fill="none" stroke-linecap="round"/>`).join("");
-  for (let i = 0; i < n; i++) s += swimFish518(t + i * .9, -w * .36 + (i % 3) * w * .1, w * .2 + (i % 2) * w * .1, wl + 90 + (i * 73) % (h - 220), (o.fk || .3) * w / 900, i * 1.7, .45);
+  const px = w * .32; if (o.plant !== undefined ? o.plant : bb > .02) s += [0, 1, 2, 3].map((j) => `<path d="M${px + j * 16} -30 Q${n2(px + j * 16 + 30 * Math.sin(t * 1.2 + j))} ${-h * .4} ${n2(px + j * 22 - 20 + 20 * Math.sin(t * 1.1 + j))} ${n2(-h * (.6 + .08 * j))}" stroke="#3E9A3A" stroke-width="16" fill="none" stroke-linecap="round"/>`).join("");
+  // fix 12 Dec (audit: the eight goldfish overlapped and passed through each other): eight depth lanes; neighbouring lanes swim in opposite
+  // halves of the tank, so no two fish ever overlap; each its own phase and speed
+  for (let i = 0; i < n; i++) { const sl = [3, 6, 1, 4, 7, 0, 5, 2][i % 8], ly = wl + 55 + sl * (h - 175) / 7, half = sl % 2 ? 1 : -1, fl = (o.fk || .3) * w / 900 * 220;
+    s += swimFish518(t + i * .9, half < 0 ? -w / 2 + 40 + fl : 30 + fl, half < 0 ? -30 - fl : w / 2 - 40 - fl, ly, (o.fk || .3) * w / 900, i * 1.7, .42 + .05 * (i % 3)); }
   if (bb > .02) { const ax = -w * .38; s += `<rect x="${ax - 34}" y="-58" width="68" height="30" rx="12" fill="#8E9AA8" stroke="${INK518}" stroke-width="5"/>`;
     for (let i = 0; i < 16; i++) { const u = (t * .7 + i / 16) % 1, y = lerp(-60, wl + 8, u), x = ax + 14 * Math.sin(i * 2.3 + t * 4) + 26 * u * Math.sin(i); s += `<circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(7 + 7 * hash(i, 47))}" fill="#FFFFFF" fill-opacity=".55" stroke="#5E8DB0" stroke-width="3" opacity="${n2(bb * (u < .9 ? 1 : (1 - u) * 10))}"/>`; } }
   s += `</g><rect x="${-w / 2}" y="${-h}" width="${w}" height="${h}" fill="url(#e518Glass)" stroke="#7FB3D3" stroke-width="7"/><rect x="${-w / 2 - 10}" y="${-h - 16}" width="${w + 20}" height="22" rx="6" fill="#4E5A68"/><rect x="${-w / 2 - 10}" y="-12" width="${w + 20}" height="22" rx="6" fill="#4E5A68"/>`
@@ -150,20 +153,26 @@ function beaker518(t, o = {}) { const w = 360, h = 440, wl = -300, id = id518("b
   return s; }
 // the leaf surface magnified (screen units): a green field of cells; tiny openings (two curved lips round a dark slit), one with a bubble
 const OPEN518 = [[520, 380], [980, 300], [1360, 520], [760, 720], [1180, 820], [300, 760], [1580, 300]];
-const tinyOpen518 = (x, y, k = 1, rot = 0) => `<g transform="translate(${n2(x)} ${n2(y)}) rotate(${rot}) scale(${n2(k)})"><path d="M-46 0 C-46 -40 46 -40 46 0 C46 40 -46 40 -46 0Z" fill="#5FA83A" stroke="#2E6A2A" stroke-width="5"/><path d="M-36 0 C-30 -24 30 -24 36 0 C30 24 -30 24 -36 0Z" fill="#9ED86A" stroke="#2E6A2A" stroke-width="4"/><path d="M-26 0 C-14 -9 14 -9 26 0 C14 9 -14 9 -26 0Z" fill="#1E3A14"/></g>`;
+// fix 12 Dec (audit: the leaf inserts never moved): the two lips (guard cells) swell and the slit opens and closes slowly (t, ph)
+const tinyOpen518 = (x, y, k = 1, rot = 0, t = 0, ph = 0) => { const op = .45 + .55 * (.5 + .5 * Math.sin(t * 1.4 + ph)), sh = n2(9 + 9 * op), lw = n2(24 + 4 * op);
+  return `<g transform="translate(${n2(x)} ${n2(y)}) rotate(${rot}) scale(${n2(k)})"><path d="M-46 0 C-46 -40 46 -40 46 0 C46 40 -46 40 -46 0Z" fill="#5FA83A" stroke="#2E6A2A" stroke-width="5"/><path d="M-36 0 C-30 -${lw} 30 -${lw} 36 0 C30 ${lw} -30 ${lw} -36 0Z" fill="#9ED86A" stroke="#2E6A2A" stroke-width="4"/><path d="M-26 0 C-14 -${sh} 14 -${sh} 26 0 C14 ${sh} -14 ${sh} -26 0Z" fill="#1E3A14"/></g>`; };
 function leafSurf518(t, o = {}) { let s = `<rect width="1920" height="1080" fill="#6FBF4A"/>`;
   for (let i = 0; i < 70; i++) { const x = (i % 10) * 200 + (Math.floor(i / 10) % 2) * 100, y = Math.floor(i / 10) * 170 - 40; s += `<path d="M${x} ${y} l90 20 l20 90 l-60 70 l-90 -10 l-30 -90z" fill="#7DCB52" stroke="#4E9A32" stroke-width="5" opacity=".9"/>`; }
-  s += OPEN518.map(([x, y], i) => tinyOpen518(x, y, 1.15, (i * 37) % 60 - 30)).join("");
+  s += OPEN518.map(([x, y], i) => tinyOpen518(x, y, 1.15, (i * 37) % 60 - 30, t, i * 1.9)).join("");
   if (o.bubble > .02) { const [x, y] = OPEN518[0], r = 30 + 26 * eo(clamp(o.bubble)); s += `<circle cx="${x + 10}" cy="${n2(y - 30 - r)}" r="${n2(r)}" fill="#FFFFFF" fill-opacity=".45" stroke="#5E8DB0" stroke-width="5"/><ellipse cx="${n2(x - r * .25)}" cy="${n2(y - 30 - r * 1.4)}" rx="${n2(r * .2)}" ry="${n2(r * .28)}" fill="#FFFFFF"/>`; }
   return s; }
 // one tiny opening close (screen units): the cells round it, the two lips; o.ox an OXYGEN arrow in (from the air into the slit), o.co a
 // CARBON DIOXIDE arrow out
 function opening518(t, o = {}) { let s = `<rect width="1920" height="1080" fill="#4E9A32"/>`;
   for (let i = 0; i < 30; i++) { const x = (i % 6) * 360 - 60 + (Math.floor(i / 6) % 2) * 180, y = Math.floor(i / 6) * 260 - 80; s += `<path d="M${x} ${y} l170 30 l30 170 l-110 120 l-170 -20 l-50 -170z" fill="#6FBF4A" stroke="#3E8A2A" stroke-width="6"/>`; }
-  s += tinyOpen518(960, 620, 5.4, 0) + `<g opacity=".25">${[0, 1, 2].map((i) => `<path d="M${780 + i * 120} 612 q20 -10 40 0" stroke="#000" stroke-width="5" fill="none"/>`).join("")}</g>`;
-  s += arrow518(500, 240, 890, 560, OXC518, clamp(o.ox || 0), 44) + arrow518(1030, 560, 1420, 240, COC518, clamp(o.co || 0), 44);
+  s += tinyOpen518(960, 620, 5.4, 0, t, .4) + `<g opacity=".25">${[0, 1, 2].map((i) => `<path d="M${780 + i * 120} 612 q20 -10 40 0" stroke="#000" stroke-width="5" fill="none"/>`).join("")}</g>`;
+  s += arrow518(500, 240, 890, 560, OXC518, clamp(o.ox || 0), 44) + arrow518(1030, 560, 1420, 240, COC518, clamp(o.co || 0), 44)
+    + flow518(500, 240, 890, 560, t, clamp(o.ox || 0), 44) + flow518(1030, 560, 1420, 240, t, clamp(o.co || 0), 44);
   return s; }
 
+// fix 12 Dec (audit pattern D): white dashes flow along an arrow518's shaft, the way it points (once the arrow is fully drawn)
+const flow518 = (x0, y0, x1, y1, t, a = 1, w = 26) => { if (a < .98) return ""; const L = Math.hypot(x1 - x0, y1 - y0), ang = Math.atan2(y1 - y0, x1 - x0) * 180 / Math.PI, e = Math.max(0, L - w * 1.6);
+  return `<g transform="translate(${n2(x0)} ${n2(y0)}) rotate(${n2(ang)})"><path d="M${n2(w * .3)} 0 H${n2(e)}" stroke="#FFFFFF" stroke-width="${n2(w * .28)}" stroke-dasharray="${n2(w * .5)} ${n2(w * .7)}" stroke-dashoffset="${n2(-t * w * 3)}" stroke-linecap="round" opacity=".85"/></g>`; };
 /* ================================================================ the ride's grounds (screen units) ================================================================ */
 const streaks518 = (t, y0, y1, dir = 1, n = 22, col = "#FFFFFF", sp = 900) => [...Array(n)].map((_, i) => { const y = lerp(y0, y1, hash(i, 61)), L = 80 + 140 * hash(i, 62), x = ((hash(i, 63) * 2400 + dir * t * sp) % 2400 + 2400) % 2400 - 240;
   return `<path d="M${n2(x)} ${n2(y)} h${n2(L * dir)}" stroke="${col}" stroke-width="${n2(4 + 5 * hash(i, 64))}" stroke-linecap="round" opacity="${n2(.35 + .35 * hash(i, 65))}"/>`; }).join("");
@@ -229,6 +238,8 @@ function cardPic518(t, n) { const bgc = ["#E6F4FB", "#FFF0E0", "#E8F8EF", "#F3EC
 /* ================================================================ Basil's MY NOTES easel ================================================================ */
 const NTS518 = 46, NX518 = -650;
 function easelB518(t, o = {}) { const lit = o.lit || [0, 0, 0], st = clamp(o.strike || 0), fx = clamp(o.fix || 0); let s = "";
+  // fix 12 Dec (audit): o.ptr = a yellow pointer arrow bobbing beside the line being read (lit)
+  const ptr = (y) => `<g transform="translate(${n2(-790 + 14 * Math.sin(t * 7))} ${y})"><path d="M-70 -20 H-10 V-40 L30 0 L-10 40 V20 H-70Z" fill="${P.sun}" stroke="${INK518}" stroke-width="6" stroke-linejoin="round"/></g>`;
   const row = (x, y, txt, col = INK518, z = NTS518) => `<text x="${n2(x)}" y="${y}" font-family="${FAM518}" font-weight="700" font-size="${z}" fill="${col}" xml:space="preserve">${esc(txt)}</text>`;
   const num = (n, y) => `<circle cx="-694" cy="${y}" r="26" fill="#C2410C"/>` + T(-694, y + 13, String(n), 36, "#fff");
   const g = fx > .02 ? 112 : 0;
@@ -253,6 +264,7 @@ function easelB518(t, o = {}) { const lit = o.lit || [0, 0, 0], st = clamp(o.str
   s += `<g transform="translate(${bx - 10} ${y2 + 40})">${leafPic518(.42)}` + OP(1 - sw, arrow518(-120, -70, -40, -14, COC518, 1, 16) + T(-110, -84, "CARBON DIOXIDE", 18, COC518))
     + OP(sw, arrow518(-120, -70, -40, -14, OXC518, 1, 16) + arrow518(40, -14, 120, -70, COC518, 1, 16) + T(-104, -84, "OXYGEN", 18, OXC518) + T(110, -84, "CARBON DIOXIDE", 16, COC518)) + `</g>`;
   s += `<g transform="translate(${bx} ${y3 + 70})"><path d="M-14 -60 V-20 M14 -60 V-20" stroke="#B5455F" stroke-width="10"/><path d="M-14 -20 C-60 -40 -80 20 -70 50 C-60 70 -20 66 -14 40Z M14 -20 C60 -40 80 20 70 50 C60 70 20 66 14 40Z" fill="#F7A1B5" stroke="#B5455F" stroke-width="6"/></g>`;
+  if (o.ptr) [y1 + 46, y2 + 44, y3 + 44].forEach((y, i) => { if (lit[i] > .5) s += ptr(y); });
   const H = 650 + g;
   return `<ellipse cx="0" cy="2" rx="500" ry="18" fill="${INK518}" opacity=".22"/><path d="M-300 -800 L-470 0 M300 -800 L470 0 M0 -820 L0 -60" stroke="#8A5A36" stroke-width="22" stroke-linecap="round"/><rect x="-500" y="-176" width="1000" height="26" rx="10" fill="#A9703C" stroke="#7E4F27" stroke-width="4"/>`
     + `<g filter="url(#drop)"><rect x="-760" y="-930" width="1520" height="${H}" rx="18" fill="#FFFDF6"/></g><rect x="-760" y="-930" width="1520" height="96" rx="18" fill="#FFE3C9"/><circle cx="-700" cy="-916" r="12" fill="#C9D2DC" stroke="#8E9AA8" stroke-width="4"/><circle cx="700" cy="-916" r="12" fill="#C9D2DC" stroke="#8E9AA8" stroke-width="4"/>`

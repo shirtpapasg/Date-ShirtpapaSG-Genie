@@ -203,10 +203,15 @@ function chart521(t, o = {}) { const hr = o.kind !== "br", vals = hr ? HR521 : B
   s += `<path d="M0 ${-h - 10} V0 H${w + 10}" stroke="${INK521}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
   const bw = w / 3 * .56;
   vals.forEach((v, i) => { const cx = w / 6 + i * w / 3, k = clamp(u[i]), bh = v / max * h * eo(k), hl = o.hl === i;
-    s += (hl ? `<rect x="${n2(cx - bw / 2 - 12)}" y="${n2(-bh - 12)}" width="${n2(bw + 24)}" height="${n2(bh + 12)}" rx="16" fill="${P.sun}" opacity=".55"/>` : "")
+    const ga = hl ? .35 + .3 * (.5 + .5 * Math.sin(t * 5)) : (o.hl === -1 && k > .9 ? .4 * Math.max(0, Math.sin(t * 2.4 - i * 1.1)) : 0);   /* fix 12 Dec: the bar in focus pulses; all shown: a glow runs along the bars */
+    s += (ga > .02 ? `<rect x="${n2(cx - bw / 2 - 12)}" y="${n2(-bh - 12)}" width="${n2(bw + 24)}" height="${n2(bh + 12)}" rx="16" fill="${P.sun}" opacity="${n2(ga)}"/>` : "")
       + `<rect x="${n2(cx - bw / 2)}" y="${n2(-bh)}" width="${n2(bw)}" height="${n2(bh)}" rx="10" fill="${col}" stroke="${dk}" stroke-width="5" opacity="${k > 0 ? 1 : 0}"/>`
       + (k > .6 ? T(cx, -bh - 18, String(v), 50, dk) : "") + T(cx, 50, ACT521[i], 36, INK521, { w: 600 }); });
-  if (o.trend) { const pts = vals.map((v, i) => [w / 6 + i * w / 3, -v / max * h - 70]); s += redTrace(`M${n2(pts[0][0] - 40)} ${n2(pts[0][1] + 16)} L${n2(pts[1][0])} ${n2(pts[1][1])} L${n2(pts[2][0] + 40)} ${n2(pts[2][1] - 16)}`, o.trend, 9); }
+  // fix 12 Dec (audit): no trend line drawn over the categorical bars; a short step-up arrow in each gap between bars, and GOES UP
+  if (o.trend) { const top = (i) => -vals[i] / max * h, bw2 = w / 3 * .28;
+    [0, 1].forEach((i) => { const u = clamp(o.trend * 2 - i), x0 = w / 6 + i * w / 3 + bw2 + 10, x1 = w / 6 + (i + 1) * w / 3 - bw2 - 10, y0 = top(i) - 10, y1 = top(i + 1) + 30, a = Math.atan2(y1 - y0, x1 - x0) * 180 / Math.PI;
+      if (u > 0) s += redTrace(`M${n2(x0)} ${n2(y0)} L${n2(x1)} ${n2(y1)}`, u, 9) + (u > .95 ? `<g transform="translate(${n2(x1)} ${n2(y1)}) rotate(${n2(a)})"><path d="M-22 -16 L4 0 L-22 16" stroke="${TRACE_RED}" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>` : ""); });
+    if (o.trend > .95) s += TF(w / 6 + 20, -h + 50, 1 + .04 * Math.sin(t * 4), tpill(0, 0, "GOES UP", 30, TRACE_RED, "#fff", { w: 700 })); }
   return s; }
 // the trace round one bar (the bar just said), in chart units
 const barTrace521 = (o, i) => { const hr = o.kind !== "br", vals = hr ? HR521 : BRT521, max = hr ? 150 : 50, w = o.w || 640, h = o.h || 460, cx = w / 6 + i * w / 3, bw = w / 3 * .56, bh = vals[i] / max * h;
@@ -227,10 +232,14 @@ const walkAt521 = (u) => { const x = u < .42 ? lerp(140, 740, u / .42) : lerp(76
 // the pupil climbing (side view, k), the body faintly see-through: the heart (maroon) glowing in the chest on each fast beat and red drops
 // running from it down to the working leg muscles (glowing)
 function climbSee521(t, o = {}) { const k = o.k || 2.4, bpm = o.bpm || 130, b = beatR521(t, bpm); let s = pupil521(t, "climb", { k, speed: 3 });
-  const A = window._PUP521, H = [A.chest[0] * k, A.chest[1] * k], Lg = [lerp(A.hip[0], A.knee[0], .55) * k, lerp(A.hip[1], A.knee[1], .55) * k];
+  const A = window._PUP521, H = [(A.chest[0] + 10) * k, (A.chest[1] + 8) * k],   /* fix 12 Dec (audit): the heart forward in the chest (he faces right) */ Lg = [lerp(A.hip[0], A.knee[0], .55) * k, lerp(A.hip[1], A.knee[1], .55) * k];
   s += `<ellipse cx="${n2(H[0])}" cy="${n2(H[1] + 10 * k)}" rx="${n2(30 * k)}" ry="${n2(40 * k)}" fill="#FFFFFF" opacity=".55"/>`;
   s += `<circle cx="${n2(Lg[0])}" cy="${n2(Lg[1])}" r="${n2(70 * k / 2.4)}" fill="url(#e521Glow)" opacity="${n2(.55 + .35 * Math.sin(t * 6))}"/>`;
   const path = [H, [H[0] - 4 * k, H[1] + 34 * k], [lerp(H[0], Lg[0], .5), A.hip[1] * k], Lg];
+  // fix 12 Dec (audit): the way back: a darker tube from the leg muscle back up to the heart, darker drops climbing it (a closed loop)
+  const back = [[Lg[0] - 7 * k, Lg[1]], [lerp(H[0], Lg[0], .5) - 13 * k, A.hip[1] * k], [H[0] - 17 * k, H[1] + 30 * k], [H[0] - 8 * k, H[1] + 4 * k]];
+  s += `<path d="${pl521(back)}" stroke="#4E0E1C" stroke-width="${n2(9 * k / 2.4 + 6)}" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/><path d="${pl521(back)}" stroke="#8E1428" stroke-width="${n2(9 * k / 2.4)}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  for (let i = 0; i < 3; i++) { const [x, y] = along515(back, (i / 3 + t * (o.flow || 1.2) * .8) % 1); s += `<circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(8 * k / 2.4)}" fill="#A8233A" stroke="#4E0E1C" stroke-width="3"/>`; }
   s += `<path d="${pl521(path)}" stroke="#8E1428" stroke-width="${n2(9 * k / 2.4 + 6)}" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/><path d="${pl521(path)}" stroke="#E8304A" stroke-width="${n2(9 * k / 2.4)}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
   for (let i = 0; i < 4; i++) { const [x, y] = along515(path, (i / 4 + t * (o.flow || 1.2)) % 1); s += `<circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(9 * k / 2.4)}" fill="#FF4A5E" stroke="#8E1428" stroke-width="3"/>`; }
   s += TF(H[0], H[1], (k / 2.4) * .26 * (1 + .12 * b), heart519(t, 1, { still: true })) + glowAt521(H[0], H[1], 60 * k / 2.4, .4 + .5 * b);

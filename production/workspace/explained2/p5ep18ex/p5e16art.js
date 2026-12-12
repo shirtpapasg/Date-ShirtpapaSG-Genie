@@ -99,7 +99,7 @@ const LUNGR516 = "M46 -380 Q60 -440 96 -446 Q150 -440 186 -360 Q222 -270 214 -17
 const LUNGS_TR516 = "M-50 -390 Q-60 -458 -98 -460 Q-160 -456 -200 -364 Q-236 -270 -228 -166 Q-222 -92 -150 -90 Q-90 -88 -40 -118 M50 -390 Q60 -458 98 -460 Q160 -456 200 -364 Q236 -270 228 -166 Q222 -92 150 -90 Q90 -88 40 -118";
 const WIND_TR516 = "M-34 -600 V-360 L-80 -326 M34 -600 V-360 L80 -326";
 const NOSE_TR516 = "M-18 -770 Q-40 -706 -46 -690 Q-26 -664 0 -670 Q26 -664 46 -690 Q40 -706 18 -770";
-function resp516(t, o = {}) { const L = o.lit || {}, dim = o.dim === undefined ? 0 : o.dim, op = (k) => clamp(1 - dim * (1 - (L[k] || 0))), br = 1 + .02 * Math.sin(t * 2 * Math.PI / 3.4);
+function resp516(t, o = {}) { const L = o.lit || {}, dim = o.dim === undefined ? 0 : o.dim, op = (k) => clamp(1 - dim * (1 - (L[k] || 0))), br = 1 + .045 * Math.sin(t * 2 * Math.PI / 3.4);   /* fix 12 Dec (audit pattern D): the lungs visibly fill and empty */
   let s = "";
   // the outline: head, neck, chest (one merged outline: ink wide, then the skin)
   const sil = (pad, col) => `<path d="M-232 0 Q-252 -300 -238 -460 Q-226 -522 -150 -536 L-62 -546 V-604 L62 -604 V-546 L150 -536 Q226 -522 238 -460 Q252 -300 232 0Z" fill="${col}" stroke="${col}" stroke-width="${pad * 2}" stroke-linejoin="round"/><circle cx="0" cy="-720" r="${150 + pad}" fill="${col}"/><ellipse cx="-150" cy="-720" rx="${22 + pad}" ry="${36 + pad}" fill="${col}"/><ellipse cx="150" cy="-720" rx="${22 + pad}" ry="${36 + pad}" fill="${col}"/>`;

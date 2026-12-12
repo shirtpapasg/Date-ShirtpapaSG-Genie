@@ -41,7 +41,7 @@ function shotBasilKinds(t) { const tube = (x, c) => `<rect x="${x - 26}" y="560"
 function shotSameJob(t) { const g = .45 + .35 * Math.sin(t * 3);
   return softGround("#0F3A2A", "#1E5A40", 311) + glow519(560, 560, 380, g) + glow519(1180, 560, 380, g)
     + TF(560, 990, 1, tembusu520(t, { H: 640, see: 1, water: 1, food: 1 })) + TF(1180, 1000, .82, body519(t, { lit: { heart: 1, vessels: 1 }, flow: 1 }))
-    + chipA(t, MK("sboth") - .1, 860, 140, "SUBSTANCES TO EVERY PART", 42, "#fff", "#2F5F88") + chipA(t, MK("sjob") - .1, 860, 1010, "THE SAME JOB!", 56, P.sun); }
+    + chipA(t, MK("sboth") - .1, 860, 140, "SUBSTANCES TO EVERY PART", 42, "#fff", "#2F5F88") + chipA(t, MK("sjob") - .1, 860, 1010, "THE SAME JOB!", 56, P.sun) + NOTSCALE520(); }
 const SH_SIDE = () => [
   { t0: SCN.side.t0, kind: "INS", subj: ["two-sections"], scene: "side", label: "INSERT: side by side: two round panels: A PLANT'S TUBES (the twig section) | YOUR BLOOD VESSELS (a blood vessel cut across)", render: (t) => shotTwoSections(t) + HUD(t) },
   { t0: gapCut("s101", "s102"), kind: "INS", subj: ["two-tubes"], scene: "side", label: "INSERT: a plant's two kinds of tube along their length, red-traced in turn: WATER AND MINERAL SALTS (blue, up) | FOOD (orange): SEPARATE TUBES", render: (t) => shotTwoTubes(t) + HUD(t) },
@@ -56,7 +56,7 @@ const fixState = (t) => ({ strike: clamp((t - MK("strike") + .1) / .45), fix: cl
 const spotBG = (t, wx = 900) => stageBG("park520", [wx, 640], 1.6, [960, 560], { blur: 4 }) + `<rect width="1920" height="1080" fill="#FFF3DC" opacity=".12"/>`;
 function shotPrompt(t) { const c = MK("cross") - .2;
   return bg("stage") + `<g filter="url(#stB4)">${TF(960, 1180, .7, easelM520(t, {}))}</g><rect width="1920" height="1080" fill="${P.night}" opacity=".45"/>`
-    + slamV2("SPOT THE MISTAKE?", 330, 110, P.sun, clamp((t - MK("wrong") - .3) / .2)) + slamV2("CROSS YOUR ARMS!", 540, 96, "#fff", clamp((t - c) / .2))
+    + TF(960, 330, 1 + .03 * Math.sin(t * 4.5), `<g transform="translate(-960 -330)">${slamV2("SPOT THE MISTAKE?", 330, 110, P.sun, clamp((t - MK("wrong") - .3) / .2))}</g>`)   /* fix 12 Dec: the prompt pulses */ + slamV2("CROSS YOUR ARMS!", 540, 96, "#fff", clamp((t - c) / .2))
     + (t >= c ? TF(960, 820, spring(t, c, .45) * (1.35 + .04 * Math.sin(t * 6)), `<g filter="url(#dropS)">${crossedArms()}</g>` + youPill(0, 130, .9)) : ""); }
 const NOTES3 = [["1", "Plants and humans both transport", "food and water."], ["2", "A plant's tubes are blood vessels,", "like ours."], ["3", "Blood carries digested food, water,", "oxygen and carbon dioxide."]];
 function shotSpotRing(t) { const r0 = MK("ring0s"), bell = MK("bells"), rs = ringState(t, r0, 5), inT = t >= r0 && t < bell, RC = [1520, 600], RR = 210;
@@ -83,11 +83,11 @@ const SH_SPOT = () => [
   { t0: SCN.spot.t0, kind: "INS", subj: ["easel", "momo"], scene: "spot", label: "INSERT (Momo the host): Momo beside her easel MY NOTES by the park connector; line 1 lights as she reads",
     render: (t) => spotBG(t) + TF(1270, 1220, .62, easelM520(t, { lit: noteLit(t) })) + stageCast("momo", 520, 1350, 820, t, { look: 3, noreact: true, poses: [[0, "pointing"], [LA("n101") - .15, "sit"]] }) + say("n101", 700, 170, t, { maxW: 660, size: 40 }) + HUD(t) },
   { t0: gapCut("n101", "n102"), kind: "INS", subj: ["easel-lines", "momo"], scene: "spot", label: "INSERT: the easel close: line 2 lit (a plant's tubes are blood vessels, like ours), then line 3 lit (blood carries digested food, water, oxygen and carbon dioxide); Momo small at the side, reading",
-    render: (t) => spotBG(t, 600) + TF(860, 1450, .98, easelM520(t, { lit: noteLit(t) })) + stageCast("momo", 1720, 1092, 300, t, { flip: true, look: -3, poses: [[0, "sit"]] }) + say("n102", 880, 200, t, { maxW: 640, size: 40 }) + say("n102b", 880, 200, t, { maxW: 640, size: 40 }) + HUD(t) },
+    render: (t) => spotBG(t, 600) + TF(840, 1250, .85, easelM520(t, { lit: noteLit(t), ptr: 1 })) + stageCast("momo", 1715, 1080, 430, t, { flip: true, look: -4 - 3 * Math.sin(t * 1.4), poses: [[0, "sit"]], jump: [[LA("n102") - .12, 12], [LA("n102b") - .12, 12]] }) + say("n102", 880, 200, t, { maxW: 640, size: 40 }) + say("n102b", 880, 200, t, { maxW: 640, size: 40 }) + HUD(t) },
   { t0: gapCut("n102b", "n103"), kind: "INS", subj: ["prompt"], scene: "spot", label: "INSERT: SPOT THE MISTAKE? CROSS YOUR ARMS! (the YOU arms crossed; the easel small behind)", away: 1, render: (t) => shotPrompt(t) + HUD(t) },
   { t0: LB("n103") + .2, kind: "CARD", subj: ["spot-ring"], scene: "spot", label: "CARD: the arms-crossed ring (5 s), all three lines of the notes big beside it; Momo small, shy", render: (t) => shotSpotRing(t) + HUD(t) },
   { t0: MK("bells") + .9, kind: "INS", subj: ["easel-fix", "momo"], scene: "spot", label: "INSERT: 'blood vessels, like ours.' struck through in red; 'A plant's tubes are water-carrying tubes and food-carrying tubes.' in green under it; Momo shy at the side", away: 1,
-    render: (t) => spotBG(t, 1300) + TF(900, 1180, .8, easelM520(t, { lit: [0, 0, 0], ...fixState(t) })) + stageCast("momo", 1760, 1080, 300, t, { flip: true, look: -3, poses: [[0, "oops"]], keepPose: true }) + HUD(t) },
+    render: (t) => spotBG(t, 1300) + TF(900, 1180, .8, easelM520(t, { lit: [0, 0, 0], ...fixState(t) })) + stageCast("momo", 1740, 1080, 330, t, { flip: true, look: -3 - 2 * Math.sin(t * 1.2), poses: [[0, "oops"]], keepPose: true, jump: [[MK("strike") + .1, 10]] }) + HUD(t) },
   { t0: gapCut("n104", "n105"), kind: "CU", subj: ["momo"], scene: "spot", label: "CLOSE-UP: Momo shy (oops before and after her line; her talking painting while she speaks), the corrected line beside her",
     render: (t) => softGround("#1E4A3A", "#2E6A54", 371) + LAB(TF(1450, 760, .74, fixedCard())) + stageCast("momo", 580, 1430, 1150, t, { look: 2, poses: [[0, "oops"], [LA("n105") - .15, "sit"], [LB("n105") + .1, "oops"]] }) + say("n105", 1160, 200, t, { maxW: 700 }) + HUD(t) },
   { t0: gapCut("n105", "n106"), kind: "MED", subj: ["basil", "momo", "pip", "easel"], scene: "spot", label: "MEDIUM: the easel, the MARK SENTENCE strip; Basil reads it (sure), Pip thinking, Momo shy",

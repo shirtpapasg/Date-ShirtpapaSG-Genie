@@ -88,14 +88,18 @@ const QTXT = "Which of them has a pump to move things along?";
 // 7 INSERT: the tembusu cut away (its tubes lit: water up, food down) and a body outline (its blood vessels lit), side by side on a pale
 // green ground: A TRANSPORT SYSTEM under each; 8 INSERT: the same two on a lilac ground, a PUMP? chip on each (the question on screen)
 const TQ = { x: 600, y: 930, H: 620 }, BQ = { x: 1240, y: 960, k: .74 };
+// fix 12 Dec (audit): the tembusu and the person are drawn the same height; a real tembusu grows 20-30 m, so every side-by-side says NOT TO SCALE
+const NOTSCALE520 = () => LAB(TF(1710, 1032, 1, tpill(0, 0, "NOT TO SCALE", 28, "#5C6670", "#fff", { w: 700 })));
 function twoSystems(t, o = {}) { return TF(TQ.x, TQ.y, 1, tembusu520(t, { H: TQ.H, see: 1, water: o.lit ? 1 : .6, food: o.lit ? 1 : .6, roots: 1 }))
     + TF(BQ.x, BQ.y, BQ.k, body519(t, { dim: o.lit ? 0 : .3, lit: { heart: 1, vessels: 1 }, flow: o.lit ? 1 : 0 })); }
 function shotTwoSys(t) { return plainBackdrop({ c0: "#F2FBEA", c1: "#D6EEC2" }) + twoSystems(t, { lit: t >= MK("kwtransport") - .2 })
     + chipA(t, MK("lplants") - .1, TQ.x, 1010, "PLANTS", 46, "#fff", "#2E7A28") + chipA(t, MK("lhumans") - .1, BQ.x, 1010, "HUMANS", 46, "#fff", "#7A1630")
-    + chipA(t, MK("kwtransport") + 2.6, 860, 150, "A TRANSPORT SYSTEM IN EACH", 40, P.sun); }
+    + chipA(t, MK("kwtransport") + 2.6, 860, 150, "A TRANSPORT SYSTEM IN EACH", 40, P.sun) + NOTSCALE520(); }
 function shotPumpQ(t) { const a = LA("l103") - .1;
   return softGround("#EFE8FA", "#FFFFFF", 81) + TF(TQ.x + 40, TQ.y + 40, 1, tembusu520(t, { H: TQ.H, see: 1, water: .8, food: .8 })) + TF(BQ.x - 20, BQ.y + 20, BQ.k, body519(t, { lit: { heart: 1, vessels: 1 } }))
-    + chipA(t, a, TQ.x + 40, 800, "PUMP?", 64, P.sun) + chipA(t, a + .2, BQ.x - 20, 200, "PUMP?", 64, P.sun); }
+    + pq(t, a, TQ.x + 40, 800, 0) + pq(t, a + .2, BQ.x - 20, 200, 1.6) + NOTSCALE520(); }
+// fix 12 Dec: the two PUMP? chips breathe (the question held on screen)
+const pq = (t, t0, x, y, ph) => t < t0 ? "" : LAB(TF(x, y, spring(t, t0, .4) * (1 + .05 * Math.sin(t * 4.5 + ph)), tpill(0, 0, "PUMP?", 64, P.sun, P.ink, { w: 700 })));
 const SH_PICK = () => [
   /* 6 WIDE (the pick opens on its wide): the trio on the game stage; the score bar appears */
   { t0: SCN.pick.t0, kind: "WIDE", subj: ["basil", "momo", "pip"], scene: "pick", label: "WIDE: the game stage, the trio (the score bar appears)",

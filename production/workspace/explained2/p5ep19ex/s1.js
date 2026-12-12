@@ -82,8 +82,8 @@ const stageQ = (t, txt) => { const z = Math.min(50, 50 * 900 / tw(txt, 50, 700))
 const QTXT = "What does blood carry to every part of your body?";
 // 7 INSERT: the body outline on a pale rose ground, a drop of blood in a blood vessel by the hand (it glides along); CARRIES WHAT?
 const BODYP = { x: 760, y: 1010, k: .9 };
-function shotBodyQ(t) { const u = (t * .25) % 1, [dx, dy] = along515(VROUTES519[9], .55 + .4 * u);
-  return plainBackdrop({ c0: "#FFF4F4", c1: "#F6D6DA" }) + TF(BODYP.x, BODYP.y, BODYP.k, body519(t, { dim: .25, lit: { vessels: 1 }, drop: [dx, dy - 4], dropK: .26 }))
+function shotBodyQ(t) { const u = (t * .25) % 1, [dx, dy] = along515(VLOOP519.armR.out, .55 + .4 * u);
+  return plainBackdrop({ c0: "#FFF4F4", c1: "#F6D6DA" }) + TF(BODYP.x, BODYP.y, BODYP.k, body519(t, { dim: .25, lit: { vessels: 1 }, flow: .8, drop: [dx, dy - 4], dropK: .26 }))
     + LAB(redTrace(`M${n2(BODYP.x + 226 * BODYP.k - 70)} ${n2(BODYP.y - 470 * BODYP.k)} m-50 0 a120 120 0 1 0 240 0 a120 120 0 1 0 -240 0`, clamp((t - MK("lpart") + .2) / .6), 8))
     + chipA(t, MK("lcarry") - .1, 1480, 520, "A DROP OF BLOOD", 46, "#fff", "#B5162E") + chipA(t, MK("lcarry") + .1, 1480, 650, "CARRIES WHAT?", 56, P.sun)
     + leadA(t, MK("lcarry") - .1, 1300, 540, BODYP.x + 226 * BODYP.k + 10, BODYP.y - 450 * BODYP.k); }

@@ -73,14 +73,14 @@ function sandwich519(t, k = 1, o = {}) { const id = id519("sw"), b = clamp(o.bit
     + `<path d="${tri}" fill="none" stroke="${INK519}" stroke-width="6" stroke-linejoin="round"/></g></g>`; }
 // held in Basil's SITTING (talking) painting: his paws meet in front of his tummy (sprite px about 440..530, 470..520)
 function heldBottle519(o = {}) { return (name, t) => { if (!/^basil_sit_/.test(name)) return ""; const tilt = typeof o.tilt === "function" ? o.tilt(t) : (o.tilt || 0), lv = typeof o.level === "function" ? o.level(t) : (o.level === undefined ? .8 : o.level);
-  return `<g transform="translate(486 ${n2(560 - 160 * tilt)}) rotate(${n2(-150 * tilt)})">${bottle519(t, 200, { level: lv })}</g>`; }; }
+  return `<g transform="translate(${n2(486 + 230 * tilt)} ${n2(560 - 285 * tilt)}) rotate(${n2(-120 * tilt)})">${bottle519(t, 200, { level: lv })}</g>`; }; }
 function heldSandwich519(o = {}) { return (name, t) => { if (!/^basil_sit_/.test(name)) return ""; const bite = typeof o.bite === "function" ? o.bite(t) : (o.bite || 0);
   return `<g transform="translate(486 548) rotate(-4)">${sandwich519(t, .8, { bite })}</g>`; }; }
 
 /* ================================================================ the heart (the organ) ================================================================ */
 // origin = its middle; about 280 wide, 330 tall with its top vessels (k scales it). Maroon, rounded, a little tilted; it beats.
 const HEARTD519 = "M-30 -110 C-100 -125 -145 -60 -138 10 C-130 85 -55 135 20 160 C60 140 130 80 135 0 C140 -70 95 -115 30 -105 C10 -102 -10 -104 -30 -110Z";
-function heart519(t, k = 1, o = {}) { const b = o.still ? 0 : beat519(t + (o.ph || 0)), sc = 1 + .07 * b;
+function heart519(t, k = 1, o = {}) { const b = o.still ? 0 : beat519(t + (o.ph || 0)), sc = 1 + .11 * b;   /* fix 12 Dec: a beat you can see even when small */
   const tubes = `<path d="M-62 -96 C-70 -140 -88 -168 -96 -190" stroke="${INK519}" stroke-width="50" fill="none" stroke-linecap="round"/><path d="M-62 -96 C-70 -140 -88 -168 -96 -190" stroke="${DRED519}" stroke-width="36" fill="none" stroke-linecap="round"/>`
     + `<path d="M-4 -96 C-12 -170 30 -214 72 -204 C108 -196 118 -162 110 -120" stroke="${INK519}" stroke-width="54" fill="none" stroke-linecap="round"/><path d="M-4 -96 C-12 -170 30 -214 72 -204 C108 -196 118 -162 110 -120" stroke="${RED519}" stroke-width="40" fill="none" stroke-linecap="round"/>`
     + `<path d="M50 -100 C56 -130 64 -150 74 -166" stroke="${INK519}" stroke-width="34" fill="none" stroke-linecap="round"/><path d="M50 -100 C56 -130 64 -150 74 -166" stroke="${DRED519}" stroke-width="22" fill="none" stroke-linecap="round"/>`;
@@ -91,16 +91,31 @@ function heart519(t, k = 1, o = {}) { const b = o.still ? 0 : beat519(t + (o.ph 
 
 /* ================================================================ the circulatory system in a body outline ================================================================ */
 const BODY519 = { heart: [42, -650], head: [0, -905], handL: [-226, -398], handR: [226, -398], footL: [-92, -24], footR: [92, -24], chest: [0, -640], toeL: [-104, -16], toeR: [104, -16] };
-// the vessel routes (body units): each route goes out from the heart; drawn twice (bright red, then the darker red beside it)
-const VROUTES519 = [
-  [[42, -650], [26, -740], [8, -810], [0, -860], [0, -905]], [[0, -905], [-44, -948]], [[0, -905], [44, -948]], [[0, -880], [-52, -880]], [[0, -880], [52, -880]],
-  [[42, -680], [-40, -742], [-140, -752], [-190, -640], [-222, -470], [-226, -420]], [[-226, -420], [-246, -372]], [[-226, -420], [-226, -364]], [[-226, -420], [-206, -368]],
-  [[42, -680], [140, -752], [190, -640], [222, -470], [226, -420]], [[226, -420], [246, -372]], [[226, -420], [226, -364]], [[226, -420], [206, -368]],
-  [[42, -630], [20, -540], [0, -460], [-62, -420], [-72, -230], [-82, -60], [-92, -30]], [[-92, -30], [-120, -14]], [[-92, -30], [-96, -6]], [[-92, -30], [-70, -10]],
-  [[0, -460], [62, -420], [72, -230], [82, -60], [92, -30]], [[92, -30], [120, -14]], [[92, -30], [96, -6]], [[92, -30], [70, -10]],
-  [[14, -540], [-86, -520]], [[10, -510], [96, -540]], [[-140, -752], [-120, -620]], [[140, -752], [120, -620]], [[-72, -300], [-40, -250]], [[72, -300], [40, -250]]];
+// the blood vessels (fix 12 Dec, audit pattern B: the old routes were straight sticks with dead ends, a bar over the belly and a Y over the
+// face): ONE CLOSED SYSTEM. Each loop goes OUT of the heart (bright red), branches into a body part (head, both arms and hands, the gut, both
+// legs and feet) and comes BACK to the heart (darker red); nothing ends in mid-air. The head loop runs up the neck and round the top of the
+// head, never across the face. Body units; out[] starts at the heart, back[] ends at the heart; fan[] = the branches joining them.
+const offP519 = (P, d) => P.map((p, i) => { const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1; return [p[0] - dy / L * d, p[1] + dx / L * d]; });
+const mkLoop519 = (out, d, fan, back) => { const bk = back || offP519(out, d).reverse(); return { out, back: bk, fan }; };
+const armOut519 = [[12, -690], [-50, -748], [-140, -768], [-186, -650], [-206, -520], [-216, -436]];
+const legOut519 = [[24, -612], [0, -548], [-8, -472], [-54, -436], [-66, -240], [-76, -84], [-86, -48]];
+const mirX519 = (P) => P.map(([x, y]) => [-x, y]);
+const VLOOP519 = {
+  head: mkLoop519([[26, -700], [8, -770], [-12, -840], [-48, -872], [-64, -915], [-50, -958], [-18, -978]], 0, [[0, -990], [0, -952]], [[18, -978], [50, -958], [64, -915], [48, -872], [14, -840], [34, -770], [56, -702]]),
+  armL: mkLoop519(armOut519, -18, [[-262, -330], [-232, -318], [-200, -330]]),
+  armR: mkLoop519([[64, -700], [110, -752], [150, -768], [186, -650], [206, -520], [216, -436]], 18, [[262, -330], [232, -318], [200, -330]]),
+  gut: mkLoop519([[62, -615], [92, -566], [108, -510]], 0, [[150, -468], [122, -440], [92, -452]], [[72, -494], [56, -552], [46, -606]]),
+  legL: mkLoop519(legOut519, 16, [[-150, -8], [-108, 2], [-66, 4]]),
+  legR: mkLoop519(mirX519(legOut519).map(([x, y], i) => i < 3 ? legOut519[i] : [x, y]), -16, [[150, -8], [108, 2], [66, 4]]) };
+const VLOOPS519 = Object.values(VLOOP519);
+// with the lungs shown (o.lungs): large vessels leave the top of the heart and branch INTO each lung, and come back to the heart
+const VLUNG519 = [mkLoop519([[30, -696], [-20, -742], [-92, -722], [-128, -660]], 0, [[-190, -560], [-140, -530], [-92, -566]], [[-96, -622], [-52, -668], [12, -676]]),
+  mkLoop519([[58, -702], [104, -742], [150, -700], [156, -640]], 0, [[204, -560], [156, -530], [112, -566]], [[126, -620], [100, -668], [56, -676]])];
 const pl519 = (pts, dx = 0, dy = 0) => pts.map((p, i) => (i ? "L" : "M") + n2(p[0] + dx) + " " + n2(p[1] + dy)).join(" ");
-const VTRACE519 = VROUTES519.slice(0, 1).concat(VROUTES519.slice(5, 6), VROUTES519.slice(9, 10), VROUTES519.slice(13, 14), VROUTES519.slice(17, 18)).map((r) => pl519(r)).join(" ");
+const fanD519 = (L) => { const e1 = L.out[L.out.length - 1], e2 = L.back[0]; return L.fan.map(([cx, cy]) => `M${n2(e1[0])} ${n2(e1[1])} Q${cx} ${cy} ${n2(e2[0])} ${n2(e2[1])}`).join(" "); };
+// the old names (kept for the scenes): VROUTES519[9] the right arm's way out; VTRACE519 every loop
+const VROUTES519 = []; VROUTES519[9] = VLOOP519.armR.out;
+const VTRACE519 = VLOOPS519.map((L) => pl519(L.out) + " " + pl519(L.back)).join(" ");
 function body519(t, o = {}) { const L = o.lit || {}, dim = o.dim === undefined ? 0 : o.dim, op = (k) => clamp(1 - dim * (1 - (L[k] || 0))); let s = "";
   // the outline (one merged shape: ink wide, then the skin): head, neck, chest, arms, hands, legs, feet
   const sil = (pad, col) => `<circle cx="0" cy="-905" r="${84 + pad}" fill="${col}"/><rect x="${-30 - pad}" y="${-835 - pad}" width="${60 + 2 * pad}" height="${60 + 2 * pad}" fill="${col}"/>`
@@ -116,11 +131,12 @@ function body519(t, o = {}) { const L = o.lit || {}, dim = o.dim === undefined ?
   if (o.lungs) s += OP(o.lungs, `<g transform="translate(0 -428) scale(.74)">` + [LUNGL516, LUNGR516].map((d) => `<path d="${d}" fill="url(#e516Lung)" stroke="#B5455F" stroke-width="7" stroke-linejoin="round"/>`).join("") + `</g>`);
   // glows behind the lit parts
   s += glow519(BODY519.heart[0], BODY519.heart[1], 150, .9 * (L.heart || 0)) + (L.vessels ? [[-200, -560], [200, -560], [-76, -200], [76, -200], [0, -880]].map(([x, y]) => glow519(x, y, 120, .55 * L.vessels)).join("") : "");
-  // the blood vessels: the bright red one and the darker red one beside it, out to every part
-  const v = VROUTES519.map((r) => `<path d="${pl519(r, -4, 0)}" stroke="${RED519}" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${pl519(r, 5, 3)}" stroke="${DRED519}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`).join("");
+  // the blood vessels: closed loops, out of the heart (bright red) and back to it (darker red), branching in every body part
+  const v = VLOOPS519.map((L) => `<path d="${fanD519(L)}" stroke="#C2283E" stroke-width="5" fill="none" stroke-linecap="round"/><path d="${pl519(L.back)}" stroke="${DRED519}" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${pl519(L.out)}" stroke="${RED519}" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`).join("");
   s += OP(op("vessels"), v);
-  // the flow (o.flow 0..1): white chevrons moving OUT from the heart along the main routes
-  if (o.flow) for (const r of [VROUTES519[0], VROUTES519[5], VROUTES519[9], VROUTES519[13], VROUTES519[17]]) for (let i = 0; i < 3; i++) { const u = ((i / 3 + t * .35) % 1), [x, y] = along515(r, u), [x2, y2] = along515(r, Math.min(1, u + .02)), a = Math.atan2(y2 - y, x2 - x) * 180 / Math.PI;
+  if (o.lungs) s += OP(Math.max(op("vessels"), op("heart")), VLUNG519.map((L) => `<path d="${fanD519(L)}" stroke="#C2283E" stroke-width="6" fill="none" stroke-linecap="round"/><path d="${pl519(L.back)}" stroke="${RED519}" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${pl519(L.out)}" stroke="${DRED519}" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`).join(""));
+  // the flow (o.flow 0..1): white chevrons moving OUT from the heart along the bright red vessels and BACK to it along the darker ones
+  if (o.flow) for (const L of VLOOPS519) for (const P of [L.out, L.back]) for (let i = 0; i < 2; i++) { const u = ((i / 2 + t * .4) % 1), [x, y] = along515(P, u), [x2, y2] = along515(P, Math.min(1, u + .02)), a = Math.atan2(y2 - y, x2 - x) * 180 / Math.PI;
     s += OP(o.flow, `<g transform="translate(${n2(x)} ${n2(y)}) rotate(${n2(a)})"><path d="M-8 -10 L5 0 L-8 10" stroke="${INK519}" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M-8 -10 L5 0 L-8 10" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`); }
   // the heart (maroon, about the size of a fist: compare the hands), a little to the body's left
   s += OP(op("heart"), TF(BODY519.heart[0], BODY519.heart[1], 1, heart519(t, .3)));
@@ -215,6 +231,8 @@ function easelP519(t, o = {}) { const lit = o.lit || [0, 0, 0], st = clamp(o.str
   const row = (x, y, txt, col = INK519, z = NTS519) => `<text x="${n2(x)}" y="${y}" font-family="${FAM519}" font-weight="700" font-size="${z}" fill="${col}" xml:space="preserve">${esc(txt)}</text>`;
   const num = (n, y) => `<circle cx="-694" cy="${y}" r="26" fill="#C2410C"/>` + T(-694, y + 13, String(n), 36, "#fff");
   const g = fx > .02 ? 62 : 0;
+  // fix 12 Dec (audit): o.ptr = a yellow pointer arrow bobbing beside the line being read (lit), so the board never sits still while it is read
+  const ptr = (y) => `<g transform="translate(${n2(-790 + 14 * Math.sin(t * 7))} ${y})"><path d="M-70 -20 H-10 V-40 L30 0 L-10 40 V20 H-70Z" fill="${P.sun}" stroke="${INK519}" stroke-width="6" stroke-linejoin="round"/></g>`;
   const band = (i, y, h) => lit[i] > .02 ? `<rect x="-728" y="${y}" width="1200" height="${h}" rx="18" fill="${P.sun}" opacity="${n2(.4 * lit[i])}"/>` : "";
   // line 1 (the mistake): one row; "lungs pump" struck through; the green rewrite under it
   const y1 = -826, p0 = "The ", w0 = "lungs pump", X = (str) => NX519 + tw(str, NTS519, 700, FAM519), xa = X(p0), xb = X(p0 + w0);
@@ -236,6 +254,7 @@ function easelP519(t, o = {}) { const lit = o.lit || [0, 0, 0], st = clamp(o.str
   s += `<g transform="translate(${bx} ${y1 + 56})">` + OP(1 - sw, lungsD(.8) + T(-110, 20, "PUMP?", 24, "#C2410C")) + OP(sw, TF(0, 0, .26, heart519(t, 1, { still: 1 })) + T(-110, 20, "PUMP", 24, "#1F8A4C")) + `</g>`;
   s += `<g transform="translate(${bx} ${y2 + 70})">${TF(-50, 0, .2, heart519(t, 1, { still: 1 }))}<path d="M-20 -10 Q40 -40 90 -20 M-20 10 Q40 40 90 30" stroke="${RED519}" stroke-width="8" fill="none" stroke-linecap="round"/></g>`;
   s += `<g transform="translate(${bx - 40} ${y3 + 40})">${lungsD(.5)}${arrow519(36, 10, 86, 10, RED519, 1, 12)}${TF(120, 10, .16, heart519(t, 1, { still: 1 }))}</g>`;
+  if (o.ptr) [y1 + 46, y2 + 44, y3 + 44].forEach((y, i) => { if (lit[i] > .5) s += ptr(y); });
   const Hh = 584 + g;
   return `<ellipse cx="0" cy="2" rx="500" ry="18" fill="${INK519}" opacity=".22"/><path d="M-300 -800 L-470 0 M300 -800 L470 0 M0 -820 L0 -60" stroke="#8A5A36" stroke-width="22" stroke-linecap="round"/><rect x="-500" y="-236" width="1000" height="26" rx="10" fill="#A9703C" stroke="#7E4F27" stroke-width="4"/>`
     + `<g filter="url(#drop)"><rect x="-760" y="-930" width="1520" height="${Hh}" rx="18" fill="#FFFDF6"/></g><rect x="-760" y="-930" width="1520" height="96" rx="18" fill="#FFE3C9"/><circle cx="-700" cy="-916" r="12" fill="#C9D2DC" stroke="#8E9AA8" stroke-width="4"/><circle cx="700" cy="-916" r="12" fill="#C9D2DC" stroke="#8E9AA8" stroke-width="4"/>`

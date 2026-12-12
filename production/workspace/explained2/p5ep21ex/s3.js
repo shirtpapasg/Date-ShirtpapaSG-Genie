@@ -14,14 +14,17 @@
 const TM = { x: 880, y: 620, k: 1.0 };
 function shotTeam(t, o = {}) { return softGround("#FFF6E4", "#FFFFFF", 341) + TF(TM.x, TM.y, TM.k, team521(t, { names: !o.bare }))
     + (o.bare ? "" : chipA(t, MK("sside") - .1, 380, 150, "SIDE BY SIDE", 46, P.sun) + chipA(t, MK("steam") - .1, 1450, 990, "WORKING AS A TEAM", 44, "#fff", "#2F5F88")); }
+// fix 12 Dec (audit): food moving along the gut (gullet, stomach, the coiled intestine), in the digestive icon's own units
+const FOODP521 = [[0, -826], [-4, -790], [-6, -700], [-4, -612], [30, -586], [86, -566], [84, -520], [40, -500], [-50, -480], [-52, -458], [0, -470], [52, -468], [40, -446], [-16, -446], [-58, -430], [-24, -418], [40, -420]];
+const foodRun521 = (t) => [0, 1, 2, 3, 4].map((i) => { const u = (i / 5 + t * .12) % 1, [x, y] = along515(FOODP521, u); return `<circle cx="${n2(x)}" cy="${n2(y)}" r="7" fill="${FOODC519}" stroke="#8A4A10" stroke-width="2.5" opacity="${n2(Math.min(1, u * 10, (1 - u) * 10))}"/>`; }).join("");
 // 35: the digestive system big in a round panel on a deep green ground, red-traced: DIGESTIVE SYSTEM; DIGESTED FOOD → BLOOD (DIGESTIVE SYSTEM pops)
 function shotDig(t) { const r = clamp((t - MK("kwdig") - .2) / .7);
-  return softGround("#1E6B4A", "#3FA273", 351) + roundPanel(560, 560, 340, `<rect x="220" y="220" width="680" height="680" fill="#FFFDF6"/>` + TF(560, 520, 2.7, sysIcon(t, 1, "dig")), "#FFFDF6", "dg521")
+  return softGround("#1E6B4A", "#3FA273", 351) + roundPanel(560, 560, 340, `<rect x="220" y="220" width="680" height="680" fill="#FFFDF6"/>` + TF(560, 520, 2.7, sysIcon(t, 1, "dig") + `<g transform="scale(.5) translate(0 607)">${foodRun521(t)}</g>`), "#FFFDF6", "dg521")
     + LAB(redTrace(ringTrace(560, 560, 372), r, 8)) + chipA(t, MK("kwdig") + 2.5, 560, 960, "DIGESTIVE SYSTEM", 46, "#fff", "#0A8F6A")
     + chipA(t, MK("sdf") - .1, 1250, 560, "DIGESTED FOOD", 46, "#fff", FOODC519) + chipA(t, MK("sblood") - .1, 1250, 700, "→ INTO THE BLOOD", 44, "#fff", "#B5162E"); }
 // 36: the respiratory system big in a round panel on a deep blue ground, red-traced: OXYGEN IN, CARBON DIOXIDE OUT (RESPIRATORY SYSTEM pops)
 function shotResp(t) { const r = clamp((t - MK("kwresp") - .2) / .7);
-  return softGround("#163F78", "#2F72B8", 361) + roundPanel(1150, 690, 280, `<rect x="870" y="410" width="560" height="560" fill="#FFFDF6"/>` + TF(1150, 700, 1.25, sysIcon(t * 1.4, 1, "resp")), "#FFFDF6", "rs521")
+  return softGround("#163F78", "#2F72B8", 361) + roundPanel(1150, 690, 280, `<rect x="870" y="410" width="560" height="560" fill="#FFFDF6"/>` + TF(1150, 700, 1.25 * (1 + .05 * Math.sin(2 * Math.PI * t / 2.6)), sysIcon(t * 1.4, 1, "resp"))   /* fix 12 Dec: the lungs breathe in and out */, "#FFFDF6", "rs521")
     + LAB(redTrace(ringTrace(1150, 690, 310), r, 8)) + chipA(t, MK("kwresp") + 2.5, 1150, 1030, "RESPIRATORY SYSTEM", 42, "#fff", "#1F7FB0")
     + chipA(t, MK("sox") - .1, 470, 620, "OXYGEN IN", 46, "#fff", OXC519) + chipA(t, MK("sco") - .1, 470, 760, "CARBON DIOXIDE OUT", 40, "#fff", COC519); }
 // 37: the team on a deep plum ground: the circulatory panel lit and red-traced (CIRCULATORY SYSTEM pops): TO AND FROM EVERY PART; then all three
@@ -54,7 +57,7 @@ const fixState = (t) => ({ strike: clamp((t - MK("strike") + .1) / .45), fix: cl
 const spotBG = (t, wx = 900) => stageBG("hill521", [wx, 700], 1.5, [960, 560], { blur: 4 }) + `<rect width="1920" height="1080" fill="#FFF3DC" opacity=".14"/>`;
 function shotPrompt(t) { const c = MK("cross") - .2;
   return bg("stage") + `<g filter="url(#stB4)">${TF(960, 1180, .7, easelB521(t, {}))}</g><rect width="1920" height="1080" fill="${P.night}" opacity=".45"/>`
-    + slamV2("SPOT THE MISTAKE?", 330, 110, P.sun, clamp((t - MK("wrong") - .3) / .2)) + slamV2("CROSS YOUR ARMS!", 540, 96, "#fff", clamp((t - c) / .2))
+    + TF(960, 330, 1 + .03 * Math.sin(t * 4.5), `<g transform="translate(-960 -330)">${slamV2("SPOT THE MISTAKE?", 330, 110, P.sun, clamp((t - MK("wrong") - .3) / .2))}</g>`)   /* fix 12 Dec: the prompt pulses */ + slamV2("CROSS YOUR ARMS!", 540, 96, "#fff", clamp((t - c) / .2))
     + (t >= c ? TF(960, 820, spring(t, c, .45) * (1.35 + .04 * Math.sin(t * 6)), `<g filter="url(#dropS)">${crossedArms()}</g>` + youPill(0, 130, .9)) : ""); }
 const NOTES3 = [["1", "The more vigorous an activity,", "the higher the breathing rate."], ["2", "The respiratory system takes in oxygen", "and gives out carbon dioxide."], ["3", "The heart beats faster to pump", "more air to the muscles."]];
 function shotSpotRing(t) { const r0 = MK("ring0s"), bell = MK("bells"), rs = ringState(t, r0, 5), inT = t >= r0 && t < bell, RC = [1520, 600], RR = 210;
@@ -82,11 +85,11 @@ const SH_SPOT = () => [
   { t0: SCN.spot.t0, kind: "INS", subj: ["easel", "basil"], scene: "spot", label: "INSERT (Basil the host): Basil beside his easel MY NOTES at the foot of the hill; line 1 lights as he reads",
     render: (t) => spotBG(t) + TF(1180, 1150, .66, easelB521(t, { lit: noteLit(t) })) + stageCast("basil", 430, 1350, 820, t, { look: 3, noreact: true, poses: [[0, "pointing"], [LA("n101") - .15, "sit"]] }) + say("n101", 700, 170, t, { maxW: 660, size: 40 }) + HUD(t) },
   { t0: gapCut("n101", "n102"), kind: "INS", subj: ["easel-lines", "basil"], scene: "spot", label: "INSERT: the easel close: line 2 lit (the respiratory system takes in oxygen and gives out carbon dioxide), then line 3 lit (the heart beats faster to pump more air to the muscles); Basil small at the side, reading", away: 1,
-    render: (t) => spotBG(t, 600) + TF(EZ.x, EZ.y, EZ.k, easelB521(t, { lit: noteLit(t) })) + stageCast("basil", 1760, 1092, 300, t, { flip: true, look: -3, poses: [[0, "sit"]] }) + say("n102", 880, 170, t, { maxW: 640, size: 40 }) + say("n102b", 880, 170, t, { maxW: 640, size: 40 }) + HUD(t) },
+    render: (t) => spotBG(t, 600) + TF(EZ.x, EZ.y, EZ.k, easelB521(t, { lit: noteLit(t) })) + stageCast("basil", 1730, 1092, 360, t, { flip: true, look: -4 - 3 * Math.sin(t * 1.4), poses: [[0, "sit"], [LA("n102") - .15, "pointing"], [LA("n102") + 1.6, "sit"], [LA("n102b") - .15, "thinking"]], jump: [[LA("n102") - .12, 12], [LA("n102b") - .12, 12]] }) + say("n102", 880, 170, t, { maxW: 640, size: 40 }) + say("n102b", 880, 170, t, { maxW: 640, size: 40 }) + HUD(t) },
   { t0: gapCut("n102b", "n103"), kind: "INS", subj: ["prompt"], scene: "spot", label: "INSERT: SPOT THE MISTAKE? CROSS YOUR ARMS! (the YOU arms crossed; the easel small behind)", away: 1, render: (t) => shotPrompt(t) + HUD(t) },
   { t0: LB("n103") + .2, kind: "CARD", subj: ["spot-ring"], scene: "spot", label: "CARD: the arms-crossed ring (5 s), all three lines of the notes big beside it; Basil small, shy", render: (t) => shotSpotRing(t) + HUD(t) },
   { t0: MK("bells") + .9, kind: "INS", subj: ["easel-fix", "basil"], scene: "spot", label: "INSERT: 'air' struck through in red; 'The heart beats faster to pump more blood to the muscles.' in green under it; Basil shy at the side", away: 1,
-    render: (t) => spotBG(t, 1300) + TF(EZ.x, EZ.y, EZ.k, easelB521(t, { lit: [0, 0, 0], ...fixState(t) })) + stageCast("basil", 1760, 1080, 300, t, { flip: true, look: -3, poses: [[0, "oops"]], keepPose: true }) + HUD(t) },
+    render: (t) => spotBG(t, 1300) + TF(EZ.x, EZ.y, EZ.k, easelB521(t, { lit: [0, 0, 0], ...fixState(t) })) + stageCast("basil", 1740, 1080, 340, t, { flip: true, look: -3 - 2 * Math.sin(t * 1.2), poses: [[0, "oops"]], keepPose: true, jump: [[MK("strike") + .1, 10]] }) + HUD(t) },
   { t0: gapCut("n104", "n105"), kind: "CU", subj: ["basil"], scene: "spot", label: "CLOSE-UP: Basil shy (oops before and after his line; his talking painting while he speaks), the corrected line beside him",
     render: (t) => softGround("#1E4A3A", "#2E6A54", 471) + LAB(TF(1400, 740, .8, fixedCard())) + stageCast("basil", 640, 1430, 1150, t, { look: 2, poses: [[0, "oops"], [LA("n105") - .15, "sit"], [LB("n105") + .1, "oops"]] }) + say("n105", 900, 190, t, { maxW: 560 }) + HUD(t) },
   { t0: gapCut("n105", "n106"), kind: "MED", subj: ["pip", "momo", "basil", "easel"], scene: "spot", label: "MEDIUM: the easel, the MARK SENTENCE strip; Pip reads it (confident), Momo arms crossed, Basil shy",
@@ -106,14 +109,14 @@ function shotFlatSteep(t) { const r = clamp((t - MK("asteep") + .1) / .7);
   return softGround("#EFE8FA", "#FFFFFF", 511) + roundPanel(COL2[0], 540, 290, flat, "#D6EEFF", "fs521a") + roundPanel(COL2[1], 540, 290, hillP, "#D6EEFF", "fs521b")
     + TF(COL2[0], 915, .62, hbIcon521(t, { bpm: 75, w: 380 })) + TF(COL2[1], 915, .62, hbIcon521(t, { bpm: 135, w: 380 })) + LAB(redTrace(`M${COL2[1] - 205} 848 H${COL2[1] + 205} V982 H${COL2[1] - 205}Z`, r, 7))
     + chipA(t, SCN.answer.t0, COL2[0], 190, "FLAT GROUND", 42, "#fff", "#2E7A28") + chipA(t, MK("asteep") - .1, COL2[1], 190, "STEEP HILL", 42, "#fff", "#8A3A1E")
-    + chipA(t, MK("avig") - .1, 1560, 640, "MORE VIGOROUS", 42, P.sun) + chipA(t, MK("aneed") - .1, 760, 1036, "NEEDS MORE OXYGEN AND DIGESTED FOOD", 34, "#fff", "#7A1630"); }
+    + chipA(t, MK("avig") - .1, 1560, 640, "MORE VIGOROUS", 42, P.sun) + chipA(t, MK("aneed") - .1, 760, 996, "NEEDS MORE OXYGEN AND DIGESTED FOOD", 34, "#fff", "#7A1630"); }
 // 52: the hill pupil see-through on a sky ground: the heart glowing faster, the blood speeding to the leg muscles: PUMPS FASTER, MORE QUICKLY
-function shotClimbSee(t, o = {}) { const x = 1000, y = slopeY521(x) + 240;
+function shotClimbSee(t, o = {}) { const x = 900 + 46 * Math.max(0, t - gapCut("a102", "a103")), y = slopeY521(x) + 240;   /* fix 12 Dec (audit): he climbs along the slope */
   return `<rect width="1920" height="1080" fill="#DDF0FF"/><g transform="translate(0 240)">${slope521(t, { sky: "#DDF0FF" })}</g>` + TF(x, y + 4, 1, climbSee521(t, { k: 2.1, bpm: 135, flow: 1.6 }))
     + (o.bare ? "" : chipA(t, MK("aheart") - .1, 430, 420, "PUMPS FASTER", 52, P.sun) + chipA(t, MK("adel") - .1, 430, 560, "BLOOD DELIVERS MORE QUICKLY", 36, "#fff", "#B5162E")); }
 const SH_ANSWER = () => [
   { t0: SCN.answer.t0, kind: "INS", subj: ["cards-answer"], scene: "answer", label: "INSERT: the answer: card 2 (higher) lights up: THE ANSWER", away: 1,
-    render: (t) => bg("daystage") + stageQ(t, QTXT) + cards3(t, [480, 960, 1440], 600, .95, { glow: (n) => n === 2 && t >= MK("anumber") - .1 ? 1 : 0, stamp: (n) => n === 2 ? ["THE ANSWER", MK("a2") + .2] : null }) + HUD(t) },
+    render: (t) => bg("daystage") + stageQ(t, QTXT) + cards3(t, [480, 960, 1440], 600, .95, { glow: (n) => n === 2 && t >= MK("anumber") - .1 ? 1 : 0, stamp: (n) => n === 2 ? ["THE ANSWER", MK("a2") + .2] : null, kf: (n) => n === 2 && t >= MK("anumber") - .1 ? 1 + .03 * Math.sin(t * 4.5) : 1 + .012 * Math.sin(t * 2 + n) }) + HUD(t) },
   { t0: gapCut("a101", "a102"), kind: "INS", subj: ["flat-steep"], scene: "answer", label: "INSERT: side by side: FLAT GROUND | STEEP HILL, the heartbeat icon faster on the hill (red-traced): MORE VIGOROUS, NEEDS MORE OXYGEN AND DIGESTED FOOD", render: (t) => shotFlatSteep(t) + HUD(t) },
   { t0: gapCut("a102", "a103"), kind: "INS", subj: ["climb-see"], scene: "answer", label: "INSERT: the hill pupil outline: the heart glowing faster, red drops speeding to the legs: PUMPS FASTER, BLOOD DELIVERS MORE QUICKLY", render: (t) => shotClimbSee(t) + HUD(t) },
   { t0: gapCut("a103", "a104"), kind: "WIDE", subj: ["score", "basil"], scene: "answer", label: "WIDE: the score: YOU +1, Basil +1",

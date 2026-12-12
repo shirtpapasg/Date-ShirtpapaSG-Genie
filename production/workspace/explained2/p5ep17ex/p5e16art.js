@@ -131,14 +131,18 @@ function head516(t, o = {}) { let s = "";
   const sil = (pad, col) => `<path d="M-120 0 V-170 Q-210 -220 -220 -360 Q-226 -520 -80 -560 Q60 -590 140 -500 Q170 -460 172 -420 L230 -360 Q240 -344 222 -338 L176 -330 Q180 -300 170 -280 Q150 -250 110 -250 Q100 -200 90 -170 V0Z" fill="${col}" stroke="${col}" stroke-width="${pad * 2}" stroke-linejoin="round"/>`;
   s += sil(7, INK516) + sil(0, "url(#e516Skin)");
   s += `<ellipse cx="90" cy="-430" rx="12" ry="16" fill="${INK516}"/><ellipse cx="-60" cy="-360" rx="30" ry="44" fill="#CFE4F4" stroke="${INK516}" stroke-width="5"/>`;
-  // the airway: in at the nostril, back above the roof of the mouth (no mouth drawn), down the throat into the windpipe
-  const way = "M196 -340 Q150 -350 80 -360 Q10 -366 -30 -330 Q-50 -290 -40 -230 V0";
+  // the airway (fix 12 Dec, audit: the windpipe was at the back of the neck and the head had no mouth): in at the nostril, back above the roof
+  // of the mouth, down the throat, where the way from the mouth joins it, then the windpipe at the FRONT of the neck (the food pipe would be
+  // behind it, not drawn); a mouth on the face
+  const way = "M196 -340 Q150 -352 80 -358 Q20 -362 0 -326 Q-8 -290 10 -250 Q40 -215 48 -170 V0", mway = "M168 -301 Q100 -300 6 -292";
+  s += `<path d="${mway}" stroke="#E58A92" stroke-width="26" fill="none" stroke-linecap="round"/><path d="${mway}" stroke="#F8C9CC" stroke-width="13" fill="none" stroke-linecap="round"/>`;
   s += `<path d="${way}" stroke="#E58A92" stroke-width="34" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${way}" stroke="#F8C9CC" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
-  for (let y = -200; y < 0; y += 22) s += `<path d="M-56 ${y} Q-40 ${y + 7} -24 ${y}" stroke="#FFF3EE" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+  for (let y = -150; y < 0; y += 22) s += `<path d="M32 ${y} Q48 ${y + 7} 64 ${y}" stroke="#FFF3EE" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+  s += `<path d="M182 -304 Q166 -296 150 -303" stroke="${INK516}" stroke-width="7" fill="none" stroke-linecap="round"/>`;   // the mouth (lips closed)
   s += `<ellipse cx="214" cy="-342" rx="10" ry="7" fill="${INK516}"/>`;
   if (o.lit) s += `<g opacity="${n2(.5 + .3 * Math.sin(t * 5))}"><path d="${way}" stroke="${P.sun}" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="4 26" stroke-dashoffset="${n2((o.out ? 1 : -1) * t * 90)}"/></g>`;
   return s; }
-const WAY516 = [[-40, 0], [-40, -230], [-30, -330], [10, -366], [80, -360], [150, -350], [208, -340], [300, -330]];   // the way out (bottom -> the nostril -> outside)
+const WAY516 = [[48, 0], [48, -170], [10, -250], [0, -326], [20, -362], [80, -358], [150, -352], [208, -340], [300, -330]];   // the way out (bottom -> the nostril -> outside)
 
 /* ================================================================ the ride ================================================================ */
 const dust516 = (x, y, r = 10, ph = 0) => `<g transform="translate(${n2(x)} ${n2(y)}) rotate(${n2(ph * 57)})"><path d="M${n2(-r)} ${n2(-r * .2)} Q${n2(-r * .6)} ${n2(-r)} ${n2(r * .1)} ${n2(-r * .8)} Q${n2(r)} ${n2(-r * .6)} ${n2(r * .9)} ${n2(r * .2)} Q${n2(r * .5)} ${n2(r)} ${n2(-r * .3)} ${n2(r * .8)} Q${n2(-r)} ${n2(r * .5)} ${n2(-r)} ${n2(-r * .2)}Z" fill="#8C8C94" stroke="#5E5E68" stroke-width="${n2(r * .18)}"/><circle cx="${n2(-r * .25)}" cy="${n2(-r * .25)}" r="${n2(r * .22)}" fill="#B8B8C0"/></g>`;
@@ -177,7 +181,10 @@ function rideLung516(t, o = {}) { let s = `<rect width="1920" height="1080" fill
 const VES516 = { y: 760, h: 170, sx: 760, sy: 420, sr: 360 };
 function rideVessel516(t, o = {}) { const V = VES516; let s = `<rect width="1920" height="1080" fill="#5A1E3A"/><g opacity=".25">${[...Array(7)].map((_, i) => `<circle cx="${n2(1400 + 260 * Math.cos(i))}" cy="${n2(200 + 80 * i)}" r="${n2(70 + 40 * hash(i, 71))}" fill="#F29AAE"/>`).join("")}</g>`;
   // the air space (a clear round space with a thin pink wall)
-  s += `<circle cx="${V.sx}" cy="${V.sy}" r="${V.sr}" fill="url(#e516Space)" stroke="#E0708A" stroke-width="16"/>`;
+  // fix 12 Dec (audit): an air sac in a bunch of smaller ones (not a blank disc), all gently swelling and shrinking with the breathing
+  const brz = 1 + .03 * Math.sin(t * 2.1);
+  s += [[-.95, -.55, .42], [-1.05, .2, .36], [.9, -.75, .34], [.25, -1.0, .3], [-.5, -1.02, .3]].map(([dx, dy, k], i) => `<circle cx="${n2(V.sx + dx * V.sr)}" cy="${n2(V.sy + dy * V.sr)}" r="${n2(V.sr * k * (1 + .04 * Math.sin(t * 2.1 + i)))}" fill="url(#e516Space)" stroke="#E0708A" stroke-width="12"/>`).join("");
+  s += `<circle cx="${V.sx}" cy="${V.sy}" r="${n2(V.sr * brz)}" fill="url(#e516Space)" stroke="#E0708A" stroke-width="16"/>`;
   // the blood vessel along the bottom, touching the wall (always red), blood cells flowing to the right
   s += `<rect x="-20" y="${V.y}" width="1960" height="${V.h}" rx="${V.h / 2}" fill="url(#e516Blood)" stroke="#6E0A1C" stroke-width="10"/>`;
   for (let i = 0; i < 12; i++) { const x = ((i / 12 + t * .08) % 1) * 2100 - 90, y = V.y + V.h * (.3 + .4 * hash(i, 72)); s += `<ellipse cx="${n2(x)}" cy="${n2(y)}" rx="34" ry="22" fill="#E8364E" stroke="#8E1428" stroke-width="5"/><ellipse cx="${n2(x)}" cy="${n2(y)}" rx="14" ry="8" fill="#B81C34"/>`; }

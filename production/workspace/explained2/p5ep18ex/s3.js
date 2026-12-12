@@ -14,7 +14,7 @@
 // 28: three columns on a cream ground: PLANT (a leaf) | FISH (a goldfish) | YOU (the body outline); SIDE BY SIDE
 const COLX = [380, 960, 1500];
 function shotColumns(t, o = {}) { const s = softGround("#FFF6E4", "#FFFFFF", 281) + [1, 2].map((i) => `<path d="M${(COLX[i - 1] + COLX[i]) / 2} 150 V960" stroke="#E2CFA8" stroke-width="6" stroke-dasharray="4 18" stroke-linecap="round"/>`).join("")
-    + TF(COLX[0], 560, 1.3, leafPic518(1)) + TF(COLX[1], 560, .95, goldfish518(t, {})) + TF(COLX[2], 900, .62, resp516(t, {}));
+    + TF(COLX[0], 560, 1.3, leafPic518(1), 4 * Math.sin(t * 1.3)) + TF(COLX[1], 560 + 10 * Math.sin(t * 1.7), .95, goldfish518(t, {})) + TF(COLX[2], 900, .62, resp516(t, { air: 1 }));   /* fix 12 Dec (audit pattern D): all three keep moving */
   if (o.bare) return s;
   return s + chipA(t, MK("sside") - .1, 960, 100, "SIDE BY SIDE", 46, P.sun) + chipA(t, MK("splant") - .1, COLX[0], 960, "A PLANT", 50, "#fff", "#3E9A3A")
     + chipA(t, MK("sfish") - .1, COLX[1], 960, "A FISH", 50, "#fff", "#E8650F") + chipA(t, MK("syou") - .1, COLX[2], 960, "YOU", 50, "#fff", "#2F6FD6"); }
@@ -29,21 +29,23 @@ function shotParts(t, o = {}) { const s = softGround("#1E2A5A", "#2E3E7E", 291)
     + chipA(t, SCN.side.t0, PX[0], 290, "PLANT", 40, P.sun) + chipA(t, SCN.side.t0, PX[1], 290, "FISH", 40, P.sun) + chipA(t, SCN.side.t0, PX[2], 290, "YOU", 40, P.sun); }
 // 30: ALL THREE on a mint ground: each takes in oxygen (a green arrow in) and gives out carbon dioxide (a purple arrow out); words, no dots
 function shotAllThree(t) { const a = clamp((t - MK("soxy") + .2) / .5), b = clamp((t - MK("sco2") + .2) / .5);
-  return softGround("#DFF5EA", "#FFFFFF", 301) + TF(COLX[0], 600, .9, leafPic518(1)) + TF(COLX[1], 600, .62, goldfish518(t, {})) + TF(COLX[2], 820, .42, resp516(t, {}))
-    + COLX.map((x) => arrow518(x - 230, 360, x - 90, 470, OXC518, a, 30) + arrow518(x + 90, 470, x + 230, 360, COC518, b, 30)).join("")
+  return softGround("#DFF5EA", "#FFFFFF", 301) + TF(COLX[0], 600, .9, leafPic518(1), 4 * Math.sin(t * 1.3)) + TF(COLX[1], 600 + 8 * Math.sin(t * 1.7), .62, goldfish518(t, {})) + TF(COLX[2], 820, .42, resp516(t, { air: 1 }))
+    + COLX.map((x) => arrow518(x - 230, 360, x - 90, 470, OXC518, a, 30) + arrow518(x + 90, 470, x + 230, 360, COC518, b, 30) + flow518(x - 230, 360, x - 90, 470, t, a, 30) + flow518(x + 90, 470, x + 230, 360, t, b, 30)).join("")
     + chipA(t, MK("sall") - .1, 960, 170, "ALL THREE", 50, P.sun) + chipA(t, MK("soxy") - .1, 560, 930, "TAKE IN OXYGEN", 44, "#fff", OXC518)
     + chipA(t, MK("sco2") - .1, 1340, 930, "GIVE OUT CARBON DIOXIDE", 40, "#fff", COC518); }
 // 31 CU: Basil (dry; his talking painting on his line), the three parts small in a cream panel beside him (a deep plum ground)
 function shotBasilJob(t) { return softGround("#5A2A4A", "#7A4A6A", 311) + `<g filter="url(#drop)"><rect x="1060" y="420" width="760" height="420" rx="30" fill="#FFF8EA"/></g>`
-    + TF(1190, 620, .55, leafPic518(1)) + TF(1440, 620, .36, goldfish518(t, { cut: 1 })) + TF(1690, 760, .3, resp516(t, { lit: { lungs: 1 }, dim: .5 }))
+    + TF(1190, 620, .55, leafPic518(1), 4 * Math.sin(t * 1.3)) + TF(1440, 620, .36, goldfish518(t, { cut: 1 })) + TF(1690, 760, .3, resp516(t, { lit: { lungs: 1 }, dim: .5 }))
     + T(1190, 800, "LEAF", 30, INK518) + T(1440, 800, "GILLS", 30, INK518) + T(1690, 800, "LUNGS", 30, INK518)
     + stageCast("basil", 660, 1430, 1170, t, { look: 2, poses: [[0, "thinking"], [LA("s104") - .15, "sit"], [LB("s104") + .1, "arms_crossed"]] }) + say("s104", 1440, 220, t, { maxW: 560 })
     + chipA(t, MK("sjob") - .1, 1440, 940, "SAME JOB", 48, P.sun); }
 // 32: WATER | AIR: a goldfish in water (left, blue) and the body outline in the air (right, sky): OXYGEN FROM THE WATER | FROM THE AIR
 function shotWaterAir(t) { return `<rect width="960" height="1080" fill="url(#e518Deep)"/><rect x="960" width="960" height="1080" fill="#DDF1FF"/>` + streaks518(t, 120, 900, 1, 10, "#FFFFFF", 120)
     + `<path d="M960 0 V1080" stroke="#fff" stroke-width="12"/>` + `<rect x="0" y="960" width="960" height="120" fill="#D9B98E"/>`
-    + TF(480, 560, 1.15, goldfish518(t, {})) + arrow518(860, 300, 720, 500, OXC518, clamp((t - MK("swater") + .2) / .5), 30)
-    + TF(1440, 1000, .72, resp516(t, { air: clamp((t - MK("sair") + .2) / .8) })) + arrow518(1110, 330, 1390, 480, OXC518, clamp((t - MK("sair") + .2) / .5), 30)
+    /* fix 12 Dec (audit): the water ripples (light bands drift), the fish swims on the spot, the arrows flow */
+    + `<g opacity=".18">${[0, 1, 2, 3, 4].map((i) => `<path d="M-40 ${n2(200 + i * 160 + 14 * Math.sin(t * 1.1 + i))} Q240 ${n2(160 + i * 160 + 30 * Math.sin(t * 1.4 + i * 2))} 480 ${n2(200 + i * 160)} T955 ${n2(200 + i * 160 + 14 * Math.sin(t * 1.2 + i))}" stroke="#FFFFFF" stroke-width="14" fill="none"/>`).join("")}</g>`
+    + TF(480 + 14 * Math.sin(t * .9), 560 + 10 * Math.sin(t * 1.6), 1.15, goldfish518(t, {})) + arrow518(860, 300, 720, 500, OXC518, clamp((t - MK("swater") + .2) / .5), 30) + flow518(860, 300, 720, 500, t, clamp((t - MK("swater") + .2) / .5), 30)
+    + TF(1440, 1000, .72, resp516(t, { air: clamp((t - MK("sair") + .2) / .8) })) + arrow518(1110, 330, 1390, 480, OXC518, clamp((t - MK("sair") + .2) / .5), 30) + flow518(1110, 330, 1390, 480, t, clamp((t - MK("sair") + .2) / .5), 30)
     + chipA(t, SCN.side.t0, 480, 120, "WATER", 50, "#fff", "#2F5F88") + chipA(t, SCN.side.t0, 1380, 120, "AIR", 50, "#fff", "#2F6FD6")
     + chipA(t, MK("swater") - .1, 480, 900, "OXYGEN FROM THE WATER", 38, "#fff", OXC518) + chipA(t, MK("sair") - .1, 1440, 240, "OXYGEN FROM THE AIR", 38, "#fff", OXC518); }
 const SH_SIDE = () => [
@@ -86,11 +88,12 @@ const SH_SPOT = () => [
   { t0: SCN.spot.t0, kind: "INS", subj: ["easel", "basil"], scene: "spot", label: "INSERT (Basil the host): Basil beside his easel MY NOTES in the kitchen; line 1 lights as he reads",
     render: (t) => spotBG(t) + TF(1270, 1220, .62, easelB518(t, { lit: noteLit(t) })) + stageCast("basil", 540, 1350, 840, t, { look: 3, noreact: true, poses: [[0, "pointing"], [LA("n101") - .15, "sit"]] }) + say("n101", 700, 170, t, { maxW: 660, size: 40 }) + HUD(t) },
   { t0: gapCut("n101", "n102"), kind: "INS", subj: ["easel-lines", "basil"], scene: "spot", label: "INSERT: the easel close: line 2 lit (plants take in only carbon dioxide), then line 3 lit (we take in oxygen from the air through our lungs); Basil small at the side, reading",
-    render: (t) => spotBG(t, 600) + TF(860, 1450, .98, easelB518(t, { lit: noteLit(t) })) + stageCast("basil", 1720, 1092, 300, t, { flip: true, look: -3, poses: [[0, "sit"]] }) + say("n102", 880, 200, t, { maxW: 640, size: 40 }) + say("n102b", 880, 200, t, { maxW: 640, size: 40 }) + HUD(t) },
+    /* fix 12 Dec (audit pattern A): the whole board in frame (line 3 was below the frame); Basil bigger, leaning to each line, a hop on each, a pointer at the lit line */
+    render: (t) => spotBG(t, 600) + TF(840, 1250, .85, easelB518(t, { lit: noteLit(t), ptr: 1 })) + stageCast("basil", 1715, 1080, 450, t, { flip: true, look: -4 - 3 * Math.sin(t * 1.4), poses: [[0, "sit"]], jump: [[LA("n102") - .12, 12], [LA("n102b") - .12, 12]] }) + say("n102", 880, 200, t, { maxW: 640, size: 40 }) + say("n102b", 880, 200, t, { maxW: 640, size: 40 }) + HUD(t) },
   { t0: gapCut("n102b", "n103"), kind: "INS", subj: ["prompt"], scene: "spot", label: "INSERT: SPOT THE MISTAKE? CROSS YOUR ARMS! (the YOU arms crossed; the easel small behind)", away: 1, render: (t) => shotPrompt(t) + HUD(t) },
   { t0: LB("n103") + .2, kind: "CARD", subj: ["spot-ring"], scene: "spot", label: "CARD: the arms-crossed ring (5 s), all three lines of the notes big beside it; Basil small, shy", render: (t) => shotSpotRing(t) + HUD(t) },
   { t0: MK("bells") + .9, kind: "INS", subj: ["easel-fix", "basil"], scene: "spot", label: "INSERT: 'only carbon dioxide.' struck through in red; 'Plants also take in oxygen and give out carbon dioxide.' in green under it; Basil shy at the side", away: 1,
-    render: (t) => spotBG(t, 1300) + TF(900, 1180, .8, easelB518(t, { lit: [0, 0, 0], ...fixState(t) })) + stageCast("basil", 1760, 1080, 300, t, { flip: true, look: -3, poses: [[0, "oops"]], keepPose: true }) + HUD(t) },
+    render: (t) => spotBG(t, 1300) + TF(900, 1180, .8, easelB518(t, { lit: [0, 0, 0], ...fixState(t) })) + stageCast("basil", 1740, 1080, 340, t, { flip: true, look: -3 - 2 * Math.sin(t * 1.2), poses: [[0, "oops"]], keepPose: true, jump: [[MK("strike") + .1, 10]] }) + HUD(t) },
   { t0: gapCut("n104", "n105"), kind: "CU", subj: ["basil"], scene: "spot", label: "CLOSE-UP: Basil shy (oops before and after his line; his talking painting while he speaks), the corrected line beside him",
     render: (t) => softGround("#1E4A3A", "#2E6A54", 371) + LAB(TF(1480, 760, .66, fixedCard())) + stageCast("basil", 600, 1430, 1150, t, { look: 2, poses: [[0, "oops"], [LA("n105") - .15, "sit"], [LB("n105") + .1, "oops"]] }) + say("n105", 1160, 200, t, { maxW: 700 }) + HUD(t) },
   { t0: gapCut("n105", "n106"), kind: "MED", subj: ["pip", "basil", "momo", "easel"], scene: "spot", label: "MEDIUM: the easel, the MARK SENTENCE strip; Pip reads it (sure), Momo thinking, Basil shy",

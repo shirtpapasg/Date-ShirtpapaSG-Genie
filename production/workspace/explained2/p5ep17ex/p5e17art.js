@@ -5,7 +5,7 @@
 // 517 (EP5's lesson: a new name can clash with an older art file).
 //   BG.party517       the void deck (vdp4) dressed for a birthday party: bunting, a HAPPY BIRTHDAY! banner, a cake on the round table
 //   balloon517        a party balloon (origin its knot; r its radius; o.half: half blown up, smaller and pear-shaped; o.str: the string
-//                     length); balloonBunch517: a bunch tied to a weight (origin the weight), o.tag 0..1 the payoff's tag hung on it
+//                     length); balloonBunch517: a bunch HANGING from a party stand's hook (origin its foot; fix 12 Dec), o.tag 0..1 the payoff's tag hung on it
 //                     (EXHALED AIR · LESS OXYGEN · MORE CARBON DIOXIDE)
 //   heldBalloon517    Basil holds a balloon by its neck in the paws of his SITTING (talking) painting (lib.js o.held); o.grow 0..1
 //   pane517           a cool glass window pane on a stand (origin its feet's middle): o.fog 0..1 a fog patch (tiny water droplets),
@@ -32,7 +32,7 @@
 // (cloudy) after; the straw is only blown OUT through; never particles or molecules.
 window.XDEFSE4C = ((prev) => () => (prev ? prev() : "")
   + lg("e517Glass", [[0, "#DDF1FB", .85], [.5, "#F4FBFF", .6], [1, "#CFE8F6", .85]], 1, 1) + lg("e517Wood", [[0, "#C98A52"], [1, "#8A5A30"]])
-  + lg("e517Lime", [[0, "#F2FAFF", .55], [1, "#DDF0FA", .75]]) + lg("e517Milk", [[0, "#FFFFFF"], [1, "#E9ECEA"]]) + lg("e517TubeG", [[0, "#FFFFFF", .7], [.3, "#EAF6FF", .15], [.75, "#FFFFFF", .05], [1, "#FFFFFF", .55]], 1, 0)
+  + lg("e517Lime", [[0, "#F2FAFF", .16], [1, "#CDE8F7", .3]]) + lg("e517Milk", [[0, "#FFFFFF"], [1, "#E9ECEA"]]) + lg("e517TubeG", [[0, "#FFFFFF", .7], [.3, "#EAF6FF", .15], [.75, "#FFFFFF", .05], [1, "#FFFFFF", .55]], 1, 0)
   + rg("e517Fog", [[0, "#FFFFFF", .97], [.7, "#EEF3F6", .9], [1, "#FFFFFF", 0]]) + lg("e517Mirror", [[0, "#5E9CC6"], [.55, "#8CC0E2"], [1, "#4E88B4"]], 1, 1)
   + lg("e517City", [[0, "#8EC9F0"], [1, "#DDF2FF"]]) + lg("e517Train", [[0, "#E6ECF2"], [1, "#B8C4D0"]]) + lg("e517Bulb", [[0, "#E2574C"], [1, "#9E2A22"]], 1, 1))(window.XDEFSE4C);
 const INK517 = INK516, FAM517 = "Atkinson Hyperlegible";
@@ -54,17 +54,23 @@ function balloon517(t, r, col, o = {}) { const h = o.half ? r * 1.25 : r * 1.18,
   let s = "";
   if (o.str) s += `<path d="M0 0 q${n2(10 + sw)} ${n2(o.str * .35)} 0 ${n2(o.str * .65)} t${n2(-4 - sw * .5)} ${n2(o.str * .35)}" stroke="#7E7E88" stroke-width="${n2(Math.max(2.5, r * .03))}" fill="none"/>`;
   const b = `M0 ${n2(-r * .1)} C${n2(-w * 1.05)} ${n2(-r * .25)} ${n2(-w * 1.1)} ${n2(-h * 1.62)} 0 ${n2(-h * 1.65)} C${n2(w * 1.1)} ${n2(-h * 1.62)} ${n2(w * 1.05)} ${n2(-r * .25)} 0 ${n2(-r * .1)}Z`;
-  s += `<path d="${b}" fill="${col}" stroke="${INK517}" stroke-width="${n2(Math.max(3, r * .05))}" stroke-linejoin="round"/>`
-    + `<ellipse cx="${n2(-w * .38)}" cy="${n2(-h * 1.12)}" rx="${n2(w * .16)}" ry="${n2(h * .28)}" fill="#FFFFFF" opacity=".55" transform="rotate(18 ${n2(-w * .38)} ${n2(-h * 1.12)})"/>`
+  const body = `<path d="${b}" fill="${col}" stroke="${INK517}" stroke-width="${n2(Math.max(3, r * .05))}" stroke-linejoin="round"/>`
     + `<path d="M${n2(-r * .13)} ${n2(r * .05)} L0 ${n2(-r * .12)} L${n2(r * .13)} ${n2(r * .05)}Z" fill="${col}" stroke="${INK517}" stroke-width="${n2(Math.max(2.5, r * .04))}" stroke-linejoin="round"/>`;
+  // fix 12 Dec (audit): o.hang = the balloon HANGS from its knot (a mouth-blown balloon does not float: exhaled air is not lighter than room air)
+  if (o.hang) return s + `<g transform="scale(1 -1)">${body}</g><ellipse cx="${n2(-w * .38)}" cy="${n2(h * .62)}" rx="${n2(w * .16)}" ry="${n2(h * .26)}" fill="#FFFFFF" opacity=".55" transform="rotate(-18 ${n2(-w * .38)} ${n2(h * .62)})"/>`;
+  s += body + `<ellipse cx="${n2(-w * .38)}" cy="${n2(-h * 1.12)}" rx="${n2(w * .16)}" ry="${n2(h * .28)}" fill="#FFFFFF" opacity=".55" transform="rotate(18 ${n2(-w * .38)} ${n2(-h * 1.12)})"/>`;
   return s; }
-// a bunch of tied balloons on strings to a small weight (origin the weight's middle bottom); o.tag 0..1 hangs the payoff's tag on the strings
-function balloonBunch517(t, k = 1, o = {}) { const B = [[-150, -560, 0], [-40, -640, 1], [90, -600, 2], [180, -500, 3], [-210, -430, 4], [30, -470, 5]].slice(0, o.n || 6);
-  let s = `<rect x="-34" y="-40" width="68" height="40" rx="8" fill="#7E5A9E" stroke="${INK517}" stroke-width="5"/><path d="M-20 -40 Q0 -58 20 -40" stroke="#C9A2E0" stroke-width="5" fill="none"/>`;
-  for (const [x, y, c] of B) { const sx = x + 8 * Math.sin(t * 1.3 + c), sy = y + 6 * Math.sin(t * 1.7 + c * 2);
-    s += `<path d="M0 -40 Q${n2(sx * .3)} ${n2(sy * .5)} ${n2(sx)} ${n2(sy)}" stroke="#7E7E88" stroke-width="3" fill="none"/>` + TF(sx, sy, 1, balloon517(t, 82, BAL517[c])); }
+// a bunch of balloons (fix 12 Dec, audit: mouth-blown balloons do not float, exhaled air is not lighter than room air): the bunch HANGS by its
+// strings from the hook of a wooden party stand (origin the stand's foot, its hook at y -800); each balloon hangs from its knot and sways a
+// little like a pendulum; o.tag 0..1 hangs the payoff's tag on the pole; o.add 0..1 Basil's red balloon tied on (the payoff)
+function balloonBunch517(t, k = 1, o = {}) { const HK = [0, -800], B = [[-120, -640, 4], [-40, -700, 1], [70, -670, 2], [150, -590, 3], [-160, -550, 0], [40, -570, 5]].slice(0, o.n || 6);
+  let s = `<ellipse cx="0" cy="4" rx="110" ry="16" fill="${INK517}" opacity=".18"/><path d="M-80 0 H80" stroke="#7E4F27" stroke-width="22" stroke-linecap="round"/><rect x="-11" y="${HK[1] - 10}" width="22" height="${-HK[1] + 4}" rx="8" fill="url(#e517Wood)" stroke="#5A361C" stroke-width="4"/>`
+    + `<path d="M0 ${HK[1] - 4} q0 -34 30 -34 q30 0 30 30" stroke="#5E5E68" stroke-width="9" fill="none" stroke-linecap="round"/>`;
+  const H = [HK[0] + 58, HK[1] - 6], add = clamp(o.add || 0), all = add > .02 ? [...B, [-10, -530, 0, add]] : B;
+  for (const [x, y, c, a = 1] of all) { const an = .05 * Math.sin(t * 1.3 + c * 1.7), dx = x - H[0], dy = y - H[1], sx = H[0] + dx * Math.cos(an) - dy * Math.sin(an), sy = H[1] + dx * Math.sin(an) + dy * Math.cos(an);
+    s += `<path d="M${H[0]} ${H[1]} Q${n2((H[0] + sx) / 2 + 6 * Math.sin(t * 1.1 + c))} ${n2((H[1] + sy) / 2)} ${n2(sx)} ${n2(sy)}" stroke="#7E7E88" stroke-width="3" fill="none"/>` + TF(sx, sy, a < 1 ? spring(a * .45, 0, .45) : 1, balloon517(t, 82, BAL517[c], { hang: 1 }), n2(an * 57)); }
   if (o.tag > .02) { const a = clamp(o.tag * 2), sc = lerp(1.5, 1, eo(clamp(o.tag * 1.4)));
-    s += OP(a, TF(0, -190, sc, `<path d="M0 -60 V-20" stroke="#7E7E88" stroke-width="4"/><g transform="rotate(${n2(3 * Math.sin(t * 1.5))})"><g filter="url(#dropS)"><path d="M-170 -20 H150 L180 40 L150 100 H-170Z" fill="#FFFDF6" stroke="${INK517}" stroke-width="6" stroke-linejoin="round"/></g><circle cx="140" cy="40" r="10" fill="none" stroke="${INK517}" stroke-width="4"/>`
+    s += OP(a, TF(-20, -260, sc, `<path d="M20 -40 V-20" stroke="#7E7E88" stroke-width="4"/><g transform="rotate(${n2(3 * Math.sin(t * 1.5))})"><g filter="url(#dropS)"><path d="M-170 -20 H150 L180 40 L150 100 H-170Z" fill="#FFFDF6" stroke="${INK517}" stroke-width="6" stroke-linejoin="round"/></g><circle cx="140" cy="40" r="10" fill="none" stroke="${INK517}" stroke-width="4"/>`
       + T(-14, 22, "EXHALED AIR", 36, INK517) + T(-14, 58, "LESS OXYGEN", 28, GAS517.o) + T(-14, 90, "MORE CARBON DIOXIDE", 22, GAS517.c) + `</g>`)); }
   return TF(0, 0, k, s); }
 // Basil's SITTING (talking) painting: both paws meet in front of his tummy (sprite px about 486, 520): he holds a balloon by its neck there;
@@ -76,7 +82,7 @@ function heldBalloon517(o = {}) { return (name, t) => { if (!/^basil_sit_/.test(
 /* ================================================================ the cool window pane on a stand ================================================================ */
 // origin = its feet's middle; 560 wide, the glass from y -880 to -260; o.fog 0..1 a fog patch on it; o.smile 0..1 Pip's finger smiley in it
 function fogPatch517(t, cx, cy, rx, ry, a, seed = 1) { if (a <= .02) return ""; let s = `<ellipse cx="${n2(cx)}" cy="${n2(cy)}" rx="${n2(rx)}" ry="${n2(ry)}" fill="url(#e517Fog)" opacity="${n2(a)}"/>`;
-  for (let i = 0; i < 110; i++) { const an = hash(i, seed) * Math.PI * 2, rr = Math.sqrt(hash(i, seed + 1)) * .85; s += `<circle cx="${n2(cx + Math.cos(an) * rx * rr)}" cy="${n2(cy + Math.sin(an) * ry * rr)}" r="${n2(2.5 + 3 * hash(i, seed + 2))}" fill="#FFFFFF" stroke="#7FA4BE" stroke-width="1.2" opacity="${n2(.95 * a)}"/>`; }
+  for (let i = 0; i < 110; i++) { const an = hash(i, seed) * Math.PI * 2, rr = Math.sqrt(hash(i, seed + 1)) * .85; s += `<circle cx="${n2(cx + Math.cos(an) * rx * rr)}" cy="${n2(cy + Math.sin(an) * ry * rr)}" r="${n2(2.5 + 3 * hash(i, seed + 2))}" fill="#FFFFFF" stroke="#7FA4BE" stroke-width="1.2" opacity="${n2(a * (.7 + .25 * Math.sin(t * 2.2 + i * 1.3)))}"/>`; }
   return s; }
 function pane517(t, o = {}) { const fog = clamp(o.fog || 0); let s = `<ellipse cx="0" cy="6" rx="300" ry="22" fill="${INK517}" opacity=".18"/>`;
   s += `<path d="M-180 0 L-150 -240 M180 0 L150 -240" stroke="#7E4F27" stroke-width="22" stroke-linecap="round"/><rect x="-230" y="-14" width="160" height="22" rx="8" fill="#8A5A30"/><rect x="70" y="-14" width="160" height="22" rx="8" fill="#8A5A30"/>`;
@@ -131,7 +137,7 @@ const badge517 = (txt, col, icon = "!") => { const w = tw(txt, 38, 700) + 130; r
 function mirror517(t, r = 200, o = {}) { const fog = clamp(o.fog || 0), fd = clamp(o.fade || 0), id = id517("mr");
   let s = `<rect x="-34" y="${r * .9}" width="68" height="${r * 1.3}" rx="24" fill="url(#e517Wood)" stroke="#5A361C" stroke-width="6"/><circle r="${r + 26}" fill="url(#e517Wood)" stroke="#5A361C" stroke-width="7"/>`;
   s += `<clipPath id="${id}"><circle r="${r}"/></clipPath><g clip-path="url(#${id})"><rect x="${-r}" y="${-r}" width="${2 * r}" height="${2 * r}" fill="url(#e517Mirror)"/><path d="M${-r * .7} ${-r * .2} L${-r * .2} ${-r * .7} M${-r * .55} ${r * .1} L${r * .1} ${-r * .55}" stroke="#FFFFFF" stroke-width="${n2(r * .08)}" stroke-linecap="round" opacity=".7"/>`;
-  const fr = r * (1.05 - .75 * fd);   // the fog clears from the edges inwards
+  const fr = r * (1.05 - .75 * fd) * (1 + .035 * Math.sin(t * 1.6));   // the fog clears from the edges inwards
   s += fogPatch517(t, 0, 0, fr, fr, fog * (1 - .3 * fd), 11) + `</g><circle r="${r}" fill="none" stroke="#5A361C" stroke-width="5"/>`;
   return s; }
 // a cool MRT train window (screen units, the frame filling the shot): the window's rounded frame, the city outside soft, a fog patch (o.fog)
@@ -148,10 +154,12 @@ function mrt517(t, o = {}) { let s = `<rect width="1920" height="1080" fill="url
 // origin = the grid's top-left; c the cell size; kind "in" | "out" (AB 4.2B: in 78 N, 21 O, 1 other (carbon dioxide about 0.04: a sliver in
 // the last square); out 78 N, 16 O, 4 carbon dioxide (about 4.4), 2 other); o.u 0..1 fills in reading order; o.hl "n"|"o"|"c" dims the rest
 const GRIDN517 = { in: [78, 21, 0, 1], out: [78, 16, 4, 2] };
-function gridIO517(t, c, kind, o = {}) { const [nN, nO, nC] = GRIDN517[kind], g = c * .14, u = clamp(o.u === undefined ? 1 : o.u), show = Math.round(100 * u), hl = o.hl;
+function gridIO517(t, c, kind, o = {}) { const [nN, nO, nC] = GRIDN517[kind], g = c * .14, u = clamp(o.u === undefined ? 1 : o.u), show = Math.round(100 * u), hl = o.hl, mo = o.morph === undefined ? 1 : clamp(o.morph);
   let s = `<rect x="-14" y="-14" width="${10 * c + 28}" height="${10 * c + 28}" rx="16" fill="#FFFDF6" stroke="${INK517}" stroke-width="6"/>`;
   for (let i = 0; i < 100; i++) { const x = (i % 10) * c, y = Math.floor(i / 10) * c, k = i < nN ? "n" : i < nN + nO ? "o" : i < nN + nO + nC ? "c" : "r", col = i < show ? GAS517[k] : "#EEE9DD", dim = hl && k !== hl && i < show ? .3 : 1;
-    s += `<rect x="${n2(x + g / 2)}" y="${n2(y + g / 2)}" width="${n2(c - g)}" height="${n2(c - g)}" rx="${n2(c * .14)}" fill="${col}" opacity="${dim}"/>`; }
+    let cl = col, sc = 1; if (kind === "out" && i >= nN + nO && i < nN + 21 && i < show) { const f = mo * 5 - (i - nN - nO); if (f < 1) cl = GAS517.o; if (f > 0 && f < 1.4) sc = 1 + .35 * Math.sin(Math.PI * clamp(f / 1.4)); }   // the morph: oxygen -> carbon dioxide
+    if (o.pulse && i < show && (cl === GAS517[o.pulse])) sc *= 1 + .07 * Math.max(0, Math.sin(t * 4 - i * .45));
+    const cw = (c - g) * sc; s += `<rect x="${n2(x + c / 2 - cw / 2)}" y="${n2(y + c / 2 - cw / 2)}" width="${n2(cw)}" height="${n2(cw)}" rx="${n2(c * .14)}" fill="${cl}" opacity="${dim}"/>`; }
   if (kind === "in" && show >= 100) s += `<rect x="${n2(9 * c + g / 2)}" y="${n2(9 * c + g / 2)}" width="${n2(Math.max(4, c * .08))}" height="${n2(c - g)}" fill="${GAS517.c}" opacity="${hl && hl !== "c" ? .3 : 1}"/>`;   // about 0.04: a sliver
   return s; }
 
@@ -169,6 +177,8 @@ function cardPic517(t, n) { const bgc = ["#FFF0F4", "#E6F1FB", "#E8F8EF", "#F3EC
 /* ================================================================ Momo's MY NOTES easel ================================================================ */
 const NTS517 = 46, NX517 = -650;
 function easelM517(t, o = {}) { const lit = o.lit || [0, 0, 0], st = clamp(o.strike || 0), fx = clamp(o.fix || 0); let s = "";
+  // fix 12 Dec (audit): o.ptr = a yellow pointer arrow bobbing beside the line being read (lit), so the board never sits still while it is read
+  const ptr = (y) => `<g transform="translate(${n2(-790 + 14 * Math.sin(t * 7))} ${y})"><path d="M-70 -20 H-10 V-40 L30 0 L-10 40 V20 H-70Z" fill="${P.sun}" stroke="${INK517}" stroke-width="6" stroke-linejoin="round"/></g>`;
   const row = (x, y, txt, col = INK517, z = NTS517) => `<text x="${n2(x)}" y="${y}" font-family="${FAM517}" font-weight="700" font-size="${z}" fill="${col}" xml:space="preserve">${esc(txt)}</text>`;
   const num = (n, y) => `<circle cx="-694" cy="${y}" r="26" fill="#C2410C"/>` + T(-694, y + 13, String(n), 36, "#fff");
   const g = fx > .02 ? 70 : 0;
@@ -193,6 +203,7 @@ function easelM517(t, o = {}) { const lit = o.lit || [0, 0, 0], st = clamp(o.str
   s += `<g transform="translate(${bx} ${y2 + 128}) scale(.2)">${tube517(t, { milk: 1 })}</g>`;
   const nb = (x, hh, lab) => `<rect x="${x - 22}" y="${n2(50 - hh)}" width="44" height="${n2(hh)}" rx="6" fill="${GAS517.n}"/>` + T(x, 82, lab, 22, INK517);
   s += `<g transform="translate(${bx} ${y3 + 40})"><path d="M-70 50 H70" stroke="${INK517}" stroke-width="4"/>` + nb(-34, 96, "IN") + OP(1 - sw, nb(34, 56, "OUT")) + OP(sw, nb(34, 96, "OUT")) + `</g>`;
+  if (o.ptr) [y1 + 46, y2 + 44, y3 + 44].forEach((y, i) => { if (lit[i] > .5) s += ptr(y); });
   const H = 650 + g;
   return `<ellipse cx="0" cy="2" rx="500" ry="18" fill="${INK517}" opacity=".22"/><path d="M-300 -800 L-470 0 M300 -800 L470 0 M0 -820 L0 -60" stroke="#8A5A36" stroke-width="22" stroke-linecap="round"/><rect x="-500" y="-176" width="1000" height="26" rx="10" fill="#A9703C" stroke="#7E4F27" stroke-width="4"/>`
     + `<g filter="url(#drop)"><rect x="-760" y="-930" width="1520" height="${H}" rx="18" fill="#FFFDF6"/></g><rect x="-760" y="-930" width="1520" height="96" rx="18" fill="#FFE3C9"/><circle cx="-700" cy="-916" r="12" fill="#C9D2DC" stroke="#8E9AA8" stroke-width="4"/><circle cx="700" cy="-916" r="12" fill="#C9D2DC" stroke="#8E9AA8" stroke-width="4"/>`

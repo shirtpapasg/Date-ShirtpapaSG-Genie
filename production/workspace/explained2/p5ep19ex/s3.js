@@ -26,9 +26,9 @@ function shotLoads(t) { const a = clamp((t - MK("smoreo") + .2) / .5), b = clamp
     + chipA(t, SCN.side.t0, COL2[0], 200, "FROM THE LUNGS", 40, P.sun) + chipA(t, SCN.side.t0, COL2[1], 200, "FROM THE BODY", 40, P.sun)
     + chipA(t, MK("smoreo") - .1, COL2[0], 950, "MORE OXYGEN", 46, "#fff", OXC519) + chipA(t, MK("smorec") - .1, COL2[1], 950, "MORE CARBON DIOXIDE", 42, "#fff", COC519); }
 // 31: the two drops big on a mint ground, each with both gases riding; red rings traced round both: BOTH GASES, DIFFERENT AMOUNTS, BOTH RED!
-function shotBothRed(t) { const r = clamp((t - MK("sred") + .1) / .6);
-  return softGround("#DFF5EA", "#FFFFFF", 311) + TF(COL2[0] + 60, 600, 1, drop519(t, 190, {})) + TF(COL2[1] + 60, 600, 1, drop519(t, 190, { dark: 1 }))
-    + riders519([["OXYGEN", 1], ["CARBON DIOXIDE", 1]], COL2[0], 790, 30, 10) + riders519([["OXYGEN", 1], ["CARBON DIOXIDE", 1]], COL2[1], 790, 30, 10)
+function shotBothRed(t) { const r = clamp((t - MK("sred") + .1) / .6), bob = (k) => 12 * Math.sin(t * 2.2 + k), pz = (k) => 1 + .05 * Math.max(0, Math.sin(t * 3 + k));   /* fix 12 Dec: the drops bob, the riders pulse */
+  return softGround("#DFF5EA", "#FFFFFF", 311) + TF(COL2[0] + 60, 600 + bob(0), 1, drop519(t, 190, {})) + TF(COL2[1] + 60, 600 + bob(2), 1, drop519(t, 190, { dark: 1 }))
+    + TF(COL2[0], 790 + bob(.6), pz(0), riders519([["OXYGEN", 1], ["CARBON DIOXIDE", 1]], 0, 0, 30, 10)) + TF(COL2[1], 790 + bob(2.6), pz(1.5), riders519([["OXYGEN", 1], ["CARBON DIOXIDE", 1]], 0, 0, 30, 10))
     + LAB(redTrace(`M${COL2[0] - 240} 600 a300 220 0 1 0 600 0 a300 220 0 1 0 -600 0`, r, 8) + redTrace(`M${COL2[1] - 240} 600 a300 220 0 1 0 600 0 a300 220 0 1 0 -600 0`, clamp((t - MK("sred") - .2) / .6), 8))
     + chipA(t, MK("sboth") - .1, 760, 120, "BOTH GASES", 48, P.sun) + chipA(t, MK("samounts") - .1, 760, 220, "DIFFERENT AMOUNTS", 42, "#fff", "#2F5F88")
     + chipA(t, MK("sred") - .1, 760, 970, "BOTH RED!", 52, "#fff", RED519)
@@ -77,11 +77,11 @@ const SH_SPOT = () => [
   { t0: SCN.spot.t0, kind: "INS", subj: ["easel", "pip"], scene: "spot", label: "INSERT (Pip the host): Pip beside his easel MY NOTES on the school field; line 1 lights as he reads",
     render: (t) => spotBG(t) + TF(1270, 1220, .62, easelP519(t, { lit: noteLit(t) })) + stageCast("pip", 540, 1350, 820, t, { look: 3, noreact: true, poses: [[0, "pointing"], [LA("n101") - .15, "sit"]] }) + say("n101", 700, 170, t, { maxW: 660, size: 40 }) + HUD(t) },
   { t0: gapCut("n101", "n102"), kind: "INS", subj: ["easel-lines", "pip"], scene: "spot", label: "INSERT: the easel close: line 2 lit (the heart, blood vessels and blood make up the circulatory system), then line 3 lit (blood flows from the lungs to the heart); Pip small at the side, reading",
-    render: (t) => spotBG(t, 600) + TF(860, 1450, .98, easelP519(t, { lit: noteLit(t) })) + stageCast("pip", 1720, 1092, 290, t, { flip: true, look: -3, poses: [[0, "sit"]] }) + say("n102", 880, 200, t, { maxW: 640, size: 40 }) + say("n102b", 880, 200, t, { maxW: 640, size: 40 }) + HUD(t) },
+    render: (t) => spotBG(t, 600) + TF(840, 1250, .85, easelP519(t, { lit: noteLit(t), ptr: 1 })) + stageCast("pip", 1715, 1080, 430, t, { flip: true, look: -4 - 3 * Math.sin(t * 1.4), poses: [[0, "sit"]], jump: [[LA("n102") - .12, 12], [LA("n102b") - .12, 12]] }) + say("n102", 880, 200, t, { maxW: 640, size: 40 }) + say("n102b", 880, 200, t, { maxW: 640, size: 40 }) + HUD(t) },
   { t0: gapCut("n102b", "n103"), kind: "INS", subj: ["prompt"], scene: "spot", label: "INSERT: SPOT THE MISTAKE? CROSS YOUR ARMS! (the YOU arms crossed; the easel small behind)", away: 1, render: (t) => shotPrompt(t) + HUD(t) },
   { t0: LB("n103") + .2, kind: "CARD", subj: ["spot-ring"], scene: "spot", label: "CARD: the arms-crossed ring (5 s), all three lines of the notes big beside it; Pip small, shy", render: (t) => shotSpotRing(t) + HUD(t) },
   { t0: MK("bells") + .9, kind: "INS", subj: ["easel-fix", "pip"], scene: "spot", label: "INSERT: 'lungs pump' struck through in red; 'The heart pumps blood around the body.' in green under it; Pip shy at the side", away: 1,
-    render: (t) => spotBG(t, 1300) + TF(900, 1180, .8, easelP519(t, { lit: [0, 0, 0], ...fixState(t) })) + stageCast("pip", 1760, 1080, 290, t, { flip: true, look: -3, poses: [[0, "oops"]], keepPose: true }) + HUD(t) },
+    render: (t) => spotBG(t, 1300) + TF(900, 1180, .8, easelP519(t, { lit: [0, 0, 0], ...fixState(t) })) + stageCast("pip", 1740, 1080, 330, t, { flip: true, look: -3 - 2 * Math.sin(t * 1.2), poses: [[0, "oops"]], keepPose: true, jump: [[MK("strike") + .1, 10]] }) + HUD(t) },
   { t0: gapCut("n104", "n105"), kind: "CU", subj: ["pip"], scene: "spot", label: "CLOSE-UP: Pip shy (oops before and after his line; his talking painting while he speaks), the corrected line beside him",
     render: (t) => softGround("#1E4A3A", "#2E6A54", 371) + LAB(TF(1480, 760, .66, fixedCard())) + stageCast("pip", 600, 1430, 1150, t, { look: 2, poses: [[0, "oops"], [LA("n105") - .15, "sit"], [LB("n105") + .1, "oops"]] }) + say("n105", 1160, 200, t, { maxW: 700 }) + HUD(t) },
   { t0: gapCut("n105", "n106"), kind: "MED", subj: ["momo", "pip", "basil", "easel"], scene: "spot", label: "MEDIUM: the easel, the MARK SENTENCE strip; Momo reads it (sure), Basil thinking, Pip shy",
@@ -93,9 +93,23 @@ const SH_SPOT = () => [
       + coin(t, MK("coin1") - .05, 1160, 360, "+1", "arms crossed") + HUD(t) },
 ];
 /* ---------------------------------------------------------------- the answer ---------------------------------------------------------------- */
+// fix 12 Dec: the muscle drawn in a leg (it was a plain pink bar): a leg lying across the top (hip at the left, the foot up at the right), the
+// thigh and calf muscles inside it (fibres, a slow working squeeze), a blood vessel along the leg with small red drops flowing into the muscle
+function legMuscle519(t) { const leg = (st, f) => `<g ${st}><path d="M170 186 Q480 150 800 214 Q850 300 800 384 Q480 424 170 404Z" ${f}/><path d="M790 222 Q1000 246 1226 266 L1240 362 Q1000 384 790 378Z" ${f}/><path d="M1212 264 Q1250 252 1268 214 Q1274 182 1296 178 Q1316 170 1326 184 Q1346 180 1350 198 Q1368 204 1362 228 L1350 300 Q1336 372 1262 374 Q1236 372 1226 362Z" ${f}/></g>`;
+  let s = `<g filter="url(#drop)">` + leg("", `fill="${INK519}" stroke="${INK519}" stroke-width="16" stroke-linejoin="round"`) + `</g>` + leg("", `fill="url(#e519Skin)"`);
+  s += `<path d="M1300 190 q8 12 4 26 M1326 190 q8 12 2 28 M824 256 Q850 300 824 350" stroke="${INK519}" stroke-width="5" fill="none" stroke-linecap="round" opacity=".55"/>`;
+  const sq = 1 + .04 * Math.sin(t * 2.4), mus = (cx, cy, rx, ry, k) => { const d = `M${cx - rx} ${cy} Q${cx} ${n2(cy - 2 * ry * sq)} ${cx + rx} ${cy} Q${cx} ${n2(cy + 2 * ry * sq)} ${cx - rx} ${cy}Z`, id = "lm519" + k;
+    let f = ""; for (let i = -3; i <= 3; i++) f += `<path d="M${cx - rx + 20} ${cy + i * 9} Q${cx} ${n2(cy + i * 2.4 * ry * sq / 3)} ${cx + rx - 20} ${cy + i * 9}" stroke="#F3A0AC" stroke-width="4" fill="none" opacity=".75"/>`;
+    return `<clipPath id="${id}"><path d="${d}"/></clipPath><path d="${d}" fill="url(#e519Muscle)" stroke="#7A1E30" stroke-width="7"/><g clip-path="url(#${id})">${f}</g>`; };
+  s += mus(500, 290, 270, 62, "a") + mus(1010, 316, 190, 34, "b");
+  // the blood vessel along the leg, small branches into the muscles; drops flow along it and into the thigh muscle
+  const V = [[170, 372], [480, 382], [800, 362], [1220, 344]];
+  s += `<path d="${pl519(V)}" stroke="${RED519}" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` + [[360, 378, 380, 334], [520, 380, 530, 340], [660, 374, 640, 336], [940, 358, 960, 334], [1080, 352, 1090, 330]].map(([a, b, c, d]) => `<path d="M${a} ${b} Q${a + 4} ${(b + d) / 2} ${c} ${d}" stroke="#C2283E" stroke-width="5" fill="none" stroke-linecap="round"/>`).join("");
+  for (let i = 0; i < 5; i++) { const u = (i / 5 + t * .22) % 1, [x, y] = along515(V, u); s += OP(Math.min(1, u * 8, (1 - u) * 8), TF(x, y, 1, drop519(t, 13, {}))); }
+  return s; }
 // 42: a drop at a muscle (a sky-blue ground, the muscle a panel): OXYGEN, DIGESTED FOOD and WATER go in (arrows up), CARBON DIOXIDE is carried away
 function shotDeliver(t) { const u = clamp((t - LA("a102") + .2) / .8), hop = (d) => -290 * eo(clamp((t - LA("a102") - d) / .8));
-  return softGround("#EAF4FF", "#FFFFFF", 421) + `<g filter="url(#drop)"><rect x="160" y="150" width="1200" height="260" rx="40" fill="url(#e519Muscle)" stroke="#7A1E30" stroke-width="8"/></g>` + T(760, 222, "A MUSCLE", 46, "#fff", { ls: 4, x: `stroke="#7A1E30" stroke-width="10" paint-order="stroke"` })
+  return softGround("#EAF4FF", "#FFFFFF", 421) + legMuscle519(t) + T(1030, 196, "A MUSCLE", 46, "#fff", { ls: 4, x: `stroke="#7A1E30" stroke-width="10" paint-order="stroke"` }) + `<path d="M860 206 Q760 214 700 262" stroke="#7A1E30" stroke-width="6" fill="none" stroke-linecap="round"/>`
     + TF(780, 760, 1, drop519(t, 200, {})) + riders519([["OXYGEN", 1, hop(0)], ["DIGESTED FOOD", 1, hop(.3)], ["WATER", 1, hop(.6)]], 760, 640, 32, 14)
     + arrow519(1180, 700, 1520, 700, COC519, u, 30) + OP(u, TF(1560 + 120 * u, 780, 1, tag519("CARBON DIOXIDE", 32)))
     + chipA(t, MK("aaway") - .1, 1560, 900, "CARRIED AWAY", 40, P.sun); }
@@ -122,7 +136,7 @@ const SH_ANSWER = () => [
    held in his talking painting (the sit paintings), so his mouth moves while he holds them. */
 function shotPayWide(t) { const a = MK("yta");
   return bg("field519") + TF(820, FIELD519.sy + 4, .8, sandwich519(t, 1, { bite: .35 }))
-    + stageCast("basil", 560, SY19, 380, t, { poses: [[0, "sit"]], noreact: true, held: heldBottle519({ tilt: (tt) => clamp((tt - a - .2) / .4) * 30, level: (tt) => .85 - .3 * clamp((tt - a - .4) / 1.2) }), look: 3, achieved: true })
+    + stageCast("basil", 560, SY19, 380, t, { poses: [[0, "sit"]], noreact: true, held: heldBottle519({ tilt: (tt) => eo(clamp((tt - a - .1) / .45)),   /* fix 12 Dec: tilt is 0..1 (it was 0..30, which threw the bottle off the screen) */ level: (tt) => .85 - .3 * clamp((tt - a - .4) / 1.2) }), look: 3, achieved: true })
     + stageCast("pip", 1480, 1040, 330, t, { flip: true, look: -3, achieved: true, poses: [[0, "surprised"], [a + .8, "cheer"]] }) + stageCast("momo", 1760, 1050, 350, t, { flip: true, look: -3, poses: [[0, "thinking"]] })
     + sfxWord(t, a + .3, 1000, 330, "GLUG!", { size: 64, d: 1.2, rot: -6 }) + LOGO(t); }
 // the MEDIUM: Basil close at the bench with his sandwich, the bottle beside him, happy

@@ -80,7 +80,7 @@ function x2fixCard(t, n, o = {}) { const col = CARDC[n - 1], [l1, l2] = FIXLAB3[
   if (o.glow) s = `<rect x="-252" y="-272" width="504" height="544" rx="44" fill="none" stroke="${P.sun}" stroke-width="${n2(14 * o.glow)}" opacity="${n2(Math.min(1, o.glow))}"/>` + s;
   if (o.stamp && t >= o.stamp[1]) s += TF(0, -70, lerp(2, 1, eo((t - o.stamp[1]) / .15)), `<g transform="rotate(-12)"><rect x="-190" y="-50" width="380" height="100" rx="18" fill="${P.leaf}" stroke="#fff" stroke-width="8"/>${T(0, 22, o.stamp[0], 60, "#fff")}</g>`);
   return s; }
-const cards3 = (t, xs, y, k, o = {}) => [1, 2, 3].map((n) => TF(xs[n - 1], y, k, x2fixCard(t, n, { glow: o.glow ? o.glow(n) : 0, stamp: o.stamp ? o.stamp(n) : null }))).join("");
+const cards3 = (t, xs, y, k, o = {}) => [1, 2, 3].map((n) => TF(xs[n - 1], y, k * (o.kf ? o.kf(n) : 1), x2fixCard(t, n, { glow: o.glow ? o.glow(n) : 0, stamp: o.stamp ? o.stamp(n) : null }))).join("");
 const stageQ = (t, txt) => { const z = Math.min(50, 50 * 800 / tw(txt, 50, 700)); return DHUD(T(tw(txt, 50, 700) > 800 ? 870 : 960, 70, txt, z, "#fff", { ls: 2, x: `stroke="${P.ink}" stroke-width="10" stroke-linejoin="round" paint-order="stroke"` })); };   /* the long question shrinks to 1000 px, centred between the logo and the score bar */
 const QTXT = "On the hill, what happens to the heart rate?";
 // 7 INSERT: a pupil in PE attire walks along a flat path, then up a steep hill path (side on): FLAT GROUND, STEEP HILL
@@ -89,8 +89,8 @@ function shotWalk(t) { const u = clamp((t - SH_WALK - .2) / 5.4), [x, y] = walkA
   return slope521(t, { sky: "#D6EEFF" }) + TF(x, y + 2, 1.35, pupil521(t, climb ? "climb" : "walk", { k: 1, speed: climb ? 5 : 6.5 }))
     + chipA(t, MK("lflat") - .1, 380, 980, "FLAT GROUND", 48, "#fff", "#2E7A28") + chipA(t, MK("lsteep") - .1, 1250, 330, "STEEP HILL", 52, P.sun); }
 // 8 INSERT: the pupil climbing the hill (close, side on) and a heartbeat icon: HEART RATE? (the question on screen)
-function shotHillQ(t) { const x = 1120, y = slopeY521(x);
-  return slope521(t, { sky: "#EFE8FA" }) + TF(x, y + 2, 1.9, pupil521(t, "climb", { speed: 4 }))
+function shotHillQ(t) { const x = 1120, y = slopeY521(x), d = 46 * Math.max(0, t - gapCut("l102", "l103")), up = slopeY521(x) - slopeY521(x + d);   /* fix 12 Dec (audit): the hill scrolls past him as he climbs (no walking on the spot) */
+  return `<rect width="1920" height="1080" fill="#EFE8FA"/><g transform="translate(${n2(-d)} ${n2(up)})">${slope521(t, { sky: "#EFE8FA" })}</g>` + TF(x, y + 2, 1.9, pupil521(t, "climb", { speed: 4 }))
     + TF(560, 420, 1, hbIcon521(t, { bpm: 90, w: 400 })) + chipA(t, LA("l103") + .3, 560, 580, "HEART RATE?", 56, P.sun); }
 const SH_PICK = () => { SH_WALK = gapCut("l101", "l102"); return [
   /* 6 WIDE (the pick opens on its wide): the trio on the game stage; the score bar appears */

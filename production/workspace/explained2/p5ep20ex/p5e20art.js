@@ -146,15 +146,17 @@ function twigCut520(t, r = 300, o = {}) { const sw = 4 * Math.sin(t * 1.1); let 
 /* ================================================================ the wrist ================================================================ */
 // origin = the wrist's middle; the forearm from the left, the hand to the right, palm up (neutral EP19 skin); one blood vessel under the
 // skin along the inside of the wrist (red, lit by o.lit 0..1 with a glow; blood flowing along it: chevrons)
-const WVES520 = [[-760, 30], [-420, 18], [-120, 6], [60, 0], [170, -14]];
+const WVES520 = [[-1020, 40], [-760, 30], [-420, 18], [-120, 6], [60, 0], [170, -14]];   /* fix 12 Dec: from off the screen at the left (the arm goes on) */
+const WFING520 = [[[170, -14], [300, -110], [420, -142]], [[170, -14], [330, -60], [462, -54]], [[170, -14], [320, 8], [452, 20]], [[170, -14], [290, 70], [404, 112]]];   /* ... and on into every finger */
 function wrist520(t, o = {}) { const L = clamp(o.lit || 0); let s = "";
   const arm = `M-1000 -150 L-80 -118 Q40 -128 110 -150 Q190 -180 270 -168 L420 -178 Q470 -176 470 -140 Q468 -112 420 -110 L330 -104 L470 -84 Q510 -76 506 -46 Q500 -18 460 -22 L330 -36 L460 0 Q500 10 494 40 Q486 68 448 60 L320 40 L420 80 Q456 96 446 124 Q434 150 400 140 L270 100 Q190 150 110 150 Q40 128 -80 118 L-1000 150Z`;
   s += `<path d="${arm}" fill="url(#e519Skin)" stroke="${INK520}" stroke-width="9" stroke-linejoin="round"/>`
     + `<path d="M-60 -60 Q-20 -40 30 -64 M-60 60 Q-20 40 30 64" stroke="#B9CCDA" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M150 -120 Q230 -80 230 -10" stroke="#B9CCDA" stroke-width="5" fill="none" stroke-linecap="round"/>`;
   s += glow519(-200, 10, 260, .55 * L) + glow519(60, 0, 200, .5 * L);
   const d = pl520(WVES520);
+  s += WFING520.map((F) => `<path d="${pl520(F)}" stroke="${RED519}" stroke-width="${n2(8 + 2 * L)}" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="${n2(.35 + .65 * L)}"/>`).join("");
   s += `<path d="${d}" stroke="${DRED519}" stroke-width="${n2(30 + 6 * L)}" fill="none" stroke-linecap="round" opacity="${n2(.35 + .65 * L)}"/><path d="${d}" stroke="${RED519}" stroke-width="${n2(18 + 6 * L)}" fill="none" stroke-linecap="round" opacity="${n2(.35 + .65 * L)}"/>`;
-  if (L > .05) for (let i = 0; i < 5; i++) { const u = (i / 5 + t * .3) % 1, [x, y] = along515(WVES520, u), [x2, y2] = along515(WVES520, Math.min(1, u + .02)), a = Math.atan2(y2 - y, x2 - x) * 180 / Math.PI;
+  if (L > .05) for (let i = 0; i < 8; i++) { const u = (i / 8 + t * .9) % 1, [x, y] = along515(WVES520, u), [x2, y2] = along515(WVES520, Math.min(1, u + .02)), a = Math.atan2(y2 - y, x2 - x) * 180 / Math.PI;
     s += OP(L, `<g transform="translate(${n2(x)} ${n2(y)}) rotate(${n2(a)})"><path d="M-6 -8 L4 0 L-6 8" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`); }
   return s; }
 
@@ -185,7 +187,7 @@ function miniMap520(t, o = {}) { const k = .3, B = { x: 150, y: 350 }; let s = `
   s += TF(B.x, B.y, k, body519(t, { dim: .55, lit: { heart: 1, vessels: o.loop || 0 }, flow: o.loop || 0 }));
   const [hx, hy] = [B.x + BODY519.heart[0] * k, B.y + BODY519.heart[1] * k];
   s += glow519(hx, hy, 50, .5 + .5 * beat519(t));
-  if (o.dot !== undefined) { const R = VROUTES519[9], u = o.dot % 1, back = u > .5, [x, y] = along515(R, back ? 2 - 2 * u : 2 * u); s += `<circle cx="${n2(B.x + x * k)}" cy="${n2(B.y + y * k)}" r="11" fill="${P.sun}" stroke="${INK520}" stroke-width="4"/>`; }
+  if (o.dot !== undefined) { const LP = VLOOP519.armR, u = o.dot % 1, back = u > .5, [x, y] = back ? along515(LP.back, 2 * u - 1) : along515(LP.out, 2 * u);   /* fix 12 Dec: out by the bright vessel, back by the darker one (a closed loop) */ s += `<circle cx="${n2(B.x + x * k)}" cy="${n2(B.y + y * k)}" r="11" fill="${P.sun}" stroke="${INK520}" stroke-width="4"/>`; }
   return s + T(150, 40, "YOU ARE HERE", 26, "#7A1630", { ls: 1 }); }
 
 /* ================================================================ the card pictures ================================================================ */
@@ -206,6 +208,8 @@ function easelM520(t, o = {}) { const lit = o.lit || [0, 0, 0], st = clamp(o.str
   const row = (x, y, txt, col = INK520, z = NTS520) => `<text x="${n2(x)}" y="${y}" font-family="${FAM520}" font-weight="700" font-size="${z}" fill="${col}" xml:space="preserve">${esc(txt)}</text>`;
   const num = (n, y) => `<circle cx="-694" cy="${y}" r="26" fill="#C2410C"/>` + T(-694, y + 13, String(n), 36, "#fff");
   const g = fx > .02 ? 120 : 0;
+  // fix 12 Dec (audit): o.ptr = a yellow pointer arrow bobbing beside the line being read (lit), so the board never sits still while it is read
+  const ptr = (y) => `<g transform="translate(${n2(-790 + 14 * Math.sin(t * 7))} ${y})"><path d="M-70 -20 H-10 V-40 L30 0 L-10 40 V20 H-70Z" fill="${P.sun}" stroke="${INK520}" stroke-width="6" stroke-linejoin="round"/></g>`;
   const band = (i, y, h) => lit[i] > .02 ? `<rect x="-728" y="${y}" width="1200" height="${h}" rx="18" fill="${P.sun}" opacity="${n2(.4 * lit[i])}"/>` : "";
   // line 1 (correct): two rows
   const y1 = -826;
@@ -229,6 +233,7 @@ function easelM520(t, o = {}) { const lit = o.lit || [0, 0, 0], st = clamp(o.str
   s += `<g transform="translate(${bx} ${y2 + 50})">` + OP(1 - sw, trunkD(`<path d="M-8 34 V-44 M8 34 V-44" stroke="${RED519}" stroke-width="8" stroke-linecap="round"/>`))
     + OP(sw, trunkD(`<path d="M-8 34 V-44" stroke="${WAT515.ln}" stroke-width="8" stroke-linecap="round"/><path d="M8 34 V-44" stroke="${FOOD515.ln}" stroke-width="8" stroke-linecap="round"/>`)) + `</g>`;
   s += `<g transform="translate(${bx + 20} ${y3 + 60})">${drop519(t, 46, {})}</g>`;
+  if (o.ptr) [y1 + 46, y2 + 44, y3 + 44].forEach((y, i) => { if (lit[i] > .5) s += ptr(y); });
   const Hh = 624 + g;
   return `<ellipse cx="0" cy="2" rx="500" ry="18" fill="${INK520}" opacity=".22"/><path d="M-300 -800 L-470 0 M300 -800 L470 0 M0 -820 L0 -60" stroke="#8A5A36" stroke-width="22" stroke-linecap="round"/><rect x="-500" y="${-930 + Hh + 30}" width="1000" height="26" rx="10" fill="#A9703C" stroke="#7E4F27" stroke-width="4"/>`
     + `<g filter="url(#drop)"><rect x="-760" y="-930" width="1520" height="${Hh}" rx="18" fill="#FFFDF6"/></g><rect x="-760" y="-930" width="1520" height="96" rx="18" fill="#FFE3C9"/><circle cx="-700" cy="-916" r="12" fill="#C9D2DC" stroke="#8E9AA8" stroke-width="4"/><circle cx="700" cy="-916" r="12" fill="#C9D2DC" stroke="#8E9AA8" stroke-width="4"/>`
