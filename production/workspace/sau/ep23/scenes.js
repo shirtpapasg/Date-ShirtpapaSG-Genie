@@ -44,7 +44,7 @@ S.coldOpen = (() => { const s = scene("coldOpen", "#ffe8c2", "#f7c98b"), st = xW
     const tK = t0 + .75, dn = ease(ramp(t, t0 + .05, tK)), gy = lerp(420, 760, dn);
     tf(s.gl, `translate(810 ${gy})`); s.gl.float(1, t, tK); op(s.shd, .18 * dn);
     const z = lerp(1, 1.55, ease(ramp(t, tK + .8, a("floats", .2) + .4))); tf(s.cam, `translate(810 480) scale(${z}) translate(-810 ${-lerp(480, 560, ramp(t, tK + .8, tK + 3))})`);
-    s.hk.fans.forEach((f, i) => tf(f.b, `rotate(${t * 140 + i * 50})`)); popAt(s.fl, 810, 130, t, a("floats", .15) + .2); pCard(s.card, t, t0 + .2, a("ice", .05) + .8, 860);
+    s.hk.fans.forEach((f, i) => tf(f.b, `rotate(${t * 140 + i * 50})`)); popAt(s.fl, 810, 130, t, a("floats", .15) + .2); pCard(s.card, t, t0 + .2, a("ice", .05) + .8, 740);
     // B, C, D: the world
     tf(s.dal, `translate(${-40 * ramp(t, tB, tC)} 0)`); popAt(s.cB, 810, 140, t, a("kashmir", .3));
     tf(s.C, `translate(810 480) scale(${1 + .06 * ramp(t, tC, tD)}) translate(-810 -480)`); popAt(s.cC, 810, 140, t, tC + .2); s.fC.forEach((f, i) => f.run(t, i * 1.3));

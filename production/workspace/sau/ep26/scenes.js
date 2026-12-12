@@ -65,7 +65,7 @@ S.coldOpen = (() => { const s = scene("coldOpen", "#f3ead2", "#e2d8bd"), st = xW
     const fa = ramp(t, tw + 2.1, tw + 2.4), wv = on(t, tw + 2.9, tw + 4.2, .2); tf(s.kid.armF, `translate(-6 -300) rotate(${8 - 150 * wv + 25 * wv * Math.sin(t * 14)})`);
     const hx = 800 + 40, hy = 800 - .95 * 400, an = (t - tw) * 2.6; const kp = ease(ramp(t, tw + 3.4, tw + 5.3)), cx0 = hx + 160 * Math.cos(an) + 60 * (1 - fa) * 6, cy0 = hy - 40 + 60 * Math.sin(an * 1.3);
     cMozRun(s.mz, lerp(cx0, 1900, kp), lerp(cy0, 230, kp), .1 + .12 * Math.sin(Math.PI * kp), t, {flip: kp < .02 ? Math.sin(an) > 0 : false}); op(s.mz, fa * (1 - ramp(t, tw + 5.3, tw + 5.5)));
-    pCard(s.cardA, t, t0 + .2, a("water", .2), 820);
+    pCard(s.cardA, t, t0 + .2, a("water", .2), 740);
     const twa = a("water", .2); eCam(s.camA, t, [[t0, 810, 480, 1], [twa - .1, 810, 480, 1], [twa + .9, 1080, 720, 2.3]]);
     // B: the nursery
     tf(s.cut, `translate(810 ${880}) scale(.95)`); s.lv.forEach((L, i) => L.run(t * 5 + i * 2)); popAt(s.lB, 810, 140, t, tB + .2);

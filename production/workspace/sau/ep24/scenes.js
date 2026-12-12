@@ -44,7 +44,7 @@ S.coldOpen = (() => { const s = scene("coldOpen", "#f8f9fa", "#e9ecef"), st = xW
     const reach = ease(ramp(t, tw + 1.8, tw + 2.3)); tf(s.kid.armN, `translate(10 -300) rotate(${-8 - 92 * reach})`);
     const hx = x + 10 + 150 * Math.sin((8 + 92 * reach) * Math.PI / 180) * .8, hy = 880 - 300 * .8 + 150 * Math.cos((8 + 92 * reach) * Math.PI / 180) * .8, fall = ramp(t, tw + 2.4, tw + 2.75);
     tf(s.bat, `translate(${lerp(hx, 1180, fall)} ${lerp(hy, 880 - 476 * .95 + 10, fall) + (fall > 0 ? 60 * fall * fall : 0)}) rotate(${90 * fall})`); op(s.bat, t < tw + 2.8 ? 1 : 0);
-    pCard(s.cardA, t, t0 + .2, tB, 860);
+    pCard(s.cardA, t, t0 + .2, tB, 740);
     // B: what a battery is made of is used again
     tf(s.bigBat, `translate(810 ${330}) scale(${Math.max(0, pop(t, tB - .3))})`); s.mats.forEach((g, i) => popAt(g, 470 + i * 340, 640, t, tB + .1 + i * .2)); popAt(s.recL, 810, 840, t, a("made", .4));
     // C: the battery beside a fuel rod; "nuclear waste"; most of its energy still inside; "?"

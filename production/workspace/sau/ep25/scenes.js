@@ -64,7 +64,7 @@ S.coldOpen = (() => { const s = scene("coldOpen", "#48b5e8", "#bde0fe"), st = xW
     const kc = ease(ramp(t, tw + 2.5, tw + 3.1)); tf(s.kid.cap, `translate(0 ${-140 * (1 - kc)})`); op(s.kid.cap, ramp(t, tw + 2.4, tw + 2.6));
     tf(s.kid.armN, `translate(10 -300) rotate(${-8 - 150 * Math.sin(Math.PI * ramp(t, tw + 2.3, tw + 3.3))})`);
     tf(s.kid.head, `rotate(${12 * ease(ramp(t, tw + 2.0, tw + 2.4))} 6 -330)`);
-    pCard(s.cardA, t, t0 + .2, a("warm", .2) - .2, 800);
+    pCard(s.cardA, t, t0 + .2, a("warm", .2) - .2, 740);
     const tWm = a("warm", .2), tL = a("light", .32);
     eCam(s.camA, t, [[t0, 810, 480, 1], [tWm - .2, 810, 480, 1], [tWm + .8, 780, 620, 1.35], [tL - .1, 780, 620, 1.35], [tL + .9, 980, 420, 1.02]]);
     s.heat.forEach((h, i) => { const u = ((t - tWm) * .6 + i * .2) % 1; tf(h, `translate(${560 + i * 110} ${900 - 40 * u})`); op(h, t > tWm - .1 ? .7 * Math.sin(Math.PI * u) * ramp(t, tWm - .1, tWm + .4) : 0); });

@@ -63,7 +63,7 @@ S.povSurface = (() => { const s = scene("povSurface", "#7d8fa3", "#cfd8df"), st 
     const z = t >= tL ? 1.32 : 1, fy = t >= tL ? 420 : 480; tf(s.cam, `translate(810 480) scale(${z}) translate(-810 ${-fy})`);
     tf(s.me, `translate(810 ${s.v.SY + 170})`); op(s.me, 1); tf(s.meD, `translate(${5 * Math.sin(t * 2.3)} ${4 * Math.cos(t * 1.9)})`);
     s.heat.run(t, ramp(t, tL, tL + .5), [420, 620, 810, 1000, 1200, 520, 1100, 720], s.v.SY - 20, 260);
-    popAt(s.air, 810, 120, t, tL + .6); pCard(s.card, t, t0 + .1, tW - .2, 860);
+    popAt(s.air, 810, 120, t, tL + .6); pCard(s.card, t, t0 + .1, tW - .2, 740);
     tf(s.th, `translate(1450 ${lerp(-500, 520, ease(ramp(t, tL + .3, tL + .8)))}) scale(.8)`); s.thm.at(lerp(14, 6, ramp(t, tL + .6, SC.povSurface.t1))); };
   return s; })();
 
@@ -109,7 +109,7 @@ S.lakeSide = (() => { const s = scene("lakeSide", "#8fa9bf", "#d6e2ea"), st = xW
     const turn = 1 - ramp(t, t4 - .2, t4 + .8);
     s.loop.forEach((g, i) => { const q = (t * .35 + i * .33) % 1; tf(g.dn, `translate(${g.x - 70} ${450 + q * 330})`); tf(g.up, `translate(${g.x + 70} ${780 - q * 330}) rotate(180)`); op(g, turn * Math.sin(q * Math.PI) * 1.2); });
     op(s.L.tint, .85 * ramp(t, t4 - .2, t4 + .8)); s.heat.run(t, .8, [300, 560, 810, 1060, 1320, 680], s.L.SY - 10, 180);
-    pCard(s.card, t, t0 + .2, tU, 860);
+    pCard(s.card, t, t0 + .2, tU, 740);
     const v = lerp(9, 4, ramp(t, tU, t4)), vb = lerp(5.5, 4, ramp(t, tU, t4)); op(s.thT, t >= tU ? 1 : 0); op(s.thB, t >= tU ? 1 : 0); op(s.lT, t >= tU ? 1 : 0); op(s.lB, t >= tU ? 1 : 0);
     tf(s.thT, "translate(560 560) scale(.75)"); tf(s.thB, "translate(1060 900) scale(.75)"); s.thT.at(v); s.thB.at(vb); tf(s.lT, "translate(450 420)"); tf(s.lB, "translate(930 800)");
     popAt(s.c4, 810, 150, t, t4 + .1); };
@@ -243,5 +243,5 @@ S.povGrow = (() => { const s = scene("povGrow", "#9db4c0", "#e0e1dd"), st = xWho
     tf(s.cam, `translate(810 480) scale(${lerp(1.6, 1, ease(clamp(u / .5)))}) translate(-810 -560)`);
     s.bud.forEach((b, i) => xShow(b, 520 + i * 300, 1000, 330 * Math.max(.01, pop(t, t0 + .25 + i * .12, .5)), i === 1 ? "surprised" : "sit", t, {flip: i === 2}));
     s.sp.forEach((e, i) => { const an = i / 14 * Math.PI * 2, r = 120 + 600 * ramp(t, t0, t0 + 1.4); tf(e, `translate(${810 + Math.cos(an) * r} ${700 + Math.sin(an) * r * .6}) scale(${1 - ramp(t, t0 + 1, t0 + 1.6)})`); });
-    pCard(s.card, t, t0 + .6, t1 + 2, 860); };
+    pCard(s.card, t, t0 + .6, t1 + 2, 130); };
   return s; })();

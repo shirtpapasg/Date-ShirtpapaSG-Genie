@@ -28,7 +28,7 @@ S.worldIN = (() => { const s = scene("worldIN", "#48cae4", "#90e0ef"), st = xWho
     { const kd = ramp(t, te, te + 1.2); set(s.cool.w, "y", -100 + 82 * kd); set(s.cool.w, "height", 82 * (1 - kd)); } s.str.pour(824, 660, 898, 738, t, on(t, te, te + 1.3, .15), 10);
     tf(s.brush, `translate(${620 + 110 * Math.sin(t * 10)} ${595}) scale(.8)`); op(s.brush, on(t, ts - .1, td + .2, .15)); op(s.cool.dry, ramp(t, td, td + .5));
     s.tank.close(ease(ramp(t, tc - .2, tc + .6))); popAt(s.org, 700, 140, t, a("once", .6) - .2, .7);
-    pCard(s.day, t, tc + 1, t1 + .6, 780); };
+    pCard(s.day, t, tc + 1, t1 + .6, 740); };
   return s; })();
 
 /* ======================================================================================================================
@@ -55,7 +55,7 @@ S.worldUS = (() => { const s = scene("worldUS", "#48cae4", "#90e0ef"), st = xWho
     g19PinRun(s.pin, F.marathon[0], F.marathon[1], t, full ? tA2 + .2 : tj + .3, .9); popAt(s.lM, F.marathon[0], F.marathon[1] - 150, t, full ? tA2 + .4 : tj + .5, SHORT ? 1.7 : 1.3);
     const tr = a("released", .5) - .3, BY = SHORT ? F.marathon[1] + 150 : F.marathon[1] - 60; tf(s.box, `translate(${F.marathon[0] - 300} ${BY}) scale(.5)`); op(s.box, ramp(t, tr - .4, tr - .2)); s.box.open(ease(ramp(t, tr, tr + .4)));
     s.ms.forEach((m, i) => { const u = t - tr - i * .1, k = clamp(u / 1.2); cMozRun(m, F.marathon[0] - 300 + Math.cos(m.a + u) * m.r * k, BY - 100 - 80 * k + Math.sin(m.a + u * 1.4) * m.r * .5 * k, .09, t); op(m, u > 0 ? 1 : 0); });
-    if (SHORT) popAt(s.card, 810, 900, t, tj + .1); else pCard(s.card, t, tj + .1, tC, 780);
+    if (SHORT) popAt(s.card, 810, 900, t, tj + .1); else pCard(s.card, t, tj + .1, tC, 740);
     // C: the backyard
     eCam(s.camC, t, [[tC, 810, 480, 1], [tC + 8, 860, 500, 1.1]]); const te = a("empty", .55) - .2, tt = a("turn", .65) - .1, tcv = a("cover", .7), tth = a("throw", .8);
     const ko = ease(ramp(t, tt, tt + .8)); tf(s.bkt, `translate(380 ${800 - 110 * Math.sin(Math.PI * ko)}) rotate(${180 * ko} 0 -110)`); op(s.bkt.w, 1 - ramp(t, tt + .2, tt + .5));
@@ -119,7 +119,7 @@ S.try = (() => { const s = scene("try", "#fdf0d5", "#f6d7a7"), st = xWhole(s);
     popAt(s.list, 1170, 330, t, tB + .2, .66); s.items.forEach((g, i) => op(g.tk, ramp(t, [tB + 1, tp + .6, tv + 1, tsc + .6][i], [tB + 1, tp + .6, tv + 1, tsc + .6][i] + .2)));
     // C: up high is for grown-ups
     eCam(s.camC, t, [[tC, 810, 480, 1], [t1, 740, 440, 1.12]]); tf(s.ledge, "translate(700 262)"); tf(s.adC, "translate(1000 800) scale(-1 1)"); tf(s.adC.arm, `translate(0 -210) rotate(${-125 + 6 * Math.sin(t * 3)})`);
-    tf(s.kidC, "translate(380 800) scale(.85)"); xBodyLife(s.kidC, t); pCard(s.ok, t, a("every", .9) - .3, t1 + .8, 780); };
+    tf(s.kidC, "translate(380 800) scale(.85)"); xBodyLife(s.kidC, t); pCard(s.ok, t, a("every", .9) - .3, t1 + .8, 740); };
   return s; })();
 
 /* ======================================================================================================================
