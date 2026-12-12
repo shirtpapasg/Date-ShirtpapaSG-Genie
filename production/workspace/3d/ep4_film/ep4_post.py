@@ -25,7 +25,15 @@ for sh in meta["shots"]:
         op = os.path.join(out, "o_%05d.jpg" % g)
         if os.path.exists(op): continue
         if sh["card"]:
-            im = Image.new("RGBA", (1920, 1080), (6, 12, 26, 255)); d = ImageDraw.Draw(im); random.seed(g)
+            title = "MONSTER" in sh["words"].upper(); fl = {1: 1.0, 2: 0.6, 3: 0.2, 8: 0.9, 9: 0.4, 10: 0.12}.get(j, 0.0) if title else 0.0          # lightning behind the title: two flashes
+            im = Image.new("RGBA", (1920, 1080), tuple(int(c0 + (c1 - c0) * fl) for c0, c1 in zip((6, 12, 26), (176, 196, 236))) + (255,)); d = ImageDraw.Draw(im)
+            if fl >= 0.4:
+                rb = random.Random(5 if j < 5 else 9); x = rb.randint(380, 1540); y = 0; pts = [(x, y)]
+                while y < 470: x += rb.randint(-90, 90); y += rb.randint(40, 80); pts.append((x, y))
+                d.line(pts, fill=(255, 255, 255, 255), width=9, joint="curve"); k = len(pts) // 2; bx, by = pts[k]; br = [(bx, by)]
+                for _ in range(4): bx += rb.randint(30, 110) * (1 if x < 960 else -1); by += rb.randint(30, 70); br.append((bx, by))
+                d.line(br, fill=(240, 245, 255, 255), width=5, joint="curve")
+            random.seed(g)
             for k in range(160): x, y = random.randint(0, 1920), random.randint(0, 1080); d.line((x, y, x + 6, y + 46), fill=(70, 90, 130, 255), width=2)
             parts = sh["words"].split("|"); f1 = F(FB, 96 if len(parts[0]) < 28 else 76); f2 = F(FR, 40); w1 = d.textlength(parts[0], font=f1); d.text(((1920 - w1) / 2, 430), parts[0], font=f1, fill=(255, 226, 110))
             if len(parts) > 1:
@@ -45,6 +53,6 @@ for sh in meta["shots"]:
                 tw = max(d.textlength(l, font=f) for l in ls) + nw; x0 = (1920 - tw) / 2; im = panel(im, (x0 - 34, y0, x0 + tw + 34, y0 + hh), 185); d = ImageDraw.Draw(im)
                 if name: d.text((x0, y0 + 16), name, font=fb, fill=COL.get(who, (255, 255, 255)))
                 for i, l in enumerate(ls): d.text((x0 + nw, y0 + 16 + 62 * i), l, font=f, fill=(170, 215, 255) if sfx else (255, 255, 255))
-        d = ImageDraw.Draw(im); f = F(FB, 24); d.text((1920 - 190, 22), "FIRST CUT", font=f, fill=(255, 255, 255, 150))
+        d = ImageDraw.Draw(im); f = F(FB, 24); d.text((1920 - 190, 22), "DRAFT CUT", font=f, fill=(255, 255, 255, 150))
         im.convert("RGB").save(op, quality=90)
 print("POST done: pictures %d to %d, missing %d" % (a, b, missing))

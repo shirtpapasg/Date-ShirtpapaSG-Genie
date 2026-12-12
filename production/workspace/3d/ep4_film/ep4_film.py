@@ -89,15 +89,23 @@ def prop_at(prop, loc, rz=0, sc=1.0, parent=None):
 # ---------------------------------------------------------------- the world
 random.seed(11); STG = {"FARM": 0, "REEDS": 1, "SKY": 2, "MOUND": 3, "ROOTS": 4, "CUT": 5}; OX = {k: 150.0 * v for k, v in STG.items()}
 wm_ = bpy.data.materials.new("Water"); wm_.use_nodes = True; nt = wm_.node_tree; b_ = nt.nodes["Principled BSDF"]; b_.inputs["Base Color"].default_value = (0.015, 0.05, 0.07, 1); b_.inputs["Roughness"].default_value = 0.10
-nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 1.4; bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.25; nt.links.new(nz.outputs["Fac"], bp.inputs["Height"]); nt.links.new(bp.outputs["Normal"], b_.inputs["Normal"])
+nz = nt.nodes.new("ShaderNodeTexNoise"); nz.noise_dimensions = '4D'; nz.inputs["Scale"].default_value = 1.1; nz.inputs["Detail"].default_value = 3.0; wv = nt.nodes.new("ShaderNodeTexWave"); wv.inputs["Scale"].default_value = 0.55; wv.inputs["Distortion"].default_value = 4.0; wv.inputs["Detail"].default_value = 2.0
+wadd = nt.nodes.new("ShaderNodeMath"); wadd.operation = 'ADD'; nt.links.new(nz.outputs["Fac"], wadd.inputs[0]); nt.links.new(wv.outputs["Fac"], wadd.inputs[1]); bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.85; bp.inputs["Distance"].default_value = 0.35; nt.links.new(wadd.outputs[0], bp.inputs["Height"]); nt.links.new(bp.outputs["Normal"], b_.inputs["Normal"])
 bpy.ops.mesh.primitive_plane_add(size=3000, location=(375, 0, -0.12)); WATER = bpy.context.object; WATER.data.materials.append(wm_)
 MUD = mat("Mud", (0.13, 0.09, 0.055), 0.95); BARK = mat("Bark", (0.16, 0.12, 0.09), 0.9); LEAF = mat("Canopy", (0.03, 0.10, 0.05), 0.9); REED = mat("Reed", (0.16, 0.30, 0.10), 0.8); WOOD = mat("Wood", (0.36, 0.24, 0.13), 0.85)
+LAND = []
+def on_land(x, y): return any(((x - a) / c) ** 2 + ((y - b) / d) ** 2 < 1 for a, b, c, d in LAND)
 def bank(x, y, rx, ry, top=0.0):
+    LAND.append((x, y, rx, ry))
     bpy.ops.mesh.primitive_cylinder_add(vertices=40, radius=1, depth=0.8, location=(x, y, top - 0.4)); o = bpy.context.object; o.scale = (rx, ry, 1); o.data.materials.append(MUD); return o
-parts = [cyl((0, 0, 2.6), 0.16, 5.2, BARK, seg=10, r2=0.10)]
-for k in range(7):
-    a = 6.283 * k / 7 + 0.3; r = 1.15 + 0.3 * math.sin(3 * k); p0 = Vector((r * math.cos(a), r * math.sin(a), -0.3)); p1 = Vector((0.1 * math.cos(a), 0.1 * math.sin(a), 1.3 + 0.25 * (k % 3))); mid = (p0 + p1) / 2; o = cyl(mid, 0.05, (p1 - p0).length, BARK, seg=6); o.rotation_euler = (p1 - p0).to_track_quat('Z', 'Y').to_euler(); parts.append(o)
-for c, r in (((0, 0, 5.6), (1.9, 1.9, 1.1)), ((1.2, 0.5, 5.0), (1.3, 1.2, 0.8)), ((-1.1, -0.4, 5.1), (1.4, 1.2, 0.8)), ((0.2, -1.0, 6.2), (1.2, 1.2, 0.8))): parts.append(sph(c, r, LEAF, 10))
+def limb(p0, p1, r): o = cyl((p0 + p1) / 2, r, (p1 - p0).length, BARK, seg=6); o.rotation_euler = (p1 - p0).to_track_quat('Z', 'Y').to_euler(); return o
+parts = [cyl((0, 0, 2.35), 0.13, 2.5, BARK, seg=10, r2=0.09)]          # the trunk starts above the water, held up by its roots
+for k in range(14):          # stilt roots: out from the trunk, a knee, then down into the water
+    a = 6.283 * k / 14 + 0.3 * math.sin(5 * k); r = 0.95 + 0.55 * abs(math.sin(2.3 * k)); top = Vector((0.07 * math.cos(a), 0.07 * math.sin(a), 1.15 + 0.45 * (k % 3))); knee = Vector((0.62 * r * math.cos(a), 0.62 * r * math.sin(a), top.z * 0.80)); foot = Vector((r * math.cos(a + 0.15), r * math.sin(a + 0.15), -0.40))
+    parts.append(limb(top, knee, 0.050)); parts.append(limb(knee, foot, 0.042))
+    if k % 3 == 0: f2 = Vector(((r + 0.45) * math.cos(a - 0.3), (r + 0.45) * math.sin(a - 0.3), -0.40)); parts.append(limb(knee * 0.9 + Vector((0, 0, 0.05)), f2, 0.032))
+for k in range(5): a = 1.3 * k + 0.4; q = Vector((1.25 * math.cos(a), 1.25 * math.sin(a), 3.5)); parts.append(limb(q, Vector((q.x * 1.08, q.y * 1.08, -0.35)), 0.022))          # roots hanging from the branches
+for c, r in (((0, 0, 4.15), (2.2, 2.2, 0.95)), ((1.35, 0.5, 3.75), (1.5, 1.35, 0.72)), ((-1.25, -0.4, 3.85), (1.6, 1.35, 0.72)), ((0.2, -1.15, 4.55), (1.35, 1.35, 0.70))): parts.append(sph(c, r, LEAF, 10))
 TREE = join(parts, "Tree"); TREE.location = (0, 0, -300)
 def tree(x, y, s, rz):
     o = bpy.data.objects.new("TreeI", TREE.data); scn.collection.objects.link(o); o.location = (x, y, 0); o.scale = (s, s, s); o.rotation_euler = (0, 0, rz)
@@ -144,6 +152,28 @@ for i, (x, y, z, r) in enumerate(((-0.42, 1.2, -0.30, 90), (0.42, 1.2, -0.30, 90
 GAPC.location.z = -300; MUDF = bank(cx_ + 1.5, -1.6, 5.5, 2.6, -0.16); MUDF.location.z -= 300
 # movable things
 bS = thing("BoatS", "Boat"); prop_at("Cage", (-0.85, 0, 0.10), 0, parent=bS); prop_at("Cage", (-0.85, 0, 0.72), 0, parent=bS); thing("BoatF", "Boat"); thing("Crate", "Crate"); thing("Lamp", "MonsterLamp"); thing("Cage1", "Cage"); thing("Board", "Board"); thing("Badge", "Badge"); thing("Notebook", "Notebook"); thing("Net", "Net")
+LAND.pop()          # the hidden mud flat is not land for the swimming test
+pn = [cyl((random.uniform(-0.9, 0.9), random.uniform(-0.5, 0.5), 0.0), 0.020, random.uniform(0.25, 0.45), BARK, (random.uniform(-6, 6), random.uniform(-6, 6), 0), 5, 0.004) for _ in range(34)]; PNEU = join(pn, "BreathingRoots"); PNEU.location = (0, 0, -300)
+def inst(src, x, y, z, rz, sc): o = bpy.data.objects.new(src.name + "I", src.data); scn.collection.objects.link(o); o.location = (x, y, z); o.rotation_euler = (0, 0, rz); o.scale = (sc, sc, sc); return o
+def ph_model(name, size):
+    import glob; f = glob.glob(P("assets/polyhaven/models/%s/*.gltf" % name))[0]; before = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=f); new = [o for o in bpy.data.objects if o not in before]; ms = [o for o in new if o.type == 'MESH']
+    for o in ms:
+        for m in o.data.materials:
+            b = m.node_tree.nodes.get("Principled BSDF"); lk = b.inputs["Base Color"].links if b else []
+            if lk and getattr(lk[0].from_node, "image", None): px = np.array(lk[0].from_node.image.pixels[:]).reshape(-1, 4); col = px[::97, :3].mean(axis=0); m.node_tree.links.remove(lk[0]); b.inputs["Base Color"].default_value = (*[float(v) for v in col], 1)
+            for nm_ in ("Normal",):
+                if b and b.inputs[nm_].links: m.node_tree.links.remove(b.inputs[nm_].links[0])
+    others = [o.name for o in new if o.type != 'MESH']
+    bpy.ops.object.select_all(action='DESELECT'); [o.select_set(True) for o in ms]; bpy.context.view_layer.objects.active = ms[0]; bpy.ops.object.join(); j = ms[0]; mw = j.matrix_world.copy(); j.parent = None; j.matrix_world = mw
+    for nm_ in others:
+        if nm_ in bpy.data.objects: bpy.data.objects.remove(bpy.data.objects[nm_])
+    bpy.context.view_layer.update(); bpy.ops.object.select_all(action='DESELECT'); j.select_set(True); bpy.context.view_layer.objects.active = j; bpy.ops.object.transform_apply(location=True, rotation=True, scale=True); d = max(j.dimensions); j.data.transform(Matrix.Scale(size / d, 4)); j.name = "PH_" + name; j.location = (0, 0, -300); print("POLY HAVEN %s: %.2f m" % (name, size)); return j
+PHR = [ph_model("rock_07", 1.0), ph_model("rock_moss_set_01", 1.6)]; PHF = ph_model("fern_02", 0.8); PHS = ph_model("tree_stump_01", 0.9)
+for bi, (a_, b_, c_, d_) in enumerate(LAND[:5]):
+    for k in range(7): an = random.uniform(0, 6.283); inst(PNEU, a_ + c_ * 1.07 * math.cos(an), b_ + d_ * 1.07 * math.sin(an), -0.14, an, random.uniform(0.8, 1.3))
+    for k in range(4): an = random.choice((random.uniform(0.5, 2.6), random.uniform(2.9, 3.4), random.uniform(-0.2, 0.25))); rr = random.uniform(0.9, 1.04); inst(PHR[k % 2], a_ + c_ * rr * math.cos(an), b_ + d_ * rr * math.sin(an), -0.06, random.uniform(0, 6.28), random.uniform(0.5, 1.0))
+    for k in range(3): an = random.uniform(0.6, 2.5); inst(PHF, a_ + c_ * 0.86 * math.cos(an), b_ + d_ * 0.86 * math.sin(an), 0.0, random.uniform(0, 6.28), random.uniform(0.7, 1.2))
+inst(PHS, OX["FARM"] + 6.6, 2.2, 0.0, 0.7, 1.0)
 GLOW = bpy.data.objects.new("Glow", bpy.data.lights.new("Glow", 'POINT')); scn.collection.objects.link(GLOW); GLOW.data.color = (1.0, 0.33, 0.07); GLOW.data.energy = 0; GLOW.data.shadow_soft_size = 0.3; GLOW.parent = THINGS["Lamp"]; GLOW.location = (0, -0.45, 1.36)
 BULB = next(m for m in bpy.data.materials if m.name.startswith("LampGlow"))
 TORCH = bpy.data.objects.new("Torch", bpy.data.lights.new("Torch", 'POINT')); scn.collection.objects.link(TORCH); TORCH.data.color = (1.0, 0.8, 0.5); TORCH.data.energy = 0; TORCH.data.shadow_soft_size = 0.2
@@ -166,18 +196,18 @@ WD = {"Croc": 3.4, "Lizard": 1.75, "Goat": 1.5, "Hatch": 0.36, "Hatch2": 0.36}
 def S_(x, y, rz=0, mode=None, sc=1.0, z=0.0): return [x, y, rz, mode, sc, z]
 k3 = 0.30
 STAGE = {
- "FARM": {"Farmer": S_(-3.4, 0.6, 15), "EggFarmer": S_(-2.2, 0.9, 10), "Lim": S_(-0.9, 0.6, 5), "Pip": S_(0.5, 0.1, -5), "Momo": S_(1.5, 0.2, -8), "Basil": S_(2.5, 0.3, -12), "Glitch": S_(3.5, 0.4, -15), "OtterMum": S_(5.0, 1.7, -35), "BoatS": S_(8.2, 4.4, -25, z=-0.10), "Salesman": S_(8.5, 4.25, -25, z=-0.04)},
- "REEDS": {"Lim": S_(-3.9, 0.6, 10), "Pip": S_(-2.8, 0.2, 8), "Momo": S_(-1.8, 0.3, 5), "Basil": S_(-0.9, 0.75, 0), "Glitch": S_(0.2, 0.3, -10), "Lizard": S_(1.7, 1.9, 90), "Heron": S_(-5.4, 2.4, 25, "Heron_Stand", z=1.0), "Salesman": S_(5.0, 1.7, -30), "BoatS": S_(7.0, 4.4, -20, z=-0.10)},
+ "FARM": {"Farmer": S_(-3.6, 1.5, 25), "EggFarmer": S_(-1.9, -0.6, 5), "Lim": S_(-0.2, 1.2, -10), "Pip": S_(1.3, -0.9, 10), "Momo": S_(2.4, 0.9, -20), "Basil": S_(3.9, -0.3, -30), "Glitch": S_(5.3, 1.4, -40), "OtterMum": S_(6.9, 0.1, -50), "BoatS": S_(8.2, 4.4, -25, z=-0.10), "Salesman": S_(8.5, 4.25, -25, z=-0.04)},
+ "REEDS": {"Lim": S_(-4.4, 0.9, 20), "Pip": S_(-3.1, -0.5, 12), "Momo": S_(-1.9, 1.3, 0), "Basil": S_(-0.8, -0.8, -8), "Glitch": S_(0.6, 0.4, -18), "Lizard": S_(1.7, 1.9, 90), "Heron": S_(-5.4, 2.4, 25, "Heron_Stand", z=1.0), "Salesman": S_(5.0, 1.7, -30), "BoatS": S_(7.0, 4.4, -20, z=-0.10)},
  "SKY": {"Heron": S_(0, 0, 90, "Heron_Flap", z=14), "Pip": S_(0.30, 0.0, 60, None, 0.16, 14.60), "Momo": S_(0.12, 0.0, 60, None, 0.16, 14.60), "Basil": S_(-0.06, 0.0, 60, None, 0.16, 14.60)},
  "MOUND": {"Croc": S_(0.5, 1.5, 90, "curl", z=-0.13), "OtterPup": S_(0.12, 2.95, 10, None, 1.0, 0.30), "Glitch": S_(-4.9, 1.0, -55), "Lamp": S_(-4.0, 1.5, 100), "Crate": S_(3.0, 0.5, 0, z=-0.10), "Pip": S_(2.76, 0.5, 20, None, k3, 0.37), "Momo": S_(3.0, 0.5, 20, None, k3, 0.37), "Basil": S_(3.24, 0.5, 20, None, k3, 0.37)},
- "BANK": {"Croc": S_(0.5, 1.5, 90, "curl", z=-0.13), "OtterPup": S_(0.12, 2.95, 10, None, 1.0, 0.30), "Glitch": S_(-4.9, 1.0, -30), "Lamp": S_(-4.0, 1.5, 100), "Pip": S_(-6.0, 0.5, -15), "Momo": S_(-7.0, 0.6, -10), "Basil": S_(-8.0, 0.7, -5)},
+ "BANK": {"Croc": S_(0.5, 1.5, 90, "curl", z=-0.13), "OtterPup": S_(0.12, 2.95, 10, None, 1.0, 0.30), "Glitch": S_(-4.9, 1.2, -30), "Lamp": S_(-4.0, 1.5, 100), "Pip": S_(-6.0, 0.5, -15), "Momo": S_(-7.2, 1.7, -10), "Basil": S_(-8.4, 0.0, -5)},
  "ROOTS": {"Crate": S_(1.0, 1.0, 0, z=-0.10), "Pip": S_(0.76, 1.0, 60, None, k3, 0.37), "Momo": S_(1.0, 1.0, 60, None, k3, 0.37), "Basil": S_(1.3, 1.0, 80, None, k3, 0.37), "Croc": S_(-4.2, 1.4, 90, "Crocodile_Walk", z=-0.16)},
- "CUT": {"Pip": S_(-1.7, 1.4, 10), "Momo": S_(-2.6, 1.5, 8), "Basil": S_(-3.5, 1.6, 5), "Glitch": S_(-4.5, 1.7, 0), "Lamp": S_(-5.3, 1.9, 80), "Ranger": S_(1.6, 1.6, -15), "Farmer": S_(-5.9, 2.2, 10), "EggFarmer": S_(-6.9, 2.3, 12), "BoatS": S_(1.6, -1.6, -8, z=-0.10), "Salesman": S_(1.9, -1.6, -8, z=-0.04)}}
+ "CUT": {"Pip": S_(-1.7, 1.4, 10), "Momo": S_(-2.8, 2.2, 8), "Basil": S_(-3.7, 1.2, 5), "Glitch": S_(-4.7, 2.3, 0), "Lamp": S_(-5.4, 1.3, 80), "Ranger": S_(1.6, 1.6, -15), "Farmer": S_(-6.2, 2.0, 10), "EggFarmer": S_(-7.1, 1.2, 12), "BoatS": S_(1.6, -1.6, -8, z=-0.10), "Salesman": S_(1.9, -1.6, -8, z=-0.04)}}
 STG_OF = {"BANK": "MOUND"}
 def K(stg, kind, focus=None, **o): return dict(stg=stg, kind=kind, focus=focus, **o)
 boatmen = {"BoatS": S_(-2.2, -1.2, 10, z=-0.10), "Salesman": S_(-1.9, -1.2, 10, z=-0.04), "BoatF": S_(-5.4, -2.2, 5, z=-0.10), "Farmer": S_(-5.9, -2.2, 15, z=-0.04), "EggFarmer": S_(-4.9, -2.2, 10, z=-0.04), "Net": S_(-6.3, -2.2, 0, z=-0.04), "Ranger": S_(-3.6, 0.9, -10)}
-stuck = {"BoatS": S_(1.6, -1.6, -8, z=-0.14), "Salesman": S_(0.75, -1.6, -8, z=1.20), "Lamp": S_(2.6, -1.6, 180, z=-0.02), "Croc": S_(4.6, -1.2, -90, "stand", z=-0.10), "Ranger": S_(1.6, 1.6, -15), "Farmer": S_(-2.6, 1.5, 10), "EggFarmer": S_(-3.6, 1.6, 12), "Pip": S_(-4.8, 1.5, 0), "Momo": S_(-5.7, 1.5, 0), "Basil": S_(-6.6, 1.6, 0), "Glitch": S_(-7.6, 1.7, 0)}
-pupP = {"OtterPup": S_(-6.0, 0.22, -15, None, 0.75, 0.30)}
+stuck = {"BoatS": S_(1.6, -1.6, -8, z=-0.14), "Salesman": S_(0.75, -1.6, -8, z=1.20), "Lamp": S_(2.6, -1.6, 180, z=-0.02), "Croc": S_(4.6, -1.2, -90, "stand", z=-0.10), "Ranger": S_(1.6, 1.6, -15), "Farmer": S_(-2.6, 1.3, 10), "EggFarmer": S_(-3.6, 2.3, 12), "Pip": S_(-4.8, 1.1, 0), "Momo": S_(-5.7, 2.2, 0), "Basil": S_(-6.6, 1.3, 0), "Glitch": S_(-7.6, 2.2, 0)}
+pupP = {"OtterPup": S_(-6.104, 0.114, -15, None, 0.60, 0.25)}          # the pup's back against Pip's chest (measured: chest front 0.21 m, pup 0.19 m deep behind its centre)
 SH = [
  K("FARM", "INS", (-5.4, 2.4, 0.5), D=8.5, words="KRANJI · 4:10 A.M.", flash=1), K("FARM", "HIGH"), K("FARM", "MED", "Farmer", torch=1), K("FARM", "INS", (0.5, 7.0, 0.0), D=7.5, set={"Croc": S_(-2.5, 7.0, 90, "Crocodile_Walk", z=-0.20), "Hatch": S_(-0.42, 7.0, 90, None, 1.0, 0.10)}, mv={"Croc": (3.5, 0), "Hatch": (3.5, 0)}),
  K("FARM", "CU", "EggFarmer", torch=1), K("FARM", "MED", "OtterMum"), K("FARM", "CU", "Pip"), K("FARM", "MED", "Salesman", D=1.25), K("FARM", "CU", "Lim", words="HIGH TIDE 6:00 A.M."), K("FARM", "GRP", ["Pip", "OtterMum"], set={"Pip": S_(3.9, 1.4, 55)}),
@@ -220,6 +250,8 @@ assert len(SH) == len(ROWS), (len(SH), len(ROWS))
 # ---------------------------------------------------------------- render
 meta = []; g = 0; ALLN = list(C) + list(THINGS)
 def obj(n): return C[n]["lane"] if n in C else THINGS[n]
+RINGM = mat("Ripple", (0.17, 0.26, 0.32), 0.25); RINGS = []
+for _ in range(3): bpy.ops.mesh.primitive_torus_add(major_radius=1, minor_radius=0.014, major_segments=48, minor_segments=6, location=(0, 0, -300)); RINGS.append(bpy.context.object); RINGS[-1].data.materials.append(RINGM)
 # ---- talking and gestures -------------------------------------------------------------------------------------
 WHO = {"GLITCH": "Glitch", "Uncle Lim": "Lim", "Egg farmer": "EggFarmer"}; ACTORS = ("Pip", "Momo", "Basil", "Glitch", "Lim", "Farmer", "EggFarmer", "Ranger", "Salesman")
 # gestures: (side, upper-arm direction, forearm direction, forearm wag) in the character's own frame: +x its left, -y forward, +z up
@@ -233,11 +265,17 @@ def auto_gesture(line, si):
     if any(k in w for k in ("look", "there", "there's", "that", "this", "here", "see", "those", "his", "her")): return "point" if si % 2 else "pointL"
     if "?" in line: return "shrug"
     return ("talkR", "both", "talkL")[si % 3]
-def mouth_state(line, t, dur):
+VOX = json.load(open(os.environ.get("VOX", "/home/user/render_scratch/film/aud/voices.json"))) if os.path.exists(os.environ.get("VOX", "/home/user/render_scratch/film/aud/voices.json")) else {}; CUR = {"env": None}
+def mouth_state(line, t, dur):          # the mouth follows the loudness of the recorded line (24 values a second); without a recording, the letters
+    env = CUR["env"]
+    if env is not None: i = int((t - 0.15) * 24); e = (sum(env[i:i + 4]) / max(1, len(env[i:i + 4]))) if 0 <= i < len(env) else 0.0; return "rest" if e < 0.10 else "wide" if e > 0.50 else "small"
     nw = len(line.split()); t0 = 0.15; t1 = min(dur - 0.2, t0 + max(0.6, nw * 0.36))
     if not line or not (t0 <= t < t1): return "rest"
     ch = line[min(len(line) - 1, int((t - t0) / (t1 - t0) * len(line)))].lower(); k = int((t - t0) * FPS)
     return "rest" if not ch.isalpha() else "wide" if ch in "ao" else ("small", "wide", "small", "rest")[k % 4]
+TARGETS = (("trap", "BoatS"), ("cage", "BoatS"), ("lamp", "Lamp"), ("your monster", "Croc"), ("crocodile", "Croc"), ("pup", "OtterPup"), ("lizard", "Lizard"), ("robot", "Glitch"), ("feather", "Heron"), ("crate", "Crate"), ("mound", "Croc"))
+def aim_target(line, pl, spk): return next((o for k_, o in TARGETS if k_ in line.lower() and o in pl and o != spk), None)
+FOLDP = {n: json.load(open(P("people/fold/%s_fold.json" % f))) for n, f in (("Farmer", "Man"), ("Ranger", "YoungWoman"))}; TAP = ("Lim", "EggFarmer", "Salesman")
 def ldir(L, d): return (L.matrix_world.to_3x3() @ Vector(d)).normalized()
 def bone_turn(rig, nm, q):          # turn one bone by a world-space rotation about its own head
     pb = rig.pose.bones[nm]; M = pb.matrix.copy(); R3 = rig.matrix_world.to_3x3().normalized(); R_ = (R3.inverted() @ q.to_matrix() @ R3).to_4x4(); h = M.translation.copy(); pb.matrix = Matrix.Translation(h) @ R_ @ Matrix.Translation(-h) @ M; bpy.context.view_layer.update()
@@ -245,22 +283,54 @@ def aimb(rig, nm, d, e):            # swing a bone a fraction e of the way towar
     pb = rig.pose.bones[nm]; cur = (rig.matrix_world.to_3x3().normalized() @ (pb.matrix.to_3x3() @ Vector((0, 1, 0)))).normalized(); bone_turn(rig, nm, Quaternion().slerp(cur.rotation_difference(d), e))
 def sm(x): x = min(1.0, max(0.0, x)); return x * x * (3 - 2 * x)
 def perform(nme, c, L, t, sp):
-    rig = c["rig"]; B = rig.pose.bones
-    if nme not in ACTORS or "LeftForeArm" not in B: return
-    bpy.context.view_layer.update()
-    if nme == sp["spk"]:
-        e = sm(min((t - 0.05) / 0.4, (sp["dur"] - 0.1 - t) / 0.4))
-        for s_, up, fo, wg in GEST[sp["g"]]:
-            pre = "Left" if s_ > 0 else "Right"; ph = math.sin(2 * math.pi * 1.5 * t + (0 if s_ > 0 else 1.3))
-            aimb(rig, pre + "Arm", ldir(L, (s_ * up[0], up[1], up[2])), e); aimb(rig, pre + "ForeArm", ldir(L, (s_ * (fo[0] + wg[0] * ph), fo[1] + wg[1] * ph, fo[2] + wg[2] * ph)), e)
-        bone_turn(rig, "Head", Quaternion(ldir(L, (1, 0, 0)), math.radians(5 * math.sin(2 * math.pi * 0.9 * t) * e))); bone_turn(rig, "Head", Quaternion(ldir(L, (0, -1, 0)), math.radians(4 * math.sin(2 * math.pi * 0.45 * t + 1) * e)))
-        if "Jaw" in B: bone_turn(rig, "Jaw", Quaternion(ldir(L, (1, 0, 0)), math.radians(JAW * {"rest": 0, "small": 9, "wide": 18}[mouth_state(sp["line"], t, sp["dur"])])))
-    elif sp["at"] is not None:          # a listener looks at the speaker and nods now and then
-        v = sp["at"] - L.matrix_world.translation; yaw = math.degrees(math.atan2(v.dot(ldir(L, (1, 0, 0))), v.dot(ldir(L, (0, -1, 0))))); yaw = max(-40, min(40, yaw)) * 0.7
-        bone_turn(rig, "Head", Quaternion(Vector((0, 0, 1)), math.radians(yaw))); bone_turn(rig, "Head", Quaternion(ldir(L, (1, 0, 0)), math.radians(3 * max(0, math.sin(1.7 * t + c["ph"])) ** 4 * 2)))
+    rig = c["rig"]; B = rig.pose.bones; R3 = rig.matrix_world.to_3x3().normalized(); tails = sorted(b.name for b in B if "Tail" in b.name); tg = sp["tg"]; ph = c["ph"]
+    for i_, b in enumerate(tails):          # tails sway all the time, a little more while speaking
+        A = R3 @ rig.data.bones[b].matrix_local.to_3x3(); q = Quaternion((0, 0, 1), math.radians((11 if nme == sp["spk"] else 7) * math.sin(2 * math.pi * 0.7 * tg + ph - 0.6 * i_))); B[b].matrix_basis = B[b].matrix_basis @ (A.inverted() @ q.to_matrix() @ A).to_4x4()
+    if "Head" not in B or nme in ("Croc", "Hatch", "Hatch2", "Lizard"): return
+    actor = nme in ACTORS and "LeftForeArm" in B; bpy.context.view_layer.update(); X = ldir(L, (1, 0, 0)); Y = ldir(L, (0, -1, 0)); Z = Vector((0, 0, 1))
+    def arm(s_, up, fo, e, hand=None):
+        pre = "Left" if s_ > 0 else "Right"; aimb(rig, pre + "Arm", ldir(L, (s_ * up[0], up[1], up[2])), e); aimb(rig, pre + "ForeArm", ldir(L, (s_ * fo[0], fo[1], fo[2])), e)
+        if hand: aimb(rig, pre + "Hand", ldir(L, (s_ * hand[0], hand[1], hand[2])), e)
+    def head(axis, deg): bone_turn(rig, "Head", Quaternion(axis, math.radians(deg)))
+    if nme == "Pip" and sp["hold"]:          # Pip's arms wrap round the pup he carries (arms lengthened 1.8x: measured 0.21 m, 0.37 m needed)
+        for pre in ("Left", "Right"): B[pre + "Arm"].matrix_basis = B[pre + "Arm"].matrix_basis @ Matrix.Scale(1.8, 4)
+        bpy.context.view_layer.update()
+        for s_ in (1, -1): arm(s_, (0.35, -0.90, -0.15), (-0.45, -0.85, -0.05), 1.0)
+        if nme == sp["spk"]: head(X, 5 * math.sin(2 * math.pi * 0.9 * t))
+        return
+    if nme == sp["spk"] and actor:
+        e = sm(min((t - 0.05) / 0.4, (sp["dur"] - 0.1 - t) / 0.4)); tgt = sp["pt"]
+        if tgt:          # present or point at the thing the line is about
+            tp = (obj(tgt).matrix_world @ Vector((-1.0, 0, 0.9))) if tgt == "BoatS" else obj(tgt).matrix_world.translation + Vector((0, 0, 0.45))          # the cages stand at the boat's stern end; v = tp - L.matrix_world.translation; pre = "Left" if v.dot(X) > 0 else "Right"; d = (tp - (rig.matrix_world @ B[pre + "Arm"].head)).normalized(); wg = 0.07 * math.sin(2 * math.pi * 1.2 * t)
+            aimb(rig, pre + "Arm", (d + Z * 0.10).normalized(), e); aimb(rig, pre + "ForeArm", (d + Z * (0.16 + wg)).normalized(), e); head(Z, max(-35, min(35, math.degrees(math.atan2(v.dot(X), v.dot(Y))))) * 0.5 * e)
+        else:
+            for s_, up, fo, wg in GEST[sp["g"]]: ph_ = math.sin(2 * math.pi * 1.5 * t + (0 if s_ > 0 else 1.3)); arm(s_, up, (fo[0] + wg[0] * ph_, fo[1] + wg[1] * ph_, fo[2] + wg[2] * ph_), e)
+        head(X, 5 * math.sin(2 * math.pi * 0.9 * t) * e); head(Y, 4 * math.sin(2 * math.pi * 0.45 * t + 1) * e)
+        if "Jaw" in B: bone_turn(rig, "Jaw", Quaternion(X, math.radians(JAW * {"rest": 0, "small": 9, "wide": 18}[mouth_state(sp["line"], t, sp["dur"])])))
+        return
+    if sp["at"] is not None and nme not in sp["away"]:          # listeners turn their heads to the speaker and nod now and then
+        v = sp["at"] - L.matrix_world.translation; head(Z, max(-50, min(50, math.degrees(math.atan2(v.dot(X), v.dot(Y))))) * 0.85); head(X, 6 * max(0, math.sin(1.7 * tg + ph)) ** 4)
+    elif nme in sp["away"]: head(Z, 30 * math.sin(2 * math.pi * 0.11 * tg + ph))          # a few look elsewhere
+    if not actor: return
+    if nme == "Pip":          # cleans his head with both paws
+        cy = (tg + ph * 1.3) % 8.0
+        if cy < 2.6:
+            e = sm(min(cy / 0.4, (2.6 - cy) / 0.4)); w = math.sin(2 * math.pi * 3.0 * tg)
+            for s_ in (1, -1): arm(s_, (0.40, -0.45, 0.60), (-0.30 + 0.12 * w * s_, -0.25, 0.90), e)
+            head(X, 12 * e)
+    elif nme == "Momo":          # licks a paw, then scratches behind the ear
+        cy = (tg + ph * 1.7) % 9.0
+        if cy < 3.0:
+            e = sm(min(cy / 0.4, (3.0 - cy) / 0.4)); w = math.sin(2 * math.pi * 2.6 * tg); lick = cy < 1.5
+            arm(-1, (0.25, -0.85, 0.15) if lick else (0.45, -0.45, 0.55), (-0.45, -0.35, 0.80 + 0.08 * w) if lick else (-0.25 + 0.14 * w, -0.20, 1.0), e); head(X, (14 + 4 * w if lick else 6) * e); head(Y, (0 if lick else -10) * e)
+    elif nme == "Basil": head(Z, 16 * math.sin(2 * math.pi * 0.20 * tg + ph)); head(Y, 7 * math.sin(2 * math.pi * 0.13 * tg))          # looks about, head tilting
+    elif nme in FOLDP and (tg + ph) % 16 < 9:          # folds the arms (the measured pose that stays outside the body)
+        f = FOLDP[nme]; ec = (tg + ph) % 16; e = sm(min(ec / 0.5, (9 - ec) / 0.5)); o_ = 0.30 + f["elbows_out"]; fy = f["forearms_forward"]; sp_ = f["forearms_apart"]
+        arm(1, (o_, -f["elbows_forward"], -f["lift"]), (-1, -fy, 0.18 + sp_), e, (-1, -fy + 0.25, 0.18 + sp_)); arm(-1, (o_, -f["elbows_forward"], -f["lift"]), (-1, -fy, 0.0 - sp_), e, (-1, -fy + 0.25, 0.0 - sp_))
+    elif nme in TAP and (tg + ph * 2) % 10 < 4.5 and "LeftFoot" in B: bone_turn(rig, "LeftFoot", Quaternion(X, math.radians(-18 * max(0, math.sin(2 * math.pi * 2.0 * tg)))))          # taps a foot
 JAW = float(os.environ.get("JAW", 1)); TESTF = [float(x) for x in os.environ.get("TESTF", "0.5").split(",")]
 for si, (sh, row) in enumerate(zip(SH, ROWS)):
-    act_, dur, who, line, note = row; n = max(1, round(dur * FPS)); meta.append(dict(shot=si, start=g, n=n, who=who, line=line, words=sh.get("words", ""), small=sh.get("small", ""), card=sh["kind"] == "CARD", act=act_)); g0 = g; g += n
+    act_, dur, who, line, note = row; vd = VOX.get(str(si), {}).get("dur"); n = max(1, round(dur * FPS), math.ceil((vd + 0.45) * FPS) if vd else 0); meta.append(dict(shot=si, start=g, n=n, who=who, line=line, words=sh.get("words", ""), small=sh.get("small", ""), card=sh["kind"] == "CARD", act=act_, rain=not sh.get("norain"), flash=bool(sh.get("flash")))); g0 = g; g += n
     if sh["kind"] == "CARD" or not (rng[0] <= si <= rng[1]): continue
     stg = sh["stg"]; ox = OX[STG_OF.get(stg, stg)]; pl = {k: list(v) for k, v in STAGE[stg].items()}
     if "only" in sh: pl = {k: v for k, v in pl.items() if k in sh["only"]}
@@ -275,25 +345,44 @@ for si, (sh, row) in enumerate(zip(SH, ROWS)):
     for nme in C:
         hem = C[nme]["extra"].get("LabCoatHem")
         if hem: hem.hide_render = not sh.get("hem")
-    SPK = WHO.get(who, who); sp = dict(spk=SPK, g=sh.get("g") or auto_gesture(line, si), dur=dur, line=line, at=None)
+    SPK = WHO.get(who, who); sp = dict(hold="Pip" in pl and "OtterPup" in pl and (Vector(pl["Pip"][:2]) - Vector(pl["OtterPup"][:2])).length < 0.5, spk=SPK, g=sh.get("g") or auto_gesture(line, si), dur=(vd + 0.5) if vd else dur, line=line, at=None, tg=0.0, pt=aim_target(line, pl, SPK), away={k for k in pl if (sum(map(ord, k)) + si) % 4 == 0 and k != SPK}); CUR["env"] = VOX.get(str(si), {}).get("env")
     mv = sh.get("mv", {}); foc = sh.get("focus"); kind = sh["kind"]
+    swim_now = [False]
     def place(t, u):          # t seconds into the shot, u = 0..1
         sp["at"] = (Vector((ox + pl[SPK][0], pl[SPK][1], pl[SPK][5] + HT.get(SPK, 1.0) * 0.8))) if SPK in pl else None
+        cs = pl.get("Croc"); swim = False; dz = 0.0          # the crocodile swims whenever she moves off the land
+        if cs:
+            dxc, dyc = mv.get("Croc", mv.get("*", (0, 0))); swim = "Walk" in (sh.get("act", {}).get("Croc") or cs[3] or "") and not on_land(ox + cs[0] + dxc * u, cs[1] + dyc * u); dz = (WATER.location.z - 0.30 * cs[4] - cs[5]) if swim else 0.0
+        swim_now[0] = swim
         for nme, (x, y, rz, mode, sc, z) in pl.items():
             dx, dy = mv.get(nme, mv.get("*", (0, 0))); L = obj(nme); L.location = (ox + x + dx * u, y + dy * u, z); L.rotation_euler = (0, 0, math.radians(rz))
             if nme not in C: L.scale = (sc, sc, sc); continue
-            c = C[nme]; s0 = sc * c["base"]
+            c = C[nme]; s0 = sc * c["base"]; tw = 0.0
+            if sp["at"] is not None and nme != SPK and nme not in mv and "*" not in mv and nme not in sh.get("lie", []) and nme not in sp["away"] and mode in (None, "stand", "Heron_Stand") and nme in ACTORS + ("OtterMum", "Heron", "Goat", "Hen", "Hen2") and z < 0.5 and sc >= 0.5 and not (nme == "Pip" and sp["hold"]):
+                vx, vy = sp["at"].x - (ox + x), sp["at"].y - y; a_ = math.radians(rz); tw = max(-70, min(70, math.degrees(math.atan2(vx * math.cos(a_) + vy * math.sin(a_), vx * math.sin(a_) - vy * math.cos(a_))))) * 0.5
             if sh.get("shrink") and nme in ("Pip", "Momo", "Basil"): a, b = sh["shrink"]; s0 = (a + (b - a) * min(1, u * 1.6)) * (1 + 0.25 * math.sin(u * 20) * (1 - min(1, u * 1.6)))
             speak = nme == SPK; br = 0.012 * math.sin(2.2 * t + c["ph"]); L.scale = (s0 * (1 - br * 0.4), s0 * (1 - br * 0.4), s0 * (1 + br))
-            L.rotation_euler = (math.radians(-82) if nme in sh.get("lie", []) else (0.02 * math.sin(2.4 * t) if speak else 0), 0, math.radians(rz + 1.5 * math.sin(1.3 * t + c["ph"])))
+            L.rotation_euler = (math.radians(-82) if nme in sh.get("lie", []) else (0.02 * math.sin(2.4 * t) if speak else 0), 0, math.radians(rz + tw + 1.5 * math.sin(1.3 * t + c["ph"])))
             if nme in sh.get("hop", []): L.location.z += 0.10 * abs(math.sin(5 * t))
             m_ = sh.get("act", {}).get(nme) or mode or c["dflt"] or "stand"; key = next((k for k in c["caches"] if m_ in k), "stand"); fr = c["caches"][key]; k_ = int(t * 24) % len(fr)
+            if nme == "Heron" and key in ("Heron_Stand", "stand") and "Heron_Flap" in c["caches"]:          # now and then the heron opens its wings and flaps once
+                hc = (sp["tg"] + c["ph"]) % 7.0; fl = c["caches"]["Heron_Flap"]
+                if hc < len(fl) / 24: key = "Heron_Flap"; fr = fl; k_ = int(hc * 24)
             for pb in c["rig"].pose.bones: pb.matrix_basis = fr[k_][pb.name]
             perform(nme, c, L, t, sp)
+            if swim and nme == "Croc":          # low in the water, body swaying, tail sweeping from side to side
+                L.location.z += dz + 0.012 * math.sin(2.6 * t); L.rotation_euler.z += math.radians(3 * math.sin(2 * math.pi * 0.8 * t))
+                for pb in c["rig"].pose.bones: pb.matrix_basis = Matrix.Identity(4)
+                for i_, b in enumerate(("Tail1", "Tail2", "Tail3", "Tail4")): pb = c["rig"].pose.bones[b]; pb.rotation_mode = 'XYZ'; pb.rotation_euler = (0, 0, math.radians((12 + 5 * i_) * math.sin(2 * math.pi * 0.8 * t - 0.9 * i_)))
+            if swim and nme in ("Hatch", "Hatch2") and (Vector(pl[nme][:2]) - Vector(cs[:2])).length < 3.6: L.location.z += dz + 0.012 * math.sin(2.6 * t)
             w = c["extra"].get("Heron_Wings")
             if w: w.hide_render = key == "Heron_Stand" or key == "stand"
             if c["pics"]:
-                tb = (t + c["ph"] * 0.35) % 3.4; es = "closed" if 1.25 <= tb < 1.25 + 1.01 / FPS else "half" if 1.25 + 1.01 / FPS <= tb < 1.25 + 2.02 / FPS else "open"; c["tx"].image = c["talk"][(es, mouth_state(line, t, dur) if speak else "rest")] if c["talk"] else c["pics"][es]
+                tb = (t + c["ph"] * 0.35) % (3.4 if speak else 2.3); es = "closed" if 1.25 <= tb < 1.25 + 1.01 / FPS else "half" if 1.25 + 1.01 / FPS <= tb < 1.25 + 2.02 / FPS else "open"; c["tx"].image = c["talk"][(es, mouth_state(line, t, dur) if speak else "rest")] if c["talk"] else c["pics"][es]
+    def ripples(t):
+        for i_, r in enumerate(RINGS):
+            if not swim_now[0]: r.location.z = -300; continue
+            Lc = obj("Croc"); a_ = Lc.rotation_euler.z; pq = (t * 0.45 + i_ / 3) % 1; r.location = (Lc.location.x - math.sin(a_) * (0.3 + 1.8 * pq), Lc.location.y + math.cos(a_) * (0.3 + 1.8 * pq), WATER.location.z + 0.006); r.rotation_euler = (0, 0, a_); r.scale = (0.45 + 1.2 * pq, 0.9 + 1.5 * pq, 1)
     place(0, 0); bpy.context.view_layer.update()
     def centre(nme, t=0):
         x, y, rz, mode, sc, z = pl[nme]; dx, dy = mv.get(nme, mv.get("*", (0, 0))); return Vector((ox + x, y, z)), HT.get(nme, 1.0) * sc, max(WD.get(nme, 0.8) * sc, 0.3)
@@ -307,11 +396,12 @@ for si, (sh, row) in enumerate(zip(SH, ROWS)):
         if kind == "HIGH": Dd = max(Dd, 14) * sh.get("D", 1.0); elv = Dd * 0.75
         else: Dd *= sh.get("D", 1.0); elv = Dd * (0.16 if kind == "GRP" else 0.24) if elv is None else elv
     mall = mv.get("*")
+    # push stays 1.0: NO slow push-in. The teacher forbids shots that creep in on the characters.
     frames = [0] if not TEST else [n // 2]
     for j in (range(n) if not TEST else sorted({min(n - 1, int(n * f)) for f in TESTF})):
         fp = os.path.join(OUT, "g_%05d.jpg" % (g0 + j)) if not TEST else os.path.join(OUT, "t_%03d_%03d.jpg" % (si, j))
         if os.path.exists(fp): continue
-        t = j / FPS; u = j / max(1, n - 1) if n > 1 else 0.5; place(t, u); push = 1 - 0.06 * u; a = math.radians(az); tg = tgt + (Vector((mall[0] * u, mall[1] * u, 0)) if mall else Vector((0, 0, 0)))
+        t = j / FPS; u = j / max(1, n - 1) if n > 1 else 0.5; sp["tg"] = (g0 + j) / FPS; place(t, u); ripples(t); nz.inputs["W"].default_value = (g0 + j) / FPS * 0.35; wv.inputs["Phase Offset"].default_value = (g0 + j) / FPS * 1.6; push = 1.0; a = math.radians(az); tg = tgt + (Vector((mall[0] * u, mall[1] * u, 0)) if mall else Vector((0, 0, 0)))
         CAM.location = tg + Vector((Dd * push * math.sin(a), -Dd * push * math.cos(a), elv)); CAM.rotation_euler = (tg - CAM.location).to_track_quat('-Z', 'Y').to_euler()
         RAIN.location = (tg.x + random.uniform(-1, 1), CAM.location.y + 2.2 + random.uniform(0, 1), tg.z - 3.0 + random.uniform(-0.4, 0)); light(sh.get("light", "night"), flash=bool(sh.get("flash")) and j in (1, 2))
         bpy.context.view_layer.update(); scn.render.filepath = fp; bpy.ops.render.render(write_still=True)

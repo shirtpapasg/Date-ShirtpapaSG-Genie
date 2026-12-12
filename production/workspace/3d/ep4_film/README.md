@@ -30,3 +30,20 @@ mouths should move "like how you animate mouth movement in the 2D TheOneApp expl
   point, arms up, shrug; chosen from the line, or `g=` on a shot); head nods; listeners turn their heads to the
   speaker. The old speaking bounce is removed. Close-ups are a little wider so hands are in frame.
 - Rendered into `/home/user/render_scratch/film/frames2` in six bounded ranges, two at a time.
+
+## Second cut, the teacher's notes of 12 Dec 2026 (all built into `ep4_film.py`, `ep4_sound.py`, `ep4_post.py`)
+
+- NO slow push-in on any shot (standing rule, see HANDOVER).
+- Voices, sound effects, rain and music: `ep4_sound.py` (the 2D series' own Kokoro voice recipes and `sau/sfx_lib.py`).
+  Farmer, Egg farmer, Ranger and Salesman are new guest voices chosen here, not yet heard by the teacher.
+  Shots lengthen to fit their recorded line; mouths follow the recording's loudness.
+- Crocodile swims low with a sweeping tail and ripples whenever she moves off the land; the water has moving waves.
+- Pip's arms wrap the pup (arms lengthened 1.8x for the carry; pup at 0.60, back against his chest).
+- No speaking bounce; speaker nods; listeners blink more often and turn head and body to the speaker; a few look away.
+- Tails sway always. Idle habits: Pip cleans his head, Momo licks a paw and scratches, Basil looks about, the heron
+  flaps once now and then, Farmer and Ranger fold their arms (the measured pose), Lim / Egg farmer / Salesman tap a foot.
+- The speaker presents or points at the thing the line names (cages, lamp, crocodile, pup ...).
+- People stand scattered, not in a row. Mangroves have stilt roots, hanging roots and breathing roots.
+- Poly Haven (CC0) rocks, ferns and a stump from `assets/polyhaven/models`, repainted flat.
+- Title card: two lightning flashes and thunder.
+- Frames: `/home/user/render_scratch/film/frames3`, six shot ranges, two at a time. Voices: `/home/user/render_scratch/film/aud`.

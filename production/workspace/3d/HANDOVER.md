@@ -304,3 +304,8 @@ ahead and built, then render. I want to see it ready in the morning 8am". So for
 her plainly what 8 a.m. can be: a FIRST CUT of the whole script (about 5 or 6 pictures a second, 960x540 enlarged,
 captions for lines, no voices, no talking mouths), not the finished 1920x1080 at 60. No graphics card rented (that
 rule needs its own OK). Props: `ep4_props/ep4_props.py OUTDIR` → eleven `.blend` files and `props_sheet.jpg`.
+
+## STANDING RULE (teacher, 12 Dec 2026): no slow push-in
+
+"you are making the same mistakes where the shots are slowly panning into the characters. I warned you about this."
+Shots hold still. Never add a slow creep, push-in or zoom on the characters. A camera may move only to follow action.
