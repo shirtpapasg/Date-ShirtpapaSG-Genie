@@ -70,9 +70,9 @@ S.hook = (() => { const s = scene("hook", "#ffd166", "#ef476f"), st = xWhole(s);
   s.B = el("g", {}, st); dB(s.B, "#caf0f8", "#ffe5b4");
   const card = (title, sub, c1, c2, draw) => { const g = el("g", {}, s.B); el("rect", xA({x: -250, y: -330, width: 500, height: 660, rx: 34, fill: xGrad([[0, c1], [1, c2]]), "stroke-width": 8, filter: "url(#sh)"}), g);
     g.d = el("g", {}, g); draw(g.d); xT(g, 0, 200, title, 58, "#fff"); xT(g, 0, 272, sub, 50, "#ffe14d"); return g; };
-  s.cNY = card("NEW YORK", "winter", "#4361ee", "#a9c6e8", d => { const th = g19Thermo(d, 240); tf(th, "translate(120 40) scale(.8)"); th.at(-2); s.thNY = th; const f = dFlake(d, 60); tf(f, "translate(-90 -120)"); const f2 = dFlake(d, 36); tf(f2, "translate(-60 20)"); });
+  s.cNY = card("NEW YORK", "winter", "#4361ee", "#a9c6e8", d => { const th = g19Thermo(d, 240, {min: -10, max: 40, zero: false, marks: [[0, "0 °C"]], fs: 44});   /* FIX: about 0 °C in New York, labelled on the tube side away from Singapore */ tf(th, "translate(120 40) scale(.8)"); th.at(1); s.thNY = th; const f = dFlake(d, 60); tf(f, "translate(-90 -120)"); const f2 = dFlake(d, 36); tf(f2, "translate(-60 20)"); });
   s.cSY = card("SYDNEY", "summer", "#f77f00", "#ffd166", d => { const su = dSun(d, 80); tf(su, "translate(0 -60)"); s.suSY = su; });
-  s.cSG = card("SINGAPORE", "warm all year", "#2a9d8f", "#95d5b2", d => { const su = dSun(d, 52); tf(su, "translate(100 -170)"); s.suSG = su;
+  s.cSG = card("SINGAPORE", "warm all year", "#2a9d8f", "#95d5b2", d => { const su = dSun(d, 52); tf(su, "translate(100 -170)"); s.suSG = su; const thS = g19Thermo(d, 240, {min: -10, max: 40, zero: false, marks: [[31, "31 °C"]], fs: 44}); tf(thS, "translate(170 70) scale(.7)"); thS.at(31);   /* FIX: about 31 °C in Singapore */
     const pm = el("g", {transform: "translate(-60 110) scale(.75)"}, d); el("path", xA({d: "M-12 0 Q-22 -160 10 -300 L26 -296 Q0 -160 10 0 Z", fill: "#8d6e63", "stroke-width": 5}), pm);
     for (let k = 0; k < 6; k++) { const a = (-160 + k * 28) * Math.PI / 180; el("path", {d: `M20 -298 Q${20 + 90 * Math.cos(a)} ${-298 + 90 * Math.sin(a) - 30} ${20 + 160 * Math.cos(a)} ${-298 + 160 * Math.sin(a) + 40}`, stroke: "#2d6a4f", "stroke-width": 26, fill: "none", "stroke-linecap": "round"}, pm); } });
   s.C = el("g", {}, st); dB(s.C, "#03045e", "#240046"); seed = 5; for (let i = 0; i < 70; i++) el("circle", {cx: -150 + rnd() * 1920, cy: -60 + rnd() * 1080, r: 1 + rnd() * 3, fill: "#fff", opacity: .4 + rnd() * .5}, s.C);
@@ -80,7 +80,7 @@ S.hook = (() => { const s = scene("hook", "#ffd166", "#ef476f"), st = xWhole(s);
   s.run = t => { const a = (w, f) => xW("hook", w, f), t0 = SC.hook.t0, tB = a("winter", .3) - .15, tC = a("who", .8) - .1;
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, t >= tC);
     tf(s.cal, `translate(810 ${470}) scale(${Math.max(0, pop(t, t0 - .15)) * .95}) rotate(${-3 + Math.sin(t * 2)})`); xStampRun(s.same, 1180, 760, t, a("same", .05) + .1, -10); s.flA.run(t, .5);
-    [[s.cNY, "new", 270], [s.cSY, "sydney", 810], [s.cSG, "singapore", 1350]].forEach(([g, w, x]) => popAt(g, x, 480, t, a(w, .5) - .15)); s.suSY.run(t); s.suSG.run(t);
+    [[s.cNY, "new", 270], [s.cSY, "sydney", 810], [s.cSG, "singapore", 1350]].forEach(([g, w, x]) => popAt(g, x, 480, t, w === "new" ? tB + .02 : a(w, .5) - .15));   /* FIX: the New York card lands with the cut (no blank frame) */ s.suSY.run(t); s.suSG.run(t);
     s.gl.view(lerp(103.8, -157.4, ease(ramp(t, tC, tC + 2.5))), 5); tf(s.gl, "translate(810 520)"); s.clk.set((t - tC) * 6, ((t - tC) * 360) % 60); tf(s.clk, "translate(1330 290)");
     popAt(s.qC, 810, 120, t, tC + .1); eQRun(s.qm, 320, 330, t, tC + .4); };
   return s; })();
@@ -96,14 +96,14 @@ S.answer = (() => { const s = scene("answer", "#3a0ca3", "#7209b7"), st = xWhole
   s.B = el("g", {}, st); dB(s.B, "#caf0f8", "#ffe5b4"); s.chB = chip(s.B, "✅ LAST TIME", "#06d6a0", {fs: 40, ink: INK}); s.qB = chip(s.B, "🎄 On Christmas Day...", "#e63946", {fs: 54});
   const card = (title, sub, c1, c2, draw) => { const g = el("g", {}, s.B); el("rect", xA({x: -270, y: -300, width: 540, height: 600, rx: 34, fill: xGrad([[0, c1], [1, c2]]), "stroke-width": 8, filter: "url(#sh)"}), g);
     g.d = el("g", {}, g); draw(g.d); xT(g, 0, 190, title, 58, "#fff"); xT(g, 0, 262, sub, 64, "#ffe14d"); return g; };
-  s.cSG = card("SINGAPORE", "HOT ☀️", "#e85d04", "#ffd166", d => { const su = dSun(d, 60); tf(su, "translate(90 -150)"); s.suSG = su;
+  s.cSG = card("SINGAPORE", "HOT ☀️", "#e85d04", "#ffd166", d => { const su = dSun(d, 60); tf(su, "translate(90 -150)"); s.suSG = su; const thS = g19Thermo(d, 240, {min: -10, max: 40, zero: false, marks: [[31, "31 °C"]], fs: 44}); tf(thS, "translate(180 40) scale(.7)"); thS.at(31);   /* FIX: about 31 °C in Singapore */
     const pm = el("g", {transform: "translate(-80 110) scale(.75)"}, d); el("path", xA({d: "M-12 0 Q-22 -160 10 -300 L26 -296 Q0 -160 10 0 Z", fill: "#8d6e63", "stroke-width": 5}), pm);
     for (let k = 0; k < 6; k++) { const q = (-160 + k * 28) * Math.PI / 180; el("path", {d: `M20 -298 Q${20 + 90 * Math.cos(q)} ${-298 + 90 * Math.sin(q) - 30} ${20 + 160 * Math.cos(q)} ${-298 + 160 * Math.sin(q) + 40}`, stroke: "#2d6a4f", "stroke-width": 26, fill: "none", "stroke-linecap": "round"}, pm); } });
-  s.cNY = card("NEW YORK", "COLD ❄️", "#4361ee", "#a9c6e8", d => { const th = g19Thermo(d, 240); tf(th, "translate(120 20) scale(.8)"); th.at(-2); const f = dFlake(d, 60); tf(f, "translate(-90 -120)"); const f2 = dFlake(d, 36); tf(f2, "translate(-60 20)"); });
+  s.cNY = card("NEW YORK", "COLD ❄️", "#4361ee", "#a9c6e8", d => { const th = g19Thermo(d, 240, {min: -10, max: 40, zero: false, marks: [[0, "0 °C"]], fs: 44});   /* FIX: about 0 °C in New York, labelled on the tube side away from Singapore */ tf(th, "translate(120 20) scale(.8)"); th.at(1); const f = dFlake(d, 60); tf(f, "translate(-90 -120)"); const f2 = dFlake(d, 36); tf(f2, "translate(-60 20)"); });
   s.C = el("g", {}, st); dB(s.C, "#ffbe0b", "#fb5607"); s.qq = el("g", {}, s.C); xT(s.qq, 0, 0, "How can the same day", 100, "#fff"); xT(s.qq, 0, 125, "be so different?", 100, "#fff");
   s.miniSG = card("SINGAPORE", "HOT ☀️", "#e85d04", "#ffd166", d => { const su = dSun(d, 60); tf(su, "translate(0 -60)"); s.suM = su; }); s.C.appendChild(s.miniSG);
   s.miniNY = card("NEW YORK", "COLD ❄️", "#4361ee", "#a9c6e8", d => { const f = dFlake(d, 80); tf(f, "translate(0 -60)"); }); s.C.appendChild(s.miniNY); s.qC = eQ(s.C, 200, "#fff");
-  s.D = el("g", {}, st); bSpace(s.D, 27); s.sunD = dSun(s.D, 130); s.raysD = cRays(s.D); s.tD = cTilt(s.D, 330); s.stD = xRubber(s.D, "TILTED!", "#e63946", 84); s.fD = chip(s.D, "🔎 Let's find out!", "#f72585", {fs: 56});
+  s.D = el("g", {}, st); bSpace(s.D, 27); s.sunD = g19Sun(s.D, 130); s.raysD = cRays(s.D); s.tD = cTilt(s.D, 330); s.stD = xRubber(s.D, "TILTED!", "#e63946", 84); s.fD = chip(s.D, "🔎 Let's find out!", "#f72585", {fs: 56});
   s.run = t => { const a = (w, f) => xW("answer", w, f), t0 = SC.answer.t0, tB = a("christmas", .15) - .15, tC = a("how", .4) - .1, tD = a("sunlight", .7) - .25;
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, xIn(t, tC, tD)); xVis(s.D, t >= tD);
     tf(s.last, `translate(810 ${470 + 6 * Math.sin(t * 2)}) scale(${Math.max(0, pop(t, t0 - .25)) * (1 + .03 * ramp(t, t0, tB))})`); s.lA.run(t);
@@ -116,7 +116,9 @@ S.answer = (() => { const s = scene("answer", "#3a0ca3", "#7209b7"), st = xWhole
   return s; })();
 
 /* the welcome board: a cut to a closer framing on "how Singapore" and back to the wide one on "who" (no picture over 10 s) */
-(function () { const W0 = S.welcome.run; S.welcome.run = t => { W0(t); const c2 = cue("welcome", "singapore", .45) - .4, c3 = cue("welcome", "who", .8) - .1;
+(function () { const W0 = S.welcome.run; S.welcome.run = t => { W0(t);
+  /* FIX 12 Dec 2026: the board's first row lands with the board (no empty "TODAY YOU'LL LEARN" card) */
+  { const tb = cue("welcome", "today", .25) - .35, r = S.welcome.rows[0]; if (r) { const k = Math.max(0, pop(t, tb + .2)), tw = cue("welcome", r.cw, .5) - .1, bm = .06 * on(t, tw, tw + .5, .15); tf(r.g, `translate(${-60 * (1 - Math.min(1, k))} 0) translate(-450 -120) scale(${1 + bm}) translate(450 120)`); op(r.g, clamp(k)); } } const c2 = cue("welcome", "singapore", .45) - .4, c3 = cue("welcome", "who", .8) - .1;
   if (xIn(t, c2, c3)) { const b = S.welcome.board; tf(b, b.getAttribute("transform") + " translate(0 12) scale(1.18)"); } }; })();
 
 /* ---------- the tilted globe, seen from the side, the Sun far off to the LEFT (December): the axis leans 23.4 degrees, its north end
@@ -144,7 +146,7 @@ function cRays(p, n = 7) { const g = el("g", {}, p); g.r = []; for (let i = 0; i
    "WARM ALL YEAR", the Sun high over an HDB estate inset. */
 S.tilt = (() => { const s = scene("tilt", "#03045e", "#240046"), st = xWhole(s), SX = SHORT ? 270 : 130, RX = SHORT ? 400 : 290;
   const space = (p, c1, c2) => { dB(p, c1, c2); seed = 21; for (let i = 0; i < 60; i++) el("circle", {cx: -150 + rnd() * 1920, cy: -60 + rnd() * 1080, r: 1 + rnd() * 2.5, fill: "#fff", opacity: .35 + rnd() * .5}, p); };
-  s.A = el("g", {}, st); space(s.A, "#03045e", "#240046"); s.sunA = dSun(s.A, 150); s.raysA = cRays(s.A); s.tA = cTilt(s.A, 340);
+  s.A = el("g", {}, st); space(s.A, "#03045e", "#240046"); s.sunA = g19Sun(s.A, 150); s.raysA = cRays(s.A); s.tA = cTilt(s.A, 340);
   s.arc = el("path", {fill: "none", stroke: "#ffd60a", "stroke-width": 8}, s.A); s.vert = el("path", {stroke: "#fff", "stroke-width": 5, "stroke-dasharray": "10 10", opacity: .7}, s.A);
   s.deg = g19Label(s.A, "23.4°", INK, 52, "#ffd60a"); s.stA = xRubber(s.A, "TILTED!", "#e63946", 84);
   const half = (p, col, up) => { const id = "hh" + (++xUid), cp = el("clipPath", {id}, xDefs()); el("rect", {x: -2000, y: up ? -2000 : 0, width: 4000, height: 2000}, cp); return el("circle", {r: 340, fill: col, opacity: .35, "clip-path": `url(#${id})`}, p); };

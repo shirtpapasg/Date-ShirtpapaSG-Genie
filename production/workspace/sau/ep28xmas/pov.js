@@ -24,8 +24,8 @@ function oNYPark(p) { const g = el("g", {}, p); dB(g, "#8ea8c3", "#e9eef3");
   el("rect", {x: -700, y: 880, width: 3300, height: 400, fill: "#dfe7ec", stroke: INK, "stroke-width": 6}, g); return g; }
 // the footprint bar under a beam: a double arrow of length F (scene units) with a label
 function bSpan(p, col = "#e63946") { const g = el("g", {}, p); g.l = el("path", {stroke: col, "stroke-width": 8, fill: "none", "stroke-linecap": "round"}, g);
-  g.lab = g19Label(g, "", INK, 36); g.set = (F, text) => { set(g.l, "d", `M${-F / 2} 0 H${F / 2} M${-F / 2} -18 V18 M${F / 2} -18 V18`); g.lab.querySelector("text").textContent = text;
-    const r = g.lab.querySelector("rect"), w = text.length * 36 * .56 + 40; set(r, "x", -w / 2); set(r, "width", w); tf(g.lab, "translate(0 -46)"); }; return g; }
+  const FS = SHORT ? 50 : 36; g.lab = g19Label(g, "", INK, FS);   /* FIX: Short labels at least 36 px on screen */ g.set = (F, text) => { set(g.l, "d", `M${-F / 2} 0 H${F / 2} M${-F / 2} -18 V18 M${F / 2} -18 V18`); g.lab.querySelector("text").textContent = text;
+    const r = g.lab.querySelector("rect"), w = text.length * FS * .56 + 40; set(r, "x", -w / 2); set(r, "width", w); tf(g.lab, `translate(0 ${SHORT ? -56 : -46})`); }; return g; }
 
 /* ======================================================================================================================
    1. povDive (j0, silent): the Sun, close and huge, glowing; the camera dives into its light -> a white flash -> a tunnel of golden light
@@ -48,14 +48,14 @@ S.povDive = (() => { const s = scene("povDive", "#fb8500", "#ffb703"), st = xWho
 S.povSpace = (() => { const s = scene("povSpace", "#03045e", "#000814"), st = xWhole(s);
   s.A = el("g", {}, st); bSpace(s.A, 8); s.glow = el("g", {}, s.A); el("circle", {r: 560, fill: "#fff3b0", opacity: .9, filter: "url(#blur)"}, s.glow); el("circle", {r: 380, fill: "#ffd166", opacity: .9}, s.glow);
   s.st = field(s.A, 70, 11, e => el("circle", {r: 6, fill: "#fff"}, e), .1); s.dot = el("g", {}, s.A); el("circle", {r: 100, fill: "#4cc9f0", opacity: .4, filter: "url(#blur)"}, s.dot);
-  el("circle", {r: 60, fill: xGrad([[0, "#4fb3e8"], [1, "#0b4f8a"]], "radialGradient", {cx: .4, cy: .35, r: .75}), stroke: INK, "stroke-width": 4}, s.dot);
+  s.dg = g19Globe(s.dot, 60, {sunAng: 180, sunZ: .75}); s.dg.view(60, 8);   /* FIX (teacher): the Earth ahead is the real globe (continents, clouds, ice, lit from the Sun behind us), not a plain blue disc */
   s.tm = el("g", {}, s.A); el("rect", xA({x: -200, y: -62, width: 400, height: 124, rx: 30, fill: "#1b1b3a", stroke: "#ffd60a", "stroke-width": 6}), s.tm);
   s.tmT = xT(s.tm, 0, 30, "0:00", 84, "#ffd60a", {class: ""}); s.tmL = xT(s.tm, 0, -82, "TIME FROM THE SUN", 30, "#fff");
-  s.B = el("g", {}, st); bSpace(s.B, 9, "#023e8a", "#03045e"); s.gl = g19Globe(s.B, 360); s.gl.view(103.8, 8); s.earth = xWord(s.B, "EARTH!", "#06d6a0", 110);
+  s.B = el("g", {}, st); bSpace(s.B, 9, "#023e8a", "#03045e"); s.gl = g19Globe(s.B, 360, {sunAng: 180, sunZ: .75}); s.gl.view(103.8, 8); s.earth = xWord(s.B, "EARTH!", "#06d6a0", 110);
   s.xm = chip(s.B, "🎄 CHRISTMAS DAY · 25 DECEMBER", "#e63946", {fs: 54}); s.tag = bTag(st);
   s.run = t => { const t0 = SC.povSpace.t0, a = (w, f) => xW("j1", w, f), tB = a("earth", .7) - .25; xVis(s.A, t < tB); xVis(s.B, t >= tB);
     bFly(s.st, (t - t0) * .5, 900); tf(s.glow, `translate(${-260 - 30 * (t - t0)} 480) scale(${1 - .06 * (t - t0)})`);
-    const kd = ramp(t, t0, tB); tf(s.dot, `translate(${lerp(1050, 810, kd)} ${lerp(420, 480, kd)}) scale(${lerp(.12, 3.4, kd * kd * kd)})`);
+    const kd = ramp(t, t0, tB); tf(s.dot, `translate(${lerp(1050, 810, kd)} ${lerp(420, 480, kd)}) scale(${lerp(.12, 3.4, kd * kd * kd)})`); s.dg.view(60 - 6 * (tB - t), 8);   /* slow spin, ending where the big globe starts */
     const secs = 500 * ramp(t, t0 + .5, a("minutes", .5) + .3), mm = Math.floor(secs / 60), ss = Math.floor(secs % 60); s.tmT.textContent = `${mm}:${String(ss).padStart(2, "0")}`;
     popAt(s.tm, 810, 860, t, a("eight", .4) - .8); set(s.tmT, "fill", secs >= 499 ? "#06d6a0" : "#ffd60a");
     tf(s.gl, `translate(810 520) scale(${lerp(.9, 1, ease(ramp(t, tB, tB + 1.5)))})`); s.gl.view(lerp(60, 103.8, ease(ramp(t, tB, tB + 2.5))), 8);
@@ -72,7 +72,7 @@ S.povSG = (() => { const s = scene("povSG", "#023e8a", "#03045e"), st = xWhole(s
   s.pin = s.gl.pin(103.82, 1.35, "#e63946", "Singapore", {dx: 120, dy: -100}); s.eqL = g19Label(s.A, "EQUATOR", INK, 40, "#ffd60a");
   s.B = el("g", {}, st); s.cam = el("g", {}, s.B); s.map = g19Map(s.cam, GEO28.SG, {main: "land"}); s.cl = field(s.B, 14, 31, e => { const q = g19Puff(e, 150, 5); tf(q, "scale(1.4)"); }, .25);
   s.B2 = el("g", {}, s.B); s.bl = g19Label(s.B2, "SINGAPORE", INK, 46);
-  s.C = el("g", {}, st); s.gC = bGround(s.C, {bx: 980}); eBlocks(s.gC.back, 880); s.sun = dSun(s.gC.back, 70); s.span = bSpan(s.gC.top); s.th = g19Thermo(s.gC.top, 300);
+  s.C = el("g", {}, st); s.gC = bGround(s.C, {bx: 980}); eBlocks(s.gC.back, 880); s.sun = dSun(s.gC.back, 70); s.span = bSpan(s.gC.top); s.th = g19Thermo(s.gC.top, 300, {min: -10, max: 40, zero: false, marks: [[30, "30 °C"]], fs: SHORT ? 62 : 38});   /* FIX: no "0 °C" mark beside Singapore */
   s.small = chip(s.C, "☀️ ONE SMALL SPOT", "#f77f00", {fs: 50}); s.warm = xWord(s.C, "WARM!", "#ffd60a", 140); s.tag = bTag(st);
   s.run = t => { const t0 = SC.povSG.t0, a = (w, f) => xW("j2", w, f), tB = a("you", .35) - .15, tC = a("all", .63) - .15;
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, t >= tC);
@@ -88,7 +88,7 @@ S.povSG = (() => { const s = scene("povSG", "#023e8a", "#03045e"), st = xWhole(s
     tf(s.sun, `translate(${980 - 880 * Math.cos(65 * Math.PI / 180)} ${880 - 880 * Math.sin(65 * Math.PI / 180)})`); s.sun.run(t);
     s.gC.beam.set(65, ease(ramp(t, tC, tC + .9)), on(t, tC + .9, 1e9) * (1 + .15 * Math.sin(t * 5)));
     tf(s.span, "translate(980 905)"); s.span.set(s.gC.beam.F, "SMALL SPOT"); op(s.span, ramp(t, a("small", .55) - .1, a("small", .55) + .2));
-    popAt(s.small, 1250, 170, t, a("spot", .7) - .5); tf(s.th, `translate(${SHORT ? 1300 : 1500} 800) scale(.8)`); s.th.at(lerp(20, 32, ease(ramp(t, a("warm", .9) - .3, a("warm", .9) + .6)))); op(s.th, ramp(t, tC + .5, tC + .8));
+    popAt(s.small, SHORT ? 1060 : 1250, 170, t, a("spot", .7) - .5);   /* FIX: inside the Short frame */ tf(s.th, `translate(${SHORT ? 1300 : 1500} 800) scale(.8)`); s.th.at(lerp(20, 32, ease(ramp(t, a("warm", .9) - .3, a("warm", .9) + .6)))); op(s.th, ramp(t, tC + .5, tC + .8));
     xWordRun(s.warm, 560, 300, t, a("warm", .9), 2); bTagRun(s.tag, t, t0, t0 + 1.5); };
   return s; })();
 
@@ -109,26 +109,26 @@ S.povHop = (() => { const s = scene("povHop", "#03045e", "#240046"), st = xWhole
    "twice" -> on "Weaker" both thermometers: warm in Singapore, cold in New York, "COLDER!". */
 S.povNY = (() => { const s = scene("povNY", "#03045e", "#240046"), st = xWhole(s);
   s.A = el("g", {}, st); bSpace(s.A, 19); s.gl = g19Globe(s.A, 380); s.pin = s.gl.pin(-74.0, 40.7, "#e63946", "New York", {dx: 0, dy: -110});
-  s.B = el("g", {}, st); oNYPark(s.B); s.ppl = [[420, "#264653", "#e63946"], [600, "#6d597a", "#ffd166"], [1130, "#3a5a40", "#4cc9f0"]].map(([x, c, sc], i) => { const q = dCoat(s.B, {col: c, scarf: sc, h: 260 + 30 * (i % 2)}); q.x = x; return q; });
+  s.B = el("g", {}, st); oNYPark(s.B); s.ppl = [[280, "#264653", "#e63946"], [820, "#6d597a", "#ffd166"], [1130, "#3a5a40", "#4cc9f0"]].map(([x, c, sc], i) => { const q = dCoat(s.B, {col: c, scarf: sc, h: 260 + 30 * (i % 2)}); q.x = x; return q; }); g19Lanes(s.ppl, {y0: 856, gap: 14});   /* FIX: own lanes */
   s.bmB = dBeam(el("g", {transform: "translate(900 880)"}, s.B), 240); s.sunB = dSun(s.B, 60); s.slant = chip(s.B, "↘ A LOW SLANT", "#4361ee", {fs: 50});
   s.C = el("g", {}, st); dB(s.C, "#e9f5ff", "#fdf0d5");
   const panel = (x, title, col, elev, gcol) => { const g = el("g", {transform: SHORT ? `translate(810 ${x < 800 ? 110 : 730}) scale(.75) translate(0 -530)` : `translate(${x} 0)`}, s.C), c = xClip(g, ["rect", {x: -470, y: 150, width: 940, height: 760, rx: 34}]);
     dB(c, ...(elev > 45 ? ["#4cc9f0", "#caf0f8"] : ["#8ea8c3", "#dce3ea"])); el("rect", {x: -700, y: 760, width: 1400, height: 300, fill: gcol, stroke: INK, "stroke-width": 6}, c);
     g.beam = dBeam(el("g", {transform: "translate(120 760)"}, c), 200); g.elev = elev; g.span = bSpan(el("g", {transform: "translate(120 800)"}, c));
     el("rect", {x: -470, y: 150, width: 940, height: 760, rx: 34, fill: "none", stroke: INK, "stroke-width": 8}, g);
-    g.t = chip(g, title, col, {fs: 46}); tf(g.t, "translate(0 150)"); op(g.t, 1); g.th = g19Thermo(c, 260); return g; };
+    g.t = chip(g, title, col, {fs: 46}); tf(g.t, "translate(0 150)"); op(g.t, 1); g.th = g19Thermo(c, 260, {min: -10, max: 40, zero: false, marks: [elev > 45 ? [30, "30 °C"] : [0, "0 °C"]], fs: SHORT ? 72 : 46}); return g; };
   s.pS = panel(330, "☀️ SINGAPORE", "#f77f00", 65, "#95d5b2"); s.pN = panel(1290, "❄️ NEW YORK", "#4361ee", 26, "#ced4da");
   s.x2 = xWord(s.C, "×2", "#e63946", 150); s.cold = xWord(s.C, "WEAKER, SO COLDER!", "#4cc9f0", 84); s.same = chip(s.C, "THE SAME BEAM", "#1b1b3a", {fs: 48}); s.tag = bTag(st);
   s.run = t => { const t0 = SC.povNY.t0, a = (w, f) => xW("j4", w, f), tB = a("here", .2) - .15, tC = a("the", .45) - .15;
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, t >= tC);
     const kA = ease(ramp(t, t0 - .4, t0 + 1.2)); s.gl.view(lerp(-60, -74, kA), lerp(30, 40.7, kA)); tf(s.gl, `translate(810 500) scale(${lerp(1, 1.3, ease(ramp(t, t0, tB)))})`); s.gl.pinRun(s.pin, t, a("new", .1));
-    s.ppl.forEach((q, i) => { const x = q.x + 30 * (t - tB) * (i % 2 ? -1 : 1); tf(q, `translate(${x} 880)`); q.walk((t - tB) * 5 + i); });
+    s.ppl.forEach((q, i) => { const x = q.x + 30 * (t - tB) * (i % 2 ? -1 : 1); q.go(x, q.laneY, {dir: i % 2 ? -1 : 1}); });   /* FIX: each walker faces its way (the middle one walked backwards); steps follow the distance */
     const kb = ease(ramp(t, tB + .1, tB + 1.1)); s.bmB.set(26, kb, on(t, tB + 1.1, 1e9) * .55); tf(s.sunB, `translate(${900 - 1000 * Math.cos(26 * Math.PI / 180)} ${880 - 1000 * Math.sin(26 * Math.PI / 180)})`); s.sunB.run(t);
     popAt(s.slant, 810, 70, t, a("slant", .4) - .1);
     [s.pS, s.pN].forEach((g, i) => { const k = ease(ramp(t, tC + .1 + i * .35, tC + 1 + i * .35)); g.beam.set(g.elev, k, on(t, tC + 1 + i * .35, 1e9) * (i ? .55 : 1));
       g.span.set(g.beam.F, i ? "about twice as long" : "small"); op(g.span, ramp(t, a("spreads", .55) + i * .3, a("spreads", .55) + .3 + i * .3));
-      tf(g.th, `translate(-380 700) scale(.62)`); g.th.at(i ? lerp(10, 0, ramp(t, a("weaker", .85), a("weaker", .85) + .8)) : 31); op(g.th, ramp(t, a("weaker", .85) - .2, a("weaker", .85) + .1)); });
-    popAt(s.same, 810, SHORT ? -160 : 70, t, tC + .1); xWordRun(s.x2, ...(SHORT ? [1300, 420] : [1500, 330]), t, a("twice", .6), 2.2, 8); xWordRun(s.cold, 810, SHORT ? 1050 : 430, t, a("weaker", .85) + .1, 3, -3); bTagRun(s.tag, t, t0, t0 + 1.5); };
+      tf(g.th, `translate(${SHORT ? -250 : -320} 700) scale(.62)`);   /* FIX: the mark text sits inside the panel */ g.th.at(i ? lerp(10, 0, ramp(t, a("weaker", .85), a("weaker", .85) + .8)) : 31); op(g.th, ramp(t, a("weaker", .85) - .2, a("weaker", .85) + .1)); });
+    popAt(s.same, 810, SHORT ? -262 : 70, t, tC + .1);   /* FIX: in the Short it sat on the SINGAPORE title */ xWordRun(s.x2, ...(SHORT ? [1300, 420] : [1500, 330]), t, a("twice", .6), 2.2, 8); xWordRun(s.cold, 810, SHORT ? 1050 : 430, t, a("weaker", .85) + .1, 3, -3); bTagRun(s.tag, t, t0, t0 + 1.5); };
   return s; })();
 
 /* ======================================================================================================================
@@ -149,7 +149,7 @@ S.povSYD = (() => { const s = scene("povSYD", "#03045e", "#240046"), st = xWhole
 /* ======================================================================================================================
    7. povTilt (j7, silent): pull right back from Sydney: the whole Earth in space beside the Sun, its axis tilted; "Why?" */
 S.povTilt = (() => { const s = scene("povTilt", "#03045e", "#240046"), st = xWhole(s);
-  s.A = el("g", {}, st); bSpace(s.A, 27); s.sun = dSun(s.A, 150); s.rays = cRays(s.A); s.e = cTilt(s.A, 330); s.why = xWord(s.A, "WHY?", "#ffd60a", 130); s.tag = bTag(st);
+  s.A = el("g", {}, st); bSpace(s.A, 27); s.sun = g19Sun(s.A, 150); s.rays = cRays(s.A); s.e = cTilt(s.A, 330); s.why = xWord(s.A, "WHY?", "#ffd60a", 130); s.tag = bTag(st);
   s.run = t => { const t0 = SC.povTilt.t0, t1 = SC.povTilt.t1, k = ease(ramp(t, t0, t1 - .6));
     tf(s.A, `translate(810 480) scale(${lerp(2.6, 1, k)}) translate(${-lerp(1080, 810, k)} ${-480})`); s.e.at(1080, 480, 151.2 + 45 + (t - t0) * 10, 0);
     tf(s.sun, "translate(150 480)"); s.sun.run(t); s.rays.run(t, 330, 1080, 480, 330); xWordRun(s.why, 810, 120, t, t0 + 1.2, 3); bTagRun(s.tag, t, t0 - 1, t0 + 1); };

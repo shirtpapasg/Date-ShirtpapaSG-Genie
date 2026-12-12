@@ -110,7 +110,7 @@ for s in segs:
     cur = []
     for w in capwords(s["words"]):
         cur.append(w)
-        if w["t"][-1] in ".,?!" or len(cur) >= 5: chunks.append(cur); cur = []
+        if w["t"][-1] in ".,?!" or len(cur) >= 5 or ("short" in spec.get("episode", "") and sum(len(x["t"]) + 1 for x in cur) >= 30): chunks.append(cur); cur = []   # FIX 12 Dec 2026: a Short's caption line stays inside the 1080 px frame
     if cur: chunks.append(cur)
 caps = []
 for i, c in enumerate(chunks):
