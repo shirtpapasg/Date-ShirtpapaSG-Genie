@@ -202,9 +202,9 @@ S.think = (() => { const s = scene("think", "#3a0ca3", "#7209b7"), st = xWhole(s
    never look" back to the opening: the playground, the pupil in a cap in the shade with a water bottle, the three buddies;
    "Never look straight at the Sun!". */
 S.close = (() => { const s = scene("close", "#3a0ca3", "#7209b7"), st = xWhole(s), CL = CFG.close || {rows: []};
-  s.A = sG(st); s.camA = sG(s.A); eBg(s.camA, "#3a0ca3", "#7209b7"); s.tint = eTint(s.camA, "#e85d04", "#9d0208"); s.cardA = el("rect", xA({x: 0, y: 250, width: 1470, height: 620, rx: 50, fill: "#fffaf0", "stroke-width": 9}), s.camA);
+  s.A = sG(st); s.camA = sG(s.A); eBg(s.camA, "#3a0ca3", "#7209b7"); s.tint = eTint(s.camA, "#e85d04", "#9d0208"); s.cardA = el("rect", xA({x: 0, y: 250, width: 1250, height: 620, rx: 50, fill: "#fffaf0", "stroke-width": 9}), s.camA);   // 1250 wide: clear of the key-word shelf
   s.rem = chip(s.camA, "🧠 So remember!", "#f72585", {fs: 60}); s.sunA = g19Sun(s.camA, 70); tf(s.sunA, "translate(1130 120)");
-  s.rows = CL.rows.map(r => { const g = sG(s.camA); el("circle", xA({r: 70, fill: r[4]}), g); emo(g, 0, 0, 80, r[0]); xT(g, 105, 19, r[1], 50, r[4], {class: "", "text-anchor": "start"}); g.w = r[2]; return g; });
+  s.rows = CL.rows.map(r => { const g = sG(s.camA); el("circle", xA({r: 70, fill: r[4]}), g); emo(g, 0, 0, 80, r[0]); xT(g, 105, 17, r[1], 46, r[4], {class: "", "text-anchor": "start"}); g.w = r[2]; return g; });
   s.B = sG(st); s.camB = sG(s.B); s.set = ePlaySet(s.camB); s.kid = eKidCap(s.camB); s.bot = sBottle(s.camB, .8); s.bud = ["pip", "momo", "basil"].map(w => xBud(s.camB, w));
   s.nv = chip(s.B, "Never look straight at the Sun!", "#d62828", {fs: 60});
   s.run = t => { const a = (w, f) => xW("close", w, f), t0 = SC.close.t0, tB = a("just", .9) - .1;
