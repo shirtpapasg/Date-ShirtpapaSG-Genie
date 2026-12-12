@@ -200,7 +200,7 @@ S.flood = (() => { const s = scene("flood", "#fdf0d5", "#f6d7a7"), st = xWhole(s
   s.ins = nG(s.D); el("rect", xA({x: -330, y: -200, width: 660, height: 400, rx: 30, fill: "#fff", "stroke-width": 7}), s.ins); const ic = xClip(s.ins, ["rect", {x: -326, y: -196, width: 652, height: 392, rx: 26}]); s.corD = vCorner(nG(ic, {transform: "scale(.42) translate(-1000 -700)"}));
   s.run = t => { const id = pId("flood1", "flood1s"), a = (w, f) => xW(id, w, f), t0 = SC.flood.t0, full = id === "flood1", tB = full ? a("but", .3) - .1 : t0 - 1, tC = a("flash", .6) - .1, tD = a("most", .85) - .1;
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, xIn(t, tC, tD)); xVis(s.D, t >= tD);
-    s.pic.forEach((g, i) => popAt(g, 260 + i * 550, 330, t, a(["drains", "rivers", "canals"][i], .1 + i * .05), .95)); popAt(s.km, 810, 800, t, a("eight", .3), .95);
+    s.pic.forEach((g, i) => popAt(g, 180 + i * 480, 330, t, a(["drains", "rivers", "canals"][i], .1 + i * .05), .88));   /* 12 Dec: "canals" clear of the KEY WORDS shelf */ popAt(s.km, 810, 800, t, a("eight", .3), .95);
     eCam(s.camA, t, [[t0, 810, 480, 1], [a("eight", .3), 810, 480, 1], [tB, 810, 560, 1.1]]);
     // B: the sink fills because the tap runs faster than the plughole drains
     const kf = ramp(t, tB + .2, tB + .9), kl = clamp((t - tB - .6) / Math.max(1, tC - tB)); s.sink.set(kf, .9 * kl, t);

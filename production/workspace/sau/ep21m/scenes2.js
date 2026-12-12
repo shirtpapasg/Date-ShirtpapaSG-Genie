@@ -90,10 +90,11 @@ S.recap = (() => { const s = scene("recap", "#caffbf", "#9bf6ff"), st = xWhole(s
   s.run = t => { const a = (w, f) => xW("tb", w, f), t0 = SC.recap.t0, T1 = a("in", .2) - .1, T2 = a("evaporation", .5) - .1, Tw = a("wind", .8) - .1;
     xVis(s.A, t < T1); xVis(s.B, xIn(t, T1, T2)); xVis(s.C, t >= T2);
     popAt(s.tA, 810, 300, t, t0 - .1); popAt(s.bk, 810, 640, t, t0 + .3); popAt(s.cB, 810, 110, t, T1 + .1); popAt(s.def, 810, 470, t, T1 + .4, .95);
-    eCam(s.cam, t, [[T2, 810, 500, 1.06], [Tw, 810, 490, 1.03], [Tw + .8, 370, 470, 1.5]]); op(s.tintC, ease(ramp(t, Tw, Tw + .8)));
+    eCam(s.cam, t, [[T2, 880, 500, 1], [Tw, 880, 490, 1], [Tw + .8, 370, 470, 1.5]]);   /* 12 Dec: the rain clear of the KEY WORDS shelf */ op(s.tintC, ease(ramp(t, Tw, Tw + .8)));
     const W = ["evaporation", "", "condensation", ""]; s.th.forEach((g, i) => popAt(g, X[i], 360, t, T2 + .1 + i * .2));
     s.pr.forEach((c, i) => { const x = W[i] ? a(W[i], .5) : T2 + .5 + i * .2; tf(c, `translate(${X[i]} 640) scale(${Math.max(0, pop(t, x)) * (W[i] ? 1 : .85)})`); op(c, ramp(t, x - .05, x + .1) * (W[i] ? 1 : .7)); });
-    s.ar.forEach((q, i) => op(q, ramp(t, T2 + .4 + i * .2, T2 + .6 + i * .2))); op(s.back, ramp(t, T2 + 1.2, T2 + 1.5)); set(s.back, "stroke-dashoffset", -t * 40); s.wC.run(t, ramp(t, Tw, Tw + .5), 1.2, 1); popAt(s.fast, 810, 600, t, a("faster", .5));   /* 12 Dec: above the caption, clear of the chips */ };
+    s.ar.forEach((q, i) => op(q, ramp(t, T2 + .4 + i * .2, T2 + .6 + i * .2))); op(s.back, ramp(t, T2 + 1.2, T2 + 1.5)); set(s.back, "stroke-dashoffset", -t * 40); s.wC.run(t, ramp(t, Tw, Tw + .5), 1.2, 1); popAt(s.fast, 810, 600, t, a("faster", .5));
+    const fo = 1 - ramp(t, Tw, Tw + .5); [s.th[2], s.th[3], s.pr[2], s.pr[3], s.ar[1], s.ar[2], s.back].forEach(e => op(e, +(e.getAttribute("opacity") ?? 1) * fo));   /* 12 Dec: on the zoom only sea and vapour stay (the cloud was cut by the edge, under the shelf) */   /* 12 Dec: above the caption, clear of the chips */ };
   return s; })();
 
 /* ======================================================================================================================
