@@ -156,7 +156,9 @@ function vBarrage(p, o = {}) { const g = nG(p); xBg(g, xGrad(o.sky || [[0, "#a9b
     set(g.resW, "d", `M-600 ${R + 4} Q-300 ${R - 3} 0 ${R + 4} T690 ${R + 4}`);
     tf(g.gate, `translate(892 540) rotate(${90 * gate})`);
     const sp = q.spill || 0; set(g.spill, "d", sp < .02 ? "" : `M900 ${R + 2} Q980 ${R + 10} ${1000 + 40 * sp} ${Sl + 2} L${1040 + 60 * sp} ${Sl + 2} Q${990} ${R + 40} 900 ${R + 26} Z`);
-    const pm = q.pump || 0; set(g.jet, "d", pm < .02 ? "" : `M1286 584 Q${1300 + 60 * pm} ${600 + 20 * pm} ${1320 + 90 * pm} ${Sl + 2} L${1280 + 60 * pm} ${Sl + 2} Q1290 ${610} 1278 584 Z`);
+    const pm = q.pump || 0, wob = 6 * Math.sin(t * 5);   /* 12 Dec: an outlet under the sea pushes a plume out sideways and down (it used to rise up to the surface) */
+    set(g.jet, "d", pm < .02 ? "" : Sl < 596 ? `M1268 590 Q${1330 + 40 * pm} ${600 + wob} ${1330 + 150 * pm} ${640 + 30 * pm + wob} L${1300 + 140 * pm} ${690 + 40 * pm} Q${1300 + 30 * pm} ${640} 1294 600 Z`
+      : `M1286 584 Q${1300 + 60 * pm} ${600 + 20 * pm} ${1320 + 90 * pm} ${Sl + 2} L${1280 + 60 * pm} ${Sl + 2} Q1290 ${610} 1278 584 Z`); op(g.jet, Sl < 596 ? .6 : 1);
     g.pd.forEach((d, i) => { const u = ((t * 1.5 + i / 5) % 1); set(d, "cx", lerp(-60, 330, u) + 1060 - 60); set(d, "cy", 520 - 40 + (u > .55 ? (u - .55) * 220 : 0)); op(d, pm * Math.sin(u * Math.PI)); }); };
   g.set(0); return g; }
 
