@@ -1,0 +1,80 @@
+STAGED-SHOT CHECK: 15 shots, 14 cuts, 13 voiced lines, 460 samples, END 43.19 s
+
+(i) cuts inside voiced lines
+  ok   shot  2 CU   : gap c101 ends 2.97 | cut 3.21 | c102 starts 3.45
+  ok   shot  3 WIDE : gap c102 ends 6.48 | cut 6.79 | c103 starts 7.09
+  ok   shot  4 TWO  : gap c103 ends 9.33 | cut 9.65 | c104a starts 9.98
+  ok   shot  5 INS  : gap c104a ends 14.91 | cut 15.23 | c104b starts 15.55
+  ok   shot  6 MED  : gap c104b ends 18.20 | cut 18.43 | c106 starts 19.79
+  ok   shot  7 CU   : gap c104b ends 18.20 | cut 19.50 | c106 starts 19.79
+  ok   shot  8 CU   : gap c106 ends 20.79 | cut 21.05 | c107 starts 21.32
+  ok   shot  9 INS  : gap c107 ends 22.87 | cut 23.16 | c108a starts 23.46
+  ok   shot 10 MED  : gap c108a ends 29.32 | cut 29.64 | c108b starts 29.96
+  ok   shot 11 INS  : gap c108b ends 31.82 | cut 32.14 | c108c starts 32.46
+  ok   shot 12 TWO  : gap c108c ends 33.97 | cut 34.29 | c109 starts 34.61
+  ok   shot 13 REACT: gap c109 ends 36.52 | cut 36.54 | c110 starts 38.05
+  ok   shot 14 CU   : gap c109 ends 36.52 | cut 37.83 | c110 starts 38.05
+  ok   shot 15 CARD : gap c110 ends 39.80 | cut 40.31 | t150 starts 40.57
+
+(ii) consecutive framings
+  ok    1 INS   spike                  ->  2 CU    basil                 
+  ok    2 CU    basil                  ->  3 WIDE  basil+momo+pip+spike+glitch
+  ok    3 WIDE  basil+momo+pip+spike+glitch ->  4 TWO   momo+spike            
+  ok    4 TWO   momo+spike             ->  5 INS   spike                 
+  ok    5 INS   spike                  ->  6 MED   basil+pip+spike+glitch
+  ok    6 MED   basil+pip+spike+glitch ->  7 CU    glitch                
+  ok    7 CU    glitch                 ->  8 CU    momo                  
+  ok    8 CU    momo                   ->  9 INS   panel                 
+  ok    9 INS   panel                  -> 10 MED   glitch                
+  ok   10 MED   glitch                 -> 11 INS   flashback             
+  ok   11 INS   flashback              -> 12 TWO   basil+spike           
+  ok   12 TWO   basil+spike            -> 13 REACT pip                   
+  ok   13 REACT pip                    -> 14 CU    spike                 
+  ok   14 CU    spike                  -> 15 CARD  title                 
+
+(iii) faces / hats / bubbles / sound-words inside the frame (every sample outside a MOVE)
+  ok: no face, hat, bubble or sound-word cut by the frame edge
+  close-up shot 2: headroom 16.2-31.5 % of the height (target about 8-12 %)
+  close-up shot 7: headroom 12.4-12.8 % of the height (target about 8-12 %)
+  close-up shot 8: headroom 10.0-32.4 % of the height (target about 8-12 %)
+  close-up shot 14: headroom 61.9-69.3 % of the height (target about 8-12 %)
+
+(iv) the speaking character is in the shot
+  ok   c101   spike   100.0 % of 26 samples
+  ok   c102   basil   100.0 % of 30 samples
+  ok   c104a  spike   100.0 % of 50 samples
+  ok   c104b  spike   100.0 % of 27 samples
+  ok   c106   glitch  100.0 % of 10 samples
+  ok   c107   momo    100.0 % of 15 samples
+  ok   c108a  glitch  100.0 % of 59 samples
+  ok   c108b  glitch  100.0 % of 19 samples
+  ok   c108c  glitch  100.0 % of 15 samples
+  ok   c109   basil   100.0 % of 19 samples
+  ok   c110   spike   100.0 % of 17 samples
+
+(v) shot lengths (<= 10 s)
+  longest shot 6.48 s (shot 9, INSERT: GLITCH's chest panel: USING LOG · ENTRY 2 (LEAF BLADE: NOT FOUND, LEAF STALK: NOT FOUND)); mean 2.88 s
+
+(vi) camera moves (<= 2 in the episode)
+  0 move(s)
+
+(+) GLITCH >= 60 px from every buddy (painted body boxes)
+  ok: GLITCH is never within 60 px of a buddy
+
+(+) no frozen pose (same pixels > 1.0 s) and no still raised arm (> 1.5 s)
+  ok: every character on screen keeps moving (no frozen pose over 1.0 s, no still raised arm over 1.5 s)
+
+(+) GLITCH's screen eyes never covered by his screen readout
+  ok: his eyes are clear in all 207 samples where he is on screen
+
+(+) art: Basil painted only (basil_*); no code hat; Pip's goggles whole
+  ok: all 135 Basil sprite draws come from basil_*
+  ok: no code-drawn hat anywhere
+  ok: Pip's goggles whole in all 0 samples where he is on screen
+
+(+) every scene opens on its WIDE (or a full-frame INS / CARD)
+  ok   cold: opens on shot 1 INS
+  ok   title: opens on shot 15 CARD
+
+SUMMARY: ALL RULES PASS
+  cuts inside lines: 0 · cropped faces/hats/bubbles/sound-words: 0 runs · longest shot 6.48 s · moves 0

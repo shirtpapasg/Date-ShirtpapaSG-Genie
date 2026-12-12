@@ -1,0 +1,4 @@
+/dev/shm/p4ep03v3/p4ep03_v3.mp4: 1836 frames at 4 fps (459.0 s); 130 picture changes; mean hold 3.5 s
+longest hold: 9.25 s (201.25 - 210.50)
+top 8 holds: 9.2 s @ 201.2, 9.0 s @ 418.5, 8.8 s @ 188.8, 7.8 s @ 445.0, 7.5 s @ 72.0, 7.2 s @ 79.8, 7.0 s @ 427.5, 6.8 s @ 383.5
+holds over 10 s: 0

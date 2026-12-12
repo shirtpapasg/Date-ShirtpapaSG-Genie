@@ -1,0 +1,15 @@
+shot  1    0.00-  1.50s  INS   brightness 177.4  in frame: Basil  OK
+shot  2    1.50-  4.10s  TWO   brightness 184.4  in frame: Momo, Pip  OK
+shot  3    4.10-  7.90s  CU    brightness 171.2  in frame: Basil  OK
+shot  4    7.90- 12.20s  WIDE  brightness 179.7  in frame: Basil, Momo, Pip  OK
+shot  5   12.20- 17.40s  MED   brightness 177.1  in frame: Momo, Pip  OK
+shot  6   17.40- 22.30s  INS   brightness 170.0  in frame: Momo, Pip  OK
+shot  7   22.30- 27.10s  CU    brightness 182.2  in frame: Momo, Pip  OK
+shot  8   27.10- 31.40s  MED   brightness 176.6  in frame: Glitch  OK
+shot  9   31.40- 36.90s  CU    brightness 177.2  in frame: Glitch  OK
+shot 10   36.90- 38.80s  WIDE  brightness 176.8  in frame: Basil, Momo, Pip, Glitch  OK
+shot 11   38.80- 47.10s  MED   brightness 176.2  in frame: Glitch  OK
+shot 12   47.10- 53.90s  TWO   brightness 174.8  in frame: Basil, Momo, Glitch  OK
+shot 13   53.90- 59.30s  CU    brightness 178.3  in frame: Momo, Pip  OK
+shot 14   59.30- 63.62s  CU    brightness 173.5  in frame: Basil  OK
+shot 15   63.62- 67.22s  CARD  brightness 200.1  in frame: -  OK

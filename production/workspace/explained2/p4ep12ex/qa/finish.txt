@@ -1,0 +1,7 @@
+p4ep12_ex.mp4 275.566667 s
+    I:         -16.1 LUFS
+decode check:
+decode errors: 0
+    Peak:       -3.2 dBFS
+1920,1080,30/1,8267
+FINISHED

@@ -1,0 +1,8 @@
+p4ep18_ex.mp4 287.733333 s
+    I:         -16.1 LUFS
+decode check:
+decode errors: 0
+    Peak:       -3.7 dBFS
+1920,1080,60/1,17264
+FINISHED
+after the remux with the calm bed under the rings (video stream copied): 287.733 s, I -16.1 LUFS, true peak -3.6 dBTP, decode errors 0, 1920,1080,60/1,17264

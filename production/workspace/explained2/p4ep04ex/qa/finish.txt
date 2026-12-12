@@ -1,0 +1,7 @@
+p4ep04_ex.mp4 295.700000 s
+    I:         -16.0 LUFS
+decode check:
+decode errors: 0
+    Peak:       -2.0 dBFS
+1920,1080,30/1,8871
+FINISHED

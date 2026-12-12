@@ -1,0 +1,4 @@
+/dev/shm/p4ep03v4/p4ep03_v4_test.mp4: 208 frames at 4 fps; 14 shots (cuts found in the picture)
+moving shots (camera travel > 24 px on 3+ frames in a row): 0 (allowed: 2)
+still shots: 14; the largest travel in a still shot: 22 px (single frames: shakes, animation)
+RESULT: PASS
