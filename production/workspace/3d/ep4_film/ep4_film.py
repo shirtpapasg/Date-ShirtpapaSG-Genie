@@ -262,7 +262,10 @@ for i_, (sh, row) in enumerate(zip(SH, ROWS)):
     if spk not in names: continue
     if sh["kind"] in ("WIDE", "HIGH") or (sh["kind"] == "GRP" and spk not in sh["focus"]): CROWD_FIX.append((i_, sh["kind"])); sh["kind"] = "CU"; sh["focus"] = spk; sh.pop("D", None); sh.pop("el", None)
     elif sh["kind"] in ("CU", "MED") and sh["focus"] != spk and sh["focus"] in TALK and spk not in sh.get("mv", {}): CROWD_FIX.append((i_, "focus %s -> %s" % (sh["focus"], spk))); sh["focus"] = spk          # every shot has a focus: usually the one speaking (teacher)
+    elif sh["kind"] == "GRP" and max(STAGE[sh["stg"]].get(k, sh.get("set", {}).get(k, [0]))[0] if k not in sh.get("set", {}) else sh["set"][k][0] for k in sh["focus"]) - min(STAGE[sh["stg"]].get(k, sh.get("set", {}).get(k, [0]))[0] if k not in sh.get("set", {}) else sh["set"][k][0] for k in sh["focus"]) > 2.6 and spk not in sh.get("mv", {}) and "*" not in sh.get("mv", {}):
+        CROWD_FIX.append((i_, "GRP too wide")); sh["kind"] = "CU"; sh["focus"] = spk; sh.pop("D", None); sh.pop("el", None)          # a group standing far apart is a crowd shot: go close on the speaker
     elif sh["kind"] == "GRP" and len(sh["focus"]) > 3: CROWD_FIX.append((i_, "GRP%d" % len(sh["focus"]))); sh["focus"] = [spk] + sorted((k for k in sh["focus"] if k != spk), key=lambda k: abs(STAGE[sh["stg"]].get(k, sh.get("set", {}).get(k, [0]))[0] - STAGE[sh["stg"]].get(spk, sh.get("set", {}).get(spk, [0]))[0]))[:2]
+SH[12].setdefault("hide", []).append("Glitch")          # the insert of the tracks: nobody half in the picture
 print("CROWD shots changed to close-ups or trimmed:", CROWD_FIX)
 # ---------------------------------------------------------------- render
 meta = []; g = 0; ALLN = list(C) + list(THINGS)
