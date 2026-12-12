@@ -90,7 +90,7 @@ const FLOOR4 = 1000;
 function shotEdge(t, o = {}) { const base = rideHalf604(t, { sugar: .5, starch: .3 }); if (o.bare) return base;
   return base + stageCast("pip", 640, FLOOR4, 330, t, { look: 3, shadow: false, poses: [[0, "surprised"]] }) + stageCast("momo", 880, FLOOR4, 345, t, { look: 3, shadow: false, poses: [[0, "pointing"], [LA("r102") - .15, "sit"], [LB("r102") + .1, "pointing"]] })
     + stageCast("basil", 1220, FLOOR4, 360, t, { flip: true, look: -3, shadow: false, poses: [[0, "surprised"]] })
-    + sfxWord(t, MK("shrinkmove") + TRX.dur(TRS, "shrink") + .05, 420, 300, "WHOOSH!", { size: 80, d: 1.1, rot: -7 }) + say("r102", 1440, 330, t, { maxW: 460 }); }
+    + sfxWord(t, MK("shrinkmove") + TRX.dur(TRS, "shrink") + .05, 570, 310, "WHOOSH!", { size: 80, d: 1.1, rot: -7 }) /* fix pass 12 Dec: its slam-in frames inside the frame */ + say("r102", 1440, 330, t, { maxW: 460 }); }
 // 30 WIDE: the uncovered part (the bright side, closer): light streaming in, sugar chips forming, starch grains piling up
 function shotBright(t) { const sg = clamp((t - MK("rsugar") + .4) / 1.4), sc = clamp((t - MK("rstarch") + .3) / 1.4);
   return `<g transform="translate(-60 -120) scale(1.15)">${rideHalf604(t, { sugar: sg, starch: sc })}</g>`
@@ -118,17 +118,17 @@ function shotBackSize(t) { const a = MK("popmove") + TRX.dur(TRS, "pop");
   return shotRideWide(t, { bp: [[0, "surprised"]], mp: [[0, "cheer"]], pp: [[0, "cheer"]], po: { jump: [[a + .1, 12]], achieved: true }, back: 1, bxy: [600, 1012], mxy: [868, 1016] }); }   /* fix pass: Basil a step right, so the POP! burst never pushes him past the frame edge */
 // the shrink's own WHOOSH! word: the kit puts it at the spot farthest from the faces at the start (bottom right here), but the riders slide
 // down the tube right under it; moved (in this folder only) to the top left over the whiteboard, clear of every face all through the move
-function moveSfx604(shot, txt, dx, dy) { const r = shot.render;
+function moveSfx604(shot, txt, dx, dy, sc = 1, c = [0, 0]) { const r = shot.render;   /* fix pass 12 Dec: sc scales the burst about its own centre c, so the slam-in frames fit in the frame too */
   shot.render = (t) => { const svg = r(t), k = svg.indexOf(`<g data-sfx="${txt}">`); if (k < 0) return svg;
     const re = /<g[\s>]|<\/g>/g; re.lastIndex = k; let m, d = 0;
-    while ((m = re.exec(svg))) { d += m[0] === "</g>" ? -1 : 1; if (!d) { const e = m.index + 4; return svg.slice(0, k) + `<g transform="translate(${dx} ${dy})">` + svg.slice(k, e) + "</g>" + svg.slice(e); } }
+    while ((m = re.exec(svg))) { d += m[0] === "</g>" ? -1 : 1; if (!d) { const e = m.index + 4; return svg.slice(0, k) + `<g transform="translate(${dx + c[0]} ${dy + c[1]}) scale(${sc}) translate(${-c[0]} ${-c[1]})">` + svg.slice(k, e) + "</g>" + svg.slice(e); } }
     return svg; };
   return shot; }
 const SH_RIDE = () => [
   /* 28 WIDE (the ride opens on its wide): the plant on the sill in the light, the black paper on its leaf; the trio by it */
   { t0: SCN.ride.t0, kind: "WIDE", subj: ["plant", "pip", "momo", "basil"], scene: "ride", label: "WIDE: the classroom windowsill: the plant in the light, the black paper on its leaf, the trio by it; Heart: Shrink down, everyone, and ride into the half-covered leaf!", render: (t) => shotRideWide(t) + HUD(t) },
   /* MOVE 2 of 2: the Flow Rush SHRINK in (the transition kit, ../transitions.js): the trio into the leaf at the paper's edge */
-  moveSfx604(TRX.shot("shrink", TRS, MK("shrinkmove"), { src: shotRideWide, dst: (t) => shotEdge(t, { bare: 1 }), at: leafInScr(), tint: TRT, scene: "ride", label: `MOVE 2/2: SHRINK! in (${TRX.name(TRS)}, water): the trio into the half-covered leaf at the paper's edge` }), "WHOOSH!", -1160, -550),
+  moveSfx604(TRX.shot("shrink", TRS, MK("shrinkmove"), { src: shotRideWide, dst: (t) => shotEdge(t, { bare: 1 }), at: leafInScr(), tint: TRT, scene: "ride", label: `MOVE 2/2: SHRINK! in (${TRX.name(TRS)}, water): the trio into the half-covered leaf at the paper's edge` }), "WHOOSH!", -700, -436, .7, [1200, 721]),   /* fix pass 12 Dec (teacher: the burst was cut at the left edge): smaller, and every frame of its slam-in inside the frame */
   { t0: MK("shrinkmove") + TRX.dur(TRS, "shrink"), kind: "MED", subj: ["pip", "momo", "basil", "leaf-edge"], scene: "ride", label: "MEDIUM: the trio tiny inside the leaf at the edge of the paper's shadow (WHOOSH!); Momo: Ooh! It's bright here, and dark over there!", away: 1, render: (t) => shotEdge(t) + HUD(t) },
   { t0: gapCut("r102", "r103"), kind: "WIDE", subj: ["leaf-bright"], scene: "ride", label: "WIDE: the uncovered part busy: light streaming in, sugar chips forming, starch grains piling up: LIGHT, SUGAR, STARCH STORED", away: 1, render: (t) => shotBright(t) + HUD(t) },
   { t0: gapCut("r103", "r104"), kind: "WIDE", subj: ["leaf-dark"], scene: "ride", label: "WIDE: the covered part dim and quiet under the paper, empty of grains: NO LIGHT, NO SUGAR, NO STARCH", away: 1, render: (t) => shotDarkSide(t) + HUD(t) },
