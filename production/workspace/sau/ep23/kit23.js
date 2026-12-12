@@ -70,7 +70,7 @@ function kShikara(p, s = 1) { const g = el("g", {transform: `scale(${s})`}, el("
   el("path", xA({d: "M-120 -110 H120 L130 -94 H-130 Z", fill: "#e63946", "stroke-width": 5}), g); for (let i = 0; i < 6; i++) el("path", {d: `M${-110 + i * 44} -94 v8`, stroke: "#ffd166", "stroke-width": 6}, g);
   [-110, 110].forEach(x => el("path", {d: `M${x} -94 V8`, stroke: INK, "stroke-width": 6}, g));
   el("rect", xA({x: -90, y: -40, width: 180, height: 40, rx: 12, fill: "#ffd166", "stroke-width": 4}), g);
-  const r = el("g", {transform: "translate(210 4)"}, g); g19Person(r, {h: 150, col: "#6c757d", skin: "#c68642", legs: "#495057"}); o.oar = el("path", {d: "M190 -60 L250 50", stroke: "#6b4226", "stroke-width": 10, "stroke-linecap": "round"}, g);
+  const r = el("g", {transform: "translate(210 4) scale(-1 1)"}, g); o.man = r; g19Person(r, {h: 150, col: "#6c757d", skin: "#c68642", legs: "#495057"});   // the boatman at the stern, facing the bow o.oar = el("path", {d: "M190 -60 L250 50", stroke: "#6b4226", "stroke-width": 10, "stroke-linecap": "round"}, g);
   return o; }
 function kChinar(p, h = 220) { const g = el("g", {}, p); el("path", xA({d: `M-10 0 L-8 ${-h * .55} L10 ${-h * .55} L12 0 Z`, fill: "#5c4033", "stroke-width": 4}), g);
   [[-60, -.9, 6], [50, -.95, 6], [0, -1.05, 7], [-30, -.75, 5], [35, -.72, 5]].forEach(([dx, dy, w]) => el("path", {d: `M0 ${-h * .5} Q${dx * .6} ${h * dy * .7} ${dx} ${h * dy}`, stroke: "#5c4033", "stroke-width": w, fill: "none", "stroke-linecap": "round"}, g)); return g; }
@@ -130,9 +130,14 @@ function kLakeX(p, o = {}) { const g = el("g", {}, p), SY = 360;
   g.clip = xClip(g, ["path", {d: wpath}]); g.w = el("rect", {x: -300, y: SY, width: 2200, height: 700, fill: xGrad([[0, o.w1 || "#4ea8de"], [1, o.w2 || "#1d4e89"]])}, g.clip);
   g.tint = el("rect", {x: -300, y: SY, width: 2200, height: 700, fill: "#5aa9e6", opacity: 0}, g.clip);   // one even colour: 4 °C top to bottom
   g.inside = el("g", {}, g.clip);
-  g.lid = el("g", {}, g.clip); g.lidR = el("rect", {x: -300, y: SY - 4, width: 2200, height: 34, fill: "#f1faff", stroke: INK, "stroke-width": 5}, g.lid);
-  for (let i = 0; i < 14; i++) el("path", {d: `M${-120 + i * 140} ${SY + 6} l40 14 l30 -10`, stroke: "#a9def9", "stroke-width": 4, fill: "none"}, g.lid);
-  g.lidK = k => { tf(g.lid, `translate(810 0) scale(${Math.max(.001, k)} 1) translate(-810 0)`); op(g.lid, k > .01 ? 1 : 0); };
+  // the ice lid (fix 12 Dec: a real slab, not a hair-thin strip): bluish ice with an outline, o.lidH thick (default 56), most of it under the
+  // water line; g.lidK(k) grows it in from both shores (ice forms at the edges first) until it meets in the middle
+  const LH = o.lidH || 56, lcid = "xc" + (++xUid), lcp = el("clipPath", {id: lcid}, xDefs()); g.lcL = el("rect", {x: -300, y: SY - 40, width: 0, height: LH + 80}, lcp); g.lcR = el("rect", {x: 1920, y: SY - 40, width: 0, height: LH + 80}, lcp);
+  g.lid = el("g", {"clip-path": `url(#${lcid})`}, g.clip); g.lidR = el("rect", {x: -300, y: SY - 2, width: 2200, height: LH, fill: xGrad([[0, "#f4fbff"], [1, "#a9d8f5"]]), stroke: INK, "stroke-width": 6}, g.lid);
+  el("rect", {x: -300, y: SY + 2, width: 2200, height: 8, fill: "#fff", opacity: .8}, g.lid);
+  for (let i = 0; i < 14; i++) el("path", {d: `M${-120 + i * 140} ${SY + 14} l30 ${LH * .35} l26 ${-LH * .18} l22 ${LH * .3}`, stroke: "#7fb8de", "stroke-width": 3, fill: "none", "stroke-linecap": "round"}, g.lid);
+  g.lidH = LH;
+  g.lidK = k => { k = clamp(k); set(g.lcL, "width", 1112 * k); set(g.lcR, "x", 1920 - 1112 * k); set(g.lcR, "width", 1112 * k); op(g.lid, k > .01 ? 1 : 0); };
   el("path", {d: `M-200 ${SY} Q60 ${SY + 20} 220 760 Q420 930 810 940 Q1200 930 1400 760 Q1560 ${SY + 20} 1820 ${SY}`, fill: "none", stroke: INK, "stroke-width": 7}, g);
   g.SY = SY; g.lidK(0); return g; }
 // a thick arrow (cold sinking: blue, down; warm rising: orange, up), length L, pointing down at rot 0
@@ -182,11 +187,19 @@ function kPine(p, h = 200, col = "#2d6a4f", snow = true) { const g = el("g", {},
 function kShelter(p, col = "#e63946", s = 1) { const g = el("g", {transform: `scale(${s})`}, el("g", {}, p)), o = g.parentNode;
   el("rect", xA({x: -110, y: -150, width: 220, height: 150, fill: col, "stroke-width": 6}), g); el("path", xA({d: "M-126 -146 L0 -210 L126 -146 Z", fill: "#f8f9fa", "stroke-width": 6}), g);
   el("rect", xA({x: -34, y: -110, width: 68, height: 110, rx: 8, fill: "#fff3c4", "stroke-width": 5}), g); el("rect", {x: 50, y: -120, width: 40, height: 34, fill: "#caf0f8", stroke: INK, "stroke-width": 4}, g); return o; }
-function kFisher(p, o = {}) { const g = el("g", {}, p); const P = g19Person(g, {h: o.h || 230, col: o.col || "#3a86ff", skin: o.skin || "#e0ac69", legs: "#343a40", hairCol: "#343a40"});
-  el("path", xA({d: "M-50 -258 Q-48 -318 0 -322 Q48 -318 50 -258 Z", fill: o.hat || "#e63946", "stroke-width": 5}), el("g", {transform: `scale(${(o.h || 230) / 300})`}, g));   // a warm hat
-  g.rod = el("path", {d: "M30 -120 L150 -190", stroke: "#6b4226", "stroke-width": 7, "stroke-linecap": "round"}, g); g.line = el("path", {d: "M150 -190 L160 10", stroke: INK, "stroke-width": 2.5}, g);
-  el("ellipse", xA({cx: 165, cy: 14, rx: 40, ry: 12, fill: "#14213d", "stroke-width": 4}), g);   // the small hole
-  return g; }
+function kFisher(p, o = {}) { const g = el("g", {}, p), K = (o.h || 230) / 300; const P = g19Person(g, {h: o.h || 230, col: o.col || "#3a86ff", skin: o.skin || "#e0ac69", legs: "#343a40", hairCol: "#343a40"});
+  el("path", xA({d: "M-50 -258 Q-48 -318 0 -322 Q48 -318 50 -258 Z", fill: o.hat || "#e63946", "stroke-width": 5}), el("g", {transform: `scale(${K})`}, g));   // a warm hat
+  g.rod = el("path", {d: "M30 -120 L150 -190", stroke: "#6b4226", "stroke-width": 7, "stroke-linecap": "round"}, g); g.line = el("path", {d: "M150 -190 L160 10", stroke: INK, "stroke-width": 2.5, fill: "none"}, g);
+  g.holeE = el("ellipse", xA({cx: 165, cy: 14, rx: 40, ry: 12, fill: "#14213d", "stroke-width": 4}), g);   // the small hole (o.hole false: the scene draws it)
+  if (o.hole === false) op(g.holeE, 0);
+  g.bob = el("circle", {r: 7, fill: "#e63946", stroke: INK, "stroke-width": 2}, g); g.depth = o.depth || 10;
+  g.puff = [0, 1, 2].map(() => el("circle", {r: 10, fill: "#fff", stroke: "#adb5bd", "stroke-width": 2, opacity: 0}, g));
+  // g.run(t): the rod jigs a little, the line and its bob follow, a breath puff now and then (cold air)
+  g.run = (t, ph = 0) => { const j = 4 * Math.sin(t * 2.1 + ph) + 2.5 * Math.max(0, Math.sin(t * 5.3 + ph * 2)), a = -30.3 + j, L = 139;
+    const tx2 = 30 + L * Math.cos(a * Math.PI / 180), ty2 = -120 + L * Math.sin(a * Math.PI / 180); set(g.rod, "d", `M30 -120 L${tx2.toFixed(1)} ${ty2.toFixed(1)}`);
+    const by = g.depth + 6 * Math.sin(t * 2.1 + ph - .6); set(g.line, "d", `M${tx2.toFixed(1)} ${ty2.toFixed(1)} Q${tx2 + 6} ${(ty2 + by) / 2} 163 ${by.toFixed(1)}`); tf(g.bob, `translate(163 ${by.toFixed(1)})`); op(g.bob, g.depth > 16 ? 1 : 0);
+    g.puff.forEach((e, i) => { const q = ((t + ph) / 3.2 + i * .12) % 1, v = q < .5 ? q / .5 : 0; tf(e, `translate(${K * 60 + 70 * v} ${K * -262 - 30 * v}) scale(${.5 + v})`); op(e, v > 0 ? .75 * (1 - v) : 0); }); };
+  g.run(0); return g; }
 function kSnowLake(p, o = {}) { const g = el("g", {}, p); xBg(g, xGrad([[0, "#a2d2ff"], [1, "#e0f2ff"]]));
   el("circle", {cx: 1350, cy: 150, r: 64, fill: "#fff8d6"}, g);
   for (let i = 0; i < 16; i++) { const t = kPine(g, 140 + (i % 4) * 30); tf(t, `translate(${-150 + i * 125} ${470 - (i % 3) * 8})`); }
@@ -207,12 +220,14 @@ function kReservoir(p) { const g = el("g", {}, p); xBg(g, xGrad([[0, "#48cae4"],
 /* ---------- Try this: a clear plastic cup (o.level 0..1 of its height; g.setLevel(k), the marker line at the start level; g.iceUp(k): the ice
    rises above the line, a domed top), a kitchen scale (g.set("152 g")), a fridge-freezer */
 function kCup(p, o = {}) { const g = el("g", {}, p), Hh = 300, tw = 120, bw = 90;
-  g.back = el("path", {d: `M${-tw} ${-Hh} L${-bw} 0 H${bw} L${tw} ${-Hh} Z`, fill: "#fff", opacity: .35}, g);
+  g.back = el("path", {d: `M${-tw} ${-Hh} L${-bw} 0 H${bw} L${tw} ${-Hh} Z`, fill: o.tint || "#ffafcc", opacity: .45}, g);
   g.fill = el("path", {d: "", fill: "#7cc6f0", opacity: .8}, g); g.ice = el("path", {d: "", fill: "#eefaff", stroke: "#a9def9", "stroke-width": 4, opacity: 0}, g);
   const L0 = Hh * (o.level || .5), side = y => bw + (tw - bw) * (-y) / Hh;
   g.mark = el("path", {d: `M${-side(-L0) - 14} ${-L0} H${-side(-L0) + 30}`, stroke: "#e63946", "stroke-width": 9, "stroke-linecap": "round"}, g);
   el("path", {d: `M${-tw} ${-Hh} L${-bw} 0 H${bw} L${tw} ${-Hh}`, fill: "none", stroke: INK, "stroke-width": 7, "stroke-linejoin": "round"}, g);
   el("ellipse", {cx: 0, cy: -Hh, rx: tw, ry: 12, fill: "none", stroke: INK, "stroke-width": 5}, g);
+  for (let i = 1; i < 8; i++) { const f = i / 8; el("path", {d: `M${-tw + 2 * tw * f} ${-Hh + 16} L${-bw + 2 * bw * f} -8`, stroke: "#ff8fab", "stroke-width": 4, opacity: .55}, g); }   // the ribs of a plastic cup
+  el("rect", {x: -tw - 8, y: -Hh - 10, width: 2 * tw + 16, height: 20, rx: 10, fill: o.tint || "#ffafcc", stroke: INK, "stroke-width": 5}, g);   // the rolled plastic rim
   el("path", {d: `M${-tw + 22} ${-Hh + 30} L${-bw + 18} -30`, stroke: "#fff", "stroke-width": 10, "stroke-linecap": "round", opacity: .6}, g);
   g.setLevel = k => { const y = -L0 * k, s = side(y); set(g.fill, "d", `M${-s} ${y} L${-bw + 4} -6 H${bw - 4} L${s} ${y} Z`); op(g.fill, k > 0 ? .8 : 0); };
   g.iceUp = k => { const y = -L0 - 20 * k, s = side(y); set(g.ice, "d", `M${-s} ${y} Q0 ${y - 40 * k} ${s} ${y} L${bw - 4} -6 H${-bw + 4} Z`); op(g.ice, k > 0 ? 1 : 0); op(g.fill, k > 0 ? 0 : .8); };
@@ -232,7 +247,7 @@ function kStation(p) { const g = el("g", {}, p);
   el("path", xA({d: "M-160 0 V-170 Q-160 -300 0 -300 Q160 -300 160 -170 V0 Z", fill: "#e9ecef", "stroke-width": 6}), g);
   el("rect", xA({x: 160, y: -150, width: 360, height: 150, fill: "#ced4da", "stroke-width": 6}), g); for (let i = 0; i < 5; i++) el("rect", {x: 190 + i * 64, y: -110, width: 40, height: 40, fill: "#a8dadc", stroke: INK, "stroke-width": 3}, g);
   el("path", xA({d: "M-520 0 Q-470 -170 -500 -330 H-300 Q-330 -170 -280 0 Z", fill: "#dee2e6", "stroke-width": 6}), g); return g; }
-function kFuel(p) { const g = el("g", {}, p); g.glow = el("ellipse", {rx: 230, ry: 300, fill: xGrad([[0, "#9bf6ff", .7], [1, "#9bf6ff", 0]], "radialGradient", {cx: .5, cy: .5, r: .5}), "fill-opacity": 1}, g);
+function kFuel(p) { const g = el("g", {}, p); g.glow = el("g", {}, g);   // no glow (house rule: radiation is never a glow)
   el("rect", xA({x: -110, y: -240, width: 220, height: 480, rx: 12, fill: "#adb5bd", "stroke-width": 7}), g);
   for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) el("rect", {x: -92 + c * 48, y: -220, width: 36, height: 440, rx: 16, fill: "#dee2e6", stroke: INK, "stroke-width": 3}, g);
   [-200, 0, 200].forEach(y => el("rect", xA({x: -118, y: y - 12, width: 236, height: 24, rx: 6, fill: "#6c757d", "stroke-width": 4}), g)); return g; }

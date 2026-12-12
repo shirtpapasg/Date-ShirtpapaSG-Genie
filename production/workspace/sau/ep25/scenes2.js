@@ -17,20 +17,22 @@ S.worldUS = (() => { const s = scene("worldUS", "#48cae4", "#90e0ef"), st = xWho
   s.speed = [0, 1, 2, 3].map(i => el("path", {d: `M0 ${-60 + i * 40} H-${160 + 60 * (i % 2)}`, stroke: "#fff", "stroke-width": 6, "stroke-linecap": "round", opacity: 0}, s.camB));
   s.probe = sProbe(s.camB, .8); s.lSh = g19Label(s.camB, "heat shield (faces the Sun)", "#495057", 36); s.dArr = el("path", {d: "M210 640 H590", stroke: "#ffe066", "stroke-width": 8, "marker-end": "", "stroke-dasharray": "14 10"}, s.camB);
   s.lD = g19Label(s.camB, "about 6 million km", "#e85d04", 40); s.nts = chip(s.B, "not to scale", "#6c757d", {fs: 32});
-  s.card = eNote(s.B, ["PARKER SOLAR PROBE · NASA · 24 DEC 2024", "3.8 million miles (about 6.1 million km) from the surface", "430,000 mph (about 692,000 km/h)"], "#0b3d91", 44);
-  s.c29 = povCard17(s.B, "29th close pass: 4 Sep 2026 (NASA)"); s.fast = chip(s.B, "🚀 faster than anything people have built", "#e85d04", {fs: 44});
+  s.card = SHORT ? eNote(s.B, ["PARKER SOLAR PROBE · NASA", "24 Dec 2024", "3.8 million miles (6.1 million km)", "from the surface", "430,000 mph (692,000 km/h)"], "#0b3d91", 60)
+    : eNote(s.B, ["PARKER SOLAR PROBE · NASA · 24 DEC 2024", "3.8 million miles (about 6.1 million km) from the surface", "430,000 mph (about 692,000 km/h)"], "#0b3d91", 44);
+  s.c29 = SHORT ? eNote(s.B, ["29th close pass", "4 Sep 2026 (NASA)"], "#0b3d91", 56) : povCard17(s.B, "29th close pass: 4 Sep 2026 (NASA)"); s.fast = chip(s.B, "🚀 faster than anything people have built", "#e85d04", {fs: 44});
   s.run = t => { const a = (w, f) => xW("us1", w, f), t0 = SC.worldUS.t0, sg = xSeg("us1"), tB = a("flew", .55) - .15, tn = a("nasa's", .35), tf2 = a("faster", .85);
     xVis(s.A, t < tB); xVis(s.B, t >= tB);
-    eCam(s.camA, t, [[t0, 810, 480, 1], [tn - .2, 810, 480, 1], [tn + 1, M.dc[0] - 160, M.dc[1] + 40, 1.7]]);
+    eCam(s.camA, t, [[t0, 810, 480, 1], [Math.min(tn - .2, t0 + 8), 790, 470, 1.1], [tn + 1, M.dc[0] - 160, M.dc[1] + 40, 1.7]]);
     g19PinRun(s.pin, M.dc[0], M.dc[1], t, tn, .8); popAt(s.lDC, M.dc[0] - 60, M.dc[1] + 60, t, tn + .3);
     popAt(s.lbl, 800, 160, t, t0 + .1); op(s.lbl, 1 - ramp(t, tn - .2, tn + .2)); popAt(s.nasa, 520, 820, t, tn + .2); popAt(s.dec, SHORT ? 560 : 1150, SHORT ? 240 : 160, t, a("december", .2));
     // B: the probe near the Sun
     const kf = ease(ramp(t, tf2 - .2, tf2 + 1.6)); eCam(s.camB, t, [[tB, 760, 480, 1.25], [tf2 - .3, 760, 480, 1.25], [tf2 + 1.6, 900, 520, 1.05]]);
     const py = lerp(480, 860, kf), px = 640 + 60 * Math.sin(kf * 1.2); tf(s.probe, `translate(${px} ${py}) rotate(${-8 * kf})`); popAt(s.lSh, px - 60, py - 140, t, tB + .5); op(s.lSh, 1 - ramp(t, tf2 - .3, tf2));
     s.speed.forEach((l, i) => { tf(l, `translate(${px + 330} ${py - 120 + 40 * i}) rotate(${-70})`); op(l, kf > 0 && kf < 1 ? .8 : 0); });
-    op(s.dArr, ramp(t, tB + .6, tB + .9) * (1 - ramp(t, tf2 - .3, tf2))); popAt(s.lD, 400, 720, t, a("six", .6)); op(s.lD, 1 - ramp(t, tf2 - .3, tf2)); popAt(s.nts, 1500, 940, t, a("six", .6));
-    popAt(s.card, SHORT ? 600 : 780, SHORT ? 1120 : 150, t, a("parker", .45) > tB ? a("parker", .45) : tB + .2, SHORT ? .8 : .72);
-    popAt(s.fast, SHORT ? 560 : 1180, SHORT ? 760 : 820, t, tf2); pCard(s.c29, t, tf2 + 1.4, 1e9, SHORT ? 1000 : 800); if (SHORT) tf(s.c29, s.c29.getAttribute("transform").replace("translate(810 ", "translate(600 ")); };
+    op(s.dArr, ramp(t, tB + .6, tB + .9) * (1 - ramp(t, tf2 - .3, tf2))); popAt(s.lD, 400, 720, t, a("six", .6)); op(s.lD, 1 - ramp(t, tf2 - .3, tf2)); popAt(s.nts, SHORT ? 600 : 1500, SHORT ? 0 : 740, t, a("six", .6), SHORT ? 1.4 : 1);
+    popAt(s.card, SHORT ? 600 : 780, SHORT ? 900 : 150, t, a("parker", .45) > tB ? a("parker", .45) : tB + .2, SHORT ? 1 : .84);
+    popAt(s.fast, SHORT ? 600 : 1180, SHORT ? 640 : 520, t, tf2); const t29 = tf2 + 1.4, e29 = SC.worldUS.t1 - .5;
+    if (SHORT) { popAt(s.c29, 600, 1190, t, t29); op(s.c29, on(t, t29, e29, .25)); } else pCard(s.c29, t, t29, e29, 740); };
   return s; })();
 
 /* ======================================================================================================================
@@ -48,8 +50,10 @@ S.worldIN = (() => { const s = scene("worldIN", "#48cae4", "#90e0ef"), st = xWho
   s.all = chip(s.B, "👀 ALL DAY, EVERY DAY", "#2d6a4f", {fs: 50}); s.cB = povCard17(s.B, "ADITYA-L1 · ISRO · LAUNCHED 2 SEP 2023 · AT L1 SINCE 6 JAN 2024");
   s.C = sG(st); s.camC = sG(s.C); eBg(s.camC, "#03001c", "#10002b"); sStars(s.camC, 80, 23); s.sunC = sSun(s.camC, 360); tf(s.sunC, "translate(810 500)");
   seed = 33; s.dots = []; for (let i = 0; i < 9; i++) { const a = rnd() * Math.PI * 2, r = 80 + rnd() * 230; s.dots.push({e: el("circle", {cx: 810 + Math.cos(a) * r, cy: 500 + Math.sin(a) * r, r: 26, fill: "#fff", stroke: "#fff3b0", "stroke-width": 10, opacity: 0}, s.camC), p: rnd()}); }
-  s.flare = el("path", {d: "M1080 300 Q1300 60 1150 220", fill: "none", stroke: "#ffbe0b", "stroke-width": 34, "stroke-linecap": "round", opacity: 0}, s.camC);
-  s.flare2 = el("path", {d: "M1080 300 Q1300 60 1150 220", fill: "none", stroke: "#fff3b0", "stroke-width": 14, "stroke-linecap": "round", opacity: 0}, s.camC);
+  const FL = "M1036 222 C1090 20 1330 -10 1380 150 C1420 290 1250 330 1150 378";
+  s.flareG = el("path", {d: FL, fill: "none", stroke: "#ff7b00", "stroke-width": 70, "stroke-linecap": "round", opacity: 0, filter: "url(#blur)"}, s.camC);
+  s.flare = el("path", {d: FL, fill: "none", stroke: "#ff9e00", "stroke-width": 38, "stroke-linecap": "round", opacity: 0}, s.camC);
+  s.flare2 = el("path", {d: FL, fill: "none", stroke: "#fff3b0", "stroke-width": 14, "stroke-linecap": "round", opacity: 0}, s.camC);
   s.aug = chip(s.C, "AUGUST 2026 · ISRO", "#e85d04", {fs: 50}); s.lDots = g19Label(s.camC, "tiny bright spots", "#e85d04", 40); s.lFl = eNote(s.C, ["SOLAR FLARE", "a sudden burst of energy"], "#d00000", 50);
   s.hrs = g19Label(s.camC, "⏱️ hours before", "#495057", 40);
   s.D = sG(st); s.camD = sG(s.D); eBg(s.camD, "#03001c", "#240046"); sStars(s.camD, 90, 24); s.earthD = g19Globe(s.camD, 260); tf(s.earthD, "translate(560 700)"); s.earthD.view(78, 10);
@@ -60,12 +64,12 @@ S.worldIN = (() => { const s = scene("worldIN", "#48cae4", "#90e0ef"), st = xWho
     popAt(s.isro, 810, 140, t, ti + .1);
     eCam(s.camB, t, [[tB, 810, 480, 1], [tB + 2.5, 810, 480, 1], [tB + 3.5, 1150, 480, 1.4], [tC, 1150, 480, 1.4]]);
     tf(s.ad, `translate(1240 ${400}) scale(${Math.max(0, pop(t, tB + .3))})`); op(s.view, .2 * ramp(t, a("sun", .3), a("sun", .3) + .5) * (.75 + .25 * Math.sin(t * 3)));
-    popAt(s.lL1, 1220, 560, t, tB + .6); popAt(s.lKm, 1250, 640, t, a("kilometres", .6) - .4); popAt(s.nts, 810, 940, t, tB + .8);
+    popAt(s.lL1, 1220, 560, t, tB + .6); popAt(s.lKm, 1250, 640, t, a("kilometres", .6) - .4); popAt(s.nts, 560, 740, t, tB + .8);
     popAt(s.all, 810, 120, t, a("all", .35)); pCard(s.cB, t, tB + 2.6, tC, 800);
     const tbu = a("bursts", .75); eCam(s.camC, t, [[tC, 810, 480, 1], [tbu - .3, 810, 480, 1.1], [tbu + .8, 960, 330, 1.25]]);
     s.dots.forEach((d, i) => { const ta = a("tiny", .55) + d.p * 1.6, u = t - ta; op(d.e, u > 0 && u < .9 ? Math.sin(Math.PI * u / .9) : 0); });
     popAt(s.lDots, 810, 930, t, a("tiny", .55)); op(s.lDots, 1 - ramp(t, tbu - .2, tbu)); popAt(s.hrs, 1250, 820, t, a("hours", .65)); popAt(s.aug, 810, 90, t, tC + .1);
-    const kf = ease(ramp(t, tbu - .1, tbu + .9)); [s.flare, s.flare2].forEach(f => { set(f, "stroke-dasharray", `${520 * kf} 600`); op(f, kf > 0 ? .9 : 0); }); popAt(s.lFl, 1350, 640, t, tbu + .3, .85);
+    const kf = ease(ramp(t, tbu - .1, tbu + 1.1)); [s.flareG, s.flare, s.flare2].forEach((f, i) => { set(f, "stroke-dasharray", `${760 * kf} 800`); op(f, kf > 0 ? [.55, .95, .9][i] * (1 - .15 * Math.sin(t * 6 + i)) : 0); }); popAt(s.lFl, 1350, 640, t, tbu + .3, .85);
     eCam(s.camD, t, [[tD, 810, 480, 1], [tD + 5, 760, 500, 1.1]]); const ang = (t - tD) * .25; tf(s.sat, `translate(${560 + 420 * Math.cos(-1 - ang)} ${700 + 420 * Math.sin(-1 - ang)}) rotate(${-20})`);
     tf(s.tk, `translate(${1300} ${330}) scale(${Math.max(0, pop(t, a("safe", .9)))})`); popAt(s.safe, 1150, 260, t, a("satellites", .85)); };
   return s; })();
@@ -84,16 +88,16 @@ S.worldSG = (() => { const s = scene("worldSG", "#48cae4", "#90e0ef"), st = xWho
   el("path", {d: "M0 -95 V95 M-150 -50 H-110 V50 H-150 M150 -50 H110 V50 H150", fill: "none", stroke: "#fff", "stroke-width": 5}, s.fld); el("circle", {r: 30, fill: "none", stroke: "#fff", "stroke-width": 5}, s.fld); s.x45 = xT(s.fld, 0, 160, "× 45 football fields", 50, "#fff");
   s.C = sG(st); s.camC = sG(s.C); eBg(s.camC, "#ffd6a5", "#fdffb6"); el("rect", {x: -700, y: 820, width: 3300, height: 400, fill: "#95d5b2"}, s.camC);
   s.blks = [0, 1, 2, 3, 4].map(i => { const b = sHDB(s.camC, 300, 560 + (i % 2) * 80); tf(b, `translate(${170 + i * 330} 830)`); return b; });
-  s.flats = eNote(s.C, ["about 16,000 four-room HDB flats", "PM Lee, opening of Tengeh's solar farm, July 2021"], "#e85d04", 44); s.goal = povCard17(s.C, "2030 GOAL: 3 GWp OF SOLAR · about half a million homes (EMA, 2026)");
+  s.flats = eNote(s.C, ["about 16,000 four-room HDB flats", "PM Lee, opening of Tengeh's solar farm, July 2021"], "#e85d04", 44);
   s.run = t => { const a = (w, f) => xW("sg1", w, f), t0 = SC.worldSG.t0, tB = a("floated", .5) - .15, tC = a("enough", .8) - .1, tt = a("tengeh", .55);
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, t >= tC);
     eCam(s.camA, t, [[t0, 810, 480, 1.0], [a("since", .2), 810, 480, 1.0], [tB, M.tengeh[0] + 140, M.tengeh[1] - 40, 1.9]]);
     g19PinRun(s.pin, M.tengeh[0], M.tengeh[1], t, a("since", .25), .8); popAt(s.lT, M.tengeh[0] + 60, M.tengeh[1] + 70, t, a("since", .25) + .3);
-    popAt(s.lbl, 810, 160, t, t0 + .1); op(s.lbl, 1 - ramp(t, a("since", .2) - .2, a("since", .2))); popAt(s.since, 1300, 860, t, a("twenty", .3));
-    eCam(s.camB, t, [[tB, 810, 480, 1.25], [tC, 810, 480, 1]]); s.isl.forEach((g, i) => { tf(g, `translate(${g.x} ${g.y + 4 * Math.sin(t * 1.5 + i)}) scale(${Math.max(0, pop(t, tB + .1 + i * .08))})`); });
+    popAt(s.lbl, 810, 160, t, t0 + .1); op(s.lbl, 1 - ramp(t, a("since", .2) - .2, a("since", .2))); popAt(s.since, 1300, 740, t, a("twenty", .3));
+    eCam(s.camB, t, [[tB, 810, 480, 1.25], [tC, 810, 480, 1]]); s.isl.forEach((g, i) => { tf(g, `translate(${g.x} ${g.y + 5 * Math.sin(t * 1.5 + i)}) rotate(${1.2 * Math.sin(t * 1.1 + i)}) scale(${Math.max(0, pop(t, tB - .35 + i * .05))})`); });
     pCard(s.cardB, t, tB + .3, tC, 800); popAt(s.fld, 1180, 560, t, a("forty-five", .7), 1.1);
     eCam(s.camC, t, [[tC, 810, 520, 1.12], [tC + 5, 810, 480, 1]]); s.blks.forEach((b, i) => b.lit(ramp(t, a("sixteen", .85) + i * .15, a("sixteen", .85) + .6 + i * .15)));
-    popAt(s.flats, 810, 150, t, a("sixteen", .85), .9); pCard(s.goal, t, a("flats", .97), 1e9, 800); };
+    popAt(s.flats, 810, 150, t, a("sixteen", .85), .9); };
   return s; })();
 
 /* ======================================================================================================================
@@ -106,19 +110,19 @@ S.recap = (() => { const s = scene("recap", "#caffbf", "#9bf6ff"), st = xWhole(s
   s.B = sG(st); s.camB = sG(s.B); eBg(s.camB, "#1d3557", "#3a0ca3"); sStars(s.camB, 50, 31); s.cB = chip(s.B, "PRIMARY 6", "#f4a261", {fs: 52}); s.def = eNote(s.B, ["The Sun provides the Earth", "with heat and light"], "#e85d04", 66);
   s.sunB = sSun(s.camB, 200); tf(s.sunB, "translate(260 640)"); s.earB = g19Globe(s.camB, 110); tf(s.earB, "translate(1360 640)"); s.arB = [0, 1].map(i => { const q = arrowG(s.camB, i ? "#ffd60a" : "#ff9f1c"); return q; });
   s.lhB = [["heat", "#ff9f1c"], ["light", "#ffd60a"]].map(([n, c]) => chip(s.camB, n, c === "#ffd60a" ? "#e85d04" : "#d00000", {fs: 40}));
-  s.C = sG(st); s.cam = sG(s.C); eBg(s.cam, "#fffaf0", "#f1faee"); const X = [260, 810, 1360];
+  s.C = sG(st); s.cam = sG(s.C); eBg(s.cam, "#fffaf0", "#f1faee"); const X = [260, 760, 1220];
   s.th = X.map((x, i) => { const g = sG(s.cam); const ic = sG(g); if (i === 0) sSun(ic, 110, {halo: false}); if (i === 1) { el("path", xA({d: "M-120 30 Q-40 -110 110 -80 Q160 -20 100 40 Q0 110 -120 30 Z", fill: "#52b788", "stroke-width": 7}), ic); el("path", {d: "M-120 30 Q0 -10 100 -30", fill: "none", stroke: "#2d6a4f", "stroke-width": 6}, ic); }
       if (i === 2) { const p2 = sPanel(ic, 220); tf(p2, "translate(-30 60)"); } tf(ic, "translate(0 -60)"); g.lab = xT(g, 0, 140, ["the Sun", "leaf", "solar panel"][i], 46, INK, {class: ""}); tf(g, `translate(${x} 420)`); return g; });
   s.en = X.map((x, i) => chip(s.cam, ["light energy and heat energy", "chemical potential energy (in food)", "electrical energy"][i], ["#e85d04", "#2d6a4f", "#0077b6"][i], {fs: 32}));
   s.ar = [0, 1].map(i => { const q = arrowG(s.cam, "#adb5bd"); tf(q, `translate(${(X[i] + X[i + 1]) / 2} 760) scale(.5)`); return q; }); s.pri = chip(s.cam, "⭐ PRIMARY SOURCE OF ENERGY", "#f4a261", {fs: 40});
-  s.rowT = xT(s.cam, -100, 420, "things", 34, "#6c757d", {class: "", "text-anchor": "start"}); s.rowE = xT(s.cam, -100, 770, "energy", 34, "#6c757d", {class: "", "text-anchor": "start"});
+  s.rowT = xT(s.cam, -270, 420, "things", 34, "#6c757d", {class: "", "text-anchor": "start"}); s.rowE = xT(s.cam, -270, 770, "energy", 34, "#6c757d", {class: "", "text-anchor": "start"});
   s.run = t => { const a = (w, f) => xW("tb", w, f), t0 = SC.recap.t0, T1 = a("in", .12) - .1, T2 = a("it", .38) - .1;
     xVis(s.A, t < T1); xVis(s.B, xIn(t, T1, T2)); xVis(s.C, t >= T2);
-    popAt(s.tA, 810, 300, t, t0 - .1); popAt(s.bk, 810, 640, t, t0 + .3);
+    popAt(s.tA, 810, 300, t, t0 - .45); popAt(s.bk, 810, 640, t, t0 - .2);
     eCam(s.camB, t, [[T1, 810, 480, 1], [T2, 810, 500, 1.1]]); popAt(s.cB, 810, 90, t, T1 + .1); popAt(s.def, 810, 270, t, a("provides", .25), .95);
     s.arB.forEach((q, i) => { tf(q, `translate(${780 + i * 30} ${600 + i * 90}) scale(${2.2 * ramp(t, a(["heat", "light"][i], .3), a(["heat", "light"][i], .3) + .4)} 1.4)`); });
     s.lhB.forEach((c, i) => popAt(c, 810, 520 + i * 230, t, a(["heat", "light"][i], .3)));
-    const tp = a("plants", .6), ts = a("solar", .85); const tel = a("electrical", .95); eCam(s.cam, t, [[T2, 300, 560, 1.4], [tp - .3, 320, 560, 1.4], [tp + .3, 810, 560, 1.4], [ts - .3, 830, 560, 1.4], [ts + .3, 1320, 560, 1.4], [tel, 1300, 560, 1.4], [tel + .6, 810, 540, 1]]);
+    const tp = a("plants", .6), ts = a("solar", .85); const tel = a("electrical", .95); eCam(s.cam, t, SHORT ? [[T2, 560, 560, 1.12], [tp - .3, 600, 560, 1.12], [tp + .3, 760, 560, 1.12], [ts - .3, 780, 560, 1.12], [ts + .3, 900, 560, 1.12], [tel, 900, 560, 1.12], [tel + .6, 740, 560, .88]] : [[T2, 700, 560, .93], [tp, 710, 560, .93], [ts, 740, 560, .91], [tel + .6, 740, 560, .88]]);
     const W = [["sun", "primary#2"], ["plants", "photosynthesis"], ["solar", "electrical"]];
     s.th.forEach((g, i) => { const x = a(W[i][0], [.45, .6, .85][i]); op(g, i === 0 ? ramp(t, T2, T2 + .3) : .25 + .75 * ramp(t, x - .1, x + .1)); });
     s.en.forEach((c, i) => popAt(c, X[i], i === 1 ? 800 : 740, t, a(W[i][1], [.5, .75, .95][i]))); popAt(s.pri, 260, 645, t, a("primary#2", .5), .9);
@@ -154,7 +158,7 @@ S.try = (() => { const s = scene("try", "#bde0fe", "#fefae0"), st = xWhole(s);
   s.run = t => { const a = (w, f) => xW("try", w, f), t0 = SC.try.t0, tB = a("leave", .32) - .1, tC = a("which", .5) - .1, tD = a("only", .58) - .1, tE = a("that's", .68) - .1, tF = a("and", .85) - .1;
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, xIn(t, tC, tD)); xVis(s.D, xIn(t, tD, tE)); xVis(s.E, xIn(t, tE, tF)); xVis(s.F, t >= tF);
     const tw = a("wrap", .2); eCam(s.camA, t, [[t0, 810, 480, 1], [tw - .3, 810, 480, 1], [tw + .5, 1000, 520, 1.3]]); popAt(s.cA, 810, 90, t, t0);
-    tf(s.kid, "translate(560 900) scale(.9)"); xBodyLife(s.kid, t); tf(s.adult, "translate(1500 900) scale(-1 1)");
+    tf(s.kid, "translate(560 900) scale(.9)"); xBodyLife(s.kid, t); s.adult.go(1360, 900, {dir: -1, walk: false});
     const kf = ramp(t, a("fill", .25), a("fill", .25) + 1.2); s.cups.forEach((c, i) => { tf(c, `translate(${900 + i * 200} 640)`); op(c, t < tw ? 1 : 0); tf(c.firstChild.childNodes[1], `scale(1 ${Math.max(.01, kf)})`); });
     s.cl.forEach((c, i) => { tf(c, `translate(${900 + i * 200} 640) scale(${t >= tw ? 1 + .15 * Math.exp(-(t - tw - i * .4) * 5) * (t > tw + i * .4 ? 1 : 0) : 0})`); op(c, t >= tw ? 1 : 0); });
     popAt(s.same, 1000, 300, t, a("same", .3)); op(s.same, 1 - ramp(t, tw - .2, tw));
@@ -190,7 +194,7 @@ S.think = (() => { const s = scene("think", "#3a0ca3", "#7209b7"), st = xWhole(s
     const u = t - t0; tf(s.mq, `translate(${1350 - 80 * u} ${520 + 60 * Math.sin(u * 2)})`); s.mq.wings.forEach((w, i) => op(w, .5 + .4 * Math.abs(Math.sin(t * 40 + i))));
     eQRun(s.qA, 1350 - 80 * u, 380 + 60 * Math.sin(u * 2), t, a("dark", .45)); set(s.zz, "opacity", .5 + .4 * Math.sin(t * 2));
     eCam(s.camB, t, [[tB, 810, 480, 1], [tB + 5, 810, 480, 1.1]]); tf(s.mqB, `translate(${700 + 30 * Math.sin(t * 2)} ${520 + 20 * Math.cos(t * 2.4)})`); s.mqB.wings.forEach((w, i) => op(w, .5 + .4 * Math.abs(Math.sin(t * 40 + i))));
-    eQRun(s.qB, 1250, 400, t, tB + .2); popAt(s.hw, 810, 120, t, tB + .1); popAt(s.ans, 810, 790, t, a("answer", .95)); };
+    eQRun(s.qB, 1250, 400, t, tB + .2); popAt(s.hw, 810, 120, t, tB + .1); popAt(s.ans, 810, 740, t, a("answer", .95)); };
   return s; })();
 
 /* ======================================================================================================================
@@ -198,15 +202,15 @@ S.think = (() => { const s = scene("think", "#3a0ca3", "#7209b7"), st = xWhole(s
    never look" back to the opening: the playground, the pupil in a cap in the shade with a water bottle, the three buddies;
    "Never look straight at the Sun!". */
 S.close = (() => { const s = scene("close", "#3a0ca3", "#7209b7"), st = xWhole(s), CL = CFG.close || {rows: []};
-  s.A = sG(st); s.camA = sG(s.A); eBg(s.camA, "#3a0ca3", "#7209b7"); s.tint = eTint(s.camA, "#e85d04", "#9d0208"); s.cardA = el("rect", xA({x: 0, y: 200, width: 1500, height: 660, rx: 50, fill: "#fffaf0", "stroke-width": 9}), s.camA);
-  s.rem = chip(s.camA, "🧠 So remember!", "#f72585", {fs: 60}); s.sunA = sSun(s.camA, 120); tf(s.sunA, "translate(1420 820)");
-  s.rows = CL.rows.map(r => { const g = sG(s.camA); el("circle", xA({r: 70, fill: r[4]}), g); emo(g, 0, 0, 80, r[0]); xT(g, 110, 22, r[1], 56, r[4], {class: "", "text-anchor": "start"}); g.w = r[2]; return g; });
+  s.A = sG(st); s.camA = sG(s.A); eBg(s.camA, "#3a0ca3", "#7209b7"); s.tint = eTint(s.camA, "#e85d04", "#9d0208"); s.cardA = el("rect", xA({x: 0, y: 250, width: 1470, height: 620, rx: 50, fill: "#fffaf0", "stroke-width": 9}), s.camA);
+  s.rem = chip(s.camA, "🧠 So remember!", "#f72585", {fs: 60}); s.sunA = g19Sun(s.camA, 70); tf(s.sunA, "translate(1130 120)");
+  s.rows = CL.rows.map(r => { const g = sG(s.camA); el("circle", xA({r: 70, fill: r[4]}), g); emo(g, 0, 0, 80, r[0]); xT(g, 105, 19, r[1], 50, r[4], {class: "", "text-anchor": "start"}); g.w = r[2]; return g; });
   s.B = sG(st); s.camB = sG(s.B); s.set = ePlaySet(s.camB); s.kid = eKidCap(s.camB); s.bot = sBottle(s.camB, .8); s.bud = ["pip", "momo", "basil"].map(w => xBud(s.camB, w));
   s.nv = chip(s.B, "Never look straight at the Sun!", "#d62828", {fs: 60});
   s.run = t => { const a = (w, f) => xW("close", w, f), t0 = SC.close.t0, tB = a("just", .9) - .1;
     xVis(s.A, t < tB); xVis(s.B, t >= tB);
-    eCam(s.camA, t, [[t0, 810, 480, 1], [tB, 760, 500, 1.18]]); popAt(s.rem, 810, 100, t, t0 - .1); op(s.tint, .8 * ease(ramp(t, a("travels", .7), a("travels", .7) + .8)));
-    s.rows.forEach((g, i) => { const w = a(g.w, .3 + i * .2) - .1; tf(g, `translate(120 ${330 + i * 200}) scale(${t < w ? 1 : Math.max(1, pop(t, w))})`); op(g, ramp(t, t0, t0 + .3) * (t < w ? .18 : 1)); });
+    eCam(s.camA, t, [[t0, 810, 480, 1], [tB, 750, 520, 1.06]]); popAt(s.rem, 760, 120, t, t0 - .1); op(s.tint, .8 * ease(ramp(t, a("travels", .7), a("travels", .7) + .8)));
+    s.rows.forEach((g, i) => { const w = i ? a(g.w, .3 + i * .2) - .1 : t0 + .15; tf(g, `translate(120 ${360 + i * 200}) scale(${t < w ? 1 : Math.max(1, pop(t, w))})`); op(g, ramp(t, t0, t0 + .3) * (t < w ? .18 : 1)); });
     eCam(s.camB, t, [[tB, 560, 600, 1.2], [tB + 4, 520, 620, 1.3]]); tf(s.kid, "translate(330 880) scale(.85)"); xBodyLife(s.kid, t); tf(s.kid.head, "rotate(10 6 -330)"); tf(s.bot, "translate(430 880)");
     s.bud.forEach((b, i) => xShow(b, [20, 190, 600][i], 900, 300, ["cheer", "sit", "waving"][i], t, {flip: i === 2})); popAt(s.nv, 810, 110, t, tB + .2); };
   return s; })();

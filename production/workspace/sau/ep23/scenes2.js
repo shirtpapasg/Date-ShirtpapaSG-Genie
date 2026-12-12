@@ -18,7 +18,14 @@ xFIT.worldIN = [810, 470, .66]; xFIT.worldUS = [810, 470, .66]; xFIT.worldSG = [
 S.worldIN = (() => { const s = scene("worldIN", "#48cae4", "#90e0ef"), st = xWhole(s), M = GEO23.IN;
   s.A = el("g", {}, st); s.cam = el("g", {}, s.A); g19Map(s.cam, M, {land: "#d8f3dc", sea: "#48cae4"}); el("path", {d: M.hills, fill: "#b08968", opacity: .55, stroke: "#7f5539", "stroke-width": 2}, s.cam);
   s.pin = g19Pin(s.cam); s.hl = g19Label(s.cam, "⛰️ the Himalaya", "#7f5539", 34); s.lbl = g19Label(s.A, "📍 DAL LAKE, SRINAGAR, KASHMIR", "#e85d04", 46); s.cI = chip(s.A, "INDIA", "#e85d04", {fs: 50});
-  s.B = el("g", {}, st); s.dB = kDal(s.B, {sky: ["#adb5bd", "#e9ecef"], snow: 1, ice: .75, w1: "#7fa6bd", w2: "#3f6e8a"}); s.shB = kShikara(s.B, .9);
+  s.B = el("g", {}, st); s.dB = kDal(s.B, {sky: ["#adb5bd", "#e9ecef"], snow: 1, ice: .75, w1: "#7fa6bd", w2: "#3f6e8a"});
+  // fix 12 Dec: the "houseboats pushed through thin ice" card sat over open water: a thin, cracked sheet of ice now covers the lake
+  s.sheet = el("g", {}, s.dB); el("rect", {x: -700, y: 560, width: 3300, height: 800, fill: "#eef7ff", opacity: .55}, s.sheet); seed = 31;
+  for (let i = 0; i < 16; i++) { let x = -150 + rnd() * 1900, y = 580 + rnd() * 380, d = `M${x.toFixed(0)} ${y.toFixed(0)}`; for (let k = 0; k < 4; k++) { x += 40 + rnd() * 70; y += (rnd() - .5) * 50; d += ` L${x.toFixed(0)} ${y.toFixed(0)}`; }
+    el("path", {d, stroke: "#9fbfd3", "stroke-width": 3, fill: "none", "stroke-linecap": "round"}, s.sheet); }
+  s.chan = el("rect", {x: -700, y: 682, height: 50, width: 0, fill: "#3f6e8a", opacity: .9}, s.dB); s.chunks = [];
+  for (let i = 0; i < 12; i++) s.chunks.push(el("path", {d: `M0 0 l${18 + (i % 3) * 8} -6 l10 12 l-${20 + (i % 2) * 8} 8 Z`, fill: "#f1faff", stroke: "#9fbfd3", "stroke-width": 2}, s.dB));
+  s.shB = kShikara(s.B, .9);
   s.ck = eCard(s.B, ["❄️ CHILLAI KALAN", "from 21 December · 40 days"], {fs: 48, cols: ["#0077b6", INK]}); s.c24 = chip(s.B, "JANUARY 2024: HOUSEBOATS PUSHED THROUGH THIN ICE", "#6d597a", {fs: 36});
   s.C = el("g", {}, st); s.dC = kDal(s.C, {sky: ["#f4a261", "#fde2c3"], sun: true, snow: 1, ice: 1, w1: "#a9c7d8", w2: "#6b93ab"}); s.iceC = el("rect", {x: -700, y: 520, width: 3300, height: 900, fill: "#eef7ff", opacity: .45}, s.C);
   s.c26 = chip(s.C, "📅 JANUARY 2026", "#e85d04", {fs: 56}); s.frz = g19Label(s.C, "🧊 parts of Dal Lake froze", "#0077b6", 50);
@@ -26,9 +33,11 @@ S.worldIN = (() => { const s = scene("worldIN", "#48cae4", "#90e0ef"), st = xWho
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, t >= tC);
     const z = lerp(1, 2.1, ease(ramp(t, t0 + .4, tB))); eCam(s.cam, M.dal[0], M.dal[1], z); tf(s.cam, `translate(${(810 - M.dal[0]) * ease(ramp(t, t0 + .4, tB))} ${(470 - M.dal[1]) * ease(ramp(t, t0 + .4, tB))}) ` + s.cam.getAttribute("transform"));
     g19PinRun(s.pin, M.dal[0], M.dal[1], t, t0 + .1, 1.1 / z); popAt(s.hl, M.himal[0], M.himal[1], t, t0 + .4, 1 / z); op(s.hl, t < t0 + 1.2 ? 1 : 0);
-    popAt(s.cI, 810, 880, t, a("india", .15)); popAt(s.lbl, 810, 150, t, a("kashmir", .1) + .1);
-    tf(s.dB, `translate(${-30 * ramp(t, tB, tC)} 0)`); tf(s.shB, `translate(${lerp(420, 700, ramp(t, tB, tC))} 700)`); if (s.shB.oar) tf(s.shB.oar, `rotate(${18 * Math.sin(t * 2)})`);
-    popAt(s.ck, 810, 190, t, tB + .15, .95); popAt(s.c24, 810, 840, t, a("twenty-first", .5));
+    popAt(s.cI, 810, 740, t, a("india", .15)); popAt(s.lbl, 810, 150, t, a("kashmir", .1) + .1);
+    const bx = lerp(420, 700, ramp(t, tB, tC)), dx = -30 * ramp(t, tB, tC); tf(s.dB, `translate(${dx} 0)`); tf(s.shB, `translate(${bx} 700) scale(-1 1)`); if (s.shB.oar) tf(s.shB.oar, `rotate(${22 * Math.sin(t * 2.2)} 205 -50)`);
+    set(s.chan, "width", Math.max(0, bx - dx + 700 + 230)); s.chunks.forEach((e, i) => { const cx = (i < 6 ? -260 + i * ((bx - dx + 40) / 6) : bx - dx + 236 + (i - 6) * 12), up = i % 2 ? -1 : 1;
+      tf(e, `translate(${cx} ${707 + up * 22 + 3 * Math.sin(t * 2 + i)}) rotate(${10 * Math.sin(t * 1.3 + i)})`); });
+    popAt(s.ck, 810, 190, t, tB + .15, .95); popAt(s.c24, 810, 345, t, a("twenty-first", .5));
     eCam(s.dC, 810, 600, 1 + .05 * ramp(t, tC, tC + 4)); popAt(s.c26, 810, 160, t, tC + .1); popAt(s.frz, 810, 760, t, a("parts", .85)); };
   return s; })();
 
@@ -43,7 +52,10 @@ S.worldUS = (() => { const s = scene("worldUS", "#48cae4", "#90e0ef"), st = xWho
   s.t1 = chip(s.A, "“Land of 10,000 Lakes”?", "#6d597a", {fs: 48}); s.t2 = eCard(s.A, ["11,842 lakes ✓", "(lakes bigger than 10 acres)"], {fs: 52, fss: [64, 36], cols: ["#2d6a4f", "#6d597a"]});
   s.B = el("g", {}, st); kSnowLake(s.B); s.sh = [[-20, "#e63946"], [360, "#3a86ff"], [1320, "#ffb703"], [1640, "#2a9d8f"]].map(([x, c], i) => { const h = kShelter(s.B, c, .7); tf(h, `translate(${x} ${610 + (i % 2) * 20})`); return h; });
   s.fB = [[640, "#e76f51"], [980, "#457b9d"]].map(([x, c]) => { const f = kFisher(s.B, {col: c, h: 280}); f.x = x; return f; }); s.cB = chip(s.B, "❄️ FROZEN OVER", "#0077b6", {fs: 50});
-  s.C = el("g", {}, st); s.L = kLakeX(s.C, {sky1: "#a2d2ff", sky2: "#e0f2ff", snow: true}); s.L.lidK(1); s.fC = kFisher(s.C, {col: "#e76f51", h: 220}); s.hole = el("rect", {x: 0, y: 356, width: 50, height: 34, fill: "#3f6e8a"}, s.L.clip);
+  s.C = el("g", {}, st); s.L = kLakeX(s.C, {sky1: "#a2d2ff", sky2: "#e0f2ff", snow: true, lidH: 90}); s.L.lidK(1); s.fC = kFisher(s.C, {col: "#e76f51", h: 220, hole: false, depth: 160});
+  s.hole = el("rect", {x: 0, y: 358, width: 50, height: 88, fill: "#3f6e8a", stroke: INK, "stroke-width": 4}, s.L.clip); el("ellipse", {cx: 870, cy: 360, rx: 36, ry: 9, fill: "#14213d", stroke: INK, "stroke-width": 3}, s.C);
+  s.thk = el("g", {}, s.C); el("path", {d: "M1190 358 H1215 V446 H1190", stroke: INK, "stroke-width": 7, fill: "none", "stroke-linejoin": "round"}, s.thk); s.thkL = g19Label(s.thk, "THICK ICE", "#0077b6", 44); tf(s.thkL, "translate(1345 418)");
+  s.augL = g19Label(s.C, "a hole drilled through", INK, 36);
   s.fish = [[700, 860, .34, 1], [1000, 880, .3, -1]].map(([x, y, k, f]) => { const c = kCarp(s.L.inside, 1, {c1: "#8d99ae", c2: "#4a5759"}); Object.assign(c, {x, y, k, f}); return c; });
   s.rest = g19Label(s.C, "🐟 resting near the bottom", "#0077b6", 44);
   s.cuB = xCU(st, "basil", "#a2d2ff", "#e0f2ff", d => { const g = el("g", {}, d); kSnowLake(g); s.sk = el("g", {}, g); emo(s.sk, 0, 0, 200, "⛸️"); });
@@ -56,11 +68,11 @@ S.worldUS = (() => { const s = scene("worldUS", "#48cae4", "#90e0ef"), st = xWho
     const zk = ease(ramp(t, a("land", .3), a("land", .3) + 1.4)); eCam(s.cam, M.mnc[0], M.mnc[1], lerp(1, 2.4, zk)); tf(s.cam, `translate(${(980 - M.mnc[0]) * zk} ${(560 - M.mnc[1]) * zk}) ` + s.cam.getAttribute("transform"));
     g19PinRun(s.pin, M.mnc[0], M.mnc[1], t, a("minnesota", .2), 1 / lerp(1, 2.4, zk)); popAt(s.lbl, 810, 110, t, a("minnesota", .2) + .1);
     popAt(s.t1, 330, 330, t, a("ten", .4)); op(s.t1, t < a("eleven", .6) ? ramp(t, a("ten", .4), a("ten", .4) + .1) : .35); popAt(s.t2, 330, 560, t, a("eleven", .6), .85);
-    s.fB.forEach((f, i) => tf(f, `translate(${f.x} ${780 + i * 30})`)); popAt(s.cB, 810, 120, t, tB + .1); eCam(s.B, 810, 700, 1 + .05 * ramp(t, tB, tC));
-    tf(s.fC, "translate(700 362)"); set(s.hole, "x", 845); s.fish.forEach((c, i) => { tf(c, `translate(${c.x + 8 * Math.sin(t * .4 + i)} ${c.y + 4 * Math.sin(t * .5 + i)}) scale(${c.f * c.k} ${c.k})`); c.swim(t, .25); }); popAt(s.rest, 850, 620, t, tC + .5);
+    s.fB.forEach((f, i) => { tf(f, `translate(${f.x} ${780 + i * 30})`); f.run(t, i * 1.7); }); popAt(s.cB, 810, 120, t, tB + .1); eCam(s.B, 810, 700, 1 + .05 * ramp(t, tB, tC));
+    tf(s.fC, "translate(700 358)"); s.fC.run(t, .5); set(s.hole, "x", 845); popAt(s.thk, 0, 0, t, tC + .3); popAt(s.augL, 590, 505, t, tC + .7); s.fish.forEach((c, i) => { tf(c, `translate(${c.x + 8 * Math.sin(t * .4 + i)} ${c.y + 4 * Math.sin(t * .5 + i)}) scale(${c.f * c.k} ${c.k})`); c.swim(t, .25); }); popAt(s.rest, 850, 620, t, tC + .5);
     if (xCUrun(s.cuB, "basil3", t)) tf(s.sk, `translate(1250 ${420 + 20 * Math.sin(t * 5)}) rotate(${10 * Math.sin(t * 4)})`);
     if (xCUrun(s.cuP, "pip2", t)) tf(s.safe, `translate(${SHORT ? 1220 : 1030} ${SHORT ? 400 : 560}) scale(${.9 * Math.max(0, pop(t, xW("pip2", "only", .4) - .1))})`);
-    eCam(s.dD, 810, 600, 1 + .06 * ramp(t, tD, tD + 7)); popAt(s.dnr, 810, 380, t, d("says", .55) - .1, .95); };
+    eCam(s.dD, 810, 600, 1 + .06 * ramp(t, tD, tD + 7)); s.fD.run(t, 2.2); popAt(s.dnr, 810, 380, t, d("says", .55) - .1, .95); };
   return s; })();
 
 /* ======================================================================================================================
@@ -140,7 +152,7 @@ S.try = (() => { const s = scene("try", "#fdf0d5", "#f6d7a7"), st = xWhole(s);
     xT(g, -560, -140 + i * 140, h, 46, c, {class: "", "text-anchor": "start"}); xT(g, -560 + h.length * 26 + 30, -140 + i * 140, v, 48, INK, {class: "", "text-anchor": "start"}); return g; });
   s.eq = ["same mass", "more space", "less dense"].map((x, i) => chip(s.D, x, ["#2d6a4f", "#3a86ff", "#7b2cbf"][i], {fs: 46}));
   s.E = el("g", {}, st); kBg(s.E, "#fff0f3", "#ffccd5"); s.safe = eCard(s.E, ["PLASTIC CUPS ONLY", "NEVER GLASS"], {fs: 72, stroke: "#e63946", cols: ["#2d6a4f", "#c1121f"]}); s.eCup = kCup(s.E); s.eCup.setLevel(1); s.ok = xTick(s.E, 50);
-  s.gl = kTumbler(s.E, {w: 200, h: 300, level: 200}); s.no = xCross(s.E, 50);
+  s.gl = kTumbler(s.E, {w: 200, h: 300, level: 200}); s.no = xCross(s.E, 50); s.tP = g19Label(s.E, "plastic", "#2d6a4f", 40); s.tG = g19Label(s.E, "glass", "#c1121f", 40);
   s.run = t => { const a = (w, f) => xW("try", w, f), t0 = SC.try.t0, tB = a("weigh", .35) - .1, tC = a("next", .7) - .1, tD = a("same#3", .82) - .1, tE = a("plastic#2", .93) - .1;
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, xIn(t, tC, tD)); xVis(s.D, xIn(t, tD, tE)); xVis(s.E, t >= tE);
     tf(s.kA, "translate(330 1000) scale(.95)"); xBodyLife(s.kA, t); popAt(s.cA, 810, 110, t, t0 + .1); popAt(s.pl, 1140, 300, t, a("plastic", .4));
@@ -156,8 +168,8 @@ S.try = (() => { const s = scene("try", "#fdf0d5", "#f6d7a7"), st = xWhole(s);
     // D: the fair test, then the sentence on Heart's words
     popAt(s.ft, 700, 380, t, tD + .05, .95); ["same#3", "more", "less"].forEach((w, i) => popAt(s.eq[i], 300 + i * 400, 820, t, a(w, .85) - .05));
     // E: plastic only
-    popAt(s.safe, 810, 250, t, tE + .05); tf(s.eCup, "translate(560 880)"); tf(s.ok, "translate(560 440)"); op(s.ok, ramp(t, a("only", .9), a("only", .9) + .1));
-    tf(s.gl, "translate(1080 880)"); tf(s.no, "translate(1080 440)"); op(s.no, ramp(t, a("glass", .95), a("glass", .95) + .1)); };
+    popAt(s.safe, 810, 220, t, tE + .05); tf(s.eCup, "translate(560 880)"); tf(s.ok, "translate(560 420)"); popAt(s.tP, 560, 530, t, a("plastic#2", .93)); popAt(s.tG, 1080, 530, t, a("glass", .95) - .1); op(s.ok, ramp(t, a("only", .9), a("only", .9) + .1));
+    tf(s.gl, "translate(1080 880)"); tf(s.no, "translate(1080 420)"); op(s.no, ramp(t, a("glass", .95), a("glass", .95) + .1)); };
   return s; })();
 
 /* ======================================================================================================================
@@ -172,8 +184,8 @@ S.think = (() => { const s = scene("think", "#3a0ca3", "#7209b7"), st = xWhole(s
   s.run = t => { const a = (w, f) => xW("think", w, f), t0 = SC.think.t0, tB = a("used", .15) - .1, tC = a("so", .7) - .1;
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, t >= tC);
     popAt(s.title, 810, 250, t, t0 - .2);
-    tf(s.fu, "translate(500 520)"); op(s.fu.glow, .7 + .3 * Math.sin(t * 2)); popAt(s.fL, 500, 870, t, tB + .2); tf(s.me, `translate(1150 480) scale(${1.3 * Math.max(0, pop(t, a("energy", .4) - .2))})`); s.me.k(.8 * ease(ramp(t, a("energy", .4), a("left", .5) + .6)));
-    popAt(s.mL, 1150, 660, t, a("left", .5)); popAt(s.wy, 810, 400, t, tC + .1); eQRun(s.qC, 180, 330, t, a("waste", .75)); popAt(s.ans, 810, 780, t, a("answer", .85)); };
+    eCam(s.B, 810, 480, 1 + .06 * ramp(t, tB, tC)); tf(s.fu, "translate(500 455)"); popAt(s.fL, 500, 760, t, tB + .2); tf(s.me, `translate(1150 480) scale(${1.3 * Math.max(0, pop(t, tB + .4))})`); s.me.k(.8 * ease(ramp(t, tB + .6, a("left", .5) + .2)));
+    popAt(s.mL, 1150, 660, t, a("left", .5)); popAt(s.wy, 810, 400, t, tC + .1); eQRun(s.qC, 180, 330, t, a("waste", .75)); popAt(s.ans, 810, 740, t, a("answer", .85)); };
   return s; })();
 
 /* ======================================================================================================================
@@ -188,7 +200,7 @@ S.close = (() => { const s = scene("close", "#2b3a67", "#1c2541"), st = xWhole(s
   s.run = t => { const a = (w, f) => xW("close", w, f), t0 = SC.close.t0, tB = a("spreads", .3) - .1, tC = a("below", .85) - .1;
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, t >= tC);
     eCam(s.cam, 810, 560, lerp(1.1, 1.5, ease(ramp(t, t0, tB)))); s.gl.float(1, t, 1e9); popAt(s.rem, 810, 130, t, t0 + .1);
-    s.rows.forEach((g, i) => popAt(g, 90, 360 + i * 280, t, a(g.w, .3 + i * .3) - .1));
+    s.rows.forEach((g, i) => popAt(g, 90, 360 + i * 280, t, i ? a(g.w, .3 + i * .3) - .1 : tB - .15));
     tf(s.carp, `translate(${820 + 10 * Math.sin(t * .4)} ${840}) scale(.42)`); s.carp.swim(t, .25); popAt(s.r3, 700, 160, t, a(s.r3w, .9) - .1, .9); };
   return s; })();
 
@@ -270,3 +282,6 @@ S.subx = (() => { const s = scene("subx", "#0F6E8C", "#0F6E8C"), st = xWhole(s);
       const pose = t < tb + B - .3 ? "sit" : t < tb + B + .45 ? "pointing" : t < ce ? "sit" : t < ce + 1.4 ? "cheer" : t < ce + 1.9 ? "sit" : t < ce + 3.1 ? "waving" : "sit";
       const k = Math.max(0, pop(t, SC.subx.t0 - .35 + i * .08, .4)); xShow(b, X[i], FY - hop - (pose === "cheer" ? 24 * Math.abs(Math.sin((t - ce) * 6)) : 0), BH * k + .01, pose, t, {flip: i === 2}); }); };
   return s; })();
+
+/* a Short whose question needs three lines: the header moves down clear of the "TheOneApp, Explored" tag (fix 12 Dec, EP23 Short 1) */
+if (SHORT && (CFG.headLines || []).length > 2) tf($("head"), "translate(540 72) scale(.9) translate(-540 0)");

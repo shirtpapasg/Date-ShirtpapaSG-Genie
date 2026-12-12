@@ -55,13 +55,13 @@ S.povDive = (() => { const s = scene("povDive", "#9db4c0", "#e0e1dd"), st = xWho
 S.povSurface = (() => { const s = scene("povSurface", "#7d8fa3", "#cfd8df"), st = xWhole(s);
   s.cam = el("g", {}, st); s.v = wView(s.cam, {snow: .3, sky1: "#9fb3c8", sky2: "#e2e8ee"}); s.gr = el("rect", {x: -700, y: -900, width: 3300, height: 1370, fill: "#6c7a89", opacity: 0}, s.cam);
   s.nb = wNeighbours(s.cam, 8); s.heat = kHeat(s.cam, 8, "#ff7b00", 170); s.air = g19Label(s.cam, "❄️ cold air", "#0077b6", 50);
-  s.me = el("g", {}, s.cam); el("circle", {r: 150, fill: "none", stroke: xYou, "stroke-width": 10, "stroke-dasharray": "22 14"}, s.me);
+  s.me = el("g", {}, s.cam); el("circle", {r: 150, fill: "#fff3b0", opacity: .35}, s.me); s.meD = kDot(s.me, 112, "#4cc9f0"); el("circle", {r: 150, fill: "none", stroke: xYou, "stroke-width": 10, "stroke-dasharray": "22 14"}, s.me);
   s.vig = vignette(st, "#ffd60a", .35); s.card = povCard17(st, "📍 DAL LAKE, SRINAGAR, KASHMIR");
-  s.th = el("g", {}, st); el("rect", xA({x: -120, y: -260, width: 240, height: 520, rx: 30, fill: "#fff", "stroke-width": 7}), s.th); s.thm = g19Thermo(s.th, 330); tf(s.thm, "translate(-20 160) scale(.9)");
+  s.th = el("g", {}, st); el("rect", xA({x: -120, y: -260, width: 240, height: 520, rx: 30, fill: "#fff", "stroke-width": 7}), s.th); s.thm = g19Thermo(s.th, 330, {min: -10, max: 20, marks: [4]}); tf(s.thm, "translate(-20 160) scale(.9)");
   s.run = t => { const a = (w, f) => xW("j1", w, f), t0 = SC.povSurface.t0, tW = a("winter", .45), tL = a("lose", .75) - .15;
     s.v.run(t); s.nb.run(t, 0, 1); op(s.gr, .35 * ramp(t, tW, tW + 1.2));
     const z = t >= tL ? 1.32 : 1, fy = t >= tL ? 420 : 480; tf(s.cam, `translate(810 480) scale(${z}) translate(-810 ${-fy})`);
-    tf(s.me, `translate(810 ${s.v.SY + 170})`); op(s.me, .9);
+    tf(s.me, `translate(810 ${s.v.SY + 170})`); op(s.me, 1); tf(s.meD, `translate(${5 * Math.sin(t * 2.3)} ${4 * Math.cos(t * 1.9)})`);
     s.heat.run(t, ramp(t, tL, tL + .5), [420, 620, 810, 1000, 1200, 520, 1100, 720], s.v.SY - 20, 260);
     popAt(s.air, 810, 120, t, tL + .6); pCard(s.card, t, t0 + .1, tW - .2, 860);
     tf(s.th, `translate(1450 ${lerp(-500, 520, ease(ramp(t, tL + .3, tL + .8)))}) scale(.8)`); s.thm.at(lerp(14, 6, ramp(t, tL + .6, SC.povSurface.t1))); };
@@ -74,19 +74,23 @@ S.povSurface = (() => { const s = scene("povSurface", "#7d8fa3", "#cfd8df"), st 
 S.povSink = (() => { const s = scene("povSink", "#2f6c8f", "#0b3d63"), st = xWhole(s);
   s.A = el("g", {}, st); xBg(s.A, xGrad([[0, "#5c9ec4"], [1, "#0e3f63"]])); s.rays = el("g", {opacity: .25}, s.A); for (let i = 0; i < 7; i++) el("path", {d: `M${200 + i * 220} -100 L${120 + i * 240} 1100 L${180 + i * 240} 1100 Z`, fill: "#e0fbfc"}, s.rays);
   s.up = []; s.dn = []; seed = 41; for (let i = 0; i < 14; i++) { s.up.push({e: kDot(s.A, 34 + rnd() * 26, "#ffb35c"), x: -60 + rnd() * 1740, p: rnd()}); s.dn.push({e: kDot(s.A, 30 + rnd() * 24, "#5ab0e0"), x: -60 + rnd() * 1740, p: rnd()}); }
-  s.me = el("g", {}, s.A); s.meD = kDot(s.me, 120, "#4cc9f0"); s.ring = el("circle", {r: 160, fill: "none", stroke: xYou, "stroke-width": 10, "stroke-dasharray": "22 14"}, s.me);
+  // "you" is a bit of water made of many particles; as it cools they pack a little closer, and they never change size (fix 12 Dec)
+  const HX = [[0, 0]].concat([0, 1, 2, 3, 4, 5].map(i => [Math.cos(i * Math.PI / 3), Math.sin(i * Math.PI / 3)]));
+  const pack = (p, r, col) => { const g = el("g", {}, p); g.ring = el("circle", {r: 100, fill: "#fff", "fill-opacity": .12, stroke: xYou, "stroke-width": 9, "stroke-dasharray": "22 14"}, g);
+    g.d = HX.map(() => kDot(g, r, col)); g.set = (sp, t) => { set(g.ring, "r", sp + r + 26); g.d.forEach((d, i) => tf(d, `translate(${HX[i][0] * sp + 3 * Math.sin(t * 3 + i * 1.7)} ${HX[i][1] * sp + 3 * Math.cos(t * 2.6 + i)})`)); }; return g; };
+  s.me = pack(s.A, 40, "#4cc9f0");
   s.wL = g19Label(s.A, "⬆ warmer water rises", "#e85d04", 44); s.cL = g19Label(s.A, "⬇ you sink", "#0077b6", 50);
-  s.B = el("g", {}, st); xBg(s.B, xGrad([[0, "#caf0f8"], [1, "#90e0ef"]])); s.bMe = kDot(s.B, 96, "#4cc9f0"); s.bW = kDot(s.B, 108, "#ffb35c");
-  s.rMe = xRows(s.B, "you", "cold: a little smaller", INK, "#0077b6", 54, 42); s.rW = xRows(s.B, "warmer water", "a little bigger", INK, "#e85d04", 54, 42);
+  s.B = el("g", {}, st); xBg(s.B, xGrad([[0, "#caf0f8"], [1, "#90e0ef"]])); s.bMe = pack(s.B, 34, "#4cc9f0"); s.bW = pack(s.B, 34, "#ffb35c"); set(s.bW.ring, "stroke", "#e85d04");
+  s.rMe = xRows(s.B, "you", "cold: packed a little closer", INK, "#0077b6", 54, 42); s.rW = xRows(s.B, "warmer water", "a little more spread out", INK, "#e85d04", 54, 42);
   s.hv = chip(s.B, "⬇ heavier for your size, so you sink", "#0077b6", {fs: 46});
   s.vig = vignette(st, "#ffd60a", .35);
   s.run = t => { const a = (w, f) => xW("j2", w, f), t0 = SC.povSink.t0, t1 = SC.povSink.t1, tB = a("heavier", .4) - .2, tD = a("down", .8) - .1;
     xVis(s.A, t < tB || t >= tD); xVis(s.B, xIn(t, tB, tD));
-    const sh = 1 - .12 * ramp(t, t0 + .2, a("little", .3) + .3); tf(s.me, `translate(810 ${430 + 6 * Math.sin(t * 2)}) scale(${sh})`); op(s.rays, .25 * (1 - .6 * ramp(t, t0, t1)));
+    const sh = ramp(t, t0 + .2, a("little", .3) + .3); tf(s.me, `translate(810 ${430 + 6 * Math.sin(t * 2)})`); s.me.set(lerp(104, 86, sh), t); op(s.rays, .25 * (1 - .6 * ramp(t, t0, t1)));
     s.up.forEach(o => { const q = (t * .22 + o.p) % 1; tf(o.e, `translate(${o.x} ${1100 - q * 1300})`); op(o.e, Math.sin(q * Math.PI)); });
     s.dn.forEach(o => { const q = (t * (t >= tD ? .2 : .08) + o.p) % 1; tf(o.e, `translate(${o.x} ${-100 + q * 1200})`); op(o.e, .8 * Math.sin(q * Math.PI)); });
     tf(s.A, t >= tD ? `translate(0 ${-60 * ramp(t, tD, t1)})` : ""); popAt(s.wL, 1260, 170, t, a("warmer", .55)); popAt(s.cL, 810, 680, t, tD + .2);
-    tf(s.bMe, "translate(520 470) scale(.89)"); tf(s.bW, "translate(1100 470)"); popAt(s.rMe, 520, 700, t, tB + .2); popAt(s.rW, 1100, 700, t, tB + .4); popAt(s.hv, 810, 150, t, a("size", .6)); };
+    tf(s.bMe, "translate(420 450)"); s.bMe.set(72, t); tf(s.bW, "translate(1200 450)"); s.bW.set(88, t); popAt(s.rMe, 420, 700, t, tB + .2); popAt(s.rW, 1200, 700, t, tB + .4); popAt(s.hv, 810, 150, t, a("size", .6)); };
   return s; })();
 
 /* ======================================================================================================================
@@ -98,7 +102,7 @@ S.lakeSide = (() => { const s = scene("lakeSide", "#8fa9bf", "#d6e2ea"), st = xW
   s.loop = []; [[480, 1], [810, -1], [1140, 1]].forEach(([x, d], i) => { const g = el("g", {}, s.L.inside); g.dn = kArrow(g, COLD, 220); g.up = kArrow(g, WARM, 220); g.x = x; g.d = d; s.loop.push(g); });
   s.heat = kHeat(s.cam, 6, "#ff7b00", 130);
   s.card = povCard17(st, "COLD WATER SINKS ⬇ · WARMER WATER RISES ⬆");
-  s.thT = g19Thermo(s.cam, 220); s.thB = g19Thermo(s.cam, 220); s.lT = g19Label(s.cam, "top", INK, 40); s.lB = g19Label(s.cam, "bottom", INK, 40);
+  s.thT = g19Thermo(s.cam, 220, {min: -10, max: 20, marks: [4]}); s.thB = g19Thermo(s.cam, 220, {min: -10, max: 20, marks: [4]}); s.lT = g19Label(s.cam, "top", INK, 40); s.lB = g19Label(s.cam, "bottom", INK, 40);
   s.c4 = chip(st, "4 °C (39 °F) · TOP TO BOTTOM", "#0077b6", {fs: 56});
   s.run = t => { const a = (w, f) => xW("j4", w, f), t0 = SC.lakeSide.t0, tU = a("until", .55) - .15, t4 = a("four", .75);
     const z = t >= tU ? 1.18 : 1; tf(s.cam, `translate(810 480) scale(${z}) translate(-810 ${t >= tU ? -560 : -480})`);
@@ -117,13 +121,13 @@ S.lakeSide = (() => { const s = scene("lakeSide", "#8fa9bf", "#d6e2ea"), st = xW
    "below 4 °C: spreads out, stays on top ⬆"; "4 °C water" at the bottom. */
 S.povTop = (() => { const s = scene("povTop", "#5c677d", "#adb5bd"), st = xWhole(s);
   s.A = el("g", {}, st); s.v = wView(s.A, {snow: 1, sky1: "#5c677d", sky2: "#c9d1d9", w1: "#8fb9cf", w2: "#3a7ca5", w3: "#0b3d63"}); s.nb = wNeighbours(s.A, 8, "#7cc6f0");
-  s.me = el("circle", {r: 150, fill: "none", stroke: xYou, "stroke-width": 10, "stroke-dasharray": "22 14"}, s.A); s.cold = g19Label(s.A, "❄️ even colder", "#0077b6", 50);
+  s.me = el("g", {}, s.A); el("circle", {r: 150, fill: "#fff3b0", opacity: .35}, s.me); s.meD = kDot(s.me, 112, "#7cc6f0"); el("circle", {r: 150, fill: "none", stroke: xYou, "stroke-width": 10, "stroke-dasharray": "22 14"}, s.me); s.cold = g19Label(s.A, "❄️ even colder", "#0077b6", 50);
   s.B = el("g", {}, st); xBg(s.B, xGrad([[0, "#e0fbfc"], [.42, "#a9def9"], [1, "#1d4e89"]])); el("path", {d: "M-700 330 H2600", stroke: "#fff", "stroke-width": 8, "stroke-dasharray": "30 18"}, s.B);
   s.topD = []; s.botD = []; for (let i = 0; i < 6; i++) { s.topD.push(kDot(s.B, 44, "#a9def9")); s.botD.push(kDot(s.B, 44, "#1d84c6")); }
   s.lTop = g19Label(s.B, "colder than 4 °C: spreads out, stays on top ⬆", "#0077b6", 44); s.lBot = g19Label(s.B, "4 °C water: the densest, stays below", "#1d3557", 44);
   s.vig = vignette(st, "#ffd60a", .3);
   s.run = t => { const a = (w, f) => xW("j5", w, f), t0 = SC.povTop.t0, tB = a("below", .55) - .15;
-    xVis(s.A, t < tB); xVis(s.B, t >= tB); s.v.run(t); s.nb.run(t, ramp(t, a("don't", .4), a("don't", .4) + 1.6), .7); tf(s.me, `translate(810 ${s.v.SY + 170})`);
+    xVis(s.A, t < tB); xVis(s.B, t >= tB); s.v.run(t); s.nb.run(t, ramp(t, a("don't", .4), a("don't", .4) + 1.6), .7); tf(s.me, `translate(810 ${s.v.SY + 170})`); tf(s.meD, `translate(${5 * Math.sin(t * 2.3)} ${4 * Math.cos(t * 1.9)})`);
     popAt(s.cold, 810, 130, t, a("colder", .3)); tf(s.A, `translate(810 480) scale(${1 + .1 * ramp(t, t0, tB)}) translate(-810 -480)`);
     const sp = ramp(t, tB + .3, a("spreads", .7) + .4);
     s.topD.forEach((d, i) => tf(d, `translate(${810 + (i - 2.5) * lerp(96, 150, sp) + 4 * Math.sin(t * 2 + i)} ${190 + 4 * Math.cos(t * 2.4 + i)})`));
@@ -157,11 +161,11 @@ S.povFreeze = (() => { const s = scene("povFreeze", "#5c677d", "#adb5bd"), st = 
     popAt(s.c0, 810, 150, t, t0 + 1.2);
     // B: liquid (close, jumbled, moving) beside ice (rings with gaps, held still but jiggling)
     s.gl.forEach(c => op(c, xIn(t, tH, tS + .3) ? .55 + .35 * Math.sin((t - tH) * 6) : 0));
-    const tZ = a("lock", .4) - .1, z = ease(ramp(t, tZ, tZ + .45)), zs = lerp(.9, SHORT ? 1.5 : 1.1, z); op(s.dk, z); op(s.bL, 1 - z);
-    tf(s.bL, "translate(420 440) scale(.9)"); tf(s.bR, `translate(${lerp(1070, 810, z)} ${lerp(440, 540, z) - (t >= tS ? 30 : 0)}) scale(${zs} ${zs * (t >= tS ? lerp(1, 1.12, ramp(t, tS, tS + .5)) : 1)})`);
+    const tZ = a("lock", .4) - .1, z = ease(ramp(t, tZ, tZ + .45)) * (1 - ease(ramp(t, tS - .1, tS + .4))), zs = lerp(.9, SHORT ? 1.5 : 1.1, z); op(s.dk, z); op(s.bL, 1 - z);
+    const z2 = ease(ramp(t, tS - .1, tS + .4)), zk = lerp(1, .86, SHORT ? 0 : z2); tf(s.bL, `translate(420 ${lerp(480, 450, SHORT ? 0 : z2)}) scale(${.9 * zk})`); tf(s.bR, `translate(${lerp(1070, 810, z)} ${lerp(480, 540, z) - (t >= tS ? 30 : 0)}) scale(${zs * zk} ${zs * zk * (t >= tS ? lerp(1, 1.12, ramp(t, tS, tS + .5)) : 1)})`);
     s.liq.forEach(d => tf(d, `translate(${d.x + 14 * Math.sin(t * 2.6 + d.p)} ${d.y + 14 * Math.cos(t * 2.2 + d.p * 1.3)})`));
     s.ice.forEach((h, i) => h.d.forEach((d, n) => { const an = n * Math.PI / 3 + Math.PI / 6; tf(d, `translate(${92 * Math.cos(an) + 2.5 * Math.sin(t * 9 + n + i)} ${92 * Math.sin(an) + 2.5 * Math.cos(t * 8 + n)})`); }));
-    popAt(s.rowsL, 420, 860, t, tB + .4); if (z > 0) op(s.rowsL, 1 - z); popAt(s.rowsR, lerp(1070, SHORT ? 1070 : 250, z), lerp(860, 540, z), t, a("solid", .3)); if (SHORT && z > 0) op(s.rowsR, 1 - z); popAt(s.gap, 810, SHORT ? -110 : 70, t, tH + .1, SHORT ? 1.6 : 1); popAt(s.more, 810, SHORT ? -110 : 120, t, tS + .3, SHORT ? 1.3 : 1); op(s.gap, t < tS + .2 ? 1 : 0); };
+    popAt(s.rowsL, 450, 112, t, tB + .4); if (z > 0) op(s.rowsL, 1 - z); popAt(s.rowsR, lerp(1070, SHORT ? 1070 : 250, z), lerp(112, 540, z), t, a("solid", .3)); if (SHORT && z > 0) op(s.rowsR, 1 - z); popAt(s.gap, 810, SHORT ? -110 : 70, t, tH + .1, SHORT ? 1.6 : 1); popAt(s.more, 810, SHORT ? -110 : 750, t, tS + .3, SHORT ? 1.3 : 1); op(s.gap, t < tS + .2 ? 1 : 0); };
   return s; })();
 
 /* ======================================================================================================================
@@ -169,12 +173,16 @@ S.povFreeze = (() => { const s = scene("povFreeze", "#5c677d", "#adb5bd"), st = 
    from the lid, not from the water; below, the water stays liquid blue; "ICE LID: it floats" -> on "blanket" "water below: liquid". */
 S.lakeLid = (() => { const s = scene("lakeLid", "#7d8fa3", "#cfd8df"), st = xWhole(s);
   s.cam = el("g", {}, st); s.L = kLakeX(s.cam, {sky1: "#6c7a89", sky2: "#cfd8df", w1: "#5aa9e6", w2: "#1d4e89", snow: true}); s.heat = kHeat(s.cam, 5, "#ff7b00", 120);
-  s.lidL = g19Label(s.cam, "🧊 the ice lid floats", "#0077b6", 50); s.wL = g19Label(s.cam, "💧 water below: still liquid", "#1d3557", 48); s.bl = chip(s.cam, "like a blanket", "#7b2cbf", {fs: 46});
+  s.lidL = g19Label(s.cam, "🧊 the ice lid floats ⬇", "#0077b6", 50);
+  s.fishL = [[560, 800, .34, 1], [1080, 850, .3, -1], [820, 690, .24, 1]].map(([x, y, k, f]) => { const c = kCarp(s.L.inside, 1); Object.assign(c, {x, y, k, f}); return c; });
+  s.shim = [0, 1, 2, 3, 4].map(i => el("path", {d: "M0 0 q40 -10 80 0 t80 0", stroke: "#e0fbfc", "stroke-width": 4, fill: "none", opacity: .5, "stroke-linecap": "round"}, s.L.inside)); s.wL = g19Label(s.cam, "💧 water below: still liquid", "#1d3557", 48); s.bl = chip(s.cam, "like a blanket", "#7b2cbf", {fs: 46});
   s.air = g19Label(s.cam, "❄️ cold air", "#0077b6", 44);
   s.run = t => { const a = (w, f) => xW("j8", w, f), t0 = SC.lakeLid.t0, tB = a("blanket", .45) - .15;
     s.L.lidK(ease(ramp(t, t0 - .2, a("floats", .2) + .6))); tf(s.cam, `translate(810 480) scale(${t >= tB ? 1.22 : 1}) translate(-810 ${t >= tB ? -420 : -480})`);
     s.heat.run(t, ramp(t, t0, t0 + .5) * (1 - .6 * ramp(t, tB, tB + 1)), [420, 640, 860, 1080, 1260], s.L.SY - 26, 140);
-    popAt(s.air, SHORT ? 810 : 300, SHORT ? 40 : 120, t, t0 + .3); popAt(s.lidL, SHORT ? 810 : 1150, SHORT ? 140 : 250, t, a("lid", .45)); popAt(s.wL, 810, 640, t, a("below", .8)); popAt(s.bl, SHORT ? 810 : 470, SHORT ? 240 : 250, t, tB + .2); };
+    popAt(s.air, SHORT ? 810 : 300, SHORT ? 40 : 120, t, t0 + .3); popAt(s.lidL, SHORT ? 810 : 1150, SHORT ? 140 : 292, t, a("lid", .45));
+    s.fishL.forEach((c, i) => { tf(c, `translate(${c.x + 30 * Math.sin(t * .3 + i * 2)} ${c.y + 6 * Math.sin(t * .6 + i)}) scale(${c.f * c.k} ${c.k})`); c.swim(t, .3); });
+    s.shim.forEach((e, i) => { const q = (t * .12 + i * .2) % 1; tf(e, `translate(${-100 + q * 1800} ${440 + i * 70})`); op(e, .45 * Math.sin(q * Math.PI)); }); popAt(s.wL, 810, 640, t, a("below", .8)); popAt(s.bl, SHORT ? 810 : 470, SHORT ? 240 : 250, t, tB + .2); };
   return s; })();
 
 /* ======================================================================================================================
@@ -197,7 +205,7 @@ S.underIce = (() => { const s = scene("underIce", "#1d4e89", "#0b3d63"), st = xW
   s.carpB = [[420, 800, .55, 1], [1000, 830, .6, -1], [1400, 780, .45, 1]].map(([x, y, k, f]) => { const c = kCarp(s.B, k); c.x = x; c.y = y; c.k = k; c.f = f; return c; });
   s.iceL = g19Label(s.B, "🧊 ice", "#0077b6", 46); s.liqL = g19Label(s.B, "💧 liquid water", "#1d3557", 48);
   s.C = el("g", {}, st); s.LC = kLakeX(s.C, {sky1: "#6c7a89", sky2: "#cfd8df", w1: "#5aa9e6", w2: "#1d4e89", snow: true}); s.LC.lidK(1);
-  s.cC = [kCarp(s.LC.inside, .28), kCarp(s.LC.inside, .24)]; s.tTop = g19Thermo(s.C, 200); s.tBot = g19Thermo(s.C, 200);
+  s.cC = [kCarp(s.LC.inside, .28), kCarp(s.LC.inside, .24)]; s.tTop = g19Thermo(s.C, 200, {min: -10, max: 20, marks: [4]}); s.tBot = g19Thermo(s.C, 200, {min: -10, max: 20, marks: [4]});
   s.lTop = g19Label(s.C, "just under the ice: about 0 °C", "#0077b6", 40); s.lBot = g19Label(s.C, "the bottom: often about 4 °C, the warmest", "#e85d04", 40);
   s.D = el("g", {}, st); uwBg(s.D, "#48cae4", "#0f5a7a"); bed(s.D, 820, "#a68a64"); s.carpD = [[520, 690, .9, 1], [1180, 740, .75, -1]].map(([x, y, k, f]) => { const c = kCarp(s.D, k); c.x = x; c.y = y; c.k = k; c.f = f; return c; });
   s.cLab = g19Label(s.D, "carp", INK, 56); s.many = chip(s.D, "🐟 many fish rest near the bottom", "#0077b6", {fs: 46});
@@ -216,11 +224,11 @@ S.underIce = (() => { const s = scene("underIce", "#1d4e89", "#0b3d63"), st = xW
     popAt(s.lTop, 900, 470, t, tC + .2); popAt(s.lBot, 760, 690, t, a("four", .62) + .1);
     s.carpD.forEach((c, i) => { tf(c, `translate(${c.x + 8 * Math.sin(t * .35 + i)} ${c.y + 5 * Math.sin(t * .6 + i)}) scale(${c.f * c.k} ${c.k})`); c.swim(t, .3); });
     popAt(s.cLab, 520, 470, t, a("carp", .95)); popAt(s.many, 810, 120, t, tD + .2);
-    tf(s.big, `translate(${700 + 10 * Math.sin(t * .3)} ${500 + 8 * Math.sin(t * .5)}) scale(1.6)`); s.big.swim(t, .45);
+    tf(s.big, `translate(${(SHORT ? 860 : 700) + 10 * Math.sin(t * .3)} ${500 + 8 * Math.sin(t * .5)}) scale(${SHORT ? 1.1 : 1.6})`); s.big.swim(t, .45);
     s.bub.forEach((e, i) => { const q = (t * .25 + i * .2) % 1; set(e, "cx", 1080 + 20 * Math.sin(q * 6 + i)); set(e, "cy", 440 - q * 500); op(e, .6 * Math.sin(q * Math.PI)); });
     popAt(s.cb, 810, 110, t, b("cold-blooded", .25)); op(s.cb, t < b("slow", .45) - .2 ? 1 : 0);
     s.chips.forEach((c, i) => SHORT ? popAt(c, 810, 820 + i * 100, t, b(c.w, .45 + i * .1) - .05) : popAt(c, 330 + i * 480, 110, t, b(c.w, .45 + i * .1) - .05));
-    popAt(s.rest, 810, SHORT ? 1160 : 860, t, b("resting", .85) - .05); };
+    popAt(s.rest, 810, SHORT ? 1060 : 740, t, b("resting", .85) - .05); };
   return s; })();
 
 /* ======================================================================================================================

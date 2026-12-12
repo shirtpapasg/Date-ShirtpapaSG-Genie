@@ -72,7 +72,7 @@ S.coldOpen = (() => { const s = scene("coldOpen", "#48b5e8", "#bde0fe"), st = xW
     // B: the Sun alone, then the long way to a small Earth
     eCam(s.camB, t, [[tB, 560, 480, 1.25], [tH - .2, 560, 480, 1.25], [tH + .8, 810, 480, 1]]); tf(s.sunB, `translate(380 480) scale(${Math.max(0, pop(t, tB - .05))})`);
     tf(s.earthB, `translate(1450 480) scale(${Math.max(0, pop(t, tH))})`); op(s.path, ramp(t, tH + .2, tH + .5)); set(s.path, "stroke-dashoffset", -t * 70);
-    eQRun(s.q1, 380, 130, t, a("why", .62)); eQRun(s.q2, 1450, 330, t, tH + .2); popAt(s.c1, 810, 880, t, a("shine", .7)); op(s.c1, 1 - ramp(t, tH - .1, tH + .1)); popAt(s.c2, 810, 880, t, tH + .1);
+    eQRun(s.q1, 380, 130, t, a("why", .62)); eQRun(s.q2, 1450, 330, t, tH + .2); popAt(s.c1, 810, 740, t, a("shine", .7)); op(s.c1, 1 - ramp(t, tH - .1, tH + .1)); popAt(s.c2, 810, 740, t, tH + .1);
     if (xCUrun(s.cuB, "basil1", t)) { popAt(s.fire, 1230, 260, t, xW("basil1", "fire", .5)); popAt(s.pit, 1230, 560, t, xW("basil1", "barbecue", .75)); } };
   return s; })();
 
@@ -83,7 +83,7 @@ S.coldOpen = (() => { const s = scene("coldOpen", "#48b5e8", "#bde0fe"), st = xW
    two panels, one kind of label per row (rule 10): places "nuclear power station" · "the Sun"; what atoms do "atoms split" · "atoms join". */
 S.answer = (() => { const s = scene("answer", "#ffe8a3", "#ffd6a5"), st = xWhole(s);
   s.A = sG(st); s.camA = sG(s.A); eBg(s.camA, "#ffe8a3", "#ffd6a5"); s.sunA = sSun(s.camA, 280); s.fire = eMark(s.camA, "a giant fire", false);
-  s.strike = el("path", {d: "M-250 0 H250", stroke: "#d62828", "stroke-width": 16, "stroke-linecap": "round"}, s.fire); s.notA = chip(s.camA, "The Sun isn't burning like a fire", "#e85d04", {fs: 50});
+  s.notA = chip(s.camA, "The Sun isn't burning like a fire", "#e85d04", {fs: 50});
   s.B = sG(st); eBg(s.B, "#3a0ca3", "#7209b7"); s.qB = xCard(s.B, "LAST TIME", "#06d6a0", 1400, 380); xT(s.qB, 0, 40, "What happens to the atoms inside the Sun?", 58, INK, {class: ""}); s.sunQ = sSun(s.B, 90, {halo: false});
   s.C = sG(st); s.camC = sG(s.C); eBg(s.camC, "#ffb703", "#fb8500"); s.glC = sGlow(s.camC, 420, "#fff3b0", .9); s.hC = [0, 1].map(() => sH(s.camC, 90)); s.pC = sPair(s.camC, 90);
   s.ok = eMark(s.C, "atoms joining", true); s.fus = xWord(s.C, "NUCLEAR FUSION", "#fff3b0", 130);
@@ -93,19 +93,19 @@ S.answer = (() => { const s = scene("answer", "#ffe8a3", "#ffd6a5"), st = xWhole
   s.r1 = ["nuclear power station", "the Sun"].map(n => g19Label(s.camD, n, INK, 46)); s.r2 = [["atoms split", "#3a0ca3"], ["atoms join", "#e85d04"]].map(([n, c]) => chip(s.camD, n, c, {fs: 50}));
   s.run = t => { const a = (w, f) => xW("answer", w, f), t0 = SC.answer.t0, tB = a("last", .2) - .15, tC = a("they", .42) - .1, tD = a("in", .72) - .1;
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, xIn(t, tC, tD)); xVis(s.D, t >= tD);
-    eCam(s.camA, t, [[t0, 810, 480, 1], [tB, 860, 470, 1.12]]); tf(s.sunA, "translate(1250 520)"); popAt(s.fire, 560, 330, t, t0 - .2, 1.2); tf(s.strike, `scale(${ramp(t, t0 + .3, t0 + .7)} 1)`);
+    eCam(s.camA, t, [[t0, 810, 480, 1], [tB, 860, 470, 1.12]]); tf(s.sunA, "translate(1250 520)"); popAt(s.fire, 560, 330, t, t0 - .2, 1.2);
     popAt(s.notA, 560, 640, t, a("isn't", .2));
-    popAt(s.qB, 810, 500, t, tB + .1, .95); tf(s.sunQ, `translate(810 ${240 + 6 * Math.sin(t * 2)}) scale(${Math.max(0, pop(t, tB + .3))})`);
+    popAt(s.qB, 810, 500, t, tB - .3, .95); tf(s.sunQ, `translate(810 ${240 + 6 * Math.sin(t * 2)}) scale(${Math.max(0, pop(t, tB - .1))})`);
     const tj = a("join", .5), kj = ease(ramp(t, tC + .2, tj + .2)); eCam(s.camC, t, [[tC, 810, 480, 1], [tj + .3, 810, 480, 1.15], [tD, 810, 470, 1.25]]);
     s.hC.forEach((h, i) => { tf(h, `translate(${810 + (i ? 1 : -1) * lerp(420, 60, kj)} 480)`); op(h, t < tj + .2 ? 1 : 0); }); tf(s.pC, "translate(810 480)"); op(s.pC, t >= tj + .2 ? 1 : 0);
     op(s.glC, .2 + .6 * Math.max(0, Math.sin(Math.PI * ramp(t, tj, tj + 1.2)))); tf(s.glC, `translate(810 480) scale(${.6 + .6 * ramp(t, tj, tj + 1.2)})`);
     popAt(s.ok, 810, 150, t, tj + .1); popAt(s.fus, 810, 830, t, a("fusion", .6) - .05);
     // D: split | join
-    tf(s.stn, "translate(410 700) scale(.62)"); tf(s.sunD, "translate(1210 430)"); s.r1.forEach((g, i) => popAt(g, [410, 1210][i], 790, t, tD + .2 + i * .15));
-    const ks = ease(ramp(t, a("split", .78), a("split", .78) + .6)); tf(s.nuc, "translate(410 250)"); tf(s.big, `scale(${1 - ks})`); op(s.big, ks < 1 ? 1 : 0);
+    tf(s.stn, "translate(410 630) scale(.62)"); tf(s.sunD, "translate(1210 380)"); s.r1.forEach((g, i) => popAt(g, [410, 1210][i], 680, t, tD + .2 + i * .15));
+    const ks = ease(ramp(t, a("split", .78), a("split", .78) + .6)); tf(s.nuc, "translate(410 190)"); tf(s.big, `scale(${1 - ks})`); op(s.big, ks < 1 ? 1 : 0);
     tf(s.f1, `translate(${-90 * ks} ${-20 * ks}) scale(${ks})`); tf(s.f2, `translate(${90 * ks} ${25 * ks}) scale(${ks})`);
-    const kk = ease(ramp(t, a("join#2", .95) - .5, a("join#2", .95) + .2)); tf(s.jn, "translate(1210 430)"); tf(s.j1, `translate(${-110 * (1 - kk) - 22} 0)`); tf(s.j2, `translate(${110 * (1 - kk) + 22} 0)`); op(s.jg, .8 * kk);
-    popAt(s.r2[0], 410, 900, t, a("split", .78)); popAt(s.r2[1], 1210, 900, t, a("join#2", .95) - .3); };
+    const kk = ease(ramp(t, a("join#2", .95) - .5, a("join#2", .95) + .2)); tf(s.jn, "translate(1210 380)"); tf(s.j1, `translate(${-110 * (1 - kk) - 22} 0)`); tf(s.j2, `translate(${110 * (1 - kk) + 22} 0)`); op(s.jg, .8 * kk);
+    popAt(s.r2[0], 410, 755, t, a("split", .78)); popAt(s.r2[1], 1210, 755, t, a("join#2", .95) - .3); };
   return s; })();
 
 /* the welcome board: a cut to a closer framing on "ride" and back to the wide one on "Singapore" (no picture over 10 s) */
@@ -148,7 +148,7 @@ S.eyes = (() => { const s = scene("eyes", "#cfe1b9", "#e9f5db"), st = xWhole(s);
   s.rows = [["sunglasses", false], ["binoculars", false], ["special solar filters (for scientists)", true]].map(([n, ok], i) => { const g = sG(s.card); const m = ok ? xTick(g, 36) : xCross(g, 32); tf(m, "translate(-520 0)");
       const ic = sG(g, {transform: "translate(-400 0)"}); if (i === 0) emo(ic, 0, 0, 90, "🕶️"); if (i === 1) tf(sBinoc(ic, .55), "translate(0 -10)"); if (i === 2) { el("circle", xA({r: 46, fill: "#212529"}), ic); el("circle", {r: 30, fill: "#ffb703", opacity: .5}, ic); }
       xT(g, -320, 20, n, 54, ok ? "#2d6a4f" : "#d62828", {class: "", "text-anchor": "start"}); tf(g, `translate(0 ${-130 + i * 150})`); return g; });
-  s.cuM = xCU(st, "momo", "#ffd6a5", "#fdffb6", d => { s.qM = eQ(d, 200); tf(s.qM, "translate(1230 200)"); s.prM = sProbe(d, .7); tf(s.prM, "translate(1130 560)"); s.sunM = sSun(d, 90, {halo: false}); tf(s.sunM, "translate(960 560)"); });
+  s.cuM = xCU(st, "momo", "#ffd6a5", "#fdffb6", d => { s.qM = eQ(d, 200); tf(s.qM, "translate(1230 200)"); s.prM = sProbe(d, .7); tf(s.prM, "translate(1130 560)"); s.sunM = g19Sun(d, 90); tf(s.sunM, "translate(960 560)"); });
   s.run = t => { const id = xSeg("safe") ? "safe" : null, a = (w, f) => xW("safe", w, f), t0 = SC.eyes.t0, tB = id ? a("sunglasses", .3) - .15 : 1e9;
     const sgP = xSeg("pip1s");   // Short 2: Pip's cut line plays here, as his close-up
     xVis(s.A, t < tB); xVis(s.B, t >= tB);
@@ -156,7 +156,7 @@ S.eyes = (() => { const s = scene("eyes", "#cfe1b9", "#e9f5db"), st = xWhole(s);
     s.bud.forEach((b, i) => xShow(b, [700, 900, 1100][i], 900, 300, i === 1 ? "thinking" : "sit", t, {flip: i === 2}));
     op(s.set.patch, .55 + .25 * Math.sin(t * 2)); popAt(s.down, 810, 230, t, sgP ? 1e9 : t0 + .4); popAt(s.eyeC, 810, 110, t, id ? a("looking", .25) : 1e9);
     eCam(s.camB, t, [[tB, 810, 480, 1.08], [tB + 8, 810, 500, 1]]); popAt(s.card, 810, 480, t, tB + .05, .95);
-    s.rows.forEach((g, i) => { const x = id ? a(["sunglasses", "binoculars", "special"][i], .35 + i * .25) : 1e9; op(g, ramp(t, x - .1, x + .1)); tf(g, `translate(${-40 * (1 - ramp(t, x - .1, x + .2))} ${-130 + i * 150})`); });
+    s.rows.forEach((g, i) => { const x = id ? a(["sunglasses", "binoculars", "scientists"][i], .35 + i * .25) : 1e9; op(g, ramp(t, x - .1, x + .1)); tf(g, `translate(${-40 * (1 - ramp(t, x - .1, x + .2))} ${-130 + i * 150})`); });
     if (xCUrun(s.cuM, "momo1", t)) eQRun(s.qM, 1230, 200, t, xW("momo1", "how", .3));
     if (sgP) { const v = xIn(t, sgP.t0 - .3, sgP.t1 + .3); if (v) { xVis(s.A, true); xVis(s.B, false); } popAt(s.nvS, 810, 110, t, sgP.t0 + .3); op(s.nvS, on(t, sgP.t0 + .3, sgP.t1 + .3)); } else op(s.nvS, 0); };
   return s; })();
@@ -179,5 +179,5 @@ S.turn = (() => { const s = scene("turn", "#ffd6a5", "#fdffb6"), st = xWhole(s);
     tf(s.earth, "translate(1480 500)"); xShow(s.mo, 1450, 470, 180, "sit", t); set(s.l1, "stroke-dashoffset", 940 * (1 - ease(ramp(t, a("left", .1), a("minutes", .4)))));
     set(s.l2, "stroke-dashoffset", 700 * (1 - ease(ramp(t, tb + .3, a("core", .55) + .3)))); popAt(s.t8, 1180, 300, t, a("eight", .45)); popAt(s.tK, 330, 680, t, a("thousands", .85));
     tf(s.core, "translate(120 480)"); op(s.core, .9 * Math.max(0, Math.sin(Math.PI * ramp(t, tj - .2, tj + 1.4)))); tf(s.he, `translate(120 480) scale(${Math.max(0, pop(t, tj))})`);
-    showCard(s.nts, t, tA + .5, 1e9, 960); };
+    showCard(s.nts, t, tA + .5, 1e9, 130); };
   return s; })();

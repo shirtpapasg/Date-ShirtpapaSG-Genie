@@ -47,7 +47,7 @@ S.coldOpen = (() => { const s = scene("coldOpen", "#ffe8c2", "#f7c98b"), st = xW
     s.hk.fans.forEach((f, i) => tf(f.b, `rotate(${t * 140 + i * 50})`)); popAt(s.fl, 810, 130, t, a("floats", .15) + .2); pCard(s.card, t, t0 + .2, a("ice", .05) + .8, 860);
     // B, C, D: the world
     tf(s.dal, `translate(${-40 * ramp(t, tB, tC)} 0)`); popAt(s.cB, 810, 140, t, a("kashmir", .3));
-    tf(s.C, `translate(810 480) scale(${1 + .06 * ramp(t, tC, tD)}) translate(-810 -480)`); popAt(s.cC, 810, 140, t, tC + .2);
+    tf(s.C, `translate(810 480) scale(${1 + .06 * ramp(t, tC, tD)}) translate(-810 -480)`); popAt(s.cC, 810, 140, t, tC + .2); s.fC.forEach((f, i) => f.run(t, i * 1.3));
     tf(s.cD, `translate(${790 + 10 * Math.sin(t * .4)} ${700 + 6 * Math.sin(t * .7)}) scale(1.05)`); s.cD.swim(t, .35); popAt(s.lD, 810, 300, t, a("alive", .62));
     // E: the question
     eQRun(s.qE, 810, 300, t, tE + .05); popAt(s.qT, 810, 560, t, a("float", .8) - .4); popAt(s.qT2, 810, 680, t, a("survive", .9) - .3);
@@ -100,50 +100,53 @@ S.shore = (() => { const s = scene("shore", "#b8c6d1", "#eef2f5"), st = xWhole(s
    dense" -> d3 two glasses: cooking oil floats on water and a metal spoon sinks; the ice cube floats in plain water -> d4 "For most
    things, Basil's right" (most solids are denser than their liquid) -> on "But" the green card -> on "densest" the density ladder, one
    kind of label per row: ice · water at 0 °C · water at 4 °C / solid · liquid · liquid / least dense · less dense · most dense. */
+xFIT.density = [760, 480, .86]; const SF = SHORT ? 1.15 : 1;   // fix 12 Dec: in a Short the density labels were too small to read
 S.density = (() => { const s = scene("density", "#e0aaff", "#7b2cbf"), st = xWhole(s);
   s.A = el("g", {}, st); kBg(s.A, "#3c096c", "#7b2cbf"); s.wrA = eWrong(s.A); s.okA = eRight(s.A);
-  s.word = xWord(s.A, "DENSITY", "#ffd60a", 170); s.bonus = chip(s.A, "⭐ BONUS WORD", "#f72585", {fs: 44});
+  s.word = xWord(s.A, "DENSITY", "#ffd60a", 170); s.bonus = chip(s.A, "⭐ BONUS WORD", "#f72585", {fs: 44 * SF});
   s.def = el("g", {}, s.A); el("rect", xA({x: -640, y: -60, width: 1280, height: 120, rx: 30, fill: "#fff", "stroke-width": 6}), s.def); xT(s.def, 0, 18, "how much MASS is packed into a SPACE", 54, "#3c096c", {class: ""});
   s.bx = [kBox(s.A, "water", 260), el("g", {}, s.A)]; const sp = s.bx[1]; el("rect", xA({x: -130, y: -260, width: 260, height: 260, rx: 14, fill: "#cdeffd", "stroke-width": 7}), sp);
   seed = 9; for (let i = 0; i < 9; i++) { const d = kDot(sp, 13, "#1d84c6"); tf(d, `translate(${-80 + (i % 3) * 80 + (rnd() - .5) * 20} ${-200 + Math.floor(i / 3) * 75 + (rnd() - .5) * 20})`); }
-  s.rA = [xRows(s.A, "packed close", "more mass", INK, "#7b2cbf", 44, 40), xRows(s.A, "spread out", "less mass", INK, "#7b2cbf", 44, 40)];
+  s.rA = [xRows(s.A, "packed close", "more mass", INK, "#7b2cbf", 44 * SF, 40 * SF), xRows(s.A, "spread out", "less mass", INK, "#7b2cbf", 44 * SF, 40 * SF)];
   s.B = el("g", {}, st); kBg(s.B, "#fff3c4", "#ffd6a5"); el("rect", {x: -700, y: 870, width: 3300, height: 400, fill: "#dda15e"}, s.B); s.bal = kBalance(s.B, {arm: 380, h: 520});
   s.bW = kBox(s.bal.L, "water", 210); s.bI = kBox(s.bal.R, "ice", 210); s.same = chip(s.B, "THE SAME SIZE", "#3a86ff", {fs: 44});
-  s.nW = xRows(s.B, "water", "denser", "#0077b6", "#2d6a4f", 56, 46); s.nI = xRows(s.B, "ice", "less dense", "#457b9d", "#7b2cbf", 56, 46);
-  s.ninep = g19Label(s.B, "only a little heavier: about 9 % more mass", "#6d597a", 36);
+  s.nW = xRows(s.B, "water", "denser", "#0077b6", "#2d6a4f", 56 * SF, 46 * SF); s.nI = xRows(s.B, "ice", "less dense", "#457b9d", "#7b2cbf", 56 * SF, 46 * SF);
+  s.ninep = g19Label(s.B, "only a little heavier: about 9 % more mass", "#6d597a", 36 * SF);
   s.C = el("g", {}, st); kBg(s.C, "#e0fbfc", "#a9def9"); el("rect", {x: -700, y: 860, width: 3300, height: 400, fill: "#bc6c25"}, s.C);
   s.g1 = kTumbler(s.C, {w: 320, h: 480, level: 300}); s.oil = el("rect", {x: -152, y: -390, width: 304, height: 90, fill: "#ffd166", stroke: "#e09f3e", "stroke-width": 4, opacity: .92}, s.g1.mid);
   s.spoon = kSpoon(s.g1.mid, .9); s.g1.insertBefore(s.g1.water, s.g1.mid);
   s.g2 = kTumbler(s.C, {w: 300, h: 420, level: 320}); s.ic = kCube(s.g2.mid, 110); s.g2.insertBefore(s.g2.mid, s.g2.water);
-  s.rO = xRows(s.C, "cooking oil", "floats", INK, "#2d6a4f", 46, 42); s.rS = xRows(s.C, "metal spoon", "sinks", INK, "#c1121f", 46, 42); s.rI = xRows(s.C, "ice", "floats", INK, "#2d6a4f", 46, 42);
-  s.D = el("g", {}, st); kBg(s.D, "#caffbf", "#9bf6ff"); s.bD = xBud(s.D, "basil"); s.most = chip(s.D, "most things: the solid is denser than the liquid ✓", "#2d6a4f", {fs: 42}); s.okD = eRight(s.D);
+  s.rO = xRows(s.C, "cooking oil", "floats", INK, "#2d6a4f", 46 * SF, 42 * SF); s.rS = xRows(s.C, "metal spoon", "⬇ sinks", INK, "#c1121f", 46 * SF, 42 * SF); s.rI = xRows(s.C, "ice", "floats", INK, "#2d6a4f", 46 * SF, 42 * SF);
+  s.D = el("g", {}, st); kBg(s.D, "#caffbf", "#9bf6ff"); s.bD = xBud(s.D, "basil"); s.most = SHORT ? eCard(s.D, ["most things: the solid", "is denser than the liquid ✓"], {fs: 56, cols: ["#2d6a4f", "#2d6a4f"]}) : chip(s.D, "most things: the solid is denser than the liquid ✓", "#2d6a4f", {fs: 42}); s.okD = eRight(s.D);
   s.lad = el("g", {}, s.D); s.cols = [["ice", "solid", "least dense"], ["water at 0 °C", "liquid", "less dense"], ["water at 4 °C", "liquid", "most dense"]].map(([n, st2, dn], i) => { const g = el("g", {}, s.lad);
       if (i === 0) kBox(g, "ice", 200); else { const b = el("g", {}, g); el("rect", xA({x: -100, y: -200, width: 200, height: 200, rx: 14, fill: "#7cc6f0", "stroke-width": 7}), b); seed = 13 + i;
         const gp = i === 1 ? 48 : 42; for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) { const d = kDot(b, 12, "#1d84c6"); tf(d, `translate(${-72 + c * gp + (rnd() - .5) * 6 + (i === 2 ? 8 : 0)} ${-170 + r * gp + (rnd() - .5) * 6 + (i === 2 ? 8 : 0)})`); } }
-      g.n = xT(g, 0, 70, n, 46, INK, {class: ""}); g.s = xT(g, 0, 130, st2, 42, "#457b9d", {class: ""}); g.d = xT(g, 0, 190, dn, 44, ["#7b2cbf", "#3a86ff", "#e85d04"][i], {class: ""}); return g; });
-  s.sinkL = g19Label(s.D, "⬇ sinks to the bottom", "#e85d04", 40);
+      g.n = xT(g, 0, 70 * SF, n, 46 * SF, INK, {class: ""}); g.s = xT(g, 0, 130 * SF, st2, 42 * SF, "#457b9d", {class: ""}); g.d = xT(g, 0, 190 * SF, dn, 44 * SF, ["#7b2cbf", "#3a86ff", "#e85d04"][i], {class: ""}); return g; });
+  s.sinkL = g19Label(s.D, "⬇ sinks to the bottom", "#e85d04", 40 * SF);
   s.run = t => { const t0 = SC.density.t0, a = (w, f) => xW("d1", w, f), b = (w, f) => xW("d2", w, f), c = (w, f) => xW("d3", w, f), d = (w, f) => xW("d4", w, f);
     const s2 = xSeg("d2"), s3 = xSeg("d3"), s4 = xSeg("d4"), tB = s2 ? s2.t0 - .3 : 1e9, tC = s3 ? s3.t0 - .3 : (s4 ? s4.t0 - .3 : 1e9), tD = s4 ? s4.t0 - .3 : 1e9;
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, xIn(t, tC, tD)); xVis(s.D, t >= tD);
     // A: the ✗ card becomes the ✓ card, then the word and its meaning
     const tOk = t0 + .9, tW = a("density", .4) - .05, tM = a("mass", .65) - .1, tU = tM - .5;
-    op(s.wrA, t < tOk ? 1 : 0); tf(s.wrA, "translate(700 420)"); op(s.okA, xIn(t, tOk, tW) ? 1 : 0); tf(s.okA, `translate(700 420) scale(${Math.max(0, pop(t, tOk))})`);
+    op(s.wrA, t < tOk + .3 ? 1 : 0); tf(s.wrA, "translate(700 420)"); op(s.okA, xIn(t, tOk, tW) ? 1 : 0); tf(s.okA, `translate(700 420) scale(${(SHORT ? 1 : 1.2) * Math.max(0, pop(t, tOk))})`);
     popAt(s.bonus, 700, t < tU ? 520 : 290, t, tW + .3); op(s.word, t >= tW ? 1 : 0); tf(s.word, `translate(700 ${t < tU ? 360 : 150}) scale(${Math.max(0, pop(t, tW)) * (t < tU ? 1 : .7)})`);
     popAt(s.def, 700, 410, t, tU + .1, .95); popAt(s.bx[0], 450, 720, t, tM + .4, .8); popAt(s.bx[1], 950, 720, t, tM + .55, .8); popAt(s.rA[0], 450, 820, t, a("packed", .8), .85); popAt(s.rA[1], 950, 820, t, a("packed", .8) + .2, .85);
     // B: the balance (the water side dips a little on "more")
     tf(s.bal, "translate(790 860)"); s.bal.tilt(4 * ramp(t, b("more", .62) - .1, b("more", .62) + .6)); popAt(s.bW, 0, 0, t, b("water", .5) - .1); popAt(s.bI, 0, 0, t, b("ice", .55) - .1);
     tf(s.bW, `scale(${Math.max(0, pop(t, b("water", .5) - .1))})`); tf(s.bI, `scale(${Math.max(0, pop(t, b("ice", .55) - .1))})`);
-    popAt(s.same, 790, 110, t, b("size", .3)); op(s.same, t < b("more", .62) + .6 ? ramp(t, b("size", .3) - .05, b("size", .3) + .1) : 0); popAt(s.nW, 360, 200, t, b("water", .5)); popAt(s.nI, 1220, 200, t, b("ice", .55));
+    popAt(s.same, 790, 110, t, b("size", .3)); op(s.same, t < b("more", .62) + .6 ? ramp(t, b("size", .3) - .05, b("size", .3) + .1) : 0); popAt(s.nW, SHORT ? 380 : 360, 200, t, b("water", .5)); popAt(s.nI, SHORT ? 1190 : 1220, 200, t, b("ice", .55));
     const tDen = b("denser", .9) - .1; [s.nW, s.nI].forEach(r => op(r.lastChild, t >= tDen ? 1 : 0)); popAt(s.ninep, 790, 110, t, b("more", .62) + .7);
     // C: oil floats on water, the spoon sinks; the ice cube floats in water (9/10 under)
-    tf(s.g1, "translate(560 860)"); tf(s.spoon, "translate(0 -40) rotate(-8) scale(.9)"); tf(s.g2, "translate(1200 860)");
-    const fy = -320 - 55 + 99; tf(s.ic, `translate(0 ${fy + 5 * Math.sin(t * 2)})`);
-    popAt(s.rO, 560, 190, t, c("oil", .4)); popAt(s.rS, 560, 980, t, c("spoon", .9)); popAt(s.rI, 1200, 190, t, tC + .4);
+    const tSk = c("sinks", .7) - .1, sk = ease(ramp(t, tSk, tSk + .9)); tf(s.g1, "translate(560 860)"); tf(s.g2, "translate(1200 860)");
+    tf(s.spoon, `translate(${10 * (1 - sk)} ${lerp(-330, -40, sk)}) rotate(${lerp(-35, -8, sk)}) scale(.9)`); op(s.spoon, t >= tSk - .05 ? 1 : 0);
+    set(s.oil, "y", -390 + 3 * Math.sin(t * 1.7)); set(s.oil, "height", 90 + 3 * Math.sin(t * 2.3));
+    const fy = -320 - 55 + 99; tf(s.ic, `translate(${3 * Math.sin(t * 1.3)} ${fy + 9 * Math.sin(t * 2)}) rotate(${3 * Math.sin(t * 1.6)})`);
+    popAt(s.rO, 560, SHORT ? 130 : 190, t, c("oil", .4)); popAt(s.rS, SHORT ? 560 : 210, SHORT ? 300 : 690, t, c("spoon", .9)); popAt(s.rI, 1200, SHORT ? 130 : 190, t, tC + .4);
     // D: Basil's half right -> the green card -> the ladder
     const tBut = d("but", .3) - .1, tL = d("densest", .62) - .2;
-    xShow(s.bD, 330, 990, 560, t < tBut ? "thinking" : "sit", t); op(s.bD, t < tL ? 1 : 0); popAt(s.most, 820, 300, t, d("basil's", .1)); op(s.most, t < tBut ? 1 : 0);
-    tf(s.okD, `translate(${t < tL ? 800 : 750} ${t < tL ? 600 : 110}) scale(${(t < tL ? 1.05 : .8) * Math.max(0, pop(t, tBut))})`); op(s.okD, t >= tBut ? 1 : 0); op(s.lad, t >= tL ? 1 : 0);
-    s.cols.forEach((g, i) => popAt(g, 330 + i * 420, 560, t, tL + .1 + i * .25)); popAt(s.sinkL, 1130, 300, t, d("sinks", .9)); };
+    xShow(s.bD, SHORT ? 760 : 120, SHORT ? 1000 : 990, SHORT ? 440 : 560, t < tBut ? "thinking" : "sit", t); op(s.bD, t < tL ? 1 : 0); popAt(s.most, SHORT ? 760 : 820, SHORT ? 180 : 300, t, d("basil's", .1)); op(s.most, t < tBut ? 1 : 0);
+    tf(s.okD, `translate(${t < tL ? (SHORT ? 760 : 800) : 750} ${t < tL ? (SHORT ? 420 : 600) : 110}) scale(${(t < tL ? (SHORT ? 1 : 1.05) : .8) * Math.max(0, pop(t, tBut))})`); op(s.okD, t >= tBut ? 1 : 0); op(s.lad, t >= tL ? 1 : 0);
+    s.cols.forEach((g, i) => popAt(g, SHORT ? 300 + i * 460 : 330 + i * 420, SHORT ? 500 : 480, t, tL + .1 + i * .25)); popAt(s.sinkL, SHORT ? 1220 : 1170, SHORT ? 830 : 750, t, d("sinks", .9)); };
   return s; })();
 
 /* ======================================================================================================================

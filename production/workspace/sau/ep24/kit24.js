@@ -9,7 +9,7 @@
 
 // where each scene sits in a Short (1080 x 1920): the scene point (cx, cy) goes to the box centre at scale k
 Object.assign(xFIT, {povDive: [810, 470, .95], povRod: [810, 470, .9], povAtom: [810, 470, .95], povSplit: [810, 470, .9], povPlant: [810, 470, .62],
-  povUsed: [810, 470, .78], povChoice: [810, 470, .66], worldFR: [810, 440, .8], worldIN: [810, 470, .78], problems: [810, 470, .8], scale: [810, 470, .78],
+  povUsed: [810, 470, .78], povChoice: [810, 500, .78], worldFR: [810, 440, .8], worldIN: [810, 470, .78], problems: [810, 470, .8], scale: [810, 470, .72],
   watchS: [810, 480, .9], subx: [810, 330, .74], povPool: [810, 470, .85], povCask: [810, 470, .8]});
 
 const PEL = "#4a4e57", PEL2 = "#6c717c", PEL3 = "#2f3238", MET = "#ced4da", MET2 = "#8d99ae", HEAT = "#ff9f1c", POOL = "#0a6fa8", CON = "#c9c5bb", CON2 = "#a8a397";

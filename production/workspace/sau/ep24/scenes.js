@@ -46,10 +46,10 @@ S.coldOpen = (() => { const s = scene("coldOpen", "#f8f9fa", "#e9ecef"), st = xW
     tf(s.bat, `translate(${lerp(hx, 1180, fall)} ${lerp(hy, 880 - 476 * .95 + 10, fall) + (fall > 0 ? 60 * fall * fall : 0)}) rotate(${90 * fall})`); op(s.bat, t < tw + 2.8 ? 1 : 0);
     pCard(s.cardA, t, t0 + .2, tB, 860);
     // B: what a battery is made of is used again
-    tf(s.bigBat, `translate(810 ${330}) scale(${Math.max(0, pop(t, tB))})`); s.mats.forEach((g, i) => popAt(g, 470 + i * 340, 640, t, tB + .3 + i * .2)); popAt(s.recL, 810, 840, t, a("made", .4));
+    tf(s.bigBat, `translate(810 ${330}) scale(${Math.max(0, pop(t, tB - .3))})`); s.mats.forEach((g, i) => popAt(g, 470 + i * 340, 640, t, tB + .1 + i * .2)); popAt(s.recL, 810, 840, t, a("made", .4));
     // C: the battery beside a fuel rod; "nuclear waste"; most of its energy still inside; "?"
-    tf(s.batC, `translate(260 470) rotate(-90) scale(${Math.max(0, pop(t, tC + .05))})`); tf(s.rodC, `translate(760 ${430}) scale(${Math.max(0, pop(t, a("fuel", .4)))})`); popAt(s.vs, 490, 470, t, a("fuel", .4) + .2);
-    popAt(s.lBat, 260, 850, t, tC + .2); popAt(s.lRod, 760, 850, t, a("fuel", .4) + .2); popAt(s.waste, 1020, 170, t, a("waste", .55));
+    tf(s.batC, `translate(260 470) rotate(-90) scale(${Math.max(0, pop(t, tC - .3))})`); tf(s.rodC, `translate(760 ${430}) scale(${Math.max(0, pop(t, a("fuel", .4)))})`); popAt(s.vs, 490, 470, t, a("fuel", .4) + .2);
+    popAt(s.lBat, 260, 740, t, tC + .1); popAt(s.lRod, 760, 740, t, a("fuel", .4) + .2); popAt(s.waste, 1020, 170, t, a("waste", .55));
     tf(s.bar, `translate(1250 ${820}) scale(${Math.max(0, pop(t, a("energy", .7) - .2))})`); s.bar.k(.95 * ease(ramp(t, a("energy", .7), a("energy", .7) + 1.2)));
     eQRun(s.qC, 1560, 420, t, a("again", .95) - .1); const tw2 = a("waste", .55); eCam(s.C, t, [[tw2, 810, 480, 1], [tw2 + .9, 900, 520, 1.14]]); op(s.tintC, .85 * ease(ramp(t, tw2 - .2, tw2 + .6)));
     if (xCUrun(s.cuB, "basil1", t)) { const sg = xSeg("basil1"); popAt(s.goo, 1230, 260, t, xW("basil1", "goo", .5)); } };
@@ -62,7 +62,6 @@ S.coldOpen = (() => { const s = scene("coldOpen", "#f8f9fa", "#e9ecef"), st = xW
    safe: deep water, steel, concrete; "stored very carefully". */
 S.answer = (() => { const s = scene("answer", "#e9ecef", "#ced4da"), st = xWhole(s);
   s.A = nG(st); eBg(s.A, "#f8f9fa", "#dee2e6"); s.goo = eMark(s.A, "green goo", false); s.rods = [0, 1, 2].map(() => nRod(s.A, 600, 90)); s.solid = eMark(s.A, "solid metal rods", true);
-  s.strike = el("path", {d: "M-230 0 H230", stroke: "#d62828", "stroke-width": 16, "stroke-linecap": "round"}, s.goo);
   s.B = nG(st); eBg(s.B, "#3a0ca3", "#7209b7"); s.qB = xCard(s.B, "LAST TIME", "#06d6a0", 1300, 360); xT(s.qB, 0, 40, "Why do we call used fuel “waste”?", 62, INK, {class: ""});
   s.C = nG(st); eBg(s.C, "#fff3c4", "#ffe8a3"); s.cut = nG(s.C); el("rect", xA({x: -720, y: -110, width: 1440, height: 220, rx: 110, fill: "#ced4da", "stroke-width": 9}), s.cut);
   el("rect", {x: -680, y: -80, width: 1360, height: 160, rx: 20, fill: "#343a40"}, s.cut); s.pels = []; for (let i = 0; i < 9; i++) { const q = nPellet(s.cut, 120); tf(q, `translate(${-600 + i * 150} 6) rotate(90) scale(1 .9)`); s.pels.push(q); }
@@ -73,13 +72,12 @@ S.answer = (() => { const s = scene("answer", "#e9ecef", "#ced4da"), st = xWhole
   s.run = t => { const a = (w, f) => xW("answer", w, f), t0 = SC.answer.t0, tB = a("question", .25) - .3, tC = a("leftover", .45) - .15, tD = a("gives", .82) - .15;
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, xIn(t, tC, tD)); xVis(s.D, t >= tD);
     const ts = a("solid", .22); tf(s.goo, `translate(810 ${lerp(420, 150, ease(ramp(t, ts - .3, ts + .3)))}) scale(${lerp(1.5, .75, ease(ramp(t, ts - .3, ts + .3)))})`); op(s.goo, 1 - .5 * ramp(t, ts, ts + .4));
-    tf(s.strike, `scale(${ramp(t, t0 + .5, t0 + .9)} 1)`);
     s.rods.forEach((r, i) => tf(r, `translate(${560 + i * 250} ${560}) scale(${Math.max(0, pop(t, ts + .1 + i * .15)) * .85})`)); popAt(s.solid, 810, 290, t, ts);
     popAt(s.qB, 810, 470, t, tB + .1, .95);
     tf(s.cut, `translate(810 450) scale(${Math.max(0, pop(t, tC))})`); const kb = ramp(t, a("build", .5) - .3, a("build", .5) + 1.6);
     s.bits.forEach(b => { tf(b.e, `translate(${b.x} ${b.y}) scale(${clamp((kb - b.p * .7) / .3)})`); });
     popAt(s.lBits, 810, 230, t, a("build", .5)); popAt(s.lUse, 810, 700, t, a("can't", .6));
-    s.safe.forEach((g, i) => popAt(g, 400 + i * 410, 420, t, tD + .3 + i * .3)); popAt(s.stored, 810, 800, t, a("stored", .9) - .1); };
+    s.safe.forEach((g, i) => popAt(g, 400 + i * 410, 420, t, tD - .3 + i * .3)); popAt(s.stored, 810, 740, t, a("stored", .9) - .1); };
   return s; })();
 
 /* the welcome board: a cut to a closer framing on "what's still inside" and back to the wide one on "Singapore" (no picture over 10 s) */

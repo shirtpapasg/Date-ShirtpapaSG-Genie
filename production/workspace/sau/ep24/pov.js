@@ -44,7 +44,7 @@ S.povRod = (() => { const s = scene("povRod", "#495057", "#212529"), st = xWhole
   s.ins = nG(st); el("rect", xA({x: -300, y: -370, width: 600, height: 720, rx: 34, fill: "#fffaf0", "stroke-width": 8}), s.ins);
   const pc = nPencil(s.ins, 110, 500); tf(pc, "translate(-110 230)"); const pl = nPellet(s.ins, 96); tf(pl, "translate(110 -220)");
   el("path", {d: "M-50 -276 H60", stroke: "#e85d04", "stroke-width": 6, "stroke-dasharray": "10 8"}, s.ins); el("path", {d: "M-50 -164 H60", stroke: "#e85d04", "stroke-width": 6, "stroke-dasharray": "10 8"}, s.ins);
-  xT(s.ins, 110, -80, "pellet", 44, INK, {class: ""}); xT(s.ins, 70, 120, "pencil", 44, INK, {class: ""}); xT(s.ins, 0, -300, "the same size!", 46, "#e85d04", {class: ""});
+  const fi = SHORT ? 58 : 44; xT(s.ins, 110, -80, "pellet", fi, INK, {class: ""}); xT(s.ins, 70, 120, "pencil", fi, INK, {class: ""}); xT(s.ins, 0, -300, "the same size!", SHORT ? 58 : 46, "#e85d04", {class: ""});
   s.u235 = povCard(st, "U-235: the kind of uranium that splits easily");
   s.B = nG(st); xBg(s.B, xGrad([[0, "#e0fbfc"], [1, "#a8dadc"]])); s.rod = nRod(s.B, 1100, 110, {cut: [-260, 260]}); s.ar = nG(s.B);
   el("path", xA({d: "M0 0 L-90 -40 L-90 -16 L-220 -16 L-220 16 L-90 16 L-90 40 Z", fill: xYou, "stroke-width": 6}), s.ar);
@@ -53,8 +53,8 @@ S.povRod = (() => { const s = scene("povRod", "#495057", "#212529"), st = xWhole
   s.run = t => { const j = pId("j1", "j1s"), a = (w, f) => xW(j, w, f), t0 = SC.povRod.t0, tB = xHas(j, "rod") ? a("rod", .9) - .25 : 1e9;
     xVis(s.A, t < tB); xVis(s.B, t >= tB);
     const dr = (t - t0) * 30; tf(s.tower, `translate(0 ${dr % 520})`); tf(s.you, `translate(735 ${480})`); popAt(s.youL, 330, 300, t, t0 + .6);
-    const tp = a("pencil", .45) - .2; popAt(s.ins, 1360, 470, t, tp, .95); op(s.ins, on(t, tp, xHas(j, "uranium") ? a("uranium", .6) + 2.2 : 1e9, .2));
-    showCard(s.u235, t, a("uranium", .6), tB - .1, 880);
+    const tp = a("pencil", .45) - .2; popAt(s.ins, SHORT ? 1180 : 1360, SHORT ? 520 : 470, t, tp, SHORT ? .86 : .95); op(s.ins, on(t, tp, xHas(j, "uranium") ? a("uranium", .6) + 2.2 : 1e9, .2));
+    showCard(s.u235, t, a("uranium", .6), tB - .1, 740);
     tf(s.rod, `translate(810 480) rotate(-90) scale(${.98})`); const ya = 480; popAt(s.ar, 1000, 330, t, tB + .4); popAt(s.youB, 1010, 250, t, tB + .5);
     popAt(s.rodL, 810, 800, t, tB + .1); popAt(s.stack, 810, 150, t, tB + .3);
     popAt(s.tag, 810, 70, t, t0 - .2); op(s.tag, t < tB ? 1 : 0);
@@ -71,7 +71,7 @@ S.povAtom = (() => { const s = scene("povAtom", "#3c096c", "#10002b"), st = xWho
   s.fly = nG(st); seed = 41; s.F = []; for (let i = 0; i < 26; i++) { const e = nG(s.fly); nNucleus(e, 60, 10 + i, 14); s.F.push({e, x: rnd() * 2 - 1, y: rnd() * 2 - 1, z0: rnd()}); }
   s.bgA = nG(st); seed = 77; s.bgN = []; for (let i = 0; i < 10; i++) { const e = nG(s.bgA); nNucleus(e, 40, 30 + i, 9); s.bgN.push({e, x: 60 + (i % 5) * 380 + rnd() * 80, y: i < 5 ? 130 + rnd() * 60 : 780 + rnd() * 60}); }
   s.big = nG(st); s.whole = nNucleus(s.big, 175, 5, 92); s.halfA = nG(st); nNucleus(s.halfA, 135, 8, 54); s.halfB = nG(st); nNucleus(s.halfB, 108, 9, 36);
-  s.neu = nNeutron(st, 26); s.neuL = g19Label(st, "neutron", "#495057", 40); s.atL = g19Label(st, "a uranium atom", "#e63946", 44);
+  s.neu = nNeutron(st, 26); s.neuL = g19Label(st, "neutron", "#495057", 40); s.atL = g19Label(st, "the centre of a uranium atom", "#e63946", 44);
   s.ex = chip(st, "EXTRA IDEA · not in the primary textbook", "#7b2cbf", {fs: 40}); s.atoms = g19Label(st, "atoms: far too small to see", "#3a0ca3", 44);
   s.tag = pTag(st);
   s.run = t => { const t0 = SC.povAtom.t0, s2 = xSeg("j2"), s3 = xSeg("j3"), tA = s3 ? s3.t0 - .1 : 1e9, a = (w, f) => xW("j3", w, f);
@@ -86,7 +86,7 @@ S.povAtom = (() => { const s = scene("povAtom", "#3c096c", "#10002b"), st = xWho
     popAt(s.atoms, 810, 200, t, a("atoms", .3)); op(s.atoms, on(t, a("atoms", .3), a("tiny", .4), .2));
     const wob = t > th ? Math.exp(-(t - th) * 2.2) * Math.sin((t - th) * 22) : 0, stretch = ramp(t, tsp - .55, tsp);
     tf(s.big, `translate(810 480) scale(${(1 + .08 * wob) * (1 + .25 * stretch)} ${(1 - .08 * wob) * (1 - .18 * stretch)}) scale(${kin})`); op(s.big, t < tsp ? kin : 0);
-    popAt(s.atL, 810, 700, t, tA + .6); op(s.atL, on(t, tA + .6, tsp, .2));
+    popAt(s.atL, 1080, 240, t, tA + .6); op(s.atL, on(t, tA + .6, tsp, .2));
     // the two smaller atoms (different sizes) move apart
     const ks = ease(ramp(t, tsp, tsp + 1.2)); tf(s.halfA, `translate(${810 - 40 - 230 * ks} ${480 - 60 * ks})`); tf(s.halfB, `translate(${810 + 50 + 250 * ks} ${480 + 70 * ks})`); op(s.halfA, t >= tsp ? 1 : 0); op(s.halfB, t >= tsp ? 1 : 0);
     // the neutron: zips across in j2, then streaks in on "neutron" and strikes on "hits"
@@ -118,10 +118,10 @@ S.povSplit = (() => { const s = scene("povSplit", "#3c096c", "#10002b"), st = xW
   s.tag = pTag(st);
   s.run = t => { const t0 = SC.povSplit.t0, a = (w, f) => xW("j5", w, f), tB = xHas("j5", "more") ? a("more", .45) - .15 : 1e9, tC = xHas("j5", "kept") ? a("kept", .8) - .15 : 1e9;
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, t >= tC);
-    const ks = ease(ramp(t, t0 - .4, t0 + 1.4)); tf(s.hA, `translate(${810 - 270 - 260 * ks} ${420 - 80 * ks})`); tf(s.hB, `translate(${810 + 300 + 260 * ks} ${550 + 90 * ks})`);
+    const ks = ease(ramp(t, t0 - .4, t0 + 1.4)); const sp = SHORT ? .45 : 1; tf(s.hA, `translate(${810 - (270 + 260 * ks) * sp} ${420 - 80 * ks})`); tf(s.hB, `translate(${810 + (300 + 260 * ks) * sp} ${550 + 90 * ks})`);
     s.nA.forEach((n, i) => { const an = [-1.1, .35, 1.9][i], d = 120 + 820 * ease(ramp(t, t0 + .1 + i * .18, t0 + 1.6 + i * .18)); tf(n, `translate(${810 + Math.cos(an) * d} ${480 + Math.sin(an) * d})`); });
     op(s.warmA, .55 * ramp(t, t0 - .2, t0 + 1.0)); tf(s.warmA, `translate(810 480) scale(${.5 + .7 * ramp(t, t0 - .2, t0 + 1.6)})`);
-    popAt(s.heatL, 810, 880, t, a("mass", .3)); op(s.heatL, on(t, a("mass", .3), tB, .2));
+    popAt(s.heatL, 810, SHORT ? 860 : 760, t, a("mass", .3), SHORT ? 1.12 : 1); op(s.heatL, on(t, a("mass", .3), tB, .2));
     // a steady chain: one split every 0.42 s, spreading outward from the middle
     s.order.forEach((gi, k) => { const g = s.grid[gi], ts = tB + .35 + k * .42, u = t - ts;
       tf(g, `translate(${g.x} ${g.y})`); op(g.w, u < 0 ? 1 : 0); op(g.a, u >= 0 ? 1 : 0); op(g.b, u >= 0 ? 1 : 0);
@@ -130,7 +130,7 @@ S.povSplit = (() => { const s = scene("povSplit", "#3c096c", "#10002b"), st = xW
       g.n.forEach((n, i) => { const an = i ? .6 + gi : 2.6 + gi, d = 30 + 200 * clamp(u / .8); tf(n, `translate(${g.x + Math.cos(an) * d} ${g.y + Math.sin(an) * d})`); op(n, u > 0 && u < .8 ? 1 : 0); }); });
     popAt(s.steady, 810, 150, t, a("chain", .7) - .1);
     const ins = 60 + 60 * Math.sin((t - tC) * 1.8); s.ctrl.forEach(g => tf(g, `translate(0 ${ins + 200})`)); op(s.warmC, .45 + .05 * Math.sin((t - tC) * 1.8));
-    popAt(s.ctrlL, 810, 100, t, tC + .3); popAt(s.fuelL, 280, 560, t, tC + .5); popAt(s.keep, 810, 880, t, a("control", .9) - .1);
+    popAt(s.ctrlL, 810, 100, t, tC + .3); popAt(s.fuelL, 280, 560, t, tC + .5); popAt(s.keep, 810, SHORT ? 860 : 760, t, a("control", .9) - .1);
     popAt(s.tag, 810, 70, t, t0 - .2); op(s.tag, t < tC ? 1 : 0); };
   return s; })();
 
@@ -241,16 +241,23 @@ S.povCask = (() => { const s = scene("povCask", "#dee2e6", "#adb5bd"), st = xWho
   s.bund = nG(s.A); for (let i = 0; i < 4; i++) { const r = nRod(s.bund, 440, 40); tf(r, `translate(${-75 + i * 50} 0)`); } s.hook = nHook(s.A);
   s.yrs = povCard(s.A, "YEARS LATER...");
   s.B = nG(st); pSky(s.B, "#90e0ef", "#e0fbfc"); el("rect", {x: -700, y: 780, width: 3300, height: 500, fill: "#b7e4c7"}, s.B); s.pad = nPad(s.B, 1700);
-  s.casks = [0, 1, 2, 3, 4].map(() => nCask(s.B, 470, 190)); s.wk = nWorker(s.B, 300); s.mL = g19Label(s.B, "a hand-held meter", "#e85d04", 38);
+  s.casks = [0, 1, 2, 3, 4].map(() => nCask(s.B, 470, 190)); s.wk = nWorker(s.B, 300);
+  s.gan = nG(s.B); [1120, 1460].forEach(x => el("rect", xA({x: x - 14, y: 190, width: 28, height: 660, rx: 6, fill: "#ffb703", "stroke-width": 6}), s.gan));
+  el("rect", xA({x: 1090, y: 176, width: 400, height: 40, rx: 8, fill: "#ffb703", "stroke-width": 6}), s.gan);
+  for (let i = 0; i < 7; i++) el("path", {d: `M${1110 + i * 54} 180 l27 32 l27 -32`, stroke: INK, "stroke-width": 3, fill: "none", opacity: .5}, s.gan);
+  s.cable = el("path", {stroke: INK, "stroke-width": 7}, s.gan); s.trol = el("rect", xA({x: 1250, y: 210, width: 80, height: 34, rx: 6, fill: "#6c757d", "stroke-width": 5}), s.gan);
+  s.hk = nG(s.gan); el("rect", xA({x: -50, y: -16, width: 100, height: 22, rx: 6, fill: "#495057", "stroke-width": 5}), s.hk); s.mL = g19Label(s.B, "a hand-held meter", "#e85d04", 38);
   s.lic = chip(s.B, "LICENSED FOR UP TO 40 YEARS AT A TIME · CAN BE RENEWED", "#2d6a4f", {fs: 36}); s.sc = g19Label(s.B, "steel and concrete", INK, 44);
   s.tag = pTag(st);
   s.run = t => { const t0 = SC.povCask.t0, s13 = xSeg("j13"), a = (w, f) => xW("j13", w, f), tB = s13 ? s13.t0 - .1 : 1e9;
     xVis(s.A, t < tB); xVis(s.B, t >= tB);
     tf(s.ck, "translate(810 860)"); tf(s.inside, "translate(810 860)"); const dn = ease(ramp(t, t0 - .2, t0 + .9)); tf(s.bund, `translate(810 ${lerp(-120, 560, dn)})`); tf(s.hook, `translate(810 ${lerp(-340, 340, dn)})`);
     op(s.hook, 1 - ramp(t, t0 + .9, t0 + 1.0)); const ld = ease(ramp(t, t0 + .9, t0 + 1.3)); tf(s.ck.lid, `translate(0 ${-260 * (1 - ld)})`); op(s.ck.lid, ramp(t, t0 + .7, t0 + .9));
-    showCard(s.yrs, t, t0 - .2, tB, 140);
-    tf(s.pad, "translate(810 860)"); s.casks.forEach((c, i) => tf(c, `translate(${330 + i * 240} ${830})`)); tf(s.wk, `translate(${1530 + 6 * Math.sin(t)} 900) scale(-1 1)`);
-    popAt(s.mL, 1460, 520, t, a("check", .7)); popAt(s.sc, 810, 230, t, a("steel", .5)); popAt(s.lic, 810, 120, t, tB + .3, .95);
+    showCard(s.yrs, t, t0 - .2, tB, 196);
+    tf(s.pad, "translate(810 860)"); const kc = ease(ramp(t, tB + .2, tB + 2.4)), yc = lerp(690, 830, kc), up = ease(ramp(t, tB + 2.6, tB + 3.6)), yh = yc - 470 - 70 - 300 * up;
+    s.casks.forEach((c, i) => tf(c, `translate(${330 + i * 240} ${i === 4 ? yc : 830})`)); set(s.cable, "d", `M1290 244 V${yh - 14}`); tf(s.hk, `translate(1290 ${yh})`);
+    const kw = ease(ramp(t, tB + .6, tB + 3.2)), wx = lerp(1830, 1640, kw); s.wk.go(wx, 900, {dir: -1, ph: 2 * Math.PI * 1640 / s.wk.stride}); tf(s.wk.arm, `translate(0 -210) rotate(${lerp(-10 * Math.sin(2 * Math.PI * wx / s.wk.stride), -62 + 5 * Math.sin(t * 2), kw)})`);
+    popAt(s.mL, 1530, 470, t, a("check", .7)); popAt(s.sc, 810, 230, t, a("steel", .5)); popAt(s.lic, 810, 120, t, tB + .3, .95);
     popAt(s.tag, 810, 70, t, t0 - .2); op(s.tag, t < tB ? 1 : 0); };
   return s; })();
 
@@ -264,22 +271,23 @@ S.povChoice = (() => { const s = scene("povChoice", "#cdb4db", "#ffc8dd"), st = 
   s.youA = nPellet(s.A, 130, {you: true}); s.lS = nG(s.A); el("rect", xA({x: -6, y: -60, width: 12, height: 160, fill: "#7f5539", "stroke-width": 4}), s.lS); el("rect", xA({x: -150, y: -130, width: 300, height: 90, rx: 14, fill: "#495057", "stroke-width": 6}), s.lS); xT(s.lS, 0, -70, "STORE", 58, "#fff");
   s.rS = nG(s.A); el("rect", xA({x: -6, y: -60, width: 12, height: 160, fill: "#7f5539", "stroke-width": 4}), s.rS); el("rect", xA({x: -170, y: -130, width: 340, height: 90, rx: 14, fill: "#2d6a4f", "stroke-width": 6}), s.rS); xT(s.rS, 0, -70, "RECYCLE", 58, "#fff");
   s.cks = [0, 1, 2].map(() => nCask(s.A, 200, 80)); s.long = g19Label(s.A, "⏳ for a very long time", INK, 38); s.rec = nRecycler(s.A);
-  s.B = nG(st); xBg(s.B, xGrad([[0, "#d8f3dc"], [1, "#b7e4c7"]])); s.bar = nFuelSplit(s.B, 1100); s.barL = xT(s.B, 0, 0, "used fuel", 52, INK, {class: ""});
+  s.B = nG(st); xBg(s.B, xGrad([[0, "#d8f3dc"], [1, "#b7e4c7"]])); s.bar = nFuelSplit(s.B, SHORT ? 980 : 1100); s.barL = xT(s.B, 0, 0, "used fuel", 52, INK, {class: ""});
   s.arr = nG(s.B); s.dst = [g19Label(s.B, "♻️ new fuel", "#2d6a4f", 46), g19Label(s.B, "📦 waste, stored safely", "#495057", 42)];
   s.tag = pTag(st);
   s.run = t => { const t0 = SC.povChoice.t0, a = (w, f) => xW("j14", w, f), tB = a("recycle", .7) - .15;
     xVis(s.A, t < tB); xVis(s.B, t >= tB);
+    tf(s.A, `translate(810 560) scale(${1 + .08 * ease(ramp(t, t0 + 1, tB))}) translate(-810 -560)`);
     tf(s.youA, `translate(810 ${lerp(900, 700, ease(ramp(t, t0, t0 + 1.2)))}) scale(.9)`); popAt(s.lS, 470, 330, t, a("choice", .2)); popAt(s.rS, 1150, 330, t, a("choice", .2) + .2);
     s.cks.forEach((c, i) => { const k = Math.max(0, pop(t, a("stored", .45) + i * .1)); tf(c, `translate(${300 + i * 110} ${560}) scale(${k})`); }); popAt(s.long, 430, 640, t, a("long", .6));
     tf(s.rec, `translate(1400 ${330}) scale(${.7 * Math.max(0, pop(t, a("recycle", .7) - .5))})`);
     // B: the split, in place
     const ks = ease(ramp(t, tB + .4, tB + 1.4)); tf(s.bar, `translate(${810} 330)`); s.bar.run(ks); popAt(s.barL, 810 - 200 * ks, 230, t, tB + .1); op(s.barL, 1 - ks);
-    const X = s.bar.parts.map((q, i) => 810 + q.x0 + ([0, 140, 260][i]) * ks - 200 * ks + q.w / 2), LX = [X[0], X[1] + 40, X[2] + 190];
-    s.bar.lab.forEach((L, i) => popAt(L, LX[i] - 810, 140, t, tB + 1.3 + i * .25));
+    const X = s.bar.parts.map((q, i) => 810 + q.x0 + ([0, 140, 260][i]) * ks - 200 * ks + q.w / 2), LX = SHORT ? [X[0], X[1], X[2]] : [X[0], X[1] + 40, X[2] + 190];
+    s.bar.lab.forEach((L, i) => popAt(L, LX[i] - 810, SHORT && i === 1 ? -170 : 140, t, tB + 1.3 + i * .25, SHORT ? 1.35 : 1));
     s.arr.innerHTML = ""; const ka = ramp(t, tB + 2.2, tB + 2.7);
     if (ka > 0) { const ar = (x1, y1, x2, y2, c) => { el("path", {d: `M${x1} ${y1} L${lerp(x1, x2, ka)} ${lerp(y1, y2, ka)}`, stroke: c, "stroke-width": 12, "stroke-linecap": "round"}, s.arr); };
       ar(LX[0] - 40, 560, 520, 720, "#2d6a4f"); ar(LX[1], 560, 560, 720, "#2d6a4f"); ar(LX[2], 560, LX[2] - 60, 720, "#495057"); }
-    popAt(s.dst[0], 520, 780, t, tB + 2.6); popAt(s.dst[1], Math.min(1420, LX[2] - 60), 780, t, tB + 2.8);
+    popAt(s.dst[0], 520, SHORT ? 800 : 780, t, tB + 2.6, SHORT ? 1.35 : 1); popAt(s.dst[1], Math.min(SHORT ? 1300 : 1420, LX[2] - 60), SHORT ? 900 : 780, t, tB + 2.8, SHORT ? 1.35 : 1);
     popAt(s.tag, 810, 70, t, t0 - .2); op(s.tag, t < tB ? 1 : 0); };
   return s; })();
 
