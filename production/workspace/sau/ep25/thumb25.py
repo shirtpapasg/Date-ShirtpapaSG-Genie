@@ -11,7 +11,7 @@ import json, os, subprocess, glob, sys
 H = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(H); E = 'ep25'; T = '/dev/shm/ep25/thumbs'; os.makedirs(T, exist_ok=True)
 env = dict(os.environ, NODE_PATH=subprocess.run(['npm', 'root', '-g'], capture_output=True, text=True).stdout.strip(), TMPDIR='/dev/shm/ep25/tmp')
 os.makedirs('/dev/shm/ep25/tmp', exist_ok=True)
-LIBS = f'common.js,geo_map.js,{E}/geo25.js,{E}/kid25.js,{E}/spr25.js,{E}/mouth25.js,{E}/lib25.js,{E}/kit25.js,{E}/scenes.js,{E}/scenes2.js,{E}/pov.js,{E}/thumb_hide25.js'
+LIBS = f'common.js,geo_map.js,{E}/geo25.js,{E}/kid25.js,{E}/spr25.js,{E}/mouth25.js,{E}/lib25.js,buddy_motion.js,{E}/kit25.js,kit_fixes.js,{E}/scenes.js,{E}/scenes2.js,{E}/pov.js,{E}/thumb_hide25.js'
 C = {'ep25': dict(at=76.0, W=1920, Hh=1080, tf='translate(-130 -40) scale(1.08)'),
      'short1': dict(at=20.0, tf='translate(540 980) scale(1.45) translate(-540 -960)', W=1080, Hh=1920, white=['THE SUN', "ISN'T ON"], yellow='FIRE?!', size=[124, 124, 150], banner='Why does it shine?', bs=84),
      'short2': dict(at=30.5, tf='translate(540 1000) scale(1.2) translate(-500 -984)', W=1080, Hh=1920, white=['CAN YOU LOOK', 'AT THE SUN WITH'], yellow='SUNGLASSES?', size=[104, 96, 118], banner='NEVER! 🚫', bs=96)}
@@ -31,6 +31,7 @@ def clean_page(name, W, Hh):   # the video's own page and timeline, with no head
     tl = json.load(open(f'{E}/{name}_tl.json')); tl['caps'] = []; tl['kws'] = []; json.dump(tl, open(f'{T}/{name}_tl.json', 'w'))
     page = f'{E}/_thumb_{name}_page.html'
     subprocess.run(['python3', 'build_page.py', f'{T}/{name}_segments.json', f'{T}/{name}_tl.json', LIBS, page, f'{W}x{Hh}'], check=True, capture_output=True)
+    h = open(page).read(); open(page, 'w').write(h.replace('<g id="tag"', '<g id="tag" display="none"', 1))   # the blank tag pill would show as a dark dot
     return page
 def still(name, c, times, prefix):
     page = clean_page(name, c['W'], c['Hh'])

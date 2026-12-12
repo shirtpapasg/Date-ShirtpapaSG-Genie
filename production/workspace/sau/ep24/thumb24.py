@@ -10,7 +10,7 @@ import json, os, subprocess, glob, sys
 H = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(H); E = 'ep24'; T = '/dev/shm/ep24/thumbs'; os.makedirs(T, exist_ok=True)
 env = dict(os.environ, NODE_PATH=subprocess.run(['npm', 'root', '-g'], capture_output=True, text=True).stdout.strip(), TMPDIR='/dev/shm/ep24/tmp')
 os.makedirs('/dev/shm/ep24/tmp', exist_ok=True)
-LIBS = f'common.js,geo_map.js,{E}/geo24.js,{E}/kid24.js,{E}/spr24.js,{E}/mouth24.js,{E}/lib24.js,{E}/kit24.js,{E}/scenes.js,{E}/scenes2.js,{E}/pov.js,{E}/thumb_hide24.js'
+LIBS = f'common.js,geo_map.js,{E}/geo24.js,{E}/kid24.js,{E}/spr24.js,{E}/mouth24.js,{E}/lib24.js,buddy_motion.js,{E}/kit24.js,kit_fixes.js,{E}/scenes.js,{E}/scenes2.js,{E}/pov.js,{E}/thumb_hide24.js'
 C = {'ep24': dict(at=126.0, W=1920, Hh=1080, tf='translate(-270 0) scale(1.16)'),
      'short1': dict(at=35.6, tf='translate(540 1180) scale(1.18) translate(-540 -1080)', W=1080, Hh=1920, white=['NUCLEAR WASTE', 'STILL HAS'], yellow='90%+ ENERGY?!', size=[104, 104, 112], banner='Use it again? ♻️', bs=80),
      'short2': dict(at=7.0, tf='translate(540 1120) scale(1.12) translate(-540 -1080)', W=1080, Hh=1920, white=['CAN YOU', 'RECYCLE'], yellow='NUCLEAR FUEL?', size=[112, 112, 112], banner='Some countries do! ♻️', bs=76)}
@@ -30,6 +30,7 @@ def clean_page(name, W, Hh):   # the video's own page and timeline, with no head
     tl = json.load(open(f'{E}/{name}_tl.json')); tl['caps'] = []; tl['kws'] = []; json.dump(tl, open(f'{T}/{name}_tl.json', 'w'))
     page = f'{E}/_thumb_{name}_page.html'
     subprocess.run(['python3', 'build_page.py', f'{T}/{name}_segments.json', f'{T}/{name}_tl.json', LIBS, page, f'{W}x{Hh}'], check=True, capture_output=True)
+    h = open(page).read(); open(page, 'w').write(h.replace('<g id="tag"', '<g id="tag" display="none"', 1))   # the blank tag pill would show as a dark dot
     return page
 def still(name, c, times, prefix):
     page = clean_page(name, c['W'], c['Hh'])

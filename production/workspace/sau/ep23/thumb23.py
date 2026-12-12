@@ -10,7 +10,7 @@ import json, os, subprocess, glob, sys
 H = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(H); E = 'ep23'; T = '/dev/shm/ep23/thumbs'; os.makedirs(T, exist_ok=True)
 env = dict(os.environ, NODE_PATH=subprocess.run(['npm', 'root', '-g'], capture_output=True, text=True).stdout.strip(), TMPDIR='/dev/shm/ep23/tmpt')
 os.makedirs('/dev/shm/ep23/tmpt', exist_ok=True)
-LIBS = f'common.js,geo_map.js,{E}/geo23.js,{E}/kid23.js,{E}/spr23.js,{E}/mouth23.js,{E}/lib23.js,{E}/kit23.js,{E}/scenes.js,{E}/scenes2.js,{E}/pov.js'
+LIBS = f'common.js,geo_map.js,{E}/geo23.js,{E}/kid23.js,{E}/spr23.js,{E}/mouth23.js,{E}/lib23.js,buddy_motion.js,{E}/kit23.js,kit_fixes.js,{E}/scenes.js,{E}/scenes2.js,{E}/pov.js'
 C = {'ep23': dict(at=110.4, W=1920, Hh=1080, extra=True),
      'short1': dict(at=30.0, extra=True, W=1080, Hh=1920, white=['WHY DON\'T FISH', 'FREEZE UNDER'], yellow='THE ICE?', size=[100, 100, 124], banner='Still alive! 🐟', bs=84),
      'short2': dict(at=5.3, extra=True, tf='translate(540 1180) scale(1.45) translate(-540 -1010)', W=1080, Hh=1920, white=['ICE IS A SOLID.', 'SO WHY DOES'], yellow='IT FLOAT?!', size=[100, 100, 130], banner='Look at the cubes! 🧊', bs=84)}
@@ -30,6 +30,7 @@ def clean_page(name, W, Hh, extra=False):   # the video's own page and timeline,
     tl = json.load(open(f'{E}/{name}_tl.json')); tl['caps'] = []; tl['kws'] = []; json.dump(tl, open(f'{T}/{name}_tl.json', 'w'))
     page = f'{E}/_thumb_{name}_page.html'
     subprocess.run(['python3', 'build_page.py', f'{T}/{name}_segments.json', f'{T}/{name}_tl.json', LIBS + (f',{E}/thumbscene23.js' if extra else ''), page, f'{W}x{Hh}'], check=True, capture_output=True)
+    h = open(page).read(); open(page, 'w').write(h.replace('<g id="tag"', '<g id="tag" display="none"', 1))   # the blank tag pill would show as a dark dot
     return page
 def still(name, c, times, prefix):
     page = clean_page(name, c['W'], c['Hh'], c.get('extra', False))
