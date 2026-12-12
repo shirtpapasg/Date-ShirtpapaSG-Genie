@@ -49,7 +49,7 @@ const hookWords = () => T(960, 70, "WHAT IS MOST OF THE AIR YOU BREATHE?", 44, P
 const SH_OPEN = () => [
   /* 1 INSERT, THE COLD OPEN'S FIRST FRAME (0:00): Basil big with the clear jar, the lid twisting down (TWIST!); the big words */
   { t0: 0, kind: "INS", subj: ["basil", "jar"], scene: "hook", label: "INSERT (the first frame): the hilltop lookout; Basil big, screwing the lid onto a clear glass jar (TWIST!): Fresh hilltop air, in a jar. Pure oxygen. (OXYGEN pops); WHAT IS MOST OF THE AIR YOU BREATHE?",
-    render: (t) => openFirst(t) + hookBig(t) + sfxWord(t, 1.05, 1560, 640, "TWIST!", { size: 60, d: 1.3, rot: 8 }) + say("o001", 480, 470, t, { maxW: 560 }) + LOGO(t) },
+    render: (t) => openFirst(t) + hookBig(t) + sfxWord(t, 1.05, 1520, 640, "TWIST!", { size: 60, d: 1.3, rot: 8 }) + say("o001", 480, 470, t, { maxW: 560 }) + LOGO(t) },
   /* 2 WIDE: Pip and Momo have come in (a cut: no walk or run poses); Basil by the picnic table with his jar */
   { t0: kwCut("o001", "o002", "kwoxy"), kind: "WIDE", subj: ["pip", "momo", "basil", "hilltop"], scene: "hook", label: "WIDE: the hilltop lookout: Pip and Momo have come in; Basil by the picnic table, his jar in his paws; Pip: Basil, what are you doing?",
     render: (t) => hillWide(t, { pp: [[0, "surprised"], [LA("o002") - .15, "sit"], [LB("o002") + .1, "thinking"]], mp: [[0, "surprised"]] }) + hookWords() + say("o002", 520, 330, t, { maxW: 520 }) + LOGO(t) },

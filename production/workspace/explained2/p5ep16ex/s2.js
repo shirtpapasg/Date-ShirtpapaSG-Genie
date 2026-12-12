@@ -84,7 +84,7 @@ function shotLung(t, o = {}) { const sq = (tt) => .6 * Math.sin(tt * 5) * (tt > 
   const a = gapCut("r104", "r105");
   return rideLung516(t, { squish: sq }) + stageCast("momo", 560, 860, 360, t, { look: 3, poses: [[0, "cheer"]], jump: [[a + .2, 26], [a + 1.0, 22], [a + 1.8, 22]] }) + stageCast("pip", 960, 860, 350, t, { look: 3, poses: [[0, "surprised"], [LA("r105") - .15, "sit"], [LB("r105") + .1, "surprised"]] })
     + stageCast("basil", 1360, 860, 380, t, { flip: true, look: -3, poses: [[0, "surprised"]], jump: [[a + .5, 20], [a + 1.4, 20]] })
-    + sfxWord(t, a + .15, 1600, 330, "SQUISH!", { size: 64, d: 1.2, rot: 6 }) + say("r105", 960, 250, t, { maxW: 560 }); }
+    + sfxWord(t, a + .15, 1490, 330, "SQUISH!", { size: 64, d: 1.2, rot: 6 }) + say("r105", 960, 250, t, { maxW: 560 }); }
 // 29 WIDE: one tiny blood vessel beside the air (the trio small on the vessel): OXYGEN into the blood, CARBON DIOXIDE out
 function shotVessel(t, o = {}) { const ox = clamp((t - MK("roxy") + .2) / .6), co = clamp((t - MK("rco2") + .2) / .6);
   if (o.bare) return rideVessel516(t, { ox: 1, co: 1 });
