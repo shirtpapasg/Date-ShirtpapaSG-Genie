@@ -305,10 +305,10 @@ const P4 = {
   // P5 EP17 added 3 Dec (the new Explained P5 EP17, inhaled and exhaled air; chip 'P5'): Pip big and surprised (his plain painting, no items:
   // the page's noitems.js), a saturated VIOLET burst (P5 EP16 before it is Basil on coral red), WHAT'S IN IT? (the question, never the answer:
   // no gas named), the subject: a red party balloon half blown up, its neck pinched, on a pale party-pink panel with a strip of bunting, and a
-  // big ? (p5ep17ex/p5e17art.js)
+  // big ? (p5ep17ex/p5e17art.js). Fix 12 Dec: the balloon HANGS from the bunting string (a mouth-blown balloon does not float)
   p5ep17ex: { buddy: 'pip', chip: 'P5',
     bg: { c: ['#F3E8FF', '#8B3DFF', '#2E0A6A'], at: [860, 430], rays: .22 },
-    cuts: { balloon: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#FFF0F4"/>' + bunting517(-430, 1030, -300, 30, 14, 1) + TF(300, 230, 1.7, balloon517(0.4, 120, BAL517[0], { half: 1, str: 50 })) + T(820, 60, '?', 360, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    cuts: { balloon: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#FFF0F4"/>' + bunting517(-430, 1030, -300, 30, 14, 1) + '<path d="M300 -292 V-196" stroke="#7E7E88" stroke-width="5"/>' + TF(300, -200, 1.7, balloon517(0.4, 120, BAL517[0], { half: 1, hang: 1 })) + T(820, 60, '?', 360, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
     layers: [{ cut: 'balloon', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
     words: W2('WHAT\'S', 'IN IT?', { s1: 140, s2: 176 }) },
   // P5 EP18 added 3 Dec (the new Explained P5 EP18, plants, fish and humans: tiny openings, gills, lungs; chip 'P5'): Momo big and surprised
