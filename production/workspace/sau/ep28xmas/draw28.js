@@ -298,7 +298,8 @@ function dPongal2(p) { const g = el("g", {}, p);
     op(g.glow, .3 + .1 * Math.sin(t * 9));
     g.bub.forEach(b => { const k = Math.sin(t * 3.2 + b.i * 1.3); set(b, "cy", b.by - 8 - 8 * k); set(b, "r", b.br * (1 + .08 * k)); });
     g.rice.forEach((r, i) => { const u = (t * .7 + i * .37) % 1, x = -110 + (i * 53) % 220; tf(r, `translate(${x + 6 * Math.sin(t * 3 + i)} ${-318 - 50 * Math.sin(Math.PI * u)}) rotate(${i * 40 + t * 90})`); op(r, Math.sin(Math.PI * u)); });
-    g.drips.forEach(d => { const L = 30 + 70 * (.5 + .5 * Math.sin(t * .9 + d.i * 1.7)), s2 = d.x < 0 ? -1 : 1, x = d.x, y = d.y; set(d, "d", `M${x - 17} ${y} V${y + L - 16} Q${x - 17} ${y + L} ${x} ${y + L} Q${x + 17} ${y + L} ${x + 17} ${y + L - 16} V${y} Z`); });
+    g.drips.forEach(d => { const L = 30 + 70 * (.5 + .5 * Math.sin(t * .9 + d.i * 1.7)), s2 = d.x < 0 ? -1 : 1, x = d.x, y = d.y; const c = x + s2 * L * (Math.abs(x) > 100 ? .42 : .12);   /* FIX (teacher pour rule): the foam leaves over the rim and runs down, curving out with the pot's shoulder */
+      set(d, "d", `M${x - 17} ${y} Q${x - 17} ${y + L * .6} ${c - 17} ${y + L - 16} Q${c - 17} ${y + L} ${c} ${y + L} Q${c + 17} ${y + L} ${c + 17} ${y + L - 16} Q${x + 17} ${y + L * .6} ${x + 17} ${y} Z`); });
     g.steam.forEach(s2 => { const k = ((t * .5 + s2.i * .27) % 1); tf(s2, `translate(${s2.x + 10 * Math.sin(t * 2 + s2.i)} ${-370 - 110 * k}) scale(${.7 + .6 * k})`); op(s2, .7 * Math.sin(Math.PI * k)); });
     g.leaves.forEach((l, i) => { const d = i % 2 ? 1 : -1; tf(l, `translate(${d * 70} -262) rotate(${[-30, 30, -60, 60][i] + 3 * Math.sin(t * 1.6 + i)})`); });
     g.cane.forEach((c, i) => tf(c.lv, `translate(0 -560) rotate(${3 * Math.sin(t * 1.2 + i)})`)); };
