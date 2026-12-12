@@ -70,7 +70,8 @@ function kShikara(p, s = 1) { const g = el("g", {transform: `scale(${s})`}, el("
   el("path", xA({d: "M-120 -110 H120 L130 -94 H-130 Z", fill: "#e63946", "stroke-width": 5}), g); for (let i = 0; i < 6; i++) el("path", {d: `M${-110 + i * 44} -94 v8`, stroke: "#ffd166", "stroke-width": 6}, g);
   [-110, 110].forEach(x => el("path", {d: `M${x} -94 V8`, stroke: INK, "stroke-width": 6}, g));
   el("rect", xA({x: -90, y: -40, width: 180, height: 40, rx: 12, fill: "#ffd166", "stroke-width": 4}), g);
-  const r = el("g", {transform: "translate(210 4) scale(-1 1)"}, g); o.man = r; g19Person(r, {h: 150, col: "#6c757d", skin: "#c68642", legs: "#495057"});   // the boatman at the stern, facing the bow o.oar = el("path", {d: "M190 -60 L250 50", stroke: "#6b4226", "stroke-width": 10, "stroke-linecap": "round"}, g);
+  const r = el("g", {transform: "translate(210 4) scale(-1 1)"}, g); o.man = r; g19Person(r, {h: 150, col: "#6c757d", skin: "#c68642", legs: "#495057"});   // the boatman at the stern, facing the bow
+  o.oar = el("path", {d: "M190 -60 L250 50", stroke: "#6b4226", "stroke-width": 10, "stroke-linecap": "round"}, g);
   return o; }
 function kChinar(p, h = 220) { const g = el("g", {}, p); el("path", xA({d: `M-10 0 L-8 ${-h * .55} L10 ${-h * .55} L12 0 Z`, fill: "#5c4033", "stroke-width": 4}), g);
   [[-60, -.9, 6], [50, -.95, 6], [0, -1.05, 7], [-30, -.75, 5], [35, -.72, 5]].forEach(([dx, dy, w]) => el("path", {d: `M0 ${-h * .5} Q${dx * .6} ${h * dy * .7} ${dx} ${h * dy}`, stroke: "#5c4033", "stroke-width": w, fill: "none", "stroke-linecap": "round"}, g)); return g; }
