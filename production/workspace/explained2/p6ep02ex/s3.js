@@ -57,7 +57,7 @@ const spotBG = (t, wx = 900) => stageBG("field602", [wx, 700], 1.5, [960, 560], 
 function shotPrompt(t) { const c = MK("cross") - .2;
   return bg("stage") + `<g filter="url(#stB4)">${TF(960, 1180, .7, easelB602(t, {}))}</g><rect width="1920" height="1080" fill="${P.night}" opacity=".45"/>`
     + slamV2("SPOT THE MISTAKE?", 330, 110, P.sun, clamp((t - MK("wrong") - .3) / .2)) + slamV2("CROSS YOUR ARMS!", 540, 96, "#fff", clamp((t - c) / .2))
-    + (t >= c ? TF(960, 820, spring(t, c, .45) * (1.35 + .04 * Math.sin(t * 6)), `<g filter="url(#dropS)">${crossedArms()}</g>` + youPill(0, 130, .9)) : ""); }
+    + (t >= c ? TF(960, 800, spring(t, c, .45) * (1.35 + .04 * Math.sin(t * 6)), `<g filter="url(#dropS)">${crossedArms()}</g>` + youPill(0, 130, .9)) : ""); }
 const NOTES3 = [["1", "Plants get energy directly", "from the Sun."], ["2", "The Sun gives the Earth light only.", ""], ["3", "The Sun is the primary source", "of energy for living things."]];
 function shotSpotRing(t) { const r0 = MK("ring0s"), bell = MK("bells"), rs = ringState(t, r0, 5), inT = t >= r0 && t < bell, RC = [1520, 600], RR = 210;
   const tx = (x, y, s, c = P.ink) => `<text x="${x}" y="${y}" font-family="${FAM602}" font-weight="700" font-size="40" fill="${c}">${esc(s)}</text>`;
@@ -151,7 +151,7 @@ function shotPayWide(t) { const a = MK("yta") + .3;
   return roomWide(t, { K: OPEN(t), mo: { achieved: true, jump: [[a + .5, 10]] }, pp: [[0, "surprised"]], bp: [[0, "surprised"]] }) + sfxWord(t, a, 1250, 180, "SNAP!", { size: 64, d: 1.2, rot: -6 }) + LOGO(t); }
 const LIFT = heldToast602({ lift: (t) => eio(clamp((t - MK("ymorning") + .5) / .6)) });
 function shotPayoff(t) { const c = [1100, 640], z = 1.7, sp = [960, 620];
-  return kitchen(t, c, z, sp, (W, k) => { const [x, y] = W(...SEAT); return stageCast("momo", x, y, 440 * k, t, { poses: [[0, "sit"]], look: 2, noreact: true, achieved: true, held: LIFT }); }, OPEN(t))
+  return kitchen(t, c, z, sp, (W, k) => { const [x, y] = W(...SEAT); return stageCast("momo", x, y, 440 * k, t, { poses: [[0, "sit"]], look: 2, noreact: true, achieved: true, held: LIFT }); }, OPEN(t), { jarX: 625 })   /* the kaya jar slides in so its label is whole in this close framing (40 px margin) */
     + chipA(t, MK("yback") - .1, 1450, 430, "BACK TO THE SUN", 50, P.sun) + say("y101", 600, 210, t, { maxW: 640 }) + LOGO(t); }
 const SH_PAYOFF = () => [
   { t0: SCN.payoff.t0, kind: "WIDE", subj: ["momo", "pip", "basil", "breakfast"], scene: "payoff", label: "WIDE (the payoff): the breakfast room: the blinds snap up (SNAP!), sunshine pours in over the table; Momo with her toast, Pip and Basil at the ends of the table", away: 1, render: (t) => shotPayWide(t) },
@@ -211,7 +211,7 @@ const SH_END = () => [
   { t0: gapCut("uk_indirectly", "hk_primary_source"), kind: "WIDE", subj: ["kw-3", "momo", "pip", "basil"], scene: "kwrecap", label: "WIDE: the read-along, the last pill (5, Well done!)",
     render: (t) => `<rect width="1920" height="1080" fill="#0F6E8C"/>` + `<g opacity=".28" transform="translate(960 540) rotate(${n2(t * 7)})">${[...Array(14)].map((_, i) => `<path d="M0 0 L${n2(1400 * Math.cos(i * Math.PI / 7))} ${n2(1400 * Math.sin(i * Math.PI / 7))} L${n2(1400 * Math.cos(i * Math.PI / 7 + .14))} ${n2(1400 * Math.sin(i * Math.PI / 7 + .14))}Z" fill="${P.sun}"/>`).join("")}</g>`
       + stageCast("momo", 200, 1070, 280, t, { poses: [[0, "sit"]], ...idleBud602(t, 3, 3) }) + stageCast("pip", 1510, 1070, 270, t, { flip: true, poses: [[0, "sit"]], ...idleBud602(t, 8, -3) }) + stageCast("basil", 1750, 1070, 280, t, { flip: true, poses: [[0, "sit"]], ...idleBud602(t, 5, -3) })
-      + (t >= LA("h864") - .1 ? TF(960, 1000, spring(t, LA("h864") - .1, .4), T(0, 34, "Well done!", 96, "#fff", { ls: 4, x: `stroke="${P.ink}" stroke-width="16" stroke-linejoin="round" paint-order="stroke"` })) : "") + logo(t) },
+      + (t >= LA("h864") - .1 ? TF(960, 962, spring(t, LA("h864") - .1, .4), T(0, 34, "Well done!", 96, "#fff", { ls: 4, x: `stroke="${P.ink}" stroke-width="16" stroke-linejoin="round" paint-order="stroke"` })) : "") + logo(t) },
   { t0: SCN.nyk.t0, kind: "WIDE", subj: ["momo", "pip", "basil"], scene: "nyk", label: "WIDE: Say it with us! Ready? One! Two!",
     render: (t) => sunburst(t) + stageCast("momo", 560, 1040, 420, t, { poses: [[0, "sit"]], look: 3 }) + stageCast("pip", 960, 1040, 410, t, { poses: [[0, "sit"]] }) + stageCast("basil", 1360, 1040, 420, t, { flip: true, poses: [[0, "sit"]], look: -3 })
       + (t >= LA("h1304o") - .05 ? slamV2("1", 250, 180, P.sun, clamp((t - LA("h1304o") + .05) / .15)) : "") + logo(t) },
@@ -224,7 +224,7 @@ const SH_END = () => [
   levelEnd602(SUBX.shot(LA("h1306") - .5, { scene: "nyk", ...SUBT() })),   // "Now you know!" holds about 2 s first
 ];
 function levelEnd602(sh) { const r = sh.render, t0 = sh.t0;
-  return { ...sh, render: (t) => r(t) + OP(clamp((t - t0 - .2) / .3), tpill(470, 62, "P6 EP2", 30, "#fff", INK602, { w: 800 })) }; }
+  return { ...sh, render: (t) => r(t) + OP(clamp((t - t0 - .2) / .3), tpill(470, 80, "P6 EP2", 30, "#fff", INK602, { w: 800 })) }; }
 const SUBT = () => { const like = MK("klike") - .55; return { like, bell: like + 1.25, sub: like + 2.5 }; };
 const confettiBurst = (t, t0) => { if (t < t0) return ""; let s = ""; for (let i = 0; i < 46; i++) { const u = t - t0, a = hash(i, 5) * Math.PI * 2, v = 500 + 700 * hash(i, 8), x = 960 + Math.cos(a) * v * u, y = 300 + Math.sin(a) * v * u + 600 * u * u;
   if (y > 1100) continue; s += `<rect x="${n2(x)}" y="${n2(y)}" width="18" height="10" rx="3" fill="${["#FFD34D", "#FF6A3D", "#3AA6E8", "#8B5CF6", "#4FA23A"][i % 5]}" transform="rotate(${n2(u * 400 + i * 30)} ${n2(x)} ${n2(y)})"/>`; } return s; };

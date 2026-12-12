@@ -91,7 +91,7 @@ BG.kitchen602 = () => { const t = window._T || 0, K = window._K602 || {}, open =
   s += `<g transform="translate(330 250)"><circle r="96" fill="#FFFFFF" stroke="${INK602}" stroke-width="10"/>` + [...Array(12)].map((_, i) => `<path d="M0 -80 V${i % 3 ? -70 : -62}" stroke="${INK602}" stroke-width="${i % 3 ? 4 : 7}" transform="rotate(${i * 30})"/>`).join("")
     + `<path d="M0 0 L0 -44" stroke="${INK602}" stroke-width="9" stroke-linecap="round" transform="rotate(${n2(210 + ha)})"/><path d="M0 0 L0 -66" stroke="${INK602}" stroke-width="6" stroke-linecap="round" transform="rotate(${n2(ma)})"/><circle r="8" fill="#E8546A"/></g>`;
   s += `<g transform="translate(730 300)"><rect x="-130" y="-110" width="260" height="200" rx="10" fill="#C98A4A" stroke="${INK602}" stroke-width="7"/><rect x="-108" y="-88" width="216" height="156" fill="#DFF1FF"/><path d="M-108 40 Q-40 -30 20 30 Q60 -10 108 30 V68 H-108Z" fill="#7CC25A"/><circle cx="60" cy="-40" r="22" fill="#FFD75A"/></g>`;
-  s += `<rect x="-120" y="470" width="420" height="22" rx="6" fill="#B9773E" stroke="${INK602}" stroke-width="5"/>` + TF(40, 470, .5, kayaJar602(1)) + TF(190, 470, .55, mug602(1));
+  s += `<rect x="-60" y="470" width="420" height="22" rx="6" fill="#B9773E" stroke="${INK602}" stroke-width="5"/>` + TF(110, 470, .5, kayaJar602(1)) + TF(250, 470, .55, mug602(1));   /* fix pass: the wall shelf a step in, so the jar's KAYA label is not at the frame edge */
   // the window: the sky and the Sun's glow outside (the glow at the window's top right corner), the frame, the sill
   const sky = `<rect x="${W.x0}" y="${W.y0}" width="${W.x1 - W.x0}" height="${W.y1 - W.y0}" fill="url(#e602Sky)"/>`
     + `<path d="M${W.x0} ${W.y1 - 120} h120 v-120 h80 v160 h90 v-220 h110 v180 h80 v-100 h120 V${W.y1}H${W.x0}Z" fill="#C9D8E6" opacity=".8"/>`
@@ -118,7 +118,7 @@ BG.kitchen602 = () => { const t = window._T || 0, K = window._K602 || {}, open =
 function table602(t, o = {}) { const y = TABLE602, K = window._K602 || {}, sun = clamp(K.sun === undefined ? (K.open || 0) : K.sun);
   let s = `<path d="M420 ${y} H1600 L1660 ${y + 120} H360Z" fill="url(#e602Ging)" stroke="${INK602}" stroke-width="6" stroke-linejoin="round"/><path d="M360 ${y + 120} H1660 V1220 H360Z" fill="url(#e602Ging)" stroke="${INK602}" stroke-width="6"/>`
     + `<path d="M360 ${y + 120} H1660" stroke="#B83A50" stroke-width="10" opacity=".5"/>` + [...Array(11)].map((_, i) => `<path d="M${420 + i * 120} ${y + 130} q10 40 0 80" stroke="#C9405A" stroke-width="4" fill="none" opacity=".35"/>`).join("");
-  s += TF(540, y + 40, .9, kayaJar602(1)) + TF(930, y + 70, 1, plate602(1, { toast: o.toast })) + TF(1280, y + 56, 1.05, egg602(1)) + TF(700, y + 112, .78, mug602(1));   /* fix pass 12 Dec: the mug moved from x 1500 (it sat on Basil's head in the wide shots) to the front left of the plate */
+  s += TF(o.jarX || 540, y + 40, .9, kayaJar602(1)) + TF(930, y + 70, 1, plate602(1, { toast: o.toast })) + TF(1280, y + 56, 1.05, egg602(1)) + TF(700, y + 112, .78, mug602(1));   /* fix pass 12 Dec: the mug moved from x 1500 (it sat on Basil's head in the wide shots) to the front left of the plate */
   if (sun < .98) s += `<path d="M360 ${y} H1660 V1220 H360Z" fill="#3A3F6A" opacity="${n2(.3 * (1 - sun))}"/>`;
   if (sun > .02) s += `<path d="M700 ${y} L1500 ${y} L1660 1220 L500 1220Z" fill="#FFE27A" opacity="${n2(.22 * sun)}"/>`;
   return s; }
