@@ -114,7 +114,7 @@ function shotLastSq(t, o = {}) { const r = o.bare ? 1 : clamp((t - MK("arest") +
   if (o.bare) return s;
   return s + LAB(redTrace(`M${cx - 8} ${cy - 8} h${GL.c + 16} v${GL.c + 16} h${-GL.c - 16}Z`, clamp((t - MK("arest") - .1) / .6), 9))
     + chipA(t, MK("arest") - .1, 1150, 620, "THE REST: OTHER GASES", 46, GAS516.r, "#fff") + leadA(t, MK("arest") - .1, 860, 630, cx + GL.c + 14, cy + GL.c / 2)
-    + chipA(t, MK("aco2") - .1, 1150, 740, "CARBON DIOXIDE", 46, "#fff", GAS516.c) + chipA(t, MK("kwwv") + 2.6, 1150, 860, "WATER VAPOUR", 46, "#fff", "#1F7A8A"); }
+    + chipA(t, MK("aco2") - .1, 1150, 740, "SUCH AS CARBON DIOXIDE", 40, "#fff", GAS516.c) + chipA(t, MK("kwwv") + 2.6, 1150, 850, "AND WATER VAPOUR", 40, "#fff", "#1F7A8A"); }   /* quality pass: examples of the other gases, not the one square */
 const SH_ANSWER = () => [
   { t0: SCN.answer.t0, kind: "INS", subj: ["cards-answer"], scene: "answer", label: "INSERT: the answer: card 1 (nitrogen) lights up: THE ANSWER", away: 1,
     render: (t) => bg("daystage") + stageQ(t, QTXT) + cards3(t, [480, 960, 1440], 600, .95, { glow: (n) => n === 1 && t >= MK("anumber") - .1 ? 1 : 0, stamp: (n) => n === 1 ? ["THE ANSWER", MK("a1") + .2] : null }) + HUD(t) },

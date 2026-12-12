@@ -69,7 +69,7 @@ function shotInNose(t, o = {}) { if (o.bare) return rideNose516(t, { clear: 1, s
   return rideNose516(t, { clear: 1, streak: false }) + stageCast("pip", 560, 905, 380, t, { poses: [[0, "surprised"]], look: 3 }) + stageCast("momo", 880, 905, 390, t, { poses: [[0, "surprised"]], look: 3 })
     + stageCast("basil", 1260, 905, 420, t, { flip: true, look: -3, poses: [[0, "thinking"], [LA("r102") - .15, "sit"], [LB("r102") + .1, "arms_crossed"]] })
     + sfxWord(t, MK("shrinkmove") + TRX.dur(TRS, "shrink") + .05, 640, 250, "SNIFF!", { size: 62, d: 1.2, rot: -6 })
-    + chip(t, MK("rhairs") - .1, 300, 330, "NOSE HAIRS", 44, "#fff", "#4A2E24") + chip(t, MK("rdust") - .1, 300, 450, "DUST, CAUGHT", 44, "#fff", "#5E5E68") + say("r102", 1260, 300, t, { maxW: 560 }); }
+    + chip(t, MK("rhairs") - .1, 330, 330, "NOSE HAIRS", 54, "#fff", "#4A2E24") + chip(t, MK("rdust") - .1, 330, 460, "DUST, CAUGHT", 54, "#fff", "#5E5E68") + say("r102", 1260, 300, t, { maxW: 560 }); }
 // 24 WIDE: swept along on the air (WHOOSH!), deeper in the nostril (darker, white air streaks: never the look of shot 23): the trio small, tumbling right through; AIR ENTERS THROUGH THE NOSE
 function shotSwept(t) { const a = LA("r103") - .3, u = clamp((t - a) / 2.4), x = lerp(380, 1500, eio(u)), bob = 14 * Math.sin(t * 7);
   return rideNose516(t, {}) + `<rect width="1920" height="1080" fill="#3A0E1A" opacity=".5"/>` + [0, 1, 2, 3, 4, 5].map((i) => { const u = (t * .9 + i / 6) % 1, y = 300 + i * 95; return `<path d="M${n2(-300 + u * 2400)} ${y} h${n2(260 + 120 * (i % 3))}" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity="${n2(.55 * Math.sin(u * Math.PI))}"/>`; }).join("")
@@ -78,7 +78,7 @@ function shotSwept(t) { const a = LA("r103") - .3, u = clamp((t - a) / 2.4), x =
 // 26 WIDE: down the windpipe (WHOOOSH!): the rings rushing past; the trio sliding down; the way splits into the two lungs; WINDPIPE, INTO THE LUNGS
 function shotDownPipe(t) { const f = t >= MK("rlungs") - .3, bob = 8 * Math.sin(t * 9);
   return rideWind516(t, { fork: f }) + ["pip", "momo", "basil"].map((w, i) => stageCast(w, 720 + i * 240, 960 + bob * (i % 2 ? 1 : -1), 260, t, { noreact: true, shadow: false, flip: w === "basil", poses: [[0, i === 0 ? "cheer" : "surprised"]] })).join("")
-    + sfxWord(t, LA("r104") - .1, 420, 300, "WHOOOSH!", { size: 72, d: 1.3, rot: -8 }) + chip(t, MK("rwind") - .1, 1500, 240, "WINDPIPE", 50, "#fff", "#7A2A3A") + chip(t, MK("rlungs") - .1, 1500, 360, "INTO THE LUNGS", 44, P.sun); }
+    + sfxWord(t, LA("r104") - .1, 500, 300, "WHOOOSH!", { size: 72, d: 1.3, rot: -8 }) + chip(t, MK("rwind") - .1, 1500, 240, "WINDPIPE", 50, "#fff", "#7A2A3A") + chip(t, MK("rlungs") - .1, 1500, 360, "INTO THE LUNGS", 44, P.sun); }
 // 27 MED: the soft spongy lung (SQUISH!): the trio bouncing on its soft floor; Pip: so spongy
 function shotLung(t, o = {}) { const sq = (tt) => .6 * Math.sin(tt * 5) * (tt > SCN.ride.t0 ? 1 : 0); if (o.bare) return rideLung516(t, { squish: sq });
   const a = gapCut("r104", "r105");

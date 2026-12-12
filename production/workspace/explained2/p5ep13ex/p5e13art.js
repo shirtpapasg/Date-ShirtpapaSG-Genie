@@ -125,7 +125,7 @@ function jug513(t, o = {}) { const L = clamp((o.L || 0) / 8), H = 330, top = -H,
   let s = `<ellipse cx="0" cy="6" rx="140" ry="14" fill="${INK513}" opacity=".18"/><path d="M-110 ${top} L-100 0 H100 L110 ${top}Z" fill="url(#e513Jug)" opacity=".75" stroke="#4A88B8" stroke-width="7" stroke-linejoin="round"/>`;
   if (L > .005) s += `<path d="M${n2(-108 + 8 * (lv - top) / H)} ${n2(lv)} L-100 -6 H100 L${n2(108 - 8 * (lv - top) / H)} ${n2(lv)}Z" fill="url(#e513Water)" opacity=".85"/><path d="M${n2(-106 + 8 * (lv - top) / H)} ${n2(lv)} H${n2(106 - 8 * (lv - top) / H)}" stroke="#2F78B8" stroke-width="5" stroke-linecap="round"/>`;
   for (let i = 1; i <= 8; i++) { const y = -14 - (H - 40) * i / 8; s += `<path d="M66 ${n2(y)} H${i % 2 ? 86 : 100}" stroke="#2F5F88" stroke-width="4"/>` + (i % 2 ? "" : T(52, n2(y + 9), String(i), 26, "#2F5F88", { a: "end", w: 700 })); }
-  s += T(40, -H - 14, "LITRES", 24, "#2F5F88", { w: 700 }) + `<path d="M110 ${top + 30} q50 0 50 60 q0 60 -54 70" fill="none" stroke="#4A88B8" stroke-width="12"/><path d="M-110 ${top} l-26 -18" stroke="#4A88B8" stroke-width="8" stroke-linecap="round"/>`
+  s += (o.noLab ? "" : (o.labBg ? `<rect x="-22" y="${-H - 44}" width="124" height="42" rx="21" fill="#FFFFFF" opacity=".94" stroke="#2F5F88" stroke-width="3"/>` : "") + T(40, -H - 14, "LITRES", 24, "#2F5F88", { w: 700 })) + `<path d="M110 ${top + 30} q50 0 50 60 q0 60 -54 70" fill="none" stroke="#4A88B8" stroke-width="12"/><path d="M-110 ${top} l-26 -18" stroke="#4A88B8" stroke-width="8" stroke-linecap="round"/>`
     + `<path d="M-80 ${top + 30} V-40" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".65"/>`;
   if (o.q) s += TF(-6, -170, o.q, `<g transform="rotate(${n2(5 * Math.sin(t * 1.7))})"><circle r="56" fill="#FFD34D" stroke="${INK513}" stroke-width="7"/>${T(0, 30, "?", 84, INK513)}</g>`);
   return s; }
@@ -138,11 +138,12 @@ function meter513(t, o = {}) { const r = o.r || 150, a = (o.spin || 0) * t * 360
 
 /* ================================================================ living things need water ================================================================ */
 // a pupil (a pictogram in school uniform, origin the chest's bottom middle; 220 wide): drinking from a water bottle (bottle tipped to the mouth)
+/* quality pass (teacher's pour rule): the water in the tipped bottle lies at its LOW end, the neck at the mouth */
 const kid513 = (t) => `<path d="M-110 0 Q-110 -120 0 -130 Q110 -120 110 0Z" fill="#FFFFFF" stroke="${INK513}" stroke-width="6"/><path d="M-20 -128 L0 -96 L20 -128" fill="#2F78B8" stroke="${INK513}" stroke-width="4"/>`
   + `<circle cx="0" cy="-200" r="72" fill="#F2C9A0" stroke="${INK513}" stroke-width="6"/><path d="M-72 -206 Q-70 -282 0 -280 Q70 -282 72 -206 Q50 -246 0 -246 Q-50 -246 -72 -206Z" fill="#2B2147"/>`
   + `<circle cx="-26" cy="-204" r="7" fill="${INK513}"/><path d="M14 -212 q10 -6 18 0" stroke="${INK513}" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="-44" cy="-180" r="10" fill="#FF9AA8" opacity=".6"/>`
-  + `<g transform="translate(48 -176) rotate(${n2(-58 + 3 * Math.sin(t * 2))})"><rect x="-26" y="-130" width="52" height="130" rx="16" fill="#BFE4FA" stroke="#2F78B8" stroke-width="6"/><rect x="-20" y="-80" width="40" height="70" rx="8" fill="#5AB0E8" opacity=".8"/><rect x="-18" y="-150" width="36" height="24" rx="6" fill="#3AA6E8" stroke="#2F78B8" stroke-width="5"/></g>`
-  + `<path d="M70 -60 Q120 -120 70 -170" fill="none" stroke="#F2C9A0" stroke-width="26" stroke-linecap="round"/><path d="M70 -60 Q120 -120 70 -170" fill="none" stroke="${INK513}" stroke-width="5" stroke-linecap="round" opacity=".5"/>`;
+  + `<circle cx="-4" cy="-172" r="7" fill="#8A3A3A"/><g transform="translate(112 -262) rotate(${n2(-127 + 3 * Math.sin(t * 2))})"><rect x="-26" y="-130" width="52" height="130" rx="16" fill="#BFE4FA" stroke="#2F78B8" stroke-width="6"/><rect x="-20" y="-124" width="40" height="64" rx="8" fill="#5AB0E8" opacity=".8"/><rect x="-18" y="-150" width="36" height="24" rx="6" fill="#3AA6E8" stroke="#2F78B8" stroke-width="5"/></g>`
+  + `<path d="M70 -60 Q140 -130 76 -214" fill="none" stroke="#F2C9A0" stroke-width="26" stroke-linecap="round"/><path d="M70 -60 Q140 -130 76 -214" fill="none" stroke="${INK513}" stroke-width="5" stroke-linecap="round" opacity=".5"/>`;
 // a cat lapping from a bowl (origin the bowl's foot middle; faces left): crouched, head down to the water, the tail curling (no big face)
 const cat513 = (t) => { const lap = Math.sin(t * 7) > .3 ? 1 : 0;
   return `<ellipse cx="60" cy="6" rx="230" ry="16" fill="${INK513}" opacity=".16"/><path d="M-110 -50 Q-104 0 -60 0 H60 Q104 0 110 -50Z" fill="#3A86FF" stroke="${INK513}" stroke-width="6"/><ellipse cx="0" cy="-50" rx="110" ry="16" fill="#9FD8F6" stroke="${INK513}" stroke-width="5"/>`
@@ -156,6 +157,10 @@ const cat513 = (t) => { const lap = Math.sin(t * 7) > .3 ? 1 : 0;
 const fish513 = (t, k = 1, ph = 0) => { const sw = 10 * Math.sin(t * 5 + ph); return `<g transform="scale(${n2(k)})"><path d="M60 0 L${n2(110)} ${n2(-40 + sw)} L${n2(104)} ${n2(40 + sw)}Z" fill="#FF9838" stroke="${INK513}" stroke-width="6" stroke-linejoin="round"/>`
   + `<ellipse cx="0" cy="0" rx="90" ry="48" fill="#FFB45C" stroke="${INK513}" stroke-width="6"/><path d="M-10 -46 Q20 -80 50 -40" fill="#FF9838" stroke="${INK513}" stroke-width="5"/><path d="M10 -30 Q-4 0 10 30" stroke="#E36A12" stroke-width="5" fill="none"/>`
   + `<circle cx="-52" cy="-10" r="10" fill="#fff" stroke="${INK513}" stroke-width="4"/><circle cx="-54" cy="-10" r="5" fill="${INK513}"/></g>`; };
+// quality pass (12 Dec, audit K4): a swimming fish that always faces the way it moves. x = x0 + amp sin(w t + ph); it turns (a quick squash
+// through side-on) when it changes direction; amp 0: it hangs still, facing left
+const fishGo513 = (t, x0, y, k, amp, w, ph = 0, fph = 0) => { const x = x0 + amp * Math.sin(w * t + ph), v = amp * w * Math.cos(w * t + ph), m = Math.abs(amp * w);
+  const sx = m < 1e-6 ? 1 : (v > 0 ? -1 : 1) * Math.max(.12, clamp(Math.abs(v) / (.3 * m))); return `<g transform="translate(${n2(x)} ${n2(y + 4 * Math.sin(t * 1.3 + ph))}) scale(${n2(sx * k)} ${n2(k)})">${fish513(t, 1, fph)}</g>`; };
 // a potted plant on the bench (origin the pot's foot middle; about 420 tall): o.droop 0..1 (no water: the stem bends over, the leaves hang down,
 // still green, a little paler; the soil dry and cracked), o.wet: the soil dark and damp
 function potPlant513(t, o = {}) { const d = clamp(o.droop || 0), sw = 3 * Math.sin(t * 1.6 + (o.ph || 0)) * (1 - d);
@@ -185,12 +190,20 @@ function reservoir513(t, o = {}) { let s = `<rect width="1920" height="560" fill
 function works513(t, o = {}) { let s = `<rect width="1920" height="1080" fill="#CFEAF7"/><rect y="760" width="1920" height="320" fill="#9DB3C4"/><path d="M0 760 H1920" stroke="#6E8496" stroke-width="6"/>`
     + `<rect x="120" y="330" width="460" height="430" fill="#F2EEE6" stroke="#8E9AA8" stroke-width="6"/><path d="M100 330 L350 230 L600 330Z" fill="#C9623A" stroke="#8A3E1E" stroke-width="6"/>`
     + [0, 1, 2].map((i) => `<rect x="${170 + i * 130}" y="420" width="90" height="110" rx="8" fill="#8FCBEE" stroke="#5E7E98" stroke-width="5"/>`).join("") + `<rect x="300" y="620" width="100" height="140" fill="#8E9AA8"/>`;
-  [[740, 560], [1090, 560], [1440, 560]].forEach(([x, y], i) => { s += `<rect x="${x - 150}" y="${y - 160}" width="300" height="360" rx="20" fill="#DCE6EE" stroke="#5E7E98" stroke-width="7"/><rect x="${x - 134}" y="${y - 120}" width="268" height="304" rx="12" fill="url(#e513Clear)"/>`
+  // quality pass (12 Dec, audit: "three identical clear tanks, no cleaning step, static pipes, no pipe from the reservoir"): the water comes in
+  // from the reservoir (the pipe at the left), settles murky in tank 1, runs down through sand and gravel in tank 2 (the filter), and leaves
+  // clear from tank 3; the water flows along every pipe (moving dashes)
+  [[740, 560], [1090, 560], [1440, 560]].forEach(([x, y], i) => { s += `<rect x="${x - 150}" y="${y - 160}" width="300" height="360" rx="20" fill="#DCE6EE" stroke="#5E7E98" stroke-width="7"/><rect x="${x - 134}" y="${y - 120}" width="268" height="304" rx="12" fill="url(#${i === 0 ? "e513Murky" : "e513Clear"})"/>`
+    + (i === 0 ? [...Array(14)].map((_, j) => `<circle cx="${n2(x - 120 + h513(j, 24) * 240)}" cy="${n2(y - 100 + ((h513(j, 25) * 280 + t * 14) % 280))}" r="${n2(4 + 4 * h513(j, 26))}" fill="#6E5A3A" opacity=".5"/>`).join("") + `<rect x="${x - 134}" y="${y + 150}" width="268" height="34" rx="10" fill="#7A6242" opacity=".7"/>` : "")
+    + (i === 1 ? `<rect x="${x - 134}" y="${y + 40}" width="268" height="72" fill="#E8D49A"/>` + [...Array(18)].map((_, j) => `<circle cx="${n2(x - 124 + (j % 9) * 31)}" cy="${n2(y + 54 + Math.floor(j / 9) * 26)}" r="5" fill="#C9AE6A"/>`).join("")
+        + `<rect x="${x - 134}" y="${y + 112}" width="268" height="72" rx="10" fill="#9A9488"/>` + [...Array(12)].map((_, j) => `<ellipse cx="${n2(x - 118 + (j % 6) * 47)}" cy="${n2(y + 132 + Math.floor(j / 6) * 32)}" rx="20" ry="13" fill="#B7B1A4" stroke="#7E786C" stroke-width="3"/>`).join("")
+        + [...Array(6)].map((_, j) => { const p = (t * .8 + j / 6) % 1; return `<path d="M${n2(x - 100 + j * 40)} ${n2(y + 40 + p * 140)} v14" stroke="#5AB0E8" stroke-width="6" stroke-linecap="round" opacity="${n2(.9 * (1 - p))}"/>`; }).join("") : "")
     + `<path d="M${x - 134} ${y - 120} q67 -12 134 0 t134 0" stroke="#D6F0FF" stroke-width="5" fill="none"/>`
-    + [...Array(6)].map((_, j) => { const p = (t * .6 + h513(j + i * 9, 21)) % 1; return `<circle cx="${n2(x - 110 + h513(j + i * 9, 22) * 220)}" cy="${n2(y + 170 - p * 280)}" r="${n2(6 + 5 * h513(j, 23))}" fill="none" stroke="#E6F6FF" stroke-width="3" opacity="${n2(1 - p)}"/>`; }).join(""); });
+    + (i === 2 ? [...Array(6)].map((_, j) => { const p = (t * .6 + h513(j + i * 9, 21)) % 1; return `<circle cx="${n2(x - 110 + h513(j + i * 9, 22) * 220)}" cy="${n2(y + 170 - p * 280)}" r="${n2(6 + 5 * h513(j, 23))}" fill="none" stroke="#E6F6FF" stroke-width="3" opacity="${n2(1 - p)}"/>`; }).join("") : ""); });
   // the HDB homes at the right (the pipe runs into them), clear of the shelf corner (top right)
   s += `<rect x="1720" y="520" width="170" height="240" fill="#F2E2C8" stroke="#9A8A7A" stroke-width="5"/>` + [...Array(3)].map((_, r) => `<path d="M1734 ${556 + r * 64} H1876" stroke="#8FB9D8" stroke-width="12" stroke-dasharray="16 10"/>`).join("")
-    + `<path d="M890 680 H940 M1240 680 H1290 M1590 680 H1720" stroke="#2F78B8" stroke-width="40"/><path d="M890 680 H940 M1240 680 H1290 M1590 680 H1720" stroke="#5FA8E0" stroke-width="22"/>`;
+    + `<path d="M-20 690 H120 M580 690 H590 M890 680 H940 M1240 680 H1290 M1590 680 H1720" stroke="#2F78B8" stroke-width="40"/><path d="M-20 690 H120 M580 690 H590 M890 680 H940 M1240 680 H1290 M1590 680 H1720" stroke="#5FA8E0" stroke-width="22"/>`
+    + `<path d="M-20 690 H120 M580 690 H590 M890 680 H940 M1240 680 H1290 M1590 680 H1720" stroke="#E6F6FF" stroke-width="8" stroke-dasharray="14 22" stroke-dashoffset="${n2(-t * 90)}" stroke-linecap="round" opacity=".9"/>`;
   return s; }
 // the tap seen from a drop's size (screen units): the huge spout top left, the stream pouring down into the basin, the plughole, a toothbrush
 // lying on the basin's edge
@@ -223,16 +236,21 @@ function pond513(t, o = {}) { const w = o.w || 880, h = o.h || 760, sy = o.sy ||
     s += `<path d="M${n2(x)} ${y0} Q${n2(x + b)} ${n2(y0 - H * .5)} ${n2(x + b * 1.6 + (g > .5 ? 0 : 30))} ${n2(y0 - H)}" stroke="${ps}" stroke-width="8" fill="none" stroke-linecap="round"/>`
       + [.35, .6, .85].map((u, j) => `<ellipse cx="${n2(x + b * u * 1.4 + (j % 2 ? 18 : -18))}" cy="${n2(y0 - H * u)}" rx="${n2(g > .5 ? 26 : 18)}" ry="${n2(g > .5 ? 11 : 7)}" fill="${pc}" stroke="${ps}" stroke-width="3" transform="rotate(${j % 2 ? -25 : 25} ${n2(x + b * u * 1.4 + (j % 2 ? 18 : -18))} ${n2(y0 - H * u)})"/>`).join(""); }
   // the sun's rays into the water; with litter they stop at the floating things (o.rays 0..1)
-  const ra = o.rays === undefined ? 1 : o.rays, LIT = [[.22, "bottle"], [.38, "bag"], [.55, "bottle"], [.7, "bag"], [.84, "bottle"]];
-  if (ra > .02) for (let i = 0; i < 7; i++) { const x = (.12 + i * .13) * w, blocked = lit > .5 && LIT.some(([u]) => Math.abs(u * w - x - 40) < 80), y1 = blocked ? sy + 4 : h - 120;
+  // quality pass (12 Dec, audit: "most rays still reach the pond floor"): with litter the floating bottles and bags cover most of the surface
+  // (one about every 135 px, each drifting in from the left as it lands), every ray under a floating thing stops at it, and the water below
+  // darkens with the litter; long rays reach the floor only in clear water
+  const ra = o.rays === undefined ? 1 : o.rays, nL = Math.max(5, Math.round(w / 135)), LIT = [...Array(nL)].map((_, i) => [(i + .5) / nL + (h513(i, 71) - .5) * .25 / nL, i % 2 ? "bag" : "bottle"]);
+  const litA = (i) => clamp(lit * 1.6 - i * .6 / nL), litX = (i) => LIT[i][0] * w + 8 * Math.sin(t * 1.1 + i) - 60 * (1 - ss(0, 1, litA(i)));
+  if (lit > .02) s += `<rect y="${sy}" width="${w}" height="${h - sy}" fill="#0E2A22" opacity="${n2(.34 * clamp(lit))}"/>`;
+  if (ra > .02) for (let i = 0; i < 7; i++) { const x = (.12 + i * .13) * w, hit = LIT.findIndex((_, j) => litA(j) > .5 && Math.abs(litX(j) - x - 12) < 78), blocked = hit >= 0, y1 = blocked ? sy + 4 : h - 120;
     s += `<path d="M${n2(x - 60)} ${n2(sy - 90)} L${n2(x + 40 * (y1 - sy + 90) / 300)} ${n2(y1)}" stroke="#FFE45A" stroke-width="14" stroke-linecap="round" opacity="${n2(.55 * ra)}"/>`
       + (blocked ? `<circle cx="${n2(x + 40 * 94 / 300)}" cy="${sy + 2}" r="9" fill="#FFE45A" opacity="${n2(.8 * ra)}"/>` : ""); }
   // the surface line, little waves
   s += `<path d="M0 ${sy} Q${w / 4} ${sy - 6} ${w / 2} ${sy} T${w} ${sy}" stroke="#D6F0FF" stroke-width="6" fill="none"/>`;
-  if (lit > .02) LIT.forEach(([u, kind], i) => { const x = u * w + 8 * Math.sin(t * 1.1 + i), y = sy + 3 * Math.sin(t * 1.7 + i), a = clamp(lit * 1.6 - i * .12);
+  if (lit > .02) LIT.forEach(([u, kind], i) => { const x = litX(i), y = sy + 3 * Math.sin(t * 1.7 + i), a = litA(i);
     if (a <= .02) return; s += OP(a, kind === "bottle" ? `<g transform="translate(${n2(x)} ${n2(y)}) rotate(${-8 + 16 * (i % 2)})"><rect x="-56" y="-18" width="98" height="36" rx="16" fill="#CFEFFF" stroke="#4A88B8" stroke-width="5" opacity=".95"/><rect x="40" y="-10" width="24" height="20" rx="5" fill="#3AA6E8" stroke="#2F78B8" stroke-width="4"/><path d="M-34 -6 H20" stroke="#fff" stroke-width="5" opacity=".8"/></g>`
       : `<g transform="translate(${n2(x)} ${n2(y)})"><path d="M-64 -6 Q-40 -26 0 -14 Q40 -30 66 -6 Q40 16 0 10 Q-40 18 -64 -6Z" fill="#FFFFFF" fill-opacity=".85" stroke="#9AAAB8" stroke-width="4"/><path d="M-30 -2 Q0 8 30 -2" stroke="#C9D2DC" stroke-width="3" fill="none"/></g>`); });
-  if (o.fish && lit < .5) s += TF(w * .62 + 30 * Math.sin(t * .6), sy + 230, .45, fish513(t, 1, 1));
+  if (o.fish && lit < .5) s += fishGo513(t, w * .62, sy + 230, .45, 60, .6, 0, 1);
   return s; }
 // a roadside drain grating (origin its middle; 520 wide, 200 deep, seen from a little above) with the generic KEEP LITTER OUT stencil on the
 // kerb; o.flow 0..1 rainwater running into it; o.litter: a plastic bottle by it
@@ -247,7 +265,7 @@ function drain513(t, o = {}) { let s = `<rect x="-420" y="-180" width="840" heig
 // each card's picture (origin its middle; about 360 x 300)
 function habit513(t, n) { if (n === 1) { const sec = Math.max(0, 300 - Math.floor((t * 6) % 300)); return `<g transform="translate(-60 -40)"><path d="M-120 -120 H-20 Q20 -120 20 -80 V-60" stroke="#8E9AA8" stroke-width="18" fill="none" stroke-linecap="round"/><ellipse cx="20" cy="-50" rx="56" ry="18" fill="url(#e513Chrome)" stroke="#5E6A78" stroke-width="5"/>`
       + [...Array(7)].map((_, i) => { const p = (t * 2 + i / 7) % 1; return `<path d="M${-20 + i * 13} ${n2(-34 + p * 140)} v20" stroke="#5AB0E8" stroke-width="6" stroke-linecap="round" opacity="${n2(1 - p)}"/>`; }).join("") + `</g>`
-      + `<g transform="translate(110 20)"><rect x="-90" y="-60" width="180" height="120" rx="20" fill="#2B3442" stroke="${INK513}" stroke-width="6"/><rect x="-74" y="-44" width="148" height="88" rx="10" fill="#1E2632"/>${T(0, 22, "5:00", 56, "#FFE06A", { read: 1 })}</g>`; }
+      + `<g transform="translate(110 20)"><rect x="-90" y="-60" width="180" height="120" rx="20" fill="#2B3442" stroke="${INK513}" stroke-width="6"/><rect x="-74" y="-44" width="148" height="88" rx="10" fill="#1E2632"/>${T(0, 22, `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`, 56, "#FFE06A", { read: 1 })}</g>`; }   /* the timer counts down (it showed a fixed 5:00) */
   if (n === 2) { const p = .5 + .5 * Math.sin(t * 4); return `<rect x="-150" y="-110" width="300" height="220" rx="30" fill="#FFFFFF" stroke="#9AAAB8" stroke-width="7"/><circle cx="-56" cy="0" r="60" fill="#DCE6EE" stroke="#5E6A78" stroke-width="6"/><circle cx="64" cy="0" r="76" fill="#DCE6EE" stroke="#5E6A78" stroke-width="6"/>`
       + `<circle cx="-56" cy="0" r="${n2(66 + 6 * p)}" fill="none" stroke="#FFC83A" stroke-width="10"/>` + T(-56, 14, "½", 52, "#2F5F88") + T(64, 18, "FULL", 32, "#5E6A78") ; }
   return `<g transform="translate(-80 40)"><rect x="-90" y="-180" width="180" height="210" rx="24" fill="#2F78B8" stroke="${INK513}" stroke-width="6"/><path d="M-90 -120 H90 M-90 -40 H90" stroke="#1E4F80" stroke-width="10"/><ellipse cx="0" cy="-180" rx="90" ry="20" fill="#5FA8E0" stroke="${INK513}" stroke-width="5"/>`
@@ -262,8 +280,12 @@ function cardPic513(t, n) { const bgc = ["#FFF0D8", "#E6F1FB", "#E6F1FB", "#E6F1
   if (n === 0) { s += TF(-10, 160, .62, sink513(t, { run: 1 })) + TF(150, -20, 1, `<g transform="rotate(${n2(5 * Math.sin(t * 1.7))})"><circle r="52" fill="#FFD34D" stroke="${INK513}" stroke-width="7"/>${T(0, 28, "?", 80, INK513)}</g>`); return s; }
   // the running tap's jug (left, a small running tap over it) | the turned-off tap's jug (right, the tap off)
   const [a, b] = n === 1 ? [8, 2] : n === 2 ? [5, 5] : [5.6, 5];
-  s += TF(-105, 158, .66, jug513(t, { L: a })) + TF(105, 158, .66, jug513(t, { L: b }));
-  s += TF(-70, -125, .34, tapBody513(0, 130, 1, 1) + tapRun513(t, 64, 42, 120, 22, 1, { splash: 0 })) + TF(140, -125, .34, tapBody513(0, 130, 1, 0));
+  // quality pass (12 Dec, audit K6: the jugs were cut at the top, the tap icons tiny and on the LITRES labels): each jug whole (.46; its tiny
+  // LITRES heading left off at this size), a tap (.6, its spout to the left, clear of the number badge) over each jug, the running one
+  // pouring down into its jug
+  const lvY = (L) => 150 + .46 * (-14 - 290 * L / 8);
+  s += TF(-105, 150, .46, jug513(t, { L: a, noLab: 1 })) + TF(105, 150, .46, jug513(t, { L: b, noLab: 1 }));
+  s += TF(-35, -150, -.6, tapBody513(0, 130, 1, 1) + tapRun513(t, 72, 38, (lvY(a) + 150) / .6, 22, 1, { splash: 1 }), 0, .6) + TF(175, -150, -.6, tapBody513(0, 130, 1, 0), 0, .6);
   return s; }
 const RUNTAG513 = (x, y, run) => TF(x, y, 1, tpill(0, 0, run ? "TAP RUNNING" : "TAP OFF", 26, run ? "#2F78B8" : "#5E6A78", "#fff", { w: 700 }));
 

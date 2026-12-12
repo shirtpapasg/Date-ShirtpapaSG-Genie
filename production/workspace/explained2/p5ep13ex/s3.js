@@ -55,7 +55,7 @@ function shotBasilBin(t) { const e = LB("s106") + .15, u = clamp((t - e) / .5);
   return softGround("#0F5A6A", "#1E7A86", 241) + `<rect y="1000" width="1920" height="80" fill="#7E8B99"/>` + TF(1400, 1005, 1.7, bin02())
     + (u > 0 && u < 1 ? TF(lerp(860, 1400, u), lerp(990, 690, u) - 260 * 4 * u * (1 - u), 1.2, `<g transform="rotate(${n2(u * 360)})">${wrapper513(1)}</g>`) : "")
     + chip(t, MK("sbin") - .1, 1400, 570, "BIN IT!", 56, P.sun)
-    + stageCast("basil", 620, 1400, 1150, t, { look: 2, poses: [[0, "sit"], [e + .55, "cheer"]], held: heldWrap513({ gone: t >= e }) }) + say("s106", 1000, 170, t, { maxW: 560 }); }
+    + stageCast("basil", 620, 1330, 1150, t, { look: 2, poses: [[0, "sit"], [e + .55, "cheer"]], held: heldWrap513({ gone: t >= e }) }) + say("s106", 1000, 170, t, { maxW: 560 }); }
 const SH_SIDE = () => [
   { t0: SCN.side.t0, kind: "INS", subj: ["side-ponds"], scene: "side", label: "INSERT: side by side: A POND WITH LITTER (bottles and bags floating) | CLEARED OF LITTER (green water plants, a fish)", away: 1, render: (t) => shotSide(t) + HUD(t) },
   { t0: gapCut("s101", "s102"), kind: "INS", subj: ["pond-blocked"], scene: "side", label: "INSERT: the littered pond big: THE LITTER BLOCKS THE SUNLIGHT (the rays stop at it); THE WATER PLANTS NEED IT TO MAKE FOOD (pale below)", away: 1, render: (t) => shotBlocked(t) + HUD(t) },
@@ -99,11 +99,11 @@ const SH_SPOT = () => [
   { t0: SCN.spot.t0, kind: "INS", subj: ["easel", "pip"], scene: "spot", label: "INSERT (Pip the host): Pip, shy, beside his easel MY NOTES in the washroom; line 1 lights as he reads",
     render: (t) => spotBG(t) + TF(1300, 1185, .66, easelP513(t, { lit: noteLit(t) })) + stageCast("pip", 480, 1350, 860, t, { look: 3, noreact: true, poses: [[0, "oops"], [LA("n101") - .15, "sit"]] }) + say("n101", 660, 170, t, { maxW: 760, size: 40 }) + HUD(t) },
   { t0: gapCut("n101", "n102"), kind: "INS", subj: ["easel-lines", "pip"], scene: "spot", label: "INSERT: the easel close: line 2 lit (the water cycle), then line 3 lit (littering); Pip small at the side, reading",
-    render: (t) => spotBG(t, 600) + TF(860, 1390, .92, easelP513(t, { lit: noteLit(t) })) + stageCast("pip", 1730, 1092, 290, t, { flip: true, look: -3, poses: [[0, "sit"]] }) + say("n102", 880, 210, t, { maxW: 640, size: 40 }) + say("n102b", 880, 210, t, { maxW: 640, size: 40 }) + HUD(t) },
+    render: (t) => spotBG(t, 600) + TF(860, 1390, .92, easelP513(t, { lit: noteLit(t) })) + stageCast("pip", 1730, 1056, 290, t, { flip: true, look: -3, poses: [[0, "sit"]] }) + say("n102", 880, 210, t, { maxW: 640, size: 40 }) + say("n102b", 880, 210, t, { maxW: 640, size: 40 }) + HUD(t) },
   { t0: gapCut("n102b", "n103"), kind: "INS", subj: ["prompt"], scene: "spot", label: "INSERT: SPOT THE MISTAKE? CROSS YOUR ARMS! (the YOU arms crossed; the easel small behind)", away: 1, render: (t) => shotPrompt(t) + HUD(t) },
   { t0: LB("n103") + .2, kind: "CARD", subj: ["spot-ring"], scene: "spot", label: "CARD: the arms-crossed ring (5 s), all three lines of the notes big beside it; Pip small, shy", render: (t) => shotSpotRing(t) + HUD(t) },
   { t0: MK("bells") + .9, kind: "INS", subj: ["easel-fix", "pip"], scene: "spot", label: "INSERT: 'so we do not need to save water.' struck through in red; 'Clean water is limited, so we need to conserve water.' in green under it (Heart says why); Pip shy at the side", away: 1,
-    render: (t) => spotBG(t, 1300) + TF(1060, 1150, .78, easelP513(t, { lit: [0, 0, 0], ...fixState(t) })) + stageCast("pip", 1730, 1080, 290, t, { flip: true, look: -3, poses: [[0, "oops"]], keepPose: true }) + HUD(t) },
+    render: (t) => spotBG(t, 1300) + TF(1060, 1150, .78, easelP513(t, { lit: [0, 0, 0], ...fixState(t) })) + stageCast("pip", 1730, 1056, 290, t, { flip: true, look: -3, poses: [[0, "oops"]], keepPose: true }) + HUD(t) },
   { t0: gapCut("n104", "n105"), kind: "CU", subj: ["pip"], scene: "spot", label: "CLOSE-UP: Pip shy (oops before and after his line; his talking painting while he speaks), the corrected line beside him",
     render: (t) => softGround("#4A2A5A", "#6A4A7A", 271) + LAB(TF(1400, 760, .74, fixedCard())) + stageCast("pip", 560, 1430, 1170, t, { look: 2, poses: [[0, "oops"], [LA("n105") - .15, "sit"], [LB("n105") + .1, "oops"]] }) + say("n105", 1160, 170, t, { maxW: 700 }) + HUD(t) },
   { t0: gapCut("n105", "n106"), kind: "MED", subj: ["pip", "momo", "basil", "easel"], scene: "spot", label: "MEDIUM: the easel, the MARK SENTENCE strip; Momo reads it, Basil arms crossed, Pip shy",
@@ -115,10 +115,17 @@ const SH_SPOT = () => [
       + coin(t, MK("coin1") - .05, 1160, 360, "+1", "arms crossed") + HUD(t) },
 ];
 /* ---------------------------------------------------------------- the answer ---------------------------------------------------------------- */
+// quality pass (12 Dec, audit: "the jugs fill with no tap pouring"): a tap over each jug; the left one runs the whole time it fills, the right
+// one only in four short bursts (turned off between rinses: a quarter of the time), at the same flow, so it ends at 2 litres
+const onFrac513 = (u) => { const p = .25, k = Math.floor(clamp(u) / p), f = clamp(u) / p - k; return Math.min(1, (k * .25 + Math.min(f, .25)) * p); };
+function jugTaps513(t, u, L, R) { const k = 1.3, lv = (Lt) => 1000 + 1.35 * (-14 - 290 * Lt / 8), runL = u > 0 && u < 1 ? 1 : 0, f = (clamp(u) / .25) % 1, runR = u > 0 && u < 1 && f < .25 ? 1 : 0;
+  const tap = (J, run, Lt) => TF(J[0] - 60 - 72 * k, 300, k, tapBody513(0, 130, 1, run) + (run ? tapRun513(t, 72, 38, (lv(Lt) - 300) / k, 24, 1, { splash: 1 }) : ""));
+  return tap(L, runL, 8 * u) + tap(R, runR, 8 * onFrac513(u)); }
 // 52: two jugs side by side (a lilac ground): TAP RUNNING fills to 8 LITRES | TAP OFF to 2 LITRES (the bench measured it)
 function shotJugs(t) { const a = LA("a102") - .2, u = clamp((t - a) / 3.2), L = [560, 1000], R = [1360, 1000];
   return softGround("#5A4A9A", "#7A6AB8", 281) + tableTop(1000, "#A9703C") + `<path d="M960 220 V1000" stroke="#FFFFFF" stroke-width="6" stroke-dasharray="20 16" opacity=".7"/>`
-    + TF(L[0], L[1], 1.35, jug513(t, { L: 8 * u })) + TF(R[0], R[1], 1.35, jug513(t, { L: 2 * u }))
+    + jugTaps513(t, u, L, R)
+    + TF(L[0], L[1], 1.35, jug513(t, { L: 8 * u, labBg: 1 })) + TF(R[0], R[1], 1.35, jug513(t, { L: 8 * onFrac513(u), labBg: 1 }))
     + RUNTAG513(L[0], 230, 1) + RUNTAG513(R[0], 230, 0)
     + chip(t, MK("aeight") - .1, L[0] + 330, 560, "8 LITRES", 50, P.sun) + chip(t, MK("atwo") - .1, R[0] - 340, 760, "2 LITRES", 50, "#fff", "#5E6A78")
     + chip(t, LB("a102") - .3, 960, 140, "ABOUT 4 TIMES AS MUCH!", 46, "#fff", "#C2410C"); }
@@ -147,7 +154,7 @@ const SH_ANSWER = () => [
 function shotPayWide(t) { const o0 = MK("yoff") + .2, run = 1 - clamp((t - o0) / .25);
   return washWide(t, { run, scrub: true, pp: [[0, "sit"]], mp: [[0, "surprised"]] }) + TF(1150, CFEET + 2, .42, cup513(.7)) + sfxWord(t, o0, 1000, 330, "CLICK!", { size: 58, d: 1.1, rot: -6 }) + LOGO(t); }
 function shotPayoff(t) { const [x, y, k] = [640, 900, 1.45];
-  return washCU(700, 380, 1.7, 5) + `<rect width="1920" height="1080" fill="#FFF6C8" opacity=".12"/>` + counterFG(y, k) + TF(x, y, k, sink513(t, { run: 0 }))
+  return washCU(700, 230, 1.7, 5) + `<rect width="1920" height="1080" fill="#FFF6C8" opacity=".12"/>` + counterFG(y, k) + TF(x, y, k, sink513(t, { run: 0 }))
     + stageCast("basil", 1250, y - 20 * k, 600, t, { flip: true, look: -2, poses: [[0, "sit"]], held: heldBrush513({ scrub: t < MK("ycup") - .3, cup: .7 }), jump: [[MK("ysaved"), 14]] })
     + chipA(t, MK("yhow") + .4, 640, 300, "TAP OFF WHILE BRUSHING", 44, "#fff", "#2F78B8") + chipA(t, MK("ycup") - .1, 640, 400, "ONE CUP TO RINSE", 44, "#fff", "#2F78B8")
     + chipA(t, MK("ysaved") - .1, 640, 520, "WATER SAVED!", 56, P.sun) + say("y101", 1100, 200, t, { maxW: 640 }) + LOGO(t); }

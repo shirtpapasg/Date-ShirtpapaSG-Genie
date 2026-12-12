@@ -21,9 +21,9 @@ const zoomPt = () => { const [mx, my] = TAPMOUTH513(SINK513[1], CTOP513 - 22, 1)
 // lapping; ALL LIVING THINGS NEED WATER; LIFE PROCESSES pops (top middle)
 const LIFEP = [[330, 340, "plant"], [330, 790, "fish"], [1340, 330, "pupil"], [1600, 790, "cat"]];
 function lifePic(t, k) { if (k === "plant") return `<rect x="-200" y="-200" width="400" height="400" fill="#E2F5E6"/><rect x="-200" y="120" width="400" height="90" fill="#B9875A"/>` + TF(0, 126, .5, potPlant513(t, { wet: 1 }));
-  if (k === "fish") return `<rect x="-200" y="-200" width="400" height="400" fill="url(#e513Clear)"/><path d="M-200 -120 q50 -12 100 0 t100 0 t100 0 t100 0" stroke="#D6F0FF" stroke-width="5" fill="none"/>` + TF(10 * Math.sin(t), 10, .95, fish513(t, 1)) + `<path d="M-150 200 q10 -80 0 -150 M140 200 q-14 -70 0 -130" stroke="#3FA845" stroke-width="10" fill="none"/>`;
-  if (k === "pupil") return `<rect x="-200" y="-200" width="400" height="400" fill="#FFF0D8"/>` + TF(0, 200, .65, kid513(t));
-  return `<rect x="-200" y="-200" width="400" height="400" fill="#F2E6FF"/><rect x="-200" y="110" width="400" height="90" fill="#C9B8E0"/>` + TF(-40, 110, .6, cat513(t)); }
+  if (k === "fish") return `<rect x="-200" y="-200" width="400" height="400" fill="url(#e513Clear)"/><path d="M-200 -120 q50 -12 100 0 t100 0 t100 0 t100 0" stroke="#D6F0FF" stroke-width="5" fill="none"/>` + fishGo513(t, 0, 10, .95, 14, 1) + `<path d="M-150 200 q10 -80 0 -150 M140 200 q-14 -70 0 -130" stroke="#3FA845" stroke-width="10" fill="none"/>`;
+  if (k === "pupil") return `<rect x="-200" y="-200" width="400" height="400" fill="#FFF0D8"/>` + TF(-14, 236, .8, kid513(t));   /* reframed (audit): the face clear, the bottle tipped up at the mouth */
+  return `<rect x="-200" y="-200" width="400" height="400" fill="#F2E6FF"/><rect x="-200" y="96" width="400" height="104" fill="#C9B8E0"/>` + TF(-84, 100, .5, cat513(t)); }   /* reframed: the whole cat in the panel */
 function shotLife(t, o = {}) { let s = softGround("#1F4E7A", "#2E6A9E", 161) + bigDrop512(960, 560, 210) + `<ellipse cx="900" cy="490" rx="40" ry="56" fill="#fff" opacity=".7"/>`;
   if (o.bare) return s;
   LIFEP.forEach(([x, y, k], i) => { const a = MK("zall") - .3 + i * .3; if (t < a) return; s += TF(x, y, spring(t, a, .45), roundPanel(0, 0, 150, lifePic(t, k), "#fff", "lp513_" + i))
@@ -37,16 +37,23 @@ function shotPlant(t) { const r = MK("zroots") - .2;
     + chip(t, MK("zgrow") - .2, 470, 220, "GROW AND MAKE FOOD", 46, "#fff", "#1F7A3A")
     + chip(t, r + .1, 960, 1010, "THE ROOTS ABSORB WATER FROM THE SOIL", 42, "#fff", "#2F6FA8"); }
 // 19: seeds (a warm ground): a bean drinking in water drops, swelling, its root out: GERMINATION
-function shotSeed(t) { const a = LA("z104") - .4, u = clamp((t - a) / 2.2), drops = [0, 1, 2, 3, 4].map((i) => { const p = (t * .9 + i / 5) % 1; return drop510(700 + i * 120, 220 + p * 300, 22, 1 - p); }).join("");
-  return softGround("#E8C27A", "#F6DDA6", 171) + `<rect y="760" width="1920" height="320" fill="#C8955E"/><path d="M0 760 H1920" stroke="#7E4F27" stroke-width="8"/>` + drops
-    + TF(960, 560, 1, bean56(t, { a: 230, s: u, u: clamp(u * 1.4), r: clamp((u - .3) * 1.6) }))
+function cotton513(t, front) { let s = ""; for (let i = 0; i < 13; i++) { const x = 560 + i * 67, y = (front ? 742 : 704) + 14 * Math.sin(i * 2.1), r = 52 + 16 * h513(i, 81) + (front ? 6 : 0);
+    s += `<circle cx="${x}" cy="${n2(y)}" r="${n2(r)}" fill="${front ? "#EEF3F6" : "#E2EAF0"}" stroke="#C3CED8" stroke-width="3"/>`; }
+  return s + (front ? `<rect x="520" y="742" width="880" height="56" fill="#EEF3F6"/>` + [...Array(9)].map((_, i) => `<path d="M${600 + i * 90} ${n2(752 + 8 * Math.sin(i))} q14 -6 28 0" stroke="#AFC6D8" stroke-width="4" fill="none" opacity=".8"/>`).join("") : ""); }
+function shotSeed(t) { const a = LA("z104") - .4, u = clamp((t - a) / 2.2), drops = [0, 1, 2].map((i) => { const p = (t * .9 + i / 3) % 1; return drop510(1222, 300 + p * 380, 20, 1 - p * .6); }).join("");
+  const dish = (front) => front ? `<path d="M450 760 Q450 840 960 846 Q1470 840 1470 760" fill="#D8EEF8" fill-opacity=".45" stroke="#8EB4CC" stroke-width="7"/><path d="M470 774 Q960 800 1450 774" stroke="#fff" stroke-width="5" opacity=".7" fill="none"/>`
+    : `<ellipse cx="960" cy="760" rx="510" ry="70" fill="#CFE6F2" fill-opacity=".5" stroke="#8EB4CC" stroke-width="6"/>`;
+  return softGround("#E8C27A", "#F6DDA6", 171) + `<rect y="800" width="1920" height="280" fill="#C8955E"/><path d="M0 800 H1920" stroke="#7E4F27" stroke-width="8"/>` + dish(0) + cotton513(t, 0)
+    + TF(960, 600, 1, bean56(t, { a: 200, s: u, u: clamp(u * 1.4), r: .45 * clamp((u - .3) * 1.6) }), 0, .74)
+    + OP(.78, cotton513(t, 1)) + dish(1)
+    + `<g transform="translate(1222 150) rotate(8)"><rect x="-22" y="0" width="44" height="120" rx="12" fill="#E6F4FB" fill-opacity=".8" stroke="#6E8496" stroke-width="5"/><path d="M-10 120 L0 170 L10 120Z" fill="#E6F4FB" stroke="#6E8496" stroke-width="5"/><rect x="-30" y="-70" width="60" height="76" rx="26" fill="#E8604C" stroke="#8A3A2A" stroke-width="5"/></g>` + drops
     + chip(t, MK("zseed") - .1, 470, 900, "SEEDS NEED WATER", 46, "#fff", "#7A4A1E") + chip(t, MK("zgerm") - .1, 1420, 900, "GERMINATION", 52, P.sun); }
 // 20: animals (two halves): a cat lapping from its bowl on a kitchen floor | fish swimming in a pond; STAY ALIVE; FISH LIVE IN WATER
 function shotAnimals(t) { const f = MK("zfish") - .4;
   return `<rect width="960" height="1080" fill="#F6E7D2"/><rect y="760" width="960" height="320" fill="#D9B98E"/>` + TF(380, 780, 1.15, cat513(t))
     + `<rect x="960" width="960" height="1080" fill="url(#e513Clear)"/><path d="M960 120 q60 -14 120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0" stroke="#D6F0FF" stroke-width="6" fill="none"/>`
     + `<path d="M1040 1080 q20 -140 0 -260 M1200 1080 q-16 -110 0 -200 M1820 1080 q14 -160 0 -300" stroke="#3FA845" stroke-width="14" fill="none"/>`
-    + TF(1440 + 40 * Math.sin(t * .8), 520, 1.05, fish513(t, 1)) + TF(1680 - 30 * Math.sin(t * .7), 780, .7, fish513(t, 1, 2)) + TF(1180, 360, .6, fish513(t, 1, 4))
+    + fishGo513(t, 1440, 520, 1.05, 70, .8) + fishGo513(t, 1660, 780, .7, -60, .7, 0, 2) + fishGo513(t, 1200, 360, .6, 50, .9, 1, 4)
     + `<path d="M960 0 V1080" stroke="#fff" stroke-width="10"/>`
     + chip(t, MK("zalive") - .2, 480, 200, "ANIMALS: STAY ALIVE", 46, "#fff", "#7A4A1E") + chip(t, f, 1440, 960, "FISH LIVE IN WATER", 46, "#fff", "#1F5F95"); }
 // 21 CU: Momo (her talking painting on her line), her water bottle big on the bench beside her (not in her paws), AT RECESS (a coral ground)
@@ -102,7 +109,7 @@ function shotRainRes(t) { return reservoir513(t, { rain: 1 }) + dropRide(t, 1360
 // to the HDB homes at the right (WHOOSH!: PIPES TO OUR HOMES); one shot, so no cut falls inside Heart's line
 function shotWorks(t) { const a = MK("rpipes") - .4, u = eio(clamp((t - a) / 1.6)), x = u > 0 ? lerp(1090, 1790, u) : 1090, y = u > 0 ? lerp(520, 660, clamp(u * 4)) : 520;
   return works513(t) + dropRide(t, x, y, 42, { h: 48, bob: u > 0 ? 1 : 4, poses: { momo: [[0, "cheer"]], pip: [[0, "sit"], [a, "surprised"]], basil: [[0, "surprised"]] } })
-    + chip(t, MK("rclean") - .2, 350, 200, "THE WATER IS CLEANED", 46, "#fff", "#1F7A3A") + sfxWord(t, a + .2, 1180, 820, "WHOOSH!", { size: 56, d: 1.1, rot: -5 })
+    + chip(t, MK("rclean") - .2, 760, 150, "THE WATER IS FILTERED AND CLEANED", 46, "#fff", "#1F7A3A") + sfxWord(t, a + .2, 1180, 820, "WHOOSH!", { size: 56, d: 1.1, rot: -5 })
     + chip(t, MK("rhomes") - .3, 640, 900, "PIPES TO OUR HOMES", 46, "#fff", "#2F78B8"); }
 // 30 WIDE: the tap seen from the drop's size: the riders shoot out of the spout, down the stream, round the plughole (GLUG-GLUG!)
 function shotTapGiant(t) { const a = MK("rtap") - .3, u = clamp((t - a) / 2.6), x = lerp(840, 980, u), y = lerp(330, 860, eio(u)), sw = clamp((t - MK("rdrain") + .4) / 1);

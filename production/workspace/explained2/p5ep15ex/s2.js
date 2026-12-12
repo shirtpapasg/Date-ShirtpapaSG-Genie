@@ -35,11 +35,25 @@ const zoomPt = () => [GS.x, GS.y - GS.k * 220];
 // 16: the stem cut across (a pale ground, a board): the knife on its board (ASK AN ADULT); the cut piece of stem; a magnifying glass over it:
 // small bundles, each with blue and orange tubes, red-traced (TWO KINDS OF TUBES)
 const stemPiece = (t) => `<rect x="-60" y="-150" width="120" height="150" fill="#6CC24A" stroke="#2E7A28" stroke-width="5"/><ellipse cx="0" cy="-150" rx="60" ry="22" fill="#CBEFA8" stroke="#2E7A28" stroke-width="5"/>` + [...Array(8)].map((_, i) => { const a = i * Math.PI / 4 + .4; return `<circle cx="${n2(40 * Math.cos(a))}" cy="${n2(-150 + 14 * Math.sin(a))}" r="5" fill="${i % 2 ? FOOD515.fl : WAT515.fl}"/>`; }).join("");
-function shotLens(t, o = {}) { const g = MK("zlook") - .3, k = o.bare ? 1 : spring(t, g, .5), tr = MK("ztwo") - .1;
-  let s = softGround("#EEF7E4", "#FFFFFF", 171) + tableTop(860, "#E2C9A0") + TF(420, 960, 1.05, knife514()) + TF(470, 820, 1, stemPiece(t));
+/* quality pass: the knife (in an adult's gloved hand reaching in from the left) slices across the stem, the top piece tips off onto the table,
+   the hand withdraws, then the magnifying glass slides over the cut end and out to the right, where it drifts gently */
+const ease515 = (u) => { u = clamp(u); return u * u * (3 - 2 * u); };
+function cutKnife515(t) { const z = MK("zcut"), a = ease515((t - z + .5) / .35), c = ease515((t - z + .1) / .75), w = ease515((t - z - .75) / .6);
+  let x = lerp(300, 280, a), y = lerp(560, 668, a); x = lerp(x, 620, c); x = lerp(x, -460, w); y = lerp(y, 520, w); y += c > 0 && c < 1 ? 3 * Math.sin(t * 40) : 0;
+  const rot = lerp(-10, 0, a) - 8 * w, hx = x - 175, hy = y;
+  const sl = `M${n2(hx - 20)} ${n2(hy + 6)} Q${n2(hx - 140)} ${n2(hy + 120)} -120 ${n2(hy + 360)}`;
+  return `<path d="${sl}" stroke="${INK515}" stroke-width="86" fill="none" stroke-linecap="round"/><path d="${sl}" stroke="#3F7F86" stroke-width="74" fill="none" stroke-linecap="round"/>`
+    + `<g transform="translate(${n2(x)} ${n2(y)}) rotate(${n2(rot)})"><path d="M-130 -10 H60 Q100 -10 120 6 H-130Z" fill="#DDE3EA" stroke="#6E7A88" stroke-width="4"/><rect x="-220" y="-14" width="96" height="26" rx="10" fill="#2B2F36"/>`
+    + `<rect x="-214" y="-36" width="80" height="70" rx="26" fill="#F2A33A" stroke="${INK515}" stroke-width="5"/><path d="M-196 -10 h44 M-196 10 h44" stroke="#C97A1E" stroke-width="4" opacity=".6"/></g>`; }
+function stemSlice515(t) { const z = MK("zcut"), f = ease515((t - z - .65) / .55), dx = 150 * f, dy = 175 * f * f, r = 80 * f;
+  return `<g transform="translate(${n2(dx)} ${n2(dy)}) rotate(${n2(r)} 60 -150)"><path d="M-60 -190 V-150 A60 22 0 0 0 60 -150 V-190Z" fill="#6CC24A" stroke="#2E7A28" stroke-width="5"/><ellipse cx="0" cy="-190" rx="60" ry="22" fill="#9ED27E" stroke="#2E7A28" stroke-width="5"/></g>`; }
+function shotLens(t, o = {}) { const g = MK("zlook") - .3, e = ease515((t - g) / .75), tr = MK("ztwo") - .1;
+  let s = softGround("#EEF7E4", "#FFFFFF", 171) + tableTop(860, "#E2C9A0") + TF(420, 960, 1.05, `<rect x="-200" y="-40" width="400" height="80" rx="20" fill="url(#e514Board)" stroke="#8A5A30" stroke-width="5"/>` + TF(120, -90, 1, tpill(0, 0, "ASK AN ADULT", 26, "#C2410C", "#fff", { w: 700 })))
+    + TF(470, 820, 1, stemPiece(t) + stemSlice515(t)) + cutKnife515(t);
   const inner = (u) => TF(0, 0, 1, stemCut515(t, 250, {})) + [...Array(8)].map((_, i) => { const a = (i * 45 + 22.5) * Math.PI / 180; return redTrace(`M${n2(Math.sin(a) * 165 - 30)} ${n2(-Math.cos(a) * 165)} a30 30 0 1 0 60 0 a30 30 0 1 0 -60 0`, u, 5); }).join("");
-  if (o.bare) return s + TF(1180, 500, 1, lens514(330, inner(0)));
-  return s + (k > 0 ? TF(1180, 500, k, lens514(330, inner(clamp((t - tr) / .8)))) : "")
+  if (o.bare) return s;
+  const lx = lerp(470, 1180, e) + 10 * Math.sin(t * .9) * e, ly = lerp(650, 500, e) + 7 * Math.sin(t * .7 + 1) * e, lk = lerp(.22, 1, e);
+  return s + (t > g ? TF(lx, ly, lk, lens514(330, inner(clamp((t - tr) / .8)))) : "")
     + chip(t, MK("zcut") - .1, 470, 560, "CUT ACROSS", 46, "#fff", "#1F7A3A") + chip(t, tr, 1180, 950, "TWO KINDS OF TUBES", 46, P.sun); }
 // 17: the blue tubes close (a deep blue ground): one water-carrying tube along its length, water drops and mineral-salt specks moving UP; the
 // stem cut across small at the left with its blue tubes lit; WATER-CARRYING TUBES (label), WATER · MINERAL SALTS, UP (WATER-CARRYING TUBES pops)

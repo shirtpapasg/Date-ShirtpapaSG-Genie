@@ -132,7 +132,9 @@ SEQ1 = [
  ("say", "n102b", P, "Three: the windpipe lets air move between the nose and the lungs.", o(pre=.6, kw=[["l3", "three"]])),
  ("say", "n103", H, "One of these is wrong. Spot the mistake? Cross your arms!", o(pre=.5, post=.1, kw=[["wrong", "wrong"], ["cross", "cross"]])),
  ("wait", .3), ("mark", "ring0s"), ("wait", 5.0), ("mark", "bells"), ("wait", .9),
- ("say", "n104", H, "The mouth belongs to the digestive system! In the respiratory system, air enters through the nose.", o(pre=.2, kw=[["strike", "mouth"], ["fixw", "digestive"], ["nnose", "nose"]])),
+ # quality pass (12 Dec): n104 re-worded (the audit: the old line and the mouthless faces implied we cannot breathe through the mouth); the
+ # respiratory system as nose, windpipe and lungs is said by Momo's n106 right after, so it is not said twice here
+ ("say", "n104", H, "The mouth belongs to the digestive system! Air enters mainly through the nose, which filters it. Air can also come in through the mouth.", o(pre=.2, kw=[["strike", "mouth"], ["fixw", "digestive"], ["nnose", "nose"]])),
  ("say", "n105", P, "Um... oops. The mouth is for food.", o(pre=.5, kw=[["nfood", "food"]])),
  ("say", "n106", M, "The human respiratory system is made up of nose, windpipe and lungs.", o(pre=.5, post=.8)),
  ("say", "n107", H, "Crossed your arms? You win a point!", o(pre=.5, post=.4, kw=[["coin1", "point"]])),

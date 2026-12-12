@@ -84,7 +84,7 @@ const QTXT = "What colour do the petals turn?";
 // the knife on its board at the left with the ASK AN ADULT badge (an adult did the cutting)
 function shotSplit(t) { const a = MK("lsplit") - .2;
   return softGround("#E9E0FA", "#FFFFFF", 33) + tableTop(980, "#C9B8E0") + TF(1000, 990, 1, rose514(t, { h: 820, split: 1, dx: 96, sh: 330 }))
-    + LAB(redTrace(`M${1000 - 96} 990 Q990 ${990 - 330 * .45} 1000 ${990 - 330} Q1010 ${990 - 330 * .45} ${1000 + 96} 990`, clamp((t - a) / .7), 10)) + chipA(t, a + .2, 1430, 760, "SPLIT IN TWO", 50, P.sun) + leadA(t, a + .2, 1250, 760, 1060, 800)
+    + LAB(hiTrace514(`M${1000 - 96} 990 Q990 ${990 - 330 * .45} 1000 ${990 - 330} Q1010 ${990 - 330 * .45} ${1000 + 96} 990`, clamp((t - a) / .7), 10)) + chipA(t, a + .2, 1430, 760, "SPLIT IN TWO", 50, P.sun) + leadA(t, a + .2, 1250, 760, 1060, 800)
     + TF(400, 990, 1.05, knife514()); }
 // 7 INSERT: the two halves in two cups (a warm ground): BLUE WATER | RED WATER; a "?" on the white petals
 function shotCups(t) { return softGround("#FFE6BE", "#FFF6E2", 43) + tableTop(990, "#D9A86A") + TF(960, 1000, 1.25, roseCups514(t, { q: t >= MK("lpet") - .3 ? 1 : 0 }))

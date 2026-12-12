@@ -81,7 +81,7 @@ const stageQ = (t, txt) => DHUD(T(tw(txt, 50, 700) > 900 ? 880 : 960, 70, txt, t
 const QTXT = "Which gas makes up most of the air?";
 // 7 INSERT: Basil's jar big on the picnic table (a sky ground, the far hills soft): BASIL'S JAR OF AIR, A MIXTURE OF GASES, MOST OF IT: ?
 function shotJar(t) { const q = t >= MK("lmost") - .2;
-  return stageBG("hill516", [1240, 600], 2.4, [960, 520], { blur: 8 }) + tableTop(860, "#B07A42") + TF(1200, 870, 1, jar516(t, 330, { q: q ? 1 : 0 }))
+  return stageBG("hill516", [1240, 600], 2.4, [960, 520], { blur: 8 }) + tableTop(860, "#B07A42") + TF(1200, 870, 1, jar516(t, 330, { q: q ? 1 : 0, dots: .45 + .55 * clamp((t - MK("lmix") + .1) / .6) }))   /* quality pass: the gases drift in the jar */
     + chipA(t, MK("ljar") - .1, 520, 300, "BASIL'S JAR OF AIR", 44, "#fff", "#2F5F88") + leadA(t, MK("ljar") - .1, 760, 300, 1020, 420)
     + chipA(t, MK("lmix") - .1, 520, 520, "A MIXTURE OF GASES", 46, P.sun) + leadA(t, MK("lmix") - .1, 790, 520, 1020, 600)
     + chipA(t, MK("lmost") - .1, 520, 760, "MOST OF IT: ?", 52, "#fff", "#C2410C")

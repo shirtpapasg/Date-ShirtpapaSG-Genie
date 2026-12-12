@@ -72,7 +72,14 @@ function jar516(t, w = 200, o = {}) { const h = w * 1.25, r = w * .12, neck = w 
   const body = `M${n2(-w / 2)} ${n2(-r)} Q${n2(-w / 2)} 0 ${n2(-w / 2 + r)} 0 H${n2(w / 2 - r)} Q${n2(w / 2)} 0 ${n2(w / 2)} ${n2(-r)} V${n2(-h * .82)} Q${n2(w / 2)} ${n2(-h * .9)} ${n2(neck / 2)} ${n2(-h * .93)} V${n2(-h)} H${n2(-neck / 2)} V${n2(-h * .93)} Q${n2(-w / 2)} ${n2(-h * .9)} ${n2(-w / 2)} ${n2(-h * .82)}Z`;
   s += `<path d="${body}" fill="url(#e516Glass)" stroke="#6FA9C9" stroke-width="${n2(w * .035)}" stroke-linejoin="round"/>`;
   s += `<path d="M${n2(-neck / 2 + 4)} ${n2(-h * .965)} H${n2(neck / 2 - 4)}" stroke="#8FBCD6" stroke-width="${n2(w * .02)}"/>`;
-  // the shine: two soft white strokes and a glint that slides slowly (nothing inside: air is never drawn)
+  /* quality pass: o.dots (0..1): the air as a mixture, drawn as gas dots drifting in the jar (most blue nitrogen, some green oxygen, one pink
+     "other gas"), clipped to the glass */
+  if (o.dots > .02) { const cid = id516("jd"); let d = "";
+    for (let i = 0; i < 28; i++) { const c = i < 21 ? GAS516.n : i < 27 ? GAS516.o : GAS516.r, ph = hash(i, 7) * 6.283, sp = .35 + .3 * hash(i, 9);
+      const x = (hash(i, 3) - .5) * w * .78 + w * .06 * Math.sin(t * sp + ph), y = -h * (.08 + .74 * hash(i, 5)) + h * .05 * Math.sin(t * sp * .8 + ph * 1.7);
+      d += `<circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(w * .032)}" fill="${c}" stroke="#fff" stroke-width="${n2(w * .008)}"/>`; }
+    s += `<clipPath id="${cid}"><path d="${body}"/></clipPath><g clip-path="url(#${cid})" opacity="${n2(clamp(o.dots) * .9)}">${d}</g>`; }
+  // the shine: two soft white strokes and a glint that slides slowly
   const g = (t * .15) % 1;
   s += `<path d="M${n2(-w * .33)} ${n2(-h * .15)} V${n2(-h * .72)}" stroke="#fff" stroke-width="${n2(w * .07)}" stroke-linecap="round" opacity=".75"/><path d="M${n2(-w * .2)} ${n2(-h * .2)} V${n2(-h * .4)}" stroke="#fff" stroke-width="${n2(w * .035)}" stroke-linecap="round" opacity=".6"/>`
     + `<path d="M${n2(w * .3)} ${n2(-h * (.2 + .5 * g))} v${n2(-h * .08)}" stroke="#fff" stroke-width="${n2(w * .04)}" stroke-linecap="round" opacity="${n2(.5 * Math.sin(g * Math.PI))}"/>`;
@@ -95,7 +102,7 @@ function heldJar516(o = {}) { return (name, t) => { if (!/^basil_sit_/.test(name
 // local units: origin = the bottom middle of the chest; the head's middle at (0, -720), r 150; the neck -600..-540; the chest -540..0
 const RESP516 = { nose: [0, -700], nostril: [0, -684], wind: [0, -470], windTop: -590, windBot: -360, lungL: [-130, -260], lungR: [130, -260], head: [0, -720], chest: [0, -300] };
 const LUNGL516 = "M-46 -380 Q-60 -440 -96 -446 Q-150 -440 -186 -360 Q-222 -270 -214 -170 Q-210 -110 -150 -104 Q-90 -100 -52 -126 Q-38 -200 -46 -380Z";
-const LUNGR516 = "M46 -380 Q60 -440 96 -446 Q150 -440 186 -360 Q222 -270 214 -170 Q210 -110 150 -104 Q110 -100 84 -112 Q70 -150 54 -160 Q40 -230 46 -380Z";
+const LUNGR516 = "M46 -380 Q60 -440 96 -446 Q146 -440 180 -360 Q210 -270 202 -170 Q198 -112 146 -106 Q112 -102 96 -120 Q76 -170 52 -184 Q40 -240 46 -380Z";   /* quality pass: the left lung (viewer's right) a little smaller, with a heart notch */
 const LUNGS_TR516 = "M-50 -390 Q-60 -458 -98 -460 Q-160 -456 -200 -364 Q-236 -270 -228 -166 Q-222 -92 -150 -90 Q-90 -88 -40 -118 M50 -390 Q60 -458 98 -460 Q160 -456 200 -364 Q236 -270 228 -166 Q222 -92 150 -90 Q90 -88 40 -118";
 const WIND_TR516 = "M-34 -600 V-360 L-80 -326 M34 -600 V-360 L80 -326";
 const NOSE_TR516 = "M-18 -770 Q-40 -706 -46 -690 Q-26 -664 0 -670 Q26 -664 46 -690 Q40 -706 18 -770";
@@ -107,6 +114,8 @@ function resp516(t, o = {}) { const L = o.lit || {}, dim = o.dim === undefined ?
   // the eyes (a diagram: two plain eyes that blink; no mouth)
   const bl = ((t + .7) % 4.1) < .13 ? 1 : 0;
   s += [-52, 52].map((dx) => bl ? `<path d="M${dx - 13} -760 q13 7 26 0" stroke="${INK516}" stroke-width="6" fill="none" stroke-linecap="round"/>` : `<ellipse cx="${dx}" cy="-762" rx="11" ry="15" fill="${INK516}"/>`).join("");
+  // quality pass: a closed mouth under the nose (the mouth is there, closed, drawn under the airway: air comes in mainly through the nose)
+  s += `<path d="M-40 -622 Q0 -608 40 -622" stroke="${INK516}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
   // the airway inside the head (behind the nose, down the throat): a soft pink channel
   const way = `M0 -690 Q-4 -730 0 -742 Q12 -742 14 -720 Q14 -660 8 -604 V-590`;
   s += OP(.85 * Math.max(op("nose"), op("wind")), `<path d="${way}" stroke="#E58A92" stroke-width="30" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/><path d="M0 -700 Q6 -650 8 -600" stroke="#F6B8BC" stroke-width="20" fill="none" stroke-linecap="round"/>`);
@@ -136,6 +145,7 @@ function head516(t, o = {}) { let s = "";
   s += `<path d="${way}" stroke="#E58A92" stroke-width="34" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${way}" stroke="#F8C9CC" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
   for (let y = -200; y < 0; y += 22) s += `<path d="M-56 ${y} Q-40 ${y + 7} -24 ${y}" stroke="#FFF3EE" stroke-width="7" fill="none" stroke-linecap="round"/>`;
   s += `<ellipse cx="214" cy="-342" rx="10" ry="7" fill="${INK516}"/>`;
+  s += `<path d="M176 -300 Q158 -294 136 -302" stroke="${INK516}" stroke-width="7" fill="none" stroke-linecap="round"/>`;   /* quality pass: closed lips */
   if (o.lit) s += `<g opacity="${n2(.5 + .3 * Math.sin(t * 5))}"><path d="${way}" stroke="${P.sun}" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="4 26" stroke-dashoffset="${n2((o.out ? 1 : -1) * t * 90)}"/></g>`;
   return s; }
 const WAY516 = [[-40, 0], [-40, -230], [-30, -330], [10, -366], [80, -360], [150, -350], [208, -340], [300, -330]];   // the way out (bottom -> the nostril -> outside)
@@ -204,6 +214,7 @@ function noseCut516(t, o = {}) {
   // the face in profile (facing right): forehead, the bridge, the nose out to its tip, under the tip to the nostril, the upper lip; cut off
   // flat below the nose (no mouth: the mouth belongs to the digestive system)
   let s = `<path d="M-640 -620 Q-420 -640 -300 -560 Q-200 -470 -150 -380 Q-60 -220 70 -70 Q130 -10 110 30 Q80 60 30 52 Q-10 48 -40 60 Q-60 110 -60 170 H-640Z" fill="url(#e516Skin)" stroke="${INK516}" stroke-width="10" stroke-linejoin="round"/>`;
+  s += `<path d="M-56 122 Q-104 132 -150 120" stroke="${INK516}" stroke-width="10" fill="none" stroke-linecap="round"/>`;   /* quality pass: closed lips */
   s += `<ellipse cx="-330" cy="-420" rx="22" ry="30" fill="${INK516}"/><path d="M-390 -490 Q-330 -520 -270 -488" stroke="${INK516}" stroke-width="10" fill="none" stroke-linecap="round"/>`;
   // the cut-away: the pink passage inside the nose, from the nostril (at the origin, open downwards and out) back into the head
   const pass = "M60 40 Q20 -20 -80 -60 Q-240 -120 -420 -150 Q-560 -170 -640 -160 V-40 Q-520 -40 -380 -20 Q-200 10 -60 46 Q0 60 60 40Z";

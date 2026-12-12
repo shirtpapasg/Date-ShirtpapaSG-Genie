@@ -131,7 +131,7 @@ function branch515(t, o = {}) { const L = o.len || 640, sw = 3 * Math.sin(t * 1.
   for (let i = 0; i < 16; i++) { const side = i % 2 ? 1 : -1, y = -L * (.66 + .34 * (i / 15)) + 10, x = sw * (1 - y / -L) + side * (8 + 4 * (i % 3)), rot = side > 0 ? lerp(-30 - 20 * (i % 3), 70, dr) : lerp(-150 + 20 * (i % 3), 110, dr);
     s += leaf515(x, y, rot, .95 + .2 * hash(i, 4), i % 3 ? "url(#e515Leaf)" : "#6CC24A", dr); }
   // the fruits hang from short stalks below the leaves
-  const fy = -L * .5, fr = [[-64, fy], [64, fy + 30]];
+  const fy = -L * .6, fr = [[-64, fy], [64, fy + 30]];   /* quality pass: hung clearly above the ring */
   s += fr.map(([x, y]) => `<path d="M${n2(sw * .5)} ${n2(y - 40)} Q${n2(x * .6)} ${n2(y - 36)} ${n2(x + sw * .5)} ${n2(y)}" stroke="#6E4226" stroke-width="7" fill="none" stroke-linecap="round"/>` + TF(x + sw * .5, y, 1, starfruit515(fw, {}))).join("");
   // the dots: food from the leaves down the branch (and into the fruits); water up from the foot to the leaves
   const fP = [[sw * .7 - 6, -L * .7], [-6, BR515.ry + (o.ring || o.deep ? -BR515.rh - 10 : 20)], ...(o.ring || o.deep ? [] : [[-6, 0]])], wP = [[6, 0], ...(o.deep ? [[6, BR515.ry + 12]] : [[6, -L * .7]])];
@@ -185,7 +185,19 @@ function tubeLong515(t, kind, x = 960, w = 400) { const W = kind === "water", c 
 function gloves515(t, o = {}) { const g = (x, y, rot, pt) => `<g transform="translate(${x} ${y}) rotate(${rot})"><rect x="-150" y="-34" width="120" height="68" rx="16" fill="#5E7FA8" stroke="${INK515}" stroke-width="5"/><path d="M-36 -40 h96 a34 34 0 0 1 34 34 v20 a34 34 0 0 1 -34 34 h-96Z" fill="#F2A33A" stroke="${INK515}" stroke-width="5"/>`
   + (pt ? `<rect x="80" y="-30" width="90" height="26" rx="13" fill="#F2A33A" stroke="${INK515}" stroke-width="5"/>` : `<path d="M86 -30 q30 0 30 16 q0 16 -30 16 M86 0 q30 0 30 16 q0 16 -30 16" fill="#F2A33A" stroke="${INK515}" stroke-width="5"/>`)
   + `<path d="M-20 -22 h70 M-20 22 h70" stroke="#C97A1E" stroke-width="4" opacity=".6"/></g>`;
-  return g(-170, 0, 0, true) + g(180, -60, 180, false); }
+  /* quality pass: o.L / o.R nudge each hand [dx, dy, drot]; o.arms [[x, y], [x, y]] runs a sleeve from each cuff to that point (off the frame
+     edge), so the hands belong to an adult reaching in; o.peel (0..1) a strip of bark peeling off the ring into the left hand */
+  const L = o.L || [0, 0, 0], R = o.R || [0, 0, 0], cuff = (x, y, rot) => { const a = rot * Math.PI / 180; return [x - 150 * Math.cos(a), y - 150 * Math.sin(a)]; };
+  let arms = "", strip = "";
+  if (o.arms) { const sl = ([x0, y0], [x1, y1], bend) => { const cx = x0 + Math.sign(x1 - x0) * 200, d = `M${n2(x0)} ${n2(y0)} C${n2(cx)} ${n2(y0 + bend * 0)} ${n2(x1)} ${n2(y0 + 120)} ${n2(x1)} ${n2(y1)}`;
+      return `<path d="${d}" stroke="${INK515}" stroke-width="86" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#3F7F86" stroke-width="74" fill="none" stroke-linecap="round"/>`
+        + `<path d="${d}" stroke="#2E6369" stroke-width="10" fill="none" opacity=".5" transform="translate(0 18)"/>`; };
+    arms = sl(cuff(-170 + L[0], L[1], L[2]), o.arms[0], -40) + sl(cuff(180 + R[0], -60 + R[1], 180 + R[2]), o.arms[1], -60); }
+  if (o.peel !== undefined) { const p = clamp(o.peel), hx = -170 + L[0] + 40, hy = L[1] + 30;
+    if (p < .999) { const ex = lerp(-40, hx, Math.min(1, p * 1.2)), ey = lerp(14, hy, p), d = `M-40 14 C${n2(-40 - 40 * p)} ${n2(30 - 40 * p)} ${n2(ex + 30)} ${n2(ey + 30)} ${n2(ex)} ${n2(ey)}`;
+      strip = `<path d="${d}" stroke="#5A361C" stroke-width="30" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#9A6A40" stroke-width="20" fill="none" stroke-linecap="round"/>`; }
+    else strip = `<path d="M${n2(hx - 10)} ${n2(hy)} c-30 10 -50 40 -40 70 c6 20 30 22 34 6" stroke="#5A361C" stroke-width="30" fill="none" stroke-linecap="round"/><path d="M${n2(hx - 10)} ${n2(hy)} c-30 10 -50 40 -40 70 c6 20 30 22 34 6" stroke="#9A6A40" stroke-width="20" fill="none" stroke-linecap="round"/>`; }
+  return arms + strip + g(-170 + L[0], L[1], L[2], true) + g(180 + R[0], -60 + R[1], 180 + R[2], false); }
 // a ruler (origin its left end, along x; mm marks, a scale of px per mm); o.mm a marked length (a red span)
 function ruler515(len, pxmm, o = {}) { let s = `<rect x="-14" y="-8" width="${n2(len * pxmm + 28)}" height="62" rx="8" fill="#FFF3B0" stroke="${INK515}" stroke-width="4"/>`;
   for (let m = 0; m <= len; m++) s += `<path d="M${n2(m * pxmm)} -8 v${m % 10 === 0 ? 30 : m % 5 === 0 ? 20 : 12}" stroke="${INK515}" stroke-width="${m % 10 === 0 ? 3 : 2}"/>`;

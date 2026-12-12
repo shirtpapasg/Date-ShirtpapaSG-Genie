@@ -49,6 +49,12 @@ window.XDEFSE4C = ((prev) => () => (prev ? prev() : "")
   + lg("e514Tube", [[0, "#BFE6FF", .55], [.5, "#E8F7FF", .25], [1, "#BFE6FF", .55]], 1, 0) + lg("e514Petal", [[0, "#FFD3E6"], [1, "#FF9CC4"]])
   + lg("e514Board", [[0, "#E8C08A"], [1, "#C9965A"]]) + lg("e514Jar", [[0, "#F2FAFF", .7], [1, "#D8EEFB", .6]], 1, 0))(window.XDEFSE4C);
 const INK514 = "#2B2147", FAM514 = "Atkinson Hyperlegible";
+// quality pass (12 Dec 2026, audit K5): inside a dye experiment red means "red dye", so highlight traces are neutral (yellow on a dark edge),
+// a trace of plain water is blue, and a trace of a dye path takes that dye's own colour (hiTrace514: redTrace with a colour)
+const HI514 = "#FFD23A";
+const hiTrace514 = (d, u, w = 12, k = 1, col = HI514, edge = "#2B2147") => { if (u <= 0) return ""; const da = u >= 1 ? "" : ` pathLength="1" stroke-dasharray="${n2(u)} 2"`;
+  return `<path d="${d}"${da} stroke="${edge}" stroke-width="${n2((w + 7) / k)}" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>`
+    + `<path d="${d}"${da} stroke="${col}" stroke-width="${n2(w / k)}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`; };
 const DYE514 = { blue: "#2F6FE0", red: "#E0303A", purple: "#8E3FC8", clear: "#9FD3F2" };
 const LAB514 = (s) => `<g data-lab="1">${s}</g>`;
 let _i514 = 0; const id514 = (p) => p + "514_" + (++_i514);
@@ -111,8 +117,8 @@ function rose514(t, o = {}) { const h = o.h || 560, sw = 4 * Math.sin(t * 1.3 + 
       s += `<path d="${d}" stroke="${c}" stroke-width="4.5" fill="none" opacity="${n2(a)}" stroke-dasharray="14 8" stroke-dashoffset="${n2(t * 40)}"/>`; }); }
   s += roseLeaf514(sw * .6 + 6, top + h * .42, -28, 1) + roseLeaf514(sw * .4 - 6, top + h * .58, 208, .9);
   s += TF(sw, top, 1, bloom514(t, o));
-  if (o.trace) { const u = clamp(o.trace);
-    s += redTrace(`M${n2(sw - 60)} ${top - 50} Q${n2(sw - 100)} ${top + 40} ${-dx - 20} ${n2(sp * .3)} L${-dx - 20} -10`, u, 9) + redTrace(`M${n2(sw + 60)} ${top - 50} Q${n2(sw + 100)} ${top + 40} ${dx + 20} ${n2(sp * .3)} L${dx + 20} -10`, u, 9); }
+  if (o.trace) { const u = clamp(o.trace), cL = DYE514[(o.tint || {}).L] || DYE514.blue, cR = DYE514[(o.tint || {}).R] || DYE514.red;   /* audit (must): each trace in its own cup's dye colour (both were red) */
+    s += hiTrace514(`M${n2(sw - 60)} ${top - 50} Q${n2(sw - 100)} ${top + 40} ${-dx - 20} ${n2(sp * .3)} L${-dx - 20} -10`, u, 9, 1, cL, "#fff") + hiTrace514(`M${n2(sw + 60)} ${top - 50} Q${n2(sw + 100)} ${top + 40} ${dx + 20} ${n2(sp * .3)} L${dx + 20} -10`, u, 9, 1, cR, "#fff"); }
   return s; }
 // the split rose in its two cups (origin the cups' feet line, the middle): blue cup left, red cup right (or o.cols); o passes to the rose;
 // the bloom stays WHITE unless o.k (how far each half has taken its colour) or o.tint is given
@@ -185,9 +191,17 @@ function tubeEnd514(t, r = 200, o = {}) { const id = id514("te"); let s = `<circ
   for (let i = 0; i < 9; i++) { const a = hash(i, 13) * 6.28, rr = (r - 40) * Math.sqrt(hash(i, 15)); s += `<rect x="${n2(rr * Math.cos(a) - 7)}" y="${n2(rr * Math.sin(a) - 7)}" width="14" height="14" rx="3" fill="#F2F2E6" stroke="#9A9A80" stroke-width="2" transform="rotate(${n2(t * 40 + i * 30)} ${n2(rr * Math.cos(a))} ${n2(rr * Math.sin(a))})"/>`; }
   return s + `</g><circle r="${r}" fill="none" stroke="#3A86C8" stroke-width="10"/>`; }
 // the stalk cut lengthwise (origin the foot; o.h 640): the pale inside face, red lines (the tubes) running up and into the leaves; o.red 0..1
-function celeryLong514(t, o = {}) { const h = o.h || 640, red = o.red === undefined ? 1 : o.red, c = DYE514.red;
+// quality pass (12 Dec, audit: "no glass of red water; the whole stalk red stripes; nothing moves"): o.rise 0..1 = how far up the red dye has
+// crept in the tubes (green flesh, pale green tubes above the dye front, the dye moving up in dashes); the leaves' veins redden at the top
+function celeryLong514(t, o = {}) { const h = o.h || 640, rise = o.rise, red = rise !== undefined ? clamp((rise - .9) * 10) : o.red === undefined ? 1 : o.red, c = DYE514.red;
   let s = "";
   [[-90, -120, -30], [0, -170, 0], [90, -120, 30]].forEach(([x, y, r]) => { s += `<path d="M0 ${-h + 6} Q${x * .4} ${-h + y * .5} ${x} ${-h + y}" stroke="#7FBF4E" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M0 ${-h + 6} Q${x * .4} ${-h + y * .5} ${x} ${-h + y}" stroke="${c}" stroke-width="5" fill="none" opacity="${n2(.85 * red)}"/>` + TF(x, -h + y, 1, celLeaf514(r, 1.4, [c, red])); });
+  if (rise !== undefined) { const top = -h * clamp(rise) + 4;
+    s += `<path d="M-60 0 L-56 ${-h} H56 L60 0Z" fill="#D9EFB8" stroke="#6FAE45" stroke-width="7" stroke-linejoin="round"/>`;
+    for (let i = 0; i < 5; i++) { const x = -40 + i * 20; s += `<path d="M${x} -4 L${x * .9} ${-h + 4}" stroke="#9BC86E" stroke-width="7" stroke-linecap="round"/>`
+      + `<path d="M${x} -4 L${n2(x * (1 - .1 * clamp(rise)))} ${n2(top)}" stroke="${c}" stroke-width="7" stroke-linecap="round" opacity=".85"/>`
+      + `<path d="M${x} -4 L${n2(x * (1 - .1 * clamp(rise)))} ${n2(top)}" stroke="#FF8A8A" stroke-width="3" stroke-dasharray="10 26" stroke-dashoffset="${n2(t * 60 + i * 9)}" stroke-linecap="round"/>`; }
+    return s; }
   s += `<path d="M-60 0 L-56 ${-h} H56 L60 0Z" fill="#F0FADF" stroke="#6FAE45" stroke-width="7" stroke-linejoin="round"/>`;
   for (let i = 0; i < 5; i++) { const x = -40 + i * 20; s += `<path d="M${x} -4 L${x * .9} ${-h + 4}" stroke="${red > .02 ? c : "#9BC86E"}" stroke-width="7" stroke-linecap="round" opacity="${n2(red > .02 ? .45 + .5 * red : 1)}"/>`; }
   return s; }
@@ -265,7 +279,8 @@ function jar514(t, o = {}) { const H = 400, y0 = -20, per = (H - 40) / 100, ly =
   for (let m = 10; m <= 100; m += 10) { const y = ly(m); s += `<path d="M44 ${n2(y)} H${m % 20 ? 70 : 86}" stroke="#2F5F88" stroke-width="4"/>` + (m % 20 ? "" : T(36, n2(y + 9), String(m), 24, "#2F5F88", { a: "end", w: 700 })); }
   s += T(0, -H - 40, "ML", 26, "#2F5F88", { w: 700 });
   if (o.from) s += `<path d="M-100 ${n2(ly(100))} H100" stroke="${INK514}" stroke-width="4" stroke-dasharray="12 8"/>`;
-  if (o.trace) s += redTrace(`M-104 ${n2(ly(100))} V${n2(ly(ml))} H104 V${n2(ly(100))}Z`, clamp(o.trace), 8);
+  if (o.oil) s += `<path d="M-90 ${n2(ly(ml) - 12)} H90 V${n2(ly(ml) + 2)} H-90Z" fill="#F2C94C" opacity=".95"/><ellipse cx="0" cy="${n2(ly(ml) - 12)}" rx="90" ry="9" fill="#F8DE7E"/>`;   /* audit: a layer of oil on top stops evaporation (the fair test) */
+  if (o.trace) s += hiTrace514(`M-104 ${n2(ly(100))} V${n2(ly(ml))} H104 V${n2(ly(100))}Z`, clamp(o.trace), 8);
   return s; }
 // the three runs and the AVERAGE row (origin its top-left; 900 x 420): columns FEW LEAVES | MANY LEAVES (ml taken in); o.rows (0..3), o.avg 0..1
 const RUNS514 = [[17, 41], [18, 43], [19, 42]], AVG514 = [18, 42];

@@ -35,7 +35,7 @@ const PB = { x: 900, y: 1120, k: 1.45 };
 function shotPile(t) { const p = clamp((t - LA("s103")) / 2.4), a = MK("spass") - .1, f = MK("sfruits") - .1, ry = PB.y + PB.k * BR515.ry;
   return softGround("#FFF1DA", "#FFFFFF", 311) + TF(PB.x, PB.y, PB.k, branch515(t, { ring: 1, food: 1, pile: p, ph: .7 }))
     + chipA(t, a, 1440, 880, "CAN'T PASS THE RING", 44, "#fff", TRACE_RED) + leadA(t, a, 1210, 880, PB.x + 40, ry - 30)
-    + chipA(t, f, 1440, 560, "INTO THE FRUITS ABOVE IT", 40, P.sun) + leadA(t, f, 1180, 560, PB.x + PB.k * 64 + 50, PB.y - PB.k * 280)
+    + chipA(t, f, 1440, 560, "INTO THE FRUITS ABOVE IT", 40, P.sun) + leadA(t, f, 1180, 560, PB.x + PB.k * 64 + 50, PB.y - PB.k * 344)
     + chipA(t, LA("s103") + .1, 420, 220, "FOOD FROM THE LEAVES", 40, "#fff", FOOD515.dk); }
 // 34: THIRTY DAYS LATER (a pale mint ground): the clock card; the two fruits measured with a ruler, the bigger one red-traced: 46 MM | 56 MM
 const PXMM = 6.2;

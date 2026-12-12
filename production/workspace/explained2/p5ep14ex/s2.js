@@ -25,9 +25,9 @@ const CLOCK514 = (t, t0) => t < t0 ? "" : LAB(TF(560, 190, spring(t, t0, .45), `
   + `<g transform="translate(-210 0)"><circle r="48" fill="#fff" stroke="${P.ink}" stroke-width="7"/><path d="M0 0 V-32" stroke="${P.ink}" stroke-width="7" stroke-linecap="round" transform="rotate(${n2((t - t0) * 240)})"/><path d="M0 0 H22" stroke="${P.ink}" stroke-width="7" stroke-linecap="round"/></g>`
   + T(60, 14, "A FEW HOURS LATER", 40, P.ink, { w: 700 })));
 function shotWater(t) { const p0 = LA("z102") - .4, pour = clamp((t - p0) / .3) * (1 - clamp((t - p0 - 2.4) / .3)), h0 = MK("zhours") - .2, up = eio(clamp((t - h0 - .5) / 1.4)), r = MK("kwabs") - .5;
-  const rootsIn = TF(0, -150, 1.1, `<rect x="-440" y="290" width="880" height="420" fill="#4E3420"/>` + flowerPlant514(t, { flow: clamp((t - p0 - .6) / .6) }) + `<g>${FPROOTS514.map((d, i) => redTrace(d, clamp((t - r - i * .08) / .6), 7)).join("")}</g>`);
+  const rootsIn = TF(0, -150, 1.1, `<rect x="-440" y="290" width="880" height="420" fill="#4E3420"/>` + flowerPlant514(t, { flow: clamp((t - p0 - .6) / .6) }) + `<g>${FPROOTS514.map((d, i) => hiTrace514(d, clamp((t - r - i * .08) / .6), 7, 1, "#3E9BEA", "#fff")).join("")}</g>`);
   let s = softGround("#8FC0E6", "#B5D8F2", 151) + tableTop(940, "#C8955E") + TF(500, 945, 1.35, potPlant513(t, { droop: .85 * (1 - up), wet: t > p0 + .8 ? 1 : 0 }));
-  if (pour > 0) s += OP(pour, TF(230, 560, 1.1, canV3(t, { tilt: 20 })) + streamV3(t, 431, 509, 500, 700, pour, 16));
+  if (pour > 0) s += OP(pour, TF(230, 560, 1.1, canV3(t, { tilt: 32 })) + streamV3(t, 437, 552, 500, 700, pour, 16));   /* quality pass (pour rule): tipped further, the stream leaves the rose, the can's lowest outlet, and curves down */
   return s + roundPanel(1240, 560, 300, `<rect x="900" y="200" width="700" height="760" fill="#BFE3FF"/>` + TF(1240, 560, 1, rootsIn), "#BFE3FF", "rt514")
     + LAB(OP(clamp((t - r) / .3), `<path d="M1000 890 L1085 690" stroke="${P.ink}" stroke-width="6"/><circle cx="1085" cy="690" r="9" fill="${P.ink}"/>`)) + chip(t, r, 1000, 920, "ROOTS", 42, "#fff", "#7A4A1E")
     + CLOCK514(t, h0); }
@@ -38,17 +38,17 @@ const zoomPt = () => [CEL.x, deskTop - 150];
 // dots in a ring (red-traced round the ring)
 function shotLens(t, o = {}) { const g = MK("zglass") - .3, k = o.bare ? 1 : spring(t, g, .5), rr = MK("zring") - .1;
   let s = softGround("#EEF7E4", "#FFFFFF", 171) + tableTop(860, "#E2C9A0") + TF(420, 960, 1.05, knife514()) + TF(470, 800, .55, celeryCut514(t, {}));
-  if (!o.bare) { const k0 = t < g ? 1 : 1 + .06 * Math.sin(clamp((t - g) / .5) * Math.PI); s += TF(1180, 500, k0, lens514(330, TF(0, 20, 2.0, celeryCut514(t, {}) + redTrace(cutRingD514(), clamp((t - rr) / .8), 5))))
+  if (!o.bare) { const k0 = t < g ? 1 : 1 + .06 * Math.sin(clamp((t - g) / .5) * Math.PI); s += TF(1180 + 10 * Math.sin(t * .9), 500 + 7 * Math.sin(t * .7 + 1), k0, lens514(330, TF(0, 20, 2.0, celeryCut514(t, {}) + hiTrace514(cutRingD514(), clamp((t - rr) / .8), 5))))
     + chip(t, MK("zcut") - .1, 470, 600, "CUT ACROSS", 46, "#fff", "#1F7A3A") + chip(t, MK("zdots") - .1, 1180, 950, "LITTLE RED DOTS, IN A RING", 42, P.sun); return s; }
   if (o.bare) return s + TF(1180, 500, 1, lens514(330, TF(0, 20, 2.0, celeryCut514(t, {}))));
-  s += (k > 0 ? TF(1180, 500, k, lens514(330, TF(0, 20, 2.0, celeryCut514(t, {}) + redTrace(cutRingD514(), clamp((t - rr) / .8), 5)))) : "")
+  s += (k > 0 ? TF(1180, 500, k, lens514(330, TF(0, 20, 2.0, celeryCut514(t, {}) + hiTrace514(cutRingD514(), clamp((t - rr) / .8), 5)))) : "")
     + chip(t, MK("zcut") - .1, 470, 600, "CUT ACROSS", 46, "#fff", "#1F7A3A") + chip(t, MK("zdots") - .1, 1180, 950, "LITTLE RED DOTS, IN A RING", 42, P.sun);
   return s; }
 // 18: one dot close (a deep green ground): the end of one water-carrying tube, water moving up in it; the ring small at the left with that dot
 // circled; WATER-CARRYING TUBE (a label on a line), then TRANSPORT SYSTEM (WATER-CARRYING TUBES and TRANSPORT SYSTEM pop low and right)
 function shotDot(t) { const l1 = MK("kwwct") + 2.6, l2 = MK("kwts") + .2, [px, py] = CUTPTS514[6];
   return softGround("#1F5A3A", "#2F7A4E", 181) + TF(760, 540, 1, tubeEnd514(t, 270, { red: 1 }))
-    + TF(250, 230, .8, `<g filter="url(#dropS)"><circle r="150" fill="#FFFDF6"/></g>` + TF(0, 30, .9, celeryCut514(t, {})) + `<circle cx="${n2(px * .9)}" cy="${n2(30 + py * .9)}" r="22" fill="none" stroke="${TRACE_RED}" stroke-width="6"/>`)
+    + TF(250, 230, .8, `<g filter="url(#dropS)"><circle r="150" fill="#FFFDF6"/></g>` + TF(0, 30, .9, celeryCut514(t, {})) + `<circle cx="${n2(px * .9)}" cy="${n2(30 + py * .9)}" r="22" fill="none" stroke="#2B2147" stroke-width="10"/><circle cx="${n2(px * .9)}" cy="${n2(30 + py * .9)}" r="22" fill="none" stroke="${HI514}" stroke-width="6"/>`)
     + LAB(OP(clamp((t - LA("z105") - .1) / .3), `<path d="M${n2(250 + px * .72)} ${n2(254 + py * .72)} L560 330" stroke="#fff" stroke-width="5" stroke-dasharray="10 10"/>`))
     + (t >= l1 ? LAB(OP(clamp((t - l1) / .3), `<path d="M1180 470 L1010 520" stroke="${P.ink}" stroke-width="6"/><circle cx="1010" cy="520" r="9" fill="${P.ink}"/>`)) : "") + chip(t, l1, 1460, 450, "WATER-CARRYING TUBE", 42, "#FFFDF6", P.ink)
     + chip(t, l2, 1440, 560, "PART OF THE TRANSPORT SYSTEM", 34, "#fff", "#1F5F95"); }
@@ -72,10 +72,10 @@ function shotPipStraw(t) { return softGround("#7A3FB8", "#9A62D0", 201) + deskSt
   + stageCast("pip", 600, 1430, 1170, t, { look: 2, poses: [[0, "thinking"], [LA("z106") - .15, "sit"], [LB("z106") + .1, "thinking"]] }) + say("z106", 1060, 200, t, { maxW: 560 }); }
 // 21: the stalk cut lengthwise (a pale ground): red lines running up the stalk and into the leaves, red-traced; UP THE STALK, INTO THE LEAVES
 function shotLong(t) { const u = MK("zup") - .2, l = MK("zleaves") - .2, K = .95, Y = 1012, H = 640;
-  return softGround("#FFF0E0", "#FFFFFF", 211) + tableTop(1010, "#E2C9A0") + TF(960, Y, K, celeryLong514(t, {}))
-    + LAB(redTrace(`M${n2(960 - 58 * K)} ${Y - 10} L${n2(960 - 56 * K)} ${n2(Y - H * K + 8)} M${n2(960 + 58 * K)} ${Y - 10} L${n2(960 + 56 * K)} ${n2(Y - H * K + 8)}`, clamp((t - u) / .8), 8))
-    + LAB(redTrace(`M960 ${n2(Y - (H - 6) * K)} Q${n2(960 - 36 * K)} ${n2(Y - (H + 60) * K)} ${n2(960 - 90 * K)} ${n2(Y - (H + 120) * K)} M960 ${n2(Y - (H - 6) * K)} Q${n2(960 + 36 * K)} ${n2(Y - (H + 60) * K)} ${n2(960 + 90 * K)} ${n2(Y - (H + 120) * K)}`, clamp((t - l) / .6), 8))
-    + chip(t, u, 1420, 640, "UP THE STALK", 46, "#fff", TRACE_RED) + leadA(t, u, 1230, 640, 1030, 640)
+  return softGround("#FFF0E0", "#FFFFFF", 211) + tableTop(1010, "#E2C9A0") + TF(960, Y, K, TF(0, 0, 1.3, glass514({ back: 1 })) + celeryLong514(t, { rise: .3 + .7 * clamp((t - u + 1.2) / 2.4) }) + TF(0, 0, 1.3, glass514({ col: "red", lv: .5 })))
+    + LAB(hiTrace514(`M${n2(960 - 58 * K)} ${Y - 10} L${n2(960 - 56 * K)} ${n2(Y - H * K + 8)} M${n2(960 + 58 * K)} ${Y - 10} L${n2(960 + 56 * K)} ${n2(Y - H * K + 8)}`, clamp((t - u) / .8), 8))
+    + LAB(hiTrace514(`M960 ${n2(Y - (H - 6) * K)} Q${n2(960 - 36 * K)} ${n2(Y - (H + 60) * K)} ${n2(960 - 90 * K)} ${n2(Y - (H + 120) * K)} M960 ${n2(Y - (H - 6) * K)} Q${n2(960 + 36 * K)} ${n2(Y - (H + 60) * K)} ${n2(960 + 90 * K)} ${n2(Y - (H + 120) * K)}`, clamp((t - l) / .6), 8))
+    + chip(t, u, 1420, 640, "UP THE STALK", 46, "#fff", "#1F5F95") + leadA(t, u, 1230, 640, 1030, 640)
     + chip(t, l, 450, 290, "INTO THE LEAVES", 46, "#fff", "#1F7A3A") + leadA(t, l, 670, 290, 850, 290); }
 const SH_ZOOM = () => [
   /* 14 INSERT (the zoom opens on a full-frame insert): the clue: LEFT WITHOUT WATER (drooping) | WATERED */

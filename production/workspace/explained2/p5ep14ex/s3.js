@@ -22,23 +22,25 @@ function shotSplitCel(t) { return softGround("#1E2A4A", "#2E3E66", 311) + tableT
 // 32: the leaves close (a pale ground): red veins on the left, blue on the right, each side red-traced; NO PURPLE
 function shotLeaves(t) { const k = 2.6, y0 = 2206, r = MK("sredt") - .1, b = MK("sbluet") - .1;
   return softGround("#F2F6EE", "#FFFFFF", 321) + TF(960, y0, k, celery514(t, { split: 1, cols: ["red", "blue"], dx: 120, h: 560 }))
-    + LAB(redTrace("M760 120 A170 210 0 1 0 760 540 A170 210 0 1 0 760 120Z", clamp((t - r) / .7), 9)) + LAB(redTrace("M1160 120 A170 210 0 1 1 1160 540 A170 210 0 1 1 1160 120Z", clamp((t - b) / .7), 9))
+    + LAB(hiTrace514("M760 120 A170 210 0 1 0 760 540 A170 210 0 1 0 760 120Z", clamp((t - r) / .7), 9)) + LAB(hiTrace514("M1160 120 A170 210 0 1 1 1160 540 A170 210 0 1 1 1160 120Z", clamp((t - b) / .7), 9))
     + chip(t, r, 300, 600, "RED TUBES", 46, "#fff", DYE514.red) + chip(t, b, 1620, 640, "BLUE TUBES", 46, "#fff", DYE514.blue)
     + chip(t, MK("snop") - .1, 960, 930, "NO PURPLE", 58, P.sun); }
 // 33 CU: Basil (his talking painting on his line), the split stalk small beside him (a teal ground)
 function shotBasilMix(t) { return softGround("#0F5A6A", "#1E7A86", 331) + tableTop(1000, "#7E6040") + TF(1420, 1002, .72, splitCel(t, {}))
   + stageCast("basil", 660, 1430, 1170, t, { look: 2, poses: [[0, "thinking"], [LA("s103") - .15, "sit"], [LB("s103") + .1, "arms_crossed"]] }) + say("s103", 1060, 200, t, { maxW: 560 })
   + chip(t, LB("s103") - .4, 1420, 1040, "EACH TUBE: ITS OWN COLOUR", 34, "#fff", "#1F5F95"); }
+// the oil label (quality pass: the oil layer that stops the water evaporating, so only what the shoot takes in is measured)
+const oilLab514 = (t, a) => t < a ? "" : LAB(OP(clamp((t - a) / .3), `<path d="M900 520 L700 ${962 - 20 - 360 - 8} M940 520 L1124 ${962 - 20 - 360 - 8}" stroke="${P.ink}" stroke-width="5"/>`)) + chip(t, a, 920, 470, "OIL LAYER: STOPS EVAPORATION", 30, "#fff", "#8A6A10");
 // 34: the fair test (a pale lilac ground): FEW LEAVES | MANY LEAVES, each shoot in a jar of 100 ML; the variable chips at the top
 function shotFair(t) { const f = MK("sfair") - .1;
-  return softGround("#ECE6F8", "#FFFFFF", 341) + tableTop(960, "#B9A3D6") + TF(580, 962, 1, jarShoot514(t, { n: 2, ml: 100 })) + TF(1220, 962, 1, jarShoot514(t, { n: 8, ml: 100, ph: 1 }))
-    + chip(t, f, 960, 110, "CHANGED: THE NUMBER OF LEAVES", 40, "#fff", "#C2410C") + chip(t, f + .9, 960, 190, "MEASURED: THE WATER TAKEN IN", 40, "#fff", "#2F6FA8") + chip(t, f + 1.8, 960, 270, "KEPT THE SAME: 100 ML, PLACE, TIME", 34, "#fff", "#5E6A78")
+  return softGround("#ECE6F8", "#FFFFFF", 341) + tableTop(960, "#B9A3D6") + TF(580, 962, 1, jarShoot514(t, { n: 2, ml: 100, oil: 1 })) + TF(1220, 962, 1, jarShoot514(t, { n: 8, ml: 100, ph: 1, oil: 1 })) + oilLab514(t, MK("sfair") + 2.6)
+    + chip(t, f, 960, 110, "CHANGED: THE NUMBER OF LEAVES", 40, "#fff", "#C2410C") + chip(t, f + .9, 960, 190, "MEASURED: THE WATER TAKEN IN", 40, "#fff", "#2F6FA8") + chip(t, f + 1.8, 960, 270, "KEPT THE SAME: KIND OF SHOOT, 100 ML, PLACE, TIME", 32, "#fff", "#5E6A78")
     + chip(t, MK("sfew") - .1, 580, 1020, "FEW LEAVES", 44, P.sun) + chip(t, MK("smany") - .1, 1220, 1020, "MANY LEAVES", 44, P.sun); }
 // 35: the jars close after one day (a warm ground): the water levels red-traced from the 100 ML line: 18 ML | 42 ML TAKEN IN
 function shotJars(t) { const a = LA("s105") - .2, u = eio(clamp((t - a) / 1.6)), A = MK("s18") - .2, B = MK("s42") - .2;
-  return softGround("#1E3A5A", "#2E5478", 351) + tableTop(1040, "#6A4A2E") + TF(600, 1042, 1.1, jarShoot514(t, { n: 2, ml: 100 - 18 * u, from: 1, trace: clamp((t - A) / .6) }))
-    + TF(1180, 1042, 1.1, jarShoot514(t, { n: 8, ml: 100 - 42 * u, from: 1, trace: clamp((t - B) / .6), ph: 1 }))
-    + chip(t, A + .2, 300, 600, "18 ML", 56, "#fff", DYE514.red) + chip(t, B + .2, 1620, 700, "42 ML", 56, "#fff", DYE514.red) + chip(t, a, 960, 120, "IN ONE DAY: WATER TAKEN IN", 40, "#fff", "#2F5F88"); }
+  return softGround("#1E3A5A", "#2E5478", 351) + tableTop(1040, "#6A4A2E") + TF(600, 1042, 1.1, jarShoot514(t, { n: 2, ml: 100 - 18 * u, from: 1, oil: 1, trace: clamp((t - A) / .6) }))
+    + TF(1180, 1042, 1.1, jarShoot514(t, { n: 8, ml: 100 - 42 * u, from: 1, oil: 1, trace: clamp((t - B) / .6), ph: 1 }))
+    + chip(t, A + .2, 300, 600, "18 ML", 56, "#fff", "#1F5F95") + chip(t, B + .2, 1620, 700, "42 ML", 56, "#fff", "#1F5F95") + chip(t, a, 960, 120, "IN ONE DAY: WATER TAKEN IN", 40, "#fff", "#2F5F88"); }
 // 36: three runs in a table (a mint ground), the AVERAGE row appearing; MORE RELIABLE (AVERAGE and RELIABLE pop low)
 function shotTable(t) { const r0 = MK("srep") - .1, rows = t < r0 ? 0 : Math.min(3, 1 + Math.floor((t - r0) / .5)), a = clamp((t - MK("kwavg") + .2) / .5);
   return softGround("#DFF5EA", "#FFFFFF", 361) + TF(510, 280, 1, runTable514(t, { rows, avg: a })) + chip(t, r0, 960, 140, "REPEAT THE EXPERIMENT: 3 RUNS", 40, "#fff", "#1F5F95")

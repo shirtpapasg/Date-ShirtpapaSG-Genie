@@ -43,7 +43,7 @@ function parkWide(t, o = {}) { let s = parkW() + parkTree(t, o);
 // foot and Momo's party ribbon bow just above it; Momo big beside the trunk; WHY DOES A RINGED BRANCH / GROW BIGGER FRUIT? (TWIRL!)
 const OS15 = 1000, OT = { x: 600, k: 1.7 };
 function openFirst(t) { return stageBG("park55", [760, 640], 1.8, [960, 520], { blur: 6 }) + `<rect width="1920" height="1080" fill="#FFF6E8" opacity=".12"/>` + grassStrip(OS15)
-    + TF(OT.x, OS15 + 6, OT.k, youngTree515(t, { ring: 1, bow: clamp((t + .3) / .9), ph: .4 }))
+    + TF(OT.x, OS15 + 6, OT.k, youngTree515(t, { ring: 1, bow: clamp((t + .3) / .9), ph: .4, fruits: [[-170, 150, 70], [-95, 190, 60]] }))   /* quality pass: the fruit the title promises */
     + stageCast("momo", 1090, OS15 + 8, 560, t, { flip: true, look: -2, poses: [[0, "pointing"], [LA("o001") - .15, "sit"], [LB("o001") + .15, "cheer"]] }); }
 const hookBig = (t) => slamV2("WHY DOES A RINGED BRANCH", 112, 74, "#fff", clamp((t + .25) / .3), 1010) + slamV2("GROW BIGGER FRUIT?", 222, 88, P.sun, clamp((t + .15) / .3), 1010);
 const hookWords = () => T(1000, 80, "WHY DOES A RINGED BRANCH GROW BIGGER FRUIT?", 44, P.sun, { ls: 2, x: `stroke="${P.ink}" stroke-width="12" stroke-linejoin="round" paint-order="stroke"` });
@@ -78,9 +78,13 @@ const QTXT = "What happens to the roots?";
 // 6 INSERT: a young tree (a lilac ground, a lawn strip): an adult's gloved hands by the thin pale ring of bare wood near the foot of the trunk;
 // the ring red-traced; A THIN RING OF BARK, REMOVED
 const RT6 = { x: 900, y: 990, k: 1.05 };
+// quality pass: the adult's arms reach in from the bottom corners; the left hand peels a strip of bark off the ring, then both hands rest
+// with a small sway (local units of the gloves at scale .8; the gloves' origin is just above the ring)
+function peelOf515(t) { const p = clamp((t - LA("l102") - .1) / 1.7), e = p * p * (3 - 2 * p), sw = Math.sin(t * 1.9);
+  return { peel: e, L: [-60 * e + 4 * sw, 18 * e + 3 * Math.sin(t * 2.3), -6 * e], R: [3 * Math.sin(t * 1.6 + 1), 2 * sw, 0], arms: [[-560, 760], [620, 760]] }; }
 function shotRing(t) { const a = MK("lring") - .2, ry = RT6.y + RT6.k * RING515.y, w = RT6.k * 32;
   return softGround("#E9E0FA", "#FFFFFF", 33) + grassStrip(985, "#7CC45E") + TF(RT6.x, RT6.y, RT6.k, youngTree515(t, { ring: 1, ph: .2 }))
-    + TF(RT6.x, ry - 10, .8, gloves515(t))
+    + TF(RT6.x, ry - 10, .8, gloves515(t, peelOf515(t)))   /* quality pass: arms from the frame edge, peeling a strip of bark */
     + LAB(redTrace(`M${n2(RT6.x - w - 14)} ${n2(ry - 20)} h${n2(2 * w + 28)} v${n2(RT6.k * RING515.h + 34)} h${n2(-2 * w - 28)}Z`, clamp((t - a) / .7), 9))
     + chipA(t, a + .2, 1500, 700, "A THIN RING OF BARK, REMOVED", 40, P.sun) + leadA(t, a + .2, 1230, 700, RT6.x + 40, ry - 16)
     + chipA(t, MK("ltrunk") - .1, 1430, 880, "NEAR THE BOTTOM OF THE TRUNK", 34, "#fff", "#5A361C"); }

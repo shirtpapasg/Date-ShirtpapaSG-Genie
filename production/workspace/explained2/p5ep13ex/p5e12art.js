@@ -40,7 +40,14 @@ window.XDEFSE4C = ((prev) => () => (prev ? prev() : "")
 const INK512 = "#2B2147", FAM512 = "Atkinson Hyperlegible";
 const h512 = (i, s = 1) => hash(i, s);
 const LAB512 = (s) => `<g data-lab="1">${s}</g>`;
-const sunDisc512 = (x, y, r = 90) => `<circle cx="${x}" cy="${y}" r="${r * 2.4}" fill="url(#e512Sun)"/><circle cx="${x}" cy="${y}" r="${r}" fill="#FFE45A" stroke="#F2A81D" stroke-width="8"/><circle cx="${x - r * .3}" cy="${y - r * .3}" r="${r * .28}" fill="#FFF6B8"/>`;
+/* quality pass (12 Dec 2026, audit K3: "a flat yellow disc with a glow"): the Sun glows and has a surface: a pulsing glow, soft rays turning
+   slowly, a hot white-yellow middle darkening to orange at the limb, and a granulated surface (soft cells drifting slowly); never a face */
+const sunDisc512 = (x, y, r = 90) => { const t = window._T || 0, id = `sn512_${Math.round(x)}_${Math.round(y)}`, g = 1 + .05 * Math.sin(t * 2.2);
+  let rays = ""; for (let i = 0; i < 14; i++) { const a = (i / 14) * Math.PI * 2 + t * .12, L = r * (1.55 + .25 * Math.sin(t * 1.7 + i * 1.3)), w = .13; rays += `<path d="M${n2(x + Math.cos(a - w) * r * 1.02)} ${n2(y + Math.sin(a - w) * r * 1.02)} L${n2(x + Math.cos(a) * L)} ${n2(y + Math.sin(a) * L)} L${n2(x + Math.cos(a + w) * r * 1.02)} ${n2(y + Math.sin(a + w) * r * 1.02)}Z" fill="#FFE27A"/>`; }
+  let cells = ""; for (let i = 0; i < 16; i++) { const a = i * 2.39996 + t * .05, d = r * Math.sqrt((i + .5) / 16) * .92, cx = x + Math.cos(a) * d, cy = y + Math.sin(a) * d; cells += `<circle cx="${n2(cx)}" cy="${n2(cy)}" r="${n2(r * (.16 + .05 * Math.sin(t * 1.3 + i)))}" fill="${i % 3 ? "#FFB52E" : "#FFF3B0"}" opacity="${n2(.32 + .1 * Math.sin(t * .9 + i * 2))}"/>`; }
+  return `<defs><radialGradient id="sunTex512" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFFBE0"/><stop offset=".55" stop-color="#FFE04A"/><stop offset=".86" stop-color="#FFB72E"/><stop offset="1" stop-color="#F08A1C"/></radialGradient><clipPath id="${id}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath></defs>`
+    + `<circle cx="${x}" cy="${y}" r="${n2(r * 2.4 * g)}" fill="url(#e512Sun)"/><g opacity=".45">${rays}</g><circle cx="${x}" cy="${y}" r="${n2(r * 1.08)}" fill="#FFD84A" opacity=".55"/>`
+    + `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#sunTex512)"/><g clip-path="url(#${id})">${cells}</g><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#F29A1D" stroke-width="${n2(Math.max(2, r * .04))}" opacity=".7"/>`; };
 
 /* ================================================================ the clean-water catcher (AB 2.8) ================================================================ */
 const WY512 = (x) => -262 + 50 * Math.pow(Math.max(0, 1 - Math.abs(x) / 372), 1.4);   // the wrap sags to its dip (x 0, y -212) right above the cup

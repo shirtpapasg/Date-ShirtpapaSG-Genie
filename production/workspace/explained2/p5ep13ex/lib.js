@@ -227,6 +227,29 @@ const NEWPOSE_FALLBACK = { basil: { deadpan: "sit", shocked: "surprised", laugh:
 const NEWPOSES = Object.fromEntries(Object.entries(NEWPOSE_FALLBACK).map(([w, m]) => [w, Object.keys(m)]));
 function resolvePose(who, p) { if (!p) return p; const [a, b] = p.split("/"); if (SPR[`${who}_${a}`] || a === "sit" || a === "back") return a; return b || (NEWPOSE_FALLBACK[who] || {})[a] || a; }
 const isLaughStandIn = (who, p) => !!p && p.split("/")[0] === "laugh" && !SPR[`${who}_laugh`];
+/* Quality pass (12 Dec 2026, audit K1/K2: "buddies sit frozen apart from breathing"; "Um..." lines spoken with a grin). Every buddy now:
+   - leans towards whoever is talking (another buddy drawn earlier in the frame, else the middle of the frame for Heart and the others),
+   - shifts its weight now and then (a slow lean, sometimes a tiny hop), and rocks shyly in the oops pose,
+   - blinks on the pose paintings too (LIDS: each painting's two eyes, measured on the painting; the lid in the fur colour round the eye),
+   - on Pip's "Um..." sentences the talking painting turns unsure: a tilt, raised worried brows and a sweat drop (UNSURE). */
+const LIDS = {"pip_oops":[[330,222,29,24,"#A5AEBA"],[449,211,19,24,"#979FB1"]],"pip_thinking":[[333,224,30,22,"#9CA9B7"],[449,209,19,22,"#95A2B1"]],"pip_pointing":[[306,224,24,24,"#B4B5BE"],[427,212,15,20,"#B1B4BE"]],"pip_arms_crossed":[[333,224,30,22,"#99A7B5"],[450,210,20,23,"#8F9EAE"]],"pip_surprised":[[314,220,31,33,"#B8BAC6"],[428,207,17,25,"#A8ADBC"]],"pip_waving":[[262,221,23,24,"#ABB3BF"],[387,210,15,20,"#A3ACBB"]],"basil_oops":[[297,114,35,29,"#84ABA3"],[467,100,20,30,"#84A8A2"]],"basil_thinking":[[295,114,37,29,"#80A7A0"],[466,98,17,28,"#82A9A5"]],"basil_pointing":[[295,120,37,30,"#7DA59D"],[467,103,18,31,"#7DA49D"]],"basil_arms_crossed":[[294,121,39,29,"#7FA79F"],[467,103,18,31,"#83ABA5"]],"basil_surprised":[[296,119,36,31,"#7EA69E"],[467,100,18,30,"#7EA59E"]],"basil_cheer":[[296,112,39,28,"#81A8A1"],[466,92,17,32,"#82ABA3"]],"basil_waving":[[295,110,38,30,"#81AAA1"],[467,92,18,32,"#83AAA2"]],"basil_worried":[[296,111,36,29,"#7FA6A0"],[466,91,17,29,"#80A8A5"]],"momo_oops":[[249,193,27,28,"#EC6D49"],[370,180,25,25,"#E86B48"]],"momo_thinking":[[225,196,28,26,"#EC6C48"],[345,180,28,25,"#EC6A46"]],"momo_pointing":[[226,200,29,25,"#E65C37"],[346,182,29,27,"#E75C37"]],"momo_arms_crossed":[[222,175,28,28,"#F97254"],[344,181,31,29,"#F97252"]],"momo_surprised":[[226,198,29,27,"#EB6540"],[345,181,28,26,"#EB6540"]],"momo_cheer":[[226,195,29,25,"#E56947"],[345,179,28,26,"#EA5F3B"]],"momo_waving":[[225,196,28,26,"#F0704D"],[345,178,28,27,"#EF6F4B"]]};
+function idleOf(who, x, h, t, pose, o) { if (o.still || o.run) return [0, 0]; const ph = { pip: .9, basil: 0, momo: 1.9 }[who] || 0, idx = { pip: 0, basil: 1, momo: 2 }[who] || 0; let r = 0, lift = 0;
+  if (!speaking(who, t)) { let L = null; for (const id of TL.order) { const c = TL.lines[id]; if (c.who !== who && c.who !== "chant" && t >= c.t - .1 && t < c.end + .5) { L = c; break; } }
+    if (L) { const BP = window._BP || {}, sp = BP[L.who], tx = sp && !sp.peek && L.who !== who ? sp.x : null, d = tx === null || Math.abs(tx - x) < 60 ? 0 : tx > x ? 1 : -1;   /* lean only toward a buddy on screen (never toward Heart off screen: the trio stand close) */
+      r += 2.4 * d * ss(L.t - .1, L.t + .35, t) * (1 - ss(L.end + .1, L.end + .5, t)); } }
+  const per = 5.2 + .8 * idx, k = Math.floor((t + ph * 2) / per), tb = k * per - ph * 2 + hash(k, 7 + idx) * 1.8, u = (t - tb) / 1.5;
+  if (u > 0 && u < 1) { const w = Math.pow(Math.sin(Math.PI * u), 2); r += 1.7 * w * (hash(k, 9 + idx) > .5 ? 1 : -1); if (hash(k, 13 + idx) > .62) lift -= 7 * (h / 380) * Math.sin(Math.PI * clamp(u * 2.2)); }
+  if (pose === "oops" && !speaking(who, t)) r += 2.4 * Math.sin(2 * Math.PI * (t + ph) / 1.5);
+  return [r, lift]; }
+function lidsOf(name, who, t, o) { const E = LIDS[name]; if (!E || o.still || !(o.eyes === "shut" || blinkAt(who, t))) return ""; const ink = who === "basil" ? "#20343A" : who === "momo" ? "#3A1F1A" : "#3C4352";
+  return E.map(([x, y, rx, ry, c]) => `<ellipse cx="${x}" cy="${y}" rx="${rx + 5}" ry="${ry + 5}" fill="${c}"/><path d="M${x - rx - 2} ${n2(y + ry * .1)} Q${x} ${n2(y + ry * .75)} ${x + rx + 2} ${n2(y + ry * .1)}" stroke="${ink}" stroke-width="6" fill="none" stroke-linecap="round"/>`).join(""); }
+// the unsure stretch of a line: from the "Um..." word to the end of its sentence (0..1, eased)
+function unsureOf(who, t) { const L = speaking(who, t); if (!L || !L.words || !/\bUm\b/.test(L.text || "")) return 0; const W = L.words; let i = W.findIndex((w) => /^Um/.test(w.w)); if (i < 0) return 0;
+  let j = i; while (j < W.length - 1 && !(/[.!?]$/.test(W[j].w) && !/\.\.\.$/.test(W[j].w))) j++; const a = W[i].a - .15, b = W[j].b + .25; return ss(a, a + .2, t) * (1 - ss(b, b + .25, t)); }
+const UNSURE = { pip: { drop: [705, 175], brows: [[450, 206, 514, 186], [646, 194, 584, 178]], ink: "#4A5060" }, momo: { drop: [665, 160], brows: [[365, 150, 420, 140], [545, 148, 490, 140]], ink: "#5A2A20" }, basil: { drop: [615, 110], brows: [], ink: "#20343A" } };
+function unsureFX(name, who, t, u) { const U = UNSURE[who]; if (!U || u < .02 || !name.includes("_sit_")) return ""; const bob = 4 * Math.sin(t * 5);
+  return `<g opacity="${n2(u)}">` + U.brows.map(([x0, y0, x1, y1]) => `<path d="M${x0} ${y0} L${x1} ${y1}" stroke="${U.ink}" stroke-width="7" stroke-linecap="round"/>`).join("")
+    + `<g transform="translate(${U.drop[0]} ${n2(U.drop[1] + bob)})"><path d="M0 -34 Q20 -4 20 10 A20 20 0 0 1 -20 10 Q-20 -4 0 -34Z" fill="#BFE6FF" stroke="#4A88B8" stroke-width="5"/><ellipse cx="-6" cy="6" rx="5" ry="8" fill="#fff" opacity=".85"/></g></g>`; }
 function buddy0(who, x, y, h, t, o = {}) { h *= SIZE_K[who] || 1;
   if (location.search.includes("hide=" + who)) return "";   // thumbnails only
   let pose = o.pose || "sit", tsw = -99; const PS = (o.poses || []).slice().sort((a, b) => a[0] - b[0]);   // EP15: poses in time order
@@ -270,6 +293,8 @@ function buddy0(who, x, y, h, t, o = {}) { h *= SIZE_K[who] || 1;
   let twk = 1; for (const tw0 of o.twirl || []) { const u = clamp((t - tw0) / .7); if (u > 0 && u < 1) { twk = Math.cos(2 * Math.PI * eio(u)); lift -= 18 * Math.sin(Math.PI * u) * (h / 380); } }   // a little twirl (EP14 Momo, "I have my colours now!")
   if (nodH) { lift -= nodH * h * .05; rot += 3 * nodH * (o.flip ? -1 : 1); sy *= 1 + .03 * nodH; }
   rot += o.look || 0;
+  { const [ir, il] = idleOf(who, x, h, t, pose, o); rot += ir; lift += il * (o.k || 1); }   /* quality pass K1 */
+  const uns = o.still ? 0 : unsureOf(who, t); if (uns) rot -= 3.2 * uns * (1 + .25 * Math.sin(t * 3.1));   /* K2: an unsure tilt */
   let name;
   /* teacher, 25 Nov 2026 ("The pet buddies should look towards the magnet during this close up demonstration"): o.watch = the screen x of the
      object (ported from EP23's lib.js). With the watching paintings (spr <who>_watch_closed) they replace the sitting pose while the buddy
@@ -304,7 +329,7 @@ function buddy0(who, x, y, h, t, o = {}) { h *= SIZE_K[who] || 1;
   if (o.tag !== false || o.peek) (window._BP = window._BP || {})[who] = { x, y, h: h * k, flip: !!o.flip, peek: !!o.peek };
   if (o.aura && !TRIAL) { const R = h * .62 * Math.min(1, k), cx = x + DISC_DX[who] * h * fl; out += `<circle cx="${n2(cx)}" cy="${n2(y - h * .46)}" r="${n2(R)}" fill="${AURA[who]}" opacity="${o.auraO || .9}"/><circle cx="${n2(cx)}" cy="${n2(y - h * .46)}" r="${n2(R)}" fill="url(#gSpot)"/>`; }
   if (o.shadow !== false) out += `<ellipse cx="${n2(x)}" cy="${n2(y - h * .01)}" rx="${n2(h * .36 * sx * k * (1 + lift / 400))}" ry="${n2(h * .06 * k)}" fill="${P.ink}" opacity="${n2(.3 * (1 + lift / 200))}" filter="url(#b4)"/>`;
-  out += `<g transform="translate(${n2(x)} ${n2(y + lift)}) rotate(${n2(rot)}) scale(${n2(s0 * sx * twk * fl * 1000) / 1000} ${n2(s0 * sy * 1000) / 1000}) translate(${-S.ax} ${-S.ay})" ${o.rim === false ? "" : `filter="url(#${o.rim || "rimB"})"`}><use href="#s_${name}"/>${o.items === false ? "" : itemsOf(who, name, fl, o)}${o.held ? o.held(name, t) : ""}</g>`;   /* P4 EP20: o.held(name, t) draws a prop held in the paws, in the painting's own pixels (it moves with the breathing, the pose pops and the hops) */
+  out += `<g transform="translate(${n2(x)} ${n2(y + lift)}) rotate(${n2(rot)}) scale(${n2(s0 * sx * twk * fl * 1000) / 1000} ${n2(s0 * sy * 1000) / 1000}) translate(${-S.ax} ${-S.ay})" ${o.rim === false ? "" : `filter="url(#${o.rim || "rimB"})"`}><use href="#s_${name}"/>${o.items === false ? "" : itemsOf(who, name, fl, o)}${o.held ? o.held(name, t) : ""}${lidsOf(name, who, t, o)}${unsureFX(name, who, t, uns)}</g>`;   /* P4 EP20: o.held(name, t) draws a prop held in the paws, in the painting's own pixels (it moves with the breathing, the pose pops and the hops) */
   if (o.tag !== false && !o.notag) { const sp = speaking(who, t), tI = o.tagIn !== undefined ? o.tagIn : o.in, a = (tI !== undefined ? spring(t, tI + .15, .4) * (1 - ss(tI + 2.4, tI + 2.7, t)) : 0), b = sp ? spring(t, sp.t - .04, .35) : 0, kt = Math.max(a, b) * Math.min(1, k);
     if (kt > .03) { const size = clamp(h * .115, 26, 40); out += TF(x, Math.min(y + 4, 1080 - size * .95), kt, nameTag(who, size)); } }
   return out + fx;
