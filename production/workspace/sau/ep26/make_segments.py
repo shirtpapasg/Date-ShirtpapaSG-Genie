@@ -12,9 +12,9 @@ H = os.path.dirname(os.path.abspath(__file__))
 
 SEG = [
   # ---- 0:00 COLD OPEN (silent): an HDB corridor, late afternoon; the pupil waters a potted plant; water trickles into the flowerpot plate; a faint bzzz
-  {"id": "c0", "scene": "coldOpen", "silent": 4.0, "sfx": [["hum@-16", 0.0], ["rumble@-20", 0.2], ["drip@-6", 1.0], ["drip@-8", 1.6], ["ep09_buzz@-14", 2.3], ["whoosh@-10", 3.1]]},
-  {"id": "hook", "scene": "coldOpen", "text": "Bzzz! That little bit of water in the flowerpot plate can become a mosquito nursery! And the mosquito that grows there can find you by your breath. So how do we stop it?",
-   "sfx": [["ep09_buzz@-10", 0.0], ["drip", "water"], ["sparkle@-6", "nursery"], ["breath@-8", "breath"], ["ping", "stop"]]},
+  {"id": "c0", "scene": "coldOpen", "silent": 4.0, "hold": 0.6, "sfx": [["hum@-16", 0.0], ["rumble@-20", 0.2], ["drip@-6", 1.0], ["drip@-8", 1.6], ["ep09_buzz@-14", 2.3], ["whoosh@-10", 3.1], ["ep09_buzz@-6", 3.3]]},
+  {"id": "hook", "scene": "coldOpen", "text": "That little bit of water in the flowerpot plate can become a mosquito nursery! And the mosquito that grows there can find you by your breath. So how do we stop it?",
+   "sfx": [["drip", "water"], ["sparkle@-6", "nursery"], ["breath@-8", "breath"], ["ping", "stop"]]},
   {"id": "basil1", "scene": "coldOpen", "who": "basil", "text": "Easy! Mosquitoes only come out at night. In the daytime, I'm safe!", "sfx": [["jiggle@-6", 0.2], ["whoosh@-8", "daytime"]]},
   # ---- LAST TIME'S ANSWER (EP25's Think-about-it), Basil's idea fixed first
   {"id": "answer", "scene": "answer", "text": "Not quite, Basil! The Aedes mosquito, which can spread a disease called dengue, bites mostly in the daytime. And last time's question: how can a mosquito find you, even in the dark? You breathe out a gas called carbon dioxide, and a mosquito senses it from more than nine metres away. Closer up, it smells your skin, and feels your warmth.",

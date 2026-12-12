@@ -331,4 +331,6 @@ function cGantry(p, w = 1300) { const g = nG(p); [-1, 1].forEach(s => el("rect",
 // a small family car, side view facing right, about 460 long, wheels on y = 0
 function cCar(p, col = "#3a86ff") { const g = nG(p); el("path", xA({d: "M-230 -40 Q-232 -110 -170 -116 L-110 -120 L-60 -190 H90 L160 -120 L210 -112 Q236 -100 232 -40 Z", fill: col, "stroke-width": 7}), g);
   el("path", xA({d: "M-46 -176 H24 V-122 H-90 Z M40 -176 H84 L136 -122 H40 Z", fill: "#bde0fe", "stroke-width": 5}), g);
+  el("ellipse", {cx: 262, cy: -84, rx: 46, ry: 22, fill: "#fff3b0", opacity: .55, filter: "url(#blur)"}, g); el("path", xA({d: "M214 -98 Q232 -96 233 -80 L214 -76 Z", fill: "#fff3b0", "stroke-width": 4}), g);
+  el("rect", xA({x: -233, y: -100, width: 16, height: 26, rx: 5, fill: "#ff4d4d", "stroke-width": 4}), g);
   g.wh = [-140, 140].map(x => { const w = nG(g, {transform: `translate(${x} -40)`}); el("circle", xA({r: 46, fill: "#212529", "stroke-width": 5}), w); el("circle", {r: 18, fill: "#adb5bd"}, w); el("line", {x1: -18, y1: 0, x2: 18, y2: 0, stroke: INK, "stroke-width": 4}, w); return w; }); return g; }

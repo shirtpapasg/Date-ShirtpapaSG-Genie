@@ -85,9 +85,9 @@ S.povEgg = (() => { const s = scene("povEgg", "#c9764a", "#d98a5f"), st = xWhole
   s.ins = nG(st); el("circle", xA({r: 210, fill: "#fffaf0", "stroke-width": 8}), s.ins); s.ip = q9Pot(s.ins); tf(s.ip, "translate(0 80) scale(.55)"); s.dot = el("circle", {cx: -66, cy: 74, r: 14, fill: xYou, stroke: INK, "stroke-width": 4}, s.ins);
   xT(s.ins, 0, 170, "a flowerpot plate", 34, INK, {class: ""}); s.card = povCard(st, "About 100 eggs at a time (NEA)"); s.tag = pTag(st);
   s.run = t => { const a = (w, f) => xW("j1", w, f), t0 = SC.povEgg.t0, t1 = SC.povEgg.t1; s.wall.lev(700, t); tf(s.wall.caus, `translate(${40 * Math.sin(t * 1.3)} ${8 * Math.sin(t * 2)})`);
-    eCam(s.cam, t, [[t0, 810, 560, 1.35], [t1, 1010, 520, 1.05]]); popAt(s.yl, 810, 520, t, t0 + .4); popAt(s.wl, 1160, 790, t, a("water", .8));
+    eCam(s.cam, t, [[t0, 810, 560, 1.35], [t1, 1010, 520, 1.05]]); popAt(s.yl, 810, 520, t, t0 + .4); popAt(s.wl, 1380, 800, t, a("water", .8));
     popAt(s.ins, 1420, 300, t, a("flowerpot", .6), .85); op(s.ins, on(t, a("flowerpot", .6), t1 + .3, .2)); op(s.dot, .5 + .5 * Math.sin(t * 6));
-    showCard(s.card, t, a("above", .85) + .2, t1 + .5, 880); popAt(s.tag, 810, 70, t, t0 - .2); };
+    showCard(s.card, t, a("above", .85) + .2, t1 + .5, 700); popAt(s.tag, 810, 70, t, t0 - .2); };
   return s; })();
 
 /* ======================================================================================================================
@@ -117,7 +117,7 @@ S.povHatch = (() => { const s = scene("povHatch", "#bdf3ff", "#1b8aa6"), st = xW
     tf(s.L, `translate(${lerp(810, 760, ke)} ${lerp(560, 200, ke) + dv}) scale(${ke * sc / 3})`); op(s.L, ramp(t, th, th + .2)); s.L.run(t * 6);
     set(s.halo, "cx", lerp(810, 820, ke)); set(s.halo, "cy", lerp(560, 300, ke) + dv); op(s.halo, .35 * ramp(t, th, th + .4));
     popAt(s.lw, 1220, 640, t, a("wriggler", .55)); op(s.lw, ramp(t, a("wriggler", .55) - .05, a("wriggler", .55) + .1) * (1 - ramp(t, tg - .3, tg)));
-    popAt(s.tag0, 810, 70, t, t0 - .2); op(s.tag0, t < tl - .2 ? 1 : 0); popAt(s.tag, 810, 70, t, tl - .2); };
+    popAt(s.tag0, 810, 70, t, t0 - .2); op(s.tag0, t < th - .1 ? 1 : 0); popAt(s.tag, 810, 70, t, th - .1); };
   return s; })();
 
 /* ======================================================================================================================
@@ -125,15 +125,15 @@ S.povHatch = (() => { const s = scene("povHatch", "#bdf3ff", "#1b8aa6"), st = xW
    into a comma shape resting at the surface: "You: a pupa" -> "You don't eat": you just float -> on "change" the light above brightens. */
 S.povPupa = (() => { const s = scene("povPupa", "#bdf3ff", "#1b8aa6"), st = xWhole(s);
   s.cam = nG(st); s.u = pUnder(s.cam); s.halo = el("circle", {r: 190, fill: xYou, opacity: .3, filter: "url(#blur)"}, s.cam); s.L = q9Larva(s.cam, 3.7); s.P = q9Pupa(s.cam, 2.6);
-  s.days = nG(st); el("rect", xA({x: -250, y: -70, width: 500, height: 140, rx: 40, fill: "#fff", "stroke-width": 7}), s.days); s.dd = [0, 1, 2, 3].map(i => el("circle", {cx: -150 + i * 80, cy: -8, r: 26, fill: "#fff", stroke: INK, "stroke-width": 5}, s.days)); xT(s.days, 160, 6, "days", 46, INK, {class: ""});
+  s.days = nG(st); el("rect", xA({x: -290, y: -70, width: 580, height: 140, rx: 40, fill: "#fff", "stroke-width": 7}), s.days); s.dd = [0, 1, 2, 3].map(i => el("circle", {cx: -210 + i * 75, cy: -8, r: 26, fill: "#fff", stroke: INK, "stroke-width": 5}, s.days)); xT(s.days, 170, 6, "days", 46, INK, {class: ""});
   s.noeat = povCard(st, "A pupa doesn't eat"); s.bright = el("rect", {x: -700, y: -900, width: 3300, height: 1300, fill: "#fff", opacity: 0, filter: "url(#blur)"}, s.cam);
   s.tag = pTag(st, "You: a larva"); s.tag2 = pTag(st, "You: a pupa");
   s.run = t => { const a = (w, f) => xW("j5", w, f), t0 = SC.povPupa.t0, t1 = SC.povPupa.t1, tp = a("pupa", .4) - .3; s.u.run(t);
     eCam(s.cam, t, [[t0, 810, 480, 1], [tp, 810, 400, 1.15], [t1, 800, 380, 1.28]]);
-    popAt(s.days, 1420, 820, t, t0 + .1, .9); const td = a("about", .1); s.dd.forEach((c, i) => set(c, "fill", t > td + i * .35 ? "#ffd60a" : "#fff")); op(s.days, 1 - ramp(t, tp + 1, tp + 1.4));
+    popAt(s.days, 1380, 800, t, t0 + .1, .9); const td = a("about", .1); s.dd.forEach((c, i) => set(c, "fill", t > td + i * .35 ? "#ffd60a" : "#fff")); op(s.days, 1 - ramp(t, tp + 1, tp + 1.4));
     const km = ease(ramp(t, tp, tp + .9)); tf(s.L, `translate(760 200) scale(${1 - km})`); s.L.run(t * 6); op(s.L, 1 - km);
     tf(s.P, `translate(810 ${200 + 6 * Math.sin(t * 1.6)}) scale(${2.6 * km}) rotate(${4 * Math.sin(t * 1.1)})`); set(s.halo, "cx", 830); set(s.halo, "cy", 320);
-    showCard(s.noeat, t, a("eat", .5) - .1, a("float", .65) + .8, 880); op(s.bright, .4 * ramp(t, a("change", .9) - .2, a("change", .9) + .8));
+    showCard(s.noeat, t, a("eat", .5) - .1, a("float", .65) + .8, 650); op(s.bright, .4 * ramp(t, a("change", .9) - .2, a("change", .9) + .8));
     popAt(s.tag, 810, 70, t, t0 - .2); op(s.tag, t < tp ? 1 : 0); popAt(s.tag2, 810, 70, t, tp); };
   return s; })();
 
@@ -158,7 +158,7 @@ S.povEmerge = (() => { const s = scene("povEmerge", "#ffe8c2", "#7fd4ff"), st = 
     eCam(s.camA, t, [[t0, 800, 520, 1.2], [t0 + 2, 820, 420, 1], [tf0, 830, 380, 1.05]]);
     popAt(s.ch, 810, 900, t, xHas(j, "two") ? a("two", .1) : 1e9); op(s.ch, xHas(j, "two") ? on(t, a("two", .1), a("climb", .4) + 1) : 0);
     // B: rising out of the plate into the corridor
-    const kr = ease(ramp(t, tf0, tf0 + 2.5)); tf(s.camB, `translate(810 480) scale(${lerp(6, 1.4, kr)}) translate(${-lerp(1040, 1000, kr)} ${-lerp(790, 620, kr)})`); op(s.cor.pot.water, 1);
+    const kr = ease(ramp(t, tf0, tf0 + 2.5)), zB = SHORT ? 1.15 * Math.pow(2.6 / 1.15, 1 - kr) : lerp(6, 1.4, kr); tf(s.camB, `translate(810 480) scale(${zB}) translate(${-lerp(1040, 1000, kr)} ${-lerp(SHORT ? 720 : 790, SHORT ? 660 : 620, kr)})`); op(s.cor.pot.water, 1);
     cYouBackRun(s.you, 810, lerp(700, 560, kr), .9, t);
     const tw = xHas(j, "week") ? a("week", .7) : 1e9; popAt(s.wk, 520, 230, t, tw - .1, .75); popAt(s.loop, 1400, 560, t, tw + .3, .9);
     popAt(s.tag, 810, 70, t, t0 - .2); op(s.tag, u < 1 ? 1 : 0); popAt(s.tag2, 810, 70, t, t0 + 1); op(s.tag2, t > t0 + 1 && t < a("female", .8) - .1 ? 1 : 0); popAt(s.tag3, 810, 70, t, a("female", .8) - .1); };
@@ -180,7 +180,7 @@ S.povNeed = (() => { const s = scene("povNeed", "#ffcf8a", "#ffe8c2"), st = xWho
   s.run = t => { const a = (w, f) => xW("j8", w, f), t0 = SC.povNeed.t0, t1 = SC.povNeed.t1, tb = a("blood", .5) - .3, tl = a("looking", .8) - .2;
     s.H.run((t - t0) * .9 + 2 * ease(ramp(t, tl, t1))); tf(s.H, `translate(810 480) rotate(${-4 * ease(ramp(t, tl, tl + 1))}) translate(-810 -480)`);
     cYouBackRun(s.you, 810, 700, 1, t); s.male.fly(0);
-    popAt(s.ins, 1300, 420, t, a("males", .1) - .1, .9); op(s.ins, on(t, a("males", .1) - .1, tb, .2)); popAt(s.ins2, 1300, 420, t, tb, .9); op(s.ins2, on(t, tb, tl, .2)); s.fem.fly(0);
+    popAt(s.ins, SHORT ? 1060 : 1300, SHORT ? 330 : 420, t, a("males", .1) - .1, SHORT ? 1.02 : .9); op(s.ins, on(t, a("males", .1) - .1, tb, .2)); popAt(s.ins2, SHORT ? 1060 : 1300, SHORT ? 330 : 420, t, tb, SHORT ? 1.02 : .9); op(s.ins2, on(t, tb, tl, .2)); s.fem.fly(0);
     popAt(s.tag, 810, 70, t, t0 - .2); };
   return s; })();
 
@@ -188,13 +188,16 @@ S.povNeed = (() => { const s = scene("povNeed", "#ffcf8a", "#ffe8c2"), st = xWho
    8. povHunt (j9 silent, j10): drifting along the corridor: railings like tree trunks, faint blue curls drifting from an open door -> on
    "carbon dioxide" the curls thicken into a trail, labelled once "carbon dioxide (breathed out)" -> on "Follow it!" you zigzag up it. */
 S.povHunt = (() => { const s = scene("povHunt", "#ffcf8a", "#ffe8c2"), st = xWhole(s);
-  s.cam = nG(st); s.H = pHall(s.cam, SKYC); s.trail = nG(s.cam); s.tp = el("path", {d: "M1900 300 C1500 330 1300 600 1050 520 S 860 470 810 480", fill: "none", stroke: "#4cc9f0", "stroke-width": 90, "stroke-linecap": "round", opacity: .25, filter: "url(#blur)"}, s.trail);
+  s.cam = nG(st); s.H = pHall(s.cam, SKYC); s.man = g19Person(s.cam, {col: "#2a9d8f", h: 300, skin: SKN2, legs: "#264653", face: -1}); s.trail = nG(s.cam); s.tp = el("path", {d: "M1900 300 C1500 330 1300 600 1050 520 S 860 470 810 480", fill: "none", stroke: "#4cc9f0", "stroke-width": 90, "stroke-linecap": "round", opacity: .25, filter: "url(#blur)"}, s.trail);
   s.cur = [0, 1, 2, 3, 4, 5].map(i => { const w = eSwirl(s.cam, "#4cc9f0", 1.1); w.i = i; return w; });
   s.vg = vignette(st, xYou, .4); s.you = cYouBack(st); s.lab = g19Label(st, "carbon dioxide (breathed out)", "#0077b6", 48); s.tag = pTag(st, "You: a female mosquito");
   s.run = t => { const j = "j10", a = (w, f) => xW(j, w, f), t0 = SC.povHunt.t0, t1 = SC.povHunt.t1, tc = xHas(j, "carbon") ? a("carbon", .3) : t0 + 2.5, tf0 = xHas(j, "follow") ? a("follow", .85) - .1 : t1 - 1.5;
     const sp = (t - t0) * .7 + 3 * ease(ramp(t, tf0, t1)); s.H.run(sp); const zz = on(t, tf0, 1e9, .3) * Math.sin((t - tf0) * 5);
     tf(s.cam, `translate(810 480) rotate(${zz * 3}) translate(${-810 + zz * 60} -480)`);
-    const kt = ramp(t, tc - .2, tc + 1); op(s.trail, kt); s.cur.forEach(w => { tf(w, `translate(${1500 - w.i * 120 - 300 * kt * (w.i % 2)} ${330 + w.i * 40 + 30 * Math.sin(t + w.i)}) scale(${1 + kt}) rotate(${170 + w.i * 4})`); w.run(t + w.i * .4, .35 + .65 * kt); });
+    const zp = lerp(4.2, 2.5, ease(ramp(t, t0, t1))), fp = s.H.P(540, 470, zp), kp = 2.05 / zp, br = .5 + .5 * Math.sin(t * 2.2); s.man.go(fp[0], fp[1], {dir: -1, walk: false, s: kp});
+    tf(s.man.arm, `translate(0 -210) rotate(${-8 + 4 * br})`); const mx = fp[0] - 26 * kp, my = fp[1] - 258 * kp;
+    set(s.tp, "d", `M1900 300 C1500 330 1300 600 ${lerp(1050, mx, .3)} ${lerp(520, my, .3)} S ${mx + 60} ${my + 6} ${mx} ${my}`);
+    const kt = ramp(t, tc - .2, tc + 1); op(s.trail, .35 + .65 * kt); s.cur.forEach(w => { const u = w.i / 5; tf(w, `translate(${lerp(1500, mx + 50, u) - 120 * kt * (w.i % 2) * (1 - u)} ${lerp(330, my, u) + 24 * Math.sin(t + w.i)}) scale(${(1 + kt) * lerp(1, .45, u)}) rotate(${170 + w.i * 4})`); w.run(t + w.i * .4, .35 + .65 * kt); });
     cYouBackRun(s.you, 810 + zz * 40, 700 - 60 * ramp(t, tf0, t1), 1, t); popAt(s.lab, 700, 230, t, tc + .2); op(s.lab, on(t, tc + .2, tf0 + .2, .2));
     popAt(s.tag, 810, 70, t, t0 - .2); op(s.tag, t < tc ? 1 : 0); };
   return s; })();
@@ -224,7 +227,7 @@ S.povClose = (() => { const s = scene("povClose", "#ffe8c2", "#f3ead2"), st = xW
     s.wisp.childNodes.forEach((w, i) => tf(w, `translate(0 ${-((t * 40 + i * 37) % 80)})`)); op(s.wisp, ramp(t, ts - .2, ts + .6) * .9); op(s.warm, .55 * ramp(t, tw - .3, tw + .6) * (.85 + .15 * Math.sin(t * 3)));
     s.co2.forEach(w => { tf(w, `translate(${w.p[0]} ${w.p[1]}) rotate(${w.p[3]}) scale(${w.p[2]})`); w.run(t, .75 * (1 - .5 * ramp(t, tw, t1))); });
     cYouBackRun(s.you, 810, lerp(760, 640, k), lerp(.9, 1.1, k), t);
-    popAt(s.row, 810, 800, t, ts, .95); s.rs.forEach((g, i) => op(g, ramp(t, [ts, tw][i] - .1, [ts, tw][i] + .2))); popAt(s.tag, 810, 70, t, t0 - .2); };
+    popAt(s.row, 810, 200, t, ts, .95); s.rs.forEach((g, i) => op(g, ramp(t, [ts, tw][i] - .1, [ts, tw][i] + .2))); popAt(s.tag, 810, 70, t, t0 - .2); };
   return s; })();
 
 /* ======================================================================================================================
@@ -238,6 +241,6 @@ S.povPop = (() => { const s = scene("povPop", "#ffd60a", "#ffbe0b"), st = xWhole
     s.rings.forEach((r, i) => { const u = (t - t0 + .3 - i * .1) / .7; set(r, "r", 20 + 1200 * clamp(u) ** 1.4); op(r, u > 0 && u < 1 ? 1 : 0); });
     cKidCanRun(s.kid, 760, 800, .95, -8, 50); xBodyLife(s.kid, t); op(s.cor.pot.water, 1); const u = t - tB;
     cMozRun(s.mz, 900 + 420 * ramp(u, 0, 3), 520 - 260 * ramp(u, 0, 3) + 20 * Math.sin(u * 5), .1, t);
-    ["pip", "momo", "basil"].forEach((w, i) => { const k = Math.max(0, pop(t, tB + i * .12)); xShow(s.bud[i], [180, 400, 1500][i], 820, 300 * k + .01, i === 1 ? "surprised" : "sit", t, {flip: i === 2}); });
+    ["pip", "momo", "basil"].forEach((w, i) => { const k = Math.max(0, pop(t, tB + i * .12)); xShow(s.bud[i], (SHORT ? [250, 460, 1250] : [180, 400, 1500])[i], 820, 300 * k + .01, i === 1 ? "surprised" : "sit", t, {flip: i === 2}); });
     showCard(s.card, t, tB, SC.povPop.t1 + .5, 140); };
   return s; })();

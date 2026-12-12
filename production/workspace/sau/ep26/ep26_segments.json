@@ -110,6 +110,7 @@
    "id": "c0",
    "scene": "coldOpen",
    "silent": 4.0,
+   "hold": 0.6,
    "sfx": [
     [
      "hum@-16",
@@ -134,18 +135,18 @@
     [
      "whoosh@-10",
      3.1
+    ],
+    [
+     "ep09_buzz@-6",
+     3.3
     ]
    ]
   },
   {
    "id": "hook",
    "scene": "coldOpen",
-   "text": "Bzzz! That little bit of water in the flowerpot plate can become a mosquito nursery! And the mosquito that grows there can find you by your breath. So how do we stop it?",
+   "text": "That little bit of water in the flowerpot plate can become a mosquito nursery! And the mosquito that grows there can find you by your breath. So how do we stop it?",
    "sfx": [
-    [
-     "ep09_buzz@-10",
-     0.0
-    ],
     [
      "drip",
      "water"

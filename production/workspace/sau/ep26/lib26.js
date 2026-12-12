@@ -27,7 +27,7 @@ function xTick(p, r = 34, col = "#06d6a0") { const g = el("g", {}, p), d = `M${-
   el("path", {d, fill: "none", stroke: INK, "stroke-width": r * .55, "stroke-linecap": "round", "stroke-linejoin": "round"}, g); el("path", {d, fill: "none", stroke: col, "stroke-width": r * .32, "stroke-linecap": "round", "stroke-linejoin": "round"}, g); return g; }
 function xCross(p, r = 30, col = "#e63946") { const g = el("g", {}, p), d = `M${-r} ${-r} L${r} ${r} M${r} ${-r} L${-r} ${r}`;
   el("path", {d, fill: "none", stroke: INK, "stroke-width": r * .6, "stroke-linecap": "round"}, g); el("path", {d, fill: "none", stroke: col, "stroke-width": r * .36, "stroke-linecap": "round"}, g); return g; }
-function xRubber(p, text, col = "#d62828", fs = 96) { const g = el("g", {}, p); const w = text.length * fs * .58 + 90;
+function xRubber(p, text, col = "#d62828", fs = 96) { const g = el("g", {}, p); const w = text.length * (fs * .66 + 5) + 90;
   el("rect", {x: -w / 2, y: -fs * .85, width: w, height: fs * 1.7, rx: 24, fill: "#fff", "fill-opacity": .6, stroke: col, "stroke-width": 16}, g);
   el("rect", {x: -w / 2 + 18, y: -fs * .85 + 18, width: w - 36, height: fs * 1.7 - 36, rx: 14, fill: "none", stroke: col, "stroke-width": 5}, g);
   tx(g, {x: 0, y: fs * .34, "text-anchor": "middle", "font-size": fs, "font-weight": 700, fill: col, "letter-spacing": 5}, text); return g; }

@@ -52,12 +52,13 @@ S.coldOpen = (() => { const s = scene("coldOpen", "#f3ead2", "#e2d8bd"), st = xW
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, t >= tC);
     // A: watering; the plate fills; the bzzz; the wave
     const pour = ramp(t, tw + .3, tw + .9) * (1 - ramp(t, tw + 3.2, tw + 3.6)), A = -8 - 62 * ramp(t, tw, tw + .6), R = 50 + 45 * pour;
-    const tip = cKidCanRun(s.kid, 800, 800, .95, A, R); xBodyLife(s.kid, t); s.str.set(tip[0], tip[1], 1050, 800 - .8 * 260, t, pour);
+    const tip = cKidCanRun(s.kid, 800, 800, .95, A, R); xBodyLife(s.kid, t); s.str.set(tip[0], tip[1], tip[0] + 45, Math.max(tip[1] + 50, 655), t, pour);
     s.drips.forEach((d, i) => { const u = ((t - tw - 1.2) * 1.6 + i / 3) % 1; set(d, "cx", 1080 + (i - 1) * 30); set(d, "cy", 800 - 20 + 26 * u); op(d, t > tw + 1.2 ? .9 : 0); });
     op(s.cor.pot.water, .35 + .65 * ramp(t, tw + 1, tw + 3.5));
     const fa = ramp(t, tw + 2.1, tw + 2.4), wv = on(t, tw + 2.9, tw + 4.2, .2); tf(s.kid.armF, `translate(-6 -300) rotate(${8 - 150 * wv + 25 * wv * Math.sin(t * 14)})`);
-    const hx = 800 + 40, hy = 800 - .95 * 400, an = (t - tw) * 2.6; cMozRun(s.mz, hx + 160 * Math.cos(an) + 60 * (1 - fa) * 6, hy - 40 + 60 * Math.sin(an * 1.3), .1, t); op(s.mz, fa * (1 - ramp(t, tw + 4.1, tw + 4.4)));
-    pCard(s.cardA, t, t0 + .2, a("water", .2), 880);
+    const hx = 800 + 40, hy = 800 - .95 * 400, an = (t - tw) * 2.6; const kp = ease(ramp(t, tw + 3.4, tw + 5.3)), cx0 = hx + 160 * Math.cos(an) + 60 * (1 - fa) * 6, cy0 = hy - 40 + 60 * Math.sin(an * 1.3);
+    cMozRun(s.mz, lerp(cx0, 1900, kp), lerp(cy0, 230, kp), .1 + .12 * Math.sin(Math.PI * kp), t, {flip: kp < .02 ? Math.sin(an) > 0 : false}); op(s.mz, fa * (1 - ramp(t, tw + 5.3, tw + 5.5)));
+    pCard(s.cardA, t, t0 + .2, a("water", .2), 820);
     const twa = a("water", .2); eCam(s.camA, t, [[t0, 810, 480, 1], [twa - .1, 810, 480, 1], [twa + .9, 1080, 720, 2.3]]);
     // B: the nursery
     tf(s.cut, `translate(810 ${880}) scale(.95)`); s.lv.forEach((L, i) => L.run(t * 5 + i * 2)); popAt(s.lB, 810, 140, t, tB + .2);
@@ -77,11 +78,11 @@ S.coldOpen = (() => { const s = scene("coldOpen", "#f3ead2", "#e2d8bd"), st = xW
    "Closer" one row of cues lights in turn: carbon dioxide · smell · warmth. Key word CARBON DIOXIDE. */
 S.answer = (() => { const s = scene("answer", "#58b4ee", "#dff4ff"), st = xWhole(s);
   s.A = nG(st); s.camA = nG(s.A); s.est = q9Estate(s.camA, {num: "226"}); s.sun = emo(s.camA, 0, 0, 180, "☀️"); s.mzA = cMoz(s.camA, {female: true});
-  s.night = eMark(s.A, "only at night", false); s.strike = el("path", {d: "M-120 0 H230", stroke: "#d62828", "stroke-width": 14, "stroke-linecap": "round"}, s.night);
+  s.night = eMark(s.A, "only at night", false);
   s.day = eNote(s.A, ["Aedes: mostly in the daytime", "NEA · WHO"], "#e85d04", 60); s.den = chip(s.A, "Aedes can spread a disease called dengue", "#3a0ca3", {fs: 40});
   s.B = nG(st); eBg(s.B, "#3a0ca3", "#7209b7"); s.moonB = emo(s.B, 0, 0, 150, "🌙"); s.qB = xCard(s.B, "LAST TIME", "#06d6a0", 1380, 360); xT(s.qB, 0, 40, "How can a mosquito find you, even in the dark?", 56, INK, {class: ""});
   s.C = nG(st); s.camC = nG(s.C); eBg(s.camC, "#4a5f8a", "#6b7fa8"); el("rect", {x: -700, y: 820, width: 3300, height: 600, fill: "#8a6f5a"}, s.camC);
-  el("rect", xA({x: 1180, y: 120, width: 380, height: 300, fill: "#1d2b53", "stroke-width": 10}), s.camC); emo(s.camC, 1290, 210, 70, "🌙");
+  el("rect", xA({x: 1180, y: 250, width: 380, height: 250, fill: "#1d2b53", "stroke-width": 10}), s.camC); emo(s.camC, 1290, 330, 70, "🌙");
   s.kC = xKidN(s.camC); s.sw = [0, 1, 2].map(() => eSwirl(s.camC)); s.mzC = cMoz(s.camC, {female: true});
   s.dist = nG(s.camC); el("path", {d: "M560 760 H1480", stroke: "#fff", "stroke-width": 8, "stroke-dasharray": "22 14"}, s.dist); [560, 1480].forEach(x => el("path", {d: `M${x} 730 V790`, stroke: "#fff", "stroke-width": 8}, s.dist));
   s.dl = chip(s.camC, "more than 9 m (30 ft)", "#0077b6", {fs: 46}); s.green = nG(s.camC); seed = 12; for (let i = 0; i < 6; i++) el("path", {d: `M${560 + i * 30} ${560 + (i % 3) * 30} q30 -24 60 0 t60 0`, fill: "none", stroke: "#80ed99", "stroke-width": 10, "stroke-linecap": "round"}, s.green);
@@ -92,18 +93,18 @@ S.answer = (() => { const s = scene("answer", "#58b4ee", "#dff4ff"), st = xWhole
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, t >= tC);
     // A
     const td = a("daytime", .3); tf(s.night, `translate(810 ${lerp(430, 140, ease(ramp(t, a("aedes", .1) - .3, a("aedes", .1) + .2)))}) scale(${lerp(1.3, .8, ease(ramp(t, a("aedes", .1) - .3, a("aedes", .1) + .2)))})`);
-    op(s.night, ramp(t, t0 - .1, t0 + .1)); tf(s.strike, `scale(${ramp(t, t0 + .4, t0 + .8)} 1)`);
+    op(s.night, ramp(t, t0 - .1, t0 + .1));
     eCam(s.camA, t, [[t0, 810, 480, 1], [a("aedes", .1), 810, 480, 1], [tB, 1000, 520, 1.2]]); cMozRun(s.mzA, 1200 + 90 * Math.sin(t * .9), 520 + 40 * Math.sin(t * 1.3), .3, t, {flip: true}); op(s.mzA, ramp(t, a("aedes", .1), a("aedes", .1) + .3));
     tf(s.sun, `translate(1550 160) scale(${Math.max(0, pop(t, td - .2))}) rotate(${t * 6})`); popAt(s.day, 810, 380, t, td); op(s.day, ramp(t, td - .05, td + .1) * (1 - ramp(t, tB - .5, tB - .2)));
-    popAt(s.den, 810, 900, t, a("dengue", .3));
+    popAt(s.den, 810, 740, t, a("dengue", .3));
     // B
-    popAt(s.qB, 810, 520, t, tB + .1, .95); tf(s.moonB, `translate(810 170) scale(${Math.max(0, pop(t, tB + .3))})`);
+    popAt(s.qB, 810, 520, t, tB + .1, .95 + .08 * ease(ramp(t, tB + .6, tC))); tf(s.moonB, `translate(810 170) scale(${Math.max(0, pop(t, tB + .3))})`);
     // C
     const tcl = a("closer", .75) - .1, kc = ease(ramp(t, tcl, tcl + 2.2)); eCam(s.camC, t, [[tC, 810, 480, 1], [tcl, 840, 480, 1.05], [tcl + 2.5, 760, 470, 1.18]]);
     tf(s.kC, "translate(300 1180) scale(1.7)"); xBodyLife(s.kC, t); s.sw.forEach((w, i) => { tf(w, `translate(${560 + i * 300} ${520 + 20 * i}) scale(${1.1 + .3 * i})`); w.run(t + i * .7, ramp(t, tC + .2 + i * .4, tC + .8 + i * .4)); });
     cMozRun(s.mzC, lerp(1500, 760, kc), lerp(470, 480, kc), .3, t, {flip: true}); op(s.dist, on(t, a("nine", .3), tcl + .3)); popAt(s.dl, 1020, 690, t, a("nine", .3)); op(s.dl, 1 - ramp(t, tcl, tcl + .3));
     op(s.green, ramp(t, a("smells", .5), a("smells", .5) + .5) * (.6 + .3 * Math.sin(t * 3))); op(s.warm, .55 * ramp(t, a("warmth", .4), a("warmth", .4) + .6));
-    popAt(s.row, 830, 790, t, a("carbon", .4) - .1, .85);
+    popAt(s.row, 810, 150, t, a("carbon", .4) - .1, .8);
     s.cues.forEach((g, i) => op(g.bg, ramp(t, a(["carbon", "smells", "warmth"][i], .4 + i * .2) - .1, a(["carbon", "smells", "warmth"][i], .4 + i * .2) + .2))); };
   return s; })();
 
@@ -116,13 +117,13 @@ S.answer = (() => { const s = scene("answer", "#58b4ee", "#dff4ff"), st = xWhole
    life cycle above it -> Momo's close-up: she peers into the plate: "Then why don't we just stop the water?" */
 S.corridor = (() => { const s = scene("corridor", "#f3ead2", "#e2d8bd"), st = xWhole(s);
   s.A = nG(st); s.cor = cCorr(s.A); s.kid = cKidCan(s.A); s.bud = ["pip", "momo", "basil"].map(w => xBud(s.A, w));
-  s.cuP = xCU(st, "pip", "#a8dadc", "#e0fbfc", d => { const g = nG(d, {transform: "translate(1230 470)"}); s.okP = eMark(g, "no bite!", true, 56); tf(s.okP, "translate(0 -300)");
-    s.potP = q9Pot(g); tf(s.potP, "translate(0 330) scale(.9)"); s.loopP = cLoop(g, 200, {k: .5}); tf(s.loopP, "translate(0 -40) scale(.8)"); });
+  s.cuP = xCU(st, "pip", "#a8dadc", "#e0fbfc", d => { const g = nG(d, {transform: "translate(1230 470)"}); s.okP = eMark(g, "no bite!", true, 56); tf(s.okP, "translate(-90 -330)");
+    s.potP = q9Pot(g); tf(s.potP, "translate(0 380) scale(.75)"); s.loopP = cLoop(g, 200, {k: .5}); tf(s.loopP, "translate(0 -60) scale(.62)"); });
   s.cuM = xCU(st, "momo", "#ffd6a5", "#fdffb6", d => { const g = nG(d, {transform: "translate(1230 470)"}); s.potM = q9Pot(g, {plant: false}); tf(s.potM, "translate(0 260) scale(1.4)");
     s.qM = eQ(g, 200); tf(s.qM, "translate(0 -250)"); s.noW = eMark(g, "stop the water?", true, 50); tf(s.noW, "translate(0 -40)"); });
   s.run = t => { const t0 = SC.corridor.t0; cKidCanRun(s.kid, 760, 800, .9, -8, 50); xBodyLife(s.kid, t);
     s.bud.forEach((b, i) => xShow(b, [180, 400, 1500][i], 820, 300, "sit", t, {flip: i === 2}));
-    if (xCUrun(s.cuP, "pip1", t)) { const a = (w, f) => xW("pip1", w, f); popAt(s.okP, 0, -300, t, a("bite", .3)); popAt(s.loopP, 0, -40, t, a("started", .6), .8); }
+    if (xCUrun(s.cuP, "pip1", t)) { const a = (w, f) => xW("pip1", w, f); popAt(s.okP, -90, -330, t, a("bite", .3)); popAt(s.loopP, 0, -70, t, a("started", .6), .62); }
     if (xCUrun(s.cuM, "momo1", t)) { eQRun(s.qM, 0, -250, t, xW("momo1", "why", .3)); popAt(s.noW, 0, -40, t, xW("momo1", "stop", .7)); } };
   return s; })();
 
@@ -141,11 +142,11 @@ S.turn = (() => { const s = scene("turn", "#caf0f8", "#ade8f4"), st = xWhole(s);
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, t >= tC);
     eCam(s.camA, t, [[t0, 810, 480, 1], [tB, 700, 560, 1.12]]); tf(s.pot, "translate(420 830) scale(1.3)"); tf(s.loop, `translate(1180 430) scale(${Math.max(0, pop(t, t0 + .2)) * .95})`);
     s.loop.ar.forEach((q, i) => op(q, .4 + .6 * on(t, t0 + .6 + i * .5, 1e9, .2))); popAt(s.lA, 420, 230, t, a("stagnant", .5));
-    popAt(s.coin, 500, 460, t, tB + .1); popAt(s.drop, 1120, 480, t, tB + .5); popAt(s.eq, 810, 500, t, tB + .4); popAt(s.lB, 810, 800, t, a("coin", .7) - .2);
+    const kS = SHORT ? 1.5 : 1; popAt(s.coin, SHORT ? 560 : 500, 460, t, tB + .1, kS); popAt(s.drop, SHORT ? 1190 : 1120, 480, t, tB + .5, kS); popAt(s.eq, SHORT ? 875 : 810, 500, t, tB + .4, kS); popAt(s.lB, SHORT ? 870 : 810, SHORT ? 760 : 800, t, a("coin", .7) - .2, SHORT ? 1.4 : 1);
     const k = ease(ramp(t, tC + .1, tC + .9)); tf(s.trap, "translate(700 900)"); tf(s.pl, `translate(${lerp(420, 560, k)} ${lerp(830, 640, k)}) rotate(${-38 * ease(ramp(t, tC + .5, tC + 1.2))})`);
     op(s.pl.w, 1 - ramp(t, tC + 1.1, tC + 2.4)); s.str.set(700, 600, 700, 880, t, on(t, tC + 1.1, tC + 2.6, .2));
     tf(s.loopC, "translate(1260 430) scale(.85)"); const g = ramp(t, tC + 1.6, tC + 2.4); s.loopC.st.forEach((q, i) => op(q, i === 0 ? 1 : 1 - .72 * g)); s.loopC.ar.forEach(q => op(q, 1 - .8 * g));
-    eCam(s.camC, t, [[tC, 810, 480, 1], [tC + 4, 900, 500, 1.08]]); xStampRun(s.stamp, 810, 150, t, a("mosquitoes#2", .9) - .1, -4); };
+    eCam(s.camC, t, [[tC, 810, 480, 1], [tC + 4, 900, 500, 1.08]]); xStampRun(s.stamp, SHORT ? 870 : 810, 150, t, a("mosquitoes#2", .9) - .1, -4); };
   return s; })();
 
 /* ======================================================================================================================
@@ -155,10 +156,11 @@ S.turn = (() => { const s = scene("turn", "#caf0f8", "#ade8f4"), st = xWhole(s);
    changed ("every other day"); K (a landed house) a grown-up on a ladder clears the roof gutter. One row of actions. */
 S.wipeout = (() => { const s = scene("wipeout", "#ffd6a5", "#fdffb6"), st = xWhole(s);
   s.T = nG(st); s.camT = nG(s.T); s.est = q9Estate(s.camT, {num: "514", col: "#e63946"}); s.title = eNote(s.T, ["MOZZIE WIPEOUT", "NEA, the National Environment Agency"], "#d62828", 84);
-  s.week = chip(s.T, "📅 AT LEAST ONCE A WEEK", "#2d6a4f", {fs: 52});
+  s.week = chip(s.T, "📅 AT LEAST ONCE A WEEK", "#2d6a4f", {fs: 52}); s.walk = [["#3a86ff", 1], ["#e76f51", -1], ["#2a9d8f", 1]].map(([c, d]) => { const q = g19Person(s.camT, {col: c, h: 150, skin: d > 0 ? SKN : SKN2, face: d}); q.d = d; return q; });
   const room = (p, c1 = "#fdf0d5") => { const g = nG(p); eBg(g, c1, "#f6d7a7"); el("rect", xA({x: 1240, y: 200, width: 420, height: 380, fill: "#9bd0e8"}), g);
     [[1300, 330, 90, 250], [1430, 280, 110, 300], [1570, 360, 80, 220]].forEach(([x, y, w, h]) => { el("rect", {x, y, width: w, height: h, fill: "#fbf4e2", stroke: INK, "stroke-width": 3}, g); for (let r = 0; r < h / 30 - 1; r++) el("rect", {x: x + 8, y: y + 12 + r * 30, width: w - 16, height: 8, fill: "#f77f00", opacity: .6}, g); });
-    el("rect", {x: 1240, y: 200, width: 420, height: 380, fill: "none", stroke: INK, "stroke-width": 10}, g); el("rect", {x: -700, y: 820, width: 3300, height: 600, fill: "#d4a373"}, g); el("line", {x1: -700, y1: 820, x2: 2600, y2: 820, stroke: INK, "stroke-width": 6}, g); return g; };
+    el("rect", {x: 1240, y: 200, width: 420, height: 380, fill: "none", stroke: INK, "stroke-width": 10}, g); el("line", {x1: 1450, y1: 200, x2: 1450, y2: 580, stroke: "#fbf4e2", "stroke-width": 14}, g); el("line", {x1: 1240, y1: 380, x2: 1660, y2: 380, stroke: "#fbf4e2", "stroke-width": 12}, g);
+    el("line", {x1: 1450, y1: 200, x2: 1450, y2: 580, stroke: INK, "stroke-width": 3}, g); el("rect", xA({x: 1220, y: 580, width: 460, height: 26, rx: 6, fill: "#fbf4e2", "stroke-width": 5}), g); el("rect", {x: -700, y: 820, width: 3300, height: 600, fill: "#d4a373"}, g); el("line", {x1: -700, y1: 820, x2: 2600, y2: 820, stroke: INK, "stroke-width": 6}, g); return g; };
   s.P = [0, 1, 2, 3, 4].map(() => nG(st));
   // B
   room(s.P[0]); s.hp = cHardPot(s.P[0]); s.trw = cTrowel(s.P[0]); s.hB = cHand(s.P[0], "#3a86ff", SKN);
@@ -176,7 +178,7 @@ S.wipeout = (() => { const s = scene("wipeout", "#ffd6a5", "#fdffb6"), st = xWho
   s.acts = ["Break up hardened soil", "Lift and empty flowerpot plates", "Overturn pails", "Change the water in vases", "Keep roof gutters clear"].map(n => chip(st, n, "#d62828", {fs: 50}));
   s.run = t => { const a = (w, f) => xW("sg1", w, f), t0 = SC.wipeout.t0, W = ["break", "lift", "overturn", "change", "keep"], T = W.map((w, i) => a(w, .3 + i * .15) - .55), END = SC.wipeout.t1;
     xVis(s.T, t < T[0]); s.P.forEach((p, i) => xVis(p, xIn(t, T[i], i < 4 ? T[i + 1] : 1e9)));
-    eCam(s.camT, t, [[t0, 810, 480, 1], [T[0], 810, 560, 1.15]]); popAt(s.title, 810, 230, t, a("mozzie", .4) - .2); popAt(s.week, 810, 870, t, a("week", .5) - .1);
+    eCam(s.camT, t, [[t0, 810, 480, 1], [T[0], 810, 560, 1.15]]); s.walk.forEach((q, i) => q.go((i === 1 ? 1500 : 120 + i * 260) + q.d * 70 * (t - t0), 830 + i * 10, {dir: q.d})); popAt(s.title, 810, 230, t, a("mozzie", .4) - .2); popAt(s.week, 810, 870, t, a("week", .5) - .1);
     tf(s.tiles, `translate(810 100) scale(${Math.max(0, pop(t, T[0] - .2)) * .85})`); const cur = T.filter(x => t >= x).length - 1;
     s.L.forEach((g, i) => { set(g.bg, "fill", i === cur ? "#ffd60a" : i < cur ? "#d8f3dc" : "#fff"); tf(g, `translate(${(i - 2) * 150} 0) scale(${i === cur ? 1.18 : 1})`); });
     s.acts.forEach((c, i) => { popAt(c, 810, 220, t, T[i]); if (i !== cur) op(c, 0); });
@@ -227,15 +229,15 @@ S.wolbachia = (() => { const s = scene("wolbachia", "#58b4ee", "#dff4ff"), st = 
     eCam(s.camD, t, [[tD, 810, 480, 1.08], [tD + 4.5, 860, 470, 1]]); popAt(s.big, 960, 600, t, tD + .1); popAt(s.pct, 1400, 680, t, a("seventy", .5) - .3); popAt(s.r70, 810, 170, t, tD + .2, .82);
     const tr = xHas("sg3", "these") ? a("these", .05) : a("project", .05) - .2, kz = ease(ramp(t, tr, tr + 1));
     eCam(s.camA, t, [[t0, 810, 480, 1], [t0 + 2, 900, 560, 1.15], [tr, 900, 560, 1.15], [tr + 1.2, 1150, 600, 1.4]]);
-    tf(s.box, "translate(1200 800) scale(.8)"); const to = sgA ? xW("sg2", "more", .8) : tr; s.box.open(ease(ramp(t, to - .2, to + .3)));
-    s.males.forEach((m, i) => { const u = t - to - i * .12; const k = clamp(u / 1.5); const x = 1200 + Math.cos(m.a + u * m.v) * m.r * k, y = 600 - 120 * k + Math.sin(m.a * 2 + u * m.v * 1.3) * m.r * .5 * k; cMozRun(m, x, y, .12, t, {flip: Math.cos(m.a + u * m.v) < 0}); op(m, u > 0 ? 1 : 0); });
+    const BX = SHORT ? 1000 : 1200; tf(s.box, `translate(${BX} 800) scale(.8)`); const to = sgA ? xW("sg2", "more", .8) : tr; s.box.open(ease(ramp(t, to - .2, to + .3)));
+    s.males.forEach((m, i) => { const u = t - to - i * .12; const k = clamp(u / 1.5); const x = BX + Math.cos(m.a + u * m.v) * m.r * k, y = 600 - 120 * k + Math.sin(m.a * 2 + u * m.v * 1.3) * m.r * .5 * k; cMozRun(m, x, y, .12, t, {flip: Math.cos(m.a + u * m.v) < 0}); op(m, u > 0 ? 1 : 0); });
     if (sgA) popAt(s.trick, 810, 120, t, xW("sg2", "second", .4)); else op(s.trick, 0);
     const tw = a("bacterium", .5) - .3; popAt(s.ins, 520, 430, t, tw, .9); op(s.ins, on(t, tw, tB - .05, .2)); popAt(s.nb, 520, 850, t, a("bite", .7) - .2);
-    popAt(s.ep9, 220, 190, t, a("project", .1) + .3);
+    popAt(s.ep9, SHORT ? 470 : 220, 190, t, a("project", .1) + .3, SHORT ? 1.3 : 1);
     // B: a male meets a wild female; her eggs stay closed
-    const km = ease(ramp(t, tB, tB + 1.4)); tf(s.mB, `translate(${lerp(200, 560, km)} 330) scale(.7)`); tf(s.fB, `translate(${lerp(1420, 1060, km)} 330) scale(-.7 .7)`); s.mB.fly(1 - km); s.fB.fly(1 - km);
-    tf(s.heart, `translate(810 260) scale(${Math.max(0, pop(t, tB + 1.3)) * (1 - ramp(t, tB + 2.6, tB + 3))})`); popAt(s.lM, 520, 180, t, tB + .2); popAt(s.lF, 1100, 180, t, tB + .4);
-    const th = a("hatch", .6) - .3; popAt(s.eggs, 810, 640, t, th - .7); popAt(s.xE, 810, 640, t, th, 1.6); popAt(s.lE, 810, 790, t, th + .1);
+    const km = ease(ramp(t, tB, tB + 1.4)), mk = SHORT ? 1.15 : .7; tf(s.mB, `translate(${lerp(SHORT ? 300 : 200, SHORT ? 520 : 560, km)} ${SHORT ? 360 : 330}) scale(${mk})`); tf(s.fB, `translate(${lerp(SHORT ? 1280 : 1420, 1060, km)} ${SHORT ? 360 : 330}) scale(${-mk} ${mk})`); s.mB.fly(1 - km); s.fB.fly(1 - km);
+    tf(s.heart, `translate(810 260) scale(${Math.max(0, pop(t, tB + 1.3)) * (1 - ramp(t, tB + 2.6, tB + 3))})`); popAt(s.lM, SHORT ? 520 : 520, SHORT ? 150 : 180, t, tB + .2, SHORT ? 1.5 : 1); popAt(s.lF, SHORT ? 1080 : 1100, SHORT ? 150 : 180, t, tB + .4, SHORT ? 1.5 : 1);
+    const th = a("hatch", .6) - .3; popAt(s.eggs, 790, 640, t, th - .7, SHORT ? 1.15 : 1); popAt(s.xE, 790, 640, t, th, SHORT ? 2 : 1.6); popAt(s.lE, 790, SHORT ? 820 : 790, t, th + .1, SHORT ? 1.4 : 1);
     // C: just over half of homes
     eCam(s.camC, t, [[tC, 810, 480, 1], [tC + 6, 860, 480, 1.08]]); const kh = ramp(t, a("half", .4) - .4, a("half", .4) + .8);
     s.blk.forEach((b, i) => { const lit = i < 8 && kh * 8 > i; b.w.forEach(w => set(w, "fill", lit ? "#ffd166" : "#adb5bd")); });
