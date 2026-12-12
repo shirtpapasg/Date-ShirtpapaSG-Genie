@@ -81,7 +81,7 @@ function shotMouth(t, o = {}) { if (o.bare) return rideMouth518(t); const bob = 
 // 23 WIDE: over the red feathery gills (SWOOSH!): the trio riding the water over the arches: RED AND FEATHERY
 function shotGills(t) { const bob = 10 * Math.sin(t * 8);
   return rideGills518(t) + ["pip", "momo", "basil"].map((w, i) => stageCast(w, 700 + i * 260, 560 + bob * (i % 2 ? 1 : -1), 230, t, { noreact: true, shadow: false, flip: w === "basil", poses: [[0, i === 1 ? "cheer" : "surprised"]] })).join("")
-    + sfxWord(t, LA("r103") + .1, 490, 270, "SWOOSH!", { size: 72, d: 1.3, rot: -8 }) + chip(t, MK("rflows") - .1, 960, 160, "THE WATER FLOWS OVER THE GILLS", 40, "#fff", "#2F5F88")
+    + sfxWord(t, LA("r103") + .1, 960, 810, "SWOOSH!", { size: 72, d: 1.3, rot: -8 }) + chip(t, MK("rflows") - .1, 960, 160, "THE WATER FLOWS OVER THE GILLS", 40, "#fff", "#2F5F88")
     + chip(t, MK("rred") - .1, 960, 760, "RED AND FEATHERY", 48, "#fff", "#B5162E"); }
 // 24 INSERT: one gill close (a deep water ground): DISSOLVED OXYGEN from the water into the gill (a green arrow; pops), CARBON DIOXIDE out of
 // the gill into the water (a purple arrow): arrows and words only
