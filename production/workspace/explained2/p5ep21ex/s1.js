@@ -58,7 +58,7 @@ const SH_OPEN = () => [
   /* 3 CLOSE-UP: Basil (dry: up THAT hill?), the hill soft behind */
   { t0: gapCut("o002", "o003"), kind: "CU", subj: ["basil"], scene: "hook", label: "CLOSE-UP: Basil: Relaxing? Up THAT hill? (arms crossed before and after; the steep path soft behind)",
     render: (t) => hill([1100, 640], 1.8, [900, 560], { blur: 6 }) + `<rect width="1920" height="1080" fill="#2B2147" opacity=".1"/>`
-      + stageCast("basil", 620, 1430, 1170, t, { look: 2, poses: [[0, "arms_crossed"], [LA("o003") - .15, "sit"], [LB("o003") + .1, "arms_crossed"]] }) + say("o003", 1260, 300, t, { maxW: 560 }) + LOGO(t) },
+      + stageCast("basil", 645, 1430, 1170, t, { look: 2, poses: [[0, "arms_crossed"], [LA("o003") - .15, "sit"], [LB("o003") + .1, "arms_crossed"]] }) + say("o003", 1260, 300, t, { maxW: 560 }) + LOGO(t) },
   /* 4 CLOSE-UP: Pip (puzzled: same heart, same speed?), a heartbeat icon in a round panel beside him (a teal ground) */
   { t0: gapCut("o003", "o004"), kind: "CU", subj: ["pip", "heartbeat"], scene: "hook", label: "CLOSE-UP: Pip: Um... same heart, same speed, surely? (thinking; a heartbeat icon in a round panel; a teal ground)",
     render: (t) => softGround("#0F5A6A", "#1E7A86", 41) + roundPanel(1380, 640, 290, `<rect x="1090" y="350" width="580" height="580" fill="#FFF0F3"/>` + TF(1400, 660, .82, hbIcon521(t, { bpm: 75, w: 360 })), "#FFF0F3", "sp521")

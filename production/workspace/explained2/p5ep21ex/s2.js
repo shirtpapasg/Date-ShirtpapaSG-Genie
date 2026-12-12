@@ -107,7 +107,7 @@ function shotLungs(t) { const bp = .9, br = Math.sin(2 * Math.PI * t / bp), sc =
   s += raft(t, dx, 985, 70, {});
   if (inA > 0) for (let i = 0; i < 2; i++) { const v = (u + i * .5) % 1; s += OP(inA * Math.sin(Math.PI * v), TF(lerp(300, 640, v) + 30 * i, lerp(150, 400, v), 1, tag519("OXYGEN", 36))); }
   if (outA > 0) for (let i = 0; i < 2; i++) { const v = (u + .25 + i * .5) % 1; s += OP(outA * Math.sin(Math.PI * v), TF(lerp(1150, 1480, v) + 30 * i, lerp(420, 150, v), 1, tag519("CARBON DIOXIDE", 34))); }
-  return s + sfxWord(t, gapCut("r103", "r104") + .3, 1560, 600, "PUFF-PUFF!", { size: 64, d: 1.4, rot: 8 })
+  return s + sfxWord(t, gapCut("r103", "r104") + .3, 1400, 600, "PUFF-PUFF!", { size: 52, d: 1.4, rot: 8 })
     + chipA(t, MK("rin") - .1, 330, 720, "OXYGEN IN", 44, "#fff", "#1F7FB0") + chipA(t, MK("rout") - .1, 1530, 800, "CARBON DIOXIDE OUT", 40, "#fff", "#5A5470")
     + chipA(t, MK("rbreathe") - .1, 880, 890, "BREATHE FASTER", 46, P.sun); }
 // 29 WIDE: the heart beating fast (THUMP-THUMP!), the drop shooting along the blood vessel (ZOOM!): PUMPS FASTER, MORE QUICKLY

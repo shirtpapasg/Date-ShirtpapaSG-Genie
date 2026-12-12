@@ -116,7 +116,7 @@ function shotMuscle(t) { const off = clamp((t - LB("r106") + .2) / 1.0), on = cl
 // 26 WIDE: back, the drop a darker red, to the heart and on to the lungs (WHEEE!): the darker vessel; BODY -> HEART -> LUNGS (the loop small)
 function shotBack(t, o = {}) { if (o.bare) return rideTube519(t, { dark: 1, dir: -1 }); const dx = 40 * Math.sin(t * 1.1);
   return rideTube519(t, { dark: 1, dir: -1 }) + TF(980 + dx, 760, 1, `<g transform="scale(-1 1)">${drop519(t, 250, { dark: 1 })}</g>`) + riders519([["OXYGEN", 1], ["CARBON DIOXIDE", 1], ["CARBON DIOXIDE", 1]], 1040 + dx, 800, 26, 10)
-    + crew(t, 990 + dx, 640, 210, {}) + sfxWord(t, LA("r107") + .2, 420, 330, "WHEEE!", { size: 80, d: 1.3, rot: -8 })
+    + crew(t, 990 + dx, 640, 210, {}) + sfxWord(t, LA("r107") + .2, 540, 330, "WHEEE!", { size: 80, d: 1.3, rot: -8 })
     + chipA(t, MK("rback") - .1, 1350, 990, "BODY → HEART → LUNGS", 44, "#fff", DRED519) + chipA(t, LA("r107") - .1, 560, 990, "DARKER RED", 40, P.sun); }
 // 27 MED: the trio wave goodbye from the darker drop (2-3 swings); Pip: round and round! time to go!
 function shotWave(t, o = {}) { const w0 = LB("r108") + .1, base = softGround("#5A0E20", "#7A1E30", 271) + streaks518(t, 100, 1000, -1, 18, "#F4A0AC", 400);
