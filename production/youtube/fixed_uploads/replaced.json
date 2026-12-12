@@ -61,5 +61,19 @@
   "new": "FBoLGEzw7yM",
   "publishAt": "2026-12-14T10:00:00Z",
   "old_deleted": true
+ },
+ {
+  "ep": "explored-ep20",
+  "old": "oAyQkvxQNrY",
+  "new": "9I-KrIiMg3Y",
+  "publishAt": "2026-12-14T00:00:00Z",
+  "old_kept": "private, 1 view, removed from Explored playlist; not deleted because it has a view"
+ },
+ {
+  "ep": "explored-ep20-s1",
+  "old": "iM8rk2m-Tuw",
+  "new": "_ABwqvp66SI",
+  "publishAt": "2026-12-14T04:00:00Z",
+  "old_deleted": true
  }
 ]
