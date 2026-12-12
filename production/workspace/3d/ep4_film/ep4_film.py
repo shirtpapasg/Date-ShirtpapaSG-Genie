@@ -60,7 +60,7 @@ def load_char(nm):
     talk = None; tp = P("ep4_film/faces/" + os.path.basename(faces))
     if tx and os.path.exists(tp + "_open_wide.png"): talk = {(e, m): bpy.data.images.load(tp + "_%s_%s.png" % (e, m)) for e in ("open", "half", "closed") for m in ("rest", "small", "wide")}
     hid = {o.name.split(".")[0]: o for o in objs if o.name.split(".")[0] in ("Heron_Wings", "LabCoatHem")}
-    C[nm] = dict(talk=talk, lane=lane, rig=rig, caches=caches, tx=tx, pics=pics, dflt=dflt, extra=hid, ph=random.uniform(0, 6.28), base=BASE_SC.get(nm, 1.0)); lane.location = (0, 0, -300)
+    C[nm] = dict(objs=objs, talk=talk, lane=lane, rig=rig, caches=caches, tx=tx, pics=pics, dflt=dflt, extra=hid, ph=random.uniform(0, 6.28), base=BASE_SC.get(nm, 1.0)); lane.location = (0, 0, -300)
     print("LOADED %s: actions %s, blink %s" % (nm, [k for k in caches], bool(pics)))
 def mat(name, rgb, rough=0.8, emit=None, metal=0.0):
     m = bpy.data.materials.new(name); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = (*rgb, 1); b.inputs["Roughness"].default_value = rough; b.inputs["Metallic"].default_value = metal
@@ -367,6 +367,9 @@ for si, (sh, row) in enumerate(zip(SH, ROWS)):
         for k in rest[max(0, 3 - len(keep)):]: pl.pop(k)
     for nme in ALLN:
         if nme not in pl: obj(nme).location = (0, 0, -300)
+    for nme in C:          # characters not in this shot are switched off completely, so the scene updates much faster
+        for o in C[nme]["objs"]: o.hide_viewport = nme not in pl; o.hide_render = (nme not in pl) or o.type == 'ARMATURE'
+
     light(sh.get("light", "night")); WATER.location.z = sh.get("water", -0.12) if not sh.get("low") else -0.34; MUDF.location.z = (-0.16 - 0.4 + 0.0) if sh.get("low") else -300; GAPC.location.z = 0 if sh.get("gap") else -300; STACK.location.z = -300 if sh.get("gap") else 0
     EGGX.location.z = 0.30 if sh.get("egg") else -300; lam = bool(sh.get("lamp")) and "Lamp" in pl; GLOW.data.energy = 900 if lam else 0; BULB.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 12 if lam else 0.3
     TORCH.data.energy = 250 if sh.get("torch") else 0; TORCH.location = (ox - 2.8, -0.6, 1.5); RAIN.hide_render = bool(sh.get("norain"))
