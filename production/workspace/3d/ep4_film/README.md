@@ -54,3 +54,12 @@ mouths should move "like how you animate mouth movement in the 2D TheOneApp expl
 -16.5 LUFS, true peak -1.3 dBFS, no silent gap. Per-shot stillness check on the raw pictures: no shot has 1.5 s without change
 (shots 110 to 113 were still at first and were given a moving focus). Not heard by me. Known weak points: shot 1 is a wide shot of eight
 characters under Heart's narration; shot 36 has a blown-out white patch on the bank; the title is pale on the brightest lightning picture.
+
+## Teacher's notes on the second cut (12 Dec 2026, evening) and the fixes
+
+"the otters are moving backwards to hug... momo's face also distorted. The paw also went into the head model. Check"
+- Otter reunion (shot 105): both otters were turned the wrong way, so they slid backwards. Mother now -100, pup 80: they face each other.
+- Momo's lick-and-scratch and Pip's head-cleaning sent the short arms into the big heads and over the face. Now the paws work in front
+  of the chin, clear of the head (no lengthening). Listener head turn limited to 35 degrees.
+- Idle timing is now repeatable (phase from the name, not a random number).
+- `REDO=dry|1 REDO_T=<unix time>` re-renders only shots where Pip or Momo is in view as a listener, plus shot 105 (1,467 pictures).

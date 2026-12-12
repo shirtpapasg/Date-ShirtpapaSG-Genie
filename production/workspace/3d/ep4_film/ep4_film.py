@@ -60,7 +60,7 @@ def load_char(nm):
     talk = None; tp = P("ep4_film/faces/" + os.path.basename(faces))
     if tx and os.path.exists(tp + "_open_wide.png"): talk = {(e, m): bpy.data.images.load(tp + "_%s_%s.png" % (e, m)) for e in ("open", "half", "closed") for m in ("rest", "small", "wide")}
     hid = {o.name.split(".")[0]: o for o in objs if o.name.split(".")[0] in ("Heron_Wings", "LabCoatHem")}
-    C[nm] = dict(objs=objs, talk=talk, lane=lane, rig=rig, caches=caches, tx=tx, pics=pics, dflt=dflt, extra=hid, ph=random.uniform(0, 6.28), base=BASE_SC.get(nm, 1.0)); lane.location = (0, 0, -300)
+    C[nm] = dict(objs=objs, talk=talk, lane=lane, rig=rig, caches=caches, tx=tx, pics=pics, dflt=dflt, extra=hid, ph=(sum(map(ord, nm)) * 0.731) % 6.28, base=BASE_SC.get(nm, 1.0)); lane.location = (0, 0, -300)
     print("LOADED %s: actions %s, blink %s" % (nm, [k for k in caches], bool(pics)))
 def mat(name, rgb, rough=0.8, emit=None, metal=0.0):
     m = bpy.data.materials.new(name); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = (*rgb, 1); b.inputs["Roughness"].default_value = rough; b.inputs["Metallic"].default_value = metal
@@ -239,7 +239,7 @@ SH = [
  K("CUT", "INS", (0.75, -1.9, 1.62), D=1.9, low=1, gap=1, set=dict(stuck), lamp=1, hem=1), K("CUT", "GRP", ["Momo", "Basil"], low=1, gap=1, set=dict(stuck), lamp=1), K("CUT", "CU", "Salesman", low=1, gap=1, set=dict(stuck), lamp=1, hem=1),
  K("BANK", "GRP", ["Pip", "Momo"], set=dict(pupP), light="predawn", water=-0.30), K("BANK", "INS", (-6.0, 0.2, 0.52), D=1.5, set=dict(pupP), light="predawn", water=-0.30), K("BANK", "CU", "Pip", set=dict(pupP), light="predawn", water=-0.30),
  K("BANK", "WIDE", None, set={**pupP, "Lim": S_(-9.4, 1.2, -10), "Ranger": S_(-10.5, 1.3, -10)}, light="predawn", norain=1, water=-0.30, D=0.75), K("BANK", "INS", (-6.0, 0.2, 0.55), D=1.2, set=dict(pupP), light="predawn", norain=1, water=-0.30),
- K("BANK", "GRP", ["OtterMum", "OtterPup"], set={"OtterMum": S_(-3.6, 0.6, 80), "OtterPup": S_(-5.4, 0.5, -80)}, mv={"OtterMum": (-0.9, 0), "OtterPup": (0.5, 0)}, light="predawn", norain=1, water=-0.30),
+ K("BANK", "GRP", ["OtterMum", "OtterPup"], set={"OtterMum": S_(-3.6, 0.6, -100), "OtterPup": S_(-5.4, 0.5, 80)}, mv={"OtterMum": (-0.85, 0), "OtterPup": (0.45, 0)}, light="predawn", norain=1, water=-0.30),
  K("MOUND", "WIDE", None, light="dawn", norain=1, water=-0.30, hide=["Pip", "Momo", "Basil", "Crate", "Glitch", "Lamp", "OtterPup"], set={"Croc": S_(0.8, 1.3, 90, "Crocodile_Walk", z=-0.20), "Hatch": S_(2.78, 1.3, 90, None, 1.0, 0.0)}, mv={"Croc": (1.2, 0), "Hatch": (1.2, 0)}),
  K("BANK", "MED", "Basil", light="dawn", norain=1, water=-0.30, set={"Basil": S_(-10.6, 1.55, 0, None, 1.0, 0.34)}, lie=["Basil"]), K("BANK", "CU", "Glitch", light="dawn", norain=1, water=-0.30, words="RULE DELETED: COLD + STILL = SICK|NEW RULE: ASK WHAT A BODY NEEDS"), K("BANK", "CU", "Glitch", light="dawn", norain=1, water=-0.30, hop=["Glitch"]),
  K("BANK", "WIDE", None, light="dawn", norain=1, water=-0.30, set={"OtterMum": S_(-6.2, 1.6, -20), "OtterPup": S_(-5.5, 1.3, -10), "Hatch": S_(1.9, 1.5, 90, None, 1.0, 0.0), "Pip": S_(-8.2, 0.5, 10), "Momo": S_(-9.0, 0.6, 10), "Basil": S_(-9.9, 0.7, 10)}, D=1.15),
@@ -337,25 +337,26 @@ def perform(nme, c, L, t, sp):
         if "Jaw" in B: bone_turn(rig, "Jaw", Quaternion(X, math.radians(JAW * {"rest": 0, "small": 9, "wide": 18}[mouth_state(sp["line"], t, sp["dur"])])))
         return
     if sp["at"] is not None and nme not in sp["away"]:          # listeners turn their heads to the speaker and nod now and then
-        v = sp["at"] - L.matrix_world.translation; head(Z, max(-50, min(50, math.degrees(math.atan2(v.dot(X), v.dot(Y))))) * 0.85); head(X, 6 * max(0, math.sin(1.7 * tg + ph)) ** 4)
+        v = sp["at"] - L.matrix_world.translation; head(Z, max(-35, min(35, math.degrees(math.atan2(v.dot(X), v.dot(Y))))) * 0.85); head(X, 6 * max(0, math.sin(1.7 * tg + ph)) ** 4)
     elif nme in sp["away"]: head(Z, 30 * math.sin(2 * math.pi * 0.11 * tg + ph))          # a few look elsewhere
     if not actor: return
     if nme == "Pip":          # cleans his head with both paws
         cy = (tg + ph * 1.3) % 8.0
         if cy < 2.6:
             e = sm(min(cy / 0.4, (2.6 - cy) / 0.4)); w = math.sin(2 * math.pi * 3.0 * tg)
-            for s_ in (1, -1): arm(s_, (0.40, -0.45, 0.60), (-0.30 + 0.12 * w * s_, -0.25, 0.90), e)
-            head(X, 12 * e)
+            for s_ in (1, -1): arm(s_, (0.35, -0.85, -0.05), (-0.25 + 0.12 * w * s_, -0.80, 0.42), e)
+            head(X, 16 * e)
     elif nme == "Momo":          # licks a paw, then scratches behind the ear
         cy = (tg + ph * 1.7) % 9.0
         if cy < 3.0:
             e = sm(min(cy / 0.4, (3.0 - cy) / 0.4)); w = math.sin(2 * math.pi * 2.6 * tg); lick = cy < 1.5
-            arm(-1, (0.25, -0.85, 0.15) if lick else (0.45, -0.45, 0.55), (-0.45, -0.35, 0.80 + 0.08 * w) if lick else (-0.25 + 0.14 * w, -0.20, 1.0), e); head(X, (14 + 4 * w if lick else 6) * e); head(Y, (0 if lick else -10) * e)
+            arm(-1, (0.30, -0.88, -0.08), (-0.22, -0.82, 0.40 + 0.08 * w) if lick else (-0.22 + 0.22 * w, -0.85, 0.34), e); head(X, (16 + 4 * w if lick else 10) * e)
     elif nme == "Basil": head(Z, 16 * math.sin(2 * math.pi * 0.20 * tg + ph)); head(Y, 7 * math.sin(2 * math.pi * 0.13 * tg))          # looks about, head tilting
     elif nme in FOLDP and (tg + ph) % 16 < 9:          # folds the arms (the measured pose that stays outside the body)
         f = FOLDP[nme]; ec = (tg + ph) % 16; e = sm(min(ec / 0.5, (9 - ec) / 0.5)); o_ = 0.30 + f["elbows_out"]; fy = f["forearms_forward"]; sp_ = f["forearms_apart"]
         arm(1, (o_, -f["elbows_forward"], -f["lift"]), (-1, -fy, 0.18 + sp_), e, (-1, -fy + 0.25, 0.18 + sp_)); arm(-1, (o_, -f["elbows_forward"], -f["lift"]), (-1, -fy, 0.0 - sp_), e, (-1, -fy + 0.25, 0.0 - sp_))
     elif nme in TAP and (tg + ph * 2) % 10 < 4.5 and "LeftFoot" in B: bone_turn(rig, "LeftFoot", Quaternion(X, math.radians(-18 * max(0, math.sin(2 * math.pi * 2.0 * tg)))))          # taps a foot
+REDO_N = [0]; REDO_T = float(os.environ.get("REDO_T", 0)); REDO = os.environ.get("REDO"); from bpy_extras.object_utils import world_to_camera_view
 JAW = float(os.environ.get("JAW", 1)); TESTF = [float(x) for x in os.environ.get("TESTF", "0.5").split(",")]
 for si, (sh, row) in enumerate(zip(SH, ROWS)):
     act_, dur, who, line, note = row; vd = VOX.get(str(si), {}).get("dur"); n = max(1, round(dur * FPS), math.ceil((vd + 0.45) * FPS) if vd else 0); meta.append(dict(shot=si, start=g, n=n, who=who, line=line, words=sh.get("words", ""), small=sh.get("small", ""), card=sh["kind"] == "CARD", act=act_, rain=not sh.get("norain"), flash=bool(sh.get("flash")))); g0 = g; g += n
@@ -370,6 +371,9 @@ for si, (sh, row) in enumerate(zip(SH, ROWS)):
         if spk_ in pl and spk_ in TALK and spk_ not in keep: keep.append(spk_)
         cx_ = sum(pl[k][0] for k in fc if k in pl) / max(1, len([k for k in fc if k in pl])); rest = sorted((k for k in pl if k in TALK and k not in keep), key=lambda k: abs(pl[k][0] - cx_))
         for k in rest[max(0, 3 - len(keep)):]: pl.pop(k)
+    if os.environ.get("REDO"):          # REDO=dry lists, REDO=1 re-renders, only the shots that show Pip or Momo as a listener (their grooming idle changed) and the otter reunion
+        spk2 = {"GLITCH": "Glitch", "Uncle Lim": "Lim", "Egg farmer": "EggFarmer"}.get(row[2], row[2])
+        if not (si == 105 or any(k in pl and k != spk2 for k in ("Pip", "Momo"))): continue
     for nme in ALLN:
         if nme not in pl: obj(nme).location = (0, 0, -300)
     for nme in C:          # characters not in this shot are switched off completely, so the scene updates much faster
@@ -434,14 +438,28 @@ for si, (sh, row) in enumerate(zip(SH, ROWS)):
     mall = mv.get("*")
     # push stays 1.0: no UNNECESSARY slow closing-in (teacher). The camera may pan fast or follow a running character when the action needs it.
     frames = [0] if not TEST else [n // 2]
+    redo_ok = False
     for j in (range(n) if not TEST else sorted({min(n - 1, int(n * f)) for f in TESTF})):
         fp = os.path.join(OUT, "g_%05d.jpg" % (g0 + j)) if not TEST else os.path.join(OUT, "t_%03d_%03d.jpg" % (si, j))
-        if os.path.exists(fp): continue
+        if os.path.exists(fp) and not (REDO and not redo_ok): continue
         t = j / FPS; u = j / max(1, n - 1) if n > 1 else 0.5; sp["tg"] = (g0 + j) / FPS; place(t, u); ripples(t); nz.inputs["W"].default_value = (g0 + j) / FPS * 0.35; wv.inputs["Phase Offset"].default_value = (g0 + j) / FPS * 1.6; push = 1.0; a = math.radians(az); tg = tgt + (Vector((mall[0] * u, mall[1] * u, 0)) if mall else Vector((0, 0, 0)))
         CAM.location = tg + Vector((Dd * push * math.sin(a), -Dd * push * math.cos(a), elv)); CAM.rotation_euler = (tg - CAM.location).to_track_quat('-Z', 'Y').to_euler()
         if kind == "POV":
             Lc = obj(sh["eye"]); a_ = Lc.rotation_euler.z; tp = obj(sh["look"]).location + Vector((0, 0, 0.45)); CAM.data.lens = 24; CAM.location = Lc.location + Vector((math.sin(a_), -math.cos(a_), 0)) * sh.get("fwd", 1.8) + Vector((0.04 * math.sin(2.1 * t), 0, 0))
             CAM.location.z = max(Lc.location.z + 0.5, WATER.location.z + 0.16) + 0.015 * math.sin(2.6 * t); CAM.rotation_euler = (tp - CAM.location).to_track_quat('-Z', 'Y').to_euler()
+        if REDO and not redo_ok:          # is Pip or Momo (as a listener) really inside the picture? If not, leave this shot as it is
+            bpy.context.view_layer.update(); seen = si == 105
+            for k in ("Pip", "Momo"):
+                if k in pl and k != spk2:
+                    for hz in (0.25, 0.6):
+                        q = world_to_camera_view(scn, CAM, obj(k).matrix_world.translation + Vector((0, 0, hz)))
+                        if -0.05 < q.x < 1.05 and -0.05 < q.y < 1.05 and q.z > 0: seen = True
+            if not seen: break
+            REDO_N[0] += n; print("REDO shot", si, sh["kind"], n, "pictures, total", REDO_N[0]); redo_ok = True
+            if REDO == "dry": break
+            for j2 in range(n):
+                f2 = os.path.join(OUT, "g_%05d.jpg" % (g0 + j2))
+                if os.path.exists(f2) and os.path.getmtime(f2) < REDO_T: os.remove(f2)
         RAIN.location = (tg.x + random.uniform(-1, 1), CAM.location.y + 2.2 + random.uniform(0, 1), tg.z - 3.0 + random.uniform(-0.4, 0)); light(sh.get("light", "night"), flash=bool(sh.get("flash")) and j in (1, 2))
         RAIN.rotation_euler = (0, 0, 0)
         if kind == "POV": fw = (tp - CAM.location); fw.z = 0; fw.normalize(); RAIN.location = CAM.location + fw * 2.6 + Vector((0, 0, -3.0 + random.uniform(-0.4, 0))); RAIN.rotation_euler = (0, 0, math.atan2(fw.y, fw.x) - math.pi / 2)          # the rain sheet stands in front of her eyes
