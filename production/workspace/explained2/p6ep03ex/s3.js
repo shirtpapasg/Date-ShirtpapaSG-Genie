@@ -9,6 +9,10 @@
 // the tree: MOST OF ITS NEW MASS; card 3 (Basil); the score (YOU +1, Pip +1); Basil: trees do not eat soil), THE PAYOFF (the same garden:
 // the soil bag folded shut and put aside, Basil waters the sapling (GLUG!), its crown turned to the sunshine: "So THAT's how! Light, water and
 // air. You make your own lunch, little tree!"), the MARK SENTENCE cards (3), THE CLOSE, the KEY-WORD SHELF and the shot list.
+/* fix pass (12 Dec, teacher: "no buddy ever frozen"): a bystander's idle on the Explained buddy rig (lib.js stageCast): a slow glance (the lean
+   eases one way and back) and a small nod-hop every 2-3 s at a time of its own. Spread into a stageCast's options: { ...idleBud603(t, 3, -2) } */
+const idleBud603 = (t, seed, look0 = 0) => ({ look: look0 + 3.2 * Math.sin(t * 1.15 + seed) + 1.8 * Math.sin(t * .41 + seed * 2.3),
+  jump: [-1, 0, 1].map((i) => { const k = Math.floor(t / 2.6) + i; return [k * 2.6 + 1.6 * hash(k, seed), 8]; }) });
 /* ---------------------------------------------------------------- side by side ---------------------------------------------------------------- */
 // 32: the side by side on a cream ground: the leaf in the middle, IN at the left, OUT at the right, joined by plain lines: SIDE BY SIDE
 function shotInOut(t) { const a = clamp((t - MK("sin") + .2) / .4), b = clamp((t - MK("sout") + .2) / .4);
@@ -29,10 +33,10 @@ function shotMomoSoil(t) { return softGround("#0F4A5A", "#1E6A7A", 351) + roundP
 const PX36 = { x: 900, y: 640, k: 1.25 };
 function shotRoots(t) { const q = (x, y) => [PX36.x + x * PX36.k, PX36.y + y * PX36.k];
   const [rx, ry] = q(150, 160), [mx, my] = q(-140, 200), [lx, ly] = q(110, -330);
-  return softGround("#E4F3FF", "#FFFFFF", 361) + TF(PX36.x, PX36.y, PX36.k, plantX02(t, {}))
+  return softGround("#E4F3FF", "#FFFFFF", 361) + TF(PX36.x, PX36.y, PX36.k, plantX02(t, { see: 1, food: false }))   /* fix pass 12 Dec (audit: a still insert): water drops rise from the roots up the stem */
     + leadA(t, MK("sroot") - .1, 1500, 760, rx, ry) + chipA(t, MK("sroot") - .1, 1560, 760, "WATER", 46, "#fff", "#1F6FB0")
     + leadA(t, MK("smin") - .1, 400, 960, mx, my) + chipA(t, MK("smin") - .1, 400, 980, "MINERAL SALTS", 44, "#fff", "#7A4A24")
-    + leadA(t, MK("sfood") - .1, 1500, 340, lx, ly) + chipA(t, MK("sfood") - .1, 1530, 330, "FOOD MADE HERE", 44, P.sun); }
+    + leadA(t, MK("sfood") - .1, 600, 330, lx, ly) + chipA(t, MK("sfood") - .1, 440, 320, "FOOD MADE HERE", 44, P.sun)   /* fix pass 12 Dec: clear of the key-word shelf */; }
 // 37 CU: Basil (not lunch: arms crossed, a small nod), the soil bag in a round panel beside him (a deep brown ground)
 function shotBasilLunch(t) { return softGround("#4A2E1E", "#6A4632", 371) + roundPanel(1360, 660, 260, `<rect x="1100" y="400" width="520" height="520" fill="#EAF6DC"/>` + TF(1360, 830, .95, soilBag603(t, { open: 0 })), "#EAF6DC", "bl603")
     + stageCast("basil", 650, 1430, 1170, t, { look: 2, poses: [[0, "arms_crossed"], [LA("s106") - .15, "sit"], [LB("s106") + .1, "arms_crossed"]], jump: [[LB("s106") + .3, 8]] }) + say("s106", 1060, 170, t, { maxW: 560 }); }
@@ -79,13 +83,13 @@ const SH_SPOT = () => [
   { t0: SCN.spot.t0, kind: "INS", subj: ["easel", "pip"], scene: "spot", label: "INSERT (Pip the host): Pip beside his easel MY NOTES in the garden; line 1 lights as he reads",
     render: (t) => spotBG(t) + TF(1200, 1150, .64, easelP603(t, { lit: noteLit(t) })) + stageCast("pip", 430, 1350, 800, t, { look: 3, noreact: true, poses: [[0, "pointing"], [LA("n101") - .15, "sit"]] }) + say("n101", 700, 170, t, { maxW: 660, size: 40 }) + HUD(t) },
   { t0: gapCut("n101", "n102"), kind: "INS", subj: ["easel-lines", "pip"], scene: "spot", label: "INSERT: the easel close: line 2 lit (leaves take in oxygen and give out carbon dioxide for photosynthesis; the doodle: OXYGEN in, CARBON DIOXIDE out), then line 3 lit (the soil gives a plant water and mineral salts); Pip small at the side, reading", away: 1,
-    render: (t) => spotBG(t, 600) + TF(EZ.x, EZ.y, EZ.k, easelP603(t, { lit: noteLit(t) })) + stageCast("pip", 1760, 1092, 290, t, { flip: true, look: -3, poses: [[0, "sit"]] }) + say("n102", 880, 170, t, { maxW: 640, size: 40 }) + say("n102b", 880, 170, t, { maxW: 640, size: 40 }) + HUD(t) },
+    render: (t) => spotBG(t, 600) + TF(EZ.x, EZ.y - 30 * clamp((t - gapCut("n101", "n102")) / 9), EZ.k * (1 + .035 * eio(clamp((t - gapCut("n101", "n102")) / 9))), easelP603(t, { lit: noteLit(t) })) /* fix pass: slow push-in on the easel */ + stageCast("pip", 1735, 1058, 290, t, { flip: true, poses: [[0, "sit"]], ...idleBud603(t, 8, -3) })   /* fix pass 12 Dec: fully in frame */ + say("n102", 880, 170, t, { maxW: 640, size: 40 }) + say("n102b", 880, 170, t, { maxW: 640, size: 40 }) + HUD(t) },
   { t0: gapCut("n102b", "n103"), kind: "INS", subj: ["prompt"], scene: "spot", label: "INSERT: SPOT THE MISTAKE? CROSS YOUR ARMS! (the YOU arms crossed; the easel small behind)", away: 1, render: (t) => shotPrompt(t) + HUD(t) },
   { t0: LB("n103") + .2, kind: "CARD", subj: ["spot-ring"], scene: "spot", label: "CARD: the arms-crossed ring (5 s), all three lines of the notes big beside it; Pip small, shy", render: (t) => shotSpotRing(t) + HUD(t) },
   { t0: MK("bells") + .9, kind: "INS", subj: ["easel-fix", "pip"], scene: "spot", label: "INSERT: 'oxygen and give out carbon dioxide' struck through in red; 'Leaves take in carbon dioxide and give out oxygen.' in green under it; the doodle's arrows flip round; Pip shy at the side", away: 1,
-    render: (t) => spotBG(t, 1300) + TF(EZ.x, EZ.y, EZ.k, easelP603(t, { lit: [0, 0, 0], ...fixState(t) })) + stageCast("pip", 1760, 1080, 290, t, { flip: true, look: -3, poses: [[0, "oops"]], keepPose: true }) + HUD(t) },
+    render: (t) => spotBG(t, 1300) + TF(EZ.x, EZ.y, EZ.k, easelP603(t, { lit: [0, 0, 0], ...fixState(t) })) + stageCast("pip", 1735, 1058, 290, t, { flip: true, poses: [[0, "oops"]], keepPose: true, ...idleBud603(t, 9, -3) }) + HUD(t) },
   { t0: gapCut("n104", "n105"), kind: "CU", subj: ["pip"], scene: "spot", label: "CLOSE-UP: Pip shy (oops before and after his line; his talking painting while he speaks), the corrected line beside him",
-    render: (t) => softGround("#2A2A6A", "#3E3E8A", 431) + LAB(TF(1400, 740, .8, fixedCard())) + stageCast("pip", 620, 1430, 1130, t, { look: 2, poses: [[0, "oops"], [LA("n105") - .15, "sit"], [LB("n105") + .1, "oops"]] }) + say("n105", 900, 190, t, { maxW: 560 }) + HUD(t) },
+    render: (t) => softGround("#2A2A6A", "#3E3E8A", 431) + LAB(TF(1460, 760, .74, fixedCard()))   /* fix pass 12 Dec: clear of Pip's ear */ + stageCast("pip", 620, 1430, 1130, t, { look: 2, poses: [[0, "oops"], [LA("n105") - .15, "sit"], [LB("n105") + .1, "oops"]] }) + say("n105", 900, 190, t, { maxW: 560 }) + HUD(t) },
   { t0: gapCut("n105", "n106"), kind: "MED", subj: ["momo", "basil", "pip", "easel"], scene: "spot", label: "MEDIUM: the easel, the MARK SENTENCE strip; Momo reads it (confident), Basil arms crossed, Pip shy",
     render: (t) => spotBG(t, 1000) + TF(920, 800, .4, easelP603(t, { strike: 1, fix: 1 })) + markStrip(t, "n106", 930, ["carbon", "dioxide", "oxygen", "tiny", "openings"], 960, 8)
       + stageCast("momo", 230, 900, 300, t, { look: 3, poses: [[0, "pointing"], [LA("n106") - .15, "sit"], [LB("n106") + .1, "cheer"]] }) + stageCast("basil", 1420, 900, 310, t, { flip: true, look: -3, poses: [[0, "arms_crossed"]] }) + stageCast("pip", 1740, 902, 290, t, { flip: true, look: -3, poses: [[0, "oops"]], keepPose: true })
@@ -105,12 +109,15 @@ function shotWillowSugar(t, o = {}) { const sg = o.bare ? 0 : clamp((t - MK("asu
 // MOST OF ITS NEW MASS
 function shotMass(t) { const a = clamp((t - MK("aair") + .2) / .6), w = clamp((t - MK("awater") + .2) / .6);
   return softGround("#163F78", "#2F72B8", 481) + TF(900, 1050, .95, willow603(t, { g: 1 }))
-    + arrow518(210, 230, 640, 420, COC518, a, 34) + (a > .3 ? TF(260, 180, 1, tag519("CARBON DIOXIDE", 36)) : "") + chipA(t, MK("aair") - .1, 300, 520, "FROM THE AIR", 40, "#fff", "#2F4F88")
+    + arrow518(210, 230, 640, 420, COC518, a, 34) + (a > .3 ? TF(260, 180, 1, tag519("CARBON DIOXIDE", 36)) : "")
+    /* fix pass 12 Dec (audit: static arrows): a puff of carbon dioxide and a water drop keep travelling along the arrows into the tree */
+    + (a >= 1 ? OP(Math.min(1, 4 * Math.sin(Math.PI * ((t * .5) % 1))), TF(lerp(240, 610, (t * .5) % 1), lerp(243, 407, (t * .5) % 1), .55, gasIcon603(COC518, t))) : "")
+    + (w >= 1 ? OP(Math.min(1, 4 * Math.sin(Math.PI * ((t * .5 + .5) % 1))), wdrop515(lerp(1460, 1000, (t * .5 + .5) % 1), lerp(842, 638, (t * .5 + .5) % 1), 22)) : "") + chipA(t, MK("aair") - .1, 300, 520, "FROM THE AIR", 40, "#fff", "#2F4F88")
     + arrow518(1500, 860, 960, 620, "#3AA6E8", w, 34) + (w > .3 ? TF(1560, 920, 1, tag519("WATER", 38)) : "")
     + chipA(t, MK("amass") - .1, 1440, 1010, "MOST OF ITS NEW MASS", 44, P.sun); }
 const SH_ANSWER = () => [
   { t0: SCN.answer.t0, kind: "INS", subj: ["cards-answer"], scene: "answer", label: "INSERT: the answer: card 1 (it made its own food) lights up: THE ANSWER", away: 1,
-    render: (t) => bg("daystage") + stageQ(t, QTXT) + cards3(t, [480, 960, 1440], 600, .95, { glow: (n) => n === 1 && t >= MK("anumber") - .1 ? 1 : 0, stamp: (n) => n === 1 ? ["THE ANSWER", MK("a1") + .2] : null }) + HUD(t) },
+    render: (t) => bg("daystage") + stageQ(t, QTXT) + cards3(t, [480, 960, 1440], 600, .95, { glow: (n) => n === 1 && t >= MK("anumber") - .1 ? 1 : 0, stamp: (n) => n === 1 ? ["THE ANSWER", MK("a1") + .2] : null, bob: (n) => 7 * Math.sin(t * 1.8 + n * 1.3) * (n === 1 ? 1.6 : 1), shine: (n) => n === 1 ? ((t - MK("a1") - .5) / 1.6) % 1 : 0 }) + HUD(t) },
   { t0: gapCut("a101", "a102"), kind: "INS", subj: ["willow-sugar"], scene: "answer", label: "INSERT: the willow and the soil bars again; SUGAR (chips) in its leaves: SUGAR: MADE IN THE LEAVES, THE SOIL: HARDLY CHANGED", render: (t) => shotWillowSugar(t) + HUD(t) },
   { t0: gapCut("a102", "a103"), kind: "INS", subj: ["willow-mass"], scene: "answer", label: "INSERT: arrows from the air (CARBON DIOXIDE) and from the pot (WATER) into the growing tree: MOST OF ITS NEW MASS", render: (t) => shotMass(t) + HUD(t) },
   /* card 3 (Basil) here: msCard(2) */
@@ -164,7 +171,7 @@ function msShot(t, i) { const m = MSC[i], R = msLine(m), t0 = gapCut(m.sid, m.id
   return msDeco(i, m.bgc) + msBuddy(t, m, [[0, "sit"]], [])
     + LAB(withLine(m, (id) => markCard(t, { id, text: R.text, keys: m.keys, keyAt: m.keyAt, n: `${i + 1} of ${MSC.length}`, t0: t0 - 1, x: 600, y: 210, w: 1250, size: m.size, footer: MSFOOT })))
     + LAB(T(1200, 985, "Write it this way in your exam.", 42, "#FFF6DA", { w: 600, x: `stroke="${P.ink}" stroke-width="8" stroke-linejoin="round" paint-order="stroke"` }))
-    + (m.others ? stageCast(m.others[0], 1600, 1085, 240, t, { flip: true, look: -2, poses: [[0, "sit"]] }) + stageCast(m.others[1], 1780, 1085, 250, t, { flip: true, look: -2, poses: [[0, "sit"]] }) : "") + HUD(t); }
+    + (m.others ? stageCast(m.others[0], 1600, 1085, 240, t, { flip: true, poses: [[0, "sit"]], ...idleBud603(t, 1, -2) }) + stageCast(m.others[1], 1780, 1085, 250, t, { flip: true, poses: [[0, "sit"]], ...idleBud603(t, 2, -2) }) : "") + HUD(t); }
 function msIntro(t, i, t0) { const m = MSC[i], S = TL.lines[m.sid], R = msLine(m);
   return msSet(t, m) + `<rect width="1920" height="1080" fill="${P.night}" opacity=".35"/>`
     + OP(clamp((t - t0 - .1) / .3), msBuddy(t, m, [[0, "sit"], [S.end + .1, "pointing"], [S.end + 1.0, "sit"]], [[S.t - .1, 20]]))
@@ -183,13 +190,13 @@ const SH_END = () => [
   { t0: SCN.home.t0, kind: "WIDE", subj: ["momo", "pip", "basil", "stage"], scene: "home", label: "WIDE: tell someone at home! (the trio wave, then paws down)",
     render: (t) => bg("daystage") + stageCast("momo", 560, 1040, 400, t, { poses: [[0, "sit"], ...waveOnce(SCN.home.t0 + .2)], look: 3 }) + stageCast("pip", 960, 1040, 380, t, { poses: [[0, "sit"], ...waveOnce(SCN.home.t0 + .35)] }) + stageCast("basil", 1360, 1040, 400, t, { flip: true, look: -3, poses: [[0, "sit"], ...waveOnce(SCN.home.t0 + .5)], jump: [[SCN.home.t0 + .4, 14]] }) + logo(t) },
   { t0: SCN.kwrecap.t0, kind: "CARD", subj: ["kw-1"], scene: "kwrecap", label: "CARD: the key-word read-along (1, 2)",
-    render: (t) => sunburst(t) + stageCast("momo", 230, 1060, 300, t, { poses: [[0, "sit"]] }) + stageCast("basil", 1690, 1060, 300, t, { flip: true, poses: [[0, "sit"]] }) + logo(t) },
+    render: (t) => sunburst(t) + stageCast("momo", 230, 1060, 300, t, { poses: [[0, "sit"]], ...idleBud603(t, 4, 0) }) + stageCast("basil", 1690, 1060, 300, t, { flip: true, poses: [[0, "sit"]], ...idleBud603(t, 5, 0) }) + logo(t) },
   { t0: gapCut("uk_photosynthesis", "hk_tiny_openings"), kind: "MED", subj: ["kw-2", "pip", "basil"], scene: "kwrecap", label: "MEDIUM: Pip and Basil read along (3, 4)",
     render: (t) => `<rect width="1920" height="1080" fill="#1E5A3A"/>` + `<g opacity=".3" transform="translate(960 540) rotate(${n2(-t * 8)})">${[...Array(12)].map((_, i) => `<path d="M0 0 L${n2(1400 * Math.cos(i * Math.PI / 6))} ${n2(1400 * Math.sin(i * Math.PI / 6))} L${n2(1400 * Math.cos(i * Math.PI / 6 + .16))} ${n2(1400 * Math.sin(i * Math.PI / 6 + .16))}Z" fill="#6FCF7A"/>`).join("")}</g>`
-      + stageCast("pip", 300, 1230, 520, t, { poses: [[0, "sit"]] }) + stageCast("basil", 1620, 1230, 520, t, { flip: true, poses: [[0, "sit"]] }) + logo(t) },
+      + stageCast("pip", 300, 1230, 520, t, { poses: [[0, "sit"]], ...idleBud603(t, 6, 0) }) + stageCast("basil", 1620, 1230, 520, t, { flip: true, poses: [[0, "sit"]], ...idleBud603(t, 7, 0) }) + logo(t) },
   { t0: gapCut("uk_carbon_dioxide", "hk_oxygen"), kind: "WIDE", subj: ["kw-3", "momo", "pip", "basil"], scene: "kwrecap", label: "WIDE: the read-along, the last pill (5, Well done!)",
     render: (t) => `<rect width="1920" height="1080" fill="#0F6E8C"/>` + `<g opacity=".28" transform="translate(960 540) rotate(${n2(t * 7)})">${[...Array(14)].map((_, i) => `<path d="M0 0 L${n2(1400 * Math.cos(i * Math.PI / 7))} ${n2(1400 * Math.sin(i * Math.PI / 7))} L${n2(1400 * Math.cos(i * Math.PI / 7 + .14))} ${n2(1400 * Math.sin(i * Math.PI / 7 + .14))}Z" fill="${P.sun}"/>`).join("")}</g>`
-      + stageCast("momo", 200, 1070, 280, t, { poses: [[0, "sit"]], look: 3 }) + stageCast("pip", 1510, 1070, 270, t, { flip: true, poses: [[0, "sit"]], look: -3 }) + stageCast("basil", 1750, 1070, 280, t, { flip: true, poses: [[0, "sit"]], look: -3 })
+      + stageCast("momo", 200, 1070, 280, t, { poses: [[0, "sit"]], ...idleBud603(t, 8, 3) }) + stageCast("pip", 1510, 1070, 270, t, { flip: true, poses: [[0, "sit"]], ...idleBud603(t, 9, -3) }) + stageCast("basil", 1750, 1070, 280, t, { flip: true, poses: [[0, "sit"]], ...idleBud603(t, 10, -3) })
       + (t >= LA("h864") - .1 ? TF(960, 1000, spring(t, LA("h864") - .1, .4), T(0, 34, "Well done!", 96, "#fff", { ls: 4, x: `stroke="${P.ink}" stroke-width="16" stroke-linejoin="round" paint-order="stroke"` })) : "") + logo(t) },
   { t0: SCN.nyk.t0, kind: "WIDE", subj: ["momo", "pip", "basil"], scene: "nyk", label: "WIDE: Say it with us! Ready? One! Two!",
     render: (t) => sunburst(t) + stageCast("momo", 560, 1040, 420, t, { poses: [[0, "sit"]], look: 3 }) + stageCast("pip", 960, 1040, 410, t, { poses: [[0, "sit"]] }) + stageCast("basil", 1360, 1040, 420, t, { flip: true, poses: [[0, "sit"]], look: -3 })

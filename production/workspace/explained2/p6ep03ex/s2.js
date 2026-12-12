@@ -24,17 +24,17 @@ function shotLeafGlow(t, o = {}) { const g = o.bare ? .6 : clamp((t - MK("zgreen
     + (o.bare ? "" : leadA(t, MK("kwchl") + 2.4, 1500, 880, 1180, 640) + chipA(t, MK("kwchl") + 2.4, 1500, 900, "GREEN SUBSTANCE: CHLOROPHYLL", 40, "#fff", "#2E7A28")); }
 // 17 INSERT: a deep blue ground: light rays reaching the leaf, caught in the green (soft glints) (PHOTOSYNTHESIS pops): TRAPS LIGHT, MAKES FOOD
 function shotLeafRays(t) { const r = clamp((t - LA("z103") + .3) / .6), tr = clamp((t - MK("ztrap") + .1) / .6);
-  return softGround("#16324A", "#24506E", 171) + `<circle cx="300" cy="150" r="120" fill="url(#e603Sun)"/>` + TF(300, 150, 1.3, sunIcon603(1)) + TF(1060, 660, .82, leaf603(t, { L: 1250, glow: .7, rays: r, trap: tr }))
+  return softGround("#16324A", "#24506E", 171) + sunTex603(300, 150, 100, t, { halo: .6 }) + TF(1060, 660, .82, leaf603(t, { L: 1250, glow: .7, rays: r, trap: tr }))
     + chipA(t, MK("ztrap") - .1, 560, 990, "TRAPS LIGHT", 48, P.sun) + chipA(t, MK("zfood") - .1, 1320, 990, "SO THE LEAF CAN MAKE FOOD", 40, "#fff", "#2E7A28"); }
 // 20 INSERT: a pale lilac ground: the leaf turned over (its paler underside): rows of tiny openings; one ringed in red (TINY OPENINGS pops)
 const OPX = [1180, 470];   // the opening ringed (screen), on the leaf's underside
 function shotUnder(t) { const turn = clamp((t - MK("zturn") + .1) / .5), r = clamp((t - MK("kwtiny") - .1) / .7);
   const leaf = turn < .5 ? leaf603(t, { L: 1250, glow: .4 }) : leaf603(t, { L: 1250, under: 1 });
   return softGround("#EFE8FA", "#FFFFFF", 201) + `<g transform="translate(900 560) scale(${n2(Math.max(.02, Math.abs(1 - 2 * turn)))} 1)">${leaf}</g>`
-    + (turn >= 1 ? TF(OPX[0], OPX[1], 1, tinyOpen518(0, 0, 1.6, 20)) + LAB(redTrace(ringTrace(OPX[0], OPX[1], 105), r, 9)) : "")
+    + (turn >= 1 ? TF(OPX[0], OPX[1], 1, tinyOpenA603(0, 0, 1.6, 20, .6 + .4 * Math.sin(t * 1.6))) + LAB(redTrace(ringTrace(OPX[0], OPX[1], 105), r, 9)) : "")
     + leadA(t, MK("kwtiny") + 2.4, 1500, 860, OPX[0] + 70, OPX[1] + 80) + chipA(t, MK("kwtiny") + 2.4, 1500, 880, "TINY OPENINGS", 48, "#fff", "#5A3A8A"); }
 // 21 CLOSE-UP: Momo (delighted: tiny doors!), one tiny opening close in a round panel beside her (a deep teal ground)
-function shotMomoDoors(t) { return softGround("#0F4A5A", "#1E6A7A", 211) + roundPanel(1350, 650, 270, `<rect x="1080" y="380" width="540" height="540" fill="#86C66A"/>` + tinyOpen518(1350, 650, 3.6, 0), "#86C66A", "md603")
+function shotMomoDoors(t) { return softGround("#0F4A5A", "#1E6A7A", 211) + roundPanel(1350, 650, 270, `<rect x="1080" y="380" width="540" height="540" fill="#86C66A"/>` + tinyOpenA603(1350, 650, 3.6, 0, .65 + .35 * Math.sin(t * 1.5)), "#86C66A", "md603")
     + stageCast("momo", 600, 1430, 1150, t, { look: 2, poses: [[0, "surprised"], [LA("z105") - .15, "sit"], [LB("z105") + .1, "cheer"]] }) + say("z105", 1060, 170, t, { maxW: 520 }); }
 // 22 INSERT: one tiny opening close (its own green ground): a CARBON DIOXIDE arrow in, an OXYGEN arrow out (CARBON DIOXIDE and OXYGEN pop)
 function shotGases(t) { const co = clamp((t - MK("kwco2") - .1) / .8), ox = clamp((t - MK("kwox") - .1) / .8);
@@ -86,9 +86,9 @@ function shotMake(t) { const g = clamp((t - MK("rtrap") + .2) / .6), sg = clamp(
     + sfxWord(t, MK("rox") + .1, 1240, 860, "FIZZ!", { size: 80, d: 1.2, rot: 8 }) + chipA(t, MK("rtrap") - .1, 520, 160, "THE GREEN TRAPS THE LIGHT", 40, P.sun); }
 // 27 INSERT: a deep green ground: one SUGAR chip big and glowing (THE PLANT'S FOOD); in a round panel at the right, oxygen drifting out of a
 // tiny opening into the air
-function shotFoodOut(t) { const u = (t * .45) % 1, a = clamp((t - MK("rout") + .4) / .5);
-  const sky = `<rect x="1100" y="260" width="620" height="620" fill="#CFEAFF"/><path d="M1100 700 Q1410 650 1720 700 V880 H1100Z" fill="#5FAE40" stroke="#2E7A22" stroke-width="6"/>` + tinyOpen518(1410, 690, 1.6, 0)
-    + OP(a * Math.sin(Math.PI * u), TF(1410 + 40 * Math.sin(u * 6), lerp(640, 360, u), 1, tag519("OXYGEN", 40)));
+/* fix pass 12 Dec (audit: the panel empty for 3 s): a steady stream of oxygen leaves the opening from the first frame */
+function shotFoodOut(t) { const ox = (ph) => { const u = (t * .45 + ph) % 1; return OP(Math.min(1, 3 * Math.sin(Math.PI * u)), TF(1410 + 40 * Math.sin(u * 6 + ph * 3), lerp(640, 330, u), 1, tag519("OXYGEN", 40))); };
+  const sky = `<rect x="1100" y="260" width="620" height="620" fill="#CFEAFF"/><path d="M1100 700 Q1410 650 1720 700 V880 H1100Z" fill="#5FAE40" stroke="#2E7A22" stroke-width="6"/>` + tinyOpenA603(1410, 690, 1.6, 0, .7 + .3 * Math.sin(t * 2)) + ox(0) + ox(.5);
   return softGround("#1E5A2A", "#2E7A3A", 271) + glow519(560, 520, 360, .55 + .2 * Math.sin(t * 4)) + TF(560, 520, 2.6 + .05 * Math.sin(t * 3), sugar603(1))
     + roundPanel(1410, 570, 310, sky, "#CFEAFF", "fo603") + chipA(t, MK("rfood") - .1, 560, 860, "THE PLANT'S FOOD", 50, P.sun) + chipA(t, MK("rout") - .1, 1410, 960, "OXYGEN: OUT INTO THE AIR", 40, "#fff", OXC518); }
 // 28 TWO-SHOT: Pip and Momo big inside the leaf beside a sugar chip; Pip amazed: so the food is made from water, air and light?

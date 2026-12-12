@@ -40,8 +40,20 @@
 // (no numbers). Gases are words and arrows, never dots; no particles, no molecules.
 window.XDEFSE4C = ((prev) => () => (prev ? prev() : "")
   + lg("e603Leaf", [[0, "#6BCB4E"], [1, "#2F8A2C"]]) + lg("e603LeafU", [[0, "#B6E29A"], [1, "#86C66A"]]) + lg("e603Pot", [[0, "#E2875A"], [1, "#B8572E"]], 1, 0)
-  + lg("e603Bag", [[0, "#5E8A3A"], [1, "#3E6A26"]], 1, 0) + rg("e603Glow", [[0, "#FFF6A8", .95], [.5, "#C8F27A", .45], [1, "#8AE04A", 0]]) + rg("e603Sun", [[0, "#FFF6B0", .9], [1, "#FFE36E", 0]]))(window.XDEFSE4C);
+  + lg("e603Bag", [[0, "#5E8A3A"], [1, "#3E6A26"]], 1, 0) + rg("e603Glow", [[0, "#FFF6A8", .95], [.5, "#C8F27A", .45], [1, "#8AE04A", 0]]) + rg("e603Sun", [[0, "#FFF6B0", .9], [1, "#FFE36E", 0]])
+  + rg("e603SunBody", [[0, "#FFF8C8"], [.45, "#FFE04A"], [.8, "#FFB81E"], [1, "#F28A12"]]) + rg("e603Gran", [[0, "#FFF6B8", .9], [1, "#FFF6B8", 0]]) + rg("e603Spot", [[0, "#B85A08", .75], [1, "#D9780E", 0]]) + rg("e603Warm", [[0, "#FFE27A", .7], [1, "#FFB020", 0]]))(window.XDEFSE4C);
 const INK603 = INK519, FAM603 = "Atkinson Hyperlegible";
+/* fix pass (12 Dec, teacher: "the Sun with a glowing, textured surface"; as P6 EP2's sunGlow602): a real-looking Sun, never a face: a disc
+   (radius .8 r) with a limb-darkened surface, drifting granules and two small sunspots, a corona, turning shimmering rays, a warm halo */
+function sunTex603(x, y, r, t = 0, o = {}) { const b = 1 + .02 * Math.sin(t * 1.3), R = r * .8 * b, rot = t * 4, RD = Math.PI / 180;
+  let s = `<circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(r * 2.3 * b)}" fill="url(#e603Warm)" opacity="${n2(o.halo === undefined ? .55 : o.halo)}"/>`;
+  for (let i = 0; i < 16; i++) { const a = (i * 22.5 + rot) * RD, L = R * ((i % 2 ? 1.34 : 1.55) + .06 * Math.sin(t * 2.2 + i * 1.7)), w = R * (i % 2 ? .09 : .13), c = Math.cos(a), sn = Math.sin(a), px = -sn * w, py = c * w;
+    s += `<path d="M${n2(x + c * R * .96 + px)} ${n2(y + sn * R * .96 + py)} L${n2(x + c * L)} ${n2(y + sn * L)} L${n2(x + c * R * .96 - px)} ${n2(y + sn * R * .96 - py)}Z" fill="${i % 2 ? "#FFE680" : "#FFC83A"}" opacity="${n2(.75 + .2 * Math.sin(t * 3 + i))}"/>`; }
+  s += `<circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(R * 1.1)}" fill="#FFE680" opacity="${n2(.45 + .1 * Math.sin(t * 2.4))}"/><circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(R)}" fill="url(#e603SunBody)"/>`;
+  if (R > 18) { for (let i = 0; i < 26; i++) { const a = hash(i, 3) * 6.283 + t * .05 * (i % 2 ? 1 : -1), d = R * .86 * Math.sqrt(hash(i, 7)), gr = R * (.07 + .07 * hash(i, 11));
+      s += `<circle cx="${n2(x + Math.cos(a) * d)}" cy="${n2(y + Math.sin(a) * d)}" r="${n2(gr)}" fill="url(#e603Gran)" opacity="${n2(.45 + .35 * Math.sin(t * 1.7 + i * 2.3))}"/>`; }
+    for (const [a0, d0, k] of [[.9, .45, .1], [2.2, .6, .07]]) { const a = a0 + t * .03; s += `<ellipse cx="${n2(x + Math.cos(a) * R * d0)}" cy="${n2(y + Math.sin(a) * R * d0)}" rx="${n2(R * k)}" ry="${n2(R * k * .7)}" fill="url(#e603Spot)"/>`; } }
+  return s + `<circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(R)}" fill="none" stroke="#FFF3B0" stroke-width="${n2(Math.max(2, R * .03))}" opacity=".7"/>`; }
 let _i603 = 0; const id603 = (p) => p + "603_" + (++_i603);
 const h603 = (i, s = 1) => hash(i, s + 603);
 
@@ -63,7 +75,8 @@ function rainTree603(k = 1) { const t = window._T || 0, sw = 4 * Math.sin(t * .7
     + [...Array(16)].map((_, i) => `<ellipse cx="${n2(-480 + h603(i, 3) * 960)}" cy="${n2(-760 + h603(i, 4) * 200)}" rx="${n2(40 + 30 * h603(i, 5))}" ry="18" fill="#6ABF50" opacity=".55"/>`).join("") + `</g>`;
   return `<g transform="scale(${k})">${s}</g>`; }
 BG.garden603 = () => { let s = `<rect x="-200" y="-120" width="2320" height="900" fill="url(#e57Sky)"/>`;
-  s += `<circle cx="420" cy="110" r="230" fill="url(#e603Sun)"/><circle cx="420" cy="110" r="78" fill="#FFE45A" stroke="#F2A81D" stroke-width="8"/>`;
+  s += `<circle cx="420" cy="110" r="230" fill="url(#e603Sun)"/>`;
+  s += sunTex603(420, 110, 98, window._T || 0, { halo: .4 });   /* fix pass 12 Dec: the textured Sun */
   s += [[1250, 60, 1.3], [1850, 140, .9]].map(([x, y, k]) => TF(x, y, k, `<g fill="#fff" opacity=".9"><ellipse cx="0" cy="0" rx="110" ry="44"/><ellipse cx="70" cy="-24" rx="70" ry="44"/><ellipse cx="-60" cy="-14" rx="60" ry="36"/></g>`)).join("");
   // the school block: two storeys, the corridors with blue railings, windows, a red-brown roof edge (P5 EP7's school, the same garden)
   s += `<rect x="640" y="200" width="1500" height="460" fill="#F3E4C4" stroke="#C9B48E" stroke-width="6"/><rect x="620" y="180" width="1540" height="34" fill="#B8573A"/>`;
@@ -157,8 +170,12 @@ function massBars603(t, o = {}) { const tree = clamp(o.tree || 0), soil = clamp(
   let s = `<g filter="url(#drop)"><rect x="-560" y="-330" width="1120" height="660" rx="34" fill="#FFFDF6"/></g>` + `<path d="M-470 ${base} H500" stroke="${INK603}" stroke-width="7" stroke-linecap="round"/>`
     + `<path d="M-470 ${base} V-260" stroke="${INK603}" stroke-width="7" stroke-linecap="round"/>` + T(-500, -270, "MASS", 34, INK603, { a: "start" });
   const bar = (x, h, col, dk, lab, a = 1) => a <= .02 ? "" : OP(a, `<rect x="${x - 60}" y="${n2(base - h)}" width="120" height="${n2(h)}" rx="10" fill="${col}" stroke="${dk}" stroke-width="6"/>`) + T(x, base + 50, lab, 30, "#5A5470", { read: true });
-  s += bar(-330, 70, "#8ED26E", "#2E7A28", "BEFORE") + bar(-170, lerp(70, H - 20, eio(tree)), "#4FA83E", "#2E6A1C", "AFTER", tree > 0 ? 1 : .25);
-  s += bar(170, 220, "#9A6A44", "#5A3A20", "BEFORE", soil) + bar(330, 216, "#9A6A44", "#5A3A20", "AFTER", soil);
+  /* fix pass 12 Dec (audit): the heights as the real experiment: the soil (about 91 kg) stays a little heavier than the grown tree (about 77
+     kg), the tree started tiny (about 2 kg); the grown bar glows and the two soil bars pulse together (never a still chart) */
+  s += bar(-330, 16, "#8ED26E", "#2E7A28", "BEFORE") + bar(-170, lerp(16, 300, eio(tree)), "#4FA83E", "#2E6A1C", "AFTER", tree > 0 ? 1 : .25);
+  if (tree >= 1) s += `<rect x="-230" y="${base - 300}" width="120" height="300" rx="10" fill="#E8FFB0" opacity="${n2(.18 + .14 * Math.sin(t * 3))}"/>` + TF(-80, base - 330 + 8 * Math.sin(t * 2.4), 1, `<path d="M0 -26 L20 0 H8 V24 H-8 V0 H-20Z" fill="#4FA83E" stroke="${INK603}" stroke-width="4" stroke-linejoin="round"/>`);
+  s += bar(170, 356, "#9A6A44", "#5A3A20", "BEFORE", soil) + bar(330, 354, "#9A6A44", "#5A3A20", "AFTER", soil);
+  if (soil >= 1) s += OP(.5 + .5 * Math.sin(t * 2.6), T(250, base - 380, "=", 60, "#5A3A20"));
   s += T(-250, base + 104, "THE TREE", 40, "#2E6A1C") + (soil > .02 ? OP(soil, T(250, base + 104, "THE SOIL", 40, "#5A3A20")) : "");
   return s; }
 // the card pictures: 1..3 P4 EP2's (a sunlit leaf, a heap of soil, a watering can pouring), 0 the ring's: the willow in its pot and a "?"
@@ -169,6 +186,9 @@ function cardPic603(t, n) { if (n > 0) return cardPic02(t, n);
 // origin its middle, pointing right; L its length. The outline from P4 EP2's leafD02 (its foot at the origin), centred
 const LEAFD603 = (L) => `<path d="${leafD02(L)}" transform="translate(${n2(-L / 2)} 0)"/>`;
 const leafPath603 = (L) => { const W = L * .46, x = -L / 2; return `M${n2(x)} 0 C${n2(x + L * .18)} ${n2(-W * 1.05)} ${n2(x + L * .72)} ${n2(-W * 1.0)} ${n2(x + L)} 0 C${n2(x + L * .74)} ${n2(W * .88)} ${n2(x + L * .2)} ${n2(W * .95)} ${n2(x)} 0Z`; };
+// fix pass 12 Dec (audit: a still underside): a tiny opening that opens and closes (open 0..1: the lips part, the slit widens)
+const tinyOpenA603 = (x, y, k = 1, rot = 0, op = 1) => { const a = 8 + 18 * op, b = 3 + 8 * op;
+  return `<g transform="translate(${n2(x)} ${n2(y)}) rotate(${n2(rot)}) scale(${n2(k)})"><path d="M-46 0 C-46 -40 46 -40 46 0 C46 40 -46 40 -46 0Z" fill="#5FA83A" stroke="#2E6A2A" stroke-width="5"/><path d="M-36 0 C-30 -${n2(a)} 30 -${n2(a)} 36 0 C30 ${n2(a)} -30 ${n2(a)} -36 0Z" fill="#9ED86A" stroke="#2E6A2A" stroke-width="4"/><path d="M-26 0 C-14 -${n2(b)} 14 -${n2(b)} 26 0 C14 ${n2(b)} -14 ${n2(b)} -26 0Z" fill="#1E3A14"/></g>`; };
 function leaf603(t, o = {}) { const L = o.L || 900, W = L * .46, x0 = -L / 2, glow = clamp(o.glow || 0), rays = clamp(o.rays || 0), trap = clamp(o.trap || 0), id = id603("lf"), under = !!o.under;
   let s = `<path d="M${n2(x0 - L * .16)} ${n2(L * .05)} L${n2(x0 + 6)} 0" stroke="#2C6A1C" stroke-width="${n2(L * .03)}" stroke-linecap="round"/>`;
   s += `<path d="${leafPath603(L)}" fill="url(#${under ? "e603LeafU" : "e603Leaf"})" stroke="#1F5A1A" stroke-width="${n2(L * .01 + 3)}"/><clipPath id="${id}"><path d="${leafPath603(L)}"/></clipPath><g clip-path="url(#${id})">`;
@@ -176,7 +196,7 @@ function leaf603(t, o = {}) { const L = o.L || 900, W = L * .46, x0 = -L / 2, gl
   s += `<path d="M${n2(x0)} 0 Q0 ${n2(-W * .05)} ${n2(-x0 - 10)} 0" stroke="${under ? "#E8F6D8" : "#A8E07E"}" stroke-width="${n2(L * .012 + 2)}" fill="none"/>`;
   for (let i = 1; i <= 6; i++) { const x = x0 + L * i / 7.2; s += [-1, 1].map((sd) => `<path d="M${n2(x)} 0 Q${n2(x + L * .06)} ${n2(sd * W * .3)} ${n2(x + L * .12)} ${n2(sd * W * .62)}" stroke="${under ? "#E8F6D8" : "#8ED26E"}" stroke-width="${n2(L * .006 + 1.5)}" fill="none" opacity=".85"/>`).join(""); }
   if (under) { // rows of tiny openings: small two-lipped slits scattered over the underside
-    for (let i = 0; i < 46; i++) { const x = x0 + L * (.1 + .8 * h603(i, 31)), y = (h603(i, 32) - .5) * W * 1.3, r = h603(i, 33) * 60 - 30; s += tinyOpen518(x, y, L / 2400, r); } }
+    for (let i = 0; i < 46; i++) { const x = x0 + L * (.1 + .8 * h603(i, 31)), y = (h603(i, 32) - .5) * W * 1.3, r = h603(i, 33) * 60 - 30; s += tinyOpenA603(x, y, L / 2400, r, .6 + .4 * Math.sin(t * 1.6 + i * 1.3)); } }
   if (glow > .02) s += OP(glow * (.55 + .25 * Math.sin(t * 3)), `<ellipse cx="0" cy="0" rx="${n2(L * .45)}" ry="${n2(W * .6)}" fill="url(#e603Glow)"/>`)
     + OP(glow, [...Array(14)].map((_, i) => { const x = x0 + L * (.15 + .7 * h603(i, 41)), y = (h603(i, 42) - .5) * W * .9, k = .6 + .4 * Math.sin(t * 4 + i * 1.7); return `<circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(L * .012 * k + 2)}" fill="#E8FFB0" opacity="${n2(.6 * k)}"/>`; }).join(""));
   if (trap > .02) s += OP(trap, [...Array(9)].map((_, i) => { const x = x0 + L * (.2 + .6 * h603(i, 51)), y = (h603(i, 52) - .5) * W * .8, k = .5 + .5 * Math.sin(t * 5 + i); return `<g transform="translate(${n2(x)} ${n2(y)}) scale(${n2(L / 900 * (1 + .3 * k))})"><path d="M0 -26 L6 -6 L26 0 L6 6 L0 26 L-6 6 L-26 0 L-6 -6Z" fill="#FFF6B0" opacity="${n2(.5 + .5 * k)}"/></g>`; }).join(""));
@@ -188,10 +208,14 @@ function leaf603(t, o = {}) { const L = o.L || 900, W = L * .46, x0 = -L / 2, gl
 /* ================================================================ one tiny opening close: carbon dioxide in, oxygen out ================================================================ */
 function opening603(t, o = {}) { let s = `<rect width="1920" height="1080" fill="#3E8A2E"/>`;
   for (let i = 0; i < 30; i++) { const x = (i % 6) * 360 - 60 + (Math.floor(i / 6) % 2) * 180, y = Math.floor(i / 6) * 260 - 80; s += `<path d="M${x} ${y} l170 30 l30 170 l-110 120 l-170 -20 l-50 -170z" fill="#5FAE40" stroke="#2E7A22" stroke-width="6"/>`; }
-  s += tinyOpen518(960, 560, 4.6, 0);
+  s += tinyOpenA603(960, 560, 4.6, 0, .75 + .25 * Math.sin(t * 1.4));
   // the arrows low in the frame, clear of the key-word shelf (top right): carbon dioxide in from the lower left, oxygen out to the lower right
   const co = clamp(o.co || 0), ox = clamp(o.ox || 0);
   s += arrow518(130, 960, 740, 660, COC518, co, 46) + arrow518(1180, 660, 1790, 960, OXC518, ox, 46);
+  /* fix pass 12 Dec (audit: static arrows): the gases keep drifting along their arrows, carbon dioxide in, oxygen out */
+  for (let i = 0; i < 2; i++) { const q = (t * .4 + i / 2) % 1, f = Math.min(1, 4 * Math.sin(Math.PI * q));
+    if (co > .9) s += OP(f, TF(lerp(230, 700, q), lerp(870, 640, q) - 50, 1, tag519("CARBON DIOXIDE", 30)));
+    if (ox > .9) s += OP(f, TF(lerp(1220, 1700, q), lerp(640, 880, q) - 50, 1, tag519("OXYGEN", 32))); }
   return s; }
 // a golden SUGAR chip (origin its middle; k its size)
 const sugar603 = (k = 1) => `<g transform="scale(${n2(k)})"><path d="M-78 0 L-44 -44 H44 L78 0 L44 44 H-44Z" fill="#FFC83A" stroke="#8A5A00" stroke-width="6" stroke-linejoin="round"/><path d="M-50 -30 H30" stroke="#FFF0B0" stroke-width="7" stroke-linecap="round" opacity=".8"/>${T(0, 12, "SUGAR", 32, "#5A3A00")}</g>`;
@@ -208,14 +232,23 @@ function rideLeafIn603(t, o = {}) { const wt = clamp(o.water || 0), co = clamp(o
   return s; }
 
 /* ================================================================ the side by side: what goes in, what comes out ================================================================ */
-const sunIcon603 = (k = 1) => `<g transform="scale(${n2(k)})"><circle r="44" fill="#FFC83A" stroke="#C98A00" stroke-width="5"/>${[...Array(8)].map((_, i) => { const a = i * Math.PI / 4; return `<path d="M${n2(58 * Math.cos(a))} ${n2(58 * Math.sin(a))} l${n2(20 * Math.cos(a))} ${n2(20 * Math.sin(a))}" stroke="#FFB52E" stroke-width="8" stroke-linecap="round"/>`; }).join("")}</g>`;
+const sunIcon603 = (k = 1, t = 0) => TF(0, 0, k, sunTex603(0, 0, 58, t, { halo: .35 }));   /* fix pass 12 Dec: the textured Sun (was a flat icon) */
+const sunIconOld603 = (k = 1) => `<g transform="scale(${n2(k)})"><circle r="44" fill="#FFC83A" stroke="#C98A00" stroke-width="5"/>${[...Array(8)].map((_, i) => { const a = i * Math.PI / 4; return `<path d="M${n2(58 * Math.cos(a))} ${n2(58 * Math.sin(a))} l${n2(20 * Math.cos(a))} ${n2(20 * Math.sin(a))}" stroke="#FFB52E" stroke-width="8" stroke-linecap="round"/>`; }).join("")}</g>`;
+// a gas as a puff (no formula: P6 says "carbon dioxide" and "oxygen"): a coloured disc with a white cloud (fix pass 12 Dec: the old badges
+// read "CO" and "O", carbon monoxide and an atom)
+const gasIcon603 = (col, t = 0) => `<circle r="40" fill="${col}" stroke="${INK603}" stroke-width="5"/><g transform="translate(${n2(2 * Math.sin(t * 2))} 4)"><circle cx="-14" cy="4" r="12" fill="#fff"/><circle cx="2" cy="-6" r="15" fill="#fff"/><circle cx="17" cy="4" r="11" fill="#fff"/><rect x="-26" y="4" width="54" height="12" rx="6" fill="#fff"/></g>`;
 function inOut603(t, o = {}) { const a = clamp(o.in === undefined ? 1 : o.in), b = clamp(o.out === undefined ? 1 : o.out), LX = 410, RX = 1470;
-  let s = `<path d="M${LX + 220} 560 H760 M1160 560 H${RX - 220}" stroke="${INK603}" stroke-width="7" stroke-linecap="round"/>` + TF(960, 560, 1, leaf603(t, { L: 440, glow: .6 }));
+  /* fix pass 12 Dec (audit: still panels): the lines are arrows (into the leaf, out of the leaf) and what goes in or comes out keeps moving
+     along them: water, carbon dioxide and light into the leaf; sugar and oxygen out */
+  let s = `<path d="M${LX + 220} 560 H736 M1160 560 H${RX - 244}" stroke="${INK603}" stroke-width="7" stroke-linecap="round"/><path d="M720 540 L756 560 L720 580Z M${RX - 262} 540 L${RX - 226} 560 L${RX - 262} 580Z" fill="${INK603}"/>` + TF(960, 560, 1, leaf603(t, { L: 440, glow: .6, trap: .6 }));
+  if (o.only === undefined) { const mv = (x0, x1, ph, icon, k) => { const q = (t * .45 + ph) % 1; return k > .5 ? OP(Math.min(1, 5 * Math.sin(Math.PI * q)), TF(lerp(x0, x1, q), 530, .5, icon)) : ""; };
+    s += mv(LX + 240, 730, 0, wdrop515(0, 0, 30), a) + mv(LX + 240, 730, .33, gasIcon603(COC518, t), a) + mv(LX + 240, 730, .66, sunTex603(0, 0, 40, t, { halo: .2 }), a)
+      + mv(1190, RX - 250, .1, sugar603(.5), b) + mv(1190, RX - 250, .6, gasIcon603(OXC518, t), b); }
   const panel = (x, head, col, k) => `<g filter="url(#drop)"><rect x="${x - 230}" y="230" width="460" height="660" rx="34" fill="#FFFDF6" opacity="${n2(.5 + .5 * k)}"/></g><rect x="${x - 230}" y="230" width="460" height="100" rx="34" fill="${col}"/>` + T(x, 300, head, 60, "#fff", { ls: 4 });
   s += (o.only === "out" ? "" : panel(LX, "IN", "#1F7FB0", a)) + (o.only === "in" ? "" : panel(RX, "OUT", "#C2410C", b));
-  const row = (x, y, icon, lab, k, col) => OP(.35 + .65 * k, TF(x - 140, y, 1, icon) + T(x + 50, y + 14, lab, lab.length > 8 ? 34 : 40, col || INK603, { read: true }));
-  if (o.only !== "out") s += row(LX, 420, wdrop515(0, 0, 34), "WATER", a, "#1F6FB0") + row(LX, 590, `<circle r="40" fill="${COC518}" stroke="${INK603}" stroke-width="5"/>` + T(0, 12, "CO", 30, "#fff"), "CARBON DIOXIDE", a) + row(LX, 770, sunIcon603(.8), "LIGHT", a, "#B8860B");
-  if (o.only !== "in") s += row(RX, 470, sugar603(.62), "SUGAR", b, "#8A5A00") + row(RX, 690, `<circle r="40" fill="${OXC518}" stroke="${INK603}" stroke-width="5"/>` + T(0, 12, "O", 34, "#fff"), "OXYGEN", b, "#06705A");
+  const row = (x, y, icon, lab, k, col) => OP(.35 + .65 * k, TF(x - 140, y + 6 * Math.sin(t * 2.2 + y * .02), 1, icon) + T(x + (lab.length > 8 ? 62 : 50), y + 14, lab, lab.length > 8 ? 31 : 40, col || INK603, { read: true }));
+  if (o.only !== "out") s += row(LX, 420, wdrop515(0, 0, 34), "WATER", a, "#1F6FB0") + row(LX, 590, gasIcon603(COC518, t), "CARBON DIOXIDE", a) + row(LX, 770, sunIcon603(.8, t), "LIGHT", a, "#B8860B");
+  if (o.only !== "in") s += row(RX, 470, sugar603(.62), "SUGAR", b, "#8A5A00") + row(RX, 690, gasIcon603(OXC518, t), "OXYGEN", b, "#06705A");
   return s; }
 
 /* ================================================================ Pip's MY NOTES easel ================================================================ */

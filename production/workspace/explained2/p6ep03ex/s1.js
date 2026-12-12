@@ -92,7 +92,9 @@ function x2fixCard(t, n, o = {}) { const col = CARDC[n - 1], [l1, l2] = FIXLAB3[
   if (o.glow) s = `<rect x="-252" y="-272" width="504" height="544" rx="44" fill="none" stroke="${P.sun}" stroke-width="${n2(14 * o.glow)}" opacity="${n2(Math.min(1, o.glow))}"/>` + s;
   if (o.stamp && t >= o.stamp[1]) s += TF(0, -70, lerp(2, 1, eo((t - o.stamp[1]) / .15)), `<g transform="rotate(-12)"><rect x="-190" y="-50" width="380" height="100" rx="18" fill="${P.leaf}" stroke="#fff" stroke-width="8"/>${T(0, 22, o.stamp[0], 60, "#fff")}</g>`);
   return s; }
-const cards3 = (t, xs, y, k, o = {}) => [1, 2, 3].map((n) => TF(xs[n - 1], y, k, x2fixCard(t, n, { glow: o.glow ? o.glow(n) : 0, stamp: o.stamp ? o.stamp(n) : null }))).join("");
+// fix pass 12 Dec (audit: still answer cards): o.bob(n) a small up-and-down per card, o.shine(n) 0..1 a light sweeping across a card
+const cards3 = (t, xs, y, k, o = {}) => [1, 2, 3].map((n) => TF(xs[n - 1], y + (o.bob ? o.bob(n) : 0), k, x2fixCard(t, n, { glow: o.glow ? o.glow(n) : 0, stamp: o.stamp ? o.stamp(n) : null })
+  + (o.shine && o.shine(n) > 0 && o.shine(n) < 1 ? `<clipPath id="shn${n}"><rect x="-230" y="-250" width="460" height="500" rx="34"/></clipPath><g clip-path="url(#shn${n})"><path d="M${n2(-420 + 840 * o.shine(n))} -260 l120 0 l-200 520 l-120 0Z" fill="#fff" opacity=".45"/></g>` : ""))).join("");
 const stageQ = (t, txt) => { const z = Math.min(50, 50 * 800 / tw(txt, 50, 700)); return DHUD(T(tw(txt, 50, 700) > 800 ? 870 : 960, 70, txt, z, "#fff", { ls: 2, x: `stroke="${P.ink}" stroke-width="10" stroke-linejoin="round" paint-order="stroke"` })); };   /* the long question shrinks to 1000 px, centred between the logo and the score bar */
 const QTXT = "Where did the tree's food come from?";
 // 7 INSERT: a pale sky ground: the young willow in its big pot of soil on a platform scale, growing over the line; FIVE YEARS filling in turn
@@ -101,7 +103,7 @@ function shotWillow(t) { const g = clamp((t - LA("l102") - .8) / (LB("l102") - L
     + chipA(t, MK("lpot") - .1, 1420, 800, "A POT OF SOIL", 46, "#fff", "#7A4A24") + chipA(t, MK("lwatered") - .1, 1420, 920, "ONLY WATERED", 46, "#fff", "#1F6FB0"); }
 // 8 INSERT: a deep navy ground: the mass bars (THE TREE: BEFORE short, AFTER very tall; THE SOIL: the same before and after); the question
 function shotBars(t, o = {}) { const tr = o.all ? 1 : clamp((t - MK("ltree") + .1) / 1.4), so = o.all ? 1 : clamp((t - MK("lsoil") + .1) / .5), r = o.all ? 0 : clamp((t - MK("lsoil") - .6) / .7);
-  return softGround("#1A2350", "#2A3570", 81) + TF(860, 600, .95, massBars603(t, { tree: tr, soil: so }) + (r > 0 ? LAB(redTrace("M95 -50 H405 V210 H95Z", r, 8 / .95)) : ""))
+  return softGround("#1A2350", "#2A3570", 81) + TF(860, 600, .95, massBars603(t, { tree: tr, soil: so }) + (r > 0 ? LAB(redTrace("M95 -185 H405 V210 H95Z", r, 8 / .95)) : ""))
     + (o.all ? "" : chipA(t, MK("ltree") + .6, 1590, 330, "A LOT MORE MASS", 40, P.sun) + chipA(t, MK("lsoil") + .9, 1590, 780, "HARDLY CHANGED", 40, "#fff", "#5A3A20")); }
 const SH_PICK = () => [
   /* 6 WIDE (the pick opens on its wide): the trio on the game stage; the score bar appears */
