@@ -63,3 +63,11 @@ characters under Heart's narration; shot 36 has a blown-out white patch on the b
   of the chin, clear of the head (no lengthening). Listener head turn limited to 35 degrees.
 - Idle timing is now repeatable (phase from the name, not a random number).
 - `REDO=dry|1 REDO_T=<unix time>` re-renders only shots where Pip or Momo is in view as a listener, plus shot 105 (1,467 pictures).
+
+## Paused on the teacher's instruction (13 Dec 2026)
+
+Teacher: "the ongoing other things will put it to a stop, and resume automatically on Thursday when token resets."
+- The REDO re-render is STOPPED. Shots 0 to 57 are redone (otters, grooming fix); shots 58 to 115 are NOT redone yet.
+- To resume: `REDO=1 REDO_T=$(cat /home/user/render_scratch/film/redo_t) SAMPLES=12 FPS=6 python3 -I ep4_film/ep4_film.py /home/user/render_scratch/film/frames3 58 115`,
+  then ep4_post.py, the sound mix on frames3/shots.json, encode, check, send the corrected cut. If render_scratch is gone, the whole cut must be re-rendered (about 5 hours).
+- `higgsfield_prompts/`: the story as 14 Higgsfield video prompts of 45 seconds each, with one frame sheet per part (from the second cut).
