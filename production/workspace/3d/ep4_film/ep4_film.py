@@ -258,6 +258,11 @@ SH[113] = K("CUT", "MED", "Salesman", low=1, gap=1, only=["Salesman", "Badge", "
 # Teacher, 12 Dec 2026: fewer crowd shots. "The most, include 2 to 3 characters in a scene. Use close up during speech to draw audience
 # closer to these characters." So a spoken line is never played on a wide or crowd shot: it becomes a close-up of the speaker, a group
 # shot keeps at most three, and in close, medium and group shots only the three talking characters nearest the subject stay in the picture.
+if os.environ.get("PORTRAIT"):          # one clean standing portrait of each character at dawn, for the combined cast picture
+    PORT = [("Pip", 0, 1.0), ("Momo", 0, 1.0), ("Basil", 0, 1.0), ("Glitch", 0, 1.0), ("Lim", 0, 1.0), ("Farmer", 0, 1.0), ("EggFarmer", 0, 1.0), ("Ranger", 0, 1.0), ("Salesman", 0, 1.0), ("OtterMum", 0, 1.0), ("OtterPup", 0, 1.0),
+            ("Heron", 20, 1.0), ("Croc", 60, 2.6), ("Lizard", 60, 1.6), ("Goat", 50, 1.3), ("Hen", 50, 1.0), ("Hatch", 60, 1.0)]
+    SH = [K("BANK", "MED", nm_, only=[nm_], set={nm_: S_(-6.0, 1.0, rz_, "stand" if nm_ == "Croc" else "Heron_Stand" if nm_ == "Heron" else None, 1.0, 0.0)}, light="dawn", norain=1, water=-0.30, D=d_) for nm_, rz_, d_ in PORT]
+    ROWS = [("PORTRAIT", 2, "(SFX)", "", "")] * len(SH)
 TALK = ("Pip", "Momo", "Basil", "Glitch", "Lim", "Farmer", "EggFarmer", "Ranger", "Salesman"); CROWD_FIX = []
 for i_, (sh, row) in enumerate(zip(SH, ROWS)):
     spk = {"GLITCH": "Glitch", "Uncle Lim": "Lim", "Egg farmer": "EggFarmer"}.get(row[2], row[2])
