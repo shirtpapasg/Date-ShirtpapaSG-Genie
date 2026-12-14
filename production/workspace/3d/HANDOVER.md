@@ -333,3 +333,11 @@ during speech to draw audience closer to these characters". "there must be 'focu
 the one speaking".
 - Every shot has ONE focus, usually the speaker. A spoken line is played on a close-up of the speaker, not on a wide or crowd shot.
 - At most two to three characters in a shot. Wide shots with everyone are only for a brief establishing moment or action.
+
+## STANDING RULE (teacher, 14 Dec 2026): save tokens in this chat
+"i realised the token consumption is crazy. optimised the usage for this chat."
+- Replies short: result, faults, next step. No long recaps or lists of everything done.
+- Look at pictures only when needed: one small contact sheet (about 1200 px wide), not several large ones. No viewing every test frame.
+- Command output trimmed (grep, tail, cut); never print whole files or long logs.
+- Test the fewest shots that prove a fix; no repeat tests of things already shown to work.
+- No unrequested extras (PDFs, zips, extra copies) unless asked.
