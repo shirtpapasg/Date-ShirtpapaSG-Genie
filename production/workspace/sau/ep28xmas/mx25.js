@@ -539,7 +539,7 @@ S.mxEq = (() => { const s = scene("mxEq", "#4ea8de", "#bde0fe"), st = xWhole(s),
   s.ui = nG(st); s.eqc = mwCard(s.ui, 400, 360, {fill: "#03045e", head: "THE EQUATOR", hcol: "#2d6a4f"}); s.eg = g19Globe(s.eqc.c, 140, {sunAng: 200, sunZ: .8}); s.eg.view(103.8, 10);
   s.eqL = el("path", {fill: "none", stroke: "#ffd60a", "stroke-width": 5, "stroke-dasharray": "12 8"}, s.eqc.c); s.ep = s.eg.pin(103.8, 1.35, "#e63946", "Singapore", {fs: 30, dy: -80});
   s.ans = nG(s.ui); el("rect", xA({x: -470, y: -120, width: 940, height: 240, rx: 44, fill: "#fffaf0", "stroke-width": 8, filter: "url(#sh)"}), s.ans);
-  xT(s.ans, 0, -40, "✗ Not the distance", 58, "#6c757d", {class: ""}); el("path", {d: "M-250 -58 H250", stroke: "#d62828", "stroke-width": 8}, s.ans); xT(s.ans, 0, 70, "✓ The tilt!", 76, "#2d6a4f", {class: ""});
+  xT(s.ans, 0, -40, "✗ The distance", 58, "#6c757d", {class: ""}); el("path", {d: "M-205 -58 H205", stroke: "#d62828", "stroke-width": 8}, s.ans);   /* FIX 17 Dec (round 2): the struck-out idea is "The distance" (striking "Not the distance" read as a double negative) */ xT(s.ans, 0, 70, "✓ The tilt!", 76, "#2d6a4f", {class: ""});
   const MON = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
   s.run = t => { const t0 = SC.mxEq.t0, tG = t0 + 1.75, tW = mW([["j11a", "watch", .3]]), tY1 = mS1(["j11b"]), tHi = mW([["j11b", "high", .3]]), tEq = mW([["j11b", "equator", .5]]),
       tSt = mW([["j11c", "straight", .5]]), tWa = mW([["j11c", "warm", .6]]), tAn = mS0(["j11d"]), tNo = mW([["j11d", "not", .5]]), tTi = mW([["j11d", "tilt", .9]]);

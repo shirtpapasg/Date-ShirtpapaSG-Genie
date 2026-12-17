@@ -67,7 +67,7 @@ they see, and say the idea themselves**. Each concept lands on a buddy's line.
 | j11a | HEART soft | And Singapore? Watch the noon Sun over Singapore through a whole year. | | The noon Sun's arc over the field, months ticking past |
 | j11b | MOMO | It stays high in the sky all year! We're so close to the equator. | | Inset "THE EQUATOR": Singapore's pin on the globe |
 | j11c | PIP | So our sunlight always lands nearly straight down. That's why Singapore is warm all year! | near the equator = warm all year (Pip) | Thermometer steady at about 31 °C |
-| j11d | BASIL | So that's the answer to last time's question. Not the distance. The tilt! | the answer (Basil) | |
+| j11d | BASIL | So that's the answer to last time's question. Not the distance. The tilt! | the answer (Basil) | Answer card: "✗ The distance" is crossed out, then "✓ The tilt!" |
 | j12 | (silent) | | | Our bubbles burst in golden sparkles: Orchard Road at night, its light-up still dark |
 | pip2 | PIP | So no snowy Christmas for Singapore! | | People of many kinds walk past |
 | momo2 | MOMO | That's okay. We have lights! | | The strings of lights come on one by one |
@@ -245,3 +245,5 @@ they see, and say the idea themselves**. Each concept lands on a buddy's line.
   mornings and says a white Christmas is rare (pip4), Momo reads Kiritimati off the globe (kir1b), Pip and Basil read the clocks and
   count the hour gaps themselves (kir3, kir4). j9e (closest in January) stays Heart's.
 - Chapters: "Singapore: Orchard Road's lights" starts at 3:36, as the street appears; all chapters re-timed from the new timeline.
+- Found in the final look: the answer card (3:32-3:36) crossed out "✗ Not the distance", which reads as a double negative; it now crosses
+  out "✗ The distance", then ticks "✓ The tilt!". Short 2's atoll clock moved into the sea below the island, clear of the palms.
