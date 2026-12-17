@@ -12,7 +12,7 @@ env = dict(os.environ, NODE_PATH=subprocess.run(['npm', 'root', '-g'], capture_o
 os.makedirs('/dev/shm/ep23/tmpt', exist_ok=True)
 LIBS = f'common.js,geo_map.js,{E}/geo23.js,{E}/kid23.js,{E}/spr23.js,{E}/mouth23.js,{E}/lib23.js,buddy_motion.js,{E}/kit23.js,kit_fixes.js,{E}/scenes.js,{E}/scenes2.js,{E}/pov.js,{E}/mw23.js'
 C = {'ep23': dict(at=214.1, W=1920, Hh=1080, extra=True),
-     'short1': dict(at=30.0, extra=True, W=1080, Hh=1920, white=['WHY DON\'T FISH', 'FREEZE UNDER'], yellow='THE ICE?', size=[100, 100, 124], banner='Still alive! 🐟', bs=84),
+     'short1': dict(at=33.1, extra=True, W=1080, Hh=1920, white=['WHY DON\'T FISH', 'FREEZE UNDER'], yellow='THE ICE?', size=[100, 100, 124], banner='Still alive! 🐟', bs=84),
      'short2': dict(at=5.3, extra=True, tf='translate(540 1180) scale(1.45) translate(-540 -1010)', W=1080, Hh=1920, white=['ICE IS A SOLID.', 'SO WHY DOES'], yellow='IT FLOAT?!', size=[100, 100, 130], banner='Look at the cubes! 🧊', bs=84)}
 fonts = os.path.relpath(f'{H}/fonts/node_modules/@fontsource/fredoka/files', T)
 HEAD = '''<!doctype html><html><head><meta charset="utf-8"><style>
@@ -56,8 +56,8 @@ for name, c in C.items():
         for i, ln in enumerate(lines):
             fs = c['size'][i]; y += fs * 1.06
             ttl += f'<text x="540" y="{y:.0f}" text-anchor="middle" font-size="{fs}" font-weight="700" class="out" stroke-width="{fs * .2:.0f}" fill="{"#ffd60a" if i == len(lines) - 1 else "#fff"}">{ln}</text>'
-        body = (f'<g transform="{c.get("tf", "")}"><image href="{bg}" x="0" y="0" width="1080" height="1920"/></g>'
-                f'<rect width="1080" height="{y + 120:.0f}" fill="url(#top)"/><rect y="1520" width="1080" height="400" fill="url(#bot)"/><rect y="1908" width="1080" height="12" fill="#1b1b3a" opacity=".7"/>'
+        body = (f'<g transform="translate(540 0) scale(1.014) translate(-540 0)"><g transform="{c.get("tf", "")}"><image href="{bg}" x="0" y="0" width="1080" height="1920"/></g></g>'   # 18 Dec: the page's progress bar is pushed off the bottom edge (no dark strip)
+                f'<rect width="1080" height="{y + 120:.0f}" fill="url(#top)"/><rect y="1520" width="1080" height="400" fill="url(#bot)"/>'
                 '<rect x="250" y="60" width="580" height="96" rx="48" fill="#1b1b3a" stroke="#fff" stroke-width="5"/>'
                 '<text x="540" y="125" text-anchor="middle" font-size="54" font-weight="700" fill="#fff">TheOneApp <tspan fill="#ffd60a">Explored</tspan></text>'
                 + ttl + banner(540, 1780, c['banner'], c['bs']))

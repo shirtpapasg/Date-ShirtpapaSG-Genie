@@ -5,7 +5,7 @@
  "outro": 1.6,
  "kws": [
   [
-   "j7",
+   "j7p",
    "freeze",
    "FREEZE",
    "#0077b6"
@@ -59,7 +59,19 @@
    "id": "j7",
    "scene": "povFreeze",
    "soft": true,
-   "text": "At zero degrees, we freeze into ice, a solid! So do we sink, or float?",
+   "text": "Watch the thermometer. What happens to us at zero degrees?",
+   "sfx": [
+    [
+     "crackle@-10",
+     "zero"
+    ]
+   ]
+  },
+  {
+   "id": "j7p",
+   "scene": "povFreeze",
+   "who": "pip",
+   "text": "We freeze into ice, a solid!",
    "sfx": [
     [
      "crackle@-6",
@@ -74,6 +86,12 @@
      "solid+0.4"
     ]
    ]
+  },
+  {
+   "id": "j7q",
+   "scene": "povFreeze",
+   "soft": true,
+   "text": "So do we sink, or float?"
   },
   {
    "id": "j8",

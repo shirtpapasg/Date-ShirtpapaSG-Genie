@@ -90,7 +90,7 @@ S.worldSG = (() => { const s = scene("worldSG", "#48cae4", "#90e0ef"), st = xWho
     popAt(s.lbl, 810, 140, t, t0 + .1); g19PinRun(s.pP, M.pl[0], M.pl[1], t, t0 + .4); g19PinRun(s.pM, M.mac[0], M.mac[1], t, t0 + .7);
     popAt(s.lP, M.pl[0] + 60, M.pl[1] - 120, t, t0 + .5); popAt(s.lM, M.mac[0] - 60, M.mac[1] + 70, t, t0 + .8);
     tf(s.th, "translate(420 850)"); s.th.at(19 * ease(ramp(t, tB + .2, a("nineteen", .5) + .3)) + 30 * (1 - ease(ramp(t, tB + .2, a("nineteen", .5) + .3))));
-    popAt(s.low, 1050, 330, t, a("nineteen", .5), .95); popAt(s.zero, 1000, 560 + 0, t, a("degrees", .6) + .3);
+    popAt(s.low, 960, 330, t, a("nineteen", .5), .8); popAt(s.zero, 1000, 560 + 0, t, a("degrees", .6) + .3);
     tf(s.rv.sun, `translate(1180 320) rotate(${t * 12})`); popAt(s.cC, 810, 110, t, tC + .1); popAt(s.nf, 810, 640, t, a("never", .7));
     eCam(s.cam, 810, 560, lerp(1.2, 1.6, ease(ramp(t, tD, tD + 2)))); s.hk.zoom(lerp(1.2, 1.6, ease(ramp(t, tD, tD + 2))) - .05); s.gl.float(1, t, 1e9); popAt(s.dr, 810, 140, t, a("drink", .95) - .4); };
   return s; })();

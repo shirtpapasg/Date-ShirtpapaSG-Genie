@@ -146,6 +146,9 @@ S.povFreeze = (() => { const s = scene("povFreeze", "#5c677d", "#adb5bd"), st = 
     const e = el("path", {d: `M0 0 L${L} 0 M${L * .3} 0 l30 -24 M${L * .55} 0 l30 22 M${L * .75} 0 l26 -20`, stroke: "#fff", "stroke-width": 5, fill: "none", "stroke-linecap": "round"}, s.frost); e.x0 = x0; e.y0 = y0; e.an = an; e.L = L; e.d0 = rnd() * .5; s.nd.push(e); }
   s.hx = []; [[810, 640, 150], [360, 560, 120], [1260, 560, 120], [560, 900, 110], [1080, 900, 110]].forEach(([x, y, R], i) => { const h = kHex(s.A, R, R * .3); h.x = x; h.y = y; h.R = R; s.hx.push(h); });
   s.c0 = chip(s.A, "0 °C (32 °F)", "#0077b6", {fs: 64});
+  /* 18 Dec (Short 1): a thermometer that drops to 0 °C while Heart asks; Pip says what happens */
+  s.th = el("g", {}, s.A); el("rect", xA({x: -150, y: -250, width: 300, height: 500, rx: 34, fill: "#fff", "stroke-width": 7}), s.th); el("rect", xA({x: -96, y: -200, width: 44, height: 330, rx: 22, fill: "#f1f3f5", "stroke-width": 5}), s.th); s.thC = el("rect", {x: -84, y: 0, width: 20, height: 10, rx: 10, fill: "#e63946"}, s.th); el("circle", xA({cx: -74, cy: 160, r: 40, fill: "#e63946", "stroke-width": 5}), s.th);
+  [4, 3, 2, 1, 0].forEach(v => { const y = 70 - v * 55; el("path", {d: `M-48 ${y} h${v % 2 ? 14 : 26}`, stroke: INK, "stroke-width": 4}, s.th); if (v % 2 === 0) xT(s.th, 50, y + 16, v + " °C", 46, INK); }); s.spk = xSpkS(s, {j7p: "pip"});
   s.B = el("g", {}, st); kBg(s.B, "#e0fbfc", "#a9def9"); s.dk = el("rect", {x: -4000, y: -4000, width: 9000, height: 9000, fill: "#14213d", opacity: 0}, s.B); s.bL = el("g", {}, s.B); s.bR = el("g", {}, s.B);
   el("rect", xA({x: -330, y: -300, width: 660, height: 560, rx: 40, fill: "#4ea8de", "fill-opacity": .35, "stroke-width": 7}), s.bL); el("rect", xA({x: -330, y: -300, width: 660, height: 560, rx: 40, fill: "#bde0f6", "stroke-width": 7}), s.bR);
   s.liq = []; seed = 71; for (let i = 0; i < 18; i++) { const d = kDot(s.bL, 34, "#1d84c6"); d.x = -240 + (i % 6) * 96 + (rnd() - .5) * 30; d.y = -150 + Math.floor(i / 6) * 96 + (rnd() - .5) * 30; d.p = rnd() * 6; s.liq.push(d); }
@@ -153,12 +156,13 @@ S.povFreeze = (() => { const s = scene("povFreeze", "#5c677d", "#adb5bd"), st = 
   s.gl = [[-150, -140], [150, -140], [0, 110]].map(([x, y]) => el("circle", {cx: x, cy: y, r: 50, fill: "#ffd60a", opacity: 0}, s.bR));
   s.rowsL = xRows(s.B, "water", "liquid", INK, "#0077b6", 60, 50); s.rowsR = xRows(s.B, "ice", "solid", INK, "#457b9d", 60, 50);
   s.gap = g19Label(s.B, "gaps, like a honeycomb", "#7b2cbf", 44); s.more = chip(s.B, "THE SAME WATER TAKES UP MORE SPACE", "#e85d04", {fs: 44}); s.sf = g19Label(s.B, "⬇ sink… or float ⬆ ?", "#e85d04", 46);
-  s.run = t => { const a = (w, f) => xW("j7", w, f), t0 = SC.povFreeze.t0, s7 = xSeg("j7"), tB = s7 ? s7.t0 - .3 : 1e9, NO = 1e9, tH = xHas("j7", "honeycomb") ? a("honeycomb", .62) - .1 : NO, tS = xHas("j7", "space") ? a("space", .9) - .25 : NO, tSF = xHas("j7", "sink") ? a("sink", .75) - .15 : NO;
+  s.run = t => { const J = ["j7", "j7p", "j7q"], a = (w, f) => xWa(J, w, f), xHasJ = w => J.some(id => xHas(id, w)), t0 = SC.povFreeze.t0, s7 = xSeg("j7"), sP = xSeg("j7p"), tB = sP ? sP.t0 - .15 : s7 ? s7.t0 - .3 : 1e9, NO = 1e9, tH = xHasJ("honeycomb") ? a("honeycomb", .62) - .1 : NO, tS = xHasJ("space") ? a("space", .9) - .25 : NO, tSF = xHasJ("sink") ? a("sink", .75) - .15 : NO;
+    const tZ0 = sP && s7 ? a("zero", .75) - .1 : t0 + 1.2, kT = sP ? ease(ramp(t, t0 + .2, tZ0)) : 1, vT = 4 * (1 - kT), yT = 70 - vT * 55; set(s.thC, "y", f1(yT)); set(s.thC, "height", f1(150 - yT)); tf(s.th, `translate(${SHORT ? 1210 : 1380} ${SHORT ? 60 : 420}) scale(${(SHORT ? 1 : .8) * Math.max(0, pop(t, t0 + .1))})`); op(s.th, sP ? 1 : 0); s.spk.run(t);
     xVis(s.A, t < tB); xVis(s.B, t >= tB); s.v.run(t * .3);
-    s.nd.forEach(e => { const k = ease(ramp(t, t0 + .1 + e.d0, t0 + .7 + e.d0)); tf(e, `translate(${e.x0} ${e.y0}) rotate(${e.an * 57.3}) scale(${k} 1)`); op(e, k > 0 ? .9 : 0); });
-    s.hx.forEach((h, i) => { const k = ramp(t, t0 + .7 + i * .12, t0 + 1.0 + i * .12), j = 1 - k; tf(h, `translate(${h.x} ${h.y}) rotate(${j * 40}) scale(${lerp(1.5, 1, k)})`); op(h, .3 + .7 * k);
+    s.nd.forEach(e => { const fz = sP ? tZ0 - .2 : t0, k = ease(ramp(t, fz + .1 + e.d0, fz + .7 + e.d0)); tf(e, `translate(${e.x0} ${e.y0}) rotate(${e.an * 57.3}) scale(${k} 1)`); op(e, k > 0 ? .9 : 0); });
+    s.hx.forEach((h, i) => { const fz = sP ? tZ0 - .2 : t0, k = ramp(t, fz + .7 + i * .12, fz + 1.0 + i * .12), j = 1 - k; tf(h, `translate(${h.x} ${h.y}) rotate(${j * 40}) scale(${lerp(1.5, 1, k)})`); op(h, .3 + .7 * k);
       h.d.forEach((d, n) => { const an = n * Math.PI / 3 + Math.PI / 6; tf(d, `translate(${h.R * Math.cos(an) * lerp(1.35, 1, k) + j * 30 * Math.sin(t * 5 + n) + 2 * Math.sin(t * 7 + n)} ${h.R * Math.sin(an) * lerp(1.35, 1, k) + j * 30 * Math.cos(t * 4 + n)})`); }); });
-    popAt(s.c0, 810, 150, t, t0 + 1.2);
+    popAt(s.c0, SHORT ? 745 : 810, SHORT ? -110 : 150, t, tZ0, SHORT ? 1.2 : 1);
     // B: liquid (close, jumbled, moving) beside ice (rings with gaps, held still but jiggling)
     s.gl.forEach(c => op(c, xIn(t, tH, tS + .3) ? .55 + .35 * Math.sin((t - tH) * 6) : 0));
     const tZ = xHas("j7", "lock") ? a("lock", .4) - .1 : NO, z = ease(ramp(t, tZ, tZ + .45)) * (1 - ease(ramp(t, tS - .1, tS + .4))), zs = lerp(.9, SHORT ? 1.5 : 1.1, z); op(s.dk, z); op(s.bL, 1 - z);
@@ -174,7 +178,7 @@ S.povFreeze = (() => { const s = scene("povFreeze", "#5c677d", "#adb5bd"), st = 
    from the lid, not from the water; below, the water stays liquid blue; "ICE LID: it floats" -> on "blanket" "water below: liquid". */
 S.lakeLid = (() => { const s = scene("lakeLid", "#7d8fa3", "#cfd8df"), st = xWhole(s);
   s.cam = el("g", {}, st); s.L = kLakeX(s.cam, {sky1: "#6c7a89", sky2: "#cfd8df", w1: "#5aa9e6", w2: "#1d4e89", snow: true}); s.heat = kHeat(s.cam, 5, "#ff7b00", 120);
-  s.lidL = g19Label(s.cam, "🧊 the ice lid floats ⬇", "#0077b6", 50);
+  s.lidL = g19Label(s.cam, "🧊 the ice lid floats ⬆", "#0077b6", 50);
   s.fishL = [[560, 800, .34, 1], [1080, 850, .3, -1], [820, 690, .24, 1]].map(([x, y, k, f]) => { const c = kCarp(s.L.inside, 1); Object.assign(c, {x, y, k, f}); return c; });
   s.shim = [0, 1, 2, 3, 4].map(i => el("path", {d: "M0 0 q40 -10 80 0 t80 0", stroke: "#e0fbfc", "stroke-width": 4, fill: "none", opacity: .5, "stroke-linecap": "round"}, s.L.inside)); s.wL = g19Label(s.cam, "💧 water below: still liquid", "#1d3557", 48); s.bl = chip(s.cam, "like a blanket", "#7b2cbf", {fs: 46});
   s.air = g19Label(s.cam, "❄️ cold air", "#0077b6", 44);

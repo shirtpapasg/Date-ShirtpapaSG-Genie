@@ -20,7 +20,7 @@ Words: the journey says "heavier for its size" and "lighter for its size"; the w
 buddies' fair test, then used by the buddies. "Particles" is never said (v1 said it once); the water is "tiny bits of water", drawn with
 the kit's dots and six-sided rings. Density stays a BONUS WORD (the P3 syllabus lists it as not required).
 
-Journey length (v2b, built 18 Dec): 59.9 s to 234.8 s (2:55). Whole episode: 7:15 (435.35 s), 18 s shorter than the first v2 build
+Journey length (v2b, built 18 Dec): 59.9 s to 234.8 s (2:55). Whole episode: 7:16 (436.03 s, polish pass 18 Dec), 18 s shorter than the first v2 build
 (7:34): the iceberg-and-pebble argument is made once (in last time's answer), Minnesota is trimmed, two silent beats are shorter.
 
 v2b (18 Dec 2026, after the independent check): Heart no longer tells at j3a, j5d, j7e or the heat link in the textbook part (each is a
@@ -79,7 +79,7 @@ Heart only asks, points and names. No music: the lake's own sounds.
 | j7a | MOMO | Look, fish! Are they frozen? | First person from inside the lid, looking down: pale light through the ice, shafts of light, the lake bed and swaying water plants, three carp swimming slowly in open water. SOUND: a deep quiet hum, far-off ice 'pews', slow bubbles. |
 | j7b | BASIL | No! They're swimming, in liquid water! | Label: liquid water. |
 | j7c | HEART | Read the thermometer down here, at the bottom. | A thermometer at the bottom: 4 °C. |
-| j7d | PIP | Four degrees! The heaviest water sank down here, so the bottom is the warmest place in the lake. | Chip: the bottom: 4 °C · the warmest place in the lake. Chime. |
+| j7d | PIP | Four degrees! The heaviest water for its size sank down here, so the bottom is the warmest place in the lake. | Chip: the bottom: 4 °C · the warmest place in the lake. Chime. |
 | j7e | HEART | Now watch the fish. How are they moving? | The thermometer goes; the carp swim on, slowly. |
 | j7f | MOMO | Very slowly! | Chip: very slowly. Chime. |
 | j7g | BASIL | Like me on a cold day! Fish are cold-blooded: their bodies are as cold as the water. | A close-up card of a carp (eye open, gills moving): COLD-BLOODED: body as cold as the water. Chime. |
@@ -143,13 +143,15 @@ think: "Think about it! Used fuel from a nuclear power station still has lots of
 Heart only asks, points and names; a buddy reaches each idea. "Particles" is never said or shown. A buddy who speaks outside a close-up
 stands at the bottom left of the frame. Both under 60 s.
 
-**Short 1: "Why don't fish freeze under a frozen lake?" (49.4 s)**
+**Short 1: "Why don't fish freeze under a frozen lake?" (52.5 s)**
 
 | ID | Who | Exact words | What we see and hear |
 |---|---|---|---|
 | q1 | HEART | Why don't fish freeze under a frozen lake? | The question card. |
 | j0 | - | (no words, 2.0 s) | The dive: we shrink into the lake. |
-| j7 | HEART | At zero degrees, we freeze into ice, a solid! So do we sink, or float? | Frost needles; then water (liquid) beside ice (solid). Key word: FREEZE. Label: sink… or float? |
+| j7 | HEART | Watch the thermometer. What happens to us at zero degrees? | A thermometer drops from 4 °C to 0 °C; chip 0 °C (32 °F); frost needles run. |
+| j7p | PIP | We freeze into ice, a solid! | Water (liquid) beside ice (solid). Key word: FREEZE. |
+| j7q | HEART | So do we sink, or float? | Label: sink… or float? |
 | j8 | BASIL | We float! The ice makes a lid on the lake. | The lake side-on: the ice spreads across the top as a lid. Key word: FLOAT. |
 | j8b | HEART | And what does a lid do for the water below? | The lid; heat lines above it. |
 | j8c | PIP | It's like a blanket! It slows the heat getting out, so the water stays liquid. | Chip: like a blanket. Label: water below: still liquid. |

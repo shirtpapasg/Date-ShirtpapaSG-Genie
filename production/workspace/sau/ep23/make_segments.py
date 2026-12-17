@@ -70,7 +70,7 @@ SEG = [
   {"id": "j7a", "scene": "mwUnder", "who": "momo", "text": "Look, fish! Are they frozen?"},
   {"id": "j7b", "scene": "mwUnder", "who": "basil", "text": "No! They're swimming, in liquid water!"},
   {"id": "j7c", "scene": "mwUnder", "soft": True, "text": "Read the thermometer down here, at the bottom."},
-  {"id": "j7d", "scene": "mwUnder", "who": "pip", "text": "Four degrees! The heaviest water sank down here, so the bottom is the warmest place in the lake.", "hold": 0.3},
+  {"id": "j7d", "scene": "mwUnder", "who": "pip", "text": "Four degrees! The heaviest water for its size sank down here, so the bottom is the warmest place in the lake.", "hold": 0.3},
   {"id": "j7e", "scene": "mwUnder", "soft": True, "text": "Now watch the fish. How are they moving?"},
   {"id": "j7f", "scene": "mwUnder", "who": "momo", "text": "Very slowly!"},
   {"id": "j7g", "scene": "mwUnder", "who": "basil", "text": "Like me on a cold day! Fish are cold-blooded: their bodies are as cold as the water."},
@@ -132,8 +132,9 @@ SEG = [
 # underIce, shore, density) and v1's line ids where a picture is timed on them, but Heart only asks, points and names, and a buddy
 # reaches each idea. "Particles" is never said or shown.
 OLD = [
-  {"id": "j7", "scene": "povFreeze", "soft": True, "text": "At zero degrees, we freeze into ice, a solid! So do we sink, or float?",
-   "sfx": [["crackle@-6", "freeze"], ["ep09_plink", "solid"], ["sparkle", "solid+0.4"]]},
+  {"id": "j7", "scene": "povFreeze", "soft": True, "text": "Watch the thermometer. What happens to us at zero degrees?", "sfx": [["crackle@-10", "zero"]]},
+  {"id": "j7p", "scene": "povFreeze", "who": "pip", "text": "We freeze into ice, a solid!", "sfx": [["crackle@-6", "freeze"], ["ep09_plink", "solid"], ["sparkle", "solid+0.4"]]},
+  {"id": "j7q", "scene": "povFreeze", "soft": True, "text": "So do we sink, or float?"},
   {"id": "j8", "scene": "lakeLid", "who": "basil", "text": "We float! The ice makes a lid on the lake.", "sfx": [["ep06_plop@-6", "float"], ["crackle@-10", "lid"]]},
   {"id": "j8b", "scene": "lakeLid", "soft": True, "text": "And what does a lid do for the water below?"},
   {"id": "j8c", "scene": "lakeLid", "who": "pip", "text": "It's like a blanket! It slows the heat getting out, so the water stays liquid.", "sfx": [["wind@-12", "blanket"]]},
@@ -200,7 +201,7 @@ SUB_S = {"id": "sub", "scene": "subx", "text": "Grown-ups, click like and subscr
 # Short 1 (the journey): "Why don't fish freeze under a frozen lake?" (ice floats and makes a lid; cold-blooded fish rest in the liquid water below)
 S1 = [{"id": "q1", "scene": "qcard", "text": "Why don't fish freeze under a frozen lake?", "new": True},
       ep("j0", silent=2.0, sfx=[["wind@-12", 0.0], ["whoosh", 0.45], ["splash@-4", 0.8], ["sparkle", 1.1], ["underwater@-8", 1.3]]),
-      ep("j7"), ep("j8"), ep("j8b"), ep("j8c"), ep("momo2"), ep("j9"), ep("j9b"), ep("j10"), ep("j10b"), WATCH, NYK_S, SUB_S]
+      ep("j7"), ep("j7p"), ep("j7q"), ep("j8"), ep("j8b"), ep("j8c"), ep("momo2"), ep("j9"), ep("j9b"), ep("j10"), ep("j10b"), WATCH, NYK_S, SUB_S]
 # Short 2 (the density angle, Singapore): "Ice is a solid. So why does it float?" (a fair test on a balance; Heart names density; the buddies say the rest)
 S2 = [{"id": "q2", "scene": "qcard", "text": "Ice is a solid. So why does it float?", "new": True},
       ep("c0", silent=2.0, sfx=[["ep05_kids@-16", 0.0], ["ep06_clink@-2", 0.3], ["ep03_clink@-6", 0.35], ["ep06_plop@-8", 0.55], ["bubble@-14", 1.2]]),
@@ -208,7 +209,7 @@ S2 = [{"id": "q2", "scene": "qcard", "text": "Ice is a solid. So why does it flo
 for S_ in (S1, S2):
     assert not any("particle" in x.get("text", "").lower() for x in S_)
     assert not [x["id"] for x in S_ if x["scene"] in ("povFreeze", "lakeLid", "underIce", "density") and not x.get("who") and x.get("text") and "?" not in x["text"]], "Shorts: Heart only asks"
-for n, segs, title, kws in (("short1", S1, "Why don't fish freeze under a frozen lake?", [["j7", "freeze", "FREEZE", "#0077b6"], ["j8", "float", "FLOAT", "#06d6a0"]]),
+for n, segs, title, kws in (("short1", S1, "Why don't fish freeze under a frozen lake?", [["j7p", "freeze", "FREEZE", "#0077b6"], ["j8", "float", "FLOAT", "#06d6a0"]]),
                             ("short2", S2, "Ice is a solid. So why does it float?", [["d1", "density", "DENSITY", "#7b2cbf"], ["d4", "less", "LESS DENSE", "#9d4edd"]])):
     json.dump({"episode": f"SAU EP23 {n}", "title": title, "tag": "🌏 TheOneApp, Explored", "outro": 1.6, "kws": kws, "gaps": [0.45, 0.6], "segments": segs},
               open(f"{H}/{n}_segments.json", "w"), indent=1, ensure_ascii=False); print("wrote", n, len(segs), "segments")

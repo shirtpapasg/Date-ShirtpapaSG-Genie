@@ -70,6 +70,11 @@ def swoop(d=1.1, up=False):   # "whee": a sliding whistle of water
     n = int(d * SR); t = tt(n); k = t / d if up else 1 - t / d; f = 300 + 900 * k; y = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * t / d) ** 2 * .25 + band(noise(n, "pink"), 300, 2500) * np.sin(np.pi * t / d) ** 2 * .3
     return pan(y, np.linspace(-.7, .5, n))
 
+def pad_tail(n, k=1.0):   # 18 Dec: a soft, warm chord for the end card (no dead silence after "like and subscribe")
+    t = tt(n); y = np.zeros(n)
+    for f, g_ in ((261.63, 1.0), (329.63, .8), (392.0, .8), (587.33, .45), (130.81, .7)):
+        y += g_ * np.sin(2 * np.pi * f * t + .6 * np.sin(2 * np.pi * .23 * t + f)) * (1 + .15 * np.sin(2 * np.pi * (.31 + f / 4000) * t))
+    y = y / 3.8 * k; return np.stack([y, np.roll(y, int(.011 * SR))], 1)
 def lib():
     """the kit sounds this episode names that the shared library lacks (mono, 44.1 kHz, as sfx_lib.py's); never overwrites a file"""
     global SR
@@ -158,6 +163,7 @@ def mix(V):
         for i, w_, f_ in (("tryB", "above", 1760), ("tryP", "scale", 1568), ("tryM", "more", 1976)):
             c = cue(i, w_, .4)
             if c: place(out, st(plink(f_), plink(f_)), c, -16)
+    if "sub" in SG: bed(out, SG["sub"]["t1"] - .3, END - .05, pad_tail, -15, .9, 1.8)
     # ---- duck the beds under the voices (6 dB), smoothly
     vf = os.path.join(HERE, f"{V}_voice.wav"); v, vsr = sf.read(vf); v = v if v.ndim == 1 else v.mean(1)
     hop = vsr // 50; e = np.array([np.sqrt(np.mean(v[i:i + hop] ** 2)) for i in range(0, len(v), hop)]); act = (e > .01).astype(float)
