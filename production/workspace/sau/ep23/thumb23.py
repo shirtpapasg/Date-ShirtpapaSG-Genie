@@ -11,7 +11,7 @@ H = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(H); E 
 env = dict(os.environ, NODE_PATH=subprocess.run(['npm', 'root', '-g'], capture_output=True, text=True).stdout.strip(), TMPDIR='/dev/shm/ep23/tmpt')
 os.makedirs('/dev/shm/ep23/tmpt', exist_ok=True)
 LIBS = f'common.js,geo_map.js,{E}/geo23.js,{E}/kid23.js,{E}/spr23.js,{E}/mouth23.js,{E}/lib23.js,buddy_motion.js,{E}/kit23.js,kit_fixes.js,{E}/scenes.js,{E}/scenes2.js,{E}/pov.js,{E}/mw23.js'
-C = {'ep23': dict(at=222.0, W=1920, Hh=1080, extra=True),
+C = {'ep23': dict(at=214.1, W=1920, Hh=1080, extra=True),
      'short1': dict(at=30.0, extra=True, W=1080, Hh=1920, white=['WHY DON\'T FISH', 'FREEZE UNDER'], yellow='THE ICE?', size=[100, 100, 124], banner='Still alive! 🐟', bs=84),
      'short2': dict(at=5.3, extra=True, tf='translate(540 1180) scale(1.45) translate(-540 -1010)', W=1080, Hh=1920, white=['ICE IS A SOLID.', 'SO WHY DOES'], yellow='IT FLOAT?!', size=[100, 100, 130], banner='Look at the cubes! 🧊', bs=84)}
 fonts = os.path.relpath(f'{H}/fonts/node_modules/@fontsource/fredoka/files', T)
@@ -49,7 +49,7 @@ for name, c in C.items():
                 '<text x="330" y="101" text-anchor="middle" font-size="50" font-weight="700" fill="#fff">TheOneApp <tspan fill="#ffd60a">Explored</tspan></text>'
                 '<text x="70" y="370" font-size="150" font-weight="700" class="out" stroke-width="30" fill="#fff">WHY DOESN\'T</text>'
                 '<text x="70" y="560" font-size="180" font-weight="700" class="out" stroke-width="34" fill="#ffd60a">ICE SINK?!</text>'
-                + banner(1150, 1030, 'Fish under here?!', 112, 5))
+                + banner(1150, 1002, 'Fish under here?!', 112, 5))
         W, Hh, out, sc = 1920, 1080, f'{E}/thumb_ep23.jpg', 'scale=1280:720'
     else:
         lines = c['white'] + [c['yellow']]; y = 170; ttl = ''

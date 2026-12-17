@@ -7,13 +7,13 @@
   [
    "d1",
    "density",
-   "DENSITY · BONUS WORD",
+   "DENSITY",
    "#7b2cbf"
   ],
   [
    "d4",
    "less",
-   "LESS DENSE · BONUS WORD",
+   "LESS DENSE",
    "#9d4edd"
   ]
  ],
@@ -59,7 +59,7 @@
    "id": "basil1",
    "scene": "shore",
    "who": "basil",
-   "text": "Wait! Solids are heavier than liquids. Ice should sink!",
+   "text": "Wait! Ice is a solid. And solids sink, don't they?",
    "sfx": [
     [
      "wind@-16",
@@ -88,32 +88,9 @@
    ]
   },
   {
-   "id": "d1",
-   "scene": "density",
-   "text": "Great question! Scientists have a word for it: density. Density is how much mass is packed into a space.",
-   "sfx": [
-    [
-     "reveal",
-     "density"
-    ],
-    [
-     "pop",
-     "mass"
-    ],
-    [
-     "squeeze@-6",
-     "packed"
-    ],
-    [
-     "pop",
-     "space"
-    ]
-   ]
-  },
-  {
    "id": "d2",
    "scene": "density",
-   "text": "Two blocks, the same size: water and ice. The water block has more mass packed in. It's denser!",
+   "text": "Let's test it! Two blocks, the same size: water and ice. Which has more mass?",
    "sfx": [
     [
      "pop",
@@ -126,37 +103,65 @@
     [
      "ep03_clink",
      "ice"
-    ],
+    ]
+   ]
+  },
+  {
+   "id": "d2b",
+   "scene": "density",
+   "who": "momo",
+   "text": "The water! It's the same size, but more mass is packed in.",
+   "sfx": [
     [
      "thud@-6",
-     "more"
+     "water"
     ],
     [
      "ding",
-     "denser"
+     "more"
+    ]
+   ]
+  },
+  {
+   "id": "d1",
+   "scene": "density",
+   "text": "Scientists call that density. So what can you say about ice?",
+   "sfx": [
+    [
+     "reveal",
+     "density"
     ]
    ]
   },
   {
    "id": "d4",
    "scene": "density",
-   "text": "For most things, Basil's right. But ice is less dense than water! And water is densest at about four degrees: that's the water that sinks to the bottom.",
+   "who": "basil",
+   "text": "Ice is less dense than water. That's why it floats!",
    "sfx": [
-    [
-     "pop",
-     "basil's"
-    ],
     [
      "ep03_stamp",
      "less"
     ],
     [
+     "chime@-6",
+     "floats"
+    ]
+   ]
+  },
+  {
+   "id": "d4b",
+   "scene": "density",
+   "who": "pip",
+   "text": "For most things, the solid is denser, so it sinks. Water is unusual!",
+   "sfx": [
+    [
      "pop",
-     "densest"
+     "denser"
     ],
     [
-     "whoosh@-6",
-     "sinks"
+     "sparkle",
+     "unusual"
     ]
    ]
   },

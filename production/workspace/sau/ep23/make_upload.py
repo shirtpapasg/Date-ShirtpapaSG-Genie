@@ -26,7 +26,7 @@ NAMES = [("coldOpen", "Ice floats in your drink, and on frozen lakes"), ("lastQ"
          ("think", "Think about it")]
 ch = []
 for sc, name in NAMES:
-    t = 0 if not ch else max(0, int(T0[sc] - .4)); ch.append(f"{t // 60}:{t % 60:02d} {name}")
+    t = 0 if not ch else max(0, int(T0[sc])); ch.append(f"{t // 60}:{t % 60:02d} {name}")
 # YouTube needs every chapter to be 10 s or more
 st = [int(c.split()[0].split(':')[0]) * 60 + int(c.split()[0].split(':')[1]) for c in ch] + [int(tl['END'])]
 short = [ch[i] for i in range(len(ch)) if st[i + 1] - st[i] < 10]; assert not short, short

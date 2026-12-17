@@ -124,7 +124,7 @@ def mix(V):
     place(out, creak(3.0, 110), und["t0"] + 6, -20); place(out, creak(2.6, 95), und["t0"] + 17, -21)
     if "povGrow" in SC: place(out, whoosh(2.0), SC["povGrow"]["t0"] - .1, -6)
     # ---- "aha": a sparkle chime as a buddy gets the idea
-    for i, w_, f in (("j1e", "heavier", .1), ("j2c", "colder", .8), ("j3b", "evens", .1), ("j4d", "lighter", .3), ("j5c", "expands", .9), ("j5g", "unusual", .9), ("j6b", "float", .3), ("j6e", "blanket", .4), ("j7d", "four", .2), ("j7f", "slowly", .3)):
+    for i, w_, f in (("j1e", "heavier", .1), ("j2c", "colder", .8), ("j3b", "round", .3), ("j4d", "lighter", .3), ("j5c", "expands", .9), ("j5g", "unusual", .9), ("j6b", "float", .3), ("j6e", "blanket", .4), ("j7d", "four", .2), ("j7f", "slowly", .5), ("j7g", "cold-blooded", .4)):
         place(out, aha(), cue(i, w_, f), -11)
     # ---- after the journey: the buddies' fair test: a beep for each weighing, a splash for each block dropped in; chimes for the idea
     for w_ in ("wood", "ice", "water", "steel"):
@@ -135,6 +135,29 @@ def mix(V):
         for j in range(3): place(out, splash(), td + j * .55 + .42, -9 - j)
         place(out, st(plop(180, .5), plop(180, .5)), td + 1.1 + .42 + 1.5, -12)   # the steel block touches the bottom
     for i, w_, f in (("k8", "oh", .5), ("k10", "less", .3), ("k11", "densest", .5), ("tryM", "less", .7)): place(out, aha(), cue(i, w_, f), -12)
+    # ---- v2b: no dead silence outside the journey either: a quiet bed under the full-size scenes that have no music
+    def span(a, b): return (SC[a]["t0"], SC[b]["t1"]) if a in SC and b in SC else None
+    sp = span("lastQ", "lastQ")
+    if sp: bed(out, sp[0] - .2, sp[1] + .2, wind, -25, .6, .6, cold=.6); bed(out, sp[0], sp[1], lap, -27, 1, 1)
+    sp = span("fair", "blocks")
+    if sp:
+        bed(out, sp[0] - .2, sp[1] + .2, wind, -27, .6, .6); bed(out, sp[0], sp[1], deep, -30, 1, 1)
+        if td: bed(out, td + .4, sp[1] + .2, lap, -22, .4, .6); bed(out, td + .6, sp[1], bubbles, -25, .5, .5, dens=1.5)
+        for j, w_ in enumerate(("wood", "ice", "water", "steel")):
+            c = cue("k5", w_, None) if "k5" in C and w_ in C["k5"] else None
+            if c: place(out, st(plink(1320 + 180 * j, .25), plink(1320 + 180 * j, .25)), c, -20)
+    sp = span("whatIf", "lakeBack")
+    if sp: bed(out, sp[0] - .2, sp[1] + .2, wind, -22, .6, .6, cold=.9); bed(out, sp[0], sp[1], deep, -26, 1, 1); bed(out, SC["lakeBack"]["t0"], sp[1], lap, -24, .4, .6)
+    sp = span("try", "try")
+    if sp:
+        bed(out, sp[0] - .2, sp[1] + .2, wind, -28, .6, .6); bed(out, sp[0], sp[1], deep, -30, 1, 1)
+        tp = cue("try", "pour", None) if "try" in C and "pour" in C["try"] else None
+        if tp: bed(out, tp, tp + 2.2, bubbles, -20, .2, .4, dens=6); bed(out, tp, tp + 2.2, lap, -20, .2, .4)
+        tn = cue("try", "what", .1)
+        if tn: bed(out, tn - .2, sp[1], tinkles, -24, .5, .8, dens=1.2); bed(out, tn - .2, sp[1], lap, -27, .5, .8)
+        for i, w_, f_ in (("tryB", "above", 1760), ("tryP", "scale", 1568), ("tryM", "more", 1976)):
+            c = cue(i, w_, .4)
+            if c: place(out, st(plink(f_), plink(f_)), c, -16)
     # ---- duck the beds under the voices (6 dB), smoothly
     vf = os.path.join(HERE, f"{V}_voice.wav"); v, vsr = sf.read(vf); v = v if v.ndim == 1 else v.mean(1)
     hop = vsr // 50; e = np.array([np.sqrt(np.mean(v[i:i + hop] ** 2)) for i in range(0, len(v), hop)]); act = (e > .01).astype(float)

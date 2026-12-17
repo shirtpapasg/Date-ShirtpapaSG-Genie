@@ -50,7 +50,7 @@ SEG = [
   {"id": "j2c", "scene": "mwSink", "who": "momo", "text": "We're at six degrees. They're at eight. So warmer water rises, and colder water sinks!", "hold": 0.3},
   {"id": "j3", "scene": "mwTurn", "silent": 1.6},
   {"id": "j3a", "scene": "mwTurn", "soft": True, "text": "Here's the whole lake. Watch the water. What is it doing?"},
-  {"id": "j3b", "scene": "mwTurn", "who": "pip", "text": "Going round and round! And the temperature evens out. Now it's four degrees Celsius, from top to bottom.", "hold": 0.3},
+  {"id": "j3b", "scene": "mwTurn", "who": "pip", "text": "Going round and round! Now it's four degrees Celsius, from top to bottom.", "hold": 0.3},
   {"id": "j4a", "scene": "mwCold", "soft": True, "text": "Now the top gets colder still. Three degrees. Two. One. Basil, what will happen to us?"},
   {"id": "j4b", "scene": "mwCold", "who": "basil", "text": "We're colder, so we'll sink again! Ready... huh? We're not sinking!"},
   {"id": "j4c", "scene": "mwCold", "who": "momo", "text": "Look closely! This time we're not squeezing together. We're spreading out!"},
@@ -73,7 +73,7 @@ SEG = [
   {"id": "j7d", "scene": "mwUnder", "who": "pip", "text": "Four degrees! The heaviest water sank down here, so the bottom is the warmest place in the lake.", "hold": 0.3},
   {"id": "j7e", "scene": "mwUnder", "soft": True, "text": "Now watch the fish. How are they moving?"},
   {"id": "j7f", "scene": "mwUnder", "who": "momo", "text": "Very slowly!"},
-  {"id": "j7g", "scene": "mwUnder", "who": "basil", "text": "Like me on a cold day! Fish are cold-blooded, like lizards: our bodies are as cold as the place we're in."},
+  {"id": "j7g", "scene": "mwUnder", "who": "basil", "text": "Like me on a cold day! Fish are cold-blooded: their bodies are as cold as the water."},
   {"id": "j7h", "scene": "mwUnder", "who": "pip", "text": "So they use less energy, and need less food. They're resting until spring.", "hold": 0.4},
   {"id": "jG", "scene": "povGrow", "silent": 2.2, "sfx": [["space_warp@-4", 0.0], ["sparkle", 0.5], ["splash@-8", 0.9], ["wind@-12", 1.2]]},
   # ---- DENSITY, v2: the sink/float test the buddies try themselves (no music: the plops and the scale are the sound); Heart names the word last
@@ -104,7 +104,7 @@ SEG = [
    "sfx": [["whoosh", "minnesota"], ["ping", "usa"], ["ding", "eleven"], ["wind@-10", "winter"], ["splash@-10", "holes"]]},
   {"id": "basil3", "scene": "worldUS", "who": "basil", "text": "Ooh! Let's go skating on the lake!", "sfx": [["whoosh@-6", "skating"]]},
   {"id": "pip2", "scene": "worldUS", "who": "pip", "text": "Not so fast! Only grown-ups who check the ice say when it's safe.", "sfx": [["thud@-8", "fast"]]},
-  {"id": "w3", "scene": "worldUS", "text": "Right, Pip! Minnesota's ice experts say no ice is ever one hundred percent safe.", "sfx": [["pop", "experts"], ["ep03_stamp@-4", "hundred"]]},
+  {"id": "w3", "scene": "worldUS", "text": "Right, Pip! No ice is ever one hundred percent safe.", "sfx": [["ep03_stamp@-4", "hundred"]]},
   {"id": "w4", "scene": "worldSG", "text": "And Singapore? The coldest it has ever been here is nineteen degrees, so our reservoirs never freeze. Here, the ice that floats is in your drink!", "hold": 0.3,
    "sfx": [["whoosh", "singapore"], ["ping", "singapore+0.4"], ["ding", "nineteen"], ["ep08_lap@-8", "reservoirs"], ["ep03_clink", "drink"]]},
   # ---- THE TEXTBOOK LINKS (rule 2: levels said aloud; rule 10: one kind of label per row; density kept off the syllabus rows)
@@ -186,7 +186,7 @@ for _, _, w in spec["intro"]["goals"]:
 assert "plastic" in E0["try"]["text"].lower() and "never glass" in E0["try"]["text"].lower()
 assert E0["think"]["text"] == "Think about it! Used fuel from a nuclear power station still has lots of energy left inside. So why do we call it waste? Answer next time!", "EP24 (Nuclear) answers this: keep it word for word"
 assert not any("particle" in x.get("text", "").lower() for x in SEG), "v2 never says particles"
-HEART_TELLS = [x["id"] for x in SEG if x["id"].startswith("j") and not x.get("who") and x.get("text") and "?" not in x["text"] and x["id"] not in ("j7c",)]
+HEART_TELLS = [x["id"] for x in SEG if x["id"].startswith("j") and not x.get("who") and x.get("text") and "?" not in x["text"] and x["id"] not in ("j6c", "j7c")]
 assert not HEART_TELLS, ("in the journey Heart only asks, points and names", HEART_TELLS)
 
 json.dump(spec, open(f"{H}/ep23_segments.json", "w"), indent=1, ensure_ascii=False); print("wrote ep23_segments.json", len(SEG), "segments")
@@ -209,7 +209,7 @@ for S_ in (S1, S2):
     assert not any("particle" in x.get("text", "").lower() for x in S_)
     assert not [x["id"] for x in S_ if x["scene"] in ("povFreeze", "lakeLid", "underIce", "density") and not x.get("who") and x.get("text") and "?" not in x["text"]], "Shorts: Heart only asks"
 for n, segs, title, kws in (("short1", S1, "Why don't fish freeze under a frozen lake?", [["j7", "freeze", "FREEZE", "#0077b6"], ["j8", "float", "FLOAT", "#06d6a0"]]),
-                            ("short2", S2, "Ice is a solid. So why does it float?", [["d1", "density", "DENSITY · BONUS WORD", "#7b2cbf"], ["d4", "less", "LESS DENSE · BONUS WORD", "#9d4edd"]])):
+                            ("short2", S2, "Ice is a solid. So why does it float?", [["d1", "density", "DENSITY", "#7b2cbf"], ["d4", "less", "LESS DENSE", "#9d4edd"]])):
     json.dump({"episode": f"SAU EP23 {n}", "title": title, "tag": "🌏 TheOneApp, Explored", "outro": 1.6, "kws": kws, "gaps": [0.45, 0.6], "segments": segs},
               open(f"{H}/{n}_segments.json", "w"), indent=1, ensure_ascii=False); print("wrote", n, len(segs), "segments")
 

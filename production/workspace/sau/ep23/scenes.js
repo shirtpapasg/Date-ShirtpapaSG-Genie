@@ -8,12 +8,25 @@
    House rules: cut, don't pan (pictures change on Heart's words, never inside a buddy's line); no still picture over 10 s; the wrong idea
    gets a ✗ at the start (never a strikeout) and is replaced within 10 s by "Ice is LESS dense than water, so it floats". */
 
+const f1b = v => (+v).toFixed(1);
 const xHas = (seg, w) => !!(TL.cues[seg] && TL.cues[seg][w] !== undefined);
+// v2b: a cue from the first of several lines that says the word (the Socratic Shorts split v1's lines between Heart and the buddies)
+const xWa = (ids, w, f = .5) => { for (const id of ids) if (xHas(id, w)) return TL.cues[id][w]; return xW(ids.find(id => xSeg(id)) || ids[0], w, f); };
+// v2b: in a Short, a buddy who speaks outside a close-up stands at the bottom of the frame, above the caption (stage coordinates)
+const xSpkS = (s, who) => { const g = el("g", {}, s.stage); g.b = {}; if (!SHORT) return Object.assign(g, {run: () => 0});
+  g.pl = el("ellipse", {cx: 150, cy: 1100, rx: 118, ry: 20, fill: "#14213d", opacity: 0}, g); /* bottom left: clear of the key-word pop (centre) and of the buttons on the right of a Short */ ["basil", "momo", "pip"].forEach(w => g.b[w] = xBud(g, w));
+  g.run = t => { let cur = null; Object.keys(who).forEach(id => { const sg = xSeg(id); if (sg && xIn(t, sg.t0 - .2, sg.t1 + .25)) cur = id; });
+    Object.entries(g.b).forEach(([w, b]) => { const v = cur && who[cur] === w; xVis(b, !!v); if (v) { const sg = xSeg(cur), k = Math.max(0, pop(t, sg.t0 - .2)); xShow(b, 150, 1104, 232 * k, "sit", t, {}); } }); op(g.pl, cur ? .18 : 0); return cur; };
+  return g; };
+// v2b: the watching buddies sit in their own little panel (bottom right), never inside the cut-away earth
+const xWatch = (p, fill = "#fff8ea") => { const g = el("g", {}, p); el("rect", {x: 1150, y: 668, width: 520, height: 236, rx: 26, fill, stroke: INK, "stroke-width": 6, filter: "url(#sh)"}, g);
+  el("rect", {x: 1150, y: 860, width: 520, height: 44, rx: 22, fill: "#e9c9a0", opacity: .9}, g); g.buds = ["basil", "momo", "pip"].map(w => xBud(g, w));
+  g.run = (t, poseOf) => g.buds.forEach((b, i) => { const ps = poseOf(i); xShow(b, 1245 + i * 165, 893 - (ps === "cheer" ? 12 * Math.abs(Math.sin(t * 6)) : 0), 150, ps, t, {flip: true}); }); return g; };
 const eQ = (p, fs = 220, col = "#ffd60a") => xT(p, 0, fs * .36, "?", fs, col);
 const eQRun = (g, x, y, t, a) => tf(g, `translate(${x} ${y}) scale(${Math.max(0, pop(t, a)) * (1 + .05 * Math.sin(t * 5))})`);
 // the wrong idea (✗ at the start) and the right one (✓, green)
 function eWrong(p) { const g = el("g", {}, p); el("rect", xA({x: -560, y: -70, width: 1120, height: 140, rx: 36, fill: "#fff", stroke: "#e63946", "stroke-width": 10}), g);
-  xT(g, 0, 20, "✗ Solids are always denser, so ice should sink", 50, "#c1121f", {class: ""}); return g; }
+  xT(g, 0, 20, "Solids sink, so ice should sink… right?", 50, "#c1121f", {class: ""}); return g; }
 function eRight(p) { const g = el("g", {}, p); el("rect", xA({x: -560, y: -70, width: 1120, height: 140, rx: 36, fill: "#e9f5db", stroke: "#2d6a4f", "stroke-width": 10}), g);
   xT(g, 0, 20, "✓ Ice is LESS dense than water, so it floats", 52, "#2d6a4f", {class: ""}); return g; }
 // a night sky with stars and a soft meteor streak (EP22, the Geminids, last time)
@@ -123,30 +136,41 @@ S.density = (() => { const s = scene("density", "#e0aaff", "#7b2cbf"), st = xWho
         const gp = i === 1 ? 48 : 42; for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) { const d = kDot(b, 12, "#1d84c6"); tf(d, `translate(${-72 + c * gp + (rnd() - .5) * 6 + (i === 2 ? 8 : 0)} ${-170 + r * gp + (rnd() - .5) * 6 + (i === 2 ? 8 : 0)})`); } }
       g.n = xT(g, 0, 70 * SF, n, 46 * SF, INK, {class: ""}); g.s = xT(g, 0, 130 * SF, st2, 42 * SF, "#457b9d", {class: ""}); g.d = xT(g, 0, 190 * SF, dn, 44 * SF, ["#7b2cbf", "#3a86ff", "#e85d04"][i], {class: ""}); return g; });
   s.sinkL = g19Label(s.D, "⬇ sinks to the bottom", "#e85d04", 40 * SF);
-  s.run = t => { const t0 = SC.density.t0, a = (w, f) => xW("d1", w, f), b = (w, f) => xW("d2", w, f), c = (w, f) => xW("d3", w, f), d = (w, f) => xW("d4", w, f);
-    const s2 = xSeg("d2"), s3 = xSeg("d3"), s4 = xSeg("d4"), tB = s2 ? s2.t0 - .3 : 1e9, tC = s3 ? s3.t0 - .3 : (s4 ? s4.t0 - .3 : 1e9), tD = s4 ? s4.t0 - .3 : 1e9;
-    xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, xIn(t, tC, tD)); xVis(s.D, t >= tD);
-    // A: the ✗ card becomes the ✓ card, then the word and its meaning
-    const tOk = t0 + .9, tW = a("density", .4) - .05, tM = a("mass", .65) - .1, tU = tM - .5;
-    op(s.wrA, t < tOk + .3 ? 1 : 0); tf(s.wrA, "translate(700 420)"); op(s.okA, xIn(t, tOk, tW) ? 1 : 0); tf(s.okA, `translate(700 420) scale(${(SHORT ? 1 : 1.2) * Math.max(0, pop(t, tOk))})`);
-    popAt(s.bonus, 700, t < tU ? 520 : 290, t, tW + .3); op(s.word, t >= tW ? 1 : 0); tf(s.word, `translate(700 ${t < tU ? 360 : 150}) scale(${Math.max(0, pop(t, tW)) * (t < tU ? 1 : .7)})`);
-    popAt(s.def, 700, 410, t, tU + .1, .95); popAt(s.bx[0], 450, 720, t, tM + .4, .8); popAt(s.bx[1], 950, 720, t, tM + .55, .8); popAt(s.rA[0], 450, 820, t, a("packed", .8), .85); popAt(s.rA[1], 950, 820, t, a("packed", .8) + .2, .85);
-    // B: the balance (the water side dips a little on "more")
-    tf(s.bal, "translate(790 860)"); s.bal.tilt(4 * ramp(t, b("more", .62) - .1, b("more", .62) + .6)); popAt(s.bW, 0, 0, t, b("water", .5) - .1); popAt(s.bI, 0, 0, t, b("ice", .55) - .1);
-    tf(s.bW, `scale(${Math.max(0, pop(t, b("water", .5) - .1))})`); tf(s.bI, `scale(${Math.max(0, pop(t, b("ice", .55) - .1))})`);
-    popAt(s.same, 790, 110, t, b("size", .3)); op(s.same, t < b("more", .62) + .6 ? ramp(t, b("size", .3) - .05, b("size", .3) + .1) : 0); popAt(s.nW, SHORT ? 380 : 360, 200, t, b("water", .5)); popAt(s.nI, SHORT ? 1190 : 1220, 200, t, b("ice", .55));
-    const tDen = b("denser", .9) - .1; [s.nW, s.nI].forEach(r => op(r.lastChild, t >= tDen ? 1 : 0)); popAt(s.ninep, 790, 110, t, b("more", .62) + .7);
-    // C: oil floats on water, the spoon sinks; the ice cube floats in water (9/10 under)
-    const tSk = c("sinks", .7) - .1, sk = ease(ramp(t, tSk, tSk + .9)); tf(s.g1, "translate(560 860)"); tf(s.g2, "translate(1200 860)");
-    tf(s.spoon, `translate(${10 * (1 - sk)} ${lerp(-330, -40, sk)}) rotate(${lerp(-35, -8, sk)}) scale(.9)`); op(s.spoon, t >= tSk - .05 ? 1 : 0);
-    set(s.oil, "y", -390 + 3 * Math.sin(t * 1.7)); set(s.oil, "height", 90 + 3 * Math.sin(t * 2.3));
-    const fy = -320 - 55 + 99; tf(s.ic, `translate(${3 * Math.sin(t * 1.3)} ${fy + 9 * Math.sin(t * 2)}) rotate(${3 * Math.sin(t * 1.6)})`);
-    popAt(s.rO, 560, SHORT ? 130 : 190, t, c("oil", .4)); popAt(s.rS, SHORT ? 560 : 210, SHORT ? 300 : 690, t, c("spoon", .9)); popAt(s.rI, 1200, SHORT ? 130 : 190, t, tC + .4);
-    // D: Basil's half right -> the green card -> the ladder
-    const tBut = d("but", .3) - .1, tL = d("densest", .62) - .2;
-    xShow(s.bD, SHORT ? 760 : 120, SHORT ? 1000 : 990, SHORT ? 440 : 560, t < tBut ? "thinking" : "sit", t); op(s.bD, t < tL ? 1 : 0); popAt(s.most, SHORT ? 760 : 820, SHORT ? 180 : 300, t, d("basil's", .1)); op(s.most, t < tBut ? 1 : 0);
-    tf(s.okD, `translate(${t < tL ? (SHORT ? 760 : 800) : 750} ${t < tL ? (SHORT ? 420 : 600) : 110}) scale(${(t < tL ? (SHORT ? 1 : 1.05) : .8) * Math.max(0, pop(t, tBut))})`); op(s.okD, t >= tBut ? 1 : 0); op(s.lad, t >= tL ? 1 : 0);
-    s.cols.forEach((g, i) => popAt(g, SHORT ? 300 + i * 460 : 330 + i * 420, SHORT ? 500 : 480, t, tL + .1 + i * .25)); popAt(s.sinkL, SHORT ? 1100 : 1170, SHORT ? 830 : 750, t, d("sinks", .9)); };
+  // v2b (the Socratic Short): Heart sets the test and asks; Momo reads the balance; Heart names density and asks; Basil and Pip say the rest
+  s.qM = g19Label(s.B, "which has more mass?", "#7b2cbf", 44 * SF); s.mM = g19Label(s.B, "the same size, but about 9 % more mass", "#2d6a4f", 36 * SF);
+  s.qI = g19Label(s.A, "so… what about ice? 🧊", "#7b2cbf", 48 * SF); s.nW.lastChild.textContent = "more mass"; s.nI.lastChild.textContent = "less mass"; [s.nW, s.nI].forEach(r => set(r.lastChild, "font-size", 33 * SF));
+  s.D.appendChild(s.g2); s.flo = g19Label(s.D, "⬆ it floats", "#0077b6", 46 * SF);
+  s.wj = el("g", {}, s.D); el("rect", {x: -150, y: -330, width: 300, height: 330, rx: 24, fill: "#fff", opacity: .55}, s.wj); el("rect", {x: -140, y: -250, width: 280, height: 242, rx: 16, fill: "#f6b93b"}, s.wj);
+  s.wsh = el("path", {fill: "none", stroke: "#fff3c4", "stroke-width": 7, "stroke-linecap": "round", opacity: .8}, s.wj); s.wlu = el("g", {}, s.wj); el("rect", xA({x: -52, y: -38, width: 104, height: 76, rx: 18, fill: "#f3e3bd", "stroke-width": 6}), s.wlu); el("path", {d: "M-32 -18 H14", stroke: "#fff", "stroke-width": 8, "stroke-linecap": "round"}, s.wlu);
+  el("rect", xA({x: -150, y: -330, width: 300, height: 330, rx: 24, fill: "none", "stroke-width": 8}), s.wj); s.wjL = g19Label(s.D, "🕯️ candle wax: the solid lump sinks ⬇", "#bc6c25", 38 * SF);
+  s.unu = chip(s.D, "💧 WATER IS UNUSUAL!", "#7b2cbf", {fs: 54 * SF});
+  s.spk = xSpkS(s, {d2b: "momo", d4: "basil", d4b: "pip"});
+  s.run = t => { const t0 = SC.density.t0, T = id => { const g = xSeg(id); return g ? g.t0 : 1e9; }, b = (w, f) => xW("d2", w, f), m = (w, f) => xW("d2b", w, f), a = (w, f) => xW("d1", w, f);
+    const tA = T("d1") - .3, tD = T("d4") - .3, tP = T("d4b") - .25;
+    xVis(s.B, t < tA); xVis(s.A, xIn(t, tA, tD)); xVis(s.C, false); xVis(s.D, t >= tD); s.spk.run(t);
+    // B: the fair test on a pan balance: two boxes of the same size; on Momo's "water" its side dips a little
+    const tT = m("water", .15) + .15, tQ = b("which", .75) - .1, tM = m("more", .6) - .1, tk = ease(ramp(t, tT, tT + .8));
+    tf(s.bal, "translate(790 860)"); s.bal.tilt(4 * tk + .6 * Math.sin(t * 2.4) * (t < tT ? 1 : Math.exp(-1.5 * (t - tT))) + .25 * Math.sin(t * 1.3));
+    tf(s.bW, `scale(${Math.max(0, pop(t, b("water", .55) - .1))})`); tf(s.bI, `scale(${Math.max(0, pop(t, b("ice", .65) - .1))})`);
+    popAt(s.nW, SHORT ? 380 : 360, 200, t, b("water", .55)); popAt(s.nI, SHORT ? 1190 : 1220, 200, t, b("ice", .65)); [s.nW, s.nI].forEach(r => op(r.lastChild, t >= tM ? 1 : 0));
+    popAt(s.same, 790, 20, t, b("same", .4)); op(s.same, t < tQ ? ramp(t, b("same", .4) - .05, b("same", .4) + .1) : 0);
+    popAt(s.qM, 790, 20, t, tQ + .1); op(s.qM, t > tQ && t < tM ? 1 : 0); popAt(s.mM, 790, 20, t, tM + .1); op(s.ninep, 0);
+    // A: Heart names it
+    const tW = a("density", .3) - .05, tI = a("ice", .9) - .2;
+    op(s.wrA, 0); op(s.okA, 0); s.bx.forEach(e => op(e, 0)); s.rA.forEach(e => op(e, 0));
+    op(s.word, t >= tW ? 1 : 0); tf(s.word, `translate(700 ${f1b(170 + 5 * Math.sin(t * 2))}) scale(${(Math.max(0, pop(t, tW)) * .8).toFixed(3)})`); popAt(s.bonus, 700, 310, t, tW + .3);
+    popAt(s.def, 700, 470, t, tW + .7, .95); popAt(s.qI, 700, 680 + 5 * Math.sin(t * 2.4), t, tI);
+    // D: Basil: ice is less dense, so it floats (a cube bobbing in a glass); Pip: for most things the solid is denser and sinks (wax)
+    const tL = xW("d4", "less", .25) - .2, tF = xW("d4", "floats", .85) - .1, pOn = t >= tP, cx = SHORT ? 760 : 800;
+    op(s.bD, 0); op(s.lad, 0); op(s.sinkL, 0);
+    tf(s.okD, `translate(${cx} 60) scale(${((SHORT ? 1 : 1.05) * Math.max(0, pop(t, tL))).toFixed(3)})`); op(s.okD, t >= tL && !pOn ? 1 : 0);
+    tf(s.g2, `translate(${cx} 800) scale(${pOn ? 0 : Math.max(0, pop(t, tD + .25)).toFixed(3)})`); const fy = -320 - 55 + 99; tf(s.ic, `translate(${f1b(14 * Math.sin(t * 1.3))} ${f1b(fy + 9 * Math.sin(t * 2))}) rotate(${f1b(5 * Math.sin(t * 1.6))})`);
+    popAt(s.flo, cx, 250, t, tF); if (pOn) op(s.flo, 0);
+    const tMo = xW("d4b", "most", .1) - .1, tSk = xW("d4b", "sinks", .6) - .5, tU = xW("d4b", "unusual", .95) - .25, fk = ease(ramp(t, tSk, tSk + 1.1));
+    popAt(s.most, cx, SHORT ? 40 : 100, t, tMo); if (!pOn) op(s.most, 0);
+    tf(s.wj, `translate(${cx} 640) scale(${pOn ? Math.max(0, pop(t, tP + .1)).toFixed(3) : 0})`); set(s.wsh, "d", `M${f1b(-90 + 8 * Math.sin(t * 2.2))} -228 h${f1b(70 + 12 * Math.sin(t * 1.7))}`);
+    tf(s.wlu, `translate(${f1b(6 * Math.sin(t * 1.4) * (1 - fk))} ${f1b(lerp(-420, -52, fk) + 3 * Math.sin(t * 2.3))}) rotate(${f1b(lerp(10 * Math.sin(t * 1.2), 3 * Math.sin(t * 1.6), fk))})`); op(s.wlu, t > tSk - .02 ? 1 : 0);
+    popAt(s.wjL, cx, 730, t, tSk + .9); if (!pOn) op(s.wjL, 0); popAt(s.unu, cx, 850 + 4 * Math.sin(t * 3), t, tU); if (!pOn) op(s.unu, 0); };
   return s; })();
 
 /* ======================================================================================================================
@@ -158,13 +182,13 @@ S.whatIf = (() => { const s = scene("whatIf", "#2b2d42", "#5c677d"), st = xWhole
   s.sinkC = kCube(s.L.inside, 90); s.win = chip(s.cam, "WINTER 1", "#495057", {fs: 50});
   s.frame = el("g", {}, st); el("rect", {x: -110, y: -40, width: 1840, height: 1040, rx: 40, fill: "none", stroke: "#ffd60a", "stroke-width": 14, "stroke-dasharray": "50 30"}, s.frame);
   s.wi = chip(s.frame, "🤔 WHAT IF ICE WAS DENSER?", "#e85d04", {fs: 56}); s.solid = chip(s.cam, "FROZEN SOLID", "#1d3557", {fs: 64});
-  s.buds = ["basil", "momo", "pip"].map(w => xBud(st, w));   // v2 (17 Dec): the buddies watch; Pip answers Heart's question (t1b)
+  s.wt = xWatch(st, "#dfe3ea");   // v2b: the buddies watch from their own panel; Pip answers Heart's question (t1b)
   s.run = t => { const TB = xSeg("t1b") ? "t1b" : "t1", a = (w, f) => xW(TB, w, f), t0 = SC.whatIf.t0, t1e = xSeg(TB) ? xSeg(TB).t1 : t0 + 6, s2 = xSeg("t2"), tEnd = s2 ? s2.t1 : t1e + 2;
     const tP = a("each", .3) - .1, n = 6, step = (t1e + .6 - tP) / n;
     s.lay.forEach((r, i) => { const ti = tP + i * step, k = ease(ramp(t, ti, ti + step * .8)); set(r, "y", lerp(300, 940 - (i + 1) * 100, k)); set(r, "height", 100); op(r, t >= ti ? 1 : 0); });
     const ci = Math.floor(clamp((t - tP) / step, 0, n - .01)), cq = ((t - tP) / step) % 1; tf(s.sinkC, `translate(${810 + 200 * Math.sin(ci * 2)} ${lerp(300, 890 - ci * 100, ease(clamp(cq * 1.2)))})`); op(s.sinkC, t >= tP && t < t1e + .6 ? 1 : 0);
     if (TB === "t1b" && t < tP) { const ts = a("sink", .3), k = ease(ramp(t, ts, tP)); tf(s.sinkC, `translate(${810 + 12 * Math.sin(t * .9)} ${lerp(352 + 5 * Math.sin(t * 2), 890, k)}) rotate(${4 * Math.sin(t * 1.3)})`); op(s.sinkC, 1); }
-    s.buds.forEach((b, i) => xShow(b, -60 + i * 125, 900, 215, t > a("solid", .5) ? (i === 2 ? "worried" : "surprised") : "sit", t, {}));
+    s.wt.run(t, i => t > a("solid", .5) ? (i === 2 ? "worried" : "surprised") : "sit");
     s.win.querySelector("text").textContent = "WINTER " + (ci + 1); popAt(s.win, 260, 250, t, tP); op(s.win, t >= tP && t < t1e + .8 ? 1 : 0);
     popAt(s.wi, 810, 85, t, t0 - .1); popAt(s.solid, 810, 640, t, a("solid", .85)); op(s.solid, t < tEnd - .5 ? 1 : 0);
     const cr = ramp(t, tEnd - .7, tEnd - .1); tf(s.frame, `translate(810 480) scale(${1 + .3 * cr}) rotate(${4 * cr}) translate(-810 -480)`); op(s.frame, 1 - cr);
@@ -177,9 +201,9 @@ S.lakeBack = (() => { const s = scene("lakeBack", "#8fa9bf", "#d6e2ea"), st = xW
   s.L = kLakeX(st, {sky1: "#8ecae6", sky2: "#e0fbfc", w1: "#5aa9e6", w2: "#1d4e89", snow: true}); s.L.lidK(1);
   s.f = [[620, 820, .42, 1], [1000, 860, .36, -1], [820, 740, .3, 1]].map(([x, y, k, f]) => { const c = kCarp(s.L.inside, 1); c.x = x; c.y = y; c.k = k; c.f = f; return c; });
   s.lid = g19Label(st, "✓ the lid stays on top", "#2d6a4f", 54); s.fish = g19Label(st, "🐟 the fish rest safely below", "#0077b6", 50);
-  s.buds = ["basil", "momo", "pip"].map(w => xBud(st, w));
+  s.wt = xWatch(st);
   s.run = t => { const a = (w, f) => xW("t3", w, f), t0 = SC.lakeBack.t0;
     s.f.forEach((c, i) => { tf(c, `translate(${c.x + c.f * 14 * (t - t0)} ${c.y + 5 * Math.sin(t * .6 + i)}) scale(${c.f * c.k} ${c.k})`); c.swim(t * 1.2, .7); });   // v2: front first, slowly
-    s.buds.forEach((b, i) => xShow(b, -60 + i * 125, 900, 215, i === 0 && t > t0 + .2 && t < t0 + 1.6 ? "cheer" : "sit", t, {}));
-    popAt(s.lid, 810, 200, t, a("lid", .4)); popAt(s.fish, 810, 640, t, a("fish", .7)); };
+    s.wt.run(t, i => i === 0 && t > t0 + .2 && t < t0 + 1.6 ? "cheer" : "sit");
+    popAt(s.lid, 810, 200, t, a("lid", .4)); popAt(s.fish, 700, 600, t, a("fish", .7)); };
   return s; })();

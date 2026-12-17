@@ -12,7 +12,7 @@
   ],
   [
    "j8",
-   "floats",
+   "float",
    "FLOAT",
    "#06d6a0"
   ]
@@ -59,7 +59,7 @@
    "id": "j7",
    "scene": "povFreeze",
    "soft": true,
-   "text": "At zero degrees, you freeze into ice, a solid!",
+   "text": "At zero degrees, we freeze into ice, a solid! So do we sink, or float?",
    "sfx": [
     [
      "crackle@-6",
@@ -73,23 +73,36 @@
      "sparkle",
      "solid+0.4"
     ]
-   ],
-   "new_cut": true
+   ]
   },
   {
    "id": "j8",
    "scene": "lakeLid",
-   "soft": true,
-   "text": "And ice floats! It makes a lid on the lake. Like a blanket, it helps keep the water below from freezing.",
+   "who": "basil",
+   "text": "We float! The ice makes a lid on the lake.",
    "sfx": [
     [
      "ep06_plop@-6",
-     "floats"
+     "float"
     ],
     [
      "crackle@-10",
      "lid"
-    ],
+    ]
+   ]
+  },
+  {
+   "id": "j8b",
+   "scene": "lakeLid",
+   "soft": true,
+   "text": "And what does a lid do for the water below?"
+  },
+  {
+   "id": "j8c",
+   "scene": "lakeLid",
+   "who": "pip",
+   "text": "It's like a blanket! It slows the heat getting out, so the water stays liquid.",
+   "sfx": [
     [
      "wind@-12",
      "blanket"
@@ -115,8 +128,8 @@
   {
    "id": "j9",
    "scene": "underIce",
-   "soft": true,
-   "text": "No! Below the ice, the water is still liquid. Many fish rest there, like these carp.",
+   "who": "basil",
+   "text": "No! They're swimming, in liquid water!",
    "sfx": [
     [
      "underwater@-12",
@@ -125,19 +138,26 @@
     [
      "bubble@-8",
      "liquid"
-    ],
-    [
-     "bubble@-10",
-     "carp"
     ]
-   ],
-   "new_cut": true
+   ]
+  },
+  {
+   "id": "j9b",
+   "scene": "underIce",
+   "soft": true,
+   "text": "Watch them. How are they moving?",
+   "sfx": [
+    [
+     "underwater@-12",
+     0.0
+    ]
+   ]
   },
   {
    "id": "j10",
    "scene": "underIce",
-   "soft": true,
-   "text": "Fish are cold-blooded. In cold water, they slow down, move less and need less food. They're resting, not asleep.",
+   "who": "momo",
+   "text": "Very slowly! Fish are cold-blooded: in cold water they slow down, move less and need less food.",
    "sfx": [
     [
      "underwater@-12",
@@ -146,10 +166,22 @@
     [
      "bubble@-10",
      "slow"
-    ],
+    ]
+   ]
+  },
+  {
+   "id": "j10b",
+   "scene": "underIce",
+   "who": "pip",
+   "text": "They're resting, not asleep!",
+   "sfx": [
     [
      "bubble@-12",
      "resting"
+    ],
+    [
+     "chime@-8",
+     "asleep"
     ]
    ]
   },
