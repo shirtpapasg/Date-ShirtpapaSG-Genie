@@ -12,3 +12,6 @@
 
 ## Intro v3 (17 Dec 2026)
 - Teacher: steady fun, fast music from 3 s with no stops or ducking, ending just before the "The One App!" shout. Used track d75abd74 (steady level), stretched 7% (10.8 s to 11.6 s) so its own ending lands at 14.6 s; B opening 0-3 s; no new credits. -16.0 LUFS, peak -2.9 dB.
+
+## Intro v4 (17 Dec 2026)
+- Teacher: faster music, never softened, ending right before the shout; the slogan shouted too. New track ffef3195 (ElevenLabs Music v2.5, 2 versions) used from 7.4 s so its final hit (18.6 s in the track) lands at 14.2 s; kids shout "The One App! Science saves the day!" from 14.68 s (Eleven v4, 3 voices). About 4.9 credits. -16.1 LUFS, peak -2.8 dB.
