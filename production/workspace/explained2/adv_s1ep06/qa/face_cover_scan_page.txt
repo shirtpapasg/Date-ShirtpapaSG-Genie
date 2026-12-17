@@ -1,0 +1,11 @@
+faces wrapped: buddies + limHead, limHeadBox, snailV2, chilliFaceBox, glitchFaceBox; 5 fps; a face counts as covered at 12 %
+134.60-134.60 s a1         basil     face under buddy pip (44 %)
+134.80-134.80 s a1         pip       face under buddy momo (96 %)
+336.40-341.40 s a3         glitch    face under word  UPGRADE 2: (17 %)
+336.40-337.40 s a3         glitch    face under word  CANNOT CANCEL (17 %)
+338.40-339.20 s a3         glitch    face under word  CANNOT CANCEL (17 %)
+340.00-341.20 s a3         glitch    face under word  CANNOT CANCEL (17 %)
+343.20-343.40 s a3         basil     face under buddy pip (82 %)
+343.40-343.40 s a3         basil     face under buddy momo (55 %)
+343.40-343.40 s a3         pip       face under buddy momo (34 %)
+9 face-cover run(s)
