@@ -1,10 +1,10 @@
 == /dev/shm/adv_s1ep06/adv_s1ep06.mp4
     I:         -16.0 LUFS
-    LRA:         3.4 LU
-    Peak:       -3.2 dBFS
+    LRA:         3.6 LU
+    Peak:       -2.2 dBFS
 decode errors: 0
 == /dev/shm/adv_s1ep06/adv_s1ep06_full.mp4
     I:         -16.0 LUFS
-    LRA:         3.5 LU
-    Peak:       -3.2 dBFS
+    LRA:         3.7 LU
+    Peak:       -2.2 dBFS
 decode errors: 0

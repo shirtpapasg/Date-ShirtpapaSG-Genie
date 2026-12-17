@@ -46,7 +46,7 @@ E6SET.hall = () => { let s = `<defs>${LG6("hfl", [[0, "#8E7350"], [1, "#B4946A"]
   // the stage, the curtain, the speakers, the microphone
   s += `<rect x="540" y="250" width="840" height="330" fill="#4A2E36" ${OL(7)}/>` + [...Array(10)].map((_, i) => `<path d="M${580 + i * 84} 250 V580" stroke="#3A222A" stroke-width="10"/>`).join("") + `<rect x="500" y="580" width="920" height="84" fill="#6B4A2A" ${OL(7)}/><rect x="500" y="580" width="920" height="18" fill="#8A6238"/>`;
   s += [470, 1380].map((x) => `<rect x="${x}" y="470" width="80" height="140" rx="8" fill="#1F2228" ${OL(5)}/><circle cx="${x + 40}" cy="510" r="20" fill="#3A3F48"/><circle cx="${x + 40}" cy="570" r="26" fill="#3A3F48"/>`).join("");
-  s += `<g data-lab="1"><rect x="560" y="176" width="800" height="62" rx="8" fill="#F4F1EA" ${OL(5)}/>${T(960, 221, "EVACUATION CENTRE · 312 PEOPLE", 40, "#7A2A1E", { ls: 2 })}</g>`;
+  s += `<g data-lab="1"><rect x="560" y="270" width="800" height="62" rx="8" fill="#F4F1EA" ${OL(5)}/>${T(960, 315, "EVACUATION CENTRE · 312 PEOPLE", 40, "#7A2A1E", { ls: 2 })}</g>`;
   // the floor and the rows of camp beds (sleepers under blankets), an aisle down the middle
   s += `<rect x="-192" y="664" width="2304" height="524" fill="url(#hfl)"/>` + [...Array(9)].map((_, i) => `<path d="M${960 + (i - 4) * 150} 664 L${960 + (i - 4) * 620} 1188" stroke="#7A6040" stroke-width="3" opacity=".5"/>`).join("") + `<path d="M-192 664 H2112" stroke="${INK4}" stroke-width="6"/>`;
   const BL = ["#7C8FA3", "#8F7C7C", "#7F9484", "#A39A7C", "#6F7C96", "#96849A"];

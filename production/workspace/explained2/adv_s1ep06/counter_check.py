@@ -12,6 +12,10 @@ for it in S.SEQS[1]:
     if it[0] == "say" and it[4].get("wrong"):
         w, c = it[1], it[4]["wrong"]; g = beg(c) - end(w); ss = beg(c) - beg(w); ok = g <= 5.0
         fails += not ok; rows.append(f"  {'ok  ' if ok else 'FAIL'} {w} ({L[w]['who']}, {beg(w):7.2f}-{end(w):7.2f}) \"{L[w]['text']}\"\n         -> counter {c} ({L[c]['who']}) at {beg(c):7.2f}: gap after the wrong line {g:4.2f} s, start to start {ss:4.2f} s")
+later = []
+for it in S.SEQS[1]:
+    if it[0] == "say" and it[4].get("wrong_later"):
+        w, c = it[1], it[4]["wrong_later"]; later.append(f"  later {w} ({L[w]['who']}, {beg(w):7.2f}-{end(w):7.2f}) \"{L[w]['text']}\"\n         -> answered LATER, as the script has it, by {c} ({L[c]['who']}) at {beg(c):7.2f} ({beg(c) - end(w):.1f} s after); its bubble carries the orange ? from its first frame")
 print("COUNTER-EXAMPLE CHECK (every wrong idea answered within 5 s of the wrong statement)")
-print("\n".join(rows)); print(f"SUMMARY: {len(rows)} wrong ideas, {fails} over 5 s" + ("" if fails else ": PASS"))
+print("\n".join(rows + later)); print(f"SUMMARY: {len(rows)} wrong ideas answered at once, {len(later)} answered later by the script, {fails} over 5 s" + ("" if fails else ": PASS"))
 sys.exit(1 if fails else 0)

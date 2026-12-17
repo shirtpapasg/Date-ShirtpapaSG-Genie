@@ -37,6 +37,7 @@ function head6(t, o = {}) { const sk = o.grey ? "#B9AFA4" : (o.skin || "#E2B48C"
     if (talk && m > 0) h += `<ellipse cx="0" cy="${my}" rx="${11 + m * 2}" ry="${3 + m * 5}" fill="#5A1F28" ${OL(4)}/>` + (o.gums ? `<path d="M-8 ${my - 2} h16" stroke="${BLOOD}" stroke-width="4"/>` : "");
     else if (o.grin) h += `<path d="M-16 ${my - 4} Q0 ${my + 12} 16 ${my - 4} Z" fill="#fff" ${OL(4)}/>` + (o.gums ? `<path d="M-13 ${my - 3} H13" stroke="${BLOOD}" stroke-width="5"/>` : "");
     else h += `<path d="M-13 ${my} Q0 ${my + (mood === "calm" ? 3 : mood === "stern" ? 0 : -5)} 13 ${my}" stroke="${INK4}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+    if (o.beard) h += `<path d="M-47 2 Q-46 36 0 46 Q46 36 47 2 Q34 26 14 28 Q0 22 -14 28 Q-34 26 -47 2 Z" fill="${hc}" opacity=".6"/><path d="M-15 17 Q0 9 15 17" stroke="${hc}" stroke-width="6" fill="none" stroke-linecap="round"/>`;   // QA round 1: a man (stubble and a moustache)
     if (o.nose) h += `<path d="M5 8 L6 ${8 + 14 * clamp(o.nose)}" stroke="${BLOOD}" stroke-width="6" stroke-linecap="round"/>`;
     if (o.lipBlood) h += `<path d="M12 ${my} q5 6 4 ${14 * clamp(o.lipBlood)}" stroke="${BLOOD}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
     if (o.tube) h += `<path d="M-50 -2 Q-20 10 -4 6 M50 -2 Q20 10 4 6" stroke="#BFE6FF" stroke-width="4" fill="none"/><path d="M-4 6 v6 M4 6 v6" stroke="#BFE6FF" stroke-width="4"/>`;
@@ -151,12 +152,18 @@ function limePlant(t, o = {}) { const grey = o.grey || 0, c1 = grey ? "#7C8A76" 
   return s; }
 // the caterpillar of the Lime Butterfly (green, a pale band): drawn along +x, length about 150
 const caterpillar = (t, o = {}) => { let s = ""; for (let i = 0; i < 8; i++) { const y = (o.munch ? 3 : 2) * Math.sin(t * 5 - i * .7); s += `<ellipse cx="${n2(-66 + i * 19)}" cy="${n2(y)}" rx="14" ry="${i === 7 ? 15 : 17}" fill="${i === 3 ? "#EDE6C8" : "#6FB24A"}" ${OL(3)}/>`; } return s + `<circle cx="70" cy="-4" r="3" fill="${INK4}"/>` + [-50, -20, 10, 40].map((x) => `<path d="M${x} 14 v8" stroke="${INK4}" stroke-width="3"/>`).join(""); };
-// hanging in a J; u 0..1 the skin splitting and sliding up: a smooth green pupa in its place
-function jHang(t, u = 0) { const sw = 2.5 * Math.sin(t * 1.6); let s = `<path d="M0 0 V26" stroke="#E8E4DA" stroke-width="3"/>`;
-  if (u < .35) { const k = u / .35; let c = ""; for (let i = 0; i < 8; i++) { const a = i / 7, x = lerp(0, 34 * (1 - k * .6), Math.pow(a, 2.2)), y = 30 + a * 120; c += `<ellipse cx="${n2(x)}" cy="${n2(y)}" rx="15" ry="13" fill="${i === 3 ? "#EDE6C8" : "#6FB24A"}" ${OL(3)}/>`; } s += c; }
-  else { const k = clamp((u - .35) / .65); s += `<path d="M0 26 C-34 40 -30 120 -6 170 C2 184 10 184 16 168 C34 116 30 44 0 26 Z" fill="#7FBF5A" ${OL(4)}/><path d="M-12 70 Q2 80 16 68 M-14 104 Q2 114 16 102" stroke="#4F8F3A" stroke-width="3" fill="none"/><path d="M-10 50 Q-22 90 -8 140" stroke="#CFE8A8" stroke-width="4" fill="none" opacity=".7"/>`
-      + (k < 1 ? `<path d="M-30 ${n2(lerp(150, 30, k))} Q0 ${n2(lerp(190, 20, k))} 30 ${n2(lerp(150, 30, k))} L24 ${n2(lerp(60, 24, k))} Q0 ${n2(lerp(40, 14, k))} -24 ${n2(lerp(60, 24, k))} Z" fill="#6FB24A" opacity="${n2(1 - k * .5)}" ${OL(3)}/>` : `<path d="M-10 22 q10 -10 20 0" stroke="#5A6B3A" stroke-width="5" fill="none"/>`); }
-  return `<g transform="rotate(${n2(sw)})">${s}</g>`; }
+// QA round 1: the Lime Butterfly's pupa sits UPRIGHT against a stem, its tail on a silk pad and a silk girdle round its middle (it never
+// hangs from a thread). u 0..1: the caterpillar, head up in its girdle; its skin splits and slides DOWN to the tail; a smooth green pupa
+// in its place. o.empty: the split, empty case (Day 7). The stem runs from (-26, -6) down to (-22, 214).
+function jHang(t, u = 0, o = {}) { const stem = `<path d="M-26 -6 Q-36 100 -22 214" stroke="${INK4}" stroke-width="18" fill="none" stroke-linecap="round"/><path d="M-26 -6 Q-36 100 -22 214" stroke="#7A8A4A" stroke-width="11" fill="none" stroke-linecap="round"/>`;
+  const girdle = `<path d="M-33 96 Q2 118 36 92" stroke="#F4F1EA" stroke-width="3.5" fill="none" stroke-linecap="round"/>`, pad = `<ellipse cx="-22" cy="190" rx="10" ry="6" fill="#F4F1EA" opacity=".9"/>`;
+  let s = "";
+  if (u < .35) { const k = u / .35; for (let i = 0; i < 8; i++) { const a = i / 7, x = lerp(-16, 30, Math.pow(a, .8)) - 6 * k * Math.sin(a * 3.1), y = lerp(184, 40, a); s += `<ellipse cx="${n2(x)}" cy="${n2(y)}" rx="15" ry="14" fill="${i === 3 ? "#EDE6C8" : "#6FB24A"}" ${OL(3)}/>`; } s += `<circle cx="34" cy="34" r="3" fill="${INK4}"/>`; }
+  else { const k = clamp((u - .35) / .65), e = o.empty;
+    s += `<g transform="translate(-20 188) rotate(17) translate(-5 -184)"><path d="M0 26 C-34 40 -30 120 -6 170 C2 184 10 184 16 168 C34 116 30 44 0 26 Z" fill="${e ? "#B9C9A0" : "#7FBF5A"}" ${e ? `opacity=".78" ` : ""}${OL(e ? 3 : 4)}/><path d="M-9 30 l-5 -13 M9 30 l5 -13" stroke="${INK4}" stroke-width="4" stroke-linecap="round"/>`
+      + (e ? `<path d="M-4 36 l8 26 l-10 28 l8 36" stroke="${INK4}" stroke-width="3" fill="none"/>` : `<path d="M-12 70 Q2 80 16 68 M-14 104 Q2 114 16 102" stroke="#4F8F3A" stroke-width="3" fill="none"/><path d="M-10 50 Q-22 90 -8 140" stroke="#CFE8A8" stroke-width="4" fill="none" opacity=".7"/>`)
+      + (!e && k < 1 ? `<path d="M-30 ${n2(lerp(40, 150, k))} Q0 ${n2(lerp(20, 140, k))} 30 ${n2(lerp(40, 150, k))} L${n2(lerp(26, 12, k))} ${n2(lerp(150, 182, k))} Q0 ${n2(lerp(170, 190, k))} ${n2(lerp(-26, -8, k))} ${n2(lerp(150, 182, k))} Z" fill="#6FB24A" opacity="${n2(1 - k * .4)}" ${OL(3)}/>` : !e ? `<path d="M-6 178 q8 10 18 2" stroke="#5A6B3A" stroke-width="6" fill="none" stroke-linecap="round"/>` : "") + `</g>`; }
+  return stem + pad + s + girdle; }
 // the Lime Butterfly (black and yellow); open 0 (crumpled, folded) .. 1; flap adds a beat
 function limeFly(t, open = 1, o = {}) { const fl = o.flap ? .25 + .75 * Math.abs(Math.sin(t * (o.flap === true ? 9 : o.flap))) : 1, sx = Math.max(.12, open * fl), wing = (sgn) => `<g transform="scale(${n2(sgn * sx)} ${n2(.55 + .45 * open)})"><path d="M4 -6 C40 -90 130 -100 150 -40 C156 -10 120 10 80 12 C120 30 110 80 70 84 C40 86 14 50 4 10 Z" fill="#1E1B22" ${OL(4)}/><path d="M30 -50 l34 -18 l8 16 l-34 16 Z M80 -52 l30 -4 l4 18 l-30 4 Z M36 -10 l44 -8 l2 14 l-44 8 Z M40 30 l28 6 l-4 16 l-26 -6 Z" fill="#F2D54B"/><circle cx="78" cy="62" r="8" fill="#D9534F"/></g>`;
   return wing(-1) + wing(1) + `<ellipse cx="0" cy="4" rx="9" ry="44" fill="#1E1B22" ${OL(3)}/><path d="M-3 -38 q-14 -24 -22 -30 M3 -38 q14 -24 22 -30" stroke="${INK4}" stroke-width="3" fill="none"/>`; }

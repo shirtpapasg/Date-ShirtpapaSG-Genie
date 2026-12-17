@@ -1,4 +1,4 @@
-STAGED-SHOT CHECK: 148 shots, 147 cuts, 101 voiced lines, 6781 samples, END 648.65 s
+STAGED-SHOT CHECK: 149 shots, 148 cuts, 101 voiced lines, 6859 samples, END 656.25 s
 
 (i) cuts inside voiced lines
   ok   shot  2 WIDE : cut 3.95
@@ -30,7 +30,7 @@ STAGED-SHOT CHECK: 148 shots, 147 cuts, 101 voiced lines, 6781 samples, END 648.
   ok   shot 28 INS  : gap a110 ends 128.31 | cut 128.61 | a111 starts 128.91
   ok   shot 29 WIDE : gap a111 ends 132.66 | cut 132.96 | a112 starts 133.26
   ok   shot 30 MOVE : gap a112 ends 133.96 | cut 134.08 | a113 starts 136.00
-  ok   shot 31 WIDE : gap a112 ends 133.96 | cut 135.78 | a113 starts 136.00
+  ok   shot 31 WIDE : gap a112 ends 133.96 | cut 135.68 | a113 starts 136.00
   ok   shot 32 INS  : gap a113 ends 138.99 | cut 139.29 | a114 starts 139.59
   ok   shot 33 WIDE : gap a114 ends 144.59 | cut 144.81 | a115 starts 148.04
   ok   shot 34 CU   : gap a114 ends 144.59 | cut 147.69 | a115 starts 148.04
@@ -41,7 +41,7 @@ STAGED-SHOT CHECK: 148 shots, 147 cuts, 101 voiced lines, 6781 samples, END 648.
   ok   shot 39 INS  : gap a118 ends 173.11 | cut 173.41 | a119 starts 173.72
   ok   shot 40 WIDE : gap a119 ends 179.38 | cut 179.60 | a120 starts 183.83
   ok   shot 41 INS  : gap a119 ends 179.38 | cut 182.20 | a120 starts 183.83
-  ok   shot 42 TWO  : gap a119 ends 179.38 | cut 183.80 | a120 starts 183.83
+  ok   shot 42 TWO  : gap a119 ends 179.38 | cut 183.70 | a120 starts 183.83
   ok   shot 43 INS  : gap a120 ends 189.18 | cut 189.48 | a121 starts 189.78
   ok   shot 44 CARD : gap a121 ends 194.43 | cut 194.84 | a201 starts 197.27
   ok   shot 45 TWO  : gap a121 ends 194.43 | cut 196.92 | a201 starts 197.27
@@ -75,17 +75,17 @@ STAGED-SHOT CHECK: 148 shots, 147 cuts, 101 voiced lines, 6781 samples, END 648.
   ok   shot 73 CU   : gap a305 ends 336.04 | cut 336.34 | a306 starts 336.64
   ok   shot 74 WIDE : gap a306 ends 341.28 | cut 341.58 | a307 starts 341.88
   ok   shot 75 MOVE : gap a307 ends 342.58 | cut 342.69 | a308 starts 344.62
-  ok   shot 76 WIDE : gap a307 ends 342.58 | cut 344.39 | a308 starts 344.62
+  ok   shot 76 WIDE : gap a307 ends 342.58 | cut 344.29 | a308 starts 344.62
   ok   shot 77 WIDE : gap a308 ends 350.64 | cut 350.86 | a309 starts 354.09
   ok   shot 78 CU   : gap a308 ends 350.64 | cut 353.74 | a309 starts 354.09
   ok   shot 79 INS  : gap a309 ends 356.94 | cut 357.24 | a310 starts 357.54
   ok   shot 80 WIDE : gap a310 ends 362.47 | cut 362.69 | a311 starts 369.92
   ok   shot 81 WIDE : gap a310 ends 362.47 | cut 366.19 | a311 starts 369.92
   ok   shot 82 CU   : gap a310 ends 362.47 | cut 369.57 | a311 starts 369.92
-  ok   shot 83 INS  : gap a311 ends 371.99 | cut 372.21 | a312 starts 375.44
-  ok   shot 84 TWO  : gap a311 ends 371.99 | cut 375.09 | a312 starts 375.44
+  ok   shot 83 INS  : gap a311 ends 371.88 | cut 372.21 | a312 starts 375.44
+  ok   shot 84 TWO  : gap a311 ends 371.88 | cut 375.09 | a312 starts 375.44
   ok   shot 85 INS  : gap a313 ends 379.96 | cut 380.04 | a314 starts 381.86
-  ok   shot 86 CU   : gap a313 ends 379.96 | cut 381.64 | a314 starts 381.86
+  ok   shot 86 CU   : gap a313 ends 379.96 | cut 381.54 | a314 starts 381.86
   ok   shot 87 WIDE : gap a314 ends 386.62 | cut 386.85 | a315 starts 390.88
   ok   shot 88 CU   : gap a314 ends 386.62 | cut 390.53 | a315 starts 390.88
   ok   shot 89 WIDE : gap a315 ends 394.65 | cut 395.05 | a316 starts 395.40
@@ -147,7 +147,8 @@ STAGED-SHOT CHECK: 148 shots, 147 cuts, 101 voiced lines, 6781 samples, END 648.
   ok   shot 145 INS  : gap z13 ends 628.89 | cut 629.12 | z14 starts 632.34
   ok   shot 146 CU   : gap z13 ends 628.89 | cut 631.99 | z14 starts 632.34
   ok   shot 147 CU   : cut 638.65
-  ok   shot 148 CARD : cut 641.65
+  ok   shot 148 WIDE : cut 641.65
+  ok   shot 149 CARD : cut 649.25
 
 (ii) consecutive framings
   ok    1 INS   pot+torch              ->  2 WIDE  estate+dawn             picture change 94 %
@@ -163,10 +164,10 @@ STAGED-SHOT CHECK: 148 shots, 147 cuts, 101 voiced lines, 6781 samples, END 648.
   ok   11 MED   fog+truck+gate         -> 12 INS   notebook+upgrade-2      picture change 93 %
   ok   12 INS   notebook+upgrade-2     -> 13 TWO   basil+pip               picture change 96 %
   ok   13 TWO   basil+pip              -> 14 CU    pip+map                 picture change 80 %
-  ok   14 CU    pip+map                -> 15 CARD  title                   picture change 96 %
-  ok   15 CARD  title                  -> 16 CARD  clock+clk1              picture change 43 %
+  ok   14 CU    pip+map                -> 15 CARD  title                   picture change 94 %
+  ok   15 CARD  title                  -> 16 CARD  clock+clk1              picture change 42 %
   ok   16 CARD  clock+clk1             -> 17 MED   fog+glitch+wand         picture change 95 %
-  ok   17 MED   fog+glitch+wand        -> 18 MED   glitch+garden+rule-1    picture change 88 %
+  ok   17 MED   fog+glitch+wand        -> 18 MED   glitch+garden+rule-1    picture change 90 %
   ok   18 MED   glitch+garden+rule-1   -> 19 CU    pip+caterpillar-inset   picture change 74 %
   ok   19 CU    pip+caterpillar-inset  -> 20 CU    momo+new-idea           picture change 89 %
   ok   20 CU    momo+new-idea          -> 21 TWO   basil+glitch+last-plant  picture change 83 %
@@ -178,9 +179,9 @@ STAGED-SHOT CHECK: 148 shots, 147 cuts, 101 voiced lines, 6781 samples, END 648.
   ok   26 CARD  butterfly-loop         -> 27 TWO   mei+basil+last-pupa-clock  picture change 97 %
   ok   27 TWO   mei+basil+last-pupa-clock -> 28 INS   momo+pot-moving-water   picture change 95 %
   ok   28 INS   momo+pot-moving-water  -> 29 WIDE  trio+glitch+sparkle+pot  picture change 83 %
-  ok   29 WIDE  trio+glitch+sparkle+pot -> 30 MOVE  shrink-in               picture change 6 %
-  ok   30 MOVE  shrink-in              -> 31 WIDE  riders+pot-world        picture change 1 %
-  ok   31 WIDE  riders+pot-world       -> 32 INS   eggs+waterline+pip      picture change 76 %
+  ok   29 WIDE  trio+glitch+sparkle+pot -> 30 MOVE  shrink-in               picture change 8 %
+  ok   30 MOVE  shrink-in              -> 31 WIDE  riders+pot-world        picture change 0 %
+  ok   31 WIDE  riders+pot-world       -> 32 INS   eggs+waterline+pip      picture change 77 %
   ok   32 INS   eggs+waterline+pip     -> 33 WIDE  wrigglers-hanging       picture change 81 %
   ok   33 WIDE  wrigglers-hanging      -> 34 CU    momo+wriggler           picture change 48 %
   ok   34 CU    momo+wriggler          -> 35 INS   snorkel+ring+pip        picture change 93 %
@@ -194,11 +195,11 @@ STAGED-SHOT CHECK: 148 shots, 147 cuts, 101 voiced lines, 6781 samples, END 648.
   ok   42 TWO   pip+momo+door-board    -> 43 INS   mei+tipped-pot          picture change 74 %
   ok   43 INS   mei+tipped-pot         -> 44 CARD  clock+clk2              picture change 98 %
   ok   44 CARD  clock+clk2             -> 45 TWO   medic+momo+icu-photo    picture change 96 %
-  ok   45 TWO   medic+momo+icu-photo   -> 46 MED   glitch+stage+rule-2     picture change 92 %
-  ok   46 MED   glitch+stage+rule-2    -> 47 CU    momo+mop-inset          picture change 93 %
+  ok   45 TWO   medic+momo+icu-photo   -> 46 MED   glitch+stage+rule-2     picture change 89 %
+  ok   46 MED   glitch+stage+rule-2    -> 47 CU    momo+mop-inset          picture change 89 %
   ok   47 CU    momo+mop-inset         -> 48 CU    pip+red-arrow+new-idea  picture change 95 %
   ok   48 CU    pip+red-arrow+new-idea -> 49 WIDE  hall+pails-upright+pip+map  picture change 94 %
-  ok   49 WIDE  hall+pails-upright+pip+map -> 50 CU    medic+dengue-card       picture change 79 %
+  ok   49 WIDE  hall+pails-upright+pip+map -> 50 CU    medic+dengue-card       picture change 77 %
   ok   50 CU    medic+dengue-card      -> 51 INS   medic+tablets+feverish-woman  picture change 87 %
   ok   51 INS   medic+tablets+feverish-woman -> 52 INS   map+red-dots            picture change 96 %
   ok   52 INS   map+red-dots           -> 53 CU    pip+five-jobs           picture change 96 %
@@ -206,15 +207,15 @@ STAGED-SHOT CHECK: 148 shots, 147 cuts, 101 voiced lines, 6781 samples, END 648.
   ok   54 INS   momo+tarp+father-daughter -> 55 MED   basil+pails+neighbour   picture change 76 %
   ok   55 MED   basil+pails+neighbour  -> 56 INS   mei+vase                picture change 91 %
   ok   56 INS   mei+vase               -> 57 INS   pip+fork+planter        picture change 94 %
-  ok   57 INS   pip+fork+planter       -> 58 MED   officer+ladder+tongs    picture change 88 %
-  ok   58 MED   officer+ladder+tongs   -> 59 WIDE  neighbours+tip-turn-wipe  picture change 68 %
+  ok   57 INS   pip+fork+planter       -> 58 MED   officer+ladder+tongs    picture change 89 %
+  ok   58 MED   officer+ladder+tongs   -> 59 WIDE  neighbours+tip-turn-wipe  picture change 66 %
   ok   59 WIDE  neighbours+tip-turn-wipe -> 60 MED   basil+sofa+tyre         picture change 82 %
   ok   60 MED   basil+sofa+tyre        -> 61 INS   momo+glass+cloth+scooter+map-ticks  picture change 64 %
   ok   61 INS   momo+glass+cloth+scooter+map-ticks -> 62 MED   fog+envelope+committee-man  picture change 85 %
   ok   62 MED   fog+envelope+committee-man -> 63 INS   truck-back+tarp-water   picture change 91 %
   ok   63 INS   truck-back+tarp-water  -> 64 CU    momo+tailgate           picture change 90 %
-  ok   64 CU    momo+tailgate          -> 65 MED   fog+points-at-pond      picture change 87 %
-  ok   65 MED   fog+points-at-pond     -> 66 TWO   mei+momo+bench          picture change 88 %
+  ok   64 CU    momo+tailgate          -> 65 MED   fog+points-at-pond      picture change 86 %
+  ok   65 MED   fog+points-at-pond     -> 66 TWO   mei+momo+bench          picture change 89 %
   ok   66 TWO   mei+momo+bench         -> 67 CARD  clock+clk3              picture change 97 %
   ok   67 CARD  clock+clk3             -> 68 TWO   pip+momo+map+net-bed    picture change 98 %
   ok   68 TWO   pip+momo+map+net-bed   -> 69 MED   fog+glitch+pump         picture change 93 %
@@ -223,11 +224,11 @@ STAGED-SHOT CHECK: 148 shots, 147 cuts, 101 voiced lines, 6781 samples, END 648.
   ok   71 CU    momo+fish-tank-inset   -> 72 CU    pip+hose+new-idea       picture change 94 %
   ok   72 CU    pip+hose+new-idea      -> 73 CU    glitch+cannot-cancel    picture change 80 %
   ok   73 CU    glitch+cannot-cancel   -> 74 WIDE  trio+sparkle+glitch+pump  picture change 81 %
-  ok   74 WIDE  trio+sparkle+glitch+pump -> 75 MOVE  shrink-in               picture change 7 %
-  ok   75 MOVE  shrink-in              -> 76 WIDE  riders+pond-world+three-wrigglers  picture change 2 %
-  ok   76 WIDE  riders+pond-world+three-wrigglers -> 77 WIDE  guppy+gulp              picture change 48 %
-  ok   77 WIDE  guppy+gulp             -> 78 CU    basil+bubbles           picture change 58 %
-  ok   78 CU    basil+bubbles          -> 79 INS   guppies-patrol+momo     picture change 70 %
+  ok   74 WIDE  trio+sparkle+glitch+pump -> 75 MOVE  shrink-in               picture change 9 %
+  ok   75 MOVE  shrink-in              -> 76 WIDE  riders+pond-world+three-wrigglers  picture change 0 %
+  ok   76 WIDE  riders+pond-world+three-wrigglers -> 77 WIDE  guppy+gulp              picture change 66 %
+  ok   77 WIDE  guppy+gulp             -> 78 CU    basil+bubbles           picture change 54 %
+  ok   78 CU    basil+bubbles          -> 79 INS   guppies-patrol+momo     picture change 71 %
   ok   79 INS   guppies-patrol+momo    -> 80 WIDE  riders-dart+guppy-follows  picture change 89 %
   ok   80 WIDE  riders-dart+guppy-follows -> 81 WIDE  current+intake          picture change 52 %
   ok   81 WIDE  current+intake         -> 82 CU    momo+lily-stem+pip-sliding  picture change 74 %
@@ -246,16 +247,16 @@ STAGED-SHOT CHECK: 148 shots, 147 cuts, 101 voiced lines, 6781 samples, END 648.
   ok   94 INS   cup+tarp-water+officer -> 95 CU    momo+cup-to-light       picture change 92 %
   ok   95 CU    momo+cup-to-light      -> 96 MED   officer+notebook+truck  picture change 86 %
   ok   96 MED   officer+notebook+truck -> 97 MED   fog+hands-up            picture change 79 %
-  ok   97 MED   fog+hands-up           -> 98 CU    pip+roof+clouds         picture change 91 %
-  ok   98 CU    pip+roof+clouds        -> 99 CARD  clock+clk4              picture change 89 %
+  ok   97 MED   fog+hands-up           -> 98 CU    pip+roof+clouds         picture change 93 %
+  ok   98 CU    pip+roof+clouds        -> 99 CARD  clock+clk4              picture change 95 %
   ok   99 CARD  clock+clk4             -> 100 WIDE  storm+hall-roof+pails   picture change 73 %
-  ok   100 WIDE  storm+hall-roof+pails  -> 101 WIDE  hall+faces-look-up      picture change 69 %
+  ok   100 WIDE  storm+hall-roof+pails  -> 101 WIDE  hall+faces-look-up      picture change 68 %
   ok   101 WIDE  hall+faces-look-up     -> 102 TWO   momo+mei+net-bed        picture change 85 %
   ok   102 TWO   momo+mei+net-bed       -> 103 MED   medic+radio+gate        picture change 92 %
   ok   103 MED   medic+radio+gate       -> 104 CU    momo+bulging-ceiling+torch  picture change 91 %
   ok   104 CU    momo+bulging-ceiling+torch -> 105 MED   officer+ladder+storm    picture change 93 %
   ok   105 MED   officer+ladder+storm   -> 106 CU    pip+sagging-ceiling     picture change 94 %
-  ok   106 CU    pip+sagging-ceiling    -> 107 MED   pip+momo+basil+doorway  picture change 88 %
+  ok   106 CU    pip+sagging-ceiling    -> 107 MED   pip+momo+basil+doorway  picture change 87 %
   ok   107 MED   pip+momo+basil+doorway -> 108 CU    glitch+rope-clip        picture change 82 %
   ok   108 CU    glitch+rope-clip       -> 109 WIDE  officer-climbs+basil-ladder+glitch-rope  picture change 58 %
   ok   109 WIDE  officer-climbs+basil-ladder+glitch-rope -> 110 WIDE  momo+people-leave       picture change 86 %
@@ -263,19 +264,19 @@ STAGED-SHOT CHECK: 148 shots, 147 cuts, 101 voiced lines, 6781 samples, END 648.
   ok   111 WIDE  roof-lake+plug+pupae   -> 112 CU    momo+torch+dark-hall    picture change 79 %
   ok   112 CU    momo+torch+dark-hall   -> 113 INS   beam-splits+last-bed    picture change 90 %
   ok   113 INS   beam-splits+last-bed   -> 114 CU    basil+no-joke           picture change 95 %
-  ok   114 CU    basil+no-joke          -> 115 WIDE  basil-sprints+empty-rows  picture change 94 %
-  ok   115 WIDE  basil-sprints+empty-rows -> 116 WIDE  ceiling-falls+basil-carries-mei+strut  picture change 52 %
+  ok   114 CU    basil+no-joke          -> 115 WIDE  basil-sprints+empty-rows  picture change 91 %
+  ok   115 WIDE  basil-sprints+empty-rows -> 116 WIDE  ceiling-falls+basil-carries-mei+strut  picture change 67 %
   ok   116 WIDE  ceiling-falls+basil-carries-mei+strut -> 117 TWO   basil+momo+mei+blue-light  picture change 92 %
-  ok   117 TWO   basil+momo+mei+blue-light -> 118 MED   officer+plug-out+parapet  picture change 90 %
+  ok   117 TWO   basil+momo+mei+blue-light -> 118 MED   officer+plug-out+parapet  picture change 89 %
   ok   118 MED   officer+plug-out+parapet -> 119 WIDE  officer-falls+rope+glitch-dragged  picture change 74 %
   ok   119 WIDE  officer-falls+rope+glitch-dragged -> 120 CU    glitch+cracked-screen+wall  picture change 42 %
   ok   120 CU    glitch+cracked-screen+wall -> 121 TWO   pip+glitch+rope         picture change 53 %
-  ok   121 TWO   pip+glitch+rope        -> 122 WIDE  trio-on-rope+officer-rises  picture change 55 %
-  ok   122 WIDE  trio-on-rope+officer-rises -> 123 INS   downpipe+storm-drain+pupae  picture change 41 %
-  ok   123 INS   downpipe+storm-drain+pupae -> 124 CU    officer+on-his-back+roof  picture change 51 %
+  ok   121 TWO   pip+glitch+rope        -> 122 WIDE  trio-on-rope+officer-rises  picture change 54 %
+  ok   122 WIDE  trio-on-rope+officer-rises -> 123 INS   downpipe+storm-drain+pupae  picture change 69 %
+  ok   123 INS   downpipe+storm-drain+pupae -> 124 CU    officer+on-his-back+roof  picture change 89 %
   ok   124 CU    officer+on-his-back+roof -> 125 INS   momo+pip+map+bottle-cap  picture change 94 %
   ok   125 INS   momo+pip+map+bottle-cap -> 126 CU    basil+bound-arm         picture change 72 %
-  ok   126 CU    basil+bound-arm        -> 127 INS   officer+cap-tipped+101  picture change 68 %
+  ok   126 CU    basil+bound-arm        -> 127 INS   officer+cap-tipped+101  picture change 69 %
   ok   127 INS   officer+cap-tipped+101 -> 128 CARD  clock+clk5              picture change 75 %
   ok   128 CARD  clock+clk5             -> 129 WIDE  estate+sunrise          picture change 99 %
   ok   129 WIDE  estate+sunrise         -> 130 WIDE  court+blankets+pails-down  picture change 91 %
@@ -285,7 +286,7 @@ STAGED-SHOT CHECK: 148 shots, 147 cuts, 101 voiced lines, 6781 samples, END 648.
   ok   133 TWO   medic+momo+phone       -> 134 CU    lim+phone-screen        picture change 96 %
   ok   134 CU    lim+phone-screen       -> 135 CU    momo+eyes-wet           picture change 97 %
   ok   135 CU    momo+eyes-wet          -> 136 CU    basil+sling+pupa        picture change 95 %
-  ok   136 CU    basil+sling+pupa       -> 137 INS   butterfly-emerges+basil  picture change 87 %
+  ok   136 CU    basil+sling+pupa       -> 137 INS   butterfly-emerges+basil  picture change 88 %
   ok   137 INS   butterfly-emerges+basil -> 138 CARD  young-not-like-adult    picture change 90 %
   ok   138 CARD  young-not-like-adult   -> 139 CU    glitch+butterfly-on-head  picture change 98 %
   ok   139 CU    glitch+butterfly-on-head -> 140 TWO   basil+glitch+tap        picture change 74 %
@@ -296,12 +297,14 @@ STAGED-SHOT CHECK: 148 shots, 147 cuts, 101 voiced lines, 6781 samples, END 648.
   ok   144 INS   momo+vest+bolt-edge    -> 145 INS   dark-room+white-sleeve+notebook  picture change 96 %
   ok   145 INS   dark-room+white-sleeve+notebook -> 146 CU    notebook+two-ticks+fog  picture change 87 %
   ok   146 CU    notebook+two-ticks+fog -> 147 CU    glitch+three-frame-bolt  picture change 97 %
-  ok   147 CU    glitch+three-frame-bolt -> 148 CARD  end-card                picture change 96 %
+  ok   147 CU    glitch+three-frame-bolt -> 148 WIDE  like-subscribe+pip+momo+basil  picture change 55 %
+  ok   148 WIDE  like-subscribe+pip+momo+basil -> 149 CARD  end-card                picture change 97 %
 
 (iii) faces / hats / bubbles / sound-words inside the frame (every sample outside a MOVE)
   entrance (allowed): shot 81 pip rolling / walking in, 369.57-369.57 s
   entrance (allowed): shot 110 evac23 rolling / walking in, 493.20-493.50 s
   entrance (allowed): shot 110 evac24 rolling / walking in, 491.70-492.10 s
+  entrance (allowed): shot 116 mei rolling / walking in, 512.90-513.07 s
   ok: no face, hat, bubble or sound-word cut by the frame edge
   close-up shot 10: headroom 22.3-37.0 % of the height (target about 8-12 %)
   close-up shot 14: headroom 18.1-31.7 % of the height (target about 8-12 %)
@@ -318,7 +321,7 @@ STAGED-SHOT CHECK: 148 shots, 147 cuts, 101 voiced lines, 6781 samples, END 648.
   close-up shot 71: headroom 18.0-33.5 % of the height (target about 8-12 %)
   close-up shot 72: headroom 13.5-29.8 % of the height (target about 8-12 %)
   close-up shot 73: headroom 10.6-14.6 % of the height (target about 8-12 %)
-  close-up shot 78: headroom 20.7-34.4 % of the height (target about 8-12 %)
+  close-up shot 78: headroom 20.8-34.4 % of the height (target about 8-12 %)
   close-up shot 82: headroom 13.6-34.2 % of the height (target about 8-12 %)
   close-up shot 86: headroom 7.8-21.2 % of the height (target about 8-12 %)
   close-up shot 88: headroom 26.8-30.5 % of the height (target about 8-12 %)
@@ -329,10 +332,10 @@ STAGED-SHOT CHECK: 148 shots, 147 cuts, 101 voiced lines, 6781 samples, END 648.
   close-up shot 106: headroom 14.4-31.4 % of the height (target about 8-12 %)
   close-up shot 108: headroom 18.3-21.4 % of the height (target about 8-12 %)
   close-up shot 112: headroom 16.8-38.1 % of the height (target about 8-12 %)
-  close-up shot 114: headroom 31.3-33.2 % of the height (target about 8-12 %)
+  close-up shot 114: headroom 18.0-39.2 % of the height (target about 8-12 %)
   close-up shot 120: headroom 18.3-21.4 % of the height (target about 8-12 %)
   close-up shot 124: headroom 37.1-37.1 % of the height (target about 8-12 %)
-  close-up shot 126: headroom 30.1-32.8 % of the height (target about 8-12 %)
+  close-up shot 126: headroom 20.0-32.8 % of the height (target about 8-12 %)
   close-up shot 134: headroom 25.6-25.6 % of the height (target about 8-12 %)
   close-up shot 135: headroom 26.1-29.4 % of the height (target about 8-12 %)
   close-up shot 136: headroom 29.5-31.4 % of the height (target about 8-12 %)
@@ -365,7 +368,7 @@ STAGED-SHOT CHECK: 148 shots, 147 cuts, 101 voiced lines, 6781 samples, END 648.
   ok   a116   pip     100.0 % of 47 samples
   ok   a117   momo    100.0 % of 59 samples
   ok   a119   pip     100.0 % of 56 samples
-  ok   a120   pip     100.0 % of 54 samples
+  ok   a120   pip     100.0 % of 53 samples
   ok   a121   mei     100.0 % of 47 samples
   ok   a201   medic   100.0 % of 58 samples
   ok   a202   glitch  100.0 % of 70 samples
@@ -393,7 +396,7 @@ STAGED-SHOT CHECK: 148 shots, 147 cuts, 101 voiced lines, 6781 samples, END 648.
   ok   a308   pip     100.0 % of 60 samples
   ok   a309   basil   100.0 % of 29 samples
   ok   a310   momo    100.0 % of 49 samples
-  ok   a311   momo    100.0 % of 20 samples
+  ok   a311   momo    100.0 % of 19 samples
   ok   a312   basil   100.0 % of 24 samples
   ok   a314   glitch  100.0 % of 48 samples
   ok   a315   momo    100.0 % of 38 samples
@@ -432,11 +435,11 @@ STAGED-SHOT CHECK: 148 shots, 147 cuts, 101 voiced lines, 6781 samples, END 648.
   ok   z14    fog     100.0 % of 57 samples
 
 (v) shot lengths (<= 10 s)
-  longest shot 8.18 s (shot 105, MEDIUM: the Officer in the storm, his ladder against the outside wall; small print (the Officer: The roof drain is blocked. Six days of water. I climb. Nobody follows me.)); mean 4.38 s
+  longest shot 8.18 s (shot 105, MEDIUM: the Officer in the storm, his ladder against the outside wall; small print (the Officer: The roof drain is blocked. Six days of water. I climb. Nobody follows me.)); mean 4.40 s
 
 (vi) camera moves (<= 2 in the episode)
-  MOVE shot 30 134.08-135.78: MOVE 1 (camera move 1 of 2): THE SHRINK into the pot of rainwater (WHOOSH!)
-  MOVE shot 75 342.69-344.39: MOVE 2 (camera move 2 of 2): THE SHRINK into the pond (WHOOSH!)
+  MOVE shot 30 134.08-135.68: MOVE 1 (camera move 1 of 2): THE SHRINK into the pot of rainwater (WHOOSH!)
+  MOVE shot 75 342.69-344.29: MOVE 2 (camera move 2 of 2): THE SHRINK into the pond (WHOOSH!)
   2 move(s)
 
 (+) GLITCH >= 60 px from every buddy (painted body boxes)
@@ -446,10 +449,10 @@ STAGED-SHOT CHECK: 148 shots, 147 cuts, 101 voiced lines, 6781 samples, END 648.
   ok: every character on screen keeps moving (no frozen pose over 1.0 s, no still raised arm over 1.5 s)
 
 (+) GLITCH's screen eyes never covered by his screen readout
-  ok: his eyes are clear in all 1147 samples where he is on screen
+  ok: his eyes are clear in all 1151 samples where he is on screen
 
 (+) art: Basil painted only (basil_*); no code hat; Pip's goggles whole
-  ok: all 905 Basil sprite draws come from basil_*
+  ok: all 981 Basil sprite draws come from basil_*
   ok: no code-drawn hat anywhere
   ok: Pip's goggles whole in all 0 samples where he is on screen
 
@@ -466,7 +469,8 @@ STAGED-SHOT CHECK: 148 shots, 147 cuts, 101 voiced lines, 6781 samples, END 648.
   ok   clim: opens on shot 99 CARD
   ok   day7: opens on shot 128 CARD
   ok   close: opens on shot 141 WIDE
-  ok   endc: opens on shot 148 CARD
+  ok   sub: opens on shot 148 WIDE
+  ok   endc: opens on shot 149 CARD
 
 SUMMARY: ALL RULES PASS
   cuts inside lines: 0 · cropped faces/hats/bubbles/sound-words: 0 runs · longest shot 8.18 s · moves 2

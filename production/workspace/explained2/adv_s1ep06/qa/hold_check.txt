@@ -1,5 +1,5 @@
-/dev/shm/adv_s1ep06/adv_s1ep06_full.mp4: 2667 frames at 4 fps (666.8 s); 178 picture changes; mean hold 3.7 s
+/dev/shm/adv_s1ep06/adv_s1ep06_full.mp4: 2697 frames at 4 fps (674.2 s); 180 picture changes; mean hold 3.7 s
 longest hold: 18.00 s (0.00 - 18.00)
-top 8 holds: 18.0 s @ 0.0, 7.8 s @ 139.0, 7.5 s @ 221.2, 7.5 s @ 249.5, 7.5 s @ 330.5, 7.5 s @ 629.8, 7.2 s @ 32.0, 7.0 s @ 41.8
+top 8 holds: 18.0 s @ 0.0, 7.8 s @ 139.0, 7.5 s @ 221.2, 7.5 s @ 249.5, 7.5 s @ 330.5, 7.5 s @ 629.8, 7.5 s @ 659.8, 7.2 s @ 32.0
 holds over 10 s: 1
      0.00 -   18.00  (18.0 s)

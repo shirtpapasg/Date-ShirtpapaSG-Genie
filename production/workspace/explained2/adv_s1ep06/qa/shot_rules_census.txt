@@ -1,4 +1,4 @@
-STAGED-SHOT CHECK: 148 shots, 147 cuts, 101 voiced lines, 6781 samples, END 648.65 s
+STAGED-SHOT CHECK: 149 shots, 148 cuts, 101 voiced lines, 6859 samples, END 656.25 s
 
 (i) cuts inside voiced lines
   ok   shot  2 WIDE : cut 3.95
@@ -30,7 +30,7 @@ STAGED-SHOT CHECK: 148 shots, 147 cuts, 101 voiced lines, 6781 samples, END 648.
   ok   shot 28 INS  : gap a110 ends 128.31 | cut 128.61 | a111 starts 128.91
   ok   shot 29 WIDE : gap a111 ends 132.66 | cut 132.96 | a112 starts 133.26
   ok   shot 30 MOVE : gap a112 ends 133.96 | cut 134.08 | a113 starts 136.00
-  ok   shot 31 WIDE : gap a112 ends 133.96 | cut 135.78 | a113 starts 136.00
+  ok   shot 31 WIDE : gap a112 ends 133.96 | cut 135.68 | a113 starts 136.00
   ok   shot 32 INS  : gap a113 ends 138.99 | cut 139.29 | a114 starts 139.59
   ok   shot 33 WIDE : gap a114 ends 144.59 | cut 144.81 | a115 starts 148.04
   ok   shot 34 CU   : gap a114 ends 144.59 | cut 147.69 | a115 starts 148.04
@@ -41,7 +41,7 @@ STAGED-SHOT CHECK: 148 shots, 147 cuts, 101 voiced lines, 6781 samples, END 648.
   ok   shot 39 INS  : gap a118 ends 173.11 | cut 173.41 | a119 starts 173.72
   ok   shot 40 WIDE : gap a119 ends 179.38 | cut 179.60 | a120 starts 183.83
   ok   shot 41 INS  : gap a119 ends 179.38 | cut 182.20 | a120 starts 183.83
-  ok   shot 42 TWO  : gap a119 ends 179.38 | cut 183.80 | a120 starts 183.83
+  ok   shot 42 TWO  : gap a119 ends 179.38 | cut 183.70 | a120 starts 183.83
   ok   shot 43 INS  : gap a120 ends 189.18 | cut 189.48 | a121 starts 189.78
   ok   shot 44 CARD : gap a121 ends 194.43 | cut 194.84 | a201 starts 197.27
   ok   shot 45 TWO  : gap a121 ends 194.43 | cut 196.92 | a201 starts 197.27
@@ -75,17 +75,17 @@ STAGED-SHOT CHECK: 148 shots, 147 cuts, 101 voiced lines, 6781 samples, END 648.
   ok   shot 73 CU   : gap a305 ends 336.04 | cut 336.34 | a306 starts 336.64
   ok   shot 74 WIDE : gap a306 ends 341.28 | cut 341.58 | a307 starts 341.88
   ok   shot 75 MOVE : gap a307 ends 342.58 | cut 342.69 | a308 starts 344.62
-  ok   shot 76 WIDE : gap a307 ends 342.58 | cut 344.39 | a308 starts 344.62
+  ok   shot 76 WIDE : gap a307 ends 342.58 | cut 344.29 | a308 starts 344.62
   ok   shot 77 WIDE : gap a308 ends 350.64 | cut 350.86 | a309 starts 354.09
   ok   shot 78 CU   : gap a308 ends 350.64 | cut 353.74 | a309 starts 354.09
   ok   shot 79 INS  : gap a309 ends 356.94 | cut 357.24 | a310 starts 357.54
   ok   shot 80 WIDE : gap a310 ends 362.47 | cut 362.69 | a311 starts 369.92
   ok   shot 81 WIDE : gap a310 ends 362.47 | cut 366.19 | a311 starts 369.92
   ok   shot 82 CU   : gap a310 ends 362.47 | cut 369.57 | a311 starts 369.92
-  ok   shot 83 INS  : gap a311 ends 371.99 | cut 372.21 | a312 starts 375.44
-  ok   shot 84 TWO  : gap a311 ends 371.99 | cut 375.09 | a312 starts 375.44
+  ok   shot 83 INS  : gap a311 ends 371.88 | cut 372.21 | a312 starts 375.44
+  ok   shot 84 TWO  : gap a311 ends 371.88 | cut 375.09 | a312 starts 375.44
   ok   shot 85 INS  : gap a313 ends 379.96 | cut 380.04 | a314 starts 381.86
-  ok   shot 86 CU   : gap a313 ends 379.96 | cut 381.64 | a314 starts 381.86
+  ok   shot 86 CU   : gap a313 ends 379.96 | cut 381.54 | a314 starts 381.86
   ok   shot 87 WIDE : gap a314 ends 386.62 | cut 386.85 | a315 starts 390.88
   ok   shot 88 CU   : gap a314 ends 386.62 | cut 390.53 | a315 starts 390.88
   ok   shot 89 WIDE : gap a315 ends 394.65 | cut 395.05 | a316 starts 395.40
@@ -147,7 +147,8 @@ STAGED-SHOT CHECK: 148 shots, 147 cuts, 101 voiced lines, 6781 samples, END 648.
   ok   shot 145 INS  : gap z13 ends 628.89 | cut 629.12 | z14 starts 632.34
   ok   shot 146 CU   : gap z13 ends 628.89 | cut 631.99 | z14 starts 632.34
   ok   shot 147 CU   : cut 638.65
-  ok   shot 148 CARD : cut 641.65
+  ok   shot 148 WIDE : cut 641.65
+  ok   shot 149 CARD : cut 649.25
 
 (ii) consecutive framings
   ok    1 INS   pot+torch              ->  2 WIDE  estate+dawn           
@@ -296,12 +297,14 @@ STAGED-SHOT CHECK: 148 shots, 147 cuts, 101 voiced lines, 6781 samples, END 648.
   ok   144 INS   momo+vest+bolt-edge    -> 145 INS   dark-room+white-sleeve+notebook
   ok   145 INS   dark-room+white-sleeve+notebook -> 146 CU    notebook+two-ticks+fog
   ok   146 CU    notebook+two-ticks+fog -> 147 CU    glitch+three-frame-bolt
-  ok   147 CU    glitch+three-frame-bolt -> 148 CARD  end-card              
+  ok   147 CU    glitch+three-frame-bolt -> 148 WIDE  like-subscribe+pip+momo+basil
+  ok   148 WIDE  like-subscribe+pip+momo+basil -> 149 CARD  end-card              
 
 (iii) faces / hats / bubbles / sound-words inside the frame (every sample outside a MOVE)
   entrance (allowed): shot 81 pip rolling / walking in, 369.57-369.57 s
   entrance (allowed): shot 110 evac23 rolling / walking in, 493.20-493.50 s
   entrance (allowed): shot 110 evac24 rolling / walking in, 491.70-492.10 s
+  entrance (allowed): shot 116 mei rolling / walking in, 512.90-513.07 s
   ok: no face, hat, bubble or sound-word cut by the frame edge
   close-up shot 10: headroom 22.3-37.0 % of the height (target about 8-12 %)
   close-up shot 14: headroom 18.1-31.7 % of the height (target about 8-12 %)
@@ -318,7 +321,7 @@ STAGED-SHOT CHECK: 148 shots, 147 cuts, 101 voiced lines, 6781 samples, END 648.
   close-up shot 71: headroom 18.0-33.5 % of the height (target about 8-12 %)
   close-up shot 72: headroom 13.5-29.8 % of the height (target about 8-12 %)
   close-up shot 73: headroom 10.6-14.6 % of the height (target about 8-12 %)
-  close-up shot 78: headroom 20.7-34.4 % of the height (target about 8-12 %)
+  close-up shot 78: headroom 20.8-34.4 % of the height (target about 8-12 %)
   close-up shot 82: headroom 13.6-34.2 % of the height (target about 8-12 %)
   close-up shot 86: headroom 7.8-21.2 % of the height (target about 8-12 %)
   close-up shot 88: headroom 26.8-30.5 % of the height (target about 8-12 %)
@@ -329,10 +332,10 @@ STAGED-SHOT CHECK: 148 shots, 147 cuts, 101 voiced lines, 6781 samples, END 648.
   close-up shot 106: headroom 14.4-31.4 % of the height (target about 8-12 %)
   close-up shot 108: headroom 18.3-21.4 % of the height (target about 8-12 %)
   close-up shot 112: headroom 16.8-38.1 % of the height (target about 8-12 %)
-  close-up shot 114: headroom 31.3-33.2 % of the height (target about 8-12 %)
+  close-up shot 114: headroom 18.0-39.2 % of the height (target about 8-12 %)
   close-up shot 120: headroom 18.3-21.4 % of the height (target about 8-12 %)
   close-up shot 124: headroom 37.1-37.1 % of the height (target about 8-12 %)
-  close-up shot 126: headroom 30.1-32.8 % of the height (target about 8-12 %)
+  close-up shot 126: headroom 20.0-32.8 % of the height (target about 8-12 %)
   close-up shot 134: headroom 25.6-25.6 % of the height (target about 8-12 %)
   close-up shot 135: headroom 26.1-29.4 % of the height (target about 8-12 %)
   close-up shot 136: headroom 29.5-31.4 % of the height (target about 8-12 %)
@@ -365,7 +368,7 @@ STAGED-SHOT CHECK: 148 shots, 147 cuts, 101 voiced lines, 6781 samples, END 648.
   ok   a116   pip     100.0 % of 47 samples
   ok   a117   momo    100.0 % of 59 samples
   ok   a119   pip     100.0 % of 56 samples
-  ok   a120   pip     100.0 % of 54 samples
+  ok   a120   pip     100.0 % of 53 samples
   ok   a121   mei     100.0 % of 47 samples
   ok   a201   medic   100.0 % of 58 samples
   ok   a202   glitch  100.0 % of 70 samples
@@ -393,7 +396,7 @@ STAGED-SHOT CHECK: 148 shots, 147 cuts, 101 voiced lines, 6781 samples, END 648.
   ok   a308   pip     100.0 % of 60 samples
   ok   a309   basil   100.0 % of 29 samples
   ok   a310   momo    100.0 % of 49 samples
-  ok   a311   momo    100.0 % of 20 samples
+  ok   a311   momo    100.0 % of 19 samples
   ok   a312   basil   100.0 % of 24 samples
   ok   a314   glitch  100.0 % of 48 samples
   ok   a315   momo    100.0 % of 38 samples
@@ -432,11 +435,11 @@ STAGED-SHOT CHECK: 148 shots, 147 cuts, 101 voiced lines, 6781 samples, END 648.
   ok   z14    fog     100.0 % of 57 samples
 
 (v) shot lengths (<= 10 s)
-  longest shot 8.18 s (shot 105, MEDIUM: the Officer in the storm, his ladder against the outside wall; small print (the Officer: The roof drain is blocked. Six days of water. I climb. Nobody follows me.)); mean 4.38 s
+  longest shot 8.18 s (shot 105, MEDIUM: the Officer in the storm, his ladder against the outside wall; small print (the Officer: The roof drain is blocked. Six days of water. I climb. Nobody follows me.)); mean 4.40 s
 
 (vi) camera moves (<= 2 in the episode)
-  MOVE shot 30 134.08-135.78: MOVE 1 (camera move 1 of 2): THE SHRINK into the pot of rainwater (WHOOSH!)
-  MOVE shot 75 342.69-344.39: MOVE 2 (camera move 2 of 2): THE SHRINK into the pond (WHOOSH!)
+  MOVE shot 30 134.08-135.68: MOVE 1 (camera move 1 of 2): THE SHRINK into the pot of rainwater (WHOOSH!)
+  MOVE shot 75 342.69-344.29: MOVE 2 (camera move 2 of 2): THE SHRINK into the pond (WHOOSH!)
   2 move(s)
 
 (+) GLITCH >= 60 px from every buddy (painted body boxes)
@@ -446,10 +449,10 @@ STAGED-SHOT CHECK: 148 shots, 147 cuts, 101 voiced lines, 6781 samples, END 648.
   ok: every character on screen keeps moving (no frozen pose over 1.0 s, no still raised arm over 1.5 s)
 
 (+) GLITCH's screen eyes never covered by his screen readout
-  ok: his eyes are clear in all 1147 samples where he is on screen
+  ok: his eyes are clear in all 1151 samples where he is on screen
 
 (+) art: Basil painted only (basil_*); no code hat; Pip's goggles whole
-  ok: all 905 Basil sprite draws come from basil_*
+  ok: all 981 Basil sprite draws come from basil_*
   ok: no code-drawn hat anywhere
   ok: Pip's goggles whole in all 0 samples where he is on screen
 
@@ -466,7 +469,8 @@ STAGED-SHOT CHECK: 148 shots, 147 cuts, 101 voiced lines, 6781 samples, END 648.
   ok   clim: opens on shot 99 CARD
   ok   day7: opens on shot 128 CARD
   ok   close: opens on shot 141 WIDE
-  ok   endc: opens on shot 148 CARD
+  ok   sub: opens on shot 148 WIDE
+  ok   endc: opens on shot 149 CARD
 
 SUMMARY: ALL RULES PASS
   cuts inside lines: 0 · cropped faces/hats/bubbles/sound-words: 0 runs · longest shot 8.18 s · moves 2

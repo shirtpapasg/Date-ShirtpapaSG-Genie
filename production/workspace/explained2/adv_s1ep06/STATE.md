@@ -1,17 +1,18 @@
-# TheOneApp, ADVENTURE S1 EP6 "Seven Days to the Swarm" (script v2): THE 2D BUILD. STATE (17 Dec 2026)
+# TheOneApp, ADVENTURE S1 EP6 "Seven Days to the Swarm" (script v2): THE 2D BUILD. STATE (17 Dec 2026, after QA round 1)
 The teacher, 17 Dec 2026: "no 3D video for now. Too expensive to make." and then "Make them in 2D". The approved script v2 (vault
 `Plans/videos/Adventure/s1_ep06_seven_days_script.md`, written for 3D) is built here line for line with the 2D Adventure pipeline, on S1 EP3's
 code (`adv_s1ep03/`, untouched). The rules: vault `Reference/Adventure-Rules.md`, with the 17 Dec rule (the audience is now 16-year-olds;
 homes lost, people injured, lives at risk; some blood and injury, never gory; serious and tense, not cute).
-**Built: the whole episode, 11:06.7 with the 18 s intro placeholder (the story body alone 10:48.7), 1920x1080 at 60 fps.**
+**Built: the whole episode, 11:14.3 with the 18 s intro placeholder (the story body alone 10:56.3), 1920x1080 at 60 fps.**
+**QA round 1 (an independent QA, verdict PASS WITH FIXES) is done: see "QA round 1" below; its list is `qa/QA_round1.md`.**
 **A PREVIEW: NOT uploaded; nothing on YouTube, in TheOneApp, on the website or in the vault changed; no other session was messaged.**
 
 ## The three files (session scratchpad `adv_ep06/`; not committed)
 | File | What | Length |
 |---|---|---|
-| `adventure_s1ep06_2d_full.mp4` | the intro placeholder slate (18 s, "INTRO v5 GOES HERE") + the story | 11:06.7 |
-| `adventure_s1ep06_2d_body.mp4` | the story only (the render itself; times in the shot table below are BODY times) | 10:48.7 |
-| `adventure_s1ep06_2d_full_preview720.mp4` | the full file at 1280x720, small enough to pass around | 11:06.7 |
+| `adventure_s1ep06_2d_full.mp4` | the intro placeholder slate (18 s, "INTRO v5 GOES HERE") + the story | 11:14.3 |
+| `adventure_s1ep06_2d_body.mp4` | the story only (the render itself; times in the shot table below are BODY times) | 10:56.3 |
+| `adventure_s1ep06_2d_full_preview720.mp4` | the full file at 1280x720, small enough to pass around | 11:14.3 |
 Also `adventure_s1ep06_2d_body.srt` (captions for the body; add 18 s for the full file).
 
 ## The intro: a placeholder, made to be swapped
@@ -28,7 +29,7 @@ reads the names from what is drawn in that frame).
   montage to the end), the blood on Basil's shoulder and arm (the rescue), the strip of blanket (the last night), the sling (Day 7).
 - **GLITCH v0.3**: the code stand-in of EP1-EP3 (`glitch3.js`), with this episode's screen things drawn on his screen: the small UP2 icon
   (UPGRADE 2: lit from Day 1, pulsing on Day 5, gone when he uninstalls it), UPGRADE 2: CANNOT CANCEL, the crack from Day 6 on, the
-  lightning bolt (1 frame at 5:26.6 body time; 3 frames at 10:40.1).
+  lightning bolt (3 frames at 5:26.4 body time, inside his own shot; 8 frames at 10:40.1).
 - **The Fog Man** (Dr Shortcut undercover): a code figure in a hood, goggles and a respirator, a hi-vis vest over his chest. **His face is
   never drawn at all** (there is none under the mask). His lightning-bolt badge shows only as an edge under the vest flapped open on the
   truck seat (z13), and in the last scene he is a hooded shadow on the desk beside the notebook.
@@ -49,10 +50,13 @@ reads the names from what is drawn in that frame).
 - No viewer picks, no P3 LOG cards, no score bar, no quiz ending, no MISSION COMPLETE stamp (the script's form). The counter-example
   rule is kept: each of GLITCH's three wrong rules carries a small orange ? from its first frame, the big ? when a buddy's
   counter-example lands (BUT WAIT!, with an inset picture), then another buddy's NEW IDEA; a red X and the right idea when it is beaten.
+  The Fog Man's three wrong sales lines (c07, a215, a217) carry a small orange ? on the corner of each speech bubble from its first frame.
+- **The ending** (QA round 1): after GLITCH's last flicker, the shared like-and-subscribe beat (`../subscribe_end.js`, 7.6 s, music and
+  its own sounds, NO spoken line and no "Grown-ups"), then the end card.
 - **The clock:** the day cards (DAY 1 · 7 DAYS LEFT · 4 SICK; DAY 3 · 5 · 9; DAY 5 · 3 · 17; DAY 6 · 9:00 P.M. · 1 · 21; DAY 7 · SUNRISE),
   and, added by the build, the same clock as a small pill in the top right corner from the Medic's "about seven days" on, with the
   second small clock LAST PUPA: n DAYS under it from Auntie Mei's line to the butterfly.
-- **The only camera moves are the two shrinks** (the kit's Flow Rush: into the pot at 2:14.1, into the pond at 5:42.7, body times); the two
+- **The only camera moves are the two shrinks** (the kit's Sparkle Warp, the teacher's style for life cycles: into the pot at 2:14.1, into the pond at 5:42.7, body times; 1.6 s each, with a small dark WHOOSH! in place of the kit's big white word); the two
   POP! backs are not moves. Everything else is a still framing; cuts only in the gaps between lines.
 - **Serious, not cute:** night, rain and one soft lightning wash at a time (never a strobe); the tense bed (the ticking clock) is the main
   music, the calm bed for the hall, the sick and the garden, the noir voicing for the Fog Man, the action voicing for the chase and the
@@ -67,10 +71,10 @@ reads the names from what is drawn in that frame).
 ## Script v2: what the build changed (no spoken word changed)
 - **No wording changed:** all 101 spoken lines match the script table word for word, in order, with the same speakers (checked by
   script: 0 differences). The lines "Before Day 7." and "Day 7. No swarm." are spoken "Day seven" (the caption keeps "Day 7").
-- **Timing:** the real times are the voices'. The story runs 10:48.7 against the script's model of about 11:04; with the 18 s
-  placeholder the episode is 11:06.7 (the script: about 11:22). Every line under 8 s (longest x04, 7.58 s). Body times: cold open 0:00,
+- **Timing:** the real times are the voices'. The story runs 10:56.3 (with the 7.6 s like-and-subscribe beat) against the script's
+  model of about 11:04; with the 18 s placeholder the episode is 11:14.3 (the script: about 11:22). Every line under 8 s (longest x04, 7.58 s). Body times: cold open 0:00,
   title 1:01.8, Act 1 1:05.6, ride 1 2:15.8, Act 2 3:14.8, Act 3 5:04.0, ride 2 5:44.4, the climax 7:23.4, Day 7 9:17.4, the close
-  10:06.3, the end card 10:41.7, black 10:47.6. Add 18 s for the full file.
+  10:06.3, like and subscribe 10:41.6, the end card 10:49.2, black 10:55.2. Add 18 s for the full file.
 - **Shots restaged for the 2D rules** (the speaker in the shot, no cut inside a line, no camera move but the shrinks):
   - the cold open's 6-s WIDE TRACK through the hall is two still shots (the hall; the boy and the Medic);
   - the music-only montages are cut into still shots: Day 3 (3), the pond chase (2), Day 5 (2), the last night (3), the rescue (2), the
@@ -88,7 +92,10 @@ reads the names from what is drawn in that frame).
   PARACETAMOL ONLY, REMOVE THEIR BREEDING SPOTS, THE PARK POND, A NEW SWAMP, BESIDE THE HALL, GUPPIES EAT WRIGGLERS, THE SIZE OF A
   20-CENT COIN, NO SWARM, 312 PEOPLE STILL HOMELESS, SPEEDED UP, NEAR THE WATER SURFACE, BREATHING TUBE, THE MOSQUITO PUPA SWIMS, A PUPA
   DOES NOT EAT, THE STAGES ARE REPEATED); the pills BUT WAIT! and NEW IDEA; "DIFFERENT ANIMALS, DIFFERENT LIFE CYCLES" over the word card.
-- **The bolt:** "for one frame" is one frame at 60 fps (1/60 s); "for three frames" is three.
+- **The bolt** (QA round 1): the script's "for one frame" is 3 frames at 60 fps (1/20 s), at the end of GLITCH's line and inside his own shot; "for three frames" is 8 frames.
+- **The pupa** (QA round 1): the script has the caterpillar "hang in a J" and the pupa "hang"; a Lime Butterfly's pupa sits upright
+  against the stem in a silk girdle, so it is drawn that way (a108, the loop, z06, the butterfly coming out).
+- **a310** (QA round 1): no wriggler is snapped up in this shot (Basil has just said the fish ate all three); the guppy snaps at the water.
 
 ## Science and medical facts
 The science wording is the script's (P3 Chapter 5 rows) and was not changed. A quick look at public pages on 17 Dec found the script's
@@ -104,10 +111,11 @@ returns, so "They can't live without water" (said of the wrigglers tipped out) i
 `e6art.js` (the people, the props, the stages, the cards), `e6sets.js` (the eleven sets) and `bake6.js` -> `bg6/*.jpg`, `e6art2.js`
 (more props, the injuries, the shot helpers), `e6s1.js` (cold open, title, Act 1, ride 1), `e6s2.js` (Act 2, Act 3, ride 2), `e6s3.js`
 (the climax, Day 7, the close), `e6fin.js` (the shot list), `advbase.js` (EP3's + the stand-in tag, the small-print box, the corner
-clock), `sound_cues.js` (348 cues), `song.js` (EP3's + rain, the hall's murmur, thunder, siren, hiss, buzz, crackbig, collapse,
+clock), `sound_cues.js` (354 cues), `song.js` (EP3's + rain, the hall's murmur, thunder, siren, hiss, buzz, crackbig, collapse,
 waterroar, gulp, dripp), `page.html`, `render.js`, `run_render.sh`, `finish.sh`, `redo.sh` (re-render named chunks only),
 `make_slate.js` and `make_full.sh` (the intro placeholder and the join), the look-before-render tools `shotsheet.js`, `sheet.js`,
-`sheet.py`, `cutcheck.js`, `cutcheck.py`, `proxy.js`, `shot_table.js`, and the check outputs in `qa/`. The other `.js` files are EP3's
+`sheet.py`, `cutcheck.js`, `cutcheck.py`, `proxy.js`, `shot_table.js`, `stills.js` (the page at given times), `chunkdiff.js` (which 5-s chunks changed
+against an older copy), `fix_a311.py` (the vowel of "pull"), and the check outputs in `qa/`. The other `.js` files are EP3's
 engine files, copied unchanged (the page loads them). `bg` -> `../p4ep03/bg`, `spr` -> `../p4ep02/spr`, `audio` -> `../p4ep03/audio`;
 `voice`, `out` -> `/dev/shm/adv_s1ep06/`; `walk` -> `/dev/shm/advwalk` (`../adv_s1ep02/make_walk_cycles.py`).
 
@@ -116,45 +124,83 @@ engine files, copied unchanged (the page loads them). `bg` -> `../p4ep03/bg`, `s
 /dev/shm/advsfx` -> `/home/user/heart-tts/venv/bin/python make_voice.py` -> `python3 build_tl.py 1` -> `node bake6.js` (only when a set
 changed) -> `node dump_cues.js` -> `python3 cue_check.py` -> `SFX_DIR=/dev/shm/advsfx node song.js 1` (about 5.5 GB of memory) ->
 `python3 counter_check.py` -> `node ../kit/bubble_layout.js . 1` -> `node ../kit/shot_check.js . out/shot_census.json .1` -> `python3
-../qa/shot_rules.py . out/shot_census.json --basil-set basil_` -> (from explained2/) `node qa/face_cover_scan.js adv_s1ep06 1 0-648.6` ->
+../qa/shot_rules.py . out/shot_census.json --basil-set basil_` -> (from explained2/) `node qa/face_cover_scan.js adv_s1ep06 1 0-656.2` ->
 `node cutcheck.js <dir>; python3 cutcheck.py <dir>` -> `./run_render.sh` (flock /tmp/explained_render.lock; about 45 minutes, 3 workers;
 the chunks stay in `/dev/shm/adv_s1ep06/render/chunks_p1`, so `./redo.sh <first frames>` re-renders single 5-s chunks) ->
 `/dev/shm/adv_s1ep06/adv_s1ep06.mp4` (the body) -> `./make_full.sh [intro.mp4]` -> `adv_s1ep06_full.mp4`. All node commands with
 `NODE_PATH=$(npm root -g)`.
 
-## Checks (17 Dec 2026, on the final files)
-Outputs (session scratchpad `adv_ep06/`): `adventure_s1ep06_2d_full.mp4` (174.1 MB), `adventure_s1ep06_2d_body.mp4` (173.7 MB),
-`adventure_s1ep06_2d_full_preview720.mp4` (37.8 MB; CRF 27, `-tune animation`, capped at 450 kbit/s; 0 decode errors). Not committed.
-- **ffprobe** (`qa/ffprobe.txt`): both files h264 High 1920x1080 yuv420p 60/1, AAC LC stereo 48 kHz. The body 38919 frames, 648.65 s
-  (10:48.7); the full file 39999 frames (1080 of the slate + 38919), 666.67 s (11:06.7).
-- **Loudness and peak** (`qa/loudness_decode.txt`): the body and the full file **-16.0 LUFS integrated, true peak -3.2 dBTP** (limit
-  -1), LRA 3.4-3.5 LU; **0 decode errors** on a full decode of each.
-- **Cue check** (`qa/cue_check.txt`): 348 cues, 57 bed spans, every cue finite, every valued sound has its value; the mix has no NaN.
+## QA round 1 (17 Dec 2026): what was fixed
+The list is `qa/QA_round1.md`. **No spoken word changed** (101 lines, still word for word). 99 of the 132 five-second chunks were
+rendered again (`chunkdiff.js` compared every frame's SVG with the last commit and with the first fix render); the rest were kept.
+**Must-fix:**
+1. **Eggs** (a114): a band of eggs on the pot wall at and just above the waterline, none under the water.
+2. **The Fog Man's wrong ideas**: a small orange ? on the corner of every bubble page of c07, a215 and a217, from the first frame
+   (`advbase.js bubQ`, `window.WRONGBUB`). `counter_check.py` now counts him: c07 is answered by Basil (c08) 3.6 s after it ends, a215 by
+   Momo (a216) 3.5 s after; a217 ("Still water is still water") is answered only in Act 3, as the script has it (Momo's fish tank, a304,
+   26 s later), and is listed as "answered later".
+3. **COST OF MY ERRORS** (z11): typed in at 1.3 s and 1.7 s into GLITCH's line, so it is on screen for over 5 s.
+4. **"Pip's in the pull!"** (a311): the words are unchanged. Kokoro already says the short vowel of "pull" (measured F1 about 740 Hz,
+   against about 500 Hz for the same recipe saying "pool"), but held it as long as a long vowel; `fix_a311.py` shortens the voiced part
+   of the word to 68 % and lifts it 1.5 dB, and keeps the clip's length (first take kept as `voice/a311_take1.wav`). The beds and the
+   pump roar drop 5 dB under the line (`sound_cues.js duck`, `song.js`). **Nobody has listened to it**: a machine recogniser could not
+   tell "pull" from "pool" in Momo's high voice either way, so this needs a human ear.
+5. **Card titles under the logo**: BUTTERFLY: / MOSQUITO: 4 STAGES moved down, clear of the logo; the z07 card was already clear.
+6. **The hall banner**: lowered in the set onto the top of the stage curtain (clear of the corner clock in every hall shot); the yard's
+   sign is now out of frame in a101, a214 and a322 (it was cut by the frame edge). Follow-ups: GLITCH's header in a202 sits above the
+   banner, Pip's map in a205 was moved off it, the rescue's first shot was reframed so the sagging ceiling does not cut it.
+7. **Both shrinks use Sparkle Warp** (and the two POP! backs with them), with a small dark sound-word.
+8. **Grins and sparkles in grave moments**: the pose-swap sparkles and the automatic reaction poses are off in the grave stretches
+   (the cold open, a103, a114, a201-a207, a218, a304, the pond from the guppy to the word card, the whole last night, the ward call, the
+   close: `e6art2.js GRAVE6`). Poses when NOT speaking: Momo surprised (a201, a218, x06, x10), Pip worried (x05, x06, x15), Basil
+   worried (x06, x09, x10, x16, the haul, the ladder) or surprised (a309). **Not fixable here:** a buddy who is SPEAKING shows the
+   talking painting, which smiles (the teacher's rule: the mouth must move; a103, a114, x05, x06, x08, x09, x16), and Basil's run cycle
+   in the rescue smiles. These need the serious-face paintings.
+9. **The ending**: the like-and-subscribe beat added (no spoken line), over the Day 7 court under a dark wash.
+10. **The bolts**: 3 frames inside GLITCH's a303 shot (5:26.4); 8 frames in the last shot.
+**Also fixed:** the music and effects drop 3.5 dB under x06-x07 and x14-x15; the Officer's hard hat lies beside him in x14; Basil's cut
+is on his shoulder (the rescue, x10, x16); Auntie Mei is carried at her real size; the neighbour offering the tablets is drawn whole
+(a207) and the phone is in the Medic's hand (a201, z03); ONE-PUFF PEST GONE is whole and clear of the tag in a217; no wriggler in a310;
+the pupa upright in its girdle; the bandaged man in the hall has a moustache and stubble; the two soft cuts (into the guppy shot; into the downpipe shot) now each change over 40 % of the picture.
+**Not done:** Momo's paw on Auntie Mei's wrist in a218 (Momo speaks through the shot, so she shows the talking painting, paws at her
+chest; putting her against the bench hid Auntie Mei). **Left for the teacher, unchanged:** the stand-in looks, the guest voices, the
+serious-face paintings, LAST PUPA: 7 DAYS, "That's severe dengue", "can't live without water", the rest of the ending.
+**The like-and-subscribe beat shows the plain, cheering buddies** (the shared kit): Basil without his sling, Momo without her cloth.
+
+## Checks (17 Dec 2026, on the final files after QA round 1)
+Outputs (session scratchpad `adv_ep06/`): `adventure_s1ep06_2d_full.mp4` (177.4 MB), `adventure_s1ep06_2d_body.mp4` (177.0 MB),
+`adventure_s1ep06_2d_full_preview720.mp4` (40.8 MB; CRF 27, `-tune animation`, capped at 450 kbit/s; 0 decode errors). Not committed.
+- **ffprobe** (`qa/ffprobe.txt`): both files h264 High 1920x1080 yuv420p 60/1, AAC LC stereo 48 kHz. The body 39375 frames, 656.25 s
+  (10:56.3); the full file 40455 frames (1080 of the slate + 39375), 674.27 s (11:14.3).
+- **Loudness and peak** (`qa/loudness_decode.txt`): the body and the full file **-16.0 LUFS integrated, true peak -2.2 dBTP** (limit
+  -1), LRA 3.6-3.7 LU; **0 decode errors** on a full decode of each.
+- **Cue check** (`qa/cue_check.txt`): 354 cues, 58 bed spans, every cue finite, every valued sound has its value.
 - **Silence and black** (`qa/silence_black.txt`, the full file): no silence of 2 s or more (below -50 dB) and no black of 2 s or more
   anywhere in the story; the only silent stretch is the 18.0 s placeholder slate (0:00-0:18), which is silent on purpose.
-- **Shot rules**, on the census (`qa/shot_rules_census.txt`) and on the video (`qa/shot_rules_video.txt`): **ALL RULES PASS**: 148
+- **Shot rules**, on the census (`qa/shot_rules_census.txt`) and on the video (`qa/shot_rules_video.txt`): **ALL RULES PASS**: 149
   shots, 0 cuts inside a line, 0 cropped faces / bubbles / sound-words, the speaker in the shot for every line, longest declared shot
-  8.18 s (the Officer's x04; every shot under 10 s), 2 moves, every cut changes more than 35 % of the picture, GLITCH at least 60 px
-  from every buddy, no frozen pose, every scene opens on a WIDE / INS / CARD.
+  8.18 s (every shot under 10 s), 2 moves, GLITCH at least 60 px from every buddy, no frozen pose, every scene opens on a WIDE / INS /
+  CARD. **Cut check on the page** (`qa/cutcheck_page.txt`): 0 cuts under 35 % (the shrink and pop joins are the kit's own, not cuts).
 - **Hold check** (`qa/hold_check.txt`, the full file): in the story the longest hold is 7.8 s, **0 over 10 s**; the one hold over 10 s
-  the tool lists is the 18 s placeholder slate. (The body alone: longest 7.5 s, 0 over 10 s.)
-- **Camera-motion check** (`qa/camera_motion_check.txt`, the full file): **PASS**, 154 still shots; 2 shots measured as "moving" (2
-  allowed), neither a camera move: 1:44.2-1:49.0 (Momo's NEW IDEA close-up: the fog drifting behind her, 34 px) and 5:54.2-5:59.5 (GLITCH's big
-  close-up bobbing as he speaks, 44 px). The two real moves (the shrinks, 1.6 s each) are too short for the tool to list.
-- **Face-cover scan** (`qa/face_cover_scan_page.txt`, 5 samples a second over the whole body): no bubble, card or prop covers a face in
-  any staged shot. The 9 runs it lists are two things: inside the two shrink dives the riders cross each other as they fly into one
-  point (2:14.6-2:14.8 and 5:43.2-5:43.4, 0.2 s each: the transition kit's own motion), and GLITCH's close-up at 5:36.4-5:41.4, where
-  UPGRADE 2: CANNOT CANCEL is on his screen (the script's picture).
-- **The counter-example check** (`qa/counter_check.txt`): **PASS**, 3 wrong ideas, each answered 0.38-0.39 s after the wrong line ends
-  (a102 -> a103, a202 -> a203, a303 -> a304; start to start 6.1 s, 7.4 s, 6.3 s, each wrong line being 5.7-7.0 s long).
+  the tool lists is the 18 s placeholder slate.
+- **Camera-motion check** (`qa/camera_motion_check.txt`, the full file): **PASS**, 157 still shots; 2 shots measured as "moving" (2
+  allowed), neither a camera move: 1:44.2-1:49.0 full (Momo's NEW IDEA close-up: the fog drifting behind her, 34 px) and 5:54.2-5:59.5
+  full (GLITCH's big close-up bobbing as he speaks, 44 px). The two real moves (the shrinks, 1.6 s each) are too short for the tool to list.
+- **Face-cover scan** (`qa/face_cover_scan_page.txt`, 5 samples a second over the whole body): 4 runs, all one thing: GLITCH's close-up
+  at 5:36.4-5:41.4, where UPGRADE 2: CANNOT CANCEL is on his screen (the script's picture). No bubble, card or prop covers a face.
+- **Ghost scan** (`qa/buddy_ghost_scan.txt`): 13 scene changes, **no buddy ghosting**.
+- **Facing scan** (`qa/facing_scan.txt`): **no backwards movers**; 8 movers listed for an eye review (the mosquito taking off, the
+  walkers and the swept buddies, the butterfly), each looked at: all face the way they travel.
+- **Flicker scan** (`qa/buddy_flicker_scan.txt`, every frame at 30 fps): 33 flags, none a real flicker: 26 are inside the four
+  shrink / pop transitions (the kit flies the riders in and out) and 7 are ordinary cuts between staged shots (the tool was written for
+  the older unstaged form, where a buddy leaving at a cut was a fault).
+- **Overlap** (bubbles and labels): `../kit/bubble_layout.js` placed 203 of 203 bubble pages next to their speakers, and the shot
+  rules' crop and cover tests (above) pass; the logo, clock and banner overlaps the QA listed were each looked at in stills.
+- **The counter-example check** (`qa/counter_check.txt`): **PASS**: 5 wrong ideas answered at once (GLITCH's three, 0.38-0.39 s after
+  the wrong line; the Fog Man's c07 and a215, 3.6 s and 3.5 s after), 1 answered later by the script (a217), 0 over 5 s.
 - **The words:** 101 lines, 0 differences from the script table; 101 of 101 aligned (one partial, spread over its last span).
-- **Looked at:** one still of every shot and stills every 2 s of the page before the render; every 2 s of the rendered body (324
-  stills); and, after the re-render, every 2 s of the slate and of all 17 redone chunks in the full file.
-- **Fixed after looking and after the first checks:** people, a bed and Basil cut by the frame edge in six shots; GLITCH too near a
-  buddy in three; a map over an evacuee's face; WHOOSH! and POP! over GLITCH (he is left out of the transition frames); Momo's red paw
-  drawn away from her paw while she spoke; Momo standing in front of the pot she points at; the word card empty for its first 3 s; the
-  burst canal redrawn (the first one read as a road); the last notebook cut (27 % change: the page now lies on the lit desk); the
-  Medic's slow walk (read as a camera move); the whirlpool on the roof; the sling. 17 of the 131 chunks were re-rendered and joined.
+- **Looked at:** stills of every changed shot on the page before the render; every 2 s of the whole rendered body after it (328
+  stills); and the six chunks rendered last, in the full file. Nobody has LISTENED to any of it.
 
 ## What is still open
 - **The teacher has not seen or heard it.** The preview is the 720p file; nothing is uploaded.
@@ -164,13 +210,15 @@ Outputs (session scratchpad `adv_ep06/`): `adventure_s1ep06_2d_full.mp4` (174.1 
   the buddies' injury poses (Momo's bound paw, Basil's cut shoulder and his sling), which are drawn over the plain paintings here.
 - **The four guest voices** are the builder's recipes; the teacher should hear them (and the medical words) before anything is final.
 - **Medical wording** not re-checked line by line against MOH and NEA (see above); the script lists this as a check before building.
-- **The buddies' paintings smile**: only the plain poses exist (sit, thinking, pointing, surprised, oops, arms crossed), so some tense
-  lines are said with a friendly face. Serious poses would need new paintings.
+- **The buddies' talking paintings smile**: every buddy line in a grave moment is still said with a friendly face (the mouth must
+  move, and only the smiling talking paintings exist), and Basil's run cycle smiles. Serious talking paintings are wanted.
+- **"Pip's in the pull!"** was reshaped by machine and not heard by anyone: listen to it (body 6:09.9; full 6:27.9).
+- **QA round 1 has not been re-run by the independent QA** on these files.
 - The estate is "Tampines" only in the opening words (the script's default; the teacher may change it).
 - Not done here (the main session's job): the Explained-Checklist, the title check against the live channel, a thumbnail, the
   description and chapters, the upload JSON (from EP6 on: not Made for Kids), the vault notes and journal.
 
-## Shots (148 staged shots; cuts only in the gaps between lines; 2 camera moves). Times: the body, and the full file (+18 s)
+## Shots (149 staged shots; cuts only in the gaps between lines; 2 camera moves). Times: the body, and the full file (+18 s)
 | # | Body time | Full time (+18 s) | Kind | Scene | What |
 |---|---|---|---|---|---|
 | 1 | 0:00.0 | 0:18.0 | INS | cold | INSERT (no line): a torch beam in the dark: a cooking pot lying in the rubble of a kitchen, still rainwater in it, tiny things wriggling (drip... drip...); the words TAMPINES · DAY 1 AFTER THE FLOODS |
@@ -197,14 +245,14 @@ Outputs (session scratchpad `adv_ep06/`): `adventure_s1ep06_2d_full.mp4` (174.1 
 | 22 | 1:33.8 | 1:51.8 | INS | a1 | INSERT (no line): a soft patter: butterflies and bees lie on the path, legs up; Auntie Mei, a bandage round her head, kneels and lifts one in her palm |
 | 23 | 1:37.5 | 1:55.5 | CU | a1 | CLOSE-UP: Auntie Mei, the dead butterfly in her hand (Auntie Mei: The flood left this garden alone. It took a robot ten seconds.) |
 | 24 | 1:43.2 | 2:01.2 | CU | a1 | CLOSE-UP: GLITCH lays the wand on the bench; in the corner of his screen a small icon stays lit: UPGRADE 2: INSTALLED; nobody sees (GLITCH: I did that. Wand down. Sorry is... an insufficient word.) |
-| 25 | 1:49.6 | 2:07.6 | INS | a1 | INSERT: time-lapse: under the one leaf Basil was shielding, a fat caterpillar hangs in a J shape; its skin splits and slides up; a smooth green pupa hangs in its place (Auntie Mei: One left. And it isn't dying. It is turning into a pupa.) |
+| 25 | 1:49.6 | 2:07.6 | INS | a1 | INSERT: time-lapse: under the one leaf Basil was shielding, a fat caterpillar sits head-up against the stem in a silk girdle; its skin splits and slides down; a smooth green pupa sits in its place, upright in the girdle (QA round 1: the Lime Butterfly's pupa does not hang) (Auntie Mei: One left. And it isn't dying. It is turning into a pupa.) |
 | 26 | 1:55.7 | 2:13.7 | CARD | a1 | CARD: the word card BUTTERFLY: 4 STAGES, a loop with arrows and no numbers (Heart: The butterfly has four stages: the egg, the larva, the pupa and the adult.) |
 | 27 | 2:01.0 | 2:19.0 | TWO | a1 | TWO-SHOT: Auntie Mei and Basil; a second clock appears beside the first: LAST PUPA: 7 DAYS (Auntie Mei: The butterfly larva is also called a caterpillar. This one comes out in about seven days.) |
 | 28 | 2:08.6 | 2:26.6 | INS | a1 | INSERT: Momo's paw points at the cooking pot in the wrecked kitchen; tiny dark things jerk about in the rainwater (Momo: Pip. That pot in the rubble. The water is moving.) |
 | 29 | 2:13.0 | 2:31.0 | WIDE | a1 | WIDE: a sparkle rings the trio and GLITCH (TWINKLE) (Heart: Hold on.) |
 | 30 | 2:14.1 | 2:32.1 | MOVE | a1 | MOVE 1 (camera move 1 of 2): THE SHRINK into the pot of rainwater (WHOOSH!) |
-| 31 | 2:15.8 | 2:33.8 | WIDE | ride1 | WIDE: under the silver skin of the water; the pot wall rises like a steel cliff (Basil: Great. A lake. In somebody's rice pot.) |
-| 32 | 2:19.3 | 2:37.3 | INS | ride1 | INSERT: tiny dark eggs on the pot wall at the waterline; some are hatching; the word card STAGNANT WATER = STILL WATER (Pip: Eggs. Hundreds, laid in stagnant water. Still water, like this.) |
+| 31 | 2:15.7 | 2:33.7 | WIDE | ride1 | WIDE: under the silver skin of the water; the pot wall rises like a steel cliff (Basil: Great. A lake. In somebody's rice pot.) |
+| 32 | 2:19.3 | 2:37.3 | INS | ride1 | INSERT: tiny dark eggs in a band on the pot wall, at and just above the waterline (none under the water); the newly hatched wriggle away below; the word card STAGNANT WATER = STILL WATER (Pip: Eggs. Hundreds, laid in stagnant water. Still water, like this.) |
 | 33 | 2:24.8 | 2:42.8 | WIDE | ride1 | WIDE (no line): dozens of larvae hang head-down from the surface, a little tube touching the air (wriggle, wriggle) |
 | 34 | 2:27.7 | 2:45.7 | CU | ride1 | CLOSE-UP: Momo, a wriggler jerking past behind her (Momo: The mosquito larva is also called a wriggler. No prizes for guessing why.) |
 | 35 | 2:33.0 | 2:51.0 | INS | ride1 | INSERT: a wriggler's tube breaks the surface; a ring spreads (Pip: They stay near the water surface. That tube is a snorkel. They breathe air.) |
@@ -214,7 +262,7 @@ Outputs (session scratchpad `adv_ep06/`): `adventure_s1ep06_2d_full.mp4` (174.1 
 | 39 | 2:53.4 | 3:11.4 | INS | ride1 | INSERT: the loop turns; the arrow from adult back to egg glows red (Pip: And the adult lays eggs again. The stages are repeated. It never just ends.) |
 | 40 | 2:59.6 | 3:17.6 | WIDE | ride1 | WIDE (no line): VRRRRMMM! the adult towers over them like a helicopter, then takes off; the wind from its wings flings the trio across the water |
 | 41 | 3:02.2 | 3:20.2 | INS | a1b | POP! back (not a camera move): they are back, full size, in the rubble |
-| 42 | 3:03.8 | 3:21.8 | TWO | a1b | TWO-SHOT: Pip and Momo by the pot; Pip chalks the plan on a broken door: NO STILL WATER = NO YOUNG (Pip: No water, no eggs. No eggs, no wrigglers. No wrigglers, no swarm.) |
+| 42 | 3:03.7 | 3:21.7 | TWO | a1b | TWO-SHOT: Pip and Momo by the pot; Pip chalks the plan on a broken door: NO STILL WATER = NO YOUNG (Pip: No water, no eggs. No eggs, no wrigglers. No wrigglers, no swarm.) |
 | 43 | 3:09.5 | 3:27.5 | INS | a1b | INSERT: Auntie Mei tips the pot onto dry rubble; the wrigglers flip in the dust and go still; small print (Auntie Mei: Tip it out on dry ground. They can't live without water.) |
 | 44 | 3:14.8 | 3:32.8 | CARD | a2 | CARD (no line): the clock: DAY 3 · 5 DAYS LEFT · 9 SICK (TICK) |
 | 45 | 3:16.9 | 3:34.9 | TWO | a2 | TWO-SHOT: the Medic and Momo; on the Medic's phone, a photo through intensive-care glass: monitors, a drip, a small shape in the bed (the Medic: Uncle Lim is in intensive care. His platelets are falling, so his blood can't clot properly.) |
@@ -223,7 +271,7 @@ Outputs (session scratchpad `adv_ep06/`): `adventure_s1ep06_2d_full.mp4` (174.1 
 | 48 | 3:35.5 | 3:53.5 | CU | a2 | CLOSE-UP: NEW IDEA: Pip, pointing at the red arrow on his loop (Pip: Fog can't reach the young in the water. New adults come out every day.) |
 | 49 | 3:40.4 | 3:58.4 | WIDE | a2 | WIDE: down the hall people set their pails upright again under the roof leaks and sit back on their beds; Pip rubs ticks off the map (Pip: Forty pails turned back up. Two days of work, gone in one announcement.) |
 | 50 | 3:45.4 | 4:03.4 | CU | a2 | CLOSE-UP: the Medic; the word card SOME MOSQUITOES SPREAD DENGUE (the Medic: Most mosquitoes do not spread diseases. But some do. Some of ours carry dengue.) |
-| 51 | 3:51.5 | 4:09.5 | INS | a2 | INSERT: the Medic's hand closes over a strip of tablets a neighbour is offering a feverish woman; small print (the Medic: Not aspirin. Not ibuprofen. With dengue they can worsen bleeding. Paracetamol only.) |
+| 51 | 3:51.5 | 4:09.5 | INS | a2 | INSERT: the Medic's hand closes over a strip of tablets a neighbour (standing between them) is offering a feverish woman; small print (the Medic: Not aspirin. Not ibuprofen. With dengue they can worsen bleeding. Paracetamol only.) |
 | 52 | 3:59.0 | 4:17.0 | INS | a2 | INSERT: the map; red dots break out all round the hall (Heart: We can reduce mosquito breeding by removing their breeding spots.) |
 | 53 | 4:03.5 | 4:21.5 | CU | a2 | CLOSE-UP: Pip at the broken door: TIP · TURN · CHANGE · LOOSEN · CLEAR (Pip: Five jobs. Every corner of this centre. Before Day 7.) |
 | 54 | 4:08.8 | 4:26.8 | INS | a2 | INSERT: a father heaves the water out of a sagging tarpaulin while his teenage daughter points to the next (Momo: Tip out every tray, tarp and tin that holds water.) |
@@ -242,23 +290,23 @@ Outputs (session scratchpad `adv_ep06/`): `adventure_s1ep06_2d_full.mp4` (174.1 
 | 67 | 5:03.9 | 5:21.9 | CARD | a3 | CARD (no line): the clock: DAY 5 · 3 DAYS LEFT · 17 SICK (TICK) |
 | 68 | 5:06.0 | 5:24.0 | TWO | a3 | TWO-SHOT: Pip and Momo at the map by the park pond; through the hall door behind them, one bed under a mosquito net (Pip: Ninety-eight spots cleared. Seventeen people sick. Auntie Mei is number seventeen.) |
 | 69 | 5:12.6 | 5:30.6 | MED | a3 | MEDIUM: the Fog Man hands GLITCH a pump hose; the icon on GLITCH's screen pulses (the Fog Man: Little robot. One more upgrade: the Drain-O-Matic. Finish the job. Drain it all.) |
-| 70 | 5:20.1 | 5:38.1 | MED | a3 | MEDIUM: GLITCH drops the hose in; his header: ALL STILL WATER IS BAD: DRAIN THE POND (a small ? from its first frame); GLUG, GLUG; for one frame, a lightning bolt (GLITCH: All still water is bad. Draining the pond. This time I am helping!) |
+| 70 | 5:20.1 | 5:38.1 | MED | a3 | MEDIUM: GLITCH drops the hose in; his header: ALL STILL WATER IS BAD: DRAIN THE POND (a small ? from its first frame); GLUG, GLUG; for three frames, at the end of his line, a lightning bolt on his screen (GLITCH: All still water is bad. Draining the pond. This time I am helping!) |
 | 71 | 5:26.6 | 5:44.6 | CU | a3 | CLOSE-UP: COUNTER-EXAMPLE: Momo, at once; an inset: a bright fish tank on a shelf; BUT WAIT! (Momo: Uncle Lim's fish tank is still water. It has never had one wriggler.) |
 | 72 | 5:31.0 | 5:49.0 | CU | a3 | CLOSE-UP: NEW IDEA: Pip, a paw on the hose; the water line is already a hand lower (Pip: So something in there stops them. Pump off, GLITCH. We look first.) |
 | 73 | 5:36.3 | 5:54.3 | CU | a3 | CLOSE-UP: GLITCH's screen: UPGRADE 2: CANNOT CANCEL; the hose shudders (GLITCH: Pump is not responding. The upgrade is holding it on.) |
 | 74 | 5:41.6 | 5:59.6 | WIDE | a3 | WIDE: a sparkle rings the trio; GLITCH stays on the bank, wrestling the pump (TWINKLE) (Heart: Hold on.) |
 | 75 | 5:42.7 | 6:00.7 | MOVE | a3 | MOVE 2 (camera move 2 of 2): THE SHRINK into the pond (WHOOSH!) |
-| 76 | 5:44.4 | 6:02.4 | WIDE | ride2 | WIDE: green water, lily stems like tree trunks; three wrigglers hang from the silver surface; silt streams one way, towards a dark round mouth (Pip: Lily stems. Snails. And three wrigglers in the whole pond. Only three.) |
+| 76 | 5:44.3 | 6:02.3 | WIDE | ride2 | WIDE: green water, lily stems like tree trunks; three wrigglers hang from the silver surface; silt streams one way, towards a dark round mouth (Pip: Lily stems. Snails. And three wrigglers in the whole pond. Only three.) |
 | 77 | 5:50.9 | 6:08.9 | WIDE | ride2 | WIDE (no line): WHOOSH... GULP! a guppy as big as a bus sweeps past, tail flashing orange, and the three wrigglers are gone |
 | 78 | 5:53.7 | 6:11.7 | CU | ride2 | CLOSE-UP: Basil, bubbles rising (Basil: That fish just ate all three. I like that fish.) |
-| 79 | 5:57.2 | 6:15.2 | INS | ride2 | INSERT: four guppies patrol under the surface; one snaps up another wriggler (Momo: Guppies. They eat wrigglers all day. This pond has been guarding the estate.) |
+| 79 | 5:57.2 | 6:15.2 | INS | ride2 | INSERT: four guppies patrol under the surface; one snaps at the water (no wriggler is left: the fish ate all three) (Momo: Guppies. They eat wrigglers all day. This pond has been guarding the estate.) |
 | 80 | 6:02.7 | 6:20.7 | WIDE | ride2 | WIDE (no line): chase 1 of 2: the trio dart between the lily stems, the guppy nosing after them; the surface drops and drops |
 | 81 | 6:06.2 | 6:24.2 | WIDE | ride2 | WIDE (no line): chase 2 of 2: the current takes hold and drags fish, silt and buddies towards the hose mouth |
 | 82 | 6:09.6 | 6:27.6 | CU | ride2 | CLOSE-UP: Momo, clinging to a lily stem; behind her Pip slides across the mud towards the intake (Momo: The pump! Pip's in the pull!) |
 | 83 | 6:12.2 | 6:30.2 | INS | ride2 | INSERT (no line): ROAR: Pip is pinned against the grille of the hose, water hammering past him; guppies slam into the mesh on either side |
 | 84 | 6:15.1 | 6:33.1 | TWO | ride2 | TWO-SHOT: Basil wedged behind a snail shell, tail stretched to its limit; Pip's paws lock round the tip (Basil: Grab my tail. Do not argue with me.) |
 | 85 | 6:20.0 | 6:38.0 | INS | a3b | POP! back (not a camera move): the trio are back, full size, on the bank; Pip is on his knees, coughing up pond water (Heart: Out. Now!) |
-| 86 | 6:21.6 | 6:39.6 | CU | a3b | CLOSE-UP: GLITCH rips the hose out (CLUNK); the icon on his screen goes dark (GLITCH: Overriding. Uninstalling both upgrades. Pump off!) |
+| 86 | 6:21.5 | 6:39.5 | CU | a3b | CLOSE-UP: GLITCH rips the hose out (CLUNK); the icon on his screen goes dark (GLITCH: Overriding. Uninstalling both upgrades. Pump off!) |
 | 87 | 6:26.9 | 6:44.9 | WIDE | a3b | WIDE (no line): flap... flap... half the pond is gone; guppies flap on bare mud; the pumped water lies in a wide shallow sheet across the field, right beside the hall |
 | 88 | 6:30.5 | 6:48.5 | CU | a3b | CLOSE-UP: Momo, a guppy gasping in her cupped paws (Momo: Half the guards are dying in the mud. And you built us a new swamp.) |
 | 89 | 6:35.0 | 6:53.0 | WIDE | a3b | WIDE: GLITCH, very small on the bank (GLITCH: I drained the one place that was winning.) |
@@ -296,7 +344,7 @@ Outputs (session scratchpad `adv_ep06/`): `adventure_s1ep06_2d_full.mp4` (174.1 
 | 121 | 8:51.9 | 9:09.9 | TWO | clim | TWO-SHOT: Pip throws himself onto GLITCH's frame and wraps the rope round both arms (Pip: Then borrow ours!) |
 | 122 | 8:53.7 | 9:11.7 | WIDE | clim | WIDE (no line): the haul 1 of 2: Momo and bleeding Basil pile onto the line behind Pip; hand over hand in the rain; the Officer rises past the broken parapet |
 | 123 | 8:56.9 | 9:14.9 | INS | clim | INSERT (no line): the haul 2 of 2: he gets an elbow over and rolls onto the roof; below him the roof water roars out of the downpipe into the storm drain, pupae and all |
-| 124 | 9:00.0 | 9:18.0 | CU | clim | CLOSE-UP: the Officer on his back on the roof, rain on his face, one hand still locked on the rope (the Officer: It's empty. All of it. Thank you for the weight.) |
+| 124 | 9:00.0 | 9:18.0 | CU | clim | CLOSE-UP: the Officer on his back on the roof, his hard hat off beside him, rain on his face, one hand still locked on the rope (the Officer: It's empty. All of it. Thank you for the weight.) |
 | 125 | 9:04.9 | 9:22.9 | INS | clim | INSERT: Pip ticks the last square on the soggy map; then, beside his foot, a bottle cap on the ground, brim-full of rainwater; one wriggler jerks in it (Momo: A hundred spots cleared. Number one hundred and one is by your foot.) |
 | 126 | 9:09.7 | 9:27.7 | CU | clim | CLOSE-UP: Basil, arm bound in a strip of blanket, staring down at it (Basil: We nearly died for a roof. And they'd settle for a bottle cap.) |
 | 127 | 9:13.5 | 9:31.5 | INS | clim | INSERT: the Officer tips the cap out on the dry step and bins it; Pip adds a tiny tick: 101 (the Officer: Water the size of a twenty-cent coin is enough for them.) |
@@ -319,5 +367,6 @@ Outputs (session scratchpad `adv_ep06/`): `adventure_s1ep06_2d_full.mp4` (174.1 
 | 144 | 10:24.6 | 10:42.6 | INS | close | INSERT: the hi-vis vest on the truck seat, flapped open: the edge of a lightning bolt (Momo: The Fog Man slipped off in the storm. Did anyone see under that vest?) |
 | 145 | 10:29.1 | 10:47.1 | INS | close | INSERT (no line): click: somewhere dry and dark, a hand in a white sleeve opens the notebook |
 | 146 | 10:32.0 | 10:50.0 | CU | close | CLOSE-UP: the notebook page: GLITCH: EASY TO UPGRADE ✓✓; we never see his face (only the shadow of a hood on the wall) (the Fog Man: Five days with my upgrade, and he almost drained their defences. Next time, he keeps it.) |
-| 147 | 10:38.6 | 10:56.6 | CU | close | CLOSE-UP (no line): bzzt: GLITCH's cracked screen flickers; for three frames, a lightning bolt; nobody sees |
-| 148 | 10:41.6 | 10:59.6 | CARD | endc | CARD (no line): the end card, with the small print: Ask before touching flood debris or drains. Roofs are for trained adults. Never handle insecticide. Never release fish. |
+| 147 | 10:38.6 | 10:56.6 | CU | close | CLOSE-UP (no line): bzzt: GLITCH's cracked screen flickers; for eight frames, a lightning bolt; nobody sees |
+| 148 | 10:41.6 | 10:59.6 | WIDE | sub | WIDE (no line): like and subscribe: Pip boops LIKE, Momo rings the bell, Basil pushes SUBSCRIBE (the shared end beat; no spoken line) |
+| 149 | 10:49.2 | 11:07.2 | CARD | endc | CARD (no line): the end card, with the small print: Ask before touching flood debris or drains. Roofs are for trained adults. Never handle insecticide. Never release fish. |

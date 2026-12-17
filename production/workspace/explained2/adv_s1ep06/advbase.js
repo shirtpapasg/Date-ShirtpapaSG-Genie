@@ -117,9 +117,15 @@ function walker(who, x0, y, h, t, t0, o = {}) { const M = WALKMAN[who], k = h / 
 // a WALK shot's world: a set through camera c with walkers; walkers in WORLD coordinates (x0, y, h), drawn through the camera
 const walkW = (c, who, x0, y, h, t, t0, o = {}) => { const [X, Y] = camPt(c, [x0, y]); return walker(who, X, Y, h * c[0], t, t0, o); };
 /* ---------------- the frame wrapper (from s3.js): bubbles, logo, score bar, the stand-in tag, the cut to black ---------------- */
+// S1 EP6 QA round 1: a WRONG idea said by a guest (the Fog Man) carries the orange ? on its speech bubble from the bubble's first frame
+// (window.WRONGBUB = the line ids); the ? sits on the top right corner of each bubble page, at the spot kit/bubble_layout.js gave the page
+const WRONGBUB = window.WRONGBUB || [];
+const bubQ = (id, t) => { const L = TL.lines[id]; if (t < L.t - .05 || t > L.end + .8) return ""; const pages = sentPages(id);
+  for (let i = pages.length - 1; i > 0; i--) if (pages[i].text.split(" ").length + pages[i - 1].text.split(" ").length <= 5) { pages[i - 1].text += " " + pages[i].text; pages[i - 1].t1 = pages[i].t1; pages.splice(i, 1); }
+  let s = ""; pages.forEach((p, i) => { const a = i ? p.t0 : L.t - .04; if (t < a || t > p.t1) return; const Q = bubPlaceAt(id + "#" + i, t); if (Q) s += qBadge(t, a, Q.x + Q.w / 2 - 6, Q.y - Q.h / 2 + 4, .5); }); return s; };
 function advWrap() { const r0 = stageRender; stageRender = function (t) { if (window._SAID) for (const id of TL.order) window._SAID[id] = 1; window._G3ON = false; window._SI = {};
     const { i, s } = stageAt(t); let out = r0(t); if (!s) return out;
-    if (!s.nobub) for (const id of TL.order) { const L = TL.lines[id]; if (L.who === "heart" || L.who === "chant") continue; if (L.t >= s.t0 - .15 && L.t < s.t1 && t >= L.t - .05 && t <= L.end + .8) out += say(id, s.bx || 960, s.by || 230, t, { maxW: 620 }); }
+    if (!s.nobub) for (const id of TL.order) { const L = TL.lines[id]; if (L.who === "heart" || L.who === "chant") continue; if (L.t >= s.t0 - .15 && L.t < s.t1 && t >= L.t - .05 && t <= L.end + .8) out += say(id, s.bx || 960, s.by || 230, t, { maxW: 620 }) + (WRONGBUB.includes(id) ? bubQ(id, t) : ""); }
     const sw = SCOREWIN().some(([a, b]) => t >= a && t < b) && !s.nologo && s.kind !== "CARD" && !(s.subj[0] || "").startsWith("think") && !(s.subj[0] || "").startsWith("question");
     out += (s.nologo ? "" : logo(t)) + (sw ? scoreboard(t) : "") + siTag(out) + (s.small ? smallPrint6(s.small) : "") + (window.HUDCLOCK && !s.nologo && !s.noclock && s.kind !== "CARD" && s.kind !== "MOVE" ? HUDCLOCK(t, s) : "");
     if (t >= MK("black")) out += `<rect width="1920" height="1080" fill="#000" opacity="${n2(clamp((t - MK("black")) / .8))}"/>`;

@@ -13,7 +13,7 @@ window.CUES = (() => { const ev = [], bad = [], E = (t, k, v) => { if (!isFinite
   const SEQ = [["calm", 0], ["tense", C0("c02")], ["noir", C0("c07")], ["tense", C0("c08")], ["action", S.title.t0 - .2], ["tense", S.a1.t0], ["noir", C0("a101")], ["tense", C0("a102")], ["calm", mk("patter")], ["tense", C0("a111")],
     ["wonder", mk("shrinkmove1")], ["calm", mk("popmove1") + 1.5], ["tense", S.a2.t0], ["calm", C0("a201")], ["tense", C0("a202")], ["calm", C0("a206")], ["lite", C0("a208")], ["tense", mk("mont2")], ["noir", C0("a215")], ["calm", C0("a218")],
     ["tense", S.a3.t0], ["calm", C0("a301")], ["noir", C0("a302")], ["tense", C0("a303")], ["wonder", mk("shrinkmove2")], ["action", mk("chase")], ["tense", mk("popmove2") + 1.5], ["calm", mk("flap")], ["lite", mk("mont3")], ["calm", C0("a318")], ["noir", mk("slosh")], ["tense", C0("a322")],
-    ["tense", S.clim.t0], ["action", C0("x06")], ["calm", C0("x10")], ["action", C0("x11")], ["calm", C0("x14")], ["calm", S.day7.t0], ["lite", C0("z07")], ["calm", S.close.t0], ["lite", C0("z11")], ["noir", C0("z13")], ["calm", S.endc.t0], [null, mk("black") + .4]];
+    ["tense", S.clim.t0], ["action", C0("x06")], ["calm", C0("x10")], ["action", C0("x11")], ["calm", C0("x14")], ["calm", S.day7.t0], ["lite", C0("z07")], ["calm", S.close.t0], ["lite", C0("z11")], ["noir", C0("z13")], ["lite", S.sub.t0], ["calm", S.endc.t0], [null, mk("black") + .4]];
   for (let i = 0; i + 1 < SEQ.length; i++) if (SEQ[i][0]) add(SEQ[i][0], SEQ[i][1], SEQ[i + 1][1]);
   // merge a bed's touching spans (calm -> calm), so it does not dip
   for (const k of Object.keys(R)) { R[k].sort((a, b) => a[0] - b[0]); const o = []; for (const s of R[k]) { if (o.length && s[0] <= o[o.length - 1][1] + .05) o[o.length - 1][1] = Math.max(o[o.length - 1][1], s[1]); else o.push(s); } R[k] = o; }
@@ -45,7 +45,7 @@ window.CUES = (() => { const ev = [], bad = [], E = (t, k, v) => { if (!isFinite
   for (let i = 0; i < 3; i++) { E(mk("mont2") + .5 + i * .5, "clunk", i % 2); E(mk("mont2") + 1.0 + i * .5, "pour", i); } E(mk("mont2") + 3.3, "scratch"); E(mk("mont2") + 4.6, "scratch"); E(mk("mont2") + 6.3, "snap"); E(mk("mont2") + 7.3, "cloth"); for (let i = 0; i < 6; i++) E(mk("mont2") + 6.4 + i * .4, "softpop", i % 3);
   E(A("a215") - .2, "hiss"); E(WA("a215", "thirty") - .2, "paper"); E(mk("tdrip") + .4, "dripp", 0); E(mk("tdrip") + 1.5, "dripp", 1); E(mk("tdrip") + 2.4, "dripp", 0); E(A("a217") + .1, "thump"); E(WA("a217", "pond") - .05, "tagpop", 0); E(A("a218") + .2, "heartbeat"); E(B("a218") + .1, "heartbeat");
   // ---- Act 3: the pond twist, ride 2
-  E(WA("a302", "upgrade") + .2, "blip"); E(A("a303") + .2, "upgrade"); E(WA("a303", "draining") + .4, "glug", 0); E(WA("a303", "draining") + .8, "glug", 1); E(WA("a303", "draining") + .2, "waterroar", 3); E(B("a303") + .2, "bzzt"); E(WA("a304", "fish") - .2, "softpop", 1);
+  E(WA("a302", "upgrade") + .2, "blip"); E(A("a303") + .2, "upgrade"); E(WA("a303", "draining") + .4, "glug", 0); E(WA("a303", "draining") + .8, "glug", 1); E(WA("a303", "draining") + .2, "waterroar", 3); E(B("a303") + .02, "bzzt"); E(WA("a304", "fish") - .2, "softpop", 1);
   E(A("a306") - .15, "fallbeep"); E(A("a306") + 1.6, "beep"); E(A("a307") - .2, "sparkle"); { const c = TRX.cue("shrink", TRS, mk("shrinkmove2")); E(c.t, c.k); } E(mk("shrinkmove2") + 1.5, "bubble");
   E(mk("gulp") + .3, "whooshbig"); E(mk("gulp") + 1.25, "gulp"); E(WA("a310", "eat"), "gulp"); E(WA("a310", "eat") + .1, "tagpop", 0); E(mk("chase") + .1, "whoosh"); for (let i = 0; i < 9; i++) E(mk("chase") + .2 + i * .36, "runstep"); E(mk("chase") + 3.5, "waterroar", 3.6); E(mk("chase") + 3.6, "whooshbig");
   E(A("a311") - .1, "waterroar", 3); E(mk("roar"), "waterroar", 3.2); E(mk("roar") + .2, "clang"); E(mk("roar") + 1.1, "thump"); E(mk("roar") + 1.9, "thump"); E(A("a312") - .1, "waterroar", 4); E(A("a312") + 1.2, "ropetie");
@@ -61,8 +61,10 @@ window.CUES = (() => { const ev = [], bad = [], E = (t, k, v) => { if (!isFinite
   // ---- Day 7 and the close
   E(mk("sunrise") + .3, "warmchord"); E(WA("z01", "no"), "tagpop", 1); E(WA("z04", "told"), "softpop", 0); E(mk("crick") + .3, "snap"); E(mk("crick") + 1.6, "leafflutter"); E(mk("crick") + 2.8, "sparkle"); E(A("z07") + .1, "term"); E(WA("z07", "do"), "tagpop", 2); E(A("z08") - .3, "leafflutter"); E(WA("z09", "taught") + .2, "boop", 0);
   E(WA("z10", "three"), "tagpop", 0); E(A("z11") - .1, "beepboop"); E(WA("z11", "mosquitoes") + .3, "scratch"); E(WA("z11", "new") - .05, "softpop", 0); E(WA("z11", "then") + .5, "softpop", 1); E(A("z12") + .3, "paper"); E(WA("z13", "did") + .3, "sadnote"); E(mk("click") + .6, "click"); E(mk("click") + .9, "paper"); E(WA("z14", "next"), "marker");
-  E(mk("bzzt") + 1.2, "bzzt"); E(mk("bzzt") + 1.5, "cello"); E(S.endc.t0 + .2, "whoosh"); E(S.endc.t0 + .6, "warmchord");
+  E(mk("bzzt") + 1.2, "bzzt"); E(mk("bzzt") + 1.5, "cello"); for (const c of SUBX.cues({ like: mk("klike") + .5, bell: mk("klike") + 1.75, sub: mk("klike") + 3.0 })) E(c.t, c.k, c.v);   // QA round 1: the like-and-subscribe beat (no spoken line) E(S.endc.t0 + .2, "whoosh"); E(S.endc.t0 + .6, "warmchord");
   // ---- the counter-examples: the orange ? pops as each lands; a click when a rule is beaten
   for (const r of RULES()) { E(r.q, "tagpop", 2); E(r.beat + .15, "softpop", 0); } for (const id of ["a102", "a202", "a303"]) E(B(id) + .1, "uhoh"); for (const id of ["a104", "a204", "a305"]) E(A(id) + 1.2, "sparkle");
   window.CUEBAD = bad;
-  return { ev: ev.sort((a, b) => a.t - b.t), R, END: TL.END, lines: TL.order.map((id) => ({ id, t: TL.lines[id].t, who: TL.lines[id].who })) }; })();
+  // QA round 1: extra room for three stretches of speech: the beds and the sound effects drop by [dB] from a to b (song.js, 0.15 s ramps)
+  const duck = [[A("a311") - .25, B("a311") + .2, 5], [A("x06") - .2, B("x07") + .2, 3.5], [A("x14") - .2, B("x15") + .2, 3.5]];
+  return { ev: ev.sort((a, b) => a.t - b.t), R, duck, END: TL.END, lines: TL.order.map((id) => ({ id, t: TL.lines[id].t, who: TL.lines[id].who })) }; })();

@@ -436,6 +436,9 @@ const music = []; for (const bd of Object.values(beds)) music.push(...Object.val
 MIX.duck(music, voice, { depth: .62, release: .3 }); MIX.duck([amb], voice, { depth: .4, release: .3 }); MIX.duck([wonder], voice, { depth: .35, release: .5 }); MIX.duck([game], voice, { depth: .25, release: .2 });
 MIX.duck([calm], voice, { depth: .4, release: .3 });
 if (HUM) MIX.duck([...music, amb, wonder, calm, game], HUM.bus, { depth: HUM.D.BED_DUCK, release: .25 });   // the beds make room for a gag
+// S1 EP6 QA round 1: C.duck = [[a, b, dB]]: the beds and the sound effects drop by dB over a stretch of speech (0.15 s ramps)
+for (const [a, b, db] of (C.duck || [])) { const g = Math.pow(10, -db / 20), r = .15; for (const bs of [...music, amb, wonder, calm, game, ...(HUM ? [HUM.bus] : [])]) { const i0 = Math.max(0, Math.round((a - r) * SR)), i1 = Math.min(bs.n, Math.round((b + r) * SR));
+  for (let i = i0; i < i1; i++) { const u = i / SR, k = u < a ? (u - (a - r)) / r : u > b ? 1 - (u - b) / r : 1, gg = 1 + (g - 1) * k; bs.L[i] *= gg; bs.R[i] *= gg; } } }
 const stems = { amb, wonder, game, voice, calm, verb: reverb(verb, { room: .7, damp: .4 }) }; const GAIN = { amb: 2.0, wonder: .85, game: .75, voice: 2.3, calm: 1.5, verb: .9 };
 if (HUM) { stems.humour = HUM.bus; GAIN.humour = .75; }
 const BG = { drums: .5, bass: .55, keys: 1.6, lead: .9, pad: 1.4, brass: 1.0 };

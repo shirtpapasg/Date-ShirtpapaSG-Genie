@@ -4,7 +4,8 @@ in 2D"). Every spoken line is the script's, word for word; the build sets the re
 intro is a separate file in front: see STATE.md). The 3D form: no viewer picks, no P3 LOG cards, no quiz ending.
 SEQ items: ("scene", name) · ("say", id, who, text, {opts}) · ("wait", s) · ("mark", name).
 Speakers: heart, pip, basil, momo, glitch, lim (Uncle Lim), medic, officer, mei (Auntie Mei), fog (the Fog Man = Dr Shortcut undercover).
-opts "wrong": the id of the buddy's counter-example line that answers a wrong idea (counter_check.py measures the gap)."""
+opts "wrong": the id of the buddy's counter-example line that answers a wrong idea (counter_check.py measures the gap); "wrong_later": a
+wrong idea the script answers later (the Fog Man's "Still water is still water": Momo's fish tank in Act 3); its bubble keeps the orange ?."""
 H, P, B, M, G, L, MD, OF, ME, FG = "heart", "pip", "basil", "momo", "glitch", "lim", "medic", "officer", "mei", "fog"
 CUTS = set(); CHANT = [("System!", "Function!")]; CHANT_CAPS = ([1.0], [1.2]); PRON = {}; KEYWORDS = []
 D = {"pre": .5, "post": .3}
@@ -22,7 +23,7 @@ SEQ1 = [
  *mus("siren", 3.8),
  ("say", "c05", MD, "Flood eggs become biting adults in about seven days. Then they find this hall.", o(pre=.3)),
  ("say", "c06", P, "And a mosquito that bites the sick can carry dengue to the next bed.", o()),
- ("say", "c07", FG, "One puff, pests gone! Thirty dollars a bed. No chores, no checking!", o(pre=.7)),
+ ("say", "c07", FG, "One puff, pests gone! Thirty dollars a bed. No chores, no checking!", o(pre=.7, wrong="c08")),
  *mus("note1", 3.0),
  ("say", "c08", B, "Seven days, three hundred people, and a man in a hood selling smoke.", o(pre=.3)),
  ("say", "c09", P, "Then we stop it in the water. Before anything gets wings.", o(post=.4)),
@@ -75,10 +76,10 @@ SEQ1 = [
  ("say", "a213", P, "Loosen hard soil and dried flood mud, so no puddle sits on top.", o()),
  ("say", "a214", OF, "Roofs, gutters and drains are mine. Nobody else climbs. Nobody reaches in.", o()),
  *mus("mont2", 9.0),
- ("say", "a215", FG, "Why work? You've lost enough. I fog again on Friday. Thirty a bed.", o(pre=.3)),
+ ("say", "a215", FG, "Why work? You've lost enough. I fog again on Friday. Thirty a bed.", o(pre=.3, wrong="a216")),
  *mus("tdrip", 3.0),
  ("say", "a216", M, "Rainwater on his truck. And it's wriggling.", o(pre=.3)),
- ("say", "a217", FG, "You want still water? That filthy pond goes next. Still water is still water.", o()),
+ ("say", "a217", FG, "You want still water? That filthy pond goes next. Still water is still water.", o(wrong_later="a304")),
  ("say", "a218", M, "Auntie Mei? You're burning up.", o(post=.4)),
  # ================= ACT 3 · THE POND TWIST =================
  ("scene", "a3"), *mus("clk3", 2.2),
@@ -159,6 +160,8 @@ SEQ1 = [
  *mus("click", 3.0),
  ("say", "z14", FG, "Five days with my upgrade, and he almost drained their defences. Next time, he keeps it.", o(pre=.3)),
  *mus("bzzt", 3.0),
+ # QA round 1: the like-and-subscribe beat (../subscribe_end.js), music and its own sounds only: NO spoken line
+ ("scene", "sub"), *mus("klike", 7.6),
  ("scene", "endc"), *mus("endcard", 6.0), ("mark", "black"), ("wait", 1.0),
 ]
 SEQS = {1: SEQ1, 2: []}
