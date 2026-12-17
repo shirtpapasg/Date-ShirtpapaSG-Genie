@@ -1,5 +1,5 @@
 """ep22/thumb22.py: EP22's three thumbnails, each from a strong frame of that video's own page (header, captions and key words removed).
-Episode (script section 5, option A): the close frame (East Coast Park at night, the family and the three buddies on the mat pointing up),
+Episode (script section 5, option A): the cold open (East Coast Park at night, the grown-up pointing up, the family and the three buddies on the mat),
 a big bright yellow streak drawn across the starry sky, the series pill, "SHOOTING STAR" (white) "or SPACE DUST?!" (yellow), and the hook
 "Ride inside one!" with a yellow border. 1920x1080 -> 1280x720 JPG.
 Shorts (as ep20/thumb20.py): the scene alone, the pill, a two-tone title and one hook line, words clear of faces. 1080x1920 -> 720x1280 JPG.
@@ -10,10 +10,13 @@ import json, os, subprocess, glob, sys
 H = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(H); E = 'ep22'; T = '/dev/shm/ep22/thumbs'; os.makedirs(T, exist_ok=True)
 env = dict(os.environ, NODE_PATH=subprocess.run(['npm', 'root', '-g'], capture_output=True, text=True).stdout.strip(), TMPDIR='/dev/shm/ep22/tmp')
 os.makedirs('/dev/shm/ep22/tmp', exist_ok=True)
-LIBS = f'common.js,geo_map.js,{E}/geo22.js,{E}/kid22.js,{E}/spr22.js,{E}/mouth22.js,{E}/lib22.js,{E}/kit22.js,{E}/scenes.js,{E}/scenes2.js,{E}/pov.js'
-C = {'ep22': dict(at=313.0, W=1920, Hh=1080, tf='translate(960 1010) scale(1.32) translate(-1010 -1000)'),
-     'short1': dict(at=29.6, tf='translate(540 1060) scale(1.25) translate(-540 -960)', W=1080, Hh=1920, white=['A SHOOTING STAR', "ISN'T A STAR?!"], yellow='RIDE INSIDE ONE!', size=[100, 100, 104], banner='It glows! ☄️', bs=92),
-     'short2': dict(at=5.4, tf='translate(540 1900) scale(1.75) translate(-560 -1450)', W=1080, Hh=1920, white=['HOW TO SEE A', 'SHOOTING STAR'], yellow='FROM SINGAPORE!', size=[104, 104, 100], banner='Here is how! ✨', bs=92)}
+LIBS = f'common.js,geo_map.js,{E}/geo22.js,{E}/kid22.js,{E}/spr22.js,{E}/mouth22.js,{E}/lib22.js,buddy_motion.js,{E}/kit22.js,kit_fixes.js,{E}/scenes.js,{E}/scenes2.js,{E}/pov.js,{E}/mw22.js'   # as ep22/build.sh
+def _t(name, key, k, d):   # a frame time from the video's own timeline (segment or scene start/end + d), so a re-voice keeps the same picture
+    tl = json.load(open(f'{E}/{name}_tl.json')); L = tl['segs'] if k in ('t0s', 't1s') else tl['scenes']; f = 'scene' if L is tl['scenes'] else 'id'
+    x = next(v for v in L if v[f] == key); return round(x['t0' if k in ('t0', 't0s') else 't1'] + d, 2)
+C = {'ep22': dict(at=_t('ep22', 'c0', 't0s', 3.4), W=1920, Hh=1080, tf='translate(960 1010) scale(1.32) translate(-1010 -1000)'),
+     'short1': dict(at=_t('short1', 'povEntry', 't1', -1.46), tf='translate(540 1060) scale(1.25) translate(-540 -960)', W=1080, Hh=1920, white=['A SHOOTING STAR', "ISN'T A STAR?!"], yellow='RIDE INSIDE ONE!', size=[100, 100, 104], banner='It glows! ☄️', bs=92),
+     'short2': dict(at=_t('short2', 'coldOpen', 't0', 1.59), tf='translate(540 1900) scale(1.6) translate(-560 -1450)', W=1080, Hh=1920, white=['HOW TO SEE A', 'SHOOTING STAR'], yellow='FROM SINGAPORE!', size=[104, 104, 100], banner='Here is how! ✨', bs=92)}
 fonts = os.path.relpath(f'{H}/fonts/node_modules/@fontsource/fredoka/files', T)
 HEAD = '''<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{{font-family:Fredoka;font-weight:700;src:url({f}/fredoka-latin-700-normal.woff2)}}

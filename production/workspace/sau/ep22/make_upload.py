@@ -1,11 +1,11 @@
 """ep22/make_upload.py: the captions (ep22.srt, short1.srt, short2.srt) from the timelines, ep22/upload_ep22.json (sau_upload.py's VIDEOS
 format; it reads epNN/upload_epNN.json) with chapters timed from ep22_tl.json (the final cut), and ep22/app_moments.json (the videos.js moments).
 As ep20/make_upload.py. NOTHING is uploaded here. Every entry is "hold": true and its "at" is "SET_BY_PARENT" (the coordinator sets the dates).
-Made for Kids. The episode goes in "TheOneApp, Explored", the Shorts ONLY in "TheOneApp Shorts". The files are the renders in /dev/shm/ep22
-(the root disk is small). Title, description and sources from ep22/SCRIPT.md sections 3, 5 and 6.
+Made for Kids. The episode goes in "TheOneApp, Explored", the Shorts ONLY in "TheOneApp Shorts". The files are the loudness-fixed renders in
+/home/user/render_store/ep22_fix (/dev/shm/ep22_fix links there). v2 (17 Dec 2026): the Socratic rewrite (SCRIPT_v2_socratic.md), new chapters.
     python3 ep22/make_upload.py   (from workspace/sau)"""
 import json, os, re
-H = os.path.dirname(os.path.abspath(__file__)); OUT = "/dev/shm/ep22"
+H = os.path.dirname(os.path.abspath(__file__)); OUT = "/home/user/render_store/ep22_fix"
 def ts(x): x = max(0, x); return f"{int(x // 3600):02d}:{int(x % 3600 // 60):02d}:{int(x % 60):02d},{int(round(x % 1 * 1000)) % 1000:03d}"
 for v in ('ep22', 'short1', 'short2'):
     tv = json.load(open(f'{H}/{v}_tl.json')); cs = [(c['t0'], c['t1'], ' '.join(w['t'] for w in c['w'])) for c in tv['caps']]
@@ -17,8 +17,10 @@ for v in ('ep22', 'short1', 'short2'):
 tl = json.load(open(f'{H}/ep22_tl.json')); T0 = {}
 for s in tl['scenes']: T0.setdefault(s['scene'], s['t0'])
 NAMES = [("coldOpen", "A shooting star at East Coast Park"), ("answer", "Last time's answer: is a shooting star a star?"),
-         ("welcome", "Today: become a speck of space dust"), ("povDive", "Be one grain of space dust from Phaethon"),
-         ("povOrbit", "Every December, Earth ploughs into the trail"), ("povApproach", "35 km a second: squashed air heats up and glows"), ("povStreak", "The streak is mostly glowing hot air; energy changing"),
+         ("welcome", "Today: become a speck of space dust"), ("povDive", "Ride one grain of dust from asteroid Phaethon"),
+         ("mwOrbit", "Every December, Earth ploughs into the trail"), ("mwApproach", "35 km a second: we hit the top of our air"),
+         ("mwEntry", "Why does it glow? A bicycle-pump clue"), ("mwBurn", "The grain melts and burns up"),
+         ("mwStreak", "The streak: glowing hot air, about 100 km up"), ("beach", "Back on the beach: energy changing"),
          ("news", "The Geminid meteor shower, December 2026"),
          ("worldSG", "Singapore: a bright city, so find a dark beach park"), ("worldIN", "India: Hanle Dark Sky Reserve, Ladakh"),
          ("worldUS", "USA: NASA's tips for watching"), ("recap", "Textbook links"), ("try", "Try this, and think about it")]
@@ -32,9 +34,10 @@ FOOT = ("\n\nTheOneApp, Explored: one real news story every week, and the scienc
         "The sister series of TheOneApp, Explained.\n\n#TheOneAppExplored #PrimaryScience #Singapore")
 TITLE = "Geminids! How Does A Speck Of Dust Become A Shooting Star? | TheOneApp, Explored EP22"
 SAFE = "Watch the sky with a grown-up, never alone at night. You only need your eyes."
-desc = ("A shooting star isn't a star at all! Shrink down with Pip, Momo and Basil and BE one grain of space dust left behind by the asteroid "
-        "3200 Phaethon. Every December, Earth ploughs through its trail: hit our air at 35 kilometres a second, squash the air until it glows, "
-        "and burn up about 100 km above the ground. That's the Geminid meteor shower, which peaked on the nights of 13 and 14 December 2026. "
+desc = ("A shooting star isn't a star at all! Shrink down with Pip, Momo and Basil and ride one grain of space dust left behind by the asteroid "
+        "3200 Phaethon, and work out what is going on together. Every December, Earth ploughs through Phaethon's dust trail. Each grain hits our "
+        "air at 35 kilometres a second, squashes the air in front of it (a bicycle pump gives a clue!) until the air glows, and burns up about "
+        "100 km above the ground. That's the Geminid meteor shower, which peaked on the nights of 13 and 14 December 2026, and it comes back every December. "
         "Then find out how to watch it in Singapore, India and the USA: dark, open places, clear skies, 30 minutes for your eyes, and always "
         "with a grown-up. Textbook links:\n"
         "- Singapore: Primary 4 (light: sources of light), Primary 6 (energy conversion; frictional force).\n"
@@ -61,8 +64,8 @@ desc = ("A shooting star isn't a star at all! Shrink down with Pip, Momo and Bas
 TAGS = ["geminids", "geminid meteor shower", "shooting star", "meteor", "meteor shower", "space dust", "asteroid phaethon", "light pollution",
         "energy conversion", "kinetic energy", "heat energy", "light energy", "friction", "primary 4 science", "primary 6 science", "singapore",
         "astronomy for kids", "theoneapp explored"]
-OK = ("Teacher 11 Dec 2026 (relayed by the coordinator): 'go' for EP22. Dates are set by the coordinator "
-      "(at: SET_BY_PARENT). Not uploaded here: the coordinator uploads.")
+OK = ("v2 Socratic rewrite (the teacher's rule of 17 Dec 2026, relayed by the coordinator); replaces the 11 Dec cut. Dates are set by the "
+      "coordinator (at: SET_BY_PARENT; planned: episode 2026-12-19T00:00:00Z). Not uploaded here: the coordinator uploads.")
 WATCH = " Watch the full episode: " + TITLE.replace(" | ", " (") + ")"
 V = [{"id": "sau-ep22", "hold": True, "made_for_kids": True, "at": "SET_BY_PARENT", "file": f"{OUT}/ep22.mp4", "thumb": f"{H}/thumb_ep22.jpg", "captions": f"{H}/ep22.srt",
       "playlist": "TheOneApp, Explored", "title": TITLE, "desc": desc, "tags": TAGS, "_ok": OK},
@@ -82,8 +85,8 @@ V = [{"id": "sau-ep22", "hold": True, "made_for_kids": True, "at": "SET_BY_PAREN
                "Meteorological Service Singapore)" + WATCH + FOOT),
       "tags": ["geminids", "shooting star", "meteor shower", "light pollution", "stargazing", "singapore", "shorts", "theoneapp explored"], "_ok": OK}]
 MOM = [("coldOpen", "A shooting star at East Coast Park"), ("answer", "Is a shooting star a star?"), ("povDive", "Be one grain of space dust"),
-       ("povTrail", "Phaethon's dust trail, drawn to scale"), ("povOrbit", "Earth ploughs into the trail"), ("povApproach", "35 km a second"),
-       ("povEntry", "Squashed air heats up and glows"), ("povBurn", "The dust melts into hot gas"), ("povStreak", "The streak is mostly glowing air"),
+       ("mwTrail", "Phaethon's river of dust"), ("mwOrbit", "Earth ploughs into the trail every December"), ("mwApproach", "35 km a second"),
+       ("mwEntry", "Squashed air heats up and glows"), ("mwBurn", "The grain melts into hot gas"), ("mwStreak", "The streak is mostly glowing air"),
        ("energy", "Kinetic energy to heat and light"), ("news", "The Geminid meteor shower"), ("worldSG", "Watching from Singapore"),
        ("worldIN", "Hanle Dark Sky Reserve, India"), ("worldUS", "NASA's tips for watching"), ("recap", "The textbook links"), ("try", "Try this")]
 for _, w in MOM: assert not re.search(r"\b(no|not|mistake)\b", w, re.I), w

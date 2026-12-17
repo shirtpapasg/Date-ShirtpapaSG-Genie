@@ -19,17 +19,20 @@ function dSky(p, w, h, n, m, tint, sd) { const g = el("g", {}, p); const c = xCl
   el("rect", {x: -w / 2, y: -h / 2, width: w, height: h, rx: 30, fill: "none", stroke: INK, "stroke-width": 8}, g); return g; }
 
 /* ======================================================================================================================
-   SINGAPORE (sg1, sg2): the real map of Singapore at night, "Yes!" -> on "But" the city at night, its glow lighting up the sky -> on "In
-   twenty sixteen" the 2016 world atlas: the whole island glowing, "the most light-polluted country" -> on "So in the city" two skies side by
-   side: city sky / a few, dark sky / more -> sg2: the map with East Coast Park and Changi Beach Park (beach parks) -> on "like a beach park"
-   the family on the mat at East Coast Park under a wide open sky -> on "And check" December's page: the rainiest month (MSS). */
+   SINGAPORE (sg1, sgB, sgM, sg1b, sg2; v2 Socratic): the real map of Singapore at night, "Yes!" -> on "But" the city at night, its glow
+   lighting up the sky, a few faint streaks hard to see; Basil searches it and can't see them (sgB) -> Momo's close-up (sgM): a torch in a
+   bright room; two little skies: city sky / a few, dark sky / more -> sg1b: the 2016 world atlas: the whole island glowing, "the most
+   light-polluted country" -> sg2: the map with East Coast Park and Changi Beach Park (beach parks) -> on "like a beach park" the family on
+   the mat at East Coast Park under a wide open sky -> on "And check" December's page: the rainiest month (MSS). */
 S.worldSG = (() => { const s = scene("worldSG", "#0b1d3a", "#13214d"), st = xWhole(s), M = GEO22.SG;
   s.A = el("g", {}, st); g19Map(s.A, M, {land: "#2b3a55", sea: "#0b1d3a"}); s.glA = el("g", {}, s.A); seed = 12;
   for (let i = 0; i < 26; i++) el("circle", {cx: 300 + rnd() * 1050, cy: 330 + rnd() * 280, r: 40 + rnd() * 50, fill: "#ffb703", opacity: .22, filter: "url(#blur)"}, s.glA);
   s.pin = g19Pin(s.A); s.lbl = g19Label(s.A, "📍 SINGAPORE", "#e63946", SHORT ? 58 : 54); s.yes = chip(s.A, "✅ YES! YOU CAN SEE IT", "#2d6a4f", {fs: SHORT ? 58 : 50});
   s.B = el("g", {}, st); s.skyB = el("rect", {x: -900, y: -1700, width: 3600, height: 2600, fill: xGrad([[0, "#1b1b3a"], [.6, "#6d4a6b"], [1, "#f4a261"]])}, s.B);
   s.stB = k22Stars(s.B, 30, 13, -200, -100, 2000, 500); s.glowB = el("ellipse", {cx: 810, cy: 820, rx: 1400, ry: 500, fill: "#ffb703", opacity: .3, filter: "url(#blur)"}, s.B); dBlocks(s.B, 980);
-  s.brB = chip(s.B, "💡 A VERY BRIGHT CITY AT NIGHT", "#e85d04", {fs: SHORT ? 58 : 48});
+  s.brB = chip(s.B, "💡 A VERY BRIGHT CITY AT NIGHT", "#e85d04", {fs: SHORT ? 58 : 48}); s.fB = [0, 1, 2].map(() => k22Streak(s.B)); s.basB = xBud(s.B, "basil");
+  s.cuM = xCU(st, "momo", "#1b1b3a", "#6d4a6b", d => { s.mk1 = dSky(d, SHORT ? 400 : 360, SHORT ? 330 : 300, 14, 2, .9, 5); s.mk2 = dSky(d, SHORT ? 400 : 360, SHORT ? 330 : 300, 180, 6, 0, 6);
+    s.mr = [xRows(d, "city sky", "a few", INK, "#e85d04", 44, 38), xRows(d, "dark sky", "more", INK, "#2d6a4f", 44, 38)]; s.torch = g19Label(d, "🔦 a torch in a bright room", "#3a0ca3", 40); });
   s.C = el("g", {}, st); g19Map(s.C, M, {land: "#ffd166", sea: "#0b1d3a"}); s.glC = el("g", {}, s.C); seed = 14;
   for (let i = 0; i < 40; i++) el("circle", {cx: 120 + rnd() * 1300, cy: 300 + rnd() * 360, r: 50 + rnd() * 60, fill: "#fff3b0", opacity: .3, filter: "url(#blur)"}, s.glC);
   s.atl = xCard(s.C, "A WORLD ATLAS OF NIGHT SKIES · 2016", "#e85d04", 1180, 250); xT(s.atl, 0, 60, "the most light-polluted country", 60, INK, {class: ""});
@@ -41,15 +44,26 @@ S.worldSG = (() => { const s = scene("worldSG", "#0b1d3a", "#13214d"), st = xWho
   s.G = el("g", {}, st); cBg(s.G, "#caf0f8", "#90e0ef"); s.cal = k22Cal(s.G, "DECEMBER", "", 2, 31, "#0077b6"); s.cloud = el("g", {}, s.G); g19Puff(s.cloud, 300, 7, "#dee2e6");
   s.rn = []; for (let i = 0; i < 9; i++) s.rn.push(wRain(s.cloud, 12)); s.rainL = g19Label(s.G, "🌧️ the rainiest month (MSS)", "#0077b6", SHORT ? 58 : 46); s.clr = chip(s.G, "☁️ CHECK FOR CLEAR SKIES", "#2d6a4f", {fs: SHORT ? 58 : 46});
   s.run = t => { const a = (w, f) => xW("sg1", w, f), b = (w, f) => xW("sg2", w, f), s1 = xSeg("sg1"), s2 = xSeg("sg2");
-    const tB = a("but", .15) - .1, tC = a("twenty", .35) - .1, tD = a("so", .75) - .1, tE = s2 ? s2.t0 - .1 : 1e9, tF = b("like", .45) - .1, tG = b("and", .6) - .1;
-    const tA = s1 ? s1.t0 - .5 : -1e9;
-    xPick(t, [[s.A, TL.cues.sg1 && TL.cues.sg1.yes !== undefined ? -1e9 : 1e9], [s.B, tB], [s.C, tC], [s.D, tD], [s.E, tE], [s.F, tF], [s.G, tG]]);
+    const sM = xSeg("sgM"), s1b = xSeg("sg1b"), sB = xSeg("sgB"), c1 = (w, f) => xW("sg1b", w, f);
+    const tB = a("but", .15) - .1, tM = sM ? sM.t0 - .3 : 1e9, tM1 = sM ? sM.t1 + .3 : 1e9, tC = s1b ? s1b.t0 - .1 : 1e9, tE = s2 ? s2.t0 - .1 : 1e9, tF = b("like", .45) - .1, tG = b("and", .6) - .1;
+    const tA = s1 ? s1.t0 - .5 : -1e9, inM = xIn(t, tM, tM1);
+    // v2: Momo's close-up covers her line; the shots are picked in time order (the episode and Short 2 have different orders)
+    xPick(t, [[s.A, TL.cues.sg1 && TL.cues.sg1.yes !== undefined ? -1e9 : 1e9], [s.B, tB], [s.C, tC], [s.D, 1e9], [s.E, tE], [s.F, tF], [s.G, tG]].sort((p, q) => p[1] - q[1]));
+    if (inM) [s.A, s.B, s.C, s.D, s.E, s.F, s.G].forEach(g => xVis(g, false));
+    if (xCUrun(s.cuM, "sgM", t, {pose: ["thinking", "pointing"], pre: .2, post: .6, x: 420})) { const m = (w, f) => xW("sgM", w, f);
+      // places in the close-up's own frame (a Short's decor layer is scaled .8 about (1220, 400) -> (600, 170): these land at Short (290|790, 255), rows 470, torch 95)
+      const P = SHORT ? {s1: [832.5, 506], s2: [1457.5, 506], r: 775, to: [1137.5, 306]} : {s1: [800, 360], s2: [1170, 360], r: 630, to: [990, 110]};
+      tf(s.mk1, `translate(${P.s1[0]} ${P.s1[1]}) scale(${Math.max(0, pop(t, m("city", .7) - .3))})`); tf(s.mk2, `translate(${P.s2[0]} ${P.s2[1]}) scale(${Math.max(0, pop(t, m("faint", .85) - .3))})`);
+      popAt(s.mr[0], P.s1[0], P.r, t, m("city", .7)); popAt(s.mr[1], P.s2[0], P.r, t, m("faint", .85)); popAt(s.torch, P.to[0], P.to[1], t, m("torch", .3));
+      [s.mk1, s.mk2].forEach((g, k) => g.sk.forEach((sk, i) => { const per = g.sk.length * (k ? .45 : 1.6) + .5; let st0 = tM + .3 + i * (k ? .45 : 1.6); if (t > st0 + per) st0 += per * Math.floor((t - st0) / per); k22StreakRun(sk, t, st0, .6, 120 - i * 30, -140 + (i % 3) * 50, -40 - i * 30, -20 + (i % 3) * 50, 130, 4, .9); })); }
     g19PinRun(s.pin, 810, 470, t, tA + .5); popAt(s.lbl, 810, 300, t, a("singapore", .1) + .1); popAt(s.yes, 810, 830, t, a("yes", .2));
-    op(s.glowB, .2 + .3 * ramp(t, a("bright", .3), a("bright", .3) + .8)); popAt(s.brB, 810, 120, t, a("bright", .3));
-    op(s.glC, ramp(t, tC + .1, tC + 1)); popAt(s.atl, 810, 150, t, a("light-polluted", .55) - .2, SHORT ? 1.25 : .9);
+    const tBr = xW("sgB", "bright", .8); op(s.glowB, .2 + .3 * ramp(t, tBr, tBr + .8)); popAt(s.brB, 810, 120, t, tBr);
+    s.fB.forEach((g, i) => { const per = 3.3; let st0 = tB + .6 + i * 1.1; if (t > st0 + per) st0 += per * Math.floor((t - st0) / per); k22StreakRun(g, t, st0, .6, 420 + i * 420, 120 + (i % 2) * 90, 220 + i * 420, 250 + (i % 2) * 90, 200, 4, .8); op(g, .28 * +g.getAttribute("opacity")); });
+    xShow(s.basB, 1420, 1000, 400, sB && xIn(t, sB.t0, sB.t1 + .6) ? xGest("basil", "sgB", t, ["thinking", "oops"], {post: .6}) : (t > a("spot", .5) - .3 ? "thinking" : "sit"), t, {flip: true}); op(s.basB, ramp(t, tB + .2, tB + .5));
+    op(s.glC, ramp(t, tC + .1, tC + 1)); popAt(s.atl, 810, 150, t, c1("light-polluted", .8) - .2, SHORT ? 1.25 : .9);
     const PS = SHORT ? [[810, 0], [810, 330, 810, 690], [810, 1020]] : [[380, 420], [380, 830, 1090, 420], [1090, 830]];   /* 12 Dec: clear of the KEY WORDS shelf */
-    const sk = SHORT ? .85 : .95; tf(s.sky1, `translate(${PS[0][0]} ${PS[0][1]}) scale(${sk})`); tf(s.sky2, `translate(${PS[1][2]} ${PS[1][3]}) scale(${sk})`); popAt(s.rD[0], PS[1][0], PS[1][1], t, a("only", .5)); popAt(s.rD[1], PS[2][0], PS[2][1], t, a("brightest", .9));
-    [s.sky1, s.sky2].forEach((g, k) => g.sk.forEach((sk, i) => { const per = g.sk.length * (k ? .45 : 1.6) + .5; let st0 = tD + .3 + i * (k ? .45 : 1.6); if (t > st0 + per) st0 += per * Math.floor((t - st0) / per);   /* 12 Dec: they keep coming */ k22StreakRun(sk, t, st0, .6, 200 - i * 50, -220 + (i % 3) * 80, -60 - i * 50, -40 + (i % 3) * 80, 200, 5, .9); }));
+    const sk = SHORT ? .85 : .95; tf(s.sky1, `translate(${PS[0][0]} ${PS[0][1]}) scale(${sk})`); tf(s.sky2, `translate(${PS[1][2]} ${PS[1][3]}) scale(${sk})`); popAt(s.rD[0], PS[1][0], PS[1][1], t, 1e9); popAt(s.rD[1], PS[2][0], PS[2][1], t, 1e9);   /* v2: shown in Momo's close-up instead */
+    [s.sky1, s.sky2].forEach((g, k) => g.sk.forEach((sk, i) => { const per = g.sk.length * (k ? .45 : 1.6) + .5; let st0 = tM + .3 + i * (k ? .45 : 1.6); if (t > st0 + per) st0 += per * Math.floor((t - st0) / per);   /* 12 Dec: they keep coming (v2: this shot is no longer used) */ k22StreakRun(sk, t, st0, .6, 200 - i * 50, -220 + (i % 3) * 80, -60 - i * 50, -40 + (i % 3) * 80, 200, 5, .9); }));
     // sg2
     g19PinRun(s.pE[0], M.ecp[0], M.ecp[1], t, tE + .2); g19PinRun(s.pE[1], M.changi[0], M.changi[1], t, tE + .5);
     popAt(s.lE[0], M.ecp[0] - 60, M.ecp[1] + 70, t, tE + .4); popAt(s.lE[1], M.changi[0] - 300, M.changi[1] - 140, t, tE + .7);   /* 12 Dec: clear of the shelf and inside a Short */ popAt(s.gu, 640, 880, t, b("grown-up", .2));
@@ -90,8 +104,9 @@ S.worldIN = (() => { const s = scene("worldIN", "#48cae4", "#90e0ef"), st = xWho
 /* ======================================================================================================================
    THE USA (us1, pip1, safe): the real map of the USA; NASA -> on "under clear, dark skies" a dark sky and a counter: about 50 shooting
    stars an hour -> on "NASA's tips" a frosty backyard far from town lights, a family in coats under blankets: 30 MIN for your eyes, the
-   phone face-down, wrap up warm -> Pip's close-up, a grown-up's hand in his paw -> "Watching the sky is safe": eyes only -> on "Missed the
-   peak?" December 2026 with the 17th circled -> on "And they come back" next December, mid-December starred. */
+   phone face-down, wrap up warm -> Pip's close-up, a grown-up's hand in his paw -> "Watching the sky is safe": eyes only -> on "Missed it
+   this year?" December 2026 with the peak nights (13, 14) circled -> on "The Geminids come back" next December, mid-December starred.
+   (v2: EP22 airs on 19 December, after the shower: no "until 17 December".) */
 S.worldUS = (() => { const s = scene("worldUS", "#48cae4", "#90e0ef"), st = xWhole(s), M = GEO22.US;
   s.A = el("g", {}, st); g19Map(s.A, M, {main: "usa", mainCol: "#ffd166", land: "#d8f3dc", lines: "states"}); s.lbl = g19Label(s.A, "📍 USA", "#3a86ff", SHORT ? 58 : 54); s.nasa = chip(s.A, "NASA · 8 DECEMBER 2026", "#0b3d91", {fs: SHORT ? 58 : 46});
   s.B = el("g", {}, st); cBg(s.B, "#03071e", "#0b1d3a"); k22Stars(s.B, 260, 91, -200, -100, 2000, 900); s.skB = []; for (let i = 0; i < 12; i++) s.skB.push(k22Streak(s.B));
@@ -110,11 +125,11 @@ S.worldUS = (() => { const s = scene("worldUS", "#48cae4", "#90e0ef"), st = xWho
   el("path", xA({d: "M-130 -40 Q-40 -52 20 -30 Q50 -18 44 2 Q36 18 6 14 L-20 12 Q20 30 14 44 Q4 58 -40 48 Q-100 44 -130 40 Z", fill: "#e0ac69", "stroke-width": 7}), s.gHand);
   [[-6, -18], [0, 0], [-6, 18]].forEach(([x, y]) => el("path", {d: `M${x - 30} ${y} Q${x} ${y - 4} ${x + 14} ${y + 8}`, stroke: INK, "stroke-width": 4, fill: "none", "stroke-linecap": "round"}, s.gHand));   /* fingers round the paw */
   s.D = el("g", {}, st); s.bD = k22Beach(s.D); s.fD = cFamily(s.D); s.eye = chip(s.D, "👀 ONLY YOUR EYES", "#2d6a4f", {fs: SHORT ? 58 : 54}); s.safeC = chip(s.D, "✅ WATCHING THE SKY IS SAFE", "#2d6a4f", {fs: SHORT ? 58 : 46});
-  s.E = el("g", {}, st); cBg(s.E, "#e0fbfc", "#a9def9"); s.cal = k22Cal(s.E); s.r17 = s.cal.ring(17, "#2d6a4f"); s.mis = chip(s.E, "⏰ MISSED THE PEAK?", "#e85d04", {fs: SHORT ? 58 : 50}); s.l17 = g19Label(s.E, "a few, until 17 December (NASA)", "#2d6a4f", SHORT ? 58 : 42);
+  s.E = el("g", {}, st); cBg(s.E, "#e0fbfc", "#a9def9"); s.cal = k22Cal(s.E); s.r13 = s.cal.ring(13); s.r14 = s.cal.ring(14); s.mis = chip(s.E, "⏰ MISSED IT THIS YEAR?", "#e85d04", {fs: SHORT ? 58 : 50}); s.l17 = g19Label(s.E, "the peak: the nights of 13 and 14 December 2026", "#7b2cbf", SHORT ? 58 : 40);
   s.F = el("g", {}, st); cBg(s.F, "#fff3c4", "#ffd166"); s.cal2 = k22Cal(s.F, "DECEMBER", "2027", 3, 31, "#7b2cbf"); s.st2 = [13, 14].map(d => { const g = el("g", {}, s.cal2); g.c = s.cal2.cells[d]; el("circle", {r: 38, fill: "#ffd60a", opacity: .6}, g); return g; });
   s.ev = chip(s.F, "🔁 BACK EVERY DECEMBER!", "#7b2cbf", {fs: SHORT ? 58 : 52});
   s.run = t => { const a = (w, f) => xW("us1", w, f), c = (w, f) => xW("safe", w, f), s1 = xSeg("us1"), sf = xSeg("safe"), bk = xSeg("back");
-    const tB = a("under", .3) - .1, tC = a("nasa's", .55) - .1, tD = sf ? sf.t0 - .1 : 1e9, tE = c("missed", .45) - .1, tF = bk ? bk.t0 - .1 : c("they", .85) - .1;
+    const tB = a("under", .3) - .1, tC = a("nasa's", .55) - .1, tD = sf ? sf.t0 - .1 : 1e9, tE = c("missed", .45) - .1, tF = bk ? bk.t0 - .1 : c("geminids", .75) - .1;
     const tA0 = s1 ? s1.t0 : -1e9, tC0 = s1 ? tC : (xSeg("pip1") ? -1e9 : 1e9);
     xPick(t, [[s.A, TL.cues.us1 && TL.cues.us1.usa !== undefined ? -1e9 : 1e9], [s.B, tB], [s.C, tC], [s.D, tD], [s.E, tE], [s.F, tF]]);
     popAt(s.lbl, 760, 470, t, a("usa", .05) + .1); popAt(s.nasa, 760, 820, t, a("nasa", .12));
@@ -131,10 +146,10 @@ S.worldUS = (() => { const s = scene("worldUS", "#48cae4", "#90e0ef"), st = xWho
     tf(s.hand, `rotate(${180 * k30})`); const an = Math.PI * k30, x = 80 * Math.sin(an), y = -80 * Math.cos(an); set(s.arc, "d", k30 > .001 ? `M0 0 V-80 A80 80 0 ${k30 > 1 ? 1 : 0} 1 ${x.toFixed(1)} ${y.toFixed(1)} Z` : "");
     popAt(s.ph, 1200, 760, t, a("phone", .82)); popAt(s.warm, 380, 320, t, a("warm", .95));
     // Pip's close-up, a grown-up's hand in his paw
-    if (xCUrun(s.cuP, "pip1", t)) { const sg = xSeg("pip1"); tf(s.gHand, `translate(${(SHORT ? 600 : 560) - (SHORT ? 80 : 90)} ${(SHORT ? 1060 : 1000) - (SHORT ? 200 : 215)}) rotate(-8) translate(${-260 * (1 - ramp(t, sg.t0 - .3, sg.t0 + .4))} 0)`); }   /* 12 Dec: down at Pip's paw, not his cheek */
+    if (xCUrun(s.cuP, "pip1", t)) { const sg = xSeg("pip1"); tf(s.gHand, `translate(${(SHORT ? 600 : 560) - 39} ${(SHORT ? 1060 : 1000) - (SHORT ? 232 : 249)}) rotate(-8) translate(${-260 * (1 - ramp(t, sg.t0 - .3, sg.t0 + .4))} 0)`); }   /* 12 Dec: down at Pip's paw, not his cheek */
     // safe: eyes only; missed the peak; next December
     s.bD.run(t); cFamilyRun(s.fD, t, {point: tD + .4, look: true, adPoint: true, poses: ["pointing", "sit", "pointing"]}); popAt(s.safeC, 810, 110, t, c("safe", .3) - .1); popAt(s.eye, 810, 250, t, c("eyes", .6));
-    popAt(s.cal, 810, 540, t, tE + .05, .82); s.cal.ringRun(s.r17, t, c("seventeenth", .75)); popAt(s.mis, 810, 110, t, tE + .1); popAt(s.l17, 810, 850, t, c("seventeenth", .75) + .2);
+    popAt(s.cal, 810, 540, t, tE + .05, .82); s.cal.ringRun(s.r13, t, tE + .35); s.cal.ringRun(s.r14, t, tE + .55); popAt(s.mis, 810, 110, t, tE + .1); popAt(s.l17, 810, 900, t, tE + .7);
     popAt(s.cal2, 810, SHORT ? 640 : 540, t, tF + .05, SHORT ? 1.45 : .82); s.st2.forEach((g, i) => tf(g, `translate(${g.c[0]} ${g.c[1]}) scale(${Math.max(0, pop(t, tF + .4 + i * .15))})`)); popAt(s.ev, 810, 110, t, tF + .2); };
   return s; })();
 
@@ -163,9 +178,9 @@ S.recap = (() => { const s = scene("recap", "#caffbf", "#9bf6ff"), st = xWhole(s
   return s; })();
 
 /* ======================================================================================================================
-   TRY THIS (try): the kitchen; the series pupil rubs both hands fast; a clock counts 10; on "warm" red wiggly heat lines, arrowheads
-   pointing outward -> on "In Primary Six" friction: moving hands / kinetic energy -> warm hands / heat energy -> on "Space dust" one row:
-   your hands / rubbing beside space dust / squashing the air. */
+   TRY THIS (try, tryB, tryP, tryM, try2; v2 Socratic): the kitchen; the series pupil rubs both hands fast; a clock counts 10; Basil rubs
+   his paws: on "warm" red wiggly heat lines, arrowheads pointing outward -> Pip (tryP): friction: moving hands / kinetic energy -> warm
+   hands / heat energy -> Momo (tryM): your hands / rubbing beside space dust / mostly squashing the air -> try2: MORE IN PRIMARY 6. */
 S.try = (() => { const s = scene("try", "#fdf0d5", "#f6d7a7"), st = xWhole(s);
   s.A = el("g", {}, st); k22Kitchen(s.A); s.kA = k22Kid(s.A); s.hA = el("g", {}, s.A); s.hands = [0, 1].map(i => { const g = el("g", {}, s.hA); el("ellipse", xA({rx: 46, ry: 30, fill: "#f1c27d", "stroke-width": 6}), g); return g; });
   s.heat = k22Heat(s.A, 5, 70, 150); s.cA = chip(s.A, "🔍 TRY THIS!", "#e63946", {fs: 54}); s.clk = el("g", {}, s.A); el("circle", xA({r: 90, fill: "#fff", "stroke-width": 8}), s.clk); s.cn = xT(s.clk, 0, 30, "0", 90, "#e63946", {class: ""}); s.cs = xT(s.clk, 0, 150, "seconds", 40, INK, {class: ""});
@@ -175,15 +190,20 @@ S.try = (() => { const s = scene("try", "#fdf0d5", "#f6d7a7"), st = xWhole(s);
   s.C = el("g", {}, st); cBg(s.C, "#e0fbfc", "#cdb4db"); s.hC = el("g", {}, s.C); [0, 1].forEach(i => el("ellipse", xA({cx: i ? 40 : -40, rx: 70, ry: 44, fill: "#f1c27d", "stroke-width": 6}), s.hC)); s.heatC = k22Heat(s.hC, 4, 70, 130);
   s.dC = el("g", {}, s.C); el("rect", {x: -260, y: -200, width: 520, height: 400, rx: 30, fill: "#03071e"}, s.dC); el("ellipse", {cx: -10, cy: 50, rx: 150, ry: 110, fill: "#f77f00", opacity: .6, filter: "url(#blur)"}, s.dC);
   el("path", {d: "M-120 90 Q-10 -30 100 90 Q-10 40 -120 90 Z", fill: "#ffd60a", opacity: .9}, s.dC); k22Grain(s.dC, 34, 4); s.rC = [xRows(s.C, "your hands", "rubbing", INK, "#e85d04"), xRows(s.C, "space dust", "mostly squashing the air", INK, "#7b2cbf")];
-  s.run = t => { const a = (w, f) => xW("try", w, f), t0 = SC.try.t0, tB = a("in", .45) - .1, tC = a("space", .8) - .1;
+  s.bA = xBud(s.A, "basil"); s.pB2 = xBud(s.B, "pip"); s.mC = xBud(s.C, "momo"); s.p6 = chip(s.C, "📚 MORE IN PRIMARY 6", "#3a86ff", {fs: 46});
+  s.run = t => { const a = (w, f) => xW("try", w, f), t0 = SC.try.t0, sP = xSeg("tryP"), sM = xSeg("tryM"), tB = sP ? sP.t0 - .1 : 1e9, tC = sM ? sM.t0 - .1 : 1e9;
+    const p = (w, f) => xW("tryP", w, f), m = (w, f) => xW("tryM", w, f), tW = xW("tryB", "warm", .7);
+    xShow(s.bA, 1060, 1000, 380, xGest("basil", "tryB", t, ["surprised", "cheer"], {pre: .2, post: .6}), t, {flip: true}); op(s.bA, ramp(t, t0 + .3, t0 + .6));
+    xShow(s.pB2, 1570, 990, 320, xGest("pip", "tryP", t, "pointing", {post: .6}), t, {flip: true}); xShow(s.mC, 1570, 990, 300, xGest("momo", "tryM", t, "pointing", {post: .6}), t, {flip: true});   /* 17 Dec: beside the cards, clear of the captions */
+    popAt(s.p6, 810, 110, t, xW("try2", "six", .75));
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, t >= tC);
     tf(s.kA, "translate(700 1000) scale(1.0)"); k22KidPose(s.kA, "stand", t); const rub = t > a("rub", .1) ? Math.sin(t * 22) : 0;   /* 12 Dec: both arms bent forward, the hands meet in front of the chest and rub */
     const up = ramp(t, a("rub", .1) - .2, a("rub", .1) + .2); tf(s.kA.K.armN, `translate(10 -300) rotate(${-(58 + 8 * rub) * up})`); tf(s.kA.K.armF, `translate(-6 -300) rotate(${-(50 - 8 * rub) * up})`); op(s.hA, 0);
-    tf(s.heat, `translate(815 760) scale(${.6 * Math.max(0, pop(t, a("warm", .45)))})`); popAt(s.cA, 810, 110, t, t0 + .05);
+    tf(s.heat, `translate(815 760) scale(${.6 * Math.max(0, pop(t, tW))})`); popAt(s.cA, 810, 110, t, t0 + .05);
     const n = Math.min(10, Math.floor(10 * ramp(t, a("ten", .3), tB - .3) + .001)); s.cn.textContent = String(n); s.cs.textContent = n === 1 ? "second" : "seconds"; popAt(s.clk, 1330, 520, t, a("ten", .3) - .1);
-    popAt(s.cB, 810, 110, t, tB + .1); popAt(s.rB[0], 440, 500, t, Math.min(a("friction", .6), a("six", .5))); popAt(s.arB, 810, 500, t, a("heat", .75)); popAt(s.rB[1], 1180, 500, t, a("heat", .75) + .15); popAt(s.fr, 810, 380, t, a("friction", .6) + .2);
-    tf(s.hC, `translate(420 380) scale(${Math.max(0, pop(t, tC + .05))})`); tf(s.hC.childNodes[0], `translate(${10 * Math.sin(t * 22)} 0)`); popAt(s.dC, 1200, 380, t, a("squashing", .9) - .4);
-    popAt(s.rC[0], 420, 760, t, tC + .2); popAt(s.rC[1], 1200, 760, t, a("squashing", .9) - .3); };
+    popAt(s.cB, 810, 110, t, tB + .1); popAt(s.rB[0], 440, 500, t, p("kinetic", .6)); popAt(s.arB, 810, 500, t, p("heat", .85)); popAt(s.rB[1], 1180, 500, t, p("heat", .85) + .15); popAt(s.fr, 810, 380, t, p("friction", .2) + .2);
+    tf(s.hC, `translate(420 380) scale(${Math.max(0, pop(t, tC + .05))})`); tf(s.hC.childNodes[0], `translate(${10 * Math.sin(t * 22)} 0)`); popAt(s.dC, 1100, 380, t, m("space", .2), .85); op(s.dC.childNodes[1], .5 + .15 * Math.sin(t * 7)); op(s.dC.childNodes[2], .8 + .15 * Math.sin(t * 11));
+    popAt(s.rC[0], 420, 740, t, tC + .2); popAt(s.rC[1], 1100, 740, t, m("squashing", .6) - .3); };
   return s; })();
 
 /* ======================================================================================================================

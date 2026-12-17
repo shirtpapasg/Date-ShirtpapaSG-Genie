@@ -26,6 +26,7 @@ function p22Arrow(p, col = "#ffd60a") { const g = el("g", {}, p); el("path", xA(
 S.povDive = (() => { const s = scene("povDive", "#0b0630", "#24124f"), st = xWhole(s);
   s.A = el("g", {}, st); p22Space(s.A); k22Stars(s.A, 200, 41, -700, -900, 3300, 3000); s.cam = el("g", {}, s.A); s.orb = k22Orbits(s.cam, 380, 470, 480, {n: 700, spread: 30});
   op(s.orb.merc, 0); op(s.orb.earthPath, 0); op(s.orb.earth, 0); const q = s.orb.P(150); tf(s.orb.ph, `translate(${q[0]} ${q[1]}) scale(1.6)`);
+  op(s.orb.sun, 0); s.sunK = el("g", {transform: "translate(470 480)"}, s.cam); g19Sun(s.sunK, 30, {spots: 0, prom: 0});   /* 17 Dec v2: the kit Sun (alive), not a flat disc */
   s.B = el("g", {}, st); p22Space(s.B, "#1b0b4a", "#3c1a78"); k22Stars(s.B, 160, 42, -700, -900, 3300, 3000); s.gr = p22Grains(s.B, 26, 5);
   s.vig = p22Vig(s.B, xYou, .5); s.tag = p22Tag(st);
   s.run = t => { const t0 = SC.povDive.t0, D = SC.povDive.t1 - t0, u = (t - t0) / D; xVis(s.A, u < .55); xVis(s.B, u >= .55);
@@ -99,8 +100,10 @@ S.povOrbit = (() => { const s = scene("povOrbit", "#060a24", "#1b2a5c"), st = xW
    of real time, a timer "1.4 s" and "about 49 km" (SingStat: the main island is about 49 km east to west; 49 / 35 = 1.4). */
 S.povApproach = (() => { const s = scene("povApproach", "#03071e", "#14213d"), st = xWhole(s), M = GEO22.SG;
   s.A = el("g", {}, st); p22Space(s.A, "#03071e", "#14213d"); k22Stars(s.A, 200, 71, -700, -900, 3300, 3000); s.limb = el("g", {}, s.A);
-  el("circle", {r: 3040, fill: "#8ecae6", opacity: .45, filter: "url(#blur)"}, s.limb); el("circle", {r: 3000, fill: xGrad([[0, "#90e0ef"], [.04, "#0096c7"], [.2, "#023e8a"]], "radialGradient", {cx: .5, cy: 0, r: 1})}, s.limb);
-  seed = 72; for (let i = 0; i < 18; i++) { const a = -Math.PI / 2 + (rnd() - .5) * .9, r = 2860 - rnd() * 300; el("ellipse", {cx: Math.cos(a) * r, cy: Math.sin(a) * r, rx: 120 + rnd() * 200, ry: 26 + rnd() * 30, fill: "#fff", opacity: .55, transform: `rotate(${a * 180 / Math.PI + 90} ${Math.cos(a) * r} ${Math.sin(a) * r})`}, s.limb); }
+  el("circle", {r: 3040, fill: "#8ecae6", opacity: .3, filter: "url(#blur)"}, s.limb); el("circle", {r: 3000, fill: xGrad([[0, "#4d7fb8"], [.035, "#1d3f73"], [.2, "#0a1a38"]], "radialGradient", {cx: .5, cy: 0, r: 1})}, s.limb);   /* 17 Dec: the NIGHT side (the Geminids hit the side away from the Sun) */
+  seed = 72; for (let i = 0; i < 18; i++) { const a = -Math.PI / 2 + (rnd() - .5) * .9, r = 2860 - rnd() * 300; el("ellipse", {cx: Math.cos(a) * r, cy: Math.sin(a) * r, rx: 120 + rnd() * 200, ry: 26 + rnd() * 30, fill: "#c9d6ea", opacity: .2, transform: `rotate(${a * 180 / Math.PI + 90} ${Math.cos(a) * r} ${Math.sin(a) * r})`}, s.limb); }
+  seed = 74; for (let i = 0; i < 26; i++) { const a0 = -Math.PI / 2 + (rnd() - .5) * .85, r0 = 2985 - rnd() * 280, n = 3 + Math.floor(rnd() * 6);   /* city lights, in clusters */
+    for (let j = 0; j < n; j++) { const a = a0 + (rnd() - .5) * .012, r = r0 - rnd() * 22; el("circle", {cx: Math.cos(a) * r, cy: Math.sin(a) * r, r: 2 + rnd() * 3.5, fill: rnd() < .7 ? "#ffd166" : "#ffb703", opacity: .5 + rnd() * .45}, s.limb); } }
   s.air = el("circle", {r: 3060, fill: "none", stroke: "#a9def9", "stroke-width": 40, opacity: .55}, s.limb);
   s.lines = []; seed = 73; for (let i = 0; i < 24; i++) s.lines.push({e: el("path", {d: "M0 0 L0 -120", stroke: "#e0fbfc", "stroke-width": 4, opacity: .5, "stroke-linecap": "round"}, s.A), x: -100 + rnd() * 1820, p: rnd()});
   s.vA = p22Vig(s.A, xYou, .45); s.card = p22Card(st, "35 km a second · 22 miles a second"); s.lbA = g19Label(s.A, "the top of our air", INK, 36, "#a9def9");
