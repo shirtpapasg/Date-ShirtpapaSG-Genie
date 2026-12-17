@@ -9,3 +9,6 @@
 - Title fix: the garbled "DR SHO..TIX" (12.29-12.94 s) is erased with an arm-free background plate and redrawn as "DR SHORTCUT" in Fredoka 700, in front of him (`fix_title.py`).
 - Audio: ElevenLabs Music v2.5 (2 versions, used 7cb9d5c9) and Eleven v4 voices (Pixie, Daisy, Benji for the kids; Vlad for Dr Shortcut), about 6.5 credits.
 - Output 1920x1080, 24 fps, 18.0 s, -16.1 LUFS, peak -1.8 dB, no frozen stretches.
+
+## Intro v3 (17 Dec 2026)
+- Teacher: steady fun, fast music from 3 s with no stops or ducking, ending just before the "The One App!" shout. Used track d75abd74 (steady level), stretched 7% (10.8 s to 11.6 s) so its own ending lands at 14.6 s; B opening 0-3 s; no new credits. -16.0 LUFS, peak -2.9 dB.
