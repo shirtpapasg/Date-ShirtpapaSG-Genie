@@ -78,8 +78,10 @@ S.answer = (() => { const s = scene("answer", NIGHT1, NIGHT2), st = xWhole(s);
   s.sun = el("g", {}, s.B); g19Sun(s.sun, 250);
   s.rSun = xRows(s.B, "the Sun", "a star", INK, "#e85d04"); s.ball = g19Label(s.B, "a giant, hot, glowing ball", "#e85d04", 42); s.far = g19Label(s.B, "⭐ each star: a sun, very far away", "#3a0ca3", 42);
   s.cmp = xCard(s.B, "SIZES TO SCALE", "#e85d04", 820, 360); { const c = xClip(s.cmp, ["rect", {x: -406, y: -82, width: 812, height: 238, rx: 26}]);
-    el("rect", {x: -410, y: -90, width: 820, height: 250, fill: "#03071e"}, c); el("circle", {cx: -1300, cy: 40, r: 1160, fill: xGrad([[0, "#ffd166", .5], [.93, "#ffb703", .35], [1, "#ff9f1c", 0]], "radialGradient", {cx: .5, cy: .5, r: .5})}, c);
+    el("rect", {x: -410, y: -90, width: 820, height: 250, fill: "#03071e"}, c); s.cmpG = el("circle", {cx: -1300, cy: 40, r: 1160, fill: xGrad([[0, "#ffd166", .5], [.93, "#ffb703", .35], [1, "#ff9f1c", 0]], "radialGradient", {cx: .5, cy: .5, r: .5})}, c);
     el("circle", {cx: -1300, cy: 40, r: 1090, fill: xGrad([[0, "#fffbe0"], [.85, "#ffd166"], [.97, "#f8961e"], [1, "#e85d04"]], "radialGradient", {cx: .5, cy: .5, r: .5})}, c);   /* the Sun's edge: 109 Earths wide */
+    s.cmpP = [-6, 0, 5].map(a => { const r = a * Math.PI / 180, g = el("g", {transform: `translate(${(-1300 + 1088 * Math.cos(r)).toFixed(1)} ${(40 + 1088 * Math.sin(r)).toFixed(1)}) rotate(${a})`}, c);
+      el("path", {d: "M0 -16 Q30 -4 0 12", fill: "none", stroke: "#ff9f1c", "stroke-width": 6, "stroke-linecap": "round"}, g); return g; });   /* 17 Dec: the Sun's edge is alive: glow and small prominences flicker */
     s.cmpE = el("g", {transform: "translate(230 40)"}, c); el("circle", {r: 10, fill: "#4361ee", stroke: "#bde0fe", "stroke-width": 2}, s.cmpE);
     xT(c, -260, 140, "the Sun's edge", 34, "#fff"); xT(c, 230, 110, "Earth", 34, "#bde0fe"); el("path", {d: "M230 82 V58", stroke: "#bde0fe", "stroke-width": 4}, c); }
   s.mB = xBud(s.B, "momo"); s.pB = xBud(s.B, "pip");
@@ -96,7 +98,7 @@ S.answer = (() => { const s = scene("answer", NIGHT1, NIGHT2), st = xWhole(s);
     tf(s.fieldB, `translate(810 480) scale(${lerp(1.6, 1, kz)}) translate(-810 -480)`); popAt(s.rSun, lerp(1150, 300, kz), lerp(330, 760, kz), t, m("star", .4));
     popAt(s.ball, 560, 810, t, m("giant", .45)); op(s.ball, ramp(t, m("giant", .45) - .05, m("giant", .45) + .1) * (1 - ramp(t, p("far", .5) - .2, p("far", .5) + .2)));
     popAt(s.far, 1000, 150, t, p("far", .5) + .2);
-    popAt(s.cmp, 1000, 420, t, p("each", .7) - .1); tf(s.cmpE, `translate(230 ${(40 + 3 * Math.sin(t * 2)).toFixed(1)})`);
+    popAt(s.cmp, 1000, 420, t, p("each", .7) - .1); tf(s.cmpE, `translate(230 ${(40 + 3 * Math.sin(t * 2)).toFixed(1)})`); op(s.cmpG, .75 + .25 * Math.sin(t * 3)); s.cmpP.forEach((g, i) => op(g, .45 + .45 * Math.sin(t * (2.3 + i * .7) + i * 2)));
     xShow(s.mB, 1260, 1000, 380, sm && xIn(t, sm.t0, sm.t1 + .6) ? xGest("momo", "momoA", t, ["thinking", "cheer"], {post: .6}) : "sit", t);
     xShow(s.pB, 1560, 1000, 380, sp && xIn(t, sp.t0, sp.t1 + .6) ? xGest("pip", "pipA", t, ["pointing", "surprised"], {post: .6}) : "sit", t, {flip: true});
     op(s.mB, ramp(t, tB, tB + .3)); op(s.pB, ramp(t, tB + .2, tB + .5));

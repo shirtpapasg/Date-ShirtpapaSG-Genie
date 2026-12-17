@@ -41,7 +41,11 @@ S.povDive = (() => { const s = scene("povDive", "#0b0630", "#24124f"), st = xWho
    one row of names: the Sun, Mercury's path, Earth's path, Phaethon's path; card "ONCE ROUND THE SUN: ABOUT 1½ YEARS"; on "spread" the
    crumbs fill in all along Phaethon's path -> on "crumbs" the camera moves in on the ribbon. */
 S.povTrail = (() => { const s = scene("povTrail", "#0b0630", "#24124f"), st = xWhole(s);
-  s.A = el("g", {}, st); p22Space(s.A); k22Stars(s.A, 220, 51, -700, -900, 3300, 3000); s.gA = p22Grains(s.A, 30, 7); s.vA = p22Vig(s.A, xYou, .45);
+  s.A = el("g", {}, st); p22Space(s.A);
+  { const mw = el("g", {transform: "translate(810 480) rotate(-24)"}, s.A), G = xGrad([[0, "#e4dcf5", .35], [.55, "#c9bfe6", .14], [1, "#c9bfe6", 0]], "radialGradient", {cx: .5, cy: .5, r: .5}); seed = 58;   /* 17 Dec: the Milky Way behind the river */
+    for (let i = 0; i < 7; i++) el("ellipse", {cx: (i - 3) * 420 + (rnd() - .5) * 160, cy: (rnd() - .5) * 120, rx: 380 + rnd() * 260, ry: 120 + rnd() * 90, fill: G, opacity: .7}, mw);
+    for (let i = 0; i < 260; i++) el("circle", {cx: ((rnd() - .5) * 3200).toFixed(1), cy: ((rnd() + rnd() + rnd() - 1.5) * 150).toFixed(1), r: (.6 + rnd() * 1.3).toFixed(2), fill: "#fff", opacity: (.25 + .5 * rnd()).toFixed(2)}, mw); }
+  k22Stars(s.A, 220, 51, -700, -900, 3300, 3000); s.gA = p22Grains(s.A, 60, 7); s.vA = p22Vig(s.A, xYou, .45);
   s.B = el("g", {}, st); p22Space(s.B, "#120a33", "#3a2a6e"); k22Stars(s.B, 160, 52, -700, -900, 3300, 3000);
   s.rock = el("g", {}, s.B); k22Rock(s.rock, 420, 9); s.chunk = el("g", {}, s.B); k22Grain(s.chunk, 46, 21); s.dustB = el("g", {}, s.B); seed = 33;
   for (let i = 0; i < 40; i++) { const e = el("circle", {r: 3 + rnd() * 6, fill: "#bdb7cf", opacity: .7}, s.dustB); e.a = rnd() * 6.28; e.v = .3 + rnd(); }
