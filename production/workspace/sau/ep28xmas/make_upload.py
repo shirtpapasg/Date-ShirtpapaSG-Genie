@@ -75,7 +75,7 @@ OK = ("Teacher (17 Dec 2026, relayed by the coordinator): rewritten as a Socrati
       "EP24's Think-about-it and asks a new one (the atoms inside the Sun). Replaces the earlier private uploads of these ids "
       "(sau_uploaded.json). Not uploaded here: the coordinator uploads.")
 WATCH = " Watch the full episode: " + TITLE.replace(" | ", " (") + ")"
-AT = {"sau-ep28x": "2026-12-22T00:00:00Z", "sau-ep28x-s1": "2026-12-22T04:00:00Z", "sau-ep28x-s2": "2026-12-22T08:00:00Z"}
+AT = {"sau-ep28x": "2026-12-22T10:00:00Z", "sau-ep28x-s1": "2026-12-22T12:00:00Z", "sau-ep28x-s2": "2026-12-22T14:00:00Z"}   # 6 pm SGT, Shorts 8 and 10 pm (the release times now set)
 V = [{"id": "sau-ep28x", "hold": True, "made_for_kids": True, "at": AT["sau-ep28x"], "file": f"{OUT}/ep28x.mp4", "thumb": f"{H}/thumb_ep28x.jpg", "captions": f"{H}/ep28x.srt",
       "playlist": "TheOneApp, Explored", "title": TITLE, "desc": desc, "tags": TAGS, "_ok": OK},
      {"id": "sau-ep28x-s1", "hold": True, "made_for_kids": True, "at": AT["sau-ep28x-s1"], "file": f"{OUT}/short1.mp4", "thumb": f"{H}/thumb_short1.jpg", "captions": f"{H}/short1.srt",
@@ -104,7 +104,7 @@ json.dump({"len": f"{int(tl['END']) // 60}:{int(tl['END']) % 60:02d}", "moments"
 print("app moments:", len(mom))
 for v in V:
     assert len(v['title']) <= 100 and len(v['desc'].encode()) < 5000 and '<' not in v['desc'] and '>' not in v['desc'], v['id']
-    assert v['hold'] is True and re.fullmatch(r"2026-12-22T0[048]:00:00Z", v['at']) and v['made_for_kids'], v['id']
+    assert v['hold'] is True and re.fullmatch(r"2026-12-22T1[024]:00:00Z", v['at']) and v['made_for_kids'], v['id']
     assert v['playlist'] == ("TheOneApp, Explored" if v['id'] == 'sau-ep28x' else "TheOneApp Shorts"), v['id']
     assert 'EP28' not in json.dumps(v), v['id']
 json.dump(V, open(f'{H}/upload_ep28x.json', 'w'), indent=1, ensure_ascii=False); print("\n".join(ch)); print(len(desc.encode()), 'bytes (limit 5000)')
