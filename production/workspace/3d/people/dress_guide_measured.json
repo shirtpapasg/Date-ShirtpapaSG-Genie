@@ -1,0 +1,54 @@
+{
+ "egg_farmer": {
+  "boot_top_share": 0.1529808773903262,
+  "boot_rgb": [
+   92,
+   120,
+   72
+  ],
+  "hat_rgb": [
+   206,
+   166,
+   102
+  ],
+  "hat_width_share": 0.37570303712035996,
+  "hat_bottom_share": 0.8616422947131609
+ },
+ "farmer": {
+  "boot_top_share": 0.15269804822043628,
+  "boot_rgb": [
+   61,
+   61,
+   59
+  ],
+  "hat_rgb": [
+   149,
+   61,
+   59
+  ],
+  "hat_width_share": 0.19517795637198623,
+  "hat_bottom_share": 0.8817451205510907
+ },
+ "ranger": {
+  "boot_top_share": 0.11010215664018161,
+  "boot_rgb": [
+   94,
+   76,
+   58
+  ],
+  "belt_centre_share": 0.4557321225879682,
+  "belt_width_share": 0.026106696935300794,
+  "belt_rgb": [
+   105,
+   73,
+   49
+  ],
+  "hat_rgb": [
+   89,
+   114,
+   81
+  ],
+  "hat_width_share": 0.20658342792281498,
+  "hat_bottom_share": 0.8660612939841089
+ }
+}

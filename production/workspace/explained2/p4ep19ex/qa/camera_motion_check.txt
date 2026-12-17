@@ -1,0 +1,5 @@
+/dev/shm/p4ep19ex/p4ep19_ex.mp4: 1150 frames at 4 fps; 65 shots (cuts found in the picture)
+moving shots (camera travel > 24 px on 3+ frames in a row): 1 (allowed: 2)
+    60.50 -   65.00  travel up to    125 px
+still shots: 64; the largest travel in a still shot: 33 px (single frames: shakes, animation)
+RESULT: PASS

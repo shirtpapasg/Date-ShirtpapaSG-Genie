@@ -1,0 +1,819 @@
+{
+ "EP1": {
+  "title": "EP1 · Ever-Young · The Last Herd",
+  "uncle_lim": false,
+  "cast": [
+   {
+    "who": "Mdm Salmah, the island elder",
+    "purpose": "She keeps last year's herd record, which Pip's count is checked against.",
+    "line": "Here is last year's herd record. Count the deer against it."
+   },
+   {
+    "who": "Pak Hassan, the ferry boatman",
+    "purpose": "He speaks for the 60 families, doubts the buddies, and cheers at the end.",
+    "line": "No fawns, no visitors. No visitors, and our families leave the island."
+   },
+   {
+    "who": "Aini, a village girl",
+    "purpose": "She is the small one who sees the fawn in danger first.",
+    "line": "A fawn is alone on the wrong side of the light."
+   }
+  ],
+  "lines": {
+   "Heart": "Buddies, bring the herd together and get the fawn home before the full moon, two nights away.",
+   "Basil_wrong": "The deer look healthy, so the herd is fine. I will leave the lamps alone.",
+   "Momo": "Why does this fawn's ear marking match only one doe?",
+   "Pip": "Living things reproduce to ensure the continuity of their kind. The young inherit characteristics from their parents.",
+   "Basil_right": "I was wrong. A herd needs young. I will carry the fawn across the stream.",
+   "Dr Shortcut": "A lucky guess by three pets!"
+  }
+ },
+ "EP2": {
+  "title": "EP2 · Myth-Maker · The Whispering Hall",
+  "uncle_lim": false,
+  "cast": [
+   {
+    "who": "Mr Fernandez, the inspector",
+    "purpose": "He alone decides at 8 a.m. whether the centre stays open.",
+    "line": "If this exhibit is wrong at eight, I close the centre."
+   },
+   {
+    "who": "Ms Devi, the centre's night guide",
+    "purpose": "She holds the centre's own model, which the buddies need to check each panel.",
+    "line": "Use the centre's own model. Its parts fit in one order only."
+   },
+   {
+    "who": "Cikgu Rahim, the visiting teacher",
+    "purpose": "He leads the 120 pupils Dr Shortcut wanted as his audience.",
+    "line": "Class, follow the mynahs. They have the correct line now."
+   }
+  ],
+  "lines": {
+   "Heart": "Buddies, fix the exhibit and free the mynahs before the inspector arrives at 8 a.m.",
+   "Basil_wrong": "The birds say the baby grows in the stomach. I will order the panels that way.",
+   "Momo": "The birds only repeat. So what did they hear all night?",
+   "Pip": "Fertilisation occurs when one sperm fuses with one egg. The fertilised egg develops in the womb.",
+   "Basil_right": "I was wrong to trust the whispers. I will climb up to the skylight catch.",
+   "Dr Shortcut": "Those pets ruined a perfectly quick exhibit!"
+  }
+ },
+ "EP3": {
+  "title": "EP3 · Buzzkill · The Silent Orchard",
+  "uncle_lim": false,
+  "cast": [
+   {
+    "who": "Farmer Ravi, the orchard head",
+    "purpose": "He speaks for the 30 families whose year depends on the fruit.",
+    "line": "Three more days of flowers. No fruit, and we sell our land."
+   },
+   {
+    "who": "Nenek Aminah, a grandmother",
+    "purpose": "She walks the children to school, so she shows the danger on the path.",
+    "line": "The children cannot use the school path. The swarm guards it."
+   },
+   {
+    "who": "Siti, a schoolgirl",
+    "purpose": "She holds the brushes the buddies need for hand pollination.",
+    "line": "Take our school paintbrushes. Use them on the flowers."
+   }
+  ],
+  "lines": {
+   "Heart": "Buddies, the flowers last three more days. Get the fruit to set and make the school path safe.",
+   "Basil_wrong": "Pollen is pollen. I will dust it anywhere on the flowers, petals and stalk.",
+   "Momo": "Why did the queen come here? Where do these cart wheels lead?",
+   "Pip": "Pollination is the transfer of pollen from the anther to the stigma.",
+   "Basil_right": "I was wrong. Anther to stigma only. Now I will carry the fruit bait before the swarm.",
+   "Dr Shortcut": "Those pets cost me my short cut!"
+  }
+ },
+ "EP4": {
+  "title": "EP4 · Quick-Pick · The Durian Vampire",
+  "uncle_lim": false,
+  "cast": [
+   {
+    "who": "Farmer Goh, the first durian farmer",
+    "purpose": "He makes the accusation that puts the two families close to a fight.",
+    "line": "My flowers are gone. You picked them in the night, Ismail."
+   },
+   {
+    "who": "Farmer Ismail, his neighbour",
+    "purpose": "He states the one-night deadline and patrols the boundary.",
+    "line": "Tonight is the last night of flowering. I guard my trees."
+   },
+   {
+    "who": "Nurul, Ismail's daughter",
+    "purpose": "She is the one who sees the bat pups in danger.",
+    "line": "The bat pups in the nets will not last until morning."
+   }
+  ],
+  "lines": {
+   "Heart": "Buddies, tonight is the last night of flowering. Save both farms and free the pups before dawn.",
+   "Basil_wrong": "Dropped petals prove something picked the flowers. I will hang more nets.",
+   "Momo": "If the flowers were picked, why is a small green part still on the stalk?",
+   "Pip": "Pollination is not fertilisation. After fertilisation the petals drop off and the ovary becomes the fruit.",
+   "Basil_right": "I was wrong, and I hung those nets. I will climb the tallest tree and undo them.",
+   "Dr Shortcut": "The petals fell. I was right. The pets twisted it!"
+  }
+ },
+ "EP5": {
+  "title": "EP5 · Plop · The Seed Route",
+  "uncle_lim": false,
+  "cast": [
+   {
+    "who": "Penghulu Karim, the village head",
+    "purpose": "He speaks for the 300 people who will be asleep below the river.",
+    "line": "Rain comes tonight. Three hundred people sleep below that bank."
+   },
+   {
+    "who": "Kak Lina, the night watch on the bank",
+    "purpose": "She reports the rising water, so the clock is felt.",
+    "line": "The pool is still rising behind the beast."
+   },
+   {
+    "who": "Mak Yam, the rice store keeper",
+    "purpose": "She doubts the buddies and cheers when the river runs free.",
+    "line": "Three pets cannot move a beast that size."
+   }
+  ],
+  "lines": {
+   "Heart": "Buddies, the monsoon rain arrives tonight. Clear the river before it floods the sleeping village.",
+   "Basil_wrong": "Seeds grow best beside their parent. I will plant this handful right here.",
+   "Momo": "Which of these fruits does Plop like to eat?",
+   "Pip": "Dispersal reduces overcrowding, so young plants do not compete with the parent for light, water and space.",
+   "Basil_right": "I was wrong. Crowded seedlings grow thin. I will lay the fruit trail to the swamp.",
+   "Dr Shortcut": "My road was perfect until those pets led the beast through my camp!"
+  }
+ },
+ "EP6": {
+  "title": "EP6 · Sprout-Blaster · Seed-Sharing Day",
+  "uncle_lim": false,
+  "cast": [
+   {
+    "who": "Mak Cik Rohani, the seed store keeper",
+    "purpose": "She guards every family's seed, so she states what is being lost.",
+    "line": "Every family's seed for next planting is under that creature."
+   },
+   {
+    "who": "Farmer Suresh, a customer",
+    "purpose": "He ordered a Turbo Germinator, doubts Pip's cupboard, then cancels.",
+    "line": "A dark cupboard? The tank promises sprouts at once."
+   },
+   {
+    "who": "Mei, a kampong girl",
+    "purpose": "She stands by the tank and reads the gauge, so the deadline is heard.",
+    "line": "The needle is climbing. It will burst at noon."
+   }
+  ],
+  "lines": {
+   "Heart": "Buddies, the tank will burst at noon beside the crowd. Cool it and save the seed sacks.",
+   "Basil_wrong": "Seeds need light to sprout. I will shine bright lamps on them.",
+   "Momo": "Is the creature angry, or is it shivering?",
+   "Pip": "Seeds need water, air and warmth to germinate. They do not need light.",
+   "Basil_right": "I was wrong. The lamps only made them hotter. I will go and turn the hot valve.",
+   "Dr Shortcut": "My machine worked until they touched it!"
+  }
+ },
+ "EP7": {
+  "title": "EP7 · Fast-Forward · Greenhouse Heatwave",
+  "uncle_lim": false,
+  "cast": [
+   {
+    "who": "Mr Tan, the head gardener",
+    "purpose": "He is responsible for the 500 visitors under the glass roof.",
+    "line": "Five hundred visitors walk in under that glass at dawn."
+   },
+   {
+    "who": "Mdm Lakshmi, an orchid grower",
+    "purpose": "She speaks for the 40 growers whose year of work is inside.",
+    "line": "My year's flowers are dropping, and not one fruit has formed."
+   },
+   {
+    "who": "Dr Noraini, the show judge",
+    "purpose": "She is the one Dr Shortcut shows off to, and she gives the ribbon.",
+    "line": "No fruit from a skipped stage. The ribbon goes to the saved flowers."
+   }
+  ],
+  "lines": {
+   "Heart": "Buddies, the doors open at dawn. Stop the creature before the glass roof breaks.",
+   "Basil_wrong": "Turn the lamps up. Then the plants can skip straight to the fruit.",
+   "Momo": "Who set these lamps to stay on? Where is the timer?",
+   "Pip": "A flowering plant's stages come in a fixed order: pollination, fertilisation, seed dispersal, germination.",
+   "Basil_right": "I was wrong. No stage can be skipped. I will climb the frame and open the vents.",
+   "Dr Shortcut": "My lamps were ready for the show. Those pets switched off my stand!"
+  }
+ },
+ "EP8": {
+  "title": "EP8 · Over-Grow · The Vine",
+  "uncle_lim": true,
+  "cast": [
+   {
+    "who": "Uncle Lim, who cycles round the park every morning",
+    "purpose": "His daily ride lets him say exactly how far the vine moved overnight.",
+    "line": "Yesterday it stopped at this bench. Today, three metres more lah."
+   },
+   {
+    "who": "Ms Priya, the park ranger",
+    "purpose": "She states the deadline and later orders Dr Shortcut to trim the vine.",
+    "line": "By the weekend it reaches the nesting trees. The chicks cannot fly."
+   },
+   {
+    "who": "Kak Zainab, a kampong mother",
+    "purpose": "She protects the small children who play along the fence.",
+    "line": "Children, come away from the fence. The tendrils grab what moves."
+   }
+  ],
+  "lines": {
+   "Heart": "Buddies, the vine reaches the nesting trees and the kampong houses by the weekend. Stop it.",
+   "Basil_wrong": "More plants together always help each other. I will water and feed everything.",
+   "Momo": "All these tendrils run one way. Do they come from a single root?",
+   "Pip": "A new plant in a place competes with the plants already there for light, water and space.",
+   "Basil_right": "I was wrong. Feeding helped the vine. I will hold the pod head still.",
+   "Dr Shortcut": "I filled every bare patch in a day. Those pets ruined it!"
+  }
+ },
+ "EP9": {
+  "title": "EP9 · Thermo-Tom · Seed Bank Thaw",
+  "uncle_lim": false,
+  "cast": [
+   {
+    "who": "Ms Kartini, the seed bank keeper",
+    "purpose": "She knows what the trays hold and how much ice is left.",
+    "line": "Next month's planting comes from these trays. One hour of ice is left."
+   },
+   {
+    "who": "Pak Wayan, a farmer",
+    "purpose": "He speaks for the farming families who need the seed.",
+    "line": "If these seeds spoil, we have nothing to plant."
+   },
+   {
+    "who": "Mr Kumar, the seed bank guard",
+    "purpose": "He takes Dr Shortcut's key card in front of the staff.",
+    "line": "Your key card, Dr Shortcut. You propped that door open."
+   }
+  ],
+  "lines": {
+   "Heart": "Buddies, about one hour of ice is left. Keep the seeds cold and lead Tom out.",
+   "Basil_wrong": "The temperature climbs all the time, so the seeds are lost. Carry them into the sun.",
+   "Momo": "Tom is not attacking. What is he looking for in here?",
+   "Pip": "Ice melts at 0 °C. While ice is melting, the temperature stays the same.",
+   "Basil_right": "I was wrong. It stays at 0 °C while there is ice. I will carry the warm stones.",
+   "Dr Shortcut": "They locked me in!"
+  }
+ },
+ "EP10": {
+  "title": "EP10 · Mister Mist · Fog Farm",
+  "uncle_lim": false,
+  "cast": [
+   {
+    "who": "Farmer Bala, head of the hill families",
+    "purpose": "He states how much water is left for the 40 families.",
+    "line": "The tank holds three days of water. Forty families drink from it."
+   },
+   {
+    "who": "Nenek Sari, an old farmer",
+    "purpose": "She believes in the white ghost, so the buddies are doubted.",
+    "line": "Do not go up at dawn. The white ghost walks there."
+   },
+   {
+    "who": "Arif, a young goat herd",
+    "purpose": "He shows that the animals are already failing.",
+    "line": "My goats are too weak to stand."
+   }
+  ],
+  "lines": {
+   "Heart": "Buddies, the hill has three days of water. Get the dew plates working before the tank is empty.",
+   "Basil_wrong": "The drops come through the plates from inside. I will add more wrapping.",
+   "Momo": "The ghost goes the same way each dawn. Where does it go?",
+   "Pip": "Water vapour changes into water droplets when it touches a cooler surface. Mist is tiny water droplets.",
+   "Basil_right": "I was wrong. The water comes from the air. I will haul the plates up the hill.",
+   "Dr Shortcut": "Those pets wasted my good plastic!"
+  }
+ },
+ "EP11": {
+  "title": "EP11 · Soggy Sam · After the Flood",
+  "uncle_lim": false,
+  "cast": [
+   {
+    "who": "Mdm Wong, the hall volunteer",
+    "purpose": "She looks after the 80 flooded families and states the deadline.",
+    "line": "Eighty families sleep here. The rain comes back tomorrow night."
+   },
+   {
+    "who": "Encik Yusof, a gardener",
+    "purpose": "He paid for the tarps, defends them, then leads the chase.",
+    "line": "I paid for those tarps. They keep the rain off."
+   },
+   {
+    "who": "Pak Mat, the buffalo's keeper",
+    "purpose": "He knows the buffalo, so he sets Momo on the trail of the calf.",
+    "line": "She will not leave that mud. Something holds her there."
+   }
+  ],
+  "lines": {
+   "Heart": "Buddies, more rain comes tomorrow night. Dry the families' rice and bedding before then.",
+   "Basil_wrong": "Fold the wet sacks into neat piles, out of the wind. They will dry there.",
+   "Momo": "What is the buffalo guarding in that deep mud?",
+   "Pip": "The rate of evaporation is faster with wind, a higher temperature and a larger exposed surface area.",
+   "Basil_right": "I was wrong. Spread them out in the wind and sun. I will drag the tarps away.",
+   "Dr Shortcut": "My tarps kept the rain off. Those pets let the wind in!"
+  }
+ },
+ "EP12": {
+  "title": "EP12 · Cloud-Snatcher · The Sky Bottle",
+  "uncle_lim": false,
+  "cast": [
+   {
+    "who": "Mdm Rosnah, a hill village head",
+    "purpose": "She speaks for the 200 families who are down to two days of water.",
+    "line": "Our wells hold two days of water. Then we leave our animals."
+   },
+   {
+    "who": "Danish, a hill village boy",
+    "purpose": "He watches the last pools, so the tadpoles' danger is heard.",
+    "line": "The tadpoles' pool is nearly dry. Two days, no more."
+   },
+   {
+    "who": "Mr Chua, the water board officer",
+    "purpose": "He is the one Dr Shortcut boasts to, and he cancels the contract.",
+    "line": "The reservoir is falling under your dome. Your contract is cancelled."
+   }
+  ],
+  "lines": {
+   "Heart": "Buddies, the hill villages have two days of water. Bring the rain back to the hills.",
+   "Basil_wrong": "Water only moves when it rains. We must wait for rain.",
+   "Momo": "Why does the dragon appear only where the glass is cool?",
+   "Pip": "Water evaporates, the water vapour condenses to form clouds, and water falls as rain.",
+   "Basil_right": "I was wrong, and I fear that dragon. I will still climb up and open the panels.",
+   "Dr Shortcut": "I will stop those three before they reach my next project!"
+  }
+ },
+ "EP13": {
+  "title": "EP13 · Litterbug Lou · Litter Tide",
+  "uncle_lim": false,
+  "cast": [
+   {
+    "who": "Mr Rajan, the reservoir officer",
+    "purpose": "He knows the intake and states what happens at dawn.",
+    "line": "The intake blocks by dawn. Then twenty thousand taps run dry."
+   },
+   {
+    "who": "Nurse Halimah, from the town clinic",
+    "purpose": "She shows what dirty or missing water means for people.",
+    "line": "The clinic cannot work without clean water."
+   },
+   {
+    "who": "Ms Farah, a reporter",
+    "purpose": "She is the press Dr Shortcut called, and she puts the defeat to him.",
+    "line": "Dr Shortcut, whose drone dropped these bags at your feet?"
+   }
+  ],
+  "lines": {
+   "Heart": "Buddies, litter will block the water intake by dawn. Clear it and free the lizard.",
+   "Basil_wrong": "A little litter makes no difference. I will scoop out only the big pieces.",
+   "Momo": "New litter comes every night. Where does that drone fly back to?",
+   "Pip": "Water pollution harms living things. Clean water is limited and must be saved.",
+   "Basil_right": "I was wrong. A little adds up every night. I will swim out to the lizard.",
+   "Dr Shortcut": "Dumping was quicker. Those pets turned my own drone on me!"
+  }
+ },
+ "EP14": {
+  "title": "EP14 · Patch · Wilt (part 1)",
+  "uncle_lim": false,
+  "cast": [
+   {
+    "who": "Mr Osman, the garden warden",
+    "purpose": "He is responsible for the path and later bans Dr Shortcut.",
+    "line": "Ninety schoolchildren walk this path tomorrow. Branches are already falling."
+   },
+   {
+    "who": "Mak Jah, a spice picker",
+    "purpose": "She speaks for the 30 families who live on the old trees.",
+    "line": "The oldest tree has a day or two left. It shades us all."
+   },
+   {
+    "who": "Ah Seng, a gardener",
+    "purpose": "He believed Dr Shortcut's promise, so his doubt opens the question.",
+    "line": "The doctor said the grub mends trees. Why are they wilting?"
+   }
+  ],
+  "lines": {
+   "Heart": "Buddies, the oldest tree has a day or two. Save the trees before tomorrow's school walk.",
+   "Basil_wrong": "Plants take in water through their leaves. I will spray water on the leaves.",
+   "Momo": "Why do they wilt from the top? What are these holes in the trunk?",
+   "Pip": "Roots take in water. It moves up the water-carrying tubes to all parts of the plant.",
+   "Basil_right": "I was wrong. Water comes up from the roots. I will lift Patch out.",
+   "Dr Shortcut": "The grub was fine until the pets moved it!"
+  }
+ },
+ "EP15": {
+  "title": "EP15 · Patch · Starve (part 2)",
+  "uncle_lim": false,
+  "cast": [
+   {
+    "who": "Mr Osman, the garden warden",
+    "purpose": "He measures the lean and states the deadline.",
+    "line": "The tree leans further each hour. The market sets up under it tomorrow."
+   },
+   {
+    "who": "Mdm Leela, a market stallholder",
+    "purpose": "She trusts the green leaves, so she doubts the buddies.",
+    "line": "The leaves are green. Surely the tree is healthy."
+   },
+   {
+    "who": "Kai, a young visitor with a camera",
+    "purpose": "His photograph is what makes the defeat public.",
+    "line": "I have the photograph. It goes to the newspaper."
+   }
+  ],
+  "lines": {
+   "Heart": "Buddies, the market opens under the leaning tree tomorrow morning. Make the tree safe.",
+   "Basil_wrong": "Food and water travel in the same tube. More watering will feed the roots.",
+   "Momo": "Why does Patch stay on this one trunk? What keeps it here?",
+   "Pip": "Food made in the leaves moves to the other parts, up and down, in the food-carrying tubes.",
+   "Basil_right": "I was wrong. There are two sets of tubes. I will prop the trunk.",
+   "Dr Shortcut": "Next time I will deal with them myself!"
+  }
+ },
+ "EP16": {
+  "title": "EP16 · Smog-Hog · Haze Day",
+  "uncle_lim": false,
+  "cast": [
+   {
+    "who": "Mrs Pereira, the school nurse",
+    "purpose": "She cares for the three children with asthma in her tent.",
+    "line": "Three children in my tent are struggling to breathe. Clear this dust."
+   },
+   {
+    "who": "Mr Lee, a parent",
+    "purpose": "He spent his money on Pure-O cans and later leads the chase.",
+    "line": "I bought five Pure-O cans. My son still coughs."
+   },
+   {
+    "who": "Mr Hafiz, the sports teacher",
+    "purpose": "He controls the race and says the deadline.",
+    "line": "The big race is at 3 p.m. I cannot start it in this haze."
+   }
+  ],
+  "lines": {
+   "Heart": "Buddies, the big race is at 3 p.m. Clear the dust so the children can breathe.",
+   "Basil_wrong": "We breathe in only oxygen. I will breathe from a Pure-O can.",
+   "Momo": "Why does the hog keep rolling on this bare field?",
+   "Pip": "Air is a mixture of gases. It goes in through the nose, down the windpipe, to the lungs.",
+   "Basil_right": "I was wrong. The can did not stop my cough. I will dig the hog a new wallow.",
+   "Dr Shortcut": "My cash box is empty because of those pets!"
+  }
+ },
+ "EP17": {
+  "title": "EP17 · Huff · Breath Panic",
+  "uncle_lim": false,
+  "cast": [
+   {
+    "who": "Mdm Chong, the hall committee chair",
+    "purpose": "She knows the hall has one door and later bans Dr Shortcut.",
+    "line": "Five hundred people and one door. The toad has jammed it."
+   },
+   {
+    "who": "Mr Singh, a grandfather at the front",
+    "purpose": "He is pressed at the door with his grandchild, so the danger has a face.",
+    "line": "Stop pushing. There are small children against the door."
+   },
+   {
+    "who": "Ms Aisyah, the concert conductor",
+    "purpose": "She holds the microphone that Pip needs.",
+    "line": "Take my microphone, Pip. Tell them what you measured."
+   }
+  ],
+  "lines": {
+   "Heart": "Buddies, people are pressed against the one door. Calm the hall now, before anyone is hurt.",
+   "Basil_wrong": "I will hold my breath, so I stop making carbon dioxide.",
+   "Momo": "Why does the toad swell each time people shout?",
+   "Pip": "Exhaled air has less oxygen and more carbon dioxide than inhaled air. It still contains oxygen.",
+   "Basil_right": "I was wrong. I only went dizzy. I will open the high windows.",
+   "Dr Shortcut": "They made me a joke!"
+  }
+ },
+ "EP18": {
+  "title": "EP18 · Gill-Bert · The Draining Pond",
+  "uncle_lim": false,
+  "cast": [
+   {
+    "who": "Mdm Noor, the fish farmer",
+    "purpose": "She owns the stock and the debt, and she cancels Dr Shortcut's job.",
+    "line": "Twenty thousand fish. I borrowed against every one."
+   },
+   {
+    "who": "Jun, a pond worker",
+    "purpose": "He watches the water level and says the time left.",
+    "line": "The water is nearly gone. They have about an hour."
+   },
+   {
+    "who": "Anand, the farm foreman",
+    "purpose": "He commands the twelve workers and holds the buckets.",
+    "line": "Buckets are in the shed. Every worker, take two."
+   }
+  ],
+  "lines": {
+   "Heart": "Buddies, the pond is nearly empty. The fish have about an hour. Get them back under water.",
+   "Basil_wrong": "Fish have lungs like us. I will lift one out to let it breathe.",
+   "Momo": "Where is the water going out? Where is the drain valve?",
+   "Pip": "Fish take in dissolved oxygen through their gills. Humans take in oxygen through their lungs.",
+   "Basil_right": "I was wrong. It gasped in the air. I will carry the fish in buckets.",
+   "Dr Shortcut": "The fish could have walked. Those pets flooded my job!"
+  }
+ },
+ "EP19": {
+  "title": "EP19 · Clot-Bot · The Blocked Loop",
+  "uncle_lim": false,
+  "cast": [
+   {
+    "who": "Nurse Amira, in the ambulance",
+    "purpose": "She is with the sick child and gives the one-hour deadline.",
+    "line": "This child must reach the hospital within the hour."
+   },
+   {
+    "who": "Muthu, a feed lorry driver",
+    "purpose": "He carries the feed for 5,000 animals and is stuck in the jam.",
+    "line": "Five thousand animals have had no feed since yesterday."
+   },
+   {
+    "who": "Mr Bakar, the road chief",
+    "purpose": "He decides which map the island's traffic follows.",
+    "line": "Two loops through one centre. Run the traffic on Pip's map."
+   }
+  ],
+  "lines": {
+   "Heart": "Buddies, an ambulance is stuck on the ring road. The child must reach the hospital within the hour.",
+   "Basil_wrong": "Skip the first loop. I will send the traffic straight across the centre.",
+   "Momo": "The python is not angry. Is something inside it hurting?",
+   "Pip": "The heart pumps blood to the lungs. It returns, and the heart pumps it to the whole body.",
+   "Basil_right": "I was wrong. Both loops are needed. I will direct the traffic round them.",
+   "Dr Shortcut": "The pets blocked the road. Not the snake, and not my short cut!"
+  }
+ },
+ "EP20": {
+  "title": "EP20 · Pump-King · Tree-Hearts",
+  "uncle_lim": true,
+  "cast": [
+   {
+    "who": "Uncle Lim, a coffee shop regular who cycles the avenue daily",
+    "purpose": "His long memory of the avenue shows the lean began after the pumps.",
+    "line": "This tree stood straight before the pumps. Slowly, slowly it leans lah."
+   },
+   {
+    "who": "Mdm Faridah, a coffee shop stallholder",
+    "purpose": "She speaks for the twelve stallholders and the evening crowd.",
+    "line": "Sixty people eat under that tree this evening."
+   },
+   {
+    "who": "Mr Gopal, the drinks stall man",
+    "purpose": "He shows why the cicadas' drone makes the danger worse.",
+    "line": "I cannot hear the trunk creak over this drone."
+   }
+  ],
+  "lines": {
+   "Heart": "Buddies, the tree over the coffee shop may fall by evening. Make it safe before the crowd arrives.",
+   "Basil_wrong": "A plant needs a pump, like our heart. I will turn the pumps up.",
+   "Momo": "Why did the young cicadas leave the soil? What is in their burrows?",
+   "Pip": "A plant has no pump. Water moves up its water-carrying tubes. In humans the heart pumps blood.",
+   "Basil_right": "I was wrong. A plant has no pump. I will pull every pump out.",
+   "Dr Shortcut": "Those pets are a danger to science!"
+  }
+ },
+ "EP21": {
+  "title": "EP21 · Sit-Down Sid · The Glow on Pulau Pintas",
+  "uncle_lim": false,
+  "cast": [
+   {
+    "who": "Pak Salleh, a fisherman",
+    "purpose": "He is loading his boat to flee, so the panic is seen in one family.",
+    "line": "He says the glow is radiation. We leave by boat tonight."
+   },
+   {
+    "who": "Mak Timah, a crab seller",
+    "purpose": "She states what the spray would cost the island.",
+    "line": "If he sprays the mangrove, where will our crabs breed?"
+   },
+   {
+    "who": "Faiz, an island boy",
+    "purpose": "He saw the shadow giant, which gives Momo the lamp clue.",
+    "line": "A giant's shadow crossed our wall, beside the lamp."
+   }
+  ],
+  "lines": {
+   "Heart": "Buddies, he sprays the mangrove at dawn. Cross the island and stop him before then.",
+   "Basil_wrong": "I sprinted. Now I will sit down, and my heart rate will rise even more.",
+   "Momo": "The glow moves and blinks. What is it really? I will go ahead and look.",
+   "Pip": "During exercise the heart rate and the breathing rate both increase. The body systems work together.",
+   "Basil_right": "I was wrong. Sitting lowered it. I will walk beside Sid until he moves.",
+   "Dr Shortcut": "Science is about speed. This is the pets' fault!"
+  }
+ },
+ "EP22": {
+  "title": "EP22 · Near-Miss · Hatchery Blackout",
+  "uncle_lim": false,
+  "cast": [
+   {
+    "who": "Mdm Kamala, the head keeper",
+    "purpose": "She knows the eggs and gives the two-hour deadline.",
+    "line": "The eggs hatch tonight. The chicks have two hours of warmth left."
+   },
+   {
+    "who": "Zul, a night keeper",
+    "purpose": "He fears the eyes in the roof and works under the bare wire.",
+    "line": "Eyes in the roof. I will not reach up there in the dark."
+   },
+   {
+    "who": "Ah Meng, a junior keeper",
+    "purpose": "He answers the alarm bell and confiscates the Gap-Gun.",
+    "line": "The bell rang on a closed circuit. Hand over the Gap-Gun."
+   }
+  ],
+  "lines": {
+   "Heart": "Buddies, the incubators are cold. The chicks have about two hours of warmth left.",
+   "Basil_wrong": "Near enough is good enough. I will push the wire ends closer, without touching.",
+   "Momo": "Whose eyes are those in the roof, and what are they guarding?",
+   "Pip": "A circuit is a complete path for electric current. A gap makes it open, so no current flows.",
+   "Basil_right": "I was wrong. A gap is a gap. I will crawl through the roof space.",
+   "Dr Shortcut": "Near enough always worked before those pets came!"
+  }
+ },
+ "EP23": {
+  "title": "EP23 · Shiny · Port Freeze",
+  "uncle_lim": false,
+  "cast": [
+   {
+    "who": "Rashid, a docker",
+    "purpose": "He works under the hanging load, so the danger on the quay is heard.",
+    "line": "Twenty tonnes hang over us. Keep off the quay."
+   },
+   {
+    "who": "Captain Santos, the ship's captain",
+    "purpose": "He owns the deadline: the ship sails with the tide.",
+    "line": "If I am not unloaded when the tide turns, I sail."
+   },
+   {
+    "who": "Mdm Zhang, the port chief",
+    "purpose": "She watches Pip's test and cancels Dr Shortcut's contract.",
+    "line": "Your chrome parts leave the bulb dark. The contract is cancelled."
+   }
+  ],
+  "lines": {
+   "Heart": "Buddies, the ship must be unloaded before the tide turns. Get the cranes working.",
+   "Basil_wrong": "Shiny things conduct. I will fit the shiniest parts.",
+   "Momo": "The crab took the real contacts. Where does it keep its shiny things?",
+   "Pip": "Metals are electrical conductors. Materials such as plastic are electrical insulators.",
+   "Basil_right": "I was wrong. Shiny is not the same as metal. I will make the trade with the crab.",
+   "Dr Shortcut": "Never mind the parts. That crab has my badge!"
+  }
+ },
+ "EP24": {
+  "title": "EP24 · Scribble · Leaf-Spot",
+  "uncle_lim": false,
+  "cast": [
+   {
+    "who": "Mdm Suriani, the nursery manager",
+    "purpose": "She gives the deadline, has her own drawing corrected, and bins the doodles.",
+    "line": "Nobody can read these drawings. The fans must turn before dark."
+   },
+   {
+    "who": "Thiru, a nursery worker",
+    "purpose": "He tracks the mould, so the clock is felt tray by tray.",
+    "line": "The mould has reached three more trays since morning."
+   },
+   {
+    "who": "Mei Ling, a farmer waiting for seedlings",
+    "purpose": "She speaks for the farms that depend on the nursery.",
+    "line": "Forty thousand seedlings. That is every farm's planting this season."
+   }
+  ],
+  "lines": {
+   "Heart": "Buddies, one more damp night kills the seedlings. Rewire the fans before dark.",
+   "Basil_wrong": "The doodle looks like the real parts. I will wire the fans by copying it.",
+   "Momo": "Is there one proper diagram left under all this slime?",
+   "Pip": "A circuit diagram uses symbols to show how the parts of a circuit are connected.",
+   "Basil_right": "I was wrong. The fans spin the wrong way. I will wire them from Pip's symbols.",
+   "Dr Shortcut": "Proper diagrams take too long. Those pets cost me my sign!"
+  }
+ },
+ "EP25": {
+  "title": "EP25 · Stack-Attack · Mega-Beam",
+  "uncle_lim": false,
+  "cast": [
+   {
+    "who": "Mr Iskandar, the head turtle guide",
+    "purpose": "He knows the hatchlings and speaks for the 15 guides.",
+    "line": "The hatchlings are crawling to the beam, away from the sea."
+   },
+   {
+    "who": "Mrs Nair, a mother on the beach",
+    "purpose": "She keeps the children back, so the tower's danger is heard.",
+    "line": "That tower is hot. Children, move back from it."
+   },
+   {
+    "who": "Ms Yeo, a television reporter",
+    "purpose": "She is the press Dr Shortcut called, and she reports the defeat.",
+    "line": "Dr Shortcut, your beam did nothing. Two batteries lit theirs."
+   }
+  ],
+  "lines": {
+   "Heart": "Buddies, the battery tower will fail by midnight. Cool it and turn the hatchlings to the sea.",
+   "Basil_wrong": "More batteries, any way round. I will add them to the stack.",
+   "Momo": "The hatchlings follow the brightest light. Which light should that be?",
+   "Pip": "With more batteries in series, the bulb is brighter. The batteries must be arranged the right way round.",
+   "Basil_right": "I was wrong. I will unstack the hot batteries, one by one.",
+   "Dr Shortcut": "Three meddling pets switched off my Mega-Beam!"
+  }
+ },
+ "EP26": {
+  "title": "EP26 · Dimmer · Dim Farm",
+  "uncle_lim": false,
+  "cast": [
+   {
+    "who": "Ms Hui Min, the farm manager",
+    "purpose": "She gives the deadline and says who eats from the farm.",
+    "line": "Three days, or the seedlings fail. Three thousand people eat from here."
+   },
+   {
+    "who": "Devan, a rack worker",
+    "purpose": "He works high on the ladders, so the danger of the chain is heard.",
+    "line": "If one bulb blows, we are ten storeys up in the dark."
+   },
+   {
+    "who": "Mr Aziz, a buyer",
+    "purpose": "He is the one Dr Shortcut shows off to, and he cancels the order.",
+    "line": "One bulb out and your whole sign is dark. Order cancelled."
+   }
+  ],
+  "lines": {
+   "Heart": "Buddies, the seedlings fail within three days. Fix the lights before one bulb blows.",
+   "Basil_wrong": "More bulbs make the chain stronger. I will add them to it.",
+   "Momo": "Something is hiding from the light. Who is in that dark duct?",
+   "Pip": "More bulbs in series are each dimmer, and one failure darkens all. In parallel, the others stay on.",
+   "Basil_right": "I was wrong. They all dimmed. I will swap the wires, row by row.",
+   "Dr Shortcut": "No more gadgets. Next time I go myself!"
+  }
+ },
+ "EP27": {
+  "title": "EP27 · The Lightning Bird · The Big Switch-On (finale, part 1)",
+  "uncle_lim": true,
+  "cast": [
+   {
+    "who": "Uncle Lim, who cycles the town's streets each evening",
+    "purpose": "From his bicycle he saw where the bird was when the lights failed.",
+    "line": "The bird was out fishing when the lights went. I saw lah."
+   },
+   {
+    "who": "Nurse Kavitha, the hospital ward nurse",
+    "purpose": "She guards the incubators and gives the 40-minute deadline.",
+    "line": "The backup battery lasts forty minutes. The babies' incubators are on it."
+   },
+   {
+    "who": "Mr Halim, the pumping station man",
+    "purpose": "He reports the second danger: the water in the low streets.",
+    "line": "The pumps have stopped. Water is rising in the low streets."
+   },
+   {
+    "who": "Mdm Lau, the town councillor",
+    "purpose": "She speaks for the town and takes away Dr Shortcut's licence.",
+    "line": "Dr Shortcut, your licence to wire this town is taken away."
+   }
+  ],
+  "lines": {
+   "Heart": "Buddies, the hospital's backup battery lasts 40 minutes. Bring the town's power back.",
+   "Basil_wrong": "The bird brings the blackouts. I will climb up and shoo her off.",
+   "Momo": "The town went dark while she was away. Where does this cable lead?",
+   "Pip": "A circuit must be a complete path. In series there is one path, so one gap stops everything.",
+   "Basil_right": "I was wrong about the bird. I will remake the branches on the tower.",
+   "Dr Shortcut": "If the town will not take my shortcut, Heart will!"
+  }
+ },
+ "EP28": {
+  "title": "EP28 · The Lightning Bird · Launch Day (finale, part 2)",
+  "uncle_lim": false,
+  "cast": [
+   {
+    "who": "Encik Roslan, the hill ranger",
+    "purpose": "He watches the tower and states what burns if it fails.",
+    "line": "The tower burns out at sunrise. The dry hill is right below it."
+   },
+   {
+    "who": "Xin Yi, a girl in the crowd",
+    "purpose": "She says aloud what GLITCH's racing light means for Heart.",
+    "line": "GLITCH's light is racing. If it stops, Heart is lost."
+   },
+   {
+    "who": "Mdm Lau, the town councillor",
+    "purpose": "She leads the town he invited, and she delivers its verdict.",
+    "line": "You skipped every test, and your button does nothing."
+   }
+  ],
+  "lines": {
+   "Heart": "Buddies, my voice is fading. Steady the heartbeat before the tower burns out at sunrise.",
+   "Basil_wrong": "More power will wake Heart faster. I will help push the big lever.",
+   "Momo": "What is each part for, and which one did he skip?",
+   "Pip": "A system has parts that work together. If one part does not work, the whole system is affected.",
+   "Basil_right": "I was wrong, and I say so. I will open the tower's switch by hand.",
+   "Dr Shortcut": "You were lucky. Tests are for people with time!"
+  }
+ }
+}

@@ -1,0 +1,7 @@
+import bpy, sys, numpy as np
+bpy.ops.wm.open_mainfile(filepath=sys.argv[-1]); scn = bpy.context.scene; rig = next(o for o in bpy.data.objects if o.type == 'ARMATURE'); act = rig.animation_data.action; f0, f1 = (int(round(v)) for v in act.frame_range)
+body = max((o for o in bpy.data.objects if o.type == 'MESH' and o.find_armature() == rig), key=lambda o: len(o.data.vertices)); gn = {g.index: g.name for g in body.vertex_groups}; top = np.array([gn[max(v.groups, key=lambda g: g.weight).group] if v.groups else "" for v in body.data.vertices])
+limb = np.isin(top, ["LeftFoot", "LeftToeBase", "RightFoot", "RightToeBase", "LeftHand", "RightHand", "LeftLeg", "RightLeg", "LeftForeArm", "RightForeArm", "LeftUpLeg", "RightUpLeg", "LeftArm", "RightArm"]); head = np.isin(top, ["Head", "neck", "head_end", "headfront"]); r = []
+for f in range(f0, min(f1, f0 + 40)):
+    scn.frame_set(f); dg = bpy.context.evaluated_depsgraph_get(); ev = body.evaluated_get(dg); m = ev.to_mesh(); V = np.array([(ev.matrix_world @ v.co)[:] for v in m.vertices]); ev.to_mesh_clear(); r.append((V[~limb & ~head][:, 2].min(), V[head][:, 2].min(), V[head][:, 2].max(), V[:, 2].max()))
+r = np.array(r) * 1000; print("lowest point of the trunk %.0f to %.0f mm above the ground | lowest point of the head %.0f to %.0f | head top %.0f to %.0f" % (r[:, 0].min(), r[:, 0].max(), r[:, 1].min(), r[:, 1].max(), r[:, 2].min(), r[:, 2].max()))

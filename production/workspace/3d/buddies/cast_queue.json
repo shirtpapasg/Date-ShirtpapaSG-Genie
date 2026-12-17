@@ -1,0 +1,20 @@
+{
+  "note": "One list drives the cast work. status: todo -> design_made -> design_approved -> modelled -> finished. Credits are Higgsfield credits actually spent.",
+  "style_references": ["buddies/final/Pip_views.png", "buddies/UncleLim/UncleLim_3D_v6.jpg", "glitch/GLITCH_3D_v3.jpg"],
+  "human_style_reference": "buddies/DrShortcut/DrShortcut_design_sheet.png",
+  "characters": [
+    {"order": 1, "name": "Dr Shortcut", "kind": "human", "needed_for": "P5 EP21, 27, 28; P6 EP12, 25-30", "status": "design_approved", "design": "buddies/DrShortcut/DrShortcut_design_sheet.png", "approved": "2026-12-05 (teacher: the current design is good, keep that for Dr Shortcut)", "credits": 2},
+    {"order": 2, "name": "Grandpa Chinchilla", "kind": "animal", "needed_for": "Adventure S1 EP2 climax", "status": "design_made", "design": "buddies/style_tests/test_grandpa_chinchilla.jpg", "approved": null, "credits": 2},
+    {"order": 3, "name": "Garden show judge 1", "kind": "human", "needed_for": "Adventure S1 EP3", "status": "todo", "credits": 0},
+    {"order": 4, "name": "Garden show judge 2", "kind": "human", "needed_for": "Adventure S1 EP3", "status": "todo", "credits": 0},
+    {"order": 5, "name": "Garden show judge 3", "kind": "human", "needed_for": "Adventure S1 EP3", "status": "todo", "credits": 0},
+    {"order": 6, "name": "Heart", "kind": "host", "needed_for": "P6 EP30; MIRROR is copied from her", "status": "todo", "credits": 0},
+    {"order": 7, "name": "Dr Hoax", "kind": "human", "needed_for": "P6 EP1, 12, 21, 25-30", "status": "todo", "credits": 0},
+    {"order": 8, "name": "MIRROR", "kind": "copy of Heart", "needed_for": "P6 EP24-30", "status": "todo", "credits": 0}
+  ],
+  "villains_next": "P5 villains in episode order, then P6 (names in P5_P6_cast_credits.md); added here 8 at a time",
+  "spent_log": [
+    {"date": "2026-12-05", "what": "style test: 3 Nano Banana sheets (human, animal, robot)", "credits": 6},
+    {"date": "2026-12-05", "what": "graphics-card rental started in error and stopped at once", "credits": 0.05}
+  ]
+}

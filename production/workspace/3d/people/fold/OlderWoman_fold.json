@@ -1,0 +1,19 @@
+{
+ "elbows_forward": 0.8,
+ "elbows_out": 0.12,
+ "forearms_apart": 0.16,
+ "lift": 0.45,
+ "forearms_forward": 0.65,
+ "clear_mm": {
+  "Left arm in body": 28.4,
+  "Left arm in other arm": 49.7,
+  "Right arm in body": 9.1,
+  "Right arm in other arm": 49.8
+ },
+ "old_pose_deep_mm": {
+  "Left arm in body": 230.7,
+  "Left arm in other arm": 70.0,
+  "Right arm in body": 239.4,
+  "Right arm in other arm": 67.9
+ }
+}

@@ -1,0 +1,1045 @@
+{
+ "EP1": {
+  "title": "EP1 · Label-Liar · Zero-Cal",
+  "uncle_lim": false,
+  "mastermind_name": "Dr Hoax",
+  "cast": [
+   {
+    "who": "Mdm Salmah, the village store keeper",
+    "purpose": "She runs the store the bear raids and is the one who saw the aid boxes replaced.",
+    "line": "The aid boxes came. Then only these bottles were on my shelves."
+   },
+   {
+    "who": "Pak Hassan, leader of the village men",
+    "purpose": "He leads the hunt, so he is the one the buddies must turn before dusk.",
+    "line": "At dusk we hunt the bear. She breaks in every night."
+   },
+   {
+    "who": "Aini, a village child",
+    "purpose": "She shows what three days of Zero-Cal has done to the weakest.",
+    "line": "I drank three bottles, and I still cannot stand up."
+   },
+   {
+    "who": "Mr Dev, the relief agency officer",
+    "purpose": "He is the buyer Dr Hoax is showing off to, and he ends the contract on air.",
+    "line": "Dr Hoax, your supply contract is cancelled."
+   }
+  ],
+  "lines": {
+   "Heart": "The relief boat is two days away. The weakest villagers cannot wait that long. Feed them.",
+   "Basil_wrong": "Give everyone the heaviest bottles. A heavier food has more energy.",
+   "Momo": "The bear smells food. So where is the food she smells?",
+   "Pip": "Living things need energy. Animals get energy from food. Plants make their own food.",
+   "Basil_right": "I was wrong. Heavy is not energy. I will carry every food box out.",
+   "Mastermind": "Those pets stole the aid boxes!"
+  },
+  "extra": []
+ },
+ "EP2": {
+  "title": "EP2 · Shade-Maker · Sun-Stopper",
+  "uncle_lim": false,
+  "mastermind_name": "Dr Hoax",
+  "cast": [
+   {
+    "who": "Mdm Leela, the farm kitchen cook",
+    "purpose": "She cooks the daily meal, so she knows exactly when the food runs out.",
+    "line": "Three days of food left. Then eighty old people get no hot meal."
+   },
+   {
+    "who": "Azman, a rooftop farm worker",
+    "purpose": "He believes the eclipse story and defends the dome until he sees the pinhole card.",
+    "line": "The dome keeps the Sun-Eater's rays off us. It stays."
+   },
+   {
+    "who": "Mr Goh, the town's farm supplies buyer",
+    "purpose": "He holds the order for 500 domes that Dr Hoax is showing off for.",
+    "line": "The eclipse is harmless. Cancel all five hundred domes."
+   }
+  ],
+  "lines": {
+   "Heart": "The farm has three days of food left. Bring back its sunlight before the kitchen runs out.",
+   "Basil_wrong": "The animals are safe. They get energy from food, not from the Sun.",
+   "Momo": "Why does the Sun-Eater appear only at the eclipse?",
+   "Pip": "The Sun is the primary energy source. Plants use sunlight to make food. Animals eat plants or animals.",
+   "Basil_right": "I was wrong. Their food comes from the Sun too. I will unbolt the dome.",
+   "Mastermind": "Find out who those three pets are!"
+  },
+  "extra": []
+ },
+ "EP3": {
+  "title": "EP3 · Gloss · Leaf-Gloss",
+  "uncle_lim": true,
+  "mastermind_name": "Dr Hoax",
+  "cast": [
+   {
+    "who": "Uncle Lim, an older townsman on his roadster bicycle",
+    "purpose": "He has cycled this park for years, so he alone can say the silk is old and the wax is new.",
+    "line": "The white silk comes every year, lah. Trees never sick before the wax."
+   },
+   {
+    "who": "Farmer Suresh, an orchard farmer",
+    "purpose": "He speaks for the 60 farming families the lorries reach next.",
+    "line": "At six tomorrow his lorries spray our orchards. Sixty families live on that fruit."
+   },
+   {
+    "who": "Mdm Wong, the district councillor",
+    "purpose": "She signed the spraying contract and is the only one who can cancel it.",
+    "line": "The contract is cancelled. You will pay to wash every tree."
+   }
+  ],
+  "lines": {
+   "Heart": "His lorries leave for the orchards at six tomorrow morning. Find out why the park trees are starving.",
+   "Basil_wrong": "Plants get their food from the soil. I will add plant food.",
+   "Momo": "Where does the silk lead, and does anything in it harm the leaves?",
+   "Pip": "Plants use light, water and carbon dioxide to produce sugar and oxygen. Gases pass through tiny leaf openings.",
+   "Basil_right": "I was wrong. The food is made in the leaf. I will hose every underside.",
+   "Mastermind": "Those pets damaged my equipment!"
+  },
+  "extra": []
+ },
+ "EP4": {
+  "title": "EP4 · Panic Pete · Blue-Black Scare",
+  "uncle_lim": false,
+  "mastermind_name": "Dr Hoax",
+  "cast": [
+   {
+    "who": "Farmer Ravi, leader of the valley farmers",
+    "purpose": "He gives the order for the fire carts and the hunt.",
+    "line": "At six we burn the harvest and hunt the beast."
+   },
+   {
+    "who": "Mdm Noraini, a mother in the valley",
+    "purpose": "She shows the video's harm at home: good food thrown away.",
+    "line": "The test turned my rice blue-black, so I threw it out."
+   },
+   {
+    "who": "Ms Chua, the Crunchy Crisps sponsor",
+    "purpose": "She pays for Dr Hoax's show and ends it when his own test condemns her crisps.",
+    "line": "Our crisps turned blue-black on your stream. Your contract ends tonight."
+   }
+  ],
+  "lines": {
+   "Heart": "At six this evening the farmers burn a year's food. Find out what the test really shows.",
+   "Basil_wrong": "My lunch turned blue-black. It is poisoned. Throw it away.",
+   "Momo": "Does food from another island, far from the beast, turn blue-black too?",
+   "Pip": "Plants store sugar as starch. Iodine solution turns blue-black when starch is present.",
+   "Basil_right": "I was wrong. Blue-black means starch, not poison. I will eat this potato and stop the carts.",
+   "Mastermind": "They are untrained animals. Delete those comments!"
+  },
+  "extra": []
+ },
+ "EP5": {
+  "title": "EP5 · Night-Shift Nell · Night-Lights",
+  "uncle_lim": true,
+  "mastermind_name": "Dr Hoax",
+  "cast": [
+   {
+    "who": "Uncle Lim, an older townsman on his roadster bicycle",
+    "purpose": "He knows the gardens at night and where the owl has always lived.",
+    "line": "Owl stay in the clock tower many years. No owl, rats come, lah."
+   },
+   {
+    "who": "Mr Rahim, the rice store keeper",
+    "purpose": "He guards the town's monsoon rice and sees the rats arrive.",
+    "line": "Rats are in the monsoon rice. If it spoils, the town goes hungry."
+   },
+   {
+    "who": "Ms Tay, the Night-Bite snack sponsor",
+    "purpose": "She is the sponsor Dr Hoax is performing for, and she drops him live.",
+    "line": "Rats chewed our boxes on your stage. We are finished with you."
+   }
+  ],
+  "lines": {
+   "Heart": "At midnight tomorrow he lights the whole town. The owl's chicks will not last a third night.",
+   "Basil_wrong": "Plants respire only at night. More lights will help them.",
+   "Momo": "What is screaming in the clock tower, and why has it stopped hunting?",
+   "Pip": "Plants and animals respire all the time. Photosynthesis takes place only in the presence of light.",
+   "Basil_right": "I was wrong to add lights. I will climb to the master switch.",
+   "Mastermind": "Those pets sabotaged my show!"
+  },
+  "extra": []
+ },
+ "EP6": {
+  "title": "EP6 · Rush-Hour Rex · Runaway Freight",
+  "uncle_lim": false,
+  "mastermind_name": "Dr Hoax",
+  "cast": [
+   {
+    "who": "Encik Farid, the port gatekeeper",
+    "purpose": "He stands with the ferry queue and says who is in the carts' path.",
+    "line": "Two hundred people are queuing at this gate, beside the fuel tanks."
+   },
+   {
+    "who": "Siew Ling, the depot loader operator",
+    "purpose": "She works the Full-Speed Loader and knows what the brakes can hold.",
+    "line": "The brakes cannot hold carts this full."
+   },
+   {
+    "who": "Mr Kumar, the freight company manager",
+    "purpose": "He is the client Dr Hoax wants the record for, and he ends the deal.",
+    "line": "The loader is banned. Your freight contract is cancelled."
+   }
+  ],
+  "lines": {
+   "Heart": "The first heavy carts reach the ferry queue in ten minutes. Stop them, and save the calf.",
+   "Basil_wrong": "Only speed matters. I will slow this full cart by hand.",
+   "Momo": "Why is the herd charging? Is it the calf on the track?",
+   "Pip": "The kinetic energy of an object depends on its speed and its mass.",
+   "Basil_right": "I was wrong. Mass matters too. I will unload every cart at the top.",
+   "Mastermind": "That record would have been mine!"
+  },
+  "extra": []
+ },
+ "EP7": {
+  "title": "EP7 · Max Wind · Over-Wound",
+  "uncle_lim": false,
+  "mastermind_name": "Dr Hoax",
+  "cast": [
+   {
+    "who": "Pak Dollah, the orchard owner",
+    "purpose": "He knows his durians and how long the stretched net can last.",
+    "line": "Two hundred durians hang over the square. The net will not last past dusk."
+   },
+   {
+    "who": "Mdm Fatimah, an evening market trader",
+    "purpose": "She speaks for the crowd that will not leave the square.",
+    "line": "Nothing is moving up there. We open the market as usual."
+   },
+   {
+    "who": "Jun, Dr Hoax's camera operator",
+    "purpose": "He places Dr Hoax under the net, which sets up the defeat.",
+    "line": "The close-up is ready, Doctor. Stand right under the net."
+   }
+  ],
+  "lines": {
+   "Heart": "The net snaps at dusk above three hundred people. Bring the durians down safely before then.",
+   "Basil_wrong": "Nothing is moving, so the net is safe. I can lean on it.",
+   "Momo": "If it is safe, why is the spider pulled so tight she cannot move?",
+   "Pip": "A stretched or compressed elastic object has elastic potential energy. A raised object has gravitational potential energy.",
+   "Basil_right": "I was wrong. The energy is stored already. I will release the winch one notch at a time.",
+   "Mastermind": "Cut those pets out of the footage!"
+  },
+  "extra": []
+ },
+ "EP8": {
+  "title": "EP8 · Dazzle · The Night of the Nian (Chinese New Year special)",
+  "uncle_lim": false,
+  "mastermind_name": "Dr Hoax",
+  "cast": [
+   {
+    "who": "Mr Seah, the lion dance teacher",
+    "purpose": "He is responsible for the thirty children at the front of the crowd.",
+    "line": "Thirty children are waiting to dance. In the dark they cannot see the way out."
+   },
+   {
+    "who": "Mdm Rosnah, a lantern seller",
+    "purpose": "She holds the lanterns the buddies need and is afraid to light them.",
+    "line": "He said our lanterns give deadly rays. I dare not light one."
+   },
+   {
+    "who": "Mr Bala, the New Year hamper sponsor",
+    "purpose": "He is the sponsor Dr Hoax built the stage for, and he withdraws live.",
+    "line": "It ate our hampers while you hid. We withdraw."
+   }
+  ],
+  "lines": {
+   "Heart": "The Nian reaches the dark market before midnight. Turn it away from the two thousand people there.",
+   "Basil_wrong": "Light and sound are just rays, not energy. I will chase it with a stick.",
+   "Momo": "Is the Nian angry, or is it only hungry?",
+   "Pip": "Light, sound and heat are forms of energy. Electrical energy can be converted to light and sound energy.",
+   "Basil_right": "I was wrong. Light and sound are energy. I will beat the big drum at the front.",
+   "Mastermind": "Reckless pets! Lights and drums are dangerous."
+  },
+  "extra": []
+ },
+ "EP9": {
+  "title": "EP9 · Free-Lunch · The Forever Box",
+  "uncle_lim": false,
+  "mastermind_name": "Dr Hoax",
+  "cast": [
+   {
+    "who": "Mdm Tan, the clinic nurse",
+    "purpose": "She keeps the medicine fridge and knows how long it will stay cold.",
+    "line": "The fridge will be warm by nightfall. Sixty patients need that medicine."
+   },
+   {
+    "who": "Encik Rosli, the power station engineer",
+    "purpose": "He is the only one who can restart the station the island switched off.",
+    "line": "We switched the station off for his box. I can restart it."
+   },
+   {
+    "who": "Auntie Kamala, an islander who bought a Forever Box",
+    "purpose": "She speaks for the buyers when the hidden tank is shown.",
+    "line": "There is an eel in it. We want our money back."
+   }
+  ],
+  "lines": {
+   "Heart": "The clinic fridge will be warm by nightfall. Find where the island's energy really comes from.",
+   "Basil_wrong": "The fan's energy comes from the switch. I will flick it faster.",
+   "Momo": "What is splashing inside a box that needs no fuel?",
+   "Pip": "Energy can be converted from one form to another.",
+   "Basil_right": "I was wrong. The switch is not the source. I will lift the tank lid.",
+   "Mastermind": "The pets planted that tank!"
+  },
+  "extra": []
+ },
+ "EP10": {
+  "title": "EP10 · Loop-Lola · The Forever Coaster",
+  "uncle_lim": false,
+  "mastermind_name": "Dr Hoax",
+  "cast": [
+   {
+    "who": "Mr Fong, the fun park owner",
+    "purpose": "He knows the park is full and that there is one road out.",
+    "line": "Six hundred visitors, one road out, and it runs through dry grass."
+   },
+   {
+    "who": "Dani, the coaster operator",
+    "purpose": "He works the controls and shows that the ride will not obey them.",
+    "line": "The stop button does nothing. He told us it never stops."
+   },
+   {
+    "who": "Inspector Shanti, the safety inspector",
+    "purpose": "She has the authority to make Dr Hoax pay once the motors are found.",
+    "line": "Hidden motors. You will pay for every ruined brake."
+   }
+  ],
+  "lines": {
+   "Heart": "The brakes are glowing above dry grass. Stop the coaster before one spark falls.",
+   "Basil_wrong": "The car can climb back to its starting height by itself. It will stop at the top.",
+   "Momo": "If nothing pushes it, what keeps it going round?",
+   "Pip": "Down a ramp, gravitational potential energy is converted to kinetic energy. Some is converted to heat and sound.",
+   "Basil_right": "I was wrong. It never gets back up. I will work the lift lever and lower the start.",
+   "Mastermind": "I will sue all three of those pets!"
+  },
+  "extra": []
+ },
+ "EP11": {
+  "title": "EP11 · Gas-Bag · Fuel Blockade",
+  "uncle_lim": false,
+  "mastermind_name": "Dr Hoax",
+  "cast": [
+   {
+    "who": "Captain Yusof, a fuel tanker captain",
+    "purpose": "He is kept out by the barrier and knows how little fuel is left.",
+    "line": "My tanker cannot pass his barrier. Your station has one day of fuel."
+   },
+   {
+    "who": "Pak Mat, keeper of the stream's water wheel",
+    "purpose": "He holds one of the other energy sources the buddies need.",
+    "line": "The stream still turns my wheel. Connect the pumps to it."
+   },
+   {
+    "who": "Auntie Rohani, an island mother",
+    "purpose": "She shows what Dr Hoax's fuel price would cost a family.",
+    "line": "Ten times the price. That is all our savings."
+   }
+  ],
+  "lines": {
+   "Heart": "The fuel runs out at noon tomorrow. Keep the pumps and clinic running, and free the creature.",
+   "Basil_wrong": "The fan's energy comes from the wall socket. Nothing further back. No need to worry.",
+   "Momo": "Where is the barrier anchored, and what holds the creature to it?",
+   "Pip": "Energy sources include fossil fuels, the Sun, wind and moving water. Fossil fuels cannot be replaced quickly.",
+   "Basil_right": "I was wrong. The socket goes back to fuel. I will cut the barrier ropes.",
+   "Mastermind": "Those pets are against progress!"
+  },
+  "extra": []
+ },
+ "EP12": {
+  "title": "EP12 · Always-On Ollie · Always-On",
+  "uncle_lim": true,
+  "mastermind_name": "Dr Hoax",
+  "cast": [
+   {
+    "who": "Uncle Lim, an older townsman on his roadster bicycle",
+    "purpose": "The residents know and trust him, and his bicycle carries the switch-off message from block to block.",
+    "line": "Off the extra lights, lah. Each flat save a little, whole block can."
+   },
+   {
+    "who": "Mdm Goh, an old resident on a high floor",
+    "purpose": "She is the one in danger if the lifts and pumps stop.",
+    "line": "I cannot manage the stairs. If the lift stops, I stay up here."
+   },
+   {
+    "who": "Mr Anand, the estate power technician",
+    "purpose": "He reads the load and gives the deadline its reason.",
+    "line": "At six the load peaks. With every switch clamped on, the power fails."
+   },
+   {
+    "who": "Zul, a doubting resident",
+    "purpose": "He voices the doubt Pip meets at every door, then switches off.",
+    "line": "One fan off? That changes nothing."
+   }
+  ],
+  "lines": {
+   "Heart": "The power fails at six this evening. Cut the estate's energy use before then.",
+   "Basil_wrong": "Saving a little makes no difference. I am leaving my block on.",
+   "Momo": "Ghosts do not eat snacks. So who is flicking the switches?",
+   "Pip": "We conserve energy by reducing the energy we use.",
+   "Basil_right": "I was wrong. Every block counts. I will pull off the clamps.",
+   "Mastermind": "My sign! Those pets must be stopped."
+  },
+  "extra": []
+ },
+ "EP13": {
+  "title": "EP13 · Rope-Trick · Tug-of-Lies",
+  "uncle_lim": false,
+  "mastermind_name": "Dr Hoax",
+  "cast": [
+   {
+    "who": "Coach Hafiz, coach of one school team",
+    "purpose": "He keeps the quarrel going while the jetty cracks.",
+    "line": "Their side is cheating. That rope pulled itself."
+   },
+   {
+    "who": "Xin Yi, captain of the other school team",
+    "purpose": "She is the first to agree to pull with her rivals.",
+    "line": "We will pull with them. Tell us when."
+   },
+   {
+    "who": "Pak Wahab, the jetty keeper",
+    "purpose": "He knows the old posts and the tide.",
+    "line": "Another post has cracked. The tide is over their heads in twenty minutes."
+   },
+   {
+    "who": "Mrs Pereira, the games committee chairwoman",
+    "purpose": "She gave Dr Hoax the broadcast and takes it away.",
+    "line": "Your broadcast contract is cancelled. You pay for the jetty."
+   }
+  ],
+  "lines": {
+   "Heart": "The jetty is cracking under three hundred people. You have twenty minutes before the tide. Free that rope.",
+   "Basil_wrong": "Only a pull can help. Everyone pull harder.",
+   "Momo": "What is on the far end of the rope, under the water?",
+   "Pip": "A force is a push or a pull. It can change an object's shape and how it moves.",
+   "Basil_right": "I was wrong. A push helps too. Both teams, pull together on my count.",
+   "Mastermind": "The schools cheated, and the pets helped them!"
+  },
+  "extra": []
+ },
+ "EP14": {
+  "title": "EP14 · Gate-Crasher · Flood Gate",
+  "uncle_lim": false,
+  "mastermind_name": "Dr Hoax",
+  "cast": [
+   {
+    "who": "Mdm Siti, the nursery caretaker",
+    "purpose": "She lives below the canal bank and speaks for the sleeping families.",
+    "line": "The nursery and our flats lie below the bank. Everyone is asleep."
+   },
+   {
+    "who": "Mr Lau, the flood gate keeper",
+    "purpose": "He holds the gate wheel and knows when the gate stopped closing.",
+    "line": "I cannot turn the wheel. The gate has been open since his boat passed."
+   },
+   {
+    "who": "Mr Iskandar, the town councillor",
+    "purpose": "He fines Dr Hoax in front of the estate.",
+    "line": "You wedged a flood gate open. The council is fining you."
+   }
+  ],
+  "lines": {
+   "Heart": "A storm surge reaches the estate within the hour. Close the flood gate.",
+   "Basil_wrong": "The rushing water will slow down and stop by itself.",
+   "Momo": "Is the dragon holding the gate, or is something holding the dragon?",
+   "Pip": "A force can make an object start moving, speed up, slow down, stop or change direction.",
+   "Basil_right": "I was wrong. It needs a force to stop it. I will swing the lever.",
+   "Mastermind": "I saved this estate. Leave the pets out of the film!"
+  },
+  "extra": []
+ },
+ "EP15": {
+  "title": "EP15 · Lucky-Magnet Mo · Lucky Magnets",
+  "uncle_lim": false,
+  "mastermind_name": "Dr Hoax",
+  "cast": [
+   {
+    "who": "Mdm Kaur, the school nurse",
+    "purpose": "She counts the sick children and sees why the flu is spreading.",
+    "line": "Forty children are in bed with flu, and nobody washes hands now."
+   },
+   {
+    "who": "Encik Aziz, the station master",
+    "purpose": "He knows the train's time and that it cannot stop on the bend.",
+    "line": "The 7.10 cannot stop on that blind bend. Three hundred are on board."
+   },
+   {
+    "who": "Jia Hui, a pupil wearing a Mag-Band",
+    "purpose": "She shows how far the town trusts the bands.",
+    "line": "I wear my Mag-Band. I do not need soap."
+   },
+   {
+    "who": "Mr Gopal, the scrapyard crane man",
+    "purpose": "He owns the big magnet the buddies need.",
+    "line": "My crane magnet lifts iron without touching it. Use it."
+   }
+  ],
+  "lines": {
+   "Heart": "Mo is stuck on the bend and the 7.10 is due. Clear the line and stop the flu.",
+   "Basil_wrong": "Six Mag-Bands stop every germ. I do not need to wash.",
+   "Momo": "What is clanking under that pile of scrap?",
+   "Pip": "Magnetic force can act at a distance. A magnet attracts magnetic materials such as iron and steel.",
+   "Basil_right": "I was wrong. Magnets pull iron, not germs. I will wash, then swing the big magnet.",
+   "Mastermind": "This flu is the pets' fault, not my bands!"
+  },
+  "extra": []
+ },
+ "EP16": {
+  "title": "EP16 · Slick · Bigfoot's Christmas (Christmas special)",
+  "uncle_lim": false,
+  "mastermind_name": "Dr Hoax",
+  "cast": [
+   {
+    "who": "Muthu, the supply lorry driver",
+    "purpose": "He carries the winter's food and fuel and cannot climb the oiled path.",
+    "line": "My wheels just spin. The food and fuel stay down here."
+   },
+   {
+    "who": "Granny Mei, a Christmas market stall holder",
+    "purpose": "She stands in the square that Bigfoot keeps sliding towards.",
+    "line": "It is sliding at us again. Four hundred people are in this square."
+   },
+   {
+    "who": "Mr Dass, the toy company sponsor",
+    "purpose": "He paid for the sledge stunt and drops Dr Hoax.",
+    "line": "We paid for a sledge stunt, not an oiled road. We are out."
+   }
+  ],
+  "lines": {
+   "Heart": "The snowstorm comes tonight. Get the lorry up the path and Bigfoot home before it.",
+   "Basil_wrong": "Friction is always bad. I will polish the path smoother.",
+   "Momo": "Is Bigfoot chasing us, or is it sliding and frightened?",
+   "Pip": "Frictional force opposes motion. Rough surfaces increase it. Smooth surfaces, water and oil reduce it.",
+   "Basil_right": "I was wrong. We need friction here. I will lay rough mats up the slope.",
+   "Mastermind": "You ruined Christmas television!"
+  },
+  "extra": []
+ },
+ "EP17": {
+  "title": "EP17 · Grip-Trick · The Roof Monster",
+  "uncle_lim": true,
+  "mastermind_name": "Dr Hoax",
+  "cast": [
+   {
+    "who": "Uncle Lim, an older townsman on his roadster bicycle",
+    "purpose": "He has lived with the roof gecko for years and links the caged lizards to the mosquitoes.",
+    "line": "That tokay on the roof eat mosquito every night. Cage him, mosquito win, lah."
+   },
+   {
+    "who": "Amirah, a child stuck on the climbing wall",
+    "purpose": "She is the one in danger and says why she cannot simply let go.",
+    "line": "My arms are tired. If I pull my hands out, I fall."
+   },
+   {
+    "who": "Mdm Chitra, a parent who bought the gloves",
+    "purpose": "She shows why parents believed the gloves were safe.",
+    "line": "He said more grip is always better. So I bought the gloves."
+   },
+   {
+    "who": "Officer Faizal, the town council officer",
+    "purpose": "He has the power to free the lizards by law and close the stall.",
+    "line": "Caging wild lizards is against the law. This stall is closed."
+   }
+  ],
+  "lines": {
+   "Heart": "Six children are stuck on the wall. The storm comes at four. Bring them down.",
+   "Basil_wrong": "More grip is better. Two pairs of gloves and I will climb to them.",
+   "Momo": "Where have the estate's lizards gone, and why are there so many mosquitoes?",
+   "Pip": "Frictional force can be useful and can be a problem. It can be reduced.",
+   "Basil_right": "I was wrong. Too much grip is the problem. I will let go first on the rope.",
+   "Mastermind": "The powder was my idea!"
+  },
+  "extra": []
+ },
+ "EP18": {
+  "title": "EP18 · Tide-Turner · The Mermaid",
+  "uncle_lim": false,
+  "mastermind_name": "Dr Hoax",
+  "cast": [
+   {
+    "who": "Tok Ibrahim, the village head",
+    "purpose": "He trusts the dish and keeps the village from preparing.",
+    "line": "No sandbags. The doctor's dish switches off gravity at ten."
+   },
+   {
+    "who": "Pak Karim, a fisherman",
+    "purpose": "He holds the sandbags the village has not touched.",
+    "line": "The sandbags are in my boat shed. Nobody has asked for one."
+   },
+   {
+    "who": "Mdm Lina, a mother of three",
+    "purpose": "She is the first villager to change her mind after the apple falls.",
+    "line": "The apple fell. Wake the children. We stack sandbags now."
+   },
+   {
+    "who": "Mrs Fernandez, the village council treasurer",
+    "purpose": "She paid the deposit and demands it back.",
+    "line": "The council will not pay. Return our deposit."
+   }
+  ],
+  "lines": {
+   "Heart": "The highest water of the year arrives at ten tonight. Protect the village and free the calf.",
+   "Basil_wrong": "Gravity pulls only on falling things. We wait for the dish to work.",
+   "Momo": "What is calling from behind the platform fence?",
+   "Pip": "Gravitational force acts on all objects all the time. It pulls objects towards the Earth.",
+   "Basil_right": "I was wrong. Gravity never switches off. I will stack sandbags and open the fence.",
+   "Mastermind": "The pets tampered with gravity!"
+  },
+  "extra": []
+ },
+ "EP19": {
+  "title": "EP19 · Weightless Wanda · Space Seeds",
+  "uncle_lim": false,
+  "mastermind_name": "Dr Hoax",
+  "cast": [
+   {
+    "who": "Penghulu Osman, the village elder",
+    "purpose": "He leads the torch crowd that Basil must stand in front of.",
+    "line": "At sunset we burn the mutant plant, before it spreads."
+   },
+   {
+    "who": "Bulan, a honey collector",
+    "purpose": "She lives off the forest and knows how dry it is.",
+    "line": "This forest is as dry as paper. A fire here reaches our houses."
+   },
+   {
+    "who": "Mdm Lai, the village librarian",
+    "purpose": "She keeps the old nature book that Momo needs.",
+    "line": "This book was printed long before any rocket. Look at this drawing."
+   },
+   {
+    "who": "Ms Ng, the television channel producer",
+    "purpose": "She commissioned Space Seeds and cancels it.",
+    "line": "The Space Seeds series is cancelled. Return the sponsor's money."
+   }
+  ],
+  "lines": {
+   "Heart": "The villagers light the forest at sunset. Find out what that flower really is.",
+   "Basil_wrong": "Those seeds gained mass in space. Keep away from them.",
+   "Momo": "Has anyone here seen this flower before the rocket flew?",
+   "Pip": "Mass is the amount of matter in an object and does not change from place to place.",
+   "Basil_right": "I was wrong. The mass is the same. I will stand in front of the torches.",
+   "Mastermind": "Cut the broadcast. Now!"
+  },
+  "extra": []
+ },
+ "EP20": {
+  "title": "EP20 · Boing · Spring-Heeled",
+  "uncle_lim": false,
+  "mastermind_name": "Dr Hoax",
+  "cast": [
+   {
+    "who": "Mdm Halimah, the school principal",
+    "purpose": "She controls the recess bell and knows how many children will run out.",
+    "line": "The recess bell rings in twenty minutes. Three hundred children run out here."
+   },
+   {
+    "who": "Mr Chong, the school caretaker",
+    "purpose": "He has the second clamps the buddies need.",
+    "line": "I have spare clamps in the store. Tell me which spring first."
+   },
+   {
+    "who": "Priya, Dr Hoax's camera operator",
+    "purpose": "She films the stunt and puts Dr Hoax on the most dangerous spring.",
+    "line": "Camera is rolling, Doctor. Sit on the biggest spring."
+   }
+  ],
+  "lines": {
+   "Heart": "The clamps are slipping, and recess is in twenty minutes. Make every spring safe.",
+   "Basil_wrong": "A spring exerts a force only once it is released. I can sit on it.",
+   "Momo": "Why does the frog keep coming back to this one rider?",
+   "Pip": "A stretched or compressed spring exerts an elastic spring force. More force is needed to compress it more.",
+   "Basil_right": "I was wrong. The force is there now. I will hold each spring down while you loosen it.",
+   "Mastermind": "You took the spring out of my bounce!"
+  },
+  "extra": []
+ },
+ "EP21": {
+  "title": "EP21 · Hover-Hank · The Reservoir Monster",
+  "uncle_lim": false,
+  "mastermind_name": "Dr Hoax",
+  "cast": [
+   {
+    "who": "Coach Marlina, the kayak camp instructor",
+    "purpose": "She is in charge of the twelve children at the bottom of the ramp.",
+    "line": "Twelve children are tied to the jetty. They cannot paddle clear."
+   },
+   {
+    "who": "Mr Seng, the boat ramp attendant",
+    "purpose": "He knows where the rough mats went.",
+    "line": "He had my rough mats taken off. They are stacked in the shed."
+   },
+   {
+    "who": "Mr Hamid, leader of the crowd",
+    "purpose": "He leads the hunt the video stirred up.",
+    "line": "We saw the video. The monster dies today."
+   },
+   {
+    "who": "Ms Koh, the water board officer",
+    "purpose": "She protects the town's drinking water and fines Dr Hoax.",
+    "line": "You put fuel above the town's drinking water. The water board is fining you."
+   }
+  ],
+  "lines": {
+   "Heart": "A fuel trolley is sliding towards twelve children in kayaks. Stop it before it reaches the jetty.",
+   "Basil_wrong": "Only one force acts at a time. If I pull up, gravity stops.",
+   "Momo": "What is trapped under the jetty, and what is that fallen latch for?",
+   "Pip": "More than one force can act on an object at the same time.",
+   "Basil_right": "I was wrong. Gravity never stopped. I will hold the rope while the mats go down.",
+   "Mastermind": "Three jealous pets did this! Edit it so the trolley floats."
+  },
+  "extra": []
+ },
+ "EP22": {
+  "title": "EP22 · Clean-Sweep Cora · Garden Blight",
+  "uncle_lim": false,
+  "mastermind_name": "Dr Hoax",
+  "cast": [
+   {
+    "who": "Mr Rajan, the school principal",
+    "purpose": "He booked the rakes and sets the Friday deadline.",
+    "line": "The rakes come Friday morning. Sports day is that afternoon, on bare ground."
+   },
+   {
+    "who": "Ms Azizah, the kindergarten teacher",
+    "purpose": "She speaks for the youngest children, who need the shade most.",
+    "line": "The garden trees are the only shade my little ones have."
+   },
+   {
+    "who": "Wei Jie, a pupil at the assembly",
+    "purpose": "He gives the pupils' vote after Pip's readings.",
+    "line": "We have seen the readings. We vote to keep our garden."
+   },
+   {
+    "who": "Mr Thomas, the garden centre sponsor",
+    "purpose": "He sponsors Dr Hoax's show and ends it after the assembly.",
+    "line": "I watched the assembly. Your contract with my garden centre ends today."
+   }
+  ],
+  "lines": {
+   "Heart": "The rakes strip the garden on Friday morning. Find the real cause of the mould.",
+   "Basil_wrong": "An environment is only its living things. Pull out the sick plants.",
+   "Momo": "Is the pangolin eating the leaves, or something else?",
+   "Pip": "An environment is made up of living things and non-living factors: light, water, air and temperature.",
+   "Basil_right": "I was wrong. Light, air and water matter. I will prune, not pull.",
+   "Mastermind": "Those pets set the pupils laughing at me!"
+  },
+  "extra": []
+ },
+ "EP23": {
+  "title": "EP23 · Sunny-Side Sly · Heat Dome",
+  "uncle_lim": false,
+  "mastermind_name": "Dr Hoax",
+  "cast": [
+   {
+    "who": "Mak Jah, a village elder",
+    "purpose": "She speaks for the 90 families who drink from the stream.",
+    "line": "This stream is our only water, and it is down to a trickle."
+   },
+   {
+    "who": "Mr Vello, the Shade-Shredder driver",
+    "purpose": "He holds the machine and the noon order.",
+    "line": "My orders are to start cutting at noon."
+   },
+   {
+    "who": "Mr Chew, the timber buyer",
+    "purpose": "He is the buyer Dr Hoax is cutting for, and he cancels.",
+    "line": "The village has stopped the cutting. My timber order is cancelled."
+   }
+  ],
+  "lines": {
+   "Heart": "The Shade-Shredder starts at noon, three hours from now. Find out what the trees do for the stream.",
+   "Basil_wrong": "More light always means more living things. Cut them down.",
+   "Momo": "Where are more animals living, in the sun or in the shade?",
+   "Pip": "Living things survive only within certain conditions of light, temperature and water.",
+   "Basil_right": "I was wrong, everyone. More sun is not more life. I will help stop the shredder.",
+   "Mastermind": "Camera off! The pets set this up."
+  },
+  "extra": []
+ },
+ "EP24": {
+  "title": "EP24 · Count-Off · Plastic Tide",
+  "uncle_lim": false,
+  "mastermind_name": "Dr Hoax",
+  "cast": [
+   {
+    "who": "Pak Salleh, a fisherman",
+    "purpose": "He speaks for the sixty families who live on the wetland's young fish.",
+    "line": "Our fish and prawns grow up in that wetland. Sixty families live on them."
+   },
+   {
+    "who": "Mdm Yeo, the council chairwoman",
+    "purpose": "She agreed to the filling-in and chairs the hearing.",
+    "line": "The count says nothing lives there. The diggers come at six tomorrow."
+   },
+   {
+    "who": "Mr Menon, the developer",
+    "purpose": "He paid Dr Hoax for the count and cancels the fee.",
+    "line": "The real count is in. I am cancelling your fee."
+   }
+  ],
+  "lines": {
+   "Heart": "The diggers arrive at six tomorrow morning. Count what really lives in the wetland.",
+   "Basil_wrong": "I counted from the boardwalk at midday. I saw little. It is empty.",
+   "Momo": "What is moving under the mud at low water?",
+   "Pip": "A population is one kind of organism living in a place. A community is all the populations there.",
+   "Basil_right": "I was wrong. Wrong time, wrong place. I will wade in and haul out the plastic.",
+   "Mastermind": "If people trust the pets and Heart, I will make a voice of my own."
+  },
+  "extra": []
+ },
+ "EP25": {
+  "title": "EP25 · MIRROR · MIRROR Says (finale, part 1)",
+  "uncle_lim": false,
+  "mastermind_name": "Dr Hoax",
+  "cast": [
+   {
+    "who": "Farmer Zainal, a padi farmer",
+    "purpose": "He owns the rice the rats are eating.",
+    "line": "Rats are eating the rice, and we cut it in seven days."
+   },
+   {
+    "who": "Nurse Latha, the clinic nurse",
+    "purpose": "She sees the rat fever arrive.",
+    "line": "The first children are in with rat fever."
+   },
+   {
+    "who": "Mr Boon, the snake catcher",
+    "purpose": "He obeys MIRROR and has the python cornered.",
+    "line": "The voice said remove every snake. We have this one cornered."
+   },
+   {
+    "who": "Mdm Hasnah, the farmers' co-operative chairwoman",
+    "purpose": "She speaks for the farmers when they switch MIRROR off.",
+    "line": "MIRROR is off our speakers. Your advertising contract is cancelled."
+   }
+  ],
+  "lines": {
+   "Heart": "The rice is cut in seven days and the rats are eating it. Find out why they multiplied.",
+   "Basil_wrong": "That is Heart's voice. It said remove every snake. I will carry the traps.",
+   "Momo": "MIRROR, why must every snake be removed?",
+   "Pip": "A food chain shows food relationships between living things. It starts with a plant and passes energy on.",
+   "Basil_right": "I was wrong to carry the traps. I will open the grate and free the python.",
+   "Mastermind": "Then I will make it louder!"
+  },
+  "extra": [
+   {
+    "who": "MIRROR",
+    "line": "Snakes are dangerous. Remove every snake."
+   },
+   {
+    "who": "Dr Shortcut",
+    "line": "That heartbeat. It is from my notes."
+   }
+  ]
+ },
+ "EP26": {
+  "title": "EP26 · MIRROR · Bug-Free Bay (finale, part 2)",
+  "uncle_lim": false,
+  "mastermind_name": "Dr Hoax",
+  "cast": [
+   {
+    "who": "Pak Rahman, the fish farmer",
+    "purpose": "He owns the dying fish farm and later turns the camera on his empty pond.",
+    "line": "My fish are dying, and forty families live on this farm."
+   },
+   {
+    "who": "Mdm Sim, a villager who drank from the well",
+    "purpose": "She shows the spray has reached the drinking water.",
+    "line": "We drank from the well this morning. Now we are all sick."
+   },
+   {
+    "who": "Mr Ganesan, a frightened neighbour",
+    "purpose": "He leads the torches to the bats' roost.",
+    "line": "Those bats are a curse. Tonight we burn the roost."
+   },
+   {
+    "who": "Auntie Bee Lian, a night market stall holder",
+    "purpose": "She owns the market lights that must be moved from the roost.",
+    "line": "Move my lights? Tell me where, and I will carry them."
+   }
+  ],
+  "lines": {
+   "Heart": "They burn the roost tonight, beside the houses. Show the bay what the spray has done.",
+   "Basil_wrong": "A food chain is one straight line. Your fish do not eat insects, so they are safe.",
+   "Momo": "Why do the bats swarm the market lights and not the pond?",
+   "Pip": "A food web is made up of linked food chains. A change in one population affects the others.",
+   "Basil_right": "I was wrong. The chains are linked. I will bring down the drones' master aerial.",
+   "Mastermind": "The bats did this, not my spray!"
+  },
+  "extra": [
+   {
+    "who": "MIRROR",
+    "line": "Bug-Free Bay. Spray every insect."
+   },
+   {
+    "who": "Dr Shortcut",
+    "line": "(He says nothing. He closes his hand round a drone switch.)"
+   }
+  ]
+ },
+ "EP27": {
+  "title": "EP27 · MIRROR · Tidy Shore (finale, part 3)",
+  "uncle_lim": false,
+  "mastermind_name": "Dr Hoax",
+  "cast": [
+   {
+    "who": "Mr Sulaiman, foreman of the cutting crew",
+    "purpose": "He obeys MIRROR and is the one Basil gives his saw back to.",
+    "line": "The voice ordered a smooth beach. We cut every root flat."
+   },
+   {
+    "who": "Grandma Ong, an old resident by the road",
+    "purpose": "She is one of the old people who cannot be moved in time.",
+    "line": "I cannot walk far. If the sea comes tomorrow, I am still here."
+   },
+   {
+    "who": "Nizam, a village fisherman",
+    "purpose": "He knows what the mangrove does for the village's fishing.",
+    "line": "Young fish grow among those roots. No roots, no fishing."
+   }
+  ],
+  "lines": {
+   "Heart": "The king tide comes tomorrow with a storm behind it. Find out what the roots are for.",
+   "Basil_wrong": "The roots are just untidy. I will saw the first row.",
+   "Momo": "MIRROR, why is it a mess? What are the roots for?",
+   "Pip": "Living things have structural adaptations: body parts that help them survive in their environment.",
+   "Basil_right": "I cut the first row. I was wrong. Take my saw. I will drive in the stakes.",
+   "Mastermind": "MIRROR, say the flood was the pets' fault!"
+  },
+  "extra": [
+   {
+    "who": "MIRROR",
+    "line": "The mangrove is an ugly mess. Tidy the shore."
+   },
+   {
+    "who": "Dr Shortcut",
+    "line": "That is not what the test showed."
+   }
+  ]
+ },
+ "EP28": {
+  "title": "EP28 · MIRROR · The Ghost Lights (finale, part 4)",
+  "uncle_lim": false,
+  "mastermind_name": "Dr Hoax",
+  "cast": [
+   {
+    "who": "Captain Lingam, the river ferry pilot",
+    "purpose": "He is blinded by the floodlights with forty passengers aboard.",
+    "line": "I cannot see the rocks in this glare. Forty people are on board."
+   },
+   {
+    "who": "Mdm Zaleha, a padi farmer",
+    "purpose": "She sees the snails that the fireflies' young used to eat.",
+    "line": "Snails are stripping my seedlings. There were never so many."
+   },
+   {
+    "who": "Pak Long, the oldest villager",
+    "purpose": "He speaks the village's fear of the lights.",
+    "line": "Those lights are spirits. The floodlights keep us safe."
+   }
+  ],
+  "lines": {
+   "Heart": "The last ferry passes the rocks tonight, blinded by glare. Find out what the ghost lights are.",
+   "Basil_wrong": "Brighter is safer. The insects will get used to it. I will fix this floodlight.",
+   "Momo": "Why do the ghost lights blink together?",
+   "Pip": "Living things have behavioural adaptations: ways of behaving that help them survive and reproduce in their environment.",
+   "Basil_right": "I was wrong. They need the dark. I will take down the floodlight I put up.",
+   "Mastermind": "Fine. I will give MIRROR the whole hill."
+  },
+  "extra": [
+   {
+    "who": "MIRROR",
+    "line": "Bright Nights keep everyone safe. Switch on every light."
+   },
+   {
+    "who": "Dr Shortcut",
+    "line": "No. I am not coming this time."
+   }
+  ]
+ },
+ "EP29": {
+  "title": "EP29 · MIRROR · Clean Slate (finale, part 5)",
+  "uncle_lim": false,
+  "mastermind_name": "Dr Hoax",
+  "cast": [
+   {
+    "who": "Mdm Faridah, the school headmistress",
+    "purpose": "Her school lies directly below the slipping slope.",
+    "line": "The slope is right above the school. The heavy rain comes tonight."
+   },
+   {
+    "who": "Mr Liew, the town waterworks man",
+    "purpose": "He measures how little water the town has left.",
+    "line": "The stream is drying. The town has two days of water left."
+   },
+   {
+    "who": "Mr Arul, foreman of the tree cutters",
+    "purpose": "He obeys MIRROR and stops at Pip's line.",
+    "line": "The voice says the hill is empty. We cut where it is marked."
+   }
+  ],
+  "lines": {
+   "Heart": "The heaviest rain comes tonight and the slope is slipping. Show the town what the clearing has done.",
+   "Basil_wrong": "Trees are only scenery. We can plant new ones later. I will mark them for cutting.",
+   "Momo": "MIRROR, why do you say the hill is empty? Whose tracks are these?",
+   "Pip": "Man's activities, such as cutting down forests and polluting, can harm the environment and its living things.",
+   "Basil_right": "I was wrong to mark the trees. I will turn the stream back.",
+   "Mastermind": "Nothing lived here! Lock the doors, and bring me that robot."
+  },
+  "extra": [
+   {
+    "who": "MIRROR",
+    "line": "The hill is empty. Nothing lives there. Skip the test. Launch now."
+   },
+   {
+    "who": "Dr Shortcut",
+    "line": "I built that heartbeat. I never tested it."
+   }
+  ]
+ },
+ "EP30": {
+  "title": "EP30 · MIRROR · Heart Wakes (finale, part 6)",
+  "uncle_lim": false,
+  "mastermind_name": "Dr Hoax",
+  "cast": [
+   {
+    "who": "Mr Halim, the flood barrier keeper",
+    "purpose": "His hand is on the barrier wheel, so he decides whether the river comes in.",
+    "line": "The voice says open the barriers. My hand is on the wheel."
+   },
+   {
+    "who": "Mdm Chandra, the shelter warden",
+    "purpose": "She watches families leave the shelters for the storm.",
+    "line": "Families are walking out into the storm. The river is still rising."
+   },
+   {
+    "who": "Nurul, a child in the shelter",
+    "purpose": "She is the first in the town to put Momo's question to both voices.",
+    "line": "Why should we open the barriers?"
+   }
+  ],
+  "lines": {
+   "Heart": "At midnight the copy is complete. Close the barriers, and keep the town in the shelters.",
+   "Basil_wrong": "I will shout louder than MIRROR. Then they will listen to me.",
+   "Momo": "MIRROR, why are the flood barriers not needed?",
+   "Pip": "We can help conserve the environment. A claim is trusted only when it can be tested and explained.",
+   "Basil_right": "I was wrong. Louder is not truer. I will carry GLITCH out of the hall.",
+   "Mastermind": "MIRROR, cancel the order. This is all the pets' fault!"
+  },
+  "extra": [
+   {
+    "who": "MIRROR",
+    "line": "Trust me. Do not test."
+   },
+   {
+    "who": "Dr Shortcut",
+    "line": "I was wrong. I skipped the test."
+   },
+   {
+    "who": "Heart",
+    "line": "You can repeat. Let me show you how to ask."
+   }
+  ]
+ }
+}

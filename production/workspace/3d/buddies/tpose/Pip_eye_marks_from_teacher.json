@@ -1,0 +1,45 @@
+{
+ "side": [
+  {
+   "x": 693.9,
+   "y": 356.7,
+   "diameter": 29.2,
+   "wide": 20.0,
+   "tall": 43.0
+  }
+ ],
+ "front": [
+  {
+   "x": 445.9,
+   "y": 365.6,
+   "diameter": 38.0,
+   "wide": 39.9,
+   "tall": 38.4
+  },
+  {
+   "x": 604.1,
+   "y": 365.7,
+   "diameter": 38.7,
+   "wide": 39.9,
+   "tall": 36.9
+  }
+ ],
+ "front_landmarks": {
+  "nose": [
+   530.7,
+   408.6
+  ],
+  "figure_top": 77,
+  "figure_bottom": 962,
+  "height": 885
+ },
+ "side_landmarks": {
+  "nose": [
+   822.3,
+   394.9
+  ],
+  "figure_top": 51,
+  "figure_bottom": 975,
+  "height": 924
+ }
+}

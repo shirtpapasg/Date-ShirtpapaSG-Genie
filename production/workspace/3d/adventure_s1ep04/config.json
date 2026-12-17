@@ -1,0 +1,122 @@
+{
+ "title": "TheOneApp Adventure, Season 1 EP4 “The Kranji Flood Rescue” (outdoor, 3D)",
+ "intro": "Printed on 10 Dec 2026 from the script written today by the Adventure session: <b>version 1, waiting for your OK</b>. Not one line is changed here. About 1,530 spoken words, about 12 minutes 15 seconds. Part 1 shows who and what must be designed, Part 2 is the full script in order, Part 3 is the script by character.",
+ "footer": "Adventure S1 EP4, script v1 (waiting for OK)",
+ "info": {
+  "Heart": [
+   "voice",
+   "Voice only in 3D. Nothing to design."
+  ],
+  "Pip": [
+   "animal",
+   "3D model ready. This episode needs a raincoat or hood on him: the script shows rain gear, and your rule says the buddies wear no items. You decide."
+  ],
+  "Momo": [
+   "animal",
+   "3D model ready. Same question about the rain hood."
+  ],
+  "Basil": [
+   "animal",
+   "3D model ready. Same question: the blooper needs his fluffy raincoat hood."
+  ],
+  "GLITCH": [
+   "robot",
+   "Views made and approved; his 3D model is being made now."
+  ],
+  "Uncle Lim": [
+   "human",
+   "3D model ready. Here he wears a rain poncho and carries a basket of eggs; one inset shows him swimming in goggles."
+  ]
+ },
+ "silent": [
+  "<b>Farmers</b> (in boats, on the flooded roads) and <b>rangers</b> at the shelter: background people, no lines. A small group to design, human."
+ ],
+ "living_title": "Animals (none of them speak)",
+ "living": [
+  [
+   "Otter family and the lost pup",
+   "\\botters?\\b|\\bpups?\\b",
+   "The heart of the story: Pip's promise. The pup must act (on a floating log, reunited at the end)."
+  ],
+  [
+   "Frogs",
+   "\\bfrogs?\\b",
+   "In the fish tank by mistake; need a rock and air."
+  ],
+  [
+   "Fish",
+   "\\bfish\\b",
+   "In tanks, and all around the buddies on the underwater ride among the gills."
+  ],
+  [
+   "Mudskipper",
+   "\\bmudskippers?\\b",
+   "The exception: a fish that comes onto the mud."
+  ],
+  [
+   "Sea star",
+   "\\bsea stars?\\b",
+   "Not a fish."
+  ],
+  [
+   "Terrapin and turtle eggs",
+   "\\bterrapins?\\b|\\bturtles?\\b",
+   "The terrapin in the fish tank; the leathery eggs in Uncle Lim's side story."
+  ],
+  [
+   "Hens, and hens' eggs",
+   "\\bhens?\\b",
+   "The egg farm; some birds cannot fly."
+  ],
+  [
+   "Heron",
+   "\\bherons?\\b",
+   "The ride on a heron's wing through the storm: flight feathers and down feathers."
+  ],
+  [
+   "Fruit bat",
+   "\\bbats?\\b",
+   "In the bird aviary by mistake: the title question."
+  ],
+  [
+   "Butterflies, dragonfly, ants, bee, beetle",
+   "\\bbutterfl(y|ies)\\b|\\bdragonfl(y|ies)\\b|\\bants?\\b|\\bbees?\\b|\\bbeetles?\\b",
+   "The insects: six legs, feelers, three body parts."
+  ],
+  [
+   "Spider",
+   "\\bspiders?\\b",
+   "Not an insect: eight legs."
+  ],
+  [
+   "Monitor lizard",
+   "\\bmonitor",
+   "Cold and still, sent to the 'sick bay' by mistake."
+  ],
+  [
+   "Snake",
+   "\\bsnakes?\\b",
+   "Named as the reptile without four legs."
+  ],
+  [
+   "Crocodile",
+   "\\bcrocodiles?\\b",
+   "Seen once, far off on the riverbank (8:50), with a snake on a branch and a turtle."
+  ],
+  [
+   "Goats",
+   "\\bgoats?\\b",
+   "The goat farm: fur, milk, born alive."
+  ]
+ ],
+ "places": [
+  "Sungei Buloh: the boardwalk, mangroves, mudflat, river and main bridge, in a storm",
+  "The rescue shelter (the visitor centre on stilts) with six shelter areas: water tanks, damp shade, perches, basking lamps, warm straw, a net tent",
+  "The flooded Kranji farms and road (goat pens, frog ponds, egg sheds under water; boats)",
+  "The flood drain, with the pup on a floating log",
+  "Ride 1: under water, among the gills of fish",
+  "Ride 2: on a heron's wing, among the feathers"
+ ],
+ "flat": "Flat overlays: the clock cards (HIGH TIDE AT 6:00 P.M.), the pick board, word cards, GLITCH's RULE headers and log cards, the orange ?, the score bar, the small-print safety lines, the MISSION COMPLETE stamp.",
+ "md_title": "Adventure S1 EP4 \"The Kranji Flood Rescue\""
+}

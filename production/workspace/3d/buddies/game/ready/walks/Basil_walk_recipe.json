@@ -1,0 +1,36 @@
+{
+ "name": "Basil_Waddle",
+ "speed": 0.82,
+ "swing": {
+  "Hips": 1.0,
+  "Spine02": 2.6,
+  "Spine01": 2.2,
+  "Spine": 1.8,
+  "LeftArm": 1.4,
+  "RightArm": 1.4
+ },
+ "lean": {
+  "Spine": [
+   -6,
+   0,
+   0
+  ],
+  "neck": [
+   8,
+   0,
+   0
+  ],
+  "LeftArm": [
+   0,
+   -16,
+   0
+  ],
+  "RightArm": [
+   0,
+   16,
+   0
+  ]
+ },
+ "tail_sway": 9,
+ "feet_out": 12
+}
