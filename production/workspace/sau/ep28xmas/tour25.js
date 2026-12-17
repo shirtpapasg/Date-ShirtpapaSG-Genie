@@ -82,7 +82,7 @@ S.circuit = (() => { const s = scene("circuit", "#caf0f8", "#ade8f4"), st = xWho
     { const a = c2("only") - .15, k = Math.max(0, pop(t, a)) * (1 - ramp(t, c3("gap") - .2, c3("gap") + .2)); tf(s.th, `translate(1030 ${470 + 6 * Math.sin(t * 1.4)}) scale(${k})`); op(s.th, k > .01 ? 1 : 0); }
     popAt(s.bx, 1030, 450, t, c3("out")); op(s.bx, on(t, c3("out"), c3("gap") + .2, .15));
     xWordRun(s.gap, 830, B - 140, t, c3("gap"), 2.8, -5); popAt(s.ring, 830, B, t, c3("gap")); op(s.ring, on(t, c3("gap"), tC + .3, .2));
-    op(s.glw, .7 * ramp(t, c4("closed") - .1, c4("closed") + .3)); popAt(s.kw, 900, 560, t, c4("closed"));
+    op(s.glw, .7 * ramp(t, c4("closed") - .1, c4("closed") + .3)); if (SHORT) popAt(s.kw, 900, 560, t, c4("closed")); else op(s.kw, 0);   /* FIX 17 Dec (round 2): the KEY WORDS box takes its place */
     s.T.run(t); };
   return s; })();
 
@@ -172,6 +172,9 @@ S.fir = (() => { const s = scene("fir", "#f3e3c3", "#e6cfa0"), st = xWhole(s), W
   el("rect", xA({x: WX - WW / 2 - 130, y: WY - WH / 2 - 76, width: WW + 260, height: 20, rx: 10, fill: "#6f4e37", "stroke-width": 5}), R);
   s.wl = g19Lights(R, [[WX - WW / 2 - 110, WY - WH / 2 - 52], [WX - 150, WY - WH / 2 - 22], [WX + 150, WY - WH / 2 - 22], [WX + WW / 2 + 110, WY - WH / 2 - 52]], 16, {r: 9});
   el("ellipse", {cx: 470, cy: 905, rx: 380, ry: 42, fill: "#9d0208", opacity: .55}, R); s.tree = g19Fir(R, 640, {snow: false, gifts: 4, sd: 9}); tf(s.tree, "translate(470 882)");
+  /* FIX 17 Dec (round 2, checker): the baubles swing in a wide arc from their hooks and glint in turn (the lights chase, the star pulses) */
+  s.tree.bb.forEach((b, j) => { const hy = -Math.max(8, 640 * .028) - 16; b.kfRun = t => { tf(b.sw, `rotate(${(13 * Math.sin(t * 2.2 + j * 1.7)).toFixed(2)} 0 ${hy.toFixed(1)})`);
+    op(b.gl, .4 + .6 * Math.max(0, Math.sin(((t * .9 + j * .37) % 1) * Math.PI * 2)) ** 2); }; });
   s.cA = chip(st, "🌲 A FIR TREE", "#2d6a4f", {fs: 54}); s.cB = chip(st, "❄️ OUTSIDE IN WINTER", "#4361ee", {fs: 50});
   s.lBare = g19Label(st, "no leaves at all", INK, 44); s.lFir = g19Label(st, "still green ✓", "#2d6a4f", 44);
   // C: a twig, close up
@@ -372,7 +375,7 @@ S.feast = (() => { const s = scene("feast", "#240046", "#3c096c"), st = xWhole(s
   { const g = SEC(0, "🇸🇬 SINGAPORE", "#d62828"), c = g.c; el("rect", {x: -150, y: -60, width: 1920, height: 1080, fill: xGrad([[0, "#ffe8d6"], [1, "#f6c7a0"]])}, c);
     el("rect", {x: -150, y: 880, width: 1920, height: 200, fill: "#b5835a"}, c); for (let i = 0; i < 12; i++) el("path", {d: `M${-150 + i * 170} 880 V1020`, stroke: "#9c6b43", "stroke-width": 4}, c);
     tWin(c, 810, 250, 620, 320, hdb); g.L = g19Lights(c, [[-150, 30], [300, 84], [810, 46], [1320, 84], [1770, 30]], 22, {r: 9});
-    const tr = g19Fir(c, 470, {snow: false, gifts: 3, sd: 3}); tf(tr, "translate(40 880)");
+    const tr = g19Fir(c, 420, {snow: false, gifts: 3, sd: 3}); tf(tr, "translate(1440 880)");   /* FIX 17 Dec (round 2): the tree stands right of the table, clear of the buddies */
     g.t = tTable(c, {people: [[430, "#f1c27d", "#d9d9d9", "#e63946", {longHair: true}], [810, "#8d5524", "#1b1b1b", "#06d6a0", {}], [1190, "#c68642", "#2b2b2b", "#ffb703", {longHair: true}]],
       cloth: ["#e63946", "#c1121f", "#ffd166"], candles: [300, 1320], steam: [[1010, 590], [1070, 584], [1120, 592]],
       dish: t => { const a = fLog(t); tf(a, "translate(560 690)"); const b = fTurkey(t, .82); tf(b, "translate(1070 676)"); return []; }});
@@ -412,7 +415,7 @@ S.feast = (() => { const s = scene("feast", "#240046", "#3c096c"), st = xWhole(s
     { const oh = nG(c, {transform: "translate(1180 424)"}); [[-120, 60, 70], [-60, 80, 96], [10, 70, 84], [70, 56, 62]].forEach(([x, w, h]) => el("path", xA({d: `M${x} 0 Q${x + w * .1} ${-h} ${x + w} ${-h * 1.05} Q${x + w * .55} ${-h * .5} ${x + w * .6} 0 Z`, fill: "#fdfdfd", "stroke-width": 3}), oh)); el("rect", {x: -140, y: -4, width: 230, height: 10, fill: "#e9c46a"}, oh); }
     g.gl = [0, 1, 2, 3, 4, 5, 6].map(i => el("path", {d: "M0 0 H40", stroke: "#fff", "stroke-width": 5, "stroke-linecap": "round", opacity: 0}, c));
     el("rect", {x: -150, y: 556, width: 1920, height: 330, fill: "#f4d58d"}, c); el("rect", {x: -150, y: 880, width: 1920, height: 200, fill: "#c8a27a"}, c); for (let i = 0; i < 9; i++) el("path", {d: `M-150 ${892 + i * 16} H1770`, stroke: "#a98467", "stroke-width": 3}, c);
-    const tr = g19Fir(c, 330, {snow: false, gifts: 2, sd: 6}); tf(tr, "translate(1560 880)");
+    const tr = g19Fir(c, 330, {snow: false, gifts: 2, sd: 6}); tf(tr, "translate(1460 880)");   /* FIX 17 Dec (round 2): clear of Basil */
     g.t = tTable(c, {people: [[430, "#e0ac69", "#1b1b1b", "#48cae4", {hat: true, legs: "#e0ac69", shoe: "#b08968"}], [810, "#f1c27d", "#e9c46a", "#ffffff", {longHair: true, hat: true, legs: "#f1c27d", shoe: "#b08968"}], [1190, "#8d5524", "#2b2b2b", "#f77f00", {legs: "#8d5524", shoe: "#495057"}]],
       cloth: ["#caf0f8", "#a2d2ff", "#ffffff"], legCol: "#e9ecef", chair: "#e9ecef",
       dish: t => { const a = fPrawns(t); tf(a, "translate(500 690)"); const b = fPavlova(t); tf(b, "translate(830 690)"); const d = fMangoes(t); tf(d, "translate(1150 694)"); return [a]; }});
@@ -431,7 +434,7 @@ S.feast = (() => { const s = scene("feast", "#240046", "#3c096c"), st = xWhole(s
       popAt(s.cc[j], 810, 70, t, at[j] - .2); op(s.cc[j], on(t, at[j] - .2, end[j] + .1, .2)); });
     { const g = s.sec[1]; tf(g.star, `translate(1300 ${f1(230 + 6 * Math.sin(t * 1.4))}) rotate(${f1(5 * Math.sin(t * 1.1))})`); op(g.star.halo, .5 + .3 * Math.sin(t * 3)); tf(g.star2, `translate(70 ${f1(190 + 5 * Math.sin(t * 1.6 + 1))}) rotate(${f1(-5 * Math.sin(t * 1.2))})`); op(g.star2.halo, .5 + .3 * Math.sin(t * 3 + 1)); }
     s.sec[2].sn.run(t, 1); s.sec[3].gl.forEach((e, j) => { const u2 = (t * .4 + j / 7) % 1; tf(e, `translate(${f1(-100 + j * 260 + 30 * Math.sin(t + j))} ${f1(440 + (j % 3) * 36)})`); op(e, .8 * Math.sin(Math.PI * u2)); });
-    s.T.run(t); };
+    s.T.run(t, 1 - ov); };   /* FIX 17 Dec (round 2): the buddies step out while all four tables show (they hid the USA diner and Sydney's tree) */
   return s; })();
 
 /* ======================================================================================================================
@@ -458,7 +461,7 @@ S.spin = (() => { const s = scene("spin", "#03045e", "#240046"), st = xWhole(s),
   s.pl = PL.map(([n, lon, lat, col]) => { const g = nG(s.B); g.dot = el("circle", xA({r: 15, fill: col, "stroke-width": 4}), g); g.lab = g19Label(g, n, INK, 34); g.badge = chip(g, "🎄 25 Dec!", "#d62828", {fs: 30}); g.lon = lon; g.lat = lat; g.D = ((-157.4 - lon) % 360 + 360) % 360; return g; });
   s.T = tTrio(st);
   const K0 = -157.4, cues = () => { const tB = mW([["spin3", "look"]]) - .2, tK = mW([["spin3", "midnight"]]), tN = mW([["spin3", "another"]]); return [tB, tK, Math.max(tK + 1, tN)]; };
-  const Dt = t => { const [tB, tK, tN] = cues(); if (t < tK) return -40 * (1 - ease(clamp((t - tB) / (tK - tB)))); if (t < tN) return 276.6 * ease((t - tK) / (tN - tK)); return 276.6 + 22 * (t - tN); };
+  const Dt = t => { const [tB, tK, tN] = cues(); if (t < tK) return -40 * (1 - ease(clamp((t - tB) / (tK - tB)))); if (t < tN) return 276.6 * ease((t - tK) / (tN - tK)); return 276.6 + 70 * (1 - Math.exp(-(t - tN) / 10)); };   /* FIX 17 Dec (round 2): stays below 360, so Kiritimati never crosses midnight a second time */
   const cross = D => { const [tB, , tN] = cues(); let lo = tB, hi = tN + 6; if (Dt(hi) < D) return 1e9; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (Dt(m) >= D) hi = m; else lo = m; } return hi; };
   s.run = t => { const t0 = SC.spin.t0, tQ = xSeg("spin1") ? xW("spin1", "who") - .1 : tSeg0("spin0") + .4, [tB] = cues(), m2 = w => xW("spin2", w), m3 = w => xW("spin3", w), m4 = w => xW("spin4", w);
     xVis(s.A, t < tB); xVis(s.B, t >= tB);
@@ -485,14 +488,69 @@ S.spin = (() => { const s = scene("spin", "#03045e", "#240046"), st = xWhole(s),
     { const yS = 905 + 225 * ease(ramp(t, tB - .1, tB + .5)); s.T.run(t, 1, SHORT ? [[475, yS], [615, yS], [1490, yS]] : null); } };
   return s; })();
 
-/* KIRIBATI (kir1, kir2): the old pictures re-cued (A the globe turns to Kiritimati, pinned, FIRST! -> B the atoll at midnight, the name
-   card on "means" -> C the timeline: Kiritimati 0 h, Singapore +6 h on "six", New York +19 h on "nineteen"); American Samoa dropped */
-{ const s = S.kiribati, X = h => 160 + h * 54; s.run = t => { const a = (w, f) => mW([["kir1", w, f]]), b = (w, f) => mW([["kir2", w, f]]), t0 = SC.kiribati.t0, tB = a("its", .78) - .15, tC = tSeg0("kir2") - .1;
-    xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, t >= tC); xVis(s.D, false);
-    const k = ease(ramp(t, t0 - .4, a("kiritimati") + .2)); s.gl.view(lerp(150, 202.6, k), lerp(10, 2, k)); tf(s.gl, `translate(810 ${f1(lerp(500, 600, k))}) scale(${lerp(1, 1.55, k).toFixed(3)})`);
-    s.gl.pinRun(s.pK, t, a("kiritimati")); xWordRun(s.first, 1440, 620, t, a("kiribati") + .25, 2.5, -10);
-    tf(s.ck, "translate(1500 520)"); s.ck.set(12, lerp(-5, 0, ramp(t, tB, tB + 1)) + Math.floor(Math.max(0, t - tB - 1) * 2) * .1); popAt(s.cB, 810, 70, t, tB + .2); popAt(s.nm, 810, 300, t, a("means"));
-    s.m.forEach((g, i) => { if (i > 2) { op(g, 0); return; } popAt(g, X([0, 6, 19][i]), 520, t, [tC + .1, b("six"), b("nineteen")][i]); }); popAt(s.cC, 810, 70, t, tC + .1); }; }
+/* KIRIBATI (kir1, kir1b, kir1c, kir2, kir3, kir4). FIX 17 Dec (round 2, checker): Socratic. Heart only asks; the buddies read the answers
+   off the globe and the clocks and work out the gaps themselves:
+   A Heart: "So, which place did midnight reach first?" the globe turns to the middle of the Pacific -> Momo names it (the pin on
+     "Kiritimati", FIRST! on "Kiribati") -> B Heart: "It is! Its name means Christmas." the atoll at midnight, the name card on "means"
+   -> C Heart: "At that moment, what time is it in Singapore and New York?" three clock cards: Kiritimati 12:00 AM 25 DEC; Singapore and
+     New York with their hands at 6:00 and 5:00 and a "?" -> Pip reads Singapore's ("6:00 PM", 24 DEC) and counts on: the hands sweep six
+     hours to midnight, a live count "+1 h ... +6 h", a shaded wedge of the hours, the date turns to 25 DEC -> Basil reads New York's
+     ("5:00 AM", 24 DEC): seven hours to noon (the wedge), then twelve more (a ring round the rim): +19 h. In Short 2 the cards stack
+     down the whole tall frame (the old timeline filled only its middle third); American Samoa dropped */
+{ const s = S.kiribati, RW = SHORT, E = el("g", {opacity: 0}, s.stage), EM = el("g", {}, s.stage);
+  const fmt = h => { const H = ((Math.floor(h + 1e-6) % 24) + 24) % 24, m = Math.floor((h - Math.floor(h + 1e-6)) * 6) * 10; return `${H % 12 === 0 ? 12 : H % 12}:${String(Math.max(0, m)).padStart(2, "0")} ${H < 12 ? "AM" : "PM"}`; };
+  const wedge = (r, h0, h1) => { const A = h => (h % 12) * Math.PI / 6, sw = (h1 - h0) * Math.PI / 6; if (sw <= .001) return "";
+    if (sw >= 2 * Math.PI - .001) return `M0 ${-r} A${r} ${r} 0 1 1 0 ${r} A${r} ${r} 0 1 1 0 ${-r} Z`;
+    const a0 = A(h0), a1 = a0 + sw; return `M0 0 L${(r * Math.sin(a0)).toFixed(1)} ${(-r * Math.cos(a0)).toFixed(1)} A${r} ${r} 0 ${sw > Math.PI ? 1 : 0} 1 ${(r * Math.sin(a1)).toFixed(1)} ${(-r * Math.cos(a1)).toFixed(1)} Z`; };
+  const arc = (r, h0, h1) => { const sw = Math.min(2 * Math.PI - .002, (h1 - h0) * Math.PI / 6); if (sw <= .001) return ""; const a0 = (h0 % 12) * Math.PI / 6, a1 = a0 + sw;
+    return `M${(r * Math.sin(a0)).toFixed(1)} ${(-r * Math.cos(a0)).toFixed(1)} A${r} ${r} 0 ${sw > Math.PI ? 1 : 0} 1 ${(r * Math.sin(a1)).toFixed(1)} ${(-r * Math.cos(a1)).toFixed(1)}`; };
+  const card = (name, icon, col) => { const g = el("g", {opacity: 0}, E), w = RW ? 1060 : 410, h = RW ? 400 : 600; g.w = w; g.h = h;
+    g.hl = el("rect", {x: -w / 2 - 16, y: -h / 2 - 16, width: w + 32, height: h + 32, rx: 56, fill: col, opacity: 0, filter: "url(#blur)"}, g);
+    el("rect", xA({x: -w / 2, y: -h / 2, width: w, height: h, rx: 40, fill: "#fff", "stroke-width": 7, filter: "url(#sh)"}), g);
+    el("path", xA({d: `M${-w / 2} ${-h / 2 + 40} A40 40 0 0 1 ${-w / 2 + 40} ${-h / 2} H${w / 2 - 40} A40 40 0 0 1 ${w / 2} ${-h / 2 + 40} V${-h / 2 + (RW ? 88 : 80)} H${-w / 2} Z`, fill: col, "stroke-width": 7}), g);
+    xT(g, 0, -h / 2 + (RW ? 64 : 56), name, RW ? 60 : 42, "#fff"); emo(g, RW ? -w / 2 + 70 : -w / 2 + 46, -h / 2 + (RW ? 44 : 40), RW ? 64 : 48, icon);
+    const r = RW ? 125 : 112; g.r = r; g.ck = dClock(g, r); tf(g.ck, RW ? `translate(${-w / 2 + 190} 55)` : "translate(0 -82)");
+    g.sec = el("path", {fill: col, opacity: .34}, g.ck); g.ck.insertBefore(g.sec, g.ck.childNodes[1]);
+    g.ring = el("path", {fill: "none", stroke: col, "stroke-width": r * .13, "stroke-linecap": "round", opacity: .9}, g.ck);
+    g.dn = emo(g.ck, 0, r * .45, r * .36, "🌙"); g.ck.appendChild(g.ck.childNodes[g.ck.childNodes.length - 1]);
+    const X0 = RW ? 40 : 0, Y0 = RW ? 30 : 108; g.tm = xT(g, X0, Y0, "?", RW ? 96 : 62, INK, {class: ""}); g.dt = xT(g, X0, Y0 + (RW ? 92 : 64), "", RW ? 60 : 42, "#6c757d", {class: ""});
+    g.tag = el("g", {opacity: 0}, g); const tw = RW ? 240 : 200, th = RW ? 96 : 72; g.tx = RW ? 385 : 0; g.ty = RW ? 55 : 238;
+    el("rect", {x: -tw / 2, y: -th / 2, width: tw, height: th, rx: th / 2, fill: col, stroke: INK, "stroke-width": 5, filter: "url(#sh)"}, g.tag);
+    g.tagT = tx(g.tag, {x: 0, y: (RW ? 60 : 44) * .36, "text-anchor": "middle", "font-size": RW ? 60 : 44, "font-weight": 700, fill: "#fff", class: "out", "stroke-width": 8}, "");
+    g.put = (hNow, h0, hA, showT, showD, tagOn) => { const H = ((Math.floor(hNow + 1e-6) % 24) + 24) % 24; g.ck.set(Math.floor(hNow + 1e-6), (hNow - Math.floor(hNow + 1e-6)) * 60);
+      set(g.sec, "d", wedge(r, h0, Math.min(hNow, hA))); set(g.ring, "d", hNow > hA ? arc(r * 1.12, hA, hNow) : "");
+      const dn = H >= 6 && H < 18 ? "☀️" : "🌙"; if (g.dn.textContent !== dn) g.dn.textContent = dn;
+      const tm = showT ? fmt(hNow) : "?"; if (g.tm.textContent !== tm) g.tm.textContent = tm;
+      const dt = showD ? (hNow >= 24 - 1e-6 ? "25 DEC 🎄" : "24 DEC") : ""; if (g.dt.textContent !== dt) { g.dt.textContent = dt; set(g.dt, "fill", dt.startsWith("25") ? "#d62828" : "#6c757d"); }
+      const n = Math.round(hNow - h0), tg = tagOn === true ? `+${n} h` : tagOn; if (tg && g.tagT.textContent !== tg) g.tagT.textContent = tg; }; return g; };
+  const K = [card("KIRITIMATI", "🏝️", "#f4a261"), card("SINGAPORE", "🌴", "#2d6a4f"), card("NEW YORK", "❄️", "#4361ee")];
+  const pos = RW ? [[600, -30], [600, 395], [600, 820]] : [[255, 450], [690, 450], [1125, 450]];   /* the episode's cards stay left of the KEY WORDS shelf; the buddy who reads a clock sits at the right */
+  K[0].put(24, 24, 24, true, true, "FIRST!");
+  s.qC = RW ? null : chip(E, "🕛 AT THE SAME MOMENT…", "#3a0ca3", {fs: 46});
+  s.moK = xBud(EM, "momo"); s.piK = xBud(E, "pip"); s.baK = xBud(E, "basil");
+  s.run = t => { const b = w => mW([["kir1b", w]]), c = w => mW([["kir1c", w]]), d = w => mW([["kir2", w]]), e = w => mW([["kir3", w]]), f = w => mW([["kir4", w]]),
+      t0 = SC.kiribati.t0, tB = tSeg0("kir1c") - .15, tC = tSeg0("kir2") - .1, g1b = xSeg("kir1b"), g3 = xSeg("kir3"), g4 = xSeg("kir4");
+    xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, false); xVis(s.D, false); op(E, ramp(t, tC - .1, tC + .15));
+    const k = ease(ramp(t, t0 - .4, b("kiritimati") + .2)); s.gl.view(lerp(150, 202.6, k), lerp(10, 2, k)); tf(s.gl, `translate(810 ${f1(lerp(500, 600, k))}) scale(${lerp(1, 1.55, k).toFixed(3)})`);
+    s.gl.pinRun(s.pK, t, b("kiritimati")); xWordRun(s.first, 1440, 620, t, b("kiribati") + .25, 2.5, -10);
+    xShow(s.moK, RW ? 1000 : -10, RW ? 1085 : 905, RW ? 290 : 280, "sit", t, {op: on(t, g1b.t0 - .45, Math.min(tB, g1b.t1 + .5), .3)});
+    if (RW) tf(s.B, "translate(810 560) scale(1.5) translate(-810 -560)");   /* Short 2: the atoll, its clock and its name fill the tall frame */
+    tf(s.ck, RW ? "translate(810 1050)" : "translate(1500 520)");   /* Short 2: the clock sits in the sea below the atoll, clear of the palms */ s.ck.set(12, lerp(-5, 0, ramp(t, tB, tB + 1)) + Math.floor(Math.max(0, t - tB - 1) * 2) * .1); popAt(s.cB, 810, 70, t, tB + .2); popAt(s.nm, 810, 300, t, c("means"));
+    // C: the clock cards pop as Heart names them
+    const tK = tC + .15, tS = d("singapore"), tN = d("york");
+    K.forEach((g, i) => { const [x, y] = pos[i], ta = [tK, tS, tN][i], hi = [on(t, tK, tS - .1, .25), on(t, g3.t0 - .25, g3.t1 + .3, .25), on(t, g4.t0 - .25, g4.t1 + .6, .25)][i];
+      tf(g, `translate(${x} ${y}) scale(${(Math.max(0, pop(t, ta)) * (1 + .03 * hi)).toFixed(3)})`); op(g, ramp(t, ta - .05, ta + .1)); op(g.hl, hi * (.55 + .25 * Math.sin(t * 4.5))); });
+    if (s.qC) popAt(s.qC, 690, 70, t, tK);
+    // Kiritimati: the FIRST! tag sways
+    tf(K[0].tag, `translate(${K[0].tx} ${K[0].ty}) rotate(${(4 * Math.sin(t * 3)).toFixed(2)}) scale(${Math.max(0, pop(t, tK + .4)).toFixed(3)})`); op(K[0].tag, ramp(t, tK + .35, tK + .5));
+    // Singapore: Pip reads 6:00 PM, 24 DEC, then counts on six hours to midnight
+    const hS = 18 + 6 * ease(ramp(t, e("six#2"), e("midnight") + .25)); K[1].put(hS, 18, 24, t >= e("six") - .05, t >= e("evening") - .05, hS - 18 >= .5);
+    tf(K[1].tag, `translate(${K[1].tx} ${K[1].ty}) scale(${(hS - 18 >= .5 ? 1 + .12 * Math.max(0, 1 - 3 * ((hS * 1) % 1)) * (hS < 24 ? 1 : 0) + .1 * Math.max(0, pop(t, e("midnight") + .25) - 1) : 0).toFixed(3)})`); op(K[1].tag, hS - 18 >= .5 ? 1 : 0);
+    // New York: Basil reads 5:00 AM, 24 DEC, then seven hours to noon and twelve more
+    const hN = 5 + 7 * ease(ramp(t, f("seven"), f("noon") + .25)) + 12 * ease(ramp(t, f("twelve"), f("nineteen") + .1)); K[2].put(hN, 5, 12, t >= f("five") - .05, t >= f("morning") - .05, hN - 5 >= .5);
+    tf(K[2].tag, `translate(${K[2].tx} ${K[2].ty}) scale(${(hN - 5 >= .5 ? 1 + .12 * Math.max(0, 1 - 3 * (hN % 1)) * (hN < 24 ? 1 : 0) + .25 * Math.max(0, pop(t, f("nineteen") + .1) - 1) : 0).toFixed(3)})`); op(K[2].tag, hN - 5 >= .5 ? 1 : 0);
+    // the buddies who read the clocks (the episode only: in Short 2 the cards fill the frame)
+    if (!RW) { xShow(s.piK, 1480, 905, 260, "sit", t, {flip: true, op: on(t, g3.t0 - .45, g3.t1 + .2, .25)}); xShow(s.baK, 1665, 905, 250, "sit", t, {flip: true, op: on(t, g4.t0 - .2, g4.t1 + .8, .25)}); } else { op(s.piK, 0); op(s.baK, 0); } }; }
 
 /* TURN (momo4, turn, turn2, turn3): the old pictures re-cued to the new lines; Pip (the tilt) and Basil (the spin) say the two ideas */
 { const s = S.turn, st = s.A.parentNode; s.T = tTrio(st); s.run = t => { const tA = tSeg0("turn") - .1, tB = xW("turn2", "same") - .1, tR = xW("turn3", "different") - .1;
@@ -501,7 +559,7 @@ S.spin = (() => { const s = scene("spin", "#03045e", "#240046"), st = xWhole(s),
     xShow(s.pan.bP, 170, 900, 330, "cheer", t); xShow(s.pan.bB, 810, 900, 330, "cheer", t); xShow(s.pan.bM, 1450, 900, 330, "cheer", t, {flip: true}); s.pan.dates.forEach((c, i) => popAt(c, [170, 810, 1248][i], 70, t, -10, i === 2 ? .9 : 1));
     popAt(s.right, 810, 480, t, tA + .2);
     tf(s.sunL, "translate(-40 330)"); s.sunL.run(t); s.eL.at(380, 330, (t - tB) * 30, 0); popAt(s.tL, 380, 640, t, xW("turn2", "tilt") - .2);
-    op(s.R, ramp(t, tR - .05, tR + .1)); s.eR.view(100 + (t - tR) * 90, 30); tf(s.eR, "translate(1240 330)"); tf(s.arr, "translate(1240 330)"); popAt(s.tR, 1240, 640, t, xW("turn3", "spin") - .2);
+    op(s.R, ramp(t, tR - .05, tR + .1)); s.eR.view(100 + (t - tR) * 90, 30); tf(s.eR, "translate(1120 330)"); tf(s.arr, "translate(1120 330)"); popAt(s.tR, 1120, 640, t, xW("turn3", "spin") - .2);   /* FIX 17 Dec (round 2): clear of the KEY WORDS shelf */
     s.T.run(t, ramp(t, tB - .2, tB + .2), [[-50, 905], [5000, 905], [1680, 905]]); }; }
 
 /* ======================================================================================================================
@@ -554,7 +612,11 @@ if (SHORT) { const L = (n, f) => { if (S[n] && TL.scenes.some(q => q.scene === n
    - ROTATION: its big box waits top left, off the globe, then flies to the shelf as the others do;
    - the end: LIKE, the bell and SUBSCRIBED clear away before the NEXT TIME card comes in, so the card stands alone (4 s and more) */
 const tPost = [];
-{ let R; Object.defineProperty(window, "render", {configurable: true, get: () => R, set: f => { R = t => { f(t); tPost.forEach(h => h(t)); }; }}); }
+/* FIX 17 Dec (round 2): this hook now chains to the one already there (kit_fixes.js KF: it moves every textured Sun, the tree lights,
+   baubles, tinsel and stars, the globes' clouds). Replacing it had frozen them all */
+{ const d0 = Object.getOwnPropertyDescriptor(window, "render"); let R;
+  Object.defineProperty(window, "render", {configurable: true, enumerable: true, get: () => R, set: f => { const g = typeof f === "function" ? t => { f(t); tPost.forEach(h => h(t)); } : f;
+    if (d0 && d0.set) { d0.set.call(window, g); R = d0.get.call(window); } else R = g; }}); }
 if (!SHORT && SC.feast) { const nx = TL.scenes.map(q => q.t0).filter(x => x > SC.feast.t0).sort((a, b) => a - b)[0] || TL.END;
   let fA = SC.feast.t0 - .2; TL.kws.forEach(k => { if (k.t < SC.feast.t0 + 1) fA = Math.max(fA, k.t + 2.55); });
   const fB = nx - .4;
@@ -563,6 +625,12 @@ if (!SHORT && SC.feast) { const nx = TL.scenes.map(q => q.t0).filter(x => x > SC
 if (!SHORT) tPost.push(t => { const K = KW.find(q => q.k.label.includes("ROTATION")); if (!K) return; const t0 = K.k.t, tf0 = t0 + 1.9;
   if (t < t0 - .05 || t > tf0 + .7) return; const fly = ramp(t, tf0, tf0 + .6), sx = 1880 - K.sw / 2, sy = 124 + K.i * 56;
   tf(K.g, `translate(${lerp(430, sx, fly)} ${lerp(250, sy, fly) - Math.sin(fly * Math.PI) * 40})`); });
+/* FIX 17 Dec (round 2, checker): CLOSED CIRCUIT's box no longer covers the switch: it pops smaller in the empty middle of the loop on
+   "closed" and lands on the shelf about 1.7 s later, a second before the dissolve */
+if (!SHORT) tPost.push(t => { const K = KW.find(q => q.k.label.includes("CLOSED CIRCUIT")); if (!K) return; const t0 = K.k.t, tf0 = t0 + 1.15, tfly = .6;
+  if (t < t0 - .05 || t > t0 + 2.6) return; const fly = ramp(t, tf0, tf0 + tfly), sx = 1880 - K.sw / 2, sy = 124 + K.i * 56;
+  tf(K.g, `translate(${f1(lerp(1050, sx, fly))} ${f1(lerp(610, sy, fly) - Math.sin(fly * Math.PI) * 60)})`); tf(K.big, `scale(${(Math.max(0, pop(t, t0, .5)) * lerp(.72, .46, fly)).toFixed(4)})`);
+  op(K.big, 1 - ramp(t, tf0 + tfly * .6, tf0 + tfly)); op(K.small, ramp(t, tf0 + tfly * .5, tf0 + tfly)); });
 /* the engine's cinema line turns a hidden shelf back on (0 || 1): after "Now you know!" the KEY WORDS heading stays away */
 if (!SHORT && SC.nyk) tPost.push(t => { if (t > SC.nyk.t0 - .5) op($("shelf"), Math.min(+$("shelf").getAttribute("opacity"), 1 - ramp(t, SC.nyk.t0 - .5, SC.nyk.t0))); });
 if (!SHORT && S.subx) { const r0 = S.subx.run; S.subx.run = t => { r0(t); op(S.subx.stage, 1 - ramp(t, ENDT - .8, ENDT - .3)); }; }
@@ -570,3 +638,13 @@ if (!SHORT && S.subx) { const r0 = S.subx.run; S.subx.run = t => { r0(t); op(S.s
 /* scenes the timeline no longer plays (EP28's first cut, the old POV journey, the Thanksgiving and Sydney stops): removed, faster frames */
 (() => { const used = new Set(TL.scenes.map(q => q.scene)); Object.keys(S).forEach(n => { if (n !== "end" && !used.has(n)) { tKill(n); delete S[n]; } });
   KF.items = KF.items.filter(g => g.isConnected); })();
+/* FIX 17 Dec (round 2, checker): Sydney's table Sun is small and sits on a pale sky, where its corona barely shows: it gets a warm sunburst
+   behind it that turns and pulses */
+if (S.feast && S.feast.sec && S.feast.sec[3] && S.feast.sec[3].sun) { const sn = S.feast.sec[3].sun, R = 70, ry = el("g", {}, sn); sn.insertBefore(ry, sn.glow);
+  for (let i = 0; i < 12; i++) el("path", {d: `M${-R * .17} ${-R * 1.04} L0 ${-R * (i % 2 ? 1.42 : 1.62)} L${R * .17} ${-R * 1.04} Z`, fill: i % 2 ? "#ffb703" : "#ffd166", stroke: "#f48c06", "stroke-width": 3, "stroke-linejoin": "round", transform: `rotate(${i * 30})`}, ry);
+  const f0 = sn.kfRun; sn.kfRun = t => { f0(t); tf(ry, `rotate(${((t * 18) % 360).toFixed(2)}) scale(${(1 + .09 * Math.sin(t * 3)).toFixed(4)})`); op(ry, .8 + .2 * Math.sin(t * 3)); }; }
+/* FIX 17 Dec (round 2, checker): every textured Sun is visibly alive wherever it appears: on top of its own slow motion the corona turns
+   and breathes, and the glow pulses */
+KF.items.forEach(g => { if (!(g.cor && g.glow && g.gr && g.prom)) return; const f = g.kfRun;
+  g.kfRun = t => { f(t); const w = Math.sin(t * 2.3), w2 = Math.sin(t * 2.3 + .8); tf(g.cor, `rotate(${((t * 12) % 360).toFixed(2)}) scale(${(1 + .1 * w).toFixed(4)})`); op(g.cor, .55 + .3 * w);
+    tf(g.glow, `scale(${(1 + .14 * w2).toFixed(4)})`); op(g.glow, .8 + .2 * w2); }; });   /* stronger, so even a small Sun on a pale sky (Sydney's table) visibly glows and turns */

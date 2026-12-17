@@ -791,525 +791,593 @@ It's only half past four,
 and it's already getting dark!
 
 199
-00:04:38,816 --> 00:04:39,766
-In New York,
+00:04:38,816 --> 00:04:40,576
+Look at the thermometer.
 
 200
-00:04:39,766 --> 00:04:41,206
-it's often close to freezing
+00:04:40,576 --> 00:04:42,038
+How cold is it?
 
 201
-00:04:41,206 --> 00:04:42,356
-in December.
+00:04:42,038 --> 00:04:43,268
+Zero degrees!
 
 202
-00:04:42,356 --> 00:04:43,606
-But snow on Christmas Day
+00:04:43,268 --> 00:04:44,676
+That's freezing!
 
 203
-00:04:43,606 --> 00:04:45,685
-itself is actually rare!
+00:04:44,676 --> 00:04:45,636
+So does New York get
 
 204
-00:04:45,685 --> 00:04:46,961
-Rare?!
+00:04:45,636 --> 00:04:47,736
+snow every Christmas Day?
 
 205
-00:04:46,961 --> 00:04:48,101
-Many families put up a
+00:04:47,736 --> 00:04:49,849
+Here are ten Christmas mornings.
 
 206
-00:04:48,101 --> 00:04:49,351
-fir tree.
+00:04:49,849 --> 00:04:51,609
+Only one had snow?!
 
 207
-00:04:49,351 --> 00:04:50,951
-Look out of the window.
+00:04:51,609 --> 00:04:52,919
+So a snowy Christmas is
 
 208
-00:04:50,951 --> 00:04:52,854
-What's different about the trees?
+00:04:52,919 --> 00:04:53,996
+rare!
 
 209
-00:04:52,854 --> 00:04:53,804
-The big tree lost all
+00:04:53,996 --> 00:04:55,136
+Many families put up a
 
 210
-00:04:53,804 --> 00:04:54,764
-its leaves.
+00:04:55,136 --> 00:04:56,386
+fir tree.
 
 211
-00:04:54,764 --> 00:04:55,554
-But the fir is still
+00:04:56,386 --> 00:04:57,986
+Look out of the window.
 
 212
-00:04:55,554 --> 00:04:56,585
-green!
+00:04:57,986 --> 00:04:59,890
+What's different about the trees?
 
 213
-00:04:56,585 --> 00:04:57,765
-Its leaves are thin like
+00:04:59,890 --> 00:05:00,840
+The big tree lost all
 
 214
-00:04:57,765 --> 00:04:58,485
-needles,
+00:05:00,840 --> 00:05:01,800
+its leaves.
 
 215
-00:04:58,485 --> 00:05:00,288
-and shiny like wax.
+00:05:01,800 --> 00:05:02,590
+But the fir is still
 
 216
-00:05:00,288 --> 00:05:01,588
-Look under the snow!
+00:05:02,590 --> 00:05:03,621
+green!
 
 217
-00:05:01,588 --> 00:05:02,188
-In winter,
+00:05:03,621 --> 00:05:04,801
+Its leaves are thin like
 
 218
-00:05:02,188 --> 00:05:03,338
-the ground freezes,
+00:05:04,801 --> 00:05:05,521
+needles,
 
 219
-00:05:03,338 --> 00:05:04,428
-so the roots can hardly
+00:05:05,521 --> 00:05:07,324
+and shiny like wax.
 
 220
-00:05:04,428 --> 00:05:05,638
-get water!
+00:05:07,324 --> 00:05:08,624
+Look under the snow!
 
 221
-00:05:05,638 --> 00:05:06,938
-So how do waxy needles
+00:05:08,624 --> 00:05:09,224
+In winter,
 
 222
-00:05:06,938 --> 00:05:07,743
-help?
+00:05:09,224 --> 00:05:10,374
+the ground freezes,
 
 223
-00:05:07,743 --> 00:05:09,233
-It's like a raincoat!
+00:05:10,374 --> 00:05:11,464
+so the roots can hardly
 
 224
-00:05:09,233 --> 00:05:10,383
-The wax keeps the water
+00:05:11,464 --> 00:05:12,674
+get water!
 
 225
-00:05:10,383 --> 00:05:10,823
-in,
+00:05:12,674 --> 00:05:13,974
+So how do waxy needles
 
 226
-00:05:10,823 --> 00:05:11,833
-so the tree doesn't dry
+00:05:13,974 --> 00:05:14,779
+help?
 
 227
-00:05:11,833 --> 00:05:12,920
-out!
+00:05:14,779 --> 00:05:16,269
+It's like a raincoat!
 
 228
-00:05:12,920 --> 00:05:13,560
-Reindeer,
+00:05:16,269 --> 00:05:17,419
+The wax keeps the water
 
 229
-00:05:13,560 --> 00:05:15,000
-from the Santa story,
+00:05:17,419 --> 00:05:17,859
+in,
 
 230
-00:05:15,000 --> 00:05:16,240
-are real animals of the
+00:05:17,859 --> 00:05:18,869
+so the tree doesn't dry
 
 231
-00:05:16,240 --> 00:05:17,530
-far north.
+00:05:18,869 --> 00:05:19,955
+out!
 
 232
-00:05:17,530 --> 00:05:19,304
-Look closely at one hair.
+00:05:19,955 --> 00:05:20,595
+Reindeer,
 
 233
-00:05:19,304 --> 00:05:19,934
-It's hollow,
+00:05:20,595 --> 00:05:22,035
+from the Santa story,
 
 234
-00:05:19,934 --> 00:05:21,184
-and full of air!
+00:05:22,035 --> 00:05:23,275
+are real animals of the
 
 235
-00:05:21,184 --> 00:05:23,370
-Like a puffy winter jacket!
+00:05:23,275 --> 00:05:24,565
+far north.
 
 236
-00:05:23,370 --> 00:05:24,480
-The trapped air keeps the
+00:05:24,565 --> 00:05:26,340
+Look closely at one hair.
 
 237
-00:05:24,480 --> 00:05:25,608
-warmth in!
+00:05:26,340 --> 00:05:26,970
+It's hollow,
 
 238
-00:05:25,608 --> 00:05:27,038
-And those wide hooves spread
+00:05:26,970 --> 00:05:28,220
+and full of air!
 
 239
-00:05:27,038 --> 00:05:28,148
-out like snowshoes,
+00:05:28,220 --> 00:05:30,406
+Like a puffy winter jacket!
 
 240
-00:05:28,148 --> 00:05:28,978
-so they don't sink in
+00:05:30,406 --> 00:05:31,516
+The trapped air keeps the
 
 241
-00:05:28,978 --> 00:05:30,110
-the snow!
+00:05:31,516 --> 00:05:32,644
+warmth in!
 
 242
-00:05:30,110 --> 00:05:32,960
-These are called structural adaptations.
+00:05:32,644 --> 00:05:34,074
+And those wide hooves spread
 
 243
-00:05:33,113 --> 00:05:34,133
-And what's on the Christmas
+00:05:34,074 --> 00:05:35,184
+out like snowshoes,
 
 244
-00:05:34,133 --> 00:05:35,163
-table?
+00:05:35,184 --> 00:05:36,014
+so they don't sink in
 
 245
-00:05:35,163 --> 00:05:36,403
-Each country has its own
+00:05:36,014 --> 00:05:37,145
+the snow!
 
 246
-00:05:36,403 --> 00:05:37,539
-favourites.
+00:05:37,145 --> 00:05:39,995
+These are called structural adaptations.
 
 247
-00:05:37,539 --> 00:05:38,389
-In Singapore,
+00:05:40,148 --> 00:05:41,168
+And what's on the Christmas
 
 248
-00:05:38,389 --> 00:05:39,579
-a log cake and roast
+00:05:41,168 --> 00:05:42,198
+table?
 
 249
-00:05:39,579 --> 00:05:40,419
-turkey!
+00:05:42,198 --> 00:05:43,438
+Each country has its own
 
 250
-00:05:40,419 --> 00:05:41,149
-And in Kerala,
+00:05:43,438 --> 00:05:44,574
+favourites.
 
 251
-00:05:41,149 --> 00:05:41,829
-in India,
+00:05:44,574 --> 00:05:45,424
+In Singapore,
 
 252
-00:05:41,829 --> 00:05:43,380
-a rich plum cake!
+00:05:45,424 --> 00:05:46,614
+a log cake and roast
 
 253
-00:05:43,380 --> 00:05:45,110
-In the USA: roast ham
+00:05:46,614 --> 00:05:47,454
+turkey!
 
 254
-00:05:45,110 --> 00:05:45,720
-or turkey,
+00:05:47,454 --> 00:05:48,184
+And in Kerala,
 
 255
-00:05:45,720 --> 00:05:47,516
-and gingerbread cookies!
+00:05:48,184 --> 00:05:48,864
+in India,
 
 256
-00:05:47,516 --> 00:05:49,116
-And in Sydney: cold prawns,
+00:05:48,864 --> 00:05:50,415
+a rich plum cake!
 
 257
-00:05:49,116 --> 00:05:50,636
-pavlova and mangoes.
+00:05:50,415 --> 00:05:52,145
+In the USA: roast ham
 
 258
-00:05:50,636 --> 00:05:51,636
-Cool food for a summer
+00:05:52,145 --> 00:05:52,755
+or turkey,
 
 259
-00:05:51,636 --> 00:05:53,066
-Christmas!
+00:05:52,755 --> 00:05:54,551
+and gingerbread cookies!
 
 260
-00:05:55,856 --> 00:05:57,036
-So who gets Christmas Day
+00:05:54,551 --> 00:05:56,151
+And in Sydney: cold prawns,
 
 261
-00:05:57,036 --> 00:05:58,116
-first?
+00:05:56,151 --> 00:05:57,671
+pavlova and mangoes.
 
 262
-00:05:58,116 --> 00:05:59,656
-Watch the Earth spin.
+00:05:57,671 --> 00:05:58,671
+Cool food for a summer
 
 263
-00:05:59,656 --> 00:06:01,426
-Everyone at the same time?
+00:05:58,671 --> 00:06:00,101
+Christmas!
 
 264
-00:06:01,426 --> 00:06:03,100
-It's the same date!
+00:06:02,892 --> 00:06:04,072
+So who gets Christmas Day
 
 265
-00:06:03,100 --> 00:06:03,370
-No,
+00:06:04,072 --> 00:06:05,152
+first?
 
 266
-00:06:03,370 --> 00:06:04,320
-look!
+00:06:05,152 --> 00:06:06,692
+Watch the Earth spin.
 
 267
-00:06:04,320 --> 00:06:05,570
-As the Earth spins,
+00:06:06,692 --> 00:06:08,462
+Everyone at the same time?
 
 268
-00:06:05,570 --> 00:06:07,370
-midnight sweeps around the world,
+00:06:08,462 --> 00:06:10,136
+It's the same date!
 
 269
-00:06:07,370 --> 00:06:09,211
-one place after another.
+00:06:10,136 --> 00:06:10,406
+No,
 
 270
-00:06:09,211 --> 00:06:10,131
-So day and night come
+00:06:10,406 --> 00:06:11,356
+look!
 
 271
-00:06:10,131 --> 00:06:11,631
-from the Earth spinning!
+00:06:11,356 --> 00:06:12,606
+As the Earth spins,
 
 272
-00:06:11,631 --> 00:06:14,338
-One whole spin takes 24 hours.
+00:06:12,606 --> 00:06:14,406
+midnight sweeps around the world,
 
 273
-00:06:14,338 --> 00:06:15,378
-The first place to reach
+00:06:14,406 --> 00:06:16,246
+one place after another.
 
 274
-00:06:15,378 --> 00:06:17,328
-Christmas Day is Kiritimati,
+00:06:16,246 --> 00:06:17,166
+So day and night come
 
 275
-00:06:17,328 --> 00:06:18,788
-in Kiribati.
+00:06:17,166 --> 00:06:18,666
+from the Earth spinning!
 
 276
-00:06:18,788 --> 00:06:20,530
-Its name means Christmas!
+00:06:18,666 --> 00:06:21,373
+One whole spin takes 24 hours.
 
 277
-00:06:20,530 --> 00:06:22,800
-Singapore gets there 6 hours later,
+00:06:21,373 --> 00:06:21,773
+So,
 
 278
-00:06:22,800 --> 00:06:23,650
-and New York,
+00:06:21,773 --> 00:06:23,103
+which place did midnight reach
 
 279
-00:06:23,650 --> 00:06:25,570
-19 hours later!
+00:06:23,103 --> 00:06:23,996
+first?
 
 280
-00:06:25,715 --> 00:06:26,715
-So who was right about
+00:06:23,996 --> 00:06:24,606
+Kiritimati,
 
 281
-00:06:26,715 --> 00:06:27,896
-Christmas?
+00:06:24,606 --> 00:06:25,826
+in Kiribati!
 
 282
-00:06:27,896 --> 00:06:29,068
-You all were!
+00:06:25,826 --> 00:06:26,116
+Hey,
 
 283
-00:06:29,068 --> 00:06:29,818
-Same date,
+00:06:26,116 --> 00:06:28,010
+that sounds like Christmas!
 
 284
-00:06:29,818 --> 00:06:31,108
-different weather.
+00:06:28,010 --> 00:06:29,170
+It is!
 
 285
-00:06:31,108 --> 00:06:32,595
-That's the tilt!
+00:06:29,170 --> 00:06:30,907
+Its name means Christmas.
 
 286
-00:06:32,595 --> 00:06:33,755
-Different times.
+00:06:30,907 --> 00:06:31,897
+At that moment,
 
 287
-00:06:33,755 --> 00:06:35,405
-That's the spin!
+00:06:31,897 --> 00:06:32,817
+what time is it in
 
 288
-00:06:35,547 --> 00:06:37,507
-Now for the textbook links!
+00:06:32,817 --> 00:06:34,591
+Singapore and New York?
 
 289
-00:06:37,507 --> 00:06:39,267
-In Primary Three: day and
+00:06:34,591 --> 00:06:36,201
+Singapore's clock says six in
 
 290
-00:06:39,267 --> 00:06:40,647
-night happen because the Earth
+00:06:36,201 --> 00:06:37,261
+the evening.
 
 291
-00:06:40,647 --> 00:06:41,467
-rotates,
+00:06:37,261 --> 00:06:39,350
+Six more hours to midnight!
 
 292
-00:06:41,467 --> 00:06:43,687
-once every 24 hours.
+00:06:39,350 --> 00:06:40,320
+New York's says five in
 
 293
-00:06:43,687 --> 00:06:45,497
-In Primary Five: a closed
+00:06:40,320 --> 00:06:41,290
+the morning.
 
 294
-00:06:45,497 --> 00:06:47,607
-circuit lets the current flow.
+00:06:41,290 --> 00:06:42,390
+Seven hours to noon,
 
 295
-00:06:47,607 --> 00:06:50,767
-In Primary Six: structural adaptations
+00:06:42,390 --> 00:06:43,730
+then twelve more.
 
 296
-00:06:50,767 --> 00:06:51,857
-help the fir and the
+00:06:43,730 --> 00:06:45,470
+19 hours!
 
 297
-00:06:51,857 --> 00:06:54,027
-reindeer cope with the cold.
+00:06:45,613 --> 00:06:46,613
+So who was right about
 
 298
-00:06:54,178 --> 00:06:56,098
-Try this with a grown-up!
+00:06:46,613 --> 00:06:47,794
+Christmas?
 
 299
-00:06:56,098 --> 00:06:57,038
-In a dark room,
+00:06:47,794 --> 00:06:48,966
+You all were!
 
 300
-00:06:57,038 --> 00:06:58,358
-shine a torch straight down
+00:06:48,966 --> 00:06:49,716
+Same date,
 
 301
-00:06:58,358 --> 00:06:59,428
-at some paper,
+00:06:49,716 --> 00:06:51,006
+different weather.
 
 302
-00:06:59,428 --> 00:07:00,828
-then at a slant.
+00:06:51,006 --> 00:06:52,493
+That's the tilt!
 
 303
-00:07:00,828 --> 00:07:02,518
-Trace both spots.
+00:06:52,493 --> 00:06:53,653
+Different times.
 
 304
-00:07:02,518 --> 00:07:03,358
-Which one is bigger,
+00:06:53,653 --> 00:06:55,303
+That's the spin!
 
 305
-00:07:03,358 --> 00:07:04,768
-and dimmer?
+00:06:55,446 --> 00:06:57,406
+Now for the textbook links!
 
 306
-00:07:05,213 --> 00:07:06,613
-Think about it!
+00:06:57,406 --> 00:06:59,166
+In Primary Three: day and
 
 307
-00:07:06,613 --> 00:07:08,943
-A power station splits atoms.
+00:06:59,166 --> 00:07:00,546
+night happen because the Earth
 
 308
-00:07:08,943 --> 00:07:10,473
-The Sun gets energy from
+00:07:00,546 --> 00:07:01,366
+rotates,
 
 309
-00:07:10,473 --> 00:07:12,363
-atoms in a different way.
+00:07:01,366 --> 00:07:03,586
+once every 24 hours.
 
 310
-00:07:12,363 --> 00:07:13,643
-What happens to the atoms
+00:07:03,586 --> 00:07:05,396
+In Primary Five: a closed
 
 311
-00:07:13,643 --> 00:07:15,093
-inside the Sun?
+00:07:05,396 --> 00:07:07,506
+circuit lets the current flow.
 
 312
-00:07:15,093 --> 00:07:16,913
-Answer next time!
+00:07:07,506 --> 00:07:10,666
+In Primary Six: structural adaptations
 
 313
-00:07:17,162 --> 00:07:18,512
-So remember.
+00:07:10,666 --> 00:07:11,756
+help the fir and the
 
 314
-00:07:18,512 --> 00:07:19,822
-Christmas is on the same
+00:07:11,756 --> 00:07:13,926
+reindeer cope with the cold.
 
 315
-00:07:19,822 --> 00:07:21,312
-date everywhere.
+00:07:14,076 --> 00:07:15,996
+Try this with a grown-up!
 
 316
-00:07:21,312 --> 00:07:22,822
-As the tilted Earth travels
+00:07:15,996 --> 00:07:16,936
+In a dark room,
 
 317
-00:07:22,822 --> 00:07:23,972
-around the Sun,
+00:07:16,936 --> 00:07:18,256
+shine a torch straight down
 
 318
-00:07:23,972 --> 00:07:25,242
-it's winter in New York
+00:07:18,256 --> 00:07:19,326
+at some paper,
 
 319
-00:07:25,242 --> 00:07:27,052
-and summer in Sydney.
+00:07:19,326 --> 00:07:20,726
+then at a slant.
 
 320
-00:07:27,052 --> 00:07:28,552
-Its spin brings Christmas Day
+00:07:20,726 --> 00:07:22,416
+Trace both spots.
 
 321
-00:07:28,552 --> 00:07:30,362
-to Kiritimati first.
+00:07:22,416 --> 00:07:23,256
+Which one is bigger,
 
 322
-00:07:30,362 --> 00:07:31,172
-And Singapore,
+00:07:23,256 --> 00:07:24,666
+and dimmer?
 
 323
-00:07:31,172 --> 00:07:32,012
-near the equator,
+00:07:25,111 --> 00:07:26,511
+Think about it!
 
 324
-00:07:32,012 --> 00:07:34,052
-stays warm all year!
+00:07:26,511 --> 00:07:28,841
+A power station splits atoms.
 
 325
-00:07:34,558 --> 00:07:36,717
-Now you know!
+00:07:28,841 --> 00:07:30,371
+The Sun gets energy from
 
 326
-00:07:37,157 --> 00:07:37,817
-Grown-ups,
+00:07:30,371 --> 00:07:32,261
+atoms in a different way.
 
 327
-00:07:37,817 --> 00:07:39,117
-if you liked this,
+00:07:32,261 --> 00:07:33,541
+What happens to the atoms
 
 328
-00:07:39,117 --> 00:07:40,597
-click like and subscribe for
+00:07:33,541 --> 00:07:34,991
+inside the Sun?
 
 329
-00:07:40,597 --> 00:07:42,607
+00:07:34,991 --> 00:07:36,811
+Answer next time!
+
+330
+00:07:37,061 --> 00:07:38,411
+So remember.
+
+331
+00:07:38,411 --> 00:07:39,721
+Christmas is on the same
+
+332
+00:07:39,721 --> 00:07:41,211
+date everywhere.
+
+333
+00:07:41,211 --> 00:07:42,721
+As the tilted Earth travels
+
+334
+00:07:42,721 --> 00:07:43,871
+around the Sun,
+
+335
+00:07:43,871 --> 00:07:45,141
+it's winter in New York
+
+336
+00:07:45,141 --> 00:07:46,951
+and summer in Sydney.
+
+337
+00:07:46,951 --> 00:07:48,451
+Its spin brings Christmas Day
+
+338
+00:07:48,451 --> 00:07:50,261
+to Kiritimati first.
+
+339
+00:07:50,261 --> 00:07:51,071
+And Singapore,
+
+340
+00:07:51,071 --> 00:07:51,911
+near the equator,
+
+341
+00:07:51,911 --> 00:07:53,951
+stays warm all year!
+
+342
+00:07:54,456 --> 00:07:56,615
+Now you know!
+
+343
+00:07:57,055 --> 00:07:57,715
+Grown-ups,
+
+344
+00:07:57,715 --> 00:07:59,015
+if you liked this,
+
+345
+00:07:59,015 --> 00:08:00,495
+click like and subscribe for
+
+346
+00:08:00,495 --> 00:08:02,505
 more science from your world!

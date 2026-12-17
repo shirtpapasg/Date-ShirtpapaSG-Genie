@@ -104,7 +104,23 @@
   {
    "id": "kir1",
    "scene": "kiribati",
-   "text": "The first place to reach Christmas Day is Kiritimati, in Kiribati. Its name means Christmas!",
+   "text": "So, which place did midnight reach first?",
+   "sfx": [
+    [
+     "whoosh",
+     "which"
+    ],
+    [
+     "ep09_tick",
+     "midnight"
+    ]
+   ]
+  },
+  {
+   "id": "kir1b",
+   "scene": "kiribati",
+   "who": "momo",
+   "text": "Kiritimati, in Kiribati! Hey, that sounds like Christmas!",
    "sfx": [
     [
      "ping",
@@ -115,6 +131,17 @@
      "kiribati"
     ],
     [
+     "jiggle@-6",
+     "sounds"
+    ]
+   ]
+  },
+  {
+   "id": "kir1c",
+   "scene": "kiribati",
+   "text": "It is! Its name means Christmas.",
+   "sfx": [
+    [
      "tada@-4",
      "means"
     ]
@@ -123,19 +150,63 @@
   {
    "id": "kir2",
    "scene": "kiribati",
-   "text": "Singapore gets there six hours later, and New York, nineteen hours later!",
+   "text": "At that moment, what time is it in Singapore and New York?",
    "sfx": [
     [
      "ep09_tick",
-     "six"
+     "time"
     ],
     [
+     "pop",
+     "singapore"
+    ],
+    [
+     "pop",
+     "york"
+    ]
+   ]
+  },
+  {
+   "id": "kir3",
+   "scene": "kiribati",
+   "who": "pip",
+   "text": "Singapore's clock says six in the evening. Six more hours to midnight!",
+   "sfx": [
+    [
      "ep09_tick",
-     "nineteen"
+     "evening"
+    ],
+    [
+     "coil_spin@-8",
+     "hours"
     ],
     [
      "ding",
-     "later#2"
+     "midnight"
+    ]
+   ]
+  },
+  {
+   "id": "kir4",
+   "scene": "kiribati",
+   "who": "basil",
+   "text": "New York's says five in the morning. Seven hours to noon, then twelve more. Nineteen hours!",
+   "sfx": [
+    [
+     "ep09_tick",
+     "morning"
+    ],
+    [
+     "coil_spin@-8",
+     "seven"
+    ],
+    [
+     "coil_spin@-8",
+     "twelve"
+    ],
+    [
+     "ding",
+     "nineteen"
     ]
    ]
   },

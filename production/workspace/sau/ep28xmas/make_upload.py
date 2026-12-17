@@ -21,12 +21,12 @@ NAMES = [("coldOpen", "Three Christmases: snow, the beach, the lights"), ("answe
          ("mxDive", "Be a beam of sunlight: leave the Sun"), ("mxSG", "Singapore: straight down, a small bright spot"),
          ("mxNY", "New York: a low slant, spread out"), ("mxTilt", "Why the slant? The tilted Earth"),
          ("mxOrbit", "Around the Sun: the seasons swap"), ("mxEq", "Near the equator: warm all year"),
-         ("orchard", "Singapore: Orchard Road's lights"), ("circuit", "How the lights work: a closed circuit"),
+         ("mxPop", "Singapore: Orchard Road's lights"), ("circuit", "How the lights work: a closed circuit"),
          ("india", "India: Kerala's stars and a mango tree"), ("newYork", "New York: the fir keeps its needles"),
          ("reindeer", "The reindeer's hooves and hair"), ("feast", "Christmas food around the world"),
          ("spin", "The spinning Earth: who is first?"), ("kiribati", "Kiritimati: Christmas Day first"),
          ("turn", "Who was right? The tilt and the spin"), ("recap", "The textbook links"), ("try", "Try this"), ("think", "Think about it: the atoms inside the Sun")]
-ch = []
+ch = []   # FIX 17 Dec (round 2): the Orchard Road chapter starts at mxPop, as the street appears
 for sc, name in NAMES:
     t = 0 if not ch else max(0, int(T0[sc] - .4)); ch.append(f"{t // 60}:{t % 60:02d} {name}")
 # YouTube needs every chapter to be 10 s or more
@@ -94,7 +94,7 @@ V = [{"id": "sau-ep28x", "hold": True, "made_for_kids": True, "at": AT["sau-ep28
       "tags": ["christmas", "time zones", "kiritimati", "kiribati", "earth rotation", "day and night", "shorts", "theoneapp explored"], "_ok": OK}]
 MOM = [("coldOpen", "Three Christmases"), ("answer", "Last time's question: two ideas"), ("mxDive", "Be a beam of sunlight"),
        ("mxSG", "Straight down on Singapore"), ("mxNY", "A low slant over New York"), ("mxTilt", "The tilted Earth"),
-       ("mxOrbit", "Around the Sun: the seasons swap"), ("mxEq", "Warm all year near the equator"), ("orchard", "Orchard Road's lights"),
+       ("mxOrbit", "Around the Sun: the seasons swap"), ("mxEq", "Warm all year near the equator"), ("mxPop", "Orchard Road's lights"),
        ("circuit", "A closed circuit lights the string"), ("india", "Christmas in India"), ("fir", "The fir keeps its needles"),
        ("reindeer", "The reindeer's adaptations"), ("feast", "Christmas food around the world"), ("spin", "The spinning Earth"),
        ("kiribati", "Kiritimati comes first"), ("recap", "The textbook links"), ("try", "Try this"), ("think", "Think about it")]

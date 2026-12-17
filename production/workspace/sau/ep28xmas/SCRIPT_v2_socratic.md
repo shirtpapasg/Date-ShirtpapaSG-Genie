@@ -11,7 +11,7 @@ they see, and say the idea themselves**. Each concept lands on a buddy's line.
 - **Opening:** answers Nuclear's (EP24) Think-about-it: *"Christmas in Singapore is hot, but in New York it snows. Why?"*
 - **Its own Think-about-it (new; replaces the New Year fireworks one):** *"A power station splits atoms. The Sun gets energy from atoms
   in a different way. What happens to the atoms inside the Sun? Answer next time!"*
-- **Length:** episode 7:50 (469.6 s; the v1 cut was 6:30), Short 1 0:55, Short 2 0:41. The journey is 2:48 (56 s to 224 s).
+- **Length:** episode 8:10 (489.5 s; the v1 cut was 6:30), Short 1 0:55, Short 2 0:53. The journey is 2:48 (56 s to 224 s).
 - The old script, `SCRIPT.md`, stays as it is for the record. This file is the one the build follows (`make_segments.py`).
 
 ## Cold open, hook and last time's answer (0:00-0:56)
@@ -72,7 +72,7 @@ they see, and say the idea themselves**. Each concept lands on a buddy's line.
 | pip2 | PIP | So no snowy Christmas for Singapore! | | People of many kinds walk past |
 | momo2 | MOMO | That's okay. We have lights! | | The strings of lights come on one by one |
 
-## Around the world (3:45-6:35)
+## Around the world (3:45-6:55)
 
 | ID | Who | Exact words | Concept realised by | On screen |
 |---|---|---|---|---|
@@ -86,8 +86,10 @@ they see, and say the idea themselves**. Each concept lands on a buddy's line.
 | in2 | HEART | In parts of South India, some families decorate a banana or a mango tree! | | A banana plant and a mango tree with decorations |
 | basil2 | BASIL | A mango tree? Now that's my kind of Christmas tree! | | Basil beside the mango tree |
 | ny0 | MOMO | Brr! It's only half past four, and it's already getting dark! | short winter days in the north (Momo) | Dusk falls on the street; a street clock shows 4:30; the lamp glows; walkers in coats, scarves and woolly hats |
-| ny1 | HEART | In New York, it's often close to freezing in December. But snow on Christmas Day itself is actually rare! | | Walkers in coats; card "SNOW ON 25 DEC?" |
-| pip4 | PIP | Rare?! | | Pip's surprised close-up |
+| ny1 | HEART | Look at the thermometer. How cold is it? | (the question) | A street thermometer, circled by a dashed ring; its red column sinks to 0 °C (on a white pill) |
+| ny1b | BASIL | Zero degrees! That's freezing! | close to freezing (Basil, reading the thermometer) | "FREEZING!" with a frosty glow |
+| ny1c | HEART | So does New York get snow every Christmas Day? Here are ten Christmas mornings. | (the question) | Card "SNOW ON 25 DEC?": ten Christmas mornings in New York, 2015 to 2024, one tile per year; only 2024 is white |
+| pip4 | PIP | Only one had snow?! So a snowy Christmas is rare! | a white Christmas is rare (Pip, counting the tiles) | The 2024 tile glows; "1 of 10 had snow"; the RARE! stamp; Pip |
 | fir1 | HEART | Many families put up a fir tree. Look out of the window. What's different about the trees? | | A living room, a decorated fir with twinkling lights, swinging baubles and a glowing star; the camera flies out of the window into a snowy park |
 | fir2 | BASIL | The big tree lost all its leaves. But the fir is still green! | (noticing) | "no leaves at all" under the bare tree; "still green ✓" under the snowy fir (the fir keeps every needle) |
 | fir3 | PIP | Its leaves are thin like needles, and shiny like wax. | | A fir twig close up: two rows of flat needles, a glint sliding along them |
@@ -107,14 +109,18 @@ they see, and say the idea themselves**. Each concept lands on a buddy's line.
 | spin2 | MOMO | Everyone at the same time? It's the same date! | (wrong guess) | Momo's thought: three clocks at midnight together |
 | spin3 | PIP | No, look! As the Earth spins, midnight sweeps around the world, one place after another. | places reach midnight one after another (Pip) | Seen from above the North Pole: the Earth turns under a fixed MIDNIGHT line; "25 Dec!" pops at Kiritimati, then Singapore, then New York |
 | spin4 | BASIL | So day and night come from the Earth spinning! One whole spin takes twenty-four hours. | rotation makes day and night (Basil) | "DAY" and "NIGHT" halves; "1 SPIN = 24 HOURS"; key word ROTATION |
-| kir1 | HEART | The first place to reach Christmas Day is Kiritimati, in Kiribati. Its name means Christmas! | | The globe turns to the Pacific, "FIRST!"; the island; "KIRITIMATI = CHRISTMAS" |
-| kir2 | HEART | Singapore gets there six hours later, and New York, nineteen hours later! | | Timeline 0 h, +6 h, +19 h |
+| kir1 | HEART | So, which place did midnight reach first? | (the question) | The globe turns to the Pacific |
+| kir1b | MOMO | Kiritimati, in Kiribati! Hey, that sounds like Christmas! | first to reach Christmas Day (Momo, reading the globe) | The pin on Kiritimati, "FIRST!" |
+| kir1c | HEART | It is! Its name means Christmas. | name only | The island at night, its clock at 12:00 AM 25 DEC; "KIRITIMATI = CHRISTMAS" |
+| kir2 | HEART | At that moment, what time is it in Singapore and New York? | (the question) | "AT THE SAME MOMENT…": three clock cards; Kiritimati 12:00 AM 25 DEC "FIRST!"; Singapore and New York show "?" |
+| kir3 | PIP | Singapore's clock says six in the evening. Six more hours to midnight! | Singapore is 6 hours later (Pip, counting on the clock) | Singapore's card: 6:00 PM, 24 DEC; the hands sweep to midnight with a live count +1 h ... +6 h; 25 DEC |
+| kir4 | BASIL | New York's says five in the morning. Seven hours to noon, then twelve more. Nineteen hours! | New York is 19 hours later (Basil, counting on the clock) | New York's card: 5:00 AM, 24 DEC; a wedge to noon (+7 h), then a ring round the rim (+12 h): +19 h |
 | momo4 | MOMO | So who was right about Christmas? | | |
 | turn | HEART | You all were! | | Three panels, all on 25 Dec |
 | turn2 | PIP | Same date, different weather. That's the tilt! | | The tilted Earth |
 | turn3 | BASIL | Different times. That's the spin! | | The spinning Earth |
 
-## Textbook links, Try this, Think about it, close (6:36-7:50)
+## Textbook links, Try this, Think about it, close (6:55-8:10)
 
 | ID | Who | Exact words | On screen |
 |---|---|---|---|
@@ -129,8 +135,9 @@ they see, and say the idea themselves**. Each concept lands on a buddy's line.
 
 - **Short 1 "Hot in Singapore, cold in New York?" (0:55):** q1 "Why is Christmas hot in Singapore, but cold in New York?" then the
   journey's j3a, j3c (steep and concentrated), j5a, j5d (slanting and spread out), j7b, j7c, j7d (the tilt), watch, now you know, subscribe.
-- **Short 2 "Who gets Christmas Day first?" (0:41):** q2 "Which place gets Christmas Day first?" then spin2 (Momo's wrong guess), spin3,
-  spin4 (rotation), kir1, kir2, watch, now you know, subscribe.
+- **Short 2 "Who gets Christmas Day first?" (0:53):** q2 "Which place gets Christmas Day first?" then spin2 (Momo's wrong guess), spin3,
+  spin4 (rotation), kir1, kir1b, kir1c, kir2, kir3, kir4, watch, now you know, subscribe. The three clock cards stack down the whole tall
+  frame; the atoll is shown large, its clock in the sea below it.
 
 ## Look and sound
 
@@ -163,7 +170,9 @@ they see, and say the idea themselves**. Each concept lands on a buddy's line.
 - New York in late December: the Sun sets at about 4:30 pm, so there are only about 9 hours of daylight (US Naval Observatory
   sunrise/sunset tables; timeanddate.com, New York).
 - New York Christmas Day: average high about 42 °F, low about 32 °F; a white Christmas is rare (Northeast Regional Climate Center;
-  National Weather Service New York).
+  National Weather Service New York). The ten tiles: Central Park had snow on the ground on Christmas morning in 2024 only, of 2015 to
+  2024 (its first white Christmas since 2009): ABC7 New York (25 Dec 2024, "NYC wakes to a white Christmas for the first time in 15
+  years"); Northeast Regional Climate Center blog (17 Dec 2024); NOAA Climate.gov (white Christmas feature).
 - Kiritimati (Kiribati, UTC+14) is the first inhabited place to reach each new day; Singapore (UTC+8) 6 hours later; New York (UTC-5)
   19 hours later (in December): timeanddate.com time zones. Kiritimati is the local spelling of "Christmas" (Christmas Island, named by
   Captain Cook, who landed there on Christmas Eve 1777).
@@ -211,3 +220,28 @@ they see, and say the idea themselves**. Each concept lands on a buddy's line.
   idea stays readable and clear of the captions; "Hollow hairs" clears the KEY WORDS shelf; the big table names show only in the
   overview, not while the camera moves; in the spin, each name sits just above its dot with its "25 Dec!" badge above it, MIDNIGHT
   and NIGHT stand beside the globe and DAY beside the Sun; "Think about it!" clears the header tag.
+
+## Fixes after the second check (17 Dec 2026)
+
+- Try this (6:54-6:57 before): the child's hand grips the torch (fist round the handle, arm reaching out); the caption pill sits clear of
+  the child's legs.
+- The Sun animates everywhere: the root cause was a render hook in `tour25.js` that replaced the shared kit's render wrapper, so the
+  kit's per-frame animations (the Sun's corona, glow and granules, the fir's baubles) froze in every scene; it now chains it. On top,
+  every textured Sun pulses (corona turning and breathing, glow swelling), and Sydney's small table Sun gets a turning, pulsing sunburst.
+  Measured: last time's split, Sydney's table, the midnight sweep and Short 2's sweep all change every half second.
+- CLOSED CIRCUIT (4:15-4:17 before): the key-word box lands smaller and earlier, in the middle of the loop clear of the switch, and is on
+  the shelf by the end of Momo's line, before the dissolve.
+- The living-room fir: baubles swing and the lights twinkle (the frozen kit animation above).
+- Sydney in the journey's tilt (2:27-2:30; Short 1 0:43-0:45): the globe face turns so the "Sydney: summer" pin is on Australia.
+- The midnight sweep slows to a stop before Kiritimati comes round again: no second midnight, no second "25 Dec!".
+- The turn: the right-hand globe and its arrow sit clear of the KEY WORDS shelf.
+- Near the equator: the thermometer stands right of "north"; Pip's bubble clears the temperature pill.
+- New York: the "0 °C" label sits on a white pill; the RARE! stamp lands on the card's corner, clear of "SNOW ON 25 DEC?".
+- The four tables: no buddies over the overview; Singapore's and Sydney's trees stand clear of the buddies in the close-ups.
+- Short 2: the old one-row timeline (only the middle third of the tall frame) is replaced by three clock cards stacked down the frame;
+  the atoll is shown 1.5 times larger.
+- The episode thumbnail's New York half shows the snowy park (bare tree, snowy fir, the city, falling snow) and Pip in the snow; no beach.
+- Socratic: ny1 and kir1/kir2 are now Heart's questions; Basil reads 0 °C off the thermometer (ny1b), Pip counts the ten Christmas
+  mornings and says a white Christmas is rare (pip4), Momo reads Kiritimati off the globe (kir1b), Pip and Basil read the clocks and
+  count the hour gaps themselves (kir3, kir4). j9e (closest in January) stays Heart's.
+- Chapters: "Singapore: Orchard Road's lights" starts at 3:36, as the street appears; all chapters re-timed from the new timeline.

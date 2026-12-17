@@ -163,12 +163,10 @@ S.thanks = (() => { const s = scene("thanks", "#48cae4", "#90e0ef"), st = xWhole
   return s; })();
 
 /* ======================================================================================================================
-   NEW YORK (pip3, ny1, pip4): Pip's close-up in a snowy-looking dream -> A a New York street at dusk in December, people in coats and
-   hats, the thermometer near 0 °C: "COLD!", frost on "freezing" -> B on "But snow on Christmas Day" a big card: a snowflake over
-   "25 DEC", stamped RARE -> Pip's "Rare?!" close-up (surprised). */
+   NEW YORK (ny0, ny1, ny1b, ny1c, pip4): A a New York street at dusk in December (Momo: dark at half past four), people in coats and
+   hats; Heart asks how cold it is, the thermometer sinks to 0 °C and Basil reads it: "FREEZING!" -> B Heart asks if it snows every
+   Christmas Day: a card of ten Christmas mornings (2015 to 2024), only 2024 white; Pip counts "1 of 10" and says it is rare: RARE! */
 S.newYork = (() => { const s = scene("newYork", "#8ea8c3", "#dce3ea"), st = xWhole(s);
-  s.cuP = xCU(st, "pip", "#a9c6e8", "#e8f1fb", d => { const sk = e28Skyline(d, .9, [[900, 160, 420], [1080, 140, 560], [1240, 170, 380], [1430, 150, 620], [1600, 160, 450]], "#8ea8c3"); tf(sk, "translate(0 900)");
-    const emp = e28Empire(d, 1.2); tf(emp, "translate(1350 900)"); s.snP = dSnow(d, 30, 17); });
   s.A = el("g", {}, st); s.ny = dNYStreet(s.A);
   /* FIX 17 Dec (checker): Momo's line (ny0): a December dusk at half past four. The sky darkens, the street lamp comes on, a sidewalk clock shows 4:30 */
   s.dusk = el("rect", {x: -700, y: -900, width: 3300, height: 1786, fill: "#14213d", opacity: 0}, s.A); s.glow = el("circle", {cx: 260, cy: 478, r: 120, fill: "#ffe8a3", opacity: 0, filter: "url(#blur)"}, s.A);
@@ -176,22 +174,50 @@ S.newYork = (() => { const s = scene("newYork", "#8ea8c3", "#dce3ea"), st = xWho
   s.clk = dClock(s.post, 64); el("circle", {r: 64, fill: "none", stroke: "#2d6a4f", "stroke-width": 12}, s.clk); s.clk.set(4, 30);
   /* FIX 17 Dec (checker): every foot on the pavement (lanes 892-919, screen y 952-979), hats that contrast with the faces */
   s.ppl = [[200, "#264653", "#e63946", "#ffb703"], [1100, "#6d597a", "#2a9d8f", "#d62828"], [560, "#3a5a40", "#4cc9f0", "#4361ee"], [1400, "#9d0208", "#fff", "#1d3557"]].map(([x, c, sc, hat], i) => { const q = dCoat(s.A, {col: c, scarf: sc, hat, h: 280 - 20 * (i % 2), skin: ["#8d5524", "#f1c27d", "#e0ac69", "#c68642"][i]}); q.x = x; return q; }); g19Lanes(s.ppl, {y0: 892, gap: 9, order: [3, 0, 1, 2]});   /* walkers that meet are spaced so nobody crosses while the street is shown; own lanes, drawn back to front */
-  s.mo = xBud(s.A, "momo");
-  s.th = g19Thermo(s.A, 360, {min: -10, max: 30, zero: false, marks: [[0, "0 °C"]]}); s.frost = el("rect", {x: -700, y: -900, width: 3300, height: 3000, fill: "#e0fbfc", opacity: 0}, s.A); s.cold = xWord(s.A, "COLD!", "#4cc9f0", 140); s.cA = chip(s.A, "📍 NEW YORK · DECEMBER", "#4361ee", {fs: 50});
-  s.B = el("g", {}, st); dB(s.B, "#4361ee", "#a9c6e8"); s.card = el("g", {}, s.B); el("rect", xA({x: -420, y: -300, width: 840, height: 600, rx: 46, fill: "#fff", "stroke-width": 9, filter: "url(#sh)"}), s.card);
-  const fl = dFlake(s.card, 120); tf(fl, "translate(0 -70)"); xT(s.card, 0, 190, "SNOW ON 25 DEC?", 64, "#4361ee", {class: ""}); s.rare = xRubber(s.B, "RARE!", "#d62828", 120);
-  s.cuP2 = xCU(st, "pip", "#4361ee", "#a9c6e8", d => { const f = dFlake(d, 140); tf(f, "translate(1350 360)"); xT(d, 1350, 700, "?!", 200, "#ffd60a"); });
-  s.run = t => { const a = (w, f) => xW("ny1", w, f), m = (w, f) => xW("ny0", w, f), t0 = SC.newYork.t0, tA = t0 + .2, tB = a("but", .45) - .1, m1 = xSeg("ny0").t1;
+  s.mo = xBud(s.A, "momo"); s.ba = xBud(s.A, "basil");
+  /* FIX 17 Dec (round 2, checker): Socratic. Heart only asks ("Look at the thermometer. How cold is it?"): a dashed ring circles it, the
+     red column sinks to 0 °C, and Basil reads it off ("Zero degrees! That's freezing!"). The "0 °C" label sits on a light pill (it was
+     dark text on the dark dusk wall) */
+  s.th = g19Thermo(s.A, 360, {min: -10, max: 30, zero: false, marks: [[0, "0 °C"]]});
+  { const mt = [...s.th.querySelectorAll("text")].find(e => e.textContent === "0 °C"), y0 = s.th.Y(0), pl = el("rect", {x: -162, y: (y0 - 25).toFixed(1), width: 106, height: 50, rx: 25, fill: "#fff", stroke: INK, "stroke-width": 3}, s.th); if (mt) s.th.insertBefore(pl, mt); }
+  s.ring = el("ellipse", {cx: -20, cy: -160, rx: 150, ry: 260, fill: "none", stroke: "#ffd60a", "stroke-width": 9, "stroke-dasharray": "24 14", "stroke-linecap": "round", opacity: 0}, s.th);
+  s.frost = el("rect", {x: -700, y: -900, width: 3300, height: 3000, fill: "#e0fbfc", opacity: 0}, s.A); s.cold = xWord(s.A, "FREEZING!", "#4cc9f0", 120); s.cA = chip(s.A, "📍 NEW YORK · DECEMBER", "#4361ee", {fs: 50});
+  /* FIX 17 Dec (round 2, checker): Heart asks "So does New York get snow every Christmas Day?" and shows ten real Christmas mornings
+     (Central Park, 2015 to 2024: snow on the ground only in 2024, its first white Christmas since 2009). Pip counts and works it out:
+     "Only one had snow?! So a snowy Christmas is rare!" The RARE! stamp lands on the card's corner, clear of the title */
+  s.B = el("g", {}, st); dB(s.B, "#4361ee", "#a9c6e8"); s.card = el("g", {}, s.B);
+  el("rect", xA({x: -450, y: -320, width: 900, height: 640, rx: 46, fill: "#fff", "stroke-width": 9, filter: "url(#sh)"}), s.card);
+  const fl = dFlake(s.card, 40); xT(s.card, 40, -222, "SNOW ON 25 DEC?", 60, "#4361ee", {class: ""}); xT(s.card, 0, -178, "New York, Christmas morning, 2015 to 2024", 32, "#5c677d", {class: ""});
+  s.yrs = [...Array(10)].map((_, i) => { const yr = 2015 + i, snow = yr === 2024, g = el("g", {opacity: 0}, s.card); g.cx = -340 + (i % 5) * 170; g.cy = i < 5 ? -80 : 92;
+    g.glow = el("rect", {x: -86, y: -96, width: 172, height: 192, rx: 28, fill: "#4cc9f0", opacity: 0, filter: "url(#blur)"}, g);
+    el("rect", xA({x: -70, y: -80, width: 140, height: 160, rx: 18, fill: snow ? "#7fa7d9" : "#edf0f2", "stroke-width": 4}), g);
+    if (snow) { g.fl = dFlake(g, 24); g.dots = [...Array(7)].map(() => el("circle", {r: 6, fill: "#fff", stroke: "#1d3557", "stroke-width": 1.5}, g)); }
+    else [[-20, -38, 17], [2, -46, 21], [24, -38, 16]].forEach(([x, y, r]) => el("circle", {cx: x, cy: y, r, fill: "#ced4da", stroke: "#6c757d", "stroke-width": 2.5}, g));
+    el("path", xA({d: "M-66 20 Q0 6 66 20 V44 H-66 Z", fill: snow ? "#ffffff" : "#8d6e63", "stroke-width": 3}), g);
+    if (!snow) el("path", {d: "M-50 18 l6 -11 l4 11 M-12 14 l5 -10 l4 10 M28 16 l6 -11 l4 11", stroke: "#52b788", "stroke-width": 4, fill: "none", "stroke-linecap": "round"}, g);
+    xT(g, 0, 72, String(yr), 30, INK, {class: ""}); return g; });
+  s.tally = el("g", {}, s.card); xT(s.tally, 0, 14, "1 of 10 had snow", 46, "#4361ee", {class: ""});
+  s.rare = xRubber(s.B, "RARE!", "#d62828", 76); s.pB = xBud(s.B, "pip");
+  s.run = t => { const a = (w, f) => xW("ny1", w, f), b = (w, f) => xW("ny1b", w, f), c = (w, f) => xW("ny1c", w, f), p = (w, f) => xW("pip4", w, f), m = (w, f) => xW("ny0", w, f),
+      t0 = SC.newYork.t0, tA = t0 + .2, tB = xSeg("ny1c").t0 - .1, m1 = xSeg("ny0").t1, gB = xSeg("ny1b"), gP = xSeg("pip4");
     xVis(s.A, t < tB); xVis(s.B, t >= tB);
-    if (xCUrun(s.cuP, "pip3", t)) s.snP.run(t);
     const k = ease(ramp(t, m("getting", .6) - .4, m("dark", .9) + .8)); op(s.dusk, .4 * k); op(s.glow, .8 * k);
     tf(s.clk, `translate(0 -470) scale(${Math.max(0, pop(t, m("half", .3) - .25)).toFixed(3)})`);
     s.ppl.forEach((q, i) => { const x = q.x + 28 * (t - tA) * (i % 2 ? -1 : 1); q.go(x, q.laneY, {dir: i % 2 ? -1 : 1}); });
     xShow(s.mo, 1660, 985, 250, "sit", t, {flip: true, op: on(t, t0 + .1, m1 + .4, .3)});
-    tf(s.th, `translate(1560 ${760}) scale(${Math.max(0, pop(t, a("cold", .2)))})`); s.th.at(lerp(3, 0, ramp(t, a("cold", .2), a("freezing", .55) + .5)));   /* FIX 17 Dec: 3 °C at noon, about 0 °C at dusk (never 4 °C) */
-    op(s.frost, .35 * ramp(t, a("freezing", .55), a("freezing", .55) + .8)); xWordRun(s.cold, 810, 300, t, a("cold", .2), 2.4); popAt(s.cA, 810, 116, t, tA + .1);   /* FIX 17 Dec: the banner sits clear of the header tag */
-    tf(s.card, `translate(810 480) scale(${Math.max(0, pop(t, tB))})`); tf(fl, `translate(0 -70) rotate(${t * 20})`); xStampRun(s.rare, 1180, 700, t, a("rare", .95), -10);
-    if (xCUrun(s.cuP2, "pip4", t)) xShow(s.cuP2.b, 560, 1000, 600, "surprised", t); };
+    xShow(s.ba, 400, 985, 240, "sit", t, {op: on(t, gB.t0 - .45, gB.t1 + .4, .3)});
+    const tTh = a("thermometer", .1), tZ = b("zero", .1); tf(s.th, `translate(1560 760) scale(${Math.max(0, pop(t, tTh))})`); s.th.at(lerp(3, 0, ramp(t, a("how", 0), xSeg("ny1").t1)));   /* 3 °C at noon, about 0 °C at dusk */
+    op(s.ring, ramp(t, tTh + .2, tTh + .5) * (1 - ramp(t, tZ + .6, tZ + 1))); set(s.ring, "stroke-dashoffset", f1(-t * 40));
+    const tF = b("freezing", .1); op(s.frost, .35 * ramp(t, tF, tF + .8)); xWordRun(s.cold, 810, 300, t, tF, 2.2); popAt(s.cA, 810, 116, t, tA + .1);
+    tf(s.card, `translate(810 470) scale(${Math.max(0, pop(t, tB))})`); tf(fl, `translate(-300 -240) rotate(${(t * 20).toFixed(1)})`);
+    const tT = c("here", 0), t1 = p("one", .1);
+    s.yrs.forEach((g, i) => { const a0 = tT + .13 * i, hi = i === 9 ? ramp(t, t1 - .1, t1 + .25) : 0;
+      tf(g, `translate(${g.cx} ${g.cy}) scale(${(Math.max(0, pop(t, a0)) * (1 + hi * (.1 + .03 * Math.sin(t * 6)))).toFixed(3)})`);
+      op(g, ramp(t, a0 - .05, a0 + .1) * (i < 9 ? 1 - .45 * ramp(t, t1, t1 + .4) : 1)); op(g.glow, hi * (.55 + .3 * Math.sin(t * 5)));
+      if (g.fl) tf(g.fl, `translate(0 -36) rotate(${(t * 30).toFixed(1)})`);
+      if (g.dots) g.dots.forEach((d, j) => { set(d, "cx", f1(-54 + j * 18 + 4 * Math.sin(t * 2 + j))); set(d, "cy", f1(-72 + ((t * 32 + j * 13) % 88))); }); });
+    popAt(s.tally, -200, 262, t, t1 + .25); xStampRun(s.rare, 1150, 762, t, p("rare", 0), -8);
+    xShow(s.pB, 1460, 905, 300, "sit", t, {op: on(t, gP.t0 - .45, gP.t1 + .8, .3)}); };
   return s; })();
 
 /* ======================================================================================================================
@@ -371,15 +397,23 @@ S.recap = (() => { const s = scene("recap", "#caffbf", "#9bf6ff"), st = xWhole(s
 S.try = (() => { const s = scene("try", "#22223b", "#4a4e69"), st = xWhole(s);
   s.A = el("g", {}, st); dB(s.A, "#22223b", "#4a4e69"); el("rect", {x: -700, y: 860, width: 3300, height: 400, fill: "#6d597a"}, s.A);
   s.ad = g19Person(s.A, {h: 520, col: "#2a9d8f", legs: "#264653", skin: "#c68642", hairCol: "#1b1b1b", face: 1});   /* FIX 17 Dec (checker): the grown-up beside the pupil */
-  s.kA = xKidN(s.A); s.tA = dTorch(s.A);
-  s.glA = el("path", {d: "M0 0 L620 -160 L620 160 Z", fill: "#ffe066", opacity: .6}, s.A); s.cA = chip(s.A, "🔦 TRY THIS WITH A GROWN-UP", "#e63946", {fs: 50});
+  s.kA = xKidN(s.A);
+  /* FIX 17 Dec (round 2, checker): the pupil really holds the torch: the near arm is raised from the shoulder and the fist closes round the
+     handle. The torch and its beam ride on that arm (drawn under the hand), so they move with the pupil */
+  tf(s.kA.armN, "translate(10 -300) rotate(-80)"); op(s.kA.finger, 0);
+  s.tA = el("g", {transform: "translate(0 126) rotate(70) scale(.632) translate(170 0)"}); s.kA.armN.insertBefore(s.tA, s.kA.armN.firstChild);
+  s.glA = el("path", {d: "M0 0 L1033 -267 L1033 267 Z", fill: "#ffe066", opacity: .6}, s.tA); dTorch(s.tA);
+  { const fist = el("g", {}, s.kA.armN); el("circle", xA({cy: 126, r: 19, fill: "#f1c27d", "stroke-width": 5}), fist);
+    [-8, 0, 8].forEach(dy => el("path", {d: `M-15 ${126 + dy} Q-4 ${122 + dy} 6 ${126 + dy}`, fill: "none", stroke: INK, "stroke-width": 3.5, "stroke-linecap": "round"}, fist));
+    el("path", xA({d: "M10 112 Q24 116 20 130 Q14 132 10 126 Z", fill: "#f1c27d", "stroke-width": 4}), fist); }   // the thumb over the top of the handle
+  s.cA = chip(s.A, "🔦 TRY THIS WITH A GROWN-UP", "#e63946", {fs: 50});
   s.B = el("g", {}, st); dB(s.B, "#2b2d42", "#3d405b"); el("rect", xA({x: 120, y: 260, width: 1380, height: 640, rx: 10, fill: "#f8f9fa", "stroke-width": 8}), s.B);
   s.p1 = el("g", {}, s.B); s.p2 = el("g", {}, s.B);
   const spot = (g, rx, ry, k) => { g.e = el("ellipse", {rx, ry, fill: "#fff3b0", stroke: "#ffb703", "stroke-width": 4, opacity: k}, g); g.tr = el("ellipse", {rx, ry, fill: "none", stroke: INK, "stroke-width": 6, "stroke-dasharray": "2000", "stroke-dashoffset": 2000}, g); g.L = 2 * Math.PI * Math.sqrt((rx * rx + ry * ry) / 2); };
   spot(s.p1, 150, 150, 1); spot(s.p2, 330, 150, .55); s.t1 = dTorch(s.B); s.t2 = dTorch(s.B);
   s.l1 = g19Label(s.B, "straight down", INK, 40); s.l2 = g19Label(s.B, "at a slant", INK, 40); s.qB = eQ(s.B, 200, "#ffd60a"); s.cB = chip(s.B, "Which is bigger, and dimmer?", "#3a0ca3", {fs: 50});
   s.run = t => { const a = (w, f) => xW("try", w, f), t0 = SC.try.t0, tB = a("shine", .3) - .1; xVis(s.A, t < tB); xVis(s.B, t >= tB);
-    tf(s.ad, `translate(330 990) rotate(${(1.2 * Math.sin(t * 1.1)).toFixed(2)} 0 -260)`); tf(s.kA, "translate(600 1000) scale(.95)"); xBodyLife(s.kA, t); tf(s.tA, "translate(800 720) rotate(-10) scale(.6)"); tf(s.glA, "translate(800 720) rotate(-10)"); op(s.glA, .55 + .1 * Math.sin(t * 3)); popAt(s.cA, 810, 90, t, t0 + .1);
+    tf(s.ad, `translate(330 895) rotate(${(1.2 * Math.sin(t * 1.1)).toFixed(2)} 0 -260)`); tf(s.kA, "translate(600 895) scale(.95)"); xBodyLife(s.kA, t); op(s.glA, .55 + .1 * Math.sin(t * 3));   /* FIX 17 Dec (round 2): both stand higher, feet clear of the captions */ popAt(s.cA, 810, 90, t, t0 + .1);
     tf(s.p1, "translate(480 600)"); op(s.p1.e, ramp(t, a("down", .4), a("down", .4) + .3)); tf(s.t1, `translate(480 ${300}) rotate(90) scale(.7)`); op(s.t1, ramp(t, tB, tB + .2) * (1 - ramp(t, a("trace", .7), a("trace", .7) + .3) * .7));
     tf(s.p2, "translate(1120 600)"); op(s.p2.e, .55 * ramp(t, a("slant", .5), a("slant", .5) + .3)); tf(s.t2, `translate(${1120 - 260} ${330}) rotate(35) scale(.7)`); op(s.t2, ramp(t, a("then", .4), a("then", .4) + .2) * (1 - ramp(t, a("trace", .7), a("trace", .7) + .3) * .7));
     [s.p1, s.p2].forEach((g, i) => set(g.tr, "stroke-dashoffset", 2000 - g.L * ramp(t, a("trace", .7) + i * .4, a("trace", .7) + 1 + i * .4)));

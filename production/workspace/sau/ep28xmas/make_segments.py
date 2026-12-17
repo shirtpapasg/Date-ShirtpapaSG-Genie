@@ -91,9 +91,14 @@ SEG = [
   # ---- THE USA: New York's cold Christmas (v2: the Thanksgiving beat is cut for length; the USA's Christmas food is on the table below)
   {"id": "ny0", "scene": "newYork", "who": "momo", "text": "Brr! It's only half past four, and it's already getting dark!",   # FIX 17 Dec (checker): the short days of a northern December
    "sfx": [["footsteps@-8", 0.0], ["wind@-10", 0.2], ["ep09_tick", "half"], ["lamp_click", "dark"]]},
-  {"id": "ny1", "scene": "newYork", "text": "In New York, it's often close to freezing in December. But snow on Christmas Day itself is actually rare!",
-   "sfx": [["wind@-8", "new"], ["ping", "freezing"], ["wind@-10", "snow"], ["ep03_stamp@-4", "rare"]]},
-  {"id": "pip4", "scene": "newYork", "who": "pip", "text": "Rare?!", "sfx": [["jiggle@-6", 0.0]]},
+  # FIX 17 Dec (round 2, checker): Heart only asks; Basil reads the thermometer, Pip reads ten real Christmas mornings in Central Park
+  # (2015-2024: snow on the ground only in 2024, the first white Christmas there since 2009; NWS New York)
+  {"id": "ny1", "scene": "newYork", "text": "Look at the thermometer. How cold is it?",
+   "sfx": [["wind@-8", "look"], ["ping", "thermometer"], ["ep09_tick", "cold"]]},
+  {"id": "ny1b", "scene": "newYork", "who": "basil", "text": "Zero degrees! That's freezing!", "sfx": [["ping", "zero"], ["wind@-10", "freezing"]]},
+  {"id": "ny1c", "scene": "newYork", "text": "So does New York get snow every Christmas Day? Here are ten Christmas mornings.",
+   "sfx": [["whoosh", "here"], ["pop", "ten"], ["pop", "mornings"]]},
+  {"id": "pip4", "scene": "newYork", "who": "pip", "text": "Only one had snow?! So a snowy Christmas is rare!", "sfx": [["sparkle", "one"], ["ep03_stamp@-4", "rare"]]},
   # ---- ADAPTATIONS (P6), worked out by the buddies: the fir in a New York home, then the reindeer
   {"id": "fir1", "scene": "fir", "text": "Many families put up a fir tree. Look out of the window. What's different about the trees?", "sfx": [["sparkle", "fir"], ["ep05_bell@-14", "tree"], ["whoosh@-6", "window"]]},
   {"id": "fir2", "scene": "fir", "who": "basil", "text": "The big tree lost all its leaves. But the fir is still green!", "sfx": [["wind@-12", "lost"], ["pop", "green"]]},
@@ -118,10 +123,16 @@ SEG = [
   {"id": "spin2", "scene": "spin", "who": "momo", "text": "Everyone at the same time? It's the same date!", "sfx": [["ep09_tick", "same"]]},
   {"id": "spin3", "scene": "spin", "who": "pip", "text": "No, look! As the Earth spins, midnight sweeps around the world, one place after another.", "sfx": [["coil_spin@-6", "spins"], ["whoosh", "sweeps"], ["ep09_tick", "one"], ["ep09_tick", "another"]]},
   {"id": "spin4", "scene": "spin", "who": "basil", "text": "So day and night come from the Earth spinning! One whole spin takes twenty-four hours.", "sfx": [["sparkle", "day"], ["ep09_tick", "twenty-four"]]},
-  {"id": "kir1", "scene": "kiribati", "text": "The first place to reach Christmas Day is Kiritimati, in Kiribati. Its name means Christmas!",
-   "sfx": [["ping", "kiritimati"], ["sea_wash@-10", "kiribati"], ["tada@-4", "means"]]},
-  {"id": "kir2", "scene": "kiribati", "text": "Singapore gets there six hours later, and New York, nineteen hours later!", "hold": 0.3,
-   "sfx": [["ep09_tick", "six"], ["ep09_tick", "nineteen"], ["ding", "later#2"]]},
+  # FIX 17 Dec (round 2, checker): Heart only asks; Momo reads the first place off the globe, Pip and Basil read the clocks and work out the gaps
+  {"id": "kir1", "scene": "kiribati", "text": "So, which place did midnight reach first?", "sfx": [["whoosh", "which"], ["ep09_tick", "midnight"]]},
+  {"id": "kir1b", "scene": "kiribati", "who": "momo", "text": "Kiritimati, in Kiribati! Hey, that sounds like Christmas!",
+   "sfx": [["ping", "kiritimati"], ["sea_wash@-10", "kiribati"], ["jiggle@-6", "sounds"]]},
+  {"id": "kir1c", "scene": "kiribati", "text": "It is! Its name means Christmas.", "sfx": [["tada@-4", "means"]]},
+  {"id": "kir2", "scene": "kiribati", "text": "At that moment, what time is it in Singapore and New York?", "sfx": [["ep09_tick", "time"], ["pop", "singapore"], ["pop", "york"]]},
+  {"id": "kir3", "scene": "kiribati", "who": "pip", "text": "Singapore's clock says six in the evening. Six more hours to midnight!",
+   "sfx": [["ep09_tick", "evening"], ["coil_spin@-8", "hours"], ["ding", "midnight"]]},
+  {"id": "kir4", "scene": "kiribati", "who": "basil", "text": "New York's says five in the morning. Seven hours to noon, then twelve more. Nineteen hours!", "hold": 0.3,
+   "sfx": [["ep09_tick", "morning"], ["coil_spin@-8", "seven"], ["coil_spin@-8", "twelve"], ["ding", "nineteen"]]},
   # ---- THE TURN: who was right? (the buddies say both ideas)
   {"id": "momo4", "scene": "turn", "who": "momo", "text": "So who was right about Christmas?", "sfx": [["ep09_tick", "right"]]},
   {"id": "turn", "scene": "turn", "text": "You all were!", "sfx": [["tada", "all"]]},
@@ -189,7 +200,7 @@ S1 = [{"id": "q1", "scene": "qcard", "text": "Why is Christmas hot in Singapore,
       ep("j6", silent=1.6), ep("j7b"), ep("j7c"), ep("j7d"), WATCH, NYK_S, SUB_S]
 # Short 2 (a different angle): who gets Christmas Day first? the spin; Kiritimati
 S2 = [{"id": "q2", "scene": "qcard", "text": "Which place gets Christmas Day first?", "new": True},
-      ep("spin0"), ep("spin2"), ep("spin3"), ep("spin4"), ep("kir1"), ep("kir2"), WATCH, NYK_S, SUB_S]
+      ep("spin0"), ep("spin2"), ep("spin3"), ep("spin4"), ep("kir1"), ep("kir1b"), ep("kir1c"), ep("kir2"), ep("kir3"), ep("kir4"), WATCH, NYK_S, SUB_S]
 for n, segs, title, kws in (("short1", S1, "Hot in Singapore, cold in New York?", [["j7b", "leaning", "TILT", "#3a86ff"]]),
                             ("short2", S2, "Who gets Christmas Day first?", [["spin4", "spinning", "ROTATION", "#e85d04"]])):
     json.dump({"episode": f"SAU EP25 {n}", "title": title, "tag": "🌏 TheOneApp, Explored", "outro": 1.6, "kws": kws, "gaps": [0.45, 0.6], "segments": segs},

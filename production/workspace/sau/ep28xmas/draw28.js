@@ -20,10 +20,12 @@ function dSnow(p, n = 40, sd = 3, big = 1) { const g = el("g", {}, p); seed = sd
   g.run = (t, k = 1) => { op(g, k); g.f.forEach(o => { const y = ((o.y0 + t * o.v) % 1150) - 80, x = o.x + 30 * Math.sin(t * .8 + o.w); tf(o.e, `translate(${x} ${y}) rotate(${t * 30 * (o.z - .8)})`); }); }; return g; }
 // the Sun: a glowing disc with soft rays, radius r; g.run(t) turns the rays slowly
 function dSun(p, r = 120) { const g = el("g", {}, p);
-  el("circle", {r: r * 2.4, fill: xGrad([[0, "#fff3b0", .9], [.4, "#ffd166", .45], [1, "#ffd166", 0]], "radialGradient", {cx: .5, cy: .5, r: .5})}, g);
+  g.glow = el("circle", {r: r * 2.4, fill: xGrad([[0, "#fff3b0", .9], [.4, "#ffd166", .45], [1, "#ffd166", 0]], "radialGradient", {cx: .5, cy: .5, r: .5})}, g);
   g.rays = el("g", {}, g); for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8; el("path", {d: `M${Math.cos(a - .09) * r * 1.08} ${Math.sin(a - .09) * r * 1.08} L${Math.cos(a) * r * 1.6} ${Math.sin(a) * r * 1.6} L${Math.cos(a + .09) * r * 1.08} ${Math.sin(a + .09) * r * 1.08} Z`, fill: "#ffb703", stroke: INK, "stroke-width": 4, "stroke-linejoin": "round"}, g.rays); }
   el("circle", {r, fill: xGrad([[0, "#fff3b0"], [.6, "#ffd166"], [1, "#fb8500"]], "radialGradient", {cx: .4, cy: .35, r: .8}), stroke: INK, "stroke-width": 6}, g);
-  g.run = t => tf(g.rays, `rotate(${t * 6})`); return g; }
+  /* FIX 17 Dec (round 2): the Sun always moves, whether or not its scene calls run: the rays turn and breathe, the glow pulses (kit_fixes.js KF) */
+  g.run = t => { tf(g.rays, `rotate(${((t * 10) % 360).toFixed(2)}) scale(${(1 + .06 * Math.sin(t * 2.4)).toFixed(4)})`); tf(g.glow, `scale(${(1 + .09 * Math.sin(t * 2.4 + .9)).toFixed(4)})`); };
+  g.run(0); return typeof KF !== "undefined" ? KF.add(g, g.run) : g; }
 // a sunbeam: a bundle of parallel rays coming down at elevation `elev` (degrees above the ground) onto the ground line y = 0, hitting the
 // ground centred on x = 0. W = the beam's width (the same in every place, rule 9). Its footprint on the ground = W / sin(elev).
 // g.set(elev, k, hot): k 0..1 = how far down the rays have come; hot 0..1 = the glow of the spot

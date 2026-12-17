@@ -417,6 +417,7 @@ S.mxTilt = (() => { const s = scene("mxTilt", "#03045e", "#000814"), st = xWhole
   s.up = el("path", {d: `M0 ${-R * 1.05} V${-R * 1.5}`, stroke: "#caf0f8", "stroke-width": 6, "stroke-dasharray": "10 10", opacity: 0}, s.E);
   s.arc = el("path", {d: `M0 ${-R * 1.25} A${R * 1.25} ${R * 1.25} 0 0 1 ${f1(R * 1.25 * Math.sin(TL0 * mD))} ${f1(-R * 1.25 * Math.cos(TL0 * mD))}`, fill: "none", stroke: "#ffd60a", "stroke-width": 7}, s.E);
   s.deg = g19Label(s.E, "23.4°", INK, 38); s.away = nG(s.E); g19Arrow(s.away, -60, -R - 60, 170, -R - 10, {col: "#4cc9f0", w: 14, bend: -.25}); s.awayL = g19Label(s.E, "leans away from the Sun", "#4361ee", 34);
+  s.mid.appendChild(s.bands[1]);   /* FIX 17 Dec (round 2): Sydney's beam is drawn over the globe, so it lands on Sydney on the sunny face */
   s.mk = [["New York", "#e63946", -74, 40.7], ["Sydney", "#f77f00", 151.2, -33.87]].map(([n, c, lo, la]) => { const g = nG(s.mid); el("circle", xA({r: 14, fill: c, "stroke-width": 4}), g); g.l = g19Label(g, n, c, 36); tf(g.l, "translate(-120 -40)"); g.lo = lo; g.la = la; return g; });
   s.sum = g19Label(s.mid, "Sydney: summer ☀️", "#f77f00", 38);
   s.bl = nG(st); s.B = mxBuds(s.bl, 88); mwRefl(s.B, "#1d2d6b", "#4ea8de", "#fff3b0"); s.near = nG(st); s.bk = mwBokeh(s.near, 10, 33, {r0: 14, r1: 40}); s.lens = mxLens(nG(st));
@@ -431,18 +432,24 @@ S.mxTilt = (() => { const s = scene("mxTilt", "#03045e", "#000814"), st = xWhole
     const C = mwCam(t, {amp: .7}); mwLay(s.far, C, .35); mwLay(s.mid, C, .7); mwLay(s.bl, C, 1); mwLay(s.near, C, 1.7);
     tf(s.sunG, `translate(${f1(lerp(-700, -200, kO))} 470)`);
     // spin: east (the view's centre longitude goes down); New York reaches the noon edge on "top", Sydney after "But"
-    const tD1 = mS1(["j7d"]), L0 = t < tTop ? 6 + 22 * (tTop - t) : 6 - 2 * Math.max(0, t - tD1 - .3);   /* FIX 17 Dec (checker): the Earth holds still through j7c/j7d, New York stays on the noon edge under its beam (Sydney's beam is drawn at its latitude) */
+    /* FIX 17 Dec (checker): the Earth holds still through j7c and "the light reaches New York at a low slant", New York on the noon edge
+       under its beam. FIX 17 Dec (round 2, checker): then, on "But Sydney, down south", it spins on eastwards until Sydney (151.2 E) is on
+       the noon edge (New York turns into the night half), so Sydney's beam and label land on Australia, never on South America */
+    const tD1 = mS1(["j7d"]), tT0 = tBut - .2, tT1 = Math.max(tT0 + 1.2, mW([["j7d", "south", .9]])), LS = 151.2 + 90 - (window.SYO ?? 60) - 360,
+      L0 = t < tTop ? 6 + 22 * (tTop - t) : t < tT0 ? 6 : t < tT1 ? lerp(6, LS, ease(ramp(t, tT0, tT1))) : LS - 2 * Math.max(0, t - tD1 - .3);
     s.gl.view(L0, 0); tf(s.E, `translate(${EC[0]} ${EC[1]}) scale(${f1(lerp(.3, 1, kO))})`); op(s.E, ramp(t, t0 + .2, t0 + .8));
     let d = "", pen = 0; for (let lo = -180; lo <= 180; lo += 4) { const q = s.gl.P(lo, 0); if (q[2]) { d += (pen ? "L" : "M") + f1(q[0]) + " " + f1(q[1]); pen = 1; } else pen = 0; } set(s.eq, "d", d);
     // the level rays from the Sun
     const kR = ramp(t, tS - .3, tLk); s.ry.forEach(r => { const y = EC[1] + r.y, dy = y - EC[1], xe = Math.abs(dy) < R ? EC[0] - Math.sqrt(R * R - dy * dy) : EC[0] + 40; set(r.e, "d", `M140 ${f1(y)} H${f1(xe - 8)}`); op(r.e, kR * (.35 + .25 * Math.sin(t * 2 + r.p * 5))); });
     // the beams at New York (from "slant") and Sydney (from "Sydney"): their patches on the curved ground
+    const scr = (lo, la) => { const q = s.gl.P(lo, la), c = Math.cos(TL0 * mD), sn = Math.sin(TL0 * mD); return [EC[0] + q[0] * c - q[1] * sn, EC[1] + q[0] * sn + q[1] * c, q[2], q[3]]; }, [xS, yS] = scr(151.2, -33.87);
     s.bands.forEach((g, i) => { const [, ly] = limb(g.la), w = 46, y1 = ly - w / 2, y2 = ly + w / 2, X = y => EC[0] - Math.sqrt(Math.max(0, R * R - (y - EC[1]) ** 2));
-      set(g.b, "d", `M140 ${f1(y1)} H${f1(X(y1))} A${R} ${R} 0 0 0 ${f1(X(y2))} ${f1(y2)} H140 Z`); set(g.f, "d", `M${f1(X(y1))} ${f1(y1)} A${R} ${R} 0 0 0 ${f1(X(y2))} ${f1(y2)}`);
-      const a = i ? tSy : tSl; op(g, ramp(t, a - .2, a + .3) * (i ? 1 : 1 - .55 * ramp(t, tSy, tSy + .5))); });
+      if (i) { const v1 = yS - w / 2, v2 = yS + w / 2; set(g.b, "d", `M140 ${f1(v1)} H${f1(xS - 4)} A${f1(w * .2)} ${f1(w / 2)} 0 0 1 ${f1(xS - 4)} ${f1(v2)} H140 Z`); set(g.f, "d", `M${f1(xS - 6)} ${f1(v1 + 4)} A${f1(w * .2)} ${f1(w / 2 - 4)} 0 0 1 ${f1(xS - 6)} ${f1(v2 - 4)}`); }   /* the light lands almost straight on Sydney: a short patch */
+      else { set(g.b, "d", `M140 ${f1(y1)} H${f1(X(y1))} A${R} ${R} 0 0 0 ${f1(X(y2))} ${f1(y2)} H140 Z`); set(g.f, "d", `M${f1(X(y1))} ${f1(y1)} A${R} ${R} 0 0 0 ${f1(X(y2))} ${f1(y2)}`); }
+      const a = i ? tT1 - .25 : mW([["j7d", "light", .2]]); op(g, ramp(t, a - .2, a + .3) * (i ? 1 : 1 - ramp(t, tT0, tT0 + .4))); });   /* New York's beam: from "the light reaches New York" until the Earth turns. Sydney's: once Australia is on the noon edge (its beam lands on its south-west coast, Sydney itself is on the sunny face) */
     s.mk.forEach((g, i) => { const q = s.gl.P(g.lo, g.la), c = Math.cos(TL0 * mD), sn = Math.sin(TL0 * mD), x = EC[0] + q[0] * c - q[1] * sn, y = EC[1] + q[0] * sn + q[1] * c;
-      tf(g, `translate(${f1(x)} ${f1(y)}) scale(${Math.max(0, pop(t, i ? tSy : tTop + .3)).toFixed(3)})`); op(g, q[2] && t > (i ? tSy : tTop + .3) - .05 ? ramp(q[3], .02, .12) : 0); });
-    popAt(s.sum, 560, limb(-33.87)[1] + 90, t, tSu - .2);
+      tf(g, `translate(${f1(x)} ${f1(y)}) scale(${Math.max(0, pop(t, i ? tT1 - .35 : tTop + .3)).toFixed(3)})`); op(g, q[2] && t > (i ? tT1 - .35 : tTop + .3) - .05 ? ramp(q[3], .02, .12) : 0); });
+    popAt(s.sum, SHORT ? 400 : 470, yS - (SHORT ? 80 : 62), t, tSu - .2); op(s.mk[1].l, 0);   /* the label rides on the beam that lands on Sydney */
     // Pip: the lean (straight-up line, the axis, the angle); Basil: the top half leans away
     const kL = ramp(t, tLe - .2, tLe + .4); op(s.up, kL); op(s.arc, kL); popAt(s.deg, R * .42, -R * 1.42, t, tLe + .3); op(s.ax, .35 + .65 * kL); op(s.np, .35 + .65 * kL);
     op(s.cap, .28 * ramp(t, tTop - .1, tTop + .4) * (1 - .6 * ramp(t, tSy, tSy + .6))); op(s.away, ramp(t, tAw - .2, tAw + .2) * (1 - ramp(t, tSl - .3, tSl))); popAt(s.awayL, SHORT ? -360 : -300, -R - (SHORT ? 160 : 70), t, tAw);   /* FIX 17 Dec: in Short 1 it sits above the New York label */ op(s.awayL, ramp(t, tAw, tAw + .2) * (1 - ramp(t, tSl - .3, tSl)));
@@ -546,11 +553,11 @@ S.mxEq = (() => { const s = scene("mxEq", "#4ea8de", "#bde0fe"), st = xWhole(s),
     // the beam from the noon Sun to the middle of the ground; its patch stays small all year
     const el2 = Math.min(al, 180 - al) * mD, Wb = 150, F = Wb / Math.sin(el2), dx = Math.cos(al * mD), dy = Math.sin(al * mD), kb = ramp(t, tSt - .4, tSt + .2);
     set(s.beam, "d", `M${f1(CX - F / 2)} ${GY} L${f1(CX + F / 2)} ${GY} L${f1(CX + F / 2 - dx * RD * .97)} ${f1(GY - dy * RD * .97)} L${f1(CX - F / 2 - dx * RD * .97)} ${f1(GY - dy * RD * .97)} Z`); op(s.beam, .5 * kb); set(s.patch, "cx", CX); set(s.patch, "rx", f1(F / 2)); op(s.patch, kb * (.75 + .25 * Math.sin(t * 3)));
-    tf(s.th, `translate(1460 800) scale(${Math.max(0, pop(t, tWa - .2)).toFixed(3)})`); s.th.at(31 + .4 * Math.sin(t * 1.3));
+    tf(s.th, `translate(1525 800) scale(${Math.max(0, pop(t, tWa - .2)).toFixed(3)})`); s.th.at(31 + .4 * Math.sin(t * 1.3));
     s.eqc.run(t, 300, 250, tEq - .35, tAn, 1); let d = "", pen = 0; for (let lo = -180; lo <= 180; lo += 4) { const q = s.eg.P(lo, 0); if (q[2]) { d += (pen ? "L" : "M") + f1(q[0]) + " " + f1(q[1]); pen = 1; } else pen = 0; } set(s.eqL, "d", d); s.eg.pinRun(s.ep, t, tEq - .1);
     const ka = Math.max(0, pop(t, tAn + .1)); tf(s.ans, `translate(${f1(810 + 4 * Math.sin(t))} ${f1(210 + 6 * Math.sin(t * 1.3))}) scale(${ka.toFixed(3)})`); op(s.ans, t > tAn ? 1 : 0);
     op(s.ans.children[2], ramp(t, tNo - .2, tNo + .2)); op(s.ans.children[3], ramp(t, tTi - .4, tTi));
-    const pos = {basil: [230, 560], momo: [470, 640], pip: [1180, 560]}; Object.entries(s.B).forEach(([w, b], i) => { const [bx, by] = pos[w]; b.run(t, bx + 12 * Math.sin(t * .9 + i), by + 14 * Math.sin(t * 1.4 + i * 2), {spin: 6 * Math.sin(t * 1.5 + i), op: ramp(t, tG, tG + .4)}); });
+    const pos = {basil: [230, 560], momo: [470, 640], pip: [1130, 560]};   /* FIX 17 Dec (round 2): the thermometer stands clear of "north"; Pip's bubble clear of its readout */ Object.entries(s.B).forEach(([w, b], i) => { const [bx, by] = pos[w]; b.run(t, bx + 12 * Math.sin(t * .9 + i), by + 14 * Math.sin(t * 1.4 + i * 2), {spin: 6 * Math.sin(t * 1.5 + i), op: ramp(t, tG, tG + .4)}); });
     s.bk.run(t, 250, .2, .5); s.lens.run(t, ramp(t, tG, tG + .4)); };
   return s; })();
 

@@ -1,5 +1,6 @@
 """ep28xmas/thumb28.py: EP25's three thumbnails (folder and file ids stay ep28x*), each from a strong frame of that video's own page (header, captions and key words removed).
-Episode: a split image from the cold open. Left, cold New York (Pip in the snow by a snowy fir, a blue tint); right, hot Singapore
+Episode: a split image. Left, cold, snowy New York (FIX 17 Dec, round 2: the snowy park outside the New York window, its bare tree, the snowy
+fir and the city behind, falling snow, Pip in the snow; the old frame time had drifted onto the beach); right, hot Singapore
 (Basil on the beach under the Sun, an orange tint). "COLD" and "HOT", place pills, the series pill (FIX 17 Dec: smaller and higher, clear of COLD / HOT), and the hook "Same day?!" with a yellow border across the seam. 1920x1080 -> 1280x720 JPG.
 Shorts (as ep19/thumb_shorts19.py): the scene alone, the pill, a two-tone title and one hook line, words clear of faces. 1080x1920 -> 720x1280 JPG.
 Big files live in /dev/shm/ep28xmas/thumbs.
@@ -10,7 +11,7 @@ H = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(H); E 
 env = dict(os.environ, NODE_PATH=subprocess.run(['npm', 'root', '-g'], capture_output=True, text=True).stdout.strip(), TMPDIR='/dev/shm/ep28xmas/tmp')
 os.makedirs('/dev/shm/ep28xmas/tmp', exist_ok=True)
 LIBS = f'common.js,geo_map.js,{E}/geo28.js,{E}/kid28.js,{E}/spr28.js,{E}/mouth28.js,{E}/lib28.js,buddy_motion.js,{E}/kit28.js,{E}/draw28.js,kit_fixes.js,{E}/scenes.js,{E}/scenes2.js,{E}/pov.js,{E}/mx25.js,{E}/tour25.js'   # as build.sh
-C = {'ep28x': dict(at=[5.4, 6.0], W=1920, Hh=1080),
+C = {'ep28x': dict(at=[6.0, 301.0], W=1920, Hh=1080),   # 6.0 s Basil on the beach (cold open), 301 s the snowy New York park (fir scene)
      'short1': dict(at=36.0, tf='translate(540 1150) scale(1.15) translate(-540 -955)', W=1080, Hh=1920, white=['HOT IN SINGAPORE,', 'COLD IN NEW YORK?'], yellow='SAME SUN!', size=[92, 92, 124], banner='Spot the tilt! 🌍', bs=80),
      'short2': dict(at=17.5, tf='translate(520 1125) scale(1.0) translate(-540 -1030)', W=1080, Hh=1920, white=['WHO GETS', 'CHRISTMAS DAY'], yellow='FIRST?', size=[110, 110, 150], banner='An island wins! 🏝️', bs=72)}
 fonts = os.path.relpath(f'{H}/fonts/node_modules/@fontsource/fredoka/files', T)
@@ -46,8 +47,13 @@ for name, c in C.items():
     SNOW = ''.join(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r:.0f}" fill="#fff" opacity=".9"/>' for x, y, r in pts if not (x < 430 and y > 590))   # none on Pip
     SNOW += ''.join(f'<text x="{x}" y="{y}" font-size="{f}" fill="#fff" text-anchor="middle">❄</text>' for x, y, f in [(90, 480, 70), (470, 540, 60), (740, 1010, 56), (900, 330, 48)])
     if name == 'ep28x':   # the episode: a split, cold New York (Pip in the snow) | hot Singapore (Basil in the sun); "Same day?!" across the seam
-        bl, br = [os.path.basename(x) for x in still(name, c, c['at'], f'{name}_bg')]   # sorted by time: 5.4 s (Pip in the snow, cold), 6.0 s (Basil on the beach, hot)
-        body = ('<g clip-path="url(#L)"><rect width="1010" height="1080" fill="#bad2ed"/><g transform="translate(-290 270) scale(.75)"><image href="%s" x="0" y="0" width="1920" height="1080"/><rect y="1071" width="1920" height="9" fill="#fff"/></g>'
+        fs = [os.path.basename(x) for x in still(name, c, c['at'], f'{name}_bg')]; br = [f for f in fs if '0006.0' in f][0]; park = [f for f in fs if '0301.0' in f][0]
+        import shutil; shutil.copy(f'{H}/../explained2/ep27/spr/pip_surprised.png', f'{T}/pip_thumb.png')
+        body = ('<g clip-path="url(#L)"><linearGradient id="nysky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ea6c2"/><stop offset="1" stop-color="#c8d4e2"/></linearGradient>'
+                '<rect width="1010" height="1080" fill="#c8d4e2"/><g transform="translate(-193 291.6) scale(.73)"><image href="%s" x="0" y="0" width="1920" height="1080"/></g>'
+                '<rect width="1010" height="428" fill="url(#nysky)"/><rect y="1068" width="1010" height="12" fill="#f8fafc"/>'
+                '<path d="M0 790 Q70 770 130 840 Q185 905 170 1080 L0 1080 Z" fill="#f8fafc" stroke="#d6deea" stroke-width="6"/>'   # a snowbank over Momo's edge
+                '<image href="pip_thumb.png" x="8" y="680" width="330" height="401"/>'
                 '<rect width="1010" height="1080" fill="url(#ice)"/>SNOWTOKEN</g>'
                 '<g clip-path="url(#R)"><rect x="900" width="1020" height="1080" fill="#6bcff3"/><g transform="translate(650 240) scale(.78)"><image href="%s" x="0" y="0" width="1920" height="1080"/><rect y="1071" width="1920" height="9" fill="#e9c98f"/></g>'
                 '<rect x="900" width="1020" height="1080" fill="url(#warm)"/></g>'
@@ -59,7 +65,7 @@ for name, c in C.items():
                 '<rect x="1165" y="294" width="470" height="80" rx="40" fill="#e85d04" stroke="#fff" stroke-width="5"/><text x="1400" y="349" text-anchor="middle" font-size="44" font-weight="700" fill="#fff">SINGAPORE</text>'
                 '<rect x="630" y="16" width="660" height="70" rx="35" fill="#1b1b3a" stroke="#fff" stroke-width="5"/>'
                 '<text x="960" y="65" text-anchor="middle" font-size="40" font-weight="700" fill="#fff">TheOneApp <tspan fill="#ffd60a">Explored</tspan> · EP25</text>'
-                % (bl, br) + banner(935, 236, 'Same day?!', 80, 3)).replace('SNOWTOKEN', SNOW)
+                % (park, br) + banner(935, 236, 'Same day?!', 80, 3)).replace('SNOWTOKEN', SNOW)
         W, Hh, out, sc = 1920, 1080, f'{E}/thumb_ep28x.jpg', 'scale=1280:720'
         open(f'{T}/{name}_thumb.html', 'w').write(HEAD.format(f=fonts, W=W, H=Hh) + body + '</svg></body></html>')
         subprocess.run(['node', 'shot.js', f'{T}/{name}_thumb.html', f'{T}/{name}_thumb.png', str(W), str(Hh)], check=True, env=env, capture_output=True)
