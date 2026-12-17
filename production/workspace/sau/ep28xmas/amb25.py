@@ -138,8 +138,8 @@ def mix(V):
         bed(out, a - .2, tg + 1.5, wind, -16, .3, 1.2, seed=4, lo=300, hi=2600, rate=.6)
         bed(out, tg, b + .3, birds, -15, 1.2, .5); bed(out, tg, b + .3, insects, -26, 1.5, .5); bed(out, tg, b + .3, traffic, -27, 1.5, .5)
     if "mxNY" in SC:     # round the world to New York: cold gusts and a thin whistle
-        a, b = t0s("mxNY"), t1s("mxNY"); place(out, whoosh(1.1), a - .5, -5)
-        bed(out, a + 1.5, b + .3, wind, -15, 1.2, .5, seed=8, lo=350, hi=3200, rate=.4, whistle=.12); bed(out, a + 2, b + .3, traffic, -31, 2, .5)
+        a, b = t0s("mxNY"), t1s("mxNY"); place(out, whoosh(1.1), a - .5, -5); place(out, whoosh(2.6, True, -.6, .6), a + .1, -12)   # the flight over the map
+        bed(out, a + .5, b + .3, wind, -15, 1.8, .5, seed=8, lo=350, hi=3200, rate=.4, whistle=.12); bed(out, a + 2, b + .3, traffic, -31, 2, .5)
     for k in ("mxTilt", "mxOrbit"):   # out in space for the tilt and the orbit
         if k in SC: bed(out, t0s(k) - .3, t1s(k) + .3, space, -15, .8, .6)
     if "mxTilt" in SC: place(out, whoosh(1.4, False), t0s("mxTilt") - .5, -6)
