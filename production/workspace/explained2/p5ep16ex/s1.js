@@ -19,6 +19,21 @@ const kwCut = (a, b, mk) => Math.min(LA(b) - .04, Math.max(gapCut(a, b), MK(mk) 
 const LAB = (s) => `<g data-lab="1">${s}</g>`;
 const waveOnce = (t0, d = 1.35) => [[t0, "waving"], [t0 + d, "sit"]];
 const LOGO = (t) => logo(t);
+/* ---- v2 SOCRATIC helpers ---- */
+// the poses of a buddy who speaks the lines ids in a shot: a thinking / pointing pose first, the talking painting just before each line
+// (lib.js lip-syncs it), a reaction pose after it: so every speaker stretches, leans and changes pose (never a still pose with a moving mouth)
+const act = (ids, pre = "thinking", post = "sit", mid = "thinking") => { ids = [].concat(ids); const p = [[0, pre]]; ids.forEach((id, i) => { p.push([LA(id) - .15, "sit"]); p.push([LB(id) + .12, i === ids.length - 1 ? post : mid]); }); return p; };
+// a label that can never leave the frame (a 40 px margin on every side)
+const chipS = (t, t0, x, y, txt, size = 46, fill = P.sun, ink = P.ink) => { const hw = (tw(txt, size, 700) + size * 1.5) / 2 + 6; return chipA(t, t0, Math.max(40 + hw, Math.min(1880 - hw, x)), Math.max(40 + size, Math.min(1040 - size, y)), txt, size, fill, ink); };
+// a host: a small buddy at the side of an insert, who says the lines ids (Dr Binocs style)
+const host = (who, x, y, h, t, ids, pre, post, o = {}) => stageCast(who, x, y, h, t, { poses: act(ids, pre, post), look: o.flip ? -3 : 3, ...o });
+// a close-up of the speaker with a round picture of what they are looking at beside them. side "L": the buddy at the left, the picture at
+// the right (under the shelf); "R": the buddy at the right, the picture at the left
+function cuWith(t, who, ids, o) { const L = o.side !== "R", px = L ? 1440 : 500, py = L ? 770 : 480, r = o.r || (L ? 230 : 260);
+  return softGround(o.g0, o.g1, o.seed || 7) + roundPanel(px, py, r, o.pic(t, px, py, r), o.pbg || "#FFF8EC", "cw" + (o.seed || 7))
+    + (o.over ? o.over(t, px, py, r) : "")
+    + stageCast(who, L ? 640 : 1300, 1430, 1170, t, { flip: !L, look: L ? 2 : -2, poses: act(ids, o.pre, o.post, o.mid), jump: o.jump || [] })
+    + [].concat(ids).map((id) => say(id, L ? 1180 : 760, L ? 240 : 860, t, { maxW: 600 })).join(""); }
 const chipA = (t, t0, x, y, txt, size = 50, fill = P.sun, ink = P.ink) => t < t0 ? "" : LAB(TF(x, y, spring(t, t0, .4), tpill(0, 0, txt, size, fill, ink, { w: 700 })));
 const leadA = (t, t0, x0, y0, x1, y1) => t < t0 ? "" : LAB(OP(clamp((t - t0) / .25), `<path d="M${n2(x0)} ${n2(y0)} L${n2(x1)} ${n2(y1)}" stroke="${P.ink}" stroke-width="6" stroke-linecap="round"/><circle cx="${n2(x1)}" cy="${n2(y1)}" r="9" fill="${P.ink}"/>`));
 const softGround = (c0, c1, seed = 1) => `<rect width="1920" height="1080" fill="${c0}"/><g opacity=".28">${[...Array(8)].map((_, i) => `<circle cx="${n2(150 + h512(i, seed) * 1650)}" cy="${n2(120 + h512(i, seed + 1) * 840)}" r="${n2(70 + 60 * h512(i, seed + 2))}" fill="${c1}"/>`).join("")}</g>`;
@@ -79,11 +94,12 @@ function x2fixCard(t, n, o = {}) { const col = CARDC[n - 1], [l1, l2] = FIXLAB3[
 const cards3 = (t, xs, y, k, o = {}) => [1, 2, 3].map((n) => TF(xs[n - 1], y, k, x2fixCard(t, n, { glow: o.glow ? o.glow(n) : 0, stamp: o.stamp ? o.stamp(n) : null }))).join("");
 const stageQ = (t, txt) => DHUD(T(tw(txt, 50, 700) > 900 ? 880 : 960, 70, txt, tw(txt, 50, 700) > 900 ? 42 : 50, "#fff", { ls: 2, x: `stroke="${P.ink}" stroke-width="10" stroke-linejoin="round" paint-order="stroke"` }));
 const QTXT = "Which gas makes up most of the air?";
-// 7 INSERT: Basil's jar big on the picnic table (a sky ground, the far hills soft): BASIL'S JAR OF AIR, A MIXTURE OF GASES, MOST OF IT: ?
+// 7 INSERT: Basil's jar big on the picnic table (a sky ground, the far hills soft): BASIL'S JAR OF AIR, WHAT IS INSIDE?, MOST OF IT: ?
+// v2: nothing is drawn in the jar (air is never drawn) and Heart no longer calls it a mixture (Momo finds that out at the grid)
 function shotJar(t) { const q = t >= MK("lmost") - .2;
-  return stageBG("hill516", [1240, 600], 2.4, [960, 520], { blur: 8 }) + tableTop(860, "#B07A42") + TF(1200, 870, 1, jar516(t, 330, { q: q ? 1 : 0, dots: .45 + .55 * clamp((t - MK("lmix") + .1) / .6) }))   /* quality pass: the gases drift in the jar */
+  return stageBG("hill516", [1240, 600], 2.4, [960, 520], { blur: 8 }) + tableTop(860, "#B07A42") + TF(1200, 870, 1 + .012 * Math.sin(t * 2.2), jar516(t, 330, { q: q ? 1 : 0 }))
     + chipA(t, MK("ljar") - .1, 520, 300, "BASIL'S JAR OF AIR", 44, "#fff", "#2F5F88") + leadA(t, MK("ljar") - .1, 760, 300, 1020, 420)
-    + chipA(t, MK("lmix") - .1, 520, 520, "A MIXTURE OF GASES", 46, P.sun) + leadA(t, MK("lmix") - .1, 790, 520, 1020, 600)
+    + chipA(t, MK("ljar") + .9, 520, 520, "WHAT IS INSIDE?", 46, P.sun) + leadA(t, MK("ljar") + .9, 760, 520, 1020, 600)
     + chipA(t, MK("lmost") - .1, 520, 760, "MOST OF IT: ?", 52, "#fff", "#C2410C")
     + (t >= MK("lmost") - .2 ? stageQ(t, QTXT) : ""); }
 const SH_PICK = () => [
@@ -91,7 +107,7 @@ const SH_PICK = () => [
   { t0: SCN.pick.t0, kind: "WIDE", subj: ["basil", "momo", "pip"], scene: "pick", label: "WIDE: the game stage, the trio (the score bar appears)",
     render: (t) => bg("stage") + stageQ(t, "THE BIG QUESTION") + stageCast("pip", 560, 1040, 390, t, { poses: [[0, "thinking"]], look: 3 }) + stageCast("momo", 960, 1040, 400, t, { poses: [[0, "thinking"]] }) + stageCast("basil", 1360, 1040, 400, t, { flip: true, poses: [[0, "thinking"]], look: -3 }) + HUD(t) },
   /* 7 INSERT: Basil's jar on the picnic table */
-  { t0: gapCut("l101", "l102"), kind: "INS", subj: ["jar"], scene: "pick", label: "INSERT: Basil's clear jar on the picnic table (nothing drawn inside: air is never drawn): BASIL'S JAR OF AIR, A MIXTURE OF GASES, MOST OF IT: ? (Which gas makes up most of the air?)", render: (t) => shotJar(t) + HUD(t) },
+  { t0: gapCut("l101", "l102"), kind: "INS", subj: ["jar"], scene: "pick", label: "INSERT: Basil's clear jar on the picnic table (nothing drawn inside: air is never drawn): BASIL'S JAR OF AIR, WHAT IS INSIDE?, MOST OF IT: ? (Which gas makes up most of the air?)", render: (t) => shotJar(t) + HUD(t) },
   /* 8 INSERT: the three cards, each lighting as it is read (NITROGEN pops on card 1) */
   { t0: gapCut("l102", "l103"), kind: "INS", subj: ["cards"], scene: "pick", label: "INSERT: the three cards (1 NITROGEN, 2 OXYGEN, 3 CARBON DIOXIDE), each lighting as it is read; NITROGEN pops",
     render: (t) => plainBackdrop({ c0: "#EAF4FF", c1: "#B9D4F0" }) + [1, 2, 3].map((n) => { const ti = [MK("c1") - .1, MK("c2") - .1, MK("c3") - .1][n - 1], x = [480, 960, 1440][n - 1]; return t < ti ? OP(.4, TF(x, 560, .9, x2fixCard(t, n))) : OP(Math.min(1, .4 + .6 * clamp((t - ti) / .15)), TF(x, 560 - 18 * pulse(t, ti, .02, .25), .9, x2fixCard(t, n, { glow: .8 * pulse(t, ti, .02, .5) }))); }).join("")

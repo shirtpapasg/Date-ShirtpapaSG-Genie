@@ -132,7 +132,8 @@ for (const [a, b] of R.calm) for (let k = Math.max(0, Math.floor(a / BAR)); k * 
 // ---------- one-shots
 const mar = (n, t, g = .5, o = {}) => { const x = I.marimba(typeof n === 'number' ? n : m(n), o); game.addMono(x, t, g); verb.addMono(x, t, g * .35); };
 const chordAt = (t, notes, g = .1, d = 2.2) => { for (const n of notes) { const { L, R: Rr } = I.padNote(m(n), d, { cutoff: 1500, attack: .03, release: 1.4 }); game.addStereo(L, Rr, t, g); } };
-const sfx = (t, f, g, into = game) => MIX.loadAudio(path.join(SFX, f), { at: t, length: DUR }).mixInto(into, g);
+const MISSING = new Set();
+const sfx = (t, f, g, into = game) => { const p = path.join(SFX, f); if (!fs.existsSync(p)) { MISSING.add(f); return; } MIX.loadAudio(p, { at: t, length: DUR }).mixInto(into, g); };  // a lost effect file is skipped (and listed), never a crash
 const RISE = ['C5', 'D5', 'E5', 'G5', 'A5', 'C6', 'D6', 'E6', 'G6', 'A6', 'C7'];
 Object.assign(P, {
   titlesting: (t) => { [['F4', .5], ['A4', .45], ['C5', .45], ['F5', .5]].forEach(([n, g]) => { const x = I.brassNote(m(n), .7); game.addMono(x, t + .7, g * .4); verb.addMono(x, t + .7, g * .15); }); ['C5', 'F5', 'A5', 'C6', 'F6'].forEach((n, i) => mar(n, t + i * .06, .35)); const c = I.crash(7); game.addMono(c, t + .7, .18); },

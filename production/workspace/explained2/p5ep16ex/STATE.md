@@ -1,4 +1,34 @@
 # P5 EP16 "Respiratory System: Nose, Windpipe, Lungs, Nitrogen | What Is Most of the Air You Breathe? | P5 EP16": the NEW TheOneApp, Explained episode for P5 EP16. STATE (3 Dec 2026)
+
+## v2 SOCRATIC REWRITE (17 Dec 2026): read this first
+
+The teacher's rule (17 Dec): every scientific concept is worked out by the buddies in a 2-3 way exchange (a guess, the guess tested against
+something they see, then a buddy says the idea); Heart only asks, points and names the textbook word afterwards. The script, with a table of
+how each concept is reached and by which buddy, is `SCRIPT_v2_socratic.md` (written from the built timeline); the lines live in `script.py`.
+Everything below this section describes v1 (3 Dec) and still holds for the format, the cold open, the payoff, the cards and the rules,
+except where this section says otherwise.
+
+- Length 7:08.7 (428.733 s, 25,724 frames at 60 fps; v1 was 5:08.3). Loudness -16.1 LUFS.
+- Output folder: `/dev/shm/p5ep16ex_fix` -> `/home/user/render_store/p5ep16ex_fix` (`p5ep16_ex.mp4`, `p5ep16_ex.srt`, `p5ep16_thumb.jpg`).
+  `voice/` and `out/` in this folder are symlinks into it (never committed). All voices were made again with `make_voice.py` (the old
+  audio was lost). `run_render.sh` and `finish.sh` now point at the `_fix` folder.
+- Upload entry: `production/youtube/fixed_uploads/p5ep16ex.json` (publishAt 2026-12-20T00:00:00Z). The build uploads nothing. The OLD
+  video Xsq8cdiGUzs is still never touched.
+- Key-word order (shelf, read-along, description): oxygen, carbon dioxide, nitrogen, nose, windpipe, lungs, respiratory system, water vapour.
+- Art (`p5e16art.js`): the body picture has natural skin tones, arms joined at the shoulders and a body that carries on below the chest
+  (it was a pale blue bust); the jar is drawn empty (no gas dots: air is never drawn); mucus (pale glossy patches with dust stuck in it)
+  on the nose walls; the head blinks; the clouds drift.
+- New pictures: the air from the jar as 100 squares (78 blue nitrogen, 21 green oxygen, 1 pink "other gases"), counted by Basil and Pip;
+  two thermometers (outside the nose, past the nose); the nose cut away catching dust; the textbook sentence strip for gas exchange.
+- Shots: `s2.js` (zoom and ride) was written again; the side, spot and answer parts of `s3.js` were replaced. Shared helpers in `s1.js`:
+  `act`, `chipS` (a chip kept 40 px inside the frame), `host`, `cuWith` (a close-up with a round picture panel).
+- Sound: `sound_cues.js` re-cued for the new beats (the bell-ting marks each "aha"). Some old effect files are missing from
+  `workspace/sau/sfx` (for example `ep06_squish.wav`); `song.js` now skips a missing effect file instead of stopping, and the cues here
+  use only effects that exist.
+- Checks run on the v2 render: ffmpeg full decode 0 errors; frames = duration x 60; shot rules (census and video) all pass; face-cover
+  scan clean; hold check (no hold over 10 s) and camera-motion check pass; captions hold the same 837 words as the voiced lines and every
+  cue starts inside its line; contact sheets of the final video looked at.
+- Left as is: the cold open, pick and payoff lines are v1 (Basil's and Momo's wrong ideas there are the guesses the answer scene tests).
 Built line for line from the vault script `Plans/videos/P5-new/p5_ep16_explained_script.md` (v6) on the template `../p5ep15ex/` (copied; never
 edited p4ep* or other p5ep*). The teacher (30 Nov): "i need a full replacement of all the primary 5 and 6 videos"; (1 Dec) "all the primary 5
 videos will be put scheduled. One day upload 1 video from episode 3 onwards". Built with the three 1 Dec rules (the 10 % countdown music, the

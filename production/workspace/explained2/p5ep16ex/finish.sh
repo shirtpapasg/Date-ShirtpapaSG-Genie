@@ -2,7 +2,7 @@
 # finish.sh (P5 EP16 Explained (the full episode)): $RENDER_OUT/video_p1.mp4 + out/mix_p1.wav -> $FINAL/p5ep16_ex.mp4 (RAM; 1920x1080, 60 fps, about -16 LUFS;
 # the 15 kHz low-pass before the AAC encode keeps the true peak under -2 dBTP, as P4 EP3), p5ep16_ex.srt; then the checks: a full
 # decode (0 errors), integrated loudness and true peak, the frame count
-cd "$(dirname "$0")"; P=${1:-1}; RO=${RENDER_OUT:-out}; F=${FINAL:-/dev/shm/p5ep16ex}; mkdir -p $F
+cd "$(dirname "$0")"; P=${1:-1}; RO=${RENDER_OUT:-out}; F=${FINAL:-/dev/shm/p5ep16ex_fix}; mkdir -p $F
 ffmpeg -y -loglevel error -i $RO/video_p$P.mp4 -i out/mix_p$P.wav -c:v copy -af lowpass=f=15000:p=2,alimiter=limit=0.62:attack=1:release=60:level=disabled -c:a aac -b:a 192k -movflags +faststart -shortest $F/_s.mp4 && mv $F/_s.mp4 $F/p5ep16_ex.mp4
 D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $F/p5ep16_ex.mp4); echo "p5ep16_ex.mp4 $D s"
 python3 - <<'P'

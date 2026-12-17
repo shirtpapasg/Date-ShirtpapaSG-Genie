@@ -33,7 +33,7 @@
 window.XDEFSE4C = ((prev) => () => (prev ? prev() : "")
   + lg("e516Sky", [[0, "#6FC3F2"], [.6, "#BDE6FB"], [1, "#E9F7FF"]]) + lg("e516Hill", [[0, "#8ED36A"], [1, "#5FAE43"]]) + lg("e516FarHill", [[0, "#9CC8A8"], [1, "#7EAE8C"]])
   + lg("e516Glass", [[0, "#FFFFFF", .55], [.5, "#E6F6FF", .18], [1, "#FFFFFF", .5]], 1, 0) + lg("e516Lid", [[0, "#D8DEE6"], [.5, "#9AA6B4"], [1, "#C4CCD6"]], 1, 0)
-  + rg("e516Lung", [[0, "#FFC9D3"], [.6, "#F48CA2"], [1, "#D9637E"]], .42, .35, .75) + lg("e516Skin", [[0, "#F4FAFF"], [1, "#D2E9F8"]])
+  + rg("e516Lung", [[0, "#FFC9D3"], [.6, "#F48CA2"], [1, "#D9637E"]], .42, .35, .75) + lg("e516Skin", [[0, "#F6D2AE"], [1, "#E2AE80"]])
   + lg("e516Pipe", [[0, "#F7B9BC"], [.5, "#FCE0E0"], [1, "#F0A2A8"]], 1, 0) + rg("e516Cave", [[0, "#FFD6D2"], [.7, "#F09A9A"], [1, "#C76470"]], .3, .5, .9)
   + rg("e516Tunnel", [[0, "#5A1A2A"], [.35, "#B8485A"], [1, "#F4AAB0"]], .5, .5, .7) + rg("e516Space", [[0, "#FFFFFF"], [.8, "#FFF1F1"], [1, "#FFD9DE"]], .45, .4, .6)
   + lg("e516Blood", [[0, "#D7263D"], [.5, "#B5162E"], [1, "#8E1428"]]) + rg("e516GlowP", [[0, "#FFF6B0", .95], [1, "#FFF6B0", 0]]))(window.XDEFSE4C);
@@ -47,7 +47,7 @@ const glowAt516 = (x, y, r, a) => a > .02 ? `<circle cx="${n2(x)}" cy="${n2(y)}"
 const HILL516 = { gy: 880, tx: 1240, ty: 760 };
 BG.hill516 = () => { let s = `<rect x="-200" y="-120" width="2330" height="1330" fill="url(#e516Sky)"/>`;
   // soft clouds, far hills, the city low on the horizon (plain blocks, no names)
-  for (const [x, y, k] of [[180, 120, 1], [760, 70, .8], [1500, 150, 1.1], [1980, 60, .7]]) s += `<g transform="translate(${x} ${y}) scale(${k})" opacity=".9"><ellipse cx="0" cy="0" rx="120" ry="40" fill="#fff"/><ellipse cx="-70" cy="10" rx="70" ry="32" fill="#fff"/><ellipse cx="80" cy="12" rx="80" ry="30" fill="#fff"/><ellipse cx="10" cy="-26" rx="70" ry="38" fill="#fff"/></g>`;
+  for (const [x0, y, k] of [[180, 120, 1], [760, 70, .8], [1500, 150, 1.1], [1980, 60, .7]]) { const x = n2(((x0 + 200 + (window._T || 0) * 5 * k) % 2400) - 200); s += `<g transform="translate(${x} ${y}) scale(${k})" opacity=".9"><ellipse cx="0" cy="0" rx="120" ry="40" fill="#fff"/><ellipse cx="-70" cy="10" rx="70" ry="32" fill="#fff"/><ellipse cx="80" cy="12" rx="80" ry="30" fill="#fff"/><ellipse cx="10" cy="-26" rx="70" ry="38" fill="#fff"/></g>`; }
   for (let i = 0; i < 26; i++) { const x = -180 + i * 92, h = 40 + 70 * hash(i, 41); s += `<rect x="${x}" y="${n2(560 - h)}" width="${n2(60 + 30 * hash(i, 42))}" height="${n2(h + 40)}" fill="#A9C4D8"/>`; }
   s += `<path d="M-200 600 Q200 470 600 560 Q1000 640 1400 520 Q1800 430 2120 560 V700 H-200Z" fill="url(#e516FarHill)"/>`;
   s += `<path d="M-200 700 Q300 610 800 680 Q1300 740 1700 640 Q1950 600 2120 640 V1200 H-200Z" fill="#7DBE5A"/>`;
@@ -74,7 +74,7 @@ function jar516(t, w = 200, o = {}) { const h = w * 1.25, r = w * .12, neck = w 
   s += `<path d="M${n2(-neck / 2 + 4)} ${n2(-h * .965)} H${n2(neck / 2 - 4)}" stroke="#8FBCD6" stroke-width="${n2(w * .02)}"/>`;
   /* quality pass: o.dots (0..1): the air as a mixture, drawn as gas dots drifting in the jar (most blue nitrogen, some green oxygen, one pink
      "other gas"), clipped to the glass */
-  if (o.dots > .02) { const cid = id516("jd"); let d = "";
+  if (false && o.dots > .02) {   /* v2: air is never drawn (the jar looks empty) */ const cid = id516("jd"); let d = "";
     for (let i = 0; i < 28; i++) { const c = i < 21 ? GAS516.n : i < 27 ? GAS516.o : GAS516.r, ph = hash(i, 7) * 6.283, sp = .35 + .3 * hash(i, 9);
       const x = (hash(i, 3) - .5) * w * .78 + w * .06 * Math.sin(t * sp + ph), y = -h * (.08 + .74 * hash(i, 5)) + h * .05 * Math.sin(t * sp * .8 + ph * 1.7);
       d += `<circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(w * .032)}" fill="${c}" stroke="#fff" stroke-width="${n2(w * .008)}"/>`; }
@@ -109,8 +109,10 @@ const NOSE_TR516 = "M-18 -770 Q-40 -706 -46 -690 Q-26 -664 0 -670 Q26 -664 46 -6
 function resp516(t, o = {}) { const L = o.lit || {}, dim = o.dim === undefined ? 0 : o.dim, op = (k) => clamp(1 - dim * (1 - (L[k] || 0))), br = 1 + .02 * Math.sin(t * 2 * Math.PI / 3.4);
   let s = "";
   // the outline: head, neck, chest (one merged outline: ink wide, then the skin)
-  const sil = (pad, col) => `<path d="M-232 0 Q-252 -300 -238 -460 Q-226 -522 -150 -536 L-62 -546 V-604 L62 -604 V-546 L150 -536 Q226 -522 238 -460 Q252 -300 232 0Z" fill="${col}" stroke="${col}" stroke-width="${pad * 2}" stroke-linejoin="round"/><circle cx="0" cy="-720" r="${150 + pad}" fill="${col}"/><ellipse cx="-150" cy="-720" rx="${22 + pad}" ry="${36 + pad}" fill="${col}"/><ellipse cx="150" cy="-720" rx="${22 + pad}" ry="${36 + pad}" fill="${col}"/>`;
+  const sil = (pad, col) => [-1, 1].map((sx) => `<path d="M${sx * 250} -468 Q${sx * 318} -250 ${sx * 304} 60 Q${sx * 298} 260 ${sx * 304} 470" stroke="${col}" stroke-width="${86 + pad * 2}" fill="none" stroke-linecap="round"/>`).join("")   /* v2: the arms, joined at the shoulders */
+    + `<path d="M-224 470 Q-238 200 -232 0 Q-252 -300 -238 -460 Q-226 -522 -150 -536 L-62 -546 V-604 L62 -604 V-546 L150 -536 Q226 -522 238 -460 Q252 -300 232 0 Q238 200 224 470Z" fill="${col}" stroke="${col}" stroke-width="${pad * 2}" stroke-linejoin="round"/><circle cx="0" cy="-720" r="${150 + pad}" fill="${col}"/><ellipse cx="-150" cy="-720" rx="${22 + pad}" ry="${36 + pad}" fill="${col}"/><ellipse cx="150" cy="-720" rx="${22 + pad}" ry="${36 + pad}" fill="${col}"/>`;
   s += sil(7, INK516) + sil(0, "url(#e516Skin)");
+  s += [-1, 1].map((sx) => `<path d="M${sx * 240} -420 Q${sx * 256} -200 ${sx * 246} 470" stroke="${INK516}" stroke-width="5" fill="none" stroke-linecap="round" opacity=".45"/>`).join("");
   // the eyes (a diagram: two plain eyes that blink; no mouth)
   const bl = ((t + .7) % 4.1) < .13 ? 1 : 0;
   s += [-52, 52].map((dx) => bl ? `<path d="M${dx - 13} -760 q13 7 26 0" stroke="${INK516}" stroke-width="6" fill="none" stroke-linecap="round"/>` : `<ellipse cx="${dx}" cy="-762" rx="11" ry="15" fill="${INK516}"/>`).join("");
@@ -126,7 +128,7 @@ function resp516(t, o = {}) { const L = o.lit || {}, dim = o.dim === undefined ?
   let lu = `<g transform="translate(0 -280) scale(${n2(br)}) translate(0 280)">` + [LUNGL516, LUNGR516].map((d) => `<path d="${d}" fill="url(#e516Lung)" stroke="#B5455F" stroke-width="6" stroke-linejoin="round"/>`).join("")
     + [[-120, -380], [-160, -300], [-100, -250], [-170, -200], [-110, -160], [120, -380], [160, -300], [110, -240], [170, -200], [130, -150]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9" fill="#FFD9E1" opacity=".8"/>`).join("") + `</g>`;
   // the nose (on the face, in front of the airway): a soft rounded nose, two nostrils
-  const nose = `<path d="M-16 -772 Q-34 -712 -42 -694 Q-26 -670 0 -676 Q26 -670 42 -694 Q34 -712 16 -772" fill="#E7F3FC" stroke="${INK516}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="-15" cy="-688" rx="9" ry="6" fill="${INK516}"/><ellipse cx="15" cy="-688" rx="9" ry="6" fill="${INK516}"/>`;
+  const nose = `<path d="M-16 -772 Q-34 -712 -42 -694 Q-26 -670 0 -676 Q26 -670 42 -694 Q34 -712 16 -772" fill="#FBE3C8" stroke="${INK516}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="-15" cy="-688" rx="9" ry="6" fill="${INK516}"/><ellipse cx="15" cy="-688" rx="9" ry="6" fill="${INK516}"/>`;
   // glows behind the lit parts
   s += glowAt516(0, -700, 120, .9 * (L.nose || 0)) + glowAt516(0, -470, 170, .8 * (L.wind || 0)) + glowAt516(-130, -270, 200, .7 * (L.lungs || 0)) + glowAt516(130, -270, 200, .7 * (L.lungs || 0));
   s += OP(op("lungs"), lu) + OP(op("wind"), wp) + OP(op("nose"), nose);
@@ -139,7 +141,7 @@ function resp516(t, o = {}) { const L = o.lit || {}, dim = o.dim === undefined ?
 function head516(t, o = {}) { let s = "";
   const sil = (pad, col) => `<path d="M-120 0 V-170 Q-210 -220 -220 -360 Q-226 -520 -80 -560 Q60 -590 140 -500 Q170 -460 172 -420 L230 -360 Q240 -344 222 -338 L176 -330 Q180 -300 170 -280 Q150 -250 110 -250 Q100 -200 90 -170 V0Z" fill="${col}" stroke="${col}" stroke-width="${pad * 2}" stroke-linejoin="round"/>`;
   s += sil(7, INK516) + sil(0, "url(#e516Skin)");
-  s += `<ellipse cx="90" cy="-430" rx="12" ry="16" fill="${INK516}"/><ellipse cx="-60" cy="-360" rx="30" ry="44" fill="#CFE4F4" stroke="${INK516}" stroke-width="5"/>`;
+  s += (((t + 1.3) % 3.7) < .13 ? `<path d="M76 -430 q14 7 28 0" stroke="${INK516}" stroke-width="6" fill="none" stroke-linecap="round"/>` : `<ellipse cx="90" cy="-430" rx="12" ry="16" fill="${INK516}"/>`) + `<ellipse cx="-60" cy="-360" rx="30" ry="44" fill="#EBBE95" stroke="${INK516}" stroke-width="5"/>`;
   // the airway: in at the nostril, back above the roof of the mouth (no mouth drawn), down the throat into the windpipe
   const way = "M196 -340 Q150 -350 80 -360 Q10 -366 -30 -330 Q-50 -290 -40 -230 V0";
   s += `<path d="${way}" stroke="#E58A92" stroke-width="34" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${way}" stroke="#F8C9CC" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
@@ -154,6 +156,16 @@ const WAY516 = [[-40, 0], [-40, -230], [-30, -330], [10, -366], [80, -360], [150
 const dust516 = (x, y, r = 10, ph = 0) => `<g transform="translate(${n2(x)} ${n2(y)}) rotate(${n2(ph * 57)})"><path d="M${n2(-r)} ${n2(-r * .2)} Q${n2(-r * .6)} ${n2(-r)} ${n2(r * .1)} ${n2(-r * .8)} Q${n2(r)} ${n2(-r * .6)} ${n2(r * .9)} ${n2(r * .2)} Q${n2(r * .5)} ${n2(r)} ${n2(-r * .3)} ${n2(r * .8)} Q${n2(-r)} ${n2(r * .5)} ${n2(-r)} ${n2(-r * .2)}Z" fill="#8C8C94" stroke="#5E5E68" stroke-width="${n2(r * .18)}"/><circle cx="${n2(-r * .25)}" cy="${n2(-r * .25)}" r="${n2(r * .22)}" fill="#B8B8C0"/></g>`;
 const hair516 = (x, y, len, ang, sw, t, ph = 0) => { const a = ang * Math.PI / 180, wv = 10 * Math.sin(t * 1.6 + ph), x2 = x + Math.cos(a) * len, y2 = y + Math.sin(a) * len, mx = (x + x2) / 2 + wv + Math.sin(a) * 20, my = (y + y2) / 2 - Math.cos(a) * 20;
   return { d: `M${n2(x)} ${n2(y)} Q${n2(mx)} ${n2(my)} ${n2(x2 + wv * 1.4)} ${n2(y2)}`, tip: [x2 + wv * 1.4, y2], mid: [mx, my], sw }; };
+// mucus: the sticky lining of the nose: pale, glossy, see-through blobs along the roof and the floor, slow drips that stretch and wobble,
+// grey dust stuck in it (never a face, never green slime)
+function mucus516(t, seed = 0) { let s = "";
+  for (let i = 0; i < 11; i++) { const top = i % 2 === 0, x = 90 + i * 172 + 40 * hash(i, 90 + seed), y = top ? 196 + 26 * hash(i, 91) : 872 - 14 * hash(i, 92), rx = 96 + 44 * hash(i, 93), ry = 26 + 10 * hash(i, 94), wob = Math.sin(t * 1.1 + i * 1.9);
+    const dl = (40 + 50 * hash(i, 95)) * (1 + .22 * wob), dir = top ? 1 : -1;
+    s += `<g opacity=".86"><ellipse cx="${n2(x)}" cy="${n2(y)}" rx="${n2(rx * (1 + .03 * wob))}" ry="${n2(ry)}" fill="#F7F9EA" stroke="#D6E0B4" stroke-width="5"/>`
+      + (top ? `<path d="M${n2(x - 16)} ${n2(y + ry * .6)} Q${n2(x - 18)} ${n2(y + dl)} ${n2(x)} ${n2(y + dl + 16)} Q${n2(x + 18)} ${n2(y + dl)} ${n2(x + 16)} ${n2(y + ry * .6)}Z" fill="#F7F9EA" stroke="#D6E0B4" stroke-width="5" stroke-linejoin="round"/>` : "")
+      + `<path d="M${n2(x - rx * .55)} ${n2(y - ry * .3 * dir)} q${n2(rx * .3)} ${n2(-8 * dir)} ${n2(rx * .6)} 0" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity="${n2(.6 + .35 * Math.sin(t * 2.3 + i))}"/></g>`
+      + dust516(x + rx * .35, y + (top ? 4 : -4), 10 + 4 * hash(i, 96), i + 5) + (i % 3 === 0 ? dust516(x - rx * .4, y + (top ? 8 : -6), 8, i + 9) : ""); }
+  return s; }
 // inside a nostril: a warm pink cave, nose hairs from the roof and the floor, grey dust caught on them, the air rushing in (o.streak)
 function rideNose516(t, o = {}) { let s = `<rect width="1920" height="1080" fill="url(#e516Cave)"/><path d="M0 0 H1920 V170 Q1500 250 960 210 Q400 170 0 250Z" fill="#C76470" opacity=".55"/><path d="M0 1080 H1920 V860 Q1400 800 960 830 Q400 860 0 820Z" fill="#B85A68"/>`;
   s += `<ellipse cx="-40" cy="560" rx="260" ry="420" fill="#FFF6E8" opacity=".55"/>`;   // the way in (daylight)
@@ -163,6 +175,7 @@ function rideNose516(t, o = {}) { let s = `<rect width="1920" height="1080" fill
   s += H.map((h) => `<path d="${h.d}" stroke="#4A2E24" stroke-width="${h.sw}" fill="none" stroke-linecap="round"/>`).join("");
   // dust caught on the hairs (on their middles and tips) and a few specks still drifting in from the left (the air streams right)
   s += H.filter((_, i) => i % 2 === 0).map((h, i) => dust516(h.mid[0], h.mid[1], 12 + 6 * hash(i, 58), i)).join("") + H.filter((_, i) => i % 3 === 1).map((h, i) => dust516(h.tip[0], h.tip[1], 10, i + 3)).join("");
+  if (o.mucus !== false) s += mucus516(t, 0);
   for (let i = 0; i < 6; i++) { const u = (t * .25 + i / 6) % 1; s += dust516(-40 + u * 900, 420 + 160 * Math.sin(i * 2.1) + 40 * Math.sin(u * 7), 9, i); }
   if (o.streak !== false) for (let i = 0; i < 9; i++) { const u = (t * .9 + i / 9) % 1, y = 300 + i * 60; s += `<path d="M${n2(-200 + u * 2300)} ${y} h180" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity="${n2(.5 * Math.sin(u * Math.PI))}"/>`; }
   return s; }
@@ -220,6 +233,8 @@ function noseCut516(t, o = {}) {
   const pass = "M60 40 Q20 -20 -80 -60 Q-240 -120 -420 -150 Q-560 -170 -640 -160 V-40 Q-520 -40 -380 -20 Q-200 10 -60 46 Q0 60 60 40Z";
   s += `<path d="${pass}" fill="#F6B8BC" stroke="#C26A74" stroke-width="7" stroke-linejoin="round"/>`;
   s += `<path d="M-620 -100 Q-400 -90 -200 -40" stroke="#FCE0E0" stroke-width="14" fill="none" stroke-linecap="round" opacity=".7"/>`;
+  s += `<path d="M-40 -42 Q-240 -112 -420 -142 Q-540 -160 -630 -152" stroke="#F7F9EA" stroke-width="12" fill="none" stroke-linecap="round" opacity="${n2(.8 + .15 * Math.sin(t * 2))}"/><path d="M-70 40 Q-220 4 -380 -24 Q-520 -42 -630 -44" stroke="#F7F9EA" stroke-width="12" fill="none" stroke-linecap="round" opacity="${n2(.8 + .15 * Math.sin(t * 2 + 1))}"/>`;   /* v2: the mucus lining */
+  if (o.caught) s += OP(o.caught, dust516(-330, -128, 8, 3) + dust516(-470, -34, 8, 5) + dust516(-200, -4, 7, 7));
   // the hairs just inside the nostril (from the floor and the roof of the passage), dust caught on them
   for (let i = 0; i < 8; i++) { const u = i / 7, x = lerp(30, -300, u), yr = lerp(-10, -118, u), yf = lerp(48, 2, u);
     const h = hair516(x, yr + 8, 34 + 10 * hash(i, 81), 70 + 18 * hash(i, 82), 7, t, i), g = hair516(x - 18, yf - 6, 30 + 10 * hash(i, 83), -74 - 16 * hash(i, 84), 7, t, i + 4);
@@ -265,7 +280,7 @@ function easelP516(t, o = {}) { const lit = o.lit || [0, 0, 0], st = clamp(o.str
   // the doodles (right column): 1 a nose with a dust speck caught; 2 a mouth with an arrow to the lungs (after the fix: to a plate of food);
   // 3 a ringed windpipe between a nose and two lungs
   const bx = 600, sw = clamp((fx - .3) / .5);
-  s += `<g transform="translate(${bx} ${y1 + 70})"><path d="M-10 -50 Q-30 0 -40 20 Q-20 40 0 34 Q20 40 40 20 Q30 0 10 -50" fill="#E7F3FC" stroke="${INK516}" stroke-width="5" stroke-linejoin="round"/><ellipse cx="-12" cy="24" rx="7" ry="5" fill="${INK516}"/><ellipse cx="12" cy="24" rx="7" ry="5" fill="${INK516}"/>${dust516(54, 28, 10, 1)}</g>`;
+  s += `<g transform="translate(${bx} ${y1 + 70})"><path d="M-10 -50 Q-30 0 -40 20 Q-20 40 0 34 Q20 40 40 20 Q30 0 10 -50" fill="#FBE3C8" stroke="${INK516}" stroke-width="5" stroke-linejoin="round"/><ellipse cx="-12" cy="24" rx="7" ry="5" fill="${INK516}"/><ellipse cx="12" cy="24" rx="7" ry="5" fill="${INK516}"/>${dust516(54, 28, 10, 1)}</g>`;
   s += `<g transform="translate(${bx} ${y2 + 50})"><path d="M-70 -6 Q-50 14 -30 -6 Q-50 -16 -70 -6Z" fill="#E36A6A" stroke="${INK516}" stroke-width="4"/>`
     + OP(1 - sw, `<path d="M-20 -4 H40 M28 -16 L42 -4 L28 8" stroke="${INK516}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M64 -30 Q50 -30 50 0 Q50 26 66 28 Q78 26 76 -4 Q76 -30 64 -30Z M96 -30 Q110 -30 110 0 Q110 26 94 28 Q82 26 84 -4 Q84 -30 96 -30Z" fill="#F48CA2" stroke="#B5455F" stroke-width="4"/>`)
     + OP(sw, `<path d="M-20 -4 H30 M18 -16 L32 -4 L18 8" stroke="#1F8A4C" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="80" cy="6" rx="44" ry="14" fill="#fff" stroke="${INK516}" stroke-width="4"/><circle cx="66" cy="-2" r="10" fill="#F2A64A"/><circle cx="88" cy="-4" r="9" fill="#7CC45E"/>`) + `</g>`;
