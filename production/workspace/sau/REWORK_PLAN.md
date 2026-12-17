@@ -19,4 +19,7 @@ Rewrite P5 EP16, EP18-24, EP26, EP27 (fixed but not yet uploaded) and the unmade
 the buddies work out each concept through 2-3 way exchanges (a guess, a wrong idea tested against something they see, the idea
 said by a buddy); Heart only asks, points and names; keep the textbook definitions on screen. Episodes may run 1-2 min longer.
 Then re-voice (all audio was lost), build, check, upload; one at a time on Fable. Explored dated slots come first (Christmas
-22 Dec, Fireworks 27 Dec, food 28-31 Dec); P5 builds fill the gaps between them, in episode order. P6 EP5-6 stay as fixed.
+22 Dec, Fireworks 27 Dec, food 28-31 Dec); P5 builds fill the gaps between them, in episode order. P6 EP5 and EP6 get the same rewrite (teacher, 17 Dec).
+
+## All future videos (teacher, 17 Dec: "and all future videos")
+Every new script in every series (Explained, Explored, food series, 2027 calendar) is written the Socratic way from the start.
