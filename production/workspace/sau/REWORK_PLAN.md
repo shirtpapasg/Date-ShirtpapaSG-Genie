@@ -30,8 +30,8 @@ Storage (17 Dec): /dev/shm is wiped on every restart (lost the finished Monsoon 
 | Date (00:00Z) | EP | Folder | Its "Think about it" (answered by the next) |
 |---|---|---|---|
 | 18 Dec | EP21 Monsoon | ep21m | Is a shooting star really a star? (uploaded) |
-| 19 Dec | EP22 Geminids | ep22 | (keep) why doesn't the ice sink / as written for Ice |
-| 20 Dec | EP23 Ice | ep23 | NEW: "In December it's hot in Singapore but snowy in New York. Why?" is NOT here: Ice leads to Nuclear (keep its used-fuel question) |
+| 19 Dec | EP22 Geminids | ep22 | (keep: the question Ice answers) |
+| 20 Dec | EP23 Ice | ep23 | (keep: "Used fuel still has energy left inside. So why do we call it waste?") |
 | 21 Dec | EP24 Nuclear | ep24 | NEW: "Christmas in Singapore is hot, but in New York it snows. Why?" |
 | 22 Dec | EP25 Christmas | ep28xmas | "A power station splits atoms; the Sun gets energy from atoms in a different way. What happens to the atoms inside the Sun?" |
 | 23 Dec | EP26 Sun | ep25 | How does a mosquito find you? (keep) |
