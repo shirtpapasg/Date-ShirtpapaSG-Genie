@@ -46,6 +46,7 @@
    "scene": "povTrail",
    "soft": true,
    "text": "You are one tiny grain of space dust.",
+   "new_cut": true,
    "sfx": [
     [
      "deep@-12",
@@ -59,8 +60,7 @@
      "pass_by@-6",
      "dust"
     ]
-   ],
-   "new_cut": true
+   ]
   },
   {
    "id": "j5",
@@ -142,6 +142,7 @@
    "scene": "povStreak",
    "soft": true,
    "text": "That long, bright streak isn't really you. It's mostly the glowing hot air around you, much bigger than you are.",
+   "new_cut": true,
    "sfx": [
     [
      "wind@-14",
@@ -159,8 +160,7 @@
      "chime@-6",
      "are"
     ]
-   ],
-   "new_cut": true
+   ]
   },
   {
    "id": "watch",

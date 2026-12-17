@@ -5,9 +5,9 @@
  "intro": {
   "goals": [
    [
-    "✨",
-    "Become a speck of space dust",
-    "speck"
+    "🔍",
+    "What a shooting star really is",
+    "really"
    ],
    [
     "🔥",
@@ -54,38 +54,44 @@
  },
  "kws": [
   [
-   "answer",
-   "meteor",
-   "METEOR",
-   "#7b2cbf"
-  ],
-  [
-   "j1",
+   "j1e",
    "asteroid",
    "ASTEROID",
    "#6c757d"
   ],
   [
-   "e1",
+   "j1f",
+   "dust",
+   "SPACE DUST",
+   "#9d4edd"
+  ],
+  [
+   "j11d",
+   "meteor",
+   "METEOR",
+   "#7b2cbf"
+  ],
+  [
+   "e1b",
    "kinetic",
    "KINETIC ENERGY",
    "#3a86ff"
   ],
   [
-   "e1",
+   "e1d",
    "heat",
    "HEAT ENERGY",
    "#e85d04"
   ],
   [
-   "e1",
+   "e1d",
    "light",
    "LIGHT ENERGY",
    "#f4a261"
   ],
   [
-   "sg1",
-   "light-polluted",
+   "sg1b",
+   "pollution",
    "LIGHT POLLUTION",
    "#2d6a4f"
   ]
@@ -131,7 +137,7 @@
   {
    "id": "hook",
    "scene": "coldOpen",
-   "text": "A shooting star! It zipped across the sky, and it was gone. And it was made by a speck of space dust, maybe no bigger than a grain of sand! So how can something so tiny light up the night sky?",
+   "text": "A shooting star! It zipped across the sky, and it was gone. What was it? And how did it light up the night sky?",
    "sfx": [
     [
      "sea_wash@-12",
@@ -142,20 +148,12 @@
      0.5
     ],
     [
-     "sparkle",
-     "speck"
-    ],
-    [
-     "pop",
-     "grain"
-    ],
-    [
      "reveal",
-     "so"
+     "what"
     ],
     [
      "ping@-4",
-     "sky"
+     "night"
     ]
    ]
   },
@@ -180,44 +178,84 @@
    ]
   },
   {
-   "id": "answer",
+   "id": "last",
    "scene": "answer",
-   "text": "First, last time's question! Is a shooting star really a star? No! A real star is a giant, hot, glowing ball, like our Sun, far, far away. A shooting star, or meteor, is a tiny bit of space dust, burning up high in our air. Sorry, Basil: nothing left to find!",
+   "text": "Hold on, Basil! That's last time's question. Is a shooting star really a star? What do you think?",
    "sfx": [
     [
      "chime",
      0.1
     ],
     [
-     "ep03_stamp",
-     "no"
+     "pop",
+     "question"
     ],
+    [
+     "ding@-4",
+     "think"
+    ]
+   ]
+  },
+  {
+   "id": "momoA",
+   "scene": "answer",
+   "who": "momo",
+   "text": "Hmm. Our Sun is a star. It's a giant, hot, glowing ball!",
+   "sfx": [
     [
      "sun_whoosh@-4",
-     "giant"
-    ],
-    [
-     "whoosh",
-     "far#2"
-    ],
-    [
-     "sparkle",
-     "meteor"
+     "sun"
     ],
     [
      "pop",
-     "dust"
+     "giant"
+    ]
+   ]
+  },
+  {
+   "id": "pipA",
+   "scene": "answer",
+   "who": "pip",
+   "text": "And the stars at night are suns too, just very, very far away. Each one is much bigger than Earth!",
+   "sfx": [
+    [
+     "sparkle",
+     "stars"
     ],
     [
-     "sad_trombone_quick@-8",
-     "sorry"
+     "whoosh@-6",
+     "far"
+    ],
+    [
+     "pop",
+     "bigger"
+    ]
+   ]
+  },
+  {
+   "id": "basilA",
+   "scene": "answer",
+   "who": "basil",
+   "text": "Oh! Something that big could never fall into our sky. So a shooting star isn't a real star! Then what is it?",
+   "sfx": [
+    [
+     "ep03_stamp@-4",
+     "never"
+    ],
+    [
+     "chime@-6",
+     "isn't"
+    ],
+    [
+     "ping@-4",
+     "what"
     ]
    ]
   },
   {
    "id": "welcome",
    "scene": "welcome",
-   "text": "Welcome to TheOneApp, Explored! Today, you'll become a speck of space dust, find out why it glows, and see how to watch December's Geminid meteor shower in Singapore, India and the USA. Let's go!"
+   "text": "Welcome to TheOneApp, Explored! Today, you'll shrink down to find out what a shooting star really is, and why it glows. Then we'll see how to watch the Geminid meteor shower in Singapore, India and the USA. Let's go!"
   },
   {
    "id": "ready",
@@ -249,254 +287,207 @@
    ]
   },
   {
-   "id": "j1",
-   "scene": "povTrail",
+   "id": "j1a",
+   "scene": "mwTrail",
    "soft": true,
-   "text": "You are one tiny grain of space dust. Long ago, you broke off a giant space rock, an asteroid called Phaethon. Scientists are still working out exactly how.",
-   "sfx": [
-    [
-     "deep@-12",
-     0.0
-    ],
-    [
-     "pass_by@-4",
-     "tiny"
-    ],
-    [
-     "pass_by@-6",
-     "dust"
-    ],
-    [
-     "rumble@-10",
-     "giant"
-    ],
-    [
-     "pass_by@-6",
-     "asteroid"
-    ],
-    [
-     "ep09_tick@-6",
-     "scientists"
-    ]
-   ]
+   "text": "Look around. We've shrunk down, and we're floating in deep space. What are we riding on?"
+  },
+  {
+   "id": "j1b",
+   "scene": "mwTrail",
+   "who": "basil",
+   "text": "A star! We're riding a baby star!"
+  },
+  {
+   "id": "j1c",
+   "scene": "mwTrail",
+   "who": "momo",
+   "text": "But stars glow, Basil. This is dark and bumpy. And it's tiny, like a grain of sand!"
+  },
+  {
+   "id": "j1d",
+   "scene": "mwTrail",
+   "who": "pip",
+   "text": "And there are millions of them, all drifting the same way, like a river of dust. Look, a giant rock up ahead, on the same path!"
+  },
+  {
+   "id": "j1e",
+   "scene": "mwTrail",
+   "soft": true,
+   "text": "That giant rock is an asteroid called Phaethon. So where did all this dust come from?"
+  },
+  {
+   "id": "j1f",
+   "scene": "mwTrail",
+   "who": "momo",
+   "text": "From Phaethon! We're tiny crumbs that broke off it. We're riding space dust!",
+   "hold": 0.4
   },
   {
    "id": "j2",
-   "scene": "povTrail",
-   "soft": true,
-   "text": "Now you drift round the Sun with lots of other bits of dust, spread out along Phaethon's path, like crumbs left behind.",
-   "sfx": [
-    [
-     "sun_whoosh@-8",
-     "sun"
-    ],
-    [
-     "sparkle@-6",
-     "dust"
-    ],
-    [
-     "pop",
-     "path"
-    ],
-    [
-     "sparkle@-8",
-     "crumbs"
-    ]
-   ]
+   "scene": "mwOrbit",
+   "silent": 2.2
   },
   {
-   "id": "j3",
-   "scene": "povOrbit",
-   "silent": 2.4,
-   "sfx": [
-    [
-     "hum@-6",
-     0.0
-    ],
-    [
-     "riser@-6",
-     0.3
-    ],
-    [
-     "click",
-     1.25
-    ],
-    [
-     "pop",
-     1.3
-    ]
-   ]
+   "id": "j3a",
+   "scene": "mwOrbit",
+   "soft": true,
+   "text": "Here's our trail, all the way round the Sun. The blue circle is Earth's path. Where do they meet?"
+  },
+  {
+   "id": "j3b",
+   "scene": "mwOrbit",
+   "who": "pip",
+   "text": "Right there! And Earth goes round the Sun once every year."
+  },
+  {
+   "id": "j3c",
+   "scene": "mwOrbit",
+   "soft": true,
+   "text": "So when does Earth reach that spot?"
+  },
+  {
+   "id": "j3d",
+   "scene": "mwOrbit",
+   "who": "momo",
+   "text": "Look at the months. In December! At the same time, every year!"
+  },
+  {
+   "id": "j3e",
+   "scene": "mwOrbit",
+   "who": "basil",
+   "text": "So that's why the shooting stars come back every December!",
+   "hold": 0.3
   },
   {
    "id": "j4",
-   "scene": "povOrbit",
-   "soft": true,
-   "text": "Every December, Earth ploughs right through this trail of dust. And right now, Earth is heading straight for you!",
-   "sfx": [
-    [
-     "hum@-8",
-     0.0
-    ],
-    [
-     "whoosh",
-     "ploughs"
-    ],
-    [
-     "riser@-4",
-     "right#2"
-    ],
-    [
-     "deep@-6",
-     "heading"
-    ]
-   ]
+   "scene": "mwOrbit",
+   "who": "pip",
+   "text": "Uh-oh. Here comes Earth, and it's heading straight for us!"
   },
   {
-   "id": "j5",
-   "scene": "povApproach",
+   "id": "j5a",
+   "scene": "mwApproach",
    "soft": true,
-   "text": "You hit the top of our air at thirty-five kilometres every second. That's right across Singapore in under two seconds!",
-   "sfx": [
-    [
-     "wind@-10",
-     0.0
-    ],
-    [
-     "ping@-4",
-     "singapore"
-    ],
-    [
-     "ep09_zip",
-     "across"
-    ],
-    [
-     "ding@-6",
-     "seconds"
-    ]
-   ]
+   "text": "We're moving at thirty-five kilometres every second. Singapore is about fifty kilometres across. How long would we take to cross it?"
+  },
+  {
+   "id": "j5b",
+   "scene": "mwApproach",
+   "who": "basil",
+   "text": "Less than two seconds! That's super fast!",
+   "hold": 0.4
+  },
+  {
+   "id": "j5c",
+   "scene": "mwApproach",
+   "who": "pip",
+   "text": "Look, a thin blue glow around Earth. That's the air!"
   },
   {
    "id": "j6",
-   "scene": "povEntry",
-   "silent": 2.6,
-   "sfx": [
-    [
-     "hiss",
-     0.1
-    ],
-    [
-     "rush@-2",
-     0.4
-    ],
-    [
-     "wind@-6",
-     0.2
-    ]
-   ]
+   "scene": "mwEntry",
+   "silent": 2.4
   },
   {
-   "id": "j7",
-   "scene": "povEntry",
-   "soft": true,
-   "hold": 0.6,
-   "text": "You slam into the air so fast that the air in front of you gets squashed, and rubs past you. Squashed air heats up, a lot! It gets so hot, it glows.",
-   "sfx": [
-    [
-     "rush@-4",
-     0.0
-    ],
-    [
-     "thud@-6",
-     "slam"
-    ],
-    [
-     "squeeze@-8",
-     "squashed"
-    ],
-    [
-     "hiss@-4",
-     "rubs"
-    ],
-    [
-     "roar@-8",
-     "heats"
-    ],
-    [
-     "flame_roar@-10",
-     "glows"
-    ]
-   ]
+   "id": "j7a",
+   "scene": "mwEntry",
+   "who": "basil",
+   "text": "Whoa! It's getting hot! Is the Sun too close?"
   },
   {
-   "id": "j8",
-   "scene": "povBurn",
+   "id": "j7b",
+   "scene": "mwEntry",
+   "who": "momo",
+   "text": "No, the Sun is on the other side of Earth. The heat is in front of us, where we're crashing into the air!"
+  },
+  {
+   "id": "j7c",
+   "scene": "mwEntry",
    "soft": true,
-   "text": "You heat up too, hotter and hotter, until you melt and turn into hot gas, bit by bit.",
-   "sfx": [
-    [
-     "roar@-4",
-     0.0
-    ],
-    [
-     "flame_roar@-6",
-     "hotter"
-    ],
-    [
-     "crackle@-6",
-     "melt"
-    ],
-    [
-     "hiss@-4",
-     "gas"
-    ]
-   ]
+   "text": "Here's a clue. When you pump up a bicycle tyre fast, what happens to the pump?"
+  },
+  {
+   "id": "j7d",
+   "scene": "mwEntry",
+   "who": "pip",
+   "text": "It gets warm, because the air inside gets squashed!"
+  },
+  {
+   "id": "j7e",
+   "scene": "mwEntry",
+   "who": "momo",
+   "text": "So we're squashing the air in front of us. And squashed air heats up, so hot that it glows!",
+   "hold": 0.6
+  },
+  {
+   "id": "j8a",
+   "scene": "mwBurn",
+   "who": "basil",
+   "text": "Hey! My rock is getting smaller!"
+  },
+  {
+   "id": "j8b",
+   "scene": "mwBurn",
+   "soft": true,
+   "text": "Look closely. Where is it going?"
+  },
+  {
+   "id": "j8c",
+   "scene": "mwBurn",
+   "who": "pip",
+   "text": "It's so hot that it's melting, and turning into hot gas, bit by bit. It's burning up!"
+  },
+  {
+   "id": "j8d",
+   "scene": "mwBurn",
+   "who": "basil",
+   "text": "It's all gone! So that's why I couldn't find the fallen star!"
   },
   {
    "id": "j9",
-   "scene": "povBurn",
-   "silent": 2.2,
-   "sfx": [
-    [
-     "breath@-12",
-     0.2
-    ]
-   ]
+   "scene": "mwBurn",
+   "silent": 2.0
   },
   {
    "id": "j10",
-   "scene": "povStreak",
-   "soft": true,
-   "hold": 0.8,
-   "text": "That long, bright streak isn't really you. It's mostly the glowing hot air around you, much bigger than you are. About a hundred kilometres up, way higher than any plane flies, you burn up completely.",
-   "sfx": [
-    [
-     "wind@-14",
-     0.0
-    ],
-    [
-     "reveal",
-     "streak"
-    ],
-    [
-     "pop",
-     "air"
-    ],
-    [
-     "whoosh",
-     "hundred"
-    ],
-    [
-     "pass_by@-8",
-     "plane"
-    ],
-    [
-     "chime@-6",
-     "completely"
-    ]
-   ]
+   "scene": "mwStreak",
+   "silent": 1.8
   },
   {
-   "id": "j11",
+   "id": "j11a",
+   "scene": "mwStreak",
+   "soft": true,
+   "text": "Now look at us from far away. How long is our streak? And how big were our grains?"
+  },
+  {
+   "id": "j11b",
+   "scene": "mwStreak",
+   "who": "momo",
+   "text": "The streak is kilometres long! But our grains were as tiny as grains of sand."
+  },
+  {
+   "id": "j11c",
+   "scene": "mwStreak",
+   "who": "pip",
+   "text": "So most of that bright light isn't the grain at all. It's the glowing hot air around it!",
+   "hold": 0.4
+  },
+  {
+   "id": "j11d",
+   "scene": "mwStreak",
+   "soft": true,
+   "text": "That streak is called a meteor. And how high up are we? Check the ruler."
+  },
+  {
+   "id": "j11e",
+   "scene": "mwStreak",
+   "who": "basil",
+   "text": "About a hundred kilometres! Way, way above that plane!",
+   "hold": 0.6
+  },
+  {
+   "id": "j12",
    "scene": "povGrow",
    "silent": 2.2,
    "sfx": [
@@ -523,34 +514,61 @@
    ]
   },
   {
-   "id": "momo1",
+   "id": "e1a",
    "scene": "beach",
-   "who": "momo",
-   "text": "So the glow is mostly hot air? Wow!",
+   "text": "Welcome back! Let's think about energy. Before we hit the air, we were moving super fast. What energy does a moving thing have?",
    "sfx": [
     [
      "sea_wash@-12",
      0.0
     ],
     [
-     "sparkle@-6",
-     "wow"
+     "crickets@-10",
+     0.0
+    ],
+    [
+     "ding@-4",
+     "energy"
+    ],
+    [
+     "pop",
+     "moving#2"
     ]
    ]
   },
   {
-   "id": "e1",
+   "id": "e1b",
    "scene": "energy",
-   "text": "Yes! And that's energy changing. The moving dust's kinetic energy changes into heat energy and light energy.",
+   "who": "pip",
+   "text": "Kinetic energy!",
    "sfx": [
     [
      "pop",
-     "moving"
+     "kinetic"
+    ]
+   ]
+  },
+  {
+   "id": "e1c",
+   "scene": "energy",
+   "text": "And what did we feel and see when we hit the air?",
+   "sfx": [
+    [
+     "ping@-6",
+     "feel"
     ],
     [
-     "whoosh",
-     "heat"
-    ],
+     "ping@-6",
+     "see"
+    ]
+   ]
+  },
+  {
+   "id": "e1d",
+   "scene": "energy",
+   "who": "momo",
+   "text": "Heat and light! So the dust's kinetic energy changed into heat energy and light energy!",
+   "sfx": [
     [
      "pop",
      "heat"
@@ -560,8 +578,28 @@
      "light"
     ],
     [
+     "whoosh@-4",
+     "changed"
+    ],
+    [
      "chime@-4",
-     "light+0.4"
+     "light#2+0.4"
+    ]
+   ]
+  },
+  {
+   "id": "e1e",
+   "scene": "energy",
+   "who": "basil",
+   "text": "And the glowing air gives out its own light. So a shooting star is a source of light!",
+   "sfx": [
+    [
+     "sparkle",
+     "glowing"
+    ],
+    [
+     "ding@-4",
+     "source"
     ]
    ]
   },
@@ -569,7 +607,7 @@
    "id": "momo2",
    "scene": "news",
    "who": "momo",
-   "text": "Does this happen every year?",
+   "text": "Does this December shower have a name?",
    "sfx": [
     [
      "ping@-6",
@@ -580,11 +618,11 @@
   {
    "id": "n1",
    "scene": "news",
-   "text": "Every December! It's called the Geminid meteor shower, because the shooting stars seem to come from the stars of Gemini. Most meteor showers come from comets, but the Geminids come from an asteroid: Phaethon. The American Meteor Society says it's usually the strongest meteor shower of the year.",
+   "text": "It does! It's called the Geminid meteor shower, because the shooting stars seem to come from the stars of Gemini. Most meteor showers come from comets, but the Geminids come from an asteroid: Phaethon, the rock you saw! The American Meteor Society says it's usually the strongest meteor shower of the year.",
    "sfx": [
     [
      "ding",
-     "december"
+     "does"
     ],
     [
      "sparkle",
@@ -634,7 +672,7 @@
   {
    "id": "sg1",
    "scene": "worldSG",
-   "text": "Can you see it from Singapore? Yes! But our city is very bright at night. In twenty sixteen, scientists found Singapore the most light-polluted country in the world. So in the city, you may see only the brightest shooting stars.",
+   "text": "Can you see the Geminids from Singapore? Yes! But look at our city at night. Basil, can you spot the faint shooting stars?",
    "sfx": [
     [
      "whoosh",
@@ -650,22 +688,69 @@
     ],
     [
      "power_up@-8",
-     "bright"
+     "city"
+    ],
+    [
+     "sparkle@-8",
+     "faint"
+    ]
+   ]
+  },
+  {
+   "id": "sgB",
+   "scene": "worldSG",
+   "who": "basil",
+   "text": "I can't see them! The sky is too bright.",
+   "sfx": [
+    [
+     "ep03_slide@-8",
+     "can't"
+    ]
+   ]
+  },
+  {
+   "id": "sgM",
+   "scene": "worldSG",
+   "who": "momo",
+   "text": "It's like looking for a torch in a room with all the lights on. The city lights hide the faint ones!",
+   "sfx": [
+    [
+     "click",
+     "torch"
+    ],
+    [
+     "click@-4",
+     "lights"
+    ],
+    [
+     "sparkle@-8",
+     "faint"
+    ]
+   ]
+  },
+  {
+   "id": "sg1b",
+   "scene": "worldSG",
+   "text": "Scientists call that light pollution. In twenty sixteen, they found Singapore the most light-polluted country in the world.",
+   "sfx": [
+    [
+     "pop",
+     "pollution"
+    ],
+    [
+     "whoosh@-4",
+     "twenty"
     ],
     [
      "ep03_stamp@-4",
      "light-polluted"
-    ],
-    [
-     "sparkle@-8",
-     "brightest"
     ]
    ]
   },
   {
    "id": "sg2",
    "scene": "worldSG",
-   "text": "So go with a grown-up to a dark, open place, like a beach park, late at night. And check for clear skies: December is Singapore's rainiest month.",
+   "text": "So to watch shooting stars, go with a grown-up to a dark, open place, like a beach park, late at night. And check for clear skies: December is Singapore's rainiest month.",
    "sfx": [
     [
      "sea_wash@-10",
@@ -762,7 +847,7 @@
   {
    "id": "safe",
    "scene": "worldUS",
-   "text": "Good plan, Pip! Watching the sky is safe, and you only need your eyes. Missed the peak? NASA says a few Geminids keep coming until the seventeenth of December. And they come back every December!",
+   "text": "Good plan, Pip! Watching the sky is safe, and you only need your eyes. Missed it this year? The Geminids come back every December!",
    "sfx": [
     [
      "ding",
@@ -777,12 +862,12 @@
      "missed"
     ],
     [
-     "pop",
-     "seventeenth"
-    ],
-    [
      "sparkle",
      "back"
+    ],
+    [
+     "ding@-4",
+     "december"
     ]
    ]
   },
@@ -829,8 +914,7 @@
   {
    "id": "try",
    "scene": "try",
-   "hold": 0.4,
-   "text": "Try this! Rub your hands together, fast, for ten seconds. Feel them get warm? In Primary Six, you learn that friction changes some kinetic energy into heat energy. Space dust heats up much more, mostly by squashing the air!",
+   "text": "Try this! Rub your hands together, fast, for ten seconds. What do you feel?",
    "sfx": [
     [
      "pop",
@@ -845,20 +929,72 @@
      "ten"
     ],
     [
+     "ping@-6",
+     "feel"
+    ]
+   ]
+  },
+  {
+   "id": "tryB",
+   "scene": "try",
+   "who": "basil",
+   "text": "My paws are getting warm!",
+   "sfx": [
+    [
+     "rub@-4",
+     0.0
+    ],
+    [
      "ding@-6",
      "warm"
-    ],
+    ]
+   ]
+  },
+  {
+   "id": "tryP",
+   "scene": "try",
+   "who": "pip",
+   "text": "That's friction! Rubbing changes some kinetic energy into heat energy.",
+   "sfx": [
     [
      "pop",
      "friction"
     ],
     [
-     "whoosh",
+     "pop",
+     "heat"
+    ]
+   ]
+  },
+  {
+   "id": "tryM",
+   "scene": "try",
+   "who": "momo",
+   "text": "But space dust gets much hotter, mostly by squashing the air, like the bicycle pump!",
+   "sfx": [
+    [
+     "whoosh@-4",
      "space"
     ],
     [
-     "roar@-14",
-     "squashing"
+     "pop",
+     "pump"
+    ]
+   ]
+  },
+  {
+   "id": "try2",
+   "scene": "try",
+   "hold": 0.4,
+   "text": "Well done! You'll learn more about friction in Primary Six.",
+   "sfx": [
+    [
+     "ding",
+     "well"
+    ],
+    [
+     "sparkle@-6",
+     "six"
     ]
    ]
   },

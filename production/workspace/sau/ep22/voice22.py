@@ -1,4 +1,5 @@
-"""ep22/voice22.py (ep20/voice20.py copied for EP22): every spoken line of EP22 -> <aud>/<id>.wav (24 kHz mono, as voice.py), plus ep22/mouth22.js (the buddies' lip-sync).
+"""ep22/voice22.py (ep20/voice20.py copied for EP22; 17 Dec 2026 v2: as ep21m/voice21m.py, the buddies' lines get the same name fixes,
+  "pad_to", and one lip-sync file for the episode and both Shorts, merged by line id): every spoken line of EP22 -> <aud>/<id>.wav (24 kHz mono, as voice.py), plus ep22/mouth22.js (the buddies' lip-sync).
   Heart  = voice.py's recipe exactly (Kokoro af_heart, speed .94, pitch swing x1.6, .57 s between sentences, -21.7 dB; "excited": brighter).
            "soft" (the BE THE THING journey): speed .86, .9 s between sentences, 2.5 dB quieter.
   Pip / Momo / Basil = the saved Character Voice Kit recipes (explained2/characters/sprites/voice_maker.py CHARACTERS),
@@ -20,7 +21,8 @@ import voice_maker as vm
 D = '/home/user/heart-tts'; SR = 24000; FPS = 30
 k = vm.load(D + '/kokoro.onnx', D + '/voices.bin')
 spec = json.load(open(sys.argv[1])); out = sys.argv[2]; os.makedirs(out + '/sent', exist_ok=True)
-RESPELL = {'Phaethon': 'Fayathon', 'Hanle': 'Hunlay'}   # EP22
+RESPELL = {'Phaethon': 'Fayathon', 'Hanle': 'Hunlay'}   # EP22 (respelled, as v1)
+import sg_pron
 def say(t):
     for a, b in RESPELL.items(): t = t.replace(a, b)
     return t
@@ -47,7 +49,7 @@ def resample(x, sr, to):
     return np.fft.irfft(Y, n) * (n / len(x))
 def buddy(who, text):
     c = dict(vm.CHARACTERS[who]); c['speed'] = c['speed'] * .88
-    x, sr = vm.speak(k, say(text), c, gap=.22, para_gap=0); x = x.astype(np.float64)
+    x, sr = vm.speak(KB, say(text), c, gap=.22, para_gap=0); x = x.astype(np.float64)
     idx = np.where(np.abs(x) > .01)[0]; x = x[max(0, idx[0] - 240): idx[-1] + 2400]; x = resample(x, sr, SR)
     sp = x[np.abs(x) > .003]; return np.clip(x * (10 ** (-18 / 20) / np.sqrt(np.mean(sp ** 2))), -.98, .98)
 def mouth(x):
@@ -59,16 +61,27 @@ def mouth(x):
     for i in range(1, n):
         if o[i] != o[i - 1] and i >= 2 and o[i - 1] != o[i - 2]: o[i] = o[i - 1]
     return [int(v) for v in o]
+class _KB:   # the buddies' lines go through the same phoneme fixes
+    def get_voice_style(self, v): return k.get_voice_style(v)
+    def create(self, s, **kw):
+        if needs_fix(s): return k.create(sg_pron.to_phonemes(s, kw.get('lang', 'en-us')), is_phonemes=True, **kw)
+        return k.create(s, **kw)
+KB = _KB()
 MOUTH = {}
 for s in spec['segments']:
     if s.get('silent'): continue
-    who = s.get('who', 'heart'); f = f"{out}/{s['id']}.wav"; meta = f"{out}/{s['id']}.txt"; key = who + '|' + str(s.get('soft')) + '|' + s['text']
+    who = s.get('who', 'heart'); f = f"{out}/{s['id']}.wav"; meta = f"{out}/{s['id']}.txt"; key = who + '|' + str(s.get('soft')) + '|' + s['text'] + ('|pad%s' % s['pad_to'] if s.get('pad_to') else '')
     if os.path.exists(f) and os.path.exists(meta) and open(meta).read() == key: x, _ = sf.read(f)
     else:
         x = heart(s) if who == 'heart' else buddy(who, s['text'])
+        if s.get('pad_to'):   # 12 Dec: a line that lost its sound word keeps its old length: silence first, where the word was (the sfx plays there)
+            x = np.concatenate([np.zeros(max(0, int(round(s['pad_to'] * SR)) - len(x))), x])
         sf.write(f, x.astype(np.float32), SR, subtype='PCM_16'); open(meta, 'w').write(key)
     if who != 'heart': MOUTH[s['id']] = {'who': who, 'm': mouth(x)}
-    if s['id'] == 'nyk': MOUTH['nyk'] = {'who': 'all', 'm': mouth(x)}     # EP17/EP19/EP20: the buddies join in on "Now you know!"
+    if s['id'] == 'nyk': MOUTH['nyk'] = {'who': 'all', 'm': mouth(x)}     # EP17-EP24: the buddies join in on "Now you know!"
     print(s['id'], who, round(len(x) / SR, 2), flush=True)
-if os.path.basename(out.rstrip('/')) == 'aud':     # the episode's lip-sync (the Shorts reuse the same line ids)
-    open(os.path.join(HERE, 'mouth22.js'), 'w').write('window.MOUTH = ' + json.dumps(MOUTH, separators=(',', ':')) + ';\n')
+# one lip-sync file for the episode and both Shorts, merged by line id (the episode's own lines win; ep22/build.sh starts it afresh)
+MF = os.path.join(HERE, 'mouth22.js'); OLD = {}
+if os.path.exists(MF): src = open(MF).read(); OLD = json.loads(src[src.index('=') + 1: src.rindex(';')])
+if os.path.basename(out.rstrip('/')) != 'aud': MOUTH = {k: v for k, v in MOUTH.items() if k not in OLD or k == 'nyk' and False}
+OLD.update(MOUTH); open(MF, 'w').write('window.MOUTH = ' + json.dumps(OLD, separators=(',', ':')) + ';\n')

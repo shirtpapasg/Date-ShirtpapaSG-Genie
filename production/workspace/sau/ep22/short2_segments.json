@@ -5,7 +5,7 @@
  "outro": 1.6,
  "kws": [
   [
-   "sg1",
+   "sg1b",
    "light-polluted",
    "LIGHT POLLUTION",
    "#2d6a4f"
@@ -25,7 +25,7 @@
   {
    "id": "c0",
    "scene": "coldOpen",
-   "silent": 2.5,
+   "silent": 2.2,
    "sfx": [
     [
      "sea_wash@-8",
@@ -37,14 +37,14 @@
     ],
     [
      "gasp",
-     1.6
+     1.5
     ]
    ]
   },
   {
-   "id": "sg1",
+   "id": "sg1b",
    "scene": "worldSG",
-   "text": "In twenty sixteen, scientists found Singapore the most light-polluted country in the world. So in the city, you may see only the brightest shooting stars.",
+   "text": "In twenty sixteen, scientists found Singapore the most light-polluted country in the world.",
    "sfx": [
     [
      "whoosh",
@@ -57,18 +57,34 @@
     [
      "ep03_stamp@-4",
      "light-polluted"
-    ],
-    [
-     "sparkle@-8",
-     "brightest"
     ]
    ],
    "new_cut": true
   },
   {
+   "id": "sgM",
+   "scene": "worldSG",
+   "who": "momo",
+   "text": "It's like looking for a torch in a room with all the lights on. The city lights hide the faint ones!",
+   "sfx": [
+    [
+     "click",
+     "torch"
+    ],
+    [
+     "click@-4",
+     "lights"
+    ],
+    [
+     "sparkle@-8",
+     "faint"
+    ]
+   ]
+  },
+  {
    "id": "sg2",
    "scene": "worldSG",
-   "text": "So go with a grown-up to a dark, open place, like a beach park, late at night. And check for clear skies: December is Singapore's rainiest month.",
+   "text": "So to watch shooting stars, go with a grown-up to a dark, open place, like a beach park, late at night.",
    "sfx": [
     [
      "sea_wash@-10",
@@ -77,12 +93,9 @@
     [
      "crickets@-8",
      "night"
-    ],
-    [
-     "rain@-8",
-     "rainiest"
     ]
-   ]
+   ],
+   "new_cut": true
   },
   {
    "id": "us1",
@@ -123,7 +136,7 @@
   {
    "id": "safe",
    "scene": "worldUS",
-   "text": "Watching the sky is safe, and you only need your eyes.",
+   "text": "Watching the sky is safe, and you only need your eyes. The Geminids come back every December!",
    "sfx": [
     [
      "ding",
@@ -132,16 +145,7 @@
     [
      "pop",
      "eyes"
-    ]
-   ],
-   "new_cut": true
-  },
-  {
-   "id": "back",
-   "scene": "worldUS",
-   "text": "The Geminids come back every December!",
-   "new": true,
-   "sfx": [
+    ],
     [
      "sparkle",
      "back"
@@ -150,7 +154,8 @@
      "ding@-4",
      "december"
     ]
-   ]
+   ],
+   "new_cut": true
   },
   {
    "id": "watch",

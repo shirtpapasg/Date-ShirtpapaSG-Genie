@@ -1,12 +1,12 @@
 {
- "episode": "SAU EP28 short1",
+ "episode": "SAU EP25 short1",
  "title": "Hot in Singapore, cold in New York?",
  "tag": "🌏 TheOneApp, Explored",
  "outro": 1.6,
  "kws": [
   [
-   "tilt",
-   "tilted",
+   "j7b",
+   "leaning",
    "TILT",
    "#3a86ff"
   ]
@@ -23,169 +23,61 @@
    "new": true
   },
   {
-   "id": "j0",
-   "scene": "povDive",
-   "silent": 2.0,
-   "sfx": [
-    [
-     "sun_whoosh",
-     0.05
-    ],
-    [
-     "space_warp",
-     0.7
-    ],
-    [
-     "sparkle",
-     1.4
-    ]
-   ]
-  },
-  {
    "id": "j2",
-   "scene": "povSG",
-   "soft": true,
-   "text": "First stop: Singapore, near the equator. You come down from high in the sky. All your light lands on one small spot. Warm!",
-   "sfx": [
-    [
-     "whoosh",
-     "first"
-    ],
-    [
-     "ping",
-     "singapore"
-    ],
-    [
-     "rush@-8",
-     "down"
-    ],
-    [
-     "panel_hit@-4",
-     "lands"
-    ],
-    [
-     "sun_whoosh@-4",
-     "warm"
-    ]
-   ]
+   "scene": "mxSG",
+   "silent": 2.0
   },
   {
-   "id": "j3",
-   "scene": "povHop",
-   "silent": 1.8,
-   "sfx": [
-    [
-     "whoosh",
-     0.05
-    ],
-    [
-     "pass_by",
-     0.5
-    ],
-    [
-     "ping",
-     1.5
-    ]
-   ]
+   "id": "j3a",
+   "scene": "mxSG",
+   "who": "momo",
+   "text": "Whee! We're coming down almost straight!"
+  },
+  {
+   "id": "j3c",
+   "scene": "mxSG",
+   "who": "pip",
+   "text": "It's small, and really bright! All our light is squeezed onto one little spot."
   },
   {
    "id": "j4",
-   "scene": "povNY",
-   "soft": true,
-   "text": "Now, New York. Here you come in at a low slant. The same light spreads over about twice as much ground. Weaker, so colder!",
-   "sfx": [
-    [
-     "wind@-8",
-     0.0
-    ],
-    [
-     "whoosh",
-     "slant"
-    ],
-    [
-     "squeeze@-6",
-     "spreads"
-    ],
-    [
-     "pop",
-     "twice"
-    ],
-    [
-     "wind@-6",
-     "colder"
-    ]
-   ]
+   "scene": "mxNY",
+   "silent": 1.8
   },
   {
-   "id": "j5",
-   "scene": "povSYD",
-   "silent": 1.5,
-   "sfx": [
-    [
-     "whoosh",
-     0.05
-    ],
-    [
-     "pass_by",
-     0.45
-    ],
-    [
-     "sea_wash@-10",
-     1.0
-    ]
-   ]
+   "id": "j5a",
+   "scene": "mxNY",
+   "who": "basil",
+   "text": "Whoa! We're coming in sideways! Our light is all stretched out!"
+  },
+  {
+   "id": "j5d",
+   "scene": "mxNY",
+   "who": "pip",
+   "text": "So the same light, spread over about twice as much ground, warms each bit less. That's why New York is colder!"
   },
   {
    "id": "j6",
-   "scene": "povSYD",
-   "soft": true,
-   "text": "Last stop: Sydney, in Australia. High in the sky again. It's summer there!",
-   "sfx": [
-    [
-     "ping",
-     "sydney"
-    ],
-    [
-     "rush@-8",
-     "high"
-    ],
-    [
-     "sun_whoosh",
-     "summer"
-    ],
-    [
-     "sea_wash@-10",
-     "summer+0.3"
-    ]
-   ]
+   "scene": "mxTilt",
+   "silent": 1.6
   },
   {
-   "id": "tilt",
-   "scene": "tilt",
-   "text": "Why? The Earth is tilted. In December, the northern half leans away from the Sun: winter in New York. The southern half leans towards it: summer in Sydney.",
-   "sfx": [
-    [
-     "ep03_stamp",
-     "tilted"
-    ],
-    [
-     "whoosh",
-     "away"
-    ],
-    [
-     "wind@-8",
-     "winter"
-    ],
-    [
-     "whoosh",
-     "towards"
-    ],
-    [
-     "sun_whoosh@-4",
-     "summer"
-    ]
-   ],
-   "new_cut": true
+   "id": "j7b",
+   "scene": "mxTilt",
+   "who": "pip",
+   "text": "It's leaning! The Earth isn't standing up straight!"
+  },
+  {
+   "id": "j7c",
+   "scene": "mxTilt",
+   "who": "basil",
+   "text": "And the top half, where New York is, leans away from the Sun."
+  },
+  {
+   "id": "j7d",
+   "scene": "mxTilt",
+   "who": "momo",
+   "text": "So the light reaches New York at a low slant. But Sydney, down south, leans towards the Sun. It's summer there!"
   },
   {
    "id": "watch",
@@ -201,7 +93,7 @@
    "hold": 0.6
   },
   {
-   "id": "sub",
+   "id": "subs",
    "scene": "subx",
    "text": "Grown-ups, click like and subscribe!"
   }

@@ -1,4 +1,6 @@
-"""ep28xmas/voice28.py (ep20/voice20.py copied for EP28): every spoken line of EP28 -> <aud>/<id>.wav (24 kHz mono, as voice.py), plus ep28xmas/mouth28.js (the buddies' lip-sync).
+"""ep28xmas/voice28.py (ep20/voice20.py copied for EP28; used for EP25 v2, 17 Dec 2026): every spoken line -> <aud>/<id>.wav (24 kHz mono, as voice.py), plus ep28xmas/mouth28.js (the buddies' lip-sync).
+  v2 (17 Dec 2026): the buddies speak most of the science now, so the phoneme fixes below also apply to their lines (class _KB, as EP21m);
+  new fix: "kaya" (Kokoro's own: kˈeɪə "KAY-uh"; said as in Singapore, "KAH-yah": kˈɑːjə).
   Heart  = voice.py's recipe exactly (Kokoro af_heart, speed .94, pitch swing x1.6, .57 s between sentences, -21.7 dB; "excited": brighter).
            "soft" (the BE THE THING journey): speed .86, .9 s between sentences, 2.5 dB quieter.
   Pip / Momo / Basil = the saved Character Voice Kit recipes (explained2/characters/sprites/voice_maker.py CHARACTERS),
@@ -22,7 +24,7 @@ D = '/home/user/heart-tts'; SR = 24000; FPS = 30
 k = vm.load(D + '/kokoro.onnx', D + '/voices.bin')
 spec = json.load(open(sys.argv[1])); out = sys.argv[2]; os.makedirs(out + '/sent', exist_ok=True)
 RESPELL = {}   # EP28: none (the two names below are fixed by phonemes)
-PH = {'Kiribati': 'kˈɪɹibˌæs', 'Kiritimati': 'kiɹˈɪsmæs'}   # EP28
+PH = {'Kiribati': 'kˈɪɹibˌæs', 'Kiritimati': 'kiɹˈɪsmæs', 'kaya': 'kˈɑːjə'}   # EP28 + v2
 PHRE = re.compile('(' + '|'.join(PH) + ')')
 def ph_line(p):     # the sentence as phonemes, with the fixed names in place
     return ' '.join(PH[q] if q in PH else k.tokenizer.phonemize(q, 'en-us') for q in PHRE.split(p) if q.strip())
@@ -52,9 +54,15 @@ def resample(x, sr, to):
     return np.fft.irfft(Y, n) * (n / len(x))
 def buddy(who, text):
     c = dict(vm.CHARACTERS[who]); c['speed'] = c['speed'] * .88
-    x, sr = vm.speak(k, say(text), c, gap=.22, para_gap=0); x = x.astype(np.float64)
+    x, sr = vm.speak(KB, say(text), c, gap=.22, para_gap=0); x = x.astype(np.float64)
     idx = np.where(np.abs(x) > .01)[0]; x = x[max(0, idx[0] - 240): idx[-1] + 2400]; x = resample(x, sr, SR)
     sp = x[np.abs(x) > .003]; return np.clip(x * (10 ** (-18 / 20) / np.sqrt(np.mean(sp ** 2))), -.98, .98)
+class _KB:   # v2: the buddies' lines get the same phoneme fixes as Heart's
+    def get_voice_style(self, v): return k.get_voice_style(v)
+    def create(self, s, **kw):
+        if PHRE.search(s): return k.create(ph_line(s), is_phonemes=True, **kw)
+        return k.create(s, **kw)
+KB = _KB()
 def mouth(x):
     """0 closed, 1 half, 2 wide per frame (30 fps): loudness against the line's loud parts, with a 2-frame minimum hold"""
     hop = SR // FPS; n = int(np.ceil(len(x) / hop)); y = np.concatenate([x, np.zeros(n * hop - len(x) + hop)])

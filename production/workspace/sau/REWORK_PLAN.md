@@ -49,4 +49,5 @@ Storage (17 Dec): /dev/shm is wiped on every restart (lost the finished Monsoon 
 - **Quality check** of each finished video or game against the full quality checklist: a separate **Opus** helper at **max** effort (fresh eyes, a different model from the builder). Faults go back to the builder to fix before release.
 - **Execute** (YouTube upload and scheduling, read-back checks, deleting old copies, opening the draft PR): the **main session** itself, using the scripted tools. Never deploys theoneapp.sg; never merges without the teacher.
 - **Small lookups** (view counts, schedule checks, title checks): Haiku helper or the main session, low effort.
+- **Model line (teacher, 17 Dec):** "always include the model used for each task at the start of the conversation". Every reply to the teacher opens with a short "Models now:" line naming the main session's model and each running helper's task and model (and effort where set).
 - Builds already running on 17 Dec (P4 game, Explored EP22 Geminids, EP25 Christmas) finish on Opus at max; the new setup starts with the next episode.
