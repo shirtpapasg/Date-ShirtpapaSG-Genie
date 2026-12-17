@@ -351,3 +351,9 @@ the one speaking".
 - Applies to NEW episodes only (EP5 onwards). EP4 stays as scripted (teacher, 17 Dec 2026: "New episodes only").
 - Teacher, same day: "improve on the quality of the animation and design process of the microscopic landscape. Wow me with good visuals, sound effects moving forward."
   The shrunk-down (microscopic) world is a showpiece from now on: designed as its own detailed set (giant leaf veins, water droplets that magnify and refract, pollen, moss forests, soil grains, light shafts, depth of field), richer motion (wind, drifting particles, bobbing droplets), and its own sound design (amplified drips, buzzing wings, crackling leaves, a distinct "tiny world" music cue). Test it in a short clip before using it in an episode.
+
+## QUALITY BAR (teacher, 17 Dec 2026): "this is the acceptable quality"
+The teacher's own Higgsfield render of EP4 Part 1 (hf_20261213_134201, 45 s, 1920x1080, 24 fps, with sound, about -19 LUFS), made from
+`ep4_film/higgsfield_prompts/` Part 1. Sheet: `ep4_film/higgsfield_prompts/Part01_teacher_reference_sheet.jpg`. Cinematic lighting, film-like
+characters, real lightning and reflections. The Blender cut is NOT acceptable; episodes are made on Higgsfield from now on, written with the
+new writing process (story plan, Socratic discovery map, micro-journey design, script in clips with prompts, cost check, test first).
