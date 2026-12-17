@@ -157,11 +157,14 @@ S.whatIf = (() => { const s = scene("whatIf", "#2b2d42", "#5c677d"), st = xWhole
   s.lay = []; for (let i = 0; i < 6; i++) { const r = el("rect", {x: -300, y: 0, width: 2200, height: 100, fill: i % 2 ? "#e3f4fd" : "#d0ecfa", stroke: "#a9def9", "stroke-width": 4}, s.L.inside); s.lay.push(r); }
   s.sinkC = kCube(s.L.inside, 90); s.win = chip(s.cam, "WINTER 1", "#495057", {fs: 50});
   s.frame = el("g", {}, st); el("rect", {x: -110, y: -40, width: 1840, height: 1040, rx: 40, fill: "none", stroke: "#ffd60a", "stroke-width": 14, "stroke-dasharray": "50 30"}, s.frame);
-  s.wi = chip(s.frame, "🤔 WHAT IF ICE SANK?", "#e85d04", {fs: 60}); s.solid = chip(s.cam, "FROZEN SOLID", "#1d3557", {fs: 64});
-  s.run = t => { const a = (w, f) => xW("t1", w, f), t0 = SC.whatIf.t0, t1e = xSeg("t1") ? xSeg("t1").t1 : t0 + 6, s2 = xSeg("t2"), tEnd = s2 ? s2.t1 : t1e + 2;
+  s.wi = chip(s.frame, "🤔 WHAT IF ICE WAS DENSER?", "#e85d04", {fs: 56}); s.solid = chip(s.cam, "FROZEN SOLID", "#1d3557", {fs: 64});
+  s.buds = ["basil", "momo", "pip"].map(w => xBud(st, w));   // v2 (17 Dec): the buddies watch; Pip answers Heart's question (t1b)
+  s.run = t => { const TB = xSeg("t1b") ? "t1b" : "t1", a = (w, f) => xW(TB, w, f), t0 = SC.whatIf.t0, t1e = xSeg(TB) ? xSeg(TB).t1 : t0 + 6, s2 = xSeg("t2"), tEnd = s2 ? s2.t1 : t1e + 2;
     const tP = a("each", .3) - .1, n = 6, step = (t1e + .6 - tP) / n;
     s.lay.forEach((r, i) => { const ti = tP + i * step, k = ease(ramp(t, ti, ti + step * .8)); set(r, "y", lerp(300, 940 - (i + 1) * 100, k)); set(r, "height", 100); op(r, t >= ti ? 1 : 0); });
     const ci = Math.floor(clamp((t - tP) / step, 0, n - .01)), cq = ((t - tP) / step) % 1; tf(s.sinkC, `translate(${810 + 200 * Math.sin(ci * 2)} ${lerp(300, 890 - ci * 100, ease(clamp(cq * 1.2)))})`); op(s.sinkC, t >= tP && t < t1e + .6 ? 1 : 0);
+    if (TB === "t1b" && t < tP) { const ts = a("sink", .3), k = ease(ramp(t, ts, tP)); tf(s.sinkC, `translate(${810 + 12 * Math.sin(t * .9)} ${lerp(352 + 5 * Math.sin(t * 2), 890, k)}) rotate(${4 * Math.sin(t * 1.3)})`); op(s.sinkC, 1); }
+    s.buds.forEach((b, i) => xShow(b, -60 + i * 125, 900, 215, t > a("solid", .5) ? (i === 2 ? "worried" : "surprised") : "sit", t, {}));
     s.win.querySelector("text").textContent = "WINTER " + (ci + 1); popAt(s.win, 260, 250, t, tP); op(s.win, t >= tP && t < t1e + .8 ? 1 : 0);
     popAt(s.wi, 810, 85, t, t0 - .1); popAt(s.solid, 810, 640, t, a("solid", .85)); op(s.solid, t < tEnd - .5 ? 1 : 0);
     const cr = ramp(t, tEnd - .7, tEnd - .1); tf(s.frame, `translate(810 480) scale(${1 + .3 * cr}) rotate(${4 * cr}) translate(-810 -480)`); op(s.frame, 1 - cr);
@@ -174,7 +177,9 @@ S.lakeBack = (() => { const s = scene("lakeBack", "#8fa9bf", "#d6e2ea"), st = xW
   s.L = kLakeX(st, {sky1: "#8ecae6", sky2: "#e0fbfc", w1: "#5aa9e6", w2: "#1d4e89", snow: true}); s.L.lidK(1);
   s.f = [[620, 820, .42, 1], [1000, 860, .36, -1], [820, 740, .3, 1]].map(([x, y, k, f]) => { const c = kCarp(s.L.inside, 1); c.x = x; c.y = y; c.k = k; c.f = f; return c; });
   s.lid = g19Label(st, "✓ the lid stays on top", "#2d6a4f", 54); s.fish = g19Label(st, "🐟 the fish rest safely below", "#0077b6", 50);
+  s.buds = ["basil", "momo", "pip"].map(w => xBud(st, w));
   s.run = t => { const a = (w, f) => xW("t3", w, f), t0 = SC.lakeBack.t0;
-    s.f.forEach((c, i) => { tf(c, `translate(${c.x + 10 * Math.sin(t * .4 + i)} ${c.y + 5 * Math.sin(t * .6 + i)}) scale(${c.f * c.k} ${c.k})`); c.swim(t, .3); });
+    s.f.forEach((c, i) => { tf(c, `translate(${c.x + c.f * 14 * (t - t0)} ${c.y + 5 * Math.sin(t * .6 + i)}) scale(${c.f * c.k} ${c.k})`); c.swim(t * 1.2, .7); });   // v2: front first, slowly
+    s.buds.forEach((b, i) => xShow(b, -60 + i * 125, 900, 215, i === 0 && t > t0 + .2 && t < t0 + 1.6 ? "cheer" : "sit", t, {}));
     popAt(s.lid, 810, 200, t, a("lid", .4)); popAt(s.fish, 810, 640, t, a("fish", .7)); };
   return s; })();

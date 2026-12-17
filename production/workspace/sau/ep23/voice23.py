@@ -19,6 +19,7 @@ from parselmouth.praat import call
 HERE = os.path.dirname(os.path.abspath(__file__)); EX = os.path.join(HERE, '..', '..', 'explained2')
 sys.path.insert(0, EX); sys.path.insert(0, os.path.join(EX, 'characters', 'sprites'))
 from sg_pron import needs_fix, speak_line
+import sg_pron
 import voice_maker as vm
 D = '/home/user/heart-tts'; SR = 24000; FPS = 30
 k = vm.load(D + '/kokoro.onnx', D + '/voices.bin')
@@ -60,7 +61,7 @@ def resample(x, sr, to):
     return np.fft.irfft(Y, n) * (n / len(x))
 def buddy(who, text):
     c = dict(vm.CHARACTERS[who]); c['speed'] = c['speed'] * .88
-    x, sr = vm.speak(k, say(text), c, gap=.22, para_gap=0); x = x.astype(np.float64)
+    x, sr = vm.speak(KB, say(text), c, gap=.22, para_gap=0); x = x.astype(np.float64)
     idx = np.where(np.abs(x) > .01)[0]; x = x[max(0, idx[0] - 240): idx[-1] + 2400]; x = resample(x, sr, SR)
     sp = x[np.abs(x) > .003]; return np.clip(x * (10 ** (-18 / 20) / np.sqrt(np.mean(sp ** 2))), -.98, .98)
 def mouth(x):
@@ -72,6 +73,12 @@ def mouth(x):
     for i in range(1, n):
         if o[i] != o[i - 1] and i >= 2 and o[i - 1] != o[i - 2]: o[i] = o[i - 1]
     return [int(v) for v in o]
+class _KB:   # 17 Dec 2026 (v2, as ep22/voice22.py): the buddies' lines go through the same phoneme fixes
+    def get_voice_style(self, v): return k.get_voice_style(v)
+    def create(self, s, **kw):
+        if needs_fix(s): return k.create(sg_pron.to_phonemes(s, kw.get('lang', 'en-us')), is_phonemes=True, **kw)
+        return k.create(s, **kw)
+KB = _KB()
 MOUTH = {}
 for s in spec['segments']:
     if s.get('silent'): continue
@@ -83,5 +90,8 @@ for s in spec['segments']:
     if who != 'heart': MOUTH[s['id']] = {'who': who, 'm': mouth(x)}
     if s['id'] == 'nyk': MOUTH['nyk'] = {'who': 'all', 'm': mouth(x)}     # EP17/EP19/EP20/EP23: the buddies join in on "Now you know!"
     print(s['id'], who, round(len(x) / SR, 2), flush=True)
-if os.path.basename(out.rstrip('/')) == 'aud':     # the episode's lip-sync (the Shorts reuse the same line ids)
-    open(os.path.join(HERE, 'mouth23.js'), 'w').write('window.MOUTH = ' + json.dumps(MOUTH, separators=(',', ':')) + ';\n')
+# one lip-sync file for the episode and both Shorts, merged by line id (the episode's own lines win; ep23/build.sh starts it afresh)
+MF = os.path.join(HERE, 'mouth23.js'); OLD = {}
+if os.path.exists(MF): src = open(MF).read(); OLD = json.loads(src[src.index('=') + 1: src.rindex(';')])
+if os.path.basename(out.rstrip('/')) != 'aud': MOUTH = {k: v for k, v in MOUTH.items() if k not in OLD or k == 'nyk' and False}
+OLD.update(MOUTH); open(MF, 'w').write('window.MOUTH = ' + json.dumps(OLD, separators=(',', ':')) + ';\n')

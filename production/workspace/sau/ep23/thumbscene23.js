@@ -2,7 +2,7 @@
    Script section 5, option A: looking up from under the frozen lake: the ice lid glowing pale blue at the top, light rays, a big golden carp
    resting near the lake bed, Momo's wide-eyed face small at one side. Drawn over the underIce scene, so it shows whenever that scene does. */
 (function () { const C = S.coldOpen; if (C) { const C0 = C.run; C.run = t => { C0(t); op(C.card, 0); }; }   // the Short 2 thumbnail: the glass alone
-  const U = S.underIce; if (!U) return; const g = el("g", {}, U.stage), sh = SHORT;
+  const U = (typeof SC !== "undefined" && SC.mwUnder && S.mwUnder) ? S.mwUnder : S.underIce; if (!U) return; /* v2 (17 Dec): mwUnder in the episode */ const g = el("g", {}, U.stage), sh = SHORT;
   xBg(g, xGrad([[0, "#2a7fb8"], [.55, "#145a8a"], [1, "#0b3d63"]]));
   const top = sh ? -420 : -60, bed = sh ? 1240 : 930;
   const rays = el("g", {opacity: .22}, g); for (let i = 0; i < 9; i++) el("path", {d: `M${-100 + i * 230} ${top} L${-260 + i * 250} ${bed + 100} L${-150 + i * 250} ${bed + 100} L${-20 + i * 230} ${top} Z`, fill: "#e0fbfc"}, rays);

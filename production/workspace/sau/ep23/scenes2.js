@@ -158,8 +158,13 @@ S.try = (() => { const s = scene("try", "#fdf0d5", "#f6d7a7"), st = xWhole(s);
   s.eq = ["same mass", "more space", "less dense"].map((x, i) => chip(s.D, x, ["#2d6a4f", "#3a86ff", "#7b2cbf"][i], {fs: 46}));
   s.E = el("g", {}, st); kBg(s.E, "#fff0f3", "#ffccd5"); s.safe = eCard(s.E, ["PLASTIC CUPS ONLY", "NEVER GLASS"], {fs: 72, stroke: "#e63946", cols: ["#2d6a4f", "#c1121f"]}); s.eCup = kCup(s.E); s.eCup.setLevel(1); s.ok = xTick(s.E, 50);
   s.gl = kTumbler(s.E, {w: 200, h: 300, level: 200}); s.no = xCross(s.E, 50); s.tP = g19Label(s.E, "plastic", "#2d6a4f", 40); s.tG = g19Label(s.E, "glass", "#c1121f", 40);
-  s.run = t => { const a = (w, f) => xW("try", w, f), t0 = SC.try.t0, tB = a("weigh", .35) - .1, tC = a("next", .7) - .1, tD = a("same#3", .82) - .1, tE = a("plastic#2", .93) - .1;
-    xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, xIn(t, tC, tD)); xVis(s.D, xIn(t, tD, tE)); xVis(s.E, t >= tE);
+  s.budC = ["basil", "pip", "momo"].map(w => xBud(s.C, w)); s.budD = ["basil", "pip", "momo"].map(w => xBud(s.D, w));
+  // v2 (17 Dec): Heart only sets the test up and asks; the buddies say what they see (tryB above the line, tryP the same mass, tryM the idea).
+  // Order: A pour and mark, B weigh / freeze / leave out, E plastic only, C the next day (the buddies read it), D the sentence.
+  s.run = t => { const a = (w, f) => xW("try", w, f), t0 = SC.try.t0, tB = a("weigh", .35) - .1, tE = a("plastic#2", .1) - .15, tC = a("what", .1) - .15, tD = xSeg("tryM").t0 - .2;
+    xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tE)); xVis(s.E, xIn(t, tE, tC)); xVis(s.C, xIn(t, tC, tD)); xVis(s.D, t >= tD);
+    s.budC.forEach((b, i) => xShow(b, 1350 + i * 130, 905, 215, i === 0 && xIn(t, xSeg("tryB").t0, xSeg("tryB").t1) ? "pointing" : "sit", t, {flip: true}));
+    s.budD.forEach((b, i) => xShow(b, 1350 + i * 130, 905, 215, i === 2 && t > xW("tryM", "less", .5) ? "cheer" : "sit", t, {flip: true}));
     tf(s.kA, "translate(330 1000) scale(.95)"); xBodyLife(s.kA, t); popAt(s.cA, 810, 110, t, t0 + .1); popAt(s.pl, 1140, 300, t, a("plastic", .4));
     const tp = a("pour", .3); s.cups.forEach((c, i) => { tf(c, `translate(${900 + i * 360} 820)`); c.setLevel(ease(ramp(t, tp + i * 1.1, tp + i * 1.1 + 1))); op(c.mark, t > a("mark", .5) ? 1 : 0); });
     { const mv = ramp(t, tp + .9, tp + 1.2), cx = lerp(900, 1260, ease(mv)), X = cx - 255, Y = 480;
@@ -176,12 +181,12 @@ S.try = (() => { const s = scene("try", "#fdf0d5", "#f6d7a7"), st = xWhole(s);
     tf(s.cB2, "translate(760 900) scale(.9)"); op(s.cB2, ramp(t, a("leave", .8), a("leave", .8) + .2)); popAt(s.out, 760, 520, t, a("out", .85));
     // C: next day
     popAt(s.nd, 830, 110, t, tC + .1); tf(s.sc2, "translate(560 900)"); tf(s.cC1, "translate(560 805)"); s.cC1.iceUp(1); tf(s.cC2, "translate(1100 900)");
-    popAt(s.lC[0], 560, 400, t, tC + .3); popAt(s.lC[1], 1100, 500, t, tC + .5); popAt(s.ab, 230, 640, t, a("above", .7)); popAt(s.sm, 830, 260, t, a("same#2", .78));
+    popAt(s.lC[0], 560, 400, t, tC + .3); popAt(s.lC[1], 1100, 500, t, tC + .5); popAt(s.ab, 230, 640, t, xW("tryB", "above", .3)); popAt(s.sm, 830, 260, t, xW("tryP", "same", .3));
     // D: the fair test, then the sentence on Heart's words
-    popAt(s.ft, 700, 380, t, tD + .05, .95); ["same#3", "more", "less"].forEach((w, i) => popAt(s.eq[i], 300 + i * 400, 820, t, a(w, .85) - .05));
+    popAt(s.ft, 700, 380, t, tD + .05, .95); ["same", "more", "less"].forEach((w, i) => popAt(s.eq[i], 250 + i * 370, 820, t, xW("tryM", w, .3) - .05));
     // E: plastic only
-    popAt(s.safe, 810, 220, t, tE + .05); tf(s.eCup, "translate(560 880)"); tf(s.ok, "translate(560 420)"); popAt(s.tP, 560, 530, t, a("plastic#2", .93)); popAt(s.tG, 1080, 530, t, a("glass", .95) - .1); op(s.ok, ramp(t, a("only", .9), a("only", .9) + .1));
-    tf(s.gl, "translate(1080 880)"); tf(s.no, "translate(1080 420)"); op(s.no, ramp(t, a("glass", .95), a("glass", .95) + .1)); };
+    popAt(s.safe, 810, 220, t, tE + .05); tf(s.eCup, "translate(560 880)"); tf(s.ok, "translate(560 420)"); popAt(s.tP, 560, 530, t, a("plastic#2", .3)); popAt(s.tG, 1080, 530, t, a("glass", .3) - .1); op(s.ok, ramp(t, a("only", .5), a("only", .5) + .1));
+    tf(s.gl, "translate(1080 880)"); tf(s.no, "translate(1080 420)"); op(s.no, ramp(t, a("glass", .5), a("glass", .5) + .1)); };
   return s; })();
 
 /* ======================================================================================================================
