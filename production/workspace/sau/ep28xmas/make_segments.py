@@ -18,7 +18,7 @@ H = os.path.dirname(os.path.abspath(__file__))
 
 SEG = [
   # ---- 0:00 COLD OPEN (silent): three pictures of "Christmas" side by side: Pip in snow, Basil on a sunny beach, Momo under the lights
-  {"id": "c0", "scene": "coldOpen", "silent": 3.4, "sfx": [["wind@-8", 0.0], ["whoosh", 0.15], ["sea_wash@-8", 1.0], ["whoosh", 1.05], ["sparkle", 1.95], ["chime@-6", 2.1], ["pop", 2.9]]},
+  {"id": "c0", "scene": "coldOpen", "silent": 1.5, "sfx": [["wind@-8", 0.0], ["whoosh", 0.0], ["sea_wash@-8", 0.1], ["whoosh", 0.12], ["sparkle", 0.5], ["chime@-6", 0.55], ["pop", 0.95]]},   # FIX 17 Dec (checker): a tighter opening, the first voice at about 2.5 s
   {"id": "pip1", "scene": "coldOpen", "who": "pip", "text": "Christmas means snow!", "sfx": [["wind@-10", 0.0]]},
   {"id": "basil1", "scene": "coldOpen", "who": "basil", "text": "No way! Christmas means the beach!", "sfx": [["sea_wash@-10", 0.0]]},
   {"id": "momo1", "scene": "coldOpen", "who": "momo", "text": "Christmas means lights! Lots and lots of lights!", "sfx": [["sparkle", 0.2], ["lamp_click", "lights#2"]]},
@@ -49,7 +49,7 @@ SEG = [
   {"id": "j3d", "scene": "mxSG", "who": "basil", "text": "And it's hot down here! Like the school field at noon!", "hold": 0.3},
   {"id": "j4", "scene": "mxNY", "silent": 2.4},
   {"id": "j5a", "scene": "mxNY", "who": "basil", "text": "Whoa! We're coming in sideways! Our light is all stretched out!"},
-  {"id": "j5b", "scene": "mxNY", "soft": True, "text": "It's the same amount of light as in Singapore. So why is it so cold here?"},
+  {"id": "j5b", "scene": "mxNY", "soft": True, "text": "Is our light any weaker than in Singapore, or the same? Then why is it so cold here?"},   # FIX 17 Dec (checker): Heart asks
   {"id": "j5c", "scene": "mxNY", "who": "momo", "text": "Hmm. It's like spreading kaya on toast. Spread it over a bigger slice, and each bite gets less!"},
   {"id": "j5d", "scene": "mxNY", "who": "pip", "text": "So the same light, spread over about twice as much ground, warms each bit less. That's why New York is colder!", "hold": 0.5},
   {"id": "j6", "scene": "mxTilt", "silent": 2.6},
@@ -59,7 +59,7 @@ SEG = [
   {"id": "j7d", "scene": "mxTilt", "who": "momo", "text": "So the light reaches New York at a low slant. But Sydney, down south, leans towards the Sun. It's summer there!"},
   {"id": "j7e", "scene": "mxTilt", "soft": True, "text": "That lean is called the Earth's tilt.", "hold": 0.3},
   {"id": "j8", "scene": "mxOrbit", "silent": 2.2},
-  {"id": "j9a", "scene": "mxOrbit", "soft": True, "text": "The Earth also travels around the Sun. One trip takes a whole year. Watch the tilt."},
+  {"id": "j9a", "scene": "mxOrbit", "who": "pip", "text": "Look! The Earth travels around the Sun, and the months tick by. One trip takes a whole year!"},   # FIX 17 Dec (checker): a buddy sees it
   {"id": "j9b", "scene": "mxOrbit", "who": "basil", "text": "It keeps leaning the same way, all the way round!"},
   {"id": "j9c", "scene": "mxOrbit", "who": "momo", "text": "So in June, on the other side of the Sun, the top half leans towards the Sun!"},
   {"id": "j9d", "scene": "mxOrbit", "who": "pip", "text": "Then it's summer in New York, and winter in Sydney. The seasons swap!"},
@@ -82,21 +82,24 @@ SEG = [
   {"id": "circ1", "scene": "circuit", "text": "Here's one string of lights. What happens if I open the switch?", "sfx": [["power_up@-8", "string"], ["sparkle", "lights"], ["click", "open+0.7"], ["thud@-10", "switch+0.4"]]},
   {"id": "circ2", "scene": "circuit", "who": "basil", "text": "Only the light next to the switch goes out!", "sfx": [["pop@-4", "only"]]},
   {"id": "circ3", "scene": "circuit", "who": "pip", "text": "No, look! They all went out! The switch made a gap, so the current can't flow all the way round.", "sfx": [["ep09_tick", "all"], ["pop", "gap"]]},
-  {"id": "circ4", "scene": "circuit", "who": "momo", "text": "Close it again, and they all glow! The current needs a closed circuit!", "sfx": [["click", "close"], ["power_up@-6", "glow"], ["sparkle", "glow+0.2"]]},
+  {"id": "circ4", "scene": "circuit", "who": "momo", "text": "Close it again, and they all glow! The current needs a closed circuit!", "hold": 1.6, "sfx": [["click", "close"], ["power_up@-6", "glow"], ["sparkle", "glow+0.2"]]},   # FIX 17 Dec: the key word lands before the cut
   # ---- INDIA (most viewers)
   {"id": "in1", "scene": "india", "text": "In India, Christmas Day is a holiday too. In Kerala, a bright Christmas star glows in front of many homes.",
    "sfx": [["whoosh", "india"], ["ping", "india+0.4"], ["ping", "kerala"], ["sparkle", "star"], ["sparkle", "homes"]]},
   {"id": "in2", "scene": "india", "text": "In parts of South India, some families decorate a banana or a mango tree!", "sfx": [["pop", "banana"], ["pop", "mango"], ["sparkle", "tree"]]},
   {"id": "basil2", "scene": "mango", "who": "basil", "text": "A mango tree? Now that's my kind of Christmas tree!", "sfx": [["ep08_hop", "tree#2+0.3"]]},
   # ---- THE USA: New York's cold Christmas (v2: the Thanksgiving beat is cut for length; the USA's Christmas food is on the table below)
+  {"id": "ny0", "scene": "newYork", "who": "momo", "text": "Brr! It's only half past four, and it's already getting dark!",   # FIX 17 Dec (checker): the short days of a northern December
+   "sfx": [["footsteps@-8", 0.0], ["wind@-10", 0.2], ["ep09_tick", "half"], ["lamp_click", "dark"]]},
   {"id": "ny1", "scene": "newYork", "text": "In New York, it's often close to freezing in December. But snow on Christmas Day itself is actually rare!",
-   "sfx": [["footsteps@-8", 0.2], ["wind@-8", "new"], ["ping", "freezing"], ["wind@-10", "snow"], ["ep03_stamp@-4", "rare"]]},
+   "sfx": [["wind@-8", "new"], ["ping", "freezing"], ["wind@-10", "snow"], ["ep03_stamp@-4", "rare"]]},
   {"id": "pip4", "scene": "newYork", "who": "pip", "text": "Rare?!", "sfx": [["jiggle@-6", 0.0]]},
   # ---- ADAPTATIONS (P6), worked out by the buddies: the fir in a New York home, then the reindeer
   {"id": "fir1", "scene": "fir", "text": "Many families put up a fir tree. Look out of the window. What's different about the trees?", "sfx": [["sparkle", "fir"], ["ep05_bell@-14", "tree"], ["whoosh@-6", "window"]]},
   {"id": "fir2", "scene": "fir", "who": "basil", "text": "The big tree lost all its leaves. But the fir is still green!", "sfx": [["wind@-12", "lost"], ["pop", "green"]]},
   {"id": "fir3", "scene": "fir", "who": "pip", "text": "Its leaves are thin like needles, and shiny like wax.", "sfx": [["whoosh", "leaves"], ["sparkle", "shiny"]]},
-  {"id": "fir4", "scene": "fir", "text": "In winter, the ground freezes, so the roots can hardly get water. How do waxy needles help?", "sfx": [["ep03_stamp@-8", "freezes"], ["drip@-6", "water"], ["ep09_tick", "how"]]},
+  {"id": "fir4", "scene": "fir", "who": "basil", "text": "Look under the snow! In winter, the ground freezes, so the roots can hardly get water!", "sfx": [["ep03_stamp@-8", "freezes"], ["drip@-6", "water"]]},   # FIX 17 Dec (checker): Basil reads the cut-away
+  {"id": "fir4b", "scene": "fir", "text": "So how do waxy needles help?", "sfx": [["ep09_tick", "how"]]},
   {"id": "fir5", "scene": "fir", "who": "momo", "text": "It's like a raincoat! The wax keeps the water in, so the tree doesn't dry out!", "sfx": [["sparkle", "raincoat"], ["drip@-6", "water"]]},
   {"id": "rein1", "scene": "reindeer", "text": "Reindeer, from the Santa story, are real animals of the far north. Look closely at one hair.",
    "sfx": [["sparkle", "story"], ["wind@-10", "north"], ["whoosh", "closely"]]},
@@ -150,7 +153,7 @@ spec = {"episode": "SAU EP25", "title": "Why is Christmas hot in Singapore but c
         "close": {"rows": [["🌍", "The tilt: winter or summer", "tilted", 0, "#3a86ff"], ["🔄", "The spin: who's first", "spin", 0, "#7b2cbf"], ["☀️", "Near the equator: warm all year", "equator", 0, "#e85d04"]]},
         "kws": [["j7e", "tilt", "TILT", "#3a86ff"], ["j9a", "around", "ORBIT", "#06a77d"], ["circ4", "closed", "CLOSED CIRCUIT", "#2d6a4f"],
                 ["rein5", "structural", "STRUCTURAL ADAPTATION", "#7b2cbf"], ["spin4", "spinning", "ROTATION", "#e85d04"]],
-        "beds": BEDS, "segments": SEG, "outro": 4.2, "gaps": [0.45, 0.6]}   # v2: tighter gaps (the Socratic lines run longer)
+        "beds": BEDS, "segments": SEG, "outro": 7.6, "gaps": [0.45, 0.6]}   # FIX 17 Dec (checker): the NEXT TIME card holds over 4 s   # v2: tighter gaps (the Socratic lines run longer)
 
 # ---- checks: the teacher's rules the kit can test
 ids = [s["id"] for s in SEG]
@@ -199,7 +202,7 @@ def est(s):
     if s["id"] == "nyk": return 0.7
     w = len(s["text"].split()); r = 2.35 if s.get("soft") else 2.9 if s.get("who") else 2.6
     return max(1.3, w / r) + s.get("hold", 0)
-for name, segs, outro in (("episode", SEG, 4.2), ("short1", S1, 1.6), ("short2", S2, 1.6)):
+for name, segs, outro in (("episode", SEG, 7.6), ("short1", S1, 1.6), ("short2", S2, 1.6)):
     t = 0; rows = []
     for s in segs:
         rows.append(f"  {int(t // 60)}:{t % 60:04.1f}  {s['id']:8s} {s['scene']}"); t += est(s) + .55

@@ -11,10 +11,10 @@ they see, and say the idea themselves**. Each concept lands on a buddy's line.
 - **Opening:** answers Nuclear's (EP24) Think-about-it: *"Christmas in Singapore is hot, but in New York it snows. Why?"*
 - **Its own Think-about-it (new; replaces the New Year fireworks one):** *"A power station splits atoms. The Sun gets energy from atoms
   in a different way. What happens to the atoms inside the Sun? Answer next time!"*
-- **Length:** episode 7:41 (460.8 s; the v1 cut was 6:30), Short 1 0:55, Short 2 0:41. The journey is 2:49 (58 s to 227 s).
+- **Length:** episode 7:50 (469.6 s; the v1 cut was 6:30), Short 1 0:55, Short 2 0:41. The journey is 2:48 (56 s to 224 s).
 - The old script, `SCRIPT.md`, stays as it is for the record. This file is the one the build follows (`make_segments.py`).
 
-## Cold open, hook and last time's answer (0:00-0:52)
+## Cold open, hook and last time's answer (0:00-0:56)
 
 | ID | Who | Exact words | Concept realised by | On screen |
 |---|---|---|---|---|
@@ -22,14 +22,14 @@ they see, and say the idea themselves**. Each concept lands on a buddy's line.
 | basil1 | BASIL | No way! Christmas means the beach! | | Basil on a sunny beach |
 | momo1 | MOMO | Christmas means lights! Lots and lots of lights! | | Momo under strings of lights on HDB blocks |
 | hook | HEART | Same day: the twenty-fifth of December. So why is it winter in New York, summer in Sydney, and warm all year in Singapore? And who gets Christmas first? | (the two questions) | Calendar 25 Dec, "SAME DAY!" stamp; three cards with thermometers (New York 0 °C, Sydney summer, Singapore 31 °C) |
-| last | HEART | Last time, I asked: Christmas in Singapore is hot, but in New York it snows. Why? | | Singapore's sunny field beside New York's snowy park; thermometers 31 °C and -1 °C; "WHY?" |
+| last | HEART | Last time, I asked: Christmas in Singapore is hot, but in New York it snows. Why? | | Singapore's sunny field beside New York's snowy park; thermometers 31 °C and 0 °C; "WHY?" |
 | last2 | BASIL | Easy! New York is further away from the Sun! | (wrong guess, tested later) | Idea card 1: the Sun with a short line to Singapore and a longer one to New York, "further?" |
 | last3 | MOMO | Hmm. Or maybe the sunlight lands differently there? | (second idea) | Idea card 2: a steep beam and a slanting beam |
 | last4 | HEART | Two good ideas! Let's go and test them! | | "LET'S TEST!" stamp |
 | welcome | HEART | Welcome to TheOneApp, Explored! Today: why Christmas is hot in some places and cold in others, how Singapore, India and the USA celebrate, and who gets Christmas first. Let's go! | | "Today you'll learn" card |
 | ready | HEART | Are you ready? Three! Two! One! Go! | | Countdown |
 
-## BE THE THING: you are a beam of sunlight on Christmas Day (0:58-3:47, no music)
+## BE THE THING: you are a beam of sunlight on Christmas Day (0:56-3:44, no music)
 
 | ID | Who | Exact words | Concept realised by | On screen |
 |---|---|---|---|---|
@@ -46,7 +46,7 @@ they see, and say the idea themselves**. Each concept lands on a buddy's line.
 | j3d | BASIL | And it's hot down here! Like the school field at noon! | | Thermometer climbs to 31 °C, heat shimmer |
 | j4 | (silent) | | | The globe turns to New York |
 | j5a | BASIL | Whoa! We're coming in sideways! Our light is all stretched out! | | Our beam slants in over a snowy park (bare trees, a snowy fir); angle 26° |
-| j5b | HEART soft | It's the same amount of light as in Singapore. So why is it so cold here? | | Card "THE SAME LIGHT": the two patches side by side; thermometer 3 °C |
+| j5b | HEART soft | Is our light any weaker than in Singapore, or the same? Then why is it so cold here? | (the question) | Card "THE SAME LIGHT?" (the question mark goes once Pip says "twice"): the two patches side by side; thermometer 3 °C |
 | j5c | MOMO | Hmm. It's like spreading kaya on toast. Spread it over a bigger slice, and each bite gets less! | analogy (Momo) | Momo's thought: thick spread on a small slice, thin on a big one |
 | j5d | PIP | So the same light, spread over about twice as much ground, warms each bit less. That's why New York is colder! | slanting light = spread out, weaker (Pip) | "1×" and "about 2×" brackets on the patches |
 | j6 | (silent) | | | We pull far out into space |
@@ -56,7 +56,7 @@ they see, and say the idea themselves**. Each concept lands on a buddy's line.
 | j7d | MOMO | So the light reaches New York at a low slant. But Sydney, down south, leans towards the Sun. It's summer there! | seasons come from the tilt (Momo) | Low wide beam on New York; steep beam on Sydney, "Sydney: summer" |
 | j7e | HEART soft | That lean is called the Earth's tilt. | name only | Key word TILT |
 | j8 | (silent) | | | Out to the whole orbit ("not to scale") |
-| j9a | HEART soft | The Earth also travels around the Sun. One trip takes a whole year. Watch the tilt. | | The Earth travels round; month tags MAR, JUN, SEP, DEC |
+| j9a | PIP | Look! The Earth travels around the Sun, and the months tick by. One trip takes a whole year! | one trip round the Sun = one year (Pip) | The Earth travels round; month tags MAR, JUN, SEP, DEC |
 | j9b | BASIL | It keeps leaning the same way, all the way round! | the tilt keeps its direction (Basil) | Every copy of the Earth's axis points the same way; "always leaning the same way" |
 | j9c | MOMO | So in June, on the other side of the Sun, the top half leans towards the Sun! | | Inset "JUNE": top half towards the Sun |
 | j9d | PIP | Then it's summer in New York, and winter in Sydney. The seasons swap! | the seasons swap (Pip) | Tags "New York: summer / Sydney: winter" at June, the reverse at December; key word ORBIT |
@@ -72,7 +72,7 @@ they see, and say the idea themselves**. Each concept lands on a buddy's line.
 | pip2 | PIP | So no snowy Christmas for Singapore! | | People of many kinds walk past |
 | momo2 | MOMO | That's okay. We have lights! | | The strings of lights come on one by one |
 
-## Around the world (3:47-6:30)
+## Around the world (3:45-6:35)
 
 | ID | Who | Exact words | Concept realised by | On screen |
 |---|---|---|---|---|
@@ -85,12 +85,14 @@ they see, and say the idea themselves**. Each concept lands on a buddy's line.
 | in1 | HEART | In India, Christmas Day is a holiday too. In Kerala, a bright Christmas star glows in front of many homes. | | Map of India, Kerala pinned; a Kerala star lantern on a house |
 | in2 | HEART | In parts of South India, some families decorate a banana or a mango tree! | | A banana plant and a mango tree with decorations |
 | basil2 | BASIL | A mango tree? Now that's my kind of Christmas tree! | | Basil beside the mango tree |
+| ny0 | MOMO | Brr! It's only half past four, and it's already getting dark! | short winter days in the north (Momo) | Dusk falls on the street; a street clock shows 4:30; the lamp glows; walkers in coats, scarves and woolly hats |
 | ny1 | HEART | In New York, it's often close to freezing in December. But snow on Christmas Day itself is actually rare! | | Walkers in coats; card "SNOW ON 25 DEC?" |
 | pip4 | PIP | Rare?! | | Pip's surprised close-up |
 | fir1 | HEART | Many families put up a fir tree. Look out of the window. What's different about the trees? | | A living room, a decorated fir with twinkling lights, swinging baubles and a glowing star; the camera flies out of the window into a snowy park |
 | fir2 | BASIL | The big tree lost all its leaves. But the fir is still green! | (noticing) | "no leaves at all" under the bare tree; "still green ✓" under the snowy fir (the fir keeps every needle) |
 | fir3 | PIP | Its leaves are thin like needles, and shiny like wax. | | A fir twig close up: two rows of flat needles, a glint sliding along them |
-| fir4 | HEART | In winter, the ground freezes, so the roots can hardly get water. How do waxy needles help? | (the question) | Cut-away: water round the roots turns to ice crystals; thermometer -8 °C |
+| fir4 | BASIL | Look under the snow! In winter, the ground freezes, so the roots can hardly get water! | frozen ground, little water (Basil, reading the cut-away) | Cut-away: water round the roots turns to ice crystals; thermometer -8 °C; "ground frozen" and "roots: hardly any water" |
+| fir4b | HEART | So how do waxy needles help? | (the question) | Card "How do waxy needles help?" |
 | fir5 | MOMO | It's like a raincoat! The wax keeps the water in, so the tree doesn't dry out! | waxy coat keeps water in (Momo) | One needle, huge: water drops moving inside, a shining wax coat, cold wind streaks; a raincoat with rain sliding off |
 | rein1 | HEART | Reindeer, from the Santa story, are real animals of the far north. Look closely at one hair. | | Storybook, then a real reindeer walking (front first) over the tundra; a magnifier |
 | rein2 | MOMO | It's hollow, and full of air! Like a puffy winter jacket! | hollow hair (Momo) | Hollow hairs filling with air bubbles |
@@ -112,7 +114,7 @@ they see, and say the idea themselves**. Each concept lands on a buddy's line.
 | turn2 | PIP | Same date, different weather. That's the tilt! | | The tilted Earth |
 | turn3 | BASIL | Different times. That's the spin! | | The spinning Earth |
 
-## Textbook links, Try this, Think about it, close (6:30-7:41)
+## Textbook links, Try this, Think about it, close (6:36-7:50)
 
 | ID | Who | Exact words | On screen |
 |---|---|---|---|
@@ -158,6 +160,8 @@ they see, and say the idea themselves**. Each concept lands on a buddy's line.
 - Noon Sun on 25 Dec: Singapore about 65° above the horizon, New York about 26° (computed from latitude 1.35° N and 40.7° N with the
   Sun at 23.4° S); a 26° beam covers about 2.3 times the ground of a vertical one, a 65° beam about 1.1 times ("about twice" said).
 - Singapore December mean daily maximum about 30.5 °C (Meteorological Service Singapore climate normals): "about 31 °C" shown.
+- New York in late December: the Sun sets at about 4:30 pm, so there are only about 9 hours of daylight (US Naval Observatory
+  sunrise/sunset tables; timeanddate.com, New York).
 - New York Christmas Day: average high about 42 °F, low about 32 °F; a white Christmas is rare (Northeast Regional Climate Center;
   National Weather Service New York).
 - Kiritimati (Kiribati, UTC+14) is the first inhabited place to reach each new day; Singapore (UTC+8) 6 hours later; New York (UTC-5)
@@ -186,3 +190,24 @@ they see, and say the idea themselves**. Each concept lands on a buddy's line.
 - New Christmas tables: real food of each country shown (v1's single table is gone).
 - Cut for length: v1's Sydney close-up (basil3), the second Orchard Road line (sg2), the USA aside (us1), pip3, fir6, the old POV hop.
 - New Think-about-it (the Sun's atoms) replaces the New Year fireworks question; it sets up the next episode.
+
+## Fixes after the independent check (17 Dec 2026)
+
+- New York street: every walker's feet on the pavement, heads upright, no hoods (woolly hats and scarves instead, a hat colour that stands
+  out from the face); dusk falls with a street clock at 4:30 (Momo's new line ny0, the short northern day); thermometers show 0 °C in the
+  cold open and in last time's answer, 3 °C at noon in the journey (no 4 °C on the way).
+- Socratic: j9a (one trip round the Sun takes a year) is now Pip's; fir4 (frozen ground, roots short of water) is Basil's, read off the
+  cut-away, and Heart only asks fir4b; j5b is a question.
+- The tilt: the globe holds still while Basil and Momo talk (j7c, j7d), so New York stays on the low-slant edge the beam points at.
+- The midnight sweep: a short gold glow passes each place and fades; the night half stays dark blue; ROTATION waits top left, off the globe.
+- The food tables: the header tag and the KEY WORDS shelf step aside. CLOSED CIRCUIT lands before the cut to India.
+- The NEXT TIME card stands alone for over 4 s (LIKED and SUBSCRIBED clear away first).
+- Shorts: place banners, angles, small / long, pins and the spin's names are bigger; Short 2's title sits on a dark sky at Kiritimati.
+- Small: the chimney smoke drifts clear of "Think about it!"; a grown-up stands with the child in "Try this"; the cold open's first line comes
+  in sooner; the place banner clears the header tag; the thermometers leave before the idea cards; the thumbnail's series pill clears
+  COLD / HOT; the chapter at the turn is "Who was right? The tilt and the spin", then "The textbook links".
+- Layout pass (every label checked for overlaps, frame by frame): "WHY?" sits above the two thermometers; the TILT tag on the globe is
+  left to the key word in the episode; MAR clears "the same light"; the wrong-idea stamp sits on the end of Basil's idea card so the
+  idea stays readable and clear of the captions; "Hollow hairs" clears the KEY WORDS shelf; the big table names show only in the
+  overview, not while the camera moves; in the spin, each name sits just above its dot with its "25 Dec!" badge above it, MIDNIGHT
+  and NIGHT stand beside the globe and DAY beside the Sun; "Think about it!" clears the header tag.

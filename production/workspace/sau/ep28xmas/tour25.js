@@ -43,8 +43,8 @@ S.answer = (() => { const s = scene("answer", "#3a0ca3", "#7209b7"), st = xWhole
   s.run = t => { const a = (w, f) => xW("last", w, f), b2 = w => xW("last2", w), b3 = w => xW("last3", w), b4 = w => xW("last4", w), t0 = SC.answer.t0, tI = tSeg0("last2") - .3;
     s.sgF.run(t, .6, 700, 420); popAt(s.last, 810, 70, t, t0 + .05); op(s.last, on(t, t0, tI, .3));
     tf(s.thL, `translate(700 640) scale(${.9 * Math.max(0, pop(t, a("singapore") + .1))})`); s.thL.at(lerp(26, 31, ramp(t, a("hot"), a("hot") + .8)));
-    tf(s.thR, `translate(1690 640) scale(${.9 * Math.max(0, pop(t, a("york") + .1))})`); s.thR.at(lerp(4, -1, ramp(t, a("snows"), a("snows") + .8))); s.sn.run(t, ramp(t, a("new"), a("snows")));
-    popAt(s.cL, 330, 830, t, a("hot")); popAt(s.cR, 1290, 830, t, a("snows")); op(s.cL, on(t, a("hot"), tI + .2, .3)); op(s.cR, on(t, a("snows"), tI + .2, .3)); xWordRun(s.why, 810, 420, t, a("why"), 1.6, -6); op(s.why, 1 - ramp(t, tI, tI + .3));
+    tf(s.thR, `translate(1690 640) scale(${.9 * Math.max(0, pop(t, a("york") + .1))})`); s.thR.at(0); op(s.thL, 1 - ramp(t, tI, tI + .3)); op(s.thR, 1 - ramp(t, tI, tI + .3));   /* FIX 17 Dec (checker): 0 °C as in the hook; both thermometers leave before the idea cards */ s.sn.run(t, ramp(t, a("new"), a("snows")));
+    popAt(s.cL, 330, 830, t, a("hot")); popAt(s.cR, 1290, 830, t, a("snows")); op(s.cL, on(t, a("hot"), tI + .2, .3)); op(s.cR, on(t, a("snows"), tI + .2, .3)); xWordRun(s.why, 810, 260, t, a("why"), 1.6, -6);   /* FIX 17 Dec: above the thermometers */ op(s.why, 1 - ramp(t, tI, tI + .3));
     op(s.dim, .55 * ramp(t, tI, tI + .5)); s.i1.run(t, 470, 450, b2("new") - .2, 1e9); s.i2.run(t, 1150, 450, b3("sunlight") - .3, 1e9);
     xStampRun(s.test, 810, 760, t, b4("test"), -6); s.T.run(t, ramp(t, tI - .2, tI + .3)); };
   return s; })();
@@ -205,9 +205,9 @@ S.fir = (() => { const s = scene("fir", "#f3e3c3", "#e6cfa0"), st = xWhole(s), W
     popAt(s.lBare, 400, 850, t, b("leaves")); op(s.lBare, on(t, b("leaves"), tC, .2)); popAt(s.lFir, 1130, 850, t, b("green")); op(s.lFir, on(t, b("green"), tC, .2));
     s.tw.run(t, ramp(t, c("shiny") - .3, c("shiny"))); tf(s.tw, `translate(810 ${540 + 6 * Math.sin(t * 1.1)}) rotate(${-4 + 1.5 * Math.sin(t * .8)}) scale(${lerp(1, 1.12, ramp(t, tC, tD))})`);
     popAt(s.lN, 560, 180, t, c("needles")); popAt(s.lW, 1060, 820, t, c("wax"));
-    { const fz = ramp(t, d("freezes") - .2, d("freezes") + .9); op(s.frz, .32 * fz); s.water.forEach(o => { const f = ramp(t, d("freezes") + o.i * .05, d("freezes") + .5 + o.i * .05); op(o.d, 1 - f); op(o.c, f); tf(o.c, `rotate(${10 * o.i})`); });
-      tf(s.DT, `translate(1420 760) scale(${.9 * Math.max(0, pop(t, d("winter")))})`); s.DT.at(lerp(4, -8, ramp(t, d("winter"), d("freezes") + .8)));
-      popAt(s.lG, 330, 640, t, d("freezes") + .2); popAt(s.lR, 700, 838, t, d("water")); popAt(s.qD, 810, 70, t, d("how")); }
+    { const fz = ramp(t, d("freezes") - 1.1, d("freezes") - .1);   /* FIX 17 Dec (checker): the ground freezes and the labels show first; Basil reads them */ op(s.frz, .32 * fz); s.water.forEach(o => { const f = ramp(t, d("freezes") - .9 + o.i * .05, d("freezes") - .4 + o.i * .05); op(o.d, 1 - f); op(o.c, f); tf(o.c, `rotate(${10 * o.i})`); });
+      tf(s.DT, `translate(1420 760) scale(${.9 * Math.max(0, pop(t, d("winter")))})`); s.DT.at(lerp(0, -8, ramp(t, d("winter"), d("freezes") + .8)));
+      popAt(s.lG, 330, 640, t, d("freezes") - .55); popAt(s.lR, 700, 838, t, d("water") - .75); popAt(s.qD, 810, 70, t, xW("fir4b", "how") - .1); }
     s.wind.forEach((w, i) => { const u = ((t * .5 + i / 6) % 1); tf(w, `translate(${f1(-200 + 2000 * u)} ${[140, 660, 210, 600, 90, 700][i]})`); op(w, .6 * Math.sin(Math.PI * u)); });
     set(s.wax, "stroke-dashoffset", f1(-t * 140));
     s.drops.forEach((o, i) => { const x = o.x + 30 * Math.sin(t * o.w + o.ph), yy = o.y + 70 * Math.sin(t * o.w * 1.3 + o.ph * 2), y = Math.max(-80, Math.min(80, yy)); tf(o.e, `translate(${f1(810 + x)} ${f1(400 + y)}) scale(${Math.max(0, pop(t, tE + .1 + i * .04))})`); });
@@ -424,7 +424,7 @@ S.feast = (() => { const s = scene("feast", "#240046", "#3c096c"), st = xWhole(s
     const OV = [1810, 1070, .45], P = i => [810 + s.sec[i].ox, 480 + s.sec[i].oy, 1], mid = (i, j) => [(P(i)[0] + P(j)[0]) / 2, (P(i)[1] + P(j)[1]) / 2, .62];
     const K = [[t0 - 1, ...OV], [tS, ...OV], [tS + .9, ...P(0)], [tK, ...P(0)], [tK + .45, ...mid(0, 1)], [tK + .9, ...P(1)], [tU, ...P(1)], [tU + .45, ...mid(1, 2)], [tU + .9, ...P(2)], [tY, ...P(2)], [tY + .45, ...mid(2, 3)], [tY + .9, ...P(3)], [tO, ...P(3)], [tO + 1.2, ...OV]];
     let i = 0; while (i < K.length - 2 && t >= K[i + 1][0]) i++; const A = K[i], B = K[i + 1], u = ease(clamp((t - A[0]) / Math.max(.01, B[0] - A[0]))), cx = lerp(A[1], B[1], u), cy = lerp(A[2], B[2], u), k = Math.exp(lerp(Math.log(A[3]), Math.log(B[3]), u));
-    tf(s.W, `translate(810 480) scale(${k.toFixed(4)}) translate(${f1(-cx)} ${f1(-cy)})`); const ov = clamp((1 - k) / .55);
+    tf(s.W, `translate(810 480) scale(${k.toFixed(4)}) translate(${f1(-cx)} ${f1(-cy)})`); const ov = clamp((.6 - k) / .12);   /* FIX 17 Dec: the big table names only in the overview, not while the camera moves between tables */
     const at = [tS + .6, tK + .6, tU + .6, tY + .6], end = [tK, tU, tY, tO];
     s.sec.forEach((g, j) => { op(g.big, ov); g.t.run(t);
       g.labs.forEach(e => { popAt(e, e.x, e.y, t, Math.max(at[j], xW(e.cue[0], e.cue[1]))); op(e, on(t, Math.max(at[j], xW(e.cue[0], e.cue[1])), end[j] + .1, .2)); });
@@ -441,12 +441,16 @@ S.feast = (() => { const s = scene("feast", "#240046", "#3c096c"), st = xWhole(s
    the midnight line first and turns gold ("25 Dec!"), then Singapore, then New York; the gold "already 25 December" part grows behind the
    line. On "day" / "night" the halves are named; on "twenty-four" "1 SPIN = 24 HOURS". Works without spin1 (Short 2). */
 tKill("spin");
-S.spin = (() => { const s = scene("spin", "#03045e", "#240046"), st = xWhole(s), GX = 1000, GY = 500, GR = 340;
+/* FIX 17 Dec (checker): in Short 2 the whole spin picture is bigger (the globe fills the width; the Sun moves in from the left edge), so its
+   names and badges read on a phone without crowding the globe */
+if (SHORT) xFIT.spin = [1000, 500, .95];
+S.spin = (() => { const s = scene("spin", "#03045e", "#240046"), st = xWhole(s), GX = 1000, GY = 500, GR = 340, SX = SHORT ? 470 : 180;
   s.A = nG(st); bSpace(s.A, 41); s.sunA = g19Sun(s.A, 140); s.rA = cRays(s.A); s.e = cTilt(s.A, 330); s.clk = dClock(s.A, 96); s.q = chip(st, "🌏 WHO GETS CHRISTMAS DAY FIRST?", "#f72585", {fs: 52});
   s.th = mwThought(st, 560, 280, -330, 210); { const c = s.th.c; s.thC = [["Kiritimati", -175], ["Singapore", 0], ["New York", 175]].map(([n, x]) => { const k = dClock(c, 52); tf(k, `translate(${x} -30)`); xT(c, x, 64, n, 28, INK); return k; }); xT(c, 0, 116, "everyone at once?", 30, "#7b2cbf"); }
   s.thX = xCross(st, 80);
   s.B = nG(st); bSpace(s.B, 43, "#3c096c", "#10002b"); s.sunB = g19Sun(s.B, 110); s.halo = el("circle", {r: GR * 1.12, fill: "#4cc9f0", opacity: .22, filter: "url(#blur)"}, s.B);
-  s.gl = g19Globe(s.B, GR, {sunAng: 180, sunZ: 0}); s.gold = el("path", {fill: "#ffd60a", opacity: .38, stroke: "#ffb703", "stroke-width": 4}, s.B);
+  s.gl = g19Globe(s.B, GR, {sunAng: 180, sunZ: 0}); s.nite = el("path", {d: `M${GX} ${GY - GR} A${GR} ${GR} 0 0 1 ${GX} ${GY + GR} Z`, fill: "#03045e", opacity: .45}, s.B);   /* FIX 17 Dec (checker): the night half stays dark blue */
+  s.gold = el("path", {fill: "#ffd60a", opacity: .38, stroke: "#ffb703", "stroke-width": 4}, s.B);
   s.ring = nG(s.B); for (let h = 0; h < 24; h++) { const an = h * Math.PI / 12; el("path", {d: `M${f1(378 * Math.cos(an))} ${f1(378 * Math.sin(an))} L${f1((h % 6 ? 396 : 414) * Math.cos(an))} ${f1((h % 6 ? 396 : 414) * Math.sin(an))}`, stroke: "#fff", "stroke-width": h % 6 ? 4 : 8, opacity: .8}, s.ring); }
   s.mid = el("path", {d: `M0 0 H${GR + 90}`, stroke: "#f72585", "stroke-width": 10, "stroke-dasharray": "22 12"}, s.B); s.midL = g19Label(s.B, "MIDNIGHT", "#f72585", 38);
   s.dayL = g19Label(s.B, "☀️ DAY", "#e85d04", 44); s.ngtL = g19Label(s.B, "🌙 NIGHT", "#3a0ca3", 44); s.c24 = chip(st, "🔄 1 SPIN = 24 HOURS", "#7b2cbf", {fs: 54});
@@ -458,18 +462,27 @@ S.spin = (() => { const s = scene("spin", "#03045e", "#240046"), st = xWhole(s),
   const cross = D => { const [tB, , tN] = cues(); let lo = tB, hi = tN + 6; if (Dt(hi) < D) return 1e9; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (Dt(m) >= D) hi = m; else lo = m; } return hi; };
   s.run = t => { const t0 = SC.spin.t0, tQ = xSeg("spin1") ? xW("spin1", "who") - .1 : tSeg0("spin0") + .4, [tB] = cues(), m2 = w => xW("spin2", w), m3 = w => xW("spin3", w), m4 = w => xW("spin4", w);
     xVis(s.A, t < tB); xVis(s.B, t >= tB);
-    tf(s.sunA, "translate(120 480)"); s.e.at(1000, 480, -40 + (t - t0) * 60, 0); s.rA.run(t, 250, 1000, 480, 330); tf(s.clk, SHORT ? "translate(1290 830)" : "translate(1420 760)"); s.clk.set((t - t0) * 4, ((t - t0) * 240) % 60);
-    popAt(s.q, 810, 70, t, tQ); op(s.q, on(t, tQ, tB + .2, .25));
-    { const a = m2("everyone") - .1, k = Math.max(0, pop(t, a)) * (1 - ramp(t, m3("look"), m3("look") + .3)); tf(s.th, `translate(500 ${f1(470 + 6 * Math.sin(t * 1.3))}) scale(${k.toFixed(3)})`); op(s.th, k > .01 ? 1 : 0); s.thC.forEach(c => c.set(12, 0)); }
-    popAt(s.thX, 500, 450, t, m3("no")); op(s.thX, on(t, m3("no"), m3("look") + .3, .1));
-    const D = Dt(t), M = K0 - D; s.gl.view(M - 90, 90); tf(s.gl, `translate(${GX} ${GY})`); tf(s.halo, `translate(${GX} ${GY})`); tf(s.ring, `translate(${GX} ${GY})`); tf(s.mid, `translate(${GX} ${GY})`); tf(s.sunB, `translate(180 ${GY})`);
-    popAt(s.midL, GX + GR + (SHORT ? 105 : 150), GY - 44, t, tB + .3);
-    { const w = clamp(D, 0, 359); let d = ""; if (w > .5) { d = `M${GX} ${GY}`; for (let k2 = 0; k2 <= 36; k2++) { const q = s.gl.P(M + w * k2 / 36, 0); d += ` L${f1(GX + q[0])} ${f1(GY + q[1])}`; } d += " Z"; } set(s.gold, "d", d); }
+    tf(s.sunA, `translate(${SHORT ? SX : 120} 480)`); s.e.at(1000, 480, -40 + (t - t0) * 60, 0); s.rA.run(t, SHORT ? 560 : 250, 1000, 480, 330); tf(s.clk, SHORT ? "translate(1290 830)" : "translate(1420 760)"); s.clk.set((t - t0) * 4, ((t - t0) * 240) % 60);
+    popAt(s.q, SHORT ? 1000 : 810, SHORT ? -67 : 60, t, tQ); op(s.q, on(t, tQ, tB + .2, .25));
+    { const a = m2("everyone") - .1, k = Math.max(0, pop(t, a)) * (1 - ramp(t, m3("look"), m3("look") + .3)); tf(s.th, `translate(${SHORT ? 760 : 500} ${f1(470 + 6 * Math.sin(t * 1.3))}) scale(${k.toFixed(3)})`); op(s.th, k > .01 ? 1 : 0); s.thC.forEach(c => c.set(12, 0)); }
+    popAt(s.thX, SHORT ? 760 : 500, 450, t, m3("no")); op(s.thX, on(t, m3("no"), m3("look") + .3, .1));
+    const D = Dt(t), M = K0 - D; s.gl.view(M - 90, 90); tf(s.gl, `translate(${GX} ${GY})`); tf(s.halo, `translate(${GX} ${GY})`); tf(s.ring, `translate(${GX} ${GY})`); tf(s.mid, `translate(${GX} ${GY})`); tf(s.sunB, `translate(${SX} ${GY})`);
+    popAt(s.midL, GX + GR + (SHORT ? 122 : 165), GY - 44, t, tB + .3);
+    /* FIX 17 Dec (checker): no gold over the whole Earth (day and night looked alike). A short gold sweep just past the midnight line glows as
+       each place reaches it, then fades; the night half stays dark blue */
+    { const bw = Math.min(clamp(D, 0, 359), 34), pu = Math.max(0, ...s.pl.map(g => { const tc = cross(g.D); return tc > 1e8 ? 0 : on(t, tc - .45, tc + .9, .35); })); let d = "";
+      if (bw > .5 && pu > .01) { d = `M${GX} ${GY}`; for (let k2 = 0; k2 <= 12; k2++) { const q = s.gl.P(M + bw * k2 / 12, 0); d += ` L${f1(GX + q[0])} ${f1(GY + q[1])}`; } d += " Z"; } set(s.gold, "d", d); op(s.gold, .42 * pu); }
+    /* FIX 17 Dec (checker): each place's name sits just above its dot with its "25 Dec!" badge above the name; near the left and right
+       edges the pair slides inwards (its outer edge stays over the dot), so nothing crosses the MIDNIGHT label, the captions or the buddies */
     s.pl.forEach((g, i) => { const q = s.gl.P(g.lon, g.lat), x = GX + q[0], y = GY + q[1], tc = cross(g.D); tf(g, `translate(${f1(x)} ${f1(y)})`); op(g, ramp(t, tB + .2 + i * .15, tB + .5 + i * .15));
-      tf(g.lab, `translate(${[-10, 10, 0][i]} ${[-40, 52, -40][i]})`); op(g.lab, 1); set(g.dot, "fill", t >= tc ? "#ffd60a" : ["#ffd60a", "#06d6a0", "#4cc9f0"][i]);
-      tf(g.badge, `translate(${[0, 0, 0][i]} ${[-96, 108, -96][i]}) scale(${Math.max(0, pop(t, tc))})`); op(g.badge, t >= tc - .02 ? 1 : 0); });
-    popAt(s.dayL, GX - 190, GY - 140, t, m4("day")); popAt(s.ngtL, GX + 190, GY + 150, t, m4("night")); popAt(s.c24, 810, 70, t, m4("twenty-four") - .1);
-    s.T.run(t, 1, SHORT ? [[280, 905], [420, 905], [1490, 905]] : null); };
+      const LS = SHORT ? 1.2 : 1, BS = SHORT ? 1.15 : 1, wL = +g.lab.querySelector("rect").getAttribute("width") * LS, hL = 34 * 1.35 * LS, wB = +g.badge.querySelector("rect").getAttribute("width") * BS, hB = 56 * BS,
+        W = Math.max(wL, wB), H = hL + hB + 8, r = Math.hypot(q[0], q[1]) || 1, sm = clamp((Math.abs(q[0]) / r - .4) / .6), cx = -Math.sign(q[0]) * sm * sm * (3 - 2 * sm) * W / 2, cy = -22 - H / 2;
+      tf(g.lab, `translate(${f1(cx)} ${f1(cy + H / 2 - hL / 2 + .275 * 34 * LS)})`); op(g.lab, 1); set(g.dot, "fill", t >= tc ? "#ffd60a" : ["#ffd60a", "#06d6a0", "#4cc9f0"][i]);
+      tf(g.badge, `translate(${f1(cx)} ${f1(cy - H / 2 + hB / 2)}) scale(${Math.max(0, pop(t, tc))})`); op(g.badge, t >= tc - .02 ? 1 : 0); });
+    /* FIX 17 Dec (checker): DAY (beside the Sun) and NIGHT (under MIDNIGHT) sit outside the globe's sides, where no place label passes;
+       in Short 2 the buddies step down below the globe once it appears, and the two chips sit above it */
+    popAt(s.dayL, SHORT ? 535 : 440, SHORT ? 693 : 590, t, m4("day")); popAt(s.ngtL, SHORT ? 1452 : 1505, SHORT ? 675 : 590, t, m4("night")); popAt(s.c24, SHORT ? 1000 : 810, SHORT ? -67 : 60, t, m4("twenty-four") - .1);
+    { const yS = 905 + 225 * ease(ramp(t, tB - .1, tB + .5)); s.T.run(t, 1, SHORT ? [[475, yS], [615, yS], [1490, yS]] : null); } };
   return s; })();
 
 /* KIRIBATI (kir1, kir2): the old pictures re-cued (A the globe turns to Kiritimati, pinned, FIRST! -> B the atoll at midnight, the name
@@ -515,8 +528,8 @@ S.think = (() => { const s = scene("think", "#3a0ca3", "#7209b7"), st = xWhole(s
   s.lB = g19Label(s.camB, "inside the Sun", "#e85d04", 44); s.ans = chip(s.B, "Answer next time!", "#f72585", {fs: 60});
   s.run = t => { const a = (w, f) => xW("think", w, f), t0 = SC.think.t0, tB = a("sun") - .15;
     xVis(s.A, t < tB); xVis(s.B, t >= tB);
-    popAt(s.title, 810, 110, t, t0 - .2); tf(s.stn, `translate(560 820) scale(${(.95 * Math.max(0, pop(t, a("power") - .1))).toFixed(3)})`);
-    s.smoke.forEach((e, i) => { const u = ((t * .3 + i / 3) % 1); tf(e, `translate(${f1(540 + 30 * u + 10 * Math.sin(t + i))} ${f1(240 - 200 * u)}) scale(${(.6 + 1.2 * u).toFixed(3)})`); op(e, t > a("power") ? .55 * Math.sin(Math.PI * u) : 0); });
+    popAt(s.title, 880, 120, t, t0 - .2, .84);   /* FIX 17 Dec (checker): the title sits right of the chimney and left of the KEY WORDS shelf; the smoke drifts left, clear of it */ tf(s.stn, `translate(560 820) scale(${(.95 * Math.max(0, pop(t, a("power") - .1))).toFixed(3)})`);
+    s.smoke.forEach((e, i) => { const u = ((t * .3 + i / 3) % 1); tf(e, `translate(${f1(540 - 220 * u + 8 * Math.sin(t + i))} ${f1(240 - 100 * u)}) scale(${(.6 + 1.0 * u).toFixed(3)})`); op(e, t > a("power") ? .55 * Math.sin(Math.PI * u) : 0); });
     popAt(s.inA, 1260, 520, t, a("station")); const sp = a("splits"), k = ramp(t, sp, sp + .6), w = Math.sin(t * 22) * 4 * ramp(t, sp - .6, sp);
     tf(s.big, `translate(${f1(w)} 0) scale(${(1 - k).toFixed(3)})`); op(s.big, k < 1 ? 1 : 0); tf(s.f1, `translate(${f1(-110 * k)} ${f1(-50 * k)}) scale(${k.toFixed(3)})`); tf(s.f2, `translate(${f1(110 * k)} ${f1(60 * k)}) scale(${k.toFixed(3)})`);
     s.nn.forEach((n, i) => { tf(n, `translate(${f1([-1, 1, .2][i] * 190 * k)} ${f1([1, -1, -1.1][i] * 160 * k)})`); op(n, k > 0 ? 1 : 0); }); popAt(s.lA, 1260, 820, t, a("atoms"));
@@ -524,6 +537,35 @@ S.think = (() => { const s = scene("think", "#3a0ca3", "#7209b7"), st = xWhole(s
     popAt(s.inB, 1250, 540, t, a("atoms#2")); const j = .5 + .5 * Math.sin(t * 2); tf(s.t1, `translate(${f1(-90 + 20 * j)} 0)`); tf(s.t2, `translate(${f1(90 - 20 * j)} 0)`); tf(s.qB, `translate(0 -150) scale(${Math.max(0, pop(t, a("what"))).toFixed(3)})`);
     popAt(s.lB, 1250, 820, t, a("inside")); popAt(s.ans, 810, 110, t, a("answer") - .2); };
   return s; })();
+
+/* FIX 17 Dec (checker): in the Shorts the in-scene labels (place banners, the angles, small / long, the pins, the spin's names) are scaled
+   up to read on a phone. Each label's own contents go into a scale, so the scenes' popAt / tf on the label itself keep working */
+function xBigS(g, k) { if (!SHORT || !g || k === 1) return g; const inn = el("g", {transform: `scale(${k})`}, g); [...g.childNodes].forEach(c => { if (c !== inn) inn.appendChild(c); }); return g; }
+if (SHORT) { const L = (n, f) => { if (S[n] && TL.scenes.some(q => q.scene === n)) f(S[n]); };
+  L("mxSG", s => { xBigS(s.card, 1.35); xBigS(s.ang.l, 1.6); xBigS(s.span.lab, 1.15); xBigS(s.lab, 1.35); xBigS(s.th, 1.15); });
+  L("mxNY", s => { xBigS(s.card, 1.35); xBigS(s.ang.l, 1.6); xBigS(s.span.lab, 1.15); [s.pS, s.pN].forEach(q => q.l && xBigS(q.l, 1.3)); xBigS(s.th, 1.15); });
+  L("mxTilt", s => { xBigS(s.deg, 1.5); xBigS(s.awayL, 1.5); s.mk.forEach(g => { xBigS(g.l, 1.5); tf(g.l, "translate(-165 -58)"); }); xBigS(s.sum, 1.4); });
+  L("spin", s => { xBigS(s.midL, 1.05); xBigS(s.dayL, 1); xBigS(s.ngtL, 1); s.pl.forEach(g => { xBigS(g.lab, 1.2); xBigS(g.badge, 1.15); }); });
+  L("kiribati", s => { if (s.pK && s.pK.l) xBigS(s.pK.l, 1.3); }); }
+
+/* FIX 17 Dec (checker): touches made after the engine's own render(t), every frame (the engine's frame code comes after this file):
+   - the food tables: the header tag, the KEY WORDS shelf and its boxes step aside once STRUCTURAL ADAPTATION has landed (they covered the
+     Kerala window, the star lantern and the Singapore panel), and come back for the spin;
+   - ROTATION: its big box waits top left, off the globe, then flies to the shelf as the others do;
+   - the end: LIKE, the bell and SUBSCRIBED clear away before the NEXT TIME card comes in, so the card stands alone (4 s and more) */
+const tPost = [];
+{ let R; Object.defineProperty(window, "render", {configurable: true, get: () => R, set: f => { R = t => { f(t); tPost.forEach(h => h(t)); }; }}); }
+if (!SHORT && SC.feast) { const nx = TL.scenes.map(q => q.t0).filter(x => x > SC.feast.t0).sort((a, b) => a - b)[0] || TL.END;
+  let fA = SC.feast.t0 - .2; TL.kws.forEach(k => { if (k.t < SC.feast.t0 + 1) fA = Math.max(fA, k.t + 2.55); });
+  const fB = nx - .4;
+  tPost.push(t => { const kT = on(t, SC.feast.t0 - .3, fB, .3), k = on(t, fA, fB, .25); if (kT <= 0 && k <= 0) return;   /* FIX 17 Dec: the tag goes as the tables come in */
+    [["tag", kT], ["shelf", k], ["kwFly", k]].forEach(([id, q]) => { const e = $(id), v = e.getAttribute("opacity"); op(e, (v === null ? 1 : +v) * (1 - q)); }); }); }
+if (!SHORT) tPost.push(t => { const K = KW.find(q => q.k.label.includes("ROTATION")); if (!K) return; const t0 = K.k.t, tf0 = t0 + 1.9;
+  if (t < t0 - .05 || t > tf0 + .7) return; const fly = ramp(t, tf0, tf0 + .6), sx = 1880 - K.sw / 2, sy = 124 + K.i * 56;
+  tf(K.g, `translate(${lerp(430, sx, fly)} ${lerp(250, sy, fly) - Math.sin(fly * Math.PI) * 40})`); });
+/* the engine's cinema line turns a hidden shelf back on (0 || 1): after "Now you know!" the KEY WORDS heading stays away */
+if (!SHORT && SC.nyk) tPost.push(t => { if (t > SC.nyk.t0 - .5) op($("shelf"), Math.min(+$("shelf").getAttribute("opacity"), 1 - ramp(t, SC.nyk.t0 - .5, SC.nyk.t0))); });
+if (!SHORT && S.subx) { const r0 = S.subx.run; S.subx.run = t => { r0(t); op(S.subx.stage, 1 - ramp(t, ENDT - .8, ENDT - .3)); }; }
 
 /* scenes the timeline no longer plays (EP28's first cut, the old POV journey, the Thanksgiving and Sydney stops): removed, faster frames */
 (() => { const used = new Set(TL.scenes.map(q => q.scene)); Object.keys(S).forEach(n => { if (n !== "end" && !used.has(n)) { tKill(n); delete S[n]; } });

@@ -109,7 +109,7 @@
   {
    "id": "c0",
    "scene": "coldOpen",
-   "silent": 3.4,
+   "silent": 1.5,
    "sfx": [
     [
      "wind@-8",
@@ -117,27 +117,27 @@
     ],
     [
      "whoosh",
-     0.15
+     0.0
     ],
     [
      "sea_wash@-8",
-     1.0
+     0.1
     ],
     [
      "whoosh",
-     1.05
+     0.12
     ],
     [
      "sparkle",
-     1.95
+     0.5
     ],
     [
      "chime@-6",
-     2.1
+     0.55
     ],
     [
      "pop",
-     2.9
+     0.95
     ]
    ]
   },
@@ -400,7 +400,7 @@
    "id": "j5b",
    "scene": "mxNY",
    "soft": true,
-   "text": "It's the same amount of light as in Singapore. So why is it so cold here?"
+   "text": "Is our light any weaker than in Singapore, or the same? Then why is it so cold here?"
   },
   {
    "id": "j5c",
@@ -459,8 +459,8 @@
   {
    "id": "j9a",
    "scene": "mxOrbit",
-   "soft": true,
-   "text": "The Earth also travels around the Sun. One trip takes a whole year. Watch the tilt."
+   "who": "pip",
+   "text": "Look! The Earth travels around the Sun, and the months tick by. One trip takes a whole year!"
   },
   {
    "id": "j9b",
@@ -663,6 +663,7 @@
    "scene": "circuit",
    "who": "momo",
    "text": "Close it again, and they all glow! The current needs a closed circuit!",
+   "hold": 1.6,
    "sfx": [
     [
      "click",
@@ -737,14 +738,34 @@
    ]
   },
   {
+   "id": "ny0",
+   "scene": "newYork",
+   "who": "momo",
+   "text": "Brr! It's only half past four, and it's already getting dark!",
+   "sfx": [
+    [
+     "footsteps@-8",
+     0.0
+    ],
+    [
+     "wind@-10",
+     0.2
+    ],
+    [
+     "ep09_tick",
+     "half"
+    ],
+    [
+     "lamp_click",
+     "dark"
+    ]
+   ]
+  },
+  {
    "id": "ny1",
    "scene": "newYork",
    "text": "In New York, it's often close to freezing in December. But snow on Christmas Day itself is actually rare!",
    "sfx": [
-    [
-     "footsteps@-8",
-     0.2
-    ],
     [
      "wind@-8",
      "new"
@@ -829,7 +850,8 @@
   {
    "id": "fir4",
    "scene": "fir",
-   "text": "In winter, the ground freezes, so the roots can hardly get water. How do waxy needles help?",
+   "who": "basil",
+   "text": "Look under the snow! In winter, the ground freezes, so the roots can hardly get water!",
    "sfx": [
     [
      "ep03_stamp@-8",
@@ -838,7 +860,14 @@
     [
      "drip@-6",
      "water"
-    ],
+    ]
+   ]
+  },
+  {
+   "id": "fir4b",
+   "scene": "fir",
+   "text": "So how do waxy needles help?",
+   "sfx": [
     [
      "ep09_tick",
      "how"
@@ -1338,7 +1367,7 @@
    "text": "Grown-ups, if you liked this, click like and subscribe for more science from your world!"
   }
  ],
- "outro": 4.2,
+ "outro": 7.6,
  "gaps": [
   0.45,
   0.6

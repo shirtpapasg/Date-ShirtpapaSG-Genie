@@ -169,17 +169,27 @@ S.thanks = (() => { const s = scene("thanks", "#48cae4", "#90e0ef"), st = xWhole
 S.newYork = (() => { const s = scene("newYork", "#8ea8c3", "#dce3ea"), st = xWhole(s);
   s.cuP = xCU(st, "pip", "#a9c6e8", "#e8f1fb", d => { const sk = e28Skyline(d, .9, [[900, 160, 420], [1080, 140, 560], [1240, 170, 380], [1430, 150, 620], [1600, 160, 450]], "#8ea8c3"); tf(sk, "translate(0 900)");
     const emp = e28Empire(d, 1.2); tf(emp, "translate(1350 900)"); s.snP = dSnow(d, 30, 17); });
-  s.A = el("g", {}, st); s.ny = dNYStreet(s.A); s.ppl = [[200, "#264653", "#e63946"], [1000, "#6d597a", "#ffd166"], [620, "#3a5a40", "#4cc9f0"], [1400, "#9d0208", "#fff"]].map(([x, c, sc], i) => { const q = dCoat(s.A, {col: c, scarf: sc, h: 280 - 20 * (i % 2), skin: ["#8d5524", "#f1c27d", "#e0ac69", "#c68642"][i]}); q.x = x; return q; }); g19Lanes(s.ppl, {y0: 840, gap: 20, order: [3, 0, 1, 2]});   /* walkers that meet are spaced so nobody crosses while the street is shown */   /* FIX: own lanes, drawn back to front */
+  s.A = el("g", {}, st); s.ny = dNYStreet(s.A);
+  /* FIX 17 Dec (checker): Momo's line (ny0): a December dusk at half past four. The sky darkens, the street lamp comes on, a sidewalk clock shows 4:30 */
+  s.dusk = el("rect", {x: -700, y: -900, width: 3300, height: 1786, fill: "#14213d", opacity: 0}, s.A); s.glow = el("circle", {cx: 260, cy: 478, r: 120, fill: "#ffe8a3", opacity: 0, filter: "url(#blur)"}, s.A);
+  s.post = el("g", {transform: "translate(1180 880)"}, s.A); el("rect", xA({x: -11, y: -410, width: 22, height: 410, fill: "#2d6a4f", "stroke-width": 4}), s.post); el("rect", xA({x: -30, y: -26, width: 60, height: 26, rx: 6, fill: "#2d6a4f", "stroke-width": 4}), s.post);
+  s.clk = dClock(s.post, 64); el("circle", {r: 64, fill: "none", stroke: "#2d6a4f", "stroke-width": 12}, s.clk); s.clk.set(4, 30);
+  /* FIX 17 Dec (checker): every foot on the pavement (lanes 892-919, screen y 952-979), hats that contrast with the faces */
+  s.ppl = [[200, "#264653", "#e63946", "#ffb703"], [1100, "#6d597a", "#2a9d8f", "#d62828"], [560, "#3a5a40", "#4cc9f0", "#4361ee"], [1400, "#9d0208", "#fff", "#1d3557"]].map(([x, c, sc, hat], i) => { const q = dCoat(s.A, {col: c, scarf: sc, hat, h: 280 - 20 * (i % 2), skin: ["#8d5524", "#f1c27d", "#e0ac69", "#c68642"][i]}); q.x = x; return q; }); g19Lanes(s.ppl, {y0: 892, gap: 9, order: [3, 0, 1, 2]});   /* walkers that meet are spaced so nobody crosses while the street is shown; own lanes, drawn back to front */
+  s.mo = xBud(s.A, "momo");
   s.th = g19Thermo(s.A, 360, {min: -10, max: 30, zero: false, marks: [[0, "0 °C"]]}); s.frost = el("rect", {x: -700, y: -900, width: 3300, height: 3000, fill: "#e0fbfc", opacity: 0}, s.A); s.cold = xWord(s.A, "COLD!", "#4cc9f0", 140); s.cA = chip(s.A, "📍 NEW YORK · DECEMBER", "#4361ee", {fs: 50});
   s.B = el("g", {}, st); dB(s.B, "#4361ee", "#a9c6e8"); s.card = el("g", {}, s.B); el("rect", xA({x: -420, y: -300, width: 840, height: 600, rx: 46, fill: "#fff", "stroke-width": 9, filter: "url(#sh)"}), s.card);
   const fl = dFlake(s.card, 120); tf(fl, "translate(0 -70)"); xT(s.card, 0, 190, "SNOW ON 25 DEC?", 64, "#4361ee", {class: ""}); s.rare = xRubber(s.B, "RARE!", "#d62828", 120);
   s.cuP2 = xCU(st, "pip", "#4361ee", "#a9c6e8", d => { const f = dFlake(d, 140); tf(f, "translate(1350 360)"); xT(d, 1350, 700, "?!", 200, "#ffd60a"); });
-  s.run = t => { const a = (w, f) => xW("ny1", w, f), tA = xSeg("ny1").t0 - .1, tB = a("but", .45) - .1;
+  s.run = t => { const a = (w, f) => xW("ny1", w, f), m = (w, f) => xW("ny0", w, f), t0 = SC.newYork.t0, tA = t0 + .2, tB = a("but", .45) - .1, m1 = xSeg("ny0").t1;
     xVis(s.A, t < tB); xVis(s.B, t >= tB);
     if (xCUrun(s.cuP, "pip3", t)) s.snP.run(t);
+    const k = ease(ramp(t, m("getting", .6) - .4, m("dark", .9) + .8)); op(s.dusk, .4 * k); op(s.glow, .8 * k);
+    tf(s.clk, `translate(0 -470) scale(${Math.max(0, pop(t, m("half", .3) - .25)).toFixed(3)})`);
     s.ppl.forEach((q, i) => { const x = q.x + 28 * (t - tA) * (i % 2 ? -1 : 1); q.go(x, q.laneY, {dir: i % 2 ? -1 : 1}); });
-    tf(s.th, `translate(1560 ${760}) scale(${Math.max(0, pop(t, a("cold", .2)))})`); s.th.at(lerp(8, 1, ramp(t, a("cold", .2), a("freezing", .55) + .5)));
-    op(s.frost, .35 * ramp(t, a("freezing", .55), a("freezing", .55) + .8)); xWordRun(s.cold, 810, 300, t, a("cold", .2), 2.4); popAt(s.cA, 810, 70, t, tA + .2);
+    xShow(s.mo, 1660, 985, 250, "sit", t, {flip: true, op: on(t, t0 + .1, m1 + .4, .3)});
+    tf(s.th, `translate(1560 ${760}) scale(${Math.max(0, pop(t, a("cold", .2)))})`); s.th.at(lerp(3, 0, ramp(t, a("cold", .2), a("freezing", .55) + .5)));   /* FIX 17 Dec: 3 °C at noon, about 0 °C at dusk (never 4 °C) */
+    op(s.frost, .35 * ramp(t, a("freezing", .55), a("freezing", .55) + .8)); xWordRun(s.cold, 810, 300, t, a("cold", .2), 2.4); popAt(s.cA, 810, 116, t, tA + .1);   /* FIX 17 Dec: the banner sits clear of the header tag */
     tf(s.card, `translate(810 480) scale(${Math.max(0, pop(t, tB))})`); tf(fl, `translate(0 -70) rotate(${t * 20})`); xStampRun(s.rare, 1180, 700, t, a("rare", .95), -10);
     if (xCUrun(s.cuP2, "pip4", t)) xShow(s.cuP2.b, 560, 1000, 600, "surprised", t); };
   return s; })();
@@ -230,7 +240,7 @@ S.reindeer = (() => { const s = scene("reindeer", "#3c096c", "#7209b7"), st = xW
   for (let i = 0; i < 7; i++) { const x = 300 + i * 170, h = el("g", {transform: `translate(${x} 480) rotate(${-14 + 4 * (i % 3)})`}, s.hairs);
     el("rect", xA({x: -46, y: -380, width: 92, height: 760, rx: 46, fill: "#8d6e63", "stroke-width": 7}), h); el("rect", {x: -26, y: -350, width: 52, height: 700, rx: 26, fill: "#e0fbfc"}, h);
     for (let k = 0; k < 4; k++) s.air.push({e: el("circle", {r: 16, fill: "#fff", stroke: "#4cc9f0", "stroke-width": 4}, h), y0: -300 + k * 190, i}); }
-  s.cC = chip(s.C, "🫧 HOLLOW HAIRS: TRAPPED AIR KEEPS THEM WARM", "#7f5539", {fs: 44});
+  s.cC = chip(s.C, "🫧 HOLLOW HAIRS: TRAPPED AIR KEEPS THEM WARM", "#7f5539", {fs: 40});
   s.D = el("g", {}, st); dB(s.D, "#a9c6e8", "#e8f1fb"); el("rect", {x: -700, y: 700, width: 3300, height: 600, fill: "#fff", stroke: "#bcd4ee", "stroke-width": 6}, s.D);
   s.dent = el("ellipse", {cx: 560, cy: 770, rx: 150, ry: 26, fill: "#bcd4ee", opacity: 0}, s.D);   /* FIX: the snow dent under the hoof */
   s.hoof = el("g", {}, s.D); el("rect", xA({x: -70, y: -520, width: 140, height: 420, rx: 50, fill: "#8d6e63", "stroke-width": 7}), s.hoof); s.toe = [-1, 1].map(sd => el("path", xA({d: `M0 -120 Q${sd * 130} -110 ${sd * 150} 0 H${sd * 10} Z`, fill: "#3e2723", "stroke-width": 7}), s.hoof));
@@ -240,7 +250,7 @@ S.reindeer = (() => { const s = scene("reindeer", "#3c096c", "#7209b7"), st = xW
     xVis(s.A, t < tB); xVis(s.Bg, xIn(t, tB, tC)); xVis(s.C, xIn(t, tC, tD)); xVis(s.D, t >= tD);
     tf(s.book, `translate(${810 - 30 * ease(ramp(t, t0, tB))} ${520 + 10 * ease(ramp(t, t0, tB))}) scale(${Math.max(0, pop(t, t0 - .1)) * (1 + .07 * ease(ramp(t, t0 + .3, tB)))})`);   /* FIX: a slow push-in on the storybook page */ popAt(s.cA, 810, 110, t, a("story", .3));
     tf(s.rd, `translate(${lerp(300, 900, ramp(t, tB, tC))} 860)`); s.rd.legs.forEach((l, i) => tf(l, `translate(${[-120, -80, 110, 150][i]} -150) rotate(${14 * Math.sin((t - tB) * 7 + i * 1.6)})`)); s.snB.run(t); popAt(s.cB, 810, 70, t, tB + .15);
-    tf(s.hairs, `translate(0 0)`); s.air.forEach((o, i) => { tf(o.e, `translate(${6 * Math.sin(t * 2 + i)} ${o.y0 + 10 * Math.sin(t * 1.5 + i)}) scale(${Math.max(0, pop(t, a("air", .45) + o.i * .05))})`); }); popAt(s.cC, 810, 90, t, a("trap", .4));
+    tf(s.hairs, `translate(0 0)`); s.air.forEach((o, i) => { tf(o.e, `translate(${6 * Math.sin(t * 2 + i)} ${o.y0 + 10 * Math.sin(t * 1.5 + i)}) scale(${Math.max(0, pop(t, a("air", .45) + o.i * .05))})`); }); popAt(s.cC, SHORT ? 810 : 780, 90, t, a("trap", .4));   /* FIX 17 Dec: clear of the KEY WORDS shelf */
     const sp = ease(ramp(t, a("spread", .6), a("spread", .6) + .6)); const pd = Math.sin(Math.PI * ramp(t, a("spread", .6) - .3, a("spread", .6) + .9)), dn = 30 * ease(ramp(t, a("spread", .6) - .3, a("spread", .6) + .3));
     tf(s.hoof, `translate(560 ${760 + dn - 8 * pd}) scale(${1 + .04 * pd} ${1 - .04 * pd})`); op(s.dent, .8 * ease(ramp(t, a("spread", .6) - .1, a("spread", .6) + .4)));   /* FIX: the hoof presses down into the snow as it spreads */ s.toe.forEach((e, i) => tf(e, `rotate(${(i ? 1 : -1) * 18 * sp} 0 -120)`)); tf(s.shoe, `translate(1200 640) rotate(70) scale(${Math.max(0, pop(t, a("snowshoes", .75)))})`);
     popAt(s.cD, 810, 90, t, a("hooves", .6)); xStampRun(s.st, 1060, 230, t, a("structural", .6), -5);  };   /* FIX: the stamp used to sit unplaced at the top-left corner */
@@ -287,7 +297,7 @@ S.kiribati = (() => { const s = scene("kiribati", "#03045e", "#240046"), st = xW
   s.B = el("g", {}, st); dB(s.B, "#023e8a", "#0096c7"); seed = 49; for (let i = 0; i < 60; i++) el("circle", {cx: -150 + rnd() * 1920, cy: -60 + rnd() * 560, r: 1 + rnd() * 3, fill: "#fff", opacity: .4 + rnd() * .5}, s.B);
   el("rect", {x: -700, y: 560, width: 3300, height: 800, fill: "#0b4f8a"}, s.B); s.at = dAtoll(s.B); tf(s.at, "translate(810 740)"); s.ck = dClock(s.B, 120); s.cB = chip(s.B, "🕛 12:00 AM · 25 DEC", "#3a0ca3", {fs: 54});
   s.nm = el("g", {}, s.B); el("rect", xA({x: -470, y: -90, width: 940, height: 180, rx: 40, fill: "#ffd166", "stroke-width": 8, filter: "url(#sh)"}), s.nm); xT(s.nm, 0, 30, "KIRITIMATI = CHRISTMAS", 76, INK, {class: ""});
-  const tl = p => { const g = el("g", {}, p); dB(g, "#fff3b0", "#ffd6a5"); el("path", {d: "M120 520 H1560", stroke: INK, "stroke-width": 14, "stroke-linecap": "round"}, g); el("path", {d: "M1540 490 L1600 520 L1540 550 Z", fill: INK}, g);
+  const tl = p => { const g = el("g", {}, p); dB(g, "#fff3b0", "#ffd6a5"); if (SHORT) el("rect", {x: -3000, y: -4000, width: 8000, height: 4004, fill: "#240046"}, g);   /* FIX 17 Dec (checker): the Short's white title stays on a dark ground */ el("path", {d: "M120 520 H1560", stroke: INK, "stroke-width": 14, "stroke-linecap": "round"}, g); el("path", {d: "M1540 490 L1600 520 L1540 550 Z", fill: INK}, g);
     xT(g, 840, 760, "hours after Kiritimati ➜", SHORT ? 62 : 44, "#6c757d", {class: ""}); return g; };
   const X = h => 160 + h * 54;
   s.C = el("g", {}, st); tl(s.C); s.cC = chip(s.C, "🎄 WHO GETS CHRISTMAS DAY FIRST?", "#d62828", {fs: SHORT ? 62 : 50});
@@ -359,7 +369,9 @@ S.recap = (() => { const s = scene("recap", "#caffbf", "#9bf6ff"), st = xWhole(s
    the table: straight down a round bright spot; on "slant" the torch tilts, the spot stretches long and dimmer; on "Trace" pencil lines
    go round both; on "Which" a big "?" and "bigger? dimmer?". */
 S.try = (() => { const s = scene("try", "#22223b", "#4a4e69"), st = xWhole(s);
-  s.A = el("g", {}, st); dB(s.A, "#22223b", "#4a4e69"); el("rect", {x: -700, y: 860, width: 3300, height: 400, fill: "#6d597a"}, s.A); s.kA = xKidN(s.A); s.tA = dTorch(s.A);
+  s.A = el("g", {}, st); dB(s.A, "#22223b", "#4a4e69"); el("rect", {x: -700, y: 860, width: 3300, height: 400, fill: "#6d597a"}, s.A);
+  s.ad = g19Person(s.A, {h: 520, col: "#2a9d8f", legs: "#264653", skin: "#c68642", hairCol: "#1b1b1b", face: 1});   /* FIX 17 Dec (checker): the grown-up beside the pupil */
+  s.kA = xKidN(s.A); s.tA = dTorch(s.A);
   s.glA = el("path", {d: "M0 0 L620 -160 L620 160 Z", fill: "#ffe066", opacity: .6}, s.A); s.cA = chip(s.A, "🔦 TRY THIS WITH A GROWN-UP", "#e63946", {fs: 50});
   s.B = el("g", {}, st); dB(s.B, "#2b2d42", "#3d405b"); el("rect", xA({x: 120, y: 260, width: 1380, height: 640, rx: 10, fill: "#f8f9fa", "stroke-width": 8}), s.B);
   s.p1 = el("g", {}, s.B); s.p2 = el("g", {}, s.B);
@@ -367,7 +379,7 @@ S.try = (() => { const s = scene("try", "#22223b", "#4a4e69"), st = xWhole(s);
   spot(s.p1, 150, 150, 1); spot(s.p2, 330, 150, .55); s.t1 = dTorch(s.B); s.t2 = dTorch(s.B);
   s.l1 = g19Label(s.B, "straight down", INK, 40); s.l2 = g19Label(s.B, "at a slant", INK, 40); s.qB = eQ(s.B, 200, "#ffd60a"); s.cB = chip(s.B, "Which is bigger, and dimmer?", "#3a0ca3", {fs: 50});
   s.run = t => { const a = (w, f) => xW("try", w, f), t0 = SC.try.t0, tB = a("shine", .3) - .1; xVis(s.A, t < tB); xVis(s.B, t >= tB);
-    tf(s.kA, "translate(600 1000) scale(.95)"); xBodyLife(s.kA, t); tf(s.tA, "translate(800 720) rotate(-10) scale(.6)"); tf(s.glA, "translate(800 720) rotate(-10)"); op(s.glA, .55 + .1 * Math.sin(t * 3)); popAt(s.cA, 810, 90, t, t0 + .1);
+    tf(s.ad, `translate(330 990) rotate(${(1.2 * Math.sin(t * 1.1)).toFixed(2)} 0 -260)`); tf(s.kA, "translate(600 1000) scale(.95)"); xBodyLife(s.kA, t); tf(s.tA, "translate(800 720) rotate(-10) scale(.6)"); tf(s.glA, "translate(800 720) rotate(-10)"); op(s.glA, .55 + .1 * Math.sin(t * 3)); popAt(s.cA, 810, 90, t, t0 + .1);
     tf(s.p1, "translate(480 600)"); op(s.p1.e, ramp(t, a("down", .4), a("down", .4) + .3)); tf(s.t1, `translate(480 ${300}) rotate(90) scale(.7)`); op(s.t1, ramp(t, tB, tB + .2) * (1 - ramp(t, a("trace", .7), a("trace", .7) + .3) * .7));
     tf(s.p2, "translate(1120 600)"); op(s.p2.e, .55 * ramp(t, a("slant", .5), a("slant", .5) + .3)); tf(s.t2, `translate(${1120 - 260} ${330}) rotate(35) scale(.7)`); op(s.t2, ramp(t, a("then", .4), a("then", .4) + .2) * (1 - ramp(t, a("trace", .7), a("trace", .7) + .3) * .7));
     [s.p1, s.p2].forEach((g, i) => set(g.tr, "stroke-dashoffset", 2000 - g.L * ramp(t, a("trace", .7) + i * .4, a("trace", .7) + 1 + i * .4)));

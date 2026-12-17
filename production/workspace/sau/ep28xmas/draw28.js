@@ -107,9 +107,10 @@ function dReindeer(p) { const g = el("g", {}, p), F = "#8d6e63", D = "#5d4037";
   [0, 1].forEach(s => { el("path", {d: ant(s), stroke: INK, "stroke-width": 16, fill: "none", "stroke-linecap": "round"}, g); el("path", {d: ant(s), stroke: "#d4a373", "stroke-width": 9, fill: "none", "stroke-linecap": "round"}, g); });
   el("path", {d: "M-190 -230 Q-215 -235 -205 -205", stroke: INK, "stroke-width": 5, fill: "#f1e3d3"}, g); return g; }
 // a person in a winter coat (g19Person with a scarf and a woolly hat)
-function dCoat(p, o = {}) { const g = g19Person(p, Object.assign({col: "#264653", legs: "#343a40"}, o));
-  el("rect", xA({x: -44, y: -236, width: 88, height: 26, rx: 12, fill: o.scarf || "#e63946", "stroke-width": 4}), g.i);
-  el("path", xA({d: "M-50 -300 Q-48 -352 0 -350 Q48 -352 50 -300 Z", fill: o.hat || "#ffb703", "stroke-width": 4}), g.i); el("circle", xA({cy: -354, r: 14, fill: "#fff", "stroke-width": 4}), g.i); return g; }
+function dCoat(p, o = {}) { const g = g19Person(p, Object.assign({col: "#264653", legs: "#343a40"}, o, {scarf: undefined}));   /* FIX 17 Dec (checker): no hood over the face; a neck scarf and a woolly hat sized to the head, the head upright */
+  const hat = o.hat || "#ffb703"; el("rect", xA({x: -44, y: -242, width: 88, height: 28, rx: 13, fill: o.scarf || "#e63946", "stroke-width": 4}), g.i);
+  el("path", xA({d: "M-49 -306 Q-50 -358 0 -356 Q50 -358 49 -306 Z", fill: hat, "stroke-width": 4}), g.i);
+  el("rect", xA({x: -53, y: -318, width: 106, height: 20, rx: 9, fill: KF.shade(hat, "#ffffff", .3), "stroke-width": 4}), g.i); el("circle", xA({cy: -360, r: 14, fill: "#fff", "stroke-width": 4}), g.i); return g; }
 // a calendar page: month title, weekday heads, 7 x 6 grid; first = weekday of the 1st (0 Sunday); g.cell(d) -> [x, y] of day d
 function dCal(p, title, first, days, o = {}) { const g = el("g", {}, p), W = 560, H = 520, cw = W / 7;
   el("rect", xA({x: -W / 2, y: -H / 2, width: W, height: H, rx: 24, fill: "#fff", "stroke-width": 7, filter: "url(#sh)"}), g);
@@ -165,7 +166,7 @@ function dNYStreet(p) { const g = el("g", {}, p); dB(g, "#8ea8c3", "#dce3ea");
     for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) el("rect", xA({x: x + 50 + c * 130, y: 400 + r * 110, width: 80, height: 76, fill: (r + c + i) % 3 ? "#ffe8a3" : "#6c757d", "stroke-width": 4}), g);
     el("rect", xA({x: x - 8, y: 350, width: 456, height: 24, fill: "#6c584c", "stroke-width": 4}), g); });
   el("rect", {x: -700, y: 880, width: 3300, height: 300, fill: "#adb5bd"}, g); el("rect", {x: -700, y: 870, width: 3300, height: 16, fill: "#6c757d"}, g);
-  const tree = el("g", {transform: "translate(1360 880)"}, g); el("path", xA({d: "M-10 0 L-6 -260 L6 -260 L10 0 Z", fill: "#6f4e37", "stroke-width": 4}), tree);
+  const tree = el("g", {transform: "translate(60 880)"}, g);   /* FIX 17 Dec: the bare tree stands clear of the walkers */ el("path", xA({d: "M-10 0 L-6 -260 L6 -260 L10 0 Z", fill: "#6f4e37", "stroke-width": 4}), tree);
   [[-60, -330, -2], [70, -310, 1], [-20, -380, 0], [40, -240, 1], [-70, -250, -1]].forEach(([x, y]) => el("path", {d: `M0 -200 Q${x * .4} ${y * .7} ${x} ${y}`, stroke: "#6f4e37", "stroke-width": 8, fill: "none", "stroke-linecap": "round"}, tree));
   const lamp = el("g", {transform: "translate(260 880)"}, g); el("rect", xA({x: -8, y: -380, width: 16, height: 380, fill: "#343a40", "stroke-width": 3}), lamp); el("rect", xA({x: -28, y: -430, width: 56, height: 56, rx: 10, fill: "#ffe8a3", "stroke-width": 5}), lamp);
   return g; }

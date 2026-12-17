@@ -1,6 +1,6 @@
 """ep28xmas/thumb28.py: EP25's three thumbnails (folder and file ids stay ep28x*), each from a strong frame of that video's own page (header, captions and key words removed).
 Episode: a split image from the cold open. Left, cold New York (Pip in the snow by a snowy fir, a blue tint); right, hot Singapore
-(Basil on the beach under the Sun, an orange tint). "COLD" and "HOT", place pills, the series pill, and the hook "Same day?!" with a yellow border across the seam. 1920x1080 -> 1280x720 JPG.
+(Basil on the beach under the Sun, an orange tint). "COLD" and "HOT", place pills, the series pill (FIX 17 Dec: smaller and higher, clear of COLD / HOT), and the hook "Same day?!" with a yellow border across the seam. 1920x1080 -> 1280x720 JPG.
 Shorts (as ep19/thumb_shorts19.py): the scene alone, the pill, a two-tone title and one hook line, words clear of faces. 1080x1920 -> 720x1280 JPG.
 Big files live in /dev/shm/ep28xmas/thumbs.
     python3 ep28xmas/thumb28.py              (from workspace/sau) -> ep28xmas/thumb_ep28x.jpg, ep28xmas/thumb_short1.jpg, ep28xmas/thumb_short2.jpg
@@ -52,14 +52,14 @@ for name, c in C.items():
                 '<g clip-path="url(#R)"><rect x="900" width="1020" height="1080" fill="#6bcff3"/><g transform="translate(650 240) scale(.78)"><image href="%s" x="0" y="0" width="1920" height="1080"/><rect y="1071" width="1920" height="9" fill="#e9c98f"/></g>'
                 '<rect x="900" width="1020" height="1080" fill="url(#warm)"/></g>'
                 '<path d="M1010 0 L910 1080" stroke="#fff" stroke-width="16"/><path d="M1010 0 L910 1080" stroke="#1b1b3a" stroke-width="5"/>'
-                '<rect width="1920" height="260" fill="url(#top)"/>'
-                '<text x="400" y="240" text-anchor="middle" font-size="196" font-weight="700" class="out" stroke-width="32" fill="#caf0f8">COLD</text>'
-                '<text x="1400" y="240" text-anchor="middle" font-size="196" font-weight="700" class="out" stroke-width="32" fill="#ffd60a">HOT</text>'
-                '<rect x="165" y="272" width="470" height="80" rx="40" fill="#4361ee" stroke="#fff" stroke-width="5"/><text x="400" y="327" text-anchor="middle" font-size="44" font-weight="700" fill="#fff">NEW YORK</text>'
-                '<rect x="1165" y="272" width="470" height="80" rx="40" fill="#e85d04" stroke="#fff" stroke-width="5"/><text x="1400" y="327" text-anchor="middle" font-size="44" font-weight="700" fill="#fff">SINGAPORE</text>'
-                '<rect x="600" y="30" width="720" height="80" rx="40" fill="#1b1b3a" stroke="#fff" stroke-width="5"/>'
-                '<text x="960" y="86" text-anchor="middle" font-size="46" font-weight="700" fill="#fff">TheOneApp <tspan fill="#ffd60a">Explored</tspan> · EP25</text>'
-                % (bl, br) + banner(935, 212, 'Same day?!', 80, 3)).replace('SNOWTOKEN', SNOW)
+                '<rect width="1920" height="290" fill="url(#top)"/>'
+                '<text x="400" y="264" text-anchor="middle" font-size="196" font-weight="700" class="out" stroke-width="32" fill="#caf0f8">COLD</text>'
+                '<text x="1400" y="264" text-anchor="middle" font-size="196" font-weight="700" class="out" stroke-width="32" fill="#ffd60a">HOT</text>'
+                '<rect x="165" y="294" width="470" height="80" rx="40" fill="#4361ee" stroke="#fff" stroke-width="5"/><text x="400" y="349" text-anchor="middle" font-size="44" font-weight="700" fill="#fff">NEW YORK</text>'
+                '<rect x="1165" y="294" width="470" height="80" rx="40" fill="#e85d04" stroke="#fff" stroke-width="5"/><text x="1400" y="349" text-anchor="middle" font-size="44" font-weight="700" fill="#fff">SINGAPORE</text>'
+                '<rect x="630" y="16" width="660" height="70" rx="35" fill="#1b1b3a" stroke="#fff" stroke-width="5"/>'
+                '<text x="960" y="65" text-anchor="middle" font-size="40" font-weight="700" fill="#fff">TheOneApp <tspan fill="#ffd60a">Explored</tspan> · EP25</text>'
+                % (bl, br) + banner(935, 236, 'Same day?!', 80, 3)).replace('SNOWTOKEN', SNOW)
         W, Hh, out, sc = 1920, 1080, f'{E}/thumb_ep28x.jpg', 'scale=1280:720'
         open(f'{T}/{name}_thumb.html', 'w').write(HEAD.format(f=fonts, W=W, H=Hh) + body + '</svg></body></html>')
         subprocess.run(['node', 'shot.js', f'{T}/{name}_thumb.html', f'{T}/{name}_thumb.png', str(W), str(Hh)], check=True, env=env, capture_output=True)

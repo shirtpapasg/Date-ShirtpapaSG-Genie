@@ -328,6 +328,9 @@ S.mxSpace = (() => { const s = scene("mxSpace", "#03045e", "#000814"), st = xWho
    field: the Sun high (65 degrees), our beam comes down steeply, the buddies ride down it ("almost straight!") -> "Look at the patch":
    the patch where we land glows, its outline draws -> Pip: small and bright: the landed light packed tight, "small" under it -> Basil:
    hot: heat shimmer, the thermometer at about 31 degrees C. */
+/* FIX 17 Dec (checker): in Short 1 the journey scenes sat small in the middle of the frame (labels too small to read on a phone): framed
+   closer, the thermometers and Pip moved inside the narrower frame, the labels scaled up (xBigS, tour25.js) */
+Object.assign(xFIT, {mxSG: [810, 430, .8], mxNY: [810, 430, .8], mxTilt: [700, 470, .74]});
 S.mxSG = (() => { const s = scene("mxSG", "#4ea8de", "#bde0fe"), st = xWhole(s);
   s.A = nG(st); bSpace(s.A, 12, "#023e8a", "#03045e"); s.G = mxDiveGlobe(s.A, 280); s.cl = mxClouds(s.A, 24, 5);
   s.Bg = nG(st); s.far = nG(s.Bg); s.field = mxSGField(s.far); s.sunG = nG(s.far); s.sun = g19Sun(s.sunG, 95);
@@ -344,7 +347,7 @@ S.mxSG = (() => { const s = scene("mxSG", "#4ea8de", "#bde0fe"), st = xWhole(s);
     const sp = s.beam.P(.5, 1050); tf(s.sunG, `translate(${f1(sp[0])} ${f1(sp[1])})`);
     const kp = ramp(t, tP - .1, tP + .5), kh = ramp(t, tH - .2, tH + .8); s.beam.run(t, 1, kp, ramp(t, tP + .1, tP + .5) * (1 - ramp(t, tSq + 1.5, tSq + 2))); s.field.run(t, kh, s.beam.X, s.beam.F);
     op(s.ang, ramp(t, tA + .6, tA + 1)); tf(s.span, `translate(${s.beam.X} ${s.beam.GY + 75})`); s.span.set(s.beam.F, "small"); op(s.span, ramp(t, tSm - .1, tSm + .2));
-    tf(s.th, `translate(1420 820) scale(${Math.max(0, pop(t, tH - .1)).toFixed(3)})`); s.th.at(lerp(24, 31, ramp(t, tH, tH + 1.2))); popAt(s.lab, 810, 655, t, tSq);
+    tf(s.th, `translate(${SHORT ? 1290 : 1420} 820) scale(${Math.max(0, pop(t, tH - .1)).toFixed(3)})`); s.th.at(lerp(24, 31, ramp(t, tH, tH + 1.2))); popAt(s.lab, 810, 655, t, tSq);
     // the buddies ride down the beam (almost straight), then float just above our patch
     const kr = ease(ramp(t, tA - .2, tA1 + .4)); [["basil", .14, 0], ["momo", .5, .25], ["pip", .86, .5]].forEach(([w, u, dl], i) => { const sd = lerp(1050, 300 + 60 * i, clamp(kr * 1.15 - dl * .2));
       const q = s.beam.P(u, sd); s.B[w].run(t, q[0] + 10 * Math.sin(t * 1.3 + i), q[1] + 12 * Math.sin(t * 1.8 + i), {spin: 6 * Math.sin(t * 2 + i), squash: .04 * Math.sin(t * 4 + i)}); });
@@ -366,7 +369,7 @@ S.mxNY = (() => { const s = scene("mxNY", "#8ea8c3", "#dce3ea"), st = xWhole(s);
   s.bl = nG(s.Bg); s.B = mxBuds(s.bl, 90); mwRefl(s.B, "#a7b49a", "#c9d6e3", "#eef2f6"); s.near = nG(s.Bg); s.bk = mwBokeh(s.near, 10, 25, {r0: 16, r1: 46}); s.lens = mxLens(nG(st));
   s.fl = el("rect", {x: -900, y: -1600, width: 3500, height: 4000, fill: "#ffffff", opacity: 0}, st);
   s.ui = nG(st); s.card = chip(s.ui, "📍 NEW YORK · 25 DECEMBER, NOON", "#4361ee", {fs: 44});
-  s.cmp = mwCard(s.ui, 820, 340, {fill: "#fffaf0", head: "THE SAME LIGHT", hcol: "#e85d04"}); s.mS = mxMini(s.cmp.c, 65.3, 1, "#7cc0ef"); tf(s.mS, "translate(-205 30)"); s.mN = mxMini(s.cmp.c, 25.9, .45, "#c9d6e3"); tf(s.mN, "translate(205 30)");
+  s.cmp = mwCard(s.ui, 820, 340, {fill: "#fffaf0", head: "THE SAME LIGHT?", hcol: "#e85d04"}); s.mS = mxMini(s.cmp.c, 65.3, 1, "#7cc0ef"); tf(s.mS, "translate(-205 30)"); s.mN = mxMini(s.cmp.c, 25.9, .45, "#c9d6e3"); tf(s.mN, "translate(205 30)");
   xT(s.cmp.c, -205, -95, "Singapore", 34, INK, {class: ""}); xT(s.cmp.c, 205, -95, "New York", 34, INK, {class: ""});
   s.sS = bSpan(s.cmp.c, "#e85d04"); s.sN = bSpan(s.cmp.c, "#4361ee");
   s.th2 = mwThought(s.ui, 620, 300, 160, 330); const K = s.th2.c; s.tS = mxToast(K, 150, 150, "#b5762a"); tf(s.tS, "translate(-150 -10)"); s.tB = mxToast(K, 250, 200, "#e0b16a"); tf(s.tB, "translate(130 0)");
@@ -382,11 +385,12 @@ S.mxNY = (() => { const s = scene("mxNY", "#8ea8c3", "#dce3ea"), st = xWhole(s);
     const sp = s.beam.P(.5, 900); tf(s.sunG, `translate(${f1(sp[0])} ${f1(sp[1])})`);
     const kp = ramp(t, tA + .8, tA + 1.4); s.beam.run(t, 1, kp, ramp(t, tSt - .1, tSt + .3) * (1 - ramp(t, tE - .6, tE))); op(s.ang, ramp(t, tA + .4, tA + .8));
     tf(s.span, `translate(${s.beam.X} ${s.beam.GY + 75})`); s.span.set(s.beam.F, "long"); op(s.span, ramp(t, tSt - .1, tSt + .2) * (1 - ramp(t, tSame - .3, tSame)));
-    tf(s.th, `translate(1440 830) scale(${Math.max(0, pop(t, tCold - .2)).toFixed(3)})`); s.th.at(lerp(10, 3, ramp(t, tCold, tCold + 1.2))); op(s.park.frost, .3 * ramp(t, tCold, tCold + .8));
+    tf(s.th, `translate(${SHORT ? 1290 : 1440} 830) scale(${Math.max(0, pop(t, tCold - .2)).toFixed(3)})`); s.th.at(3);   /* FIX 17 Dec (checker): 3 °C at noon, no sweep through 4 °C */ op(s.park.frost, .3 * ramp(t, tCold, tCold + .8));
     const kr = ease(ramp(t, tA - .2, tA1 + .2)); [["basil", .12, 0], ["momo", .5, .25], ["pip", .88, .5]].forEach(([w, u, dl], i) => { const sd = lerp(1000, 290 + 50 * i, clamp(kr * 1.15 - dl * .2));
       const q = s.beam.P(u, sd); s.B[w].run(t, q[0] + 10 * Math.sin(t * 1.3 + i), q[1] + 12 * Math.sin(t * 1.8 + i), {spin: -10 + 6 * Math.sin(t * 2 + i)}); });
     s.bk.run(t, 205, .3, .5); s.lens.run(t, ramp(t, tG, tG + .4)); popAt(s.card, 810, 75, t, tG + .25); op(s.card, on(t, tG + .25, tSame - .3, .3));
     // the comparison card (Heart), then the kaya thought (Momo), then the card again with 1x / about 2x (Pip)
+    { const h = s.cmp.hd && s.cmp.hd.querySelector("text"); if (h) h.textContent = t < tTw - .2 ? "THE SAME LIGHT?" : "THE SAME LIGHT"; }   /* FIX 17 Dec: Heart's question, then Pip's answer */
     const cardOn = on(t, tSame - .2, tK - .1, .25) + on(t, tK1, tE + 1, .25); op(s.cmp, cardOn > 0 ? 1 : 0); tf(s.cmp, `translate(${f1(810 + 5 * Math.sin(t * .9))} ${f1(215 + 8 * Math.sin(t * 1.3))}) scale(${(Math.max(0, pop(t, tSame - .2, .45)) * (t < tK1 ? 1 : 1)).toFixed(3)})`);
     op(s.mS.patch, .55 + .45 * Math.sin(t * 3)); s.sS.set(s.mS.F, "1×"); tf(s.sS, `translate(-205 ${30 + s.mS.gy + 40})`); s.sN.set(s.mN.F, "about 2×"); tf(s.sN, `translate(205 ${30 + s.mN.gy + 40})`); op(s.sS, ramp(t, tTw - .4, tTw)); op(s.sN, ramp(t, tTw - .1, tTw + .2));
     const kt = Math.max(0, pop(t, tK - .25)) * (1 - ramp(t, tK1 - .1, tK1 + .2)); tf(s.th2, `translate(${f1(810 + 6 * Math.sin(t))} ${f1(250 + 8 * Math.sin(t * 1.4))}) scale(${kt.toFixed(3)})`); op(s.th2, t > tK - .3 && t < tK1 + .25 ? 1 : 0);
@@ -427,7 +431,7 @@ S.mxTilt = (() => { const s = scene("mxTilt", "#03045e", "#000814"), st = xWhole
     const C = mwCam(t, {amp: .7}); mwLay(s.far, C, .35); mwLay(s.mid, C, .7); mwLay(s.bl, C, 1); mwLay(s.near, C, 1.7);
     tf(s.sunG, `translate(${f1(lerp(-700, -200, kO))} 470)`);
     // spin: east (the view's centre longitude goes down); New York reaches the noon edge on "top", Sydney after "But"
-    const L0 = t < tTop ? 6 + 22 * (tTop - t) : 6 - 135 * ease(ramp(t, tBut - .1, tBut + 1.6)) - 2 * Math.max(0, t - tBut - 1.6);
+    const tD1 = mS1(["j7d"]), L0 = t < tTop ? 6 + 22 * (tTop - t) : 6 - 2 * Math.max(0, t - tD1 - .3);   /* FIX 17 Dec (checker): the Earth holds still through j7c/j7d, New York stays on the noon edge under its beam (Sydney's beam is drawn at its latitude) */
     s.gl.view(L0, 0); tf(s.E, `translate(${EC[0]} ${EC[1]}) scale(${f1(lerp(.3, 1, kO))})`); op(s.E, ramp(t, t0 + .2, t0 + .8));
     let d = "", pen = 0; for (let lo = -180; lo <= 180; lo += 4) { const q = s.gl.P(lo, 0); if (q[2]) { d += (pen ? "L" : "M") + f1(q[0]) + " " + f1(q[1]); pen = 1; } else pen = 0; } set(s.eq, "d", d);
     // the level rays from the Sun
@@ -441,9 +445,9 @@ S.mxTilt = (() => { const s = scene("mxTilt", "#03045e", "#000814"), st = xWhole
     popAt(s.sum, 560, limb(-33.87)[1] + 90, t, tSu - .2);
     // Pip: the lean (straight-up line, the axis, the angle); Basil: the top half leans away
     const kL = ramp(t, tLe - .2, tLe + .4); op(s.up, kL); op(s.arc, kL); popAt(s.deg, R * .42, -R * 1.42, t, tLe + .3); op(s.ax, .35 + .65 * kL); op(s.np, .35 + .65 * kL);
-    op(s.cap, .28 * ramp(t, tTop - .1, tTop + .4) * (1 - .6 * ramp(t, tSy, tSy + .6))); op(s.away, ramp(t, tAw - .2, tAw + .2) * (1 - ramp(t, tSl - .3, tSl))); popAt(s.awayL, -300, -R - 70, t, tAw); op(s.awayL, ramp(t, tAw, tAw + .2) * (1 - ramp(t, tSl - .3, tSl)));
-    xWordRun(s.lean, 600, 150, t, tLe, 1.6, -6); popAt(s.tiltW, 520, 860, t, tTi - .1);
-    const pos = {basil: [240, 820], momo: [560, 830], pip: [1520, 820]}; Object.entries(s.B).forEach(([w, b], i) => { const [bx, by] = pos[w]; b.run(t, bx + 14 * Math.sin(t * .9 + i), by - 20 + 16 * Math.sin(t * 1.4 + i * 2), {spin: 6 * Math.sin(t * 1.5 + i), op: ramp(t, t0 + .6, t0 + 1.2)}); });
+    op(s.cap, .28 * ramp(t, tTop - .1, tTop + .4) * (1 - .6 * ramp(t, tSy, tSy + .6))); op(s.away, ramp(t, tAw - .2, tAw + .2) * (1 - ramp(t, tSl - .3, tSl))); popAt(s.awayL, SHORT ? -360 : -300, -R - (SHORT ? 160 : 70), t, tAw);   /* FIX 17 Dec: in Short 1 it sits above the New York label */ op(s.awayL, ramp(t, tAw, tAw + .2) * (1 - ramp(t, tSl - .3, tSl)));
+    xWordRun(s.lean, 600, 150, t, tLe, 1.6, -6); popAt(s.tiltW, 520, 860, t, tTi - .1); if (!SHORT) op(s.tiltW, 0);   /* FIX 17 Dec: in the episode the TILT key word names it there */
+    const pos = {basil: [240, 820], momo: [560, 830], pip: SHORT ? [1240, 880] : [1520, 820]}; Object.entries(s.B).forEach(([w, b], i) => { const [bx, by] = pos[w]; b.run(t, bx + 14 * Math.sin(t * .9 + i), by - 20 + 16 * Math.sin(t * 1.4 + i * 2), {spin: 6 * Math.sin(t * 1.5 + i), op: ramp(t, t0 + .6, t0 + 1.2)}); });
     s.bk.run(t, 190, .2, .5); s.lens.run(t); };
   return s; })();
 
@@ -492,14 +496,14 @@ S.mxOrbit = (() => { const s = scene("mxOrbit", "#03045e", "#000814"), st = xWho
     // Basil: the ghosts and their parallel axes; month labels
     s.gh.forEach((g, i) => { const k = Math.max(0, pop(t, tKe - .2 + i * .12)); const [x, y, z] = oP(g.ph); tf(g, `translate(${f1(x)} ${f1(y)}) scale(${(z * k).toFixed(3)})`); op(g, t > tKe - .25 + i * .12 ? .85 : 0);
       const ly = [0, 1, 0, 1][i] ? (i === 1 ? y - 118 : y + 118) : y + 105; popAt(g.lab, x, ly, t, tKe + .1 + i * .12); op(g.lab, ramp(t, tKe + .1 + i * .12, tKe + .3 + i * .12) * (1 - ramp(t, tJa - .4, tJa))); });
-    popAt(s.same, 810, 140, t, tKe + .4); op(s.same, on(t, tKe + .4, tJu + .1, .3));
+    popAt(s.same, 810, 118, t, tKe + .4); op(s.same, on(t, tKe + .4, tJu + .1, .3));
     // Momo: June close-up card; Pip: the swap tags
     s.jun.run(t, 330, 230, tJu - .1, tSw + .1, 1); s.jG.view(100 + t * 25, 18); op(s.jL, ramp(t, tTo - .2, tTo + .2)); tf(s.jL, "translate(0 128)");
     s.sw.forEach((g, i) => { const [x, y] = oP(g.ph); popAt(g, i ? x + 40 : x - 20, y + 175, t, tSw + .2 + i * .5); op(g, on(t, tSw + .2 + i * .5, tJa - .3, .3)); });
     // Heart: closest in early January; Basil: coldest there, his idea crossed; Pip: Sydney's summer at the same time
     const kd = ramp(t, tCl - .2, tCl + .3); set(s.dl, "d", `M${OC[0]} ${OC[1]} L${f1(ex)} ${f1(ey)}`); op(s.dl, kd * (1 - ramp(t, tE - .4, tE))); set(s.dl, "stroke-dashoffset", f1(-t * 30)); popAt(s.dJ, 760, 160, t, tCl);
     const [jx, jy] = oP(194); set(s.dl2, "d", `M${OC[0]} ${OC[1]} L${f1(jx)} ${f1(jy)}`); op(s.dl2, .8 * ramp(t, tCl + .6, tCl + 1)); popAt(s.dJy, 520, 700, t, tCl + .7);
-    popAt(s.nyC, ex - 60, ey + 120, t, tCo - .1); popAt(s.idea, 810, 840, t, mS0(["j9f"]) + .1); op(s.idea, on(t, mS0(["j9f"]) + .1, tE + 1, .3)); xStampRun(s.x, 1080, 840, t, tRe, -8); popAt(s.syS, ex - 120, ey + 175, t, tSy);
+    popAt(s.nyC, ex - 60, ey + 120, t, tCo - .1); popAt(s.idea, 810, 840, t, mS0(["j9f"]) + .1); op(s.idea, on(t, mS0(["j9f"]) + .1, tE + 1, .3)); xStampRun(s.x, 1185, 775, t, tRe, -8);   /* FIX 17 Dec: on the card's end, so the idea stays readable, and clear of the caption */ popAt(s.syS, ex - 120, ey + 175, t, tSy);
     popAt(s.nts, 170, 100, t, tR); op(s.nts, ramp(t, tR - .05, tR + .1) * (1 - on(t, tJu - .3, tSw + .1, .2))); const pos = {basil: [200, 830], momo: [1620, 470], pip: [1460, 820]};
     Object.entries(s.B).forEach(([w, b], i) => { const [bx, by] = pos[w]; b.run(t, bx + 12 * Math.sin(t * .9 + i), by - 16 + 14 * Math.sin(t * 1.4 + i * 2), {spin: 6 * Math.sin(t * 1.5 + i), op: ramp(t, t0 + .4, t0 + 1)}); });
     s.bk.run(t, 180, .18, .45); s.lens.run(t); };
@@ -538,7 +542,7 @@ S.mxEq = (() => { const s = scene("mxEq", "#4ea8de", "#bde0fe"), st = xWhole(s),
     // one year of noon Suns: declination -23.44 cos(2 pi (day + 10) / 365); noon height from the south horizon = 90 - 1.35 + declination
     const u = ramp(t, tW, tY1 + .3), day = 355 + 365 * u, dec = -23.44 * Math.cos(2 * Math.PI * (day + 10) / 365), al = 88.65 + dec, [sx, sy] = P(al);
     tf(s.sunG, `translate(${f1(sx)} ${f1(sy)})`); s.mTag.querySelector("text").textContent = MON[Math.floor(((day % 365) / 365) * 12 + .05) % 12]; popAt(s.mTag, sx + (al > 90 ? -150 : 150), sy - 10, t, tW); op(s.mTag, on(t, tW, tY1 + .6, .3));
-    op(s.band, .35 * ramp(t, tHi - .3, tHi + .3)); popAt(s.bandL, CX, GY - RD - 70, t, tHi); s.lab.forEach((g, i) => op(g, ramp(t, tW - .5, tW)));
+    op(s.band, .35 * ramp(t, tHi - .3, tHi + .3)); popAt(s.bandL, CX, GY - RD - 70, t, tHi); op(s.bandL, ramp(t, tHi - .05, tHi + .1) * (1 - ramp(t, tAn - .05, tAn + .2)));   /* FIX 17 Dec: steps aside for the answer card */ s.lab.forEach((g, i) => op(g, ramp(t, tW - .5, tW)));
     // the beam from the noon Sun to the middle of the ground; its patch stays small all year
     const el2 = Math.min(al, 180 - al) * mD, Wb = 150, F = Wb / Math.sin(el2), dx = Math.cos(al * mD), dy = Math.sin(al * mD), kb = ramp(t, tSt - .4, tSt + .2);
     set(s.beam, "d", `M${f1(CX - F / 2)} ${GY} L${f1(CX + F / 2)} ${GY} L${f1(CX + F / 2 - dx * RD * .97)} ${f1(GY - dy * RD * .97)} L${f1(CX - F / 2 - dx * RD * .97)} ${f1(GY - dy * RD * .97)} Z`); op(s.beam, .5 * kb); set(s.patch, "cx", CX); set(s.patch, "rx", f1(F / 2)); op(s.patch, kb * (.75 + .25 * Math.sin(t * 3)));

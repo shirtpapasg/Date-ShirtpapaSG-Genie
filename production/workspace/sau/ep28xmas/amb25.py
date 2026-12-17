@@ -80,7 +80,7 @@ def insects(n, k=1.0):   # cicadas in the heat: a buzzing hiss that swells and f
     return st(b, np.roll(b, 1234)) * .35 * k
 def traffic(n, k=1.0):
     y = st(band(noise(n, "brown"), 50, 450), band(noise(n, "brown"), 50, 450)) * .5 * lfo(n, .07, 12, .5)[:, None]; t0 = rng.uniform(.5, 3)
-    while t0 < n / SR - 3:   # a car passing by, left to right or right to left
+    while t0 < n / SR - 3.5:   # a car passing by, left to right or right to left (FIX 17 Dec: the last car ends inside the bed)
         d = rng.uniform(2.2, 3.4); m = int(d * SR); s = int(t0 * SR); e = np.sin(np.pi * tt(m) / d) ** 2; dr = rng.choice([-1, 1])
         y[s:s + m] += pan(band(noise(m, "pink"), 120, 1500) * e * .5, np.linspace(-.9 * dr, .9 * dr, m)); t0 += rng.uniform(3, 7)
     return y * k
@@ -171,6 +171,10 @@ def mix(V):
     if "spin" in SC: bed(out, t0s("spin") - .2, t1s("spin") + .2, space, -17, .6, .6)
     if "think" in SC:
         tp, ts = cue("think", "power", .3), cue("think", "sun", .55); bed(out, tp, ts, hum, -24, .4, .5); bed(out, ts - .3, t1s("think") + .2, solar, -21, .6, .8)
+    if "newYork" in SC:   # FIX 17 Dec: dusk on a New York street: cars far off under the wind
+        bed(out, t0s("newYork"), t1s("newYork") + .2, traffic, -29, .8, .6)
+    if V == "ep28x":   # FIX 17 Dec (checker): the NEXT TIME card holds 4 s and more: a soft bed under it, one chime as it settles
+        te = max(s["t1"] for s in tl["segs"]) + 2.4; bed(out, te - .5, END, space, -21, .8, 1.2); place(out, aha(), te + .45, -13)
     # ---- duck the beds under the voices (6 dB), smoothly
     vf = os.path.join(HERE, f"{V}_voice.wav"); v, vsr = sf.read(vf); v = v if v.ndim == 1 else v.mean(1)
     hop = vsr // 50; e = np.array([np.sqrt(np.mean(v[i:i + hop] ** 2)) for i in range(0, len(v), hop)]); act = (e > .01).astype(float)

@@ -25,7 +25,7 @@ NAMES = [("coldOpen", "Three Christmases: snow, the beach, the lights"), ("answe
          ("india", "India: Kerala's stars and a mango tree"), ("newYork", "New York: the fir keeps its needles"),
          ("reindeer", "The reindeer's hooves and hair"), ("feast", "Christmas food around the world"),
          ("spin", "The spinning Earth: who is first?"), ("kiribati", "Kiritimati: Christmas Day first"),
-         ("turn", "Same date, different weather: textbook links"), ("try", "Try this"), ("think", "Think about it: the atoms inside the Sun")]
+         ("turn", "Who was right? The tilt and the spin"), ("recap", "The textbook links"), ("try", "Try this"), ("think", "Think about it: the atoms inside the Sun")]
 ch = []
 for sc, name in NAMES:
     t = 0 if not ch else max(0, int(T0[sc] - .4)); ch.append(f"{t // 60}:{t % 60:02d} {name}")

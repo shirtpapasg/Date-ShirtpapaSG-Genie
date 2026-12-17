@@ -53,9 +53,9 @@ S.coldOpen = (() => { const s = scene("coldOpen", "#a9c6e8", "#e8f1fb"), st = xW
   s.cuB = xCU(st, "basil", "#4cc9f0", "#bde0fe", d => { const su = dSun(d, 110); tf(su, "translate(1280 230)"); s.suB = su; el("rect", {x: -400, y: 560, width: 2400, height: 300, fill: "#2a9dc4"}, d); el("path", {d: "M-400 780 Q600 740 2000 770 V1300 H-400 Z", fill: "#e9c98f"}, d); });
   s.cuM = xCU(st, "momo", NIGHT1, NIGHT2, d => { eBlocks(d, 900, {night: true}); s.lM = [0, 1, 2].map(i => dLights(d, [[-200, 120 + i * 170], [300, 220 + i * 170], [800, 130 + i * 170], [1300, 230 + i * 170], [1900, 140 + i * 170]], 16, {r: 16})); });
   s.run = t => { const t0 = SC.coldOpen.t0; s.pan.run(t);
-    s.pan.P.forEach((P, i) => { const a = t0 + [0, .9, 1.85][i], k = ease(ramp(t, a, a + .45)); tf(P, `translate(0 ${lerp(-1150, 0, k)})`); });
+    s.pan.P.forEach((P, i) => { const a = t0 + [-.3, .1, .5][i], k = ease(ramp(t, a, a + .4)); tf(P, `translate(0 ${lerp(-1150, 0, k)})`); });   /* FIX 17 Dec (checker): the panels arrive at once, no empty frames */
     xShow(s.pan.bP, 170, 900, 330, "surprised", t); xShow(s.pan.bB, 810, 900, 330, "cheer", t); xShow(s.pan.bM, 1450, 900, 330, "pointing", t, {flip: true});
-    s.pan.dates.forEach((c, i) => popAt(c, [170, 810, 1450][i], 70, t, t0 + 2.7 + i * .12));
+    s.pan.dates.forEach((c, i) => popAt(c, [170, 810, 1450][i], 70, t, t0 + .95 + i * .1));
     if (xCUrun(s.cuP, "pip1", t)) s.snP.run(t); if (xCUrun(s.cuB, "basil1", t)) s.suB.run(t); if (xCUrun(s.cuM, "momo1", t)) s.lM.forEach((l, i) => l.run(t + i)); };
   return s; })();
 
@@ -70,7 +70,7 @@ S.hook = (() => { const s = scene("hook", "#ffd166", "#ef476f"), st = xWhole(s);
   s.B = el("g", {}, st); dB(s.B, "#caf0f8", "#ffe5b4");
   const card = (title, sub, c1, c2, draw) => { const g = el("g", {}, s.B); el("rect", xA({x: -250, y: -330, width: 500, height: 660, rx: 34, fill: xGrad([[0, c1], [1, c2]]), "stroke-width": 8, filter: "url(#sh)"}), g);
     g.d = el("g", {}, g); draw(g.d); xT(g, 0, 200, title, 58, "#fff"); xT(g, 0, 272, sub, 50, "#ffe14d"); return g; };
-  s.cNY = card("NEW YORK", "winter", "#4361ee", "#a9c6e8", d => { const th = g19Thermo(d, 240, {min: -10, max: 40, zero: false, marks: [[0, "0 °C"]], fs: 44});   /* FIX: about 0 °C in New York, labelled on the tube side away from Singapore */ tf(th, "translate(120 40) scale(.8)"); th.at(1); s.thNY = th; const f = dFlake(d, 60); tf(f, "translate(-90 -120)"); const f2 = dFlake(d, 36); tf(f2, "translate(-60 20)"); });
+  s.cNY = card("NEW YORK", "winter", "#4361ee", "#a9c6e8", d => { const th = g19Thermo(d, 240, {min: -10, max: 40, zero: false, marks: [[0, "0 °C"]], fs: 44});   /* FIX: about 0 °C in New York, labelled on the tube side away from Singapore */ tf(th, "translate(120 40) scale(.8)"); th.at(0);   /* FIX 17 Dec: 0 °C */ s.thNY = th; const f = dFlake(d, 60); tf(f, "translate(-90 -120)"); const f2 = dFlake(d, 36); tf(f2, "translate(-60 20)"); });
   s.cSY = card("SYDNEY", "summer", "#f77f00", "#ffd166", d => { const su = dSun(d, 80); tf(su, "translate(0 -60)"); s.suSY = su; });
   s.cSG = card("SINGAPORE", "warm all year", "#2a9d8f", "#95d5b2", d => { const su = dSun(d, 52); tf(su, "translate(100 -170)"); s.suSG = su; const thS = g19Thermo(d, 240, {min: -10, max: 40, zero: false, marks: [[31, "31 °C"]], fs: 44}); tf(thS, "translate(170 70) scale(.7)"); thS.at(31);   /* FIX: about 31 °C in Singapore */
     const pm = el("g", {transform: "translate(-60 110) scale(.75)"}, d); el("path", xA({d: "M-12 0 Q-22 -160 10 -300 L26 -296 Q0 -160 10 0 Z", fill: "#8d6e63", "stroke-width": 5}), pm);
@@ -99,7 +99,7 @@ S.answer = (() => { const s = scene("answer", "#3a0ca3", "#7209b7"), st = xWhole
   s.cSG = card("SINGAPORE", "HOT ☀️", "#e85d04", "#ffd166", d => { const su = dSun(d, 60); tf(su, "translate(90 -150)"); s.suSG = su; const thS = g19Thermo(d, 240, {min: -10, max: 40, zero: false, marks: [[31, "31 °C"]], fs: 44}); tf(thS, "translate(180 40) scale(.7)"); thS.at(31);   /* FIX: about 31 °C in Singapore */
     const pm = el("g", {transform: "translate(-80 110) scale(.75)"}, d); el("path", xA({d: "M-12 0 Q-22 -160 10 -300 L26 -296 Q0 -160 10 0 Z", fill: "#8d6e63", "stroke-width": 5}), pm);
     for (let k = 0; k < 6; k++) { const q = (-160 + k * 28) * Math.PI / 180; el("path", {d: `M20 -298 Q${20 + 90 * Math.cos(q)} ${-298 + 90 * Math.sin(q) - 30} ${20 + 160 * Math.cos(q)} ${-298 + 160 * Math.sin(q) + 40}`, stroke: "#2d6a4f", "stroke-width": 26, fill: "none", "stroke-linecap": "round"}, pm); } });
-  s.cNY = card("NEW YORK", "COLD ❄️", "#4361ee", "#a9c6e8", d => { const th = g19Thermo(d, 240, {min: -10, max: 40, zero: false, marks: [[0, "0 °C"]], fs: 44});   /* FIX: about 0 °C in New York, labelled on the tube side away from Singapore */ tf(th, "translate(120 20) scale(.8)"); th.at(1); const f = dFlake(d, 60); tf(f, "translate(-90 -120)"); const f2 = dFlake(d, 36); tf(f2, "translate(-60 20)"); });
+  s.cNY = card("NEW YORK", "COLD ❄️", "#4361ee", "#a9c6e8", d => { const th = g19Thermo(d, 240, {min: -10, max: 40, zero: false, marks: [[0, "0 °C"]], fs: 44});   /* FIX: about 0 °C in New York, labelled on the tube side away from Singapore */ tf(th, "translate(120 20) scale(.8)"); th.at(0); const f = dFlake(d, 60); tf(f, "translate(-90 -120)"); const f2 = dFlake(d, 36); tf(f2, "translate(-60 20)"); });
   s.C = el("g", {}, st); dB(s.C, "#ffbe0b", "#fb5607"); s.qq = el("g", {}, s.C); xT(s.qq, 0, 0, "How can the same day", 100, "#fff"); xT(s.qq, 0, 125, "be so different?", 100, "#fff");
   s.miniSG = card("SINGAPORE", "HOT ☀️", "#e85d04", "#ffd166", d => { const su = dSun(d, 60); tf(su, "translate(0 -60)"); s.suM = su; }); s.C.appendChild(s.miniSG);
   s.miniNY = card("NEW YORK", "COLD ❄️", "#4361ee", "#a9c6e8", d => { const f = dFlake(d, 80); tf(f, "translate(0 -60)"); }); s.C.appendChild(s.miniNY); s.qC = eQ(s.C, 200, "#fff");
