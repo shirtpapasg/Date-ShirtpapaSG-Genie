@@ -123,7 +123,7 @@
   {
    "id": "kir2",
    "scene": "kiribati",
-   "text": "Singapore gets there six hours later, and New York, nineteen hours later. One of the last is American Samoa: twenty-five hours after Kiritimati!",
+   "text": "Singapore gets there six hours later, and New York, nineteen hours later!",
    "sfx": [
     [
      "ep09_tick",
@@ -134,16 +134,8 @@
      "nineteen"
     ],
     [
-     "ping",
-     "samoa"
-    ],
-    [
-     "ep09_tick",
-     "twenty-five"
-    ],
-    [
      "ding",
-     "kiritimati"
+     "later#2"
     ]
    ]
   },

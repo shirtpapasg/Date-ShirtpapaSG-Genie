@@ -77,7 +77,6 @@ SEG = [
   # ---- SINGAPORE (a soft music bed returns for the world tour)
   {"id": "sg1", "scene": "orchard", "text": "Christmas is a Christian festival that celebrates the birth of Jesus. In Singapore, people of every race and religion enjoy the lights, and Christmas Day is a public holiday.",
    "sfx": [["chime@-6", "christmas"], ["sparkle", "singapore"], ["ep05_kids@-14", "people"], ["ding@-6", "holiday"]]},
-  {"id": "sg2", "scene": "orchard", "text": "Since nineteen eighty-four, Orchard Road has lit up every year!", "sfx": [["lamp_click", "orchard"], ["sparkle", "lit"], ["tada@-6", "year"]]},
   {"id": "momo3", "scene": "orchard", "who": "momo", "text": "How do all those lights work?"},
   # ---- THE CLOSED CIRCUIT (P5), worked out by the buddies
   {"id": "circ1", "scene": "circuit", "text": "Here's one string of lights. What happens if I open the switch?", "sfx": [["power_up@-8", "string"], ["sparkle", "lights"], ["click", "open+0.7"], ["thud@-10", "switch+0.4"]]},
@@ -85,16 +84,13 @@ SEG = [
   {"id": "circ3", "scene": "circuit", "who": "pip", "text": "No, look! They all went out! The switch made a gap, so the current can't flow all the way round.", "sfx": [["ep09_tick", "all"], ["pop", "gap"]]},
   {"id": "circ4", "scene": "circuit", "who": "momo", "text": "Close it again, and they all glow! The current needs a closed circuit!", "sfx": [["click", "close"], ["power_up@-6", "glow"], ["sparkle", "glow+0.2"]]},
   # ---- INDIA (most viewers)
-  {"id": "in1", "scene": "india", "text": "In India, Christmas Day is a holiday too. In Kerala, a bright Christmas star glows in front of many homes. And in Kolkata, Park Street sparkles with lights.",
-   "sfx": [["whoosh", "india"], ["ping", "india+0.4"], ["ping", "kerala"], ["sparkle", "star"], ["ping", "kolkata"], ["sparkle", "sparkles"]]},
+  {"id": "in1", "scene": "india", "text": "In India, Christmas Day is a holiday too. In Kerala, a bright Christmas star glows in front of many homes.",
+   "sfx": [["whoosh", "india"], ["ping", "india+0.4"], ["ping", "kerala"], ["sparkle", "star"], ["sparkle", "homes"]]},
   {"id": "in2", "scene": "india", "text": "In parts of South India, some families decorate a banana or a mango tree!", "sfx": [["pop", "banana"], ["pop", "mango"], ["sparkle", "tree"]]},
   {"id": "basil2", "scene": "mango", "who": "basil", "text": "A mango tree? Now that's my kind of Christmas tree!", "sfx": [["ep08_hop", "tree#2+0.3"]]},
-  # ---- THE USA: Thanksgiving (already past), then New York's cold Christmas
-  {"id": "us1", "scene": "thanks", "text": "In the USA, the holidays start early. Last month, on the fourth Thursday of November, families gave thanks at Thanksgiving: a feast that began as a harvest thank-you.",
-   "sfx": [["whoosh", "usa"], ["ping", "usa+0.4"], ["pop", "fourth"], ["ep03_clink", "feast"], ["ep05_munch@-8", "harvest"]]},
-  {"id": "pip3", "scene": "newYork", "who": "pip", "text": "And then, Christmas in New York! With snow!", "sfx": [["footsteps@-8", 0.2], ["wind@-10", "snow"]]},
-  {"id": "ny1", "scene": "newYork", "text": "New York is cold in December, often close to freezing, and it does snow in winter. But snow on Christmas Day itself is actually rare!",
-   "sfx": [["wind@-8", "cold"], ["ping", "freezing"], ["wind@-10", "snow"], ["ep03_stamp@-4", "rare"]]},
+  # ---- THE USA: New York's cold Christmas (v2: the Thanksgiving beat is cut for length; the USA's Christmas food is on the table below)
+  {"id": "ny1", "scene": "newYork", "text": "In New York, it's often close to freezing in December. But snow on Christmas Day itself is actually rare!",
+   "sfx": [["footsteps@-8", 0.2], ["wind@-8", "new"], ["ping", "freezing"], ["wind@-10", "snow"], ["ep03_stamp@-4", "rare"]]},
   {"id": "pip4", "scene": "newYork", "who": "pip", "text": "Rare?!", "sfx": [["jiggle@-6", 0.0]]},
   # ---- ADAPTATIONS (P6), worked out by the buddies: the fir in a New York home, then the reindeer
   {"id": "fir1", "scene": "fir", "text": "Many families put up a fir tree. Look out of the window. What's different about the trees?", "sfx": [["sparkle", "fir"], ["ep05_bell@-14", "tree"], ["whoosh@-6", "window"]]},
@@ -102,15 +98,13 @@ SEG = [
   {"id": "fir3", "scene": "fir", "who": "pip", "text": "Its leaves are thin like needles, and shiny like wax.", "sfx": [["whoosh", "leaves"], ["sparkle", "shiny"]]},
   {"id": "fir4", "scene": "fir", "text": "In winter, the ground freezes, so the roots can hardly get water. How do waxy needles help?", "sfx": [["ep03_stamp@-8", "freezes"], ["drip@-6", "water"], ["ep09_tick", "how"]]},
   {"id": "fir5", "scene": "fir", "who": "momo", "text": "It's like a raincoat! The wax keeps the water in, so the tree doesn't dry out!", "sfx": [["sparkle", "raincoat"], ["drip@-6", "water"]]},
-  {"id": "fir6", "scene": "fir", "who": "basil", "text": "And look at its cone shape. Heavy snow just slides off!", "sfx": [["whoosh", "cone"], ["ep03_slide", "slides"], ["thud@-8", "off"]]},
-  {"id": "rein1", "scene": "reindeer", "text": "Reindeer, from the Santa story many children love, are real animals of the far north. Look closely at one hair.",
+  {"id": "rein1", "scene": "reindeer", "text": "Reindeer, from the Santa story, are real animals of the far north. Look closely at one hair.",
    "sfx": [["sparkle", "story"], ["wind@-10", "north"], ["whoosh", "closely"]]},
   {"id": "rein2", "scene": "reindeer", "who": "momo", "text": "It's hollow, and full of air! Like a puffy winter jacket!", "sfx": [["pop", "hollow"], ["bubble", "air"]]},
   {"id": "rein3", "scene": "reindeer", "who": "pip", "text": "The trapped air keeps the warmth in!", "sfx": [["sparkle", "warmth"]]},
   {"id": "rein4", "scene": "reindeer", "who": "basil", "text": "And those wide hooves spread out like snowshoes, so they don't sink in the snow!", "sfx": [["footsteps@-6", "hooves"], ["pop", "snowshoes"]]},
   {"id": "rein5", "scene": "reindeer", "text": "These are called structural adaptations.", "hold": 0.3, "sfx": [["ep03_stamp", "structural"]]},
   # ---- AUSTRALIA, then the Christmas table (real Christmas food of the four countries shown)
-  {"id": "basil3", "scene": "sydney", "who": "basil", "text": "And in Sydney, Christmas is in summer. Beach time!", "sfx": [["sea_wash@-6", 0.0], ["ep07_birds@-10", 0.3], ["splash@-6", "beach+0.4"]]},
   {"id": "feast1", "scene": "feast", "text": "And what's on the Christmas table? Each country has its own favourites.", "sfx": [["ep03_clink", "table"], ["sparkle", "favourites"]]},
   {"id": "feast2", "scene": "feast", "who": "momo", "text": "In Singapore, a log cake and roast turkey! And in Kerala, in India, a rich plum cake!", "sfx": [["pop", "log"], ["pop", "turkey"], ["pop", "plum"]]},
   {"id": "feast3", "scene": "feast", "who": "pip", "text": "In the USA: roast ham or turkey, and gingerbread cookies!", "sfx": [["pop", "ham"], ["pop", "gingerbread"]]},
@@ -123,8 +117,8 @@ SEG = [
   {"id": "spin4", "scene": "spin", "who": "basil", "text": "So day and night come from the Earth spinning! One whole spin takes twenty-four hours.", "sfx": [["sparkle", "day"], ["ep09_tick", "twenty-four"]]},
   {"id": "kir1", "scene": "kiribati", "text": "The first place to reach Christmas Day is Kiritimati, in Kiribati. Its name means Christmas!",
    "sfx": [["ping", "kiritimati"], ["sea_wash@-10", "kiribati"], ["tada@-4", "means"]]},
-  {"id": "kir2", "scene": "kiribati", "text": "Singapore gets there six hours later, and New York, nineteen hours later. One of the last is American Samoa: twenty-five hours after Kiritimati!", "hold": 0.3,
-   "sfx": [["ep09_tick", "six"], ["ep09_tick", "nineteen"], ["ping", "samoa"], ["ep09_tick", "twenty-five"], ["ding", "kiritimati"]]},
+  {"id": "kir2", "scene": "kiribati", "text": "Singapore gets there six hours later, and New York, nineteen hours later!", "hold": 0.3,
+   "sfx": [["ep09_tick", "six"], ["ep09_tick", "nineteen"], ["ding", "later#2"]]},
   # ---- THE TURN: who was right? (the buddies say both ideas)
   {"id": "momo4", "scene": "turn", "who": "momo", "text": "So who was right about Christmas?", "sfx": [["ep09_tick", "right"]]},
   {"id": "turn", "scene": "turn", "text": "You all were!", "sfx": [["tada", "all"]]},
@@ -147,7 +141,7 @@ SEG = [
   {"id": "sub", "scene": "subx", "text": "Grown-ups, if you liked this, click like and subscribe for more science from your world!"},
 ]
 # music: none in the journey; a soft wonder bed for the world tour (Singapore to Sydney), a soft bed under the turn and the close
-BEDS = [["pad_wonder", "sg1", "us1", -16], ["pad_wonder", "basil3", "feast4", -16], ["pad_wonder", "turn", "close", -14]]
+BEDS = [["pad_wonder", "sg1", "basil2", -16], ["pad_wonder", "feast1", "feast4", -16], ["pad_wonder", "turn", "close", -14]]
 
 spec = {"episode": "SAU EP25", "title": "Why is Christmas hot in Singapore but cold in New York?",
         "tag": "🌏 TheOneApp, Explored · EP 25 · Christmas around the world",
@@ -156,7 +150,7 @@ spec = {"episode": "SAU EP25", "title": "Why is Christmas hot in Singapore but c
         "close": {"rows": [["🌍", "The tilt: winter or summer", "tilted", 0, "#3a86ff"], ["🔄", "The spin: who's first", "spin", 0, "#7b2cbf"], ["☀️", "Near the equator: warm all year", "equator", 0, "#e85d04"]]},
         "kws": [["j7e", "tilt", "TILT", "#3a86ff"], ["j9a", "around", "ORBIT", "#06a77d"], ["circ4", "closed", "CLOSED CIRCUIT", "#2d6a4f"],
                 ["rein5", "structural", "STRUCTURAL ADAPTATION", "#7b2cbf"], ["spin4", "spinning", "ROTATION", "#e85d04"]],
-        "beds": BEDS, "segments": SEG, "outro": 4.2}
+        "beds": BEDS, "segments": SEG, "outro": 4.2, "gaps": [0.45, 0.6]}   # v2: tighter gaps (the Socratic lines run longer)
 
 # ---- checks: the teacher's rules the kit can test
 ids = [s["id"] for s in SEG]

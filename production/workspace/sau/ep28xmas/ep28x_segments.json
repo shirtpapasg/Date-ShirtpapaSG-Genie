@@ -89,12 +89,12 @@
   [
    "pad_wonder",
    "sg1",
-   "us1",
+   "basil2",
    -16
   ],
   [
    "pad_wonder",
-   "basil3",
+   "feast1",
    "feast4",
    -16
   ],
@@ -602,25 +602,6 @@
    ]
   },
   {
-   "id": "sg2",
-   "scene": "orchard",
-   "text": "Since nineteen eighty-four, Orchard Road has lit up every year!",
-   "sfx": [
-    [
-     "lamp_click",
-     "orchard"
-    ],
-    [
-     "sparkle",
-     "lit"
-    ],
-    [
-     "tada@-6",
-     "year"
-    ]
-   ]
-  },
-  {
    "id": "momo3",
    "scene": "orchard",
    "who": "momo",
@@ -700,7 +681,7 @@
   {
    "id": "in1",
    "scene": "india",
-   "text": "In India, Christmas Day is a holiday too. In Kerala, a bright Christmas star glows in front of many homes. And in Kolkata, Park Street sparkles with lights.",
+   "text": "In India, Christmas Day is a holiday too. In Kerala, a bright Christmas star glows in front of many homes.",
    "sfx": [
     [
      "whoosh",
@@ -719,12 +700,8 @@
      "star"
     ],
     [
-     "ping",
-     "kolkata"
-    ],
-    [
      "sparkle",
-     "sparkles"
+     "homes"
     ]
    ]
   },
@@ -760,56 +737,17 @@
    ]
   },
   {
-   "id": "us1",
-   "scene": "thanks",
-   "text": "In the USA, the holidays start early. Last month, on the fourth Thursday of November, families gave thanks at Thanksgiving: a feast that began as a harvest thank-you.",
-   "sfx": [
-    [
-     "whoosh",
-     "usa"
-    ],
-    [
-     "ping",
-     "usa+0.4"
-    ],
-    [
-     "pop",
-     "fourth"
-    ],
-    [
-     "ep03_clink",
-     "feast"
-    ],
-    [
-     "ep05_munch@-8",
-     "harvest"
-    ]
-   ]
-  },
-  {
-   "id": "pip3",
+   "id": "ny1",
    "scene": "newYork",
-   "who": "pip",
-   "text": "And then, Christmas in New York! With snow!",
+   "text": "In New York, it's often close to freezing in December. But snow on Christmas Day itself is actually rare!",
    "sfx": [
     [
      "footsteps@-8",
      0.2
     ],
     [
-     "wind@-10",
-     "snow"
-    ]
-   ]
-  },
-  {
-   "id": "ny1",
-   "scene": "newYork",
-   "text": "New York is cold in December, often close to freezing, and it does snow in winter. But snow on Christmas Day itself is actually rare!",
-   "sfx": [
-    [
      "wind@-8",
-     "cold"
+     "new"
     ],
     [
      "ping",
@@ -924,29 +862,9 @@
    ]
   },
   {
-   "id": "fir6",
-   "scene": "fir",
-   "who": "basil",
-   "text": "And look at its cone shape. Heavy snow just slides off!",
-   "sfx": [
-    [
-     "whoosh",
-     "cone"
-    ],
-    [
-     "ep03_slide",
-     "slides"
-    ],
-    [
-     "thud@-8",
-     "off"
-    ]
-   ]
-  },
-  {
    "id": "rein1",
    "scene": "reindeer",
-   "text": "Reindeer, from the Santa story many children love, are real animals of the far north. Look closely at one hair.",
+   "text": "Reindeer, from the Santa story, are real animals of the far north. Look closely at one hair.",
    "sfx": [
     [
      "sparkle",
@@ -1015,26 +933,6 @@
     [
      "ep03_stamp",
      "structural"
-    ]
-   ]
-  },
-  {
-   "id": "basil3",
-   "scene": "sydney",
-   "who": "basil",
-   "text": "And in Sydney, Christmas is in summer. Beach time!",
-   "sfx": [
-    [
-     "sea_wash@-6",
-     0.0
-    ],
-    [
-     "ep07_birds@-10",
-     0.3
-    ],
-    [
-     "splash@-6",
-     "beach+0.4"
     ]
    ]
   },
@@ -1230,7 +1128,7 @@
   {
    "id": "kir2",
    "scene": "kiribati",
-   "text": "Singapore gets there six hours later, and New York, nineteen hours later. One of the last is American Samoa: twenty-five hours after Kiritimati!",
+   "text": "Singapore gets there six hours later, and New York, nineteen hours later!",
    "hold": 0.3,
    "sfx": [
     [
@@ -1242,16 +1140,8 @@
      "nineteen"
     ],
     [
-     "ping",
-     "samoa"
-    ],
-    [
-     "ep09_tick",
-     "twenty-five"
-    ],
-    [
      "ding",
-     "kiritimati"
+     "later#2"
     ]
    ]
   },
@@ -1448,5 +1338,9 @@
    "text": "Grown-ups, if you liked this, click like and subscribe for more science from your world!"
   }
  ],
- "outro": 4.2
+ "outro": 4.2,
+ "gaps": [
+  0.45,
+  0.6
+ ]
 }

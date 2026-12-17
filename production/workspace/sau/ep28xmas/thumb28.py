@@ -1,6 +1,6 @@
-"""ep28xmas/thumb28.py: EP28's three thumbnails, each from a strong frame of that video's own page (header, captions and key words removed).
-Episode (script section 5): a split image. Left, cold New York (Pip in the snow, a blue tint); right, hot Singapore (Basil in the sun,
-an orange tint). "COLD" and "HOT", place pills, the series pill, and the hook "Same day?!" with a yellow border across the seam. 1920x1080 -> 1280x720 JPG.
+"""ep28xmas/thumb28.py: EP25's three thumbnails (folder and file ids stay ep28x*), each from a strong frame of that video's own page (header, captions and key words removed).
+Episode: a split image from the cold open. Left, cold New York (Pip in the snow by a snowy fir, a blue tint); right, hot Singapore
+(Basil on the beach under the Sun, an orange tint). "COLD" and "HOT", place pills, the series pill, and the hook "Same day?!" with a yellow border across the seam. 1920x1080 -> 1280x720 JPG.
 Shorts (as ep19/thumb_shorts19.py): the scene alone, the pill, a two-tone title and one hook line, words clear of faces. 1080x1920 -> 720x1280 JPG.
 Big files live in /dev/shm/ep28xmas/thumbs.
     python3 ep28xmas/thumb28.py              (from workspace/sau) -> ep28xmas/thumb_ep28x.jpg, ep28xmas/thumb_short1.jpg, ep28xmas/thumb_short2.jpg
@@ -9,10 +9,10 @@ import json, os, subprocess, glob, sys
 H = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(H); E = 'ep28xmas'; T = '/dev/shm/ep28xmas/thumbs'; os.makedirs(T, exist_ok=True)
 env = dict(os.environ, NODE_PATH=subprocess.run(['npm', 'root', '-g'], capture_output=True, text=True).stdout.strip(), TMPDIR='/dev/shm/ep28xmas/tmp')
 os.makedirs('/dev/shm/ep28xmas/tmp', exist_ok=True)
-LIBS = f'common.js,geo_map.js,{E}/geo28.js,{E}/kid28.js,{E}/spr28.js,{E}/mouth28.js,{E}/lib28.js,{E}/kit28.js,{E}/draw28.js,{E}/scenes.js,{E}/scenes2.js,{E}/pov.js'
-C = {'ep28x': dict(at=[194.2, 8], W=1920, Hh=1080),
-     'short1': dict(at=26, tf='translate(540 1150) scale(1.15) translate(-540 -955)', W=1080, Hh=1920, white=['HOT IN SINGAPORE,', 'COLD IN NEW YORK?'], yellow='SAME SUN!', size=[92, 92, 124], banner="It's the tilt! 🌍", bs=80),
-     'short2': dict(at=13, tf='translate(500 1130) scale(1.08) translate(-540 -1030)', W=1080, Hh=1920, white=['WHO GETS', 'CHRISTMAS DAY'], yellow='FIRST?', size=[110, 110, 150], banner='Its name means Christmas!', bs=64)}
+LIBS = f'common.js,geo_map.js,{E}/geo28.js,{E}/kid28.js,{E}/spr28.js,{E}/mouth28.js,{E}/lib28.js,buddy_motion.js,{E}/kit28.js,{E}/draw28.js,kit_fixes.js,{E}/scenes.js,{E}/scenes2.js,{E}/pov.js,{E}/mx25.js,{E}/tour25.js'   # as build.sh
+C = {'ep28x': dict(at=[5.4, 6.0], W=1920, Hh=1080),
+     'short1': dict(at=36.0, tf='translate(540 1150) scale(1.15) translate(-540 -955)', W=1080, Hh=1920, white=['HOT IN SINGAPORE,', 'COLD IN NEW YORK?'], yellow='SAME SUN!', size=[92, 92, 124], banner='Spot the tilt! 🌍', bs=80),
+     'short2': dict(at=17.5, tf='translate(520 1125) scale(1.0) translate(-540 -1030)', W=1080, Hh=1920, white=['WHO GETS', 'CHRISTMAS DAY'], yellow='FIRST?', size=[110, 110, 150], banner='An island wins! 🏝️', bs=72)}
 fonts = os.path.relpath(f'{H}/fonts/node_modules/@fontsource/fredoka/files', T)
 HEAD = '''<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{{font-family:Fredoka;font-weight:700;src:url({f}/fredoka-latin-700-normal.woff2)}}
@@ -42,22 +42,24 @@ if sys.argv[1:2] == ['probe']:
     n = sys.argv[2]; print(still(n, C[n], [float(x) for x in sys.argv[3:]], f'{n}_probe')); sys.exit()
 for name, c in C.items():
     import random; random.seed(21)
-    SNOW = ''.join(f'<circle cx="{random.uniform(20, 990):.0f}" cy="{random.uniform(380, 1060):.0f}" r="{random.uniform(5, 12):.0f}" fill="#fff" opacity=".9"/>' for _ in range(70))
-    SNOW += ''.join(f'<text x="{x}" y="{y}" font-size="{f}" fill="#fff" text-anchor="middle">❄</text>' for x, y, f in [(90, 470, 70), (820, 450, 64), (700, 980, 56), (60, 860, 50)])
+    pts = [(random.uniform(20, 940), random.uniform(380, 1060), random.uniform(5, 12)) for _ in range(80)]
+    SNOW = ''.join(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r:.0f}" fill="#fff" opacity=".9"/>' for x, y, r in pts if not (x < 430 and y > 590))   # none on Pip
+    SNOW += ''.join(f'<text x="{x}" y="{y}" font-size="{f}" fill="#fff" text-anchor="middle">❄</text>' for x, y, f in [(90, 480, 70), (470, 540, 60), (740, 1010, 56), (900, 330, 48)])
     if name == 'ep28x':   # the episode: a split, cold New York (Pip in the snow) | hot Singapore (Basil in the sun); "Same day?!" across the seam
-        br, bl = [os.path.basename(x) for x in still(name, c, c['at'], f'{name}_bg')]   # sorted by time: 0008 (Basil, hot), 0193 (Pip, cold)
-        body = ('<g clip-path="url(#L)"><g transform="translate(-170 -40) scale(1.05)"><image href="%s" x="0" y="0" width="1920" height="1080"/></g><rect width="1010" height="1080" fill="url(#ice)"/>SNOWTOKEN</g>'
-                '<g clip-path="url(#R)"><rect x="900" width="1020" height="1080" fill="#79d3f2"/><g transform="translate(860 304) scale(.72)"><image href="%s" x="0" y="0" width="1920" height="1080"/></g>'
+        bl, br = [os.path.basename(x) for x in still(name, c, c['at'], f'{name}_bg')]   # sorted by time: 5.4 s (Pip in the snow, cold), 6.0 s (Basil on the beach, hot)
+        body = ('<g clip-path="url(#L)"><rect width="1010" height="1080" fill="#bad2ed"/><g transform="translate(-290 270) scale(.75)"><image href="%s" x="0" y="0" width="1920" height="1080"/><rect y="1071" width="1920" height="9" fill="#fff"/></g>'
+                '<rect width="1010" height="1080" fill="url(#ice)"/>SNOWTOKEN</g>'
+                '<g clip-path="url(#R)"><rect x="900" width="1020" height="1080" fill="#6bcff3"/><g transform="translate(650 240) scale(.78)"><image href="%s" x="0" y="0" width="1920" height="1080"/><rect y="1071" width="1920" height="9" fill="#e9c98f"/></g>'
                 '<rect x="900" width="1020" height="1080" fill="url(#warm)"/></g>'
                 '<path d="M1010 0 L910 1080" stroke="#fff" stroke-width="16"/><path d="M1010 0 L910 1080" stroke="#1b1b3a" stroke-width="5"/>'
                 '<rect width="1920" height="260" fill="url(#top)"/>'
-                '<text x="430" y="250" text-anchor="middle" font-size="210" font-weight="700" class="out" stroke-width="34" fill="#caf0f8">COLD</text>'
-                '<text x="1460" y="250" text-anchor="middle" font-size="210" font-weight="700" class="out" stroke-width="34" fill="#ffd60a">HOT</text>'
-                '<rect x="195" y="290" width="470" height="80" rx="40" fill="#4361ee" stroke="#fff" stroke-width="5"/><text x="430" y="345" text-anchor="middle" font-size="44" font-weight="700" fill="#fff">NEW YORK</text>'
-                '<rect x="1225" y="290" width="470" height="80" rx="40" fill="#e85d04" stroke="#fff" stroke-width="5"/><text x="1460" y="345" text-anchor="middle" font-size="44" font-weight="700" fill="#fff">SINGAPORE</text>'
-                '<rect x="700" y="36" width="520" height="80" rx="40" fill="#1b1b3a" stroke="#fff" stroke-width="5"/>'
-                '<text x="960" y="92" text-anchor="middle" font-size="46" font-weight="700" fill="#fff">TheOneApp <tspan fill="#ffd60a">Explored</tspan></text>'
-                % (bl, br) + banner(880, 690, 'Same day?!', 92, 3)).replace('SNOWTOKEN', SNOW)
+                '<text x="400" y="240" text-anchor="middle" font-size="196" font-weight="700" class="out" stroke-width="32" fill="#caf0f8">COLD</text>'
+                '<text x="1400" y="240" text-anchor="middle" font-size="196" font-weight="700" class="out" stroke-width="32" fill="#ffd60a">HOT</text>'
+                '<rect x="165" y="272" width="470" height="80" rx="40" fill="#4361ee" stroke="#fff" stroke-width="5"/><text x="400" y="327" text-anchor="middle" font-size="44" font-weight="700" fill="#fff">NEW YORK</text>'
+                '<rect x="1165" y="272" width="470" height="80" rx="40" fill="#e85d04" stroke="#fff" stroke-width="5"/><text x="1400" y="327" text-anchor="middle" font-size="44" font-weight="700" fill="#fff">SINGAPORE</text>'
+                '<rect x="600" y="30" width="720" height="80" rx="40" fill="#1b1b3a" stroke="#fff" stroke-width="5"/>'
+                '<text x="960" y="86" text-anchor="middle" font-size="46" font-weight="700" fill="#fff">TheOneApp <tspan fill="#ffd60a">Explored</tspan> · EP25</text>'
+                % (bl, br) + banner(935, 212, 'Same day?!', 80, 3)).replace('SNOWTOKEN', SNOW)
         W, Hh, out, sc = 1920, 1080, f'{E}/thumb_ep28x.jpg', 'scale=1280:720'
         open(f'{T}/{name}_thumb.html', 'w').write(HEAD.format(f=fonts, W=W, H=Hh) + body + '</svg></body></html>')
         subprocess.run(['node', 'shot.js', f'{T}/{name}_thumb.html', f'{T}/{name}_thumb.png', str(W), str(Hh)], check=True, env=env, capture_output=True)
@@ -73,8 +75,8 @@ for name, c in C.items():
             ttl += f'<text x="540" y="{y:.0f}" text-anchor="middle" font-size="{fs}" font-weight="700" class="out" stroke-width="{fs * .2:.0f}" fill="{"#ffd60a" if i == len(lines) - 1 else "#fff"}">{ln}</text>'
         body = (f'<g transform="{c.get("tf", "")}"><image href="{bg}" x="0" y="0" width="1080" height="1920"/></g>'
                 f'<rect width="1080" height="{y + 120:.0f}" fill="url(#top)"/><rect y="1520" width="1080" height="400" fill="url(#bot)"/>'
-                '<rect x="250" y="60" width="580" height="96" rx="48" fill="#1b1b3a" stroke="#fff" stroke-width="5"/>'
-                '<text x="540" y="125" text-anchor="middle" font-size="54" font-weight="700" fill="#fff">TheOneApp <tspan fill="#ffd60a">Explored</tspan></text>'
+                '<rect x="140" y="60" width="800" height="96" rx="48" fill="#1b1b3a" stroke="#fff" stroke-width="5"/>'
+                '<text x="540" y="125" text-anchor="middle" font-size="54" font-weight="700" fill="#fff">TheOneApp <tspan fill="#ffd60a">Explored</tspan> · EP25</text>'
                 + ttl + banner(540, 1780, c['banner'], c['bs']))
         W, Hh, out, sc = 1080, 1920, f'{E}/thumb_{name}.jpg', 'scale=720:1280'
     open(f'{T}/{name}_thumb.html', 'w').write(HEAD.format(f=fonts, W=W, H=Hh) + body + '</svg></body></html>')

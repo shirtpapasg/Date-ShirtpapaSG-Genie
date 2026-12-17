@@ -11,133 +11,141 @@ Singapore,
 but cold in New York?
 
 4
-00:00:07,136 --> 00:00:08,836
-First stop: Singapore,
+00:00:06,986 --> 00:00:07,866
+Whee!
 
 5
-00:00:08,836 --> 00:00:10,496
-near the equator.
+00:00:07,866 --> 00:00:08,936
+We're coming down almost
 
 6
-00:00:10,676 --> 00:00:11,806
-You come down from high
+00:00:08,936 --> 00:00:09,988
+straight!
 
 7
-00:00:11,806 --> 00:00:13,236
-in the sky.
+00:00:09,988 --> 00:00:10,608
+It's small,
 
 8
-00:00:13,406 --> 00:00:14,506
-All your light lands on
+00:00:10,608 --> 00:00:12,088
+and really bright!
 
 9
-00:00:14,506 --> 00:00:16,296
-one small spot.
+00:00:12,088 --> 00:00:13,488
+All our light is squeezed
 
 10
-00:00:16,466 --> 00:00:17,796
-Warm!
+00:00:13,488 --> 00:00:15,418
+onto one little spot.
 
 11
-00:00:20,036 --> 00:00:20,356
-Now,
+00:00:17,510 --> 00:00:18,290
+Whoa!
 
 12
-00:00:20,356 --> 00:00:21,696
-New York.
+00:00:18,290 --> 00:00:19,820
+We're coming in sideways!
 
 13
-00:00:21,916 --> 00:00:22,676
-Here you come in at
+00:00:19,820 --> 00:00:20,860
+Our light is all stretched
 
 14
-00:00:22,676 --> 00:00:24,266
-a low slant.
+00:00:20,860 --> 00:00:21,719
+out!
 
 15
-00:00:24,416 --> 00:00:25,806
-The same light spreads over
+00:00:21,719 --> 00:00:22,709
+So the same light,
 
 16
-00:00:25,806 --> 00:00:28,156
-about twice as much ground.
+00:00:22,709 --> 00:00:23,919
+spread over about twice as
 
 17
-00:00:28,316 --> 00:00:28,926
-Weaker,
+00:00:23,919 --> 00:00:24,909
+much ground,
 
 18
-00:00:28,926 --> 00:00:30,456
-so colder!
+00:00:24,909 --> 00:00:26,629
+warms each bit less.
 
 19
-00:00:32,245 --> 00:00:33,755
-Last stop: Sydney,
+00:00:26,629 --> 00:00:27,749
+That's why New York is
 
 20
-00:00:33,755 --> 00:00:35,295
-in Australia.
+00:00:27,749 --> 00:00:29,119
+colder!
 
 21
-00:00:35,515 --> 00:00:37,525
-High in the sky again.
+00:00:31,014 --> 00:00:31,624
+It's leaning!
 
 22
-00:00:37,695 --> 00:00:39,144
-It's summer there!
+00:00:31,624 --> 00:00:33,594
+The Earth isn't standing up
 
 23
-00:00:39,144 --> 00:00:40,184
-Why?
+00:00:33,594 --> 00:00:34,664
+straight!
 
 24
-00:00:40,184 --> 00:00:41,914
-The Earth is tilted.
+00:00:34,664 --> 00:00:35,534
+And the top half,
 
 25
-00:00:41,914 --> 00:00:42,614
-In December,
+00:00:35,534 --> 00:00:36,474
+where New York is,
 
 26
-00:00:42,614 --> 00:00:43,924
-the northern half leans away
+00:00:36,474 --> 00:00:38,355
+leans away from the Sun.
 
 27
-00:00:43,924 --> 00:00:45,714
-from the Sun: winter in
+00:00:38,355 --> 00:00:39,395
+So the light reaches New
 
 28
-00:00:45,714 --> 00:00:46,834
-New York.
+00:00:39,395 --> 00:00:40,995
+York at a low slant.
 
 29
-00:00:46,834 --> 00:00:48,254
-The southern half leans towards
+00:00:40,995 --> 00:00:41,645
+But Sydney,
 
 30
-00:00:48,254 --> 00:00:50,371
-it: summer in Sydney.
+00:00:41,645 --> 00:00:42,365
+down south,
 
 31
-00:00:50,371 --> 00:00:51,621
-Watch the full episode on
+00:00:42,365 --> 00:00:43,895
+leans towards the Sun.
 
 32
-00:00:51,621 --> 00:00:52,341
-TheOneApp,
+00:00:43,895 --> 00:00:45,465
+It's summer there!
 
 33
-00:00:52,341 --> 00:00:53,771
-Explored.
+00:00:45,465 --> 00:00:46,715
+Watch the full episode on
 
 34
-00:00:54,081 --> 00:00:55,831
-Now you know!
+00:00:46,715 --> 00:00:47,435
+TheOneApp,
 
 35
-00:00:55,881 --> 00:00:56,521
-Grown-ups,
+00:00:47,435 --> 00:00:48,865
+Explored.
 
 36
-00:00:56,521 --> 00:00:58,501
+00:00:49,176 --> 00:00:50,925
+Now you know!
+
+37
+00:00:50,975 --> 00:00:51,615
+Grown-ups,
+
+38
+00:00:51,615 --> 00:00:53,595
 click like and subscribe!

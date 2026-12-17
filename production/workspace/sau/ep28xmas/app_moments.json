@@ -1,77 +1,81 @@
 {
- "len": "5:36",
+ "len": "7:40",
  "moments": [
   {
    "at": "0:00",
    "what": "Three Christmases"
   },
   {
-   "at": "0:23",
-   "what": "Last time's open question"
+   "at": "0:22",
+   "what": "Last time's question: two ideas"
   },
   {
-   "at": "0:55",
+   "at": "0:58",
    "what": "Be a beam of sunlight"
   },
   {
-   "at": "1:08",
+   "at": "1:24",
    "what": "Straight down on Singapore"
   },
   {
-   "at": "1:21",
+   "at": "1:41",
    "what": "A low slant over New York"
   },
   {
-   "at": "1:31",
-   "what": "Summer in Sydney"
-  },
-  {
-   "at": "1:44",
+   "at": "2:08",
    "what": "The tilted Earth"
   },
   {
-   "at": "2:07",
+   "at": "2:33",
+   "what": "Around the Sun: the seasons swap"
+  },
+  {
+   "at": "3:15",
+   "what": "Warm all year near the equator"
+  },
+  {
+   "at": "3:46",
    "what": "Orchard Road's lights"
   },
   {
-   "at": "2:25",
-   "what": "A closed circuit lights the LEDs"
+   "at": "4:00",
+   "what": "A closed circuit lights the string"
   },
   {
-   "at": "2:35",
+   "at": "4:18",
    "what": "Christmas in India"
   },
   {
-   "at": "2:54",
-   "what": "Thanksgiving and Pongal"
+   "at": "4:42",
+   "what": "The fir keeps its needles"
   },
   {
-   "at": "3:11",
-   "what": "A white Christmas is rare"
-  },
-  {
-   "at": "3:24",
-   "what": "The fir's adaptations"
-  },
-  {
-   "at": "3:35",
+   "at": "5:07",
    "what": "The reindeer's adaptations"
   },
   {
-   "at": "3:53",
+   "at": "5:27",
+   "what": "Christmas food around the world"
+  },
+  {
+   "at": "5:47",
    "what": "The spinning Earth"
   },
   {
-   "at": "4:03",
+   "at": "6:08",
    "what": "Kiritimati comes first"
   },
   {
-   "at": "4:29",
-   "what": "The textbook link"
+   "at": "6:30",
+   "what": "The textbook links"
   },
   {
-   "at": "4:48",
+   "at": "6:48",
    "what": "Try this"
+  },
+  {
+   "at": "6:59",
+   "what": "Think about it"
   }
  ]
 }

@@ -29,7 +29,7 @@ function oRoad(p, o = {}) { const g = el("g", {}, p); dB(g, NIGHT1, "#3c096c");
     [g19Person, {col: "#4361ee", skin: "#e0ac69"}], [g19Person, {col: "#f72585", skin: "#ffdbac", hairCol: "#6f4e37"}], [g19Person, {col: "#06d6a0", skin: "#8d5524", h: 240}]];
   g.ppl = P.map(([f, op2], i) => { const q = f(g, Object.assign({h: 290}, op2)); q.x0 = -100 + i * 330; q.v = (i % 2 ? -1 : 1) * (36 + 8 * i); return q; }); g19Lanes(g.ppl, {y0: 820, gap: 14});   /* FIX: each walker on its own lane */
   g.run = (t, k = 1) => { g.L.concat(g.tL).forEach((l, i) => { l.glow(k); if (k > .99) l.run(t + i); });
-    g.ppl.forEach((q, i) => { const x = ((q.x0 + q.v * t) % 2100 + 2100) % 2100 - 200; q.go(x, q.laneY, {dir: Math.sign(q.v)}); }); };   /* FIX: faces its way, steps tied to the distance walked (no sliding feet) */
+    g.ppl.forEach((q, i) => { const x = ((q.x0 + q.v * (t + (g.dt || 0))) % 2100 + 2100) % 2100 - 200; q.go(x, q.laneY, {dir: Math.sign(q.v)}); }); };   /* FIX: faces its way, steps tied to the distance walked (no sliding feet) */
   return g; }
 // a battery pack (two cells side by side) at (0, 0); and a switch (g.set(k): 0 closed .. 1 open)
 /* FIX 12 Dec 2026 (teacher): the two cells are now IN SERIES, stacked along the wire: the top cell's + (its nub) meets the wire at the top
@@ -435,7 +435,7 @@ S.close = (() => { const s = scene("close", "#2b3a67", "#1c2541"), st = xWhole(s
 /* Shorts: "Watch the full episode": the real globe turning, the three buddies, the episode card */
 S.watchS = (() => { const s = scene("watchS", "#240046", "#7b2cbf"), st = xWhole(s);
   dB(st, "#240046", "#7b2cbf"); s.rays = el("g", {opacity: .14}, st); for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8; el("path", {d: `M0 0 L${1900 * Math.cos(a)} ${1900 * Math.sin(a)} L${1900 * Math.cos(a + .14)} ${1900 * Math.sin(a + .14)} Z`, fill: "#fff"}, s.rays); }
-  s.gl = g19Globe(st, 250); s.lt = dLights(st, [[300, 120], [560, 180], [810, 140], [1060, 180], [1320, 120]], 14, {r: 13}); s.bd = ["pip", "momo", "basil"].map(w => xBud(st, w)); s.c = chip(st, "▶ TheOneApp, Explored · EP 28", "#f72585", {fs: 52});
+  s.gl = g19Globe(st, 250); s.lt = dLights(st, [[300, 120], [560, 180], [810, 140], [1060, 180], [1320, 120]], 14, {r: 13}); s.bd = ["pip", "momo", "basil"].map(w => xBud(st, w)); s.c = chip(st, "▶ TheOneApp, Explored · EP 25", "#f72585", {fs: 52});
   s.run = t => { const t0 = SC.watchS.t0; tf(s.rays, `translate(810 360) rotate(${t * 8})`); s.gl.view(103.8 - (t - t0) * 30, 15); tf(s.gl, `translate(810 380) scale(${Math.max(0, pop(t, t0 - .1))})`); s.lt.run(t);
     s.bd.forEach((b, i) => xShow(b, 470 + i * 340, 900, 330, ["pointing", "cheer", "waving"][i], t, {flip: i === 2})); popAt(s.c, 810, 990, t, t0 + .2); };
   return s; })();
