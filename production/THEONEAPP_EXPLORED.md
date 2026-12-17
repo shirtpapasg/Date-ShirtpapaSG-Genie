@@ -246,3 +246,11 @@ that say the word are fixed without a re-render:
    (it deletes). Old videos are never deleted or made private or unlisted. A Short goes only in TheOneApp Shorts.
 
 Add an episode to `NEWS` in TheOneApp's videos.js only after it has gone public (a link makes the TheOneApp, Explored ticket appear). The daily check prepares that pull request.
+
+## Rule 17 Dec 2026 (teacher): Socratic micro-journeys, wow visuals
+- Micro-journeys are much longer (about 3 min). Every science concept is self-realised by the buddies through 2-3 way exchanges
+  (a guess, a wrong idea tested against something they see, the idea said by a buddy). Heart only asks, points and names.
+  Episodes may run 1-2 min longer if it serves the purpose.
+- Micro-world look: 3-4 depth layers, light through drops, reflections, god-rays, caustics, vapour as dancing dots, slow motion on
+  big moments, buddies travelling beside you in their own drops. Sound: layered beds per place, whooshes, plinks, splats, an "aha"
+  sparkle chime; no music inside the journey. Pilot: sau/ep21m/SCRIPT_v2_socratic.md.
