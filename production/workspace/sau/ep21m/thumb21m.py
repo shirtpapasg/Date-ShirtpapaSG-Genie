@@ -10,8 +10,9 @@ import json, os, subprocess, glob, sys
 H = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(H); E = 'ep21m'; T = '/dev/shm/ep21m/thumbs'; os.makedirs(T, exist_ok=True)
 env = dict(os.environ, NODE_PATH=subprocess.run(['npm', 'root', '-g'], capture_output=True, text=True).stdout.strip(), TMPDIR='/dev/shm/ep21m/tmp')
 os.makedirs('/dev/shm/ep21m/tmp', exist_ok=True)
-LIBS = f'common.js,geo_map.js,{E}/geo21m.js,{E}/kid21m.js,{E}/spr21m.js,{E}/mouth21m.js,{E}/lib21m.js,{E}/kit21m.js,{E}/scenes.js,{E}/scenes2.js,{E}/pov.js,{E}/thumb_hide21m.js'
-C = {'ep21m': dict(at=195.3, W=1920, Hh=1080, tf='translate(-250 -60) scale(1.2)'),
+LIBS = f'common.js,geo_map.js,{E}/geo21m.js,{E}/kid21m.js,{E}/spr21m.js,{E}/mouth21m.js,{E}/lib21m.js,buddy_motion.js,{E}/kit21m.js,kit_fixes.js,{E}/scenes.js,{E}/scenes2.js,{E}/pov.js,{E}/mw21m.js,{E}/thumb_hide21m.js'   # 17 Dec: the same libraries as build.sh
+REC = next(x['t0'] for x in json.load(open(f'{E}/{E}_tl.json'))['scenes'] if x['scene'] == 'record')   # 17 Dec: the record frame follows the timeline
+C = {'ep21m': dict(at=REC + 13.36, W=1920, Hh=1080, tf='translate(-250 -60) scale(1.2)'),
      'short1': dict(at=22.6, tf='translate(540 1100) scale(1.04) translate(-540 -1080)', W=1080, Hh=1920, white=['SEA WATER TO', 'SINGAPORE'], yellow='RAIN?!', size=[104, 112, 130], banner='Ride a monsoon surge! 💨', bs=72),
      'short2': dict(at=25.2, tf='translate(540 1150) scale(1.18) translate(-540 -1080)', W=1080, Hh=1920, white=['24 CM OF RAIN', 'IN ONE'], yellow='DAY?!', size=[104, 112, 140], banner='Why flash floods happen', bs=72)}
 fonts = os.path.relpath(f'{H}/fonts/node_modules/@fontsource/fredoka/files', T)
