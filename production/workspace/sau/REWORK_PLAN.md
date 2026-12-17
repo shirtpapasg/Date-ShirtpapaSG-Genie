@@ -30,7 +30,7 @@ Storage (17 Dec): /dev/shm is wiped on every restart (lost the finished Monsoon 
 | Date (00:00Z) | EP | Folder | Its "Think about it" (answered by the next) |
 |---|---|---|---|
 | 18 Dec | EP21 Monsoon | ep21m | Is a shooting star really a star? (uploaded) |
-| 19 Dec | EP22 Geminids | ep22 | (keep: the question Ice answers) |
+| 19 Dec (6 pm) | EP22 Geminids | ep22 | (keep: the question Ice answers) |
 | 20 Dec | EP23 Ice | ep23 | (keep: "Used fuel still has energy left inside. So why do we call it waste?") |
 | 21 Dec | EP24 Nuclear | ep24 | NEW: "Christmas in Singapore is hot, but in New York it snows. Why?" |
 | 22 Dec | EP25 Christmas | ep28xmas | "A power station splits atoms; the Sun gets energy from atoms in a different way. What happens to the atoms inside the Sun?" |
@@ -51,3 +51,8 @@ Storage (17 Dec): /dev/shm is wiped on every restart (lost the finished Monsoon 
 - **Small lookups** (view counts, schedule checks, title checks): Haiku helper or the main session, low effort.
 - **Model line (teacher, 17 Dec):** "always include the model used for each task at the start of the conversation". Every reply to the teacher opens with a short "Models now:" line naming the main session's model and each running helper's task and model (and effort where set).
 - Builds already running on 17 Dec (P4 game, Explored EP22 Geminids, EP25 Christmas) finish on Opus at max; the new setup starts with the next episode.
+
+## Daily release times (teacher, 17 Dec 2026: "yes every day")
+- Explained: 8 am SGT (00:00Z), one a day.
+- Explored episode: 6 pm SGT (10:00Z); its two Shorts the same evening, 8 pm (12:00Z) and 10 pm (14:00Z).
+- Replaces the old slots (Explored 00:00Z with Shorts 04:00Z/08:00Z; Explained 00:00Z and 10:00Z).
