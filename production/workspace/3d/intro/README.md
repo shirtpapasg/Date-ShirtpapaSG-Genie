@@ -20,3 +20,5 @@ Teacher (17 Dec 2026): "intro approved". `TheOneApp_Adventure_intro_v4.mp4` is t
 
 ## Intro v5 (17 Dec 2026)
 - Teacher: Basil is pronounced "bay-zo". Re-recorded only the Basil call as "Bay-zo!" (Eleven v4, same 3 kid voices, jobs 33d57997, ac1830db, 4e94f60f, 0.69 credits) at 6.62 s. Everything else as v4. -16.2 LUFS, peak -2.8 dB. PRONUNCIATION RULE: write Basil as "Bay-zo" in every voice script.
+
+Teacher (17 Dec 2026): "Sounds right". `TheOneApp_Adventure_intro_v5.mp4` is now the APPROVED series intro (replaces v4).
