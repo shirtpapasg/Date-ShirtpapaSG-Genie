@@ -13,3 +13,10 @@ One helper at a time (teacher, 12 Dec: "use 1 agent at a time"). Order:
 Explained (P5/P6) fixes have no micro-journey; they render between Explored builds.
 4. Food series 28-31 Dec (teacher 17 Dec): sugar, salt, oil, spices; plan in the vault Plans/videos/Explored-food-series.md. Scripts after step 3.
 Helpers for writing and coding run on Fable (teacher, 17 Dec: "quality over quantity").
+
+## P5 Explained (teacher, 17 Dec: "continue with P5 videos, following socratic method script"; chose "All 11")
+Rewrite P5 EP16, EP18-24, EP26, EP27 (fixed but not yet uploaded) and the unmade P5 EP28 (electrical safety) the Socratic way:
+the buddies work out each concept through 2-3 way exchanges (a guess, a wrong idea tested against something they see, the idea
+said by a buddy); Heart only asks, points and names; keep the textbook definitions on screen. Episodes may run 1-2 min longer.
+Then re-voice (all audio was lost), build, check, upload; one at a time on Fable. Explored dated slots come first (Christmas
+22 Dec, Fireworks 27 Dec, food 28-31 Dec); P5 builds fill the gaps between them, in episode order. P6 EP5-6 stay as fixed.
