@@ -147,42 +147,54 @@ def lib():
 def mix(V):
     tl = json.load(open(os.path.join(HERE, f"{V}_tl.json"))); END = tl["END"]; N = int(END * SR) + SR; out = np.zeros((N, 2))
     SC = {s["scene"]: s for s in tl["scenes"]}; SG = {s["id"]: s for s in tl["segs"]}; C = tl["cues"]
+    al = lambda i: i if i in SG or i + "s" not in SG else i + "s"   # 17 Dec: a Short's own cut of a line ("j7as" for "j7a")
     def cue(i, w, f=.5):
+        i = al(i)
         if i in C and w in C[i]: return C[i][w]
-        s = SG.get(i); return s["t0"] + (s["t1"] - s["t0"]) * f if s else None
-    T0 = lambda i: SG[i]["t0"] if i in SG else None
-    T1 = lambda i: SG[i]["t1"] if i in SG else None
+        s = SG.get(i); return s["t0"] + (s["t1"] - s["t0"]) * f if s and not V.startswith("short") else None
+    T0 = lambda i: SG[al(i)]["t0"] if al(i) in SG else None
+    T1 = lambda i: SG[al(i)]["t1"] if al(i) in SG else None
     if "mwTrail" not in SC: print("no micro-journey in", V); return
-    tr, orb, app, ent, brn, stk = (SC[k] for k in ("mwTrail", "mwOrbit", "mwApproach", "mwEntry", "mwBurn", "mwStreak"))
-    gro = SC.get("povGrow", {"t0": stk["t1"] + 1.3})
+    # 17 Dec: a Short (Short 1) has only some of the journey's scenes and lines: each part plays only if its scene and words are there
+    tr, orb, app, ent, brn, stk = (SC.get(k) for k in ("mwTrail", "mwOrbit", "mwApproach", "mwEntry", "mwBurn", "mwStreak"))
+    gro = SC.get("povGrow", {"t0": (stk or ent or tr)["t1"] + (1.3 if "povGrow" in SC or not V.startswith("short") else 0)})
     R = lambda t, a, b: np.clip((t - a) / (b - a), 0, 1)
+    _place = globals()["place"]
+    def place(o, x, t, g):
+        if t is not None: _place(o, x, t, g)
     # ---- deep space (j1): the hum and the shimmer all the way to the air; a whoosh as we turn to the rock; a rumble as it looms; a crumble
-    bed(out, tr["t0"] - .8, app["t0"] + .6, spacehum, -21, 1.5, 1.0)
-    bed(out, tr["t0"] - .4, ent["t0"] + .2, shimmer, -17, 1.5, .8)
+    bed(out, tr["t0"] - .8, (app or ent or tr)["t0" if app or ent else "t1"] + .6, spacehum, -21, 1.5, 1.0)
+    bed(out, tr["t0"] - .4, (ent or tr)["t0" if ent else "t1"] + .2, shimmer, -17, 1.5, .8)
+    sub = lambda a, d: a - d if a is not None else None
     tLook, tGi, tBr = cue("j1d", "look", .62), cue("j1d", "giant", .7), cue("j1f", "broke", .5)
-    place(out, whoosh(1.3), tLook - .5, -8); place(out, rumble(2.4), tGi - .3, -12); place(out, crumble(), tBr - .1, -9)
+    place(out, whoosh(1.3), sub(tLook, .5), -8); place(out, rumble(2.4), sub(tGi, .3), -12); place(out, crumble(), sub(tBr, .1), -9)
     # ---- the orbit map (j2-j4): a long whoosh out; Earth's lap; a ping where the paths meet; a whoosh back in as Earth comes
-    place(out, whoosh(2.2, False), orb["t0"] - .3, -6); place(out, sweep(3.0), cue("j3b", "goes", .4), -10)
-    place(out, ding2(1568), cue("j3a", "meet", .8), -12); place(out, whoosh(1.6), T0("j4") + .3, -6)
+    if orb:
+        place(out, whoosh(2.2, False), orb["t0"] - .3, -6); place(out, sweep(3.0), cue("j3b", "goes", .4), -10)
+        place(out, ding2(1568), cue("j3a", "meet", .8), -12); place(out, whoosh(1.6), T0("j4") + .3, -6)
     # ---- the approach (j5): the hum rises as Earth grows; the zip across Singapore (1.4 s) and its ding; the air
-    bed(out, app["t0"] - .3, ent["t0"] + .6, lambda n: spacehum(n, 1, rise=1), -19, .5, .5)
-    tTwo = cue("j5b", "two", .25) - .1; place(out, zip_(1.4), tTwo, -12); place(out, ding2(1760), tTwo + 1.4, -14)
+    if app:
+        bed(out, app["t0"] - .3, ent["t0"] + .6, lambda n: spacehum(n, 1, rise=1), -19, .5, .5)
+        tTwo = cue("j5b", "two", .25) - .1; place(out, zip_(1.4), tTwo, -12); place(out, ding2(1760), tTwo + 1.4, -14)
     # ---- the entry (j6, j7): a whoosh, the slowed boom of the hit, then the roar of squashed air rising with the glow (mw22.js's `hot`)
     t0 = ent["t0"]; tHit = t0 + .9; tWh, tFr = cue("j7a", "hot", .3), cue("j7b", "front", .6); tSqg, tHe, tGl = cue("j7e", "squashing", .3), cue("j7e", "heats", .6), cue("j7e", "glows", .9)
+    if tFr is None: tFr = tWh + 2.5   # as mw22.js
     place(out, whoosh(1.2), tHit - 1.0, -5); place(out, boom(3.4), tHit, -3)
-    a, b = tHit - .2, brn["t0"] + .3; n = int((b - a) * SR); tg = a + tt(n)
+    a, b = tHit - .2, (brn["t0"] if brn else ent["t1"]) + .3; n = int((b - a) * SR); tg = a + tt(n)
     hot = np.clip(.25 * R(tg, tHit, tHit + 2.2) + .3 * R(tg, tWh - .5, tFr) + .2 * R(tg, tSqg - .3, tHe) + .25 * R(tg, tGl - .4, tGl + 1.6), 0, 1)
     env = (.25 + .75 * hot) * fade(n, .4, .3); place(out, roar(n, 1, env), a, -17); place(out, crackle(n, 1, 50, hot * fade(n, .4, .3)), a, -21)
     # the pump inset: a pssh on every push (the handle goes down every 1/1.2 s from "pump")
     tPu = cue("j7c", "pump", .4); tEnd = T1("j7d") + .9; k = 0
     while tPu + k / 1.2 < tEnd: place(out, pssh(), tPu + k / 1.2, -15); k += 1
     # ---- the burn (j8, j9): roar, crackle and the fizz of hot gas, fading to quiet over j9; a whoosh as the camera moves in
-    tq = T0("j9") if T0("j9") else brn["t1"] - 2; a, b = brn["t0"] - .3, tq + 2.4; n = int((b - a) * SR); tg = a + tt(n); env = (1 - R(tg, tq - .2, tq + 2.1)) * fade(n, .3, .2)
-    place(out, roar(n, 1, env), a, -16); place(out, crackle(n, 1, 90, env), a, -19); place(out, fizz(n, 1) * env[:, None], a, -15)
-    place(out, whoosh(1.0), T0("j8b") - .3, -9); bed(out, tq, stk["t0"] + .6, spacehum, -24, 1.5, .5)
+    if brn:
+        tq = T0("j9") if T0("j9") else brn["t1"] - 2; a, b = brn["t0"] - .3, tq + 2.4; n = int((b - a) * SR); tg = a + tt(n); env = (1 - R(tg, tq - .2, tq + 2.1)) * fade(n, .3, .2)
+        place(out, roar(n, 1, env), a, -16); place(out, crackle(n, 1, 90, env), a, -19); place(out, fizz(n, 1) * env[:, None], a, -15)
+        place(out, whoosh(1.0), T0("j8b") - .3, -9); bed(out, tq, stk["t0"] + .6, spacehum, -24, 1.5, .5)
     # ---- far away (j10, j11): the streak is silent; only the soft hum and shimmer; whooshes on the pull-out and the cut to the side view
-    bed(out, stk["t0"] - .2, gro["t0"] + .3, spacehum, -23, 1.0, .8); bed(out, stk["t0"] + 1, gro["t0"] + .3, lambda n: shimmer(n, 1, .8), -19, 1.5, .8)
-    place(out, whoosh(2.0, False), stk["t0"] - .2, -6); place(out, whoosh(.9), cue("j11d", "how", .5) - .45, -8)
+    if stk:
+        bed(out, stk["t0"] - .2, gro["t0"] + .3, spacehum, -23, 1.0, .8); bed(out, stk["t0"] + 1, gro["t0"] + .3, lambda n: shimmer(n, 1, .8), -19, 1.5, .8)
+        place(out, whoosh(2.0, False), stk["t0"] - .2, -6); place(out, whoosh(.9), sub(cue("j11d", "how", .5), .45), -8)
     # ---- the "aha" chimes
     for i, w, f in [("j1f", "dust", .9), ("j3e", "december", .9), ("j5b", "seconds", .4), ("j7d", "squashed", .8), ("j7e", "glows", .9), ("j8d", "gone", .3), ("j11c", "air", .85), ("j11e", "hundred", .3)]:
         a = cue(i, w, f)

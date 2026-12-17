@@ -20,10 +20,25 @@
 const nG = (p, a) => el("g", a || {}, p);
 const mwR = s => { let x = s % 2147483647 || 1; return () => (x = (x * 16807) % 2147483647) / 2147483647; };
 const mwN = (t, s = 0) => .5 * Math.sin(t * 1.13 + s * 7.1) + .3 * Math.sin(t * 2.31 + s * 3.7) + .2 * Math.sin(t * 3.97 + s * 1.3);
-const mT0 = id => { const s = xSeg(id); return s ? s.t0 : 1e9; };
-const mT1 = id => { const s = xSeg(id); return s ? s.t1 : 1e9; };
-const mA = (id, w, f = .5) => xW(id, w, f);
+const mId = id => xSeg(id) || !xSeg(id + "s") ? id : id + "s";   // 17 Dec: a Short's own cut of a line ("j7as" for "j7a") stands in for it
+const mT0 = id => { const s = xSeg(mId(id)); return s ? s.t0 : 1e9; };
+const mT1 = id => { const s = xSeg(mId(id)); return s ? s.t1 : 1e9; };
+const mA = (id, w, f = .5) => xW(mId(id), w, f);
+const mHas = (id, w) => { const c = TL.cues[mId(id)]; return !!c && c[w] !== undefined; };
+// 17 Dec (the teacher: Momo in varied poses through the journey): while the others talk, Momo listens with her whole body. Each sentence
+// by someone else gives her a pose from what it says (a question: thinking; look / here / there: pointing; whoa / uh-oh / hey: surprised;
+// "so ..." / yes: cheer), held at least 2.2 s; her own lines keep the lip-synced picture and buddy_motion's gestures.
+let MWMP = null;
+function mwMomoPose(t) { const BM = window.BUDDY_MOTION; if (!BM) return "sit";
+  if (!MWMP) { MWMP = []; let cur = "sit", last = -9;
+    for (const g of BM.data().sents) { if (g.who === "momo") { MWMP.push({t: g.t - .3, pose: "sit"}); cur = "sit"; last = g.t; continue; }
+      const x = g.txt.toLowerCase(), p = /\b(uh-oh|whoa|hey|wow)\b/.test(x) ? "surprised" : /\?["')]*$/.test(x) ? "thinking" : /\b(look|here|there|check)\b/.test(x) ? "pointing"
+        : /^(so|yes|right)\b/.test(x) ? "cheer" : ["thinking", "pointing", "surprised"][g.k % 3];
+      if (p === cur || (cur !== "sit" && g.t - last < 2.2)) continue; MWMP.push({t: g.t + .35, pose: p}); cur = p; last = g.t; } }
+  if (BM.speakerState("momo", t)) return "sit";
+  let p = "sit", ta = -99; for (const e of MWMP) { if (e.t > t) break; p = e.pose; ta = e.t; } return t - ta < 6 ? p : "sit"; }
 const f1 = v => (+v).toFixed(1);
+g19Label.keep = true;   // 17 Dec: the journey's labels keep the sizes given here (Short sizes chosen per label); reset at the end of this file
 function mwGradS(stops, kind = "linearGradient", attrs = {x1: 0, y1: 0, x2: 0, y2: 1}) { const id = "mwg" + (++xUid), g = el(kind, Object.assign({id}, attrs), xDefs());
   const st = stops.map(([o, c, a]) => el("stop", {offset: o, "stop-color": c, "stop-opacity": a === undefined ? 1 : a}, g)); return {url: `url(#${id})`, st}; }
 let MWD = null;
@@ -145,7 +160,7 @@ function mwRider(p, who, R = 120, sd = 3) { const g = nG(p), D = mwDefs(); g.who
     const hot = clamp(o.hot || 0), heat = clamp(o.heat || 0), melt = clamp(o.melt || 0), drops = clamp(o.drops || 0);
     tf(g, `translate(${f1(x)} ${f1(y)}) rotate(${f1(o.tilt || 0)}) scale(${k.toFixed(4)})`); op(g, o.op === undefined ? 1 : o.op);
     const sx = 1 + .02 * Math.sin(t * 3.6 + ph), sy = 1 - .02 * Math.sin(t * 3.6 + ph); tf(g.bub, `scale(${sx.toFixed(4)} ${sy.toFixed(4)})`);
-    xShow(g.bud, 0, R * .74, R * 1.32, o.pose || "sit", t, {});
+    xShow(g.bud, 0, R * .74, R * 1.32, o.pose && o.pose !== "sit" ? o.pose : who === "momo" ? mwMomoPose(t) : "sit", t, {});
     mwGlintRun(g.gl, -R * .42, -R * .55, t, ph, 1 - .6 * hot);
     // the grain: tumbles slowly; glows red, then yellow; shrinks away as it melts
     const ms = Math.max(0, 1 - melt); tf(g.rk, `rotate(${f1((o.spin || 0) + 6 * Math.sin(t * .7 + ph))}) scale(${(ms * (1 + .03 * heat * Math.sin(t * 9 + ph))).toFixed(4)})`); op(g.rock, ms > .01 ? 1 : 0);
@@ -222,7 +237,7 @@ S.mwTrail = (() => { const s = scene("mwTrail", "#0b0a2c", "#1d1150"), st = xWho
   s.th = mwThought(s.ui, 330, 250, -130, 250); { const L = s.th.c; el("circle", {r: 92, fill: D.glow}, L); el("path", xA({d: "M0 -60 L16 -18 L60 -16 L26 10 L38 54 L0 30 L-38 54 L-26 10 L-60 -16 L-16 -18 Z", fill: "#ffd60a", "stroke-width": 5}), L); s.thX = xCross(L, 74); }
   s.ins = mwCard(s.ui, 640, 380, {head: "🔍 MUCH BIGGER THAN REAL LIFE", hcol: "#6c757d", hfs: 30, fill: "#fdf0d5"}); { const c = s.ins.c;
     s.rul = cRulerMM(c, 3, 140); tf(s.rul, "translate(-262 70)"); s.gI = nG(c); k22Grain(s.gI, 34, 4); s.sI = nG(c); k22Sand(s.sI, 36);
-    s.lI = [g19Label(c, "our grain", "#7b2cbf", 30), g19Label(c, "a grain of sand", "#bc6c25", 30)]; }
+    s.lI = [g19Label(c, "our grain", "#7b2cbf", SHORT ? 34 : 30), g19Label(c, "a grain of sand", "#bc6c25", SHORT ? 34 : 30)]; }
   s.lRiv = g19Label(s.ui, "a river of dust", "#3a0ca3", 38); s.lRock = g19Label(s.ui, "a giant rock", "#3a0ca3", 38);
   s.phC = mwCard(s.ui, 600, 150, {head: "ASTEROID 3200 PHAETHON", hcol: "#6c757d", hfs: 32, fill: "#fffaf0"}); xT(s.phC.c, 0, 44, "more than 5 km (3 miles) wide", 40, INK, {class: ""});
   s.lCr = g19Label(s.ui, "a crumb of Phaethon", "#7b2cbf", 34);
@@ -251,8 +266,8 @@ S.mwTrail = (() => { const s = scene("mwTrail", "#0b0a2c", "#1d1150"), st = xWho
     mwThRun(s.th, 520, 210, t, tSt - .15, tBut + 1.2); s.th.c.childNodes[1] && tf(s.th.c.childNodes[1], `rotate(${f1(8 * Math.sin(t * 2))}) scale(${(1 + .06 * Math.sin(t * 4)).toFixed(3)})`);
     tf(s.thX, `scale(${Math.max(0, pop(t, tBut + .05)).toFixed(3)})`); op(s.thX, t > tBut ? 1 : 0);
     // Momo's test: tiny, like a grain of sand (the inset)
-    s.ins.run(t, 1060, 230, tTi - .15, tE1c + .6); tf(s.gI, `translate(-120 -40) rotate(${f1(t * 12)})`); tf(s.sI, `translate(150 -40) rotate(${f1(-t * 9)})`);
-    popAt(s.lI[0], -120, -122 + 4 * Math.sin(t * 2), t, tTi); popAt(s.lI[1], 150, -122 + 4 * Math.sin(t * 2 + 1), t, mA("j1c", "sand", .9));
+    s.ins.run(t, 1060, SHORT ? 210 : 230, tTi - .15, tE1c + .6, SHORT ? 1.2 : 1); tf(s.gI, `translate(-120 -40) rotate(${f1(t * 12)})`); tf(s.sI, `translate(150 -40) rotate(${f1(-t * 9)})`);
+    popAt(s.lI[0], SHORT ? -150 : -120, -122 + 4 * Math.sin(t * 2), t, tTi); popAt(s.lI[1], 150, -122 + 4 * Math.sin(t * 2 + 1), t, mA("j1c", "sand", .9));
     // Pip: the river; the giant rock up ahead
     mwPopB(s.lRiv, 560, 300, t, tRiv, tLook + .2); mwPopB(s.lRock, 1260, 400, t, tGi + .2, tAst - .1);
     s.phC.run(t, 880, 330, tAst - .1, tFr + .2, .95);
@@ -273,10 +288,10 @@ S.mwOrbit = (() => { const s = scene("mwOrbit", "#060a24", "#1b2a5c"), st = xWho
   // where the dust trail meets Earth's path (near Earth's mid-December place): the point of Phaethon's path nearest the 1 AU circle there
   let best = [1e9, 0]; for (let nu = -180; nu <= 180; nu += .25) { const q = O.P(nu), d = Math.hypot(q[0] - E82[0], q[1] - E82[1]); if (d < best[0]) best = [d, nu]; } s.X = O.P(best[1]);
   s.sunK = nG(s.cam); tf(s.sunK, `translate(${cx} ${cy})`); g19Sun(s.sunK, 34, {spots: 0, prom: 0}); op(O.sun, 0);
-  s.mon = MW_MON.map((m, i) => { const lon = mwLonE(15 + i * 30.44), q = O.E(lon), e = nG(s.cam); e.p = [cx + (q[0] - cx) * 1.12, cy + (q[1] - cy) * 1.12]; e.c = chip(e, m, i === 11 ? "#e63946" : "#3a0ca3", {fs: 28}); op(e.c, 1); return e; });
+  s.mon = MW_MON.map((m, i) => { const lon = mwLonE(15 + i * 30.44), q = O.E(lon), e = nG(s.cam); const R = i === 11 ? 1.28 : 1.12; e.p = [cx + (q[0] - cx) * R, cy + (q[1] - cy) * R];   /* 17 Dec: DEC further out, clear of the ring */ e.c = chip(e, m, i === 11 ? "#e63946" : "#3a0ca3", {fs: 28}); op(e.c, 1); return e; });
   s.ring = nG(s.cam); el("circle", {r: 30, fill: "none", stroke: "#ffd60a", "stroke-width": 6}, s.ring); el("circle", {r: 46, fill: "none", stroke: "#ffd60a", "stroke-width": 3, opacity: .6}, s.ring);
   s.lSun = g19Label(s.cam, "the Sun", INK, 30, "#ffd166"); s.lE = g19Label(s.cam, "Earth's path", INK, 30, "#4cc9f0"); s.lT = g19Label(s.cam, "our dust trail", INK, 30, "#ffd166"); s.lEa = g19Label(s.cam, "Earth", INK, 28, "#4cc9f0");
-  s.yr = chip(s.cam, "🌍 1 lap = 1 year", "#0077b6", {fs: 30}); s.ev = chip(s.cam, "📅 EVERY DECEMBER", "#e63946", {fs: 34});
+  s.yr = chip(s.cam, "🌍 1 lap = 1 year", "#0077b6", {fs: 30}); s.ev = chip(s.cam, "🌠 EVERY DECEMBER", "#e63946", {fs: 34});
   s.sc = chip(st, "📏 DRAWN TO SCALE (NASA JPL)", "#2d6a4f", {fs: 30});
   s.bl = nG(st); s.B = mwRiders(s.bl, 84);
   s.lens = mwLens(nG(st));
@@ -287,19 +302,21 @@ S.mwOrbit = (() => { const s = scene("mwOrbit", "#060a24", "#1b2a5c"), st = xWho
     const fx = lerp(lerp(s.X[0], 760, kOut), s.X[0], kIn), fy = lerp(lerp(s.X[1], 470, kOut), s.X[1], kIn); tf(s.cam, `translate(810 480) scale(${z.toFixed(4)}) translate(${f1(-fx)} ${f1(-fy)})`);
     const C = mwCam(t, {amp: .5}); mwLay(s.far, C, .35); s.sky.run(t);
     // Earth: at its mid-December place at the start (we came from there); round once on "goes round ... once every year"; then on to the crossing
-    let lon = 82; if (t > tGo) lon = 82 + 360 * ease(ramp(t, tGo, tGo + 3)); if (t > tGo + 3) lon = lerp(82 - 120, 82, ease(ramp(t, tSo, tE4 + .1))) ; if (t > tGo + 3 && t < tSo) lon = 82 - 120;
+    // 17 Dec: one slow lap, December to December, ending at the crossing as Pip calls "Here comes Earth" (no jump back)
+    const lon = 82 + 360 * ease(ramp(t, tGo, tE4 + .1));
     const E = O.E(lon); tf(O.earth, `translate(${f1(E[0])} ${f1(E[1])}) scale(${(1.3 / Math.sqrt(z)).toFixed(3)})`);
-    tf(s.lEa, `translate(${f1(E[0] + 46 / z)} ${f1(E[1] - 40 / z)}) scale(${(Math.max(0, pop(t, tPath)) / z).toFixed(4)})`); op(s.lEa, ramp(t, tPath, tPath + .1) * (1 - kIn));
+    { const ux = cx - E[0], uy = cy - E[1], ul = Math.hypot(ux, uy) || 1;   // its label rides on the inside of the path, clear of the month chips
+      tf(s.lEa, `translate(${f1(E[0] + ux / ul * 125 / z)} ${f1(E[1] + uy / ul * 125 / z)}) scale(${(Math.max(0, pop(t, tPath)) / z).toFixed(4)})`); op(s.lEa, ramp(t, tPath, tPath + .1) * (1 - kIn)); }
     // the trail's crumbs shimmer; those Earth sweeps into glow orange
     if (!O.crumbs[0].x0) O.crumbs.forEach(e => { e.x0 = +e.getAttribute("cx"); e.y0 = +e.getAttribute("cy"); e.f0 = e.getAttribute("fill"); e.o0 = +e.getAttribute("opacity"); });
     O.crumbs.forEach((e, i) => { const hit = t > tUh && Math.hypot(e.x0 - E[0], e.y0 - E[1]) < 36; set(e, "fill", hit ? "#ff9f1c" : e.f0); op(e, hit ? 1 : e.o0 * (.75 + .25 * Math.sin(t * 2 + i))); });
     op(O.path, .35 + .25 * ramp(t, tTr - .2, tTr + .4)); set(O.earthPath, "stroke-width", f1(5 * (1 + .6 * ramp(t, tPath - .1, tPath + .3) * (1 - ramp(t, tPath + 2, tPath + 3)))));
     // the labels (sized against the camera's zoom so they stay readable)
     const L = (e, x, y, a, b) => { tf(e, `translate(${f1(x)} ${f1(y)}) scale(${(Math.max(0, pop(t, a)) * (1 + .03 * Math.sin(t * 2 + x)) / z).toFixed(4)})`); op(e, ramp(t, a - .05, a + .1) * (1 - ramp(t, b - .3, b))); };
-    L(s.lSun, cx, cy + 80, t0 + 1.6, tUh + .4); L(s.lE, cx - 300, cy - 300, tPath, tUh + .4); L(s.lT, 1300, cy - 150, tTr, tUh + .4);
+    L(s.lSun, cx, cy + 80, t0 + 1.6, tUh + .4); L(s.lE, cx - 330, cy - 270, tPath, tUh + .4); L(s.lT, 1300, cy - 150, tTr, Math.min(tUh + .4, tEv - .05));
     s.mon.forEach((e, i) => { const a = tMo - 1.6 + i * .08, k = i === 11 ? 1 + .45 * ramp(t, tDec - .2, tDec + .3) * (1 + .1 * Math.sin(t * 5)) : 1; tf(e, `translate(${f1(e.p[0])} ${f1(e.p[1])}) scale(${(Math.max(0, pop(t, Math.min(a, tPath + .8 + i * .06))) * k / Math.sqrt(z) * .9).toFixed(4)})`); op(e, (1 - kIn) * (i === 11 ? 1 : 1 - .45 * ramp(t, tDec, tDec + .4))); });
     tf(s.ring, `translate(${f1(s.X[0])} ${f1(s.X[1])}) scale(${(Math.max(0, pop(t, tMeet - .1)) * (1 + .15 * Math.sin(t * 5)) / Math.sqrt(z)).toFixed(4)})`); op(s.ring, ramp(t, tMeet - .15, tMeet));
-    L(s.yr, cx, cy - 430, tYr - .3, tSo + .5); L(s.ev, s.X[0] + 40, s.X[1] - 95, tEv - .1, tE4);
+    L(s.yr, cx, cy + 250, tYr - .3, tSo + .5); L(s.ev, s.X[0] + (250 + 60 * Math.sqrt(z)) / z, s.X[1] + 28 / z, tEv - .1, tE4);   /* 17 Dec: clear of the month chips; stays beside the crossing as the camera zooms in */
     popAt(s.sc, 1400, 965, t, t0 + 1.2); op(s.sc, on(t, t0 + 1.2, tUh, .3));
     // the buddies watch from the corner (smaller); Pip points at the crossing
     const pos = {pip: [1330, 690], momo: [1500, 620], basil: [1650, 720]};
@@ -360,9 +377,11 @@ S.mwEntry = (() => { const s = scene("mwEntry", "#0d1b4a", "#1d3e7a"), st = xWho
   s.lens = mwLens(nG(st));
   s.ui = nG(st);
   s.sunC = mwCard(s.ui, 520, 300, {head: "☀️ WHERE IS THE SUN?", hcol: "#e85d04", fill: "#0b1240"}); { const c = s.sunC.c;
-    const sg = nG(c, {transform: "translate(170 10)"}); g19Sun(sg, 42, {spots: 0, prom: 0}); const eg = nG(c, {transform: "translate(-20 10)"}); el("circle", {r: 66, fill: "#1d4e89"}, eg);
-    el("path", {d: "M0 -66 A66 66 0 0 0 0 66 Z", fill: "#081c45"}, eg); el("circle", xA({r: 66, fill: "none", "stroke-width": 5}), eg); xT(c, -20, 112, "Earth", 28, "#fff");
-    const us = nG(c, {transform: "translate(-190 10)"}); el("circle", {r: 12, fill: "#ffd60a"}, us); el("path", {d: "M18 0 H60", stroke: "#ffd60a", "stroke-width": 6, "stroke-dasharray": "8 8"}, us); xT(c, -190, 62, "us", 28, "#ffd60a"); xT(c, 170, 82, "the Sun", 28, "#ffd166"); }
+    /* 17 Dec: seen from above: the Sun up to the right; its light falls on the half of Earth that faces it (sunbeams); our side is night */
+    for (let i = 0; i < 3; i++) el("path", {d: `M${130 - 4 * i} ${-56 + 18 * i} L${58 - 2 * i} ${-26 + 16 * i}`, stroke: "#ffd166", "stroke-width": 5, "stroke-linecap": "round", "stroke-dasharray": "12 10", opacity: .85}, c);
+    const sg = nG(c, {transform: "translate(175 -52)"}); g19Sun(sg, 40, {spots: 0, prom: 0}); const eg = nG(c, {transform: "translate(-20 10)"}); el("circle", {r: 66, fill: "#3a86ff"}, eg);
+    el("path", {d: "M0 -66 A66 66 0 0 0 0 66 Z", fill: "#081c45", transform: "rotate(-17)"}, eg); el("circle", xA({r: 66, fill: "none", "stroke-width": 5}), eg); xT(c, -20, 112, "Earth", 28, "#fff");
+    const us = nG(c, {transform: "translate(-190 10)"}); el("circle", {r: 12, fill: "#ffd60a"}, us); el("path", {d: "M18 0 H60", stroke: "#ffd60a", "stroke-width": 6, "stroke-dasharray": "8 8"}, us); xT(c, -190, 62, "us", 28, "#ffd60a"); xT(c, 175, 26, "the Sun", 28, "#ffd166"); xT(c, -150, 112, "(night side)", 24, "#bde0fe"); }
   s.lHeat = g19Label(s.ui, "the heat: in front, where we hit the air", "#9d0208", 34, "#ffe8a3");
   s.pump = mwCard(s.ui, 560, 430, {head: "🔍 A CLUE: A BICYCLE PUMP", hcol: "#3a0ca3", fill: "#fdf0d5"}); { const c = s.pump.c;
     s.wheel = nG(c, {transform: "translate(130 40)"}); el("circle", xA({r: 118, fill: "none", stroke: "#22223b", "stroke-width": 26}), s.wheel); el("circle", {r: 104, fill: "none", stroke: "#6c757d", "stroke-width": 3}, s.wheel);
@@ -374,11 +393,11 @@ S.mwEntry = (() => { const s = scene("mwEntry", "#0d1b4a", "#1d3e7a"), st = xWho
     el("rect", xA({x: -70, y: -262, width: 140, height: 30, rx: 12, fill: "#e63946", "stroke-width": 5}), s.rod); el("rect", {x: -34, y: -96, width: 68, height: 14, rx: 4, fill: "#495057"}, s.rod);
     s.hand = nG(s.rod); el("path", xA({d: "M-46 -270 Q-50 -300 -20 -302 Q10 -304 40 -300 Q52 -290 46 -268 Z", fill: "#c68642", "stroke-width": 5}), s.hand);
     el("path", {d: "M-30 -300 V-284 M-10 -302 V-284 M10 -302 V-284 M28 -300 V-284", stroke: INK, "stroke-width": 3}, s.hand);
-    s.heatP = k22Heat(c, 3, 50, 100); s.lSq = g19Label(c, "squashed air → warm", "#e85d04", 30); }
+    s.heatP = k22Heat(c, 3, 50, 100); s.lSq = g19Label(c, "squashed air → warm", "#e85d04", SHORT ? 30 : 28); }
   s.row = nG(s.ui); s.items = [["squashed air", "#3a86ff", "squashing"], ["hot air", "#e85d04", "heats"], ["glowing air", "#f4a261", "glows"]].map(([n, c, w]) => { const g = chip(s.row, n, c, {fs: 40}); g.w = w; return g; });
   s.arr = [0, 1].map(() => p22Arrow(nG(s.row)));
-  s.lSqA = g19Label(s.ui, "squashed air", "#3a86ff", 30, "#e0fbfc");
-  s.run = t => { const t0 = SC.mwEntry.t0, t1 = SC.mwEntry.t1, tHit = t0 + .9, tWh = mA("j7a", "hot", .3), tNo = mT0("j7b"), tFr = mA("j7b", "front", .6), tE7b = mT1("j7b"), tClue = mT0("j7c"), tPu = mA("j7c", "pump", .4),
+  s.lSqA = g19Label(s.ui, "squashed air", "#3a86ff", SHORT ? 44 : 34, "#e0fbfc");
+  s.run = t => { const t0 = SC.mwEntry.t0, t1 = SC.mwEntry.t1, tHit = t0 + .9, tWh = mA("j7a", "hot", .3), tNo = mT0("j7b"), tFr = xSeg("j7b") ? mA("j7b", "front", .6) : tWh + 2.5, tE7b = mT1("j7b"), tGo = Math.min(tNo, mT0("j7c")), tClue = mT0("j7c"), tPu = mA("j7c", "pump", .4),
       tWarm = mA("j7d", "warm", .3), tSqd = mA("j7d", "squashed", .8), tE7d = mT1("j7d"), tSqg = mA("j7e", "squashing", .3), tHe = mA("j7e", "heats", .6), tGl = mA("j7e", "glows", .9);
     const T = mwWarp(t, t0 + .5, t0 + 2.1, .3);   // slow motion on the hit (the shot's own clock)
     const hot = clamp(.25 * ramp(t, tHit, tHit + 2.2) + .3 * ramp(t, tWh - .5, tFr) + .2 * ramp(t, tSqg - .3, tHe) + .25 * ramp(t, tGl - .4, tGl + 1.6));
@@ -390,24 +409,24 @@ S.mwEntry = (() => { const s = scene("mwEntry", "#0d1b4a", "#1d3e7a"), st = xWho
     tf(s.earth.air, `scale(${(1 + .03 * ki).toFixed(4)})`); op(s.warm, hot * .95);
     s.flow.forEach(o => { const q = (T * 1.7 * o.s + o.p) % 1; tf(o.e, `translate(${f1(1500 - 2700 * q)} ${f1(o.y + (1500 - 2700 * q) * -.55)}) rotate(-29)`); op(o.e, (.25 + .55 * ki) * Math.sin(q * Math.PI)); });
     // the buddies plunge down to the right; each grain's cap of squashed air glows
-    const pos = {basil: [250, 290], momo: [860, 560], pip: [1340, 300]};
+    const pos = {basil: [235, 245], momo: [860, 560], pip: [1340, 300]};   /* 17 Dec: Basil higher, clear of the pump card */
     Object.entries(s.B).forEach(([w, b], i) => { const [x, y] = pos[w], j = hot * 4;
-      b.run(t, x + 10 * Math.sin(t * 1.3 + i) + j * Math.sin(t * 31 + i), y + 12 * Math.sin(t * 1.7 + i * 2) + j * Math.sin(t * 27 + i), {spin: 4 * Math.sin(t + i), tilt: -8, dir: 32, hot, heat: .45 * hot, pose: w === "basil" && xIn(t, tWh - .2, tNo) ? "surprised" : "sit"}); });
+      b.run(t, x + 10 * Math.sin(t * 1.3 + i) + j * Math.sin(t * 31 + i), y + 12 * Math.sin(t * 1.7 + i * 2) + j * Math.sin(t * 27 + i), {spin: 4 * Math.sin(t + i), tilt: -8, dir: 32, hot, heat: .45 * hot, pose: w === "basil" && xIn(t, tWh - .2, tGo) ? "surprised" : "sit"}); });
     // the squashed air: dots crowding into the space in front of Momo's grain (on Momo's "squashing"), then glowing
     const kS = ramp(t, tSqg - .3, tSqg + .8) * (1 - ramp(t, t1 - .2, t1 + .4)), mx = pos.momo[0] + 66, my = pos.momo[1] + 128;   // just in front of Momo's grain
     s.sq.run(t, (q) => { if (kS <= .01) return null; const u = (q.a + t * .9) % 1, a = (q.b - .5) * 2.2, d = lerp(520, 150, Math.pow(u, .7)) * (1 + .15 * q.c);
       return [mx + 40 + Math.cos(.56 + a) * d, my + 40 + Math.sin(.56 + a) * d, kS * (.6 + .6 * u)]; });
     for (const e of s.sq.L) set(e, "fill", mix("#e0fbfc", "#ffb703", ramp(t, tHe - .2, tGl + .5)));
-    mwPopB(s.lSqA, mx + 330, my + 250, t, tSqg + .2, tHe + 1.6);
+    mwPopB(s.lSqA, mx + 360, my + 120, t, tSqg + .2, tHe + 1.6);   /* 17 Dec: above the caption, beside the crowding dots */
     s.bk.run(t, 205, .18 + .5 * hot, .9, hot); s.rock.run(t, {heat: hot * .9}); s.lens.run(t, {hot: hot * .9});
     // Momo: the Sun is beyond Earth; the heat is in front
-    s.sunC.run(t, 720, 190, tNo + .1, tFr + .3, .95); mwPopB(s.lHeat, 1020, 830, t, tFr, tE7b + .9);
+    s.sunC.run(t, 720, 190, tNo + .1, xSeg("j7b") ? tFr + .3 : 0, .95); mwPopB(s.lHeat, 1020, 830, t, xSeg("j7b") ? tFr : 1e9, tE7b + .9);   /* only where Heart's "in front" line is (not in Short 1) */
     // the clue: a bicycle pump (the handle goes down, the air inside is squeezed into less space, the end gets warm)
-    s.pump.run(t, 430, 690, tPu - .2, tE7d + .9, .95);
+    s.pump.run(t, SHORT ? 470 : 430, SHORT ? 1050 : 690, tPu - .2, tE7d + .9, SHORT ? 1.12 : .76);   /* 17 Dec: smaller, lower: clear of Basil */
     const cyc = ((t - tPu) * 1.2 % 1 + 1) % 1, dn = t > tPu ? Math.sin(cyc * Math.PI) : 0; tf(s.rod, `translate(0 ${f1(150 * dn)})`); tf(s.hand, "");
     s.air.run(t, (q) => { const top = -82 + 150 * dn, h = 96 - top; return [-28 + q.a * 56, top + 6 + q.b * (h - 12) + 3 * Math.sin(t * 9 + q.c * 9), 1]; });
     const kw = ramp(t, tWarm - .2, tWarm + .5); op(s.hotB, .7 * kw * (.8 + .2 * dn)); tf(s.heatP, `translate(-150 70) rotate(90) scale(${(.75 * Math.max(0, pop(t, tWarm))).toFixed(3)})`); s.heatP.L.forEach((l, i) => op(l, .8 + .2 * Math.sin(t * 6 + i)));
-    popAt(s.lSq, -40, -170 + 4 * Math.sin(t * 2), t, tSqd);
+    popAt(s.lSq, 95, -150 + 4 * Math.sin(t * 2), t, tSqd);   /* 17 Dec: over the wheel, clear of the card's title */
     // Momo's row: squashed air -> hot air -> glowing air
     tf(s.row, "translate(810 80)"); const X = [-430, 0, 430]; s.items.forEach((g, i) => popAt(g, X[i], 0, t, mA("j7e", g.w, .4 + .2 * i) - .05)); s.arr.forEach((g, i) => popAt(g, (X[i] + X[i + 1]) / 2, 0, t, mA("j7e", s.items[i + 1].w, .5) - .2, .8));
     op(s.row, 1 - ramp(t, t1 + .1, t1 + .4)); };
@@ -455,7 +474,7 @@ S.mwStreak = (() => { const s = scene("mwStreak", "#03071e", "#1b263b"), st = xW
   s.sk = k22Streak(s.camA); s.brk = nG(s.camA); s.mag = nG(s.camA); el("circle", xA({r: 170, fill: "#0d1b3d", "stroke-width": 10, stroke: "#fff"}), s.mag);
   { const mc = xClip(s.mag, ["circle", {r: 165}]); el("ellipse", {cx: 60, cy: -26, rx: 240, ry: 100, fill: "#ff9f1c", opacity: .8, filter: "url(#blur)", transform: "rotate(-14)"}, mc);
     el("ellipse", {cx: 30, cy: -10, rx: 180, ry: 62, fill: "#ffd60a", opacity: .85, transform: "rotate(-14)"}, mc); s.mg = nG(mc, {transform: "translate(-70 24)"}); k22Grain(s.mg, 13, 3); }
-  el("path", xA({d: "M120 120 L230 230", "stroke-width": 24, stroke: "#fff"}), s.mag); s.mgL = g19Label(s.mag, "the grain", INK, 25, xYou); s.mgA = g19Label(s.mag, "glowing hot air", "#9d0208", 25, "#ffe8a3");
+  el("path", xA({d: "M120 120 L230 230", "stroke-width": 24, stroke: "#fff"}), s.mag); s.mgL = g19Label(s.mag, "the grain", INK, SHORT ? 28 : 25, xYou); s.mgA = g19Label(s.mag, "glowing hot air", "#9d0208", SHORT ? 28 : 25, "#ffe8a3");
   s.brkP = el("path", {fill: "none", stroke: "#e0fbfc", "stroke-width": 5, "stroke-linecap": "round"}, s.brk); s.brkW = nG(s.brk); s.brkL = g19Label(nG(s.brkW, {transform: "rotate(-20)"}), "kilometres long", INK, 34, "#e0fbfc");
   s.rowA = xRows(s.A, "the streak", "glowing hot air", INK, "#e85d04", 54, 44);
   s.B = nG(st); xBg(s.B, xGrad([[0, "#0d1b3d"], [.5, "#2a4d8f"], [.85, "#5fa8d3"], [1, "#bde0fe"]])); k22Stars(s.B, 90, 102, -700, -900, 3300, 900);
@@ -467,7 +486,7 @@ S.mwStreak = (() => { const s = scene("mwStreak", "#03071e", "#1b263b"), st = xW
   s.skB = k22Streak(s.B); s.jet = nG(s.B); k22Jet(s.jet); s.jetL = g19Label(s.B, "a jet: about 11 km up", INK, 34, "#e0fbfc"); s.skL = g19Label(s.B, "the streak: about 100 km up", INK, 36, "#ffd166");
   s.card = p22Card(st, "80-120 km up · 50-75 miles"); s.sc = chip(s.B, "📏 HEIGHTS DRAWN TO SCALE", "#2d6a4f", {fs: 32});
   s.bl = nG(st); s.Bd = mwRiders(s.bl, 72);
-  s.run = t => { const t0 = SC.mwStreak.t0, t1 = SC.mwStreak.t1, tLong = mA("j11a", "long", .45), tGr = mA("j11a", "grains", .9), tKm = mA("j11b", "kilometres", .45), tTi = mA("j11b", "tiny", .7),
+  s.run = t => { const t0 = SC.mwStreak.t0, t1 = SC.mwStreak.t1, tLong = mA("j11a", "long", .45), tGr = mHas("j11a", "grains") ? mA("j11a", "grains", .9) : mA("j11a", "grain", .9), tKm = mA("j11b", "kilometres", .45), tTi = xSeg("j11b") ? mA("j11b", "tiny", .7) : tGr + .4,
       tAir = mA("j11c", "air", .85), tMet = mA("j11d", "meteor", .35), tHow = mA("j11d", "how", .5), tRul = mA("j11d", "ruler", .85), tHun = mA("j11e", "hundred", .3), tPl = mA("j11e", "plane", .8);
     const tB = tHow - .1; xVis(s.A, t < tB); xVis(s.B, t >= tB);
     // A: the long pull-back from our streak (j10), then a slow drift
@@ -485,8 +504,9 @@ S.mwStreak = (() => { const s = scene("mwStreak", "#03071e", "#1b263b"), st = xW
     // B: the side view, to scale
     const yS = GY - 100 * PX; k22StreakRun(s.skB, t, tB + .1, 4.5, 1500, yS - 40, 600, yS + 25, 600, 14, 9);
     const jx = 260 + 70 * (t - tB); tf(s.jet, `translate(${f1(jx)} ${GY - 11 * PX}) scale(.5)`); popAt(s.jetL, jx + 20, GY - 11 * PX - 60, t, tPl - .1);
-    popAt(s.skL, 1050, yS - 90, t, tHun); pCard(s.card, t, tHun + .6, t1 + 1, 470); popAt(s.sc, 1350, 960, t, tB + .4);
+    popAt(s.skL, 1050, yS - 90, t, tHun); pCard(s.card, t, tHun + .6, t1 + 1, 470); popAt(s.sc, 470, 660, t, tB + .4);   /* 17 Dec: in the open sky, clear of the buddies */
     // the buddies watch from the corner, in their bubbles (the grains are gone)
-    const pos = {momo: [1330, 840], pip: [1490, 880], basil: [1640, 810]};
+    const pos = SHORT ? {momo: [1130, 850], pip: [1290, 880], basil: [1450, 820]} : {momo: [1330, 840], pip: [1490, 880], basil: [1640, 810]};
     Object.entries(s.Bd).forEach(([w, b], i) => { const [x, y] = pos[w]; b.run(t, x + 6 * Math.sin(t * .7 + i), y + 10 * Math.sin(t * 1.1 + i * 2), {melt: 1, pose: w === "basil" && t > tPl ? "pointing" : "sit"}); }); };
   return s; })();
+g19Label.keep = false;

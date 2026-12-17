@@ -254,7 +254,7 @@ function g19Pin(p, col = "#e63946", s = 1) { const g = el("g", {}, p), i = el("g
   el("path", {d: "M0 0 C-14 -26 -30 -40 -30 -62 A30 30 0 1 1 30 -62 C30 -40 14 -26 0 0 Z", fill: col, stroke: "#fff", "stroke-width": 6}, i);
   el("path", {d: "M0 0 C-14 -26 -30 -40 -30 -62 A30 30 0 1 1 30 -62 C30 -40 14 -26 0 0 Z", fill: "none", stroke: INK, "stroke-width": 2.5}, i); el("circle", {cy: -62, r: 11, fill: "#fff"}, i); return g; }
 const g19PinRun = (g, x, y, t, a, s = 1) => { const k = Math.max(0, pop(t, a, .4)); tf(g, `translate(${x} ${y - 50 * (1 - ramp(t, a, a + .3))}) scale(${s * k})`); op(g, ramp(t, a - .05, a + .1)); };
-function g19Label(p, text, col = INK, fs = 40, bg = "#fff") { if (SHORT) fs = Math.max(fs, 54); const g = el("g", {}, p), w = text.length * fs * .56 + 40;
+function g19Label(p, text, col = INK, fs = 40, bg = "#fff") { if (SHORT && !g19Label.keep) fs = Math.max(fs, 54);   /* g19Label.keep: the size given (a label inside a card) */ const g = el("g", {}, p), w = text.length * fs * .56 + 40;
   el("rect", {x: -w / 2, y: -fs * .95, width: w, height: fs * 1.35, rx: fs * .4, fill: bg, stroke: INK, "stroke-width": 4, filter: "url(#sh)"}, g);
   tx(g, {x: 0, y: fs * .02, "text-anchor": "middle", "font-size": fs, "font-weight": 700, fill: col}, text); return g; }
 
@@ -265,9 +265,12 @@ function g19Globe(p, R = 380) { const g = el("g", {}, p), id = "g19g" + (++xUid)
   el("circle", {r: R + 30, fill: "#4cc9f0", opacity: .35, filter: "url(#blur)"}, g);
   const C = el("g", {"clip-path": `url(#${id})`}, g); el("circle", {r: R, fill: xGrad([[0, "#4fb3e8"], [1, "#0b4f8a"]], "radialGradient", {cx: .4, cy: .35, r: .75})}, C);
   g.grat = el("path", {fill: "none", stroke: "#fff", "stroke-width": 1.5, opacity: .22}, C);
-  g.w = el("path", {fill: "#8fd18f", stroke: "#2d5a3d", "stroke-width": 1.6, "stroke-linejoin": "round"}, C);
-  g.in = el("path", {fill: "#8fd18f", stroke: "#2d5a3d", "stroke-width": 1.6, "stroke-linejoin": "round"}, C);
-  g.us = el("path", {fill: "#8fd18f", stroke: "#2d5a3d", "stroke-width": 1.6, "stroke-linejoin": "round"}, C);
+  // coastlines only, no country borders (17 Dec 2026): a dark line under all the land, then the land on top with a seam of its own colour,
+  // so the outline shows only where land meets sea
+  g.cst = el("path", {fill: "none", stroke: "#2d5a3d", "stroke-width": 3.4, "stroke-linejoin": "round"}, C);
+  g.w = el("path", {fill: "#8fd18f", stroke: "#8fd18f", "stroke-width": 1.2, "stroke-linejoin": "round"}, C);
+  g.in = el("path", {fill: "#8fd18f", stroke: "#8fd18f", "stroke-width": 1.2, "stroke-linejoin": "round"}, C);
+  g.us = el("path", {fill: "#8fd18f", stroke: "#8fd18f", "stroke-width": 1.2, "stroke-linejoin": "round"}, C);
   el("circle", {r: R, fill: xGrad([[.55, "#000", 0], [1, "#000", .5]], "radialGradient", {cx: .4, cy: .35, r: .75})}, C);
   el("circle", {r: R, fill: "none", stroke: INK, "stroke-width": 6}, g); g.top = el("g", {}, g); g.R = R;
   const rad = Math.PI / 180; let L0 = 0, P0 = 0, sP0 = 0, cP0 = 1;
@@ -276,11 +279,11 @@ function g19Globe(p, R = 380) { const g = el("g", {}, p), id = "g19g" + (++xUid)
     if (cc < 0) { const m = Math.hypot(x, y) || 1; x = x / m * R; y = y / m * R; } return [x, y, cc >= 0, cc]; };
   const ring = r => { let s = "", vis = 0; for (let i = 0; i < r.length; i += 2) { const q = g.P(r[i], r[i + 1]); if (q[2]) vis++; s += (i ? "L" : "M") + q[0].toFixed(1) + " " + q[1].toFixed(1); } return vis ? s + "Z" : ""; };
   g.view = (lon0, lat0) => { L0 = lon0; P0 = lat0; sP0 = Math.sin(P0 * rad); cP0 = Math.cos(P0 * rad);
-    ["w", "in", "us"].forEach(k => set(g[k], "d", GEO22.GLOBE[k].map(ring).join("")));
+    let all = ""; ["w", "in", "us"].forEach(k => { const d = GEO22.GLOBE[k].map(ring).join(""); set(g[k], "d", d); all += d; }); set(g.cst, "d", all);
     let d = ""; for (let la = -75; la <= 75; la += 15) { let s = "", pen = 0; for (let lo = -180; lo <= 180; lo += 5) { const q = g.P(lo, la); if (q[2]) { s += (pen ? "L" : "M") + q[0].toFixed(0) + " " + q[1].toFixed(0); pen = 1; } else pen = 0; } d += s; }
     for (let lo = -180; lo < 180; lo += 15) { let s = "", pen = 0; for (let la = -85; la <= 85; la += 5) { const q = g.P(lo, la); if (q[2]) { s += (pen ? "L" : "M") + q[0].toFixed(0) + " " + q[1].toFixed(0); pen = 1; } else pen = 0; } d += s; }
     set(g.grat, "d", d); };
-  g.lit = (a, b) => { set(g.in, "fill", mix("#8fd18f", "#ffd166", a)); set(g.us, "fill", mix("#8fd18f", "#ffd166", b)); };
+  g.lit = (a, b) => { const ci = mix("#8fd18f", "#ffd166", a), cu = mix("#8fd18f", "#ffd166", b); set(g.in, "fill", ci); set(g.in, "stroke", ci); set(g.us, "fill", cu); set(g.us, "stroke", cu); };
   // a pin on the globe: shown only on the front face
   g.pin = (lon, lat, col, label, o = {}) => { const q = el("g", {}, g.top); q.p = g19Pin(q, col, o.s || .9); q.l = label ? g19Label(q, label, INK, o.fs || 34) : null; q.ll = [lon, lat]; q.dx = o.dx || 0; q.dy = o.dy || -110; if (q.l) tf(q.l, `translate(${q.dx} ${q.dy})`); return q; };
   g.pinRun = (q, t, a, o = {}) => { const [x, y, f, cc] = g.P(q.ll[0], q.ll[1]), k = Math.max(0, pop(t, a, .4)) * ramp(cc, .05, .25); tf(q, `translate(${x} ${y})`); tf(q.p, `scale(${k})`); op(q, f && t > a - .05 ? 1 : 0); if (q.l) op(q.l, ramp(t, a + .15, a + .4) * ramp(cc, .1, .3) * (o.lab === undefined ? 1 : o.lab)); };

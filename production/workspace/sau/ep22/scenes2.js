@@ -6,17 +6,33 @@
    Rule 10: one kind of label per row. Rule 3: gentle; watch with a grown-up, never alone at night. */
 
 // a row of HDB blocks at night (lit windows), along the ground line y (copied from ep20/scenes.js eBlocks, night windows)
-function dBlocks(p, y = 880, o = {}) { const g = el("g", {}, p); const L = o.list || [[-120, 230, 520], [160, 200, 600], [420, 240, 470], [720, 210, 640], [990, 230, 540], [1270, 220, 610], [1540, 230, 500]];
+function dBlocks(p, y = 880, o = {}) { const g = el("g", {}, p); g.win = []; const L = o.list || [[-120, 230, 520], [160, 200, 600], [420, 240, 470], [720, 210, 640], [990, 230, 540], [1270, 220, 610], [1540, 230, 500]];
   L.forEach(([x, w, h], i) => { el("rect", xA({x, y: y - h, width: w, height: h, fill: ["#3d405b", "#4a4e69", "#3c3f58", "#454866"][i % 4], "stroke-width": 5}), g);
-    for (let r = 0; r < Math.floor((h - 50) / 44); r++) for (let c = 0; c < 4; c++) el("rect", {x: x + 16 + c * (w - 32) / 4, y: y - h + 40 + r * 44, width: (w - 32) / 4 - 10, height: 18, fill: ((r * 3 + c + i) % 4) ? "#ffd166" : "#22223b", opacity: .9}, g); });
+    for (let r = 0; r < Math.floor((h - 50) / 44); r++) for (let c = 0; c < 4; c++) { const lit = !!((r * 3 + c + i) % 4), e = el("rect", {x: x + 16 + c * (w - 32) / 4, y: y - h + 40 + r * 44, width: (w - 32) / 4 - 10, height: 18, fill: lit ? "#ffd166" : "#22223b", opacity: .9}, g);
+      if ((r * 5 + c * 3 + i * 7) % 3 === 0) { e.lit = lit; e.ph = ((r * 7 + c * 13 + i * 5) % 17) / 17; g.win.push(e); } } });
+  // 17 Dec: a third of the windows twinkle: lit ones dim and brighten, now and then one goes dark; a dark one lights up for a moment
+  g.run = t => g.win.forEach(e => { const u = Math.sin(t * (1.2 + e.ph * 2.5) + e.ph * 40), v = Math.sin(t * (.9 + e.ph * 1.4) + e.ph * 90);
+    if (e.lit) op(e, v > .82 ? .14 : .55 + .4 * (.5 + .5 * u)); else { set(e, "fill", v > .78 ? "#ffd166" : "#22223b"); op(e, v > .78 ? .6 + .35 * (.5 + .5 * u) : .9); } });
   return g; }
 // a night sky panel (x, y centre; w x h) with n stars and m streaks; tint = the orange city glow (0..1)
 function dSky(p, w, h, n, m, tint, sd) { const g = el("g", {}, p); const c = xClip(g, ["rect", {x: -w / 2, y: -h / 2, width: w, height: h, rx: 30}]);
   el("rect", {x: -w / 2, y: -h / 2, width: w, height: h, fill: xGrad([[0, mix("#03071e", "#3d2a4a", tint)], [1, mix("#0b1d3a", "#e07a5f", tint)]])}, c);
   k22Stars(c, n, sd, -w / 2, -h / 2, w, h * .8); g.sk = []; for (let i = 0; i < m; i++) g.sk.push(k22Streak(c));
-  if (tint > .3) dBlocks(c, h / 2 + 10, {list: [[-w / 2, 120, 200], [-w / 2 + 130, 110, 260], [-w / 2 + 250, 130, 180], [-w / 2 + 390, 120, 240], [-w / 2 + 520, 130, 210]]});
+  if (tint > .3) g.blk = dBlocks(c, h / 2 + 10, {list: [[-w / 2, 120, 200], [-w / 2 + 130, 110, 260], [-w / 2 + 250, 130, 180], [-w / 2 + 390, 120, 240], [-w / 2 + 520, 130, 210]]});
   else { el("path", {d: `M${-w / 2} ${h / 2 - 60} Q0 ${h / 2 - 100} ${w / 2} ${h / 2 - 70} V${h / 2} H${-w / 2} Z`, fill: "#1c2333"}, c); }
   el("rect", {x: -w / 2, y: -h / 2, width: w, height: h, rx: 30, fill: "none", stroke: INK, "stroke-width": 8}, g); return g; }
+
+// 17 Dec: Momo's picture, drawn: a bright room (two lamps glowing, every light on) and a torch switched on: its beam hardly shows
+function dRoom(p, w, h) { const g = el("g", {}, p), c = xClip(g, ["rect", {x: -w / 2, y: -h / 2, width: w, height: h, rx: 30}]);
+  el("rect", {x: -w / 2, y: -h / 2, width: w, height: h, fill: xGrad([[0, "#fffdf0"], [1, "#ffe8a3"]])}, c); el("rect", {x: -w / 2, y: h * .22, width: w, height: h, fill: "#e9c46a"}, c);
+  el("path", {d: `M${-w / 2} ${h * .22} H${w / 2}`, stroke: "#bc8a2c", "stroke-width": 4}, c);
+  g.lamps = [-.3, .3].map(f => { const L = el("g", {transform: `translate(${w * f} ${-h / 2})`}, c); el("path", {d: "M0 0 V34", stroke: INK, "stroke-width": 4}, L);
+    L.gl = el("circle", {cy: 60, r: 70, fill: "#fff3b0", opacity: .85, filter: "url(#blur)"}, L); el("path", xA({d: "M-30 64 Q0 22 30 64 Z", fill: "#ffd166", "stroke-width": 4}), L); return L; });
+  g.tor = el("g", {}, c); g.beam = el("path", {d: "M50 -12 L250 -62 L250 62 L50 12 Z", fill: "#ffffff", opacity: .4}, g.tor);
+  el("rect", xA({x: -46, y: -15, width: 84, height: 30, rx: 9, fill: "#495057", "stroke-width": 4}), g.tor); el("rect", xA({x: 34, y: -21, width: 18, height: 42, rx: 6, fill: "#adb5bd", "stroke-width": 4}), g.tor);
+  el("rect", {x: -w / 2, y: -h / 2, width: w, height: h, rx: 30, fill: "none", stroke: INK, "stroke-width": 8}, g);
+  g.run = t => { g.lamps.forEach((L, i) => op(L.gl, .75 + .2 * Math.sin(t * 2.4 + i * 2))); tf(g.tor, `translate(${-w * .26} ${h * .1}) rotate(${f1(-8 + 4 * Math.sin(t * 1.3))})`); op(g.beam, .3 + .1 * Math.sin(t * 5)); };
+  return g; }
 
 /* ======================================================================================================================
    SINGAPORE (sg1, sgB, sgM, sg1b, sg2; v2 Socratic): the real map of Singapore at night, "Yes!" -> on "But" the city at night, its glow
@@ -29,10 +45,11 @@ S.worldSG = (() => { const s = scene("worldSG", "#0b1d3a", "#13214d"), st = xWho
   for (let i = 0; i < 26; i++) el("circle", {cx: 300 + rnd() * 1050, cy: 330 + rnd() * 280, r: 40 + rnd() * 50, fill: "#ffb703", opacity: .22, filter: "url(#blur)"}, s.glA);
   s.pin = g19Pin(s.A); s.lbl = g19Label(s.A, "📍 SINGAPORE", "#e63946", SHORT ? 58 : 54); s.yes = chip(s.A, "✅ YES! YOU CAN SEE IT", "#2d6a4f", {fs: SHORT ? 58 : 50});
   s.B = el("g", {}, st); s.skyB = el("rect", {x: -900, y: -1700, width: 3600, height: 2600, fill: xGrad([[0, "#1b1b3a"], [.6, "#6d4a6b"], [1, "#f4a261"]])}, s.B);
-  s.stB = k22Stars(s.B, 30, 13, -200, -100, 2000, 500); s.glowB = el("ellipse", {cx: 810, cy: 820, rx: 1400, ry: 500, fill: "#ffb703", opacity: .3, filter: "url(#blur)"}, s.B); dBlocks(s.B, 980);
+  s.stB = k22Stars(s.B, 30, 13, -200, -100, 2000, 500); s.glowB = el("ellipse", {cx: 810, cy: 820, rx: 1400, ry: 500, fill: "#ffb703", opacity: .3, filter: "url(#blur)"}, s.B); s.blkB = dBlocks(s.B, 980);
   s.brB = chip(s.B, "💡 A VERY BRIGHT CITY AT NIGHT", "#e85d04", {fs: SHORT ? 58 : 48}); s.fB = [0, 1, 2].map(() => k22Streak(s.B)); s.basB = xBud(s.B, "basil");
-  s.cuM = xCU(st, "momo", "#1b1b3a", "#6d4a6b", d => { s.mk1 = dSky(d, SHORT ? 400 : 360, SHORT ? 330 : 300, 14, 2, .9, 5); s.mk2 = dSky(d, SHORT ? 400 : 360, SHORT ? 330 : 300, 180, 6, 0, 6);
-    s.mr = [xRows(d, "city sky", "a few", INK, "#e85d04", 44, 38), xRows(d, "dark sky", "more", INK, "#2d6a4f", 44, 38)]; s.torch = g19Label(d, "🔦 a torch in a bright room", "#3a0ca3", 40); });
+  s.cuM = xCU(st, "momo", "#1b1b3a", "#6d4a6b", d => { s.mk1 = dSky(d, SHORT ? 400 : 340, SHORT ? 330 : 280, 14, 2, .9, 5); s.mk2 = dSky(d, SHORT ? 400 : 340, SHORT ? 330 : 280, 180, 6, 0, 6);
+    s.mr = [xRows(d, "city sky", "a few", INK, "#e85d04", 44, 38), xRows(d, "dark sky", "more", INK, "#2d6a4f", 44, 38)]; s.room = dRoom(d, SHORT ? 560 : 500, SHORT ? 330 : 280);
+    s.torch = chip(d, "🔦 a torch in a bright room", "#3a0ca3", {fs: SHORT ? 46 : 40}); s.hide = chip(d, "💡 city lights hide the faint ones", "#e85d04", {fs: SHORT ? 46 : 36}); });
   s.C = el("g", {}, st); g19Map(s.C, M, {land: "#ffd166", sea: "#0b1d3a"}); s.glC = el("g", {}, s.C); seed = 14;
   for (let i = 0; i < 40; i++) el("circle", {cx: 120 + rnd() * 1300, cy: 300 + rnd() * 360, r: 50 + rnd() * 60, fill: "#fff3b0", opacity: .3, filter: "url(#blur)"}, s.glC);
   s.atl = xCard(s.C, "A WORLD ATLAS OF NIGHT SKIES · 2016", "#e85d04", 1180, 250); xT(s.atl, 0, 60, "the most light-polluted country", 60, INK, {class: ""});
@@ -50,14 +67,19 @@ S.worldSG = (() => { const s = scene("worldSG", "#0b1d3a", "#13214d"), st = xWho
     // v2: Momo's close-up covers her line; the shots are picked in time order (the episode and Short 2 have different orders)
     xPick(t, [[s.A, TL.cues.sg1 && TL.cues.sg1.yes !== undefined ? -1e9 : 1e9], [s.B, tB], [s.C, tC], [s.D, 1e9], [s.E, tE], [s.F, tF], [s.G, tG]].sort((p, q) => p[1] - q[1]));
     if (inM) [s.A, s.B, s.C, s.D, s.E, s.F, s.G].forEach(g => xVis(g, false));
-    if (xCUrun(s.cuM, "sgM", t, {pose: ["thinking", "pointing"], pre: .2, post: .6, x: 420})) { const m = (w, f) => xW("sgM", w, f);
-      // places in the close-up's own frame (a Short's decor layer is scaled .8 about (1220, 400) -> (600, 170): these land at Short (290|790, 255), rows 470, torch 95)
-      const P = SHORT ? {s1: [832.5, 506], s2: [1457.5, 506], r: 775, to: [1137.5, 306]} : {s1: [800, 360], s2: [1170, 360], r: 630, to: [990, 110]};
-      tf(s.mk1, `translate(${P.s1[0]} ${P.s1[1]}) scale(${Math.max(0, pop(t, m("city", .7) - .3))})`); tf(s.mk2, `translate(${P.s2[0]} ${P.s2[1]}) scale(${Math.max(0, pop(t, m("faint", .85) - .3))})`);
-      popAt(s.mr[0], P.s1[0], P.r, t, m("city", .7)); popAt(s.mr[1], P.s2[0], P.r, t, m("faint", .85)); popAt(s.torch, P.to[0], P.to[1], t, m("torch", .3));
+    if (xCUrun(s.cuM, "sgM", t, {pose: ["thinking", "pointing"], pre: .2, post: .6, x: 380})) { const m = (w, f) => xW("sgM", w, f);
+      // places in the close-up's own frame (a Short's decor layer is scaled .8 about (1220, 400) -> (600, 170), then the box: frame y = 713 + .72 (y - 400))
+      // 17 Dec: on "torch" the picture of a torch in a bright room (chip and picture agree); on "all the lights on" the two skies, the dark one about
+      // 2 s earlier than before, and the chip turns to what they show; in a Short all of it sits higher, clear of Momo's ears
+      const P = SHORT ? {s1: [832.5, 410], s2: [1457.5, 410], r: 680, to: [1137.5, 167], rm: [1145, 410]} : {s1: [870, 390], s2: [1235, 390], r: 720, to: [1050, 150], rm: [1050, 390]};
+      const tT = m("torch", .3), tP = m("lights", .5) - .2, tR = Math.min(tT, xSeg("sgM").t0 + .15);   /* the room is up from her first word */
+      tf(s.room, `translate(${P.rm[0]} ${P.rm[1]}) scale(${(Math.max(0, pop(t, tR)) * (1 - ease(ramp(t, tP - .35, tP)))).toFixed(3)})`); op(s.room, t > tR - .05 && t < tP ? 1 : 0); s.room.run(t);
+      popAt(s.torch, P.to[0], P.to[1], t, tT); op(s.torch, ramp(t, tT - .05, tT + .1) * (1 - ramp(t, tP - .25, tP))); popAt(s.hide, P.to[0], P.to[1], t, tP + .6);
+      tf(s.mk1, `translate(${P.s1[0]} ${P.s1[1]}) scale(${Math.max(0, pop(t, tP))})`); tf(s.mk2, `translate(${P.s2[0]} ${P.s2[1]}) scale(${Math.max(0, pop(t, tP + .35))})`); s.mk1.blk && s.mk1.blk.run(t);
+      popAt(s.mr[0], P.s1[0], P.r, t, tP + .15); popAt(s.mr[1], P.s2[0], P.r, t, tP + .5);
       [s.mk1, s.mk2].forEach((g, k) => g.sk.forEach((sk, i) => { const per = g.sk.length * (k ? .45 : 1.6) + .5; let st0 = tM + .3 + i * (k ? .45 : 1.6); if (t > st0 + per) st0 += per * Math.floor((t - st0) / per); k22StreakRun(sk, t, st0, .6, 120 - i * 30, -140 + (i % 3) * 50, -40 - i * 30, -20 + (i % 3) * 50, 130, 4, .9); })); }
     g19PinRun(s.pin, 810, 470, t, tA + .5); popAt(s.lbl, 810, 300, t, a("singapore", .1) + .1); popAt(s.yes, 810, 830, t, a("yes", .2));
-    const tBr = xW("sgB", "bright", .8); op(s.glowB, .2 + .3 * ramp(t, tBr, tBr + .8)); popAt(s.brB, 810, 120, t, tBr);
+    s.blkB.run(t); const tBr = xW("sgB", "bright", .8); op(s.glowB, .2 + .3 * ramp(t, tBr, tBr + .8)); popAt(s.brB, 810, 120, t, tBr);
     s.fB.forEach((g, i) => { const per = 3.3; let st0 = tB + .6 + i * 1.1; if (t > st0 + per) st0 += per * Math.floor((t - st0) / per); k22StreakRun(g, t, st0, .6, 420 + i * 420, 120 + (i % 2) * 90, 220 + i * 420, 250 + (i % 2) * 90, 200, 4, .8); op(g, .28 * +g.getAttribute("opacity")); });
     xShow(s.basB, 1420, 1000, 400, sB && xIn(t, sB.t0, sB.t1 + .6) ? xGest("basil", "sgB", t, ["thinking", "oops"], {post: .6}) : (t > a("spot", .5) - .3 ? "thinking" : "sit"), t, {flip: true}); op(s.basB, ramp(t, tB + .2, tB + .5));
     op(s.glC, ramp(t, tC + .1, tC + 1)); popAt(s.atl, 810, 150, t, c1("light-polluted", .8) - .2, SHORT ? 1.25 : .9);
@@ -77,13 +99,39 @@ S.worldSG = (() => { const s = scene("worldSG", "#0b1d3a", "#13214d"), st = xWho
    INDIA (in1): the real map of India (Natural Earth); the best nights 13 and 14 December; city lights glow at Delhi and Mumbai ->
    on "One of India's darkest" the map turns to Ladakh: a pin on Hanle (32.78 N, 78.96 E) -> on "In twenty twenty-two" a dark mountain
    sky full of stars, the observatory's white dome, a family wrapped up warm; card "HANLE DARK SKY RESERVE · LADAKH · 2022"; lights kept low. */
+/* 17 Dec 2026: the Himalaya as a snowy mountain band over the top of the India map. Natural Earth draws the de-facto line through Kashmir
+   and Ladakh (a narrow "horn"), which is sensitive for Indian viewers: the band covers everything north of the foothills (from Kashmir to
+   Arunachal, Nepal's and Bhutan's northern edges and Kalapani included), so no border line shows up there; Hanle's pin sits on the snow.
+   Map units: x = 810 + (lon - 84) * 30, y = 480 - (lat - 21.5) * 30. Clouds drift across it, so it is never still. */
+function wHimal(p) { const g = el("g", {}, p), K = [[-700, 210], [90, 216], [570, 228], [660, 234], [720, 252], [810, 276], [900, 294], [960, 310],
+    [1050, 306], [1140, 304], [1200, 314], [1290, 308], [1500, 290], [2600, 270]];   /* 17 Dec: lower in the east, over Arunachal's tip too */
+  const edge = x => { let i = 0; while (i < K.length - 2 && x > K[i + 1][0]) i++; const [x0, y0] = K[i], [x1, y1] = K[i + 1], u = Math.max(0, Math.min(1, (x - x0) / (x1 - x0)));
+    return y0 + (y1 - y0) * u + 5 * Math.sin(x / 37) + 3 * Math.sin(x / 13); };
+  let d = "M-700 -900 L2600 -900"; for (let x = 2600; x >= -700; x -= 20) d += ` L${x} ${edge(x).toFixed(1)}`; d += " Z";
+  el("path", {d, fill: "#dfe7ef"}, g);
+  seed = 91; const back = el("g", {}, g); for (let x = -680; x < 2600; x += 70 + rnd() * 40) { const e = edge(x) - 70 - rnd() * 90, w = 50 + rnd() * 40, h = 55 + rnd() * 50;
+    el("path", {d: `M${(x - w).toFixed(0)} ${(e + 30).toFixed(0)} L${x.toFixed(0)} ${(e - h).toFixed(0)} L${(x + w).toFixed(0)} ${(e + 30).toFixed(0)} Z`, fill: "#c3cfdc"}, back);
+    el("path", {d: `M${(x - w * .34).toFixed(0)} ${(e - h * .62).toFixed(0)} L${x.toFixed(0)} ${(e - h).toFixed(0)} L${(x + w * .34).toFixed(0)} ${(e - h * .62).toFixed(0)} L${(x + w * .12).toFixed(0)} ${(e - h * .54).toFixed(0)} L${(x - w * .1).toFixed(0)} ${(e - h * .6).toFixed(0)} Z`, fill: "#fff"}, back); }
+  el("path", {d: d.replace("M-700 -900 L2600 -900", "M2600 -900").replace(" Z", ""), fill: "none", stroke: "#64748b", "stroke-width": 3, "stroke-linejoin": "round"}, g);
+  const front = el("g", {}, g); for (let x = -690; x < 2600; x += 42 + rnd() * 26) { const e = edge(x), w = 30 + rnd() * 22, h = 40 + rnd() * 36, c = rnd() < .5 ? "#8d99ae" : "#7d8597";
+    el("path", xA({d: `M${(x - w).toFixed(0)} ${(e + 7).toFixed(0)} L${x.toFixed(0)} ${(e - h).toFixed(0)} L${(x + w).toFixed(0)} ${(e + 7).toFixed(0)} Z`, fill: c, "stroke-width": 3}), front);
+    el("path", {d: `M${(x - w * .36).toFixed(0)} ${(e - h * .64).toFixed(0)} L${x.toFixed(0)} ${(e - h).toFixed(0)} L${(x + w * .36).toFixed(0)} ${(e - h * .64).toFixed(0)} L${(x + w * .14).toFixed(0)} ${(e - h * .56).toFixed(0)} L${(x - w * .1).toFixed(0)} ${(e - h * .62).toFixed(0)} Z`, fill: "#fff"}, front); }
+  g.cl = [[300, 120, 1], [980, 70, .8], [1500, 150, 1.1], [-200, 60, .9]].map(([x, y, k]) => { const c = el("g", {opacity: .85}, g);
+    [[-60, 8, 60, 26], [0, -6, 72, 34], [64, 6, 56, 24]].forEach(([cx, cy, rx, ry]) => el("ellipse", {cx: cx * k, cy: cy * k, rx: rx * k, ry: ry * k, fill: "#fff"}, c)); c.x0 = x; c.y0 = y; return c; });
+  g.run = t => g.cl.forEach((c, i) => tf(c, `translate(${(((c.x0 + 14 * t + 300) % 2400) - 300).toFixed(1)} ${(c.y0 + 4 * Math.sin(t * .5 + i)).toFixed(1)})`));
+  g.edge = edge; return g; }
+
 S.worldIN = (() => { const s = scene("worldIN", "#48cae4", "#90e0ef"), st = xWhole(s), M = GEO22.IN;
-  s.A = el("g", {}, st); s.camA = el("g", {}, s.A); g19Map(s.camA, M, {main: "india", mainCol: "#ffd166", land: "#d8f3dc"}); s.cityA = [M.delhi, M.mumbai].map(q => { const g = el("g", {transform: `translate(${q[0]} ${q[1]})`}, s.camA);
+  s.A = el("g", {}, st); s.camA = el("g", {}, s.A); g19Map(s.camA, M, {main: "india", mainCol: "#ffd166", land: "#d8f3dc"}); s.him = wHimal(s.camA); s.cityA = [M.delhi, M.mumbai].map(q => { const g = el("g", {transform: `translate(${q[0]} ${q[1]})`}, s.camA);
     el("circle", {r: 60, fill: "#ff9f1c", opacity: .55, filter: "url(#blur)"}, g); el("circle", {r: 10, fill: "#fff3b0", stroke: INK, "stroke-width": 3}, g); return g; });
-  s.lCity = g19Label(s.camA, "💡 city lights", "#e85d04", SHORT ? 58 : 34); s.lbl = g19Label(s.A, "📍 INDIA", "#e85d04", SHORT ? 58 : 54); s.nt = chip(s.A, "✨ BEST NIGHTS: 13 AND 14 DECEMBER", "#7b2cbf", {fs: SHORT ? 58 : 44});
+  s.lCity = g19Label(s.camA, "💡 city lights", "#e85d04", SHORT ? 58 : 34); s.lbl = g19Label(s.A, "📍 INDIA", "#e85d04", SHORT ? 58 : 54); s.lHim = g19Label(s.camA, "🏔️ the Himalaya mountains", "#3a506b", SHORT ? 58 : 34); s.nt = chip(s.A, "✨ BEST NIGHTS: 13 AND 14 DECEMBER", "#7b2cbf", {fs: SHORT ? 58 : 44});
   s.pin = g19Pin(s.camA, "#7b2cbf"); s.lH = g19Label(s.camA, "Hanle, Ladakh", "#7b2cbf", SHORT ? 58 : 40);
   s.C = el("g", {}, st); s.hC = k22Hanle(s.C); s.fam = [g19Person(s.C, {col: "#9d0208", h: 330, skin: "#c68642", legs: "#22223b"}), g19Person(s.C, {col: "#ffb703", h: 220, skin: "#c68642", legs: "#22223b"})];
-  s.blank = el("path", xA({d: "M-160 -95 Q0 -140 160 -95 L175 0 H-175 Z", fill: "#e76f51", "stroke-width": 6}), s.C);
+  // 17 Dec 2026: no blanket over their legs (the whole family shows, feet on the ground); woolly hats and scarves for a cold night at Hanle
+  s.fam.forEach((f, i) => { const [hc, bc] = [["#264653", "#e9c46a"], ["#e76f51", "#fff"]][i];
+    el("rect", xA({x: -46, y: -244, width: 92, height: 22, rx: 11, fill: hc, "stroke-width": 4}), f.i); el("rect", xA({x: 4, y: -236, width: 22, height: 62, rx: 8, fill: hc, "stroke-width": 4}), f.i);
+    el("path", xA({d: "M-50 -298 Q-52 -362 0 -364 Q52 -362 50 -298 Z", fill: hc, "stroke-width": 5}), f.i); el("rect", xA({x: -54, y: -310, width: 108, height: 20, rx: 10, fill: bc, "stroke-width": 4}), f.i);
+    el("circle", xA({cy: -368, r: 15, fill: bc, "stroke-width": 4}), f.i); });
   s.lamp = el("g", {}, s.C); el("rect", {x: -6, y: -150, width: 12, height: 150, fill: "#495057"}, s.lamp); el("path", xA({d: "M-40 -150 H40 L26 -128 H-26 Z", fill: "#343a40", "stroke-width": 4}), s.lamp);
   el("path", {d: "M-24 -126 L-70 0 H70 L24 -126 Z", fill: "#ffe8a3", opacity: .25}, s.lamp); s.lowL = g19Label(s.C, "💡 lights kept low", "#3a0ca3", SHORT ? 58 : 40);
   s.card = povCard17(st, "HANLE DARK SKY RESERVE · LADAKH · 2022");
@@ -93,10 +141,10 @@ S.worldIN = (() => { const s = scene("worldIN", "#48cae4", "#90e0ef"), st = xWho
   s.run = t => { const a = (w, f) => xW("in1", w, f), sg = xSeg("in1"), t0 = sg ? sg.t0 : 0, tB = a("one", .4) - .1, tC = a("twenty", .7) - .1;
     xVis(s.A, t < tC); xVis(s.C, t >= tC);
     const kz = ease(ramp(t, tB, tB + 1.2)), H = M.hanle; tf(s.camA, `translate(${lerp(810, 810, kz)} ${lerp(480, 520, kz)}) scale(${lerp(1, 2.3, kz)}) translate(${-lerp(810, H[0], kz)} ${-lerp(480, H[1], kz)})`);
-    popAt(s.lbl, 1250, 200, t, a("india", .05) + .1); op(s.lbl, 1 - ramp(t, tB, tB + .3)); popAt(s.nt, 810, 830, t, a("thirteenth", .2)); op(s.nt, 1 - ramp(t, tB, tB + .3));
+    s.him.run(t); { const th = a("india", .05) + .5; popAt(s.lHim, 1120, 150, t, th); op(s.lHim, ramp(t, th - .05, th + .1) * (1 - ramp(t, tB, tB + .3))); } popAt(s.lbl, 800, 430, t, a("india", .05) + .1); op(s.lbl, 1 - ramp(t, tB, tB + .3)); popAt(s.nt, 810, 830, t, a("thirteenth", .2)); op(s.nt, 1 - ramp(t, tB, tB + .3));
     popAt(s.lCity, (M.delhi[0] + M.mumbai[0]) / 2 - 220, (M.delhi[1] + M.mumbai[1]) / 2 + 40, t, a("city", .3)); op(s.lCity, ramp(t, a("city", .3), a("city", .3) + .2) * (1 - ramp(t, tB, tB + .3)));
     g19PinRun(s.pin, H[0], H[1], t, a("hanle", .5) - .15, .45); popAt(s.lH, H[0] + 10, H[1] - 40, t, a("hanle", .5), .45);
-    tf(s.fam[0], "translate(480 900) scale(-1 1)"); tf(s.fam[1], "translate(620 900) scale(-1 1)"); s.fam.forEach((f, i) => { f.walk(0); const up = ramp(t, tC + .8 + i * .3, tC + 1.2 + i * .3); tf(f.arm, `translate(0 -210) rotate(${-128 * up + 6 * up * Math.sin(t * 2 + i)})`); }); tf(s.blank, "translate(550 900)");
+    tf(s.fam[0], "translate(480 900) scale(-1 1)"); tf(s.fam[1], "translate(620 900) scale(-1 1)"); s.fam.forEach((f, i) => { f.walk(0); const up = ramp(t, tC + .8 + i * .3, tC + 1.2 + i * .3); tf(f.arm, `translate(0 -210) rotate(${-128 * up + 6 * up * Math.sin(t * 2 + i)})`); });
     s.twH.forEach(q => op(q.e, .35 + .65 * Math.abs(Math.sin(t * q.w + q.p)))); { const n = Math.floor(Math.max(0, t - tC - .6) / 2.6), a0 = tC + .6 + n * 2.6, x0 = 300 + (n * 530) % 1100; k22StreakRun(s.skH, t, a0, .6, x0 + 260, 40 + (n % 3) * 70, x0 - 40, 220 + (n % 3) * 70, 260, 6, .8); }
     tf(s.lamp, "translate(220 900)"); popAt(s.lowL, 230, 650, t, a("low", .85) - .1); pCard(s.card, t, tC + .2, (sg ? sg.t1 : 0) + 1, 90); };
   return s; })();
@@ -149,8 +197,8 @@ S.worldUS = (() => { const s = scene("worldUS", "#48cae4", "#90e0ef"), st = xWho
     if (xCUrun(s.cuP, "pip1", t)) { const sg = xSeg("pip1"); tf(s.gHand, `translate(${(SHORT ? 600 : 560) - 39} ${(SHORT ? 1060 : 1000) - (SHORT ? 232 : 249)}) rotate(-8) translate(${-260 * (1 - ramp(t, sg.t0 - .3, sg.t0 + .4))} 0)`); }   /* 12 Dec: down at Pip's paw, not his cheek */
     // safe: eyes only; missed the peak; next December
     s.bD.run(t); cFamilyRun(s.fD, t, {point: tD + .4, look: true, adPoint: true, poses: ["pointing", "sit", "pointing"]}); popAt(s.safeC, 810, 110, t, c("safe", .3) - .1); popAt(s.eye, 810, 250, t, c("eyes", .6));
-    popAt(s.cal, 810, 540, t, tE + .05, .82); s.cal.ringRun(s.r13, t, tE + .35); s.cal.ringRun(s.r14, t, tE + .55); popAt(s.mis, 810, 110, t, tE + .1); popAt(s.l17, 810, 900, t, tE + .7);
-    popAt(s.cal2, 810, SHORT ? 640 : 540, t, tF + .05, SHORT ? 1.45 : .82); s.st2.forEach((g, i) => tf(g, `translate(${g.c[0]} ${g.c[1]}) scale(${Math.max(0, pop(t, tF + .4 + i * .15))})`)); popAt(s.ev, 810, 110, t, tF + .2); };
+    popAt(s.cal, 810, 540, t, tE - .02, .82); s.cal.ringRun(s.r13, t, tE + .35); s.cal.ringRun(s.r14, t, tE + .55); popAt(s.mis, 810, 110, t, tE + .06); popAt(s.l17, 810, 848, t, tE + .7);   /* 17 Dec: clear of the captions */
+    popAt(s.cal2, 810, SHORT ? 640 : 540, t, tF - .02, SHORT ? 1.45 : .82); s.st2.forEach((g, i) => tf(g, `translate(${g.c[0]} ${g.c[1]}) scale(${Math.max(0, pop(t, tF + .4 + i * .15))})`)); popAt(s.ev, 810, 110, t, tF + .2); };
   return s; })();
 
 /* ======================================================================================================================
@@ -190,10 +238,20 @@ S.try = (() => { const s = scene("try", "#fdf0d5", "#f6d7a7"), st = xWhole(s);
   s.C = el("g", {}, st); cBg(s.C, "#e0fbfc", "#cdb4db"); s.hC = el("g", {}, s.C); [0, 1].forEach(i => el("ellipse", xA({cx: i ? 40 : -40, rx: 70, ry: 44, fill: "#f1c27d", "stroke-width": 6}), s.hC)); s.heatC = k22Heat(s.hC, 4, 70, 130);
   s.dC = el("g", {}, s.C); el("rect", {x: -260, y: -200, width: 520, height: 400, rx: 30, fill: "#03071e"}, s.dC); el("ellipse", {cx: -10, cy: 50, rx: 150, ry: 110, fill: "#f77f00", opacity: .6, filter: "url(#blur)"}, s.dC);
   el("path", {d: "M-120 90 Q-10 -30 100 90 Q-10 40 -120 90 Z", fill: "#ffd60a", opacity: .9}, s.dC); k22Grain(s.dC, 34, 4); s.rC = [xRows(s.C, "your hands", "rubbing", INK, "#e85d04"), xRows(s.C, "space dust", "mostly squashing the air", INK, "#7b2cbf")];
+  s.pz = el("g", {}, s.A); el("path", xA({d: "M-40 70 L30 150 L40 60 Z", fill: "#fff", "stroke-width": 6}), s.pz); el("circle", xA({r: 118, fill: "#fff", "stroke-width": 7}), s.pz);   /* 17 Dec: Basil's paws, zoomed */
+  { const c = xClip(s.pz, ["circle", {r: 112}]); el("rect", {x: -120, y: -120, width: 240, height: 240, fill: "#e0fbfc"}, c); s.pzP = [0, 1].map(i => { const g = el("g", {}, c);
+      el("ellipse", xA({rx: 58, ry: 36, fill: i ? "#2a9d8f" : "#40b3a2", "stroke-width": 6}), g); [-30, -10, 10, 30].forEach(x => el("circle", {cx: x, cy: i ? 30 : -30, r: 7, fill: "#e9f5db", stroke: INK, "stroke-width": 3}, g));
+      el("ellipse", {cx: -14, cy: i ? 6 : -6, rx: 16, ry: 9, fill: "#1d7a6e", opacity: .7}, g); return g; });
+    s.pzM = [-1, 1].map(k => el("path", {d: `M${k * 96} -30 Q${k * 108} 0 ${k * 96} 30`, stroke: INK, "stroke-width": 5, fill: "none", "stroke-linecap": "round"}, c)); s.pzH = k22Heat(c, 3, 40, 70); }
+  s.pzL = g19Label(s.A, "🦎 Basil's paws", "#2a9d8f", 30);
   s.bA = xBud(s.A, "basil"); s.pB2 = xBud(s.B, "pip"); s.mC = xBud(s.C, "momo"); s.p6 = chip(s.C, "📚 MORE IN PRIMARY 6", "#3a86ff", {fs: 46});
   s.run = t => { const a = (w, f) => xW("try", w, f), t0 = SC.try.t0, sP = xSeg("tryP"), sM = xSeg("tryM"), tB = sP ? sP.t0 - .1 : 1e9, tC = sM ? sM.t0 - .1 : 1e9;
     const p = (w, f) => xW("tryP", w, f), m = (w, f) => xW("tryM", w, f), tW = xW("tryB", "warm", .7);
-    xShow(s.bA, 1060, 1000, 380, xGest("basil", "tryB", t, ["surprised", "cheer"], {pre: .2, post: .6}), t, {flip: true}); op(s.bA, ramp(t, t0 + .3, t0 + .6));
+    const tRb = a("rub", .1), rbOn = ramp(t, tRb, tRb + .3) * (1 - ramp(t, tB - .4, tB)), rb = Math.sin(t * 22);   /* 17 Dec: Basil rubs his paws too (his body shakes with it) */
+    xShow(s.bA, 1060, 1000, 380, xGest("basil", "tryB", t, ["surprised", "cheer"], {pre: .2, post: .6}), t, {flip: true, rot: 2.2 * rb * rbOn}); op(s.bA, ramp(t, t0 + .3, t0 + .6));
+    popAt(s.pz, 1010, 500, t, tRb + .2); op(s.pz, ramp(t, tRb + .15, tRb + .3) * (1 - ramp(t, tB - .4, tB))); s.pzP.forEach((g, i) => tf(g, `translate(${f1((i ? -1 : 1) * 16 * rb)} ${i ? 22 : -22}) rotate(${i ? 6 : -6})`));
+    s.pzM.forEach((e, i) => op(e, .3 + .7 * Math.abs(Math.sin(t * 11 + i)))); tf(s.pzH, `translate(0 -70) scale(${(.5 * Math.max(0, pop(t, tW))).toFixed(3)})`); s.pzH.L.forEach((l, i) => op(l, .8 + .2 * Math.sin(t * 6 + i)));
+    popAt(s.pzL, 715, 440, t, tRb + .5); op(s.pzL, ramp(t, tRb + .45, tRb + .6) * (1 - ramp(t, tB - .4, tB)));
     xShow(s.pB2, 1570, 990, 320, xGest("pip", "tryP", t, "pointing", {post: .6}), t, {flip: true}); xShow(s.mC, 1570, 990, 300, xGest("momo", "tryM", t, "pointing", {post: .6}), t, {flip: true});   /* 17 Dec: beside the cards, clear of the captions */
     popAt(s.p6, 810, 110, t, xW("try2", "six", .75));
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, t >= tC);

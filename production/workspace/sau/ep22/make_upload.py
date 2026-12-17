@@ -71,10 +71,11 @@ V = [{"id": "sau-ep22", "hold": True, "made_for_kids": True, "at": "SET_BY_PAREN
       "playlist": "TheOneApp, Explored", "title": TITLE, "desc": desc, "tags": TAGS, "_ok": OK},
      {"id": "sau-ep22-s1", "hold": True, "made_for_kids": True, "at": "SET_BY_PARENT", "file": f"{OUT}/short1.mp4", "thumb": f"{H}/thumb_short1.jpg", "captions": f"{H}/short1.srt",
       "playlist": "TheOneApp Shorts", "title": "A Shooting Star Is NOT A Star?! Ride Inside One #Shorts",
-      "desc": ("Ride inside a shooting star! It is one tiny grain of space dust that hits our air at 35 kilometres a second. The air in front "
-               "of it gets squashed and rubs past it, and squashed air heats up so much it glows. That long, bright streak is mostly glowing "
-               "hot air, much bigger than the dust. (NASA Science, Geminids; NASA Space Place; Scientific American, The Science of Shooting Stars; "
-               "ESA; MOE Primary 6 Science: energy conversion)" + WATCH + FOOT),
+      "desc": ("Ride inside a shooting star! Heart asks, and Pip, Momo and Basil work it out. It is not a star: it is one tiny grain of space "
+               "dust, about the size of a grain of sand, plunging into our air. It squashes the air in front of it, and squashed air heats up "
+               "(feel a bicycle pump get warm) so much that it glows. That long, bright streak is mostly glowing hot air, much bigger than the "
+               "dust. (NASA Science, Geminids; NASA Space Place; Scientific American, The Science of Shooting Stars; ESA; MOE Primary 6 "
+               "Science: energy conversion)" + WATCH + FOOT),
       "tags": ["shooting star", "meteor", "geminids", "space dust", "energy conversion", "shorts", "theoneapp explored"], "_ok": OK},
      {"id": "sau-ep22-s2", "hold": True, "made_for_kids": True, "at": "SET_BY_PARENT", "file": f"{OUT}/short2.mp4", "thumb": f"{H}/thumb_short2.jpg", "captions": f"{H}/short2.srt",
       "playlist": "TheOneApp Shorts", "title": "How To See A Shooting Star (Even From A Bright City!) #Shorts",

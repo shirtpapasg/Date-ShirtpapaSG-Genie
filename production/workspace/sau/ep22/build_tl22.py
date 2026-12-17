@@ -8,6 +8,8 @@
   - three natural sounds of our own (one-line ffmpeg sounds, as the old kit): "crickets" (a warm night by the sea), "gasp" (the pupil's soft
     in-breath), "rub" (two hands rubbing fast);
   - 17 Dec 2026 (v2): "about fifty kilometres" -> "about 50 km" (the Socratic journey's Singapore sum);
+  - captions never flash: a piece on screen for under 0.55 s ("Hmm.", "all.", "Way,") joins its neighbour in the same line, and a piece too
+    wide for the frame (33 letters in a Short) is split in two;
   - the no-music guard covers EP22's BE THE THING journey: from the countdown to the first scene back on the beach ("beach"), no pad_* there.
   Everything else as EP20: sounds on words ("ding", "video" / "word#2" / "word+0.3"), levels ("pad_wonder@-12"), "beds".
     /home/user/heart-tts/venv/bin/python ep22/build_tl22.py ep22/ep22_segments.json ep22/aud ep22/ep22      (from workspace/sau)"""
@@ -109,14 +111,35 @@ def capwords(ws):
                 out.append({"t": dst + tail, "a": seq[0]["a"], "b": seq[-1]["b"]}); i += n; break
         else: out.append(ws[i]); i += 1
     return out
-chunks = []
-for s in segs:
+chunks = []; owner = []
+for si, s in enumerate(segs):
     if s["scene"] == "nyk": continue                      # the big title says it
     cur = []
     for w in capwords(s["words"]):
         cur.append(w)
-        if w["t"][-1] in ".,?!" or len(cur) >= 5: chunks.append(cur); cur = []
-    if cur: chunks.append(cur)
+        if w["t"][-1] in ".,?!" or len(cur) >= 5: chunks.append(cur); owner.append(si); cur = []
+    if cur: chunks.append(cur); owner.append(si)
+# no caption flashes: a chunk on screen for under 0.55 s joins a neighbour in the same line (at most 7 words, and short
+# enough for the pill to keep 40 px clear of the frame edges: 33 letters in a Short, 46 in the episode)
+LIM = 33 if "short" in os.path.basename(OUT) else 46
+_len = lambda c: sum(len(w["t"]) + 1 for w in c)
+for i in range(len(chunks) - 1, -1, -1):           # split a chunk that is too wide for the frame
+    c = chunks[i]
+    if _len(c) > LIM and len(c) > 1:
+        k = min(range(1, len(c)), key=lambda k: abs(_len(c[:k]) - _len(c[k:]))); chunks[i:i + 1] = [c[:k], c[k:]]; owner[i:i + 1] = [owner[i]] * 2
+def _dur(i):
+    nxt = chunks[i + 1][0]["a"] if i + 1 < len(chunks) else 1e9
+    return min(nxt, chunks[i][-1]["b"] + .7) - chunks[i][0]["a"]
+_stuck = set()
+while True:
+    short = [i for i in range(len(chunks)) if _dur(i) < .55 and id(chunks[i][0]) not in _stuck]
+    if not short: break
+    i = min(short, key=_dur); c = chunks[i]
+    prv = i > 0 and owner[i - 1] == owner[i] and len(chunks[i - 1]) + len(c) <= 7 and _len(chunks[i - 1] + c) <= LIM
+    nxt = i + 1 < len(chunks) and owner[i + 1] == owner[i] and len(chunks[i + 1]) + len(c) <= 7 and _len(chunks[i + 1] + c) <= LIM
+    if prv and (chunks[i - 1][-1]["t"][-1] not in ".?!" or not nxt): chunks[i - 1] += c; del chunks[i]; del owner[i]
+    elif nxt: chunks[i + 1] = c + chunks[i + 1]; del chunks[i]; del owner[i]
+    else: _stuck.add(id(c[0]))
 caps = []
 for i, c in enumerate(chunks):
     nxt = chunks[i + 1][0]["a"] - .06 if i + 1 < len(chunks) else c[-1]["b"] + .6

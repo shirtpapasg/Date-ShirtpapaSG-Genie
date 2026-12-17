@@ -17,7 +17,7 @@ if [ "$1" != "page" ]; then
     for X in voice sfx; do [ -L ep22/${V}_$X.wav ] || { rm -f ep22/${V}_$X.wav; ln -s /dev/shm/ep22/${V}_$X.wav ep22/${V}_$X.wav; }; done   # the root disk is small: tracks live in /dev/shm
     $PY ep22/voice22.py ep22/${V}_segments.json ep22/$A > /dev/null 2>&1
     $PY ep22/build_tl22.py ep22/${V}_segments.json ep22/$A ep22/$V | grep -E "PROPORTIONAL|WARN|END|stopped|error" || true
-    [ $V = ep22 ] && $PY ep22/amb22.py mix ep22; done   # the micro-journey's beds, whooshes, the air's hiss and roar, crackle and "aha" chimes
+    [ $V = short2 ] || $PY ep22/amb22.py mix $V; done   # the micro-journey's beds, whooshes, the air's hiss and roar, crackle and "aha" chimes
 fi
 LIBS=common.js,geo_map.js,ep22/geo22.js,ep22/kid22.js,ep22/spr22.js,ep22/mouth22.js,ep22/lib22.js,buddy_motion.js,ep22/kit22.js,kit_fixes.js,ep22/scenes.js,ep22/scenes2.js,ep22/pov.js,ep22/mw22.js
 python3 build_page.py ep22/ep22_segments.json ep22/ep22_tl.json $LIBS ep22/ep22_page.html 1920x1080

@@ -84,10 +84,16 @@ SEG = [
   {"id": "e1d", "scene": "energy", "who": "momo", "text": "Heat and light! So the dust's kinetic energy changed into heat energy and light energy!",
    "sfx": [["pop", "heat"], ["pop", "light"], ["whoosh@-4", "changed"], ["chime@-4", "light#2+0.4"]]},
   {"id": "e1e", "scene": "energy", "who": "basil", "text": "And the glowing air gives out its own light. So a shooting star is a source of light!", "sfx": [["sparkle", "glowing"], ["ding@-4", "source"]]},
-  # ---- THE NEWS (a soft music bed from n1)
-  {"id": "momo2", "scene": "news", "who": "momo", "text": "Does this December shower have a name?", "sfx": [["ping@-6", 0.0]]},
-  {"id": "n1", "scene": "news", "text": "It does! It's called the Geminid meteor shower, because the shooting stars seem to come from the stars of Gemini. Most meteor showers come from comets, but the Geminids come from an asteroid: Phaethon, the rock you saw! The American Meteor Society says it's usually the strongest meteor shower of the year.",
-   "sfx": [["ding", "does"], ["sparkle", "gemini"], ["whoosh", "comets"], ["pop", "asteroid"], ["ping", "american"], ["tada@-4", "strongest"]]},
+  # ---- THE NEWS (a soft music bed from n1a)
+  {"id": "momo2", "scene": "news", "who": "momo", "text": "Ooh! Does this December shower have a name?", "sfx": [["ping@-6", 0.0]]},
+  # 17 Dec 2026 (fixes): Heart asks where the streaks seem to come from over Gemini's stars; Pip and Basil answer (the radiant; an asteroid)
+  {"id": "n1a", "scene": "news", "text": "It does! Where do the streaks seem to come from?", "sfx": [["ding", "does"]]},
+  {"id": "n1b", "scene": "news", "who": "pip", "text": "They all seem to come from the stars of Gemini!", "sfx": [["sparkle", "gemini"]]},
+  {"id": "n1c", "scene": "news", "text": "Yes! So we call it the Geminid meteor shower. Most meteor showers come from comets. Where does this one come from?",
+   "sfx": [["ding@-4", "geminid"], ["whoosh", "comets"]]},
+  {"id": "n1d", "scene": "news", "who": "basil", "text": "From an asteroid! Phaethon, the giant rock on our dust trail!", "sfx": [["pop", "asteroid"]]},
+  {"id": "n1e", "scene": "news", "text": "The American Meteor Society says it's usually the strongest meteor shower of the year.",
+   "sfx": [["ping", "american"], ["tada@-4", "strongest"]]},
   {"id": "n2", "scene": "news", "text": "In twenty twenty-six, it peaked on the nights of the thirteenth and fourteenth of December. And the Moon was only a thin crescent that set before midnight, so the sky stayed nice and dark.",
    "sfx": [["pop", "thirteenth"], ["pop", "fourteenth"], ["whoosh", "moon"], ["sparkle@-6", "dark"]]},
   # ---- THE WORLD: Singapore (v2: the buddies find out why the city hides them), India, the USA (real maps)
@@ -128,17 +134,8 @@ SEG = [
   # the teacher, 5 Dec 2026: "click like and subscribe" at the end of ALL videos (Heart, to the grown-ups; the beat is S.subx)
   {"id": "sub", "scene": "subx", "text": "Grown-ups, if you liked this, click like and subscribe for more science from your world!"},
 ]
-# v1 lines the Shorts still cut from (SCRIPT.md section 6; the episode now has the v2 lines above). Short 1 keeps v1's first-person journey
-# (pov.js povTrail, povApproach, povEntry, povStreak), as the EP21 pilot's Shorts kept theirs.
-OLD = [{"id": "j1", "scene": "povTrail", "soft": True, "text": "You are one tiny grain of space dust. Long ago, you broke off a giant space rock, an asteroid called Phaethon. Scientists are still working out exactly how."},
-  {"id": "j5", "scene": "povApproach", "soft": True, "text": "You hit the top of our air at thirty-five kilometres every second. That's right across Singapore in under two seconds!",
-   "sfx": [["wind@-10", 0.0], ["ping@-4", "singapore"], ["ep09_zip", "across"], ["ding@-6", "seconds"]]},
-  {"id": "j6", "scene": "povEntry", "silent": 2.6, "sfx": [["hiss", 0.1], ["rush@-2", 0.4], ["wind@-6", 0.2]]},
-  {"id": "j7", "scene": "povEntry", "soft": True, "text": "You slam into the air so fast that the air in front of you gets squashed, and rubs past you. Squashed air heats up, a lot! It gets so hot, it glows.",
-   "sfx": [["rush@-4", 0.0], ["thud@-6", "slam"], ["squeeze@-8", "squashed"], ["hiss@-4", "rubs"], ["roar@-8", "heats"], ["flame_roar@-10", "glows"]]},
-  {"id": "j10", "scene": "povStreak", "soft": True, "text": "That long, bright streak isn't really you. It's mostly the glowing hot air around you, much bigger than you are. About a hundred kilometres up, way higher than any plane flies, you burn up completely."}]
 # music: soft wonder beds under the news and the world tour, and under the close (none in the journey, the energy talk or the Try this)
-BEDS = [["pad_wonder", "n1", "safe", -15], ["pad_wonder", "close", "close", -15]]
+BEDS = [["pad_wonder", "n1a", "safe", -15], ["pad_wonder", "close", "close", -15]]
 
 spec = {"episode": "SAU EP22", "title": "Geminids! How does a speck of dust become a shooting star?",
         "tag": "🌏 TheOneApp, Explored · EP 22 · Geminids",
@@ -176,19 +173,26 @@ for s in SEG:
 json.dump(spec, open(f"{H}/ep22_segments.json", "w"), indent=1, ensure_ascii=False); print("wrote ep22_segments.json", len(SEG), "segments")
 
 # ---- the Shorts (SCRIPT.md section 6; SHORTS_BRIEF): the episode's own words; "new": a new sentence; "new_cut": a cut of an episode line.
-# A cut keeps its episode id, so the scenes' word cues and the buddies' lip-sync still work.
-E = {x["id"]: x for x in OLD}; E.update({x["id"]: x for x in SEG if x["id"] not in E})
+# A cut keeps its episode id, so the scenes' word cues still work; only Heart's lines are cut under their own id (they have no lip-sync).
+# A buddy's cut gets its own id ending in "s" (the lip-sync file is shared by id); mw22.js reads "j7as" where its cues ask for "j7a".
+E = {x["id"]: x for x in SEG}
 def ep(i, **kw): d = dict(E[i]); d.pop("hold", None); d.pop("shots", None); d.update(kw); return d
 WATCH = {"id": "watch", "scene": "watchS", "text": "Watch the full episode on TheOneApp, Explored.", "hold": 0.2}
 NYK_S = dict(E["nyk"], hold=0.6)
 SUB_S = {"id": "sub", "scene": "subx", "text": "Grown-ups, click like and subscribe!"}     # as EP17, EP19 and EP20's Shorts
-# Short 1 (the journey): "A shooting star isn't a star. So what is it?" (the streak is mostly glowing hot air round a speck of dust)
+# Short 1 (the journey, Socratic, 17 Dec 2026): "A shooting star isn't a star. So what is it?" Heart only asks; the buddies work it out on
+# the episode's own micro-journey: Basil thinks we ride a star, Momo tests it (dark, bumpy, tiny as a grain of sand); it gets hot, Heart's
+# bicycle-pump clue, Pip and Momo: squashed air heats up and glows; from far away, Pip: most of the light is the glowing hot air.
 S1 = [{"id": "q1", "scene": "qcard", "text": "A shooting star isn't a star. So what is it?", "new": True},
-      ep("j0", silent=2.0, sfx=[["space_warp", 0.2], ["whoosh", 0.9], ["sparkle", 1.5]]),
-      ep("j1", text="You are one tiny grain of space dust.", new_cut=True, sfx=[["deep@-12", 0.0], ["pass_by@-4", "tiny"], ["pass_by@-6", "dust"]]),
-      ep("j5"), ep("j6", silent=2.0, sfx=[["hiss", 0.05], ["rush@-2", 0.3], ["wind@-6", 0.1]]), ep("j7"),
-      ep("j10", text="That long, bright streak isn't really you. It's mostly the glowing hot air around you, much bigger than you are.", new_cut=True,
-         sfx=[["wind@-14", 0.0], ["reveal", "streak"], ["pop", "air"], ["chime@-6", "are"]]),
+      ep("j0", silent=1.6, sfx=[["space_warp", 0.2], ["whoosh", 0.8], ["sparkle", 1.3]]),
+      ep("j1a", text="We've shrunk down. What are we riding on?", new_cut=True),
+      ep("j1b"), ep("j1c"),
+      ep("j6", silent=1.6),
+      {"id": "j7as", "scene": "mwEntry", "who": "basil", "text": "Whoa! It's getting hot!", "new_cut": True},
+      ep("j7c"), ep("j7d"), ep("j7e"),
+      ep("j10", silent=1.2),
+      ep("j11a", text="Look from far away. Is all that light our grain?", new_cut=True),
+      ep("j11c"),
       WATCH, NYK_S, SUB_S]
 # Short 2 (a real-life angle): "Want to see a shooting star? Here's how!" (Singapore is the most light-polluted country, and Momo's torch
 # explains why that hides them; a dark place, clear skies, 30 minutes; the Geminids come back every December)
@@ -205,9 +209,9 @@ S2 = [{"id": "q2", "scene": "qcard", "text": "Want to see a shooting star? Here'
       ep("safe", text="Watching the sky is safe, and you only need your eyes. The Geminids come back every December!", new_cut=True,
          sfx=[["ding", "watching"], ["pop", "eyes"], ["sparkle", "back"], ["ding@-4", "december"]]),
       WATCH, NYK_S, SUB_S]
-for n, segs, title, kws in (("short1", S1, "A shooting star isn't a star. So what is it?", [["j7", "squashed", "SQUASHED AIR GLOWS", "#e85d04"]]),
+for n, segs, title, kws in (("short1", S1, "A shooting star isn't a star. So what is it?", [["j7e", "squashed", "SQUASHED AIR GLOWS", "#e85d04"]]),
                             ("short2", S2, "Want to see a shooting star? Here's how!", [["sg1b", "light-polluted", "LIGHT POLLUTION", "#2d6a4f"]])):
-    json.dump({"episode": f"SAU EP22 {n}", "title": title, "tag": "🌏 TheOneApp, Explored", "outro": 1.6, "kws": kws, "gaps": [0.45, 0.6], "segments": segs},
+    json.dump({"episode": f"SAU EP22 {n}", "title": title, "tag": "🌏 TheOneApp, Explored", "outro": 1.6, "kws": kws, "gaps": [0.35, 0.5] if n == "short1" else [0.45, 0.6], "segments": segs},
               open(f"{H}/{n}_segments.json", "w"), indent=1, ensure_ascii=False); print("wrote", n, len(segs), "segments")
 
 # ---- estimated running time (EP19/EP20's measured rates: Heart 2.6 words/s, soft 2.35, buddies 2.9, countdown 4.7 s)

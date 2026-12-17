@@ -5,15 +5,15 @@
  "outro": 1.6,
  "kws": [
   [
-   "j7",
+   "j7e",
    "squashed",
    "SQUASHED AIR GLOWS",
    "#e85d04"
   ]
  ],
  "gaps": [
-  0.45,
-  0.6
+  0.35,
+  0.5
  ],
  "segments": [
   {
@@ -25,7 +25,7 @@
   {
    "id": "j0",
    "scene": "povDive",
-   "silent": 2.0,
+   "silent": 1.6,
    "sfx": [
     [
      "space_warp",
@@ -33,134 +33,80 @@
     ],
     [
      "whoosh",
-     0.9
+     0.8
     ],
     [
      "sparkle",
-     1.5
+     1.3
     ]
    ]
   },
   {
-   "id": "j1",
-   "scene": "povTrail",
+   "id": "j1a",
+   "scene": "mwTrail",
    "soft": true,
-   "text": "You are one tiny grain of space dust.",
-   "new_cut": true,
-   "sfx": [
-    [
-     "deep@-12",
-     0.0
-    ],
-    [
-     "pass_by@-4",
-     "tiny"
-    ],
-    [
-     "pass_by@-6",
-     "dust"
-    ]
-   ]
+   "text": "We've shrunk down. What are we riding on?",
+   "new_cut": true
   },
   {
-   "id": "j5",
-   "scene": "povApproach",
-   "soft": true,
-   "text": "You hit the top of our air at thirty-five kilometres every second. That's right across Singapore in under two seconds!",
-   "sfx": [
-    [
-     "wind@-10",
-     0.0
-    ],
-    [
-     "ping@-4",
-     "singapore"
-    ],
-    [
-     "ep09_zip",
-     "across"
-    ],
-    [
-     "ding@-6",
-     "seconds"
-    ]
-   ]
+   "id": "j1b",
+   "scene": "mwTrail",
+   "who": "basil",
+   "text": "A star! We're riding a baby star!"
+  },
+  {
+   "id": "j1c",
+   "scene": "mwTrail",
+   "who": "momo",
+   "text": "But stars glow, Basil. This is dark and bumpy. And it's tiny, like a grain of sand!"
   },
   {
    "id": "j6",
-   "scene": "povEntry",
-   "silent": 2.0,
-   "sfx": [
-    [
-     "hiss",
-     0.05
-    ],
-    [
-     "rush@-2",
-     0.3
-    ],
-    [
-     "wind@-6",
-     0.1
-    ]
-   ]
+   "scene": "mwEntry",
+   "silent": 1.6
   },
   {
-   "id": "j7",
-   "scene": "povEntry",
+   "id": "j7as",
+   "scene": "mwEntry",
+   "who": "basil",
+   "text": "Whoa! It's getting hot!",
+   "new_cut": true
+  },
+  {
+   "id": "j7c",
+   "scene": "mwEntry",
    "soft": true,
-   "text": "You slam into the air so fast that the air in front of you gets squashed, and rubs past you. Squashed air heats up, a lot! It gets so hot, it glows.",
-   "sfx": [
-    [
-     "rush@-4",
-     0.0
-    ],
-    [
-     "thud@-6",
-     "slam"
-    ],
-    [
-     "squeeze@-8",
-     "squashed"
-    ],
-    [
-     "hiss@-4",
-     "rubs"
-    ],
-    [
-     "roar@-8",
-     "heats"
-    ],
-    [
-     "flame_roar@-10",
-     "glows"
-    ]
-   ]
+   "text": "Here's a clue. When you pump up a bicycle tyre fast, what happens to the pump?"
+  },
+  {
+   "id": "j7d",
+   "scene": "mwEntry",
+   "who": "pip",
+   "text": "It gets warm, because the air inside gets squashed!"
+  },
+  {
+   "id": "j7e",
+   "scene": "mwEntry",
+   "who": "momo",
+   "text": "So we're squashing the air in front of us. And squashed air heats up, so hot that it glows!"
   },
   {
    "id": "j10",
-   "scene": "povStreak",
+   "scene": "mwStreak",
+   "silent": 1.2
+  },
+  {
+   "id": "j11a",
+   "scene": "mwStreak",
    "soft": true,
-   "text": "That long, bright streak isn't really you. It's mostly the glowing hot air around you, much bigger than you are.",
-   "new_cut": true,
-   "sfx": [
-    [
-     "wind@-14",
-     0.0
-    ],
-    [
-     "reveal",
-     "streak"
-    ],
-    [
-     "pop",
-     "air"
-    ],
-    [
-     "chime@-6",
-     "are"
-    ]
-   ]
+   "text": "Look from far away. Is all that light our grain?",
+   "new_cut": true
+  },
+  {
+   "id": "j11c",
+   "scene": "mwStreak",
+   "who": "pip",
+   "text": "So most of that bright light isn't the grain at all. It's the glowing hot air around it!"
   },
   {
    "id": "watch",

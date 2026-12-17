@@ -99,7 +99,7 @@
  "beds": [
   [
    "pad_wonder",
-   "n1",
+   "n1a",
    "safe",
    -15
   ],
@@ -607,7 +607,7 @@
    "id": "momo2",
    "scene": "news",
    "who": "momo",
-   "text": "Does this December shower have a name?",
+   "text": "Ooh! Does this December shower have a name?",
    "sfx": [
     [
      "ping@-6",
@@ -616,26 +616,60 @@
    ]
   },
   {
-   "id": "n1",
+   "id": "n1a",
    "scene": "news",
-   "text": "It does! It's called the Geminid meteor shower, because the shooting stars seem to come from the stars of Gemini. Most meteor showers come from comets, but the Geminids come from an asteroid: Phaethon, the rock you saw! The American Meteor Society says it's usually the strongest meteor shower of the year.",
+   "text": "It does! Where do the streaks seem to come from?",
    "sfx": [
     [
      "ding",
      "does"
-    ],
+    ]
+   ]
+  },
+  {
+   "id": "n1b",
+   "scene": "news",
+   "who": "pip",
+   "text": "They all seem to come from the stars of Gemini!",
+   "sfx": [
     [
      "sparkle",
      "gemini"
+    ]
+   ]
+  },
+  {
+   "id": "n1c",
+   "scene": "news",
+   "text": "Yes! So we call it the Geminid meteor shower. Most meteor showers come from comets. Where does this one come from?",
+   "sfx": [
+    [
+     "ding@-4",
+     "geminid"
     ],
     [
      "whoosh",
      "comets"
-    ],
+    ]
+   ]
+  },
+  {
+   "id": "n1d",
+   "scene": "news",
+   "who": "basil",
+   "text": "From an asteroid! Phaethon, the giant rock on our dust trail!",
+   "sfx": [
     [
      "pop",
      "asteroid"
-    ],
+    ]
+   ]
+  },
+  {
+   "id": "n1e",
+   "scene": "news",
+   "text": "The American Meteor Society says it's usually the strongest meteor shower of the year.",
+   "sfx": [
     [
      "ping",
      "american"

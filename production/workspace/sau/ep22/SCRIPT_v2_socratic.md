@@ -4,8 +4,8 @@ Teacher, 17 Dec 2026 (handbook "Rule 17 Dec 2026"): "ALL scientific concepts are
 2-3 ways of conversations between the buddies or Heart herself. Socratic way of learning by the buddies. 1-2 minutes longer is OK."
 And: "Wow me with good visuals, sound effects."
 
-This file rewrites only the parts that change: the hook, last time's answer, the journey (j1-j11), the energy change, light pollution
-and the Try this. Everything else in SCRIPT.md stays. Heart now only **asks, points and names**; the buddies **notice, guess, get it wrong,
+This file rewrites only the parts that change: the hook, last time's answer, the journey (j1-j11), the energy change, the news (17 Dec),
+light pollution, the Try this and Short 1 (17 Dec). Everything else in SCRIPT.md stays. Heart now only **asks, points and names**; the buddies **notice, guess, get it wrong,
 test it against something they see, and say the idea themselves**. Each concept lands on a buddy's line, not Heart's.
 
 Kept exactly as written: EP22's own Think about it (Ice, EP23, answers it): "Think about it! In some very cold places, lakes freeze over
@@ -15,7 +15,7 @@ Date fix: EP22 now goes out on **19 December 2026**, after the shower's last nig
 peak? NASA says a few Geminids keep coming until the seventeenth of December" is gone; Heart now says "Missed it this year? The Geminids
 come back every December!" Everything about the peak stays in the past tense.
 
-Journey length: about 1:20 -> about 3:00. Whole episode: about 5:35 -> about 7:15.
+Journey length: about 1:20 -> about 3:00. Whole episode: about 5:35 -> 7:31.5 (451.5 s).
 
 ## The hook (the question only; the answer is found on the journey)
 
@@ -83,12 +83,16 @@ Journey length: about 1:20 -> about 3:00. Whole episode: about 5:35 -> about 7:1
 | e1d | MOMO | Heat and light! So the dust's kinetic energy changed into heat energy and light energy! | Rows: hot air / heat energy -> glowing streak / light energy, arrows; key words HEAT ENERGY, LIGHT ENERGY |
 | e1e | BASIL | And the glowing air gives out its own light. So a shooting star is a source of light! | Chip "a source of light" |
 
-## The news
+## The news (17 Dec, after the check: Heart asks, the buddies name the radiant and the asteroid)
 
-| ID | Who | Exact words |
-|---|---|---|
-| momo2 | MOMO | Does this December shower have a name? |
-| n1 | HEART | It does! It's called the Geminid meteor shower, because the shooting stars seem to come from the stars of Gemini. Most meteor showers come from comets, but the Geminids come from an asteroid: Phaethon, the rock you saw! The American Meteor Society says it's usually the strongest meteor shower of the year. |
+| ID | Who | Exact words | On screen |
+|---|---|---|---|
+| momo2 | MOMO | Ooh! Does this December shower have a name? | Momo's close-up: surprised, then thinking |
+| n1a | HEART | It does! Where do the streaks seem to come from? | The real stars of Gemini (Castor, Pollux); streaks fly out from one spot |
+| n1b | PIP | They all seem to come from the stars of Gemini! | Pip points; dashed lines trace the streaks back to the radiant (a ring near Castor); chip GEMINI |
+| n1c | HEART | Yes! So we call it the Geminid meteor shower. Most meteor showers come from comets. Where does this one come from? | Chip THE GEMINID METEOR SHOWER; a comet ("a comet / most showers"), a bobbing question mark |
+| n1d | BASIL | From an asteroid! Phaethon, the giant rock on our dust trail! | Basil points; asteroid 3200 Phaethon ("an asteroid / the Geminids") |
+| n1e | HEART | The American Meteor Society says it's usually the strongest meteor shower of the year. | AMS card and a trophy |
 
 n2 (the peak, the thin crescent Moon) stays as in SCRIPT.md.
 
@@ -98,7 +102,7 @@ n2 (the peak, the thin crescent Moon) stays as in SCRIPT.md.
 |---|---|---|---|
 | sg1 | HEART | Can you see the Geminids from Singapore? Yes! But look at our city at night. Basil, can you spot the faint shooting stars? | Singapore's real outline; then the city skyline at night under an orange-grey sky, faint streaks barely showing |
 | sgB | BASIL | I can't see them! The sky is too bright. | Basil squinting |
-| sgM | MOMO | It's like looking for a torch in a room with all the lights on. The city lights hide the faint ones! | Momo; a small inset: a torch in a bright room vs the same torch in the dark |
+| sgM | MOMO | It's like looking for a torch in a room with all the lights on. The city lights hide the faint ones! | Momo's close-up (thinking, then pointing). From her first word: a bright room, two lamps and a torch whose beam barely shows, chip "a torch in a bright room"; on "lights" it gives way to a city sky (a few streaks) beside a dark sky (many), chip "city lights hide the faint ones" |
 | sg1b | HEART | Scientists call that light pollution. In twenty sixteen, they found Singapore the most light-polluted country in the world. | Key word LIGHT POLLUTION; card "MOST LIGHT-POLLUTED COUNTRY (2016)" |
 | sg2 | HEART | So to watch shooting stars, go with a grown-up to a dark, open place, like a beach park, late at night. And check for clear skies: December is Singapore's rainiest month. | (as v1) |
 
@@ -117,9 +121,28 @@ need your eyes. Missed it this year? The Geminids come back every December!" (th
 
 ## The Shorts
 
-As the EP21 pilot: Short 1 ("A shooting star isn't a star. So what is it?") keeps v1's first-person journey lines. Short 2 ("Want to see
-a shooting star? Here's how!") now has Momo's torch line: sg1b (cut), sgM, sg2 (cut), us1 (cut), pip1, safe (cut, with "The Geminids come
-back every December!"). Both under 60 s.
+Short 1 ("A shooting star isn't a star. So what is it?"), reworked on 17 Dec in the Socratic style: Heart asks, the buddies work it out.
+Under 60 s (57.6 s).
+
+| ID | Who | Exact words | On screen |
+|---|---|---|---|
+| q1 | HEART | A shooting star isn't a star. So what is it? | The question card |
+| j0 | (silent) | | The dive into the dust trail |
+| j1a | HEART | We've shrunk down. What are we riding on? | Riders in bubbles; "You: tiny, in deep space" |
+| j1b | BASIL | A star! We're riding a baby star! | Basil's thought bubble: a star |
+| j1c | MOMO | But stars glow, Basil. This is dark and bumpy. And it's tiny, like a grain of sand! | The star crossed out; card "MUCH BIGGER THAN REAL LIFE": our grain beside a grain of sand on a mm ruler |
+| j6 | (silent) | | The plunge into the air (whoosh, rumble) |
+| j7as | BASIL | Whoa! It's getting hot! | The grains' fronts start to glow |
+| j7c | HEART | Here's a clue. When you pump up a bicycle tyre fast, what happens to the pump? | Card "A CLUE: A BICYCLE PUMP": the handle goes down, the dots crowd |
+| j7d | PIP | It gets warm, because the air inside gets squashed! | The pump's end warms (red heat lines); "squashed air / warm" |
+| j7e | MOMO | So we're squashing the air in front of us. And squashed air heats up, so hot that it glows! | The glowing cap of squashed air; row "squashed air -> hot air"; key word SQUASHED AIR GLOWS |
+| j10 | (silent) | | Pull back: the streak across the sky |
+| j11a | HEART | Look from far away. Is all that light our grain? | A magnifier on the streak's head: the grain is a dot |
+| j11c | PIP | So most of that bright light isn't the grain at all. It's the glowing hot air around it! | The magnifier on the streak's head: the grain, a dot inside the glowing hot air |
+| watch, nyk, sub | HEART | Watch the full episode on TheOneApp, Explored. Now you know! Grown-ups, click like and subscribe! | End cards |
+
+Short 2 ("Want to see a shooting star? Here's how!") has Momo's torch line: sg1b (cut), sgM, sg2 (cut), us1 (cut), pip1, safe (cut, with
+"The Geminids come back every December!"). Under 60 s (50.1 s).
 
 ## Look and sound of the micro-world (as the EP21 pilot, for space)
 

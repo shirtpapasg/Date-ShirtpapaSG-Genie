@@ -144,23 +144,25 @@ S.energy = (() => { const s = scene("energy", "#caf0f8", "#ade8f4"), st = xWhole
   return s; })();
 
 /* ======================================================================================================================
-   THE NEWS (momo2, n1, n2): Momo's close-up "Does this happen every year?" -> "Every December!": a night sky full of streaks, a calendar
-   page -> on "because" GEMINI, its real stars (Castor, Pollux) and the meteors' paths seeming to spread out from it -> on "Most" a comet
-   (most showers) beside an asteroid (the Geminids): one label row -> on "The American Meteor Society" its words: usually the strongest
-   shower of the year -> n2: December 2026, the 13th and 14th ringed -> on "And the Moon" a thin crescent sinking into the sea before
-   midnight; the sky stays dark. */
+   THE NEWS (momo2, n1a-n1e, n2): Momo's close-up "Ooh! Does this December shower have a name?" -> Heart, over Gemini's stars with streaks
+   shooting across them: "Where do the streaks seem to come from?" -> Pip (on screen, pointing up): "They all seem to come from the stars
+   of Gemini!": dashed lines trace every streak back to one spot, GEMINI, Castor, Pollux -> Heart names it (THE GEMINID METEOR SHOWER) and
+   asks where it comes from, if most showers come from comets -> a comet beside an asteroid; Basil (on screen): "From an asteroid!
+   Phaethon..." -> the American Meteor Society: usually the strongest shower of the year -> n2: December 2026, the 13th and 14th ringed ->
+   on "And the Moon" a thin crescent sinking into the sea before midnight; the sky stays dark. (17 Dec 2026: Heart asks, the buddies say it.) */
 S.news = (() => { const s = scene("news", NIGHT1, NIGHT2), st = xWhole(s);
-  s.A = el("g", {}, st); cBg(s.A, "#03071e", "#240046"); k22Stars(s.A, 220, 71, -200, -100, 2000, 1200); seed = 9; s.skA = [0, 1, 2, 3, 4, 5].map(() => k22Streak(s.A)); s.calA = k22Cal(s.A);
-  s.evA = chip(s.A, "📅 EVERY DECEMBER", "#e63946", {fs: 52}); s.nmA = chip(s.A, "✨ THE GEMINID METEOR SHOWER", "#7b2cbf", {fs: 52});
   s.B = el("g", {}, st); cBg(s.B, "#02010f", "#10002b"); k22Stars(s.B, 200, 72, -200, -100, 2000, 1200); s.gem = k22Gemini(s.B, 30, 700, 470); s.gem.lines.setAttribute("pathLength", "1"); s.mB = [];
   const R = k22GemXY("radiant", 30, 700, 470); s.R = R; for (let i = 0; i < 9; i++) { const an = -2.6 + i * .72, g = el("g", {}, s.B); g.an = an; g.sk = k22Streak(g);
     g.d = el("path", {d: `M${R[0] + Math.cos(an) * 90} ${R[1] + Math.sin(an) * 90} L${R[0] + Math.cos(an) * 700} ${R[1] + Math.sin(an) * 700}`, stroke: "#ffd60a", "stroke-width": 4, "stroke-dasharray": "14 14", opacity: .5}, g); s.mB.push(g); }
   s.lB = [g19Label(s.B, "Castor", INK, 36), g19Label(s.B, "Pollux", INK, 36)]; s.gemL = chip(s.B, "♊ GEMINI", "#3a86ff", {fs: 56});
+  s.rad = el("g", {}, s.B); el("circle", {r: 70, fill: "#ffd60a", opacity: .3, filter: "url(#blur)"}, s.rad); el("circle", {r: 26, fill: "none", stroke: "#ffd60a", "stroke-width": 5, "stroke-dasharray": "10 8"}, s.rad);
+  s.nmB = chip(s.B, "✨ THE GEMINID METEOR SHOWER", "#7b2cbf", {fs: 52}); s.pipB = xBud(s.B, "pip");
   s.C = el("g", {}, st); cBg(s.C, "#0b1d3a", "#3a0ca3"); k22Stars(s.C, 120, 73, -200, -100, 2000, 1200);
   s.comet = el("g", {}, s.C); el("path", {d: "M0 0 L560 -160 L600 -40 Z", fill: xGrad([[0, "#caf0f8", .9], [1, "#caf0f8", 0]], "linearGradient", {x1: 0, y1: 0, x2: 1, y2: 0}), filter: "url(#blur)"}, s.comet);
   el("path", {d: "M0 0 L520 -60 L540 20 Z", fill: xGrad([[0, "#90e0ef", .8], [1, "#90e0ef", 0]], "linearGradient", {x1: 0, y1: 0, x2: 1, y2: 0})}, s.comet);
   el("circle", {r: 60, fill: "#e0fbfc", opacity: .7, filter: "url(#blur)"}, s.comet); blob(s.comet, 34, "#adb5bd", 21);
   s.ast = k22Rock(s.C, 110, 9); s.rC = [xRows(s.C, "a comet", "most showers", INK, "#0077b6"), xRows(s.C, "an asteroid", "the Geminids", INK, "#7b2cbf")]; s.phL = g19Label(s.C, "3200 Phaethon", "#6c757d", 40);
+  s.qC = emo(s.C, 0, 0, 170, "❓"); s.basC = xBud(s.C, "basil");
   s.D = el("g", {}, st); cBg(s.D, "#03071e", "#3c096c"); k22Stars(s.D, 200, 74, -200, -100, 2000, 1200); s.skD = [0, 1, 2, 3, 4, 5, 6, 7].map(() => k22Streak(s.D));
   s.ams = xCard(s.D, "AMERICAN METEOR SOCIETY", "#3a86ff", 1100, 330); xT(s.ams, 0, 40, "“usually the strongest", 60, INK, {class: ""}); xT(s.ams, 0, 116, "meteor shower of the year”", 60, INK, {class: ""}); s.tro = emo(s.D, 0, 0, 120, "🏆");
   s.E = el("g", {}, st); cBg(s.E, "#e0fbfc", "#a9def9"); s.cal = k22Cal(s.E); s.r13 = s.cal.ring(13); s.r14 = s.cal.ring(14); s.pk = chip(s.E, "✨ PEAK: THE NIGHTS OF 13 AND 14 DECEMBER", "#7b2cbf", {fs: 42});
@@ -169,26 +171,29 @@ S.news = (() => { const s = scene("news", NIGHT1, NIGHT2), st = xWhole(s);
   s.wav = []; seed = 12; for (let i = 0; i < 34; i++) s.wav.push({e: el("path", {d: `M-${20 + rnd() * 30} 0 H${20 + rnd() * 30}`, stroke: "#9fb6e6", "stroke-width": 3, "stroke-linecap": "round", opacity: 0}, s.F), x: -150 + rnd() * 1900, y: 630 + rnd() * 330, p: rnd()});   /* 17 Dec: the sea moves */
   s.mC = g19Label(s.F, "🌙 a thin crescent Moon", "#3a0ca3", 44); s.clk = chip(s.F, "🕘 set before midnight", "#3a0ca3", {fs: 44}); s.dk = chip(s.F, "✨ a nice dark sky", "#2d6a4f", {fs: 48});
   s.cuM = xCU(st, "momo", "#0c1a44", "#3b2f5c", d => { k22Stars(d, 120, 19, 600, -300, 1400, 1000); });
-  s.run = t => { const a = (w, f) => xW("n1", w, f), b = (w, f) => xW("n2", w, f), s1 = xSeg("n1"), s2 = xSeg("n2"), tA = s1 ? s1.t0 - .1 : 1e9, tB = a("because", .25) - .1,
-      tC = a("most", .45) - .1, tD = a("american", .72) - .1, tE = s2 ? s2.t0 - .1 : 1e9, tF = b("and#2", .55) - .1;
-    xVis(s.A, xIn(t, tA, tB)); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, xIn(t, tC, tD)); xVis(s.D, xIn(t, tD, tE)); xVis(s.E, xIn(t, tE, tF)); xVis(s.F, t >= tF);
-    xCUrun(s.cuM, "momo2", t);
-    // A: a shower of streaks; the calendar; EVERY DECEMBER
-    s.skA.forEach((g, i) => { const st0 = tA + .2 + i * .55, x0 = 300 + i * 260; k22StreakRun(g, t, st0, .7, x0 + 260, -20 + (i % 2) * 60, x0 - 120, 260 + (i % 3) * 50, 300, 6, .9); });
-    tf(s.calA, `translate(1250 560) rotate(5) scale(${.6 * Math.max(0, pop(t, tA + .1))})`); popAt(s.evA, 640, 860, t, a("does", .1)); popAt(s.nmA, 810, 120, t, a("geminid", .15));
-    // B: Gemini and the radiant: streaks seem to spread from it
-    popAt(s.gemL, 1100, 140, t, a("gemini", .4));
-    set(s.gem.lines, "stroke-dasharray", `${ease(ramp(t, tB + .1, tB + 2.2)).toFixed(3)} 1`); Object.values(s.gem.st).forEach((e, i) => op(e, .62 + .38 * Math.sin(t * (2.2 + (i % 4) * .6) + i * 1.7)));   /* 12 Dec: twinkle; the stick figure drawn line by line */ const sp = ramp(t, a("seem", .3), a("seem", .3) + .5);
-    s.mB.forEach((g, i) => { op(g.d, .55 * ramp(t, a("seem", .3) + i * .08, a("seem", .3) + .3 + i * .08)); let st0 = tB + .3 + i * .6; const an = g.an; if (t > st0 + 5.4) st0 += 5.4 * Math.floor((t - st0) / 5.4);   /* they keep coming */
+  s.run = t => { const a = (w, f) => xW("n1a", w, f), p = (w, f) => xW("n1b", w, f), c = (w, f) => xW("n1c", w, f), d = (w, f) => xW("n1d", w, f), b = (w, f) => xW("n2", w, f),
+      sa = xSeg("n1a"), se = xSeg("n1e"), s2 = xSeg("n2"), tB = sa ? sa.t0 - .1 : 1e9, tC = c("most", .45) - .1, tD = se ? se.t0 - .1 : 1e9, tE = s2 ? s2.t0 - .1 : 1e9, tF = b("and#2", .55) - .1;
+    xVis(s.B, xIn(t, tB, tC)); xVis(s.C, xIn(t, tC, tD)); xVis(s.D, xIn(t, tD, tE)); xVis(s.E, xIn(t, tE, tF)); xVis(s.F, t >= tF);
+    xCUrun(s.cuM, "momo2", t, {pose: ["surprised", "thinking"], pre: .2, post: .6});   /* 17 Dec: not a still pose */
+    // B: Gemini's stars, streaks shooting across them; Heart asks where they seem to come from; Pip traces them back: the radiant in Gemini
+    const tS = p("seem", .3), tG = p("gemini", .4);
+    popAt(s.gemL, 1100, 140, t, tG);
+    set(s.gem.lines, "stroke-dasharray", `${ease(ramp(t, tB + .1, tB + 2.2)).toFixed(3)} 1`); Object.values(s.gem.st).forEach((e, i) => op(e, .62 + .38 * Math.sin(t * (2.2 + (i % 4) * .6) + i * 1.7)));   /* 12 Dec: twinkle; the stick figure drawn line by line */
+    s.mB.forEach((g, i) => { op(g.d, .55 * ramp(t, tS + i * .08, tS + .3 + i * .08)); let st0 = tB + .3 + i * .6; const an = g.an; if (t > st0 + 5.4) st0 += 5.4 * Math.floor((t - st0) / 5.4);   /* they keep coming */
       k22StreakRun(g.sk, t, st0, .6, s.R[0] + Math.cos(an) * 150, s.R[1] + Math.sin(an) * 150, s.R[0] + Math.cos(an) * 560, s.R[1] + Math.sin(an) * 560, 260, 6, .8); });
-    const pc = s.gem.P("castor"), pp = s.gem.P("pollux"); popAt(s.lB[0], pc[0] + 20, pc[1] - 50, t, a("gemini", .4) + .3); popAt(s.lB[1], pp[0] - 40, pp[1] + 80, t, a("gemini", .4) + .45);
-    // C: a comet and an asteroid
+    tf(s.rad, `translate(${s.R[0]} ${s.R[1]}) scale(${(Math.max(0, pop(t, tS + .6)) * (1 + .08 * Math.sin(t * 4))).toFixed(3)})`); op(s.rad, ramp(t, tS + .5, tS + .7));
+    const pc = s.gem.P("castor"), pp = s.gem.P("pollux"); popAt(s.lB[0], pc[0] + 20, pc[1] - 50, t, tG + .3); popAt(s.lB[1], pp[0] - 40, pp[1] + 80, t, tG + .45);
+    popAt(s.nmB, 810, 845, t, c("geminid", .2));
+    xShow(s.pipB, 230, 905, 270, xGest("pip", "n1b", t, "pointing", {pre: .25, post: 1.2}), t, {});
+    // C: a comet (most showers) and, on Basil's answer, an asteroid (the Geminids): 3200 Phaethon
     tf(s.comet, `translate(${380 - 14 * (t - tC)} ${380 + 5 * (t - tC)}) scale(${Math.max(0, pop(t, tC - .1))})`); op(s.comet.childNodes[0], .7 + .3 * Math.sin(t * 7)); op(s.comet.childNodes[1], .78 + .22 * Math.sin(t * 11 + 1));
-    tf(s.ast, `translate(${1240 + 6 * (t - tC)} ${380 + 8 * Math.sin(t * .9)}) rotate(${(t - tC) * 30}) scale(${Math.max(0, pop(t, a("asteroid", .6) - .1))})`);   /* 12 Dec: drift, flicker, tumble */
-    popAt(s.rC[0], 380, 720, t, a("comets", .5)); popAt(s.rC[1], 1240, 720, t, a("asteroid", .6)); popAt(s.phL, 1240, 200, t, a("phaethon", .62));
+    tf(s.ast, `translate(${1240 + 6 * (t - tC)} ${380 + 8 * Math.sin(t * .9)}) rotate(${(t - tC) * 30}) scale(${Math.max(0, pop(t, d("asteroid", .3) - .1))})`);   /* 12 Dec: drift, flicker, tumble */
+    popAt(s.rC[0], 380, 720, t, c("comets", .5)); popAt(s.rC[1], 1240, 720, t, d("asteroid", .3)); popAt(s.phL, 1240, 200, t, d("phaethon", .45));
+    { const tq = c("where", .8) - .1; popAt(s.qC, 1240, 380 + 10 * Math.sin(t * 3), t, tq); op(s.qC, ramp(t, tq - .05, tq + .1) * (1 - ramp(t, d("asteroid", .3) - .25, d("asteroid", .3) - .05))); }
+    xShow(s.basC, 810, 905, 290, xGest("basil", "n1d", t, "pointing", {pre: .25, post: 1.2}), t, {});
     // D: the American Meteor Society
     s.skD.forEach((g, i) => { const st0 = tD + .1 + i * .5, x0 = 100 + (i * 233) % 1500; k22StreakRun(g, t, st0, .6, x0 + 240, 40 + (i % 3) * 300, x0 - 60, 160 + (i % 3) * 300, 240, 5, .8); });
-    popAt(s.ams, 810, 480, t, tD + .15, .95 + .05 * ease(ramp(t, tD + .6, tE)));   /* a gentle push */ popAt(s.tro, 1300, 230, t, a("strongest", .9));
+    popAt(s.ams, 810, 480, t, tD + .15, .95 + .05 * ease(ramp(t, tD + .6, tE)));   /* a gentle push */ popAt(s.tro, 1300, 230, t, xW("n1e", "strongest", .9));
     // E: the calendar: the nights of the 13th and 14th
     popAt(s.cal, 810, 520, t, tE + .05, .9); s.cal.ringRun(s.r13, t, b("thirteenth", .4)); s.cal.ringRun(s.r14, t, b("fourteenth", .5)); popAt(s.pk, 810, 120, t, b("fourteenth", .5) + .3);
     // F: the thin crescent sinks into the sea before midnight; then a dark sky

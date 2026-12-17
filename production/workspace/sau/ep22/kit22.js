@@ -211,3 +211,11 @@ function k22Gemini(p, k = 34, cx = 810, cy = 470) { const g = el("g", {}, p); g.
     const s = el("g", {transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})`}, g); el("circle", {r: big ? 22 : 12, fill: "#fff", opacity: .3, filter: "url(#blur)"}, s);
     if (big) k22Spark(s, 26); el("circle", {r: big ? 9 : 6, fill: "#fff"}, s); g.st[n] = s; });
   return g; }
+/* 17 Dec 2026: the KEY WORDS header read doubled on light backgrounds (its thick dark outline). In the episode it has no outline now and sits on
+   a crisp dark pill: both go in a group that takes over the id, so the engine's fade-in (opacity on #shelfHead) moves them together. */
+(function () { if (SHORT) return; const h = document.getElementById("shelfHead"); if (!h) return;
+  const NS = "http://www.w3.org/2000/svg", g = document.createElementNS(NS, "g"), r = document.createElementNS(NS, "rect");
+  h.parentNode.insertBefore(g, h); g.appendChild(r); g.appendChild(h);
+  [["x", 1502], ["y", 51], ["width", 212], ["height", 38], ["rx", 19], ["fill", "#1b1b3a"], ["opacity", ".8"], ["stroke", "#fff"], ["stroke-opacity", ".35"], ["stroke-width", 2]].forEach(([k, v]) => r.setAttribute(k, v));
+  h.removeAttribute("id"); g.setAttribute("id", "shelfHead"); g.setAttribute("opacity", "0");
+  h.classList.remove("out"); h.setAttribute("stroke-width", "0"); h.setAttribute("opacity", "1"); h.setAttribute("x", "1515"); h.setAttribute("y", "78"); })();

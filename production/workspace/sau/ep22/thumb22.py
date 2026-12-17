@@ -15,7 +15,7 @@ def _t(name, key, k, d):   # a frame time from the video's own timeline (segment
     tl = json.load(open(f'{E}/{name}_tl.json')); L = tl['segs'] if k in ('t0s', 't1s') else tl['scenes']; f = 'scene' if L is tl['scenes'] else 'id'
     x = next(v for v in L if v[f] == key); return round(x['t0' if k in ('t0', 't0s') else 't1'] + d, 2)
 C = {'ep22': dict(at=_t('ep22', 'c0', 't0s', 3.4), W=1920, Hh=1080, tf='translate(960 1010) scale(1.32) translate(-1010 -1000)'),
-     'short1': dict(at=_t('short1', 'povEntry', 't1', -1.46), tf='translate(540 1060) scale(1.25) translate(-540 -960)', W=1080, Hh=1920, white=['A SHOOTING STAR', "ISN'T A STAR?!"], yellow='RIDE INSIDE ONE!', size=[100, 100, 104], banner='It glows! ☄️', bs=92),
+     'short1': dict(at=_t('short1', 'mwStreak', 't0', .5), tf='translate(540 1060) scale(1.25) translate(-540 -960)', W=1080, Hh=1920, white=['A SHOOTING STAR', "ISN'T A STAR?!"], yellow='RIDE INSIDE ONE!', size=[100, 100, 104], banner='It glows! ☄️', bs=92),
      'short2': dict(at=_t('short2', 'coldOpen', 't0', 1.59), tf='translate(540 1900) scale(1.6) translate(-560 -1450)', W=1080, Hh=1920, white=['HOW TO SEE A', 'SHOOTING STAR'], yellow='FROM SINGAPORE!', size=[104, 104, 100], banner='Here is how! ✨', bs=92)}
 fonts = os.path.relpath(f'{H}/fonts/node_modules/@fontsource/fredoka/files', T)
 HEAD = '''<!doctype html><html><head><meta charset="utf-8"><style>
