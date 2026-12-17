@@ -348,5 +348,6 @@ the one speaking".
 - Heart never states a science fact outright. The buddies reach each concept themselves: notice, ask, guess, test, conclude.
 - Each concept is a 2-3 way exchange (buddies with each other, or with Heart asking questions). Heart and the buddies question in the Socratic way ("What do you notice?", "Why might that be?", "How could we check?").
 - Episodes may run 1-2 minutes longer if every extra line serves the story or the learning.
+- Applies to NEW episodes only (EP5 onwards). EP4 stays as scripted (teacher, 17 Dec 2026: "New episodes only").
 - Teacher, same day: "improve on the quality of the animation and design process of the microscopic landscape. Wow me with good visuals, sound effects moving forward."
   The shrunk-down (microscopic) world is a showpiece from now on: designed as its own detailed set (giant leaf veins, water droplets that magnify and refract, pollen, moss forests, soil grains, light shafts, depth of field), richer motion (wind, drifting particles, bobbing droplets), and its own sound design (amplified drips, buzzing wings, crackling leaves, a distinct "tiny world" music cue). Test it in a short clip before using it in an episode.
