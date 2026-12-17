@@ -71,3 +71,6 @@ Teacher: "the ongoing other things will put it to a stop, and resume automatical
 - To resume: `REDO=1 REDO_T=$(cat /home/user/render_scratch/film/redo_t) SAMPLES=12 FPS=6 python3 -I ep4_film/ep4_film.py /home/user/render_scratch/film/frames3 58 115`,
   then ep4_post.py, the sound mix on frames3/shots.json, encode, check, send the corrected cut. If render_scratch is gone, the whole cut must be re-rendered (about 5 hours).
 - `higgsfield_prompts/`: the story as 14 Higgsfield video prompts of 45 seconds each, with one frame sheet per part (from the second cut).
+
+## Second cut v2 sent (17 Dec 2026)
+REDO of shots 58 to 115 done; 3,568 pictures, missing 0; 594.7 s; -16.5 LUFS, true peak -1.3 dBFS. Otters face each other in the reunion; Momo and Pip groom in front of the chin.
