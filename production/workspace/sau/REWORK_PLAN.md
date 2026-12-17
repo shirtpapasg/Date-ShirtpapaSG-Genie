@@ -40,3 +40,5 @@ Storage (17 Dec): /dev/shm is wiped on every restart (lost the finished Monsoon 
 | 26 Dec | EP29 Fridge without electricity | (new) | Where do firework colours come from? |
 | 27 Dec | EP30 Fireworks | ep29 | NEW: leads into Sugar |
 | 28-31 Dec | EP31-34 Sugar, Salt, Oil, Spices | (new) | each leads into the next |
+
+## Helper limit (teacher, 17 Dec): "deploy 3 subagents at max". Up to 3 helpers at once (was 1).
