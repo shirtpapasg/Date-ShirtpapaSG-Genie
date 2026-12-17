@@ -341,3 +341,10 @@ the one speaking".
 - Command output trimmed (grep, tail, cut); never print whole files or long logs.
 - Test the fewest shots that prove a fix; no repeat tests of things already shown to work.
 - No unrequested extras (PDFs, zips, extra copies) unless asked.
+
+## STANDING RULE (teacher, 17 Dec 2026): longer micro-journeys, self-discovered science
+"before you continue new episodes, I have some feedbacks about the micro-journey pet buddies are undergoing. I realised they are way too short. Also, ALL scientific concepts are to be self-realised instead of told directly by hearts. It must have 2-3 ways of conversations between the buddies or heart herself. Include the socratic way of learning by the buddies instead. If episodes requires to be 1-2 minutes longer, it is ok, as long as it serve it's purpose"
+- The shrunk-down micro-journey must be a real stretch of the story, not a quick insert.
+- Heart never states a science fact outright. The buddies reach each concept themselves: notice, ask, guess, test, conclude.
+- Each concept is a 2-3 way exchange (buddies with each other, or with Heart asking questions). Heart and the buddies question in the Socratic way ("What do you notice?", "Why might that be?", "How could we check?").
+- Episodes may run 1-2 minutes longer if every extra line serves the story or the learning.
