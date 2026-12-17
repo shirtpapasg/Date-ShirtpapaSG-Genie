@@ -12,3 +12,4 @@ One helper at a time (teacher, 12 Dec: "use 1 agent at a time"). Order:
    (1 episode a day at 00:00Z, Shorts 04:00Z and 08:00Z; Christmas 22 Dec and Fireworks 27 Dec fixed).
 Explained (P5/P6) fixes have no micro-journey; they render between Explored builds.
 4. Food series 28-31 Dec (teacher 17 Dec): sugar, salt, oil, spices; plan in the vault Plans/videos/Explored-food-series.md. Scripts after step 3.
+Helpers for writing and coding run on Fable (teacher, 17 Dec: "quality over quantity").

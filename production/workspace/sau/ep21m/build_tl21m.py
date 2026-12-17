@@ -10,7 +10,7 @@ import json, re, wave, subprocess, os, sys, pocketsphinx
 from pocketsphinx import Decoder
 spec = json.load(open(sys.argv[1])); AUD = sys.argv[2]; OUT = sys.argv[3]
 dic = set(l.split()[0].split('(')[0] for l in open(os.path.join(pocketsphinx.get_model_path(), 'en-us', 'cmudict-en-us.dict')))
-EXTRA = {"kalimantan": "K AE L IH M AE N T AE N", "sumatra": "S UW M AA T R AH", "micrometres": "M AY K R OW M IY T ER Z",
+EXTRA = {"brrr": "B ER", "plughole": "P L AH G HH OW L", "uh-oh": "AH OW", "kallang": "K AA L AA NG", "kallang...": "K AA L AA NG", "canal...": "K AH N AE L", "too...": "T UW", "kalimantan": "K AE L IH M AE N T AE N", "sumatra": "S UW M AA T R AH", "micrometres": "M AY K R OW M IY T ER Z",
          "kilometres": "K IH L AA M AH T ER Z", "seabirds": "S IY B ER D Z", "orangutans": "AO R AE NG AH T AE N Z", "windpipe": "W IH N D P AY P", "mucus": "M Y UW K AH S", "myenv": "M AY",
          "hotspots": "HH AA T S P AA T S", "singapore's": "S IH NG AH P AO R Z", "you'll": "Y UW L", "that's": "DH AE T S",
          "here's": "HH IY R Z", "let's": "L EH T S", "i'll": "AY L", "defence": "D IH F EH N S", "twenty-six": "T W EH N T IY S IH K S",
