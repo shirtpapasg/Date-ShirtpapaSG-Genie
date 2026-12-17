@@ -130,20 +130,20 @@
   "old": "PdRJXUtzAuw",
   "new": "Ao01DJnw39s",
   "publishAt": "2026-12-19T10:00:00Z",
-  "old_deleted": false
+  "old_deleted": true
  },
  {
   "ep": "sau-ep22-s1",
   "old": "uaFSa_sgZvE",
   "new": "lygQZmllmX8",
   "publishAt": "2026-12-19T12:00:00Z",
-  "old_deleted": false
+  "old_deleted": true
  },
  {
   "ep": "sau-ep22-s2",
   "old": "rZ44UIY9oL8",
   "new": "euBUNzqRnj8",
   "publishAt": "2026-12-19T14:00:00Z",
-  "old_deleted": false
+  "old_deleted": true
  }
 ]
