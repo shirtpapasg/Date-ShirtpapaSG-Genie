@@ -357,3 +357,6 @@ The teacher's own Higgsfield render of EP4 Part 1 (hf_20261213_134201, 45 s, 192
 `ep4_film/higgsfield_prompts/` Part 1. Sheet: `ep4_film/higgsfield_prompts/Part01_teacher_reference_sheet.jpg`. Cinematic lighting, film-like
 characters, real lightning and reflections. The Blender cut is NOT acceptable; episodes are made on Higgsfield from now on, written with the
 new writing process (story plan, Socratic discovery map, micro-journey design, script in clips with prompts, cost check, test first).
+
+## PRONUNCIATION (teacher, 17 Dec 2026)
+- Basil is said "bay-zo". In every text-to-speech script write it as "Bay-zo".

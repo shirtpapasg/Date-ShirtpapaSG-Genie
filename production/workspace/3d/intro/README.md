@@ -17,3 +17,6 @@
 - Teacher: faster music, never softened, ending right before the shout; the slogan shouted too. New track ffef3195 (ElevenLabs Music v2.5, 2 versions) used from 7.4 s so its final hit (18.6 s in the track) lands at 14.2 s; kids shout "The One App! Science saves the day!" from 14.68 s (Eleven v4, 3 voices). About 4.9 credits. -16.1 LUFS, peak -2.8 dB.
 
 Teacher (17 Dec 2026): "intro approved". `TheOneApp_Adventure_intro_v4.mp4` is the APPROVED series intro (not committed: mp4; rebuild from intro_v4_mix_filter.txt, fix_title.py and the job ids above).
+
+## Intro v5 (17 Dec 2026)
+- Teacher: Basil is pronounced "bay-zo". Re-recorded only the Basil call as "Bay-zo!" (Eleven v4, same 3 kid voices, jobs 33d57997, ac1830db, 4e94f60f, 0.69 credits) at 6.62 s. Everything else as v4. -16.2 LUFS, peak -2.8 dB. PRONUNCIATION RULE: write Basil as "Bay-zo" in every voice script.
