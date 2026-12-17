@@ -23,3 +23,5 @@ Then re-voice (all audio was lost), build, check, upload; one at a time on Fable
 
 ## All future videos (teacher, 17 Dec: "and all future videos")
 Every new script in every series (Explained, Explored, food series, 2027 calendar) is written the Socratic way from the start.
+
+Storage (17 Dec): /dev/shm is wiped on every restart (lost the finished Monsoon render once). Keep renders and voice on the root disk: link /dev/shm/<ep> and /dev/shm/<ep>_fix to /home/user/render_store/<ep>[_fix] before building (root has ~50 GB free).
