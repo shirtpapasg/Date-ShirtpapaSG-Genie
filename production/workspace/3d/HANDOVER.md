@@ -360,3 +360,7 @@ new writing process (story plan, Socratic discovery map, micro-journey design, s
 
 ## PRONUNCIATION (teacher, 17 Dec 2026)
 - Basil is said "bay-zo". In every text-to-speech script write it as "Bay-zo".
+
+## STANDING RULE (teacher, 17 Dec 2026): name the models
+- Start every reply with the Claude model serving it (e.g. "Using Opus 5.5.").
+- When a task uses a Higgsfield model, also name it at the start (e.g. "Music: ElevenLabs Music v2.5; voices: Eleven v4"), with its credit cost.
