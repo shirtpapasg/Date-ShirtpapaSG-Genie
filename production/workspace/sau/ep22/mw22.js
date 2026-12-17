@@ -336,9 +336,9 @@ S.mwApproach = (() => { const s = scene("mwApproach", "#03071e", "#14213d"), st 
     s.bk.run(t, 250, .22, .9); s.rock.run(t); s.lens.run(t);
     pCard(s.card, t, t35 - .1, tSg + 1.2, 120);
     // the sum: Singapore, about 50 km across; Basil's answer: 1.4 s of real time
-    s.sgC.run(t, 1290, 300, tSg - .1, tE5b + .9, .95); const T = M.tuas, Ee = M.east, ts = tTwo - .1, u = clamp((t - ts) / 1.4), x = lerp(T[0], Ee[0], u), y = lerp(T[1], Ee[1], u);
+    s.sgC.run(t, 1290, 380, tSg - .1, tE5b + .9, .95);   /* 17 Dec: lower, clear of the key-word shelf */ const T = M.tuas, Ee = M.east, ts = tTwo - .1, u = clamp((t - ts) / 1.4), x = lerp(T[0], Ee[0], u), y = lerp(T[1], Ee[1], u);
     set(s.dash, "d", `M${T[0]} ${T[1]} L${f1(x)} ${f1(y)}`); tf(s.gB, `translate(${f1(x)} ${f1(y)})`); op(s.gB, t > ts ? 1 : 0);
-    popAt(s.km, 0, 150, t, tSg + .5); s.tmT.textContent = `${(1.4 * u).toFixed(1)} s`; popAt(s.tm, 1290, 610, t, tHow); op(s.tm, on(t, tHow, tE5b + .9, .3));
+    popAt(s.km, 0, 150, t, tSg + .5); s.tmT.textContent = `${(1.4 * u).toFixed(1)} s`; popAt(s.tm, 1290, 690, t, tHow); op(s.tm, on(t, tHow, tE5b + .9, .3));
     mwPop(s.lAir, 700, 470, t, tAir - .1); op(s.lAir, ramp(t, tAir - .1, tAir + .1)); };
   return s; })();
 

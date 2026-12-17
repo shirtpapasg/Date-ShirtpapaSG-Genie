@@ -164,7 +164,7 @@ S.recap = (() => { const s = scene("recap", "#caffbf", "#9bf6ff"), st = xWhole(s
   s.pB = [el("g", {}, s.B), el("g", {}, s.B), el("g", {}, s.B)];
   g19Sun(s.pB[0], 105);   /* 12 Dec: the kit Sun (it shimmers and turns) */
   el("circle", {r: 60, fill: "#fff", opacity: .35, filter: "url(#blur)"}, s.pB[1]); k22Spark(s.pB[1], 70); el("circle", {r: 16, fill: "#fff"}, s.pB[1]);
-  { const sk = k22Streak(s.pB[2]); sk.set(150, -60, 155, 330, 12, 1); }
+  { const sk = k22Streak(s.pB[2]); sk.set(-200, 60, 155, 280, 12, 1); }   /* 17 Dec: the whole streak left of the key-word shelf (head at 1300, tail at 1554) */
   s.rB = [["the Sun", "sun"], ["a star", "stars"], ["a shooting star", "shooting"]].map(([n, w]) => { const g = xRows(s.B, n, "natural source of light", INK, "#e85d04", 48, 32); g.w = w; return g; });
   s.C = el("g", {}, st); cBg(s.C, "#a2d2ff", "#cdb4db"); s.cC = chip(s.C, "PRIMARY 6 · ENERGY CONVERSION", "#3a86ff", {fs: 48});
   s.rC = [["moving dust", "kinetic energy", "#3a86ff", "kinetic"], ["hot air", "heat energy", "#e85d04", "heat"], ["glowing streak", "light energy", "#f4a261", "light#3"]].map(([a, b, c, w]) => { const g = xRows(s.C, a, b, INK, c, 48, 42); g.w = w; return g; });
@@ -174,7 +174,7 @@ S.recap = (() => { const s = scene("recap", "#caffbf", "#9bf6ff"), st = xWhole(s
     popAt(s.tA, 810, 260, t, t0 - .1); s.bks.forEach((b, i) => popAt(b, 600 + i * 420, 620, t, t0 + .3 + i * .25));
     popAt(s.cB, 810, 90, t, T1 + .1); const X = [270, 810, 1350];
     s.rB.forEach((g, i) => { const tw = i ? a(g.w, .3 + i * .15) : Math.min(a(g.w, .3), T1 + .35); popAt(s.pB[i], X[i], 360, t, tw - .2); popAt(g, X[i], 680, t, tw); });
-    popAt(s.cC, 810, 90, t, T2 + .1); s.rC.forEach((g, i) => popAt(g, X[i], 480, t, i ? a(g.w, .7 + i * .1) - .15 : T2 + .2));   /* 12 Dec: no blank board */ s.aC.forEach((g, i) => popAt(g, (X[i] + X[i + 1]) / 2, 480, t, a(s.rC[i + 1].w, .8) - .3)); };
+    popAt(s.cC, 810, 90, t, T2 + .1); s.rC.forEach((g, i) => popAt(g, X[i], 560, t, i ? a(g.w, .7 + i * .1) - .15 : T2 + .2));   /* 12 Dec: no blank board */ s.aC.forEach((g, i) => popAt(g, (X[i] + X[i + 1]) / 2, 560, t, a(s.rC[i + 1].w, .8) - .3)); };
   return s; })();
 
 /* ======================================================================================================================
@@ -229,13 +229,13 @@ S.think = (() => { const s = scene("think", "#3a0ca3", "#7209b7"), st = xWhole(s
    yellow streak; everyone points -> on "It's a speck" the three rows (CFG.close) pop on Heart's words. */
 S.close = (() => { const s = scene("close", NIGHT1, NIGHT2), st = xWhole(s), CL = CFG.close || {rows: []};
   s.A = el("g", {}, st); s.bA = k22Beach(s.A); s.skA = k22Streak(s.A); s.fA = cFamily(s.A); s.rem = chip(s.A, "🧠 So remember!", "#3a0ca3", {fs: 60});
-  s.C = el("g", {}, st); cBg(s.C, "#0c1a44", "#3a0ca3"); k22Stars(s.C, 160, 34, -200, -100, 2000, 1200); el("rect", xA({x: -60, y: 160, width: 1500, height: 680, rx: 50, fill: "#fffaf0", "stroke-width": 9}), s.C);
+  s.C = el("g", {}, st); cBg(s.C, "#0c1a44", "#3a0ca3"); k22Stars(s.C, 160, 34, -200, -100, 2000, 1200); el("rect", xA({x: -60, y: 160, width: 1420, height: 680, rx: 50, fill: "#fffaf0", "stroke-width": 9}), s.C);   /* 17 Dec: ends 70 px left of the key-word shelf */
   s.rows = CL.rows.map(r => { const g = el("g", {}, s.C); el("circle", xA({r: 70, fill: r[4]}), g); emo(g, 0, 0, 80, r[0]); xT(g, 110, 22, r[1], 72, r[4], {class: "", "text-anchor": "start"}); g.w = r[2]; return g; });
   s.run = t => { const a = (w, f) => xW("close", w, f), t0 = SC.close.t0, tC = a("it's", .4) - .1;
     xVis(s.A, t < tC); xVis(s.C, t >= tC);
     s.bA.run(t); k22StreakRun(s.skA, t, t0 + .5, 1.0, 1500, 80, 820, 330, 460, 8, 1.2);
     cFamilyRun(s.fA, t, {point: t0 + 1.0, look: true, adPoint: true, poses: t > t0 + 1.0 ? ["surprised", "surprised", "pointing"] : ["sit", "sit", "sit"]}); popAt(s.rem, 810, 110, t, t0 + .1);
-    s.rows.forEach((g, i) => popAt(g, 280, 300 + i * 220, t, i ? a(g.w, .5 + i * .15) - .1 : tC + .15)); };   /* 12 Dec: no blank card */
+    s.rows.forEach((g, i) => popAt(g, 210, 300 + i * 220, t, i ? a(g.w, .5 + i * .15) - .1 : tC + .15)); };   /* 12 Dec: no blank card */
   return s; })();
 
 /* Shorts: "Watch the full episode": the night beach, the buddies pointing at a streak, the episode card */
