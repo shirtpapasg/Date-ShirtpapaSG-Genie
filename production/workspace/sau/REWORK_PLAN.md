@@ -25,3 +25,18 @@ Then re-voice (all audio was lost), build, check, upload; one at a time on Fable
 Every new script in every series (Explained, Explored, food series, 2027 calendar) is written the Socratic way from the start.
 
 Storage (17 Dec): /dev/shm is wiped on every restart (lost the finished Monsoon render once). Keep renders and voice on the root disk: link /dev/shm/<ep> and /dev/shm/<ep>_fix to /home/user/render_store/<ep>[_fix] before building (root has ~50 GB free).
+
+## Release order, numbers and the "Think about it" chain (set 17 Dec)
+| Date (00:00Z) | EP | Folder | Its "Think about it" (answered by the next) |
+|---|---|---|---|
+| 18 Dec | EP21 Monsoon | ep21m | Is a shooting star really a star? (uploaded) |
+| 19 Dec | EP22 Geminids | ep22 | (keep) why doesn't the ice sink / as written for Ice |
+| 20 Dec | EP23 Ice | ep23 | NEW: "In December it's hot in Singapore but snowy in New York. Why?" is NOT here: Ice leads to Nuclear (keep its used-fuel question) |
+| 21 Dec | EP24 Nuclear | ep24 | NEW: "Christmas in Singapore is hot, but in New York it snows. Why?" |
+| 22 Dec | EP25 Christmas | ep28xmas | "A power station splits atoms; the Sun gets energy from atoms in a different way. What happens to the atoms inside the Sun?" |
+| 23 Dec | EP26 Sun | ep25 | How does a mosquito find you? (keep) |
+| 24 Dec | EP27 Dengue | ep26 | How does an ERP gantry know a car has paid? (keep) |
+| 25 Dec | EP28 ERP | ep27erp | NEW: "How can you keep food cold without electricity?" |
+| 26 Dec | EP29 Fridge without electricity | (new) | Where do firework colours come from? |
+| 27 Dec | EP30 Fireworks | ep29 | NEW: leads into Sugar |
+| 28-31 Dec | EP31-34 Sugar, Salt, Oil, Spices | (new) | each leads into the next |
