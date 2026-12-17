@@ -11,3 +11,4 @@ One helper at a time (teacher, 12 Dec: "use 1 agent at a time"). Order:
 3. Build Christmas (EP28) right after EP21 so it still makes 22 Dec; then the rest in order, one at a time, with the EP21 visual and sound upgrades; check; upload into the next Explored slot
    (1 episode a day at 00:00Z, Shorts 04:00Z and 08:00Z; Christmas 22 Dec and Fireworks 27 Dec fixed).
 Explained (P5/P6) fixes have no micro-journey; they render between Explored builds.
+4. Food series 28-31 Dec (teacher 17 Dec): sugar, salt, oil, spices; plan in the vault Plans/videos/Explored-food-series.md. Scripts after step 3.

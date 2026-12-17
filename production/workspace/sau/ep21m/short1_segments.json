@@ -60,6 +60,7 @@
    "scene": "povSea",
    "soft": true,
    "text": "You're a drop of water in the South China Sea. Wind makes water evaporate faster. Now you're water vapour, a gas!",
+   "new_cut": true,
    "sfx": [
     [
      "sea_wash@-12",
@@ -81,8 +82,7 @@
      "sparkle@-6",
      "gas"
     ]
-   ],
-   "new_cut": true
+   ]
   },
   {
    "id": "j3",
@@ -129,6 +129,7 @@
    "scene": "povRise",
    "soft": true,
    "text": "As you rise, you lose heat and condense into a tiny droplet of water. You're part of a cloud!",
+   "new_cut": true,
    "sfx": [
     [
      "wind@-12",
@@ -154,14 +155,14 @@
      "chime@-6",
      "cloud"
     ]
-   ],
-   "new_cut": true
+   ]
   },
   {
    "id": "j7s",
    "scene": "povFall",
    "soft": true,
    "text": "Down you fall as rain!",
+   "new_cut": true,
    "sfx": [
     [
      "rain@-8",
@@ -175,8 +176,7 @@
      "pass_by",
      "fall"
     ]
-   ],
-   "new_cut": true
+   ]
   },
   {
    "id": "watch1",

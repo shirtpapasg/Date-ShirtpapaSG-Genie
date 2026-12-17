@@ -24,41 +24,65 @@ SEG = [
    "sfx": [["chime", 0.1], ["pop", "following"], ["sparkle", "answer"], ["ep09_tick", "who"], ["ep09_tick", "where's"], ["ep09_tick", "fair"]]},
   {"id": "welcome", "scene": "welcome", "text": "Welcome to TheOneApp, Explored! Today, you'll ride a monsoon surge as a drop of water, then visit rainy places in India and the USA. Let's go!"},
   {"id": "ready", "scene": "countdown", "excited": True, "text": "Are you ready? Three! Two! One! Go!"},
-  # ---- BE THE THING: be one drop of water (Heart soft; NATURAL SOUND ONLY)
+  # ---- BE THE THING: be one drop of water, v2 (17 Dec 2026, SCRIPT_v2_socratic.md): the buddies shrink with you and travel beside you, each in
+  # their own drop; Heart only asks, points and names, every idea lands on a buddy's line. Scenes mw* are in ep21m/mw21m.js. NATURAL SOUND ONLY:
+  # the layered beds per place, whooshes, plinks, the splat and the "aha" chimes are made by ep21m/amb21m.py from the timeline (no sfx here).
   {"id": "j0", "scene": "povDive", "silent": 3.0, "sfx": [["sea_wash@-8", 0.0], ["wind@-10", 0.0], ["whoosh", 0.7], ["space_warp@-4", 1.3], ["sparkle", 2.0], ["splash", 2.55]]},
-  {"id": "j1", "scene": "povSea", "soft": True, "text": "You're a drop of water in the South China Sea. A strong wind blows over you, and wind makes water evaporate faster. Now you're water vapour, a gas!",
-   "sfx": [["sea_wash@-12", 0.0], ["sea_wash@-12", 4.6], ["sea_wash@-12", 9.2], ["wind@-6", "wind"], ["whoosh", "blows"], ["sparkle@-4", "evaporate"], ["sparkle@-6", "gas"]]},
-  {"id": "j2", "scene": "povSurge", "silent": 2.0, "sfx": [["wind@-2", 0.0], ["rush@-8", 0.0], ["pass_by", 0.6], ["pass_by", 1.3]]},
-  {"id": "j3", "scene": "povSurge", "soft": True, "text": "This is a monsoon surge: extra-strong winds from the northeast, for two or three days. They push you all the way to Singapore.",
-   "sfx": [["wind@-8", 0.0], ["wind@-8", 5.5], ["whoosh", "surge"], ["pop", "northeast"], ["ep09_tick", "two"], ["ep09_tick", "three"], ["rush@-10", "push"], ["ping", "singapore"]]},
-  {"id": "j4", "scene": "povRise", "silent": 2.0, "sfx": [["wind@-6", 0.0], ["rain@-16", 0.6], ["pass_by@-4", 1.0]]},
-  {"id": "j5", "scene": "povRise", "soft": True, "text": "Over Singapore, the air is pushed up. As you rise, you lose heat and condense into a tiny droplet of water. You're part of a cloud!",
-   "sfx": [["wind@-12", 0.0], ["riser@-10", "pushed"], ["ep09_tick", "lose"], ["sparkle", "condense"], ["bubble", "droplet"], ["chime@-6", "cloud"]]},
-  {"id": "j6", "scene": "povFall", "silent": 1.8, "sfx": [["bubble", 0.2], ["bubble", 0.6], ["bubble", 1.0], ["rain@-8", 0.8], ["whoosh", 1.3]]},
-  {"id": "j7", "scene": "povFall", "soft": True, "text": "You join other droplets and grow heavy. Down you fall as rain, onto a rooftop in Bidadari.",
-   "sfx": rainbed(2, -8) + [["bubble", "join"], ["thud@-8", "heavy"], ["whoosh", "down"], ["pass_by", "fall"], ["ping", "bidadari"]]},
-  {"id": "j8", "scene": "povDrain", "silent": 1.8, "sfx": [["drip", 0.05], ["ep06_plop", 0.15], ["pipe_rush@-6", 0.35], ["splash", 1.35], ["ep06_gurgle@-6", 1.45]]},
-  {"id": "j9", "scene": "povDrain", "soft": True, "text": "A drain carries you to Pelton Canal, then down the Kallang River, all the way to Marina Reservoir.",
-   "pad_to": 8.098,   # 12 Dec: "Whoosh!" is a sound, not Heart's word (teacher): dropped from the line, the kit whoosh plays there; the line keeps its old length
-   "sfx": [["rush@-6", 0.0], ["ep07_flow@-8", 1.5], ["ep07_flow@-8", 6.0], ["whoosh", 0.05], ["ping", "pelton"], ["ping", "kallang"], ["ping", "marina"]]},
-  {"id": "j10", "scene": "povBarrage", "silent": 2.0, "sfx": [["ep08_lap@-6", 0.0], ["hum@-12", 0.3], ["sea_wash@-14", 0.2]]},
-  {"id": "j11", "scene": "povBarrage", "soft": True, "text": "Marina Barrage lets extra rainwater out to sea: through its gates at low tide, or with giant pumps at high tide. But you stay in the reservoir!",
-   "sfx": [["ep08_lap@-10", 0.0], ["ep08_lap@-10", 3.0], ["ep08_lap@-10", 6.0], ["click", "gates"], ["splash@-6", "low"], ["generator_hum@-8", "pumps"], ["ep07_flow@-10", "high"], ["chime@-6", "stay"]]},
+  {"id": "j1a", "scene": "mwSea", "soft": True, "text": "Look around. We're tiny drops in the South China Sea. Feel that wind? What do you think it will do to us?"},
+  {"id": "j1b", "scene": "mwSea", "who": "basil", "text": "Easy! It'll blow us into a giant wave!"},
+  {"id": "j1c", "scene": "mwSea", "who": "momo", "text": "Hmm. On a windy day, Mum's laundry dries really fast. So maybe the wind takes water away?"},
+  {"id": "j1d", "scene": "mwSea", "who": "pip", "text": "Look! The drops at the top are disappearing into the air. And so are we!"},
+  {"id": "j1e", "scene": "mwSea", "soft": True, "text": "So what is the water turning into?"},
+  {"id": "j1f", "scene": "mwSea", "who": "momo", "text": "A gas! Water vapour! The wind is making us evaporate faster!"},
+  {"id": "j2", "scene": "mwSurge", "silent": 2.2},
+  {"id": "j3a", "scene": "mwSurge", "who": "pip", "text": "This wind is so strong, and it's been pushing us for ages!"},
+  {"id": "j3b", "scene": "mwSurge", "soft": True, "text": "Where is it coming from? Look at the map."},
+  {"id": "j3c", "scene": "mwSurge", "who": "basil", "text": "From up there! The cold land, central China!"},
+  {"id": "j3d", "scene": "mwSurge", "who": "pip", "text": "And it's not just a breeze. It's lasted two days already!"},
+  {"id": "j3e", "scene": "mwSurge", "soft": True, "text": "A big push of wind from the northeast that lasts for days. Scientists call it a monsoon surge."},
+  {"id": "j4", "scene": "mwRise", "silent": 2.4},
+  {"id": "j5a", "scene": "mwRise", "who": "basil", "text": "Hey, we're going up! And, brrr, it's getting cold!"},
+  {"id": "j5b", "scene": "mwRise", "soft": True, "text": "What happens to water vapour when it loses heat? Think of a cold can of drink on a hot day."},
+  {"id": "j5c", "scene": "mwRise", "who": "momo", "text": "Little drops of water appear on the can!"},
+  {"id": "j5d", "scene": "mwRise", "who": "pip", "text": "So up here, we're losing heat too... We're turning back into tiny drops! I can see my reflection again!"},
+  {"id": "j5e", "scene": "mwRise", "who": "momo", "text": "Condensation! And thousands of drops together make a cloud!"},
+  {"id": "j6", "scene": "mwFall", "silent": 2.6},
+  {"id": "j7a", "scene": "mwFall", "who": "basil", "text": "We keep bumping into drops and sticking. I'm getting heavier!"},
+  {"id": "j7b", "scene": "mwFall", "soft": True, "text": "What happens when you're too heavy to float?"},
+  {"id": "j7c", "scene": "mwFall", "who": "pip", "text": "We fall! It's raining, and we're the rain!", "hold": 1.2},
+  {"id": "j8", "scene": "mwDrain", "silent": 3.4},
+  {"id": "j9a", "scene": "mwDrain", "who": "momo", "text": "Splash! We're in a drain. Where is all this water going?"},
+  {"id": "j9b", "scene": "mwDrain", "soft": True, "text": "Read the signs as we go."},
+  {"id": "j9c", "scene": "mwDrain", "who": "basil", "text": "Pelton Canal... Kallang River... it keeps getting wider!"},
+  {"id": "j9d", "scene": "mwDrain", "who": "pip", "text": "All the water flows the same way, downhill, to Marina Reservoir!", "hold": .8},
+  {"id": "j10", "scene": "mwBarrage", "silent": 2.2},
+  {"id": "j11a", "scene": "mwBarrage", "who": "basil", "text": "Uh-oh, a wall! And the sea on the other side is higher than us!"},
+  {"id": "j11b", "scene": "mwBarrage", "soft": True, "text": "The reservoir keeps filling with rain. If the sea is high, how can the extra water get out?"},
+  {"id": "j11c", "scene": "mwBarrage", "who": "pip", "text": "Water can't flow uphill by itself, so something must push it out. Giant pumps!"},
+  {"id": "j11d", "scene": "mwBarrage", "who": "momo", "text": "And when the sea is low, they just open the gates and let it flow out!"},
+  {"id": "j11e", "scene": "mwBarrage", "soft": True, "text": "That's how Marina Barrage works. And us?"},
+  {"id": "j11f", "scene": "mwBarrage", "who": "momo", "text": "We stay in the reservoir. One day, we'll be someone's drinking water!", "hold": 1.0},
   {"id": "j12", "scene": "povPop", "silent": 1.6, "sfx": [["space_warp@-6", 0.0], ["pop", 0.6], ["rain@-12", 0.7]]},
-  # ---- BACK AT THE VOID DECK (music stays out; rain)
-  {"id": "momo1", "scene": "voidDeck", "who": "momo", "text": "But why does the wind blow from the northeast in December?", "sfx": rainbed(1, -16) + [["wind@-14", 0.3]]},
-  {"id": "basil1", "scene": "voidDeck", "who": "basil", "text": "Easy! Monsoon is just a fancy word for lots of rain!", "sfx": rainbed(1, -16) + [["jiggle@-6", 0.2], ["pop", "rain"]]},
-  {"id": "pip1", "scene": "voidDeck", "who": "pip", "text": "Then why is the end of the monsoon season dry and windy?", "sfx": rainbed(1, -18) + [["ep03_slide@-6", 0.3], ["wind@-12", "windy"]]},
-  # ---- WHAT A MONSOON IS (a soft music bed)
-  {"id": "sci1", "scene": "monsoonMap", "text": "Good thinking, Pip! A monsoon is a big wind that changes direction with the seasons. Extra idea: wind is moving air, and land warms up and cools down faster than the sea.",
-   "sfx": [["ep03_stamp@-6", "monsoon"], ["whoosh", "changes"], ["sparkle", "extra"], ["wind@-12", "moving"], ["pop", "land"], ["pop", "sea"]]},
-  {"id": "sci2", "scene": "monsoonMap", "text": "In December, the land far north in Asia gets very cold. Cold, heavy air spreads out from there, across the South China Sea, towards the Equator. That's our Northeast Monsoon!",
-   "sfx": [["whoosh", "december"], ["ep09_tick", "cold"], ["wind@-8", "spreads"], ["whoosh", "across"], ["ping", "equator"], ["ding", "northeast"]]},
+  # ---- BACK AT THE VOID DECK: what a monsoon is, worked out by the buddies (v2; music stays out here; rain)
+  {"id": "m1", "scene": "voidDeck", "who": "basil", "text": "Monsoon is just a fancy word for lots of rain!", "sfx": rainbed(1, -16) + [["jiggle@-6", 0.2], ["pop", "rain"]]},
+  {"id": "m2", "scene": "voidDeck", "who": "pip", "text": "Then why is February, still monsoon season, dry and windy?", "sfx": rainbed(1, -18) + [["ep03_slide@-6", 0.3], ["wind@-12", "windy"]]},
+  # ---- WHAT A MONSOON IS (a soft music bed): Heart asks, the buddies work it out
+  {"id": "m3", "scene": "monsoonMap", "text": "Good point. So what stays the same in December and February?", "sfx": [["whoosh", "december"], ["whoosh", "february"]]},
+  {"id": "m4", "scene": "monsoonMap", "who": "momo", "text": "The wind! It blows from the northeast both times.", "sfx": [["sparkle", "wind"], ["wind@-12", "blows"], ["ding", "both"]]},
+  {"id": "m5", "scene": "monsoonMap", "text": "Now watch June.", "sfx": [["whoosh", "june"]]},
+  {"id": "m6", "scene": "monsoonMap", "who": "pip", "text": "It turned around! Now it comes from the southwest. So a monsoon is a wind that changes direction with the seasons!",
+   "sfx": [["ep03_slide@-6", "turned"], ["wind@-12", "southwest"], ["sparkle", "monsoon"], ["chime@-6", "seasons"]]},
+  {"id": "m7", "scene": "monsoonMap", "who": "basil", "text": "But why does it come from the cold land in December?", "sfx": [["pop", "cold"]]},
+  {"id": "m8", "scene": "monsoonMap", "text": "Here's a clue. At night, which gets cold faster: the sand on the beach, or the sea?", "sfx": [["sparkle", "clue"], ["ep08_lap@-12", "sea"], ["pop", "sand"]]},
+  {"id": "m9", "scene": "monsoonMap", "who": "momo", "text": "The sand! So in December the land up north gets really cold, and the cold, heavy air spreads out towards us!",
+   "sfx": [["ding", "sand"], ["ep09_tick", "cold"], ["wind@-8", "spreads"], ["whoosh", "towards"]]},
   {"id": "sci3", "scene": "monsoonMap", "text": "In December twenty twenty-six, Singapore's weather service said several surges may come: strong winds, cool days and lots of rain.",
    "sfx": [["ding", "twenty"], ["pop", "several"], ["wind@-10", "strong"], ["ep09_tick", "cool"], ["rain@-12", "rain"]]},
-  # ---- FLASH FLOODS (music out)
-  {"id": "flood1", "scene": "flood", "text": "Drains, rivers and canals carry rain away: Singapore has about eight thousand kilometres of them! But if rain falls faster than they can carry it, water spills over: a flash flood. Most go down within an hour.", "hold": 0.6,
-   "sfx": [["ep07_flow@-8", "drains"], ["ding", "eight"], ["drip", "faster"], ["ep08_lap@-6", "spills"], ["thud@-10", "flash"], ["ep09_tick", "within"], ["chime@-8", "hour"]]},
+  # ---- FLASH FLOODS: the sink test (v2; music out)
+  {"id": "f1", "scene": "sinkTest", "text": "What happens if the tap runs faster than the plughole can drain?", "sfx": [["ep07_flow@-10", "tap"], ["drip", "plughole"]]},
+  {"id": "f2", "scene": "sinkTest", "who": "basil", "text": "The sink overflows! Splash!", "sfx": [["ep08_lap@-6", "overflows"], ["splash", "splash"]]},
+  {"id": "f3", "scene": "sinkTest", "who": "pip", "text": "So if rain falls faster than the drains can carry it away...", "sfx": rainbed(1, -14) + [["ep07_flow@-10", "drains"]]},
+  {"id": "f4", "scene": "sinkTest", "who": "momo", "text": "The water spills onto the road. A flash flood!", "hold": 1.4, "sfx": [["ep08_lap@-6", "spills"], ["thud@-10", "flash"], ["ep09_tick", 2.6], ["chime@-8", 3.4]]},
   {"id": "rec1", "scene": "record", "text": "In January twenty twenty-five, a surge brought Singapore's wettest January day on record: about two hundred and forty-two millimetres of rain at Pulau Tekong. That's up to twenty-four centimetres on your ruler!",
    "sfx": rainbed(3, -16) + [["whoosh", "january"], ["ping", "pulau"], ["bubble", "millimetres"], ["riser@-12", "that's"], ["tada@-4", "ruler"]]},
   {"id": "basil2", "scene": "record", "who": "basil", "text": "Whoa! Let's go and look at the canal!", "sfx": [["jiggle@-6", 0.1]]},
@@ -84,7 +108,14 @@ SEG = [
   {"id": "nyk", "scene": "nyk", "excited": True, "text": "Now you know!"},
   {"id": "sub", "scene": "subx", "text": "Grown-ups, if you liked this, click like and subscribe for more science from your world!"},
 ]
-BEDS = [["pad_wonder", "sci1", "sci3", -17], ["pad_wonder", "turn", "us2", -16], ["pad_wonder", "tb", "close", -15]]
+# v1 lines the Shorts still cut from (SCRIPT.md section 6; the episode now has the v2 lines above)
+OLD = [{"id": "j1", "scene": "povSea", "soft": True, "text": "You're a drop of water in the South China Sea. A strong wind blows over you, and wind makes water evaporate faster. Now you're water vapour, a gas!"},
+  {"id": "j3", "scene": "povSurge", "soft": True, "text": "This is a monsoon surge: extra-strong winds from the northeast, for two or three days. They push you all the way to Singapore.",
+   "sfx": [["wind@-8", 0.0], ["wind@-8", 5.5], ["whoosh", "surge"], ["pop", "northeast"], ["ep09_tick", "two"], ["ep09_tick", "three"], ["rush@-10", "push"], ["ping", "singapore"]]},
+  {"id": "j5", "scene": "povRise", "soft": True, "text": "Over Singapore, the air is pushed up. As you rise, you lose heat and condense into a tiny droplet of water. You're part of a cloud!"},
+  {"id": "j7", "scene": "povFall", "soft": True, "text": "You join other droplets and grow heavy. Down you fall as rain, onto a rooftop in Bidadari."},
+  {"id": "flood1", "scene": "flood", "text": "Drains, rivers and canals carry rain away: Singapore has about eight thousand kilometres of them! But if rain falls faster than they can carry it, water spills over: a flash flood. Most go down within an hour.", "hold": 0.6}]
+BEDS = [["pad_wonder", "m3", "sci3", -17], ["pad_wonder", "turn", "us2", -16], ["pad_wonder", "tb", "close", -15]]
 
 spec = {"episode": "SAU EP21", "title": "Monsoon Surge! Why does Singapore get so much rain (and floods) in December?",
         "tag": "🌏 TheOneApp, Explored · EP 21 · Monsoon surge",
@@ -92,15 +123,15 @@ spec = {"episode": "SAU EP21", "title": "Monsoon Surge! Why does Singapore get s
         "next": ["NEXT TIME", "Is a shooting star", "really a star? 🌠"], "endChip": "🌏 TheOneApp, Explored · a new episode every week",
         "close": {"rows": [["💨", "Northeast winds and monsoon surges", "northeast", 0, "#3a86ff"], ["🌧", "Water vapour rises, cools, condenses: heavy rain", "heavy", 0, "#0077b6"],
                            ["🛡", "Drains carry it away; we stay away", "drains", 0, "#2d6a4f"]]},
-        "kws": [["j1", "evaporate", "EVAPORATION", "#e85d04"], ["j3", "surge", "MONSOON SURGE", "#3a86ff"], ["j5", "condense", "CONDENSATION", "#0077b6"],
-                ["sci1", "monsoon", "MONSOON", "#7b2cbf"], ["flood1", "flash", "FLASH FLOOD", "#d62828"], ["tb", "cycle", "WATER CYCLE", "#2d6a4f"]],
+        "kws": [["j1f", "evaporate", "EVAPORATION", "#e85d04"], ["j3e", "surge", "MONSOON SURGE", "#3a86ff"], ["j5e", "condensation", "CONDENSATION", "#0077b6"],
+                ["m6", "monsoon", "MONSOON", "#7b2cbf"], ["f4", "flash", "FLASH FLOOD", "#d62828"], ["tb", "cycle", "WATER CYCLE", "#2d6a4f"]],
         "beds": BEDS, "segments": SEG, "outro": 4.2}
 
 ids = [s["id"] for s in SEG]
 assert len(ids) == len(set(ids)), "duplicate ids"
 assert SEG[-2] == {"id": "nyk", "scene": "nyk", "excited": True, "text": "Now you know!"} and SEG[-1]["id"] == "sub", "rule 1, then like and subscribe"
 E0 = {x["id"]: x for x in SEG}; E0["nyk"]["hold"] = 1.4
-j0, j1 = ids.index("ready"), ids.index("momo1")
+j0, j1 = ids.index("ready"), ids.index("m1")
 assert not any(n.startswith("pad_") for s in SEG[j0:j1] for n, _ in s.get("sfx", [])), "journey: natural sound only"
 assert all(ids.index(b[1]) >= j1 for b in BEDS), "no music bed in the journey"
 sc = [s["scene"] for s in SEG]; runs = [x for i, x in enumerate(sc) if i == 0 or sc[i - 1] != x]
@@ -114,7 +145,7 @@ for _, _, w in spec["intro"]["goals"]:
 json.dump(spec, open(f"{H}/ep21m_segments.json", "w"), indent=1, ensure_ascii=False); print("wrote ep21m_segments.json", len(SEG), "segments")
 
 # ---- the Shorts (SCRIPT.md section 6): the episode's own words; "new": a new sentence; "new_cut": a cut of an episode line
-E = {x["id"]: x for x in SEG}
+E = {x["id"]: x for x in OLD}; E.update({x["id"]: x for x in SEG if x["id"] not in E})
 def ep(i, **kw): d = dict(E[i]); d.pop("hold", None); d.pop("shots", None); d.update(kw); return d
 NYK_S = dict(E["nyk"], hold=0.6)
 SUB_S = dict(E["sub"])      # the episode's like-and-subscribe line (script section 6: "nyk, sub: as the episode")

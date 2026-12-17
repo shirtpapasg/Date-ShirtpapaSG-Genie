@@ -26,6 +26,7 @@
    "id": "flood1s",
    "scene": "flood",
    "text": "But if rain falls faster than drains and canals can carry it, water spills over: a flash flood. Most go down within an hour.",
+   "new_cut": true,
    "sfx": [
     [
      "ep07_flow@-8",
@@ -51,8 +52,7 @@
      "chime@-8",
      "hour"
     ]
-   ],
-   "new_cut": true
+   ]
   },
   {
    "id": "rec1",
