@@ -150,8 +150,8 @@ STAGED-SHOT CHECK: 148 shots, 147 cuts, 101 voiced lines, 6781 samples, END 648.
   ok   shot 148 CARD : cut 641.65
 
 (ii) consecutive framings
-  ok    1 INS   pot+torch              ->  2 WIDE  estate+dawn             picture change 97 %
-  ok    2 WIDE  estate+dawn            ->  3 WIDE  hall+beds               picture change 89 %
+  ok    1 INS   pot+torch              ->  2 WIDE  estate+dawn             picture change 94 %
+  ok    2 WIDE  estate+dawn            ->  3 WIDE  hall+beds               picture change 90 %
   ok    3 WIDE  hall+beds              ->  4 MED   boy+medic+cut-leg       picture change 86 %
   ok    4 MED   boy+medic+cut-leg      ->  5 MED   lim+pip+camp-bed        picture change 70 %
   ok    5 MED   lim+pip+camp-bed       ->  6 TWO   momo+lim+red-paw        picture change 65 %
@@ -176,8 +176,8 @@ STAGED-SHOT CHECK: 148 shots, 147 cuts, 101 voiced lines, 6781 samples, END 648.
   ok   24 CU    glitch+wand-on-bench   -> 25 INS   caterpillar-to-pupa+mei  picture change 93 %
   ok   25 INS   caterpillar-to-pupa+mei -> 26 CARD  butterfly-loop          picture change 85 %
   ok   26 CARD  butterfly-loop         -> 27 TWO   mei+basil+last-pupa-clock  picture change 97 %
-  ok   27 TWO   mei+basil+last-pupa-clock -> 28 INS   momo+pot-moving-water   picture change 93 %
-  ok   28 INS   momo+pot-moving-water  -> 29 WIDE  trio+glitch+sparkle+pot  picture change 80 %
+  ok   27 TWO   mei+basil+last-pupa-clock -> 28 INS   momo+pot-moving-water   picture change 95 %
+  ok   28 INS   momo+pot-moving-water  -> 29 WIDE  trio+glitch+sparkle+pot  picture change 83 %
   ok   29 WIDE  trio+glitch+sparkle+pot -> 30 MOVE  shrink-in               picture change 6 %
   ok   30 MOVE  shrink-in              -> 31 WIDE  riders+pot-world        picture change 1 %
   ok   31 WIDE  riders+pot-world       -> 32 INS   eggs+waterline+pip      picture change 76 %
@@ -294,8 +294,8 @@ STAGED-SHOT CHECK: 148 shots, 147 cuts, 101 voiced lines, 6781 samples, END 648.
   ok   142 INS   glitch+log-screen      -> 143 WIDE  pip+fresh-map+rota      picture change 96 %
   ok   143 WIDE  pip+fresh-map+rota     -> 144 INS   momo+vest+bolt-edge     picture change 97 %
   ok   144 INS   momo+vest+bolt-edge    -> 145 INS   dark-room+white-sleeve+notebook  picture change 96 %
-  FAIL 145 INS   dark-room+white-sleeve+notebook -> 146 CU    notebook+two-ticks+fog  picture change 27 %
-  ok   146 CU    notebook+two-ticks+fog -> 147 CU    glitch+three-frame-bolt  picture change 98 %
+  ok   145 INS   dark-room+white-sleeve+notebook -> 146 CU    notebook+two-ticks+fog  picture change 87 %
+  ok   146 CU    notebook+two-ticks+fog -> 147 CU    glitch+three-frame-bolt  picture change 97 %
   ok   147 CU    glitch+three-frame-bolt -> 148 CARD  end-card                picture change 96 %
 
 (iii) faces / hats / bubbles / sound-words inside the frame (every sample outside a MOVE)
@@ -468,6 +468,5 @@ STAGED-SHOT CHECK: 148 shots, 147 cuts, 101 voiced lines, 6781 samples, END 648.
   ok   close: opens on shot 141 WIDE
   ok   endc: opens on shot 148 CARD
 
-SUMMARY: FAILS: (ii) 1
+SUMMARY: ALL RULES PASS
   cuts inside lines: 0 · cropped faces/hats/bubbles/sound-words: 0 runs · longest shot 8.18 s · moves 2
-  (ii) shot 146 at 631.99: only 27 % of the picture changes at the cut

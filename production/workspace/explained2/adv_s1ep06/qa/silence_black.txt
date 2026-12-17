@@ -1,0 +1,4 @@
+== silence (below -50 dB for 2 s or more) and black (2 s or more) in /dev/shm/adv_s1ep06/adv_s1ep06_full.mp4
+[silencedetect @ 0x557a02e56880] silence_start: 0
+[silencedetect @ 0x557a02e56880] silence_end: 18.0111 | silence_duration: 18.0111
+(end of list)
