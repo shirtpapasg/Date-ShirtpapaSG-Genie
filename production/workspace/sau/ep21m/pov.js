@@ -103,7 +103,9 @@ S.povSurge = (() => { const s = scene("povSurge", "#8d99ae", "#cbd5e1"), st = xW
   xT(s.cam, SHORT ? 1230 : 1500, M.eqY - 14, "Equator", SHORT ? 50 : 30, "#fff");
   s.cold = nG(s.cam); el("ellipse", {cx: M.china_c[0], cy: M.china_c[1], rx: 230, ry: 120, fill: "#4361ee", opacity: .28, filter: "url(#blur)"}, s.cold); emo(s.cold, M.china_c[0] - 60, M.china_c[1], 70, "❄️");
   s.fat = vFat(s.cam, M.surge, 52, "#90e0ef"); s.you = nG(s.cam); el("circle", {r: 24, fill: "none", stroke: xYou, "stroke-width": 9}, s.you); el("circle", {r: 10, fill: "#fff", "fill-opacity": .2, stroke: "#fff", "stroke-width": 3, "stroke-dasharray": "3 6"}, s.you);
-  s.pin = g19Pin(s.cam, "#e63946", .8); s.lC = g19Label(s.cam, "cold air from central China", "#3a0ca3", 36); s.lS = xT(s.cam, M.scs[0] + 150, M.scs[1] + 20, "South China Sea", SHORT ? 54 : 42, "#fff"); s.lSG = g19Label(s.cam, "Singapore", INK, 36);
+  s.pin = g19Pin(s.cam, "#e63946", .8); s.lC = SHORT ? (() => { const g = el("g", {}, s.cam), fs = 54, w = 14 * fs * .56 + 40;   /* 17 Dec: two lines in a Short, so it fits beside the arrow */
+    el("rect", {x: -w / 2, y: -fs * 1.5, width: w, height: fs * 2.45, rx: fs * .4, fill: "#fff", stroke: INK, "stroke-width": 4, filter: "url(#sh)"}, g);
+    ["cold air from", "central China"].forEach((q, i) => tx(g, {x: 0, y: -fs * .45 + i * fs * 1.1, "text-anchor": "middle", "font-size": fs, "font-weight": 700, fill: "#3a0ca3"}, q)); return g; })() : g19Label(s.cam, "cold air from central China", "#3a0ca3", 36); s.lS = xT(s.cam, M.scs[0] + 150, M.scs[1] + 20, "South China Sea", SHORT ? 54 : 42, "#fff"); s.lSG = g19Label(s.cam, "Singapore", INK, 36);
   s.card = povCard17(s.B, "MONSOON SURGE · 2-3 DAYS (MSS)"); s.days = [1, 2, 3].map(i => { const g = nG(s.cam); el("rect", xA(SHORT ? {x: -80, y: -46, width: 160, height: 92, rx: 16, fill: "#fff", "stroke-width": 6} : {x: -46, y: -46, width: 92, height: 92, rx: 16, fill: "#fff", "stroke-width": 6}), g); xT(g, 0, SHORT ? 18 : 22, "DAY " + i, SHORT ? 50 : 26, INK, {class: ""}); return g; });
   s.tag = pTag(st);
   s.run = t => { const t0 = SC.povSurge.t0, j3 = xSeg("j3"), tB = j3 ? j3.t0 - .1 : t0 - 1, a = (w, f) => xW("j3", w, f);
@@ -113,7 +115,7 @@ S.povSurge = (() => { const s = scene("povSurge", "#8d99ae", "#cbd5e1"), st = xW
     s.fat.grow(ramp(t, tB + .1, a("northeast", .3) + .6), t); op(s.cold, ramp(t, tB, tB + .4));
     const ku = ease(ramp(t, tp - .2, tp + 2.4)), n = M.surge.length - 1, f = ku * n, i = Math.min(n - 1, Math.floor(f)), r = f - i, P = M.surge[i], Q = M.surge[i + 1];
     tf(s.you, `translate(${lerp(P[0], Q[0], r)} ${lerp(P[1], Q[1], r)}) scale(${Math.max(0, pop(t, tp - .2))})`);
-    tf(s.pin, `translate(${M.sg[0]} ${M.sg[1]}) scale(.8)`); popAt(s.lC, M.china_c[0], M.china_c[1] - 110, t, tB + .2); popAt(s.lSG, M.sg[0] - 40, M.sg[1] + 70, t, a("singapore", .9));
+    tf(s.pin, `translate(${M.sg[0]} ${M.sg[1]}) scale(.8)`); popAt(s.lC, SHORT ? M.china_c[0] - 250 : M.china_c[0] - 420, M.china_c[1] + (SHORT ? 40 : 10), t, tB + .2)   /* 17 Dec: left of the cold land, clear of the MONSOON SURGE card (re-applied) */; popAt(s.lSG, M.sg[0] - 40, M.sg[1] + 70, t, a("singapore", .9));
     pCard(s.card, t, a("surge", .35), SC.povSurge.t1 + .5, 820); tf(s.card, s.card.getAttribute("transform").replace("translate(810 820)", SHORT ? "translate(810 -190) scale(1.35)" : "translate(940 4)"));
     /* the DAY chips sit along the surge arrow (left of it, over the land), not over India */
     s.days.forEach((g, k) => { const P = M.surge[Math.round((k + 1) * (M.surge.length - 1) / 4)]; popAt(g, P[0] - 120, P[1], t, a(["two", "or", "three"][k], .5 + k * .05)); });
