@@ -43,9 +43,10 @@ Storage (17 Dec): /dev/shm is wiped on every restart (lost the finished Monsoon 
 
 ## Helper limit (teacher, 17 Dec): "deploy 3 subagents at max". Up to 3 helpers at once (was 1).
 
-## Helper models (teacher, 17 Dec 2026: "ensure the sub-agents are working at opus at max, and report back to the fable main agent to execute"; "you can self-deploy even without me switching ... Use appropriate model for the correct tasks")
-- At most 3 helpers at once.
-- **Build work** (writing scripts, coding, voicing, rendering videos, building app games): Opus helpers at **max** effort. They build, self-check, commit code only, and report back. They never upload, schedule, merge or deploy.
-- **Execute** (final quality review of a finished render or branch, YouTube upload and scheduling, deleting old copies, opening the draft PR): the main session hands each report to one **Fable** helper, which checks the work against the quality checklist and then does the upload or PR. It still never deploys theoneapp.sg and never merges without the teacher.
-- **Small lookups** (view counts, schedule checks, file listings, quick title checks): Haiku helper or the main session itself, low effort.
-- The main session picks the model per task itself; the teacher does not need to switch models.
+## Helper models (teacher, 17 Dec 2026, updated same day: "yes, switch from the next episode, starting now")
+- At most 3 helpers at once. The main session picks each helper's model itself; the teacher does not need to switch models.
+- **Build** (writing scripts, coding, voicing, rendering videos, building app games): **Fable** helpers. They build, self-check, commit code only, and report back. They never upload, schedule, merge or deploy.
+- **Quality check** of each finished video or game against the full quality checklist: a separate **Opus** helper at **max** effort (fresh eyes, a different model from the builder). Faults go back to the builder to fix before release.
+- **Execute** (YouTube upload and scheduling, read-back checks, deleting old copies, opening the draft PR): the **main session** itself, using the scripted tools. Never deploys theoneapp.sg; never merges without the teacher.
+- **Small lookups** (view counts, schedule checks, title checks): Haiku helper or the main session, low effort.
+- Builds already running on 17 Dec (P4 game, Explored EP22 Geminids, EP25 Christmas) finish on Opus at max; the new setup starts with the next episode.
