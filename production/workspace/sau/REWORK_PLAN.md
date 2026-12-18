@@ -58,3 +58,5 @@ Storage (17 Dec): /dev/shm is wiped on every restart (lost the finished Monsoon 
 - Replaces the old slots (Explored 00:00Z with Shorts 04:00Z/08:00Z; Explained 00:00Z and 10:00Z).
 
 ## Fable limit (18 Dec): the Fable monthly limit is used up until 24 Dec 05:00Z. Until then builds run on Opus (max), and each is checked by a separate, fresh Opus (max) checker. From 24 Dec the normal rule applies again (Fable builds, Opus max checks).
+
+- EP19 weather (vrzSiRythT4, public, 104 views) shows the de facto India outline at about 3:53. Teacher, 18 Dec: "Leave EP19 as is". From EP24 on, every India map uses the official (IND point-of-view) outline.
