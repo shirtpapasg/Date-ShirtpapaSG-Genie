@@ -9,9 +9,9 @@ they see, and say the idea themselves**. Each concept lands on a buddy's line.
 - **Number:** EP25 (it airs Tue 22 Dec 2026, 00:00 UTC). The folder stays `ep28xmas/`, the files `ep28x*`, the upload ids `sau-ep28x*`
   (as the pilot kept `sau-ep21m`); every viewer-facing number says EP25 (header tag, end cards, thumbnails, upload titles).
 - **Opening:** answers Nuclear's (EP24) Think-about-it: *"Christmas in Singapore is hot, but in New York it snows. Why?"*
-- **Its own Think-about-it (new; replaces the New Year fireworks one):** *"A power station splits atoms. The Sun gets energy from atoms
+- **Its own Think-about-it (new; replaces the New Year fireworks one):** *"A nuclear power station splits atoms. The Sun gets energy from atoms
   in a different way. What happens to the atoms inside the Sun? Answer next time!"*
-- **Length:** episode 8:10 (489.5 s; the v1 cut was 6:30), Short 1 0:55, Short 2 0:53. The journey is 2:48 (56 s to 224 s).
+- **Length:** episode 8:10 (490.0 s; the v1 cut was 6:30), Short 1 0:55, Short 2 0:53. The journey is 2:48 (56 s to 224 s).
 - The old script, `SCRIPT.md`, stays as it is for the record. This file is the one the build follows (`make_segments.py`).
 
 ## Cold open, hook and last time's answer (0:00-0:56)
@@ -89,7 +89,7 @@ they see, and say the idea themselves**. Each concept lands on a buddy's line.
 | ny1 | HEART | Look at the thermometer. How cold is it? | (the question) | A street thermometer, circled by a dashed ring; its red column sinks to 0 °C (on a white pill) |
 | ny1b | BASIL | Zero degrees! That's freezing! | close to freezing (Basil, reading the thermometer) | "FREEZING!" with a frosty glow |
 | ny1c | HEART | So does New York get snow every Christmas Day? Here are ten Christmas mornings. | (the question) | Card "SNOW ON 25 DEC?": ten Christmas mornings in New York, 2015 to 2024, one tile per year; only 2024 is white |
-| pip4 | PIP | Only one had snow?! So a snowy Christmas is rare! | a white Christmas is rare (Pip, counting the tiles) | The 2024 tile glows; "1 of 10 had snow"; the RARE! stamp; Pip |
+| pip4 | PIP | Only one had snow?! So a snowy Christmas is rare! | a white Christmas is rare (Pip, counting the tiles) | The 2024 tile glows; the footer "1 of 10 had snow on the ground"; the RARE! stamp; Pip |
 | fir1 | HEART | Many families put up a fir tree. Look out of the window. What's different about the trees? | | A living room, a decorated fir with twinkling lights, swinging baubles and a glowing star; the camera flies out of the window into a snowy park |
 | fir2 | BASIL | The big tree lost all its leaves. But the fir is still green! | (noticing) | "no leaves at all" under the bare tree; "still green ✓" under the snowy fir (the fir keeps every needle) |
 | fir3 | PIP | Its leaves are thin like needles, and shiny like wax. | | A fir twig close up: two rows of flat needles, a glint sliding along them |
@@ -126,7 +126,7 @@ they see, and say the idea themselves**. Each concept lands on a buddy's line.
 |---|---|---|---|
 | tb | HEART | Now for the textbook links! In Primary Three: day and night happen because the Earth rotates, once every twenty-four hours. In Primary Five: a closed circuit lets the current flow. In Primary Six: structural adaptations help the fir and the reindeer cope with the cold. | P3, P5, P6 cards |
 | try | HEART | Try this with a grown-up! In a dark room, shine a torch straight down at some paper, then at a slant. Trace both spots. Which one is bigger, and dimmer? | Torch, paper, two traced spots |
-| think | HEART | Think about it! A power station splits atoms. The Sun gets energy from atoms in a different way. What happens to the atoms inside the Sun? Answer next time! | A power station; an inset atom splits; then the Sun, an inset with two small nuclei, "?", "inside the Sun", "Answer next time!" |
+| think | HEART | Think about it! A nuclear power station splits atoms. The Sun gets energy from atoms in a different way. What happens to the atoms inside the Sun? Answer next time! | A nuclear power station; an inset atom splits; then the Sun, an inset with two small nuclei, "?", "inside the Sun", "Answer next time!" |
 | close | HEART | So remember. Christmas is on the same date everywhere. As the tilted Earth travels around the Sun, it's winter in New York and summer in Sydney. Its spin brings Christmas Day to Kiritimati first. And Singapore, near the equator, stays warm all year! | Summary card |
 | nyk | HEART | Now you know! | |
 | sub | HEART | Grown-ups, if you liked this, click like and subscribe for more science from your world! | |
@@ -247,3 +247,14 @@ they see, and say the idea themselves**. Each concept lands on a buddy's line.
 - Chapters: "Singapore: Orchard Road's lights" starts at 3:36, as the street appears; all chapters re-timed from the new timeline.
 - Found in the final look: the answer card (3:32-3:36) crossed out "✗ Not the distance", which reads as a double negative; it now crosses
   out "✗ The distance", then ticks "✓ The tilt!". Short 2's atoll clock moved into the sea below the island, clear of the palms.
+
+## Final polish (17 Dec 2026)
+
+- Think about it (7:25): "A **nuclear** power station splits atoms" in the voice (only this line re-voiced), the captions, this script
+  and the upload description; the station pops on "nuclear". Everything after it starts 0.45 s later (the episode is 489.95 s).
+- New York's snow card (4:46-4:53): the subtitle reads "Central Park, snow on the ground on Christmas morning, 2015 to 2024" (two lines);
+  the title sits centred between two turning snowflakes, clear of the subtitle; the footer reads "1 of 10 had snow on the ground", with a
+  gap to the RARE! stamp, and Pip sits a little further right, clear of the stamp. Pip's line is unchanged.
+- The four tables (5:45-5:47, 5:55-5:57): Singapore's and Sydney's trees are a little smaller and further left, so the trees and their
+  gifts stand clear of Basil in the close-ups.
+- Short 2 (0:30 on): the three clock cards sit lower, about 50 px below the title's second line.

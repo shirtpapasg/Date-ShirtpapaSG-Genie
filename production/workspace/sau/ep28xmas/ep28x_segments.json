@@ -1399,7 +1399,7 @@
   {
    "id": "think",
    "scene": "think",
-   "text": "Think about it! A power station splits atoms. The Sun gets energy from atoms in a different way. What happens to the atoms inside the Sun? Answer next time!",
+   "text": "Think about it! A nuclear power station splits atoms. The Sun gets energy from atoms in a different way. What happens to the atoms inside the Sun? Answer next time!",
    "hold": 0.4,
    "sfx": [
     [

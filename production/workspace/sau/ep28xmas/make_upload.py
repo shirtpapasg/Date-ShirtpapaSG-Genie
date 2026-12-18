@@ -35,7 +35,7 @@ short = [ch[i] for i in range(len(ch)) if st[i + 1] - st[i] < 10]; assert not sh
 FOOT = ("\n\nTheOneApp, Explored: one real news story every week, and the science from your textbook (Primary 3 to Primary 6, Singapore). "
         "The sister series of TheOneApp, Explained.\n\n#TheOneAppExplored #PrimaryScience #Singapore")
 TITLE = "Why Is Christmas Hot In Singapore But Cold In New York? | TheOneApp, Explored EP25"
-THINK = ("A power station splits atoms. The Sun gets energy from atoms in a different way. "
+THINK = ("A nuclear power station splits atoms. The Sun gets energy from atoms in a different way. "
          "What happens to the atoms inside the Sun? Answer next time!")
 desc = ("Christmas Day is the same date everywhere. So why is it winter in New York, summer in Sydney, and warm all year in Singapore? "
         "And who gets Christmas Day first? Last time we asked: Christmas in Singapore is hot, but in New York it snows. Why? Basil thinks "

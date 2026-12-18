@@ -186,9 +186,12 @@ S.newYork = (() => { const s = scene("newYork", "#8ea8c3", "#dce3ea"), st = xWho
      (Central Park, 2015 to 2024: snow on the ground only in 2024, its first white Christmas since 2009). Pip counts and works it out:
      "Only one had snow?! So a snowy Christmas is rare!" The RARE! stamp lands on the card's corner, clear of the title */
   s.B = el("g", {}, st); dB(s.B, "#4361ee", "#a9c6e8"); s.card = el("g", {}, s.B);
-  el("rect", xA({x: -450, y: -320, width: 900, height: 640, rx: 46, fill: "#fff", "stroke-width": 9, filter: "url(#sh)"}), s.card);
-  const fl = dFlake(s.card, 40); xT(s.card, 40, -222, "SNOW ON 25 DEC?", 60, "#4361ee", {class: ""}); xT(s.card, 0, -178, "New York, Christmas morning, 2015 to 2024", 32, "#5c677d", {class: ""});
-  s.yrs = [...Array(10)].map((_, i) => { const yr = 2015 + i, snow = yr === 2024, g = el("g", {opacity: 0}, s.card); g.cx = -340 + (i % 5) * 170; g.cy = i < 5 ? -80 : 92;
+  /* FIX 17 Dec (final polish): the card names what was counted (Central Park, snow on the ground on Christmas morning) on two lines, the
+     title sits centred between two turning snowflakes, clear of the subtitle, and the footer reads "1 of 10 had snow on the ground" */
+  el("rect", xA({x: -450, y: -360, width: 900, height: 700, rx: 46, fill: "#fff", "stroke-width": 9, filter: "url(#sh)"}), s.card);
+  const fl = [dFlake(s.card, 34), dFlake(s.card, 34)]; xT(s.card, 0, -282, "SNOW ON 25 DEC?", 60, "#4361ee", {class: ""});
+  xT(s.card, 0, -232, "Central Park, snow on the ground", 30, "#5c677d", {class: ""}); xT(s.card, 0, -196, "on Christmas morning, 2015 to 2024", 30, "#5c677d", {class: ""});
+  s.yrs = [...Array(10)].map((_, i) => { const yr = 2015 + i, snow = yr === 2024, g = el("g", {opacity: 0}, s.card); g.cx = -340 + (i % 5) * 170; g.cy = i < 5 ? -62 : 110;
     g.glow = el("rect", {x: -86, y: -96, width: 172, height: 192, rx: 28, fill: "#4cc9f0", opacity: 0, filter: "url(#blur)"}, g);
     el("rect", xA({x: -70, y: -80, width: 140, height: 160, rx: 18, fill: snow ? "#7fa7d9" : "#edf0f2", "stroke-width": 4}), g);
     if (snow) { g.fl = dFlake(g, 24); g.dots = [...Array(7)].map(() => el("circle", {r: 6, fill: "#fff", stroke: "#1d3557", "stroke-width": 1.5}, g)); }
@@ -196,8 +199,8 @@ S.newYork = (() => { const s = scene("newYork", "#8ea8c3", "#dce3ea"), st = xWho
     el("path", xA({d: "M-66 20 Q0 6 66 20 V44 H-66 Z", fill: snow ? "#ffffff" : "#8d6e63", "stroke-width": 3}), g);
     if (!snow) el("path", {d: "M-50 18 l6 -11 l4 11 M-12 14 l5 -10 l4 10 M28 16 l6 -11 l4 11", stroke: "#52b788", "stroke-width": 4, fill: "none", "stroke-linecap": "round"}, g);
     xT(g, 0, 72, String(yr), 30, INK, {class: ""}); return g; });
-  s.tally = el("g", {}, s.card); xT(s.tally, 0, 14, "1 of 10 had snow", 46, "#4361ee", {class: ""});
-  s.rare = xRubber(s.B, "RARE!", "#d62828", 76); s.pB = xBud(s.B, "pip");
+  s.tally = el("g", {}, s.card); xT(s.tally, 0, 14, "1 of 10 had snow on the ground", 40, "#4361ee", {class: ""});
+  s.rare = xRubber(s.B, "RARE!", "#d62828", 70); s.pB = xBud(s.B, "pip");
   s.run = t => { const a = (w, f) => xW("ny1", w, f), b = (w, f) => xW("ny1b", w, f), c = (w, f) => xW("ny1c", w, f), p = (w, f) => xW("pip4", w, f), m = (w, f) => xW("ny0", w, f),
       t0 = SC.newYork.t0, tA = t0 + .2, tB = xSeg("ny1c").t0 - .1, m1 = xSeg("ny0").t1, gB = xSeg("ny1b"), gP = xSeg("pip4");
     xVis(s.A, t < tB); xVis(s.B, t >= tB);
@@ -209,15 +212,15 @@ S.newYork = (() => { const s = scene("newYork", "#8ea8c3", "#dce3ea"), st = xWho
     const tTh = a("thermometer", .1), tZ = b("zero", .1); tf(s.th, `translate(1560 760) scale(${Math.max(0, pop(t, tTh))})`); s.th.at(lerp(3, 0, ramp(t, a("how", 0), xSeg("ny1").t1)));   /* 3 °C at noon, about 0 °C at dusk */
     op(s.ring, ramp(t, tTh + .2, tTh + .5) * (1 - ramp(t, tZ + .6, tZ + 1))); set(s.ring, "stroke-dashoffset", f1(-t * 40));
     const tF = b("freezing", .1); op(s.frost, .35 * ramp(t, tF, tF + .8)); xWordRun(s.cold, 810, 300, t, tF, 2.2); popAt(s.cA, 810, 116, t, tA + .1);
-    tf(s.card, `translate(810 470) scale(${Math.max(0, pop(t, tB))})`); tf(fl, `translate(-300 -240) rotate(${(t * 20).toFixed(1)})`);
+    tf(s.card, `translate(810 470) scale(${Math.max(0, pop(t, tB))})`); tf(fl[0], `translate(-322 -302) rotate(${(t * 20).toFixed(1)})`); tf(fl[1], `translate(322 -302) rotate(${(-t * 20).toFixed(1)})`);
     const tT = c("here", 0), t1 = p("one", .1);
     s.yrs.forEach((g, i) => { const a0 = tT + .13 * i, hi = i === 9 ? ramp(t, t1 - .1, t1 + .25) : 0;
       tf(g, `translate(${g.cx} ${g.cy}) scale(${(Math.max(0, pop(t, a0)) * (1 + hi * (.1 + .03 * Math.sin(t * 6)))).toFixed(3)})`);
       op(g, ramp(t, a0 - .05, a0 + .1) * (i < 9 ? 1 - .45 * ramp(t, t1, t1 + .4) : 1)); op(g.glow, hi * (.55 + .3 * Math.sin(t * 5)));
       if (g.fl) tf(g.fl, `translate(0 -36) rotate(${(t * 30).toFixed(1)})`);
       if (g.dots) g.dots.forEach((d, j) => { set(d, "cx", f1(-54 + j * 18 + 4 * Math.sin(t * 2 + j))); set(d, "cy", f1(-72 + ((t * 32 + j * 13) % 88))); }); });
-    popAt(s.tally, -200, 262, t, t1 + .25); xStampRun(s.rare, 1150, 762, t, p("rare", 0), -8);
-    xShow(s.pB, 1460, 905, 300, "sit", t, {op: on(t, gP.t0 - .45, gP.t1 + .8, .3)}); };
+    popAt(s.tally, -140, 262, t, t1 + .25); xStampRun(s.rare, 1145, 770, t, p("rare", 0), -8);   /* the footer, the stamp and Pip's tail each keep a gap */
+    xShow(s.pB, 1490, 905, 300, "sit", t, {op: on(t, gP.t0 - .45, gP.t1 + .8, .3)}); };
   return s; })();
 
 /* ======================================================================================================================

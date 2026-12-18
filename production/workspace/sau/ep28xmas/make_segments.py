@@ -145,7 +145,7 @@ SEG = [
   {"id": "try", "scene": "try", "text": "Try this with a grown-up! In a dark room, shine a torch straight down at some paper, then at a slant. Trace both spots. Which one is bigger, and dimmer?", "hold": 0.6,
    "sfx": [["lamp_click", "dark"], ["click", "torch"], ["whoosh", "slant"], ["pop", "trace"], ["pop", "bigger"], ["sparkle", "dimmer"]]},
   # ---- THINK ABOUT IT (answered by EP26, the Sun)
-  {"id": "think", "scene": "think", "text": "Think about it! A power station splits atoms. The Sun gets energy from atoms in a different way. What happens to the atoms inside the Sun? Answer next time!", "hold": 0.4,
+  {"id": "think", "scene": "think", "text": "Think about it! A nuclear power station splits atoms. The Sun gets energy from atoms in a different way. What happens to the atoms inside the Sun? Answer next time!", "hold": 0.4,
    "sfx": [["chime", 0.2], ["pop", "station"], ["split_boom@-12", "splits+0.3"], ["sun_whoosh@-4", "sun"], ["sparkle", "energy"], ["ep09_tick", "what"], ["ding", "next"]]},
   # ---- CLOSE (back to the opening picture: the three Christmases)
   {"id": "close", "scene": "close", "text": "So remember. Christmas is on the same date everywhere. As the tilted Earth travels around the Sun, it's winter in New York and summer in Sydney. Its spin brings Christmas Day to Kiritimati first. And Singapore, near the equator, stays warm all year!", "hold": 0.4,

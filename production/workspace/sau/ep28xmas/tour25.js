@@ -375,7 +375,7 @@ S.feast = (() => { const s = scene("feast", "#240046", "#3c096c"), st = xWhole(s
   { const g = SEC(0, "🇸🇬 SINGAPORE", "#d62828"), c = g.c; el("rect", {x: -150, y: -60, width: 1920, height: 1080, fill: xGrad([[0, "#ffe8d6"], [1, "#f6c7a0"]])}, c);
     el("rect", {x: -150, y: 880, width: 1920, height: 200, fill: "#b5835a"}, c); for (let i = 0; i < 12; i++) el("path", {d: `M${-150 + i * 170} 880 V1020`, stroke: "#9c6b43", "stroke-width": 4}, c);
     tWin(c, 810, 250, 620, 320, hdb); g.L = g19Lights(c, [[-150, 30], [300, 84], [810, 46], [1320, 84], [1770, 30]], 22, {r: 9});
-    const tr = g19Fir(c, 420, {snow: false, gifts: 3, sd: 3}); tf(tr, "translate(1440 880)");   /* FIX 17 Dec (round 2): the tree stands right of the table, clear of the buddies */
+    const tr = g19Fir(c, 420, {snow: false, gifts: 3, sd: 3}); tf(tr, "translate(1375 880) scale(.84)");   /* FIX 17 Dec (round 2, final polish): the tree stands right of the table; a little smaller and further left, so it and its gifts stay clear of Basil */
     g.t = tTable(c, {people: [[430, "#f1c27d", "#d9d9d9", "#e63946", {longHair: true}], [810, "#8d5524", "#1b1b1b", "#06d6a0", {}], [1190, "#c68642", "#2b2b2b", "#ffb703", {longHair: true}]],
       cloth: ["#e63946", "#c1121f", "#ffd166"], candles: [300, 1320], steam: [[1010, 590], [1070, 584], [1120, 592]],
       dish: t => { const a = fLog(t); tf(a, "translate(560 690)"); const b = fTurkey(t, .82); tf(b, "translate(1070 676)"); return []; }});
@@ -415,7 +415,7 @@ S.feast = (() => { const s = scene("feast", "#240046", "#3c096c"), st = xWhole(s
     { const oh = nG(c, {transform: "translate(1180 424)"}); [[-120, 60, 70], [-60, 80, 96], [10, 70, 84], [70, 56, 62]].forEach(([x, w, h]) => el("path", xA({d: `M${x} 0 Q${x + w * .1} ${-h} ${x + w} ${-h * 1.05} Q${x + w * .55} ${-h * .5} ${x + w * .6} 0 Z`, fill: "#fdfdfd", "stroke-width": 3}), oh)); el("rect", {x: -140, y: -4, width: 230, height: 10, fill: "#e9c46a"}, oh); }
     g.gl = [0, 1, 2, 3, 4, 5, 6].map(i => el("path", {d: "M0 0 H40", stroke: "#fff", "stroke-width": 5, "stroke-linecap": "round", opacity: 0}, c));
     el("rect", {x: -150, y: 556, width: 1920, height: 330, fill: "#f4d58d"}, c); el("rect", {x: -150, y: 880, width: 1920, height: 200, fill: "#c8a27a"}, c); for (let i = 0; i < 9; i++) el("path", {d: `M-150 ${892 + i * 16} H1770`, stroke: "#a98467", "stroke-width": 3}, c);
-    const tr = g19Fir(c, 330, {snow: false, gifts: 2, sd: 6}); tf(tr, "translate(1460 880)");   /* FIX 17 Dec (round 2): clear of Basil */
+    const tr = g19Fir(c, 330, {snow: false, gifts: 2, sd: 6}); tf(tr, "translate(1405 880) scale(.86)");   /* FIX 17 Dec (round 2, final polish): a little smaller and further left, clear of Basil */
     g.t = tTable(c, {people: [[430, "#e0ac69", "#1b1b1b", "#48cae4", {hat: true, legs: "#e0ac69", shoe: "#b08968"}], [810, "#f1c27d", "#e9c46a", "#ffffff", {longHair: true, hat: true, legs: "#f1c27d", shoe: "#b08968"}], [1190, "#8d5524", "#2b2b2b", "#f77f00", {legs: "#8d5524", shoe: "#495057"}]],
       cloth: ["#caf0f8", "#a2d2ff", "#ffffff"], legCol: "#e9ecef", chair: "#e9ecef",
       dish: t => { const a = fPrawns(t); tf(a, "translate(500 690)"); const b = fPavlova(t); tf(b, "translate(830 690)"); const d = fMangoes(t); tf(d, "translate(1150 694)"); return [a]; }});
@@ -524,7 +524,7 @@ S.spin = (() => { const s = scene("spin", "#03045e", "#240046"), st = xWhole(s),
       const dt = showD ? (hNow >= 24 - 1e-6 ? "25 DEC 🎄" : "24 DEC") : ""; if (g.dt.textContent !== dt) { g.dt.textContent = dt; set(g.dt, "fill", dt.startsWith("25") ? "#d62828" : "#6c757d"); }
       const n = Math.round(hNow - h0), tg = tagOn === true ? `+${n} h` : tagOn; if (tg && g.tagT.textContent !== tg) g.tagT.textContent = tg; }; return g; };
   const K = [card("KIRITIMATI", "🏝️", "#f4a261"), card("SINGAPORE", "🌴", "#2d6a4f"), card("NEW YORK", "❄️", "#4361ee")];
-  const pos = RW ? [[600, -30], [600, 395], [600, 820]] : [[255, 450], [690, 450], [1125, 450]];   /* the episode's cards stay left of the KEY WORDS shelf; the buddy who reads a clock sits at the right */
+  const pos = RW ? [[600, 15], [600, 432], [600, 849]] : [[255, 450], [690, 450], [1125, 450]];   /* the episode's cards stay left of the KEY WORDS shelf; the buddy who reads a clock sits at the right. FIX 17 Dec (final polish): Short 2's cards sit lower, a clear gap below the title */
   K[0].put(24, 24, 24, true, true, "FIRST!");
   s.qC = RW ? null : chip(E, "🕛 AT THE SAME MOMENT…", "#3a0ca3", {fs: 46});
   s.moK = xBud(EM, "momo"); s.piK = xBud(E, "pip"); s.baK = xBud(E, "basil");
@@ -563,7 +563,7 @@ S.spin = (() => { const s = scene("spin", "#03045e", "#240046"), st = xWhole(s),
     s.T.run(t, ramp(t, tB - .2, tB + .2), [[-50, 905], [5000, 905], [1680, 905]]); }; }
 
 /* ======================================================================================================================
-   THINK (think): EP24's teaser picture, cued to this line: "🤔 Think about it!", a power station, an atom's centre splitting (neutrons
+   THINK (think): EP24's teaser picture, cued to this line: "🤔 Think about it!", a nuclear power station, an atom's centre splitting (neutrons
    flying) on "splits" -> on "The Sun" the Sun, an inset with two small atom centres drifting together and a "?" on "What", "inside the
    Sun" on "inside", "Answer next time!" */
 function tStation(p) { const g = nG(p);
@@ -586,7 +586,7 @@ S.think = (() => { const s = scene("think", "#3a0ca3", "#7209b7"), st = xWhole(s
   s.lB = g19Label(s.camB, "inside the Sun", "#e85d04", 44); s.ans = chip(s.B, "Answer next time!", "#f72585", {fs: 60});
   s.run = t => { const a = (w, f) => xW("think", w, f), t0 = SC.think.t0, tB = a("sun") - .15;
     xVis(s.A, t < tB); xVis(s.B, t >= tB);
-    popAt(s.title, 880, 120, t, t0 - .2, .84);   /* FIX 17 Dec (checker): the title sits right of the chimney and left of the KEY WORDS shelf; the smoke drifts left, clear of it */ tf(s.stn, `translate(560 820) scale(${(.95 * Math.max(0, pop(t, a("power") - .1))).toFixed(3)})`);
+    popAt(s.title, 880, 120, t, t0 - .2, .84);   /* FIX 17 Dec (checker): the title sits right of the chimney and left of the KEY WORDS shelf; the smoke drifts left, clear of it */ tf(s.stn, `translate(560 820) scale(${(.95 * Math.max(0, pop(t, a("nuclear") - .1))).toFixed(3)})`);   /* FIX 17 Dec (final polish): "A nuclear power station": the station pops on "nuclear" */
     s.smoke.forEach((e, i) => { const u = ((t * .3 + i / 3) % 1); tf(e, `translate(${f1(540 - 220 * u + 8 * Math.sin(t + i))} ${f1(240 - 100 * u)}) scale(${(.6 + 1.0 * u).toFixed(3)})`); op(e, t > a("power") ? .55 * Math.sin(Math.PI * u) : 0); });
     popAt(s.inA, 1260, 520, t, a("station")); const sp = a("splits"), k = ramp(t, sp, sp + .6), w = Math.sin(t * 22) * 4 * ramp(t, sp - .6, sp);
     tf(s.big, `translate(${f1(w)} 0) scale(${(1 - k).toFixed(3)})`); op(s.big, k < 1 ? 1 : 0); tf(s.f1, `translate(${f1(-110 * k)} ${f1(-50 * k)}) scale(${k.toFixed(3)})`); tf(s.f2, `translate(${f1(110 * k)} ${f1(60 * k)}) scale(${k.toFixed(3)})`);
