@@ -158,6 +158,11 @@ function sSat(p, s = 1) { const g = sG(p, {transform: `scale(${s})`}), o = sG(p)
 function sBinoc(p, s = 1) { const g = sG(p, {transform: `scale(${s})`}), o = sG(p); o.appendChild(g);
   [-1, 1].forEach(d => { el("rect", xA({x: d * 52 - 40, y: -70, width: 80, height: 130, rx: 22, fill: "#2b2d42", "stroke-width": 6}), g); el("ellipse", xA({cx: d * 52, cy: 66, rx: 40, ry: 14, fill: "#8ecae6", "stroke-width": 5}), g); });
   el("rect", xA({x: -16, y: -40, width: 32, height: 50, rx: 8, fill: "#495057", "stroke-width": 5}), g); return o; }
+/* 18 Dec 2026 (round 2): Basil's paws on a pair of binoculars made by sBinoc, so he holds them (they floated at his chest): on each barrel's
+   outer side a palm in his skin colour, three fingers curled round its front. Drawn in the binoculars' scaled group, so they move with them. */
+function sPaws(b, y = -15) { const g = b.firstChild; [-1, 1].forEach(d => { const q = sG(g, {transform: `translate(${d * 92} ${y})`});
+  el("ellipse", xA({cx: d * 12, rx: 22, ry: 30, fill: "#86aaa6", "stroke-width": 5}), q);
+  [-20, 0, 20].forEach(v => el("ellipse", xA({cx: -d * 18, cy: v, rx: 15, ry: 10, fill: "#86aaa6", "stroke-width": 4}), q)); }); return b; }
 
 /* a friendly cartoon mosquito (small, no bite: a round body, big eyes, thin legs, soft wings), facing left */
 function sMosq(p, s = 1) { const g = sG(p, {transform: `scale(${s})`}), o = sG(p); o.appendChild(g);
@@ -198,12 +203,14 @@ function sCorridor(p) { const g = sG(p); xBg(g, xGrad([[0, "#bde0fe"], [1, "#fef
 /* ---- copied from ep24/kit24.js under EP25 names (nStation, nNucleus, nNeutron, nCalendar): the generic power station for last time's contrast,
    an atom centre that splits, a free neutron, a wall calendar page ---- */
 // FIX 18 Dec 2026 (checker): a cooling tower (white water vapour, made by v2.js vStn), not a smoking chimney
+/* 18 Dec 2026 (round 2): the cooling tower stands on the ground left of the turbine hall (it rose from behind the hall, so it looked as if
+   it stood on the hall's roof); the hall is narrower, so the station is only 100 wider on the left. v2.js vStn puffs from the new top. */
 function sStation(p) { const g = sG(p);
-  el("path", xA({d: "M-490 0 Q-392 -300 -430 -520 H-190 Q-228 -300 -130 0 Z", fill: "#dee2e6", "stroke-width": 7}), g);
-  el("ellipse", xA({cx: -310, cy: -520, rx: 120, ry: 18, fill: "#adb5bd", "stroke-width": 6}), g);
-  el("path", {d: "M-452 -170 Q-410 -330 -420 -470 M-168 -170 Q-210 -330 -200 -470", fill: "none", stroke: "#fff", "stroke-width": 10, opacity: .6}, g);
-  el("rect", xA({x: -520, y: -250, width: 420, height: 250, fill: "#e9ecef", "stroke-width": 7}), g); for (let i = 0; i < 6; i++) el("rect", {x: -496 + i * 68, y: -200, width: 44, height: 70, rx: 6, fill: "#a8dadc"}, g);
-  xT(g, -310, -60, "turbine hall", 30, "#6c757d", {class: ""});
+  el("path", xA({d: "M-620 0 Q-525 -290 -575 -500 H-385 Q-435 -290 -340 0 Z", fill: "#dee2e6", "stroke-width": 7}), g);
+  el("ellipse", xA({cx: -480, cy: -500, rx: 95, ry: 16, fill: "#adb5bd", "stroke-width": 6}), g);
+  el("path", {d: "M-588 -160 Q-552 -320 -562 -462 M-372 -160 Q-408 -320 -398 -462", fill: "none", stroke: "#fff", "stroke-width": 10, opacity: .6}, g);
+  el("rect", xA({x: -320, y: -250, width: 220, height: 250, fill: "#e9ecef", "stroke-width": 7}), g); for (let i = 0; i < 3; i++) el("rect", {x: -298 + i * 64, y: -200, width: 48, height: 70, rx: 6, fill: "#a8dadc"}, g);
+  xT(g, -210, -60, "turbine hall", 30, "#6c757d", {class: ""});
   el("path", xA({d: "M60 0 V-330 A200 200 0 0 1 460 -330 V0 Z", fill: "#f1faee", "stroke-width": 8}), g); el("path", {d: "M60 -330 A200 200 0 0 1 460 -330", fill: "none", stroke: "#ced4da", "stroke-width": 22}, g);
   el("path", {d: "M100 -330 V-20 M420 -330 V-20", stroke: "#dee2e6", "stroke-width": 8}, g); xT(g, 260, -60, "reactor", 30, "#6c757d", {class: ""});
   el("path", xA({d: "M-100 -110 H60", fill: "none", stroke: "#adb5bd", "stroke-width": 26}), g);

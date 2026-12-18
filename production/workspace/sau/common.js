@@ -45,9 +45,9 @@ S.nyk = (() => { const s = scene("nyk", "#ffbe0b", "#fb5607");
   s.run = t => { const t0 = SC.nyk.t0; tf(s.rays, `translate(600 420) rotate(${t * 25})`);
     tf(s.t, `translate(600 380) scale(${Math.max(0, pop(t, t0 - .1, .5)) * (1 + .04 * Math.sin(t * 7))}) rotate(${Math.sin(t * 5) * 2})`); }; return s; })();
 
-// ---- END CARD (episode only)
+// ---- END CARD (episode only). The NEXT TIME lines carry the class "nextLn", so an episode can restyle them without catching the chip's label.
 S.end = (() => { const s = scene("end", "#3a0ca3", "#7209b7"), N = CFG.next || [];
-  N.forEach((ln, i) => tx(s.stage, {x: 600, y: 230 + i * 120, "text-anchor": "middle", "font-size": i ? 84 : 46, "font-weight": 700, fill: i ? "#fff" : "#ffe14d", class: i ? "out" : "", "stroke-width": 10, "letter-spacing": i ? 0 : 6}, ln));
+  N.forEach((ln, i) => tx(s.stage, {x: 600, y: 230 + i * 120, "text-anchor": "middle", "font-size": i ? 84 : 46, "font-weight": 700, fill: i ? "#fff" : "#ffe14d", class: i ? "out nextLn" : "nextLn", "stroke-width": 10, "letter-spacing": i ? 0 : 6}, ln));
   const c = chip(s.stage, CFG.endChip || "🌏 TheOneApp, Explored · a new episode every Thursday", "#f72585", {fs: 38});
   s.run = t => { popAt(c, 600, 720, t, TL.END - (CFG.outro || 3.8) + 2.8); }; return s; })();
 

@@ -167,12 +167,13 @@
   xShow = function (g, x, y, h, pose, t, o = {}) {
     const w = g.who, H = h * (w === "basil" ? .88 : 1), u380 = H / 380, ph = PH[w] || 0, fl = o.flip ? -1 : 1;
     const asked = pose || "sit"; let P = asked, tsw = -99, nxt = 1e9, soft = false, nodH = 0;
-    // 1. the pose: the scene's own pose wins; "sit" gets the speaker's gestures or the listener's reactions
+    // 1. the pose: the scene's own pose wins; "sit" gets the speaker's gestures or the listener's reactions. o.calm (18 Dec 2026): a buddy
+    //    whose paws hold a prop keeps "sit" (mouth, breathing, nods and line-start pops; no gestures, and a nod for a reaction pose)
     const SP = speakerState(w, t);
-    if (asked === "sit" && SP) { P = SP.pose; tsw = SP.tsw; nxt = SP.nxt; soft = SP.soft; }
+    if (asked === "sit" && SP) { if (o.calm) { tsw = t >= SP.L.sp0 - .15 ? SP.L.sp0 : -99; soft = true; } else { P = SP.pose; tsw = SP.tsw; nxt = SP.nxt; soft = SP.soft; } }
     else if (asked === "sit" || asked === "back") { const R = reactAt(w, t);
-      if (R) { if (R.pose && asked === "sit") { if (t < R.t1) { P = R.pose; tsw = R.t0; nxt = R.t1; } else if (t < R.t1 + .5) tsw = R.t1; }
-        else if (!R.pose && t < R.t0 + .5) nodH = eHop(t, R.t0, .36, 1); } }
+      if (R) { if (R.pose && asked === "sit" && !o.calm) { if (t < R.t1) { P = R.pose; tsw = R.t0; nxt = R.t1; } else if (t < R.t1 + .5) tsw = R.t1; }
+        else if ((!R.pose || o.calm) && t < R.t0 + .5) nodH = eHop(t, R.t0, .36, 1); } }
     // a pose change made by the scene itself: known from the frame before (render.js draws frames in order). A second call for the same
     // buddy in the same frame (xCUrun, then the scene's own pose) replaces the first.
     const M = g.bmMem || (g.bmMem = { t: -1e9, fam: null, ask: "sit", tsw: -99, exp: false });

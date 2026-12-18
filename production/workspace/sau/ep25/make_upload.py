@@ -62,6 +62,9 @@ desc = ("The Sun isn't a giant fire! So why does it shine? Shrink down with Pip,
         "- NASA, Eclipse safety (science.nasa.gov/eclipses/safety)\n"
         "- NASA, Parker Solar Probe Makes History With Closest Pass to Sun, 27 Dec 2024; Parker Solar Probe blog, 30th solar encounter, 9 Dec 2026\n"
         "- ISRO, Aditya-L1 mission page; Aditya-L1 Catches the Sun's Early Warning Signs, 28 Aug 2026 (isro.gov.in)\n"
+        "- The Singapore map contains information from Master Plan 2019 Subzone Boundary (No Sea) accessed on 18 Dec 2026 from data.gov.sg "
+        "which is made available under the terms of the Singapore Open Data Licence version 1.0; the land around it: (c) OpenStreetMap "
+        "contributors (ODbL)\n"
         "- Fusion for Energy, ITER and What is fusion? (fusionforenergy.europa.eu); ITER Organization, baseline press conference summary, July 2024\n"
         "- Lawrence Livermore National Laboratory, LLNL achieves fusion ignition (llnl.gov); US DOE, DOE National Laboratory Makes History by "
         "Achieving Fusion Ignition, 13 Dec 2022 (energy.gov); Physics Today, National Ignition Facility surpasses long-awaited fusion milestone\n"
@@ -70,7 +73,9 @@ desc = ("The Sun isn't a giant fire! So why does it shine? Shrink down with Pip,
 TAGS = ["the sun", "why does the sun shine", "nuclear fusion", "fission and fusion", "hydrogen", "helium", "solar energy", "photosynthesis",
         "parker solar probe", "aditya-l1", "iter", "national ignition facility", "primary 6 science", "singapore", "india", "science for kids",
         "theoneapp explored"]
-OK = ("v2, 18 Dec 2026: the Socratic rework for the teacher's rule of 17 Dec 2026 (ep25/SCRIPT_v2_socratic.md), built by the EP26 v2 builder; "
+OK = ("v3, 18 Dec 2026 (round 2): the checker's round-2 fixes (end card, maps clear of India, balance, detailed Singapore map with its credit, "
+      "music through the cuts, Basil holds his binoculars). "
+      "v2, 18 Dec 2026: the Socratic rework for the teacher's rule of 17 Dec 2026 (ep25/SCRIPT_v2_socratic.md), built by the EP26 v2 builder; "
       "renders checked with ep25/check.sh (full decode, frames, 60 fps, loudness). Dates are set by the coordinator (at: SET_BY_PARENT) and "
       "every entry is held. Not uploaded here: the coordinator uploads.")
 WATCH = " Watch the full episode: " + TITLE.replace(" | ", " (") + ")"

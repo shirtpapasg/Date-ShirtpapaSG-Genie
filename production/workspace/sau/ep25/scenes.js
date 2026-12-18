@@ -131,24 +131,24 @@ S.playground = (() => { const s = scene("playground", "#48b5e8", "#bde0fe"), st 
   s.A = sG(st); s.camA = sG(s.A); s.set = ePlaySet(s.camA); s.kid = eKidCap(s.camA); s.bud = ["pip", "momo", "basil"].map(w => xBud(s.camA, w));
   s.bot = sBottle(s.camA, .8);
   s.cuB = xCU(st, "basil", "#2ec4b6", "#cbf3f0", d => { s.bq = sG(d, {transform: "translate(1230 420)"}); s.binB = sBinoc(s.bq, 1.5); s.lblB = g19Label(s.bq, "binoculars", INK, 50); tf(s.lblB, "translate(0 210)"); });
-  s.binocB = sBinoc(s.cuB, 1.25);
+  s.binocB = sPaws(sBinoc(s.cuB, 1.25));   /* 18 Dec 2026 (round 2): held in his paws, low enough to cover the paws of the drawing */
   // FIX 18 Dec 2026 (checker): no loose grey paw on the binoculars (Pip points; Basil lowers them into his lap), and in the Short the
   // shade's wall, floor and tint run past every edge of the frame (no stray blocks of the playground above or below)
   s.P = sG(st); el("rect", {x: -4000, y: -4000, width: 10000, height: 10000, fill: "#cfe1b9"}, s.P); s.camP = sG(s.P); eBg(s.camP, "#cfe1b9", "#e9f5db");
   el("rect", {x: -4000, y: 880, width: 10000, height: 4000, fill: "#c9c3b5"}, s.camP);
   el("rect", {x: -4000, y: -4000, width: 10000, height: 10000, fill: "#1d3557", opacity: .12}, s.camP);
-  s.bB = xBud(s.camP, "basil"); s.bP = xBud(s.camP, "pip"); s.binP = sBinoc(s.camP, 1.15);
+  s.bB = xBud(s.camP, "basil"); s.bP = xBud(s.camP, "pip"); s.binP = sPaws(sBinoc(s.camP, 1.15));
   s.never = chip(s.P, "NEVER look straight at the Sun!", "#d62828", {fs: 58});
   s.run = t => { const t0 = SC.playground.t0; tf(s.kid, "translate(330 880) scale(.85)"); xBodyLife(s.kid, t); tf(s.kid.head, "rotate(10 6 -330)"); tf(s.bot, "translate(420 880)");
     s.bud.forEach((b, i) => xShow(b, [-20, 150, 560][i] + 40, 900, 300, "sit", t));
     eCam(s.camA, t, [[t0 - 1, 600, 560, 1.3], [t0 + 3, 560, 600, 1.42]]);
     const idB = xSeg("basil2") ? "basil2" : "b2s";   // v2: Short 2 has its own cut of Basil's line
-    if (xCUrun(s.cuB, idB, t)) { const tb = xW(idB, "binoculars", .8); tf(s.binocB, `translate(${600} ${lerp(820, 760, ramp(t, xSeg(idB).t0, tb))})`); op(s.lblB, ramp(t, tb, tb + .2)); tf(s.bq, `translate(1230 ${f1(420 + 8 * Math.sin(t * 2))}) scale(${Math.max(0, pop(t, tb - .35)).toFixed(3)})`); }
+    if (xCUrun(s.cuB, idB, t, {calm: true})) { const tb = xW(idB, "binoculars", .8); xHeld(s.cuB.b, s.binocB, SHORT ? 600 : 560, SHORT ? 1060 : 1000, 600, lerp(SHORT ? 900 : 820, SHORT ? 860 : 760, ramp(t, xSeg(idB).t0, tb))); op(s.lblB, ramp(t, tb, tb + .2)); tf(s.bq, `translate(1230 ${f1(420 + 8 * Math.sin(t * 2))}) scale(${Math.max(0, pop(t, tb - .35)).toFixed(3)})`); }
     const sg = xSeg("pip1"), vP = sg && xIn(t, sg.t0 - .3, sg.t1 + .3); xVis(s.P, vP); xVis(s.A, !vP);
     if (vP) { const tp = sg.t0 + .15, kp = ease(ramp(t, tp, tp + .35)), kl = ease(ramp(t, tp + .6, tp + 1.2));
       eCam(s.camP, t, [[sg.t0 - .3, 810, 520, 1], [sg.t1, 830, 540, 1.12]]);
-      xShow(s.bB, 470, 960, 600, "sit", t); xShow(s.bP, 1180, 960, 560, "sit", t, {flip: true});
-      tf(s.binP, `translate(${lerp(560, 540, kl)} ${lerp(700, 850, kl)}) rotate(${-6 * kp + 4 * kl})`);
+      xShow(s.bB, 470, 960, 600, "sit", t, {calm: true}); xShow(s.bP, 1180, 960, 560, "sit", t, {flip: true});
+      xHeld(s.bB, s.binP, 470, 960, lerp(560, 540, kl), lerp(780, 850, kl), `rotate(${-6 * kp + 4 * kl})`);   /* 18 Dec 2026 (round 2): in his paws (not at his chest), then down into his lap; he keeps them in his paws (calm: no pointing) */
       popAt(s.never, 810, 110, t, xW("pip1", "never", .2)); } };
   return s; })();
 

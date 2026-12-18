@@ -143,8 +143,9 @@ SEG = [
   {"id": "sub", "scene": "subx", "text": "Grown-ups, if you liked this, click like and subscribe for more science from your world!"},
 ]
 # music: a soft wonder bed under the world tour, fusion on Earth and the textbook links (none in the journey, the safety rule, fission
-# against fusion, the turn or the Try this)
-BEDS = [["pad_wonder", "us1", "in2", -15], ["pad_wonder", "lab4", "lab9", -16], ["pad_wonder", "tb", "tbP", -14]]
+# against fusion, the turn or the Try this). 18 Dec 2026 (checker, round 2): the lab's bed starts on its first line (lab1, was lab4), so the
+# pause after Momo's question is not silent; build_tl25.py puts the beds on their own track and amb25.py ducks it under the voices
+BEDS = [["pad_wonder", "us1", "in2", -15], ["pad_wonder", "lab1", "lab9", -16], ["pad_wonder", "tb", "tbP", -14]]
 THINK = "Think about it! Even in the dark, a tiny mosquito knows where you are. How does a mosquito find you? Answer next time!"
 NEXTQ = ["NEXT TIME", "How does a mosquito", "find you?"]
 

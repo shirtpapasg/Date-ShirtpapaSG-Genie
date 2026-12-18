@@ -3,7 +3,7 @@ Natural Earth data: geo/countries.geojson (1:50m countries), geo/land10.geojson 
 provinces (downloaded once into /dev/shm/ep25/geo_dl: the root disk is small; if it cannot be downloaded the US map has no state lines).
 Read only: nothing outside ep25/ is changed.
   GLOBE every country's rings as longitude/latitude (Douglas-Peucker 0.12 degrees), as ep19/geo19.py, for the turning globe (lib25.js g19Globe).
-  SG  Singapore island (1:10m), 3300 px per degree around (103.835 E, 1.345 N), as EP19/EP24: Tengeh Reservoir (1.340 N, 103.672 E, in
+  SG  Singapore island (1:10m; geo25_sg.py then redraws it from sau/geo_shared/singapore_detailed.json), 3300 px per degree around (103.835 E, 1.345 N), as EP19/EP24: Tengeh Reservoir (1.340 N, 103.672 E, in
       the west), the West Coast, and a playground pin in the heartland (Bishan, 1.351 N, 103.848 E, a generic HDB estate).
   US  the lower 48 states, 38 px per degree around (96.0 W, 37.6 N), x shrunk by cos 37 deg: Washington, DC (NASA headquarters,
       38.883 N, 77.016 W).
@@ -74,3 +74,6 @@ print({k: {kk: vv for kk, vv in v.items() if len(str(vv)) < 120} for k, v in out
 # 18 Dec 2026 (checker): India's official outline on the India map and every globe, from Natural Earth's India point of view.
 import subprocess, sys
 subprocess.run([sys.executable, '-I', os.path.join(H, 'geo25_in.py')], check=True)
+# 18 Dec 2026 (checker, round 2): Singapore redrawn from the detailed outline (sau/geo_shared/singapore_detailed.json: URA MP2019 subzones,
+# data.gov.sg; the land around it from the OpenStreetMap coastline), Singapore highlighted apart from Johor, its four big islands placed.
+subprocess.run([sys.executable, '-I', os.path.join(H, 'geo25_sg.py')], check=True)

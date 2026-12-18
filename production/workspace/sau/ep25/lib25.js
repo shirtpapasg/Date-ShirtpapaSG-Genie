@@ -76,7 +76,13 @@ function xShow(g, x, y, h, pose, t, o = {}) { const w = g.who; let name;
 function xCU(st, who, bg1, bg2, decor) { const g = el("g", {opacity: 0}, st.parentNode || st); xBg(g, xGrad([[0, bg1], [1, bg2]]));
   g.dec = el("g", {}, el("g", {transform: SHORT ? "translate(600 170) scale(.8) translate(-1220 -400)" : ""}, g)); if (decor) decor(g.dec); g.b = xBud(g, who); g.who = who; return g; }
 function xCUrun(g, segId, t, o = {}) { const sg = xSeg(segId); const v = sg && xIn(t, sg.t0 - .3, sg.t1 + .3); xVis(g, v);
-  if (v) xShow(g.b, SHORT ? 600 : (o.x || 560), SHORT ? 1060 : 1000, SHORT ? 560 : (o.h || 600), "sit", t, {flip: o.flip}); return v; }
+  if (v) xShow(g.b, SHORT ? 600 : (o.x || 560), SHORT ? 1060 : 1000, SHORT ? 560 : (o.h || 600), "sit", t, {flip: o.flip, calm: o.calm}); return v; }
+/* 18 Dec 2026 (round 2): a prop held in a buddy's paws follows the body: buddy_motion.js sways, tilts and lifts the picture about the feet at
+   (x, y), so the prop takes the picture's translate and rotate about those feet, then its own place (px, py) and any extra transform. Call it
+   after every buddy in the same group is drawn (a listener's lean is set when the next buddy is drawn). */
+function xHeld(b, prop, x, y, px, py, extra = "") { const im = b.imgs[b.cur], m = im && /^translate\(([-\d.e]+) ([-\d.e]+)\) rotate\(([-\d.e]+)\)/.exec(im.getAttribute("transform") || "");
+  const dx = m ? +m[1] : 0, ly = m ? +m[2] : 0, r = m ? +m[3] : 0;
+  tf(prop, `translate(${f1(x + dx)} ${f1(y + ly)}) rotate(${r.toFixed(2)}) translate(${f1(px - x)} ${f1(py - y)}) ${extra}`); }
 function xKidN(p) { const K = xKid(p); tf(K.legN, "translate(16 -120)"); tf(K.legF, "translate(-14 -120)"); tf(K.armF, "translate(-6 -300) rotate(8)"); tf(K.armN, "translate(10 -300) rotate(-8)"); return K; }
 function xBodyLife(K, t) { tf(K.body, `translate(0 ${-3 * Math.max(0, Math.sin(t * 2.4))}) scale(1 ${1 + .008 * Math.sin(t * 2.4)})`);
   const bl = (t % 3.3) < .12; tf(K.eyes, `translate(0 ${bl ? -404 * .85 : 0}) scale(1 ${bl ? .15 : 1})`); }

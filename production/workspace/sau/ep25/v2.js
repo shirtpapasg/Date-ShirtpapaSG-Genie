@@ -23,7 +23,7 @@ function vRail(p, o = {}) { const g = nG(p, {opacity: 0}), who = o.who || ["basi
 function vStn(p) { const g = nG(p); g.s = sStation(g);
   g.pf = [0, 1, 2, 3, 4].map(() => { const c = nG(g, {opacity: 0}); [[-30, 8, 1], [24, 0, .9], [0, -22, .85]].forEach(([x, y, k]) => el("circle", {cx: x, cy: y, r: 34 * k, fill: "#fff"}, c)); return c; });
   g.run = t => g.pf.forEach((c, i) => { const u = ((t * .3) + i / 5) % 1;
-    tf(c, `translate(${f1(-310 + 70 * u + 12 * Math.sin(t * .9 + i))} ${f1(-540 - 250 * u)}) scale(${(.8 + 1.3 * u).toFixed(3)})`); op(c, Math.min(1, 5 * u) * (1 - u * u * u)); });   // white water vapour, kept bright so it never reads as grey smoke
+    tf(c, `translate(${f1(-480 + 70 * u + 12 * Math.sin(t * .9 + i))} ${f1(-520 - 250 * u)}) scale(${(.8 + 1.3 * u).toFixed(3)})`); op(c, Math.min(1, 5 * u) * (1 - u * u * u)); });   // white water vapour, kept bright so it never reads as grey smoke
   return g; }
 // a candle on a saucer; the glass jar comes down (tJar); the flame shrinks and goes out (tOut); a thread of smoke
 function vCandle(p) { const g = nG(p);
@@ -247,7 +247,7 @@ S.lab = (() => { const s = scene("lab", "#10002b", "#240046"), st = xWhole(s);
       tf(s.no3, `translate(1090 300) scale(${Math.max(0, pop(t, tC + .2)).toFixed(3)})`); popAt(s.lNo, 900, 620, t, tC + .1); popAt(s.lHt, 900, 720, t, tMo); }
     if (xIn(t, T4, T5)) { const tN = xW("lab6", "national", .2), tD = xW("lab6", "twenty", .85), tL = xW("lab7", "lasers", .2), tS = xW("lab7", "squeezed", .3), tP = xW("lab7", "pellet", .45), tF = xW("lab7", "first", .55), tCa = xW("lab7", "came", .75), tPu = xW("lab7", "put", .95);
       s.s4.go(t, t * 4); eCam(s.c4, t, [[T4, 560, 470, 1.15], [tL - .3, 560, 470, 1.05], [tS, 560, 470, 1.2], [tF + .5, 560, 450, 1.2], [tCa, 480, 420, 1]]); tf(s.nif, "translate(560 440)"); s.nif.run(t, tL, tS + .2, tF);
-      popAt(s.nifC, 560, 70, t, tN); popAt(s.dec, 1050, 190, t, tD); popAt(s.l192, 810, 860, t, tL + .3); op(s.l192, ramp(t, tL + .25, tL + .4) * (1 - ramp(t, tP - .2, tP)));
+      popAt(s.nifC, 560, 70, t, tN); popAt(s.dec, 180, 420, t, tD);   /* 18 Dec 2026 (round 2): left of the chamber (it sat on the ring), above the bars */ popAt(s.l192, 810, 860, t, tL + .3); op(s.l192, ramp(t, tL + .25, tL + .4) * (1 - ramp(t, tP - .2, tP)));
       popAt(s.lPel, 810, 860, t, tP); op(s.lPel, ramp(t, tP - .05, tP + .1) * (1 - ramp(t, tCa - .5, tCa - .2)));
       /* FIX 18 Dec 2026: the bars come in as the pellet label goes; "in" fills first, "out" grows past it on "came out" and is full
          well before the cut (it was still growing at the cut). The source card sits top left, clear of the chamber, for 1.6 s. */
@@ -340,8 +340,10 @@ S.lab = (() => { const s = scene("lab", "#10002b", "#240046"), st = xWhole(s);
   s.run = t => { const t0 = SC.worldIN.t0, a = (w, f) => xW("in1", w, f), m = (w, f) => xW("in2", w, f), c = (w, f) => xW("in2", w, f),
       tB = vT0("in2") - .15, tC = m("august", .4) - .1, tD = m("warning", .86) - .15, ti = a("isro", .45), tAd = a("aditya", .2);
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, xIn(t, tC, tD)); xVis(s.D, t >= tD);
-    eCam(s.camA, t, [[t0, 760, 480, 1], [ti, 760, 480, 1], [ti + 1.2, M.blr[0] + 40, M.blr[1] - 120, 1.6]]); g19PinRun(s.pin, M.blr[0], M.blr[1], t, ti, .8); popAt(s.lB, M.blr[0] + 140, M.blr[1] + 10, t, ti + .3);
-    popAt(s.isro, SHORT ? 810 : 620, 140, t, ti + .1); s.win.run(t, SHORT ? 1090 : 1180, SHORT ? 330 : 350, tAd, 1e9, 1); s.winSt.go(t, t * 8); tf(s.winA, `translate(${f1(8 * Math.sin(t * 1.2))} ${f1(10 + 6 * Math.sin(t * 1.7))}) rotate(${f1(4 * Math.sin(t * .8))})`);
+    /* 18 Dec 2026 (round 2): nothing sits on Indian land. The ADITYA-L1 window and the ISRO chip are over the Arabian Sea (bottom left
+       and top left), the Bengaluru label over the Bay of Bengal; the key-word shelf and the brand tag step aside (the map hook below). */
+    eCam(s.camA, t, [[t0, 760, 505, 1], [ti, 760, 505, 1], [ti + 1.2, M.blr[0] + 40, M.blr[1] - 105, 1.6]]);   /* India's tip stays above the captions */ g19PinRun(s.pin, M.blr[0], M.blr[1], t, ti, .8); popAt(s.lB, M.blr[0] + 215, M.blr[1] + 10, t, ti + .3);
+    popAt(s.isro, SHORT ? 810 : 100, SHORT ? 140 : 300, t, ti + .1); s.win.run(t, SHORT ? 1090 : 240, SHORT ? 330 : 740, tAd, 1e9, 1); s.winSt.go(t, t * 8); tf(s.winA, `translate(${f1(8 * Math.sin(t * 1.2))} ${f1(10 + 6 * Math.sin(t * 1.7))}) rotate(${f1(4 * Math.sin(t * .8))})`);
     eCam(s.camB, t, [[tB, 810, 480, 1], [tB + 2.5, 810, 480, 1], [tB + 3.5, 1150, 480, 1.4], [tC, 1150, 480, 1.4]]);
     tf(s.ad, `translate(1240 400) scale(${Math.max(0, pop(t, tB + .3)).toFixed(3)})`); op(s.view, .2 * ramp(t, m("watches", .1), m("watches", .1) + .5) * (.75 + .25 * Math.sin(t * 3)));
     popAt(s.lL1, 1220, 560, t, tB + .6); popAt(s.lKm, 1250, 640, t, tB + 1.4); popAt(s.nts, 560, 740, t, tB + .8);
@@ -489,7 +491,9 @@ function vCupTherm(p, h = 330) { const g = nG(p); g.h = h;
    Shorts: YouTube's buttons and text cover the top 220 px, the bottom 420 px and the right 160 px, so the picture is drawn into
    x 0-920, y 600-1290; the question header sits lower and narrower; the captions sit above the bottom zone; the key-word box pops
    just under the header. */
-const V2KW = {NUCLEUS: [1180, 300], FUSION: [560, 470], HELIUM: [960, 470], FISSION: [960, 300], "PRIMARY SOURCE OF ENERGY": [960, 300], PHOTOSYNTHESIS: [960, 205]};
+/* 18 Dec 2026 (round 2): FUSION pops at the right (it used to pop under the COUNT card and fly across it at 96.0-96.5) and climbs to the
+   shelf with no arc, rising late, so it passes right of the big FUSION word; a third value of 1 marks that path. */
+const V2KW = {NUCLEUS: [1180, 300], FUSION: [1580, 480, 1], HELIUM: [960, 470], FISSION: [960, 300], "PRIMARY SOURCE OF ENERGY": [960, 300], PHOTOSYNTHESIS: [960, 205]};
 if (SHORT) {
   Object.values(S).forEach(s => { if (s && s.stage) set(s.stage, "transform", "translate(0 600) scale(.7667)"); });
   tf($("head"), "translate(460 362) scale(.92) translate(-540 -205)"); tf($("caps"), "translate(460 1452) scale(.88) translate(-540 -1620)"); tf($("kwFly"), "translate(-80 -915)");
@@ -497,6 +501,16 @@ if (SHORT) {
   KF.add(el("g", {}, $("v")), () => { const w = +$("tag").querySelector("rect").getAttribute("width") || 345; tf($("tag"), `translate(${f1(420 - w / 2)} 192)`); });
 } else KF.add(el("g", {}, $("v")), t => {
   KW.forEach(K => { const p = V2KW[K.k.label]; if (!p) return; const t0 = K.k.t, tfly = .6, tf0 = t0 + 1.9, sx = 1880 - K.sw / 2, sy = 124 + K.i * 56;
-    if (t < t0 - .05) return; const fly = ramp(t, tf0, tf0 + tfly), x = lerp(p[0], sx, fly), y = lerp(p[1], sy, fly) - Math.sin(fly * Math.PI) * 120;
+    if (t < t0 - .05) return; const fly = ramp(t, tf0, tf0 + tfly), x = lerp(p[0], sx, fly), y = p[2] ? lerp(p[1], sy, fly * fly) : lerp(p[1], sy, fly) - Math.sin(fly * Math.PI) * 120;
     tf(K.g, `translate(${f1(x)} ${f1(y)})`); });
   if (SC.nyk && t > SC.nyk.t0 - .5) op($("shelf"), (1 - ramp(t, SC.nyk.t0 - .5, SC.nyk.t0)) * (1 - CINEMA)); });
+
+/* 18 Dec 2026 (round 2): on the maps (Singapore in mwEarth, the USA in worldUS, India in worldIN) the key-word shelf and its boxes step
+   aside, as in cinema mode, so nothing sits on the land; on the India map the brand tag steps aside too while the camera closes in on
+   Bengaluru (zoomed in, India runs under the top-left corner). Runs after the hooks above, so it scales what they set. */
+KF.add(el("g", {}, $("v")), t => { const win = (a, b) => ramp(t, a - .4, a) * (1 - ramp(t, b, b + .4)); let k = 0, kt = 0;
+  if (SC.mwEarth) k = Math.max(k, win(Math.min(mT0("j7a") - .1, SC.mwEarth.t0 + 1.5), mT0("j7b") - .25));
+  if (SC.worldUS) k = Math.max(k, win(SC.worldUS.t0 - .6, vT0("us2", "us2s") - .2));
+  if (SC.worldIN) { const tB = vT0("in2") - .15; k = Math.max(k, win(SC.worldIN.t0 - .6, tB)); kt = win(xW("in1", "isro", .45), tB); }
+  if (k > 0) { op($("shelf"), (+$("shelf").getAttribute("opacity") || 0) * (1 - k)); op($("kwFly"), (+$("kwFly").getAttribute("opacity") || 0) * (1 - k)); }
+  if (kt > 0) op($("tag"), (+$("tag").getAttribute("opacity") || 0) * (1 - kt)); });

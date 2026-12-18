@@ -243,7 +243,7 @@ S.mwFuse = (() => { const s = scene("mwFuse", "#ffb62e", "#f57c14"), st = xWhole
   s.bl = nG(st); s.B = suDrops(s.bl, 95); s.fl = suFlash(st); s.fl2 = suFlash(st); s.lens = suLens(nG(st));
   s.ui = nG(st); s.slow = chip(s.ui, "🎬 SLOW MOTION", "#1b1b3a", {fs: 36}); s.watch = g19Label(s.ui, "watch these two!", "#c1121f", 40);
   s.stuck = g19Label(s.ui, "crashed, and stuck together!", "#c1121f", 42); s.nHot = suNote(s.ui, ["SO HOT", "we zoom super fast"], "#d00000"); s.nSq = suNote(s.ui, ["SO SQUEEZED", "we can't dodge"], "#7b2cbf");
-  s.join = xRubber(s.ui, "ATOMS JOIN ✓", "#2a9d8f", 64); s.wF = xWord(s.ui, "FUSION", "#ffd60a", 160); s.fSub = g19Label(s.ui, "fusion = small nuclei join into a bigger one", "#e85d04", 36);
+  s.join = xRubber(s.ui, "NUCLEI JOIN ✓", "#2a9d8f", 64);   /* 18 Dec 2026 (round 2): nuclei, not atoms, join */ s.wF = xWord(s.ui, "FUSION", "#ffd60a", 160); s.fSub = g19Label(s.ui, "fusion = small nuclei join into a bigger one", "#e85d04", 36);
   s.tal = mwCard(s.ui, 560, 250, {head: "COUNT", hcol: "#e85d04", hfs: 28, fill: "#fffaf0"}); { const c = s.tal.c; xT(c, -215, -30, "IN", 40, INK, {class: ""}); xT(c, -215, 78, "OUT", 40, INK, {class: ""});
     s.slot = [0, 1, 2, 3].map(i => { const g = nG(c, {transform: `translate(${-110 + i * 78} -44)`}); el("circle", {r: 28, fill: "#fff", stroke: "#adb5bd", "stroke-width": 4, "stroke-dasharray": "9 7"}, g); g.b = suBall(g, 27, false); return g; });
     s.inT = xT(c, 235, -28, "0", 60, "#c1121f", {class: ""}); s.oSl = nG(c, {transform: "translate(-72 62)"}); el("circle", {r: 44, fill: "#fff", stroke: "#adb5bd", "stroke-width": 4, "stroke-dasharray": "9 7"}, s.oSl); s.oHe = suHe(s.oSl, 19, {glow: false}); s.outT = xT(c, 235, 80, "0", 60, "#1d4ed8", {class: ""}); s.oLab = xT(c, 78, 76, "bigger nucleus", 28, "#495057", {class: ""}); }
@@ -321,13 +321,16 @@ S.mwMass = (() => { const s = scene("mwMass", "#ffb62e", "#f57c14"), st = xWhole
     s.rL.t.textContent = "1,000 g"; s.rR.t.textContent = Math.round(lerp(1000, 993, ramp(t, tLt - .1, tLt + .5))) + " g"; mwPopB(s.if, sx, sy + 470, t, tLt - .2, tEn);
     xWordRun(s.wHe, 810, 150, t, tHe, 2.2, -4); tf(s.q, `translate(${sx} ${f1(sy - 190 + 8 * Math.sin(t * 3))}) scale(${Math.max(0, pop(t, tQ - .2)).toFixed(3)})`); op(s.q, on(t, tQ - .2, tLook, .2)); mwPopB(s.same, 1210, 190, t, tSame, tLook);
     const mk = ramp(t, tLook, tLook + .6) * (1 - ramp(t, tMiss + .2, tMiss + .6)); tf(s.mag, `translate(${f1(lerp(1300, sx + 16, ease(mk)))} ${f1(lerp(60, sy - 76, ease(mk)))}) scale(${(.5 + .5 * mk).toFixed(3)})`); op(s.mag, mk);
-    mwPopB(s.lite, SHORT ? 810 : 330, SHORT ? 20 : 190, t, tLt, tWh); 
-    // the missing bit: a chip that lifts off the helium pan, then bursts into light
-    const up = ease(ramp(t, tMiss, tMiss + 1)), bx = lerp(rx, 1240, up) , by = lerp(ry + 150, 330, up) + 8 * Math.sin(t * 2.2), kb = Math.max(0, pop(t, tMiss)) * (1 - ramp(t, tEn - .25, tEn));
-    tf(s.miss, `translate(${f1(bx)} ${f1(by)}) scale(${kb.toFixed(3)})`); op(s.miss, kb > 0 ? 1 : 0); mwPopB(s.where, 1240, 240, t, tWh, tEn - .1);
-    s.fl.run(t, tEn, 1240, 330, .7); const lk = t > tEn ? 1 : 0; s.lt.run(t, 1240, 330 + 8 * Math.sin(t * 2), lk * (1.2 + .25 * Math.sin(t * 5))); op(s.lt, lk);
-    s.burst.run(t, (q, i) => { if (t < tEn) return null; const u = ((t - tEn) * (.25 + .3 * q.d) + q.a) % 1, an = q.b * 6.283, R = 60 + 1500 * u; return [1240 + Math.cos(an) * R, 330 + Math.sin(an) * R, 1.3 * (1 - u)]; });
-    mwPopB(s.en, SHORT ? 810 : 420, SHORT ? 20 : 180, t, tEn + .2, 1e9); mwPopB(s.shine, SHORT ? 810 : 440, SHORT ? 1010 : 330, t, tSh - .2, 1e9);
+    /* 18 Dec 2026 (round 2): every note, chip and card sits in empty space, so the beam, the pivot, the strings and both pans stay in full
+       view: "a tiny bit lighter" top left (episode), "where did it go?" and "7 g missing!" to the right of the helium pan (episode; in
+       the Short, above the beam), "a tiny bit of MASS..." above the beam. The missing bit pops beside the helium pan and bursts into
+       light out there. "that is why the Sun shines" is gone: the caption says it. */
+    mwPopB(s.lite, SHORT ? 810 : 185, SHORT ? 20 : 130, t, tLt, tWh, SHORT ? 1 : .85);
+    const [mx, my] = SHORT ? [1270, -180] : [1500, 390], up = ease(ramp(t, tMiss, tMiss + 1)), bx = SHORT ? mx : lerp(rx + 310, mx, up), by = (SHORT ? my : lerp(ry + 250, my, up)) + 8 * Math.sin(t * 2.2), kb = Math.max(0, pop(t, tMiss)) * (1 - ramp(t, tEn - .25, tEn));
+    tf(s.miss, `translate(${f1(bx)} ${f1(by)}) scale(${kb.toFixed(3)})`); op(s.miss, kb > 0 ? 1 : 0); mwPopB(s.where, SHORT ? 749 : 1490, SHORT ? -12 : 290, t, tWh, tEn - .1);
+    s.fl.run(t, tEn, mx, my, .7); const lk = t > tEn ? 1 : 0; s.lt.run(t, mx, my + 8 * Math.sin(t * 2), lk * (1.2 + .25 * Math.sin(t * 5))); op(s.lt, lk);
+    s.burst.run(t, (q, i) => { if (t < tEn) return null; const u = ((t - tEn) * (.25 + .3 * q.d) + q.a) % 1, an = q.b * 6.283, R = 60 + 1500 * u; return [mx + Math.cos(an) * R, my + Math.sin(an) * R, 1.3 * (1 - u)]; });
+    mwPopB(s.en, SHORT ? 810 : 830, SHORT ? 20 : 45, t, tEn + .2, 1e9, SHORT ? 1 : .9); op(s.shine, 0);
     const X = SHORT ? [420, 810, 1200] : [360, 810, 1260], Y = SHORT ? 860 : 790; ["basil", "momo", "pip"].forEach((w, i) => s.B[w].run(t, X[i] + 8 * Math.sin(t * .6 + i * 2), Y + (i === 1 && !SHORT ? 30 : 0) + 9 * Math.sin(t * 1.1 + i * 2), {hot: .5, tilt: 3 * Math.sin(t * .9 + i), pose: (w === "basil" && t > tLt && t < tWh) || (t > tEn && t < tEn + 1.5) ? "surprised" : (w === "momo" && t > tSh - .3 ? "cheer" : "sit")}));
     s.lens.run(t); };
   return s; })();
@@ -455,7 +458,7 @@ S.mwSpace = (() => { const s = scene("mwSpace", "#0b0b2b", "#03010f"), st = xWho
 S.mwEarth = (() => { const s = scene("mwEarth", "#03001c", "#10002b"), st = xWhole(s), D = mwDefs();
   s.A = sG(st); xBg(s.A, D.space); s.camA = sG(s.A);   /* 18 Dec 2026: the sky is full-frame, outside the zoom, so its edge never shows */ s.stars = suStars(s.camA, 100, 14); s.gl = g19Globe(s.camA, 300); tf(s.gl, "translate(810 480)"); s.gl.view(103.8, 1.35);
   s.pinA = s.gl.pin(103.8, 1.35, "#e63946", "Singapore", {fs: 40}); s.ltA = suLight(st, 30);
-  s.M = sG(st); s.camM = sG(s.M); g19Map(s.camM, GEO25.SG, {land: "#95d5b2"}); s.pinM = g19Pin(s.camM, "#e63946", .45); s.pr = el("circle", {r: 10, fill: "none", stroke: "#e63946", "stroke-width": 3}, s.camM); s.clouds = [0, 1, 2, 3, 4, 5].map(i => { const g = sG(s.M); el("ellipse", {rx: 360, ry: 120, fill: "#fff", opacity: .9}, g); return g; }); s.ltM = suLight(s.M, 30);
+  s.M = sG(st); s.camM = sG(s.M); /* 18 Dec 2026 (round 2): the detailed map (ep25/geo25_sg.py): Singapore yellow, Johor and the Riau Islands pale green, as in EP24, and its four big islands named */ g19Map(s.camM, GEO25.SG, {main: "sg", mainCol: "#ffd166", land: "#d8f3dc"}); s.isl = [["Jurong Island", 189, 71], ["Sentosa", 165, 10], ["Pulau Ubin", 0, -75], ["Pulau Tekong", 128, 266]].map(([n, dx, dy]) => { const g = pLab(s.camM, dx, dy, n, "#495057", 36); g.p = GEO25.SG.isl[n]; return g; }); s.pinM = g19Pin(s.camM, "#e63946", .45); s.pr = el("circle", {r: 10, fill: "none", stroke: "#e63946", "stroke-width": 3}, s.camM); s.clouds = [0, 1, 2, 3, 4, 5].map(i => { const g = sG(s.M); el("ellipse", {rx: 360, ry: 120, fill: "#fff", opacity: .9}, g); return g; }); s.ltM = suLight(s.M, 30);
   s.L = sG(st); eBg(s.L, "#8ecae6", "#e0fbfc"); s.sunL = sSkySun(s.L, 70); tf(s.sunL, "translate(1250 40)"); s.sea = el("rect", {x: -700, y: 560, width: 3300, height: 600, fill: "#219ebc"}, s.L);
   s.wv = []; for (let i = 0; i < 12; i++) s.wv.push(el("path", {d: "M0 0 q25 -14 50 0 t50 0", fill: "none", stroke: "#fff", "stroke-width": 5, opacity: .5}, s.L));
   el("path", xA({d: "M-700 560 L300 560 Q500 600 700 1200 H-700 Z", fill: "#f4a261"}), s.L); s.hL = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => el("path", {d: "M0 0 q-14 -30 0 -60 t0 -60", fill: "none", stroke: "#ff9f1c", "stroke-width": 7, "stroke-linecap": "round"}, s.L));
@@ -471,8 +474,14 @@ S.mwEarth = (() => { const s = scene("mwEarth", "#03001c", "#10002b"), st = xWho
   s.run = t => { const t0 = SC.mwEarth.t0, tM = Math.min(mT0("j7a") - .1, t0 + 1.5), tL = mT0("j7b") - .25, tF = mT0("j7c") - .25, tP = mT0("j7d") - .25, tW = mA("j7b", "warms", .25), tFd = mA("j7c", "food", .85), tEl = mA("j7d", "electricity", .85);
     xVis(s.A, t < tM); xVis(s.M, xIn(t, tM, tL)); xVis(s.L, xIn(t, tL, tF)); xVis(s.F, xIn(t, tF, tP)); xVis(s.P, t >= tP);
     const ka = ease(ramp(t, t0 - .2, tM)); s.stars.go(t, t * 8); s.gl.view(lerp(70, 103.8, ka), 1.35); tf(s.camA, `translate(810 480) scale(${lerp(.35, 2.6, ka).toFixed(3)}) translate(-810 -480)`); s.gl.pinRun(s.pinA, t, t0 + .5); s.ltA.run(t, 810, lerp(60, 470, ka), 1); op(s.ltA, t < tM ? 1 : 0);
-    const km = ease(ramp(t, tM, tM + 2.2)), [hx, hy] = GEO25.SG.home, zz = lerp(.85, 2.2, km) * (1 + .03 * Math.sin(t * .8));   /* from .85: the map's edges stay off the frame */ tf(s.camM, `translate(810 480) scale(${zz.toFixed(3)}) translate(${f1(-lerp(810, hx, km))} ${f1(-lerp(480, hy, km))})`); g19PinRun(s.pinM, hx, hy, t, tM + .4, .45);
-    const pu = (t * .9) % 1; tf(s.pr, `translate(${hx} ${hy})`); set(s.pr, "r", f1(8 + 40 * pu)); op(s.pr, t > tM + .6 ? 1 - pu : 0); s.ltM.run(t, 810 + 10 * Math.sin(t * 2), lerp(-80, 440, ease(ramp(t, tM, tM + 2.4))) + 8 * Math.sin(t * 3), 1 - .5 * ramp(t, tM + 2, tM + 2.6));
+    /* 18 Dec 2026 (round 2): the clouds part over the whole of Singapore and the camera only eases in a little, so the four big islands stay in view and
+       named to the cut (it used to dive to the pin at 2.2x, so the islands never showed). The pin and its ring keep their size on screen, and the light
+       lands on the pin. From .78: the map's edges stay off the frame. */
+    const km = ease(ramp(t, tM, tM + 1.3)), kz = ease(ramp(t, tM, tL)), [hx, hy] = GEO25.SG.home, zz = lerp(.78, .95, kz) * (1 + .03 * Math.sin(t * .8)), cx = lerp(810, 825, kz), cy = lerp(480, 475, kz);
+    tf(s.camM, `translate(810 480) scale(${zz.toFixed(3)}) translate(${f1(-cx)} ${f1(-cy)})`); g19PinRun(s.pinM, hx, hy, t, tM + .4, .85 / zz);
+    const tI = Math.max(tM + .9, mA("j7a", "singapore", .3) - .1); s.isl.forEach((g, i) => popAt(g, g.p[0], g.p[1], t, tI + .2 * i));
+    const pu = (t * .9) % 1, kl = ease(ramp(t, tM, tM + 2.4)); tf(s.pr, `translate(${hx} ${hy}) scale(${(2 / zz).toFixed(3)})`); set(s.pr, "r", f1(8 + 40 * pu)); op(s.pr, t > tM + .6 ? 1 - pu : 0);
+    s.ltM.run(t, lerp(810, 810 + (hx - cx) * zz, kl) + 10 * Math.sin(t * 2), lerp(-80, 480 + (hy - cy) * zz - 40, kl) + 8 * Math.sin(t * 3), 1 - .5 * ramp(t, tM + 2, tM + 2.6));
     s.clouds.forEach((c, i) => { const z = clamp(km * 1.3 - i * .1); tf(c, `translate(${f1(810 + (i % 2 ? 1 : -1) * (200 + 900 * z) + i * 40 + 30 * Math.sin(t * .5 + i))} ${200 + i * 140}) scale(${(1 + 2 * z).toFixed(3)})`); op(c, .9 * (1 - z)); });
     showCard(s.sgCard, t, tM, tL + .2, 140);
     // land and sea

@@ -12,6 +12,10 @@ timeline, as ep23/amb23.py (whose beds it borrows, with ep22/amb22.py's noise / 
     flashes (boom); the lab's hum, ITER's plasma whirr, NIF's laser volley and flash; the desert wind at the pyramid; the night crickets
     under the mosquito; a warm pad under the end card. No music.
     The layer ducks 6 dB under the voices. Idempotent: the word sounds are kept as <V>_sfx_base.wav and the layer is mixed onto them.
+    18 Dec 2026 (checker, round 2: silences of .6-.75 s at six cuts): every scene's bed now reaches into the cuts on either side, so each cut
+    is a crossfade (the journey's beds too: it has natural sound only, no music); the music beds (build_tl25.py's <V>_music.wav, outside the
+    journey and the turn) are added here, 10 dB up and ducked 8 dB under the voices, so they run through the cuts and stay as soft as before
+    under the words; a cut that is still quiet is printed as a WARNING.
   Run from workspace/sau with the heart-tts venv python (numpy, soundfile). build.sh runs both."""
 import sys, os, json, importlib.util, numpy as np, soundfile as sf
 HERE = os.path.dirname(os.path.abspath(__file__)); SAU = os.path.dirname(HERE)
@@ -113,18 +117,23 @@ def mix(V):
     T1 = lambda i: SG[i]["t1"] if i in SG else None
     def place(o, x, t, g):
         if t is not None: place_(o, x, t, g)
-    def bedS(name, fn, g, fi=.8, fo=.8, a=0.0, b=0.0, **kw):   # a bed over a whole scene, if the scene is in this video
-        if name in SC: bed(out, SC[name]["t0"] + a, SC[name]["t1"] + b, fn, g, fi, fo, **kw)
+    SCL = tl["scenes"]; KS = {s["scene"]: k for k, s in enumerate(SCL)}
+    def xa(name, d=.6):   # 18 Dec 2026 (round 2): a scene's bed starts d before the middle of the cut into it ...
+        k = KS[name]; return (SCL[k - 1]["t1"] + SCL[k]["t0"]) / 2 - d if k else SCL[k]["t0"]
+    def xb(name, d=.6):   # ... and ends d after the middle of the cut out of it: with fades of about .7 s (squared), every cut is a crossfade that barely dips
+        k = KS[name]; return (SCL[k]["t1"] + SCL[k + 1]["t0"]) / 2 + d if k + 1 < len(SCL) else SCL[k]["t1"]
+    def bedS(name, fn, g, fi=.8, fo=.8, a=None, b=None, **kw):   # a bed over a whole scene and into the cuts on either side, if the scene is in this video
+        if name in SC: bed(out, min(xa(name), SC[name]["t0"] + (a or 0)), max(xb(name), SC[name]["t1"] + (b or 0)), fn, g, fi, fo, **kw)
     def mono(x): return st(x, x)
     # ================= the micro-journey =================
     if "povDive" in SC: place(out, whoosh(2.2, False), SC["povDive"]["t0"] + .3, -9)
     if "jG" in SG: place(out, whoosh(1.2), T0("jG") - .35, -8); place(out, jingle(), T0("jG") + .5, -2)   # 18 Dec 2026: the pop back home is heard
     if "mwCore" in SC:   # the core: a deep roar, crackle, protons zooming past; the squeeze
-        c = SC["mwCore"]; bed(out, c["t0"] - .4, c["t1"] + .5, roar, -21, 1.2, .6); bed(out, c["t0"], c["t1"], crackle, -24, 1, .6, dens=55)
-        bed(out, c["t0"], c["t1"] + .4, deep, -19, 1, .6, f0=46); bed(out, c["t0"] + .6, c["t1"] - .2, zoomers, -17, .5, .5)
+        c = SC["mwCore"]; bed(out, c["t0"] - .4, xb("mwCore"), roar, -21, 1.2, .7); bed(out, c["t0"], c["t1"], crackle, -24, 1, .6, dens=55)
+        bed(out, c["t0"], xb("mwCore"), deep, -19, 1, .7, f0=46); bed(out, c["t0"] + .6, c["t1"] - .2, zoomers, -17, .5, .5)
         place(out, rumble(2.0), cue("j1d", "squeezed", .7), -12); place(out, mono(blip(1568)), cue("j1b", "fifteen", .1), -16)
     if "mwFuse" in SC:   # the crash in slow motion; each fusion flash a deep boom
-        c = SC["mwFuse"]; bed(out, c["t0"] - .2, c["t1"] + .4, roar, -24, .6, .6); bed(out, c["t0"], c["t1"], deep, -20, .6, .6, f0=46)
+        c = SC["mwFuse"]; bed(out, xa("mwFuse"), xb("mwFuse"), roar, -24, .7, .7); bed(out, xa("mwFuse"), xb("mwFuse"), deep, -20, .7, .7, f0=46)
         bed(out, c["t0"], c["t1"], crackle, -28, .6, .6, dens=40)
         j2, j2f = SG.get("j2"), SG.get("j2f")
         if j2:
@@ -135,26 +144,27 @@ def mix(V):
             place(out, boom(2.8), f0 + fd * .72 - .05, -8)
         for i, w_ in (("j2e", "count"), ("s2e", "count")): place(out, mono(blip(1175)), cue(i, w_, None) if i in C and w_ in C[i] else None, -18)
     if "mwMass" in SC:   # the weighing; the missing mass becomes light
-        c = SC["mwMass"]; bed(out, c["t0"] - .2, c["t1"] + .4, roar, -27, .6, .6); bed(out, c["t0"], c["t1"], deep, -22, .6, .6, f0=46)
+        c = SC["mwMass"]; bed(out, xa("mwMass"), xb("mwMass", .8), roar, -27, .7, 1.2); bed(out, xa("mwMass"), xb("mwMass"), deep, -22, .7, .7, f0=46)   # the roar fades as the light leaves
         for i in ("j3a", "s3a"): place(out, mono(beep(1320)), cue(i, "weigh", None) if i in C and "weigh" in C[i] else None, -15)
         for i in ("j3c", "s3c"): place(out, zip_(.8), cue(i, "look", None) if i in C and "look" in C[i] else None, -18)
         for i in ("j3e", "s3e"):
             te = cue(i, "energy", None) if i in C and "energy" in C[i] else None
             if te: place(out, boom(3.0), te - .05, -9); bed(out, te + .2, c["t1"] + .3, shimmer, -18, .4, .8)
     if "mwOut" in SC:   # the maze: soft boings; the calendar's pages
-        c = SC["mwOut"]; place(out, whoosh(1.2), c["t0"] - .4, -10); bed(out, c["t0"], c["t1"], boings, -19, .5, .8); bed(out, c["t0"], c["t1"] + 1.0, deep, -24, .6, .6, f0=52)
+        c = SC["mwOut"]; place(out, whoosh(1.2), c["t0"] - .4, -10); bed(out, c["t0"], c["t1"], boings, -19, .5, .8); bed(out, xa("mwOut"), xb("mwOut"), deep, -24, .7, .7, f0=52)
         for w_ in ("bump", "bounce"): place(out, plink(980 if w_ == "bump" else 1320, .35), cue("j4b", w_, None) if "j4b" in C and w_ in C["j4b"] else None, -11)
         for w_ in ("thousand", "ten", "hundred"): place(out, pssh(.45), cue("j4d", w_, None) if "j4d" in C and w_ in C["j4d"] else None, -10)
     if "mwSurf" in SC:   # the surface: porridge-like bubbling, a low churn (no flames, no crackle)
-        c = SC["mwSurf"]; place(out, whoosh(1.6, True), c["t0"] - .3, -9); bed(out, c["t0"], c["t1"] + .4, porridge, -16, .6, .8); bed(out, c["t0"], c["t1"], deep, -24, .6, .6, f0=40)
+        c = SC["mwSurf"]; place(out, whoosh(1.6, True), c["t0"] - .3, -9); bed(out, xa("mwSurf"), xb("mwSurf"), porridge, -16, .7, .7); bed(out, xa("mwSurf"), xb("mwSurf"), deep, -24, .7, .7, f0=40)
     if "mwSpace" in SC:   # space: hum and sparkle; the clock ticks from "Start the clock" to "Stop the clock"; planets whoosh by
-        c = SC["mwSpace"]; place(out, whoosh(1.8, True), c["t0"] - .3, -8); bed(out, c["t0"], c["t1"] + .5, spacehum, -20, 1, .8); bed(out, c["t0"], c["t1"], shimmer, -21, 1, .8)
+        c = SC["mwSpace"]; place(out, whoosh(1.8, True), c["t0"] - .3, -8); bed(out, xa("mwSpace"), xb("mwSpace", .9), spacehum, -20, .7, 1.2); bed(out, c["t0"], c["t1"], shimmer, -21, 1, .8)   # space fades as the clouds part
         ts, tp = cue("j6a", "start", None) if "j6a" in C and "start" in C["j6a"] else None, cue("j6c", "stop", None) if "j6c" in C and "stop" in C["j6c"] else None
         if ts and tp and tp > ts: bed(out, ts + .3, tp + .2, ticks, -17, .1, .1)
         if tp: place(out, ding2(1568), tp + .1, -9)
         for w_ in ("mercury", "venus"): place(out, whoosh(.9), cue("j6b", w_, None) if "j6b" in C and w_ in C["j6b"] else None, -9)
     if "mwEarth" in SC:   # Earth: a breeze and birds
-        c = SC["mwEarth"]; place(out, whoosh(1.6, False), c["t0"] - .4, -9); bed(out, c["t0"], c["t1"] + 1.1, birds, -20, 1, .8); bed(out, c["t0"], c["t1"] + 1.1, wind, -26, 1, .8)
+        c = SC["mwEarth"]; place(out, whoosh(1.6, False), c["t0"] - .4, -9); e1 = xb("povPop") if "povPop" in KS else c["t1"] + 1.1   # the birds and breeze carry on through the pop home
+        bed(out, xa("mwEarth"), e1, birds, -20, .7, .8); bed(out, xa("mwEarth"), e1, wind, -26, .7, .8)
         place(out, mono(plink(1568)), cue("j7c", "leaf", None) if "j7c" in C and "leaf" in C["j7c"] else None, -14); place(out, zip_(1.0), cue("j7d", "panel", None) if "j7d" in C and "panel" in C["j7d"] else None, -17)
         bed(out, *(lambda x: (x, x + 2.4) if x else (0, 0))(cue("j7b", "warms", None) if "j7b" in C and "warms" in C["j7b"] else None), shimmer, -19, .4, .8)
     # "aha": a sparkle chime as a buddy works it out
@@ -187,7 +197,8 @@ def mix(V):
     for nm, seg in (("worldUS", ("us2", "us2s")), ("worldIN", ("in2",))):
         if nm in SC:
             s0 = next((T0(i) for i in seg if T0(i)), None)
-            if s0: bed(out, s0 - .3, SC[nm]["t1"] + .3, spacehum, -24, .6, .6)
+            if s0: bed(out, s0 - .3, xb(nm), spacehum, -24, .6, .7)
+            bed(out, xa(nm), (s0 or SC[nm]["t1"]) + .3, room, -26, .7, .6)   # 18 Dec 2026 (round 2): a soft air under the map, from the cut (it was silent before space)
     if "worldUS" in SC:
         for i in ("us2", "us2s"):
             tf_ = cue(i, "flew", None) if "flew" in C.get(i, {}) else None
@@ -215,21 +226,23 @@ def mix(V):
     if "turn" in SC:
         tp, tb = T0("turnP"), T0("turnB")
         if tp: bed(out, tp - .3, (tb or SC["turn"]["t1"]) + .2, spacehum, -23, .6, .6)
+        bed(out, xa("turn"), (tp or SC["turn"]["t1"]) + .3, wind, -27, .7, .6)   # 18 Dec 2026 (round 2): a breeze under "the sunshine on my face", from the cut
         if tp: place(out, zip_(1.2), (cue("turnP", "eight", None) if "eight" in C.get("turnP", {}) else tp) + .1, -17)
         tbo = cue("turnP", "bouncing", None) if "bouncing" in C.get("turnP", {}) else None
         if tbo: bed(out, tbo - .6, tbo + 1.2, boings, -20, .2, .4, rate=5)
         if tb: bed(out, tb - .2, SC["turn"]["t1"] + .3, wind, -22, .4, .6)
     if "recap" in SC: bedS("recap", room, -29, .6, .6)
     if "try" in SC: bedS("try", birds, -29, .6, .6); bedS("try", room, -30, .6, .6)
-    if "think" in SC: bedS("think", crickets, -20, 1, 1, b=.9); bedS("think", room, -30, 1, 1, b=.9)
+    if "think" in SC: bedS("think", crickets, -20, 1, 1, b=.9); bedS("think", room, -27, 1, 1, b=.9)   # 18 Dec 2026 (round 2): the room 3 dB up (was -30)
     if "close" in SC:   # 18 Dec 2026: a quiet room under the summary (no dead air between the lines), and a soft rise into "Now you know!"
-        bedS("close", room, -24, .6, .6, a=-.6, b=.6); place(out, whoosh(1.0), SC["close"]["t0"] - .55, -14)
+        bedS("close", room, -24, .6, .6, a=-.6, b=.6); place(out, whoosh(1.3), SC["close"]["t0"] - .95, -13)   # 18 Dec 2026 (round 2): the rise fills the cut (was 1.0 s at -.55)
         tj = cue("closeP", "just", None) if "just" in C.get("closeP", {}) else None
         if tj: bed(out, tj - .2, SC["close"]["t1"] + .3, birds, -24, .6, .6)
     if "nyk" in SG:   # the line before "Now you know!" (closeP, or a Short's "watch") rises into it: no dead air
         ids = [x["id"] for x in tl["segs"]]; k = ids.index("nyk"); pv = tl["segs"][k - 1]["t1"] if k else None
         if pv and T0("nyk") - pv > .3: bed(out, pv - .3, T0("nyk") + .4, shimmer, -18, .3, .4); place(out, whoosh(1.2, True), T0("nyk") - 1.2, -12)
-    if "qcard" in SC: bedS("qcard", shimmer, -21, .3, .5, b=.6)   # a Short's opening question card
+    if "qcard" in SC: bedS("qcard", shimmer, -21, .3, .5, b=.6); bedS("qcard", spacehum, -25, .4, .6)   # a Short's opening question card; 18 Dec 2026 (round 2): space hums under it, as under the episode's questions
+    if "watchS" in SC: bedS("watchS", spacehum, -26, .6, .6)   # 18 Dec 2026 (round 2): a Short's "watch the full episode" card is never silent
     if "povDive" in SC: place(out, whoosh(1.0, True), SC["povDive"]["t0"] - .75, -13)   # a rise into the dive
     if "sub" in SG: bed(out, SG["sub"]["t1"] - .3, END - .05, pad_tail, -15, .9, 1.8)
     # 18 Dec 2026: no dead air between the turn and the Textbook links, Try this and Think about it, "Now you know!" and the subscribe card
@@ -241,18 +254,35 @@ def mix(V):
         if a_ == "nyk": place(out, jingle((1047, 1319, 1568, 2093, 2637), .09, .8), T0("nyk") + .15, -8); bed(out, ta, tb_ + .5, tinkles, -12, .1, .5, dens=7); place(out, mono(libsfx("ep05_kids")[:int(2.2 * SR)]), ta + .1, -13)
     # ---- duck the layer under the voices (6 dB), smoothly
     vf = os.path.join(HERE, f"{V}_voice.wav"); v, vsr = sf.read(vf); v = v if v.ndim == 1 else v.mean(1)
-    hop = vsr // 50; e = np.array([np.sqrt(np.mean(v[i:i + hop] ** 2)) for i in range(0, len(v), hop)]); act = (e > .01).astype(float)
-    kk = np.ones(25) / 25; act = np.clip(np.convolve(act, kk, "same") * 2, 0, 1); g = 10 ** (-6 * act / 20)
+    hop = vsr // 50; e = np.array([np.sqrt(np.mean(v[i:i + hop] ** 2)) for i in range(0, len(v), hop)]); vo = (e > .01).astype(float)
+    kk = np.ones(25) / 25; act = np.clip(np.convolve(vo, kk, "same") * 2, 0, 1); g = 10 ** (-6 * act / 20)
     gg = np.interp(tt(N), np.arange(len(g)) / 50, g); out *= gg[:, None]
     out = .95 * np.tanh(db(out, 2) / .95)
+    # ---- 18 Dec 2026 (checker, round 2): the music beds (<V>_music.wav from build_tl25.py), 10 dB up and ducked 8 dB under the voices. The duck
+    #      holds through the short pauses (voice within .2 s either side) and lifts in the longer ones, so the music runs through the cuts
+    #      (mixed in flat it sat about 28 dB under the voices, and the cuts read as silence) and stays about as soft as before under the words
+    mf = os.path.join(HERE, f"{V}_music.wav"); mus = np.zeros(0)
+    if os.path.exists(mf):
+        m, msr = sf.read(mf); m = m if m.ndim == 1 else m.mean(1); m = np.interp(np.arange(min(N, int(len(m) * SR / msr))) / SR, np.arange(len(m)) / msr, m)
+        hold = (np.convolve(vo, np.ones(21), "same") > 0).astype(float); dk = np.convolve(hold, np.ones(13) / 13, "same")   # .42 s hold, a .26 s ramp
+        gm = 10 ** ((10 - 8 * dk) / 20); mus = m * np.interp(tt(len(m)), np.arange(len(gm)) / 50, gm)
     # ---- onto the word sounds (kept as <V>_sfx_base.wav, so running this again gives the same file)
     sfx_f = os.path.join(HERE, f"{V}_sfx.wav"); real = os.path.realpath(sfx_f); base = real[:-4] + "_base.wav"
     info = sf.info(real)
     if info.channels == 1 and (not os.path.exists(base) or os.path.getmtime(real) > os.path.getmtime(base)): import shutil; shutil.copyfile(real, base)
     s, ssr = sf.read(base); s = s if s.ndim == 1 else s.mean(1)
     s48 = np.interp(np.arange(int(len(s) * SR / ssr)) / SR, np.arange(len(s)) / ssr, s); L = max(len(s48), N); mixd = np.zeros((L, 2))
-    mixd[:len(s48)] += s48[:, None]; mixd[:N] += out; mixd = np.clip(mixd[:int(END * SR)], -.98, .98)
-    sf.write(real, mixd.astype(np.float32), SR, subtype="PCM_16"); print("sound layer mixed into", real, round(END, 2), "s")
+    mixd[:len(s48)] += s48[:, None]; mixd[:N] += out; mixd[:len(mus)] += mus[:, None]; mixd = np.clip(mixd[:int(END * SR)], -.98, .98)
+    sf.write(real, mixd.astype(np.float32), SR, subtype="PCM_16"); print("sound layer mixed into", real, round(END, 2), "s", "with the music track" if len(mus) and np.any(mus) else "")
+    # ---- 18 Dec 2026 (round 2): every cut between two scenes should carry some sound (render25.sh plays this track 6 dB down): flag a cut
+    #      with .4 s or more under -45 dBFS here (about -51 dB in the final mix); check.sh lists the final files' silences
+    w = int(.05 * SR)
+    for k in range(1, len(SCL)):
+        a_, b_ = SCL[k - 1]["t1"], SCL[k]["t0"]
+        if b_ - a_ < .3: continue
+        x = mixd[int(a_ * SR):int(b_ * SR)].mean(1); q = [20 * np.log10(np.sqrt(np.mean(x[i:i + w] ** 2)) + 1e-9) < -45 for i in range(0, len(x) - w + 1, w)]
+        run = max((len(r) for r in "".join("1" if z else "0" for z in q).split("0")), default=0) * .05
+        if run >= .4: print(f"WARNING quiet cut {SCL[k - 1]['scene']} -> {SCL[k]['scene']} at {a_:.2f}-{b_:.2f} s: {run:.2f} s under -45 dBFS")
 
 if __name__ == "__main__":
     lib() if sys.argv[1] == "lib" else mix(sys.argv[2])

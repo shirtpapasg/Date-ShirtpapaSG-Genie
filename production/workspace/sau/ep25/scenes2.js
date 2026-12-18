@@ -224,8 +224,10 @@ S.watchS = (() => { const s = scene("watchS", "#240046", "#7b2cbf"), st = xWhole
     s.bd.forEach((b, i) => xShow(b, 470 + i * 340, 900, 330, ["thinking", "cheer", "surprised"][i], t, {flip: i === 2})); popAt(s.c, 810, 990, t, t0 + .2); };
   return s; })();
 
-/* the NEXT TIME card shows EP26's question (the Think-about-it, word for word), smaller so all three lines fit, with the friendly mosquito */
-(function () { const E = S.end; if (!E) return; const T = Array.from(E.stage.querySelectorAll("text")).slice(0, 4);
+/* the NEXT TIME card shows EP26's question (the Think-about-it, word for word), smaller so all three lines fit, with the friendly mosquito.
+   18 Dec 2026 (round 2): the lines are picked by their class (common.js gives them "nextLn"), not as the first four texts: with three lines
+   the fourth text was the end chip's label, which was moved off the frame and left an empty pink bar. */
+(function () { const E = S.end; if (!E) return; const T = Array.from(E.stage.querySelectorAll("text.nextLn"));
   T.forEach((e, i) => { if (i) { set(e, "font-size", 64); set(e, "y", 210 + i * 105); } else set(e, "y", 160); });
   const m = sMosq(E.stage, 1.4); tf(m, "translate(1080 120)"); })();
 
@@ -247,7 +249,9 @@ S.watchS = (() => { const s = scene("watchS", "#240046", "#7b2cbf"), st = xWhole
 const xStar = (p, r, col) => el("path", {d: `M0 ${-r} Q${r * .16} ${-r * .16} ${r} 0 Q${r * .16} ${r * .16} 0 ${r} Q${-r * .16} ${r * .16} ${-r} 0 Q${-r * .16} ${-r * .16} 0 ${-r} Z`, fill: col, stroke: INK, "stroke-width": 3}, p);
 S.subx = (() => { const s = scene("subx", "#0F6E8C", "#0F6E8C"), st = xWhole(s);
   xBg(st, "#0F6E8C"); s.rays = el("g", {opacity: .28}, st); for (let i = 0; i < 14; i++) { const a = i * Math.PI / 7; el("path", {d: `M0 0 L${1900 * Math.cos(a)} ${1900 * Math.sin(a)} L${1900 * Math.cos(a + .14)} ${1900 * Math.sin(a + .14)} Z`, fill: "#ffd34d"}, s.rays); }
-  const X = [330, 810, 1290], IY = 280, FY = 1000, BH = SHORT ? 440 : 360;
+  /* 18 Dec 2026 (round 2): in the episode the buddies stand higher and a little smaller (feet at y 885, not 1000), so the captions
+     (y 975-1045 on screen) no longer cover their feet; the icons still clear their heads, hop included. */
+  const X = [330, 810, 1290], IY = 280, FY = SHORT ? 1000 : 885, BH = SHORT ? 440 : 340;
   const ring = (x, y, col) => { const g = el("g", {opacity: 0}, st); g.c = el("circle", {cx: x, cy: y, r: 90, fill: "none", stroke: col}, g); g.st = [];
     for (let i = 0; i < 10; i++) g.st.push(xStar(el("g", {}, g), 16, "#FFF6B0")); g.x = x; g.y = y; return g; };
   const ringRun = (g, t, a) => { const u = t - a; if (u < 0 || u > .6) { op(g, 0); return; } const e = 1 - Math.pow(1 - u / .6, 3); op(g, 1 - e);

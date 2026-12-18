@@ -9,9 +9,12 @@
     and none under the turn ("whatIf", "lakeBack").
   - 17 Dec 2026 (v2): the journey ends on the scene "fair"; captions never flash and are never too wide (as ep22/build_tl22.py); the new
     spoken numbers: "six degrees" -> "6 °C", "minus ten degrees" -> "−10 °C", "fifty grams" -> "50 g", "seven hundred and eighty" -> "780".
+  - 18 Dec 2026 (checker, round 2): the music beds (pad_*) are written to their own track, <V>_music.wav, which amb25.py ducks under the
+    voices and lifts between the lines (mixed in flat they sat about 28 dB under the voices, and the cuts read as silence); a bed that
+    reaches the turn holds through the cut and fades under the turn's first word, its chunks spaced evenly so the last one ends there.
   Everything else as EP20: sounds on words ("ding", "four" / "word#2" / "word+0.3"), levels ("pad_wonder@-12"), "beds".
     /home/user/heart-tts/venv/bin/python ep25/build_tl25.py ep25/ep25_segments.json ep25/aud ep25/ep25      (from workspace/sau)"""
-import json, re, wave, subprocess, os, sys, pocketsphinx
+import json, re, wave, subprocess, os, sys, math, pocketsphinx
 from pocketsphinx import Decoder
 spec = json.load(open(sys.argv[1])); AUD = sys.argv[2]; OUT = sys.argv[3]
 dic = set(l.split()[0].split('(')[0] for l in open(os.path.join(pocketsphinx.get_model_path(), 'en-us', 'cmudict-en-us.dict')))
@@ -94,12 +97,14 @@ for _nm, _fa, _fb, _db in spec.get("beds", []):
     _t, _end = _a[0]["t0"] - .3, _b[0]["t1"] + 1.0
     if _t < _jb - .5: sys.exit("EP25 build stopped: a music bed starts inside the journey")
     _tu = [x for x in segs if x["scene"] in ("turn",)]   # EP25: the turn has no music: a bed that would run into it ends before it
-    _lim = _tu[0]["t0"] + .2 if _tu and _a[0]["t0"] < _tu[0]["t0"] < _end else None
+    # 18 Dec 2026 (checker, round 2): the bed holds through the cut into the turn and fades out under its first word (ducked under it by amb25.py),
+    # so the cut is never silent and the turn's lines have no music; it was .2 s, and the chunk's own 1 s fade-out left the cut nearly silent
+    _lim = _tu[0]["t0"] + .7 if _tu and _a[0]["t0"] < _tu[0]["t0"] < _end else None
     if _lim is None:
         while _t < _end - 2: SEGSFX.append((f"{_nm}@{_db}", _t)); _t += 9.0
-    else:   # every 10.5 s chunk ends by the turn; the last one is moved earlier so the bed runs right up to it
-        while _t + 10.5 <= _lim: SEGSFX.append((f"{_nm}@{_db}", _t)); _t += 9.0
-        if _lim - 10.5 > _t - 9.0 + 1.0: SEGSFX.append((f"{_nm}@{_db}", _lim - 10.5))
+    else:   # every 10.5 s chunk ends by _lim, spaced evenly (at most 9 s apart) so the last one ends right on it (it used to be moved earlier, onto the one before)
+        _d = _lim - 10.5 - _t; _n = math.ceil(_d / 9.0) if _d > 0 else 0
+        for _k in range(_n + 1): SEGSFX.append((f"{_nm}@{_db}", _t + (_d * _k / _n if _n else 0)))
 END = round(t + OUTRO, 3)
 inputs = []
 for kd, v in parts:
@@ -212,13 +217,17 @@ SFX = os.path.join(_here, "sfx")
 wavof = lambda kd: os.path.join(SFX, kd.split("@")[0] + ".wav")   # EP19: "name@-6" = the sound 6 dB quieter
 for kd in sorted({kd for kd, _ in ev if not os.path.exists(wavof(kd)) and kd.split("@")[0] not in src}): print("WARNING no such sound, left out:", kd)
 ev = [(kd, tt) for kd, tt in ev if os.path.exists(wavof(kd)) or kd.split("@")[0] in src]
-if not ev: ev = [("pop", END + 5)]                          # nothing to play: still write a (silent) effects track
-inputs, fl = [], []
-for i, (kd, tt) in enumerate(ev):
-    inputs += ["-i", wavof(kd)] if os.path.exists(wavof(kd)) else ["-f", "lavfi", "-i", src[kd.split("@")[0]]]
-    vol = f",volume={float(kd.split('@')[1])}dB" if "@" in kd else ""     # EP19
-    fl.append(f"[{i}:a]aformat=sample_rates=44100:channel_layouts=mono{vol},adelay={int(max(0, tt) * 1000)}:all=1[e{i}]")
-# sounds that overlap are added together; the limiter only acts if the sum would clip
-fl.append("".join(f"[e{i}]" for i in range(len(ev))) + f"amix=inputs={len(ev)}:normalize=0,alimiter=limit=0.94:attack=3:release=80:level=false:latency=true,apad,atrim=0:{END}[out]")
-subprocess.run(["ffmpeg", "-loglevel", "error", "-y"] + inputs + ["-filter_complex", ";".join(fl), "-map", "[out]", OUT + "_sfx.wav"], check=True)
+def track(ev, path):
+    if not ev: ev = [("pop", END + 5)]                      # nothing to play: still write a (silent) track
+    inputs, fl = [], []
+    for i, (kd, tt) in enumerate(ev):
+        inputs += ["-i", wavof(kd)] if os.path.exists(wavof(kd)) else ["-f", "lavfi", "-i", src[kd.split("@")[0]]]
+        vol = f",volume={float(kd.split('@')[1])}dB" if "@" in kd else ""     # EP19
+        fl.append(f"[{i}:a]aformat=sample_rates=44100:channel_layouts=mono{vol},adelay={int(max(0, tt) * 1000)}:all=1[e{i}]")
+    # sounds that overlap are added together; the limiter only acts if the sum would clip
+    fl.append("".join(f"[e{i}]" for i in range(len(ev))) + f"amix=inputs={len(ev)}:normalize=0,alimiter=limit=0.94:attack=3:release=80:level=false:latency=true,apad,atrim=0:{END}[out]")
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y"] + inputs + ["-filter_complex", ";".join(fl), "-map", "[out]", path], check=True)
+# 18 Dec 2026 (checker, round 2): the music beds on their own track (amb25.py ducks it under the voices and adds it to <V>_sfx.wav); always written,
+# silent when there is no music, so amb25.py never picks up an old one
+track([x for x in ev if not x[0].startswith("pad_")], OUT + "_sfx.wav"); track([x for x in ev if x[0].startswith("pad_")], OUT + "_music.wav")
 print("END", END); [print(" ", x["scene"], x["t0"], x["t1"]) for x in scenes]

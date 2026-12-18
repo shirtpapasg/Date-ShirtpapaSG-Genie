@@ -14,7 +14,7 @@ if [ "$1" != "page" ]; then
   [ -n "$(ls sfx 2>/dev/null)" ] || $PY sfx_lib.py > /dev/null; $PY ep25/amb25.py lib   # the kit sounds the shared library lacks
   rm -f ep25/mouth25.js   # the lip-sync file is merged across the episode and both Shorts: start it afresh
   for V in ep25 short1 short2; do A=$([ $V = ep25 ] && echo aud || echo aud_s${V#short}); mkdir -p /dev/shm/ep25/$A; [ -e ep25/$A ] || ln -s /dev/shm/ep25/$A ep25/$A
-    for X in voice sfx; do [ -L ep25/${V}_$X.wav ] || { rm -f ep25/${V}_$X.wav; ln -s /dev/shm/ep25/${V}_$X.wav ep25/${V}_$X.wav; }; done   # the root disk is small: tracks live in /dev/shm
+    for X in voice sfx music; do [ -L ep25/${V}_$X.wav ] || { rm -f ep25/${V}_$X.wav; ln -s /dev/shm/ep25/${V}_$X.wav ep25/${V}_$X.wav; }; done   # the root disk is small: tracks live in /dev/shm (18 Dec 2026: and the music track)
     $PY ep25/voice25.py ep25/${V}_segments.json ep25/$A > /dev/null 2>&1
     $PY ep25/build_tl25.py ep25/${V}_segments.json ep25/$A ep25/$V | grep -E "PROPORTIONAL|WARN|END|stopped|error" || true
     $PY ep25/amb25.py mix $V; done   # the micro-journey's beds, whooshes, the air's hiss and roar, crackle and "aha" chimes
