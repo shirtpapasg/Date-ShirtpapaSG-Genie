@@ -49,7 +49,17 @@ function pLab(p, dx, dy, text, col = INK, fs = 40) { const g = el("g", {}, p); e
   tx(g, {x: dx, y: dy - fs * .25, "text-anchor": "middle", "font-size": fs, "font-weight": 700, fill: col}, text); return g; }
 const pLabRun2 = (g, x, y, t, a) => { tf(g, `translate(${x} ${y})`); op(g, ramp(t, a, a + .3)); };
 // the time of a word in ONE segment (a Short that skips the segment: never, unless a fraction is wanted)
-const xW = (seg, w, f = .5) => { const c = TL.cues[seg]; if (c && c[w] !== undefined) return c[w]; const sg = xSeg(seg); return sg ? sg.t0 + (sg.t1 - sg.t0) * f : 1e9; };
+/* EP27 v2 (the Socratic rebuild): the v1 scenes' cue words now live in the buddies' lines, so a word is looked up in the segment, then
+   in the lines that took over from it (XAL), and a few renamed words point at their new home (XAW). A fraction falls on the whole span. */
+const XAL = {j1: ["j1p", "j1q", "j1b"], j3: ["j2b", "j3m"], j5: ["j4", "j4p", "j5m"], j7: ["j7b", "j7p"], j8: ["j8s", "j8p", "j8b"],
+  j10: ["j10s", "j10m", "j10ms", "j10p"], j12: ["j12b", "j12m", "j12ms"], turn: ["turnR", "pipT", "momo1"], sg1: ["wB", "wO", "wK"],
+  sg3: ["sgQ", "sgM", "momoW", "sgR", "basilW"], sg3s: ["sgQ", "sgM", "momoW", "sgR", "basilW"], in1: ["in0"], us1: ["pipU", "us2", "basilU"],
+  us1s: ["pipU", "us2", "basilU"], tb: ["tbB", "tbS", "tbM"], try: ["tryB", "tryP", "tryM"], close: ["closeB", "closeM", "closeP"]};
+const XAW = {"hook|nursery": ["hook", "grows"], "hook|breath": null, "j7|climb": ["j7", "climbs"], "turn|mosquitoes#2": ["momo1", "mosquitoes"], "j3|grow": ["j3", "surface"]};
+const xAL = seg => [seg, ...(XAL[seg] || [])];
+const xW = (seg, w, f = .5) => { const o = XAW[seg + "|" + w]; if (o === null) return 1e9; if (o && TL.cues[o[0]] && TL.cues[o[0]][o[1]] !== undefined) return TL.cues[o[0]][o[1]];
+  const L = xAL(seg); for (const i of L) { const c = TL.cues[i]; if (c && c[w] !== undefined) return c[w]; }
+  const ss = L.map(xSeg).filter(Boolean); if (!ss.length) return 1e9; const a = Math.min(...ss.map(q => q.t0)), b = Math.max(...ss.map(q => q.t1)); return a + (b - a) * f; };
 
 /* ---------- the buddies: the teacher's paintings as cut-out sprites (EP13's kit) ---------- */
 (function () { const files = [...new Set(Object.values(SPR17).map(o => o.file))]; let n = 0, r = false;

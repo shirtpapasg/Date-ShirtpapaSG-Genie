@@ -1,32 +1,36 @@
-"""ep26/voice26.py (ep24/voice24.py copied for EP26): every spoken line of EP20 -> <aud>/<id>.wav (24 kHz mono, as voice.py), plus ep24/mouth20.js (the buddies' lip-sync).
+"""ep26/voice26.py (ep25/voice25.py copied for EP27 v2, 18 Dec 2026): every spoken line of EP27 -> <aud>/<id>.wav (24 kHz mono, as voice.py),
+  plus ep26/mouth26.js (the buddies' lip-sync, merged across the episode and both Shorts).
   Heart  = voice.py's recipe exactly (Kokoro af_heart, speed .94, pitch swing x1.6, .57 s between sentences, -21.7 dB; "excited": brighter).
            "soft" (the BE THE THING journey): speed .86, .9 s between sentences, 2.5 dB quieter.
   Pip / Momo / Basil = the saved Character Voice Kit recipes (explained2/characters/sprites/voice_maker.py CHARACTERS),
            12% slower and -18 dB RMS as in the Explained episodes, resampled to 24 kHz.
   Names on the teacher's pronunciation list go through explained2/sg_pron.py.
-  EP26 FIXES (the voice step only; captions and alignment keep the real spelling; Kokoro phonemes checked 11 Dec 2026). The words below
-  are given exact phonemes through explained2/sg_pron.py's own phoneme path (its FIX table is extended IN MEMORY here; sg_pron.py is not edited):
-    "Aedes"      Kokoro's own: ˈiːdz ("EEDS")                 -> eɪˈiːdiːz ("ay-EE-deez", as sg_pron's approved "Aedes aegypti")
-    "Wolbachia"  Kokoro's own: wəlbˈeɪʃə ("wul-BAY-shuh")     -> wɑːlbˈɑːkiə ("wol-BAH-kee-uh", EP16's W UH L B AA K IY AH)
-    "NEA"        Kokoro's own: nˈiː ("nee")                   -> ˌɛnˌiːˈeɪ ("N-E-A", as letters)
-    "ERP"        Kokoro's own alone: ˈɜːp ("urp")             -> ˌiːˌɑːɹpˈiː ("E-R-P", as letters)
-    "Bzzz"       Kokoro's own: bˌiːzˌiːzˌiːzˈiː ("bee-zee-zee") -> bˈʌzzz (a buzz)
-    Kokoro's own sounds are right for: larva (lˈɑːɹvə), larvae, pupa (pjˈuːpə, "PYOO-puh"), dengue (dˈɛŋɡi, "DENG-gee"), CDC (sˌiːdˌiːsˈiː),
-    US (jˌuːˈɛs), Florida Keys (flˈɔːɹɪdə kˈiːz), Mozzie (mˈɑːzi), wriggler, stagnant. Marathon is on cards only, never said.
-  EP17/EP19 also keep the mouth of Heart's "Now you know!" (MOUTH.nyk, who "all"): the buddies say it with her at the end, then cheer.
+  EP27 FIXES (the voice step only; captions and alignment keep the real spelling), kept from v1: through sg_pron.py's phoneme path (its FIX
+  table is extended IN MEMORY; sg_pron.py is not edited): "Aedes" ("ay-EE-deez"), "Wolbachia" ("wol-BAH-kee-uh"), "NEA" and "ERP" said
+  as letters. No respellings.
+  EP17/EP19/EP20 also keep the mouth of Heart's "Now you know!" (MOUTH.nyk, who "all"): the buddies say it with her at the end, then cheer.
     /home/user/heart-tts/venv/bin/python ep26/voice26.py ep26/ep26_segments.json ep26/aud      (from workspace/sau)"""
 import sys, json, os, re, hashlib, numpy as np, soundfile as sf, parselmouth
 from parselmouth.praat import call
 HERE = os.path.dirname(os.path.abspath(__file__)); EX = os.path.join(HERE, '..', '..', 'explained2')
 sys.path.insert(0, EX); sys.path.insert(0, os.path.join(EX, 'characters', 'sprites'))
 from sg_pron import needs_fix, speak_line
+import sg_pron
 import voice_maker as vm
 D = '/home/user/heart-tts'; SR = 24000; FPS = 30
 k = vm.load(D + '/kokoro.onnx', D + '/voices.bin')
 spec = json.load(open(sys.argv[1])); out = sys.argv[2]; os.makedirs(out + '/sent', exist_ok=True)
-RESPELL = {}   # EP26: phonemes instead (below)
-import sg_pron
-sg_pron.FIX.update({'Aedes': {'ph': 'eɪˈiːdiːz'}, 'Wolbachia': {'ph': 'wɑːlbˈɑːkiə'}, 'NEA': {'ph': 'ˌɛnˌiːˈeɪ', 'case': True}, 'ERP': {'ph': 'ˌiːˌɑːɹpˈiː', 'case': True}, 'Bzzz': {'ph': 'bˈʌzzz'}})   # EP26, in memory only
+RESPELL = {}   # EP27: none
+PHON = []; NAMES = ()   # EP27: no whole-line phoneme swaps; single words go through sg_pron's own phoneme path (FIX, extended in memory only)
+sg_pron.FIX.update({'Aedes': {'ph': 'eɪˈiːdiːz'}, 'Wolbachia': {'ph': 'wɑːlbˈɑːkiə'}, 'NEA': {'ph': 'ˌɛnˌiːˈeɪ', 'case': True}, 'ERP': {'ph': 'ˌiːˌɑːɹpˈiː', 'case': True}})   # EP27 (v1's), in memory only
+from kokoro_onnx.tokenizer import Tokenizer
+TOK = Tokenizer()
+def phon_line(p, speed):
+    ph = TOK.phonemize(p, lang='en-us'); n = 0
+    for a, b in PHON:
+        if a in ph: ph = ph.replace(a, b); n += 1
+    assert n == sum(nm in p for nm in NAMES), ('a name was not swapped', p, ph)
+    return k.create(ph, voice='af_heart', speed=speed, is_phonemes=True)
 def say(t):
     for a, b in RESPELL.items(): t = t.replace(a, b)
     return t
@@ -38,7 +42,7 @@ def heart(s):
     for i, p in enumerate(sents(s['text'])):
         f = f"{out}/sent/{s['id']}_{i:02d}_{'s' if soft else 'x' if ex else 'n'}_{hashlib.md5(p.encode()).hexdigest()[:8]}.wav"   # keyed by the sentence's words
         if not os.path.exists(f):
-            a, sr = speak_line(k, p, voice='af_heart', speed=speed) if needs_fix(p) else k.create(p, voice='af_heart', speed=speed, lang='en-us')
+            a, sr = phon_line(p, speed) if any(nm in p for nm in NAMES) else speak_line(k, p, voice='af_heart', speed=speed) if needs_fix(p) else k.create(p, voice='af_heart', speed=speed, lang='en-us')
             x = a.astype(np.float64); snd = parselmouth.Sound(x, SR); m = call(snd, 'To Manipulation', 0.01, 120, 500); pt = call(m, 'Extract pitch tier')
             med = call(snd.to_pitch(time_step=0.01, pitch_floor=120, pitch_ceiling=500), 'Get quantile', 0, 0, 0.5, 'Hertz')
             call(pt, 'Formula', f'{med * shift} * 2 ^ ({swing} * log2(self / {med}))'); call([pt, m], 'Replace pitch tier')
@@ -65,7 +69,7 @@ def mouth(x):
     for i in range(1, n):
         if o[i] != o[i - 1] and i >= 2 and o[i - 1] != o[i - 2]: o[i] = o[i - 1]
     return [int(v) for v in o]
-class _KB:   # the buddies' lines go through the same phoneme fixes
+class _KB:   # 17 Dec 2026 (v2, as ep22/voice22.py): the buddies' lines go through the same phoneme fixes
     def get_voice_style(self, v): return k.get_voice_style(v)
     def create(self, s, **kw):
         if needs_fix(s): return k.create(sg_pron.to_phonemes(s, kw.get('lang', 'en-us')), is_phonemes=True, **kw)
@@ -80,7 +84,10 @@ for s in spec['segments']:
         x = heart(s) if who == 'heart' else buddy(who, s['text'])
         sf.write(f, x.astype(np.float32), SR, subtype='PCM_16'); open(meta, 'w').write(key)
     if who != 'heart': MOUTH[s['id']] = {'who': who, 'm': mouth(x)}
-    if s['id'] == 'nyk': MOUTH['nyk'] = {'who': 'all', 'm': mouth(x)}     # EP17-EP24: the buddies join in on "Now you know!"
+    if s['id'] == 'nyk': MOUTH['nyk'] = {'who': 'all', 'm': mouth(x)}     # EP17/EP19/EP20/EP27: the buddies join in on "Now you know!"
     print(s['id'], who, round(len(x) / SR, 2), flush=True)
-if os.path.basename(out.rstrip('/')) == 'aud':     # the episode's lip-sync (the Shorts reuse the same line ids)
-    open(os.path.join(HERE, 'mouth26.js'), 'w').write('window.MOUTH = ' + json.dumps(MOUTH, separators=(',', ':')) + ';\n')
+# one lip-sync file for the episode and both Shorts, merged by line id (the episode's own lines win; ep26/build.sh starts it afresh)
+MF = os.path.join(HERE, 'mouth26.js'); OLD = {}
+if os.path.exists(MF): src = open(MF).read(); OLD = json.loads(src[src.index('=') + 1: src.rindex(';')])
+if os.path.basename(out.rstrip('/')) != 'aud': MOUTH = {k: v for k, v in MOUTH.items() if k not in OLD or k == 'nyk' and False}
+OLD.update(MOUTH); open(MF, 'w').write('window.MOUTH = ' + json.dumps(OLD, separators=(',', ':')) + ';\n')

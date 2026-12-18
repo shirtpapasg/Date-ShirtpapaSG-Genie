@@ -1,20 +1,20 @@
-"""ep26/thumb26.py (made from ep26/thumb26.py): EP26's three thumbnails, each from a strong frame of that video's own page (header, captions and
+"""ep26/thumb26.py: EP27's three thumbnails (folder ep26; v2, 18 Dec 2026: the v2 pages (mw26.js, v2.js) and honest banners), each from a strong frame of that video's own page (header, captions and
 key words removed). Episode (script section 5, option A): the povClose frame at about 60%: the small female mosquito
 on a trail of blue carbon-dioxide swirls towards a huge arm glowing soft orange, Basil's surprised face cut in at the side; the title "HOW DOES IT"
-(white) "FIND YOU?!" (yellow) and the hook "Even in the dark!" with a yellow border. 1920x1080 -> 1280x720 JPG. Shorts (as EP20): the scene alone, the pill, a two-tone title and
+(white) "FIND YOU?!" (yellow) and the hook "Be a mosquito!" (the episode's own title; v2 says the Aedes bites mostly by day) with a yellow border. 1920x1080 -> 1280x720 JPG. Shorts (as EP20): the scene alone, the pill, a two-tone title and
 one hook line. 1080x1920 -> 720x1280 JPG. Big files live in /dev/shm/ep26/thumbs.
     python3 ep26/thumb26.py              (from workspace/sau) -> ep26/thumb_ep26.jpg, ep26/thumb_short1.jpg, ep26/thumb_short2.jpg
     python3 ep26/thumb26.py ep26         only the named thumbnail(s)
     python3 ep26/thumb26.py probe NAME t1 t2 ...   stills of NAME's clean page into /dev/shm/ep26/thumbs"""
 import json, os, subprocess, glob, sys
 H = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(H); E = 'ep26'; T = '/dev/shm/ep26/thumbs'; os.makedirs(T, exist_ok=True)
-env = dict(os.environ, NODE_PATH=subprocess.run(['npm', 'root', '-g'], capture_output=True, text=True).stdout.strip(), TMPDIR='/dev/shm/ep26/tmp')
-os.makedirs('/dev/shm/ep26/tmp', exist_ok=True)
-LIBS = f'common.js,geo_map.js,{E}/geo26.js,{E}/kid26.js,{E}/spr26.js,{E}/mouth26.js,{E}/lib26.js,buddy_motion.js,{E}/kit26.js,kit_fixes.js,{E}/scenes.js,{E}/scenes2.js,{E}/pov.js,{E}/thumb_hide26.js'
+env = dict(os.environ, NODE_PATH=subprocess.run(['npm', 'root', '-g'], capture_output=True, text=True).stdout.strip(), TMPDIR='/dev/shm/ep26/tmp_thumb')   # not the render's tmp (render26.sh removes that)
+os.makedirs('/dev/shm/ep26/tmp_thumb', exist_ok=True)
+LIBS = f'common.js,geo_map.js,{E}/geo26.js,{E}/kid26.js,{E}/spr26.js,{E}/mouth26.js,{E}/lib26.js,buddy_motion.js,{E}/kit26.js,kit_fixes.js,{E}/scenes.js,{E}/scenes2.js,{E}/pov.js,{E}/mw26.js,{E}/v2.js,{E}/thumb_hide26.js'
 T_CLOSE = next(s for s in json.load(open('ep26/ep26_tl.json'))['scenes'] if s['scene'] == 'povClose'); T_CLOSE = T_CLOSE['t0'] + .6 * (T_CLOSE['t1'] - T_CLOSE['t0'])
 C = {'ep26': dict(at=round(T_CLOSE, 2), W=1920, Hh=1080, tf='translate(-210 -70) scale(1.12)'),
      'short1': dict(at=23.0, tf='translate(540 1120) scale(1.12) translate(-540 -1080)', W=1080, Hh=1920, white=['HOW DOES A', 'MOSQUITO'], yellow='FIND YOU?!', size=[112, 112, 120], banner='Be the mosquito!', bs=80),
-     'short2': dict(at=8.6, tf='translate(610 1130) scale(1.2) translate(-540 -1080)', W=1080, Hh=1920, white=['MORE', 'MOSQUITOES'], yellow='TO STOP DENGUE?!', size=[120, 120, 96], banner="Males don't bite!", bs=80)}
+     'short2': dict(at=8.6, tf='translate(610 1130) scale(1.2) translate(-540 -1080)', W=1080, Hh=1920, white=['MORE', 'MOSQUITOES'], yellow='TO FIGHT DENGUE?!', size=[120, 120, 96], banner="Males don't bite!", bs=80)}
 fonts = os.path.relpath(f'{H}/fonts/node_modules/@fontsource/fredoka/files', T)
 HEAD = '''<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{{font-family:Fredoka;font-weight:700;src:url({f}/fredoka-latin-700-normal.woff2)}}
@@ -53,7 +53,7 @@ for name, c in C.items():
                 '<text x="330" y="101" text-anchor="middle" font-size="50" font-weight="700" fill="#fff">TheOneApp <tspan fill="#ffd60a">Explored</tspan></text>'
                 '<text x="1230" y="160" text-anchor="middle" font-size="132" font-weight="700" class="out" stroke-width="28" fill="#fff">HOW DOES IT</text>'
                 '<text x="1230" y="305" text-anchor="middle" font-size="132" font-weight="700" class="out" stroke-width="28" fill="#ffd60a">FIND YOU?!</text>'
-                + banner(640, 1030, 'Even in the dark!', 112, 5))
+                + banner(640, 1030, 'Be a mosquito!', 112, 5))
         W, Hh, out, sc = 1920, 1080, f'{E}/thumb_ep26.jpg', 'scale=1280:720'
     else:
         lines = c['white'] + [c['yellow']]; y = 170; ttl = ''

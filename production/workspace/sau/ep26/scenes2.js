@@ -53,9 +53,9 @@ S.worldUS = (() => { const s = scene("worldUS", "#48cae4", "#90e0ef"), st = xWho
     eCam(s.camA, t, [[t0, 810, 480, 1], [tk - .3, 810, 480, 1], [tA2, M.marathon[0] - 40, M.marathon[1] - 100, 2.4]]); popAt(s.lbl, 700, 300, t, t0 + .1); popAt(s.lFl, M.marathon[0] + 120, M.marathon[1] - 80, t, tk - .2);
     const tj = full ? a("june", .2) : t0 + .2; eCam(s.camA2, t, full ? [[Math.min(tA2, tj), 810, 480, 1], [tj + 3, F.marathon[0], F.marathon[1] - 120, 1.3]] : [[t0, 810, 480, 1], [t0 + 2.5, F.marathon[0] - 60, F.marathon[1] - 140, 1.25], [SC.worldUS.t1, F.marathon[0] - 120, F.marathon[1] - 160, 1.55]]);
     g19PinRun(s.pin, F.marathon[0], F.marathon[1], t, full ? tA2 + .2 : tj + .3, .9); popAt(s.lM, F.marathon[0], F.marathon[1] - 150, t, full ? tA2 + .4 : tj + .5, SHORT ? 1.5 : 1.3);
-    const tr = a("released", .5) - .3, BY = SHORT ? F.marathon[1] + 150 : F.marathon[1] - 60; tf(s.box, `translate(${F.marathon[0] - 300} ${BY}) scale(.5)`); op(s.box, ramp(t, tr - .4, tr - .2)); s.box.open(ease(ramp(t, tr, tr + .4)));
-    s.ms.forEach((m, i) => { const u = t - tr - i * .1, k = clamp(u / 1.2); cMozRun(m, F.marathon[0] - 300 + Math.cos(m.a + u) * m.r * k, BY - 100 - 80 * k + Math.sin(m.a + u * 1.4) * m.r * .5 * k, .09, t); op(m, u > 0 ? 1 : 0); });
-    if (SHORT) popAt(s.card, 810, 900, t, tj + .1); else pCard(s.card, t, tj + .1, tC, 740);
+    const tr = a("released", .5) - .3, BY = SHORT ? F.marathon[1] + 150 : F.marathon[1] - 60, BXO = SHORT ? 300 : 440; tf(s.box, `translate(${F.marathon[0] - BXO} ${BY}) scale(.5)`); op(s.box, ramp(t, tr - .4, tr - .2)); s.box.open(ease(ramp(t, tr, tr + .4)));
+    s.ms.forEach((m, i) => { const u = t - tr - i * .1, k = clamp(u / 1.2), X = v => F.marathon[0] - BXO + Math.cos(m.a + v) * m.r * clamp(v / 1.2), x = X(u); cMozRun(m, x, BY - 100 - 80 * k + Math.sin(m.a + u * 1.4) * m.r * .5 * k, .09, t, {flip: X(u + .04) < x}); op(m, u > 0 ? 1 : 0); });
+    if (SHORT) popAt(s.card, 810, 900, t, tj + .1); else { tf(s.card, `translate(700 760) scale(${.86 * Math.max(0, pop(t, tj + .1))})`); op(s.card, on(t, tj + .1, tC, .3)); } /* v2: clear of the buddies */
     // C: the backyard
     eCam(s.camC, t, [[tC, 810, 480, 1], [tC + 8, 860, 500, 1.1]]); const te = a("empty", .55) - .2, tt = a("turn", .65) - .1, tcv = a("cover", .7), tth = a("throw", .8);
     const ko = ease(ramp(t, tt, tt + .8)); tf(s.bkt, `translate(380 ${800 - 110 * Math.sin(Math.PI * ko)}) rotate(${180 * ko} 0 -110)`); op(s.bkt.w, 1 - ramp(t, tt + .2, tt + .5));
@@ -86,9 +86,9 @@ S.recap = (() => { const s = scene("recap", "#caffbf", "#9bf6ff"), st = xWhole(s
     s.loop.ar.forEach((q, i) => op(q, ramp(t, a(W[(i + 1) % 4], .6 + i * .08) - .1, a(W[(i + 1) % 4], .6 + i * .08) + .2) * (i === 3 ? ramp(t, a("adult", .7) + .4, a("adult", .7) + .7) : 1)));
     eCam(s.camC, t, [[T2, 810, 480, 1], [t1, 850, 470, 1.08]]); popAt(s.cC, 810, 70, t, T2 + .1);
     const tf0 = a("fewer", .7) - .1, kd = ramp(t, tf0 + .3, a("smaller", .95) + .3), n = Math.round(24 - 15 * kd);
-    s.mz.forEach((m, i) => { cMozRun(m, m.x + 30 * Math.sin(t + m.o), m.y + 20 * Math.sin(t * 1.3 + m.o), .1, t, {flip: i % 2}); op(m, i < n ? ramp(t, T2 + .2 + i * .03, T2 + .4 + i * .03) : 0); });
+    s.mz.forEach((m, i) => { cMozRun(m, m.x + 30 * Math.sin(t + m.o), m.y + 20 * Math.sin(t * 1.3 + m.o), .1, t, {flip: Math.cos(t + m.o) < 0}); op(m, i < n ? ramp(t, T2 + .2 + i * .03, T2 + .4 + i * .03) : 0); });
     popAt(s.eggs, 1130, 330, t, tf0 - .3); popAt(s.xE, 1130, 410, t, tf0); popAt(s.lE, 1130, 500, t, tf0 + .1);
-    popAt(s.cnt, 1130, 690, t, a("population", .8) - .4, .95); s.num.textContent = String(n); popAt(s.lS, 1130, 850, t, a("smaller", .95) - .2); };
+    popAt(s.cnt, SHORT ? 1130 : 1020, 690, t, a("population", .8) - .4, .95); s.num.textContent = String(n); popAt(s.lS, SHORT ? 1130 : 1020, 850, t, a("smaller", .95) - .2); /* v2: off Basil's head */ };
   return s; })();
 
 /* ======================================================================================================================
@@ -108,7 +108,7 @@ S.try = (() => { const s = scene("try", "#fdf0d5", "#f6d7a7"), st = xWhole(s);
   s.adC = cAdult(s.camC, 600); s.kidC = xKidN(s.camC); s.ok = povCard17(s.C, "WITH A GROWN-UP · EVERY WEEK");
   s.run = t => { const a = (w, f) => xW("try", w, f), t0 = SC.try.t0, t1 = SC.try.t1, tB = a("tip", .3) - .3, tC = a("leave", .75) - .15;
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, t >= tC);
-    eCam(s.camA, t, [[t0, 810, 480, 1], [tB, 900, 560, 1.15]]); tf(s.kid, "translate(620 800) scale(.85)"); xBodyLife(s.kid, t); s.ad.go(lerp(1120, 880, ease(ramp(t, t0, t0 + 1.8))), 800, {dir: -1}); popAt(s.cA, 760, 80, t, t0 - .3);
+    eCam(s.camA, t, [[t0, 810, 480, 1], [tB, 830, 560, 1.04]]); /* v2: a gentle push-in, so the cards above stay off the faces */ tf(s.kid, "translate(620 800) scale(.85)"); xBodyLife(s.kid, t); s.ad.go(lerp(1120, 880, ease(ramp(t, t0, t0 + 1.8))), 800, {dir: -1}); popAt(s.cA, 760, 80, t, t0 - .3);
     tf(s.mag, `translate(${1100 + 60 * Math.sin(t * 1.5)} ${620}) scale(${Math.max(0, pop(t, a("hunt", .5) - .2))})`); if (t > t0 + 1.8) tf(s.ad.arm, `translate(0 -210) rotate(${-60 + 10 * Math.sin(t * 2.2)})`);
     // B: the hunt at floor level
     eCam(s.camB, t, [[tB, 810, 480, 1], [tC, 760, 500, 1.08]]); tf(s.trap, "translate(560 900)"); const tp = a("pails", .5) - .2, tv = a("vases", .6) - .2, tsc = a("scrub", .7) - .2;
@@ -151,7 +151,7 @@ S.close = (() => { const s = scene("close", "#3a0ca3", "#7209b7"), st = xWhole(s
   s.run = t => { const a = (w, f) => xW("close", w, f), t0 = SC.close.t0, tB = a("from", .75) - .15;
     xVis(s.A, t < tB); xVis(s.B, t >= tB);
     eCam(s.camA, t, [[t0, 700, 500, 1], [tB, 690, 510, 1.06]]); popAt(s.rem, 640, 200, t, t0 - .45);
-    s.rows.forEach((g, i) => popAt(g, 110, 330 + i * 190, t, i ? a(g.w, .3 + i * .25) - .1 : t0 - .4));
+    s.rows.forEach((g, i) => popAt(g, 110, 330 + i * 190, t, a(g.w, .3 + i * .25) - .1)); /* v2: each row comes in on the buddy's answer, not before */
     op(s.cor.pot.water, 0); tf(s.kid, "translate(820 800) scale(.9)"); xBodyLife(s.kid, t); tf(s.kid.armN, "translate(10 -300) rotate(-70)");
     const r = 35 * ease(ramp(t, tB + .6, tB + 1.2)), rr = r * Math.PI / 180; tf(s.pl, `translate(936 569) rotate(${r}) translate(160 0) scale(.8)`); op(s.pl.w, 1 - ramp(t, tB + 1.1, tB + 2.3));
     s.str.set(936 + 320 * Math.cos(rr), 569 + 320 * Math.sin(rr), 1200, 950, t, on(t, tB + 1.1, tB + 2.4, .15));
@@ -161,9 +161,9 @@ S.close = (() => { const s = scene("close", "#3a0ca3", "#7209b7"), st = xWhole(s
 /* Shorts: "Watch the full episode": soft rays, a small Aedes (you) on its trail of breath, the buddies, the episode card */
 S.watchS = (() => { const s = scene("watchS", "#240046", "#7b2cbf"), st = xWhole(s);
   eBg(st, "#240046", "#7b2cbf"); s.rays = el("g", {opacity: .14}, st); for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8; el("path", {d: `M0 0 L${1900 * Math.cos(a)} ${1900 * Math.sin(a)} L${1900 * Math.cos(a + .14)} ${1900 * Math.sin(a + .14)} Z`, fill: "#fff"}, s.rays); }
-  s.sw = eSwirl(st, "#4cc9f0", 1.4); s.mz = cMoz(st, {female: true}); s.bd = ["pip", "momo", "basil"].map(w => xBud(st, w)); s.c = chip(st, "▶ TheOneApp, Explored · EP 26", "#f72585", {fs: 52});
+  s.sw = eSwirl(st, "#4cc9f0", 1.4); s.mz = cMoz(st, {female: true}); s.bd = ["pip", "momo", "basil"].map(w => xBud(st, w)); s.c = chip(st, "▶ TheOneApp, Explored · EP 27", "#f72585", {fs: 52});
   s.run = t => { const t0 = SC.watchS.t0; tf(s.rays, `translate(810 330) rotate(${t * 8})`); tf(s.sw, "translate(420 360) scale(1.4)"); s.sw.run(t, 1);
-    cMozRun(s.mz, 1100 + 30 * Math.sin(t * 1.4), 330, .6 * Math.max(0, pop(t, t0 - .1)), t, {flip: true});
+    cMozRun(s.mz, 1100 - 18 * Math.max(0, t - t0), 330 + 14 * Math.sin(t * 2.1), .6 * Math.max(0, pop(t, t0 - .1)), t, {flip: true}); /* v2: drifts left along the breath, the way she faces */
     s.bd.forEach((b, i) => xShow(b, 470 + i * 340, 900, 330, ["thinking", "cheer", "surprised"][i], t, {flip: i === 2})); popAt(s.c, 810, 990, t, t0 + .2); };
   return s; })();
 

@@ -5,7 +5,7 @@
    Rule 3: no bite, no blood, no sick people, no spray; the mosquito is small and friendly. House rules: cut on Heart's words (never inside a
    buddy's line); no still picture over 10 s. */
 
-const xHas = (seg, w) => !!(TL.cues[seg] && TL.cues[seg][w] !== undefined);
+const xHas = (seg, w) => { const o = XAW[seg + "|" + w]; if (o === null) return false; if (o && TL.cues[o[0]] && TL.cues[o[0]][o[1]] !== undefined) return true; return xAL(seg).some(i => !!(TL.cues[i] && TL.cues[i][w] !== undefined)); };   // EP27 v2: alias-aware
 const eBg = (p, c1, c2) => xBg(p, xGrad([[0, c1], [1, c2]]));
 const eTint = (p, c1, c2) => { const r = el("rect", {x: -1300, y: -1000, width: 4400, height: 3000, opacity: 0, fill: xGrad([[0, c1], [1, c2]])}); p.insertBefore(r, p.childNodes[1] || null); return r; };
 const eQ = (p, fs = 220, col = "#ffd60a") => xT(p, 0, fs * .36, "?", fs, col);
@@ -49,7 +49,7 @@ S.coldOpen = (() => { const s = scene("coldOpen", "#f3ead2", "#e2d8bd"), st = xW
   s.A = nG(st); s.camA = nG(s.A); s.cor = cCorr(s.camA); s.kid = cKidCan(s.camA); s.str = cStream(s.camA); s.drips = [0, 1, 2].map(() => el("circle", {r: 8, fill: WAT, stroke: WAT2, "stroke-width": 3}, s.camA));
   s.mz = cMoz(s.camA, {female: true}); s.cardA = povCard17(st, "📍 AN HDB CORRIDOR, SINGAPORE");
   s.B = nG(st); eBg(s.B, "#e0fbfc", "#bde0fe"); s.cut = q9PlateCut(s.B); s.lv = [[-470, -105], [380, -105], [470, -105]].map(([x, y], i) => { const L = q9Larva(s.cut.wat, .6); tf(L, `translate(${x} ${y})`); L.ph = i; return L; });
-  s.pu = q9Pupa(s.cut.wat, .55); tf(s.pu, "translate(-360 -100)"); s.lB = g19Label(s.B, "a mosquito nursery!", "#2a9d8f", 56); s.mzB = cMoz(s.B, {female: true});
+  s.pu = q9Pupa(s.cut.wat, .42); tf(s.pu, "translate(-360 -104) scale(.42)"); /* v2: small enough to hang from the surface inside the shallow plate (tf replaces the scale, so it is set again here) */ s.lB = g19Label(s.B, "a mosquito nursery!", "#2a9d8f", 56); s.mzB = cMoz(s.B, {female: true});
   s.C = nG(st); s.camC = nG(s.C); eBg(s.camC, "#ffe8c2", "#f3ead2"); s.kC = xKidN(s.camC); s.sw = eSwirl(s.camC); s.mzC = cMoz(s.camC, {female: true}); s.lC = g19Label(s.C, "your breath", "#0077b6", 50);
   s.qC = eQ(s.C, 260);
   s.cuB = xCU(st, "basil", "#2ec4b6", "#cbf3f0", d => { s.nt = nG(d); el("rect", xA({x: -260, y: -170, width: 520, height: 340, rx: 36, fill: "#1d3557", "stroke-width": 8}), s.nt); emo(s.nt, -120, 0, 150, "🌙");
@@ -101,7 +101,7 @@ S.answer = (() => { const s = scene("answer", "#58b4ee", "#dff4ff"), st = xWhole
     // A
     const td = a("daytime", .3); tf(s.night, `translate(810 ${lerp(430, 140, ease(ramp(t, a("aedes", .1) - .3, a("aedes", .1) + .2)))}) scale(${lerp(1.3, .8, ease(ramp(t, a("aedes", .1) - .3, a("aedes", .1) + .2)))})`);
     op(s.night, ramp(t, t0 - .1, t0 + .1));
-    eCam(s.camA, t, [[t0, 810, 480, 1], [a("aedes", .1), 810, 480, 1], [tB, 1000, 520, 1.2]]); cMozRun(s.mzA, 1200 + 90 * Math.sin(t * .9), 520 + 40 * Math.sin(t * 1.3), .3, t, {flip: true}); op(s.mzA, ramp(t, a("aedes", .1), a("aedes", .1) + .3));
+    eCam(s.camA, t, [[t0, 810, 480, 1], [a("aedes", .1), 810, 480, 1], [tB, 1000, 520, 1.2]]); cMozRun(s.mzA, 1200 + 90 * Math.sin(t * .9), 520 + 40 * Math.sin(t * 1.3), .3, t, {flip: Math.cos(t * .9) < 0}); op(s.mzA, ramp(t, a("aedes", .1), a("aedes", .1) + .3));
     tf(s.sun, `translate(1480 230) scale(${Math.max(0, pop(t, td - .2))}) rotate(${t * 6})`); popAt(s.day, 810, 380, t, td); op(s.day, ramp(t, td - .05, td + .1) * (1 - ramp(t, tB - .5, tB - .2)));
     popAt(s.den, 810, 740, t, a("dengue", .3));
     // B
@@ -186,7 +186,7 @@ S.wipeout = (() => { const s = scene("wipeout", "#ffd6a5", "#fdffb6"), st = xWho
   s.acts = ["Break up hardened soil", "Lift and empty flowerpot plates", "Overturn pails", "Change the water in vases", "Keep roof gutters clear"].map(n => chip(st, n, "#d62828", {fs: 50}));
   s.run = t => { const a = (w, f) => xW("sg1", w, f), t0 = SC.wipeout.t0, W = ["break", "lift", "overturn", "change", "keep"], T = W.map((w, i) => a(w, .3 + i * .15) - .55), END = SC.wipeout.t1;
     xVis(s.T, t < T[0]); s.P.forEach((p, i) => xVis(p, xIn(t, T[i], i < 4 ? T[i + 1] : 1e9)));
-    eCam(s.camT, t, [[t0, 810, 480, 1], [T[0], 810, 560, 1.15]]); s.walk.forEach((q, i) => q.go((i === 1 ? 1500 : 120 + i * 260) + q.d * 70 * (t - t0), 830 + i * 10, {dir: q.d})); popAt(s.title, 810, 230, t, a("mozzie", .4) - .2); popAt(s.week, 810, 870, t, a("week", .5) - .1);
+    eCam(s.camT, t, [[t0, 810, 480, 1], [T[0], 810, 560, 1.15]]); s.walk.forEach((q, i) => q.go((i === 1 ? 1500 : 120 + i * 260) + q.d * 70 * (t - t0), 830 + i * 10, {dir: q.d})); popAt(s.title, SHORT ? 810 : 660, 230, t, a("mozzie", .4) - .2, SHORT ? 1 : .8); popAt(s.week, 810, 870, t, a("week", .5) - .1);
     tf(s.tiles, `translate(810 100) scale(${Math.max(0, pop(t, T[0] - .2)) * .85})`); const cur = T.filter(x => t >= x).length - 1;
     s.L.forEach((g, i) => { set(g.bg, "fill", i === cur ? "#ffd60a" : i < cur ? "#d8f3dc" : "#fff"); tf(g, `translate(${(i - 2) * 150} 0) scale(${i === cur ? 1.18 : 1})`); });
     s.acts.forEach((c, i) => { popAt(c, 810, 220, t, T[i]); if (i !== cur) op(c, 0); });
@@ -202,10 +202,10 @@ S.wipeout = (() => { const s = scene("wipeout", "#ffd6a5", "#fdffb6"), st = xWho
     // C: the old water goes, fresh water in
     u = t - T[3]; tf(s.vase, "translate(760 820) scale(1.3)"); const kd = ramp(u, .3, 1), kf = ramp(u, 1.4, 2.4); tf(s.vase.w, `translate(0 ${120 * kd - 120 * kf})`); set(s.vase.w, "fill", u > 1.2 ? "#a2e4ff" : WAT);
     { const yj = lerp(420, 330, ramp(u, 1, 1.3)), aj = -(36 * ease(ramp(u, 1.05, 1.4)) + 22 * ramp(u, 1.4, 2.4)) * (1 - ramp(u, 2.45, 2.8)), [sx, sy] = cRot(-110, -120, aj), [ex, ey] = cRot(-50, -30, aj);
-      tf(s.jug, `translate(1120 ${yj}) rotate(${aj})`); op(s.jug, ramp(u, .9, 1.1)); s.strC.pour(1120 + sx, yj + sy, 782, 575, t, on(u, 1.4, 2.4, .15), Math.atan2(ey, Math.abs(ex)) * 180 / Math.PI); } popAt(s.eod, 1150, 720, t, T[3] + .5);
+      tf(s.jug, `translate(1120 ${yj}) rotate(${aj})`); op(s.jug, ramp(u, .9, 1.1)); s.strC.pour(1120 + sx, yj + sy, 782, 575, t, on(u, 1.4, 2.4, .15), Math.atan2(ey, Math.abs(ex)) * 180 / Math.PI); } popAt(s.eod, SHORT ? 1150 : 1300, SHORT ? 720 : 470, t, T[3] + .5); /* v2: off Basil's head */
     // K: a grown-up on a ladder clears the gutter
     u = t - T[4]; tf(s.gut, "translate(810 160)"); tf(s.lad, "translate(1050 900)"); tf(s.gu, `translate(1060 ${lerp(900, 650, ease(ramp(u, 0, .8)))})`); s.gu.walk(u < .8 ? u * 10 : 0);
-    tf(s.gu.arm, `translate(0 -210) rotate(${-150 + 20 * Math.sin(u * 6) * ramp(u, .8, 1)})`); op(s.gut.leaves, 1 - ramp(u, 1, 2.4)); popAt(s.land, 400, 820, t, T[4] + .3);
+    tf(s.gu.arm, `translate(0 -210) rotate(${-122 + 12 * Math.sin(u * 6) * ramp(u, .8, 1)})`); /* v2: the hand reaches the gutter beside the head, not hidden behind it */ op(s.gut.leaves, 1 - ramp(u, 1, 2.4)); popAt(s.land, 400, 820, t, T[4] + .3);
     eCam(s.P[4], t, [[T[4], 810, 480, 1], [T[4] + 4, 900, 420, 1.1]]); };
   return s; })();
 
@@ -216,7 +216,7 @@ S.wipeout = (() => { const s = scene("wipeout", "#ffd6a5", "#fdffb6"), st = xWho
    under them -> a row of HDB blocks, just over half lit: "53% OF HOMES · OCT 2026 (NEA)" -> "MORE THAN 70% LOWER DENGUE RISK IN RELEASE
    AREAS". Chip "Explored EP09 ▶". */
 S.wolbachia = (() => { const s = scene("wolbachia", "#58b4ee", "#dff4ff"), st = xWhole(s);
-  s.A = nG(st); s.camA = nG(s.A); s.est = q9Estate(s.camA, {num: " ", col: "#2a9d8f"}); s.box = cRelease(s.camA); s.males = []; seed = 3;
+  s.A = nG(st); s.camA = nG(s.A); s.est = q9Estate(s.camA, {num: " ", col: "#2a9d8f"}); if (SHORT) el("rect", {x: -2000, y: 1030, width: 6000, height: 3000, fill: "#8fce7e"}, s.camA);   /* a Short: the grass reaches the bottom */ s.box = cRelease(s.camA); s.males = []; seed = 3;
   for (let i = 0; i < 14; i++) { const m = cMoz(s.camA, {}); m.a = rnd() * 6.28; m.r = 80 + rnd() * 260; m.v = .5 + rnd(); s.males.push(m); }
   s.trick = chip(s.A, "Singapore's second trick", "#2a9d8f", {fs: 52}); s.ep9 = chip(st, "Explored EP09 ▶", "#f72585", {fs: 36});
   s.ins = nG(s.A); el("circle", xA({r: 260, fill: "#fff", "stroke-width": 9}), s.ins); s.bigM = q9Moz(s.ins, {}); tf(s.bigM, "translate(-10 -20) scale(.95)"); op(s.bigM.wol, 1);
@@ -224,28 +224,29 @@ S.wolbachia = (() => { const s = scene("wolbachia", "#58b4ee", "#dff4ff"), st = 
   s.B = nG(st); eBg(s.B, "#e9f5db", "#cfe1b9"); s.mB = q9Moz(s.B, {}); s.fB = q9Moz(s.B, {female: true}); s.heart = emo(s.B, 0, 0, 80, "💞");
   s.eggs = nG(s.B); for (let i = 0; i < 7; i++) { const e = q9Egg(s.eggs, 3); tf(e, `translate(${(i - 3) * 130} 0) rotate(${(i % 2 ? 1 : -1) * 8})`); }
   s.xE = xCross(s.B, 40); s.lE = g19Label(s.B, "the eggs don't hatch", "#d62828", 52); s.lM = g19Label(s.B, "male with Wolbachia", INK, 38); s.lF = g19Label(s.B, "wild female", INK, 38);
-  s.C = nG(st); s.camC = nG(s.C); eBg(s.camC, "#7fb6e0", "#dff4ff"); el("rect", {x: -700, y: 760, width: 3300, height: 600, fill: "#8fce7e"}, s.camC);
+  s.C = nG(st); s.camC = nG(s.C); eBg(s.camC, "#7fb6e0", "#dff4ff"); el("rect", {x: -700, y: 760, width: 3300, height: SHORT ? 3000 : 600, fill: "#8fce7e"}, s.camC);
   s.blk = []; for (let i = 0; i < 15; i++) { const b = nG(s.camC, {transform: `translate(${-60 + (i % 15) * 128} 760)`}); el("rect", xA({x: -52, y: -360 + (i % 3) * 40, width: 104, height: 360 - (i % 3) * 40, fill: "#fbf4e2", "stroke-width": 5}), b);
     b.w = []; for (let r = 0; r < 7 - (i % 3); r++) for (let c = 0; c < 2; c++) b.w.push(el("rect", {x: -36 + c * 40, y: -330 + (i % 3) * 40 + r * 44, width: 30, height: 24, fill: "#adb5bd", stroke: INK, "stroke-width": 2}, b)); s.blk.push(b); }
   s.pc = eNote(s.C, ["53% OF HOMES · OCT 2026", "more than 840,000 households · NEA"], "#2a9d8f", 66); s.r70 = eNote(s.C, ["MORE THAN 70% LOWER DENGUE RISK", "in release areas · NEA, NEJM 2026"], "#e85d04", 60);
-  s.D = nG(st); s.camD = nG(s.D); eBg(s.camD, "#ffe1a8", "#ffb37a"); el("rect", {x: -700, y: 820, width: 3300, height: 600, fill: "#8fce7e"}, s.camD);
+  s.D = nG(st); s.camD = nG(s.D); eBg(s.camD, "#ffe1a8", "#ffb37a"); el("rect", {x: -700, y: 820, width: 3300, height: SHORT ? 3000 : 600, fill: "#8fce7e"}, s.camD);
   s.blkD = q9Block(s.camD, {fl: 8, un: 5, num: "412"}); tf(s.blkD, "translate(430 820) scale(.7)"); s.big = nG(s.camD);
   el("path", xA({d: "M-70 -220 H70 V40 H150 L0 220 L-150 40 H-70 Z", fill: "#06d6a0", "stroke-width": 9}), s.big); s.pct = xT(s.camD, 0, 0, "70%", 230, "#e85d04"); s.D.appendChild(s.r70);
   s.cuB = xCU(st, "basil", "#ffadad", "#ffd6a5", d => { s.sw = nG(d, {transform: "translate(1230 400)"}); seed = 8; s.swm = []; for (let i = 0; i < 9; i++) { const m = cMoz(s.sw, {}); m.a = rnd() * 6.28; m.r = 60 + rnd() * 200; s.swm.push(m); } s.qx = xT(s.sw, 0, 330, "?!", 200, "#d62828"); });
   s.run = t => { const a = (w, f) => xW(xSeg("sg3") ? "sg3" : "sg3s", w, f), sgA = xSeg("sg2"), t0 = SC.wolbachia.t0, tB = a("when", .45) - .1, tC = xHas("sg3", "october") ? a("october", .6) - .2 : 1e9, tD = xHas("sg3", "release") ? a("release", .6) - .4 : 1e9;
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, xIn(t, tC, tD)); xVis(s.D, t >= tD);
-    eCam(s.camD, t, [[tD, 810, 480, 1.08], [tD + 4.5, 860, 470, 1]]); popAt(s.big, 960, 600, t, tD + .1); popAt(s.pct, 1400, 680, t, a("seventy", .5) - .3); popAt(s.r70, 810, 170, t, tD + .2, .82);
+    eCam(s.camD, t, [[tD, 810, 480, 1.08], [tD + 4.5, 860, 470, 1]]); popAt(s.big, 960, 600, t, tD + .1); popAt(s.pct, SHORT ? 645 : 1400, SHORT ? 546 : 680, t, a("seventy", .5) - .3, SHORT ? .75 : 1);   /* a Short: left of the arrow, inside the frame */ popAt(s.r70, 810, 170, t, tD + .2, .82);
     const tr = xHas("sg3", "these") ? a("these", .05) : a("project", .05) - .2, kz = ease(ramp(t, tr, tr + 1));
     eCam(s.camA, t, [[t0, 810, 480, 1], [t0 + 2, 900, 560, 1.15], [tr, 900, 560, 1.15], [tr + 1.2, 1150, 600, 1.4]]);
     const BX = SHORT ? 1000 : 1200; tf(s.box, `translate(${BX} 800) scale(.8)`); const to = sgA ? xW("sg2", "more", .8) : tr; s.box.open(ease(ramp(t, to - .2, to + .3)));
-    s.males.forEach((m, i) => { const u = t - to - i * .12; const k = clamp(u / 1.5); const x = BX + Math.cos(m.a + u * m.v) * m.r * k, y = 600 - 120 * k + Math.sin(m.a * 2 + u * m.v * 1.3) * m.r * .5 * k; cMozRun(m, x, y, .12, t, {flip: Math.cos(m.a + u * m.v) < 0}); op(m, u > 0 ? 1 : 0); });
+    s.males.forEach((m, i) => { const u = t - to - i * .12; const k = clamp(u / 1.5); const x = BX + Math.cos(m.a + u * m.v) * m.r * k, y = 600 - 120 * k + Math.sin(m.a * 2 + u * m.v * 1.3) * m.r * .5 * k; cMozRun(m, x, y, .12, t, {flip: BX + Math.cos(m.a + (u + .04) * m.v) * m.r * clamp((u + .04) / 1.5) < x}); /* v2: faces the way it moves */ op(m, u > 0 ? 1 : 0); });
     if (sgA) popAt(s.trick, 810, 120, t, xW("sg2", "second", .4)); else op(s.trick, 0);
     const tw = a("bacterium", .5) - .3; popAt(s.ins, 520, 430, t, tw, .9); op(s.ins, on(t, tw, tB - .05, .2)); popAt(s.nb, 520, 850, t, a("bite", .7) - .2);
     popAt(s.ep9, SHORT ? 470 : 220, 190, t, a("project", .1) + .3, SHORT ? 1.3 : 1);
     // B: a male meets a wild female; her eggs stay closed
-    const km = ease(ramp(t, tB, tB + 1.4)), mk = SHORT ? 1.15 : .7; tf(s.mB, `translate(${lerp(SHORT ? 300 : 200, SHORT ? 520 : 560, km)} ${SHORT ? 360 : 330}) scale(${mk})`); tf(s.fB, `translate(${lerp(SHORT ? 1280 : 1420, 1060, km)} ${SHORT ? 360 : 330}) scale(${-mk} ${mk})`); s.mB.fly(1 - km); s.fB.fly(1 - km);
-    tf(s.heart, `translate(810 260) scale(${Math.max(0, pop(t, tB + 1.3)) * (1 - ramp(t, tB + 2.6, tB + 3))})`); popAt(s.lM, SHORT ? 520 : 520, SHORT ? 150 : 180, t, tB + .2, SHORT ? 1.5 : 1); popAt(s.lF, SHORT ? 1080 : 1100, SHORT ? 150 : 180, t, tB + .4, SHORT ? 1.5 : 1);
-    const th = a("hatch", .6) - .3; popAt(s.eggs, 790, 640, t, th - .7, SHORT ? 1.15 : 1); popAt(s.xE, 790, 640, t, th, SHORT ? 2 : 1.6); popAt(s.lE, 790, SHORT ? 820 : 790, t, th + .1, SHORT ? 1.4 : 1);
+    // a Short: the whole meeting sits 180 higher, so the eggs' label clears the buddies (who stand above the captions)
+    const km = ease(ramp(t, tB, tB + 1.4)), mk = SHORT ? 1.15 : .7, dY = SHORT ? -180 : 0; tf(s.mB, `translate(${lerp(SHORT ? 300 : 200, SHORT ? 520 : 560, km)} ${SHORT ? 360 + dY : 330}) scale(${mk})`); tf(s.fB, `translate(${lerp(SHORT ? 1280 : 1420, 1060, km)} ${SHORT ? 360 + dY : 330}) scale(${-mk} ${mk})`); s.mB.fly(1 - km); s.fB.fly(1 - km);
+    tf(s.heart, `translate(810 ${260 + dY}) scale(${Math.max(0, pop(t, tB + 1.3)) * (1 - ramp(t, tB + 2.6, tB + 3))})`); popAt(s.lM, SHORT ? 520 : 520, SHORT ? 150 + dY : 180, t, tB + .2, SHORT ? 1.5 : 1); popAt(s.lF, SHORT ? 1080 : 1100, SHORT ? 150 + dY : 180, t, tB + .4, SHORT ? 1.5 : 1);
+    const th = a("hatch", .6) - .3; popAt(s.eggs, 790, 640 + dY, t, th - .7, SHORT ? 1.15 : 1); popAt(s.xE, 790, 640 + dY, t, th, SHORT ? 2 : 1.6); popAt(s.lE, 790, SHORT ? 820 + dY : 790, t, th + .1, SHORT ? 1.4 : 1);
     // C: just over half of homes
     eCam(s.camC, t, [[tC, 810, 480, 1], [tC + 6, 860, 480, 1.08]]); const kh = ramp(t, a("half", .4) - .4, a("half", .4) + .8);
     s.blk.forEach((b, i) => { const lit = i < 8 && kh * 8 > i; b.w.forEach(w => set(w, "fill", lit ? "#ffd166" : "#adb5bd")); });

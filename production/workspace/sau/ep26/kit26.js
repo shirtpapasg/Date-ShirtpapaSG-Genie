@@ -201,16 +201,16 @@ const SKN = "#e0ac69", SKN2 = "#c68642", WAT = "#7fd4ff", WAT2 = "#3a86ff", PLAT
 
 /* the HDB common corridor from INSIDE, side on, late afternoon: the flats' wall with a door, its gate and a window behind, a tiled floor
    (y = 800) in front, warm light slanting in from the open side. g.pot = the potted plant on its plate (plate middle at g.px, 800). */
-function cCorr(p, o = {}) { const g = nG(p);
-  el("rect", {x: -700, y: -900, width: 3300, height: 1720, fill: "#f3ead2"}, g);
-  el("rect", {x: -700, y: -900, width: 3300, height: 940, fill: "#e2d8bd"}, g); el("rect", {x: -700, y: 30, width: 3300, height: 26, fill: "#d1c5a6"}, g);
+function cCorr(p, o = {}) { const g = nG(p), U = SHORT ? 1800 : 0;   // a Short shows more above and below: the walls and the floor reach further
+  el("rect", {x: -700, y: -900 - U, width: 3300, height: 1720 + U, fill: "#f3ead2"}, g);
+  el("rect", {x: -700, y: -900 - U, width: 3300, height: 940 + U, fill: "#e2d8bd"}, g); el("rect", {x: -700, y: 30, width: 3300, height: 26, fill: "#d1c5a6"}, g);
   el("rect", xA({x: 520, y: -40, width: 280, height: 30, rx: 12, fill: "#fff", "stroke-width": 4}), g);
   [[60, "#8d5b3a", "#07-117"], [1460, "#2a9d8f", "#07-119"]].forEach(([x, c, n]) => {
     el("rect", xA({x: x - 16, y: 214, width: 292, height: 600, fill: "#d8cdb2"}), g); el("rect", xA({x, y: 230, width: 260, height: 580, fill: c}), g);
     for (let i = 1; i < 7; i++) el("line", {x1: x + i * 37, y1: 234, x2: x + i * 37, y2: 806, stroke: INK, "stroke-width": 5, opacity: .7}, g);
     const sx = x + 50; if (x < 1000) { el("rect", xA({x: sx, y: 120, width: 160, height: 60, rx: 10, fill: "#fff", "stroke-width": 4}), g); tx(g, {x: sx + 80, y: 164, "text-anchor": "middle", "font-size": 36, "font-weight": 700, fill: INK}, n); } });   // fix 12 Dec: the right door's number sat at the frame edge / under the key-word shelf: only the left door is numbered
   el("rect", xA({x: 470, y: 260, width: 420, height: 270, fill: "#9bd0e8"}), g); for (let i = 1; i < 8; i++) el("line", {x1: 470, y1: 260 + i * 33.7, x2: 890, y2: 260 + i * 33.7, stroke: INK, "stroke-width": 4}, g);
-  el("rect", {x: -700, y: 800, width: 3300, height: 800, fill: "#c9c2b2"}, g); el("line", {x1: -700, y1: 800, x2: 2600, y2: 800, stroke: INK, "stroke-width": 6}, g);
+  el("rect", {x: -700, y: 800, width: 3300, height: 800 + U, fill: "#c9c2b2"}, g); el("line", {x1: -700, y1: 800, x2: 2600, y2: 800, stroke: INK, "stroke-width": 6}, g);
   for (let i = 0; i < 16; i++) el("line", {x1: -300 + i * 160, y1: 800, x2: -560 + i * 190, y2: 1100, stroke: INK, "stroke-width": 3, opacity: .25}, g);
   el("line", {x1: -700, y1: 900, x2: 2600, y2: 900, stroke: INK, "stroke-width": 3, opacity: .25}, g);
   g.trap = nG(g); el("ellipse", xA({cx: 0, cy: 0, rx: 80, ry: 22, fill: "#8d99ae", "stroke-width": 4}), g.trap); for (let i = -2; i <= 2; i++) el("line", {x1: i * 26, y1: -14, x2: i * 26, y2: 14, stroke: INK, "stroke-width": 3}, g.trap);

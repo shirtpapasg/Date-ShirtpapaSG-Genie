@@ -1,48 +1,47 @@
 {
- "episode": "SAU EP26",
- "title": "How does a mosquito find you in the dark?! Be a mosquito!",
- "tag": "🌏 TheOneApp, Explored · EP 26 · Dengue mosquitoes",
+ "episode": "SAU EP27",
+ "title": "How does a mosquito find you? Be a mosquito!",
+ "tag": "🌏 TheOneApp, Explored · EP 27 · Dengue mosquitoes",
  "intro": {
   "goals": [
    [
     "🥚",
-    "Become a mosquito",
-    "become"
+    "Shrink to a mosquito egg",
+    "shrink"
    ],
    [
-    "👃",
-    "How it finds you",
-    "grown-up"
+    "💡",
+    "Test Momo's idea",
+    "test"
    ],
    [
     "🌏",
     "Singapore, India, USA fight back",
-    "singapore"
+    "fight"
    ]
   ]
  },
  "next": [
   "NEXT TIME",
-  "A car drives under an ERP gantry",
-  "without stopping, but it still pays.",
-  "How does the gantry know?"
+  "How does an ERP gantry",
+  "know a car has paid?"
  ],
  "endChip": "🌏 TheOneApp, Explored · a new episode every week",
  "close": {
   "rows": [
    [
-    "🥚",
-    "It grows up in a little water",
-    "grows",
+    "💨",
+    "She follows our carbon dioxide",
+    "carbon",
     0,
-    "#2d6a4f"
+    "#3a86ff"
    ],
    [
     "👃",
-    "The female finds you by breath, smell and warmth",
-    "female",
+    "Then our smell and warmth",
+    "smells",
     0,
-    "#3a86ff"
+    "#2d6a4f"
    ],
    [
     "💧",
@@ -55,7 +54,7 @@
  },
  "kws": [
   [
-   "answer",
+   "momoL",
    "carbon",
    "CARBON DIOXIDE",
    "#0077b6"
@@ -73,7 +72,7 @@
    "#7a5a3c"
   ],
   [
-   "turn",
+   "pipT",
    "stagnant",
    "STAGNANT WATER",
    "#2a9d8f"
@@ -85,7 +84,7 @@
    "#2d6a4f"
   ],
   [
-   "tb",
+   "tbS",
    "population",
    "POPULATION",
    "#7b2cbf"
@@ -101,7 +100,7 @@
   [
    "pad_wonder",
    "tb",
-   "close",
+   "closeP",
    -15
   ]
  ],
@@ -145,23 +144,27 @@
   {
    "id": "hook",
    "scene": "coldOpen",
-   "text": "That little bit of water in the flowerpot plate can become a mosquito nursery! And the mosquito that grows there can find you by your breath. So how do we stop it?",
+   "text": "See that little bit of water in the flowerpot plate? Something grows in there, and then it comes looking for you! So, what is it? And how do we stop it?",
    "sfx": [
     [
      "drip",
      "water"
     ],
     [
-     "sparkle@-6",
-     "nursery"
+     "ep09_wings@-8",
+     "grows"
     ],
     [
-     "breath@-8",
-     "breath"
+     "ep09_buzz@-8",
+     "looking"
     ],
     [
      "ping",
-     "stop"
+     "so"
+    ],
+    [
+     "ping",
+     "how"
     ]
    ]
   },
@@ -182,44 +185,182 @@
    ]
   },
   {
-   "id": "answer",
-   "scene": "answer",
-   "text": "Not quite, Basil! The Aedes mosquito, which can spread a disease called dengue, bites mostly in the daytime. And last time's question: how can a mosquito find you, even in the dark? You breathe out a gas called carbon dioxide, and a mosquito senses it from more than nine metres away. Closer up, it smells your skin, and feels your warmth.",
+   "id": "heartC",
+   "scene": "coldOpen",
+   "text": "Are you sure, Basil? What time does that clock say? And what just flew past your nose?",
    "sfx": [
     [
-     "ep03_stamp@-4",
-     "quite"
+     "ep09_tick@-6",
+     "clock"
+    ],
+    [
+     "ep09_buzz@-4",
+     "flew"
+    ],
+    [
+     "whoosh@-10",
+     "nose"
+    ]
+   ]
+  },
+  {
+   "id": "basilC",
+   "scene": "coldOpen",
+   "who": "basil",
+   "text": "Half past three in the afternoon. And that's a mosquito! In the daytime?!",
+   "sfx": [
+    [
+     "ding@-6",
+     "three"
+    ],
+    [
+     "jiggle@-6",
+     "mosquito"
+    ]
+   ]
+  },
+  {
+   "id": "heartD",
+   "scene": "coldOpen",
+   "text": "Pip, read the poster on the wall!",
+   "sfx": [
+    [
+     "ping",
+     "poster"
+    ]
+   ]
+  },
+  {
+   "id": "pipC",
+   "scene": "coldOpen",
+   "who": "pip",
+   "text": "The Aedes mosquito can spread a disease called dengue. And it bites mostly in the daytime!",
+   "sfx": [
+    [
+     "pop",
+     "aedes"
+    ],
+    [
+     "pop",
+     "dengue"
     ],
     [
      "sun_whoosh@-8",
      "daytime"
+    ]
+   ]
+  },
+  {
+   "id": "basilE",
+   "scene": "coldOpen",
+   "who": "basil",
+   "text": "Uh-oh. So how does it find me?",
+   "sfx": [
+    [
+     "ep09_buzz@-12",
+     0.1
+    ]
+   ]
+  },
+  {
+   "id": "last",
+   "scene": "lastQ",
+   "text": "That was last time's question too! Even in the dark, a tiny mosquito knows where you are. How does a mosquito find you?",
+   "sfx": [
+    [
+     "sparkle",
+     "question"
     ],
     [
+     "whoosh@-10",
+     "dark"
+    ],
+    [
+     "ep09_buzz@-10",
+     "tiny"
+    ],
+    [
+     "ping",
+     "how"
+    ]
+   ]
+  },
+  {
+   "id": "basilL",
+   "scene": "lastQ",
+   "who": "basil",
+   "text": "It sees me! It has big eyes!",
+   "sfx": [
+    [
+     "pop",
+     "sees"
+    ]
+   ]
+  },
+  {
+   "id": "pipL",
+   "scene": "lastQ",
+   "who": "pip",
+   "text": "In the dark? Nobody can see much in the dark. It must sense something else!",
+   "sfx": [
+    [
+     "lamp_click@-6",
+     "dark"
+    ],
+    [
+     "ep03_stamp@-8",
+     "nobody"
+    ],
+    [
+     "ping",
+     "else"
+    ]
+   ]
+  },
+  {
+   "id": "heartL",
+   "scene": "lastQ",
+   "text": "Here's a clue. Breathe out onto your hand. What do you feel? And what's in that breath?",
+   "sfx": [
+    [
      "ding",
-     "question"
+     "clue"
     ],
     [
      "breath@-6",
      "breathe"
     ],
     [
-     "pop",
-     "nine"
-    ],
+     "ping",
+     "feel"
+    ]
+   ]
+  },
+  {
+   "id": "momoL",
+   "scene": "lastQ",
+   "who": "momo",
+   "text": "It's warm and damp! And we breathe out carbon dioxide. Maybe the mosquito follows our breath!",
+   "hold": 0.3,
+   "sfx": [
     [
-     "ep07_sniff@-6",
-     "smells"
+     "breath@-8",
+     "warm"
     ],
     [
      "sparkle@-6",
-     "warmth"
+     "carbon"
+    ],
+    [
+     "chime@-6",
+     "maybe"
     ]
    ]
   },
   {
    "id": "welcome",
    "scene": "welcome",
-   "text": "Welcome to TheOneApp, Explored! Today, you'll become a mosquito, from egg to grown-up, and see how Singapore, India and the USA fight back. Let's go!"
+   "text": "Welcome to TheOneApp, Explored! Today, we'll shrink as small as a mosquito egg, test Momo's idea, and see Singapore, India and the USA fight back!"
   },
   {
    "id": "ready",
@@ -258,7 +399,7 @@
    "id": "j1",
    "scene": "povEgg",
    "soft": true,
-   "text": "You're one tiny mosquito egg, stuck to the wet wall of a flowerpot plate, just above the water.",
+   "text": "You're one tiny mosquito egg, on the wet wall of a flowerpot plate. Pip, what are all those little black things beside you?",
    "sfx": [
     [
      "drip@-10",
@@ -269,19 +410,63 @@
      "egg"
     ],
     [
-     "ep03_clink@-8",
-     "stuck"
+     "ping",
+     "black"
+    ]
+   ]
+  },
+  {
+   "id": "j1p",
+   "scene": "povEgg",
+   "who": "pip",
+   "text": "More eggs! A whole row, stuck to the wall like glue. And they're just above the water, not in it!",
+   "sfx": [
+    [
+     "pop",
+     "eggs"
     ],
     [
-     "drip@-6",
+     "ep03_clink@-8",
+     "glue"
+    ],
+    [
+     "drip@-8",
      "water"
+    ]
+   ]
+  },
+  {
+   "id": "j1q",
+   "scene": "povEgg",
+   "soft": true,
+   "text": "So why aren't they hatching? What are they waiting for?",
+   "sfx": [
+    [
+     "ping",
+     "waiting"
+    ]
+   ]
+  },
+  {
+   "id": "j1b",
+   "scene": "povEgg",
+   "who": "basil",
+   "text": "Water! Maybe they're waiting for the water to reach them!",
+   "sfx": [
+    [
+     "drip",
+     "water"
+    ],
+    [
+     "drip@-4",
+     "reach"
     ]
    ]
   },
   {
    "id": "j2",
    "scene": "povSplash",
-   "silent": 2.0,
+   "silent": 2.4,
    "sfx": [
     [
      "splash",
@@ -302,10 +487,10 @@
    ]
   },
   {
-   "id": "j3",
+   "id": "j2b",
    "scene": "povHatch",
-   "soft": true,
-   "text": "When water covers you, you hatch! Now you're a larva, a wriggler. You wriggle near the water's surface, and grow fast.",
+   "who": "basil",
+   "text": "The water covered the eggs, and look, they hatch! I was right!",
    "sfx": [
     [
      "underwater@-12",
@@ -317,32 +502,72 @@
     ],
     [
      "bubble@-6",
-     "larva"
-    ],
+     "right"
+    ]
+   ]
+  },
+  {
+   "id": "j3",
+   "scene": "povHatch",
+   "soft": true,
+   "text": "Now it can wriggle! This is called a larva, or a wriggler. Momo, why does it keep swimming up to the surface?",
+   "sfx": [
     [
      "squeeze@-10",
      "wriggle"
     ],
     [
-     "bubble@-8",
-     "surface"
+     "bubble@-6",
+     "larva"
     ],
     [
-     "sparkle@-8",
-     "grow"
+     "bubble@-8",
+     "surface"
     ]
    ]
   },
   {
-   "id": "j5",
+   "id": "j3m",
+   "scene": "povHatch",
+   "who": "momo",
+   "text": "Look at its tail! A little tube pokes up through the surface. It's breathing air!",
+   "sfx": [
+    [
+     "bubble@-6",
+     "tail"
+    ],
+    [
+     "pop",
+     "tube"
+    ],
+    [
+     "breath@-12",
+     "breathing"
+    ]
+   ]
+  },
+  {
+   "id": "j4",
    "scene": "povPupa",
    "soft": true,
-   "text": "In about four days, you become a pupa. You don't eat. You float near the surface, and change.",
+   "text": "Pip, read the calendar. How many days has it been a larva?",
    "sfx": [
     [
      "underwater@-14",
      0.0
     ],
+    [
+     "ping",
+     "calendar"
+    ]
+   ]
+  },
+  {
+   "id": "j4p",
+   "scene": "povPupa",
+   "who": "pip",
+   "text": "About four days! And look, it's changed shape!",
+   "sfx": [
     [
      "ep09_tick",
      "about"
@@ -352,9 +577,33 @@
      "four"
     ],
     [
+     "sparkle@-8",
+     "shape"
+    ]
+   ]
+  },
+  {
+   "id": "j5",
+   "scene": "povPupa",
+   "soft": true,
+   "text": "This new shape is called a pupa. Momo, is it eating?",
+   "sfx": [
+    [
      "ding@-6",
      "pupa"
     ],
+    [
+     "ping",
+     "eating"
+    ]
+   ]
+  },
+  {
+   "id": "j5m",
+   "scene": "povPupa",
+   "who": "momo",
+   "text": "No! It doesn't eat. It just seems to float near the surface, and change.",
+   "sfx": [
     [
      "bubble@-8",
      "float"
@@ -368,7 +617,7 @@
   {
    "id": "j6",
    "scene": "povEmerge",
-   "silent": 2.0,
+   "silent": 2.8,
    "sfx": [
     [
      "ep05_crack",
@@ -376,11 +625,11 @@
     ],
     [
      "squeeze@-6",
-     0.6
+     0.7
     ],
     [
      "ep09_wings@-6",
-     1.3
+     1.6
     ]
    ]
   },
@@ -388,7 +637,7 @@
    "id": "j7",
    "scene": "povEmerge",
    "soft": true,
-   "text": "Two days later, you climb out as an adult, and fly! Egg to adult in about a week. And you're a female.",
+   "text": "Out it climbs, and now it can fly! Basil, how many different shapes has it had?",
    "sfx": [
     [
      "ep09_wings@-6",
@@ -399,12 +648,48 @@
      "fly+0.2"
     ],
     [
-     "ding",
-     "week"
+     "ping",
+     "shapes"
+    ]
+   ]
+  },
+  {
+   "id": "j7b",
+   "scene": "povEmerge",
+   "who": "basil",
+   "text": "An egg, a larva, a pupa, and now an adult! Four stages!",
+   "sfx": [
+    [
+     "pop",
+     "egg"
     ],
     [
-     "sparkle",
-     "female"
+     "pop",
+     "larva"
+    ],
+    [
+     "pop",
+     "pupa"
+    ],
+    [
+     "pop",
+     "adult"
+    ]
+   ]
+  },
+  {
+   "id": "j7p",
+   "scene": "povEmerge",
+   "who": "pip",
+   "text": "Two more days on the calendar. Egg to adult in about a week!",
+   "sfx": [
+    [
+     "ep09_tick",
+     "two"
+    ],
+    [
+     "ding",
+     "week"
     ]
    ]
   },
@@ -412,7 +697,7 @@
    "id": "j8",
    "scene": "povNeed",
    "soft": true,
-   "text": "Males drink only plant juices. But you need blood, to make your eggs. So you go looking for a person.",
+   "text": "That one sips from a flower. Ours flies straight past. Pip, read NEA's card: what does she need?",
    "sfx": [
     [
      "ep09_buzz@-14",
@@ -420,15 +705,51 @@
     ],
     [
      "ep06_slurp@-8",
+     "sips"
+    ],
+    [
+     "whoosh@-8",
+     "past"
+    ],
+    [
+     "ping",
+     "need"
+    ]
+   ]
+  },
+  {
+   "id": "j8p",
+   "scene": "povNeed",
+   "who": "pip",
+   "text": "Males drink only plant juices. But the female bites! She needs blood, to make her eggs.",
+   "sfx": [
+    [
+     "ep06_slurp@-10",
      "juices"
     ],
     [
      "pop",
-     "eggs"
+     "female"
     ],
+    [
+     "pop",
+     "eggs"
+    ]
+   ]
+  },
+  {
+   "id": "j8b",
+   "scene": "povNeed",
+   "who": "basil",
+   "text": "So she's out looking for a person. Like me!",
+   "sfx": [
     [
      "whoosh@-6",
      "looking"
+    ],
+    [
+     "jiggle@-6",
+     "me"
     ]
    ]
   },
@@ -455,12 +776,24 @@
    "id": "j10",
    "scene": "povHunt",
    "soft": true,
-   "text": "Then you sense it: carbon dioxide, breathed out by someone nearby. Follow it!",
+   "text": "Momo, it's your idea. Where is she flying now?",
    "sfx": [
     [
      "ep09_buzz@-12",
      0.0
     ],
+    [
+     "ping",
+     "where"
+    ]
+   ]
+  },
+  {
+   "id": "j10m",
+   "scene": "povHunt",
+   "who": "momo",
+   "text": "Along those blue curls! It's carbon dioxide, breathed out by someone nearby. She's going to follow it! My idea was right!",
+   "sfx": [
     [
      "ep07_exhale@-6",
      "carbon"
@@ -472,6 +805,22 @@
     [
      "whoosh",
      "follow"
+    ],
+    [
+     "chime@-4",
+     "right"
+    ]
+   ]
+  },
+  {
+   "id": "j10p",
+   "scene": "povHunt",
+   "who": "pip",
+   "text": "The card says a mosquito can sense it from more than nine metres away!",
+   "sfx": [
+    [
+     "pop",
+     "nine"
     ]
    ]
   },
@@ -498,12 +847,24 @@
    "id": "j12",
    "scene": "povClose",
    "soft": true,
-   "text": "Closer up, you smell skin, and feel warmth. There! A warm arm!",
+   "text": "Closer now. What else is she sensing?",
    "sfx": [
     [
      "ep09_buzz@-8",
      0.0
     ],
+    [
+     "ping",
+     "else"
+    ]
+   ]
+  },
+  {
+   "id": "j12b",
+   "scene": "povClose",
+   "who": "basil",
+   "text": "She can smell the skin! And it's warm. She can feel the warmth!",
+   "sfx": [
     [
      "ep07_sniff@-4",
      "smell"
@@ -511,10 +872,18 @@
     [
      "sun_whoosh@-8",
      "warmth"
-    ],
+    ]
+   ]
+  },
+  {
+   "id": "j12m",
+   "scene": "povClose",
+   "who": "momo",
+   "text": "First our breath, then our smell, then our warmth. That's how she finds us!",
+   "sfx": [
     [
      "ep09_buzz@-4",
-     "there"
+     "finds"
     ]
    ]
   },
@@ -554,27 +923,49 @@
    ]
   },
   {
-   "id": "momo1",
+   "id": "turnQ",
    "scene": "corridor",
-   "who": "momo",
-   "text": "Then why don't we just stop the water?",
+   "text": "So, buddies: what did every egg need, before it could hatch?",
    "sfx": [
     [
-     "drip@-6",
-     0.3
+     "ping",
+     "need"
     ]
    ]
   },
   {
-   "id": "turn",
+   "id": "basilT",
+   "scene": "corridor",
+   "who": "basil",
+   "text": "Water! No water, no hatching!",
+   "sfx": [
+    [
+     "drip",
+     "water"
+    ]
+   ]
+  },
+  {
+   "id": "turnR",
    "scene": "turn",
-   "text": "Exactly! Aedes mosquitoes breed in clean, stagnant water, even as little as a twenty-cent coin. No water, no new mosquitoes!",
-   "hold": 0.6,
+   "text": "How much water? Pip, read NEA's card!",
    "sfx": [
     [
      "riser@-8",
      0.0
     ],
+    [
+     "ping",
+     "card"
+    ]
+   ]
+  },
+  {
+   "id": "pipT",
+   "scene": "turn",
+   "who": "pip",
+   "text": "Aedes mosquitoes breed in clean, stagnant water, even as little as a twenty-cent coin!",
+   "sfx": [
     [
      "drip",
      "stagnant"
@@ -582,21 +973,30 @@
     [
      "ep03_coin",
      "coin"
-    ],
+    ]
+   ]
+  },
+  {
+   "id": "momo1",
+   "scene": "turn",
+   "who": "momo",
+   "text": "Then let's stop the water! No water, no new mosquitoes!",
+   "hold": 0.6,
+   "sfx": [
     [
      "splash@-6",
      "no"
     ],
     [
      "tada@-4",
-     "mosquitoes#2"
+     "mosquitoes"
     ]
    ]
   },
   {
    "id": "sg1",
    "scene": "wipeout",
-   "text": "In Singapore, NEA, the National Environment Agency, asks every home to do the Mozzie Wipeout, at least once a week. B: break up hardened soil in plant pots. L: lift and empty flowerpot plates. O: overturn pails. C: change the water in vases. K: keep roof gutters clear.",
+   "text": "In Singapore, NEA, the National Environment Agency, calls this the Mozzie Wipeout. Each letter is a job. Basil, read the first two!",
    "sfx": [
     [
      "whoosh",
@@ -607,9 +1007,17 @@
      "wipeout"
     ],
     [
-     "ding",
-     "week"
-    ],
+     "ping",
+     "letter"
+    ]
+   ]
+  },
+  {
+   "id": "wB",
+   "scene": "wipeout",
+   "who": "basil",
+   "text": "B: break up hardened soil in plant pots. L: lift and empty flowerpot plates.",
+   "sfx": [
     [
      "ep05_crack@-8",
      "break"
@@ -617,7 +1025,15 @@
     [
      "splash@-8",
      "empty"
-    ],
+    ]
+   ]
+  },
+  {
+   "id": "wO",
+   "scene": "wipeout",
+   "who": "momo",
+   "text": "O: overturn pails. C: change the water in vases.",
+   "sfx": [
     [
      "thud@-6",
      "overturn"
@@ -625,17 +1041,29 @@
     [
      "drip",
      "change"
-    ],
+    ]
+   ]
+  },
+  {
+   "id": "wK",
+   "scene": "wipeout",
+   "who": "pip",
+   "text": "K: keep roof gutters clear. And do it all at least once a week!",
+   "sfx": [
     [
      "whoosh@-6",
      "keep"
+    ],
+    [
+     "ding",
+     "week"
     ]
    ]
   },
   {
    "id": "sg2",
    "scene": "wolbachia",
-   "text": "And Singapore has a second trick: more mosquitoes!",
+   "text": "And Singapore has a second trick: it lets out more mosquitoes! Why would anyone do that?",
    "sfx": [
     [
      "reveal@-6",
@@ -644,6 +1072,10 @@
     [
      "ep09_swarm@-10",
      "more"
+    ],
+    [
+     "ping",
+     "why"
     ]
    ]
   },
@@ -660,17 +1092,29 @@
    ]
   },
   {
-   "id": "sg3",
+   "id": "sgQ",
    "scene": "wolbachia",
-   "text": "Not these! Project Wolbachia releases male mosquitoes, carrying a natural bacterium called Wolbachia. Males don't bite. When they mate with wild females, the eggs don't hatch. By October twenty twenty-six, it covered more than half of all homes in Singapore, and in release areas, the risk of dengue fell by more than seventy per cent.",
+   "text": "Pip, read the box. Are these males, or females?",
    "sfx": [
     [
-     "ep03_stamp@-6",
-     "these"
+     "ping",
+     "box"
     ],
     [
+     "ep09_swarm@-12",
+     "these"
+    ]
+   ]
+  },
+  {
+   "id": "sg3",
+   "scene": "wolbachia",
+   "who": "pip",
+   "text": "Males! Project Wolbachia males, carrying a natural bacterium called Wolbachia. And males don't bite!",
+   "sfx": [
+    [
      "ep09_swarm@-8",
-     "releases"
+     "project"
     ],
     [
      "sparkle",
@@ -679,11 +1123,53 @@
     [
      "pop",
      "don't"
-    ],
+    ]
+   ]
+  },
+  {
+   "id": "sgM",
+   "scene": "wolbachia",
+   "text": "When these males meet wild females, what happens to the eggs? Momo, watch!",
+   "sfx": [
+    [
+     "ping",
+     "eggs"
+    ]
+   ]
+  },
+  {
+   "id": "momoW",
+   "scene": "wolbachia",
+   "who": "momo",
+   "text": "The eggs don't hatch! So fewer and fewer mosquitoes grow up!",
+   "sfx": [
     [
      "ep09_tick",
      "hatch"
     ],
+    [
+     "pop",
+     "fewer#2"
+    ]
+   ]
+  },
+  {
+   "id": "sgR",
+   "scene": "wolbachia",
+   "text": "Did it work? Basil, read the results!",
+   "sfx": [
+    [
+     "ping",
+     "work"
+    ]
+   ]
+  },
+  {
+   "id": "basilW",
+   "scene": "wolbachia",
+   "who": "basil",
+   "text": "By October twenty twenty-six, it covered more than half of Singapore's homes. In release areas, the risk of dengue fell by more than seventy per cent!",
+   "sfx": [
     [
      "ding",
      "october"
@@ -699,9 +1185,9 @@
    ]
   },
   {
-   "id": "in1",
+   "id": "in0",
    "scene": "worldIN",
-   "text": "In India, dengue mosquitoes can breed in water coolers and tanks at home. India's National Center for Vector Borne Diseases Control says: once a week, empty, scrub and dry coolers and containers, and cover water tanks.",
+   "text": "What about India? Where could mosquitoes breed in a home there? Momo, read the card!",
    "sfx": [
     [
      "whoosh",
@@ -711,6 +1197,18 @@
      "ping",
      "india+0.4"
     ],
+    [
+     "ping",
+     "where"
+    ]
+   ]
+  },
+  {
+   "id": "in1",
+   "scene": "worldIN",
+   "who": "momo",
+   "text": "In water coolers and tanks! India's dengue experts say: once a week, empty, scrub and dry coolers and containers, and cover water tanks.",
+   "sfx": [
     [
      "whirr@-10",
      "coolers"
@@ -732,7 +1230,7 @@
   {
    "id": "us1",
    "scene": "worldUS",
-   "text": "In the USA, the same Aedes mosquito lives in the Florida Keys. In June twenty twenty-five, the Florida Keys Mosquito Control District released male Wolbachia mosquitoes there too. And the US CDC says: once a week, empty and scrub, turn over, cover, or throw out anything that holds water.",
+   "text": "And in the USA? Pip, read the news from the Florida Keys!",
    "sfx": [
     [
      "whoosh",
@@ -741,15 +1239,38 @@
     [
      "ping",
      "keys"
-    ],
+    ]
+   ]
+  },
+  {
+   "id": "pipU",
+   "scene": "worldUS",
+   "who": "pip",
+   "text": "In June twenty twenty-five, the Florida Keys released male Wolbachia mosquitoes too!",
+   "sfx": [
     [
      "ep09_swarm@-10",
      "released"
-    ],
+    ]
+   ]
+  },
+  {
+   "id": "us2",
+   "scene": "worldUS",
+   "text": "And what does the US CDC say? Basil, read it!",
+   "sfx": [
     [
      "ding",
      "cdc"
-    ],
+    ]
+   ]
+  },
+  {
+   "id": "basilU",
+   "scene": "worldUS",
+   "who": "basil",
+   "text": "Once a week, empty and scrub, turn over, cover, or throw out anything that holds water!",
+   "sfx": [
     [
      "splash@-8",
      "empty"
@@ -787,13 +1308,24 @@
   {
    "id": "tb",
    "scene": "recap",
-   "text": "Textbook links! In Primary Three, you learn that the mosquito has four stages in its life cycle: the egg, the larva, the pupa and the adult. And in Primary Six, you learn about populations. When fewer eggs hatch, the mosquito population gets smaller.",
-   "hold": 0.3,
+   "text": "Textbook links! In Primary Three, you learn about life cycles. Basil, what were the mosquito's stages?",
    "sfx": [
     [
      "ding",
      "three"
     ],
+    [
+     "ping",
+     "stages"
+    ]
+   ]
+  },
+  {
+   "id": "tbB",
+   "scene": "recap",
+   "who": "basil",
+   "text": "An egg, a larva, a pupa, and an adult. And round again!",
+   "sfx": [
     [
      "pop",
      "egg"
@@ -811,13 +1343,32 @@
      "adult"
     ],
     [
+     "whoosh@-10",
+     "round"
+    ]
+   ]
+  },
+  {
+   "id": "tbS",
+   "scene": "recap",
+   "text": "In Primary Six, you learn about populations. Momo, what happens to a population when fewer eggs hatch?",
+   "sfx": [
+    [
      "ding",
      "six"
     ],
     [
      "ep09_tick",
      "fewer"
-    ],
+    ]
+   ]
+  },
+  {
+   "id": "tbM",
+   "scene": "recap",
+   "who": "momo",
+   "text": "It gets smaller! Fewer eggs hatching, fewer mosquitoes!",
+   "sfx": [
     [
      "ep09_tick",
      "smaller"
@@ -827,13 +1378,57 @@
   {
    "id": "try",
    "scene": "try",
-   "text": "Try this, with a grown-up! Go on a water hunt at home. Tip out the water in flowerpot plates, pails and vases, and scrub the sides, where eggs stick. Leave anything up high to grown-ups. Every week!",
-   "hold": 0.4,
+   "text": "Try this, with a grown-up: a water hunt at home! How many hiding places for water can you find?",
    "sfx": [
     [
      "pop",
      "try"
     ],
+    [
+     "ping",
+     "find"
+    ]
+   ]
+  },
+  {
+   "id": "tryB",
+   "scene": "try",
+   "who": "basil",
+   "text": "None! Our home is dry!",
+   "sfx": [
+    [
+     "jiggle@-6",
+     "none"
+    ]
+   ]
+  },
+  {
+   "id": "tryP",
+   "scene": "try",
+   "who": "pip",
+   "text": "Not so fast! I found three: flowerpot plates, pails and vases!",
+   "sfx": [
+    [
+     "pop",
+     "plates"
+    ],
+    [
+     "pop",
+     "pails"
+    ],
+    [
+     "pop",
+     "vases"
+    ]
+   ]
+  },
+  {
+   "id": "tryM",
+   "scene": "try",
+   "who": "momo",
+   "text": "So tip out the water, and scrub the sides, where eggs stick. Leave anything up high to grown-ups. Every week!",
+   "hold": 0.4,
+   "sfx": [
     [
      "splash@-8",
      "tip"
@@ -851,7 +1446,7 @@
   {
    "id": "think",
    "scene": "think",
-   "text": "Think about it! A car drives under an ERP gantry without stopping, but it still pays. How does the gantry know? Answer next time!",
+   "text": "Think about it! A car drives under an ERP gantry without stopping. How does an ERP gantry know a car has paid? Answer next time!",
    "hold": 0.4,
    "sfx": [
     [
@@ -863,10 +1458,6 @@
      "drives"
     ],
     [
-     "ep03_beep@-8",
-     "pays"
-    ],
-    [
      "sparkle",
      "know"
     ]
@@ -875,21 +1466,45 @@
   {
    "id": "close",
    "scene": "close",
-   "text": "So remember. A mosquito grows up in a little water, and the female finds you by your breath, smell and warmth. So every week, stop the water! From one flowerpot plate, to whole countries fighting back!",
-   "hold": 0.4,
+   "text": "So, buddies: how does a mosquito find you?",
    "sfx": [
     [
      "ding",
-     "remember"
-    ],
+     "buddies"
+    ]
+   ]
+  },
+  {
+   "id": "closeB",
+   "scene": "close",
+   "who": "basil",
+   "text": "She follows the carbon dioxide we breathe out!",
+   "sfx": [
     [
      "pop",
-     "grows"
-    ],
+     "carbon"
+    ]
+   ]
+  },
+  {
+   "id": "closeM",
+   "scene": "close",
+   "who": "momo",
+   "text": "Then she smells our skin, and feels our warmth!",
+   "sfx": [
     [
      "pop",
-     "female"
-    ],
+     "smells"
+    ]
+   ]
+  },
+  {
+   "id": "closeP",
+   "scene": "close",
+   "who": "pip",
+   "text": "And she grows up in a little water. So from today, every week, stop the water!",
+   "hold": 0.4,
+   "sfx": [
     [
      "pop",
      "every"
@@ -900,7 +1515,7 @@
     ],
     [
      "sparkle",
-     "countries"
+     "water#2"
     ]
    ]
   },

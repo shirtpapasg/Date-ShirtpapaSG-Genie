@@ -85,11 +85,11 @@ S.povDive = (() => { const s = scene("povDive", "#f3ead2", "#e2d8bd"), st = xWho
 S.povEgg = (() => { const s = scene("povEgg", "#c9764a", "#d98a5f"), st = xWhole(s);
   s.cam = nG(st); s.wall = pWall(s.cam); s.yl = g19Label(s.cam, "you", "#e85d04", 50); s.wl = g19Label(s.cam, "the water", "#0077b6", 42);
   s.ins = nG(st); el("circle", xA({r: 210, fill: "#fffaf0", "stroke-width": 8}), s.ins); s.ip = q9Pot(s.ins); tf(s.ip, "translate(0 80) scale(.55)"); s.dot = el("circle", {cx: -66, cy: 74, r: 14, fill: xYou, stroke: INK, "stroke-width": 4}, s.ins);
-  xT(s.ins, 0, 170, "a flowerpot plate", 34, INK, {class: ""}); s.card = povCard(st, "About 100 eggs at a time (NEA)"); s.tag = pTag(st);
+  xT(s.ins, 0, 154, "a flowerpot plate", 30, INK, {class: ""}); s.card = povCard(st, "About 100 eggs at a time (NEA)"); s.tag = pTag(st);
   s.run = t => { const a = (w, f) => xW("j1", w, f), t0 = SC.povEgg.t0, t1 = SC.povEgg.t1; s.wall.lev(700, t); tf(s.wall.caus, `translate(${40 * Math.sin(t * 1.3)} ${8 * Math.sin(t * 2)})`);
     eCam(s.cam, t, [[t0, 810, 560, 1.35], [t1, 1010, 520, 1.05]]); popAt(s.yl, 810, 520, t, t0 + .4); popAt(s.wl, 1380, 800, t, a("water", .8));
     popAt(s.ins, 1420, 300, t, a("flowerpot", .6), .85); op(s.ins, on(t, a("flowerpot", .6), t1 + .3, .2)); op(s.dot, .5 + .5 * Math.sin(t * 6));
-    showCard(s.card, t, a("above", .85) + .2, t1 + .5, 700); popAt(s.tag, 810, 70, t, t0 - .2); };
+    showCard(s.card, t, a("above", .85) + .2, t1 + .5, 640); popAt(s.tag, 810, 70, t, t0 - .2); };
   return s; })();
 
 /* ======================================================================================================================
@@ -119,7 +119,8 @@ S.povHatch = (() => { const s = scene("povHatch", "#bdf3ff", "#1b8aa6"), st = xW
     tf(s.L, `translate(${lerp(810, 760, ke)} ${lerp(560, 200, ke) + dv}) scale(${ke * sc / 3})`); op(s.L, ramp(t, th, th + .2)); s.L.run(t * 6);
     set(s.halo, "cx", lerp(810, 820, ke)); set(s.halo, "cy", lerp(560, 300, ke) + dv); op(s.halo, .35 * ramp(t, th, th + .4));
     popAt(s.lw, 1220, 640, t, a("wriggler", .55)); op(s.lw, ramp(t, a("wriggler", .55) - .05, a("wriggler", .55) + .1) * (1 - ramp(t, tg - .3, tg)));
-    popAt(s.tag0, 810, 70, t, t0 - .2); op(s.tag0, t < th - .1 ? 1 : 0); popAt(s.tag, 810, 70, t, th - .1); };
+    const tN = xSeg("j2b") ? a("larva", .5) : th - .1;   // EP27 v2: the tag names it when Heart does
+    popAt(s.tag0, 810, 70, t, t0 - .2); op(s.tag0, t < th - .1 ? 1 : 0); popAt(s.tag, 810, 70, t, tN); op(s.tag, t >= tN - .05 ? 1 : 0); };
   return s; })();
 
 /* ======================================================================================================================
@@ -127,16 +128,16 @@ S.povHatch = (() => { const s = scene("povHatch", "#bdf3ff", "#1b8aa6"), st = xW
    into a comma shape resting at the surface: "You: a pupa" -> "You don't eat": you just float -> on "change" the light above brightens. */
 S.povPupa = (() => { const s = scene("povPupa", "#bdf3ff", "#1b8aa6"), st = xWhole(s);
   s.cam = nG(st); s.u = pUnder(s.cam); s.halo = el("circle", {r: 190, fill: xYou, opacity: .3, filter: "url(#blur)"}, s.cam); s.L = q9Larva(s.cam, 3.7); s.P = q9Pupa(s.cam, 2.6);
-  s.days = nG(st); el("rect", xA({x: -290, y: -70, width: 580, height: 140, rx: 40, fill: "#fff", "stroke-width": 7}), s.days); s.dd = [0, 1, 2, 3].map(i => el("circle", {cx: -210 + i * 75, cy: -8, r: 26, fill: "#fff", stroke: INK, "stroke-width": 5}, s.days)); xT(s.days, 170, 6, "days", 46, INK, {class: ""});
+  s.days = nG(st); el("rect", xA({x: -405, y: -70, width: 695, height: 140, rx: 40, fill: "#fff", "stroke-width": 7}), s.days); s.dd = [0, 1, 2, 3].map(i => el("circle", {cx: -210 + i * 75, cy: -8, r: 26, fill: "#fff", stroke: INK, "stroke-width": 5}, s.days)); xT(s.days, 170, 6, "days", 46, INK, {class: ""});
   s.noeat = povCard(st, "A pupa doesn't eat"); s.bright = el("rect", {x: -700, y: -900, width: 3300, height: 1300, fill: "#fff", opacity: 0, filter: "url(#blur)"}, s.cam);
   s.tag = pTag(st, "You: a larva"); s.tag2 = pTag(st, "You: a pupa");
-  s.run = t => { const a = (w, f) => xW("j5", w, f), t0 = SC.povPupa.t0, t1 = SC.povPupa.t1, tp = a("pupa", .4) - .3; s.u.run(t);
+  s.run = t => { const a = (w, f) => xW("j5", w, f), t0 = SC.povPupa.t0, t1 = SC.povPupa.t1, tp = (xHas("j4p", "changed") ? xW("j4p", "changed") : a("pupa", .4)) - .3, tN = xSeg("j4p") ? a("pupa", .4) - .1 : tp; s.u.run(t);
     eCam(s.cam, t, [[t0, 810, 480, 1], [tp, 810, 400, 1.15], [t1, 800, 380, 1.28]]);
-    popAt(s.days, 1380, 800, t, t0 + .1, .9); const td = a("about", .1); s.dd.forEach((c, i) => set(c, "fill", t > td + i * .35 ? "#ffd60a" : "#fff")); op(s.days, 1 - ramp(t, tp + 1, tp + 1.4));
+    popAt(s.days, 1460, 520, t, t0 + .1, .9); const td = a("about", .1); s.dd.forEach((c, i) => set(c, "fill", t > td + i * .35 ? "#ffd60a" : "#fff")); op(s.days, 1 - ramp(t, tp + 1, tp + 1.4));
     const km = ease(ramp(t, tp, tp + .9)); tf(s.L, `translate(760 200) scale(${1 - km})`); s.L.run(t * 6); op(s.L, 1 - km);
     tf(s.P, `translate(810 ${200 + 6 * Math.sin(t * 1.6)}) scale(${2.6 * km}) rotate(${4 * Math.sin(t * 1.1)})`); set(s.halo, "cx", 830); set(s.halo, "cy", 320);
-    showCard(s.noeat, t, a("eat", .5) - .1, a("float", .65) + .8, 650); op(s.bright, .4 * ramp(t, a("change", .9) - .2, a("change", .9) + .8));
-    popAt(s.tag, 810, 70, t, t0 - .2); op(s.tag, t < tp ? 1 : 0); popAt(s.tag2, 810, 70, t, tp); };
+    { const ta = a("eat", .5) - .1; if (SHORT) showCard(s.noeat, t, ta, a("float", .65) + .8, 765); else { tf(s.noeat, `translate(1340 600) scale(${1.25 * Math.max(0, pop(t, ta))})`); op(s.noeat, on(t, ta, a("float", .65) + .8, .3)); } } op(s.bright, .4 * ramp(t, a("change", .9) - .2, a("change", .9) + .8));
+    popAt(s.tag, 810, 70, t, t0 - .2); op(s.tag, t < tp ? 1 : 0); popAt(s.tag2, 810, 70, t, tN); op(s.tag2, t >= tN - .05 ? 1 : 0); };
   return s; })();
 
 /* ======================================================================================================================
@@ -152,18 +153,21 @@ S.povEmerge = (() => { const s = scene("povEmerge", "#ffe8c2", "#7fd4ff"), st = 
   s.wk = eNote(s.B, ["EGG TO ADULT: ABOUT A WEEK", "NEA"], "#e85d04", 64); s.loop = cLoop(s.B, 230, {k: .5}); s.ch = chip(s.B, "2 days later", "#7a5a3c", {fs: 50});
   s.tag = pTag(st, "You: a pupa"); s.tag2 = pTag(st, "You: an adult mosquito"); s.tag3 = pTag(st, "You: a female mosquito");
   s.run = t => { const j = pId("j7", "j7s"), a = (w, f) => xW(j, w, f), t0 = SC.povEmerge.t0, t1 = SC.povEmerge.t1, tf0 = a("fly", .45) - .2;
-    xVis(s.A, t < tf0); xVis(s.B, t >= tf0); const u = t - t0;
+    xVis(s.A, t < tf0); xVis(s.B, t >= tf0); const u = (t - t0) * (xSeg("j7") ? 1 : 1.3);
     let d = ""; for (let x = -700; x <= 2600; x += 50) d += (x === -700 ? "M" : "L") + x + " " + (580 + 5 * Math.sin(x / 60 + t * 2.4)).toFixed(1); set(s.sl, "d", d);
     tf(s.case, `translate(780 580) rotate(${-90 + 4 * Math.sin(t)})`); op(s.split, ramp(u, .1, .4)); op(s.pu, 1 - .5 * ramp(u, 1, 2));
     const kc = ease(ramp(u, .3, 1.4)), kl = ease(ramp(u, 1.9, 2.4) + ramp(t, tf0 - .6, tf0)); tf(s.ad, `translate(${lerp(760, 860, kc)} ${lerp(640, 460, kc) - 300 * kl}) scale(${lerp(.3, .95, kc)})`); op(s.ad, ramp(u, .3, .5));
     s.ad.fly(ramp(u, 1.2, 1.9) * (.6 + .4 * Math.sin(t * 50))); set(s.halo, "cx", lerp(760, 860, kc)); set(s.halo, "cy", lerp(640, 460, kc) - 300 * kl); op(s.halo, .3 * ramp(u, .4, .8));
     eCam(s.camA, t, [[t0, 800, 520, 1.2], [t0 + 2, 820, 420, 1], [tf0, 830, 380, 1.05]]);
-    popAt(s.ch, 810, 900, t, xHas(j, "two") ? a("two", .1) : 1e9); op(s.ch, xHas(j, "two") ? on(t, a("two", .1), a("climb", .4) + 1) : 0);
+    op(s.ch, 0);   // EP27 v2: mw26.js's calendar card says it
     // B: rising out of the plate into the corridor
     const kr = ease(ramp(t, tf0, tf0 + 2.5)), zB = SHORT ? 1.15 * Math.pow(2.6 / 1.15, 1 - kr) : lerp(6, 1.4, kr); tf(s.camB, `translate(810 480) scale(${zB}) translate(${-lerp(1040, 1000, kr)} ${-lerp(SHORT ? 720 : 790, SHORT ? 660 : 620, kr)})`); op(s.cor.pot.water, 1);
     cYouBackRun(s.you, 810, lerp(700, 560, kr), .9, t);
-    const tw = xHas(j, "week") ? a("week", .7) : 1e9; popAt(s.wk, 520, 230, t, tw - .1, .75); popAt(s.loop, 1400, 560, t, tw + .3, .9);
-    popAt(s.tag, 810, 70, t, t0 - .2); op(s.tag, u < 1 ? 1 : 0); popAt(s.tag2, 810, 70, t, t0 + 1); op(s.tag2, t > t0 + 1 && t < a("female", .8) - .1 ? 1 : 0); popAt(s.tag3, 810, 70, t, a("female", .8) - .1); };
+    const tw = xHas(j, "week") ? a("week", .7) : 1e9; popAt(s.wk, 520, 230, t, tw - .1, .75);
+    if (xHas("j7b", "egg")) { const W4 = ["egg", "larva", "pupa", "adult"].map(w => xW("j7b", w) - .15); popAt(s.loop, 1400, 560, t, W4[0] - .1, .9);
+      s.loop.st.forEach((g, i) => op(g, ramp(t, W4[i], W4[i] + .25))); s.loop.ar.forEach((g, i) => op(g, ramp(t, W4[Math.min(3, i + 1)] - .1 + (i === 3 ? .5 : 0), W4[Math.min(3, i + 1)] + .2 + (i === 3 ? .5 : 0)))); }
+    else popAt(s.loop, 1400, 560, t, tw + .3, .9);
+    popAt(s.tag, 810, 70, t, t0 - .2); op(s.tag, u < 1 ? 1 : 0); const tA = xHas("j7b", "adult") ? xW("j7b", "adult") - .1 : t0 + 1; popAt(s.tag2, 810, 70, t, tA); op(s.tag2, t > tA - .05 ? 1 : 0); op(s.tag3, 0); };
   return s; })();
 
 /* ======================================================================================================================
@@ -178,12 +182,13 @@ S.povNeed = (() => { const s = scene("povNeed", "#ffcf8a", "#ffe8c2"), st = xWho
   s.lm = g19Label(s.ins, "males: plant juices", "#2d6a4f", 44); tf(s.lm, "translate(0 300)");
   s.ins2 = nG(st); el("circle", xA({r: 250, fill: "#fffaf0", "stroke-width": 9}), s.ins2); s.fem = q9Moz(s.ins2, {female: true}); tf(s.fem, "translate(-40 -80) scale(.55)");
   s.eg = nG(s.ins2); for (let i = 0; i < 6; i++) { const e = q9Egg(s.eg, 2.2); tf(e, `translate(${(i - 2.5) * 60} 0) rotate(${i % 2 ? 10 : -10})`); } tf(s.eg, "translate(0 130)"); s.lf = g19Label(s.ins2, "to make her eggs", "#e85d04", 44); tf(s.lf, "translate(0 300)");
-  s.tag = pTag(st, "You: a female mosquito");
-  s.run = t => { const a = (w, f) => xW("j8", w, f), t0 = SC.povNeed.t0, t1 = SC.povNeed.t1, tb = a("blood", .5) - .3, tl = a("looking", .8) - .2;
+  s.tag = pTag(st, "You: a female mosquito"); s.tagM = pTag(st, "You: a mosquito");
+  s.run = t => { const a = (w, f) => xW("j8", w, f), t0 = SC.povNeed.t0, t1 = SC.povNeed.t1, tb = a("blood", .5) - .3, tl = xHas("j8", "looking") ? a("looking", .8) - .2 : t1 + .5,
+      tF = xHas("j8", "flower") ? a("flower") - .3 : a("males", .1) - .1, tFe = xHas("j8", "female") ? a("female") - .1 : t0 - .2;
     s.H.run((t - t0) * .9 + 2 * ease(ramp(t, tl, t1))); tf(s.H, `translate(810 480) rotate(${-4 * ease(ramp(t, tl, tl + 1))}) translate(-810 -480)`);
     cYouBackRun(s.you, 810, 700, 1, t); s.male.fly(0);
-    popAt(s.ins, SHORT ? 1060 : 1300, SHORT ? 330 : 420, t, a("males", .1) - .1, SHORT ? 1.02 : .9); op(s.ins, on(t, a("males", .1) - .1, tb, .2)); popAt(s.ins2, SHORT ? 1060 : 1300, SHORT ? 330 : 420, t, tb, SHORT ? 1.02 : .9); op(s.ins2, on(t, tb, tl, .2)); s.fem.fly(0);
-    popAt(s.tag, 810, 70, t, t0 - .2); };
+    popAt(s.ins, SHORT ? 1015 : 1300, SHORT ? 330 : 420, t, tF, SHORT ? 1.02 : .9); op(s.ins, on(t, tF, tb, .2)); op(s.lm, ramp(t, a("males", .1) - .1, a("males", .1) + .2)); popAt(s.ins2, SHORT ? 1015 : 1300, SHORT ? 330 : 420, t, tb, SHORT ? 1.02 : .9); op(s.ins2, on(t, tb, tl, .2)); s.fem.fly(0);
+    popAt(s.tagM, SHORT ? 560 : 810, 70, t, t0 - .2); op(s.tagM, t < tFe ? 1 : 0); popAt(s.tag, SHORT ? 560 : 810, 70, t, tFe);   /* a Short: the tag steps left of NEA's card */ op(s.tag, t >= tFe - .05 ? 1 : 0); };
   return s; })();
 
 /* ======================================================================================================================

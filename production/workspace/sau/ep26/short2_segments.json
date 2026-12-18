@@ -1,14 +1,14 @@
 {
- "episode": "SAU EP26 short2",
+ "episode": "SAU EP27 short2",
  "title": "Why let out MORE mosquitoes?",
  "tag": "🌏 TheOneApp, Explored",
  "outro": 1.6,
  "kws": [
   [
-   "turn",
-   "stagnant",
-   "STAGNANT WATER",
-   "#2a9d8f"
+   "sg3",
+   "wolbachia",
+   "WOLBACHIA",
+   "#7b2cbf"
   ]
  ],
  "gaps": [
@@ -19,17 +19,45 @@
   {
    "id": "q2",
    "scene": "qcard",
-   "text": "Why does Singapore let out more mosquitoes?",
+   "text": "Why would Singapore let out more mosquitoes?",
    "new": true
   },
   {
-   "id": "sg3s",
+   "id": "basil2",
    "scene": "wolbachia",
-   "text": "Project Wolbachia releases male mosquitoes, carrying a natural bacterium called Wolbachia. Males don't bite. When they mate with wild females, the eggs don't hatch.",
+   "who": "basil",
+   "text": "More mosquitoes?! They'll bite everyone!",
+   "sfx": [
+    [
+     "jiggle@-6",
+     0.2
+    ]
+   ]
+  },
+  {
+   "id": "sgQ",
+   "scene": "wolbachia",
+   "text": "Pip, read the box. Are these males, or females?",
+   "sfx": [
+    [
+     "ping",
+     "box"
+    ],
+    [
+     "ep09_swarm@-12",
+     "these"
+    ]
+   ]
+  },
+  {
+   "id": "sg3",
+   "scene": "wolbachia",
+   "who": "pip",
+   "text": "Males! Project Wolbachia males, carrying a natural bacterium called Wolbachia. And males don't bite!",
    "sfx": [
     [
      "ep09_swarm@-8",
-     "releases"
+     "project"
     ],
     [
      "sparkle",
@@ -38,62 +66,66 @@
     [
      "pop",
      "don't"
-    ],
+    ]
+   ]
+  },
+  {
+   "id": "sgM",
+   "scene": "wolbachia",
+   "text": "When these males meet wild females, what happens to the eggs? Momo, watch!",
+   "sfx": [
+    [
+     "ping",
+     "eggs"
+    ]
+   ]
+  },
+  {
+   "id": "momoW",
+   "scene": "wolbachia",
+   "who": "momo",
+   "text": "The eggs don't hatch! So fewer and fewer mosquitoes grow up!",
+   "sfx": [
     [
      "ep09_tick",
      "hatch"
+    ],
+    [
+     "pop",
+     "fewer#2"
     ]
-   ],
-   "new_cut": true
+   ]
   },
   {
-   "id": "us1s",
-   "scene": "worldUS",
-   "text": "In June twenty twenty-five, the Florida Keys Mosquito Control District, in the USA, released male Wolbachia mosquitoes there too.",
+   "id": "sgR",
+   "scene": "wolbachia",
+   "text": "Did it work? Basil, read the results!",
    "sfx": [
-    [
-     "whoosh",
-     "june"
-    ],
     [
      "ping",
-     "keys"
-    ],
-    [
-     "ep09_swarm@-10",
-     "released"
+     "work"
     ]
-   ],
-   "new_cut": true
+   ]
   },
   {
-   "id": "turn",
-   "scene": "turn",
-   "text": "Aedes mosquitoes breed in clean, stagnant water, even as little as a twenty-cent coin. No water, no new mosquitoes!",
+   "id": "basilW",
+   "scene": "wolbachia",
+   "who": "basil",
+   "text": "By October twenty twenty-six, it covered more than half of Singapore's homes. In release areas, the risk of dengue fell by more than seventy per cent!",
    "sfx": [
     [
-     "riser@-8",
-     0.0
+     "ding",
+     "october"
     ],
     [
-     "drip",
-     "stagnant"
+     "lamp_click",
+     "half"
     ],
     [
-     "ep03_coin",
-     "coin"
-    ],
-    [
-     "splash@-6",
-     "no"
-    ],
-    [
-     "tada@-4",
-     "mosquitoes#2"
+     "tada@-6",
+     "seventy"
     ]
-   ],
-   "new_cut": true,
-   "hold": 0.4
+   ]
   },
   {
    "id": "watch",

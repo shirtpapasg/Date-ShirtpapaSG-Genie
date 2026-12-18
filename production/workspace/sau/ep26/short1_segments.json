@@ -1,11 +1,11 @@
 {
- "episode": "SAU EP26 short1",
+ "episode": "SAU EP27 short1",
  "title": "How does a mosquito find you?",
  "tag": "🌏 TheOneApp, Explored",
  "outro": 1.6,
  "kws": [
   [
-   "j10",
+   "j10ms",
    "carbon",
    "CARBON DIOXIDE",
    "#0077b6"
@@ -19,11 +19,11 @@
   {
    "id": "q1",
    "scene": "qcard",
-   "text": "How does a mosquito find you, even in the dark?",
+   "text": "How does a mosquito find you? Let's follow one!",
    "new": true
   },
   {
-   "id": "j0s",
+   "id": "j6",
    "scene": "povEmerge",
    "silent": 2.0,
    "sfx": [
@@ -42,60 +42,69 @@
    ]
   },
   {
-   "id": "j7s",
-   "scene": "povEmerge",
-   "soft": true,
-   "text": "You climb out as an adult, and fly! And you're a female.",
-   "sfx": [
-    [
-     "ep09_wings@-6",
-     "fly"
-    ],
-    [
-     "whoosh",
-     "fly+0.2"
-    ],
-    [
-     "sparkle",
-     "female"
-    ]
-   ],
-   "new_cut": true
-  },
-  {
-   "id": "j8",
+   "id": "j8s",
    "scene": "povNeed",
    "soft": true,
-   "text": "Males drink only plant juices. But you need blood, to make your eggs. So you go looking for a person.",
+   "text": "Ours flies straight past the flower. Pip, read the card: what does she need?",
    "sfx": [
     [
      "ep09_buzz@-14",
      0.0
     ],
     [
-     "ep06_slurp@-8",
+     "whoosh@-8",
+     "past"
+    ],
+    [
+     "ping",
+     "need"
+    ]
+   ],
+   "new_cut": true
+  },
+  {
+   "id": "j8p",
+   "scene": "povNeed",
+   "who": "pip",
+   "text": "Males drink only plant juices. But the female bites! She needs blood, to make her eggs.",
+   "sfx": [
+    [
+     "ep06_slurp@-10",
      "juices"
     ],
     [
      "pop",
-     "eggs"
+     "female"
     ],
     [
-     "whoosh@-6",
-     "looking"
+     "pop",
+     "eggs"
     ]
    ]
   },
   {
-   "id": "j10",
+   "id": "j10s",
    "scene": "povHunt",
    "soft": true,
-   "text": "Then you sense it: carbon dioxide, breathed out by someone nearby. Follow it!",
+   "text": "Where is she flying now?",
    "sfx": [
     [
      "ep09_buzz@-12",
      0.0
     ],
+    [
+     "ping",
+     "where"
+    ]
+   ],
+   "new_cut": true
+  },
+  {
+   "id": "j10ms",
+   "scene": "povHunt",
+   "who": "momo",
+   "text": "Along those blue curls! It's carbon dioxide, breathed out by someone nearby. She's going to follow it!",
+   "sfx": [
     [
      "ep07_exhale@-6",
      "carbon"
@@ -108,18 +117,43 @@
      "whoosh",
      "follow"
     ]
+   ],
+   "new_cut": true
+  },
+  {
+   "id": "j10p",
+   "scene": "povHunt",
+   "who": "pip",
+   "text": "The card says a mosquito can sense it from more than nine metres away!",
+   "sfx": [
+    [
+     "pop",
+     "nine"
+    ]
    ]
   },
   {
    "id": "j12",
    "scene": "povClose",
    "soft": true,
-   "text": "Closer up, you smell skin, and feel warmth. There! A warm arm!",
+   "text": "Closer now. What else is she sensing?",
    "sfx": [
     [
      "ep09_buzz@-8",
      0.0
     ],
+    [
+     "ping",
+     "else"
+    ]
+   ]
+  },
+  {
+   "id": "j12b",
+   "scene": "povClose",
+   "who": "basil",
+   "text": "She can smell the skin! And it's warm. She can feel the warmth!",
+   "sfx": [
     [
      "ep07_sniff@-4",
      "smell"
@@ -127,12 +161,21 @@
     [
      "sun_whoosh@-8",
      "warmth"
-    ],
-    [
-     "ep09_buzz@-4",
-     "there"
     ]
    ]
+  },
+  {
+   "id": "j12ms",
+   "scene": "povClose",
+   "who": "momo",
+   "text": "First our breath, then our smell, then our warmth!",
+   "sfx": [
+    [
+     "ep09_buzz@-4",
+     "warmth"
+    ]
+   ],
+   "new_cut": true
   },
   {
    "id": "j13",

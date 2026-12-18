@@ -1,791 +1,1195 @@
 1
-00:00:05,290 --> 00:00:05,390
-Bzzz!
+00:00:05,640 --> 00:00:06,510
+See that little bit of
 
 2
-00:00:05,390 --> 00:00:07,360
-That little bit of water
+00:00:06,510 --> 00:00:08,650
+water in the flowerpot plate?
 
 3
-00:00:07,360 --> 00:00:08,950
-in the flowerpot plate can
+00:00:08,650 --> 00:00:10,140
+Something grows in there,
 
 4
-00:00:08,950 --> 00:00:11,140
-become a mosquito nursery!
+00:00:10,140 --> 00:00:11,090
+and then it comes looking
 
 5
-00:00:11,140 --> 00:00:12,480
-And the mosquito that grows
+00:00:11,090 --> 00:00:12,100
+for you!
 
 6
-00:00:12,480 --> 00:00:13,740
-there can find you by
+00:00:12,100 --> 00:00:13,540
+So, what is it?
 
 7
-00:00:13,740 --> 00:00:14,870
-your breath.
+00:00:13,540 --> 00:00:14,460
+And how do we stop
 
 8
-00:00:14,870 --> 00:00:15,810
-So how do we stop
-
-9
-00:00:15,810 --> 00:00:16,542
+00:00:14,460 --> 00:00:15,208
 it?
 
-10
-00:00:16,542 --> 00:00:17,392
+9
+00:00:15,208 --> 00:00:16,058
 Easy!
 
-11
-00:00:17,392 --> 00:00:18,622
+10
+00:00:16,058 --> 00:00:17,288
 Mosquitoes only come out at
 
-12
-00:00:18,622 --> 00:00:19,422
+11
+00:00:17,288 --> 00:00:18,088
 night.
 
-13
-00:00:19,422 --> 00:00:20,042
+12
+00:00:18,088 --> 00:00:18,708
 In the daytime,
 
-14
-00:00:20,042 --> 00:00:21,445
+13
+00:00:18,708 --> 00:00:19,923
 I'm safe!
 
+14
+00:00:19,923 --> 00:00:21,543
+Are you sure, Basil?
+
 15
-00:00:21,445 --> 00:00:21,985
-Not quite,
+00:00:21,543 --> 00:00:22,623
+What time does that clock
 
 16
-00:00:21,985 --> 00:00:23,075
-Basil!
+00:00:22,623 --> 00:00:23,543
+say?
 
 17
-00:00:23,075 --> 00:00:24,735
-The Aedes mosquito,
+00:00:23,543 --> 00:00:24,643
+And what just flew past
 
 18
-00:00:24,735 --> 00:00:26,005
-which can spread a disease
+00:00:24,643 --> 00:00:25,756
+your nose?
 
 19
-00:00:26,005 --> 00:00:27,115
-called dengue,
+00:00:25,756 --> 00:00:26,606
+Half past three in the
 
 20
-00:00:27,115 --> 00:00:29,295
-bites mostly in the daytime.
+00:00:26,606 --> 00:00:27,626
+afternoon.
 
 21
-00:00:29,295 --> 00:00:31,225
-And last time's question: how
+00:00:27,626 --> 00:00:29,056
+And that's a mosquito!
 
 22
-00:00:31,225 --> 00:00:32,615
-can a mosquito find you,
+00:00:29,056 --> 00:00:30,505
+In the daytime?!
 
 23
-00:00:32,615 --> 00:00:34,095
-even in the dark?
+00:00:30,505 --> 00:00:31,795
+Pip, read the poster on the
 
 24
-00:00:34,095 --> 00:00:35,095
-You breathe out a gas
+00:00:31,795 --> 00:00:32,681
+wall!
 
 25
-00:00:35,095 --> 00:00:37,085
-called carbon dioxide,
+00:00:32,681 --> 00:00:34,641
+The Aedes mosquito can spread
 
 26
-00:00:37,085 --> 00:00:38,415
-and a mosquito senses it
+00:00:34,641 --> 00:00:35,791
+a disease called dengue.
 
 27
-00:00:38,415 --> 00:00:40,665
-from more than 9 m (30 ft) away.
+00:00:35,791 --> 00:00:37,571
+And it bites mostly in
 
 28
-00:00:40,665 --> 00:00:41,475
-Closer up,
+00:00:37,571 --> 00:00:38,845
+the daytime!
 
 29
-00:00:41,475 --> 00:00:42,585
-it smells your skin,
+00:00:38,845 --> 00:00:39,685
+Uh-oh.
 
 30
-00:00:42,585 --> 00:00:44,342
-and feels your warmth.
+00:00:39,685 --> 00:00:40,475
+So how does it find
 
 31
-00:00:44,342 --> 00:00:45,592
-Welcome to TheOneApp,
+00:00:40,475 --> 00:00:41,549
+me?
 
 32
-00:00:45,592 --> 00:00:46,842
-Explored!
+00:00:41,549 --> 00:00:42,989
+That was last time's question
 
 33
-00:00:46,842 --> 00:00:47,332
-Today,
+00:00:42,989 --> 00:00:43,929
+too!
 
 34
-00:00:47,332 --> 00:00:48,712
-you'll become a mosquito,
+00:00:43,929 --> 00:00:44,989
+Even in the dark,
 
 35
-00:00:48,712 --> 00:00:50,152
-from egg to grown-up,
+00:00:44,989 --> 00:00:46,529
+a tiny mosquito knows where
 
 36
-00:00:50,152 --> 00:00:51,602
-and see how Singapore,
+00:00:46,529 --> 00:00:47,549
+you are.
 
 37
-00:00:51,602 --> 00:00:53,012
-India and the USA fight
+00:00:47,549 --> 00:00:48,739
+How does a mosquito find
 
 38
-00:00:53,012 --> 00:00:53,972
-back.
+00:00:48,739 --> 00:00:49,479
+you?
 
 39
-00:00:53,972 --> 00:00:55,389
-Let's go!
+00:00:49,479 --> 00:00:50,079
+It sees me!
 
 40
-00:00:55,389 --> 00:00:56,649
-Are you ready?
+00:00:50,079 --> 00:00:52,100
+It has big eyes!
 
 41
-00:00:56,649 --> 00:00:57,689
-Three!
+00:00:52,100 --> 00:00:53,410
+In the dark?
 
 42
-00:00:57,689 --> 00:00:58,679
-Two!
+00:00:53,410 --> 00:00:54,780
+Nobody can see much in
 
 43
-00:00:58,679 --> 00:00:59,679
-One!
+00:00:54,780 --> 00:00:55,810
+the dark.
 
 44
-00:00:59,679 --> 00:01:00,839
-Go!
+00:00:55,810 --> 00:00:57,828
+It must sense something else!
 
 45
-00:01:04,480 --> 00:01:06,860
-You're one tiny mosquito egg,
+00:00:57,828 --> 00:00:59,208
+Here's a clue.
 
 46
-00:01:06,860 --> 00:01:08,110
-stuck to the wet wall
+00:00:59,208 --> 00:01:01,058
+Breathe out onto your hand.
 
 47
-00:01:08,110 --> 00:01:09,670
-of a flowerpot plate,
+00:01:01,058 --> 00:01:02,428
+What do you feel?
 
 48
-00:01:09,670 --> 00:01:11,440
-just above the water.
+00:01:02,428 --> 00:01:04,099
+And what's in that breath?
 
 49
-00:01:14,085 --> 00:01:15,135
-When water covers you,
+00:01:04,099 --> 00:01:05,539
+It's warm and damp!
 
 50
-00:01:15,135 --> 00:01:16,545
-you hatch!
+00:01:05,539 --> 00:01:06,569
+And we breathe out carbon
 
 51
-00:01:16,725 --> 00:01:17,835
-Now you're a larva,
+00:01:06,569 --> 00:01:07,769
+dioxide.
 
 52
-00:01:17,835 --> 00:01:19,105
-a wriggler.
+00:01:07,769 --> 00:01:09,359
+Maybe the mosquito follows our
 
 53
-00:01:19,375 --> 00:01:20,635
-You wriggle near the water's
+00:01:09,359 --> 00:01:10,649
+breath!
 
 54
-00:01:20,635 --> 00:01:21,315
-surface,
+00:01:10,887 --> 00:01:12,137
+Welcome to TheOneApp,
 
 55
-00:01:21,315 --> 00:01:22,989
-and grow fast.
+00:01:12,137 --> 00:01:13,387
+Explored!
 
 56
-00:01:22,989 --> 00:01:24,269
-In about 4 days,
+00:01:13,387 --> 00:01:15,027
+Today, we'll shrink as small as
 
 57
-00:01:24,269 --> 00:01:25,919
-you become a pupa.
+00:01:15,027 --> 00:01:16,287
+a mosquito egg,
 
 58
-00:01:26,109 --> 00:01:27,679
-You don't eat.
+00:01:16,287 --> 00:01:17,887
+test Momo's idea,
 
 59
-00:01:27,839 --> 00:01:29,109
-You float near the surface,
+00:01:17,887 --> 00:01:19,187
+and see Singapore,
 
 60
-00:01:29,109 --> 00:01:30,629
-and change.
+00:01:19,187 --> 00:01:20,557
+India and the USA fight
 
 61
-00:01:33,080 --> 00:01:34,060
-2 days later,
+00:01:20,557 --> 00:01:21,649
+back!
 
 62
-00:01:34,060 --> 00:01:34,850
-you climb out as an
+00:01:21,649 --> 00:01:22,909
+Are you ready?
 
 63
-00:01:34,850 --> 00:01:35,520
-adult,
+00:01:22,909 --> 00:01:23,949
+Three!
 
 64
-00:01:35,520 --> 00:01:36,970
-and fly!
+00:01:23,949 --> 00:01:24,939
+Two!
 
 65
-00:01:37,240 --> 00:01:38,320
-Egg to adult in about
+00:01:24,939 --> 00:01:25,939
+One!
 
 66
-00:01:38,320 --> 00:01:39,550
-a week.
+00:01:25,939 --> 00:01:27,099
+Go!
 
 67
-00:01:39,720 --> 00:01:41,468
-And you're a female.
+00:01:30,740 --> 00:01:33,050
+You're one tiny mosquito egg,
 
 68
-00:01:41,468 --> 00:01:44,198
-Males drink only plant juices.
+00:01:33,050 --> 00:01:34,010
+on the wet wall of
 
 69
-00:01:44,348 --> 00:01:45,438
-But you need blood,
+00:01:34,010 --> 00:01:35,920
+a flowerpot plate.
 
 70
-00:01:45,438 --> 00:01:47,108
-to make your eggs.
+00:01:36,070 --> 00:01:37,470
+Pip, what are all those little
 
 71
-00:01:47,278 --> 00:01:48,308
-So you go looking for
+00:01:37,470 --> 00:01:39,292
+black things beside you?
 
 72
-00:01:48,308 --> 00:01:49,678
-a person.
+00:01:39,292 --> 00:01:40,662
+More eggs!
 
 73
-00:01:52,131 --> 00:01:53,881
-Then you sense it: carbon
+00:01:40,662 --> 00:01:41,452
+A whole row,
 
 74
-00:01:53,881 --> 00:01:54,921
-dioxide,
+00:01:41,452 --> 00:01:42,732
+stuck to the wall like glue.
 
 75
-00:01:54,921 --> 00:01:57,201
-breathed out by someone nearby.
+00:01:42,732 --> 00:01:44,442
+And they're just above the
 
 76
-00:01:57,381 --> 00:01:58,841
-Follow it!
+00:01:44,442 --> 00:01:45,082
+water,
 
 77
-00:02:00,877 --> 00:02:01,547
-Closer up,
+00:01:45,082 --> 00:01:46,347
+not in it!
 
 78
-00:02:01,547 --> 00:02:02,517
-you smell skin,
+00:01:46,347 --> 00:01:48,477
+So why aren't they hatching?
 
 79
-00:02:02,517 --> 00:02:04,207
-and feel warmth.
+00:01:48,667 --> 00:01:50,359
+What are they waiting for?
 
 80
-00:02:04,417 --> 00:02:05,627
-There!
+00:01:50,359 --> 00:01:51,199
+Water!
 
 81
-00:02:05,817 --> 00:02:07,387
-A warm arm!
+00:01:51,199 --> 00:01:52,269
+Maybe they're waiting for the
 
 82
-00:02:09,625 --> 00:02:09,945
-Phew,
+00:01:52,269 --> 00:01:54,159
+water to reach them!
 
 83
-00:02:09,945 --> 00:02:11,185
-no bite!
+00:01:57,196 --> 00:01:58,686
+The water covered the eggs, and look,
 
 84
-00:02:11,185 --> 00:02:12,225
-And it all started in
+00:01:58,686 --> 00:01:59,636
+they hatch!
 
 85
-00:02:12,225 --> 00:02:14,258
-one little flowerpot plate!
+00:01:59,636 --> 00:02:00,920
+I was right!
 
 86
-00:02:14,258 --> 00:02:15,138
-Then why don't we just
+00:02:00,920 --> 00:02:02,700
+Now it can wriggle!
 
 87
-00:02:15,138 --> 00:02:16,817
-stop the water?
+00:02:02,910 --> 00:02:04,270
+This is called a larva,
 
 88
-00:02:16,817 --> 00:02:18,107
-Exactly!
+00:02:04,270 --> 00:02:05,760
+or a wriggler.
 
 89
-00:02:18,107 --> 00:02:20,457
-Aedes mosquitoes breed in clean,
+00:02:05,970 --> 00:02:06,680
+Momo,
 
 90
-00:02:20,457 --> 00:02:21,797
-stagnant water,
+00:02:06,680 --> 00:02:07,730
+why does it keep swimming
 
 91
-00:02:21,797 --> 00:02:22,717
-even as little as a
+00:02:07,730 --> 00:02:09,209
+up to the surface?
 
 92
-00:02:22,717 --> 00:02:24,247
-20-cent coin.
+00:02:09,209 --> 00:02:10,709
+Look at its tail!
 
 93
-00:02:24,247 --> 00:02:25,017
-No water,
+00:02:10,709 --> 00:02:11,939
+A little tube pokes up
 
 94
-00:02:25,017 --> 00:02:26,757
-no new mosquitoes!
+00:02:11,939 --> 00:02:13,129
+through the surface.
 
 95
-00:02:27,311 --> 00:02:28,381
-In Singapore,
+00:02:13,129 --> 00:02:14,940
+It's breathing air!
 
 96
-00:02:28,381 --> 00:02:29,141
-NEA,
+00:02:14,940 --> 00:02:17,010
+Pip, read the calendar.
 
 97
-00:02:29,141 --> 00:02:31,431
-the National Environment Agency,
+00:02:17,230 --> 00:02:18,510
+How many days has it
 
 98
-00:02:31,431 --> 00:02:32,711
-asks every home to do
+00:02:18,510 --> 00:02:19,738
+been a larva?
 
 99
-00:02:32,711 --> 00:02:34,081
-the Mozzie Wipeout,
+00:02:19,738 --> 00:02:21,328
+About 4 days!
 
 100
-00:02:34,081 --> 00:02:35,611
-at least once a week.
+00:02:21,328 --> 00:02:23,449
+And look, it's changed shape!
 
 101
-00:02:35,611 --> 00:02:37,191
-B: break up hardened soil
+00:02:23,449 --> 00:02:24,759
+This new shape is called
 
 102
-00:02:37,191 --> 00:02:38,651
-in plant pots.
+00:02:24,759 --> 00:02:26,039
+a pupa.
 
 103
-00:02:38,651 --> 00:02:40,361
-L: lift and empty flowerpot
+00:02:26,239 --> 00:02:28,087
+Momo, is it eating?
 
 104
-00:02:40,361 --> 00:02:41,411
-plates.
+00:02:28,087 --> 00:02:28,967
+No!
 
 105
-00:02:41,411 --> 00:02:43,351
-O: overturn pails.
+00:02:28,967 --> 00:02:30,237
+It doesn't eat.
 
 106
-00:02:43,351 --> 00:02:44,511
-C: change the water in
+00:02:30,237 --> 00:02:31,217
+It just seems to float
 
 107
-00:02:44,511 --> 00:02:45,661
-vases.
+00:02:31,217 --> 00:02:32,027
+near the surface,
 
 108
-00:02:45,661 --> 00:02:48,023
-K: keep roof gutters clear.
+00:02:32,027 --> 00:02:33,607
+and change.
 
 109
-00:02:48,023 --> 00:02:49,333
-And Singapore has a second
+00:02:36,850 --> 00:02:37,850
+Out it climbs,
 
 110
-00:02:49,333 --> 00:02:51,384
-trick: more mosquitoes!
+00:02:37,850 --> 00:02:39,680
+and now it can fly!
 
 111
-00:02:51,384 --> 00:02:52,714
-More mosquitoes?!
+00:02:39,850 --> 00:02:40,660
+Basil,
 
 112
-00:02:52,714 --> 00:02:54,297
-They'll bite everyone!
+00:02:40,660 --> 00:02:41,870
+how many different shapes has
 
 113
-00:02:54,297 --> 00:02:55,597
-Not these!
+00:02:41,870 --> 00:02:42,836
+it had?
 
 114
-00:02:55,597 --> 00:02:58,827
-Project Wolbachia releases male mosquitoes,
+00:02:42,836 --> 00:02:44,086
+An egg, a larva, a pupa,
 
 115
-00:02:58,827 --> 00:03:00,837
-carrying a natural bacterium called
+00:02:44,086 --> 00:02:45,506
+and now an adult!
 
 116
-00:03:00,837 --> 00:03:02,147
-Wolbachia.
+00:02:45,506 --> 00:02:46,957
+Four stages!
 
 117
-00:03:02,147 --> 00:03:03,777
-Males don't bite.
+00:02:46,957 --> 00:02:47,997
+Two more days on the
 
 118
-00:03:03,777 --> 00:03:04,797
-When they mate with wild
+00:02:47,997 --> 00:02:49,167
+calendar.
 
 119
-00:03:04,797 --> 00:03:05,677
-females,
+00:02:49,167 --> 00:02:50,267
+Egg to adult in about
 
 120
-00:03:05,677 --> 00:03:07,377
-the eggs don't hatch.
+00:02:50,267 --> 00:02:51,578
+a week!
 
 121
-00:03:07,377 --> 00:03:09,497
-By October 2026,
+00:02:51,578 --> 00:02:52,568
+That one sips from a
 
 122
-00:03:09,497 --> 00:03:10,627
-it covered more than half
+00:02:52,568 --> 00:02:53,878
+flower.
 
 123
-00:03:10,627 --> 00:03:12,667
-of all homes in Singapore,
+00:02:54,048 --> 00:02:56,418
+Ours flies straight past.
 
 124
-00:03:12,667 --> 00:03:14,097
-and in release areas,
+00:02:56,588 --> 00:02:58,888
+Pip, read NEA's card: what does
 
 125
-00:03:14,097 --> 00:03:15,487
-the risk of dengue fell
+00:02:58,888 --> 00:02:59,968
+she need?
 
 126
-00:03:15,487 --> 00:03:17,845
-by more than 70%.
+00:02:59,968 --> 00:03:02,328
+Males drink only plant juices.
 
 127
-00:03:17,845 --> 00:03:18,715
-In India,
+00:03:02,328 --> 00:03:04,148
+But the female bites!
 
 128
-00:03:18,715 --> 00:03:20,385
-dengue mosquitoes can breed in
+00:03:04,148 --> 00:03:05,058
+She needs blood,
 
 129
-00:03:20,385 --> 00:03:22,055
-water coolers and tanks at
+00:03:05,058 --> 00:03:06,529
+to make her eggs.
 
 130
-00:03:22,055 --> 00:03:22,975
-home.
+00:03:06,529 --> 00:03:07,399
+So she's out looking for
 
 131
-00:03:22,975 --> 00:03:24,725
-India's National Center for Vector
+00:03:07,399 --> 00:03:08,379
+a person.
 
 132
-00:03:24,725 --> 00:03:27,355
-Borne Diseases Control says: once
+00:03:08,379 --> 00:03:09,909
+Like me!
 
 133
-00:03:27,355 --> 00:03:28,235
-a week,
+00:03:12,346 --> 00:03:12,976
+Momo,
 
 134
-00:03:28,235 --> 00:03:28,935
-empty,
+00:03:12,976 --> 00:03:14,416
+it's your idea.
 
 135
-00:03:28,935 --> 00:03:30,585
-scrub and dry coolers and
+00:03:14,686 --> 00:03:16,520
+Where is she flying now?
 
 136
-00:03:30,585 --> 00:03:31,565
-containers,
+00:03:16,520 --> 00:03:18,220
+Along those blue curls!
 
 137
-00:03:31,565 --> 00:03:33,536
-and cover water tanks.
+00:03:18,220 --> 00:03:19,790
+It's carbon dioxide,
 
 138
-00:03:33,536 --> 00:03:34,596
-In the USA,
+00:03:19,790 --> 00:03:21,640
+breathed out by someone nearby.
 
 139
-00:03:34,596 --> 00:03:36,716
-the same Aedes mosquito lives
+00:03:21,640 --> 00:03:23,320
+She's going to follow it!
 
 140
-00:03:36,716 --> 00:03:38,336
-in the Florida Keys.
+00:03:23,320 --> 00:03:25,156
+My idea was right!
 
 141
-00:03:38,336 --> 00:03:40,416
-In June 2025,
+00:03:25,156 --> 00:03:26,446
+The card says a mosquito
 
 142
-00:03:40,416 --> 00:03:42,416
-the Florida Keys Mosquito Control
+00:03:26,446 --> 00:03:27,726
+can sense it from more
 
 143
-00:03:42,416 --> 00:03:45,356
-District released male Wolbachia mosquitoes
+00:03:27,726 --> 00:03:29,836
+than 9 m (30 ft) away!
 
 144
-00:03:45,356 --> 00:03:46,416
-there too.
+00:03:31,872 --> 00:03:33,432
+Closer now.
 
 145
-00:03:46,416 --> 00:03:48,566
-And the US CDC says:
+00:03:33,602 --> 00:03:35,410
+What else is she sensing?
 
 146
-00:03:48,566 --> 00:03:49,426
-once a week,
+00:03:35,410 --> 00:03:36,810
+She can smell the skin!
 
 147
-00:03:49,426 --> 00:03:50,666
-empty and scrub,
+00:03:36,810 --> 00:03:37,920
+And it's warm.
 
 148
-00:03:50,666 --> 00:03:51,326
-turn over,
+00:03:37,920 --> 00:03:39,667
+She can feel the warmth!
 
 149
-00:03:51,326 --> 00:03:51,986
-cover,
+00:03:39,667 --> 00:03:40,527
+First our breath,
 
 150
-00:03:51,986 --> 00:03:53,356
-or throw out anything that
+00:03:40,527 --> 00:03:41,277
+then our smell,
 
 151
-00:03:53,356 --> 00:03:54,615
-holds water.
+00:03:41,277 --> 00:03:42,367
+then our warmth.
 
 152
-00:03:54,615 --> 00:03:55,345
-Three countries,
+00:03:42,367 --> 00:03:44,457
+That's how she finds us!
 
 153
-00:03:55,345 --> 00:03:56,945
-one rule: stop the water,
+00:03:46,702 --> 00:03:48,262
+Phew, no bite!
 
 154
-00:03:56,945 --> 00:03:58,540
-every week!
+00:03:48,262 --> 00:03:49,302
+And it all started in
 
 155
-00:03:58,540 --> 00:04:00,060
-Textbook links!
+00:03:49,302 --> 00:03:51,330
+one little flowerpot plate!
 
 156
-00:04:00,060 --> 00:04:01,100
-In Primary Three,
+00:03:51,330 --> 00:03:53,560
+So, buddies: what did every egg need,
 
 157
-00:04:01,100 --> 00:04:02,250
-you learn that the mosquito
+00:03:53,560 --> 00:03:55,014
+before it could hatch?
 
 158
-00:04:02,250 --> 00:04:03,550
-has four stages in its
+00:03:55,014 --> 00:03:55,874
+Water!
 
 159
-00:04:03,550 --> 00:04:05,300
-life cycle: the egg,
+00:03:55,874 --> 00:03:57,838
+No water, no hatching!
 
 160
-00:04:05,300 --> 00:04:06,300
-the larva,
+00:03:57,838 --> 00:03:59,288
+How much water?
 
 161
-00:04:06,300 --> 00:04:08,190
-the pupa and the adult.
+00:03:59,288 --> 00:04:01,406
+Pip, read NEA's card!
 
 162
-00:04:08,190 --> 00:04:09,540
-And in Primary Six,
+00:04:01,406 --> 00:04:03,626
+Aedes mosquitoes breed in clean,
 
 163
-00:04:09,540 --> 00:04:11,550
-you learn about populations.
+00:04:03,626 --> 00:04:05,006
+stagnant water,
 
 164
-00:04:11,550 --> 00:04:12,980
-When fewer eggs hatch,
+00:04:05,006 --> 00:04:05,836
+even as little as a
 
 165
-00:04:12,980 --> 00:04:15,880
-the mosquito population gets smaller.
+00:04:05,836 --> 00:04:07,409
+20-cent coin!
 
 166
-00:04:16,121 --> 00:04:16,751
-Try this,
+00:04:07,409 --> 00:04:09,199
+Then let's stop the water!
 
 167
-00:04:16,751 --> 00:04:18,061
-with a grown-up!
+00:04:09,199 --> 00:04:09,809
+No water,
 
 168
-00:04:18,061 --> 00:04:19,041
-Go on a water hunt
+00:04:09,809 --> 00:04:11,709
+no new mosquitoes!
 
 169
-00:04:19,041 --> 00:04:20,121
-at home.
+00:04:12,253 --> 00:04:13,383
+In Singapore,
 
 170
-00:04:20,121 --> 00:04:20,971
-Tip out the water in
+00:04:13,383 --> 00:04:14,113
+NEA,
 
 171
-00:04:20,971 --> 00:04:22,221
-flowerpot plates,
+00:04:14,113 --> 00:04:16,223
+the National Environment Agency,
 
 172
-00:04:22,221 --> 00:04:23,671
-pails and vases,
+00:04:16,223 --> 00:04:18,513
+calls this the Mozzie Wipeout.
 
 173
-00:04:23,671 --> 00:04:25,031
-and scrub the sides,
+00:04:18,513 --> 00:04:20,283
+Each letter is a job.
 
 174
-00:04:25,031 --> 00:04:26,451
-where eggs stick.
+00:04:20,283 --> 00:04:20,913
+Basil,
 
 175
-00:04:26,451 --> 00:04:27,701
-Leave anything up high to
+00:04:20,913 --> 00:04:22,326
+read the first two!
 
 176
-00:04:27,701 --> 00:04:28,931
-grown-ups.
+00:04:22,326 --> 00:04:23,536
+B: break up hardened soil
 
 177
-00:04:28,931 --> 00:04:30,411
-Every week!
+00:04:23,536 --> 00:04:24,836
+in plant pots.
 
 178
-00:04:30,748 --> 00:04:32,138
-Think about it!
+00:04:24,836 --> 00:04:26,146
+L: lift and empty flowerpot
 
 179
-00:04:32,138 --> 00:04:33,328
-A car drives under an
+00:04:26,146 --> 00:04:27,190
+plates.
 
 180
-00:04:33,328 --> 00:04:35,548
-ERP gantry without stopping,
+00:04:27,190 --> 00:04:29,100
+O: overturn pails.
 
 181
-00:04:35,548 --> 00:04:37,138
-but it still pays.
+00:04:29,100 --> 00:04:29,960
+C: change the water in
 
 182
-00:04:37,138 --> 00:04:38,968
-How does the gantry know?
+00:04:29,960 --> 00:04:31,165
+vases.
 
 183
-00:04:38,968 --> 00:04:40,778
-Answer next time!
+00:04:31,165 --> 00:04:33,265
+K: keep roof gutters clear.
 
 184
-00:04:41,128 --> 00:04:42,478
-So remember.
+00:04:33,265 --> 00:04:34,025
+And do it all at
 
 185
-00:04:42,478 --> 00:04:43,678
-A mosquito grows up in
+00:04:34,025 --> 00:04:35,837
+least once a week!
 
 186
-00:04:43,678 --> 00:04:44,738
-a little water,
+00:04:35,837 --> 00:04:37,277
+And Singapore has a second
 
 187
-00:04:44,738 --> 00:04:45,878
-and the female finds you
+00:04:37,277 --> 00:04:38,627
+trick: it lets out more
 
 188
-00:04:45,878 --> 00:04:46,818
-by your breath,
+00:04:38,627 --> 00:04:39,967
+mosquitoes!
 
 189
-00:04:46,818 --> 00:04:48,568
-smell and warmth.
+00:04:39,967 --> 00:04:41,668
+Why would anyone do that?
 
 190
-00:04:48,568 --> 00:04:49,308
-So every week,
+00:04:41,668 --> 00:04:43,008
+More mosquitoes?!
 
 191
-00:04:49,308 --> 00:04:50,808
-stop the water!
+00:04:43,008 --> 00:04:44,577
+They'll bite everyone!
 
 192
-00:04:50,808 --> 00:04:52,318
-From one flowerpot plate,
+00:04:44,577 --> 00:04:46,317
+Pip, read the box.
 
 193
-00:04:52,318 --> 00:04:54,708
-to whole countries fighting back!
+00:04:46,317 --> 00:04:47,107
+Are these males,
 
 194
-00:04:55,205 --> 00:04:57,365
-Now you know!
+00:04:47,107 --> 00:04:48,717
+or females?
 
 195
-00:04:57,905 --> 00:04:58,565
-Grown-ups,
+00:04:48,738 --> 00:04:49,658
+Males!
 
 196
-00:04:58,565 --> 00:04:59,865
-if you liked this,
+00:04:49,658 --> 00:04:51,538
+Project Wolbachia males,
 
 197
-00:04:59,865 --> 00:05:01,345
-click like and subscribe for
+00:04:51,538 --> 00:04:53,368
+carrying a natural bacterium called
 
 198
-00:05:01,345 --> 00:05:03,355
+00:04:53,368 --> 00:04:53,978
+Wolbachia.
+
+199
+00:04:53,978 --> 00:04:56,575
+And males don't bite!
+
+200
+00:04:56,575 --> 00:04:57,905
+When these males meet wild
+
+201
+00:04:57,905 --> 00:04:58,825
+females,
+
+202
+00:04:58,825 --> 00:05:00,615
+what happens to the eggs?
+
+203
+00:05:00,615 --> 00:05:02,017
+Momo, watch!
+
+204
+00:05:02,017 --> 00:05:03,477
+The eggs don't hatch!
+
+205
+00:05:03,477 --> 00:05:05,117
+So fewer and fewer mosquitoes
+
+206
+00:05:05,117 --> 00:05:06,279
+grow up!
+
+207
+00:05:06,279 --> 00:05:07,549
+Did it work?
+
+208
+00:05:07,549 --> 00:05:08,169
+Basil,
+
+209
+00:05:08,169 --> 00:05:09,501
+read the results!
+
+210
+00:05:09,501 --> 00:05:11,241
+By October 2026,
+
+211
+00:05:11,241 --> 00:05:12,461
+it covered more than half
+
+212
+00:05:12,461 --> 00:05:14,311
+of Singapore's homes.
+
+213
+00:05:14,311 --> 00:05:15,271
+In release areas,
+
+214
+00:05:15,271 --> 00:05:16,571
+the risk of dengue fell
+
+215
+00:05:16,571 --> 00:05:18,936
+by more than 70%!
+
+216
+00:05:18,936 --> 00:05:20,466
+What about India?
+
+217
+00:05:20,466 --> 00:05:21,796
+Where could mosquitoes breed in
+
+218
+00:05:21,796 --> 00:05:23,056
+a home there?
+
+219
+00:05:23,056 --> 00:05:23,616
+Momo,
+
+220
+00:05:23,616 --> 00:05:24,846
+read the card!
+
+221
+00:05:24,846 --> 00:05:26,646
+In water coolers and tanks!
+
+222
+00:05:26,646 --> 00:05:28,936
+India's dengue experts say: once
+
+223
+00:05:28,936 --> 00:05:30,106
+a week, empty,
+
+224
+00:05:30,106 --> 00:05:31,716
+scrub and dry coolers and
+
+225
+00:05:31,716 --> 00:05:32,336
+containers,
+
+226
+00:05:32,336 --> 00:05:34,381
+and cover water tanks.
+
+227
+00:05:34,381 --> 00:05:35,991
+And in the USA?
+
+228
+00:05:35,991 --> 00:05:37,271
+Pip, read the news from the
+
+229
+00:05:37,271 --> 00:05:38,680
+Florida Keys!
+
+230
+00:05:38,680 --> 00:05:40,490
+In June 2025,
+
+231
+00:05:40,490 --> 00:05:42,230
+the Florida Keys released male
+
+232
+00:05:42,230 --> 00:05:44,443
+Wolbachia mosquitoes too!
+
+233
+00:05:44,443 --> 00:05:45,473
+And what does the US
+
+234
+00:05:45,473 --> 00:05:46,943
+CDC say?
+
+235
+00:05:46,943 --> 00:05:47,503
+Basil,
+
+236
+00:05:47,503 --> 00:05:48,496
+read it!
+
+237
+00:05:48,496 --> 00:05:49,116
+Once a week,
+
+238
+00:05:49,116 --> 00:05:50,166
+empty and scrub,
+
+239
+00:05:50,166 --> 00:05:50,856
+turn over,
+
+240
+00:05:50,856 --> 00:05:51,496
+cover,
+
+241
+00:05:51,496 --> 00:05:52,786
+or throw out anything that
+
+242
+00:05:52,786 --> 00:05:54,191
+holds water!
+
+243
+00:05:54,191 --> 00:05:54,921
+Three countries,
+
+244
+00:05:54,921 --> 00:05:56,521
+one rule: stop the water,
+
+245
+00:05:56,521 --> 00:05:58,112
+every week!
+
+246
+00:05:58,112 --> 00:05:59,632
+Textbook links!
+
+247
+00:05:59,632 --> 00:06:00,842
+In Primary Three,
+
+248
+00:06:00,842 --> 00:06:02,822
+you learn about life cycles.
+
+249
+00:06:02,822 --> 00:06:03,502
+Basil,
+
+250
+00:06:03,502 --> 00:06:05,504
+what were the mosquito's stages?
+
+251
+00:06:05,504 --> 00:06:06,724
+An egg, a larva, a pupa,
+
+252
+00:06:06,724 --> 00:06:07,884
+and an adult.
+
+253
+00:06:07,884 --> 00:06:09,284
+And round again!
+
+254
+00:06:09,284 --> 00:06:10,474
+In Primary Six,
+
+255
+00:06:10,474 --> 00:06:12,494
+you learn about populations.
+
+256
+00:06:12,494 --> 00:06:13,184
+Momo,
+
+257
+00:06:13,184 --> 00:06:14,614
+what happens to a population
+
+258
+00:06:14,614 --> 00:06:16,337
+when fewer eggs hatch?
+
+259
+00:06:16,337 --> 00:06:17,717
+It gets smaller!
+
+260
+00:06:17,717 --> 00:06:18,837
+Fewer eggs hatching,
+
+261
+00:06:18,837 --> 00:06:20,679
+fewer mosquitoes!
+
+262
+00:06:20,679 --> 00:06:21,239
+Try this,
+
+263
+00:06:21,239 --> 00:06:22,659
+with a grown-up: a water
+
+264
+00:06:22,659 --> 00:06:23,949
+hunt at home!
+
+265
+00:06:23,949 --> 00:06:25,309
+How many hiding places for
+
+266
+00:06:25,309 --> 00:06:26,905
+water can you find?
+
+267
+00:06:26,905 --> 00:06:27,725
+None!
+
+268
+00:06:27,725 --> 00:06:29,256
+Our home is dry!
+
+269
+00:06:29,256 --> 00:06:30,856
+Not so fast!
+
+270
+00:06:30,856 --> 00:06:32,756
+I found three: flowerpot plates,
+
+271
+00:06:32,756 --> 00:06:34,505
+pails and vases!
+
+272
+00:06:34,505 --> 00:06:35,575
+So tip out the water,
+
+273
+00:06:35,575 --> 00:06:36,705
+and scrub the sides,
+
+274
+00:06:36,705 --> 00:06:37,935
+where eggs stick.
+
+275
+00:06:37,935 --> 00:06:39,185
+Leave anything up high to
+
+276
+00:06:39,185 --> 00:06:40,155
+grown-ups.
+
+277
+00:06:40,155 --> 00:06:41,785
+Every week!
+
+278
+00:06:42,131 --> 00:06:43,531
+Think about it!
+
+279
+00:06:43,531 --> 00:06:44,781
+A car drives under an
+
+280
+00:06:44,781 --> 00:06:47,291
+ERP gantry without stopping.
+
+281
+00:06:47,291 --> 00:06:49,071
+How does an ERP gantry
+
+282
+00:06:49,071 --> 00:06:50,711
+know a car has paid?
+
+283
+00:06:50,711 --> 00:06:52,521
+Answer next time!
+
+284
+00:06:52,872 --> 00:06:54,692
+So, buddies: how does a mosquito
+
+285
+00:06:54,692 --> 00:06:55,778
+find you?
+
+286
+00:06:55,778 --> 00:06:57,568
+She follows the carbon dioxide
+
+287
+00:06:57,568 --> 00:06:58,904
+we breathe out!
+
+288
+00:06:58,904 --> 00:07:00,344
+Then she smells our skin,
+
+289
+00:07:00,344 --> 00:07:01,923
+and feels our warmth!
+
+290
+00:07:01,923 --> 00:07:02,923
+And she grows up in
+
+291
+00:07:02,923 --> 00:07:04,173
+a little water.
+
+292
+00:07:04,173 --> 00:07:05,013
+So from today,
+
+293
+00:07:05,013 --> 00:07:05,603
+every week,
+
+294
+00:07:05,603 --> 00:07:07,333
+stop the water!
+
+295
+00:07:07,830 --> 00:07:09,990
+Now you know!
+
+296
+00:07:10,530 --> 00:07:11,190
+Grown-ups,
+
+297
+00:07:11,190 --> 00:07:12,490
+if you liked this,
+
+298
+00:07:12,490 --> 00:07:13,970
+click like and subscribe for
+
+299
+00:07:13,970 --> 00:07:15,980
 more science from your world!
