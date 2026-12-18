@@ -86,6 +86,10 @@ the small slab no longer tilts; the hall sign is whole in the hand-washing inser
 corners (sleeve = shirt colour, hand on the sleeve end), legs start higher so they come out from under the hem, rounded shoulders (Bezier). The 46 five-second chunks that
 draw a `person()` were re-rendered (probe: wrap `person`, render every 6th frame); the other chunks are from the first v3 pass (same code otherwise). The Supplier's cape is unchanged.
 Checks (v3): full 648.704 s (old 648.704 s), body 630.683 s, 0 decode errors, -16.0 LUFS, -3.6 dBTP, audio stream md5 identical to v2, captions = the v2 files.
+**v4 (18 Dec)**: the cheese insert (body 450-455.8) no longer has a tube arm: Uncle Lim is flipped, in the `lim_wave` pose, his raised hand on the knife grip (drawn fist); he sinks 0.8 x the knife's travel
+behind the block. Pose-swap sparkle rings (`nofx`) are off in the cheese talk (d21-d25: Pip `nofx`, Momo d22 `co:{nofx}`, Momo d24). A probe (wrap `buddy0`, look for the ring's `#DDD3FF` puffs) lists ~79 more swap rings in the
+episode, all at pose changes at ordinary beats; left as the series' pose-swap effect. Only body 235-245 (b13 bubble layout re-run for Pip's pose) and 435-470 were re-rendered (`render.js 1 3 t0 t1`, chunk aligned) and spliced
+into v3's video with `-c copy` (`-frames:v` exact cuts, 37841 frames); `finish.sh` with `AUDIO_FROM` then made body, full (slate) and preview. `_v4` files.
 Outputs: scratchpad `adv_ep05/` `*_v3` files. `stills.js <outdir> <body t...>` (copied from adv_s1ep06) looks at any frame of the page before a render.
 
 ## THE INTRO IS A PLACEHOLDER (swap it before any release)
