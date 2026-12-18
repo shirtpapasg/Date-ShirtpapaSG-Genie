@@ -105,7 +105,7 @@ S.lastQ = (() => { const s = scene("lastQ", "#0b1d3a", "#1d3557"), st = xWhole(s
   s.P2 = nG(st); s.cam2 = nG(s.P2); xBg(s.cam2, xGrad([[0, "#ffe8c2"], [1, "#f3ead2"]])); s.kid = xKidN(s.cam2); tf(s.kid, "translate(430 1360) scale(2.2)");
   s.sw = eSwirl(s.cam2, "#4cc9f0", 1.2); s.clue = chip(st, "💡 A CLUE", "#2a9d8f", {fs: 44});
   s.lw = g19Label(s.cam2, "🌡️ warm", "#e85d04", 50); s.ld = g19Label(s.cam2, "💧 damp", "#0077b6", 50); s.lc = g19Label(s.cam2, "carbon dioxide", "#0077b6", 54);
-  s.idea = vNote(st, ["💡 Momo's idea:", "the mosquito follows our breath?"], "#2a9d8f", 52);
+  s.idea = vNote(st, ["💡 Momo's idea:", "the mosquito follows our breath?"], "#2a9d8f", 48);   /* 18 Dec: a little smaller, at the right (clear of the boy's hair and the "warm" label) */
   s.rail = vRail(nG(s.stage));
   s.run = t => { const t0 = SC.lastQ.t0, t1 = SC.lastQ.t1, tL = vT0("heartL"), tl = vT0("basilL"), tp = vT0("pipL"); xVis(s.P1, t < tL); xVis(s.P2, t >= tL);
     // P1
@@ -123,7 +123,7 @@ S.lastQ = (() => { const s = scene("lastQ", "#0b1d3a", "#1d3557"), st = xWhole(s
     const tb = vC("heartL", "breathe", tL + .9), kb = ramp(t, tb, tb + .5); s.sw.run(t, kb * (.7 + .3 * Math.sin(t * 2.6))); tf(s.sw, `translate(${545 + 12 * Math.sin(t * 1.3)} 548) scale(1.05) rotate(20)`);
     eCam(s.cam2, t, [[tL, 810, 480, 1], [tL + 3, 790, 500, 1.04], [t1, 780, 500, 1.07]]); popAt(s.clue, 810, 70, t, tL + .1); op(s.clue, ramp(t, tL, tL + .2));
     const tm = vT0("momoL"); popAt(s.lw, 960, 390, t, vC("momoL", "warm", tm + .6) - .05); popAt(s.ld, 1040, 750, t, vC("momoL", "damp", tm + 1.2) - .05); popAt(s.lc, 1190, 560, t, vC("momoL", "carbon", tm + 2.5) - .05);
-    vShow(s.idea, 760, 250, t, vC("momoL", "maybe", tm + 4) - .1, t1 + .3); if (t > vC("momoL", "maybe", tm + 4) - .1) op(s.lc, 1 - ramp(t, vC("momoL", "maybe", tm + 4) - .2, vC("momoL", "maybe", tm + 4)));
+    vShow(s.idea, SHORT ? 760 : 1310, SHORT ? 250 : 210, t, vC("momoL", "maybe", tm + 4) - .1, t1 + .3); if (t > vC("momoL", "maybe", tm + 4) - .1) op(s.lc, 1 - ramp(t, vC("momoL", "maybe", tm + 4) - .2, vC("momoL", "maybe", tm + 4)));
     s.rail.run(t, tl - .3, t1); };
   return s; })();
 
@@ -154,9 +154,21 @@ S.lastQ = (() => { const s = scene("lastQ", "#0b1d3a", "#1d3557"), st = xWhole(s
     op(s.ok, ramp(t, tw + 1.35, tw + 1.55)); };
 })();
 
-/* the rails: the buddies in every narrated scene that has none of its own */
-(function () { const R = {lastQ: 0, turn: {}, wipeout: {}, wolbachia: {skip: ["basil2"]}, worldIN: {}, worldUS: {skip: ["pip2"]}, recap: {}, try: {}, think: {}, close: {}};
-  for (const n in R) { const s = S[n]; if (!s || !R[n]) continue; const r0 = s.run, rail = vRail(nG(s.stage), R[n]); s.rail = rail; s.run = t => { r0(t); rail.run(t, SC[n].t0 + .2, SC[n].t1); }; }
+/* the rails: the buddies in every narrated scene that has none of its own (close: only while the "So remember!" card shows;
+   its second half has the three big, so the small three leave first) */
+(function () { const R = {lastQ: 0, turn: {}, wipeout: {}, wolbachia: {skip: ["basil2"]}, worldIN: {}, worldUS: {skip: ["pip2"]}, recap: {}, try: {}, think: {},
+    close: {end: () => xW("close", "from", .75) - .15 - .32}};
+  for (const n in R) { const s = S[n]; if (!s || !R[n]) continue; const r0 = s.run, rail = vRail(nG(s.stage), R[n]); s.rail = rail;
+    s.run = t => { r0(t); rail.run(t, SC[n].t0 + .2, R[n].end ? Math.min(SC[n].t1, R[n].end()) : SC[n].t1); }; }
+})();
+
+/* 18 Dec (the episode's contact sheet): a key word pops where it covers no face and no card. On the journey LARVA and PUPA pop at the
+   right (the buddies' bubbles sit at the bottom left, the larva or pupa in the middle); POPULATION pops at the left, clear of the
+   number card. Same hold, flight and shelf as drawKW; this runs after it, each frame. */
+(function () { if (SHORT) return; const X0 = {LARVA: 1500, PUPA: 1500, POPULATION: 600};
+  KF.add({isConnected: true, kfScene: {getAttribute: () => null}}, t => KW.forEach(K => { const x0 = X0[K.k.label]; if (!x0 || t < K.k.t - .05) return;
+    const tf0 = K.k.t + 1.9, fly = ramp(t, tf0, tf0 + .6), sx = 1880 - K.sw / 2, sy = 124 + K.i * 56;
+    tf(K.g, `translate(${f1(lerp(x0, sx, fly))} ${f1(lerp(880, sy, fly) - Math.sin(fly * Math.PI) * 120)})`); }));
 })();
 
 /* wolbachia (sgQ, sg3): the box says who is inside; Pip reads it */
@@ -183,7 +195,7 @@ S.lastQ = (() => { const s = scene("lastQ", "#0b1d3a", "#1d3557"), st = xWhole(s
     if (i === 2) { el("path", xA({d: "M-20 -70 L20 -70 L16 -50 Q44 -20 30 20 Q0 40 -30 20 Q-44 -20 -16 -50 Z", fill: "#9d4edd", "stroke-width": 5}), g); el("ellipse", {cx: 0, cy: -70, rx: 20, ry: 6, fill: WAT, stroke: INK, "stroke-width": 3}, g); }
     xT(g0, 0, 72, n, 32, INK, {class: ""}); g0.okG = nG(g0, {transform: "translate(72 -50)"}); g0.ok = xTick(g0.okG, 28); return g0; });
   s.run = t => { r0(t); const b0 = vT0("tryB"), p0 = vT0("tryP"), tm = vT0("tryM"); if (s.cA && t > b0 - .3) op(s.cA, 1 - ramp(t, b0 - .3, b0)); /* the banner gives its place to the buddies' cards */ vShow(s.nb, 810, 150, t, b0 + .1, Math.min(p0 + 1.4, vC("tryP", "three", p0 + 1.6) - .25), .95); op(s.nbX, ramp(t, vC("tryP", "fast", p0 + .4) - .1, vC("tryP", "fast", p0 + .4) + .1));
-    vShow(s.p3, 810, 138, t, vC("tryP", "three", p0 + 1.4) - .2, tm + .2, .95); s.it.forEach((g, i) => { const tw = vC("tryP", g.w, p0 + 2 + i * .8) - .1; op(g, .3 + .7 * ramp(t, tw, tw + .2)); op(g.ok, ramp(t, tw + .1, tw + .3)); }); };
+    vShow(s.p3, 810, 138, t, vC("tryP", "three", p0 + 1.4) - .2, Math.min(tm + .2, xW("try", "tip", .3) - .6), .95);   /* gone before the WATER HUNT list comes in */ s.it.forEach((g, i) => { const tw = vC("tryP", g.w, p0 + 2 + i * .8) - .1; op(g, .3 + .7 * ramp(t, tw, tw + .2)); op(g.ok, ramp(t, tw + .1, tw + .3)); }); };
 })();
 
 /* ======================================================================================================================

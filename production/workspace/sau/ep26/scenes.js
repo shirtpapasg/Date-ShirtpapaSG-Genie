@@ -234,13 +234,13 @@ S.wolbachia = (() => { const s = scene("wolbachia", "#58b4ee", "#dff4ff"), st = 
   s.cuB = xCU(st, "basil", "#ffadad", "#ffd6a5", d => { s.sw = nG(d, {transform: "translate(1230 400)"}); seed = 8; s.swm = []; for (let i = 0; i < 9; i++) { const m = cMoz(s.sw, {}); m.a = rnd() * 6.28; m.r = 60 + rnd() * 200; s.swm.push(m); } s.qx = xT(s.sw, 0, 330, "?!", 200, "#d62828"); });
   s.run = t => { const a = (w, f) => xW(xSeg("sg3") ? "sg3" : "sg3s", w, f), sgA = xSeg("sg2"), t0 = SC.wolbachia.t0, tB = a("when", .45) - .1, tC = xHas("sg3", "october") ? a("october", .6) - .2 : 1e9, tD = xHas("sg3", "release") ? a("release", .6) - .4 : 1e9;
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, xIn(t, tC, tD)); xVis(s.D, t >= tD);
-    eCam(s.camD, t, [[tD, 810, 480, 1.08], [tD + 4.5, 860, 470, 1]]); popAt(s.big, 960, 600, t, tD + .1); popAt(s.pct, SHORT ? 645 : 1400, SHORT ? 546 : 680, t, a("seventy", .5) - .3, SHORT ? .75 : 1);   /* a Short: left of the arrow, inside the frame */ popAt(s.r70, 810, 170, t, tD + .2, .82);
+    eCam(s.camD, t, [[tD, 810, 480, 1.08], [tD + 4.5, 860, 470, 1]]); popAt(s.big, 960, SHORT ? 520 : 600, t, tD + .1, SHORT ? .8 : 1);   /* a Short: smaller and higher, so its tip stays above the buddies' heads */ popAt(s.pct, SHORT ? 645 : 1400, SHORT ? 546 : 680, t, a("seventy", .5) - .3, SHORT ? .75 : 1);   /* a Short: left of the arrow, inside the frame */ popAt(s.r70, SHORT ? 790 : 810, 170, t, tD + .2, .82);   /* a Short: centred, so its right end stays out of the right 160 px */
     const tr = xHas("sg3", "these") ? a("these", .05) : a("project", .05) - .2, kz = ease(ramp(t, tr, tr + 1));
     eCam(s.camA, t, [[t0, 810, 480, 1], [t0 + 2, 900, 560, 1.15], [tr, 900, 560, 1.15], [tr + 1.2, 1150, 600, 1.4]]);
     const BX = SHORT ? 1000 : 1200; tf(s.box, `translate(${BX} 800) scale(.8)`); const to = sgA ? xW("sg2", "more", .8) : tr; s.box.open(ease(ramp(t, to - .2, to + .3)));
     s.males.forEach((m, i) => { const u = t - to - i * .12; const k = clamp(u / 1.5); const x = BX + Math.cos(m.a + u * m.v) * m.r * k, y = 600 - 120 * k + Math.sin(m.a * 2 + u * m.v * 1.3) * m.r * .5 * k; cMozRun(m, x, y, .12, t, {flip: BX + Math.cos(m.a + (u + .04) * m.v) * m.r * clamp((u + .04) / 1.5) < x}); /* v2: faces the way it moves */ op(m, u > 0 ? 1 : 0); });
     if (sgA) popAt(s.trick, 810, 120, t, xW("sg2", "second", .4)); else op(s.trick, 0);
-    const tw = a("bacterium", .5) - .3; popAt(s.ins, 520, 430, t, tw, .9); op(s.ins, on(t, tw, tB - .05, .2)); popAt(s.nb, 520, 850, t, a("bite", .7) - .2);
+    const tw = a("bacterium", .5) - .3; popAt(s.ins, 520, 430, t, tw, .9); op(s.ins, on(t, tw, tB - .05, .2)); popAt(s.nb, SHORT ? 790 : 520, SHORT ? 0 : 850, t, a("bite", .7) - .2);   /* a Short: in the sky above the inset (at 850 it fell behind the buddies) */
     popAt(s.ep9, SHORT ? 470 : 220, 190, t, a("project", .1) + .3, SHORT ? 1.3 : 1);
     // B: a male meets a wild female; her eggs stay closed
     // a Short: the whole meeting sits 180 higher, so the eggs' label clears the buddies (who stand above the captions)
@@ -250,6 +250,6 @@ S.wolbachia = (() => { const s = scene("wolbachia", "#58b4ee", "#dff4ff"), st = 
     // C: just over half of homes
     eCam(s.camC, t, [[tC, 810, 480, 1], [tC + 6, 860, 480, 1.08]]); const kh = ramp(t, a("half", .4) - .4, a("half", .4) + .8);
     s.blk.forEach((b, i) => { const lit = i < 8 && kh * 8 > i; b.w.forEach(w => set(w, "fill", lit ? "#ffd166" : "#adb5bd")); });
-    popAt(s.pc, 760, 200, t, a("half", .4), .82); op(s.pc, ramp(t, a("half", .4) - .05, a("half", .4) + .1) * (1 - ramp(t, a("risk", .5) - .3, a("risk", .5))));
+    popAt(s.pc, SHORT ? 725 : 760, 200, t, a("half", .4), .82);   /* a Short: a little left, out of the right 160 px */ op(s.pc, ramp(t, a("half", .4) - .05, a("half", .4) + .1) * (1 - ramp(t, a("risk", .5) - .3, a("risk", .5))));
     if (xCUrun(s.cuB, "basil2", t)) s.swm.forEach((m, i) => cMozRun(m, Math.cos(m.a + t * 1.3) * m.r, Math.sin(m.a + t * 1.7) * m.r * .6, .14, t, {flip: Math.sin(m.a + t * 1.3) > 0})); };
   return s; })();

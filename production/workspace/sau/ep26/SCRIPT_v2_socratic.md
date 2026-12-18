@@ -132,7 +132,7 @@ for the worked-out exchanges.
 | try | HEART | Try this, with a grown-up: a water hunt at home! How many hiding places for water can you find? | The corridor; a magnifier; a grown-up with the pupil. |
 | tryB | BASIL | None! Our home is dry! | |
 | tryP | PIP | Not so fast! I found three: flowerpot plates, pails and vases! | "Pip found three" card, ticks on his words. |
-| tryM | MOMO | So tip out the water, and scrub the sides, where eggs stick. Leave anything up high to grown-ups. Every week! | WATER HUNT checklist; the plate scrubbed, the pail turned over. |
+| tryM | MOMO | So tip out the water, and scrub the sides, where eggs stick. Leave anything up high to grown-ups. Every week! | WATER HUNT checklist, ticked as each is done: the plate lifted and tipped over the drain (its pool runs to the low rim and out in a falling stream), the pail turned over onto its rim (its water falls out), then the brush scrubs the empty plate. SOUND: a splash as each stream lands, a soft thud as the pail lands, a scrub. |
 | think | HEART | Think about it! A car drives under an ERP gantry without stopping. How does an ERP gantry know a car has paid? Answer next time! | A car (facing the way it drives) passes under an ERP gantry; "?". SOUND: a pass-by, light traffic. |
 | close | HEART | So, buddies: how does a mosquito find you? | The summary card. |
 | closeB | BASIL | She follows the carbon dioxide we breathe out! | Row 1. |
@@ -190,6 +190,10 @@ title header sits at the top, as in every Short of the series.
   slowed swoop and soft boom as the adult climbs out, breeze and birds outside, slow giant breaths under the blue curls, a heartbeat and
   warm shimmer at the arm; a sparkle chime on each buddy's "aha"; a swarm for the Wolbachia release; light traffic under the ERP question;
   a warm pad under the end card. The layer ducks 6 dB under the voices.
+- **Checked on the contact sheets (18 Dec):** a key word pops where it covers no face or card (LARVA and PUPA at the right of the
+  journey's frame, clear of the bubbles; POPULATION left of its number card); Momo's idea card sits right of the boy's head; Pip's
+  card goes before the WATER HUNT list comes; the small buddies leave the close before the big three come; in Short 2 "males don't
+  bite" sits in the sky (not behind the buddies), the 70% arrow ends above their heads, and every card stays inside the safe area.
 
 ## Sources (as SCRIPT.md section 3, opened 11 Dec 2026; rechecked 18 Dec where marked)
 

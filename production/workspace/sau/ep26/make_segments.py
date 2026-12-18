@@ -137,7 +137,7 @@ SEG = [
   {"id": "tryB", "scene": "try", "who": "basil", "text": "None! Our home is dry!", "sfx": [["jiggle@-6", "none"]]},
   {"id": "tryP", "scene": "try", "who": "pip", "text": "Not so fast! I found three: flowerpot plates, pails and vases!", "sfx": [["pop", "plates"], ["pop", "pails"], ["pop", "vases"]]},
   {"id": "tryM", "scene": "try", "who": "momo", "text": "So tip out the water, and scrub the sides, where eggs stick. Leave anything up high to grown-ups. Every week!", "hold": 0.4,
-   "sfx": [["splash@-8", "tip"], ["squeeze@-8", "scrub"], ["ding", "every"]]},
+   "sfx": [["splash@-8", "tip+0.4"], ["splash@-11", "tip+0.85"], ["thud@-14", "tip+1.4"], ["squeeze@-8", "sides"], ["ding", "every"]]},   # 18 Dec: on the plate's stream reaching the drain, the pail's water, the pail landing, the brush
   {"id": "think", "scene": "think", "text": "Think about it! A car drives under an ERP gantry without stopping. How does an ERP gantry know a car has paid? Answer next time!", "hold": 0.4,
    "sfx": [["chime", 0.2], ["pass_by@-4", "drives"], ["sparkle", "know"]]},
   {"id": "close", "scene": "close", "text": "So, buddies: how does a mosquito find you?", "sfx": [["ding", "buddies"]]},

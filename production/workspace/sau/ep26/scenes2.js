@@ -108,15 +108,20 @@ S.try = (() => { const s = scene("try", "#fdf0d5", "#f6d7a7"), st = xWhole(s);
   s.adC = cAdult(s.camC, 600); s.kidC = xKidN(s.camC); s.ok = povCard17(s.C, "WITH A GROWN-UP · EVERY WEEK");
   s.run = t => { const a = (w, f) => xW("try", w, f), t0 = SC.try.t0, t1 = SC.try.t1, tB = a("tip", .3) - .3, tC = a("leave", .75) - .15;
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, t >= tC);
-    eCam(s.camA, t, [[t0, 810, 480, 1], [tB, 830, 560, 1.04]]); /* v2: a gentle push-in, so the cards above stay off the faces */ tf(s.kid, "translate(620 800) scale(.85)"); xBodyLife(s.kid, t); s.ad.go(lerp(1120, 880, ease(ramp(t, t0, t0 + 1.8))), 800, {dir: -1}); popAt(s.cA, 760, 80, t, t0 - .3);
+    eCam(s.camA, t, [[t0, 810, 480, 1], [tB, 820, 515, 1.03]]); /* v2: a gentle push-in that barely lifts the faces, so the cards above stay off them */ tf(s.kid, "translate(620 800) scale(.85)"); xBodyLife(s.kid, t); s.ad.go(lerp(1120, 880, ease(ramp(t, t0, t0 + 1.8))), 800, {dir: -1}); popAt(s.cA, 760, 80, t, t0 - .3);
     tf(s.mag, `translate(${1100 + 60 * Math.sin(t * 1.5)} ${620}) scale(${Math.max(0, pop(t, a("hunt", .5) - .2))})`); if (t > t0 + 1.8) tf(s.ad.arm, `translate(0 -210) rotate(${-60 + 10 * Math.sin(t * 2.2)})`);
-    // B: the hunt at floor level
-    eCam(s.camB, t, [[tB, 810, 480, 1], [tC, 760, 500, 1.08]]); tf(s.trap, "translate(560 900)"); const tp = a("pails", .5) - .2, tv = a("vases", .6) - .2, tsc = a("scrub", .7) - .2;
-    const kt = ease(ramp(t, tB + .1, tB + .7)), thB = 46 * ease(ramp(t, tB + .45, tB + 1.8)) * (1 - ramp(t, tsc - .4, tsc));
-    ePlateTip(s.pl, s.str, lerp(300, 365, kt), lerp(820, 600, kt), thB, ramp(t, tB + .95, tB + 2.1), 568, 892, t, clamp((thB - 16) / 8)); tf(s.br, `translate(${375 + 80 * Math.sin(t * 10)} 580) scale(.7)`); op(s.br, on(t, tsc, tC, .15)); popAt(s.stick, 420, 480, t, a("stick", .8) - .2);
-    const ko = ease(ramp(t, tp, tp + 1.3)), yp = 820 - 110 * Math.sin(Math.PI * ko); tf(s.pail, `translate(820 ${yp}) rotate(${180 * ko} 0 -110) scale(.8)`); cPailPour(s.strP, s.pail, 820, yp, 180 * ko, .8, 835, t);
-    tf(s.vase, "translate(1060 820) scale(.8)"); tf(s.vase.w, `translate(0 ${120 * ramp(t, tv, tv + .6) - 120 * ramp(t, tv + .8, tv + 1.5)})`); set(s.vase.w, "fill", t > tv + .7 ? "#a2e4ff" : WAT);
-    popAt(s.list, 1170, 330, t, tB + .2, .66); s.items.forEach((g, i) => op(g.tk, ramp(t, [tB + 1, tp + .6, tv + 1, tsc + .6][i], [tB + 1, tp + .6, tv + 1, tsc + .6][i] + .2)));
+    // B: the hunt at floor level. v2 (18 Dec): Pip has named all three before Heart's "tip", so B shows the tipping itself, in order:
+    // the plate is lifted and tipped over the drain (its pool runs to the low rim and out as the stream falls), then the pail turns over
+    // (its water falls out; it lands on its rim), and only on "sides" does the brush scrub the empty, level plate. The vase stands.
+    eCam(s.camB, t, [[tB, 810, 480, 1], [tC, 760, 500, 1.08]]); tf(s.trap, "translate(560 900)"); const tp = tB + .55, tsc = Math.max(a("sides", .75) - .15, tB + 1.6);
+    const kt = ease(ramp(t, tB + .05, tB + .5)), thB = 50 * ease(ramp(t, tB + .2, tB + .85)) * (1 - ramp(t, tsc - .4, tsc));
+    ePlateTip(s.pl, s.str, lerp(300, 365, kt), lerp(820, 600, kt), thB, ramp(t, tB + .5, tB + 1.25), 568, 892, t, clamp((thB - 16) / 8)); tf(s.br, `translate(${375 + 80 * Math.sin(t * 10)} 580) scale(.7)`); op(s.br, on(t, tsc, tC, .15)); popAt(s.stick, 420, 480, t, a("stick", .8) - .2);
+    // the pail turns over about its own middle, so it comes down on its rim (not floating above the floor); the water leaves its low lip
+    const ko = ease(ramp(t, tp, tp + 1.1)), al = 180 * ko, yp = 820 - 110 * Math.sin(Math.PI * ko); tf(s.pail, `translate(820 ${f1(yp)}) scale(.8) rotate(${f1(al)} 0 -110)`);
+    const L = [-1, 1].map(q => { const [u, v] = cRot(q * 110, -110, al); return [820 + .8 * u, yp - 88 + .8 * v]; }).sort((p, q) => q[1] - p[1])[0];
+    op(s.pail.w, 1 - clamp((al - 70) / 70)); s.strP.pour(L[0], L[1], L[0] + 68, 835, t, clamp((al - 72) / 14) * (1 - clamp((al - 130) / 25)), Math.max(5, al - 90));
+    tf(s.vase, "translate(1060 820) scale(.8)"); tf(s.vase.w, "translate(0 0)");
+    popAt(s.list, 1170, 330, t, tB + .2, .66); const TK = [tB + 1.3, tp + 1.15, tp + 1.4, tsc + .6]; s.items.forEach((g, i) => op(g.tk, ramp(t, TK[i], TK[i] + .2)));
     // C: up high is for grown-ups
     eCam(s.camC, t, [[tC, 810, 480, 1], [t1, 740, 440, 1.12]]); tf(s.ledge, "translate(700 262)"); tf(s.adC, "translate(1000 800) scale(-1 1)"); tf(s.adC.arm, `translate(0 -210) rotate(${-125 + 6 * Math.sin(t * 3)})`);
     tf(s.kidC, "translate(380 800) scale(.85)"); xBodyLife(s.kidC, t); pCard(s.ok, t, a("every", .9) - .3, t1 + .8, 740); };

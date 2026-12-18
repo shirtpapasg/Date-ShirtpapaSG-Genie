@@ -1431,11 +1431,19 @@
    "sfx": [
     [
      "splash@-8",
-     "tip"
+     "tip+0.4"
+    ],
+    [
+     "splash@-11",
+     "tip+0.85"
+    ],
+    [
+     "thud@-14",
+     "tip+1.4"
     ],
     [
      "squeeze@-8",
-     "scrub"
+     "sides"
     ],
     [
      "ding",

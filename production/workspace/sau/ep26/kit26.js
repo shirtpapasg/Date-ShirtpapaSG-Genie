@@ -195,7 +195,7 @@ const q9Tick = (p, r = 60) => { const g = el("g", {}, p), d = `M${-r} ${r * .1} 
    spray, fogging or swatting; grown-ups do anything up high. Every frame depends only on t. */
 Object.assign(xFIT, {coldOpen: [810, 470, .7], povDive: [810, 480, .8], povEgg: [810, 480, .9], povSplash: [810, 480, .9], povHatch: [810, 480, .9], povPupa: [810, 480, .9],
   povEmerge: [810, 480, .92], povNeed: [810, 480, .9], povHunt: [810, 480, .92], povClose: [810, 480, .92], povPop: [810, 520, .72], wolbachia: [790, 470, .84],
-  worldUS: [810, 470, .76], turn: [870, 500, .68], watchS: [810, 480, .9], subx: [810, 330, .74]});
+  worldUS: [810, 470, .76], turn: [870, 500, .68], watchS: [810, 480, .9], subx: [890, 330, .64]});   /* subx: the SUBSCRIBED pill ends left of YouTube's right 160 px (it reached x 1016 at .74) */
 const nG = (p, a) => el("g", a || {}, p);
 const SKN = "#e0ac69", SKN2 = "#c68642", WAT = "#7fd4ff", WAT2 = "#3a86ff", PLATE = "#c9764a";
 
