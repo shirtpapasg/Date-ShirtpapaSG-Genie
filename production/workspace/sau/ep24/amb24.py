@@ -118,9 +118,9 @@ def mix(V):
     if "mwCask" in SC:   # ---- the cask: outside; the crane, the lid's thud, slow clicks
         s = SC["mwCask"]; place(out, whoosh(1.6), s["t0"] - .5, -7); bed(out, s["t0"] - .3, s["t1"] + .4, wind, -23, .6, .8); bed(out, s["t0"] + .5, s["t1"], birds, -21, 1, 1)
         ta = T0("j6a") or s["t0"] + 2.5; bed(out, s["t0"] + .1, ta - .3, motor, -15, .3, .4); place(out, thud(), ta - .5, -12); place(out, thud(), ta + 1.3, -8)
-        tair = cue("j6c", "air", .08); bed(out, tair, cue("j6e", "energy", .3), steam, -30, .6, .8); tme = cue("j6c", "meter", .8); bed(out, tme - .5, s["t1"], clicks, -15, .3, .5, rate=1.4)
+        tair = cue("j6c", "air", .08); bed(out, tair, s["t1"], steam, -30, .6, .8); tme = cue("j6c", "meter", .8); bed(out, tme - .5, s["t1"], clicks, -15, .3, .5, rate=1.4)
         place(out, tick(784), cue("j6b", "steel", .15), -15); place(out, tick(659), cue("j6b", "concrete", .4), -15)
-        ahas((("j6b", "block", .6), ("j6c", "quiet", .95), ("j6e", "again", .8)))
+        ahas((("j6b", "block", .6), ("j6c", "quiet", .95)))
     if "povPop" in SC: place(out, whoosh(1.2), SC["povPop"]["t0"] - .1, -6); place(out, st(plop(600, .25), plop(600, .25)), SC["povPop"]["t0"] + .5, -9)
     # ---- no dead silence outside the journey either: a quiet bed under the full-size scenes that have no music
     def span(a, b): return (SC[a]["t0"], SC[b]["t1"]) if a in SC and b in SC else None
@@ -128,7 +128,7 @@ def mix(V):
         sp = span(a_, b_)
         if sp: bed(out, sp[0] - .2, sp[1] + .2, air, -27, .8, .8); bed(out, sp[0], sp[1], deep, -30, 1, 1, f0=f0)
     ahas((("pipA", "can't", .75), ("momoA", "waste", .9), ("pip1", "waste", .3), ("conB", "costs", .65), ("conP", "guarded", .92), ("conM", "all", .75), ("openM", "reasons", .4), ("tbP", "electrical", .85),
-          ("frP", "new", .5), ("inB", "thorium", .8), ("con2B", "plutonium", .8), ("sgB", "nope", .5), ("tbM", "converted", .6)), -13)   # v3: the buddies' own finds
+          ("frP", "new", .5), ("inB", "thorium", .8), ("usB", "stopped", .6), ("sgB", "nope", .5), ("tbM", "converted", .6)), -13)   # v3: the buddies' own finds
     if "try" in SC and "try" in SG:
         tp = cue("try", "push", .6)
         for k in range(9): place(out, st(plink(900 - 30 * k, .12), plink(900 - 30 * k, .12)), tp + .25 + k * .3, -15)

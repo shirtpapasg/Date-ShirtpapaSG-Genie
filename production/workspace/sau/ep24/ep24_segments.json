@@ -18,7 +18,7 @@
  },
  "next": [
   "NEXT TIME",
-  "Why is Christmas hot here,",
+  "Why is Christmas hot in Singapore,",
   "and cold in New York? 🎄"
  ],
  "endChip": "🌏 TheOneApp, Explored · a new episode every day",
@@ -499,14 +499,8 @@
    "id": "j6c",
    "scene": "mwCask",
    "who": "pip",
-   "text": "We're cooler now, so air is enough! It flows up the sides and carries our heat away. Listen, the worker's meter is almost quiet!"
-  },
-  {
-   "id": "j6e",
-   "scene": "mwCask",
-   "who": "momo",
-   "text": "And most of our energy is still inside. Could someone use us again one day?",
-   "hold": 0.3
+   "text": "We're cooler now, so air is enough! It flows up the sides and carries our heat away. Listen, the worker's meter is almost quiet!",
+   "hold": 0.4
   },
   {
    "id": "jG",
@@ -649,11 +643,15 @@
    "id": "usB",
    "scene": "worldUS",
    "who": "basil",
-   "text": "No recycling today! The used fuel just stays there, in rows and rows of casks.",
+   "text": "No recycling today! It stopped in the nineteen seventies and early eighties. So the used fuel just stays there, in rows and rows of casks.",
    "sfx": [
     [
      "ep03_stamp@-8",
      "no"
+    ],
+    [
+     "ep03_stamp@-8",
+     "stopped"
     ],
     [
      "thud@-6",
@@ -674,6 +672,26 @@
     [
      "ding",
      "ninety"
+    ]
+   ]
+  },
+  {
+   "id": "usM",
+   "scene": "worldUS",
+   "who": "momo",
+   "text": "But look! Now the US Department of Energy is exploring places to recycle it one day!",
+   "sfx": [
+    [
+     "whoosh",
+     "now"
+    ],
+    [
+     "pop",
+     "exploring"
+    ],
+    [
+     "ping",
+     "places"
     ]
    ]
   },
@@ -851,68 +869,6 @@
    ]
   },
   {
-   "id": "con2",
-   "scene": "problems",
-   "text": "Now look at the USA's timeline. Why do you think it stopped recycling?",
-   "sfx": [
-    [
-     "whoosh",
-     "timeline"
-    ],
-    [
-     "ep03_stamp@-4",
-     "stopped"
-    ]
-   ]
-  },
-  {
-   "id": "con2B",
-   "scene": "problems",
-   "who": "basil",
-   "text": "The clues! It cost a lot, and people worried about the plutonium. So it stopped, in the nineteen seventies and early eighties.",
-   "sfx": [
-    [
-     "ep03_coin",
-     "cost"
-    ],
-    [
-     "ep03_clank@-8",
-     "plutonium"
-    ]
-   ]
-  },
-  {
-   "id": "con3",
-   "scene": "problems",
-   "text": "And now, in twenty twenty-six? Read the card.",
-   "sfx": [
-    [
-     "whoosh",
-     "now"
-    ],
-    [
-     "pop",
-     "card"
-    ]
-   ]
-  },
-  {
-   "id": "con3P",
-   "scene": "problems",
-   "who": "pip",
-   "text": "The US Department of Energy is exploring places to recycle used fuel one day!",
-   "sfx": [
-    [
-     "pop",
-     "exploring"
-    ],
-    [
-     "ping",
-     "places"
-    ]
-   ]
-  },
-  {
    "id": "sg1",
    "scene": "worldSG",
    "text": "And Singapore? Look at the map. Can you find a nuclear power station?",
@@ -955,6 +911,7 @@
    "scene": "worldSG",
    "who": "momo",
    "text": "Studying small modular reactors! But it hasn't decided whether to use nuclear energy.",
+   "hold": 0.3,
    "sfx": [
     [
      "pop",
@@ -967,38 +924,6 @@
     [
      "click",
      "decided"
-    ]
-   ]
-  },
-  {
-   "id": "sg3",
-   "scene": "worldSG",
-   "text": "And from twenty twenty-seven? Read the checklist. What will the experts check?",
-   "sfx": [
-    [
-     "pop",
-     "checklist"
-    ]
-   ]
-  },
-  {
-   "id": "sgP",
-   "scene": "worldSG",
-   "who": "pip",
-   "text": "If Singapore is ready to decide! They check safety, radioactive waste, and what people think.",
-   "hold": 0.2,
-   "sfx": [
-    [
-     "ep09_tick",
-     "safety"
-    ],
-    [
-     "ep09_tick",
-     "waste"
-    ],
-    [
-     "ep09_tick",
-     "think"
     ]
    ]
   },
@@ -1040,6 +965,22 @@
     [
      "ep03_clink",
      "costs"
+    ]
+   ]
+  },
+  {
+   "id": "openB2",
+   "scene": "scale",
+   "who": "basil",
+   "text": "But stored fuel stays dangerous for thousands of years. And the USA still has no permanent place to keep it!",
+   "sfx": [
+    [
+     "ep03_clink",
+     "dangerous"
+    ],
+    [
+     "thud@-10",
+     "permanent"
     ]
    ]
   },
@@ -1164,7 +1105,7 @@
   {
    "id": "think",
    "scene": "think",
-   "text": "Think about it! Christmas in Singapore is hot, but in New York it snows. Why? Answer next time!",
+   "text": "Think about it! Christmas in Singapore is hot, but in New York it's cold, and it can even snow. Why? Answer next time!",
    "hold": 0.4,
    "sfx": [
     [
@@ -1177,7 +1118,7 @@
     ],
     [
      "wind@-10",
-     "snows"
+     "cold"
     ],
     [
      "sparkle",

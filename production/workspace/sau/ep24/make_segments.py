@@ -16,7 +16,8 @@ NO music (teacher, 26 Nov 2026); its beds, whooshes, clicks and "aha" chimes are
     python3 ep24/make_segments.py      (from workspace/sau; prints an estimated running time)"""
 import json, os
 H = os.path.dirname(os.path.abspath(__file__))
-THINK = "Think about it! Christmas in Singapore is hot, but in New York it snows. Why? Answer next time!"
+# 18 Dec 2026 (the checker): "it's cold, and it can even snow" (NOAA: a white Christmas in New York City is about 1 year in 10)
+THINK = "Think about it! Christmas in Singapore is hot, but in New York it's cold, and it can even snow. Why? Answer next time!"
 
 SEG = [
   # ---- 0:00 COLD OPEN (silent): a neighbourhood supermarket entrance; the pupil drops a used AA battery into the battery bin, CLUNK
@@ -77,8 +78,8 @@ SEG = [
   {"id": "j6", "scene": "mwCask", "silent": 2.8},
   {"id": "j6a", "scene": "mwCask", "soft": True, "text": "Look: years later! This is a dry cask, out under the sky. What is it made of?"},
   {"id": "j6b", "scene": "mwCask", "who": "basil", "text": "Thick steel, and thick concrete! They block the radiation, just like the water did."},
-  {"id": "j6c", "scene": "mwCask", "who": "pip", "text": "We're cooler now, so air is enough! It flows up the sides and carries our heat away. Listen, the worker's meter is almost quiet!"},
-  {"id": "j6e", "scene": "mwCask", "who": "momo", "text": "And most of our energy is still inside. Could someone use us again one day?", "hold": 0.3},
+  {"id": "j6c", "scene": "mwCask", "who": "pip", "text": "We're cooler now, so air is enough! It flows up the sides and carries our heat away. Listen, the worker's meter is almost quiet!", "hold": 0.4},
+  # 18 Dec 2026 (the checker): j6e ("And most of our energy is still inside...") cut: Momo says it at the bin (momo1)
   {"id": "jG", "scene": "povPop", "silent": 1.6, "sfx": [["space_warp@-6", 0.0], ["pop", 0.6], ["hum@-14", 0.7]]},
   # ---- BACK AT THE BIN (music stays out): last time's question, answered in full by a buddy
   {"id": "pip1", "scene": "bin", "who": "pip", "text": "So that's why people call it waste! The reactor can't use it any more, and it must be locked away safely.", "sfx": [["ep03_stamp@-6", "waste"], ["thud@-8", "locked"]]},
@@ -89,8 +90,11 @@ SEG = [
   {"id": "frM", "scene": "worldFR", "who": "momo", "text": "But the arrow doesn't go round again. The new fuel is used once, and then it's stored. So it's only recycled once!", "sfx": [["whoosh", "arrow"], ["thud@-8", "stored"], ["pop", "once#2"]]},
   {"id": "frB", "scene": "worldFR", "who": "basil", "text": "And this chart says recycled fuel makes only about one tenth of France's nuclear power. Most still comes from new uranium!", "sfx": [["pop", "chart"], ["ding", "tenth"]]},
   {"id": "us1", "scene": "worldUS", "text": "And the USA? Look at the sign by its power stations. What do you notice?", "sfx": [["whoosh", "usa"], ["pop", "sign"]]},
-  {"id": "usB", "scene": "worldUS", "who": "basil", "text": "No recycling today! The used fuel just stays there, in rows and rows of casks.", "sfx": [["ep03_stamp@-8", "no"], ["thud@-6", "rows"]]},
+  {"id": "usB", "scene": "worldUS", "who": "basil", "text": "No recycling today! It stopped in the nineteen seventies and early eighties. So the used fuel just stays there, in rows and rows of casks.",
+   "sfx": [["ep03_stamp@-8", "no"], ["ep03_stamp@-8", "stopped"], ["thud@-6", "rows"]]},
   {"id": "usP", "scene": "worldUS", "who": "pip", "text": "And this card says more than ninety thousand tonnes are stored, mostly at the power stations!", "sfx": [["pop", "card"], ["ding", "ninety"]]},
+  # 18 Dec 2026 (the checker): the USA's second visit (con2, con2B, con3, con3P) is folded in here (usB's dates, usM's 2026 card)
+  {"id": "usM", "scene": "worldUS", "who": "momo", "text": "But look! Now the US Department of Energy is exploring places to recycle it one day!", "sfx": [["whoosh", "now"], ["pop", "exploring"], ["ping", "places"]]},
   {"id": "in1", "scene": "worldIN", "text": "And India? Look at what it has in the ground. What do you notice?", "sfx": [["whoosh", "india"], ["pop", "ground"]]},
   {"id": "inM", "scene": "worldIN", "who": "momo", "text": "Only a little uranium, but lots and lots of thorium!", "sfx": [["pop", "little"], ["pop", "lots"]]},
   {"id": "in2", "scene": "worldIN", "text": "Here is India's plan, in three stages. Follow the arrows. What does each stage use?", "sfx": [["pop", "three"], ["whoosh", "arrows"]]},
@@ -105,23 +109,18 @@ SEG = [
   {"id": "conB", "scene": "problems", "who": "basil", "text": "The recycled fuel has the taller stack of coins. It costs more than new uranium!", "sfx": [["ep03_coin", "coins"], ["ep03_coin", "costs"]]},
   {"id": "conP", "scene": "problems", "who": "pip", "text": "This label says plutonium: it can make new fuel, but it could also be used to make weapons. So it must be guarded!", "sfx": [["ep03_clank@-6", "guarded"]]},
   {"id": "conM", "scene": "problems", "who": "momo", "text": "And there's still a drum of leftover bits. So recycling doesn't make all the waste go away.", "hold": 0.3, "sfx": [["thud@-8", "drum"]]},
-  {"id": "con2", "scene": "problems", "text": "Now look at the USA's timeline. Why do you think it stopped recycling?", "sfx": [["whoosh", "timeline"], ["ep03_stamp@-4", "stopped"]]},
-  {"id": "con2B", "scene": "problems", "who": "basil", "text": "The clues! It cost a lot, and people worried about the plutonium. So it stopped, in the nineteen seventies and early eighties.",
-   "sfx": [["ep03_coin", "cost"], ["ep03_clank@-8", "plutonium"]]},
-  {"id": "con3", "scene": "problems", "text": "And now, in twenty twenty-six? Read the card.", "sfx": [["whoosh", "now"], ["pop", "card"]]},
-  {"id": "con3P", "scene": "problems", "who": "pip", "text": "The US Department of Energy is exploring places to recycle used fuel one day!", "sfx": [["pop", "exploring"], ["ping", "places"]]},
   {"id": "sg1", "scene": "worldSG", "text": "And Singapore? Look at the map. Can you find a nuclear power station?", "sfx": [["whoosh", "singapore"], ["ping", "singapore+0.4"]]},
   {"id": "sgB", "scene": "worldSG", "who": "basil", "text": "Nope! There isn't a single one.", "sfx": [["pop", "nope"]]},
   {"id": "sg2", "scene": "worldSG", "text": "Now read this news from twenty twenty-six. What is Singapore doing?", "sfx": [["pop", "news"]]},
-  {"id": "sgM", "scene": "worldSG", "who": "momo", "text": "Studying small modular reactors! But it hasn't decided whether to use nuclear energy.", "sfx": [["pop", "studying"], ["sparkle", "modular"], ["click", "decided"]]},
-  {"id": "sg3", "scene": "worldSG", "text": "And from twenty twenty-seven? Read the checklist. What will the experts check?", "sfx": [["pop", "checklist"]]},
-  {"id": "sgP", "scene": "worldSG", "who": "pip", "text": "If Singapore is ready to decide! They check safety, radioactive waste, and what people think.", "hold": 0.2,
-   "sfx": [["ep09_tick", "safety"], ["ep09_tick", "waste"], ["ep09_tick", "think"]]},
+  {"id": "sgM", "scene": "worldSG", "who": "momo", "text": "Studying small modular reactors! But it hasn't decided whether to use nuclear energy.", "hold": 0.3, "sfx": [["pop", "studying"], ["sparkle", "modular"], ["click", "decided"]]},
+  # 18 Dec 2026 (the checker): the 2027 checklist (sg3, sgP) cut
   # ---- THE OPEN QUESTION (no verdict: rule 4): the buddies take a side each; Momo sees why people disagree
   {"id": "momo2", "scene": "scale", "who": "momo", "text": "So, is recycling a good idea or not?"},
   {"id": "open", "scene": "scale", "text": "What do you think, Basil? And you, Pip?", "sfx": [["pop", "basil"]]},
   {"id": "openB", "scene": "scale", "who": "basil", "text": "Use it! So much energy is still inside.", "sfx": [["ep03_clink", "energy"]]},
   {"id": "openP", "scene": "scale", "who": "pip", "text": "Store it! Recycling costs a lot, and plutonium must be guarded.", "sfx": [["ep03_clink", "costs"]]},
+  # 18 Dec 2026 (the checker): storing has a downside too (NRC: used fuel stays hazardous for thousands of years; the USA has no permanent repository)
+  {"id": "openB2", "scene": "scale", "who": "basil", "text": "But stored fuel stays dangerous for thousands of years. And the USA still has no permanent place to keep it!", "sfx": [["ep03_clink", "dangerous"], ["thud@-10", "permanent"]]},
   {"id": "openM", "scene": "scale", "who": "momo", "text": "You both have good reasons. No wonder people are still deciding!", "hold": 0.5, "sfx": [["sparkle", "deciding"]]},
   # ---- TEXTBOOK LINK (rule 2; rule 10), v3: Heart names the topic and asks; Pip names each form from what he saw; Momo says the rule
   {"id": "tb", "scene": "recap", "text": "Textbook links! This is from Primary Six: energy. So what happens to the energy in a nuclear power station?",
@@ -134,7 +133,7 @@ SEG = [
   {"id": "tryB", "scene": "try", "who": "basil", "text": "It knocks the next, and the next! Just like a chain reaction: one split atom sends out neutrons that split more atoms.", "hold": 0.5,
    "sfx": [["ep09_tick", "knocks"], ["ep09_tick", "next"], ["ding", "chain"], ["neutron_zip@-6", "neutrons"]]},
   {"id": "think", "scene": "think", "text": THINK, "hold": 0.4,
-   "sfx": [["chime", 0.2], ["sun_whoosh@-8", "hot"], ["wind@-10", "snows"], ["sparkle", "answer"]]},
+   "sfx": [["chime", 0.2], ["sun_whoosh@-8", "hot"], ["wind@-10", "cold"], ["sparkle", "answer"]]},
   # ---- CLOSE, v3: Heart asks; each buddy gives one row of the summary
   {"id": "close", "scene": "close", "text": "So, what do we remember?", "sfx": [["ding", "remember"]]},
   {"id": "closeM", "scene": "close", "who": "momo", "text": "Used nuclear fuel still has most of its energy inside!", "sfx": [["pop", "most"]]},
@@ -149,7 +148,7 @@ BEDS = [["pad_wonder", "fr1", "pip2", -16], ["pad_wonder", "close", "close2", -1
 spec = {"episode": "SAU EP24", "title": "Is nuclear waste really waste? Used fuel still holds most of its energy",
         "tag": "🌏 TheOneApp, Explored · EP 24 · Nuclear waste",
         "intro": {"goals": [["⚛️", "Shrink into a nuclear power station", "shrink"], ["🔍", "Test Momo's idea", "idea"]]},
-        "next": ["NEXT TIME", "Why is Christmas hot here,", "and cold in New York? 🎄"], "endChip": "🌏 TheOneApp, Explored · a new episode every day",
+        "next": ["NEXT TIME", "Why is Christmas hot in Singapore,", "and cold in New York? 🎄"], "endChip": "🌏 TheOneApp, Explored · a new episode every day",
         "close": {"rows": [["🔋", "Most of its energy is still inside", "most", 0, "#2d6a4f"], ["♻️", "Some countries recycle it", "countries", 0, "#3a86ff"], ["⚖️", "Costly, guarded, some waste left", "costly", 0, "#e85d04"]]},
         "kws": [["j2a", "neutron", "NEUTRON", "#3a86ff"], ["j2d", "fission", "FISSION", "#e85d04"], ["j3a", "chain", "CHAIN REACTION", "#d00000"],
                 ["j5e", "radiation", "RADIATION", "#7b2cbf"], ["inP", "plutonium", "PLUTONIUM", "#6c757d"], ["tbP", "nuclear", "NUCLEAR ENERGY", "#f4a261"]],
@@ -171,7 +170,7 @@ for (_, _, w, *_), sid in zip(spec["close"]["rows"], ("closeM", "closeP", "close
     assert w in next(s for s in SEG if s["id"] == sid)["text"].lower(), (sid, w)
 for _, _, w in spec["intro"]["goals"]:
     assert w in next(s for s in SEG if s["id"] == "welcome")["text"].lower(), w
-assert E0["think"]["text"] == "Think about it! Christmas in Singapore is hot, but in New York it snows. Why? Answer next time!", "EP25 (Christmas) answers this: keep it word for word"
+assert E0["think"]["text"] == "Think about it! Christmas in Singapore is hot, but in New York it's cold, and it can even snow. Why? Answer next time!", "EP25 (Christmas) answers this: keep it word for word"
 # Heart only asks, points and names: v3 checks EVERY Heart line (the episode and both Shorts), sentence by sentence. A sentence must be a
 # question, or point ("Look...", "Watch...", "Read...", "Here's..."), or name ("This is...", "It's called...", "People call it..."), or
 # set the scene ("We've shrunk!"). Only the series frame (welcome, countdown, Think about it, Now you know, like and subscribe) is exempt.

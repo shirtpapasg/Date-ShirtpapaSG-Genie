@@ -1,7 +1,8 @@
 """ep24/geo24.py: writes ep24/geo24.js, EP24's real maps (rule 9), made as ep19/geo19.py makes its maps, from the same Natural Earth data:
 geo/countries.geojson (1:50m countries), geo/land10.geojson (1:10m land) and Natural Earth's 1:50m admin-1 states and provinces
 (downloaded once into /dev/shm/ep24/geo_dl: the root disk is small). Read only: nothing outside ep24/ is changed.
-  SG  Singapore island (1:10m), 3300 px per degree around (103.835 E, 1.345 N), as EP19/EP20.
+  SG  Singapore island (1:10m), 3300 px per degree around (103.835 E, 1.345 N), as EP19/EP20. 18 Dec 2026: then redrawn by
+      ep24/geo24_sg.py from sau/geo_shared/singapore_detailed.json (URA MP2019 subzones, data.gov.sg; OpenStreetMap coastline).
   US  the lower 48 states, 38 px per degree around (96.0 W, 37.6 N), x shrunk by cos 37 deg: Idaho's outline and the EBR-II site
       (Idaho National Laboratory, about 43.6 N, 112.7 W); the six states that signed DOE's 2026 MOUs (Utah, Tennessee, Oklahoma,
       Louisiana, Idaho, West Virginia).
@@ -63,3 +64,4 @@ out = {"SG": SG, "US": US, "FR": FR, "IN": IN}
 open(os.path.join(H, 'geo24.js'), 'w').write('/* ep24/geo24.js: made by ep24/geo24.py from Natural Earth (rule 9: real coastlines and borders, places at their real longitude and latitude). */\nconst GEO24 = ' + json.dumps(out, separators=(',', ':')) + ';\n')
 print({k: {kk: vv for kk, vv in v.items() if len(str(vv)) < 120} for k, v in out.items()})
 import runpy; runpy.run_path(os.path.join(H, 'geo24_in.py'))   # India's official outline (18 Dec 2026)
+runpy.run_path(os.path.join(H, 'geo24_sg.py'))   # Singapore's detailed outline, from sau/geo_shared (18 Dec 2026)

@@ -27,7 +27,10 @@ function eMark(p, text, good) { const g = nG(p), w = text.length * 34 + 190; el(
    energy bar beside it, almost full -> on "So" a big "?" -> Basil's close-up: "Nuclear waste? That's glowing green goo!": the card
    "✗ green goo" (no goo is drawn). */
 S.coldOpen = (() => { const s = scene("coldOpen", "#f8f9fa", "#e9ecef"), st = xWhole(s);
-  s.A = nG(st); nShop(s.A); s.tro = nTrolley(s.A); s.bin = nBin(s.A); s.kid = xKidN(s.A); s.bat = nBattery(s.A, .45);
+  s.A = nG(st); nShop(s.A); s.tro = nTrolley(s.A); s.bin = nBin(s.A); s.kid = xKidN(s.A);
+  /* 18 Dec 2026 (checker, round 2): the battery goes into the bin's slot, not through its sign: it is tossed up over the lid, turns
+     upright above the slot and drops in; inside the bin (the slot's column below the slot, x 1110-1250, y > 404) it is hidden */
+  s.batW = xClip(s.A, ["path", {d: "M-3000 -3000 H1110 V4000 H-3000 Z M1250 -3000 H5000 V4000 H1250 Z M1110 -3000 H1250 V404 H1110 Z"}]); s.bat = nBattery(s.batW, .45);
   s.cardA = povCard17(st, "📍 A SUPERMARKET, SINGAPORE");
   s.B = nG(st); eBg(s.B, "#d8f3dc", "#95d5b2"); s.bigBat = nBattery(s.B, 1.6); s.mats = [["metals", "#adb5bd"], ["zinc", "#ced4da"], ["plastic", "#ffd6a5"]].map(([n, c]) => { const g = nG(s.B); el("circle", xA({r: 84, fill: c, "stroke-width": 7}), g); xT(g, 0, 14, n, 40, INK, {class: ""}); return g; });
   s.recL = chip(s.B, "♻️ USED AGAIN", "#2d6a4f", {fs: 54});
@@ -45,7 +48,8 @@ S.coldOpen = (() => { const s = scene("coldOpen", "#f8f9fa", "#e9ecef"), st = xW
     tf(s.kid.legN, `translate(16 -120) rotate(${22 * walk})`); tf(s.kid.legF, `translate(-14 -120) rotate(${-22 * walk})`);
     const reach = ease(ramp(t, tw + 1.8, tw + 2.3)); tf(s.kid.armN, `translate(10 -300) rotate(${-8 - 92 * reach})`);
     const hx = x + 10 + 150 * Math.sin((8 + 92 * reach) * Math.PI / 180) * .8, hy = 880 - 300 * .8 + 150 * Math.cos((8 + 92 * reach) * Math.PI / 180) * .8, fall = ramp(t, tw + 2.4, tw + 2.75);
-    tf(s.bat, `translate(${lerp(hx, 1180, fall)} ${lerp(hy, 880 - 476 * .95 + 10, fall) + (fall > 0 ? 60 * fall * fall : 0)}) rotate(${90 * fall})`); op(s.bat, t < tw + 2.8 ? 1 : 0);
+    { const fl = ramp(t, tw + 2.3, tw + 2.75), e = ease(Math.min(1, fl / .78)), v = ramp(fl, .78, 1), bx = (1 - e) * (1 - e) * hx + 2 * e * (1 - e) * 1000 + e * e * 1180, by = (1 - e) * (1 - e) * hy + 2 * e * (1 - e) * 150 + e * e * 350 + 130 * v * v;
+      tf(s.bat, `translate(${f1(bx)} ${f1(by)}) rotate(${f1(90 * e)})`); op(s.bat, t < tw + 2.8 ? 1 : 0); }
     pCard(s.cardA, t, t0 + .2, tB, 740);
     // B: what a battery is made of is used again
     tf(s.bigBat, `translate(720 ${330}) scale(${Math.max(0, pop(t, tB - .3))})`); s.mats.forEach((g, i) => popAt(g, 400 + i * 320, 640, t, tB + .1 + i * .2)); popAt(s.recL, 720, 840, t, m("recycled", .4));

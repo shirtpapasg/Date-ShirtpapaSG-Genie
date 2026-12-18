@@ -5,9 +5,9 @@
    House rule: every panel either cuts or moves the camera at least every 10 s (hold_check). */
 
 // a slow camera on a group: K = [[time, cx, cy, k], ...]; the scene point (cx, cy) goes to the middle of the screen at zoom k
-function eCam(g, t, K) { let i = 0; while (i < K.length - 1 && t >= K[i + 1][0]) i++; const a = K[i], b = K[Math.min(i + 1, K.length - 1)];
-  const u = b === a || t < a[0] ? 0 : ease(clamp((t - a[0]) / Math.max(.01, b[0] - a[0]))); const cx = lerp(a[1], b[1], u), cy = lerp(a[2], b[2], u), k = lerp(a[3], b[3], u);
-  tf(g, `translate(810 480) scale(${k}) translate(${-cx} ${-cy})`); }
+function eCamAt(t, K) { let i = 0; while (i < K.length - 1 && t >= K[i + 1][0]) i++; const a = K[i], b = K[Math.min(i + 1, K.length - 1)];   // [cx, cy, k] at t
+  const u = b === a || t < a[0] ? 0 : ease(clamp((t - a[0]) / Math.max(.01, b[0] - a[0]))); return [lerp(a[1], b[1], u), lerp(a[2], b[2], u), lerp(a[3], b[3], u)]; }
+function eCam(g, t, K) { const [cx, cy, k] = eCamAt(t, K); tf(g, `translate(810 480) scale(${k}) translate(${-cx} ${-cy})`); }
 // a white card with a few centred lines (the first line bold in colour, the rest smaller and grey)
 function eNote(p, L, col = INK, fs = 46) { const g = nG(p), w = Math.max(...L.map(s => s.length)) * fs * .55 + 90, h = fs * 1.05 + (L.length - 1) * fs * 1.05 + 70;
   el("rect", xA({x: -w / 2, y: -h / 2, width: w, height: h, rx: 28, fill: "#fff", "stroke-width": 7, filter: "url(#sh)"}), g);
@@ -199,7 +199,12 @@ S.problems = (() => { const s = scene("problems", "#fff3c4", "#ffe8a3"), st = xW
    reactor drawing, "small modular reactor", "2026: STUDYING" -> on "but" "Use nuclear energy?" with "STUDYING · NOT DECIDED" -> on "From"
    the checklist "2027: INTERNATIONAL EXPERTS CHECK": safety, radioactive waste, people's views (three of the 19 areas). */
 S.worldSG = (() => { const s = scene("worldSG", "#48cae4", "#90e0ef"), st = xWhole(s), M = GEO24.SG;
-  s.A = nG(st); s.camA = nG(s.A); g19Map(s.camA, M, {land: "#95d5b2"}); s.pin = g19Pin(s.camA); s.lbl = g19Label(s.A, "📍 SINGAPORE", "#e63946", 54); s.noA = g19Label(s.A, "no nuclear power station", INK, 50);
+  /* 18 Dec 2026 (the checker): the detailed outline (sau/geo_shared/singapore_detailed.json via ep24/geo24_sg.py: URA MP2019 subzones,
+     data.gov.sg; the land around it from the OpenStreetMap coastline), Singapore highlighted as France and India are, its four big
+     islands named. The 2027 checklist (panel D: sg3, sgP) is cut: D never shows. The camera eases right and out as the islands are
+     named, so Pulau Tekong is not under the key-word shelf; the SINGAPORE label follows the pin. */
+  s.A = nG(st); s.camA = nG(s.A); g19Map(s.camA, M, {main: "sg", mainCol: "#ffd166", land: "#d8f3dc"}); s.pin = g19Pin(s.camA); s.lbl = g19Label(s.A, "📍 SINGAPORE", "#e63946", 54); s.noA = g19Label(s.A, "no nuclear power station", INK, 50);
+  s.isl = [["Jurong Island", -30, 115], ["Sentosa", 150, 10], ["Pulau Ubin", 0, -75], ["Pulau Tekong", -40, 140]].map(([n, dx, dy]) => { const g = pLab(s.camA, dx, dy, n, "#495057", 36); g.p = M.isl[n]; return g; });   // 36: about 30 px once the camera eases out
   s.B = nG(st); eBg(s.B, "#e0fbfc", "#a8dadc"); el("rect", {x: -700, y: 800, width: 3300, height: 600, fill: "#b7e4c7"}, s.B); s.smr = nReactor(s.B, {col: "#bde0fe"}); s.mag = eMag(s.B, 1.3);
   s.lSmr = g19Label(s.B, "small modular reactor", "#0077b6", 50); s.stu = chip(s.B, "2026: STUDYING", "#2a9d8f", {fs: 54}); s.small = g19Label(s.B, "smaller than a big power station", "#495057", 36);
   s.C = nG(st); eBg(s.C, "#ffd6a5", "#fdffb6"); s.qCard = xCard(s.C, "SINGAPORE, 2026", "#2a9d8f", 1100, 460); xT(s.qCard, 0, 40, "Use nuclear energy?", 80, INK, {class: ""}); s.nd = chip(s.C, "STUDYING · NOT DECIDED", "#e85d04", {fs: 54}); s.qC = eQ(s.C, 200, "#e85d04");
@@ -214,7 +219,9 @@ S.worldSG = (() => { const s = scene("worldSG", "#48cae4", "#90e0ef"), st = xWho
   s.run = t => { const a = (w, f) => xW("sg1", w, f), b = (w, f) => xW("sgB", w, f), h2 = (w, f) => xW("sg2", w, f), m = (w, f) => xW("sgM", w, f), p = (w, f) => xW("sgP", w, f),
       t0 = SC.worldSG.t0, tB = mT0("sg2") - .1, tC = m("but", .6) - .1, tD = mT0("sg3") - .1;
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, xIn(t, tC, tD)); xVis(s.D, t >= tD);
-    eCam(s.camA, t, [[t0, 810, 480, 1.15], [tB, 810, 480, 1]]); g19PinRun(s.pin, 810, 470, t, t0 + .1, 1.2); popAt(s.lbl, 810, 300, t, a("singapore", .05) + .1); popAt(s.noA, 810, 820, t, b("nope", .3));
+    const KA = [[t0, 810, 480, 1.15], [a("map", .5), 935, 470, .85], [tB, 945, 474, .83]], [cxA, , kA] = eCamAt(t, KA);   // eases right and out: Pulau Tekong clear of the key-word shelf
+    eCam(s.camA, t, KA); g19PinRun(s.pin, 810, 470, t, t0 + .1, 1.2); popAt(s.lbl, Math.round(810 + (810 - cxA) * kA), 300, t, a("singapore", .05) + .1); popAt(s.noA, 760, 130, t, b("nope", .3));
+    s.isl.forEach((g, i) => popAt(g, g.p[0], g.p[1], t, a("map", .5) + .3 * i));
     tf(s.smr, `translate(810 800) scale(${1.6 * Math.max(0, pop(t, tB + .1))})`); const mx = 810 + 260 * Math.sin((t - tB) * 1.1); tf(s.mag, `translate(${mx} ${520 + 40 * Math.cos((t - tB) * 1.3)}) rotate(-20)`);
     popAt(s.lSmr, 810, 140, t, m("modular", .55)); popAt(s.stu, 440, 300, t, h2("news", .5)); popAt(s.small, 810, 222, t, m("small", .5) + .5);
     eCam(s.C, t, [[tC, 810, 480, 1], [tD, 810, 470, 1.1]]); popAt(s.qCard, 810, 420, t, tC + .1, .95); popAt(s.nd, 810, 740, t, m("decided", .62)); eQRun(s.qC, 1440, 610, t, m("whether", .65));
