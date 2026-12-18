@@ -55,8 +55,8 @@ const SH_COLD = () => [
     (t) => hall(t, cam6(1400, 800, 2.1), { blur: 4 }) + TF(820, 1068, 3, campBed(t, { blanket: "#8F7C7C" })) + TF(700, 1068, 740 / 440, person(t, { name: "the evacuees", skin: "#B07A55", hair: "#1F1B26", hairS: "short", shirt: "#C9A24A", pants: "#3B4658", pose: "sit", mood: "pain", aL: [-70, -150], aR: [40, -150], ph: 3 }) + gauzeLeg())
       + cast6(t, "medic", 1400, 1068, 800, { pose: "kneel", flip: true, mood: "calm", aR: [170, -150 + 6 * Math.sin(t * 5)], aL: [150, -100 - 6 * Math.sin(t * 5)] })),
   Ln("c02", "MED", ["lim", "pip", "camp-bed"], "Uncle Lim, flushed on a camp bed with Pip beside him, pushes himself up and grins; a line of blood runs from his nose",
-    (t) => hall(t, cam6(500, 800, 2.0), { blur: 4 }) + TF(1180, 1074, 3, campBed(t, { blanket: "#7F9484" })) + TF(1080, 1074 - 60 * (1 - eo(clamp((t - LA("c02") + .3) / 1))), 1.78, person(t, { ...PPL.lim, pose: "sit", flush: 1, grin: 1, mood: "calm", nose: clamp((t - WA("c02", "tough") + .4) / 1.4), aL: [-80, -150], aR: [50, -150] }))
-      + bMD("pip", t, 400, [[0, "sit"], [WA("c02", "tough") + .2, "surprised"]], { h: 640, y: 1160 })),
+    (t) => hall(t, cam6(500, 800, 2.0), { blur: 4 }) + TF(1180, 1074, 3, campBed(t, { blanket: "#7F9484" })) + TF(1560, 1074, 1.78, person(t, { ...PPL.lim, pose: "bedsit", flush: 1, grin: 1, mood: "calm", nose: clamp((t - LA("c02") + .2) / .8), lean: -6 * (1 - eo(clamp((t - LA("c02") + .3) / 1))), aL: [-96, -146 + 8 * (1 - eo(clamp((t - LA("c02") + .3) / 1)))], aR: [96, -146 + 8 * (1 - eo(clamp((t - LA("c02") + .3) / 1)))] }))
+      + bMD("pip", t, 400, [[0, "thinking"]], { h: 640, y: 1160, nofx: 1, noreact: 1 })),
   Ln("c03", "TWO", ["momo", "lim", "red-paw"], "Momo reaches up and wipes his lip; her paw comes away red; blood on his gums; his hand shakes",
     (t) => hall(t, cam6(700, 760, 2.4), { blur: 6 }) + pMD(t, "lim", 1340, { pose: "sit", y: 1330, flush: 1, grin: 1, gums: 1, nose: 1, mood: "worry", aL: [-90 + 5 * Math.sin(t * 31), -190 + 4 * Math.sin(t * 27)], aR: [60, -150] })
       + bMD("momo", t, 560, [[0, "pointing"]], { h: 800, y: 1220 }) + (t >= LA("c03") + .6 ? redPaw(560, 1220, 800, poseAt6("momo", t, [[0, "pointing"]])) : "")),
@@ -68,14 +68,14 @@ const SH_COLD = () => [
   Ln("c05", "TWO", ["medic", "pip", "hall-door"], "the Medic and Pip at the hall door; outside: rubble, sagging tarpaulins, pails, tyres, every one holding water; the clock SWARM IN 7 DAYS",
     (t) => yard6(t, cam6(560, 660, 1.5), { blur: 2, truck: 0 }) + pMD(t, "medic", 1330, { y: 1560, mood: "stern", aR: [110, -200] }) + bMD("pip", t, 520, [[0, "thinking"]])
       + (t >= WA("c05", "seven") ? `<g data-lab="1">${TF(960, 170, spring(t, WA("c05", "seven"), .4), BIGT(0, 0, "SWARM IN 7 DAYS", 120, "#FFB52E", { ls: 6, sw: .16 }))}</g>` : ""), { noclock: 1, by: 420 }),
-  Ln("c06", "CU", ["pip", "beds"], "Pip, looking down the rows of camp beds", (t) => hall(t, cam6(1300, 800, 1.9), { blur: 6 }) + bCU("pip", t, "L", [[0, "thinking"]], { look: 5 })),
+  Ln("c06", "CU", ["pip", "beds"], "Pip, looking down the rows of camp beds", (t) => hall(t, cam6(1300, 800, 1.9), { blur: 6 }) + bCU("pip", t, "L", [[0, "back"]], { look: 0 })),
   Ln("c07", "MED", ["fog", "truck", "gate"], "a hooded, masked man at the gate beside a small fogging truck, ONE-PUFF PEST GONE; a hi-vis vest covers his chest",
     (t) => yard6(t, cam6(1500, 700, 1.5), { truck: 0 }) + TF(560, 1030, 1.5, fogTruck(t)) + pMD(t, "fog", 1340, { aR: [100, -360 + 6 * Math.sin(t * 6)], heldR: `<g transform="translate(-20 -6) scale(1.1)">${loudhailer()}</g>`, aL: [-120, -260] })),
   Mu(MK("note1"), "INS", ["notebook", "upgrade-2"], "cold", "his notebook, half hidden on the truck seat: GLITCH: EASY TO UPGRADE ✓, and under it a new line, UPGRADE 2",
     (t) => ins6("yard", cam6(1500, 800, 2.2), ["#10151F", .62]) + `<rect x="120" y="700" width="1680" height="420" rx="60" fill="#2B2E3A" ${OL(10)}/>` + TF(960, 520, 1.3, notebook(t, { ticks: 1, up2: MK("note1") + 1.0 })), { noclock: 1 }),
   Ln("c08", "TWO", ["basil", "pip"], "Basil and Pip, watching the truck", (t) => yard6(t, cam6(700, 720, 1.7), { blur: 4, truck: 0 }) + bMD("pip", t, 520, [[0, "thinking"]], { look: 6 }) + bMD("basil", t, 1360, [[0, "arms_crossed"]], { flip: false, look: 5 })),
   Ln("c09", "CU", ["pip", "map"], "Pip unrolls a map of the centre and the wrecked blocks round it",
-    (t) => hall(t, cam6(600, 820, 1.7), { blur: 6 }) + `<rect width="1920" height="1080" fill="#10151F" opacity=".25"/>` + bCU("pip", t, "L", [[0, "pointing"]], { x: 520, h: 1000, y: 1330 }) + TF(1340, 560, .95 * spring(t, LA("c09") - .1, .5), mapP(t, { t0: WA("c09", "water") - .2, dots: 15 }))),
+    (t) => hall(t, cam6(600, 820, 1.7), { blur: 6 }) + `<rect width="1920" height="1080" fill="#10151F" opacity=".25"/>` + bCU("pip", t, "L", [[0, "back"]], { x: 520, h: 1000, y: 1400, look: 0 }) + TF(1340, 560, .95 * spring(t, LA("c09") - .1, .5), mapP(t, { t0: WA("c09", "water") - .2, dots: 15 }))),
 ];
 /* ================================================================ THE TITLE ================================================================ */
 function titleCard6(t) { const t0 = MK("title"), k1 = clamp((t - t0 - .9) / .16), k2 = clamp((t - t0 - 1.2) / .16); let s = hall(t, cam6(960, 620, 1.2), { blur: 8 }) + `<rect width="1920" height="1080" fill="#070A12" opacity=".72"/>`;

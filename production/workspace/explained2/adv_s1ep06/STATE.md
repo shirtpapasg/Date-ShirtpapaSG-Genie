@@ -202,6 +202,35 @@ show the smiling talking painting (c06, c09, a204, a205, a305, a317, a322, x06, 
 chunks are gone. They can be made again (`make_voice.py`, then `fix_a311.py`, `song.js`), but a new recording is a new take, so this
 build keeps the round-1 sound track by copying it from the round-1 body file.
 
+## QA round 3 fixes (18 Dec 2026): Pip's smiling talking painting in grave lines
+Picture only: no spoken word, cue, timing or shot length changed; the round-1 sound track was copied again (`AUDIO_FROM`, body_v2).
+- **c06, c09, a204, a205, a305, a317, a322, x06, x13:** Pip has his BACK to us (the painted back pose, which the engine keeps while he
+  speaks), as at a103 / a114 / a301 / x05. Why not `MOUTHMIN` as for Momo: Pip's sitting frames (closed, half, wide) all smile (the half
+  and wide frames are open-mouthed grins), so a minimum mouth frame would still read as cheerful. The speaker stays in every shot, no cut
+  was added; the pointing / thinking / oops / surprised poses these shots had are gone (the map and loop are still drawn beside him).
+  Edits: `e6s1.js` (c06, c09), `e6s2.js` (a204, a205, a305, a317, a322), `e6s3.js` (x06, x13). Checked in stills before the render.
+- **Cost:** with his back turned Pip's mouth is not seen to move in these lines (the speech bubble carries the line), as at a103.
+- **A. The lying man (shot 3, body 8.0-11.1):** a shirt-coloured shoulder mound and a neck now join his head to the body under the blanket
+  (`campBed` in `e6art.js`, so Auntie Mei's bed shots get it too); head turned face up, eyes open, looking up at the ceiling.
+- **B. Uncle Lim (c02, shot 5):** new pose `bedsit` in `person()`: hips on the bed top, thighs along it, knees over the bed's end, hands
+  pressing on the bed beside his hips; he now sits at the right end of the bed. The nosebleed is a visible dark-edged red line from his
+  nostril to his lip (grows from the start of the line). Pip beside him is the worried `thinking` painting, `nofx` / `noreact`.
+- **C. Mouths:** the talking mouth of every `person()` figure (`head6`) was a huge dark ellipse (up to 13 px tall at head size, x1.78 on Lim);
+  it is now capped (rx 9-12, ry 2-7, softer red); between words Lim keeps his grin. The Fog Man has no face, so no change there.
+- **D. One body ("the body looks disjointed", teacher):** `person()`: the neck is drawn under the shirt so the collar covers its end;
+  the torso has rounded, tapered shoulders; round shoulder caps in shirt colour start the sleeves inside the shirt; a pelvis block of
+  trousers under the hem joins every thigh (standing, sitting, kneeling).
+- **E. The Officer's head:** the person() joins (D) cover his climbing and hanging poses (the neck goes under the collar; the whole
+  figure, head included, still rotates as one group at the SNAP swing). In x14 (on his back on the roof, 9:00 full 9:18) the head was a
+  separate disc on the torso: a neck and a collar now join it to the shoulder.
+- **F. The pull (mont5, body 8:53.7-8:56.9):** GLITCH, Pip, Momo and Basil stand in a row, each leaning back 15 degrees away from the wall
+  and bobbing in step, and drift 46 px backwards as the Officer rises; the rope runs straight (no sag) from the roof edge to GLITCH's
+  hands and along the row at hand height; two fists per puller slide back along the rope hand over hand; the rope above the Officer
+  shortens as he rises. Basil keeps his blood on the shoulder. Pip is the worried `oops` painting. The other rope shots are unchanged.
+- **x16 not done:** Basil's bound arm is the point of the shot and the bound-arm overlay is placed for the sitting / worried painting;
+  his back pose would hide it, and his sitting frames smile. Still needs the serious painting.
+- Files: `adventure_s1ep06_2d_body_v3.mp4`, `_full_v3.mp4`, `_preview720_v3.mp4` (scratchpad `adv_ep06/`; not committed).
+
 ## Checks (17 Dec 2026, on the final files after QA round 1)
 Outputs (session scratchpad `adv_ep06/`): `adventure_s1ep06_2d_full.mp4` (177.4 MB), `adventure_s1ep06_2d_body.mp4` (177.0 MB),
 `adventure_s1ep06_2d_full_preview720.mp4` (40.8 MB; CRF 27, `-tune animation`, capped at 450 kbit/s; 0 decode errors). Not committed.

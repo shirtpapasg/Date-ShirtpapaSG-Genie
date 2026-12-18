@@ -34,11 +34,11 @@ function head6(t, o = {}) { const sk = o.grey ? "#B9AFA4" : (o.skin || "#E2B48C"
     if (old) h += `<path d="M-22 12 q-6 8 -2 16 M22 12 q6 8 2 16" stroke="${INK4}" stroke-width="3" fill="none" opacity=".45"/>`;
     // mouth
     const my = 24;
-    if (talk && m > 0) h += `<ellipse cx="0" cy="${my}" rx="${11 + m * 2}" ry="${3 + m * 5}" fill="#5A1F28" ${OL(4)}/>` + (o.gums ? `<path d="M-8 ${my - 2} h16" stroke="${BLOOD}" stroke-width="4"/>` : "");
+    if (talk && m > 0) h += `<ellipse cx="0" cy="${my}" rx="${n2(9 + Math.min(m, 2) * 1.6)}" ry="${n2(2 + Math.min(m, 2) * 2.4)}" fill="#6B2B30" ${OL(3)}/>` + (o.gums ? `<path d="M-8 ${my - 2} h16" stroke="${BLOOD}" stroke-width="4"/>` : "");
     else if (o.grin) h += `<path d="M-16 ${my - 4} Q0 ${my + 12} 16 ${my - 4} Z" fill="#fff" ${OL(4)}/>` + (o.gums ? `<path d="M-13 ${my - 3} H13" stroke="${BLOOD}" stroke-width="5"/>` : "");
     else h += `<path d="M-13 ${my} Q0 ${my + (mood === "calm" ? 3 : mood === "stern" ? 0 : -5)} 13 ${my}" stroke="${INK4}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
     if (o.beard) h += `<path d="M-47 2 Q-46 36 0 46 Q46 36 47 2 Q34 26 14 28 Q0 22 -14 28 Q-34 26 -47 2 Z" fill="${hc}" opacity=".6"/><path d="M-15 17 Q0 9 15 17" stroke="${hc}" stroke-width="6" fill="none" stroke-linecap="round"/>`;   // QA round 1: a man (stubble and a moustache)
-    if (o.nose) h += `<path d="M5 8 L6 ${8 + 14 * clamp(o.nose)}" stroke="${BLOOD}" stroke-width="6" stroke-linecap="round"/>`;
+    if (o.nose) { const k = clamp(o.nose); h += `<path d="M3 6 Q9 ${6 + 10 * k} 6 ${6 + 24 * k}" stroke="${INK4}" stroke-width="11" fill="none" stroke-linecap="round" opacity=".55"/><path d="M3 6 Q9 ${6 + 10 * k} 6 ${6 + 24 * k}" stroke="${BLOOD}" stroke-width="7" fill="none" stroke-linecap="round"/>`; }
     if (o.lipBlood) h += `<path d="M12 ${my} q5 6 4 ${14 * clamp(o.lipBlood)}" stroke="${BLOOD}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
     if (o.tube) h += `<path d="M-50 -2 Q-20 10 -4 6 M50 -2 Q20 10 4 6" stroke="#BFE6FF" stroke-width="4" fill="none"/><path d="M-4 6 v6 M4 6 v6" stroke="#BFE6FF" stroke-width="4"/>`;
     if (o.bandage) h += `<path d="M-52 -40 Q0 -56 52 -40 L52 -24 Q0 -40 -52 -24 Z" fill="#F4F1EA" ${OL(4)}/><path d="M-40 -42 l8 18 M-10 -47 l4 18 M24 -46 l-2 18" stroke="#C9C3B5" stroke-width="3"/><ellipse cx="${o.bandage === 2 ? -26 : 28}" cy="-36" rx="10" ry="7" fill="${BLOOD}" opacity=".8"/>`;
@@ -53,20 +53,26 @@ function head6(t, o = {}) { const sk = o.grey ? "#B9AFA4" : (o.skin || "#E2B48C"
    (the Medic's armband), o.lanyard, o.nose (a line of blood, 0..1), o.gums, o.flush, o.grey (skin gone grey), o.tube (oxygen). */
 function person(t, o = {}) { SI(o.name || "the evacuees");
   const sk = o.grey ? "#B9AFA4" : (o.skin || "#E2B48C"), sh = o.shirt || "#5B7C99", pa = o.pants || "#3B4658", hc = o.hair || "#2A2430", ph = o.ph || 0;
-  const pose = o.pose || "stand", bob = o.still ? 0 : 1.6 * Math.sin(t * 1.7 + ph), hipY = pose === "kneel" ? -128 : pose === "sit" ? -150 : -212, shY = hipY - 150 + bob + (o.slump ? 14 : 0), hy = shY - 56, lean = o.lean || 0;
+  const pose = o.pose || "stand", bob = o.still ? 0 : 1.6 * Math.sin(t * 1.7 + ph), hipY = pose === "kneel" ? -128 : pose === "bedsit" ? -141 : pose === "sit" ? -150 : -212, shY = hipY - 150 + bob + (o.slump ? 14 : 0), hy = shY - 56, lean = o.lean || 0;
   const m = o.who ? mouthOf(o.who, t) : 0, talk = o.who && speaking(o.who, t) && speaking(o.who, t).who === o.who, bl = ((t + ph * 1.3 + 1.1) % 3.7) < .13 || o.shut;
   let s = `<ellipse cx="0" cy="2" rx="${pose === "stand" ? 92 : 120}" ry="14" fill="#120E1C" opacity=".28"/>`;
+  // the pelvis: one block of trousers under the shirt hem that every thigh starts from (QA round 3: the body reads as one body)
+  s += `<ellipse cx="${n2(lean * .5)}" cy="${hipY + 8}" rx="${pose === "stand" ? 46 : 54}" ry="26" fill="${pa}" ${OL(5)}/>`;
   // legs
   if (pose === "stand" && o.walk) { const w = Math.sin(t * 8 * o.walk + ph), fx = 34 * w, l1 = 12 * Math.max(0, Math.cos(t * 8 * o.walk + ph)), l2 = 12 * Math.max(0, -Math.cos(t * 8 * o.walk + ph));   // a simple walk: the feet swing and lift in turn
     s += limb([-22, hipY], [-22 + fx, -12 - l1], 40, pa) + `<path d="M${n2(-50 + fx)} ${n2(-l1)} q0 -22 30 -22 h14 v22 Z" fill="${o.shoe || "#2A2430"}" ${OL(5)}/>` + limb([22, hipY], [22 - fx, -12 - l2], 40, pa) + `<path d="M${n2(6 - fx)} ${n2(-l2)} v-22 h14 q30 0 30 22 Z" fill="${o.shoe || "#2A2430"}" ${OL(5)}/>`; }
   else if (pose === "stand") s += limb([-26, hipY], [-30, -12], 40, pa) + limb([26, hipY], [30, -12], 40, pa) + `<path d="M-58 0 q0 -22 30 -22 h14 v22 Z M14 0 v-22 h14 q30 0 30 22 Z" fill="${o.shoe || "#2A2430"}" ${OL(5)}/>`;
   else if (pose === "kneel") s += limb([20, hipY], [84, -86], 42, pa) + limb([84, -86], [84, -14], 38, pa) + limb([-24, hipY], [-40, -22], 42, pa) + limb([-40, -22], [-128, -18], 36, pa) + `<path d="M62 0 v-20 h18 q30 0 30 20 Z" fill="${o.shoe || "#2A2430"}" ${OL(5)}/>`;
+  else if (pose === "bedsit") s += limb([-22, hipY], [124, hipY + 4], 44, pa) + limb([24, hipY], [150, hipY + 12], 44, pa) + limb([124, hipY + 4], [128, -14], 38, pa) + limb([150, hipY + 12], [160, -14], 38, pa) + `<path d="M104 0 v-20 h16 q28 0 28 20 Z M138 0 v-20 h16 q28 0 28 20 Z" fill="${o.shoe || "#2A2430"}" ${OL(5)}/>`;
   else s += limb([-26, hipY], [70, hipY + 6], 42, pa) + limb([26, hipY], [112, hipY + 12], 42, pa) + limb([70, hipY + 6], [74, -12], 38, pa) + limb([112, hipY + 12], [118, -12], 38, pa) + `<path d="M56 0 v-20 h16 q28 0 28 20 Z M100 0 v-20 h16 q28 0 28 20 Z" fill="${o.shoe || "#2A2430"}" ${OL(5)}/>`;
-  const sL = [-54 + lean, shY + 16], sR = [54 + lean, shY + 16], hL = o.aL || [-66 + lean, hipY + 26], hR = o.aR || [66 + lean, hipY + 26], slv = o.sleeve === "long" ? sh : sk, hand = o.glove || sk;
+  const sL = [-50 + lean, shY + 22], sR = [50 + lean, shY + 22], hL = o.aL || [-66 + lean, hipY + 26], hR = o.aR || [66 + lean, hipY + 26], slv = o.sleeve === "long" ? sh : sk, hand = o.glove || sk;
   const arm = (S, Hn, sgn) => { const el = [(S[0] + Hn[0]) / 2 + sgn * 14, (S[1] + Hn[1]) / 2 + 22 * (Hn[1] > S[1] ? 1 : -.4)]; return limb(S, el, 30, sh, 0) + limb(el, Hn, 26, slv, 0) + `<circle cx="${n2(Hn[0])}" cy="${n2(Hn[1])}" r="16" fill="${hand}" ${OL(5)}/>`; };
   // far arm, torso, near arm
   s += arm(sL, hL, -1);
-  s += `<path d="M${-60 + lean} ${shY + 8} Q${lean} ${shY - 20} ${60 + lean} ${shY + 8} L48 ${hipY + 16} Q0 ${hipY + 30} -48 ${hipY + 16} Z" fill="${sh}" ${OL(6)}/>`;
+  const hx = lean * 1.25 + (talk ? .8 * Math.sin(t * 8) : 0), tilt = (o.tilt || 0) + (talk ? 1.2 * Math.sin(t * 5.3) : 0);
+  s += `<rect x="${n2(hx - 15)}" y="${n2(shY - 30)}" width="30" height="46" rx="10" fill="${o.hood ? "#26332B" : sk}" ${OL(5)}/>`;   // the neck goes in before the shirt, so the collar covers its lower end
+  s += `<path d="M${-62 + lean} ${shY + 24} Q${-64 + lean} ${shY - 6} ${-30 + lean} ${shY - 12} Q${lean} ${shY - 2} ${30 + lean} ${shY - 12} Q${64 + lean} ${shY - 6} ${62 + lean} ${shY + 24} L50 ${hipY + 14} Q0 ${hipY + 30} -50 ${hipY + 14} Z" fill="${sh}" ${OL(6)}/>`;
+  s += `<circle cx="${n2(sL[0])}" cy="${n2(sL[1] - 4)}" r="19" fill="${sh}"/><circle cx="${n2(sR[0])}" cy="${n2(sR[1] - 4)}" r="19" fill="${sh}"/>`;   // round shoulder caps: the sleeves start inside the shirt
   if (o.scrubs) s += `<path d="M${-18 + lean} ${shY - 6} L${lean} ${shY + 30} L${18 + lean} ${shY - 6}" fill="${sk}" ${OL(5)}/><rect x="${-40 + lean * .5}" y="${hipY - 40}" width="34" height="30" rx="5" fill="none" stroke="${INK4}" stroke-width="4" opacity=".5"/>`;
   if (o.print) for (let i = 0; i < 9; i++) s += `<circle cx="${n2(-38 + 76 * rnd(i, 3) + lean * .6)}" cy="${n2(shY + 26 + 104 * rnd(i, 5))}" r="6" fill="${o.print}" opacity=".85"/>`;
   if (o.vest) s += `<path d="M${-58 + lean} ${shY + 10} Q${lean} ${shY - 14} ${58 + lean} ${shY + 10} L50 ${hipY + 8} L-50 ${hipY + 8} Z" fill="#D9F03C" ${OL(6)}/><path d="M${-52 + lean * .7} ${shY + 62} H${52 + lean * .7} M${-50 + lean * .4} ${shY + 104} H${50 + lean * .4}" stroke="#C9D3DC" stroke-width="14"/><path d="M${lean} ${shY - 6} V${hipY + 8}" stroke="${INK4}" stroke-width="4"/>`;
@@ -75,8 +81,6 @@ function person(t, o = {}) { SI(o.name || "the evacuees");
   s += arm(sR, hR, 1) + (o.band ? `<g transform="translate(${n2(sR[0] + 6)} ${n2(sR[1] + 34)})"><rect x="-20" y="-16" width="40" height="32" rx="5" fill="#2E9C62" ${OL(4)}/><path d="M0 -9 V9 M-9 0 H9" stroke="#fff" stroke-width="6"/></g>` : "");
   if (o.heldR) s += `<g transform="translate(${n2(hR[0])} ${n2(hR[1])})">${o.heldR}</g>`; if (o.heldL) s += `<g transform="translate(${n2(hL[0])} ${n2(hL[1])})">${o.heldL}</g>`;
   // neck, head
-  const hx = lean * 1.25 + (talk ? .8 * Math.sin(t * 8) : 0), tilt = (o.tilt || 0) + (talk ? 1.2 * Math.sin(t * 5.3) : 0);
-  s += `<rect x="${n2(hx - 15)}" y="${n2(shY - 30)}" width="30" height="42" rx="10" fill="${o.hood ? "#26332B" : sk}" ${OL(5)}/>`;
   const h = head6(t, o);
   s += `<g transform="translate(${n2(hx)} ${n2(hy)}) rotate(${n2(tilt)})">${h}</g>`;
   return `<g transform="scale(${o.flip ? -1 : 1} 1)">${s}</g>`; }
@@ -97,7 +101,8 @@ function evac(t, i, x, y, h, o = {}) { const SK = ["#E2B48C", "#C98F68", "#8F5F4
 function campBed(t, o = {}) { const bc = o.blanket || "#7C8FA3"; let s = `<ellipse cx="0" cy="4" rx="230" ry="14" fill="#120E1C" opacity=".25"/><path d="M-200 -8 L-170 -66 M-150 -66 L-120 -8 M120 -8 L150 -66 M170 -66 L200 -8" stroke="#8C96A2" stroke-width="9" stroke-linecap="round"/><rect x="-214" y="-84" width="428" height="24" rx="8" fill="#55705A" ${OL(5)}/>`;
   if (o.lying) { const L = o.lying, sk = L.grey ? "#B9AFA4" : (L.skin || "#E2B48C"), br = 1 + .03 * Math.sin(t * 1.4 + (L.ph || 0)); SI(L.name || "the evacuees");
     s += `<rect x="-208" y="-112" width="92" height="30" rx="14" fill="#F4F1EA" ${OL(4)}/>`
-      + `<g transform="translate(-156 -134) rotate(-72) scale(.74)">${head6(t, { ...L, shut: L.shut === undefined ? 1 : L.shut })}</g>`
+      + `<path d="M-124 -84 Q-124 -156 -80 -156 Q-46 -154 -40 -120 L-40 -84 Z" fill="${L.shirt || "#C9C3B5"}" ${OL(5)}/><rect x="-142" y="-152" width="48" height="34" rx="14" fill="${sk}" ${OL(5)}/>`
+      + `<g transform="translate(-160 -138) rotate(-82) scale(.74)">${head6(t, { ...L, look: L.look === undefined ? 5 : L.look, shut: L.shut === undefined ? 1 : L.shut })}</g>`
       + `<g transform="translate(0 -84) scale(1 ${n2(br)})"><path d="M-118 0 Q-110 -56 -40 -52 Q60 -50 130 -40 Q196 -34 206 0 Z" fill="${bc}" ${OL(5)}/><path d="M-80 -30 Q20 -44 150 -24" stroke="${INK4}" stroke-width="3" fill="none" opacity=".3"/></g>`; }
   else if (o.lump) s += `<path d="M-180 -84 Q-150 -128 -60 -122 Q80 -124 190 -84 Z" fill="${bc}" ${OL(5)}/>`;
   else if (o.folded) s += `<rect x="-150" y="-112" width="120" height="30" rx="8" fill="${bc}" ${OL(4)}/><rect x="-140" y="-134" width="100" height="24" rx="8" fill="#9AA9B8" ${OL(4)}/>`;
