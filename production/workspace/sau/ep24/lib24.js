@@ -73,6 +73,8 @@ function xShow(g, x, y, h, pose, t, o = {}) { const w = g.who; let name;
   if (g.sh) { set(g.sh, "cx", 0); set(g.sh, "cy", -h * .01); set(g.sh, "rx", h * .4); set(g.sh, "ry", h * .06); op(g.sh, o.shadow === undefined ? .16 : o.shadow); }
   tf(g, `translate(${x} ${y + (o.bob ? Math.sin(t * 2.2 + x) * o.bob : 0)}) rotate(${o.rot || 0})`); op(g, o.op === undefined ? 1 : o.op); }
 // a buddy close-up: the CUT to whoever speaks, shown only during that line (in a Short the decor sits above the buddy)
+// a buddy's pose around its own line (v3): "thinking" while Heart asks, "sit" (the talking mouth) for its line, then `after`
+function xPz(seg, t, idle = "thinking", after = "sit") { const s = xSeg(seg); return !s ? "sit" : t < s.t0 - .25 ? idle : t <= s.t1 + .15 ? "sit" : after; }
 function xCU(st, who, bg1, bg2, decor) { const g = el("g", {opacity: 0}, st.parentNode || st); xBg(g, xGrad([[0, bg1], [1, bg2]]));
   g.dec = el("g", {}, el("g", {transform: SHORT ? "translate(600 170) scale(.8) translate(-1220 -400)" : ""}, g)); if (decor) decor(g.dec); g.b = xBud(g, who); g.who = who; return g; }
 function xCUrun(g, segId, t, o = {}) { const sg = xSeg(segId); const v = sg && xIn(t, sg.t0 - .3, sg.t1 + .3); xVis(g, v);

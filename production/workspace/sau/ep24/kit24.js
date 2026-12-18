@@ -50,7 +50,7 @@ function nBin(p) { const g = nG(p);
 
 /* a neighbourhood supermarket entrance (generic sign, no real chain): the floor line at y = 880 */
 function nShop(p, o = {}) { const g = nG(p); xBg(g, xGrad([[0, "#f8f9fa"], [1, "#e9ecef"]]));
-  el("rect", xA({x: -200, y: -80, width: 2100, height: 200, fill: "#e76f51", "stroke-width": 7}), g); xT(g, 810, 60, "SUPERMARKET", 96, "#fff", {"stroke-width": 16, "letter-spacing": 10});
+  el("rect", xA({x: -200, y: -80, width: 2100, height: 200, fill: "#e76f51", "stroke-width": 7}), g); xT(g, 810, 92, "SUPERMARKET", 88, "#fff", {"stroke-width": 16, "letter-spacing": 10});
   // the glass doors with the shelves behind
   el("rect", xA({x: 120, y: 160, width: 1380, height: 720, fill: "#dfe7ec", "stroke-width": 8}), g);
   for (let r = 0; r < 4; r++) { el("rect", {x: 140, y: 250 + r * 150, width: 1340, height: 16, fill: "#adb5bd"}, g);

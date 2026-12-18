@@ -2,7 +2,7 @@
 Episode: the used-fuel pool glowing blue (real Cherenkov light), the buddies in their bubbles; the series pill, the title "IS NUCLEAR WASTE"
 (white) "REALLY WASTE?!" (yellow) and the hook "It glows BLUE?!" with a yellow border. 1920x1080 -> 1280x720 JPG.
 Shorts: the scene alone, the pill, a two-tone title and one hook line, words clear of faces. 1080x1920 -> 720x1280 JPG.
-All words sit 40 px or more from every edge; the page's progress bar is pushed off the bottom edge (no dark strip).
+All words sit 40 px or more from every edge, in the final 1280x720 / 720x1280 JPGs too (18 Dec: 60 px or more at full size); the page's progress bar is pushed off the bottom edge (no dark strip).
 Big files live in /dev/shm/ep24/thumbs.
     python3 ep24/thumb24.py              (from workspace/sau) -> ep24/thumb_ep24.jpg, ep24/thumb_short1.jpg, ep24/thumb_short2.jpg
     python3 ep24/thumb24.py probe NAME t1 t2 ...   stills of NAME's clean page into /dev/shm/ep24/thumbs"""
@@ -12,8 +12,8 @@ env = dict(os.environ, NODE_PATH=subprocess.run(['npm', 'root', '-g'], capture_o
 os.makedirs('/dev/shm/ep24/tmpt', exist_ok=True)
 LIBS = f'common.js,geo_map.js,{E}/geo24.js,{E}/kid24.js,{E}/spr24.js,{E}/mouth24.js,{E}/lib24.js,buddy_motion.js,{E}/kit24.js,kit_fixes.js,{E}/scenes.js,{E}/scenes2.js,{E}/pov.js,{E}/mw24.js'
 C = {'ep24': dict(at=192.15, W=1920, Hh=1080),
-     'short1': dict(at=19.5, tf='translate(0 250)', under='#bcd8ea', W=1080, Hh=1920, white=['IS NUCLEAR WASTE'], yellow='REALLY WASTE?', size=[104, 124], banner='Count the squares!', bs=84),
-     'short2': dict(at=13.0, tf='translate(540 1150) scale(1.08) translate(-540 -1000)', W=1080, Hh=1920, white=['WHY IS USED FUEL'], yellow='UNDER WATER?', size=[104, 124], banner='It glows blue!', bs=88)}
+     'short1': dict(at=19.2, tf='translate(0 250)', under='#bcd8ea', W=1080, Hh=1920, white=['IS NUCLEAR WASTE'], yellow='REALLY WASTE?', size=[98, 116], banner='Count the squares!', bs=84),
+     'short2': dict(at=13.0, tf='translate(540 1075) scale(1.08) translate(-540 -1000)', W=1080, Hh=1920, white=['WHY IS USED FUEL'], yellow='UNDER WATER?', size=[104, 124], banner='It glows blue!', bs=88)}
 C['ep24']['at'] = round(next(x['t0'] for x in json.load(open(f'{E}/ep24_tl.json'))['scenes'] if x['scene'] == 'mwPool') + 2.35, 2)   # the pool, just as the last assembly is set down
 fonts = os.path.relpath(f'{H}/fonts/node_modules/@fontsource/fredoka/files', T)
 HEAD = '''<!doctype html><html><head><meta charset="utf-8"><style>
@@ -48,9 +48,9 @@ for name, c in C.items():
                 '<rect width="1920" height="420" fill="url(#top)" opacity=".45"/>'
                 '<rect x="50" y="40" width="560" height="90" rx="45" fill="#1b1b3a" stroke="#fff" stroke-width="5"/>'
                 '<text x="330" y="101" text-anchor="middle" font-size="50" font-weight="700" fill="#fff">TheOneApp <tspan fill="#ffd60a">Explored</tspan></text>'
-                '<text x="1850" y="200" text-anchor="end" font-size="124" font-weight="700" class="out" stroke-width="26" fill="#fff">IS NUCLEAR WASTE</text>'
-                '<text x="1850" y="380" text-anchor="end" font-size="164" font-weight="700" class="out" stroke-width="32" fill="#ffd60a">REALLY WASTE?!</text>'
-                + banner(1180, 985, 'It glows BLUE?!', 112, 5))
+                '<text x="1830" y="200" text-anchor="end" font-size="124" font-weight="700" class="out" stroke-width="26" fill="#fff">IS NUCLEAR WASTE</text>'
+                '<text x="1830" y="380" text-anchor="end" font-size="164" font-weight="700" class="out" stroke-width="32" fill="#ffd60a">REALLY WASTE?!</text>'
+                + banner(1180, 960, 'It glows BLUE?!', 112, 5))
         W, Hh, out, sc = 1920, 1080, f'{E}/thumb_ep24.jpg', 'scale=1280:720'
     else:
         lines = c['white'] + [c['yellow']]; y = 170; ttl = ''

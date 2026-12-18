@@ -148,7 +148,9 @@ function mwHeat(p, n = 7, col = "#ffb36b") { const g = nG(p); g.L = []; for (let
 const mwLab = (p, s, col, fs = 38) => g19Label(p, s, col, SHORT ? Math.round(fs * 1.35) : fs);   // bigger words in a Short
 
 /* the dive in (pov.js povDive, v1's picture): v2 has no "You" tag (we ride beside the fuel in our bubbles), and its Sun turns */
-(function () { const s = S.povDive; if (!s) return; const R0 = s.run; s.sun2 = mwSun(s.camA, 62); s.run = t => { R0(t); op(s.tag, 0); if (s.youC.you) op(s.youC.you, 0); s.sun2.run(t, 1500, 150); }; })();
+(function () { const s = S.povDive; if (!s) return; const R0 = s.run; s.sun2 = mwSun(s.camA, 62); s.stT = [...s.st.querySelectorAll("text")];
+  s.run = t => { R0(t); op(s.tag, 0); if (s.youC.you) op(s.youC.you, 0); s.sun2.run(t, 1500, 150);
+    const k = clamp((t - SC.povDive.t0) / (SC.povDive.t1 - SC.povDive.t0)); s.stT.forEach(e => op(e, 1 - ramp(k, .05, .14))); }; })();   // v3: the station's names go before the dive flings them past the frame edge
 
 /* ======================================================================================================================
    mwRod (j1a-j1d): we have shrunk, and float in our bubbles under the water of the reactor, right beside the fuel: tall metal rods; the
@@ -205,8 +207,8 @@ S.mwAtom = (() => { const s = scene("mwAtom", "#3c096c", "#10002b"), st = xWhole
   s.ng = nG(s.mid); s.n0 = nNeutron(s.ng, 17); s.nn = P.slice(1).map(() => nNeutron(s.ng, 15)); s.nx = [0, 1, 2, 3, 4, 5, 6].map(() => nNeutron(s.ng, 13));
   s.tr = el("path", {fill: "none", stroke: "#dee2e6", "stroke-width": 6, "stroke-linecap": "round", "stroke-dasharray": "4 14", opacity: .7}, s.ng);
   s.bl = nG(st); s.B = mwBubs(s.bl, 95); s.near = nG(st); s.bk = mwNear(s.near, 8, 11, {ring: false}); s.lens = mwLens(nG(st));
-  s.ui = nG(st); s.tag = mwLab(s.ui, "🔍 a model: atoms are far too small to see", "#6c757d", 30); s.lU = pLab(s.ui, -150, -130, "uranium atom", "#3a0ca3", 36); s.lN = pLab(s.ui, 60, -90, "neutron", "#495057", 36);
-  s.lSp = mwLab(s.ui, "it splits in two!", "#e85d04", 40); s.lHt = mwLab(s.ui, "🌡 heat", "#e85d04", 42); s.lMore = pLab(s.ui, 150, 80, "more neutrons", "#495057", 34); s.lNext = mwLab(s.ui, "one split starts the next…", "#d00000", 38);
+  s.ui = nG(st); s.ui2 = nG(st); s.tag = mwLab(s.ui2, "🔍 a model: atoms are far too small to see", "#6c757d", 30); s.lU = pLab(s.ui, -150, -130, "uranium atom", "#3a0ca3", 36); s.lN = pLab(s.ui, 60, -90, "neutron", "#495057", 36);
+  s.lSp = mwLab(s.ui2, "it splits in two!", "#e85d04", 40); s.lHt = mwLab(s.ui, "🌡 heat", "#e85d04", 42); s.lMore = pLab(s.ui, 150, 80, "more neutrons", "#495057", 34); s.lNext = mwLab(s.ui, "one split starts the next…", "#d00000", 38);
   s.ins = mwCard(s.ui, 600, 250, {head: "LIKE DOMINOES", hcol: "#e85d04", hfs: 30, fill: "#fff8ec"}); s.dm = []; for (let i = 0; i < 7; i++) { const d = nDomino(s.ins.c, 120); tf(d, `translate(${-225 + i * 72} 84)`); s.dm.push(d); }
   s.run = t => { const t0 = SC.mwAtom.t0, t1 = SC.mwAtom.t1, tW = mA("j2a", "watch", .5), tHit = mA("j2a", "hits", .96), tSp = mA("j2b", "splits", .4), tWm = mA("j2b", "warmer", .85), tC = mA("j2c", "splitting", .6),
       tD = mA("j2d", "another", .6), tDom = mA("j2e", "dominoes", .05), tCh = mA("j2e", "chain", .9);
@@ -230,9 +232,9 @@ S.mwAtom = (() => { const s = scene("mwAtom", "#3c096c", "#10002b"), st = xWhole
     s.nx.forEach((n, i) => { const d = t - TS[i], a = (i * 97 + 200) * Math.PI / 180; tf(n, `translate(${f1(s.N[i].x + Math.cos(a) * 150 * d)} ${f1(s.N[i].y + Math.sin(a) * 150 * d)})`); op(n, d > .05 ? 1 - ramp(d, 2.5, 4) : 0); });
     mwBubRun(s.B, t, {pip: [150, 170], basil: [130, 760], momo: [420, 830]});
     s.bk.run(t, 200, .03, .5); s.lens.run(t);
-    mwPopB(s.tag, 800, 70, t, t0 + 1.4, tSp + 2.5); tf(s.lU, `translate(${f1(440 - 40)} ${f1(450 - 50)})`); op(s.lU, on(t, t0 + 1.6, tW, .25));
-    tf(s.lN, `translate(${f1(s.nx0[0] + 12)} ${f1(s.nx0[1] - 16)})`); op(s.lN, on(t, tW - .2, tHit - .15, .2));
-    mwPopB(s.lSp, 470, 210, t, tSp + .2, tC - .6); mwPopB(s.lHt, 440, 690, t, tWm - .1, tD - .2);
+    mwPopB(s.tag, 810, 74, t, t0 + 1.4, tSp + 2.5); tf(s.lU, `translate(${f1(440 - 40)} ${f1(450 - 50)})`); op(s.lU, on(t, t0 + 1.6, tW, .25));
+    tf(s.lN, `translate(${f1(s.nx0[0] + 12)} ${f1(s.nx0[1] - 16)})`); op(s.lN, on(t, tW - .2, tHit - .15, .2) * ramp(s.nx0[0], 130, 190));   // only once the neutron is well inside the frame
+    mwPopB(s.lSp, 505, 172, t, tSp + .2, tC - .6); mwPopB(s.lHt, 440, 690, t, tWm - .1, tD - .2);
     { const c = s.N[1], pa = s.N[0], k = clamp((t - tSp) / (tC - tSp)), e = k * (.55 + .45 * k); tf(s.lMore, `translate(${f1(lerp(pa.x, c.x - 40, e) + 14)} ${f1(lerp(pa.y, c.y, e) + 14)})`); op(s.lMore, on(t, mA("j2c", "more", .25), tC - .1, .2)); }
     mwPopB(s.lNext, 620, 460, t, tD - .3, tDom - .2);
     s.ins.run(t, 420, 420, tDom, t1 + .2); { const u = ((t - tDom) % 2.6 + 2.6) % 2.6; s.dm.forEach((d, i) => d.fall(ramp(u, .3 + i * .22, .55 + i * .22) * (1 - ramp(u, 2.3, 2.55)))); } };
@@ -395,7 +397,8 @@ S.mwPool = (() => { const s = scene("mwPool", "#0a4d8c", "#031a33"), st = xWhole
   s.surf = el("path", {fill: "#bfe9ff", opacity: .55}, s.w); s.sl = el("path", {fill: "none", stroke: "#ffffff", "stroke-width": 7, "stroke-linecap": "round", opacity: .9}, s.w);
   s.rul = nG(s.w); el("path", {d: "M1450 -428 V556 M1420 -428 H1480 M1420 556 H1480", fill: "none", stroke: "#ffffff", "stroke-width": 7, "stroke-linecap": "round"}, s.rul); for (let i = 1; i < 6; i++) el("path", {d: `M1436 ${-428 + i * 164} H1464`, stroke: "#ffffff", "stroke-width": 5}, s.rul);
   if (SHORT) tf(s.rul, "translate(-140 0)"); s.rulL = mwLab(s.rul, "about 6 m (20 ft) of water", "#0077b6", 36); s.mLo = mwMeter(s.w, "down here"); s.mHi = mwMeter(s.w, "up at the top");
-  s.lCh = mwLab(s.w, "Cherenkov light: real blue light, made in the water", "#0a5fb8", 32); s.lHot = mwLab(s.w, "heat still coming off", "#e85d04", 36); s.lQt = mwLab(s.w, "almost quiet", "#2d6a4f", 38); s.lFast = mwLab(s.w, "click-click-click!", "#d00000", 36);
+  if (SHORT) { s.lCh = nG(s.w); tf(mwLab(s.lCh, "Cherenkov light:", "#0a5fb8", 32), "translate(0 -34)"); tf(mwLab(s.lCh, "real blue light, made in the water", "#0a5fb8", 32), "translate(0 32)"); }   // two lines in the narrow frame
+  else s.lCh = mwLab(s.w, "Cherenkov light: real blue light, made in the water", "#0a5fb8", 32); s.lHot = mwLab(s.w, "heat still coming off", "#e85d04", 36); s.lQt = mwLab(s.w, "almost quiet", "#2d6a4f", 38); s.lFast = mwLab(s.w, "click-click-click!", "#d00000", 36);
   s.lWk = mwLab(s.w, "the workers stay up here", INK, 32);
   s.bl = nG(st); s.B = mwBubs(s.bl, 92); s.near = nG(st); s.bk = mwNear(s.near, 11, 3); s.lens = mwLens(nG(st));
   s.ui = nG(st); s.card = povCard17(s.ui, "📍 THE USED-FUEL POOL"); s.th = nG(s.ui); el("rect", xA({x: -150, y: -100, width: 300, height: 200, rx: 30, fill: "#ffffff", "stroke-width": 6, filter: "url(#sh)"}), s.th);
@@ -410,10 +413,11 @@ S.mwPool = (() => { const s = scene("mwPool", "#0a4d8c", "#031a33"), st = xWhole
     // the camera: py = how far it has risen (0 at the pool floor, 900 at the top); zo = pulled back to show the whole depth of water
     const rise = (a, b_) => ease(ramp(t, a - .5, a + 1.1)) * (1 - ease(ramp(t, b_ - .5, b_ + 1.0)));
     const zo = ease(ramp(t, tSo - .3, tSo + 1.2)) * (1 - ease(ramp(t, tRa - .6, tRa + .4))) + ease(ramp(t, tSix - .6, tSix + .8));
-    const py = 900 * Math.max(rise(tUp, tNo + .1), rise(tU2, tSo)) * (1 - zo) + 300 * ease(ramp(t, tWo - .2, tWo + 1.2)) * (1 - ease(ramp(t, tSix - .6, tSix + .5))) + 500 * (1 - ease(ramp(t, ta - .2, tb + .2)));
-    const z = 1.08 - .5 * Math.min(1, zo), C = mwCam(t, {amp: .7, z, roll: 1.1 * Math.sin(t * .4)}), wy = py * (1 - zo) + 330 * Math.min(1, zo);
+    const py = 900 * Math.max(rise(tUp, tNo + .1), rise(tU2, tSo)) * (1 - zo) + 900 * ease(ramp(t, tWo - .2, tWo + 1.2)) * (1 - ease(ramp(t, tSix - .6, tSix + .5))) + (SHORT ? 900 : 500) * (1 - ease(ramp(t, ta - .2, tb + .2)));
+    // v3, a Short: the tall frame shows more of the world above, so the world sits a little higher (all water under the header when the camera is down) and the camera goes all the way up for the workers
+    const z = 1.08 - (SHORT ? .5 : .55) * Math.min(1, zo), C = mwCam(t, {amp: .7, z, roll: 1.1 * Math.sin(t * .4)}), wy = py * (1 - zo) + (SHORT ? 330 : 390) * Math.min(1, zo);   // the episode pulls back a little further, so the workers' heads stay in the frame
     mwLay(s.far, C, .35); tf(s.tile, `translate(0 ${f1(wy * .35)})`); s.rays.run(t, .75 * (1 - .5 * Math.min(1, zo)), -500 + wy * .5, 7);
-    tf(s.w, `translate(${f1(C.cx + C.x * .8)} ${f1(C.cy + C.y * .8)}) rotate(${(C.r * .8).toFixed(2)}) scale(${z.toFixed(4)}) translate(${-C.cx} ${f1(-C.cy + wy)})`);
+    tf(s.w, `translate(${f1(C.cx + C.x * .8)} ${f1(C.cy + C.y * .8)}) rotate(${(C.r * .8).toFixed(2)}) scale(${z.toFixed(4)}) translate(${-C.cx} ${f1(-C.cy + wy - (SHORT ? 130 : 0))})`);
     mwLay(s.bl, C, 0); mwLay(s.near, C, 1.7);
     // the fuel and its blue light
     const drop = ease(ramp(t, ta, tb - .1)); s.asm.forEach((g, i) => { const dy = i === 5 ? lerp(-760, 0, drop) : 0; tf(g, `translate(${g.x} ${f1(560 + dy)})`); op(g.gl, (.62 + .2 * Math.sin(t * 1.7 + i * 1.3) + .1 * Math.sin(t * 4.3 + i)) * (i === 5 ? drop : 1)); tf(g.gl, `scale(${(1 + .07 * Math.sin(t * 1.3 + i)).toFixed(3)})`); op(g.gl2, (.42 + .14 * Math.sin(t * 2.1 + i * 1.7)) * (i === 5 ? drop : 1)); });
@@ -428,13 +432,16 @@ S.mwPool = (() => { const s = scene("mwPool", "#0a4d8c", "#031a33"), st = xWhole
     s.wk.forEach((w, i) => { tf(w, `translate(${700 + i * 300} ${f1(-560 - 1.5 * Math.abs(Math.sin(t * 1.1 + i)))}) scale(${i ? -1 : 1} 1)`); tf(w.arm, `translate(0 -210) rotate(${f1(-62 + 5 * Math.sin(t * .9 + i * 2))})`); });
     tf(s.mLo, `translate(${f1(1210 + 4 * Math.sin(t))} ${f1(430 + 5 * Math.sin(t * 1.3))}) scale(${(.95 * Math.max(0, pop(t, tMe - .15))).toFixed(3)})`); op(s.mLo, t > tMe - .2 ? 1 : 0); s.mLo.set(t, .9);
     tf(s.mHi, `translate(${f1(1210 + 4 * Math.sin(t + 1))} ${f1(-250 + 5 * Math.sin(t * 1.2))}) scale(.95)`); op(s.mHi, t > tMe ? 1 : 0); s.mHi.set(t, .06);
-    mwPopB(s.lCh, SHORT ? 740 : 640, 330, t, tChe - .2, tUp - .6); mwPopB(s.lHot, 640, 330, t, tHe, tCo + 1.2); mwPopB(s.lFast, SHORT ? 1090 : 1180, 270, t, tD1 + .2, tU2 - .4); mwPopB(s.lQt, SHORT ? 1090 : 1180, -400, t, tQt - .2, tSo + .2, 1);
-    tf(s.lWk, `translate(850 ${f1(-830 + 3 * Math.sin(t * 2))}) scale(${(1 + .9 * Math.min(1, zo)).toFixed(3)})`); op(s.lWk, SHORT ? 0 : ramp(t, tWo - .2, tWo + .2));
+    if (!SHORT) op(s.mHi.nm, ramp(480 + z * (wy - 840), 0, 40)); if (!SHORT) op(s.mLo.nm, 1 - ramp(480 + z * (wy - 124), 900, 940));
+    // a Short: each meter shows only while it is clear of the header (top) and of the captions (bottom), measured where it is drawn
+    if (SHORT) { const fH = (s.mHi.getCTM() || {f: 0}).f, fL = (s.mLo.getCTM() || {f: 0}).f; op(s.mHi, (t > tMe ? 1 : 0) * ramp(fH, 430, 500)); op(s.mLo, (t > tMe - .2 ? 1 : 0) * (1 - ramp(fL, 1400, 1470))); }   // its name only once the rising camera has brought it well inside the frame
+    mwPopB(s.lCh, SHORT ? 740 : 640, SHORT ? 160 : 330, t, tChe - .2, tUp - .6); mwPopB(s.lHot, SHORT ? 740 : 640, SHORT ? 190 : 330, t, tHe, tCo + 1.2); mwPopB(s.lFast, SHORT ? 1090 : 1180, 270, t, tD1 + .2, tU2 - .4); mwPopB(s.lQt, SHORT ? 1090 : 1180, -400, t, tQt - .2, tSo + .2, 1);
+    tf(s.lWk, `translate(850 ${f1(-830 + 3 * Math.sin(t * 2))}) scale(${(1 + .9 * Math.min(1, zo)).toFixed(3)})`); op(s.lWk, SHORT ? 0 : ramp(t, tWo - .2, tWo + .2) * (1 - ramp(t, tSix - .6, tSix - .2)) * ramp((s.lWk.getCTM() || {f: 0}).f, 78, 95));   // shown once the rising camera has brought it inside the frame
     op(s.rul, Math.max(ramp(t, tSo - .2, tSo + .4) * (1 - ramp(t, tRa - .5, tRa)), ramp(t, tSix - .4, tSix))); tf(s.rulL, `translate(1100 ${f1(60 + 5 * Math.sin(t * 1.4))}) scale(${(1 + .9 * Math.min(1, zo)).toFixed(3)})`);
     mwBubRun(s.B, t, SHORT ? {basil: [250, 720], momo: [250, 230], pip: [480, 830]} : {basil: [140, 720], momo: [150, 230], pip: [400, 830]}); s.bk.run(t, 270, .05, .8); s.lens.run(t);
     tf(s.card, `translate(780 75) scale(${Math.max(0, pop(t, tb - .2)).toFixed(3)})`); op(s.card, on(t, tb - .2, tTh - .3, .3));
     tf(s.th, `translate(${f1(1180 + 4 * Math.sin(t * .9))} ${f1(190 + 6 * Math.sin(t * 1.3))}) scale(${(.9 * Math.max(0, pop(t, tTh - .2))).toFixed(3)})`); op(s.th, on(t, tTh - .25, tBl - .2, .25)); set(s.thc, "y", f1(-44 + 3 * Math.sin(t * 5))); set(s.thc, "height", f1(104 - 3 * Math.sin(t * 5)));
-    s.sign.run(t, 860, 300, tSi - .3, tSix - .5, .95); };
+    s.sign.run(t, SHORT ? 735 : 760, SHORT ? 300 : 300 + 340 * ease(ramp(t, tWo - .2, tWo + 1.2)), tSi - .3, tSix - .5, .95); };   // in the episode it slides down as the camera rises to the workers
   return s; })();
 
 /* ======================================================================================================================
@@ -467,7 +474,7 @@ S.mwCask = (() => { const s = scene("mwCask", "#9fd3f0", "#e6f6fd"), st = xWhole
   s.wk = nWorker(s.mid, 290, {col: "#4895ef", skin: "#8d5524"}); s.me = mwMeter(s.mid, "the worker's meter"); s.lQt = mwLab(s.mid, "almost quiet", "#2d6a4f", 36);
   s.q = eQ(s.mid, 130, "#e85d04"); s.en = mwLab(s.mid, "⚡ most of the energy is still inside", "#b08900", 34); s.dry = chip(s.mid, "A DRY CASK", "#1d3557", {fs: 46});
   s.bl = nG(st); s.B = mwBubs(s.bl, 90); s.near = nG(st); s.mo = mwDots(s.near, 26, {sd: 4, r: 5, col: "#fffbe0", ops: [.6, .45, .3]}); s.lens = mwLens(nG(st));
-  s.ui = nG(st); s.card = povCard17(s.ui, "📍 THE STORAGE PAD, A FEW YEARS LATER");
+  s.ui = nG(st); s.card = povCard17(s.ui, "📍 THE STORAGE PAD, YEARS LATER");
   s.run = t => { const t0 = SC.mwCask.t0, t1 = SC.mwCask.t1, j6 = xSeg("j6"), ta = j6 ? j6.t0 : t0, tb = mT0("j6a"), tDry = mA("j6a", "dry", .7), tSt = mA("j6b", "steel", .15), tCo = mA("j6b", "concrete", .4), tBk = mA("j6b", "block", .6),
       tAir = mA("j6c", "air", .08), tHe = mA("j6c", "heat", .45), tMe = mA("j6c", "meter", .8), tEn = mA("j6e", "energy", .3), tAg = mA("j6e", "again", .8);
     s.sun.run(t, 150, 60); s.cl.run(t); { let d = ""; for (let i = 0; i < 46; i++) { const x = -160 + i * 44, w = 9 * Math.sin(t * 1.6 + i * .7); d += `M${x} 802 q${f1(w * .5)} -14 ${f1(w)} -26 `; } set(s.grass, "d", d); }
@@ -481,9 +488,9 @@ S.mwCask = (() => { const s = scene("mwCask", "#9fd3f0", "#e6f6fd"), st = xWhole
     s.air.forEach((a, i) => { const sd = i ? 1 : -1; set(a.c, "d", `M${sd * 330} -39 H${sd * 124}`); set(a.c, "stroke-dashoffset", f1(sd * -t * 70 * (i ? -1 : 1) * -1)); set(a.w, "d", `M${sd * 118} -60 V${-H + 60} H${sd * 250} V${-H - 30}`); set(a.w, "stroke-dashoffset", f1(-t * 90));
       tf(a.h1, `translate(${sd * 250} ${f1(-H - 44 - 6 * Math.sin(t * 5))}) rotate(180)`); tf(a.h0, `translate(${f1(sd * (232 - 8 * Math.sin(t * 5)))} -39) rotate(${i ? 180 : 0})`); const k = ramp(t, tAir - .1, tAir + .4); [a.c, a.w, a.h1, a.h0].forEach(e => op(e, k)); });
     tf(s.lSt, `translate(-192 ${f1(-250 + 2 * Math.sin(t * 2))})`); op(s.lSt, on(t, tSt, tAir - .4, .25)); tf(s.lCo, `translate(150 ${f1(-330 + 2 * Math.sin(t * 2 + 1))})`); op(s.lCo, on(t, tCo, tAir - .4, .25)); tf(s.lCan, `translate(-70 ${f1(-120 + 2 * Math.sin(t * 2 + 2))})`); op(s.lCan, on(t, tb + .6, tSt - .2, .25));
-    mwPopB(s.lCool, -430, -110, t, tAir + .2, tEn - .3); mwPopB(s.lWarm, 330, -H - 110, t, tHe - .2, tEn - .3);
+    mwPopB(s.lCool, -310, -110, t, tAir + .2, tEn - .3); mwPopB(s.lWarm, 330, -H - 110, t, tHe - .2, tEn - .3);
     tf(s.wk, `translate(1130 ${f1(832 - 1.5 * Math.abs(Math.sin(t * 1.1)))}) scale(-1 1)`); tf(s.wk.arm, `translate(0 -210) rotate(${f1(-62 + 5 * Math.sin(t * .9))})`);
-    tf(s.me, `translate(${f1(1130 + 4 * Math.sin(t))} ${f1(330 + 5 * Math.sin(t * 1.3))}) scale(${(.85 * Math.max(0, pop(t, tMe - .5))).toFixed(3)})`); op(s.me, t > tMe - .55 ? 1 : 0); s.me.set(t, .07); mwPopB(s.lQt, 1130, 180, t, tMe + .5, tEn - .2);
+    tf(s.me, `translate(${f1(1130 + 4 * Math.sin(t))} ${f1(330 + 5 * Math.sin(t * 1.3))}) scale(${(.85 * Math.max(0, pop(t, tMe - .5))).toFixed(3)})`); op(s.me, t > tMe - .55 ? 1 : 0); s.me.set(t, .07); mwPopB(s.lQt, 1370, 360, t, tMe + .5, tEn - .2);
     eQRun(s.q, 365, 330, t, tAg - .2); op(s.q, t > tAg - .25 ? 1 : 0); mwPopB(s.en, 630, 150, t, tEn, 1e9); mwPopB(s.dry, 630, 150, t, tDry, tSt - .3);
     s.mo.run(t, q => { const u = ((q.a + t * .02 * (.5 + q.c)) % 1 + 1) % 1; return [-150 + u * 1950, 100 + q.b * 800 + 30 * Math.sin(t * .7 + q.d * 9), .8 + q.c]; });
     mwBubRun(s.B, t, {basil: [120, 640], momo: [140, 250], pip: [1400, 570]}); s.lens.run(t, {op: .6});
@@ -576,16 +583,19 @@ S.worldUS = (() => { const s = scene("worldUS", "#48cae4", "#90e0ef"), st = xWho
   s.A = nG(st); s.camA = nG(s.A); g19Map(s.camA, M, {main: "usa", mainCol: "#ffd166", land: "#d8f3dc", lines: "states"}); s.lbl = g19Label(s.A, "📍 USA", "#3a86ff", 54);
   s.no = nG(s.A); el("rect", xA({x: -250, y: -120, width: 500, height: 240, rx: 30, fill: "#fff", "stroke-width": 7, filter: "url(#sh)"}), s.no); s.rc = emo(s.no, -120, 0, 130, "♻️"); s.cross = el("path", {d: "M-190 -70 L-50 70 M-50 -70 L-190 70", stroke: "#d62828", "stroke-width": 16, "stroke-linecap": "round"}, s.no); xT(s.no, 100, -6, "not today", 44, "#d62828", {class: ""}); xT(s.no, 100, 44, "(power stations)", 26, "#6c757d", {class: ""});
   s.C = nG(st); s.camC = nG(s.C); eBg(s.camC, "#bde0fe", "#e0fbfc"); s.sun = mwSun(s.camC, 56); s.cl = mwClouds(s.camC, 4, 9, {y0: 0, h: 160}); el("rect", {x: -700, y: 640, width: 3300, height: 900, fill: "#b7e4c7"}, s.camC);
-  s.stn = nStation(s.camC); tf(s.stn, "translate(1500 640) scale(.5)");
+  s.stn = nStation(s.camC); tf(s.stn, "translate(1350 640) scale(.4)");
   s.pads = [1, 0].map(i => { const g = nG(s.camC); nPad(g, 1500); g.i = i; g.cks = []; for (let k = 0; k < 8; k++) { const c = nCask(g, 300 - i * 60, 120 - i * 20); tf(c, `translate(${-610 + k * 175} -20)`); g.cks.push(c); } return g; });
   s.wk = nWorker(s.camC, 230); s.me = mwMeter(s.camC, ""); s.today = chip(s.C, "TODAY: STORED", "#3a86ff", {fs: 52}); s.n90 = eNote(s.C, ["more than 90,000 tonnes", "mostly at the power stations · US Department of Energy"], "#3a86ff", 54);
-  s.run = t => { const a = (w, f) => xW("us1", w, f), t0 = SC.worldUS.t0, tC = a("stores", .45) - .25, tN = a("recycle", .15);
+  s.bB = xBud(s.A, "basil"); s.bP = xBud(s.C, "pip");
+  // v3: Heart asks and points at the sign (us1); Basil reads it and sees the casks (usB); Pip reads the card (usP)
+  s.run = t => { const a = (w, f) => xW("us1", w, f), b = (w, f) => xW("usB", w, f), p = (w, f) => xW("usP", w, f), t0 = SC.worldUS.t0, tC = b("stays", .5) - .2, tN = a("sign", .4);
     xVis(s.A, t < tC); xVis(s.C, t >= tC); eCam(s.camA, t, [[t0, 810, 480, 1], [tC, 780, 470, 1.12]]); popAt(s.lbl, 1100, 420, t, t0 + .1);
     tf(s.no, `translate(${f1(420 + 4 * Math.sin(t))} ${f1(780 + 5 * Math.sin(t * 1.4))}) scale(${Math.max(0, pop(t, tN)).toFixed(3)})`); op(s.no, t > tN - .05 ? 1 : 0); tf(s.rc, `rotate(${f1(8 * Math.sin(t * 2))} -120 0)`); op(s.cross, ramp(t, tN + .3, tN + .5));
     eCam(s.camC, t, [[tC, 810, 480, 1.14], [tC + 7, 810, 520, 1]]); s.sun.run(t, 220, 130); s.cl.run(t);
-    s.pads.forEach(g => { tf(g, `translate(810 ${g.i ? 700 : 900}) scale(${g.i ? .85 : 1})`); g.cks.forEach((c, k) => { const x = tC + .1 + k * .08 + g.i * .3; tf(c, `translate(${-610 + k * 175} ${f1(-20 - 40 * (1 - ease(ramp(t, x, x + .35))))})`); op(c, ramp(t, x, x + .15)); }); });
+    s.pads.forEach(g => { tf(g, `translate(880 ${g.i ? 700 : 900}) scale(${g.i ? .8 : .92})`); g.cks.forEach((c, k) => { const x = tC + .1 + k * .08 + g.i * .3; tf(c, `translate(${-610 + k * 175} ${f1(-20 - 40 * (1 - ease(ramp(t, x, x + .35))))})`); op(c, ramp(t, x, x + .15)); }); });
     tf(s.wk, `translate(${f1(1440 - 60 * ease(ramp(t, tC + .5, tC + 3)))} ${f1(905 - 2 * Math.abs(Math.sin(t * 3)))}) scale(-1 1)`); tf(s.me, `translate(1420 ${f1(560 + 4 * Math.sin(t * 1.3))}) scale(.6)`); s.me.set(t, .07);
-    popAt(s.today, 810, 110, t, tC + .1); popAt(s.n90, 760, 330, t, a("ninety", .6) - .1, .9); };
+    popAt(s.today, 810, 110, t, tC + .1); popAt(s.n90, 760, 300, t, p("card", .4) - .1, .82);
+    xShow(s.bB, 1470, 945, 290 * Math.max(0, pop(t, t0 + .4)) + .01, xPz("usB", t), t, {flip: true}); xShow(s.bP, 130, 950, 270 * Math.max(0, pop(t, tC + .3)) + .01, xPz("usP", t), t, {}); };
   return s; })();
 
 /* problems (con1; conB, conP, conM; con2): Heart shows three clues and asks; each buddy reads one. Basil: the taller stack of coins
@@ -597,8 +607,12 @@ S.worldUS = (() => { const s = scene("worldUS", "#48cae4", "#90e0ef"), st = xWho
   s.plate = nG(s.camB); el("rect", xA({x: -210, y: -70, width: 420, height: 140, rx: 16, fill: "#ffd60a", "stroke-width": 7, filter: "url(#sh)"}), s.plate); xT(s.plate, 0, -6, "PLUTONIUM", 54, INK, {class: ""}); xT(s.plate, 0, 44, "can make new fuel", 30, "#495057", {class: ""});
   s.lW = mwLab(s.camB, "could also be used for weapons → guarded", "#d00000", 34); s.lN.textContent; s.bB = xBud(s.A, "basil"); s.bP = xBud(s.B, "pip"); s.bM = xBud(s.C, "momo");
   s.gB = mwGlint(s.camA, 40); s.hz = mwHeat(s.camC, 3, "#adb5bd");
-  s.run = t => { const b = (w, f) => xW("con2", w, f), t0 = SC.problems.t0, tA = mT0("conB") - .3, tB = mT0("conP") - .3, tC = mT0("conM") - .3, tE = mT0("con2") - .4, tF = b("in#2", .6) - .1;
-    xVis(s.I, t < tA); xVis(s.A, xIn(t, tA, tB)); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, xIn(t, tC, tE)); xVis(s.E, xIn(t, tE, tF)); xVis(s.F, t >= tF);
+  s.bB2 = xBud(s.E, "basil"); s.bP2 = xBud(s.F, "pip"); s.bPI = xBud(s.I, "pip");   // v3: Pip waits beside the clues while Heart praises his question
+  // v3: Heart points at the timeline and asks why (con2); Basil uses the clues and reads the dates (con2B); Heart points at the card (con3); Pip reads it (con3P)
+  s.run = t => { const b = (w, f) => xW("con2", w, f), c = (w, f) => xW("con2B", w, f), d = (w, f) => xW("con3", w, f), e = (w, f) => xW("con3P", w, f),
+      t0 = SC.problems.t0, tA = mT0("conB") - .3, tB = mT0("conP") - .3, tC = mT0("conM") - .3, tE = mT0("con2") - .4, tF = mT0("con3") - .15;
+    xVis(s.I, t < tA); if (t < tA) xShow(s.bPI, 1500, 945, 270 * Math.max(0, pop(t, t0 + .15)) + .01, t < xW("con1", "three", .45) ? "cheer" : "thinking", t, {flip: true});
+    xVis(s.A, xIn(t, tA, tB)); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, xIn(t, tC, tE)); xVis(s.E, xIn(t, tE, tF)); xVis(s.F, t >= tF);
     if (t < tA) { popAt(s.ih, 810, 110, t, t0 + .1); s.ic.forEach((g, i) => { const a = xW("con1", "three", .45) + i * .25; tf(g, `translate(${290 + i * 440} ${f1(520 + 8 * Math.sin(t * 1.6 + i * 2))}) rotate(${f1(2 * Math.sin(t * 1.1 + i))}) scale(${Math.max(0, pop(t, a)).toFixed(3)})`); op(g, t > a - .05 ? 1 : 0); eQRun(g.q, 120, -160, t, xW("con1", "what", .8) + i * .1); op(g.q, t > xW("con1", "what", .8) + i * .1 - .05 ? 1 : 0); }); }
     const aB = (w, f) => xW("conB", w, f), aP = (w, f) => xW("conP", w, f), aM = (w, f) => xW("conM", w, f);
     eCam(s.camA, t, [[tA, 810, 480, 1], [tB, 860, 520, 1.1]]); tf(s.coN, "translate(520 800)"); tf(s.coR, "translate(1150 800)"); s.coN.k(ramp(t, tA + .2, tA + .7)); s.coR.k(ramp(t, tA + .3, aB("taller", .3) + .6));
@@ -607,31 +621,40 @@ S.worldUS = (() => { const s = scene("worldUS", "#48cae4", "#90e0ef"), st = xWho
     tf(s.plate, `translate(${f1(1130 + 3 * Math.sin(t))} ${f1(330 + 5 * Math.sin(t * 1.5))}) rotate(${f1(-3 + 1.5 * Math.sin(t * 1.2))}) scale(${Math.max(0, pop(t, tB + .2)).toFixed(3)})`); mwPop(s.lW, 1090, 560, t, aP("weapons", .7)); popAt(s.hB, 810, 110, t, aP("guarded", .92)); xShow(s.bP, 1260, 930, 290, "sit", t, {flip: true});
     eCam(s.camC, t, [[tC, 810, 480, 1], [tE, 810, 540, 1.1]]); tf(s.padC, "translate(810 820)"); tf(s.drum, `translate(810 ${f1(800 - 2 * Math.abs(Math.sin(t * 2)))}) scale(${(1.25 * Math.max(0, pop(t, tC + .2))).toFixed(3)})`); popAt(s.hC, 810, 120, t, aM("all", .75)); popAt(s.lC, 810, 920, t, aM("away", .95)); s.hz.run(t, .5, [760, 810, 860], 390, 90); xShow(s.bM, 300, 900, 300, "sit", t, {});
     eCam(s.camE, t, [[tE, 700, 520, 1], [tF, 1000, 520, 1]]); { const cxE = lerp(700, 1000, ease(clamp((t - tE) / Math.max(.01, tF - tE)))); op(s.ticks[3], SHORT ? 1 : clamp((cxE - 945) / 25)); } tf(s.recE, `translate(950 ${f1(560 + 4 * Math.sin(t * 2))}) scale(${Math.max(0, pop(t, tE + .2)).toFixed(3)})`); xStampRun(s.stop, 1000, 380, t, b("stopped", .3), -8); op(s.tintE, ease(ramp(t, b("stopped", .3), b("stopped", .3) + .8)));
-    set(s.span, "width", 650 * ease(ramp(t, b("nineteen", .5), b("eighties", .75)))); op(s.span, ramp(t, b("nineteen", .5) - .1, b("nineteen", .5)));
-    s.why.forEach((g, i) => popAt(g, 520 + i * 520, 140, t, b(["cost", "plutonium"][i], .1 + i * .1))); popAt(s.spL, 1050, 820, t, b("early", .7));
+    set(s.span, "width", 650 * ease(ramp(t, c("nineteen", .5), c("eighties", .75)))); op(s.span, ramp(t, c("nineteen", .5) - .1, c("nineteen", .5)));
+    s.why.forEach((g, i) => popAt(g, 520 + i * 520, 140, t, c(["cost", "plutonium"][i], .3 + i * .1))); popAt(s.spL, 1050, 820, t, c("early", .7));
+    xShow(s.bB2, 1500, 950, 270 * Math.max(0, pop(t, tE + .3)) + .01, xPz("con2B", t), t, {flip: true}); xShow(s.bP2, 120, 955, 270 * Math.max(0, pop(t, tF + .3)) + .01, xPz("con3P", t), t, {});
     eCam(s.camF, t, [[tF, 810, 480, 1], [tF + 7, 810, 500, 1.1]]); op(s.mou, ramp(t, tF + .3, tF + .8) * (.8 + .2 * Math.sin(t * 3)));
-    s.qs.forEach((q, i) => eQRun(q, M.mouLab[i][0], M.mouLab[i][1] + 30, t, b("exploring", .7) + i * .15)); popAt(s.y26, 810, 110, t, tF + .1); pCard(s.cardF, t, b("department", .75), 1e9, 740); }; })();
+    s.qs.forEach((q, i) => eQRun(q, M.mouLab[i][0], M.mouLab[i][1] + 30, t, e("places", .5) + i * .15)); popAt(s.y26, 810, 110, t, e("exploring", .4)); pCard(s.cardF, t, d("card", .4), 1e9, 740); }; })();
 
 /* scale (momo2; open, openB, openP, openM): the buddies weigh it themselves. Basil's side: use it (so much energy inside). Pip's side:
    store it (cost; plutonium guarded). Momo: both have good reasons: the scale wobbles and settles level. No verdict. */
-(function () { const s = S.scale; s.bB = xBud(s.cam, "basil"); s.bP = xBud(s.cam, "pip"); s.bM = xBud(s.cam, "momo"); s.uB = chip(s.cam, "USE IT!", "#2d6a4f", {fs: 46}); s.uP = chip(s.cam, "STORE IT!", "#e85d04", {fs: 46});
+(function () { const s = S.scale; s.bB = xBud(s.cam, "basil"); s.bP = xBud(s.cam, "pip"); s.bM = xBud(s.cam, "momo"); s.uB = chip(s.dis.parentNode, "USE IT!", "#2d6a4f", {fs: 46}); s.uP = chip(s.dis.parentNode, "STORE IT!", "#e85d04", {fs: 46});   // v3: out of the zooming camera, so they stay clear of the top edge
   s.run = t => { const t0 = mT0("open"), tS = mT0("openB") - .2, tO = mT0("openP") - .2, tW = mT0("openM") - .2, zk = SHORT ? 1.0 : 1.25, xl = SHORT ? 810 : 430, xr = SHORT ? 810 : 1190;
     eCam(s.cam, t, [[t0 - .3, 810, 480, 1], [tS, 810, 480, 1], [tS + .8, xl, 520, zk], [tO, xl, 520, zk], [tO + .8, xr, 520, zk], [tW - .2, xr, 520, zk], [tW + .6, 810, 480, 1]]);
     op(s.tint, ease(ramp(t, tO, tO + .8))); tf(s.sc, "translate(810 300)"); const tilt = t < tS ? 3 * Math.sin(t * 2) : t < tO ? -9 * ease(ramp(t, tS, tS + .6)) + .8 * Math.sin(t * 3) : t < tW ? lerp(-9, 9, ease(ramp(t, tO, tO + .8))) + .8 * Math.sin(t * 3) : 9 * Math.exp(-(t - tW) * 1.2) * Math.cos((t - tW) * 6) + .6 * Math.sin(t * 2);
-    s.sc.tilt(tilt); const aL = xW("openB", "energy", .6), aR = xW("openP", "costs", .4); popAt(s.cL, 0, 380, t, aL); popAt(s.cR, 0, 380, t, aR);
-    if (!SHORT) { const onL = ramp(t, tS + .1, tS + .6) * (1 - ramp(t, tO + .1, tO + .5)), onR = ramp(t, tO - .1, tO + .3) * (1 - ramp(t, tW - .2, tW + .3));
+    s.sc.tilt(tilt); const aL = xW("openB", "energy", .6), aR = xW("openP", "costs", .4); popAt(s.cL, 0, 380, t, aL); popAt(s.cR, -45, 380, t, aR);
+    if (!SHORT) { // v3: the far pan's words are gone before the camera leaves for the other side, and come back only once it is wide again
+      const onL = ramp(t, tS - .15, tS + .15) * (1 - ramp(t, tO + .5, tO + .8)), onR = ramp(t, tO - .35, tO - .05) * (1 - ramp(t, tW + .4, tW + .6));
       op(s.cR, ramp(t, aR - .05, aR + .1) * (1 - onL)); op(s.cR.ic, 1 - onL); op(s.cL, ramp(t, aL - .05, aL + .1) * (1 - onR)); op(s.cL.ic, 1 - onR); }
-    popAt(s.uB, 400, 130, t, xW("openB", "use", .05)); op(s.uB, ramp(t, tS, tS + .2) * (1 - ramp(t, tO, tO + .3))); popAt(s.uP, 1220, 130, t, xW("openP", "store", .05)); op(s.uP, ramp(t, tO, tO + .2) * (1 - ramp(t, tW - .2, tW + .1)));
+    popAt(s.uB, 810, 100, t, xW("openB", "use", .05)); op(s.uB, ramp(t, tS, tS + .2) * (1 - ramp(t, tO, tO + .3))); popAt(s.uP, 810, 100, t, xW("openP", "store", .05)); op(s.uP, ramp(t, tO, tO + .2) * (1 - ramp(t, tW - .2, tW + .1)));
     xShow(s.bB, 50, 930, 260, "sit", t, {}); xShow(s.bP, 1590, 930, 260, "sit", t, {flip: true}); const wide = 1 - ramp(t, tS, tS + .5) * (1 - ramp(t, tW, tW + .6)); xShow(s.bM, 810, 930, 250 * wide + .01, "sit", t, {});
     popAt(s.dis, 810, 100, t, t0 + .1); op(s.dis, 1 - ramp(t, tS - .2, tS)); popAt(s.you, 810, 110, t, xW("openM", "deciding", .9) - .2);
     if (xCUrun(s.cuM, "momo2", t)) { s.scM.tilt(8 * Math.sin(t * 3)); eQRun(s.qM, 1240, 130, t, xW("momo2", "good", .5)); } }; })();
 
 /* recap (tb, tbP): Heart reads the textbook line and asks; Pip names each energy form on the board, from what he saw on the journey */
-(function () { const s = S.recap, X = [110, 510, 910, 1310]; s.bP = xBud(s.C, "pip"); s.ask = chip(s.B, "So what happens in a nuclear power station?", "#3a0ca3", {fs: 40});
-  s.run = t => { const a = (w, f) => xW("tb", w, f), p = (w, f) => xW("tbP", w, f), t0 = SC.recap.t0, T1 = a("in", .25) - .1, T2 = mT0("tbP") - .3, Tz = p("the#2", .4) - .2;
+/* v3: Heart names the topic (Primary 6: energy) and asks; Pip names the forms; Momo says the textbook rule herself, in her close-up (tbM) */
+(function () { const s = S.recap, X = [110, 510, 910, 1310]; s.bP = xBud(s.C, "pip"); s.ask = chip(s.B, "So what happens to the energy in a nuclear power station?", "#3a0ca3", {fs: 40});
+  s.eW = eNote(s.B, ["Energy"], "#3a0ca3", 84);
+  s.cuM = xCU(s.A.parentNode, "momo", "#ffd6a5", "#fdffb6", d => { s.defM = eNote(d, ["Energy can be converted", "from one form to another!"], "#3a0ca3", 54);
+    s.cyM = ["⚛️", "🔥", "🌀", "💡"].map(e => emo(d, 0, 0, 96, e)); s.arM = [0, 1, 2].map(() => xT(d, 0, 0, "→", 64, "#6c757d", {class: ""})); });
+  s.run = t => { const a = (w, f) => xW("tb", w, f), p = (w, f) => xW("tbP", w, f), t0 = SC.recap.t0, T1 = a("this", .25) - .1, T2 = mT0("tbP") - .3, Tz = p("the#2", .4) - .2;
     xVis(s.A, t < T1); xVis(s.B, xIn(t, T1, T2)); xVis(s.C, t >= T2);
     popAt(s.tA, 810, 300, t, t0 - .1); popAt(s.bk, 810, 640, t, t0 + .3); tf(s.bk, `translate(810 ${f1(640 + 6 * Math.sin(t * 2))}) rotate(${f1(3 * Math.sin(t * 1.3))}) scale(${Math.max(0, pop(t, t0 + .3)).toFixed(3)})`);
-    popAt(s.cB, 810, 100, t, T1 + .1); popAt(s.def, 810, 360, t, a("energy", .4), .95); s.cyc.forEach((e, i) => tf(e, `translate(${360 + i * 300} ${f1(660 + 10 * Math.sin(t * 2 + i))}) scale(${Math.max(0, pop(t, a("converted", .5) + i * .25)).toFixed(3)})`)); popAt(s.ask, 810, 860, t, a("so", .8));
+    popAt(s.cB, 810, 100, t, T1 + .1); op(s.def, 0); popAt(s.eW, 810, 330, t, a("energy", .4)); s.cyc.forEach((e, i) => tf(e, `translate(${360 + i * 300} ${f1(600 + 10 * Math.sin(t * 2 + i))}) scale(${Math.max(0, pop(t, a("energy", .5) + .2 + i * .2)).toFixed(3)})`)); popAt(s.ask, 810, 820, t, a("so", .8));
+    if (xCUrun(s.cuM, "tbM", t)) { const tc = xW("tbM", "converted", .5), tf_ = xW("tbM", "another", .8); mwPop(s.defM, 1150, 470, t, tc - .15);   // v3: below the key-word shelf
+      s.cyM.forEach((e, i) => tf(e, `translate(${960 + i * 170} ${f1(620 + 8 * Math.sin(t * 2 + i))}) scale(${Math.max(0, pop(t, tc + .1 + i * .18)).toFixed(3)})`));
+      s.arM.forEach((e, i) => { tf(e, `translate(${1045 + i * 170} 640)`); op(e, ramp(t, tc + .25 + i * .18, tc + .45 + i * .18)); }); }
     eCam(s.cam, t, [[T2, 360, 600, 1.35], [Tz, 360, 600, 1.35], [Tz + .7, 760, 600, .84]]); op(s.tintC, ease(ramp(t, Tz, Tz + .7)));
     const W = [["fuel", "nuclear"], ["heat", "heat"], ["turbine", "kinetic"], ["generator", "electrical"]], F = [.1, .3, .5, .8];
     s.th.forEach((g, i) => { const x = p(W[i][0], F[i]); op(g, (i < 2 || t > Tz + .5 ? .25 : 0) + (i < 2 || t > Tz + .5 ? .75 : 1) * ramp(t, x - .1, x + .1)); if (g.tb) g.tb.spin(t * 300); tf(g, `translate(${X[i]} ${f1(470 + 5 * Math.sin(t * 1.8 + i))})`); });

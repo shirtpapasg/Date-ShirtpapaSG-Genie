@@ -35,7 +35,9 @@ S.coldOpen = (() => { const s = scene("coldOpen", "#f8f9fa", "#e9ecef"), st = xW
   s.lBat = g19Label(s.C, "a used battery", INK, 44); s.lRod = g19Label(s.C, "used nuclear fuel", INK, 44); s.waste = xT(s.C, 0, 0, "“nuclear waste”", 80, "#7b2cbf");
   s.bar = nBar(s.C, 520, 110); s.qC = eQ(s.C, 260); s.tintC = eTint(s.C, "#9ec5ef", "#7aa6d9");
   s.cuB = xCU(st, "basil", "#2ec4b6", "#cbf3f0", d => { s.goo = eMark(d, "green goo", false); tf(s.goo, "translate(1230 260)"); });
-  s.run = t => { const a = (w, f) => xW("hook", w, f), t0 = SC.coldOpen.t0, c0 = xSeg("c0"), tB = a("recycle", .2) - .1, tC = a("used", .35) - .15, tQ = a("so", .85) - .1;
+  s.bM = xBud(s.B, "momo");
+  // v3: Heart asks (hook); Momo says what happens to a used battery (hookM: panel B); Heart asks about used fuel (hook2: panel C)
+  s.run = t => { const a = (w, f) => xW("hook2", w, f), m = (w, f) => xW("hookM", w, f), t0 = SC.coldOpen.t0, c0 = xSeg("c0"), tB = m("made", .3) - .1, tC = a("used", .35) - .15;
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, t >= tC);
     // A: the pupil walks in from the left, reaches the bin, drops the battery: CLUNK at 2.75 s
     const tw = c0 ? c0.t0 : t0, kw = ease(ramp(t, tw, tw + 1.6)), x = lerp(420, 860, kw), walk = kw < 1 ? Math.sin((t - tw) * 9) : 0;
@@ -46,7 +48,8 @@ S.coldOpen = (() => { const s = scene("coldOpen", "#f8f9fa", "#e9ecef"), st = xW
     tf(s.bat, `translate(${lerp(hx, 1180, fall)} ${lerp(hy, 880 - 476 * .95 + 10, fall) + (fall > 0 ? 60 * fall * fall : 0)}) rotate(${90 * fall})`); op(s.bat, t < tw + 2.8 ? 1 : 0);
     pCard(s.cardA, t, t0 + .2, tB, 740);
     // B: what a battery is made of is used again
-    tf(s.bigBat, `translate(810 ${330}) scale(${Math.max(0, pop(t, tB - .3))})`); s.mats.forEach((g, i) => popAt(g, 470 + i * 340, 640, t, tB + .1 + i * .2)); popAt(s.recL, 810, 840, t, a("made", .4));
+    tf(s.bigBat, `translate(720 ${330}) scale(${Math.max(0, pop(t, tB - .3))})`); s.mats.forEach((g, i) => popAt(g, 400 + i * 320, 640, t, tB + .1 + i * .2)); popAt(s.recL, 720, 840, t, m("recycled", .4));
+    xShow(s.bM, 1400, 935, 330 * Math.max(0, pop(t, tB - .2)) + .01, xPz("hookM", t, "sit", "pointing"), t, {flip: true});
     // C: the battery beside a fuel rod; "nuclear waste"; most of its energy still inside; "?"
     tf(s.batC, `translate(260 470) rotate(-90) scale(${Math.max(0, pop(t, tC - .3))})`); tf(s.rodC, `translate(760 ${430}) scale(${Math.max(0, pop(t, a("fuel", .4)))})`); popAt(s.vs, 490, 470, t, a("fuel", .4) + .2);
     popAt(s.lBat, 260, 740, t, tC + .1); popAt(s.lRod, 760, 740, t, a("fuel", .4) + .2); popAt(s.waste, 1020, 170, t, a("waste", .55));

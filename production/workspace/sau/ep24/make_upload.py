@@ -24,7 +24,7 @@ NAMES = [("coldOpen", "A battery bin, and used nuclear fuel"), ("lastQ", "Last t
          ("recap", "The textbook link: Primary 6 energy"), ("try", "Try this, and think about it")]
 ch = []
 for sc, name in NAMES:
-    t = 0 if not ch else max(0, int(T0[sc] - .4)); ch.append(f"{t // 60}:{t % 60:02d} {name}")
+    t = 0 if not ch else max(0, int(round(T0[sc] - .4, 3))); ch.append(f"{t // 60}:{t % 60:02d} {name}")
 # YouTube needs every chapter to be 10 s or more
 st = [int(c.split()[0].split(':')[0]) * 60 + int(c.split()[0].split(':')[1]) for c in ch] + [int(tl['END'])]
 short = [ch[i] for i in range(len(ch)) if st[i + 1] - st[i] < 10]; assert not short, short
@@ -50,15 +50,17 @@ desc = ("Is nuclear waste glowing green goo? Shrink down with Pip, Momo and Basi
         "plutonium, 4% fission products; why the USA stopped)\n"
         "- US NRC: Spent fuel pools (about 20 feet of water above the fuel; cooling and shielding); Dry cask storage (nrc.gov)\n"
         "- IAEA, What is Cherenkov radiation?; US DOE, Fission and Fusion: What is the Difference?; US EIA, Nuclear explained\n"
-        "- Orano, la Hague: recycling used fuel for more than 50 years (orano.group)\n"
+        "- Orano, la Hague: used fuel from power stations recycled there since 1976, about 40,000 tonnes so far (orano.group)\n"
         "- India: Department of Atomic Energy and PIB, Prototype Fast Breeder Reactor at Kalpakkam, first criticality 6 Apr 2026 (pib.gov.in); "
         "World Nuclear News\n"
-        "- US DOE, Nuclear Lifecycle Innovation Campuses, updated 9 Oct 2026 (energy.gov)\n"
-        "- Singapore: MTI, 4 Aug 2026; MSE, 19 May 2026; gov.sg, 21 May 2026; NEA, Where to recycle e-waste (nea.gov.sg)\n"
+        "- US DOE, Nuclear Lifecycle Innovation Campuses: request for information, 28 Jan 2026 (energy.gov)\n"
+        "- Singapore: MSE and EMA media release, 19 May 2026: an IAEA Integrated Nuclear Infrastructure Review, main mission in 2027, 19 areas "
+        "including radioactive waste (mse.gov.sg, ema.gov.sg); gov.sg, Is Singapore adopting nuclear energy? (studying small modular reactors, "
+        "no decision yet); NEA, Where to recycle e-waste (nea.gov.sg)\n"
         "- MOE Primary Science syllabus: energy conversion (P6); NGSS 4-ESS3-1, 4-PS3-2, 4-PS3-4, 5-PS1-1; NCERT Curiosity, Class 8 Ch 7" + FOOT)
 TAGS = ["nuclear energy", "used nuclear fuel", "nuclear waste", "recycling", "energy conversion", "chain reaction", "atoms", "heat energy",
         "kinetic energy", "electrical energy", "primary 6 science", "singapore", "india", "france", "science for kids", "theoneapp explored"]
-OK = ("v2 (17 Dec 2026): the Socratic rewrite. Public Mon 21 Dec 2026 10:00Z; the dates are set by the coordinator (at: SET_BY_PARENT). "
+OK = ("v3 (18 Dec 2026): the Socratic rewrite (Heart only asks, points and names; the buddies read each map, sign and card). Public Mon 21 Dec 2026 10:00Z; the dates are set by the coordinator (at: SET_BY_PARENT). "
       "Not uploaded here: the coordinator uploads.")
 WATCH = " Watch the full episode: " + TITLE.replace(" | ", " (") + ")"
 V = [{"id": "sau-ep24", "hold": True, "made_for_kids": True, "at": "SET_BY_PARENT", "file": f"{OUT}/ep24.mp4", "thumb": f"{H}/thumb_ep24.jpg", "captions": f"{H}/ep24.srt",

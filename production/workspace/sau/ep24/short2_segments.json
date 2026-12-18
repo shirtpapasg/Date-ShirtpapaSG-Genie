@@ -45,8 +45,7 @@
    "id": "j5c",
    "scene": "mwPool",
    "soft": true,
-   "text": "That blue glow is real: Cherenkov light. Now listen to the meter, down here, and up at the top. What do you notice?",
-   "new_cut": true
+   "text": "That blue glow is real: it's called Cherenkov light. Now listen to the meter, down here, and up at the top. What do you notice?"
   },
   {
    "id": "j5d",

@@ -73,7 +73,7 @@
    "#7b2cbf"
   ],
   [
-   "in1",
+   "inP",
    "plutonium",
    "PLUTONIUM",
    "#6c757d"
@@ -95,7 +95,7 @@
   [
    "pad_wonder",
    "close",
-   "close",
+   "close2",
    -14
   ]
  ],
@@ -130,12 +130,35 @@
   {
    "id": "hook",
    "scene": "coldOpen",
-   "text": "When a battery runs out, we recycle what it's made of. But used fuel from a nuclear power station is different. People call it nuclear waste. So is it really waste? And could we use it again?",
+   "text": "When a battery runs out, where does it go?",
    "sfx": [
     [
-     "ep03_clank@-6",
-     "recycle"
+     "pop",
+     "go"
+    ]
+   ]
+  },
+  {
+   "id": "hookM",
+   "scene": "coldOpen",
+   "who": "momo",
+   "text": "Into the battery bin! What it's made of gets recycled, and used again.",
+   "sfx": [
+    [
+     "ep03_clank@-8",
+     "bin"
     ],
+    [
+     "sparkle",
+     "used"
+    ]
+   ]
+  },
+  {
+   "id": "hook2",
+   "scene": "coldOpen",
+   "text": "And used fuel from a nuclear power station? People call it nuclear waste. But is it really waste? Could we use it again?",
+   "sfx": [
     [
      "whoosh",
      "used"
@@ -165,7 +188,7 @@
   {
    "id": "last",
    "scene": "lastQ",
-   "text": "First, last time's question! Used fuel still has lots of energy left inside. So why do we call it waste? What do you think?",
+   "text": "First, last time's question! Used fuel still has lots of energy left inside, so why do we call it waste? What do you think?",
    "sfx": [
     [
      "sparkle",
@@ -282,7 +305,7 @@
    "id": "j1d",
    "scene": "mwRod",
    "soft": true,
-   "text": "Each pellet is made of uranium. Shall we look at its atoms?",
+   "text": "These are uranium fuel pellets. Shall we look at their atoms?",
    "hold": 0.2
   },
   {
@@ -329,7 +352,7 @@
    "id": "j3a",
    "scene": "mwPlant",
    "soft": true,
-   "text": "A chain reaction! Pip, you felt it getting warmer. So where does all that heat go?"
+   "text": "It's called a chain reaction! Pip, you felt it getting warmer, so where does all that heat go?"
   },
   {
    "id": "j3b",
@@ -359,7 +382,7 @@
    "id": "j4a",
    "scene": "mwUsed",
    "soft": true,
-   "text": "Five years later, our pellet is taken out. Here it is, drawn as one hundred squares. How many have turned into leftover bits?"
+   "text": "Look at the calendar: five years later! Here's our pellet, drawn as one hundred squares. How many have turned into leftover bits?"
   },
   {
    "id": "j4b",
@@ -371,7 +394,7 @@
    "id": "j4c",
    "scene": "mwUsed",
    "who": "momo",
-   "text": "So nearly all the fuel is still here! And the meter says more than ninety percent of its energy is left!",
+   "text": "So nearly all the fuel is still here! The meter says more than ninety percent of its energy is still inside!",
    "hold": 0.4
   },
   {
@@ -444,7 +467,7 @@
    "id": "j6a",
    "scene": "mwCask",
    "soft": true,
-   "text": "A few years later, we've cooled enough to leave the pool, for a dry cask. What is it made of?"
+   "text": "Look: years later! This is a dry cask, out under the sky. What is it made of?"
   },
   {
    "id": "j6b",
@@ -456,7 +479,7 @@
    "id": "j6c",
    "scene": "mwCask",
    "who": "pip",
-   "text": "And air flows up the sides to carry our heat away. Listen, the worker's meter is almost quiet!"
+   "text": "We're cooler now, so air is enough! It flows up the sides and carries our heat away. Listen, the worker's meter is almost quiet!"
   },
   {
    "id": "j6e",
@@ -519,38 +542,78 @@
   {
    "id": "fr1",
    "scene": "worldFR",
-   "text": "Some places do! France has recycled used fuel into new fuel for more than fifty years.",
+   "text": "Does anyone recycle it? Look at France! What goes into this plant, and what comes out?",
    "sfx": [
     [
      "whoosh",
-     "places"
+     "anyone"
     ],
     [
      "ping",
      "france+0.4"
     ],
     [
+     "pop",
+     "plant"
+    ]
+   ]
+  },
+  {
+   "id": "frP",
+   "scene": "worldFR",
+   "who": "pip",
+   "text": "Used fuel goes in, and new fuel comes out! And look, the sign says: recycling since the nineteen seventies!",
+   "sfx": [
+    [
      "sparkle",
      "new"
     ],
     [
      "ding",
-     "fifty"
+     "nineteen"
     ]
    ]
   },
   {
    "id": "us1",
    "scene": "worldUS",
-   "text": "The USA doesn't recycle fuel from its power stations today. It stores more than ninety thousand tonnes, mostly at the power stations themselves.",
+   "text": "And the USA? Look at the sign by its power stations. What do you notice?",
    "sfx": [
     [
      "whoosh",
      "usa"
     ],
     [
+     "pop",
+     "sign"
+    ]
+   ]
+  },
+  {
+   "id": "usB",
+   "scene": "worldUS",
+   "who": "basil",
+   "text": "No recycling today! The used fuel just stays there, in rows and rows of casks.",
+   "sfx": [
+    [
+     "ep03_stamp@-8",
+     "no"
+    ],
+    [
      "thud@-6",
-     "stores"
+     "rows"
+    ]
+   ]
+  },
+  {
+   "id": "usP",
+   "scene": "worldUS",
+   "who": "pip",
+   "text": "And this card says more than ninety thousand tonnes are stored, mostly at the power stations!",
+   "sfx": [
+    [
+     "pop",
+     "card"
     ],
     [
      "ding",
@@ -561,7 +624,7 @@
   {
    "id": "in1",
    "scene": "worldIN",
-   "text": "India has little uranium, but lots of thorium, so it planned three stages, each using fuel from the one before. In April twenty twenty-six, its new fast breeder reactor at Kalpakkam, in Tamil Nadu, started its first chain reaction. Its fuel uses plutonium recovered from India's used fuel.",
+   "text": "And India? Look at what it has in the ground. What do you notice?",
    "sfx": [
     [
      "whoosh",
@@ -569,20 +632,82 @@
     ],
     [
      "pop",
+     "ground"
+    ]
+   ]
+  },
+  {
+   "id": "inM",
+   "scene": "worldIN",
+   "who": "momo",
+   "text": "Only a little uranium, but lots and lots of thorium!",
+   "sfx": [
+    [
+     "pop",
      "little"
     ],
     [
      "pop",
      "lots"
-    ],
+    ]
+   ]
+  },
+  {
+   "id": "in2",
+   "scene": "worldIN",
+   "text": "Here is India's plan, in three stages. Follow the arrows. What does each stage use?",
+   "sfx": [
     [
      "pop",
      "three"
     ],
     [
+     "whoosh",
+     "arrows"
+    ]
+   ]
+  },
+  {
+   "id": "inB",
+   "scene": "worldIN",
+   "who": "basil",
+   "text": "Stage one uses uranium. Stage two uses fuel made in stage one. And stage three uses the thorium!",
+   "sfx": [
+    [
+     "pop",
+     "uranium"
+    ],
+    [
+     "pop",
+     "made"
+    ],
+    [
+     "sparkle",
+     "thorium"
+    ]
+   ]
+  },
+  {
+   "id": "in3",
+   "scene": "worldIN",
+   "text": "This is Kalpakkam, in Tamil Nadu. Read the card. What happened here in April twenty twenty-six?",
+   "sfx": [
+    [
      "ping",
      "kalpakkam"
     ],
+    [
+     "pop",
+     "card"
+    ]
+   ]
+  },
+  {
+   "id": "inP",
+   "scene": "worldIN",
+   "who": "pip",
+   "text": "A new fast breeder reactor started its first chain reaction! And its fuel uses plutonium recovered from India's used fuel.",
+   "sfx": [
     [
      "power_up@-8",
      "started"
@@ -672,16 +797,55 @@
   {
    "id": "con2",
    "scene": "problems",
-   "text": "Cost and plutonium worries are why the USA stopped recycling for power stations, in the nineteen seventies and early eighties. In twenty twenty-six, the US Department of Energy is exploring places to recycle used fuel one day.",
+   "text": "Now look at the USA's timeline. Why do you think it stopped recycling?",
    "sfx": [
+    [
+     "whoosh",
+     "timeline"
+    ],
     [
      "ep03_stamp@-4",
      "stopped"
+    ]
+   ]
+  },
+  {
+   "id": "con2B",
+   "scene": "problems",
+   "who": "basil",
+   "text": "The clues! It cost a lot, and people worried about the plutonium. So it stopped, in the nineteen seventies and early eighties.",
+   "sfx": [
+    [
+     "ep03_coin",
+     "cost"
     ],
     [
+     "ep03_clank@-8",
+     "plutonium"
+    ]
+   ]
+  },
+  {
+   "id": "con3",
+   "scene": "problems",
+   "text": "And now, in twenty twenty-six? Read the card.",
+   "sfx": [
+    [
      "whoosh",
-     "twenty"
+     "now"
     ],
+    [
+     "pop",
+     "card"
+    ]
+   ]
+  },
+  {
+   "id": "con3P",
+   "scene": "problems",
+   "who": "pip",
+   "text": "The US Department of Energy is exploring places to recycle used fuel one day!",
+   "sfx": [
     [
      "pop",
      "exploring"
@@ -695,7 +859,7 @@
   {
    "id": "sg1",
    "scene": "worldSG",
-   "text": "And Singapore? We have no nuclear power station. In twenty twenty-six, Singapore said it is studying small modular reactors, but has not decided whether to use nuclear energy. From twenty twenty-seven, international experts will check if it's ready to decide, including how it would manage radioactive waste.",
+   "text": "And Singapore? Look at the map. Can you find a nuclear power station?",
    "sfx": [
     [
      "whoosh",
@@ -704,7 +868,38 @@
     [
      "ping",
      "singapore+0.4"
-    ],
+    ]
+   ]
+  },
+  {
+   "id": "sgB",
+   "scene": "worldSG",
+   "who": "basil",
+   "text": "Nope! There isn't a single one.",
+   "sfx": [
+    [
+     "pop",
+     "nope"
+    ]
+   ]
+  },
+  {
+   "id": "sg2",
+   "scene": "worldSG",
+   "text": "Now read this news from twenty twenty-six. What is Singapore doing?",
+   "sfx": [
+    [
+     "pop",
+     "news"
+    ]
+   ]
+  },
+  {
+   "id": "sgM",
+   "scene": "worldSG",
+   "who": "momo",
+   "text": "Studying small modular reactors! But it hasn't decided whether to use nuclear energy.",
+   "sfx": [
     [
      "pop",
      "studying"
@@ -714,16 +909,40 @@
      "modular"
     ],
     [
-     "ep09_tick",
-     "check"
-    ],
-    [
-     "ep09_tick",
-     "ready"
-    ],
-    [
      "click",
-     "radioactive"
+     "decided"
+    ]
+   ]
+  },
+  {
+   "id": "sg3",
+   "scene": "worldSG",
+   "text": "And from twenty twenty-seven? Read the checklist. What will the experts check?",
+   "sfx": [
+    [
+     "pop",
+     "checklist"
+    ]
+   ]
+  },
+  {
+   "id": "sgP",
+   "scene": "worldSG",
+   "who": "pip",
+   "text": "If Singapore is ready to decide! They check safety, radioactive waste, and what people think.",
+   "hold": 0.2,
+   "sfx": [
+    [
+     "ep09_tick",
+     "safety"
+    ],
+    [
+     "ep09_tick",
+     "waste"
+    ],
+    [
+     "ep09_tick",
+     "think"
     ]
    ]
   },
@@ -736,11 +955,11 @@
   {
    "id": "open",
    "scene": "scale",
-   "text": "People still disagree! Basil, Pip, what would you say?",
+   "text": "What do you think, Basil? And you, Pip?",
    "sfx": [
     [
      "pop",
-     "disagree"
+     "basil"
     ]
    ]
   },
@@ -784,7 +1003,7 @@
   {
    "id": "tb",
    "scene": "recap",
-   "text": "Textbook links! In Primary Six, you learn that energy can be converted from one form to another. So what happens in a nuclear power station?",
+   "text": "Textbook links! This is from Primary Six: energy. So what happens to the energy in a nuclear power station?",
    "sfx": [
     [
      "ding",
@@ -818,6 +1037,19 @@
     [
      "pop",
      "electrical"
+    ]
+   ]
+  },
+  {
+   "id": "tbM",
+   "scene": "recap",
+   "who": "momo",
+   "text": "So energy can be converted from one form to another!",
+   "hold": 0.3,
+   "sfx": [
+    [
+     "sparkle",
+     "converted"
     ]
    ]
   },
@@ -900,25 +1132,57 @@
   {
    "id": "close",
    "scene": "close",
-   "text": "So remember. Used nuclear fuel still has most of its energy inside. Some countries recycle it. But it's costly, the plutonium must be guarded, and some waste is still left. What would you choose?",
-   "hold": 0.4,
+   "text": "So, what do we remember?",
    "sfx": [
     [
      "ding",
      "remember"
-    ],
+    ]
+   ]
+  },
+  {
+   "id": "closeM",
+   "scene": "close",
+   "who": "momo",
+   "text": "Used nuclear fuel still has most of its energy inside!",
+   "sfx": [
     [
      "pop",
      "most"
-    ],
+    ]
+   ]
+  },
+  {
+   "id": "closeP",
+   "scene": "close",
+   "who": "pip",
+   "text": "Some countries recycle it, like France and India.",
+   "sfx": [
     [
      "pop",
      "countries"
-    ],
+    ]
+   ]
+  },
+  {
+   "id": "closeB",
+   "scene": "close",
+   "who": "basil",
+   "text": "But it's costly, the plutonium must be guarded, and some waste is still left.",
+   "hold": 0.2,
+   "sfx": [
     [
      "pop",
      "costly"
-    ],
+    ]
+   ]
+  },
+  {
+   "id": "close2",
+   "scene": "close",
+   "text": "What would you choose?",
+   "hold": 0.4,
+   "sfx": [
     [
      "sparkle",
      "choose"

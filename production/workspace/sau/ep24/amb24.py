@@ -127,7 +127,8 @@ def mix(V):
     for a_, b_, f0 in (("lastQ", "lastQ", 82), ("bin", "bin", 70), ("problems", "scale", 62), ("recap", "think", 74)):
         sp = span(a_, b_)
         if sp: bed(out, sp[0] - .2, sp[1] + .2, air, -27, .8, .8); bed(out, sp[0], sp[1], deep, -30, 1, 1, f0=f0)
-    ahas((("pipA", "can't", .75), ("momoA", "waste", .9), ("pip1", "waste", .3), ("conB", "costs", .65), ("conP", "guarded", .92), ("conM", "all", .75), ("openM", "reasons", .4), ("tbP", "electrical", .85)), -13)
+    ahas((("pipA", "can't", .75), ("momoA", "waste", .9), ("pip1", "waste", .3), ("conB", "costs", .65), ("conP", "guarded", .92), ("conM", "all", .75), ("openM", "reasons", .4), ("tbP", "electrical", .85),
+          ("frP", "new", .5), ("inB", "thorium", .8), ("con2B", "plutonium", .8), ("sgB", "nope", .5), ("tbM", "converted", .6)), -13)   # v3: the buddies' own finds
     if "try" in SC and "try" in SG:
         tp = cue("try", "push", .6)
         for k in range(9): place(out, st(plink(900 - 30 * k, .12), plink(900 - 30 * k, .12)), tp + .25 + k * .3, -15)
