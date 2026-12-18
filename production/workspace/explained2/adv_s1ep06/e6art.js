@@ -53,7 +53,7 @@ function head6(t, o = {}) { const sk = o.grey ? "#B9AFA4" : (o.skin || "#E2B48C"
    (the Medic's armband), o.lanyard, o.nose (a line of blood, 0..1), o.gums, o.flush, o.grey (skin gone grey), o.tube (oxygen). */
 function person(t, o = {}) { SI(o.name || "the evacuees");
   const sk = o.grey ? "#B9AFA4" : (o.skin || "#E2B48C"), sh = o.shirt || "#5B7C99", pa = o.pants || "#3B4658", hc = o.hair || "#2A2430", ph = o.ph || 0;
-  const pose = o.pose || "stand", bob = o.still ? 0 : 1.6 * Math.sin(t * 1.7 + ph), hipY = pose === "kneel" ? -128 : pose === "sit" ? -150 : -212, shY = hipY - 150 + bob + (o.slump ? 14 : 0), hy = shY - 78, lean = o.lean || 0;
+  const pose = o.pose || "stand", bob = o.still ? 0 : 1.6 * Math.sin(t * 1.7 + ph), hipY = pose === "kneel" ? -128 : pose === "sit" ? -150 : -212, shY = hipY - 150 + bob + (o.slump ? 14 : 0), hy = shY - 56, lean = o.lean || 0;
   const m = o.who ? mouthOf(o.who, t) : 0, talk = o.who && speaking(o.who, t) && speaking(o.who, t).who === o.who, bl = ((t + ph * 1.3 + 1.1) % 3.7) < .13 || o.shut;
   let s = `<ellipse cx="0" cy="2" rx="${pose === "stand" ? 92 : 120}" ry="14" fill="#120E1C" opacity=".28"/>`;
   // legs
@@ -76,7 +76,7 @@ function person(t, o = {}) { SI(o.name || "the evacuees");
   if (o.heldR) s += `<g transform="translate(${n2(hR[0])} ${n2(hR[1])})">${o.heldR}</g>`; if (o.heldL) s += `<g transform="translate(${n2(hL[0])} ${n2(hL[1])})">${o.heldL}</g>`;
   // neck, head
   const hx = lean * 1.25 + (talk ? .8 * Math.sin(t * 8) : 0), tilt = (o.tilt || 0) + (talk ? 1.2 * Math.sin(t * 5.3) : 0);
-  s += `<rect x="${n2(hx - 15)}" y="${n2(shY - 22)}" width="30" height="34" rx="10" fill="${o.hood ? "#26332B" : sk}" ${OL(5)}/>`;
+  s += `<rect x="${n2(hx - 15)}" y="${n2(shY - 30)}" width="30" height="42" rx="10" fill="${o.hood ? "#26332B" : sk}" ${OL(5)}/>`;
   const h = head6(t, o);
   s += `<g transform="translate(${n2(hx)} ${n2(hy)}) rotate(${n2(tilt)})">${h}</g>`;
   return `<g transform="scale(${o.flip ? -1 : 1} 1)">${s}</g>`; }
