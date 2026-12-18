@@ -18,10 +18,10 @@ window.CUES = (() => { const ev = [], E = (t, k, v) => { if (isFinite(t)) ev.pus
   add("calm", S.lock.t0 + .05, S.picks.t0 + .1); add("calm", mk("ring0s") - .4, mk("bells") + .8);   /* a soft calm bed under the two countdown rings (their ticks and bell on top) */
   add("theme", S.answer.t0 + .1, S.home.t1 + .2); add("calm", S.kwrecap.t0, Math.max(S.nyk.t0 + 3, A("h1305") + .3)); add("calm", A("h1306") - .6, TL.END);   /* the like and subscribe beat: the calm bed back under Heart's line to the end */
   // ---- the cold open: TWIST! (the lid: a lid click), Basil (softpop), Pip (softpop), Momo (hmm); Heart arrives (a soft pop)
-  E(1.05, "lid"); E(1.6, "lid"); E(B("o001") + .1, "softpop", 2); E(B("o002") + .1, "softpop", 1); E(B("o003") + .1, "hmm"); E(SCN.welcome.t0 + .05, "softpop", 1);
+  E(1.05, "lid"); E(1.6, "lid"); E(B("o001") + .1, "softpop", 2); E(B("o002") + .1, "softpop", 1); E(B("o003") + .1, "hmm"); E(B("o003") + .75, "rise", 1); E(B("o003") + 1.35, "softpop", 2); E(B("o003") + 1.85, "plip", 0); E(SCN.welcome.t0 + .05, "softpop", 1);
   // ---- the pick: the jar (BASIL'S JAR OF AIR, A MIXTURE OF GASES, MOST OF IT: ?); the cards light; the lock-in; the picks
   E(mk("ljar") - .1, "tagpop", 1); E(mk("ljar") + .9, "tagpop", 2); E(mk("lmost") - .1, "tagpop", 3); E(mk("lmost") - .2, "plip", 0);
-  [mk("c1") - .1, mk("c2") - .1, mk("c3") - .1].forEach((t, i) => E(t, "cardpop", i));
+  [mk("c1") - .1, mk("c2") - .1, mk("c3") - .1].forEach((t, i) => E(t, "cardpop", i)); [0, 1, 2].forEach((i) => { E(B("l103") + .3 + i * .35, "plip", i); }); E(B("l103") + 1.25, "softpop", 1);
   ring(mk("ring0"), mk("bell") - mk("ring0")); E(mk("bell"), "bell"); E(mk("bell") + .05, "stamp");
   [0, 1, 2].forEach((i) => E(S.picks.t0 + .2 + i * .25, "pick", i)); E(B("p101") + .1, "softpop", 2); E(B("p102") + .1, "rimshot"); E(B("p103") + .1, "hmm");
   // ---- v2 SOCRATIC (17 Dec 2026): the same sounds, re-cued to the new exchanges. tagpop = a label; marker = a red trace; hmm = a guess;
@@ -41,10 +41,10 @@ window.CUES = (() => { const ev = [], E = (t, k, v) => { if (isFinite(t)) ev.pus
   E(mk("shrinkmove") + TRX.dur(TRS, "shrink") + .05, "breathe"); E(A("r102") + .3, "tagpop", 1); E(mk("rtickle") - .1, "tagpop", 2); E(B("r103") + .1, "hmm");
   E(mk("rlook") - .1, "marker"); E(mk("rlook") + .3, "marker"); E(mk("rlook") - .05, "tagpop", 1); E(mk("rsticky") - .2, "glow", 1); E(mk("rsticky") - .1, "tagpop", 2);
   E(mk("rdust") - .1, "tagpop", 1); E(mk("rstuff") - .1, "tagpop", 2); E(B("r105") + .1, "softpop", 1); E(mk("rstays") - .1, "tagpop", 3); E(mk("rcleaner") - .1, "tagpop", 1); E(B("r106") + .1, "bellting");
-  E(mk("rmucus") - .1, "slam", 1); E(mk("rtrap") - .1, "tagpop", 2);
+  E(mk("rmucus") - .1, "slam", 1); E(mk("rnot") - .1, "tagpop", 1); E(mk("rtrap") - .1, "tagpop", 2); E(B("r107c") + .1, "bellting");
   E(A("r110") - .9, "whoosh"); E(mk("rrings") - .1, "tagpop", 1); E(mk("rwind") - .1, "tagpop", 2); E(mk("rlungs") - .1, "tagpop", 3);
   { const g = B("r110") + (A("r111") - B("r110")) * .5; E(g + .15, "bloop"); E(g + 1.0, "bloop", 1); } E(mk("rlanded") - .1, "tagpop", 1); E(mk("rballoon") - .2, "tagpop", 2);
-  E(mk("rsoft") - .1, "tagpop", 3); E(mk("rspaces") - .1, "tagpop", 1); E(B("r112") + .1, "bellting");
+  E(mk("rsoft") - .1, "tagpop", 3); E(mk("rspaces") - .1, "tagpop", 1); E(B("r112") + .1, "bellting"); E(mk("rspongy") - .1, "tagpop", 2); E(mk("rcant") - .3, "tagpop", 3); E(B("r113") + .1, "bellting");
   E(A("r114") + .1, "tagpop", 1); E(mk("rvessel") - .1, "tagpop", 2); E(mk("rbeside") - .1, "tagpop", 3); E(mk("rwhat") - .1, "tagpop", 1); E(mk("rstored") - .1, "tagpop", 2); E(B("r115") + .1, "hmm");
   E(mk("rgreen") - .1, "tagpop", 1); E(mk("rgreen") - .2, "rise", 1); E(mk("rinto") - .1, "tagpop", 3); E(B("r117") + .1, "bellting");
   E(mk("rpurple") - .1, "tagpop", 1); E(mk("rpurple") - .3, "rise", 2); E(mk("rcomes") - .1, "tagpop", 2); E(mk("rbreathe") - .1, "tagpop", 3); E(B("r119") + .1, "bellting");
@@ -57,7 +57,7 @@ window.CUES = (() => { const ev = [], E = (t, k, v) => { if (isFinite(t)) ev.pus
   E(mk("scool") - .1, "tagpop", 1); E(mk("ssame") - .1, "tagpop", 2); E(B("s104") + .1, "hmm");
   E(mk("scoolb") - .1, "tagpop", 1); E(mk("sclimbs") - .3, "rise", 2); E(mk("swarm") - .1, "tagpop", 3); E(B("s106") + .1, "softpop", 1);
   E(mk("swet") - .1, "tagpop", 1); E(mk("sdamp") - .1, "tagpop", 2); E(B("s107") + .1, "bellting");
-  E(A("s108"), "marker"); E(mk("smoist") - .1, "tagpop", 1); E(mk("sfil") - .3, "tagpop", 2); E(mk("sfil") - .1, "tagpop", 3); E(mk("swarms") - .1, "tagpop", 1); E(mk("smoistens") - .1, "tagpop", 2);
+  E(A("s108"), "marker"); E(mk("smoist") - .1, "tagpop", 1); E(mk("sfil") - .3, "tagpop", 2); E(mk("sfil") - .1, "tagpop", 3); E(mk("swarms") - .1, "tagpop", 1); E(mk("smoistens") - .1, "tagpop", 2); E(B("s108b") + .1, "bellting");
   // ---- spot the mistake: Pip's easel (paper); the prompt; the ring; Pip names the three parts (labels), sees there is no mouth (a marker,
   //      the sad trombone), fixes his line (the strike and the green rewrite, a ting); Basil's question (hmm) and his answer (the trace, a ting)
   E(S.spot.t0 + .1, "paper"); E(mk("wrong") + .25, "slam", 1); E(mk("cross") - .2, "tagpop", 2);
@@ -73,9 +73,12 @@ window.CUES = (() => { const ev = [], E = (t, k, v) => { if (isFinite(t)) ev.pus
   [0, 1, 2].forEach((i) => E(mk("athree") - .1 + i * .18, "tagpop", i + 1)); E(mk("anotone") - .1, "tagpop", 2); E(B("a102") + .1, "bellting"); E(mk("agreen") - .1, "tagpop", 3);
   E(B("a103") + .25, "rise", 3); E(mk("a21") - .05, "slam", 1); E(mk("aonly") - .1, "tagpop", 1); E(mk("aonly") + .3, "tagpop", 2); E(mk("anot") - .1, "tagpop", 3); E(B("a104") + .1, "softpop", 2);
   E(mk("ablue") - .1, "tagpop", 1); E(mk("ablue"), "rise", 0); E(mk("a78") - .05, "slam", 1); E(mk("a78") + .3, "tagpop", 2); E(mk("amost") - .1, "tagpop", 3); E(B("a106") + .1, "bellting");
-  E(mk("a1") + .2, "stamp"); E(mk("awhere") - .1, "tagpop", 1); E(B("a108") + .1, "hmm"); E(mk("alast") - .1, "marker"); E(mk("alast") - .05, "tagpop", 2);
+  E(B("a107") + .15, "softpop", 2); E(mk("awhere") - .1, "tagpop", 1); E(B("a108") + .1, "hmm"); E(mk("alast") - .1, "marker"); E(mk("alast") - .05, "tagpop", 2);
   E(A("a110") - .5, "marker"); E(A("a110") - .3, "tagpop", 1); E(mk("atiny") - .1, "tagpop", 2); E(mk("apart") - .1, "tagpop", 3); E(B("a110") + .1, "bellting");
-  E(mk("arest") - .1, "tagpop", 1); E(mk("aco2") - .1, "tagpop", 2); E(mk("kwwv") + 2.6, "tagpop", 3);
+  E(mk("ahides") - .1, "tagpop", 1); E(mk("abreathe") - .1, "tagpop", 2); E(B("a111") + .2, "breathe"); E(B("a111") + .55, "glow", 1);
+  E(mk("afogs") - .1, "tagpop", 1); E(mk("adrops") - .1, "plip", 0); E(mk("adrops") + .05, "tagpop", 2); E(mk("anodrops") - .1, "tagpop", 3); E(B("a111b") + .1, "hmm");
+  E(mk("ainair") - .1, "tagpop", 1); E(mk("agas") - .1, "tagpop", 2); E(B("a111c") + .1, "bellting");
+  E(A("a111d") - .2, "tagpop", 1); E(mk("arest") - .1, "tagpop", 2); E(mk("kwwv") + .2, "tagpop", 3);
   E(mk("coin") - .05, "coin", 1); E(B("a113") + .1, "softpop", 1);
   // ---- the payoff: STICK! (the label: a paper and a click); MOSTLY NITROGEN, ABOUT A FIFTH OXYGEN, LABELLED RIGHT; a cheer hit
   E(mk("yta") + .5, "paper"); E(mk("yta") + .62, "click"); E(mk("yta") + .7, "tadaa"); E(mk("ynit") - .1, "tagpop", 1); E(mk("yoxy") - .1, "tagpop", 2); E(mk("yjar") - .1, "tagpop", 3); E(B("y101") + .15, "cheerhit");
@@ -83,6 +86,6 @@ window.CUES = (() => { const ev = [], E = (t, k, v) => { if (isFinite(t)) ev.pus
   for (let i = 1; i <= 4; i++) E(mk("card" + i) + .1, "paper");
   for (const k of KW) E(k.t, "term");
   for (const id of KWLINE) E(TL.lines[id].t - .05, "term");
-  E(A("h1305"), "blast"); E(A("h1305") + .05, "confetti"); for (const c of SUBX.cues(SUBT())) E(c.t, c.k, c.v);   // the like and subscribe beat (../subscribe_end.js)
+  E(A("h1305"), "blastsoft"); E(A("h1305") + .05, "confetti"); for (const c of SUBX.cues(SUBT())) E(c.t, c.k, c.v);   // the like and subscribe beat (../subscribe_end.js)
   for (const k of Object.keys(R)) R[k].sort((a, b) => a[0] - b[0]);
   return { ev: ev.sort((a, b) => a.t - b.t), R, END: TL.END, lines: TL.order.map((id) => ({ id, t: TL.lines[id].t, who: TL.lines[id].who })) }; })();

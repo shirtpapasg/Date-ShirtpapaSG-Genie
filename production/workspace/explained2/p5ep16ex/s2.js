@@ -14,7 +14,8 @@
 const TRS = "flow";   // the SHRINK / POP! transition style (../transitions.js): Flow Rush, the theme map's style for plant and human systems (P5 EP15-21)
 const TRT = "water";  // its tint: the pale blue "water" tint reads as air here (the "blood" tint is kept for the circulatory system)
 const chip = (t, t0, x, y, txt, size = 50, fill = P.sun, ink = P.ink) => t < t0 ? "" : LAB(TF(x, y, spring(t, t0, .4), tpill(0, 0, txt, size, fill, ink, { w: 700 })));
-const roundPanel = (x, y, r, inner, bgc, id) => `<g filter="url(#drop)"><circle cx="${x}" cy="${y}" r="${r}" fill="${bgc}"/></g><clipPath id="${id}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath><g clip-path="url(#${id})">${inner}</g><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#fff" stroke-width="9"/>`;
+const roundPanel = (x, y, r, inner, bgc, id) => `<g filter="url(#drop)"><circle cx="${x}" cy="${y}" r="${r}" fill="${bgc}"/></g><clipPath id="${id}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath><g clip-path="url(#${id})">${inner}</g><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#fff" stroke-width="9"/>`
+  + `<rect data-obst="pic" x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}" fill="none" stroke="none"/>`;   // 18 Dec: an invisible mark, so a speech bubble keeps off the picture (kit/bubble_layout.js reads data-obst; z109's bubble hid the windpipe)
 
 /* ---------------------------------------------------------------- ZOOM IN! ---------------------------------------------------------------- */
 // the body diagram on a field: sys(t, x, y, k, o) puts the diagram's chest-bottom middle at (x, y)
@@ -42,7 +43,7 @@ function shotPipNose(t) { return cuWith(t, "pip", "z106", { side: "R", g0: "#0F5
 // Z6 CU: Basil follows the tube: it splits in two and ends at two pink bags in the chest (not the tummy)
 function shotBasilTube(t) { return cuWith(t, "basil", "z107", { side: "L", g0: "#3A2A6A", g1: "#5A4A8A", seed: 182, pre: "thinking", post: "arms_crossed", pbg: "#16264A", r: 240,
     pic: sysPic(360, 1.15, (t) => ({ lit: { wind: 1, lungs: clamp((t - MK("zbags") + .2) / .4) }, dim: .55, air: 1 }), (t, k) => redTrace("M-30 -352 L-84 -314 M30 -352 L84 -314", clamp((t - MK("zsplits") + .1) / .6), 10, k), "#16264A") })
-  + chipS(t, MK("zsplits") - .1, 1440, 960, "IT SPLITS IN TWO", 40, "#fff", "#7A2A3A") + chipS(t, MK("znot") - .1, 940, 1010, "NOT THE TUMMY", 40, P.sun); }
+  + chipS(t, MK("zsplits") - .1, 1440, 960, "IT SPLITS IN TWO", 40, "#fff", "#7A2A3A") + chipS(t, MK("znot") - .1, 1440, 575, "NOT THE TUMMY", 40, P.sun); }
 // Z7: the windpipe (a deep navy field): lit and red-traced as Heart names it (WINDPIPE pops); then the two pink bags light and are traced
 // as she names them (LUNGS pops); the textbook words for where they are: ONE ON EACH SIDE OF THE CHEST
 const WZ = { x: 860, k: 1.5 }; WZ.y = 540 + 470 * WZ.k;
@@ -105,7 +106,7 @@ function shotHairsClose(t, o = {}) { const u = o.bare ? 1 : clamp((t - MK("rlook
 const nosePic = (k, ox, oy, o = {}) => (t, px, py, r) => `<g transform="translate(${px - ox * k} ${py - oy * k}) scale(${k})">${rideNose516(t, o)}</g>`;
 // R4 CU: Basil: dust, stuck on the hairs, stuck in the sticky stuff too
 function shotBasilDust(t) { return cuWith(t, "basil", "r105", { side: "L", g0: "#5A2A3A", g1: "#7A3A4E", seed: 185, pre: "thinking", post: "arms_crossed", r: 240, pic: nosePic(1.5, 640, 330, { streak: false }) })
-  + chipS(t, MK("rdust") - .1, 1440, 960, "DUST, STUCK ON THE HAIRS", 36, "#fff", "#5E5E68") + chipS(t, MK("rstuff") - .1, 900, 1010, "AND IN THE STICKY STUFF", 36, "#fff", "#4A2E24"); }
+  + chipS(t, MK("rdust") - .1, 1440, 960, "DUST, STUCK ON THE HAIRS", 36, "#fff", "#5E5E68") + chipS(t, MK("rstuff") - .1, 1440, 575, "AND IN THE STICKY STUFF", 36, "#fff", "#4A2E24"); }
 // R5 CU: Pip: the dust stays here, so the air that goes on is cleaner (the aha)
 function shotPipClean(t) { const c = clamp((t - MK("rcleaner") + .2) / .5);
   return cuWith(t, "pip", "r106", { side: "R", g0: "#1E4A8A", g1: "#3A6AB8", seed: 186, pre: "thinking", post: "cheer", jump: [[MK("rcleaner") + .1, 16]],
@@ -116,8 +117,10 @@ function shotPipClean(t) { const c = clamp((t - MK("rcleaner") + .2) / .5);
     + chipS(t, MK("rstays") - .1, 330, 820, "THE DUST STAYS", 40, "#fff", "#5E5E68") + chipS(t, MK("rcleaner") - .1, 640, 920, "CLEANER AIR GOES ON", 40, P.sun); }
 // R6: the floor of the nose, close (a cooler, darker tint): Heart names the sticky stuff: MUCUS; HAIRS AND MUCUS TRAP DUST
 function shotMucus(t) { return `<g transform="translate(-460 -1010) scale(1.9)">${rideNose516(t, { streak: false })}</g>` + `<rect width="1920" height="1080" fill="#2A1E5A" opacity=".3"/>`
-    + chipS(t, MK("rmucus") - .1, 560, 300, "MUCUS", 76, P.sun) + leadA(t, MK("rmucus") - .1, 640, 360, 760, 610)
-    + chipS(t, MK("rtrap") - .1, 1180, 330, "THE HAIRS AND THE MUCUS TRAP DUST", 40, "#fff", "#4A2E24"); }
+    + chipS(t, MK("rmucus") - .1, 560, 300, "MUCUS", 76, P.sun) + leadA(t, MK("rmucus") - .1, 640, 360, 760, 610); }
+// R6c CU: Momo closes her own guess: the hairs are not for tickling; she says what the hairs and the mucus do
+function shotMomoTrap(t) { return cuWith(t, "momo", "r107c", { side: "R", g0: "#6A2A4A", g1: "#8A4A6A", seed: 192, pre: "surprised", post: "cheer", jump: [[MK("rtrap") + .1, 14]], pic: nosePic(1.5, 640, 330, { streak: false }) })
+    + chipS(t, MK("rnot") - .1, 500, 800, "NOT FOR TICKLING", 42, "#fff", "#B5455F") + chipS(t, MK("rtrap") - .1, 520, 910, "THE HAIRS AND THE MUCUS TRAP DUST", 34, P.sun); }
 const NC = { x: 1180, y: 600, k: 1.2 };
 // R8 WIDE: down the windpipe (WHOOOSH!): the rings rushing past; Momo names it herself; the way splits in two
 function shotDownPipe(t) { const f = t >= MK("rlungs") - .5, bob = 8 * Math.sin(t * 9);
@@ -133,12 +136,12 @@ function shotLung(t, o = {}) { const sq = (tt) => .6 * Math.sin(tt * 5) * (tt > 
 // R10 CU: Momo tests her own idea: not empty: soft, and full of tiny air spaces
 function shotMomoLung(t) { return cuWith(t, "momo", "r112", { side: "L", g0: "#8A2A4A", g1: "#B04A6A", seed: 187, pre: "surprised", post: "cheer", r: 240, jump: [[MK("rsoft"), 14]],
     pic: (t, px, py, r) => `<g transform="translate(${px - 620 * 1.3} ${py - 420 * 1.3}) scale(1.3)">${rideLung516(t, {})}</g>` })
-  + chipS(t, MK("rsoft") - .1, 1440, 960, "NOT EMPTY: SOFT", 42, "#fff", "#B5455F") + chipS(t, MK("rspaces") - .1, 900, 1010, "FULL OF TINY AIR SPACES", 38, P.sun); }
+  + chipS(t, MK("rsoft") - .1, 1440, 960, "NOT EMPTY: SOFT", 42, "#fff", "#B5455F") + chipS(t, MK("rspaces") - .1, 1440, 575, "FULL OF TINY AIR SPACES", 38, P.sun); }
 // R11 WIDE: the lung, wider: Pip: it's so spongy in here! (Momo and Basil still bouncing)
 function shotLungWide(t) { const sq = (tt) => .6 * Math.sin(tt * 5), a = LA("r113");
   return `<g transform="translate(160 60) scale(.84)">${rideLung516(t, { squish: sq })}</g><rect x="0" y="0" width="160" height="1080" fill="#F29AAE"/><rect x="0" y="0" width="1920" height="60" fill="#F29AAE"/><rect x="1770" y="0" width="150" height="1080" fill="#F29AAE"/><rect x="0" y="960" width="1920" height="120" fill="#F4A6B8"/>`
     + stageCast("momo", 520, 800, 250, t, { look: 3, poses: [[0, "cheer"]], achieved: true, jump: [[a + .2, 22], [a + 1.1, 20]] }) + stageCast("basil", 1420, 800, 270, t, { flip: true, look: -3, poses: [[0, "surprised"]], jump: [[a + .6, 18]] })
-    + stageCast("pip", 960, 830, 300, t, { poses: act("r113", "surprised", "cheer"), achieved: true }) + chipS(t, MK("rspongy") - .1, 960, 980, "SPONGY", 60, P.sun) + say("r113", 960, 300, t, { maxW: 560 }); }
+    + stageCast("pip", 960, 830, 300, t, { poses: act("r113", "surprised", "cheer"), achieved: true }) + chipS(t, MK("rspongy") - .1, 700, 985, "SPONGY ALL THROUGH", 46, P.sun) + chipS(t, MK("rcant") - .3, 1260, 985, "SO NOT EMPTY", 46, "#fff", "#B5455F") + say("r113", 960, 300, t, { maxW: 560 }); }
 // the blood-vessel set and the small trio standing on the vessel; who speaks which lines
 function vesselTrio(t, lines = {}) { return ["pip", "momo", "basil"].map((w, i) => stageCast(w, 1420 + i * 170, VES516.y + 6, 200, t, { noreact: !lines[w], flip: true, look: -3, poses: lines[w] ? act(lines[w], "surprised", i === 1 ? "cheer" : "arms_crossed") : [[0, i === 1 ? "pointing" : "surprised"]] })).join(""); }
 // R12 WIDE: one tiny blood vessel beside the air; Heart: what happens to the oxygen here?
@@ -159,7 +162,7 @@ function shotVesselOx(t) { const ox = clamp((t - MK("rgreen") + .2) / .7);
 function shotPipCo2(t) { const co = clamp((t - MK("rpurple") + .3) / .7);
   return cuWith(t, "pip", "r119", { side: "L", g0: "#3E2A6A", g1: "#5E4A9A", seed: 189, pre: "thinking", post: "cheer", pbg: "#5A1E3A", r: 240, jump: [[MK("rbreathe") + .1, 14]],
     pic: (t, px, py, r) => `<g transform="translate(${px - 930 * .8} ${py - 600 * .8}) scale(.8)">${rideVessel516(t, { ox: 1, co })}</g>` })
-  + chipS(t, MK("rpurple") - .1, 1120, 620, "CARBON DIOXIDE", 40, "#fff", GAS516.c) + chipS(t, MK("rcomes") - .1, 1440, 960, "OUT OF THE BLOOD", 40, "#fff", "#B5162E") + chipS(t, MK("rbreathe") - .1, 940, 1010, "WE BREATHE IT OUT", 40, P.sun); }
+  + chipS(t, MK("rpurple") - .1, 1440, 575, "CARBON DIOXIDE", 40, "#fff", GAS516.c) + chipS(t, MK("rcomes") - .1, 1440, 925, "OUT OF THE BLOOD", 40, "#fff", "#B5162E") + chipS(t, MK("rbreathe") - .1, 1440, 1004, "WE BREATHE IT OUT", 40, P.sun); }
 // R16 WIDE: both streams; Basil sums it up: a swap
 function shotVesselSwap(t) { return rideVessel516(t, { ox: 1, co: 1 }) + vesselTrio(t, { basil: "r120" })
     + chipS(t, MK("rin") - .3, 330, 560, "OXYGEN IN", 48, "#fff", GAS516.o) + chipS(t, MK("rco2") - .1, 1250, 150, "CARBON DIOXIDE OUT", 44, "#fff", GAS516.c) + chipS(t, MK("rswap") - .1, 760, 300, "A SWAP!", 56, P.sun)
@@ -170,7 +173,7 @@ function defStrip(t, id, y, keys, split, tab = "YOUR TEXTBOOK SAYS", z = 44) { c
     + OP(a, TF(960 - tw(r1, z, 700, "Atkinson Hyperlegible") / 2 + 60, y - z * 1.65, 1, `<g filter="url(#dropS)"><rect x="-40" y="-26" width="${n2(tw(tab, 26, 700, "Fredoka", 2) + 90)}" height="52" rx="26" fill="url(#gSun)"/></g><circle cx="-8" cy="0" r="15" fill="${P.ink}"/><path d="M-15 0 L-10 5 L-1 -5" fill="none" stroke="${P.sun}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>` + T(16, 9, tab, 26, P.ink, { a: "start", ls: 2 })))); }
 // R17: the textbook sentence (a deep teal ground): the vessel picture small above, the sentence on the strip
 function shotGasDef(t) { return softGround("#0F4A5A", "#1E6A7A", 190) + `<g filter="url(#drop)"><rect x="480" y="70" width="960" height="540" rx="30" fill="#5A1E3A"/></g><clipPath id="gd516"><rect x="480" y="70" width="960" height="540" rx="30"/></clipPath><g clip-path="url(#gd516)"><g transform="translate(480 70) scale(.5)">${rideVessel516(t, { ox: 1, co: 1 })}</g></g><rect x="480" y="70" width="960" height="540" rx="30" fill="none" stroke="#fff" stroke-width="8"/>`
-    + defStrip(t, "r121b", 800, ["oxygen", "blood,", "carbon", "dioxide", "removed."], 9); }
+    + defStrip(t, "r121b", 800, ["oxygen", "blood,", "carbon", "dioxide", "removed."], 9) + host("pip", 230, 1010, 400, t, "r121b", "thinking", "cheer"); }
 // R18: the way out (a dusk ground): the head in profile, the way out lit; Momo (host) says the way herself
 function shotWayOut(t) { return softGround("#3A2A6A", "#5A4A8A", 301) + TF(860, 1090, 1.5, head516(t, { lit: 1, out: 1 }))
     + chipS(t, MK("rout") - .1, 1500, 300, "WHICH WAY IS OUT?", 44, P.sun) + chipS(t, MK("rup") - .1, 1500, 680, "UP THE WINDPIPE", 44, "#fff", "#7A2A3A") + leadA(t, MK("rup") - .1, 1290, 680, 820, 880)
@@ -193,11 +196,13 @@ const SH_RIDE = () => [
   { t0: gapCut("r104", "r105"), kind: "CU", subj: ["basil", "dust"], scene: "ride", label: "CLOSE-UP: Basil: Dust. Stuck on the hairs. Stuck in the sticky stuff too.", render: (t) => shotBasilDust(t) + HUD(t) },
   { t0: gapCut("r105", "r106"), kind: "CU", subj: ["pip", "clean-air"], scene: "ride", label: "CLOSE-UP: Pip (the aha): the dust stays here; the air that goes on is cleaner!", render: (t) => shotPipClean(t) + HUD(t) },
   { t0: gapCut("r106", "r107"), kind: "INS", subj: ["mucus"], scene: "ride", label: "INSERT: the sticky lining close; Heart names it: MUCUS; THE HAIRS AND THE MUCUS TRAP DUST", away: 1, render: (t) => shotMucus(t) + HUD(t) },
+  { t0: gapCut("r107", "r107c"), kind: "CU", subj: ["momo", "hairs"], scene: "ride", label: "CLOSE-UP: Momo (her tickle guess closed): So they are not for tickling! The hairs and the mucus trap dust!", render: (t) => shotMomoTrap(t) + HUD(t) },
 ];
 const SH_RIDE2 = () => [
   { t0: gapCut("m101", "r110", .25), kind: "WIDE", subj: ["down-windpipe"], scene: "ride", label: "WIDE: down a ringed tube (WHOOOSH!); Momo names it herself: Rings all around! It's the windpipe! And it splits, into the lungs!", away: 1, render: (t) => shotDownPipe(t) + HUD(t) },
   { t0: gapCut("r110", "r111"), kind: "MED", subj: ["pip", "momo", "basil", "lung"], scene: "ride", label: "MEDIUM: landed in a lung (SQUISH!): the trio bouncing; Heart: Momo, is it empty, like a balloon?", away: 1, render: (t) => shotLung(t) + HUD(t) },
   { t0: gapCut("r111", "r112"), kind: "CU", subj: ["momo", "air-spaces"], scene: "ride", label: "CLOSE-UP: Momo tests her idea: No! It's soft, and full of tiny air spaces!", render: (t) => shotMomoLung(t) + HUD(t) },
+  { t0: gapCut("r112", "r113"), kind: "WIDE", subj: ["lung-wide", "pip"], scene: "ride", label: "WIDE: the lung: Pip (the second to work it out): Um... it is spongy all the way through. So it can't be empty! (SPONGY ALL THROUGH, SO NOT EMPTY)", away: 1, render: (t) => shotLungWide(t) + HUD(t) },
 ];
 const SH_RIDE3 = () => [
   { t0: gapCut("m102", "r114"), kind: "WIDE", subj: ["vessel"], scene: "ride", label: "WIDE: one tiny blood vessel (red) beside the air in the lungs; Heart: What happens to the oxygen here?", away: 1, render: (t) => shotVessel(t) + HUD(t) },
@@ -205,7 +210,7 @@ const SH_RIDE3 = () => [
   { t0: gapCut("r115", "r116"), kind: "WIDE", subj: ["vessel-oxygen"], scene: "ride", label: "WIDE: the green stream (OXYGEN) flows from the air INTO THE BLOOD; Momo sees it and says it", away: 1, render: (t) => shotVesselOx(t) + HUD(t) },
   { t0: gapCut("r117", "r118"), kind: "CU", subj: ["pip", "vessel-co2"], scene: "ride", label: "CLOSE-UP: Pip watches the purple stream (CARBON DIOXIDE): it comes OUT OF THE BLOOD; so WE BREATHE IT OUT", render: (t) => shotPipCo2(t) + HUD(t) },
   { t0: gapCut("r119", "r120"), kind: "WIDE", subj: ["vessel-swap"], scene: "ride", label: "WIDE: both streams: Basil: Oxygen in. Carbon dioxide out. A swap. Noted.", away: 1, render: (t) => shotVesselSwap(t) + HUD(t) },
-  { t0: gapCut("r120", "r121b"), kind: "INS", subj: ["gas-definition"], scene: "ride", label: "INSERT: the textbook sentence on a strip, lit as Heart reads: In the lungs, oxygen from the air enters the blood, and carbon dioxide is removed.", away: 1, render: (t) => shotGasDef(t) + HUD(t) },
+  { t0: gapCut("r120", "r121b"), kind: "INS", subj: ["gas-definition", "pip"], scene: "ride", label: "INSERT: the textbook sentence on a strip, lit as Pip (host) reads it out: In the lungs, oxygen from the air enters the blood, and carbon dioxide is removed.", away: 1, render: (t) => shotGasDef(t) + HUD(t) },
   { t0: gapCut("r121b", "r122"), kind: "INS", subj: ["way-out", "momo"], scene: "ride", label: "INSERT: the head in profile, the way out lit; Heart: which way is out?; Momo (host): Back up the windpipe, and out through the nose! Time to go!", away: 1, render: (t) => shotWayOut(t) + HUD(t) },
   { t0: LB("r123") + .25, kind: "MED", subj: ["pip", "momo", "basil", "sky"], scene: "ride", label: "MEDIUM: outside the nose: the trio on the giant nose's top in the sky, waving", away: 1, render: (t) => shotBye(t) + HUD(t) },
   TRX.shot("pop", TRS, MK("popmove"), { src: (t) => shotBye(t, { bare: 1 }), dst: shotBack, from: [960, 700], tint: TRT, scene: "ride", label: `INSERT: POP! back (${TRX.name(TRS)}): the trio burst out at full size on the hilltop` }),

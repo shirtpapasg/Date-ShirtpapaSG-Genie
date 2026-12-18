@@ -110,7 +110,7 @@ const SH_PICK = () => [
   { t0: gapCut("l101", "l102"), kind: "INS", subj: ["jar"], scene: "pick", label: "INSERT: Basil's clear jar on the picnic table (nothing drawn inside: air is never drawn): BASIL'S JAR OF AIR, WHAT IS INSIDE?, MOST OF IT: ? (Which gas makes up most of the air?)", render: (t) => shotJar(t) + HUD(t) },
   /* 8 INSERT: the three cards, each lighting as it is read (NITROGEN pops on card 1) */
   { t0: gapCut("l102", "l103"), kind: "INS", subj: ["cards"], scene: "pick", label: "INSERT: the three cards (1 NITROGEN, 2 OXYGEN, 3 CARBON DIOXIDE), each lighting as it is read; NITROGEN pops",
-    render: (t) => plainBackdrop({ c0: "#EAF4FF", c1: "#B9D4F0" }) + [1, 2, 3].map((n) => { const ti = [MK("c1") - .1, MK("c2") - .1, MK("c3") - .1][n - 1], x = [480, 960, 1440][n - 1]; return t < ti ? OP(.4, TF(x, 560, .9, x2fixCard(t, n))) : OP(Math.min(1, .4 + .6 * clamp((t - ti) / .15)), TF(x, 560 - 18 * pulse(t, ti, .02, .25), .9, x2fixCard(t, n, { glow: .8 * pulse(t, ti, .02, .5) }))); }).join("")
+    render: (t) => plainBackdrop({ c0: "#EAF4FF", c1: "#B9D4F0" }) + [1, 2, 3].map((n) => { const ti = [MK("c1") - .1, MK("c2") - .1, MK("c3") - .1][n - 1], x = [480, 960, 1440][n - 1]; return t < ti ? OP(.4, TF(x, 560, .9, x2fixCard(t, n))) : OP(Math.min(1, .4 + .6 * clamp((t - ti) / .15)), TF(x, 560 - 18 * pulse(t, ti, .02, .25) + 9 * Math.sin(t * 2.6 + n * 1.3), .9 * (1 + .012 * Math.sin(t * 3.1 + n)), x2fixCard(t, n, { glow: Math.max(.8 * pulse(t, ti, .02, .5), t > MK("c3") + .7 ? .35 + .35 * Math.sin(t * 5 - n * 2.1) : 0) }))); }).join("")
       + stageQ(t, QTXT) + HUD(t) },
   /* 9 MEDIUM: the trio turn to the viewer; the YOU hand counts one, two, three (a deep green ground) */
   { t0: gapCut("l103", "l104", .9), kind: "MED", subj: ["basil", "momo", "pip"], scene: "pick", label: "MEDIUM: the trio to the viewer; the YOU hand counts",
@@ -134,8 +134,8 @@ function lockCard(t) { const r0 = MK("ring0"), bell = MK("bell"), D = Math.round
   const inner = `<clipPath id="lkV3"><circle cx="${RC[0]}" cy="${RC[1]}" r="${RR - 26}"/></clipPath><g clip-path="url(#lkV3)"><g transform="translate(${RC[0]} ${RC[1]}) scale(.62)">${cardPic516(t, 0)}</g></g>`;
   const ring = ringTimer(RC[0], RC[1], t < bell ? rs.frac : 0, t < bell ? rs.secs : 0, t, { R: RR, sw: 34, tick: rs.tick, shut, chg: inT || (t >= bell && t < bell + .5) ? (t >= bell ? bell : rs.chg) : -9, ns: 1.3, inner });
   return bg("stage") + T(960, 64, QTXT, 46, "#fff", { w: 600 }) + TF(...RC, spring(t, s0, .45) * (1 + .03 * (inT ? rs.tick : 0)), `<g transform="translate(${-RC[0]} ${-RC[1]})">${ring}</g>`)
-    + cards3(t, [600, 990, 1380], 880, .8, { glow: (n) => (inT && b % 3 === n - 1 ? .5 + rs.tick * .5 : 0) })
-    + OP(ramp(t, r0 - .15, .2) * (t < bell ? .75 + .25 * Math.sin(t * 9) : 1), T(1745, 800, "LOCK IT IN!", 52, P.sun, { ls: 4 }))
+    + cards3(t, [600, 990, 1380], 830, .72, { glow: (n) => (inT && b % 3 === n - 1 ? .5 + rs.tick * .5 : 0) })
+    + OP(ramp(t, r0 - .15, .2) * (t < bell ? .75 + .25 * Math.sin(t * 9) : 1), T(1722, 790, "LOCK IT IN!", 46, P.sun, { ls: 3 }))
     + (t >= bell + .05 ? stamp(t, bell + .05, 960, 610) : "")
     + stageCast("momo", 250, 1076, 420, t, { poses: [[s0, "thinking"], [bell + .4, "sit"]], look: 4, jump: [[r0 + 1.5, 14], [r0 + 3.5, 14], [r0 + 5.4, 10]] }); }
 // HUD here = the logo + the four-face score bar (shown only from the pick to the answer). The score: YOU +1 for the crossed arms (the spot the

@@ -43,18 +43,19 @@ function shotWarm(t) { const w = clamp((t - MK("sclimbs") + .3) / 1.2);
 // S5 CU: Momo: and it was wet in there, so the air gets damp too (the pink airway beside her: its walls glisten, drops slide)
 function shotMomoDamp(t) { return cuWith(t, "momo", "s107", { side: "L", g0: "#1F5A6A", g1: "#2F7A8A", seed: 352, pre: "surprised", post: "cheer", pbg: "#F6B8BC", r: 240, jump: [[MK("sdamp") + .1, 14]],
     pic: (t, px, py, r) => pastPanel(t, px, py, r) + [...Array(6)].map((_, i) => { const u = (t * .3 + i / 6) % 1, x = px - r + 60 + i * 76, top = i % 2 === 0, y0 = top ? py - r * .62 : py + r * .5; return `<path d="M${x} ${n2(y0 + (top ? 1 : -1) * u * 50)} q-11 20 0 30 q11 -10 0 -30Z" fill="#DFF4FF" stroke="#8CC6E6" stroke-width="4" opacity="${n2(Math.sin(u * Math.PI))}"/>`; }).join("") })
-  + chipS(t, MK("swet") - .1, 1440, 960, "WET INSIDE", 44, "#fff", "#1F7A8A") + chipS(t, MK("sdamp") - .1, 940, 1010, "THE AIR GETS DAMP", 42, P.sun); }
+  + chipS(t, MK("swet") - .1, 1440, 960, "WET INSIDE", 44, "#fff", "#1F7A8A") + chipS(t, MK("sdamp") - .1, 1440, 575, "THE AIR GETS DAMP", 42, P.sun); }
 // S6: the nose (a warm cream field), lit: Heart names it: MOIST; the textbook words: THE NOSE FILTERS, WARMS, MOISTENS THE AIR
 const NZ = { x: 700, k: 3.5 }; NZ.y = 470 + 700 * NZ.k;
 function shotNoseDef(t) { return plainBackdrop({ c0: "#FFF8EC", c1: "#F2DDBD" }) + sysAt(t, NZ.x, NZ.y, NZ.k, { lit: { nose: 1 }, dim: .55, air: 1, tr: redTrace(NOSE_TR516, clamp((t - LA("s108")) / .8), 10, NZ.k) })
-    + chipS(t, MK("smoist") - .1, 1300, 330, "DAMP = MOIST", 50, P.sun) + chipS(t, MK("sfil") - .3, 1300, 520, "THE NOSE", 44, "#fff", "#2B2147") + leadA(t, MK("sfil") - .3, 1170, 520, 850, 440)
-    + chipS(t, MK("sfil") - .1, 1300, 650, "FILTERS", 50, "#fff", "#2F5F88") + chipS(t, MK("swarms") - .1, 1300, 780, "WARMS", 50, "#fff", "#C2410C") + chipS(t, MK("smoistens") - .1, 1300, 910, "MOISTENS THE AIR", 50, "#fff", "#1F7A8A"); }
+    + chipS(t, MK("smoist") - .1, 1225, 330, "DAMP = MOIST", 50, P.sun) + chipS(t, MK("sfil") - .3, 1225, 520, "THE NOSE", 44, "#fff", "#2B2147") + leadA(t, MK("sfil") - .3, 1110, 520, 850, 440)
+    + chipS(t, MK("sfil") - .1, 1225, 650, "FILTERS", 50, "#fff", "#2F5F88") + chipS(t, MK("swarms") - .1, 1225, 780, "WARMS", 50, "#fff", "#C2410C") + chipS(t, MK("smoistens") - .1, 1225, 910, "MOISTENS THE AIR", 50, "#fff", "#1F7A8A")
+    + host("pip", 1730, 1070, 360, t, "s108b", "thinking", "cheer", { flip: true, achieved: true }) + say("s108b", 1600, 560, t, { maxW: 420 }); }
 const SH_SIDE = () => [
   { t0: SCN.side.t0, kind: "INS", subj: ["two-panels"], scene: "side", label: "INSERT: side by side: OUTSIDE YOUR NOSE (the sky, dust drifting) | PAST YOUR NOSE (the pink airway, no dust: the buddies saw it caught)", away: 1, render: (t) => shotSides(t) + HUD(t) },
   { t0: gapCut("s101", "s103"), kind: "CU", subj: ["momo", "thermometers-q"], scene: "side", label: "CLOSE-UP: Heart: Guess: is the air past your nose as cool as the air outside?; Momo's guess: The same! Air is air!", render: (t) => shotMomoSame(t) + HUD(t) },
   { t0: gapCut("s104", "s106"), kind: "INS", subj: ["thermometers", "basil"], scene: "side", label: "INSERT: the test: two thermometers; Basil (host) reads them: OUTSIDE: COOL | PAST THE NOSE: the line climbs: WARMER", away: 1, render: (t) => shotWarm(t) + HUD(t) },
   { t0: gapCut("s106", "s107"), kind: "CU", subj: ["momo", "wet-airway"], scene: "side", label: "CLOSE-UP: Momo: and it was wet in there. So the air gets damp too!", render: (t) => shotMomoDamp(t) + HUD(t) },
-  { t0: gapCut("s107", "s108"), kind: "INS", subj: ["nose-def"], scene: "side", label: "INSERT: the nose lit; Heart names it: DAMP = MOIST; the textbook words: THE NOSE FILTERS, WARMS, MOISTENS THE AIR", away: 1, render: (t) => shotNoseDef(t) + HUD(t) },
+  { t0: gapCut("s107", "s108"), kind: "INS", subj: ["nose-def", "pip"], scene: "side", label: "INSERT: the nose lit; Heart names the word: DAMP = MOIST; Pip (host) puts the three together: the nose FILTERS, WARMS, MOISTENS THE AIR", away: 1, render: (t) => shotNoseDef(t) + HUD(t) },
 ];
 /* ---------------------------------------------------------------- spot the mistake: Pip's notes ---------------------------------------------------------------- */
 const noteLit = (t) => [t >= LA("n101") - .1 && t < LB("n101") + .3 ? 1 : 0, t >= LA("n102") - .1 && t < LB("n102") + .3 ? 1 : 0, t >= LA("n102b") - .1 && t < LB("n102b") + .6 ? 1 : 0];
@@ -169,9 +170,33 @@ function shotLastSq(t, o = {}) { const cx = GL.x + 9 * GL.c, cy = GL.y + 9 * GL.
     + stageCast("momo", 1640, 1070, 420, t, { flip: true, look: -3, poses: act("a110", "surprised", "cheer"), jump: [[MK("apart") + .1, 14]], achieved: true }) + say("a110", 1300, 760, t, { maxW: 480 }); }
 // A8: the last square big (a deep teal ground): Heart names what is in it: THE REST: OTHER GASES, SUCH AS CARBON DIOXIDE AND WATER VAPOUR
 // (only words: water vapour is never drawn; WATER VAPOUR pops)
+// the fog on the cold glass: a soft white bloom and tiny drops of water that grow and slide (a: 0..1). Water, never "air": the drops are
+// what the buddies SEE; the gas they came from stays unseen. Drawn over a jar516 of width w standing at (0, 0)
+function fog516(t, w, a) { if (a <= 0) return ""; const h = w * 1.25, id = id516("fg"); let s = "";
+  for (let i = 0; i < 7; i++) s += `<ellipse cx="${n2((hash(i, 31) - .5) * w * .5)}" cy="${n2(-h * (.22 + .5 * hash(i, 33)) + 3 * Math.sin(t * 1.3 + i))}" rx="${n2(w * (.22 + .12 * hash(i, 35)))}" ry="${n2(h * (.13 + .07 * hash(i, 37)))}" fill="#fff" opacity="${n2(.34 * a)}"/>`;
+  for (let i = 0; i < 16; i++) { const g = clamp(a * 1.6 - hash(i, 41) * .6), sl = (t * (6 + 8 * hash(i, 43)) + 40 * hash(i, 45)) % (h * .22), x = (hash(i, 47) - .5) * w * .74, y = -h * (.2 + .55 * hash(i, 49)) + sl * g, r = w * (.014 + .016 * hash(i, 51)) * g;
+    if (r > .3) s += `<ellipse cx="${n2(x)}" cy="${n2(y)}" rx="${n2(r)}" ry="${n2(r * 1.35)}" fill="#DDF1FB" stroke="#7FB6D6" stroke-width="${n2(w * .006)}"/><circle cx="${n2(x - r * .3)}" cy="${n2(y - r * .4)}" r="${n2(r * .3)}" fill="#fff"/>`; }
+  return `<clipPath id="${id}"><rect x="${n2(-w * .46)}" y="${n2(-h * .88)}" width="${n2(w * .92)}" height="${n2(h * .86)}" rx="${n2(w * .1)}"/></clipPath><g clip-path="url(#${id})">${s}</g>`; }
+const fogA = (t) => clamp((t - LB("a111") - .35) / .8);
+// A9a MED: the picnic table: Basil beside his cold jar; Heart asks him to breathe on it; he does (HAAH!: a hop), the glass fogs
+function shotBreathJar(t) { const b = LB("a111") + .2;
+  return stageBG("hill516", [1240, 600], 2.0, [960, 520], { blur: 7 }) + tableTop(880, "#B07A42") + TF(1240, 890, 1 + .01 * Math.sin(t * 2.2), jar516(t, 340, {}) + fog516(t, 340, fogA(t)))
+    + stageCast("basil", 640, 1075, 640, t, { look: 3, poses: [[0, "thinking"], [MK("abreathe") - .2, "pointing"], [b, "surprised"]], jump: [[b, 16]] })
+    + chipS(t, MK("ahides") - .1, 520, 250, "ONE MORE GAS HIDES IN THERE", 40, "#fff", "#1F7A8A") + chipS(t, MK("abreathe") - .1, 1320, 300, "BREATHE ON THE COLD JAR", 40, P.sun)
+    + sfxWord(t, b + .05, 960, 520, "HAAH!", { size: 62, d: 1.0, rot: -6 }); }
+// A9b INSERT: the fogged glass close (a pale ground): tiny drops of water; Basil (host) says what he sees, and what puzzles him
+function shotFogClose(t) { return plainBackdrop({ c0: "#EAF6FF", c1: "#BBD9EE" }) + `<ellipse cx="1180" cy="1010" rx="420" ry="36" fill="#9CC0D8" opacity=".5"/>` + TF(1180, 1000, 1 + .008 * Math.sin(t * 2), jar516(t, 560, {}) + fog516(t, 560, 1))
+    + chipS(t, MK("afogs") - .1, 560, 220, "THE GLASS FOGS UP", 44, "#fff", "#2F5F88") + leadA(t, MK("afogs") - .1, 760, 240, 1010, 480)
+    + chipS(t, MK("adrops") - .1, 1660, 520, "TINY DROPS OF WATER", 38, "#fff", "#1F7A8A") + chipS(t, MK("anodrops") - .1, 1640, 900, "NO DROPS IN HIS BREATH", 34, P.sun)
+    + host("basil", 330, 1070, 470, t, "a111b", "thinking", "arms_crossed") + say("a111b", 420, 420, t, { maxW: 480 }); }
+// A9c CU: Pip works it out: the water was in the air, as a gas we cannot see (the fogged jar in the panel)
+function shotPipVapour(t) { return cuWith(t, "pip", "a111c", { side: "R", g0: "#1F5A6A", g1: "#2F7A8A", seed: 473, pre: "thinking", post: "cheer", pbg: "#EAF6FF", jump: [[MK("agas") + .1, 14]],
+    pic: (tt, px, py, r) => TF(px, py + r * .7, 1, jar516(tt, r * .95, {}) + fog516(tt, r * .95, 1)) })
+    + chipS(t, MK("ainair") - .1, 500, 800, "THE WATER WAS IN THE AIR", 40, "#fff", "#1F7A8A") + chipS(t, MK("agas") - .1, 500, 910, "A GAS WE CANNOT SEE", 42, P.sun); }
+// A10: the last square big (a teal ground); Heart only names the gas Pip found: WATER VAPOUR (pops). The textbook words on the chips
 function shotRest(t) { return softGround("#0F5A6A", "#1E7A86", 472) + TF(420, 520, 1 + .02 * Math.sin(t * 2.4), `<g filter="url(#drop)"><rect x="-190" y="-190" width="380" height="380" rx="54" fill="${GAS516.r}" stroke="#fff" stroke-width="12"/></g>` + T(0, -30, "1", 170, "#fff") + T(0, 80, "IN 100", 60, "#fff"))
-    + chipS(t, MK("arest") - .1, 1060, 300, "THE REST: OTHER GASES", 46, GAS516.r, "#fff") + leadA(t, MK("arest") - .1, 780, 330, 620, 440)
-    + chipS(t, MK("aco2") - .1, 1060, 440, "SUCH AS CARBON DIOXIDE", 40, "#fff", GAS516.c) + chipS(t, MK("kwwv") + 2.6, 1060, 560, "AND WATER VAPOUR", 40, "#fff", "#1F7A8A"); }
+    + chipS(t, LA("a111d") - .2, 1060, 300, "THE LAST SQUARE: OTHER GASES", 42, GAS516.r, "#fff") + leadA(t, LA("a111d") - .2, 760, 330, 620, 440)
+    + chipS(t, MK("arest") - .1, 1060, 440, "SUCH AS CARBON DIOXIDE", 40, "#fff", GAS516.c) + chipS(t, MK("kwwv") + .2, 1060, 560, "AND WATER VAPOUR", 40, "#fff", "#1F7A8A"); }
 const SH_ANSWER = () => [
   { t0: SCN.answer.t0, kind: "INS", subj: ["grid"], scene: "answer", label: "INSERT: the air from Basil's jar as a 100-square grid; the squares fill: ONE COLOUR FOR EACH GAS", away: 1, render: (t) => shotGrid(t) + HUD(t) },
   { t0: gapCut("a101b", "a102"), kind: "TWO", subj: ["momo", "basil", "grid-colours"], scene: "answer", label: "TWO-SHOT: Momo: Three colours! So air is not just one gas!; Heart: Basil, the green squares are oxygen. Count them.", render: (t) => shotThreeColours(t) + HUD(t) },
@@ -180,14 +205,17 @@ const SH_ANSWER = () => [
   { t0: gapCut("a106", "a107"), kind: "INS", subj: ["cards-answer"], scene: "answer", label: "INSERT: card 1 (nitrogen) lights up: THE ANSWER", away: 1, render: (t) => shotCardsQ(t, 1) + HUD(t) },
   { t0: gapCut("a107", "a108"), kind: "CU", subj: ["momo", "grid-last"], scene: "answer", label: "CLOSE-UP: Momo: But where is my carbon dioxide?; Heart: Look at the very last square.", render: (t) => shotMomoWhere(t) + HUD(t) },
   { t0: gapCut("a109", "a110"), kind: "INS", subj: ["last-square", "momo"], scene: "answer", label: "INSERT: the last square red-traced (OTHER GASES); Momo (host): one tiny square, shared with other gases: carbon dioxide is ONLY A TINY PART", away: 1, render: (t) => shotLastSq(t) + HUD(t) },
-  { t0: gapCut("a110", "a111"), kind: "INS", subj: ["the-rest"], scene: "answer", label: "INSERT: the last square big: THE REST: OTHER GASES, SUCH AS CARBON DIOXIDE AND WATER VAPOUR (WATER VAPOUR pops)", render: (t) => shotRest(t) + HUD(t) },
+  { t0: gapCut("a110", "a111"), kind: "MED", subj: ["basil", "cold-jar"], scene: "answer", label: "MEDIUM: the picnic table: Heart: One more gas hides in that square. Basil, breathe on your cold jar. He does (HAAH!): the glass fogs", away: 1, render: (t) => shotBreathJar(t) + HUD(t) },
+  { t0: gapCut("a111", "a111b", .85), kind: "INS", subj: ["fogged-glass", "basil"], scene: "answer", label: "INSERT: the fogged glass close; Basil (host): The glass fogs up. Tiny drops of water. But I breathed out no drops.", away: 1, render: (t) => shotFogClose(t) + HUD(t) },
+  { t0: gapCut("a111b", "a111c"), kind: "CU", subj: ["pip", "fogged-jar"], scene: "answer", label: "CLOSE-UP: Pip works it out: so the water was in the air, as a gas we cannot see!", render: (t) => shotPipVapour(t) + HUD(t) },
+  { t0: gapCut("a111c", "a111d"), kind: "INS", subj: ["the-rest"], scene: "answer", label: "INSERT: the last square big; Heart only names the gas: WATER VAPOUR (pops): OTHER GASES, SUCH AS CARBON DIOXIDE AND WATER VAPOUR", render: (t) => shotRest(t) + HUD(t) },
 ];
 const SH_ANSWER2 = () => [
   { t0: gapCut("m103", "a112"), kind: "WIDE", subj: ["score", "pip"], scene: "answer", label: "WIDE: the score: YOU +1, Pip +1",
     render: (t) => bg("stage") + stageCast("momo", 480, 1040, 380, t, { poses: [[0, "sit"]], look: 3 }) + stageCast("basil", 860, 1040, 400, t, { poses: [[0, "sit"]] }) + stageCast("pip", 1240, 1040, 380, t, { flip: true, achieved: true, look: -3, poses: [[0, "sit"], [MK("coin"), "cheer"], [MK("coin") + 1.4, "sit"]] }) + coin(t, MK("coin"), 1240, 400) + HUD(t) },
-  { t0: gapCut("a112", "a113"), kind: "CU", subj: ["basil", "grid-card"], scene: "answer", label: "CLOSE-UP: Basil: Mostly nitrogen. All this time. Noted. (the grid picture beside him)",
+  { t0: gapCut("a112", "a113"), kind: "CU", subj: ["basil", "grid-card"], scene: "answer", label: "CLOSE-UP: Basil: Mostly nitrogen. Noted. (the grid picture beside him)",
     render: (t) => softGround("#5A3A1E", "#7A5A3A", 391) + TF(1430, 800, .7, `<g filter="url(#drop)"><rect x="-300" y="-300" width="600" height="600" rx="30" fill="#FFFDF6"/></g>` + TF(-260, -260, 1, gridX(t, 52, {})))
-      + stageCast("basil", 620, 1430, 1170, t, { look: 2, poses: act("a113", "thinking", "arms_crossed") }) + say("a113", 1000, 140, t, { maxW: 560 }) + HUD(t) },
+      + stageCast("basil", 670, 1430, 1170, t, { look: 2, poses: act("a113", "thinking", "arms_crossed") }) + say("a113", 1000, 140, t, { maxW: 560 }) + HUD(t) },
 ];
 /* ---------------------------------------------------------------- THE PAYOFF ----------------------------------------------------------------
    On the hilltop: Basil presses a new label onto his jar (STICK!; a short WIDE); then the MEDIUM: Basil close with the labelled jar: "So

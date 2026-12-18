@@ -8,8 +8,8 @@ how each concept is reached and by which buddy, is `SCRIPT_v2_socratic.md` (writ
 Everything below this section describes v1 (3 Dec) and still holds for the format, the cold open, the payoff, the cards and the rules,
 except where this section says otherwise.
 
-- Length 7:08.7 (428.733 s, 25,724 frames at 60 fps; v1 was 5:08.3). Loudness -16.1 LUFS.
-- Output folder: `/dev/shm/p5ep16ex_fix` -> `/home/user/render_store/p5ep16ex_fix` (`p5ep16_ex.mp4`, `p5ep16_ex.srt`, `p5ep16_thumb.jpg`).
+- Length 7:30.1 (450.067 s, 27,004 frames at 60 fps; v1 was 5:08.3). Loudness -16.1 LUFS, true peak -3.4 dBTP, 0 decode errors (`qa/finish.txt`).
+- Output folder: `/home/user/render_store/p5ep16ex_fix` (`/dev/shm/p5ep16ex_fix` links to it) (`p5ep16_ex.mp4`, `p5ep16_ex.srt`, `p5ep16_thumb.jpg`).
   `voice/` and `out/` in this folder are symlinks into it (never committed). All voices were made again with `make_voice.py` (the old
   audio was lost). `run_render.sh` and `finish.sh` now point at the `_fix` folder.
 - Upload entry: `production/youtube/fixed_uploads/p5ep16ex.json` (publishAt 2026-12-20T00:00:00Z). The build uploads nothing. The OLD
@@ -26,8 +26,29 @@ except where this section says otherwise.
   `workspace/sau/sfx` (for example `ep06_squish.wav`); `song.js` now skips a missing effect file instead of stopping, and the cues here
   use only effects that exist.
 - Checks run on the v2 render: ffmpeg full decode 0 errors; frames = duration x 60; shot rules (census and video) all pass; face-cover
-  scan clean; hold check (no hold over 10 s) and camera-motion check pass; captions hold the same 837 words as the voiced lines and every
+  scan clean; hold check (no hold over 10 s) and camera-motion check pass; captions hold the same words as the voiced lines and every
   cue starts inside its line; contact sheets of the final video looked at.
+- Checker fixes (18 Dec): Heart no longer tells any idea. Momo says what the hairs and the mucus do; Pip works out the lung is not
+  empty too; Pip reads the gas-exchange sentence; Pip says "the nose filters, warms and moistens the air"; water vapour is found by
+  breathing on the cold jar (Basil sees drops, Pip reasons the water was in the air as a gas; Heart only names it). Captions come from
+  `make_srt.py` (one cue per sentence; a long sentence is cut at a comma, never inside "carbon dioxide"; "Um..." joins its sentence; no
+  cue under 0.6 s; no doubled cue; a capital only where a sentence starts). "moistens" keeps its own sound (MOY-suhnz): the respelling
+  "moist-ens" made the voice say MOIST-ENZ, which speech recognition heard as "most hands" and "moist ends". Pip's two lines now say
+  the list with a comma pause, 6 % slower (script opts `bspeed`), and a forced-choice check (pocketsphinx with a grammar of sound-alike
+  words) hears "moistens" in both. Basil's mouth line was reworded ("mouth" is recognised). The lock-in card and the thumbnail words sit
+  40 px or more inside the frame (`thumb16.js` makes the thumbnail). The stamp on "nitrogen!" is now a soft pop after the word and
+  the "Now you know!" hit is `blastsoft`. The two quiet gaps in the cold open and the pick are shorter and carry sounds; the pick
+  cards bob.
+- Second pass (18 Dec, the checker's list verified on the 00:50 render, then one more render): the mid-line "Um..." in p103 ("One.
+  Um... nitrogen?") was aligned 0.8 s early, so its caption showed before Pip said it; `make_voice.py` now moves a mid-line hesitation
+  onto its own stretch of speech (`snap_hesitations`). Measured on the mix stems: the two former quiet gaps carry music and effects
+  (-18 and -21 dB RMS); the soft pop after "nitrogen!" peaks 13 dB under Heart's line, `blastsoft` 15 dB under the shouted "Now you
+  know!". Speech-bubble outlines sit at the kit's 16 px from an edge, their words 58 px or more inside. Speech bubbles keep off the
+  round picture panels: `roundPanel` (`s2.js`) now carries an invisible `data-obst` mark that `kit/bubble_layout.js` avoids (Momo's
+  windpipe line hid 44 % of the windpipe picture, Basil's mouth line 22 % of his; 8 bubble pages moved, each now covers 1 % or less).
+  `run_render.sh` uses two workers (WORKERS=n), deletes old chunks first (render.js would reuse them) and makes the
+  `/dev/shm/p5ep16ex_fix` link again after a container restart. The files in `qa/` are refreshed for v2 (`qa/mix_check.txt`: 0 NaN,
+  276 sound events).
 - Left as is: the cold open, pick and payoff lines are v1 (Basil's and Momo's wrong ideas there are the guesses the answer scene tests).
 Built line for line from the vault script `Plans/videos/P5-new/p5_ep16_explained_script.md` (v6) on the template `../p5ep15ex/` (copied; never
 edited p4ep* or other p5ep*). The teacher (30 Nov): "i need a full replacement of all the primary 5 and 6 videos"; (1 Dec) "all the primary 5
