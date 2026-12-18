@@ -92,6 +92,26 @@ episode, all at pose changes at ordinary beats; left as the series' pose-swap ef
 into v3's video with `-c copy` (`-frames:v` exact cuts, 37841 frames); `finish.sh` with `AUDIO_FROM` then made body, full (slate) and preview. `_v4` files.
 Outputs: scratchpad `adv_ep05/` `*_v3` files. `stills.js <outdir> <body t...>` (copied from adv_s1ep06) looks at any frame of the page before a render.
 
+## v5: no magic motion (18 Dec 2026; the teacher's rule: nothing moves by itself; "Hold EP5 and fix")
+Picture only: `AUDIO_FROM` = the v4 body's AAC track (copied), body length unchanged (630.683 s, 37841 frames). Only the chunks that hold these shots were re-rendered
+(`render.js 1 3 t0 t1`, 5 s aligned, 100 s in all) and spliced into v4's video with `-c copy` (`-ss` + `-frames:v` exact cuts); `swap_intro.sh` with `intro_v5_60fps.mp4` made the final (648.709 s, 0 decode errors, -16.0 LUFS).
+New helpers in `e5art.js`: `fistHand` (a real fist: palm, finger bumps, thumb) and `gripArm` (two-bone arm, elbow bends down, hand ON the grip point); `tubK` takes `nolid`.
+Body times, what changed:
+- **mont1+2.1** (124.6-126.7): the loaf and bananas no longer fly: the bag is shown already full (FLUMP! stays as the sound word).
+- **squeak** (140.7-143.5): the Supplier's gloved hand (teal sleeve, `gripArm`) holds the lid's end and the lid lifts WITH the hand (`squeakTub` in `e5s1.js`).
+- **a123** (171.1-178.0): the underline under GLITCH: EASY TO UPGRADE is already drawn (nobody draws it with no pen).
+- **bottles on the table** (188.7-191.1): the lying bottle no longer rocks by itself (static).
+- **chase1+7.6** (280.0-283.2): the fallen tree is shown already cleared to the side, Basil cheers from the start; the word is CLEAR! (was HEAVE!).
+- **phew2** (382.3-384.7): Ah Ma's hand (purple sleeve) grips the cloth's shoulder and lifts it with it (`phewHand` in `e5s3.js`; it stops at 0.8 lift so the hand never holds nothing).
+- **d23** (449.7-456.1): Uncle Lim's raised hand stays on the knife; the cut end piece is no longer thrown in an arc: after the cut it is shown already in the bin.
+- **mont3 dough** (474.0-477.0): the dough no longer pulses by itself (static).
+- **crash** (483.0-485.8): the crates are shown already toppled and the loaves spilt.
+- **crunch** (562.7-565.3): Adi's hand holds the bucket (a fist on its base), the bucket is tipped over the heap and the scraps fall (gravity after the pour).
+- **splash** (604.4-607.2): the notebook is shown already open, the white-sleeve hand resting on its edge.
+- **d15** (yeast): checked, no spoon is drawn and nothing is stirred (only the foam grows): left as is. Other time-driven props in `e5s1/2/3.js` (flashlight beam, swimming bacteria, the dropped can, held bottles and knife) are fine.
+Not done (time): the code-drawn people's hands are still the round-hand `person()` of round 2 (joined two-bone arms, a disc hand); EP6's finger hands were not ported.
+Outputs (scratchpad `adv_ep05/`): `adventure_s1ep05_2d_body_v5.mp4`, `adventure_s1ep05_final_v5.mp4`, `adventure_s1ep05_final_v5.srt` (= the v4 file), `adventure_s1ep05_final_preview720_v5.mp4`, `fixes_contact_sheet_v5.jpg`.
+
 ## THE INTRO IS A PLACEHOLDER (swap it before any release)
 `TheOneApp_Adventure_intro_v5.mp4` is not on this machine. The full file opens with an **18 s slate "INTRO v5 GOES HERE"** (a count on it,
 a soft tick each second; `make_slate.js`). The episode **body is its own file** (`adv_s1ep05_body.mp4`), and the full file is slate + body
