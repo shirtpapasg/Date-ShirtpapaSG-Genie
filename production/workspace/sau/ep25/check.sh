@@ -4,6 +4,7 @@
 # 17 Dec 2026 (v2): checks the final files, after the loudness pass: /dev/shm/ep25_fix/<video>.mp4.
 # 18 Dec 2026 (checker, round 2): it also lists every silence (.5 s or more under -35 dB, after the first second and before the last 2.5 s)
 # and makes a sheet of the last 2 s (8 frames): /dev/shm/ep25/sheet_<video>_end.jpg; every ffmpeg here at nice 19 with -threads 2.
+# A frame count that differs from the timeline's now prints a WARNING line.
 cd "$(dirname "$0")"; FX=/dev/shm/ep25_fix; B=/dev/shm/ep25/bin_check; mkdir -p $B
 printf '#!/bin/bash\n# -threads 2 just before the output file (the last argument)\nn=$#; exec nice -n 19 /usr/bin/ffmpeg "${@:1:n-1}" -threads 2 "${!n}"\n' > $B/ffmpeg; chmod +x $B/ffmpeg; export PATH=$B:$PATH
 for V0 in ${1:-ep25 short1 short2}; do V=$V0; M=$FX/$V.mp4
@@ -15,6 +16,7 @@ for V0 in ${1:-ep25 short1 short2}; do V=$V0; M=$FX/$V.mp4
   R=$(ffprobe -v error -select_streams v:0 -show_entries stream=r_frame_rate,avg_frame_rate -of csv=p=0 $M)
   L=$(ffmpeg -i $M -af ebur128 -f null - 2>&1 | grep -E "^\s+I:" | tail -1 | xargs)
   echo "$V: $S, fps $R, ${D}s, frames $N (expected $X), $L, $(du -h $M | cut -f1)"
+  [ "$N" = "$X" ] || echo "  WARNING: $V has $N frames, expected $X (round 1 lost its last 1-2 frames to -shortest unnoticed)"
   case $V in short*) W=216; C=6;; *) W=384; C=8;; esac
   RW=$(python3 -c "import math;print(math.ceil(math.ceil($D/5)/$C))")
   ffmpeg -v error -y -i $M -vf "fps=1/5,scale=$W:-1,tile=${C}x${RW}" -frames:v 1 -q:v 4 /dev/shm/ep25/sheet_$V.jpg && echo "  contact sheet: /dev/shm/ep25/sheet_$V.jpg"
