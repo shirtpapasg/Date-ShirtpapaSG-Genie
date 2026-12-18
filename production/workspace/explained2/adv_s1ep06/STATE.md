@@ -227,6 +227,9 @@ Picture only: no spoken word, cue, timing or shot length changed; the round-1 so
   and bobbing in step, and drift 46 px backwards as the Officer rises; the rope runs straight (no sag) from the roof edge to GLITCH's
   hands and along the row at hand height; two fists per puller slide back along the rope hand over hand; the rope above the Officer
   shortens as he rises. Basil keeps his blood on the shoulder. Pip is the worried `oops` painting. The other rope shots are unchanged.
+- **x14 redrawn (v4):** the Officer on his back seen from above: head and shoulders in one line, the face centred (head rotated only -4
+  degrees as one unit), a straight neck into a shirt collar, rain streaks and drops on his face, eyes shut until he speaks, the hard hat
+  beside him, one arm stretched up gripping the rope. Only chunk c_032400 (body 540.0-545.0) was re-rendered; files `_v4`.
 - **x16 not done:** Basil's bound arm is the point of the shot and the bound-arm overlay is placed for the sitting / worried painting;
   his back pose would hide it, and his sitting frames smile. Still needs the serious painting.
 - Files: `adventure_s1ep06_2d_body_v3.mp4`, `_full_v3.mp4`, `_preview720_v3.mp4` (scratchpad `adv_ep06/`; not committed).
