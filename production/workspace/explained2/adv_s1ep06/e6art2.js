@@ -28,7 +28,13 @@ const GRAVEFR = { momo: ["sit_closed", "sit_blink", "pointing", "thinking"], bas
 for (const who of ["momo", "basil"]) for (const f of GRAVEFR[who]) SPR[`${who}_grave_${f.replace("sit_", "")}`] = { ...SPR[`${who}_${f}`], file: `spr6/${who}_grave_${f.replace("sit_", "")}.png` };
 const GRAVEMB = (who, t, name) => { if (t >= SCN.sub.t0 - .05) return name; const f = name.slice(who.length + 1); return GRAVEFR[who].includes(f) ? `${who}_grave_${f.replace("sit_", "")}` : name; };
 const PIPSERIOUS = ["c06", "c09", "a103", "a114", "a204", "a205", "a301", "a305", "a317", "a322", "x05", "x06", "x13"];
-window.SITSKIN = (who, t, name) => (who === "momo" || who === "basil") ? GRAVEMB(who, t, name) : who === "pip" && name.startsWith("pip_sit_") && SPR["pip_grave_" + name.slice(8)] && (grave6(t) || PIPSERIOUS.some((id) => t >= CB(id) - .4 && t <= LB(id) + .6)) ? "pip_grave_" + name.slice(8) : name;
+/* QA round 6 (18 Dec): the blink paintings of Momo, Basil and Pip are closed-eye ARCS (a happy "^^") that slipped into serious lines (a210 etc.):
+   before the like-and-subscribe beat a blink frame is never shown, the open-eyed frame of the same mouth stands in */
+window.NOBLINK = (who, t, name) => (t < SCN.sub.t0 - .05 && /_blink$/.test(name) && (who === "momo" || who === "basil" || who === "pip")) ? name.replace(/_blink$/, "").replace(/^(\w+)_sit$/, "$1_sit_closed") : name;
+/* Pip is serious in EVERY moment before the like-and-subscribe beat (round 6): his sitting frames are always the grave ones, and his thinking / oops /
+   pointing paintings (each a small smile) give way to the grave closed-mouth sitting frame; surprised (open "o" mouth) stays */
+window.SITSKIN = (who, t, name0) => { let name = NOBLINK(who, t, name0); if (who === "pip" && t < SCN.sub.t0 - .05) { if (/^pip_(thinking|oops|pointing)$/.test(name)) name = "pip_sit_closed"; if (/^pip_sit_(closed|half|wide)$/.test(name)) return "pip_grave_" + name.slice(8); } return SITSKIN0(who, t, name); };
+const SITSKIN0 = (who, t, name) => (who === "momo" || who === "basil") ? GRAVEMB(who, t, name) : who === "pip" && name.startsWith("pip_sit_") && SPR["pip_grave_" + name.slice(8)] && (grave6(t) || PIPSERIOUS.some((id) => t >= CB(id) - .4 && t <= LB(id) + .6)) ? "pip_grave_" + name.slice(8) : name;
 // a buddy as a dark shape (the run through the dark hall, the foot of the ladder at night): no grin to read
 const dim6 = (inner, k = .3) => `<filter id="dim6k${Math.round(k * 100)}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${k} 0 0 0 .012  0 ${k} 0 0 .018  0 0 ${n2(k * 1.15)} 0 .04  0 0 0 1 0"/></filter><g filter="url(#dim6k${Math.round(k * 100)})">${inner}</g>`;
 const grave6 = (t) => GRAVE6().some(([a, b]) => t >= a && t < b);

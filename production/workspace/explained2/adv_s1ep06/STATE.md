@@ -324,6 +324,34 @@ pointing and Adi's hand away from it; `chase1+7.6` (281.0 s) the fallen tree is 
 (604.3 s) the notebook opens while the white-sleeve hand is not on it; `a123` (175.9 s) the underline is drawn with no pen to check; `d15` (404.4 s)
 the yeast stirring (check the spoon). Held and fine: mont2's bottles (in the people's hands), d25's knife, d10's can until it is dropped.
 
+## QA round 6 (18 Dec 2026): the Fog Man's lab-coat clue, no blink "^^", Auntie Mei's reach -> body_v7 and the final v7
+**The teacher's clue ("show a clue, like the long end of the white lab coat sticking out of this disguise coat"):** the Fog Man is Dr Shortcut in
+disguise. `person()` has `o.labcoat` (on for `PPL.fog`): the hem of a long WHITE LAB COAT hangs below the dark hoodie / disguise coat (the dark hem
+ends at the hip, the white goes down to mid-shin: two white panels with dark outlines, a split down the middle, a button, a pocket, a slight sway
+with the body), a white lab-coat collar peeks out of the vest at the neck, and a white cuff shows at each wrist. The face, hood, goggles, respirator
+and vest are untouched, still no face and no bolt badge. Because the old framing cropped him at the hips, his six shots (c07, a101, a215, a217, a302,
+a321) are re-framed (`y: 1150, h: 900` in `pMD`) so the hem shows. z13 (the vest on the truck seat): `labCoatSeat()` in `vestSeat` lays a white
+coat under the vest, its tail hanging over the seat's front edge (the badge's edge stays as it was). z14 (the hooded shadow at the desk): the writing
+hand's sleeve is now the dark coat sleeve with a WHITE lab-coat cuff at the wrist. Other Fog Man appearances (a216, z01, tdrip, slosh) show only the
+truck, no person.
+**Blink "^^" (a210 etc.):** the blink paintings of Momo, Basil and Pip are closed-eye arcs that read as a happy "^^". `NOBLINK` / `SITSKIN`
+(`e6art2.js`) never show a blink frame before the like-and-subscribe beat (the open-eyed frame of the same mouth stands in). A scan of every sprite
+name used before the beat (every 0.1 s) found no other happy frame for Momo or Basil; Pip's sitting frames are now the grave ones in every moment
+(not only the 13 lines and the grave stretches), and his thinking / oops / pointing paintings (each a small smile) give way to the grave closed
+sitting frame.
+**a212:** Auntie Mei's reach is natural now: the vase and table are 140 px nearer her (`VX` 1260 -> 1120), so the arm bends (before, it was at full
+stretch). **x14** (Officer on the roof): looked at in stills, head in profile and the raised arm read as one body, left as it is.
+**Clamp scan:** `window.__clamp` (`ik()` in `e6art.js`) reports how far a hand target was beyond reach. Shots clamped by more than 6 px: a121, a201,
+a207, a213, a215, a217, a302, a321, z03; looked at in stills, all are held / pointing gestures at the arm's own full length (natural at the shot's
+scale); only a212 was visibly too long (fixed). a201 / a207 / z03 (the Medic holding a tablet / phone out) are the longest-looking.
+**Picture only, sound unchanged** (`AUDIO_FROM` = body_v6). The 55 unchanged chunks were cut from body_v6 by stream copy (keyframes at every 5 s),
+the 77 changed chunks (`chunkdiff.js ... 3`, `out/chunkdiff6.json`) rendered with `batch6.sh` (3 chunks at a time, the render lock released
+between batches and EP5 let go first; `render.js` gained `ONLY=`). The walk cycles in /dev/shm had to be made again (`make_walk_cycles.py`).
+Body_v7 656.25 s (same as v6), 0 decode errors, -16.0 LUFS, peak -2.5 dBFS. Final v7 = intro_v5_60fps + flood + body_v7, stream copy,
+681.276 s, 0 decode errors; SRT and chapters copied from v6 (the body length is unchanged); preview 720p 26.6 MB. Scratchpad `adv_ep06/`:
+`adventure_s1ep06_final_v7.mp4/.srt`, `_final_v7_chapters.txt`, `_final_preview720_v7.mp4`, `_2d_body_v7.mp4/.srt`, `contact_sheet_v7.jpg`.
+Not fixed: the Medic's long-reaching arms (a201, a207, z03) are at full reach; Pip's thinking / oops gestures are gone in favour of the grave sit.
+
 ## Checks (17 Dec 2026, on the final files after QA round 1)
 Outputs (session scratchpad `adv_ep06/`): `adventure_s1ep06_2d_full.mp4` (177.4 MB), `adventure_s1ep06_2d_body.mp4` (177.0 MB),
 `adventure_s1ep06_2d_full_preview720.mp4` (40.8 MB; CRF 27, `-tune animation`, capped at 450 kbit/s; 0 decode errors). Not committed.
