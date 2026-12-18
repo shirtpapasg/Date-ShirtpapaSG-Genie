@@ -274,7 +274,7 @@ S.mwPlant = (() => { const s = scene("mwPlant", "#8ecae6", "#e0fbfc"), st = xWho
   // the turbine hall, cut open
   el("rect", xA({x: 620, y: 440, width: 700, height: 360, fill: "#f4f1ea", "stroke-width": 8}), c); el("rect", {x: 644, y: 464, width: 652, height: 336, fill: "#e3ebf2"}, c); el("path", xA({d: "M600 440 L640 396 H1300 L1340 440 Z", fill: "#adb5bd", "stroke-width": 8}), c);
   pipe(SP, "#e9f6fb"); pipe(WP, "#8fd3f4"); s.stm = mwFlow(c, SP, 30, {r: 8, col: "#ffffff"}); s.wtr = mwFlow(c, WP, 20, {r: 7, col: "#2a9fd6", sd: 8});
-  el("rect", xA({x: 720, y: 690, width: 170, height: 60, rx: 14, fill: "#a8dadc", "stroke-width": 6}), c); s.cdn = xT(c, 805, 741, "cooling", 26, INK, {class: ""});
+  s.cbx = el("rect", xA({x: 720, y: 690, width: 170, height: 60, rx: 14, fill: "#a8dadc", "stroke-width": 6}), c); s.cdn = xT(c, 805, 741, "cooling", 26, INK, {class: ""});
   el("rect", xA({x: 880, y: 588, width: 130, height: 24, fill: "#6c757d", "stroke-width": 5}), c); s.tb = nTurbine(c, 100); tf(s.tb, "translate(800 600)"); s.gen = nGenerator(c); tf(s.gen, "translate(1110 600)"); c.appendChild(s.cdn); /* "cooling" in front of the turbine */
   s.gsp = el("circle", {cx: 1110, cy: 600, r: 30, fill: "none", stroke: "#ffe14d", "stroke-width": 9, "stroke-dasharray": "30 22"}, c);
   s.puf = mwDots(c, 14, {sd: 21, r: 10, col: "#ffffff", ops: [.7, .5, .35]});
@@ -283,6 +283,7 @@ S.mwPlant = (() => { const s = scene("mwPlant", "#8ecae6", "#e0fbfc"), st = xWho
   [[1390, 300]].forEach(([x, y]) => { el("path", {d: `M${x - 40} 800 L${x} ${y} L${x + 40} 800 M${x - 30} 650 H${x + 30} M${x - 20} 500 H${x + 20} M${x - 46} ${y + 30} H${x + 46}`, fill: "none", stroke: "#495057", "stroke-width": 8, "stroke-linejoin": "round"}, c); });
   s.el = mwFlow(c, EP, 12, {r: 8, col: "#ffe14d", sd: 15, ops: [1, .9, .8]}); s.hm = nHomes(c); tf(s.hm, "translate(1640 800) scale(1.05)");
   s.rg = [0, 1, 2, 3].map(() => el("circle", {r: 120, fill: "none", stroke: "#ffe14d", "stroke-width": 10, "stroke-dasharray": "34 20", opacity: 0}, c));
+  c.insertBefore(s.rg[1], s.cbx);   /* 18 Dec 2026 (round 2 re-check): the turbine's ring passes behind the "cooling" box, not across its word */
   s.lHeat = mwLab(c, "🔥 heat", "#e85d04", 38); s.lCt = pLab(c, -150, -70, "control rods keep it steady", "#343a40", 26); s.lBoil = mwLab(c, "water boils into steam", "#0077b6", 36); s.lTb = mwLab(c, "turbine", INK, 38); s.lGen = mwLab(c, "generator", INK, 38);
   s.lEl = mwLab(c, "⚡ electricity", "#b08900", 38); s.lHm = mwLab(c, "homes", INK, 34);
   s.bl = nG(st); s.B = mwBubs(s.bl, 88); s.lens = mwLens(nG(st)); s.ui = nG(st); s.card = povCard17(s.ui, "📍 A NUCLEAR POWER STATION, CUT OPEN (A MODEL)");
@@ -736,7 +737,7 @@ S.worldUS = (() => { const s = scene("worldUS", "#48cae4", "#90e0ef"), st = xWho
     eCam(s.cam, t, [[t0 - .3, 810, 480, 1], [tS, 810, 480, 1], [tS + .8, xl, 520, zk], [tO, xl, 520, zk], [tO + .8, xr, 520, zk], [tB2 - .1, xr, 520, zk], [tB2 + .6, 810, 480, 1]]);
     op(s.tint, ease(ramp(t, tO, tO + .8))); tf(s.sc, "translate(810 300)"); const tilt = t < tS ? 3 * Math.sin(t * 2) : t < tO ? -9 * ease(ramp(t, tS, tS + .6)) + .8 * Math.sin(t * 3) : t < tB2 ? lerp(-9, 9, ease(ramp(t, tO, tO + .8))) + .8 * Math.sin(t * 3)
       : t < tW ? lerp(9, -4, ease(ramp(t, xW("openB2", "dangerous", .3), xW("openB2", "dangerous", .3) + .8))) + .8 * Math.sin(t * 3) : -4 * Math.exp(-(t - tW) * 1.2) * Math.cos((t - tW) * 6) + .8 * Math.sin(t * 3) * (1 - ramp(t, tW, tW + 1.5));
-    { const a = xW("openB2", "dangerous", .3); tf(s.hg, `translate(150 205) rotate(${f1(6 * Math.sin(t * 2.4))}) scale(${Math.max(0, pop(t, a + .25)).toFixed(3)})`); mwPopB(s.dn, 810, 175, t, a, xW("openM", "deciding", .9) - .45); }
+    { const a = xW("openB2", "dangerous", .3); tf(s.hg, `translate(150 205) rotate(${f1(6 * Math.sin(t * 2.4))}) scale(${Math.max(0, pop(t, a + .25)).toFixed(3)})`); mwPopB(s.dn, 810, 140, t, a, xW("openM", "deciding", .9) - .45); }   /* 18 Dec (re-check): higher, clear of the beam's rising end */
     s.sc.tilt(tilt); const aL = xW("openB", "energy", .6), aR = xW("openP", "costs", .4); popAt(s.cL, 0, 380, t, aL); popAt(s.cR, -45, 380, t, aR);
     if (!SHORT) { // v3: the far pan's words are gone before the camera leaves for the other side, and come back only once it is wide again
       const onL = ramp(t, tS - .15, tS + .15) * (1 - ramp(t, tO + .5, tO + .8)), onR = ramp(t, tO - .35, tO - .05) * (1 - ramp(t, tB2 + .3, tB2 + .5));

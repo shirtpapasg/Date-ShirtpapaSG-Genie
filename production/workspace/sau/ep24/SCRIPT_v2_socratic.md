@@ -32,6 +32,8 @@ Next: EP25, Christmas.
   into the bin's slot; the dominoes in Try this branch like the atoms (one knocks two more); the workers on the bridge and in the USA move.
 - Overlaps fixed: the rods label and the REAL SIZE card, the "uranium atom" label (off Pip's bubble), "water boils into steam", the 90,000
   tonnes card, the NUCLEAR ENERGY pill. Shorts: the captions are about 90 px higher (above y 1500) and title line 1 is below y 220.
+  Also: the storing note sits higher, clear of the scale beam's rising end, and the turbine's yellow ring passes behind the "cooling" box
+  instead of across its word.
 - Upload text: nuclear energy and atoms are called an extra idea (not in the MOE Primary Science syllabus); the chapters, captions and
   upload plan follow the new times; the description credits the map data.
 
