@@ -56,3 +56,5 @@ Storage (17 Dec): /dev/shm is wiped on every restart (lost the finished Monsoon 
 - Explained: 8 am SGT (00:00Z), one a day.
 - Explored episode: 6 pm SGT (10:00Z); its two Shorts the same evening, 8 pm (12:00Z) and 10 pm (14:00Z).
 - Replaces the old slots (Explored 00:00Z with Shorts 04:00Z/08:00Z; Explained 00:00Z and 10:00Z).
+
+## Fable limit (18 Dec): the Fable monthly limit is used up until 24 Dec 05:00Z. Until then builds run on Opus (max), and each is checked by a separate, fresh Opus (max) checker. From 24 Dec the normal rule applies again (Fable builds, Opus max checks).
