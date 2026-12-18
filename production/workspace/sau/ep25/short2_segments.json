@@ -1,6 +1,6 @@
 {
- "episode": "SAU EP25 short2",
- "title": "Sunglasses: safe to look at the Sun?",
+ "episode": "SAU EP26 short2",
+ "title": "Can you look at the Sun?",
  "tag": "🌏 TheOneApp, Explored",
  "outro": 1.6,
  "kws": [],
@@ -16,38 +16,63 @@
    "new": true
   },
   {
-   "id": "pip1s",
-   "scene": "eyes",
-   "who": "pip",
-   "text": "Never look straight at the Sun. Not even with sunglasses, and never through binoculars!",
+   "id": "b2s",
+   "scene": "playground",
+   "who": "basil",
+   "text": "Sure! And binoculars make it bigger!",
    "sfx": [
     [
-     "ep03_stamp@-8",
-     "never"
+     "ep03_clink@-6",
+     0.4
     ]
    ],
    "new_cut": true
   },
   {
-   "id": "safe",
+   "id": "pip1",
+   "scene": "playground",
+   "who": "pip",
+   "text": "No, Basil! Never look straight at the Sun. Not even with sunglasses, and never through binoculars!",
+   "sfx": [
+    [
+     "ep09_slap@-10",
+     0.25
+    ],
+    [
+     "ep03_stamp@-8",
+     "never"
+    ]
+   ]
+  },
+  {
+   "id": "sQs",
    "scene": "eyes",
-   "text": "Pip's right! Looking at the Sun can hurt your eyes. Sunglasses are not safe for it, and binoculars make it much worse. Scientists use special filters.",
+   "text": "Pip's right! How much energy is in that light?",
    "sfx": [
     [
      "ding",
      "right"
     ],
     [
+     "sun_whoosh@-10",
+     "energy"
+    ]
+   ],
+   "new_cut": true
+  },
+  {
+   "id": "safeM",
+   "scene": "eyes",
+   "who": "momo",
+   "text": "Enough to warm the whole Earth! It could burn your eyes. And binoculars gather even more light.",
+   "sfx": [
+    [
      "ep03_stamp@-6",
-     "sunglasses"
+     "burn"
     ],
     [
      "ep03_stamp@-6",
      "binoculars"
-    ],
-    [
-     "chime@-6",
-     "special"
     ]
    ]
   },
@@ -58,13 +83,29 @@
    "text": "So how do scientists study the Sun?"
   },
   {
-   "id": "us1",
+   "id": "usA",
+   "scene": "eyes",
+   "who": "basil",
+   "text": "Not with sunglasses! With special Sun filters? Or by sending a spacecraft?",
+   "sfx": [
+    [
+     "pop",
+     "filters"
+    ],
+    [
+     "whoosh@-6",
+     "spacecraft"
+    ]
+   ]
+  },
+  {
+   "id": "us1s",
    "scene": "worldUS",
-   "text": "With spacecraft! In December twenty twenty-four, NASA's Parker Solar Probe, from the USA, flew within about six million kilometres of the Sun's surface, faster than anything people have ever built.",
+   "text": "Look! This is NASA's Parker Solar Probe. Pip, read its record!",
    "sfx": [
     [
      "whoosh",
-     "spacecraft"
+     "look"
     ],
     [
      "ping",
@@ -72,17 +113,23 @@
     ],
     [
      "sun_whoosh@-6",
-     "flew"
-    ],
+     "probe"
+    ]
+   ],
+   "new_cut": true
+  },
+  {
+   "id": "us2s",
+   "scene": "worldUS",
+   "who": "pip",
+   "text": "December twenty twenty-four: about six million kilometres from the Sun's surface!",
+   "sfx": [
     [
      "ding",
      "six"
-    ],
-    [
-     "whoosh",
-     "faster"
     ]
-   ]
+   ],
+   "new_cut": true
   },
   {
    "id": "watch",

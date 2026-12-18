@@ -43,7 +43,8 @@ function ePlaySet(p, o = {}) { const g = sG(p);
    COLD OPEN (c0 silent, the hook, Basil). An HDB void deck at noon: the pupil walks out of the shade onto the bright playground, looks
    down at the bright ground and pulls on a cap -> on "warm" the camera moves in, warm air rises off the ground -> on "light" the light and
    heat come down from the Sun in the sky to the pupil -> on "So" the Sun alone: "?" -> on "how" a small Earth and a dotted path: "?" ->
-   Basil's close-up: "The Sun's a giant fire, like a barbecue pit!": the card "✗ a giant fire" (no flames are drawn on the Sun). */
+   Basil's close-up: "The Sun's a giant fire, like a barbecue pit!": his guess "a giant fire?" (no flames are drawn on the Sun; v2: the
+   buddies test the guess themselves in lastQ). */
 S.coldOpen = (() => { const s = scene("coldOpen", "#48b5e8", "#bde0fe"), st = xWhole(s);
   s.A = sG(st); s.camA = sG(s.A); s.set = ePlaySet(s.camA); s.kid = eKidCap(s.camA);
   s.heat = [0, 1, 2, 3, 4].map(i => el("path", {d: "M0 0 q-14 -30 0 -60 t0 -60 t0 -60", fill: "none", stroke: "#ff9f1c", "stroke-width": 7, "stroke-linecap": "round", opacity: 0}, s.camA));
@@ -53,7 +54,7 @@ S.coldOpen = (() => { const s = scene("coldOpen", "#48b5e8", "#bde0fe"), st = xW
   s.B = sG(st); s.camB = sG(s.B); eBg(s.camB, "#1d3557", "#3a0ca3"); sStars(s.camB, 70, 3); s.sunB = sSun(s.camB, 300); s.earthB = g19Globe(s.camB, 70);
   s.path = el("path", {d: "M680 480 H1370", stroke: "#ffe066", "stroke-width": 12, "stroke-dasharray": "24 20", "stroke-linecap": "round"}, s.camB);
   s.q1 = eQ(s.camB, 220); s.q2 = eQ(s.camB, 160, "#90e0ef"); s.c1 = chip(s.B, "Why does the Sun shine?", "#e85d04", {fs: 56}); s.c2 = chip(s.B, "How does its energy reach you?", "#0077b6", {fs: 52});
-  s.cuB = xCU(st, "basil", "#2ec4b6", "#cbf3f0", d => { s.fire = eMark(d, "a giant fire", false); tf(s.fire, "translate(1230 260)");
+  s.cuB = xCU(st, "basil", "#2ec4b6", "#cbf3f0", d => { s.fire = eNote(d, ["a giant fire?"], "#e85d04", 62); tf(s.fire, "translate(1230 260)");   // v2: only Basil's guess here; the buddies test it in lastQ
     s.pit = sG(d, {transform: "translate(1230 560)"}); el("rect", xA({x: -150, y: -40, width: 300, height: 80, rx: 16, fill: "#495057"}), s.pit); el("path", xA({d: "M-120 40 L-150 200 M120 40 L150 200", "stroke-width": 10}), s.pit);
     for (let i = 0; i < 4; i++) el("rect", {x: -130 + i * 70, y: -60, width: 50, height: 22, rx: 10, fill: "#bc6c25", stroke: INK, "stroke-width": 3}, s.pit); xT(s.pit, 0, 280, "a barbecue pit", 48, INK, {class: ""}); });
   s.run = t => { const a = (w, f) => xW("hook", w, f), t0 = SC.coldOpen.t0, c0 = xSeg("c0"), tw = c0 ? c0.t0 : t0, tB = a("so", .58) - .1, tH = a("how", .8);
@@ -68,7 +69,7 @@ S.coldOpen = (() => { const s = scene("coldOpen", "#48b5e8", "#bde0fe"), st = xW
     const tWm = a("warm", .2), tL = a("light", .32);
     eCam(s.camA, t, [[t0, 810, 480, 1], [tWm - .2, 810, 480, 1], [tWm + .8, 780, 620, 1.35], [tL - .1, 780, 620, 1.35], [tL + .9, 980, 420, 1.02]]);
     s.heat.forEach((h, i) => { const u = ((t - tWm) * .6 + i * .2) % 1; tf(h, `translate(${560 + i * 110} ${900 - 40 * u})`); op(h, t > tWm - .1 ? .7 * Math.sin(Math.PI * u) * ramp(t, tWm - .1, tWm + .4) : 0); });
-    set(s.beam, "stroke-dashoffset", -t * 90); op(s.beam, ramp(t, tL - .1, tL + .3)); popAt(s.lL, 1240, 140, t, tL); popAt(s.lH, 1110, 300, t, a("heat", .4));
+    set(s.beam, "stroke-dashoffset", -t * 90); op(s.beam, ramp(t, tL - .1, tL + .3)); popAt(s.lL, 1240, 140, t, tL + .6); popAt(s.lH, 1110, 300, t, a("heat", .4));
     // B: the Sun alone, then the long way to a small Earth
     eCam(s.camB, t, [[tB, 560, 480, 1.25], [tH - .2, 560, 480, 1.25], [tH + .8, 810, 480, 1]]); tf(s.sunB, `translate(380 480) scale(${Math.max(0, pop(t, tB - .05))})`);
     tf(s.earthB, `translate(1450 480) scale(${Math.max(0, pop(t, tH))})`); op(s.path, ramp(t, tH + .2, tH + .5)); set(s.path, "stroke-dashoffset", -t * 70);
@@ -128,7 +129,8 @@ S.playground = (() => { const s = scene("playground", "#48b5e8", "#bde0fe"), st 
   s.run = t => { const t0 = SC.playground.t0; tf(s.kid, "translate(330 880) scale(.85)"); xBodyLife(s.kid, t); tf(s.kid.head, "rotate(10 6 -330)"); tf(s.bot, "translate(420 880)");
     s.bud.forEach((b, i) => xShow(b, [-20, 150, 560][i] + 40, 900, 300, "sit", t));
     eCam(s.camA, t, [[t0 - 1, 600, 560, 1.3], [t0 + 3, 560, 600, 1.42]]);
-    if (xCUrun(s.cuB, "basil2", t)) { const tb = xW("basil2", "binoculars", .8); tf(s.binocB, `translate(${600} ${lerp(820, 760, ramp(t, xSeg("basil2").t0, tb))})`); op(s.lblB, ramp(t, tb, tb + .2)); }
+    const idB = xSeg("basil2") ? "basil2" : "b2s";   // v2: Short 2 has its own cut of Basil's line
+    if (xCUrun(s.cuB, idB, t)) { const tb = xW(idB, "binoculars", .8); tf(s.binocB, `translate(${600} ${lerp(820, 760, ramp(t, xSeg(idB).t0, tb))})`); op(s.lblB, ramp(t, tb, tb + .2)); tf(s.bq, `translate(1230 ${f1(420 + 8 * Math.sin(t * 2))}) scale(${Math.max(0, pop(t, tb - .35)).toFixed(3)})`); }
     const sg = xSeg("pip1"), vP = sg && xIn(t, sg.t0 - .3, sg.t1 + .3); xVis(s.P, vP);
     if (vP) { const tp = sg.t0 + .15, kp = ease(ramp(t, tp, tp + .35)), kl = ease(ramp(t, tp + .6, tp + 1.2));
       eCam(s.camP, t, [[sg.t0 - .3, 810, 520, 1], [sg.t1, 830, 540, 1.12]]);

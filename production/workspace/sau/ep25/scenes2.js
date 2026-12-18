@@ -8,7 +8,7 @@
 /* ======================================================================================================================
    THE USA: PARKER SOLAR PROBE (us1). The real US map, a pin on Washington, DC (NASA's headquarters), "NASA · USA"; "DECEMBER 2024" -> on
    "flew" space: the Sun's huge golden surface at the left, the probe small, its flat heat shield facing the Sun and the instruments in its
-   shadow; "about 6 million km" between them (not to scale); the NASA card -> on "faster" the probe races along its path; "29th close pass". */
+   shadow; "about 6 million km" between them (not to scale); the NASA card -> on "faster" the probe races along its path; "30th close pass" (1 Dec 2026). */
 S.worldUS = (() => { const s = scene("worldUS", "#48cae4", "#90e0ef"), st = xWhole(s), M = GEO25.US;
   s.A = sG(st); s.camA = sG(s.A); g19Map(s.camA, M, {main: "usa", mainCol: "#ffd166", land: "#d8f3dc", lines: "states"}); s.pin = g19Pin(s.camA, "#e63946", .8); s.lDC = g19Label(s.camA, "Washington, DC", INK, 34);
   s.lbl = g19Label(s.A, "📍 USA", "#3a86ff", 54); s.nasa = chip(s.A, "NASA · USA", "#0b3d91", {fs: 52}); s.dec = chip(s.A, "DECEMBER 2024", "#e85d04", {fs: 52});
@@ -19,7 +19,7 @@ S.worldUS = (() => { const s = scene("worldUS", "#48cae4", "#90e0ef"), st = xWho
   s.lD = g19Label(s.camB, "about 6 million km", "#e85d04", 40); s.nts = chip(s.B, "not to scale", "#6c757d", {fs: 32});
   s.card = SHORT ? eNote(s.B, ["PARKER SOLAR PROBE · NASA", "24 Dec 2024", "3.8 million miles (6.1 million km)", "from the surface", "430,000 mph (692,000 km/h)"], "#0b3d91", 60)
     : eNote(s.B, ["PARKER SOLAR PROBE · NASA · 24 DEC 2024", "3.8 million miles (about 6.1 million km) from the surface", "430,000 mph (about 692,000 km/h)"], "#0b3d91", 44);
-  s.c29 = SHORT ? eNote(s.B, ["29th close pass", "4 Sep 2026 (NASA)"], "#0b3d91", 56) : povCard17(s.B, "29th close pass: 4 Sep 2026 (NASA)"); s.fast = chip(s.B, "🚀 faster than anything people have built", "#e85d04", {fs: 44});
+  s.c29 = SHORT ? eNote(s.B, ["30th close pass", "1 Dec 2026 (NASA)"], "#0b3d91", 56) : povCard17(s.B, "30th close pass: 1 Dec 2026 (NASA)"); s.fast = chip(s.B, "🚀 faster than anything people have built", "#e85d04", {fs: 44});
   s.run = t => { const a = (w, f) => xW("us1", w, f), t0 = SC.worldUS.t0, sg = xSeg("us1"), tB = a("flew", .55) - .15, tn = a("nasa's", .35), tf2 = a("faster", .85);
     xVis(s.A, t < tB); xVis(s.B, t >= tB);
     eCam(s.camA, t, [[t0, 810, 480, 1], [Math.min(tn - .2, t0 + 8), 790, 470, 1.1], [tn + 1, M.dc[0] - 160, M.dc[1] + 40, 1.7]]);
@@ -218,7 +218,7 @@ S.close = (() => { const s = scene("close", "#3a0ca3", "#7209b7"), st = xWhole(s
 /* Shorts: "Watch the full episode": soft golden rays, the Sun, a hydrogen atom (you) beside the helium it becomes, the buddies, the card */
 S.watchS = (() => { const s = scene("watchS", "#240046", "#7b2cbf"), st = xWhole(s);
   eBg(st, "#240046", "#7b2cbf"); s.rays = el("g", {opacity: .14}, st); for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8; el("path", {d: `M0 0 L${1900 * Math.cos(a)} ${1900 * Math.sin(a)} L${1900 * Math.cos(a + .14)} ${1900 * Math.sin(a + .14)} Z`, fill: "#fff"}, s.rays); }
-  s.sun = sSun(st, 200); s.h = sH(st, 60, {you: true}); s.he = sHe(st, 60); s.ar = arrowG(st, "#ffd60a"); s.bd = ["pip", "momo", "basil"].map(w => xBud(st, w)); s.c = chip(st, "▶ TheOneApp, Explored · EP 25", "#f72585", {fs: 52});
+  s.sun = sSun(st, 200); s.h = sH(st, 60, {you: true}); s.he = sHe(st, 60); s.ar = arrowG(st, "#ffd60a"); s.bd = ["pip", "momo", "basil"].map(w => xBud(st, w)); s.c = chip(st, "▶ TheOneApp, Explored · EP 26", "#f72585", {fs: 52});
   s.run = t => { const t0 = SC.watchS.t0; tf(s.rays, `translate(810 330) rotate(${t * 8})`); tf(s.sun, `translate(810 ${300}) scale(${Math.max(0, pop(t, t0 - .1))})`);
     tf(s.h, `translate(560 ${330 + 10 * Math.sin(t * 2)}) scale(${Math.max(0, pop(t, t0))})`); tf(s.he, `translate(1060 ${330}) scale(${Math.max(0, pop(t, t0 + .2))})`); tf(s.ar, `translate(1250 330) scale(${Math.max(0, pop(t, t0 + .3)) * .01})`);
     s.bd.forEach((b, i) => xShow(b, 470 + i * 340, 900, 330, ["thinking", "cheer", "surprised"][i], t, {flip: i === 2})); popAt(s.c, 810, 990, t, t0 + .2); };

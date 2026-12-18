@@ -1,12 +1,16 @@
-"""ep25/build_tl25.py (ep24/build_tl24.py copied for EP25; EP25 lines marked # EP25): ep19/build_tl19.py (the series' timeline builder) copied for EP20, with these marked lines (# EP20):
-  - the alignment word list adds EP20's words (Momo, Sure-O-Matic as said "SHOOR-oh-MAT-ik", NEA and PIB said as letters, non-magnetic,
-    unfollow(ing), thirty-seven, thirty-eight, fifty-five);
-  - captions merge the spoken numbers into the forms in SCRIPT.md section 2: "thirty-seven degrees" -> "37 °C", "forty degrees" -> "40 °C",
-    "fifty-five degrees" -> "55 °C", "thirty-eight million" -> "38 million", "twenty-three" -> "23", "twenty sixteen" -> "2016",
-    "twenty twenty-five" -> "2025", "ten weeks" -> "10 weeks", "four weeks" -> "4 weeks";
-  - the no-music guard covers EP20's BE THE THING journey: from the countdown to the first story scene ("picnic"), no pad_* there, ever.
-  Everything else as EP19: sounds on words ("ding", "video" / "word#2" / "word+0.3"), levels ("pad_wonder@-12"), "beds".
-    /home/user/heart-tts/venv/bin/python ep24/build_tl20.py ep24/ep20_segments.json ep24/aud ep24/ep20      (from workspace/sau)"""
+"""ep25/build_tl25.py: ep20/build_tl20.py (the series' timeline builder) copied for EP25, with these marked lines (# EP25):
+  - the alignment word list adds EP25's words (Srinagar, Kashmir, Chillai Kalan, Dal, Minnesota, Milo, carp, denser, densest, honeycomb,
+    cold-blooded, twenty-first, eleven...); the alignment hears the real spelling (the voice step changes only the sounds);
+  - captions merge the spoken numbers into the forms in SCRIPT.md section 2: "four degrees Celsius" -> "4 °C", "four degrees" -> "4 °C",
+    "zero degrees Celsius" -> "0 °C", "zero degrees" -> "0 °C", "nineteen degrees" -> "19 °C", "the twenty-first of December" ->
+    "21 December", "twenty twenty-six" -> "2026", "forty days" -> "40 days", "ten thousand" -> "10,000", "eleven thousand" -> "11,000",
+    "one hundred percent" -> "100%";
+  - the no-music guard covers EP25's BE THE THING journey: from the countdown to the first scene back on the shore ("shore"), no pad_* there;
+    and none under the turn ("whatIf", "lakeBack").
+  - 17 Dec 2026 (v2): the journey ends on the scene "fair"; captions never flash and are never too wide (as ep22/build_tl22.py); the new
+    spoken numbers: "six degrees" -> "6 °C", "minus ten degrees" -> "−10 °C", "fifty grams" -> "50 g", "seven hundred and eighty" -> "780".
+  Everything else as EP20: sounds on words ("ding", "four" / "word#2" / "word+0.3"), levels ("pad_wonder@-12"), "beds".
+    /home/user/heart-tts/venv/bin/python ep25/build_tl25.py ep25/ep25_segments.json ep25/aud ep25/ep25      (from workspace/sau)"""
 import json, re, wave, subprocess, os, sys, pocketsphinx
 from pocketsphinx import Decoder
 spec = json.load(open(sys.argv[1])); AUD = sys.argv[2]; OUT = sys.argv[3]
@@ -19,7 +23,8 @@ EXTRA = {"kalimantan": "K AE L IH M AE N T AE N", "sumatra": "S UW M AA T R AH",
          "north-east": "N AO R TH IY S T", "senoko": "S EH N OW K OW", "tengeh": "T EH NG EH", "liquefied": "L IH K W AH F AY D",
          "sixty-five": "S IH K S T IY F AY V", "ninety-one": "N AY N T IY W AH N", "ninety-two": "N AY N T IY T UW",
          "ninety-three": "N AY N T IY TH R IY", "twenty-eight": "T W EH N T IY EY T", "thirty-five": "TH ER T IY F AY V",
-         "you're": "Y UH R", "it's": "IH T S", "we're": "W IY R", "modular": "M AA JH AH L ER", "co-": "K OW", "natuna": "N AH T UW N AH", "hdb": "EY CH D IY B IY", "vapour": "V EY P ER", "kinetic": "K IH N EH T IH K", "neighbours": "N EY B ER Z", "uranium": "Y UH R EY N IY AH M", "condenses": "K AH N D EH N S IH Z", "macritchie": "M AH K R IH CH IY", "ten-cent": "T EH N S EH N T", "pulau": "P UW L AW", "semakau": "S ER M AA K AW", "tuas": "T UW AH S", "waste-to-energy": "W EY S T T UW EH N ER JH IY", "ultra-clean": "AH L T R AH K L IY N", "wholegrain": "HH OW L G R EY N", "finger-like": "F IH NG G ER L AY K", "buloh": "B UW L OW", "mangroves": "M AE NG G R OW V Z", "mudskipper": "M AH D S K IH P ER", "sungei": "S UW NG EY", "aedes": "EY IY D IY Z", "bzzz": "B Z", "mosquito's": "M AH S K IY T OW Z", "mudskippers": "M AH D S K IH P ER Z", "wolbachia": "W AA L B AA K IY AH", "crumbly": "K R AH M B L IY", "decomposers": "D IY K AH M P OW Z ER Z", "detritivores": "D IH T R IH T IH V AO R Z", "fertiliser": "F ER T AH L AY Z ER", "millipedes": "M IH L AH P IY D Z", "woodlice": "W UH D L AY S", "gpu": "JH IY P IY Y UW", "gpus": "JH IY P IY Y UW Z", "nvidia's": "EH N V IH D IY AH Z", "multiplications": "M AH L T AH P L AH K EY SH AH N Z", "tampines": "T AE M P IH N IY S", "nino": "N IY N Y OW", "noaa": "N OW AH", "peatland": "P IY T L AE N D", "one-eighth": "W AH N EY T TH", "eighty-five": "EY T IY F AY V", "outbreak": "AW T B R EY K", "hawker": "HH AO K ER", "body's": "B AA D IY Z", "cell's": "S EH L Z", "doesn't": "D AH Z AH N T", "aren't": "AA R N T", "won't": "W OW N T", "can't": "K AE N T", "what's": "W AH T S", "communicable": "K AH M Y UW N AH K AH B AH L", "antibiotics": "AE N T IY B AY AA T IH K S", "measles": "M IY Z AH L Z", "bacterium": "B AE K T IH R IY AH M", "peppercorn": "P EH P ER K AO R N", "unwell": "AH N W EH L", "nipah": "N IY P AH", "aegypti": "IY JH IH P T IY", "flowerpot": "F L AW ER P AA T", "encephalitis": "EH N S EH F AH L AY T AH S", "bats": "B AE T S", "doctors'": "D AA K T ER Z", "pigs": "P IH G Z", "documentary": "D AA K Y AH M EH N T ER IY", "deforestation": "D IY F AO R AH S T EY SH AH N", "pollinate": "P AA L AH N EY T", "habitats": "HH AE B AH T AE T S", "mosquitoes": "M AH S K IY T OW Z", "ninety-nine": "N AY N T IY N AY N", "ninety-eight": "N AY N T IY EY T", "infective": "IH N F EH K T IH V", "wouldn't": "W UH D AH N T", "hasn't": "HH AE Z AH N T", "don't": "D OW N T", "who's": "HH UW Z", "tun": "T AH N", "tuns": "T AH N Z", "raintree": "R EY N T R IY", "uncurl": "AH N K ER L", "unfavourable": "AH N F EY V ER AH B AH L", "mars-like": "M AA R Z L AY K", "they're": "DH EH R", "i'm": "AY M", "kolkata": "K AA L K AA T AH", "bengal": "B EH NG G AO L", "kal": "K AA L", "baisakhi": "B OY SH AA K IY", "damini": "D AA M IH N IY", "bukit": "B UH K IH T", "batok": "B AA T AA K", "waterspout": "W AO T ER S P AW T", "waterspouts": "W AO T ER S P AW T S", "hailstone": "HH EY L S T OW N", "hailstones": "HH EY L S T OW N Z", "seventy-six": "S EH V AH N T IY S IH K S", "twenty-one": "T W EH N T IY W AH N", "ice-cold": "AY S K OW L D", "hot-air": "HH AA T EH R", "fair-weather": "F EH R W EH DH ER", "volleyball": "V AA L IY B AO L", "kilometres": "K IH L AA M AH T ER Z", "everest": "EH V ER AH S T", "oklahoma": "OW K L AH HH OW M AH", "vivian": "V IH V IY AH N", "dakota": "D AH K OW T AH", "singapore's": "S IH NG AH P AO R Z", "there's": "DH EH R Z", "liked": "L AY K T", "evaporated": "IH V AE P ER EY T IH D", "thunderstorm": "TH AH N D ER S T AO R M", "tornadoes": "T AO R N EY D OW Z", "gentler": "JH EH N T L ER", "grown-ups": "G R OW N AH P S", "momo": "M OW M OW", "nea": "EH N IY EY", "pib": "P IY AY B IY", "fifty-five": "F IH F T IY F AY V", "non-magnetic": "N AA N M AE G N EH T IH K", "sure-o-matic": "SH UH R OW M AE T IH K", "sure-o-matic's": "SH UH R OW M AE T IH K S", "thirty-eight": "TH ER T IY EY T", "thirty-seven": "TH ER T IY S EH V AH N", "unfollow": "AH N F AA L OW", "unfollowing": "AH N F AA L OW IH NG", "nadu": "N AA D UW", "kalpakkam": "K AH L P AA K AH M", "twenty-seven": "T W EH N T IY S EH V AH N", "aditya": "AA D IH T Y AH", "isro": "IH S R OW", "isro's": "IH S R OW Z", "four-room": "F AO R R UW M", "light-coloured": "L AY T K AH L ER D", "pip's": "P IH P S"}   # EP25   # EP17 + EP19 + EP20
+         "you're": "Y UH R", "it's": "IH T S", "we're": "W IY R", "modular": "M AA JH AH L ER", "co-": "K OW", "natuna": "N AH T UW N AH", "hdb": "EY CH D IY B IY", "vapour": "V EY P ER", "kinetic": "K IH N EH T IH K", "neighbours": "N EY B ER Z", "brr": "B ER", "whee": "W IY", "four-degree": "F AO R D IH G R IY", "same-size": "S EY M S AY Z", "uranium": "Y UH R EY N IY AH M", "condenses": "K AH N D EH N S IH Z", "macritchie": "M AH K R IH CH IY", "ten-cent": "T EH N S EH N T", "pulau": "P UW L AW", "semakau": "S ER M AA K AW", "tuas": "T UW AH S", "waste-to-energy": "W EY S T T UW EH N ER JH IY", "ultra-clean": "AH L T R AH K L IY N", "wholegrain": "HH OW L G R EY N", "finger-like": "F IH NG G ER L AY K", "buloh": "B UW L OW", "mangroves": "M AE NG G R OW V Z", "mudskipper": "M AH D S K IH P ER", "sungei": "S UW NG EY", "aedes": "EY IY D IY Z", "bzzz": "B Z", "mosquito's": "M AH S K IY T OW Z", "mudskippers": "M AH D S K IH P ER Z", "wolbachia": "W AA L B AA K IY AH", "crumbly": "K R AH M B L IY", "decomposers": "D IY K AH M P OW Z ER Z", "detritivores": "D IH T R IH T IH V AO R Z", "fertiliser": "F ER T AH L AY Z ER", "millipedes": "M IH L AH P IY D Z", "woodlice": "W UH D L AY S", "gpu": "JH IY P IY Y UW", "gpus": "JH IY P IY Y UW Z", "nvidia's": "EH N V IH D IY AH Z", "multiplications": "M AH L T AH P L AH K EY SH AH N Z", "tampines": "T AE M P IH N IY S", "nino": "N IY N Y OW", "noaa": "N OW AH", "peatland": "P IY T L AE N D", "one-eighth": "W AH N EY T TH", "eighty-five": "EY T IY F AY V", "outbreak": "AW T B R EY K", "hawker": "HH AO K ER", "body's": "B AA D IY Z", "cell's": "S EH L Z", "doesn't": "D AH Z AH N T", "aren't": "AA R N T", "won't": "W OW N T", "can't": "K AE N T", "what's": "W AH T S", "communicable": "K AH M Y UW N AH K AH B AH L", "antibiotics": "AE N T IY B AY AA T IH K S", "measles": "M IY Z AH L Z", "bacterium": "B AE K T IH R IY AH M", "peppercorn": "P EH P ER K AO R N", "unwell": "AH N W EH L", "nipah": "N IY P AH", "aegypti": "IY JH IH P T IY", "flowerpot": "F L AW ER P AA T", "encephalitis": "EH N S EH F AH L AY T AH S", "bats": "B AE T S", "doctors'": "D AA K T ER Z", "pigs": "P IH G Z", "documentary": "D AA K Y AH M EH N T ER IY", "deforestation": "D IY F AO R AH S T EY SH AH N", "pollinate": "P AA L AH N EY T", "habitats": "HH AE B AH T AE T S", "mosquitoes": "M AH S K IY T OW Z", "ninety-nine": "N AY N T IY N AY N", "ninety-eight": "N AY N T IY EY T", "infective": "IH N F EH K T IH V", "wouldn't": "W UH D AH N T", "hasn't": "HH AE Z AH N T", "don't": "D OW N T", "who's": "HH UW Z", "tun": "T AH N", "tuns": "T AH N Z", "raintree": "R EY N T R IY", "uncurl": "AH N K ER L", "unfavourable": "AH N F EY V ER AH B AH L", "mars-like": "M AA R Z L AY K", "they're": "DH EH R", "i'm": "AY M", "kolkata": "K AA L K AA T AH", "bengal": "B EH NG G AO L", "kal": "K AA L", "baisakhi": "B OY SH AA K IY", "damini": "D AA M IH N IY", "bukit": "B UH K IH T", "batok": "B AA T AA K", "waterspout": "W AO T ER S P AW T", "waterspouts": "W AO T ER S P AW T S", "hailstone": "HH EY L S T OW N", "hailstones": "HH EY L S T OW N Z", "seventy-six": "S EH V AH N T IY S IH K S", "twenty-one": "T W EH N T IY W AH N", "ice-cold": "AY S K OW L D", "hot-air": "HH AA T EH R", "fair-weather": "F EH R W EH DH ER", "volleyball": "V AA L IY B AO L", "kilometres": "K IH L AA M AH T ER Z", "everest": "EH V ER AH S T", "oklahoma": "OW K L AH HH OW M AH", "vivian": "V IH V IY AH N", "dakota": "D AH K OW T AH", "singapore's": "S IH NG AH P AO R Z", "there's": "DH EH R Z", "liked": "L AY K T", "evaporated": "IH V AE P ER EY T IH D", "thunderstorm": "TH AH N D ER S T AO R M", "tornadoes": "T AO R N EY D OW Z", "gentler": "JH EH N T L ER", "grown-ups": "G R OW N AH P S", "momo": "M OW M OW", "nea": "EH N IY EY", "pib": "P IY AY B IY", "fifty-five": "F IH F T IY F AY V", "non-magnetic": "N AA N M AE G N EH T IH K", "sure-o-matic": "SH UH R OW M AE T IH K", "sure-o-matic's": "SH UH R OW M AE T IH K S", "thirty-eight": "TH ER T IY EY T", "thirty-seven": "TH ER T IY S EH V AH N", "unfollow": "AH N F AA L OW", "unfollowing": "AH N F AA L OW IH NG", "srinagar": "SH R IY N AH G ER", "kashmir": "K AE SH M IH R", "chillai": "CH IH L AY", "kalan": "K AA L AH N", "dal": "D AA L", "minnesota": "M IH N AH S OW T AH", "milo": "M AY L OW", "denser": "D EH N S ER", "densest": "D EH N S AH S T", "cold-blooded": "K OW L D B L AH D AH D", "honeycomb": "HH AH N IY K OW M", "twenty-first": "T W EH N T IY F ER S T", "basil's": "B AE Z AH L Z", "minnesota's": "M IH N AH S OW T AH Z", "they're": "DH EH R", "grown-ups": "G R OW N AH P S"}   # EP17 + EP19 + EP20 + EP25
+EXTRA.update({"nadu": "N AA D UW", "kalpakkam": "K AH L P AA K AH M", "twenty-seven": "T W EH N T IY S EH V AH N", "aditya": "AA D IH T Y AH", "isro": "IH S R OW", "isro's": "IH S R OW Z", "four-room": "F AO R R UW M", "light-coloured": "L AY T K AH L ER D", "pip's": "P IH P S", "iter": "IY T ER", "nuclei": "N UW K L IY AY", "nucleus": "N UW K L IY AH S", "helium": "HH IY L IY AH M", "fission": "F IH SH AH N", "fusion": "F Y UW ZH AH N", "hydrogen": "HH AY D R AH JH AH N", "photosynthesis": "F OW T OW S IH N TH AH S IH S", "binoculars": "B AH N AA K Y AH L ER Z", "twenty-two": "T W EH N T IY T UW", "twenty-four": "T W EH N T IY F AO R", "forty-five": "F AO R T IY F AY V", "ninety-two": "N AY N T IY T UW", "sun-sized": "S AH N S AY Z D"})   # EP25 (the Sun) words
 dur = lambda f: float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f]))
 
 def align(s):
@@ -38,6 +43,10 @@ def align(s):
     except Exception as e:
         print(s["id"], "align error", e)
     tw = {}
+    # 17 Dec: the aligner sometimes swallows the LAST word of a line (k6's "mass"): if every other word matched, give the last word the
+    # second half of the word before it, and keep the real times for the rest (rather than falling back to proportional times for all)
+    if len(al) == len(spoken) - 1 and all(re.sub(r"\(\d+\)$", "", x[0]) == w for x, (_, w) in zip(al, spoken)):
+        w0, a0, b0 = al[-1]; m0 = a0 + (b0 - a0) * .55; al[-1] = (w0, a0, m0); al.append((spoken[-1][1], m0, b0))
     if len(al) == len(spoken):
         for (ti, _), (_, a, b) in zip(spoken, al):
             if ti not in tw: tw[ti] = [a, b]
@@ -75,7 +84,7 @@ for i, s in enumerate(spec["segments"]):
     t += d
 # EP19/EP20: NO MUSIC IN THE JOURNEY. The journey (countdown -> the first story scene in EP20) has natural sound only (teacher, 26 Nov 2026: "why is there still
 # background music playing?"). A music bed (pad_*) inside it stops the build. Music returns, softly, only through "beds" for the world tour and the close.
-_js = [x for x in segs if x["scene"] == "countdown"]; _je = [x for x in segs if x["scene"] == "playground"]   # EP25: the journey ends at the playground   # EP20: the journey ends where the first tip story starts
+_js = [x for x in segs if x["scene"] == "countdown"]; _je = [x for x in segs if x["scene"] in ("playground", "eyes")]   # EP25: the journey ends back at normal size on the shore (v2: the scene "fair"; the Shorts: v1's "shore")
 _ja, _jb = (_js[0]["t0"], _je[0]["t0"]) if _js and _je else (_js[0]["t0"] if _js else 1e9, 1e9)
 _music = sorted({kd for kd, at in SEGSFX if kd.startswith("pad_") and _ja - 1 <= at < _jb})
 if _music: sys.exit(f"EP25 build stopped: music bed(s) {_music} in the journey; it has natural sound only (teacher, 26 Nov 2026)")
@@ -84,7 +93,13 @@ for _nm, _fa, _fb, _db in spec.get("beds", []):
     if not _a or not _b: continue
     _t, _end = _a[0]["t0"] - .3, _b[0]["t1"] + 1.0
     if _t < _jb - .5: sys.exit("EP25 build stopped: a music bed starts inside the journey")
-    while _t < _end - 2: SEGSFX.append((f"{_nm}@{_db}", _t)); _t += 9.0
+    _tu = [x for x in segs if x["scene"] in ("turn",)]   # EP25: the turn has no music: a bed that would run into it ends before it
+    _lim = _tu[0]["t0"] + .2 if _tu and _a[0]["t0"] < _tu[0]["t0"] < _end else None
+    if _lim is None:
+        while _t < _end - 2: SEGSFX.append((f"{_nm}@{_db}", _t)); _t += 9.0
+    else:   # every 10.5 s chunk ends by the turn; the last one is moved earlier so the bed runs right up to it
+        while _t + 10.5 <= _lim: SEGSFX.append((f"{_nm}@{_db}", _t)); _t += 9.0
+        if _lim - 10.5 > _t - 9.0 + 1.0: SEGSFX.append((f"{_nm}@{_db}", _lim - 10.5))
 END = round(t + OUTRO, 3)
 inputs = []
 for kd, v in parts:
@@ -93,26 +108,47 @@ fc = "".join(f"[{i}:a]" for i in range(len(parts))) + f"concat=n={len(parts)}:v=
 subprocess.run(["ffmpeg", "-loglevel", "error", "-y"] + inputs + ["-filter_complex", fc, "-map", "[out]", OUT + "_voice.wav"], check=True)
 
 # captions say acronyms and numbers the way pupils read them ("P S I" -> "PSI", "two point five" -> "2.5")
-MERGE = [("nineteen sixty-five", "1965"), ("nineteen ninety-one", "1991"), ("nineteen ninety-two", "1992"), ("twenty thirteen", "2013"), ("twenty twenty-eight", "2028"), ("twenty thirty-five", "2035"), ("twenty twenty-six", "2026"), ("twenty twenty-three", "2023"), ("two point five", "2.5"), ("my E N V", "myENV"),
-         ("P S I", "PSI"), ("P M", "PM"), ("N ninety-five", "N95"), ("ten-cent", "10-cent"), ("ten cents", "10 cents"), ("new water", "NEWater"), ("seven hundred and ninety thousand", "790,000"), ("one hundred and ninety-two", "192"), ("nineteen eighty-five", "1985"), ("B C G", "BCG"), ("T B", "TB"), ("nineteen ninety-nine", "1999"), ("nineteen ninety-eight", "1998"), ("H D B", "HDB"), ("six thousand", "6,000"), ("twenty-eight", "28"), ("a thousand", "1,000"), ("one hundred and seventy-six", "176"), ("twelve hundred", "1,200"), ("twenty ten", "2010"), ("twenty twenty-one", "2021"), ("eight inches", "8 inches (20 cm)"), ("thirty-seven degrees", "37 °C"), ("forty degrees", "40 °C"), ("fifty-five degrees", "55 °C"), ("thirty-eight million", "38 million"), ("twenty-three", "23"), ("twenty sixteen", "2016"), ("twenty twenty-five", "2025"), ("ten weeks", "10 weeks"), ("four weeks", "4 weeks"), ("ninety-five thousand", "95,000"), ("ninety percent", "90%"), ("nineteen sixties", "1960s"), ("nineteen seventies", "1970s"), ("twenty twenty-seven", "2027"), ("fifty years", "50 years"), ("five years", "5 years"), ("early eighties", "early 1980s"), ("fifteen million degrees Celsius", "15 million °C"), ("a hundred and fifty million kilometres", "150 million km"), ("eight minutes and twenty seconds", "8 minutes 20 seconds"), ("six million kilometres", "6 million km"), ("one point five million kilometres", "1.5 million km"), ("forty-five football fields", "45 football fields"), ("sixteen thousand", "16,000"), ("twenty twenty-four", "2024"), ("eight minutes", "8 minutes"), ("eleven to three", "11 am to 3 pm"), ("half an hour", "half an hour")]   # EP25   # EP24   # EP17 + EP19 + EP20
+MERGE = [("a hundred and fifty million degrees", "150 million °C"), ("a hundred and fifty million kilometres", "150 million km"), ("fifteen million degrees Celsius", "15 million °C"), ("eight minutes and twenty seconds", "8 minutes 20 seconds"), ("One hundred and ninety-two", "192"), ("one hundred and ninety-two", "192"), ("twenty twenty-two", "2022"), ("A thousand years", "1,000 years"), ("Ten thousand", "10,000"), ("A hundred thousand", "100,000"), ("ten times", "10 times"), ("L one", "L1"), ("ninety-five thousand", "95,000"), ("ninety percent", "90%"), ("nineteen sixties", "1960s"), ("nineteen seventies", "1970s"), ("twenty twenty-seven", "2027"), ("fifty years", "50 years"), ("five years", "5 years"), ("early eighties", "early 1980s"), ("six million kilometres", "6 million km"), ("one point five million kilometres", "1.5 million km"), ("forty-five football fields", "45 football fields"), ("sixteen thousand", "16,000"), ("twenty twenty-four", "2024"), ("eight minutes", "8 minutes"), ("eleven to three", "11 am to 3 pm"), ("half an hour", "half an hour"), ("minus ten degrees", "−10 °C"), ("six degrees", "6 °C"), ("eight degrees", "8 °C"), ("Three degrees", "3 °C"), ("fifty grams", "50 g"), ("seven hundred and eighty", "780"), ("ninety-two", "92"), ("nineteen sixty-five", "1965"), ("nineteen ninety-one", "1991"), ("nineteen ninety-two", "1992"), ("twenty thirteen", "2013"), ("twenty twenty-eight", "2028"), ("twenty thirty-five", "2035"), ("twenty twenty-six", "2026"), ("twenty twenty-three", "2023"), ("two point five", "2.5"), ("my E N V", "myENV"),
+         ("P S I", "PSI"), ("P M", "PM"), ("N ninety-five", "N95"), ("ten-cent", "10-cent"), ("ten cents", "10 cents"), ("new water", "NEWater"), ("seven hundred and ninety thousand", "790,000"), ("one hundred and ninety-two", "192"), ("nineteen eighty-five", "1985"), ("B C G", "BCG"), ("T B", "TB"), ("nineteen ninety-nine", "1999"), ("nineteen ninety-eight", "1998"), ("H D B", "HDB"), ("six thousand", "6,000"), ("twenty-eight", "28"), ("a thousand", "1,000"), ("one hundred and seventy-six", "176"), ("twelve hundred", "1,200"), ("twenty ten", "2010"), ("twenty twenty-one", "2021"), ("eight inches", "8 inches (20 cm)"), ("thirty-seven degrees", "37 °C"), ("forty degrees", "40 °C"), ("fifty-five degrees", "55 °C"), ("thirty-eight million", "38 million"), ("twenty-three", "23"), ("twenty sixteen", "2016"), ("twenty twenty-five", "2025"), ("ten weeks", "10 weeks"), ("four weeks", "4 weeks"), ("four degrees Celsius", "4 °C"), ("four degrees", "4 °C"), ("zero degrees Celsius", "0 °C"), ("zero degrees", "0 °C"), ("nineteen degrees", "19 °C"), ("twenty twenty-six", "2026"), ("forty days", "40 days"), ("ten thousand", "10,000"), ("eleven thousand", "11,000"), ("one hundred percent", "100%"), ("one hundred", "100")]   # EP17 + EP19 + EP20 + EP25
 def capwords(ws):
     out, i = [], 0
     while i < len(ws):
         for src, dst in MERGE:
             n = len(src.split()); seq = ws[i:i + n]
-            if len(seq) == n and " ".join(re.sub(r"[.,?!]+$", "", w["t"]) for w in seq).lower() == src.lower():
-                tail = re.search(r"[.,?!]*$", seq[-1]["t"]).group(0)
+            if len(seq) == n and " ".join(re.sub(r"[.,?!:;]+$", "", w["t"]) for w in seq).lower() == src.lower():
+                tail = re.search(r"[.,?!:;]*$", seq[-1]["t"]).group(0)
                 out.append({"t": dst + tail, "a": seq[0]["a"], "b": seq[-1]["b"]}); i += n; break
         else: out.append(ws[i]); i += 1
     return out
-chunks = []
-for s in segs:
+chunks = []; owner = []
+for si, s in enumerate(segs):
     if s["scene"] == "nyk": continue                      # the big title says it
     cur = []
     for w in capwords(s["words"]):
         cur.append(w)
-        if w["t"][-1] in ".,?!" or len(cur) >= 5: chunks.append(cur); cur = []
-    if cur: chunks.append(cur)
+        if w["t"][-1] in ".,?!" or len(cur) >= 5: chunks.append(cur); owner.append(si); cur = []
+    if cur: chunks.append(cur); owner.append(si)
+# no caption flashes: a chunk on screen for under 0.55 s joins a neighbour in the same line (at most 7 words, and short
+# enough for the pill to keep 40 px clear of the frame edges: 33 letters in a Short, 46 in the episode)
+LIM = 33 if "short" in os.path.basename(OUT) else 46
+_len = lambda c: sum(len(w["t"]) + 1 for w in c)
+for i in range(len(chunks) - 1, -1, -1):           # split a chunk that is too wide for the frame
+    c = chunks[i]
+    if _len(c) > LIM and len(c) > 1:
+        k = min(range(1, len(c)), key=lambda k: abs(_len(c[:k]) - _len(c[k:]))); chunks[i:i + 1] = [c[:k], c[k:]]; owner[i:i + 1] = [owner[i]] * 2
+def _dur(i):
+    nxt = chunks[i + 1][0]["a"] if i + 1 < len(chunks) else 1e9
+    return min(nxt, chunks[i][-1]["b"] + .7) - chunks[i][0]["a"]
+_stuck = set()
+while True:
+    short = [i for i in range(len(chunks)) if _dur(i) < .55 and id(chunks[i][0]) not in _stuck]
+    if not short: break
+    i = min(short, key=_dur); c = chunks[i]
+    prv = i > 0 and owner[i - 1] == owner[i] and len(chunks[i - 1]) + len(c) <= 7 and _len(chunks[i - 1] + c) <= LIM
+    nxt = i + 1 < len(chunks) and owner[i + 1] == owner[i] and len(chunks[i + 1]) + len(c) <= 7 and _len(chunks[i + 1] + c) <= LIM
+    if prv and (chunks[i - 1][-1]["t"][-1] not in ".?!" or not nxt): chunks[i - 1] += c; del chunks[i]; del owner[i]
+    elif nxt: chunks[i + 1] = c + chunks[i + 1]; del chunks[i]; del owner[i]
+    else: _stuck.add(id(c[0]))
 caps = []
 for i, c in enumerate(chunks):
     nxt = chunks[i + 1][0]["a"] - .06 if i + 1 < len(chunks) else c[-1]["b"] + .6

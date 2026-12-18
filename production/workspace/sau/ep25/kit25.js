@@ -10,20 +10,53 @@ const sG = (p, a) => el("g", a || {}, p);
 /* a soft warm glow (radial gradient); set its opacity */
 function sGlow(p, r = 400, col = SUN1, a = .85) { return el("circle", {r, fill: xGrad([[0, col, a], [.45, col, a * .4], [1, col, 0]], "radialGradient", {cx: .5, cy: .5, r: .5})}, p); }
 
-/* the Sun as seen from far away: a golden disc with a grainy surface and a soft halo (no flames, no rays), radius R, centre (0, 0) */
-function sSun(p, R = 300, o = {}) { const g = sG(p);
-  if (o.halo !== false) { g.cor = sG(g); for (let i = 0; i < 16; i++) { const a = i * 22.5 + (i % 3) * 5, L = R * (1.25 + .22 * ((i * 7) % 5) / 4), w = R * (.22 + .06 * (i % 3));   // turning corona rays
-    el("path", {d: `M${-w} 0 Q${-w * .5} ${-L * .6} 0 ${-L} Q${w * .5} ${-L * .6} ${w} 0 Z`, fill: "#fff1b8", opacity: .1 + .05 * (i % 3), transform: `rotate(${a})`}, g.cor); } }
-  if (o.halo !== false) g.halo = el("circle", {r: R * 1.55, fill: xGrad([[0, "#ffe066", .7], [.62, "#ffd166", .28], [1, "#ffd166", 0]], "radialGradient", {cx: .5, cy: .5, r: .5})}, g);
+/* the Sun as seen from far away, v2 (18 Dec 2026: "the Sun animates at all times"): a golden disc that is never still. Radius R, centre
+   (0, 0). Layers, back to front: a soft outer glow that breathes; corona streamers that each sway and stretch on their own; the disc
+   (brighter in the middle, darker at the edge, as the real Sun looks); granules that brighten and fade one by one (the bubbling
+   surface); two or three sunspots carried round as the Sun turns; a soft flare that brightens and fades now and then; loops of glowing
+   gas (prominences) that rise, arch over and sink back at the edge; a shimmering rim. No flames, no smoke: it glows, it does not burn.
+   o.halo === false: no glow, no corona (a close-up of the surface). g.anim(t) runs by itself (KF) while its scene is shown. */
+function sSun(p, R = 300, o = {}) { const g = sG(p), D = Math.PI / 180; let sd = o.sd || 25; const rn = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+  const halo = o.halo !== false, big = R > 500;
+  if (halo) { g.halo = el("circle", {r: R * 2.3, fill: xGrad([[0, "#fff3b0", .0], [.42, "#fff3b0", .55], [.55, "#ffd166", .32], [.78, "#ff9f1c", .1], [1, "#ff9f1c", 0]], "radialGradient", {cx: .5, cy: .5, r: .5})}, g);
+    g.cor = sG(g); g.st = []; const n = 18; for (let i = 0; i < n; i++) { const a = i * 360 / n + rn() * 12, L = R * (1.32 + rn() * .5), w = R * (.17 + rn() * .13), e = sG(g.cor);
+      el("path", {d: `M${-w} 0 Q${-w * .5} ${-L * .55} 0 ${-L} Q${w * .5} ${-L * .55} ${w} 0 Z`, fill: xGrad([[0, "#fff8d6", 0], [.35, "#fff1b8", .0], [.62, "#ffe9a0", .34], [1, "#ffe9a0", .55]]), opacity: .55 + rn() * .35}, e);
+      g.st.push({e, a, w: .5 + rn() * .9, ph: rn() * 6, s: .1 + rn() * .12}); } }
   const id = "s25c" + (++xUid), cp = el("clipPath", {id}, xDefs()); el("circle", {r: R}, cp);
-  const C = el("g", {"clip-path": `url(#${id})`}, g); el("circle", {r: R, fill: xGrad([[0, SUN0], [.55, SUN1], [.88, SUN2], [1, SUN3]], "radialGradient", {cx: .5, cy: .5, r: .5})}, C);
-  seed = o.sd || 25; const n = Math.round(R * R / 900); g.gran = sG(C);
-  for (let i = 0; i < n; i++) { const a = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * R, s = R * (.035 + .03 * rnd());
-    el("circle", {cx: Math.cos(a) * r, cy: Math.sin(a) * r, r: s, fill: rnd() < .5 ? "#fff8d6" : "#f4a300", opacity: .35}, g.gran); }
-  g.rim = el("circle", {r: R, fill: "none", stroke: "#e36414", "stroke-width": Math.max(4, R * .025), opacity: .9}, g);
-  g.anim = t => { if (g.cor) tf(g.cor, `rotate(${(t * 4) % 360}) scale(${1 + .04 * Math.sin(t * 1.7)})`); if (g.halo) tf(g.halo, `scale(${1 + .05 * Math.sin(t * 2.2)})`);   // never a still Sun
-    tf(g.gran, `rotate(${(t * (R > 600 ? .8 : 3)) % 360})`); op(g.gran, .8 + .2 * Math.sin(t * 2.6)); op(g.rim, .75 + .2 * Math.sin(t * 2.2)); };
-  g.anim(0); if (typeof KF !== "undefined") KF.add(g, g.anim); return g; }
+  g.prom = []; const np = o.prom === undefined ? (R >= 80 ? (big ? 2 : 3) : 0) : o.prom;      // loops of glowing gas at the edge (behind the disc's rim)
+  for (let i = 0; i < np; i++) { const a = (o.promA ? o.promA[i] : 20 + i * 127 + rn() * 40), q = {a, w: (big ? 2.2 : 7) + rn() * (big ? 1.5 : 4), ph: rn() * 6, per: 7 + rn() * 4};
+    q.g1 = el("path", {fill: "none", stroke: "#ff6b1a", "stroke-width": Math.max(5, R * (big ? .012 : .05)), "stroke-linecap": "round", opacity: .5}, g);
+    q.g2 = el("path", {fill: "none", stroke: "#ffb347", "stroke-width": Math.max(3, R * (big ? .006 : .026)), "stroke-linecap": "round", opacity: .95}, g);
+    q.dots = [0, 1, 2, 3].map(() => el("circle", {r: Math.max(3, R * (big ? .005 : .02)), fill: "#fff3b0"}, g)); g.prom.push(q); }
+  el("circle", {r: R, fill: xGrad([[0, "#fffbe0"], [.45, "#ffe46b"], [.8, "#ffbe2e"], [.94, "#fb9a1f"], [1, "#f3722c"]], "radialGradient", {cx: .5, cy: .5, r: .5})}, g);
+  const C = el("g", {"clip-path": `url(#${id})`}, g); g.turn = sG(C); g.gr = [];
+  const n = R < 30 ? 0 : Math.round(clamp(R * R / 520, 36, big ? 300 : 230)), gB = xGrad([[0, "#fffbe6", .95], [.6, "#fff3b0", .5], [1, "#fff3b0", 0]], "radialGradient", {cx: .5, cy: .5, r: .5}), gD = xGrad([[0, "#d9691a", .75], [.6, "#e07b16", .4], [1, "#e07b16", 0]], "radialGradient", {cx: .5, cy: .5, r: .5});
+  for (let i = 0; i < n; i++) { const a = i * 2.39996 + rn() * .5, d = Math.sqrt((i + .5) / n) * R * .99, r = R * 1.05 / Math.sqrt(n) * (.75 + rn() * .6), bright = rn() < .6;
+    const e = el("circle", {cx: (Math.cos(a) * d).toFixed(1), cy: (Math.sin(a) * d).toFixed(1), r: r.toFixed(1), fill: bright ? gB : gD}, g.turn); g.gr.push({e, w: .9 + rn() * 2.2, ph: rn() * 6.28, b: bright ? .75 : .6}); }
+  g.spots = []; const ns = o.spots === undefined ? (R >= 100 ? 3 : 0) : o.spots;
+  for (let i = 0; i < ns; i++) { const q = sG(C); el("ellipse", {rx: R * .06, ry: R * .048, fill: "#b5541b", opacity: .7}, q); el("ellipse", {rx: R * .03, ry: R * .024, fill: "#5a2410", opacity: .9}, q); g.spots.push({e: q, lo: -60 + i * 55 + rn() * 20, la: (rn() - .5) * 46}); }
+  g.fl = [0, 1].map(i => ({e: el("circle", {r: R * .16, fill: xGrad([[0, "#ffffff", .95], [.4, "#fffbe0", .55], [1, "#fffbe0", 0]], "radialGradient", {cx: .5, cy: .5, r: .5}), opacity: 0}, C), per: 5.3 + i * 2.6, sd: 11 + i * 7}));
+  el("circle", {r: R, fill: xGrad([[0, "#ff8c1a", 0], [.72, "#ff8c1a", 0], [.93, "#e85d04", .3], [1, "#c2410c", .5]], "radialGradient", {cx: .5, cy: .5, r: .5})}, C);
+  g.rim = el("circle", {r: R, fill: "none", stroke: "#e36414", "stroke-width": Math.max(3, R * .02), opacity: .9}, g);
+  g.rim2 = el("circle", {r: R * 1.012, fill: "none", stroke: "#fff3b0", "stroke-width": Math.max(2, R * .012), "stroke-dasharray": `${(R * .09).toFixed(1)} ${(R * .07).toFixed(1)}`, opacity: .55}, g);
+  const P = (an, r) => `${(Math.cos(an) * r).toFixed(1)} ${(Math.sin(an) * r).toFixed(1)}`, hsh = (k, s) => { const x = Math.sin(k * 127.1 + s * 311.7) * 43758.5453; return x - Math.floor(x); };
+  g.anim = t => {
+    if (halo) { tf(g.halo, `scale(${(1 + .045 * Math.sin(t * 1.9) + .02 * Math.sin(t * 3.3)).toFixed(4)})`);
+      g.st.forEach(q => tf(q.e, `rotate(${(q.a + t * 1.6 + 5 * Math.sin(t * q.w + q.ph)).toFixed(2)}) scale(${(1 + .06 * Math.sin(t * q.w * 1.3 + q.ph)).toFixed(3)} ${(1 + q.s * Math.sin(t * q.w * .8 + q.ph * 2)).toFixed(3)})`)); }
+    tf(g.turn, `rotate(${((t * (big ? .5 : 1.6)) % 360).toFixed(2)})`);
+    for (let i = 0; i < g.gr.length; i++) { const c = g.gr[i]; c.e.setAttribute("opacity", (c.b * (.5 + .5 * Math.sin(t * c.w + c.ph))).toFixed(2)); }
+    g.spots.forEach(s => { const lo = (s.lo + t * 1.4) * D, la = s.la * D, x = R * Math.cos(la) * Math.sin(lo), y = -R * Math.sin(la) * .9, c = Math.cos(lo) * Math.cos(la);
+      if (c <= .05) { op(s.e, 0); return; } op(s.e, ramp(c, .05, .3)); tf(s.e, `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(Math.atan2(y, x) / D).toFixed(1)}) scale(${c.toFixed(3)} 1)`); });
+    g.fl.forEach(f => { const k = Math.floor(t / f.per), u = (t / f.per - k) * f.per, a = hsh(k, f.sd) * 6.28, d = Math.sqrt(hsh(k, f.sd + 1)) * R * .75;
+      tf(f.e, `translate(${(Math.cos(a) * d).toFixed(1)} ${(Math.sin(a) * d).toFixed(1)}) scale(${(.6 + .7 * ramp(u, 0, 1.6)).toFixed(3)})`); op(f.e, .75 * ramp(u, 0, .5) * (1 - ramp(u, .9, 2.4))); });
+    g.prom.forEach(q => { const u = ((t + q.ph * 3) % q.per) / q.per, life = Math.sin(Math.PI * u) ** .7, h = R * (big ? .035 : .2) * (.25 + .75 * life) * (1 + .12 * Math.sin(t * 1.7 + q.ph));
+      const a0 = (q.a - q.w) * D, a1 = (q.a + q.w) * D, d = `M${P(a0, R * .985)} C${P(a0 - .02, R + h * 1.45)} ${P(a1 + .02, R + h * 1.45)} ${P(a1, R * .985)}`;
+      set(q.g1, "d", d); set(q.g2, "d", d); op(q.g1, .5 * life); op(q.g2, .95 * life);
+      q.dots.forEach((e, i) => { const v = (t * .22 + i / 4 + q.ph) % 1, w = 1 - v, x0 = Math.cos(a0) * R * .985, y0 = Math.sin(a0) * R * .985, x1 = Math.cos(a0 - .02) * (R + h * 1.45), y1 = Math.sin(a0 - .02) * (R + h * 1.45), x2 = Math.cos(a1 + .02) * (R + h * 1.45), y2 = Math.sin(a1 + .02) * (R + h * 1.45), x3 = Math.cos(a1) * R * .985, y3 = Math.sin(a1) * R * .985;
+        const x = w * w * w * x0 + 3 * w * w * v * x1 + 3 * w * v * v * x2 + v * v * v * x3, y = w * w * w * y0 + 3 * w * w * v * y1 + 3 * w * v * v * y2 + v * v * v * y3;
+        tf(e, `translate(${x.toFixed(1)} ${y.toFixed(1)})`); op(e, life * Math.sin(Math.PI * v)); }); });
+    op(g.rim, .75 + .2 * Math.sin(t * 2.2)); set(g.rim2, "stroke-dashoffset", (t * R * .05).toFixed(1)); op(g.rim2, .35 + .25 * Math.sin(t * 3.1)); };
+  g.gran = g.turn; g.anim(0); if (typeof KF !== "undefined") KF.add(g, g.anim); return g; }
 
 /* the Sun cut open (a wedge from the middle towards the upper right), radius R: the bubbling layer (0.7R..R: rising and sinking bubbles),
    the calm middle layer (0.2R..0.7R), the white-gold core (0..0.2R). g.lab(k) shows the four labels; g.cells for the bubbles. */
@@ -69,8 +102,12 @@ function sLight(p, r = 40, o = {}) { const g = sG(p); g.glow = sGlow(g, r * 3.2,
 function sStars(p, n = 90, sd = 7) { const g = sG(p); seed = sd; for (let i = 0; i < n; i++) el("circle", {cx: -400 + rnd() * 2600, cy: -300 + rnd() * 1600, r: 1.5 + rnd() * 3.5, fill: "#fff", opacity: .4 + .5 * rnd()}, g); return g; }
 
 /* a sky disc for the Singapore sky (small, high, soft): the Sun drawn as a friendly golden disc; nobody ever looks at it */
-function sSkySun(p, r = 90) { const g = sG(p); el("circle", {r: r * 2.4, fill: xGrad([[0, "#fff3b0", .9], [.5, "#ffe066", .35], [1, "#ffe066", 0]], "radialGradient", {cx: .5, cy: .5, r: .5})}, g);
-  el("circle", {r, fill: xGrad([[0, "#fffbe0"], [1, "#ffd60a"]], "radialGradient", {cx: .5, cy: .5, r: .5}), stroke: "#f4a300", "stroke-width": 5}, g); return g; }
+function sSkySun(p, r = 90) { const g = sG(p); const gl = el("circle", {r: r * 2.4, fill: xGrad([[0, "#fff3b0", .9], [.5, "#ffe066", .35], [1, "#ffe066", 0]], "radialGradient", {cx: .5, cy: .5, r: .5})}, g);
+  const ry = sG(g); for (let i = 0; i < 12; i++) el("path", {d: `M${-r * .13} ${-r * 1.18} L0 ${-r * (1.5 + .22 * (i % 2))} L${r * .13} ${-r * 1.18} Z`, fill: "#fff3b0", opacity: .7, transform: `rotate(${i * 30})`}, ry);
+  const d = el("circle", {r, fill: xGrad([[0, "#fffbe0"], [1, "#ffd60a"]], "radialGradient", {cx: .5, cy: .5, r: .5}), stroke: "#f4a300", "stroke-width": 5}, g);
+  const sh = el("circle", {r: r * .55, cx: -r * .2, cy: -r * .2, fill: "#fff", opacity: .25}, g);
+  g.anim = t => { tf(gl, `scale(${(1 + .08 * Math.sin(t * 1.9) + .03 * Math.sin(t * 3.7)).toFixed(4)})`); tf(ry, `rotate(${((t * 9) % 360).toFixed(2)}) scale(${(1 + .07 * Math.sin(t * 2.6)).toFixed(4)})`); op(sh, .18 + .14 * Math.sin(t * 2.3)); };   // 18 Dec: the Sun is never still
+  g.anim(0); if (typeof KF !== "undefined") KF.add(g, g.anim); return g; }
 
 /* an HDB slab block (front view), w wide, h tall, its base at (0, 0): corridors, windows, a void deck (pillars) at the bottom; g.win for lights */
 function sHDB(p, w = 520, h = 760, o = {}) { const g = sG(p); g.win = [];
@@ -182,7 +219,7 @@ function sCalendar(p) { const g = sG(p); el("rect", xA({x: -170, y: -200, width:
 
 // where each scene sits in a Short (1080 x 1920): the scene point (cx, cy) goes to the box centre at scale k (as EP24's kit24.js)
 Object.assign(xFIT, {povDive: [810, 470, .95], povCore: [810, 470, .95], povFuse: [810, 480, .95], povSpace: [810, 470, .8], eyes: [810, 560, .85],
-  worldUS: [600, 480, .88], watchS: [810, 560, .9], subx: [810, 330, .74]});
+  worldUS: [600, 480, .88], watchS: [810, 560, .9], subx: [810, 330, .74], mwFuse: [810, 440, .85], mwMass: [810, 440, .85]});
 
 /* the Aedes mosquito drawn as in EP26 (ep26/kit26.js q9Moz, copied: the episodes are built separately). sMosq keeps its old call
    (p, s) and its .wings (here the flight blur), so the think scene shows the same black-and-white striped Aedes as the next episode. */

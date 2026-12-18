@@ -1,17 +1,17 @@
 {
- "episode": "SAU EP25 short1",
- "title": "Why does the Sun shine?! Not fire!",
+ "episode": "SAU EP26 short1",
+ "title": "Why does the Sun shine?",
  "tag": "🌏 TheOneApp, Explored",
  "outro": 1.6,
  "kws": [
   [
-   "j1s",
-   "hydrogen",
-   "HYDROGEN",
-   "#e63946"
+   "s2e",
+   "fusion",
+   "FUSION",
+   "#e85d04"
   ],
   [
-   "j3",
+   "s2g",
    "helium",
    "HELIUM",
    "#3a86ff"
@@ -25,13 +25,13 @@
   {
    "id": "q1",
    "scene": "qcard",
-   "text": "The Sun isn't burning like a fire. So why does it shine?",
+   "text": "Why does the Sun shine? Let's shrink into its core and see!",
    "new": true
   },
   {
    "id": "j0",
    "scene": "povDive",
-   "silent": 1.5,
+   "silent": 1.6,
    "sfx": [
     [
      "sun_whoosh@-6",
@@ -48,113 +48,69 @@
    ]
   },
   {
-   "id": "j1s",
-   "scene": "povCore",
+   "id": "j2",
+   "scene": "mwFuse",
+   "silent": 2.8
+  },
+  {
+   "id": "s2a",
+   "scene": "mwFuse",
    "soft": true,
-   "text": "You're one tiny hydrogen atom, deep in the core of the Sun, our star.",
-   "sfx": [
-    [
-     "deep@-10",
-     0.0
-    ],
-    [
-     "pop",
-     "hydrogen"
-    ],
-    [
-     "sparkle@-6",
-     "star"
-    ]
-   ],
+   "text": "We're in the Sun's core, in slow motion. What happened to those two hydrogen nuclei?",
    "new_cut": true
   },
   {
-   "id": "j3",
-   "scene": "povFuse",
-   "soft": true,
-   "text": "Atoms crash together so hard that they join. In a few steps, four hydrogen atoms become one new atom: helium. That's fusion: our extra idea!",
-   "sfx": [
-    [
-     "deep@-12",
-     0.0
-    ],
-    [
-     "pass_by",
-     "crash"
-    ],
-    [
-     "thud@-6",
-     "join"
-    ],
-    [
-     "pop",
-     "four"
-    ],
-    [
-     "thud@-8",
-     "become"
-    ],
-    [
-     "chime@-4",
-     "helium"
-    ],
-    [
-     "sparkle",
-     "extra"
-    ]
-   ]
+   "id": "s2b",
+   "scene": "mwFuse",
+   "who": "basil",
+   "text": "They crashed so hard that they stuck together!",
+   "new_cut": true
   },
   {
-   "id": "j5",
-   "scene": "povFuse",
+   "id": "s2e",
+   "scene": "mwFuse",
    "soft": true,
-   "text": "The helium is a tiny bit lighter than the hydrogen that made it. That tiny bit of mass becomes a lot of energy!",
-   "sfx": [
-    [
-     "ep09_tick",
-     "lighter"
-    ],
-    [
-     "ep09_tick",
-     "hydrogen"
-    ],
-    [
-     "sparkle",
-     "mass"
-    ],
-    [
-     "power_up@-8",
-     "energy"
-    ]
-   ]
+   "text": "Joining is called fusion. Count: how many hydrogen go in?",
+   "new_cut": true
   },
   {
-   "id": "j10s",
-   "scene": "povSpace",
+   "id": "j2f",
+   "scene": "mwFuse",
+   "silent": 2.2
+  },
+  {
+   "id": "s2g",
+   "scene": "mwFuse",
+   "who": "pip",
+   "text": "Four go in. One helium comes out!",
+   "new_cut": true
+  },
+  {
+   "id": "s3a",
+   "scene": "mwMass",
    "soft": true,
-   "text": "At last, you burst out as sunlight. You reach Earth in about eight minutes and twenty seconds!",
-   "sfx": [
-    [
-     "sun_whoosh@-6",
-     "sunlight"
-    ],
-    [
-     "ep09_tick",
-     "reach"
-    ],
-    [
-     "ep09_tick",
-     "earth"
-    ],
-    [
-     "ep09_tick",
-     "eight"
-    ],
-    [
-     "ding",
-     "twenty"
-    ]
-   ],
+   "text": "Now weigh them. Which is heavier?",
+   "new_cut": true
+  },
+  {
+   "id": "s3c",
+   "scene": "mwMass",
+   "who": "pip",
+   "text": "The helium is a tiny bit lighter. Some mass is missing!",
+   "new_cut": true
+  },
+  {
+   "id": "s3d",
+   "scene": "mwMass",
+   "soft": true,
+   "text": "So where did it go?",
+   "new_cut": true
+  },
+  {
+   "id": "s3e",
+   "scene": "mwMass",
+   "who": "momo",
+   "text": "It turned into energy! That's why the Sun shines!",
    "new_cut": true
   },
   {

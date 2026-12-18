@@ -1,5 +1,5 @@
 {
- "len": "4:56",
+ "len": "7:57",
  "moments": [
   {
    "at": "0:00",
@@ -7,62 +7,70 @@
   },
   {
    "at": "0:18",
-   "what": "Atoms join inside the Sun"
+   "what": "Split or join? Last time's question"
   },
   {
-   "at": "0:53",
-   "what": "Become a hydrogen atom"
+   "at": "1:08",
+   "what": "Shrink into the Sun's core"
   },
   {
-   "at": "0:56",
+   "at": "1:11",
    "what": "The Sun's core: about 15 million °C"
   },
   {
-   "at": "1:09",
-   "what": "Four hydrogen atoms become one helium atom"
+   "at": "1:34",
+   "what": "Four hydrogen join into one helium"
   },
   {
-   "at": "1:32",
+   "at": "2:09",
+   "what": "A tiny bit of mass becomes energy"
+  },
+  {
+   "at": "2:37",
    "what": "Bouncing for many thousands of years"
   },
   {
-   "at": "1:48",
+   "at": "2:57",
+   "what": "The Sun's bubbling surface"
+  },
+  {
+   "at": "3:13",
    "what": "8 minutes 20 seconds to Earth"
   },
   {
-   "at": "2:00",
+   "at": "3:32",
    "what": "Sunlight lands in Singapore"
   },
   {
-   "at": "2:15",
-   "what": "Never look straight at the Sun"
+   "at": "3:49",
+   "what": "Keep your eyes safe from the Sun"
   },
   {
-   "at": "2:26",
-   "what": "Scientists use special filters"
-  },
-  {
-   "at": "2:39",
+   "at": "4:19",
    "what": "NASA's Parker Solar Probe"
   },
   {
-   "at": "2:52",
+   "at": "4:34",
    "what": "India's Aditya-L1 watches the Sun"
   },
   {
-   "at": "3:12",
-   "what": "Floating solar panels at Tengeh"
+   "at": "4:53",
+   "what": "Fission splits, fusion joins"
   },
   {
-   "at": "3:27",
+   "at": "5:13",
+   "what": "Fusion on Earth: ITER and NIF"
+  },
+  {
+   "at": "6:13",
    "what": "How old is your sunshine?"
   },
   {
-   "at": "3:40",
+   "at": "6:28",
    "what": "The textbook link"
   },
   {
-   "at": "3:58",
+   "at": "6:49",
    "what": "Try this: dark cloth, white cloth"
   }
  ]

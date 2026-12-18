@@ -1,39 +1,38 @@
 {
- "episode": "SAU EP25",
- "title": "Why does the Sun shine? Become an atom inside the Sun!",
- "tag": "🌏 TheOneApp, Explored · EP 25 · The Sun",
+ "episode": "SAU EP26",
+ "title": "Why does the Sun shine? Shrink into the Sun's core!",
+ "tag": "🌏 TheOneApp, Explored · EP 26 · The Sun",
  "intro": {
   "goals": [
    [
     "☀️",
-    "Become a tiny atom in the Sun",
-    "atom"
+    "Shrink into the Sun's core",
+    "core"
    ],
    [
     "🚀",
-    "Ride its energy to Earth",
+    "Ride its light to Earth",
     "ride"
    ],
    [
-    "🌏",
-    "Singapore, India and the USA",
-    "singapore"
+    "💡",
+    "Test Momo's idea",
+    "test"
    ]
   ]
  },
  "next": [
   "NEXT TIME",
-  "A tiny mosquito can find you,",
-  "even in the dark.",
-  "How does it know where you are?"
+  "How does a mosquito",
+  "find you?"
  ],
  "endChip": "🌏 TheOneApp, Explored · a new episode every week",
  "close": {
   "rows": [
    [
     "☀️",
-    "Atoms join: fusion",
-    "join",
+    "Hydrogen joins into helium: fusion",
+    "joins",
     0,
     "#e85d04"
    ],
@@ -55,37 +54,37 @@
  },
  "kws": [
   [
-   "answer",
+   "j1a",
+   "nucleus",
+   "NUCLEUS",
+   "#e63946"
+  ],
+  [
+   "j2e",
    "fusion",
    "FUSION",
    "#e85d04"
   ],
   [
-   "j1",
-   "hydrogen",
-   "HYDROGEN",
-   "#e63946"
-  ],
-  [
-   "j3",
+   "j3a",
    "helium",
    "HELIUM",
    "#3a86ff"
   ],
   [
-   "j12",
-   "solar",
-   "SOLAR PANEL",
-   "#0077b6"
+   "vs1",
+   "fission",
+   "FISSION",
+   "#7b2cbf"
   ],
   [
    "tb",
-   "primary",
+   "primary#2",
    "PRIMARY SOURCE OF ENERGY",
    "#f4a261"
   ],
   [
-   "tb",
+   "tbM",
    "photosynthesis",
    "PHOTOSYNTHESIS",
    "#2d6a4f"
@@ -95,13 +94,19 @@
   [
    "pad_wonder",
    "us1",
-   "sg1",
+   "in3",
+   -15
+  ],
+  [
+   "pad_wonder",
+   "lab4",
+   "lab9",
    -16
   ],
   [
    "pad_wonder",
    "tb",
-   "tb",
+   "tbP",
    -14
   ]
  ],
@@ -109,7 +114,7 @@
   {
    "id": "c0",
    "scene": "coldOpen",
-   "silent": 4.0,
+   "silent": 3.4,
    "sfx": [
     [
      "ep08_birds@-10",
@@ -121,22 +126,22 @@
     ],
     [
      "footsteps@-6",
-     0.5
+     0.4
     ],
     [
      "whoosh@-10",
-     2.6
+     2.2
     ],
     [
      "pop",
-     3.1
+     2.7
     ]
    ]
   },
   {
    "id": "hook",
    "scene": "coldOpen",
-   "text": "Step into the sunshine in Singapore: warm! That light and heat came all the way from the Sun. So why does the Sun shine? And how does its energy reach you?",
+   "text": "Step into the sunshine in Singapore: warm! You can feel the Sun's light and heat on your skin. So why does the Sun shine? And how does its energy reach you?",
    "sfx": [
     [
      "sun_whoosh@-8",
@@ -164,7 +169,7 @@
    "id": "basil1",
    "scene": "coldOpen",
    "who": "basil",
-   "text": "The Sun's a giant fire, like a barbecue pit!",
+   "text": "Easy! The Sun's a giant fire, like a barbecue pit!",
    "sfx": [
     [
      "crackle@-14",
@@ -173,40 +178,108 @@
    ]
   },
   {
-   "id": "answer",
-   "scene": "answer",
-   "text": "Not quite, Basil! The Sun isn't burning like a fire. Last time, I asked: what happens to the atoms inside the Sun? They join together! That's called nuclear fusion. In last time's power station, atoms split. In the Sun, they join.",
+   "id": "last",
+   "scene": "lastQ",
+   "text": "Hold that thought, Basil! First, last time's question. A nuclear power station splits atoms. The Sun gets energy from atoms in a different way. What happens to the atoms inside the Sun?",
    "sfx": [
     [
-     "ep03_stamp@-4",
-     "quite"
-    ],
-    [
-     "ding",
-     "asked"
-    ],
-    [
      "sparkle",
-     "join"
+     "question"
     ],
     [
-     "reveal@-4",
-     "fusion"
+     "hum@-14",
+     "station"
     ],
     [
      "pop",
-     "split"
+     "splits"
     ],
     [
-     "sparkle",
-     "join#2"
+     "sun_whoosh@-8",
+     "sun"
+    ],
+    [
+     "ping",
+     "what"
+    ]
+   ]
+  },
+  {
+   "id": "pipA",
+   "scene": "lastQ",
+   "who": "pip",
+   "text": "It can't be a fire, Basil! A fire needs air. Look, the candle goes out. And there's no air in space!",
+   "sfx": [
+    [
+     "ep03_clink@-6",
+     "look"
+    ],
+    [
+     "hiss@-12",
+     "out"
+    ],
+    [
+     "space_warp@-12",
+     "space"
+    ]
+   ]
+  },
+  {
+   "id": "heartB",
+   "scene": "lastQ",
+   "text": "Here's a clue. What does the power station do to a big atom? And what's the opposite of that?",
+   "sfx": [
+    [
+     "ding",
+     "clue"
+    ],
+    [
+     "ping",
+     "atom"
+    ],
+    [
+     "ping",
+     "opposite"
+    ]
+   ]
+  },
+  {
+   "id": "basilB",
+   "scene": "lastQ",
+   "who": "basil",
+   "text": "It splits it into two smaller atoms!",
+   "sfx": [
+    [
+     "split_boom@-12",
+     "splits"
+    ],
+    [
+     "pop",
+     "two"
+    ]
+   ]
+  },
+  {
+   "id": "momoA",
+   "scene": "lastQ",
+   "who": "momo",
+   "text": "And the opposite of splitting is joining! Maybe in the Sun, small atoms join together!",
+   "hold": 0.3,
+   "sfx": [
+    [
+     "ep03_stamp@-4",
+     "joining"
+    ],
+    [
+     "chime@-6",
+     "together"
     ]
    ]
   },
   {
    "id": "welcome",
    "scene": "welcome",
-   "text": "Welcome to TheOneApp, Explored! Today, you'll become a tiny atom inside the Sun, ride its energy to Earth, and visit Singapore, India and the USA. Let's go!"
+   "text": "Welcome to TheOneApp, Explored! Today: shrink into the core of the Sun, ride its light to Earth, and test Momo's idea!"
   },
   {
    "id": "ready",
@@ -238,308 +311,207 @@
    ]
   },
   {
-   "id": "j1",
-   "scene": "povCore",
+   "id": "j1a",
+   "scene": "mwCore",
    "soft": true,
-   "text": "You're one tiny hydrogen atom, deep in the core of the Sun, our star. It's about fifteen million degrees Celsius here, and you're squeezed on every side!",
-   "sfx": [
-    [
-     "deep@-10",
-     0.0
-    ],
-    [
-     "pop",
-     "hydrogen"
-    ],
-    [
-     "sparkle@-6",
-     "star"
-    ],
-    [
-     "rumble@-10",
-     "fifteen"
-    ],
-    [
-     "squeeze@-8",
-     "squeezed"
-    ]
-   ]
+   "text": "We've shrunk! We're deep in the core of the Sun. Each of us is the tiny centre of a hydrogen atom: a nucleus. Pip, read the thermometer!"
+  },
+  {
+   "id": "j1b",
+   "scene": "mwCore",
+   "who": "pip",
+   "text": "Fifteen million degrees Celsius! No wonder we're zooming about so fast!"
+  },
+  {
+   "id": "j1c",
+   "scene": "mwCore",
+   "soft": true,
+   "text": "And how much room do we have?"
+  },
+  {
+   "id": "j1d",
+   "scene": "mwCore",
+   "who": "momo",
+   "text": "Hardly any! We're squeezed on every side.",
+   "hold": 0.3
   },
   {
    "id": "j2",
-   "scene": "povCore",
-   "silent": 1.6,
-   "sfx": [
-    [
-     "rumble@-8",
-     0.0
-    ],
-    [
-     "pass_by",
-     0.3
-    ],
-    [
-     "pass_by",
-     0.9
-    ]
-   ]
+   "scene": "mwFuse",
+   "silent": 3.2
   },
   {
-   "id": "j3",
-   "scene": "povFuse",
+   "id": "j2a",
+   "scene": "mwFuse",
    "soft": true,
-   "text": "Atoms crash together so hard that they join. In a few steps, four hydrogen atoms become one new atom: helium. That's fusion: our extra idea!",
-   "sfx": [
-    [
-     "deep@-12",
-     0.0
-    ],
-    [
-     "pass_by",
-     "crash"
-    ],
-    [
-     "thud@-6",
-     "join"
-    ],
-    [
-     "pop",
-     "four"
-    ],
-    [
-     "thud@-8",
-     "become"
-    ],
-    [
-     "chime@-4",
-     "helium"
-    ],
-    [
-     "sparkle",
-     "extra"
-    ]
-   ]
+   "text": "Slow motion! What happened to those two?"
   },
   {
-   "id": "j4",
-   "scene": "povFuse",
-   "silent": 2.0,
-   "sfx": [
-    [
-     "thud@-4",
-     0.1
-    ],
-    [
-     "sun_whoosh@-8",
-     0.3
-    ],
-    [
-     "sparkle@-4",
-     1.1
-    ]
-   ]
+   "id": "j2b",
+   "scene": "mwFuse",
+   "who": "basil",
+   "text": "They were so fast that they crashed, and stuck together!"
+  },
+  {
+   "id": "j2c",
+   "scene": "mwFuse",
+   "soft": true,
+   "text": "Why do they crash so hard in here?"
+  },
+  {
+   "id": "j2d",
+   "scene": "mwFuse",
+   "who": "momo",
+   "text": "It's so hot that we zoom super fast, and so squeezed that we can't dodge! I was right: in the Sun, atoms join!",
+   "hold": 0.3
+  },
+  {
+   "id": "j2e",
+   "scene": "mwFuse",
+   "soft": true,
+   "text": "Joining has a name: fusion. Now count. How many hydrogen go in, and what comes out?"
+  },
+  {
+   "id": "j2f",
+   "scene": "mwFuse",
+   "silent": 2.6
+  },
+  {
+   "id": "j2g",
+   "scene": "mwFuse",
+   "who": "pip",
+   "text": "Four hydrogen go in. One bigger nucleus comes out!"
+  },
+  {
+   "id": "j3a",
+   "scene": "mwMass",
+   "soft": true,
+   "text": "Its name is helium. Now weigh them: four hydrogen, and one helium. Which is heavier?"
+  },
+  {
+   "id": "j3b",
+   "scene": "mwMass",
+   "who": "basil",
+   "text": "They'll be the same! Nothing fell off."
+  },
+  {
+   "id": "j3c",
+   "scene": "mwMass",
+   "who": "pip",
+   "text": "Look closely! The helium is a tiny bit lighter. Some mass is missing!"
+  },
+  {
+   "id": "j3d",
+   "scene": "mwMass",
+   "soft": true,
+   "text": "So where did the missing mass go? Remember the flash."
+  },
+  {
+   "id": "j3e",
+   "scene": "mwMass",
+   "who": "momo",
+   "text": "It turned into energy! A tiny bit of mass became a lot of light and heat. That's why the Sun shines!",
+   "hold": 0.5
+  },
+  {
+   "id": "j4a",
+   "scene": "mwOut",
+   "soft": true,
+   "text": "Now follow that light. Is it flying straight out of the Sun?"
+  },
+  {
+   "id": "j4b",
+   "scene": "mwOut",
+   "who": "basil",
+   "text": "No! Bump! Bounce! It keeps crashing into the crowd. It's like a maze!"
+  },
+  {
+   "id": "j4c",
+   "scene": "mwOut",
+   "soft": true,
+   "text": "Pip, read the calendar while it bounces."
+  },
+  {
+   "id": "j4d",
+   "scene": "mwOut",
+   "who": "pip",
+   "text": "A thousand years. Ten thousand. A hundred thousand! Getting out takes ages!",
+   "hold": 0.3
   },
   {
    "id": "j5",
-   "scene": "povFuse",
+   "scene": "mwSurf",
+   "silent": 2.2
+  },
+  {
+   "id": "j5a",
+   "scene": "mwSurf",
    "soft": true,
-   "text": "The helium is a tiny bit lighter than the hydrogen that made it. That tiny bit of mass becomes a lot of energy!",
-   "hold": 0.6,
-   "sfx": [
-    [
-     "ep09_tick",
-     "lighter"
-    ],
-    [
-     "ep09_tick",
-     "hydrogen"
-    ],
-    [
-     "sparkle",
-     "mass"
-    ],
-    [
-     "power_up@-8",
-     "energy"
-    ]
-   ]
+   "text": "The surface, at last! Basil, do you see any flames, or smoke?"
+  },
+  {
+   "id": "j5b",
+   "scene": "mwSurf",
+   "who": "basil",
+   "text": "No flames. No smoke. It's bubbling, like hot porridge! It isn't burning. It glows because it's so hot!",
+   "hold": 0.3
   },
   {
    "id": "j6",
-   "scene": "povBounce",
+   "scene": "mwSpace",
+   "silent": 1.8
+  },
+  {
+   "id": "j6a",
+   "scene": "mwSpace",
    "soft": true,
-   "text": "You stay in the core. But your energy starts a long trip. Ride along with it!",
-   "sfx": [
-    [
-     "thud@-10",
-     "stay"
-    ],
-    [
-     "sun_whoosh@-6",
-     "energy"
-    ],
-    [
-     "whoosh",
-     "ride"
-    ]
-   ]
+   "text": "Now the light is free. Start the clock! How far is it to Earth?"
+  },
+  {
+   "id": "j6b",
+   "scene": "mwSpace",
+   "who": "momo",
+   "text": "A hundred and fifty million kilometres! There goes Mercury. And Venus!"
+  },
+  {
+   "id": "j6c",
+   "scene": "mwSpace",
+   "who": "pip",
+   "text": "Earth! Stop the clock! Eight minutes and twenty seconds.",
+   "hold": 0.5
   },
   {
    "id": "j7",
-   "scene": "povBounce",
-   "silent": 1.6,
-   "sfx": [
-    [
-     "ep09_plink",
-     0.1
-    ],
-    [
-     "ep09_plink",
-     0.5
-    ],
-    [
-     "ep09_plink",
-     0.9
-    ],
-    [
-     "ep09_plink",
-     1.3
-    ]
-   ]
+   "scene": "mwEarth",
+   "silent": 1.6
   },
   {
-   "id": "j8",
-   "scene": "povBounce",
+   "id": "j7a",
+   "scene": "mwEarth",
    "soft": true,
-   "text": "You bump and bounce, again and again. Getting out of the Sun takes many thousands of years!",
-   "sfx": [
-    [
-     "ep09_plink",
-     "bump"
-    ],
-    [
-     "ep09_plink",
-     "bounce"
-    ],
-    [
-     "ep09_plink",
-     "again"
-    ],
-    [
-     "ep09_plink",
-     "again#2"
-    ],
-    [
-     "whirr@-10",
-     "getting"
-    ],
-    [
-     "bubble",
-     "thousands"
-    ]
-   ]
+   "text": "We've landed in Singapore! What does our light do here?"
   },
   {
-   "id": "j9",
-   "scene": "povSpace",
-   "silent": 1.6,
-   "sfx": [
-    [
-     "bubble",
-     0.0
-    ],
-    [
-     "sun_whoosh",
-     0.4
-    ],
-    [
-     "space_warp@-8",
-     0.8
-    ]
-   ]
+   "id": "j7b",
+   "scene": "mwEarth",
+   "who": "momo",
+   "text": "It warms the land and the sea!"
   },
   {
-   "id": "j10",
-   "scene": "povSpace",
-   "soft": true,
-   "text": "At last, you burst out as sunlight. You race across a hundred and fifty million kilometres of space in about eight minutes and twenty seconds!",
-   "hold": 0.4,
-   "sfx": [
-    [
-     "sun_whoosh@-6",
-     "sunlight"
-    ],
-    [
-     "ep09_tick",
-     "race"
-    ],
-    [
-     "ep09_tick",
-     "fifty"
-    ],
-    [
-     "ep09_tick",
-     "space"
-    ],
-    [
-     "ep09_tick",
-     "eight"
-    ],
-    [
-     "ding",
-     "twenty"
-    ]
-   ]
+   "id": "j7c",
+   "scene": "mwEarth",
+   "who": "basil",
+   "text": "A leaf catches it to make food!"
   },
   {
-   "id": "j11",
-   "scene": "povEarth",
-   "silent": 1.6,
-   "sfx": [
-    [
-     "wind@-8",
-     0.0
-    ],
-    [
-     "ep08_birds@-10",
-     1.0
-    ]
-   ]
+   "id": "j7d",
+   "scene": "mwEarth",
+   "who": "pip",
+   "text": "And a solar panel turns it into electricity!",
+   "hold": 0.3
   },
   {
-   "id": "j12",
-   "scene": "povEarth",
-   "soft": true,
-   "text": "You land in Singapore. You warm the land and the sea. A leaf catches you to make food. A solar panel turns you into electricity!",
-   "sfx": [
-    [
-     "ep08_birds@-12",
-     0.0
-    ],
-    [
-     "sea_wash@-10",
-     "warm"
-    ],
-    [
-     "ep05_leaf",
-     "leaf"
-    ],
-    [
-     "panel_hit@-4",
-     "solar"
-    ],
-    [
-     "cable_zip@-6",
-     "electricity"
-    ],
-    [
-     "lamp_click",
-     "electricity+0.6"
-    ]
-   ]
-  },
-  {
-   "id": "j13",
+   "id": "jG",
    "scene": "povPop",
    "silent": 1.6,
    "sfx": [
@@ -590,25 +562,33 @@
    ]
   },
   {
-   "id": "safe",
+   "id": "safeQ",
    "scene": "eyes",
-   "text": "Pip's right! Looking at the Sun can hurt your eyes. Sunglasses are not safe for it, and binoculars make it much worse. Scientists use special filters.",
+   "text": "Pip's right! Think back to our trip. How much energy is in that light?",
    "sfx": [
     [
      "ding",
      "right"
     ],
     [
+     "sun_whoosh@-10",
+     "energy"
+    ]
+   ]
+  },
+  {
+   "id": "safeM",
+   "scene": "eyes",
+   "who": "momo",
+   "text": "Enough to warm the whole Earth! It could burn your eyes. And binoculars gather even more light.",
+   "sfx": [
+    [
      "ep03_stamp@-6",
-     "sunglasses"
+     "burn"
     ],
     [
      "ep03_stamp@-6",
      "binoculars"
-    ],
-    [
-     "chime@-6",
-     "special"
     ]
    ]
   },
@@ -619,13 +599,29 @@
    "text": "So how do scientists study the Sun?"
   },
   {
+   "id": "usA",
+   "scene": "eyes",
+   "who": "basil",
+   "text": "Not with sunglasses! With special Sun filters? Or by sending a spacecraft?",
+   "sfx": [
+    [
+     "pop",
+     "filters"
+    ],
+    [
+     "whoosh@-6",
+     "spacecraft"
+    ]
+   ]
+  },
+  {
    "id": "us1",
    "scene": "worldUS",
-   "text": "With spacecraft! In December twenty twenty-four, NASA's Parker Solar Probe, from the USA, flew within about six million kilometres of the Sun's surface, faster than anything people have ever built.",
+   "text": "Look! This is NASA's Parker Solar Probe, from the USA. Pip, read its record!",
    "sfx": [
     [
      "whoosh",
-     "spacecraft"
+     "look"
     ],
     [
      "ping",
@@ -633,8 +629,16 @@
     ],
     [
      "sun_whoosh@-6",
-     "flew"
-    ],
+     "probe"
+    ]
+   ]
+  },
+  {
+   "id": "us2",
+   "scene": "worldUS",
+   "who": "pip",
+   "text": "December twenty twenty-four: it flew within about six million kilometres of the Sun's surface, faster than anything people have ever built!",
+   "sfx": [
     [
      "ding",
      "six"
@@ -648,7 +652,7 @@
   {
    "id": "in1",
    "scene": "worldIN",
-   "text": "In India, ISRO's Aditya L1 watches the Sun all day, every day, from about one point five million kilometres from Earth. In August twenty twenty-six, ISRO said it spotted tiny bright spots that appear hours before big bursts on the Sun. Warnings like these could help keep satellites safe.",
+   "text": "And this is Aditya L1, from ISRO, in India. Momo, what did it spot?",
    "sfx": [
     [
      "whoosh",
@@ -656,8 +660,16 @@
     ],
     [
      "ping",
-     "isro's"
-    ],
+     "isro"
+    ]
+   ]
+  },
+  {
+   "id": "in2",
+   "scene": "worldIN",
+   "who": "momo",
+   "text": "It watches the Sun all day, every day. In August twenty twenty-six, ISRO said it spotted tiny bright spots, hours before big bursts on the Sun!",
+   "sfx": [
     [
      "ep09_tick",
      "day"
@@ -667,47 +679,220 @@
      "day#2"
     ],
     [
-     "ding",
-     "earth"
-    ],
-    [
      "sparkle",
      "tiny"
     ],
     [
      "sun_whoosh@-8",
      "bursts"
+    ]
+   ]
+  },
+  {
+   "id": "in3",
+   "scene": "worldIN",
+   "who": "basil",
+   "text": "An early warning! That could help keep satellites safe.",
+   "hold": 0.3,
+   "sfx": [
+    [
+     "ding",
+     "warning"
     ],
     [
-     "chime@-6",
+     "ping",
      "safe"
     ]
    ]
   },
   {
-   "id": "sg1",
-   "scene": "worldSG",
-   "text": "And in Singapore, since twenty twenty-one, solar panels have floated on Tengeh Reservoir, over an area about the size of forty-five football fields: enough for about sixteen thousand four-room HDB flats.",
+   "id": "vs1",
+   "scene": "versus",
+   "text": "Now put the nuclear power station next to the Sun. Splitting has a name too: fission. So what's different?",
+   "sfx": [
+    [
+     "pop",
+     "station"
+    ],
+    [
+     "pop",
+     "sun"
+    ],
+    [
+     "reveal@-4",
+     "fission"
+    ]
+   ]
+  },
+  {
+   "id": "vs2",
+   "scene": "versus",
+   "who": "pip",
+   "text": "Fission splits big atoms, like uranium. Fusion joins the smallest atoms, hydrogen!",
+   "sfx": [
+    [
+     "split_boom@-12",
+     "splits"
+    ],
+    [
+     "thud@-8",
+     "joins"
+    ],
+    [
+     "sparkle",
+     "hydrogen"
+    ]
+   ]
+  },
+  {
+   "id": "vs5",
+   "scene": "versus",
+   "who": "basil",
+   "text": "Split or join, a tiny bit of mass goes missing, and becomes lots of energy!",
+   "hold": 0.3,
+   "sfx": [
+    [
+     "chime@-4",
+     "energy"
+    ]
+   ]
+  },
+  {
+   "id": "lab1",
+   "scene": "lab",
+   "who": "momo",
+   "text": "If the Sun can do it, can people make fusion on Earth?"
+  },
+  {
+   "id": "lab4",
+   "scene": "lab",
+   "text": "Let's see! This is ITER, being built in France. Pip, read its card!",
    "sfx": [
     [
      "whoosh",
-     "singapore"
+     "france"
     ],
     [
      "ping",
-     "tengeh"
+     "card"
+    ]
+   ]
+  },
+  {
+   "id": "lab5",
+   "scene": "lab",
+   "who": "pip",
+   "text": "Seven members, including India and the USA. The plan: heat hydrogen to a hundred and fifty million degrees: ten times hotter than the Sun's core!",
+   "sfx": [
+    [
+     "ping",
+     "india"
     ],
     [
-     "panel_hit@-6",
-     "floated"
-    ],
-    [
-     "ding",
-     "forty-five"
+     "ping",
+     "usa"
     ],
     [
      "power_up@-8",
-     "sixteen"
+     "hundred"
+    ],
+    [
+     "ding",
+     "ten"
+    ]
+   ]
+  },
+  {
+   "id": "labQ",
+   "scene": "lab",
+   "text": "Ten times hotter than the Sun? Why does it need to be so hot?",
+   "sfx": [
+    [
+     "ping",
+     "why"
+    ]
+   ]
+  },
+  {
+   "id": "labB",
+   "scene": "lab",
+   "who": "basil",
+   "text": "The Sun's huge weight squeezes its core. We can't squeeze that hard on Earth, so it needs more heat!",
+   "sfx": [
+    [
+     "squeeze@-8",
+     "squeezes"
+    ],
+    [
+     "thud@-8",
+     "can't"
+    ],
+    [
+     "power_up@-10",
+     "heat"
+    ]
+   ]
+  },
+  {
+   "id": "lab6",
+   "scene": "lab",
+   "text": "And this is the National Ignition Facility, in California, USA. Momo, what happened in December twenty twenty-two?",
+   "sfx": [
+    [
+     "whoosh",
+     "california"
+    ],
+    [
+     "ping",
+     "usa"
+    ]
+   ]
+  },
+  {
+   "id": "lab7",
+   "scene": "lab",
+   "who": "momo",
+   "text": "One hundred and ninety-two lasers squeezed a tiny pellet of hydrogen. For the first time, more fusion energy came out than the laser light put in!",
+   "sfx": [
+    [
+     "zap@-8",
+     "lasers"
+    ],
+    [
+     "squeeze@-8",
+     "squeezed"
+    ],
+    [
+     "sparkle",
+     "more"
+    ]
+   ]
+  },
+  {
+   "id": "lab8",
+   "scene": "lab",
+   "text": "So can we plug into fusion power now?",
+   "sfx": [
+    [
+     "pop",
+     "plug"
+    ]
+   ]
+  },
+  {
+   "id": "lab9",
+   "scene": "lab",
+   "who": "pip",
+   "text": "Not yet! Powering those lasers took about a hundred times more electricity than the fusion gave back. These are still experiments. A fusion power station is many years away.",
+   "hold": 0.3,
+   "sfx": [
+    [
+     "thud@-8",
+     "hundred"
+    ],
+    [
+     "ep09_tick",
+     "years"
     ]
    ]
   },
@@ -724,15 +909,11 @@
    ]
   },
   {
-   "id": "turn",
+   "id": "turnP",
    "scene": "turn",
-   "text": "It left the Sun's surface about eight minutes ago. But its energy was made deep in the core, by atoms joining, many thousands of years ago!",
-   "hold": 0.8,
+   "who": "pip",
+   "text": "Eight minutes and twenty seconds through space. But before that, many thousands of years, bouncing inside the Sun!",
    "sfx": [
-    [
-     "sun_whoosh@-8",
-     "left"
-    ],
     [
      "ding",
      "eight"
@@ -743,24 +924,48 @@
     ],
     [
      "thud@-6",
-     "core"
-    ],
+     "bouncing"
+    ]
+   ]
+  },
+  {
+   "id": "turnB",
+   "scene": "turn",
+   "who": "basil",
+   "text": "So this sunshine is older than the pyramids! Whoa.",
+   "hold": 0.8,
+   "sfx": [
     [
      "stinger@-6",
-     "thousands"
+     "older"
     ]
    ]
   },
   {
    "id": "tb",
    "scene": "recap",
-   "text": "Textbook links! In Primary Six, you learn that the Sun provides the Earth with heat and light. It is our primary source of energy. Plants use light to make food by photosynthesis. A solar panel changes light energy into electrical energy.",
-   "hold": 0.3,
+   "text": "Textbook links! In Primary Six, you learn about our primary source of energy. What is it, and what two things does it give the Earth?",
    "sfx": [
     [
      "ding",
      "six"
     ],
+    [
+     "sparkle",
+     "primary#2"
+    ],
+    [
+     "ping",
+     "what"
+    ]
+   ]
+  },
+  {
+   "id": "tbB",
+   "scene": "recap",
+   "who": "basil",
+   "text": "The Sun! It gives us heat and light.",
+   "sfx": [
     [
      "pop",
      "heat"
@@ -768,15 +973,28 @@
     [
      "pop",
      "light"
-    ],
-    [
-     "sparkle",
-     "primary#2"
-    ],
+    ]
+   ]
+  },
+  {
+   "id": "tbM",
+   "scene": "recap",
+   "who": "momo",
+   "text": "Plants use the light to make food. That's photosynthesis!",
+   "sfx": [
     [
      "ep05_leaf",
      "plants"
-    ],
+    ]
+   ]
+  },
+  {
+   "id": "tbP",
+   "scene": "recap",
+   "who": "pip",
+   "text": "And a solar panel changes light energy into electrical energy.",
+   "hold": 0.3,
+   "sfx": [
     [
      "panel_hit@-6",
      "solar"
@@ -790,8 +1008,7 @@
   {
    "id": "try",
    "scene": "try",
-   "text": "Try this, with a grown-up! Fill two same cups with the same amount of water. Wrap one in a dark cloth, one in a white cloth. Leave both in the morning sun for half an hour, while you wait in the shade. Which water is warmer? Only the colour changed: a fair test! That's why light-coloured clothes help on a hot day. And from eleven to three, find some shade!",
-   "hold": 0.4,
+   "text": "Try this, with a grown-up! Fill two same cups with the same amount of water. Wrap one in a dark cloth, one in a white cloth. Leave both in the morning sun for half an hour, while you wait in the shade. Which water will be warmer?",
    "sfx": [
     [
      "pop",
@@ -822,23 +1039,50 @@
      "hour"
     ],
     [
+     "ping",
+     "which"
+    ]
+   ]
+  },
+  {
+   "id": "tryB",
+   "scene": "try",
+   "who": "basil",
+   "text": "The same! They got the same sunshine."
+  },
+  {
+   "id": "tryP",
+   "scene": "try",
+   "who": "pip",
+   "text": "Let's check. The dark one is warmer!",
+   "sfx": [
+    [
      "ding",
      "warmer"
-    ],
+    ]
+   ]
+  },
+  {
+   "id": "tryM",
+   "scene": "try",
+   "who": "momo",
+   "text": "Only the colour changed, so it's a fair test. Dark colours take in more light, and it turns into heat. So wear light colours on a hot day!",
+   "hold": 0.4,
+   "sfx": [
     [
      "chime@-6",
      "fair"
     ],
     [
      "pop",
-     "shade#2"
+     "heat"
     ]
    ]
   },
   {
    "id": "think",
    "scene": "think",
-   "text": "Think about it! A tiny mosquito can find you, even in the dark. How does it know where you are? Answer next time!",
+   "text": "Think about it! Even in the dark, a tiny mosquito knows where you are. How does a mosquito find you? Answer next time!",
    "hold": 0.4,
    "sfx": [
     [
@@ -855,28 +1099,52 @@
     ],
     [
      "sparkle",
-     "know"
+     "find"
     ]
    ]
   },
   {
    "id": "close",
    "scene": "close",
-   "text": "So remember. Deep in the Sun, tiny atoms join: fusion. A tiny bit of mass becomes a lot of energy. It travels here to warm us, feed plants and make electricity. Just never look straight at it!",
-   "hold": 0.4,
+   "text": "So, buddies: why does the Sun shine?",
    "sfx": [
     [
      "ding",
-     "remember"
-    ],
+     "buddies"
+    ]
+   ]
+  },
+  {
+   "id": "closeB",
+   "scene": "close",
+   "who": "basil",
+   "text": "It isn't a fire! Deep in its core, hydrogen joins into helium: fusion.",
+   "sfx": [
     [
      "pop",
-     "join"
-    ],
+     "joins"
+    ]
+   ]
+  },
+  {
+   "id": "closeM",
+   "scene": "close",
+   "who": "momo",
+   "text": "A tiny bit of mass becomes a lot of energy.",
+   "sfx": [
     [
      "pop",
      "mass"
-    ],
+    ]
+   ]
+  },
+  {
+   "id": "closeP",
+   "scene": "close",
+   "who": "pip",
+   "text": "It travels here to warm us, feed plants and make electricity. Just never look straight at it!",
+   "hold": 0.4,
+   "sfx": [
     [
      "pop",
      "travels"

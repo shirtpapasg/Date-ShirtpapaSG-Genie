@@ -1,11 +1,12 @@
 """ep25/make_upload.py: the captions (ep25.srt, short1.srt, short2.srt) from the timelines, ep25/upload_ep25.json (sau_upload.py's VIDEOS
 format; it reads epNN/upload_epNN.json) with chapters timed from ep25_tl.json (the final cut), and ep25/app_moments.json (the videos.js moments).
-As ep20/make_upload.py. NOTHING is uploaded here. Every entry is "hold": true and its "at" is "SET_BY_PARENT" (the coordinator sets the dates).
-Made for Kids. The episode goes in "TheOneApp, Explored", the Shorts ONLY in "TheOneApp Shorts". The files are the renders in /dev/shm/ep25
-(the root disk is small). Title, description and sources from ep25/SCRIPT.md sections 3, 5 and 6.
+As ep23/make_upload.py. NOTHING is uploaded here. Every entry is "hold": true and its "at" is "SET_BY_PARENT" (the coordinator sets the dates).
+Made for Kids. The episode goes in "TheOneApp, Explored", the Shorts ONLY in "TheOneApp Shorts". The folder is ep25; the episode is EP26.
+The files are the final renders in /home/user/render_store/ep25_fix (/dev/shm/ep25_fix links there). v2 (18 Dec 2026): the Socratic rework
+(SCRIPT_v2_socratic.md): new chapters on the v2 scene starts, the v2 description and its sources.
     python3 ep25/make_upload.py   (from workspace/sau)"""
 import json, os, re
-H = os.path.dirname(os.path.abspath(__file__)); OUT = "/dev/shm/ep25"
+H = os.path.dirname(os.path.abspath(__file__)); OUT = "/home/user/render_store/ep25_fix"
 def ts(x): x = max(0, x); return f"{int(x // 3600):02d}:{int(x % 3600 // 60):02d}:{int(x % 60):02d},{int(round(x % 1 * 1000)) % 1000:03d}"
 for v in ('ep25', 'short1', 'short2'):
     tv = json.load(open(f'{H}/{v}_tl.json')); cs = [(c['t0'], c['t1'], ' '.join(w['t'] for w in c['w'])) for c in tv['caps']]
@@ -16,27 +17,34 @@ for v in ('ep25', 'short1', 'short2'):
     open(f'{H}/{v}.srt', 'w').write("\n".join(out)); print(v, 'srt', len(out), 'captions, END', tv['END'])
 tl = json.load(open(f'{H}/ep25_tl.json')); T0 = {}
 for s in tl['scenes']: T0.setdefault(s['scene'], s['t0'])
-NAMES = [("coldOpen", "A hot playground: is the Sun a giant fire?"), ("answer", "Last time's answer: atoms join in the Sun"),
-         ("welcome", "Today"), ("povDive", "Become a hydrogen atom in the Sun's core"), ("povFuse", "Extra idea: nuclear fusion"),
-         ("povBounce", "Ride the energy out of the Sun"), ("povSpace", "8 minutes 20 seconds to Earth"), ("povEarth", "Sunlight lands in Singapore"),
-         ("playground", "Never look straight at the Sun"), ("worldUS", "The USA: NASA's Parker Solar Probe"), ("worldIN", "India: ISRO's Aditya-L1"),
-         ("worldSG", "Singapore: floating solar panels at Tengeh"), ("turn", "How old is the sunshine on your face?"),
-         ("recap", "The textbook link: Primary 6 energy"), ("try", "Try this: a fair test with two cups"), ("think", "Think about it")]
+NAMES = [("coldOpen", "Is the Sun a giant fire?"), ("lastQ", "Last time's question: what happens to atoms in the Sun?"),
+         ("povDive", "Shrink into the Sun's core"), ("mwFuse", "Slow motion: two nuclei crash and join"), ("mwMass", "Weigh them: where did the mass go?"),
+         ("mwOut", "Follow the light out of the Sun"), ("mwSurf", "The surface: no flames, no smoke"), ("mwSpace", "8 minutes 20 seconds to Earth"),
+         ("mwEarth", "Sunlight lands in Singapore"), ("playground", "Never look straight at the Sun"), ("worldUS", "The USA: NASA's Parker Solar Probe"),
+         ("worldIN", "India: ISRO's Aditya-L1"), ("versus", "Fission or fusion: what's different?"), ("lab", "Fusion on Earth: ITER and NIF"),
+         ("turn", "How old is the sunshine on your face?"), ("recap", "Textbook links: our primary source of energy"),
+         ("try", "Try this: dark cloth, white cloth"), ("think", "Think about it")]
 ch = []
 for sc, name in NAMES:
-    t = 0 if not ch else max(0, int(T0[sc] - .4)); ch.append(f"{t // 60}:{t % 60:02d} {name}")
-# YouTube needs every chapter to be 10 s or more
+    t = 0 if not ch else max(0, int(T0[sc])); ch.append(f"{t // 60}:{t % 60:02d} {name}")
+# YouTube needs every chapter to be 10 s or more; each one starts on its scene's first second
 st = [int(c.split()[0].split(':')[0]) * 60 + int(c.split()[0].split(':')[1]) for c in ch] + [int(tl['END'])]
 short = [ch[i] for i in range(len(ch)) if st[i + 1] - st[i] < 10]; assert not short, short
+assert all(0 <= T0[sc] - st[i] < 1 for i, (sc, _) in enumerate(NAMES) if i), "a chapter is off its scene start"
 FOOT = ("\n\nTheOneApp, Explored: one real news story every week, and the science from your textbook (Primary 3 to Primary 6, Singapore). "
         "The sister series of TheOneApp, Explained.\n\n#TheOneAppExplored #PrimaryScience #Singapore")
-TITLE = "Why Does The Sun Shine? Become An Atom Inside The Sun! | TheOneApp, Explored EP25"
-desc = ("The Sun isn't a giant fire! Shrink down with Pip, Momo and Basil and BE one tiny hydrogen atom in the Sun's core, where it's about "
-        "15 million °C (NASA). Atoms crash together and join to make helium: that's nuclear fusion. The helium is a tiny bit lighter, and that "
-        "tiny bit of mass becomes a lot of energy. Ride that energy as it bounces for many thousands of years, bursts out as sunlight, and "
-        "crosses 150 million km to Earth in about 8 minutes 20 seconds. Then see how scientists study the Sun safely: NASA's Parker Solar Probe "
-        "(USA), ISRO's Aditya-L1 (India), and Singapore's floating solar panels on Tengeh Reservoir.\n"
-        "Never look straight at the Sun, not even with sunglasses or through binoculars.\n\n"
+TITLE = "Why Does The Sun Shine? Become An Atom Inside The Sun! | TheOneApp, Explored EP26"
+desc = ("The Sun isn't a giant fire! So why does it shine? Shrink down with Pip, Momo and Basil and become a tiny hydrogen nucleus in the "
+        "Sun's core, where it's about 15 million °C (NASA). Watch two nuclei crash and stick together in slow motion: that joining is called "
+        "fusion. Count them: four hydrogen go in, one helium comes out. Weigh them: the helium is a tiny bit lighter. Where did the missing "
+        "mass go? It became a lot of light and heat. Then ride that light as it bounces inside the Sun for many thousands of years, bursts "
+        "out of the bubbling surface, and crosses 150 million km to Earth in about 8 minutes 20 seconds.\n"
+        "Last time's question, answered: a nuclear power station splits big atoms (fission); the Sun joins the smallest atoms (fusion). Can "
+        "people make fusion on Earth? Meet ITER, being built in France by seven members including India and the USA, and the USA's National "
+        "Ignition Facility, which in December 2022 got more fusion energy out than its laser light put in, for the first time. These are "
+        "still experiments: a fusion power station is many years away.\n"
+        "Never look straight at the Sun, not even with sunglasses, and never through binoculars. See how scientists study it safely: NASA's "
+        "Parker Solar Probe (USA) and ISRO's Aditya-L1 (India).\n\n"
         "Textbook links:\n"
         "- Singapore: Primary 6 (the Sun as our primary source of energy; photosynthesis; solar panels: light energy to electrical energy). "
         "Try this: a Primary 3 fair test; Primary 4 heat. Atoms and fusion are an extra idea.\n"
@@ -47,45 +55,47 @@ desc = ("The Sun isn't a giant fire! Shrink down with Pip, Momo and Basil and BE
         + "\n".join(ch) +
         "\n\nSources:\n"
         "- NASA Science, Sun: Facts (science.nasa.gov/sun/facts)\n"
-        "- NASA Space Place, Where does the Sun get its energy? (spaceplace.nasa.gov)\n"
-        "- US Department of Energy, Fission and Fusion: What is the Difference? (energy.gov)\n"
+        "- NASA SOHO FAQ (soho.nascom.nasa.gov); Smithsonian National Air and Space Museum, How long does it take light from the Sun to get to Earth?\n"
         "- OpenStax, Astronomy 2e, 16.2 Mass, Energy, and the Theory of Relativity (openstax.org)\n"
-        "- NASA StarChild, Question of the Month, Sept 1999; NASA SOHO FAQ; Smithsonian NASM, How Things Fly\n"
+        "- US Department of Energy, Fission and Fusion: What is the Difference? (energy.gov); US EIA, Nuclear explained (eia.gov)\n"
         "- NASA, Eclipse safety (science.nasa.gov/eclipses/safety)\n"
-        "- NASA, Parker Solar Probe Makes History With Closest Pass to Sun, 27 Dec 2024; Parker Solar Probe blog, 10 Sep 2026\n"
-        "- ISRO, Aditya-L1 mission page; Aditya-L1 Announcement of Opportunity, July 2026; Aditya-L1 Catches the Sun's Early Warning Signs, 28 Aug 2026 (isro.gov.in)\n"
-        "- Prime Minister's Office Singapore, Official Opening of Sembcorp Tengeh Floating Solar Farm, July 2021 (pmo.gov.sg)\n"
-        "- Energy Market Authority, Singapore to Accelerate Solar Deployment to Meet 3 GWp Solar Target by 2030, 2 Mar 2026\n"
-        "- MSE, Written Reply to PQ on Safety Measures for Extreme UV Levels, 7 May 2024; MOH, High Temperatures advisory, 20 Apr 2016; MSE and NEA, Heat Stress Advisory, 24 Jul 2023\n"
-        "- UCAR Center for Science Education, Albedo and Climate (scied.ucar.edu)\n"
+        "- NASA, Parker Solar Probe Makes History With Closest Pass to Sun, 27 Dec 2024; Parker Solar Probe blog, 30th solar encounter, 9 Dec 2026\n"
+        "- ISRO, Aditya-L1 mission page; Aditya-L1 Catches the Sun's Early Warning Signs, 28 Aug 2026 (isro.gov.in)\n"
+        "- Fusion for Energy, ITER and What is fusion? (fusionforenergy.europa.eu); ITER Organization, baseline press conference summary, July 2024\n"
+        "- Lawrence Livermore National Laboratory, LLNL achieves fusion ignition (llnl.gov); US DOE, DOE National Laboratory Makes History by "
+        "Achieving Fusion Ignition, 13 Dec 2022 (energy.gov); Physics Today, National Ignition Facility surpasses long-awaited fusion milestone\n"
+        "- Encyclopaedia Britannica, Great Pyramid of Giza\n"
         "- MOE Primary Science syllabus (P3 fair test, P4 heat, P6 energy); NGSS 4-PS3-2, 4-PS3-4, 5-PS3-1; NCERT Curiosity, Class 6 Ch 12 Beyond Earth" + FOOT)
-TAGS = ["the sun", "why does the sun shine", "nuclear fusion", "hydrogen", "helium", "solar energy", "solar panels", "photosynthesis",
-        "parker solar probe", "aditya-l1", "tengeh reservoir", "primary 6 science", "singapore", "india", "science for kids", "theoneapp explored"]
-OK = ("Built from ep25/SCRIPT.md (11 Dec 2026) by the EP25 builder; renders checked (decode, frames, loudness, holds). Dates are set by the "
-      "coordinator (at: SET_BY_PARENT) and every entry is held. Not uploaded here: the coordinator uploads.")
+TAGS = ["the sun", "why does the sun shine", "nuclear fusion", "fission and fusion", "hydrogen", "helium", "solar energy", "photosynthesis",
+        "parker solar probe", "aditya-l1", "iter", "national ignition facility", "primary 6 science", "singapore", "india", "science for kids",
+        "theoneapp explored"]
+OK = ("v2, 18 Dec 2026: the Socratic rework for the teacher's rule of 17 Dec 2026 (ep25/SCRIPT_v2_socratic.md), built by the EP26 v2 builder; "
+      "renders checked with ep25/check.sh (full decode, frames, 60 fps, loudness). Dates are set by the coordinator (at: SET_BY_PARENT) and "
+      "every entry is held. Not uploaded here: the coordinator uploads.")
 WATCH = " Watch the full episode: " + TITLE.replace(" | ", " (") + ")"
 V = [{"id": "sau-ep25", "hold": True, "made_for_kids": True, "at": "SET_BY_PARENT", "file": f"{OUT}/ep25.mp4", "thumb": f"{H}/thumb_ep25.jpg", "captions": f"{H}/ep25.srt",
       "playlist": "TheOneApp, Explored", "title": TITLE, "desc": desc, "tags": TAGS, "_ok": OK},
      {"id": "sau-ep25-s1", "hold": True, "made_for_kids": True, "at": "SET_BY_PARENT", "file": f"{OUT}/short1.mp4", "thumb": f"{H}/thumb_short1.jpg", "captions": f"{H}/short1.srt",
-      "playlist": "TheOneApp Shorts", "title": "The Sun Isn't On Fire?! So Why Does It Shine? #Shorts",
-      "desc": ("The Sun isn't burning like a fire. So why does it shine? Be one tiny hydrogen atom in the Sun's core: atoms crash together and "
-               "join, and four hydrogen atoms become one helium atom. The helium is a tiny bit lighter, and that tiny bit of mass becomes a lot "
-               "of energy. You burst out as sunlight and reach Earth in about 8 minutes 20 seconds! (NASA, Sun: Facts; NASA Space Place; "
-               "OpenStax Astronomy 2e, 16.2; NASA SOHO FAQ)" + WATCH + FOOT),
-      "tags": ["the sun", "nuclear fusion", "hydrogen", "helium", "sunlight", "shorts", "theoneapp explored"], "_ok": OK},
+      "playlist": "TheOneApp Shorts", "title": "The Sun Isn't On Fire?! So Why Does It Shine? | Explored EP26 #Shorts",
+      "desc": ("Why does the Sun shine? Shrink into the Sun's core with Pip, Momo and Basil. In slow motion, two hydrogen nuclei crash and "
+               "stick together: that joining is called fusion. Count them: four hydrogen go in, one helium comes out. Weigh them: the helium "
+               "is a tiny bit lighter. So where did the missing mass go? It turned into energy: light and heat! (NASA, Sun: Facts; OpenStax "
+               "Astronomy 2e, 16.2)" + WATCH + FOOT),
+      "tags": ["the sun", "nuclear fusion", "hydrogen", "helium", "why does the sun shine", "shorts", "theoneapp explored"], "_ok": OK},
      {"id": "sau-ep25-s2", "hold": True, "made_for_kids": True, "at": "SET_BY_PARENT", "file": f"{OUT}/short2.mp4", "thumb": f"{H}/thumb_short2.jpg", "captions": f"{H}/short2.srt",
-      "playlist": "TheOneApp Shorts", "title": "Can You Look At The Sun With Sunglasses? NO! #Shorts",
-      "desc": ("Never look straight at the Sun: not even with sunglasses, and never through binoculars. Sunglasses are not safe for looking at "
-               "the Sun, and binoculars make it much worse. Scientists use special filters. And to study the Sun up close, NASA's Parker Solar "
-               "Probe flew within about 6 million km of the Sun's surface in December 2024, faster than anything people have ever built. "
-               "(NASA, Eclipse safety; NASA, Parker Solar Probe Makes History With Closest Pass to Sun, 27 Dec 2024)" + WATCH + FOOT),
+      "playlist": "TheOneApp Shorts", "title": "Can You Look At The Sun With Sunglasses? NO! | Explored EP26 #Shorts",
+      "desc": ("Can you look at the Sun if you wear sunglasses? Pip says no: never look straight at the Sun, not even with sunglasses, and "
+               "never through binoculars. The Sun's light has enough energy to warm the whole Earth, so it could burn your eyes, and binoculars "
+               "gather even more light. Scientists use special Sun filters, or send a spacecraft: NASA's Parker Solar Probe flew within about "
+               "6 million km of the Sun's surface in December 2024. (NASA, Eclipse safety; NASA, Parker Solar Probe Makes History With "
+               "Closest Pass to Sun, 27 Dec 2024)" + WATCH + FOOT),
       "tags": ["the sun", "eye safety", "sunglasses", "parker solar probe", "nasa", "shorts", "theoneapp explored"], "_ok": OK}]
-MOM = [("coldOpen", "A hot day at the playground"), ("answer", "Atoms join inside the Sun"), ("povDive", "Become a hydrogen atom"),
-       ("povCore", "The Sun's core: about 15 million °C"), ("povFuse", "Four hydrogen atoms become one helium atom"),
-       ("povBounce", "Bouncing for many thousands of years"), ("povSpace", "8 minutes 20 seconds to Earth"), ("povEarth", "Sunlight lands in Singapore"),
-       ("playground", "Never look straight at the Sun"), ("eyes", "Scientists use special filters"), ("worldUS", "NASA's Parker Solar Probe"),
-       ("worldIN", "India's Aditya-L1 watches the Sun"), ("worldSG", "Floating solar panels at Tengeh"), ("turn", "How old is your sunshine?"),
-       ("recap", "The textbook link"), ("try", "Try this: dark cloth, white cloth")]
+MOM = [("coldOpen", "A hot day at the playground"), ("lastQ", "Split or join? Last time's question"), ("povDive", "Shrink into the Sun's core"),
+       ("mwCore", "The Sun's core: about 15 million °C"), ("mwFuse", "Four hydrogen join into one helium"), ("mwMass", "A tiny bit of mass becomes energy"),
+       ("mwOut", "Bouncing for many thousands of years"), ("mwSurf", "The Sun's bubbling surface"), ("mwSpace", "8 minutes 20 seconds to Earth"),
+       ("mwEarth", "Sunlight lands in Singapore"), ("playground", "Keep your eyes safe from the Sun"), ("worldUS", "NASA's Parker Solar Probe"),
+       ("worldIN", "India's Aditya-L1 watches the Sun"), ("versus", "Fission splits, fusion joins"), ("lab", "Fusion on Earth: ITER and NIF"),
+       ("turn", "How old is your sunshine?"), ("recap", "The textbook link"), ("try", "Try this: dark cloth, white cloth")]
 for _, w in MOM: assert not re.search(r"\b(no|not|mistake)\b", w, re.I), w
 mom = [{"at": f"{int(T0[sc]) // 60}:{int(T0[sc]) % 60:02d}", "what": w} for sc, w in MOM]
 json.dump({"len": f"{int(tl['END']) // 60}:{int(tl['END']) % 60:02d}", "moments": mom}, open(f'{H}/app_moments.json', 'w'), indent=1, ensure_ascii=False)
