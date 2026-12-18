@@ -82,6 +82,10 @@ No spoken line, cue, timing or shot length changed (`finish.sh` copies the old b
 removed at 2:15 (Momo "No!"), 6:20 (BUT WAIT) and 10:18.7 (`co: { nofx: 1 }`; NOTE: `cuB` forwards only `co` to the buddy); small print 40 px (was 28);
 cheese block K 1.45 (was 1.7), the bin moved right so the wider pill does not hide its label; the blue-cheese slab (7:54) stands on a board with two legs and
 the small slab no longer tilts; the hall sign is whole in the hand-washing insert (9:17-9:20: `hallBack(960, 560, 1.5)`).
+**Teacher, 18 Dec ("The body looks disjointed")**: `person()` in `e5art.js` redrawn: neck overlaps head and collar (a shirt-coloured collar), arms start at the shoulder
+corners (sleeve = shirt colour, hand on the sleeve end), legs start higher so they come out from under the hem, rounded shoulders (Bezier). The 46 five-second chunks that
+draw a `person()` were re-rendered (probe: wrap `person`, render every 6th frame); the other chunks are from the first v3 pass (same code otherwise). The Supplier's cape is unchanged.
+Checks (v3): full 648.704 s (old 648.704 s), body 630.683 s, 0 decode errors, -16.0 LUFS, -3.6 dBTP, audio stream md5 identical to v2, captions = the v2 files.
 Outputs: scratchpad `adv_ep05/` `*_v3` files. `stills.js <outdir> <body t...>` (copied from adv_s1ep06) looks at any frame of the page before a render.
 
 ## THE INTRO IS A PLACEHOLDER (swap it before any release)
