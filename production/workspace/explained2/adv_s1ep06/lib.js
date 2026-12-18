@@ -276,7 +276,7 @@ function buddy0(who, x, y, h, t, o = {}) { h *= SIZE_K[who] || 1;
      listens; until they arrive the scene flips and leans the sitting painting towards the object (art27.js watchO). */
   let wflip = null;
   if (pose === "sit" && o.watch !== undefined && !speaking(who, t) && SPR[`${who}_watch_closed`]) { name = `${who}_watch_` + (o.ooh && SPR[`${who}_watch_ooh`] ? "ooh" : "closed"); wflip = o.watch > x; }
-  else if (pose === "sit") { const m = ["closed", "half", "wide"][o.mouth !== undefined && !speaking(who, t) ? o.mouth : mouthOf(who, t)], b = o.eyes === "shut" || blinkAt(who, t); name = `${who}_sit_` + (b ? (m === "closed" ? "blink" : m + "_blink") : m); }
+  else if (pose === "sit") { const m = ["closed", "half", "wide"][Math.max(window.MOUTHMIN ? MOUTHMIN(who, t) : 0, o.mouth !== undefined && !speaking(who, t) ? o.mouth : mouthOf(who, t))], b =   /* S1 EP6 QA round 2: window.MOUTHMIN(who, t) = the least-open mouth frame allowed now */ o.eyes === "shut" || blinkAt(who, t); name = `${who}_sit_` + (b ? (m === "closed" ? "blink" : m + "_blink") : m); }
   else name = `${who}_${POSE_SUB[who] && POSE_SUB[who][pose] && !SPR[`${who}_${pose}`] ? POSE_SUB[who][pose] : pose}`;
   // fix pass 6 (27 Nov): RUNNING. { run: "left"|"right" } shows the teacher's two-frame run cycle (<who>_run_a / _b, painted facing right)
   // when it exists: A (the stride, with a small hop) and B alternate every .135 s, mirrored for a leftward run; no pose-swap pop (the pose

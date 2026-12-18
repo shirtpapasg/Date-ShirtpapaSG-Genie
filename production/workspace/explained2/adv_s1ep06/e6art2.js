@@ -12,7 +12,12 @@ const ins6 = (set, c, tint = ["#10151F", .5], o = {}) => setv(set, c, { blur: 8,
 // the usual framings of a buddy: CLOSE-UP, MEDIUM / TWO-SHOT size, WIDE size
 // QA round 1: no pose-swap sparkles (and no automatic reaction poses) in the grave stretches: the cold open, the sick, the pump's pull,
 // the stranded fish, the whole last night, the call from the ward, the close; o.nofx / o.noreact override
-const GRAVE6 = () => window._GRV || (window._GRV = [[0, MK("title")], [CB("a103"), LB("a103") + 1], [CB("a114"), LB("a114") + 1], [CB("a201"), CB("a208")], [CB("a218"), SCN.a3.t0], [CB("a304"), LB("a304") + 1], [MK("gulp"), CB("a318")], [CB("a322"), SCN.day7.t0], [CB("z03"), CB("z06")], [CB("z10"), TL.END]]);
+const GRAVE6 = () => window._GRV || (window._GRV = [[0, MK("title")], [CB("a103"), LB("a103") + 1], [CB("a114"), LB("a114") + 1], [CB("a201"), CB("a208")], [CB("a215"), CB("a302")], [CB("a304"), LB("a304") + 1], [MK("gulp"), CB("a318")], [CB("a322"), SCN.day7.t0], [CB("z03"), CB("z06")], [CB("z10"), TL.END]]);
+// QA round 2 (interim, until the serious-face paintings come): in the grave stretches Momo's sitting / talking painting never shows the
+// closed ":3" smile: the half-open frame stands in for it (lib.js MOUTHMIN)
+window.MOUTHMIN = (who, t) => who === "momo" && grave6(t) ? 1 : 0;
+// a buddy as a dark shape (the run through the dark hall, the foot of the ladder at night): no grin to read
+const dim6 = (inner, k = .3) => `<filter id="dim6k${Math.round(k * 100)}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${k} 0 0 0 .012  0 ${k} 0 0 .018  0 0 ${n2(k * 1.15)} 0 .04  0 0 0 1 0"/></filter><g filter="url(#dim6k${Math.round(k * 100)})">${inner}</g>`;
 const grave6 = (t) => GRAVE6().some(([a, b]) => t >= a && t < b);
 const gv6 = (t, o) => { const g = grave6(t); return { nofx: o.nofx === undefined ? g : o.nofx, ...(o.noreact === undefined ? (g ? { noreact: 1 } : {}) : { noreact: o.noreact }) }; };
 const bCU = (who, t, side = "L", poses, o = {}) => stageCast(who, o.x || (side === "L" ? 640 : 1280), o.y || 1430, o.h || 1120, t, { flip: o.flip === undefined ? side === "R" : o.flip, look: o.look === undefined ? (side === "L" ? 3 : -3) : o.look, poses: poses || [[0, "sit"]], ...gv6(t, o) });
@@ -48,7 +53,7 @@ function ceilingP(t, o = {}) { const u = o.sag || 0, sp = o.split || 0; let s = 
   return s; }
 // falling ceiling: panels, plaster and a sheet of water coming down over a w x h area, u 0..1
 const collapseFX = (t, u, w = 1500, h = 900) => { let s = ""; if (u <= 0) return ""; for (let i = 0; i < 16; i++) { const x = (rnd(i, 3) - .5) * w, d = rnd(i, 4) * .35, k = clamp((u - d) / .5), y = lerp(-h * .6, h * .45, k * k) + 40 * rnd(i, 5), r = 300 * k * (rnd(i, 6) - .5), ww = 120 + 160 * rnd(i, 7); s += `<rect x="${n2(x - ww / 2)}" y="${n2(y)}" width="${n2(ww)}" height="${n2(50 + 70 * rnd(i, 8))}" fill="${["#CFCABC", "#A9A08A", "#6B4A2A", "#C7C2B4"][i % 4]}" ${OL(5)} transform="rotate(${n2(r)} ${n2(x)} ${n2(y)})"/>`; }
-  s += `<rect x="${n2(-w * .3)}" y="${n2(-h * .6)}" width="${n2(w * .6)}" height="${n2(h * 1.1 * clamp(u * 1.6))}" fill="#DCEAF2" opacity="${n2(.5 * (1 - clamp((u - .6) / .4)))}" filter="url(#b10)"/>`;
+  s += `<ellipse cx="0" cy="${n2(-h * .6 + h * .55 * clamp(u * 1.6))}" rx="${n2(w * .26)}" ry="${n2(h * .6 * clamp(u * 1.6) + 40)}" fill="#DCEAF2" opacity="${n2(.38 * (1 - clamp((u - .6) / .4)))}" filter="url(#b30)"/>`;   /* QA round 2: a soft sheet of water, no hard-edged rectangle */
   for (let i = 0; i < 9; i++) s += `<ellipse cx="${n2((rnd(i, 13) - .5) * w)}" cy="${n2(h * .45 - 60 * rnd(i, 14))}" rx="${n2(160 * clamp(u * 1.5 - .4))}" ry="${n2(70 * clamp(u * 1.5 - .4))}" fill="#D6D1C4" opacity=".55" filter="url(#b10)"/>`;
   return s; };
 const ropeP = (a, b, sag = 0, w = 9) => { const d = `M${n2(a[0])} ${n2(a[1])} Q${n2((a[0] + b[0]) / 2)} ${n2((a[1] + b[1]) / 2 + sag)} ${n2(b[0])} ${n2(b[1])}`; return `<path d="${d}" stroke="${INK4}" stroke-width="${w + 6}" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#E0812A" stroke-width="${w}" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#F2B66A" stroke-width="3" fill="none" stroke-dasharray="14 12"/>`; };

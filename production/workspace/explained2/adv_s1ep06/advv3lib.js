@@ -15,10 +15,10 @@
 const OB = (x, y, w, h) => `<rect data-obst="v3" x="${n2(x)}" y="${n2(y)}" width="${n2(w)}" height="${n2(h)}" fill="none" stroke="none"/>`;
 // BUT WAIT! (the counter-example) and NEW IDEA! (the hypothesis, with a light bulb): pills that spring in at t0
 const butWait = (t, t0, x, y, k = 1) => t < t0 - .02 ? "" : TF(x, y, k, OB(-160, -45, 320, 90)) + chipIn(t, t0, x, y, "BUT WAIT!", 50 * k, "#FF8A1F", "#fff");
-const ideaTag = (t, t0, x, y, txt, k = 1) => t < t0 - .02 ? "" : `<g data-lab="1">${TF(x, y, k * spring(t, t0, .4), `<g transform="translate(${n2(-tw("NEW IDEA: " + txt, 44, 700) / 2 - 112)} 0)">`
+const ideaTag = (t, t0, x, y, txt, k = 1) => t < t0 - .02 ? "" : `<g data-lab="1">${TF(x, y, k * spring(t, t0, .4), `<g transform="translate(${n2(-tw("NEW IDEA: " + txt, 44, 700, "Fredoka", 2) / 2 - 112)} 0)">`
   + `<circle cx="0" cy="-8" r="34" fill="#FFE27A" stroke="${INK4}" stroke-width="6"/><rect x="-14" y="22" width="28" height="18" rx="5" fill="#C9D6E3" stroke="${INK4}" stroke-width="5"/>`
   + [0, 1, 2, 3, 4].map((i) => `<path d="M0 -58 V-74" stroke="#FFC83A" stroke-width="7" stroke-linecap="round" transform="rotate(${-60 + i * 30} 0 -8)" opacity="${n2(.6 + .4 * Math.sin(t * 6 + i))}"/>`).join("") + `</g>`
-  + OB(-tw("NEW IDEA: " + txt, 44, 700) / 2 - 110, -90, tw("NEW IDEA: " + txt, 44, 700) + 160, 150) + tpill(28, 0, "NEW IDEA: " + txt, 44, "#FFF8EA", INK4, { w: 700 }))}</g>`;
+  + OB(-tw("NEW IDEA: " + txt, 44, 700, "Fredoka", 2) / 2 - 110, -90, tw("NEW IDEA: " + txt, 44, 700, "Fredoka", 2) + 160, 150) + tpill(28, 0, "NEW IDEA: " + txt, 44, "#FFF8EA", INK4, { w: 700, ls: 2 }))}</g>`;   /* S1 EP6 QA round 2: letter-spacing ("LIVE" read "LVE") */
 
 /* ---------------- the props ---------------- */
 // Grandpa Chinchilla asleep in his armchair (a code drawing: an older grey chinchilla, round ears, white eyebrows and whiskers, little

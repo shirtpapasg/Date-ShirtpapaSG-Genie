@@ -1,10 +1,11 @@
-# TheOneApp, ADVENTURE S1 EP6 "Seven Days to the Swarm" (script v2): THE 2D BUILD. STATE (17 Dec 2026, after QA round 1)
+# TheOneApp, ADVENTURE S1 EP6 "Seven Days to the Swarm" (script v2): THE 2D BUILD. STATE (18 Dec 2026, after QA rounds 1 and 2)
 The teacher, 17 Dec 2026: "no 3D video for now. Too expensive to make." and then "Make them in 2D". The approved script v2 (vault
 `Plans/videos/Adventure/s1_ep06_seven_days_script.md`, written for 3D) is built here line for line with the 2D Adventure pipeline, on S1 EP3's
 code (`adv_s1ep03/`, untouched). The rules: vault `Reference/Adventure-Rules.md`, with the 17 Dec rule (the audience is now 16-year-olds;
 homes lost, people injured, lives at risk; some blood and injury, never gory; serious and tense, not cute).
 **Built: the whole episode, 11:14.3 with the 18 s intro placeholder (the story body alone 10:56.3), 1920x1080 at 60 fps.**
-**QA round 1 (an independent QA, verdict PASS WITH FIXES) is done: see "QA round 1" below; its list is `qa/QA_round1.md`.**
+**QA round 1 (an independent QA, verdict PASS WITH FIXES) and QA round 2 (its code faults) are done: see the two sections below; the
+lists are `qa/QA_round1.md` and `qa/QA_round2.md`.**
 **A PREVIEW: NOT uploaded; nothing on YouTube, in TheOneApp, on the website or in the vault changed; no other session was messaged.**
 
 ## The three files (session scratchpad `adv_ep06/`; not committed)
@@ -166,6 +167,40 @@ the pupa upright in its girdle; the bandaged man in the hall has a moustache and
 chest; putting her against the bench hid Auntie Mei). **Left for the teacher, unchanged:** the stand-in looks, the guest voices, the
 serious-face paintings, LAST PUPA: 7 DAYS, "That's severe dengue", "can't live without water", the rest of the ending.
 **The like-and-subscribe beat shows the plain, cheering buddies** (the shared kit): Basil without his sling, Momo without her cloth.
+
+## QA round 2 (17-18 Dec 2026): what was fixed
+The list is `qa/QA_round2.md`. **No spoken word, no voice take and no sound changed**: the timeline and all 354 cues are identical, so
+the sound track of the round-1 body was copied as it is (`finish.sh` with `AUDIO_FROM`: no new mix, no new encode). The logo pill and
+the corner clock changed, so the whole picture was rendered again (132 chunks).
+**Must-fix:**
+1. **The sparkles at a301** (Pip's pose swap, full 5:30.4): the grave range now runs from the Fog Man's a215 to a302 (`e6art2.js GRAVE6`).
+2. **Smiles in grave lines** (interim, until the serious-face paintings come):
+   - **Momo:** in the grave stretches her sitting / talking painting never shows the closed ":3" frame: the half-open frame stands in
+     for it (`lib.js` hook `window.MOUTHMIN`, set in `e6art2.js`), and where she listens in those stretches she is in the sitting pose
+     (so the rule applies) or surprised.
+   - **Pip:** in his four listed grave lines he has his BACK to us (the painted back pose, which the engine keeps while he speaks): a103
+     (facing the fog in the garden), a114 (looking at the eggs), a301 (at the map, with Momo facing us), x05 (looking up at the
+     sagging ceiling). The speaker is still in each shot and no cut was added.
+   - **Basil:** his run through the dark hall (both rescue shots) is a dark shape (`dim6`, 30 % brightness), so the run cycle's grin
+     does not read; "Leave it to the expert." (x09) is now a WIDE at the foot of the ladder at night with Basil as a dark shape.
+     **Not changed:** x16 ("We nearly died for a roof...", full 9:28) is still a close-up of his smiling talking painting, because the
+     shot is about his bound arm; it needs the serious painting.
+3. **Text past its box:** the cause was letter-spacing left out of the box widths (the canvas measure itself was right). Fixed in the
+   corner clock and its SICK part, the LAST PUPA box, GLITCH's header sign and the rule tags (`glitch3.js`, `advbase.js`), the dark
+   sound-word, and the NEW IDEA pill; the logo pill is now as wide as its measured text. **New check `textbox_check.js`**: every
+   <text> drawn must lie inside its own box (the nearest filled rect drawn before it that holds its centre), 3 px clear of the left
+   and right edges; on the round-1 page it listed 29 crossings (the clock, LAST PUPA, the headers), now **PASS, 0**
+   (`qa/textbox_check.txt`: 803 sample times, 4929 text runs, 4714 with a box). It does not look at comic sound-words or at text under
+   9 px tall (a bubble in the first frames of its pop-in), and it cannot see the logo's tspan pill separately from its text run.
+**Nice-to-have, done:** the yard sign is whole in the Day 3 montage (full 4:52) and out of frame in z01 (full 9:44); the UP2 badge is
+never mirrored (`G3NOFLIP` in `gIcon`, un-flipped in the `g3` wrapper); the collapse has a soft sheet of water and a soft dark doorway
+in place of the two hard rectangles; NEW IDEA pills have letter-spacing; no sparkles at a104 and a111.
+**Not done:** Basil's sling and Momo's cloth in the like-and-subscribe beat (the shared kit draws and hops the buddies itself; an
+overlay would not follow the hops, and the kit must not be edited); x16 (above); Pip's other tense lines outside the QA's list still
+show the smiling talking painting (c06, c09, a204, a205, a305, a317, a322, x06, x13).
+**After a machine restart on 18 Dec** the memory disk was empty: the voice recordings (with `voice/a311_take1.wav`), the mix and the
+chunks are gone. They can be made again (`make_voice.py`, then `fix_a311.py`, `song.js`), but a new recording is a new take, so this
+build keeps the round-1 sound track by copying it from the round-1 body file.
 
 ## Checks (17 Dec 2026, on the final files after QA round 1)
 Outputs (session scratchpad `adv_ep06/`): `adventure_s1ep06_2d_full.mp4` (177.4 MB), `adventure_s1ep06_2d_body.mp4` (177.0 MB),

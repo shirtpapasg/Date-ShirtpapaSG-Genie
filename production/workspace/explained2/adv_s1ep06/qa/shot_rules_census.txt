@@ -113,7 +113,7 @@ STAGED-SHOT CHECK: 149 shots, 148 cuts, 101 voiced lines, 6859 samples, END 656.
   ok   shot 111 WIDE : gap x07 ends 488.53 | cut 494.35 | x08 starts 497.37
   ok   shot 112 CU   : gap x07 ends 488.53 | cut 497.02 | x08 starts 497.37
   ok   shot 113 INS  : gap x08 ends 501.36 | cut 501.59 | x09 starts 504.81
-  ok   shot 114 CU   : gap x08 ends 501.36 | cut 504.46 | x09 starts 504.81
+  ok   shot 114 WIDE : gap x08 ends 501.36 | cut 504.46 | x09 starts 504.81
   ok   shot 115 WIDE : gap x09 ends 505.99 | cut 506.21 | x10 starts 513.44
   ok   shot 116 WIDE : gap x09 ends 505.99 | cut 509.71 | x10 starts 513.44
   ok   shot 117 TWO  : gap x09 ends 505.99 | cut 513.09 | x10 starts 513.44
@@ -263,8 +263,8 @@ STAGED-SHOT CHECK: 149 shots, 148 cuts, 101 voiced lines, 6859 samples, END 656.
   ok   110 WIDE  momo+people-leave      -> 111 WIDE  roof-lake+plug+pupae  
   ok   111 WIDE  roof-lake+plug+pupae   -> 112 CU    momo+torch+dark-hall  
   ok   112 CU    momo+torch+dark-hall   -> 113 INS   beam-splits+last-bed  
-  ok   113 INS   beam-splits+last-bed   -> 114 CU    basil+no-joke         
-  ok   114 CU    basil+no-joke          -> 115 WIDE  basil-sprints+empty-rows
+  ok   113 INS   beam-splits+last-bed   -> 114 WIDE  basil+no-joke+ladder  
+  ok   114 WIDE  basil+no-joke+ladder   -> 115 WIDE  basil-sprints+empty-rows
   ok   115 WIDE  basil-sprints+empty-rows -> 116 WIDE  ceiling-falls+basil-carries-mei+strut
   ok   116 WIDE  ceiling-falls+basil-carries-mei+strut -> 117 TWO   basil+momo+mei+blue-light
   ok   117 TWO   basil+momo+mei+blue-light -> 118 MED   officer+plug-out+parapet
@@ -308,7 +308,7 @@ STAGED-SHOT CHECK: 149 shots, 148 cuts, 101 voiced lines, 6859 samples, END 656.
   ok: no face, hat, bubble or sound-word cut by the frame edge
   close-up shot 10: headroom 22.3-37.0 % of the height (target about 8-12 %)
   close-up shot 14: headroom 18.1-31.7 % of the height (target about 8-12 %)
-  close-up shot 19: headroom 16.0-31.8 % of the height (target about 8-12 %)
+  close-up shot 19: headroom 34.2-37.2 % of the height (target about 8-12 %)
   close-up shot 20: headroom 14.0-37.0 % of the height (target about 8-12 %)
   close-up shot 23: headroom 18.1-19.4 % of the height (target about 8-12 %)
   close-up shot 24: headroom 22.3-25.0 % of the height (target about 8-12 %)
@@ -317,7 +317,7 @@ STAGED-SHOT CHECK: 149 shots, 148 cuts, 101 voiced lines, 6859 samples, END 656.
   close-up shot 48: headroom 13.0-37.2 % of the height (target about 8-12 %)
   close-up shot 50: headroom 18.2-19.4 % of the height (target about 8-12 %)
   close-up shot 53: headroom 22.5-36.3 % of the height (target about 8-12 %)
-  close-up shot 64: headroom 15.8-35.6 % of the height (target about 8-12 %)
+  close-up shot 64: headroom 26.3-29.1 % of the height (target about 8-12 %)
   close-up shot 71: headroom 18.0-33.5 % of the height (target about 8-12 %)
   close-up shot 72: headroom 13.5-29.8 % of the height (target about 8-12 %)
   close-up shot 73: headroom 10.6-14.6 % of the height (target about 8-12 %)
@@ -328,11 +328,10 @@ STAGED-SHOT CHECK: 149 shots, 148 cuts, 101 voiced lines, 6859 samples, END 656.
   close-up shot 90: headroom 15.9-35.5 % of the height (target about 8-12 %)
   close-up shot 95: headroom 17.4-32.9 % of the height (target about 8-12 %)
   close-up shot 98: headroom 14.9-30.6 % of the height (target about 8-12 %)
-  close-up shot 104: headroom 13.0-29.3 % of the height (target about 8-12 %)
-  close-up shot 106: headroom 14.4-31.4 % of the height (target about 8-12 %)
+  close-up shot 104: headroom 25.7-29.0 % of the height (target about 8-12 %)
+  close-up shot 106: headroom 34.3-37.3 % of the height (target about 8-12 %)
   close-up shot 108: headroom 18.3-21.4 % of the height (target about 8-12 %)
   close-up shot 112: headroom 16.8-38.1 % of the height (target about 8-12 %)
-  close-up shot 114: headroom 18.0-39.2 % of the height (target about 8-12 %)
   close-up shot 120: headroom 18.3-21.4 % of the height (target about 8-12 %)
   close-up shot 124: headroom 37.1-37.1 % of the height (target about 8-12 %)
   close-up shot 126: headroom 20.0-32.8 % of the height (target about 8-12 %)

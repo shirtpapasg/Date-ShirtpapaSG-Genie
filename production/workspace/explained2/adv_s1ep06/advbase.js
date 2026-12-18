@@ -92,12 +92,16 @@ const ruleById = (id) => RULES().find((r) => r.id === id);
 const rulesOpen = (t) => RULES().filter((r) => t >= r.q && t < r.beat);
 const qBadge = (t, t0, x, y, k = 1) => t < t0 - .02 ? "" : `<g data-lab="1">${TF(x, y, k * spring(t, t0, .35) * (1 + .05 * Math.sin((t - t0) * 5)), OB(-50, -50, 100, 100) + `<circle r="46" fill="#FF8A1F" stroke="${INK4}" stroke-width="8"/><text x="0" y="22" font-family="Fredoka" font-weight="700" font-size="66" text-anchor="middle" fill="#fff" stroke="${INK4}" stroke-width="3" paint-order="stroke">?</text>`, 8 * Math.sin((t - t0) * 2.2))}</g>`;
 { const _s = g3Sign; g3Sign = function (t, t0, x, y, txt, o = {}) { const r = RULES().find((R) => R.txt === txt); if (!r) return _s(t, t0, x, y, txt, o);
-    const beaten = t >= r.beat, w = tw(txt, 44, 700) + 70, k = o.k || 1;
+    const beaten = t >= r.beat, w = tw(txt, 44, 700, "Fredoka", 2) + 76, k = o.k || 1;
     return (t >= t0 ? TF(x, y, k, OB(-w / 2 - 10, -50, w + 20, 100)) : "") + _s(t, t0, x, y, txt, o) + (beaten && t >= t0 ? TF(x - (w / 2 + 44) * k, y, k * spring(t, r.beat, .3), `<circle r="38" fill="#fff" stroke="${INK4}" stroke-width="7"/><path d="M-16 -16 L16 16 M16 -16 L-16 16" stroke="#E1251B" stroke-width="11" stroke-linecap="round"/>` + OB(-42, -42, 84, 84)) : "")
       + (t >= t0 && !beaten ? (t >= r.q ? qBadge(t, Math.max(r.q, t0), x + (w / 2 + 74) * k, y, 1.35 * k) : qBadge(t, t0 + .1, x + (w / 2 + 50) * k, y, .8 * k)) : "")   /* the review note: a small ? from the rule's first frame, the big one from the counter-example */
       + (beaten && t >= t0 && !o.noRight ? chipIn(t, r.beat + .15, x, y + 84 * k, "✓ " + r.right, 44 * k, P.leafDeep, "#fff") : ""); }; }
-const ruleTag = (t, id, t0, x = 960, y = 92, o = {}) => { const r = ruleById(id), k = o.k || .82, hw = (tw(r.txt, 44, 700) + 70) * k / 2; return g3Sign(t, t0, clamp(x, 420 + hw + 90 * k, (y < 170 ? 1330 : 1920 - 150 * k) - hw), y, r.txt, { k, noRight: o.noRight }); };
-{ const _g = g3; g3 = function (t, x, y, h, o = {}) { const s = _g(t, x, y, h, o); if (o.noq) return s; const op = rulesOpen(t); if (!op.length) return s;
+const ruleTag = (t, id, t0, x = 960, y = 92, o = {}) => { const r = ruleById(id), k = o.k || .82, hw = (tw(r.txt, 44, 700, "Fredoka", 2) + 76) * k / 2; return g3Sign(t, t0, clamp(x, 420 + hw + 90 * k, (y < 170 ? 1330 : 1920 - 150 * k) - hw), y, r.txt, { k, noRight: o.noRight }); };
+// S1 EP6 QA round 2: the logo pill is as wide as its measured text ("TheOneApp, Adventure" ran past the old fixed pill)
+logo = function (t, x = 44, y = 34, s = .86) { const b = 1 + .22 * loud("heart", t), W = 64 + tw("TheOneApp, " + (window.SERIES_NAME || "Explained"), 29, 700) + 30;
+  return G(x, y, s, `<g filter="url(#dropS)"><rect x="0" y="0" width="${n2(W)}" height="64" rx="32" fill="${P.ink}"/></g><g transform="translate(34 32) scale(${n2(b)})"><circle r="19" fill="url(#gSun)"/><path d="M0 10 c-11-8-13-15-8-19 c4-3 7 0 8 3 c1-3 4-6 8-3 c5 4 3 11-8 19z" fill="${P.ink}"/></g>
+  <text x="64" y="43" font-family="Fredoka" font-weight="700" font-size="29" fill="#fff">TheOneApp<tspan fill="${P.sun}">, ${window.SERIES_NAME || "Explained"}</tspan></text>`); };
+{ const _g = g3; g3 = function (t, x, y, h, o = {}) { if (o.held) o = { ...o, held: o.held.split("G3NOFLIP").join(o.flip ? "scale(-1 1)" : "") };   /* QA round 2: a badge on his screen (UP2) is never mirrored when he faces the other way */ const s = _g(t, x, y, h, o); if (o.noq) return s; const op = rulesOpen(t); if (!op.length) return s;
     const q0 = Math.max(...op.map((r) => r.q)), fl = o.flip ? -1 : 1, zx = o.zip ? 900 * eio(clamp(o.zip)) * (o.zipDir || 1) : 0;
     return s + qBadge(t, q0, x + zx + fl * .42 * h, y - 1.02 * h, Math.max(.45, Math.min(1.1, h / 520))); }; }
 // a wrong SIGN or LABEL in the world: its small orange ? from its first frame (the review note), the bigger one from t1
