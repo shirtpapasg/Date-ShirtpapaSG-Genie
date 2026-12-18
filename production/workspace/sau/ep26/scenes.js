@@ -81,7 +81,7 @@ S.coldOpen = (() => { const s = scene("coldOpen", "#f3ead2", "#e2d8bd"), st = xW
 /* ======================================================================================================================
    LAST TIME'S ANSWER (EP25's Think-about-it). "Not quite, Basil!": the card "✗ only at night" -> an HDB estate in the sun, a small Aedes;
    "Aedes: mostly daytime" (NEA, WHO); "a disease called dengue" said calmly -> LAST TIME: "How can a mosquito find you, even in the dark?"
-   -> an HDB bedroom at dusk: the pupil breathes out blue curls of carbon dioxide; far away a mosquito; "more than 9 m (30 ft)" -> on
+   -> an HDB bedroom at dusk: the pupil breathes out blue curls of carbon dioxide; far away a mosquito; "more than 9 m" -> on
    "Closer" one row of cues lights in turn: carbon dioxide · smell · warmth. Key word CARBON DIOXIDE. */
 S.answer = (() => { const s = scene("answer", "#58b4ee", "#dff4ff"), st = xWhole(s);
   s.A = nG(st); s.camA = nG(s.A); s.est = q9Estate(s.camA, {num: "226"}); s.sun = emo(s.camA, 0, 0, 180, "☀️"); s.mzA = cMoz(s.camA, {female: true});
@@ -92,7 +92,7 @@ S.answer = (() => { const s = scene("answer", "#58b4ee", "#dff4ff"), st = xWhole
   el("rect", xA({x: 1180, y: 250, width: 380, height: 250, fill: "#1d2b53", "stroke-width": 10}), s.camC); emo(s.camC, 1290, 330, 70, "🌙");
   s.kC = xKidN(s.camC); s.sw = [0, 1, 2].map(() => eSwirl(s.camC)); s.mzC = cMoz(s.camC, {female: true});
   s.dist = nG(s.camC); el("path", {d: "M560 760 H1480", stroke: "#fff", "stroke-width": 8, "stroke-dasharray": "22 14"}, s.dist); [560, 1480].forEach(x => el("path", {d: `M${x} 730 V790`, stroke: "#fff", "stroke-width": 8}, s.dist));
-  s.dl = chip(s.camC, "more than 9 m (30 ft)", "#0077b6", {fs: 46}); s.green = nG(s.camC); seed = 12; for (let i = 0; i < 6; i++) el("path", {d: `M${560 + i * 30} ${560 + (i % 3) * 30} q30 -24 60 0 t60 0`, fill: "none", stroke: "#80ed99", "stroke-width": 10, "stroke-linecap": "round"}, s.green);
+  s.dl = chip(s.camC, "more than 9 m", "#0077b6", {fs: 46}); s.green = nG(s.camC); seed = 12; for (let i = 0; i < 6; i++) el("path", {d: `M${560 + i * 30} ${560 + (i % 3) * 30} q30 -24 60 0 t60 0`, fill: "none", stroke: "#80ed99", "stroke-width": 10, "stroke-linecap": "round"}, s.green);
   s.warm = el("circle", {cx: 470, cy: 520, r: 200, fill: "#ff9f1c", opacity: 0, filter: "url(#blur)"}, s.camC);
   s.row = nG(s.C); el("rect", xA({x: -720, y: -90, width: 1440, height: 180, rx: 40, fill: "#fff", "stroke-width": 8}), s.row);
   s.cues = [["💨", "carbon dioxide"], ["👃", "smell"], ["🌡️", "warmth"]].map(([e, n], i) => { const g = nG(s.row, {transform: `translate(${-470 + i * 470} 0)`}); g.bg = el("rect", {x: -210, y: -70, width: 420, height: 140, rx: 30, fill: "#ffd166", opacity: 0}, g); emo(g, -140, 0, 80, e); xT(g, 40, 18, n, 50, INK, {class: ""}); return g; });
@@ -136,24 +136,23 @@ S.corridor = (() => { const s = scene("corridor", "#f3ead2", "#e2d8bd"), st = xW
 
 /* ======================================================================================================================
    THE TURN (turn): the flowerpot plate, the life-cycle loop above it (egg · larva · pupa · adult, arrows round, no numbers) -> on "even" a
-   20-cent coin beside a coin-sized drop of water: that is enough -> on "No water" a hand lifts the plate and tips the water into the floor
-   trap; the loop's larva and pupa turn grey and the arrows stop (the egg card stays). Key word STAGNANT WATER. */
+   20-cent coin beside a coin-sized drop of water: that is enough -> on "No water" the drop of water on the floor is crossed out; the
+   loop's larva and pupa turn grey and the arrows stop (the egg card stays). Key word STAGNANT WATER. 22 Dec (the checker: the plate tip
+   was shown four times): the plate tip stays only in the B-L-O-C-K "L" and at the close. */
 S.turn = (() => { const s = scene("turn", "#caf0f8", "#ade8f4"), st = xWhole(s);
   s.A = nG(st); s.camA = nG(s.A); eBg(s.camA, "#caf0f8", "#ade8f4"); el("rect", {x: -700, y: 820, width: 3300, height: 600, fill: "#c9c2b2"}, s.camA);
   s.pot = q9Pot(s.camA, {plant: false}); s.loop = cLoop(s.camA, 330, {k: .7}); s.lA = g19Label(s.A, "clean, stagnant water", "#2a9d8f", 52);
   s.B = nG(st); eBg(s.B, "#fff3c4", "#ffe8a3"); s.coin = cCoin(s.B, 150); s.drop = cDrop(s.B, 150); s.eq = xT(s.B, 0, 0, "=", 140, "#6c757d", {class: ""}); s.lB = g19Label(s.B, "as little as a 20-cent coin", "#e85d04", 54);
   s.C = nG(st); s.camC = nG(s.C); eBg(s.camC, "#caf0f8", "#ade8f4"); el("rect", {x: -700, y: 820, width: 3300, height: 1800, fill: "#c9c2b2"}, s.camC);
-  s.trap = nG(s.camC); el("ellipse", xA({cx: 0, cy: 0, rx: 110, ry: 28, fill: "#8d99ae", "stroke-width": 5}), s.trap); for (let i = -3; i <= 3; i++) el("line", {x1: i * 26, y1: -18, x2: i * 26, y2: 18, stroke: INK, "stroke-width": 3}, s.trap);
-  s.pl = ePlate(s.camC, {grip: 110}); s.str = cStream(s.camC); s.loopC = cLoop(s.camC, 330, {k: .7}); s.stamp = xRubber(s.C, "NO WATER, NO NEW MOSQUITOES!", "#2d6a4f", 64);
+  s.dropC = cDrop(s.camC, 170); s.xC = xCross(s.camC, 120); s.loopC = cLoop(s.camC, 330, {k: .7}); s.stamp = xRubber(s.C, "NO WATER, NO NEW MOSQUITOES!", "#2d6a4f", 64);
   s.run = t => { const a = (w, f) => xW("turn", w, f), t0 = SC.turn.t0, tB = a("even", .5) - .1, tC = a("no", .8) - .15;
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, t >= tC);
     eCam(s.camA, t, [[t0, 810, 480, 1], [tB, 700, 560, 1.12]]); tf(s.pot, "translate(420 830) scale(1.3)"); tf(s.loop, `translate(1080 470) scale(${Math.max(0, pop(t, t0 + .2)) * .8})`);
     s.loop.ar.forEach((q, i) => op(q, .4 + .6 * on(t, t0 + .6 + i * .5, 1e9, .2))); popAt(s.lA, 420, 230, t, a("stagnant", .5));
     const kS = SHORT ? 1.5 : 1; popAt(s.coin, SHORT ? 560 : 500, 460, t, tB + .1, kS); popAt(s.drop, SHORT ? 1190 : 1120, 480, t, tB + .5, kS); popAt(s.eq, SHORT ? 875 : 810, 500, t, tB + .4, kS); popAt(s.lB, SHORT ? 870 : 810, SHORT ? 760 : 800, t, a("coin", .7) - .2, SHORT ? 1.4 : 1);
-    // the plate is lifted over the drain and tipped more and more: the pool runs to the low (right) rim and pours off it into the drain
-    const k = ease(ramp(t, tC + .1, tC + .7)), th = 46 * ease(ramp(t, tC + .35, tC + 2)); tf(s.trap, "translate(700 900)");
-    ePlateTip(s.pl, s.str, lerp(420, 505, k), lerp(830, 600, k), th, ramp(t, tC + .9, tC + 2.2), 712, 892, t, clamp((th - 16) / 8));
-    tf(s.loopC, "translate(1260 430) scale(.85)"); const g = ramp(t, tC + 1.6, tC + 2.4); s.loopC.st.forEach((q, i) => op(q, i === 0 ? 1 : 1 - .72 * g)); s.loopC.ar.forEach(q => op(q, 1 - .8 * g));
+    // "No water": the little drop of water on the floor, crossed out; then no larva and no pupa
+    popAt(s.dropC, 600, 840, t, tC + .05); popAt(s.xC, 600, 800, t, tC + .4);
+    tf(s.loopC, "translate(1260 430) scale(.85)"); const g = ramp(t, tC + .9, tC + 1.7); s.loopC.st.forEach((q, i) => op(q, i === 0 ? 1 : 1 - .72 * g)); s.loopC.ar.forEach(q => op(q, 1 - .8 * g));
     eCam(s.camC, t, [[tC, 810, 480, 1], [tC + 4, 900, 500, 1.08]]); xStampRun(s.stamp, SHORT ? 870 : 650, SHORT ? 90 : 125, t, a("mosquitoes#2", .9) - .1, -4); };
   return s; })();
 
@@ -164,7 +163,11 @@ S.turn = (() => { const s = scene("turn", "#caf0f8", "#ade8f4"), st = xWhole(s);
    changed ("every other day"); K (a landed house) a grown-up on a ladder clears the roof gutter. One row of actions. */
 S.wipeout = (() => { const s = scene("wipeout", "#ffd6a5", "#fdffb6"), st = xWhole(s);
   s.T = nG(st); s.camT = nG(s.T); s.est = q9Estate(s.camT, {num: "514", col: "#e63946"}); s.title = eNote(s.T, ["MOZZIE WIPEOUT", "NEA, the National Environment Agency"], "#d62828", 84);
-  s.week = chip(s.T, "📅 AT LEAST ONCE A WEEK", "#2d6a4f", {fs: 52}); s.walk = [["#3a86ff", 1], ["#e76f51", -1], ["#2a9d8f", 1]].map(([c, d]) => { const q = g19Person(s.camT, {col: c, h: 150, skin: d > 0 ? SKN : SKN2, face: d}); q.d = d; return q; });
+  s.week = chip(s.T, "📅 AT LEAST ONCE A WEEK", "#2d6a4f", {fs: 52}); s.walk = [["#3a86ff", 1, "#1d3557"], ["#e76f51", -1, "#6a040f"], ["#2a9d8f", 1, "#ffb703"]].map(([c, d, cp]) => { const q = g19Person(s.camT, {col: c, h: 150, skin: d > 0 ? SKN : SKN2, face: d}); q.d = d;
+    /* 22 Dec (the checker read the left-walker as facing right): a nose and a cap's peak on the side each one faces (g19Person's inner group
+       flips with its direction), so at this size the way they face is plain */
+    el("path", xA({d: "M-50 -292 Q-54 -352 0 -346 Q52 -350 52 -298 Z", fill: cp, "stroke-width": 5}), q.i); el("path", xA({d: "M38 -306 Q86 -312 104 -296 Q86 -284 40 -292 Z", fill: cp, "stroke-width": 5}), q.i);
+    el("path", xA({d: "M45 -284 Q70 -272 46 -260", fill: d > 0 ? SKN : SKN2, "stroke-width": 5}), q.i); return q; });
   const room = (p, c1 = "#fdf0d5") => { const g = nG(p); eBg(g, c1, "#f6d7a7"); el("rect", xA({x: 1240, y: 200, width: 420, height: 380, fill: "#9bd0e8"}), g);
     [[1300, 330, 90, 250], [1430, 280, 110, 300], [1570, 360, 80, 220]].forEach(([x, y, w, h]) => { el("rect", {x, y, width: w, height: h, fill: "#fbf4e2", stroke: INK, "stroke-width": 3}, g); for (let r = 0; r < h / 30 - 1; r++) el("rect", {x: x + 8, y: y + 12 + r * 30, width: w - 16, height: 8, fill: "#f77f00", opacity: .6}, g); });
     el("rect", {x: 1240, y: 200, width: 420, height: 380, fill: "none", stroke: INK, "stroke-width": 10}, g); el("line", {x1: 1450, y1: 200, x2: 1450, y2: 580, stroke: "#fbf4e2", "stroke-width": 14}, g); el("line", {x1: 1240, y1: 380, x2: 1660, y2: 380, stroke: "#fbf4e2", "stroke-width": 12}, g);
@@ -186,10 +189,10 @@ S.wipeout = (() => { const s = scene("wipeout", "#ffd6a5", "#fdffb6"), st = xWho
   s.acts = ["Break up hardened soil", "Lift and empty flowerpot plates", "Overturn pails", "Change the water in vases", "Keep roof gutters clear"].map(n => chip(st, n, "#d62828", {fs: 50}));
   s.run = t => { const a = (w, f) => xW("sg1", w, f), t0 = SC.wipeout.t0, W = ["break", "lift", "overturn", "change", "keep"], T = W.map((w, i) => a(w, .3 + i * .15) - .55), END = SC.wipeout.t1;
     xVis(s.T, t < T[0]); s.P.forEach((p, i) => xVis(p, xIn(t, T[i], i < 4 ? T[i + 1] : 1e9)));
-    eCam(s.camT, t, [[t0, 810, 480, 1], [T[0], 810, 560, 1.15]]); s.walk.forEach((q, i) => q.go((i === 1 ? 1500 : 120 + i * 260) + q.d * 70 * (t - t0), 830 + i * 10, {dir: q.d})); popAt(s.title, SHORT ? 810 : 660, 230, t, a("mozzie", .4) - .2, SHORT ? 1 : .8); popAt(s.week, 810, 870, t, a("week", .5) - .1);
+    eCam(s.camT, t, [[t0, 810, 480, 1], [T[0], 810, 560, 1.15]]); s.walk.forEach((q, i) => q.go((i === 1 ? 1260 : 120 + i * 260) + q.d * 70 * (t - t0), 830 + i * 10, {dir: q.d})); popAt(s.title, SHORT ? 810 : 660, 230, t, a("mozzie", .4) - .2, SHORT ? 1 : .8); popAt(s.week, 810, 870, t, a("week", .5) - .1);
     tf(s.tiles, `translate(810 100) scale(${Math.max(0, pop(t, T[0] - .2)) * .85})`); const cur = T.filter(x => t >= x).length - 1;
     s.L.forEach((g, i) => { set(g.bg, "fill", i === cur ? "#ffd60a" : i < cur ? "#d8f3dc" : "#fff"); tf(g, `translate(${(i - 2) * 150} 0) scale(${i === cur ? 1.18 : 1})`); });
-    s.acts.forEach((c, i) => { popAt(c, 810, 220, t, T[i]); if (i !== cur) op(c, 0); });
+    s.acts.forEach((c, i) => { popAt(c, i === 4 ? 560 : 810, 220, t, T[i]); if (i !== cur) op(c, 0); });   /* K: left, clear of the grown-up's head */
     // B: the trowel breaks the crust
     let u = t - T[0]; tf(s.hp, "translate(700 820) scale(1.3)"); const jab = Math.max(0, Math.sin(u * 7)); tf(s.trw, `translate(${720 + 30 * Math.sin(u * 2)} ${460 + 50 * jab}) rotate(-20)`); tf(s.hB, `translate(${700 + 30 * Math.sin(u * 2)} ${300 + 50 * jab}) rotate(-60) scale(.7)`);
     op(s.hp.cr, 1 - ramp(u, .8, 1.6)); s.hp.bits.forEach((b, i) => { const k = ramp(u, .5 + i * .08, .9 + i * .08); tf(b, `translate(${(i - 6) * 6 * k} ${-30 * Math.sin(Math.PI * clamp(k)) })`); op(b, ramp(u, .4, .6)); });
@@ -200,11 +203,11 @@ S.wipeout = (() => { const s = scene("wipeout", "#ffd6a5", "#fdffb6"), st = xWho
     // O: the pail turns upside down
     u = t - T[2]; const ko = ease(ramp(u, .2, 1.8)), yo = 820 - 110 * Math.sin(Math.PI * ko); tf(s.pail, `translate(810 ${yo}) rotate(${180 * ko} 0 -110)`); cPailPour(s.strO, s.pail, 810, yo, 180 * ko, 1, 835, t);
     // C: the old water goes, fresh water in
-    u = t - T[3]; tf(s.vase, "translate(760 820) scale(1.3)"); const kd = ramp(u, .3, 1), kf = ramp(u, 1.4, 2.4); tf(s.vase.w, `translate(0 ${120 * kd - 120 * kf})`); set(s.vase.w, "fill", u > 1.2 ? "#a2e4ff" : WAT);
+    u = t - T[3]; tf(s.vase, "translate(760 820) scale(1.3)"); const kd = ramp(u, .3, 1), kf = ramp(u, 1.4, 2.4); { const kw = clamp(kd - kf); set(s.vase.w, "y", f1(-110 + 120 * kw)); set(s.vase.w, "height", f1(Math.max(0, 120 * (1 - kw)))); }   /* 22 Dec: the level drops inside the vase (a transform moved the clip too: the water showed under the vase) */ set(s.vase.w, "fill", u > 1.2 ? "#a2e4ff" : WAT);
     { const yj = lerp(420, 330, ramp(u, 1, 1.3)), aj = -(36 * ease(ramp(u, 1.05, 1.4)) + 22 * ramp(u, 1.4, 2.4)) * (1 - ramp(u, 2.45, 2.8)), [sx, sy] = cRot(-110, -120, aj), [ex, ey] = cRot(-50, -30, aj);
-      tf(s.jug, `translate(1120 ${yj}) rotate(${aj})`); op(s.jug, ramp(u, .9, 1.1)); s.strC.pour(1120 + sx, yj + sy, 782, 575, t, on(u, 1.4, 2.4, .15), Math.atan2(ey, Math.abs(ex)) * 180 / Math.PI); } popAt(s.eod, SHORT ? 1150 : 1300, SHORT ? 720 : 470, t, T[3] + .5); /* v2: off Basil's head */
+      tf(s.jug, `translate(1120 ${yj}) rotate(${aj})`); op(s.jug, ramp(u, .9, 1.1)); s.strC.pour(1120 + sx, yj + sy, 782, 575, t, on(u, 1.4, 2.4, .15), Math.atan2(ey, Math.abs(ex)) * 180 / Math.PI); } popAt(s.eod, SHORT ? 1150 : 400, SHORT ? 720 : 470, t, T[3] + .5); /* 22 Dec: left of the vase, clear of the jug (and of the buddies) */
     // K: a grown-up on a ladder clears the gutter
-    u = t - T[4]; tf(s.gut, "translate(810 160)"); tf(s.lad, "translate(1050 900)"); tf(s.gu, `translate(1060 ${lerp(900, 650, ease(ramp(u, 0, .8)))})`); s.gu.walk(u < .8 ? u * 10 : 0);
+    u = t - T[4]; tf(s.gut, "translate(810 160)"); tf(s.lad, "translate(1150 900)"); tf(s.gu, `translate(1160 ${lerp(900, 650, ease(ramp(u, 0, .8)))})`); s.gu.walk(u < .8 ? u * 10 : 0);
     tf(s.gu.arm, `translate(0 -210) rotate(${-122 + 12 * Math.sin(u * 6) * ramp(u, .8, 1)})`); /* v2: the hand reaches the gutter beside the head, not hidden behind it */ op(s.gut.leaves, 1 - ramp(u, 1, 2.4)); popAt(s.land, 400, 820, t, T[4] + .3);
     eCam(s.P[4], t, [[T[4], 810, 480, 1], [T[4] + 4, 900, 420, 1.1]]); };
   return s; })();
@@ -215,6 +218,7 @@ S.wipeout = (() => { const s = scene("wipeout", "#ffd6a5", "#fdffb6"), st = xWho
    inside one male, "Wolbachia (a natural bacterium)"; "males don't bite" -> a male meets a wild female; her eggs stay closed, a small ✗
    under them -> a row of HDB blocks, just over half lit: "53% OF HOMES · OCT 2026 (NEA)" -> "MORE THAN 70% LOWER DENGUE RISK IN RELEASE
    AREAS". Chip "Explored EP09 ▶". */
+const INS_S = [330, 300, .72];   /* a Short: the Wolbachia inset (x, y, scale) */
 S.wolbachia = (() => { const s = scene("wolbachia", "#58b4ee", "#dff4ff"), st = xWhole(s);
   s.A = nG(st); s.camA = nG(s.A); s.est = q9Estate(s.camA, {num: " ", col: "#2a9d8f"}); if (SHORT) el("rect", {x: -2000, y: 1030, width: 6000, height: 3000, fill: "#8fce7e"}, s.camA);   /* a Short: the grass reaches the bottom */ s.box = cRelease(s.camA); s.males = []; seed = 3;
   for (let i = 0; i < 14; i++) { const m = cMoz(s.camA, {}); m.a = rnd() * 6.28; m.r = 80 + rnd() * 260; m.v = .5 + rnd(); s.males.push(m); }
@@ -237,10 +241,10 @@ S.wolbachia = (() => { const s = scene("wolbachia", "#58b4ee", "#dff4ff"), st = 
     eCam(s.camD, t, [[tD, 810, 480, 1.08], [tD + 4.5, 860, 470, 1]]); popAt(s.big, 960, SHORT ? 520 : 600, t, tD + .1, SHORT ? .8 : 1);   /* a Short: smaller and higher, so its tip stays above the buddies' heads */ popAt(s.pct, SHORT ? 645 : 1400, SHORT ? 546 : 680, t, a("seventy", .5) - .3, SHORT ? .75 : 1);   /* a Short: left of the arrow, inside the frame */ popAt(s.r70, SHORT ? 790 : 810, 170, t, tD + .2, .82);   /* a Short: centred, so its right end stays out of the right 160 px */
     const tr = xHas("sg3", "these") ? a("these", .05) : a("project", .05) - .2, kz = ease(ramp(t, tr, tr + 1));
     eCam(s.camA, t, [[t0, 810, 480, 1], [t0 + 2, 900, 560, 1.15], [tr, 900, 560, 1.15], [tr + 1.2, 1150, 600, 1.4]]);
-    const BX = SHORT ? 1000 : 1200; tf(s.box, `translate(${BX} 800) scale(.8)`); const to = sgA ? xW("sg2", "more", .8) : tr; s.box.open(ease(ramp(t, to - .2, to + .3)));
+    const BX = SHORT ? 1000 : 1200; tf(s.box, `translate(${BX} 800) scale(.8)`); const to = sgA ? xW("sg2", "coming", .8) : tr; s.box.open(ease(ramp(t, to - .2, to + .3)));
     s.males.forEach((m, i) => { const u = t - to - i * .12; const k = clamp(u / 1.5); const x = BX + Math.cos(m.a + u * m.v) * m.r * k, y = 600 - 120 * k + Math.sin(m.a * 2 + u * m.v * 1.3) * m.r * .5 * k; cMozRun(m, x, y, .12, t, {flip: BX + Math.cos(m.a + (u + .04) * m.v) * m.r * clamp((u + .04) / 1.5) < x}); /* v2: faces the way it moves */ op(m, u > 0 ? 1 : 0); });
     if (sgA) popAt(s.trick, 810, 120, t, xW("sg2", "second", .4)); else op(s.trick, 0);
-    const tw = a("bacterium", .5) - .3; popAt(s.ins, 520, 430, t, tw, .9); op(s.ins, on(t, tw, tB - .05, .2)); popAt(s.nb, SHORT ? 790 : 520, SHORT ? 0 : 850, t, a("bite", .7) - .2);   /* a Short: in the sky above the inset (at 850 it fell behind the buddies) */
+    const tw = a("bacterium", .5) - .3; popAt(s.ins, SHORT ? INS_S[0] : 340, SHORT ? INS_S[1] : 440, t, tw, SHORT ? INS_S[2] : .7);   /* 22 Dec: smaller and further left, clear of the box and its "MALES" label */ op(s.ins, on(t, tw, tB - .05, .2)); popAt(s.nb, SHORT ? 790 : 520, SHORT ? 0 : 850, t, a("bite", .7) - .2);   /* a Short: in the sky above the inset (at 850 it fell behind the buddies) */
     popAt(s.ep9, SHORT ? 470 : 220, 190, t, a("project", .1) + .3, SHORT ? 1.3 : 1);
     // B: a male meets a wild female; her eggs stay closed
     // a Short: the whole meeting sits 180 higher, so the eggs' label clears the buddies (who stand above the captions)

@@ -18,7 +18,7 @@ function vPose(who, t) { if (!VPZ) { VPZ = [];
     add("basilT", "", "basil", "cheer", 2.4); add("momo1", "stop", "momo", "cheer", 2.4); add("pipT", "coin", "basil", "surprised", 1.8);
     add("wK", "week", "momo", "cheer", 2); add("basil2", "", "basil", "worried", 3); add("sg3", "bite", "basil", "surprised", 2); add("momoW", "hatch", "momo", "surprised", 2);
     add("momoW", "fewer", "pip", "cheer", 2); add("basilW", "seventy", "basil", "cheer", 2.6); add("basilW", "seventy", "momo", "cheer", 2.6);
-    add("in1", "cover", "pip", "pointing", 2); add("pipU", "too", "basil", "surprised", 2); add("pip2", "week", "momo", "cheer", 2);
+    add("in1", "cover", "pip", "pointing", 2); add("pipU", "too", "basil", "surprised", 2);
     add("tbB", "again", "basil", "cheer", 2); add("tbM", "smaller", "momo", "cheer", 2); add("tryB", "", "basil", "arms_crossed", 2.4); add("tryP", "fast", "basil", "oops", 3);
     add("tryP", "three", "pip", "pointing", 2.4); add("think", "paid", "basil", "thinking", 3); add("think", "paid", "momo", "thinking", 3); add("think", "paid", "pip", "thinking", 3);
     add("closeB", "", "basil", "pointing", 2); add("closeM", "warmth", "momo", "cheer", 1.6); }
@@ -52,7 +52,7 @@ const vTickOn = (g, good = true, r = 36) => { const m = good ? xTick(g, r) : xCr
   s.sec = el("line", {x1: 0, y1: 10, x2: 0, y2: -64, stroke: "#e63946", "stroke-width": 4, "stroke-linecap": "round"}, s.clk); el("circle", {r: 9, fill: "#e63946"}, s.clk);
   s.clkL = chip(s.camD, "3:30 in the afternoon", "#e85d04", {fs: 34});
   // the poster (no agency's branding: what NEA and the US CDC say, with the sources on it)
-  s.pos = nG(s.camD, {transform: "translate(1190 450)"}); el("rect", xA({x: -205, y: -250, width: 410, height: 520, rx: 18, fill: "#fffdf5", "stroke-width": 7}), s.pos);
+  s.pos = nG(s.camD, {transform: "translate(1265 262) scale(.66)"});   /* 22 Dec: on the wall above the plant, clear of it */ el("rect", xA({x: -205, y: -250, width: 410, height: 520, rx: 18, fill: "#fffdf5", "stroke-width": 7}), s.pos);
   el("rect", {x: -198, y: -243, width: 396, height: 86, rx: 12, fill: "#e63946"}, s.pos); xT(s.pos, 0, -186, "AEDES MOSQUITO", 44, "#fff", {class: ""});
   s.pm = q9Moz(s.pos, {female: true}); tf(s.pm, "translate(0 -82) scale(.36)"); s.pm.fly(0);
   s.pl = [["can spread", 40, "#1b1b3a", 38], ["DENGUE", 46, "#e63946", 96], ["☀️ bites mostly", 40, "#1b1b3a", 162], ["in the DAYTIME", 46, "#e85d04", 214]].map(([w, f, c, y]) => { const g = nG(s.pos); g.hl = el("rect", {x: -190, y: y - f * .95, width: 380, height: f * 1.25, rx: 10, fill: "#ffe14d", opacity: 0}, g); xT(g, 0, y, w, f, c, {class: ""}); return g; });
@@ -60,10 +60,13 @@ const vTickOn = (g, good = true, r = 36) => { const m = good ? xTick(g, r) : xCr
   // the three, and the mosquito (faces the way it flies)
   s.bD = {basil: xBud(s.camD, "basil"), momo: xBud(s.camD, "momo"), pip: xBud(s.camD, "pip")}; s.mzD = cMoz(s.camD, {female: true});
   s.qD = eQ(D, 200);
-  s.run = t => { r0(t); op(s.lB, 0); if (s.qB) { const tq = vC("hook", "what", vT0("hook") + 6.5) - .15; popAt(s.qB, 810, 70, t, tq, 1 + .06 * Math.sin(t * 5)); }
+  s.run = t => { r0(t); op(s.lB, 0);
+    { /* 22 Dec: the adult comes out at the pupa, stands on the water on "look", and flies on "flew" */ const tl = vC("hookP", "look", vT0("hookP") + 2.9), tw = vC("hookP", "flew", tl + .7), u = ease(ramp(t, tw, tw + 1.5));
+      cMozRun(s.mzB, lerp(505, 1100, u), lerp(752, 260, u), .38 + .07 * u, t, {still: t < tw}); op(s.mzB, ramp(t, tl - .1, tl + .2)); }
+    if (s.qB) { const tq = vC("hook", "what's", vT0("hook") + 3.6) - .15; popAt(s.qB, 810, 70, t, tq, 1 + .06 * Math.sin(t * 5)); const tP = vT0("hookP"); op(s.qB, ramp(t, tq - .05, tq + .1) * (1 - ramp(t, tP + .2, tP + .5))); }   /* 22 Dec: the "?" goes once Pip answers */
     const a = vT0("heartC"), t1 = SC.coldOpen.t1; xVis(D, t > a - .25); if (t < a - .25) return; op(D, ramp(t, a - .25, a + .15));
     const tp = vC("heartD", "poster", vT0("heartD") + .8), tq = vT0("pipC"), te = vT0("basilE");
-    eCam(s.camD, t, [[a, 810, 480, 1], [tp - .2, 810, 480, 1], [tp + .8, 1080, 470, 1.55], [te - .3, 1080, 470, 1.55], [te + .7, 700, 500, 1.15], [t1, 680, 500, 1.2]]);
+    eCam(s.camD, t, [[a, 810, 480, 1], [tp - .2, 810, 480, 1], [tp + .8, 1265, 282, 2], [te - .3, 1265, 282, 2], [te + .7, 700, 500, 1.15], [t1, 680, 500, 1.2]]);
     tf(s.sec, `rotate(${Math.floor(t) * 6})`); const th = vC("basilC", "half", a + 6); op(s.clkG, .55 * on(t, th - .2, th + 2.2, .3)); popAt(s.clkL, 680, 300, t, th + .4, .95); op(s.clkL, on(t, th + .4, tp - .2, .2));
     const W = [vC("pipC", "spread", tq + 1.2), vC("pipC", "dengue", tq + 2.4), vC("pipC", "bites", tq + 3.6), vC("pipC", "daytime", tq + 4.6)];
     s.pl.forEach((g, i) => op(g.hl, .85 * on(t, W[i] - .15, i === 3 ? t1 + 1 : W[i + 1] - .15, .15)));
@@ -92,7 +95,9 @@ S.lastQ = (() => { const s = scene("lastQ", "#0b1d3a", "#1d3557"), st = xWhole(s
   el("line", {x1: 1310, y1: 120, x2: 1310, y2: 520, stroke: INK, "stroke-width": 9}, s.cam1); el("line", {x1: 1080, y1: 320, x2: 1540, y2: 320, stroke: INK, "stroke-width": 9}, s.cam1);
   s.beam = el("path", {d: "M1080 520 L1540 520 L1200 1040 L420 1040 Z", fill: "#bde0fe", opacity: .08}, s.cam1);
   // the bed: headboard, a pillow, a sleeping child (only the head shows), the blanket over the rest
-  el("rect", xA({x: 60, y: 520, width: 60, height: 400, rx: 14, fill: "#6d4c41", "stroke-width": 7}), s.cam1); el("rect", xA({x: 60, y: 700, width: 900, height: 120, rx: 16, fill: "#8d6e63", "stroke-width": 7}), s.cam1);
+  el("rect", xA({x: 60, y: 520, width: 60, height: 400, rx: 14, fill: "#6d4c41", "stroke-width": 7}), s.cam1);
+  el("rect", xA({x: 888, y: 760, width: 52, height: 160, rx: 12, fill: "#6d4c41", "stroke-width": 7}), s.cam1);   /* 22 Dec: the leg at the foot end */
+  el("rect", xA({x: 60, y: 700, width: 900, height: 120, rx: 16, fill: "#8d6e63", "stroke-width": 7}), s.cam1);
   el("ellipse", xA({cx: 250, cy: 640, rx: 120, ry: 52, fill: "#e9ecef", "stroke-width": 6}), s.cam1);
   s.head = nG(s.cam1, {transform: "translate(270 610)"}); el("circle", xA({r: 58, fill: "#c68e5b", "stroke-width": 6}), s.head); el("path", xA({d: "M-58 -6 Q-50 -66 8 -62 Q52 -58 58 -14 Q30 -36 -10 -34 Q-40 -30 -58 -6 Z", fill: "#3d2c1e", "stroke-width": 5}), s.head);
   el("path", {d: "M12 8 q10 8 20 0", fill: "none", stroke: INK, "stroke-width": 4, "stroke-linecap": "round"}, s.head); el("path", {d: "M-8 8 q10 8 20 0", fill: "none", stroke: INK, "stroke-width": 4, "stroke-linecap": "round", transform: "translate(-30 0)"}, s.head);
@@ -103,7 +108,14 @@ S.lastQ = (() => { const s = scene("lastQ", "#0b1d3a", "#1d3557"), st = xWhole(s
   s.qm = eQ(st, 200);
   // P2: Heart's clue, a child breathing out onto their own hand (the arm raised in front, joined at the shoulder)
   s.P2 = nG(st); s.cam2 = nG(s.P2); xBg(s.cam2, xGrad([[0, "#ffe8c2"], [1, "#f3ead2"]])); s.kid = xKidN(s.cam2); tf(s.kid, "translate(430 1360) scale(2.2)");
-  s.sw = eSwirl(s.cam2, "#4cc9f0", 1.2); s.clue = chip(st, "💡 A CLUE", "#2a9d8f", {fs: 44});
+  /* 22 Dec: the raised arm ends in a whole hand, held up in front of the mouth, palm to the face; the breath curls end on the palm */
+  set(s.kid.armF.querySelector("rect"), "height", 110); s.hand = nG(s.kid.armF); const HS = {fill: "#dba968", stroke: INK, "stroke-width": 6, "stroke-linejoin": "round"};
+  el("ellipse", Object.assign({cx: -18, cy: -16, rx: 9, ry: 17, transform: "rotate(-26 -18 -16)"}, HS), s.hand);
+  el("path", Object.assign({d: "M-17 2 Q-21 -34 -15 -60 Q0 -74 15 -60 Q21 -34 17 2 Q0 13 -17 2 Z"}, HS), s.hand);
+  el("path", {d: "M-5 -64 L-5 -48 M5 -64 L5 -48", fill: "none", stroke: INK, "stroke-width": 3.5, "stroke-linecap": "round"}, s.hand);
+  s.sw = eSwirl(s.cam2, "#4cc9f0", 1.2); s.sw.c.forEach(c => set(c, "d", "M0 0 q11.5 -14 23 0 t23 0 t23 0 t23 0 t23 0 t23 0"));
+  s.sw.run = (t, k) => s.sw.c.forEach((c, i) => { tf(c, `translate(0 ${-22 + i * 22})`); set(c, "stroke-dasharray", "28 16"); set(c, "stroke-dashoffset", f1(-t * 70 - i * 15)); op(c, .85 * k); });
+  s.clue = chip(st, "💡 A CLUE", "#2a9d8f", {fs: 44});
   s.lw = g19Label(s.cam2, "🌡️ warm", "#e85d04", 50); s.ld = g19Label(s.cam2, "💧 damp", "#0077b6", 50); s.lc = g19Label(s.cam2, "carbon dioxide", "#0077b6", 54);
   s.idea = vNote(st, ["💡 Momo's idea:", "the mosquito follows our breath?"], "#2a9d8f", 48);   /* 18 Dec: a little smaller, at the right (clear of the boy's hair and the "warm" label) */
   s.rail = vRail(nG(s.stage));
@@ -119,8 +131,8 @@ S.lastQ = (() => { const s = scene("lastQ", "#0b1d3a", "#1d3557"), st = xWhole(s
     op(s.dark, .55 * ramp(t, vC("pipL", "dark", tp + .5) - .2, vC("pipL", "dark", tp + .5) + .6)); op(s.beam, .08 * (1 - ramp(t, tp, tp + 1)));
     const te = vC("pipL", "else", tp + 4) - .2; if (t > te - .1 && t < tL) eQRun(s.qm, 1150, 470, t, te); else op(s.qm, 0);
     // P2
-    tf(s.kid.armF, `translate(-6 -300) rotate(${-96 + 3 * Math.sin(t * 2)})`); xBodyLife(s.kid, t);
-    const tb = vC("heartL", "breathe", tL + .9), kb = ramp(t, tb, tb + .5); s.sw.run(t, kb * (.7 + .3 * Math.sin(t * 2.6))); tf(s.sw, `translate(${545 + 12 * Math.sin(t * 1.3)} 548) scale(1.05) rotate(20)`);
+    tf(s.kid.armF, `translate(-6 -300) rotate(${f1(-100 + 3 * Math.sin(t * 2))})`); tf(s.hand, `translate(0 140) rotate(${f1(100 - 3 * Math.sin(t * 2))})`); xBodyLife(s.kid, t);
+    const tb = vC("heartL", "breathe", tL + .9), kb = ramp(t, tb, tb + .5); s.sw.run(t, kb * (.7 + .3 * Math.sin(t * 2.6))); tf(s.sw, "translate(556 552) rotate(6)");
     eCam(s.cam2, t, [[tL, 810, 480, 1], [tL + 3, 790, 500, 1.04], [t1, 780, 500, 1.07]]); popAt(s.clue, 810, 70, t, tL + .1); op(s.clue, ramp(t, tL, tL + .2));
     const tm = vT0("momoL"); popAt(s.lw, 960, 390, t, vC("momoL", "warm", tm + .6) - .05); popAt(s.ld, 1040, 750, t, vC("momoL", "damp", tm + 1.2) - .05); popAt(s.lc, 1190, 560, t, vC("momoL", "carbon", tm + 2.5) - .05);
     vShow(s.idea, SHORT ? 760 : 1310, SHORT ? 250 : 210, t, vC("momoL", "maybe", tm + 4) - .1, t1 + .3); if (t > vC("momoL", "maybe", tm + 4) - .1) op(s.lc, 1 - ramp(t, vC("momoL", "maybe", tm + 4) - .2, vC("momoL", "maybe", tm + 4)));
@@ -131,32 +143,33 @@ S.lastQ = (() => { const s = scene("lastQ", "#0b1d3a", "#1d3557"), st = xWhole(s
    corridor (turnQ, basilT): "what did every egg need, before it could hatch?" -> Basil: water! (a drop falls on the eggs; they hatch) */
 (function () { const s = S.corridor; if (!s || !xSeg("turnQ")) return; const r0 = s.run, ov = nG(xWhole(s));
   s.qn = nG(ov); el("rect", xA({x: -330, y: -150, width: 660, height: 300, rx: 34, fill: "#fff", "stroke-width": 7, filter: "url(#sh)"}), s.qn);
-  // a flowerpot plate seen from the side; four eggs lie on its dry floor
+  // a flowerpot plate seen from the side; four eggs are stuck to its dry walls (22 Dec: not lying on its floor)
   const D = "M-282 -14 L-234 120 L234 120 L282 -14 Z", cp = el("clipPath", {id: "c26dish"}, s.qn); el("path", {d: D}, cp);
   const inn = nG(s.qn, {"clip-path": "url(#c26dish)"}); el("path", {d: D, fill: "#fbeee0"}, inn);
   s.wat = el("rect", {x: -300, y: 120, width: 600, height: 0, fill: WAT, opacity: .78}, inn);
   s.surf = el("path", {d: "", fill: "none", stroke: "#e8fbff", "stroke-width": 5, "stroke-linecap": "round"}, inn);
   s.rips = [0, 1, 2, 3, 4].map(() => el("ellipse", {rx: 10, ry: 4, fill: "none", stroke: "#fff", "stroke-width": 4, opacity: 0}, inn));
-  s.eg = [-135, -45, 45, 135].map((x, i) => { const g = nG(inn); g.x = x; g.e = q9Egg(nG(g), 1.7); g.l = q9Larva(g, .5); op(g.l, 0); g.i = i; return g; });
+  s.eg = [[-247.5, 30, 72], [-233, 74, 72], [243.5, 44, -72], [229, 86, -72]].map(([x, y, r], i) => { const g = nG(inn); g.x = x; g.y = y; g.r = r; g.e = q9Egg(nG(g), 1.35); g.l = q9Larva(g, .5); op(g.l, 0); g.i = i; return g; });
   el("path", {d: "M-302 -20 L-282 -20 L-234 125 L234 125 L282 -20 L302 -20", fill: "none", stroke: "#b5532a", "stroke-width": 16, "stroke-linejoin": "round", "stroke-linecap": "round"}, s.qn);
   s.drops = [-40, 40, -95, 90, 0].map(x => { const d = el("path", xA({d: "M0 -26 Q17 -3 17 8 A17 17 0 0 1 -17 8 Q-17 -3 0 -26 Z", fill: WAT, "stroke-width": 4}), s.qn); d.x = x; return d; });
   s.qq = eQ(s.qn, 110); s.ok = xTick(s.qn, 46); tf(s.ok, "translate(300 -130)"); op(s.ok, 0);
-  s.run = t => { r0(t); const a = vT0("turnQ"), tw = vC("basilT", "water", vT0("basilT") + .3), t1 = SC.corridor.t1; vShow(s.qn, 810, 260, t, vC("turnQ", "egg", a + 1.2) - .2, t1 + .3, .95);
+  s.run = t => { r0(t); const a = vT0("turnQ"), tw = vC("basilT", "water", vT0("basilT") + .3), t1 = SC.corridor.t1; vShow(s.qn, 810, 194, t, vC("turnQ", "egg", a + 1.2) - .2, t1 + .3, .85);   /* 22 Dec: clear of the boy's head */
     tf(s.qq, `translate(0 -70) scale(${(1 - ramp(t, tw - .3, tw)) * (1 + .06 * Math.sin(t * 5))})`);
     const kw = ease(ramp(t, tw + .05, tw + .7)), wy = 120 - 116 * kw; set(s.wat, "y", f1(wy)); set(s.wat, "height", f1(130 - wy));
     let d = `M-300 ${f1(wy)}`; for (let x = -280; x <= 300; x += 20) d += ` L${x} ${f1(wy + 3 * Math.sin(x / 26 + t * 5))}`; set(s.surf, "d", d); op(s.surf, kw > .03 ? 1 : 0);
     s.drops.forEach((e, i) => { const t0 = tw - .4 + i * .1, u = t - t0, y = -118 + 900 * u * u, yl = 120 - 116 * ease(ramp(t0 + .5, tw + .05, tw + .7)); /* falls with gravity: y = y0 + g t^2 / 2 */
       tf(e, `translate(${e.x} ${f1(y)})`); op(e, u >= 0 && y < yl - 14 ? 1 : 0);
       const tl = t0 + Math.sqrt(Math.max(0, yl + 118) / 900), k = ramp(t, tl, tl + .55), r = s.rips[i]; set(r, "cx", e.x); set(r, "cy", f1(yl)); set(r, "rx", f1(10 + 80 * k)); set(r, "ry", f1(4 + 12 * k)); op(r, t > tl ? .9 * (1 - k) : 0); });
-    s.eg.forEach(g => { const th = tw + .75 + g.i * .12, w = t > th - .45 && t < th ? 8 * Math.sin(t * 28 + g.i) : 0;
-      tf(g.e, `translate(${g.x} 106) rotate(${f1(w)}) scale(${f1(1 + .25 * ramp(t, th - .1, th + .2))})`); op(g.e, 1 - ramp(t, th, th + .2));
-      const yl = lerp(92, wy, ease(ramp(t, th + .05, th + .6))); tf(g.l, `translate(${g.x - 18} ${f1(yl)})`); op(g.l, ramp(t, th, th + .2)); g.l.run(t * 6 + g.i * 1.3); });
+    s.eg.forEach(g => { const th = tw + .62 + (92 - g.y) * .004 + g.i * .03, w = t > th - .45 && t < th ? 8 * Math.sin(t * 28 + g.i) : 0, R = g.x > 0;   /* the lower eggs are covered, and hatch, first */
+      tf(g.e, `translate(${g.x} ${g.y}) rotate(${f1(g.r + w)}) scale(${f1(1 + .25 * ramp(t, th - .1, th + .2))})`); op(g.e, 1 - ramp(t, th, th + .2));
+      const k = ease(ramp(t, th + .05, th + .7)), xl = g.x + (R ? -1 : 1) * (6 + 24 * k), yl = lerp(g.y, wy, k);   /* up from its egg to the surface; hangs head down, away from the wall */
+      tf(g.l, `translate(${f1(xl)} ${f1(yl)})${R ? " scale(-1 1)" : ""}`); op(g.l, ramp(t, th, th + .2)); g.l.run(t * 6 + g.i * 1.3); });
     op(s.ok, ramp(t, tw + 1.35, tw + 1.55)); };
 })();
 
 /* the rails: the buddies in every narrated scene that has none of its own (close: only while the "So remember!" card shows;
    its second half has the three big, so the small three leave first) */
-(function () { const R = {lastQ: 0, turn: {}, wipeout: {}, wolbachia: {skip: ["basil2"]}, worldIN: {}, worldUS: {skip: ["pip2"]}, recap: {}, try: {}, think: {},
+(function () { const R = {lastQ: 0, turn: {}, wipeout: {}, wolbachia: {skip: ["basil2"]}, worldIN: {}, worldUS: {}, recap: {}, try: {}, think: {y: 975},   /* 22 Dec: think: on the pavement */
     close: {end: () => xW("close", "from", .75) - .15 - .32}};
   for (const n in R) { const s = S[n]; if (!s || !R[n]) continue; const r0 = s.run, rail = vRail(nG(s.stage), R[n]); s.rail = rail;
     s.run = t => { r0(t); rail.run(t, SC[n].t0 + .2, R[n].end ? Math.min(SC[n].t1, R[n].end()) : SC[n].t1); }; }
@@ -215,4 +228,22 @@ S.lastQ = (() => { const s = scene("lastQ", "#0b1d3a", "#1d3557"), st = xWhole(s
     if (!capFit) { capFit = 1; CAPS.forEach(({g}) => { const r = g.querySelector("rect"), w = +r.getAttribute("width"), k = Math.min(1, 860 / w), cx = Math.min(W / 2, 900 - k * w / 2), cy = +r.getAttribute("y") + +r.getAttribute("height") / 2;
       if (k < 1 || cx < W / 2) tf(g, `translate(${f1(cx)} ${f1(cy)}) scale(${k.toFixed(3)}) translate(${-W / 2} ${f1(-cy)})`); }); }
     KW.forEach(K => tf(K.g, `translate(${W / 2} 468)`)); });
+})();
+
+/* 22 Dec: the countdown's "Are you ready?" is up as soon as its rays are (the rays showed alone for about half a second) */
+(function () { const s = S.countdown; if (!s || !s.q || !SC.countdown) return; const r0 = s.run;
+  s.run = t => { r0(t); const t0 = SC.countdown.t0; tf(s.q, `translate(810 ${f1(lerp(470, 300, ramp(t, t0, t0 + .4)))}) scale(${Math.max(0, pop(t, t0 - .62, .5)).toFixed(3)})`); };
+})();
+
+/* 22 Dec (the Shorts): the question sits clear of YouTube's search and menu buttons: left-aligned at x 60, its first line starts
+   below y 220, and every line ends left of x 860 (the engine centred it at y 205, from x 100 to 980) */
+(function () { if (!SHORT) return; const L = (CFG.headLines || [CFG.title]).slice(), h = $("head"); CFG.headLines = [];
+  L.forEach((ln, i) => tx(h, {x: 60, y: 282 + i * 66, "text-anchor": "start", "font-size": 62, "font-weight": 700, fill: "#fff", class: "out", "stroke-width": 12}, ln));   /* the type's box from y 222 to 365: the scenes' top cards start at 372 */
+})();
+
+/* 22 Dec: the Wolbachia estate's ground ran out at x 1790; zoomed in on the release box (1.4 at x 1150) the frame shows to x 1836,
+   so the grass, the path and the kerb line carry on to the right (nothing else of the estate is drawn there) */
+(function () { const s = S.wolbachia; if (!s || !s.est) return;
+  el("rect", {x: 1780, y: 800, width: 900, height: 240, fill: "#8fce7e"}, s.est); el("path", {d: "M1780 870 H2680 V940 H1780 Z", fill: "#e8dcc4"}, s.est);
+  el("line", {x1: 1780, y1: 800, x2: 2680, y2: 800, stroke: INK, "stroke-width": 5}, s.est);
 })();

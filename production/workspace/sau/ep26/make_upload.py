@@ -3,7 +3,9 @@ format; it reads epNN/upload_epNN.json) with chapters timed from ep26_tl.json (t
 As ep24/make_upload.py. NOTHING is uploaded here. Every entry is "hold": true; v2 (18 Dec 2026, EP27 "Dengue", the Socratic rebuild):
 the "at" times are the brief's (episode 2026-12-24T10:00:00Z, Shorts 12:00:00Z and 14:00:00Z). Made for Kids. The episode goes in
 "TheOneApp, Explored", the Shorts ONLY in "TheOneApp Shorts". The files are the renders in /home/user/render_store/ep26_fix (render26.sh).
-Title, description and sources from ep26/SCRIPT_v2_socratic.md (and SCRIPT.md section 3).
+Title, description and sources from ep26/SCRIPT_v2_socratic.md (and SCRIPT.md section 3). 22 Dec 2026 (the checker's fix list): Wolbachia's
+eggs "don't hatch" (NEA's words), "Heart only asks, points and names", the USA chapter without the CDC backyard (cut), and a chapter
+shorter than 10 s joins the one before it.
     python3 ep26/make_upload.py   (from workspace/sau)"""
 import json, os, re
 H = os.path.dirname(os.path.abspath(__file__)); OUT = "/home/user/render_store/ep26_fix"
@@ -22,11 +24,15 @@ NAMES = [("coldOpen", "Only at night? A flowerpot plate in an HDB corridor"), ("
          ("povPupa", "From larva to pupa"), ("povEmerge", "Fly out as an adult"), ("povNeed", "Only the female bites"),
          ("povHunt", "Follow the carbon dioxide: Momo's idea"), ("povClose", "Then smell and warmth"), ("corridor", "Stop the water"),
          ("wipeout", "Singapore's Mozzie Wipeout: B-L-O-C-K"), ("wolbachia", "Project Wolbachia: why let out MORE mosquitoes?"),
-         ("worldIN", "India: coolers and tanks"), ("worldUS", "The USA: the Florida Keys and the CDC"), ("recap", "Textbook links: Primary 3 and Primary 6"),
+         ("worldIN", "India: coolers and tanks"), ("worldUS", "The USA: the Florida Keys"), ("recap", "Textbook links: Primary 3 and Primary 6"),
          ("try", "Try this: a water hunt at home"), ("think", "Think about it: the ERP gantry"), ("close", "So how does a mosquito find you?")]
-ch = []
-for sc, name in NAMES:
-    t = 0 if not ch else max(0, int(T0[sc] - .4)); ch.append(f"{t // 60}:{t % 60:02d} {name}")
+JOIN = {"worldUS": "India and the USA: coolers, tanks and the Florida Keys"}   # a chapter under 10 s joins the one before, under this name
+rows = []
+for i, (sc, name) in enumerate(NAMES):
+    t = 0 if i == 0 else max(0, int(T0[sc] - .4)); nxt = int(T0[NAMES[i + 1][0]] - .4) if i + 1 < len(NAMES) else int(tl['END'])
+    if rows and nxt - t < 10 and sc in JOIN: rows[-1][1] = JOIN[sc]; continue
+    rows.append([t, name])
+ch = [f"{t // 60}:{t % 60:02d} {name}" for t, name in rows]
 # YouTube needs every chapter to be 10 s or more
 st = [int(c.split()[0].split(':')[0]) * 60 + int(c.split()[0].split(':')[1]) for c in ch] + [int(tl['END'])]
 short = [ch[i] for i in range(len(ch)) if st[i + 1] - st[i] < 10]; assert not short, short
@@ -40,10 +46,10 @@ desc = ("Basil thinks mosquitoes only come out at night. But the clock says half
         "the tail; about four days later each one becomes a pupa that doesn't eat; two days after that it flies out as an adult. Only the "
         "female bites: she needs blood to make her eggs. She follows the carbon dioxide we breathe out (Momo was right!), then our smell, "
         "then our warmth. So how do we stop her? Stop the water! See Singapore's Mozzie Wipeout (B-L-O-C-K) and Project Wolbachia, India's "
-        "weekly cooler clean-up, and the Florida Keys' Wolbachia mosquitoes in the USA. Heart only asks: the buddies work out every idea "
-        "themselves. Textbook links:\n"
+        "weekly cooler clean-up, and the Florida Keys' Wolbachia mosquitoes in the USA. Heart only asks, points and names: the buddies work "
+        "out every idea themselves. Textbook links:\n"
         "- Singapore: Primary 3 (life cycles of animals: egg, larva, pupa, adult), Primary 6 (populations). Primary 5 link: we breathe out "
-        "carbon dioxide. Extra idea: Wolbachia stops eggs from being fertilised (NEA).\n"
+        "carbon dioxide. Extra idea: when Wolbachia males mate with wild females, the eggs don't hatch (NEA).\n"
         "- USA, NGSS: 3-LS1-1, 4-LS1-2.\n"
         "- India, NCERT: Class 5 EVS 'A Treat for Mosquitoes'.\n\n"
         "Try this, with a grown-up: go on a water hunt at home. Tip out water from flowerpot plates, pails and vases, and scrub the sides, "
@@ -65,7 +71,7 @@ desc = ("Basil thinks mosquitoes only come out at night. But the clock says half
         "- The ERP question: LTA OneMotoring, Electronic Road Pricing (onemotoring.lta.gov.sg)" + FOOT)
 TAGS = ["mosquito", "dengue", "aedes", "life cycle", "larva", "pupa", "carbon dioxide", "wolbachia", "stagnant water", "mozzie wipeout",
         "primary 3 science", "primary 6 science", "singapore", "india", "florida keys", "science for kids", "theoneapp explored"]
-OK = ("v2, 18 Dec 2026: the Socratic rework for the teacher's rule of 17 Dec 2026 (ep26/SCRIPT_v2_socratic.md); renders checked with "
+OK = ("v2, 18 Dec 2026, fixed 22 Dec 2026 (the checker's NOT READY list): the Socratic rework for the teacher's rule of 17 Dec 2026 (ep26/SCRIPT_v2_socratic.md); renders checked with "
       "ep26/check.sh (full decode, frames, 60 fps, loudness). Schedule as briefed: the episode public Thu 24 Dec 2026 10:00Z (6 pm SGT), the "
       "Shorts 12:00Z and 14:00Z (8 pm and 10 pm SGT). Every entry is held. Not uploaded here: the coordinator uploads.")
 AT = {"ep": "2026-12-24T10:00:00Z", "s1": "2026-12-24T12:00:00Z", "s2": "2026-12-24T14:00:00Z"}

@@ -1,7 +1,7 @@
 """ep26/thumb26.py: EP27's three thumbnails (folder ep26; v2, 18 Dec 2026: the v2 pages (mw26.js, v2.js) and honest banners), each from a strong frame of that video's own page (header, captions and
 key words removed). Episode (script section 5, option A): the povClose frame at about 60%: the small female mosquito
 on a trail of blue carbon-dioxide swirls towards a huge arm glowing soft orange, Basil's surprised face cut in at the side; the title "HOW DOES IT"
-(white) "FIND YOU?!" (yellow) and the hook "Be a mosquito!" (the episode's own title; v2 says the Aedes bites mostly by day) with a yellow border. 1920x1080 -> 1280x720 JPG. Shorts (as EP20): the scene alone, the pill, a two-tone title and
+(white) "FIND YOU?!" (yellow), the pill "TheOneApp, Explored" (with its comma, 22 Dec) and the hook "Be a mosquito!" (the episode's own title; v2 says the Aedes bites mostly by day) with a yellow border. 1920x1080 -> 1280x720 JPG. Shorts (as EP20): the scene alone, the pill, a two-tone title and
 one hook line. 1080x1920 -> 720x1280 JPG. Big files live in /dev/shm/ep26/thumbs.
     python3 ep26/thumb26.py              (from workspace/sau) -> ep26/thumb_ep26.jpg, ep26/thumb_short1.jpg, ep26/thumb_short2.jpg
     python3 ep26/thumb26.py ep26         only the named thumbnail(s)
@@ -49,8 +49,8 @@ for name, c in C.items():
         body = (f'<g transform="{c.get("tf", "")}"><image href="{bg}" x="0" y="0" width="1920" height="1080"/></g>'
                 '<rect width="1920" height="330" fill="url(#top)"/><rect y="800" width="1920" height="280" fill="url(#bot)"/>'
                 f'<image href="{bas}" x="1330" y="330" width="700" height="720"/>'
-                '<rect x="50" y="40" width="560" height="90" rx="45" fill="#1b1b3a" stroke="#fff" stroke-width="5"/>'
-                '<text x="330" y="101" text-anchor="middle" font-size="50" font-weight="700" fill="#fff">TheOneApp <tspan fill="#ffd60a">Explored</tspan></text>'
+                '<rect x="50" y="40" width="620" height="90" rx="45" fill="#1b1b3a" stroke="#fff" stroke-width="5"/>'
+                '<text x="360" y="101" text-anchor="middle" font-size="50" font-weight="700" fill="#fff">TheOneApp, <tspan fill="#ffd60a">Explored</tspan></text>'
                 '<text x="1230" y="160" text-anchor="middle" font-size="132" font-weight="700" class="out" stroke-width="28" fill="#fff">HOW DOES IT</text>'
                 '<text x="1230" y="305" text-anchor="middle" font-size="132" font-weight="700" class="out" stroke-width="28" fill="#ffd60a">FIND YOU?!</text>'
                 + banner(640, 1030, 'Be a mosquito!', 112, 5))
@@ -62,8 +62,8 @@ for name, c in C.items():
             ttl += f'<text x="540" y="{y:.0f}" text-anchor="middle" font-size="{fs}" font-weight="700" class="out" stroke-width="{fs * .2:.0f}" fill="{"#ffd60a" if i == len(lines) - 1 else "#fff"}">{ln}</text>'
         body = (f'<g transform="{c.get("tf", "")}"><image href="{bg}" x="0" y="0" width="1080" height="1920"/></g>'
                 f'<rect width="1080" height="{y + 120:.0f}" fill="url(#top)"/><rect y="1520" width="1080" height="400" fill="url(#bot)"/>'
-                '<rect x="250" y="60" width="580" height="96" rx="48" fill="#1b1b3a" stroke="#fff" stroke-width="5"/>'
-                '<text x="540" y="125" text-anchor="middle" font-size="54" font-weight="700" fill="#fff">TheOneApp <tspan fill="#ffd60a">Explored</tspan></text>'
+                '<rect x="215" y="60" width="650" height="96" rx="48" fill="#1b1b3a" stroke="#fff" stroke-width="5"/>'
+                '<text x="540" y="125" text-anchor="middle" font-size="54" font-weight="700" fill="#fff">TheOneApp, <tspan fill="#ffd60a">Explored</tspan></text>'
                 + ttl + banner(540, 1780, c['banner'], c['bs']))
         W, Hh, out, sc = 1080, 1920, f'{E}/thumb_{name}.jpg', 'scale=720:1280'
     open(f'{T}/{name}_thumb.html', 'w').write(HEAD.format(f=fonts, W=W, H=Hh) + body + '</svg></body></html>')

@@ -45,8 +45,8 @@
    ],
    [
     "💧",
-    "Every week, stop the water",
-    "every",
+    "She grows up in a little water",
+    "grows",
     0,
     "#e85d04"
    ]
@@ -94,7 +94,7 @@
   [
    "pad_wonder",
    "sg2",
-   "pip2",
+   "pipU",
    -17
   ],
   [
@@ -144,27 +144,35 @@
   {
    "id": "hook",
    "scene": "coldOpen",
-   "text": "See that little bit of water in the flowerpot plate? Something grows in there, and then it comes looking for you! So, what is it? And how do we stop it?",
+   "text": "See that little bit of water in the flowerpot plate? What's growing in there?",
    "sfx": [
     [
      "drip",
      "water"
     ],
     [
+     "ping",
+     "growing"
+    ]
+   ]
+  },
+  {
+   "id": "hookP",
+   "scene": "coldOpen",
+   "who": "pip",
+   "text": "Baby mosquitoes, wriggling in the water! And look, one just flew out!",
+   "sfx": [
+    [
+     "squeeze@-10",
+     "wriggling"
+    ],
+    [
      "ep09_wings@-8",
-     "grows"
+     "flew"
     ],
     [
      "ep09_buzz@-8",
-     "looking"
-    ],
-    [
-     "ping",
-     "so"
-    ],
-    [
-     "ping",
-     "how"
+     "out"
     ]
    ]
   },
@@ -399,7 +407,7 @@
    "id": "j1",
    "scene": "povEgg",
    "soft": true,
-   "text": "You're one tiny mosquito egg, on the wet wall of a flowerpot plate. Pip, what are all those little black things beside you?",
+   "text": "You're one tiny mosquito egg! Pip, where are we? And what are those little black things beside you?",
    "sfx": [
     [
      "drip@-10",
@@ -419,8 +427,12 @@
    "id": "j1p",
    "scene": "povEgg",
    "who": "pip",
-   "text": "More eggs! A whole row, stuck to the wall like glue. And they're just above the water, not in it!",
+   "text": "We're on the wet wall of a flowerpot plate! And look, more eggs, a whole row, stuck to the wall like glue, just above the water!",
    "sfx": [
+    [
+     "drip@-10",
+     "wet"
+    ],
     [
      "pop",
      "eggs"
@@ -510,7 +522,7 @@
    "id": "j3",
    "scene": "povHatch",
    "soft": true,
-   "text": "Now it can wriggle! This is called a larva, or a wriggler. Momo, why does it keep swimming up to the surface?",
+   "text": "Look at it wriggle! This is called a larva, or a wriggler. Momo, why does it keep swimming up to the surface?",
    "sfx": [
     [
      "squeeze@-10",
@@ -617,7 +629,7 @@
   {
    "id": "j6",
    "scene": "povEmerge",
-   "silent": 2.8,
+   "silent": 2.6,
    "sfx": [
     [
      "ep05_crack",
@@ -625,11 +637,11 @@
     ],
     [
      "squeeze@-6",
-     0.7
+     0.8
     ],
     [
-     "ep09_wings@-6",
-     1.6
+     "bubble@-10",
+     1.9
     ]
    ]
   },
@@ -637,19 +649,31 @@
    "id": "j7",
    "scene": "povEmerge",
    "soft": true,
-   "text": "Out it climbs, and now it can fly! Basil, how many different shapes has it had?",
+   "text": "What's it doing now, Momo?",
    "sfx": [
     [
+     "ping",
+     "doing"
+    ]
+   ]
+  },
+  {
+   "id": "j7m",
+   "scene": "povEmerge",
+   "who": "momo",
+   "text": "It's standing on the water! And now, it flies!",
+   "sfx": [
+    [
+     "bubble@-10",
+     "standing"
+    ],
+    [
      "ep09_wings@-6",
-     "fly"
+     "flies"
     ],
     [
      "whoosh",
-     "fly+0.2"
-    ],
-    [
-     "ping",
-     "shapes"
+     "flies+0.2"
     ]
    ]
   },
@@ -657,7 +681,7 @@
    "id": "j7b",
    "scene": "povEmerge",
    "who": "basil",
-   "text": "An egg, a larva, a pupa, and now an adult! Four stages!",
+   "text": "Egg, larva, pupa, adult! Four stages!",
    "sfx": [
     [
      "pop",
@@ -681,7 +705,7 @@
    "id": "j7p",
    "scene": "povEmerge",
    "who": "pip",
-   "text": "Two more days on the calendar. Egg to adult in about a week!",
+   "text": "Two more days: about a week!",
    "sfx": [
     [
      "ep09_tick",
@@ -697,20 +721,40 @@
    "id": "j8",
    "scene": "povNeed",
    "soft": true,
-   "text": "That one sips from a flower. Ours flies straight past. Pip, read NEA's card: what does she need?",
+   "text": "Basil, what's that one doing on the flower?",
    "sfx": [
     [
      "ep09_buzz@-14",
      0.0
     ],
     [
+     "ping",
+     "doing"
+    ]
+   ]
+  },
+  {
+   "id": "j8a",
+   "scene": "povNeed",
+   "who": "basil",
+   "text": "Sipping from it! But ours flies straight past. Why?",
+   "sfx": [
+    [
      "ep06_slurp@-8",
-     "sips"
+     "sipping"
     ],
     [
      "whoosh@-8",
      "past"
-    ],
+    ]
+   ]
+  },
+  {
+   "id": "j8r",
+   "scene": "povNeed",
+   "soft": true,
+   "text": "Pip, read NEA's card. What does she need?",
+   "sfx": [
     [
      "ping",
      "need"
@@ -734,22 +778,6 @@
     [
      "pop",
      "eggs"
-    ]
-   ]
-  },
-  {
-   "id": "j8b",
-   "scene": "povNeed",
-   "who": "basil",
-   "text": "So she's out looking for a person. Like me!",
-   "sfx": [
-    [
-     "whoosh@-6",
-     "looking"
-    ],
-    [
-     "jiggle@-6",
-     "me"
     ]
    ]
   },
@@ -981,7 +1009,7 @@
    "scene": "turn",
    "who": "momo",
    "text": "Then let's stop the water! No water, no new mosquitoes!",
-   "hold": 0.6,
+   "hold": 0.3,
    "sfx": [
     [
      "splash@-6",
@@ -996,7 +1024,7 @@
   {
    "id": "sg1",
    "scene": "wipeout",
-   "text": "In Singapore, NEA, the National Environment Agency, calls this the Mozzie Wipeout. Each letter is a job. Basil, read the first two!",
+   "text": "In Singapore, NEA, the National Environment Agency, calls this the Mozzie Wipeout. Basil, read the first two letters!",
    "sfx": [
     [
      "whoosh",
@@ -1008,7 +1036,7 @@
     ],
     [
      "ping",
-     "letter"
+     "letters"
     ]
    ]
   },
@@ -1063,19 +1091,19 @@
   {
    "id": "sg2",
    "scene": "wolbachia",
-   "text": "And Singapore has a second trick: it lets out more mosquitoes! Why would anyone do that?",
+   "text": "And Singapore has a second trick. Look at that box: what's coming out?",
    "sfx": [
     [
      "reveal@-6",
      "trick"
     ],
     [
-     "ep09_swarm@-10",
-     "more"
+     "ping",
+     "box"
     ],
     [
-     "ping",
-     "why"
+     "ep09_swarm@-10",
+     "coming"
     ]
    ]
   },
@@ -1187,7 +1215,7 @@
   {
    "id": "in0",
    "scene": "worldIN",
-   "text": "What about India? Where could mosquitoes breed in a home there? Momo, read the card!",
+   "text": "And in India? Momo, read the card: where do mosquitoes breed there?",
    "sfx": [
     [
      "whoosh",
@@ -1207,7 +1235,7 @@
    "id": "in1",
    "scene": "worldIN",
    "who": "momo",
-   "text": "In water coolers and tanks! India's dengue experts say: once a week, empty, scrub and dry coolers and containers, and cover water tanks.",
+   "text": "In water coolers and tanks! India's dengue experts say: once a week, empty, scrub and dry the coolers, and cover the tanks.",
    "sfx": [
     [
      "whirr@-10",
@@ -1251,57 +1279,6 @@
     [
      "ep09_swarm@-10",
      "released"
-    ]
-   ]
-  },
-  {
-   "id": "us2",
-   "scene": "worldUS",
-   "text": "And what does the US CDC say? Basil, read it!",
-   "sfx": [
-    [
-     "ding",
-     "cdc"
-    ]
-   ]
-  },
-  {
-   "id": "basilU",
-   "scene": "worldUS",
-   "who": "basil",
-   "text": "Once a week, empty and scrub, turn over, cover, or throw out anything that holds water!",
-   "sfx": [
-    [
-     "splash@-8",
-     "empty"
-    ],
-    [
-     "thud@-6",
-     "turn"
-    ],
-    [
-     "pop",
-     "cover"
-    ],
-    [
-     "ep03_clank@-8",
-     "throw"
-    ]
-   ]
-  },
-  {
-   "id": "pip2",
-   "scene": "worldUS",
-   "who": "pip",
-   "text": "Three countries, one rule: stop the water, every week!",
-   "sfx": [
-    [
-     "splash@-8",
-     "stop"
-    ],
-    [
-     "ding",
-     "week"
     ]
    ]
   },

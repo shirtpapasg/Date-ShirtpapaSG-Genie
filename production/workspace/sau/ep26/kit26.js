@@ -277,8 +277,9 @@ function cDrop(p, r = 120) { const g = nG(p); el("ellipse", {cx: 0, cy: r * .12,
 
 /* a grown-up (plain, kind): g19Person in a soft orange top */
 const cAdult = (p, h = 420) => g19Person(p, {col: "#e76f51", h, skin: SKN2, legs: "#264653", hairCol: "#2b2118"});
-/* a hand and forearm reaching in from the left (sleeve colour s); the hand's middle at (0, 0) */
-function cHand(p, s = "#e76f51", sk = SKN2) { const g = nG(p); el("rect", xA({x: -620, y: -34, width: 560, height: 68, rx: 30, fill: sk}), g); el("rect", xA({x: -700, y: -46, width: 360, height: 92, rx: 30, fill: s}), g);
+/* a hand and forearm reaching in from the left (sleeve colour s); the hand's middle at (0, 0). 22 Dec (the checker): the sleeve runs on
+   for 2700, so it always leaves the frame at its edge (no arm that ends in mid-air) */
+function cHand(p, s = "#e76f51", sk = SKN2) { const g = nG(p); el("rect", xA({x: -620, y: -34, width: 560, height: 68, rx: 30, fill: sk}), g); el("rect", xA({x: -2700, y: -46, width: 2360, height: 92, rx: 30, fill: s}), g);
   el("ellipse", xA({cx: -10, cy: 0, rx: 60, ry: 46, fill: sk}), g); el("ellipse", xA({cx: 30, cy: -34, rx: 30, ry: 18, fill: sk, "stroke-width": 5}), g); return g; }
 // a scrubbing brush (bristles down), about 200 wide
 function cBrush(p) { const g = nG(p); el("rect", xA({x: -100, y: -40, width: 200, height: 50, rx: 18, fill: "#ffb703", "stroke-width": 6}), g);
@@ -288,8 +289,8 @@ function cPail(p, col = "#3a86ff") { const g = nG(p); g.w = el("ellipse", {cx: 0
   el("path", xA({d: "M-110 -220 L-86 0 H86 L110 -220", fill: col, "stroke-width": 7}), g); el("ellipse", xA({cx: 0, cy: -220, rx: 110, ry: 24, fill: "none", "stroke-width": 7}), g);
   el("path", {d: "M-110 -220 Q0 -360 110 -220", fill: "none", stroke: INK, "stroke-width": 7}, g); g.inner = el("ellipse", {cx: 0, cy: -220, rx: 102, ry: 19, fill: "#1d3557", opacity: .35}, g); g.appendChild(g.w); return g; }
 // a vase with flowers; g.w = its water band
-function cVase(p) { const g = nG(p); [[-30, -330, -15], [20, -350, 10], [60, -310, 25]].forEach(([x, y, r]) => { el("path", {d: `M0 -150 Q${x * .5} ${(y - 150) / 2} ${x} ${y}`, fill: "none", stroke: "#2d6a4f", "stroke-width": 7}, g);
-    for (let i = 0; i < 5; i++) el("circle", {cx: x + 18 * Math.cos(i * 1.26), cy: y + 18 * Math.sin(i * 1.26), r: 15, fill: "#ff7aa8", stroke: INK, "stroke-width": 3}, g); el("circle", {cx: x, cy: y, r: 11, fill: "#ffe14d", stroke: INK, "stroke-width": 3}, g); });
+function cVase(p) { const g = nG(p); g.fl = nG(g); [[-30, -330, -15], [20, -350, 10], [60, -310, 25]].forEach(([x, y, r]) => { el("path", {d: `M0 -150 Q${x * .5} ${(y - 150) / 2} ${x} ${y}`, fill: "none", stroke: "#2d6a4f", "stroke-width": 7}, g.fl);
+    for (let i = 0; i < 5; i++) el("circle", {cx: x + 18 * Math.cos(i * 1.26), cy: y + 18 * Math.sin(i * 1.26), r: 15, fill: "#ff7aa8", stroke: INK, "stroke-width": 3}, g.fl); el("circle", {cx: x, cy: y, r: 11, fill: "#ffe14d", stroke: INK, "stroke-width": 3}, g.fl); });
   const id = "cv" + (++xUid), cp = el("clipPath", {id}, xDefs()); el("path", {d: "M-50 -200 Q-110 -110 -70 0 H70 Q110 -110 50 -200 Z"}, cp);
   el("path", xA({d: "M-50 -200 Q-110 -110 -70 0 H70 Q110 -110 50 -200 Z", fill: "#bde0fe", "fill-opacity": .55, "stroke-width": 6}), g);
   g.w = el("rect", {x: -120, y: -110, width: 240, height: 120, fill: WAT, opacity: .8, "clip-path": `url(#${id})`}, g);
@@ -336,10 +337,17 @@ function cRelease(p) { const g = nG(p); el("rect", xA({x: -110, y: -200, width: 
   tx(g, {x: 0, y: -36, "text-anchor": "middle", "font-size": 28, "font-weight": 700, fill: "#fff"}, "WOLBACHIA");
   g.lid = nG(g); el("rect", xA({x: -120, y: -226, width: 240, height: 34, rx: 10, fill: "#dee2e6", "stroke-width": 6}), g.lid);
   g.open = k => tf(g.lid, `translate(${-110} -200) rotate(${-110 * k}) translate(${110} 200)`); g.open(0); return g; }
-/* an ERP gantry over a two-lane road (generic: no logo, no price), seen from the pavement; legs at x = -w/2 and w/2, ground y = 0 */
+/* a Singapore ERP gantry over a two-lane road, seen from the pavement; legs at x = -w/2 and w/2, ground y = 0. 22 Dec (the checker:
+   "draw a recognisable ERP gantry"): grey posts and an overhead box beam; blue "ERP" signs (white letters) at both ends of the beam;
+   in its middle an LED panel showing the charge ("$1.00", amber dots on black); a reader under the beam over each lane */
 function cGantry(p, w = 1300) { const g = nG(p); [-1, 1].forEach(s => el("rect", xA({x: s * w / 2 - 26, y: -560, width: 52, height: 560, fill: "#adb5bd", "stroke-width": 6}), g));
-  el("rect", xA({x: -w / 2 - 40, y: -620, width: w + 80, height: 90, rx: 10, fill: "#6c757d", "stroke-width": 7}), g);
-  [-1, 1].forEach(s => { el("rect", xA({x: s * w / 4 - 60, y: -540, width: 120, height: 60, rx: 8, fill: "#dee2e6", "stroke-width": 5}), g); }); return g; }
+  el("rect", xA({x: -w / 2 - 40, y: -660, width: w + 80, height: 130, rx: 10, fill: "#ced4da", "stroke-width": 7}), g); el("line", {x1: -w / 2 - 30, y1: -545, x2: w / 2 + 30, y2: -545, stroke: "#8d99ae", "stroke-width": 8}, g);
+  [-1, 1].forEach(s => { const x = s * (w / 2 - 120); el("rect", xA({x: x - 120, y: -648, width: 240, height: 106, rx: 10, fill: "#0b4ea2", "stroke-width": 6}), g); el("rect", {x: x - 108, y: -636, width: 216, height: 82, rx: 6, fill: "none", stroke: "#fff", "stroke-width": 4}, g);
+    tx(g, {x, y: -567, "text-anchor": "middle", "font-size": 66, "font-weight": 800, fill: "#fff", "letter-spacing": 6}, "ERP"); });
+  g.led = nG(g); el("rect", xA({x: -150, y: -648, width: 300, height: 106, rx: 8, fill: "#111", "stroke-width": 6}), g.led);
+  tx(g.led, {x: 0, y: -570, "text-anchor": "middle", "font-size": 70, "font-weight": 700, fill: "#ffb703", "letter-spacing": 4, "font-family": "DejaVu Sans Mono, monospace"}, "$1.00");
+  for (let i = 0; i < 26; i++) el("line", {x1: -140 + i * 11.2, y1: -640, x2: -140 + i * 11.2, y2: -550, stroke: "#111", "stroke-width": 2, opacity: .55}, g.led);
+  [-1, 1].forEach(s => { el("rect", xA({x: s * w / 4 - 50, y: -530, width: 100, height: 46, rx: 8, fill: "#dee2e6", "stroke-width": 5}), g); el("circle", {cx: s * w / 4 + 26, cy: -507, r: 9, fill: "#495057"}, g); }); return g; }
 // a small family car, side view facing right, about 460 long, wheels on y = 0
 function cCar(p, col = "#3a86ff") { const g = nG(p); el("path", xA({d: "M-230 -40 Q-232 -110 -170 -116 L-110 -120 L-60 -190 H90 L160 -120 L210 -112 Q236 -100 232 -40 Z", fill: col, "stroke-width": 7}), g);
   el("path", xA({d: "M-46 -176 H24 V-122 H-90 Z M40 -176 H84 L136 -122 H40 Z", fill: "#bde0fe", "stroke-width": 5}), g);

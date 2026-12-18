@@ -17,28 +17,35 @@ journey instead of being told; the journey is a first-person life cycle (you are
 idea (Project Wolbachia) is worked out by Momo watching the eggs fail to hatch; India and the USA each get a card read by a buddy; the
 Try this is a water hunt. The Think about it sets up the ERP episode.
 
-Length: **7:19.6** (439.6 s); the journey 2:19.7 (87.1 s to 226.8 s). v1 was planned at about 5:24: the brief allowed 1-2 minutes more
-for the worked-out exchanges.
+Length: **6:56.2** (416.2 s; 7:19.6 until 22 Dec); the journey 2:14.0 (87.0 s to 221.0 s). v1 was planned at about 5:24: the brief
+allowed 1-2 minutes more for the worked-out exchanges.
+
+22 Dec (an independent checker's NOT READY list, all fixed): the five lines where Heart still told a fact are questions now, and a buddy
+finds each answer (hook/hookP, j1/j1p, j7/j7m, j8/j8a/j8r, sg2/basil2); the pupa hangs just under the surface by its trumpets and the
+adult stands on the water before it flies; the "About 100 eggs" label is gone (not in the sources, and it covered the eggs); India is
+shorter, and the USA keeps only the Florida Keys release (the CDC card and Pip's "three countries" repeated the weekly rule); Basil's
+"Like me!" (j8b) is cut; the plate is tipped twice, not four times; captions say "more than 9 m" (never "(30 ft)", which is not said).
 
 ## How each concept is reached
 
 | Concept | Who asks | How the buddies reach it |
 |---|---|---|
+| Mosquitoes grow up in a little water | Heart: "See that little bit of water in the flowerpot plate? What's growing in there?" | Pip sees baby mosquitoes wriggling in it, and one flying out. |
 | Aedes bites mostly in the daytime | Heart: "Are you sure, Basil? What time does that clock say? And what just flew past your nose?" | Basil guesses "only at night"; he reads the clock himself (3:30 in the afternoon) and sees the mosquito; Pip reads the poster: Aedes can spread dengue and bites mostly in the daytime. |
 | A mosquito senses your breath (last time's question) | Heart: "Breathe out onto your hand. What do you feel? And what's in that breath?" | Basil guesses "it sees me"; Pip tests it: in the dark nobody sees much, so it must sense something else; Momo feels her breath, warm and damp, remembers we breathe out carbon dioxide and makes a guess: it follows our breath (Momo's idea card, tested on the journey). |
-| Eggs are laid on the wall, above the water | Heart: "What are all those little black things beside you?" | Pip sees a row of eggs stuck like glue, just above the water. |
+| Eggs are laid on the wall, above the water | Heart: "Pip, where are we? And what are those little black things beside you?" | Pip: the wet wall of a flowerpot plate, and a row of eggs stuck like glue, just above the water. |
 | Eggs hatch when water covers them | Heart: "Why aren't they hatching? What are they waiting for?" | Basil guesses water; the plate floods (the splash) and the eggs hatch: "I was right!" |
 | A larva breathes air at the surface | Heart names "larva, or wriggler" and asks why it keeps swimming up | Momo spots the tube on its tail poking through the surface: it breathes air. |
 | Larva about four days; the pupa does not eat | Heart: "Read the calendar"; names "pupa"; "Is it eating?" | Pip counts about four days and sees the new shape; Momo watches: it does not eat, it floats near the surface and changes. |
-| Four stages; egg to adult in about a week | Heart: "How many different shapes has it had?" | Basil counts egg, larva, pupa, adult; Pip adds two more days on the calendar: about a week. |
-| Only the female bites; she needs blood for her eggs | Heart points: "That one sips from a flower. Ours flies straight past", then "read NEA's card" | Pip reads that males drink only plant juices, the female needs blood to make eggs; Basil works out she is hunting a person. |
+| Four stages; egg to adult in about a week | Heart: "What's it doing now, Momo?" | Momo sees the adult standing on the water, then flying; Basil counts egg, larva, pupa, adult; Pip adds two more days: about a week. |
+| Only the female bites; she needs blood for her eggs | Heart: "Basil, what's that one doing on the flower?", then "Pip, read NEA's card. What does she need?" | Basil sees it sipping, and asks why ours flies straight past; Pip reads that males drink only plant juices, the female needs blood to make eggs. |
 | She follows carbon dioxide, from more than 9 m | Heart: "Momo, it's your idea. Where is she flying now?" | Momo sees the blue curls and says it is the carbon dioxide someone breathed out: "My idea was right!"; Pip reads the card (more than nine metres). |
 | Then smell, then warmth | Heart: "Closer now. What else is she sensing?" | Basil: she smells the skin and feels the warmth; Momo puts the chain together: breath, then smell, then warmth. |
 | Stagnant water, as little as a 20-cent coin | Heart: "What did every egg need, before it could hatch?", "How much water?" | Basil: water; Pip reads NEA's card (clean, stagnant water, as little as a 20-cent coin); Momo: stop the water, no new mosquitoes. |
 | The Mozzie Wipeout (B-L-O-C-K) | Heart names it and asks them to read | Basil, Momo and Pip each read the letters as jobs; Pip: at least once a week. |
-| Wolbachia males cut the population | Heart: "Why would anyone let out more mosquitoes?", "Are these males, or females?", "What happens to the eggs? Watch!" | Basil fears more bites; Pip reads the box (males carrying Wolbachia, males don't bite); Momo watches the eggs fail to hatch: fewer and fewer grow up; Basil reads the results (more than half of homes, dengue risk down by more than 70 %). |
-| India: coolers and tanks, every week | Heart: "Where could mosquitoes breed in a home there? Momo, read the card!" | Momo reads India's dengue experts: empty, scrub and dry coolers and containers once a week; cover water tanks. |
-| USA: Wolbachia in the Florida Keys; the CDC's weekly rule | Heart points at the news and the CDC | Pip reads the June 2025 release; Basil reads the CDC; Pip sums up: three countries, one rule, stop the water every week. |
+| Wolbachia males cut the population | Heart: "Look at that box: what's coming out?", "Are these males, or females?", "What happens to the eggs? Watch!" | Basil fears more bites; Pip reads the box (males carrying Wolbachia, males don't bite); Momo watches the eggs fail to hatch: fewer and fewer grow up; Basil reads the results (more than half of homes, dengue risk down by more than 70 %). |
+| India: coolers and tanks, every week | Heart: "Momo, read the card: where do mosquitoes breed there?" | Momo reads India's dengue experts: once a week, empty, scrub and dry the coolers, and cover the tanks. |
+| USA: Wolbachia in the Florida Keys | Heart: "Pip, read the news from the Florida Keys!" | Pip reads the June 2025 release of male Wolbachia mosquitoes at Marathon. |
 | Life cycle (P3) and population (P6) | Heart asks (textbook links) | Basil names the four stages and "round again"; Momo: fewer eggs hatching, a smaller population. |
 | Water hunt (Try this) | Heart: "How many hiding places for water can you find?" | Basil guesses none; Pip finds three; Momo: tip out and scrub the sides, where eggs stick, every week, high places to grown-ups. |
 
@@ -47,7 +54,8 @@ for the worked-out exchanges.
 | ID | Who | Exact words | What we see and hear |
 |---|---|---|---|
 | c0 | - | (no words, 4.0 s) | 📍 AN HDB CORRIDOR, SINGAPORE: the pupil waters a flowerpot; water runs down into its plate (drops fall with gravity). SOUND: room tone, drips, a faint whine. |
-| hook | HEART | See that little bit of water in the flowerpot plate? Something grows in there, and then it comes looking for you! So, what is it? And how do we stop it? | The camera moves in; the plate cut open: wrigglers hanging from the surface and a pupa; an adult flies up; the pupil's breath as a blue curl, a small mosquito following it; a big "?". SOUND: drip, wings, a buzz, pings. |
+| hook | HEART | See that little bit of water in the flowerpot plate? What's growing in there? | The camera moves in; the plate cut open: wrigglers hanging head-down from the surface, and a pupa just under it; a big "?". SOUND: drip, pings. |
+| hookP | PIP | Baby mosquitoes, wriggling in the water! And look, one just flew out! | The "?" goes; on "look" an adult stands on the water by the pupa, on "flew" it flies up. SOUND: a squeeze, wings, a buzz. |
 | basil1 | BASIL | Easy! Mosquitoes only come out at night. In the daytime, I'm safe! | Basil's close-up: a night card (moon) and a day card ("safe?"). |
 | heartC | HEART | Are you sure, Basil? What time does that clock say? And what just flew past your nose? | The corridor in afternoon sunlight; the wall clock; a mosquito flies past Basil's nose (facing the way it flies). SOUND: tick, buzz, whoosh. |
 | basilC | BASIL | Half past three in the afternoon. And that's a mosquito! In the daytime?! | "3:30 in the afternoon" chip; the clock glows. |
@@ -57,7 +65,7 @@ for the worked-out exchanges.
 | last | HEART | That was last time's question too! Even in the dark, a tiny mosquito knows where you are. How does a mosquito find you? | LAST TIME'S QUESTION; night, crickets; a small mosquito, a "?". |
 | basilL | BASIL | It sees me! It has big eyes! | His guess as a note. |
 | pipL | PIP | In the dark? Nobody can see much in the dark. It must sense something else! | The lamp clicks off; the guess is stamped "?". |
-| heartL | HEART | Here's a clue. Breathe out onto your hand. What do you feel? And what's in that breath? | A hand; breath on it. |
+| heartL | HEART | Here's a clue. Breathe out onto your hand. What do you feel? And what's in that breath? | The boy raises a whole hand (palm, thumb, fingers); the blue breath curls land on it. |
 | momoL | MOMO | It's warm and damp! And we breathe out carbon dioxide. Maybe the mosquito follows our breath! | Momo's idea card: "the mosquito follows our breath?" (tested on the journey). SOUND: breath, a sparkle chime. |
 | welcome | HEART | Welcome to TheOneApp, Explored! Today, we'll shrink as small as a mosquito egg, test Momo's idea, and see Singapore, India and the USA fight back! | The title card. |
 | ready | HEART | Are you ready? Three! Two! One! Go! | The countdown (the sounds are effects; Heart never says them). |
@@ -67,25 +75,27 @@ for the worked-out exchanges.
 | ID | Who | Exact words | What we see and hear |
 |---|---|---|---|
 | j0 | - | (no words, 3.0 s) | The dive: we shrink down to the plate's wall. SOUND: a swell, a warp, a drip. |
-| j1 | HEART | You're one tiny mosquito egg, on the wet wall of a flowerpot plate. Pip, what are all those little black things beside you? | First person: a giant wet wall, the water below; an inset shows where we are. |
-| j1p | PIP | More eggs! A whole row, stuck to the wall like glue. And they're just above the water, not in it! | The row of eggs; "stuck like glue"; "above the water". |
+| j1 | HEART | You're one tiny mosquito egg! Pip, where are we? And what are those little black things beside you? | First person: a giant wet wall, the water below. |
+| j1p | PIP | We're on the wet wall of a flowerpot plate! And look, more eggs, a whole row, stuck to the wall like glue, just above the water! | An inset shows the flowerpot plate; the row of eggs; "the water". |
 | j1q | HEART | So why aren't they hatching? What are they waiting for? | A "?"; the days card. |
 | j1b | BASIL | Water! Maybe they're waiting for the water to reach them! | Basil's idea card. |
 | j2 | - | (no words, 2.4 s) | Water pours down into the plate from above (falling with gravity) and rises over the eggs; bubbles. SOUND: splash, rush, gulp, underwater. |
 | j2b | BASIL | The water covered the eggs, and look, they hatch! I was right! | The eggs split; tick on Basil's card. |
-| j3 | HEART | Now it can wriggle! This is called a larva, or a wriggler. Momo, why does it keep swimming up to the surface? | LARVA (key word); the larva wriggles up. |
+| j3 | HEART | Look at it wriggle! This is called a larva, or a wriggler. Momo, why does it keep swimming up to the surface? | LARVA (key word); the larva wriggles, then hangs head-down from the surface. |
 | j3m | MOMO | Look at its tail! A little tube pokes up through the surface. It's breathing air! | A close-up of the tube at the surface; bubbles. |
 | j4 | HEART | Pip, read the calendar. How many days has it been a larva? | A calendar. |
 | j4p | PIP | About four days! And look, it's changed shape! | The pages turn to about 4 days; the larva becomes a pupa. |
 | j5 | HEART | This new shape is called a pupa. Momo, is it eating? | PUPA (key word). |
 | j5m | MOMO | No! It doesn't eat. It just seems to float near the surface, and change. | "doesn't eat" card; the pupa floats and bobs. |
-| j6 | - | (no words, 2.8 s) | Slow motion: the pupa's case splits and the adult climbs out onto the surface. SOUND: crack, squeeze, wings. |
-| j7 | HEART | Out it climbs, and now it can fly! Basil, how many different shapes has it had? | We fly up out of the plate. |
-| j7b | BASIL | An egg, a larva, a pupa, and now an adult! Four stages! | The four stages pop on his words. |
-| j7p | PIP | Two more days on the calendar. Egg to adult in about a week! | The calendar: about a week. |
-| j8 | HEART | That one sips from a flower. Ours flies straight past. Pip, read NEA's card: what does she need? | A male at a flower; ours flies past (each faces the way it flies). |
+| j6 | - | (no words, 2.6 s) | Slow motion: the pupa hangs just under the surface by its two breathing trumpets, its comma-shaped body curled down in the water; the case splits and the adult climbs out onto the surface. SOUND: crack, squeeze, wings. |
+| j7 | HEART | What's it doing now, Momo? | The adult stands on the water, its old case below it. |
+| j7m | MOMO | It's standing on the water! And now, it flies! | On "flies" it lifts off; we fly up out of the plate. |
+| j7b | BASIL | Egg, larva, pupa, adult! Four stages! | The four stages pop on his words. |
+| j7p | PIP | Two more days: about a week! | The calendar: about a week. |
+| j8 | HEART | Basil, what's that one doing on the flower? | A male at a flower; ours flies past (each faces the way it flies). |
+| j8a | BASIL | Sipping from it! But ours flies straight past. Why? | |
+| j8r | HEART | Pip, read NEA's card. What does she need? | NEA's card. |
 | j8p | PIP | Males drink only plant juices. But the female bites! She needs blood, to make her eggs. | NEA's card. SOUND: a slurp. |
-| j8b | BASIL | So she's out looking for a person. Like me! | |
 | j9 | - | (no words, 2.0 s) | Out into the corridor. SOUND: buzz, breeze. |
 | j10 | HEART | Momo, it's your idea. Where is she flying now? | Blue curls drift from a person nearby. |
 | j10m | MOMO | Along those blue curls! It's carbon dioxide, breathed out by someone nearby. She's going to follow it! My idea was right! | CARBON DIOXIDE (key word); Momo's idea card gets its tick. SOUND: an exhale, a chime. |
@@ -106,9 +116,9 @@ for the worked-out exchanges.
 | turnR | HEART | How much water? Pip, read NEA's card! | |
 | pipT | PIP | Aedes mosquitoes breed in clean, stagnant water, even as little as a twenty-cent coin! | A 20-cent coin with a drop of water; STAGNANT WATER (key word). |
 | momo1 | MOMO | Then let's stop the water! No water, no new mosquitoes! | |
-| sg1 | HEART | In Singapore, NEA, the National Environment Agency, calls this the Mozzie Wipeout. Each letter is a job. Basil, read the first two! | MOZZIE WIPEOUT: B-L-O-C-K. |
+| sg1 | HEART | In Singapore, NEA, the National Environment Agency, calls this the Mozzie Wipeout. Basil, read the first two letters! | MOZZIE WIPEOUT: B-L-O-C-K. Every walker faces the way they walk. |
 | wB, wO, wK | BASIL, MOMO, PIP | B: break up hardened soil in plant pots. L: lift and empty flowerpot plates. / O: overturn pails. C: change the water in vases. / K: keep roof gutters clear. And do it all at least once a week! | Each job acted out (the gutter by a grown-up on a ladder); water pours out with gravity. |
-| sg2 | HEART | And Singapore has a second trick: it lets out more mosquitoes! Why would anyone do that? | An HDB estate; a release. SOUND: a swarm. |
+| sg2 | HEART | And Singapore has a second trick. Look at that box: what's coming out? | An HDB estate; the box opens and a swarm comes out. SOUND: a swarm. |
 | basil2 | BASIL | More mosquitoes?! They'll bite everyone! | |
 | sgQ | HEART | Pip, read the box. Are these males, or females? | The release box. |
 | sg3 | PIP | Males! Project Wolbachia males, carrying a natural bacterium called Wolbachia. And males don't bite! | The box: males; "males don't bite" (WOLBACHIA is Short 2's key word). |
@@ -116,10 +126,8 @@ for the worked-out exchanges.
 | momoW | MOMO | The eggs don't hatch! So fewer and fewer mosquitoes grow up! | The eggs stay shut (crossed); fewer and fewer mosquitoes. |
 | sgR | HEART | Did it work? Basil, read the results! | |
 | basilW | BASIL | By October twenty twenty-six, it covered more than half of Singapore's homes. In release areas, the risk of dengue fell by more than seventy per cent! | Results card (NEA): more than half of homes; more than 70 %. |
-| in0, in1 | HEART, MOMO | What about India? Where could mosquitoes breed in a home there? Momo, read the card! / In water coolers and tanks! India's dengue experts say: once a week, empty, scrub and dry coolers and containers, and cover water tanks. | India's map with its official borders; a desert cooler and a water tank; the NCVBDC card. |
-| us1, pipU | HEART, PIP | And in the USA? Pip, read the news from the Florida Keys! / In June twenty twenty-five, the Florida Keys released male Wolbachia mosquitoes too! | The US map; the Florida Keys; the release. |
-| us2, basilU | HEART, BASIL | And what does the US CDC say? Basil, read it! / Once a week, empty and scrub, turn over, cover, or throw out anything that holds water! | The CDC card, each job acted out. |
-| pip2 | PIP | Three countries, one rule: stop the water, every week! | |
+| in0, in1 | HEART, MOMO | And in India? Momo, read the card: where do mosquitoes breed there? / In water coolers and tanks! India's dengue experts say: once a week, empty, scrub and dry the coolers, and cover the tanks. | India's map with its official borders; a desert cooler and a water tank; the NCVBDC card. |
+| us1, pipU | HEART, PIP | And in the USA? Pip, read the news from the Florida Keys! / In June twenty twenty-five, the Florida Keys released male Wolbachia mosquitoes too! | The US map; the Florida Keys; the release box at the Marathon pin. |
 
 ## Textbook links, Try this, Think about it, the close
 
@@ -137,19 +145,19 @@ for the worked-out exchanges.
 | close | HEART | So, buddies: how does a mosquito find you? | The summary card. |
 | closeB | BASIL | She follows the carbon dioxide we breathe out! | Row 1. |
 | closeM | MOMO | Then she smells our skin, and feels our warmth! | Row 2. |
-| closeP | PIP | And she grows up in a little water. So from today, every week, stop the water! | Row 3. |
+| closeP | PIP | And she grows up in a little water. So from today, every week, stop the water! | Row 3 (on "grows"). |
 | nyk | HEART | Now you know! | |
 | sub | HEART | Grown-ups, if you liked this, click like and subscribe for more science from your world! | The end card; a warm pad. |
 
 ## The Shorts (Socratic too: Heart asks, points and names; the buddies say the ideas)
 
-**Short 1, "How does a mosquito find you?"** (54.4 s; povEmerge, povNeed, povHunt, povClose, framed for 9:16)
+**Short 1, "How does a mosquito find you?"** (54.6 s; povEmerge, povNeed, povHunt, povClose, framed for 9:16)
 
 | ID | Who | Exact words |
 |---|---|---|
 | q1 | HEART | How does a mosquito find you? Let's follow one! |
-| j6 | - | (the adult climbs out) |
-| j8s | HEART | Ours flies straight past the flower. Pip, read the card: what does she need? |
+| j6 | - | (the pupa hangs under the surface; the adult climbs out and stands on the water) |
+| j8s | HEART | Why does ours fly straight past the flower? Pip, read the card: what does she need? |
 | j8p | PIP | Males drink only plant juices. But the female bites! She needs blood, to make her eggs. |
 | j10s | HEART | Where is she flying now? |
 | j10ms | MOMO | Along those blue curls! It's carbon dioxide, breathed out by someone nearby. She's going to follow it! |
@@ -173,15 +181,16 @@ for the worked-out exchanges.
 | basilW | BASIL | By October twenty twenty-six, it covered more than half of Singapore's homes. In release areas, the risk of dengue fell by more than seventy per cent! |
 | watch / nyk / sub | HEART | Watch the full episode on TheOneApp, Explored. / Now you know! / Grown-ups, click like and subscribe! |
 
-In both Shorts, key words, cards and captions stay out of YouTube's buttons (top 220, bottom 420, right 160 px); the kit's
-title header sits at the top, as in every Short of the series.
+In both Shorts, key words, cards and captions stay out of YouTube's buttons (top 220, bottom 420, right 160 px). The question is
+set left (x 60, 62 px type): its first line starts below y 220 and every line ends left of x 860, clear of the search and menu buttons.
 
 ## Look and sound
 
 - **Scale:** the journey is first person at egg size: the plate's wall is a cliff, the water a lake, drops fall like boulders (with
   gravity), the buddies ride along in bubbles and move in the Explained style (buddy_motion.js), never a still pose with only the mouth moving.
-- **True to the science:** eggs on the wall just above the waterline; larvae hang from the surface by the breathing tube on the tail;
-  the pupa is comma-shaped, floats at the surface and does not eat; the adult climbs out onto the surface; the female (not the male)
+- **True to the science:** eggs on the wall just above the waterline; larvae hang head-down from the surface by the breathing tube on
+  the tail; the pupa is comma-shaped, hangs just under the surface by its two breathing trumpets and does not eat; the adult climbs out
+  onto the surface and stands on the water before it flies; the female (not the male)
   hunts; carbon dioxide shown as blue curls, then smell, then warmth; the life cycle has no first or last stage and is never numbered.
 - **Motion:** important objects grow, slide or unfold in (never pop in); mosquitoes, walkers and the car face the way they move; people
   have natural skin tones, with arms and hands joined; India's map uses India's official borders.
@@ -194,6 +203,12 @@ title header sits at the top, as in every Short of the series.
   journey's frame, clear of the bubbles; POPULATION left of its number card); Momo's idea card sits right of the boy's head; Pip's
   card goes before the WATER HUNT list comes; the small buddies leave the close before the big three come; in Short 2 "males don't
   bite" sits in the sky (not behind the buddies), the 70% arrow ends above their heads, and every card stays inside the safe area.
+- **Checked again (22 Dec, every item on the checker's list):** "So remember!" shows row 3 as Pip says it; every larva and pupa in
+  all three files hangs from the surface; the walkers face the way they walk; the trowel arm and the plate-lifting arms run off the
+  frame edge; the poster hangs on the wall above the plant; the bed has a leg at its foot; the thought card clears the boy's head, and
+  its eggs sit on the plate's walls; no label touches the watering can or the gutter man; the Wolbachia inset sits left of the MALES
+  box; India's top clears the series chip; the US release box sits at the Marathon pin; the vase is emptied before its tick; the ERP
+  gantry has its ERP signs and rate display, the buddies stand on the pavement, and the Key Words panel clears the gantry.
 
 ## Sources (as SCRIPT.md section 3, opened 11 Dec 2026; rechecked 18 Dec where marked)
 
@@ -215,7 +230,7 @@ title header sits at the top, as in every Short of the series.
 - Larvae "breathe by extending a siphon tube through the surface" (rechecked 18 Dec): US CDC Public Health Image Library, ID 30234,
   https://wwwn.cdc.gov/phil/Details.aspx?pid=30234 ; "most species surface to breathe air": US EPA,
   https://www.epa.gov/mosquitocontrol/mosquito-life-cycle
-- "Once a week, empty and scrub, turn over, cover, or throw out any items that hold water": US CDC, Mosquito Control at Home,
+- (no longer read in the episode since 22 Dec) "Once a week, empty and scrub, turn over, cover, or throw out any items that hold water": US CDC, Mosquito Control at Home,
   https://www.cdc.gov/mosquitoes/mosquito-control/mosquito-control-at-home.html ; dengue spread by Aedes bites: CDC, About Dengue,
   https://www.cdc.gov/dengue/about/index.html
 - India: empty, scrub and dry water coolers at least once a week; cover water containers and tanks: NCVBDC (Ministry of Health and

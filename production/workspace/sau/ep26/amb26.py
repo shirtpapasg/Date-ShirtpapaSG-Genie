@@ -132,10 +132,11 @@ def mix(V):
     if "povEmerge" in SC:   # the pupa splits in slow motion: a slowed swoop, a soft boom; then our own wings
         c = SC["povEmerge"]; bed(out, c["t0"], c["t0"] + 2.0, murk, -20, .3, .8)
         place(out, swoop(1.6, True), c["t0"] + .3, -12); place(out, boom(2.6), c["t0"] + 1.45, -13)
-        tf = cw("j7", "fly") or (c["t0"] + 2.0); bedT(tf - .3, c["t1"] + .3, whine, -25, .8, .6); bedT(tf, c["t1"] + .3, wind, -28, .8, .6)
+        tf = cw("j7m", "flies") or cw("j7", "fly") or (c["t0"] + 2.0)   # 22 Dec: the wings start on Momo's "flies" (until then she stands on the water)
+        bedT(tf - .3, c["t1"] + .3, whine, -25, .8, .6); bedT(tf, c["t1"] + .3, wind, -28, .8, .6)
     if "povNeed" in SC:   # outside: a breeze, birds, the whine of our mosquito
         bedS("povNeed", wind, -25, .6, .6); bedS("povNeed", birds, -27, .6, .6); bedS("povNeed", whine, -25, .4, .4)
-        for i in ("j8", "j8s"):
+        for i in ("j8", "j8a", "j8s"):   # 22 Dec: Basil now says "flies straight past" (j8a)
             tp = cw(i, "past")
             if tp: place(out, flyby(1.4), tp - .5, -14)
     if "povHunt" in SC:   # the hunt: someone's slow, giant breaths under the blue curls; our whine

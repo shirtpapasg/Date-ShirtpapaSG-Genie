@@ -60,8 +60,8 @@ function mzPose(who, t) { if (!MZP) { MZP = [];
     add("j1p", "more", "pip", "pointing", 2.2); add("j1q", "waiting", "momo", "thinking", 2.5); add("j1b", "maybe", "basil", "thinking", 2.4); add("j1b", "water", "pip", "thinking", 2);
     add("j2b", "hatch", "momo", "surprised", 1.8); add("j2b", "right", "basil", "cheer", 2.4); add("j3", "surface", "basil", "thinking", 2);
     add("j3m", "tail", "momo", "pointing", 2.2); add("j3m", "air", "pip", "surprised", 1.8); add("j4p", "four", "pip", "pointing", 1.6); add("j4p", "changed", "momo", "surprised", 1.8);
-    add("j5", "eating", "basil", "thinking", 2); add("j7", "fly", "momo", "cheer", 1.6); add("j7b", "four", "basil", "cheer", 2); add("j7p", "two", "pip", "pointing", 1.6);
-    add("j8", "past", "basil", "surprised", 1.6); add("j8s", "past", "basil", "surprised", 1.6); add("j8p", "female", "momo", "surprised", 1.8); add("j8p", "blood", "basil", "worried", 2.2); add("j8b", "me", "basil", "worried", 2);
+    add("j5", "eating", "basil", "thinking", 2); add("j7m", "standing", "momo", "pointing", 1.8); add("j7m", "flies", "basil", "cheer", 1.6); add("j7b", "four", "basil", "cheer", 2); add("j7p", "two", "pip", "pointing", 1.6);
+    add("j8", "flower", "basil", "thinking", 1.6); add("j8a", "past", "momo", "surprised", 1.6); add("j8r", "need", "pip", "thinking", 1.6); add("j8s", "past", "basil", "surprised", 1.6); add("j8p", "female", "momo", "surprised", 1.8); add("j8p", "blood", "basil", "worried", 2.2); add("j8b", "me", "basil", "worried", 2);
     add("j10m", "right", "momo", "cheer", 2.4); add("j10m", "follow", "basil", "pointing", 1.8); add("j10ms", "follow", "momo", "pointing", 1.8); add("j10p", "nine", "basil", "surprised", 1.8);
     add("j12b", "smell", "momo", "surprised", 1.6); add("j12b", "warmth", "pip", "thinking", 1.6); add("j12m", "finds", "pip", "cheer", 2); add("j12m", "finds", "basil", "cheer", 2); add("j12ms", "warmth", "pip", "cheer", 1.8); }
   for (const q of MZP) if (q[0] === who && t >= q[1] && t <= q[2]) return q[3]; return "sit"; }
@@ -143,12 +143,12 @@ const mzShow = (e, x, y, t, a, b, s = 1) => { if (t < a - .1 || t > b + .35) { o
 /* povHunt (j10m, j10p): Momo's idea ticked; Pip reads "more than 9 metres" */
 (function () { const s = S.povHunt; if (!s) return; const r0 = s.run, ov = nG(s.stage);
   s.ok = mzNote(ov, ["💡 Momo's idea", "she follows the breath we breathe out"], "#2a9d8f", 48); s.okG = nG(s.ok, {transform: `translate(${s.ok.w / 2 - 10} ${-s.ok.h / 2 + 6})`}); s.okT = xTick(s.okG, 36);
-  s.far = mzNote(ov, ["She can sense it from", "more than 9 metres (30 feet) away · NIH"], "#0077b6", 48);
+  s.far = mzNote(ov, ["She can sense it from", "more than 9 metres away · NIH"], "#0077b6", 48);
   // a Short has Momo's own line (j10ms): her card follows "She's going to follow it!"; both cards sit under the question
   s.run = t => { r0(t); const ms = SHORT && xSeg("j10ms"), tr = ms ? mzC("j10ms", "follow") + .1 : mzC("j10m", "right"), tf0 = ms ? mzC("j10ms", "she's", tr - .7) - .25 : mzC("j10m", "follow", tr - 1.5) + .35,
       ts = mzC("j10p", "says", mT0("j10p") + .4);
-    const [x1, y1] = mzXY(760, 250, 540, -158); mzShow(s.ok, x1, y1, t, Math.min(tf0, tr - .1), ts - .15, SHORT ? .86 : 1); popAt(s.okT, 0, 0, t, tr - .05, 1.2);
-    const [x2, y2] = mzXY(810, 250, 540, -158); mzShow(s.far, x2, y2, t, ts, SC.povHunt.t1 + .3, SHORT ? .86 : 1); };
+    const [x1, y1] = mzXY(760, 250, 540, -128);   /* 22 Dec, a Short: 30 lower, clear of the question's second line */ mzShow(s.ok, x1, y1, t, Math.min(tf0, tr - .1), ts - .15, SHORT ? .86 : 1); popAt(s.okT, 0, 0, t, tr - .05, 1.2);
+    const [x2, y2] = mzXY(810, 250, 540, -128); mzShow(s.far, x2, y2, t, ts, SC.povHunt.t1 + .3, SHORT ? .86 : 1); };
 })();
 
 /* povClose (j12m / j12ms): Momo puts it in order: breath, then smell, then warmth */
