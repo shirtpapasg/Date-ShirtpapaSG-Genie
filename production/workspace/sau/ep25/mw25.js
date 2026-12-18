@@ -311,11 +311,12 @@ S.mwMass = (() => { const s = scene("mwMass", "#ffb62e", "#f57c14"), st = xWhole
   s.run = t => { const t0 = SC.mwMass.t0, a = mJ("j3a", "s3a"), c = mJ("j3c", "s3c"), d = mJ("j3d", "s3d"), e = mJ("j3e", "s3e");
     const tHe = mA("j3a", "helium", .12), tW = mA(a, "weigh", .3), tQ = mA(a, "heavier", .9), tSame = mA("j3b", "same", .3), tLook = mT0(c), tLt = mA(c, "lighter", .5), tMiss = mA(c, "missing", .85), tWh = mA(d, "where", .2), tFl = mA("j3d", "flash", .85), tEn = mA(e, "energy", .3), tSh = mA(e, "shines", .85);
     const C = mwCam(t, {amp: .5}); s.core.run(t, C, {sp: .45, sq: .3, dim: .25, nearK: .4});
-    const sx = 810, sy = 250 + 5 * Math.sin(t * .8), kIn = Math.max(0, pop(t, tW - .2, .5)), sk = .86;
-    const til = (t < tLook ? 2.2 * Math.exp(-(t - tW) * .9) * Math.sin((t - tW) * 4.2) + (t > tSame ? 0 : 0) : lerp(0, 3.4, ease(ramp(t, tLook + .3, tLt))) + .5 * Math.exp(-(t - tLt) * 1.5) * Math.sin((t - tLt) * 6) * (t > tLt ? 1 : 0));
-    tf(s.sc, `translate(${sx} ${f1(sy)}) scale(${(sk * kIn).toFixed(3)})`); s.sc.tilt(til, t); op(s.sc, kIn > 0 ? 1 : 0); op(s.pad, .9 * ramp(t, tW - .3, tW + .3));
+    const tIn = SHORT ? tW - .2 : Math.max(tW - .2, tHe + 2.35);   /* 18 Dec 2026: in the episode the balance comes in once the HELIUM word and pill have gone */
+    const sx = 810, sy = 250 + 5 * Math.sin(t * .8), kIn = Math.max(0, pop(t, tIn, .5)), sk = .86;
+    const til = (t < tLook ? 2.2 * Math.exp(-(t - tIn - .2) * .9) * Math.sin((t - tIn - .2) * 4.2) + (t > tSame ? 0 : 0) : lerp(0, 3.4, ease(ramp(t, tLook + .3, tLt))) + .5 * Math.exp(-(t - tLt) * 1.5) * Math.sin((t - tLt) * 6) * (t > tLt ? 1 : 0));
+    tf(s.sc, `translate(${sx} ${f1(sy)}) scale(${(sk * kIn).toFixed(3)})`); s.sc.tilt(til, t); op(s.sc, kIn > 0 ? 1 : 0); op(s.pad, .9 * ramp(t, tIn - .1, tIn + .5));
     const r = til * Math.PI / 180, lx = sx - 330 * sk * Math.cos(r), ly = sy + sk * (330 * Math.sin(r)), rx = sx + 330 * sk * Math.cos(r), ry = sy - sk * 330 * Math.sin(r);
-    mwPop(s.lL, lx, ly + 268, t, tW + .2); mwPop(s.lR, rx, ry + 268, t, tW + .35);
+    mwPop(s.lL, lx, ly + 268, t, tIn + .4); mwPop(s.lR, rx, ry + 268, t, tIn + .55);
     const rk = ramp(t, tLt - .5, tLt - .1); tf(s.rL, `translate(${f1(lx)} ${f1(ly + 340)}) scale(${rk.toFixed(3)})`); tf(s.rR, `translate(${f1(rx)} ${f1(ry + 340)}) scale(${rk.toFixed(3)})`); op(s.rL, rk); op(s.rR, rk);
     s.rL.t.textContent = "1,000 g"; s.rR.t.textContent = Math.round(lerp(1000, 993, ramp(t, tLt - .1, tLt + .5))) + " g"; mwPopB(s.if, sx, sy + 470, t, tLt - .2, tEn);
     xWordRun(s.wHe, 810, 150, t, tHe, 2.2, -4); tf(s.q, `translate(${sx} ${f1(sy - 190 + 8 * Math.sin(t * 3))}) scale(${Math.max(0, pop(t, tQ - .2)).toFixed(3)})`); op(s.q, on(t, tQ - .2, tLook, .2)); mwPopB(s.same, 1210, 190, t, tSame, tLook);

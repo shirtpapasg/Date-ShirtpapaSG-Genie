@@ -26,8 +26,10 @@ NIF and the plug in shorter words); "warms, feeds plants, makes electricity" is 
 and j7d dropped; closeP now says how fast the light travels). India is drawn from India's official boundary (geo25_in.py, from Natural
 Earth's IND point-of-view file), with no LoC or LAC lines. The power station has a cooling tower with white water vapour. The Try this
 uses thermometers (touch can't judge warmth fairly), the grown-up stays, the clock reads 9:00 to 9:30 am, no steam lines, and the light
-bounces off the white cloth. Key-word boxes pop where they cover no face. The Shorts keep everything out of YouTube's top 220 px,
-bottom 420 px and right 160 px. Short 1 no longer promises "isn't on fire": its title and thumbnail ask "Why does the Sun shine?".
+bounces off the white cloth. Key-word boxes pop where they cover no face (after the render review, the balance comes in once the
+HELIUM box has gone, the ITER card sits right of the machine, and the PRIMARY SOURCE OF ENERGY and PHOTOSYNTHESIS boxes keep clear
+of the chip and the leaf). The Shorts keep everything out of YouTube's top 220 px, bottom 420 px and right 160 px. Short 1 no longer
+promises "isn't on fire": its title and thumbnail ask "Why does the Sun shine?".
 
 ## How each concept is reached
 

@@ -238,7 +238,7 @@ S.lab = (() => { const s = scene("lab", "#10002b", "#240046"), st = xWhole(s);
     if (xIn(t, T2, T3)) { const tI = xW("lab4", "iter", .35), tCd = xW("lab4", "card", .85), tPl = xW("lab5", "plan", .45), tHu = xW("lab5", "hundred", .6), tTen = xW("lab5", "ten", .8), tCo = xW("lab5", "core", .95), tWhy = xW("labQ", "why", .6);
       s.s2.go(t, t * 4); s.tok.run(t, ramp(t, tHu, tHu + 1.5)); eCam(s.c2, t, [[T2, 620, 500, 1.15], [tCd, 560, 470, 1], [tPl, 560, 470, 1], [tPl + 1, 640, 600, .8]]); tf(s.tok, "translate(560 440) scale(.92)");
       popAt(s.iter, 520, 70, t, tI); popAt(s.bld, 560, 720, t, xW("lab4", "built", .5)); op(s.bld, ramp(t, xW("lab4", "built", .5) - .05, xW("lab4", "built", .5) + .1) * (1 - ramp(t, tPl - .3, tPl)));
-      s.mem.run(t, 1010, 290, tCd, tTen + .2, 1); s.memC.forEach(g => { const tw = g.w ? xW("lab5", g.w, .3) : 1e9, b = Math.sin(Math.PI * ramp(t, tw, tw + .7)); tf(g, `translate(${g.x} ${g.y}) scale(${(1 + .3 * b + (t > tw ? .08 : 0)).toFixed(3)})`); });
+      s.mem.run(t, 1470, 472, tCd, tTen + .2, 1);   /* 18 Dec 2026: right of the machine, under the key words (it covered the ring) */ s.memC.forEach(g => { const tw = g.w ? xW("lab5", g.w, .3) : 1e9, b = Math.sin(Math.PI * ramp(t, tw, tw + .7)); tf(g, `translate(${g.x} ${g.y}) scale(${(1 + .3 * b + (t > tw ? .08 : 0)).toFixed(3)})`); });
       const kb = ramp(t, tPl + .4, tPl + .8); op(s.bS, kb); op(s.bI, kb); tf(s.bS, "translate(120 700)"); tf(s.bI, "translate(120 840)"); s.bS.set(.1 * ease(ramp(t, tPl + .5, tPl + 1.2))); s.bI.set(.1 + .9 * ease(ramp(t, tHu, tHu + 2.2)));
       tf(s.x10, `translate(1190 ${830}) scale(${Math.max(0, pop(t, tTen)).toFixed(3)})`); op(s.x10, t > tTen - .05 ? 1 : 0); eQRun(s.qW, 1200, 330, t, tWhy); op(s.qW, ramp(t, tWhy - .05, tWhy + .1)); }
     if (xIn(t, T3, T4)) { const tH = xW("labB", "huge", .1), tSq = xW("labB", "squeezes", .25), tC = xW("labB", "can't", .55), tMo = xW("labB", "more", .85);
@@ -489,7 +489,7 @@ function vCupTherm(p, h = 330) { const g = nG(p); g.h = h;
    Shorts: YouTube's buttons and text cover the top 220 px, the bottom 420 px and the right 160 px, so the picture is drawn into
    x 0-920, y 600-1290; the question header sits lower and narrower; the captions sit above the bottom zone; the key-word box pops
    just under the header. */
-const V2KW = {NUCLEUS: [1180, 300], FUSION: [560, 470], HELIUM: [960, 470], FISSION: [960, 300], "PRIMARY SOURCE OF ENERGY": [960, 250], PHOTOSYNTHESIS: [960, 250]};
+const V2KW = {NUCLEUS: [1180, 300], FUSION: [560, 470], HELIUM: [960, 470], FISSION: [960, 300], "PRIMARY SOURCE OF ENERGY": [960, 300], PHOTOSYNTHESIS: [960, 205]};
 if (SHORT) {
   Object.values(S).forEach(s => { if (s && s.stage) set(s.stage, "transform", "translate(0 600) scale(.7667)"); });
   tf($("head"), "translate(460 362) scale(.92) translate(-540 -205)"); tf($("caps"), "translate(460 1452) scale(.88) translate(-540 -1620)"); tf($("kwFly"), "translate(-80 -915)");
