@@ -15,13 +15,20 @@ const ins6 = (set, c, tint = ["#10151F", .5], o = {}) => setv(set, c, { blur: 8,
 const GRAVE6 = () => window._GRV || (window._GRV = [[0, MK("title")], [CB("a103"), LB("a103") + 1], [CB("a114"), LB("a114") + 1], [CB("a201"), CB("a208")], [CB("a215"), CB("a302")], [CB("a304"), LB("a304") + 1], [MK("gulp"), CB("a318")], [CB("a322"), SCN.day7.t0], [CB("z03"), CB("z06")], [CB("z10"), TL.END]]);
 // QA round 2 (interim, until the serious-face paintings come): in the grave stretches Momo's sitting / talking painting never shows the
 // closed ":3" smile: the half-open frame stands in for it (lib.js MOUTHMIN)
-window.MOUTHMIN = (who, t) => who === "momo" && grave6(t) ? 1 : 0;
+window.MOUTHMIN = () => 0;   /* QA round 5: Momo's grave closed frame (flat mouth) replaces the interim half-open stand-in */
 // QA round 4 (18 Dec, "yes show"): Pip is seen again in the grave lines (the back-turned shots of round 3 are undone) but his smile is gone: the
 // sitting frames are swapped for spr6/pip_grave_* (make_pip_grave.py: the same paintings, the mouth repainted flat / small "o" / open "o", no
 // smile) in the lines below and everywhere grave6() is true
 for (const s of ["closed", "half", "wide", "blink", "half_blink", "wide_blink"]) SPR["pip_grave_" + s] = { ...SPR["pip_sit_" + s], file: `spr6/pip_grave_${s}.png` };
+// QA round 5 (18 Dec, the teacher: "Momo and Basil keep their smiling faces in some serious moments"): the same for Momo and Basil. make_momo_grave.py /
+// make_basil_grave.py repaint only the mouth (flat line, small round "o"); the swap is on for the WHOLE episode up to the like-and-subscribe beat
+// (SCN.sub: the one clearly light moment, where they cheer and wave), because every other moment of this story is homes lost, people sick or
+// hurt, blood, the rescue, the last night or the grief of Day 7. The injury overlays are drawn over the painting by the engine, unchanged.
+const GRAVEFR = { momo: ["sit_closed", "sit_blink", "pointing", "thinking"], basil: ["sit_closed", "sit_half", "sit_wide", "sit_blink", "sit_half_blink", "sit_wide_blink", "pointing", "arms_crossed"] };
+for (const who of ["momo", "basil"]) for (const f of GRAVEFR[who]) SPR[`${who}_grave_${f.replace("sit_", "")}`] = { ...SPR[`${who}_${f}`], file: `spr6/${who}_grave_${f.replace("sit_", "")}.png` };
+const GRAVEMB = (who, t, name) => { if (t >= SCN.sub.t0 - .05) return name; const f = name.slice(who.length + 1); return GRAVEFR[who].includes(f) ? `${who}_grave_${f.replace("sit_", "")}` : name; };
 const PIPSERIOUS = ["c06", "c09", "a103", "a114", "a204", "a205", "a301", "a305", "a317", "a322", "x05", "x06", "x13"];
-window.SITSKIN = (who, t, name) => who === "pip" && name.startsWith("pip_sit_") && SPR["pip_grave_" + name.slice(8)] && (grave6(t) || PIPSERIOUS.some((id) => t >= CB(id) - .4 && t <= LB(id) + .6)) ? "pip_grave_" + name.slice(8) : name;
+window.SITSKIN = (who, t, name) => (who === "momo" || who === "basil") ? GRAVEMB(who, t, name) : who === "pip" && name.startsWith("pip_sit_") && SPR["pip_grave_" + name.slice(8)] && (grave6(t) || PIPSERIOUS.some((id) => t >= CB(id) - .4 && t <= LB(id) + .6)) ? "pip_grave_" + name.slice(8) : name;
 // a buddy as a dark shape (the run through the dark hall, the foot of the ladder at night): no grin to read
 const dim6 = (inner, k = .3) => `<filter id="dim6k${Math.round(k * 100)}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${k} 0 0 0 .012  0 ${k} 0 0 .018  0 0 ${n2(k * 1.15)} 0 .04  0 0 0 1 0"/></filter><g filter="url(#dim6k${Math.round(k * 100)})">${inner}</g>`;
 const grave6 = (t) => GRAVE6().some(([a, b]) => t >= a && t < b);
@@ -90,3 +97,6 @@ const momoC = (t, size, x, poses, o = {}) => { const y = o.y || SZ6[size][0], h 
 const basilC = (t, size, x, poses, o = {}) => { const y = o.y || SZ6[size][0], h = o.h || SZ6[size][1], fl = o.flip === undefined ? x > 960 : o.flip, f = fl ? -1 : 1; return stageCast("basil", x, y, h, t, { flip: fl, look: o.look === undefined ? (x > 960 ? -3 : 3) : o.look, poses, noreact: 1, nofx: grave6(t) }) + (o.sling ? slingB(x, y, h, f) : shBlood(x, y, h, poseAt6("basil", t, poses), f, o.bound)); };
 // GLITCH's screen shows the lightning bolt for exactly n frames (at 60 fps) from tb
 const boltFrames = (t, tb, n = 1) => { const f = Math.floor(t * 60 + 1e-6), f0 = Math.ceil(tb * 60); return f >= f0 && f < f0 + n; };
+
+const L2W = (X, Y, K, [x, y], fl = 0) => [X + (fl ? -1 : 1) * x * K, Y + y * K];
+const W2L = (X, Y, K, [wx, wy], fl = 0) => [(fl ? -1 : 1) * (wx - X) / K, (wy - Y) / K];   /* world point -> the person's local coordinates (hand targets that land on a world grip point) */

@@ -262,6 +262,68 @@ Answers: (1) the flood opening is good, kept as it is (`ep06_flood_open_v1.mp4`,
 - Still open: Pip's other gestures; every buddy talking painting except Pip's is still the smiling one in grave moments; the four guest voices and
   the medical wording (above); nobody has listened to the final.
 
+## QA round 5 (18 Dec 2026): no magic motion, serious Momo and Basil, lying people, joined arms -> body_v6 and the final v6
+**THE RULE (teacher, 18 Dec: "the characters are just moving their hands and items begin to overturn themselves like magic. This is not
+acceptable."): nothing moves by itself. Every object that moves, turns, tips, slides or is carried is held by a hand or paw that moves with it
+(the hand's target IS the grip point and the prop is drawn from it, `L2W` / `W2L` in `e6art2.js`), and the person uses a pose that matches the
+action. No idle arm-waving. Where a painted pose cannot hold the thing, the shot shows the object already moved.** The sound is unchanged
+(`AUDIO_FROM=` the v5 body); only the picture changed.
+
+**Arms and hands, everywhere (`e6art.js person()`):** every arm is two bones from the shoulder (upper arm 86, forearm 84), the elbow bends down and
+out, an out-of-reach target is clamped to the reach (held things follow the real hand), and the hand has a palm, thumb and fingers
+(`pointR` / `pointL`: index finger out). The Medic wears scrub-coloured sleeves. Kneeling legs are one joined path from the hip. These are
+the "weird hands posture" fixes for the Medic (c02 boy shot, c04, a201, a206, a207, z02, z03, x02 ...) and the Fog Man (c07, a101, a215,
+a217 pointing at the pond with an index finger, a302, a321; hood, goggles, respirator, vest kept, still no face, design otherwise untouched).
+The boy on the bed in the hall1+3.1 shot is untouched; the Medic now kneels on one knee, leaning in, one gloved hand holding the bandage on
+the wound, the other steadying his knee.
+
+**Momo and Basil, serious faces (`make_momo_grave.py`, `make_basil_grave.py`, `grave_lib.py` -> `spr6/momo_grave_*`, `spr6/basil_grave_*`):**
+the smile is gone: Momo's ":3" is painted out (closed / blink / pointing / thinking get a flat mouth, corners a little down; her half / wide sit
+frames were already round "o" mouths); Basil's lip line is warped flat on every sit frame, an open mouth is a small round "o" (half) or a
+larger one (wide), pointing and arms_crossed flattened (thinking, worried, surprised were already not smiles). `e6art2.js GRAVEMB` swaps them in
+from the first frame to the like-and-subscribe beat (`SCN.sub`), the only clearly light moment (cheer / wave kept there), because every other
+moment of this story is homes lost, people sick or hurt, blood, the rescue, the last night or Day 7 grief. `MOUTHMIN` (the half-open stand-in for
+Momo) is retired. The injury overlays are drawn by the engine over the painting and are unchanged. Lines where Momo is now serious: a104 a111 a112
+a115 a117 a120 a203 a210 a216 a218 a301 a304 a307 a309 a310 a311 a315 a319 c03 x01 x03 x08 x15 z02 z03 z04 z05 z13 and the montages mont2, mont4,
+siren, both shrinks; Basil: a105 a111 a112 a113 a211 a307 a309 a312 a313 c08 x09 x10 x16 z06 z09, crick, mont2, both shrinks.
+
+**Lying people (`e6art.js lyingFig`, used by `campBed`):** a true profile head (turned 80 degrees, face to the ceiling) on the pillow, one closed eye
+with lashes (open in profile only while the person speaks), nose, lips, chin, the ear a soft oval, hair at the back of the head on the pillow, a
+bandage that wraps round the profile head with a red spot, the neck running straight into the shirt shoulder, the blanket one smooth shape tucked
+under the chin with a slow breath. Shots: the bandaged man in hall1 (cold) and thunder+1.6 (clim), Auntie Mei in x01, x08, the beam shot, the
+rescue wide, x10, the sick evacuee in z02, and the Officer on his back on the roof (x14: now a side view, no longer "from above": profile head to the
+sky, one smooth body, the arm straight up from the shoulder to the rope, hard hat beside him).
+
+**Shots checked and what changed (e6s1.js, e6s2.js, e6s3.js, e6fin.js; the flood opening is the approved clip and is not touched):**
+- Fixed (a hand or paw now holds the thing, or the object is shown already moved): **mont2** (three people at a long trestle: one TIPS a pail into a
+  basin, hand on the handle, the water pours; one TURNS a pail, both hands on its sides, lifts it, turns it, sets it down upside down; one WIPES the
+  rim of an upturned pail, the cloth hand travels along it; no sine arm-flapping); **mont2+3** (Basil: no painted pose of his can grip a rope, so the
+  sofa and tyre are SHOWN ALREADY DRAGGED OUT: drag furrows, slack rope on the ground, Basil resting beside them); **a211** (the tower is shown
+  already upside down, Basil points at it; the neighbour kneels at a crate and her cloth hand wipes an upturned pail's rim); **a205** (the map's ticks
+  no longer vanish by themselves); **a210** (the father holds the tarpaulin by its two ends, heaves one end up, the water slides off the low end);
+  **a212** (Auntie Mei's hand is on the vase's neck, it tips with her hand); **a213** (the teenager walks the planter with the fork, both hands on its
+  handle); **a105** (the fog wand no longer swings by itself, only its light goes out); **a121** (Mei holds the pot by its handle, lifts and tips it, the
+  water pours); **x08** (Mei's bed no longer slides: only the torch's light swings); **x11** (the Officer's hands are ON the plug); **x17** (the cap is
+  held in his hand and tips with it); **z-Day 7 court** (two people each hold a folded blanket still: no arm-flapping); **click** (the sleeve's hand is on
+  the notebook cover's edge and opens it); **z14** (the second tick is written by a hand with a pen); **z09** (GLITCH no longer hops by himself).
+- Checked, left as they are (held, or a living thing's own motion, or gravity after a release): c02 / c03 / c04 (torch held), a101 / a107 (wand held or
+  laid on the bench), a102 (GLITCH and his wand travel together), a207 (tablets held), a214 (ladder leans, tongs held), a215 (envelope, loudhailer held),
+  a216 / a217 (tailgate shut), a218, a3xx hose and pump shots (the hose shudders because the pump pulls), a311 / a312 (the current carries Pip),
+  mont3 (the walking buddies' paws reach to the pails they carry), slosh (the Officer's hand is on the cup), a315 (a fish flapping on mud), mont4
+  (the Officer climbs, GLITCH pays rope), the rescue (Basil carries Mei), snapm, x12-x13, mont5 (hands on the rope), z02 (thermometer held),
+  z03 (the Medic's hand on the phone), z08 (the butterfly), z12 (map already pinned), the ambulance (a vehicle driving away), the cards and insets.
+- **Not properly fixable:** z09 "Basil taps GLITCH" (Basil speaks the line, so only his sitting painting shows; the two stand side by side); a105
+  and a102 keep GLITCH's wand drawn beside him (his arm is code); words that pop in on a board (a120, a209) are labels, not an object moving.
+- Contact sheet of the fixed shots: scratchpad `adv_ep06/contact_sheet_v6.jpg`.
+
+**EP5 audit (read only, nothing changed in `adv_s1ep05`; times are body times):** shots with object motion that is not held:
+`mont1+2.1` (124.6-127 s) the mouldy loaf and bananas fly into the bin bag by themselves; `squeak` (140.7 s) the sealed tub's lid opens by itself;
+`phew2` (382.3 s) Ah Ma lifts the cloth: the cloth lifts with no hand on it; `d23` (450.0 s) Uncle Lim's cut piece of cheese flies into the bin in an arc
+with no hand; `crash` (483.0 s) the Supplier's crates topple and tip by themselves; `crunch` (562.7 s) the bucket tips into the compost with Pip
+pointing and Adi's hand away from it; `chase1+7.6` (281.0 s) the fallen tree is heaved aside while Basil sits / cheers at a distance; `splash`
+(604.3 s) the notebook opens while the white-sleeve hand is not on it; `a123` (175.9 s) the underline is drawn with no pen to check; `d15` (404.4 s)
+the yeast stirring (check the spoon). Held and fine: mont2's bottles (in the people's hands), d25's knife, d10's can until it is dropped.
+
 ## Checks (17 Dec 2026, on the final files after QA round 1)
 Outputs (session scratchpad `adv_ep06/`): `adventure_s1ep06_2d_full.mp4` (177.4 MB), `adventure_s1ep06_2d_body.mp4` (177.0 MB),
 `adventure_s1ep06_2d_full_preview720.mp4` (40.8 MB; CRF 27, `-tune animation`, capped at 450 kbit/s; 0 decode errors). Not committed.
