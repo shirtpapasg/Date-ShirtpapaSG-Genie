@@ -77,7 +77,7 @@ function xShow(g, x, y, h, pose, t, o = {}) { const w = g.who; let name;
 function xPz(seg, t, idle = "thinking", after = "sit") { const s = xSeg(seg); return !s ? "sit" : t < s.t0 - .25 ? idle : t <= s.t1 + .15 ? "sit" : after; }
 function xCU(st, who, bg1, bg2, decor) { const g = el("g", {opacity: 0}, st.parentNode || st); xBg(g, xGrad([[0, bg1], [1, bg2]]));
   g.dec = el("g", {}, el("g", {transform: SHORT ? "translate(600 170) scale(.8) translate(-1220 -400)" : ""}, g)); if (decor) decor(g.dec); g.b = xBud(g, who); g.who = who; return g; }
-function xCUrun(g, segId, t, o = {}) { const sg = xSeg(segId); const v = sg && xIn(t, sg.t0 - .3, sg.t1 + .3); xVis(g, v);
+function xCUrun(g, segId, t, o = {}) { const sg = xSeg(segId); const v = sg && xIn(t, sg.t0 - .3, o.hold ? 1e9 : sg.t1 + .3); xVis(g, v);   // o.hold: the scene's last close-up stays up while the scene fades out
   if (v) xShow(g.b, SHORT ? 600 : (o.x || 560), SHORT ? 1060 : 1000, SHORT ? 560 : (o.h || 600), "sit", t, {flip: o.flip}); return v; }
 function xKidN(p) { const K = xKid(p); tf(K.legN, "translate(16 -120)"); tf(K.legF, "translate(-14 -120)"); tf(K.armF, "translate(-6 -300) rotate(8)"); tf(K.armN, "translate(10 -300) rotate(-8)"); return K; }
 function xBodyLife(K, t) { tf(K.body, `translate(0 ${-3 * Math.max(0, Math.sin(t * 2.4))}) scale(1 ${1 + .008 * Math.sin(t * 2.4)})`);

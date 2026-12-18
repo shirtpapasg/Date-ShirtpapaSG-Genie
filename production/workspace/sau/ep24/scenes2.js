@@ -158,7 +158,7 @@ S.worldIN = (() => { const s = scene("worldIN", "#48cae4", "#90e0ef"), st = xWho
     tf(s.arD, `translate(${X0 - 130} ${Y0 - 390 + 12 * kp}) rotate(${25 * kp}) scale(${.7 * kp})`); op(s.arD, kp); popAt(s.puL, X0 - 70, Y0 - 455, t, a("plutonium", .9));
     popAt(s.lD, SH ? 810 : 450, SH ? 180 : 330, t, a("plutonium", .9), .9);
     if (xCUrun(s.cuB, "basil2", t)) { const e = xW("basil2", "easy", .8); tf(s.recB, `rotate(${(t - SC.worldIN.t0) * 40} 1230 300)`); op(s.allB, ramp(t, xW("basil2", "all", .5), xW("basil2", "all", .5) + .2)); }
-    if (xCUrun(s.cuP, "pip2", t)) { tf(s.qP, `translate(1230 380) scale(${Math.max(0, pop(t, xW("pip2", "really", .4)))})`); op(s.eP, ramp(t, xW("pip2", "easy", .8) - .2, xW("pip2", "easy", .8))); } };
+    if (xCUrun(s.cuP, "pip2", t, {hold: 1})) { tf(s.qP, `translate(1230 380) scale(${Math.max(0, pop(t, xW("pip2", "really", .4)))})`); op(s.eP, ramp(t, xW("pip2", "easy", .8) - .2, xW("pip2", "easy", .8))); } };
   return s; })();
 
 /* ======================================================================================================================
@@ -343,7 +343,7 @@ S.close = (() => { const s = scene("close", "#3a0ca3", "#7209b7"), st = xWhole(s
 /* Shorts: "Watch the full episode": soft rays, the pellet (you) beside its energy bar past 90 %, the buddies, the episode card */
 S.watchS = (() => { const s = scene("watchS", "#240046", "#7b2cbf"), st = xWhole(s);
   eBg(st, "#240046", "#7b2cbf"); s.rays = el("g", {opacity: .14}, st); for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8; el("path", {d: `M0 0 L${1900 * Math.cos(a)} ${1900 * Math.sin(a)} L${1900 * Math.cos(a + .14)} ${1900 * Math.sin(a + .14)} Z`, fill: "#fff"}, s.rays); }
-  s.pel = nPellet(st, 170, {you: true}); s.bar = nBar(st, 440, 110); s.bd = ["pip", "momo", "basil"].map(w => xBud(st, w)); s.c = chip(st, "▶ TheOneApp, Explored · EP 24", "#f72585", {fs: SHORT ? 46 : 52});
+  s.pel = nPellet(st, 170, {you: true}); s.bar = nBar(st, 440, 110); s.bar.querySelectorAll("text").forEach(e => { if (e.textContent === "0%" || e.textContent === "100%") { e.setAttribute("fill", "#fff"); e.setAttribute("class", "out"); } });   /* white on the dark card */ s.bd = ["pip", "momo", "basil"].map(w => xBud(st, w)); s.c = chip(st, "▶ TheOneApp, Explored · EP 24", "#f72585", {fs: SHORT ? 46 : 52});
   s.run = t => { const t0 = SC.watchS.t0; tf(s.rays, `translate(810 330) rotate(${t * 8})`);
     tf(s.pel, `translate(620 ${330 + 10 * Math.sin(t * 2)}) scale(${Math.max(0, pop(t, t0 - .1))})`); tf(s.bar, `translate(1000 ${560}) scale(${Math.max(0, pop(t, t0))})`); s.bar.k(.95 * ease(ramp(t, t0, t0 + 1)));
     s.bd.forEach((b, i) => xShow(b, SHORT ? 520 + i * 270 : 470 + i * 340, SHORT ? 930 : 900, SHORT ? 300 : 330, ["thinking", "cheer", "surprised"][i], t, {flip: i === 2}));   /* 18 Dec: clear of YouTube's buttons and of "0%" */ popAt(s.c, 810, 990, t, t0 + .2); };

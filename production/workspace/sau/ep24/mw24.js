@@ -454,8 +454,8 @@ S.mwPool = (() => { const s = scene("mwPool", "#0a4d8c", "#031a33"), st = xWhole
   s.surf = el("path", {fill: "#bfe9ff", opacity: .55}, s.w); s.sl = el("path", {fill: "none", stroke: "#ffffff", "stroke-width": 7, "stroke-linecap": "round", opacity: .9}, s.w);
   s.rul = nG(s.w); el("path", {d: "M1450 -428 V556 M1420 -428 H1480 M1420 556 H1480", fill: "none", stroke: "#ffffff", "stroke-width": 7, "stroke-linecap": "round"}, s.rul); for (let i = 1; i < 6; i++) el("path", {d: `M1436 ${-428 + i * 164} H1464`, stroke: "#ffffff", "stroke-width": 5}, s.rul);
   if (SHORT) tf(s.rul, "translate(-300 0)");   /* 18 Dec (checker): in a Short the ruler, its label and the meters keep out of the right-hand 160 px */ s.rulL = mwLab(s.rul, "about 6 m (20 ft) of water", "#0077b6", 36); s.mLo = mwMeter(s.w, "down here"); s.mHi = mwMeter(s.w, "up at the top");
-  if (SHORT) { s.lCh = nG(s.w); tf(mwLab(s.lCh, "Cherenkov light:", "#0a5fb8", 32), "translate(0 -34)"); tf(mwLab(s.lCh, "real blue light, made in the water", "#0a5fb8", 32), "translate(0 32)"); }   // two lines in the narrow frame
-  else s.lCh = mwLab(s.w, "Cherenkov light: real blue light, made in the water", "#0a5fb8", 32); s.lHot = mwLab(s.w, "heat still coming off", "#e85d04", 36); s.lQt = mwLab(s.w, "almost quiet", "#2d6a4f", 38); s.lFast = mwLab(s.w, "click-click-click!", "#d00000", 36);
+  { s.lCh = nG(s.w); tf(mwLab(s.lCh, "Cherenkov light:", "#0a5fb8", 32), "translate(0 -34)"); tf(mwLab(s.lCh, "real blue light, made in the water", "#0a5fb8", 32), "translate(0 32)"); }   // two lines: the narrow Short frame; in the episode it keeps clear of the "down here" meter
+  s.lHot = mwLab(s.w, "heat still coming off", "#e85d04", 36); s.lQt = mwLab(s.w, "almost quiet", "#2d6a4f", 38); s.lFast = mwLab(s.w, "click-click-click!", "#d00000", 36);
   s.lWk = mwLab(s.w, "the workers stay up here", INK, 32); if (s.cool) { s.lWo = mwLab(s.w, "warm water out", "#e85d04", 30); s.lCb = mwLab(s.w, "cool water back in", "#0077b6", 30); }
   s.bl = nG(st); s.B = mwBubs(s.bl, 92); s.near = nG(st); s.bk = mwNear(s.near, 11, 3); s.lens = mwLens(nG(st));
   s.ui = nG(st); s.card = povCard17(s.ui, "📍 THE USED-FUEL POOL"); s.th = nG(s.ui); el("rect", xA({x: -150, y: -100, width: 300, height: 200, rx: 30, fill: "#ffffff", "stroke-width": 6, filter: "url(#sh)"}), s.th);
@@ -489,12 +489,13 @@ S.mwPool = (() => { const s = scene("mwPool", "#0a4d8c", "#031a33"), st = xWhole
     { let d = "M-900 -428"; for (let x = -900; x <= 2800; x += 70) d += ` L${x} ${f1(-428 + 7 * Math.sin(x * .01 + t * 1.4) + 4 * Math.sin(x * .023 - t * 2))}`; set(s.sl, "d", d); set(s.surf, "d", d + " V-470 H-900 Z"); }
     s.lmp.forEach((e, i) => op(e, .55 + .15 * Math.sin(t * 1.1 + i * 2)));
     s.wk.forEach((w, i) => { tf(w, `translate(${700 + i * 300} ${f1(-560 - 1.5 * Math.abs(Math.sin(t * 1.1 + i)))}) scale(${i ? -1 : 1} 1)`); tf(w.arm, `translate(0 -210) rotate(${f1(-62 + 5 * Math.sin(t * .9 + i * 2))})`); });
+    if (SHORT) s.wk.forEach(w => op(w, ramp(w.getBoundingClientRect().top, 330, 430)));   // a Short: as the camera dives or rises, the workers fade out before the header could cover their faces
     tf(s.mLo, `translate(${f1((SHORT ? 960 : 1210) + 4 * Math.sin(t))} ${f1(430 + 5 * Math.sin(t * 1.3))}) scale(${(.95 * Math.max(0, pop(t, tMe - .15))).toFixed(3)})`); op(s.mLo, t > tMe - .2 ? 1 : 0); s.mLo.set(t, .9);
     tf(s.mHi, `translate(${f1((SHORT ? 960 : 1210) + 4 * Math.sin(t + 1))} ${f1(-250 + 5 * Math.sin(t * 1.2))}) scale(.95)`); op(s.mHi, t > tMe ? 1 : 0); s.mHi.set(t, .06);
     if (!SHORT) op(s.mHi.nm, ramp(480 + z * (wy - 840), 0, 40)); if (!SHORT) op(s.mLo.nm, 1 - ramp(480 + z * (wy - 124), 900, 940));
     // a Short: each meter shows only while it is clear of the header (top) and of the captions (bottom), measured where it is drawn
     if (SHORT) { const fH = (s.mHi.getCTM() || {f: 0}).f, fL = (s.mLo.getCTM() || {f: 0}).f; const sg = 1 - on(t, tSi - .3, tSix - .5, .3); op(s.mHi, (t > tMe ? 1 : 0) * ramp(fH, 430, 500) * sg); op(s.mLo, (t > tMe - .2 ? 1 : 0) * (1 - ramp(fL, 1400, 1470)) * sg); }   // 18 Dec: they step aside while the sign is up   // its name only once the rising camera has brought it well inside the frame
-    mwPopB(s.lCh, SHORT ? 740 : 780, SHORT ? 160 : 330, t, tChe - .2, tUp - .6);   /* 18 Dec (checker): clear of Momo's bubble */
+    mwPopB(s.lCh, SHORT ? 740 : 700, SHORT ? 160 : 330, t, tChe - .2, tUp - .6);   /* 18 Dec (checker): clear of Momo's bubble */
     if (s.cool) { const c = s.cool, tPi = mA("j5g", "pipes", .3), tWa = mA("j5g", "warm", .3), tBk = mA("j5g", "back", .4), tEn = mT0("j5h") - .2; c.fW.go(t, 95, 1, 2); c.fC.go(t, 95, 1, 2); op(c.nm, 1 - ramp(zo, .2, .6)); tf(c.fan, `translate(1605 372) rotate(${f1(t * 260)})`);
       c.hi.forEach((h, i) => op(h, .55 * on(t, (i ? tBk : tPi) - .1, (i ? tBk : tPi) + 1.4, .3) * (.6 + .4 * Math.sin(t * 9))));
       mwPopB(s.lWo, 1265, 340, t, tWa - .1, tEn); mwPopB(s.lCb, 1240, 505, t, tBk - .2, tEn); } mwPopB(s.lHot, SHORT ? 740 : 640, SHORT ? 190 : 330, t, tHe, tCo + 1.2); mwPopB(s.lFast, SHORT ? 860 : 1180, SHORT ? 250 : 270, t, tD1 + .2, tU2 - .4); mwPopB(s.lQt, SHORT ? 900 : 1180, -400, t, tQt - .2, tSo + .2, 1);
@@ -676,9 +677,9 @@ S.worldUS = (() => { const s = scene("worldUS", "#48cae4", "#90e0ef"), st = xWho
   // v3: Heart points at the timeline and asks why (con2); Basil uses the clues and reads the dates (con2B); Heart points at the card (con3); Pip reads it (con3P)
   s.run = t => { const b = (w, f) => xW("con2", w, f), c = (w, f) => xW("con2B", w, f), d = (w, f) => xW("con3", w, f), e = (w, f) => xW("con3P", w, f),
       t0 = SC.problems.t0, tA = mT0("conB") - .3, tB = mT0("conP") - .3, tC = mT0("conM") - .3, tE = mT0("con2") - .4, tF = mT0("con3") - .15;
-    xVis(s.I, t < tA); if (t < tA) xShow(s.bPI, 1500, 945, 270 * Math.max(0, pop(t, t0 + .15)) + .01, t < xW("con1", "three", .45) ? "cheer" : "thinking", t, {flip: true});
+    xVis(s.I, t < tA); if (t < tA) xShow(s.bPI, 1500, 945, 270 * Math.max(0, pop(t, t0 - .7)) + .01, t < xW("con1", "three", .45) ? "cheer" : "thinking", t, {flip: true});
     xVis(s.A, xIn(t, tA, tB)); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, xIn(t, tC, tE)); xVis(s.E, xIn(t, tE, tF)); xVis(s.F, t >= tF);
-    if (t < tA) { popAt(s.ih, 810, 110, t, t0 + .1); s.ic.forEach((g, i) => { const a = xW("con1", "three", .45) + i * .25, a0 = t0 + .35 + i * .15, u = ramp(t, a - .22, a + .22), k = Math.max(0, pop(t, a0)), sx = Math.max(.02, Math.abs(Math.cos(Math.PI * u)));
+    if (t < tA) { popAt(s.ih, 810, 110, t, t0 - .75); s.ic.forEach((g, i) => { const a = xW("con1", "three", .45) + i * .25, a0 = t0 - .7 + i * .08,   /* the title, clues and Pip are in place as the scene fades in (no empty frame) */ u = ramp(t, a - .22, a + .22), k = Math.max(0, pop(t, a0)), sx = Math.max(.02, Math.abs(Math.cos(Math.PI * u)));
       tf(g, `translate(${290 + i * 440} ${f1(520 + 8 * Math.sin(t * 1.6 + i * 2))}) rotate(${f1(2 * Math.sin(t * 1.1 + i))}) scale(${(k * sx).toFixed(3)} ${k.toFixed(3)})`); op(g, t > a0 - .05 ? 1 : 0); op(g.bk, u < .5 ? 1 : 0); eQRun(g.q, 120, -160, t, xW("con1", "what", .8) + i * .1); op(g.q, t > xW("con1", "what", .8) + i * .1 - .05 ? 1 : 0); }); }
     const aB = (w, f) => xW("conB", w, f), aP = (w, f) => xW("conP", w, f), aM = (w, f) => xW("conM", w, f);
     eCam(s.camA, t, [[tA, 810, 480, 1], [tB, 860, 520, 1.1]]); tf(s.coN, "translate(520 800)"); tf(s.coR, "translate(1150 800)"); s.coN.k(ramp(t, tA + .2, tA + .7)); s.coR.k(ramp(t, tA + .3, aB("taller", .3) + .6));
