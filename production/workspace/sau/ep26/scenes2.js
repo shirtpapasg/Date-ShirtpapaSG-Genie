@@ -20,7 +20,7 @@ S.worldIN = (() => { const s = scene("worldIN", "#48cae4", "#90e0ef"), st = xWho
   s.lc = g19Label(s.camB, "water cooler", INK, 42); s.lt = g19Label(s.camB, "water tank", INK, 42);
   s.run = t => { const a = (w, f) => xW("in1", w, f), t0 = SC.worldIN.t0, t1 = SC.worldIN.t1, tB = a("coolers", .3) - .2;
     xVis(s.A, t < tB); xVis(s.B, t >= tB);
-    eCam(s.camA, t, [[t0, 800, 470, .95], [tB, 790, 456, 1]]); popAt(s.lbl, 1100, 330, t, t0 + .2);   /* 18 Dec: India's top stays below y 110 (the series chip ends at 92) */
+    eCam(s.camA, t, [[t0, 800, 470, .95], [tB, 790, 456, 1]]); popAt(s.lbl, 390, 690, t, t0 + .2);   /* 18 Dec (2): label in the Arabian Sea, off Indian land. 18 Dec: India's top stays below y 110 (the series chip ends at 92) */
     eCam(s.camB, t, [[tB, 810, 480, 1], [a("once", .6), 860, 496, 1.08], [t1, 760, 496, 1.12]]);   /* 18 Dec: 24 lower, so the cooler's top clears the ONCE A WEEK card */
     tf(s.stand, "translate(620 820)"); tf(s.cool, "translate(620 670) scale(1)"); tf(s.cool.fan, `translate(0 -305) rotate(${t * 200 * (1 - ramp(t, a("empty", .6) - .5, a("empty", .6)))})`);
     tf(s.tank, "translate(1300 820) scale(1.05)"); tf(s.bk, "translate(905 820) scale(.42)"); popAt(s.lc, 620, 150, t, tB + .2); popAt(s.lt, 1300, 360, t, tB + .4); const tn = a("once", .6) - .3; op(s.lc, on(t, tB + .2, tn, .2)); op(s.lt, on(t, tB + .4, tn, .2));
