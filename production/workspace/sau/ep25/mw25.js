@@ -274,7 +274,7 @@ S.mwFuse = (() => { const s = scene("mwFuse", "#ffb62e", "#f57c14"), st = xWhole
     { const kc = ease(ramp(t, tCnt - .5, tCnt + .1)), hw = ramp(t, tFus - .15, tFus) * (1 - ramp(t, tFus + 2.3, tFus + 2.6));
       tf(s.slow, `translate(${f1(SHORT ? lerp(810, 990, kc) : lerp(430, 930, kc))} ${SHORT ? 60 : 128}) scale(${(clamp(slowK) * (1 + .04 * Math.sin(t * 6))).toFixed(3)})`); op(s.slow, clamp(slowK) * (1 - hw)); }
     mwPopB(s.watch, SHORT ? 810 : 870, 150 + (SHORT ? 60 : 0), t, t0 + .5, T1 - .1); mwPopB(s.stuck, 810, 540, t, mA(b, "stuck", .75), Math.min(tWhy, tFus) - .1);
-    mwPopB(s.nHot, 330, 300, t, tHot, tFus - .3); mwPopB(s.nSq, 1210, 300, t, tSq, tFus - .3); xStampRun(s.join, 810, 560, t, tJoin + .1, -5); if (t > tFus - .5) op(s.join, 1 - ramp(t, tFus - .5, tFus - .2));
+    mwPopB(s.nHot, 330, 300, t, tHot, tFus - .3); mwPopB(s.nSq, 1210, 300, t, tSq, tFus - .3); xStampRun(s.join, 810, 560, t, tJoin + .1, -5); if (t > tFus - .5 && tJoin < 1e8) op(s.join, 1 - ramp(t, tFus - .5, tFus - .2)); /* FIX 18 Dec 2026: Short 1 has no j2d (Momo's "atoms join"), so no stamp there (it flashed at 2.4x for 0.3 s) */
     xWordRun(s.wF, f1(lerp(810, SHORT ? 1080 : 1030, ease(ramp(t, tCnt - .45, tCnt + .05)))), 170, t, tFus, 2.4, -4); mwPopB(s.fSub, 810, 560, t, tFus + .5, tCnt + .6);
     const nIn = t < tCnt ? 0 : (t < T2 ? 2 : t < T3 ? 3 : 4), nOut = t >= T4 ? 1 : 0;
     s.tal.run(t, SHORT ? 520 : 380, SHORT ? 110 : 230, tCnt - .1, 1e9, SHORT ? .92 : 1); s.slot.forEach((q, i) => { const on2 = i < nIn; tf(q.b, `scale(${(on2 ? 1 + .12 * Math.sin(t * 5 + i) * (t > tFour && t < tFour + 1.2 ? 1 : .2) : .001).toFixed(3)})`); });

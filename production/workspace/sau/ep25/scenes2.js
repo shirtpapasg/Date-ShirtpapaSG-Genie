@@ -186,7 +186,7 @@ S.think = (() => { const s = scene("think", "#3a0ca3", "#7209b7"), st = xWhole(s
   el("circle", xA({cx: 320, cy: 590, r: 64, fill: "#f1c27d"}), s.bed); el("path", xA({d: "M262 560 Q300 500 380 540 Q340 520 300 560 Z", fill: "#3d2c1e"}), s.bed); el("path", {d: "M300 600 q10 8 20 0 M340 596 q10 8 20 0", fill: "none", stroke: INK, "stroke-width": 4}, s.bed);
   el("path", xA({d: "M360 600 Q700 540 1060 620 V800 H360 Z", fill: "#4361ee"}), s.bed); s.zz = xT(s.camA, 420, 470, "z z z", 54, "#cdb4db", {class: ""});
   s.title = xT(s.A, 0, 0, "🤔 Think about it!", 100, "#ffe14d"); s.mq = sMosq(s.camA, 1.2); s.qA = eQ(s.camA, 140, "#ffd60a");
-  s.B = sG(st); s.camB = sG(s.B); eBg(s.camB, "#5a189a", "#9d4edd"); s.mqB = sMosq(s.camB, 3.2); s.qB = eQ(s.camB, 300, "#ffd60a"); s.hw = chip(s.B, "How does it know where you are?", "#f72585", {fs: 54});
+  s.B = sG(st); s.camB = sG(s.B); eBg(s.camB, "#5a189a", "#9d4edd"); s.mqB = sMosq(s.camB, 3.2); s.qB = eQ(s.camB, 300, "#ffd60a"); s.hw = chip(s.B, "How does a mosquito find you?", "#f72585", {fs: 54}); /* FIX 18 Dec 2026: the words Heart says */
   s.ans = chip(st, "Answer next time!", "#f72585", {fs: 60});
   s.run = t => { const a = (w, f) => xW("think", w, f), t0 = SC.think.t0, tB = a("how", .55) - .1;
     xVis(s.A, t < tB); xVis(s.B, t >= tB);

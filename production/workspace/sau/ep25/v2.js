@@ -176,7 +176,7 @@ S.versus = (() => { const s = scene("versus", "#240046", "#3c096c"), st = xWhole
   s.hF = chip(st, "FISSION: splitting", "#7b2cbf", {fs: 46}); s.hU = chip(st, "FUSION: joining", "#e85d04", {fs: 46});
   s.q = eQ(st, 170, "#ffd60a"); s.mass = chip(st, "a tiny bit of mass → lots of energy", "#2d6a4f", {fs: 38});
   s.rail = vRail(s.stage, {x: [650, 810, 970], h: 190});
-  s.run = t => { const t0 = SC.versus.t0, tSt = xW("vs1", "station", .3), tSu = xW("vs1", "sun", .45), tFi = xW("vs1", "fission", .7), tDf = xW("vs1", "different", .9),
+  s.run = t => { const t0 = SC.versus.t0, tSt = xW("vs1", "nuclear", .15) /* FIX 18 Dec 2026: the station lands on "nuclear", just after the cut (the split was empty for 1.3 s) */, tSu = xW("vs1", "sun", .45), tFi = xW("vs1", "fission", .7), tDf = xW("vs1", "different", .9),
       tSp = xW("vs2", "splits", .2), tUr = xW("vs2", "uranium", .4), tFu = xW("vs2", "fusion", .55), tJo = xW("vs2", "joins", .65), tHy = xW("vs2", "hydrogen", .9),
       t5 = vT0("vs5"), tS2 = xW("vs5", "split", .1), tJ2 = xW("vs5", "join", .2), tMa = xW("vs5", "mass", .45), tEn = xW("vs5", "energy", .9);
     s.stF.go(t, t * 5); s.stn.run(t);
@@ -237,11 +237,13 @@ S.lab = (() => { const s = scene("lab", "#10002b", "#240046"), st = xWhole(s);
       s.s4.go(t, t * 4); eCam(s.c4, t, [[T4, 560, 470, 1.15], [tL - .3, 560, 470, 1.05], [tS, 560, 470, 1.2], [tF + .5, 560, 450, 1.2], [tCa, 480, 420, 1]]); tf(s.nif, "translate(560 440)"); s.nif.run(t, tL, tS + .2, tF);
       popAt(s.nifC, 560, 70, t, tN); popAt(s.dec, 1050, 190, t, tD); popAt(s.l192, 810, 860, t, tL + .3); op(s.l192, ramp(t, tL + .25, tL + .4) * (1 - ramp(t, tP - .2, tP)));
       popAt(s.lPel, 810, 860, t, tP); op(s.lPel, ramp(t, tP - .05, tP + .1) * (1 - ramp(t, tCa - .5, tCa - .2)));
-      const kb = ramp(t, tCa - .2, tCa + .2); op(s.bIn, kb); op(s.bOut, kb); tf(s.bIn, "translate(120 730)"); tf(s.bOut, "translate(120 850)"); s.bIn.set(2.05 / 3.15 * ease(ramp(t, tCa, tCa + 1))); s.bOut.set(ease(ramp(t, tPu - .4, tPu + .8)));
-      pCard(s.src4, t, tPu + .3, T5, 600); }
+      /* FIX 18 Dec 2026: the bars come in as the pellet label goes; "in" fills first, "out" grows past it on "came out" and is full
+         well before the cut (it was still growing at the cut). The source card sits top left, clear of the chamber, for 1.6 s. */
+      const kb = ramp(t, tCa - .5, tCa - .2); op(s.bIn, kb); op(s.bOut, kb); tf(s.bIn, "translate(120 730)"); tf(s.bOut, "translate(120 850)"); s.bIn.set(2.05 / 3.15 * ease(ramp(t, tCa - .4, tCa + .2))); s.bOut.set(ease(ramp(t, tCa + .1, tCa + 1)));
+      { const a = tCa + .4; tf(s.src4, `translate(280 200) scale(${(.75 * Math.max(0, pop(t, a))).toFixed(3)})`); op(s.src4, on(t, a, T5, .3)); } }
     if (xIn(t, T5, T6)) { eCam(s.c5, t, [[T5, 700, 480, 1], [T6, 760, 480, 1.08]]); tf(s.plug, "translate(560 470)"); s.plug.run(t, T5 + .1); eQRun(s.q5, 1060, 300, t, xW("lab8", "plug", .5)); popAt(s.l5, 560, 760, t, xW("lab8", "fusion", .7)); }
     if (t >= T6) { const tHd = xW("lab9", "hundred", .3), tEx = xW("lab9", "experiments", .65), tMa = xW("lab9", "many", .85);
-      s.s6.go(t, t * 4); eCam(s.c6, t, [[T6, 810, 480, 1], [T6 + 12, 790, 470, 1.05]]); tf(s.nif6, "translate(1290 240) scale(.36)"); s.nif6.run(t, T6 - 5, T6 - 4.5, T6 - 4);
+      s.s6.go(t, t * 4); eCam(s.c6, t, [[T6, 810, 480, 1], [T6 + 12, 790, 470, 1.05]]); tf(s.nif6, "translate(1300 480) scale(.36)"); s.nif6.run(t, xW("lab9", "lasers", .3) - .2, xW("lab9", "hundred", .4), xW("lab9", "fusion", .6)); /* FIX 18 Dec 2026: the small chamber replays the shot with Pip's words (lasers on, squeeze, a small flash on "fusion"); it sat empty and still. It sits lower, so its beams stay clear of the key words */
       const kb = ramp(t, T6 + .3, T6 + .7); op(s.bE, kb); op(s.bF, kb); tf(s.bE, "translate(110 330)"); tf(s.bF, "translate(110 470)"); s.bE.set(ease(ramp(t, T6 + .5, tHd + .3))); s.bF.set(.0105);
       popAt(s.exp, 520, 600, t, tEx); popAt(s.plan, 600, 790, t, tMa + .5, .95); popAt(s.far, 520, 90, t, tMa); }
     s.rail.run(t, t0, SC.lab.t1); };
@@ -413,7 +415,7 @@ S.lab = (() => { const s = scene("lab", "#10002b", "#240046"), st = xWhole(s);
     eCam(s.camB, t, [[tB, 860, 480, 1], [tC, 900, 500, 1.08]]); op(s.rays, .9 * ramp(t, tB, tB + .6)); s.cupsB.forEach((c, i) => tf(c, `translate(${1060 + i * 190} 640)`));
     tf(s.kidB, "translate(200 900) scale(.85)"); xBodyLife(s.kidB, t); tf(s.bot, "translate(320 900)"); popAt(s.shadeL, 330, 360, t, a("shade", .62)); popAt(s.sunL, 1150, 420, t, a("morning", .4));
     const th = a("half", .5); popAt(s.clock, 700, 260, t, th - .2, 1.05); set(s.hand, "transform", `rotate(${f1(180 * ease(ramp(t, th, th + 1)))})`); op(s.plus, ramp(t, th + .3, th + .6));
-    eQRun(s.qT, 1155, 330, t, a("which", .85)); popAt(s.same2, 1155, 250, t, xW("tryB", "same", .2)); op(s.qT, ramp(t, a("which", .85) - .05, a("which", .85) + .1) * (1 - ramp(t, xW("tryB", "same", .2) - .2, xW("tryB", "same", .2))));
+    eQRun(s.qT, 1155, 250, t, a("which", .85)); popAt(s.same2, 1155, 250, t, xW("tryB", "same", .2)); op(s.qT, ramp(t, a("which", .85) - .05, a("which", .85) + .1) * (1 - ramp(t, xW("tryB", "same", .2) - .2, xW("tryB", "same", .2))));
     eCam(s.camC, t, [[tC, 900, 480, 1], [tD, 920, 500, 1.06]]); s.cupsC.forEach((c, i) => tf(c, `translate(${560 + i * 520} 860)`));
     const tCh = xW("tryP", "check", .2), kd = Math.sin(Math.PI * ramp(t, tCh, tCh + 1)); tf(s.fing, `translate(560 ${f1(300 + 230 * kd)})`);
     const tWa = xW("tryP", "warmer", .8); s.wv.forEach((w, i) => { const u = ((t - tCh) * .8 + i * .3) % 1; tf(w, `translate(${500 + i * 60} ${f1(540 - 60 * u)})`); op(w, t > tCh + .6 ? Math.sin(Math.PI * u) : 0); });

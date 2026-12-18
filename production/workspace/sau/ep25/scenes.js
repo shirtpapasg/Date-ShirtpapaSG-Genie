@@ -109,9 +109,13 @@ S.answer = (() => { const s = scene("answer", "#ffe8a3", "#ffd6a5"), st = xWhole
     popAt(s.r2[0], 410, 755, t, a("split", .78)); popAt(s.r2[1], 1210, 755, t, a("join#2", .95) - .3); };
   return s; })();
 
-/* the welcome board: a cut to a closer framing on "ride" and back to the wide one on "Singapore" (no picture over 10 s) */
-(function () { const W0 = S.welcome.run; S.welcome.run = t => { W0(t); const c2 = cue("welcome", "ride", .5) - .1, c3 = cue("welcome", "singapore", .75) - .1;
-  if (xIn(t, c2, c3)) { const b = S.welcome.board; tf(b, b.getAttribute("transform") + " translate(0 12) scale(1.18)"); } }; })();
+/* the welcome board: a cut to a closer framing on "ride" and back to the wide one on "and (test)" (no picture over 10 s). FIX 18 Dec
+   2026 (as ep28xmas): the board's first row lands with the board (no empty "TODAY YOU'LL LEARN" card) and bumps on "core"; the close
+   framing sits lower (its top clear of the series chip). */
+(function () { const W0 = S.welcome.run; S.welcome.run = t => { W0(t);
+  { const tb = cue("welcome", "today", .25) - .35, r = S.welcome.rows[0]; if (r) { const k = Math.max(0, pop(t, tb + .2)), tw = cue("welcome", r.cw, .5) - .1, bm = .06 * on(t, tw, tw + .5, .15); tf(r.g, `translate(${-60 * (1 - Math.min(1, k))} 0) translate(-450 -120) scale(${1 + bm}) translate(450 120)`); op(r.g, clamp(k)); } }
+  const c2 = cue("welcome", "ride", .5) - .1, c3 = cue("welcome", "and", .5) - .1;
+  if (xIn(t, c2, c3)) { const b = S.welcome.board; tf(b, b.getAttribute("transform") + " translate(0 40) scale(1.18)"); } }; })();
 
 /* ======================================================================================================================
    BACK AT THE PLAYGROUND (basil2, pip1). Basil's close-up in the shade, a pair of binoculars held at his tummy, the lenses pointing DOWN at
