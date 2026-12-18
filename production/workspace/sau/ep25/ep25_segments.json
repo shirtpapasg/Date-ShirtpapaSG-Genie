@@ -45,7 +45,7 @@
    ],
    [
     "🌏",
-    "It warms us, feeds plants, makes electricity",
+    "Its light travels to Earth in about 8 minutes",
     "travels",
     0,
     "#2d6a4f"
@@ -54,7 +54,7 @@
  },
  "kws": [
   [
-   "j1a",
+   "j1m",
    "nucleus",
    "NUCLEUS",
    "#e63946"
@@ -78,8 +78,8 @@
    "#7b2cbf"
   ],
   [
-   "tb",
-   "primary#2",
+   "tbB",
+   "primary",
    "PRIMARY SOURCE OF ENERGY",
    "#f4a261"
   ],
@@ -94,7 +94,7 @@
   [
    "pad_wonder",
    "us1",
-   "in3",
+   "in2",
    -15
   ],
   [
@@ -114,7 +114,7 @@
   {
    "id": "c0",
    "scene": "coldOpen",
-   "silent": 3.4,
+   "silent": 2.8,
    "sfx": [
     [
      "ep08_birds@-10",
@@ -141,12 +141,24 @@
   {
    "id": "hook",
    "scene": "coldOpen",
-   "text": "Step into the sunshine in Singapore: warm! You can feel the Sun's light and heat on your skin. So why does the Sun shine? And how does its energy reach you?",
+   "text": "Step into the sunshine in Singapore. What can you feel on your skin?",
    "sfx": [
     [
      "sun_whoosh@-8",
      "sunshine"
     ],
+    [
+     "ping",
+     "feel"
+    ]
+   ]
+  },
+  {
+   "id": "hookM",
+   "scene": "coldOpen",
+   "who": "momo",
+   "text": "It's warm! That's the Sun's light and heat!",
+   "sfx": [
     [
      "chime@-6",
      "warm"
@@ -154,7 +166,14 @@
     [
      "sun_whoosh@-6",
      "light"
-    ],
+    ]
+   ]
+  },
+  {
+   "id": "hookQ",
+   "scene": "coldOpen",
+   "text": "So why does the Sun shine? And how does its energy reach us?",
+   "sfx": [
     [
      "ping",
      "why"
@@ -180,27 +199,11 @@
   {
    "id": "last",
    "scene": "lastQ",
-   "text": "Hold that thought, Basil! First, last time's question. A nuclear power station splits atoms. The Sun gets energy from atoms in a different way. What happens to the atoms inside the Sun?",
+   "text": "A fire? Pip, what does a fire need?",
    "sfx": [
     [
-     "sparkle",
-     "question"
-    ],
-    [
-     "hum@-14",
-     "station"
-    ],
-    [
-     "pop",
-     "splits"
-    ],
-    [
-     "sun_whoosh@-8",
-     "sun"
-    ],
-    [
      "ping",
-     "what"
+     "need"
     ]
    ]
   },
@@ -208,11 +211,11 @@
    "id": "pipA",
    "scene": "lastQ",
    "who": "pip",
-   "text": "It can't be a fire, Basil! A fire needs air. Look, the candle goes out. And there's no air in space!",
+   "text": "Air! Look: cover the candle, and it goes out. And there's no air in space!",
    "sfx": [
     [
      "ep03_clink@-6",
-     "look"
+     "cover"
     ],
     [
      "hiss@-12",
@@ -225,21 +228,25 @@
    ]
   },
   {
-   "id": "heartB",
+   "id": "lastQ2",
    "scene": "lastQ",
-   "text": "Here's a clue. What does the power station do to a big atom? And what's the opposite of that?",
+   "text": "So, last time's question: what happens to the atoms inside the Sun? Basil, what does a nuclear power station do to a big atom?",
    "sfx": [
     [
-     "ding",
-     "clue"
+     "sparkle",
+     "question"
+    ],
+    [
+     "sun_whoosh@-8",
+     "sun"
+    ],
+    [
+     "hum@-14",
+     "station"
     ],
     [
      "ping",
-     "atom"
-    ],
-    [
-     "ping",
-     "opposite"
+     "big"
     ]
    ]
   },
@@ -260,11 +267,21 @@
    ]
   },
   {
+   "id": "heartB",
+   "scene": "lastQ",
+   "text": "And what's the opposite of splitting?",
+   "sfx": [
+    [
+     "ping",
+     "opposite"
+    ]
+   ]
+  },
+  {
    "id": "momoA",
    "scene": "lastQ",
    "who": "momo",
-   "text": "And the opposite of splitting is joining! Maybe in the Sun, small atoms join together!",
-   "hold": 0.3,
+   "text": "Joining! Maybe in the Sun, small atoms join together!",
    "sfx": [
     [
      "ep03_stamp@-4",
@@ -277,20 +294,21 @@
    ]
   },
   {
-   "id": "welcome",
-   "scene": "welcome",
-   "text": "Welcome to TheOneApp, Explored! Today: shrink into the core of the Sun, ride its light to Earth, and test Momo's idea!"
-  },
-  {
-   "id": "ready",
-   "scene": "countdown",
-   "excited": true,
-   "text": "Are you ready? Three! Two! One! Go!"
+   "id": "go",
+   "scene": "lastQ",
+   "text": "Shall we shrink into the Sun's core and see?",
+   "hold": 0.2,
+   "sfx": [
+    [
+     "riser@-12",
+     "shrink"
+    ]
+   ]
   },
   {
    "id": "j0",
    "scene": "povDive",
-   "silent": 3.0,
+   "silent": 2.6,
    "sfx": [
     [
      "sun_whoosh@-6",
@@ -314,7 +332,19 @@
    "id": "j1a",
    "scene": "mwCore",
    "soft": true,
-   "text": "We've shrunk! We're deep in the core of the Sun. Each of us is the tiny centre of a hydrogen atom: a nucleus. Pip, read the thermometer!"
+   "text": "We've shrunk into the Sun's core! Momo, read our label. What are we now?"
+  },
+  {
+   "id": "j1m",
+   "scene": "mwCore",
+   "who": "momo",
+   "text": "Each of us is a nucleus: the tiny centre of a hydrogen atom!"
+  },
+  {
+   "id": "j1t",
+   "scene": "mwCore",
+   "soft": true,
+   "text": "Pip, read the thermometer!"
   },
   {
    "id": "j1b",
@@ -338,7 +368,7 @@
   {
    "id": "j2",
    "scene": "mwFuse",
-   "silent": 3.2
+   "silent": 3.0
   },
   {
    "id": "j2a",
@@ -362,7 +392,7 @@
    "id": "j2d",
    "scene": "mwFuse",
    "who": "momo",
-   "text": "It's so hot that we zoom super fast, and so squeezed that we can't dodge! I was right: in the Sun, atoms join!",
+   "text": "It's so hot that we zoom super fast, and so squeezed that we can't dodge! I was right: atoms join!",
    "hold": 0.3
   },
   {
@@ -374,7 +404,7 @@
   {
    "id": "j2f",
    "scene": "mwFuse",
-   "silent": 2.6
+   "silent": 2.4
   },
   {
    "id": "j2g",
@@ -441,7 +471,7 @@
   {
    "id": "j5",
    "scene": "mwSurf",
-   "silent": 2.2
+   "silent": 2.0
   },
   {
    "id": "j5a",
@@ -459,7 +489,7 @@
   {
    "id": "j6",
    "scene": "mwSpace",
-   "silent": 1.8
+   "silent": 1.6
   },
   {
    "id": "j6a",
@@ -478,12 +508,12 @@
    "scene": "mwSpace",
    "who": "pip",
    "text": "Earth! Stop the clock! Eight minutes and twenty seconds.",
-   "hold": 0.5
+   "hold": 0.3
   },
   {
    "id": "j7",
    "scene": "mwEarth",
-   "silent": 1.6
+   "silent": 1.4
   },
   {
    "id": "j7a",
@@ -495,19 +525,7 @@
    "id": "j7b",
    "scene": "mwEarth",
    "who": "momo",
-   "text": "It warms the land and the sea!"
-  },
-  {
-   "id": "j7c",
-   "scene": "mwEarth",
-   "who": "basil",
-   "text": "A leaf catches it to make food!"
-  },
-  {
-   "id": "j7d",
-   "scene": "mwEarth",
-   "who": "pip",
-   "text": "And a solar panel turns it into electricity!",
+   "text": "It warms the land and the sea!",
    "hold": 0.3
   },
   {
@@ -516,7 +534,7 @@
    "silent": 1.6,
    "sfx": [
     [
-     "space_warp@-8",
+     "space_warp@-4",
      0.0
     ],
     [
@@ -524,11 +542,15 @@
      0.6
     ],
     [
-     "ep08_birds@-12",
+     "sparkle",
+     0.65
+    ],
+    [
+     "ep08_birds@-10",
      0.7
     ],
     [
-     "ep05_kids@-18",
+     "ep05_kids@-14",
      0.8
     ]
    ]
@@ -617,11 +639,11 @@
   {
    "id": "us1",
    "scene": "worldUS",
-   "text": "Look! This is NASA's Parker Solar Probe, from the USA. Pip, read its record!",
+   "text": "This is NASA's Parker Solar Probe, from the USA. Pip, read its record!",
    "sfx": [
     [
      "whoosh",
-     "look"
+     0.0
     ],
     [
      "ping",
@@ -637,7 +659,7 @@
    "id": "us2",
    "scene": "worldUS",
    "who": "pip",
-   "text": "December twenty twenty-four: it flew within about six million kilometres of the Sun's surface, faster than anything people have ever built!",
+   "text": "In December twenty twenty-four, it flew within about six million kilometres of the Sun's surface, faster than anything ever built!",
    "sfx": [
     [
      "ding",
@@ -668,15 +690,12 @@
    "id": "in2",
    "scene": "worldIN",
    "who": "momo",
-   "text": "It watches the Sun all day, every day. In August twenty twenty-six, ISRO said it spotted tiny bright spots, hours before big bursts on the Sun!",
+   "text": "It watches the Sun all day. In August twenty twenty-six, ISRO said it saw tiny bright spots, hours before big bursts: an early warning for satellites!",
+   "hold": 0.3,
    "sfx": [
     [
      "ep09_tick",
      "day"
-    ],
-    [
-     "ep09_tick",
-     "day#2"
     ],
     [
      "sparkle",
@@ -685,23 +704,14 @@
     [
      "sun_whoosh@-8",
      "bursts"
-    ]
-   ]
-  },
-  {
-   "id": "in3",
-   "scene": "worldIN",
-   "who": "basil",
-   "text": "An early warning! That could help keep satellites safe.",
-   "hold": 0.3,
-   "sfx": [
+    ],
     [
      "ding",
      "warning"
     ],
     [
      "ping",
-     "safe"
+     "satellites"
     ]
    ]
   },
@@ -766,7 +776,7 @@
   {
    "id": "lab4",
    "scene": "lab",
-   "text": "Let's see! This is ITER, being built in France. Pip, read its card!",
+   "text": "This is ITER, being built in France. Pip, read its card!",
    "sfx": [
     [
      "whoosh",
@@ -782,16 +792,8 @@
    "id": "lab5",
    "scene": "lab",
    "who": "pip",
-   "text": "Seven members, including India and the USA. The plan: heat hydrogen to a hundred and fifty million degrees: ten times hotter than the Sun's core!",
+   "text": "The plan: heat hydrogen to a hundred and fifty million degrees. That's ten times hotter than the Sun's core!",
    "sfx": [
-    [
-     "ping",
-     "india"
-    ],
-    [
-     "ping",
-     "usa"
-    ],
     [
      "power_up@-8",
      "hundred"
@@ -805,7 +807,7 @@
   {
    "id": "labQ",
    "scene": "lab",
-   "text": "Ten times hotter than the Sun? Why does it need to be so hot?",
+   "text": "Why does it need to be hotter than the Sun?",
    "sfx": [
     [
      "ping",
@@ -836,11 +838,11 @@
   {
    "id": "lab6",
    "scene": "lab",
-   "text": "And this is the National Ignition Facility, in California, USA. Momo, what happened in December twenty twenty-two?",
+   "text": "And this is the National Ignition Facility, in the USA. Momo, what happened here in twenty twenty-two?",
    "sfx": [
     [
      "whoosh",
-     "california"
+     "national"
     ],
     [
      "ping",
@@ -852,7 +854,7 @@
    "id": "lab7",
    "scene": "lab",
    "who": "momo",
-   "text": "One hundred and ninety-two lasers squeezed a tiny pellet of hydrogen. For the first time, more fusion energy came out than the laser light put in!",
+   "text": "Giant lasers squeezed a tiny pellet of hydrogen. For the first time, more fusion energy came out than the laser light put in!",
    "sfx": [
     [
      "zap@-8",
@@ -883,12 +885,12 @@
    "id": "lab9",
    "scene": "lab",
    "who": "pip",
-   "text": "Not yet! Powering those lasers took about a hundred times more electricity than the fusion gave back. These are still experiments. A fusion power station is many years away.",
+   "text": "Not yet! The lasers used far more electricity than the fusion gave back. Fusion power is still many years away.",
    "hold": 0.3,
    "sfx": [
     [
      "thud@-8",
-     "hundred"
+     "far"
     ],
     [
      "ep09_tick",
@@ -933,7 +935,7 @@
    "scene": "turn",
    "who": "basil",
    "text": "So this sunshine is older than the pyramids! Whoa.",
-   "hold": 0.8,
+   "hold": 0.6,
    "sfx": [
     [
      "stinger@-6",
@@ -944,15 +946,11 @@
   {
    "id": "tb",
    "scene": "recap",
-   "text": "Textbook links! In Primary Six, you learn about our primary source of energy. What is it, and what two things does it give the Earth?",
+   "text": "Textbook links! In Primary Six, what is our primary source of energy? And what two things does it give the Earth?",
    "sfx": [
     [
      "ding",
      "six"
-    ],
-    [
-     "sparkle",
-     "primary#2"
     ],
     [
      "ping",
@@ -964,8 +962,12 @@
    "id": "tbB",
    "scene": "recap",
    "who": "basil",
-   "text": "The Sun! It gives us heat and light.",
+   "text": "The Sun is our primary source of energy! It gives us heat and light.",
    "sfx": [
+    [
+     "sparkle",
+     "primary"
+    ],
     [
      "pop",
      "heat"
@@ -1008,7 +1010,7 @@
   {
    "id": "try",
    "scene": "try",
-   "text": "Try this, with a grown-up! Fill two same cups with the same amount of water. Wrap one in a dark cloth, one in a white cloth. Leave both in the morning sun for half an hour, while you wait in the shade. Which water will be warmer?",
+   "text": "Try this, with a grown-up! Fill two same cups with the same water. Wrap one in a dark cloth, and one in a white cloth. Leave both in the morning sun for half an hour, and wait in the shade. Which will be warmer?",
    "sfx": [
     [
      "pop",
@@ -1054,7 +1056,7 @@
    "id": "tryP",
    "scene": "try",
    "who": "pip",
-   "text": "Let's check. The dark one is warmer!",
+   "text": "Let's check with thermometers. The dark one is warmer!",
    "sfx": [
     [
      "ding",
@@ -1142,7 +1144,7 @@
    "id": "closeP",
    "scene": "close",
    "who": "pip",
-   "text": "It travels here to warm us, feed plants and make electricity. Just never look straight at it!",
+   "text": "Its light travels to us in about eight minutes. Just never look straight at it!",
    "hold": 0.4,
    "sfx": [
     [
@@ -1160,7 +1162,7 @@
    "scene": "nyk",
    "excited": true,
    "text": "Now you know!",
-   "hold": 1.4
+   "hold": 1.0
   },
   {
    "id": "sub",
@@ -1168,5 +1170,9 @@
    "text": "Grown-ups, if you liked this, click like and subscribe for more science from your world!"
   }
  ],
- "outro": 4.2
+ "outro": 4.0,
+ "gaps": [
+  0.42,
+  0.58
+ ]
 }

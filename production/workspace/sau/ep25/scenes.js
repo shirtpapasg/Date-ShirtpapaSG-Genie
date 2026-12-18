@@ -2,8 +2,8 @@
    to last time's answer, back at the playground (Basil's binoculars, Pip's rule, eye safety) and the turn; the world, the textbook, the try
    this, the think and the close are in ep25/scenes2.js, the BE THE THING journey in ep25/pov.js. Load after common.js, geo_map.js,
    ep25/geo25.js, ep25/kid25.js, ep25/spr25.js, ep25/mouth25.js, ep25/lib25.js and ep25/kit25.js. Built from ep25/SCRIPT.md (go: 11 Dec 2026).
-   Rule 3: NOBODY is ever drawn looking at the Sun: the pupil looks at the ground, Basil's binoculars point down and Pip's paw covers the
-   lenses; the Sun is a soft golden disc, never flames, never a flash. House rules: cut on Heart's words (never inside a buddy's line);
+   Rule 3: NOBODY is ever drawn looking at the Sun: the pupil looks at the ground, Basil's binoculars point down and he lowers them into his
+   lap; the Sun is a soft golden disc, never flames, never a flash. House rules: cut on Heart's words (never inside a buddy's line);
    no still picture over 10 s. */
 
 const xHas = (seg, w) => !!(TL.cues[seg] && TL.cues[seg][w] !== undefined);
@@ -32,11 +32,14 @@ function ePlaySet(p, o = {}) { const g = sG(p);
   const blk = sHDB(g, 560, 700, {col: "#f1faee"}); tf(blk, "translate(1500 640) scale(.75)");
   el("rect", {x: -700, y: 640, width: 3300, height: 260, fill: "#95d5b2"}, g);
   g.play = sPlay(g); tf(g.play, "translate(820 880) scale(.9)");
-  el("rect", {x: -700, y: 880, width: 3300, height: 300, fill: "#f4a261"}, g); g.patch = el("ellipse", {cx: 1150, cy: 950, rx: 620, ry: 70, fill: "#ffe066", opacity: .55}, g);
+  el("rect", {x: -700, y: 880, width: 3300, height: 4000, fill: "#f4a261"}, g); g.patch = el("ellipse", {cx: 1150, cy: 950, rx: 620, ry: 70, fill: "#ffe066", opacity: .55}, g);
   // the void deck: the block's underside above, two pillars, the shady floor
+  // (18 Dec 2026: the ground runs on below the frame, so a tall Short never shows sky under it; o.noDeck leaves the void deck out,
+  // for a Short's tall frame, where its corner read as a stray block above the playground)
+  if (o.noDeck) return g;
   el("path", xA({d: "M-700 -900 H520 V250 H-700 Z", fill: "#e9e4d4"}), g); el("rect", {x: -700, y: 220, width: 1220, height: 30, fill: "#cdb4db"}, g);
   [-60, 380].forEach(x => el("rect", xA({x, y: 250, width: 120, height: 630, fill: "#f1e9d2"}), g));
-  el("rect", {x: -700, y: 250, width: 1220, height: 930, fill: "#1d3557", opacity: .22}, g);
+  el("rect", {x: -700, y: 250, width: 1220, height: 4630, fill: "#1d3557", opacity: .22}, g);
   return g; }
 
 /* ======================================================================================================================
@@ -48,16 +51,19 @@ function ePlaySet(p, o = {}) { const g = sG(p);
 S.coldOpen = (() => { const s = scene("coldOpen", "#48b5e8", "#bde0fe"), st = xWhole(s);
   s.A = sG(st); s.camA = sG(s.A); s.set = ePlaySet(s.camA); s.kid = eKidCap(s.camA);
   s.heat = [0, 1, 2, 3, 4].map(i => el("path", {d: "M0 0 q-14 -30 0 -60 t0 -60 t0 -60", fill: "none", stroke: "#ff9f1c", "stroke-width": 7, "stroke-linecap": "round", opacity: 0}, s.camA));
-  s.beam = el("path", {d: "M1530 60 L860 330", stroke: "#ffd60a", "stroke-width": 18, "stroke-dasharray": "34 22", "stroke-linecap": "round", opacity: 0}, s.camA);
+  s.beam = el("path", {d: "M1530 60 L830 520", stroke: "#ffd60a", "stroke-width": 18, "stroke-dasharray": "34 22", "stroke-linecap": "round", opacity: 0}, s.camA);
   s.lL = g19Label(s.camA, "light", "#e85d04", 50); s.lH = g19Label(s.camA, "heat", "#d62828", 50);
-  s.cardA = povCard17(st, "📍 A PLAYGROUND, SINGAPORE");
+  s.cardA = povCard17(st, "📍 A PLAYGROUND, SINGAPORE"); s.qA = eQ(s.camA, 150); s.momoP = sG(st);   // FIX 18 Dec 2026: Heart asks, Momo answers (her cameo); her rail (v2.js vRail) is made on first use, as v2.js loads after this file
   s.B = sG(st); s.camB = sG(s.B); eBg(s.camB, "#1d3557", "#3a0ca3"); sStars(s.camB, 70, 3); s.sunB = sSun(s.camB, 300); s.earthB = g19Globe(s.camB, 70);
   s.path = el("path", {d: "M680 480 H1370", stroke: "#ffe066", "stroke-width": 12, "stroke-dasharray": "24 20", "stroke-linecap": "round"}, s.camB);
-  s.q1 = eQ(s.camB, 220); s.q2 = eQ(s.camB, 160, "#90e0ef"); s.c1 = chip(s.B, "Why does the Sun shine?", "#e85d04", {fs: 56}); s.c2 = chip(s.B, "How does its energy reach you?", "#0077b6", {fs: 52});
+  s.q1 = eQ(s.camB, 220); s.q2 = eQ(s.camB, 160, "#90e0ef"); s.c1 = chip(s.B, "Why does the Sun shine?", "#e85d04", {fs: 56}); s.c2 = chip(s.B, "How does its energy reach us?", "#0077b6", {fs: 52});
   s.cuB = xCU(st, "basil", "#2ec4b6", "#cbf3f0", d => { s.fire = eNote(d, ["a giant fire?"], "#e85d04", 62); tf(s.fire, "translate(1230 260)");   // v2: only Basil's guess here; the buddies test it in lastQ
     s.pit = sG(d, {transform: "translate(1230 560)"}); el("rect", xA({x: -150, y: -40, width: 300, height: 80, rx: 16, fill: "#495057"}), s.pit); el("path", xA({d: "M-120 40 L-150 200 M120 40 L150 200", "stroke-width": 10}), s.pit);
     for (let i = 0; i < 4; i++) el("rect", {x: -130 + i * 70, y: -60, width: 50, height: 22, rx: 10, fill: "#bc6c25", stroke: INK, "stroke-width": 3}, s.pit); xT(s.pit, 0, 280, "a barbecue pit", 48, INK, {class: ""}); });
-  s.run = t => { const a = (w, f) => xW("hook", w, f), t0 = SC.coldOpen.t0, c0 = xSeg("c0"), tw = c0 ? c0.t0 : t0, tB = a("so", .58) - .1, tH = a("how", .8);
+  // FIX 18 Dec 2026 (checker): Heart asks ("What can you feel on your skin?"), Momo says it ("It's warm! ... light and heat!"), Heart asks the
+  // two big questions (hookQ); the place card sits at the top (it covered the pupil), the sunbeam reaches the pupil (it stopped mid-air)
+  s.run = t => { const a = (w, f) => xW("hookM", w, f), q = (w, f) => xW("hookQ", w, f), t0 = SC.coldOpen.t0, c0 = xSeg("c0"), tw = c0 ? c0.t0 : t0, tB = q("so", 0) - .1, tH = q("how", .62);
+    const sgM = xSeg("hookM"); if (!s.momo) s.momo = vRail(s.momoP, {who: ["momo"]}); s.momo.run(t, sgM ? sgM.t0 : 1e9, sgM ? sgM.t1 + .3 : 1e9);
     xVis(s.A, t < tB); xVis(s.B, t >= tB);
     // A: out of the shade (x 200) into the sunshine (x 760); head down at the bright ground; the cap goes on (2.6 - 3.1 s)
     const kw = ease(ramp(t, tw + .2, tw + 2.1)), x = lerp(180, 760, kw), walk = kw > 0 && kw < 1 ? Math.sin((t - tw) * 9) : 0;
@@ -65,15 +71,15 @@ S.coldOpen = (() => { const s = scene("coldOpen", "#48b5e8", "#bde0fe"), st = xW
     const kc = ease(ramp(t, tw + 2.5, tw + 3.1)); tf(s.kid.cap, `translate(0 ${-140 * (1 - kc)})`); op(s.kid.cap, ramp(t, tw + 2.4, tw + 2.6));
     tf(s.kid.armN, `translate(10 -300) rotate(${-8 - 150 * Math.sin(Math.PI * ramp(t, tw + 2.3, tw + 3.3))})`);
     tf(s.kid.head, `rotate(${12 * ease(ramp(t, tw + 2.0, tw + 2.4))} 6 -330)`);
-    pCard(s.cardA, t, t0 + .2, a("warm", .2) - .2, 740);
-    const tWm = a("warm", .2), tL = a("light", .32);
+    pCard(s.cardA, t, t0 + .2, xW("hook", "feel", .7) - .2, 112);
+    const tWm = a("warm", .15), tL = a("light", .55), tQ = xW("hook", "feel", .7); eQRun(s.qA, 930, 420, t, tQ); op(s.qA, 1 - ramp(t, tWm - .3, tWm));
     eCam(s.camA, t, [[t0, 810, 480, 1], [tWm - .2, 810, 480, 1], [tWm + .8, 780, 620, 1.35], [tL - .1, 780, 620, 1.35], [tL + .9, 980, 420, 1.02]]);
     s.heat.forEach((h, i) => { const u = ((t - tWm) * .6 + i * .2) % 1; tf(h, `translate(${560 + i * 110} ${900 - 40 * u})`); op(h, t > tWm - .1 ? .7 * Math.sin(Math.PI * u) * ramp(t, tWm - .1, tWm + .4) : 0); });
-    set(s.beam, "stroke-dashoffset", -t * 90); op(s.beam, ramp(t, tL - .1, tL + .3)); popAt(s.lL, 1240, 140, t, tL + .6); popAt(s.lH, 1110, 300, t, a("heat", .4));
+    set(s.beam, "stroke-dashoffset", -t * 90); op(s.beam, ramp(t, tL - .1, tL + .3)); popAt(s.lL, 1300, 150, t, tL); popAt(s.lH, 1050, 300, t, a("heat", .85));
     // B: the Sun alone, then the long way to a small Earth
     eCam(s.camB, t, [[tB, 560, 480, 1.25], [tH - .2, 560, 480, 1.25], [tH + .8, 810, 480, 1]]); tf(s.sunB, `translate(380 480) scale(${Math.max(0, pop(t, tB - .05))})`);
     tf(s.earthB, `translate(1450 480) scale(${Math.max(0, pop(t, tH))})`); op(s.path, ramp(t, tH + .2, tH + .5)); set(s.path, "stroke-dashoffset", -t * 70);
-    eQRun(s.q1, 800, 270, t, a("why", .62)); eQRun(s.q2, 1450, 330, t, tH + .2); popAt(s.c1, 810, 740, t, a("shine", .7)); op(s.c1, 1 - ramp(t, tH - .1, tH + .1)); popAt(s.c2, 810, 740, t, tH + .1);
+    eQRun(s.q1, 800, 270, t, q("why", .1)); eQRun(s.q2, 1450, 330, t, tH + .2); popAt(s.c1, 810, 740, t, q("shine", .4)); op(s.c1, 1 - ramp(t, tH - .1, tH + .1)); popAt(s.c2, 810, 740, t, tH + .1);
     if (xCUrun(s.cuB, "basil1", t)) { popAt(s.fire, 1230, 260, t, xW("basil1", "fire", .5)); popAt(s.pit, 1230, 560, t, xW("basil1", "barbecue", .75)); } };
   return s; })();
 
@@ -119,27 +125,30 @@ S.answer = (() => { const s = scene("answer", "#ffe8a3", "#ffd6a5"), st = xWhole
 
 /* ======================================================================================================================
    BACK AT THE PLAYGROUND (basil2, pip1). Basil's close-up in the shade, a pair of binoculars held at his tummy, the lenses pointing DOWN at
-   the ground -> Pip's line: the two of them in the void deck's shade; at once Pip's grey paw covers the lenses and Basil lowers them;
+   the ground -> Pip's line: the two of them in the void deck's shade; Pip points and Basil lowers them into his lap (18 Dec 2026);
    "NEVER look straight at the Sun!". Nobody is drawn looking up, with or without the binoculars (rule 3). */
 S.playground = (() => { const s = scene("playground", "#48b5e8", "#bde0fe"), st = xWhole(s);
   s.A = sG(st); s.camA = sG(s.A); s.set = ePlaySet(s.camA); s.kid = eKidCap(s.camA); s.bud = ["pip", "momo", "basil"].map(w => xBud(s.camA, w));
   s.bot = sBottle(s.camA, .8);
   s.cuB = xCU(st, "basil", "#2ec4b6", "#cbf3f0", d => { s.bq = sG(d, {transform: "translate(1230 420)"}); s.binB = sBinoc(s.bq, 1.5); s.lblB = g19Label(s.bq, "binoculars", INK, 50); tf(s.lblB, "translate(0 210)"); });
   s.binocB = sBinoc(s.cuB, 1.25);
-  s.P = sG(st); s.camP = sG(s.P); eBg(s.camP, "#cfe1b9", "#e9f5db"); el("rect", {x: -700, y: 880, width: 3300, height: 300, fill: "#c9c3b5"}, s.camP); el("rect", {x: -700, y: -900, width: 3300, height: 2200, fill: "#1d3557", opacity: .12}, s.camP);
-  s.bB = xBud(s.camP, "basil"); s.bP = xBud(s.camP, "pip"); s.binP = sBinoc(s.camP, 1.15); s.paw = sG(s.camP); el("ellipse", xA({rx: 120, ry: 78, fill: "#adb5bd"}), s.paw);
-  [-60, -10, 40].forEach(x => el("ellipse", {cx: x, cy: -50, rx: 26, ry: 20, fill: "#ced4da", stroke: INK, "stroke-width": 4}, s.paw));
+  // FIX 18 Dec 2026 (checker): no loose grey paw on the binoculars (Pip points; Basil lowers them into his lap), and in the Short the
+  // shade's wall, floor and tint run past every edge of the frame (no stray blocks of the playground above or below)
+  s.P = sG(st); el("rect", {x: -4000, y: -4000, width: 10000, height: 10000, fill: "#cfe1b9"}, s.P); s.camP = sG(s.P); eBg(s.camP, "#cfe1b9", "#e9f5db");
+  el("rect", {x: -4000, y: 880, width: 10000, height: 4000, fill: "#c9c3b5"}, s.camP);
+  el("rect", {x: -4000, y: -4000, width: 10000, height: 10000, fill: "#1d3557", opacity: .12}, s.camP);
+  s.bB = xBud(s.camP, "basil"); s.bP = xBud(s.camP, "pip"); s.binP = sBinoc(s.camP, 1.15);
   s.never = chip(s.P, "NEVER look straight at the Sun!", "#d62828", {fs: 58});
   s.run = t => { const t0 = SC.playground.t0; tf(s.kid, "translate(330 880) scale(.85)"); xBodyLife(s.kid, t); tf(s.kid.head, "rotate(10 6 -330)"); tf(s.bot, "translate(420 880)");
     s.bud.forEach((b, i) => xShow(b, [-20, 150, 560][i] + 40, 900, 300, "sit", t));
     eCam(s.camA, t, [[t0 - 1, 600, 560, 1.3], [t0 + 3, 560, 600, 1.42]]);
     const idB = xSeg("basil2") ? "basil2" : "b2s";   // v2: Short 2 has its own cut of Basil's line
     if (xCUrun(s.cuB, idB, t)) { const tb = xW(idB, "binoculars", .8); tf(s.binocB, `translate(${600} ${lerp(820, 760, ramp(t, xSeg(idB).t0, tb))})`); op(s.lblB, ramp(t, tb, tb + .2)); tf(s.bq, `translate(1230 ${f1(420 + 8 * Math.sin(t * 2))}) scale(${Math.max(0, pop(t, tb - .35)).toFixed(3)})`); }
-    const sg = xSeg("pip1"), vP = sg && xIn(t, sg.t0 - .3, sg.t1 + .3); xVis(s.P, vP);
+    const sg = xSeg("pip1"), vP = sg && xIn(t, sg.t0 - .3, sg.t1 + .3); xVis(s.P, vP); xVis(s.A, !vP);
     if (vP) { const tp = sg.t0 + .15, kp = ease(ramp(t, tp, tp + .35)), kl = ease(ramp(t, tp + .6, tp + 1.2));
       eCam(s.camP, t, [[sg.t0 - .3, 810, 520, 1], [sg.t1, 830, 540, 1.12]]);
       xShow(s.bB, 470, 960, 600, "sit", t); xShow(s.bP, 1180, 960, 560, "sit", t, {flip: true});
-      tf(s.binP, `translate(${560} ${lerp(700, 830, kl)})`); tf(s.paw, `translate(${lerp(1100, 600, kp)} ${lerp(620, 770, kp) + 130 * kl}) rotate(${-20 * (1 - kp)})`); op(s.paw, ramp(t, tp - .1, tp + .05));
+      tf(s.binP, `translate(${lerp(560, 540, kl)} ${lerp(700, 850, kl)}) rotate(${-6 * kp + 4 * kl})`);
       popAt(s.never, 810, 110, t, xW("pip1", "never", .2)); } };
   return s; })();
 
@@ -148,7 +157,7 @@ S.playground = (() => { const s = scene("playground", "#48b5e8", "#bde0fe"), st 
    "Looking at the Sun can hurt your eyes" -> on "Sunglasses" a card, one kind of label (things): "✗ sunglasses" · "✗ binoculars" ·
    "✓ special solar filters (for scientists)" -> Momo's close-up: "So how do scientists study the Sun?" with a "?" and a spacecraft. */
 S.eyes = (() => { const s = scene("eyes", "#cfe1b9", "#e9f5db"), st = xWhole(s);
-  s.A = sG(st); s.camA = sG(s.A); s.set = ePlaySet(s.camA); s.bud = ["pip", "momo", "basil"].map(w => xBud(s.camA, w)); s.down = g19Label(s.A, "enjoy the sunshine without looking at the Sun", "#2d6a4f", 44); s.nvS = chip(s.A, "🚫 Never look straight at the Sun!", "#d62828", {fs: 54});
+  s.A = sG(st); s.camA = sG(s.A); s.set = ePlaySet(s.camA, {noDeck: SHORT}); s.bud = ["pip", "momo", "basil"].map(w => xBud(s.camA, w)); s.down = g19Label(s.A, "enjoy the sunshine without looking at the Sun", "#2d6a4f", 44); s.nvS = chip(s.A, "🚫 Never look straight at the Sun!", "#d62828", {fs: 54});
   s.eyeC = chip(s.A, "👀 Looking at the Sun can hurt your eyes", "#d62828", {fs: 50});
   s.B = sG(st); s.camB = sG(s.B); eBg(s.camB, "#fff3c4", "#ffe8a3"); s.card = xCard(s.camB, "LOOKING AT THE SUN?", "#d62828", 1300, 600);
   s.rows = [["sunglasses", false], ["binoculars", false], ["special solar filters (for scientists)", true]].map(([n, ok], i) => { const g = sG(s.card); const m = ok ? xTick(g, 36) : xCross(g, 32); tf(m, "translate(-520 0)");

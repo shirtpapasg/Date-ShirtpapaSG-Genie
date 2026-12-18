@@ -14,7 +14,7 @@ env = dict(os.environ, NODE_PATH=subprocess.run(['npm', 'root', '-g'], capture_o
 os.makedirs('/dev/shm/ep25/tmp', exist_ok=True)
 LIBS = f'common.js,geo_map.js,{E}/geo25.js,{E}/kid25.js,{E}/spr25.js,{E}/mouth25.js,{E}/lib25.js,buddy_motion.js,{E}/kit25.js,kit_fixes.js,{E}/scenes.js,{E}/scenes2.js,{E}/pov.js,{E}/mw25.js,{E}/v2.js,{E}/thumb_hide25.js'
 C = {'ep25': dict(at=100.0, W=1920, Hh=1080, tf='translate(-130 -40) scale(1.08)'),
-     'short1': dict(at=12.0, tf='translate(540 980) scale(1.45) translate(-540 -960)', W=1080, Hh=1920, white=['THE SUN', "ISN'T ON"], yellow='FIRE?!', size=[124, 124, 150], banner='Why does it shine?', bs=84),
+     'short1': dict(at=12.0, tf='translate(540 980) scale(1.45) translate(-540 -960)', W=1080, Hh=1920, white=['WHY DOES', 'THE SUN'], yellow='SHINE?!', size=[124, 124, 160], banner='Shrink into its core!', bs=80),   # 18 Dec 2026: says what the Short shows (it never mentions fire)
      'short2': dict(at=10.5, tf='translate(540 1100) scale(1.4) translate(-540 -1060)', W=1080, Hh=1920, white=['CAN YOU LOOK', 'AT THE SUN WITH'], yellow='SUNGLASSES?', size=[104, 96, 118], banner='NEVER! 🚫', bs=96)}
 fonts = os.path.relpath(f'{H}/fonts/node_modules/@fontsource/fredoka/files', T)
 HEAD = '''<!doctype html><html><head><meta charset="utf-8"><style>
@@ -49,8 +49,8 @@ for name, c in C.items():
         bas = os.path.relpath(os.path.abspath('../explained2/ep27/spr/basil_laughing.png'), T)
         body = (f'<g transform="{c.get("tf", "")}"><image href="{bg}" x="0" y="0" width="1920" height="1080"/></g>'
                                 f'<image href="{bas}" x="1300" y="330" width="740" height="760"/>'
-                '<rect x="70" y="72" width="560" height="90" rx="45" fill="#1b1b3a" stroke="#fff" stroke-width="5"/>'
-                '<text x="350" y="133" text-anchor="middle" font-size="50" font-weight="700" fill="#fff">TheOneApp <tspan fill="#ffd60a">Explored</tspan></text>'
+                '<rect x="50" y="72" width="620" height="90" rx="45" fill="#1b1b3a" stroke="#fff" stroke-width="5"/>'
+                '<text x="360" y="133" text-anchor="middle" font-size="50" font-weight="700" fill="#fff">TheOneApp, <tspan fill="#ffd60a">Explored</tspan></text>'
                 '<text x="1250" y="178" text-anchor="middle" font-size="122" font-weight="700" class="out" stroke-width="26" fill="#fff">WHY DOES THE SUN</text>'
                 '<text x="1250" y="338" text-anchor="middle" font-size="160" font-weight="700" class="out" stroke-width="30" fill="#ffd60a">SHINE?!</text>'
                 + banner(640, 985, "It's NOT fire!", 124, 5))
@@ -61,8 +61,8 @@ for name, c in C.items():
             fs = c['size'][i]; y += fs * 1.06
             ttl += f'<text x="540" y="{y:.0f}" text-anchor="middle" font-size="{fs}" font-weight="700" class="out" stroke-width="{fs * .2:.0f}" fill="{"#ffd60a" if i == len(lines) - 1 else "#fff"}">{ln}</text>'
         body = (f'<g transform="{c.get("tf", "")}"><image href="{bg}" x="0" y="0" width="1080" height="1920"/></g>'
-                                '<rect x="250" y="72" width="580" height="96" rx="48" fill="#1b1b3a" stroke="#fff" stroke-width="5"/>'
-                '<text x="540" y="137" text-anchor="middle" font-size="54" font-weight="700" fill="#fff">TheOneApp <tspan fill="#ffd60a">Explored</tspan></text>'
+                                '<rect x="210" y="72" width="660" height="96" rx="48" fill="#1b1b3a" stroke="#fff" stroke-width="5"/>'
+                '<text x="540" y="137" text-anchor="middle" font-size="54" font-weight="700" fill="#fff">TheOneApp, <tspan fill="#ffd60a">Explored</tspan></text>'
                 + ttl + banner(540, 1780, c['banner'], c['bs']))
         W, Hh, out, sc = 1080, 1920, f'{E}/thumb_{name}.jpg', 'scale=720:1280'
     open(f'{T}/{name}_thumb.html', 'w').write(HEAD.format(f=fonts, W=W, H=Hh) + body + '</svg></body></html>')

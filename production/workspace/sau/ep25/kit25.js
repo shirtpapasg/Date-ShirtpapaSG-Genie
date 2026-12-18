@@ -197,10 +197,13 @@ function sCorridor(p) { const g = sG(p); xBg(g, xGrad([[0, "#bde0fe"], [1, "#fef
 
 /* ---- copied from ep24/kit24.js under EP25 names (nStation, nNucleus, nNeutron, nCalendar): the generic power station for last time's contrast,
    an atom centre that splits, a free neutron, a wall calendar page ---- */
+// FIX 18 Dec 2026 (checker): a cooling tower (white water vapour, made by v2.js vStn), not a smoking chimney
 function sStation(p) { const g = sG(p);
+  el("path", xA({d: "M-490 0 Q-392 -300 -430 -520 H-190 Q-228 -300 -130 0 Z", fill: "#dee2e6", "stroke-width": 7}), g);
+  el("ellipse", xA({cx: -310, cy: -520, rx: 120, ry: 18, fill: "#adb5bd", "stroke-width": 6}), g);
+  el("path", {d: "M-452 -170 Q-410 -330 -420 -470 M-168 -170 Q-210 -330 -200 -470", fill: "none", stroke: "#fff", "stroke-width": 10, opacity: .6}, g);
   el("rect", xA({x: -520, y: -250, width: 420, height: 250, fill: "#e9ecef", "stroke-width": 7}), g); for (let i = 0; i < 6; i++) el("rect", {x: -496 + i * 68, y: -200, width: 44, height: 70, rx: 6, fill: "#a8dadc"}, g);
   xT(g, -310, -60, "turbine hall", 30, "#6c757d", {class: ""});
-  el("rect", xA({x: -40, y: -560, width: 44, height: 560, fill: "#dee2e6", "stroke-width": 6}), g); el("rect", {x: -40, y: -560, width: 44, height: 36, fill: "#e63946"}, g);
   el("path", xA({d: "M60 0 V-330 A200 200 0 0 1 460 -330 V0 Z", fill: "#f1faee", "stroke-width": 8}), g); el("path", {d: "M60 -330 A200 200 0 0 1 460 -330", fill: "none", stroke: "#ced4da", "stroke-width": 22}, g);
   el("path", {d: "M100 -330 V-20 M420 -330 V-20", stroke: "#dee2e6", "stroke-width": 8}, g); xT(g, 260, -60, "reactor", 30, "#6c757d", {class: ""});
   el("path", xA({d: "M-100 -110 H60", fill: "none", stroke: "#adb5bd", "stroke-width": 26}), g);

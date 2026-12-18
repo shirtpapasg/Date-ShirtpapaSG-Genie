@@ -1,6 +1,9 @@
 // ep25/thumb_hide25.js: for the thumbnails only (ep25/thumb25.py adds it to the clean page, loaded after v2.js). v2 (18 Dec 2026): the
 // episode and Short 1 pictures are drawn over the micro-journey's mwFuse scene (v1 drew over povFuse, which v2 no longer has); the
 // Short 2 picture is the playground, with its small labels hidden.
+// 18 Dec 2026: a thumbnail has no YouTube buttons over it, so the Shorts' picture goes back to its full-width box (v2.js moves it
+// into x 0-920 for the video only)
+if (SHORT) Object.values(S).forEach(s => { if (s && s.stage) set(s.stage, "transform", BOX); });
 if (S.playground) [S.playground.never].forEach(e => e && e.setAttribute("display", "none"));
 if (S.worldUS) [S.worldUS.card, S.worldUS.c29, S.worldUS.lSh, S.worldUS.lD, S.worldUS.nts, S.worldUS.fast].forEach(e => e && e.setAttribute("display", "none"));
 // the episode and Short 1 thumbnails (script section 5, option A): over the povFuse frame, four bright hydrogen balls rushing together into

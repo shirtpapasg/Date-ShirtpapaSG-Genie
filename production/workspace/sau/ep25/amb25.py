@@ -84,6 +84,17 @@ def volley(d=1.3):   # NIF: many beams firing at once, converging (a bright zap 
         f0 = 2600 + 140 * j; s = int(j * .035 * SR); m = n - s; u = tt(m); f = f0 * (1 - .55 * np.clip(u / .5, 0, 1)); y[s:] += np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-u * 4.5) * .09
     return pan(y + band(noise(n), 3000, 9000) * np.exp(-t * 6) * .12, np.linspace(-.8, .1, n))
 def blip(f=1046): n = int(.12 * SR); t = tt(n); return np.sin(2 * np.pi * f * t) * np.sin(np.pi * t / .12) ** .5 * .4
+def jingle(notes=(1047, 1319, 1568, 2093), gap=.11, ring=.7):   # 18 Dec 2026: a bright little "ta-da" (plinks up a chord), stereo
+    n = int((gap * len(notes) + ring) * SR); out = np.zeros((n, 2))
+    for j, f in enumerate(notes):
+        x = plink(f, ring); x = np.asarray(x); x = x.mean(1) if x.ndim == 2 else x; s0 = int(j * gap * SR); m = min(len(x), n - s0)
+        out[s0:s0 + m] += pan(x[:m], -.5 + j / max(1, len(notes) - 1))
+    return out
+_LIB = {}
+def libsfx(name):   # a sound from the shared library (sau/sfx), mono at SR
+    if name not in _LIB:
+        y, r = sf.read(os.path.join(SAU, "sfx", name + ".wav")); y = y if y.ndim == 1 else y.mean(1); _LIB[name] = np.interp(np.arange(int(len(y) * SR / r)) / SR, np.arange(len(y)) / r, y)
+    return _LIB[name]
 
 def lib():
     """the kit sounds the segments name that the shared library lacks (mono, 48 kHz; build_tl25 resamples); never overwrites a file"""
@@ -107,6 +118,7 @@ def mix(V):
     def mono(x): return st(x, x)
     # ================= the micro-journey =================
     if "povDive" in SC: place(out, whoosh(2.2, False), SC["povDive"]["t0"] + .3, -9)
+    if "jG" in SG: place(out, whoosh(1.2), T0("jG") - .35, -8); place(out, jingle(), T0("jG") + .5, -2)   # 18 Dec 2026: the pop back home is heard
     if "mwCore" in SC:   # the core: a deep roar, crackle, protons zooming past; the squeeze
         c = SC["mwCore"]; bed(out, c["t0"] - .4, c["t1"] + .5, roar, -21, 1.2, .6); bed(out, c["t0"], c["t1"], crackle, -24, 1, .6, dens=55)
         bed(out, c["t0"], c["t1"] + .4, deep, -19, 1, .6, f0=46); bed(out, c["t0"] + .6, c["t1"] - .2, zoomers, -17, .5, .5)
@@ -130,7 +142,7 @@ def mix(V):
             te = cue(i, "energy", None) if i in C and "energy" in C[i] else None
             if te: place(out, boom(3.0), te - .05, -9); bed(out, te + .2, c["t1"] + .3, shimmer, -18, .4, .8)
     if "mwOut" in SC:   # the maze: soft boings; the calendar's pages
-        c = SC["mwOut"]; place(out, whoosh(1.2), c["t0"] - .4, -10); bed(out, c["t0"], c["t1"], boings, -19, .5, .8); bed(out, c["t0"], c["t1"] + .3, deep, -24, .6, .6, f0=52)
+        c = SC["mwOut"]; place(out, whoosh(1.2), c["t0"] - .4, -10); bed(out, c["t0"], c["t1"], boings, -19, .5, .8); bed(out, c["t0"], c["t1"] + 1.0, deep, -24, .6, .6, f0=52)
         for w_ in ("bump", "bounce"): place(out, plink(980 if w_ == "bump" else 1320, .35), cue("j4b", w_, None) if "j4b" in C and w_ in C["j4b"] else None, -11)
         for w_ in ("thousand", "ten", "hundred"): place(out, pssh(.45), cue("j4d", w_, None) if "j4d" in C and w_ in C["j4d"] else None, -10)
     if "mwSurf" in SC:   # the surface: porridge-like bubbling, a low churn (no flames, no crackle)
@@ -142,7 +154,7 @@ def mix(V):
         if tp: place(out, ding2(1568), tp + .1, -9)
         for w_ in ("mercury", "venus"): place(out, whoosh(.9), cue("j6b", w_, None) if "j6b" in C and w_ in C["j6b"] else None, -9)
     if "mwEarth" in SC:   # Earth: a breeze and birds
-        c = SC["mwEarth"]; place(out, whoosh(1.6, False), c["t0"] - .4, -9); bed(out, c["t0"], c["t1"] + .5, birds, -20, 1, .8); bed(out, c["t0"], c["t1"] + .5, wind, -26, 1, .8)
+        c = SC["mwEarth"]; place(out, whoosh(1.6, False), c["t0"] - .4, -9); bed(out, c["t0"], c["t1"] + 1.1, birds, -20, 1, .8); bed(out, c["t0"], c["t1"] + 1.1, wind, -26, 1, .8)
         place(out, mono(plink(1568)), cue("j7c", "leaf", None) if "j7c" in C and "leaf" in C["j7c"] else None, -14); place(out, zip_(1.0), cue("j7d", "panel", None) if "j7d" in C and "panel" in C["j7d"] else None, -17)
         bed(out, *(lambda x: (x, x + 2.4) if x else (0, 0))(cue("j7b", "warms", None) if "j7b" in C and "warms" in C["j7b"] else None), shimmer, -19, .4, .8)
     # "aha": a sparkle chime as a buddy works it out
@@ -150,10 +162,13 @@ def mix(V):
                   ("j4b", "maze"), ("j5b", "glows"), ("j6c", "eight"), ("j7d", "electricity"), ("momoA", "maybe"), ("vs2", "hydrogen"), ("labB", "heat"), ("turnB", "pyramids"), ("tryM", "heat"), ("safeM", "burn")):
         place(out, aha(), cue(i, w_, None) if i in C and w_ in C[i] else None, -13)
     # ================= the rest of the episode =================
+    if "coldOpen" in SC:   # 18 Dec 2026: the playground is never silent between the lines (birds and a breeze); space hums under the two questions
+        bedS("coldOpen", birds, -23, .6, .6, b=.4); bedS("coldOpen", wind, -29, .6, .6, b=.4); tq = T0("hookQ")
+        if tq: bed(out, tq - .3, T1("hookQ") + .4, spacehum, -23, .4, .6)
     if "lastQ" in SC:   # a quiet room; the candle's soft flicker until it goes out; a soft boom on each joining flash, a crack on each split
         bedS("lastQ", room, -24, .6, .6); tA, tO = T0("pipA"), cue("pipA", "out", None) if "pipA" in C and "out" in C["pipA"] else None
         if tA and tO: bed(out, tA - .3, tO + .3, crackle, -27, .3, .3, dens=18)
-        ts = cue("last", "splits", None) if "splits" in C.get("last", {}) else None
+        ts = cue("basilB", "splits", None) if "splits" in C.get("basilB", {}) else None
         if ts: place(out, splat(), ts + .45, -18)
         tj, tj2 = (cue("momoA", "joining", None) if "joining" in C.get("momoA", {}) else None), (cue("momoA", "join", None) if "join" in C.get("momoA", {}) else None)
         if tj: place(out, boom(2.0), tj + 1.1, -15)
@@ -163,7 +178,7 @@ def mix(V):
         place(out, whoosh(1.0), cue("ready", "go", None) if "go" in C.get("ready", {}) else None, -9)
     if "playground" in SC: bedS("playground", birds, -24, .6, .6); bedS("playground", wind, -30, .6, .6)
     if "eyes" in SC:
-        bedS("eyes", birds, -27, .6, .6); tw = cue("safeM", "warm", None) if "warm" in C.get("safeM", {}) else None
+        bedS("eyes", birds, -27, .6, .6); bedS("eyes", wind, -30, .6, .6); tw = cue("safeM", "warm", None) if "warm" in C.get("safeM", {}) else None
         if tw: bed(out, tw, tw + 2.0, shimmer, -18, .3, .8)
         tb = cue("safeM", "burn", None) if "burn" in C.get("safeM", {}) else None
         if tb: bed(out, tb, tb + 1.4, A.fizz, -16, .1, .6)
@@ -206,11 +221,24 @@ def mix(V):
         if tb: bed(out, tb - .2, SC["turn"]["t1"] + .3, wind, -22, .4, .6)
     if "recap" in SC: bedS("recap", room, -29, .6, .6)
     if "try" in SC: bedS("try", birds, -29, .6, .6); bedS("try", room, -30, .6, .6)
-    if "think" in SC: bedS("think", crickets, -20, 1, 1); bedS("think", room, -30, 1, 1)
-    if "close" in SC:
+    if "think" in SC: bedS("think", crickets, -20, 1, 1, b=.9); bedS("think", room, -30, 1, 1, b=.9)
+    if "close" in SC:   # 18 Dec 2026: a quiet room under the summary (no dead air between the lines), and a soft rise into "Now you know!"
+        bedS("close", room, -24, .6, .6, a=-.6, b=.6); place(out, whoosh(1.0), SC["close"]["t0"] - .55, -14)
         tj = cue("closeP", "just", None) if "just" in C.get("closeP", {}) else None
         if tj: bed(out, tj - .2, SC["close"]["t1"] + .3, birds, -24, .6, .6)
+    if "nyk" in SG:   # the line before "Now you know!" (closeP, or a Short's "watch") rises into it: no dead air
+        ids = [x["id"] for x in tl["segs"]]; k = ids.index("nyk"); pv = tl["segs"][k - 1]["t1"] if k else None
+        if pv and T0("nyk") - pv > .3: bed(out, pv - .3, T0("nyk") + .4, shimmer, -18, .3, .4); place(out, whoosh(1.2, True), T0("nyk") - 1.2, -12)
+    if "qcard" in SC: bedS("qcard", shimmer, -21, .3, .5, b=.6)   # a Short's opening question card
+    if "povDive" in SC: place(out, whoosh(1.0, True), SC["povDive"]["t0"] - .75, -13)   # a rise into the dive
     if "sub" in SG: bed(out, SG["sub"]["t1"] - .3, END - .05, pad_tail, -15, .9, 1.8)
+    # 18 Dec 2026: no dead air between the turn and the Textbook links, Try this and Think about it, "Now you know!" and the subscribe card
+    for a_, b_ in (("turnB", "tb"), ("tryM", "think"), ("nyk", "sub")):
+        ta, tb_ = T1(a_), T0(b_)
+        if ta is None or tb_ is None or tb_ - ta < .3: continue
+        if a_ == "turnB": bed(out, ta - .2, tb_ + .4, shimmer, -19, .3, .5); place(out, whoosh(1.0), ta + .05, -12); place(out, jingle((1319, 1568, 2093), .1, .6), tb_ - .45, -11)
+        if a_ == "tryM": bed(out, ta - .3, tb_ + .2, crickets, -18, .5, .3); place(out, whoosh(1.2, False), ta + .05, -12); place(out, mono(libsfx("ep09_wings")[:int(1.2 * SR)]), ta + .4, -16)
+        if a_ == "nyk": place(out, jingle((1047, 1319, 1568, 2093, 2637), .09, .8), T0("nyk") + .15, -8); bed(out, ta, tb_ + .5, tinkles, -12, .1, .5, dens=7); place(out, mono(libsfx("ep05_kids")[:int(2.2 * SR)]), ta + .1, -13)
     # ---- duck the layer under the voices (6 dB), smoothly
     vf = os.path.join(HERE, f"{V}_voice.wav"); v, vsr = sf.read(vf); v = v if v.ndim == 1 else v.mean(1)
     hop = vsr // 50; e = np.array([np.sqrt(np.mean(v[i:i + hop] ** 2)) for i in range(0, len(v), hop)]); act = (e > .01).astype(float)

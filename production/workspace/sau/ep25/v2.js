@@ -19,9 +19,11 @@ function vRail(p, o = {}) { const g = nG(p, {opacity: 0}), who = o.who || ["basi
   return g; }
 
 /* ---------- small animated drawings ---------- */
-// the power station with a soft plume from its chimney (never still)
-function vStn(p) { const g = nG(p); g.s = sStation(g); g.pf = [0, 1, 2, 3].map(() => el("circle", {r: 30, fill: "#fff", opacity: 0}, g));
-  g.run = t => g.pf.forEach((c, i) => { const u = ((t * .35) + i / 4) % 1; set(c, "cx", f1(-18 + 60 * u + 10 * Math.sin(t + i))); set(c, "cy", f1(-580 - 230 * u)); set(c, "r", f1(26 + 50 * u)); op(c, .55 * Math.sin(Math.PI * u)); });
+// the power station; white water vapour rises from its cooling tower (never still). FIX 18 Dec 2026 (checker): no grey chimney smoke
+function vStn(p) { const g = nG(p); g.s = sStation(g);
+  g.pf = [0, 1, 2, 3, 4].map(() => { const c = nG(g, {opacity: 0}); [[-30, 8, 1], [24, 0, .9], [0, -22, .85]].forEach(([x, y, k]) => el("circle", {cx: x, cy: y, r: 34 * k, fill: "#fff"}, c)); return c; });
+  g.run = t => g.pf.forEach((c, i) => { const u = ((t * .3) + i / 5) % 1;
+    tf(c, `translate(${f1(-310 + 70 * u + 12 * Math.sin(t * .9 + i))} ${f1(-540 - 250 * u)}) scale(${(.8 + 1.3 * u).toFixed(3)})`); op(c, Math.min(1, 5 * u) * (1 - u * u * u)); });   // white water vapour, kept bright so it never reads as grey smoke
   return g; }
 // a candle on a saucer; the glass jar comes down (tJar); the flame shrinks and goes out (tOut); a thread of smoke
 function vCandle(p) { const g = nG(p);
@@ -73,9 +75,10 @@ function vTok(p) { const g = nG(p), RX = 330, RY = 120, N = 16;
   g.run = (t, heat = 0) => { set(g.pl2, "stroke-dashoffset", f1(-t * (260 + 500 * heat))); op(g.pl, .35 + .3 * heat + .1 * Math.sin(t * 5)); set(g.pl, "stroke-width", f1(46 + 30 * heat + 6 * Math.sin(t * 3.3))); op(g.pl2, .7 + .3 * heat); };
   return g; }
 // NIF: the target chamber, 24 drawn beams (of the 192) closing on a tiny fuel pellet; it is squeezed, then one fusion burst
-function vNif(p) { const g = nG(p); g.B = [];
+function vNif(p) { const g = nG(p); g.B = []; g.ports = [];
+  g.ring = el("circle", {r: 300, fill: "none", stroke: "#7ad7ff", "stroke-width": 7, "stroke-dasharray": "46 34", "stroke-linecap": "round", opacity: 0}, g);   // 18 Dec 2026: idle "warming up" ring
   el("circle", {r: 250, fill: xGrad([[0, "#e9ecef"], [1, "#868e96"]], "radialGradient", {cx: .4, cy: .35, r: .75}), stroke: INK, "stroke-width": 8}, g);
-  for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; el("circle", {cx: f1(Math.cos(a) * 222), cy: f1(Math.sin(a) * 222), r: 15, fill: "#495057", stroke: INK, "stroke-width": 3}, g); }
+  for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; g.ports.push(el("circle", {cx: f1(Math.cos(a) * 222), cy: f1(Math.sin(a) * 222), r: 15, fill: "#495057", stroke: INK, "stroke-width": 3}, g)); }
   el("circle", {r: 190, fill: "#0b0b2b", stroke: INK, "stroke-width": 6}, g);
   g.bm = nG(g); for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2 + .13, R = i % 2 ? 560 : 640;
     const L = el("path", {d: `M${f1(Math.cos(a) * R)} ${f1(Math.sin(a) * R * .72)} L0 0`, stroke: "#7ad7ff", "stroke-width": 6, "stroke-linecap": "round", opacity: 0}, g.bm);
@@ -84,8 +87,11 @@ function vNif(p) { const g = nG(p); g.B = [];
   g.pel = el("circle", {r: 22, fill: xGrad([[0, "#fff3b0"], [1, "#e9c46a"]], "radialGradient", {cx: .4, cy: .35, r: .75}), stroke: INK, "stroke-width": 4}, g);
   g.fl = suFlash(g);
   g.run = (t, tB, tS, tF) => { const kb = ramp(t, tB, tB + .5);
+    /* 18 Dec 2026: before the shot the chamber is never still: lights chase round its ports, a dashed ring turns, the pellet glows */
+    g.ports.forEach((c, i) => { const ph = (((t * 1.3 - i / 12) % 1) + 1) % 1; set(c, "fill", kb > .5 || ph < .22 ? "#7ad7ff" : "#495057"); });
+    set(g.ring, "stroke-dashoffset", f1(-t * 70)); op(g.ring, .55 * (1 - kb) * (.75 + .25 * Math.sin(t * 4)));
     g.B.forEach(([L, Pk, d], i) => { op(L, .55 * kb * (t < tF + .3 ? 1 : 1 - ramp(t, tF + .3, tF + 1))); op(Pk, kb * (t < tF ? 1 : 0)); set(Pk, "stroke-dashoffset", f1(-mWrap((t - tB) * 900 + i * 37, d + 40))); });
-    const sq = ease(ramp(t, tS, tF)); set(g.pel, "r", f1(22 - 12 * sq + (t < tS ? .8 * Math.sin(t * 3) : 0))); op(g.pg, sq * (t < tF + .4 ? 1 : 0)); op(g.pel, t < tF + .1 ? 1 : 0);
+    const sq = ease(ramp(t, tS, tF)); set(g.pel, "r", f1(22 - 12 * sq + (t < tS ? .8 * Math.sin(t * 3) : 0))); op(g.pg, Math.max(sq, t < tB ? .35 + .25 * Math.sin(t * 3.4) : 0) * (t < tF + .4 ? 1 : 0)); op(g.pel, t < tF + .1 ? 1 : 0);
     g.fl.run(t, tF, 0, 0, .55); };
   return g; }
 // a growing bar with its label above it (W = full length; g.set(k) 0..1)
@@ -114,52 +120,57 @@ function vEye(p) { const g = nG(p); el("path", xA({d: "M-200 0 Q0 -150 200 0 Q0 
   el("circle", {r: 34, fill: INK}, g.ir); el("circle", {cx: -22, cy: -24, r: 14, fill: "#fff"}, g.ir); return g; }
 
 /* ======================================================================================================================
-   lastQ (last, pipA, heartB, basilB, momoA): last time's question, worked out by the buddies.
-   P1 (Heart asks): the power station; a zoom bubble shows its big atom split; the Sun beside it; "?"; the question card.
-   P2 (Pip): Basil's "giant fire" crossed out; a candle under a jar goes out ("a fire needs air"); a window on space: no air there,
-   and the Sun shines on. P3 (Heart's clue, Basil, Momo): a big atom, "?", it splits into two smaller ones; the opposite: two small
-   ones join (a bloom); "Momo's idea: in the Sun, small atoms join?". The buddy rail from Pip's line on. */
+   lastQ (last, pipA, lastQ2, basilB, heartB, momoA, go): Basil's guess tested, then last time's question, worked out by the buddies.
+   FIX 18 Dec 2026 (checker): the order follows the new script (no empty cards; nothing overlaps the join bubble):
+   PA (Heart: "A fire? Pip, what does a fire need?"; Pip): Basil's guess "a giant fire?"; a candle; "a fire needs air" on Pip's "Air!";
+   the jar comes down on "cover", the flame goes "out!"; a window on space: no air there, and the Sun shines on -> the guess is crossed.
+   PB (Heart: last time's question; asks Basil): the question chip and card at once; the Sun; "?"; the power station, a zoom bubble on
+   its big atom. PC (Basil, Heart, Momo, go): the big atom splits on Basil's "splits" ("two smaller atoms"); "the opposite?" on Heart's
+   word; two small ones join in a bubble on Momo's "Joining!" (a bloom), the Sun on "Sun", "Momo's idea" on "Maybe"; on "shrink" the
+   camera dives into the Sun. The buddy rail stays on (bottom right) the whole scene. */
 S.lastQ = (() => { const s = scene("lastQ", "#10002b", "#3c096c"), st = xWhole(s);
   s.P1 = nG(st); s.c1 = nG(s.P1); eBg(s.c1, "#10002b", "#3c096c"); s.st1 = suStars(s.c1, 90, 13); el("rect", {x: -700, y: 790, width: 3300, height: 600, fill: "#1b1035"}, s.c1);
-  s.stn = vStn(s.c1); s.bub = vBubble(s.c1, 140, "#240046"); s.sp = vSplit(s.bub.c, {r: 56}); s.lStn = g19Label(s.c1, "nuclear power station", "#7b2cbf", 36);
-  s.sun = sSun(s.c1, 165, {prom: 3}); s.q = eQ(s.c1, 150, "#ffd60a"); s.qn = eNote(s.c1, ["What happens to the atoms", "inside the Sun?"], "#e85d04", 44);
-  s.lq = chip(s.P1, "❓ LAST TIME'S QUESTION", "#7b2cbf", {fs: 46});
+  s.stn = vStn(s.c1); s.bub = vBubble(s.c1, 125, "#240046"); s.sp = vSplit(s.bub.c, {r: 52}); s.lStn = g19Label(s.c1, "nuclear power station", "#7b2cbf", 36);
+  s.sun = sSun(s.c1, 150, {prom: 3}); s.q = eQ(s.c1, 150, "#ffd60a"); s.qn = eNote(s.c1, ["What happens to the atoms", "inside the Sun?"], "#e85d04", 44);
+  s.lq = chip(s.P1, "❓ LAST TIME'S QUESTION", "#7b2cbf", {fs: 40});
   s.P2 = nG(st); s.c2 = nG(s.P2); eBg(s.c2, "#1b1035", "#3c096c"); el("rect", xA({x: -700, y: 820, width: 3300, height: 600, fill: "#7f5539", "stroke-width": 0}), s.c2); el("rect", {x: -700, y: 820, width: 3300, height: 16, fill: "#9c6644"}, s.c2);
-  s.cand = vCandle(s.c2); s.fire = eMark(s.c2, "a giant fire", false, 50); s.needs = g19Label(s.c2, "a fire needs air", "#e85d04", 44); s.lOut = g19Label(s.c2, "out!", "#6c757d", 40);
+  s.cand = vCandle(s.c2); s.guess = eNote(s.c2, ["Basil's guess:", "a giant fire?"], "#e85d04", 46); s.fire = eMark(s.c2, "a giant fire", false, 50); s.needs = g19Label(s.c2, "a fire needs air", "#e85d04", 44); s.lOut = g19Label(s.c2, "out!", "#6c757d", 40);
   s.ins = nG(s.c2); s.insC = xClip(s.ins, ["circle", {r: 230}]); eBg(s.insC, "#03001c", "#10002b"); s.insSt = suStars(s.insC, 50, 17); s.insSun = sSun(s.insC, 100, {prom: 2});
   el("circle", {r: 230, fill: "none", stroke: "#fff", "stroke-width": 9}, s.ins); s.noAir = g19Label(s.c2, "space: no air", "#0077b6", 44);
   s.P3 = nG(st); s.c3 = nG(s.P3); eBg(s.c3, "#10002b", "#3c096c"); s.st3 = suStars(s.c3, 70, 19);
-  s.big = vSplit(s.c3, {r: 95, sd: 11}); s.q3 = eQ(s.c3, 120, "#ffd60a"); s.lBig = g19Label(s.c3, "a big atom", "#7b2cbf", 40); s.two = g19Label(s.c3, "two smaller atoms", "#3a86ff", 40);
+  s.big = vSplit(s.c3, {r: 95, sd: 11}); s.lBig = g19Label(s.c3, "a big atom", "#7b2cbf", 40); s.two = g19Label(s.c3, "two smaller atoms", "#3a86ff", 40);
   s.opp = nG(s.c3); el("path", {d: "M-120 0 H120 M-80 -40 L-124 0 L-80 40 M80 -40 L124 0 L80 40", fill: "none", stroke: "#ffd60a", "stroke-width": 12, "stroke-linecap": "round", "stroke-linejoin": "round"}, s.opp); s.lOpp = g19Label(s.c3, "the opposite?", "#7b2cbf", 40);
-  s.sun3 = sSun(s.c3, 80, {halo: false}); s.bub3 = vBubble(s.c3, 165, "#9d0208"); s.jn = vJoin(s.bub3.c, 44); s.lJn = g19Label(s.c3, "joining!", "#e85d04", 40);
-  s.idea = eNote(s.c3, ["💡 Momo's idea:", "in the Sun, small atoms join?"], "#2d6a4f", 46); s.clue = chip(s.P3, "💡 A CLUE", "#f4a261", {fs: 48});
-  s.P2.appendChild(s.fire); s.P2.appendChild(s.needs);   // the crossed-out guess and "a fire needs air" stay put while the camera moves in
-  s.rail = vRail(s.stage); s.bas = vRail(s.stage, {who: ["basil"], x: [1630], h: 215});
-  s.run = t => { const t0 = SC.lastQ.t0, c = (w, f) => cue("lastQ", w, f), T2 = vT0("pipA") - .2, T3 = vT0("heartB") - .2;
-    xVis(s.P1, t < T2); xVis(s.P2, xIn(t, T2, T3)); xVis(s.P3, t >= T3);
-    // P1
-    const tStn = xW("last", "station", .35), tSpl = xW("last", "splits", .42), tSun = xW("last", "sun", .55), tDif = xW("last", "different", .65), tWh = xW("last", "what", .8);
-    if (t < T2) { s.st1.go(t, t * 6); s.stn.run(t); eCam(s.c1, t, [[t0, 760, 500, 1.1], [tStn, 760, 500, 1.1], [tSun, 700, 480, 1], [T2, 740, 470, 1.04]]);
-      tf(s.stn, `translate(400 790) scale(${(.62 * Math.max(0, pop(t, tStn - .2))).toFixed(3)})`); popAt(s.lStn, 400, 850, t, tStn + .2);
-      const kb = Math.max(0, pop(t, tSpl - .3)); s.bub.at(430, 255, 561, 470, kb); s.sp.run(t, tSpl + .45, 1);
-      tf(s.sun, `translate(1130 420) scale(${Math.max(0, pop(t, tSun - .1)).toFixed(3)})`); eQRun(s.q, 790, 300, t, tDif);
-      popAt(s.qn, 1040, 790, t, tWh, .95); const kq = ease(ramp(t, tStn - .9, tStn - .2)); popAt(s.lq, lerp(760, 640, kq), lerp(400, 70, kq), t, t0 + .1, lerp(1.7, 1, kq)); }
-    // P2: Pip
-    if (xIn(t, T2, T3)) { const tC = xW("pipA", "can't", .1), tN = xW("pipA", "needs", .3), tL = xW("pipA", "look", .45), tO = xW("pipA", "out", .7), tS = xW("pipA", "space", .9);
-      eCam(s.c2, t, [[T2, 560, 520, 1.05], [tL - .2, 560, 520, 1.05], [tL + .8, 520, 560, 1.22], [tS - .3, 520, 560, 1.22], [tS + .7, 780, 500, 1]]);
-      tf(s.cand, "translate(440 820)"); s.cand.run(t, tL + .1, tO + .1); popAt(s.fire, 440, 125, t, tC); popAt(s.needs, 440, 245, t, tN);
+  s.sun3 = sSun(s.c3, 80, {halo: false}); s.bub3 = vBubble(s.c3, 160, "#9d0208"); s.jn = vJoin(s.bub3.c, 44); s.lJn = g19Label(s.c3, "joining!", "#e85d04", 40);
+  s.idea = eNote(s.c3, ["💡 Momo's idea:", "in the Sun, small atoms join?"], "#2d6a4f", 46);
+  s.P2.appendChild(s.guess); s.P2.appendChild(s.fire); s.P2.appendChild(s.needs);   // the guess and "a fire needs air" stay put while the camera moves in
+  s.rail = vRail(s.stage);
+  s.run = t => { const t0 = SC.lastQ.t0, TB = vT0("lastQ2") - .2, TC = vT0("basilB") - .2;
+    xVis(s.P2, t < TB); xVis(s.P1, xIn(t, TB, TC)); xVis(s.P3, t >= TC);
+    // PA: the candle (Heart asks Pip; Pip shows it)
+    if (t < TB) { const tA = xW("pipA", "air", .05), tCv = xW("pipA", "cover", .3), tO = xW("pipA", "out", .55), tS = xW("pipA", "space", .92), tX = tS + .8;
+      eCam(s.c2, t, [[t0, 560, 520, 1.05], [tCv - .3, 560, 520, 1.05], [tCv + .7, 520, 560, 1.22], [tS - .3, 520, 560, 1.22], [tS + .7, 780, 500, 1]]);
+      tf(s.cand, "translate(440 820)"); s.cand.run(t, tCv, tO + .1); popAt(s.guess, 440, 130, t, t0 + .25); op(s.guess, 1 - ramp(t, tX - .15, tX)); popAt(s.fire, 440, 125, t, tX); popAt(s.needs, 440, 260, t, tA);
       popAt(s.lOut, 640, 560, t, tO + .35); op(s.lOut, ramp(t, tO + .3, tO + .45) * (1 - ramp(t, tS - .2, tS + .1)));
       s.insSt.go(t, t * 5); tf(s.insSun, "translate(0 10)"); popAt(s.ins, 1010, 470, t, tS - .1); popAt(s.noAir, 1010, 190, t, tS + .2); }
-    // P3: the clue, Basil, Momo
-    if (t >= T3) { const tBig = xW("heartB", "big", .5), tOp = xW("heartB", "opposite", .85), tSp = xW("basilB", "splits", .25), tSm = xW("basilB", "smaller", .7),
-        tJ = xW("momoA", "joining", .25), tSu = xW("momoA", "sun", .6), tMb = xW("momoA", "maybe", .5), tJ2 = xW("momoA", "join", .8);
-      s.st3.go(t, t * 6); eCam(s.c3, t, [[T3, 700, 470, 1.08], [tSp, 600, 460, 1.12], [tJ, 640, 460, 1.06], [tMb + .5, 740, 480, 1]]);
-      const kc = ease(ramp(t, T3 + 1.5, T3 + 2.2)); popAt(s.clue, lerp(700, 560, kc), lerp(420, 70, kc), t, T3 + .25, lerp(1.8, 1, kc)); tf(s.big, `translate(340 400) scale(${Math.max(0, pop(t, tBig - .15)).toFixed(3)})`); s.big.run(t, tSp + .35, 1);
-      popAt(s.lBig, 340, 215, t, tBig); op(s.lBig, ramp(t, tBig - .05, tBig + .1) * (1 - ramp(t, tSp, tSp + .3))); eQRun(s.q3, 500, 330, t, tBig + .35); op(s.q3, ramp(t, tBig + .3, tBig + .45) * (1 - ramp(t, tSp - .2, tSp + .1)));
-      popAt(s.two, 340, 640, t, tSm); tf(s.opp, `translate(690 400) scale(${Math.max(0, pop(t, tOp - .1)).toFixed(3)})`); popAt(s.lOpp, 690, 300, t, tOp);
-      const kb = Math.max(0, pop(t, tJ - .2)); s.bub3.at(960, 360, 1100, 690, kb); s.jn.run(t, t < tJ2 - .4 ? tJ + 1.1 : tJ2 + .5, 1); popAt(s.lJn, 960, 570, t, tJ + 1.1);
-      tf(s.sun3, `translate(1100 690) scale(${Math.max(0, pop(t, tSu - .1)).toFixed(3)})`); popAt(s.idea, 560, 800, t, tMb, .95); }
-    s.rail.run(t, T2 + .2, SC.lastQ.t1); s.bas.run(t, t0 + .3, Math.min(tStn + .4, T2)); };
+    // PB: last time's question
+    if (xIn(t, TB, TC)) { const tL = xW("lastQ2", "last", .1), tWh = xW("lastQ2", "what", .22), tSun = xW("lastQ2", "sun", .42), tStn = xW("lastQ2", "station", .78), tBg = xW("lastQ2", "big", .88);
+      s.st1.go(t, t * 6); s.stn.run(t); eCam(s.c1, t, [[TB, 760, 470, 1.06], [tSun, 760, 470, 1.02], [tStn, 700, 480, 1], [TC, 700, 480, 1]]);
+      popAt(s.lq, 640, 70, t, tL - .1); popAt(s.qn, 1000, 195, t, tWh, .95);
+      tf(s.sun, `translate(1080 500) scale(${Math.max(0, pop(t, tSun - .1)).toFixed(3)})`); eQRun(s.q, 760, 480, t, tSun + .5);
+      tf(s.stn, `translate(330 800) scale(${(.6 * Math.max(0, pop(t, tStn - .25))).toFixed(3)})`); popAt(s.lStn, 330, 862, t, tStn + .1);
+      const kb = Math.max(0, pop(t, tBg - .25)); s.bub.at(380, 270, 486, 480, kb); s.sp.run(t, 1e9, 1); }
+    // PC: Basil, the opposite, Momo's idea; the dive
+    if (t >= TC) { const tSp = xW("basilB", "splits", .2), tSm = xW("basilB", "smaller", .7), tOp = xW("heartB", "opposite", .7),
+        tJ = xW("momoA", "joining", .05), tSu = xW("momoA", "sun", .5), tMb = xW("momoA", "maybe", .3), tJ2 = xW("momoA", "join", .8), tGo = xW("go", "shrink", .3);
+      s.st3.go(t, t * 6); eCam(s.c3, t, [[TC, 640, 470, 1.08], [tSp + .6, 640, 470, 1.04], [tJ, 700, 470, 1], [tGo - .1, 740, 480, 1], [tGo + 1.4, 1110, 715, 2.4]]);
+      tf(s.big, `translate(300 420) scale(${Math.max(0, pop(t, TC + .1)).toFixed(3)})`); s.big.run(t, tSp + .3, 1);
+      popAt(s.lBig, 300, 235, t, TC + .3); op(s.lBig, ramp(t, TC + .25, TC + .4) * (1 - ramp(t, tSp + .2, tSp + .5)));
+      popAt(s.two, 300, 650, t, tSm); tf(s.opp, `translate(640 420) scale(${Math.max(0, pop(t, tOp - .1)).toFixed(3)})`); popAt(s.lOpp, 640, 305, t, tOp);
+      const kb = Math.max(0, pop(t, tJ - .2)); s.bub3.at(1000, 370, 1110, 715, kb); s.jn.run(t, t < tJ2 - .4 ? tJ + 1.1 : tJ2 + .5, 1); popAt(s.lJn, 1000, 585, t, tJ + 1.1);
+      tf(s.sun3, `translate(1110 715) scale(${Math.max(0, pop(t, tSu - .1)).toFixed(3)})`); popAt(s.idea, 540, 800, t, tMb, .95);
+      // 18 Dec 2026: the notes fade as the camera dives into the Sun, so nothing big and white slides under the caption
+      const kG = 1 - ramp(t, tGo - .1, tGo + .45); [s.idea, s.two, s.lOpp, s.lJn].forEach(e => op(e, (+e.getAttribute("opacity") || 0) * kG)); op(s.opp, kG); op(s.big, kG); op(s.bub3, kG); }
+    s.rail.run(t, t0 + .2, SC.lastQ.t1); };
   return s; })();
 
 /* ======================================================================================================================
@@ -185,7 +196,7 @@ S.versus = (() => { const s = scene("versus", "#240046", "#3c096c"), st = xWhole
     s.bF.at(330, 290, 470, 575, Math.max(0, pop(t, tFi - .3))); s.bU.at(1250, 300, 1300, 560, Math.max(0, pop(t, tFu - .3)));
     s.sp.run(t, t < tS2 ? tSp + .5 : tS2 + .4, 1); s.jn.run(t, t < tJ2 ? tJo + .6 : tJ2 + .6, 1);
     if (t > tEn - .1) { s.sp.fl.run(t, tEn, 0, 0, .3); s.jn.fl.run(t, tEn, 0, 0, .3); }
-    popAt(s.lU, 330, 497, t, tUr); popAt(s.lH, 1250, 490, t, tHy); [s.lU, s.lH].forEach(e => op(e, (e === s.lU ? ramp(t, tUr - .05, tUr + .1) : ramp(t, tHy - .05, tHy + .1)) * (1 - ramp(t, t5 - .1, t5 + .2))));
+    popAt(s.lU, 520, 470, t, tUr);   /* 18 Dec 2026: clear of the cooling tower's vapour */ popAt(s.lH, 1250, 490, t, tHy); [s.lU, s.lH].forEach(e => op(e, (e === s.lU ? ramp(t, tUr - .05, tUr + .1) : ramp(t, tHy - .05, tHy + .1)) * (1 - ramp(t, t5 - .1, t5 + .2))));
     popAt(s.hF, 360, 80, t, tFi); popAt(s.hU, 1180, 80, t, tFu); eQRun(s.q, 810, 470, t, tDf); op(s.q, ramp(t, tDf - .05, tDf + .1) * (1 - ramp(t, tSp - .3, tSp)));
     popAt(s.mass, 810, 500, t, tMa);
     s.rail.run(t, xSeg("vs2").t0 - .2, SC.versus.t1); };
@@ -200,11 +211,12 @@ S.versus = (() => { const s = scene("versus", "#240046", "#3c096c"), st = xWhole
    still experiments; ITER's plan (2034, 2039); a power station: many years away. The rail throughout. */
 S.lab = (() => { const s = scene("lab", "#10002b", "#240046"), st = xWhole(s);
   s.L1 = nG(st); s.c1 = nG(s.L1); eBg(s.c1, "#03001c", "#10002b"); s.s1 = suStars(s.c1, 90, 31); s.sun1 = sSun(s.c1, 115, {prom: 2}); s.e1 = g19Globe(s.c1, 200); s.e1.view(78, 15);
-  s.q1 = eQ(s.c1, 170, "#ffd60a"); s.l1 = g19Label(s.c1, "fusion on Earth?", "#e85d04", 50);
+  s.q1 = eQ(s.c1, 170, "#ffd60a"); s.l1 = g19Label(s.c1, "fusion on Earth?", "#e85d04", 50); s.nts1 = g19Label(s.L1, "sizes not to scale", "#adb5bd", 30);
   s.L2 = nG(st); s.c2 = nG(s.L2); eBg(s.c2, "#0b132b", "#1c2541"); s.s2 = suStars(s.c2, 50, 33); s.tok = vTok(s.c2);
   s.iter = chip(s.L2, "ITER · FRANCE", "#3a86ff", {fs: 48}); s.bld = g19Label(s.c2, "being built", "#6c757d", 34);
-  s.mem = mwCard(s.L2, 500, 330, {head: "ITER: 7 MEMBERS", hcol: "#3a86ff", hfs: 30, fill: "#fffaf0"});
-  s.memC = [["China", 0], ["EU", 0], ["India", "india"], ["Japan", 0], ["Korea", 0], ["Russia", 0], ["USA", "usa"]].map(([n, w], i) => { const g = nG(s.mem.c); const c = chip(g, n, w ? "#e85d04" : "#6c757d", {fs: 34}); op(c, 1); g.w = w;
+  s.mem = mwCard(s.L2, 500, 330, {head: "ITER: THE PLAN", hcol: "#3a86ff", hfs: 30, fill: "#fffaf0"});
+  xT(s.mem.c, 0, -30, "heat hydrogen to", 40, INK); xT(s.mem.c, 0, 50, "150 million °C", 58, "#ff4fa3"); xT(s.mem.c, 0, 115, "(in a ring of magnets)", 32, "#495057", {class: ""});
+  s.memC = [["China", 0], ["EU", 0], ["India", "india"], ["Japan", 0], ["Korea", 0], ["Russia", 0], ["USA", "usa"]].map(([n, w], i) => { const g = nG(s.mem.c); const c = chip(g, n, w ? "#e85d04" : "#6c757d", {fs: 34}); op(c, 1); g.w = w; op(g, 0);   // 18 Dec 2026: the members list is no longer read, so it is hidden
     g.x = i < 4 ? -115 : 115; g.y = -95 + (i % 4) * 66; tf(g, `translate(${g.x} ${g.y})`); return g; });
   s.bS = vBar(s.L2, "the Sun's core: about 15 million °C", "#ff9f1c", 1000); s.bI = vBar(s.L2, "ITER's plan: 150 million °C", "#ff4fa3", 1000);
   s.x10 = xT(s.L2, 0, 0, "×10", 80, "#ffd60a"); s.qW = eQ(s.L2, 190, "#ffd60a");
@@ -221,19 +233,19 @@ S.lab = (() => { const s = scene("lab", "#10002b", "#240046"), st = xWhole(s);
   s.rail = vRail(s.stage);
   s.run = t => { const t0 = SC.lab.t0, T2 = vT0("lab4") - .15, T3 = vT0("labB") - .15, T4 = vT0("lab6") - .15, T5 = vT0("lab8") - .15, T6 = vT0("lab9") - .15;
     xVis(s.L1, t < T2); xVis(s.L2, xIn(t, T2, T3)); xVis(s.L3, xIn(t, T3, T4)); xVis(s.L4, xIn(t, T4, T5)); xVis(s.L5, xIn(t, T5, T6)); xVis(s.L6, t >= T6);
-    if (t < T2) { s.s1.go(t, t * 6); eCam(s.c1, t, [[t0, 700, 480, 1.05], [T2, 640, 500, 1.15]]); s.e1.view(78 + (t - t0) * 9, 15); tf(s.e1, "translate(620 540)"); tf(s.sun1, "translate(150 230)");
-      eQRun(s.q1, 950, 330, t, xW("lab1", "people", .5)); popAt(s.l1, 620, 830, t, xW("lab1", "fusion", .7)); }
+    if (t < T2) { s.s1.go(t, t * 6); eCam(s.c1, t, [[t0, 700, 480, 1.05], [T2, 640, 500, 1.15]]); s.e1.view(78 + (t - t0) * 9, 15); tf(s.e1, "translate(700 520) scale(.55)"); tf(s.sun1, "translate(-120 330) scale(3.1)");   // 18 Dec 2026: the Sun is far bigger than the Earth (it was drawn smaller)
+      eQRun(s.q1, 990, 300, t, xW("lab1", "people", .5)); popAt(s.l1, 700, 760, t, xW("lab1", "fusion", .7)); popAt(s.nts1, 1000, 880, t, t0 + .4); }
     if (xIn(t, T2, T3)) { const tI = xW("lab4", "iter", .35), tCd = xW("lab4", "card", .85), tPl = xW("lab5", "plan", .45), tHu = xW("lab5", "hundred", .6), tTen = xW("lab5", "ten", .8), tCo = xW("lab5", "core", .95), tWhy = xW("labQ", "why", .6);
       s.s2.go(t, t * 4); s.tok.run(t, ramp(t, tHu, tHu + 1.5)); eCam(s.c2, t, [[T2, 620, 500, 1.15], [tCd, 560, 470, 1], [tPl, 560, 470, 1], [tPl + 1, 640, 600, .8]]); tf(s.tok, "translate(560 440) scale(.92)");
       popAt(s.iter, 520, 70, t, tI); popAt(s.bld, 560, 720, t, xW("lab4", "built", .5)); op(s.bld, ramp(t, xW("lab4", "built", .5) - .05, xW("lab4", "built", .5) + .1) * (1 - ramp(t, tPl - .3, tPl)));
-      s.mem.run(t, 1010, 290, tCd, tPl + .2, 1); s.memC.forEach(g => { const tw = g.w ? xW("lab5", g.w, .3) : 1e9, b = Math.sin(Math.PI * ramp(t, tw, tw + .7)); tf(g, `translate(${g.x} ${g.y}) scale(${(1 + .3 * b + (t > tw ? .08 : 0)).toFixed(3)})`); });
+      s.mem.run(t, 1010, 290, tCd, tTen + .2, 1); s.memC.forEach(g => { const tw = g.w ? xW("lab5", g.w, .3) : 1e9, b = Math.sin(Math.PI * ramp(t, tw, tw + .7)); tf(g, `translate(${g.x} ${g.y}) scale(${(1 + .3 * b + (t > tw ? .08 : 0)).toFixed(3)})`); });
       const kb = ramp(t, tPl + .4, tPl + .8); op(s.bS, kb); op(s.bI, kb); tf(s.bS, "translate(120 700)"); tf(s.bI, "translate(120 840)"); s.bS.set(.1 * ease(ramp(t, tPl + .5, tPl + 1.2))); s.bI.set(.1 + .9 * ease(ramp(t, tHu, tHu + 2.2)));
       tf(s.x10, `translate(1190 ${830}) scale(${Math.max(0, pop(t, tTen)).toFixed(3)})`); op(s.x10, t > tTen - .05 ? 1 : 0); eQRun(s.qW, 1200, 330, t, tWhy); op(s.qW, ramp(t, tWhy - .05, tWhy + .1)); }
     if (xIn(t, T3, T4)) { const tH = xW("labB", "huge", .1), tSq = xW("labB", "squeezes", .25), tC = xW("labB", "can't", .55), tMo = xW("labB", "more", .85);
       s.s3.go(t, t * 5); eCam(s.c3, t, [[T3, 520, 470, 1.08], [tC - .3, 520, 470, 1.08], [tC + .7, 700, 470, 1]]); tf(s.sun3, "translate(330 430)"); tf(s.sq, "translate(330 430)"); s.sq.run(t, ramp(t, tH, tSq + .2));
       popAt(s.lSq, 330, 800, t, tSq); tf(s.tok3, `translate(900 420) scale(${(.5 * Math.max(0, pop(t, tC - .4))).toFixed(3)})`); s.tok3.run(t, ramp(t, tMo, tMo + 1));
       tf(s.no3, `translate(1090 300) scale(${Math.max(0, pop(t, tC + .2)).toFixed(3)})`); popAt(s.lNo, 900, 620, t, tC + .1); popAt(s.lHt, 900, 720, t, tMo); }
-    if (xIn(t, T4, T5)) { const tN = xW("lab6", "national", .2), tD = xW("lab6", "december", .8), tL = xW("lab7", "lasers", .2), tS = xW("lab7", "squeezed", .3), tP = xW("lab7", "pellet", .45), tF = xW("lab7", "first", .55), tCa = xW("lab7", "came", .75), tPu = xW("lab7", "put", .95);
+    if (xIn(t, T4, T5)) { const tN = xW("lab6", "national", .2), tD = xW("lab6", "twenty", .85), tL = xW("lab7", "lasers", .2), tS = xW("lab7", "squeezed", .3), tP = xW("lab7", "pellet", .45), tF = xW("lab7", "first", .55), tCa = xW("lab7", "came", .75), tPu = xW("lab7", "put", .95);
       s.s4.go(t, t * 4); eCam(s.c4, t, [[T4, 560, 470, 1.15], [tL - .3, 560, 470, 1.05], [tS, 560, 470, 1.2], [tF + .5, 560, 450, 1.2], [tCa, 480, 420, 1]]); tf(s.nif, "translate(560 440)"); s.nif.run(t, tL, tS + .2, tF);
       popAt(s.nifC, 560, 70, t, tN); popAt(s.dec, 1050, 190, t, tD); popAt(s.l192, 810, 860, t, tL + .3); op(s.l192, ramp(t, tL + .25, tL + .4) * (1 - ramp(t, tP - .2, tP)));
       popAt(s.lPel, 810, 860, t, tP); op(s.lPel, ramp(t, tP - .05, tP + .1) * (1 - ramp(t, tCa - .5, tCa - .2)));
@@ -242,9 +254,9 @@ S.lab = (() => { const s = scene("lab", "#10002b", "#240046"), st = xWhole(s);
       const kb = ramp(t, tCa - .5, tCa - .2); op(s.bIn, kb); op(s.bOut, kb); tf(s.bIn, "translate(120 730)"); tf(s.bOut, "translate(120 850)"); s.bIn.set(2.05 / 3.15 * ease(ramp(t, tCa - .4, tCa + .2))); s.bOut.set(ease(ramp(t, tCa + .1, tCa + 1)));
       { const a = tCa + .4; tf(s.src4, `translate(280 200) scale(${(.75 * Math.max(0, pop(t, a))).toFixed(3)})`); op(s.src4, on(t, a, T5, .3)); } }
     if (xIn(t, T5, T6)) { eCam(s.c5, t, [[T5, 700, 480, 1], [T6, 760, 480, 1.08]]); tf(s.plug, "translate(560 470)"); s.plug.run(t, T5 + .1); eQRun(s.q5, 1060, 300, t, xW("lab8", "plug", .5)); popAt(s.l5, 560, 760, t, xW("lab8", "fusion", .7)); }
-    if (t >= T6) { const tHd = xW("lab9", "hundred", .3), tEx = xW("lab9", "experiments", .65), tMa = xW("lab9", "many", .85);
-      s.s6.go(t, t * 4); eCam(s.c6, t, [[T6, 810, 480, 1], [T6 + 12, 790, 470, 1.05]]); tf(s.nif6, "translate(1300 480) scale(.36)"); s.nif6.run(t, xW("lab9", "lasers", .3) - .2, xW("lab9", "hundred", .4), xW("lab9", "fusion", .6)); /* FIX 18 Dec 2026: the small chamber replays the shot with Pip's words (lasers on, squeeze, a small flash on "fusion"); it sat empty and still. It sits lower, so its beams stay clear of the key words */
-      const kb = ramp(t, T6 + .3, T6 + .7); op(s.bE, kb); op(s.bF, kb); tf(s.bE, "translate(110 330)"); tf(s.bF, "translate(110 470)"); s.bE.set(ease(ramp(t, T6 + .5, tHd + .3))); s.bF.set(.0105);
+    if (t >= T6) { const tHd = xW("lab9", "electricity", .35), tEx = 1e9, tMa = xW("lab9", "many", .85);   // 18 Dec 2026: cues follow Pip's shorter line
+      s.s6.go(t, t * 4); eCam(s.c6, t, [[T6, 810, 480, 1], [T6 + 12, 790, 470, 1.05]]); tf(s.nif6, "translate(1300 480) scale(.36)"); s.nif6.run(t, xW("lab9", "lasers", .15) - .2, xW("lab9", "electricity", .35), xW("lab9", "fusion", .5)); /* FIX 18 Dec 2026: the small chamber replays the shot with Pip's words (lasers on, squeeze, a small flash on "fusion"); it sat empty and still. It sits lower, so its beams stay clear of the key words */
+      const kb = ramp(t, T6 + .3, T6 + .7); op(s.bE, kb); op(s.bF, kb); tf(s.bE, "translate(110 330)"); tf(s.bF, "translate(110 470)"); s.bE.set(ease(ramp(t, T6 + .5, tHd + .4))); s.bF.set(.0105);
       popAt(s.exp, 520, 600, t, tEx); popAt(s.plan, 600, 790, t, tMa + .5, .95); popAt(s.far, 520, 90, t, tMa); }
     s.rail.run(t, t0, SC.lab.t1); };
   return s; })();
@@ -254,7 +266,7 @@ S.lab = (() => { const s = scene("lab", "#10002b", "#240046"), st = xWhole(s);
    "?" on "energy". M (Momo): the Sun's light warming the whole Earth; an eye ("it could burn your eyes", a cross); binoculars gathering
    light into one bright spot. Momo's close-up (v1). U (Basil): HOW CAN WE STUDY THE SUN? ✗ sunglasses · ✓ special Sun filters (for
    scientists) · ✓ a spacecraft. The rail on Momo's and Basil's lines (not in the close-up). */
-(function () { const s = S.eyes; if (!s) return; const st = s.A.parentNode; if (!SHORT) tf(s.set.sun, "translate(1240 130)");
+(function () { const s = S.eyes; if (!s) return; const st = s.A.parentNode; tf(s.set.sun, SHORT ? "translate(1380 0)" : "translate(1240 130)");   /* in a Short: left of the right-hand button zone */
   s.th = nG(s.camA); el("ellipse", xA({rx: 300, ry: 160, fill: "#fff"}), s.th); [[-130, 200, 30], [-190, 262, 18]].forEach(([x, y, r]) => el("circle", xA({cx: x, cy: y, r, fill: "#fff"}), s.th));
   s.thSun = sSun(s.th, 62, {halo: false, prom: 1}); tf(s.thSun, "translate(-170 0)"); s.thE = g19Globe(s.th, 52); s.thE.view(100, 10); tf(s.thE, "translate(185 0)"); s.thL = suLight(s.th, 15);
   s.qA = eQ(s.camA, 170, "#e85d04");
@@ -308,25 +320,25 @@ S.lab = (() => { const s = scene("lab", "#10002b", "#240046"), st = xWhole(s);
     // B: the probe near the Sun
     const kf = ease(ramp(t, tFl - .2, tSix + .6)), kq = ease(ramp(t, tFa - .2, tFa + 1.2));
     eCam(s.camB, t, [[tB, 900, 520, 1.05], [tFl - .2, 900, 520, 1.05], [tSix + .6, 760, 480, 1.2], [tFa - .2, 760, 480, 1.2], [tFa + 1.2, 860, 500, 1.06]]);
-    const px = lerp(980, 560, kf) + 80 * kq, py = lerp(300, 470, kf) + 300 * kq; tf(s.probe, `translate(${f1(px)} ${f1(py + 6 * Math.sin(t * 1.7))}) rotate(${f1(-8 * kq)})`);
+    const px = lerp(980, 560, kf) + 80 * kq, py = lerp(300, 470, kf) + (SHORT ? 300 : 150) * kq; tf(s.probe, `translate(${f1(px)} ${f1(py + 6 * Math.sin(t * 1.7))}) rotate(${f1(-8 * kq)})`);   // 18 Dec 2026: the probe stays above the 30th-pass card
     popAt(s.lSh, px - 40, py - 150, t, tB + .5, SHORT ? 1.3 : 1); op(s.lSh, ramp(t, tB + .45, tB + .6) * (1 - ramp(t, tSix - .3, tSix)));
     s.speed.forEach((l, i) => { tf(l, `translate(${f1(px + 330)} ${f1(py - 120 + 40 * i)}) rotate(-70)`); op(l, (kf > 0 && kf < 1) || (kq > 0 && kq < 1) ? .8 : 0); });
     op(s.dArr, ramp(t, tSix - .2, tSix + .1) * (1 - ramp(t, tSu + .6, tSu + .9))); popAt(s.lD, 400, 720, t, tSix); op(s.lD, ramp(t, tSix - .05, tSix + .1) * (1 - ramp(t, tSu + .6, tSu + .9)));
     popAt(s.nts, SHORT ? 600 : 1340, SHORT ? 0 : 880, t, tSix, SHORT ? 1.4 : 1); popAt(s.dec2, SHORT ? 560 : 330, SHORT ? 240 : 200, t, tD);
     op(s.dec2, ramp(t, tD - .05, tD + .1) * (1 - ramp(t, tSu, tSu + .3)));
-    popAt(s.card, SHORT ? 600 : 780, SHORT ? 900 : 150, t, tSu + .2, SHORT ? 1 : .84); popAt(s.fast, SHORT ? 600 : 1000, SHORT ? 640 : 560, t, tFa);
+    popAt(s.card, SHORT ? 600 : 780, SHORT ? 900 : 150, t, tSu + .2, SHORT ? 1 : .84); popAt(s.fast, SHORT ? 600 : 1000, SHORT ? 640 : 320, t, tFa);
     if (SHORT) op(s.c29, 0); else pCard(s.c29, t, tSu + .3, tEnd, 880);
     s.pip.run(t, SHORT ? 1e9 : tB + .1, tEnd); };
 })();
 
-/* worldIN (in1 Heart; in2 Momo; in3 Basil). A: India; on "Aditya" the spacecraft in a window; ISRO's pin (Bengaluru). B (Momo): at L1,
-   watching the Sun all day, every day. C: AUGUST 2026 · ISRO: tiny bright spots, hours before a big burst (a flare). D (Basil): an early
-   warning for satellites. A cameo of whoever speaks, bottom right. */
+/* worldIN (in1 Heart; in2 Momo). A: India; on "Aditya" the spacecraft in a window; ISRO's pin (Bengaluru). B (Momo): at L1,
+   watching the Sun all day, every day. C: AUGUST 2026 · ISRO: tiny bright spots, hours before a big burst (a flare). D (Momo's "an early
+   warning for satellites"; 18 Dec 2026: Basil's in3 folded into her line). Momo's cameo, bottom right. */
 (function () { const s = S.worldIN; if (!s) return; const M = GEO25.IN;
   s.win = mwCard(s.A, 400, 300, {head: "ADITYA-L1", hcol: "#e85d04", hfs: 30, fill: "#10002b"}); s.winA = sAditya(s.win.c, .5); s.winSt = suStars(s.win.c, 25, 43);
   s.mo = vRail(s.stage, {who: ["momo"], x: [1630], h: 200}); s.ba = vRail(s.stage, {who: ["basil"], x: [1630], h: 210});
-  s.run = t => { const t0 = SC.worldIN.t0, a = (w, f) => xW("in1", w, f), m = (w, f) => xW("in2", w, f), c = (w, f) => xW("in3", w, f),
-      tB = vT0("in2") - .15, tC = m("august", .45) - .1, tD = vT0("in3") - .15, ti = a("isro", .45), tAd = a("aditya", .2);
+  s.run = t => { const t0 = SC.worldIN.t0, a = (w, f) => xW("in1", w, f), m = (w, f) => xW("in2", w, f), c = (w, f) => xW("in2", w, f),
+      tB = vT0("in2") - .15, tC = m("august", .4) - .1, tD = m("warning", .86) - .15, ti = a("isro", .45), tAd = a("aditya", .2);
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, xIn(t, tC, tD)); xVis(s.D, t >= tD);
     eCam(s.camA, t, [[t0, 760, 480, 1], [ti, 760, 480, 1], [ti + 1.2, M.blr[0] + 40, M.blr[1] - 120, 1.6]]); g19PinRun(s.pin, M.blr[0], M.blr[1], t, ti, .8); popAt(s.lB, M.blr[0] + 140, M.blr[1] + 10, t, ti + .3);
     popAt(s.isro, SHORT ? 810 : 620, 140, t, ti + .1); s.win.run(t, SHORT ? 1090 : 1180, SHORT ? 330 : 350, tAd, 1e9, 1); s.winSt.go(t, t * 8); tf(s.winA, `translate(${f1(8 * Math.sin(t * 1.2))} ${f1(10 + 6 * Math.sin(t * 1.7))}) rotate(${f1(4 * Math.sin(t * .8))})`);
@@ -336,11 +348,11 @@ S.lab = (() => { const s = scene("lab", "#10002b", "#240046"), st = xWhole(s);
     popAt(s.all, 810, 120, t, m("all", .3)); pCard(s.cB, t, tB + 2.6, tC, 740);
     const tbu = m("bursts", .85); eCam(s.camC, t, [[tC, 810, 480, 1], [tbu - .3, 810, 480, 1.1], [tbu + .8, 960, 330, 1.25]]);
     s.dots.forEach((d, i) => { const ta = m("tiny", .65) + d.p * 1.6, u = t - ta; op(d.e, u > 0 && u < .9 ? Math.sin(Math.PI * u / .9) : 0); });
-    popAt(s.lDots, 270, 760, t, m("tiny", .65)); op(s.lDots, ramp(t, m("tiny", .65) - .05, m("tiny", .65) + .1) * (1 - ramp(t, tbu - .2, tbu))); popAt(s.hrs, 1250, 820, t, m("hours", .75)); popAt(s.aug, 810, 90, t, tC + .1);
+    popAt(s.lDots, 270, 760, t, m("tiny", .65)); op(s.lDots, ramp(t, m("tiny", .65) - .05, m("tiny", .65) + .1) * (1 - ramp(t, tbu - .2, tbu))); popAt(s.hrs, 300, 850, t, m("hours", .62)); popAt(s.aug, 810, 90, t, tC + .1);
     const kf = ease(ramp(t, tbu - .1, tbu + 1.1)); [s.flareG, s.flare, s.flare2].forEach((f, i) => { set(f, "stroke-dasharray", `${f1(760 * kf)} 800`); op(f, kf > 0 ? [.55, .95, .9][i] * (1 - .15 * Math.sin(t * 6 + i)) : 0); }); popAt(s.lFl, 1230, 590, t, tbu + .3, .85);
     eCam(s.camD, t, [[tD, 810, 480, 1], [tD + 5, 760, 500, 1.1]]); const ang = (t - tD) * .25; tf(s.sat, `translate(${f1(560 + 420 * Math.cos(-1 - ang))} ${f1(700 + 420 * Math.sin(-1 - ang))}) rotate(-20)`);
-    tf(s.tk, `translate(1300 330) scale(${Math.max(0, pop(t, c("safe", .9))).toFixed(3)})`); popAt(s.safe, SHORT ? 1080 : 800, SHORT ? 260 : 90, t, c("satellites", .8), SHORT ? 1 : .92);
-    s.mo.run(t, tB + .1, tD - .1); s.ba.run(t, tD + .1, SC.worldIN.t1); };
+    tf(s.tk, `translate(1300 330) scale(${Math.max(0, pop(t, c("satellites", .95) + .3)).toFixed(3)})`); popAt(s.safe, SHORT ? 1080 : 800, SHORT ? 260 : 90, t, c("satellites", .95), SHORT ? 1 : .92);
+    s.mo.run(t, tB + .1, SC.worldIN.t1); };
 })();
 
 /* turn (momo2 Momo's close-up; turnP Pip; turnB Basil). A: from Momo's face a line of light runs back across space to the Sun's surface
@@ -355,7 +367,7 @@ S.lab = (() => { const s = scene("lab", "#10002b", "#240046"), st = xWhole(s);
   s.bP = vBar(s.P, "Great Pyramid: about 4,500 years old", "#bc6c25", 1000, 36); s.bS = vBar(s.P, "this sunshine's energy: many thousands of years", "#e85d04", 1000, 36); s.arS = arrowG(s.P, "#e85d04");
   s.rail = vRail(s.stage);
   s.run = t => { const t0 = SC.turn.t0, tA = vT0("turnP") - .3, p = (w, f) => xW("turnP", w, f), tP = vT0("turnB") - .2, tb = p("but", .45), tBo = p("bouncing", .8), tSu = p("sun", .95);
-    if (xCUrun(s.cuM, "momo2", t)) { eQRun(s.qM, 1380, 200, t, xW("momo2", "how", .7)); tf(s.clk, `translate(1230 330) rotate(${f1(Math.sin(t * 3) * 8)})`); }
+    if (xCUrun(s.cuM, "momo2", t)) { eQRun(s.qM, 1120, 250, t, xW("momo2", "how", .7)); tf(s.clk, `translate(1230 470) rotate(${f1(Math.sin(t * 3) * 8)})`); }   // 18 Dec 2026: "?" clear of the key-word shelf
     xVis(s.A, xIn(t, tA, tP)); xVis(s.P, t >= tP); s.cut.run(t, 0); op(s.mo, 0); op(s.t8, 0); op(s.tK, 0);
     eCam(s.cam, t, [[tA, 1350, 480, 1.5], [tA + .4, 1350, 480, 1.5], [p("minutes", .3), 900, 480, 1], [tb, 900, 480, 1], [tb + 1.2, 380, 480, 1.55]]);
     tf(s.earth, "translate(1480 500)"); s.earth.view && s.earth.view(100 + (t - t0) * 6, 10);
@@ -386,22 +398,45 @@ S.lab = (() => { const s = scene("lab", "#10002b", "#240046"), st = xWhole(s);
     const tp = xW("tbM", "plants", .2), tf2 = xW("tbM", "food", .6), tph = xW("tbM", "photosynthesis", .85), ts = xW("tbP", "solar", .2), tel = xW("tbP", "electrical", .8);
     eCam(s.cam, t, [[T2, 760, 560, .82], [tp, 760, 560, .82], [tel + .6, 780, 560, .8]]);
     s.th.forEach((g, i) => { const x = [T2, tp, ts][i]; op(g, i === 0 ? ramp(t, T2, T2 + .3) : .25 + .75 * ramp(t, x - .1, x + .1)); });
-    s.en.forEach((c, i) => popAt(c, [260, 760, 1220][i], i === 1 ? 800 : 740, t, [T2 + .3, tf2, tel][i])); popAt(s.pri, 260, 645, t, T2 + .5, .9);
+    s.en.forEach((c, i) => popAt(c, [260, 760, 1220][i], i === 1 ? 870 : 750, t, [T2 + .3, tf2, tel][i], .9)); popAt(s.pri, 260, 640, t, T2 + .5, .85);   // 18 Dec 2026: no pill touches another
     s.ar.forEach(q => op(q, 0)); op(s.rowT, ramp(t, T2, T2 + .3)); op(s.rowE, ramp(t, T2, T2 + .3));
     s.rail.run(t, t0 + .2, SC.recap.t1); };
 })();
 
 /* try (try Heart; tryB Basil; tryP Pip; tryM Momo). A: two same cups, the same water; wrapped dark and white. B: in the morning sunshine
-   on the ledge, the pupil in the shade; +30 minutes; Heart's "Which?"; Basil: "the same?". C (Pip): a finger test, the dark one warmer.
-   D (Momo): A FAIR TEST card (only the colour changed). G: the light goes INTO the dark cup and turns to heat; it bounces off the white one.
-   E: light colours on a hot day. Nobody looks at the Sun (it is never in the picture). The rail from Basil's line. */
+   on the ledge, the pupil and the grown-up wait in the shade; the clock goes from 9:00 to 9:30 (+30 minutes); Heart's "Which?"; Basil:
+   "the same?". C (Pip): a thermometer in each cup (touch is not a fair way to judge warmth, P4): the dark one reads higher. D (Momo):
+   A FAIR TEST card (only the colour changed). G: the light goes INTO the dark cloth and turns to heat (a warm glow); it bounces off the
+   white cloth's surface. E: light colours on a hot day. No steam lines anywhere. Nobody looks at the Sun (it is never in the picture).
+   The rail from Basil's line. (18 Dec 2026 fixes: thermometers, the grown-up stays, morning clock, rays bounce off the white cloth.) */
+// a cup thermometer: a glass tube with a red column (g.set(k), k 0..1 of the scale) and ticks; its bulb at (0, 0)
+function vCupTherm(p, h = 330) { const g = nG(p); g.h = h;
+  el("rect", xA({x: -20, y: -h, width: 40, height: h, rx: 20, fill: "#ffffff", "stroke-width": 6}), g); el("circle", xA({r: 30, fill: "#e63946", "stroke-width": 6}), g);
+  for (let i = 1; i < 6; i++) el("path", {d: `M20 ${f1(-h * i / 6 - 20)} H38`, stroke: INK, "stroke-width": 4}, g);
+  g.col = el("rect", {x: -9, y: -60, width: 18, height: 70, rx: 9, fill: "#e63946"}, g);
+  g.set = k => { const top = -40 - (h - 70) * clamp(k); set(g.col, "y", f1(top)); set(g.col, "height", f1(10 - top)); }; g.set(.3); return g; }
 (function () { const s = S.try; if (!s) return; const st = s.A.parentNode;
   s.qT = eQ(s.camB, 150, "#e85d04"); s.same2 = g19Label(s.camB, "the same?", "#0077b6", 44);
+  // B: the grown-up stays with the pupil in the shade (drawn just after the pupil); the clock reads 9:00 -> 9:30 in the morning
+  s.adultB = g19Person(s.camB, {col: "#2a9d8f", h: 430, skin: "#c68642"}); s.camB.insertBefore(s.adultB, s.bot);
+  s.hourH = [...s.clock.childNodes].find(e => e.getAttribute && e.getAttribute("d") === "M0 0 H50"); if (s.hourH) set(s.hourH, "d", "M0 0 H-52");
+  [0, 3, 6, 9].forEach(h => { const a = h * Math.PI / 6; el("path", {d: `M${f1(88 * Math.sin(a))} ${f1(-88 * Math.cos(a))} L${f1(102 * Math.sin(a))} ${f1(-102 * Math.cos(a))}`, stroke: INK, "stroke-width": 8, "stroke-linecap": "round"}, s.clock); });
+  s.am = xT(s.clock, 0, 50, "am", 30, "#6c757d", {class: ""});
+  // C: thermometers, not a finger (touch can't judge warmth fairly); no steam lines
+  s.thC = [vCupTherm(s.camC), vCupTherm(s.camC)]; op(s.fing, 0); s.wv.forEach(w => op(w, 0));
+  s.lTh = g19Label(s.camC, "🌡️ thermometers", "#0077b6", 40);
   s.G = nG(st); s.camG = nG(s.G); eBg(s.camG, "#fff3c4", "#ffe8a3"); s.cupG = [sCup(s.camG, "#1d3557", 1.5), sCup(s.camG, "#f8f9fa", 1.5)];
   s.inR = [0, 1, 2].map(i => el("path", {d: `M${-260 + i * 70} -420 L${-40 + i * 40} -40`, stroke: "#ffd60a", "stroke-width": 12, "stroke-linecap": "round", "stroke-dasharray": "34 24"}, s.camG));
   s.outR = [0, 1, 2].map(i => el("path", {d: `M${300 + i * 70} -420 L${520 + i * 40} -40 L${700 + i * 70} -420`, fill: "none", stroke: "#ffd60a", "stroke-width": 12, "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-dasharray": "34 24"}, s.camG));
   s.hw = [0, 1, 2].map(i => el("path", {d: "M0 0 q-14 -30 0 -60 t0 -60", fill: "none", stroke: "#d00000", "stroke-width": 8, "stroke-linecap": "round", opacity: 0}, s.camG));
-  s.lTake = g19Label(s.camG, "dark: takes in more light", "#1d3557", 40); s.lHeat = g19Label(s.camG, "→ heat", "#d00000", 44);
+  /* 18 Dec 2026: the light comes from the upper left onto both cloths. Into the dark cloth: it stops at the cloth and the cloth glows warm
+     (no steam lines). The white cloth: each ray meets the cloth's surface and bounces back off it (it never crosses the cloth). */
+  { const P = (cx, ly) => [cx + 1.5 * (-74 + 12 * (ly + 140) / 110), 700 + 1.5 * ly];
+    s.inR.forEach((r, i) => { const [x, y] = P(300, -120 + i * 30); set(r, "d", `M${f1(x - 240)} ${f1(y - 330)} L${f1(x + 4)} ${f1(y)}`); });
+    s.outR.forEach((r, i) => { const [x, y] = P(900, -120 + i * 30); set(r, "d", `M${f1(x - 240)} ${f1(y - 330)} L${f1(x - 2)} ${f1(y)} L${f1(x - 330)} ${f1(y - 90)}`); });
+    s.hitG = [0, 1, 2].map(i => { const [x, y] = P(900, -120 + i * 30); return el("circle", {cx: f1(x - 2), cy: f1(y), r: 14, fill: "#fff3b0", stroke: "#ffd60a", "stroke-width": 4}, s.camG); }); }
+  s.glowG = sGlow(s.camG, 190, "#ff7b00", .75); s.lTake = g19Label(s.camG, "dark: takes in more light", "#1d3557", 40); s.lHeat = g19Label(s.camG, "→ heat", "#d00000", 44);
+  s.lBounce = g19Label(s.camG, "white: bounces more light off", "#6c757d", 40);
   s.wear = g19Label(s.camE, "wear light colours on a hot day", "#2d6a4f", 46);
   s.rail = vRail(s.stage);
   s.run = t => { const a = (w, f) => xW("try", w, f), t0 = SC.try.t0, tB = a("leave", .32) - .1, tC = vT0("tryP") - .2, tD = vT0("tryM") - .2, m = (w, f) => xW("tryM", w, f),
@@ -413,21 +448,22 @@ S.lab = (() => { const s = scene("lab", "#10002b", "#240046"), st = xWhole(s);
     s.cl.forEach((c, i) => { tf(c, `translate(${900 + i * 200} 640) scale(${t >= tw ? (1 + .15 * Math.exp(-(t - tw - i * .4) * 5) * (t > tw + i * .4 ? 1 : 0)).toFixed(3) : 0})`); op(c, t >= tw ? 1 : 0); });
     popAt(s.same, 1000, 300, t, a("same", .3)); op(s.same, ramp(t, a("same", .3) - .05, a("same", .3) + .1) * (1 - ramp(t, tw - .2, tw)));
     eCam(s.camB, t, [[tB, 860, 480, 1], [tC, 900, 500, 1.08]]); op(s.rays, .9 * ramp(t, tB, tB + .6)); s.cupsB.forEach((c, i) => tf(c, `translate(${1060 + i * 190} 640)`));
-    tf(s.kidB, "translate(200 900) scale(.85)"); xBodyLife(s.kidB, t); tf(s.bot, "translate(320 900)"); popAt(s.shadeL, 330, 360, t, a("shade", .62)); popAt(s.sunL, 1150, 420, t, a("morning", .4));
-    const th = a("half", .5); popAt(s.clock, 700, 260, t, th - .2, 1.05); set(s.hand, "transform", `rotate(${f1(180 * ease(ramp(t, th, th + 1)))})`); op(s.plus, ramp(t, th + .3, th + .6));
+    tf(s.kidB, "translate(200 900) scale(.85)"); xBodyLife(s.kidB, t); tf(s.bot, "translate(80 900)"); s.adultB.go(370, 900, {dir: 1, walk: false}); popAt(s.shadeL, 330, 330, t, a("shade", .62)); popAt(s.sunL, 1150, 420, t, a("morning", .4));
+    const th = a("half", .5), kh = ease(ramp(t, th, th + 1)); popAt(s.clock, 700, 260, t, th - .2, 1.05); set(s.hand, "transform", `rotate(${f1(180 * kh)})`); if (s.hourH) set(s.hourH, "transform", `rotate(${f1(15 * kh)})`); op(s.plus, ramp(t, th + .3, th + .6));
     eQRun(s.qT, 1155, 250, t, a("which", .85)); popAt(s.same2, 1155, 250, t, xW("tryB", "same", .2)); op(s.qT, ramp(t, a("which", .85) - .05, a("which", .85) + .1) * (1 - ramp(t, xW("tryB", "same", .2) - .2, xW("tryB", "same", .2))));
     eCam(s.camC, t, [[tC, 900, 480, 1], [tD, 920, 500, 1.06]]); s.cupsC.forEach((c, i) => tf(c, `translate(${560 + i * 520} 860)`));
-    const tCh = xW("tryP", "check", .2), kd = Math.sin(Math.PI * ramp(t, tCh, tCh + 1)); tf(s.fing, `translate(560 ${f1(300 + 230 * kd)})`);
-    const tWa = xW("tryP", "warmer", .8); s.wv.forEach((w, i) => { const u = ((t - tCh) * .8 + i * .3) % 1; tf(w, `translate(${500 + i * 60} ${f1(540 - 60 * u)})`); op(w, t > tCh + .6 ? Math.sin(Math.PI * u) : 0); });
-    popAt(s.warm, 560, 330, t, tWa);
+    const tCh = xW("tryP", "check", .2), tWa = xW("tryP", "warmer", .8), kIn = ease(ramp(t, tCh - .1, tCh + .5)), kUp = ease(ramp(t, tCh + .7, tWa + .2));
+    s.thC.forEach((g, i) => { tf(g, `translate(${560 + i * 520 + 40} ${f1(780 - 380 * (1 - kIn))})`); op(g, ramp(t, tCh - .15, tCh)); g.set(.3 + (i ? .2 : .5) * kUp); });
+    popAt(s.lTh, 820, 200, t, tCh + .2); op(s.lTh, ramp(t, tCh + .15, tCh + .3) * (1 - ramp(t, tWa - .3, tWa))); popAt(s.warm, 600, 300, t, tWa);
     eCam(s.camD, t, [[tD, 900, 480, 1], [tG, 900, 500, 1.05]]); popAt(s.fair, 700, 560, t, tD + .05, .95); s.cupsD.forEach((c, i) => tf(c, `translate(${(i ? 1 : -1) * 260} 40)`));
     s.r1.forEach((e, i) => { set(e, "x", (i ? 1 : -1) * 260); set(e, "y", 130); }); s.r2.forEach((e, i) => { set(e, "x", (i ? 1 : -1) * 260); set(e, "y", 220); op(e, ramp(t, tD + .6, tD + .9)); });
     popAt(s.only, 700, 150, t, m("colour", .2));
     eCam(s.camG, t, [[tG, 900, 420, 1], [tE, 920, 420, 1.05]]); tf(s.cupG[0], "translate(300 700)"); tf(s.cupG[1], "translate(900 700)");
-    s.inR.forEach((r, i) => { tf(r, "translate(300 680)"); set(r, "stroke-dashoffset", f1(-t * 120)); }); s.outR.forEach(r => { tf(r, "translate(300 680)"); set(r, "stroke-dashoffset", f1(-t * 120)); });
-    const tTu = m("turns", .7); s.hw.forEach((w, i) => { const u = ((t - tTu) * .7 + i * .33) % 1; tf(w, `translate(${240 + i * 60} ${f1(560 - 70 * u)})`); op(w, t > tTu ? Math.sin(Math.PI * u) : 0); });
-    popAt(s.lTake, 330, 790, t, m("take", .55)); popAt(s.lHeat, 330, 330, t, tTu);
-    eCam(s.camE, t, [[tE, 900, 480, 1.1], [tE + 5, 880, 480, 1]]); popAt(s.shL, 520, 470, t, tE + .15); popAt(s.shD, 1100, 470, t, tE + .35); op(s.shD, .5);
+    s.inR.forEach(r => set(r, "stroke-dashoffset", f1(-t * 120))); s.outR.forEach(r => set(r, "stroke-dashoffset", f1(-t * 120)));
+    const tTu = m("turns", .7); s.hw.forEach(w => op(w, 0)); tf(s.glowG, "translate(300 580)"); op(s.glowG, ramp(t, tTu - .2, tTu + .5) * (.75 + .25 * Math.sin(t * 3)));
+    s.hitG.forEach((c, i) => set(c, "r", f1(12 + 4 * Math.sin(t * 6 + i)))); popAt(s.lBounce, 960, 790, t, tG + .6, .9);   /* beside the dark label, above the captions */
+    popAt(s.lTake, 320, 790, t, m("take", .55)); popAt(s.lHeat, 330, 300, t, tTu);
+    eCam(s.camE, t, [[tE, 900, 480, 1.1], [tE + 5, 880, 480, 1]]); popAt(s.shL, 520, 470, t, tE + .02); popAt(s.shD, 1100, 470, t, tE + .2); op(s.shD, .5);
     tf(s.tkE, `translate(520 180) scale(${Math.max(0, pop(t, m("light#2", .85))).toFixed(3)})`); op(s.lc, 0); popAt(s.wear, 700, 800, t, m("wear", .8));
     s.rail.run(t, vT0("tryB") - .1, SC.try.t1); };
 })();
@@ -444,3 +480,23 @@ S.lab = (() => { const s = scene("lab", "#10002b", "#240046"), st = xWhole(s);
     s.bud.forEach((b, i) => xShow(b, [20, 190, 600][i], 900, 300, ["cheer", "sit", "waving"][i], t, {flip: i === 2})); popAt(s.nv, 810, 110, t, tB + .2);
     s.rail.run(t, t0 + .2, tB); };
 })();
+
+/* ======================================================================================================================
+   18 Dec 2026 checker fixes that act on the whole frame (after the engine has drawn it; see KF in kit_fixes.js).
+   Episode: each key-word box pops where it covers no face (it used to pop at the bottom centre, over a buddy), then flies to the
+   shelf as before; the shelf (and its "KEY WORDS" header) fades out for good at "Now you know!" (the engine's cinema line turned an
+   opacity of 0 back into 1, so the header came back on the end cards).
+   Shorts: YouTube's buttons and text cover the top 220 px, the bottom 420 px and the right 160 px, so the picture is drawn into
+   x 0-920, y 600-1290; the question header sits lower and narrower; the captions sit above the bottom zone; the key-word box pops
+   just under the header. */
+const V2KW = {NUCLEUS: [1180, 300], FUSION: [560, 470], HELIUM: [960, 470], FISSION: [960, 300], "PRIMARY SOURCE OF ENERGY": [960, 250], PHOTOSYNTHESIS: [960, 250]};
+if (SHORT) {
+  Object.values(S).forEach(s => { if (s && s.stage) set(s.stage, "transform", "translate(0 600) scale(.7667)"); });
+  tf($("head"), "translate(460 362) scale(.92) translate(-540 -205)"); tf($("caps"), "translate(460 1452) scale(.88) translate(-540 -1620)"); tf($("kwFly"), "translate(-80 -915)");
+  // the brand tag sits just under the top zone, centred over the picture (the engine puts it at y 74-132, under YouTube's top bar)
+  KF.add(el("g", {}, $("v")), () => { const w = +$("tag").querySelector("rect").getAttribute("width") || 345; tf($("tag"), `translate(${f1(420 - w / 2)} 192)`); });
+} else KF.add(el("g", {}, $("v")), t => {
+  KW.forEach(K => { const p = V2KW[K.k.label]; if (!p) return; const t0 = K.k.t, tfly = .6, tf0 = t0 + 1.9, sx = 1880 - K.sw / 2, sy = 124 + K.i * 56;
+    if (t < t0 - .05) return; const fly = ramp(t, tf0, tf0 + tfly), x = lerp(p[0], sx, fly), y = lerp(p[1], sy, fly) - Math.sin(fly * Math.PI) * 120;
+    tf(K.g, `translate(${f1(x)} ${f1(y)})`); });
+  if (SC.nyk && t > SC.nyk.t0 - .5) op($("shelf"), (1 - ramp(t, SC.nyk.t0 - .5, SC.nyk.t0)) * (1 - CINEMA)); });

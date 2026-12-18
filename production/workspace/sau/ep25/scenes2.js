@@ -55,9 +55,9 @@ S.worldIN = (() => { const s = scene("worldIN", "#48cae4", "#90e0ef"), st = xWho
   s.flare = el("path", {d: FL, fill: "none", stroke: "#ff9e00", "stroke-width": 38, "stroke-linecap": "round", opacity: 0}, s.camC);
   s.flare2 = el("path", {d: FL, fill: "none", stroke: "#fff3b0", "stroke-width": 14, "stroke-linecap": "round", opacity: 0}, s.camC);
   s.aug = chip(s.C, "AUGUST 2026 · ISRO", "#e85d04", {fs: 50}); s.lDots = g19Label(s.C, "tiny bright spots", "#e85d04", 40); s.lFl = eNote(s.C, ["SOLAR FLARE", "a sudden burst of energy"], "#d00000", 50);
-  s.hrs = g19Label(s.camC, "⏱️ hours before", "#495057", 40);
+  s.hrs = g19Label(s.C, "⏱️ hours before", "#495057", 40);   // FIX 18 Dec 2026: fixed on screen (the zoom pushed it under the captions)
   s.D = sG(st); s.camD = sG(s.D); eBg(s.camD, "#03001c", "#240046"); sStars(s.camD, 90, 24); s.earthD = g19Globe(s.camD, 260); tf(s.earthD, "translate(560 700)"); s.earthD.view(78, 10);
-  s.sat = sSat(s.camD, 1.1); s.tk = xTick(s.camD, 60); s.safe = chip(s.D, "warnings could help keep satellites safe", "#2d6a4f", {fs: 48});
+  s.sat = sSat(s.camD, 1.1); s.tk = xTick(s.camD, 60); s.safe = chip(s.D, "an early warning for satellites", "#2d6a4f", {fs: 48});
   s.run = t => { const a = (w, f) => xW("in1", w, f), t0 = SC.worldIN.t0, tB = a("watches", .2) - .1, tC = a("august", .45) - .1, tD = a("warnings", .85) - .1, ti = a("isro's", .1);
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, xIn(t, tC, tD)); xVis(s.D, t >= tD);
     eCam(s.camA, t, [[t0, 760, 480, 1], [ti, 760, 480, 1], [ti + 1.2, M.blr[0] + 40, M.blr[1] - 120, 1.6]]); g19PinRun(s.pin, M.blr[0], M.blr[1], t, ti, .8); popAt(s.lB, M.blr[0] + 140, M.blr[1] + 10, t, ti + .3);

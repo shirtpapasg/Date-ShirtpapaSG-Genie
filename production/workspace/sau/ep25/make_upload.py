@@ -33,16 +33,16 @@ short = [ch[i] for i in range(len(ch)) if st[i + 1] - st[i] < 10]; assert not sh
 assert all(0 <= T0[sc] - st[i] < 1 for i, (sc, _) in enumerate(NAMES) if i), "a chapter is off its scene start"
 FOOT = ("\n\nTheOneApp, Explored: one real news story every week, and the science from your textbook (Primary 3 to Primary 6, Singapore). "
         "The sister series of TheOneApp, Explained.\n\n#TheOneAppExplored #PrimaryScience #Singapore")
-TITLE = "Why Does The Sun Shine? Become An Atom Inside The Sun! | TheOneApp, Explored EP26"
+TITLE = "Why Does The Sun Shine? Shrink Into The Sun's Core! | TheOneApp, Explored EP26"   # 18 Dec 2026: the video says "nucleus", not "atom"
 desc = ("The Sun isn't a giant fire! So why does it shine? Shrink down with Pip, Momo and Basil and become a tiny hydrogen nucleus in the "
         "Sun's core, where it's about 15 million °C (NASA). Watch two nuclei crash and stick together in slow motion: that joining is called "
         "fusion. Count them: four hydrogen go in, one helium comes out. Weigh them: the helium is a tiny bit lighter. Where did the missing "
         "mass go? It became a lot of light and heat. Then ride that light as it bounces inside the Sun for many thousands of years, bursts "
         "out of the bubbling surface, and crosses 150 million km to Earth in about 8 minutes 20 seconds.\n"
         "Last time's question, answered: a nuclear power station splits big atoms (fission); the Sun joins the smallest atoms (fusion). Can "
-        "people make fusion on Earth? Meet ITER, being built in France by seven members including India and the USA, and the USA's National "
-        "Ignition Facility, which in December 2022 got more fusion energy out than its laser light put in, for the first time. These are "
-        "still experiments: a fusion power station is many years away.\n"
+        "people make fusion on Earth? Meet ITER, being built in France, which plans to heat hydrogen to 150 million °C, ten times hotter than "
+        "the Sun's core, and the USA's National Ignition Facility, which in December 2022 got more fusion energy out than its laser light put "
+        "in, for the first time. But its lasers used far more electricity than the fusion gave back: fusion power is still many years away.\n"
         "Never look straight at the Sun, not even with sunglasses, and never through binoculars. See how scientists study it safely: NASA's "
         "Parker Solar Probe (USA) and ISRO's Aditya-L1 (India).\n\n"
         "Textbook links:\n"
@@ -50,8 +50,9 @@ desc = ("The Sun isn't a giant fire! So why does it shine? Shrink down with Pip,
         "Try this: a Primary 3 fair test; Primary 4 heat. Atoms and fusion are an extra idea.\n"
         "- USA, NGSS: 4-PS3-2, 4-PS3-4, 5-PS3-1.\n"
         "- India, NCERT Curiosity: Class 6 'Beyond Earth' (the Sun is a star).\n\n"
-        "Try this, with a grown-up: fill two same cups with the same amount of water, wrap one in a dark cloth and one in a white cloth, and "
-        "leave them in the morning sun for half an hour while you wait in the shade. Which water is warmer?\n\n"
+        "Try this, with a grown-up: fill two same cups with the same water, wrap one in a dark cloth and one in a white cloth, and leave "
+        "them in the morning sun for half an hour while you wait in the shade. Which water is warmer? Check with thermometers: touch can't "
+        "judge warmth fairly.\n\n"
         + "\n".join(ch) +
         "\n\nSources:\n"
         "- NASA Science, Sun: Facts (science.nasa.gov/sun/facts)\n"
@@ -76,7 +77,7 @@ WATCH = " Watch the full episode: " + TITLE.replace(" | ", " (") + ")"
 V = [{"id": "sau-ep25", "hold": True, "made_for_kids": True, "at": "SET_BY_PARENT", "file": f"{OUT}/ep25.mp4", "thumb": f"{H}/thumb_ep25.jpg", "captions": f"{H}/ep25.srt",
       "playlist": "TheOneApp, Explored", "title": TITLE, "desc": desc, "tags": TAGS, "_ok": OK},
      {"id": "sau-ep25-s1", "hold": True, "made_for_kids": True, "at": "SET_BY_PARENT", "file": f"{OUT}/short1.mp4", "thumb": f"{H}/thumb_short1.jpg", "captions": f"{H}/short1.srt",
-      "playlist": "TheOneApp Shorts", "title": "The Sun Isn't On Fire?! So Why Does It Shine? | Explored EP26 #Shorts",
+      "playlist": "TheOneApp Shorts", "title": "Why Does The Sun Shine? Shrink Into Its Core! | Explored EP26 #Shorts",   # 18 Dec 2026: the Short never mentions fire
       "desc": ("Why does the Sun shine? Shrink into the Sun's core with Pip, Momo and Basil. In slow motion, two hydrogen nuclei crash and "
                "stick together: that joining is called fusion. Count them: four hydrogen go in, one helium comes out. Weigh them: the helium "
                "is a tiny bit lighter. So where did the missing mass go? It turned into energy: light and heat! (NASA, Sun: Facts; OpenStax "

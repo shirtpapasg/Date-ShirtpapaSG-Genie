@@ -71,3 +71,6 @@ assert SG["land"] and US["usa"] and IN["india"], "a map shape is missing"
 out = {"GLOBE": GL, "SG": SG, "US": US, "IN": IN}
 open(os.path.join(H, 'geo25.js'), 'w').write('/* ep25/geo25.js: made by ep25/geo25.py from Natural Earth (rule 9: real coastlines and borders, places at their real longitude and latitude). */\nconst GEO25 = ' + json.dumps(out, separators=(',', ':')) + ';\n')
 print({k: {kk: vv for kk, vv in v.items() if len(str(vv)) < 120} for k, v in out.items() if k != 'GLOBE'}, 'state lines:', len(US['states']) > 0)
+# 18 Dec 2026 (checker): India's official outline on the India map and every globe, from Natural Earth's India point of view.
+import subprocess, sys
+subprocess.run([sys.executable, '-I', os.path.join(H, 'geo25_in.py')], check=True)

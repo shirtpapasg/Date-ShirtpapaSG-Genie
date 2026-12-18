@@ -215,7 +215,8 @@ S.mwCore = (() => { const s = scene("mwCore", "#ffb62e", "#f57c14"), st = xWhole
   s.pin = nG(s.ins.c, {transform: "translate(-50 30)"}); s.pr = el("circle", {r: 20, fill: "none", stroke: "#fff", "stroke-width": 6}, s.pin); s.pl = g19Label(s.ins.c, "the core", "#e85d04", 30); tf(s.pl, "translate(110 -70)"); el("path", {d: "M-30 14 L62 -52", stroke: "#fff", "stroke-width": 5, "stroke-linecap": "round"}, s.ins.c);
   s.th = suThermo(s.ui); s.nuc = g19Label(s.ui, "each of us: the centre of a hydrogen atom", "#c1121f", 38); s.fast = g19Label(s.ui, "so hot: we zoom about!", "#d00000", 40);
   s.lSq = g19Label(s.ui, "squeezed on every side", "#7b2cbf", 46); s.src = g19Label(s.ui, "NASA: the Sun's core is about 15 million °C", "#6c757d", 28);
-  s.run = t => { const t0 = SC.mwCore.t0, tNuc = mA("j1a", "hydrogen", .6), tTh = mA("j1a", "thermometer", .92) - .5, tDeg = mA("j1b", "fifteen", .05), tFast = mA("j1b", "zooming", .7), tRoom = mT0("j1c"), tSq = mA("j1d", "squeezed", .45);
+  s.run = t => { const t0 = SC.mwCore.t0, tNuc = mA("j1a", "label", .75), tTh = mA("j1t", "thermometer", .6) - .3,   /* FIX 18 Dec 2026: Momo reads the label, Pip the thermometer */
+       tDeg = mA("j1b", "fifteen", .05), tFast = mA("j1b", "zooming", .7), tRoom = mT0("j1c"), tSq = mA("j1d", "squeezed", .45);
     const sq = ease(ramp(t, tRoom + .3, tSq + .8)), C = mwCam(t, {amp: 1, z: 1 + .05 * sq}); s.core.run(t, C, {sp: 1 + .5 * ramp(t, tDeg, tFast), sq}); mwLay(s.bl, C, 1);
     const pos = {basil: [430, 640], momo: [850, 700], pip: [1250, 640]};
     Object.entries(s.B).forEach(([w, b], i) => { const [x, y] = pos[w]; b.run(t, 850 + (x - 850) * (1 - .2 * sq) + 14 * Math.sin(t * .9 + i * 2), y + 14 * Math.sin(t * 1.3 + i * 2) + 6 * Math.sin(t * 3.1 + i), {tilt: 5 * Math.sin(t * 1.1 + i), hot: 1 + .6 * ramp(t, tDeg, tFast), pose: w === "momo" && t > tSq - .4 ? "surprised" : "sit"}); });
@@ -225,9 +226,9 @@ S.mwCore = (() => { const s = scene("mwCore", "#ffb62e", "#f57c14"), st = xWhole
     tf(s.card, `translate(520 130) scale(${Math.max(0, pop(t, t0 + .2)).toFixed(3)})`); op(s.card, on(t, t0 + .2, tTh, .3));
     s.ins.run(t, 1130, 300, t0 + .9, tTh + .1); s.cut.run(t, 0); set(s.pr, "r", f1(16 + 14 * (.5 + .5 * Math.sin(t * 4)))); op(s.pr, .5 + .5 * Math.cos(t * 4));
     mwPopB(s.nuc, SHORT ? 640 : 480, 430, t, tNuc, tTh + .2, SHORT ? 1 : .9);
-    tf(s.th, `translate(${f1(250 + 4 * Math.sin(t * .9))} ${f1(360 + 6 * Math.sin(t * 1.3))}) rotate(${(1.2 * Math.sin(t * .8)).toFixed(2)}) scale(${(.92 * Math.max(0, pop(t, tTh))).toFixed(3)})`); op(s.th, t > tTh - .05 ? 1 : 0);
+    tf(s.th, `translate(${f1(150 + 4 * Math.sin(t * .9))} ${f1(330 + 6 * Math.sin(t * 1.3))}) rotate(${(1.2 * Math.sin(t * .8)).toFixed(2)}) scale(${(.78 * Math.max(0, pop(t, tTh))).toFixed(3)})`);   op(s.th, t > tTh - .05 ? 1 : 0);   // FIX 18 Dec 2026: clear of Basil's bubble
     s.th.set(Math.pow(10, lerp(1.3, 7.1761, ease(ramp(t, tTh + .4, tDeg + .5)))), t);
-    mwPopB(s.src, 330, SHORT ? 665 : 800, t, tDeg + .6, 1e9); mwPopB(s.fast, 880, 300, t, tFast - .3, tRoom + .2); mwPopB(s.lSq, 850, 420, t, tSq, 1e9); };
+    mwPopB(s.src, 330, SHORT ? 665 : 880, t, tDeg + .6, 1e9); mwPopB(s.fast, 880, 300, t, tFast - .3, tRoom + .2); mwPopB(s.lSq, 850, 420, t, tSq, 1e9); };
   return s; })();
 
 /* ======================================================================================================================
@@ -364,12 +365,15 @@ S.mwOut = (() => { const s = scene("mwOut", "#ffb62e", "#f57c14"), st = xWhole(s
     s.bump.forEach((w, i) => xWordRun(w, [520, 930, 700][i], [150, 180, 690][i], t, tB[i], .8, [-8, 6, -4][i])); mwPopB(s.maze, 760, 118, t, tMz, tCal);
     s.row.run(t, {}); s.lens.run(t);
     // the calendar
-    const L = v => Math.log10(v), yl = t < tK ? lerp(0, 3, ramp(t, tCal + .3, tK)) : t < tT ? lerp(3, 4, clamp((t - tK) / (tT - tK))) : t < tH ? lerp(4, 5, clamp((t - tT) / (tH - tT))) : lerp(5, L(170000), ease(ramp(t, tH + .5, Math.max(tH + 1, t1 - .6)))), yrs = Math.pow(10, yl);
+    // FIX 18 Dec 2026 (checker): the calendar holds each number while Pip says it (1,000 on "A thousand years", 10,000 on "Ten
+    // thousand", 100,000 on "A hundred thousand"), and turns on to NASA's 170,000 only on "Getting out takes ages"; pages flip only while it climbs
+    const L = v => Math.log10(v), Y = u => u < tK ? lerp(0, 3, ease(ramp(u, tCal + .3, tK))) : u < tT ? lerp(3, 4, ease(ramp(u, tT - .45, tT - .05))) : u < tH ? lerp(4, 5, ease(ramp(u, tH - .45, tH - .05))) : lerp(5, L(170000), ease(ramp(u, tAg - .3, Math.max(tAg + .5, t1 - .6))));
+    const yl = Y(t), moving = Math.abs(Y(t + .04) - yl) > 1e-4 || Math.abs(yl - Y(t - .04)) > 1e-4, yrs = Math.pow(10, yl);
     const snap = v => v >= 169000 ? 170000 : v < 10 ? Math.round(v) : +v.toPrecision(v < 1000 ? 1 : 2);
     s.cal.set(snap(yrs).toLocaleString("en-US")); set(s.cal.t, "font-size", 56); tf(s.cal, `translate(${f1(1300 + 4 * Math.sin(t))} ${f1(610 + 6 * Math.sin(t * 1.3))}) rotate(${(1.5 * Math.sin(t * .8)).toFixed(2)}) scale(${(.72 * Math.max(0, pop(t, tCal))).toFixed(3)})`); op(s.cal, t > tCal - .05 ? 1 : 0);
-    const fu = (t * (2 + 6 * ramp(t, tCal, tK))) % 1; tf(s.flip, `translate(0 -86) scale(1 ${(1 - fu).toFixed(3)}) translate(0 86)`); op(s.flip, t > tCal + .3 ? .9 * (1 - fu) : 0);
+    const fu = (t * (2 + 6 * ramp(t, tCal, tK))) % 1; tf(s.flip, `translate(0 -86) scale(1 ${(1 - fu).toFixed(3)}) translate(0 86)`); op(s.flip, t > tCal + .3 && moving ? .9 * (1 - fu) : 0);
     const lk = ramp(t, tCal - .2, tCal + .2); tf(s.lapse, `translate(1300 420) scale(${(lk * (1 + .04 * Math.sin(t * 6))).toFixed(3)})`); op(s.lapse, lk);
-    const pr = clamp(yrs / 170000); tf(s.bar, `translate(760 ${f1(800 + 3 * Math.sin(t * 1.2))}) scale(${Math.max(0, pop(t, tCal + .2)).toFixed(3)})`); op(s.bar, t > tCal + .15 ? 1 : 0); set(s.fill, "width", f1(10 + 642 * pr)); tf(s.dot, `translate(${f1(-320 + 642 * pr)} 0) scale(${(1 + .15 * Math.sin(t * 8)).toFixed(3)})`);
+    const pr = clamp(yrs / 170000); tf(s.bar, `translate(1290 ${f1(842 + 3 * Math.sin(t * 1.2))}) scale(${(.75 * Math.max(0, pop(t, tCal + .2))).toFixed(3)})`);   /* FIX 18 Dec 2026: off Basil's face */ op(s.bar, t > tCal + .15 ? 1 : 0); set(s.fill, "width", f1(10 + 642 * pr)); tf(s.dot, `translate(${f1(-320 + 642 * pr)} 0) scale(${(1 + .15 * Math.sin(t * 8)).toFixed(3)})`);
     mwPopB(s.nasa, 760, 130, t, tAg - .3, 1e9); };
   return s; })();
 
@@ -444,11 +448,11 @@ S.mwSpace = (() => { const s = scene("mwSpace", "#0b0b2b", "#03010f"), st = xWho
   return s; })();
 
 /* ======================================================================================================================
-   mwEarth (j7 silent, j7a-j7d): the globe turns to Singapore and we drop through the clouds onto the map (Heart asks what our light does
-   here). Then three answers, one per buddy: it warms the land and the sea (Momo), a leaf catches it to make food (Basil), a solar panel
-   turns it into electricity (Pip). A row of three chips fills as they speak. */
+   mwEarth (j7 silent, j7a, j7b): the globe turns to Singapore and we drop through the clouds onto the map (Heart asks what our light does
+   here). Momo, standing on the sand, answers: it warms the land and the sea. (18 Dec 2026: the leaf and the solar panel answers, j7c and
+   j7d, were cut, as they are said in the Textbook links; their drawing stays but never shows.) */
 S.mwEarth = (() => { const s = scene("mwEarth", "#03001c", "#10002b"), st = xWhole(s), D = mwDefs();
-  s.A = sG(st); s.camA = sG(s.A); xBg(s.camA, D.space); s.stars = suStars(s.camA, 100, 14); s.gl = g19Globe(s.camA, 300); tf(s.gl, "translate(810 480)"); s.gl.view(103.8, 1.35);
+  s.A = sG(st); xBg(s.A, D.space); s.camA = sG(s.A);   /* 18 Dec 2026: the sky is full-frame, outside the zoom, so its edge never shows */ s.stars = suStars(s.camA, 100, 14); s.gl = g19Globe(s.camA, 300); tf(s.gl, "translate(810 480)"); s.gl.view(103.8, 1.35);
   s.pinA = s.gl.pin(103.8, 1.35, "#e63946", "Singapore", {fs: 40}); s.ltA = suLight(st, 30);
   s.M = sG(st); s.camM = sG(s.M); g19Map(s.camM, GEO25.SG, {land: "#95d5b2"}); s.pinM = g19Pin(s.camM, "#e63946", .45); s.pr = el("circle", {r: 10, fill: "none", stroke: "#e63946", "stroke-width": 3}, s.camM); s.clouds = [0, 1, 2, 3, 4, 5].map(i => { const g = sG(s.M); el("ellipse", {rx: 360, ry: 120, fill: "#fff", opacity: .9}, g); return g; }); s.ltM = suLight(s.M, 30);
   s.L = sG(st); eBg(s.L, "#8ecae6", "#e0fbfc"); s.sunL = sSkySun(s.L, 70); tf(s.sunL, "translate(1250 40)"); s.sea = el("rect", {x: -700, y: 560, width: 3300, height: 600, fill: "#219ebc"}, s.L);
@@ -466,7 +470,7 @@ S.mwEarth = (() => { const s = scene("mwEarth", "#03001c", "#10002b"), st = xWho
   s.run = t => { const t0 = SC.mwEarth.t0, tM = Math.min(mT0("j7a") - .1, t0 + 1.5), tL = mT0("j7b") - .25, tF = mT0("j7c") - .25, tP = mT0("j7d") - .25, tW = mA("j7b", "warms", .25), tFd = mA("j7c", "food", .85), tEl = mA("j7d", "electricity", .85);
     xVis(s.A, t < tM); xVis(s.M, xIn(t, tM, tL)); xVis(s.L, xIn(t, tL, tF)); xVis(s.F, xIn(t, tF, tP)); xVis(s.P, t >= tP);
     const ka = ease(ramp(t, t0 - .2, tM)); s.stars.go(t, t * 8); s.gl.view(lerp(70, 103.8, ka), 1.35); tf(s.camA, `translate(810 480) scale(${lerp(.35, 2.6, ka).toFixed(3)}) translate(-810 -480)`); s.gl.pinRun(s.pinA, t, t0 + .5); s.ltA.run(t, 810, lerp(60, 470, ka), 1); op(s.ltA, t < tM ? 1 : 0);
-    const km = ease(ramp(t, tM, tM + 2.2)), [hx, hy] = GEO25.SG.home, zz = lerp(.6, 2.2, km) * (1 + .03 * Math.sin(t * .8)); tf(s.camM, `translate(810 480) scale(${zz.toFixed(3)}) translate(${f1(-lerp(810, hx, km))} ${f1(-lerp(480, hy, km))})`); g19PinRun(s.pinM, hx, hy, t, tM + .4, .45);
+    const km = ease(ramp(t, tM, tM + 2.2)), [hx, hy] = GEO25.SG.home, zz = lerp(.85, 2.2, km) * (1 + .03 * Math.sin(t * .8));   /* from .85: the map's edges stay off the frame */ tf(s.camM, `translate(810 480) scale(${zz.toFixed(3)}) translate(${f1(-lerp(810, hx, km))} ${f1(-lerp(480, hy, km))})`); g19PinRun(s.pinM, hx, hy, t, tM + .4, .45);
     const pu = (t * .9) % 1; tf(s.pr, `translate(${hx} ${hy})`); set(s.pr, "r", f1(8 + 40 * pu)); op(s.pr, t > tM + .6 ? 1 - pu : 0); s.ltM.run(t, 810 + 10 * Math.sin(t * 2), lerp(-80, 440, ease(ramp(t, tM, tM + 2.4))) + 8 * Math.sin(t * 3), 1 - .5 * ramp(t, tM + 2, tM + 2.6));
     s.clouds.forEach((c, i) => { const z = clamp(km * 1.3 - i * .1); tf(c, `translate(${f1(810 + (i % 2 ? 1 : -1) * (200 + 900 * z) + i * 40 + 30 * Math.sin(t * .5 + i))} ${200 + i * 140}) scale(${(1 + 2 * z).toFixed(3)})`); op(c, .9 * (1 - z)); });
     showCard(s.sgCard, t, tM, tL + .2, 140);
@@ -474,7 +478,7 @@ S.mwEarth = (() => { const s = scene("mwEarth", "#03001c", "#10002b"), st = xWho
     const kL = ramp(t, tL, tL + 1.2); s.ltL.run(t, lerp(1180, 420, kL), lerp(100, 600, kL), 1); op(s.ltL, kL < 1 ? 1 : 0); tf(s.wL, "translate(300 720)"); tf(s.wL2, "translate(1150 760)"); const wk = ramp(t, tW, tW + .6) * (.8 + .2 * Math.sin(t * 3)); op(s.wL, wk); op(s.wL2, wk);
     s.rayL.forEach((r, i) => { set(r, "stroke-dashoffset", f1(-t * 90)); op(r, .7 * ramp(t, tL + .2 + i * .1, tL + .6 + i * .1)); });
     s.wv.forEach((w, i) => tf(w, `translate(${f1(-100 + i * 170 + 40 * Math.sin(t * .8 + i))} ${f1(640 + (i % 3) * 70 + 6 * Math.sin(t * 1.5 + i))})`));
-    s.hL.forEach((h, i) => { const u = ((t - tL) * .7 + i * .17) % 1; tf(h, `translate(${-80 + i * 160} ${f1((i % 2 ? 760 : 700) - 50 * u)})`); op(h, t > tW ? .8 * Math.sin(Math.PI * u) : 0); }); mwPopB(s.warm, 760, 400, t, tW + .2, 1e9);
+    s.hL.forEach((h, i) => { const u = ((t - tL) * .7 + i * .17) % 1; tf(h, `translate(${-80 + i * 160} ${f1((i % 2 ? 760 : 700) - 50 * u)})`); op(h, t > tW && (i < 1 || i > 2) ? .8 * Math.sin(Math.PI * u) : 0); }); mwPopB(s.warm, 760, 400, t, tW + .2, 1e9);
     // leaf
     const kF = ramp(t, tF, tF + .8); tf(s.leaf, `translate(800 520) scale(${(1 + .06 * kF).toFixed(3)}) rotate(${f1(-8 + 3 * Math.sin(t * 1.4))} -440 260)`); set(s.rayF, "stroke-dashoffset", f1(-t * 80)); op(s.rayF, ramp(t, tF + .3, tF + .7)); s.ltF.run(t, lerp(1400, 820, kF), lerp(-60, 400, kF), 1); op(s.ltF, kF < 1 ? 1 : 0);
     tf(s.lGl, "translate(0 -60)"); op(s.lGl, kF * (.5 + .3 * Math.sin(t * 4))); mwPopB(s.food, 1230, 560, t, tFd, 1e9);
@@ -484,6 +488,7 @@ S.mwEarth = (() => { const s = scene("mwEarth", "#03001c", "#10002b"), st = xWho
     const kP = ramp(t, tP, tP + .7); s.ltP.run(t, lerp(420, 900, kP), lerp(80, 160, kP), 1); op(s.ltP, kP < 1 ? 1 : 0); set(s.rayP, "stroke-dashoffset", f1(-t * 80)); op(s.rayP, ramp(t, tP + .3, tP + .7)); set(s.cab, "stroke-dashoffset", 600 * (1 - ramp(t, tEl - .5, tEl + .2)));
     { const u = ((t - tEl) * .9) % 1, L = u * 600, x = L < 180 ? 1080 : L < 320 ? 1080 - (L - 180) : 940, y = L < 180 ? 120 + L : L < 320 ? 300 : 300 + (L - 320); tf(s.spk, `translate(${f1(x)} ${f1(y)})`); op(s.spk, t > tEl + .2 ? 1 : 0); }
     s.blk.lit(ramp(t, tEl + .2, tEl + .9)); mwPopB(s.elec, 1330, 500, t, tEl, 1e9);
-    const rk = [tW, mA("j7c", "leaf", .15), mA("j7d", "solar", .3)]; s.row.forEach((g, i) => { popAt(g, 330 + i * 400, 110, t, Math.max(tL, rk[i] - .1)); set(g.firstChild, "fill", t > rk[i] && (i === 2 || t < rk[i + 1]) ? "#ffe066" : "#fff"); op(g, t >= tL ? 1 : 0); });
-    const W = ["momo", "basil", "pip"], tt = [tL, tF, tP, 1e9]; s.bd.forEach((b, i) => { const v = t >= tt[i] && t < tt[i + 1]; op(b, v ? 1 : 0); if (v) xShow(b, [1480, 180, 200][i], 900, 300 * Math.max(.01, pop(t, tt[i] + .1)), "sit", t, {flip: i === 0}); }); };
+    // 18 Dec 2026: the leaf and the solar panel are said once now (Textbook links), so the row of three chips is gone, and Momo stands on the sand, not on the sea.
+    const rk = [tW, mA("j7c", "leaf", .15), mA("j7d", "solar", .3)], row = tF < 1e8; s.row.forEach((g, i) => { popAt(g, 330 + i * 400, 110, t, Math.max(tL, rk[i] - .1)); set(g.firstChild, "fill", t > rk[i] && (i === 2 || t < rk[i + 1]) ? "#ffe066" : "#fff"); op(g, row && t >= tL ? 1 : 0); });
+    const W = ["momo", "basil", "pip"], tt = [tL, tF, tP, 1e9]; s.bd.forEach((b, i) => { const v = t >= tt[i] && t < tt[i + 1]; op(b, v ? 1 : 0); if (v) xShow(b, [150, 180, 200][i], 900, 300 * Math.max(.01, pop(t, tt[i] + .1)), "sit", t, {flip: false}); }); };
   return s; })();
