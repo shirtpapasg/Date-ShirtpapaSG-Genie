@@ -1,139 +1,143 @@
 1
-00:00:00,540 --> 00:00:02,848
-Can you recycle nuclear fuel?
+00:00:00,540 --> 00:00:02,030
+Why is used nuclear fuel
 
 2
-00:00:02,848 --> 00:00:04,698
-France has recycled used fuel
+00:00:02,030 --> 00:00:03,750
+kept under water?
 
 3
-00:00:04,698 --> 00:00:06,208
-into new fuel for more
+00:00:05,703 --> 00:00:07,723
+This is used nuclear fuel,
 
 4
-00:00:06,208 --> 00:00:07,751
-than 50 years.
+00:00:07,723 --> 00:00:08,473
+at the bottom of a
 
 5
-00:00:07,751 --> 00:00:09,661
-In April 2026,
+00:00:08,473 --> 00:00:09,913
+deep pool.
 
 6
-00:00:09,661 --> 00:00:11,821
-India's new reactor at Kalpakkam,
+00:00:10,093 --> 00:00:11,973
+Read the thermometer.
 
 7
-00:00:11,821 --> 00:00:13,161
-in Tamil Nadu,
+00:00:12,173 --> 00:00:13,434
+Is it cold?
 
 8
-00:00:13,161 --> 00:00:15,591
-started its first chain reaction.
+00:00:13,434 --> 00:00:14,794
+No, it's still hot!
 
 9
-00:00:15,591 --> 00:00:17,891
-Its fuel uses plutonium recovered
+00:00:14,794 --> 00:00:15,704
+So the water is here
 
 10
-00:00:17,891 --> 00:00:19,909
-from India's used fuel.
+00:00:15,704 --> 00:00:17,055
+to cool it down.
 
 11
-00:00:19,909 --> 00:00:21,469
-Recycling is hard,
+00:00:17,055 --> 00:00:18,605
+That blue glow is real:
 
 12
-00:00:21,469 --> 00:00:22,409
-and it has cost more
+00:00:18,605 --> 00:00:20,485
+Cherenkov light.
 
 13
-00:00:22,409 --> 00:00:24,349
-than using new uranium.
+00:00:20,645 --> 00:00:22,175
+Now listen to the meter,
 
 14
-00:00:24,349 --> 00:00:26,319
-It separates out plutonium,
+00:00:22,175 --> 00:00:22,815
+down here,
 
 15
-00:00:26,319 --> 00:00:28,309
-which must be guarded carefully,
+00:00:22,815 --> 00:00:24,555
+and up at the top.
 
 16
-00:00:28,309 --> 00:00:29,209
-because it could be used
+00:00:24,725 --> 00:00:26,089
+What do you notice?
 
 17
-00:00:29,209 --> 00:00:30,669
-to make weapons.
+00:00:26,089 --> 00:00:27,159
+Down here it clicks like
 
 18
-00:00:30,669 --> 00:00:31,729
-And some waste is still
+00:00:27,159 --> 00:00:28,109
+mad.
 
 19
-00:00:31,729 --> 00:00:32,389
-left,
+00:00:28,109 --> 00:00:28,839
+Up at the top,
 
 20
-00:00:32,389 --> 00:00:33,719
-to be stored safely for
+00:00:28,839 --> 00:00:30,459
+it's almost quiet!
 
 21
-00:00:33,719 --> 00:00:35,348
-a very long time.
+00:00:30,459 --> 00:00:32,293
+The water blocks something.
 
 22
-00:00:35,348 --> 00:00:37,238
-People still disagree!
+00:00:32,293 --> 00:00:34,433
+It's called radiation.
 
 23
-00:00:37,238 --> 00:00:38,788
-Some say: so much energy
+00:00:34,603 --> 00:00:36,293
+Read the sign.
 
 24
-00:00:38,788 --> 00:00:39,858
-is still inside,
+00:00:36,483 --> 00:00:37,873
+Why must workers stay up
 
 25
-00:00:39,858 --> 00:00:41,088
-let's use it.
+00:00:37,873 --> 00:00:38,606
+there?
 
 26
-00:00:41,088 --> 00:00:42,468
-Others say: it costs a
+00:00:38,606 --> 00:00:40,176
+It can harm living things,
 
 27
-00:00:42,468 --> 00:00:43,028
-lot,
+00:00:40,176 --> 00:00:41,326
+and nobody can see or
 
 28
-00:00:43,028 --> 00:00:45,218
-and plutonium must be guarded.
+00:00:41,326 --> 00:00:42,176
+feel it.
 
 29
-00:00:45,218 --> 00:00:46,654
-What do you think?
+00:00:42,176 --> 00:00:43,206
+So the water keeps them
 
 30
-00:00:46,654 --> 00:00:47,904
-Watch the full episode on
+00:00:43,206 --> 00:00:44,330
+safe!
 
 31
-00:00:47,904 --> 00:00:48,624
-TheOneApp,
+00:00:44,330 --> 00:00:45,580
+Watch the full episode on
 
 32
-00:00:48,624 --> 00:00:50,054
-Explored.
+00:00:45,580 --> 00:00:46,300
+TheOneApp,
 
 33
-00:00:50,364 --> 00:00:52,114
-Now you know!
+00:00:46,300 --> 00:00:47,730
+Explored.
 
 34
-00:00:52,164 --> 00:00:52,804
-Grown-ups,
+00:00:48,041 --> 00:00:49,691
+Now you know!
 
 35
-00:00:52,804 --> 00:00:54,784
+00:00:49,741 --> 00:00:50,381
+Grown-ups,
+
+36
+00:00:50,381 --> 00:00:52,361
 click like and subscribe!

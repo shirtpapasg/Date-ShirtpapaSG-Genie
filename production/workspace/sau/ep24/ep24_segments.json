@@ -1,32 +1,27 @@
 {
  "episode": "SAU EP24",
- "title": "Nuclear waste still has most of its energy?! Can we use it again?",
- "tag": "🌏 TheOneApp, Explored · EP 24 · Used nuclear fuel",
+ "title": "Is nuclear waste really waste? Used fuel still holds most of its energy",
+ "tag": "🌏 TheOneApp, Explored · EP 24 · Nuclear waste",
  "intro": {
   "goals": [
    [
-    "⚡",
-    "Become a piece of nuclear fuel",
-    "become"
+    "⚛️",
+    "Shrink into a nuclear power station",
+    "shrink"
    ],
    [
-    "🔋",
-    "What's still inside?",
-    "inside"
-   ],
-   [
-    "🌏",
-    "Singapore, India and the USA",
-    "singapore"
+    "🔍",
+    "Test Momo's idea",
+    "idea"
    ]
   ]
  },
  "next": [
   "NEXT TIME",
-  "More science from",
-  "your world! 🌏"
+  "Why is Christmas hot here,",
+  "and snowy in New York? 🎄"
  ],
- "endChip": "🌏 TheOneApp, Explored · a new episode every week",
+ "endChip": "🌏 TheOneApp, Explored · a new episode every day",
  "close": {
   "rows": [
    [
@@ -54,28 +49,28 @@
  },
  "kws": [
   [
-   "answer",
-   "radiation",
-   "RADIATION",
-   "#7b2cbf"
-  ],
-  [
-   "j3",
+   "j2a",
    "neutron",
    "NEUTRON",
    "#3a86ff"
   ],
   [
-   "j5",
-   "chain",
-   "CHAIN REACTION",
+   "j2d",
+   "fission",
+   "FISSION",
    "#e85d04"
   ],
   [
-   "j14",
-   "recycle",
-   "RECYCLE",
-   "#2d6a4f"
+   "j3a",
+   "chain",
+   "CHAIN REACTION",
+   "#d00000"
+  ],
+  [
+   "j5e",
+   "radiation",
+   "RADIATION",
+   "#7b2cbf"
   ],
   [
    "in1",
@@ -84,7 +79,7 @@
    "#6c757d"
   ],
   [
-   "tb",
+   "tbP",
    "nuclear",
    "NUCLEAR ENERGY",
    "#f4a261"
@@ -93,13 +88,13 @@
  "beds": [
   [
    "pad_wonder",
-   "us1",
+   "fr1",
    "pip2",
    -16
   ],
   [
    "pad_wonder",
-   "tb",
+   "close",
    "close",
    -14
   ]
@@ -135,7 +130,7 @@
   {
    "id": "hook",
    "scene": "coldOpen",
-   "text": "When a battery runs out, we recycle what it's made of. But used fuel from a nuclear power station is different. People call it nuclear waste, yet most of its energy is still inside! So can we use it again?",
+   "text": "When a battery runs out, we recycle what it's made of. But used fuel from a nuclear power station is different. People call it nuclear waste. So is it really waste? And could we use it again?",
    "sfx": [
     [
      "ep03_clank@-6",
@@ -148,10 +143,6 @@
     [
      "reveal",
      "waste"
-    ],
-    [
-     "power_up@-6",
-     "energy"
     ],
     [
      "ping",
@@ -172,40 +163,69 @@
    ]
   },
   {
-   "id": "answer",
-   "scene": "answer",
-   "text": "Not really, Basil! Used fuel is solid: the same metal rods that went into the reactor. And last time's question: why do we call it waste? Leftover bits build up inside it, so the reactor can't use it well any more. And it gives out strong radiation, so it is stored very carefully.",
+   "id": "last",
+   "scene": "lastQ",
+   "text": "First, last time's question! Used fuel still has lots of energy left inside. So why do we call it waste? What do you think?",
    "sfx": [
     [
-     "ep03_stamp@-4",
-     "really"
-    ],
-    [
-     "ep03_clank",
-     "solid"
-    ],
-    [
-     "ding",
+     "sparkle",
      "question"
     ],
     [
-     "pop",
-     "leftover"
+     "power_up@-10",
+     "energy"
     ],
     [
      "pop",
-     "build"
+     "waste"
+    ]
+   ]
+  },
+  {
+   "id": "basilA",
+   "scene": "lastQ",
+   "who": "basil",
+   "text": "Easy! Because it's all used up. Empty, like a dead battery!",
+   "sfx": [
+    [
+     "ep03_clank@-8",
+     "battery"
+    ]
+   ]
+  },
+  {
+   "id": "pipA",
+   "scene": "lastQ",
+   "who": "pip",
+   "text": "But the question says lots of energy is still inside. So it can't be empty!",
+   "sfx": [
+    [
+     "ep03_stamp@-6",
+     "can't"
+    ]
+   ]
+  },
+  {
+   "id": "momoA",
+   "scene": "lastQ",
+   "who": "momo",
+   "text": "Then maybe something gets in the way, so the reactor can't use it. And things we can't use, we call waste!",
+   "hold": 0.3,
+   "sfx": [
+    [
+     "chime@-6",
+     "way"
     ],
     [
-     "thud@-8",
-     "stored"
+     "pop",
+     "waste"
     ]
    ]
   },
   {
    "id": "welcome",
    "scene": "welcome",
-   "text": "Welcome to TheOneApp, Explored! Today, you'll become a piece of nuclear fuel, find out what's still inside you, and see what Singapore, India and the USA do with used fuel. Let's go!"
+   "text": "Welcome to TheOneApp, Explored! Today, let's shrink down into a nuclear power station, and test Momo's idea. Let's go!"
   },
   {
    "id": "ready",
@@ -241,321 +261,212 @@
    ]
   },
   {
-   "id": "j1",
-   "scene": "povRod",
+   "id": "j1a",
+   "scene": "mwRod",
    "soft": true,
-   "text": "You're one tiny fuel pellet, about the size of a pencil eraser. You're made of uranium, stacked with lots of other pellets inside a long metal rod.",
-   "sfx": [
-    [
-     "hum@-12",
-     0.0
-    ],
-    [
-     "pop",
-     "pellet"
-    ],
-    [
-     "pop",
-     "eraser"
-    ],
-    [
-     "sparkle@-6",
-     "uranium"
-    ],
-    [
-     "ep03_clink",
-     "stacked"
-    ],
-    [
-     "pass_by",
-     "rod"
-    ]
-   ]
+   "text": "We've shrunk! We're inside a nuclear power station, right beside the fuel. Basil, is it glowing green goo?"
+  },
+  {
+   "id": "j1b",
+   "scene": "mwRod",
+   "who": "basil",
+   "text": "No! It's solid. Little dark grey pellets, no bigger than a pencil eraser!"
+  },
+  {
+   "id": "j1c",
+   "scene": "mwRod",
+   "who": "momo",
+   "text": "And they're stacked inside long metal rods. Hundreds and hundreds of them!"
+  },
+  {
+   "id": "j1d",
+   "scene": "mwRod",
+   "soft": true,
+   "text": "Each pellet is made of uranium. Shall we look at its atoms?",
+   "hold": 0.2
   },
   {
    "id": "j2",
-   "scene": "povAtom",
-   "silent": 2.0,
-   "sfx": [
-    [
-     "space_warp@-6",
-     0.0
-    ],
-    [
-     "neutron_zip",
-     0.9
-    ]
-   ]
+   "scene": "mwAtom",
+   "silent": 2.2
+  },
+  {
+   "id": "j2a",
+   "scene": "mwAtom",
+   "soft": true,
+   "text": "These are uranium atoms, in a model. Watch that tiny neutron. What happens when it hits?"
+  },
+  {
+   "id": "j2b",
+   "scene": "mwAtom",
+   "who": "pip",
+   "text": "The atom wobbles, and splits in two! And it's getting warmer in here."
+  },
+  {
+   "id": "j2c",
+   "scene": "mwAtom",
+   "who": "momo",
+   "text": "Look! More neutrons flew out. Now they're splitting other atoms too!"
+  },
+  {
+   "id": "j2d",
+   "scene": "mwAtom",
+   "soft": true,
+   "text": "Splitting an atom is called fission. Now watch them go, one after another. What does that remind you of?"
+  },
+  {
+   "id": "j2e",
+   "scene": "mwAtom",
+   "who": "basil",
+   "text": "Dominoes! Each one knocks over the next. It's a chain!"
   },
   {
    "id": "j3",
-   "scene": "povAtom",
+   "scene": "mwPlant",
+   "silent": 1.8
+  },
+  {
+   "id": "j3a",
+   "scene": "mwPlant",
    "soft": true,
-   "text": "Here's an extra idea: everything is made of atoms, far too small to see. A tiny bit called a neutron hits one of your uranium atoms. It splits!",
-   "sfx": [
-    [
-     "sparkle",
-     "atoms"
-    ],
-    [
-     "neutron_zip",
-     "neutron"
-    ],
-    [
-     "ep03_clink",
-     "hits"
-    ],
-    [
-     "jiggle@-4",
-     "uranium"
-    ],
-    [
-     "split_boom@-6",
-     "splits"
-    ]
-   ]
+   "text": "A chain reaction! Pip, you felt it getting warmer. So where does all that heat go?"
+  },
+  {
+   "id": "j3b",
+   "scene": "mwPlant",
+   "who": "momo",
+   "text": "Into the water! It's so hot that the water boils into steam."
+  },
+  {
+   "id": "j3c",
+   "scene": "mwPlant",
+   "who": "basil",
+   "text": "And the steam pushes the turbine round and round, like wind on a pinwheel!"
+  },
+  {
+   "id": "j3d",
+   "scene": "mwPlant",
+   "who": "pip",
+   "text": "The turbine spins a generator, and that makes electricity for homes. So that's what the heat is for!",
+   "hold": 0.3
   },
   {
    "id": "j4",
-   "scene": "povSplit",
-   "silent": 2.0,
-   "sfx": [
-    [
-     "neutron_zip@-4",
-     0.15
-    ],
-    [
-     "neutron_zip@-4",
-     0.45
-    ],
-    [
-     "sun_whoosh@-6",
-     0.7
-    ]
-   ]
+   "scene": "mwUsed",
+   "silent": 2.4
+  },
+  {
+   "id": "j4a",
+   "scene": "mwUsed",
+   "soft": true,
+   "text": "Five years later, our pellet is taken out. Here it is, drawn as one hundred squares. How many have turned into leftover bits?"
+  },
+  {
+   "id": "j4b",
+   "scene": "mwUsed",
+   "who": "pip",
+   "text": "One, two, three, four. Only about four in a hundred!"
+  },
+  {
+   "id": "j4c",
+   "scene": "mwUsed",
+   "who": "momo",
+   "text": "So nearly all the fuel is still here! And the meter says more than ninety percent of its energy is left!",
+   "hold": 0.4
+  },
+  {
+   "id": "j4d",
+   "scene": "mwUsed",
+   "soft": true,
+   "text": "Then why can't the reactor keep using it? Watch that neutron. Where does it go?"
+  },
+  {
+   "id": "j4e",
+   "scene": "mwUsed",
+   "who": "basil",
+   "text": "Into a leftover bit. Gulp! It got swallowed, and nothing split."
+  },
+  {
+   "id": "j4f",
+   "scene": "mwUsed",
+   "who": "pip",
+   "text": "So the leftover bits get in the way, like ash in a campfire. The chain can't keep going. Momo was right!",
+   "hold": 0.3
   },
   {
    "id": "j5",
-   "scene": "povSplit",
+   "scene": "mwPool",
+   "silent": 2.6
+  },
+  {
+   "id": "j5a",
+   "scene": "mwPool",
    "soft": true,
-   "text": "As it splits, a tiny bit of its mass turns into a lot of heat. More neutrons fly out and split more atoms: a chain reaction, kept steady and under control.",
-   "hold": 0.4,
-   "sfx": [
-    [
-     "sun_whoosh@-6",
-     "heat"
-    ],
-    [
-     "neutron_zip@-6",
-     "fly"
-    ],
-    [
-     "split_boom@-10",
-     "split"
-    ],
-    [
-     "ep09_tick",
-     "chain"
-    ],
-    [
-     "ep09_tick",
-     "steady"
-    ],
-    [
-     "click",
-     "control"
-    ]
-   ]
+   "text": "Now we're used fuel, at the bottom of a deep pool. Read the thermometer. Are we cold?"
+  },
+  {
+   "id": "j5b",
+   "scene": "mwPool",
+   "who": "basil",
+   "text": "No, we're still hot! Look, heat is still coming off us. So the water is here to cool us down."
+  },
+  {
+   "id": "j5c",
+   "scene": "mwPool",
+   "soft": true,
+   "text": "That blue glow is real: it's called Cherenkov light. Now listen to the meter, down here, and up at the top. What do you notice?"
+  },
+  {
+   "id": "j5d",
+   "scene": "mwPool",
+   "who": "pip",
+   "text": "Down here it clicks like mad. Up at the top, it's almost quiet! Something is coming off us, and the water blocks it."
+  },
+  {
+   "id": "j5e",
+   "scene": "mwPool",
+   "soft": true,
+   "text": "It's called radiation. Now read the sign. Why must the workers stay up there?"
+  },
+  {
+   "id": "j5f",
+   "scene": "mwPool",
+   "who": "momo",
+   "text": "Radiation can harm living things, and nobody can see it or feel it. So six metres of water keeps the workers safe!",
+   "hold": 0.3
   },
   {
    "id": "j6",
-   "scene": "povPlant",
-   "silent": 2.0,
-   "sfx": [
-    [
-     "bubble",
-     0.1
-    ],
-    [
-     "hiss@-6",
-     0.5
-    ],
-    [
-     "turbine_spool@-4",
-     0.9
-    ]
-   ]
+   "scene": "mwCask",
+   "silent": 2.8
   },
   {
-   "id": "j7",
-   "scene": "povPlant",
+   "id": "j6a",
+   "scene": "mwCask",
    "soft": true,
-   "text": "Your heat turns water into steam. The steam spins a turbine, and a generator makes electricity for homes far away.",
-   "sfx": [
-    [
-     "bubble",
-     "water"
-    ],
-    [
-     "hiss@-4",
-     "steam"
-    ],
-    [
-     "turbine_spool@-6",
-     "spins"
-    ],
-    [
-     "generator_hum@-8",
-     "generator"
-    ],
-    [
-     "cable_zip",
-     "electricity"
-    ],
-    [
-     "lamp_click",
-     "homes"
-    ]
-   ]
+   "text": "A few years later, we've cooled enough to leave the pool, for a dry cask. What is it made of?"
   },
   {
-   "id": "j9",
-   "scene": "povUsed",
-   "soft": true,
-   "text": "After about five years, you're taken out. Now you're called used fuel. But here's the surprise: more than ninety percent of your energy is still inside you!",
-   "hold": 0.8,
-   "sfx": [
-    [
-     "ep03_slide",
-     "five"
-    ],
-    [
-     "whirr@-8",
-     "taken"
-    ],
-    [
-     "ding",
-     "used"
-    ],
-    [
-     "riser@-6",
-     "surprise"
-    ],
-    [
-     "tada",
-     "inside"
-    ]
-   ]
+   "id": "j6b",
+   "scene": "mwCask",
+   "who": "basil",
+   "text": "Thick steel, and thick concrete! They block the radiation, just like the water did."
   },
   {
-   "id": "j10",
-   "scene": "povPool",
-   "silent": 2.0,
-   "sfx": [
-    [
-     "whirr@-10",
-     0.0
-    ],
-    [
-     "splash",
-     0.7
-    ],
-    [
-     "underwater@-4",
-     1.0
-    ]
-   ]
+   "id": "j6c",
+   "scene": "mwCask",
+   "who": "pip",
+   "text": "And air flows up the sides to carry our heat away. Listen, the worker's meter is almost quiet!"
   },
   {
-   "id": "j11",
-   "scene": "povPool",
-   "soft": true,
-   "text": "You also give out radiation: invisible energy that can harm living things. So first, you cool down at the bottom of a deep pool. The water blocks it.",
-   "sfx": [
-    [
-     "underwater@-8",
-     0.0
-    ],
-    [
-     "bubble@-6",
-     "cool"
-    ],
-    [
-     "bubble@-6",
-     "pool"
-    ],
-    [
-     "thud@-10",
-     "blocks"
-    ]
-   ]
+   "id": "j6e",
+   "scene": "mwCask",
+   "who": "momo",
+   "text": "And most of our energy is still inside. Could someone use us again one day?",
+   "hold": 0.3
   },
   {
-   "id": "j12",
-   "scene": "povCask",
-   "silent": 1.8,
-   "sfx": [
-    [
-     "whirr@-6",
-     0.0
-    ],
-    [
-     "thud",
-     1.3
-    ]
-   ]
-  },
-  {
-   "id": "j13",
-   "scene": "povCask",
-   "soft": true,
-   "text": "Years later, you move into a giant cask of steel and concrete. Workers check it all the time.",
-   "sfx": [
-    [
-     "ep03_clank",
-     "cask"
-    ],
-    [
-     "thud@-6",
-     "concrete"
-    ],
-    [
-     "ep09_tick",
-     "check"
-    ],
-    [
-     "ep09_tick",
-     "time"
-    ]
-   ]
-  },
-  {
-   "id": "j14",
-   "scene": "povChoice",
-   "soft": true,
-   "text": "And then, a choice. Keep you stored safely for a very long time? Or recycle you into new fuel?",
-   "hold": 0.6,
-   "sfx": [
-    [
-     "stinger@-8",
-     "choice"
-    ],
-    [
-     "thud@-8",
-     "stored"
-    ],
-    [
-     "sparkle",
-     "recycle"
-    ],
-    [
-     "pop",
-     "new"
-    ]
-   ]
-  },
-  {
-   "id": "j15",
+   "id": "jG",
    "scene": "povPop",
    "silent": 1.6,
    "sfx": [
@@ -577,19 +488,15 @@
    "id": "pip1",
    "scene": "bin",
    "who": "pip",
-   "text": "So it's kept behind water, steel and concrete, and only trained workers go near it!",
+   "text": "So that's why people call it waste! The reactor can't use it any more, and it must be locked away safely.",
    "sfx": [
     [
-     "pop",
-     "water"
+     "ep03_stamp@-6",
+     "waste"
     ],
     [
-     "pop",
-     "steel"
-    ],
-    [
-     "pop",
-     "concrete"
+     "thud@-8",
+     "locked"
     ]
    ]
   },
@@ -597,53 +504,26 @@
    "id": "momo1",
    "scene": "bin",
    "who": "momo",
-   "text": "Recycle it? Then why don't we always do that?",
+   "text": "But most of its energy is still inside. Couldn't we recycle it?",
    "sfx": [
     [
      "ep03_clank@-10",
      0.2
-    ]
-   ]
-  },
-  {
-   "id": "us1",
-   "scene": "worldUS",
-   "text": "Some places do! In the nineteen sixties, a test reactor in Idaho, in the USA, ran on its own recycled fuel. But today, the USA doesn't recycle fuel from its power stations. It stores about ninety-five thousand tonnes.",
-   "sfx": [
-    [
-     "whoosh",
-     "places"
-    ],
-    [
-     "ping",
-     "idaho"
     ],
     [
      "sparkle",
-     "recycled"
-    ],
-    [
-     "whoosh",
-     "today"
-    ],
-    [
-     "thud@-6",
-     "stores"
-    ],
-    [
-     "ding",
-     "ninety-five"
+     "recycle"
     ]
    ]
   },
   {
    "id": "fr1",
    "scene": "worldFR",
-   "text": "France has recycled used fuel into new fuel for more than fifty years.",
+   "text": "Some places do! France has recycled used fuel into new fuel for more than fifty years.",
    "sfx": [
     [
      "whoosh",
-     "france"
+     "places"
     ],
     [
      "ping",
@@ -660,9 +540,28 @@
    ]
   },
   {
+   "id": "us1",
+   "scene": "worldUS",
+   "text": "The USA doesn't recycle fuel from its power stations today. It stores more than ninety thousand tonnes, mostly at the power stations themselves.",
+   "sfx": [
+    [
+     "whoosh",
+     "usa"
+    ],
+    [
+     "thud@-6",
+     "stores"
+    ],
+    [
+     "ding",
+     "ninety"
+    ]
+   ]
+  },
+  {
    "id": "in1",
    "scene": "worldIN",
-   "text": "India has little uranium, but lots of thorium, so it planned three stages, each using fuel from the one before. In April twenty twenty-six, its new reactor at Kalpakkam, in Tamil Nadu, started its first chain reaction. Its fuel uses plutonium recovered from India's used fuel.",
+   "text": "India has little uranium, but lots of thorium, so it planned three stages, each using fuel from the one before. In April twenty twenty-six, its new fast breeder reactor at Kalpakkam, in Tamil Nadu, started its first chain reaction. Its fuel uses plutonium recovered from India's used fuel.",
    "sfx": [
     [
      "whoosh",
@@ -721,24 +620,52 @@
   {
    "id": "con1",
    "scene": "problems",
-   "text": "Good question, Pip! Recycling is hard, and it has cost more than using new uranium. It separates out plutonium, which must be guarded carefully, because it could be used to make weapons. And some waste is still left, to be stored safely for a very long time.",
-   "hold": 0.6,
+   "text": "Good question, Pip! Here are three clues. What do you notice?",
+   "sfx": [
+    [
+     "pop",
+     "three"
+    ]
+   ]
+  },
+  {
+   "id": "conB",
+   "scene": "problems",
+   "who": "basil",
+   "text": "The recycled fuel has the taller stack of coins. It costs more than new uranium!",
    "sfx": [
     [
      "ep03_coin",
-     "cost"
+     "coins"
     ],
+    [
+     "ep03_coin",
+     "costs"
+    ]
+   ]
+  },
+  {
+   "id": "conP",
+   "scene": "problems",
+   "who": "pip",
+   "text": "This label says plutonium: it can make new fuel, but it could also be used to make weapons. So it must be guarded!",
+   "sfx": [
     [
      "ep03_clank@-6",
      "guarded"
-    ],
+    ]
+   ]
+  },
+  {
+   "id": "conM",
+   "scene": "problems",
+   "who": "momo",
+   "text": "And there's still a drum of leftover bits. So recycling doesn't make all the waste go away.",
+   "hold": 0.3,
+   "sfx": [
     [
      "thud@-8",
-     "waste"
-    ],
-    [
-     "ep03_stamp@-6",
-     "stored"
+     "drum"
     ]
    ]
   },
@@ -809,44 +736,72 @@
   {
    "id": "open",
    "scene": "scale",
-   "text": "People still disagree! Some say: so much energy is still inside, let's use it. Others say: it costs a lot, and plutonium must be guarded. What do you think?",
-   "hold": 0.6,
+   "text": "People still disagree! Basil, Pip, what would you say?",
    "sfx": [
     [
      "pop",
-     "some"
-    ],
+     "disagree"
+    ]
+   ]
+  },
+  {
+   "id": "openB",
+   "scene": "scale",
+   "who": "basil",
+   "text": "Use it! So much energy is still inside.",
+   "sfx": [
     [
      "ep03_clink",
-     "use"
-    ],
-    [
-     "pop",
-     "others"
-    ],
+     "energy"
+    ]
+   ]
+  },
+  {
+   "id": "openP",
+   "scene": "scale",
+   "who": "pip",
+   "text": "Store it! Recycling costs a lot, and plutonium must be guarded.",
+   "sfx": [
     [
      "ep03_clink",
-     "guarded"
-    ],
+     "costs"
+    ]
+   ]
+  },
+  {
+   "id": "openM",
+   "scene": "scale",
+   "who": "momo",
+   "text": "You both have good reasons. No wonder people are still deciding!",
+   "hold": 0.5,
+   "sfx": [
     [
      "sparkle",
-     "think"
+     "deciding"
     ]
    ]
   },
   {
    "id": "tb",
    "scene": "recap",
-   "text": "Textbook links! In Primary Six, you learn that energy can be converted from one form to another. In a nuclear power station, nuclear energy in the fuel becomes heat energy. The steam spins a turbine: kinetic energy. The generator makes electrical energy.",
-   "hold": 0.3,
+   "text": "Textbook links! In Primary Six, you learn that energy can be converted from one form to another. So what happens in a nuclear power station?",
    "sfx": [
     [
      "ding",
      "six"
-    ],
+    ]
+   ]
+  },
+  {
+   "id": "tbP",
+   "scene": "recap",
+   "who": "pip",
+   "text": "Nuclear energy in the fuel becomes heat energy. The spinning turbine has kinetic energy. And the generator makes electrical energy!",
+   "hold": 0.3,
+   "sfx": [
     [
      "pop",
-     "nuclear#2"
+     "nuclear"
     ],
     [
      "pop",
@@ -869,8 +824,7 @@
   {
    "id": "try",
    "scene": "try",
-   "text": "Try this! Line up some dominoes and push the first one. It knocks the next, and the next! That's like a chain reaction: one split atom sends out neutrons that split more atoms.",
-   "hold": 0.5,
+   "text": "Try this! Line up some dominoes and push the first one. What happens?",
    "sfx": [
     [
      "pop",
@@ -882,15 +836,32 @@
     ],
     [
      "ep09_tick",
+     "push+0.4"
+    ],
+    [
+     "ep09_tick",
+     "push+0.75"
+    ],
+    [
+     "ep09_tick",
+     "push+1.1"
+    ]
+   ]
+  },
+  {
+   "id": "tryB",
+   "scene": "try",
+   "who": "basil",
+   "text": "It knocks the next, and the next! Just like a chain reaction: one split atom sends out neutrons that split more atoms.",
+   "hold": 0.5,
+   "sfx": [
+    [
+     "ep09_tick",
      "knocks"
     ],
     [
      "ep09_tick",
      "next"
-    ],
-    [
-     "ep09_tick",
-     "next#2"
     ],
     [
      "ding",
@@ -905,7 +876,7 @@
   {
    "id": "think",
    "scene": "think",
-   "text": "Think about it! A nuclear power station gets energy by splitting atoms. The Sun gets its energy from atoms too, but in a different way. What happens to the atoms inside the Sun? Answer next time!",
+   "text": "Think about it! Christmas in Singapore is hot, but in New York it snows. Why? Answer next time!",
    "hold": 0.4,
    "sfx": [
     [
@@ -913,16 +884,16 @@
      0.2
     ],
     [
-     "pop",
-     "splitting"
+     "sun_whoosh@-8",
+     "hot"
     ],
     [
-     "sun_whoosh@-4",
-     "sun"
+     "wind@-10",
+     "snows"
     ],
     [
      "sparkle",
-     "happens"
+     "answer"
     ]
    ]
   },

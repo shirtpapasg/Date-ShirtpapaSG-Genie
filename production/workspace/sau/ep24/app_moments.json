@@ -1,72 +1,68 @@
 {
- "len": "6:00",
+ "len": "7:48",
  "moments": [
   {
    "at": "0:00",
    "what": "A battery recycling bin"
   },
   {
-   "at": "1:01",
-   "what": "Become a fuel pellet"
+   "at": "0:22",
+   "what": "Last time's question"
   },
   {
-   "at": "1:16",
-   "what": "A neutron splits an atom"
+   "at": "1:06",
+   "what": "Pellets and rods"
   },
   {
    "at": "1:31",
-   "what": "A steady chain reaction"
+   "what": "A neutron splits an atom"
   },
   {
-   "at": "1:45",
+   "at": "2:03",
    "what": "Heat, steam, turbine, generator"
   },
   {
-   "at": "1:56",
-   "what": "More than 90% of the energy left"
+   "at": "2:28",
+   "what": "Count the hundred squares"
   },
   {
-   "at": "2:08",
-   "what": "Cooling in a deep pool"
+   "at": "3:09",
+   "what": "The pool that glows blue"
   },
   {
-   "at": "2:23",
+   "at": "3:57",
    "what": "A steel-and-concrete cask"
   },
   {
-   "at": "2:32",
-   "what": "Store it, or recycle it?"
-  },
-  {
-   "at": "2:52",
-   "what": "The USA"
-  },
-  {
-   "at": "3:08",
+   "at": "4:37",
    "what": "France recycles"
   },
   {
-   "at": "3:13",
+   "at": "4:44",
+   "what": "The USA stores"
+  },
+  {
+   "at": "4:54",
    "what": "India's new reactor"
   },
   {
-   "at": "3:38",
-   "what": "Why recycling is hard"
+   "at": "5:19",
+   "what": "Three clues"
   },
   {
-   "at": "4:12",
+   "at": "5:58",
    "what": "Singapore is studying"
   },
   {
-   "at": "4:33",
-   "what": "People still disagree"
+   "at": "6:20",
+   "what": "Use it, or store it?"
   },
   {
-   "at": "4:48",
+   "at": "6:40",
    "what": "The textbook link"
   },
   {
-   "at": "5:06",
+   "at": "6:59",
    "what": "Try this with dominoes"
   }
  ]

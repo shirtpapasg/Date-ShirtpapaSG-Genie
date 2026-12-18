@@ -1,124 +1,73 @@
 {
  "episode": "SAU EP24 short2",
- "title": "Can you recycle nuclear fuel?",
+ "title": "Why is used fuel kept under water?",
  "tag": "🌏 TheOneApp, Explored",
  "outro": 1.6,
  "kws": [
   [
-   "in1s",
-   "plutonium",
-   "PLUTONIUM",
-   "#6c757d"
+   "j5e",
+   "radiation",
+   "RADIATION",
+   "#7b2cbf"
   ]
  ],
  "gaps": [
-  0.45,
-  0.6
+  0.4,
+  0.5
  ],
  "segments": [
   {
    "id": "q2",
    "scene": "qcard",
-   "text": "Can you recycle nuclear fuel?",
+   "text": "Why is used nuclear fuel kept under water?",
    "new": true
   },
   {
-   "id": "fr1",
-   "scene": "worldFR",
-   "text": "France has recycled used fuel into new fuel for more than fifty years.",
-   "sfx": [
-    [
-     "whoosh",
-     "france"
-    ],
-    [
-     "ping",
-     "france+0.4"
-    ],
-    [
-     "sparkle",
-     "new"
-    ],
-    [
-     "ding",
-     "fifty"
-    ]
-   ]
+   "id": "j5",
+   "scene": "mwPool",
+   "silent": 1.8
   },
   {
-   "id": "in1s",
-   "scene": "worldIN",
-   "text": "In April twenty twenty-six, India's new reactor at Kalpakkam, in Tamil Nadu, started its first chain reaction. Its fuel uses plutonium recovered from India's used fuel.",
-   "sfx": [
-    [
-     "whoosh",
-     "india's"
-    ],
-    [
-     "ping",
-     "kalpakkam"
-    ],
-    [
-     "power_up@-8",
-     "started"
-    ],
-    [
-     "sparkle",
-     "recovered"
-    ]
-   ],
+   "id": "j5a",
+   "scene": "mwPool",
+   "soft": true,
+   "text": "This is used nuclear fuel, at the bottom of a deep pool. Read the thermometer. Is it cold?",
    "new_cut": true
   },
   {
-   "id": "con1",
-   "scene": "problems",
-   "text": "Recycling is hard, and it has cost more than using new uranium. It separates out plutonium, which must be guarded carefully, because it could be used to make weapons. And some waste is still left, to be stored safely for a very long time.",
-   "sfx": [
-    [
-     "ep03_coin",
-     "cost"
-    ],
-    [
-     "ep03_clank@-6",
-     "guarded"
-    ],
-    [
-     "thud@-8",
-     "waste"
-    ],
-    [
-     "ep03_stamp@-6",
-     "stored"
-    ]
-   ],
+   "id": "j5b",
+   "scene": "mwPool",
+   "who": "basil",
+   "text": "No, it's still hot! So the water is here to cool it down.",
    "new_cut": true
   },
   {
-   "id": "open",
-   "scene": "scale",
-   "text": "People still disagree! Some say: so much energy is still inside, let's use it. Others say: it costs a lot, and plutonium must be guarded. What do you think?",
-   "sfx": [
-    [
-     "pop",
-     "some"
-    ],
-    [
-     "ep03_clink",
-     "use"
-    ],
-    [
-     "pop",
-     "others"
-    ],
-    [
-     "ep03_clink",
-     "guarded"
-    ],
-    [
-     "sparkle",
-     "think"
-    ]
-   ]
+   "id": "j5c",
+   "scene": "mwPool",
+   "soft": true,
+   "text": "That blue glow is real: Cherenkov light. Now listen to the meter, down here, and up at the top. What do you notice?",
+   "new_cut": true
+  },
+  {
+   "id": "j5d",
+   "scene": "mwPool",
+   "who": "pip",
+   "text": "Down here it clicks like mad. Up at the top, it's almost quiet! The water blocks something.",
+   "new_cut": true
+  },
+  {
+   "id": "j5e",
+   "scene": "mwPool",
+   "soft": true,
+   "text": "It's called radiation. Read the sign. Why must workers stay up there?",
+   "new_cut": true
+  },
+  {
+   "id": "j5f",
+   "scene": "mwPool",
+   "who": "momo",
+   "text": "It can harm living things, and nobody can see or feel it. So the water keeps them safe!",
+   "new_cut": true
   },
   {
    "id": "watch",

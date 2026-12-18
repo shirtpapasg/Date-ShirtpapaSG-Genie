@@ -80,5 +80,8 @@ for s in spec['segments']:
     if who != 'heart': MOUTH[s['id']] = {'who': who, 'm': mouth(x)}
     if s['id'] == 'nyk': MOUTH['nyk'] = {'who': 'all', 'm': mouth(x)}     # EP17-EP24: the buddies join in on "Now you know!"
     print(s['id'], who, round(len(x) / SR, 2), flush=True)
-if os.path.basename(out.rstrip('/')) == 'aud':     # the episode's lip-sync (the Shorts reuse the same line ids)
-    open(os.path.join(HERE, 'mouth24.js'), 'w').write('window.MOUTH = ' + json.dumps(MOUTH, separators=(',', ':')) + ';\n')
+# one lip-sync file for the episode and both Shorts, merged by line id (the episode's own lines win; ep24/build.sh starts it afresh)
+MF = os.path.join(HERE, 'mouth24.js'); OLD = {}
+if os.path.exists(MF): src = open(MF).read(); OLD = json.loads(src[src.index('=') + 1: src.rindex(';')])
+if os.path.basename(out.rstrip('/')) != 'aud': MOUTH = {k: v for k, v in MOUTH.items() if k not in OLD}
+OLD.update(MOUTH); open(MF, 'w').write('window.MOUTH = ' + json.dumps(OLD, separators=(',', ':')) + ';\n')
