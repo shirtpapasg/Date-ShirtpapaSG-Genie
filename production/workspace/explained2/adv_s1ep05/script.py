@@ -60,7 +60,7 @@ SEQ1 = [
  ("mark", "squeak"), ("wait", 3.0),
  ("say", "a118", G, "But warm and sealed keeps food safe! The Supplier said so!", o(pre=.2, kw=[["r2", "warm"]], wrong="a119")),
  ("say", "a119", M, "My lunch sat in a warm bag for two days. It grew fuzz!", o(pre=.2, kw=[["lunch", "lunch"]])),
- ("say", "a120", P, "Fungi grow on another object. Warm and damp helps them grow. Keep food dry and cool!", o(kw=[["dry", "dry"], ["cool", "cool"], ["keep", "keep"]], gap=.22)),
+ ("say", "a120", P, "Fungi grow on another object. Warm and damp helps them grow. Keep food dry and cool!", o(kw=[["dry", "dry"], ["cool", "cool"], ["keep", "keep"], ["pl1", "warm"], ["pl2", "damp"], ["pl3", "helps"]], gap=.22)),   # pl1-3: the plan board fills in while he explains (QA round 1: readable for 2 s and more)
  ("say", "a121", SU, "Nonsense! My tubs are perfect. Buy the spray!", o()),
  ("mark", "pssht"), ("wait", 2.6),
  ("say", "a122", B, "It smells like flowers. It does nothing.", o(pre=.2)),
@@ -166,6 +166,9 @@ SEQ1 = [
  ("mark", "splash"), ("wait", 3.0),
  ("say", "z06", SU, "The robot nearly took my upgrade. Nearly. Next time, he will.", o(pre=.2, kw=[["tick", "next"]], gap=.3)),
  ("mark", "bzzt"), ("wait", 3.2),
+ # the like-and-subscribe beat for grown-ups (QA round 1: the decided Adventure ending's line; EP5 is a kids' episode)
+ ("scene", "sub"), ("wait", .2),
+ ("say", "m05", H, "Grown-ups, if this helped, like and subscribe for the next adventure!", {"pre": .5, "post": .3, "kw": [["klike", "like"], ["ksub", "subscribe"]]}), ("wait", 2.4),
  ("scene", "end"), ("mark", "endcard"), ("wait", 6.0), ("mark", "black"), ("wait", .9),
 ]
 for _i, _it in enumerate(SEQ1):

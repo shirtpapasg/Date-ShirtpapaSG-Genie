@@ -73,7 +73,7 @@ const BODY = 30, BODY_OWN = 30, BODY_CHILLI = 160;   // the cost of covering a b
   const keys = Object.keys(pages).sort((a, c) => pages[a].S[0].t - pages[c].S[0].t);
   // each page also as a narrower bubble (more lines), so it can fit beside a head where the wide one cannot
   const VAR = await p.evaluate((list) => list.map(([key, txt, sz, xc, w, h]) => { const out = [{ w, h, mw: 0, n: Math.round((h - 54) / (sz * 1.22)) }];
-    if (txt) for (const mw of [460, 380, 320, 260, 220, 190]) { const ls = wrap(txt, sz, mw); if (ls.length > 5 || out.some((v) => v.n === ls.length)) continue;
+    if (txt) for (const mw of [460, 380, 320, 280]) { const ls = wrap(txt, sz, mw); if (ls.length > 3 ||   /* QA round 1: no narrow many-line columns */ out.some((v) => v.n === ls.length)) continue;
       out.push({ w: Math.max(...ls.map((l) => tw(l, sz, 600))) + 70 + xc * 64 + 14, h: ls.length * sz * 1.22 + 40 + 14, mw, n: ls.length }); } return [key, out]; }),
     keys.map((k) => [k, pages[k].txt, pages[k].sz, pages[k].xc, pages[k].w, pages[k].h]));
   for (const [k, v] of VAR) pages[k].vars = v;
@@ -131,5 +131,7 @@ const BODY = 30, BODY_OWN = 30, BODY_CHILLI = 160;   // the cost of covering a b
     const t0 = P.S[0].t, t1 = P.S[P.S.length - 1].t; placed.push({ t0, t1, R: best.T.R, line: key.split('#')[0], cx: best.cx, cy: best.cy });
     OUT[key] = { x: +best.cx.toFixed(1), y: +best.cy.toFixed(1), w: +best.V.w.toFixed(1), h: +best.V.h.toFixed(1), ...(best.V.mw ? { mw: best.V.mw } : {}), side: best.T.side, at: +best.T.at.toFixed(1), tip: best.T.tip.map((v) => +v.toFixed(1)), ...(P.m ? { m: P.m } : {}), ...(trk ? { trk } : {}) };
     report.push(`${key.padEnd(10)} ${who.padEnd(7)} ${P.S[0].scene.padEnd(10)} ${t0.toFixed(1).padStart(6)}-${t1.toFixed(1).padEnd(6)} ${(best.nm + (best.V.mw ? '/w' + best.V.mw : '')).padEnd(15)} at ${Math.round(best.cx)},${Math.round(best.cy)} tail ${best.T.side} ${Math.round(best.T.L)}px moved ${Math.round(Math.hypot(best.cx - med(P.S.map((S) => S.bubs.find((q) => q.key === key).ox)), best.cy - med(P.S.map((S) => S.bubs.find((q) => q.key === key).oy))))}px cost ${best.cost.toFixed(1)}${best.worst > 5000 ? ' WORST ' + Math.round(best.worst) : ''}${follow ? ' follows' : ''}${P.m ? ' matrix' : ''}`); }
+  // the pop-in overshoots by a few per cent: keep that inside the frame too (QA round 1, a113#1 was 3 px out for one sample)
+  for (const k in OUT) { const o = OUT[k], lo = o.w * .54 + 4, x = Math.max(lo, Math.min(1920 - lo, o.x)); if (x !== o.x) { if (o.tip) o.tip[0] -= x - o.x; o.x = +x.toFixed(1); } }
   fs.writeFileSync(path.join(dir, `bubplace_p${PART}.js`), `// written by kit/bubble_layout.js (${new Date().toISOString().slice(0, 10)}): every speech bubble page's spot next to its speaker\nwindow.BUBPLACE = ${JSON.stringify(OUT)};\n`);
   console.log(report.join('\n')); console.log(`${keys.length} bubble pages, ${Object.keys(OUT).length} placed next to the speaker -> bubplace_p${PART}.js`); if (errs.length) console.log('PAGE ERRORS', [...new Set(errs)].join(' | ')); })();

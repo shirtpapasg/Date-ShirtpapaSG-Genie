@@ -1,17 +1,82 @@
-# TheOneApp, ADVENTURE S1 EP5 "The Fuzz That Ate the Island": THE FULL EPISODE IN 2D. STATE (17 Dec 2026)
+# TheOneApp, ADVENTURE S1 EP5 "The Fuzz That Ate the Island": THE FULL EPISODE IN 2D, v2 after QA round 1. STATE (18 Dec 2026)
 The teacher, 17 Dec 2026: "no 3D video for now. Too expensive to make." then "Make them in 2D". EP5's script (vault
 `Plans/videos/Adventure/s1_ep05_fuzz_script.md`, v2 approved 17 Dec; written for 3D) is built here with the 2D Adventure pipeline, line
-for line. **Built: the whole episode, body 10:23.5 (623.5 s), 1920x1080 at 60 fps; with the 18 s intro placeholder in front 10:41.5
-(641.5 s).** P3 Chapter 2, fungi and bacteria (P3-definitions rows 2.26-2.32), Season 1 (P3).
+for line. **Built (v2): the whole episode, body 10:30.7 (630.68 s), 1920x1080 at 60 fps; with the 18 s intro placeholder in front 10:48.7
+(648.70 s; the body starts at 18.021 s).** (v1, commit f659236b, was 10:23.5 / 10:41.5.) P3 Chapter 2, fungi and bacteria (P3-definitions rows 2.26-2.32), Season 1 (P3).
 **A PREVIEW BUILD: NOT uploaded; nothing on YouTube, in TheOneApp, on the website or in the vault changed.** Built on S1 EP3's code
 (`adv_s1ep03/`, untouched; the shared `../kit/` untouched: the one kit file that needed a change was copied here as `bubble_layout5.js`).
+
+## v2: QA ROUND 1 FIXES (17 Dec 2026, late; the list is `qa/QA_round1.md`)
+An independent QA pass on the first build said PASS WITH FIXES. This build answers it. **No spoken word changed**; one line was ADDED
+(m05, the subscribe line). The timeline before 10:13 is unchanged to the frame; the episode is 7.2 s longer at the end. The whole
+episode was rendered again (the fixes and the new bubble places touch every part). QA's times are FULL-file times; below they are too.
+
+**Must-fix**
+1. **The cheese insert (7:47.7-7:54.2)** is drawn again: Uncle Lim stands behind the block and HIS HAND holds the knife; a dashed line
+   shows the cut; **ONE cut** goes right through the block **2.5 cm from the edge of the green spot** (the red 2.5 cm bracket runs from
+   the cut to the spot's edge and stays on the end piece); **the whole end piece** (the spot, the 2.5 cm margin and all the cheese under
+   it) lifts off and drops **into a BIN** (THUNK!); the kept block is all clean yellow with a pale cut face (CLEAN CHEESE). Chip: ONE
+   CUT, AT LEAST 2.5 CM FROM THE SPOT. The two-line small print is on for the whole insert (6.4 s) and comes back for the first shot
+   of the cooking montage, where Uncle Lim cubes the clean cheese (8:09.0-8:12.0, 3 s more): 9.4 s in all (it was 6.5 s).
+2. **HOORAY!** sits on the empty wall up right, clear of Adi's face and raised hand. **`face_cover_scan5.js`** (a copy of
+   `../qa/face_cover_scan.js`) now also measures every stand-in face: `e5art.js` marks each person's head, the Supplier's hood and Adi
+   lying down with a `data-face5` box. Whole episode: **no face covered**.
+3. **The pronunciation test clip**: `test_clip_names.mp4` (44.2 s, `make_test_clip.sh`), the episode's own takes under plain cards:
+   Heart "Pulau Ubin"; Adi's voice "Ah Ma..."; Momo "Ah Ma's yoghurt"; Pip "Adi"; Ah Ma's voice "Adi is hot..."; Adi's voice; the
+   nurse's voice; Heart "Fungi and bacteria...".
+4. **Like and subscribe**: a new beat before the end card (10:34.6-10:41.8): Heart, "Grown-ups, if this helped, like and subscribe for
+   the next adventure!" over `../subscribe_end.js` (Pip boops LIKE, Momo rings the bell, Basil pushes SUBSCRIBE), as EP3.
+5. **Pip's plan board**: DRY, COOL and OPEN AIR pop in on "Warm", "damp" and "helps" of the line before (marks pl1-pl3), so all three
+   are up from 2:54.7 and readable for 3.4 s before the cut at 2:58.1.
+6. **Ride 2** goes in by the **Sparkle Warp**, as ride 1 and the script (it was the Bubble Pop); the Sparkle Warp back is kept.
+7. **`swap_intro.sh`** encodes the intro with the body's colour tags (tv range, bt470bg; the pixels are converted to that matrix), takes
+   the body's `.srt` as a 4th argument and writes the shifted `.srt` by the MEASURED length of the encoded intro, then prints the length,
+   the colour tags, the decode-error count, loudness and true peak. `finish.sh` shifts the full `.srt` by the slate's measured length
+   (18.021 s; it was 18.000) and tags the slate the same way.
+
+**Nice-to-have (all done unless it says not)**
+- **Bubbles off the prop being talked about**: the slice (1:22), the spore case (1:54), the fan's head (2:10), the two cross-sections
+  (7:38; Pip stands below them now), the cheese (7:42-7:47), Ah Ma's cup (9:26), the blue cheese (7:55): each prop is an obstacle for
+  the layout (`obst()` in `e5art.js`). **No narrow columns**: a bubble's narrower forms stop at 280 px and 3 lines (they went to
+  190 px and 5 lines). "Ah Ma" never breaks across two lines (a no-break space inside the name when a bubble wraps).
+- **Floating props**: the clipboard (0:34) and the loudhailer (4:28) are held by Uncle Lim's arm; the cheese wedge is gone (the end
+  piece goes in the bin); the montage knife (8:10) is in Uncle Lim's hand; the bottle (8:28) stands on a crate; the rolls (9:10, 9:30)
+  sit on plates on a table.
+- **Scale**: the ISLAND SPRING bottles of the drinking montage (4:22) are hand-sized and each is held and tipped by a neighbour; the
+  cheese block at 7:24 is about 0.6 of what it was (wider than Uncle Lim, lower than his chest).
+- **Text**: the spray's and the zapper's labels and FLOUR on its sack are fitted to their width; the sack stands under the list, not on
+  it; FERRY: BACK TODAY fits its sign; the GERM-ZAPPER can lands inside the frame (6:38); the notebook is inside the frame
+  (8:38-8:42); the COMMUNITY HALL sign is whole or out of frame in every hall shot (9:10, 9:19-9:32).
+- **Small print and the tag**: while a small-print pill is on, the stand-in tag sits under the logo (top left), not beside the pill.
+- **Acting**: Momo's paw on GLITCH's arm in the BUT WAIT! shot (6:20-6:25; GLITCH is in the shot, her arm reaches across); Ah Ma
+  stands behind her two trays with her arms out over them (6:15-6:19) and slices the blue cheese with a knife (7:57); Basil's arm
+  reaches over and pats GLITCH's head (9:54.5); the Adi lookalike of the cooking montage is now a neighbour in green with a bun.
+  **Pip at 4:16-4:18: only partly.** There is no angry painting of Pip (his poses are sit, cheer, oops, thinking, surprised, arms
+  crossed, waving, pointing, run, back, and a squeamish one that wears a helmet). He has his arms crossed and two red anger marks by his ears; his painted
+  mouth still smiles between words. Needs a painted "angry" pose.
+- **Captions**: `make_srt.py`: one- and two-word pieces join their neighbour in the same line (177 cues, none of 1-2 words alone; the
+  old #7, #32, #35, #113, #116 are gone); a long sentence splits in the middle, never with a one-word tail; a cue starts at the first
+  audible 20 ms of its words in the line's own wav.
+- **Voices: no cleaner take found, the three takes are unchanged.** "All germs are bad" (d05) and "The yeast did it!" (x03) transcribe
+  correctly from their own wavs (Whisper small.en): the takes are clean and it is the mix around them that blurs the first word.
+  "Error. Error." (b23) is GLITCH's vocoder effect on a short word; four respellings ("Err-or", "Error! Error!", "Air-er", "An
+  error") were tried and all read worse or broke the word alignment, so the first take is back. A fix needs a different effect setting
+  or a ducked bed for those three lines, and an ear to judge it.
+- **Small**: the bolt under the peeling sticker is bigger and yellow on navy, and a red ring draws round it (no orange "?" there); the
+  third item of Pip's list is a grey "… BREAD" pill (no orange "?").
+
+**Left for the teacher, as QA asked** (not changed): the counter gap at 6:14-6:21; "Rods, balls, spirals"; "OPEN AIR"; how "fungi" is
+said; the stand-ins' looks and voices; the rest of the script's ending.
 
 ## THE INTRO IS A PLACEHOLDER (swap it before any release)
 `TheOneApp_Adventure_intro_v5.mp4` is not on this machine. The full file opens with an **18 s slate "INTRO v5 GOES HERE"** (a count on it,
 a soft tick each second; `make_slate.js`). The episode **body is its own file** (`adv_s1ep05_body.mp4`), and the full file is slate + body
-joined by ffmpeg's concat demuxer without re-encoding. To put the real intro in: `./swap_intro.sh <intro_v5.mp4> <body.mp4> <out.mp4>`
-(re-encodes the intro once to 1920x1080, 60 fps, AAC 48 kHz stereo, time base 1/15360, then concat, body untouched; tested with a 4 s
-24 fps dummy: 627.55 s, 60 fps, 0 decode errors). Every time below is a BODY time; add the intro's length (18 s here) for the full file.
+joined by ffmpeg's concat demuxer without re-encoding. To put the real intro in: `./swap_intro.sh <intro_v5.mp4> <body.mp4> <out.mp4> [body.srt]`
+(re-encodes the intro once to 1920x1080, 60 fps, tv range / bt470bg like the body, AAC 48 kHz stereo, time base 1/15360, then concat,
+body untouched; with the body's .srt it writes the shifted .srt; it prints where the body starts, the colour tags, decode errors,
+loudness and true peak. Tested with a 4 s 24 fps dummy: body starts at 4.038 s, 634.72 s, tv,bt470bg, 0 decode errors, -16.0 LUFS,
+-3.6 dBTP, first caption at 0:07.693 = 3.655 + 4.038). Every time in the sections below the v2 list is a BODY time; add 18.021 s for
+the full file.
 
 ## STAND-INS (say so to the teacher)
 The buddies are the teacher's plain paintings (no clothes, no items). **Code stand-ins, and every frame with one carries the corner tag
@@ -38,7 +103,7 @@ The buddies are the teacher's plain paintings (no clothes, no items). **Code sta
 ## The format (the 3D style, in 2D)
 - **No viewer picks, no lock-in rings, no P3 LOG cards, no PAUSE & PREDICT, no MISSION COMPLETE / quiz ending, no score bar**: a pure
   adventure, as the script. It ends on an end card (the Adventure card, the title, the three safety lines), then black.
-- Every line under 8 s (longest d12 7.46 s); every shot under 10 s (longest 8.17 s); cuts only in the gaps between lines; 2 camera
+- Every line under 8 s (longest d12 7.46 s; 103 lines); every shot under 10 s (longest 8.17 s); cuts only in the gaps between lines; 2 camera
   moves (the two shrinks). 151 staged shots: 40 CU, 39 INS, 30 MED, 21 WIDE, 15 CARD, 4 TWO, 2 MOVE.
 - **The counter-example rule**: GLITCH's four wrong ideas each show a small orange ? on his header sign from its first frame, the big ?
   from the counter-example line + 1 s, then a red X and the right idea in green when beaten: FUZZ IS DIRT: WIPE IT OFF (a101 -> Pip's
@@ -63,11 +128,13 @@ The buddies are the teacher's plain paintings (no clothes, no items). **Code sta
   one flash each, small, on his screen.
 
 ## Script: what the build changed (no spoken word changed)
-- **All 102 spoken lines match the script table word for word** (checked by script: 102 rows, 0 differences, 1,038 words). The 3D shot
+- **All 102 spoken lines of the script match its table word for word** (checked by script in v1: 102 rows, 0 differences, 1,038 words;
+  none was touched in v2). **One line added in v2**: m05, Heart, "Grown-ups, if this helped, like and subscribe for the next adventure!"
+  (QA round 1, item 4; 103 lines, 1,049 words). The 3D shot
   directions became 2D staged shots (the table below).
-- **Timing**: the real times are the voices'. Body 10:23.5 against the script's 10:34. Cold open 0:00, title 0:47.0, Act 1 0:50.6, ride 1
+- **Timing**: the real times are the voices'. Body 10:30.7 against the script's 10:34. Cold open 0:00, title 0:47.0, Act 1 0:50.6, ride 1
   1:11.0, back in the store 1:49.9, Act 2 2:58.0, ride 2 3:37.8, the mud on the label 3:54.1, Act 3 5:23.0, the climax 8:24.8, the close
-  9:38.8, the end card 10:16.6, black 10:22.6.
+  9:38.8, like and subscribe 10:16.6, the end card 10:23.8, black 10:29.8.
 - **Sound-effect beats made shorter than the script's model** (so the wrong idea is answered sooner and no shot is empty): GLITCH's
   PSSSSHT! 1.5 s (script 3 s: Ah Ma's "Stop!" lands 1.74 s after his wrong line, Momo's counter-example 6.58 s after it; both are in the
   script's order); the other silent beats 2.6-3.4 s.
@@ -89,7 +156,9 @@ The buddies are the teacher's plain paintings (no clothes, no items). **Code sta
 `advbase.js` (EP3's, unchanged), `e2art.js` / `e3art.js` (EP2's and EP3's props, a few reused), **`e5art.js`** (the people stand-ins, the
 sets, the ride worlds, every prop), **`e5s1.js`** (helpers, the frame wrapper and the stand-in tag, cold open, title, Act 1), **`e5s2.js`**
 (Act 2), **`e5s3.js`** (Act 3, the climax, the close), `e5fin.js` (the shot list), `page.html`, `bubble_layout5.js` (the kit's bubble
-layout + one change: labels inside a softly blurred backdrop are not obstacles), `make_slate.js`, `run_render.sh` / `finish.sh` (body,
+layout + these changes: labels inside a softly blurred backdrop are not obstacles; narrower forms stop at 280 px and 3 lines; the pop-in
+overshoot stays inside the frame), `face_cover_scan5.js` (the QA scan + the stand-in faces), `make_srt.py` (the captions),
+`make_test_clip.sh` (the name and voice test clip), `make_shot_table.js` (the table at the end of this file), `make_slate.js`, `run_render.sh` / `finish.sh` (body,
 slate, full; **AAC without perceptual noise substitution**, see Checks), `swap_intro.sh`, `postqa.sh`, `qa/` (the reports).
 `bg` -> `../p4ep03/bg`, `spr` -> `../p4ep02/spr`, `audio` -> `../p4ep03/audio`; `voice`, `out`, `walk` -> `/dev/shm/adv_s1ep05/` (RAM;
 not committed). No mp4, wav or m4a is committed.
@@ -99,37 +168,45 @@ not committed). No mp4, wav or m4a is committed.
 `python3 ../kit/synth_sfx.py /dev/shm/adv_s1ep05/sfx && python3 make_amb.py` -> `/home/user/heart-tts/venv/bin/python make_voice.py` ->
 `python3 build_tl.py 1` -> `node dump_cues.js 1` -> `python3 cue_check.py` -> `SFX_DIR=/dev/shm/adv_s1ep05/sfx node song.js 1` ->
 `python3 counter_check.py` -> `node bubble_layout5.js . 1` -> `node ../kit/shot_check.js . out/shot_census.json .1` ->
-`python3 ../qa/shot_rules.py . out/shot_census.json --basil-set basil_` -> (from explained2/) `node qa/face_cover_scan.js adv_s1ep05 1
-0-623.7` -> `./run_render.sh` (flock /tmp/explained_render.lock; 3 workers; 52 min beside another job, about 47 min alone) ->
+`python3 ../qa/shot_rules.py . out/shot_census.json --basil-set basil_` -> (from explained2/) `node adv_s1ep05/face_cover_scan5.js adv_s1ep05 1
+0-631` -> `./run_render.sh` (flock /tmp/explained_render.lock; 3 workers; 45-52 min) ->
 `/dev/shm/adv_s1ep05/adv_s1ep05_body.mp4` + `adv_s1ep05_full.mp4` -> `./postqa.sh`. All node commands with `NODE_PATH=$(npm root -g)`.
 
-## Checks (17 Dec 2026; reports in `qa/`)
+## Checks (v2, 18 Dec 2026; reports in `qa/`)
 Outputs (RAM, copied to the session scratchpad `.../scratchpad/adv_ep05/`; not committed): `adventure_s1ep05_2d_full.mp4` (slate + body,
-641.54 s = 10:41.5, 162.7 MB), `adventure_s1ep05_2d_body.mp4` (623.52 s = 10:23.5, 162.0 MB), `adventure_s1ep05_2d_preview720.mp4`
-(1280x720, 60 fps, 34.2 MB, CRF 27 capped at 380 kbit/s), the two `.srt` files and `swap_intro.sh`.
-- **ffprobe**: body `h264 1920x1080 yuv420p 60/1, 37411 frames`, AAC 48 kHz stereo; full `38491 frames` (1080 slate + 37411).
-- **Loudness and true peak**: body **-16.0 LUFS, -3.4 dBTP**; full **-16.0 LUFS, -3.4 dBTP**; preview -16.0 LUFS, -2.0 dBTP. **0 decode
+648.70 s = 10:48.7, 167.6 MB), `adventure_s1ep05_2d_body.mp4` (630.68 s = 10:30.7, 166.9 MB), `adventure_s1ep05_2d_preview720.mp4`
+(1280x720, 60 fps, 39.3 MB, CRF 27 capped at 380 kbit/s), the two `.srt` files (177 cues; the full one shifted 18.021 s), `swap_intro.sh` and
+`test_clip_names.mp4` (44.2 s, -16.1 LUFS, -2.9 dBTP, 0 decode errors).
+- **ffprobe**: body `h264 1920x1080 yuv420p 60/1, 37841 frames`, tv range / bt470bg, AAC 48 kHz stereo; full `38921 frames` (1080 slate
+  + 37841), the slate tagged tv / bt470bg too.
+- **Loudness and true peak**: body **-16.0 LUFS, -3.6 dBTP**; full **-16.0 LUFS, -3.6 dBTP**; preview (39.3 MB) -16.0 LUFS, -2.8 dBTP. **0 decode
   errors** on all three. No silence over 2 s (below -50 dB) and no black over 2 s in the body or the full file (the slate ticks once a
   second; the cut to black is the last 0.9 s).
 - **A fault found and fixed in the mux**: the first mux read +1.8 dBTP although the mix and the limiter's output peak at -3.6 dBTP.
   ffmpeg's AAC encoder used perceptual noise substitution on the noisy clicks of some effects (snip, rim), and the decoder's random noise
   spiked a few samples to full scale, differently on every decode. `finish.sh` and `swap_intro.sh` now encode with **`-aac_pns 0`**
   (-3.4 dBTP, the same on every decode); the five knife chops of the cooking montage use "tok", not "snip".
-- **cue_check**: 267 cues, 75 bed spans, every cue finite, every valued sound has its value. The mix: 623.70 s, -15.8 LUFS, no NaN.
+- **cue_check**: 276 cues, 76 bed spans, every cue finite, every valued sound has its value. The mix: 630.88 s, -15.8 LUFS.
 - **shot_rules** on the census and on the video (the body): **ALL RULES PASS**: 0 cuts inside lines, 0 cropped faces / bubbles /
   sound-words, the speaker in the shot for every line, longest declared shot 8.17 s, 2 moves, GLITCH >= 60 px from every buddy, his
   eyes never covered, no frozen pose, Basil painted only, every scene opens on a WIDE / INS / CARD; every cut changes > 35 % of the
   picture on the rendered video (weakest real cut 42 %: the dark kitchen wide -> Uncle Lim in the dark kitchen).
 - **hold_check**: longest hold 8.25 s (2:08.5), **0 over 10 s**. (The 18 s slate of the full file is one hold by design.)
-- **camera_motion_check**: **PASS**: 1 measured "move" of 26 px at 10:00.3-10:04.3 (the close-up of the Supplier's chest: the cape's
-  slow sway at that size, not a camera move; 2 allowed); largest travel in a still shot 42 px.
-- **face_cover_scan** (the page, 0-623.7 s): **no face covered** (it measures the buddies, GLITCH and Uncle Lim; the stand-in people's
-  face boxes are kept clear by the bubble layout and were checked by eye in the stills).
+- **camera_motion_check**: **PASS**: 1 measured "move" of 28 px at 10:00.3-10:04.3 (the close-up of the Supplier's chest: the cape's
+  slow sway at that size, not a camera move; 2 allowed); largest travel in a still shot 43 px.
+- **face_cover_scan5** (the page, 0-631 s, 5 fps, covered = 12 % of a face): **no face covered**. It measures the buddies, GLITCH,
+  Uncle Lim and, new in v2, every stand-in face (Ah Ma, Adi, the nurse, the ranger, the Supplier's hood, each villager). v1's scan did
+  not measure the stand-ins and missed HOORAY! over Adi's face.
 - **The counter-example check**: **PASS**, 5 wrong ideas, each answered within 5 s of the wrong line's end: a101 -> a102 0.43 s; a118 ->
   a119 0.42 s; b03 -> b04 0.42 s; d05 -> d06 (Ah Ma's "Stop! That's my yoghurt!") 1.74 s, and Momo's BUT WAIT! counter-example d07 6.58 s
   after d05 ends (the script's order: the spray, Ah Ma, then Momo); d19 -> d20 0.42 s.
-- **Every line under 8 s** (longest d12 7.46 s, a116 7.36 s, d04 7.05 s); all 102 lines aligned word by word.
-- **Looked at**: stills of every shot and every 2 s of the page before the render (two passes, at odd and even seconds), and stills
+- **Every line under 8 s** (longest d12 7.46 s, a116 7.36 s, d04 7.05 s); all 103 lines aligned word by word.
+- **Looked at (v2)**: stills of every changed shot, then every 2 s of the page before the render (315 stills), and every 2 s of the
+  rendered full file (325 stills). Fixed after looking in v2: the knife arm coming out of the cheese (Uncle Lim stands higher, his
+  shoulder shows); the end piece showing beside the bin after the drop; the two cross-section labels under the logo; a bubble 3 px out
+  of frame for one sample (the pop-in overshoot); the bubble on Ah Ma's cup and on the blue cheese; the small-print pill on the stand-in
+  tag at the basin; HOORAY! on Adi's raised hand; the chip touching Momo's bubble at the cheese.
+- **Looked at (v1)**: stills of every shot and every 2 s of the page before the render (two passes, at odd and even seconds), and stills
   every 2 s of the rendered full file (320 stills). Fixed after looking: the fan's LIVING sticker (EP1's prop); Adi sitting above his
   bench; the bottle and the can held over GLITCH's eyes; the notebook mirrored in the Supplier's hand; the threads running out of the
   bread cross-section; the red ring beside the mould spot, not on it; the bolt not showing under the peeled sticker; word cards empty
@@ -143,42 +220,46 @@ Outputs (RAM, copied to the session scratchpad `.../scratchpad/adv_ep05/`; not c
 
 ## Known faults and what is still open
 - **The intro is a placeholder** (see the top). **Stand-ins everywhere but the buddies** (see STAND-INS); the guest voices are new.
-- **Bubbles**: 116 of the 176 bubble pages sit over the speaker's head; 60 still sit beside it, some in a narrow 3-5 line form at the
-  frame's edge (a close-up's head box leaves little room); none covers a face, and every one is inside the frame. Two bubbles lie over a prop (Momo's over the
-  slice at 1:05, over the cheese at 7:27).
+- **Bubbles**: 118 of the 176 bubble pages sit over the speaker's head; 58 sit beside it, 17 of them in a narrower form (3 lines at
+  most, 280 px at least); none covers a face or the prop being talked about, and every one is inside the frame.
+- **Pip is not angry at 4:16** (body 3:58): no angry painting; arms crossed and anger marks only (see the v2 list).
+- **The three voice takes QA named are unchanged** (see the v2 list): "Error. Error.", "All germs are bad", "The yeast did it!".
+- **The code arms** (Uncle Lim's with the clipboard, the loudhailer and the knives; Momo's on GLITCH's arm; Basil's patting GLITCH) are
+  plain curved sleeves with a round hand, drawn over the paintings and the Lim rig: they read, they are not pretty.
+- **WHOOSH! of ride 2** sits over the microscope's head for its 0.9 s (the transition picks the spot).
 - **Poses not painted**: thinking / worried for Pip and Momo (their sitting paintings stand in), hugging, flexing, kneading, carrying,
   sniffing; GLITCH's can and bottle sit at his wheel (his "hold" pose's hands), not in a raised hand.
 - **The stand-in people do not walk**: only the neighbour at the stretcher has a simple leg swing; the others stand, wave or point.
 - **Sound**: no recorded ambience (all made in code); thunder is a synth blast and rumble; nobody has listened to the mix by ear here
   (levels and peaks are measured). Heart's lines have no on-screen caption (as EP1-EP3); the `.srt` files carry every line.
-- **Not done here** (the main session's job): the teacher's look at the preview, test clips of the new voices, a thumbnail, title /
+- **Not done here** (the main session's job): the teacher's look at the preview and the test clip, a thumbnail, title /
   description / chapters, the upload kit. Nothing is uploaded.
 
-## Shots (151 staged shots; cuts only in the gaps between lines; 2 camera moves; body times)
+## Shots (152 staged shots; cuts only in the gaps between lines; 2 camera moves; body times)
 | # | Start | Kind | Scene | What |
 |---|---|---|---|---|
-| 1 | 0:00.0 | INS | cold | INSERT (0:00, the hook): a torch beam in the dark store room: loaves, rice sacks and bananas furred in green, white and grey fuzz (CREAK...); PULAU... |
+| 1 | 0:00.0 | INS | cold | INSERT (0:00, the hook): a torch beam in the dark store room: loaves, rice sacks and bananas furred in green, white and grey fuzz (CREAK...); PULAU UB... |
 | 2 | 0:03.5 | WIDE | cold | WIDE: the grey sea, the empty jetty, the sign on its post: FERRY SUSPENDED (Heart: Three days after the storm, no boats can reach Pulau Ubin.) |
 | 3 | 0:07.4 | MED | cold | MEDIUM: Ah Ma at the store door, a hand to her mouth: The emergency food! Yesterday it was fine! |
 | 4 | 0:12.1 | INS | cold | INSERT: a fan by the door blows across the shelves; a faint dust drifts in the light (WHIRR...) |
 | 5 | 0:14.8 | CU | cold | CLOSE-UP: Uncle Lim with his list; on screen COMMUNITY DINNER 7:00 P.M.: Forty families. Dinner at seven. And nothing to eat. |
 | 6 | 0:20.9 | MED | cold | MEDIUM: Adi on the veranda, a scraped knee from the flood, red and puffy: Ah Ma... my leg hurts. It's hot. |
 | 7 | 0:25.4 | TWO | cold | TWO-SHOT: Momo and Adi; she looks at the knee, worried: That cut is red and swollen. He needs a nurse. |
-| 8 | 0:29.4 | MED | cold | MEDIUM: a hooded man by his boat, crates of bottles ISLAND SPRING; a sticker covers something on his chest: Anti-Fuzz Spray! Twenty dollars! Clean ... |
+| 8 | 0:29.4 | MED | cold | MEDIUM: a hooded man by his boat, crates of bottles ISLAND SPRING; a sticker covers something on his chest: Anti-Fuzz Spray! Twenty dollars! Clean wat... |
 | 9 | 0:36.8 | INS | cold | INSERT: his notebook, half hidden under a crate lid: GLITCH: EASY TO UPGRADE (a whisper) |
 | 10 | 0:40.1 | TWO | cold | TWO-SHOT: Pip and Basil at the store door: We save the food, we get Adi to a nurse. Before seven. |
 | 11 | 0:44.9 | CU | cold | CLOSE-UP: Basil sniffs the air towards the bread (SNIFF!); he is tugged back: And maybe a snack on the way? |
 | 12 | 0:47.0 | CARD | title | CARD: THE FUZZ THAT ATE THE ISLAND grows across the screen like mould; the TheOneApp, Adventure card (EP5, SEASON 1) |
 | 13 | 0:50.6 | CARD | a1 | CARD: the clock card 9:00 A.M. · COMMUNITY DINNER 7:00 P.M. (TICK!) |
-| 14 | 0:52.9 | MED | a1 | MEDIUM: GLITCH wipes a loaf with his arm (WIPE! WIPE!); header FUZZ IS DIRT: WIPE IT OFF (a small orange ? from its first frame): Fuzz is just dirt... |
-| 15 | 0:58.2 | CU | a1 | CLOSE-UP (COUNTER-EXAMPLE): Pip, at once; an inset: a weed growing back from roots in a crack; the big orange ? on the rule; BUT WAIT!: When Uncle ... |
+| 14 | 0:52.9 | MED | a1 | MEDIUM: GLITCH wipes a loaf with his arm (WIPE! WIPE!); header FUZZ IS DIRT: WIPE IT OFF (a small orange ? from its first frame): Fuzz is just dirt! W... |
+| 15 | 0:58.2 | CU | a1 | CLOSE-UP (COUNTER-EXAMPLE): Pip, at once; an inset: a weed growing back from roots in a crack; the big orange ? on the rule; BUT WAIT!: When Uncle Lim... |
 | 16 | 1:03.2 | CU | a1 | CLOSE-UP (NEW IDEA): Momo holds a mouldy slice up to the torch: Maybe the fuzz has hidden parts too. Let's look inside the bread. |
 | 17 | 1:07.9 | WIDE | a1 | WIDE: a sparkle rings the trio and GLITCH by the mouldy slice (TWINKLE!) (Heart: Hold on tight!) |
 | 18 | 1:09.4 | MOVE | a1 | MOVE 1 (camera move 1 of 2): THE SHRINK: the camera dives with them into the mouldy slice of bread (Sparkle Warp; WHOOSH!) |
 | 19 | 1:11.0 | WIDE | ride1 | WIDE (the ride): golden-brown bread walls full of holes; white threads run through everything: We're in the bread! It's like a sponge cave! |
 | 20 | 1:14.2 | INS | ride1 | INSERT: thin white threads burrow into the bread walls; red trace along one (Pip): Threads everywhere. Deep inside, where wiping can't reach. |
 | 21 | 1:18.8 | CARD | ride1 | CARD: the word card BREAD MOULD IS A FUNGUS (Heart: Bread mould is a fungus that grows on bread.); the wrong idea FUZZ IS DIRT is beaten |
-| 22 | 1:22.1 | INS | ride1 | INSERT: a thread tip; the bread round it softens and crumbles, and the bits move into the thread (Heart: It breaks down the bread into simpler subs... |
+| 22 | 1:22.1 | INS | ride1 | INSERT: a thread tip; the bread round it softens and crumbles, and the bits move into the thread (Heart: It breaks down the bread into simpler substan... |
 | 23 | 1:27.1 | CU | ride1 | CLOSE-UP: Momo, eyes wide: So the fuzz is alive. And it's eating the island's food! |
 | 24 | 1:31.4 | WIDE | ride1 | WIDE: tall stalks with round black heads, like lollipops, sway above them (POP... POP...) |
 | 25 | 1:34.0 | INS | ride1 | INSERT: a head bursts; a cloud of tiny spores drifts away (Pip): Spores! Fungi can reproduce very quickly through spores. |
@@ -188,36 +269,36 @@ Outputs (RAM, copied to the session scratchpad `.../scratchpad/adv_ep05/`; not c
 | 29 | 1:48.4 | INS | ride1 | POP! back (Sparkle Warp; not a camera move): they pop back, full size, in the store room |
 | 30 | 1:49.9 | WIDE | a1b | WIDE: Pip switches off the fan (CLICK!); the door wide open: Fan off! Doors open! Fuzzy food out! |
 | 31 | 1:54.8 | CU | a1b | CLOSE-UP: Basil, holding a mouldy loaf, mouth open: Just one bite of the clean end? |
-| 32 | 1:57.0 | CU | a1b | CLOSE-UP: Momo takes it away; small print: Never eat mouldy food. Throw it away.: No! Eating mouldy bread can make you sick. The threads go right t... |
+| 32 | 1:57.0 | CU | a1b | CLOSE-UP: Momo takes it away; small print: Never eat mouldy food. Throw it away.: No! Eating mouldy bread can make you sick. The threads go right thro... |
 | 33 | 2:02.5 | WIDE | a1b | WIDE (MUSIC ONLY, WALK): Basil hauls a crate out into the light, Momo behind with a bin bag (the cut-out puppet walk; feet planted) |
 | 34 | 2:04.6 | INS | a1b | INSERT (MUSIC ONLY): the mouldy bread and fruit go into a bin bag (FLUMP!) |
 | 35 | 2:06.7 | INS | a1b | INSERT (MUSIC ONLY): the tins and the dry rice sacks are saved (a green tick) |
 | 36 | 2:08.5 | MED | a1b | MEDIUM: Uncle Lim counts what is left: Tins and dry rice: saved. Bread and fruit: gone. Not enough for forty families. |
 | 37 | 2:16.6 | TWO | a1b | TWO-SHOT: Momo and Pip by the empty shelf: Why did it spread so fast? It was fine yesterday. |
 | 38 | 2:20.7 | INS | a1b | INSERT: one of the Supplier's sealed tubs opens (SQUEAK!): steam fogs out, and the rice inside is furred grey |
-| 39 | 2:23.5 | MED | a1b | MEDIUM: GLITCH; header WARM AND SEALED KEEPS FOOD SAFE (a small orange ? from its first frame): But warm and sealed keeps food safe! The Supplier s... |
-| 40 | 2:28.8 | CU | a1b | CLOSE-UP (COUNTER-EXAMPLE): Momo, at once; an inset: a damp sandwich in a lunchbox, fuzzy; the big orange ? on the rule; BUT WAIT!: My lunch sat in... |
+| 39 | 2:23.5 | MED | a1b | MEDIUM: GLITCH; header WARM AND SEALED KEEPS FOOD SAFE (a small orange ? from its first frame): But warm and sealed keeps food safe! The Supplier said... |
+| 40 | 2:28.8 | CU | a1b | CLOSE-UP (COUNTER-EXAMPLE): Momo, at once; an inset: a damp sandwich in a lunchbox, fuzzy; the big orange ? on the rule; BUT WAIT!: My lunch sat in a ... |
 | 41 | 2:33.2 | CU | a1b | CLOSE-UP (NEW IDEA): Pip sketches a plan: DRY · COOL · OPEN AIR: Fungi grow on another object. Warm and damp helps them grow. Keep food dry and cool! |
 | 42 | 2:40.1 | MED | a1b | MEDIUM: the Supplier, waving a pink can: Nonsense! My tubs are perfect. Buy the spray! |
 | 43 | 2:45.4 | INS | a1b | INSERT: Basil sniffs the spray (PSSSHT! SNIFF!): just perfume |
 | 44 | 2:47.8 | CU | a1b | CLOSE-UP: Basil, unimpressed: It smells like flowers. It does nothing. |
-| 45 | 2:51.1 | INS | a1b | INSERT: his notebook; he underlines GLITCH: EASY TO UPGRADE (the hooded Supplier at its side, his face never seen): The grey one plans. The cat sni... |
+| 45 | 2:51.1 | INS | a1b | INSERT: his notebook; he underlines GLITCH: EASY TO UPGRADE (the hooded Supplier at its side, his face never seen): The grey one plans. The cat sniffs... |
 | 46 | 2:58.0 | CARD | a2 | CARD: the clock card 12:00 NOON · COMMUNITY DINNER 7:00 P.M. (TICK! TICK!) |
 | 47 | 3:00.3 | MED | a2 | MEDIUM: Ah Ma by Adi's mat, a damp cloth on his head: Adi is hot all over now. And three more children have tummy aches. |
 | 48 | 3:06.4 | CU | a2 | CLOSE-UP: Momo, looking round the kitchen for clues: What did they all eat or drink? |
 | 49 | 3:08.6 | INS | a2 | INSERT: on the table, empty ISLAND SPRING bottles (CLINK!) |
-| 50 | 3:11.1 | MED | a2 | MEDIUM: GLITCH holds a bottle to the light; header CLEAR WATER IS CLEAN WATER (a small orange ? from its first frame): That's clear water. Clear wa... |
-| 51 | 3:15.8 | CU | a2 | CLOSE-UP (COUNTER-EXAMPLE): Pip, at once; an inset: GLITCH's screen under a torch, smudged with paw prints; the big orange ? on the rule; BUT WAIT!... |
+| 50 | 3:11.1 | MED | a2 | MEDIUM: GLITCH holds a bottle to the light; header CLEAR WATER IS CLEAN WATER (a small orange ? from its first frame): That's clear water. Clear water... |
+| 51 | 3:15.8 | CU | a2 | CLOSE-UP (COUNTER-EXAMPLE): Pip, at once; an inset: GLITCH's screen under a torch, smudged with paw prints; the big orange ? on the rule; BUT WAIT!: Y... |
 | 52 | 3:20.2 | CU | a2 | CLOSE-UP (NEW IDEA): Momo points at Uncle Lim's old school microscope on the shelf: Some living things are too tiny to see. We need a microscope. |
 | 53 | 3:24.9 | MED | a2 | MEDIUM: Uncle Lim blows the dust off it (PFFF!) and adjusts the mirror: My school microscope. Forty years old. Still works! |
-| 54 | 3:31.1 | WIDE | a2 | WIDE: the kitchen; a drop of the bottled water on the microscope's slide; a sparkle rings the trio and GLITCH (TWINKLE!) (Heart: A microscope allow... |
-| 55 | 3:36.1 | MOVE | a2 | MOVE 2 (camera move 2 of 2): THE SHRINK into a drop of the bottled water on the slide (Bubble Pop; WHOOSH!) |
-| 56 | 3:37.8 | WIDE | ride2 | WIDE (the ride): a glowing water world full of tiny drifting shapes: It's crowded in here! |
-| 57 | 3:39.6 | INS | ride2 | INSERT: rods, little spheres in chains, spirals; a red trace round one of each (no faces) (Heart: Bacteria are tiny living things. They come in dif... |
+| 54 | 3:31.1 | WIDE | a2 | WIDE: the kitchen; a drop of the bottled water on the microscope's slide; a sparkle rings the trio and GLITCH (TWINKLE!) (Heart: A microscope allows u... |
+| 55 | 3:36.1 | MOVE | a2 | MOVE 2 (camera move 2 of 2): THE SHRINK into a drop of the bottled water on the slide (Sparkle Warp, as ride 1; WHOOSH!) |
+| 56 | 3:37.7 | WIDE | ride2 | WIDE (the ride): a glowing water world full of tiny drifting shapes: It's crowded in here! |
+| 57 | 3:39.6 | INS | ride2 | INSERT: rods, little spheres in chains, spirals; a red trace round one of each (no faces) (Heart: Bacteria are tiny living things. They come in differ... |
 | 58 | 3:44.7 | CU | ride2 | CLOSE-UP: Basil dodges a spiral (WHOA!): Rods, balls, spirals. Hundreds of them in one drop! |
 | 59 | 3:49.0 | CARD | ride2 | CARD: the word card SOME BACTERIA MAKE US SICK (Heart: Bacteria can be harmful when they cause you to fall sick.) |
 | 60 | 3:52.6 | INS | ride2 | POP! back (Sparkle Warp; not a camera move): they pop back, full size, at the microscope |
-| 61 | 3:54.1 | INS | a2b | INSERT: Momo scrapes a streak of grey mud off a bottle label and holds it beside the stream bank's mud: a match (Momo): This mud on the label. It's... |
+| 61 | 3:54.1 | INS | a2b | INSERT: Momo scrapes a streak of grey mud off a bottle label and holds it beside the stream bank's mud: a match (Momo): This mud on the label. It's fr... |
 | 62 | 3:58.0 | CU | a2b | CLOSE-UP: Pip, angry, ears flat: He filled the bottles from the flood. That's what's making them sick! |
 | 63 | 4:02.6 | INS | a2b | INSERT (MUSIC ONLY): the kampong pours the bottles away (GLUG GLUG) |
 | 64 | 4:04.7 | INS | a2b | INSERT (MUSIC ONLY): Uncle Lim (an adult) sets a big pot of water to boil (BUBBLE BUBBLE) |
@@ -231,9 +312,9 @@ Outputs (RAM, copied to the session scratchpad `.../scratchpad/adv_ep05/`; not c
 | 72 | 4:36.7 | WIDE | a2b | WIDE (MUSIC ONLY): Uncle Lim and a neighbour carry Adi's stretcher through the flood water (it hides their feet); Basil pushes the cart behind |
 | 73 | 4:40.0 | WIDE | a2b | WIDE (MUSIC ONLY): a fallen tree across the path; Basil heaves it aside (HEAVE!) |
 | 74 | 4:43.2 | MED | a2b | MEDIUM: the nurse on the clinic boat looks at Adi's knee: You came just in time. This cut has harmful bacteria growing in it. |
-| 75 | 4:49.0 | INS | a2b | INSERT: a small packet of medicine and a clean bandage (the nurse at its side): This medicine stops harmful bacteria from growing. It's called peni... |
+| 75 | 4:49.0 | INS | a2b | INSERT: a small packet of medicine and a clean bandage (the nurse at its side): This medicine stops harmful bacteria from growing. It's called penicil... |
 | 76 | 4:55.1 | CU | a2b | CLOSE-UP: Momo, surprised: Penicillin. Wasn't that first found in... a mould? |
-| 77 | 5:00.0 | INS | a2b | INSERT: an old photo-style card: a round dish with a fuzzy spot and a clear ring round it (the nurse at its side): That's right. A fuzzy mould on a... |
+| 77 | 5:00.0 | INS | a2b | INSERT: an old photo-style card: a round dish with a fuzzy spot and a clear ring round it (the nurse at its side): That's right. A fuzzy mould on a di... |
 | 78 | 5:05.7 | CU | a2b | CLOSE-UP: Pip, thinking hard: So a fuzz made the food bad. And a fuzz helps make Adi better. |
 | 79 | 5:10.8 | CU | a2b | CLOSE-UP: GLITCH's screen spins; for a flash of 3 frames (50 ms), a lightning bolt; nobody sees: Then which fuzz is good? Error. Error. |
 | 80 | 5:15.8 | CARD | a2b | CARD: the word card SOME FUNGI HELP · SOME FUNGI HARM (Heart: There are some fungi that are useful, while others are harmful to us.) |
@@ -243,10 +324,10 @@ Outputs (RAM, copied to the session scratchpad `.../scratchpad/adv_ep05/`; not c
 | 84 | 5:32.5 | MED | a3 | MEDIUM: Ah Ma by her cupboard: I have a bag of soya beans, one sack of flour, and milk from the goats. |
 | 85 | 5:38.8 | CU | a3 | CLOSE-UP: Basil, sad: That's not enough for forty families. That's a snack for me. |
 | 86 | 5:43.0 | MED | a3 | MEDIUM: the Supplier hands GLITCH a big can; GLITCH's screen glows: Little robot. I have an upgrade for you. Germ-Zapper! It kills ALL germs! |
-| 87 | 5:50.7 | MED | a3 | MEDIUM: GLITCH with the can; header ALL GERMS ARE BAD: ZAP THEM ALL (a small orange ? from its first frame): Upgrade accepted! All germs are bad. Z... |
+| 87 | 5:50.7 | MED | a3 | MEDIUM: GLITCH with the can; header ALL GERMS ARE BAD: ZAP THEM ALL (a small orange ? from its first frame): Upgrade accepted! All germs are bad. Zap ... |
 | 88 | 5:56.2 | WIDE | a3 | WIDE: GLITCH sprays the kitchen and Ah Ma's covered trays (PSSSSHT!) |
-| 89 | 5:57.5 | CU | a3 | CLOSE-UP: Ah Ma, arms out over two cloth-covered trays; the big orange ? on the rule: Stop! That's my yoghurt! And my tempeh! |
-| 90 | 6:02.5 | CU | a3 | CLOSE-UP (COUNTER-EXAMPLE): Momo grabs his arm, at once; an inset: Ah Ma's yoghurt; BUT WAIT!: GLITCH, wait! Ah Ma's yoghurt is made by bacteria. G... |
+| 89 | 5:57.5 | CU | a3 | CLOSE-UP: Ah Ma behind her two cloth-covered trays, arms out over them; the big orange ? on the rule: Stop! That's my yoghurt! And my tempeh! |
+| 90 | 6:02.5 | CU | a3 | CLOSE-UP (COUNTER-EXAMPLE): Momo grabs GLITCH's arm (her paw on it), at once; an inset: Ah Ma's yoghurt; BUT WAIT!: GLITCH, wait! Ah Ma's yoghurt is m... |
 | 91 | 6:08.2 | CARD | a3 | CARD: the word card SOME BACTERIA ARE USEFUL (Heart: Not all bacteria are harmful. Some bacteria are useful to us.) |
 | 92 | 6:12.9 | INS | a3 | INSERT: a simple tummy cut-away; useful rods at work on bits of food (no faces) (Pip): Useful bacteria in our body even help us break down food. |
 | 93 | 6:17.2 | CU | a3 | CLOSE-UP: GLITCH drops the can (CLUNK!); his screen clears; the rule is beaten: Upgrade... uninstalled. Sorry, Ah Ma. |
@@ -262,9 +343,9 @@ Outputs (RAM, copied to the session scratchpad `.../scratchpad/adv_ep05/`; not c
 | 103 | 7:04.3 | INS | a3 | INSERT: a hard cheese block, a green mould spot on one corner (Uncle Lim at its side): His relief cheese. He dumped it. All mouldy. |
 | 104 | 7:10.0 | CU | a3 | CLOSE-UP: Basil, proud of the rule, already lifting the crate to the bin: Mouldy means bin! Like the bread! Throw it all away! |
 | 105 | 7:13.9 | CU | a3 | CLOSE-UP (THE TWIST): Ah Ma, a hand on the crate; BUT WAIT!: Wait. Bread is soft and full of holes. This cheese is hard. |
-| 106 | 7:20.5 | INS | a3 | INSERT (split screen): left, the sponge-cave bread with threads everywhere; right, a solid cheese cross-section, the threads stopped near the surfa... |
+| 106 | 7:20.5 | INS | a3 | INSERT (split screen): left, the sponge-cave bread with threads everywhere; right, a solid cheese cross-section, the threads stopped near the surface ... |
 | 107 | 7:24.0 | CU | a3 | CLOSE-UP: Momo, eyes wide: In hard cheese, the threads can't spread far. So an adult can cut the mould away! |
-| 108 | 7:29.7 | INS | a3 | INSERT: Uncle Lim (an adult) cuts a thick slice from round and under the green spot; the rest is clean yellow (small print: Only HARD cheese, cut b... |
+| 108 | 7:29.7 | INS | a3 | INSERT: Uncle Lim's (an adult's) hand makes ONE cut, at least 2.5 cm from the edge of the green spot, right through the block; the whole end piece (th... |
 | 109 | 7:36.1 | INS | a3 | INSERT: Momo holds up a crumbly cheese with blue-green veins all through it: And this one is full of blue mould inside! |
 | 110 | 7:39.2 | MED | a3 | MEDIUM: Ah Ma smiles, slicing it: Blue cheese. The mould is put in on purpose. A useful fungus! |
 | 111 | 7:45.8 | MED | a3 | MEDIUM (cutaway): the Supplier at his boat, clutching his notebook: I threw away fifty blocks of cheese... that were perfectly good?! |
@@ -298,13 +379,14 @@ Outputs (RAM, copied to the session scratchpad `.../scratchpad/adv_ep05/`; not c
 | 139 | 9:25.3 | INS | clim | INSERT: the compost heap, steaming gently; a worm pokes out (Pip at its side): And here, they break down the scraps into food for the garden. |
 | 140 | 9:29.1 | CU | clim | CLOSE-UP: Adi, bandaged, smiling: Thank you, Pip. Thank you, Momo. Thank you, Basil. |
 | 141 | 9:34.1 | CU | clim | CLOSE-UP: GLITCH, hopeful: And thank you, GLITCH? |
-| 142 | 9:36.4 | TWO | clim | TWO-SHOT: Basil pats GLITCH's head (PAT PAT): ...Next time, don't zap my dinner. |
+| 142 | 9:36.4 | TWO | clim | TWO-SHOT: Basil pats GLITCH's head (his arm reaches over; PAT PAT): ...Next time, don't zap my dinner. |
 | 143 | 9:38.8 | WIDE | close | WIDE: a sunny morning; a ferry arrives at the jetty (Heart: Two days later, the boats came back. Nobody went hungry.) |
-| 144 | 9:43.6 | INS | close | INSERT: GLITCH's log screen: the old rule crossed out, the new one typed in (GLITCH at its side): Rule deleted: all germs are bad. New rule: find o... |
+| 144 | 9:43.6 | INS | close | INSERT: GLITCH's log screen: the old rule crossed out, the new one typed in (GLITCH at its side): Rule deleted: all germs are bad. New rule: find out ... |
 | 145 | 9:50.6 | CU | close | CLOSE-UP: GLITCH, a small proud hop: Bad fuzz: one. Good fuzz: three. |
 | 146 | 9:54.7 | WIDE | close | WIDE: the kampong at sunset, washing on the lines (Heart: Keep food dry and cool. Wash your hands. And know your tiny helpers.) |
 | 147 | 10:00.3 | INS | close | INSERT: the sticker peeling at one corner: the edge of a lightning bolt (Momo at its side): That Supplier. Did you see his badge under the sticker? |
 | 148 | 10:04.3 | INS | close | INSERT: on the departing ferry, a hand in a white sleeve opens the notebook (SPLASH) |
-| 149 | 10:07.2 | CU | close | CLOSE-UP: the notebook page: GLITCH: EASY TO UPGRADE, with a tick; a hand in a white sleeve; we never see his face: The robot nearly took my upgrad... |
+| 149 | 10:07.2 | CU | close | CLOSE-UP: the notebook page: GLITCH: EASY TO UPGRADE, with a tick; a hand in a white sleeve; we never see his face: The robot nearly took my upgrade. ... |
 | 150 | 10:13.4 | CU | close | CLOSE-UP: GLITCH's screen flickers (BZZT.); for a flash of 5 frames (83 ms), a lightning bolt; nobody sees |
-| 151 | 10:16.6 | CARD | end | CARD: the end card: THE FUZZ THAT ATE THE ISLAND · TheOneApp, Adventure (EP5); small print: Never eat mouldy food. Drink only clean water. Wash you... |
+| 151 | 10:16.6 | WIDE | sub | WIDE: like and subscribe, for grown-ups: Pip boops LIKE, Momo rings the bell, Basil pushes SUBSCRIBE (confetti) (Heart: Grown-ups, if this helped, lik... |
+| 152 | 10:23.8 | CARD | end | CARD: the end card: THE FUZZ THAT ATE THE ISLAND · TheOneApp, Adventure (EP5); small print: Never eat mouldy food. Drink only clean water. Wash your h... |

@@ -1,4 +1,4 @@
-STAGED-SHOT CHECK: 151 shots, 150 cuts, 102 voiced lines, 6535 samples, END 623.50 s
+STAGED-SHOT CHECK: 152 shots, 151 cuts, 103 voiced lines, 6609 samples, END 630.68 s
 
 (i) cuts inside voiced lines
   ok   shot  2 WIDE : cut 3.54
@@ -55,7 +55,7 @@ STAGED-SHOT CHECK: 151 shots, 150 cuts, 102 voiced lines, 6535 samples, END 623.
   ok   shot 53 MED  : gap b05 ends 204.50 | cut 204.86 | b06 starts 205.21
   ok   shot 54 WIDE : gap b06 ends 210.74 | cut 211.10 | b07 starts 211.45
   ok   shot 55 MOVE : gap b07 ends 215.92 | cut 216.08 | b08 starts 218.00
-  ok   shot 56 WIDE : gap b07 ends 215.92 | cut 217.78 | b08 starts 218.00
+  ok   shot 56 WIDE : gap b07 ends 215.92 | cut 217.68 | b08 starts 218.00
   ok   shot 57 INS  : gap b08 ends 219.25 | cut 219.62 | b09 starts 219.97
   ok   shot 58 CU   : gap b09 ends 224.36 | cut 224.72 | b10 starts 225.07
   ok   shot 59 CARD : gap b10 ends 228.68 | cut 229.04 | b11 starts 229.39
@@ -149,8 +149,9 @@ STAGED-SHOT CHECK: 151 shots, 150 cuts, 102 voiced lines, 6535 samples, END 623.
   ok   shot 147 INS  : gap z04 ends 599.91 | cut 600.29 | z05 starts 600.64
   ok   shot 148 INS  : gap z05 ends 604.09 | cut 604.35 | z06 starts 607.51
   ok   shot 149 CU   : gap z05 ends 604.09 | cut 607.16 | z06 starts 607.51
-  ok   shot 150 CU   : cut 613.40
-  ok   shot 151 CARD : cut 616.60
+  ok   shot 150 CU   : gap z06 ends 613.14 | cut 613.40 | m05 starts 617.18
+  ok   shot 151 WIDE : gap z06 ends 613.14 | cut 616.60 | m05 starts 617.18
+  ok   shot 152 CARD : cut 623.78
 
 (ii) consecutive framings
   ok    1 INS   store+torch+mouldy-food ->  2 WIDE  jetty+sea+ferry-sign  
@@ -259,8 +260,8 @@ STAGED-SHOT CHECK: 151 shots, 150 cuts, 102 voiced lines, 6535 samples, END 623.
   ok   104 CU    basil+bin              -> 105 CU    ahma+twist            
   ok   105 CU    ahma+twist             -> 106 INS   split-screen+bread-threads+cheese-threads+pip-host
   ok   106 INS   split-screen+bread-threads+cheese-threads+pip-host -> 107 CU    momo+eyes-wide        
-  ok   107 CU    momo+eyes-wide         -> 108 INS   cheese-cut+knife+lim-host
-  ok   108 INS   cheese-cut+knife+lim-host -> 109 INS   blue-cheese+momo-host 
+  ok   107 CU    momo+eyes-wide         -> 108 INS   cheese-cut+lim-hand+bin
+  ok   108 INS   cheese-cut+lim-hand+bin -> 109 INS   blue-cheese+momo-host 
   ok   109 INS   blue-cheese+momo-host  -> 110 MED   ahma+blue-cheese-slice
   ok   110 MED   ahma+blue-cheese-slice -> 111 MED   supplier+boat+notebook
   ok   111 MED   supplier+boat+notebook -> 112 INS   cheese-cubes+lim      
@@ -302,7 +303,8 @@ STAGED-SHOT CHECK: 151 shots, 150 cuts, 102 voiced lines, 6535 samples, END 623.
   ok   147 INS   sticker-peel+bolt-edge+momo-host -> 148 INS   ferry+white-sleeve+notebook
   ok   148 INS   ferry+white-sleeve+notebook -> 149 CU    notebook-tick+white-sleeve
   ok   149 CU    notebook-tick+white-sleeve -> 150 CU    glitch+flicker+bolt   
-  ok   150 CU    glitch+flicker+bolt    -> 151 CARD  end-card              
+  ok   150 CU    glitch+flicker+bolt    -> 151 WIDE  like-subscribe+pip+momo+basil
+  ok   151 WIDE  like-subscribe+pip+momo+basil -> 152 CARD  end-card              
 
 (iii) faces / hats / bubbles / sound-words inside the frame (every sample outside a MOVE)
   ok: no face, hat, bubble or sound-word cut by the frame edge
@@ -328,7 +330,7 @@ STAGED-SHOT CHECK: 151 shots, 150 cuts, 102 voiced lines, 6535 samples, END 623.
   close-up shot 78: headroom 38.2-41.5 % of the height (target about 8-12 %)
   close-up shot 79: headroom 21.6-24.4 % of the height (target about 8-12 %)
   close-up shot 85: headroom 36.9-51.9 % of the height (target about 8-12 %)
-  close-up shot 89: headroom 30.5-31.9 % of the height (target about 8-12 %)
+  close-up shot 89: headroom 24.9-26.3 % of the height (target about 8-12 %)
   close-up shot 90: headroom 29.3-43.9 % of the height (target about 8-12 %)
   close-up shot 93: headroom 21.9-27.6 % of the height (target about 8-12 %)
   close-up shot 95: headroom 31.4-49.5 % of the height (target about 8-12 %)
@@ -435,11 +437,11 @@ STAGED-SHOT CHECK: 151 shots, 150 cuts, 102 voiced lines, 6535 samples, END 623.
   ok   z06    sup     100.0 % of 56 samples
 
 (v) shot lengths (<= 10 s)
-  longest shot 8.17 s (shot 96, MEDIUM: Ah Ma slices the tempeh: firm, nutty, white: Tempeh. Soya beans held together by a useful fungus. I started it before the storm.); mean 4.13 s
+  longest shot 8.17 s (shot 96, MEDIUM: Ah Ma slices the tempeh: firm, nutty, white: Tempeh. Soya beans held together by a useful fungus. I started it before the storm.); mean 4.15 s
 
 (vi) camera moves (<= 2 in the episode)
   MOVE shot 18 69.39-70.99: MOVE 1 (camera move 1 of 2): THE SHRINK: the camera dives with them into the mouldy slice of bread (Sparkle Warp; WHOOSH!)
-  MOVE shot 55 216.08-217.78: MOVE 2 (camera move 2 of 2): THE SHRINK into a drop of the bottled water on the slide (Bubble Pop; WHOOSH!)
+  MOVE shot 55 216.08-217.68: MOVE 2 (camera move 2 of 2): THE SHRINK into a drop of the bottled water on the slide (Sparkle Warp, as ride 1; WHOOSH!)
   2 move(s)
 
 (+) GLITCH >= 60 px from every buddy (painted body boxes)
@@ -449,10 +451,10 @@ STAGED-SHOT CHECK: 151 shots, 150 cuts, 102 voiced lines, 6535 samples, END 623.
   ok: every character on screen keeps moving (no frozen pose over 1.0 s, no still raised arm over 1.5 s)
 
 (+) GLITCH's screen eyes never covered by his screen readout
-  ok: his eyes are clear in all 939 samples where he is on screen
+  ok: his eyes are clear in all 997 samples where he is on screen
 
 (+) art: Basil painted only (basil_*); no code hat; Pip's goggles whole
-  ok: all 839 Basil sprite draws come from basil_*
+  ok: all 910 Basil sprite draws come from basil_*
   ok: no code-drawn hat anywhere
   ok: Pip's goggles whole in all 0 samples where he is on screen
 
@@ -468,7 +470,8 @@ STAGED-SHOT CHECK: 151 shots, 150 cuts, 102 voiced lines, 6535 samples, END 623.
   ok   a3: opens on shot 82 CARD
   ok   clim: opens on shot 121 CARD
   ok   close: opens on shot 143 WIDE
-  ok   end: opens on shot 151 CARD
+  ok   sub: opens on shot 151 WIDE
+  ok   end: opens on shot 152 CARD
 
 SUMMARY: ALL RULES PASS
   cuts inside lines: 0 · cropped faces/hats/bubbles/sound-words: 0 runs · longest shot 8.17 s · moves 2

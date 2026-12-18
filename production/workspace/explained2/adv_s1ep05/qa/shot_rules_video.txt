@@ -1,4 +1,4 @@
-STAGED-SHOT CHECK: 151 shots, 150 cuts, 102 voiced lines, 6535 samples, END 623.50 s
+STAGED-SHOT CHECK: 152 shots, 151 cuts, 103 voiced lines, 6609 samples, END 630.68 s
 
 (i) cuts inside voiced lines
   ok   shot  2 WIDE : cut 3.54
@@ -55,7 +55,7 @@ STAGED-SHOT CHECK: 151 shots, 150 cuts, 102 voiced lines, 6535 samples, END 623.
   ok   shot 53 MED  : gap b05 ends 204.50 | cut 204.86 | b06 starts 205.21
   ok   shot 54 WIDE : gap b06 ends 210.74 | cut 211.10 | b07 starts 211.45
   ok   shot 55 MOVE : gap b07 ends 215.92 | cut 216.08 | b08 starts 218.00
-  ok   shot 56 WIDE : gap b07 ends 215.92 | cut 217.78 | b08 starts 218.00
+  ok   shot 56 WIDE : gap b07 ends 215.92 | cut 217.68 | b08 starts 218.00
   ok   shot 57 INS  : gap b08 ends 219.25 | cut 219.62 | b09 starts 219.97
   ok   shot 58 CU   : gap b09 ends 224.36 | cut 224.72 | b10 starts 225.07
   ok   shot 59 CARD : gap b10 ends 228.68 | cut 229.04 | b11 starts 229.39
@@ -149,12 +149,13 @@ STAGED-SHOT CHECK: 151 shots, 150 cuts, 102 voiced lines, 6535 samples, END 623.
   ok   shot 147 INS  : gap z04 ends 599.91 | cut 600.29 | z05 starts 600.64
   ok   shot 148 INS  : gap z05 ends 604.09 | cut 604.35 | z06 starts 607.51
   ok   shot 149 CU   : gap z05 ends 604.09 | cut 607.16 | z06 starts 607.51
-  ok   shot 150 CU   : cut 613.40
-  ok   shot 151 CARD : cut 616.60
+  ok   shot 150 CU   : gap z06 ends 613.14 | cut 613.40 | m05 starts 617.18
+  ok   shot 151 WIDE : gap z06 ends 613.14 | cut 616.60 | m05 starts 617.18
+  ok   shot 152 CARD : cut 623.78
 
 (ii) consecutive framings
   ok    1 INS   store+torch+mouldy-food ->  2 WIDE  jetty+sea+ferry-sign    picture change 99 %
-  ok    2 WIDE  jetty+sea+ferry-sign   ->  3 MED   ahma+store-door         picture change 96 %
+  ok    2 WIDE  jetty+sea+ferry-sign   ->  3 MED   ahma+store-door         picture change 97 %
   ok    3 MED   ahma+store-door        ->  4 INS   fan+dust+shelves        picture change 76 %
   ok    4 INS   fan+dust+shelves       ->  5 CU    lim+list+clock          picture change 98 %
   ok    5 CU    lim+list+clock         ->  6 MED   adi+veranda+knee        picture change 84 %
@@ -168,7 +169,7 @@ STAGED-SHOT CHECK: 151 shots, 150 cuts, 102 voiced lines, 6535 samples, END 623.
   ok   13 CARD  clock1                 -> 14 MED   glitch+loaf+rule1       picture change 99 %
   ok   14 MED   glitch+loaf+rule1      -> 15 CU    pip+weed-inset+counter  picture change 76 %
   ok   15 CU    pip+weed-inset+counter -> 16 CU    momo+slice+new-idea     picture change 89 %
-  ok   16 CU    momo+slice+new-idea    -> 17 WIDE  trio+glitch+store+sparkle  picture change 84 %
+  ok   16 CU    momo+slice+new-idea    -> 17 WIDE  trio+glitch+store+sparkle  picture change 85 %
   ok   17 WIDE  trio+glitch+store+sparkle -> 18 MOVE  shrink-in               picture change 3 %
   ok   18 MOVE  shrink-in              -> 19 WIDE  bread-cave+riders       picture change 0 %
   ok   19 WIDE  bread-cave+riders      -> 20 INS   threads+pip-host        picture change 72 %
@@ -177,7 +178,7 @@ STAGED-SHOT CHECK: 151 shots, 150 cuts, 102 voiced lines, 6535 samples, END 623.
   ok   22 INS   thread-tip+absorb      -> 23 CU    momo                    picture change 93 %
   ok   23 CU    momo                   -> 24 WIDE  spore-stalks+riders     picture change 86 %
   ok   24 WIDE  spore-stalks+riders    -> 25 INS   spore-head+burst+pip-host  picture change 91 %
-  ok   25 INS   spore-head+burst+pip-host -> 26 WIDE  wind+spore-cloud+riders  picture change 94 %
+  ok   25 INS   spore-head+burst+pip-host -> 26 WIDE  wind+spore-cloud+riders  picture change 92 %
   ok   26 WIDE  wind+spore-cloud+riders -> 27 CU    basil+wind              picture change 80 %
   ok   27 CU    basil+wind             -> 28 CARD  word-card-wind          picture change 98 %
   ok   28 CARD  word-card-wind         -> 29 INS   pop-back                picture change 99 %
@@ -193,7 +194,7 @@ STAGED-SHOT CHECK: 151 shots, 150 cuts, 102 voiced lines, 6535 samples, END 623.
   ok   38 INS   sealed-tub+steam       -> 39 MED   glitch+rule2            picture change 94 %
   ok   39 MED   glitch+rule2           -> 40 CU    momo+lunchbox-inset+counter  picture change 72 %
   ok   40 CU    momo+lunchbox-inset+counter -> 41 CU    pip+plan+new-idea       picture change 78 %
-  ok   41 CU    pip+plan+new-idea      -> 42 MED   supplier+pink-can       picture change 97 %
+  ok   41 CU    pip+plan+new-idea      -> 42 MED   supplier+pink-can       picture change 98 %
   ok   42 MED   supplier+pink-can      -> 43 INS   spray+basil-sniff       picture change 96 %
   ok   43 INS   spray+basil-sniff      -> 44 CU    basil+unimpressed       picture change 95 %
   ok   44 CU    basil+unimpressed      -> 45 INS   notebook+supplier-host+underline  picture change 99 %
@@ -206,20 +207,20 @@ STAGED-SHOT CHECK: 151 shots, 150 cuts, 102 voiced lines, 6535 samples, END 623.
   ok   51 CU    pip+screen-inset+counter -> 52 CU    momo+microscope+new-idea  picture change 84 %
   ok   52 CU    momo+microscope+new-idea -> 53 MED   lim+microscope          picture change 58 %
   ok   53 MED   lim+microscope         -> 54 WIDE  trio+glitch+kitchen+microscope+sparkle  picture change 69 %
-  ok   54 WIDE  trio+glitch+kitchen+microscope+sparkle -> 55 MOVE  shrink-in               picture change 4 %
-  ok   55 MOVE  shrink-in              -> 56 WIDE  water-drop+riders+bacteria  picture change 6 %
+  ok   54 WIDE  trio+glitch+kitchen+microscope+sparkle -> 55 MOVE  shrink-in               picture change 6 %
+  ok   55 MOVE  shrink-in              -> 56 WIDE  water-drop+riders+bacteria  picture change 0 %
   ok   56 WIDE  water-drop+riders+bacteria -> 57 INS   rods+spheres+spirals+trace  picture change 95 %
   ok   57 INS   rods+spheres+spirals+trace -> 58 CU    basil+spiral            picture change 99 %
   ok   58 CU    basil+spiral           -> 59 CARD  word-card-sick          picture change 97 %
   ok   59 CARD  word-card-sick         -> 60 INS   pop-back                picture change 99 %
   ok   60 INS   pop-back               -> 61 INS   bottle-label+mud+stream-bank+momo-host  picture change 95 %
   ok   61 INS   bottle-label+mud+stream-bank+momo-host -> 62 CU    pip+angry               picture change 92 %
-  ok   62 CU    pip+angry              -> 63 INS   pour-away+families      picture change 92 %
-  ok   63 INS   pour-away+families     -> 64 INS   boil-pot+lim            picture change 76 %
+  ok   62 CU    pip+angry              -> 63 INS   pour-away+families      picture change 94 %
+  ok   63 INS   pour-away+families     -> 64 INS   boil-pot+lim            picture change 77 %
   ok   64 INS   boil-pot+lim           -> 65 INS   wash-hands+momo+children  picture change 65 %
   ok   65 INS   wash-hands+momo+children -> 66 MED   lim+loudhailer          picture change 72 %
   ok   66 MED   lim+loudhailer         -> 67 MED   children+boiled-water   picture change 67 %
-  ok   67 MED   children+boiled-water  -> 68 CU    ahma+adi-hand           picture change 97 %
+  ok   67 MED   children+boiled-water  -> 68 CU    ahma+adi-hand           picture change 96 %
   ok   68 CU    ahma+adi-hand          -> 69 MED   lim+points-across       picture change 96 %
   ok   69 MED   lim+points-across      -> 70 CU    basil+sun+flex          picture change 93 %
   ok   70 CU    basil+sun+flex         -> 71 WIDE  pip-walk+momo-walk+torch+flooded-path  picture change 97 %
@@ -240,8 +241,8 @@ STAGED-SHOT CHECK: 151 shots, 150 cuts, 102 voiced lines, 6535 samples, END 623.
   ok   85 CU    basil+sad              -> 86 MED   supplier+glitch+germ-zapper  picture change 96 %
   ok   86 MED   supplier+glitch+germ-zapper -> 87 MED   glitch+zapper+rule4     picture change 97 %
   ok   87 MED   glitch+zapper+rule4    -> 88 WIDE  glitch-sprays+kitchen+trays  picture change 71 %
-  ok   88 WIDE  glitch-sprays+kitchen+trays -> 89 CU    ahma+arms-out+trays     picture change 73 %
-  ok   89 CU    ahma+arms-out+trays    -> 90 CU    momo+counter+yoghurt    picture change 73 %
+  ok   88 WIDE  glitch-sprays+kitchen+trays -> 89 CU    ahma+arms-out+trays     picture change 69 %
+  ok   89 CU    ahma+arms-out+trays    -> 90 CU    momo+counter+yoghurt    picture change 78 %
   ok   90 CU    momo+counter+yoghurt   -> 91 CARD  word-card-useful        picture change 99 %
   ok   91 CARD  word-card-useful       -> 92 INS   tummy+useful-rods+pip-host  picture change 98 %
   ok   92 INS   tummy+useful-rods+pip-host -> 93 CU    glitch+drops-can        picture change 95 %
@@ -250,27 +251,27 @@ STAGED-SHOT CHECK: 151 shots, 150 cuts, 102 voiced lines, 6535 samples, END 623.
   ok   95 CU    basil+disgusted        -> 96 MED   ahma+tempeh-slice       picture change 75 %
   ok   96 MED   ahma+tempeh-slice      -> 97 CARD  word-card-tempeh        picture change 73 %
   ok   97 CARD  word-card-tempeh       -> 98 CU    pip+plan                picture change 68 %
-  ok   98 CU    pip+plan               -> 99 INS   yeast-bowl+foam+ahma-host  picture change 75 %
+  ok   98 CU    pip+plan               -> 99 INS   yeast-bowl+foam+ahma-host  picture change 77 %
   ok   99 INS   yeast-bowl+foam+ahma-host -> 100 CARD  word-card-yeast         picture change 98 %
   ok   100 CARD  word-card-yeast        -> 101 MED   lim+plates              picture change 97 %
   ok   101 MED   lim+plates             -> 102 WIDE  lim+cheese-crate+jetty  picture change 97 %
-  ok   102 WIDE  lim+cheese-crate+jetty -> 103 INS   cheese-block+mould-spot+lim-host  picture change 98 %
+  ok   102 WIDE  lim+cheese-crate+jetty -> 103 INS   cheese-block+mould-spot+lim-host  picture change 99 %
   ok   103 INS   cheese-block+mould-spot+lim-host -> 104 CU    basil+bin               picture change 98 %
   ok   104 CU    basil+bin              -> 105 CU    ahma+twist              picture change 50 %
   ok   105 CU    ahma+twist             -> 106 INS   split-screen+bread-threads+cheese-threads+pip-host  picture change 99 %
-  ok   106 INS   split-screen+bread-threads+cheese-threads+pip-host -> 107 CU    momo+eyes-wide          picture change 96 %
-  ok   107 CU    momo+eyes-wide         -> 108 INS   cheese-cut+knife+lim-host  picture change 97 %
-  ok   108 INS   cheese-cut+knife+lim-host -> 109 INS   blue-cheese+momo-host   picture change 99 %
+  ok   106 INS   split-screen+bread-threads+cheese-threads+pip-host -> 107 CU    momo+eyes-wide          picture change 98 %
+  ok   107 CU    momo+eyes-wide         -> 108 INS   cheese-cut+lim-hand+bin  picture change 95 %
+  ok   108 INS   cheese-cut+lim-hand+bin -> 109 INS   blue-cheese+momo-host   picture change 98 %
   ok   109 INS   blue-cheese+momo-host  -> 110 MED   ahma+blue-cheese-slice  picture change 72 %
   ok   110 MED   ahma+blue-cheese-slice -> 111 MED   supplier+boat+notebook  picture change 54 %
-  ok   111 MED   supplier+boat+notebook -> 112 INS   cheese-cubes+lim        picture change 98 %
-  ok   112 INS   cheese-cubes+lim       -> 113 INS   dough+basil-knead+momo+children  picture change 66 %
+  ok   111 MED   supplier+boat+notebook -> 112 INS   cheese-cubes+lim        picture change 97 %
+  ok   112 INS   cheese-cubes+lim       -> 113 INS   dough+basil-knead+momo+children  picture change 68 %
   ok   113 INS   dough+basil-knead+momo+children -> 114 INS   dough-rises+tempeh-fries  picture change 59 %
   ok   114 INS   dough-rises+tempeh-fries -> 115 INS   yoghurt-bowls+chalkboard+pip  picture change 74 %
   ok   115 INS   yoghurt-bowls+chalkboard+pip -> 116 WIDE  supplier-crates+fan+spores+jetty  picture change 97 %
   ok   116 WIDE  supplier-crates+fan+spores+jetty -> 117 MED   supplier+furry-crates   picture change 58 %
   ok   117 MED   supplier+furry-crates  -> 118 CU    momo+muddy-label        picture change 58 %
-  ok   118 CU    momo+muddy-label       -> 119 MED   ranger+notebook         picture change 63 %
+  ok   118 CU    momo+muddy-label       -> 119 MED   ranger+notebook         picture change 61 %
   ok   119 MED   ranger+notebook        -> 120 CU    supplier+caught         picture change 56 %
   ok   120 CU    supplier+caught        -> 121 CARD  clock4                  picture change 99 %
   ok   121 CARD  clock4                 -> 122 WIDE  thunder+kitchen-dark+oven-off  picture change 99 %
@@ -280,14 +281,14 @@ STAGED-SHOT CHECK: 151 shots, 150 cuts, 102 voiced lines, 6535 samples, END 623.
   ok   125 WIDE  basil-walk+trays+momo-walk+rain -> 126 WIDE  glitch-light+pip-walk+rain  picture change 63 %
   ok   126 WIDE  glitch-light+pip-walk+rain -> 127 INS   charcoal-oven+glow      picture change 64 %
   ok   127 INS   charcoal-oven+glow     -> 128 INS   golden-rolls+oven       picture change 99 %
-  ok   128 INS   golden-rolls+oven      -> 129 CU    basil+warm-roll         picture change 77 %
+  ok   128 INS   golden-rolls+oven      -> 129 CU    basil+warm-roll         picture change 63 %
   ok   129 CU    basil+warm-roll        -> 130 CARD  clock5                  picture change 99 %
   ok   130 CARD  clock5                 -> 131 WIDE  hall+families+long-tables  picture change 99 %
-  ok   131 WIDE  hall+families+long-tables -> 132 INS   basin+wash-hands+children  picture change 84 %
-  ok   132 INS   basin+wash-hands+children -> 133 MED   adi+ahma+cheer          picture change 79 %
-  ok   133 MED   adi+ahma+cheer         -> 134 MED   ahma+cup                picture change 67 %
-  ok   134 MED   ahma+cup               -> 135 MED   lim+roll                picture change 71 %
-  ok   135 MED   lim+roll               -> 136 CU    momo+nom                picture change 71 %
+  ok   131 WIDE  hall+families+long-tables -> 132 INS   basin+wash-hands+children  picture change 86 %
+  ok   132 INS   basin+wash-hands+children -> 133 MED   adi+ahma+cheer          picture change 77 %
+  ok   133 MED   adi+ahma+cheer         -> 134 MED   ahma+cup                picture change 60 %
+  ok   134 MED   ahma+cup               -> 135 MED   lim+roll                picture change 64 %
+  ok   135 MED   lim+roll               -> 136 CU    momo+nom                picture change 60 %
   ok   136 CU    momo+nom               -> 137 CARD  word-card-living        picture change 99 %
   ok   137 CARD  word-card-living       -> 138 MED   compost+pip+adi+bucket  picture change 99 %
   ok   138 MED   compost+pip+adi+bucket -> 139 INS   compost-heap+worm+pip-host  picture change 90 %
@@ -302,7 +303,8 @@ STAGED-SHOT CHECK: 151 shots, 150 cuts, 102 voiced lines, 6535 samples, END 623.
   ok   147 INS   sticker-peel+bolt-edge+momo-host -> 148 INS   ferry+white-sleeve+notebook  picture change 98 %
   ok   148 INS   ferry+white-sleeve+notebook -> 149 CU    notebook-tick+white-sleeve  picture change 91 %
   ok   149 CU    notebook-tick+white-sleeve -> 150 CU    glitch+flicker+bolt     picture change 92 %
-  ok   150 CU    glitch+flicker+bolt    -> 151 CARD  end-card                picture change 96 %
+  ok   150 CU    glitch+flicker+bolt    -> 151 WIDE  like-subscribe+pip+momo+basil  picture change 99 %
+  ok   151 WIDE  like-subscribe+pip+momo+basil -> 152 CARD  end-card                picture change 99 %
 
 (iii) faces / hats / bubbles / sound-words inside the frame (every sample outside a MOVE)
   ok: no face, hat, bubble or sound-word cut by the frame edge
@@ -328,7 +330,7 @@ STAGED-SHOT CHECK: 151 shots, 150 cuts, 102 voiced lines, 6535 samples, END 623.
   close-up shot 78: headroom 38.2-41.5 % of the height (target about 8-12 %)
   close-up shot 79: headroom 21.6-24.4 % of the height (target about 8-12 %)
   close-up shot 85: headroom 36.9-51.9 % of the height (target about 8-12 %)
-  close-up shot 89: headroom 30.5-31.9 % of the height (target about 8-12 %)
+  close-up shot 89: headroom 24.9-26.3 % of the height (target about 8-12 %)
   close-up shot 90: headroom 29.3-43.9 % of the height (target about 8-12 %)
   close-up shot 93: headroom 21.9-27.6 % of the height (target about 8-12 %)
   close-up shot 95: headroom 31.4-49.5 % of the height (target about 8-12 %)
@@ -435,11 +437,11 @@ STAGED-SHOT CHECK: 151 shots, 150 cuts, 102 voiced lines, 6535 samples, END 623.
   ok   z06    sup     100.0 % of 56 samples
 
 (v) shot lengths (<= 10 s)
-  longest shot 8.17 s (shot 96, MEDIUM: Ah Ma slices the tempeh: firm, nutty, white: Tempeh. Soya beans held together by a useful fungus. I started it before the storm.); mean 4.13 s
+  longest shot 8.17 s (shot 96, MEDIUM: Ah Ma slices the tempeh: firm, nutty, white: Tempeh. Soya beans held together by a useful fungus. I started it before the storm.); mean 4.15 s
 
 (vi) camera moves (<= 2 in the episode)
   MOVE shot 18 69.39-70.99: MOVE 1 (camera move 1 of 2): THE SHRINK: the camera dives with them into the mouldy slice of bread (Sparkle Warp; WHOOSH!)
-  MOVE shot 55 216.08-217.78: MOVE 2 (camera move 2 of 2): THE SHRINK into a drop of the bottled water on the slide (Bubble Pop; WHOOSH!)
+  MOVE shot 55 216.08-217.68: MOVE 2 (camera move 2 of 2): THE SHRINK into a drop of the bottled water on the slide (Sparkle Warp, as ride 1; WHOOSH!)
   2 move(s)
 
 (+) GLITCH >= 60 px from every buddy (painted body boxes)
@@ -449,10 +451,10 @@ STAGED-SHOT CHECK: 151 shots, 150 cuts, 102 voiced lines, 6535 samples, END 623.
   ok: every character on screen keeps moving (no frozen pose over 1.0 s, no still raised arm over 1.5 s)
 
 (+) GLITCH's screen eyes never covered by his screen readout
-  ok: his eyes are clear in all 939 samples where he is on screen
+  ok: his eyes are clear in all 997 samples where he is on screen
 
 (+) art: Basil painted only (basil_*); no code hat; Pip's goggles whole
-  ok: all 839 Basil sprite draws come from basil_*
+  ok: all 910 Basil sprite draws come from basil_*
   ok: no code-drawn hat anywhere
   ok: Pip's goggles whole in all 0 samples where he is on screen
 
@@ -468,7 +470,8 @@ STAGED-SHOT CHECK: 151 shots, 150 cuts, 102 voiced lines, 6535 samples, END 623.
   ok   a3: opens on shot 82 CARD
   ok   clim: opens on shot 121 CARD
   ok   close: opens on shot 143 WIDE
-  ok   end: opens on shot 151 CARD
+  ok   sub: opens on shot 151 WIDE
+  ok   end: opens on shot 152 CARD
 
 SUMMARY: ALL RULES PASS
   cuts inside lines: 0 · cropped faces/hats/bubbles/sound-words: 0 runs · longest shot 8.17 s · moves 2

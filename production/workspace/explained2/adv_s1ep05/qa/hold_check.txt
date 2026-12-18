@@ -1,4 +1,4 @@
-/dev/shm/adv_s1ep05/adv_s1ep05_body.mp4: 2494 frames at 4 fps (623.5 s); 182 picture changes; mean hold 3.4 s
+/dev/shm/adv_s1ep05/adv_s1ep05_body.mp4: 2523 frames at 4 fps (630.8 s); 189 picture changes; mean hold 3.3 s
 longest hold: 8.25 s (128.50 - 136.75)
 top 8 holds: 8.2 s @ 128.5, 8.2 s @ 386.8, 7.8 s @ 343.0, 7.2 s @ 29.5, 7.2 s @ 325.2, 7.2 s @ 544.2, 7.0 s @ 583.5, 6.8 s @ 153.2
 holds over 10 s: 0
