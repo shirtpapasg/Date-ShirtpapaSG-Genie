@@ -68,6 +68,22 @@ episode was rendered again (the fixes and the new bubble places touch every part
 **Left for the teacher, as QA asked** (not changed): the counter gap at 6:14-6:21; "Rods, balls, spirals"; "OPEN AIR"; how "fungi" is
 said; the stand-ins' looks and voices; the rest of the script's ending.
 
+## QA ROUND 2 FIXES (18 Dec 2026; picture only, the sound track of v2 is reused with `AUDIO_FROM=<old body mp4> ./finish.sh`)
+No spoken line, cue, timing or shot length changed (`finish.sh` copies the old body's AAC track with `-c copy`). Times are FULL-file times (body + 18.021 s).
+**Must-fix**
+1. **Third arm** (a code-drawn `armTo` tube arm on top of a painting that still shows its own arms) is gone everywhere. Uncle Lim (0:33-0:38 clipboard,
+   4:27-4:32 loudhailer, 8:09-8:12 cheese chop) now uses the rig's own raised arm (`lim_wave`: `limAt(..., { wave: 1 })`, flipped for the loudhailer and the
+   chop) with the prop in front of the painted hand and a drawn fist over the grip; the montage knife swings about the grip, its tip lands on the board.
+   Momo 6:20.5-6:25.5: the tube is removed (her painted paws only; the speaking sprite is the same as before). Basil 9:54.5: his painted waving arm
+   (`keepPose`) pats over GLITCH's head, Basil and GLITCH moved so the hand is over the head. `armTo` is no longer used by any shot.
+2. **Cheese insert 7:48-7:50.4**: a `knife-hand` obstacle in the knife's column so the bubble moves to Lim's left (`bubble_layout5.js` re-run: only the
+   bubbles of the changed shots moved); the blade's travel stops at the board (tip at the block's base); the hand starts below the chip.
+**Nice-to-have (all done)**: Pip 4:16-4:20 shows his thinking (worried) painting, `co: { keepPose, nofx }` (no pose-swap pop); pose-swap sparkle rings
+removed at 2:15 (Momo "No!"), 6:20 (BUT WAIT) and 10:18.7 (`co: { nofx: 1 }`; NOTE: `cuB` forwards only `co` to the buddy); small print 40 px (was 28);
+cheese block K 1.45 (was 1.7), the bin moved right so the wider pill does not hide its label; the blue-cheese slab (7:54) stands on a board with two legs and
+the small slab no longer tilts; the hall sign is whole in the hand-washing insert (9:17-9:20: `hallBack(960, 560, 1.5)`).
+Outputs: scratchpad `adv_ep05/` `*_v3` files. `stills.js <outdir> <body t...>` (copied from adv_s1ep06) looks at any frame of the page before a render.
+
 ## THE INTRO IS A PLACEHOLDER (swap it before any release)
 `TheOneApp_Adventure_intro_v5.mp4` is not on this machine. The full file opens with an **18 s slate "INTRO v5 GOES HERE"** (a count on it,
 a soft tick each second; `make_slate.js`). The episode **body is its own file** (`adv_s1ep05_body.mp4`), and the full file is slate + body
