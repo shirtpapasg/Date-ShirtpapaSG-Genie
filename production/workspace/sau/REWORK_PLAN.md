@@ -60,3 +60,9 @@ Storage (17 Dec): /dev/shm is wiped on every restart (lost the finished Monsoon 
 ## Fable limit (18 Dec): the Fable monthly limit is used up until 24 Dec 05:00Z. Until then builds run on Opus (max), and each is checked by a separate, fresh Opus (max) checker. From 24 Dec the normal rule applies again (Fable builds, Opus max checks).
 
 - EP19 weather (vrzSiRythT4, public, 104 views) shows the de facto India outline at about 3:53. Teacher, 18 Dec: "Leave EP19 as is". From EP24 on, every India map uses the official (IND point-of-view) outline.
+
+## Usage rule (teacher, 18 Dec: "ok" to cutting usage)
+- Let the running helpers finish, then run ONE helper at a time.
+- Builds and fixes: Opus at high effort, not max.
+- Checkers: Sonnet, one contact sheet per scene plus the last 2 s of each file.
+- Queue: Nuclear EP24 final check, then the Sun EP26 and Dengue EP27 re-checks.
