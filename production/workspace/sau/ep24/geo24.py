@@ -7,6 +7,8 @@ geo/countries.geojson (1:50m countries), geo/land10.geojson (1:10m land) and Nat
       Louisiana, Idaho, West Virginia).
   FR  France and its neighbours, 70 px per degree around (2.4 E, 46.6 N), x shrunk by cos 46.6 deg: La Hague (49.68 N, 1.88 W).
   IN  India and its neighbours, 30 px per degree around (84.0 E, 21.5 N), as EP19: Tamil Nadu's outline and Kalpakkam (12.56 N, 80.17 E).
+      18 Dec 2026: India and its neighbours are then redrawn by ep24/geo24_in.py from Natural Earth's India point-of-view countries
+      (India's official outline: all of Jammu and Kashmir and Ladakh, Aksai Chin included), as Indian viewers expect.
     python3 ep24/geo24.py      (from workspace/sau)"""
 import json, math, os, urllib.request
 H = os.path.dirname(os.path.abspath(__file__)); G = os.path.join(H, '..', 'geo'); DL = '/dev/shm/ep24/geo_dl'
@@ -60,3 +62,4 @@ assert US["idaho"] and US["mou"].count("M") >= 6 and FR["france"] and IN["tn"], 
 out = {"SG": SG, "US": US, "FR": FR, "IN": IN}
 open(os.path.join(H, 'geo24.js'), 'w').write('/* ep24/geo24.js: made by ep24/geo24.py from Natural Earth (rule 9: real coastlines and borders, places at their real longitude and latitude). */\nconst GEO24 = ' + json.dumps(out, separators=(',', ':')) + ';\n')
 print({k: {kk: vv for kk, vv in v.items() if len(str(vv)) < 120} for k, v in out.items()})
+import runpy; runpy.run_path(os.path.join(H, 'geo24_in.py'))   # India's official outline (18 Dec 2026)

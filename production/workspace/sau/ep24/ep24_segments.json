@@ -19,7 +19,7 @@
  "next": [
   "NEXT TIME",
   "Why is Christmas hot here,",
-  "and snowy in New York? 🎄"
+  "and cold in New York? 🎄"
  ],
  "endChip": "🌏 TheOneApp, Explored · a new episode every day",
  "close": {
@@ -112,10 +112,6 @@
     [
      "door_open@-6",
      0.2
-    ],
-    [
-     "ep03_roll@-8",
-     0.6
     ],
     [
      "ep03_clank",
@@ -413,7 +409,19 @@
    "id": "j4f",
    "scene": "mwUsed",
    "who": "pip",
-   "text": "So the leftover bits get in the way, like ash in a campfire. The chain can't keep going. Momo was right!",
+   "text": "So the leftover bits get in the way, like ash in a campfire. The chain can't keep going. Momo was right!"
+  },
+  {
+   "id": "j4g",
+   "scene": "mwUsed",
+   "who": "momo",
+   "text": "Only partly! Look at the yellow squares: the easy-to-split uranium, U two thirty-five. New fuel had about four. Now only one is left!"
+  },
+  {
+   "id": "j4h",
+   "scene": "mwUsed",
+   "who": "basil",
+   "text": "So the easy-to-split kind is running out! Most of what's left is U two thirty-eight, and only special fast reactors can use that.",
    "hold": 0.3
   },
   {
@@ -431,13 +439,25 @@
    "id": "j5b",
    "scene": "mwPool",
    "who": "basil",
-   "text": "No, we're still hot! Look, heat is still coming off us. So the water is here to cool us down."
+   "text": "No, we're still hot! Look, heat is still coming off us, and it's warming the water."
+  },
+  {
+   "id": "j5g",
+   "scene": "mwPool",
+   "who": "momo",
+   "text": "And see the pipes? Warm water flows out to be cooled, and cool water flows back in. So the water keeps cooling us down!"
+  },
+  {
+   "id": "j5h",
+   "scene": "mwPool",
+   "who": "basil",
+   "text": "Whoa, look! The water right next to us is glowing. It's blue light, not green goo!"
   },
   {
    "id": "j5c",
    "scene": "mwPool",
    "soft": true,
-   "text": "That blue glow is real: it's called Cherenkov light. Now listen to the meter, down here, and up at the top. What do you notice?"
+   "text": "It's called Cherenkov light. Now listen to the meter, down here, and up at the top. What do you notice?"
   },
   {
    "id": "j5d",
@@ -562,7 +582,7 @@
    "id": "frP",
    "scene": "worldFR",
    "who": "pip",
-   "text": "Used fuel goes in, and new fuel comes out! And look, the sign says: recycling since the nineteen seventies!",
+   "text": "Used fuel goes in, and some new fuel comes out! And look, the sign says: recycling since the nineteen seventies!",
    "sfx": [
     [
      "sparkle",
@@ -571,6 +591,42 @@
     [
      "ding",
      "nineteen"
+    ]
+   ]
+  },
+  {
+   "id": "frM",
+   "scene": "worldFR",
+   "who": "momo",
+   "text": "But the arrow doesn't go round again. The new fuel is used once, and then it's stored. So it's only recycled once!",
+   "sfx": [
+    [
+     "whoosh",
+     "arrow"
+    ],
+    [
+     "thud@-8",
+     "stored"
+    ],
+    [
+     "pop",
+     "once#2"
+    ]
+   ]
+  },
+  {
+   "id": "frB",
+   "scene": "worldFR",
+   "who": "basil",
+   "text": "And this chart says recycled fuel makes only about one tenth of France's nuclear power. Most still comes from new uranium!",
+   "sfx": [
+    [
+     "pop",
+     "chart"
+    ],
+    [
+     "ding",
+     "tenth"
     ]
    ]
   },
@@ -1202,5 +1258,5 @@
    "text": "Grown-ups, if you liked this, click like and subscribe for more science from your world!"
   }
  ],
- "outro": 4.2
+ "outro": 6.8
 }

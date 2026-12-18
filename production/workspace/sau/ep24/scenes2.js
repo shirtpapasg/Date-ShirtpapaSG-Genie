@@ -55,15 +55,59 @@ S.worldFR = (() => { const s = scene("worldFR", "#48cae4", "#90e0ef"), st = xWho
   s.rU = nRod(s.box, 300, 52); s.rN = nRod(s.box, 300, 52); s.arr = arrowG(s.box, "#7b2cbf"); s.lU = xT(s.box, -170, 230, "used fuel", 38, INK, {class: ""}); s.lN = xT(s.box, 170, 230, "new fuel", 38, "#2d6a4f", {class: ""});
   s.shine = el("path", {d: "M-10 -120 V100", stroke: "#fff", "stroke-width": 10, "stroke-linecap": "round", opacity: .8}, s.box);
   s.y50 = chip(st, "♻️ RECYCLING SINCE THE 1970s", "#7b2cbf", {fs: 50}); s.bP = xBud(st, "pip");
+  /* View B (18 Dec, checker: recycling is once only, and small): Momo follows the whole journey (used fuel -> recycling plant -> new fuel ->
+     reactor, used once -> stored; the way back round is crossed out); Basil reads the chart: recycled fuel makes about 1 in 10 of France's
+     nuclear power (Orano; World Nuclear Association), the other 9 come from new uranium. */
+  s.pB = nG(st); s.pBr = el("rect", xA({x: -490, y: -330, width: 980, height: 530, rx: 34, fill: "#fff", "stroke-width": 7, filter: "url(#sh)"}), s.pB);
+  { const P = s.pB, fx = [-400, -200, 0, 200, 400], fy = -70; s.fx = fx; s.fy = fy;
+    s.fRg = el("circle", {cx: fx[3], cy: fy - 75, r: 95, fill: "#ffe14d", opacity: 0}, P);
+    s.f0 = nRod(P, 150, 34); tf(s.f0, `translate(${fx[0]} ${fy - 80})`); el("rect", {x: -15, y: -73, width: 30, height: 146, rx: 15, fill: "#495057", opacity: .45}, s.f0);
+    s.fP = nRecycler(P); tf(s.fP, `translate(${fx[1]} ${fy}) scale(.42)`); s.f2 = nRod(P, 150, 34); tf(s.f2, `translate(${fx[2]} ${fy - 80})`);
+    s.fR = nReactor(P, {col: "#ffd166"}); tf(s.fR, `translate(${fx[3]} ${fy}) scale(.45)`); s.ax = [-333, -66, 75, 313]; s.fC = nCask(P, 120, 84); tf(s.fC, `translate(${fx[4]} ${fy})`);
+    s.fA = [0, 1, 2, 3].map(i => { const g = arrowG(P, "#7b2cbf"); tf(g, `translate(${s.ax[i]} ${fy - 80}) scale(.4)`); return g; });
+    ["used fuel", "recycling plant", "new fuel", "reactor", "stored"].forEach((n, i) => xT(P, fx[i], fy + 44, n, 28, i === 2 ? "#2d6a4f" : INK, {class: ""}));
+    const bz = u => { const v = 1 - u; return [v * v * v * 400 + 3 * v * v * u * 400 + 3 * v * u * u * -200 + u * u * u * -200, v * v * v * -2 + 3 * v * v * u * 112 + 3 * v * u * u * 112 + u * u * u * -2]; };
+    s.back = [...Array(17)].map((_, i) => { const [x, y] = bz((i + .5) / 17); return el("circle", {cx: x.toFixed(1), cy: y.toFixed(1), r: 7, fill: "#adb5bd", opacity: 0}, P); });
+    s.backH = el("path", {d: "M-216 14 L-200 -12 L-184 14 Z", fill: "#adb5bd", opacity: 0}, P);
+    s.noX = xCross(P, 30); s.noL = nG(P); xT(s.noL, 0, 0, "doesn't go round again", 30, "#d00000", {class: ""});
+    s.tok = nRod(P, 110, 26); s.tokD = el("rect", {x: -11, y: -53, width: 22, height: 106, rx: 11, fill: "#495057", opacity: 0}, s.tok);
+    s.cOnce = chip(P, "⚡ used once", "#e85d04", {fs: 26}); s.cRec = chip(P, "♻️ recycled once", "#7b2cbf", {fs: 26});
+    s.cht = nG(P); s.chT = chip(s.cht, "FRANCE'S NUCLEAR POWER, AS 10 SQUARES", "#1d3557", {fs: 24}); tf(s.chT, "translate(0 200)");
+    s.sq = [...Array(10)].map((_, i) => el("rect", xA({x: -344 + i * 70, y: 232, width: 58, height: 58, rx: 10, fill: "#fff", "stroke-width": 5}), s.cht));
+    s.lg = [["#7b2cbf", "recycled fuel: about 1 in 10", -450], ["#52b788", "new uranium: about 9 in 10", 40]].map(([c, n, x]) => { const g = nG(s.cht);
+      el("rect", xA({x, y: 310, width: 28, height: 28, rx: 6, fill: c, "stroke-width": 3}), g); xT(g, x + 40, 333, n, 26, INK, {class: "", "text-anchor": "start"}); return g; });
+    s.src = xT(s.cht, 0, 366, "Orano; World Nuclear Association", 20, "#6c757d", {class: ""}); }
+  s.bM = xBud(st, "momo"); s.bB = xBud(st, "basil");
   // v3: Heart points at France and asks (fr1); Pip says what goes in and comes out, and reads the sign (frP)
   s.run = t => { const a = (w, f) => xW("fr1", w, f), p = (w, f) => xW("frP", w, f), t0 = SC.worldFR.t0, t1 = SC.worldFR.t1;
     eCam(s.cam, t, [[t0, 760, 480, 1], [t1 + .5, M.hague[0] + 160, M.hague[1] + 120, 1.3]]);
     g19PinRun(s.pin, M.hague[0], M.hague[1], t, t0 + .1, 1); popAt(s.lbl, M.hague[0] + 20, M.hague[1] - 140, t, t0 + .3);
-    popAt(s.box, SHORT ? 1000 : 1230, SHORT ? 980 : 470, t, a("plant", .3), SHORT ? .85 : 1); const k = ease(ramp(t, p("used", .45), p("new", .7)));
+    const tB2 = xW("frM", "but", .05) - .35, bo = 1 - ramp(t, tB2 - .25, tB2 + .1); popAt(s.box, SHORT ? 1000 : 1210, SHORT ? 980 : 530, t, a("plant", .3), SHORT ? .85 : 1); op(s.box, ramp(t, a("plant", .3) - .05, a("plant", .3) + .1) * bo); const k = ease(ramp(t, p("used", .45), p("new", .7)));
     tf(s.rU, `translate(${lerp(-260, -170, k)} -10)`); tf(s.arr, `translate(0 -10) scale(${k})`); tf(s.rN, `translate(170 -10) scale(${Math.max(0, pop(t, p("new", .7)))})`);
     tf(s.shine, `translate(${170 - 12} -10) scale(${ramp(t, p("new", .7) + .2, p("new", .7) + .5)} 1)`); op(s.shine, .7 * ramp(t, p("new", .7) + .2, p("new", .7) + .5));
-    popAt(s.y50, 760, SHORT ? -180 : 840, t, p("sign", .6)); 
-    xShow(s.bP, 140, 945, 290 * Math.max(0, pop(t, t0 + .4)) + .01, xPz("frP", t, "thinking", "pointing"), t, {}); };
+    popAt(s.y50, 760, SHORT ? -180 : 840, t, p("sign", .6)); op(s.y50, ramp(t, p("sign", .6) - .05, p("sign", .6) + .1) * bo); op(s.lbl, ramp(t, t0 + .25, t0 + .4) * bo);
+    const m = (w, f) => xW("frM", w, f), b = (w, f) => xW("frB", w, f), sM = xSeg("frM"), sB = xSeg("frB"), out = ease(ramp(t, tB2 - .3, tB2 + .05));
+    xShow(s.bP, 140, 945, 290 * Math.max(0, pop(t, t0 + .4)) * (1 - out) + .01, xPz("frP", t, "thinking", "pointing"), t, {op: out < .99 ? 1 : 0});
+    if (!sM) { op(s.pB, 0); op(s.bM, 0); op(s.bB, 0); return; }
+    popAt(s.pB, 800, 440, t, tB2); const inB = ease(ramp(t, sB.t0 - .6, sB.t0 - .1));
+    xShow(s.bM, 140, 945, 290 * Math.max(0, pop(t, tB2 + .1)) + .01, t < sM.t0 - .25 ? "thinking" : t <= sM.t1 + .15 ? "sit" : t < sB.t0 + 1 ? "pointing" : "thinking", t, {op: t > tB2 + .1 ? 1 : 0});
+    xShow(s.bB, lerp(1900, 1500, inB), 945, 290, t < sB.t0 - .25 ? "thinking" : t <= sB.t1 + .15 ? "sit" : "pointing", t, {op: inB > .01 ? 1 : 0});
+    const tAr = m("arrow", .3), tRo = m("round", .4), tNe = m("new", .45), tUs = m("used", .55), tOn = m("once", .6), tSt = m("stored", .6), tRc = m("recycled", .7);
+    s.fA.forEach((g, i) => { const k = Math.exp(-Math.pow((t - tAr - i * .22) / .18, 2)); tf(g, `translate(${s.ax[i]} ${s.fy - 80}) scale(${(.4 * (1 + .35 * k)).toFixed(3)})`); });
+    s.back.forEach((e, i) => op(e, ramp(t, tRo - .3 + i * .04, tRo - .2 + i * .04))); op(s.backH, ramp(t, tRo + .4, tRo + .5));
+    popAt(s.noX, 100, 81, t, tRo + .55); popAt(s.noL, 100, 150, t, tRo + .75);
+    /* the new rod goes into the reactor (used once), comes out dark, and goes into the cask (stored) */
+    const k1 = ease(ramp(t, tNe, tUs + .1)), k2 = ease(ramp(t, tOn + .35, tSt - .1)), k3 = ease(ramp(t, tSt - .1, tSt + .3));
+    const tx0 = k2 > 0 ? lerp(s.fx[3], s.fx[4], k2) : lerp(s.fx[2], s.fx[3], k1), ty0 = s.fy - 80 + (k2 > 0 ? -60 * Math.sin(Math.PI * k2) + 40 * k3 : -50 * Math.sin(Math.PI * k1));
+    tf(s.tok, `translate(${f1(tx0)} ${f1(ty0)}) scale(${(1 - .6 * k3).toFixed(3)})`); op(s.tok, ramp(t, tNe - .1, tNe + .05) * (1 - ramp(t, tSt + .2, tSt + .35))); op(s.tokD, .55 * ramp(t, tOn, tOn + .35));
+    op(s.fRg, .7 * on(t, tUs - .1, tOn + .6, .2) * (.8 + .2 * Math.sin(t * 14))); tf(s.fC.lid, `translate(0 ${f1(-14 * Math.max(0, Math.sin(Math.PI * ramp(t, tSt - .25, tSt + .25))))})`);
+    popAt(s.cOnce, s.fx[3], -268, t, tOn); popAt(s.cRec, s.fx[1], -268, t, tRc);
+    /* Basil's chart */
+    const tCh = b("chart", .3), tRf = b("recycled", .3), tTe = b("tenth", .45), tMo = b("most", .3), tNu = b("uranium", .5);
+    op(s.cht, ramp(t, tCh - .1, tCh + .2)); op(s.chT, 1); set(s.pBr, "height", f1(lerp(530, 710, ease(ramp(t, tCh - .45, tCh + .05))))); tf(s.cht, `translate(0 ${f1(30 * (1 - ease(ramp(t, tCh - .1, tCh + .35))))})`);
+    s.sq.forEach((e, i) => { const on1 = i === 0 ? ramp(t, tRf, tRf + .2) : ramp(t, tMo + (i - 1) * .1, tMo + (i - 1) * .1 + .15); set(e, "fill", on1 > .5 ? (i ? "#52b788" : "#7b2cbf") : "#fff");
+      const bp = i === 0 ? Math.exp(-Math.pow((t - tTe) / .2, 2)) : 0; tf(e, `translate(${-315 + i * 70} 261) scale(${(1 + .25 * bp).toFixed(3)}) translate(${315 - i * 70} -261)`); });
+    op(s.lg[0], ramp(t, tTe - .1, tTe + .1)); op(s.lg[1], ramp(t, tNu - .3, tNu - .1)); op(s.src, ramp(t, tCh, tCh + .3)); };
   return s; })();
 
 /* AROUND THE WORLD: INDIA (in1; basil2, pip2). The real map of India: "a little uranium" (a small heap), "lots of thorium" (a big heap)
@@ -160,7 +204,8 @@ S.worldSG = (() => { const s = scene("worldSG", "#48cae4", "#90e0ef"), st = xWho
   s.lSmr = g19Label(s.B, "small modular reactor", "#0077b6", 50); s.stu = chip(s.B, "2026: STUDYING", "#2a9d8f", {fs: 54}); s.small = g19Label(s.B, "smaller than a big power station", "#495057", 36);
   s.C = nG(st); eBg(s.C, "#ffd6a5", "#fdffb6"); s.qCard = xCard(s.C, "SINGAPORE, 2026", "#2a9d8f", 1100, 460); xT(s.qCard, 0, 40, "Use nuclear energy?", 80, INK, {class: ""}); s.nd = chip(s.C, "STUDYING · NOT DECIDED", "#e85d04", {fs: 54}); s.qC = eQ(s.C, 200, "#e85d04");
   s.D = nG(st); s.camD = nG(s.D); eBg(s.camD, "#caffbf", "#9bf6ff"); s.ck = xCard(s.camD, "2027: INTERNATIONAL EXPERTS CHECK", "#3a0ca3", 1160, 620);
-  s.rows = [["🛡️", "safety"], ["📦", "radioactive waste"], ["👥", "people's views"]].map(([e, n], i) => { const g = nG(s.ck); el("rect", xA({x: -60, y: -40, width: 80, height: 80, rx: 14, fill: "#fff", "stroke-width": 5}), g); g.tk = xTick(g, 30); tf(g.tk, "translate(-20 0)");
+  s.rows = [["🛡️", "safety"], ["📦", "radioactive waste"], ["👥", "people's views"]].map(([e, n], i) => { const g = nG(s.ck); g.hl = el("rect", {x: -84, y: -56, width: 900, height: 112, rx: 22, fill: "#ffe66d", opacity: 0}, g); el("rect", xA({x: -60, y: -40, width: 80, height: 80, rx: 14, fill: "#fff", "stroke-width": 5}), g);
+    g.tk = nG(g); emo(g.tk, 0, 2, 52, "🔍"); tf(g.tk, "translate(-20 0)");   /* 18 Dec (checker): a magnifier, not a tick: these are still to be checked in 2027 */
     emo(g, 90, 0, 60, e); xT(g, 150, 22, n, 60, INK, {class: "", "text-anchor": "start"}); tf(g, `translate(-380 ${-90 + i * 130})`); return g; });
   s.exp = [0, 1, 2].map(i => g19Person(s.camD, {col: ["#4361ee", "#2a9d8f", "#e76f51"][i], h: 260, skin: ["#e0ac69", "#8d5524", "#f1c27d"][i]}));
   s.bB = xBud(s.A, "basil"); s.bMB = xBud(s.B, "momo"); s.bMC = xBud(s.C, "momo"); s.bP = xBud(s.D, "pip");
@@ -174,7 +219,7 @@ S.worldSG = (() => { const s = scene("worldSG", "#48cae4", "#90e0ef"), st = xWho
     popAt(s.lSmr, 810, 140, t, m("modular", .55)); popAt(s.stu, 440, 300, t, h2("news", .5)); popAt(s.small, 810, 222, t, m("small", .5) + .5);
     eCam(s.C, t, [[tC, 810, 480, 1], [tD, 810, 470, 1.1]]); popAt(s.qCard, 810, 420, t, tC + .1, .95); popAt(s.nd, 810, 740, t, m("decided", .62)); eQRun(s.qC, 1440, 610, t, m("whether", .65));
     eCam(s.camD, t, [[tD, 810, 480, 1], [tD + 8, 780, 490, 1.06]]); popAt(s.ck, 700, 430, t, tD + .1, .88);
-    s.rows.forEach((g, i) => { const x = [p("safety", .8), p("waste", .9), p("think", .9)][i]; op(g.tk, ramp(t, x, x + .2)); tf(g.tk, `translate(-20 0) scale(${Math.max(0, pop(t, x))})`); });
+    s.rows.forEach((g, i) => { const X = [p("safety", .8), p("waste", .9), p("think", .9)], x = X[i], nx = i < 2 ? X[i + 1] : x + 1.6; op(g.tk, ramp(t, x, x + .2)); tf(g.tk, `translate(-20 0) scale(${Math.max(0, pop(t, x))})`); op(g.hl, .65 * on(t, x - .15, nx - .15, .2)); });
     s.exp.forEach((q, i) => { q.go(1320 + i * 120, 880, {dir: -1, walk: false}); op(q, ramp(t, tD + .3 + i * .15, tD + .5 + i * .15)); });
     xShow(s.bB, 1480, 945, 290 * Math.max(0, pop(t, t0 + .4)) + .01, xPz("sgB", t), t, {flip: true}); xShow(s.bMB, 130, 950, 280 * Math.max(0, pop(t, tB + .2)) + .01, xPz("sgM", t), t, {});
     xShow(s.bMC, 130, 950, 280, "sit", t, {}); xShow(s.bP, 100, 955, 250 * Math.max(0, pop(t, tD + .3)) + .01, xPz("sgP", t), t, {}); };
@@ -236,8 +281,8 @@ S.try = (() => { const s = scene("try", "#fdf0d5", "#f6d7a7"), st = xWhole(s);
   s.cA = chip(s.A, "🔍 TRY THIS!", "#e63946", {fs: 58});
   s.B = nG(st); eBg(s.B, "#e9f5db", "#cfe1b9"); s.r1 = nG(s.B); s.r2 = nG(s.B);
   el("rect", xA({x: -720, y: -170, width: 1400, height: 340, rx: 30, fill: "#fff", "stroke-width": 7}), s.r1); el("rect", xA({x: -720, y: -170, width: 1400, height: 340, rx: 30, fill: "#fff", "stroke-width": 7}), s.r2);
-  xT(s.r1, -560, 20, "dominoes", 54, INK, {class: ""}); xT(s.r2, -560, 20, "atoms", 54, INK, {class: ""}); s.d1 = xT(s.r1, 380, 20, "one knocks the next", 46, "#e85d04", {class: ""}); s.d2 = xT(s.r2, 380, 20, "one split starts the next", 46, "#3a0ca3", {class: ""});
-  s.md = []; for (let i = 0; i < 6; i++) { const d = nDomino(s.r1, 120); tf(d, `translate(${-330 + i * 75} 80)`); s.md.push(d); }
+  xT(s.r1, -560, 20, "dominoes", 54, INK, {class: ""}); xT(s.r2, -560, 20, "atoms", 54, INK, {class: ""}); s.d1 = xT(s.r1, 410, 20, "one knocks the next", 46, "#e85d04", {class: ""}); s.d2 = xT(s.r2, 380, 20, "one split starts the next", 46, "#3a0ca3", {class: ""});
+  s.md = []; for (let i = 0; i < 6; i++) { const d = nDomino(s.r1, 120); tf(d, `translate(${-375 + i * 70} 80)`); s.md.push(d); }   /* 18 Dec (checker): the last one falls clear of "one knocks the next" */
   s.at = []; [[0, 1, -320, 0], [1, 2, -150, -80], [1, 2, -150, 80], [2, 4, 20, -120], [2, 4, 20, -40], [2, 4, 20, 40], [2, 4, 20, 120]].forEach(([lv, n, x, y], i) => { const g = nG(s.r2); g.a = nNucleus(g, lv ? 30 : 36, 20 + i); g.lv = lv; g.x = x; g.y = y; s.at.push(g); });
   s.nl = []; [[-320, 0, -150, -80], [-320, 0, -150, 80], [-150, -80, 20, -120], [-150, -80, 20, -40], [-150, 80, 20, 40], [-150, 80, 20, 120]].forEach(([x1, y1, x2, y2], i) => { const n = nNeutron(s.r2, 10); n.p = [x1, y1, x2, y2]; n.lv = i < 2 ? 0 : 1; s.nl.push(n); });
   s.run = t => { const a = (w, f) => xW("try", w, f), t0 = SC.try.t0, tB = a("that's", .6) - .1, tp = a("push", .45);
@@ -292,22 +337,22 @@ S.close = (() => { const s = scene("close", "#3a0ca3", "#7209b7"), st = xWhole(s
     s.rb.forEach((b, i) => xShow(b, 125, 410 + i * 220, 200 * Math.max(0, pop(t, t0 + .15 + i * .12)) + .01, xPz(R[i], t), t, {}));
     tf(s.binB, "translate(1420 880) scale(.85)"); tf(s.kid, "translate(1150 880) scale(.75)"); xBodyLife(s.kid, t);
     s.bud.forEach((b, i) => xShow(b, [170, 400, 630][i], 900, 330, "thinking", t, {flip: i === 2}));
-    popAt(s.sign, 820, 540, t, tB + .1, .8); popAt(s.ch, 810, 250, t, tB + .3); };
+    popAt(s.sign, 820, 440, t, tB + .1, .62); popAt(s.ch, 810, 205, t, tB + .3); /* 18 Dec (checker): the sign sits above the buddies, clear of Basil's face */ };
   return s; })();
 
 /* Shorts: "Watch the full episode": soft rays, the pellet (you) beside its energy bar past 90 %, the buddies, the episode card */
 S.watchS = (() => { const s = scene("watchS", "#240046", "#7b2cbf"), st = xWhole(s);
   eBg(st, "#240046", "#7b2cbf"); s.rays = el("g", {opacity: .14}, st); for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8; el("path", {d: `M0 0 L${1900 * Math.cos(a)} ${1900 * Math.sin(a)} L${1900 * Math.cos(a + .14)} ${1900 * Math.sin(a + .14)} Z`, fill: "#fff"}, s.rays); }
-  s.pel = nPellet(st, 170, {you: true}); s.bar = nBar(st, 440, 110); s.bd = ["pip", "momo", "basil"].map(w => xBud(st, w)); s.c = chip(st, "▶ TheOneApp, Explored · EP 24", "#f72585", {fs: 52});
+  s.pel = nPellet(st, 170, {you: true}); s.bar = nBar(st, 440, 110); s.bd = ["pip", "momo", "basil"].map(w => xBud(st, w)); s.c = chip(st, "▶ TheOneApp, Explored · EP 24", "#f72585", {fs: SHORT ? 46 : 52});
   s.run = t => { const t0 = SC.watchS.t0; tf(s.rays, `translate(810 330) rotate(${t * 8})`);
     tf(s.pel, `translate(620 ${330 + 10 * Math.sin(t * 2)}) scale(${Math.max(0, pop(t, t0 - .1))})`); tf(s.bar, `translate(1000 ${560}) scale(${Math.max(0, pop(t, t0))})`); s.bar.k(.95 * ease(ramp(t, t0, t0 + 1)));
-    s.bd.forEach((b, i) => xShow(b, 470 + i * 340, 900, 330, ["thinking", "cheer", "surprised"][i], t, {flip: i === 2})); popAt(s.c, 810, 990, t, t0 + .2); };
+    s.bd.forEach((b, i) => xShow(b, SHORT ? 520 + i * 270 : 470 + i * 340, SHORT ? 930 : 900, SHORT ? 300 : 330, ["thinking", "cheer", "surprised"][i], t, {flip: i === 2}));   /* 18 Dec: clear of YouTube's buttons and of "0%" */ popAt(s.c, 810, 990, t, t0 + .2); };
   return s; })();
 
 /* "NOW YOU KNOW!": Pip, Momo and Basil say it with Heart (their mouths move with her line), then cheer as the confetti flies. */
 (function () { const N = S.nyk; if (!N) return; const g = el("g", {}, N.stage); N.buds = ["pip", "momo", "basil"].map(w => xBud(g, w));
   const R0 = N.run; N.run = t => { R0(t); const sg = xSeg("nyk"); if (!sg) return; const t1 = sg.t1 + .1;
-    xTalk.all = true; const X = SHORT ? [250, 600, 950] : [140, 600, 1060], Y = SHORT ? 1150 : 1000, H = SHORT ? 330 : 300;
+    xTalk.all = true; const X = SHORT ? [250, 540, 830] : [140, 600, 1060], Y = SHORT ? 1090 : 1000, H = SHORT ? 290 : 300;   /* 18 Dec: in a Short, clear of YouTube's buttons (right 160 px, bottom 320 px) */
     N.buds.forEach((b, i) => { const k = Math.max(0, pop(t, sg.t0 - .5 + i * .06, .4)); xShow(b, X[i], Y + (t > t1 ? -30 * Math.abs(Math.sin((t - t1) * 6 + i)) : 0), H * k + .01, t <= t1 ? "sit" : "cheer", t, {}); });
     xTalk.all = false; }; })();
 /* ======================================================================================================================
@@ -321,7 +366,7 @@ S.watchS = (() => { const s = scene("watchS", "#240046", "#7b2cbf"), st = xWhole
 const xStar = (p, r, col) => el("path", {d: `M0 ${-r} Q${r * .16} ${-r * .16} ${r} 0 Q${r * .16} ${r * .16} 0 ${r} Q${-r * .16} ${r * .16} ${-r} 0 Q${-r * .16} ${-r * .16} 0 ${-r} Z`, fill: col, stroke: INK, "stroke-width": 3}, p);
 S.subx = (() => { const s = scene("subx", "#0F6E8C", "#0F6E8C"), st = xWhole(s);
   xBg(st, "#0F6E8C"); s.rays = el("g", {opacity: .28}, st); for (let i = 0; i < 14; i++) { const a = i * Math.PI / 7; el("path", {d: `M0 0 L${1900 * Math.cos(a)} ${1900 * Math.sin(a)} L${1900 * Math.cos(a + .14)} ${1900 * Math.sin(a + .14)} Z`, fill: "#ffd34d"}, s.rays); }
-  const X = [330, 810, 1290], IY = 280, FY = 1000, BH = SHORT ? 440 : 360;
+  const X = SHORT ? [400, 760, 1120] : [330, 810, 1290], IY = 280, FY = 1000, BH = SHORT ? 400 : 360, SK = SHORT ? .86 : 1;   /* 18 Dec: in a Short, SUBSCRIBE and Basil keep out of the right 160 px */
   const ring = (x, y, col) => { const g = el("g", {opacity: 0}, st); g.c = el("circle", {cx: x, cy: y, r: 90, fill: "none", stroke: col}, g); g.st = [];
     for (let i = 0; i < 10; i++) g.st.push(xStar(el("g", {}, g), 16, "#FFF6B0")); g.x = x; g.y = y; return g; };
   const ringRun = (g, t, a) => { const u = t - a; if (u < 0 || u > .6) { op(g, 0); return; } const e = 1 - Math.pow(1 - u / .6, 3); op(g, 1 - e);
@@ -362,7 +407,7 @@ S.subx = (() => { const s = scene("subx", "#0F6E8C", "#0F6E8C"), st = xWhole(s);
     s.notes.forEach((g, i) => { const v = u - i * .28; if (v < 0 || v > 1.6) { op(g, 0); return; } op(g, 1 - ramp(v, 1.1, 1.6));
       tf(g, `translate(${X[1] + (i % 2 ? 1 : -1) * (130 + 40 * v) + 18 * Math.sin(v * 6)} ${IY - 50 - 170 * v}) rotate(${12 * Math.sin(v * 5)})`); });
     // SUBSCRIBE
-    [sx, sy] = popK(t, sub - .1, sub + B); const son = t >= sub + B + .05; tf(s.sub, `translate(${X[2]} ${IY}) scale(${sx} ${sy})`);
+    [sx, sy] = popK(t, sub - .1, sub + B); const son = t >= sub + B + .05; tf(s.sub, `translate(${X[2]} ${IY}) scale(${sx * SK} ${sy * SK})`);
     set(s.subR, "fill", son ? "#5E6B7A" : "#E1251B"); op(s.subOff, son ? 0 : 1); op(s.subOn, son ? 1 : 0); ringRun(s.ring3, t, sub + B + .05);
     const uc = t - sub - B - .05; s.conf.forEach((c, i) => { if (uc < 0 || uc > 1.6) { op(c.g, 0); return; } op(c.g, 1 - ramp(uc, 1.1, 1.6));
       tf(c.g, `translate(${X[2] + Math.cos(c.a) * c.v * uc} ${IY + Math.sin(c.a) * c.v * uc * .8 + 420 * uc * uc}) rotate(${uc * 360 + i * 25})`); });

@@ -20,7 +20,7 @@ THINK = "Think about it! Christmas in Singapore is hot, but in New York it snows
 
 SEG = [
   # ---- 0:00 COLD OPEN (silent): a neighbourhood supermarket entrance; the pupil drops a used AA battery into the battery bin, CLUNK
-  {"id": "c0", "scene": "coldOpen", "silent": 4.0, "sfx": [["hum@-14", 0.0], ["door_open@-6", 0.2], ["ep03_roll@-8", 0.6], ["ep03_clank", 2.75], ["pop", 3.3]]},
+  {"id": "c0", "scene": "coldOpen", "silent": 4.0, "sfx": [["hum@-14", 0.0], ["door_open@-6", 0.2], ["ep03_clank", 2.75], ["pop", 3.3]]},
   # v3 (18 Dec): Heart only asks; Momo says what happens to a used battery herself
   {"id": "hook", "scene": "coldOpen", "text": "When a battery runs out, where does it go?", "sfx": [["pop", "go"]]},
   {"id": "hookM", "scene": "coldOpen", "who": "momo", "text": "Into the battery bin! What it's made of gets recycled, and used again.", "sfx": [["ep03_clank@-8", "bin"], ["sparkle", "used"]]},
@@ -60,11 +60,17 @@ SEG = [
   {"id": "j4c", "scene": "mwUsed", "who": "momo", "text": "So nearly all the fuel is still here! The meter says more than ninety percent of its energy is still inside!", "hold": 0.4},
   {"id": "j4d", "scene": "mwUsed", "soft": True, "text": "Then why can't the reactor keep using it? Watch that neutron. Where does it go?"},
   {"id": "j4e", "scene": "mwUsed", "who": "basil", "text": "Into a leftover bit. Gulp! It got swallowed, and nothing split."},
-  {"id": "j4f", "scene": "mwUsed", "who": "pip", "text": "So the leftover bits get in the way, like ash in a campfire. The chain can't keep going. Momo was right!", "hold": 0.3},
+  {"id": "j4f", "scene": "mwUsed", "who": "pip", "text": "So the leftover bits get in the way, like ash in a campfire. The chain can't keep going. Momo was right!"},
+  # 18 Dec (checker): the main reason too, read by the buddies off the squares: the easy-to-split U-235 runs low (about 4 in 100 in new
+  # fuel, about 1 in used fuel); most of what is left is U-238, which only fast reactors can use (US DOE; World Nuclear Association)
+  {"id": "j4g", "scene": "mwUsed", "who": "momo", "text": "Only partly! Look at the yellow squares: the easy-to-split uranium, U two thirty-five. New fuel had about four. Now only one is left!"},
+  {"id": "j4h", "scene": "mwUsed", "who": "basil", "text": "So the easy-to-split kind is running out! Most of what's left is U two thirty-eight, and only special fast reactors can use that.", "hold": 0.3},
   {"id": "j5", "scene": "mwPool", "silent": 2.6},
   {"id": "j5a", "scene": "mwPool", "soft": True, "text": "Now we're used fuel, at the bottom of a deep pool. Read the thermometer. Are we cold?"},
-  {"id": "j5b", "scene": "mwPool", "who": "basil", "text": "No, we're still hot! Look, heat is still coming off us. So the water is here to cool us down."},
-  {"id": "j5c", "scene": "mwPool", "soft": True, "text": "That blue glow is real: it's called Cherenkov light. Now listen to the meter, down here, and up at the top. What do you notice?"},
+  {"id": "j5b", "scene": "mwPool", "who": "basil", "text": "No, we're still hot! Look, heat is still coming off us, and it's warming the water."},
+  {"id": "j5g", "scene": "mwPool", "who": "momo", "text": "And see the pipes? Warm water flows out to be cooled, and cool water flows back in. So the water keeps cooling us down!"},
+  {"id": "j5h", "scene": "mwPool", "who": "basil", "text": "Whoa, look! The water right next to us is glowing. It's blue light, not green goo!"},
+  {"id": "j5c", "scene": "mwPool", "soft": True, "text": "It's called Cherenkov light. Now listen to the meter, down here, and up at the top. What do you notice?"},
   {"id": "j5d", "scene": "mwPool", "who": "pip", "text": "Down here it clicks like mad. Up at the top, it's almost quiet! Something is coming off us, and the water blocks it."},
   {"id": "j5e", "scene": "mwPool", "soft": True, "text": "It's called radiation. Now read the sign. Why must the workers stay up there?"},
   {"id": "j5f", "scene": "mwPool", "who": "momo", "text": "Radiation can harm living things, and nobody can see it or feel it. So six metres of water keeps the workers safe!", "hold": 0.3},
@@ -79,7 +85,9 @@ SEG = [
   {"id": "momo1", "scene": "bin", "who": "momo", "text": "But most of its energy is still inside. Couldn't we recycle it?", "sfx": [["ep03_clank@-10", 0.2], ["sparkle", "recycle"]]},
   # ---- THE WORLD (a soft music bed), v3: Heart points at the evidence (a map, a sign, a card) and asks; a buddy reads it and says it
   {"id": "fr1", "scene": "worldFR", "text": "Does anyone recycle it? Look at France! What goes into this plant, and what comes out?", "sfx": [["whoosh", "anyone"], ["ping", "france+0.4"], ["pop", "plant"]]},
-  {"id": "frP", "scene": "worldFR", "who": "pip", "text": "Used fuel goes in, and new fuel comes out! And look, the sign says: recycling since the nineteen seventies!", "sfx": [["sparkle", "new"], ["ding", "nineteen"]]},
+  {"id": "frP", "scene": "worldFR", "who": "pip", "text": "Used fuel goes in, and some new fuel comes out! And look, the sign says: recycling since the nineteen seventies!", "sfx": [["sparkle", "new"], ["ding", "nineteen"]]},
+  {"id": "frM", "scene": "worldFR", "who": "momo", "text": "But the arrow doesn't go round again. The new fuel is used once, and then it's stored. So it's only recycled once!", "sfx": [["whoosh", "arrow"], ["thud@-8", "stored"], ["pop", "once#2"]]},
+  {"id": "frB", "scene": "worldFR", "who": "basil", "text": "And this chart says recycled fuel makes only about one tenth of France's nuclear power. Most still comes from new uranium!", "sfx": [["pop", "chart"], ["ding", "tenth"]]},
   {"id": "us1", "scene": "worldUS", "text": "And the USA? Look at the sign by its power stations. What do you notice?", "sfx": [["whoosh", "usa"], ["pop", "sign"]]},
   {"id": "usB", "scene": "worldUS", "who": "basil", "text": "No recycling today! The used fuel just stays there, in rows and rows of casks.", "sfx": [["ep03_stamp@-8", "no"], ["thud@-6", "rows"]]},
   {"id": "usP", "scene": "worldUS", "who": "pip", "text": "And this card says more than ninety thousand tonnes are stored, mostly at the power stations!", "sfx": [["pop", "card"], ["ding", "ninety"]]},
@@ -141,11 +149,11 @@ BEDS = [["pad_wonder", "fr1", "pip2", -16], ["pad_wonder", "close", "close2", -1
 spec = {"episode": "SAU EP24", "title": "Is nuclear waste really waste? Used fuel still holds most of its energy",
         "tag": "🌏 TheOneApp, Explored · EP 24 · Nuclear waste",
         "intro": {"goals": [["⚛️", "Shrink into a nuclear power station", "shrink"], ["🔍", "Test Momo's idea", "idea"]]},
-        "next": ["NEXT TIME", "Why is Christmas hot here,", "and snowy in New York? 🎄"], "endChip": "🌏 TheOneApp, Explored · a new episode every day",
+        "next": ["NEXT TIME", "Why is Christmas hot here,", "and cold in New York? 🎄"], "endChip": "🌏 TheOneApp, Explored · a new episode every day",
         "close": {"rows": [["🔋", "Most of its energy is still inside", "most", 0, "#2d6a4f"], ["♻️", "Some countries recycle it", "countries", 0, "#3a86ff"], ["⚖️", "Costly, guarded, some waste left", "costly", 0, "#e85d04"]]},
         "kws": [["j2a", "neutron", "NEUTRON", "#3a86ff"], ["j2d", "fission", "FISSION", "#e85d04"], ["j3a", "chain", "CHAIN REACTION", "#d00000"],
                 ["j5e", "radiation", "RADIATION", "#7b2cbf"], ["inP", "plutonium", "PLUTONIUM", "#6c757d"], ["tbP", "nuclear", "NUCLEAR ENERGY", "#f4a261"]],
-        "beds": BEDS, "segments": SEG, "outro": 4.2}
+        "beds": BEDS, "segments": SEG, "outro": 6.8}   # 18 Dec: 6.8 s keeps NEXT TIME up for about 3.7 s
 
 # ---- checks: the teacher's rules the kit can test
 ids = [s["id"] for s in SEG]
@@ -196,13 +204,16 @@ S1 = [{"id": "q1", "scene": "qcard", "text": "Is nuclear waste really waste?", "
       ep("j4d", text="So why can't the reactor keep using it? Watch that neutron.", new_cut=True),
       ep("j4e", text="A leftover bit swallowed it. Gulp! Nothing split.", new_cut=True),
       ep("j4f", text="So the leftover bits get in the way, and the chain can't keep going!", new_cut=True),
+      ep("j4g", text="But look at the yellow squares: the easy-to-split uranium. New fuel had about four. Now only one is left!", new_cut=True),
+      ep("j4h", text="So it's running out! And most of the rest, only special fast reactors can use.", new_cut=True),
       WATCH, NYK_S, SUB_S]
-# Short 2: "Why is used nuclear fuel kept under water?" (still hot; the real blue Cherenkov light; the meter down here and up at the top; the sign)
+# Short 2: "Why is used nuclear fuel kept under water?" (still hot; Basil sees the blue glow and Heart names it, Cherenkov light; the meter down here and up at the top; the sign)
 S2 = [{"id": "q2", "scene": "qcard", "text": "Why is used nuclear fuel kept under water?", "new": True},
       ep("j5", silent=1.8),
       ep("j5a", text="This is used nuclear fuel, at the bottom of a deep pool. Read the thermometer. Is it cold?", new_cut=True),
       ep("j5b", text="No, it's still hot! So the water is here to cool it down.", new_cut=True),
-      ep("j5c"),
+      ep("j5h", text="Whoa, look! The water right next to it is glowing blue!", new_cut=True),
+      ep("j5c"),   # 18 Dec: Heart only names the glow a buddy saw
       ep("j5d", text="Down here it clicks like mad. Up at the top, it's almost quiet! The water blocks something.", new_cut=True),
       ep("j5e", text="It's called radiation. Read the sign. Why must workers stay up there?", new_cut=True),
       ep("j5f", text="It can harm living things, and nobody can see or feel it. So the water keeps them safe!", new_cut=True),
@@ -223,7 +234,7 @@ def est(s):
     if s["id"] == "nyk": return 0.7
     w = len(s["text"].split()); r = 2.35 if s.get("soft") else 2.9 if s.get("who") else 2.6
     return max(1.3, w / r) + s.get("hold", 0)
-for name, segs, outro in (("episode", SEG, 4.2), ("short1", S1, 1.6), ("short2", S2, 1.6)):
+for name, segs, outro in (("episode", SEG, 6.8), ("short1", S1, 1.6), ("short2", S2, 1.6)):
     t = 0
     rows = []
     for s in segs:

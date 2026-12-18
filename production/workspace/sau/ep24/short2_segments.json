@@ -42,10 +42,17 @@
    "new_cut": true
   },
   {
+   "id": "j5h",
+   "scene": "mwPool",
+   "who": "basil",
+   "text": "Whoa, look! The water right next to it is glowing blue!",
+   "new_cut": true
+  },
+  {
    "id": "j5c",
    "scene": "mwPool",
    "soft": true,
-   "text": "That blue glow is real: it's called Cherenkov light. Now listen to the meter, down here, and up at the top. What do you notice?"
+   "text": "It's called Cherenkov light. Now listen to the meter, down here, and up at the top. What do you notice?"
   },
   {
    "id": "j5d",

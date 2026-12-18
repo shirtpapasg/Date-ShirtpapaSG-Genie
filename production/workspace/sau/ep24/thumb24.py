@@ -1,5 +1,5 @@
 """ep24/thumb24.py: EP24 v2's three thumbnails, each from its own video's clean page (header, captions and key words removed).
-Episode: the used-fuel pool glowing blue (real Cherenkov light), the buddies in their bubbles; the series pill, the title "IS NUCLEAR WASTE"
+Episode: the used-fuel pool glowing blue (real Cherenkov light, at its brightest), the buddies in their bubbles; the series pill, the title "IS NUCLEAR WASTE"
 (white) "REALLY WASTE?!" (yellow) and the hook "It glows BLUE?!" with a yellow border. 1920x1080 -> 1280x720 JPG.
 Shorts: the scene alone, the pill, a two-tone title and one hook line, words clear of faces. 1080x1920 -> 720x1280 JPG.
 All words sit 40 px or more from every edge, in the final 1280x720 / 720x1280 JPGs too (18 Dec: 60 px or more at full size); the page's progress bar is pushed off the bottom edge (no dark strip).
@@ -10,11 +10,12 @@ import json, os, subprocess, glob, sys
 H = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(H); E = 'ep24'; T = '/dev/shm/ep24/thumbs'; os.makedirs(T, exist_ok=True)
 env = dict(os.environ, NODE_PATH=subprocess.run(['npm', 'root', '-g'], capture_output=True, text=True).stdout.strip(), TMPDIR='/dev/shm/ep24/tmpt')
 os.makedirs('/dev/shm/ep24/tmpt', exist_ok=True)
-LIBS = f'common.js,geo_map.js,{E}/geo24.js,{E}/kid24.js,{E}/spr24.js,{E}/mouth24.js,{E}/lib24.js,buddy_motion.js,{E}/kit24.js,kit_fixes.js,{E}/scenes.js,{E}/scenes2.js,{E}/pov.js,{E}/mw24.js'
+LIBS = f'common.js,geo_map.js,{E}/geo24.js,{E}/kid24.js,{E}/spr24.js,{E}/mouth24.js,{E}/lib24.js,buddy_motion.js,{E}/kit24.js,kit_fixes.js,{E}/scenes.js,{E}/scenes2.js,{E}/pov.js,{E}/mw24.js,{E}/thumb_hide24.js'
 C = {'ep24': dict(at=192.15, W=1920, Hh=1080),
      'short1': dict(at=19.2, tf='translate(0 250)', under='#bcd8ea', W=1080, Hh=1920, white=['IS NUCLEAR WASTE'], yellow='REALLY WASTE?', size=[98, 116], banner='Count the squares!', bs=84),
      'short2': dict(at=13.0, tf='translate(540 1075) scale(1.08) translate(-540 -1000)', W=1080, Hh=1920, white=['WHY IS USED FUEL'], yellow='UNDER WATER?', size=[104, 124], banner='It glows blue!', bs=88)}
-C['ep24']['at'] = round(next(x['t0'] for x in json.load(open(f'{E}/ep24_tl.json'))['scenes'] if x['scene'] == 'mwPool') + 2.35, 2)   # the pool, just as the last assembly is set down
+for n, d in (('ep24', .25), ('short2', .3)):   # 18 Dec (checker: the thumbnails promised a glow they did not show): the moment Basil says "blue", when the pool glows brightest
+    C[n]['at'] = round(json.load(open(f'{E}/{n}_tl.json'))['cues']['j5h']['blue'] + d, 2)
 fonts = os.path.relpath(f'{H}/fonts/node_modules/@fontsource/fredoka/files', T)
 HEAD = '''<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{{font-family:Fredoka;font-weight:700;src:url({f}/fredoka-latin-700-normal.woff2)}}

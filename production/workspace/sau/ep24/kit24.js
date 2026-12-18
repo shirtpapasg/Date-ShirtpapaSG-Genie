@@ -63,14 +63,13 @@ function nShop(p, o = {}) { const g = nG(p); xBg(g, xGrad([[0, "#f8f9fa"], [1, "
   el("rect", {x: -200, y: 876, width: 2100, height: 10, fill: "#8d8174"}, g);
   return g; }
 
-/* a shopping trolley (side view) with a grown-up's hand on the handle; wheels at y = 0 */
+/* a shopping trolley (side view), parked; wheels at y = 0. 18 Dec 2026 (checker): the grown-up's sleeve and hand on the handle are gone
+   (an arm with no body); the trolley stands still by the shelves */
 function nTrolley(p) { const g = nG(p);
   el("path", xA({d: "M-160 -300 L160 -300 L130 -80 L-130 -80 Z", fill: "#dee2e6", "fill-opacity": .6, "stroke-width": 8}), g);
   for (let i = 1; i < 6; i++) el("path", {d: `M${-160 + i * 53} -300 L${-130 + i * 43} -80`, stroke: "#6c757d", "stroke-width": 5}, g);
   el("path", xA({d: "M160 -300 L210 -360 H250", fill: "none", "stroke-width": 9}), g); el("path", xA({d: "M-130 -80 L-150 -20 H150 L130 -80", fill: "none", "stroke-width": 8}), g);
   [-120, 120].forEach(x => el("circle", xA({cx: x, cy: -14, r: 16, fill: "#495057", "stroke-width": 5}), g));
-  el("path", xA({d: "M250 -380 Q330 -390 380 -420 L400 -360 Q330 -330 252 -340 Z", fill: "#457b9d", "stroke-width": 6}), g);   // a sleeve
-  el("ellipse", xA({cx: 250, cy: -360, rx: 30, ry: 24, fill: "#c68642", "stroke-width": 6}), g);                                // the hand
   return g; }
 
 /* a generic power station by the sea (not a real plant): the reactor building (a dome), the turbine hall, a vent stack; ground line y = 0 */
@@ -119,7 +118,7 @@ function nBar(p, H = 480, w = 120) { const g = nG(p);
   el("rect", xA({x: -w / 2, y: -H, width: w, height: H, rx: 20, fill: "#fff", "stroke-width": 8}), g);
   g.f = el("rect", {x: -w / 2 + 8, y: -8, width: w - 16, height: 0, rx: 12, fill: xGrad([[0, "#ffe14d"], [1, "#ff9f1c"]])}, g);
   el("path", {d: `M${-w / 2 - 26} ${-H * .9} H${w / 2 + 26}`, stroke: "#e63946", "stroke-width": 7, "stroke-dasharray": "14 9"}, g);
-  g.l90 = xT(g, -w / 2 - 80, -H * .9 + 16, "90%", 44, "#e63946"); xT(g, -w / 2 - 72, 0, "0%", 36, INK, {class: ""}); xT(g, -w / 2 - 86, -H + 14, "100%", 36, INK, {class: ""});
+  g.l90 = xT(g, -w / 2 - 80, -H * .9 + 16, "90%", 44, "#e63946"); xT(g, -w / 2 - 72, 0, "0%", 36, INK, {class: ""}); xT(g, -w / 2 - 86, -H - 10, "100%", 36, INK, {class: ""});   // 18 Dec: "100%" above the bar's top, clear of "90%"
   emo(g, 0, -H - 60, 70, "⚡");
   g.k = v => { const h = (H - 16) * clamp(v); set(g.f, "y", -8 - h); set(g.f, "height", Math.max(.1, h)); }; g.k(0); return g; }
 

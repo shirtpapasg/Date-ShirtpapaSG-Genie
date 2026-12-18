@@ -21,7 +21,7 @@ function eMark(p, text, good) { const g = nG(p), w = text.length * 34 + 190; el(
   const m = good ? xTick(g, 34) : xCross(g, 30); tf(m, `translate(${-w / 2 + 70} 0)`); xT(g, 40, 22, text, 62, good ? "#2d6a4f" : "#d62828", {class: ""}); return g; }
 
 /* ======================================================================================================================
-   COLD OPEN (c0 silent, the hook, Basil). A neighbourhood supermarket entrance in Singapore: a trolley with a grown-up's hand on it; the
+   COLD OPEN (c0 silent, the hook, Basil). A neighbourhood supermarket entrance in Singapore: a parked trolley; the
    series pupil walks to the battery-and-bulb bin and drops a used AA battery in: CLUNK! -> on "recycle" what a battery is made of goes to be
    used again -> on "But used fuel" a single fuel rod appears beside the battery; "nuclear waste" in quotes -> on "most of its energy" an
    energy bar beside it, almost full -> on "So" a big "?" -> Basil's close-up: "Nuclear waste? That's glowing green goo!": the card
@@ -41,7 +41,7 @@ S.coldOpen = (() => { const s = scene("coldOpen", "#f8f9fa", "#e9ecef"), st = xW
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, t >= tC);
     // A: the pupil walks in from the left, reaches the bin, drops the battery: CLUNK at 2.75 s
     const tw = c0 ? c0.t0 : t0, kw = ease(ramp(t, tw, tw + 1.6)), x = lerp(420, 860, kw), walk = kw < 1 ? Math.sin((t - tw) * 9) : 0;
-    tf(s.tro, `translate(${lerp(-80, 120, kw)} 880)`); tf(s.bin, "translate(1180 880)"); tf(s.kid, `translate(${x} 880)`); xBodyLife(s.kid, t);
+    tf(s.tro, "translate(60 880)"); /* 18 Dec: parked (no hand pushes it now) */ tf(s.bin, "translate(1180 880)"); tf(s.kid, `translate(${x} 880)`); xBodyLife(s.kid, t);
     tf(s.kid.legN, `translate(16 -120) rotate(${22 * walk})`); tf(s.kid.legF, `translate(-14 -120) rotate(${-22 * walk})`);
     const reach = ease(ramp(t, tw + 1.8, tw + 2.3)); tf(s.kid.armN, `translate(10 -300) rotate(${-8 - 92 * reach})`);
     const hx = x + 10 + 150 * Math.sin((8 + 92 * reach) * Math.PI / 180) * .8, hy = 880 - 300 * .8 + 150 * Math.cos((8 + 92 * reach) * Math.PI / 180) * .8, fall = ramp(t, tw + 2.4, tw + 2.75);

@@ -69,6 +69,20 @@
    "new_cut": true
   },
   {
+   "id": "j4g",
+   "scene": "mwUsed",
+   "who": "momo",
+   "text": "But look at the yellow squares: the easy-to-split uranium. New fuel had about four. Now only one is left!",
+   "new_cut": true
+  },
+  {
+   "id": "j4h",
+   "scene": "mwUsed",
+   "who": "basil",
+   "text": "So it's running out! And most of the rest, only special fast reactors can use.",
+   "new_cut": true
+  },
+  {
    "id": "watch",
    "scene": "watchS",
    "text": "Watch the full episode on TheOneApp, Explored.",
