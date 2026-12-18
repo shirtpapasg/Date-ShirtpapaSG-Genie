@@ -293,6 +293,7 @@ function buddy0(who, x, y, h, t, o = {}) { h *= SIZE_K[who] || 1;
     if (fa) lift = -14 * (h / 380) * Math.sin(Math.PI * q);
     else { const sq = .05 * Math.pow(1 - q, 2); sy = 1 - sq; sx = 1 + .8 * sq; }
     if (!hasB && !fa) { lift = -6 * (h / 380) * Math.sin(Math.PI * q); } }
+  if (window.SITSKIN) name = SITSKIN(who, t, name);   /* S1 EP6 QA round 4: Pip's serious talking frames (spr6/) in grave lines */
   if (!SPR[name]) name = `${who}_sit_closed`;
   // P4 EP4 (the doctor costumes, as P4 EP2 v3's lib.js): from window.COSTUME_T0 every painting is swapped for its doctor version
   // <who>_doc_<pose> (../p4ep02/costume_bake.py; same canvas, so face boxes, paws and bubbles are unchanged). EP4: on from the first frame.

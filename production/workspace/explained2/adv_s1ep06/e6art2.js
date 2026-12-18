@@ -16,6 +16,12 @@ const GRAVE6 = () => window._GRV || (window._GRV = [[0, MK("title")], [CB("a103"
 // QA round 2 (interim, until the serious-face paintings come): in the grave stretches Momo's sitting / talking painting never shows the
 // closed ":3" smile: the half-open frame stands in for it (lib.js MOUTHMIN)
 window.MOUTHMIN = (who, t) => who === "momo" && grave6(t) ? 1 : 0;
+// QA round 4 (18 Dec, "yes show"): Pip is seen again in the grave lines (the back-turned shots of round 3 are undone) but his smile is gone: the
+// sitting frames are swapped for spr6/pip_grave_* (make_pip_grave.py: the same paintings, the mouth repainted flat / small "o" / open "o", no
+// smile) in the lines below and everywhere grave6() is true
+for (const s of ["closed", "half", "wide", "blink", "half_blink", "wide_blink"]) SPR["pip_grave_" + s] = { ...SPR["pip_sit_" + s], file: `spr6/pip_grave_${s}.png` };
+const PIPSERIOUS = ["c06", "c09", "a103", "a114", "a204", "a205", "a301", "a305", "a317", "a322", "x05", "x06", "x13"];
+window.SITSKIN = (who, t, name) => who === "pip" && name.startsWith("pip_sit_") && SPR["pip_grave_" + name.slice(8)] && (grave6(t) || PIPSERIOUS.some((id) => t >= CB(id) - .4 && t <= LB(id) + .6)) ? "pip_grave_" + name.slice(8) : name;
 // a buddy as a dark shape (the run through the dark hall, the foot of the ladder at night): no grin to read
 const dim6 = (inner, k = .3) => `<filter id="dim6k${Math.round(k * 100)}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${k} 0 0 0 .012  0 ${k} 0 0 .018  0 0 ${n2(k * 1.15)} 0 .04  0 0 0 1 0"/></filter><g filter="url(#dim6k${Math.round(k * 100)})">${inner}</g>`;
 const grave6 = (t) => GRAVE6().some(([a, b]) => t >= a && t < b);

@@ -97,7 +97,7 @@ SEQ1 = [
  ("say", "a309", B, "That fish just ate all three. I like that fish.", o(pre=.3)),
  ("say", "a310", M, "Guppies. They eat wrigglers all day. This pond has been guarding the estate.", o()),
  *mus("chase", 7.0),
- ("say", "a311", M, "The pump! Pip's in the pull!", o(pre=.3)),
+ ("say", "a311", M, "The pump's pulling Pip in!", o(pre=.3)),
  *mus("roar", 3.0),
  ("say", "a312", B, "Grab my tail. Do not argue with me.", o(pre=.3)),
  ("say", "a313", H, "Out. Now!", o(post=.1)),

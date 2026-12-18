@@ -234,6 +234,34 @@ Picture only: no spoken word, cue, timing or shot length changed; the round-1 so
   his back pose would hide it, and his sitting frames smile. Still needs the serious painting.
 - Files: `adventure_s1ep06_2d_body_v3.mp4`, `_full_v3.mp4`, `_preview720_v3.mp4` (scratchpad `adv_ep06/`; not committed).
 
+## QA round 4 (18 Dec 2026): the teacher's three answers -> body_v5 and the final v5
+Answers: (1) the flood opening is good, kept as it is (`ep06_flood_open_v1.mp4`, 7.000 s, unchanged); (2) Pip "yes show" in the grave lines;
+(3) re-record "Pip's in the pull!" as "The pump's pulling Pip in!".
+- **Pip's face back, not smiling.** The 13 shots where round 3 turned Pip's back (c06, c09, a103, a114, a204, a205, a301, a305, a317, a322, x05,
+  x06, x13) show his sitting / talking painting again. No non-smiling TALKING painting exists (the other poses, thinking / oops / surprised, are
+  single frames with no mouth movement, and thinking / oops still smile a little), so `make_pip_grave.py` repaints only the mouth of the six sit
+  frames into `spr6/pip_grave_*` (the smile and the cheek dimples inpainted away from the smooth muzzle; flat mouth with the corners a little down
+  when closed, a small round "o" when half open, a larger "o" when open; same 900x672 canvas and anchors). `lib.js` calls `window.SITSKIN`
+  (`e6art2.js`) which swaps Pip's sit frames for the grave ones in those 13 lines and in every `grave6()` stretch, so he never smiles in a grave
+  moment, speaking or listening. Looked at in stills at the sprite level and in the shots (contact sheet v5). Pip's pointing / thinking gestures of
+  round 2 are not back (the speaker's mouth moves; the map and loop stay beside him).
+- **a311 re-recorded (Momo):** "The pump's pulling Pip in!" (the old "The pump! Pip's in the pull!" was 2.072 s, the new take 1.475 s). Words
+  needed `pump's` and `pulling` in the aligner (`make_voice.py` EXTRA; forced alignment ok). `pad_a311.py` pads the clip with silence to 2.072 s so
+  no later line, cue or mark moves; `fix_a311.py` (the vowel of "pull") is retired. `tl_p1.json/js` keep the round-3 timeline with only a311's text,
+  words, stress and mouth track replaced; `bubplace_p1.js` and `cues_p1.json` (the duck of the bed ends .5 s sooner, 371.59) rebuilt. Not
+  listened to by anyone (no speech recogniser here that is good enough; checked by forced alignment and duration only).
+- **Why the sound track is spliced:** after the machine restart the voices were gone; `make_voice.py` makes slightly different takes every run
+  (line lengths differ by up to 0.09 s), so a full new mix would have changed all 101 takes. The new mix (`song.js`, old timeline) was used only for
+  366.0-375.1 s (between a310 and a312, Momo and the bed only; the rest of the new mix matched body_v4 to -28 dB there), 0.1 s cross-fades;
+  every other second is body_v4's sound, decoded and encoded again (AAC 192k).
+- **Picture:** full 132-chunk render (the chunks were gone too), 2335 s; body_v5 656.25 s, 0 decode errors, -16.0 LUFS, peak -2.5 dBFS.
+- **Final:** `adventure_s1ep06_final_v5.mp4` = intro_v5_60fps (18.005 s) + flood (7.000 s) + body_v5, stream-copy concat (all three h264 High
+  1920x1080 60 fps, time base 1/15360, AAC 48 kHz stereo: no re-encode); 681.26 s; the body starts at 25.026 s on the player's timeline (video
+  pts; the sound of the body at 25.005 s, a 21 ms skew like EP5's). SRT and chapters shifted by 25.026 s. Files in the scratchpad `adv_ep06/`:
+  `adventure_s1ep06_final_v5.mp4/.srt`, `_final_v5_chapters.txt`, `_final_preview720_v5.mp4`, `contact_sheet_v5.jpg`, `_2d_body_v5.mp4/.srt`.
+- Still open: Pip's other gestures; every buddy talking painting except Pip's is still the smiling one in grave moments; the four guest voices and
+  the medical wording (above); nobody has listened to the final.
+
 ## Checks (17 Dec 2026, on the final files after QA round 1)
 Outputs (session scratchpad `adv_ep06/`): `adventure_s1ep06_2d_full.mp4` (177.4 MB), `adventure_s1ep06_2d_body.mp4` (177.0 MB),
 `adventure_s1ep06_2d_full_preview720.mp4` (40.8 MB; CRF 27, `-tune animation`, capped at 450 kbit/s; 0 decode errors). Not committed.
