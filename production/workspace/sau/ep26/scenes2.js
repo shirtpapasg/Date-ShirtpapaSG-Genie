@@ -178,7 +178,7 @@ S.watchS = (() => { const s = scene("watchS", "#240046", "#7b2cbf"), st = xWhole
   s.sw = eSwirl(st, "#4cc9f0", 1.4); s.mz = cMoz(st, {female: true}); s.bd = ["pip", "momo", "basil"].map(w => xBud(st, w)); s.c = chip(st, "▶ TheOneApp, Explored · EP 27", "#f72585", {fs: 52});
   s.run = t => { const t0 = SC.watchS.t0; tf(s.rays, `translate(810 330) rotate(${t * 8})`); tf(s.sw, "translate(420 360) scale(1.4)"); s.sw.run(t, 1);
     cMozRun(s.mz, 1100 - 18 * Math.max(0, t - t0), 330 + 14 * Math.sin(t * 2.1), .6 * Math.max(0, pop(t, t0 - .1)), t, {flip: true}); /* v2: drifts left along the breath, the way she faces */
-    s.bd.forEach((b, i) => xShow(b, 470 + i * 340, 900, 330, ["thinking", "cheer", "surprised"][i], t, {flip: i === 2})); popAt(s.c, 810, 990, t, t0 + .2); };
+    s.bd.forEach((b, i) => xShow(b, 500 + i * 300, 900, 330, ["thinking", "cheer", "surprised"][i], t, {flip: i === 2})); popAt(s.c, 810, 990, t, t0 + .2); };   /* 18 Dec: closer together, so Basil ends left of YouTube's right 160 px (his tail reached x 955) */
   return s; })();
 
 /* the END card shows this episode's Think-about-it (the ERP question), in a size that fits */
@@ -188,7 +188,7 @@ S.watchS = (() => { const s = scene("watchS", "#240046", "#7b2cbf"), st = xWhole
 /* "NOW YOU KNOW!": Pip, Momo and Basil say it with Heart (their mouths move with her line), then cheer as the confetti flies. */
 (function () { const N = S.nyk; if (!N) return; const g = el("g", {}, N.stage); N.buds = ["pip", "momo", "basil"].map(w => xBud(g, w));
   const R0 = N.run; N.run = t => { R0(t); const sg = xSeg("nyk"); if (!sg) return; const t1 = sg.t1 + .1;
-    xTalk.all = true; const X = SHORT ? [250, 600, 950] : [140, 600, 1060], Y = SHORT ? 1150 : 1000, H = SHORT ? 330 : 300;
+    xTalk.all = true; const X = SHORT ? [200, 555, 861] : [140, 600, 1060], Y = SHORT ? 1020 : 1000, H = SHORT ? 290 : 300;   /* 18 Dec, a Short: smaller and higher, so their feet stay above YouTube's bottom 420 px and Basil's cheer ends left of its right 160 px */
     N.buds.forEach((b, i) => { const k = Math.max(0, pop(t, sg.t0 - .5 + i * .06, .4)); xShow(b, X[i], Y + (t > t1 ? -30 * Math.abs(Math.sin((t - t1) * 6 + i)) : 0), H * k + .01, t <= t1 ? "sit" : "cheer", t, {}); });
     xTalk.all = false; }; })();
 /* ======================================================================================================================

@@ -183,6 +183,8 @@ shorter, and the USA keeps only the Florida Keys release (the CDC card and Pip's
 
 In both Shorts, key words, cards and captions stay out of YouTube's buttons (top 220, bottom 420, right 160 px). The question is
 set left (x 60, 62 px type): its first line starts below y 220 and every line ends left of x 860, clear of the search and menu buttons.
+(18 Dec, later: the buddies on the "Watch the full episode" and "Now you know!" cards moved in too: their feet stay above
+the bottom 420 px and Basil ends left of the right 160 px.)
 
 ## Look and sound
 
