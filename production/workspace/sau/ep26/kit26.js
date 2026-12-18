@@ -277,7 +277,7 @@ function cDrop(p, r = 120) { const g = nG(p); el("ellipse", {cx: 0, cy: r * .12,
 
 /* a grown-up (plain, kind): g19Person in a soft orange top */
 const cAdult = (p, h = 420) => g19Person(p, {col: "#e76f51", h, skin: SKN2, legs: "#264653", hairCol: "#2b2118"});
-/* a hand and forearm reaching in from the left (sleeve colour s); the hand's middle at (0, 0). 22 Dec (the checker): the sleeve runs on
+/* a hand and forearm reaching in from the left (sleeve colour s); the hand's middle at (0, 0). 18 Dec (the checker): the sleeve runs on
    for 2700, so it always leaves the frame at its edge (no arm that ends in mid-air) */
 function cHand(p, s = "#e76f51", sk = SKN2) { const g = nG(p); el("rect", xA({x: -620, y: -34, width: 560, height: 68, rx: 30, fill: sk}), g); el("rect", xA({x: -2700, y: -46, width: 2360, height: 92, rx: 30, fill: s}), g);
   el("ellipse", xA({cx: -10, cy: 0, rx: 60, ry: 46, fill: sk}), g); el("ellipse", xA({cx: 30, cy: -34, rx: 30, ry: 18, fill: sk, "stroke-width": 5}), g); return g; }
@@ -337,7 +337,7 @@ function cRelease(p) { const g = nG(p); el("rect", xA({x: -110, y: -200, width: 
   tx(g, {x: 0, y: -36, "text-anchor": "middle", "font-size": 28, "font-weight": 700, fill: "#fff"}, "WOLBACHIA");
   g.lid = nG(g); el("rect", xA({x: -120, y: -226, width: 240, height: 34, rx: 10, fill: "#dee2e6", "stroke-width": 6}), g.lid);
   g.open = k => tf(g.lid, `translate(${-110} -200) rotate(${-110 * k}) translate(${110} 200)`); g.open(0); return g; }
-/* a Singapore ERP gantry over a two-lane road, seen from the pavement; legs at x = -w/2 and w/2, ground y = 0. 22 Dec (the checker:
+/* a Singapore ERP gantry over a two-lane road, seen from the pavement; legs at x = -w/2 and w/2, ground y = 0. 18 Dec (the checker:
    "draw a recognisable ERP gantry"): grey posts and an overhead box beam; blue "ERP" signs (white letters) at both ends of the beam;
    in its middle an LED panel showing the charge ("$1.00", amber dots on black); a reader under the beam over each lane */
 function cGantry(p, w = 1300) { const g = nG(p); [-1, 1].forEach(s => el("rect", xA({x: s * w / 2 - 26, y: -560, width: 52, height: 560, fill: "#adb5bd", "stroke-width": 6}), g));

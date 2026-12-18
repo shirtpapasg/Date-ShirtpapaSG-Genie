@@ -17,10 +17,10 @@ journey instead of being told; the journey is a first-person life cycle (you are
 idea (Project Wolbachia) is worked out by Momo watching the eggs fail to hatch; India and the USA each get a card read by a buddy; the
 Try this is a water hunt. The Think about it sets up the ERP episode.
 
-Length: **6:56.2** (416.2 s; 7:19.6 until 22 Dec); the journey 2:14.0 (87.0 s to 221.0 s). v1 was planned at about 5:24: the brief
+Length: **6:56.2** (416.2 s; 7:19.6 before the checker's fixes); the journey 2:14.0 (87.0 s to 221.0 s). v1 was planned at about 5:24: the brief
 allowed 1-2 minutes more for the worked-out exchanges.
 
-22 Dec (an independent checker's NOT READY list, all fixed): the five lines where Heart still told a fact are questions now, and a buddy
+18 Dec, later (an independent checker's NOT READY list, all fixed): the five lines where Heart still told a fact are questions now, and a buddy
 finds each answer (hook/hookP, j1/j1p, j7/j7m, j8/j8a/j8r, sg2/basil2); the pupa hangs just under the surface by its trumpets and the
 adult stands on the water before it flies; the "About 100 eggs" label is gone (not in the sources, and it covered the eggs); India is
 shorter, and the USA keeps only the Florida Keys release (the CDC card and Pip's "three countries" repeated the weekly rule); Basil's
@@ -203,7 +203,7 @@ set left (x 60, 62 px type): its first line starts below y 220 and every line en
   journey's frame, clear of the bubbles; POPULATION left of its number card); Momo's idea card sits right of the boy's head; Pip's
   card goes before the WATER HUNT list comes; the small buddies leave the close before the big three come; in Short 2 "males don't
   bite" sits in the sky (not behind the buddies), the 70% arrow ends above their heads, and every card stays inside the safe area.
-- **Checked again (22 Dec, every item on the checker's list):** "So remember!" shows row 3 as Pip says it; every larva and pupa in
+- **Checked again (18 Dec, every item on the checker's list):** "So remember!" shows row 3 as Pip says it; every larva and pupa in
   all three files hangs from the surface; the walkers face the way they walk; the trowel arm and the plate-lifting arms run off the
   frame edge; the poster hangs on the wall above the plant; the bed has a leg at its foot; the thought card clears the boy's head, and
   its eggs sit on the plate's walls; no label touches the watering can or the gutter man; the Wolbachia inset sits left of the MALES
@@ -230,12 +230,12 @@ set left (x 60, 62 px type): its first line starts below y 220 and every line en
 - Larvae "breathe by extending a siphon tube through the surface" (rechecked 18 Dec): US CDC Public Health Image Library, ID 30234,
   https://wwwn.cdc.gov/phil/Details.aspx?pid=30234 ; "most species surface to breathe air": US EPA,
   https://www.epa.gov/mosquitocontrol/mosquito-life-cycle
-- (no longer read in the episode since 22 Dec) "Once a week, empty and scrub, turn over, cover, or throw out any items that hold water": US CDC, Mosquito Control at Home,
+- (no longer read in the episode since the checker's fixes) "Once a week, empty and scrub, turn over, cover, or throw out any items that hold water": US CDC, Mosquito Control at Home,
   https://www.cdc.gov/mosquitoes/mosquito-control/mosquito-control-at-home.html ; dengue spread by Aedes bites: CDC, About Dengue,
   https://www.cdc.gov/dengue/about/index.html
 - India: empty, scrub and dry water coolers at least once a week; cover water containers and tanks: NCVBDC (Ministry of Health and
   Family Welfare), https://ncvbdc.mohfw.gov.in/WriteReadData/l892s/dengue_1_Director_Desk_DGHS_meeting_OCT06.pdf and
-  https://ncvbdc.mohfw.gov.in/Doc/Guidelines/Guidelines-Prevention-Control-of-Dengue-in-School-2019.pdf ; National Dengue Day 2026
+  https://ncvbdc.mohfw.gov.in/Doc/Guidelines/Guidelines-Prevention-Control-of-Dengue-in-School-2019.pdf ; (not in the episode since 18 Dec: its card only flashed) National Dengue Day 2026
   ("Check, Clean and Cover"): All India Radio,
   https://newsonair.gov.in/national-dengue-day-2026-community-participation-for-dengue-control-check-clean-and-cover/
 - USA: male Wolbachia Aedes aegypti released from June 2025; they do not bite: Florida Keys Mosquito Control District,

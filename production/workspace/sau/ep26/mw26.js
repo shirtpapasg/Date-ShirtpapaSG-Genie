@@ -147,7 +147,7 @@ const mzShow = (e, x, y, t, a, b, s = 1) => { if (t < a - .1 || t > b + .35) { o
   // a Short has Momo's own line (j10ms): her card follows "She's going to follow it!"; both cards sit under the question
   s.run = t => { r0(t); const ms = SHORT && xSeg("j10ms"), tr = ms ? mzC("j10ms", "follow") + .1 : mzC("j10m", "right"), tf0 = ms ? mzC("j10ms", "she's", tr - .7) - .25 : mzC("j10m", "follow", tr - 1.5) + .35,
       ts = mzC("j10p", "says", mT0("j10p") + .4);
-    const [x1, y1] = mzXY(760, 250, 540, -128);   /* 22 Dec, a Short: 30 lower, clear of the question's second line */ mzShow(s.ok, x1, y1, t, Math.min(tf0, tr - .1), ts - .15, SHORT ? .86 : 1); popAt(s.okT, 0, 0, t, tr - .05, 1.2);
+    const [x1, y1] = mzXY(760, 250, 540, -128);   /* 18 Dec, a Short: 30 lower, clear of the question's second line */ mzShow(s.ok, x1, y1, t, Math.min(tf0, tr - .1), ts - .15, SHORT ? .86 : 1); popAt(s.okT, 0, 0, t, tr - .05, 1.2);
     const [x2, y2] = mzXY(810, 250, 540, -128); mzShow(s.far, x2, y2, t, ts, SC.povHunt.t1 + .3, SHORT ? .86 : 1); };
 })();
 

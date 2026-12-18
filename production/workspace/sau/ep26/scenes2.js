@@ -8,7 +8,7 @@
 /* ======================================================================================================================
    INDIA (in1): the real map of India (no pin), "📍 INDIA" -> on "coolers" a family courtyard: a desert cooler and a water tank -> NCVBDC:
    "ONCE A WEEK"; on "empty" the cooler's tray drains; on "scrub" a brush scrubs it; on "dry" it is dry; on "cover" the tank's lid closes
-   -> card "16 MAY · NATIONAL DENGUE DAY · 2026: 'Check, Clean and Cover'". */
+   (18 Dec: the card "16 MAY · NATIONAL DENGUE DAY · 2026: 'Check, Clean and Cover'" was dropped: never said, and it only flashed inside the cut). */
 S.worldIN = (() => { const s = scene("worldIN", "#48cae4", "#90e0ef"), st = xWhole(s), M = GEO26.IN;
   s.A = nG(st); s.camA = nG(s.A); g19Map(s.camA, M, {main: "india", mainCol: "#ffd166", land: "#d8f3dc"}); s.lbl = g19Label(s.A, "📍 INDIA", "#e85d04", 60);
   s.B = nG(st); s.camB = nG(s.B); eBg(s.camB, "#ffe8c2", "#ffd6a5"); el("rect", {x: -700, y: 820, width: 3300, height: 600, fill: "#e9c46a"}, s.camB); for (let i = 0; i < 14; i++) el("line", {x1: -200 + i * 160, y1: 820, x2: -300 + i * 180, y2: 1100, stroke: INK, "stroke-width": 3, opacity: .25}, s.camB);
@@ -20,19 +20,19 @@ S.worldIN = (() => { const s = scene("worldIN", "#48cae4", "#90e0ef"), st = xWho
   s.lc = g19Label(s.camB, "water cooler", INK, 42); s.lt = g19Label(s.camB, "water tank", INK, 42);
   s.run = t => { const a = (w, f) => xW("in1", w, f), t0 = SC.worldIN.t0, t1 = SC.worldIN.t1, tB = a("coolers", .3) - .2;
     xVis(s.A, t < tB); xVis(s.B, t >= tB);
-    eCam(s.camA, t, [[t0, 800, 470, .95], [tB, 790, 456, 1]]); popAt(s.lbl, 1100, 330, t, t0 + .2);   /* 22 Dec: India's top stays below y 110 (the series chip ends at 92) */
-    eCam(s.camB, t, [[tB, 810, 480, 1], [a("once", .6), 860, 496, 1.08], [t1, 760, 496, 1.12]]);   /* 22 Dec: 24 lower, so the cooler's top clears the ONCE A WEEK card */
+    eCam(s.camA, t, [[t0, 800, 470, .95], [tB, 790, 456, 1]]); popAt(s.lbl, 1100, 330, t, t0 + .2);   /* 18 Dec: India's top stays below y 110 (the series chip ends at 92) */
+    eCam(s.camB, t, [[tB, 810, 480, 1], [a("once", .6), 860, 496, 1.08], [t1, 760, 496, 1.12]]);   /* 18 Dec: 24 lower, so the cooler's top clears the ONCE A WEEK card */
     tf(s.stand, "translate(620 820)"); tf(s.cool, "translate(620 670) scale(1)"); tf(s.cool.fan, `translate(0 -305) rotate(${t * 200 * (1 - ramp(t, a("empty", .6) - .5, a("empty", .6)))})`);
     tf(s.tank, "translate(1300 820) scale(1.05)"); tf(s.bk, "translate(905 820) scale(.42)"); popAt(s.lc, 620, 150, t, tB + .2); popAt(s.lt, 1300, 360, t, tB + .4); const tn = a("once", .6) - .3; op(s.lc, on(t, tB + .2, tn, .2)); op(s.lt, on(t, tB + .4, tn, .2));
     const te = a("empty", .6), ts = a("scrub", .65), td = a("dry", .7), tc = a("cover", .9);
     { const kd = ramp(t, te, te + 1.2); set(s.cool.w, "y", -100 + 82 * kd); set(s.cool.w, "height", 82 * (1 - kd)); } s.str.pour(824, 660, 898, 738, t, on(t, te, te + 1.3, .15), 10);
     tf(s.brush, `translate(${620 + 110 * Math.sin(t * 10)} ${595}) scale(.8)`); op(s.brush, on(t, ts - .1, td + .2, .15)); op(s.cool.dry, ramp(t, td, td + .5));
     s.tank.close(ease(ramp(t, tc - .2, tc + .6))); popAt(s.org, 700, 134, t, a("once", .6) - .2, .7);
-    pCard(s.day, t, tc + 1, t1 + .6, 740); };
+    op(s.day, 0); };   /* 18 Dec: no "National Dengue Day" card (never said; it only flashed, for 0.3 s inside the cut to the USA) */
   return s; })();
 
 /* ======================================================================================================================
-   THE USA (us1, pipU; 22 Dec: the CDC backyard (us2) and Pip's "three countries" (pip2) are cut, so panel C and the close-up never show).
+   THE USA (us1, pipU; 18 Dec: the CDC backyard (us2) and Pip's "three countries" (pip2) are cut, so panel C and the close-up never show).
    The real US map, Florida lit, "📍 USA" -> on "Keys" Florida close up: a pin on Marathon, Florida Keys; card
    "FLORIDA KEYS MOSQUITO CONTROL DISTRICT · MARATHON · JUNE 2025"; males fly out of a release box -> on "CDC" a US backyard: a bucket
    turned over, a birdbath scrubbed, a toy tipped empty; "ONCE A WEEK (CDC)" -> Pip: "Three countries, one rule": the plate, the cooler and
@@ -51,10 +51,10 @@ S.worldUS = (() => { const s = scene("worldUS", "#48cae4", "#90e0ef"), st = xWho
     s.rule = chip(g, "stop the water, every week!", "#2d6a4f", {fs: 46}); });
   s.run = t => { const a = (w, f) => xW(xSeg("us1") ? "us1" : "us1s", w, f), t0 = SC.worldUS.t0, full = !!xSeg("us1"), tk = a("keys", .4), tA2 = full ? tk + .7 : t0 - 1, tC = full && xSeg("us2") ? a("cdc", .5) - .3 : 1e9;
     xVis(s.A, t < tA2); xVis(s.A2, xIn(t, tA2, tC)); xVis(s.C, t >= tC);
-    eCam(s.camA, t, [[t0, 810, 480, 1], [tk - .3, 810, 480, 1], [tA2, M.marathon[0] - 40, M.marathon[1] - 100, 2.4]]); popAt(s.lbl, 700, 300, t, t0 + .1); popAt(s.lFl, M.marathon[0] + 120, M.marathon[1] - 80, t, tk - .2);
+    eCam(s.camA, t, [[t0, 810, 480, 1], [tk - .3, 810, 480, 1], [tA2, M.marathon[0] - 40, M.marathon[1] - 100, 2.4]]); popAt(s.lbl, 700, 300, t, t0 + .1); op(s.lFl, 0);   /* 18 Dec: no "Florida" label (it stood behind the buddies for its 0.9 s); the map lights Florida and the close-up names Marathon */
     const tj = full ? a("june", .2) : t0 + .2; eCam(s.camA2, t, full ? [[Math.min(tA2, tj), 810, 480, 1], [tj + 3, F.marathon[0], F.marathon[1] - 120, 1.3]] : [[t0, 810, 480, 1], [t0 + 2.5, F.marathon[0] - 60, F.marathon[1] - 140, 1.25], [SC.worldUS.t1, F.marathon[0] - 120, F.marathon[1] - 160, 1.55]]);
     g19PinRun(s.pin, F.marathon[0], F.marathon[1], t, full ? tA2 + .2 : tj + .3, .9); popAt(s.lM, F.marathon[0] + (SHORT ? 0 : 60), F.marathon[1] - (SHORT ? 150 : 215), t, full ? tA2 + .4 : tj + .5, SHORT ? 1.5 : 1.15);
-    const tr = a("released", .5) - .3, BY = SHORT ? F.marathon[1] + 150 : F.marathon[1] + 34, BXO = SHORT ? 300 : 105;   /* 22 Dec: beside the Marathon pin, on the Keys (it stood in the Gulf of Mexico) */ tf(s.box, `translate(${F.marathon[0] - BXO} ${BY}) scale(.5)`); op(s.box, ramp(t, tr - .4, tr - .2)); s.box.open(ease(ramp(t, tr, tr + .4)));
+    const tr = a("released", .5) - .3, BY = SHORT ? F.marathon[1] + 150 : F.marathon[1] + 34, BXO = SHORT ? 300 : 105;   /* 18 Dec: beside the Marathon pin, on the Keys (it stood in the Gulf of Mexico) */ tf(s.box, `translate(${F.marathon[0] - BXO} ${BY}) scale(.5)`); op(s.box, ramp(t, tr - .4, tr - .2)); s.box.open(ease(ramp(t, tr, tr + .4)));
     s.ms.forEach((m, i) => { const u = t - tr - i * .1, k = clamp(u / 1.2), X = v => F.marathon[0] - BXO + Math.cos(m.a + v) * m.r * clamp(v / 1.2), x = X(u); cMozRun(m, x, BY - 100 - 80 * k + Math.sin(m.a + u * 1.4) * m.r * .5 * k, .09, t, {flip: X(u + .04) < x}); op(m, u > 0 ? 1 : 0); });
     if (SHORT) popAt(s.card, 810, 900, t, tj + .1); else { tf(s.card, `translate(700 760) scale(${.86 * Math.max(0, pop(t, tj + .1))})`); op(s.card, on(t, tj + .1, tC, .3)); } /* v2: clear of the buddies */
     // C: the backyard
@@ -111,13 +111,13 @@ S.try = (() => { const s = scene("try", "#fdf0d5", "#f6d7a7"), st = xWhole(s);
     xVis(s.A, t < tB); xVis(s.B, xIn(t, tB, tC)); xVis(s.C, t >= tC);
     eCam(s.camA, t, [[t0, 810, 480, 1], [tB, 820, 515, 1.03]]); /* v2: a gentle push-in that barely lifts the faces, so the cards above stay off them */ tf(s.kid, "translate(620 800) scale(.85)"); xBodyLife(s.kid, t); s.ad.go(lerp(1120, 880, ease(ramp(t, t0, t0 + 1.8))), 800, {dir: -1}); popAt(s.cA, 760, 80, t, t0 - .3);
     tf(s.mag, `translate(${1100 + 60 * Math.sin(t * 1.5)} ${620}) scale(${Math.max(0, pop(t, a("hunt", .5) - .2))})`); if (t > t0 + 1.8) tf(s.ad.arm, `translate(0 -210) rotate(${-60 + 10 * Math.sin(t * 2.2)})`);
-    // B: the hunt at floor level. 22 Dec (the checker): the plate tip is kept for the B-L-O-C-K "L" and the close only, and nothing is
+    // B: the hunt at floor level. 18 Dec (the checker): the plate tip is kept for the B-L-O-C-K "L" and the close only, and nothing is
     // ticked before it is done. Pip has named all three before Heart's "tip": the pail turns over (its water falls into the floor trap; it
     // lands on its rim), then the vase: its flowers are lifted out and it is tipped out over the trap, then stood up again, empty. On
     // "sides" the brush scrubs the wall of the dry, lifted plate, where eggs stick. Ticks: pails, vases, then plates and sides together.
     eCam(s.camB, t, [[tB, 810, 480, 1], [tC, 760, 500, 1.08]]); tf(s.trap, "translate(905 905)"); const tp = tB + .3, tsc = Math.max(a("sides", .75) - .15, tB + 1.6), D = Math.max(1.8, tsc - tB);
     const kt = ease(ramp(t, tB + .05, tB + .6));
-    ePlateTip(s.pl, s.str, lerp(300, 365, kt), lerp(820, 600, kt), 0, 1, 568, 892, t, 0); tf(s.br, `translate(${375 + 80 * Math.sin(t * 10)} 580) scale(.7)`); op(s.br, on(t, tsc, tC, .15)); popAt(s.stick, 420, 480, t, a("stick", .8) - .2);
+    ePlateTip(s.pl, s.str, lerp(300, 365, kt), lerp(820, 600, kt), 0, 1, 568, 892, t, 0); tf(s.br, `translate(${375 + 80 * Math.sin(t * 10)} 580) scale(.7)`); op(s.br, on(t, tsc, tC, .15)); popAt(s.stick, 420, 480, t, a("sides", .5) - .1);   /* 18 Dec: up as the brush starts on "sides" (on "stick" it showed for 0.7 s) */
     // the pail turns over about its own middle, so it comes down on its rim (not floating above the floor); the water leaves its low lip
     const ko = ease(ramp(t, tp, tp + 1)), al = 180 * ko, yp = 820 - 110 * Math.sin(Math.PI * ko); tf(s.pail, `translate(700 ${f1(yp)}) scale(.8) rotate(${f1(al)} 0 -110)`);
     const L = [-1, 1].map(q => { const [u, v] = cRot(q * 110, -110, al); return [700 + .8 * u, yp - 88 + .8 * v]; }).sort((p, q) => q[1] - p[1])[0];
@@ -136,7 +136,7 @@ S.try = (() => { const s = scene("try", "#fdf0d5", "#f6d7a7"), st = xWhole(s);
 /* ======================================================================================================================
    THINK ABOUT IT (think): "🤔 Think about it!"; a Singapore road at the pupil's eye level; a car glides under an ERP gantry (blue ERP
    signs, the charge on its LED panel) without slowing -> on "How does the gantry know?" a big "?" over the gantry -> "Answer next time!".
-   Nothing inside the car is shown. 22 Dec (the checker): the street sits 80 higher, so the buddies stand on the pavement (not in the
+   Nothing inside the car is shown. 18 Dec (the checker): the street sits 80 higher, so the buddies stand on the pavement (not in the
    traffic lane); the gantry is narrower and left of centre, clear of the Key Words panel. */
 S.think = (() => { const s = scene("think", "#3a0ca3", "#7209b7"), st = xWhole(s);
   s.cam = nG(st); eBg(s.cam, "#8ecae6", "#e0fbfc"); [[-100, 420, 260], [250, 360, 220], [1320, 400, 260], [1640, 340, 220]].forEach(([x, h, w]) => { el("rect", {x, y: 560 - h, width: w, height: h, fill: "#bcdff2", stroke: INK, "stroke-width": 3}, s.cam); for (let r = 0; r < h / 46 - 1; r++) el("rect", {x: x + 12, y: 580 - h + r * 46, width: w - 24, height: 12, fill: "#fff", opacity: .4}, s.cam); });

@@ -2,7 +2,7 @@
   with these marked lines (# EP27):
   - the alignment word list adds EP27's words (v1's: CDC, ERP, wriggler, Mozzie, Wipeout, twenty-cent, larva, pupa, dengue, gantry, phew,
     grown-up, Keys ...; v2's: NEA's, uh-oh, learnt, grown-ups, hatching);
-  - captions write the numbers the way a child reads them (v1's: "9 m" (22 Dec: no unsaid "(30 ft)"), "20-cent", "70%", "2026", "2025", "4 days", "2 days");
+  - captions write the numbers the way a child reads them (v1's: "9 m" (18 Dec: no unsaid "(30 ft)"), "20-cent", "70%", "2026", "2025", "4 days", "2 days");
   - the no-music guard covers EP27's BE THE THING journey: from the countdown to the first scene back at the corridor ("corridor"), no
     pad_* there; and a bed that would run into the turn ("turn") ends before it.
   Everything else (alignment, captions with no flashes, cues, the sound track and the music beds) is the series' builder unchanged.

@@ -3,7 +3,7 @@ format; it reads epNN/upload_epNN.json) with chapters timed from ep26_tl.json (t
 As ep24/make_upload.py. NOTHING is uploaded here. Every entry is "hold": true; v2 (18 Dec 2026, EP27 "Dengue", the Socratic rebuild):
 the "at" times are the brief's (episode 2026-12-24T10:00:00Z, Shorts 12:00:00Z and 14:00:00Z). Made for Kids. The episode goes in
 "TheOneApp, Explored", the Shorts ONLY in "TheOneApp Shorts". The files are the renders in /home/user/render_store/ep26_fix (render26.sh).
-Title, description and sources from ep26/SCRIPT_v2_socratic.md (and SCRIPT.md section 3). 22 Dec 2026 (the checker's fix list): Wolbachia's
+Title, description and sources from ep26/SCRIPT_v2_socratic.md (and SCRIPT.md section 3). 18 Dec 2026 (the checker's fix list): Wolbachia's
 eggs "don't hatch" (NEA's words), "Heart only asks, points and names", the USA chapter without the CDC backyard (cut), and a chapter
 shorter than 10 s joins the one before it.
     python3 ep26/make_upload.py   (from workspace/sau)"""
@@ -61,17 +61,16 @@ desc = ("Basil thinks mosquitoes only come out at night. But the clock says half
         "- NEA, Project Wolbachia - Singapore: how it works, species targeted, safety; coverage as of Oct 2026; NEJM 2026 result (nea.gov.sg)\n"
         "- NEA, Protect yourself from mosquito bites (nea.gov.sg)\n"
         "- NIH MedlinePlus Magazine, How mosquitoes tell the difference between animal and human hosts, 26 Sep 2022\n"
-        "- US CDC, Life Cycle of Aedes Mosquitoes; Mosquito Control at Home; About Dengue (cdc.gov); CDC Public Health Image Library, ID 30234 "
+        "- US CDC, Life Cycle of Aedes Mosquitoes; About Dengue (cdc.gov); CDC Public Health Image Library, ID 30234 "
         "(larvae breathe through a siphon tube)\n"
-        "- India: National Center for Vector Borne Diseases Control (Ministry of Health and Family Welfare), dengue vector control guidelines; "
-        "All India Radio, National Dengue Day 2026, 16 May 2026 (newsonair.gov.in)\n"
+        "- India: National Center for Vector Borne Diseases Control (Ministry of Health and Family Welfare), dengue vector control guidelines\n"
         "- WHO, Dengue and severe dengue fact sheet (who.int)\n"
         "- Florida Keys Mosquito Control District, Wolbachia Male Mosquito Project, Summer 2025 (keysmosquito.org)\n"
         "- MOE Primary Science syllabus: life cycles (P3), populations (P6); NGSS 3-LS1-1, 4-LS1-2; NCERT Class 5 EVS Ch 8\n"
         "- The ERP question: LTA OneMotoring, Electronic Road Pricing (onemotoring.lta.gov.sg)" + FOOT)
 TAGS = ["mosquito", "dengue", "aedes", "life cycle", "larva", "pupa", "carbon dioxide", "wolbachia", "stagnant water", "mozzie wipeout",
         "primary 3 science", "primary 6 science", "singapore", "india", "florida keys", "science for kids", "theoneapp explored"]
-OK = ("v2, 18 Dec 2026, fixed 22 Dec 2026 (the checker's NOT READY list): the Socratic rework for the teacher's rule of 17 Dec 2026 (ep26/SCRIPT_v2_socratic.md); renders checked with "
+OK = ("v2, 18 Dec 2026, then fixed the same day (the checker's NOT READY list): the Socratic rework for the teacher's rule of 17 Dec 2026 (ep26/SCRIPT_v2_socratic.md); renders checked with "
       "ep26/check.sh (full decode, frames, 60 fps, loudness). Schedule as briefed: the episode public Thu 24 Dec 2026 10:00Z (6 pm SGT), the "
       "Shorts 12:00Z and 14:00Z (8 pm and 10 pm SGT). Every entry is held. Not uploaded here: the coordinator uploads.")
 AT = {"ep": "2026-12-24T10:00:00Z", "s1": "2026-12-24T12:00:00Z", "s2": "2026-12-24T14:00:00Z"}

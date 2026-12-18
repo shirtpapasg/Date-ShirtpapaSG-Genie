@@ -85,7 +85,7 @@ S.povDive = (() => { const s = scene("povDive", "#f3ead2", "#e2d8bd"), st = xWho
 S.povEgg = (() => { const s = scene("povEgg", "#c9764a", "#d98a5f"), st = xWhole(s);
   s.cam = nG(st); s.wall = pWall(s.cam); s.yl = g19Label(s.cam, "you", "#e85d04", 50); s.wl = g19Label(s.cam, "the water", "#0077b6", 42);
   s.ins = nG(st); el("circle", xA({r: 210, fill: "#fffaf0", "stroke-width": 8}), s.ins); s.ip = q9Pot(s.ins); tf(s.ip, "translate(0 80) scale(.55)"); s.dot = el("circle", {cx: -66, cy: 74, r: 14, fill: xYou, stroke: INK, "stroke-width": 4}, s.ins);
-  xT(s.ins, 0, 154, "a flowerpot plate", 30, INK, {class: ""}); s.tag = pTag(st);   /* 22 Dec: no "About 100 eggs" card (never said, not in the sources) */
+  xT(s.ins, 0, 154, "a flowerpot plate", 30, INK, {class: ""}); s.tag = pTag(st);   /* 18 Dec: no "About 100 eggs" card (never said, not in the sources) */
   s.run = t => { const a = (w, f) => xW("j1", w, f), t0 = SC.povEgg.t0, t1 = SC.povEgg.t1; s.wall.lev(700, t); tf(s.wall.caus, `translate(${40 * Math.sin(t * 1.3)} ${8 * Math.sin(t * 2)})`);
     eCam(s.cam, t, [[t0, 810, 560, 1.35], [t1, 1010, 520, 1.05]]); popAt(s.yl, 810, 520, t, t0 + .4); popAt(s.wl, 1380, 800, t, a("water", .8));
     popAt(s.ins, 1420, 300, t, a("flowerpot", .6), .85); op(s.ins, on(t, a("flowerpot", .6), t1 + .3, .2)); op(s.dot, .5 + .5 * Math.sin(t * 6));
@@ -141,7 +141,7 @@ S.povPupa = (() => { const s = scene("povPupa", "#bdf3ff", "#1b8aa6"), st = xWho
   return s; })();
 
 /* ======================================================================================================================
-   6. povEmerge (j6 silent, j7, j7m): AT THE SURFACE, seen from the side. 22 Dec (the checker, the biology): the water fills everything
+   6. povEmerge (j6 silent, j7, j7m): AT THE SURFACE, seen from the side. 18 Dec (the checker, the biology): the water fills everything
    below the surface line; the pupa HANGS just under it, its two breathing trumpets touching the surface, its comma-shaped body curled
    down in the water. Its case splits along the back, at the surface; you climb out head first and STAND ON THE WATER (little dimples
    under your feet: Momo's "It's standing on the water!"); your wings stay folded until Momo's "flies": the wings buzz and you lift off ->
@@ -178,7 +178,7 @@ S.povEmerge = (() => { const s = scene("povEmerge", "#ffe8c2", "#7fd4ff"), st = 
     // B: rising out of the plate into the corridor
     const kr = ease(ramp(t, tf0, tf0 + 2.5)), zB = SHORT ? 1.15 * Math.pow(2.6 / 1.15, 1 - kr) : lerp(6, 1.4, kr); tf(s.camB, `translate(810 480) scale(${zB}) translate(${-lerp(1040, 1000, kr)} ${-lerp(SHORT ? 720 : 790, SHORT ? 660 : 620, kr)})`); op(s.cor.pot.water, 1);
     cYouBackRun(s.you, 810, lerp(700, 560, kr), .9, t);
-    const tw = xHas(j, "week") ? a("week", .7) : 1e9; popAt(s.wk, 520, 230, t, tw - .1, .75);
+    const tw = xHas(j, "week") ? a("two", .3) : 1e9; popAt(s.wk, 520, 205, t, tw - .1, .75);   /* 18 Dec: up as Pip starts "Two more days: about a week!" (on "week" it showed for 0.9 s), and 25 higher, clear of the top bubble */
     if (xHas("j7b", "egg")) { const W4 = ["egg", "larva", "pupa", "adult"].map(w => xW("j7b", w) - .15); popAt(s.loop, 1400, 560, t, W4[0] - .1, .9);
       s.loop.st.forEach((g, i) => op(g, ramp(t, W4[i], W4[i] + .25))); s.loop.ar.forEach((g, i) => op(g, ramp(t, W4[Math.min(3, i + 1)] - .1 + (i === 3 ? .5 : 0), W4[Math.min(3, i + 1)] + .2 + (i === 3 ? .5 : 0)))); }
     else popAt(s.loop, 1400, 560, t, tw + .3, .9);

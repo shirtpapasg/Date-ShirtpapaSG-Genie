@@ -55,7 +55,7 @@ const XAL = {hook: ["hookP"], j1: ["j1p", "j1q", "j1b"], j3: ["j2b", "j3m"], j5:
   j10: ["j10s", "j10m", "j10ms", "j10p"], j12: ["j12b", "j12m", "j12ms"], turn: ["turnR", "pipT", "momo1"], sg1: ["wB", "wO", "wK"],
   sg3: ["sgQ", "sgM", "momoW", "sgR", "basilW"], sg3s: ["sgQ", "sgM", "momoW", "sgR", "basilW"], in1: ["in0"], us1: ["pipU"],
   us1s: ["pipU"], tb: ["tbB", "tbS", "tbM"], try: ["tryB", "tryP", "tryM"], close: ["closeB", "closeM", "closeP"]};
-/* 22 Dec (the checker): the hook asks "What's growing in there?" and Pip answers; the emergence is Momo's "standing on the water ... flies" */
+/* 18 Dec (the checker): the hook asks "What's growing in there?" and Pip answers; the emergence is Momo's "standing on the water ... flies" */
 const XAW = {"hook|nursery": ["hook", "growing"], "hook|grows": ["hookP", "flew"], "hook|breath": null, "j7|climb": ["j7m", "standing"], "j7|fly": ["j7m", "flies"], "turn|mosquitoes#2": ["momo1", "mosquitoes"], "j3|grow": ["j3", "surface"]};
 const xAL = seg => [seg, ...(XAL[seg] || [])];
 const xW = (seg, w, f = .5) => { const o = XAW[seg + "|" + w]; if (o === null) return 1e9; if (o && TL.cues[o[0]] && TL.cues[o[0]][o[1]] !== undefined) return TL.cues[o[0]][o[1]];

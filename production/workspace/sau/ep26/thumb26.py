@@ -1,7 +1,7 @@
 """ep26/thumb26.py: EP27's three thumbnails (folder ep26; v2, 18 Dec 2026: the v2 pages (mw26.js, v2.js) and honest banners), each from a strong frame of that video's own page (header, captions and
 key words removed). Episode (script section 5, option A): the povClose frame at about 60%: the small female mosquito
 on a trail of blue carbon-dioxide swirls towards a huge arm glowing soft orange, Basil's surprised face cut in at the side; the title "HOW DOES IT"
-(white) "FIND YOU?!" (yellow), the pill "TheOneApp, Explored" (with its comma, 22 Dec) and the hook "Be a mosquito!" (the episode's own title; v2 says the Aedes bites mostly by day) with a yellow border. 1920x1080 -> 1280x720 JPG. Shorts (as EP20): the scene alone, the pill, a two-tone title and
+(white) "FIND YOU?!" (yellow), the pill "TheOneApp, Explored" (with its comma, 18 Dec) and the hook "Be a mosquito!" (the episode's own title; v2 says the Aedes bites mostly by day) with a yellow border. 1920x1080 -> 1280x720 JPG. Shorts (as EP20): the scene alone, the pill, a two-tone title and
 one hook line. 1080x1920 -> 720x1280 JPG. Big files live in /dev/shm/ep26/thumbs.
     python3 ep26/thumb26.py              (from workspace/sau) -> ep26/thumb_ep26.jpg, ep26/thumb_short1.jpg, ep26/thumb_short2.jpg
     python3 ep26/thumb26.py ep26         only the named thumbnail(s)

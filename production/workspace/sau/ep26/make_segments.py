@@ -15,7 +15,7 @@ Format: the EP20 kit, as ep25/make_segments.py. "who": heart (default) | pip | m
 the corridor) has NO music, and neither do the turn and B-L-O-C-K: the journey's layered sound is made by ep26/amb26.py from the timeline.
 Line ids the v1 pictures key on (hook, j1, j3, j5, j7, j8, j10, j12, pip1, momo1, sg1, sg2, basil2, sg3, in1, us1, tb, try, think,
 close) are kept; v1 words now said in several lines are found through XAL (and single words through XAW) in ep26/lib26.js.
-22 Dec 2026 (the checker's NOT READY list): Heart's five telling lines became questions a buddy answers (hook -> hookP, j1 -> j1p,
+18 Dec 2026 (the checker's NOT READY list): Heart's five telling lines became questions a buddy answers (hook -> hookP, j1 -> j1p,
 j7 -> j7m, j8 -> j8a and j8r, sg2 -> basil2); the USA keeps only the Florida Keys (us2, basilU and pip2 are cut: they repeated the
 weekly rule), India is one question and one card, Basil's "looking for a person" (j8b) is cut, and the close's row 3 comes in on
 "grows". About 24 s shorter.

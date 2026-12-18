@@ -137,7 +137,7 @@ S.corridor = (() => { const s = scene("corridor", "#f3ead2", "#e2d8bd"), st = xW
 /* ======================================================================================================================
    THE TURN (turn): the flowerpot plate, the life-cycle loop above it (egg · larva · pupa · adult, arrows round, no numbers) -> on "even" a
    20-cent coin beside a coin-sized drop of water: that is enough -> on "No water" the drop of water on the floor is crossed out; the
-   loop's larva and pupa turn grey and the arrows stop (the egg card stays). Key word STAGNANT WATER. 22 Dec (the checker: the plate tip
+   loop's larva and pupa turn grey and the arrows stop (the egg card stays). Key word STAGNANT WATER. 18 Dec (the checker: the plate tip
    was shown four times): the plate tip stays only in the B-L-O-C-K "L" and at the close. */
 S.turn = (() => { const s = scene("turn", "#caf0f8", "#ade8f4"), st = xWhole(s);
   s.A = nG(st); s.camA = nG(s.A); eBg(s.camA, "#caf0f8", "#ade8f4"); el("rect", {x: -700, y: 820, width: 3300, height: 600, fill: "#c9c2b2"}, s.camA);
@@ -164,7 +164,7 @@ S.turn = (() => { const s = scene("turn", "#caf0f8", "#ade8f4"), st = xWhole(s);
 S.wipeout = (() => { const s = scene("wipeout", "#ffd6a5", "#fdffb6"), st = xWhole(s);
   s.T = nG(st); s.camT = nG(s.T); s.est = q9Estate(s.camT, {num: "514", col: "#e63946"}); s.title = eNote(s.T, ["MOZZIE WIPEOUT", "NEA, the National Environment Agency"], "#d62828", 84);
   s.week = chip(s.T, "📅 AT LEAST ONCE A WEEK", "#2d6a4f", {fs: 52}); s.walk = [["#3a86ff", 1, "#1d3557"], ["#e76f51", -1, "#6a040f"], ["#2a9d8f", 1, "#ffb703"]].map(([c, d, cp]) => { const q = g19Person(s.camT, {col: c, h: 150, skin: d > 0 ? SKN : SKN2, face: d}); q.d = d;
-    /* 22 Dec (the checker read the left-walker as facing right): a nose and a cap's peak on the side each one faces (g19Person's inner group
+    /* 18 Dec (the checker read the left-walker as facing right): a nose and a cap's peak on the side each one faces (g19Person's inner group
        flips with its direction), so at this size the way they face is plain */
     el("path", xA({d: "M-50 -292 Q-54 -352 0 -346 Q52 -350 52 -298 Z", fill: cp, "stroke-width": 5}), q.i); el("path", xA({d: "M38 -306 Q86 -312 104 -296 Q86 -284 40 -292 Z", fill: cp, "stroke-width": 5}), q.i);
     el("path", xA({d: "M45 -284 Q70 -272 46 -260", fill: d > 0 ? SKN : SKN2, "stroke-width": 5}), q.i); return q; });
@@ -203,9 +203,9 @@ S.wipeout = (() => { const s = scene("wipeout", "#ffd6a5", "#fdffb6"), st = xWho
     // O: the pail turns upside down
     u = t - T[2]; const ko = ease(ramp(u, .2, 1.8)), yo = 820 - 110 * Math.sin(Math.PI * ko); tf(s.pail, `translate(810 ${yo}) rotate(${180 * ko} 0 -110)`); cPailPour(s.strO, s.pail, 810, yo, 180 * ko, 1, 835, t);
     // C: the old water goes, fresh water in
-    u = t - T[3]; tf(s.vase, "translate(760 820) scale(1.3)"); const kd = ramp(u, .3, 1), kf = ramp(u, 1.4, 2.4); { const kw = clamp(kd - kf); set(s.vase.w, "y", f1(-110 + 120 * kw)); set(s.vase.w, "height", f1(Math.max(0, 120 * (1 - kw)))); }   /* 22 Dec: the level drops inside the vase (a transform moved the clip too: the water showed under the vase) */ set(s.vase.w, "fill", u > 1.2 ? "#a2e4ff" : WAT);
+    u = t - T[3]; tf(s.vase, "translate(760 820) scale(1.3)"); const kd = ramp(u, .3, 1), kf = ramp(u, 1.4, 2.4); { const kw = clamp(kd - kf); set(s.vase.w, "y", f1(-110 + 120 * kw)); set(s.vase.w, "height", f1(Math.max(0, 120 * (1 - kw)))); }   /* 18 Dec: the level drops inside the vase (a transform moved the clip too: the water showed under the vase) */ set(s.vase.w, "fill", u > 1.2 ? "#a2e4ff" : WAT);
     { const yj = lerp(420, 330, ramp(u, 1, 1.3)), aj = -(36 * ease(ramp(u, 1.05, 1.4)) + 22 * ramp(u, 1.4, 2.4)) * (1 - ramp(u, 2.45, 2.8)), [sx, sy] = cRot(-110, -120, aj), [ex, ey] = cRot(-50, -30, aj);
-      tf(s.jug, `translate(1120 ${yj}) rotate(${aj})`); op(s.jug, ramp(u, .9, 1.1)); s.strC.pour(1120 + sx, yj + sy, 782, 575, t, on(u, 1.4, 2.4, .15), Math.atan2(ey, Math.abs(ex)) * 180 / Math.PI); } popAt(s.eod, SHORT ? 1150 : 400, SHORT ? 720 : 470, t, T[3] + .5); /* 22 Dec: left of the vase, clear of the jug (and of the buddies) */
+      tf(s.jug, `translate(1120 ${yj}) rotate(${aj})`); op(s.jug, ramp(u, .9, 1.1)); s.strC.pour(1120 + sx, yj + sy, 782, 575, t, on(u, 1.4, 2.4, .15), Math.atan2(ey, Math.abs(ex)) * 180 / Math.PI); } popAt(s.eod, SHORT ? 1150 : 400, SHORT ? 720 : 470, t, T[3] + .5); /* 18 Dec: left of the vase, clear of the jug (and of the buddies) */
     // K: a grown-up on a ladder clears the gutter
     u = t - T[4]; tf(s.gut, "translate(810 160)"); tf(s.lad, "translate(1150 900)"); tf(s.gu, `translate(1160 ${lerp(900, 650, ease(ramp(u, 0, .8)))})`); s.gu.walk(u < .8 ? u * 10 : 0);
     tf(s.gu.arm, `translate(0 -210) rotate(${-122 + 12 * Math.sin(u * 6) * ramp(u, .8, 1)})`); /* v2: the hand reaches the gutter beside the head, not hidden behind it */ op(s.gut.leaves, 1 - ramp(u, 1, 2.4)); popAt(s.land, 400, 820, t, T[4] + .3);
@@ -244,7 +244,7 @@ S.wolbachia = (() => { const s = scene("wolbachia", "#58b4ee", "#dff4ff"), st = 
     const BX = SHORT ? 1000 : 1200; tf(s.box, `translate(${BX} 800) scale(.8)`); const to = sgA ? xW("sg2", "coming", .8) : tr; s.box.open(ease(ramp(t, to - .2, to + .3)));
     s.males.forEach((m, i) => { const u = t - to - i * .12; const k = clamp(u / 1.5); const x = BX + Math.cos(m.a + u * m.v) * m.r * k, y = 600 - 120 * k + Math.sin(m.a * 2 + u * m.v * 1.3) * m.r * .5 * k; cMozRun(m, x, y, .12, t, {flip: BX + Math.cos(m.a + (u + .04) * m.v) * m.r * clamp((u + .04) / 1.5) < x}); /* v2: faces the way it moves */ op(m, u > 0 ? 1 : 0); });
     if (sgA) popAt(s.trick, 810, 120, t, xW("sg2", "second", .4)); else op(s.trick, 0);
-    const tw = a("bacterium", .5) - .3; popAt(s.ins, SHORT ? INS_S[0] : 340, SHORT ? INS_S[1] : 440, t, tw, SHORT ? INS_S[2] : .7);   /* 22 Dec: smaller and further left, clear of the box and its "MALES" label */ op(s.ins, on(t, tw, tB - .05, .2)); popAt(s.nb, SHORT ? 790 : 520, SHORT ? 0 : 850, t, a("bite", .7) - .2);   /* a Short: in the sky above the inset (at 850 it fell behind the buddies) */
+    const tw = a("bacterium", .5) - .3; popAt(s.ins, SHORT ? INS_S[0] : 340, SHORT ? INS_S[1] : 440, t, tw, SHORT ? INS_S[2] : .7);   /* 18 Dec: smaller and further left, clear of the box and its "MALES" label */ op(s.ins, on(t, tw, tB - .05, .2)); popAt(s.nb, SHORT ? 790 : 520, SHORT ? 0 : 830, t, a("and", .5) - .1);   /* 18 Dec: up on "And males don't bite!" (on "bite" it showed for 1.1 s), 20 higher, off the caption; a Short: in the sky above the inset (at 850 it fell behind the buddies) */
     popAt(s.ep9, SHORT ? 470 : 220, 190, t, a("project", .1) + .3, SHORT ? 1.3 : 1);
     // B: a male meets a wild female; her eggs stay closed
     // a Short: the whole meeting sits 180 higher, so the eggs' label clears the buddies (who stand above the captions)
