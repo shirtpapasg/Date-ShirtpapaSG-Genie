@@ -564,3 +564,6 @@ a312: one tapered, banded tail grows from behind Basil hip (basilTail); his pain
 
 ## v10 (2026-12-19)
 The Medic arms are shorter (armK .72 on PPL.medic; bones 86/84 scaled), so her arms are in proportion in all 9 shots, and her hands still reach the phone, tablets and torch. 16 chunks were re-rendered (600-2100, 11700-14100, 27000-27300, 33900-34800) plus the 5 v9 chunks, then spliced into body_v7 to make body_v10 (39375 frames, 0 errors). final_v10 is 681.276 s. Note: /dev/shm/adv_s1ep06 gets cleared by other work, so copy the chunks to the scratchpad straight after rendering.
+
+## v11 (19 Dec)
+- Teacher: "revert to the old speaking mouth for Basil" -> "Original painted mouth". Grave half/wide frames = Basil's own painted sit frames; only the shut mouth stays flat. 17 Basil-speaking chunks re-rendered (walk cycles rebuilt into /dev/shm/advwalk for 30300/30600). final_v11: 39375 body frames, 681.276 s, 0 decode errors. Not uploaded.
