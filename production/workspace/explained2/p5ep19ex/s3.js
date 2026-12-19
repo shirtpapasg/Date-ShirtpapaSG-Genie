@@ -161,10 +161,10 @@ const AS = (t0, kind, subj, label, render, away = 1) => ({ t0, kind, subj, scene
 const SH_ANSWER = () => [
   AS(SCN.answer.t0, "INS", ["cards-answer"], "INSERT: the three cards, the question: So, what does blood carry to every part of your body? Read the riders.", answerCards),
   AS(gapCut("a101", "a101b"), "CU", ["momo", "riders"], "CLOSE-UP: Momo (a drop and its riders in a round panel; AIR struck through): Oxygen, digested food and water! But no air rider.",
-    (t) => cuWith(t, "momo", "a101b", { g0: "#2A4A7A", g1: "#3E64A0", seed: 431, pic: ridersPic({ noAir: 1 }), pbg: "#FFF0F3", pre: "thinking", post: "cheer",
+    (t) => cuWith(t, "momo", "a101b", { side: "R", g0: "#2A4A7A", g1: "#3E64A0", seed: 431, pic: ridersPic({ noAir: 1 }), pbg: "#FFF0F3", pre: "thinking", post: "cheer",
       over: (t, px, py, r) => chipS(t, MK("anoair") - .1, px, py + r + 50, "NO AIR RIDER", 44, "#fff", "#8E86A8") })),
   AS(gapCut("a101b", "a101c"), "CU", ["basil", "riders-food"], "CLOSE-UP: Basil (the riders in a round panel): Digested food and water too? Hmm. So blood is not only for breathing.",
-    (t) => cuWith(t, "basil", "a101c", { side: "R", g0: "#5A3A1E", g1: "#7A5A2E", seed: 433, pic: ridersPic(), pbg: "#FFF0F3", pre: "surprised", post: "thinking",
+    (t) => cuWith(t, "basil", "a101c", { g0: "#5A3A1E", g1: "#7A5A2E", seed: 433, pic: ridersPic(), pbg: "#FFF0F3", pre: "surprised", post: "thinking",
       over: (t, px, py, r) => chipS(t, MK("anotonly") - .1, px, py + r + 50, "NOT ONLY FOR BREATHING", 40) })),
   AS(gapCut("a101c", "a101d"), "INS", ["toes", "pip"], "INSERT: the body outline, a drop riding down to the foot (the toes ringed): EVEN YOUR TOES!; Pip (host): So even my toes get digested food and water!", shotToes),
   AS(gapCut("a101d", "a101e"), "INS", ["cards-number-one"], "INSERT: the answer: card 1 (oxygen, digested food and water) lights up: THE ANSWER", answerCards),

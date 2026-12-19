@@ -95,7 +95,7 @@ function shotCut(t) { return softGround("#DFF5EA", "#FFFFFF", 191) + TF(780, 500
     + host("momo", 1660, 1075, 400, t, "z106b", "thinking", "surprised", { flip: true }); }
 // the three parts, one system (Pip host): the heart + a blood vessel + the blood = ONE SYSTEM (a pale lilac ground)
 function shotThree(t) { const a = (i) => spring(t, LA("z106d") + .3 + i * .6, .45), plus = (x) => T(x, 560, "+", 90, INK519);
-  return softGround("#F3ECFA", "#FFFFFF", 195) + TF(330, 520, a(0) * .95, heart519(t, 1)) + plus(560) + TF(850, 520, a(1), TF(-260, -70, .37, vesselCut519(t, 1400, 300, { arrow: false })))
+  return softGround("#F3ECFA", "#FFFFFF", 195) + TF(330, 520, a(0) * .95, heart519(t, 1)) + plus(560) + TF(850, 520, a(1), TF(0, 0, .32, vesselCut519(t, 1400, 300, { arrow: false })))
     + plus(1110) + TF(1320, 530, a(2), drop519(t, 110, {}))
     + T(330, 760, "HEART", 44, "#7A1630") + T(850, 760, "BLOOD VESSELS", 44, RED519) + T(1320, 760, "BLOOD", 44, "#B5162E")
     + chipA(t, MK("zsystem") - .1, 830, 920, "THREE PARTS, ONE SYSTEM", 46, P.sun) + host("pip", 1720, 1075, 380, t, "z106d", "thinking", "cheer", { flip: true }); }
@@ -143,7 +143,7 @@ const SH_ZOOM = () => [
   ZS(gapCut("z105c", "z105d"), "INS", ["vessels-every", "pip", "basil"], "INSERT: the blood vessels lit, a hand and a foot ringed: TO EVERY PART, NOT ONLY THE LUNGS; Pip (host): So the blood vessels reach every part of the body!; Basil (host): Not only the lungs, then. Fine.", (t) => shotVessels(t, { v: 1 })),
   ZS(gapCut("z105e", "z106"), "INS", ["vessel-cut", "momo"], "INSERT: one blood vessel cut away: red blood flowing inside: LOOK INSIDE, FULL OF AIR?; Momo (host): Is it full of air? We breathe air in!", (t) => shotCut(t)),
   ZS(gapCut("z106b", "z106c"), "CU", ["basil", "vessel-cut"], "CLOSE-UP: Basil (the cut-away blood vessel in a round panel): No air. It is a tube, and blood is flowing inside it!",
-    (t) => cuWith(t, "basil", "z106c", { g0: "#2A5A4A", g1: "#3E7A64", seed: 167, pic: (t, px, py, r) => picBg("#DFF5EA")(t, px, py, r) + TF(px - 380 * .55 - 30, py - 150 * .55, .55, vesselCut519(t, 760, 300, {})), pbg: "#DFF5EA", pre: "thinking", post: "pointing",
+    (t) => cuWith(t, "basil", "z106c", { g0: "#2A5A4A", g1: "#3E7A64", seed: 167, pic: (t, px, py, r) => picBg("#DFF5EA")(t, px, py, r) + TF(px, py, .5, vesselCut519(t, 760, 300, {})), pbg: "#DFF5EA", pre: "thinking", post: "pointing",
       over: (t, px, py, r) => chipS(t, MK("ztube") - .1, px, py - r - 50, "A TUBE", 46) + chipS(t, MK("zflows") - .1, px, py + r + 50, "BLOOD FLOWS INSIDE", 42, "#fff", "#B5162E") })),
   ZS(gapCut("z106c", "z106d"), "INS", ["three-parts", "pip"], "INSERT: the heart + a blood vessel + the blood: THREE PARTS, ONE SYSTEM; Pip (host): So the heart, the blood vessels and the blood. Three parts, one system!", (t) => shotThree(t)),
 ];
@@ -177,8 +177,8 @@ function shotLung(t, o = {}) { const v = o.v || 0, ox = v === 0 ? 0 : v === 2 ? 
   const tags = [["OXYGEN", 1, 0], ["OXYGEN", hop, -40 * (1 - hop)], ["CARBON DIOXIDE", 1 - co, -60 * co]], id = ["r103b", "r103f", "r103i"][v], who = ["pip", "pip", "momo"][v];
   return rideLung519(t, { ox, co }) + raft(t, 960 + dx, 830, 240, { tags, tz: 28 }) + crew(t, 940 + dx, 712, 200, { say: { [who]: [id] } })
     + chipA(t, MK("rlungs") - .1, 960, 220, "AT THE LUNGS", 46, P.sun) + say(id, 960, 380, t, { maxW: 560 })
-    + (v >= 1 ? chipA(t, v === 1 ? MK("roxy") - .1 : -1, 640, 340, "OXYGEN IN", 44, "#fff", OXC519) : "")
-    + (v === 2 ? chipA(t, -1, 1290, 340, "CARBON DIOXIDE OUT", 40, "#fff", COC519) + chipA(t, MK("rremoved") - .1, 960, 1000, "NOT AIR!", 44, "#fff", "#8E86A8") : ""); }
+    + (v >= 1 ? chipA(t, v === 1 ? MK("roxy") - .1 : -1, 540, 600, "OXYGEN IN", 44, "#fff", OXC519) : "")
+    + (v === 2 ? chipA(t, -1, 1480, 600, "CARBON DIOXIDE OUT", 40, "#fff", COC519) + chipA(t, MK("rremoved") - .1, 960, 1000, "NOT AIR!", 44, "#fff", "#8E86A8") : ""); }
 // the lung picture for a close-up's round panel (o: the arrows)
 const lungPic = (o) => (t, px, py, r) => TF(px - 960 * .5, py - 500 * .5, .5, rideLung519(t, o));
 // 23 WIDE: into the heart: the drop rides the blood vessel from the lungs into the big beating heart (THUMP-THUMP!); Momo: into the heart!
@@ -201,7 +201,7 @@ function shotOut(t, o = {}) { if (o.bare) return rideTube519(t, { speed: 3 }); c
 // o.off); o.on: CARBON DIOXIDE hops on (from MK o.on); o.say: {pip, momo}
 function shotMuscle(t, o = {}) { const off = o.off ? clamp((t - MK(o.off) + .2) / 1.0) : o.offAll ? 1 : 0, on = o.on ? clamp((t - MK(o.on) + .2) / .8) : 0, sy = o.say || {};
   let s = rideMuscle519(t) + TF(980, 940, 1, drop519(t, 300, {}));
-  s += riders519([["OXYGEN", 1, -330 * off], ["DIGESTED FOOD", 1, -380 * off], ["WATER", 1, -330 * off]], 900, 1000, 30, 12) + OP(on, TF(1500, 1000 - 60 * (1 - on), 1, tag519("CARBON DIOXIDE", 30)));
+  s += riders519([["OXYGEN", 1 - off, -330 * off], ["DIGESTED FOOD", 1 - off, -380 * off], ["WATER", 1 - off, -330 * off]], 900, 1000, 30, 12) + OP(on, TF(1500, 1000 - 60 * (1 - on), 1, tag519("CARBON DIOXIDE", 30)));
   s += stageCast("pip", 700, 860, 420, t, { look: 2, noreact: !sy.pip, shadow: false, poses: sy.pip ? act(sy.pip, "thinking", "pointing") : [[0, "surprised"]] })
     + stageCast("momo", 1240, 870, 480, t, { flip: true, look: -2, shadow: false, poses: sy.momo ? act(sy.momo, "surprised", "cheer") : [[0, "surprised"]] });
   return s + chipA(t, MK("rleg") - .1, 400, 560, "A LEG MUSCLE", 46, "#fff", "#7A1630") + (o.chips ? o.chips(t) : "") + [].concat(sy.pip || [], sy.momo || []).map((id) => say(id, 900, 230, t, { maxW: 560 })).join(""); }
@@ -252,20 +252,20 @@ const SH_RIDE = () => [
   RS(gapCut("m102", "r105"), "WIDE", ["in-heart", "pip"], "WIDE: inside the heart, the drop at its door; the heart squeezes (SQUEEZE!): FEEL THAT SQUEEZE?, STAY IN THE HEART?; Pip: We stay in the heart, safe and warm?", (t) => shotInHeart(t)),
   RS(gapCut("r105b", "r105c"), "WIDE", ["to-body", "basil"], "WIDE: the drop shoots out along a long blood vessel (WHOOSH!): A LONG BLOOD VESSEL, WHERE TO?; Basil: No. The squeeze pushes us out, into a long blood vessel.", (t) => shotOut(t)),
   RS(gapCut("r105d", "r106"), "TWO", ["leg-muscle", "momo", "pip"], "TWO-SHOT: Momo and Pip on the drop by a leg muscle (the riders still on): A LEG MUSCLE; Momo: We are at a leg muscle!; Heart: How did we get all the way down here?",
-    (t) => shotMuscle(t, { say: { momo: ["r106"] }, chips: (t) => chipA(t, MK("rhow") - .1, 1580, 250, "HOW DID WE GET HERE?", 40, P.sun) })),
+    (t) => shotMuscle(t, { say: { momo: ["r106"] }, chips: (t) => chipA(t, MK("rhow") - .1, 380, 250, "HOW DID WE GET HERE?", 40, P.sun) })),
   RS(gapCut("r106b", "r106c"), "CU", ["momo", "loop-heart-body"], "CLOSE-UP: Momo (the loop in a round panel, HEART -> BODY lit): The heart pumped us here, through the blood vessels, to the rest of the body!",
     (t) => cuWith(t, "momo", "r106c", { g0: "#2A5A4A", g1: "#3E7A64", seed: 233, pic: loopPic(1), pbg: "#FFF6E4", pre: "thinking", post: "cheer",
       over: (t, px, py, r) => chipS(t, MK("rpumps") - .1, px, py - r - 50, "HEART → BODY", 46, "#fff", RED519) + chipS(t, MK("rrest") - .1, px, py + r + 50, "TO THE REST OF THE BODY", 38) })),
   ...msCard(2, MK("card3") + .05),
   RS(gapCut("m103", "r107"), "TWO", ["leg-riders", "momo", "pip"], "TWO-SHOT: Momo and Pip on the drop by the leg muscle, the riders on the drop: LOOK AT THE RIDERS; Momo: They're all just enjoying the ride?",
-    (t) => shotMuscle(t, { say: { momo: ["r107b"] }, chips: (t) => chipA(t, MK("rriders") - .1, 1580, 250, "LOOK AT THE RIDERS", 40, P.sun) + chipA(t, MK("renjoy") - .1, 1580, 350, "JUST RIDING?", 40, "#fff", "#8E86A8") })),
+    (t) => shotMuscle(t, { say: { momo: ["r107b"] }, chips: (t) => chipA(t, MK("rriders") - .1, 380, 250, "LOOK AT THE RIDERS", 40, P.sun) + chipA(t, MK("renjoy") - .1, 380, 350, "JUST RIDING?", 40, "#fff", "#8E86A8") })),
   RS(gapCut("r107b", "r107c"), "INS", ["leg-off", "pip"], "INSERT: a leg muscle: OXYGEN, DIGESTED FOOD and WATER hop off the drop into the muscle (arrows up); Pip (host): No, look. Some riders hop off, into the leg muscle!",
     (t) => shotDeliver(t, { off: "rhop", host: ["pip", "r107c"] })),
   RS(gapCut("r107c", "r107d"), "CU", ["basil", "leg-pic"], "CLOSE-UP: Basil (the leg and its muscles in a round panel): Heart: Why might the muscle need them?; Basil: To keep working. Running in PE is hard work. Obviously.",
     (t) => cuWith(t, "basil", "r107e", { g0: "#1E3A5A", g1: "#2E5A7E", seed: 237, pic: legPic, pbg: "#EAF4FF", pre: "thinking", post: "arms_crossed",
       over: (t, px, py, r) => chipS(t, MK("rneed") - .1, px, py - r - 50, "WHY?", 46) + chipS(t, MK("rwork") - .1, px, py + r + 50, "TO KEEP WORKING", 44, "#fff", "#2F5F88") })),
   RS(gapCut("r107e", "r107f"), "TWO", ["leg-co2", "momo", "pip"], "TWO-SHOT: Momo and Pip by the leg muscle: CARBON DIOXIDE hops on the drop; Momo: Carbon dioxide hops on! The blood takes it away.",
-    (t) => shotMuscle(t, { offAll: 1, on: "rco2b", say: { momo: ["r107g"] }, chips: (t) => chipA(t, MK("rhopon") - .1, 1580, 250, "WHICH HOPS ON?", 40, P.sun) + chipA(t, MK("raway") - .1, 1580, 350, "TAKEN AWAY", 40, "#fff", COC519) })),
+    (t) => shotMuscle(t, { offAll: 1, on: "rco2b", say: { momo: ["r107g"] }, chips: (t) => chipA(t, MK("rhopon") - .1, 380, 250, "WHICH HOPS ON?", 40, P.sun) + chipA(t, MK("raway") - .1, 380, 350, "TAKEN AWAY", 40, "#fff", COC519) })),
   RS(gapCut("r107g", "r107h"), "CU", ["basil", "drop-dark"], "CLOSE-UP: Basil (the darker drop in a round panel): It is used up. It stops here. Obviously.",
     (t) => cuWith(t, "basil", "r107i", { g0: "#3A1E2A", g1: "#5A2E3E", seed: 241, pic: (t, px, py, r) => picBg("#F3E4EA")(t, px, py, r) + TF(px + 40, py + 10, 1, drop519(t, 120, { dark: 1 })) + riders519([["CARBON DIOXIDE", 1], ["OXYGEN", 1]], px - 10, py + 120, 24, 8), pbg: "#F3E4EA", pre: "thinking", post: "arms_crossed",
       over: (t, px, py, r) => chipS(t, MK("rstops") - .1, px, py + r + 50, "IT STOPS HERE?", 42, "#fff", "#8E86A8") })),

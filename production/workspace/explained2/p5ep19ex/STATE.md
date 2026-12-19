@@ -1,4 +1,38 @@
 # P5 EP19 "The Circulatory System: Heart, Blood Vessels, Blood | What Is Your Heart Pumping? | P5 EP19": the NEW TheOneApp, Explained episode for P5 EP19. STATE (3 Dec 2026)
+
+## v2 SOCRATIC REWRITE (19 Dec 2026): read this first
+
+The teacher's rule: every scientific concept is worked out by the buddies in a 2-3 way exchange (a guess, the guess tested against something
+they see, then a buddy says the idea); Heart only asks, points and names the textbook word afterwards. Same method as P5 EP16 v2 and EP18 v2.
+The script is `SCRIPT_v2_socratic.md`; the 140 lines live in `script.py` (v1 kept as `script_v1.py`; the scene names are unchanged).
+Everything below this section describes v1 (3 Dec) and still holds for the format, the cold open, the payoff, the cards and the close.
+
+- Length 9:33.2 (573.217 s, 34,393 frames at 60 fps; v1 was about 4:50). Much longer than EP18 v2 (6:09): the zoom is 2:27 and the ride
+  2:48. Loudness -16.1 LUFS, true peak -3.8 dBTP, 0 decode errors (`out/finish.log`).
+- Output folder: `/home/user/render_store/p5ep19ex_fix` (`/dev/shm/p5ep19ex_fix` links to it): `p5ep19_ex.mp4`, `p5ep19_ex.srt` (258 cues),
+  `p5ep19_thumb.jpg` (= `thumb_buddy.jpg`, `../thumb_p4ex.js` entry `p5ep19ex`, unchanged). `voice/` and `out/` here are symlinks into it
+  (never committed). All voices made again with `make_voice.py` (EP18's version: bspeed, hesitation snapping; heart-tts venv).
+- Upload entry: `production/youtube/fixed_uploads/p5ep19ex.json`, `publishAt: null` (the teacher picks the date). v1 was never uploaded.
+  The playlist `after` is still EP18's paused v1 copy YOfStnn1MbY: point it at the EP18 v2 upload once that exists. The build uploads nothing.
+- Shots: `s2.js` zoom and ride and the side, spot and answer parts of `s3.js` rewritten with the EP16/EP18 helpers now in `s1.js` (`act`,
+  `chipS`, `host`, `cuWith`; `cuWith` takes an optional `cx`). Every buddy line shows that buddy talking with a round picture of what they
+  notice, or as a talking host beside an insert. Key words: CIRCULATORY SYSTEM and BLOOD VESSELS pop at z101f, PUMPS at z103i (Heart names
+  them after the buddies work them out). 109 shots, 2 moves, longest 9.62 s. `shotDeliver` takes `{off, away, host}` (ride and answer).
+- Sound: `sound_cues.js` re-cued: a "hmm" after each of 12 guesses, a bell-ting near the end of each of 31 aha lines, a tagpop per chip.
+- Checks on the final render: full decode 0 errors; frames = duration x 60; shot rules (census and video) ALL PASS; face-cover scan clean;
+  hold check longest 9.75 s, none over 10 s; contact sheets every 2 s, all scenes, looked at. Fixed after the first render and re-rendered
+  only the 16 chunks touched (5 s each; the rest stream-copied from the first render): the three-parts insert (the vessel sat over the heart),
+  the cut-away vessel cropped in Basil's z106c panel, OXYGEN IN / CARBON DIOXIDE OUT chips under the bubbles and over faces at the lungs,
+  the leg-muscle chips under Momo's bubble, riders that had hopped off still showing behind the buddies (now they fade into the muscle),
+  Basil's a101c close-up (bubble squeezed at the frame edge; now on the left), and then Momo's a101b close-up moved to the right side
+  (two same-layout close-ups in a row read as one 11.25 s hold; 2 more chunks re-rendered).
+  Teacher's list: things animate (heart squeezes, drops flow, arrows grow, hosts talk); vessels are joined loops with no gaps; no text cut
+  at the edges; the body outline's arms are joined; flows go the right way (lungs -> heart -> body -> heart -> lungs); no one walks.
+  camera_motion_check prints FAIL with 3 "moving" shots (153 s the heart pushing blood, 228 s and 244 s close-ups with the breathing lung
+  panel) that are NOT camera moves: no camera code there, only animation inside the shot (the same checker issue as EP18 v2).
+- Rebuild: `make_voice.py` (heart-tts venv), `build_tl.py 1`, `node dump_cues.js 1`, `node song.js 1`, `node ../kit/bubble_layout.js . 1`
+  + `python3 fixbub.py`, `shot_check.js` + `shot_rules.py`, `../qa/face_cover_scan.js`, then `./run_render.sh`.
+
 Built line for line from the vault script `Plans/videos/P5-new/p5_ep19_explained_script.md` (v6) on the template `../p5ep18ex/` (copied; never
 edited p4ep* or other p5ep*). The teacher (1 Dec): "all the primary 5 videos will be put scheduled. One day upload 1 video from episode 3
 onwards". Built with the 1 Dec rules (the 10 % countdown music, the card readers, three MY NOTES statements), the 3 Dec rules (a buddy never
