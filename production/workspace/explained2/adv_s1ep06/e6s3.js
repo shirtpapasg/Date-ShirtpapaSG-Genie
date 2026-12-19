@@ -88,7 +88,7 @@ const SH_CLIM = () => [
     (t) => { 
       const drops = [...Array(14)].map((_, i) => { const v = (t * 1.3 + i * .37) % 1; return `<ellipse cx="${n2(640 + 250 * rnd(i, 3))}" cy="${n2(330 + 260 * rnd(i, 4) + 14 * v)}" rx="5" ry="${n2(8 + 5 * v)}" fill="#DCEAF2" opacity="${n2(.65 * (1 - v * .5))}"/>`; }).join("");
       return roofN(t, cam6(600, 900, 2.2), { blur: 4 }) + `<rect x="0" y="560" width="1920" height="520" fill="#2A3038"/>`
-        + TF(760, 900, 3.4, lyingFig(t, { ...PPL.officer, who: "officer", ph: 3 }, { by: 0, armUp: 1 })) + ropeP([1930, 80], [760 + (-148 + 124) * 3.4, 900 - 196 * 3.4], 10, 14) + drops   /* QA round 5: seen from the side, a true profile head facing the sky (eyes open only while he speaks), one smooth body, the arm straight up from the shoulder to the rope */
+        + TF(760, 900, 3.4, lyingFig(t, { ...PPL.officer, who: "officer", ph: 3 }, { by: 0, armUp: 1 })) + ropeP([1930, 80], [760 + (-148 + 124) * 3.4, 900 - 150 * 3.4], 10, 14) + drops   /* QA round 5: seen from the side, a true profile head facing the sky (eyes open only while he speaks), one smooth body, the arm straight up from the shoulder to the rope */
         + TF(250, 980, 2.4, `<g transform="rotate(-24)"><path d="M-58 -34 Q-56 -92 0 -92 Q56 -92 58 -34 Z" fill="#F2F4F7" ${OL(6)}/><rect x="-68" y="-40" width="136" height="14" rx="7" fill="#F2F4F7" ${OL(5)}/><rect x="-8" y="-90" width="16" height="52" rx="6" fill="#D5DAE0"/></g>`)
         + NIGHT(t, { op: .1, n: 60, rop: .5 }); }, { bx: 1560, by: 230 }),
   Ln("x15", "INS", ["momo", "pip", "map", "bottle-cap"], "Pip ticks the last square on the soggy map; then, beside his foot, a bottle cap on the ground, brim-full of rainwater; one wriggler jerks in it",
