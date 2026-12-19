@@ -17,8 +17,8 @@ for fr in ["closed", "half", "wide", "blink", "half_blink", "wide_blink"]:
     B = (312, 224, 612, 360) if op else (312, 224, 612, 300)
     im.paste(flat.crop(B), B[:2], fe((B[2] - B[0], B[3] - B[1])))
     if op:
-        cx = 392; cy = float(np.interp(cx, np.arange(XA, XB + 1), tgt)) + 3; rx, ry = (13, 9) if fr.startswith("half") else (17, 15)
-        open_o(im, cx, cy + ry * .4, rx, ry)
+        cx = 470; cy = float(np.interp(cx, np.arange(XA, XB + 1), tgt)); rx, ry = (20, 8) if fr.startswith("half") else (25, 13)   # teacher 19 Dec ("what happen to Basil's mouth"): the talking mouth opens ON the lip line under the nose, not as a blob under it
+        open_o(im, cx, cy + ry * .25, rx, ry)
     im.save(OUT + fr + ".png")
 def single(name, xa, xb, ylo, yhi, y0, y1, H1=14, H2=40):
     im = load(f"spr/basil_{name}.png"); s = lip_line(np.array(im), xa, xb, ylo, yhi); t = np.interp(np.arange(xa, xb + 1), [xa, xb], [y0, y1])
