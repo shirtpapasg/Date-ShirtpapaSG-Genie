@@ -19,20 +19,23 @@ function shotColumns(t, o = {}) { const s = softGround("#FFF6E4", "#FFFFFF", 281
   return s + chipA(t, MK("sside") - .1, 960, 100, "SIDE BY SIDE", 46, P.sun) + chipA(t, MK("splant") - .1, COLX[0], 960, "A PLANT", 50, "#fff", "#3E9A3A")
     + chipA(t, MK("sfish") - .1, COLX[1], 960, "A FISH", 50, "#fff", "#E8650F") + chipA(t, MK("syou") - .1, COLX[2], 960, "YOU", 50, "#fff", "#2F6FD6"); }
 // 29: the PART row in three round panels on a deep navy ground (never the cream look of 28): TINY OPENINGS | GILLS | LUNGS (pops)
-const PRY = 560, PRR = 215, PX = [330, 800, 1270];   /* this shot keeps the shelf on screen (LUNGS lands on it): the row sits left of the shelf corner */
+const PRY = 520, PRR = 200, PX = [290, 720, 1150];   /* v2: the row moved left: the three buddies stand at the right and say the parts */   /* this shot keeps the shelf on screen (LUNGS lands on it): the row sits left of the shelf corner */
 function shotParts(t, o = {}) { const s = softGround("#1E2A5A", "#2E3E7E", 291)
     + roundPanel(PX[0], PRY, PRR, TF(PX[0] - 960 * .42, PRY - 540 * .42, .42, leafSurf518(t, {})), "#6FBF4A", "pa518")
     + roundPanel(PX[1], PRY, PRR, `<rect x="${PX[1] - PRR}" y="${PRY - PRR}" width="${2 * PRR}" height="${2 * PRR}" fill="#BFE6E0"/>` + TF(PX[1] - 44 * 2.1, PRY + 10, 2.1, goldfish518(t, { cut: 1 })), "#BFE6E0", "pb518")
     + roundPanel(PX[2], PRY, PRR, `<rect x="${PX[2] - PRR}" y="${PRY - PRR}" width="${2 * PRR}" height="${2 * PRR}" fill="#FFF0F3"/>` + TF(PX[2], PRY + 270 * 1.05, 1.05, resp516(t, { lit: { lungs: 1 }, dim: .5 })), "#FFF0F3", "pc518");
   if (o.bare) return s;
-  return s + chipA(t, MK("sto") - .1, PX[0], 850, "TINY OPENINGS", 44, "#fff", "#3E9A3A") + chipA(t, MK("sgills") - .1, PX[1], 850, "GILLS", 50, "#fff", "#B5162E")
-    + chipA(t, SCN.side.t0, PX[0], 290, "PLANT", 40, P.sun) + chipA(t, SCN.side.t0, PX[1], 290, "FISH", 40, P.sun) + chipA(t, SCN.side.t0, PX[2], 290, "YOU", 40, P.sun); }
+  return s + chipA(t, MK("sto") - .1, PX[0], 800, "TINY OPENINGS", 44, "#fff", "#3E9A3A") + chipA(t, MK("sgills") - .1, PX[1], 800, "GILLS", 50, "#fff", "#B5162E")
+    + chipA(t, SCN.side.t0, PX[0], 260, "PLANT", 40, P.sun) + chipA(t, SCN.side.t0, PX[1], 260, "FISH", 40, P.sun) + chipA(t, SCN.side.t0, PX[2], 260, "YOU", 40, P.sun)
+    + host("momo", 1460, 1075, 300, t, "s102b", "thinking", "cheer") + host("pip", 1690, 1075, 290, t, "s102c", "thinking", "pointing", { flip: true }); }
+// v2: Basil's close-up (the lungs in a round panel): and I use my lungs (LUNGS pops beside him)
+function shotBasilLungs(t) { return cuWith(t, "basil", "s102d", { g0: "#2A2A5A", g1: "#3E3E7E", seed: 381, pic: (t, px, py, r) => `<rect x="${px - r}" y="${py - r}" width="${2 * r}" height="${2 * r}" fill="#FFF0F3"/>` + TF(px, py + 270 * 1.05, 1.05, resp516(t, { lit: { lungs: 1 }, dim: .5 })), pbg: "#FFF0F3", pre: "arms_crossed", post: "arms_crossed" }); }
 // 30: ALL THREE on a mint ground: each takes in oxygen (a green arrow in) and gives out carbon dioxide (a purple arrow out); words, no dots
-function shotAllThree(t) { const a = clamp((t - MK("soxy") + .2) / .5), b = clamp((t - MK("sco2") + .2) / .5);
+function shotAllThree(t) { const a = clamp((t - MK("sall") + .2) / .5), b = clamp((t - MK("sall") - .4) / .5);
   return softGround("#DFF5EA", "#FFFFFF", 301) + TF(COLX[0], 600, .9, leafPic518(1), 4 * Math.sin(t * 1.3)) + TF(COLX[1], 600 + 8 * Math.sin(t * 1.7), .62, goldfish518(t, {})) + TF(COLX[2], 820, .42, resp516(t, { air: 1 }))
     + COLX.map((x) => arrow518(x - 230, 360, x - 90, 470, OXC518, a, 30) + arrow518(x + 90, 470, x + 230, 360, COC518, b, 30) + flow518(x - 230, 360, x - 90, 470, t, a, 30) + flow518(x + 90, 470, x + 230, 360, t, b, 30)).join("")
-    + chipA(t, MK("sall") - .1, 960, 170, "ALL THREE", 50, P.sun) + chipA(t, MK("soxy") - .1, 560, 930, "TAKE IN OXYGEN", 44, "#fff", OXC518)
-    + chipA(t, MK("sco2") - .1, 1340, 930, "GIVE OUT CARBON DIOXIDE", 40, "#fff", COC518); }
+    + chipA(t, MK("sall") - .1, 960, 170, "ALL THREE", 50, P.sun) + chipA(t, MK("soxy") - .1, 500, 930, "TAKE IN OXYGEN", 44, "#fff", OXC518)
+    + chipA(t, MK("sco2") - .1, 1420, 930, "GIVE OUT CARBON DIOXIDE", 40, "#fff", COC518) + host("pip", 960, 1075, 290, t, "s103b", "thinking", "cheer"); }
 // 31 CU: Basil (dry; his talking painting on his line), the three parts small in a cream panel beside him (a deep plum ground)
 function shotBasilJob(t) { return softGround("#5A2A4A", "#7A4A6A", 311) + `<g filter="url(#drop)"><rect x="1060" y="420" width="760" height="420" rx="30" fill="#FFF8EA"/></g>`
     + TF(1190, 620, .55, leafPic518(1), 4 * Math.sin(t * 1.3)) + TF(1440, 620, .36, goldfish518(t, { cut: 1 })) + TF(1690, 760, .3, resp516(t, { lit: { lungs: 1 }, dim: .5 }))
@@ -47,13 +50,15 @@ function shotWaterAir(t) { return `<rect width="960" height="1080" fill="url(#e5
     + TF(480 + 14 * Math.sin(t * .9), 560 + 10 * Math.sin(t * 1.6), 1.15, goldfish518(t, {})) + arrow518(860, 300, 720, 500, OXC518, clamp((t - MK("swater") + .2) / .5), 30) + flow518(860, 300, 720, 500, t, clamp((t - MK("swater") + .2) / .5), 30)
     + TF(1440, 1000, .72, resp516(t, { air: clamp((t - MK("sair") + .2) / .8) })) + arrow518(1110, 330, 1390, 480, OXC518, clamp((t - MK("sair") + .2) / .5), 30) + flow518(1110, 330, 1390, 480, t, clamp((t - MK("sair") + .2) / .5), 30)
     + chipA(t, SCN.side.t0, 480, 120, "WATER", 50, "#fff", "#2F5F88") + chipA(t, SCN.side.t0, 1380, 120, "AIR", 50, "#fff", "#2F6FD6")
-    + chipA(t, MK("swater") - .1, 480, 900, "OXYGEN FROM THE WATER", 38, "#fff", OXC518) + chipA(t, MK("sair") - .1, 1440, 240, "OXYGEN FROM THE AIR", 38, "#fff", OXC518); }
+    + chipA(t, MK("swater") - .1, 560, 900, "OXYGEN FROM THE WATER", 38, "#fff", OXC518) + chipA(t, MK("sair") - .1, 1440, 240, "OXYGEN FROM THE AIR", 38, "#fff", OXC518)
+    + host("momo", 170, 1075, 290, t, "s105b", "thinking", "cheer") + host("basil", 1720, 1075, 300, t, "s105c", "thinking", "arms_crossed", { flip: true }); }
 const SH_SIDE = () => [
   { t0: SCN.side.t0, kind: "INS", subj: ["three-columns"], scene: "side", label: "INSERT: side by side: three columns: A PLANT (a leaf) | A FISH (a goldfish) | YOU (the body outline)", render: (t) => shotColumns(t) + HUD(t) },
-  { t0: gapCut("s101", "s102"), kind: "INS", subj: ["three-parts"], scene: "side", label: "INSERT: the parts in three round panels: TINY OPENINGS (the leaf surface) | GILLS (the cut-away) | LUNGS (pops)", render: (t) => shotParts(t) + HUD(t) },
-  { t0: kwCut("s102", "s103", "kwlungs"), kind: "INS", subj: ["all-three"], scene: "side", away: 1, label: "INSERT: ALL THREE: each takes in oxygen (a green arrow in) and gives out carbon dioxide (a purple arrow out): TAKE IN OXYGEN, GIVE OUT CARBON DIOXIDE", render: (t) => shotAllThree(t) + HUD(t) },
+  { t0: gapCut("s101", "s102"), kind: "INS", subj: ["three-parts"], scene: "side", label: "INSERT: the parts in three round panels; Heart asks which part each uses; Momo: tiny openings, Pip: gills, Basil: lungs (LUNGS pops)", render: (t) => shotParts(t) + HUD(t) },
+  { t0: gapCut("s102c", "s102d"), kind: "CU", subj: ["basil", "lungs"], scene: "side", label: "CLOSE-UP: Basil: and I use my lungs (LUNGS pops beside him)", render: (t) => shotBasilLungs(t) + HUD(t) },
+  { t0: kwCut("s102d", "s103", "kwlungs"), kind: "INS", subj: ["all-three", "pip"], scene: "side", away: 1, label: "INSERT: ALL THREE with their arrows; Heart asks what they take in and give out; Pip (host): all three take in oxygen and give out carbon dioxide", render: (t) => shotAllThree(t) + HUD(t) },
   { t0: gapCut("m101", "s104"), kind: "CU", subj: ["basil", "parts"], scene: "side", label: "CLOSE-UP: Basil: Different parts. Same job. Noted. (the three parts beside him: SAME JOB)", render: (t) => shotBasilJob(t) + HUD(t) },
-  { t0: gapCut("s104", "s105"), kind: "INS", subj: ["water-air"], scene: "side", label: "INSERT: WATER | AIR: a goldfish in water, the body outline in the air: OXYGEN FROM THE WATER | OXYGEN FROM THE AIR", away: 1, render: (t) => shotWaterAir(t) + HUD(t) },
+  { t0: gapCut("s104", "s105"), kind: "INS", subj: ["water-air"], scene: "side", label: "INSERT: WATER | AIR; Heart asks where each gets its oxygen; Momo (host): the fish, from the water; Basil (host): we, from the air", away: 1, render: (t) => shotWaterAir(t) + HUD(t) },
 ];
 /* ---------------------------------------------------------------- spot the mistake: Basil's notes ---------------------------------------------------------------- */
 const noteLit = (t) => [t >= LA("n101") - .1 && t < LB("n101") + .3 ? 1 : 0, t >= LA("n102") - .1 && t < LB("n102") + .3 ? 1 : 0, t >= LA("n102b") - .1 && t < LB("n102b") + .6 ? 1 : 0];
@@ -92,8 +97,8 @@ const SH_SPOT = () => [
     render: (t) => spotBG(t, 600) + TF(840, 1250, .85, easelB518(t, { lit: noteLit(t), ptr: 1 })) + stageCast("basil", 1680, 1080, 430, t, { flip: true, look: -4 - 3 * Math.sin(t * 1.4), poses: [[0, "sit"]], jump: [[LA("n102") - .12, 12], [LA("n102b") - .12, 12]] }) + say("n102", 880, 200, t, { maxW: 640, size: 40 }) + say("n102b", 880, 200, t, { maxW: 640, size: 40 }) + HUD(t) },
   { t0: gapCut("n102b", "n103"), kind: "INS", subj: ["prompt"], scene: "spot", label: "INSERT: SPOT THE MISTAKE? CROSS YOUR ARMS! (the YOU arms crossed; the easel small behind)", away: 1, render: (t) => shotPrompt(t) + HUD(t) },
   { t0: LB("n103") + .2, kind: "CARD", subj: ["spot-ring"], scene: "spot", label: "CARD: the arms-crossed ring (5 s), all three lines of the notes big beside it; Basil small, shy", render: (t) => shotSpotRing(t) + HUD(t) },
-  { t0: MK("bells") + .9, kind: "INS", subj: ["easel-fix", "basil"], scene: "spot", label: "INSERT: 'only carbon dioxide.' struck through in red; 'Plants also take in oxygen and give out carbon dioxide.' in green under it; Basil shy at the side", away: 1,
-    render: (t) => spotBG(t, 1300) + TF(900, 1180, .8, easelB518(t, { lit: [0, 0, 0], ...fixState(t) })) + stageCast("basil", 1740, 1080, 340, t, { flip: true, look: -3 - 2 * Math.sin(t * 1.2), poses: [[0, "oops"]], keepPose: true, jump: [[MK("strike") + .1, 10]] }) + HUD(t) },
+  { t0: MK("bells") + .9, kind: "INS", subj: ["easel-fix", "basil"], scene: "spot", label: "INSERT: Momo fixes line 2 from what they saw at the leaf: 'only carbon dioxide.' struck through in red; 'Plants also take in oxygen and give out carbon dioxide.' in green under it; Basil shy at the side", away: 1,
+    render: (t) => spotBG(t, 1300) + TF(960, 1180, .8, easelB518(t, { lit: [0, 0, 0], ...fixState(t) })) + host("momo", 200, 1075, 360, t, "n104", "thinking", "pointing") + say("n104", 700, 170, t, { maxW: 700, size: 40 }) + stageCast("basil", 1740, 1080, 340, t, { flip: true, look: -3 - 2 * Math.sin(t * 1.2), poses: [[0, "oops"]], keepPose: true, jump: [[MK("strike") + .1, 10]] }) + HUD(t) },
   { t0: gapCut("n104", "n105"), kind: "CU", subj: ["basil"], scene: "spot", label: "CLOSE-UP: Basil shy (oops before and after his line; his talking painting while he speaks), the corrected line beside him",
     render: (t) => softGround("#1E4A3A", "#2E6A54", 371) + LAB(TF(1480, 760, .66, fixedCard())) + stageCast("basil", 600, 1430, 1150, t, { look: 2, poses: [[0, "oops"], [LA("n105") - .15, "sit"], [LB("n105") + .1, "oops"]] }) + say("n105", 1160, 200, t, { maxW: 700 }) + HUD(t) },
   { t0: gapCut("n105", "n106"), kind: "MED", subj: ["pip", "basil", "momo", "easel"], scene: "spot", label: "MEDIUM: the easel, the MARK SENTENCE strip; Pip reads it (sure), Momo thinking, Basil shy",
@@ -106,18 +111,24 @@ const SH_SPOT = () => [
 ];
 /* ---------------------------------------------------------------- the answer ---------------------------------------------------------------- */
 // 42: the falling line graph (a pale ground) beside the tank of 8 goldfish: EVERY GOLDFISH TAKES IN OXYGEN; MORE FISH TAKE IN MORE
-function shotGraph(t) { const u = clamp((t - LA("a102") + .1) / 2.4);
-  return softGround("#EEF6FF", "#FFFFFF", 421) + TF(260, 820, .95, graph518(t, 820, 520, { u })) + TF(1500, 820, 1, tank518(t, 640, 420, { n: 8, fk: .3 }))
-    + chipA(t, SCN.answer.t0, 1500, 900, "8 GOLDFISH, NO BUBBLER", 36, "#fff", "#B5162E") + chipA(t, MK("aevery") - .1, 1500, 280, "EVERY GOLDFISH", 44, "#fff", "#E8650F")
-    + chipA(t, MK("agills") - .1, 1500, 380, "TAKES IN OXYGEN", 40, "#fff", OXC518) + chipA(t, MK("amore") - .1, 650, 150, "MORE FISH TAKE IN MORE", 42, P.sun)
-    + LAB(redTrace(`M${260 + 820 * .9} ${820 - 520 * .18} m-50 0 a50 50 0 1 0 100 0 a50 50 0 1 0 -100 0`, clamp((t - MK("amore") + .1) / .6), 8)); }
+function shotGraph(t) { const u = clamp((t - MK("aline") + .1) / 3.0), G = .85;
+  return softGround("#EEF6FF", "#FFFFFF", 421) + TF(200, 760, G, graph518(t, 820, 520, { u })) + TF(1480, 760, .85, tank518(t, 640, 420, { n: 8, fk: .3 }))
+    + chipA(t, SCN.answer.t0, 1480, 812, "8 GOLDFISH, NO BUBBLER", 32, "#fff", "#B5162E") + chipA(t, MK("aevery") - .1, 1480, 210, "EVERY GOLDFISH", 44, "#fff", "#E8650F")
+    + chipA(t, MK("agills") - .1, 1480, 310, "TAKES IN OXYGEN", 40, "#fff", OXC518) + chipA(t, MK("amore") - .1, 620, 130, "MORE FISH TAKE IN MORE", 42, P.sun)
+    + LAB(redTrace(`M${200 + 820 * .9 * G} ${760 - 520 * .18 * G} m-50 0 a50 50 0 1 0 100 0 a50 50 0 1 0 -100 0`, clamp((t - MK("adec") + .1) / .6), 8))
+    + host("momo", 1180, 1075, 270, t, "a102", "thinking", "surprised"); }
+// v2: Pip's close-up (the falling line in a round panel): more fish take in more, the oxygen decreases
+function shotPipDec(t) { const g = .42; return cuWith(t, "pip", "a102b", { g0: "#2A4A7A", g1: "#3E64A0", seed: 431, pbg: "#FFFFFF", pre: "thinking", post: "cheer",
+  pic: (t, px, py, r) => `<rect x="${px - r}" y="${py - r}" width="${2 * r}" height="${2 * r}" fill="#FFFFFF"/>` + TF(px - 410 * g, py + 130 * g, g, graph518(t, 820, 520, { u: 1 })),
+  over: (t, px, py, r) => LAB(redTrace(`M${px - 410 * g + 820 * .9 * g} ${py + 130 * g - 520 * .18 * g} m-34 0 a34 34 0 1 0 68 0 a34 34 0 1 0 -68 0`, clamp((t - MK("adec") + .1) / .6), 7)) + chipS(t, MK("amore") - .1, px, py - r - 50, "MORE FISH TAKE IN MORE", 40, P.sun) }); }
 const SH_ANSWER = () => [
-  { t0: SCN.answer.t0, kind: "INS", subj: ["cards-answer"], scene: "answer", label: "INSERT: the answer: card 3 (decreases) lights up: THE ANSWER", away: 1,
+  { t0: SCN.answer.t0, kind: "INS", subj: ["graph-tank"], scene: "answer", label: "INSERT (Momo and Pip the hosts: it goes down; more fish take in more: it decreases): the line graph AMOUNT OF OXYGEN IN THE WATER against TIME, the line falling, beside the tank of 8 goldfish: EVERY GOLDFISH TAKES IN OXYGEN; MORE FISH TAKE IN MORE", away: 1, render: (t) => shotGraph(t) + HUD(t) },
+  { t0: gapCut("a102", "a102b"), kind: "CU", subj: ["pip", "graph"], scene: "answer", label: "CLOSE-UP: Pip: more fish take in more: the oxygen decreases (the falling line circled)", render: (t) => shotPipDec(t) + HUD(t) },
+  { t0: gapCut("a102b", "a103"), kind: "INS", subj: ["cards-answer"], scene: "answer", label: "INSERT: the answer card: card 3 (decreases) lights up: THE ANSWER (after Momo and Pip worked it out)", away: 1,
     render: (t) => bg("daystage") + stageQ(t, QTXT) + cards3(t, [480, 960, 1440], 600, .95, { glow: (n) => n === 3 && t >= MK("anumber") - .1 ? 1 : 0, stamp: (n) => n === 3 ? ["THE ANSWER", MK("a3") + .2] : null }) + HUD(t) },
-  { t0: gapCut("a101", "a102"), kind: "INS", subj: ["graph-tank"], scene: "answer", label: "INSERT: the line graph AMOUNT OF OXYGEN IN THE WATER against TIME, the line falling, beside the tank of 8 goldfish: EVERY GOLDFISH TAKES IN OXYGEN; MORE FISH TAKE IN MORE", away: 1, render: (t) => shotGraph(t) + HUD(t) },
-  { t0: gapCut("a102b", "a103"), kind: "WIDE", subj: ["score", "basil"], scene: "answer", label: "WIDE: the score: YOU +1, Basil +1",
+  { t0: gapCut("a103", "a103b"), kind: "WIDE", subj: ["score", "basil"], scene: "answer", label: "WIDE: the score: YOU +1, Basil +1",
     render: (t) => bg("stage") + stageCast("pip", 480, 1040, 380, t, { poses: [[0, "sit"]], look: 3 }) + stageCast("momo", 860, 1040, 390, t, { poses: [[0, "sit"]] }) + stageCast("basil", 1240, 1040, 400, t, { flip: true, achieved: true, look: -3, poses: [[0, "sit"], [MK("coin"), "cheer"], [MK("coin") + 1.4, "sit"]] }) + coin(t, MK("coin"), 1240, 400) + HUD(t) },
-  { t0: gapCut("a103", "a104"), kind: "CU", subj: ["momo", "card-3"], scene: "answer", label: "CLOSE-UP: Momo: Ooh. The water was sharing its oxygen. (card 3's picture beside her)",
+  { t0: gapCut("a103b", "a104"), kind: "CU", subj: ["momo", "card-3"], scene: "answer", label: "CLOSE-UP: Momo: Ooh. The water was sharing its oxygen. (card 3's picture beside her)",
     render: (t) => softGround("#2A4A7A", "#3E64A0", 441) + TF(1450, 720, .62, x2fixCard(t, 3))
       + stageCast("momo", 620, 1420, 1150, t, { look: 2, poses: [[0, "surprised"], [LA("a104") - .15, "sit"], [LB("a104") + .15, "cheer"]] }) + say("a104", 1080, 170, t, { maxW: 600 }) + HUD(t) },
 ];
@@ -199,8 +210,8 @@ const confettiBurst = (t, t0) => { if (t < t0) return ""; let s = ""; for (let i
    close, LUNGS (s102) on the parts row; the read-along (script.py KEYWORDS) is in the same order; KWLINE lists the read lines in the pop order.
    Each pops where the shot keeps a space free (o.at), never over a face, never in the shelf corner, with the chime. No key word in the cold
    open, the pick or the payoff. */
-[["TINY OPENINGS", "kwto", { at: [960, 970], size: 66 }], ["CARBON DIOXIDE", "kwco2", { at: [1490, 900], size: 60 }], ["GILLS", "kwgills", { at: [1520, 860], size: 84 }],
- ["DISSOLVED OXYGEN", "kwdo", { at: [960, 300], size: 60 }], ["LUNGS", "kwlungs", { at: [PX[2], 870], size: 80 }]]
+[["TINY OPENINGS", "kwto", { at: [960, 970], size: 66 }], ["CARBON DIOXIDE", "kwco2", { at: [1380, 920], size: 56 }], ["GILLS", "kwgills", { at: [1150, 900], size: 76 }],
+ ["DISSOLVED OXYGEN", "kwdo", { at: [960, 300], size: 60 }], ["LUNGS", "kwlungs", { at: [1440, 450], size: 80 }]]
   .forEach(([w, mk, o], i) => KW.push({ w, t: MK(mk) - .05, big: 1, from: o.at, i, o, tl: MK(mk) - .05 + KWHOLD + .5 }));
 KWLINE.push("hk_tiny_openings", "hk_carbon_dioxide", "hk_gills", "hk_dissolved_oxygen", "hk_lungs");   // KWLINE[i] = the read-along line of KW[i] (the pop order); lib.js stands the pills in the order Heart reads them
 window.KWRC = { y0: 230, gap: 118, max: 1.5 };

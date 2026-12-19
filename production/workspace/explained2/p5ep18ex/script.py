@@ -96,7 +96,7 @@ SEQ1 = [
  ("say", "z102", M, "Ooh! Tiny bubbles on the leaf! Mostly underneath.", o(pre=.45, post=.3, kw=[["zbub", "bubbles"], ["zunder", "underneath"]])),
  ("say", "z102b", H, "Where do the bubbles come from? ZOOM IN!", o(pre=.45, post=.1, kw=[["zwhere", "where"], ["zoomin", "zoom"]])),
  ("mark", "move"), ("wait", .75),                                   # CAMERA MOVE 1 of 2: the dive onto the leaf
- ("say", "z103", H, "Look closely at the leaf's skin. What do you see?", o(pre=.6, post=.3, kw=[["zlook", "look"]])),
+ ("say", "z103", H, "Look closely at the leaf. What do you see?", o(pre=.6, post=.3, kw=[["zlook", "look"]])),
  ("say", "z103b", B, "Hmm. Little holes. The leaf is broken. Obviously.", o(pre=.45, post=.3, kw=[["zholes", "holes"]])),
  ("say", "z103c", P, "Um... but there are lots of them, all the same. And the bubbles come out of them!", o(pre=.45, post=.3, kw=[["zsame", "same"], ["zcome", "come"]])),
  ("say", "z103d", M, "So the leaf is not broken! Gases go in and out through those tiny openings!", o(pre=.45, post=.3, kw=[["zgases", "gases"], ["zin", "in"]])),
@@ -107,9 +107,9 @@ SEQ1 = [
  ("say", "z104d", M, "And carbon dioxide comes out! A plant takes in oxygen and gives out carbon dioxide, through its tiny openings!", o(pre=.45, post=2.0, kw=[["kwco2", "carbon"], ["zthrough", "through"]])),
  ("say", "z106", H, "Now a fish. A fish has no lungs. So how does it take in oxygen underwater?", o(pre=.5, post=.3, kw=[["zfish", "fish"], ["zhow", "how"]])),
  ("say", "z106b", B, "It swims up and gulps air at the top. Obviously.", o(pre=.45, post=.3, kw=[["zgulp", "gulps"]])),
- ("say", "z106c", H, "Let's lift the gill cover and look.", o(pre=.5, post=.6, kw=[["zcover", "cover"]])),
+ ("say", "z106c", H, "Let's lift the gill cover and look.", o(pre=.5, post=.4, kw=[["zcover", "cover"]])),
  ("say", "z106d", M, "Ooh! Red, feathery things underneath!", o(pre=.45, post=.3, kw=[["zred", "feathery"]])),
- ("say", "z106e", H, "Those are its gills. What do they do?", o(pre=.5, post=1.6, term=["gills"], kw=[["kwgills", "gills"]])),
+ ("say", "z106e", H, "Those are its gills. What do they do?", o(pre=.5, post=1.0, term=["gills"], kw=[["kwgills", "gills"]])),
  # ---- THE RIDE THROUGH A FISH (camera move 2). CONCEPT the water's path: Momo sees it flow over the gills. CONCEPT dissolved oxygen: Heart
  #      points (the green arrow) -> Basil (no air in here, only water) -> Pip (the oxygen was hiding in the water; the gills take it in) ->
  #      Heart names DISSOLVED OXYGEN. CONCEPT carbon dioxide out: Heart points (the purple arrow) -> Momo. Basil drops his guess.
