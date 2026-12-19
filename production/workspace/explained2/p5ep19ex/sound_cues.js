@@ -23,42 +23,37 @@ window.CUES = (() => { const ev = [], E = (t, k, v) => { if (isFinite(t)) ev.pus
   [mk("c1") - .1, mk("c2") - .1, mk("c3") - .1].forEach((t, i) => E(t, "cardpop", i));
   ring(mk("ring0"), mk("bell") - mk("ring0")); E(mk("bell"), "bell"); E(mk("bell") + .05, "stamp");
   [0, 1, 2].forEach((i) => E(S.picks.t0 + .2 + i * .25, "pick", i)); E(B("p101") + .1, "softpop", 2); E(B("p102") + .1, "rimshot"); E(B("p103") + .1, "hmm");
-  // ---- ZOOM IN! (move 1): the body outline (the red trace round the heart: a marker; HEART, BLOOD: tagpops); ZOOM! (the dive: whooshbig);
-  //      the heart (THUMP-THUMP!: a heartbeat; IN THE CHEST, A STRONG MUSCLE); Pip (softpop; FIST-SIZED?); the blood vessels (the traces:
-  //      markers; BLOOD VESSELS, TUBES, TO EVERY PART); the cut-away (BLOOD, FLOWS INSIDE)
-  E(mk("zheart") - .15, "marker"); E(mk("zheart") - .1, "tagpop", 1); E(mk("zblood") - .1, "tagpop", 2);
-  E(mk("move") - .02, "whooshbig");
-  E(LA("z103") - .15, "marker"); E(LA("z103") - .1, "tagpop", 1); E(mk("zchest") - .1, "tagpop", 2); E(mk("zmuscle") - .3, "heartbeat"); E(mk("zmuscle") - .1, "tagpop", 3);
-  E(B("z104") + .1, "softpop", 2); E(mk("zfist") - .1, "tagpop", 1);
-  E(mk("znext") - .1, "tagpop", 1); E(mk("ztubes") - .1, "tagpop", 2); E(mk("zevery") - .15, "marker"); E(mk("zevery") - .1, "tagpop", 3);
-  E(LA("z106") - .15, "marker"); E(LA("z106") - .1, "tagpop", 1); E(mk("zflows") - .1, "tagpop", 2);
-  // ---- the ride (move 2): the Flow Rush SHRINK in; SPLOOSH! (onto the drop: a splash); A BLOOD VESSEL; Basil (softpop); at the lungs
-  //      (AT THE LUNGS; OXYGEN IN: a rise; CARBON DIOXIDE OUT: a rise); into the heart (LUNGS -> HEART; THUMP-THUMP!: a heartbeat); WHOOSH!
-  //      out to the body (HEART -> BODY, TO THE REST OF THE BODY); the leg muscle (A LEG MUSCLE; the riders hop off: a rise; Momo: a cheer
-  //      hit); WHEEE! back, darker (BODY -> HEART -> LUNGS, DARKER RED); Pip (softpop); POP! back
+  // ---- v2 (the Socratic rewrite): a "hmm" after each wrong or lazy guess, a bell-ting near the end of each aha line; a soft tagpop as each
+  //      label chip pops (the KW shelf words get the "term" chime below instead)
+  const GUESS = ["z101b", "z103b", "z105b", "z106b", "r102", "r103d", "r104b", "r105b", "r107b", "r107i", "s102b", "s103b"];
+  const AHA = ["z101c", "z101e", "z103c", "z103e", "z103g", "z103h", "z104c", "z105c", "z105d", "z106c", "z106d", "r103f", "r103h", "r103i", "r104c", "r104d",
+    "r105c", "r106c", "r107c", "r107g", "r107j", "r107l", "r107n", "s102c", "s103c", "s103f", "n104b", "a101b", "a101d", "a102b", "a102d"];
+  GUESS.forEach((id) => E(B(id) + .1, "hmm")); AHA.forEach((id) => E(B(id) - .2, "bellting"));
+  ["zsee", "zjob", "zlines", "zspread", "ztravel", "zteam", "zheart", "zblood", "zchest", "zdoing", "zsits", "zsqueeze", "zhand", "zfeel", "zbeat", "zwatch", "zeach", "zpush",
+   "zmuscle", "zfist", "zmake", "zfelt", "zcovers", "zfollow", "zlungs", "zfingers", "zevery", "zinside", "zair", "ztube", "zflows", "zsystem",
+   "rriver", "rlungs", "rpick", "rair", "rco2", "rremoved", "rnext", "rtoes", "rtoheart", "rflows", "rsqueeze", "rstay", "rvessel", "rtake", "rleg", "rhow", "rpumps", "rrest",
+   "rriders", "renjoy", "rneed", "rwork", "rhopon", "raway", "rstops", "rdark", "rway", "rback", "rsend", "rlungs2",
+   "sside", "slungs", "sbody", "scolour", "sblue", "sred", "sdarker", "scount", "smoreo", "sfew", "smorec", "sboth", "samounts", "sload",
+   "nlungs", "anoair", "anotonly", "atoes", "abottle", "aneed"].forEach((k, i) => E(mk(k) - .1, "tagpop", 1 + i % 3));
+  // ---- ZOOM IN! (move 1): ZOOM! (the dive: whooshbig); the heart squeezes (heartbeats); feel the beat (a heartbeat); the fist
+  E(mk("move") - .02, "whooshbig"); E(mk("zsqueeze") - .3, "heartbeat"); E(mk("zbeat") - .3, "heartbeat"); E(mk("zpush") - .3, "heartbeat");
+  // ---- the ride (move 2): the Flow Rush SHRINK in; SPLOOSH! (onto the drop: a splash); at the lungs (OXYGEN in, CARBON DIOXIDE out: rises);
+  //      into the heart (a heartbeat); the squeeze pushes us out (whoosh); the leg muscle (the riders hop off: a rise; CO2 hops on: a rise); back up (whoosh)
   { const c = TRX.cue("shrink", TRS, mk("shrinkmove")); E(c.t, c.k); } /* the transition kit's SHRINK IN sound */
-  E(mk("shrinkmove") + TRX.dur(TRS, "shrink") + .1, "splash"); E(mk("rriver") - .1, "tagpop", 1); E(B("r102") + .1, "softpop", 1);
-  E(mk("rlungs") - .1, "tagpop", 2); E(mk("roxy") - .1, "tagpop", 1); E(mk("roxy") + .1, "rise", 1); E(mk("rco2") - .1, "tagpop", 2); E(mk("rco2") + .1, "rise", 2);
-  E(mk("rflows") - .1, "tagpop", 3); E(LA("r104") + .4, "heartbeat");
-  E(LA("r105") + .1, "whoosh"); E(mk("rpumps") - .1, "tagpop", 1); E(mk("rrest") - .1, "tagpop", 2);
-  E(mk("rleg") - .1, "tagpop", 3); E(B("r106") - .1, "rise", 0); E(B("r106") + .1, "cheerhit");
-  E(LA("r107") + .1, "whoosh"); E(mk("rback") - .1, "tagpop", 1); E(LA("r107") - .1, "tagpop", 2); E(B("r108") + .1, "softpop", 2);
+  E(mk("shrinkmove") + TRX.dur(TRS, "shrink") + .1, "splash");
+  E(mk("roxy") + .1, "rise", 1); E(mk("rco2") + .1, "rise", 2);
+  E(mk("rtoheart") + .2, "heartbeat"); E(mk("rsqueeze") - .3, "heartbeat"); E(mk("rvessel") - .3, "whoosh");
+  E(mk("rhop") + .1, "rise", 0); E(mk("rco2b") + .1, "rise", 2); E(mk("rback") - .3, "whoosh"); E(B("r108") + .1, "softpop", 2);
   { const c = TRX.cue("pop", TRS, mk("popmove")); E(c.t, c.k); } /* the kit's POP! BACK sound */
-  // ---- side by side: the two vessels (SIDE BY SIDE, FROM THE LUNGS, FROM THE BODY); the two loads (MORE OXYGEN, MORE CARBON DIOXIDE: rises);
-  //      the two drops (BOTH GASES, DIFFERENT AMOUNTS; the traces: markers; BOTH RED!); Basil (SAME BLOOD, A DIFFERENT LOAD; hmm)
-  E(mk("sside") - .1, "tagpop", 1); E(mk("slungs") - .1, "tagpop", 2); E(mk("sbody") - .1, "tagpop", 3);
-  E(mk("smoreo") - .1, "rise", 1); E(mk("smoreo") - .05, "tagpop", 1); E(mk("smorec") - .1, "rise", 2); E(mk("smorec") - .05, "tagpop", 2);
-  E(mk("sboth") - .1, "tagpop", 1); E(mk("samounts") - .1, "tagpop", 2); E(mk("sred") - .15, "marker"); E(mk("sred") - .1, "tagpop", 3);
-  E(mk("sload") - .1, "tagpop", 1); E(B("s104") + .1, "hmm");
+  // ---- side by side: the loads (rises)
+  E(mk("smoreo") + .1, "rise", 1); E(mk("smorec") + .1, "rise", 2); E(B("s104") + .1, "hmm");
   // ---- spot the mistake: Pip's easel (paper); the prompt; the ring; the strike and the green rewrite; Pip's oops (the sad trombone); the strip; the coin
   E(S.spot.t0 + .1, "paper"); E(mk("wrong") + .25, "slam", 1); E(mk("cross") - .2, "tagpop", 2);
   ring(mk("ring0s"), mk("bells") - mk("ring0s")); E(mk("bells"), "bell"); E(mk("bells") + .05, "stamp");
-  E(mk("strike") - .1, "marker"); E(mk("fixw") - .1, "marker"); E(mk("fixw") + 1.3, "bellting");
+  E(mk("strike") - .1, "marker"); E(mk("fixw") - .1, "marker"); E(B("n104") - .2, "bellting");
   E(B("n105") + .1, "sadtrombone", 2); E(A("n106") - .3, "paper"); E(mk("coin1") - .05, "coin", 0);
-  // ---- the answer: the card 1 stamp; the delivery (the riders hop off: a rise; CARRIED AWAY); AIR, a mix of gases (ONE GAS FROM THE AIR: a
-  //      rise; NOT THE AIR ITSELF); the coin; Momo (softpop)
-  E(mk("a1") + .2, "stamp"); E(gapCut("a101", "a102") + .1, "tagpop", 1); E(LA("a102") + .1, "rise", 0); E(mk("aaway") - .1, "tagpop", 2);
-  E(mk("agas") - .1, "rise", 1); E(mk("agas") - .05, "tagpop", 1); E(mk("anotair") - .1, "tagpop", 2);
+  // ---- the answer: the card 1 stamp; the delivery (the riders hop off: a rise; CARRIED AWAY); the coin; Momo (softpop)
+  E(mk("a1") + .2, "stamp"); E(LA("a102") + .1, "rise", 0); E(mk("aco2") + .1, "rise", 2);
   E(mk("coin") - .05, "coin", 1); E(B("a104") + .1, "softpop", 1);
   // ---- the payoff: GLUG! (Basil drinks his water: a glug, a ta-daa); a cheer hit after Basil's line
   E(mk("yta") + .3, "glug", 0); E(mk("yta") + .9, "tadaa"); E(B("y101") + .15, "cheerhit");

@@ -9,40 +9,67 @@
 // eats his sandwich; "So THAT's how! ..."), the MARK SENTENCE cards (4), THE CLOSE, the KEY-WORD SHELF and the shot list.
 const COL2 = [440, 1080];   /* both columns left of the key-word shelf (top right) */
 /* ---------------------------------------------------------------- side by side ---------------------------------------------------------------- */
-// 29: two blood vessels cut away on a cream ground: FROM THE LUNGS (bright red) | FROM THE BODY (darker red); SIDE BY SIDE
+// v2 SOCRATIC: Basil guesses blue, Momo sees both are red (the one from the body darker); Pip guesses only oxygen, Momo counts the few
+// carbon dioxide riders, Basil counts the other blood vessel, Pip says it: both carry both gases, in different amounts.
+// 29: two blood vessels cut away on a cream ground: FROM THE LUNGS (bright red) | FROM THE BODY (darker red); SIDE BY SIDE. o.v 1: the
+// colours ringed (BRIGHT RED, DARKER RED, BOTH RED!) with Momo the host
 const lungsIcon = (k = 1) => `<g transform="scale(${k})"><path d="M-14 -60 V-20 M14 -60 V-20" stroke="#B5455F" stroke-width="10"/><path d="M-14 -20 C-60 -40 -80 20 -70 50 C-60 70 -20 66 -14 40Z M14 -20 C60 -40 80 20 70 50 C60 70 20 66 14 40Z" fill="#F7A1B5" stroke="#B5455F" stroke-width="6"/></g>`;
-function shotTwoVessels(t) { return softGround("#FFF6E4", "#FFFFFF", 291) + `<path d="M760 200 V960" stroke="#E2CFA8" stroke-width="6" stroke-dasharray="4 18" stroke-linecap="round"/>`
+function shotTwoVessels(t, o = {}) { const v = o.v || 0;
+  const s = softGround("#FFF6E4", "#FFFFFF", v ? 293 : 291) + `<path d="M760 200 V960" stroke="#E2CFA8" stroke-width="6" stroke-dasharray="4 18" stroke-linecap="round"/>`
     + TF(COL2[0], 560, 1, vesselCut519(t, 560, 220, {})) + TF(COL2[1], 560, 1, vesselCut519(t, 560, 220, { dark: 1 }))
-    + TF(COL2[0] - 200, 340, 1.2, lungsIcon(1)) + TF(COL2[1] - 200, 420, .16, body519(t, {}))
-    + chipA(t, MK("sside") - .1, 760, 110, "SIDE BY SIDE", 46, P.sun)
-    + chipA(t, MK("slungs") - .1, COL2[0], 850, "FROM THE LUNGS", 44, "#fff", RED519) + chipA(t, MK("sbody") - .1, COL2[1], 850, "FROM THE BODY", 44, "#fff", DRED519); }
-// 30: two round panels on a deep navy ground: each drop with its riders: MORE OXYGEN | MORE CARBON DIOXIDE (words, never dots)
+    + TF(COL2[0] - 200, 340, 1.2, lungsIcon(1)) + TF(COL2[1] - 200, 420, .16, body519(t, {}));
+  if (!v) return s + chipA(t, MK("sside") - .1, 760, 110, "SIDE BY SIDE", 46, P.sun)
+    + chipA(t, MK("slungs") - .1, COL2[0], 850, "FROM THE LUNGS", 44, "#fff", RED519) + chipA(t, MK("sbody") - .1, COL2[1], 850, "FROM THE BODY", 44, "#fff", DRED519)
+    + chipA(t, MK("scolour") - .1, 760, 990, "WHAT COLOUR?", 44, "#fff", "#2F5F88");
+  return s + LAB(redTrace(`M${COL2[0] - 330} 560 a330 170 0 1 0 660 0 a330 170 0 1 0 -660 0`, clamp((t - MK("sred") + .1) / .6), 8) + redTrace(`M${COL2[1] - 330} 560 a330 170 0 1 0 660 0 a330 170 0 1 0 -660 0`, clamp((t - MK("sred") - .2) / .6), 8))
+    + chipA(t, MK("sred") - .1, COL2[0], 850, "BRIGHT RED", 44, "#fff", RED519) + chipA(t, MK("sdarker") - .1, COL2[1], 850, "DARKER RED", 44, "#fff", DRED519)
+    + chipA(t, MK("sred") + .2, 760, 110, "BOTH RED!", 52, P.sun) + host("momo", 1720, 1075, 380, t, "s102c", "surprised", "cheer", { flip: true }); }
+// 30: two round panels on a deep navy ground: each drop with its riders (words, never dots). o.v: 0 count them (the lungs' riders);
+// 1 Momo (host): a few carbon dioxide riders too (the one ringed)
 const PY2 = 580, PR2 = 300;
-function shotLoads(t) { const a = clamp((t - MK("smoreo") + .2) / .5), b = clamp((t - MK("smorec") + .2) / .5);
-  const inner = (x, dark, list, k) => `<rect x="${x - PR2}" y="${PY2 - PR2}" width="${2 * PR2}" height="${2 * PR2}" fill="${dark ? "#F3E4EA" : "#FFF0F3"}"/>` + TF(x + 40, PY2 + 110, 1, drop519(t, 150, { dark })) + list.map((w, i) => OP(k, TF(x, PY2 - 210 + i * 66, 1, tag519(w, 34)))).join("");
-  return softGround("#1E2A5A", "#2E3E7E", 301)
-    + roundPanel(COL2[0], PY2, PR2, inner(COL2[0], 0, ["OXYGEN", "OXYGEN", "OXYGEN", "CARBON DIOXIDE"], a), "#FFF0F3", "ld519a")
-    + roundPanel(COL2[1], PY2, PR2, inner(COL2[1], 1, ["OXYGEN", "CARBON DIOXIDE", "CARBON DIOXIDE", "CARBON DIOXIDE"], b), "#F3E4EA", "ld519b")
-    + chipA(t, SCN.side.t0, COL2[0], 200, "FROM THE LUNGS", 40, P.sun) + chipA(t, SCN.side.t0, COL2[1], 200, "FROM THE BODY", 40, P.sun)
-    + chipA(t, MK("smoreo") - .1, COL2[0], 950, "MORE OXYGEN", 46, "#fff", OXC519) + chipA(t, MK("smorec") - .1, COL2[1], 950, "MORE CARBON DIOXIDE", 42, "#fff", COC519); }
-// 31: the two drops big on a mint ground, each with both gases riding; red rings traced round both: BOTH GASES, DIFFERENT AMOUNTS, BOTH RED!
-function shotBothRed(t) { const r = clamp((t - MK("sred") + .1) / .6), bob = (k) => 12 * Math.sin(t * 2.2 + k), pz = (k) => 1 + .05 * Math.max(0, Math.sin(t * 3 + k));   /* fix 12 Dec: the drops bob, the riders pulse */
+const LOADO = ["OXYGEN", "OXYGEN", "OXYGEN", "CARBON DIOXIDE"], LOADC = ["OXYGEN", "CARBON DIOXIDE", "CARBON DIOXIDE", "CARBON DIOXIDE"];
+const loadInner = (t, x, y, dark, list, k, z = 34) => `<rect x="${x - PR2}" y="${y - PR2}" width="${2 * PR2}" height="${2 * PR2}" fill="${dark ? "#F3E4EA" : "#FFF0F3"}"/>` + TF(x + 40, y + 110, 1, drop519(t, 150, { dark })) + list.map((w, i) => OP(k(i), TF(x, y - 210 + i * 66, 1, tag519(w, z)))).join("");
+function shotLoads(t, o = {}) { const v = o.v || 0, a = (i) => clamp((t - LA("s103") - .3 - i * .35) / .4), b = (i) => clamp((t - LA("s103") - 1.5 - i * .35) / .4);
+  return softGround("#1E2A5A", "#2E3E7E", v ? 303 : 301)
+    + roundPanel(COL2[0], PY2, PR2, loadInner(t, COL2[0], PY2, 0, LOADO, v ? () => 1 : a), "#FFF0F3", "ld519a")
+    + roundPanel(COL2[1], PY2, PR2, loadInner(t, COL2[1], PY2, 1, LOADC, v ? () => 1 : b), "#F3E4EA", "ld519b")
+    + chipA(t, -1, COL2[0], 200, "FROM THE LUNGS", 40, P.sun) + chipA(t, -1, COL2[1], 200, "FROM THE BODY", 40, P.sun)
+    + (v ? LAB(redTrace(`M${COL2[0] - 190} ${PY2 - 12} a190 44 0 1 0 380 0 a190 44 0 1 0 -380 0`, clamp((t - MK("sfew") + .2) / .5), 7)) + chipA(t, MK("sfew") - .1, COL2[0], 950, "A FEW CARBON DIOXIDE TOO", 36, "#fff", COC519)
+      + host("momo", 1720, 1075, 380, t, "s103c", "thinking", "cheer", { flip: true }) : chipA(t, MK("scount") - .1, 760, 950, "COUNT THE RIDERS", 46, "#fff", "#2F5F88")); }
+// a drop with its riders for a close-up's round panel
+const loadPic = (dark, list) => (t, px, py, r) => { const k = r / PR2; return TF(px, py, k, `<g transform="translate(${-px} ${-py})">${loadInner(t, px, py, dark, list, () => 1)}</g>`); };
+// 31: the two drops big on a mint ground, each with both gases riding: BOTH GASES, DIFFERENT AMOUNTS (Pip the host)
+function shotBothRed(t) { const bob = (k) => 12 * Math.sin(t * 2.2 + k), pz = (k) => 1 + .05 * Math.max(0, Math.sin(t * 3 + k));
   return softGround("#DFF5EA", "#FFFFFF", 311) + TF(COL2[0] + 60, 600 + bob(0), 1, drop519(t, 190, {})) + TF(COL2[1] + 60, 600 + bob(2), 1, drop519(t, 190, { dark: 1 }))
     + TF(COL2[0], 790 + bob(.6), pz(0), riders519([["OXYGEN", 1], ["CARBON DIOXIDE", 1]], 0, 0, 30, 10)) + TF(COL2[1], 790 + bob(2.6), pz(1.5), riders519([["OXYGEN", 1], ["CARBON DIOXIDE", 1]], 0, 0, 30, 10))
-    + LAB(redTrace(`M${COL2[0] - 240} 600 a300 220 0 1 0 600 0 a300 220 0 1 0 -600 0`, r, 8) + redTrace(`M${COL2[1] - 240} 600 a300 220 0 1 0 600 0 a300 220 0 1 0 -600 0`, clamp((t - MK("sred") - .2) / .6), 8))
     + chipA(t, MK("sboth") - .1, 760, 120, "BOTH GASES", 48, P.sun) + chipA(t, MK("samounts") - .1, 760, 220, "DIFFERENT AMOUNTS", 42, "#fff", "#2F5F88")
-    + chipA(t, MK("sred") - .1, 760, 970, "BOTH RED!", 52, "#fff", RED519)
-    + chipA(t, SCN.side.t0, COL2[0], 330, "BRIGHT RED", 36, "#fff", RED519) + chipA(t, SCN.side.t0, COL2[1], 330, "DARKER RED", 36, "#fff", DRED519); }
+    + chipA(t, -1, COL2[0], 330, "MORE OXYGEN", 36, "#fff", OXC519) + chipA(t, -1, COL2[1], 330, "MORE CARBON DIOXIDE", 34, "#fff", COC519)
+    + host("pip", 1730, 1075, 370, t, "s103f", "thinking", "cheer", { flip: true }); }
 // 32 CU: Basil (dry; his talking painting on his line), the two drops small in a cream panel beside him (a deep plum ground): SAME BLOOD
 function shotBasilLoad(t) { return softGround("#5A2A4A", "#7A4A6A", 321) + `<g filter="url(#drop)"><rect x="1060" y="520" width="760" height="380" rx="30" fill="#FFF8EA"/></g>`
     + TF(1270, 700, 1, drop519(t, 95, {})) + TF(1620, 700, 1, drop519(t, 95, { dark: 1 })) + T(1250, 860, "FROM THE LUNGS", 28, INK519) + T(1600, 860, "FROM THE BODY", 28, INK519)
-    + stageCast("basil", 660, 1430, 1170, t, { look: 2, poses: [[0, "thinking"], [LA("s104") - .15, "sit"], [LB("s104") + .1, "arms_crossed"]] }) + say("s104", 1440, 260, t, { maxW: 560 })
+    + stageCast("basil", 660, 1430, 1170, t, { look: 2, poses: act("s104", "thinking", "arms_crossed") }) + say("s104", 1440, 260, t, { maxW: 560 })
     + chipA(t, MK("sload") - .1, 1440, 980, "SAME BLOOD, A DIFFERENT LOAD", 40, P.sun); }
+const SS = (t0, kind, subj, label, render) => ({ t0, kind, subj, scene: "side", label, render: (t) => render(t) + HUD(t) });
 const SH_SIDE = () => [
-  { t0: SCN.side.t0, kind: "INS", subj: ["two-vessels"], scene: "side", label: "INSERT: side by side: two blood vessels cut away: FROM THE LUNGS (bright red) | FROM THE BODY (darker red)", render: (t) => shotTwoVessels(t) + HUD(t) },
-  { t0: gapCut("s101", "s102"), kind: "INS", subj: ["two-loads"], scene: "side", label: "INSERT: two round panels: a drop from the lungs (MORE OXYGEN) | a drop from the body (MORE CARBON DIOXIDE), the gases as word riders", render: (t) => shotLoads(t) + HUD(t) },
-  { t0: gapCut("s102", "s103"), kind: "INS", subj: ["both-red"], scene: "side", label: "INSERT: the two drops big, both gases on each, red rings traced round both: BOTH GASES, DIFFERENT AMOUNTS, BOTH RED!", render: (t) => shotBothRed(t) + HUD(t) },
-  { t0: gapCut("s103", "s104"), kind: "CU", subj: ["basil", "drops"], scene: "side", label: "CLOSE-UP: Basil: Same blood. A different load. Noted. (the two drops beside him: SAME BLOOD, A DIFFERENT LOAD)", render: (t) => shotBasilLoad(t) + HUD(t) },
+  SS(SCN.side.t0, "INS", ["two-vessels"], "INSERT: side by side: two blood vessels cut away: FROM THE LUNGS | FROM THE BODY; Heart: Look at the colours. What do you see?", (t) => shotTwoVessels(t)),
+  SS(gapCut("s102", "s102b"), "CU", ["basil", "two-vessels-pic"], "CLOSE-UP: Basil (the blood vessel from the body in a round panel): Blood from the body is blue. Everyone knows that. Obviously.",
+    (t) => cuWith(t, "basil", "s102b", { g0: "#2A3A6A", g1: "#3E4E8E", seed: 331, pic: (t, px, py, r) => picBg("#FFF6E4")(t, px, py, r) + TF(px, py, .7, vesselCut519(t, 560, 220, { dark: 1 })) + T(px, py - 150, "FROM THE BODY", 30, INK519), pbg: "#FFF6E4", pre: "thinking", post: "arms_crossed",
+      over: (t, px, py, r) => chipS(t, MK("sblue") - .1, px, py + r + 50, "BLUE?", 50, "#fff", "#3A6FD8") })),
+  SS(gapCut("s102b", "s102c"), "INS", ["two-vessels-red", "momo"], "INSERT: the two blood vessels, both ringed: BRIGHT RED | DARKER RED, BOTH RED!; Momo (host): Look again! Both are red. The one from the body is a darker red.", (t) => shotTwoVessels(t, { v: 1 })),
+  SS(gapCut("s102c", "s102d"), "CU", ["basil", "dark-red"], "CLOSE-UP: Basil (the darker red blood vessel in a round panel): Hmm. Not blue at all. Darker red.",
+    (t) => cuWith(t, "basil", "s102d", { side: "R", cx: 1260, g0: "#5A1E2A", g1: "#7A2E3E", seed: 335, pic: (t, px, py, r) => picBg("#FFF6E4")(t, px, py, r) + TF(px, py, .75, vesselCut519(t, 560, 220, { dark: 1 })), pbg: "#FFF6E4", pre: "surprised", post: "thinking",
+      over: (t, px, py, r) => chipS(t, LA("s102d") + .8, px, py + r + 50, "DARKER RED", 46, "#fff", DRED519) })),
+  SS(gapCut("s102d", "s103"), "INS", ["two-loads"], "INSERT: two round panels: a drop from the lungs | a drop from the body, the riders appear one by one: COUNT THE RIDERS", (t) => shotLoads(t)),
+  SS(gapCut("s103", "s103b"), "CU", ["pip", "load-lungs"], "CLOSE-UP: Pip (the drop from the lungs and its riders in a round panel): Blood from the lungs has lots of oxygen riders. So only oxygen?",
+    (t) => cuWith(t, "pip", "s103b", { g0: "#0F4A5A", g1: "#1E6A7A", seed: 337, pic: loadPic(0, LOADO), pbg: "#FFF0F3", pre: "thinking", post: "thinking",
+      over: (t, px, py, r) => chipS(t, MK("smoreo") - .1, px, py - r - 50, "LOTS OF OXYGEN", 42, "#fff", OXC519) + chipS(t, MK("smoreo") + 1.0, px, py + r + 50, "ONLY OXYGEN?", 42, "#fff", "#8E86A8") })),
+  SS(gapCut("s103b", "s103c"), "INS", ["two-loads-few", "momo"], "INSERT: the two panels: the carbon dioxide rider in the drop from the lungs ringed: A FEW CARBON DIOXIDE TOO; Momo (host): No, there are a few carbon dioxide riders too. Just fewer!", (t) => shotLoads(t, { v: 1 })),
+  SS(gapCut("s103c", "s103d"), "CU", ["basil", "load-body"], "CLOSE-UP: Basil (the drop from the body and its riders in a round panel): Heart: And the blood coming back from the body?; Basil: More carbon dioxide riders. And some oxygen riders too.",
+    (t) => cuWith(t, "basil", "s103e", { g0: "#3A1E4A", g1: "#5A2E6A", seed: 339, pic: loadPic(1, LOADC), pbg: "#F3E4EA", pre: "thinking", post: "pointing",
+      over: (t, px, py, r) => chipS(t, MK("smorec") - .1, px, py - r - 50, "MORE CARBON DIOXIDE", 40, "#fff", COC519) })),
+  SS(gapCut("s103e", "s103f"), "INS", ["both-gases", "pip"], "INSERT: the two drops big, both gases on each: BOTH GASES, DIFFERENT AMOUNTS; Pip (host): So both carry both gases, just in different amounts!", (t) => shotBothRed(t)),
+  SS(gapCut("s103f", "s104"), "CU", ["basil", "drops"], "CLOSE-UP: Basil: Same blood. A different load. Noted. (the two drops beside him: SAME BLOOD, A DIFFERENT LOAD)", (t) => shotBasilLoad(t)),
 ];
 /* ---------------------------------------------------------------- spot the mistake: Pip's notes ---------------------------------------------------------------- */
 const noteLit = (t) => [t >= LA("n101") - .1 && t < LB("n101") + .3 ? 1 : 0, t >= LA("n102") - .1 && t < LB("n102") + .3 ? 1 : 0, t >= LA("n102b") - .1 && t < LB("n102b") + .6 ? 1 : 0];
@@ -80,9 +107,12 @@ const SH_SPOT = () => [
     render: (t) => spotBG(t, 600) + TF(840, 1250, .85, easelP519(t, { lit: noteLit(t), ptr: 1 })) + stageCast("pip", 1715, 1080, 430, t, { flip: true, look: -4 - 3 * Math.sin(t * 1.4), poses: [[0, "sit"]], jump: [[LA("n102") - .12, 12], [LA("n102b") - .12, 12]] }) + say("n102", 880, 200, t, { maxW: 640, size: 40 }) + say("n102b", 880, 200, t, { maxW: 640, size: 40 }) + HUD(t) },
   { t0: gapCut("n102b", "n103"), kind: "INS", subj: ["prompt"], scene: "spot", label: "INSERT: SPOT THE MISTAKE? CROSS YOUR ARMS! (the YOU arms crossed; the easel small behind)", away: 1, render: (t) => shotPrompt(t) + HUD(t) },
   { t0: LB("n103") + .2, kind: "CARD", subj: ["spot-ring"], scene: "spot", label: "CARD: the arms-crossed ring (5 s), all three lines of the notes big beside it; Pip small, shy", render: (t) => shotSpotRing(t) + HUD(t) },
-  { t0: MK("bells") + .9, kind: "INS", subj: ["easel-fix", "pip"], scene: "spot", label: "INSERT: 'lungs pump' struck through in red; 'The heart pumps blood around the body.' in green under it; Pip shy at the side", away: 1,
-    render: (t) => spotBG(t, 1300) + TF(900, 1180, .8, easelP519(t, { lit: [0, 0, 0], ...fixState(t) })) + stageCast("pip", 1740, 1080, 330, t, { flip: true, look: -3 - 2 * Math.sin(t * 1.2), poses: [[0, "oops"]], keepPose: true, jump: [[MK("strike") + .1, 10]] }) + HUD(t) },
-  { t0: gapCut("n104", "n105"), kind: "CU", subj: ["pip"], scene: "spot", label: "CLOSE-UP: Pip shy (oops before and after his line; his talking painting while he speaks), the corrected line beside him",
+  { t0: MK("bells") + .9, kind: "INS", subj: ["easel-fix", "basil", "pip"], scene: "spot", label: "INSERT: 'lungs pump' struck through in red; 'The heart pumps blood around the body.' in green under it; Basil (host): Line one! We watched the heart squeeze. The heart pumps blood, not the lungs!; Pip shy at the side", away: 1,
+    render: (t) => spotBG(t, 1300) + TF(900, 1180, .8, easelP519(t, { lit: [0, 0, 0], ...fixState(t) })) + host("basil", 230, 1075, 400, t, "n104", "thinking", "pointing") + stageCast("pip", 1740, 1080, 330, t, { flip: true, look: -3 - 2 * Math.sin(t * 1.2), poses: [[0, "oops"]], keepPose: true, jump: [[MK("strike") + .1, 10]] }) + HUD(t) },
+  { t0: gapCut("n104", "n104b"), kind: "CU", subj: ["momo", "lungs-arrow"], scene: "spot", label: "CLOSE-UP: Momo (the lungs and the green OXYGEN arrow in a round panel): And at the lungs, oxygen enters the blood.",
+    render: (t) => cuWith(t, "momo", "n104b", { side: "R", g0: "#5A2A4A", g1: "#7A4A6A", seed: 365, pic: lungPic({ ox: 1 }), pbg: "#F29AAE", pre: "thinking", post: "cheer",
+      over: (t, px, py, r) => chipS(t, MK("nlungs") - .1, px, py + r + 50, "OXYGEN ENTERS THE BLOOD", 38, "#fff", OXC519) }) + HUD(t) },
+  { t0: gapCut("n104b", "n105"), kind: "CU", subj: ["pip"], scene: "spot", label: "CLOSE-UP: Pip shy (oops before and after his line; his talking painting while he speaks), the corrected line beside him",
     render: (t) => softGround("#1E4A3A", "#2E6A54", 371) + LAB(TF(1480, 760, .66, fixedCard())) + stageCast("pip", 600, 1430, 1150, t, { look: 2, poses: [[0, "oops"], [LA("n105") - .15, "sit"], [LB("n105") + .1, "oops"]] }) + say("n105", 1160, 200, t, { maxW: 700 }) + HUD(t) },
   { t0: gapCut("n105", "n106"), kind: "MED", subj: ["momo", "pip", "basil", "easel"], scene: "spot", label: "MEDIUM: the easel, the MARK SENTENCE strip; Momo reads it (sure), Basil thinking, Pip shy",
     render: (t) => spotBG(t, 1000) + TF(920, 800, .4, easelP519(t, { strike: 1, fix: 1 })) + markStrip(t, "n106", 930, ["heart", "pumps", "blood", "different", "parts", "body."], 960, 6)
@@ -107,28 +137,47 @@ function legMuscle519(t) { const leg = (st, f) => `<g ${st}><path d="M170 186 Q4
   s += `<path d="${pl519(V)}" stroke="${RED519}" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` + [[360, 378, 380, 334], [520, 380, 530, 340], [660, 374, 640, 336], [940, 358, 960, 334], [1080, 352, 1090, 330]].map(([a, b, c, d]) => `<path d="M${a} ${b} Q${a + 4} ${(b + d) / 2} ${c} ${d}" stroke="#C2283E" stroke-width="5" fill="none" stroke-linecap="round"/>`).join("");
   for (let i = 0; i < 5; i++) { const u = (i / 5 + t * .22) % 1, [x, y] = along515(V, u); s += OP(Math.min(1, u * 8, (1 - u) * 8), TF(x, y, 1, drop519(t, 13, {}))); }
   return s; }
-// 42: a drop at a muscle (a sky-blue ground, the muscle a panel): OXYGEN, DIGESTED FOOD and WATER go in (arrows up), CARBON DIOXIDE is carried away
-function shotDeliver(t) { const u = clamp((t - LA("a102") + .2) / .8), hop = (d) => -290 * eo(clamp((t - LA("a102") - d) / .8));
-  return softGround("#EAF4FF", "#FFFFFF", 421) + legMuscle519(t) + T(1030, 196, "A MUSCLE", 46, "#fff", { ls: 4, x: `stroke="#7A1E30" stroke-width="10" paint-order="stroke"` }) + `<path d="M860 206 Q760 214 700 262" stroke="#7A1E30" stroke-width="6" fill="none" stroke-linecap="round"/>`
+// 42: a drop at a muscle (a sky-blue ground, the muscle a panel): OXYGEN, DIGESTED FOOD and WATER go in (from MK o.off), CARBON DIOXIDE is
+// carried away (from MK o.away); o.host = [who, line id] at the bottom right
+function shotDeliver(t, o = {}) { const t0 = o.off ? MK(o.off) - .2 : LA("a102") - .2, hop = (d) => -290 * eo(clamp((t - t0 - d) / .8)), u = o.away ? clamp((t - MK(o.away) + .2) / .8) : 0;
+  return softGround("#EAF4FF", "#FFFFFF", o.off ? 423 : 421) + legMuscle519(t) + T(1030, 196, "A MUSCLE", 46, "#fff", { ls: 4, x: `stroke="#7A1E30" stroke-width="10" paint-order="stroke"` }) + `<path d="M860 206 Q760 214 700 262" stroke="#7A1E30" stroke-width="6" fill="none" stroke-linecap="round"/>`
     + TF(780, 760, 1, drop519(t, 200, {})) + riders519([["OXYGEN", 1, hop(0)], ["DIGESTED FOOD", 1, hop(.3)], ["WATER", 1, hop(.6)]], 760, 640, 32, 14)
-    + arrow519(1180, 700, 1520, 700, COC519, u, 30) + OP(u, TF(1560 + 120 * u, 780, 1, tag519("CARBON DIOXIDE", 32)))
-    + chipA(t, MK("aaway") - .1, 1560, 900, "CARRIED AWAY", 40, P.sun); }
-// 43: AIR is a mix of gases (a cloud of word riders), and only OXYGEN rides the drop (a pale lilac ground)
-function shotNotAir(t) { const a = clamp((t - MK("agas") + .2) / .6);
-  return softGround("#F3ECFA", "#FFFFFF", 431) + `<g transform="translate(560 470)"><ellipse rx="380" ry="190" fill="#fff" stroke="#8FB8D6" stroke-width="10"/><ellipse cx="-200" cy="40" rx="200" ry="120" fill="#fff" stroke="#8FB8D6" stroke-width="10"/><ellipse cx="220" cy="50" rx="210" ry="120" fill="#fff" stroke="#8FB8D6" stroke-width="10"/><ellipse rx="370" ry="180" fill="#fff"/></g>`
-    + T(560, 360, "AIR", 64, "#4E7FA8", { ls: 6 }) + T(560, 470, "a mix of gases", 40, "#4E7FA8") + TF(400, 560, 1, OP(1 - .6 * a, tag519("OTHER GASES", 30))) + TF(720, 560, 1, tag519("OXYGEN", 34))
-    + arrow519(940, 560, 1180, 640, OXC519, a, 30) + TF(1460, 760, 1, drop519(t, 170, {})) + OP(a, TF(1420, 600, 1, tag519("OXYGEN", 38)))
-    + chipA(t, MK("agas") - .1, 1400, 940, "ONE GAS FROM THE AIR", 42, "#fff", OXC519) + chipA(t, MK("anotair") - .1, 560, 900, "NOT THE AIR ITSELF", 42, P.sun); }
+    + (o.away ? arrow519(1100, 700, 1360, 700, COC519, u, 30) + OP(u, TF(1240 + 80 * u, 790, 1, tag519("CARBON DIOXIDE", 32))) + chipA(t, MK(o.away) - .1, 1240, 900, "CARRIED AWAY", 40, P.sun) : "")
+    + (o.off ? chipA(t, MK(o.off) - .1, 1180, 900, "HOP OFF, INTO THE MUSCLE", 38, P.sun) : "")
+    + (o.host ? host(o.host[0], 1730, 1075, 370, t, o.host[1], "thinking", "cheer", { flip: true }) : ""); }
+// the riders for a close-up (the drop with OXYGEN, DIGESTED FOOD and WATER; o.noAir: AIR struck through beside them)
+const ridersPic = (o = {}) => (t, px, py, r) => picBg("#FFF0F3")(t, px, py, r) + TF(px + 50, py + 60, 1, drop519(t, 110, {}))
+  + [["OXYGEN", 0], ["DIGESTED FOOD", 1], ["WATER", 2]].map(([w, i]) => TF(px - 10, py - 120 + i * 58, 1, tag519(w, 28))).join("")
+  + (o.noAir ? OP(clamp((t - MK("anoair") + .1) / .4), TF(px, py + 170, 1, tpill(0, 0, "AIR", 28, "#fff", "#8E86A8", { w: 700 }) + `<path d="M-50 0 H50" stroke="${TRACE_RED}" stroke-width="8" stroke-linecap="round"/>`)) : "");
+// Pip's toes: the body outline, the blood vessel to the foot lit, a drop riding down with its riders (a pale ground)
+function shotToes(t) { const [x, y] = dropOn("legL", t, .22), X = 640, Y = 1040, k = .95;
+  return softGround("#FFF6E4", "#FFFFFF", 425) + TF(X, Y, k, body519(t, { dim: .5, lit: { heart: 1, vessels: 1 }, flow: 1, drop: [x, y], dropK: .35 }))
+    + LAB(redTrace(ringTrace(X - 100 * k, Y - 22 * k, 70), clamp((t - MK("atoes") + .1) / .5), 8))
+    + chipA(t, MK("atoes") - .1, 1180, 760, "EVEN YOUR TOES!", 46, P.sun) + TF(1180, 430, 1, riders519([["DIGESTED FOOD", 1], ["WATER", 1]], 0, 0, 34, 14))
+    + host("pip", 1700, 1075, 380, t, "a101d", "thinking", "cheer", { flip: true }); }
+// the answer card shot (card 1 glows as Heart names it, THE ANSWER stamp)
+const answerCards = (t) => bg("daystage") + stageQ(t, QTXT) + cards3(t, [480, 960, 1440], 600, .95, { glow: (n) => n === 1 && t >= MK("anumber") - .1 ? 1 : 0, stamp: (n) => n === 1 ? ["THE ANSWER", MK("a1") + .2] : null });
+const AS = (t0, kind, subj, label, render, away = 1) => ({ t0, kind, subj, scene: "answer", label, away, render: (t) => render(t) + HUD(t) });
 const SH_ANSWER = () => [
-  { t0: SCN.answer.t0, kind: "INS", subj: ["cards-answer"], scene: "answer", label: "INSERT: the answer: card 1 (oxygen, digested food and water) lights up: THE ANSWER", away: 1,
-    render: (t) => bg("daystage") + stageQ(t, QTXT) + cards3(t, [480, 960, 1440], 600, .95, { glow: (n) => n === 1 && t >= MK("anumber") - .1 ? 1 : 0, stamp: (n) => n === 1 ? ["THE ANSWER", MK("a1") + .2] : null }) + HUD(t) },
-  { t0: gapCut("a101", "a102"), kind: "INS", subj: ["deliver"], scene: "answer", label: "INSERT: a drop at a muscle: OXYGEN, DIGESTED FOOD and WATER go in; CARBON DIOXIDE is CARRIED AWAY", away: 1, render: (t) => shotDeliver(t) + HUD(t) },
-  { t0: gapCut("a102", "a102b"), kind: "INS", subj: ["air-mix"], scene: "answer", label: "INSERT: AIR, a mix of gases: only OXYGEN rides the drop: ONE GAS FROM THE AIR, NOT THE AIR ITSELF", away: 1, render: (t) => shotNotAir(t) + HUD(t) },
-  { t0: gapCut("a102b", "a103"), kind: "WIDE", subj: ["score", "pip"], scene: "answer", label: "WIDE: the score: YOU +1, Pip +1",
-    render: (t) => bg("stage") + stageCast("basil", 480, 1040, 400, t, { poses: [[0, "sit"]], look: 3 }) + stageCast("momo", 860, 1040, 390, t, { poses: [[0, "sit"]] }) + stageCast("pip", 1240, 1040, 380, t, { flip: true, achieved: true, look: -3, poses: [[0, "sit"], [MK("coin"), "cheer"], [MK("coin") + 1.4, "sit"]] }) + coin(t, MK("coin"), 1240, 400) + HUD(t) },
-  { t0: gapCut("a103", "a104"), kind: "CU", subj: ["momo", "card-2"], scene: "answer", label: "CLOSE-UP: Momo: Ooh. Oxygen, not air. Got it. (card 2's picture beside her)",
-    render: (t) => softGround("#2A4A7A", "#3E64A0", 441) + TF(1450, 720, .62, x2fixCard(t, 2))
-      + stageCast("momo", 620, 1420, 1150, t, { look: 2, poses: [[0, "surprised"], [LA("a104") - .15, "sit"], [LB("a104") + .15, "cheer"]] }) + say("a104", 1080, 170, t, { maxW: 600 }) + HUD(t) },
+  AS(SCN.answer.t0, "INS", ["cards-answer"], "INSERT: the three cards, the question: So, what does blood carry to every part of your body? Read the riders.", answerCards),
+  AS(gapCut("a101", "a101b"), "CU", ["momo", "riders"], "CLOSE-UP: Momo (a drop and its riders in a round panel; AIR struck through): Oxygen, digested food and water! But no air rider.",
+    (t) => cuWith(t, "momo", "a101b", { g0: "#2A4A7A", g1: "#3E64A0", seed: 431, pic: ridersPic({ noAir: 1 }), pbg: "#FFF0F3", pre: "thinking", post: "cheer",
+      over: (t, px, py, r) => chipS(t, MK("anoair") - .1, px, py + r + 50, "NO AIR RIDER", 44, "#fff", "#8E86A8") })),
+  AS(gapCut("a101b", "a101c"), "CU", ["basil", "riders-food"], "CLOSE-UP: Basil (the riders in a round panel): Digested food and water too? Hmm. So blood is not only for breathing.",
+    (t) => cuWith(t, "basil", "a101c", { side: "R", g0: "#5A3A1E", g1: "#7A5A2E", seed: 433, pic: ridersPic(), pbg: "#FFF0F3", pre: "surprised", post: "thinking",
+      over: (t, px, py, r) => chipS(t, MK("anotonly") - .1, px, py + r + 50, "NOT ONLY FOR BREATHING", 40) })),
+  AS(gapCut("a101c", "a101d"), "INS", ["toes", "pip"], "INSERT: the body outline, a drop riding down to the foot (the toes ringed): EVEN YOUR TOES!; Pip (host): So even my toes get digested food and water!", shotToes),
+  AS(gapCut("a101d", "a101e"), "INS", ["cards-number-one"], "INSERT: the answer: card 1 (oxygen, digested food and water) lights up: THE ANSWER", answerCards),
+  AS(gapCut("a101e", "a102"), "INS", ["deliver", "momo"], "INSERT: a drop at a muscle: OXYGEN, DIGESTED FOOD and WATER go in; CARBON DIOXIDE is CARRIED AWAY; Momo (host): Carbon dioxide! It rides away to the lungs.", (t) => shotDeliver(t, { away: "aco2", host: ["momo", "a102b"] })),
+  AS(gapCut("a102b", "a102c"), "INS", ["bottle-lunch"], "INSERT: the school bench: Basil's water bottle and his sandwich, pushed away: Heart: Basil, what about your water bottle and your lunch?",
+    (t) => stageBG("field519", [960, 760], 1.6, [960, 560], { blur: 4 }) + TF(760, 900, 1.6, bottle519(t, 220, {})) + TF(1180, 900, 2.2, sandwich519(t, 1, {})) + chipA(t, MK("abottle") - .1, 960, 220, "YOUR WATER BOTTLE AND LUNCH?", 44, P.sun)),
+  AS(gapCut("a102c", "a102d"), "CU", ["basil", "bottle"], "CLOSE-UP: Basil (his water bottle and sandwich in a round panel): My blood carries water and digested food too. I need them. I was wrong.",
+    (t) => cuWith(t, "basil", "a102d", { g0: "#1E4A3A", g1: "#2E6A54", seed: 437, pic: (t, px, py, r) => picBg("#EAF8EE")(t, px, py, r) + TF(px - 80, py + 130, 1, bottle519(t, 220, {})) + TF(px + 100, py + 130, 1.3, sandwich519(t, 1, {})), pbg: "#EAF8EE", pre: "thinking", post: "oops",
+      over: (t, px, py, r) => chipS(t, MK("aneed") - .1, px, py + r + 50, "I NEED THEM", 46) })),
+  AS(gapCut("a102d", "a103"), "WIDE", ["score", "pip"], "WIDE: the score: YOU +1, Pip +1",
+    (t) => bg("stage") + stageCast("basil", 480, 1040, 400, t, { poses: [[0, "sit"]], look: 3 }) + stageCast("momo", 860, 1040, 390, t, { poses: [[0, "sit"]] }) + stageCast("pip", 1240, 1040, 380, t, { flip: true, achieved: true, look: -3, poses: [[0, "sit"], [MK("coin"), "cheer"], [MK("coin") + 1.4, "sit"]] }) + coin(t, MK("coin"), 1240, 400), 0),
+  AS(gapCut("a103", "a104"), "CU", ["momo", "card-2"], "CLOSE-UP: Momo: Ooh. Oxygen, not air. Got it. (card 2's picture beside her)",
+    (t) => softGround("#2A4A7A", "#3E64A0", 441) + TF(1450, 720, .62, x2fixCard(t, 2)) + stageCast("momo", 620, 1420, 1150, t, { look: 2, poses: act("a104", "surprised", "cheer") }) + say("a104", 1080, 170, t, { maxW: 600 }), 0),
 ];
 /* ---------------------------------------------------------------- THE PAYOFF ----------------------------------------------------------------
    A short WIDE on the field: Basil on the bench drinking from his water bottle (GLUG!), his sandwich beside him, Pip and Momo cheering;
@@ -215,7 +264,7 @@ const confettiBurst = (t, t0) => { if (t < t0) return ""; let s = ""; for (let i
    lib.js shelf(): top right, under the score pill. The words: EXACTLY the six key words of the script (TheOneApp spelling list 19: blood,
    heart, digested food, circulatory system, blood vessels, pumps), spelt the same. Each pops in the order first said: BLOOD (o001, Basil's
    cold-open line, on the first frame), HEART (h005, Heart's "what is your heart pumping?", on the welcome wide), DIGESTED FOOD (l103, on the
-   three cards), CIRCULATORY SYSTEM (z101) and BLOOD VESSELS (z101, about 3 s later) on the body outline, PUMPS (z103) on the chest close; the
+   three cards), CIRCULATORY SYSTEM and BLOOD VESSELS (z101f, v2) on the body outline, PUMPS (z103i, v2) on the heart close; the
    read-along (script.py KEYWORDS) is in the same order; KWLINE lists the read lines in the pop order. Each pops where the shot keeps a space
    free (o.at), never over a face, never in the shelf corner, with the chime. */
 [["BLOOD", "kwblood", { at: [1150, 700], size: 110 }], ["HEART", "kwheart", { at: [1100, 280], size: 110 }], ["DIGESTED FOOD", "kwdf", { at: [960, 950], size: 80 }],
