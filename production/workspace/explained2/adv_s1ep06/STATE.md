@@ -558,3 +558,6 @@ Outputs (session scratchpad `adv_ep06/`): `adventure_s1ep06_2d_full.mp4` (177.4 
 
 ## v8 (2026-12-19)
 Shot a312 ("Grab my tail"): Pip moved 200 px closer to Basil, the tail now drawn in front of Pip, and grey paws (gripPaws) grip it. Only chunk 22500 (375-380 s) was re-rendered and spliced into body_v7, giving body_v8 (656.25 s, 39375 frames). final_v8 = intro_v5 + flood + body_v8, 681.276 s, 0 decode errors. srt and chapters are the same as v7.
+
+## v9 (2026-12-19)
+a312: one tapered, banded tail grows from behind Basil hip (basilTail); his painted tail is clipped off. x14: the officer arm is slimmer and shorter (19/16 wide, hand r13). Chunks 22200, 22500, 32100, 32400 and 32700 were re-rendered and spliced into body_v7, giving body_v9 (39375 frames, 0 errors). final_v9 is 681.276 s; srt and chapters are the same as v7.
