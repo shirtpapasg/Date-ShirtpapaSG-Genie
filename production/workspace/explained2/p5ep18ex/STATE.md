@@ -1,4 +1,40 @@
 # P5 EP18 "Plants, Fish and Humans: Tiny Openings, Gills, Lungs | How Does a Fish Breathe Underwater? | P5 EP18": the NEW TheOneApp, Explained episode for P5 EP18. STATE (3 Dec 2026)
+
+## v2 SOCRATIC REWRITE (19 Dec 2026): read this first
+
+The teacher's rule: every scientific concept is worked out by the buddies in a 2-3 way exchange (a guess, the guess tested against something
+they see, then a buddy says the idea); Heart only asks, points and names the textbook word afterwards. Same method as P5 EP16 v2. The script,
+with a table of how each concept is reached and by which buddy, is `SCRIPT_v2_socratic.md` (written from the built timeline); the lines live
+in `script.py`. Everything below this section describes v1 (3 Dec) and still holds for the format, the cold open, the payoff, the cards and
+the rules, except where this section says otherwise.
+
+- Length 6:09.3 (369.283 s, 22,157 frames at 60 fps; v1 was 4:39.4). Loudness -16.1 LUFS, true peak -3.7 dBTP, 0 decode errors (`out/finish.log`).
+- Output folder: `/home/user/render_store/p5ep18ex_fix` (`/dev/shm/p5ep18ex_fix` links to it): `p5ep18_ex.mp4`, `p5ep18_ex.srt` (156 cues),
+  `p5ep18_thumb.jpg`. `voice/` and `out/` in this folder are symlinks into it (never committed). All voices were made again with
+  `make_voice.py` (EP16's version: `bspeed`, `snap_hesitations`; the old audio was lost). `run_render.sh` and `finish.sh` point at the
+  `_fix` folder; render at nice 19, 2 workers, x264 and the AAC mux at 2 threads.
+- The asset links `audio`, `bg` (-> ../p4ep03) and `spr` (-> ../p4ep02) had been lost and were made again (dump_cues needs them).
+- Upload entry: `production/youtube/fixed_uploads/p5ep18ex.json`, `publishAt: null` (the teacher picks the date). The v1 copy YOfStnn1MbY
+  is paused (paused_2026-12-12.json). The build uploads nothing.
+- New beats: zoom (bubbles on a leaf in warm water; Basil "the leaf is broken", Pip "lots of them, all the same", Momo "gases go in and
+  out", Heart: TINY OPENINGS; Basil "only carbon dioxide goes in", Pip reads the green arrow OXYGEN, Momo sums up; Basil "it gulps air",
+  the gill cover lifted, Momo "red, feathery things", Heart: GILLS); ride (Momo: over the gills; Basil "no air, only water", Pip "the
+  oxygen was hiding in the water", Heart: DISSOLVED OXYGEN; Momo: carbon dioxide out into the water; Basil drops his guess); side (Momo,
+  Pip, Basil name the three parts; Pip: all three take in oxygen; Momo water, Basil air); spot (Momo fixes line two from what they saw);
+  answer (Momo: the line goes down; Pip: more fish take in more, it decreases; then the answer card).
+- Shots: `s2.js` zoom and ride and the side, spot and answer parts of `s3.js` rewritten with the EP16 helpers now in `s1.js` (`act`,
+  `chipS`, `host`, `cuWith`); `roundPanel` carries a `data-obst` rect so bubbles keep off the picture. 73 shots, 2 moves, longest 9.91 s.
+- Sound: `sound_cues.js` re-cued (a "hmm" after each guess, a bell-ting on each aha); `song.js` from EP16 (skips a missing effect file).
+- Checks on the v2 render: full decode 0 errors; frames = duration x 60; shot rules (census and video) ALL PASS; face-cover scan clean;
+  hold check: longest 10.00 s, none over 10 s; contact sheets per scene and of the last 2 s looked at (`out/sheets/`): nothing cut at
+  the edges, hosts move, no wires in this episode, the body outline is a bust (no arms).
+  camera_motion_check prints FAIL with 3 "moving" shots (242.3 water/air, 258.8 the easel, 318.0 the score) that are NOT camera moves:
+  no camera code in those shots, and at the flagged frames 6-7 of the 9 tiles sit at (0,0); one or two tiles with an animation (the
+  green arrow and Momo's pop, line 1 lighting beside Basil, Basil's +1 jump) tip the checker's one-pass fit to a 1.5 % zoom (~30 px).
+  A checker robustness issue (its fit should drop outlier tiles before refitting), left as is; the two real moves (77.6 s, 153.1 s) are
+  the only camera moves.
+- Rebuild: `make_voice.py` (heart-tts venv), `build_tl.py 1`, `node dump_cues.js 1`, `node song.js 1`, `node ../kit/bubble_layout.js . 1`
+  + `python3 fixbub.py`, `shot_check.js` + `shot_rules.py`, `../qa/face_cover_scan.js`, then `./run_render.sh`.
 Built line for line from the vault script `Plans/videos/P5-new/p5_ep18_explained_script.md` (v6) on the template `../p5ep17ex/` (copied; never
 edited p4ep* or other p5ep*). The teacher (1 Dec): "all the primary 5 videos will be put scheduled. One day upload 1 video from episode 3
 onwards". Built with the 1 Dec rules (the 10 % countdown music, the card readers, three MY NOTES statements), the 3 Dec rules (a buddy never
