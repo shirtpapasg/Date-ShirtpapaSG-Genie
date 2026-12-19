@@ -24,6 +24,15 @@ window.CUES = (() => { const ev = [], E = (t, k, v) => { if (isFinite(t)) ev.pus
   [mk("c1") - .1, mk("c2") - .1, mk("c3") - .1].forEach((t, i) => E(t, "cardpop", i));
   ring(mk("ring0"), mk("bell") - mk("ring0")); E(mk("bell"), "bell"); E(mk("bell") + .05, "stamp");
   [0, 1, 2].forEach((i) => E(S.picks.t0 + .2 + i * .25, "pick", i)); E(B("p101") + .1, "softpop", 2); E(B("p102") + .1, "rimshot"); E(B("p103") + .1, "hmm");
+  // ---- v2 (the Socratic rewrite): a "hmm" after each wrong or lazy guess, a bell-ting near the end of each aha line; a soft tagpop as each
+  //      new label chip pops (the KW shelf words get the "term" chime below instead)
+  const GUESS = ["l102b", "z101b", "z103b", "z105b", "r103b", "r105b", "r105g", "s105b", "a101c"];
+  const AHA = ["l102d", "l102f", "l102g", "z101c", "z101d", "z102b", "z102c", "z103c", "z104b", "z104d", "z105c", "z106b", "z106d", "z106e", "r104b", "r104d",
+    "r105c", "r105d", "r105f", "r105h", "r105j", "r105k", "s102b", "s103b", "s105d", "s105e", "s106", "n108b", "a101b", "a102b", "a102c", "a102d"];
+  GUESS.forEach((id) => E(B(id) + .1, "hmm")); AHA.forEach((id) => E(B(id) - .2, "bellting"));
+  ["ltravel", "lstand", "ltop", "lup", "lyou", "lfood", "zonly", "zwhy", "zalive", "zcut", "zstraw", "zblue", "zorange", "ztwo", "zsalts", "ztemb", "zwrist", "zsame",
+   "zblood0", "zbt", "zwhere", "zmany", "rfeel", "rflows", "rhold", "rwho", "rpump", "rmap", "rstops", "rvisit", "rdrop", "rco2", "rlungs", "rwhat", "rbreathe", "roxy", "rpicks",
+   "sdiff", "sjobs", "send", "spart", "ssame", "nwhose", "nours", "apump", "atemb", "atall", "awct", "aneither"].forEach((k, i) => E(mk(k) - .1, "tagpop", 1 + i % 3));
   // ---- ZOOM IN! (move 1): the body and the tree (BOTH, FOOD AND WATER, TO ALL PARTS: tagpops); ZOOM! (the dive: whooshbig); the twig cut
   //      across (WATER-CARRYING TUBES, FOOD-CARRYING TUBES; the trace round a bundle: a marker); Momo (softpop; WATER, FOOD); the wrist
   //      (BLOOD, MANY SUBSTANCES TOGETHER); the riders hop in one by one (tagpops), ALL IN THE BLOOD
@@ -40,7 +49,7 @@ window.CUES = (() => { const ev = [], E = (t, k, v) => { if (isFinite(t)) ev.pus
   E(mk("shrinkmove") + TRX.dur(TRS, "shrink") + .1, "splash"); E(B("r102") + .1, "softpop", 1); E(mk("rtogether") - .1, "tagpop", 1);
   E(A("r103") - 1.07, "heartbeat");   /* fix 12 Dec: the heartbeat in the gap before the line, where the spoken "Thump!" was */ E(mk("rpumps") - .1, "tagpop", 2); E(B("r103") + .2, "heartbeat");
   E(B("r104") + .1, "softpop", 2); E(mk("rbeat") - .1, "tagpop", 3);
-  E(gapCut("r104", "r105") + .2, "whoosh"); E(mk("revery") - .1, "tagpop", 1); E(mk("rback") - .1, "tagpop", 2);
+  E(gapCut("r105b", "r105c") + .2, "whoosh");   /* v2: the branching shot moved to after Pip's guess */ E(mk("revery") - .1, "tagpop", 1); E(mk("rback") - .1, "tagpop", 2);
   E(B("r106") + .1, "cheerhit");
   { const c = TRX.cue("pop", TRS, mk("popmove")); E(c.t, c.k); } /* the kit's POP! BACK sound */
   // ---- side by side: the two sections (SIDE BY SIDE, A PLANT'S TUBES, YOUR BLOOD VESSELS); the two tubes (the traces: markers; WATER AND

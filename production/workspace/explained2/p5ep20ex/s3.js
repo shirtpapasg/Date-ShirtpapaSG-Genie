@@ -19,35 +19,53 @@ function shotTwoSections(t) { return softGround("#FFF6E4", "#FFFFFF", 271)
     + chipA(t, MK("splant") - .1, COL2[0], 940, "A PLANT'S TUBES", 44, "#fff", "#2E7A28") + chipA(t, MK("sves") - .1, COL2[1], 940, "YOUR BLOOD VESSELS", 42, "#fff", RED519); }
 // 28: a plant's two kinds of tube along their length (the blue tube: water and mineral salts going up; the orange tube: food going down),
 // each red-traced as it is said: SEPARATE TUBES
-function shotTwoTubes(t) { const a = clamp((t - MK("swater") + .1) / .6), b = clamp((t - MK("sfood") + .1) / .6);
+function shotTwoTubes(t, h = 1) { const a = clamp((t - MK("swater") + .1) / .6), b = clamp((t - MK("sfood") + .1) / .6);
   return `<rect width="1920" height="1080" fill="#EAF6E4"/>` + tubeLong515(t, "water", 560, 360) + tubeLong515(t, "food", 1100, 360)
     + LAB(redTrace("M370 1050 V30 H750 V1050Z", a, 8) + redTrace("M910 1050 V30 H1290 V1050Z", b, 8))
     + chipA(t, MK("swater") - .1, 560, 860, "WATER AND MINERAL SALTS", 36, "#fff", WAT515.dk) + chipA(t, MK("sfood") - .1, 1100, 860, "FOOD", 46, "#fff", FOOD515.dk)
-    + chipA(t, SCN.side.t0, 830, 160, "SEPARATE TUBES", 46, P.sun); }
+    + chipA(t, SCN.side.t0, 830, 160, "SEPARATE TUBES", 46, P.sun) + (h ? host("momo", 1660, 1080, 400, t, "s102b", "thinking", "cheer", { flip: true }) : ""); }
 // 29: one blood vessel cut away on a deep navy ground: all four riders in the red blood together; ONE KIND OF TUBE, EVERYTHING TOGETHER
 function shotTogether(t) { const r = clamp((t - MK("sblood") + .1) / .7);
   return softGround("#1E2A5A", "#2E3E7E", 291) + TF(820, 560, 1, vesselCut519(t, 1400, 320, {}))
     + riders519([["DIGESTED FOOD", 1], ["WATER", 1], ["OXYGEN", 1], ["CARBON DIOXIDE", 1]], 820, 560, 32, 14)
     + LAB(redTrace("M300 340 H1340 A220 220 0 0 1 1340 780 H300 A220 220 0 0 1 300 340Z", r, 8))
-    + chipA(t, MK("severy") - .1, 820, 920, "EVERYTHING TOGETHER", 46, P.sun) + chipA(t, SCN.side.t0 + 10, 820, 180, "ONE KIND OF TUBE", 44, "#fff", RED519); }
+    + chipA(t, MK("severy") - .1, 820, 920, "EVERYTHING TOGETHER", 46, P.sun) + chipA(t, MK("sblood") + .6, 820, 180, "ONE KIND OF TUBE", 44, "#fff", RED519)
+    + host("pip", 1700, 1080, 380, t, "s103b", "thinking", "cheer", { flip: true }); }
 // 30 CU: Basil (dry; his talking painting on his line), a cream panel beside him: 2 KINDS (blue, orange) | 1 KIND (red) (a deep plum ground)
 function shotBasilKinds(t) { const tube = (x, c) => `<rect x="${x - 26}" y="560" width="52" height="250" rx="26" fill="${c}" stroke="${INK519}" stroke-width="6"/>`;
   return softGround("#5A2A4A", "#7A4A6A", 301) + `<g filter="url(#drop)"><rect x="1060" y="500" width="760" height="420" rx="30" fill="#FFF8EA"/></g>`
     + tube(1220, WAT515.fl) + tube(1300, FOOD515.fl) + tube(1640, RED519) + `<path d="M1440 540 V880" stroke="#E2CFA8" stroke-width="6" stroke-dasharray="4 16" stroke-linecap="round"/>`
     + OP(ramp(t, MK("stwo") - .1, .2), T(1260, 870, "2 KINDS", 40, INK519)) + OP(ramp(t, MK("sone") - .1, .2), T(1640, 870, "1 KIND", 40, INK519))
     + T(1260, 545, "PLANT", 30, "#2E7A28", { ls: 2 }) + T(1640, 545, "HUMAN", 30, "#7A1630", { ls: 2 })
-    + stageCast("basil", 660, 1430, 1170, t, { look: 2, poses: [[0, "thinking"], [LA("s104") - .15, "sit"], [LB("s104") + .1, "arms_crossed"]] }) + say("s104", 1440, 250, t, { maxW: 560 }); }
+    + stageCast("basil", 660, 1430, 1170, t, { look: 2, poses: act("s104", "thinking", "arms_crossed") }) + say("s104", 1440, 250, t, { maxW: 560 }); }
 // 31: both glowing on a deep green ground (the tembusu cut away | the body outline): THE SAME JOB: SUBSTANCES TO EVERY PART
-function shotSameJob(t) { const g = .45 + .35 * Math.sin(t * 3);
+// o.v: 0 look at both again (WHERE DO THEY END UP?); 1 Pip (host): every part (EVERY PART); 2 Basil (host): the same job
+function shotSameJob(t, o = {}) { const v = o.v === undefined ? 2 : o.v, g = .45 + .35 * Math.sin(t * 3);
   return softGround("#0F3A2A", "#1E5A40", 311) + glow519(560, 560, 380, g) + glow519(1180, 560, 380, g)
     + TF(560, 990, 1, tembusu520(t, { H: 640, see: 1, water: 1, food: 1 })) + TF(1180, 1000, .82, body519(t, { lit: { heart: 1, vessels: 1 }, flow: 1 }))
-    + chipA(t, MK("sboth") - .1, 860, 140, "SUBSTANCES TO EVERY PART", 42, "#fff", "#2F5F88") + chipA(t, MK("sjob") - .1, 860, 1010, "THE SAME JOB!", 56, P.sun) + NOTSCALE520(); }
+    + (v === 0 ? TF(860, 140, spring(t, MK("send") - .1, .4) * (1 + .04 * Math.sin(t * 4.5)), tpill(0, 0, "WHERE DO THEY END UP?", 46, P.sun, P.ink, { w: 700 })) : "")
+    + (v === 1 ? chipA(t, MK("spart") - .1, 860, 140, "EVERY PART", 50, "#fff", "#2F5F88") + host("pip", 1700, 1080, 380, t, "s105d", "thinking", "cheer", { flip: true }) : "")
+    + (v === 2 ? chipA(t, MK("sboth") - .1, 860, 140, "SUBSTANCES TO EVERY PART", 42, "#fff", "#2F5F88") + chipA(t, MK("sjob") - .1, 860, 1010, "THE SAME JOB!", 56, P.sun) + host("basil", 1700, 1080, 400, t, "s105e", "thinking", "arms_crossed", { flip: true }) : "")
+    + [0, 1, 2, 3, 4, 5].map((i) => { const u = ((t * .35) + i / 6) % 1; return OP(.8 * Math.sin(u * Math.PI), wdrop515(560 + 160 * Math.cos(i * 2.1), 900 - 520 * u, 12) + fdot515(1180 + 140 * Math.sin(i * 1.7), 380 + 520 * u, 10)); }).join("") + NOTSCALE520(); }
+// two sections side by side in one round panel (the twig section, a blood vessel cut across)
+const twoPic = (t, px, py, r) => picBg("#FFF6E4")(t, px, py, r) + TF(px - r * .45, py, 1, stemCut515(t, r * .4, {})) + TF(px + r * .45, py, 1, bvCross520(t, r * .4, {}));
+const SD = (t0, kind, subj, label, render) => ({ t0, kind, subj, scene: "side", label, render: (t) => render(t) + HUD(t) });
 const SH_SIDE = () => [
-  { t0: SCN.side.t0, kind: "INS", subj: ["two-sections"], scene: "side", label: "INSERT: side by side: two round panels: A PLANT'S TUBES (the twig section) | YOUR BLOOD VESSELS (a blood vessel cut across)", render: (t) => shotTwoSections(t) + HUD(t) },
-  { t0: gapCut("s101", "s102"), kind: "INS", subj: ["two-tubes"], scene: "side", label: "INSERT: a plant's two kinds of tube along their length, red-traced in turn: WATER AND MINERAL SALTS (blue, up) | FOOD (orange): SEPARATE TUBES", render: (t) => shotTwoTubes(t) + HUD(t) },
-  { t0: gapCut("s102", "s103"), kind: "INS", subj: ["together"], scene: "side", label: "INSERT: one blood vessel cut away: DIGESTED FOOD, WATER, OXYGEN and CARBON DIOXIDE together in the blood (red-traced): EVERYTHING TOGETHER", render: (t) => shotTogether(t) + HUD(t) },
-  { t0: gapCut("s103", "s104"), kind: "CU", subj: ["basil", "kinds"], scene: "side", label: "CLOSE-UP: Basil: Two kinds of tubes, or one kind. Noted. (a panel beside him: PLANT 2 KINDS | HUMAN 1 KIND)", render: (t) => shotBasilKinds(t) + HUD(t) },
-  { t0: gapCut("s104", "s105"), kind: "INS", subj: ["same-job"], scene: "side", label: "INSERT: the tembusu cut away and the body outline, both glowing: SUBSTANCES TO EVERY PART, THE SAME JOB!", render: (t) => shotSameJob(t) + HUD(t) },
+  SD(SCN.side.t0, "INS", ["two-sections"], "INSERT: side by side: two round panels: A PLANT'S TUBES (the twig section) | YOUR BLOOD VESSELS (a blood vessel cut across)", (t) => shotTwoSections(t)),
+  SD(gapCut("s101", "s102"), "INS", ["two-tubes", "momo"], "INSERT: a plant's two kinds of tube along their length, red-traced in turn: WATER AND MINERAL SALTS (blue, up) | FOOD (orange): SEPARATE TUBES; Momo (host): Water and mineral salts in one kind. Food in the other.", (t) => shotTwoTubes(t)),
+  SD(gapCut("s102b", "s103"), "INS", ["together", "pip"], "INSERT: one blood vessel cut away: DIGESTED FOOD, WATER, OXYGEN and CARBON DIOXIDE together in the blood (red-traced): EVERYTHING TOGETHER; Pip (host): Um... everything together, in the blood.", (t) => shotTogether(t)),
+  SD(gapCut("s103b", "s104"), "CU", ["basil", "kinds"], "CLOSE-UP: Basil: Two kinds of tubes, or one kind. Noted. (a panel beside him: PLANT 2 KINDS | HUMAN 1 KIND)", (t) => shotBasilKinds(t)),
+  SD(gapCut("s104", "s105"), "CU", ["momo", "two-sections"], "CLOSE-UP: Momo (the two sections in a round panel): Heart: Different tubes. So, different jobs?; Momo: Ooh! Yes! Different tubes, different jobs!",
+    (t) => cuWith(t, "momo", "s105b", { g0: "#6A3A2A", g1: "#8A5A40", seed: 281, pic: twoPic, pre: "thinking", post: "cheer",
+      over: (t, px, py, r) => chipS(t, MK("sdiff") - .1, px, py - r - 50, "DIFFERENT TUBES", 42) + chipS(t, MK("sjobs") - .1, px, py + r + 50, "DIFFERENT JOBS?", 44, "#fff", "#8E86A8") })),
+  SD(gapCut("s105b", "s105c"), "INS", ["same-job"], "INSERT: the tembusu cut away and the body outline, both glowing, food and water travelling: WHERE DO THEY END UP?", (t) => shotSameJob(t, { v: 0 })),
+  SD(gapCut("s105c", "s105d"), "CU", ["pip", "same-job"], "CLOSE-UP: Pip (the tembusu and the body side by side in a round panel, food and water reaching every part): Um... in every part. Of the plant, and of the body.: EVERY PART",
+    (t) => cuWith(t, "pip", "s105d", { side: "R", g0: "#1E4A3A", g1: "#2E6A50", seed: 287, pic: bothPic("#EAF7EC"), pre: "thinking", post: "cheer",
+      over: (t, px, py, r) => chipS(t, MK("spart") - .1, px, py + r + 50, "EVERY PART", 48, "#fff", "#2F5F88") })),
+  SD(gapCut("s105d", "s105e"), "INS", ["same-job", "basil"], "INSERT: the two glowing; Basil (host): Hmm. Both carry substances to every part. The same job!: SUBSTANCES TO EVERY PART, THE SAME JOB!", (t) => shotSameJob(t, { v: 2 })),
+  SD(gapCut("m101", "s106"), "CU", ["momo", "tree-tubes"], "CLOSE-UP: Momo (the tembusu cut away in a round panel, both tubes flowing): Ooh. Different tubes, but the same job!",
+    (t) => cuWith(t, "momo", "s106", { side: "R", g0: "#0F3A2A", g1: "#1E5A40", seed: 283, pic: treePic({ see: 1, water: 1, food: 1 }), pre: "thinking", post: "cheer",
+      over: (t, px, py, r) => chipS(t, MK("ssame") - .1, px, py + r + 50, "THE SAME JOB!", 48) })),
 ];
 /* ---------------------------------------------------------------- spot the mistake: Momo's notes ---------------------------------------------------------------- */
 const noteLit = (t) => [t >= LA("n101") - .1 && t < LB("n101") + .3 ? 1 : 0, t >= LA("n102") - .1 && t < LB("n102") + .3 ? 1 : 0, t >= LA("n102b") - .1 && t < LB("n102b") + .6 ? 1 : 0];
@@ -86,8 +104,9 @@ const SH_SPOT = () => [
     render: (t) => spotBG(t, 600) + TF(840, 1250, .85, easelM520(t, { lit: noteLit(t), ptr: 1 })) + stageCast("momo", 1715, 1080, 430, t, { flip: true, look: -4 - 3 * Math.sin(t * 1.4), poses: [[0, "sit"]], jump: [[LA("n102") - .12, 12], [LA("n102b") - .12, 12]] }) + say("n102", 880, 200, t, { maxW: 640, size: 40 }) + say("n102b", 880, 200, t, { maxW: 640, size: 40 }) + HUD(t) },
   { t0: gapCut("n102b", "n103"), kind: "INS", subj: ["prompt"], scene: "spot", label: "INSERT: SPOT THE MISTAKE? CROSS YOUR ARMS! (the YOU arms crossed; the easel small behind)", away: 1, render: (t) => shotPrompt(t) + HUD(t) },
   { t0: LB("n103") + .2, kind: "CARD", subj: ["spot-ring"], scene: "spot", label: "CARD: the arms-crossed ring (5 s), all three lines of the notes big beside it; Momo small, shy", render: (t) => shotSpotRing(t) + HUD(t) },
-  { t0: MK("bells") + .9, kind: "INS", subj: ["easel-fix", "momo"], scene: "spot", label: "INSERT: 'blood vessels, like ours.' struck through in red; 'A plant's tubes are water-carrying tubes and food-carrying tubes.' in green under it; Momo shy at the side", away: 1,
-    render: (t) => spotBG(t, 1300) + TF(900, 1180, .8, easelM520(t, { lit: [0, 0, 0], ...fixState(t) })) + stageCast("momo", 1740, 1080, 330, t, { flip: true, look: -3 - 2 * Math.sin(t * 1.2), poses: [[0, "oops"]], keepPose: true, jump: [[MK("strike") + .1, 10]] }) + HUD(t) },
+  { t0: MK("bells") + .9, kind: "INS", subj: ["easel-fix", "momo"], scene: "spot", label: "INSERT: 'blood vessels, like ours.' struck through in red; 'A plant's tubes are water-carrying tubes and food-carrying tubes.' in green under it; Pip (host) says the fix; Momo shy at the side", away: 1,
+    render: (t) => spotBG(t, 1300) + TF(1010, 1170, .7, easelM520(t, { lit: [0, 0, 0], ...fixState(t) })) + stageCast("momo", 1740, 1080, 330, t, { flip: true, look: -3 - 2 * Math.sin(t * 1.2), poses: [[0, "oops"]], keepPose: true, jump: [[MK("strike") + .1, 10]] })
+      + host("pip", 200, 1080, 380, t, "n104", "thinking", "pointing") + `<rect data-obst="pic" x="500" y="420" width="1030" height="540" fill="none"/>` + say("n104", 420, 250, t, { maxW: 820, size: 40 }) + HUD(t) },
   { t0: gapCut("n104", "n105"), kind: "CU", subj: ["momo"], scene: "spot", label: "CLOSE-UP: Momo shy (oops before and after her line; her talking painting while she speaks), the corrected line beside her",
     render: (t) => softGround("#1E4A3A", "#2E6A54", 371) + LAB(TF(1450, 760, .74, fixedCard())) + stageCast("momo", 580, 1430, 1150, t, { look: 2, poses: [[0, "oops"], [LA("n105") - .15, "sit"], [LB("n105") + .1, "oops"]] }) + say("n105", 1160, 200, t, { maxW: 700 }) + HUD(t) },
   { t0: gapCut("n105", "n106"), kind: "MED", subj: ["basil", "momo", "pip", "easel"], scene: "spot", label: "MEDIUM: the easel, the MARK SENTENCE strip; Basil reads it (sure), Pip thinking, Momo shy",
@@ -97,26 +116,41 @@ const SH_SPOT = () => [
   { t0: gapCut("n106", "n107"), kind: "WIDE", subj: ["score", "pip", "momo", "basil"], scene: "spot", label: "WIDE: the score: YOU +1 (arms crossed); Momo still shy, the other two arms crossed",
     render: (t) => bg("stage") + TF(290, 1010, .32, easelM520(t, { strike: 1, fix: 1 })) + stageCast("momo", 760, 1040, 380, t, { poses: [[0, "oops"]], look: 3, keepPose: true }) + stageCast("pip", 1160, 1040, 370, t, { flip: true, poses: [[0, "arms_crossed"]], look: -3 }) + stageCast("basil", 1540, 1040, 400, t, { flip: true, poses: [[0, "arms_crossed"]], look: -3 })
       + coin(t, MK("coin1") - .05, 1160, 360, "+1", "arms crossed") + HUD(t) },
+  { t0: gapCut("n107", "n108"), kind: "CU", subj: ["momo", "vessel"], scene: "spot", label: "CLOSE-UP: Momo (a blood vessel cut away in a round panel): Heart: So, Momo, whose tubes are blood vessels?; Momo: Ours! In humans, the blood vessels carry the substances.",
+    render: (t) => cuWith(t, "momo", "n108b", { g0: "#2A5A4A", g1: "#3E7A64", seed: 381, pic: vesPic(["DIGESTED FOOD", "WATER", "OXYGEN", "CARBON DIOXIDE"]), pre: "thinking", post: "cheer",
+      over: (t, px, py, r) => chipS(t, MK("nwhose") - .1, px, py - r - 50, "WHOSE TUBES?", 44) + chipS(t, MK("nours") - .1, px, py + r + 50, "OURS: BLOOD VESSELS", 42, "#fff", RED519) }) + HUD(t) },
 ];
 /* ---------------------------------------------------------------- the answer ---------------------------------------------------------------- */
 // 2: the heart (PUMP) in a round panel | the tembusu (NO PUMP) in a round panel, on a lilac ground
-function shotPumpNoPump(t) { return softGround("#EFE8FA", "#FFFFFF", 421)
+// o.v: 0 which one has a pump? (no chips yet: PUMP? on each); 1 Momo (host): the heart pumps (THE HEART: PUMP); 2 Pip (host): the plant has none
+function shotPumpNoPump(t, o = {}) { const v = o.v === undefined ? 2 : o.v; return softGround("#EFE8FA", "#FFFFFF", 421)
     + roundPanel(COL2[0], 540, 300, `<rect x="${COL2[0] - 300}" y="240" width="600" height="600" fill="#FFF0F3"/>` + TF(COL2[0], 560, 1.3, heart519(t, 1)), "#FFF0F3", "pn520a")
     + roundPanel(COL2[1], 540, 300, `<rect x="${COL2[1] - 300}" y="240" width="600" height="600" fill="#EAF6EA"/>` + TF(COL2[1] + 20, 820, 1, tembusu520(t, { H: 470 })), "#EAF6EA", "pn520b")
-    + chipA(t, MK("aheart") - .1, COL2[0], 910, "THE HEART: PUMP", 44, P.sun) + chipA(t, MK("anopump") - .1, COL2[1], 910, "THE PLANT: NO PUMP", 42, "#D9D9E3", "#5A5470")
-    + chipA(t, MK("aplant") - .1, COL2[1], 170, "A PLANT", 40, "#fff", "#2E7A28") + chipA(t, SCN.answer.t0, COL2[0], 170, "YOU", 40, "#fff", "#7A1630"); }
+    + (v ? chipA(t, MK("aheart") - .1, COL2[0], 910, "THE HEART: PUMP", 44, P.sun) : "") + (v === 2 ? chipA(t, MK("anopump") - .1, COL2[1], 910, "THE PLANT: NO PUMP", 42, "#D9D9E3", "#5A5470") : "")
+    + chipA(t, MK("aplant") - .1, COL2[1], 170, "A PLANT", 40, "#fff", "#2E7A28") + chipA(t, SCN.answer.t0, COL2[0], 170, "YOU", 40, "#fff", "#7A1630")
+    + (v === 0 ? pq(t, MK("apump") - .1, COL2[0], 910, 0) + pq(t, MK("atemb") - .1, COL2[1], 910, 1.6) : "")
+    + (v === 1 ? host("momo", 1700, 1080, 400, t, "a101b", "thinking", "cheer", { flip: true }) : v === 2 ? host("pip", 1700, 1080, 380, t, "a102c", "thinking", "cheer", { flip: true }) : ""); }
 // 3: the tembusu tall and cut away on a sky ground: water travelling UP its water-carrying tubes to the top leaves (red-traced): NO HEART AT ALL
 const TA = { x: 760, y: 1030, H: 880 };
 function shotUpTree(t) { const H = TA.H, tip = [TA.x - H * .1, TA.y - H * .8 - H * .3 * .75], u = clamp((t - MK("aup") + .1) / 2.0);
   return `<rect width="1920" height="1080" fill="#D6ECFF"/>` + `<rect y="${TA.y}" width="1920" height="${1080 - TA.y}" fill="#8FC76A"/>` + TF(TA.x, TA.y, 1, tembusu520(t, { H, see: 1, water: 1, food: .4, foodA: .5 }))
     + LAB(redTrace(`M${TA.x + 60} ${TA.y - 20} V${TA.y - H * .58} L${tip[0] + 60} ${tip[1] + 10}`, u, 8))
-    + chipA(t, MK("aup") - .1, 1360, 640, "WATER-CARRYING TUBES", 40, "#fff", WAT515.dk) + chipA(t, MK("atop") - .1, 1360, 230, "UP TO THE TOP LEAVES", 40, P.sun)
-    + chipA(t, MK("anoheart") - .1, 1360, 880, "NO HEART AT ALL", 46, "#fff", "#5A5470"); }
+    + chipA(t, MK("awct") - .1, 1300, 640, "WATER-CARRYING TUBES", 40, "#fff", WAT515.dk) + chipA(t, MK("atop") - .1, 1300, 230, "UP TO THE TOP LEAVES", 40, P.sun)
+    + chipA(t, MK("anoheart") - .1, 1300, 860, "NO HEART AT ALL", 46, "#fff", "#5A5470") + TF(1300, 420, spring(t, MK("awct") + .4, .4) * (t < MK("aup") ? 1 : 0), tpill(0, 0, "WHAT DOES THE WATER DO?", 36, P.sun, P.ink, { w: 700 }))
+    + host("basil", 1730, 1080, 380, t, "a102b", "thinking", "pointing", { flip: true }); }
 const SH_ANSWER = () => [
-  { t0: SCN.answer.t0, kind: "INS", subj: ["cards-answer"], scene: "answer", label: "INSERT: the answer: card 3 (only the human) lights up: THE ANSWER", away: 1,
+  { t0: SCN.answer.t0, kind: "INS", subj: ["pump-nopump"], scene: "answer", label: "INSERT: the heart | the tembusu, two round panels, a PUMP? chip under each; Heart: So, which one has a pump?", away: 1, render: (t) => shotPumpNoPump(t, { v: 0 }) + HUD(t) },
+  { t0: gapCut("a101", "a101b"), kind: "INS", subj: ["pump-nopump", "momo"], scene: "answer", label: "INSERT: the heart (THE HEART: PUMP) | the tembusu; Momo (host): The heart pumps our blood. We felt every push!", away: 1, render: (t) => shotPumpNoPump(t, { v: 1 }) + HUD(t) },
+  { t0: gapCut("a101b", "a101c"), kind: "CU", subj: ["pip", "tree"], scene: "answer", label: "CLOSE-UP: Pip (the tall tembusu in a round panel): Um... but the tembusu is so tall. Surely it needs a pump?",
+    render: (t) => cuWith(t, "pip", "a101c", { side: "R", g0: "#2A4A7A", g1: "#3E64A0", seed: 431, pic: treePic({}), pre: "thinking", post: "thinking",
+      over: (t, px, py, r) => chipS(t, MK("atall") - .1, px, py + r + 50, "SURELY A PUMP?", 46, "#fff", "#8E86A8") }) + HUD(t) },
+  { t0: gapCut("a101c", "a102"), kind: "INS", subj: ["up-tree", "basil"], scene: "answer", label: "INSERT: the tembusu cut away: water travels up its water-carrying tubes to the top leaves (red-traced); Basil (host): It rises up to the top leaves. And no heart anywhere!: NO HEART AT ALL", away: 1, render: (t) => shotUpTree(t) + HUD(t) },
+  { t0: gapCut("a102b", "a102c"), kind: "INS", subj: ["pump-nopump", "pip"], scene: "answer", label: "INSERT: THE HEART: PUMP | THE PLANT: NO PUMP; Pip (host): Um... so a plant's transport system has no pump. Only the human has one!", away: 1, render: (t) => shotPumpNoPump(t, { v: 2 }) + HUD(t) },
+  { t0: gapCut("a102c", "a102d"), kind: "CU", subj: ["basil", "heart"], scene: "answer", label: "CLOSE-UP: Basil (the beating heart in a round panel): And I picked neither. Hmm. Our heart is a pump. Noted.",
+    render: (t) => cuWith(t, "basil", "a102d", { g0: "#5A2A4A", g1: "#7A4A6A", seed: 433, pic: heartPic(1.2), pre: "thinking", post: "arms_crossed",
+      over: (t, px, py, r) => chipS(t, MK("aneither") - .1, px, py - r - 50, "NEITHER? OOPS", 40, "#fff", "#8E86A8") + chipS(t, LB("a102d") - .7, px, py + r + 50, "OUR HEART IS A PUMP", 42) }) + HUD(t) },
+  { t0: gapCut("a102d", "a103"), kind: "INS", subj: ["cards-answer"], scene: "answer", label: "INSERT: the answer: card 3 (only the human) lights up: THE ANSWER", away: 1,
     render: (t) => bg("daystage") + stageQ(t, QTXT) + cards3(t, [480, 960, 1440], 600, .95, { glow: (n) => n === 3 && t >= MK("anumber") - .1 ? 1 : 0, stamp: (n) => n === 3 ? ["THE ANSWER", MK("a3") + .2] : null }) + HUD(t) },
-  { t0: gapCut("a101", "a102"), kind: "INS", subj: ["pump-nopump"], scene: "answer", label: "INSERT: the heart (THE HEART: PUMP) | the tembusu (THE PLANT: NO PUMP), two round panels", away: 1, render: (t) => shotPumpNoPump(t) + HUD(t) },
-  { t0: gapCut("a102", "a103"), kind: "INS", subj: ["up-tree"], scene: "answer", label: "INSERT: the tembusu cut away: water travels up its water-carrying tubes to the top leaves (red-traced): NO HEART AT ALL", away: 1, render: (t) => shotUpTree(t) + HUD(t) },
   { t0: gapCut("a103", "a104"), kind: "WIDE", subj: ["score", "momo"], scene: "answer", label: "WIDE: the score: YOU +1, Momo +1",
     render: (t) => bg("stage") + stageCast("basil", 480, 1040, 400, t, { poses: [[0, "sit"]], look: 3 }) + stageCast("pip", 860, 1040, 380, t, { poses: [[0, "sit"]] }) + stageCast("momo", 1240, 1040, 390, t, { flip: true, achieved: true, look: -3, poses: [[0, "sit"], [MK("coin"), "cheer"], [MK("coin") + 1.4, "sit"]] }) + coin(t, MK("coin"), 1240, 400) + HUD(t) },
   { t0: gapCut("a104", "a105"), kind: "CU", subj: ["pip", "tree-panel"], scene: "answer", label: "CLOSE-UP: Pip: Um... no pump at all? Trees are amazing. (the tembusu in a round panel beside him)",

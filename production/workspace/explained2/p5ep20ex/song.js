@@ -132,7 +132,8 @@ for (const [a, b] of R.calm) for (let k = Math.max(0, Math.floor(a / BAR)); k * 
 // ---------- one-shots
 const mar = (n, t, g = .5, o = {}) => { const x = I.marimba(typeof n === 'number' ? n : m(n), o); game.addMono(x, t, g); verb.addMono(x, t, g * .35); };
 const chordAt = (t, notes, g = .1, d = 2.2) => { for (const n of notes) { const { L, R: Rr } = I.padNote(m(n), d, { cutoff: 1500, attack: .03, release: 1.4 }); game.addStereo(L, Rr, t, g); } };
-const sfx = (t, f, g, into = game) => MIX.loadAudio(path.join(SFX, f), { at: t, length: DUR }).mixInto(into, g);
+const MISSING = new Set();
+const sfx = (t, f, g, into = game) => { const p = path.join(SFX, f); if (!fs.existsSync(p)) { MISSING.add(f); return; } MIX.loadAudio(p, { at: t, length: DUR }).mixInto(into, g); };  // a lost effect file is skipped (and listed), never a crash
 const RISE = ['C5', 'D5', 'E5', 'G5', 'A5', 'C6', 'D6', 'E6', 'G6', 'A6', 'C7'];
 Object.assign(P, {
   titlesting: (t) => { [['F4', .5], ['A4', .45], ['C5', .45], ['F5', .5]].forEach(([n, g]) => { const x = I.brassNote(m(n), .7); game.addMono(x, t + .7, g * .4); verb.addMono(x, t + .7, g * .15); }); ['C5', 'F5', 'A5', 'C6', 'F6'].forEach((n, i) => mar(n, t + i * .06, .35)); const c = I.crash(7); game.addMono(c, t + .7, .18); },
@@ -196,6 +197,7 @@ Object.assign(P, {
   glow: (t, v) => { const x = I.musicBox(m(['F6', 'A6', 'C7'][v % 3]), { decay: 1.6 }); game.addMono(x, t, .24); verb.addMono(x, t, .2); mar(['F5', 'A5', 'C6'][v % 3], t, .28); },
   sting: (t) => { ['C5', 'F5', 'A5', 'C6', 'F6'].forEach((n, i) => mar(n, t + i * .075, .38)); game.addMono(CL, t + .38, .4); game.addMono(I.thud(90, .08), t + .38, .5); },
   drum: (t, v) => { game.addMono(I.tom(130 - 14 * v, .3, 7 + v), t, .9); game.addMono(K, t, .7); },
+  blastsoft: (t) => { for (const [n, g] of [['F4', .5], ['A4', .45], ['C5', .45], ['F5', .5], ['A5', .4]]) { const x = I.brassNote(m(n), .9); game.addMono(x, t, g * .2); verb.addMono(x, t, g * .08); } const c = I.crash(11); game.addMono(c, t, .1); verb.addMono(c, t, .05); game.addMono(I.thud(70, .14), t, .3); },   // the same hit, well under the shouted line (the checker, 18 Dec)
   blast: (t) => { for (const [n, g] of [['F4', .5], ['A4', .45], ['C5', .45], ['F5', .5], ['A5', .4]]) { const x = I.brassNote(m(n), .9); game.addMono(x, t, g * .5); verb.addMono(x, t, g * .2); }
     const c = I.crash(11), c2 = I.crash(12); game.addMono(c, t, .3); game.addMono(c2, t + .02, .18, .5); verb.addMono(c, t, .15); game.addMono(K, t, 1.0); game.addMono(I.thud(70, .14), t, .9); game.addMono(I.pop(1800, 131), t, .8);
     ['F5', 'A5', 'C6', 'F6', 'A6', 'C7'].forEach((n, i) => mar(n, t + i * .045, .5, { decay: .7 })); chordAt(t, ['F4', 'A4', 'C5', 'F5', 'A5'], .12, 3.0); },

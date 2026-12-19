@@ -1,4 +1,38 @@
 # P5 EP20 "Transport in Plants and Humans: Separate Tubes, a Pump | Does a Tree Need a Heart? | P5 EP20": the NEW TheOneApp, Explained episode for P5 EP20. STATE (3 Dec 2026)
+
+## v2 SOCRATIC REWRITE (19 Dec 2026): read this first
+
+The teacher's rule: every scientific concept is worked out by the buddies in a 2-3 way exchange (a guess, the guess tested against something
+they see, then a buddy says the idea); Heart only asks, points and names the textbook word afterwards. Same method as P5 EP19 v2.
+The script is `SCRIPT_v2_socratic.md`; the lines live in `script.py` (v1 kept as `script_v1.py`; the scene names are unchanged; no line or
+key-word mark removed, 59 lines added). Everything below this section describes v1 (3 Dec) and still holds for the format.
+
+- Length 8:40.6 (520.55 s, 31,233 frames at 60 fps; v1 was about 4:30). Under 9:30, so none of the optional cuts was used. Loudness -16.1 LUFS, true peak
+  -3.5 dBTP, full decode 0 errors; srt 229 cues, 0 overlaps (`out/finish.log`).
+- Output folder: `/home/user/render_store/p5ep20ex_fix` (`/dev/shm/p5ep20ex_fix` links to it): `p5ep20_ex.mp4`, `p5ep20_ex.srt`,
+  `p5ep20_thumb.jpg` (= `thumb_buddy.jpg`, made again with `../thumb_p4ex.js p5ep20ex`, unchanged entry). `voice/` and `out/` here are
+  symlinks into it (never committed). All voices made again with `make_voice.py` (EP19's v2 version plus the EP20 aligner words).
+- Upload entry: `production/youtube/fixed_uploads/p5ep20ex.json`, publishAt 2026-12-23T00:00:00Z, both playlists after the EP19 v2 upload
+  iPRVHF438gw. **v1 WAS uploaded once**: sCYKA1nptTE (scheduled 2026-12-21, in `youtube/paused_2026-12-12.json`, not in
+  `explained_uploaded.json`). The new entry does not touch it; the teacher decides what happens to it. The build uploads nothing.
+- Shots: `s1.js` carries EP19's v2 helpers (`act`, `chipS`, `host`, `cuWith`, `roundPanel` with a `data-obst` rect) and the picture helpers
+  (`treePic`, `bodyPic`, `twigPic`, `heartPic`, `vesPic`); the pick, `s2.js` zoom and ride, and the side, spot and answer parts of `s3.js`
+  rewritten so every buddy line shows that buddy talking with a round picture of what they notice, or as a talking host beside an insert.
+  110 shots, 2 moves, longest 9.18 s (shot_rules ALL PASS; face-cover scan: no face covered).
+- Sound: `sound_cues.js` re-cued: a "hmm" after each of 9 guesses, a bell-ting near the end of each of 32 aha lines, a tagpop per new chip;
+  the branching whoosh moved to the new branching cut (after r105b).
+- Fixed from the pre-render contact sheets and checks: Basil out of frame at the end of his z102c close-up (cx) and as the map host (x);
+  the two ride two-shots in a row (now Pip's r104 is a close-up on the drop, the rider tag moved off his arm); Pip's n104 bubble over the
+  easel's MY NOTES (easel moved right and smaller, a `data-obst` rect so the bubble sits above Pip).
+- Fixed after the first render (hold_check found 3 holds over 10 s: 48-60 s, 101-117 s, 338-352 s, each a run of inserts with the same
+  layout): Basil's l102g, Pip's z101d and Pip's s105d are now close-ups with a round `bothPic` (the tembusu and the body side by side).
+  Only the 5 chunks touched were re-rendered (c_002700, c_003000, c_006300, c_020400, c_020700). Then hold_check longest 9.25 s, 0 over
+  10 s (`out/hold_check.txt`); contact sheets every 2 s from the final video (`/dev/shm/p5ep20ex_fix/v1/grp_*`), all scenes looked at.
+- Rebuild: `make_voice.py` (heart-tts venv), `build_tl.py 1`, `node dump_cues.js 1`, `node song.js 1`, `node ../kit/bubble_layout.js . 1`
+  + `python3 fixbub.py`, `../kit/shot_check.js . out/shot_census.json .1` + `../qa/shot_rules.py . out/shot_census.json --basil-set basil_`,
+  `node qa/face_cover_scan.js p5ep20ex 1 0-520.6` (from explained2/), then `./run_render.sh` (keeps the 5 s chunks after the join now, so
+  single chunks can be re-rendered: delete them and run `render.js 1` again, then `finish.sh 1`).
+
 Built line for line from the vault script `Plans/videos/P5-new/p5_ep20_explained_script.md` (v6) on the template `../p5ep19ex/` (copied; never
 edited p4ep* or other p5ep*). The teacher (1 Dec): "all the primary 5 videos will be put scheduled. One day upload 1 video from episode 3
 onwards". Built with the 1 Dec rules (the 10 % countdown music, the card readers, three MY NOTES statements), the 3 Dec rules (a buddy never

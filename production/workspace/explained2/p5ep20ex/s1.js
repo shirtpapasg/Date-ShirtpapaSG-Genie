@@ -17,11 +17,38 @@ const gapCut = (a, b, f = .5) => LB(a) + (LA(b) - LB(a)) * f;
 const kwCut = (a, b, mk) => Math.min(LA(b) - .04, Math.max(gapCut(a, b), MK(mk) - .05 + KWHOLD + .5 + .1));
 const LAB = (s) => `<g data-lab="1">${s}</g>`;
 const waveOnce = (t0, d = 1.35) => [[t0, "waving"], [t0 + d, "sit"]];
+/* ---- v2 SOCRATIC helpers ---- */
+// the poses of a buddy who speaks the lines ids in a shot: a thinking / pointing pose first, the talking painting just before each line
+// (lib.js lip-syncs it), a reaction pose after it: so every speaker stretches, leans and changes pose (never a still pose with a moving mouth)
+const act = (ids, pre = "thinking", post = "sit", mid = "thinking") => { ids = [].concat(ids); const p = [[0, pre]]; ids.forEach((id, i) => { p.push([LA(id) - .15, "sit"]); p.push([LB(id) + .12, i === ids.length - 1 ? post : mid]); }); return p; };
+// a label that can never leave the frame (a 40 px margin on every side)
+const chipS = (t, t0, x, y, txt, size = 46, fill = P.sun, ink = P.ink) => { const hw = (tw(txt, size, 700) + size * 1.5) / 2 + 6; return chipA(t, t0, Math.max(40 + hw, Math.min(1880 - hw, x)), Math.max(40 + size, Math.min(1040 - size, y)), txt, size, fill, ink); };
+// a host: a small buddy at the side of an insert, who says the lines ids (Dr Binocs style)
+const host = (who, x, y, h, t, ids, pre, post, o = {}) => stageCast(who, x, y, h, t, { poses: act(ids, pre, post), look: o.flip ? -3 : 3, ...o });
+// a close-up of the speaker with a round picture of what they are looking at beside them. side "L": the buddy at the left, the picture at
+// the right (under the shelf); "R": the buddy at the right, the picture at the left
+function cuWith(t, who, ids, o) { const L = o.side !== "R", px = L ? 1440 : 500, py = L ? 770 : 480, r = o.r || (L ? 230 : 260);
+  return softGround(o.g0, o.g1, o.seed || 7) + roundPanel(px, py, r, o.pic(t, px, py, r), o.pbg || "#FFF8EC", "cw" + (o.seed || 7))
+    + (o.over ? o.over(t, px, py, r) : "")
+    + stageCast(who, o.cx || (L ? 640 : 1300), 1430, 1170, t, { flip: !L, look: L ? 2 : -2, poses: act(ids, o.pre, o.post, o.mid), jump: o.jump || [] })
+    + [].concat(ids).map((id) => say(id, L ? 1180 : 760, L ? 240 : 860, t, { maxW: 600 })).join(""); }
+
+// v2: the pictures in the close-ups' round panels (pic(t, px, py, r): drawn inside the clip circle)
+const picBg = (c) => (t, px, py, r) => `<rect x="${px - r}" y="${py - r}" width="${2 * r}" height="${2 * r}" fill="${c}"/>`;
+const treePic = (o = {}, bgc = "#DFF1FF") => (t, px, py, r) => picBg(bgc)(t, px, py, r) + `<rect x="${px - r}" y="${py + r * .78}" width="${2 * r}" height="${r}" fill="#8FC76A"/>` + TF(px + r * .1, py + r * .8, 1, tembusu520(t, { H: r * 1.42, ...o }));
+// the tembusu (cut away, both tubes flowing) and the body outline (vessels lit, blood flowing) side by side in one round panel
+const bothPic = (bgc = "#E6F4FF") => (t, px, py, r) => picBg(bgc)(t, px, py, r) + `<rect x="${px - r}" y="${py + r * .74}" width="${2 * r}" height="${r}" fill="#CFE8B8"/>`
+  + TF(px - r * .36, py + r * .76, 1, tembusu520(t, { H: r * .82, see: 1, water: 1, food: 1 })) + TF(px + r * .46, py + r * .8, r * .00125, body519(t, { dim: .15, lit: { heart: 1, vessels: 1 }, flow: 1 }));
+const bodyPic = (o = {}, bgc = "#FFF6F4") => (t, px, py, r) => picBg(bgc)(t, px, py, r) + TF(px, py + r * .97, r * .0019, body519(t, o));
+const twigPic = (o = {}) => (t, px, py, r) => picBg("#E4F1FF")(t, px, py, r) + TF(px, py, 1 + .02 * Math.sin(t * 2.2), stemCut515(t, r * .8, o));
+const heartPic = (k = 1.15, bgc = "#FFF0F3") => (t, px, py, r) => picBg(bgc)(t, px, py, r) + TF(px, py + 10, k * r / 240, heart519(t, 1));
+const vesPic = (tags, bgc = "#FFEAF0") => (t, px, py, r) => picBg(bgc)(t, px, py, r) + TF(px, py, r / 520, vesselCut519(t, 1500, 320, {})) + (tags ? riders519(tags.map((w, i) => [w, 1, (i % 2 ? 1 : -1) * r * .18]), px, py, Math.round(r * .1), 8) : "");
 const LOGO = (t) => logo(t);
 const chipA = (t, t0, x, y, txt, size = 50, fill = P.sun, ink = P.ink) => t < t0 ? "" : LAB(TF(x, y, spring(t, t0, .4), tpill(0, 0, txt, size, fill, ink, { w: 700 })));
 const leadA = (t, t0, x0, y0, x1, y1) => t < t0 ? "" : LAB(OP(clamp((t - t0) / .25), `<path d="M${n2(x0)} ${n2(y0)} L${n2(x1)} ${n2(y1)}" stroke="${P.ink}" stroke-width="6" stroke-linecap="round"/><circle cx="${n2(x1)}" cy="${n2(y1)}" r="9" fill="${P.ink}"/>`));
 const softGround = (c0, c1, seed = 1) => `<rect width="1920" height="1080" fill="${c0}"/><g opacity=".28">${[...Array(8)].map((_, i) => `<circle cx="${n2(150 + h512(i, seed) * 1650)}" cy="${n2(120 + h512(i, seed + 1) * 840)}" r="${n2(70 + 60 * h512(i, seed + 2))}" fill="${c1}"/>`).join("")}</g>`;
-const roundPanel = (x, y, r, inner, bgc, id) => `<g filter="url(#drop)"><circle cx="${x}" cy="${y}" r="${r}" fill="${bgc}"/></g><clipPath id="${id}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath><g clip-path="url(#${id})">${inner}</g><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#fff" stroke-width="9"/>`;
+const roundPanel = (x, y, r, inner, bgc, id) => `<g filter="url(#drop)"><circle cx="${x}" cy="${y}" r="${r}" fill="${bgc}"/></g><clipPath id="${id}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath><g clip-path="url(#${id})">${inner}</g><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#fff" stroke-width="9"/>`
+  + `<rect data-obst="pic" x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}" fill="none" stroke="none"/>`;   // v2 (as EP16/EP18/EP19): a speech bubble keeps off the picture
 const ringTrace = (x, y, r) => `M${n2(x - r)} ${n2(y)} a${r} ${r} 0 1 0 ${2 * r} 0 a${r} ${r} 0 1 0 ${-2 * r} 0`;
 
 /* ---------------------------------------------------------------- THE PARK CONNECTOR (BG.park520) ---------------------------------------------------------------- */
@@ -92,7 +119,8 @@ const TQ = { x: 600, y: 930, H: 620 }, BQ = { x: 1240, y: 960, k: .74 };
 const NOTSCALE520 = () => LAB(TF(1710, 1032, 1, tpill(0, 0, "NOT TO SCALE", 28, "#5C6670", "#fff", { w: 700 })));
 function twoSystems(t, o = {}) { return TF(TQ.x, TQ.y, 1, tembusu520(t, { H: TQ.H, see: 1, water: o.lit ? 1 : .6, food: o.lit ? 1 : .6, roots: 1 }))
     + TF(BQ.x, BQ.y, BQ.k, body519(t, { dim: o.lit ? 0 : .3, lit: { heart: 1, vessels: 1 }, flow: o.lit ? 1 : 0 })); }
-function shotTwoSys(t) { return plainBackdrop({ c0: "#F2FBEA", c1: "#D6EEC2" }) + twoSystems(t, { lit: t >= MK("kwtransport") - .2 })
+function shotTwoSys(t, h) { return plainBackdrop({ c0: "#F2FBEA", c1: "#D6EEC2" }) + twoSystems(t, { lit: t >= MK("kwtransport") - .2 })
+    + (h ? host("basil", 1720, 1075, 400, t, "l102g", "thinking", "arms_crossed", { flip: true }) + chipA(t, LB("l102g") - .6, 920, 150, "BOTH MOVE THINGS AROUND", 40, "#fff", "#2F5F88") : "")
     + chipA(t, MK("lplants") - .1, TQ.x, 1010, "PLANTS", 46, "#fff", "#2E7A28") + chipA(t, MK("lhumans") - .1, BQ.x, 1010, "HUMANS", 46, "#fff", "#7A1630")
     + chipA(t, MK("kwtransport") + 2.6, 860, 150, "A TRANSPORT SYSTEM IN EACH", 40, P.sun) + NOTSCALE520(); }
 function shotPumpQ(t) { const a = LA("l103") - .1;
@@ -100,14 +128,44 @@ function shotPumpQ(t) { const a = LA("l103") - .1;
     + pq(t, a, TQ.x + 40, 800, 0) + pq(t, a + .2, BQ.x - 20, 200, 1.6) + NOTSCALE520(); }
 // fix 12 Dec: the two PUMP? chips breathe (the question held on screen)
 const pq = (t, t0, x, y, ph) => t < t0 ? "" : LAB(TF(x, y, spring(t, t0, .4) * (1 + .05 * Math.sin(t * 4.5 + ph)), tpill(0, 0, "PUMP?", 64, P.sun, P.ink, { w: 700 })));
+// v2: the tall tembusu alone (v 0: TRAVEL INSIDE?; v 1: its top leaves ringed: TOP LEAVES, WATER? HOW?) and the body outline (AND INSIDE YOU?)
+const TP = { x: 760, y: 1000, H: 800 };
+function shotTreeQ(t, v) { const H = TP.H, tip = [TP.x - H * .1, TP.y - H * .8 - H * .3 * .75];
+  const s = plainBackdrop({ c0: "#E6F4FF", c1: "#BFE0F6" }) + `<rect y="${TP.y}" width="1920" height="${1080 - TP.y}" fill="#8FC76A"/><path d="M0 ${TP.y} H1920" stroke="#4FA23A" stroke-width="8"/>` + TF(TP.x, TP.y, 1, tembusu520(t, { H }));
+  if (v === 0) return s + TF(1380, 520, spring(t, MK("ltravel") - .1, .4) * (1 + .04 * Math.sin(t * 4.5)), tpill(0, 0, "TRAVEL INSIDE?", 56, P.sun, P.ink, { w: 700 })) + T(1380, 640, "?", 120, "#2F5F88");
+  return s + LAB(redTrace(ringTrace(tip[0], tip[1] + 40, 150), clamp((t - LA("l102c") - .1) / .6), 9)) + chipA(t, MK("ltop") - .1, 1330, 240, "TOP LEAVES", 50, "#fff", "#2E7A28") + leadA(t, MK("ltop") - .1, 1120, 250, tip[0] + 150, tip[1] + 40)
+    + chipA(t, LB("l102c") - .5, 1330, 420, "WATER? HOW?", 50, "#fff", WAT515.dk)
+    + [0, 1, 2].map((i) => OP(clamp((t - LB("l102c") + .3) / .5), wdrop515(1330 + (i - 1) * 70, 560 + 12 * Math.sin(t * 3 + i * 2), 22))).join("")
+    + LAB(OP(clamp((t - LA("l102c")) / .5), `<path d="M${TP.x + 230} ${TP.y - 40} V${tip[1] + 200}" stroke="${WAT515.dk}" stroke-width="8" stroke-dasharray="18 20" stroke-dashoffset="${n2(-t * 60)}" fill="none"/>`)); }
+function shotBodyQ(t) { const B = { x: 760, y: 1040, k: .95 };
+  return plainBackdrop({ c0: "#FFF6F4", c1: "#F4D9DD" }) + TF(B.x, B.y, B.k, body519(t, { dim: .55, lit: { heart: .5 } }))
+    + TF(1380, 480, spring(t, MK("lyou") - .1, .4) * (1 + .04 * Math.sin(t * 4.5)), tpill(0, 0, "AND INSIDE YOU?", 54, P.sun, P.ink, { w: 700 })) + youPill(1380, 620, 1.3); }
 const SH_PICK = () => [
   /* 6 WIDE (the pick opens on its wide): the trio on the game stage; the score bar appears */
   { t0: SCN.pick.t0, kind: "WIDE", subj: ["basil", "momo", "pip"], scene: "pick", label: "WIDE: the game stage, the trio (the score bar appears)",
     render: (t) => bg("stage") + stageQ(t, "THE BIG QUESTION") + stageCast("pip", 560, 1040, 390, t, { poses: [[0, "thinking"]], look: 3 }) + stageCast("momo", 960, 1040, 400, t, { poses: [[0, "thinking"]] }) + stageCast("basil", 1360, 1040, 400, t, { flip: true, poses: [[0, "thinking"]], look: -3 }) + HUD(t) },
-  /* 7 INSERT: the tembusu cut away and a body outline, each with its tubes lit (TRANSPORT pops) */
-  { t0: gapCut("l101", "l102"), kind: "INS", subj: ["two-systems"], scene: "pick", label: "INSERT: side by side: the tembusu (cut away: water-carrying and food-carrying tubes lit) and a body outline (blood vessels lit): PLANTS, HUMANS (TRANSPORT pops)", render: (t) => shotTwoSys(t) + HUD(t) },
+  /* v2 SOCRATIC (20 Dec 2026): TRANSPORT worked out by the buddies (l102-l102h): the tall tree (does anything travel inside?), Basil's guess,
+     the top leaves (how do they get water?), Momo (water travels up), the body (and inside you?), Pip (food and water reach every part),
+     Basil (both move things around) as a host beside the two systems, then Heart names TRANSPORT */
+  { t0: gapCut("l101", "l102"), kind: "INS", subj: ["tembusu"], scene: "pick", label: "INSERT: Pip's tall tembusu on a sky ground: TRAVEL INSIDE?", render: (t) => shotTreeQ(t, 0) + HUD(t) },
+  { t0: gapCut("l102", "l102b"), kind: "CU", subj: ["basil", "tree"], scene: "pick", label: "CLOSE-UP: Basil (the tembusu in a round panel): No. Trees just stand there. Obviously.",
+    render: (t) => cuWith(t, "basil", "l102b", { g0: "#5A2A4A", g1: "#7A4A6A", seed: 91, pic: treePic({}), pre: "thinking", post: "arms_crossed",
+      over: (t, px, py, r) => chipS(t, MK("lstand") - .1, px, py + r + 50, "JUST STANDS THERE?", 40, "#fff", "#8E86A8") }) + HUD(t) },
+  { t0: gapCut("l102b", "l102c"), kind: "INS", subj: ["tembusu-top"], scene: "pick", label: "INSERT: the tembusu: its top leaves ringed in red, far above the ground: TOP LEAVES, WATER? HOW?", render: (t) => shotTreeQ(t, 1) + HUD(t) },
+  { t0: gapCut("l102c", "l102d"), kind: "CU", subj: ["momo", "tree-water"], scene: "pick", label: "CLOSE-UP: Momo (the tembusu cut away in a round panel, blue water drops rising up the trunk): Ooh! Water must travel up inside the tree!",
+    render: (t) => cuWith(t, "momo", "l102d", { g0: "#0F4A5A", g1: "#1E6A7A", seed: 93, pic: treePic({ see: 1, water: 1, foodA: 0 }), pre: "surprised", post: "cheer",
+      over: (t, px, py, r) => chipS(t, MK("lup") - .1, px, py + r + 50, "WATER TRAVELS UP!", 44, "#fff", WAT515.dk) }) + HUD(t) },
+  { t0: gapCut("l102d", "l102e"), kind: "INS", subj: ["body-you"], scene: "pick", label: "INSERT: a body outline, faint: AND INSIDE YOU?", render: (t) => shotBodyQ(t) + HUD(t) },
+  { t0: gapCut("l102e", "l102f"), kind: "CU", subj: ["pip", "body-flow"], scene: "pick", label: "CLOSE-UP: Pip (the body outline in a round panel, its blood vessels lighting up): Um... food and water reach every part of me.",
+    render: (t) => cuWith(t, "pip", "l102f", { g0: "#2A3A6A", g1: "#3E4E8E", seed: 95, pic: (t, px, py, r) => bodyPic({ dim: .35, lit: { heart: 1, vessels: clamp((t - MK("lfood") + .3) / .8) }, flow: clamp((t - MK("lfood") + .3) / .8) })(t, px, py, r), pre: "thinking", post: "cheer",
+      over: (t, px, py, r) => chipS(t, MK("lfood") - .1, px, py - r - 50, "FOOD AND WATER", 42, "#fff", "#2F5F88") + chipS(t, LB("l102f") - .5, px, py + r + 50, "TO EVERY PART", 44) }) + HUD(t) },
+  { t0: gapCut("l102f", "l102g"), kind: "CU", subj: ["basil", "two-systems"], scene: "pick", label: "CLOSE-UP: Basil (the tembusu and a body outline side by side in a round panel, both flowing): Hmm. So plants and humans both move things around. Noted.",
+    render: (t) => cuWith(t, "basil", "l102g", { side: "R", g0: "#2A4A3A", g1: "#3E6A50", seed: 117, pic: bothPic(), pre: "thinking", post: "arms_crossed", cx: 1290,
+      over: (t, px, py, r) => chipS(t, LB("l102g") - .6, px, py + r + 50, "BOTH MOVE THINGS AROUND", 38, "#fff", "#2F5F88") }) + HUD(t) },
+  /* 7 INSERT: the tembusu cut away and a body outline, each with its tubes lit (TRANSPORT pops as Heart names it) */
+  { t0: gapCut("l102g", "l102h"), kind: "INS", subj: ["two-systems"], scene: "pick", label: "INSERT: side by side: the tembusu (cut away: water-carrying and food-carrying tubes lit) and a body outline (blood vessels lit): PLANTS, HUMANS (TRANSPORT pops)", render: (t) => shotTwoSys(t) + HUD(t) },
   /* 8 INSERT: the two with a PUMP? chip on each (the question on screen) */
-  { t0: kwCut("l102", "l103", "kwtransport"), kind: "INS", subj: ["pump-q"], scene: "pick", label: "INSERT: the tembusu and the body outline, a PUMP? chip on each (the question on screen)", render: (t) => shotPumpQ(t) + stageQ(t, QTXT) + HUD(t) },
+  { t0: kwCut("l102h", "l103", "kwtransport"), kind: "INS", subj: ["pump-q"], scene: "pick", label: "INSERT: the tembusu and the body outline, a PUMP? chip on each (the question on screen)", render: (t) => shotPumpQ(t) + stageQ(t, QTXT) + HUD(t) },
   /* 9 INSERT: the three cards, each lighting as it is read */
   { t0: gapCut("l103", "l104"), kind: "INS", subj: ["cards"], scene: "pick", label: "INSERT: the three cards (1 BOTH, 2 NEITHER, 3 ONLY THE HUMAN: a tree and a person, each with a PUMP or NO PUMP tag), each lighting as it is read",
     render: (t) => plainBackdrop({ c0: "#FFF4E6", c1: "#F2D3B0" }) + [1, 2, 3].map((n) => { const ti = [MK("c1") - .1, MK("c2") - .1, MK("c3") - .1][n - 1], x = [480, 960, 1440][n - 1]; return t < ti ? OP(.4, TF(x, 560, .86, x2fixCard(t, n))) : OP(Math.min(1, .4 + .6 * clamp((t - ti) / .15)), TF(x, 560 - 18 * pulse(t, ti, .02, .25), .86, x2fixCard(t, n, { glow: .8 * pulse(t, ti, .02, .5) }))); }).join("")
