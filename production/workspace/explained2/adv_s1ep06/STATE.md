@@ -555,3 +555,6 @@ Outputs (session scratchpad `adv_ep06/`): `adventure_s1ep06_2d_full.mp4` (177.4 
 | 147 | 10:38.6 | 10:56.6 | CU | close | CLOSE-UP (no line): bzzt: GLITCH's cracked screen flickers; for eight frames, a lightning bolt; nobody sees |
 | 148 | 10:41.6 | 10:59.6 | WIDE | sub | WIDE (no line): like and subscribe: Pip boops LIKE, Momo rings the bell, Basil pushes SUBSCRIBE (the shared end beat; no spoken line) |
 | 149 | 10:49.2 | 11:07.2 | CARD | endc | CARD (no line): the end card, with the small print: Ask before touching flood debris or drains. Roofs are for trained adults. Never handle insecticide. Never release fish. |
+
+## v8 (2026-12-19)
+Shot a312 ("Grab my tail"): Pip moved 200 px closer to Basil, the tail now drawn in front of Pip, and grey paws (gripPaws) grip it. Only chunk 22500 (375-380 s) was re-rendered and spliced into body_v7, giving body_v8 (656.25 s, 39375 frames). final_v8 = intro_v5 + flood + body_v8, 681.276 s, 0 decode errors. srt and chapters are the same as v7.
