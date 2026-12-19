@@ -1,0 +1,7 @@
+p5ep03_ex.mp4 310.683333 s
+    I:         -16.1 LUFS
+decode check:
+decode errors: 0
+    Peak:       -2.6 dBFS
+1920,1080,60/1,18641
+FINISHED

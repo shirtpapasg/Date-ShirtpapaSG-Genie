@@ -1,0 +1,1070 @@
+{
+ "episode": "SAU EP21",
+ "title": "Monsoon Surge! Why does Singapore get so much rain (and floods) in December?",
+ "tag": "🌏 TheOneApp, Explored · EP 21 · Monsoon surge",
+ "intro": {
+  "goals": [
+   [
+    "💧",
+    "Ride a monsoon surge",
+    "ride"
+   ],
+   [
+    "🌏",
+    "Rainy places: India and the USA",
+    "india"
+   ]
+  ]
+ },
+ "next": [
+  "NEXT TIME",
+  "Is a shooting star",
+  "really a star? 🌠"
+ ],
+ "endChip": "🌏 TheOneApp, Explored · a new episode every week",
+ "close": {
+  "rows": [
+   [
+    "💨",
+    "Northeast winds and monsoon surges",
+    "northeast",
+    0,
+    "#3a86ff"
+   ],
+   [
+    "🌧",
+    "Water vapour rises, cools, condenses: heavy rain",
+    "heavy",
+    0,
+    "#0077b6"
+   ],
+   [
+    "🛡",
+    "Drains carry it away; we stay away",
+    "drains",
+    0,
+    "#2d6a4f"
+   ]
+  ]
+ },
+ "kws": [
+  [
+   "j1f",
+   "evaporate",
+   "EVAPORATION",
+   "#e85d04"
+  ],
+  [
+   "j3e",
+   "surge",
+   "MONSOON SURGE",
+   "#3a86ff"
+  ],
+  [
+   "j5e",
+   "condensation",
+   "CONDENSATION",
+   "#0077b6"
+  ],
+  [
+   "m6",
+   "monsoon",
+   "MONSOON",
+   "#7b2cbf"
+  ],
+  [
+   "f4",
+   "flash",
+   "FLASH FLOOD",
+   "#d62828"
+  ],
+  [
+   "tb",
+   "cycle",
+   "WATER CYCLE",
+   "#2d6a4f"
+  ]
+ ],
+ "beds": [
+  [
+   "pad_wonder",
+   "m3",
+   "sci3",
+   -17
+  ],
+  [
+   "pad_wonder",
+   "turn",
+   "us2",
+   -16
+  ],
+  [
+   "pad_wonder",
+   "tb",
+   "close",
+   -15
+  ]
+ ],
+ "segments": [
+  {
+   "id": "c0",
+   "scene": "coldOpen",
+   "silent": 4.0,
+   "sfx": [
+    [
+     "rain@-6",
+     0.0
+    ],
+    [
+     "rain@-6",
+     4.4
+    ],
+    [
+     "wind@-4",
+     0.3
+    ],
+    [
+     "ep06_gurgle@-12",
+     1.2
+    ],
+    [
+     "ep03_slide@-8",
+     2.2
+    ],
+    [
+     "whoosh@-6",
+     2.9
+    ]
+   ]
+  },
+  {
+   "id": "hook",
+   "scene": "coldOpen",
+   "text": "December in Singapore: it rains and rains, the wind blows, and some days even feel cool! Sometimes a road floods for a while. So why does Singapore get so much rain in December?",
+   "sfx": [
+    [
+     "rain@-14",
+     0.0
+    ],
+    [
+     "rain@-14",
+     4.4
+    ],
+    [
+     "rain@-14",
+     8.8
+    ],
+    [
+     "wind@-10",
+     "wind"
+    ],
+    [
+     "pop",
+     "cool"
+    ],
+    [
+     "ep08_lap@-8",
+     "floods"
+    ],
+    [
+     "ding",
+     "why"
+    ]
+   ]
+  },
+  {
+   "id": "last",
+   "scene": "answer",
+   "text": "Last time, I asked: would you keep following Sure-O-Matic? There's no one right answer! But whatever you chose, you can check: who made it, where's the evidence, and does a fair test agree?",
+   "sfx": [
+    [
+     "chime",
+     0.1
+    ],
+    [
+     "pop",
+     "following"
+    ],
+    [
+     "sparkle",
+     "answer"
+    ],
+    [
+     "ep09_tick",
+     "who"
+    ],
+    [
+     "ep09_tick",
+     "where's"
+    ],
+    [
+     "ep09_tick",
+     "fair"
+    ]
+   ]
+  },
+  {
+   "id": "welcome",
+   "scene": "welcome",
+   "text": "Welcome to TheOneApp, Explored! Today, you'll ride a monsoon surge as a drop of water, then visit rainy places in India and the USA. Let's go!"
+  },
+  {
+   "id": "ready",
+   "scene": "countdown",
+   "excited": true,
+   "text": "Are you ready? Three! Two! One! Go!"
+  },
+  {
+   "id": "j0",
+   "scene": "povDive",
+   "silent": 3.0,
+   "sfx": [
+    [
+     "sea_wash@-8",
+     0.0
+    ],
+    [
+     "wind@-10",
+     0.0
+    ],
+    [
+     "whoosh",
+     0.7
+    ],
+    [
+     "space_warp@-4",
+     1.3
+    ],
+    [
+     "sparkle",
+     2.0
+    ],
+    [
+     "splash",
+     2.55
+    ]
+   ]
+  },
+  {
+   "id": "j1a",
+   "scene": "mwSea",
+   "soft": true,
+   "text": "Look around. We're tiny drops in the South China Sea. Feel that wind? What do you think it will do to us?"
+  },
+  {
+   "id": "j1b",
+   "scene": "mwSea",
+   "who": "basil",
+   "text": "Easy! It'll blow us into a giant wave!"
+  },
+  {
+   "id": "j1c",
+   "scene": "mwSea",
+   "who": "momo",
+   "text": "Hmm. On a windy day, Mum's laundry dries really fast. So maybe the wind takes water away?"
+  },
+  {
+   "id": "j1d",
+   "scene": "mwSea",
+   "who": "pip",
+   "text": "Look! The drops at the top are disappearing into the air. And so are we!"
+  },
+  {
+   "id": "j1e",
+   "scene": "mwSea",
+   "soft": true,
+   "text": "So what is the water turning into?"
+  },
+  {
+   "id": "j1f",
+   "scene": "mwSea",
+   "who": "momo",
+   "text": "A gas! Water vapour! The wind is making us evaporate faster!"
+  },
+  {
+   "id": "j2",
+   "scene": "mwSurge",
+   "silent": 2.2
+  },
+  {
+   "id": "j3a",
+   "scene": "mwSurge",
+   "who": "pip",
+   "text": "This wind is so strong, and it's been pushing us for ages!"
+  },
+  {
+   "id": "j3b",
+   "scene": "mwSurge",
+   "soft": true,
+   "text": "Where is it coming from? Look at the map."
+  },
+  {
+   "id": "j3c",
+   "scene": "mwSurge",
+   "who": "basil",
+   "text": "From up there! The cold land, central China!"
+  },
+  {
+   "id": "j3d",
+   "scene": "mwSurge",
+   "who": "pip",
+   "text": "And it's not just a breeze. It's lasted two days already!"
+  },
+  {
+   "id": "j3e",
+   "scene": "mwSurge",
+   "soft": true,
+   "text": "A big push of wind from the northeast that lasts for days. Scientists call it a monsoon surge."
+  },
+  {
+   "id": "j4",
+   "scene": "mwRise",
+   "silent": 2.4
+  },
+  {
+   "id": "j5a",
+   "scene": "mwRise",
+   "who": "basil",
+   "text": "Hey, we're going up! And, brrr, it's getting cold!"
+  },
+  {
+   "id": "j5b",
+   "scene": "mwRise",
+   "soft": true,
+   "text": "What happens to water vapour when it loses heat? Think of a cold can of drink on a hot day."
+  },
+  {
+   "id": "j5c",
+   "scene": "mwRise",
+   "who": "momo",
+   "text": "Little drops of water appear on the can!"
+  },
+  {
+   "id": "j5d",
+   "scene": "mwRise",
+   "who": "pip",
+   "text": "So up here, we're losing heat too... We're turning back into tiny drops! I can see my reflection again!"
+  },
+  {
+   "id": "j5e",
+   "scene": "mwRise",
+   "who": "momo",
+   "text": "Condensation! And thousands of drops together make a cloud!"
+  },
+  {
+   "id": "j6",
+   "scene": "mwFall",
+   "silent": 2.6
+  },
+  {
+   "id": "j7a",
+   "scene": "mwFall",
+   "who": "basil",
+   "text": "We keep bumping into drops and sticking. I'm getting heavier!"
+  },
+  {
+   "id": "j7b",
+   "scene": "mwFall",
+   "soft": true,
+   "text": "What happens when you're too heavy to float?"
+  },
+  {
+   "id": "j7c",
+   "scene": "mwFall",
+   "who": "pip",
+   "text": "We fall! It's raining, and we're the rain!",
+   "hold": 1.2
+  },
+  {
+   "id": "j8",
+   "scene": "mwDrain",
+   "silent": 3.4
+  },
+  {
+   "id": "j9a",
+   "scene": "mwDrain",
+   "who": "momo",
+   "text": "Splash! We're in a drain. Where is all this water going?"
+  },
+  {
+   "id": "j9b",
+   "scene": "mwDrain",
+   "soft": true,
+   "text": "Read the signs as we go."
+  },
+  {
+   "id": "j9c",
+   "scene": "mwDrain",
+   "who": "basil",
+   "text": "Pelton Canal... Kallang River... it keeps getting wider!"
+  },
+  {
+   "id": "j9d",
+   "scene": "mwDrain",
+   "who": "pip",
+   "text": "All the water flows the same way, downhill, to Marina Reservoir!",
+   "hold": 0.8
+  },
+  {
+   "id": "j10",
+   "scene": "mwBarrage",
+   "silent": 2.2
+  },
+  {
+   "id": "j11a",
+   "scene": "mwBarrage",
+   "who": "basil",
+   "text": "Uh-oh, a wall! And the sea on the other side is higher than us!"
+  },
+  {
+   "id": "j11b",
+   "scene": "mwBarrage",
+   "soft": true,
+   "text": "The reservoir keeps filling with rain. If the sea is high, how can the extra water get out?"
+  },
+  {
+   "id": "j11c",
+   "scene": "mwBarrage",
+   "who": "pip",
+   "text": "Water can't flow uphill by itself, so something must push it out. Giant pumps!"
+  },
+  {
+   "id": "j11d",
+   "scene": "mwBarrage",
+   "who": "momo",
+   "text": "And when the sea is low, they just open the gates and let it flow out!"
+  },
+  {
+   "id": "j11e",
+   "scene": "mwBarrage",
+   "soft": true,
+   "text": "That's how Marina Barrage works. And us?"
+  },
+  {
+   "id": "j11f",
+   "scene": "mwBarrage",
+   "who": "momo",
+   "text": "We stay in the reservoir. One day, we'll be someone's drinking water!",
+   "hold": 1.0
+  },
+  {
+   "id": "j12",
+   "scene": "povPop",
+   "silent": 1.6,
+   "sfx": [
+    [
+     "space_warp@-6",
+     0.0
+    ],
+    [
+     "pop",
+     0.6
+    ],
+    [
+     "rain@-12",
+     0.7
+    ]
+   ]
+  },
+  {
+   "id": "m1",
+   "scene": "voidDeck",
+   "who": "basil",
+   "text": "Monsoon is just a fancy word for lots of rain!",
+   "sfx": [
+    [
+     "rain@-16",
+     0.0
+    ],
+    [
+     "jiggle@-6",
+     0.2
+    ],
+    [
+     "pop",
+     "rain"
+    ]
+   ]
+  },
+  {
+   "id": "m2",
+   "scene": "voidDeck",
+   "who": "pip",
+   "text": "Then why is February, still monsoon season, dry and windy?",
+   "sfx": [
+    [
+     "rain@-18",
+     0.0
+    ],
+    [
+     "ep03_slide@-6",
+     0.3
+    ],
+    [
+     "wind@-12",
+     "windy"
+    ]
+   ]
+  },
+  {
+   "id": "m3",
+   "scene": "monsoonMap",
+   "text": "Good point. So what stays the same in December and February?",
+   "sfx": [
+    [
+     "whoosh",
+     "december"
+    ],
+    [
+     "whoosh",
+     "february"
+    ]
+   ]
+  },
+  {
+   "id": "m4",
+   "scene": "monsoonMap",
+   "who": "momo",
+   "text": "The wind! It blows from the northeast both times.",
+   "sfx": [
+    [
+     "sparkle",
+     "wind"
+    ],
+    [
+     "wind@-12",
+     "blows"
+    ],
+    [
+     "ding",
+     "both"
+    ]
+   ]
+  },
+  {
+   "id": "m5",
+   "scene": "monsoonMap",
+   "text": "Now watch June.",
+   "sfx": [
+    [
+     "whoosh",
+     "june"
+    ]
+   ]
+  },
+  {
+   "id": "m6",
+   "scene": "monsoonMap",
+   "who": "pip",
+   "text": "It turned around! Now it comes from the southwest. So a monsoon is a wind that changes direction with the seasons!",
+   "sfx": [
+    [
+     "ep03_slide@-6",
+     "turned"
+    ],
+    [
+     "wind@-12",
+     "southwest"
+    ],
+    [
+     "sparkle",
+     "monsoon"
+    ],
+    [
+     "chime@-6",
+     "seasons"
+    ]
+   ]
+  },
+  {
+   "id": "m7",
+   "scene": "monsoonMap",
+   "who": "basil",
+   "text": "But why does it come from the cold land in December?",
+   "sfx": [
+    [
+     "pop",
+     "cold"
+    ]
+   ]
+  },
+  {
+   "id": "m8",
+   "scene": "monsoonMap",
+   "text": "Here's a clue. At night, which gets cold faster: the sand on the beach, or the sea?",
+   "sfx": [
+    [
+     "sparkle",
+     "clue"
+    ],
+    [
+     "ep08_lap@-12",
+     "sea"
+    ],
+    [
+     "pop",
+     "sand"
+    ]
+   ]
+  },
+  {
+   "id": "m9",
+   "scene": "monsoonMap",
+   "who": "momo",
+   "text": "The sand! So in December the land up north gets really cold, and the cold, heavy air spreads out towards us!",
+   "sfx": [
+    [
+     "ding",
+     "sand"
+    ],
+    [
+     "ep09_tick",
+     "cold"
+    ],
+    [
+     "wind@-8",
+     "spreads"
+    ],
+    [
+     "whoosh",
+     "towards"
+    ]
+   ]
+  },
+  {
+   "id": "sci3",
+   "scene": "monsoonMap",
+   "text": "In December twenty twenty-six, Singapore's weather service said several surges may come: strong winds, cool days and lots of rain.",
+   "sfx": [
+    [
+     "ding",
+     "twenty"
+    ],
+    [
+     "pop",
+     "several"
+    ],
+    [
+     "wind@-10",
+     "strong"
+    ],
+    [
+     "ep09_tick",
+     "cool"
+    ],
+    [
+     "rain@-12",
+     "rain"
+    ]
+   ]
+  },
+  {
+   "id": "f1",
+   "scene": "sinkTest",
+   "text": "What happens if the tap runs faster than the plughole can drain?",
+   "sfx": [
+    [
+     "ep07_flow@-10",
+     "tap"
+    ],
+    [
+     "drip",
+     "plughole"
+    ]
+   ]
+  },
+  {
+   "id": "f2",
+   "scene": "sinkTest",
+   "who": "basil",
+   "text": "The sink overflows! Splash!",
+   "sfx": [
+    [
+     "ep08_lap@-6",
+     "overflows"
+    ],
+    [
+     "splash",
+     "splash"
+    ]
+   ]
+  },
+  {
+   "id": "f3",
+   "scene": "sinkTest",
+   "who": "pip",
+   "text": "So if rain falls faster than the drains can carry it away...",
+   "sfx": [
+    [
+     "rain@-14",
+     0.0
+    ],
+    [
+     "ep07_flow@-10",
+     "drains"
+    ]
+   ]
+  },
+  {
+   "id": "f4",
+   "scene": "sinkTest",
+   "who": "momo",
+   "text": "The water spills onto the road. A flash flood!",
+   "hold": 1.4,
+   "sfx": [
+    [
+     "ep08_lap@-6",
+     "spills"
+    ],
+    [
+     "thud@-10",
+     "flash"
+    ],
+    [
+     "ep09_tick",
+     2.6
+    ],
+    [
+     "chime@-8",
+     3.4
+    ]
+   ]
+  },
+  {
+   "id": "rec1",
+   "scene": "record",
+   "text": "In January twenty twenty-five, a surge brought Singapore's wettest January day on record: about two hundred and forty-two millimetres of rain at Pulau Tekong. That's up to twenty-four centimetres on your ruler!",
+   "sfx": [
+    [
+     "rain@-16",
+     0.0
+    ],
+    [
+     "rain@-16",
+     4.4
+    ],
+    [
+     "rain@-16",
+     8.8
+    ],
+    [
+     "whoosh",
+     "january"
+    ],
+    [
+     "ping",
+     "pulau"
+    ],
+    [
+     "bubble",
+     "millimetres"
+    ],
+    [
+     "riser@-12",
+     "that's"
+    ],
+    [
+     "tada@-4",
+     "ruler"
+    ]
+   ]
+  },
+  {
+   "id": "basil2",
+   "scene": "record",
+   "who": "basil",
+   "text": "Whoa! Let's go and look at the canal!",
+   "sfx": [
+    [
+     "jiggle@-6",
+     0.1
+    ]
+   ]
+  },
+  {
+   "id": "pip2",
+   "scene": "record",
+   "who": "pip",
+   "text": "No way! When it pours, I stay away from drains, canals and flooded roads.",
+   "sfx": [
+    [
+     "ep03_stamp@-6",
+     0.15
+    ],
+    [
+     "pop",
+     "drains"
+    ],
+    [
+     "pop",
+     "canals"
+    ],
+    [
+     "pop",
+     "flooded"
+    ]
+   ]
+  },
+  {
+   "id": "safe1",
+   "scene": "record",
+   "text": "Right, Pip! In heavy rain, drains and canals can fill up very fast. Never walk through flood water, and ask a grown-up to check PUB's flood alerts.",
+   "sfx": [
+    [
+     "ding",
+     "right"
+    ],
+    [
+     "ep07_flow@-12",
+     "fill"
+    ],
+    [
+     "ep03_stamp@-6",
+     "never"
+    ],
+    [
+     "click",
+     "check"
+    ],
+    [
+     "ping",
+     "alerts"
+    ]
+   ]
+  },
+  {
+   "id": "turn",
+   "scene": "reservoir",
+   "text": "And here's the twist: that same rain fills our reservoirs!",
+   "hold": 0.5,
+   "sfx": [
+    [
+     "reveal@-6",
+     "twist"
+    ],
+    [
+     "ep08_lap@-10",
+     "fills"
+    ],
+    [
+     "sparkle",
+     "reservoirs"
+    ]
+   ]
+  },
+  {
+   "id": "in1",
+   "scene": "worldIN",
+   "text": "India gets about three-quarters of its rain from June to September. But Tamil Nadu, where Chennai is, gets almost half its rain from October to December, when the winds blow from the northeast. In twenty twenty-six, that rain began on the fifteenth of October.",
+   "sfx": [
+    [
+     "whoosh",
+     "india"
+    ],
+    [
+     "pop",
+     "three-quarters"
+    ],
+    [
+     "ping",
+     "chennai"
+    ],
+    [
+     "pop",
+     "half"
+    ],
+    [
+     "wind@-12",
+     "winds"
+    ],
+    [
+     "ding",
+     "fifteenth"
+    ]
+   ]
+  },
+  {
+   "id": "us1",
+   "scene": "worldUS",
+   "text": "In the USA, many of California's big winter rains come from atmospheric rivers: long rivers of water vapour in the sky. At the mountains, the air rises, cools, and pours down as rain or snow.",
+   "sfx": [
+    [
+     "whoosh",
+     "usa"
+    ],
+    [
+     "ping",
+     "california's"
+    ],
+    [
+     "rush@-12",
+     "atmospheric"
+    ],
+    [
+     "whoosh",
+     "mountains"
+    ],
+    [
+     "ep09_tick",
+     "cools"
+    ],
+    [
+     "rain@-14",
+     "pours"
+    ],
+    [
+     "sparkle",
+     "snow"
+    ]
+   ]
+  },
+  {
+   "id": "us2",
+   "scene": "worldUS",
+   "text": "The USA's own monsoon comes in summer, in Arizona!",
+   "sfx": [
+    [
+     "whoosh",
+     "summer"
+    ],
+    [
+     "ping",
+     "arizona"
+    ]
+   ]
+  },
+  {
+   "id": "tb",
+   "scene": "recap",
+   "text": "Textbook links! In Primary Five, you learn about the water cycle. Evaporation and condensation are two important processes in it. And when there is wind, water evaporates faster!",
+   "hold": 0.3,
+   "sfx": [
+    [
+     "ding",
+     "five"
+    ],
+    [
+     "pop",
+     "cycle"
+    ],
+    [
+     "pop",
+     "evaporation"
+    ],
+    [
+     "pop",
+     "condensation"
+    ],
+    [
+     "wind@-12",
+     "wind"
+    ],
+    [
+     "sparkle",
+     "faster"
+    ]
+   ]
+  },
+  {
+   "id": "try",
+   "scene": "try",
+   "text": "Try this with a grown-up! Tape a ruler to a clear plastic cup with straight sides: a rain gauge! Put it on open ground, away from drains and ledges. After the rain stops, read the millimetres.",
+   "hold": 0.4,
+   "sfx": [
+    [
+     "pop",
+     "ruler"
+    ],
+    [
+     "ep03_slide@-6",
+     "tape"
+    ],
+    [
+     "ding",
+     "gauge"
+    ],
+    [
+     "click",
+     "open"
+    ],
+    [
+     "rain@-12",
+     "after"
+    ],
+    [
+     "ep09_tick",
+     "read"
+    ],
+    [
+     "chime@-6",
+     "millimetres"
+    ]
+   ]
+  },
+  {
+   "id": "think",
+   "scene": "think",
+   "text": "Think about it! Is a shooting star really a star? Answer next time!",
+   "hold": 0.6,
+   "sfx": [
+    [
+     "chime",
+     0.2
+    ],
+    [
+     "whoosh",
+     "shooting"
+    ],
+    [
+     "sparkle",
+     "star#2"
+    ],
+    [
+     "ding",
+     "answer"
+    ]
+   ]
+  },
+  {
+   "id": "close",
+   "scene": "close",
+   "text": "So remember. Northeast winds and monsoon surges bring Singapore its heavy December rain. Drains and canals carry it away, and we stay safely away from them!",
+   "hold": 0.4,
+   "sfx": [
+    [
+     "ding",
+     "remember"
+    ],
+    [
+     "pop",
+     "northeast"
+    ],
+    [
+     "pop",
+     "heavy"
+    ],
+    [
+     "pop",
+     "drains"
+    ],
+    [
+     "sparkle",
+     "safely"
+    ]
+   ]
+  },
+  {
+   "id": "nyk",
+   "scene": "nyk",
+   "excited": true,
+   "text": "Now you know!",
+   "hold": 1.4
+  },
+  {
+   "id": "sub",
+   "scene": "subx",
+   "text": "Grown-ups, if you liked this, click like and subscribe for more science from your world!"
+  }
+ ],
+ "outro": 4.2
+}

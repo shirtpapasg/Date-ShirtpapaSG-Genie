@@ -1,0 +1,225 @@
+{
+ "episode": "SAU EP23 short1",
+ "title": "Why don't fish freeze under a frozen lake?",
+ "tag": "🌏 TheOneApp, Explored",
+ "outro": 1.6,
+ "kws": [
+  [
+   "j7p",
+   "freeze",
+   "FREEZE",
+   "#0077b6"
+  ],
+  [
+   "j8",
+   "float",
+   "FLOAT",
+   "#06d6a0"
+  ]
+ ],
+ "gaps": [
+  0.45,
+  0.6
+ ],
+ "segments": [
+  {
+   "id": "q1",
+   "scene": "qcard",
+   "text": "Why don't fish freeze under a frozen lake?",
+   "new": true
+  },
+  {
+   "id": "j0",
+   "scene": "povDive",
+   "silent": 2.0,
+   "sfx": [
+    [
+     "wind@-12",
+     0.0
+    ],
+    [
+     "whoosh",
+     0.45
+    ],
+    [
+     "splash@-4",
+     0.8
+    ],
+    [
+     "sparkle",
+     1.1
+    ],
+    [
+     "underwater@-8",
+     1.3
+    ]
+   ]
+  },
+  {
+   "id": "j7",
+   "scene": "povFreeze",
+   "soft": true,
+   "text": "Watch the thermometer. What happens to us at zero degrees?",
+   "sfx": [
+    [
+     "crackle@-10",
+     "zero"
+    ]
+   ]
+  },
+  {
+   "id": "j7p",
+   "scene": "povFreeze",
+   "who": "pip",
+   "text": "We freeze into ice, a solid!",
+   "sfx": [
+    [
+     "crackle@-6",
+     "freeze"
+    ],
+    [
+     "ep09_plink",
+     "solid"
+    ],
+    [
+     "sparkle",
+     "solid+0.4"
+    ]
+   ]
+  },
+  {
+   "id": "j7q",
+   "scene": "povFreeze",
+   "soft": true,
+   "text": "So do we sink, or float?"
+  },
+  {
+   "id": "j8",
+   "scene": "lakeLid",
+   "who": "basil",
+   "text": "We float! The ice makes a lid on the lake.",
+   "sfx": [
+    [
+     "ep06_plop@-6",
+     "float"
+    ],
+    [
+     "crackle@-10",
+     "lid"
+    ]
+   ]
+  },
+  {
+   "id": "j8b",
+   "scene": "lakeLid",
+   "soft": true,
+   "text": "And what does a lid do for the water below?"
+  },
+  {
+   "id": "j8c",
+   "scene": "lakeLid",
+   "who": "pip",
+   "text": "It's like a blanket! It slows the heat getting out, so the water stays liquid.",
+   "sfx": [
+    [
+     "wind@-12",
+     "blanket"
+    ]
+   ]
+  },
+  {
+   "id": "momo2",
+   "scene": "underIce",
+   "who": "momo",
+   "text": "Look, fish! Are they frozen?",
+   "sfx": [
+    [
+     "underwater@-10",
+     0.0
+    ],
+    [
+     "bubble@-6",
+     0.4
+    ]
+   ]
+  },
+  {
+   "id": "j9",
+   "scene": "underIce",
+   "who": "basil",
+   "text": "No! They're swimming, in liquid water!",
+   "sfx": [
+    [
+     "underwater@-12",
+     0.0
+    ],
+    [
+     "bubble@-8",
+     "liquid"
+    ]
+   ]
+  },
+  {
+   "id": "j9b",
+   "scene": "underIce",
+   "soft": true,
+   "text": "Watch them. How are they moving?",
+   "sfx": [
+    [
+     "underwater@-12",
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "j10",
+   "scene": "underIce",
+   "who": "momo",
+   "text": "Very slowly! Fish are cold-blooded: in cold water they slow down, move less and need less food.",
+   "sfx": [
+    [
+     "underwater@-12",
+     0.0
+    ],
+    [
+     "bubble@-10",
+     "slow"
+    ]
+   ]
+  },
+  {
+   "id": "j10b",
+   "scene": "underIce",
+   "who": "pip",
+   "text": "They're resting, not asleep!",
+   "sfx": [
+    [
+     "bubble@-12",
+     "resting"
+    ],
+    [
+     "chime@-8",
+     "asleep"
+    ]
+   ]
+  },
+  {
+   "id": "watch",
+   "scene": "watchS",
+   "text": "Watch the full episode on TheOneApp, Explored.",
+   "hold": 0.2
+  },
+  {
+   "id": "nyk",
+   "scene": "nyk",
+   "excited": true,
+   "text": "Now you know!",
+   "hold": 0.6
+  },
+  {
+   "id": "sub",
+   "scene": "subx",
+   "text": "Grown-ups, click like and subscribe!"
+  }
+ ]
+}

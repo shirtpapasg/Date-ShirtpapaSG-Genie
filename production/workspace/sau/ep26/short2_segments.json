@@ -1,0 +1,149 @@
+{
+ "episode": "SAU EP27 short2",
+ "title": "Why let out MORE mosquitoes?",
+ "tag": "🌏 TheOneApp, Explored",
+ "outro": 1.6,
+ "kws": [
+  [
+   "sg3",
+   "wolbachia",
+   "WOLBACHIA",
+   "#7b2cbf"
+  ]
+ ],
+ "gaps": [
+  0.45,
+  0.6
+ ],
+ "segments": [
+  {
+   "id": "q2",
+   "scene": "qcard",
+   "text": "Why would Singapore let out more mosquitoes?",
+   "new": true
+  },
+  {
+   "id": "basil2",
+   "scene": "wolbachia",
+   "who": "basil",
+   "text": "More mosquitoes?! They'll bite everyone!",
+   "sfx": [
+    [
+     "jiggle@-6",
+     0.2
+    ]
+   ]
+  },
+  {
+   "id": "sgQ",
+   "scene": "wolbachia",
+   "text": "Pip, read the box. Are these males, or females?",
+   "sfx": [
+    [
+     "ping",
+     "box"
+    ],
+    [
+     "ep09_swarm@-12",
+     "these"
+    ]
+   ]
+  },
+  {
+   "id": "sg3",
+   "scene": "wolbachia",
+   "who": "pip",
+   "text": "Males! Project Wolbachia males, carrying a natural bacterium called Wolbachia. And males don't bite!",
+   "sfx": [
+    [
+     "ep09_swarm@-8",
+     "project"
+    ],
+    [
+     "sparkle",
+     "bacterium"
+    ],
+    [
+     "pop",
+     "don't"
+    ]
+   ]
+  },
+  {
+   "id": "sgM",
+   "scene": "wolbachia",
+   "text": "When these males meet wild females, what happens to the eggs? Momo, watch!",
+   "sfx": [
+    [
+     "ping",
+     "eggs"
+    ]
+   ]
+  },
+  {
+   "id": "momoW",
+   "scene": "wolbachia",
+   "who": "momo",
+   "text": "The eggs don't hatch! So fewer and fewer mosquitoes grow up!",
+   "sfx": [
+    [
+     "ep09_tick",
+     "hatch"
+    ],
+    [
+     "pop",
+     "fewer#2"
+    ]
+   ]
+  },
+  {
+   "id": "sgR",
+   "scene": "wolbachia",
+   "text": "Did it work? Basil, read the results!",
+   "sfx": [
+    [
+     "ping",
+     "work"
+    ]
+   ]
+  },
+  {
+   "id": "basilW",
+   "scene": "wolbachia",
+   "who": "basil",
+   "text": "By October twenty twenty-six, it covered more than half of Singapore's homes. In release areas, the risk of dengue fell by more than seventy per cent!",
+   "sfx": [
+    [
+     "ding",
+     "october"
+    ],
+    [
+     "lamp_click",
+     "half"
+    ],
+    [
+     "tada@-6",
+     "seventy"
+    ]
+   ]
+  },
+  {
+   "id": "watch",
+   "scene": "watchS",
+   "text": "Watch the full episode on TheOneApp, Explored.",
+   "hold": 0.2
+  },
+  {
+   "id": "nyk",
+   "scene": "nyk",
+   "excited": true,
+   "text": "Now you know!",
+   "hold": 0.6
+  },
+  {
+   "id": "sub",
+   "scene": "subx",
+   "text": "Grown-ups, click like and subscribe!"
+  }
+ ]
+}

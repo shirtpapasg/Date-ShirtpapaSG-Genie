@@ -1,0 +1,185 @@
+{
+ "episode": "SAU EP19 short2",
+ "title": "Is a waterspout a tornado?",
+ "tag": "🌏 TheOneApp, Explored",
+ "outro": 1.6,
+ "kws": [
+  [
+   "j14",
+   "waterspout",
+   "WATERSPOUT",
+   "#2d6a4f"
+  ],
+  [
+   "f5",
+   "tornado",
+   "TORNADO",
+   "#6c757d"
+  ]
+ ],
+ "gaps": [
+  0.45,
+  0.6
+ ],
+ "segments": [
+  {
+   "id": "q2",
+   "scene": "qcard",
+   "text": "Is a waterspout a tornado?",
+   "new": true
+  },
+  {
+   "id": "j12",
+   "scene": "povSpin",
+   "soft": true,
+   "text": "You're back in the sea. But look up! Under the cloud, the rising air has started to spin.",
+   "pad_to": 8.519,
+   "sfx": [
+    [
+     "splash",
+     0.0
+    ],
+    [
+     "sea_wash",
+     0.0
+    ],
+    [
+     "rain@-6",
+     0.0
+    ],
+    [
+     "wind",
+     "spin"
+    ]
+   ]
+  },
+  {
+   "id": "j13",
+   "scene": "povSpout",
+   "silent": 3.0,
+   "sfx": [
+    [
+     "wind",
+     0.0
+    ],
+    [
+     "rush",
+     0.4
+    ],
+    [
+     "hiss",
+     1.2
+    ],
+    [
+     "sea_wash",
+     1.6
+    ]
+   ]
+  },
+  {
+   "id": "j14",
+   "scene": "povSpout",
+   "soft": true,
+   "text": "A waterspout! Inside the spin, water vapour cools and condenses into tiny droplets, so we can see it.",
+   "sfx": [
+    [
+     "wind",
+     0.0
+    ],
+    [
+     "sparkle",
+     "condenses"
+    ]
+   ],
+   "new_cut": true
+  },
+  {
+   "id": "momo2",
+   "scene": "povSpout",
+   "who": "momo",
+   "text": "Is it sucking up the sea?",
+   "sfx": [
+    [
+     "wind@-4",
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "j15",
+   "scene": "spoutCut",
+   "soft": true,
+   "text": "No! Only the spray at the bottom is sea water, thrown up by the wind. The tall grey funnel is made of tiny droplets, just like a cloud.",
+   "sfx": [
+    [
+     "hiss",
+     "spray"
+    ],
+    [
+     "sea_wash",
+     "thrown"
+    ],
+    [
+     "sparkle",
+     "droplets"
+    ]
+   ],
+   "new_cut": true
+  },
+  {
+   "id": "f5",
+   "scene": "tornado",
+   "text": "A tornado is a spinning column of air from a thunderstorm down to the ground. A waterspout is like a tornado over water.",
+   "sfx": [
+    [
+     "wind",
+     "spinning"
+    ],
+    [
+     "sea_wash",
+     "water"
+    ]
+   ],
+   "new_cut": true
+  },
+  {
+   "id": "f4",
+   "scene": "spoutWorld",
+   "text": "The Florida Keys in the USA may have more waterspouts than anywhere in the world.",
+   "sfx": [
+    [
+     "whoosh",
+     "florida"
+    ],
+    [
+     "ping",
+     "keys"
+    ],
+    [
+     "sea_wash",
+     "waterspouts"
+    ]
+   ],
+   "new_cut": true,
+   "new_word": "waterspouts"
+  },
+  {
+   "id": "watch",
+   "scene": "watchS",
+   "text": "Watch the full episode on TheOneApp, Explored.",
+   "hold": 0.2
+  },
+  {
+   "id": "nyk",
+   "scene": "nyk",
+   "excited": true,
+   "text": "Now you know!",
+   "hold": 0.6
+  },
+  {
+   "id": "sub",
+   "scene": "subx",
+   "text": "Grown-ups, click like and subscribe!"
+  }
+ ]
+}

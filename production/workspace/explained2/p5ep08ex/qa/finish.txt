@@ -1,0 +1,7 @@
+p5ep08_ex.mp4 308.866667 s
+    I:         -16.1 LUFS
+decode check:
+decode errors: 0
+    Peak:       -2.7 dBFS
+1920,1080,60/1,18532
+FINISHED

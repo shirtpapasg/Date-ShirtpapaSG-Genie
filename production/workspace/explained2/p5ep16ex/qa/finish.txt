@@ -1,0 +1,8 @@
+p5ep16_ex.mp4 450.066667 s
+srt: 194 cues; shorter than 0.6 s: 0 []; overlaps: 0; split pairs: 0; longest: 13 words
+    I:         -16.1 LUFS
+decode check:
+decode errors: 0
+    Peak:       -3.4 dBFS
+1920,1080,60/1,27004
+FINISHED

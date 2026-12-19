@@ -1,0 +1,4 @@
+/home/user/render_store/p5ep16ex_fix/p5ep16_ex.mp4: 1800 frames at 4 fps (450.0 s); 175 picture changes; mean hold 2.6 s
+longest hold: 8.75 s (284.75 - 293.50)
+top 8 holds: 8.8 s @ 284.8, 8.0 s @ 191.0, 8.0 s @ 252.8, 8.0 s @ 332.8, 7.8 s @ 0.0, 7.8 s @ 391.0, 7.5 s @ 266.5, 7.2 s @ 39.5
+holds over 10 s: 0

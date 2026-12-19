@@ -1,0 +1,44 @@
+{
+ "key": "explained-p4-ep22-chantfix",
+ "parts": [
+  {
+   "key": "explained-p4-ep22-chantfix",
+   "file": "/dev/shm/p4ep22ex/p4ep22_ex.mp4",
+   "thumb": "/home/user/Date-ShirtpapaSG-Genie/production/workspace/explained2/p4ep22ex/thumb_buddy.jpg",
+   "title": "Expansion and Contraction: Expand, Contract, Melt | How Does Hot Water Open a Stuck Lid? | P4 EP22",
+   "description": "Basil puts a stuck kaya jar lid in ice water: heat makes things shrink, so cold makes them bigger! How can hot water open a stuck lid? Zoom in with Heart, Pip, Momo and Basil: objects expand when they gain heat and contract when they lose heat. See the metal ball and ring, shrink down into a flask of air with a balloon, find out why roads have gaps, and watch ice melt!\n\n👍 Grown-ups: if this helped, please like and subscribe for the next adventure! 🔔\n\nIn this video:\n0:00 What is Basil doing?\n0:22 The big question: pick 1, 2 or 3\n0:59 ZOOM IN! The ball and ring: expand and contract\n1:39 Ride into a flask of air\n2:17 Liquids, road gaps and changes of state\n2:57 Spot the mistake: Pip's notes\n3:31 The answer: tighter, looser or melted?\n3:59 Basil's jam jar, key words and Now you know!\n\nKey words: expand, expansion, contract, contraction, melt.\nThe words that earn marks: When an object gains heat, it expands. When an object loses heat, it contracts. Heat can also cause a change in the state of matter. When ice gains heat, it melts to become water.\n\nFor parents: children pick an answer with their fingers before it is explained, compare before-and-after pictures side by side, then spot the mistake in a buddy's notes. Primary 4 Science (Singapore Primary Science Syllabus 2023), Energy (Heat): the effects of heat gain and heat loss: expansion, contraction and changes of state. Also fits US NGSS 5-PS1-2 (Grade 5).\nTry it: with an adult, stretch a balloon over the mouth of an empty plastic bottle. Stand the bottle in a bowl of hot water for a few minutes, then in cold water. What happens to the balloon each time?\n\nTheOneApp, Explained: Singapore primary science, made fun. Play along with Pip, Basil and Momo: show fingers to lock in and see whose score is highest at the end!\n\n#PrimaryScience #Singapore #Heat #TheOneAppExplained",
+   "tags": [
+    "P4 science effects of heat",
+    "ball and ring experiment",
+    "balloon on a flask",
+    "change in state of matter",
+    "expand contract",
+    "expansion and contraction",
+    "grade 4 science",
+    "how to open a stuck jar lid",
+    "melting ice",
+    "primary 4 science heat",
+    "science for kids",
+    "singapore science",
+    "theoneapp explained",
+    "why do roads have gaps"
+   ]
+  }
+ ],
+ "playlists": [
+  {
+   "id": "PLK9BW3T6kXx4",
+   "after": "ip_N1okTrUE"
+  },
+  {
+   "id": "PLPfEuT7l4KjI",
+   "after": "ip_N1okTrUE"
+  }
+ ],
+ "replaces": [
+  "ip_N1okTrUE"
+ ],
+ "retire_old": true,
+ "new_version_line": "▶ NEW VERSION: https://youtu.be/{P1}",
+ "_note": "P4 EP22 re-rendered at 60 fps (3 Dec 2026; the teacher: 'all should be render at 60fps') for the Now-you-know chant fix (4 Dec: the trio say it with moving mouths). The SAME episode; title, description (chapters), tags and category read back from the live ip_N1okTrUE and reused exactly; the buddy thumbnail. Each playlist: right after the old one, which then leaves (so the new one takes its exact position); the old one gets the NEW VERSION first line, then Unlisted (set_unlisted.py). Made by rerender60.sh."
+}

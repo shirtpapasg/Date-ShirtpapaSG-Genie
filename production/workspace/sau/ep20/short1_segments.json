@@ -1,0 +1,238 @@
+{
+ "episode": "SAU EP20 short1",
+ "title": "Can AI sound sure, and still be wrong?",
+ "tag": "🌏 TheOneApp, Explored",
+ "outro": 1.6,
+ "kws": [
+  [
+   "h5",
+   "non-magnetic",
+   "NON-MAGNETIC",
+   "#7b2cbf"
+  ]
+ ],
+ "gaps": [
+  0.45,
+  0.6
+ ],
+ "segments": [
+  {
+   "id": "q1",
+   "scene": "qcard",
+   "text": "Can AI sound totally sure, and still be wrong?",
+   "new": true
+  },
+  {
+   "id": "j0",
+   "scene": "povDive",
+   "silent": 2.0,
+   "sfx": [
+    [
+     "whoosh",
+     0.05
+    ],
+    [
+     "space_warp",
+     0.4
+    ],
+    [
+     "sparkle",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "j2",
+   "scene": "povGuess",
+   "soft": true,
+   "text": "It guesses which word most likely comes next. Like: twinkle, twinkle, little... star!",
+   "sfx": [
+    [
+     "ep09_tick",
+     "guesses"
+    ],
+    [
+     "ep09_tick",
+     "next"
+    ],
+    [
+     "pop",
+     "twinkle"
+    ],
+    [
+     "pop",
+     "twinkle#2"
+    ],
+    [
+     "pop",
+     "little"
+    ],
+    [
+     "sparkle",
+     "star"
+    ],
+    [
+     "ding",
+     "star+0.1"
+    ]
+   ]
+  },
+  {
+   "id": "j3",
+   "scene": "povGuess",
+   "silent": 2.0,
+   "sfx": [
+    [
+     "click",
+     0.1
+    ],
+    [
+     "click",
+     0.45
+    ],
+    [
+     "click",
+     0.8
+    ],
+    [
+     "click",
+     1.15
+    ],
+    [
+     "ding",
+     1.5
+    ]
+   ]
+  },
+  {
+   "id": "j4",
+   "scene": "povGuess",
+   "soft": true,
+   "text": "Magnets stick to all metals! It sounds right: lots of metal things do stick to magnets. But nobody checked.",
+   "sfx": [
+    [
+     "ep03_clink",
+     "lots"
+    ],
+    [
+     "ep03_clink",
+     "things"
+    ],
+    [
+     "ep03_clink",
+     "stick#2"
+    ],
+    [
+     "thud",
+     "nobody"
+    ]
+   ]
+  },
+  {
+   "id": "j5",
+   "scene": "povPost",
+   "silent": 1.5,
+   "sfx": [
+    [
+     "ep09_zip",
+     0.1
+    ],
+    [
+     "pop",
+     0.45
+    ],
+    [
+     "ep03_stamp",
+     0.9
+    ]
+   ]
+  },
+  {
+   "id": "h4",
+   "scene": "magnetTest",
+   "text": "Fair test! The same magnet, held the same way. Change only one thing: what the object is made of.",
+   "sfx": [
+    [
+     "pop",
+     "magnet"
+    ],
+    [
+     "pop",
+     "way"
+    ],
+    [
+     "whoosh",
+     "change"
+    ],
+    [
+     "pop",
+     "made"
+    ]
+   ]
+  },
+  {
+   "id": "tests",
+   "scene": "magnetTest",
+   "silent": 2.2,
+   "sfx": [
+    [
+     "click",
+     0.2
+    ],
+    [
+     "ep03_clank",
+     0.75
+    ],
+    [
+     "thud@-10",
+     1.3
+    ],
+    [
+     "thud@-10",
+     1.85
+    ]
+   ]
+  },
+  {
+   "id": "h5",
+   "scene": "magnetTest",
+   "text": "Steel sticks. Aluminium and copper don't! They're metals, but they're non-magnetic. The tip was false.",
+   "sfx": [
+    [
+     "ep03_clank",
+     "steel"
+    ],
+    [
+     "pop",
+     "aluminium"
+    ],
+    [
+     "pop",
+     "copper"
+    ],
+    [
+     "ep03_stamp",
+     "false"
+    ]
+   ]
+  },
+  {
+   "id": "watch",
+   "scene": "watchS",
+   "text": "Watch the full episode on TheOneApp, Explored.",
+   "hold": 0.2
+  },
+  {
+   "id": "nyk",
+   "scene": "nyk",
+   "excited": true,
+   "text": "Now you know!",
+   "hold": 0.6
+  },
+  {
+   "id": "sub",
+   "scene": "subx",
+   "text": "Grown-ups, click like and subscribe!"
+  }
+ ]
+}

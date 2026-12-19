@@ -1,0 +1,2 @@
+facing_scan p5ep22ex part 1: 3078 samples 0-307.7 s every 0.1 s; 24 FACES notes; 61 functions watched
+no backwards movers (0 annotated movers face the right way)

@@ -1,0 +1,149 @@
+{
+ "episode": "SAU EP19 short1",
+ "title": "How big can a hailstone get?",
+ "tag": "🌏 TheOneApp, Explored",
+ "outro": 1.6,
+ "kws": [
+  [
+   "j8",
+   "hailstone",
+   "HAILSTONE",
+   "#0096c7"
+  ]
+ ],
+ "gaps": [
+  0.45,
+  0.6
+ ],
+ "segments": [
+  {
+   "id": "q1",
+   "scene": "qcard",
+   "text": "How big can a hailstone get?",
+   "new": true
+  },
+  {
+   "id": "j8",
+   "scene": "povHail",
+   "soft": true,
+   "text": "Now, back to you. Rising air carries you up again. Ice-cold droplets hit you and freeze on, layer after layer. You're growing into a hailstone!",
+   "sfx": [
+    [
+     "wind",
+     0.0
+    ],
+    [
+     "whoosh",
+     "up"
+    ],
+    [
+     "ep09_plink",
+     "hit"
+    ],
+    [
+     "crackle",
+     "freeze"
+    ],
+    [
+     "ep09_plink",
+     "layer"
+    ],
+    [
+     "ep09_plink",
+     "layer#2"
+    ],
+    [
+     "reveal",
+     "hailstone"
+    ]
+   ]
+  },
+  {
+   "id": "j10",
+   "scene": "povFall",
+   "soft": true,
+   "text": "At last, you're too heavy for the rising air. You fall!",
+   "sfx": [
+    [
+     "wind",
+     0.0
+    ],
+    [
+     "whoosh",
+     "fall"
+    ],
+    [
+     "rush",
+     "fall"
+    ]
+   ],
+   "new_cut": true
+  },
+  {
+   "id": "f3",
+   "scene": "hailWorld",
+   "text": "In the USA, in July twenty ten, a hailstone eight inches across fell in Vivian, South Dakota. As big as a volleyball, it's the biggest ever measured in the USA!",
+   "sfx": [
+    [
+     "whoosh",
+     "usa"
+    ],
+    [
+     "ping",
+     "vivian"
+    ],
+    [
+     "thud",
+     "fell"
+    ],
+    [
+     "ep08_hop",
+     "volleyball"
+    ],
+    [
+     "tada",
+     "biggest"
+    ]
+   ],
+   "new_cut": true
+  },
+  {
+   "id": "pip4",
+   "scene": "inKolkata",
+   "who": "pip",
+   "text": "So when thunder roars, I go indoors!",
+   "sfx": [
+    [
+     "rain",
+     0.0
+    ],
+    [
+     "thunder@-8",
+     0.2
+    ],
+    [
+     "door_open",
+     "indoors"
+    ]
+   ]
+  },
+  {
+   "id": "watch",
+   "scene": "watchS",
+   "text": "Watch the full episode on TheOneApp, Explored.",
+   "hold": 0.2
+  },
+  {
+   "id": "nyk",
+   "scene": "nyk",
+   "excited": true,
+   "text": "Now you know!",
+   "hold": 0.6
+  },
+  {
+   "id": "sub",
+   "scene": "subx",
+   "text": "Grown-ups, click like and subscribe!"
+  }
+ ]
+}

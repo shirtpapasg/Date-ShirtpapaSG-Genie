@@ -1,0 +1,7 @@
+p4ep09_ex.mp4 232.566667 s
+    I:         -16.1 LUFS
+decode check:
+decode errors: 0
+    Peak:       -3.5 dBFS
+1920,1080,30/1,6977
+FINISHED
