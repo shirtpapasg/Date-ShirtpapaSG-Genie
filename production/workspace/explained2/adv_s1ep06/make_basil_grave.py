@@ -14,6 +14,7 @@ flat = warp_line(base, XA, XB, src, tgt, H1=16, H2=48, edge=36)
 def fe(size): f = Image.new("L", size, 0); ImageDraw.Draw(f).rectangle([6, 6, size[0] - 7, size[1] - 7], fill=255); return f.filter(ImageFilter.GaussianBlur(5))
 for fr in ["closed", "half", "wide", "blink", "half_blink", "wide_blink"]:
     im = load(f"spr/basil_sit_{fr}.png"); op = fr.startswith("half") or fr.startswith("wide")
+    if op: im.save(OUT + fr + ".png"); continue   # teacher 19 Dec: "revert to the old speaking mouth for Basil" = his original painted talking frames; only the shut mouth is flattened
     B = (312, 224, 612, 360) if op else (312, 224, 612, 300)
     im.paste(flat.crop(B), B[:2], fe((B[2] - B[0], B[3] - B[1])))
     if op:
