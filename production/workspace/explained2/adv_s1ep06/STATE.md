@@ -561,3 +561,6 @@ Shot a312 ("Grab my tail"): Pip moved 200 px closer to Basil, the tail now drawn
 
 ## v9 (2026-12-19)
 a312: one tapered, banded tail grows from behind Basil hip (basilTail); his painted tail is clipped off. x14: the officer arm is slimmer and shorter (19/16 wide, hand r13). Chunks 22200, 22500, 32100, 32400 and 32700 were re-rendered and spliced into body_v7, giving body_v9 (39375 frames, 0 errors). final_v9 is 681.276 s; srt and chapters are the same as v7.
+
+## v10 (2026-12-19)
+The Medic arms are shorter (armK .72 on PPL.medic; bones 86/84 scaled), so her arms are in proportion in all 9 shots, and her hands still reach the phone, tablets and torch. 16 chunks were re-rendered (600-2100, 11700-14100, 27000-27300, 33900-34800) plus the 5 v9 chunks, then spliced into body_v7 to make body_v10 (39375 frames, 0 errors). final_v10 is 681.276 s. Note: /dev/shm/adv_s1ep06 gets cleared by other work, so copy the chunks to the scratchpad straight after rendering.
