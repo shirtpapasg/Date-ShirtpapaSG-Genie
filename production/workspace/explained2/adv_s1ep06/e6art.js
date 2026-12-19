@@ -77,7 +77,7 @@ function person(t, o = {}) { SI(o.name || "the evacuees");
   /* QA round 5 (18 Dec): joined arms. Every arm is two bones from the SHOULDER (upper arm 86, forearm 84): a hand target out of reach is
      clamped to the reach, the elbow bends down and out, and the hand is a hand (palm, thumb, fingers; o.pointR / o.pointL: the index finger out),
      so no arm is a straight tube with a ball on its end. The hand's real position is returned (held things sit in it). */
-  const L1 = 86, L2 = 84, ik = (S, Hn, sgn) => { let dx = Hn[0] - S[0], dy = Hn[1] - S[1], d = Math.hypot(dx, dy) || 1; const mx = L1 + L2 - 2, mn = 40; if (d > mx) { if (window.__clamp) window.__clamp(d - mx); dx *= mx / d; dy *= mx / d; d = mx; } if (d < mn) { dx *= mn / d; dy *= mn / d; d = mn; }
+  const L1 = 86 * (o.armK || 1), L2 = 84 * (o.armK || 1), ik = (S, Hn, sgn) => { let dx = Hn[0] - S[0], dy = Hn[1] - S[1], d = Math.hypot(dx, dy) || 1; const mx = L1 + L2 - 2, mn = 40; if (d > mx) { if (window.__clamp) window.__clamp(d - mx); dx *= mx / d; dy *= mx / d; d = mx; } if (d < mn) { dx *= mn / d; dy *= mn / d; d = mn; }
     const a = (L1 * L1 - L2 * L2 + d * d) / (2 * d), hh = Math.sqrt(Math.max(0, L1 * L1 - a * a)), ux = dx / d, uy = dy / d, bx = S[0] + ux * a, by = S[1] + uy * a;
     const c1 = [bx - uy * hh, by + ux * hh], c2 = [bx + uy * hh, by - ux * hh], sc = (c) => c[1] * .6 + sgn * c[0] * .5; return { E: sc(c1) >= sc(c2) ? c1 : c2, H: [S[0] + dx, S[1] + dy] }; };
   const handP = (E, H, col, point) => { const ang = Math.atan2(H[1] - E[1], H[0] - E[0]) * 180 / Math.PI, up = Math.cos(ang * Math.PI / 180) >= 0 ? -1 : 1, o4 = `stroke="${INK4}" stroke-width="3.5" stroke-linejoin="round"`;
@@ -109,7 +109,7 @@ function person(t, o = {}) { SI(o.name || "the evacuees");
 // the cast (each a plain code stand-in)
 const PPL = {
   lim: { name: "Uncle Lim", who: "lim", skin: "#D9A679", hair: "#B9BCC2", hairS: "short", shirt: "#E8E4DA", pants: "#6E7480", old: 1 },
-  medic: { name: "the Medic", who: "medic", skin: "#C98F68", hair: "#1F1B26", hairS: "bun", shirt: "#2F8F86", pants: "#27766F", scrubs: 1, band: 1, glove: "#BFE3F2", sleeve: "long" },
+  medic: { name: "the Medic", who: "medic", skin: "#C98F68", hair: "#1F1B26", hairS: "bun", shirt: "#2F8F86", pants: "#27766F", scrubs: 1, band: 1, glove: "#BFE3F2", sleeve: "long", armK: .72 },
   officer: { name: "the Officer", who: "officer", skin: "#B98058", hair: "#1F1B26", shirt: "#27406B", pants: "#1E2C47", helmet: 1, sleeve: "long", harness: 0 },
   mei: { name: "Auntie Mei", who: "mei", skin: "#E6BE98", hair: "#A9A6AE", hairS: "bun", shirt: "#7A5C8F", pants: "#4A4458", print: "#E9C46A", old: 1, bandage: 1 },
   fog: { name: "the Fog Man", who: "fog", hood: 1, vest: 1, labcoat: 1, shirt: "#26332B", pants: "#1E2622", sleeve: "long", glove: "#3A3F45", shoe: "#15181A" },
