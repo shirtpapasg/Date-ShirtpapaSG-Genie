@@ -1,0 +1,70 @@
+STAGED-SHOT CHECK: 15 shots, 14 cuts, 10 voiced lines, 547 samples, END 51.91 s
+
+(i) cuts inside voiced lines
+  ok   shot  2 TWO  : gap c101 ends 4.06 | cut 4.39 | c103 starts 5.71
+  ok   shot  3 CU   : gap c101 ends 4.06 | cut 5.46 | c103 starts 5.71
+  ok   shot  4 CU   : gap c103 ends 13.19 | cut 13.46 | c104 starts 13.72
+  ok   shot  5 INS  : gap c104 ends 17.18 | cut 17.47 | c105 starts 18.89
+  ok   shot  6 MED  : gap c104 ends 17.18 | cut 18.46 | c105 starts 18.89
+  ok   shot  7 REACT: gap c105 ends 22.48 | cut 22.58 | z701 starts 25.44
+  ok   shot  8 CARD : gap c105 ends 22.48 | cut 23.93 | z701 starts 25.44
+  ok   shot  9 WIDE : gap c105 ends 22.48 | cut 25.03 | z701 starts 25.44
+  ok   shot 10 MOVE : gap z701 ends 28.55 | cut 28.57 | z702 starts 29.60
+  ok   shot 11 INS  : gap z701 ends 28.55 | cut 29.32 | z702 starts 29.60
+  ok   shot 12 INS  : gap z702 ends 33.76 | cut 34.02 | z703 starts 34.29
+  ok   shot 13 INS  : gap z703 ends 38.62 | cut 38.90 | z704 starts 39.25
+  ok   shot 14 INS  : gap z704 ends 43.05 | cut 43.35 | z706 starts 43.65
+  ok   shot 15 INS  : gap z706 ends 48.04 | cut 48.34 | z708 starts 48.65
+
+(ii) consecutive framings
+  ok    1 WIDE  basil+momo+pip         ->  2 TWO   pip+glitch              picture change 75 %
+  ok    2 TWO   pip+glitch             ->  3 CU    glitch                  picture change 68 %
+  ok    3 CU    glitch                 ->  4 CU    momo                    picture change 86 %
+  ok    4 CU    momo                   ->  5 INS   pandan                  picture change 76 %
+  ok    5 INS   pandan                 ->  6 MED   glitch                  picture change 76 %
+  ok    6 MED   glitch                 ->  7 REACT pip+momo                picture change 80 %
+  ok    7 REACT pip+momo               ->  8 CARD  part2                   picture change 99 %
+  ok    8 CARD  part2                  ->  9 WIDE  basil+momo+pip          picture change 99 %
+  ok    9 WIDE  basil+momo+pip         -> 10 MOVE  leaf                    picture change 9 %
+  ok   10 MOVE  leaf                   -> 11 INS   leaf-blade+basil        picture change 21 %
+  ok   11 INS   leaf-blade+basil       -> 12 INS   leaf-stalk+pip          picture change 57 %
+  ok   12 INS   leaf-stalk+pip         -> 13 INS   stem-vs-stalk           picture change 91 %
+  ok   13 INS   stem-vs-stalk          -> 14 INS   leaf-vein+momo          picture change 90 %
+  ok   14 INS   leaf-vein+momo         -> 15 INS   leaf-edge+basil         picture change 53 %
+
+(iii) faces / hats / bubbles / sound-words inside the frame (every sample outside a MOVE)
+  entrance (allowed): shot 1 basil rolling / walking in, 1.40-1.40 s
+  entrance (allowed): shot 2 glitch rolling / walking in, 4.60-4.80 s
+  entrance (allowed): shot 11 basil rolling / walking in, 29.60-29.60 s
+  ok: no face, hat, bubble or sound-word cut by the frame edge
+  close-up shot 3: headroom 10.2-10.2 % of the height (target about 8-12 %)
+  close-up shot 4: headroom 5.2-21.9 % of the height (target about 8-12 %)
+
+(iv) the speaking character is in the shot
+  ok   c101   basil    97.3 % of 37 samples
+  ok   c103   glitch  100.0 % of 74 samples
+  ok   c104   momo    100.0 % of 34 samples
+  ok   c105   glitch  100.0 % of 36 samples
+  ok   z701   basil   100.0 % of 31 samples
+  ok   z702   basil    97.6 % of 42 samples
+  ok   z703   pip     100.0 % of 44 samples
+  ok   z706   momo    100.0 % of 44 samples
+  ok   z708   basil   100.0 % of 24 samples
+
+(v) shot lengths (<= 10 s)
+  longest shot 7.99 s (shot 3, CLOSE-UP: GLITCH scans (green, big, OWNER: MANGO TREE)); mean 3.46 s
+
+(vi) camera moves (<= 2 in the episode)
+  MOVE shot 10 28.57-29.32: MOVE 1/2: ZOOM IN! into the leaf
+  1 move(s)
+
+(+) GLITCH >= 60 px from every buddy (painted body boxes)
+  ok: GLITCH is never within 60 px of a buddy
+
+(+) every scene opens on its WIDE (or a full-frame INS / CARD)
+  ok   cold: opens on shot 1 WIDE
+  ok   later: opens on shot 8 CARD
+  ok   zoom: opens on shot 9 WIDE
+
+SUMMARY: ALL RULES PASS
+  cuts inside lines: 0 · cropped faces/hats/bubbles/sound-words: 0 runs · longest shot 7.99 s · moves 1

@@ -1,0 +1,2 @@
+TEXT-IN-BOX CHECK: 803 sample times, 4921 text runs seen, 4706 with a box of their own
+RESULT: PASS (no text crosses its own box)

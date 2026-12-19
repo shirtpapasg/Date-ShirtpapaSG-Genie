@@ -1,0 +1,5 @@
+/dev/shm/adv_s1ep03/adv_s1ep03.mp4: 3108 frames at 4 fps; 182 shots (cuts found in the picture)
+moving shots (camera travel > 24 px on 3+ frames in a row): 1 (allowed: 2)
+   186.75 -  191.00  travel up to     34 px
+still shots: 181; the largest travel in a still shot: 38 px (single frames: shakes, animation)
+RESULT: PASS

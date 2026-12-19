@@ -1,0 +1,6 @@
+low  shot  30 at  134.08   8.1 %  WIDE -> MOVE  MOVE 1 (camera move 1 of 2): THE SHRINK into the pot of rainwater (WHO
+low  shot  31 at  135.68   0.0 %  MOVE -> WIDE  WIDE: under the silver skin of the water; the pot wall rises like a st
+low  shot  41 at  182.20  37.0 %  WIDE -> INS  POP! back (not a camera move): they are back, full size, in the rubble
+low  shot  75 at  342.69   8.8 %  WIDE -> MOVE  MOVE 2 (camera move 2 of 2): THE SHRINK into the pond (WHOOSH!)
+low  shot  76 at  344.29   0.1 %  MOVE -> WIDE  WIDE: green water, lily stems like tree trunks; three wrigglers hang f
+cuts under 35 %: 0
