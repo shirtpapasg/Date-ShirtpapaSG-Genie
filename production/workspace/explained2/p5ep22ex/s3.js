@@ -1,3 +1,5 @@
+// s3.js v2 (P5 EP22 Explained v2, the Socratic rewrite, 20 Dec 2026): the side by side, the spot, the answer and SAFE HANDS shot lists
+// rewritten for the v2 lines (every buddy line a close-up with a round picture or a host beside an insert); the art as v1. v1 header:
 // s3.js: P5 EP22 Explained: SIDE BY SIDE (two bench circuits, the same parts: the left one closed (lit, dashes moving), the right one with a
 // clip lifted (dark, no dashes), each joined by a plain line to its label; the closed circuit big, red-traced all the way round (CLOSED CIRCUIT
 // pops); card 1 (Basil); the open circuit big: the clip lifts, the gap circled in red, every dash stops at once (OPEN CIRCUIT pops); the lever
@@ -12,41 +14,79 @@
 // bench), THE PAYOFF (back in the living room: Momo twists the loose torch cap tight (CLICK!) and it shines (GLOW!)), the MARK SENTENCE cards
 // (3), THE CLOSE, the KEY-WORD SHELF and the shot list.
 /* ---------------------------------------------------------------- side by side ---------------------------------------------------------------- */
-// 30: two circuits side by side on a cream ground, the same parts; CLOSED CIRCUIT and OPEN CIRCUIT joined to them by plain lines
+// 30: two circuits side by side on a cream ground, the same parts (left lit, right with a clip lifted); o.names (s112g): CLOSED CIRCUIT and
+// OPEN CIRCUIT joined to them by plain lines
 const SB = [[500, 520], [1420, 520]], SBK = .66;
-function shotSide(t, o = {}) { return plainBackdrop({ c0: "#FFF8EA", c1: "#EAD8B8" }) + TF(SB[0][0], SB[0][1], SBK, benchCircuit522(t, {})) + TF(SB[1][0], SB[1][1], SBK, benchCircuit522(t, { lift: 1 }))
-    + (o.bare ? "" : chipA(t, MK("sside") - .1, 960, 110, "SIDE BY SIDE", 46, P.sun)
-      + LAB(leadA(t, MK("sclosed") - .1, 500, 900, 500, 750)) + chipA(t, MK("sclosed") - .1, 500, 950, "CLOSED CIRCUIT", 46, "#fff", "#1F6A36")
-      + LAB(leadA(t, MK("sopen") - .1, 1420, 900, 1420, 750)) + chipA(t, MK("sopen") - .1, 1420, 950, "OPEN CIRCUIT", 46, "#fff", "#B5161B")); }
-// 31: the closed circuit big on a deep green ground, red-traced all the way round, dashes moving, the bulb lit (CLOSED CIRCUIT pops): NO GAPS
-const CBX522 = { x: 800, y: 540, k: 1.0 };   /* clear of the key-word shelf (six pills by now) */
-function shotClosed(t) { const r = clamp((t - MK("kwcc") - .1) / 1.4), sq = `M-520 -300 H520 V300 H-520Z`;
-  return softGround("#1E5A3A", "#2E7A52", 311) + TF(CBX522.x, CBX522.y, CBX522.k, benchCircuit522(t, {})) + LAB(TF(CBX522.x, CBX522.y, CBX522.k, redTrace(pl522(circPath522({}).loop), r, 8))) + TF(CBX522.x, CBX522.y, CBX522.k, dashes522(t, circPath522({}).loop, { a: 1, v: 150 }))   /* fix 12 Dec: the flow dashes stay on top of the red trace */
-    + chipA(t, MK("sgaps") - .1, 1660, 600, "NO GAPS", 50, P.sun) + chipA(t, MK("sflows") - .1, 1660, 730, "CURRENT FLOWS", 40, "#fff", "#1F6A36") + chipA(t, MK("slit") - .1, 1660, 860, "BULB LIGHTS UP", 40, "#fff", "#8A5A1E"); }
-// 34: the open circuit big on a deep red ground: the clip lifts (a gap, circled in red), every dash stops at once, the bulb dark (OPEN CIRCUIT pops)
+function shotSide(t, o = {}) { const s = plainBackdrop({ c0: "#FFF8EA", c1: "#EAD8B8" }) + TF(SB[0][0], SB[0][1], SBK, benchCircuit522(t, {})) + TF(SB[1][0], SB[1][1], SBK, benchCircuit522(t, { lift: 1 }));
+  if (o.bare) return s;
+  if (o.names) return s + LAB(leadA(t, SCN.side.t0, 500, 900, 500, 750)) + chipA(t, SCN.side.t0, 500, 950, "CLOSED CIRCUIT", 46, "#fff", "#1F6A36")
+    + LAB(leadA(t, MK("kwoc") + 2.4, 1420, 900, 1420, 750)) + chipA(t, MK("kwoc") + 2.4, 1420, 950, "OPEN CIRCUIT", 46, "#fff", "#B5161B");
+  return s + chipA(t, MK("sside") - .1, 960, 110, "SIDE BY SIDE", 46, P.sun) + chipA(t, MK("sfirst") - .1, 500, 950, "WHY IS THIS ONE LIT?", 42, "#fff", "#1F6A36"); }
+// 31: the closed circuit big on a deep green ground, red-traced all the way round as Momo follows it, dashes moving, the bulb lit: NO GAPS,
+// CURRENT FLOWS, BULB LIGHTS UP; o.big (s111f): framed closer, no labels (CLOSED CIRCUIT pops)
+const CBX522 = { x: 900, y: 540, k: 1.0 };   /* clear of the key-word shelf (six pills by now) and of Basil at the left */
+function shotClosed(t, o = {}) { const r = clamp((t - LA("s111d") + .2) / 1.4), C = o.big ? { x: 860, y: 520, k: 1.12 } : CBX522;
+  const s = softGround(o.big ? "#164A30" : "#1E5A3A", o.big ? "#22603E" : "#2E7A52", o.big ? 313 : 311) + TF(C.x, C.y, C.k, benchCircuit522(t, {})) + LAB(TF(C.x, C.y, C.k, redTrace(pl522(circPath522({}).loop), o.big ? 1 : r, 8))) + TF(C.x, C.y, C.k, dashes522(t, circPath522({}).loop, { a: 1, v: 150 }));   /* fix 12 Dec: the flow dashes stay on top of the red trace */
+  if (o.big || o.bare) return s;
+  return s + chipA(t, MK("sgaps") - .1, 1680, 600, "NO GAPS", 50, P.sun) + chipA(t, MK("sflows") - .1, 1680, 730, "CURRENT FLOWS", 40, "#fff", "#1F6A36") + chipA(t, MK("slit") - .1, 1680, 860, "BULB LIGHTS UP", 40, "#fff", "#8A5A1E"); }
+// 34: the open circuit big on a deep red ground: the clip lifts as Heart says "lift" (every dash stops at once, the bulb dark); (s112f) the
+// gap circled in red: A GAP, BULB STAYS DARK
 const OB = { x: 860, y: 560, k: 1.0 };   /* clear of the key-word shelf */
-function shotOpen(t) { const lift = clamp((t - MK("slift") + .1) / .4), g = [OB.x + (CIRC522.bulb[0] + 60 + 20) * OB.k, OB.y + (CIRC522.bulb[1] - 30) * OB.k], r = clamp((t - MK("sgap") + .1) / .6);
-  return softGround("#5A1E24", "#7A2E36", 341) + TF(OB.x, OB.y, OB.k, benchCircuit522(t, { lift })) + LAB(redTrace(ringTrace(g[0], g[1], 90), r, 9))
-    + chipA(t, MK("sgap") - .1, 300, 160, "A GAP", 54, P.sun) + chipA(t, MK("sdark") - .1, 330, 960, "BULB STAYS DARK", 42, "#fff", "#2E2E36") + chipA(t, MK("kwoc") + 2.4, 1500, 990, "NO CURRENT", 42, "#fff", "#B5161B"); }
-// 35: the lever switch close on a warm gold ground, in a small circuit with a bulb: open on "open" (CLICK!, dark), closed on "close" (CLICK!, lit)
-const SWC = { x: 960, y: 600, k: 1.15 };
+function shotOpen(t, o = {}) { const lift = clamp((t - MK("slift") + .1) / .4), g = [OB.x + (CIRC522.bulb[0] + 60 + 20) * OB.k, OB.y + (CIRC522.bulb[1] - 30) * OB.k], r = clamp((t - MK("sgap") + .1) / .6);
+  const s = softGround("#5A1E24", "#7A2E36", 341) + TF(OB.x, OB.y, OB.k, benchCircuit522(t, { lift }));
+  if (o.bare) return s;
+  return s + LAB(redTrace(ringTrace(g[0], g[1], 90), r, 9)) + chipA(t, MK("sgap") - .1, 300, 160, "A GAP", 54, P.sun) + chipA(t, MK("sdark") - .1, 330, 960, "BULB STAYS DARK", 42, "#fff", "#2E2E36"); }
+// 35: the lever switch close on a warm gold ground, in a small circuit with a bulb: SWITCH (s113); (s113f, Basil the host) open on "opens"
+// (CLICK!, dark), closed on "closes" (CLICK!, lit): OPENS AND CLOSES THE GAP
+const SWC = { x: 1010, y: 600, k: 1.1 };
 function shotSwitch(t) { const op = t < MK("swopen") - .1 ? 0 : t < MK("swclose") - .1 ? clamp((t - MK("swopen") + .1) / .2) : 1 - clamp((t - MK("swclose") + .1) / .2);
   return softGround("#FFE9B0", "#FFF6DA", 351) + TF(SWC.x, SWC.y, SWC.k, benchCircuit522(t, { sw: op, lt: { switch: .6 } }))
-    + (t >= MK("swopen") - .1 ? sfxWord(t, MK("swopen") - .1, 1560, 160, "CLICK!", { size: 60, d: .9, rot: -6 }) : "") + (t >= MK("swclose") - .1 ? sfxWord(t, MK("swclose") - .1, 1560, 160, "CLICK!", { size: 60, d: .9, rot: 6 }) : "")
-    + chipA(t, LA("s104") - .2, 320, 165, "SWITCH", 54, P.sun) + chipA(t, MK("spurp") - .1, 960, 1010, "OPENS AND CLOSES THE GAP", 42, "#fff", "#7E5230"); }
-// 36 CU: Momo (click, on! click, off!), a big switch and a bulb in a round panel beside her (a deep teal ground); the switch closes on the first
-// "click", opens on the second; Momo in her talking painting while she speaks
+    + (t >= MK("swopen") - .1 ? sfxWord(t, MK("swopen") - .1, 1250, 200, "CLICK!", { size: 60, d: .9, rot: -6 }) : "") + (t >= MK("swclose") - .1 ? sfxWord(t, MK("swclose") - .1, 1250, 200, "CLICK!", { size: 60, d: .9, rot: 6 }) : "")
+    + chipA(t, MK("sswitch") - .1, 420, 165, "SWITCH", 54, P.sun) + chipA(t, MK("spurp") - .1, 1010, 1010, "OPENS AND CLOSES THE GAP", 42, "#fff", "#7E5230"); }
+// 36 CU: Momo (On! ... Off! ...), a big switch and a bulb in a round panel beside her (a deep teal ground); the switch closes on "On!", opens on
+// "Off!"; Momo in her talking painting while she speaks
 function shotMomoSwitch(t) { const on = t >= MK("click1") - .05 && t < MK("click2") - .05, op = on ? 0 : 1;
   return softGround("#0F4A5A", "#1E6A7A", 361) + roundPanel(1300, 640, 280, `<rect x="1020" y="360" width="560" height="560" fill="#FFF6E4"/>` + TF(1300, 650, .44, benchCircuit522(t, { board: false, sw: op })), "#FFF6E4", "ms522")   /* fix 12 Dec: the switch and the bulb in one loop with a battery (it was a switch and a bulb with no battery or wires) */
     + (t >= MK("click1") - .05 && t < MK("click1") + .9 ? sfxWord(t, MK("click1") - .05, 1660, 300, "CLICK!", { size: 54, d: .9, rot: -6 }) : "") + (t >= MK("click2") - .05 ? sfxWord(t, MK("click2") - .05, 1660, 300, "CLICK!", { size: 54, d: .9, rot: 6 }) : "")
-    + stageCast("momo", 560, 1420, 1150, t, { look: 2, poses: [[0, "surprised"], [LA("s105") - .15, "sit"], [LB("s105") + .1, "cheer"]] }) + say("s105", 1000, 180, t, { maxW: 560 }); }
+    + stageCast("momo", 560, 1420, 1150, t, { look: 2, poses: act(["s113d", "s113e"], "surprised", "cheer", "cheer") }) + say("s113d", 1000, 180, t, { maxW: 560 }) + say("s113e", 1000, 180, t, { maxW: 560 }); }
+const openPic = (lift) => objPic((t) => benchCircuit522(t, { board: false, lift }), "#3A1E24", .4);
 const SH_SIDE = () => [
-  { t0: SCN.side.t0, kind: "INS", subj: ["two-circuits"], scene: "side", away: 1, label: "INSERT: side by side: two bench circuits, the same parts, joined by plain lines to their labels: CLOSED CIRCUIT (lit) and OPEN CIRCUIT (a clip lifted, dark)", render: (t) => shotSide(t) + HUD(t) },
-  { t0: gapCut("s101", "s102"), kind: "INS", subj: ["closed-circuit"], scene: "side", label: "INSERT: the closed circuit, red-traced all the way round, dashes moving, the bulb lit (CLOSED CIRCUIT pops): NO GAPS, CURRENT FLOWS, BULB LIGHTS UP", render: (t) => shotClosed(t) + HUD(t) },
+  /* v2 SOCRATIC: the closed circuit (Basil's newer battery, tested by following the loop: s111-s111f), the open circuit (Pip's "turns back",
+     tested by the dashes: s112-s112h), the switch (Basil's "makes electricity", tested by Momo's flicks: s113-s113h) */
+  { t0: SCN.side.t0, kind: "INS", subj: ["two-circuits"], scene: "side", away: 1, label: "INSERT: side by side: two bench circuits, the same parts: the left one lit, the right one with a clip lifted, dark: SIDE BY SIDE; WHY IS THIS ONE LIT?", render: (t) => shotSide(t) + HUD(t) },
+  { t0: gapCut("s111", "s111b"), kind: "CU", subj: ["basil", "lit-circuit"], scene: "side", label: "CLOSE-UP: Basil (the lit circuit in a round panel): Its battery is newer. Obviously.",
+    render: (t) => cuWith(t, "basil", "s111b", { g0: "#3A2A5A", g1: "#54407A", seed: 701, pic: loopPic({}), pbg: "#FFF6E4", pre: "thinking", post: "arms_crossed",
+      over: (t, px, py, r) => chipS(t, MK("snewer") - .1, px, py - r - 50, "A NEWER BATTERY?", 44, "#fff", "#8E86A8") }) + HUD(t) },
+  { t0: gapCut("s111c", "s111d"), kind: "CU", subj: ["momo", "lit-circuit"], scene: "side", label: "CLOSE-UP: Momo (the lit circuit in a round panel, its loop traced): Ooh! No! Every clip is on tight. Not a single gap!",
+    render: (t) => cuWith(t, "momo", "s111d", { side: "R", g0: "#1E5A3A", g1: "#2E7A52", seed: 703, pic: fullPic((t) => shotClosed(t, { bare: 1 }), 900, 540, .75), pbg: "#1E5A3A", pre: "surprised", post: "cheer", cx: 1290,
+      over: (t, px, py, r) => chipS(t, MK("sgaps") - .1, px, py + r + 50, "NOT A SINGLE GAP!", 44, P.sun) }) + HUD(t) },
+  { t0: gapCut("s111d", "s111e"), kind: "INS", subj: ["closed-circuit", "basil"], scene: "side", label: "INSERT (Basil the host): the closed circuit, red-traced all the way round, dashes moving, the bulb lit: NO GAPS, CURRENT FLOWS, BULB LIGHTS UP",
+    render: (t) => withHost(t, shotClosed(t), "basil", "s111e", 170, 1075, 320, { pre: "thinking", post: "arms_crossed", bx: 900, by: 130 }) + HUD(t) },
+  { t0: gapCut("s111e", "s111f"), kind: "INS", subj: ["closed-circuit-big"], scene: "side", label: "INSERT: the closed circuit closer, traced, dashes moving, the bulb lit (CLOSED CIRCUIT pops)", render: (t) => shotClosed(t, { big: 1 }) + HUD(t) },
   ...msCard(0, MK("card1") + .05),
-  { t0: gapCut("m101", "s103"), kind: "INS", subj: ["open-circuit"], scene: "side", label: "INSERT: the open circuit: one clip lifted, the gap circled in red, no dashes anywhere, the bulb dark (OPEN CIRCUIT pops): A GAP, BULB STAYS DARK, NO CURRENT", render: (t) => shotOpen(t) + HUD(t) },
-  { t0: kwCut("s103", "s104", "kwoc"), kind: "INS", subj: ["switch"], scene: "side", away: 1, label: "INSERT: the lever switch: open (a visible gap, the bulb off: CLICK!), closed (the bulb on: CLICK!): SWITCH, OPENS AND CLOSES THE GAP", render: (t) => shotSwitch(t) + HUD(t) },
-  { t0: gapCut("s104", "s105"), kind: "CU", subj: ["momo", "switch"], scene: "side", away: 1, label: "CLOSE-UP: Momo: Click, on! Click, off! (a big switch and a bulb in a round panel beside her: on, off)", render: (t) => shotMomoSwitch(t) + HUD(t) },
+  { t0: gapCut("m101", "s112"), kind: "INS", subj: ["open-circuit"], scene: "side", label: "INSERT: the other circuit: one clip lifts, every dash stops at once, the bulb goes dark", render: (t) => shotOpen(t) + HUD(t) },
+  { t0: gapCut("s112", "s112b"), kind: "CU", subj: ["pip", "open-circuit"], scene: "side", label: "CLOSE-UP: Pip (the open circuit in a round panel): Um... the electricity flows up to the gap, then turns back?",
+    render: (t) => cuWith(t, "pip", "s112b", { g0: "#2A3A6A", g1: "#3E4E8E", seed: 705, pic: openPic(1), pbg: "#3A1E24", pre: "thinking", post: "thinking",
+      over: (t, px, py, r) => chipS(t, MK("sturn") - .1, px, py - r - 50, "TURNS BACK?", 46, "#fff", "#8E86A8") }) + HUD(t) },
+  { t0: gapCut("s112c", "s112d"), kind: "CU", subj: ["momo", "open-circuit"], scene: "side", label: "CLOSE-UP: Momo (the open circuit, no dashes anywhere, in a round panel): Ooh! They all stopped at once! Everywhere, not just at the gap!",
+    render: (t) => cuWith(t, "momo", "s112d", { side: "R", g0: "#5A1E24", g1: "#7A2E36", seed: 707, pic: openPic(1), pbg: "#3A1E24", pre: "surprised", post: "surprised", cx: 1290,
+      over: (t, px, py, r) => chipS(t, MK("sstop") - .1, px, py + r + 50, "ALL STOPPED AT ONCE!", 44, P.sun) }) + HUD(t) },
+  { t0: gapCut("s112e", "s112f"), kind: "INS", subj: ["open-gap", "pip"], scene: "side", label: "INSERT (Pip the host): the open circuit: the gap circled in red: A GAP, BULB STAYS DARK",
+    render: (t) => withHost(t, shotOpen(t), "pip", "s112f", 1790, 1075, 260, { flip: true, pre: "thinking", post: "cheer", bx: 1250, by: 150 }) + HUD(t) },
+  { t0: gapCut("s112f", "s112g"), kind: "INS", subj: ["two-circuits-named"], scene: "side", away: 1, label: "INSERT: the two circuits side by side again: CLOSED CIRCUIT (lit) and OPEN CIRCUIT (a clip lifted, dark), joined by plain lines to their labels (OPEN CIRCUIT pops)", render: (t) => shotSide(t, { names: 1 }) + HUD(t) },
+  { t0: kwCut("s112g", "s112h", "kwoc"), kind: "CU", subj: ["basil", "two-circuits"], scene: "side", label: "CLOSE-UP: Basil (the two circuits in a round panel): Hmm. Same battery as the lit one. So it was never the battery. It's the gap.",
+    render: (t) => cuWith(t, "basil", "s112h", { g0: "#1E4A3A", g1: "#2E6A54", seed: 709, pic: fullPic((t) => shotSide(t, { bare: 1 }), 960, 520, .62), pbg: "#FFF8EA", pre: "oops", post: "thinking",
+      over: (t, px, py, r) => chipS(t, MK("ssame") - .1, px, py + r + 10, "SAME BATTERY. IT'S THE GAP.", 38, P.sun) }) + HUD(t) },
+  { t0: gapCut("s112h", "s113"), kind: "INS", subj: ["switch"], scene: "side", label: "INSERT: the lever switch in a small circuit: SWITCH", render: (t) => shotSwitch(t) + HUD(t) },
+  { t0: gapCut("s113", "s113b"), kind: "CU", subj: ["basil", "switch"], scene: "side", label: "CLOSE-UP: Basil (the switch in a round panel): It makes the electricity. Flick it, and out it comes. Obviously.",
+    render: (t) => cuWith(t, "basil", "s113b", { side: "R", g0: "#5A3A1A", g1: "#7A5430", seed: 711, pic: objPic((t) => switch522(t, {}), "#FFF6E4", 1.3, 60), pbg: "#FFF6E4", pre: "thinking", post: "arms_crossed", cx: 1290,
+      over: (t, px, py, r) => chipS(t, MK("smakes") - .1, px, py + r + 50, "MAKES ELECTRICITY?", 42, "#fff", "#8E86A8") }) + HUD(t) },
+  { t0: gapCut("s113c", "s113d"), kind: "CU", subj: ["momo", "switch"], scene: "side", label: "CLOSE-UP: Momo: On! The lever closes the gap, and the bulb lights up! Off! The lever opens the gap. Dark again! (a switch and a bulb in a round panel beside her: on, off)", render: (t) => shotMomoSwitch(t) + HUD(t) },
+  { t0: gapCut("s113e", "s113f"), kind: "INS", subj: ["switch-gap", "basil"], scene: "side", label: "INSERT (Basil the host): the lever switch: open (a visible gap, the bulb off: CLICK!), closed (the bulb on: CLICK!): OPENS AND CLOSES THE GAP",
+    render: (t) => withHost(t, shotSwitch(t), "basil", "s113f", 170, 1075, 320, { pre: "surprised", post: "arms_crossed", bx: 1010, by: 300 }) + HUD(t) },
+  { t0: gapCut("s113f", "s113g"), kind: "CU", subj: ["momo", "lit-loop"], scene: "side", label: "CLOSE-UP: Momo (the switch on, the bulb lit, dashes flowing, in a round panel): Ooh! Electric current flows round the circuit, and the bulb lights up!",
+    render: (t) => cuWith(t, "momo", "s113h", { side: "R", g0: "#2A4A7A", g1: "#3E5E9A", seed: 713, pic: loopPic({}), pbg: "#FFF6E4", pre: "thinking", post: "cheer", cx: 1290,
+      over: (t, px, py, r) => chipS(t, MK("scur") - .1, px, py + r + 50, "CURRENT FLOWS, THE BULB LIGHTS", 36, P.sun) }) + HUD(t) },
 ];
 /* ---------------------------------------------------------------- spot the mistake: Pip's notes ---------------------------------------------------------------- */
 const noteLit = (t) => [t >= LA("n101") - .1 && t < LB("n101") + .3 ? 1 : 0, t >= LA("n102") - .1 && t < LB("n102") + .3 ? 1 : 0, t >= LA("n102b") - .1 && t < LB("n102b") + .6 ? 1 : 0];
@@ -86,9 +126,10 @@ const SH_SPOT = () => [
     render: (t) => spotBG(t, 600) + TF(EZ.x, EZ.y, EZ.k, easelP522(t, { lit: noteLit(t) })) + stageCast("pip", 1760, 1092, 290, t, { flip: true, look: -3, poses: [[0, "sit"]] }) + say("n102", 880, 170, t, { maxW: 640, size: 40 }) + say("n102b", 880, 170, t, { maxW: 640, size: 40 }) + HUD(t) },
   { t0: gapCut("n102b", "n103"), kind: "INS", subj: ["prompt"], scene: "spot", label: "INSERT: SPOT THE MISTAKE? CROSS YOUR ARMS! (the YOU arms crossed; the easel small behind)", away: 1, render: (t) => shotPrompt(t) + HUD(t) },
   { t0: LB("n103") + .2, kind: "CARD", subj: ["spot-ring"], scene: "spot", label: "CARD: the arms-crossed ring (5 s), all three lines of the notes big beside it; Pip small, shy", render: (t) => shotSpotRing(t) + HUD(t) },
-  { t0: MK("bells") + .9, kind: "INS", subj: ["easel-fix", "pip"], scene: "spot", label: "INSERT: 'flows up to the gap and turns back.' struck through in red; 'In an open circuit, no electricity flows at all.' in green under it; the turning-back arrows wiped away; Pip shy at the side", away: 1,
-    render: (t) => spotBG(t, 1300) + TF(EZ.x, EZ.y + 60, EZ.k * .94, easelP522(t, { lit: [0, 0, 0], ...fixState(t) })) + stageCast("pip", 1760, 1080, 290, t, { flip: true, look: -3, poses: [[0, "oops"]], keepPose: true }) + HUD(t) },
-  { t0: gapCut("n104", "n105"), kind: "CU", subj: ["pip"], scene: "spot", label: "CLOSE-UP: Pip shy (oops before and after his line; his talking painting while he speaks), the corrected line beside him",
+  /* v2 SOCRATIC: the fix is Basil's (n110), from the dashes in the side by side; Pip shy in his close-up after */
+  { t0: MK("bells") + .9, kind: "INS", subj: ["easel-fix", "basil"], scene: "spot", label: "INSERT (Basil the host): 'flows up to the gap and turns back.' struck through in red; 'In an open circuit, no electricity flows at all.' in green under it; the turning-back arrows wiped away; Basil says the fix", away: 1,
+    render: (t) => spotBG(t, 1300) + TF(EZ.x, EZ.y + 60, EZ.k * .94, easelP522(t, { lit: [0, 0, 0], ...fixState(t) })) + host("basil", 1740, 1080, 370, t, "n110", "pointing", "arms_crossed", { flip: true }) + say("n110", 1300, 200, t, { maxW: 600 }) + HUD(t) },
+  { t0: gapCut("n110", "n105"), kind: "CU", subj: ["pip"], scene: "spot", label: "CLOSE-UP: Pip shy (oops before and after his line; his talking painting while he speaks), the corrected line beside him",
     render: (t) => softGround("#1E4A3A", "#2E6A54", 471) + LAB(TF(1400, 740, .8, fixedCard())) + stageCast("pip", 640, 1430, 1120, t, { look: 2, poses: [[0, "oops"], [LA("n105") - .15, "sit"], [LB("n105") + .1, "oops"]] }) + say("n105", 900, 190, t, { maxW: 560 }) + HUD(t) },
   { t0: gapCut("n105", "n106"), kind: "MED", subj: ["momo", "basil", "pip", "easel"], scene: "spot", label: "MEDIUM: the easel, the MARK SENTENCE strip; Momo reads it (confident), Basil arms crossed, Pip shy",
     render: (t) => spotBG(t, 1000) + TF(920, 820, .38, easelP522(t, { strike: 1, fix: 1 })) + markStrip(t, "n106", 930, ["current", "flow", "not", "light"], 960, 7)
@@ -99,23 +140,35 @@ const SH_SPOT = () => [
       + coin(t, MK("coin1") - .05, 1080, 380, "+1", "arms crossed") + HUD(t) },
 ];
 /* ---------------------------------------------------------------- the answer ---------------------------------------------------------------- */
-// 48: the lamp's bulb holder close on a dusky blue ground: the loose red wire end, the gap circled in red: A LOOSE WIRE, OPEN, NO CURRENT
-const LH = { x: 860, y: 520, k: 1.0 };
-function shotLoose(t) { const r = clamp((t - MK("aloose") + .1) / .6), g = [LH.x + HOLDER522.gap[0] * LH.k + 30, LH.y + HOLDER522.gap[1] * LH.k];
-  return softGround("#1E2A5A", "#2E3E7A", 481) + TF(LH.x, LH.y, LH.k, lampHolder522(t, {})) + LAB(redTrace(ringTrace(g[0], g[1], 120), r, 9))
-    + chipA(t, MK("aloose") - .1, 1560, 300, "A LOOSE WIRE", 48, P.sun) + chipA(t, MK("aopen") - .1, 1560, 460, "OPEN", 56, "#fff", "#B5161B") + chipA(t, MK("aflows") - .1, 1560, 610, "NO CURRENT", 44, "#fff", "#2E2E36"); }
-// 49: the same holder on a warm gold ground (a closer framing): the wire pushed home (CLICK!), the dashes run, the lamp glows (GLOW!): CLOSED
-const LH2 = { x: 900, y: 470, k: 1.2 };
-function shotPush(t) { const p = clamp((t - MK("apush") + .1) / .45), on = clamp((t - MK("apush") - .3) / .4);
+// 48: the lamp's bulb holder close on a dusky blue ground: THE BULB HOLDER; (a110c, Pip the host) the gap circled in red: A GAP, OPEN, NO CURRENT
+const LH = { x: 900, y: 520, k: 1.0 };
+function shotLoose(t, o = {}) { const r = clamp((t - MK("agap") + .1) / .6), g = [LH.x + HOLDER522.gap[0] * LH.k + 30, LH.y + HOLDER522.gap[1] * LH.k];
+  const s = softGround("#1E2A5A", "#2E3E7A", 481) + TF(LH.x, LH.y, LH.k, lampHolder522(t, {}));
+  if (o.bare) return s;
+  return s + LAB(redTrace(ringTrace(g[0], g[1], 120), r, 9)) + chipA(t, MK("aholder") - .1, 900, 60, "THE BULB HOLDER", 44, "#fff", "#2FA88C")
+    + chipA(t, MK("agap") - .1, 1620, 300, "A GAP", 52, P.sun) + chipA(t, MK("aopen") - .1, 1620, 460, "OPEN", 56, "#fff", "#B5161B") + chipA(t, MK("aflows") - .1, 1620, 610, "NO CURRENT", 44, "#fff", "#2E2E36"); }
+// 49: the same holder on a warm gold ground (a closer framing): the wire pushed home as the shot opens (CLICK!), the dashes run, the lamp
+// glows (GLOW!): CLOSED, THE LAMP LIGHTS UP (Basil the host)
+const LH2 = { x: 960, y: 470, k: 1.2 };
+const pushAt = () => gapCut("a110d", "a110e") + .25;
+function shotPush(t) { const p = clamp((t - pushAt()) / .45), on = clamp((t - pushAt() - .4) / .4);
   return softGround("#FFE9B0", "#FFF6DA", 491) + TF(LH2.x, LH2.y, LH2.k, lampHolder522(t, { push: p, lit: on, flow: on }))
-    + sfxWord(t, MK("apush") + .25, 1500, 520, "CLICK!", { size: 66, d: 1.0, rot: -6 }) + sfxWord(t, MK("alit") - .1, 400, 860, "GLOW!", { size: 80, d: 1.3, rot: 8 })
-    + chipA(t, MK("aclosed") - .1, 1560, 260, "CLOSED", 56, "#fff", "#1F6A36") + chipA(t, MK("alit") - .1, 1560, 400, "THE LAMP LIGHTS UP", 40, P.sun); }
+    + sfxWord(t, pushAt() + .35, 1560, 560, "CLICK!", { size: 66, d: 1.0, rot: -6 }) + sfxWord(t, MK("alit") - .1, 1480, 760, "GLOW!", { size: 80, d: 1.3, rot: 8 })
+    + chipA(t, MK("aclosed") - .1, 1620, 230, "CLOSED", 56, "#fff", "#1F6A36") + chipA(t, MK("alit") - .1, 1560, 380, "THE LAMP LIGHTS UP", 40, P.sun); }
 const SH_ANSWER = () => [
-  { t0: SCN.answer.t0, kind: "INS", subj: ["cards-answer"], scene: "answer", label: "INSERT: the answer: card 3 (a gap somewhere) lights up: THE ANSWER", away: 1,
+  /* v2 SOCRATIC: Heart points at the holder -> Momo (the loose wire) -> Pip (a gap: open, no current) -> Heart asks (push it back in) ->
+     Basil (closed, it lights) -> the answer card; YOU +1, Pip +1; Momo: the bulb never used it up */
+  { t0: SCN.answer.t0, kind: "INS", subj: ["holder"], scene: "answer", away: 1, label: "INSERT: the desk lamp's bulb holder close (Heart: look at its bulb holder): THE BULB HOLDER", render: (t) => shotLoose(t) + HUD(t) },
+  { t0: gapCut("a110", "a110b"), kind: "CU", subj: ["momo", "holder"], scene: "answer", label: "CLOSE-UP: Momo (the bulb holder in a round panel): Ooh! A wire has come loose! It's not touching!",
+    render: (t) => cuWith(t, "momo", "a110b", { g0: "#1E2A5A", g1: "#2E3E7A", seed: 901, pic: fullPic((t) => shotLoose(t, { bare: 1 }), 1080, 420, 1.15), pbg: "#1E2A5A", pre: "surprised", post: "surprised",
+      over: (t, px, py, r) => chipS(t, MK("aloose") - .1, px - 150, py - r - 50, "A LOOSE WIRE!", 46, P.sun) }) + HUD(t) },
+  { t0: gapCut("a110b", "a110c"), kind: "INS", subj: ["holder-gap", "pip"], scene: "answer", away: 1, label: "INSERT (Pip the host): the bulb holder: the gap circled in red: A GAP, OPEN, NO CURRENT",
+    render: (t) => withHost(t, shotLoose(t), "pip", "a110c", 170, 1075, 300, { pre: "thinking", post: "cheer", bx: 1300, by: 820 }) + HUD(t) },
+  { t0: gapCut("a110d", "a110e"), kind: "INS", subj: ["holder-fixed", "basil"], scene: "answer", away: 1, label: "INSERT (Basil the host): the wire pushed home (CLICK!), the dashes run round, the lamp glows (GLOW!): CLOSED, THE LAMP LIGHTS UP",
+    render: (t) => withHost(t, shotPush(t), "basil", "a110e", 170, 1075, 330, { pre: "surprised", post: "cheer", bx: 960, by: 900 }) + HUD(t) },
+  { t0: gapCut("a110e", "a111"), kind: "INS", subj: ["cards-answer"], scene: "answer", away: 1, label: "INSERT: the answer: card 3 (a gap somewhere) lights up: THE ANSWER",
     render: (t) => bg("daystage") + stageQ(t, QTXT) + cards3(t, [480, 960, 1440], 600, .95, { glow: (n) => n === 3 && t >= MK("anumber") - .1 ? 1 : 0, stamp: (n) => n === 3 ? ["THE ANSWER", MK("a3") + .2] : null }) + HUD(t) },
-  { t0: gapCut("a101", "a102"), kind: "INS", subj: ["holder-loose"], scene: "answer", away: 1, label: "INSERT: the lamp's bulb holder close: the loose wire end, the gap circled in red: A LOOSE WIRE, OPEN, NO CURRENT", render: (t) => shotLoose(t) + HUD(t) },
-  { t0: gapCut("a102", "a103"), kind: "INS", subj: ["holder-fixed"], scene: "answer", away: 1, label: "INSERT: the wire pushed home (CLICK!), the dashes run round, the lamp glows (GLOW!): CLOSED, THE LAMP LIGHTS UP", render: (t) => shotPush(t) + HUD(t) },
-  { t0: gapCut("a103", "a104"), kind: "WIDE", subj: ["score", "pip"], scene: "answer", label: "WIDE: the score: YOU +1, Pip +1",
+  { t0: gapCut("a111", "a104"), kind: "WIDE", subj: ["score", "pip"], scene: "answer", label: "WIDE: the score: YOU +1, Pip +1",
     render: (t) => bg("stage") + stageCast("momo", 480, 1040, 390, t, { poses: [[0, "sit"]], look: 3 }) + stageCast("basil", 860, 1040, 400, t, { poses: [[0, "sit"]] }) + stageCast("pip", 1240, 1040, 380, t, { flip: true, achieved: true, look: -3, poses: [[0, "sit"], [MK("coin"), "cheer"], [MK("coin") + 1.4, "sit"]] }) + coin(t, MK("coin"), 1240, 420) + HUD(t) },
   { t0: gapCut("a104", "a105"), kind: "CU", subj: ["momo", "bulb"], scene: "answer", label: "CLOSE-UP: Momo: Ooh. The bulb never used it up. Got it. (oops before her line; a lit bulb in a round panel beside her)",
     render: (t) => softGround("#6A4A1A", "#8A6A2E", 541) + roundPanel(1300, 700, 250, `<rect x="1050" y="450" width="500" height="500" fill="#2E3350"/>` + TF(1300, 715, .82, miniLoop522(t, { lit: 1, flow: 1 })), "#2E3350", "mb522")   /* fix 12 Dec: the lit bulb in a closed loop */
@@ -123,7 +176,8 @@ const SH_ANSWER = () => [
 ];
 /* ---------------------------------------------------------------- SAFE HANDS (EP22-EP28) ----------------------------------------------------------------
    A short beat after the answer (the README): the yellow SAFE HANDS badge (a warning triangle; BATTERIES ONLY with a tick; a wall socket drawn
-   plainly with a cross, NEVER TOUCH: nobody near it), then Basil, serious, with a glass of water kept far from a bench circuit. */
+   plainly with a cross, NEVER TOUCH: nobody near it); v2: Heart asks, Pip says the rule (a close-up, the badge beside him); then Basil,
+   serious, with a glass of water kept far from a bench circuit. */
 // fix 12 Dec: the badge is already growing at the cut and its two panels fill in with it (it sat empty for about 2 s)
 function shotBadge(t) { const s0 = SCN.safe.t0, a = clamp((t - s0 + .1) / .25), b = clamp((t - s0 - .1) / .25);   /* both panels in at the cut, never a blank badge */
   return softGround("#2B2147", "#3E3266", 551) + TF(960, 560, spring(t, s0 - .2, .45) * .95, safeBadge522(t, { a, b })); }
@@ -132,7 +186,10 @@ function shotWater(t) { return softGround("#1E4A6A", "#2E6A8A", 561) + TF(1150, 
     + stageCast("basil", 580, 1430, 1100, t, { look: 2, poses: [[0, "thinking"], [LA("f102") - .15, "sit"], [LB("f102") + .15, "arms_crossed"]] }) + say("f102", 900, 190, t, { maxW: 560 }); }
 const SH_SAFE = () => [
   { t0: SCN.safe.t0, kind: "INS", subj: ["safe-badge"], scene: "safe", away: 1, label: "INSERT: the yellow SAFE HANDS badge: a battery circuit with a tick (BATTERIES ONLY); a wall socket with a cross (NEVER TOUCH)", render: (t) => shotBadge(t) + LOGO(t) },
-  { t0: gapCut("f101", "f102"), kind: "CU", subj: ["basil", "water"], scene: "safe", label: "CLOSE-UP: Basil, serious: And water and electricity do not mix. Ever. (a glass of water kept far from a bench circuit)", render: (t) => shotWater(t) + LOGO(t) },
+  { t0: gapCut("f110", "f110b"), kind: "CU", subj: ["pip", "safe-badge"], scene: "safe", label: "CLOSE-UP: Pip (the SAFE HANDS badge in a round panel): Um... batteries only. Never the sockets at home!",
+    render: (t) => cuWith(t, "pip", "f110b", { side: "R", g0: "#2B2147", g1: "#3E3266", seed: 951, pic: fullPic(shotBadge, 960, 560, .62), pbg: "#2B2147", pre: "thinking", post: "arms_crossed", cx: 1290,
+      over: (t, px, py, r) => chipS(t, MK("fbat") - .1, px, py + r + 50, "BATTERIES ONLY", 40, "#fff", "#1F6A36") + chipS(t, MK("fsock") - .1, px, py + r + 140, "NEVER THE SOCKETS", 40, "#fff", "#B5161B") }) + LOGO(t) },
+  { t0: gapCut("f110b", "f102"), kind: "CU", subj: ["basil", "water"], scene: "safe", label: "CLOSE-UP: Basil, serious: And water and electricity do not mix. Ever. (a glass of water kept far from a bench circuit)", render: (t) => shotWater(t) + LOGO(t) },
 ];
 /* ---------------------------------------------------------------- THE PAYOFF ----------------------------------------------------------------
    A short WIDE back in the living room (a cut: no walk or run poses): Momo by the coffee table with the dark torch (its cap loose), Pip and
@@ -155,9 +212,9 @@ const SH_PAYOFF = () => [
    One sentence a card, "n of 3", the cream card with the yellow "✔ MARK SENTENCE" tab, the key words highlighted as read, the footer, "Write
    it this way in your exam."; the card flies in over a set (never the shot just before) while the reader pops big into the disc and says
    "Say it with me!", then the card alone, read by that buddy (lib.js markCard). The readers (teacher, 1 Dec: the buddy who LEARNT the fact in
-   the beat just before; the script's draft had Basil read all three): card 1 Basil (r106 "Round and round. Nothing gets used up. Noted.": he
-   thought the wires were too long and found the electricity goes all the way round a loop with no gaps); card 2 Momo (s105 "Click, on! Click,
-   off!": she worked the switch); card 3 Momo (a105 "The bulb never used it up. Got it.": her pick was wrong). */
+   the beat just before; the script's draft had Basil read all three): card 1 Basil (v2: s111e "No gaps, so the current flows all the way round,
+   and the bulb lights.": he guessed a newer battery); card 2 Momo (s113h: she worked the switch); card 3 Momo (a105 "The bulb never used it
+   up. Got it.": her pick was wrong). */
 const MSC = [
   { sid: "m1s", id: "m101", who: "basil", disc: P.basil, keyAt: [1, 2, 3, 4, 5, 6, 7], bgc: "#1E5A4A", size: 56, others: ["pip", "momo"], set: "room" },
   { sid: "m2s", id: "m102", who: "momo", disc: P.momo, keyAt: [0, 1, 2, 7, 8, 9, 10], bgc: "#2A4A7A", size: 52, others: ["pip", "basil"], set: "copper" },
@@ -224,7 +281,7 @@ const confettiBurst = (t, t0) => { if (t < t0) return ""; let s = ""; for (let i
    pills line up in the order Heart reads them (lib.js). KWLINE[i] = the read line of KW[i]. Each pops where the shot keeps a space free (o.at),
    never over a face, never in the shelf corner, with the chime. */
 [["BATTERY", "kwbat", { at: [1180, 160], size: 96 }], ["SWITCH", "kwsw", { at: [480, 260], size: 100 }], ["ELECTRIC CIRCUIT", "kwec", { at: [960, 600], size: 80 }],
- ["FILAMENT", "kwfil", { at: [1440, 560], size: 96 }], ["ELECTRIC CURRENT", "kwcur", { at: [1170, 150], size: 80 }], ["CLOSED CIRCUIT", "kwcc", { at: [800, 950], size: 72 }], ["OPEN CIRCUIT", "kwoc", { at: [960, 140], size: 76 }]]
+ ["FILAMENT", "kwfil", { at: [1440, 560], size: 96 }], ["ELECTRIC CURRENT", "kwcur", { at: [960, 590], size: 80 }], ["CLOSED CIRCUIT", "kwcc", { at: [800, 950], size: 72 }], ["OPEN CIRCUIT", "kwoc", { at: [960, 140], size: 76 }]]
   .forEach(([w, mk, o], i) => KW.push({ w, t: MK(mk) - .05, big: 1, from: o.at, i, o, tl: MK(mk) - .05 + KWHOLD + .5 }));
 KWLINE.push("hk_battery", "hk_switch", "hk_electric_circuit", "hk_filament", "hk_electric_current", "hk_closed_circuit", "hk_open_circuit");   // KWLINE[i] = the read-along line of KW[i] (the pop order)
 window.KWRC = { y0: 165, gap: 98, max: 1.4 };

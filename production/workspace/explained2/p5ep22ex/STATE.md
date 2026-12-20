@@ -1,4 +1,39 @@
 # P5 EP22 "Closed Circuits: Battery, Bulb, Switch, Electric Current | Why Won't the Torch Light? | P5 EP22": the NEW TheOneApp, Explained episode for P5 EP22. STATE (10 Dec 2026)
+
+## v2 SOCRATIC REWRITE (20 Dec 2026): read this first
+
+The teacher's rule: every scientific concept is worked out by the buddies in a 2-3 way exchange (a guess, the guess tested against something
+they see, then a buddy says the idea); Heart only asks, points and names the textbook word afterwards. Same method as P5 EP20 v2 and EP21 v2.
+The script is `SCRIPT_v2_socratic.md`; the lines live in `script.py` (v1 kept as `script_v1.py`; scene names and key-word marks unchanged;
+kept lines keep their v1 ids; o001 "Glug, glug!" removed). Everything below this section describes v1 (10 Dec) and still holds for the format.
+
+- Length 9:38.6 (578.57 s, 34,714 frames at 60 fps; v1 was 5:08). The optional cuts z113e / z116d were NOT needed (kept; their shots are
+  conditional on the lines, so cutting them from `script.py` still builds). Loudness -16.1 LUFS, true peak -3.6 dBTP, full decode 0 errors;
+  srt 252 cues, 0 overlaps (`out/finish.log`).
+- Output folder: `/home/user/render_store/p5ep22ex_fix` (`/dev/shm/p5ep22ex_fix` links to it): `p5ep22_ex.mp4`, `p5ep22_ex.srt`,
+  `p5ep22_thumb.jpg` (= `thumb_buddy.jpg`, Basil on electric blue, TORCH DARK?); `out/` and `voice/` here are symlinks into it (excluded in
+  `.git/info/exclude`). Voices: EP21's v2 `make_voice.py` plus the aligner words glug, bulb's, filament's, battery's.
+- Upload entry: `production/youtube/fixed_uploads/p5ep22ex.json`, publishAt 2026-12-25T00:00:00Z, both playlists after the EP21 v2 upload
+  FikNXJ-WriY. Chapters from the `tl_p1.json` scene starts (rounded up): 0:00, 0:22, 1:03, 3:49, 5:12, 7:12, 7:56, 8:50.
+- Shots: `s1.js` carries EP21's v2 helpers (`act`, `chipS`, `host`, `cuWith`, `roundPanel`, `picBg`, `fullPic`, `objPic`) plus `withHost`;
+  `s2.js` (zoom, ride) and `s3.js` (side, spot, answer, safe) rewritten for the v2 ids: a close-up with a round picture for every buddy
+  turn, hosts beside the inserts, Heart over inserts. New pictures: bulbPic, batPic, noBatPic, loopPic, switchPic, bulbCutPic, filPic,
+  joinPic; new inserts shotCircuitBig, shotBulbWhere, the in/out count on the ride (`shotInOut`). `sound_cues.js`: GUESS "hmm" and AHA
+  "bellting" lists, a tagpop per chip. v1 copies of s2/s3/sound_cues are in git history.
+- Faults found and fixed before the render: Basil cropped at the right on the loop ride (shot_rules iii/iv: moved in); GLOW! partly out of
+  frame in the answer push; two shots over 10 s (split at z113d and z116c with new inserts: the contacts again, the TERMINALS insert);
+  Momo's face under Basil in the shrink (Basil moved apart in the ride WIDE); THE SWITCH TOO!, SAME BATTERY. IT'S THE GAP., A LOOSE WIRE!
+  and WHERE MUST THE WIRES TOUCH? running into the key-word shelf; ELECTRIC CURRENT pop over the score bar (now in the loop); the switch
+  CLICK! over the shelf. After the render: the z113d split looked too alike (hold 11.5 s, shot_rules ii): now on a teal ground; two chunks
+  re-rendered.
+- Checks: shot_rules ALL RULES PASS on the census (112 shots, 0 cuts inside lines, 0 cropped runs, longest shot 9.93 s, 2 moves) and on
+  the video; face_cover_scan "no face covered"; hold_check longest 9.75 s, 0 over 10 s; camera_motion_check PASS. Stills of every shot
+  viewed before the render (4x4 sheets).
+- Old v1 copy: 6dOsLt0GiT4 (private, no publishAt, 0 views) DELETED 20 Dec per the rule (private + no publishAt + 0 views).
+- Result: uploaded 20 Dec 2026 as pwYS5Klf2FU (key explained-p5-ep22-closed-circuits-socratic1220): private, publishAt
+  2026-12-25T00:00:00Z, madeForKids true, embeddable true, PT9M39S; P5 playlist position 33 and Explained position 144, each right after
+  FikNXJ-WriY. Captions not uploaded (as EP20/EP21 v2); the srt is in the output folder.
+
 Built line for line from the vault script `Plans/videos/P5-new/p5_ep22_explained_script.md` (v5) on the template `../p5ep21ex/` (copied; never
 edited p4ep* or other p5ep*). Built with the 1 Dec rules (the 10 % countdown music, the card readers, three MY NOTES statements), the 3 Dec
 rules (a buddy never speaks without a moving mouth; every speech bubble starts with a capital letter; every insert on its own ground), the
