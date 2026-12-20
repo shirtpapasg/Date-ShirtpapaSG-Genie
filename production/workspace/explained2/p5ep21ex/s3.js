@@ -13,7 +13,7 @@
 // 34: the team on a cream ground (three panels round the jumping pupil, named): SIDE BY SIDE, A TEAM
 const TM = { x: 880, y: 620, k: 1.0 };
 function shotTeam(t, o = {}) { return softGround("#FFF6E4", "#FFFFFF", 341) + TF(TM.x, TM.y, TM.k, team521(t, { names: !o.bare }))
-    + (o.bare ? "" : chipA(t, MK("sside") - .1, 380, 150, "SIDE BY SIDE", 46, P.sun) + chipA(t, MK("steam") - .1, 1450, 990, "WORKING AS A TEAM", 44, "#fff", "#2F5F88")); }
+    + (o.bare ? "" : chipA(t, MK("sside") - .1, 380, 150, "SIDE BY SIDE", 46, P.sun) + chipA(t, LA("s110") + 2.2, 1450, 990, "THREE SYSTEMS", 44, "#fff", "#2F5F88")); }
 // fix 12 Dec (audit): food moving along the gut (gullet, stomach, the coiled intestine), in the digestive icon's own units
 const FOODP521 = [[0, -826], [-4, -790], [-6, -700], [-4, -612], [30, -586], [86, -566], [84, -520], [40, -500], [-50, -480], [-52, -458], [0, -470], [52, -468], [40, -446], [-16, -446], [-58, -430], [-24, -418], [40, -420]];
 const foodRun521 = (t) => [0, 1, 2, 3, 4].map((i) => { const u = (i / 5 + t * .12) % 1, [x, y] = along515(FOODP521, u); return `<circle cx="${n2(x)}" cy="${n2(y)}" r="7" fill="${FOODC519}" stroke="#8A4A10" stroke-width="2.5" opacity="${n2(Math.min(1, u * 10, (1 - u) * 10))}"/>`; }).join("");
@@ -23,15 +23,15 @@ function shotDig(t) { const r = clamp((t - MK("kwdig") - .2) / .7);
     + LAB(redTrace(ringTrace(560, 560, 372), r, 8)) + chipA(t, MK("kwdig") + 2.5, 560, 960, "DIGESTIVE SYSTEM", 46, "#fff", "#0A8F6A")
     + chipA(t, MK("sdf") - .1, 1250, 560, "DIGESTED FOOD", 46, "#fff", FOODC519) + chipA(t, MK("sblood") - .1, 1250, 700, "→ INTO THE BLOOD", 44, "#fff", "#B5162E"); }
 // 36: the respiratory system big in a round panel on a deep blue ground, red-traced: OXYGEN IN, CARBON DIOXIDE OUT (RESPIRATORY SYSTEM pops)
-function shotResp(t) { const r = clamp((t - MK("kwresp") - .2) / .7);
-  return softGround("#163F78", "#2F72B8", 361) + roundPanel(1150, 690, 280, `<rect x="870" y="410" width="560" height="560" fill="#FFFDF6"/>` + TF(1150, 700, 1.25 * (1 + .05 * Math.sin(2 * Math.PI * t / 2.6)), sysIcon(t * 1.4, 1, "resp"))   /* fix 12 Dec: the lungs breathe in and out */, "#FFFDF6", "rs521")
+function shotResp(t, o = {}) { const r = clamp((t - MK("kwresp") - .2) / .7);
+  return softGround(o.g0 || "#163F78", o.g1 || "#2F72B8", 361) + roundPanel(1150, 690, 280, `<rect x="870" y="410" width="560" height="560" fill="#FFFDF6"/>` + TF(1150, 700, 1.25 * (1 + .05 * Math.sin(2 * Math.PI * t / 2.6)), sysIcon(t * 1.4, 1, "resp"))   /* fix 12 Dec: the lungs breathe in and out */, "#FFFDF6", "rs521")
     + LAB(redTrace(ringTrace(1150, 690, 310), r, 8)) + chipA(t, MK("kwresp") + 2.5, 1150, 1030, "RESPIRATORY SYSTEM", 42, "#fff", "#1F7FB0")
     + chipA(t, MK("sox") - .1, 470, 620, "OXYGEN IN", 46, "#fff", OXC519) + chipA(t, MK("sco") - .1, 470, 760, "CARBON DIOXIDE OUT", 40, "#fff", COC519); }
 // 37: the team on a deep plum ground: the circulatory panel lit and red-traced (CIRCULATORY SYSTEM pops): TO AND FROM EVERY PART; then all three
 // glow together
 const TC3 = { x: 860, y: 600, k: .8 };
-function shotCirc(t) { const [cx, cy] = teamAt521(2, TC3.x, TC3.y, TC3.k), r = clamp((t - MK("kwcirc") - .2) / .7), all = clamp((t - LB("s104") + .9) / .5);
-  return softGround("#3A1E4A", "#5A2E6A", 371) + TF(TC3.x, TC3.y, TC3.k, team521(t, { lit: 2, all }))
+function shotCirc(t, o = {}) { const [cx, cy] = teamAt521(2, TC3.x, TC3.y, TC3.k), r = clamp((t - MK("kwcirc") - .2) / .7), all = o.all ? clamp((t - LA("s114c") - .6) / .5) : 0;
+  return softGround(o.g0 || "#3A1E4A", o.g1 || "#5A2E6A", 371) + TF(TC3.x, TC3.y, TC3.k, team521(t, { lit: 2, all }))
     + LAB(redTrace(ringTrace(cx, cy, 150), r, 8)) + chipA(t, MK("kwcirc") + 2.5, cx, cy + 175, "CIRCULATORY SYSTEM", 36, "#fff", "#B5162E")
     + chipA(t, MK("severy") - .1, 520, 1010, "TO AND FROM EVERY PART", 42, P.sun); }
 // 38 CU: Momo (one team!), the team small in a round panel beside her (a deep teal ground)
@@ -39,17 +39,77 @@ function shotMomoTeam(t) { return softGround("#0F4A5A", "#1E6A7A", 381) + roundP
     + stageCast("momo", 560, 1420, 1150, t, { look: 2, poses: [[0, "surprised"], [LA("s105") - .15, "sit"], [LB("s105") + .1, "cheer"]] }) + say("s105", 1000, 200, t, { maxW: 560 }); }
 // 39: the team on a warm gold ground: SKELETAL and MUSCULAR join it
 const TS = { x: 880, y: 540, k: .92 };
-function shotJoin(t) { const a = gapCut("s105", "s106");
+function shotJoin(t) { const a = gapCut("s105", "s115");
   return softGround("#FFE9B0", "#FFF6DA", 391) + TF(TS.x, TS.y, TS.k, team521(t, { all: 1, sm: 1, smt: Math.max(a + .2, MK("sskel") - .15) }))
     + chipA(t, MK("smove") - .1, 900, 1035, "HELP YOU MOVE", 44, "#fff", "#6A5A35"); }
+// v2 round pictures for the side-by-side close-ups
+const digPic = (t, px, py, r) => picBg("#FFFDF6")(t, px, py, r) + TF(px, py - 40 * r / 340, 2.7 * r / 340, sysIcon(t, 1, "dig") + `<g transform="scale(.5) translate(0 607)">${foodRun521(t)}</g>`);
+const respPic = (t, px, py, r) => picBg("#FFFDF6")(t, px, py, r) + TF(px, py + 10 * r / 280, 1.25 * r / 280 * (1 + .05 * Math.sin(2 * Math.PI * t / 2.6)), sysIcon(t * 1.4, 1, "resp"));
+const teamPic = (o = {}) => (t, px, py, r) => picBg("#FFF6E4")(t, px, py, r) + TF(px, py + 30 * r / 250, .36 * r / 250, team521(t, { all: 1, ...o }));
+const circPic = (t, px, py, r) => picBg("#FFF6E4")(t, px, py, r) + (() => { const k = r / 200, [cx, cy] = teamAt521(2, 0, 0, 1); return TF(px - cx * k, py - cy * k, k, team521(t, { lit: 2 })); })();
 const SH_SIDE = () => [
-  { t0: SCN.side.t0, kind: "INS", subj: ["team"], scene: "side", label: "INSERT: side by side: three panels round the jumping pupil (DIGESTIVE, RESPIRATORY, CIRCULATORY), joined by plain lines: SIDE BY SIDE, WORKING AS A TEAM", render: (t) => shotTeam(t) + HUD(t) },
-  { t0: gapCut("s101", "s102"), kind: "INS", subj: ["digestive"], scene: "side", label: "INSERT: the digestive system big, red-traced (DIGESTIVE SYSTEM pops): DIGESTED FOOD → INTO THE BLOOD", render: (t) => shotDig(t) + HUD(t) },
-  { t0: kwCut("s102", "s103", "kwdig"), kind: "INS", subj: ["respiratory"], scene: "side", label: "INSERT: the respiratory system big, red-traced (RESPIRATORY SYSTEM pops): OXYGEN IN, CARBON DIOXIDE OUT", render: (t) => shotResp(t) + HUD(t) },
-  { t0: kwCut("s103", "s104", "kwresp"), kind: "INS", subj: ["circulatory", "team-glow"], scene: "side", label: "INSERT: the circulatory panel lit and red-traced (CIRCULATORY SYSTEM pops): TO AND FROM EVERY PART; then the three panels glow together", render: (t) => shotCirc(t) + HUD(t) },
-  { t0: kwCut("s104", "s105", "kwcirc"), kind: "CU", subj: ["momo", "team"], scene: "side", label: "CLOSE-UP: Momo: Three systems, one team! (the team in a round panel beside her)", render: (t) => shotMomoTeam(t) + HUD(t) },
-  { t0: gapCut("s105", "s106"), kind: "INS", subj: ["team-join"], scene: "side", label: "INSERT: SKELETAL and MUSCULAR join the team: HELP YOU MOVE", render: (t) => shotJoin(t) + HUD(t) },
+  { t0: SCN.side.t0, kind: "INS", subj: ["team"], scene: "side", label: "INSERT: side by side: three panels round the jumping pupil (DIGESTIVE, RESPIRATORY, CIRCULATORY), joined by plain lines: SIDE BY SIDE", render: (t) => shotTeam(t) + HUD(t) },
+  /* v2 SOCRATIC: each system worked out by the buddies before Heart names it (s111-s111g, s112-s112i, s113-s113g), then the team (s114-s115c) */
+  { t0: gapCut("s110", "s111"), kind: "CU", subj: ["basil", "lungs-guess"], scene: "side", label: "CLOSE-UP: Basil (the lungs in a round panel): From the lungs, with the air. Obviously.",
+    render: (t) => cuWith(t, "basil", "s111b", { g0: "#3A2A5A", g1: "#54407A", seed: 701, pic: respPic, pre: "thinking", post: "arms_crossed",
+      over: (t, px, py, r) => chipS(t, MK("sair") - .1, px, py - r - 50, "FROM THE AIR?", 46, "#fff", "#8E86A8") }) + HUD(t) },
+  { t0: gapCut("s111b", "s111c"), kind: "INS", subj: ["digestive"], scene: "side", label: "INSERT: the first system big: food moving along the gut (DIGESTIVE SYSTEM pops later)", render: (t) => shotDig(t) + HUD(t) },
+  { t0: gapCut("s111c", "s111d"), kind: "CU", subj: ["momo", "digestive"], scene: "side", label: "CLOSE-UP: Momo (the gut in a round panel): Ooh! Down to the stomach and the intestines. It gets broken down there!",
+    render: (t) => cuWith(t, "momo", "s111d", { side: "R", g0: "#1E6B4A", g1: "#3FA273", seed: 703, pic: digPic, pre: "surprised", post: "cheer", cx: 1290,
+      over: (t, px, py, r) => chipS(t, MK("sbroken") - .1, px, py + r + 50, "BROKEN DOWN", 46, P.sun) }) + HUD(t) },
+  { t0: gapCut("s111d", "s111e"), kind: "CU", subj: ["pip", "digestive"], scene: "side", label: "CLOSE-UP: Pip (the gut in a round panel): Um... it breaks down food, so digested food can enter the blood!",
+    render: (t) => cuWith(t, "pip", "s111e", { g0: "#2A3A6A", g1: "#3E4E8E", seed: 705, pic: digPic, pre: "thinking", post: "cheer",
+      over: (t, px, py, r) => chipS(t, MK("sdf") - .1, px, py - r - 50, "DIGESTED FOOD", 44, "#fff", FOODC519) + chipS(t, MK("sblood") - .1, px, py + r + 50, "→ INTO THE BLOOD", 42, "#fff", "#B5162E") }) + HUD(t) },
+  { t0: gapCut("s111e", "s111f"), kind: "INS", subj: ["digestive-name"], scene: "side", label: "INSERT: the digestive system big, red-traced (DIGESTIVE SYSTEM pops): DIGESTED FOOD → INTO THE BLOOD", render: (t) => shotDig(t) + HUD(t) },
+  { t0: kwCut("s111f", "s111g", "kwdig"), kind: "CU", subj: ["basil", "food-not-air"], scene: "side", label: "CLOSE-UP: Basil (the gut in a round panel): Hmm. From food, not from the air. Noted.",
+    render: (t) => cuWith(t, "basil", "s111g", { side: "R", g0: "#5A3A1A", g1: "#7A5430", seed: 707, pic: digPic, pre: "oops", post: "arms_crossed", cx: 1290,
+      over: (t, px, py, r) => chipS(t, LA("s111g") + .6, px, py + r + 50, "FROM FOOD, NOT AIR", 42, P.sun) }) + HUD(t) },
+  { t0: gapCut("s111g", "s112"), kind: "INS", subj: ["respiratory"], scene: "side", label: "INSERT: the second system big: the lungs breathing in and out", render: (t) => shotResp(t) + HUD(t) },
+  { t0: gapCut("s112", "s112b"), kind: "CU", subj: ["momo", "lungs"], scene: "side", label: "CLOSE-UP: Momo (the lungs in a round panel): Ooh! The lungs!",
+    render: (t) => cuWith(t, "momo", "s112b", { g0: "#163F78", g1: "#2F72B8", seed: 709, pic: respPic, pre: "surprised", post: "cheer",
+      over: (t, px, py, r) => chipS(t, MK("slungs") - .1, px, py - r - 50, "THE LUNGS!", 46, P.sun) }) + HUD(t) },
+  { t0: gapCut("s112b", "s112c"), kind: "CU", subj: ["pip", "lungs-guess"], scene: "side", label: "CLOSE-UP: Pip (the lungs in a round panel): Um... carbon dioxide?",
+    render: (t) => cuWith(t, "pip", "s112d", { side: "R", g0: "#3A4A1E", g1: "#54683A", seed: 711, pic: respPic, pre: "thinking", post: "thinking", cx: 1290,
+      over: (t, px, py, r) => chipS(t, LA("s112d") + .5, px, py + r + 50, "TAKE IN CARBON DIOXIDE?", 38, "#fff", "#8E86A8") }) + HUD(t) },
+  { t0: gapCut("s112d", "s112e"), kind: "CU", subj: ["basil", "sign"], scene: "side", label: "CLOSE-UP: Basil (the muscle's sign from the ride in a round panel): Oxygen. And carbon dioxide went the other way, out through the lungs.",
+    render: (t) => cuWith(t, "basil", "s112f", { g0: "#1E4A3A", g1: "#2E6A54", seed: 713, pic: musclePic(1), pre: "thinking", post: "arms_crossed",
+      over: (t, px, py, r) => chipS(t, LA("s112e") + .8, px, py - r - 50, "THE MUSCLE'S SIGN", 42, "#fff", "#2F5F88") }) + HUD(t) },
+  { t0: gapCut("s112f", "s112g"), kind: "INS", subj: ["respiratory-io", "momo"], scene: "side", label: "INSERT (Momo the host): the lungs big: OXYGEN IN, CARBON DIOXIDE OUT as Momo says it (RESPIRATORY SYSTEM pops)",
+    render: (t) => withHost3(t, shotResp(t), "momo", "s112g", 1720, 1075, 330, { flip: true, pre: "surprised", post: "cheer", bx: 1300, by: 200 }) + HUD(t) },
+  { t0: gapCut("s112g", "s112h"), kind: "INS", subj: ["respiratory-io-big", "kw"], scene: "side", label: "INSERT: the lungs big, OXYGEN IN, CARBON DIOXIDE OUT (RESPIRATORY SYSTEM pops, Heart)",
+    render: (t) => shotResp(t, { g0: "#FFE3CC", g1: "#FFF8F0" }) + HUD(t) },
+  { t0: kwCut("s112h", "s112i", "kwresp"), kind: "CU", subj: ["pip", "in-out"], scene: "side", label: "CLOSE-UP: Pip (the lungs in a round panel): Um... in with oxygen, out with carbon dioxide. Got it.",
+    render: (t) => cuWith(t, "pip", "s112i", { g0: "#0F4A5A", g1: "#1E6A7A", seed: 715, pic: respPic, pre: "thinking", post: "cheer",
+      over: (t, px, py, r) => chipS(t, LA("s112i") + .3, px - 120, py - r - 50, "OXYGEN IN", 42, "#fff", OXC519) + chipS(t, LA("s112i") + 1.4, px, py + r + 50, "CARBON DIOXIDE OUT", 40, "#fff", COC519) }) + HUD(t) },
+  { t0: gapCut("s112i", "s113"), kind: "INS", subj: ["circulatory"], scene: "side", label: "INSERT: the third system: the circulatory panel lit (the heart and blood vessels)", render: (t) => shotCirc(t) + HUD(t) },
+  { t0: gapCut("s113", "s113b"), kind: "CU", subj: ["momo", "makes"], scene: "side", label: "CLOSE-UP: Momo (the circulatory panel in a round panel): Ooh! It makes the oxygen?",
+    render: (t) => cuWith(t, "momo", "s113b", { side: "R", g0: "#3A1E4A", g1: "#5A2E6A", seed: 717, pic: circPic, pre: "thinking", post: "thinking", cx: 1290,
+      over: (t, px, py, r) => chipS(t, MK("smakes") - .1, px, py + r + 50, "MAKES OXYGEN?", 44, "#fff", "#8E86A8") }) + HUD(t) },
+  { t0: gapCut("s113b", "s113c"), kind: "CU", subj: ["basil", "drop"], scene: "side", label: "CLOSE-UP: Basil (the red drop from the ride in a round panel): It carried oxygen and digested food to the muscle.",
+    render: (t) => cuWith(t, "basil", "s113d", { g0: "#5A0E20", g1: "#7A1E30", seed: 719, pic: dropPic, pre: "sit", post: "sit",
+      over: (t, px, py, r) => chipS(t, MK("scarried") - .1, px, py - r - 50, "TO THE MUSCLE", 44, "#fff", "#B5162E") }) + HUD(t) },
+  { t0: gapCut("s113d", "s113e"), kind: "CU", subj: ["pip", "every-part"], scene: "side", label: "CLOSE-UP: Pip (the body outline, its vessels lit, in a round panel): Um... and it carried carbon dioxide away. To and from every part of the body!",
+    render: (t) => cuWith(t, "pip", "s113e", { side: "R", g0: "#2A3A6A", g1: "#3E4E8E", seed: 721, pic: (t, px, py, r) => picBg("#FFF6F4")(t, px, py, r) + TF(px, py + r * .97, r * .0019, body519(t, { lit: { heart: 1, vessels: 1 }, flow: 1 })), pre: "thinking", post: "cheer", cx: 1290,
+      over: (t, px, py, r) => chipS(t, MK("severy") - .1, px, py + r + 50, "TO AND FROM EVERY PART", 40, P.sun) }) + HUD(t) },
+  { t0: gapCut("s113e", "s113f"), kind: "INS", subj: ["circulatory-name"], scene: "side", label: "INSERT: the circulatory panel lit and red-traced (CIRCULATORY SYSTEM pops): TO AND FROM EVERY PART", render: (t) => shotCirc(t) + HUD(t) },
+  { t0: kwCut("s113f", "s113g", "kwcirc"), kind: "CU", subj: ["momo", "carries"], scene: "side", label: "CLOSE-UP: Momo (the circulatory panel in a round panel): Ooh. It carries the oxygen. It doesn't make it.",
+    render: (t) => cuWith(t, "momo", "s113g", { g0: "#6A2A3A", g1: "#8A3E50", seed: 723, pic: circPic, pre: "oops", post: "cheer",
+      over: (t, px, py, r) => chipS(t, LA("s113g") + .5, px, py - r - 50, "CARRIES, NOT MAKES", 42, P.sun) }) + HUD(t) },
+  { t0: gapCut("s113g", "s114"), kind: "CU", subj: ["basil", "alone"], scene: "side", label: "CLOSE-UP: Basil (the circulatory panel in a round panel): The circulatory system could. It does all the delivering. Obviously.",
+    render: (t) => cuWith(t, "basil", "s114b", { side: "R", g0: "#3A2A5A", g1: "#54407A", seed: 725, pic: circPic, pre: "thinking", post: "arms_crossed", cx: 1290,
+      over: (t, px, py, r) => chipS(t, MK("salone") - .1, px, py + r + 50, "ONE SYSTEM ALONE?", 42, "#fff", "#8E86A8") }) + HUD(t) },
+  { t0: gapCut("s114b", "s114c"), kind: "INS", subj: ["team-glow"], scene: "side", label: "INSERT: all three panels glow together, joined (Heart)",
+    render: (t) => shotCirc(t, { all: 1, g0: "#FFEFD2", g1: "#FFFFFF" }) + HUD(t) },
+  { t0: gapCut("s114c", "s114d"), kind: "INS", subj: ["team-glow", "pip"], scene: "side", label: "INSERT (Pip the host): all three panels glow together, joined; Pip: Um... from the other two. Without them, the blood has nothing to deliver.",
+    render: (t) => withHost3(t, shotCirc(t, { all: 1 }), "pip", "s114d", 1720, 1075, 340, { flip: true, pre: "thinking", post: "cheer", bx: 1300, by: 200 }) + HUD(t) },
+  { t0: gapCut("s114d", "s105"), kind: "CU", subj: ["momo", "team"], scene: "side", label: "CLOSE-UP: Momo: Three systems, one team! (the team in a round panel beside her)", render: (t) => shotMomoTeam(t) + HUD(t) },
+  { t0: gapCut("s105", "s115"), kind: "INS", subj: ["team-join", "basil"], scene: "side", label: "INSERT (Basil the host): SKELETAL and MUSCULAR join the team as Basil names them: HELP YOU MOVE",
+    render: (t) => withHost3(t, shotJoin(t), "basil", "s115b", 1730, 1075, 360, { flip: true, pre: "thinking", post: "arms_crossed", bx: 1300, by: 200 }) + HUD(t) },
+  { t0: gapCut("s115b", "s115c"), kind: "CU", subj: ["momo", "team-all"], scene: "side", label: "CLOSE-UP: Momo (the whole team in a round panel): Ooh! Even more teammates. All our systems work together!",
+    render: (t) => cuWith(t, "momo", "s115c", { side: "R", g0: "#5A3A1A", g1: "#7A5430", seed: 727, pic: teamPic({ sm: 1, smt: -9 }), pre: "surprised", post: "cheer", cx: 1290,
+      over: (t, px, py, r) => chipS(t, MK("stog") - .1, px, py + r + 50, "ALL WORK TOGETHER!", 44, P.sun) }) + HUD(t) },
 ];
+const withHost3 = (t, base, who, ids, x, y, h, o = {}) => base + host(who, x, y, h, t, ids, o.pre || "thinking", o.post || "sit", { flip: !!o.flip }) + [].concat(ids).map((id) => say(id, o.bx || 960, o.by || 200, t, { maxW: 600 })).join("");
 /* ---------------------------------------------------------------- spot the mistake: Basil's notes ---------------------------------------------------------------- */
 const noteLit = (t) => [t >= LA("n101") - .1 && t < LB("n101") + .3 ? 1 : 0, t >= LA("n102") - .1 && t < LB("n102") + .3 ? 1 : 0, t >= LA("n102b") - .1 && t < LB("n102b") + .6 ? 1 : 0];
 const fixState = (t) => ({ strike: clamp((t - MK("strike") + .1) / .45), fix: clamp((t - MK("fixw") + .1) / 1.3) });
@@ -88,10 +148,14 @@ const SH_SPOT = () => [
     render: (t) => spotBG(t, 600) + TF(EZ.x, EZ.y, EZ.k, easelB521(t, { lit: noteLit(t) })) + stageCast("basil", 1690, 1092, 360, t, { flip: true, look: -4 - 3 * Math.sin(t * 1.4), poses: [[0, "sit"], [LA("n102") - .15, "pointing"], [LA("n102") + 1.6, "sit"], [LA("n102b") - .15, "thinking"]], jump: [[LA("n102") - .12, 12], [LA("n102b") - .12, 12]] }) + say("n102", 880, 170, t, { maxW: 640, size: 40 }) + say("n102b", 880, 170, t, { maxW: 640, size: 40 }) + HUD(t) },
   { t0: gapCut("n102b", "n103"), kind: "INS", subj: ["prompt"], scene: "spot", label: "INSERT: SPOT THE MISTAKE? CROSS YOUR ARMS! (the YOU arms crossed; the easel small behind)", away: 1, render: (t) => shotPrompt(t) + HUD(t) },
   { t0: LB("n103") + .2, kind: "CARD", subj: ["spot-ring"], scene: "spot", label: "CARD: the arms-crossed ring (5 s), all three lines of the notes big beside it; Basil small, shy", render: (t) => shotSpotRing(t) + HUD(t) },
-  { t0: MK("bells") + .9, kind: "INS", subj: ["easel-fix", "basil"], scene: "spot", label: "INSERT: 'air' struck through in red; 'The heart beats faster to pump more blood to the muscles.' in green under it; Basil shy at the side", away: 1,
-    render: (t) => spotBG(t, 1300) + TF(EZ.x, EZ.y, EZ.k, easelB521(t, { lit: [0, 0, 0], ...fixState(t) })) + stageCast("basil", 1740, 1080, 340, t, { flip: true, look: -3 - 2 * Math.sin(t * 1.2), poses: [[0, "oops"]], keepPose: true, jump: [[MK("strike") + .1, 10]] }) + HUD(t) },
-  { t0: gapCut("n104", "n105"), kind: "CU", subj: ["basil"], scene: "spot", label: "CLOSE-UP: Basil shy (oops before and after his line; his talking painting while he speaks), the corrected line beside him",
-    render: (t) => softGround("#1E4A3A", "#2E6A54", 471) + LAB(TF(1400, 740, .8, fixedCard())) + stageCast("basil", 640, 1430, 1150, t, { look: 2, poses: [[0, "oops"], [LA("n105") - .15, "sit"], [LB("n105") + .1, "oops"]] }) + say("n105", 900, 190, t, { maxW: 560 }) + HUD(t) },
+  /* v2 SOCRATIC: the fix is Momo's (n110, n110b), from the red drop they rode; Basil shy at the side */
+  { t0: MK("bells") + .9, kind: "INS", subj: ["easel-fix", "momo"], scene: "spot", label: "INSERT (Momo the host): 'air' struck through in red; 'The heart beats faster to pump more blood to the muscles.' in green under it; Momo: Line three! We rode a red drop. The heart pumps blood, not air!", away: 1,
+    render: (t) => spotBG(t, 1300) + TF(EZ.x, EZ.y, EZ.k, easelB521(t, { lit: [0, 0, 0], ...fixState(t) })) + host("momo", 1740, 1080, 360, t, "n110", "pointing", "cheer", { flip: true }) + say("n110", 1300, 200, t, { maxW: 600 }) + HUD(t) },
+  { t0: gapCut("n110", "n110b"), kind: "CU", subj: ["momo", "drop"], scene: "spot", label: "CLOSE-UP: Momo (the red drop with OXYGEN and DIGESTED FOOD in a round panel): And the blood carries oxygen and digested food to the muscles.",
+    render: (t) => cuWith(t, "momo", "n110b", { side: "R", g0: "#5A0E20", g1: "#7A1E30", seed: 801, pic: fullPic((t) => shotRush(t, { bare: 1 }) + raft(t, 960, 640, 300, { tags: [["OXYGEN", 1], ["DIGESTED FOOD", 1]], tz: 30 }), 960, 620, 1.4), pre: "cheer", post: "cheer", cx: 1290,
+      over: (t, px, py, r) => chipS(t, LA("n110b") + 1.2, px, py + r + 50, "BLOOD, NOT AIR", 46, "#fff", "#B5162E") }) + HUD(t) },
+  { t0: gapCut("n110b", "n105"), kind: "CU", subj: ["basil"], scene: "spot", label: "CLOSE-UP: Basil shy (oops before and after his line; his talking painting while he speaks), the corrected line beside him",
+    render: (t) => softGround("#1E4A3A", "#2E6A54", 471) + LAB(TF(1500, 740, .68, fixedCard())) + stageCast("basil", 610, 1430, 1050, t, { look: 2, poses: [[0, "oops"], [LA("n105") - .15, "sit"], [LB("n105") + .1, "oops"]] }) + say("n105", 900, 190, t, { maxW: 560 }) + HUD(t) },
   { t0: gapCut("n105", "n106"), kind: "MED", subj: ["pip", "momo", "basil", "easel"], scene: "spot", label: "MEDIUM: the easel, the MARK SENTENCE strip; Pip reads it (confident), Momo arms crossed, Basil shy",
     render: (t) => spotBG(t, 1000) + TF(920, 800, .4, easelB521(t, { strike: 1, fix: 1 })) + markStrip(t, "n106", 930, ["heart", "pumps", "blood"], 960, 6)
       + stageCast("pip", 230, 900, 300, t, { look: 3, poses: [[0, "pointing"], [LA("n106") - .15, "sit"], [LB("n106") + .1, "cheer"]] }) + stageCast("momo", 1420, 900, 310, t, { flip: true, look: -3, poses: [[0, "arms_crossed"]] }) + stageCast("basil", 1740, 902, 320, t, { flip: true, look: -3, poses: [[0, "oops"]], keepPose: true })
@@ -109,20 +173,32 @@ function shotFlatSteep(t) { const r = clamp((t - MK("asteep") + .1) / .7);
   return softGround("#EFE8FA", "#FFFFFF", 511) + roundPanel(COL2[0], 540, 290, flat, "#D6EEFF", "fs521a") + roundPanel(COL2[1], 540, 290, hillP, "#D6EEFF", "fs521b")
     + TF(COL2[0], 915, .62, hbIcon521(t, { bpm: 75, w: 380 })) + TF(COL2[1], 915, .62, hbIcon521(t, { bpm: 135, w: 380 })) + LAB(redTrace(`M${COL2[1] - 205} 848 H${COL2[1] + 205} V982 H${COL2[1] - 205}Z`, r, 7))
     + chipA(t, SCN.answer.t0, COL2[0], 190, "FLAT GROUND", 42, "#fff", "#2E7A28") + chipA(t, MK("asteep") - .1, COL2[1], 190, "STEEP HILL", 42, "#fff", "#8A3A1E")
-    + chipA(t, MK("avig") - .1, 1560, 640, "MORE VIGOROUS", 42, P.sun) + chipA(t, MK("aneed") - .1, 760, 996, "NEEDS MORE OXYGEN AND DIGESTED FOOD", 34, "#fff", "#7A1630"); }
+    + chipA(t, LA("a110") + 1.0, 1560, 640, "HEART RATE?", 42, "#fff", "#8E1428"); }
 // 52: the hill pupil see-through on a sky ground: the heart glowing faster, the blood speeding to the leg muscles: PUMPS FASTER, MORE QUICKLY
-function shotClimbSee(t, o = {}) { const x = 900 + 46 * Math.max(0, t - gapCut("a102", "a103")), y = slopeY521(x) + 240;   /* fix 12 Dec (audit): he climbs along the slope */
+function shotClimbSee(t, o = {}) { const x = 900 + 46 * Math.max(0, t - (o.t0 || gapCut("a111c", "a111d"))), y = slopeY521(x) + 240;   /* fix 12 Dec (audit): he climbs along the slope */
   return `<rect width="1920" height="1080" fill="#DDF0FF"/><g transform="translate(0 240)">${slope521(t, { sky: "#DDF0FF" })}</g>` + TF(x, y + 4, 1, climbSee521(t, { k: 2.1, bpm: 135, flow: 1.6 }))
     + (o.bare ? "" : chipA(t, MK("aheart") - .1, 430, 420, "PUMPS FASTER", 52, P.sun) + chipA(t, MK("adel") - .1, 430, 560, "BLOOD DELIVERS MORE QUICKLY", 36, "#fff", "#B5162E")); }
+const flatSteepPic = fullPic((t) => shotFlatSteep(t), 760, 560, 1.0);
 const SH_ANSWER = () => [
-  { t0: SCN.answer.t0, kind: "INS", subj: ["cards-answer"], scene: "answer", label: "INSERT: the answer: card 2 (higher) lights up: THE ANSWER", away: 1,
+  /* v2 SOCRATIC: the answer worked out by the buddies (a110-a111f) before Heart gives it (a112) */
+  { t0: SCN.answer.t0, kind: "INS", subj: ["flat-steep"], scene: "answer", label: "INSERT: side by side: FLAT GROUND | STEEP HILL, the heartbeat icons (the hill one red-traced): HEART RATE?", render: (t) => shotFlatSteep(t) + HUD(t) },
+  { t0: gapCut("a110", "a111"), kind: "CU", subj: ["basil", "flat-steep"], scene: "answer", label: "CLOSE-UP: Basil (FLAT | STEEP in a round panel): Hmm. Walking up a steep hill is harder work. It's more vigorous.",
+    render: (t) => cuWith(t, "basil", "a111", { g0: "#3A2A5A", g1: "#54407A", seed: 901, pic: flatSteepPic, pre: "thinking", post: "arms_crossed",
+      over: (t, px, py, r) => chipS(t, MK("avig") - .1, px, py - r - 50, "MORE VIGOROUS", 46, P.sun) }) + HUD(t) },
+  { t0: gapCut("a111", "a111b"), kind: "CU", subj: ["momo", "sign"], scene: "answer", label: "CLOSE-UP: Momo (the muscle's sign from the ride in a round panel): Ooh! They need more oxygen and digested food, like the sign said!",
+    render: (t) => cuWith(t, "momo", "a111c", { side: "R", g0: "#1E4A3A", g1: "#2E6A54", seed: 903, pic: musclePic(1), pre: "thinking", post: "cheer", cx: 1290,
+      over: (t, px, py, r) => chipS(t, MK("aneed") - .1, px, py + r + 50, "NEED MORE", 46, "#fff", "#7A1630") }) + HUD(t) },
+  { t0: gapCut("a111c", "a111d"), kind: "INS", subj: ["climb-see", "pip"], scene: "answer", label: "INSERT (Pip the host): the hill pupil outline: the heart glowing faster, red drops speeding to the legs; Pip: Um... the heart beats faster, and red drops rush to the legs!",
+    render: (t) => withHost3(t, shotClimbSee(t), "pip", "a111e", 220, 1075, 330, { pre: "thinking", post: "cheer", bx: 700, by: 200 }) + HUD(t) },
+  { t0: gapCut("a111e", "a111f"), kind: "CU", subj: ["momo", "heartbeat-fast"], scene: "answer", label: "CLOSE-UP: Momo (a fast heartbeat in a round panel): Ooh! So the blood delivers them more quickly. The heart rate goes up!",
+    render: (t) => cuWith(t, "momo", "a111f", { g0: "#6A2A3A", g1: "#8A3E50", seed: 905, pic: heartBeatPic(135), pre: "surprised", post: "cheer",
+      over: (t, px, py, r) => chipS(t, LB("a111f") - 1.3, px, py - r - 50, "HEART RATE GOES UP!", 44, P.sun) }) + HUD(t) },
+  { t0: gapCut("a111f", "a112"), kind: "INS", subj: ["cards-answer"], scene: "answer", label: "INSERT: the answer: card 2 (higher) lights up: THE ANSWER", away: 1,
     render: (t) => bg("daystage") + stageQ(t, QTXT) + cards3(t, [480, 960, 1440], 600, .95, { glow: (n) => n === 2 && t >= MK("anumber") - .1 ? 1 : 0, stamp: (n) => n === 2 ? ["THE ANSWER", MK("a2") + .2] : null, kf: (n) => n === 2 && t >= MK("anumber") - .1 ? 1 + .03 * Math.sin(t * 4.5) : 1 + .012 * Math.sin(t * 2 + n) }) + HUD(t) },
-  { t0: gapCut("a101", "a102"), kind: "INS", subj: ["flat-steep"], scene: "answer", label: "INSERT: side by side: FLAT GROUND | STEEP HILL, the heartbeat icon faster on the hill (red-traced): MORE VIGOROUS, NEEDS MORE OXYGEN AND DIGESTED FOOD", render: (t) => shotFlatSteep(t) + HUD(t) },
-  { t0: gapCut("a102", "a103"), kind: "INS", subj: ["climb-see"], scene: "answer", label: "INSERT: the hill pupil outline: the heart glowing faster, red drops speeding to the legs: PUMPS FASTER, BLOOD DELIVERS MORE QUICKLY", render: (t) => shotClimbSee(t) + HUD(t) },
-  { t0: gapCut("a103", "a104"), kind: "WIDE", subj: ["score", "basil"], scene: "answer", label: "WIDE: the score: YOU +1, Basil +1",
+  { t0: gapCut("a112", "a104"), kind: "WIDE", subj: ["score", "basil"], scene: "answer", label: "WIDE: the score: YOU +1, Basil +1",
     render: (t) => bg("stage") + stageCast("momo", 480, 1040, 390, t, { poses: [[0, "sit"]], look: 3 }) + stageCast("pip", 860, 1040, 380, t, { poses: [[0, "sit"]] }) + stageCast("basil", 1240, 1040, 400, t, { flip: true, achieved: true, look: -3, poses: [[0, "sit"], [MK("coin"), "cheer"], [MK("coin") + 1.4, "sit"]] }) + coin(t, MK("coin"), 1240, 420) + HUD(t) },
   { t0: gapCut("a104", "a105"), kind: "CU", subj: ["momo", "heartbeat"], scene: "answer", label: "CLOSE-UP: Momo: Ooh. Tired legs need more, not less. Got it. (oops before her line; a fast heartbeat in a round panel beside her)",
-    render: (t) => softGround("#6A2A3A", "#8A3E50", 541) + roundPanel(1300, 700, 250, `<rect x="1050" y="450" width="500" height="500" fill="#FFF0F3"/>` + TF(1320, 700, .72, hbIcon521(t, { bpm: 135, w: 360 })), "#FFF0F3", "mh521")
+    render: (t) => softGround("#2A3A6A", "#3E4E8E", 541) + roundPanel(1300, 700, 250, `<rect x="1050" y="450" width="500" height="500" fill="#FFF0F3"/>` + TF(1320, 700, .72, hbIcon521(t, { bpm: 135, w: 360 })), "#FFF0F3", "mh521")
       + stageCast("momo", 600, 1420, 1150, t, { look: 2, poses: [[0, "oops"], [LA("a105") - .15, "sit"], [LB("a105") + .15, "cheer"]] }) + say("a105", 1060, 190, t, { maxW: 600 }) + HUD(t) },
 ];
 /* ---------------------------------------------------------------- THE PAYOFF ----------------------------------------------------------------

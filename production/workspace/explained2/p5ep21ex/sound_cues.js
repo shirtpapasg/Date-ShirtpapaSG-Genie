@@ -27,7 +27,7 @@ window.CUES = (() => { const ev = [], E = (t, k, v) => { if (isFinite(t)) ev.pus
   //      ZOOM! (the dive: whooshbig); the bars rise (a rise each) and their traces (markers); SITTING STILL, MARCHING, JUMPING (tagpops); Pip
   //      (softpop); the trend lines (markers), MORE VIGOROUS: HIGHER
   E(S.zoom.t0 + .2, "tagpop", 1); E(S.zoom.t0 + .6, "heartbeat"); E(mk("zbeats") - .1, "tagpop", 2);
-  E(LA("z102") + .2, "breathe"); E(mk("zbreaths") - .1, "tagpop", 3);
+  E(LA("z112") + .3, "breathe"); E(LA("z112b") + .2, "breathe"); E(LA("z111c") + .4, "tagpop", 1); E(mk("zbreaths") - .1, "tagpop", 3);
   E(mk("move") - .02, "whooshbig");
   [["zsit", "z75", "z20"], ["zmarch", "z105", "z30"], ["zjump", "z140", "z45"]].forEach(([a, h, b], i) => { E(mk(a) - .1, "tagpop", i + 1); E(mk(a) - .05, "rise", i); E(mk(h) - .1, "marker"); E(mk(b) - .1, "marker"); });
   E(B("z107") + .1, "softpop", 2); E(mk("zhr") - .15, "marker"); E(mk("zbr") - .15, "marker"); E(mk("kwvig") + 2.4, "tagpop", 1);
@@ -36,20 +36,28 @@ window.CUES = (() => { const ev = [], E = (t, k, v) => { if (isFinite(t)) ev.pus
   //      (whoosh; MORE QUICKLY); the riders hop off and on (hops); Basil (hmm); Pip: a cheer hit; POP! back
   { const c = TRX.cue("shrink", TRS, mk("shrinkmove")); E(c.t, c.k); } /* the transition kit's SHRINK IN sound */
   E(mk("shrinkmove") + TRX.dur(TRS, "shrink") + .1, "whoosh"); E(B("r102") + .1, "softpop", 1);
-  E(gapCut("r102", "r103") + .1, "glow", 0); E(mk("rneed") - .1, "tagpop", 1); E(mk("rox") - .1, "tagpop", 2); E(mk("rdf") - .1, "tagpop", 3);
-  E(gapCut("r103", "r104") + .3, "breathe"); E(gapCut("r103", "r104") + 1.2, "breathe"); E(mk("rbreathe") - .1, "tagpop", 1); E(mk("rin") - .1, "tagpop", 2); E(mk("rout") - .1, "tagpop", 3);
-  E(gapCut("r104", "r105") + .25, "heartbeat"); E(gapCut("r104", "r105") + .6, "heartbeat"); E(mk("rheart") - .1, "tagpop", 1); E(mk("rdel") - .2, "whoosh"); E(mk("rquick") - .1, "tagpop", 2);
-  { const h0 = gapCut("r105", "r106"); E(h0 + .4, "hop", 0); E(h0 + .9, "hop", 1); E(h0 + 1.6, "hop", 2); } E(B("r106") + .1, "hmm");
+  E(gapCut("r111e", "r112") + .1, "glow", 0); E(LA("r112c") + .3, "tagpop", 1); E(LA("r112c") + .55, "tagpop", 2); E(LA("r112c") + .8, "tagpop", 3);
+  E(gapCut("r113b", "r113c") + .3, "breathe"); E(gapCut("r113b", "r113c") + 1.2, "breathe"); E(mk("rbreathe") - .1, "tagpop", 1); E(mk("rin") - .1, "tagpop", 2); E(mk("rout") - .1, "tagpop", 3);
+  E(gapCut("r114b", "r114c") + .25, "heartbeat"); E(gapCut("r114b", "r114c") + .6, "heartbeat"); E(mk("rheart") - .1, "tagpop", 1); E(mk("rdel") - .2, "whoosh"); E(mk("rquick") - .1, "tagpop", 2);
+  { const h0 = gapCut("r114e", "r106"); E(h0 + .4, "hop", 0); E(h0 + .9, "hop", 1); E(h0 + 1.6, "hop", 2); } E(B("r106") + .1, "hmm");
   E(B("r107") + .1, "cheerhit");
   { const c = TRX.cue("pop", TRS, mk("popmove")); E(c.t, c.k); } /* the kit's POP! BACK sound */
   // ---- side by side: the team (SIDE BY SIDE, WORKING AS A TEAM); the digestive system (the trace: a marker; DIGESTED FOOD, INTO THE BLOOD); the
   //      respiratory system (the trace; OXYGEN IN, CARBON DIOXIDE OUT); the circulatory system (the trace; TO AND FROM EVERY PART; all glow: a
   //      rise); Momo (cheer hit); SKELETAL and MUSCULAR join (tagpops; HELP YOU MOVE)
-  E(mk("sside") - .1, "tagpop", 1); E(mk("steam") - .1, "tagpop", 2);
+  E(mk("sside") - .1, "tagpop", 1); E(LA("s110") + 2.1, "tagpop", 2);
   E(mk("kwdig") + .15, "marker"); E(mk("kwdig") + 2.5, "tagpop", 3); E(mk("sdf") - .1, "tagpop", 1); E(mk("sblood") - .1, "tagpop", 2);
   E(mk("kwresp") + .15, "marker"); E(mk("kwresp") + 2.5, "tagpop", 3); E(mk("sox") - .1, "tagpop", 1); E(mk("sco") - .1, "tagpop", 2);
-  E(mk("kwcirc") + .15, "marker"); E(mk("kwcirc") + 2.5, "tagpop", 3); E(mk("severy") - .1, "tagpop", 1); E(B("s104") - .9, "rise", 1);
-  E(B("s105") + .1, "cheerhit"); E(Math.max(gapCut("s105", "s106") + .2, mk("sskel") - .15), "tagpop", 2); E(mk("smove") - .1, "tagpop", 3);
+  E(mk("kwcirc") + .15, "marker"); E(mk("kwcirc") + 2.5, "tagpop", 3); E(mk("severy") - .1, "tagpop", 1); E(LA("s114c") + .6, "rise", 1);
+  E(B("s105") + .1, "cheerhit"); E(Math.max(gapCut("s105", "s115") + .2, mk("sskel") - .15), "tagpop", 2); E(mk("smove") - .1, "tagpop", 3);
+  // ---- v2 (the Socratic rewrite): a "hmm" after each wrong guess, a bell-ting near the end of each aha line, a soft tagpop as each new
+  //      close-up chip pops (the KW shelf words get the "term" chime instead)
+  const GUESS = ["z110c", "z111b", "z112d", "z113b", "z114b", "r111b", "r112b", "r113b", "r114b", "s111b", "s112d", "s113b", "s114b", "a111"];
+  const AHA = ["z110b", "z110d", "z111d", "z111e", "z112b", "z112f", "z114d", "z114e", "z114f", "r111d", "r111e", "r112e", "r113d", "r113e", "r113g", "r114d", "r114e",
+    "s111d", "s111e", "s112f", "s112g", "s113d", "s113e", "s114d", "s115c", "n110", "a111c", "a111e", "a111f"];
+  GUESS.forEach((id) => E(B(id) + .1, "hmm")); AHA.forEach((id) => E(B(id) - .2, "bellting"));
+  ["zpush", "zpulse", "zhard", "zhowmany", "zrises", "zfalls", "zbig", "zsamehr", "zhardly", "zdouble", "rair", "rblood", "rnotair", "rless", "rmore", "rfill", "rslower", "rbeats",
+   "sair", "sbroken", "slungs", "smakes", "scarried", "salone", "stog"].forEach((k, i) => E(mk(k) - .1, "tagpop", 1 + i % 3));
   // ---- spot the mistake: Basil's easel (paper); the prompt; the ring; the strike and the green rewrite; Basil's oops (the sad trombone); the strip; the coin
   E(S.spot.t0 + .1, "paper"); E(mk("wrong") + .25, "slam", 1); E(mk("cross") - .2, "tagpop", 2);
   ring(mk("ring0s"), mk("bells") - mk("ring0s")); E(mk("bells"), "bell"); E(mk("bells") + .05, "stamp");
@@ -57,8 +65,8 @@ window.CUES = (() => { const ev = [], E = (t, k, v) => { if (isFinite(t)) ev.pus
   E(B("n105") + .1, "sadtrombone", 2); E(A("n106") - .3, "paper"); E(mk("coin1") - .05, "coin", 0);
   // ---- the answer: the card 2 stamp; FLAT GROUND, STEEP HILL (the trace round the fast heartbeat: a marker), MORE VIGOROUS, NEEDS MORE...; the
   //      climbing pupil (heartbeats; PUMPS FASTER, BLOOD DELIVERS MORE QUICKLY); the coin; Momo (a cheer hit after "Got it.")
-  E(mk("a2") + .2, "stamp"); E(S.answer.t0 + .05, "tagpop", 1); E(mk("asteep") - .1, "tagpop", 2); E(mk("asteep") - .05, "marker"); E(mk("avig") - .1, "tagpop", 3); E(mk("aneed") - .1, "tagpop", 1);
-  E(gapCut("a102", "a103") + .2, "heartbeat"); E(mk("aheart") - .1, "tagpop", 2); E(mk("adel") - .1, "tagpop", 3);
+  E(mk("a2") + .2, "stamp"); E(S.answer.t0 + .05, "tagpop", 1); E(mk("asteep") - .1, "tagpop", 2); E(mk("asteep") - .05, "marker"); E(LA("a110") + 1.0, "tagpop", 3); E(mk("avig") - .1, "tagpop", 3); E(mk("aneed") - .1, "tagpop", 1);
+  E(gapCut("a111c", "a111d") + .2, "heartbeat"); E(mk("aheart") - .1, "tagpop", 2); E(mk("adel") - .1, "tagpop", 3);
   E(mk("coin") - .05, "coin", 1); E(B("a105") + .1, "cheerhit");
   // ---- the payoff: THUMP-THUMP-THUMP! (Momo's racing pulse: three quick heartbeats); HEART RATE: HIGHER (tagpop); a cheer hit after Momo's line
   E(mk("yta") + .2, "heartbeat"); E(mk("yta") + .6, "heartbeat"); E(mk("yta") + 1.0, "heartbeat"); E(mk("yhigher") - .1, "tagpop", 1); E(B("y101") + .15, "cheerhit");

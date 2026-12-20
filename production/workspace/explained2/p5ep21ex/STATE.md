@@ -1,4 +1,38 @@
 # P5 EP21 "Systems Working Together: Heart Rate, Breathing Rate | Why Does Your Heart Race at PE? | P5 EP21": the NEW TheOneApp, Explained episode for P5 EP21. STATE (3-4 Dec 2026)
+
+## v2 SOCRATIC REWRITE (20 Dec 2026): read this first
+
+The teacher's rule: every scientific concept is worked out by the buddies in a 2-3 way exchange (a guess, the guess tested against something
+they see, then a buddy says the idea); Heart only asks, points and names the textbook word afterwards. Same method as P5 EP20 v2.
+The script is `SCRIPT_v2_socratic.md`; the lines live in `script.py` (v1 kept as `script_v1.py`; scene names and key-word marks unchanged;
+kept lines keep their v1 ids). Everything below this section describes v1 (3-4 Dec) and still holds for the format.
+
+- Length 10:30.0 (630.0 s, 37,800 frames at 60 fps; v1 was about 5 min). Loudness -16.1 LUFS, true peak -3.7 dBTP, full decode 0 errors; srt 265 cues, 0 overlaps (`out/finish.log`).
+- Output folder: `/home/user/render_store/p5ep21ex_fix` (`/dev/shm/p5ep21ex_fix` links to it): `p5ep21_ex.mp4`, `p5ep21_ex.srt`,
+  `p5ep21_thumb.jpg` (= `thumb_buddy.jpg`, Momo on green, AFTER PE?); `out/` and `voice/` in this folder are symlinks into it (excluded in
+  `.git/info/exclude`, never committed). All voices made with EP20's v2 `make_voice.py` plus the EP21 aligner words (pe, seventy-five,
+  forty-five, uphill, muscle's).
+- Upload entry: `production/youtube/fixed_uploads/p5ep21ex.json`, publishAt 2026-12-24T00:00:00Z, both playlists after the EP20 v2 upload
+  CMjck44ekgY. Chapters from the `tl_p1.json` scene starts (rounded up): 0:00, 0:24, 1:03, 3:38, 5:37, 8:06, 8:52, 9:43.
+- Shots: `s1.js` carries EP20's v2 helpers (`act`, `chipS`, `host`, `cuWith`, `roundPanel` with a `data-obst` rect, `fullPic`, `objPic`);
+  `s2.js` / `s3.js` add close-ups with a round picture for every buddy turn and hosts beside the inserts (`withHost`, `withHost3`).
+  The chart inserts take `{ host: 1 }` (charts moved aside so the host never covers them); the "WHAT DO THE LINES DO?" insert shows the
+  charts with no trend arrows yet (`noTrend`). `sound_cues.js`: removed v1 ids remapped, GUESS "hmm" and AHA "bellting" lists added.
+- Faults found and fixed before the render: the Pip screen picture too zoomed; the chart hosts covering the charts; the trend arrows shown
+  before the question; the Basil chart picture cropped; the fast-heart picture showing a vessel (now the heart); the drop picture an unclear
+  red ball (now the drop with OXYGEN / DIGESTED FOOD tags); the plain-stripe muscle picture (now labelled LEG MUSCLE); Pip floating over the
+  lungs; the circulatory picture too small; Basil cropped at the left in his charts close-up (shot_rules (iii), (iv)); three shots over 10 s
+  (split at z114g, s112h, s114c with new inserts); the zoomed-out inserts showed a dark border (ground added).
+- Checks: shot_rules ALL RULES PASS on the census (129 shots, 0 cuts inside lines, 0 cropped runs, longest shot 9.44 s, 2 moves) and on
+  the video; face_cover_scan "no face covered"; hold_check longest 9.50 s, 0 over 10 s; camera_motion_check PASS. After the first
+  render: three holds over 10 s (the split inserts looked too alike: now on a light ground) and two extra moving close-ups (pose swaps:
+  now the talking painting throughout); after the second: Basil covering the corrected-sentence card in the spot fix (n105: Basil and the
+  card moved apart; that one chunk re-rendered). Key-word pops, cards m101-m104 and the answer card a112 checked on stills.
+- Old v1 copy: syivgYPHQvc (private, no publishAt, 1 view, in both playlists) LEFT in place: it has a view, so the delete rule does not apply;
+  the teacher decides.
+- Result: uploaded 20 Dec 2026 as FikNXJ-WriY (key explained-p5-ep21-systems-together-socratic1220): private, publishAt
+  2026-12-24T00:00:00Z, madeForKids true, embeddable true, PT10M31S; P5 playlist position 32 and Explained position 143, each right after
+  CMjck44ekgY. Captions not uploaded (as EP20 v2); the srt is in the output folder.
 Built line for line from the vault script `Plans/videos/P5-new/p5_ep21_explained_script.md` (v6) on the template `../p5ep20ex/` (copied; never
 edited p4ep* or other p5ep*). The teacher (1 Dec): "all the primary 5 videos will be put scheduled. One day upload 1 video from episode 3
 onwards". Built with the 1 Dec rules (the 10 % countdown music, the card readers, three MY NOTES statements), the 3 Dec rules (a buddy never
