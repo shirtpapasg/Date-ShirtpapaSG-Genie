@@ -436,6 +436,15 @@ const P4 = {
     cuts: { flat: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#141C40"/>' + TF(250, 20, .82, flat527(0, { rooms: { k: 0, l: 1, b: 1 }, fridge: 1, fusedK: 1 })) + T(900, 60, '?', 360, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
     layers: [{ cut: 'flat', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
     words: W2('WHOLE FLAT', 'DARK?', { y1: 140, s1: 120, y2: 268, s2: 172 }) },
+  // P5 EP28 added 22 Dec (the new Explained P5 EP28, electrical safety: spot 4 hazards; chip 'P5'): Basil big and surprised
+  // (basil_v2_surprised: his plain painting, no items), a saturated SUNSET ORANGE burst (P5 EP27 before it is Momo on electric blue),
+  // SPOT 4 / HAZARDS? (the question, never the answer: no hazard ringed), the subject: the living room with its four hazards, calm (no
+  // sparks, no smoke), on a cream panel, and a big ? (p5ep28ex/p5e28art.js)
+  p5ep28ex: { buddy: 'basil_v2_surprised', chip: 'P5',
+    bg: { c: ['#FFE8D0', '#FF7A1E', '#5A2200'], at: [860, 430], rays: .22 },
+    cuts: { room: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#FFF7E6"/>' + TF(-400, -300, .56, room528(0, {})) + T(900, 60, '?', 360, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'room', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('SPOT 4', 'HAZARDS?', { y1: 140, s1: 140, y2: 268, s2: 140 }) },
   // P5 EP25 added 10 Dec (the new Explained P5 EP25, batteries in series: terminals, brightness; chip 'P5'): Basil big and surprised
   // (basil_v2_surprised: his plain painting, no items), a saturated ELECTRIC PURPLE burst (P5 EP24 before it is Momo on teal, EP26 after
   // it Pip on crimson), WHY TWO BATTERIES? (the question, never the answer: the torch dark, no bulb brightness shown), the subject: the
