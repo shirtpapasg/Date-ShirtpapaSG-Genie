@@ -27,6 +27,33 @@ const leadA = (t, t0, x0, y0, x1, y1) => t < t0 ? "" : LAB(OP(clamp((t - t0) / .
 const softGround = (c0, c1, seed = 1) => `<rect width="1920" height="1080" fill="${c0}"/><g opacity=".28">${[...Array(8)].map((_, i) => `<circle cx="${n2(150 + h512(i, seed) * 1650)}" cy="${n2(120 + h512(i, seed + 1) * 840)}" r="${n2(70 + 60 * h512(i, seed + 2))}" fill="${c1}"/>`).join("")}</g>`;
 const roundPanel = (x, y, r, inner, bgc, id) => `<g filter="url(#drop)"><circle cx="${x}" cy="${y}" r="${r}" fill="${bgc}"/></g><clipPath id="${id}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath><g clip-path="url(#${id})">${inner}</g><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#fff" stroke-width="9"/>`;
 const ringTrace = (x, y, r) => `M${n2(x - r)} ${n2(y)} a${r} ${r} 0 1 0 ${2 * r} 0 a${r} ${r} 0 1 0 ${-2 * r} 0`;
+/* ---- v2 SOCRATIC (22 Dec 2026): Heart asks on an insert (a blue ask chip), a buddy answers in a close-up beside a round picture; a wrong
+   guess in a GREY chip (P6 EP5 v2's act / chipS / cuWith / CU / chipOver / askChip, unchanged) ---- */
+const act = (ids, pre = "thinking", post = "sit", mid = "thinking") => { ids = [].concat(ids); const p = [[0, pre]]; ids.forEach((id, i) => { p.push([LA(id) - .15, "sit"]); p.push([LB(id) + .12, i === ids.length - 1 ? post : mid]); }); return p; };
+const chipS = (t, t0, x, y, txt, size = 46, fill = P.sun, ink = P.ink) => { const hw = (tw(txt, size, 700) + size * 1.5) / 2 + 6; return chipA(t, t0, Math.max(40 + hw, Math.min(1880 - hw, x)), Math.max(40 + size, Math.min(1040 - size, y)), txt, size, fill, ink); };
+function cuWith(t, who, ids, o) { const L = o.side !== "R", px = L ? 1440 : 500, py = L ? 770 : 480, r = o.r || (L ? 230 : 260);
+  return softGround(o.g0, o.g1, o.seed || 7) + roundPanel(px, py, r, o.pic(t, px, py, r), o.pbg || "#FFF8EC", "cw" + (o.seed || 7))
+    + (o.over ? o.over(t, px, py, r) : "")
+    + stageCast(who, o.cx || (L ? 640 : 1300), 1430, 1170, t, { flip: !L, look: L ? 2 : -2, poses: act(ids, o.pre, o.post, o.mid), jump: o.jump || [] })
+    + [].concat(ids).map((id) => say(id, L ? 1180 : 760, L ? 240 : 860, t, { maxW: 600 })).join(""); }
+const picBg = (c) => (t, px, py, r) => `<rect x="${px - r}" y="${py - r}" width="${2 * r}" height="${2 * r}" fill="${c}"/>`;
+const fullPic = (fn, cx = 960, cy = 540, z = 1) => (t, px, py, r) => { const k = z * 2.3 * r / 1080; return TF(px - cx * k, py - cy * k, k, fn(t)); };
+const objPic = (fn, bgc, k = 1, dy = 0) => (t, px, py, r) => picBg(bgc)(t, px, py, r) + TF(px, py + dy * r / 260, k * r / 260, fn(t));
+const CU = (prev, id, who, sub, label, o) => ({ t0: o.t0 !== undefined ? o.t0 : gapCut(prev, id), kind: "CU", subj: [who, sub], scene: o.scene || "zoom",
+  label: `CLOSE-UP: ${BNAME[who]} (${label}): ${[].concat(o.ids || id).map((i) => TL.lines[i].text).join(" ")}`, ...(o.away ? { away: 1 } : {}),
+  render: (t) => cuWith(t, who, o.ids || id, o) + HUD(t) });
+const chipOver = (mk, txt, size = 44, fill = P.sun, ink = P.ink) => (t, px, py, r) => chipS(t, (typeof mk === "number" ? mk : MK(mk)) - .1, px, py - (r + 50), txt, size, fill, ink);
+// P6 EP6 v2: two chips on one close-up (the first above the round picture, the second below it), each popping on its own word
+const chipOver2 = (a, b) => (t, px, py, r) => chipOver(...a)(t, px, py, r) + chipS(t, (typeof b[0] === "number" ? b[0] : MK(b[0])) - .1, px, py + r + 50, b[1], b[2] || 44, b[3] || P.sun, b[4] || P.ink);
+const GREY = "#8E86A8";   // a buddy's guess that the test will prove wrong
+const askChip = (t, t0, x, y, txt, size = 44) => chipS(t, t0, x, y, txt, size, "#fff", "#2F6FD6");
+// P6 EP6's round pictures (code art): a battery, the power rail, sparkles, a lightning-bolt ENERGY spark
+const batteryArt = () => `<g transform="rotate(-12)"><rect x="-70" y="-150" width="140" height="300" rx="22" fill="#2B2147" stroke="${P.ink}" stroke-width="8"/><rect x="-70" y="-150" width="140" height="110" rx="22" fill="#F2B233"/><rect x="-70" y="-60" width="140" height="20" fill="#F2B233"/><rect x="-32" y="-180" width="64" height="34" rx="8" fill="#B8B0A0" stroke="${P.ink}" stroke-width="6"/>` + T(0, 60, "+", 90, "#fff") + `</g>`;
+const boltArt = (k = 1) => `<path d="M${30 * k} ${-150 * k} L${-70 * k} ${20 * k} L${-5 * k} ${20 * k} L${-30 * k} ${150 * k} L${75 * k} ${-30 * k} L${10 * k} ${-30 * k}Z" fill="${P.sun}" stroke="${P.ink}" stroke-width="${8 * k}" stroke-linejoin="round"/>`;
+const sparkleArt = (t) => [[-90, -60, 1], [80, -90, .7], [40, 70, .9], [-60, 100, .6], [120, 40, .5]].map(([x, y, k], i) => { const s = k * (1 + .2 * Math.sin(t * 4 + i * 1.7));
+  return TF(x, y, s, `<path d="M0 -60 Q8 -8 60 0 Q8 8 0 60 Q-8 8 -60 0 Q-8 -8 0 -60Z" fill="#FFE27A" stroke="#E0A800" stroke-width="5"/>`); }).join("");
+const railArt = (t) => `<rect x="-300" y="60" width="600" height="26" fill="#8E97A4"/><rect x="-300" y="-10" width="600" height="34" rx="6" fill="#F2C230" stroke="${P.ink}" stroke-width="6"/>` + [...Array(6)].map((_, i) => `<rect x="${-280 + i * 110}" y="86" width="60" height="22" fill="#8A6A48"/>`).join("")
+  + OP(.6 + .4 * Math.sin(t * 7), TF(0, -110, .55, boltArt(1)));
 
 /* ---------------------------------------------------------------- THE VOID DECK (BG.deck606) ---------------------------------------------------------------- */
 // the void deck through a camera: world point c at screen sp, zoom z; the ramp set is a world prop drawn through the same camera

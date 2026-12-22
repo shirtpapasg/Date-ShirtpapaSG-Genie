@@ -182,3 +182,27 @@ TheOneApp changed. Not committed (the parent commits).
 - Render: 60/1 fps, 18217 frames, 5:04; 0 decode errors; -16.1 LUFS, peak -3.8 dBFS; hold_check 0 holds over 10 s (longest 9.5 s at 117.0); end card P6 EP6 with like-and-subscribe.
 - YouTube: C2w7Iuw5Zqc, private until 2026-12-16T10:00Z (6 pm SGT); P6 playlist pos 17 and main Explained pos 148, after P6 EP5 r0ivBhoD5qA.
 - App PR: #355, draft (branch explained-p6-ep06-kinetic-energy; merge only after the video is public, 2026-12-16 10:00 UTC).
+
+## v2 (Socratic rewrite), 22 Dec 2026
+- Script `script.py` (v1 kept as `script_v1.py`), notes `SCRIPT_v2_socratic.md`. Every line voiced (`make_voice.py`, P6 EP5 v2's unchanged;
+  not aligned: none). Kit ported from P6 EP5 v2 (lib.js, render.js, song.js, finish.sh, run_render.sh, make_srt.py, rebuild_and_upload.sh;
+  s1 helpers act, chipS, cuWith, picBg/fullPic/objPic, CU/chipOver/askChip, GREY, plus chipOver2 (two chips on one close-up), batteryArt,
+  boltArt, sparkleArt, railArt). Shot lists rewritten for the v2 ids: zoom (z102-z106d), ride (r102b-r105d as rideCUs; rideV now rolls
+  slowly until "Faster and faster!", rises to the end of r103b, falls from r104c), side (s101b-s106e), spot (Pip spots line 2 on the easel,
+  Basil fixes it, n105b-n105g look back: ON THE RIDE / THE TWO TRAINS, DEPENDS ON), answer (a101b-a104c). Every buddy line in a close-up
+  with a round picture, Heart's questions on inserts with blue ask chips, wrong guesses in grey chips; every new v2 key-word mark is drawn
+  (the undrawn marks are all v1's). The answers no longer pop before the buddies say them (shotSide o.ans, shotBars trace on ske, shotStill
+  stays still, shotBrake on a103c). sound_cues: whirr on the fan insert (z103b), no rumble on zonly, brake squeak on a103c.
+- Fixes before render: z104b Basil CU out of frame (cx 1250); s103d+s104 Pip CU 10.05 s (split: s104 back on shotPipLess); ask chips off
+  the key-word shelf (zdoing, zcould, atwo); the side-scene round picture reframed; the packed-train chips below the picture. First render
+  failed shot_rules on the video (ii): r102 cab MED -> r102b cab insert, 21 % change. Fixed: the r102b insert has its own dark ground (meter
+  and bar big); the two chunks (frames 12900-13499) re-rendered, finish.sh re-run.
+- Length **9:50.95 (590.95 s)**, far over v1's 5:04; NOT trimmed (no lines cut without the teacher's OK). 140 shots, 2 camera moves.
+- Checks (final video): bubble_layout 146 placed + fixbub; shot_check 0 page errors; shot_rules ALL PASS (pre and on the video);
+  face_cover_scan no face covered; hold_check 0 holds over 10 s (longest 8.8 s); camera_motion_check PASS; 1920x1080 60 fps, 35457 frames;
+  -16.1 LUFS, peak -3.4 dBFS; decode errors 0; SRT 255 cues.
+- Files: `/home/user/render_store/p6ep06ex_fix/p6ep06_ex.mp4`, `p6ep06_ex.srt`, `p6ep06_thumb.jpg` (= `thumb_buddy.jpg`, WHICH HAS MORE?).
+- Uploaded **fbZhMyNVwgg** (`youtube/fixed_uploads/p6ep06ex.json`): read back private, publishAt 2026-12-31T00:00:00Z, madeForKids true,
+  embeddable and publicStatsViewable true, 9:51; PLLx5_NpB1UMI at 17 and PLPfEuT7l4KjI at 168, each right after P6 EP5 v2 Skgt28swWnw.
+- Old v1 copy **C2w7Iuw5Zqc**: read back private, no publishAt, 0 views (still in both playlists, at 19 and 170). The parent session said
+  delete nothing, so it was LEFT in place and reported.

@@ -28,9 +28,9 @@ window.CUES = (() => { const ev = [], E = (t, k, v) => { if (isFinite(t)) ev.pus
   //      (WE CANNOT SEE ENERGY, WE SEE WHAT IT DOES: tagpops); the wheel (a roll; the red ring: a marker; KINETIC ENERGY); Pip (hmm); the train
   //      standing still (STANDING STILL, ONLY MOVING OBJECTS: tagpops; a roll as it moves off)
   E(mk("move") - .02, "whooshbig"); ["ztrain", "zpeople", "zanimals", "zmach"].forEach((k, i) => E(mk(k) - .1, "cardpop", i % 3)); E(mk("zwork") - .1, "tagpop", 1);
-  E(LA("z103") - .2, "whirr", 2.0); E(mk("zsee") - .1, "tagpop", 2); E(mk("zdoes") - .1, "tagpop", 3);
+  E(LA("z103b") - .2, "whirr", 2.0);   /* v2: on the fan insert (z103 is Momo's sparkles guess) */ E(mk("zsee") - .1, "tagpop", 2); E(mk("zdoes") - .1, "tagpop", 3);
   E(LA("z104") - .2, "rollrumble"); E(mk("zwheels") + .05, "marker"); E(mk("zke") - .1, "tagpop", 1); E(B("z105") + .1, "hmm");
-  E(mk("zstill") - .1, "tagpop", 2); E(mk("zonly") - .1, "tagpop", 3); E(mk("zonly") + .2, "rollrumble");
+  E(mk("zstill") - .1, "tagpop", 2); E(mk("zonly") - .1, "tagpop", 3);   /* v2: the train stays standing: no rumble */
   // ---- the ride (move 2): the Spark Zap SHRINK in; WHOOSH! (the track rushing); Basil (softpop); SPEED UP, MORE KINETIC ENERGY (a rise; tagpops);
   //      SLOWS DOWN (the brakes: a squeak), LESS KINETIC ENERGY; STOPPED, NO KINETIC ENERGY; Momo (cheer hit); Pip (softpop); POP! back
   { const c = TRX.cue("shrink", TRS, mk("shrinkmove")); E(c.t, c.k); } /* the transition kit's SHRINK IN sound */
@@ -53,7 +53,7 @@ window.CUES = (() => { const ev = [], E = (t, k, v) => { if (isFinite(t)) ev.pus
   // ---- the answer: the card 1 stamp; the bars (SAME SPEED, MORE MASS, MORE KINETIC ENERGY: tagpops); the braking (a squeak; MORE BRAKING TO STOP);
   //      SPEED, MASS (tagpops); the coin; Basil (a cheer hit after "Noted.")
   E(mk("a1") + .2, "stamp"); E(mk("asame") - .1, "tagpop", 1); E(mk("amass") - .1, "tagpop", 2); E(mk("ake") - .1, "tagpop", 3);
-  E(LA("a103") - .1, "brakesqueak"); E(mk("abrake") - .1, "tagpop", 1); E(mk("aspeed") - .1, "tagpop", 2); E(mk("amass2") - .1, "tagpop", 3);
+  E(LA("a103c") - .1, "brakesqueak");   /* v2: the trains brake on "Look at the brake lines" */ E(mk("abrake") - .1, "tagpop", 1); E(mk("aspeed") - .1, "tagpop", 2); E(mk("amass2") - .1, "tagpop", 3);
   E(mk("coin") - .05, "coin", 1); E(B("a106") + .1, "cheerhit");
   // ---- the payoff: the ruler lifts (a clack), ROLL! (a roll), CRASH! (the full truck into its cup: a clatter and a slam); SAME SPEED, MORE MASS,
   //      MORE KINETIC ENERGY (tagpops); a cheer hit after Basil's line
