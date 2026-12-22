@@ -1,0 +1,41 @@
+{
+  "key": "explained-p5-ep27-one-bulb-out-socratic1222",
+  "parts": [
+    {
+      "key": "explained-p5-ep27-one-bulb-out-socratic1222",
+      "file": "/home/user/render_store/p5ep27ex_fix/p5ep27_ex.mp4",
+      "thumb": "/home/user/render_store/p5ep27ex_fix/p5ep27_thumb.jpg",
+      "title": "One Bulb Out: Series, Parallel, Household Circuits | Why Didn't the Whole Flat Go Dark? | P5 EP27",
+      "description": "One of the eye bulbs in Momo's toy robot fuses, and she is sure the other eye will shine brighter. Why didn't the whole flat go dark? Zoom in with Heart, Pip, Momo and Basil: the buddies guess, look and work out for themselves what happens when one bulb is taken out of a series circuit. Then shrink down and ride a parallel circuit where one path has a gap and the other stays closed. Plus a flat wired in series and a flat wired in parallel, side by side.\n\n👍 Grown-ups: if this helped, please like and subscribe for the next adventure! 🔔\n\nIn this video:\n0:00 What is Momo doing?\n0:22 The big question: pick 1, 2 or 3\n1:47 ZOOM IN! One bulb out in series\n3:23 Ride a parallel circuit\n5:05 A flat wired in series or in parallel\n6:43 Spot the mistake: Basil's notes\n7:43 The answer: the other eye goes out\n8:54 Momo's robot, both eyes on, key words and Now you know!\n\nKey words: series, parallel, fuses, open circuit, closed circuit, household circuits.\nThe words that earn marks: Electrical appliances in household circuits are usually connected in parallel. When one bulb in parallel arrangement fuses or is removed, the other bulbs remain lit as the circuit still forms a closed circuit. When one bulb in series arrangement fuses or is removed, the other bulbs will not remain lit as the circuit forms an open circuit.\n\nFor parents: children pick an answer with their fingers before it is explained. Heart asks and the buddies work each idea out from what they see: a guess, a look, then the idea in their own words, before the textbook word is given. Then they compare a home wired in series and in parallel side by side, and work out where a switch must go. Primary 5 Science (Singapore Primary Science Syllabus 2023), Systems: when one bulb in series fuses or is removed, the circuit becomes open and the other bulbs go out; in parallel, the other bulbs remain lit as their paths still form closed circuits; electrical appliances in household circuits are usually connected in parallel. Old holiday lights in the United States were often wired in series: one dead bulb, and the whole string went dark. The Activity Book's Check for Your Understanding and the Thematic activity 'Working together!' review Chapters 5 and 6. Safety: never open a socket or a light fitting; that is an electrician's job. Also fits US NGSS 4-PS3-2, 3-5-ETS1-1.\nTry it: tell someone at home what would happen if your home were wired in series.\n\nTheOneApp, Explained: Singapore primary science, made fun. Play along with Pip, Basil and Momo: show fingers to lock in and see whose score is highest at the end!\n\n#PrimaryScience #Singapore #ParallelCircuit #TheOneAppExplained",
+      "tags": [
+        "one bulb goes out series parallel",
+        "why are homes wired in parallel",
+        "household circuits",
+        "bulb fuses",
+        "open circuit",
+        "closed circuit",
+        "series circuit",
+        "parallel circuit",
+        "remove a bulb",
+        "primary 5 science series and parallel circuits",
+        "P5 science circuits",
+        "grade 5 science",
+        "science for kids",
+        "singapore science",
+        "theoneapp explained"
+      ],
+      "publishAt": "2026-12-29T00:00:00Z"
+    }
+  ],
+  "playlists": [
+    {
+      "id": "PLNNQRWTNOoB8",
+      "after": "nWPDDOuFjtY"
+    },
+    {
+      "id": "PLPfEuT7l4KjI",
+      "after": "nWPDDOuFjtY"
+    }
+  ],
+  "_note": "Socratic rewrite (22 Dec 2026) of P5 EP27 Explained (teacher's rule: every concept is worked out by the buddies in a 2-3 way exchange; Heart only asks, points and names). Script: workspace/explained2/p5ep27ex/SCRIPT_v2_socratic.md. Re-voiced and re-rendered at 1920x1080, 60 fps; captions: /home/user/render_store/p5ep27ex_fix/p5ep27_ex.srt. A NEW upload; 'after' = the P5 EP26 v2 upload nWPDDOuFjtY. The v1 build was uploaded earlier as rEVlk_AuaHs (key explained-p5-ep27-one-bulb-out): it was left untouched (the parent session said delete nothing). Chapters timed from tl_p1.json scene starts (rounded up)."
+}

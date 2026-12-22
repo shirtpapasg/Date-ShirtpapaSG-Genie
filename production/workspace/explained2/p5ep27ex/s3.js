@@ -14,31 +14,30 @@ const flatAt = (t, x, y, k, o = {}) => TF(x, y, k, flat527(t, o));
 const ALL_ON = { k: 1, l: 1, b: 1 };
 // 30 INSERT: a cream ground: two flats side by side, all lit, the plain lines over each: IN SERIES (orange: one loop) | IN PARALLEL (teal: a
 // branch to each room)
-function shotTwoFlats(t) { const a = clamp((t - MK("sser") + .2) / .4), b = clamp((t - MK("spar") + .2) / .4);
-  return softGround("#FFF4E0", "#FFFFFF", 301) + flatAt(t, 520, 560, .62, { rooms: ALL_ON, fridge: 1, wire: "series", ov: a, flow: 1 }) + flatAt(t, 1440, 560, .62, { rooms: ALL_ON, fridge: 1, wire: "parallel", ov: b, flow: 1 })
+function shotTwoFlats(t, o = {}) { const a = o.lit ? 1 : clamp((t - MK("sser") + .2) / .4), b = o.lit ? 1 : clamp((t - MK("spar") + .2) / .4);
+  return softGround(o.lit ? "#F4EEFF" : "#FFF4E0", "#FFFFFF", o.lit ? 302 : 301) + flatAt(t, 520, 560, .62, { rooms: ALL_ON, fridge: 1, wire: "series", ov: a, flow: 1 }) + flatAt(t, 1440, 560, .62, { rooms: ALL_ON, fridge: 1, wire: "parallel", ov: b, flow: 1 })
     + chipA(t, MK("sser") - .1, 520, 860, "IN SERIES", 48, "#fff", "#C2410C") + chipA(t, MK("spar") - .1, 1440, 860, "IN PARALLEL", 48, "#fff", "#1E8C82")
-    + chipA(t, MK("sside") - .1, 960, 140, "SIDE BY SIDE", 46, P.sun); }
+    + (o.lit ? "" : chipA(t, MK("sside") - .1, 960, 140, "SIDE BY SIDE", 46, P.sun)); }
 // 31 INSERT: a deep navy ground: the series flat big: the kitchen bulb fuses, and every light in the flat goes dark (the fridge too); the
 // dashes stop: ONE BULB OUT, EVERY LIGHT: DARK
 const F31 = { x: 1030, y: 560, k: 1.1 };
 // 12 Dec: a slow push in (the dark flat held still); in series every light goes out TOGETHER (one path), so they do not go out one by one
-function shotSerFlat(t) { const f = clamp((t - MK("sout") + .15) / .3), d = clamp((t - MK("sout") - .2) / .3), on = 1 - d, k = F31.k * (1 + .035 * eio(clamp((t - MK("sout")) / 5)));
+function shotSerFlat(t) { const f0 = LA("s102c") + 1.2, f = clamp((t - f0 + .15) / .3), d = clamp((t - f0 - .2) / .3), on = 1 - d, k = F31.k * (1 + .035 * eio(clamp((t - f0) / 5)));   /* v2: the kitchen fuses as Heart says "look" */
   return softGround("#141C40", "#22306A", 311) + flatAt(t, F31.x, F31.y, k, { rooms: { k: 1 - f, l: on, b: on }, fridge: on, fusedK: f, wire: "series", ov: .9, flow: 1 })
-    + chipA(t, LA("s102") + .1, 260, 140, "IN SERIES", 46, "#fff", "#C2410C") + chipA(t, MK("sout") - .1, F31.x - 400 * F31.k, 980, "ONE BULB OUT", 44, "#fff", "#5A5470")
-    + chipA(t, MK("sdark") - .1, F31.x + 260, 980, "EVERY LIGHT: DARK", 46, P.sun); }
+    + chipA(t, LA("s102c") + .1, 260, 140, "IN SERIES", 46, "#fff", "#C2410C") + chipA(t, f0 - .1, F31.x - 400 * F31.k, 980, "ONE BULB OUT", 44, "#fff", "#5A5470"); }
 // 32 INSERT: a light mint ground: the parallel flat big: the kitchen bulb fuses; only its branch stops, the other rooms stay lit, the fridge
 // stays on: EACH HAS ITS OWN PATH, THE OTHERS STAY ON
 function shotParFlat(t) { const f = clamp((t - LA("s103") - .3) / .3);
   return softGround("#E2F6EE", "#FFFFFF", 321) + flatAt(t, F31.x, F31.y, F31.k, { rooms: { k: 1 - f, l: 1, b: 1 }, fridge: 1, fusedK: f, wire: "parallel", ov: .9, flow: 1 })
-    + chipA(t, LA("s103") + .1, 260, 140, "IN PARALLEL", 46, "#fff", "#1E8C82") + chipA(t, MK("sown") - .1, F31.x + 220, 70, "ITS OWN PATH", 44, "#fff", "#1F5FA8")
-    + chipA(t, MK("son") - .1, F31.x + 260, 990, "THE OTHERS STAY ON", 46, P.sun); }
+    + chipA(t, LA("s103") + .1, 260, 140, "IN PARALLEL", 46, "#fff", "#1E8C82") + chipA(t, LA("s103") + .5, F31.x - 400 * F31.k, 980, "ONE BULB OUT", 44, "#fff", "#5A5470")
+    + askChip(t, LA("s103") + 1.3, F31.x + 260, 990, "WHAT IS DIFFERENT?"); }
 // 33 INSERT: a deep plum ground: a block of flats at night, every flat lit (no overlay: the real look): USUALLY IN PARALLEL (HOUSEHOLD
 // CIRCUITS pops above the block)
 function shotBlock(t) { let s = softGround("#2A1638", "#3E2252", 331) + `<g filter="url(#drop)"><rect x="200" y="320" width="1520" height="640" rx="18" fill="#B8AE9C" stroke="${INK527}" stroke-width="8"/></g>`;
   // 12 Dec: the flats' lights come on one after another as the shot opens (it used to sit still)
-  const on = (i, j) => clamp((t - gapCut("s103", "s104") - .15 - (i * 3 + j) * .07) / .2);
+  const on = (i, j) => clamp((t - gapCut("s103e", "s104") - .15 - (i * 3 + j) * .07) / .2);
   [[0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [2, 1]].forEach(([c, r], i) => { s += flatAt(t, 450 + c * 510, 470 + r * 310, .37, { rooms: { k: i === 4 ? 0 : on(i, 0), l: on(i, 1), b: (i === 2 ? .6 : 1) * on(i, 2) }, fridge: 1 }); });
-  return s + `<rect x="200" y="960" width="1520" height="40" fill="#8E8576"/>` + chipA(t, MK("spar2") - .1, 960, 1030, "USUALLY IN PARALLEL", 46, P.sun); }
+  return s + `<rect x="200" y="960" width="1520" height="40" fill="#8E8576"/>` + chipA(t, LA("s104") + 1.2, 960, 1030, "USUALLY IN PARALLEL", 46, P.sun); }
 // 34 CLOSE-UP: Momo big at the left (lights stay on, the fridge stays cold!), the parallel flat's fridge and the lit living room in a round
 // panel (a warm teal ground)
 function shotMomoFridge(t) { return softGround("#0F5A5A", "#1E7A74", 341) + roundPanel(1340, 640, 300, `<rect x="1040" y="340" width="600" height="600" fill="#1C2452"/>` + flatAt(t, 1670, 470, 1.0, { rooms: { k: 0, l: 1, b: 1 }, fridge: 1, fusedK: 1 }), "#1C2452", "mf527")
@@ -52,13 +51,39 @@ function shotToySwitch(t) { const o0 = MK("sswitch") + .15, c0 = MK("sctl") + .2
     + (t >= o0 ? sfxWord(t, o0, X(320), Y(-420), "CLICK!", { size: 60, d: .8, rot: 8 }) : "") + (t >= c0 ? sfxWord(t, c0, X(320), Y(-420), "CLICK!", { size: 60, d: .8, rot: -8 }) : "")
     + chipA(t, MK("stoy") - .1, 330, 160, "IN A TOY", 46, "#fff", "#7A3FB8") + leadA(t, MK("sswitch") - .1, X(330), Y(-210), X(94), Y(-326)) + chipA(t, MK("sswitch") - .1, X(430), Y(-180), "SWITCH IN SERIES", 42, "#fff", "#1F5FA8")
     + chipA(t, MK("sctl") - .1, 1500, 900, "ONE SWITCH CONTROLS BOTH", 38, P.sun); }
+// v2: the toy and its switch in three beats: ask (the switch shut, both lit), open (already open as the shot cuts in, CLICK!: a gap, both dark; an opening
+// inside the shot read as a camera move), shut (CLICK!: both lit)
+function shotToy(t, mode) { const o0 = gapCut("s106b", "s106c"), c0 = MK("sctl") + .2, sw = mode === "ask" ? 0 : mode === "open" ? 1 : 1 - clamp((t - c0) / .2), X = (x) => R35.x + x * R35.k, Y = (y) => R35.y + y * R35.k;
+  return softGround(mode === "open" ? "#E6E0F4" : "#EEE6FA", "#FFFFFF", mode === "ask" ? 351 : mode === "open" ? 352 : 353) + TF(R35.x, R35.y, R35.k, robot527(t, { loop: 1, flow: 1, eyes: [1, 1], sw }))
+    + (mode === "open" ? sfxWord(t, o0 + .1, X(320), Y(-420), "CLICK!", { size: 60, d: .8, rot: 8 }) : "") + (mode === "shut" && t >= c0 ? sfxWord(t, c0, X(320), Y(-420), "CLICK!", { size: 60, d: .8, rot: -8 }) : "")
+    + (mode === "ask" ? chipA(t, MK("stoy") - .1, 330, 160, "IN A TOY", 46, "#fff", "#7A3FB8") + leadA(t, MK("sswitch") - .1, X(330), Y(-210), X(94), Y(-326)) + chipA(t, MK("sswitch") - .1, X(430), Y(-180), "THE SWITCH", 42, "#fff", "#1F5FA8") + askChip(t, LA("s106") + 1.8, 1500, 900, "WHERE SHOULD IT GO?")
+      : mode === "open" ? chipA(t, LA("s106c") + .2, 330, 160, "AN OPEN SWITCH", 44, "#fff", "#5A5470") + askChip(t, LA("s106c") + 1.6, 1500, 900, "WHAT HAPPENS TO THE PATH?", 40)
+      : chipA(t, LA("s106f") + .2, 330, 160, "SWITCH IN SERIES", 44, "#fff", "#1F5FA8") + chipA(t, MK("sctl") - .1, 1500, 900, "ONE SWITCH CONTROLS BOTH", 38, P.sun)); }
+const sideCU = (prev, id, who, sub, label, o) => CU(prev, id, who, sub, label, { scene: "side", away: 1, ...o });
+/* v2 SOCRATIC (22 Dec 2026): the flats worked out by the buddies: Pip's "only that room, in both flats" tested on the series flat (s102-s102e)
+   and the parallel flat (s103-s103e); Basil's "the switch can go anywhere" tested by opening it (s106-s106g) */
 const SH_SIDE = () => [
-  { t0: SCN.side.t0, kind: "INS", subj: ["two-flats"], scene: "side", away: 1, label: "INSERT: side by side: two HDB flats at night, all lit, plain diagram lines over each: IN SERIES (one loop), IN PARALLEL (a branch to each room)", render: (t) => shotTwoFlats(t) + HUD(t) },
-  { t0: gapCut("s101", "s102"), kind: "INS", subj: ["series-flat"], scene: "side", away: 1, label: "INSERT: the series flat: the kitchen bulb fuses and every light in the flat goes dark, the fridge too: ONE BULB OUT, EVERY LIGHT: DARK", render: (t) => shotSerFlat(t) + HUD(t) },
-  { t0: gapCut("s102", "s103"), kind: "INS", subj: ["parallel-flat"], scene: "side", away: 1, label: "INSERT: the parallel flat: the kitchen bulb fuses, only its branch stops; the other rooms stay lit, the fridge stays on: ITS OWN PATH, THE OTHERS STAY ON", render: (t) => shotParFlat(t) + HUD(t) },
-  { t0: gapCut("s103", "s104"), kind: "INS", subj: ["block-of-flats"], scene: "side", away: 1, label: "INSERT: a block of flats at night, every flat lit: USUALLY IN PARALLEL (HOUSEHOLD CIRCUITS pops)", render: (t) => shotBlock(t) + HUD(t) },
-  { t0: kwCut("s104", "s105", "kwhouse"), kind: "CU", subj: ["momo", "fridge"], scene: "side", away: 1, label: "CLOSE-UP: Momo: Lights stay on, and the fridge stays cold! (the fridge and the lit living room in a round panel)", render: (t) => shotMomoFridge(t) + HUD(t) },
-  { t0: gapCut("s105", "s106"), kind: "INS", subj: ["toy-switch"], scene: "side", label: "INSERT: the toy robot's series loop with a switch on it: open (CLICK!), both eyes dark; closed (CLICK!), both lit: IN A TOY, SWITCH IN SERIES", render: (t) => shotToySwitch(t) + HUD(t) },
+  { t0: SCN.side.t0, kind: "INS", subj: ["two-flats"], scene: "side", away: 1, label: "INSERT: side by side: two HDB flats at night, all lit, plain diagram lines over each: IN SERIES (one loop), IN PARALLEL (a branch to each room); WHAT WILL HAPPEN?", render: (t) => shotTwoFlats(t) + askChip(t, LA("s102") + 1.6, 960, 990, "ONE BULB OUT IN EACH: WHAT WILL HAPPEN?", 40) + HUD(t) },
+  sideCU("s102", "s102b", "pip", "one-room-guess", "the two flats", { side: "R", g0: "#3A2A1A", g1: "#5A4028", seed: 901, pic: flatPic({ rooms: ALL_ON, fridge: 1, wire: "series", ov: .9, flow: 1 }), pre: "thinking", post: "thinking", over: chipOver(LA("s102b") + 1.0, "ONLY THAT ROOM?", 46, "#fff", GREY) }),
+  { t0: gapCut("s102b", "s102c"), kind: "INS", subj: ["series-flat"], scene: "side", away: 1, label: "INSERT: the series flat: the kitchen bulb fuses and every light in the flat goes dark, the fridge too: ONE BULB OUT", render: (t) => shotSerFlat(t) + HUD(t) },
+  sideCU("s102c", "s102d", "momo", "every-light-dark", "the series flat, all dark", { g0: "#141C40", g1: "#22306A", seed: 903, pic: flatPic({ rooms: { k: 0, l: 0, b: 0 }, fridge: 0, fusedK: 1, wire: "series", ov: .9 }), pre: "surprised", post: "surprised", over: chipOver("sdark", "EVERY LIGHT: DARK", 46, P.sun) }),
+  sideCU("s102d", "s102e", "pip", "one-path-gap", "the dark series flat", { side: "R", g0: "#2A1E5A", g1: "#3E2E7A", seed: 905, pic: flatPic({ rooms: { k: 0, l: 0, b: 0 }, fridge: 0, fusedK: 1, wire: "series", ov: .9 }), pre: "thinking", post: "cheer", over: chipOver(LA("s102e") + 1.4, "ONE PATH, NOW A GAP", 42, "#fff", "#C2410C") }),
+  { t0: gapCut("s102e", "s103"), kind: "INS", subj: ["parallel-flat"], scene: "side", away: 1, label: "INSERT: the parallel flat: the kitchen bulb fuses, only its branch stops; the other rooms stay lit, the fridge stays on: WHAT IS DIFFERENT?", render: (t) => shotParFlat(t) + HUD(t) },
+  sideCU("s103", "s103b", "momo", "one-light-out", "the parallel flat, one room dark", { side: "R", g0: "#0F4A5A", g1: "#1E6A7A", seed: 907, pic: flatPic({ rooms: { k: 0, l: 1, b: 1 }, fridge: 1, fusedK: 1, wire: "parallel", ov: .9, flow: 1 }), pre: "surprised", post: "cheer", over: chipOver(LA("s103b") + .3, "ONLY ONE LIGHT OUT!", 44, P.sun) }),
+  sideCU("s103b", "s103c", "basil", "own-path", "the parallel flat, a branch to each room", { g0: "#123A2C", g1: "#1E5A44", seed: 909, pic: flatPic({ rooms: { k: 0, l: 1, b: 1 }, fridge: 1, fusedK: 1, wire: "parallel", ov: .9, flow: 1 }), pre: "thinking", post: "arms_crossed", over: chipOver("sown", "EACH HAS ITS OWN PATH", 42, "#fff", "#1F5FA8") }),
+  { t0: gapCut("s103c", "s103d"), kind: "INS", subj: ["two-flats-ask"], scene: "side", away: 1, label: "INSERT: the two flats again side by side: WHICH WAY FOR A REAL HOME?", render: (t) => shotTwoFlats(t, { lit: 1 }) + askChip(t, LA("s103d") + .6, 960, 990, "WHICH WAY FOR A REAL HOME?") + HUD(t) },
+  sideCU("s103d", "s103e", "pip", "in-parallel", "the parallel flat", { side: "R", g0: "#5A2A10", g1: "#7A3E1E", seed: 911, pic: flatPic({ rooms: { k: 0, l: 1, b: 1 }, fridge: 1, fusedK: 1, wire: "parallel", ov: .9, flow: 1 }), pre: "thinking", post: "cheer", over: chipOver(LA("s103e") + .4, "IN PARALLEL!", 50, P.sun) }),
+  { t0: gapCut("s103e", "s104"), kind: "INS", subj: ["block-of-flats"], scene: "side", away: 1, label: "INSERT: a block of flats at night, every flat lit: USUALLY IN PARALLEL (HOUSEHOLD CIRCUITS pops)", render: (t) => shotBlock(t) + HUD(t) },
+  sideCU("s104", "s104b", "basil", "whole-flat", "the block of flats, lit", { t0: kwCut("s104", "s104b", "kwhouse"), side: "R", g0: "#2A1638", g1: "#3E2252", seed: 913, pic: flatPic({ rooms: { k: 0, l: 1, b: 1 }, fridge: 1, fusedK: 1 }), pre: "thinking", post: "arms_crossed", over: chipOver(LA("s104b") + 1.0, "NOT THE WHOLE FLAT!", 44, P.sun) }),
+  sideCU("s104b", "s105", "momo", "fridge", "the parallel flat's fridge and the lit living room", { g0: "#0F5A5A", g1: "#1E7A74", seed: 925, pic: objPic((t) => TF(-150, 0, .62, flat527(t, { rooms: { k: 0, l: 1, b: 1 }, fridge: 1, fusedK: 1 })), "#1C2452", 1), pre: "surprised", post: "cheer", over: chipOver("scold", "STAYS COLD", 46, "#fff", "#2F6FD6") }),
+  { t0: gapCut("s105", "s106"), kind: "INS", subj: ["toy-switch"], scene: "side", label: "INSERT: the toy robot's series loop with a switch on it, shut, both eyes lit: IN A TOY, THE SWITCH; WHERE SHOULD IT GO?", render: (t) => shotToy(t, "ask") + HUD(t) },
+  sideCU("s106", "s106b", "basil", "anywhere-guess", "the toy robot", { g0: "#3A1E4A", g1: "#5A2E6A", seed: 915, pic: robPic({ loop: 1, flow: 1, eyes: [1, 1] }, "#EEE6FA"), pre: "arms_crossed", post: "arms_crossed", over: chipOver(LA("s106b") + .4, "ANYWHERE?", 50, "#fff", GREY) }),
+  { t0: gapCut("s106b", "s106c"), kind: "INS", subj: ["toy-switch-open"], scene: "side", label: "INSERT: the toy's switch opens (CLICK!): a gap, both eyes dark: AN OPEN SWITCH; WHAT HAPPENS TO THE PATH?", render: (t) => shotToy(t, "open") + HUD(t) },
+  sideCU("s106c", "s106d", "pip", "makes-gap", "the toy, its switch open, both eyes dark", { side: "R", g0: "#14304A", g1: "#22486A", seed: 917, pic: robPic({ loop: 1, flow: 1, eyes: [1, 1], sw: 1 }, "#EEE6FA"), pre: "thinking", post: "surprised", over: chipOver(LA("s106d") + .5, "IT MAKES A GAP!", 46, P.sun) }),
+  sideCU("s106d", "s106e", "momo", "same-path", "the toy, its switch on the loop", { g0: "#5A1E36", g1: "#7A2E4E", seed: 919, pic: robPic({ loop: 1, flow: 1, eyes: [1, 1], sw: 1 }, "#EEE6FA"), pre: "thinking", post: "cheer", over: chipOver(LA("s106e") + 1.2, "ON THE SAME PATH AS ITS BULB", 38, "#fff", "#1F5FA8") }),
+  { t0: gapCut("s106e", "s106f"), kind: "INS", subj: ["toy-switch-shut"], scene: "side", label: "INSERT: the toy's switch shuts (CLICK!), both eyes light: SWITCH IN SERIES, ONE SWITCH CONTROLS BOTH", render: (t) => shotToy(t, "shut") + HUD(t) },
+  sideCU("s106f", "s106g", "basil", "noted-same-path", "the toy, its switch shut", { side: "R", g0: "#1A2350", g1: "#2A3570", seed: 921, pic: robPic({ loop: 1, flow: 1, eyes: [1, 1] }, "#EEE6FA"), pre: "thinking", post: "arms_crossed", over: chipOver(LA("s106g") + .3, "NOT JUST ANYWHERE", 44, "#fff", "#C2410C") }),
+  sideCU("s106g", "s107", "momo", "own-switch", "the parallel flat, a switch on each branch", { g0: "#0F5A5A", g1: "#1E7A74", seed: 923, pic: flatPic({ rooms: ALL_ON, fridge: 1, wire: "parallel", ov: .9, flow: 1 }), pre: "thinking", post: "cheer", over: chipOver(LA("s107") + 1.6, "ITS OWN PATH, ITS OWN SWITCH", 38, P.sun) }),
 ];
 /* ---------------------------------------------------------------- spot the mistake: Basil's notes ---------------------------------------------------------------- */
 const noteLit = (t) => [t >= LA("n101") - .1 && t < LB("n101") + .3 ? 1 : 0, t >= LA("n102") - .1 && t < LB("n102") + .3 ? 1 : 0, t >= LA("n102b") - .1 && t < LB("n102b") + .6 ? 1 : 0];
@@ -97,10 +122,12 @@ const SH_SPOT = () => [
     render: (t) => spotBG(t, 600) + TF(EZ.x, EZ.y, EZ.k, easelB527(t, { lit: noteLit(t) })) + stageCast("basil", 1760, 1092, 300, t, { flip: true, look: -3, poses: [[0, "sit"]] }) + say("n102", 880, 170, t, { maxW: 640, size: 40 }) + say("n102b", 880, 170, t, { maxW: 640, size: 40 }) + HUD(t) },
   { t0: gapCut("n102b", "n103"), kind: "INS", subj: ["prompt"], scene: "spot", label: "INSERT: SPOT THE MISTAKE? CROSS YOUR ARMS! (the YOU arms crossed; the easel small behind)", away: 1, render: (t) => shotPrompt(t) + HUD(t) },
   { t0: LB("n103") + .2, kind: "CARD", subj: ["spot-ring"], scene: "spot", label: "CARD: the arms-crossed ring (5 s), all three lines of the notes big beside it; Basil small, shy", render: (t) => shotSpotRing(t) + HUD(t) },
-  { t0: MK("bells") + .9, kind: "INS", subj: ["easel-fix", "basil"], scene: "spot", label: "INSERT: 'always switches off all the others.' struck through in red; 'Removing one bulb in parallel leaves the others lit.' in green under it; the doodle's other bulb lights; Basil shy at the side", away: 1,
+  { t0: MK("bells") + .9, kind: "INS", subj: ["easel-fix", "momo", "basil"], scene: "spot", label: "INSERT (Momo hosts: Line three! That's only in series!): 'always switches off all the others.' struck through in red; 'Removing one bulb in parallel leaves the others lit.' in green under it; the doodle's other bulb lights; Basil shy at the side", away: 1,
     render: (t) => spotBG(t, 1300) + TF(EZ.x, EZ.y, EZ.k, easelB527(t, { lit: [0, 0, 0], ...fixState(t) })) + stageCast("basil", 1760, 1080, 300, t, { flip: true, look: -3, poses: [[0, "oops"]], keepPose: true })
+      + host("momo", 150, 1092, 300, t, "n104", "pointing", "cheer") + say("n104", 640, 150, t, { maxW: 700, size: 38 })
       + (t >= MK("fixw") + 1.0 ? sfxWord(t, MK("fixw") + 1.0, 1500, 420, "SCRIBBLE!", { size: 52, d: 1.0, rot: 6 }) : "") + HUD(t) },
-  { t0: gapCut("n104", "n105"), kind: "CU", subj: ["basil"], scene: "spot", label: "CLOSE-UP: Basil shy (oops before and after his line; his talking painting while he speaks), the corrected line beside him",
+  CU("n104", "n104b", "pip", "our-bulb-stayed", "the ride: our bulb still lit, the other branch taken out", { scene: "spot", side: "R", g0: "#123A2C", g1: "#1E5A44", seed: 931, pic: parPic({ flow: 1, empty: [0, 1] }), pre: "thinking", post: "cheer", over: chipOver(LA("n104b") + 1.4, "OUR BULB STAYED LIT", 44, P.sun) }),
+  { t0: gapCut("n104b", "n105"), kind: "CU", subj: ["basil", "fixed-line"], scene: "spot", label: "CLOSE-UP: Basil shy (oops before and after his line; his talking painting while he speaks), the corrected line beside him",
     render: (t) => softGround("#1E4A3A", "#2E6A54", 471) + LAB(TF(1400, 740, .8, fixedCard())) + stageCast("basil", 640, 1430, 1150, t, { look: 2, poses: [[0, "oops"], [LA("n105") - .15, "sit"], [LB("n105") + .1, "oops"]] }) + say("n105", 900, 190, t, { maxW: 560 }) + HUD(t) },
   { t0: gapCut("n105", "n106"), kind: "MED", subj: ["pip", "momo", "basil", "easel"], scene: "spot", label: "MEDIUM: the easel, the MARK SENTENCE strip; Pip reads it (confident), Momo arms crossed, Basil shy",
     render: (t) => spotBG(t, 1000) + TF(920, 800, .4, easelB527(t, { strike: 1, fix: 1 })) + markStrip(t, "n106", 930, ["gap", "path", "flow", "current", "paths"], 960, 8)
@@ -115,31 +142,45 @@ const SH_SPOT = () => [
 const A47 = { x: 760, y: 1010, k: 1.42 };
 function shotOpenAns(t) { const [ex, ey] = RH527.eyes[0], gx = A47.x + ex * A47.k, gy = A47.y + (-466 + ey + 6) * A47.k;
   return softGround("#FBE6E0", "#FFFFFF", 471) + TF(A47.x, A47.y, A47.k, robot527(t, { loop: 1, flow: 1, eyes: [0, 0], fused: [1, 0] }))
-    + LAB(redTrace(ringTrace(gx, gy, 74), clamp((t - MK("agap") + .1) / .5), 8))
-    + chipA(t, MK("afused") - .1, 1500, 300, "THE FUSED BULB", 44, "#fff", "#8A5A1E") + chipA(t, MK("agap") - .1, 1500, 440, "A GAP", 50, P.sun)
-    + chipA(t, MK("aopen") - .1, 1500, 580, "OPEN CIRCUIT", 46, "#fff", "#C2410C") + chipA(t, MK("acur") - .1, 1500, 720, "NO CURRENT FLOWS", 42, "#fff", "#5A5470"); }
+    + LAB(redTrace(ringTrace(gx, gy, 74), clamp((t - MK("afused") - .4) / .5), 8))
+    + chipA(t, MK("afused") - .1, 1500, 300, "THE FUSED BULB", 44, "#fff", "#8A5A1E") + askChip(t, LA("a102") + .2, 1500, 440, "HOW DO YOU KNOW?"); }
+/* v2 SOCRATIC (22 Dec 2026): Momo names the answer (a101b); the buddies say why (a102-a102c) */
 const SH_ANSWER = () => [
-  { t0: SCN.answer.t0, kind: "INS", subj: ["cards-answer"], scene: "answer", label: "INSERT: the answer: card 1 (it goes out) lights up: THE ANSWER", away: 1,
-    render: (t) => bg("daystage") + stageQ(t, QTXT) + cards3(t, [480, 960, 1440], 600, .95, { glow: (n) => n === 1 && t >= MK("anumber") - .1 ? 1 : 0, stamp: (n) => n === 1 ? ["THE ANSWER", MK("a1") + .2] : null }) + HUD(t) },
-  { t0: gapCut("a101", "a102"), kind: "INS", subj: ["robot-open"], scene: "answer", away: 1, label: "INSERT: the robot's series loop: the left eye fused, both eyes dark, no dashes anywhere; the broken filament's gap ringed: THE FUSED BULB, A GAP, OPEN CIRCUIT, NO CURRENT FLOWS", render: (t) => shotOpenAns(t) + HUD(t) },
-  { t0: gapCut("a102", "a103"), kind: "WIDE", subj: ["score", "basil"], scene: "answer", label: "WIDE: the score: YOU +1, Basil +1",
-    render: (t) => bg("stage") + stageCast("momo", 480, 1040, 390, t, { poses: [[0, "oops"]], look: 3 }) + stageCast("pip", 860, 1040, 380, t, { poses: [[0, "sit"]] }) + stageCast("basil", 1240, 1040, 400, t, { flip: true, achieved: true, look: -3, poses: [[0, "sit"], [MK("coin"), "cheer"], [MK("coin") + 1.4, "sit"]] }) + coin(t, MK("coin"), 1240, 420) + HUD(t) },
-  { t0: gapCut("a103", "a104"), kind: "CU", subj: ["pip", "robot-dark"], scene: "answer", label: "CLOSE-UP: Pip: Um... one path, one gap, all dark. Got it. (oops before his line; card 1's picture in a round panel beside him; goggles whole)",
+  { t0: SCN.answer.t0, kind: "INS", subj: ["cards-answer"], scene: "answer", label: "INSERT: the three answer cards: WHAT HAPPENS TO THE OTHER EYE?", away: 1,
+    render: (t) => bg("daystage") + stageQ(t, QTXT) + cards3(t, [480, 960, 1440], 600, .95, {}) + HUD(t) },
+  CU("a101", "a101b", "momo", "number-one", "card 1: it goes out", { scene: "answer", away: 1, g0: "#5A1E36", g1: "#7A2E4E", seed: 941, pic: objPic((t) => TF(0, 0, .8, cardPic527(t, 1)), "#E6EEF8", 1), pre: "thinking", post: "cheer", over: chipOver("a1", "THE ANSWER: NUMBER ONE", 42, P.sun) }),
+  { t0: gapCut("a101b", "a102"), kind: "INS", subj: ["robot-open"], scene: "answer", away: 1, label: "INSERT: the robot's series loop: the left eye fused, both eyes dark, no dashes anywhere; the broken filament's gap ringed: THE FUSED BULB, A GAP", render: (t) => shotOpenAns(t) + HUD(t) },
+  CU("a102", "a102b", "pip", "open-circuit", "the robot's fused eye, the loop open", { scene: "answer", away: 1, side: "R", g0: "#2A1E5A", g1: "#3E2E7A", seed: 943, pic: headPic({ eyes: [0, 0], fused: [1, 0] }), pre: "thinking", post: "surprised", over: chipOver("aopen", "A GAP: OPEN CIRCUIT", 44, "#fff", "#C2410C") }),
+  CU("a102b", "a102c", "momo", "no-current", "the robot, both eyes dark", { scene: "answer", away: 1, g0: "#6A2E14", g1: "#8A4422", seed: 945, pic: robPic({ loop: 1, flow: 1, eyes: [0, 0], fused: [1, 0] }, "#FBE6E0"), pre: "thinking", post: "arms_crossed", over: chipOver("acur", "NO CURRENT FLOWS", 44, "#fff", "#5A5470") }),
+  { t0: gapCut("a102c", "a103"), kind: "WIDE", subj: ["score", "basil"], scene: "answer", label: "WIDE: the score: YOU +1, Basil +1",
+    render: (t) => bg("stage") + stageCast("momo", 480, 1040, 390, t, { poses: [[0, "arms_crossed"]], look: 3 }) + stageCast("pip", 860, 1040, 380, t, { poses: [[0, "sit"]] }) + stageCast("basil", 1240, 1040, 400, t, { flip: true, achieved: true, look: -3, poses: [[0, "sit"], [MK("coin"), "cheer"], [MK("coin") + 1.4, "sit"]] }) + coin(t, MK("coin"), 1240, 420) + HUD(t) },
+  { t0: gapCut("a103", "a104"), kind: "CU", subj: ["pip", "robot-dark"], scene: "answer", label: "CLOSE-UP: Pip: Um... one path, one gap, all dark. Got it. (card 1's picture in a round panel beside him; goggles whole)",
     render: (t) => softGround("#2A3A6A", "#3E5090", 501) + roundPanel(1320, 690, 260, `<rect x="1060" y="430" width="520" height="520" fill="#EEF2F8"/>` + TF(1320, 690, .8, cardPic527(t, 1)), "#EEF2F8", "pa527b")
-      + stageCast("pip", 600, 1420, 1150, t, { look: 2, poses: [[0, "oops"], [LA("a104") - .15, "sit"], [LB("a104") + .15, "cheer"]] }) + say("a104", 1060, 190, t, { maxW: 600 }) + HUD(t) },
+      + stageCast("pip", 600, 1420, 1150, t, { look: 2, poses: [[0, "thinking"], [LA("a104") - .15, "sit"], [LB("a104") + .15, "cheer"]] }) + say("a104", 1060, 190, t, { maxW: 600 }) + HUD(t) },
 ];
 /* ---------------------------------------------------------------- SAFE HANDS (README EP22-28) ---------------------------------------------------------------- */
 // 53: the yellow ⚠ SAFE HANDS badge: a wall socket and a ceiling light fitting, each with a red cross; ASK AN ADULT
 // 12 Dec fix: the first panel is already in as the badge opens (it used to open blank)
-function shotSafe(t) { const a = clamp((t - Math.min(MK("fsock") - .3, SCN.safe.t0 - .3)) / .4), b = clamp((t - MK("ffit") + .3) / .4);
-  return softGround("#FFF4CC", "#FFFFFF", 531) + TF(960, 520, spring(t, SCN.safe.t0, .45) * .92, safe527(t, { a, b })) + chipA(t, MK("felec") - .1, 960, 1000, "ASK AN ADULT", 50, "#fff", "#C2183A"); }
+function shotSafe(t) { const a = clamp((t - SCN.safe.t0 + .3) / .4), b = clamp((t - LA("f101") - 1.6) / .4);
+  return softGround("#FFF4CC", "#FFFFFF", 531) + TF(960, 520, .92, safe527(t, { a, b })) + askChip(t, LA("f101") + 3.0, 960, 1000, "SHOULD WE OPEN IT UP?"); }
 // 54 CU: Momo, serious, beside a dripping wet towel on a rail (water and electricity don't mix!)
-function shotTowel(t) { const tiles = `<rect width="1920" height="1080" fill="#DDEEF2"/>` + [...Array(12)].map((_, i) => `<path d="M${i * 170} 0 V1080" stroke="#C3DCE2" stroke-width="5"/>`).join("") + [...Array(7)].map((_, i) => `<path d="M0 ${i * 170} H1920" stroke="#C3DCE2" stroke-width="5"/>`).join("");
+function shotTowel(t, o = {}) { const tiles = `<rect width="1920" height="1080" fill="#DDEEF2"/>` + [...Array(12)].map((_, i) => `<path d="M${i * 170} 0 V1080" stroke="#C3DCE2" stroke-width="5"/>`).join("") + [...Array(7)].map((_, i) => `<path d="M0 ${i * 170} H1920" stroke="#C3DCE2" stroke-width="5"/>`).join("");
+  if (o.bare) return tiles + TF(960, 300, 1.2, towel527(t)) + askChip(t, LA("f101g") + .6, 960, 960, "WET THINGS NEAR ELECTRICITY?", 42);
   return tiles + TF(1240, 330, 1.0, towel527(t)) + chipA(t, MK("fmix") - .1, 1300, 960, "WATER AND ELECTRICITY DON'T MIX", 36, "#fff", "#C2183A")
     + stageCast("momo", 600, 1420, 1150, t, { look: 2, poses: [[0, "arms_crossed"], [LA("f102") - .15, "sit"], [LB("f102") + .1, "pointing"]] }) + say("f102", 1040, 190, t, { maxW: 560 }); }
+// v2 (f101c): the yellow warning badge big: WHAT COULD GO WRONG?
+function shotWarn(t) { return softGround("#FFF4CC", "#FFFFFF", 533) + TF(960, 520, spring(t, gapCut("f101b", "f101c"), .45) * 3.2, warn527(1)) + askChip(t, LA("f101c") + 1.2, 960, 960, "WHAT COULD GO WRONG?"); }
+const safeCU = (prev, id, who, sub, label, o) => CU(prev, id, who, sub, label, { scene: "safe", away: 1, ...o });
+/* v2 SOCRATIC (22 Dec 2026): Basil's "I will fix it myself" tested against the warning badge (f101-f101f); wet things (f101g-f102) */
 const SH_SAFE = () => [
-  { t0: SCN.safe.t0, kind: "INS", subj: ["safe-hands"], scene: "safe", label: "INSERT: the yellow ⚠ SAFE HANDS badge: a wall socket and a ceiling light fitting, each with a red cross; ASK AN ADULT", away: 1, render: (t) => shotSafe(t) + HUD(t) },
-  { t0: gapCut("f101", "f102"), kind: "CU", subj: ["momo", "towel"], scene: "safe", label: "CLOSE-UP: Momo, serious, beside a dripping wet towel: And water and electricity don't mix!", render: (t) => shotTowel(t) + HUD(t) },
+  { t0: SCN.safe.t0, kind: "INS", subj: ["safe-hands"], scene: "safe", label: "INSERT: the yellow SAFE HANDS badge: a wall socket and a ceiling light fitting, each with a red cross; OPEN IT UP?", away: 1, render: (t) => shotSafe(t) + HUD(t) },
+  safeCU("f101", "f101b", "basil", "fix-myself-guess", "a ceiling light fitting", { side: "R", g0: "#3A2A1A", g1: "#5A4028", seed: 951, pic: fitPic, pbg: "#FFF4CC", pre: "arms_crossed", post: "arms_crossed", over: chipOver(LA("f101b") + .9, "FIX IT MYSELF?", 46, "#fff", GREY) }),
+  { t0: gapCut("f101b", "f101c"), kind: "INS", subj: ["warning-badge"], scene: "safe", label: "INSERT: the yellow warning badge big: WHAT COULD GO WRONG?", away: 1, render: (t) => shotWarn(t) + HUD(t) },
+  safeCU("f101c", "f101d", "pip", "shock", "the warning badge", { g0: "#5A2A10", g1: "#7A3E1E", seed: 953, pic: warnPic, pbg: "#FFF4CC", pre: "surprised", post: "surprised", over: chipOver(LA("f101d") + 1.0, "AN ELECTRIC SHOCK!", 44, "#fff", "#C2183A") }),
+  safeCU("f101d", "f101e", "momo", "never-open", "a wall socket", { side: "R", g0: "#5A1E36", g1: "#7A2E4E", seed: 955, pic: sockPic, pbg: "#FFF4CC", pre: "arms_crossed", post: "arms_crossed", over: chipOver("fsock", "NEVER OPEN A SOCKET OR A FITTING", 34, "#fff", "#C2183A") }),
+  safeCU("f101e", "f101f", "basil", "electrician", "a light fitting", { g0: "#123A2C", g1: "#1E5A44", seed: 957, pic: fitPic, pbg: "#FFF4CC", pre: "thinking", post: "arms_crossed", over: chipOver("felec", "LEAVE IT TO AN ELECTRICIAN", 38, P.sun) }),
+  { t0: gapCut("f101f", "f101g"), kind: "INS", subj: ["wet-towel"], scene: "safe", label: "INSERT: a dripping wet towel on a rail by tiles: WET THINGS NEAR ELECTRICITY?", away: 1, render: (t) => shotTowel(t, { bare: 1 }) + HUD(t) },
+  { t0: gapCut("f101g", "f102"), kind: "CU", subj: ["momo", "towel"], scene: "safe", label: "CLOSE-UP: Momo, serious, beside a dripping wet towel: Keep them away! Water and electricity don't mix!", render: (t) => shotTowel(t) + HUD(t) },
 ];
 /* ---------------------------------------------------------------- THE PAYOFF ----------------------------------------------------------------
    The Help Desk again (a cut): an INSERT of the robot close: a new bulb twists into its dark eye (TWIST!), both eyes light (GLOW!); then the

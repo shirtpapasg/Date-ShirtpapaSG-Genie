@@ -1,13 +1,12 @@
 #!/bin/bash
-# rebuild_and_upload.sh (P5 EP27 Explained "One Bulb Out: Series, Parallel, Household Circuits", 10 Dec 2026; built on P5 EP24's): if the final video is missing from RAM
-# (/dev/shm is wiped on a container restart), rebuild it from the repo exactly as STATE.md says, STOPPING at the first failed check; then
-# re-check the video (holds, camera moves, the shot rules on the picture, loudness / true peak / decode) and upload it with upload_ex.json
-# (a NEW video: it replaces no old video and changes nothing already on YouTube; both P5 playlists PLNNQRWTNOoB8, PLPfEuT7l4KjI, the place and the publishAt SET_BY_PARENT in upload_ex.json before this runs). Safe to re-run: the uploader skips what is already up.
-# NOT RUN by the build agent (checkpoint before the render): the teacher / parent session runs it after review.
+# rebuild_and_upload.sh (P5 EP27 Explained v2 "One Bulb Out: Series, Parallel, Household Circuits", the Socratic rewrite, 22 Dec 2026; built on P5 EP26 v2's): if the final video
+# is missing (/home/user/render_store/p5ep27ex_fix, linked from /dev/shm/p5ep27ex_fix), rebuild it from the repo exactly as STATE.md says, STOPPING
+# at the first failed check; then re-check the video (holds, camera moves, the shot rules on the picture, loudness / true peak / decode) and upload
+# it with ../../../youtube/fixed_uploads/p5ep27ex.json (a NEW video, both playlists right after P5 EP26 v2, nWPDDOuFjtY; publishAt 2026-12-29T00:00:00Z). Safe to re-run: the uploader skips what is already up.
 #   bash rebuild_and_upload.sh            (from anywhere)
 set -euo pipefail
-cd "$(dirname "$0")"; export NODE_PATH=$(npm root -g) PYTHONDONTWRITEBYTECODE=1; F=/dev/shm/p5ep27ex/p5ep27_ex.mp4
-mkdir -p /dev/shm/p5ep27ex/voice /dev/shm/p5ep27ex/out
+cd "$(dirname "$0")"; export NODE_PATH=$(npm root -g) PYTHONDONTWRITEBYTECODE=1; F=/dev/shm/p5ep27ex_fix/p5ep27_ex.mp4
+[ -e /dev/shm/p5ep27ex_fix ] || ln -s /home/user/render_store/p5ep27ex_fix /dev/shm/p5ep27ex_fix; mkdir -p /dev/shm/p5ep27ex_fix/voice /dev/shm/p5ep27ex_fix/out
 if [ ! -s "$F" ]; then
   /home/user/heart-tts/venv/bin/python make_voice.py | tail -1 | grep -q "not aligned: \[\]" || { echo "STOP: a voice line did not align"; exit 1; }
   python3 build_tl.py 1 && node dump_cues.js 1 && node song.js 1
@@ -28,4 +27,4 @@ o = subprocess.run(["ffmpeg", "-hide_banner", "-i", sys.argv[1], "-af", "ebur128
 I = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", o)[-1]); TP = float(re.findall(r"Peak:\s+(-?[\d.]+) dBFS", o)[-1]); print("loudness", I, "LUFS, true peak", TP, "dBTP")
 sys.exit(0 if abs(I + 16) <= 1 and TP <= -1.0 else 1)
 P
-cd ../../../youtube && python3 explained_upload.py ../workspace/explained2/p5ep27ex/upload_ex.json
+cd ../../../youtube && python3 explained_upload.py fixed_uploads/p5ep27ex.json

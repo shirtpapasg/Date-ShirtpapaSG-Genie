@@ -225,3 +225,27 @@ rendered, 69 staged shots, 2 camera moves.
 - Render: 60/1 fps, 18641 frames; 0 decode errors; -16.1 LUFS, peak -1.7 dBFS; hold_check 0 holds over 10 s (longest 7.5 s); like-and-subscribe end.
 - YouTube: rEVlk_AuaHs, private until 2026-12-25T00:00Z (8 am SGT); P5 playlist pos 34 and main Explained pos 145, after P5 EP26 Jpw_uX2DzsM.
 - App PR: #361, draft (branch explained-p5-ep27-one-bulb-out; merge only after the video is public, 2026-12-25 00:00 UTC).
+
+## v2 (Socratic rewrite), 22 Dec 2026
+- Script `script.py` (v1 kept as `script_v1.py`), notes `SCRIPT_v2_socratic.md`: 139 lines (70 new, 21 changed). Every line voiced
+  (`make_voice.py`, P5 EP26 v2's plus EP27's extra words; not aligned: none). Kit ported from P5 EP26 v2 (s1 helpers: roundPanel data-obst,
+  act, chipS, host, cuWith, picBg/fullPic/objPic, withHost, CU/chipOver/askChip; render.js, song.js, finish.sh, run_render.sh, make_srt.py,
+  lib.js, rebuild_and_upload.sh). Shot lists rewritten for the v2 ids in s1 (pick), s2 (zoom, ride) and s3 (side, spot, answer, safe):
+  every buddy line in a close-up with a round picture (robPic, headPic, eyePic, serPic, serTracePic, parPic, bulbPic, flatPic, sockPic,
+  fitPic, warnPic), Heart's questions on inserts with blue ask chips, wrong guesses in grey chips, chips always above the picture. New
+  inserts: shotEyeOut, shotEyeIn (pick), shotParBig (ride), shotToy ask/open/shut (side), shotWarn (safe); Momo hosts the green fix (n104).
+- The brief's optional trims (z132-z135, s130-s133) do not apply: those ids are not in the EP27 script.
+- First render failed the video checks (a hold 224-235 s at the shrink; a cut r102->r103 changing 33 %; five shots read as camera moves:
+  the eye push-in, Momo's fridge CU, the toy switch opening in shot, the answer score WIDE, the SAFE HANDS spring). Fixed: r100f on its own
+  insert (IN PARALLEL), r103 on shotParBig (WHICH WAY?), the eye held still, the fridge as a cuWith CU, the toy shown already open, Momo arms
+  crossed in the score WIDE, the badge without the spring. Second render: all passed but the r102->r103 cut (32 %: the rush and the
+  circuit both on squared paper); r103's circuit moved to a navy ground with its wooden board (96 % at the cut on stills). Third render.
+- Length **9:39.0 (579.04 s)**; 138 shots, 2 camera moves (the zoom, the Spark Zap shrink).
+- Checks (third render): bubble_layout 134 placed + fixbub; shot_check 0 page errors; shot_rules ALL PASS (pre and on the video);
+  face_cover_scan no face covered; hold_check 0 holds over 10 s (longest 8.5 s); camera_motion_check PASS (2 moves); 1920x1080 60 fps,
+  34743 frames; -16.1 LUFS, peak -3.7 dBFS; decode errors 0; SRT 253 cues.
+- Files: `/home/user/render_store/p5ep27ex_fix/p5ep27_ex.mp4`, `p5ep27_ex.srt`, `p5ep27_thumb.jpg` (= `thumb_buddy.jpg`, WHOLE FLAT DARK?).
+- Uploaded **YxtppB4y3ng** (`youtube/fixed_uploads/p5ep27ex.json`): read back private, publishAt 2026-12-29T00:00:00Z, madeForKids true,
+  embeddable and publicStatsViewable true, 9:40; PLNNQRWTNOoB8 at 37 and PLPfEuT7l4KjI at 148, each right after P5 EP26 v2 nWPDDOuFjtY.
+- Old v1 copy **rEVlk_AuaHs**: read back private, no publishAt, 0 views. The parent session said delete nothing, so it was LEFT in place
+  and reported.

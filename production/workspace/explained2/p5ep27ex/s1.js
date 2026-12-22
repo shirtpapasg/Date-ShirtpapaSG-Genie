@@ -23,7 +23,29 @@ const LOGO = (t) => logo(t);
 const chipA = (t, t0, x, y, txt, size = 50, fill = P.sun, ink = P.ink) => t < t0 ? "" : LAB(TF(x, y, spring(t, t0, .4), tpill(0, 0, txt, size, fill, ink, { w: 700 })));
 const leadA = (t, t0, x0, y0, x1, y1) => t < t0 ? "" : LAB(OP(clamp((t - t0) / .25), `<path d="M${n2(x0)} ${n2(y0)} L${n2(x1)} ${n2(y1)}" stroke="${P.ink}" stroke-width="6" stroke-linecap="round"/><circle cx="${n2(x1)}" cy="${n2(y1)}" r="9" fill="${P.ink}"/>`));
 const softGround = (c0, c1, seed = 1) => `<rect width="1920" height="1080" fill="${c0}"/><g opacity=".28">${[...Array(8)].map((_, i) => `<circle cx="${n2(150 + h512(i, seed) * 1650)}" cy="${n2(120 + h512(i, seed + 1) * 840)}" r="${n2(70 + 60 * h512(i, seed + 2))}" fill="${c1}"/>`).join("")}</g>`;
-const roundPanel = (x, y, r, inner, bgc, id) => `<g filter="url(#drop)"><circle cx="${x}" cy="${y}" r="${r}" fill="${bgc}"/></g><clipPath id="${id}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath><g clip-path="url(#${id})">${inner}</g><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#fff" stroke-width="9"/>`;
+const roundPanel = (x, y, r, inner, bgc, id) => `<g filter="url(#drop)"><circle cx="${x}" cy="${y}" r="${r}" fill="${bgc}"/></g><clipPath id="${id}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath><g clip-path="url(#${id})">${inner}</g><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#fff" stroke-width="9"/>`
+  + `<rect data-obst="pic" x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}" fill="none" stroke="none"/>`;   // v2 (as EP20): a speech bubble keeps off the picture
+/* ---- v2 SOCRATIC helpers (P5 EP20 v2's): act, chipS, host, cuWith; the round pictures in the close-ups ---- */
+// the poses of a buddy who speaks the lines ids in a shot: a pre pose first, the talking painting just before each line (lib.js lip-syncs
+// it), a reaction pose after it (never a still pose with a moving mouth)
+const act = (ids, pre = "thinking", post = "sit", mid = "thinking") => { ids = [].concat(ids); const p = [[0, pre]]; ids.forEach((id, i) => { p.push([LA(id) - .15, "sit"]); p.push([LB(id) + .12, i === ids.length - 1 ? post : mid]); }); return p; };
+// a label that can never leave the frame (a 40 px margin on every side)
+const chipS = (t, t0, x, y, txt, size = 46, fill = P.sun, ink = P.ink) => { const hw = (tw(txt, size, 700) + size * 1.5) / 2 + 6; return chipA(t, t0, Math.max(40 + hw, Math.min(1880 - hw, x)), Math.max(40 + size, Math.min(1040 - size, y)), txt, size, fill, ink); };
+// a host: a buddy at the side of an insert, who says the lines ids
+const host = (who, x, y, h, t, ids, pre, post, o = {}) => stageCast(who, x, y, h, t, { poses: act(ids, pre, post), look: o.flip ? -3 : 3, ...o });
+// a close-up of the speaker with a round picture of what they are looking at beside them. side "L": the buddy at the left, the picture at
+// the right; "R": the buddy at the right, the picture at the left
+function cuWith(t, who, ids, o) { const L = o.side !== "R", px = L ? 1440 : 500, py = L ? 770 : 480, r = o.r || (L ? 230 : 260);
+  return softGround(o.g0, o.g1, o.seed || 7) + roundPanel(px, py, r, o.pic(t, px, py, r), o.pbg || "#FFF8EC", "cw" + (o.seed || 7))
+    + (o.over ? o.over(t, px, py, r) : "")
+    + stageCast(who, o.cx || (L ? 640 : 1300), 1430, 1170, t, { flip: !L, look: L ? 2 : -2, poses: act(ids, o.pre, o.post, o.mid), jump: o.jump || [] })
+    + [].concat(ids).map((id) => say(id, L ? 1180 : 760, L ? 240 : 860, t, { maxW: 600 })).join(""); }
+// a round picture: a full-frame drawing fn(t) (1920 x 1080 units), centred on (cx, cy), filling the circle (z > 1 closer)
+const picBg = (c) => (t, px, py, r) => `<rect x="${px - r}" y="${py - r}" width="${2 * r}" height="${2 * r}" fill="${c}"/>`;
+const fullPic = (fn, cx = 960, cy = 540, z = 1) => (t, px, py, r) => { const k = z * 2.3 * r / 1080; return TF(px - cx * k, py - cy * k, k, fn(t)); };
+// a drawing in its own units (centred on its origin) scaled by k * r / 260, over a plain ground
+const objPic = (fn, bgc, k = 1, dy = 0) => (t, px, py, r) => picBg(bgc)(t, px, py, r) + TF(px, py + dy * r / 260, k * r / 260, fn(t));
+const withHost = (t, base, who, ids, x, y, h, o = {}) => base + host(who, x, y, h, t, ids, o.pre || "thinking", o.post || "sit", { flip: !!o.flip }) + [].concat(ids).map((id) => say(id, o.bx || 960, o.by || 200, t, { maxW: 600 })).join("");
 const ringTrace = (x, y, r) => `M${n2(x - r)} ${n2(y)} a${r} ${r} 0 1 0 ${2 * r} 0 a${r} ${r} 0 1 0 ${-2 * r} 0`;
 
 /* ---------------------------------------------------------------- THE VOID DECK HELP DESK (BG.vdv2; at zoom 1 the world IS the screen) ---------------------------------------------------------------- */
@@ -85,28 +107,70 @@ const QTXT = "What happens to the other eye?";
 // 6 INSERT: Momo's toy robot big on a cream ground, both eyes lit, the series loop drawn over it (the battery in its chest, one loop through
 // both eyes), dashes running round: TWO EYE BULBS, IN SERIES, ONE LOOP (SERIES pops at the right)
 const PR = { x: 820, y: 1010, k: 1.42 };
-function shotPickRobot(t) { const X = (x) => PR.x + x * PR.k, Y = (y) => PR.y + y * PR.k, lp = clamp((t - MK("kwseries") + .3) / .6);
-  return softGround("#FFF4E0", "#FFFFFF", 61) + TF(PR.x, PR.y, PR.k, robot527(t, { loop: lp > .02 ? 1 : 0, flow: lp, eyes: [1, 1] }))
+function shotPickRobot(t, o = {}) { const X = (x) => PR.x + x * PR.k, Y = (y) => PR.y + y * PR.k, lp = o.noloop ? 0 : o.still ? 1 : clamp((t - MK("kwseries") + .3) / .6);   /* v2: noloop (l102: just the robot), still (l102c: the wire drawn, no dashes yet) */
+  return softGround(o.still ? "#FFF0E8" : "#FFF4E0", "#FFFFFF", o.still ? 63 : o.noloop ? 62 : 61) + TF(PR.x, PR.y, PR.k, robot527(t, { loop: lp > .02 ? 1 : 0, flow: o.still ? 0 : lp, eyes: [1, 1] }))
     + leadA(t, MK("leyes") - .1, X(150), Y(-560), X(80), Y(-490)) + chipA(t, MK("leyes") - .1, X(300), Y(-600), "TWO EYE BULBS", 44, "#fff", "#8A5A1E")
     + chipA(t, MK("kwseries") + 2.4, X(330), Y(-200), "ONE LOOP", 46, "#fff", "#C2410C") + chipA(t, LA("l102") + .2, 380, 300, "MOMO'S ROBOT", 42, P.sun); }
 // 7 INSERT: the robot's head close on a deep navy ground: both eyes lit; on "fuses" the left eye's thin filament snaps (a small gap in it,
 // ringed in red) and that eye goes dark; a big "?" covers the other eye: THE OTHER EYE? (the question on screen; FUSES pops)
 const PH = { x: 760, y: 600, k: 2.5 };
-function shotFuse(t) { const f0 = MK("kwfuses") - .05, fz = clamp((t - f0) / .45), q = spring(t, f0 + .5, .4), [ex, ey] = RH527.eyes[0], gx = PH.x + ex * PH.k, gy = PH.y + (ey + 6) * PH.k;
-  return softGround("#18224A", "#26346A", 71) + TF(PH.x, PH.y, PH.k, robotHead527(t, { eyes: [1 - fz, 1], fused: [fz, 0] }))
-    + LAB(redTrace(ringTrace(gx, gy, 66), clamp((t - MK("lbreak") + .1) / .5), 8)) + chipA(t, MK("lfil") - .1, 360, 920, "THIN FILAMENT", 46, "#fff", "#8A5A1E")
+function shotFuse(t) { const f0 = MK("kwfuses") - .05, q = spring(t, f0 + .5, .4), [ex, ey] = RH527.eyes[0], gx = PH.x + ex * PH.k, gy = PH.y + (ey + 6) * PH.k;   /* v2: the eye is already dark (l103d found the broken filament); the ring draws as Heart names it */
+  return softGround("#18224A", "#26346A", 71) + TF(PH.x, PH.y, PH.k, robotHead527(t, { eyes: [0, 1], fused: [1, 0] }))
+    + LAB(redTrace(ringTrace(gx, gy, 66), clamp((t - LA("l103f") - .2) / .5), 8)) + chipA(t, LA("l103f") - .1, 360, 920, "THIN FILAMENT", 46, "#fff", "#8A5A1E")
     + (q > .02 ? TF(PH.x + RH527.eyes[1][0] * PH.k, PH.y + RH527.eyes[1][1] * PH.k, q, `<circle r="120" fill="${P.sun}" stroke="${P.ink}" stroke-width="10"/>` + T(0, 52, "?", 150, P.ink)) : "")
     + chipA(t, f0 + .6, 1500, 840, "THE OTHER EYE?", 54, "#fff", "#7A3FB8"); }
+// v2 (l103): the robot's head close, the left eye dark (a cooler ground than the fuse shot)
+function shotEyeOut(t) { return softGround("#20304A", "#2E4466", 73) + TF(PH.x, PH.y, PH.k * .92, robotHead527(t, { eyes: [0, 1], fused: [1, 0] })) + chipA(t, LA("l103") + .3, 1500, 220, "THIS EYE WENT OUT", 44, "#fff", "#5A5470"); }
+// v2 (l103c): right inside the dark eye bulb: the glass big, held still
+function shotEyeIn(t) { const K = 5.2, [ex, ey] = RH527.eyes[0];   /* held still (a push in here read as a camera move) */
+  return softGround("#0E1636", "#1A2550", 75) + TF(860 - ex * K, 520 - ey * K, K, robotHead527(t, { eyes: [0, 1], fused: [1, 0] })) + chipA(t, LA("l103c") + .2, 1500, 200, "LOOK INSIDE", 46, P.sun); }
+/* ---- v2 SOCRATIC (22 Dec 2026): close-up entries and the round pictures (P5 EP26 v2's CU / chipOver / askChip) ---- */
+// a close-up shot entry: who says id (or o.ids) beside a round picture; t0 the gap before id (or o.t0)
+const CU = (prev, id, who, sub, label, o) => ({ t0: o.t0 !== undefined ? o.t0 : gapCut(prev, id), kind: "CU", subj: [who, sub], scene: o.scene || "zoom",
+  label: `CLOSE-UP: ${BNAME[who]} (${label}): ${[].concat(o.ids || id).map((i) => TL.lines[i].text).join(" ")}`, ...(o.away ? { away: 1 } : {}),
+  render: (t) => cuWith(t, who, o.ids || id, o) + HUD(t) });
+// always above the picture
+const chipOver = (mk, txt, size = 44, fill = P.sun, ink = P.ink) => (t, px, py, r) => chipS(t, (typeof mk === "number" ? mk : MK(mk)) - .1, px, py - (r + 50), txt, size, fill, ink);
+const GREY = "#8E86A8";   // a buddy's guess that the test will prove wrong
+const askChip = (t, t0, x, y, txt, size = 44) => chipS(t, t0, x, y, txt, size, "#fff", "#2F6FD6");
+const ov = (o, t) => typeof o === "function" ? o(t) : o;
+// the round pictures: the robot, its head, inside the dark eye, the series board, the parallel board, a bulb, the flat, the safety pictures
+const robPic = (o = {}, bgc = "#FFF4E0") => objPic((t) => TF(0, 230, .72, robot527(t, ov(o, t))), bgc, 1);
+const headPic = (o = {}) => objPic((t) => TF(0, 60, 1.7, robotHead527(t, ov(o, t))), "#18224A", 1);
+const eyePic = () => objPic((t) => TF(-RH527.eyes[0][0] * 4, -RH527.eyes[0][1] * 4, 4, robotHead527(t, { eyes: [0, 1], fused: [1, 0] })), "#18224A", 1);
+const serPic = (o = {}, bgc = "#F5E9D2") => objPic((t) => TF(0, 40, .5, series527(t, ov(o, t))), bgc, 1);
+const serTracePic = (t0, d = 2.2) => objPic((t) => TF(0, 40, .5, series527(t, { flow: 1 }) + LAB(redTrace(pl527(SER527.loop()), clamp((t - t0) / d), 10))), "#F5E9D2", 1);
+const parPic = (o = {}, bgc = "#FFF9EC") => objPic((t) => TF(0, 64, .46, parallel527(t, ov(o, t))), bgc, 1);
+const bulbPic = (o = {}) => objPic((t) => TF(0, 210, .95, bulb527(t, ov(o, t))), "#E4F6EC", 1);
+const flatPic = (o = {}) => objPic((t) => TF(30, 0, .37, flat527(t, ov(o, t))), "#141C40", 1);
+const sockPic = objPic(() => TF(0, 0, 1.2, socket527()), "#FFF4CC", 1), fitPic = objPic(() => TF(0, 40, 1.15, fitting527()), "#FFF4CC", 1), warnPic = objPic(() => warn527(2.6), "#FFF4CC", 1);
 const SH_PICK = () => [
   /* 5 WIDE (the pick opens on its wide): the trio on the game stage; the score bar appears */
   { t0: SCN.pick.t0, kind: "WIDE", subj: ["pip", "momo", "basil"], scene: "pick", label: "WIDE: the game stage, the trio (the score bar appears)",
     render: (t) => bg("stage") + stageQ(t, "THE BIG QUESTION") + stageCast("pip", 560, 1040, 390, t, { poses: [[0, "thinking"]], look: 3 }) + stageCast("momo", 960, 1040, 400, t, { poses: [[0, "thinking"]] }) + stageCast("basil", 1360, 1040, 400, t, { flip: true, poses: [[0, "thinking"]], look: -3 }) + HUD(t) },
   /* 6 INSERT: the robot, two lit eye bulbs, the series loop over it (SERIES pops) */
-  { t0: gapCut("l101", "l102"), kind: "INS", subj: ["robot-series"], scene: "pick", label: "INSERT: Momo's cardboard toy robot, two lit bulb eyes, a series overlay: one loop from a battery in its chest through both eyes: TWO EYE BULBS, ONE LOOP (SERIES pops)", render: (t) => shotPickRobot(t) + HUD(t) },
-  /* 7 INSERT: one eye bulb close: its filament snaps (FUSES pops); THE OTHER EYE? */
-  { t0: kwCut("l102", "l103", "kwseries"), kind: "INS", subj: ["eye-fuses"], scene: "pick", label: "INSERT: the robot's head close: one eye bulb's thin filament snaps, a small gap in it (ringed in red), that eye dark; a ? covers the other eye: THE OTHER EYE? (FUSES pops)", render: (t) => shotFuse(t) + HUD(t) },
+  /* v2 SOCRATIC: the pick worked out by the buddies: Basil's "two bulbs, two paths" tested by tracing the wire (l102-l102f: SERIES pops);
+     Momo's "dirty glass" tested by looking inside the eye bulb (l103-l103f: FUSES pops) */
+  { t0: gapCut("l101", "l102"), kind: "INS", subj: ["robot-eyes"], scene: "pick", label: "INSERT: Momo's cardboard toy robot, two lit bulb eyes: MOMO'S ROBOT, TWO EYE BULBS, HOW MANY PATHS?",
+    render: (t) => shotPickRobot(t, { noloop: 1 }) + askChip(t, LA("l102") + 2.6, 1500, 900, "HOW MANY PATHS?") + HUD(t) },
+  CU("l102", "l102b", "basil", "two-paths-guess", "the robot in a round panel", { scene: "pick", side: "R", g0: "#3A2A1A", g1: "#5A4028", seed: 701, pic: robPic({ eyes: [1, 1] }), pre: "arms_crossed", post: "arms_crossed", over: chipOver(LA("l102b") + .9, "TWO PATHS?", 46, "#fff", GREY) }),
+  { t0: gapCut("l102b", "l102c"), kind: "INS", subj: ["robot-wire"], scene: "pick", label: "INSERT: the robot, its wire drawn over it from the battery in its chest: WHERE DOES IT GO?",
+    render: (t) => shotPickRobot(t, { still: 1 }) + askChip(t, LA("l102c") + 1.4, 1500, 900, "WHERE DOES IT GO?") + HUD(t) },
+  CU("l102c", "l102d", "pip", "one-then-other", "the robot's wire, the dashes going round", { scene: "pick", g0: "#14304A", g1: "#22486A", seed: 703, pic: robPic({ loop: 1, flow: 1, eyes: [1, 1] }), pre: "thinking", post: "cheer", over: chipOver(LA("l102d") + 1.2, "ONE EYE, THEN THE OTHER", 40, P.sun) }),
+  CU("l102d", "l102e", "momo", "never-splits", "the robot's one loop", { scene: "pick", side: "R", g0: "#5A1E36", g1: "#7A2E4E", seed: 705, pic: robPic({ loop: 1, flow: 1, eyes: [1, 1] }), pre: "surprised", post: "cheer", over: chipOver(LA("l102e") + 1.2, "ONE PATH!", 50, P.sun) }),
+  { t0: gapCut("l102e", "l102f"), kind: "INS", subj: ["robot-series"], scene: "pick", label: "INSERT: the robot, two lit bulb eyes, a series overlay: one loop from a battery in its chest through both eyes: ONE LOOP (SERIES pops)",
+    render: (t) => shotPickRobot(t) + HUD(t) },
+  { t0: kwCut("l102f", "l103", "kwseries"), kind: "INS", subj: ["eye-out"], scene: "pick", label: "INSERT: the robot's head close, the left eye dark: WHY DID IT STOP?",
+    render: (t) => shotEyeOut(t) + askChip(t, LA("l103") + 1.6, 1500, 900, "WHY DID IT STOP WORKING?", 42) + HUD(t) },
+  CU("l103", "l103b", "momo", "dirty-guess", "the robot's dark eye", { scene: "pick", side: "R", g0: "#6A2E14", g1: "#8A4422", seed: 707, pic: headPic({ eyes: [0, 1] }), pre: "thinking", post: "thinking", over: chipOver(LA("l103b") + .6, "DIRTY GLASS?", 46, "#fff", GREY) }),
+  { t0: gapCut("l103b", "l103c"), kind: "INS", subj: ["eye-inside"], scene: "pick", label: "INSERT: the dark eye bulb close, inside the glass: LOOK INSIDE",
+    render: (t) => shotEyeIn(t) + askChip(t, LA("l103c") + .4, 1500, 900, "WHAT IS INSIDE?") + HUD(t) },
+  CU("l103c", "l103d", "pip", "broken-filament", "inside the dark eye: the filament broken", { scene: "pick", g0: "#2A1E5A", g1: "#3E2E7A", seed: 709, pic: eyePic(), pre: "thinking", post: "surprised", over: chipOver("lfil", "THIN FILAMENT: BROKEN", 40, P.sun) }),
+  CU("l103d", "l103e", "basil", "cannot-light", "the broken filament", { scene: "pick", side: "R", g0: "#1E3A2E", g1: "#2E5A44", seed: 711, pic: eyePic(), pre: "thinking", post: "arms_crossed", over: chipOver(LA("l103e") + 1.4, "IT CANNOT LIGHT UP", 42, "#fff", "#C2410C") }),
+  { t0: gapCut("l103e", "l103f"), kind: "INS", subj: ["eye-fuses"], scene: "pick", label: "INSERT: the robot's head close: the dark eye's thin filament broken (ringed in red); a ? covers the other eye: THE OTHER EYE? (FUSES pops)",
+    render: (t) => shotFuse(t) + HUD(t) },
   /* 8 INSERT: the three cards, each lighting as it is read */
-  { t0: kwCut("l103", "l104", "kwfuses"), kind: "INS", subj: ["cards"], scene: "pick", label: "INSERT: the three cards (1 IT GOES OUT, 2 IT STAYS LIT, 3 IT GETS BRIGHTER), each lighting as it is read",
+  { t0: kwCut("l103f", "l104", "kwfuses"), kind: "INS", subj: ["cards"], scene: "pick", label: "INSERT: the three cards (1 IT GOES OUT, 2 IT STAYS LIT, 3 IT GETS BRIGHTER), each lighting as it is read",
     render: (t) => plainBackdrop({ c0: "#FFF4E6", c1: "#F2D3B0" }) + [1, 2, 3].map((n) => { const ti = [MK("c1") - .1, MK("c2") - .1, MK("c3") - .1][n - 1], x = [480, 960, 1440][n - 1]; return t < ti ? OP(.4, TF(x, 520, .86, x2fixCard(t, n))) : OP(Math.min(1, .4 + .6 * clamp((t - ti) / .15)), TF(x, 520 - 18 * pulse(t, ti, .02, .25), .86, x2fixCard(t, n, { glow: .8 * pulse(t, ti, .02, .5) }))); }).join("")
       + stageQ(t, QTXT) + HUD(t) },
   /* 9 MEDIUM: the trio turn to the viewer; the YOU hand counts one, two, three (a deep green ground) */
