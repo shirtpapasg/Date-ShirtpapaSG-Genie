@@ -13,7 +13,7 @@
 // and all three lamps are just as bright!"), the MARK SENTENCE cards (3), THE CLOSE, the KEY-WORD SHELF and the shot list.
 /* ---------------------------------------------------------------- side by side ---------------------------------------------------------------- */
 // 32: the two graphs side by side (a warm ground): SERIES (left), PARALLEL (right)
-function shotTwoGraphs(t) { return softGround("#FFF6E4", "#FFFFFF", 321) + TF(500, 520, .82, graph526(t, { kind: "series", col: "#C2410C" })) + TF(1420, 520, .82, graph526(t, { kind: "parallel", col: "#1F9A4C" }))
+function shotTwoGraphs(t, o = {}) { const g = o.g || ["#FFF6E4", "#FFFFFF", 321]; return softGround(g[0], g[1], g[2]) + TF(500, 520, .82, graph526(t, { kind: "series", col: "#C2410C" })) + TF(1420, 520, .82, graph526(t, { kind: "parallel", col: "#1F9A4C" }))
     + chipA(t, SCN.side.t0 + .4, 500, 900, "SERIES", 48, "#fff", "#C2410C") + chipA(t, SCN.side.t0 + .7, 1420, 900, "PARALLEL", 48, "#fff", "#1F9A4C")
     + chipA(t, MK("sgraphs") - .1, 960, 80, "BRIGHTNESS OF EACH BULB", 38, P.sun); }
 // 33: the series graph big (a deep maroon ground: the side-by-side shots must differ enough for the 10 s hold rule), the falling line red-traced on "down": MORE BULBS, EACH BULB DIMMER
@@ -21,17 +21,36 @@ function shotSerGraph(t) { const tr = clamp((t - MK("sdown") + .1) / 1.0);
   return softGround("#5A1E2A", "#7A2E3A", 331) + TF(820, 520, 1.08, graph526(t, { kind: "series", col: "#C2410C", trace: tr }))
     + chipA(t, MK("sdown") - .1, 1620, 480, "GOES DOWN", 46, "#fff", "#C2410C") + chipA(t, MK("smore") - .1, 1620, 660, "MORE BULBS", 44, "#fff", "#1F5FA8") + chipA(t, MK("sdim") - .1, 1620, 840, "EACH BULB DIMMER", 38, P.sun); }
 // 34: the parallel graph big (a sunny yellow ground), the flat line red-traced on "flat": STAYS FLAT; REMAINS THE SAME (label) after the pop
-function shotParGraph(t) { const tr = clamp((t - MK("sflat") + .1) / 1.0);
-  return softGround("#FFE49A", "#FFF6D8", 341) + TF(820, 500, 1.0, graph526(t, { kind: "parallel", col: "#1F9A4C", trace: tr }))
+function shotParGraph(t, o = {}) { const m = MK("sflat") - .1, tr = clamp((t - m - .8) / 1.0), g = o.g || ["#FFE49A", "#FFF6D8", 341];
+  return softGround(g[0], g[1], g[2]) + TF(820, 500, 1.0, graph526(t, { kind: "parallel", col: "#1F9A4C", n: t >= m ? 3 : 0, line: clamp((t - m) / .8), trace: tr })) + (o.ask ? askChip(t, o.ask[0], 820, 1010, o.ask[1]) : "")
     + chipA(t, MK("sflat") - .1, 1620, 480, "STAYS FLAT", 46, "#fff", "#1F9A4C") + chipA(t, MK("kwrem") + 2.4, 1600, 700, "REMAINS THE SAME", 40, P.sun); }
 // 35 CU: Momo (down for series, flat for parallel!), both graphs small in a round panel beside her (a deep plum ground)
 function shotMomoGraphs(t) { return softGround("#3A1E4A", "#5A2E6A", 351) + roundPanel(1320, 680, 290, `<rect x="1030" y="390" width="580" height="580" fill="#FFF6E4"/>` + TF(1320, 560, .36, graph526(t, { kind: "series", col: "#C2410C" })) + TF(1320, 820, .36, graph526(t, { kind: "parallel", col: "#1F9A4C" })), "#FFF6E4", "mg526")
     + stageCast("momo", 560, 1420, 1150, t, { look: 2, poses: [[0, "pointing"], [LA("s104") - .15, "sit"], [LB("s104") + .1, "cheer"]] }) + say("s104", 1000, 180, t, { maxW: 520 }); }
+/* v2 SOCRATIC: the graphs read by the buddies (s101-s101c), the series line (s102-s102c), Basil's "up! more paths, brighter" tested by the
+   parallel line (s103a-s103f: REMAINS THE SAME), Momo's way to remember (s103g-s104) */
 const SH_SIDE = () => [
-  { t0: SCN.side.t0, kind: "INS", subj: ["two-graphs"], scene: "side", label: "INSERT: side by side: the series graph and the parallel graph (brightness score up the side, number of bulbs along the bottom): SERIES, PARALLEL", render: (t) => shotTwoGraphs(t) + HUD(t) },
-  { t0: gapCut("s101", "s102"), kind: "INS", subj: ["series-graph-big"], scene: "side", label: "INSERT: the series graph, the line going down 9, 4, 2, red-traced: GOES DOWN, MORE BULBS, EACH BULB DIMMER", render: (t) => shotSerGraph(t) + HUD(t) },
-  { t0: gapCut("s102", "s103"), kind: "INS", subj: ["parallel-graph-big"], scene: "side", label: "INSERT: the parallel graph, the line flat at 9, red-traced: STAYS FLAT, REMAINS THE SAME (REMAINS THE SAME pops)", render: (t) => shotParGraph(t) + HUD(t) },
-  { t0: kwCut("s103", "s104", "kwrem"), kind: "CU", subj: ["momo", "graphs"], scene: "side", label: "CLOSE-UP: Momo: Down for series, flat for parallel! (both graphs in a round panel beside her)", render: (t) => shotMomoGraphs(t) + HUD(t) },
+  { t0: SCN.side.t0, kind: "INS", subj: ["two-graphs"], scene: "side", label: "INSERT: side by side: the series graph and the parallel graph (brightness score up the side, number of bulbs along the bottom): SERIES, PARALLEL; Heart: Look at the labels. What does each graph show?",
+    render: (t) => shotTwoGraphs(t) + askChip(t, LA("s101b") + 1.0, 960, 1010, "WHAT DOES EACH GRAPH SHOW?", 40) + HUD(t) },
+  CU("s101b", "s101c", "pip", "labels", "both graphs in a round panel", { scene: "side", g0: "#2A3A5A", g1: "#3A4E7A", seed: 901, pic: gr2Pic, pre: "thinking", post: "cheer",
+    over: (t, px, py, r) => chipS(t, LA("s101c") + .9, px, py - r - 50, "NUMBER OF BULBS", 40, "#fff", "#1F5FA8") + chipS(t, LA("s101c") + 2.2, px - 140, py + r - 10, "BRIGHTNESS OF EACH BULB", 36, P.sun) }),
+  { t0: gapCut("s101c", "s102"), kind: "INS", subj: ["series-graph-big"], scene: "side", label: "INSERT: the series graph, the line going down 9, 4, 2, red-traced: GOES DOWN, MORE BULBS, EACH BULB DIMMER", render: (t) => shotSerGraph(t) + HUD(t) },
+  CU("s102", "s102b", "basil", "nine-four-two", "the series graph, its line traced", { scene: "side", side: "R", g0: "#1E3A2E", g1: "#2E5A44", seed: 903, pic: grPic("series", { trace: 1 }), pre: "thinking", post: "arms_crossed", over: chipOver(LA("s102b") + 1.0, "9, 4, 2", 50, P.sun, P.ink, 1) }),
+  CU("s102b", "s102c", "pip", "each-dimmer", "the series graph, falling", { scene: "side", g0: "#14304A", g1: "#22486A", seed: 905, pic: grPic("series", { trace: 1 }),
+    pre: "thinking", post: "cheer", over: (t, px, py, r) => chipS(t, MK("smore") - .1, px, py - r - 50, "MORE BULBS", 44, "#fff", "#1F5FA8") + chipS(t, MK("sdim") - .1, px - 120, py + r - 10, "EACH BULB DIMMER", 40, P.sun) }),
+  { t0: gapCut("s102c", "s103a"), kind: "INS", subj: ["parallel-graph-empty"], scene: "side", label: "INSERT: the parallel graph, no line yet; Heart: Which way will the parallel line go?",
+    render: (t) => shotParGraph(t, { ask: [LA("s103a") + .3, "WHICH WAY WILL IT GO?"] }) + HUD(t) },
+  CU("s103a", "s103b", "basil", "up-guess", "the empty parallel graph", { scene: "side", side: "R", g0: "#5A2A10", g1: "#7A3E1E", seed: 907, pic: grPic("parallel", { n: 0 }), pre: "arms_crossed", post: "arms_crossed",
+    over: (t, px, py, r) => chipS(t, LA("s103b") + .1, px, py - r - 50, "UP? BRIGHTER?", 46, "#fff", GREY) + (t >= LA("s103b") + .1 ? OP(.8 * clamp((t - LA("s103b") - .1) / .3), `<path d="M${px - 150} ${py + 90} L${px + 150} ${py - 150}" stroke="${GREY}" stroke-width="16" stroke-dasharray="26 18" stroke-linecap="round"/>`) : "") }),
+  { t0: gapCut("s103b", "s103c"), kind: "INS", subj: ["parallel-graph-flat"], scene: "side", label: "INSERT: the parallel graph, the line drawn flat at 9, red-traced: STAYS FLAT", render: (t) => shotParGraph(t) + HUD(t) },
+  CU("s103c", "s103d", "momo", "its-flat", "the parallel line, flat", { scene: "side", g0: "#3A1E4A", g1: "#5A2E6A", seed: 909, pic: grPic("parallel", { trace: 1 }), pre: "surprised", post: "cheer", over: chipOver(LA("s103d") + .4, "IT'S FLAT!", 50, P.sun) }),
+  { t0: gapCut("s103d", "s103e"), kind: "INS", subj: ["parallel-graph-means"], scene: "side", label: "INSERT: the parallel graph on a mint ground; Heart: So what does a flat line tell us about each bulb?",
+    render: (t) => shotParGraph(t, { g: ["#DDF2E4", "#FFFFFF", 343], ask: [LA("s103e") + .8, "A FLAT LINE MEANS...?"] }) + HUD(t) },
+  CU("s103e", "s103f", "basil", "just-as-bright", "the flat line, the three points equal", { scene: "side", side: "R", g0: "#123A2C", g1: "#1E5A44", seed: 911, pic: grPic("parallel", { trace: 1 }), pre: "thinking", post: "arms_crossed", over: chipOver(LA("s103f") + 3.0, "EACH JUST AS BRIGHT", 42, P.sun, P.ink, 1) }),
+  { t0: gapCut("s103f", "s103"), kind: "INS", subj: ["parallel-graph-big"], scene: "side", label: "INSERT: the parallel graph, the flat line: STAYS FLAT, REMAINS THE SAME (REMAINS THE SAME pops)", render: (t) => shotParGraph(t) + HUD(t) },
+  { t0: kwCut("s103", "s103g", "kwrem"), kind: "INS", subj: ["two-graphs-remember"], scene: "side", label: "INSERT: the two graphs side by side again; Heart: How could we remember the two graphs?",
+    render: (t) => shotTwoGraphs(t, { g: ["#E4EEF8", "#FFFFFF", 323] }) + askChip(t, LA("s103g") + .4, 960, 1010, "HOW COULD WE REMEMBER THEM?", 40) + HUD(t) },
+  { t0: gapCut("s103g", "s104"), kind: "CU", subj: ["momo", "graphs"], scene: "side", label: "CLOSE-UP: Momo: Down for series, flat for parallel! (both graphs in a round panel beside her)", render: (t) => shotMomoGraphs(t) + HUD(t) },
 ];
 /* ---------------------------------------------------------------- spot the mistake: Momo's notes ---------------------------------------------------------------- */
 const noteLit = (t) => [t >= LA("n101") - .1 && t < LB("n101") + .3 ? 1 : 0, t >= LA("n102") - .1 && t < LB("n102") + .3 ? 1 : 0, t >= LA("n102b") - .1 && t < LB("n102b") + .6 ? 1 : 0];
@@ -72,10 +91,15 @@ const SH_SPOT = () => [
     render: (t) => spotBG(t, 600) + TF(EZ.x, EZ.y, EZ.k, easelM526(t, { lit: noteLit(t) })) + stageCast("momo", 1760, 1092, 300, t, { flip: true, look: -3, poses: [[0, "sit"]] }) + say("n102", 880, 170, t, { maxW: 640, size: 40 }) + say("n102b", 880, 170, t, { maxW: 640, size: 40 }) + HUD(t) },
   { t0: gapCut("n102b", "n103"), kind: "INS", subj: ["prompt"], scene: "spot", label: "INSERT: SPOT THE MISTAKE? CROSS YOUR ARMS! (the YOU arms crossed; the easel small behind)", away: 1, render: (t) => shotPrompt(t) + HUD(t) },
   { t0: LB("n103") + .2, kind: "CARD", subj: ["spot-ring"], scene: "spot", label: "CARD: the arms-crossed ring (5 s), all three lines of the notes big beside it; Momo small, shy", render: (t) => shotSpotRing(t) + HUD(t) },
-  { t0: MK("bells") + .9, kind: "INS", subj: ["easel-fix", "momo"], scene: "spot", label: "INSERT: 'the first bulb uses up the current, so the next one is dimmer.' struck through in red; 'In series, identical bulbs are equally dim.' in green under it; the doodle's two bulbs redrawn equally dim; Momo shy at the side", away: 1,
-    render: (t) => spotBG(t, 1300) + TF(EZ.x, EZ.y, EZ.k, easelM526(t, { lit: [0, 0, 0], ...fixState(t) })) + stageCast("momo", 1760, 1080, 300, t, { flip: true, look: -3, poses: [[0, "oops"]], keepPose: true })
-      + (t >= MK("fixw") + 1.0 ? sfxWord(t, MK("fixw") + 1.0, 1560, 250, "SCRIBBLE!", { size: 52, d: 1.0, rot: 6 }) : "") + HUD(t) },
-  { t0: gapCut("n104", "n105"), kind: "CU", subj: ["momo"], scene: "spot", label: "CLOSE-UP: Momo shy (oops before and after her line; her talking painting while she speaks), the corrected line beside her",
+  /* v2 SOCRATIC: Pip finds line two (n104, the strike), Heart asks about the dashes (n104b), Basil: nothing is used up (n104c), Pip: equally dim (n104d, the green rewrite) */
+  CU(null, "n104", "pip", "line-two", "Momo's notes, line two struck through", { scene: "spot", t0: MK("bells") + .9, g0: "#2A3A5A", g1: "#3A4E7A", seed: 941, pic: objPic((t) => TF(70, 290, .36, easelM526(t, { lit: [0, 1, 0], ...fixState(t) })), "#FFF3DC", 1), pbg: "#FFF3DC", pre: "thinking", post: "thinking", over: chipOver(LA("n104") + .9, "LINE TWO!", 50, P.sun) }),
+  { t0: gapCut("n104", "n104b"), kind: "INS", subj: ["easel-strike", "momo"], scene: "spot", label: "INSERT: the easel close, line two struck through in red; Momo shy at the side; Heart: Think of the dashes. Did the first bulb use up the current?", away: 1,
+    render: (t) => spotBG(t, 1300) + TF(EZ.x, EZ.y, EZ.k, easelM526(t, { lit: [0, 0, 0], ...fixState(t) })) + stageCast("momo", 1760, 1080, 300, t, { flip: true, look: -3, poses: [[0, "oops"]], keepPose: true }) + askChip(t, LA("n104b") + 1.0, 1500, 120, "USED UP?") + HUD(t) },
+  CU("n104b", "n104c", "basil", "nothing-used-up", "two bulbs in series, the dashes going all the way round", { scene: "spot", side: "R", g0: "#123A2C", g1: "#1E5A44", seed: 943, pic: serPic(2, { flow: 1 }), pre: "thinking", post: "arms_crossed", over: chipOver("nround", "NOTHING IS USED UP!", 42, P.sun, P.ink, 1) }),
+  { t0: gapCut("n104c", "n104d"), kind: "MED", subj: ["easel-fix", "pip"], scene: "spot", label: "MEDIUM: Pip beside the easel: 'In series, identical bulbs are equally dim.' written in green under the struck line (SCRIBBLE!), the doodle's two bulbs redrawn equally dim; Pip: So identical bulbs in series are equally dim!",
+    render: (t) => spotBG(t, 1000) + TF(1160, 1180, .8, easelM526(t, { lit: [0, 0, 0], ...fixState(t) })) + host("pip", 250, 1075, 330, t, "n104d", "thinking", "cheer")
+      + (t >= MK("fixw") + 1.0 ? sfxWord(t, MK("fixw") + 1.0, 1180, 380, "SCRIBBLE!", { size: 52, d: 1.0, rot: 6 }) : "") + say("n104d", 560, 260, t, { maxW: 560 }) + HUD(t) },
+  { t0: gapCut("n104d", "n105"), kind: "CU", subj: ["momo"], scene: "spot", label: "CLOSE-UP: Momo shy (oops before and after her line; her talking painting while she speaks), the corrected line beside her",
     render: (t) => softGround("#1E4A3A", "#2E6A54", 471) + LAB(TF(1400, 740, .8, fixedCard())) + stageCast("momo", 640, 1430, 1150, t, { look: 2, poses: [[0, "oops"], [LA("n105") - .15, "sit"], [LB("n105") + .1, "oops"]] }) + say("n105", 900, 190, t, { maxW: 560 }) + HUD(t) },
   { t0: gapCut("n105", "n106"), kind: "MED", subj: ["basil", "pip", "momo", "easel"], scene: "spot", label: "MEDIUM: the easel, the MARK SENTENCE strip; Basil reads it (confident), Pip arms crossed, Momo shy",
     render: (t) => spotBG(t, 1000) + TF(920, 800, .4, easelM526(t, { strike: 1, fix: 1 })) + markStrip(t, "n106", 930, ["series", "circuit", "one", "path", "electric", "current"], 960, 8)
@@ -89,26 +113,38 @@ const SH_SPOT = () => [
 // 47: Pip's model house big (a warm ground), all three lamps equally bright; each branch red-traced in turn on "own": OWN PATH; the kitchen's
 // new branch ringed: A NEW PATH; SAME BRIGHTNESS
 const A47 = { x: 760, y: 1010, k: 1.06 };
-function shotHouseAns(t) { const a = MK("aown") - .1, tr = [0, 1, 2].map((i) => clamp((t - a - i * .7) / .7)), r = clamp((t - MK("anew") + .1) / .6), k = A47.k;
-  return softGround("#FFF1DC", "#FFFFFF", 471) + TF(A47.x, A47.y, k, house526(t, { lamps: [1, 1, 1], trace: tr }))
+function shotHouseAns(t, o = {}) { const g = o.g || ["#FFF1DC", "#FFFFFF", 471]; const a = MK("aown") - .1, tr = [0, 1, 2].map((i) => clamp((t - a - i * .7) / .7)), r = clamp((t - MK("anew") + .1) / .6), k = A47.k;
+  return softGround(g[0], g[1], g[2]) + (o.ask ? askChip(t, o.ask[0], 1460, 1000, o.ask[1], 40) : "") + TF(A47.x, A47.y, k, house526(t, { lamps: [1, 1, 1], trace: tr }))
     + LAB(redTrace(ringTrace(A47.x, A47.y + (HL526.ceil[2] + 70) * k, 120), r, 8))
     + chipA(t, a, 1560, 500, "OWN PATH", 50, "#fff", "#C2183A") + chipA(t, MK("anew") - .1, 1560, 860, "A NEW PATH", 46, "#fff", "#1F9A4C")
     + chipA(t, MK("achange") - .1, 1560, 680, "SAME BRIGHTNESS", 42, P.sun); }
+/* v2 SOCRATIC: Pip's "but why not?" (a101-a101b) answered by tracing his house (a101c-a101f: OWN PATH, A NEW PATH; Basil: I was wrong); the
+   answer card and the score (a102-a103); the two dim bulbs on the desk remembered (a103b-a103d); Pip: no sharing in parallel (a104) */
 const SH_ANSWER = () => [
-  { t0: SCN.answer.t0, kind: "INS", subj: ["cards-answer"], scene: "answer", label: "INSERT: the answer: card 2 (just as bright) lights up: THE ANSWER", away: 1,
+  { t0: SCN.answer.t0, kind: "INS", subj: ["house-question"], scene: "answer", label: "INSERT: Pip's model house, all three lamps equally bright; Heart: So, what happens to the first two lamps? Pip, look at your house.", render: (t) => shotHouseAns(t) + HUD(t) },
+  CU("a101", "a101b", "pip", "why-not", "his house, all three lamps bright", { scene: "answer", side: "R", g0: "#2A3A6A", g1: "#3E5090", seed: 961, pic: housePic(), pre: "surprised", post: "thinking", over: chipOver(LA("a101b") + 2.4, "BUT WHY NOT?", 46, "#fff", "#2F6FD6", 1) }),
+  { t0: gapCut("a101b", "a101c"), kind: "INS", subj: ["house-trace-ask"], scene: "answer", label: "INSERT: the house on a pale blue ground; Heart: Trace the path to each lamp. What do you notice?",
+    render: (t) => shotHouseAns(t, { g: ["#E4EEF8", "#FFFFFF", 473], ask: [LA("a101c") + .8, "TRACE THE PATH TO EACH LAMP"] }) + HUD(t) },
+  CU("a101c", "a101d", "momo", "own-path", "the house, each lamp's path red-traced in turn", { scene: "answer", g0: "#5A1E36", g1: "#7A2E4E", seed: 963, pic: housePic((t) => { const a = MK("aown") - .1; return { trace: [0, 1, 2].map((i) => clamp((t - a - i * .7) / .7)) }; }), pre: "thinking", post: "cheer", over: chipOver("aown", "OWN PATH", 50, "#fff", "#C2183A") }),
+  CU("a101d", "a101e", "basil", "new-path", "the house, the kitchen's new path", { scene: "answer", side: "R", ids: ["a101e", "a101f"], g0: "#3A2A1A", g1: "#5A4028", seed: 965, pic: housePic({ trace: [0, 0, 1] }), pre: "thinking", post: "oops", mid: "thinking",
+    over: (t, px, py, r) => chipS(t, MK("anew") - .1, px, py - r - 50, "A NEW PATH", 46, "#fff", "#1F9A4C") + chipS(t, LA("a101f") + 1.0, px, py + r + 50, "THE BATTERY DID NOT GIVE UP", 36, P.sun) }),
+  { t0: gapCut("a101f", "a102"), kind: "INS", subj: ["cards-answer"], scene: "answer", label: "INSERT: the answer: card 2 (just as bright) lights up: THE ANSWER", away: 1,
     render: (t) => bg("daystage") + stageQ(t, QTXT) + cards3(t, [480, 960, 1440], 600, .95, { glow: (n) => n === 2 && t >= MK("anumber") - .1 ? 1 : 0, stamp: (n) => n === 2 ? ["THE ANSWER", MK("a2") + .2] : null }) + HUD(t) },
-  { t0: gapCut("a101", "a102"), kind: "INS", subj: ["house-answer"], scene: "answer", label: "INSERT: Pip's model house, all three lamps equally bright, each branch red-traced in turn: OWN PATH, SAME BRIGHTNESS; the kitchen's new branch ringed: A NEW PATH", render: (t) => shotHouseAns(t) + HUD(t) },
   { t0: gapCut("a102", "a103"), kind: "WIDE", subj: ["score", "momo"], scene: "answer", label: "WIDE: the score: YOU +1, Momo +1",
     render: (t) => bg("stage") + stageCast("pip", 480, 1040, 380, t, { poses: [[0, "sit"]], look: 3 }) + stageCast("momo", 960, 1040, 400, t, { achieved: true, poses: [[0, "sit"], [MK("coin"), "cheer"], [MK("coin") + 1.4, "sit"]] }) + stageCast("basil", 1440, 1040, 400, t, { flip: true, look: -3, poses: [[0, "sit"]] }) + coin(t, MK("coin"), 960, 420) + HUD(t) },
-  { t0: gapCut("a103", "a104"), kind: "CU", subj: ["pip", "bright-lamps"], scene: "answer", label: "CLOSE-UP: Pip: Um... no sharing in parallel. Got it. (oops before his line; three equally bright lamps in a round panel beside him)",
+  { t0: gapCut("a103", "a103b"), kind: "INS", subj: ["desk-dim-bulbs"], scene: "answer", label: "INSERT: the two dim bulbs from the desk, on a board; Heart: Now, remember the two dim bulbs on the desk? Why were they dim?",
+    render: (t) => softGround("#FFF4E0", "#FFFFFF", 481) + TF(960, 520, 1.1, seriesBoard526(t, { n: 2 })) + askChip(t, LA("a103b") + 2.4, 960, 1000, "WHY WERE THEY DIM?") + HUD(t) },
+  CU("a103b", "a103c", "momo", "single-path", "the two dim bulbs, their one loop traced", { scene: "answer", g0: "#0F4A5A", g1: "#1E6A7A", seed: 967, pic: serPic(2, traceFrom(LA("a103c") + .8, 1.8)), pre: "surprised", post: "cheer", over: chipOver(LA("a103c") + 1.4, "SERIES: ONE SINGLE PATH", 40, P.sun) }),
+  CU("a103c", "a103d", "basil", "separate-paths", "Pip's lamps, each on its own branch", { scene: "answer", side: "R", g0: "#1E3A2E", g1: "#2E5A44", seed: 969, pic: ladPic({ hl: [1, 1, 1] }), pre: "thinking", post: "arms_crossed", over: chipOver(LA("a103d") + 1.6, "PARALLEL: SEPARATE PATHS", 38, "#fff", "#1F9A4C", 1) }),
+  { t0: gapCut("a103d", "a104"), kind: "CU", subj: ["pip", "bright-lamps"], scene: "answer", label: "CLOSE-UP: Pip: Um... no sharing in parallel. Got it. (three equally bright lamps in a round panel beside him)",
     render: (t) => softGround("#2A3A6A", "#3E5090", 501) + roundPanel(1320, 690, 260, `<rect x="1060" y="430" width="520" height="520" fill="#FFF8DA"/>` + TF(1320, 690, .8, cardPic526(t, 2)), "#FFF8DA", "pa526")
-      + stageCast("pip", 600, 1420, 1150, t, { look: 2, poses: [[0, "oops"], [LA("a104") - .15, "sit"], [LB("a104") + .15, "cheer"]] }) + say("a104", 1060, 190, t, { maxW: 600 }) + HUD(t) },
+      + stageCast("pip", 600, 1420, 1150, t, { look: 2, poses: [[0, "thinking"], [LA("a104") - .15, "sit"], [LB("a104") + .15, "cheer"]] }) + say("a104", 1060, 190, t, { maxW: 600 }) + HUD(t) },
 ];
 /* ---------------------------------------------------------------- SAFE HANDS (README EP22-28) ---------------------------------------------------------------- */
 // 53: the yellow ⚠ SAFE HANDS badge: a battery circuit with a tick (BATTERIES ONLY); a wall socket with a cross (NEVER TOUCH)
 // 12 Dec: the first panel fills as the badge opens (no blank card)
-function shotSafe(t) { const a = clamp((t - Math.min(MK("fbat") - .3, SCN.safe.t0 - .3)) / .4), b = clamp((t - MK("fsock") + .3) / .4);
-  return softGround("#FFF4CC", "#FFFFFF", 531) + TF(960, 560, spring(t, SCN.safe.t0, .45), safe526(t, { a, b })); }
+function shotSafe(t, o = {}) { const a = clamp((t - Math.min(MK("fbat") - .3, SCN.safe.t0 - .3)) / .4), b = clamp((t - MK("fsock") + .3) / .4);
+  return softGround("#FFF4CC", "#FFFFFF", 531) + TF(o.x || 960, 560, (o.k || 1) * spring(t, SCN.safe.t0, .45), safe526(t, { a, b })); }
 // 54 CU: Basil, serious, at the left; a watering can kept far away on the floor; the bench circuit on its table at the right; KEEP APART
 function shotCan(t) { const tiles = `<rect width="1920" height="1080" fill="#E6F0E8"/>` + [...Array(12)].map((_, i) => `<path d="M${i * 170} 0 V1080" stroke="#CFE0D2" stroke-width="5"/>`).join("") + `<rect y="900" width="1920" height="180" fill="#C9B79A"/>`;
   return tiles + TF(1080, 960, .9, wateringCan526()) + `<rect x="1450" y="620" width="440" height="30" rx="10" fill="#A9703C" stroke="#7E4F27" stroke-width="6"/><path d="M1490 650 V1000 M1850 650 V1000" stroke="#7E4F27" stroke-width="18" stroke-linecap="round"/>`
@@ -116,8 +152,9 @@ function shotCan(t) { const tiles = `<rect width="1920" height="1080" fill="#E6F
     + chipA(t, MK("fwater") - .1, 1340, 700, "KEEP APART", 40, "#fff", "#1F5FA8") + chipA(t, MK("fmix") - .1, 1250, 1015, "WATER AND ELECTRICITY DON'T MIX", 30, "#fff", "#C2183A")
     + stageCast("basil", 620, 1420, 1150, t, { look: 2, poses: [[0, "arms_crossed"], [LA("f102") - .15, "sit"], [LB("f102") + .1, "arms_crossed"]] }) + say("f102", 1000, 300, t, { maxW: 520 }); }
 const SH_SAFE = () => [
-  { t0: SCN.safe.t0, kind: "INS", subj: ["safe-hands"], scene: "safe", label: "INSERT: the yellow ⚠ SAFE HANDS badge: a battery circuit with a tick (BATTERIES ONLY); a wall socket with a cross (NEVER TOUCH)", away: 1, render: (t) => shotSafe(t) + HUD(t) },
-  { t0: gapCut("f101", "f102"), kind: "CU", subj: ["basil", "watering-can"], scene: "safe", label: "CLOSE-UP: Basil, serious, a watering can kept far from the bench circuit: And water and electricity don't mix. Ever.", render: (t) => shotCan(t) + HUD(t) },
+  { t0: SCN.safe.t0, kind: "INS", subj: ["safe-hands", "basil"], scene: "safe", label: "INSERT (Basil the host): the yellow ⚠ SAFE HANDS badge: a battery circuit with a tick (BATTERIES ONLY); a wall socket with a cross (NEVER TOUCH); Basil: Batteries only. Never the sockets at home.",
+    render: (t) => shotSafe(t, { k: .84, x: 840 }) + host("basil", 1740, 1075, 330, t, "f101b", "thinking", "arms_crossed", { flip: true }) + say("f101b", 1500, 200, t, { maxW: 520 }) + HUD(t) },
+  { t0: gapCut("f101b", "f101c"), kind: "CU", subj: ["basil", "watering-can"], scene: "safe", label: "CLOSE-UP: Basil, serious, a watering can kept far from the bench circuit; Heart: And why is the watering can so far away? Basil: Because water and electricity don't mix. Ever.", render: (t) => shotCan(t) + HUD(t) },
 ];
 /* ---------------------------------------------------------------- THE PAYOFF ----------------------------------------------------------------
    The Help Desk again (a cut): an INSERT of the model house close: the third lamp clips in on its own path in the kitchen (CLICK!), it glows and

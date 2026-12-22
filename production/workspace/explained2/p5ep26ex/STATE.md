@@ -215,3 +215,19 @@ rendered, 67 staged shots, 2 camera moves.
 - Render: 60/1 fps, 17475 frames; 0 decode errors; -16.1 LUFS, peak -3.8 dBFS; hold_check 0 holds over 10 s (longest 9.0 s at 173.25); like-and-subscribe end (no level chip on the end card, as P6 EP1).
 - YouTube: Jpw_uX2DzsM, private until 2026-12-24T10:00Z (6 pm SGT); P5 playlist pos 32 and main Explained pos 143, after P5 EP24 UB1NuVuhOGs (EP25 to be inserted after EP24, before this).
 - App PR: #360, draft (branch explained-p5-ep26-series-parallel; merge only after the video is public, 2026-12-24 10:00 UTC).
+
+## v2 (Socratic rewrite), 22 Dec 2026
+- Script `script.py` (v1 kept as `script_v1.py`), notes `SCRIPT_v2_socratic.md`. Every line voiced (`make_voice.py`, P5 EP24 v2's; /dev/shm
+  had been wiped, so all 144 lines; not aligned: none). Kit ported from P5 EP24 v2 (s1 helpers incl. roundPanel data-obst, act, chipS, host,
+  cuWith, picBg/fullPic/objPic, withHost; render.js, song.js, finish.sh, run_render.sh, make_srt.py, lib.js); s2/s3 shot lists rewritten
+  for the v2 ids (CU / INSERT alternation with round pictures: serPic, sdPic, ladPic, grPic, gr2Pic, housePic; wrong guesses in grey
+  chips; chips always above the picture; Pip hosts the green rewrite, Basil hosts SAFE HANDS). sound_cues.js unchanged (every mark kept).
+- Length **9:00.7 (540.72 s)**; 127 shots, 2 camera moves.
+- Checks: bubble_layout 121 placed + fixbub; shot_check 0 page errors; shot_rules ALL PASS (pre and on the video); face_cover_scan no face
+  covered; hold_check 0 holds over 10 s (longest 9.25 s); camera_motion_check PASS; 1920x1080 60 fps, 32443 frames; -16.1 LUFS, true
+  peak -3.6 dBFS; decode errors 0; SRT 245 cues.
+- Files: `/home/user/render_store/p5ep26ex_fix/p5ep26_ex.mp4`, `p5ep26_ex.srt`, `p5ep26_thumb.jpg` (= `thumb_buddy.jpg`, WHY SO DIM?).
+- Uploaded **nWPDDOuFjtY** (`youtube/fixed_uploads/p5ep26ex.json`): private, publishAt 2026-12-28T00:00:00Z, madeForKids true, embeddable
+  and publicStatsViewable true; PLNNQRWTNOoB8 at 36 and PLPfEuT7l4KjI at 147, each right after P5 EP24 v2 boJZCg6khww.
+- Old v1 copy **Jpw_uX2DzsM**: read back private, no publishAt (paused), 0 views. The brief treated EP26 as having no old copy, so it was
+  LEFT in place (not deleted) and reported.
