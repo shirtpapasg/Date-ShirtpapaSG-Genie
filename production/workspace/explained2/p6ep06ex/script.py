@@ -1,4 +1,13 @@
-"""script.py: P6 EP6 "Kinetic Energy: Speed, Mass | Same Speed, More Passengers: Which Has More Energy? | P6 EP6", the NEW TheOneApp,
+"""script.py: P6 EP6, v2 SOCRATIC REWRITE (19 Dec 2026): from the ZOOM IN! to the answer, every concept is now worked out by the buddies in 2-3 way
+exchanges (the teacher, 17 Dec): a buddy guesses, Heart asks them to look at or test something on screen, another buddy notices what it shows,
+a buddy says the idea in plain words, and only then Heart gives the textbook word. Heart no longer explains anything: v1's Heart lines on
+energy, moving objects, standing still, speed, mass, the bowling ball, the marble and the braking are now questions, and the facts have moved
+to Pip, Momo and Basil. Pip and Basil now fix Momo's notes. Kept from v1: the cold open, the pick, the buddies' picks, the four Mark Sentence
+cards (same words, same readers), Momo's three statements, the payoff, KEYWORDS, the shelf order, the close and the like-and-subscribe end.
+No new scenes, and every v1 cue name (kw and mark) is still used once, in the v1 order, so the art keeps its timing. About 150 spoken lines
+(unisons counted). The table of concepts is in SCRIPT_v2_socratic.md.
+
+v1: P6 EP6 "Kinetic Energy: Speed, Mass | Same Speed, More Passengers: Which Has More Energy? | P6 EP6", the NEW TheOneApp,
 Explained episode for P6 EP6 (10 Dec 2026). Built line for line from the build-ready script (vault
 Plans/videos/P6-new/p6_ep06_explained_script.md, 30 Nov 2026, v6 format) on the template ../p6ep03ex/ (copied; never edited). There is NO old
 P6 film on this topic (the P6-new README: EP6 is a new entry, no. 6 in TheOneApp): nothing old is touched, no `was`.
@@ -15,16 +24,15 @@ train has more kinetic energy"; correct, and it gives nothing of the mass answer
 as the script); THE PAYOFF (the same void deck: Basil lifts the ruler, both trucks roll, the full one knocks its cup much further: "So THAT's
 how! Same speed, more mass, more kinetic energy. The full truck wins!"); the like and subscribe line after "Now you know!". No GLITCH; no
 costumes; no guest; the buddies wear no items and never run.
-CARD READERS (teacher, 1 Dec: the buddy who LEARNT that fact reads it; the script's draft and the README rotation give Pip all four): card 1
-(2.1, "Energy is required for things to work.") PIP (no buddy speaks between the pick and card 1, so the episode's reader keeps it: Pip's pick
-was the empty train, "lighter things zoom", and the ZOOM IN! is where he starts to learn about energy; a note in STATE.md); card 2 (2.2,
-"Kinetic energy is a form of energy that a moving object has.") PIP (he asked it: "and a train standing at the station?"); card 3 (2.3,
-"The kinetic energy of an object increases when its speed increases.") MOMO (she found it on the ride: "Speed up, more energy. Slow down,
-less!"); card 4 (2.3, "The kinetic energy of an object increases when its mass increases.") PIP (his pick, the empty train, and he asked it:
-"so the empty train has less, at the same speed?"). Never Heart, never back to back.
+CARD READERS (teacher, 1 Dec: the buddy who LEARNT that fact reads it; unchanged in v2, and each reader now says the idea in his or her own
+words before the card): card 1 (2.1, "Energy is required for things to work.") PIP (z102h: "so things need energy to work. All of them!");
+card 2 (2.2, "Kinetic energy is a form of energy that a moving object has.") PIP (he asked about the standing train, z105, and worked it out,
+z106c); card 3 (2.3, "The kinetic energy of an object increases when its speed increases.") MOMO (she found it on the ride: r103d, and "Speed
+up, more energy. Slow down, less!"); card 4 (2.3, "The kinetic energy of an object increases when its mass increases.") PIP (his pick was the
+empty train; he works out that it is the mass, s103d, s106e). Never Heart, never back to back.
 THE SHELF, THE READ-ALONG AND THE COMB are the episode's KEY WORDS (the script's spell-words.js comb no. 6). Each pops where it is first said
 (the shelf in view): SPEED and MASS (Basil's cold-open lines o001, o001b), ENERGY (Heart's welcome h005), KINETIC ENERGY (the pick, l103),
-MOVING OBJECT (the ZOOM IN!, z104). The read-along reads the script's order (energy, kinetic energy, speed, mass, moving object): lib.js
+MOVING OBJECT (the ZOOM IN!, now z104f). The read-along reads the script's order (energy, kinetic energy, speed, mass, moving object): lib.js
 stands the pills in the order Heart reads them.
 Basil's first line is said in two breaths (o001, o001b) so the SPEED pop lands on the shelf before MASS pops (a "hold" between them).
 NO KEEPPOSE ON A SPEAKER (teacher, 3 Dec): a buddy who speaks in a shot is never drawn with keepPose, so lib.js always swaps to the talking
@@ -93,62 +101,145 @@ SEQ1 = [
  ("say", "p101", B, "Two. The same. Same speed, same energy. Obviously.", o(pre=.2)),
  ("say", "p102", P, "Three. Um... the empty one? Lighter things zoom.", o(pre=.45)),
  ("say", "p103", M, "One! More passengers, more mass, more energy!", o(pre=.45, post=.4)),
- # ---- ZOOM IN! (camera move 1): the trio on the MRT platform; ZOOM IN! (the dive towards a moving train's wheels); four chips light in turn
- #      (A TRAIN, A PUPIL, A BIRD, A FAN); card 1 (Pip); a fan spinning and a bird flapping (WHAT ENERGY DOES); the wheels turning, red-traced
- #      (MOVING OBJECT pops); Pip: a train standing still?; the train stopped, its wheels still; card 2 (Pip)
+ # ---- v2 SOCRATIC (19 Dec 2026). ZOOM IN! (camera move 1): the trio on the MRT platform; the dive towards a moving train's wheels.
+ #      CONCEPT energy is needed: Basil's guess (batteries) -> the four chips (A TRAIN, A PUPIL, A BIRD, A FAN) -> Momo (food), Pip
+ #      (electricity) -> Basil (energy) -> Pip says it -> Heart names REQUIRED; card 1 (Pip).
+ #      CONCEPT we see what energy does: Momo's guess (sparkles) -> the fan spinning, the bird flapping -> Basil, Pip -> Momo says it.
+ #      CONCEPT kinetic energy: Basil's guess (the wheels have none) -> the turning wheels -> Momo, Basil -> Heart names MOVING OBJECT and
+ #      KINETIC ENERGY. CONCEPT standing still: Pip asks, Momo's guess (big, so lots) -> the still wheels -> Basil, Pip; card 2 (Pip).
  ("scene", "zoom"), ("wait", .25),
  ("say", "z101", H, "Let's find out. ZOOM IN!", o(pre=.2, post=.1, kw=[["zoomin", "zoom"]])),
  ("mark", "move"), ("wait", .75),                                   # CAMERA MOVE 1 of 2: the dive towards the moving train's wheels
- ("say", "z102", H, "First, energy is needed for things to work: trains, people, animals and machines.", o(pre=.4, post=.4, kw=[["zwork", "work"], ["ztrain", "trains"], ["zpeople", "people"], ["zanimals", "animals"], ["zmach", "machines"]])),
+ ("say", "z102", H, "First, what do things need to work?", o(pre=.4, post=.3, kw=[["zwork", "work"]])),
+ ("say", "z102b", B, "Batteries. Everything runs on batteries. Obviously.", o(pre=.45, post=.3, kw=[["zbatt", "batteries"]])),
+ ("say", "z102c", H, "Look: a train, a pupil, a bird and a fan. Do they all have batteries?", o(pre=.5, post=.3, kw=[["ztrain", "train"], ["zpeople", "pupil"], ["zanimals", "bird"], ["zmach", "fan"]])),
+ ("say", "z102d", M, "Ooh, no! The pupil eats food. So does the bird!", o(pre=.45, post=.3, kw=[["zfood", "food"]])),
+ ("say", "z102e", P, "Um... and the train and the fan use electricity.", o(pre=.45, post=.3, kw=[["zelec", "electricity"]])),
+ ("say", "z102f", H, "So what do food and electricity both give them?", o(pre=.5, post=.3, kw=[["zboth", "both"]])),
+ ("say", "z102g", B, "Hmm. Energy. A battery is only one way to get it.", o(pre=.45, post=.3, kw=[["zenergy", "energy"]])),
+ ("say", "z102h", P, "Um... so things need energy to work. All of them!", o(pre=.45, post=.3, kw=[["zneed", "need"]])),
+ ("say", "z102i", H, "Yes! Your textbook word for needed is required.", o(pre=.5, post=.4, kw=[["zreq", "required"]])),
  *card(1, "m101", "Energy is required for things to work.", P),
- ("say", "z103", H, "We cannot see energy, but we can see what it does.", o(pre=.4, post=.4, kw=[["zsee", "cannot"], ["zdoes", "does"]])),
- ("say", "z104", H, "A moving object has kinetic energy. These turning wheels have it.", o(pre=.45, post=2.4, term=["moving object"], kw=[["kwmo", "moving"], ["zke", "kinetic"], ["zwheels", "wheels"]])),
+ ("say", "z103", M, "Ooh! I bet energy looks like sparkles!", o(pre=.4, post=.3, kw=[["zspark", "sparkles"]])),
+ ("say", "z103b", H, "Can we see any? Look at the fan and the bird.", o(pre=.5, post=.4, kw=[["zsee", "see"]])),
+ ("say", "z103c", B, "No sparkles. Just a fan spinning and a bird flapping.", o(pre=.45, post=.3, kw=[["zspin", "spinning"], ["zflap", "flapping"]])),
+ ("say", "z103d", P, "Um... but they need energy to do that. So it must be there.", o(pre=.45, post=.3, kw=[["zthere", "there"]])),
+ ("say", "z103e", M, "So we cannot see energy, but we can see what it does!", o(pre=.45, post=.4, kw=[["zdoes", "does"]])),
+ ("say", "z103f", H, "Well spotted! Scientists call what it does its effects.", o(pre=.5, post=.4, kw=[["zeff", "effects"]])),
+ ("say", "z104", H, "Now look at the train's wheels. What are they doing?", o(pre=.5, post=.3, kw=[["zdoing", "doing"]])),
+ ("say", "z104b", B, "Turning. But the energy stays in the power rail. The wheels have none. Obviously.", o(pre=.45, post=.3, kw=[["zrail", "rail"]])),
+ ("say", "z104c", H, "Could the wheels turn with no energy?", o(pre=.5, post=.3, kw=[["zcould", "could"]])),
+ ("say", "z104d", M, "No! Things need energy to work. So moving wheels have energy!", o(pre=.45, post=.3, kw=[["zhave", "have"]])),
+ ("say", "z104e", B, "Hmm. Then the bird has it too. Anything that moves has energy.", o(pre=.45, post=.3, kw=[["zany", "anything"]])),
+ ("say", "z104f", H, "Well reasoned! Your textbook calls each one a moving object.", o(pre=.5, post=2.4, term=["moving object"], kw=[["kwmo", "moving"]])),
+ ("say", "z104g", H, "And what these turning wheels have is called kinetic energy.", o(pre=.45, post=.5, term=["kinetic"], kw=[["zwheels", "wheels"], ["zke", "kinetic"]])),
  ("say", "z105", P, "Um... and a train standing at the station?", o(pre=.45, post=.3, kw=[["zstand", "standing"]])),
- ("say", "z106", H, "Standing still, it has no kinetic energy. Only moving objects have it.", o(pre=.45, post=.4, kw=[["zstill", "still"], ["zonly", "only"]])),
+ ("say", "z105b", M, "It is so big! It must have lots of kinetic energy!", o(pre=.45, post=.3, kw=[["zbig", "big"]])),
+ ("say", "z106", H, "Look at its wheels now. Are they turning, or still?", o(pre=.5, post=.3, kw=[["zstill", "still"]])),
+ ("say", "z106b", B, "Still. The train is big, but it is not moving.", o(pre=.45, post=.3, kw=[["znot", "not"]])),
+ ("say", "z106c", P, "Um... so it has no kinetic energy! Only moving objects have it!", o(pre=.45, post=.3, kw=[["zonly", "only"]])),
+ ("say", "z106d", H, "Yes! A science word for standing still is stationary.", o(pre=.5, post=.4, kw=[["zstat", "stationary"]])),
  *card(2, "m102", "Kinetic energy is a form of energy that a moving object has.", P),
- # ---- THE RIDE ON THE TRAIN (camera move 2): the train at the platform; the Spark Zap shrink along the power rail into the cab (the README's
- #      P6 Ch 2 style); the trio tiny at the cab window, the track streaking by (WHOOSH!); the speed meter and the KINETIC ENERGY bar rising,
- #      falling, empty at the next platform; Momo and Pip by the bar; the wave; the Spark Zap POP! back; card 3 (Momo)
+ # ---- THE RIDE ON THE TRAIN (camera move 2): the Spark Zap shrink along the power rail into the cab; the trio tiny at the cab window; the
+ #      speed meter and the KINETIC ENERGY bar rising, falling, empty at the next platform.
+ #      CONCEPT more speed: Basil's guess (nothing changes) -> the meter and the bar -> Momo -> Heart names INCREASES.
+ #      CONCEPT less speed, no speed: Pip's guess (the bar stays full) -> the bar falls -> Basil, Pip -> Heart names DECREASES; the empty bar
+ #      -> Pip, Basil (no kinetic energy at all); Momo says the rule; the Spark Zap POP! back; card 3 (Momo)
  ("scene", "ride"), ("wait", .25),
  ("say", "r101", H, "Shrink down, everyone, and ride the train as it speeds up!", o(pre=.2, post=.4, kw=[["shrink", "shrink"], ["rspeeds", "speeds"]])),
  ("mark", "shrinkmove"), ("wait", 1.95),                             # CAMERA MOVE 2 of 2: the SHRINK IN of the transition kit
  ("say", "r102", B, "Whoa! The track is flying past!", o(pre=.4, kw=[["rtrack", "track"]])),
- ("say", "r103", H, "Faster and faster. As its speed increases, its kinetic energy increases.", o(pre=.5, post=.4, kw=[["rfaster", "faster"], ["rspeed", "speed"], ["rke", "kinetic"]])),
- ("say", "r104", H, "Now it slows down for the next station. Less speed, less kinetic energy.", o(pre=.45, post=.4, kw=[["rslows", "slows"], ["rless", "less"]])),
- ("say", "r105", H, "Stopped at the platform: no speed, so no kinetic energy at all.", o(pre=.45, post=.4, kw=[["rstop", "stopped"], ["rnone", "no"]])),
+ ("say", "r102b", H, "As the train speeds up, what will happen to its kinetic energy?", o(pre=.5, post=.3, kw=[["rwhat", "what"]])),
+ ("say", "r102c", B, "Nothing. Same train, same energy. Obviously.", o(pre=.45, post=.3, kw=[["rnothing", "nothing"]])),
+ ("say", "r103", H, "Faster and faster! Watch the speed meter and the kinetic energy bar.", o(pre=.5, post=.5, kw=[["rfaster", "faster"], ["rspeed", "speed"], ["rke", "kinetic"]])),
+ ("say", "r103b", M, "Ooh! The speed goes up, and the bar goes up too!", o(pre=.45, post=.3, kw=[["rbar", "bar"]])),
+ ("say", "r103c", B, "Hmm. It is still the same train. So what changed?", o(pre=.45, post=.3, kw=[["rchanged", "changed"]])),
+ ("say", "r103d", M, "Its speed! More speed, more kinetic energy!", o(pre=.45, post=.3, kw=[["rmore", "more"]])),
+ ("say", "r103e", H, "Yes! Your textbook word for going up is increases.", o(pre=.5, post=.4, kw=[["rinc", "increases"]])),
+ ("say", "r104", H, "Now it slows down for the next station. What will the bar do?", o(pre=.45, post=.3, kw=[["rslows", "slows"]])),
+ ("say", "r104b", P, "Um... stay full? The energy is already in there.", o(pre=.45, post=.3, kw=[["rfull", "full"]])),
+ ("say", "r104c", H, "Watch the bar. Is Pip right?", o(pre=.5, post=.4, kw=[["rwatch", "watch"]])),
+ ("say", "r104d", B, "No. Less speed, and the bar is falling. Less kinetic energy!", o(pre=.45, post=.3, kw=[["rless", "less"], ["rfall", "falling"]])),
+ ("say", "r104e", P, "Oh! So the bar follows the speed, down as well as up.", o(pre=.45, post=.3, kw=[["rfollow", "follows"]])),
+ ("say", "r104f", H, "Yes! And the word for going down is decreases.", o(pre=.5, post=.4, kw=[["rdec", "decreases"]])),
+ ("say", "r105", H, "Stopped at the platform. What do you notice now?", o(pre=.45, post=.3, kw=[["rstop", "stopped"]])),
+ ("say", "r105b", P, "Um... no speed. And the bar is empty!", o(pre=.45, post=.3, kw=[["rnone", "no"], ["rempty", "empty"]])),
+ ("say", "r105c", B, "So no kinetic energy at all. Like the train standing at the station.", o(pre=.45, post=.3, kw=[["rlike", "like"]])),
+ ("say", "r105d", H, "So what is the rule, Momo?", o(pre=.5, post=.3, kw=[["rrule", "rule"]])),
  ("say", "r106", M, "Ooh! Speed up, more energy. Slow down, less!", o(pre=.45, post=.3, kw=[["rup", "up"], ["rdown", "down"]])),
  ("say", "r107", P, "Um... phew! Time to go!", o(pre=.45, post=.4, kw=[["rgo", "go"]])),
  ("mark", "popmove"), ("wait", 1.5 + 1.0),                          # the POP! BACK (the kit; not a camera move), then the trio at full size
  *card(3, "m103", "The kinetic energy of an object increases when its speed increases.", M),
- # ---- SIDE BY SIDE: the same speed, a different mass (the packed train and the empty train; MORE MASS; two KINETIC ENERGY bars; the bowling
- #      ball and the football, CRASH!); card 4 (Pip)
+ # ---- SIDE BY SIDE: the packed train and the empty train (MORE MASS; two KINETIC ENERGY bars); the bowling ball and the football, CRASH!
+ #      CONCEPT more mass: Basil's guess (passengers change nothing), Pip's guess (lighter things zoom) -> the two speeds, the two bars ->
+ #      Momo sees the taller bar -> Pip (it must be the mass) -> Basil changes his mind. TESTED AGAIN with the two balls: Pip's guess (the
+ #      bouncy football) -> the pins -> Momo, Basil -> Heart gives the word INCREASES, Pip says the rule; card 4 (Pip)
  ("scene", "side"), ("wait", .25),
- ("say", "s101", H, "Now, side by side: the same speed, but a different mass.", o(pre=.2, post=.4, kw=[["sside", "side"], ["ssame", "same"], ["smass", "mass"]])),
- ("say", "s102", H, "The packed train has more mass, with all those passengers on board.", o(pre=.5, post=.4, kw=[["spacked", "packed"], ["smore", "more"], ["spass", "passengers"]])),
- ("say", "s103", H, "At the same speed, more mass means more kinetic energy.", o(pre=.5, post=.4, kw=[["sbar", "more"], ["ske", "kinetic"]])),
+ ("say", "s101", H, "Now, side by side. What is the same, and what is different?", o(pre=.2, post=.3, kw=[["sside", "side"]])),
+ ("say", "s101b", B, "Both trains have the same speed.", o(pre=.45, post=.3, kw=[["ssame", "same"]])),
+ ("say", "s101c", P, "Um... one is full, and one is empty. So their mass is different!", o(pre=.45, post=.3, kw=[["smass", "mass"]])),
+ ("say", "s102", H, "Which train has more mass?", o(pre=.5, post=.3, kw=[["swhich", "which"]])),
+ ("say", "s102b", M, "The packed train has more mass, with all those passengers on board!", o(pre=.45, post=.3, kw=[["spacked", "packed"], ["smore", "more"], ["spass", "passengers"]])),
+ ("say", "s102c", B, "Passengers just sit there. They change nothing. Obviously.", o(pre=.45, post=.3, kw=[["ssit", "sit"]])),
+ ("say", "s102d", P, "Um... I still say the empty one. Lighter things zoom!", o(pre=.45, post=.3, kw=[["slight", "lighter"]])),
+ ("say", "s102e", H, "Is the empty train zooming faster? Look at both speeds.", o(pre=.5, post=.4, kw=[["sspeeds", "speeds"]])),
+ ("say", "s102f", P, "Oh. No. They have the same speed.", o(pre=.45, post=.3)),
+ ("say", "s103", H, "Now look at the two bars. Which is taller?", o(pre=.5, post=.4, kw=[["sbar", "bars"]])),
+ ("say", "s103b", M, "The packed train's bar! It has more kinetic energy!", o(pre=.45, post=.3, kw=[["ske", "kinetic"]])),
+ ("say", "s103c", B, "Hmm. But the speed is the same. So why?", o(pre=.45, post=.3, kw=[["swhy", "why"]])),
+ ("say", "s103d", P, "Um... it must be the mass! That is the only thing that is different.", o(pre=.45, post=.3, kw=[["smust", "must"]])),
  ("say", "s104", P, "Um... so the empty train has less, at the same speed?", o(pre=.45, post=.3)),
+ ("say", "s104b", B, "Less mass, so less kinetic energy. Hmm. Passengers do count.", o(pre=.45, post=.3, kw=[["scount", "count"]])),
  ("say", "s105", M, "Like a bowling ball and a football, rolling at the same speed!", o(pre=.45, post=.3, kw=[["sbowl", "bowling"], ["sfoot", "football"]])),
- ("say", "s106", H, "Yes! The bowling ball has more mass, so it has more kinetic energy. It knocks down more pins.", o(pre=.5, post=.4, kw=[["syes", "yes"], ["sbmass", "mass"], ["sknock", "knocks"]])),
+ ("say", "s105b", H, "Which ball will knock over more pins?", o(pre=.5, post=.3, kw=[["spins", "pins"]])),
+ ("say", "s105c", P, "Um... the football? It is so bouncy.", o(pre=.45, post=.3, kw=[["sbouncy", "bouncy"]])),
+ ("say", "s105d", H, "Same speed, yes. So which ball has more mass?", o(pre=.5, post=.3, kw=[["syes", "yes"], ["sbmass", "mass"]])),
+ ("say", "s105e", B, "The bowling ball. Just try to lift one.", o(pre=.45, post=.3, kw=[["slift", "lift"]])),
+ ("say", "s106", H, "Let's test it. Watch which ball knocks down more pins.", o(pre=.5, post=1.0, kw=[["stest", "test"], ["sknock", "knocks"]])),
+ ("say", "s106b", M, "Ooh! The bowling ball! Look at all those pins!", o(pre=.45, post=.3)),
+ ("say", "s106c", B, "Same speed, more mass, more kinetic energy. So it knocks down more pins.", o(pre=.45, post=.3)),
+ ("say", "s106d", H, "Pip, can you say the rule with the word increases?", o(pre=.5, post=.3, kw=[["srule", "rule"]])),
+ ("say", "s106e", P, "Um... when its mass increases, its kinetic energy increases!", o(pre=.45, post=.4, kw=[["sinc", "increases"]])),
  *card(4, "m104", "The kinetic energy of an object increases when its mass increases.", P),
  # ---- SPOT THE MISTAKE: Momo's MY NOTES easel, THREE statements (teacher, 1 Dec: "revert 'My notes' to 3 options so this reduces 50%
- #      guessing"), one wrong, on LINE 2: "Only big things like trains have kinetic energy, not a little rolling marble."
+ #      guessing"), one wrong, on LINE 2: "Only big things like trains have kinetic energy, not a little rolling marble."; v2: Pip spots it and
+ #      Basil fixes it (Heart no longer says the fix). CONCEPT speed AND mass: Momo's guess (the size) -> looking back at the ride and the two
+ #      trains -> Basil (speed), Pip (mass) -> Heart names DEPENDS ON; Basil reads the strip
  ("scene", "spot"), ("wait", .25),
  ("say", "n101", M, "My notes. One: a moving object has kinetic energy.", o(pre=.2, kw=[["l1", "one"]])),
  ("say", "n102", M, "Two: only big things like trains have kinetic energy, not a little rolling marble.", o(pre=.6, kw=[["l2", "two"]])),
  ("say", "n102b", M, "Three: a faster train has more kinetic energy.", o(pre=.6, kw=[["l3", "three"]])),
  ("say", "n103", H, "One of these is wrong. Spot the mistake? Cross your arms!", o(pre=.5, post=.1, kw=[["wrong", "wrong"], ["cross", "cross"]])),
  ("wait", .3), ("mark", "ring0s"), ("wait", 5.0), ("mark", "bells"), ("wait", .9),
- ("say", "n104", H, "Big or small, if it is moving, it has kinetic energy. Even a marble!", o(pre=.2, kw=[["strike", "big"], ["fixw", "moving"], ["fixm", "marble"]])),
+ ("say", "n104", P, "Um... line two! A rolling marble is little, but it moves!", o(pre=.2, kw=[["strike", "two"]])),
+ ("say", "n104b", B, "Big or small, if it is moving, it has kinetic energy. Even a marble!", o(pre=.45, kw=[["fixw", "moving"], ["fixm", "marble"]])),
  ("say", "n105", M, "Ooh... even a marble. Got it.", o(pre=.5)),
+ ("say", "n105b", H, "So what changes how much kinetic energy an object has?", o(pre=.5, post=.3, kw=[["nhow", "how"]])),
+ ("say", "n105c", M, "Ooh, is it the size?", o(pre=.45, post=.3, kw=[["nsize", "size"]])),
+ ("say", "n105d", H, "Look back. What changed on the ride? And with the two trains?", o(pre=.5, post=.3, kw=[["nride", "ride"], ["ntrains", "trains"]])),
+ ("say", "n105e", B, "On the ride, the speed changed.", o(pre=.45, post=.3, kw=[["nspeed", "speed"]])),
+ ("say", "n105f", P, "Um... with the two trains, the mass. They were the same size!", o(pre=.45, post=.3, kw=[["nmass", "mass"]])),
+ ("say", "n105g", H, "Yes! The textbook words are depends on. Basil, read it for us?", o(pre=.5, post=.3, kw=[["ndep", "depends"]])),
  ("say", "n106", B, "The kinetic energy of an object depends on its speed and mass.", o(pre=.5, post=.8)),
  ("say", "n107", H, "Crossed your arms? You win a point!", o(pre=.5, post=.4, kw=[["coin1", "point"]])),
- # ---- THE ANSWER: card 1 lights; the two trains again (the packed one's bar taller); the packed train braking (a longer brake line); the trio
- #      on the platform (SPEED, MASS); YOU +1, Momo +1; Basil: mass matters too
+ # ---- THE ANSWER: Pip changes his pick; card 1 lights; the two trains again (the packed one's bar taller): Basil and Momo say why.
+ #      CONCEPT braking: Pip's guess (the same) -> the longer brake line -> Momo sees it -> Basil says why. SPEED, MASS (Momo, Pip); YOU +1,
+ #      Momo +1; Basil: mass matters too
  ("scene", "answer"), ("wait", .25),
- ("say", "a101", H, "So, which train has more kinetic energy? Number one: the packed train!", o(pre=.2, kw=[["anumber", "number"], ["a1", "one"], ["apacked", "packed"]])),
- ("say", "a102", H, "The same speed, but more mass. So, more kinetic energy.", o(pre=.6, kw=[["asame", "same"], ["amass", "mass"], ["ake", "kinetic"]])),
- ("say", "a103", H, "That is why a packed train needs more braking to stop.", o(pre=.5, kw=[["abrake", "braking"], ["astop", "stop"]])),
- ("say", "a104", H, "Remember: kinetic energy depends on speed and mass.", o(pre=.5, kw=[["aspeed", "speed"], ["amass2", "mass"]])),
+ ("say", "a101", H, "So, which train has more kinetic energy?", o(pre=.2, post=.3)),
+ ("say", "a101b", P, "Um... not the empty one. I change my answer. The packed train!", o(pre=.45, post=.3, kw=[["achange", "change"]])),
+ ("say", "a101c", H, "Number one: the packed train!", o(pre=.4, kw=[["anumber", "number"], ["a1", "one"], ["apacked", "packed"]])),
+ ("say", "a102", H, "Why? Look at the two trains again.", o(pre=.6, post=.3, kw=[["awhy", "why"]])),
+ ("say", "a102b", B, "The same speed. But the packed train has more mass.", o(pre=.45, post=.3, kw=[["asame", "same"], ["amass", "mass"]])),
+ ("say", "a102c", M, "So it has more kinetic energy!", o(pre=.45, post=.3, kw=[["ake", "kinetic"]])),
+ ("say", "a103", H, "Now, which train needs more braking to stop?", o(pre=.5, post=.3, kw=[["abrake", "braking"], ["astop", "stop"]])),
+ ("say", "a103b", P, "Um... the same? They go at the same speed.", o(pre=.45, post=.3)),
+ ("say", "a103c", H, "Look at the brake lines. Which is longer?", o(pre=.5, post=.4, kw=[["alines", "lines"]])),
+ ("say", "a103d", M, "Ooh! The packed train's line is longer!", o(pre=.45, post=.3, kw=[["alonger", "longer"]])),
+ ("say", "a103e", B, "It has more kinetic energy, so it needs more braking to stop.", o(pre=.45, post=.3, kw=[["aneeds", "needs"]])),
+ ("say", "a104", H, "So, what two things does kinetic energy depend on?", o(pre=.5, post=.3, kw=[["atwo", "two"]])),
+ ("say", "a104b", M, "Speed!", o(pre=.4, post=.2, kw=[["aspeed", "speed"]])),
+ ("say", "a104c", P, "And mass!", o(pre=.3, post=.4, kw=[["amass2", "mass"]])),
  ("say", "a105", H, "Picked one? You win a point, and so does Momo!", o(pre=.5, kw=[["coin", "point"]])),
  ("say", "a106", B, "Hmm. Mass matters too. Noted.", o(pre=.5, post=.3)),
  # ---- THE PAYOFF: back in the void deck (a cut): Basil lifts the ruler, both trucks roll down the ramp; the full truck knocks its cup much
