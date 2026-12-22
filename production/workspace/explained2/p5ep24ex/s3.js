@@ -1,4 +1,5 @@
-// s3.js: P5 EP24 Explained: SIDE BY SIDE (a real bench circuit and its neat circuit diagram, joined by plain lines (CIRCUIT DIAGRAM pops);
+// s3.js: P5 EP24 Explained (v2 SOCRATIC, 22 Dec 2026: the shot lists rebuilt for the v2 lines, each buddy line a close-up with a round
+// picture or a host beside an insert; see SCRIPT_v2_socratic.md): SIDE BY SIDE (a real bench circuit and its neat circuit diagram, joined by plain lines (CIRCUIT DIAGRAM pops);
 // each real part lights with its symbol in turn, red-traced: battery, bulb, switch; Mark Sentence card 1 (Pip); a curly real wire straightens
 // into a ruled line with square corners; real parts slide from a tray onto a board, following the diagram one symbol at a time (CLICK!); Momo:
 // a map for wires! (the map turning into the diagram beside her); card 2 (Momo)), SPOT THE MISTAKE (Basil's MY NOTES easel, THREE statements,
@@ -16,15 +17,15 @@
 // 30: a real bench circuit (closed, the bulb lit) and its neat circuit diagram, joined by plain lines (CIRCUIT DIAGRAM pops)
 const SB = { rx: 520, ry: 560, rk: .78, dx: 1440, dy: 560, dk: .62 };
 const rcPt = (p, x, y, k) => [x + p[0] * k, y + p[1] * k];
-function shotRealDiag(t) { const j = LA("s101") + 1.2, [bx, by] = rcPt(RC524.bat, SB.rx, SB.ry, SB.rk), [lx, ly] = rcPt([RC524.bulb[0], RC524.bulb[1] - 150], SB.rx, SB.ry, SB.rk), [sx, sy] = rcPt(RC524.sw, SB.rx, SB.ry, SB.rk);
+function shotRealDiag(t, o = {}) { const j = o.j !== undefined ? o.j : LA("s123") + .4, [bx, by] = rcPt(RC524.bat, SB.rx, SB.ry, SB.rk), [lx, ly] = rcPt([RC524.bulb[0], RC524.bulb[1] - 150], SB.rx, SB.ry, SB.rk), [sx, sy] = rcPt(RC524.sw, SB.rx, SB.ry, SB.rk);
   const [Bx, By] = rcPt(DG524.bat, SB.dx, SB.dy, SB.dk), [Lx, Ly] = rcPt(DG524.bulb, SB.dx, SB.dy, SB.dk), [Sx, Sy] = rcPt(DG524.sw, SB.dx, SB.dy, SB.dk);
   const ln = (t0, a, b, c, d, via) => t < t0 ? "" : LAB(OP(clamp((t - t0) / .3), `<path d="M${n2(a)} ${n2(b)} ${via ? `V${via} H${n2(c)} ` : ""}L${n2(c)} ${n2(d)}" fill="none" stroke="${P.ink}" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round" opacity=".6"/>`));
-  return softGround("#FFF6E4", "#FFFFFF", 301) + TF(SB.rx, SB.ry, SB.rk, realCircuit524(t, { open: 0 })) + TF(SB.dx, SB.dy, SB.dk, gridPaper(0, 0, 1060, 760) + diagram524(t, { open: 0, lit: 1 }))
+  return softGround(o.g0 || "#FFF6E4", "#FFFFFF", o.seed || 301) + TF(SB.rx, SB.ry, SB.rk, realCircuit524(t, { open: 0 })) + TF(SB.dx, SB.dy, SB.dk, gridPaper(0, 0, 1060, 760) + diagram524(t, { open: 0, lit: 1 }))
     + ln(j, bx, by - 60 * SB.rk, Bx, By - 50, 250) + ln(j + .3, lx + 70, ly, Lx - 40, Ly) + ln(j + .6, sx + 140 * SB.rk, sy, Sx - 70, Sy)
-    + chipA(t, MK("sreal") - .1, SB.rx, 900, "REAL CIRCUIT", 46, "#fff", "#8A5A1E") + chipA(t, MK("kwdiag") + 2.4, SB.dx, 900, "CIRCUIT DIAGRAM", 46, P.sun); }
+    + chipA(t, MK("sreal") - .1, SB.rx, 900, "REAL CIRCUIT", 46, "#fff", "#8A5A1E") + chipA(t, MK("kwdiag") - .1, SB.dx, 900, "CIRCUIT DIAGRAM", 46, P.sun) + (o.chips ? o.chips(t) : ""); }
 // 31: each real part lights with its symbol in turn, red-traced: battery, bulb, switch (the diagram at the left this time, a blue ground)
 const SM = { rx: 1330, ry: 600, rk: .82, dx: 520, dy: 560, dk: .72 };
-function shotMatch(t) { const h0 = MK("smatch") - .3, on = (i) => clamp((t - h0 - i * 1.0) / .3) * (i < 2 ? 1 - clamp((t - h0 - (i + 1) * 1.0) / .3) : 1);
+function shotMatch(t) { const h0 = LA("s127") + .8, on = (i) => clamp((t - h0 - i * 1.0) / .3) * (i < 2 ? 1 - clamp((t - h0 - (i + 1) * 1.0) / .3) : 1);
   const hl = { bat: on(0), bulb: on(1), sw: on(2) }, rr = (i, x, y, r) => LAB(redTrace(ringTrace(x, y, r), clamp((t - h0 - i * 1.0) / .5), 7));
   const D = (p) => rcPt(p, SM.dx, SM.dy, SM.dk);
   return softGround("#E4EEF8", "#FFFFFF", 311) + TF(SM.dx, SM.dy, SM.dk, gridPaper(0, 0, 1060, 760) + diagram524(t, { open: 0, lit: 1, hl })) + TF(SM.rx, SM.ry, SM.rk, realCircuit524(t, { open: 0, hl }))
@@ -32,7 +33,7 @@ function shotMatch(t) { const h0 = MK("smatch") - .3, on = (i) => clamp((t - h0 
     + chipA(t, h0, 520, 900, "BATTERY", 40, "#fff", "#C2410C") + chipA(t, h0 + 1.0, 820, 900, "BULB", 40, "#fff", "#8A5A1E") + chipA(t, h0 + 2.0, 1080, 900, "SWITCH", 40, "#fff", "#1F5FA8")
     + chipA(t, MK("sorder") - .1, 1330, 1010, "JOINED IN THE SAME ORDER", 40, P.sun); }
 // 33: a curly real wire straightens into a ruled line with square corners, red-traced (a mint ground)
-function shotStraight(t) { const u = clamp((t - LA("s103") - .2) / 2.0), tr = clamp((t - MK("scorners") + .1) / .6);
+function shotStraight(t) { const u = clamp((t - LA("s132") + .3) / 1.6), tr = clamp((t - MK("scorners") + .1) / .6);
   return softGround("#E4F6EC", "#FFFFFF", 331) + gridPaper(960, 560, 1200, 620) + TF(960, 560, 1, curlyWire524(t, { u })) + LAB(redTrace("M540 336 H1404 V784", tr, 7))
     + chipA(t, MK("sstraight") - .1, 760, 940, "STRAIGHT LINES", 46, "#fff", "#2E7A28") + chipA(t, MK("scorners") - .1, 1260, 940, "NEAT CORNERS", 46, P.sun); }
 // 34: real parts slide from a tray onto a board, following the diagram one symbol at a time (CLICK!); then the wires join them the same way
@@ -45,20 +46,60 @@ function shotBuild(t) { const tb = MK("smatch2") - .2, tj = MK("sjoin"), mv = (i
     + TF(TR34.x, TR34.y, TR34.k, tray524(t, { gone: { bat: mv(0) > 0, bulb: mv(1) > 0, sw: mv(2) > 0, wire: t >= tj } }))
     + TF(BD24.x, BD24.y, BD24.k, realCircuit524(t, { open: 0, lit: clamp((t - tj - .5) / .3), wires: t >= tj, parts: { bat: mv(0) >= 1, bulb: mv(1) >= 1, sw: mv(2) >= 1 } }));
   parts.forEach(([k, art, p0, k0, p1], i) => { const u = mv(i); if (u > 0 && u < 1) { const x = lerp(p0[0], BD24.x + p1[0] * BD24.k, u), y = lerp(p0[1], BD24.y + p1[1] * BD24.k, u) - 120 * Math.sin(Math.PI * u); s += TF(x, y, lerp(k0, BD24.k, u), art); } });
-  return s + chipA(t, LA("s104") - .2, 380, 640, "MATCH EACH SYMBOL", 40, P.sun) + chipA(t, tj - .1, BD24.x, 1000, "JOIN THEM THE SAME WAY", 42, "#fff", "#1F5FA8")
+  return s + chipA(t, MK("smatch2") - .2, 380, 640, "MATCH EACH SYMBOL", 40, P.sun) + chipA(t, tj - .1, BD24.x, 1000, "JOIN THEM THE SAME WAY", 42, "#fff", "#1F5FA8")
     + [0, 1, 2].map((i) => sfxWord(t, tb + i * 1.0 + .6, BD24.x - 300 + i * 260, 230, "CLICK!", { size: 50, d: .7, rot: i % 2 ? 8 : -8 })).join(""); }
 // 35 CU: Momo (a map for wires!), the train-style map turning into the circuit diagram in a round panel beside her (a deep plum ground)
-function shotMomoMap(t) { const m = clamp((t - LA("s105") + .2) / 1.4);
+function shotMomoMap(t) { const m = clamp((t - LA("s141") - .4) / 1.4);
   return softGround("#3A1E4A", "#5A2E6A", 351) + roundPanel(1300, 690, 280, `<rect x="1020" y="410" width="560" height="560" fill="#FFFDF6"/>` + TF(1300, 690, .5, trainMap524(t, { m, open: 0 })), "#FFFDF6", "mm524")
-    + stageCast("momo", 560, 1420, 1150, t, { look: 2, poses: [[0, "surprised"], [LA("s105") - .15, "sit"], [LB("s105") + .1, "cheer"]] }) + say("s105", 1000, 200, t, { maxW: 520 }); }
+    + stageCast("momo", 560, 1420, 1150, t, { look: 2, poses: act(["s141", "s105"], "thinking", "cheer", "thinking") }) + say("s141", 1000, 200, t, { maxW: 520 }) + say("s105", 1000, 200, t, { maxW: 520 }); }
+/* v2 SOCRATIC: side by side worked out by the buddies: Basil's "nothing alike" (s121) tested by finding each part's partner (s122-s124), the
+   order (s126-s129), the curvy wires (s130-s133), building from a diagram (s134-s139: Basil's "make every wire straight" tested by matching
+   and joining), what a diagram shows (s140-s141, s105) */
+const diagPic = (o = {}) => objPic((t) => TF(0, 0, .42, diagram524(t, { open: 0, ...o })), "#FFFDF6", 1);
+const sideCU = (prev, id, who, sub, label, o) => CU(prev, id, who, sub, label, { scene: "side", ...o });
 const SH_SIDE1 = () => [
-  { t0: SCN.side.t0, kind: "INS", subj: ["real-and-diagram"], scene: "side", label: "INSERT: side by side: a real bench circuit (batteries, a bulb, a lever switch, clip wires) and its neat diagram, joined by plain lines: REAL CIRCUIT, CIRCUIT DIAGRAM (CIRCUIT DIAGRAM pops)", away: 1, render: (t) => shotRealDiag(t) + HUD(t) },
-  { t0: kwCut("s101", "s102", "kwdiag"), kind: "INS", subj: ["match-parts"], scene: "side", label: "INSERT: each real part lights with its symbol in turn, red-traced: battery, bulb, switch: JOINED IN THE SAME ORDER", away: 1, render: (t) => shotMatch(t) + HUD(t) },
+  { t0: SCN.side.t0, kind: "INS", subj: ["real-and-diagram"], scene: "side", label: "INSERT: side by side: a real bench circuit (batteries, a bulb, a lever switch, clip wires) and its neat diagram: REAL CIRCUIT; Heart: Do they match?", away: 1,
+    render: (t) => shotRealDiag(t, { chips: (t) => chipS(t, LA("s120") + 3.0, 960, 120, "DO THEY MATCH?", 46, P.sun) }) + HUD(t) },
+  sideCU("s120", "s121", "basil", "nothing-alike-guess", "the real circuit and the diagram", { side: "R", g0: "#3A2A1A", g1: "#5A4028", seed: 801, pic: fullPic((t) => shotRealDiag(t), 960, 560, 1.0), pbg: "#FFF6E4", pre: "thinking", post: "arms_crossed",
+    over: chipOver(LA("s121") + 1.0, "NOTHING ALIKE?", 44, "#fff", "#8E86A8", 1) }),
+  { t0: gapCut("s121", "s122"), kind: "INS", subj: ["pick-a-part"], scene: "side", label: "INSERT: the real circuit and its diagram on a blue ground: PICK A PART. FIND ITS SYMBOL", away: 1,
+    render: (t) => shotRealDiag(t, { g0: "#E4EEF8", seed: 303, chips: (t) => chipS(t, LA("s122") + .4, 960, 120, "PICK A PART. FIND ITS SYMBOL", 42, P.sun) }) + HUD(t) },
+  sideCU("s122", "s123", "momo", "partners", "each real part joined to its symbol", { g0: "#5A2A10", g1: "#7A3E1E", seed: 803, pic: fullPic((t) => shotRealDiag(t), 960, 560, 1.0), pbg: "#FFF6E4", pre: "thinking", post: "cheer",
+    over: chipOver(LA("s123") + 3.2, "THEY ALL HAVE A PARTNER!", 38, P.sun) }),
+  sideCU("s123", "s124", "basil", "same-circuit", "the circuit diagram", { side: "R", g0: "#14304A", g1: "#22486A", seed: 805, pic: diagPic({ lit: 1 }), pbg: "#FFFDF6", pre: "surprised", post: "arms_crossed",
+    over: chipOver(LA("s124") + 1.6, "THE SAME CIRCUIT, IN SYMBOLS", 36, P.sun, P.ink, 1) }),
+  { t0: gapCut("s124", "s125"), kind: "INS", subj: ["circuit-diagram"], scene: "side", label: "INSERT: the real circuit joined to its diagram by plain lines on a mint ground: CIRCUIT DIAGRAM (CIRCUIT DIAGRAM pops)", away: 1,
+    render: (t) => shotRealDiag(t, { g0: "#E4F6EC", seed: 305 }) + HUD(t) },
+  sideCU("s125", "s126", "pip", "any-order-guess", "the diagram, its parts shuffled with a ?", { g0: "#2A3A5A", g1: "#3A4E7A", seed: 807, pic: objPic(() => TF(-90, -90, .7, symBat2524({})) + TF(90, 20, .7, symSwitch524(0)) + TF(-40, 130, .7, symBulb524({})) + T(150, -110, "?", 80, "#7A3FB8"), "#FFFDF6", 1), pbg: "#FFFDF6", pre: "thinking", post: "thinking",
+    over: chipOver(LA("s126") + 1.4, "ANY ORDER?", 46, "#fff", "#8E86A8") }),
+  { t0: gapCut("s126", "s127"), kind: "INS", subj: ["match-parts"], scene: "side", label: "INSERT: each real part lights with its symbol in turn, red-traced: battery, bulb, switch; Heart: Follow both paths.", away: 1, render: (t) => shotMatch(t) + HUD(t) },
+  sideCU("s127", "s128", "momo", "same-part", "the parts lit with their symbols", { side: "R", g0: "#1E3A2E", g1: "#2E5A44", seed: 809, pic: fullPic((t) => shotMatch(t), 960, 560, 1.0), pbg: "#E4EEF8", pre: "thinking", post: "cheer",
+    over: chipOver(LA("s128") + .3, "THE SAME PART, BOTH SIDES!", 38, P.sun, P.ink, 1) }),
+  sideCU("s128", "s129", "pip", "same-order", "the circuit diagram", { g0: "#3A1E4A", g1: "#5A2E6A", seed: 811, pic: diagPic({ lit: 1 }), pbg: "#FFFDF6", pre: "surprised", post: "cheer",
+    over: (t, px, py, r) => chipS(t, MK("smatch") - .1, px, py - r - 50, "EVERY PART: A SYMBOL", 40, "#fff", "#1F5FA8") + chipS(t, MK("sorder") - .1, px, py + r - 20, "JOINED IN THE SAME ORDER", 36, P.sun) }),
 ];
 const SH_SIDE2 = () => [
-  { t0: gapCut("m101", "s103"), kind: "INS", subj: ["curly-wire"], scene: "side", label: "INSERT: a curly real wire straightens into a ruled line with square corners, red-traced: STRAIGHT LINES, NEAT CORNERS", render: (t) => shotStraight(t) + HUD(t) },
-  { t0: gapCut("s103", "s104"), kind: "INS", subj: ["build-board"], scene: "side", label: "INSERT: real parts slide from a tray onto a board, following the diagram one symbol at a time (CLICK!); the wires join them the same way", render: (t) => shotBuild(t) + HUD(t) },
-  { t0: gapCut("s104", "s105"), kind: "CU", subj: ["momo", "map"], scene: "side", label: "CLOSE-UP: Momo: A map for wires! (the map turning into the circuit diagram in a round panel beside her)", render: (t) => shotMomoMap(t) + HUD(t) },
+  { t0: gapCut("m101", "s130"), kind: "INS", subj: ["real-wires"], scene: "side", label: "INSERT: the real circuit and its diagram on a lilac ground: REAL WIRES: CURVY, THE LINES: ?", away: 1,
+    render: (t) => shotRealDiag(t, { j: 9e9, g0: "#ECE4F8", seed: 307, chips: (t) => chipS(t, MK("swires") - .1, 520, 120, "REAL WIRES", 46, "#fff", "#B5162E") + chipS(t, LA("s130") + 2.2, 1440, 120, "THE LINES", 46, P.sun) }) + HUD(t) },
+  sideCU("s130", "s131", "momo", "curvy-wires", "the real circuit, its curvy wires", { g0: "#5A1E36", g1: "#7A2E4E", seed: 813, pic: realPic, pbg: "#FFF6E4", pre: "surprised", post: "thinking",
+    over: chipOver(LA("s131") + 1.6, "IS THE DIAGRAM WRONG?", 40, "#fff", "#8E86A8") }),
+  { t0: gapCut("s131", "s132"), kind: "WIDE", subj: ["curly-wire", "basil"], scene: "side", label: "WIDE (Basil the host): a curly real wire straightens into a ruled line with square corners, red-traced: STRAIGHT LINES, NEAT CORNERS",
+    render: (t) => withHost(t, shotStraight(t), "basil", "s132", 1750, 1075, 300, { flip: true, pre: "thinking", post: "arms_crossed", bx: 900, by: 180 }) + HUD(t) },
+  sideCU("s132", "s133", "pip", "same-joins", "the curly wire and the ruled line", { side: "R", g0: "#123A2C", g1: "#1E5A44", seed: 815, pic: fullPic((t) => shotStraight(t), 960, 560, 1.0), pbg: "#E4F6EC", pre: "thinking", post: "cheer",
+    over: chipOver(LA("s133") + 3.4, "THE DIAGRAM IS RIGHT!", 42, P.sun, P.ink, 1) }),
+  { t0: gapCut("s133", "s134"), kind: "INS", subj: ["build-tray"], scene: "side", label: "INSERT: a tray of real parts, an empty board and the diagram: HOW WOULD YOU BUILD IT?", away: 1,
+    render: (t) => shotBuild(t) + chipS(t, LA("s134") + 1.0, 760, 120, "BUILD IT FROM THE DIAGRAM?", 42, P.sun) + HUD(t) },
+  sideCU("s134", "s135", "basil", "straight-wires-guess", "a wire bent into a ruled line", { g0: "#3A2A1A", g1: "#5A4028", seed: 817, pic: objPic((t) => TF(0, 0, .5, curlyWire524(t, { u: 1 })), "#FFFDF6", 1), pbg: "#FFFDF6", pre: "thinking", post: "arms_crossed",
+    over: chipOver(LA("s135") + 1.4, "PERFECTLY STRAIGHT WIRES?", 38, "#fff", "#8E86A8") }),
+  { t0: gapCut("s135", "s136"), kind: "INS", subj: ["build-first"], scene: "side", label: "INSERT: the tray of real parts, the board and the diagram: WHAT FIRST?", away: 1,
+    render: (t) => shotBuild(t) + chipS(t, LA("s136") + 1.4, 760, 120, "WHAT FIRST?", 46, P.sun) + HUD(t) },
+  sideCU("s136", "s137", "pip", "match-symbols", "the parts sliding onto the board", { side: "R", g0: "#14304A", g1: "#22486A", seed: 819, pic: fullPic((t) => shotBuild(t), 1000, 600, .95), pbg: "#FFF0DC", pre: "thinking", post: "cheer" }),
+  sideCU("s137", "s138", "momo", "join-same-way", "the wires joining the parts", { g0: "#6A2E14", g1: "#8A4422", seed: 821, pic: fullPic((t) => shotBuild(t), 1180, 640, 1.2), pbg: "#FFF0DC", pre: "surprised", post: "cheer" }),
+  sideCU("s138", "s139", "basil", "joins-matter", "the built circuit, the bulb lit", { side: "R", g0: "#1E3A2E", g1: "#2E5A44", seed: 823, pic: objPic((t) => TF(0, 30, .42, realCircuit524(t, { open: 0, lit: 1 })), "#FFF6E4", 1), pbg: "#FFF6E4", pre: "surprised", post: "arms_crossed",
+    over: chipOver(LA("s139") + 2.2, "THE JOINS ARE WHAT MATTER", 36, P.sun, P.ink, 1) }),
+  { t0: gapCut("s139", "s140"), kind: "INS", subj: ["what-diagram-shows"], scene: "side", label: "INSERT: the real circuit and its diagram on a peach ground: WHAT DOES A CIRCUIT DIAGRAM SHOW?", away: 1,
+    render: (t) => shotRealDiag(t, { g0: "#FFE6D8", seed: 309, chips: (t) => chipS(t, LA("s140") + .4, 960, 120, "WHAT DOES IT SHOW?", 46, P.sun) }) + HUD(t) },
+  { t0: gapCut("s140", "s141"), kind: "CU", subj: ["momo", "map"], scene: "side", label: "CLOSE-UP: Momo: It uses symbols to show how a circuit is joined. A map for wires! (the map turning into the circuit diagram in a round panel beside her)", render: (t) => shotMomoMap(t) + HUD(t) },
 ];
 /* ---------------------------------------------------------------- spot the mistake: Basil's notes ---------------------------------------------------------------- */
 const noteLit = (t) => [t >= LA("n101") - .1 && t < LB("n101") + .3 ? 1 : 0, t >= LA("n102") - .1 && t < LB("n102") + .3 ? 1 : 0, t >= LA("n102b") - .1 && t < LB("n102b") + .6 ? 1 : 0];
@@ -99,10 +140,10 @@ const SH_SPOT = () => [
     render: (t) => spotBG(t, 600) + TF(EZ.x, EZ.y, EZ.k, easelB524(t, { lit: noteLit(t) })) + stageCast("basil", 1760, 1092, 300, t, { flip: true, look: -3, poses: [[0, "sit"]] }) + say("n102", 880, 170, t, { maxW: 640, size: 40 }) + say("n102b", 880, 170, t, { maxW: 640, size: 40 }) + HUD(t) },
   { t0: gapCut("n102b", "n103"), kind: "INS", subj: ["prompt"], scene: "spot", label: "INSERT: SPOT THE MISTAKE? CROSS YOUR ARMS! (the YOU arms crossed; the easel small behind)", away: 1, render: (t) => shotPrompt(t) + HUD(t) },
   { t0: LB("n103") + .2, kind: "CARD", subj: ["spot-ring"], scene: "spot", label: "CARD: the arms-crossed ring (5 s), all three lines of the notes big beside it; Basil small, shy", render: (t) => shotSpotRing(t) + HUD(t) },
-  { t0: MK("bells") + .9, kind: "INS", subj: ["easel-fix", "basil"], scene: "spot", label: "INSERT: 'must look like a picture of the real parts' struck through in red; 'A circuit diagram uses circuit symbols, not pictures.' in green under it; the shaded drawing turns into neat symbols; Basil shy at the side", away: 1,
-    render: (t) => spotBG(t, 1300) + TF(EZ.x, EZ.y, EZ.k, easelB524(t, { lit: [0, 0, 0], ...fixState(t) })) + stageCast("basil", 1760, 1080, 300, t, { flip: true, look: -3, poses: [[0, "oops"]], keepPose: true })
+  { t0: MK("bells") + .9, kind: "INS", subj: ["easel-fix", "basil"], scene: "spot", label: "INSERT (Momo the host): 'must look like a picture of the real parts' struck through in red; 'A circuit diagram uses circuit symbols, not pictures.' in green under it; the shaded drawing turns into neat symbols; Momo: Line two! It uses symbols, not pictures...", away: 1,
+    render: (t) => spotBG(t, 1300) + TF(EZ.x, EZ.y, EZ.k, easelB524(t, { lit: [0, 0, 0], ...fixState(t) })) + host("momo", 1760, 1080, 300, t, "n120", "pointing", "cheer", { flip: true }) + say("n120", 880, 170, t, { maxW: 640, size: 40 })
       + (t >= MK("fixw") + 1.0 ? sfxWord(t, MK("fixw") + 1.0, 1500, 420, "SCRIBBLE!", { size: 52, d: 1.0, rot: 6 }) : "") + HUD(t) },
-  { t0: gapCut("n104", "n105"), kind: "CU", subj: ["basil"], scene: "spot", label: "CLOSE-UP: Basil shy (oops before and after his line; his talking painting while he speaks), the corrected line beside him",
+  { t0: gapCut("n120", "n105"), kind: "CU", subj: ["basil"], scene: "spot", label: "CLOSE-UP: Basil shy (oops before and after his line; his talking painting while he speaks), the corrected line beside him",
     render: (t) => softGround("#1E4A3A", "#2E6A54", 471) + LAB(TF(1400, 740, .8, fixedCard())) + stageCast("basil", 640, 1430, 1150, t, { look: 2, poses: [[0, "oops"], [LA("n105") - .15, "sit"], [LB("n105") + .1, "oops"]] }) + say("n105", 900, 190, t, { maxW: 560 }) + HUD(t) },
   { t0: gapCut("n105", "n106"), kind: "MED", subj: ["pip", "momo", "basil", "easel"], scene: "spot", label: "MEDIUM: the easel, the MARK SENTENCE strip; Pip reads it (confident), Momo arms crossed, Basil shy",
     render: (t) => spotBG(t, 1000) + TF(920, 800, .4, easelB524(t, { strike: 1, fix: 1 })) + markStrip(t, "n106", 930, ["circuit", "diagram", "symbols", "represent"], 960, 7)
@@ -115,23 +156,54 @@ const SH_SPOT = () => [
 /* ---------------------------------------------------------------- the answer ---------------------------------------------------------------- */
 // 47: the pick's diagram (left), the open switch ringed in red, no dashes anywhere, the bulb symbol dark: OPEN: A GAP; NO ELECTRIC CURRENT
 const A47 = { x: 760, y: 540, k: .95 };
-function shotOpenAns(t) { const r = clamp((t - MK("agap") + .1) / .6);
+// v2: o.trace = the finger-trace (a122) from + along the line to the open switch; o.ask / o.named / o.more = Heart's questions
+function shotOpenAns(t, o = {}) { const r = o.trace ? 0 : clamp((t - MK("agap") + .1) / .6), u = o.trace ? clamp((t - LA("a122") - .8) / 2.2) : 0;
   return softGround("#FBE6E0", "#FFFFFF", 471) + TF(A47.x, A47.y, A47.k, gridPaper(0, 0, 1060, 760) + diagram524(t, { open: 1 }))
     + LAB(redTrace(ringTrace(A47.x + 30 * A47.k, A47.y + (DG524.H - 30) * A47.k, 96), r, 8))
     + chipA(t, MK("aopen") - .1, 1560, 560, "OPEN SWITCH", 46, "#fff", "#C2410C") + chipA(t, MK("agap") - .1, 1560, 700, "A GAP", 50, P.sun)
-    + chipA(t, MK("acur") - .1, 1560, 840, "NO ELECTRIC CURRENT", 38, "#fff", "#5A5470"); }
+    + chipA(t, MK("acur") - .1, 1560, 840, "NO ELECTRIC CURRENT", 38, "#fff", "#5A5470")
+    + (o.trace ? LAB(TF(A47.x, A47.y, A47.k, redTrace(`M78 ${-DG524.H} H${DG524.W} V${DG524.H} H60`, u, 14))) + chipA(t, LA("a122") + 2.8, 1560, 360, "WHAT HAPPENS HERE?", 40, P.sun) : "")
+    + (o.ask ? chipA(t, LA("a127") + .5, 1560, 300, "A CIRCUIT WITH A GAP = ?", 36, P.sun) : "") + (o.named ? chipA(t, LA("a129") + 1.4, 1560, 300, "OPEN CIRCUIT", 52, "#fff", "#C2410C") : "")
+    + (o.more ? chipA(t, LA("a132") + .3, 1560, 300, "MORE BATTERIES?", 44, P.sun) : ""); }
 // 48: the same diagram (right, a mint ground): the switch symbol closes (CLICK!), the dashes run round, the bulb glows (GLOW!): CLOSED
 const A48 = { x: 1180, y: 540, k: .95 };
 function shotCloseAns(t) { const c = clamp((t - MK("aclose") + .05) / .25), lit = clamp((t - MK("alights") + .2) / .4);
   return softGround("#E2F6E8", "#FFFFFF", 481) + TF(A48.x, A48.y, A48.k, gridPaper(0, 0, 1060, 760) + diagram524(t, { open: 1 - c, flow: c >= 1 ? 1 : 0, lit, speed: 200 }))
-    + (c > 0 ? sfxWord(t, MK("aclose"), 520, 760, "CLICK!", { size: 70, d: 1.0, rot: -8 }) : "") + (lit > 0 ? sfxWord(t, MK("alights") - .1, 1640, 800, "GLOW!", { size: 64, d: 1.1, rot: 8 }) : "")
+    + (c > 0 ? sfxWord(t, MK("aclose"), 520, 760, "CLICK!", { size: 70, d: 1.0, rot: -8 }) : "") + (lit > 0 ? sfxWord(t, MK("alights") - .1, 1440, 820, "GLOW!", { size: 64, d: 1.1, rot: 8 }) : "")
     + chipA(t, MK("aclose") - .1, 380, 420, "CLOSED", 56, "#fff", "#1F8A4C") + chipA(t, MK("alights") - .1, 380, 560, "IT LIGHTS!", 50, P.sun); }
+/* v2 SOCRATIC: the answer worked out by the buddies: Pip's "a little gets past, dimly?" (a121) tested by following the line (a122-a126),
+   named (a127-a129 open circuit), the answer (a130); Momo's "more batteries?" (a131) tested (a132-a134); close the switch (a135) */
+const ansCU = (prev, id, who, sub, label, o) => CU(prev, id, who, sub, label, { scene: "answer", ...o });
+const openPic = (o = {}) => objPic((t) => TF(0, 0, .42, diagram524(t, { open: 1, ...o })) + (o.ring ? `<circle cx="13" cy="92" r="46" fill="none" stroke="${TRACE_RED}" stroke-width="8"/>` : ""), "#FFFDF6", 1);
 const SH_ANSWER = () => [
-  { t0: SCN.answer.t0, kind: "INS", subj: ["cards-answer"], scene: "answer", label: "INSERT: the answer: card 2 (no: the open switch) lights up: THE ANSWER", away: 1,
+  { t0: SCN.answer.t0, kind: "INS", subj: ["cards-question"], scene: "answer", label: "INSERT: the three cards again; Heart: Back to the big question. Will Momo's bulb light?", away: 1,
+    render: (t) => bg("daystage") + stageQ(t, QTXT) + cards3(t, [480, 960, 1440], 600, .95, { glow: () => 0, stamp: () => null }) + HUD(t) },
+  ansCU("a120", "a121", "pip", "dimly-guess", "a faintly lit bulb", { g0: "#2A3A5A", g1: "#3A4E7A", seed: 851, pic: objPic((t) => TF(0, 0, .43, cardPic524(t, 3)), "#EEF2F8", 1), pbg: "#F4EEFF", pre: "thinking", post: "thinking",
+    over: chipOver(LA("a121") + 2.0, "JUST DIMLY?", 46, "#fff", "#8E86A8") }),
+  { t0: gapCut("a121", "a122"), kind: "INS", subj: ["follow-line"], scene: "answer", label: "INSERT: the pick's diagram, a finger-trace in red runs from the battery along the line to the open switch: WHAT HAPPENS HERE?", away: 1, render: (t) => shotOpenAns(t, { trace: 1 }) + HUD(t) },
+  ansCU("a122", "a123", "momo", "line-stops", "the open switch on the diagram", { side: "R", g0: "#5A2A10", g1: "#7A3E1E", seed: 853, pic: openPic({ ring: 1 }), pbg: "#FFFDF6", pre: "surprised", post: "thinking",
+    over: chipOver("aopen", "THE LINE STOPS!", 46, P.sun, P.ink, 1) }),
+  ansCU("a123", "a124", "basil", "gap", "the open switch, its gap ringed", { g0: "#1E3A2E", g1: "#2E5A44", seed: 855, pic: swPic(1), pbg: "#FFFDF6", pre: "thinking", post: "arms_crossed",
+    over: chipOver("agap", "A GAP: THE PATH DOES NOT JOIN UP", 32, "#fff", "#C2410C") }),
+  { t0: gapCut("a124", "a125"), kind: "INS", subj: ["open-diagram"], scene: "answer", label: "INSERT: the pick's diagram on a rose ground, the open switch ringed, the bulb dark: OPEN SWITCH, A GAP; Heart: So what about the electric current?", away: 1, render: (t) => shotOpenAns(t) + HUD(t) },
+  ansCU("a125", "a126", "pip", "no-current", "the open diagram, the bulb dark", { side: "R", g0: "#14304A", g1: "#22486A", seed: 857, pic: openPic(), pbg: "#FFFDF6", pre: "thinking", post: "cheer",
+    over: chipOver("acur", "NO CURRENT. NOT EVEN A LITTLE!", 34, P.sun, P.ink, 1) }),
+  { t0: gapCut("a126", "a127"), kind: "INS", subj: ["name-it"], scene: "answer", label: "INSERT: the open diagram: A CIRCUIT WITH A GAP = ?", away: 1, render: (t) => shotOpenAns(t, { ask: 1 }) + HUD(t) },
+  ansCU("a127", "a128", "basil", "open-circuit", "the open diagram", { g0: "#3A1E4A", g1: "#5A2E6A", seed: 859, pic: openPic({ ring: 1 }), pbg: "#FFFDF6", pre: "thinking", post: "arms_crossed",
+    over: chipOver(LA("a128") + 1.6, "AN OPEN CIRCUIT", 46, "#fff", "#C2410C") }),
+  { t0: gapCut("a128", "a129"), kind: "INS", subj: ["open-circuit"], scene: "answer", label: "INSERT: the open diagram: OPEN CIRCUIT (Heart: Your textbook calls it an open circuit too.)", away: 1, render: (t) => shotOpenAns(t, { named: 1 }) + HUD(t) },
+  { t0: gapCut("a129", "a130"), kind: "INS", subj: ["cards-answer"], scene: "answer", label: "INSERT: the answer: card 2 (no: the open switch) lights up: THE ANSWER", away: 1,
     render: (t) => bg("daystage") + stageQ(t, QTXT) + cards3(t, [480, 960, 1440], 600, .95, { glow: (n) => n === 2 && t >= MK("anumber") - .1 ? 1 : 0, stamp: (n) => n === 2 ? ["THE ANSWER", MK("a2") + .2] : null }) + HUD(t) },
-  { t0: gapCut("a101", "a102"), kind: "INS", subj: ["open-diagram"], scene: "answer", label: "INSERT: the pick's diagram, the open switch ringed in red, no dashes anywhere, the bulb symbol dark: OPEN SWITCH, A GAP, NO ELECTRIC CURRENT", render: (t) => shotOpenAns(t) + HUD(t) },
-  { t0: gapCut("a102", "a103"), kind: "INS", subj: ["close-diagram"], scene: "answer", label: "INSERT: the switch symbol closes (CLICK!), the dashes run round, the bulb glows (GLOW!): CLOSED, IT LIGHTS!", away: 1, render: (t) => shotCloseAns(t) + HUD(t) },
-  { t0: gapCut("a103", "a104"), kind: "WIDE", subj: ["score", "basil"], scene: "answer", label: "WIDE: the score: YOU +1, Basil +1",
+  ansCU("a130", "a131", "momo", "more-batteries-guess", "two batteries and a bulb", { side: "R", g0: "#5A1E36", g1: "#7A2E4E", seed: 861, pic: objPic((t) => TF(0, 0, .43, cardPic524(t, 1)), "#E6F2FF", 1), pbg: "#E6F2FF", pre: "surprised", post: "thinking",
+    over: chipOver(LA("a131") + 2.2, "MORE BATTERIES?", 44, "#fff", "#8E86A8", 1) }),
+  { t0: gapCut("a131", "a132"), kind: "INS", subj: ["more-batteries"], scene: "answer", label: "INSERT: the open diagram, the gap ringed: MORE BATTERIES?", away: 1, render: (t) => shotOpenAns(t, { more: 1 }) + HUD(t) },
+  ansCU("a132", "a133", "pip", "gap-still", "the open switch, its gap ringed", { g0: "#123A2C", g1: "#1E5A44", seed: 863, pic: swPic(1), pbg: "#FFFDF6", pre: "thinking", post: "thinking",
+    over: chipOver(LA("a133") + 1.4, "THE GAP IS STILL THERE", 40, P.sun) }),
+  ansCU("a133", "a134", "momo", "path-joins", "the closed diagram, lit", { side: "R", g0: "#0F4A5A", g1: "#1E6A7A", seed: 865, pic: diagPic({ lit: 1, flow: 1, speed: 160 }), pbg: "#FFFDF6", pre: "surprised", post: "cheer",
+    over: chipOver(LA("a134") + 1.8, "THE PATH MUST JOIN UP!", 40, P.sun, P.ink, 1) }),
+  { t0: gapCut("a134", "a135"), kind: "WIDE", subj: ["close-diagram", "basil"], scene: "answer", label: "WIDE (Basil the host): the switch symbol closes (CLICK!), the dashes run round, the bulb glows (GLOW!): CLOSED, IT LIGHTS!", away: 1,
+    render: (t) => withHost(t, shotCloseAns(t), "basil", "a135", 230, 1075, 290, { pre: "thinking", post: "arms_crossed", bx: 1180, by: 150 }) + HUD(t) },
+  { t0: gapCut("a135", "a104"), kind: "WIDE", subj: ["score", "basil"], scene: "answer", label: "WIDE: the score: YOU +1, Basil +1",
     render: (t) => bg("stage") + stageCast("momo", 480, 1040, 390, t, { poses: [[0, "sit"]], look: 3, jump: [[MK("coin") + .2, 10]] }) + stageCast("pip", 860, 1040, 380, t, { poses: [[0, "sit"]], jump: [[MK("coin") + .35, 10]] }) + stageCast("basil", 1240, 1040, 400, t, { flip: true, achieved: true, look: -3, poses: [[0, "sit"], [MK("coin"), "cheer"], [MK("coin") + 1.4, "sit"]] }) + coin(t, MK("coin"), 1240, 420) + HUD(t) },
   { t0: gapCut("a104", "a105"), kind: "CU", subj: ["pip", "open-switch"], scene: "answer", label: "CLOSE-UP: Pip: Um... a gap means no light at all. Got it. (oops before his line; the open switch and the dark bulb in a round panel beside him; goggles whole)",
     render: (t) => softGround("#2A3A6A", "#3E5090", 501) + roundPanel(1320, 690, 260, `<rect x="1060" y="430" width="520" height="520" fill="#EEF2F8"/>` + TF(1320, 690, .8, cardPic524(t, 2)), "#EEF2F8", "pa524")
@@ -143,12 +215,16 @@ const SH_ANSWER = () => [
 function shotSafe(t) { const s0 = SCN.safe.t0, a = clamp((t - s0 + .1) / .25), b = clamp((t - s0 - .1) / .25);   /* both panels in at the cut, never a blank badge */
   return softGround("#FFF4CC", "#FFFFFF", 531) + TF(960, 560, spring(t, s0 - .2, .45), safe524(t, { a, b })); }
 // 54 CU: Momo, serious, beside a dripping tap on a tiled wall (water and electricity don't mix!)
-function shotTap(t) { const tiles = `<rect width="1920" height="1080" fill="#DDEEF2"/>` + [...Array(12)].map((_, i) => `<path d="M${i * 170} 0 V1080" stroke="#C3DCE2" stroke-width="5"/>`).join("") + [...Array(7)].map((_, i) => `<path d="M0 ${i * 170} H1920" stroke="#C3DCE2" stroke-width="5"/>`).join("");
-  return tiles + TF(1230, 470, 1.4, tap524(t, {})) + chipA(t, MK("fmix") - .1, 1300, 900, "WATER AND ELECTRICITY DON'T MIX", 36, "#fff", "#C2183A")
-    + stageCast("momo", 600, 1420, 1150, t, { look: 2, poses: [[0, "arms_crossed"], [LA("f102") - .15, "sit"], [LB("f102") + .1, "pointing"]] }) + say("f102", 1040, 190, t, { maxW: 560 }); }
+function shotTap(t, o = {}) { const tc = o.bare ? ["#DDEEF2", "#C3DCE2"] : ["#F6E3D0", "#E2C9B2"], tiles = `<rect width="1920" height="1080" fill="${tc[0]}"/>` + [...Array(12)].map((_, i) => `<path d="M${i * 170} 0 V1080" stroke="${tc[1]}" stroke-width="5"/>`).join("") + [...Array(7)].map((_, i) => `<path d="M0 ${i * 170} H1920" stroke="${tc[1]}" stroke-width="5"/>`).join("");
+  return tiles + TF(o.bare ? 960 : 1230, 470, 1.4, tap524(t, {})) + chipA(t, MK("fmix") - .1, 1300, 900, "WATER AND ELECTRICITY DON'T MIX", 36, "#fff", "#C2183A")
+    + (o.bare ? chipA(t, LA("f122") + 1.6, 1300, 900, "WHAT ELSE?", 50, P.sun) : stageCast("momo", 600, 1420, 1150, t, { look: 2, poses: act("f123", "arms_crossed", "pointing") }) + say("f123", 1040, 190, t, { maxW: 560 })); }
 const SH_SAFE = () => [
   { t0: SCN.safe.t0, kind: "INS", subj: ["safe-hands"], scene: "safe", label: "INSERT: the yellow ⚠ SAFE HANDS badge: a battery circuit with a tick (BATTERIES ONLY); a wall socket with a cross (NEVER TOUCH)", away: 1, render: (t) => shotSafe(t) + HUD(t) },
-  { t0: gapCut("f101", "f102"), kind: "CU", subj: ["momo", "tap"], scene: "safe", label: "CLOSE-UP: Momo, serious, beside a dripping tap: And water and electricity don't mix!", render: (t) => shotTap(t) + HUD(t) },
+  /* v2: Momo answers Heart's two questions */
+  CU("f120", "f121", "momo", "batteries-only", "the SAFE HANDS badge", { scene: "safe", side: "R", g0: "#5A4A10", g1: "#7A661E", seed: 871, pic: fullPic((t) => shotSafe(t), 960, 560, 1.0), pbg: "#FFF4CC", pre: "thinking", post: "pointing",
+    over: chipOver("fnever", "NEVER THE SOCKETS!", 42, "#fff", "#C2183A", 1) }),
+  { t0: gapCut("f121", "f122"), kind: "INS", subj: ["tap"], scene: "safe", label: "INSERT: a dripping tap on a tiled wall: WHAT ELSE?", away: 1, render: (t) => shotTap(t, { bare: 1 }) + HUD(t) },
+  { t0: gapCut("f122", "f123"), kind: "CU", subj: ["momo", "tap"], scene: "safe", label: "CLOSE-UP: Momo, serious, beside a dripping tap: Water and electricity don't mix!", render: (t) => shotTap(t) + HUD(t) },
 ];
 /* ---------------------------------------------------------------- THE PAYOFF ----------------------------------------------------------------
    The Help Desk again (a cut): an INSERT of Momo's board close: she closes the switch (CLICK!), the bulb glows (GLOW!); then the MEDIUM: Momo
@@ -167,7 +243,7 @@ const SH_PAYOFF = () => [
    One sentence a card, "n of 3", the cream card with the yellow "✔ MARK SENTENCE" tab, the key words highlighted as read, the footer, "Write
    it this way in your exam."; the card flies in over a set (never the shot just before) while the reader pops big into the disc and says
    "Say it with me!", then the card alone, read by that buddy (lib.js markCard). The readers (the buddy who LEARNT the fact in the beat just
-   before; teacher, 1 Dec): card 1 Pip (z106 "that's much faster to draw!": the symbols); card 2 Momo (s105 "A map for wires!"); card 3 Pip
+   before; teacher, 1 Dec): card 1 Pip (s129 "every real part matches a symbol, joined in the same order!"); card 2 Momo (s105 "A map for wires!"); card 3 Pip
    (a105 "a gap means no light at all. Got it.": his pick was wrong). Never Heart, never back to back. */
 const MSC = [
   { sid: "m1s", id: "m101", who: "pip", disc: P.pip, keyAt: [1, 2, 11, 12, 13], bgc: "#2A4A7A", size: 50, others: ["momo", "basil"], set: "tray" },
@@ -230,7 +306,7 @@ const confettiBurst = (t, t0) => { if (t < t0) return ""; let s = ""; for (let i
 /* ---------------------------------------------------------------- THE KEY-WORD SHELF ----------------------------------------------------------------
    lib.js shelf(): top right, under the score pill. The words: EXACTLY the five key words of the script (the P5 spelling list 24: circuit
    symbol, battery, closed circuit, circuit diagram, open switch), spelt the same. Each pops in the order first said: OPEN SWITCH (l104, on the
-   cards), CIRCUIT SYMBOL (z101, on the symbols), BATTERY (z103), CLOSED CIRCUIT (r105, the lit loop), CIRCUIT DIAGRAM (s101); the read-along
+   cards), CIRCUIT SYMBOL (z125, on the symbols), BATTERY (z132b), CLOSED CIRCUIT (r131, the lit loop), CIRCUIT DIAGRAM (s125); the read-along
    (script.py KEYWORDS) reads the comb's order (circuit symbol, battery, closed circuit, circuit diagram, open switch); KWLINE lists the read
    line of each KW in the pop order, so each pill lights as its own word is read. Each pops where the shot keeps a space free (o.at), never over
    a face, never in the shelf corner, with the chime. */

@@ -200,3 +200,18 @@ rendered, 68 staged shots, 2 camera moves.
 - Uploaded **UB1NuVuhOGs**, private, scheduled **2026-12-23T10:00:00Z** (6 pm SGT, two-a-day plan), Made for Kids, buddy thumbnail set; PLNNQRWTNOoB8 at 31 and PLPfEuT7l4KjI at 142, both right after P5 EP23 GGdxpg2kZfg.
 - TheOneApp app PR: not yet.
 - App PR: #358, draft (branch explained-p5-ep24-circuit-diagrams; merge only after the video is public, 2026-12-23 10:00 UTC).
+
+## v2 (Socratic rewrite), 22 Dec 2026
+- Script `script.py` (v1 kept as `script_v1.py`), notes `SCRIPT_v2_socratic.md`. Every new line voiced (`make_voice.py`, EP22's v2 version plus
+  "diagram's" and "it'll"; not aligned: none). Kit ported from P5 EP22 v2 (s1 helpers, render.js, song.js, finish.sh, run_render.sh,
+  make_srt.py); s2/s3 shot lists rewritten (CU / INSERT alternation, buddies as hosts), sound_cues.js on the v2 ids.
+- Length **9:37.5 (577.52 s)**, about EP22 v2's 9:38.6, so z132-z135 / s130-s133 were NOT trimmed. 142 shots, 2 camera moves.
+- Checks: bubble_layout 141 placed + fixbub; shot_check 0 page errors; shot_rules ALL PASS (pre and on the video); face_cover_scan no face
+  covered; hold_check 0 holds over 10 s (longest 8.8 s); camera_motion_check PASS; 1920x1080 60 fps, 34651 frames; -16.1 LUFS, true peak
+  -3.7 dBFS; decode errors 0; SRT 251 cues. First render failed shot_rules (ii) on the video at 5 cuts (too little picture change) and one
+  11.5 s hold: fixed by new grounds on shots 8, 27, 43, 59 and 132 (dark lilac / navy / green, blue paper, warm tiles) and re-rendered.
+- Files: `/home/user/render_store/p5ep24ex_fix/p5ep24_ex.mp4`, `p5ep24_ex.srt`, `p5ep24_thumb.jpg` (= `thumb_buddy.jpg`, FROM A MAP?).
+- Uploaded **boJZCg6khww** (`youtube/fixed_uploads/p5ep24ex.json`): private, publishAt 2026-12-27T00:00:00Z, madeForKids true, embeddable
+  and publicStatsViewable true; PLNNQRWTNOoB8 at 34 and PLPfEuT7l4KjI at 145, each right after EP22 v2 pwYS5Klf2FU (EP23 slots in later).
+- Old v1 copy **UB1NuVuhOGs**: read back private, no publishAt (paused in `youtube/paused_2026-12-12.json`), 0 views, so DELETED 22 Dec per
+  the rule. Its dead playlist entries remain (as EP22's 6dOsLt0GiT4 do).
