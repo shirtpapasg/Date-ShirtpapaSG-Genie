@@ -190,3 +190,19 @@ Built, checkpoint before the render; not rendered, not uploaded. TheOneApp not t
 - Uploaded **GGdxpg2kZfg** (private, scheduled 2026-12-23T00:00:00Z, madeForKids true), buddy thumbnail set; PLNNQRWTNOoB8 at 29, PLPfEuT7l4KjI at 140.
 - TheOneApp app PR: not yet (goes after the P5 EP22 app entry; needs the Heart clips listed above).
 - App PR: #357, draft (branch explained-p5-ep23-conductors-insulators; merge only after the video is public, 2026-12-23 00:00 UTC).
+
+## v2 (Socratic rewrite), 22 Dec 2026
+- Script `script.py` (v1 kept as `script_v1.py`), notes `SCRIPT_v2_socratic.md`. Every new line voiced (`make_voice.py`, EP24 v2's version;
+  not aligned: none). Kit ported from P5 EP24 v2 (s1 helpers, render.js, song.js, finish.sh, run_render.sh, make_srt.py with the EP23 key
+  words); s2/s3 shot lists rewritten (CU / INSERT alternation, buddies as hosts, round pictures of the tester and objects), sound_cues.js on
+  the v2 ids (clip, steel spoon, Momo's fix, the GLOW at the answer). fixbub keeps s103d at the top (the layout's spot ran off the right edge).
+- Length **9:35.5 (575.54 s)**, so z132-z135 / s130-s133 were NOT trimmed (those ids are not in this script). 115 shots, 2 camera moves.
+- Checks: shot_check 0 page errors; shot_rules ALL PASS (pre and on the video); face_cover_scan no face covered; hold_check 0 holds over 10 s
+  (longest 8.75 s); camera_motion_check PASS; 1920x1080 60 fps, 34533 frames; -16.1 LUFS, peak -3.1 dB; decode errors 0; SRT 248 cues.
+  First render had one 12.2 s hold (478-490 s: the foil insert and the "remember the gap" recall were both pale): the recall got a deep blue
+  ground and Pip's loose-foil insert a pale blue one; only the affected chunks were re-rendered.
+- Files: `/home/user/render_store/p5ep23ex_fix/p5ep23_ex.mp4`, `p5ep23_ex.srt`, `p5ep23_thumb.jpg` (= `thumb_buddy.jpg`, WHICH SPOON?).
+- Uploaded **D0rqB25sFtc** (`youtube/fixed_uploads/p5ep23ex.json`): private, publishAt 2026-12-26T00:00:00Z, madeForKids true, embeddable
+  and publicStatsViewable true; PLNNQRWTNOoB8 at 34 and PLPfEuT7l4KjI at 145, each between EP22 v2 pwYS5Klf2FU and EP24 v2 boJZCg6khww.
+- Old v1 copy **GGdxpg2kZfg**: read back private, no publishAt, 0 views (meets the delete rule), but the delete was refused by this
+  session's permission guard, so it is LEFT IN PLACE for the owner to delete by hand.

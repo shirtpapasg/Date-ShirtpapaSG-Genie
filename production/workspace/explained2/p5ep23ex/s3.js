@@ -16,19 +16,19 @@ const WR = { x: 1060, y: 560, k: 1.0 };
 const tableGround = (c0 = "#FFF4E0", top = 700) => `<rect width="1920" height="1080" fill="${c0}"/><rect y="${top}" width="1920" height="${1080 - top}" fill="#D9B98C"/><path d="M0 ${top} H1920" stroke="#A9703C" stroke-width="8"/>`;
 function shotWire(t, o = {}) { const s = tableGround("#FFF4E0", 700) + TF(WR.x, WR.y + 110, WR.k, wireEnd523(t, {}));
   if (o.bare) return s;
-  return s + leadA(t, MK("sinside") - .1, 1250, 700, 1360, 840) + chipA(t, MK("sinside") - .1, 1400, 880, "INSIDE: COPPER STRANDS", 40, "#fff", "#7A3A14")
-    + leadA(t, MK("soutside") - .1, 640, 700, 560, 840) + chipA(t, MK("soutside") - .1, 520, 880, "OUTSIDE: PLASTIC COATING", 40, "#fff", "#1E4E94")
+  return s + leadA(t, MK("sinside") - .1, 1250, 700, 1360, 840) + chipA(t, MK("sinside") - .1, 1400, 880, "INSIDE: ?", 44, "#fff", "#7A3A14")
+    + leadA(t, MK("soutside") - .1, 640, 700, 560, 840) + chipA(t, MK("soutside") - .1, 520, 880, "OUTSIDE", 44, "#fff", "#1E4E94")
     + chipA(t, MK("sside") - .1, 520, 200, "SIDE BY SIDE", 46, P.sun); }
 // 33: a deep brown ground: the copper strands big, lit and red-traced: COPPER, ELECTRICAL CONDUCTOR, THE CURRENT FLOWS
 const WC = { x: 900, y: 560, k: 1.55 };
-function shotCopper(t) { const r = clamp((t - MK("scopper") + .1) / .7), on = clamp((t - SCN.side.t0 - 4.6) / .4);
+function shotCopper(t) { const r = clamp((t - MK("scopper") + .1) / .7), on = r;
   return softGround("#3A1E10", "#5A2E18", 331) + TF(WC.x, WC.y, WC.k, wireEnd523(t, { cu: Math.max(on, r) }) + LAB(redTrace(WIRE523.cu, r, 8 / WC.k)))
     + chipA(t, MK("scopper") - .1, 560, 800, "COPPER: A METAL", 46, "#fff", "#7A3A14") + chipA(t, MK("scon") - .1, 1320, 860, "ELECTRICAL CONDUCTOR", 42, P.sun)
     + chipA(t, MK("sflows") - .1, 1320, 980, "THE CURRENT FLOWS THROUGH", 36, "#fff", "#7A4A00"); }
 // 34: a pale blue ground: the coating lit and red-traced: PLASTIC COATING, ELECTRICAL INSULATOR, THE CURRENT STAYS INSIDE
 const WP = { x: 1260, y: 560, k: 1.15 };
-function shotCoat(t) { const r = clamp((t - MK("scoat") + .1) / .8);
-  return softGround("#E4F1FF", "#FFFFFF", 341) + TF(WP.x, WP.y, WP.k, wireEnd523(t, { coat: r }) + LAB(redTrace(WIRE523.coat, r, 8 / WP.k)))
+function shotCoat(t, o = {}) { const r = clamp((t - MK("scoat") + .1) / .8);
+  return softGround(o.g0 || "#E4F1FF", o.g1 || "#FFFFFF", o.seed || 341) + TF(WP.x, WP.y, WP.k, wireEnd523(t, { coat: r }) + LAB(redTrace(WIRE523.coat, r, 8 / WP.k)))
     + chipA(t, MK("scoat") - .1, 560, 300, "PLASTIC COATING", 48, "#fff", "#1E4E94") + chipA(t, MK("sins") - .1, 560, 830, "ELECTRICAL INSULATOR", 42, P.sun)
     + chipA(t, MK("sstays") - .1, 1060, 960, "THE CURRENT STAYS INSIDE", 38, "#fff", "#2B2B33"); }
 // 35: a deep plum ground: an unplugged charger on a table, the plug and the cable red-traced: PLASTIC · RUBBER
@@ -41,16 +41,24 @@ function shotCharger(t) { const a = clamp((t - MK("splastic") + .1) / .6), b = c
 // 36 CU: Momo (metal inside, plastic outside!), the wire end in a round panel beside her (a warm peach ground)
 function shotMomoWire(t) { return softGround("#FFE2CC", "#FFF4EA", 361) + roundPanel(1200, 770, 240, `<rect x="960" y="530" width="480" height="480" fill="#FFF8EA"/>` + TF(1250, 780, .48, wireEnd523(t, { cu: 1, coat: 1 })), "#FFF8EA", "mw523")
     + stageCast("momo", 600, 1430, 1150, t, { look: 2, poses: [[0, "pointing"], [LA("s105") - .15, "sit"], [LB("s105") + .1, "cheer"]] }) + say("s105", 1080, 170, t, { maxW: 560 }); }
+const wirePic = (o = {}, bgc = "#FFF8EC") => objPic((t) => TF(-60, 0, .62, wireEnd523(t, o)), bgc, 1);
 const SH_SIDE = () => [
-  { t0: SCN.side.t0, kind: "INS", subj: ["wire-end"], scene: "side", label: "INSERT: side by side: a cut wire end on a table (unplugged), copper strands and the coloured coating, joined by plain lines to their labels", render: (t) => shotWire(t) + HUD(t) },
-  { t0: gapCut("s101", "s102"), kind: "INS", subj: ["copper"], scene: "side", away: 1 /* fix 12 Dec: the shelf slides out (it covered the copper's red trace) */, label: "INSERT: the copper strands lit, red-traced: COPPER: A METAL, ELECTRICAL CONDUCTOR, THE CURRENT FLOWS THROUGH", render: (t) => shotCopper(t) + HUD(t) },
-  { t0: gapCut("s102", "s103"), kind: "INS", subj: ["coating"], scene: "side", label: "INSERT: the plastic coating lit, red-traced: PLASTIC COATING, ELECTRICAL INSULATOR, THE CURRENT STAYS INSIDE", render: (t) => shotCoat(t) + HUD(t) },
-  { t0: gapCut("s103", "s104"), kind: "INS", subj: ["charger"], scene: "side", label: "INSERT: an unplugged charger cable and plug on a table, the plastic plug and the rubber cable red-traced: PLASTIC · RUBBER", render: (t) => shotCharger(t) + HUD(t) },
-  { t0: gapCut("s104", "s105"), kind: "CU", subj: ["momo", "wire-end"], scene: "side", label: "CLOSE-UP: Momo: Metal inside, plastic outside! (the wire end in a round panel beside her)", render: (t) => shotMomoWire(t) + HUD(t) },
+  { t0: SCN.side.t0, kind: "INS", subj: ["wire-end"], scene: "side", label: "INSERT: side by side: a cut wire end on a table (unplugged): INSIDE?, OUTSIDE (plain lines to them)", render: (t) => shotWire(t) + HUD(t) },
+  CU("s102", "s102b", "basil", "plastic-guess", "the cut wire end", { scene: "side", side: "R", g0: "#3A2A1A", g1: "#5A4028", seed: 751, pic: wirePic({}), pbg: "#FFF8EC", pre: "thinking", post: "arms_crossed", over: chipOver(LA("s102b") + 1.0, "MORE PLASTIC?", 46, "#fff", "#8E86A8", 1) }),
+  { t0: gapCut("s102b", "s102c"), kind: "INS", subj: ["copper", "momo"], scene: "side", away: 1, label: "INSERT (Momo the host): the copper strands lit, red-traced: COPPER: A METAL", render: (t) => hostR("momo", "s102d", "thinking", "cheer")(t, shotCopper(t)) + HUD(t) },
+  CU("s102d", "s102f", "pip", "copper-conductor", "the copper wire in the lit tester", { scene: "side", t0: gapCut("s102d", "s102e"), g0: "#3A1E10", g1: "#5A2E18", seed: 753, pic: testerPic({ obj: "copper", halo: 1 }), pbg: "#FFF8EC", pre: "thinking", post: "cheer", over: chipOver("scon", "ELECTRICAL CONDUCTOR", 42, P.sun) }),
+  { t0: gapCut("s102f", "s103"), kind: "INS", subj: ["coating"], scene: "side", label: "INSERT: the plastic coating lit, red-traced: PLASTIC COATING; Heart: why cover the copper with a coating?", render: (t) => shotCoat(t) + HUD(t) },
+  CU("s103", "s103b", "basil", "pretty-guess", "the blue coating of the wire", { scene: "side", side: "R", g0: "#5A1E36", g1: "#7A2E4E", seed: 755, pic: wirePic({ coat: 1 }, "#EEF4FF"), pbg: "#EEF4FF", pre: "thinking", post: "arms_crossed", over: chipOver(LA("s103b") + .8, "TO LOOK PRETTY?", 44, "#fff", "#8E86A8", 1) }),
+  { t0: gapCut("s103b", "s103c"), kind: "INS", subj: ["coating", "pip"], scene: "side", label: "INSERT (Pip the host): the plastic coating, red-traced, on a deep blue ground: ELECTRICAL INSULATOR", render: (t) => hostR("pip", "s103d", "thinking", "cheer", 1640, 1220)(t, shotCoat(t, { g0: "#1E3A6A", g1: "#2E4E8A", seed: 343 })) + HUD(t) },
+  CU("s103d", "s103f", "momo", "stays-inside", "the wire end, the copper inside the coating", { scene: "side", t0: gapCut("s103d", "s103e"), g0: "#0F4A5A", g1: "#1E6A7A", seed: 757, pic: wirePic({ cu: 1, coat: 1 }), pbg: "#FFF8EC", pre: "thinking", post: "cheer", over: chipOver("sstays", "IT STAYS INSIDE THE WIRE", 40, P.sun) }),
+  CU("s103f", "s103h", "basil", "safe-hands", "the coated wire, safe to hold", { scene: "side", side: "R", t0: gapCut("s103f", "s103g"), g0: "#1E3A2E", g1: "#2E5A44", seed: 759, pic: wirePic({ coat: 1 }, "#EAF6EE"), pbg: "#EAF6EE", pre: "thinking", post: "arms_crossed", over: chipOver(LA("s103h") + 2.2, "IT KEEPS US SAFE", 44, "#fff", "#2FA65A", 1) }),
+  { t0: gapCut("s103h", "s104"), kind: "INS", subj: ["charger", "pip"], scene: "side", label: "INSERT (Pip the host): an unplugged charger cable and plug on a table, the plastic plug and the rubber cable red-traced: PLASTIC · RUBBER", render: (t) => hostR("pip", "s104b", "thinking", "cheer")(t, shotCharger(t)) + HUD(t) },
+  { t0: gapCut("s104b", "s105"), kind: "CU", subj: ["momo", "wire-end"], scene: "side", label: "CLOSE-UP: Momo: Metal inside, plastic outside! (the wire end in a round panel beside her)", render: (t) => shotMomoWire(t) + HUD(t) },
 ];
 /* ---------------------------------------------------------------- spot the mistake: Momo's notes ---------------------------------------------------------------- */
 const noteLit = (t) => [t >= LA("n101") - .1 && t < LB("n101") + .3 ? 1 : 0, t >= LA("n102") - .1 && t < LB("n102") + .3 ? 1 : 0, t >= LA("n102b") - .1 && t < LB("n102b") + .6 ? 1 : 0];
-const fixState = (t) => ({ strike: clamp((t - MK("strike") + .1) / .45), fix: clamp((t - MK("fixw") + .1) / 1.3) });
+const FIXAT = () => LA("n104d") + 1.4;   // v2: Momo writes the fix as she says it
+const fixState = (t) => ({ strike: clamp((t - MK("strike") + .1) / .45), fix: clamp((t - FIXAT()) / 1.3) });
 // the void deck Help Desk soft behind the easel shots
 const spotBG = (t, wx = 900) => stageBG("vdv2", [wx, 640], 1.5, [960, 560], { blur: 4 }) + `<rect width="1920" height="1080" fill="#FFF3DC" opacity=".14"/>`;
 function shotPrompt(t) { const c = MK("cross") - .2;
@@ -86,9 +94,12 @@ const SH_SPOT = () => [
     render: (t) => spotBG(t, 600) + TF(EZ.x, EZ.y, EZ.k, easelM523(t, { lit: noteLit(t) })) + stageCast("momo", 1760, 1092, 300, t, { flip: true, look: -3, poses: [[0, "sit"]] }) + say("n102", 880, 170, t, { maxW: 640, size: 40 }) + say("n102b", 880, 170, t, { maxW: 640, size: 40 }) + HUD(t) },
   { t0: gapCut("n102b", "n103"), kind: "INS", subj: ["prompt"], scene: "spot", label: "INSERT: SPOT THE MISTAKE? CROSS YOUR ARMS! (the YOU arms crossed; the easel small behind)", away: 1, render: (t) => shotPrompt(t) + HUD(t) },
   { t0: LB("n103") + .2, kind: "CARD", subj: ["spot-ring"], scene: "spot", label: "CARD: the arms-crossed ring (5 s), all three lines of the notes big beside it; Momo small, shy", render: (t) => shotSpotRing(t) + HUD(t) },
-  { t0: MK("bells") + .9, kind: "INS", subj: ["easel-fix", "momo"], scene: "spot", label: "INSERT: 'A shiny object is always' struck through in red; 'A metal object is an electrical conductor.' in green under it; the marble's bulb goes dark; Momo shy at the side", away: 1,
-    render: (t) => spotBG(t, 1300) + TF(EZ.x, EZ.y, EZ.k, easelM523(t, { lit: [0, 0, 0], ...fixState(t) })) + chipA(t, MK("strike") - .1, 1620, 330, "SHINE IS NO TEST!", 40, P.sun) + stageCast("momo", 1760, 1080, 300, t, { flip: true, look: -3, poses: [[0, "oops"]], keepPose: true }) + HUD(t) },
-  { t0: gapCut("n104", "n105"), kind: "CU", subj: ["momo"], scene: "spot", label: "CLOSE-UP: Momo shy (oops before and after her line; her talking painting while she speaks), the corrected line beside her",
+  { t0: MK("bells") + .9, kind: "INS", subj: ["easel-strike", "pip"], scene: "spot", label: "INSERT (Pip the host): line two of the easel struck through in red; Pip: Um... line two! Look, the glass marble is shiny.", away: 1,
+    render: (t) => spotBG(t, 1300) + TF(EZ.x, EZ.y, EZ.k, easelM523(t, { lit: [0, 0, 0], ...fixState(t) })) + chipA(t, MK("fixw") - .1, 1620, 330, "THE MARBLE IS SHINY", 38, "#fff", "#5E6A78") + host("pip", 1760, 1080, 300, t, "n104", "thinking", "pointing", { flip: true }) + say("n104", 1200, 200, t, { maxW: 600 }) + HUD(t) },
+  CU("n104", "n104c", "basil", "marble-dark", "the shiny glass marble in the gap, the bulb dark", { scene: "spot", side: "R", t0: gapCut("n104", "n104b"), g0: "#2A2E3A", g1: "#3A4050", seed: 771, pic: testerPic({ obj: "marble", lit: 0 }), pbg: "#FFF8EC", pre: "thinking", post: "arms_crossed", over: chipOver("ndark", "SHINE IS NO TEST!", 44, P.sun, P.ink, 1) }),
+  { t0: gapCut("n104c", "n104d"), kind: "INS", subj: ["easel-fix", "momo"], scene: "spot", label: "INSERT (Momo the host): Momo writes her own fix: 'A metal object is an electrical conductor.' in green under the struck line; the marble's bulb goes dark", away: 1,
+    render: (t) => spotBG(t, 1300) + TF(EZ.x, EZ.y, EZ.k, easelM523(t, { lit: [0, 0, 0], ...fixState(t) })) + host("momo", 1760, 1080, 300, t, "n104d", "oops", "thinking", { flip: true }) + say("n104d", 1200, 200, t, { maxW: 600 }) + HUD(t) },
+  { t0: gapCut("n104d", "n105"), kind: "CU", subj: ["momo"], scene: "spot", label: "CLOSE-UP: Momo shy (oops before and after her line; her talking painting while she speaks), the corrected line beside her",
     render: (t) => softGround("#1E4A3A", "#2E6A54", 471) + LAB(TF(1400, 740, .8, fixedCard())) + stageCast("momo", 640, 1430, 1150, t, { look: 2, poses: [[0, "oops"], [LA("n105") - .15, "sit"], [LB("n105") + .1, "oops"]] }) + say("n105", 900, 190, t, { maxW: 560 }) + HUD(t) },
   { t0: gapCut("n105", "n106"), kind: "MED", subj: ["basil", "pip", "momo", "easel"], scene: "spot", label: "MEDIUM: the easel, the MARK SENTENCE strip; Basil reads it (confident), Pip arms crossed, Momo shy",
     render: (t) => spotBG(t, 1000) + TF(920, 800, .4, easelM523(t, { strike: 1, fix: 1 })) + markStrip(t, "n106", 930, ["metal", "allow", "light"], 960, 5)
@@ -102,8 +113,8 @@ const SH_SPOT = () => [
 // 48: a deep navy ground: the foil in the gap, red-traced, the bulb glowing (GLOW!): A METAL, THE CURRENT FLOWS, CLOSED CIRCUIT
 const FT = { x: 820, y: 600, k: .95 };
 function shotFoil(t, o = {}) { const r = o.bare ? 0 : clamp((t - MK("ametal") + .1) / .7);
-  return softGround("#141E46", "#22306A", 481) + TF(FT.x, FT.y, FT.k, tester523(t, { halo: 1, obj: "foil" }) + (r > 0 ? LAB(redTrace(trObj523("foil"), r, 9 / FT.k)) : ""))
-    + (o.bare ? "" : sfxWord(t, gapCut("a101", "a102") + .3, 1180, 220, "GLOW!", { size: 76, d: 1.2, rot: -6 }) + chipA(t, MK("ametal") - .1, 1480, 560, "ALUMINIUM: A METAL", 42, "#fff", "#5E6A78")
+  return softGround(o.g0 || "#141E46", o.g1 || "#22306A", o.seed || 481) + TF(FT.x, FT.y, FT.k, tester523(t, { halo: 1, obj: "foil" }) + (r > 0 ? LAB(redTrace(trObj523("foil"), r, 9 / FT.k)) : ""))
+    + (o.bare ? "" : sfxWord(t, gapCut("a101e", "a102") + .3, 1180, 220, "GLOW!", { size: 76, d: 1.2, rot: -6 }) + chipA(t, MK("ametal") - .1, 1480, 560, "ALUMINIUM: A METAL", 42, "#fff", "#5E6A78")
       + chipA(t, MK("aflows") - .1, 1480, 690, "THE CURRENT FLOWS", 42, "#fff", "#7A4A00") + chipA(t, MK("aclosed") - .1, 1480, 820, "CLOSED CIRCUIT", 48, P.sun)); }
 // 49: a pale ground: two testers side by side: the eraser, then the stick in the gap, the bulb dark both times, each red-traced
 function shotTwoDark(t) { const r1 = clamp((t - MK("arub") + .1) / .6), r2 = clamp((t - MK("awood") + .1) / .6), k = .58;
@@ -111,32 +122,54 @@ function shotTwoDark(t) { const r1 = clamp((t - MK("arub") + .1) / .6), r2 = cla
     + TF(1250, 655, k, tester523(t, { obj: "stick", lit: 0 }) + LAB(redTrace(trObj523("stick"), r2, 9 / k)))
     + chipA(t, MK("arub") - .1, 530, 900, "RUBBER", 46, "#fff", "#C2185B") + chipA(t, MK("awood") - .1, 1310, 900, "WOOD", 46, "#fff", "#9A6A34")
     + chipA(t, MK("arub") + .6, 960, 1000, "ELECTRICAL INSULATORS", 44, "#fff", "#2B2B33") + chipA(t, MK("adark") - .1, 960, 140, "THE BULB STAYS DARK", 42, P.sun); }
+// v2: the foil with one end loose (the last puzzle): Basil's guess over a ? on the bulb, then Pip's answer: dark, a gap, OPEN CIRCUIT
+const LOOSEAT = () => LA("a106") + 2.2;
+function shotLoose(t, o = {}) { const lo = clamp((t - LOOSEAT()) / .5), q = o.reveal ? 0 : 1, [bx, by] = tAt523(FT.x, FT.y, FT.k, 0, -330);
+  return softGround(o.g0, o.g1, o.seed) + TF(FT.x, FT.y, FT.k, tester523(t, { obj: "foil", loose: lo, lit: o.reveal ? 0 : 1 - lo, flow: lo > .5 ? 0 : 1 }))
+    + (q && lo > .5 ? TF(bx, by, spring(t, LOOSEAT() + .4, .4), `<circle r="120" fill="${P.sun}" stroke="${P.ink}" stroke-width="10"/>` + T(0, 50, "?", 150, P.ink)) : "")
+    + (o.chips ? o.chips(t) : ""); }
 const SH_ANSWER = () => [
-  { t0: SCN.answer.t0, kind: "INS", subj: ["cards-answer"], scene: "answer", label: "INSERT: the answer: card 1 (aluminium foil) lights up: THE ANSWER", away: 1,
+  { t0: SCN.answer.t0, kind: "INS", subj: ["cards-answer"], scene: "answer", label: "INSERT: the three cards; Heart: So, which one lights the bulb? What should we ask about each object?", away: 1,
     render: (t) => bg("daystage") + stageQ(t, QTXT) + cards3(t, [480, 960, 1440], 600, .95, { glow: (n) => n === 1 && t >= MK("anumber") - .1 ? 1 : 0, stamp: (n) => n === 1 ? ["THE ANSWER", MK("afoil") + .2] : null }) + HUD(t) },
-  { t0: gapCut("a101", "a102"), kind: "INS", subj: ["foil-gap"], scene: "answer", label: "INSERT: the foil in the tester gap, red-traced, the bulb glowing (GLOW!): ALUMINIUM: A METAL, THE CURRENT FLOWS, CLOSED CIRCUIT", render: (t) => shotFoil(t) + HUD(t) },
-  { t0: gapCut("a102", "a103"), kind: "INS", subj: ["eraser-stick-dark"], scene: "answer", label: "INSERT: side by side: the eraser and the stick in the gap, the bulb dark both times, red-traced: RUBBER, WOOD: ELECTRICAL INSULATORS", render: (t) => shotTwoDark(t) + HUD(t) },
-  { t0: gapCut("a103", "a104"), kind: "WIDE", subj: ["score", "momo"], scene: "answer", label: "WIDE: the score: YOU +1, Momo +1",
+  CU("a101", "a101b", "momo", "shine-no-test", "the shiny glass marble", { scene: "answer", g0: "#0F4A5A", g1: "#1E6A7A", seed: 781, pic: thingPic("marble", "#EAF6FA", 2.2, 0), pbg: "#EAF6FA", pre: "thinking", post: "oops", over: chipOver(LA("a101b") + 2.2, "SHINE IS NO TEST!", 44, P.sun) }),
+  CU("a101b", "a101c", "pip", "is-it-metal", "the aluminium foil", { scene: "answer", side: "R", g0: "#3A1E4A", g1: "#5A2E6A", seed: 783, pic: thingPic("foil", "#F2F4F8", 1.2), pbg: "#F2F4F8", pre: "thinking", post: "thinking", over: chipOver(LA("a101c") + .4, "IS IT METAL?", 48, P.sun, P.ink, 1) }),
+  CU("a101c", "a101d", "basil", "bends-guess", "the crinkled foil", { scene: "answer", g0: "#3A2A1A", g1: "#5A4028", seed: 785, pic: thingPic("foil", "#FFF6E4", 1.2, 20), pbg: "#FFF6E4", pre: "thinking", post: "arms_crossed", over: chipOver(LA("a101d") + 1.4, "IT BENDS LIKE PAPER?", 40, "#fff", "#8E86A8") }),
+  { t0: gapCut("a101d", "a101e"), kind: "INS", subj: ["cards-answer-1"], scene: "answer", label: "INSERT: the cards on a dusk stage: card 1 (aluminium foil) lights up: THE ANSWER", away: 1,
+    render: (t) => bg("stage") + stageQ(t, QTXT) + cards3(t, [480, 960, 1440], 600, .95, { glow: (n) => n === 1 && t >= MK("anumber") - .1 ? 1 : 0, stamp: (n) => n === 1 ? ["THE ANSWER", MK("afoil") + .2] : null }) + HUD(t) },
+  { t0: gapCut("a101e", "a102"), kind: "INS", subj: ["foil-gap", "momo"], scene: "answer", label: "INSERT (Momo the host): the foil in the tester gap, red-traced, the bulb glowing (GLOW!): ALUMINIUM: A METAL, THE CURRENT FLOWS, CLOSED CIRCUIT", render: (t) => hostL("momo", "a102", "surprised", "cheer")(t, shotFoil(t)) + HUD(t) },
+  CU("a102", "a102b", "pip", "aluminium", "the lit tester with the foil", { scene: "answer", side: "R", g0: "#2A3A5A", g1: "#3A4E7A", seed: 787, pic: testerPic({ obj: "foil", halo: 1 }), pbg: "#FFF8EC", pre: "thinking", post: "cheer", over: chipOver(LA("a102b") + 1.6, "ALUMINIUM: A CONDUCTOR", 40, P.sun, P.ink, 1) }),
+  CU("a102b", "a102c", "basil", "still-metal", "the foil, thin and bendy", { scene: "answer", g0: "#1E3A2E", g1: "#2E5A44", seed: 789, pic: thingPic("foil", "#EEF6EE", 1.2, -20), pbg: "#EEF6EE", pre: "surprised", post: "arms_crossed", over: chipOver(LA("a102c") + 1.6, "STILL A METAL", 46, P.sun) }),
+  { t0: gapCut("a102c", "a103"), kind: "INS", subj: ["eraser-stick-dark", "momo"], scene: "answer", label: "INSERT (Momo the host): the eraser and the stick in the gap, the bulb dark both times, red-traced: RUBBER, WOOD", render: (t) => hostR("momo", "a103b", "thinking", "surprised")(t, shotTwoDark(t)) + HUD(t) },
+  CU("a103b", "a103c", "pip", "insulators", "the stick in the gap, the bulb dark", { scene: "answer", side: "R", g0: "#5A2A10", g1: "#7A3E1E", seed: 791, pic: testerPic({ obj: "eraser", lit: 0 }), pbg: "#FFF8EC", pre: "thinking", post: "cheer", over: chipOver(LA("a103c") + 2.6, "ELECTRICAL INSULATORS", 40, "#fff", "#2B2B33", 1) }),
+  { t0: gapCut("a103c", "a104"), kind: "WIDE", subj: ["score", "momo"], scene: "answer", label: "WIDE: the score: YOU +1, Momo +1",
     render: (t) => bg("stage") + stageCast("basil", 480, 1040, 400, t, { poses: [[0, "sit"]], look: 3 }) + stageCast("pip", 860, 1040, 370, t, { poses: [[0, "sit"]] }) + stageCast("momo", 1240, 1040, 390, t, { flip: true, achieved: true, look: -3, poses: [[0, "sit"], [MK("coin"), "cheer"], [MK("coin") + 1.4, "sit"]] }) + coin(t, MK("coin") - .05, 960, 380, "+1", "YOU and Momo") + HUD(t) },
   { t0: gapCut("a104", "a105"), kind: "CU", subj: ["basil", "eraser"], scene: "answer", label: "CLOSE-UP: Basil: Hmm. Tyres carry cars, not electricity. Got it. (oops before his line; the eraser and a dark bulb in a round panel beside him)",
     render: (t) => softGround("#6A2A3A", "#8A3E50", 541) + roundPanel(1300, 680, 260, `<rect x="1040" y="420" width="520" height="520" fill="#FFF0F3"/>` + TF(1240, 760, 1.1, OBJ523.eraser.draw(), -8) + TF(1390, 640, .5, bulb523(0)), "#FFF0F3", "be523")
-      + stageCast("basil", 600, 1430, 1170, t, { look: 2, poses: [[0, "oops"], [LA("a105") - .15, "sit"], [LB("a105") + .15, "thinking"]] }) + say("a105", 1060, 170, t, { maxW: 620 }) + HUD(t) },
+      + stageCast("basil", 640, 1430, 1170, t, { look: 2, poses: [[0, "oops"], [LA("a105") - .15, "sit"], [LB("a105") + .15, "thinking"]] }) + say("a105", 1060, 170, t, { maxW: 620 }) + HUD(t) },
+  { t0: gapCut("a105", "a106"), kind: "INS", subj: ["foil-loose", "basil"], scene: "answer", label: "INSERT (Basil the host): the foil in the tester, one clip comes loose; a big ? over the bulb; Basil: The bulb still lights. Foil is metal. Obviously.",
+    render: (t) => hostR("basil", "a106b", "thinking", "arms_crossed")(t, shotLoose(t, { g0: "#FFF2DA", g1: "#FFFFFF", seed: 493, chips: (t) => chipS(t, LOOSEAT() + .3, 1300, 960, "ONE END LOOSE", 44, "#fff", "#C2410C") })) + HUD(t) },
+  { t0: gapCut("a106b", "a106c"), kind: "INS", subj: ["tester-gap-recall"], scene: "answer", label: "INSERT: back to the tester from the start, on a deep blue ground: its GAP lit; Heart: Remember our tester at the start. What did the gap do?",
+    render: (t) => shotParts(t, { g0: "#14304A", g1: "#22486A", seed: 497 }) + chipS(t, LA("a106c") + .3, 420, 190, "REMEMBER THE GAP?", 50, P.sun) + HUD(t) },
+  { t0: gapCut("a106c", "a106d"), kind: "INS", subj: ["foil-loose-dark", "pip"], scene: "answer", label: "INSERT (Pip the host): the loose foil, the bulb dark, the gap ringed: A GAP: OPEN CIRCUIT",
+    render: (t) => hostR("pip", "a106d", "thinking", "cheer")(t, shotLoose(t, { reveal: 1, g0: "#E4F1FF", g1: "#FFFFFF", seed: 495, chips: (t) => chipS(t, LA("a106d") + 1.0, 470, 220, "THE BULB STAYS DARK", 42, P.sun) + chipS(t, LA("a106d") + 3.4, 1200, 960, "A GAP: OPEN CIRCUIT", 44, "#fff", "#C2410C") })) + HUD(t) },
 ];
 /* ---------------------------------------------------------------- SAFE HANDS (EP22-EP28) ---------------------------------------------------------------- */
 // 54: a deep navy ground: the yellow ⚠ SAFE HANDS badge; the battery circuit tester with a tick (left); a wall socket with a cross: NEVER TOUCH (right)
-function shotSafe(t) { const t0 = SCN.safe.t0, tk = MK("ftester") - .1, cx = MK("fsocket") - .1;
-  return softGround("#13284A", "#1E3A66", 541) + TF(880, 190, spring(t, t0 - .2, .45), safeBadge523())   /* fix 12 Dec: already growing at the cut (it opened blank) */
+function shotSafe(t, o = {}) { const t0 = SCN.safe.t0, tk = MK("ftester") - .1, cx = MK("fsocket") - .1;
+  return softGround(o.g0 || "#13284A", o.g1 || "#1E3A66", o.seed || 541) + TF(880, 190, spring(t, t0 - .2, .45), safeBadge523())   /* fix 12 Dec: already growing at the cut (it opened blank) */
     + TF(560, 640, .56, tester523(t, { obj: "steel" })) + (t >= tk ? TF(800, 480, spring(t, tk, .4), bigTick523(90)) : "")
-    + TF(1400, 690, 1.05, socket523()) + (t >= cx ? TF(1400, 690, spring(t, cx, .4), bigCross523(130)) : "")
-    + chipA(t, tk, 560, 960, "A BATTERY TESTER ONLY", 40, "#fff", "#2FA65A") + chipA(t, cx, 1400, 960, "NEVER TOUCH A SOCKET", 40, "#fff", "#E1251B"); }
+    + TF(o.sx || 1400, 690, 1.05, socket523()) + (t >= cx ? TF(o.sx || 1400, 690, spring(t, cx, .4), bigCross523(130)) : "")
+    + chipA(t, tk, 560, 960, "A BATTERY TESTER ONLY", 40, "#fff", "#2FA65A") + chipA(t, cx, o.sx || 1400, 960, "NEVER TOUCH A SOCKET", 40, "#fff", "#E1251B"); }
 // 55 CU: Pip serious; a cup of water slides away from the bench and its tester (a pale aqua ground): WATER AND ELECTRICITY DON'T MIX
 function shotCup(t) { const u = clamp((t - LA("f102") - .2) / 1.0), x = lerp(1250, 1700, eio(u));
   return softGround("#DFF5F2", "#FFFFFF", 551) + deskStrip(900) + TF(1180, 820, .3, tester523(t, {})) + TF(x, 892, 1, cup523())
     + stageCast("pip", 560, 1420, 1140, t, { look: 2, poses: [[0, "thinking"], [LA("f102") - .15, "sit"], [LB("f102") + .1, "thinking"]] }) + say("f102", 1180, 200, t, { maxW: 600 })
     + chipA(t, MK("fmix") - .1, 1400, 1010, "WATER + ELECTRICITY: NEVER", 38, "#fff", "#E1251B"); }
 const SH_SAFE = () => [
-  { t0: SCN.safe.t0, kind: "INS", subj: ["safe-badge"], scene: "safe", label: "INSERT: the yellow ⚠ SAFE HANDS badge: the battery circuit tester with a tick; a wall socket with a cross: NEVER TOUCH", render: (t) => shotSafe(t) + HUD(t) },
-  { t0: gapCut("f101", "f102"), kind: "CU", subj: ["pip", "cup"], scene: "safe", label: "CLOSE-UP: Pip, serious: a cup of water slides away from the bench and its tester: Um... and water and electricity don't mix!", render: (t) => shotCup(t) + HUD(t) },
+  { t0: SCN.safe.t0, kind: "INS", subj: ["safe-badge", "momo"], scene: "safe", label: "INSERT (Momo the host): the yellow ⚠ SAFE HANDS badge: the battery circuit tester with a tick; Momo: Only a battery tester!", render: (t) => hostL("momo", "f101b", "thinking", "cheer")(t, shotSafe(t)) + HUD(t) },
+  CU("f101b", "f101c", "basil", "socket", "a wall socket", { scene: "safe", side: "R", g0: "#3A2A1A", g1: "#5A4028", seed: 795, pic: objPic(() => TF(0, 0, 1.2, socket523()), "#EEF0F6", 1), pbg: "#EEF0F6", pre: "thinking", post: "thinking", over: (t, px, py, r) => (t >= MK("fsocket") - .1 ? TF(px, py, spring(t, MK("fsocket") - .1, .4), bigCross523(110)) : "") }),
+  { t0: gapCut("f101c", "f101d"), kind: "INS", subj: ["safe-badge-cross", "pip"], scene: "safe", label: "INSERT (Pip the host): the SAFE HANDS badge, the tester with a tick, the socket with a cross: NEVER TOUCH A SOCKET; Pip: never test with a socket!", render: (t) => hostR("pip", "f101e", "thinking", "thinking")(t, shotSafe(t, { g0: "#3A1414", g1: "#5A2020", seed: 543, sx: 1240 })) + HUD(t) },
+  { t0: gapCut("f101e", "f101f"), kind: "CU", subj: ["pip", "cup"], scene: "safe", label: "CLOSE-UP: Pip, serious: a cup of water slides away from the bench and its tester: Um... and water and electricity don't mix!", render: (t) => shotCup(t) + HUD(t) },
 ];
 /* ---------------------------------------------------------------- THE PAYOFF ----------------------------------------------------------------
    A short WIDE back at the void deck Help Desk (a cut: no walk or run poses): Pip on the desk top clips the canteen's steel spoon into the gap
@@ -220,7 +253,7 @@ const confettiBurst = (t, t0) => { if (t < t0) return ""; let s = ""; for (let i
    (l104, on the cards), CIRCUIT TESTER (z101), PLASTIC (z106), METAL (z107, Pip), ELECTRICAL CONDUCTOR (z108), ELECTRICAL INSULATOR (r105);
    the read-along (script.py KEYWORDS) keeps the script's order (lib.js ranks the read-along pills by read time); KWLINE lists the read lines
    in the pop order. Each pops where the shot keeps a space free (o.at), never over a face, never in the shelf corner, with the chime. */
-[["RUBBER", "kwrub", { at: [960, 900], size: 96 }], ["CIRCUIT TESTER", "kwct", { at: [1460, 380], size: 70 }], ["PLASTIC", "kwpl", { at: [1400, 520], size: 96 }],
+[["RUBBER", "kwrub", { at: [960, 900], size: 96 }], ["CIRCUIT TESTER", "kwct", { at: [760, 330], size: 70 }], ["PLASTIC", "kwpl", { at: [1400, 520], size: 96 }],
  ["METAL", "kwmet", { at: [1390, 1010], size: 90 }], ["ELECTRICAL CONDUCTOR", "kwcon", { at: [960, 900], size: 66 }], ["ELECTRICAL INSULATOR", "kwins", { at: [960, 250], size: 66 }]]
   .forEach(([w, mk, o], i) => KW.push({ w, t: MK(mk) - .05, big: 1, from: o.at, i, o, tl: MK(mk) - .05 + KWHOLD + .5 }));
 KWLINE.push("hk_rubber", "hk_circuit_tester", "hk_plastic", "hk_metal", "hk_electrical_conductor", "hk_electrical_insulator");   // KWLINE[i] = the read-along line of KW[i] (the pop order)

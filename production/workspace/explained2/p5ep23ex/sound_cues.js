@@ -28,9 +28,9 @@ window.CUES = (() => { const ev = [], E = (t, k, v) => { if (isFinite(t)) ev.pus
   //      ELECTRICITY FLOWS; ZOOM! (the dive: whooshbig); the steel spoon (clink; GLOW!); copper, iron, paper clip (a clink and a glow each); the
   //      plastic spoon and the four others (a soft clunk each: dark); ALL DARK; Pip (softpop); CURRENT FLOWS THROUGH
   E(mk("zbatt") - .1, "tagpop", 1); E(mk("zbulb") - .1, "tagpop", 2); E(mk("zwires") - .1, "tagpop", 3); E(mk("zgap") - .1, "tagpop", 1);
-  E(mk("zclip") + .2, "snap"); E(mk("zlights") - .1, "glow", 0); E(mk("zlights") - .05, "tagpop", 2); E(mk("zflows") - .1, "tagpop", 3);
+  E(LA("z102c") + .4, "snap"); E(mk("zlights") - .1, "glow", 0); E(mk("zlights") - .05, "tagpop", 2); E(mk("zflows") - .1, "tagpop", 3);
   E(mk("move") - .02, "whooshbig");
-  E(mk("zsteel") - .1, "clink"); E(mk("zsteel") - .05, "tagpop", 1); E(mk("zup") - .3, "glow", 1);
+  E(mk("zsteel") + .4, "clink"); E(mk("zsteel") - .05, "tagpop", 1); E(mk("zup") - .3, "glow", 1);
   ["zcopper", "ziron", "zpaper"].forEach((m, i) => { E(mk(m) - .12, "clink"); E(mk(m) - .05, "glow", i % 2); }); E(mk("ztoo") - .1, "tagpop", 2);
   E(mk("zdark") - .1, "clunk", 1); E(mk("zdark") - .05, "tagpop", 3); ["zrub", "zwood", "zcloth", "zglass"].forEach((m) => E(mk(m) - .12, "clunk", 1)); E(mk("zall") - .1, "tagpop", 1);
   E(B("z107") + .1, "softpop", 2); E(mk("zcurrent") - .1, "tagpop", 2);
@@ -39,9 +39,9 @@ window.CUES = (() => { const ev = [], E = (t, k, v) => { if (isFinite(t)) ev.pus
   //      CANNOT FLOW; Basil (hmm); Pip: a cheer hit; POP! back
   { const c = TRX.cue("shrink", TRS, mk("shrinkmove")); E(c.t, c.k); } /* the transition kit's SHRINK IN sound */
   E(mk("shrinkmove") + TRX.dur(TRS, "shrink") + .2, "whoosh"); E(B("r102") + .1, "softpop", 1);
-  E(gapCut("r102", "r103") + .1, "glow", 0); E(mk("rflows") - .1, "tagpop", 1); E(mk("rgap") - .1, "tagpop", 2); E(mk("rclosed") - .1, "tagpop", 3);
+  E(gapCut("r102c", "r103") + .1, "glow", 0); E(mk("rflows") - .1, "tagpop", 1); E(mk("rgap") - .1, "tagpop", 2); E(mk("rclosed") - .1, "tagpop", 3);
   E(mk("rswap") - .1, "whooshout"); E(mk("rswap") + .9, "clunk", 0); E(mk("rstops") - .1, "tagpop", 1); E(mk("rstops") + .5, "tagpop", 2);
-  E(gapCut("r104", "r105") + .3, "tagpop", 3); E(mk("rcannot") - .1, "tagpop", 1);
+  E(LA("r104f") + .7, "tagpop", 3); E(mk("rcannot") - .1, "tagpop", 1);
   E(B("r106") + .1, "hmm"); E(B("r107") + .1, "cheerhit");
   { const c = TRX.cue("pop", TRS, mk("popmove")); E(c.t, c.k); } /* the kit's POP! BACK sound */
   // ---- side by side: the wire end (SIDE BY SIDE, INSIDE, OUTSIDE: tagpops); the copper (the trace: a marker; COPPER, ELECTRICAL CONDUCTOR, THE
@@ -55,11 +55,11 @@ window.CUES = (() => { const ev = [], E = (t, k, v) => { if (isFinite(t)) ev.pus
   // ---- spot the mistake: Momo's easel (paper); the prompt; the ring; the strike and the green rewrite; Momo's oops (the sad trombone); the strip; the coin
   E(S.spot.t0 + .1, "paper"); E(mk("wrong") + .25, "slam", 1); E(mk("cross") - .2, "tagpop", 2);
   ring(mk("ring0s"), mk("bells") - mk("ring0s")); E(mk("bells"), "bell"); E(mk("bells") + .05, "stamp");
-  E(mk("strike") - .1, "marker"); E(mk("fixw") - .1, "marker"); E(mk("fixw") + 1.3, "bellting");
+  E(mk("strike") - .1, "marker"); E(LA("n104d") + 1.3, "marker"); E(LA("n104d") + 2.7, "bellting");
   E(B("n105") + .1, "sadtrombone", 2); E(A("n106") - .3, "paper"); E(mk("coin1") - .05, "coin", 0);
   // ---- the answer: the card 1 stamp; the foil (GLOW!; the trace: a marker; ALUMINIUM: A METAL, THE CURRENT FLOWS, CLOSED CIRCUIT); the eraser and
   //      the stick (two soft clunks, two traces; RUBBER, WOOD, ELECTRICAL INSULATORS, THE BULB STAYS DARK); the coin; Basil (a cheer hit after "Got it.")
-  E(mk("afoil") + .2, "stamp"); E(gapCut("a101", "a102") + .3, "glow", 1); E(mk("ametal") - .05, "marker"); E(mk("ametal") - .1, "tagpop", 1); E(mk("aflows") - .1, "tagpop", 2); E(mk("aclosed") - .1, "tagpop", 3);
+  E(mk("afoil") + .2, "stamp"); E(gapCut("a101e", "a102") + .3, "glow", 1); E(mk("ametal") - .05, "marker"); E(mk("ametal") - .1, "tagpop", 1); E(mk("aflows") - .1, "tagpop", 2); E(mk("aclosed") - .1, "tagpop", 3);
   E(mk("arub") - .1, "clunk", 1); E(mk("arub") - .05, "marker"); E(mk("awood") - .1, "clunk", 1); E(mk("awood") - .05, "marker"); E(mk("arub") + .6, "tagpop", 1); E(mk("adark") - .1, "tagpop", 2);
   E(mk("coin") - .05, "coin", 1); E(B("a105") + .1, "cheerhit");
   // ---- SAFE HANDS: the badge (slam); the tick (a ding: bellting); the cross (a soft clunk); Pip's cup slides away (softwhoo)
