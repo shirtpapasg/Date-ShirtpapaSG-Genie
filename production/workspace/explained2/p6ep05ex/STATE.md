@@ -163,3 +163,25 @@ TheOneApp changed. Not committed (the parent commits).
 - Render: 60/1 fps, 19011 frames, 5:17; 0 decode errors; peak -3.8 dBFS; hold_check 0 holds over 10 s (longest 9.5 s at 167.75); end card P6 EP5 with like-and-subscribe.
 - YouTube: r0ivBhoD5qA, private until 2026-12-15T10:00Z (6 pm SGT); P6 playlist pos 16 and main Explained pos 147, after P6 EP4 GJVrXZWW0nc.
 - App PR: #354, draft (branch explained-p6-ep05-respiration; merge only after the video is public, 2026-12-15 10:00 UTC).
+
+## v2 (Socratic rewrite), 22 Dec 2026
+- Script `script.py` (v1 kept as `script_v1.py`), notes `SCRIPT_v2_socratic.md`. Every new or changed line voiced (`make_voice.py`, P5 EP27
+  v2's plus extra words stay-alive, respire(s), respiring, photosynthesises; not aligned: none). Kit ported from P5 EP27 v2 (s1 helpers act,
+  chipS, cuWith, picBg/fullPic/objPic, CU/chipOver/askChip, plus nightPic, leafPic, blueLeaf, plantPic, catPic, heartBeat; render.js,
+  song.js, finish.sh, run_render.sh, make_srt.py, lib.js, rebuild_and_upload.sh). Shot lists rewritten for the v2 ids: pick (sunny leaf,
+  iodine test), zoom (z102-z108), ride (r103-r106c as rideCUs), side (s102-s107d), spot (Momo hosts the fix n104; Basil hosts n104c on the
+  easel), answer (a101b-a104d). Every buddy line in a close-up with a round picture, Heart's questions on inserts with blue ask chips, wrong
+  guesses in grey chips.
+- Fixes before render: r105e Basil CU out of frame (cx 1250); r106b DAWN clock label clipped; day/night CU pictures too zoomed (z .75);
+  n104c bubble over the easel text (easel moved right and smaller). First render failed shot_rules on the video (ii): r102->r103 29 % and
+  r107->r108 32 % change at the cut (same leaf backdrop). Fixed: shotNoLight's backdrop dimmed and soft; shotWave closer and dimmer
+  (96 % on stills). Second render.
+- Length **10:07.5 (607.53 s)**, far over v1's 5:17; NOT trimmed (no lines cut without the teacher's OK). 140 shots, 2 camera moves.
+- Checks (second render): bubble_layout 154 placed + fixbub; shot_check 0 page errors; shot_rules ALL PASS (pre and on the video);
+  face_cover_scan no face covered; hold_check 0 holds over 10 s (longest 9.25 s); camera_motion_check PASS; 1920x1080 60 fps, 36452 frames;
+  -15.9 LUFS, peak -3.8 dBFS; decode errors 0; SRT 273 cues.
+- Files: `/home/user/render_store/p6ep05ex_fix/p6ep05_ex.mp4`, `p6ep05_ex.srt`, `p6ep05_thumb.jpg` (= `thumb_buddy.jpg`, PLANTS SLEEP?).
+- Uploaded **Skgt28swWnw** (`youtube/fixed_uploads/p6ep05ex.json`): read back private, publishAt 2026-12-30T00:00:00Z, madeForKids true,
+  embeddable and publicStatsViewable true, 10:08; PLLx5_NpB1UMI at 16 and PLPfEuT7l4KjI at 167, each right after P6 EP4 HEB3ZYGhp1E.
+- Old v1 copy **r0ivBhoD5qA**: read back private, no publishAt, 0 views (still in both playlists, right after the v2). The parent session
+  said delete nothing, so it was LEFT in place and reported.

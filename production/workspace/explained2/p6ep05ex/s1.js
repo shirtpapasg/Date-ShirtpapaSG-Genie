@@ -28,6 +28,33 @@ const leadA = (t, t0, x0, y0, x1, y1) => t < t0 ? "" : LAB(OP(clamp((t - t0) / .
 const softGround = (c0, c1, seed = 1) => `<rect width="1920" height="1080" fill="${c0}"/><g opacity=".28">${[...Array(8)].map((_, i) => `<circle cx="${n2(150 + h512(i, seed) * 1650)}" cy="${n2(120 + h512(i, seed + 1) * 840)}" r="${n2(70 + 60 * h512(i, seed + 2))}" fill="${c1}"/>`).join("")}</g>`;
 const roundPanel = (x, y, r, inner, bgc, id) => `<g filter="url(#drop)"><circle cx="${x}" cy="${y}" r="${r}" fill="${bgc}"/></g><clipPath id="${id}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath><g clip-path="url(#${id})">${inner}</g><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#fff" stroke-width="9"/>`;
 const ringTrace = (x, y, r) => `M${n2(x - r)} ${n2(y)} a${r} ${r} 0 1 0 ${2 * r} 0 a${r} ${r} 0 1 0 ${-2 * r} 0`;
+/* ---- v2 SOCRATIC (22 Dec 2026): Heart asks on an insert (a blue ask chip), a buddy answers in a close-up beside a round picture; a wrong
+   guess in a GREY chip (P5 EP27 v2's act / chipS / cuWith / CU / chipOver / askChip) ---- */
+const act = (ids, pre = "thinking", post = "sit", mid = "thinking") => { ids = [].concat(ids); const p = [[0, pre]]; ids.forEach((id, i) => { p.push([LA(id) - .15, "sit"]); p.push([LB(id) + .12, i === ids.length - 1 ? post : mid]); }); return p; };
+const chipS = (t, t0, x, y, txt, size = 46, fill = P.sun, ink = P.ink) => { const hw = (tw(txt, size, 700) + size * 1.5) / 2 + 6; return chipA(t, t0, Math.max(40 + hw, Math.min(1880 - hw, x)), Math.max(40 + size, Math.min(1040 - size, y)), txt, size, fill, ink); };
+function cuWith(t, who, ids, o) { const L = o.side !== "R", px = L ? 1440 : 500, py = L ? 770 : 480, r = o.r || (L ? 230 : 260);
+  return softGround(o.g0, o.g1, o.seed || 7) + roundPanel(px, py, r, o.pic(t, px, py, r), o.pbg || "#FFF8EC", "cw" + (o.seed || 7))
+    + (o.over ? o.over(t, px, py, r) : "")
+    + stageCast(who, o.cx || (L ? 640 : 1300), 1430, 1170, t, { flip: !L, look: L ? 2 : -2, poses: act(ids, o.pre, o.post, o.mid), jump: o.jump || [] })
+    + [].concat(ids).map((id) => say(id, L ? 1180 : 760, L ? 240 : 860, t, { maxW: 600 })).join(""); }
+const picBg = (c) => (t, px, py, r) => `<rect x="${px - r}" y="${py - r}" width="${2 * r}" height="${2 * r}" fill="${c}"/>`;
+const fullPic = (fn, cx = 960, cy = 540, z = 1) => (t, px, py, r) => { const k = z * 2.3 * r / 1080; return TF(px - cx * k, py - cy * k, k, fn(t)); };
+const objPic = (fn, bgc, k = 1, dy = 0) => (t, px, py, r) => picBg(bgc)(t, px, py, r) + TF(px, py + dy * r / 260, k * r / 260, fn(t));
+const CU = (prev, id, who, sub, label, o) => ({ t0: o.t0 !== undefined ? o.t0 : gapCut(prev, id), kind: "CU", subj: [who, sub], scene: o.scene || "zoom",
+  label: `CLOSE-UP: ${BNAME[who]} (${label}): ${[].concat(o.ids || id).map((i) => TL.lines[i].text).join(" ")}`, ...(o.away ? { away: 1 } : {}),
+  render: (t) => cuWith(t, who, o.ids || id, o) + HUD(t) });
+const chipOver = (mk, txt, size = 44, fill = P.sun, ink = P.ink) => (t, px, py, r) => chipS(t, (typeof mk === "number" ? mk : MK(mk)) - .1, px, py - (r + 50), txt, size, fill, ink);
+const GREY = "#8E86A8";   // a buddy's guess that the test will prove wrong
+const askChip = (t, t0, x, y, txt, size = 44) => chipS(t, t0, x, y, txt, size, "#fff", "#2F6FD6");
+// P6 EP5's round pictures
+const nightPic = (o = {}) => (t, px, py, r) => nightPanelArt(t, px, py, r, { blanket: o.blanket || 0, spark: typeof o.spark === "function" ? o.spark(t) : o.spark || 0 });
+const leafPic = (o = {}, bgc = "#FFF4E0") => objPic((t) => starchLeaf605(t, { L: 440, ...(typeof o === "function" ? o(t) : o) }), bgc, 1);
+// a leaf made pale and tested with iodine: k 0..1 the dark blue (much starch) spreading
+const blueLeaf = (t, L, k) => starchLeaf605(t, { L, n: 0, pale: 1 }) + (k > .02 ? OP(k, `<ellipse cx="${n2(L * .04)}" cy="${n2(L * .02)}" rx="${n2(L * .3)}" ry="${n2(L * .14)}" fill="#1F2A80" opacity=".9"/><ellipse cx="${n2(L * .02)}" cy="0" rx="${n2(L * .18)}" ry="${n2(L * .08)}" fill="#141B5A" opacity=".7"/>`) : "");
+const plantPic = (o = {}, bgc = "#CFEAFF") => objPic((t) => potPlant605(t, typeof o === "function" ? o(t) : o), bgc, .78, 215);
+const catPic = (beat = 1) => objPic((t) => TF(0, 150, 1.05, catSit605(t)) + (beat ? heartBeat(t, 0, 20, 1) : ""), "#1A2350", 1);
+// a red heart beating on the cat's chest (about one beat a second)
+const heartBeat = (t, x, y, k = 1) => { const b = 1 + .18 * Math.max(0, Math.sin(t * 6.6)) ** 6; return TF(x, y, k * b, `<path d="M0 26 C-40 0 -44 -30 -22 -34 C-10 -36 -2 -28 0 -20 C2 -28 10 -36 22 -34 C44 -30 40 0 0 26Z" fill="#E1251B" stroke="#fff" stroke-width="5"/>`); };
 // a small night sky in a round panel (the plant under the Moon and stars)
 const nightPanelArt = (t, x, y, r, o = {}) => `<rect x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}" fill="#1A2350"/>` + stars605(x - r, y - r, 2 * r, r, 12, t, 9) + moon605(x + r * .45, y - r * .5, r * .14)
   + `<path d="M${x - r} ${y + r * .62} Q${x} ${y + r * .5} ${x + r} ${y + r * .62} V${y + r} H${x - r}Z" fill="#1E3A2A"/>` + TF(x - (o.dx || 0), y + r * .66, o.k || r / 560, potPlant605(t, { dark: .5, blanket: o.blanket || 0 }))
@@ -112,14 +139,23 @@ function shotCupboard(t) { const sh = clamp((t - MK("ldark") + .2) / .7), u = cl
 function shotStarch(t) { const r = clamp((t - MK("kwstarch") - .2) / .7);
   return softGround("#FFF4E0", "#FFFFFF", 81) + TF(900, 600, 1, starchLeaf605(t, { L: 1100, n: 1, glow: .3 }))
     + LAB(redTrace(ringTrace(1060, 560, 150), r, 8)) + leadA(t, MK("kwstarch") + 2.4, 1560, 860, 1160, 650) + chipA(t, MK("kwstarch") + 2.4, 1560, 880, "STORED IN THE LEAF", 44, P.sun); }
+// v2: a leaf in the sunshine making food (its grains glowing), and the pale sunny-day leaf under the iodine dropper (nothing dropped yet)
+function shotSunLeaf(t) { return `<rect width="1920" height="1080" fill="#CFEAFF"/>` + sunTex605(250, 240, 120, t, { halo: .7 }) + TF(980, 560, 1, starchLeaf605(t, { L: 1000, n: 1, glow: .45 + .15 * Math.sin(t * 2) })) + sparks605(980, 560, 380, t, 5, 1, 3)
+    + chipA(t, LA("l102b") - .1, 1500, 160, "A SUNNY DAY", 46, P.sun); }
+function shotSunTest(t) { return iodine605(t, { drop: 0, pale: 1 }) + chipA(t, LA("l102d") + .2, 470, 170, "A LEAF FROM A SUNNY DAY", 40, P.sun) + chipA(t, LA("l102d") + 1.2, 1480, 170, "IODINE SOLUTION", 44, "#fff", "#8A5A00"); }
 const SH_PICK = () => [
   /* 6 WIDE (the pick opens on its wide): the trio on the game stage; the score bar appears */
   { t0: SCN.pick.t0, kind: "WIDE", subj: ["pip", "momo", "basil"], scene: "pick", label: "WIDE: the game stage, the trio (the score bar appears)",
     render: (t) => bg("stage") + stageQ(t, "THE BIG QUESTION") + stageCast("pip", 560, 1040, 390, t, { poses: [[0, "thinking"]], look: 3 }) + stageCast("momo", 960, 1040, 400, t, { poses: [[0, "thinking"]] }) + stageCast("basil", 1360, 1040, 400, t, { flip: true, poses: [[0, "thinking"]], look: -3 }) + HUD(t) },
   /* 7 INSERT: the plant in the cupboard, the doors shut; 2 DAYS */
   { t0: gapCut("l101", "l102"), kind: "INS", subj: ["cupboard", "clock"], scene: "pick", label: "INSERT: a potted plant inside a cupboard, the doors shutting: A POTTED PLANT, IN THE DARK; the 2 DAYS clock going round twice (the Moon and the Sun taking turns)", render: (t) => shotCupboard(t) + HUD(t) },
+  /* v2: Heart asks (a sunny leaf making food); Momo guesses (grey); Heart asks about iodine; Pip answers (dark blue: food is stored) */
+  { t0: gapCut("l102", "l102b"), kind: "INS", subj: ["sunny-leaf"], scene: "pick", label: "INSERT: a leaf in the sunshine making food, its grains glowing: ALL USED STRAIGHT AWAY?", render: (t) => shotSunLeaf(t) + askChip(t, LA("l102b") + 1.0, 960, 1000, "ALL USED STRAIGHT AWAY?") + HUD(t) },
+  CU("l102b", "l102c", "momo", "all-gone-guess", "a leaf full of starch grains", { scene: "pick", g0: "#5A1E36", g1: "#7A2E4E", seed: 601, pic: leafPic({ n: 1, glow: .3 }, "#CFEAFF"), pre: "thinking", post: "cheer", over: chipOver(LA("l102c") + 1.4, "ALL GONE BY BEDTIME?", 42, "#fff", GREY) }),
+  { t0: gapCut("l102c", "l102d"), kind: "INS", subj: ["iodine-sunny"], scene: "pick", label: "INSERT: a leaf from a sunny day made pale, the iodine dropper above it: WHAT WOULD IODINE SHOW?", render: (t) => shotSunTest(t) + askChip(t, LA("l102d") + 1.6, 1500, 1000, "WHAT WOULD IODINE SHOW?") + HUD(t) },
+  CU("l102d", "l102e", "pip", "dark-blue", "the pale leaf turning dark blue", { scene: "pick", side: "R", g0: "#14304A", g1: "#22486A", seed: 603, pic: objPic((t) => blueLeaf(t, 440, clamp((t - LA("l102e") - .6) / .8)), "#EAF2F6", 1), pre: "thinking", post: "surprised", over: chipOver(LA("l102e") + 2.4, "SOME FOOD IS STORED!", 42, P.sun) }),
   /* 8 INSERT: one leaf full of starch grains; the question on screen */
-  { t0: gapCut("l102", "l103"), kind: "INS", subj: ["starch-leaf"], scene: "pick", label: "INSERT: one leaf of the plant, full of starch grains, a few ringed in red (STARCH pops): STORED IN THE LEAF; WHAT HAPPENS TO THE STARCH IN ITS LEAVES?", render: (t) => shotStarch(t) + stageQ(t, QTXT) + HUD(t) },
+  { t0: gapCut("l102e", "l103"), kind: "INS", subj: ["starch-leaf"], scene: "pick", label: "INSERT: one leaf of the plant, full of starch grains, a few ringed in red (STARCH pops): STORED IN THE LEAF; WHAT HAPPENS TO THE STARCH IN ITS LEAVES?", render: (t) => shotStarch(t) + stageQ(t, QTXT) + HUD(t) },
   /* 9 INSERT: the three cards, each lighting as it is read */
   { t0: kwCut("l103", "l104", "kwstarch"), kind: "INS", subj: ["cards"], scene: "pick", label: "INSERT: the three cards (1 STAYS THE SAME: a full leaf, =; 2 DECREASES: a few grains, a down arrow; 3 INCREASES: more grains, an up arrow), each lighting as it is read",
     render: (t) => plainBackdrop({ c0: "#FFF4E6", c1: "#F2D3B0" }) + [1, 2, 3].map((n) => { const ti = [MK("c1") - .1, MK("c2") - .1, MK("c3") - .1][n - 1], x = [480, 960, 1440][n - 1]; return t < ti ? OP(.4, TF(x, 560, .86, x2fixCard(t, n))) : OP(Math.min(1, .4 + .6 * clamp((t - ti) / .15)), TF(x, 560 - 18 * pulse(t, ti, .02, .25), .86, x2fixCard(t, n, { glow: .8 * pulse(t, ti, .02, .5) }))); }).join("")

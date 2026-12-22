@@ -51,7 +51,7 @@ window.CUES = (() => { const ev = [], E = (t, k, v) => { if (isFinite(t)) ev.pus
   E(B("n105") + .1, "sadtrombone", 2); E(A("n106") - .3, "paper"); E(mk("coin1") - .05, "coin", 0);
   // ---- the answer: the card 2 stamp; the grains going (bloops; NO NEW FOOD, USED UP: tagpops); the iodine drop (plip; STAYS BROWN, LITTLE OR NO STARCH); back in the light (sparkle); the coin; Momo (softpop)
   E(mk("a2") + .2, "stamp"); E(mk("anofood") - .1, "tagpop", 1); [0, 1, 2].forEach((i) => E(mk("auses") + .5 * i, "bloop")); E(mk("astarch") - .1, "tagpop", 2);
-  E(mk("aiodine") - .1, "tagpop", 1); E(mk("aiodine") + .8, "plip"); E(mk("abrown") - .1, "tagpop", 2); E(mk("abrown") + .6, "tagpop", 3);
+  E(mk("aiodine") - .1, "tagpop", 1); E(A("a103c") + 1.2, "plip");   /* v2: the drop falls on "Watch the drop." (s3.js DROPT) */ E(mk("abrown") - .1, "tagpop", 2); E(mk("abrown") + .6, "tagpop", 3);
   E(mk("aback") - .1, "tagpop", 1); E(mk("astore") - .2, "sparkle"); E(mk("astore") - .1, "tagpop", 2);
   E(mk("coin") - .05, "coin", 1); E(B("a106") + .1, "softpop", 2);
   // ---- the payoff: the blanket folded (cloth); SHINE! (a sparkle as the plant turns to the sun); a cheer hit after Momo's line
