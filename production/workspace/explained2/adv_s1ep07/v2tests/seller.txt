@@ -1,0 +1,3 @@
+(() => { const t = WA("c16", "batteries") + 1.4, X = 1230, Y = 1070, h = 780, bx = 960;
+ return gate(t, cam6(900, 640, 1.5), { blur: 3 }) + g3(t, 450, 1060, 620, { faces: [[0, "curious"]] })
+  + cast2(t, "fog", X, Y, h, { pose: "standF", hN: B2W(X, Y, h, [bx + 70, 612]), hF: B2W(X, Y, h, [1420, 640]), heldN: `<g transform="translate(${n2(-70 / B2K(h))} ${n2(-18 / B2K(h))}) scale(${n2(.5 / B2K(h))})">${bagBattP()}</g>` }) + table7(660, 560, 1560) + warm(t); })()

@@ -66,3 +66,68 @@ window.EP_RULES = () => [
   { id: "r2", txt: R2TXT, q: RQ("b03"), beat: LA("b04") + .2, right: "ONLY IRON AND STEEL (MAGNETIC)" },
   { id: "r3", txt: R3TXT, q: RQ("e03"), beat: LA("e04") + .2, right: "ONLY A MAGNET REPELS A MAGNET" },
 ];
+
+/* ================= the v2 people (23 Dec 2026): about four heads tall =================
+   One function draws every human, in units of the head's diameter H (B2H px at scale 1): a big round head straight on the body (no neck),
+   the body ONE soft bean (no shoulders, chest or hips to come apart), each arm ONE tapered sleeve that grows out of the bean's top and ends
+   in a mitten, each leg ONE thin trouser shape from under the bean, a big rounded shoe. Identities (skin, face, hair, lamp, clothes) are the
+   approved ones (PPL, head6 / headSide). Side view faces +x (flip for the other way); the origin is the ground under the figure.
+   Layers: side view = far arm, far leg, near leg, bean, near arm, head (seated side-on: the near leg OVER the bean); front view = legs, bean,
+   arms, head (seated facing us: the legs OVER the bean). Exactly two arms and two legs are drawn, always. */
+const B2H = 110;
+function b2cap(P, w0, w1) { const n = P.length, L = [], R = []; for (let i = 0; i < n; i++) { const a = P[Math.max(0, i - 1)], b = P[Math.min(n - 1, i + 1)], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / d, ny = (b[0] - a[0]) / d, w = (w0 + (w1 - w0) * i / (n - 1)) / 2; L.push([P[i][0] + nx * w, P[i][1] + ny * w]); R.push([P[i][0] - nx * w, P[i][1] - ny * w]); }
+  const f = (q) => `${n2(q[0])} ${n2(q[1])}`; return `M${f(L[0])} ` + L.slice(1).map((q) => "L" + f(q)).join(" ") + ` A${n2(w1 / 2)} ${n2(w1 / 2)} 0 0 0 ${f(R[n - 1])} ` + R.slice(0, n - 1).reverse().map((q) => "L" + f(q)).join(" ") + ` A${n2(w0 / 2)} ${n2(w0 / 2)} 0 0 0 ${f(L[0])} Z`; }
+function b2curve(a, c, b, n = 14) { const P = []; for (let i = 0; i <= n; i++) { const u = i / n, v = 1 - u; P.push([v * v * a[0] + 2 * v * u * c[0] + u * u * b[0], v * v * a[1] + 2 * v * u * c[1] + u * u * b[1]]); } return P; }
+// one soft limb from a to b: bend = how far its middle bows (px, + = to the left of a->b), or a knee point [x, y] the curve leans towards
+function b2limb(a, b, bend, w0, w1, col, ol = 5) { const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, c = Array.isArray(bend) ? [2 * bend[0] - mx, 2 * bend[1] - my] : [mx + (b[1] - a[1]) / d * bend, my - (b[0] - a[0]) / d * bend];
+  return `<path d="${b2cap(b2curve(a, c, b), w0, w1)}" fill="${col}" ${OL(ol)}/>`; }
+// a leg with a knee: thigh and shin as ONE trouser shape (both outlines first, then both fills, so no seam or ring shows at the knee)
+function b2knee(a, k, b, w0, wm, w1, col) { const d1 = b2cap([a, k], w0, wm), d2 = b2cap([k, b], wm, w1); return `<path d="${d1}" fill="${col}" ${OL(5)}/><path d="${d2}" fill="${col}" ${OL(5)}/><path d="${d1}" fill="${col}"/><path d="${d2}" fill="${col}"/>`; }
+const b2shoe = (f, dir, col, front) => front ? `<path d="M${n2(f[0] - 24)} ${n2(f[1])} Q${n2(f[0] - 28)} ${n2(f[1] - 34)} ${n2(f[0])} ${n2(f[1] - 36)} Q${n2(f[0] + 28)} ${n2(f[1] - 34)} ${n2(f[0] + 24)} ${n2(f[1])} Z" fill="${col}" ${OL(5)}/>`
+  : `<path d="M${n2(f[0] - 20 * dir)} ${n2(f[1])} Q${n2(f[0] - 26 * dir)} ${n2(f[1] - 34)} ${n2(f[0] + 2 * dir)} ${n2(f[1] - 36)} Q${n2(f[0] + 46 * dir)} ${n2(f[1] - 34)} ${n2(f[0] + 48 * dir)} ${n2(f[1] - 8)} Q${n2(f[0] + 48 * dir)} ${n2(f[1])} ${n2(f[0] + 40 * dir)} ${n2(f[1])} Z" fill="${col}" ${OL(5)}/>`;
+// the poses, in head-diameters: hip = the bean's lower end, lean in degrees (+ = forward), legs [knee | null, foot] near then far, arms = resting hands near, far
+const B2POSE = {
+  stand: () => ({ hip: [0, -1.52], lean: 2, legs: [[null, [.12, 0]], [null, [-.14, 0]]], arms: [[.08, -1.2], [-.14, -1.24]] }),
+  walk: (ph) => { const s = Math.sin(ph), c = Math.cos(ph), up = (v) => -.16 * Math.max(0, v); return { hip: [0, -1.5 - .03 * Math.abs(c)], lean: 6, legs: [[[.14 + .3 * s, -.74 + up(c)], [.5 * s, up(c)]], [[.14 - .3 * s, -.74 + up(-c)], [-.5 * s, up(-c)]]], arms: [[-.42 * s + .08, -1.26], [.42 * s + .08, -1.26]] }; },
+  sit: () => ({ hip: [0, -.46], lean: -4, legs: [[[.78, -.84], [1.12, 0]], [[.62, -.9], [.9, 0]]], arms: [[.68, -.92], [.52, -.98]], over: 1 }),            // on the ground, side-on, knees up
+  chair: () => ({ hip: [0, -1.0], lean: -2, legs: [[[.8, -.98], [.86, 0]], [[.7, -1.02], [.7, 0]]], arms: [[.58, -1.14], [.44, -1.18]], over: 1 }),       // on a seat .9 H high
+  kneel: () => ({ hip: [0, -.98], lean: 14, legs: [[[.36, -.17], [-.66, -.04]], [[.74, -.8], [.78, 0]]], arms: [[.62, -.95], [.5, -.9]], back: 1 }),     // near knee down, shin back along the ground; far foot planted
+  sitF: () => ({ hip: [0, -.46], lean: 0, legs: [[[-.46, -.8], [-.58, 0]], [[.46, -.8], [.58, 0]]], arms: [[-.5, -.84], [.5, -.84]], front: 1, over: 1 }),
+  standF: () => ({ hip: [0, -1.52], lean: 0, legs: [[null, [-.2, 0]], [null, [.2, 0]]], arms: [[-.44, -1.2], [.44, -1.2]], front: 1 }),
+  carried: () => ({ hip: [0, -1.05], lean: 0, legs: [[[-.3, -.6], [-.24, -.08]], [[.3, -.6], [.24, -.08]]], arms: [[-.95, -2.2], [.95, -2.2]], front: 1, over: 1 }),
+};
+/* person2(t, o): o = an identity (PPL entry: skin, hair, shirt, pants, shoe, glove, lamp, beanie, harness, seller, poncho ...) plus
+   pose (a B2POSE name; default "stand"), ph (walk phase), lean (extra degrees), hN / hF = where the near / far hand goes (px, own coordinates),
+   heldN / heldF = svg laid in that hand (the mitten is drawn over it: that is the grip), slope (the ground's rise per px ahead: the feet follow it), strap (bandage on the near ankle), pack (colour),
+   shut, mood, tilt, cape (a jacket draped round the shoulders: its colour). Returns svg at scale 1 (H = B2H px). */
+function person2(t, o = {}) { SI(o.name || "the climbers"); const H = B2H, P = (B2POSE[o.pose || "stand"] || B2POSE.stand)(o.ph || 0), front = !!P.front, sk = o.grey ? "#B9AFA4" : (o.skin || "#E2B48C"), sh = o.seller ? (o.poncho || "#4F6252") : (o.shirt || "#5B7C99"), pa = o.pants || "#3B4658", shoe = o.shoe || "#3A2C2A", mit = o.glove || sk;
+  const bob = o.still ? 0 : 1.4 * Math.sin(t * 1.7 + (o.ph0 || 0)), lean = (P.lean + (o.lean || 0)) * Math.PI / 180, B0 = [P.hip[0] * H, P.hip[1] * H], bl = 1.02 * H, B1 = [B0[0] + Math.sin(lean) * bl, B0[1] - Math.cos(lean) * bl + bob];
+  const bw0 = (o.seller ? .98 : .9) * H, bw1 = (o.seller ? .84 : .78) * H, belly = front ? 0 : -.05 * H, bean = b2cap(b2curve([B0[0], B0[1] - .28 * H], [(B0[0] + B1[0]) / 2 - Math.cos(lean) * belly, (B0[1] + B1[1]) / 2 - Math.sin(lean) * belly], [B1[0], B1[1] + .3 * H]), bw0, bw1);
+  const hc = [B1[0] + Math.sin(lean) * .3 * H + (front ? 0 : .04 * H), B1[1] - Math.cos(lean) * .3 * H];   // the head's centre: it overlaps the bean's top, no neck
+  // legs: from under the bean to the shoes
+  const sl = o.slope || 0, leg = (i) => { let [kn, ft] = P.legs[i]; if (sl) { ft = [ft[0], ft[1] - sl * ft[0]]; if (kn) kn = [kn[0], kn[1] - sl * kn[0] * .6]; } const sx = front ? (i ? .2 : -.2) : (i ? -.1 : .1), a = [B0[0] + sx * H, B0[1] - .16 * H], f = [ft[0] * H, ft[1] * H - 30], dirF = front ? 0 : (P.back && i === 0 ? -1 : 1);
+    const band = o.strap && i === 0 ? `<g transform="translate(${n2(f[0])} ${n2(f[1] - 4)}) scale(${o.strap > 1 ? 1.3 : 1.05})">${bandageP()}</g>` : "";
+    return (kn ? b2knee(a, [kn[0] * H, kn[1] * H], f, .31 * H, .28 * H, .25 * H, pa) : b2limb(a, f, front ? 0 : 5, .3 * H, .25 * H, pa)) + b2shoe([f[0], f[1] + 30], dirF || 1, shoe, front && !P.over ? 1 : front) + band; };
+  // arms: one sleeve each, out of the bean's top, to a mitten (never longer than 1.2 H; one soft bend)
+  const arm = (i) => { const S = front ? [B1[0] + (i ? .3 : -.3) * H, B1[1] + .3 * H] : [B1[0] + (i ? -.06 : .04) * H, B1[1] + .3 * H]; let T = (i ? o.hF : o.hN) || [P.arms[i][0] * H, P.arms[i][1] * H + bob];
+    const d = Math.hypot(T[0] - S[0], T[1] - S[1]) || 1, m = 1.2 * H; if (d > m) T = [S[0] + (T[0] - S[0]) * m / d, S[1] + (T[1] - S[1]) * m / d];
+    const bend = (o.bend !== undefined ? o.bend : 10) * (T[0] >= S[0] ? 1 : -1) * (d > 1.1 * H ? .3 : 1), held = i ? o.heldF : o.heldN;
+    return { svg: b2limb(S, T, bend, .3 * H, .21 * H, sh) + (held ? `<g transform="translate(${n2(T[0])} ${n2(T[1])})">${held}</g>` : "") + `<circle cx="${n2(T[0])}" cy="${n2(T[1])}" r="${n2(.135 * H)}" fill="${mit}" ${OL(5)}/>`, H: T }; };
+  const A0 = arm(0), A1 = arm(1), L0 = leg(0), L1 = leg(1); if (window._B2) window._B2.push({ name: o.name || "climber", arms: 2, legs: 2, pose: o.pose || "stand", legsOver: P.over ? 1 : 0, front: front ? 1 : 0 });
+  // the body's dress: one bean; the guide's harness and the Seller's long coat (the white lab-coat hem shows under it) are drawn on it
+  const cid = "b2c" + Math.round(1e6 * Math.abs(Math.sin((o.ph0 || 0) + B0[0] * 3.1 + B0[1] * 1.7 + (o.uid || 0)))); let body = `<path d="${bean}" fill="${sh}" ${OL(5.5)}/>`;
+  if (o.harness) body += `<clipPath id="${cid}"><path d="${bean}"/></clipPath><g clip-path="url(#${cid})"><path d="M${n2(B1[0] - .34 * H)} ${n2(B1[1] + .1 * H)} L${n2(B0[0] + .34 * H)} ${n2(B0[1] - .1 * H)} M${n2(B1[0] + .34 * H)} ${n2(B1[1] + .1 * H)} L${n2(B0[0] - .34 * H)} ${n2(B0[1] - .1 * H)}" stroke="#E0812A" stroke-width="10" fill="none"/><path d="M${n2(B0[0] - .5 * H)} ${n2(B0[1] - .22 * H)} H${n2(B0[0] + .5 * H)}" stroke="#E0812A" stroke-width="11"/></g>`;
+  let skirt = ""; if (o.seller) { const y0 = B0[1] - .3 * H, y1 = B0[1] + .62 * H, x = B0[0]; skirt = `<path d="M${n2(x - .4 * H)} ${n2(y1 - 6)} L${n2(x - .46 * H)} ${n2(y1 + .16 * H)} H${n2(x + .46 * H)} L${n2(x + .4 * H)} ${n2(y1 - 6)} Z" fill="#F7F8F4" ${OL(5)}/><path d="M${n2(x - .47 * H)} ${n2(y0)} L${n2(x - .54 * H)} ${n2(y1)} Q${n2(x)} ${n2(y1 + 14)} ${n2(x + .54 * H)} ${n2(y1)} L${n2(x + .47 * H)} ${n2(y0)} Z" fill="${sh}" ${OL(5.5)}/>`; }
+  if (o.cape) { const cb = b2curve([B0[0], B0[1] - .28 * H], [(B0[0] + B1[0]) / 2 - Math.cos(lean) * belly, (B0[1] + B1[1]) / 2 - Math.sin(lean) * belly], [B1[0], B1[1] + .3 * H]).slice(5); body += `<path d="${b2cap(cb, bw0 + .14 * H, bw1 + .16 * H)}" fill="${o.cape}" ${OL(5.5)}/><path d="M${n2(cb[0][0] - .3 * H)} ${n2(cb[0][1] + .08 * H)} Q${n2(cb[0][0])} ${n2(cb[0][1] + .2 * H)} ${n2(cb[0][0] + .3 * H)} ${n2(cb[0][1] + .08 * H)}" stroke="#000" stroke-opacity=".22" stroke-width="7" fill="none" stroke-linecap="round"/>`; }
+  const pack = o.pack && !front ? `<path d="M${n2(B1[0] - .42 * H)} ${n2(B1[1] + .34 * H)} q${n2(-.34 * H)} 4 ${n2(-.32 * H)} ${n2(.42 * H)} q4 ${n2(.3 * H)} ${n2(.3 * H)} ${n2(.24 * H)} Z" fill="${o.pack}" ${OL(5)}/>` : "";
+  const head = `<g transform="translate(${n2(hc[0])} ${n2(hc[1] + (front ? 12 : 0))}) rotate(${n2((front ? 0 : P.lean * .35) + (o.tilt || 0))}) scale(1.04)">${front ? head6(t, o) : headSide(t, o)}</g>`;
+  const sdw = o.noShadow ? "" : `<ellipse cx="${n2(front ? 0 : (P.over ? .45 * H : 0))}" cy="2" rx="${n2((P.over && !front ? 1.0 : .62) * H)}" ry="12" fill="#120E1C" opacity=".26"/>`;
+  let s = sdw; if (front) s += (P.over ? "" : L0 + L1) + skirt + body + (P.over ? L0 + L1 : "") + A0.svg + A1.svg + head;
+  else s += A1.svg + pack + L1 + (P.over ? "" : L0) + skirt + body + (P.over ? L0 : "") + A0.svg + head;
+  return `<g data-b2="${o.pose || "stand"}">${s}</g>`; }
+// B2K(h) = the scale of a person who stands h px tall (crown to sole: 3.55 head-diameters; with hair, hat or lamp a little more); B2W turns a
+// point on the screen into the figure's own coordinates (for hN / hF)
+const B2K = (h) => h / (3.55 * B2H), B2W = (X, Y, h, p, flip) => [(p[0] - X) / B2K(h) * (flip ? -1 : 1), (p[1] - Y) / B2K(h)];
+// cast2(t, who | evacuee number, x, y, h, o): a v2 person h px tall standing (4 heads), on the ground at (x, y); o.flip turns a side view to face -x
+const cast2 = (t, who, x, y, h, o = {}) => { const id = typeof who === "number" ? { name: "the climbers", skin: ["#E2B48C", "#C98F68", "#8F5F45", "#EBC9A6", "#B07A55"][who % 5], shirt: ["#6C7F8F", "#8F6C6C", "#6F8C6A", "#8C7F5A", "#5F6C8F", "#7A6A86", "#9A8F84"][(who * 3 + 1) % 7], pants: ["#3B4658", "#4A4038", "#2F3A33"][who % 3], hair: ["#2A2430", "#3A2A20", "#1F1B26", "#6E6A70"][(who * 5 + 2) % 4], hairS: ["short", "long", "bun", "tail", "short", "bald"][(who * 7 + 1) % 6], ph0: who * 1.7, mood: "worry", lamp: 1, glove: "#3A3F45", uid: who } : PPL[who];
+  const k = B2K(h); return `<g transform="translate(${n2(x)} ${n2(y)}) scale(${n2(o.flip ? -k : k)} ${n2(k)})${o.rot ? ` rotate(${o.rot})` : ""}">${person2(t, { ...id, ...o })}</g>`; };

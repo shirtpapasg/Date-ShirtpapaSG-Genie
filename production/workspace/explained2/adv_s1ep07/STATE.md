@@ -72,3 +72,12 @@ Node commands need `NODE_PATH=$(npm root -g)`.
 - **Seated figures (the rig rule)**: a figure sitting and facing us has a wide pelvis on the ground, both thighs coming forward out of it to raised knees, and the legs drawn OVER the body (`person()` in `e7art.js`, `pose: "sit"`; `hang: 1` for someone carried on a seat). `limbcheck.js` also prints a SEAT CHECK line (every seated figure: pelvis, two thighs, legs over the body); it must report 0.
 - **Re-rendering only some shots**: `render.js` keeps finished chunks (300 frames each) in `$RENDER_OUT/chunks_p1`; stop the run before the join, delete the chunks that cover the changed shots, and `./run_render.sh` renders only the missing ones.
 - **Chapters**: `python3 make_chapters.py [intro seconds]` writes `out/chapters.txt` in full-file times from the timeline.
+
+## The v2 people (23 Dec 2026): about four heads tall, NOT YET IN THE SHOTS
+The teacher: "Use this character body proportion". `person2()` / `cast2()` in e7art2.js draw every human from one build in head-diameters
+(big head straight on a bean body, one tapered sleeve per arm ending in a mitten, thin legs from under the bean, big shoes); identities come
+from PPL and head6 / headSide as before. Poses: stand, standF, walk (ph, slope), sit, chair, sitF, kneel, carried; lying = stand with rot -90.
+`B2K(h)` is the scale of a figure h px tall, `B2W(X, Y, h, p, flip)` turns a screen point into the figure's own coordinates for hN / hF.
+Model sheet: `node figtest.js <out.png> @msheet2.txt`. Four test stagings of real shots: `node figtest.js <out.png> @v2tests/<name>.txt`.
+The shots still call the old rig (pp / pw / evac / person): re-staging waits for the teacher's approval of the sheet, and after it the
+pre-render stills gate applies (House-Rules: contact sheets + scans handed over and passed before any run_render.sh).
