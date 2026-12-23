@@ -6,5 +6,5 @@ COUNTER-EXAMPLE CHECK (every wrong idea answered within 5 s of the wrong stateme
   ok   e03 (glitch,  469.89- 474.58) "It stuck, so the spoon is a magnet! Spoon compass for Ayu!"
          -> counter e04 (basil) at  475.49: gap after the wrong line 0.91 s, start to start 5.60 s
   later c16 (fog,   86.63-  93.96) "A compass? Old news. Up there, the cold kills batteries. Batteries are what you need."
-         -> answered LATER, as the script has it, by z13 (glitch) at  751.11 (657.1 s after); its bubble carries the orange ? from its first frame
+         -> answered LATER, as the script has it, by z13 (glitch) at  750.80 (656.8 s after); its bubble carries the orange ? from its first frame
 SUMMARY: 3 wrong ideas answered at once, 1 answered later by the script, 0 over 5 s: PASS

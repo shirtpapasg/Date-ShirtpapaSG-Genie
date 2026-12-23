@@ -2,12 +2,11 @@
 
 Built line for line from the approved script (vault `Plans/videos/Adventure/s1_ep07_kinabalu_script.md`) on the EP6 2D code
 (`../adv_s1ep06/`, untouched). Rules: vault `Reference/Adventure-Rules.md`. **A preview: not uploaded, scheduled, merged or deployed.**
-137 spoken lines, word for word, in order, same speakers (`check_script.py`: 0 mismatches). Story body 13:26 (806.4 s); 18 s slate first.
+137 spoken lines, word for word, in order, same speakers (`check_script.py`: 0 mismatches). Story body 13:26 (806.1 s); 18 s slate first.
 
-**WAITING (23 Dec): the final render has NOT been run.** The four matched voice recipes are provisional; render only when the coordinator
-confirms: `./run_render.sh`, then `./make_full.sh`, make the 720p preview and copy to the outputs folder.
+The four matched voice recipes were approved by the teacher (23 Dec, "Voices are good").
 
-## The outputs (session scratchpad `adv_ep07/`; not committed; only the chapters file exists so far)
+## The outputs (session scratchpad `adv_ep07/`; not committed)
 `adventure_s1ep07_2d_full.mp4` (slate + body), `adventure_s1ep07_2d_body.mp4`, `adventure_s1ep07_2d_full_preview720.mp4`,
 `adventure_s1ep07_2d_body.srt` (body times; add 18 s for the full file), `adventure_s1ep07_2d_chapters.txt` (full-file times).
 
@@ -16,7 +15,7 @@ confirms: `./run_render.sh`, then `./make_full.sh`, make the 720p preview and co
   wide hat, face never drawn). Every set, prop and animal is code art (`e7sets.js` -> `bg7/`, `e7props.js`). Pip, Momo and Basil are the
   teacher's paintings; GLITCH is the code stand-in. The intro is a slate ("INTRO v5 GOES HERE"): `./make_full.sh intro_v5.mp4`.
 - Guest voices. In `recipes_ep07.py`: Guide Joanis (a woman), Ayu, Mr Lee and the Gadget Seller are matched to the teacher's clips,
-  PROVISIONAL until the teacher OKs them by ear. Siti and the climber are the builder's stand-ins, unheard. Change an entry there and only
+  approved by the teacher (23 Dec). Siti and the climber are the builder's stand-ins, unheard. Change an entry there and only
   that speaker's lines are recorded again. **Nobody has listened to this build at all** (words are machine-aligned).
 
 ## Files
@@ -43,17 +42,16 @@ Node commands need `NODE_PATH=$(npm root -g)`.
   "in shot": GLITCH's hatch close-up and the faceless villain, as scripted); ride 2 opens on its move.
 - face_cover_scan: GLITCH under his own "COST: AYU" readout (about 507-508 s, as scripted); single samples: a card over Basil at 396 s, Basil over Pip and "POP!" at
   437 s, "PHWEEE!" over a climber at 671 s.
-- cutcheck: 7 cuts under the 35 % threshold (about 233, 327, 343, 386, 421 s and two more in qa/cutcheck.txt): same grey rock either side.
+- cutcheck: 7 cuts under the 35 % threshold (body times about 209, 213, 233, 327, 343, 386, 421 s): same grey rock either side.
 - textbox_check PASS.
 
-## Open faults (seen in stills, not fixed)
-- Three engine files copied from EP6 had a model name in a header comment; only that word was removed.
-- Several insert shots use long, straight stand-in arms reaching from a buddy to the thing held (worst: the spoon-and-magnet test at
-  about 9:37, the needle marking at about 5:14); they are joined to the body but look stretched.
-- In the piggyback shot (about 11:09) Ayu's arms and hands around Basil look pasted on.
-- A faint starry sky still shows through the storm in the "behind the peak" wide (about 2:14).
-- Ayu's strapped ankle is a simple white wrap block.
-- Script line x29 "That's him. That's him." (11:51 in the script) still says "him" although the guide is now a woman; built as written.
+## Open faults
+- Some close-up inserts still show only paws and forearms reaching in from the frame edge (tapered and bent now, but long in places,
+  e.g. the red-marker shot at about 5:13).
+- The piggyback shot (about 11:09) is drawn with her arms in front of Basil; her arms cross the sides of his face.
+- Single-sample overlaps in face_cover_scan (about 396, 437, 671 s).
+- Three engine files copied from EP6 had a model name in a header comment; only that word was removed. `lib.js` (this folder's copy) now
+  swaps a speech bubble's sentences without the old one fading over the new one.
 
 ## Not checked
 - Script's "checks before building": the fifty-stroke spoon magnet was NOT tested in real life; Laban Rata being south of the summit

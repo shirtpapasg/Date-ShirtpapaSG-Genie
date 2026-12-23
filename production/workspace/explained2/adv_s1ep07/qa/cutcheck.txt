@@ -2,15 +2,15 @@ low  shot  45 at  196.94  38.8 %  INS -> MED  MEDIUM: COUNTER-EXAMPLE: Momo, ear
 low  shot  47 at  206.70  35.1 %  INS -> INS  INSERT (no line): crack: GLITCH yanks the magnets away too hard; the k
 FAIL shot  48 at  208.51  32.2 %  INS -> CU  CLOSE-UP: GLITCH holding the two halves in his clamps (GLITCH: Removin
 FAIL shot  49 at  213.46  26.9 %  CU -> MED  MEDIUM: Pip, already opening the first-aid kit; NEW IDEA (Pip: NEW IDE
-FAIL shot  53 at  233.36  34.3 %  TWO -> INS  INSERT: the stroke again and again; a count in the corner: 17, 18, 19 
+FAIL shot  53 at  233.36  34.7 %  TWO -> INS  INSERT: the stroke again and again; a count in the corner: 17, 18, 19 
 low  shot  63 at  273.53   0.3 %  MOVE -> WIDE  WIDE: three tiny buddies on the cap; the needle beside them like a fal
-low  shot  75 at  322.38  38.0 %  TWO -> CU  CLOSE-UP: the magnets snap together; flipped, one skids away across th
-FAIL shot  76 at  326.81  30.5 %  CU -> MED  MEDIUM: Pip pockets one magnet; Basil keeps the other (Pip: Unlike pol
-FAIL shot  79 at  342.74  32.4 %  INS -> CU  CLOSE-UP: the guide's arm in the crack to the shoulder; not even close
-FAIL shot  87 at  385.76  33.7 %  INS -> CU  CLOSE-UP: Pip winds just ten loose turns round the nail (Pip: Coil the
-low  shot  90 at  395.84  36.3 %  MED -> CU  CLOSE-UP: Pip rewinds: tight close turns, all the way along the nail (
+low  shot  75 at  322.38  37.8 %  TWO -> CU  CLOSE-UP: the magnets snap together; flipped, one skids away across th
+FAIL shot  76 at  326.81  30.3 %  CU -> MED  MEDIUM: Pip pockets one magnet; Basil keeps the other (Pip: Unlike pol
+FAIL shot  79 at  342.74  31.8 %  INS -> CU  CLOSE-UP: the guide's arm in the crack to the shoulder; not even close
+FAIL shot  87 at  385.76  33.2 %  INS -> CU  CLOSE-UP: Pip winds just ten loose turns round the nail (Pip: Coil the
+low  shot  90 at  395.84  36.4 %  MED -> CU  CLOSE-UP: Pip rewinds: tight close turns, all the way along the nail (
 low  shot  95 at  416.29   3.9 %  MOVE -> WIDE  WIDE: tiny buddies ride the nail down between giant walls of wet grani
 FAIL shot  96 at  421.12  30.1 %  WIDE -> WIDE  WIDE: the bottom of the crack: an aluminium ring pull, a twist of copp
 low  shot 100 at  436.38   1.0 %  WIDE -> INS  POP! back (not a camera move): the buddies pop back to full size on th
-low  shot 101 at  438.26  34.5 %  INS -> INS  INSERT: Pip lifts one wire off the battery (Pip: Now watch. Switch off
+low  shot 101 at  438.26  34.9 %  INS -> INS  INSERT: Pip lifts one wire off the battery (Pip: Now watch. Switch off
 cuts under 35 %: 7

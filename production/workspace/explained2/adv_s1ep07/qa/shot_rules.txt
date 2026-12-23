@@ -1,4 +1,4 @@
-STAGED-SHOT CHECK: 186 shots, 185 cuts, 137 voiced lines, 8434 samples, END 806.37 s
+STAGED-SHOT CHECK: 186 shots, 185 cuts, 137 voiced lines, 8431 samples, END 806.06 s
 
 (i) cuts inside voiced lines
   ok   shot  2 MED  : cut 2.68
@@ -160,32 +160,32 @@ STAGED-SHOT CHECK: 186 shots, 185 cuts, 137 voiced lines, 8434 samples, END 806.
   ok   shot 158 MED  : gap x27 ends 663.97 | cut 666.59 | x28 starts 666.94
   ok   shot 159 WIDE : gap x28 ends 669.67 | cut 669.86 | x29 starts 672.62
   ok   shot 160 CU   : gap x28 ends 669.67 | cut 672.27 | x29 starts 672.62
-  ok   shot 161 WIDE : gap x29 ends 675.68 | cut 676.19 | x30 starts 676.54
-  ok   shot 162 WIDE : gap x30 ends 680.59 | cut 681.65 | z01 starts 687.41
-  ok   shot 163 WIDE : gap x30 ends 680.59 | cut 687.06 | z01 starts 687.41
-  ok   shot 164 WIDE : gap z01 ends 691.66 | cut 691.92 | z02 starts 692.18
-  ok   shot 165 MED  : gap z02 ends 695.54 | cut 696.33 | z03 starts 696.68
-  ok   shot 166 MED  : gap z03 ends 703.51 | cut 703.77 | z04 starts 704.04
-  ok   shot 167 WIDE : gap z04 ends 709.12 | cut 710.22 | z05 starts 712.98
-  ok   shot 168 CU   : gap z04 ends 709.12 | cut 712.63 | z05 starts 712.98
-  ok   shot 169 MED  : gap z05 ends 717.02 | cut 717.30 | z06 starts 717.59
-  ok   shot 170 CU   : gap z06 ends 719.78 | cut 720.04 | z07 starts 720.30
-  ok   shot 171 WIDE : gap z07 ends 724.46 | cut 724.82 | z08 starts 725.17
-  ok   shot 172 CU   : gap z08 ends 726.85 | cut 727.12 | z09 starts 727.39
-  ok   shot 173 MED  : gap z09 ends 732.50 | cut 733.17 | z10 starts 733.52
-  ok   shot 174 WIDE : gap z10 ends 740.70 | cut 741.85 | z11 starts 742.20
-  ok   shot 175 INS  : gap z11 ends 744.24 | cut 744.42 | z12 starts 746.78
-  ok   shot 176 MED  : gap z11 ends 744.24 | cut 746.43 | z12 starts 746.78
-  ok   shot 177 MED  : gap z12 ends 750.47 | cut 750.79 | z13 starts 751.11
-  ok   shot 178 CU   : gap z13 ends 756.82 | cut 757.08 | z14 starts 757.35
-  ok   shot 179 TWO  : gap z14 ends 766.69 | cut 766.84 | z15 starts 767.00
-  ok   shot 180 INS  : gap z15 ends 769.32 | cut 769.92 | z16 starts 772.35
-  ok   shot 181 CU   : gap z15 ends 769.32 | cut 772.00 | z16 starts 772.35
-  ok   shot 182 INS  : gap z16 ends 777.31 | cut 777.57 | z17 starts 777.84
-  ok   shot 183 CU   : gap z17 ends 782.53 | cut 783.20 | z18 starts 785.98
-  ok   shot 184 WIDE : gap z17 ends 782.53 | cut 785.63 | z18 starts 785.98
-  ok   shot 185 WIDE : cut 788.77
-  ok   shot 186 CARD : cut 796.37
+  ok   shot 161 WIDE : gap x29 ends 675.37 | cut 675.88 | x30 starts 676.23
+  ok   shot 162 WIDE : gap x30 ends 680.28 | cut 681.34 | z01 starts 687.10
+  ok   shot 163 WIDE : gap x30 ends 680.28 | cut 686.75 | z01 starts 687.10
+  ok   shot 164 WIDE : gap z01 ends 691.35 | cut 691.61 | z02 starts 691.87
+  ok   shot 165 MED  : gap z02 ends 695.23 | cut 696.02 | z03 starts 696.37
+  ok   shot 166 MED  : gap z03 ends 703.20 | cut 703.46 | z04 starts 703.73
+  ok   shot 167 WIDE : gap z04 ends 708.81 | cut 709.91 | z05 starts 712.67
+  ok   shot 168 CU   : gap z04 ends 708.81 | cut 712.32 | z05 starts 712.67
+  ok   shot 169 MED  : gap z05 ends 716.71 | cut 717.00 | z06 starts 717.28
+  ok   shot 170 CU   : gap z06 ends 719.47 | cut 719.73 | z07 starts 720.00
+  ok   shot 171 WIDE : gap z07 ends 724.15 | cut 724.51 | z08 starts 724.86
+  ok   shot 172 CU   : gap z08 ends 726.54 | cut 726.81 | z09 starts 727.08
+  ok   shot 173 MED  : gap z09 ends 732.19 | cut 732.87 | z10 starts 733.22
+  ok   shot 174 WIDE : gap z10 ends 740.39 | cut 741.54 | z11 starts 741.89
+  ok   shot 175 INS  : gap z11 ends 743.93 | cut 744.12 | z12 starts 746.48
+  ok   shot 176 MED  : gap z11 ends 743.93 | cut 746.13 | z12 starts 746.48
+  ok   shot 177 MED  : gap z12 ends 750.17 | cut 750.48 | z13 starts 750.80
+  ok   shot 178 CU   : gap z13 ends 756.51 | cut 756.78 | z14 starts 757.04
+  ok   shot 179 TWO  : gap z14 ends 766.38 | cut 766.53 | z15 starts 766.69
+  ok   shot 180 INS  : gap z15 ends 769.01 | cut 769.61 | z16 starts 772.04
+  ok   shot 181 CU   : gap z15 ends 769.01 | cut 771.69 | z16 starts 772.04
+  ok   shot 182 INS  : gap z16 ends 777.00 | cut 777.26 | z17 starts 777.53
+  ok   shot 183 CU   : gap z17 ends 782.22 | cut 782.89 | z18 starts 785.67
+  ok   shot 184 WIDE : gap z17 ends 782.22 | cut 785.32 | z18 starts 785.67
+  ok   shot 185 WIDE : cut 788.46
+  ok   shot 186 CARD : cut 796.06
 
 (ii) consecutive framings
   ok    1 INS   red-eyes               ->  2 MED   climber+door+eyes     
@@ -510,13 +510,13 @@ STAGED-SHOT CHECK: 186 shots, 185 cuts, 137 voiced lines, 8434 samples, END 806.
   ok   x26    glitch  100.0 % of 18 samples
   ok   x27    basil   100.0 % of 24 samples
   ok   x28    ayu     100.0 % of 27 samples
-  ok   x29    ayu     100.0 % of 30 samples
+  ok   x29    ayu     100.0 % of 27 samples
   ok   x30    pip     100.0 % of 40 samples
-  ok   z03    guide   100.0 % of 69 samples
+  ok   z03    guide   100.0 % of 68 samples
   ok   z04    ayu     100.0 % of 51 samples
   ok   z05    climber 100.0 % of 41 samples
   ok   z06    basil   100.0 % of 22 samples
-  ok   z07    momo    100.0 % of 41 samples
+  ok   z07    momo    100.0 % of 42 samples
   ok   z08    pip     100.0 % of 17 samples
   ok   z09    pip     100.0 % of 51 samples
   ok   z10    ayu     100.0 % of 71 samples
@@ -525,12 +525,12 @@ STAGED-SHOT CHECK: 186 shots, 185 cuts, 137 voiced lines, 8434 samples, END 806.
   ok   z13    glitch  100.0 % of 57 samples
   ok   z14    glitch  100.0 % of 93 samples
   ok   z15    basil   100.0 % of 24 samples
-  FAIL z16    fog       0.0 % of 50 samples
+  FAIL z16    fog       0.0 % of 49 samples
   FAIL z17    fog       0.0 % of 47 samples
   ok   z18    momo    100.0 % of 21 samples
 
 (v) shot lengths (<= 10 s)
-  longest shot 10.00 s (shot 186, CARD (no line): the end card, with the small print: Climb Kinabalu only with a licensed guide. Turn back when the summit closes. Carry a real compass and a whistle. Make electromagnets with batteries only, never the mains.); mean 4.34 s
+  longest shot 10.00 s (shot 186, CARD (no line): the end card, with the small print: Climb Kinabalu only with a licensed guide. Turn back when the summit closes. Carry a real compass and a whistle. Make electromagnets with batteries only, never the mains.); mean 4.33 s
 
 (vi) camera moves (<= 2 in the episode)
   MOVE shot 62 271.93-273.53: MOVE 1 (camera move 1 of 2): Sparkle Warp: the buddies shrink and drop onto the bottle cap like a raft on a lake (FWOOM!)
@@ -547,7 +547,7 @@ STAGED-SHOT CHECK: 186 shots, 185 cuts, 137 voiced lines, 8434 samples, END 806.
   ok: his eyes are clear in all 1038 samples where he is on screen
 
 (+) art: Basil painted only (basil_*); no code hat; Pip's goggles whole
-  ok: all 1594 Basil sprite draws come from basil_*
+  ok: all 1595 Basil sprite draws come from basil_*
   ok: no code-drawn hat anywhere
   ok: Pip's goggles whole in all 0 samples where he is on screen
 

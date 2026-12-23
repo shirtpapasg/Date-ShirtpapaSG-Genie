@@ -9,6 +9,10 @@ const SI = (name) => { (window._SI = window._SI || {})[name] = 1; };
 // a thick limb: ink under, colour over (two points and a bend)
 const limb = (a, b, w, col, bend = 0) => { const mx = (a[0] + b[0]) / 2 - (b[1] - a[1]) * bend, my = (a[1] + b[1]) / 2 + (b[0] - a[0]) * bend, d = `M${n2(a[0])} ${n2(a[1])} Q${n2(mx)} ${n2(my)} ${n2(b[0])} ${n2(b[1])}`;
   return `<path d="${d}" stroke="${INK4}" stroke-width="${w + 9}" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`; };
+// a crepe bandage wound round an ankle and under the foot (0, 0 = the ankle): overlapping turns, a figure of eight, the loose end pinned
+const bandageP = () => `<path d="M-23 -36 Q0 -42 23 -36 Q27 -14 25 2 Q34 8 34 20 Q4 28 -26 20 Q-28 6 -25 -4 Q-27 -22 -23 -36 Z" fill="#E9DCC0" ${OL(4)}/>`
+  + `<path d="M-23 -28 Q0 -22 24 -31 M-25 -18 Q0 -12 25 -21 M-25 -8 Q0 -2 25 -11 M-24 0 Q4 10 30 20 M24 -2 Q2 10 -25 17 M-10 23 Q4 14 14 4" stroke="#A8946C" stroke-width="3.4" fill="none" stroke-linecap="round"/>`
+  + `<path d="M-23 -33 Q0 -27 23 -35 M-24 -13 Q0 -7 24 -16" stroke="#FBF3DF" stroke-width="3" fill="none"/><path d="M8 -24 h13 M9 -20 h11" stroke="#8A949C" stroke-width="3" stroke-linecap="round"/>`;
 // a stand-in's head, centred on (0, 0) (about 100 wide, 120 tall), with its face box for the checks
 function head6(t, o = {}) { const sk = o.grey ? "#B9AFA4" : (o.skin || "#E2B48C"), hc = o.hair || "#2A2430", ph = o.ph || 0;
   const m = o.who ? mouthOf(o.who, t) : 0, talk = o.who && speaking(o.who, t) && speaking(o.who, t).who === o.who, bl = ((t + ph * 1.3 + 1.1) % 3.7) < .13 || o.shut;
@@ -68,7 +72,8 @@ function person(t, o = {}) { SI(o.name || "the climbers");
   // the pelvis: one block of trousers under the shirt hem that every thigh starts from (QA round 3: the body reads as one body)
   s += `<ellipse cx="${n2(lean * .5)}" cy="${hipY + 8}" rx="${pose === "stand" ? 46 : 54}" ry="26" fill="${pa}" ${OL(5)}/>`;
   // legs
-  if (pose === "stand" && o.walk) { const w = Math.sin(t * 8 * o.walk + ph), fx = 34 * w, l1 = 12 * Math.max(0, Math.cos(t * 8 * o.walk + ph)), l2 = 12 * Math.max(0, -Math.cos(t * 8 * o.walk + ph));   // a simple walk: the feet swing and lift in turn
+  if (o.noLegs) s = "";
+  else if (pose === "stand" && o.walk) { const w = Math.sin(t * 8 * o.walk + ph), fx = 34 * w, l1 = 12 * Math.max(0, Math.cos(t * 8 * o.walk + ph)), l2 = 12 * Math.max(0, -Math.cos(t * 8 * o.walk + ph));   // a simple walk: the feet swing and lift in turn
     s += limb([-22, hipY], [-22 + fx, -12 - l1], 40, pa) + `<path d="M${n2(-50 + fx)} ${n2(-l1)} q0 -22 30 -22 h14 v22 Z" fill="${o.shoe || "#2A2430"}" ${OL(5)}/>` + limb([22, hipY], [22 - fx, -12 - l2], 40, pa) + `<path d="M${n2(6 - fx)} ${n2(-l2)} v-22 h14 q30 0 30 22 Z" fill="${o.shoe || "#2A2430"}" ${OL(5)}/>`; }
   else if (pose === "stand" && o.foot) s += limb([-26, hipY], [-30, -12], 40, pa) + limb([26, hipY], [66, hipY + 104 - o.foot * .4], 40, pa) + limb([66, hipY + 104 - o.foot * .4], [44, -12 - o.foot], 38, pa) + `<path d="M-58 0 q0 -22 30 -22 h14 v22 Z M28 ${-o.foot} v-22 h14 q30 0 30 22 Z" fill="${o.shoe || "#2A2430"}" ${OL(5)}/>`;
   else if (pose === "stand") s += limb([-26, hipY], [-30, -12], 40, pa) + limb([26, hipY], [30, -12], 40, pa) + `<path d="M-58 0 q0 -22 30 -22 h14 v22 Z M14 0 v-22 h14 q30 0 30 22 Z" fill="${o.shoe || "#2A2430"}" ${OL(5)}/>`;
@@ -84,7 +89,7 @@ function person(t, o = {}) { SI(o.name || "the climbers");
       + `<rect x="${-52 + lean * .4}" y="${hipY + 92}" width="34" height="30" rx="4" fill="none" stroke="#B9BDB4" stroke-width="4"/><circle cx="${-14 + lean * .4}" cy="${hipY + 74}" r="6" fill="#DDE0D8" ${OL(3)}/>`
       + `<path d="M${-66 + lean * .5} ${hipY + 4} Q${lean * .5} ${hipY + 70} ${66 + lean * .5} ${hipY + 4} L${60 + lean * .5} ${hipY + 56} Q${lean * .5} ${hipY + 84} ${-60 + lean * .5} ${hipY + 56} Z" fill="${dk}" ${OL(5)}/>`; }
   if (o.strap) { const [ax, ay] = o.foot ? [44, -34 - o.foot] : pose === "stand" ? [30, -34] : pose === "kneel" ? [90, -36] : [118, -34], sw = o.strap > 1 ? 1.35 : 1;
-    s += `<g transform="translate(${ax} ${ay}) scale(${sw} 1)"><rect x="-23" y="-34" width="46" height="50" rx="12" fill="#EDE6D6" ${OL(4)}/><path d="M-23 -24 L23 -12 M-23 -10 L23 2 M-23 4 L18 14" stroke="#B9B2A0" stroke-width="4"/></g>`; }
+    s += `<g transform="translate(${ax} ${ay}) scale(${sw} 1)">` + bandageP() + `</g>`; }
   const sL = [-50 + lean, shY + 22], sR = [50 + lean, shY + 22]; let hL = o.aL || [-66 + lean, hipY + 26], hR = o.aR || [66 + lean, hipY + 26]; const slv = o.sleeve === "long" ? sh : sk, hand = o.glove || sk;
   /* QA round 5 (18 Dec): joined arms. Every arm is two bones from the SHOULDER (upper arm 86, forearm 84): a hand target out of reach is
      clamped to the reach, the elbow bends down and out, and the hand is a hand (palm, thumb, fingers; o.pointR / o.pointL: the index finger out),

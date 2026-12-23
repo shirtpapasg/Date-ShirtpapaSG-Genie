@@ -176,7 +176,7 @@ SEQ1 = [
  *mus("haul", 2.4),
  say("x28", AY, "Ma? Where's my mother?", pre=.3),
  *mus("answer", 2.6),
- say("x29", AY, "That's him. That's him.", pre=.2, post=.7),
+ say("x29", AY, "That's her. That's her.", pre=.2, post=.7),
  say("x30", P, "South now. Everyone on the rope. Follow the spoon.", post=1.4),
  ("scene", "close"), *mus("dawn", 5.6),
  say("z01", H, "Eight climbers went up. Eight came down. Two on stretchers.", pre=.2),
