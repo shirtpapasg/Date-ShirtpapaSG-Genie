@@ -76,7 +76,8 @@ window.EP_RULES = () => [
    everywhere, heads included. Identities (skin, face, hair, lamp, clothes) are the approved ones (PPL, head6 / headSide). Side view faces +x
    (flip for the other way); the origin is the ground under the figure.
    Every part is recorded as it is drawn (kind, geometry, layer) in window._B2: b2scan.js measures the rules from that record. */
-const B2H = 110, B2HEM = 1.7, B2BODY = 1.5, B2HO = .416, B2ARM = 1.06, B2TALL = 4.15, B2MIT = .125, B2AK = 40;   // px per head; hem above the sole, body height, head centre above the body's top, shoulder to mitten centre at most, crown to sole, mitten radius, ankle above the sole (px)
+const B2HEAD = .85;   // the head's diameter in build units. The unit (B2H px) is the OLD head diameter and stays fixed: nothing else is measured from the head
+const B2H = 110, B2HEM = 1.7, B2BODY = 1.5, B2HO = .416 - (1 - B2HEAD) / 2, B2ARM = 1.06, B2TALL = 4.15, B2MIT = .125, B2AK = 40;   // px per head; hem above the sole, body height, head centre above the body's top, shoulder to mitten centre at most, crown to sole, mitten radius, ankle above the sole (px)
 const B2OL = (w = 3.6) => `stroke="${INK4}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;   // ONE thin even line, the heads' too (b2thin)
 const b2thin = (s) => s.replace(/stroke="#2B2147" stroke-width="(?:4|5|6)" stroke-linejoin/g, 'stroke="#2B2147" stroke-width="3.5" stroke-linejoin');
 // the outline of a tapered strip along the points P: { pts: the whole closed outline, open: the same without the cap at P[0] }. The caps are
@@ -163,7 +164,7 @@ function person2(t, o = {}) { SI(o.name || "the climbers"); const H = B2H, X = o
   let cape = ""; if (o.cape) cape = `<path d="${b2cap(b2bow(at(B2BODY - .78, 0), at(B2BODY - .22, 0), -cv * .5), bw0 + .12 * H, bw1 + .12 * H, { e0: .05 * H, e1: .24 * H, pw: .42 })}" fill="${o.cape}" ${B2OL()}/>`;
   const pk = at(B2BODY - .32, -.42), pack = o.pack && !front ? `<path d="M${n2(pk[0])} ${n2(pk[1])} q${n2(-.3 * H)} 4 ${n2(-.28 * H)} ${n2(.44 * H)} q4 ${n2(.32 * H)} ${n2(.28 * H)} ${n2(.26 * H)} Z" fill="${o.pack}" ${B2OL()}/>` : "";
   const lieTail = o.lying && o.hairS === "tail" && !front, ho = lieTail ? { ...o, hairS: "short" } : o;   // lying on the back: the ponytail lies along the bed, it does not hang through it
-  const head = b2thin(`<g transform="translate(${n2(hc[0])} ${n2(hc[1] + (front ? 12 : 0))}) rotate(${n2((front ? 0 : (P.lean + (o.lean || 0)) * .12) + (o.tilt || 0))}) scale(1.04)">${lieTail ? `<path d="M-38 -34 Q-52 -74 -40 -112 Q-22 -84 -22 -44 Z" fill="${o.hair || "#2A2430"}" ${OL(5)}/>` : ""}${front ? head6(t, ho) : headSide(t, ho)}</g>`);
+  const head = b2thin(`<g transform="translate(${n2(hc[0])} ${n2(hc[1] + (front ? 12 * B2HEAD : 0))}) rotate(${n2((front ? 0 : (P.lean + (o.lean || 0)) * .12) + (o.tilt || 0))}) scale(${n2(1.04 * B2HEAD)})">${lieTail ? `<path d="M-38 -34 Q-52 -74 -40 -112 Q-22 -84 -22 -44 Z" fill="${o.hair || "#2A2430"}" ${OL(5)}/>` : ""}${front ? head6(t, ho) : headSide(t, ho)}</g>`);
   const pelY = Math.max(...pelP.map((q) => q[1]));
   // the layers, back to front
   const pArm = (A) => { put("arm", A.sleeve, A.g); put("mitten", A.hand, A.hg); }, pLeg = (Lg) => { if (Lg) { put("leg", Lg.svg, Lg.g); put("shoe", "", { i: Lg.g.i, sole: Lg.g.sole }); } }, pJoin = (Lg) => { if (Lg && Lg.join && hasHips) put("join", Lg.join, { i: Lg.g.i }); };
@@ -176,7 +177,7 @@ function person2(t, o = {}) { SI(o.name || "the climbers"); const H = B2H, X = o
   const lift = (o.lift || 0) * H, sdw = o.noShadow ? "" : `<ellipse cx="${n2(front ? 0 : (P.over ? .55 * H : 0))}" cy="${P.sole ? 8 : 2}" rx="${n2((P.sole ? .95 : P.over && !front ? 1.15 : .62) * H)}" ry="${P.sole ? 20 : 12}" fill="#120E1C" opacity=".26"/>`;
   if (window._B2) window._B2.push({ name: o.name || "climber", uid: o.uid, pose, H, joints: o.joints ? 1 : 0, front: front ? 1 : 0, seated: P.over ? 1 : 0, groundSeat: P.over && P.gnd ? 1 : 0, lift, slope: sl, armAsk: aLen, armOver: aOver, cap: B2ARM, on: o.on || (P.gnd && !o.lying ? "ground" : ""), parts: D.map((q, z) => { const { svg, ...g } = q; return { ...g, z }; }), hands: [A0.hg.tip, A1.hg.tip] });
   return `<g data-b2="${pose}">${sdw}<g${lift ? ` transform="translate(0 ${n2(-lift)})"` : ""}>${D.map((q) => q.svg).join("")}</g></g>`; }
-// B2K(h) = the scale of a person who stands h px tall, crown to sole (B2TALL head-diameters); B2W turns a point on the screen into the
+// B2K(h) = the scale of a person whose build is B2TALL units for h px (unchanged when the head shrank: the crown is now at 4.0 units, so a figure stands h * 4 / 4.15 px tall); B2W turns a point on the screen into the
 // figure's own coordinates (for hN / hF / aimN / aimF)
 const B2K = (h) => h / (B2TALL * B2H), B2W = (X, Y, h, p, flip) => [(p[0] - X) / B2K(h) * (flip ? -1 : 1), (p[1] - Y) / B2K(h)];
 // cast2(t, who | evacuee number, x, y, h, o): a v2 person h px tall standing, on the ground at (x, y); o.flip turns a side view to face -x

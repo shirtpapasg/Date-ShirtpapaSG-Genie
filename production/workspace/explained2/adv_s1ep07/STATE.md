@@ -83,6 +83,8 @@ outline between: standing, the hem covers it; seated, kneeling and carried it sh
 mark; hem to sole 1.7; shoes 0.57 x 0.45. One sleeve per arm in the jacket's own flat colour, outline open at the shoulder (no ring), the
 elbow bends when the hand is near (the arm keeps its length), small mitten with a thumb (`handN / handF: "point" | "pinch"`, `aimN / aimF`).
 ONE thin line everywhere (B2OL 3.6; b2thin() thins the heads' ink to match). Do NOT go back to a bean, a belly, or a default hunch.
+HEAD: the teacher asked for the head 15% smaller ("then it will look just nice"): B2HEAD = .85. The build unit (B2H px, "heads" in older
+notes and in the scan) is the OLD head diameter and stays fixed; no other size moved. Crown to sole is now 4.0 units = 4.7 heads.
 SIDE VIEW APPROVED by the teacher (23 Dec): do not change its proportions or look. Front view was rejected once ("missing shoulder
 joints": the arms were lines inside one slab). Front-on now: the body is the torso between the arms (0.68 to 0.8 wide); each sleeve leaves
 the body's top line, rounds the shoulder as one curve (no disc) and hangs OUTSIDE the torso; the inner sleeve line stops short of the armpit.
