@@ -1,3 +1,2 @@
-TEXT-IN-BOX CHECK: 1720 sample times, 7269 text runs seen, 6753 with a box of their own
-  CROSSES  first at 11:48.5 (1 samples)  "N"  text 16 px in a box of 940 px: over the left edge by up to 4.5 px
-RESULT: 1 text(s) cross their box
+TEXT-IN-BOX CHECK: 1796 sample times, 7624 text runs seen, 7100 with a box of their own
+RESULT: PASS (no text crosses its own box)

@@ -74,11 +74,10 @@ vm.CHARACTERS["medic"] = dict(desc="the Medic: a nurse, calm, quick and firm", m
 vm.CHARACTERS["mei"] = dict(desc="Auntie Mei: an older woman, gentle, tired, dry", mix={"bf_isabella": .55, "af_nicole": .45}, speed=.95, formant=.96, median=172, range=1.0)
 vm.CHARACTERS["officer"] = dict(desc="the estate's environment Officer: steady, plain, in no hurry", mix={"am_onyx": .5, "am_adam": .5}, speed=1.0, formant=.96, median=104, range=.85)
 vm.CHARACTERS["fog"] = dict(desc="the Fog Man (Dr Shortcut undercover): a smooth salesman behind a mask", mix={"am_puck": .5, "bm_fable": .5}, speed=1.06, formant=1.0, median=126, range=1.3)
-# S1 EP7 guests (stand-in recipes; nobody has listened to them yet). The Gadget Seller is EP6's "fog" recipe: the same villain.
-vm.CHARACTERS["guide"] = dict(desc="Guide Joanis: a Sabahan mountain guide in his forties, steady, low", mix={"am_michael": .5, "bm_daniel": .5}, speed=1.02, formant=.94, median=108, range=1.05)
-vm.CHARACTERS["ayu"] = dict(desc="Ayu, 17, a trainee guide: young, calm, clear", mix={"af_nova": .6, "af_bella": .4}, speed=1.02, formant=1.03, median=215, range=1.05)
+# S1 EP7 guests (Siti, climber: stand-ins nobody has heard; the other four are provisional matches to the teacher's clips). Guide Joanis, Ayu, Mr Lee and the Gadget Seller: recipes_ep07.py (swap there).
+from recipes_ep07 import SWAP
+for _w, _c in SWAP.items(): vm.CHARACTERS[_w] = dict(_c)
 vm.CHARACTERS["siti"] = dict(desc="Siti, a climber with hypothermia: weak, slow, breathy", mix={"af_nicole": .6, "bf_isabella": .4}, speed=.86, formant=1.0, median=196, range=.8)
-vm.CHARACTERS["lee"] = dict(desc="Mr Lee, a climber in his fifties: tired, firm", mix={"bm_george": .5, "am_eric": .5}, speed=.96, formant=.97, median=118, range=.95)
 vm.CHARACTERS["climber"] = dict(desc="a nervous climber: a young man, hushed", mix={"am_liam": .55, "am_echo": .45}, speed=1.02, formant=1.02, median=142, range=1.2)
 def glitch_fx(x, sr, step=1.0, comb=.28, ring=.10):
     x = np.asarray(x, np.float64); snd = parselmouth.Sound(x, sr); mm = call(snd, "To Manipulation", 0.01, 70, 400); pt = call(mm, "Extract pitch tier")
@@ -142,7 +141,7 @@ def heart(text, excited=False, gap=.5, spd=.90, terms=(), soft=False):
     return np.clip(x * (10 ** ((-21.7 + gain) / 20) / np.sqrt(np.mean(sp ** 2))), -0.98, 0.98), SR
 
 def buddy(who, text, gap=.16):   # gap: silence between sentences (a Mark Sentence card with two sentences: script opts "gap")
-    c = dict(vm.CHARACTERS[who]); c["speed"] = c["speed"] * .88   # EP6/EP8: about 12% slower than default (teacher, 20 Nov)
+    c = dict(vm.CHARACTERS[who]); c["speed"] = c["speed"] * c.pop("slow", .88)   # EP6/EP8: about 12% slower than default (teacher, 20 Nov)
     x, sr = vm.speak(K(), pron(text), c, gap=gap + .06, para_gap=0)
     idx = np.where(np.abs(x) > .01)[0]; x = x[max(0, idx[0] - 240): idx[-1] + 2400].astype(np.float64)
     sp = x[np.abs(x) > .003]; return np.clip(x * (10 ** (-18 / 20) / np.sqrt(np.mean(sp ** 2))), -.98, .98), sr
@@ -340,6 +339,7 @@ for it in SEQ:
     if it[0] != "say": continue
     _, id, who, text, o = it; f = f"{V}/{id}.wav"; j = f"{V}/{id}.json"
     vo = {k: o[k] for k in ("speed", "gap", "term", "soft", "excited", "pron", "slowof", "trailer", "sting", "far") if k in o}
+    if who in SWAP: vo["recipe"] = json.loads(json.dumps(SWAP[who]))   # a swapped recipe re-voices only that speaker's lines
     if os.path.exists(j) and json.load(open(j)).get("text") == text and json.load(open(j)).get("vo", {}) == vo and os.path.exists(f) and (not o.get("shout") or "know" in json.load(open(j))): continue
     kn = None; LINE_PRON.clear(); LINE_PRON.update(o.get("pron", {}))
     if o.get("slowof"):   # EP27: the slow-motion replay: another line's recording, slowed (stretch x) and pitched down (semitones)

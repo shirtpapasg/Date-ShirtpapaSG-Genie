@@ -21,7 +21,7 @@ function head6(t, o = {}) { const sk = o.grey ? "#B9AFA4" : (o.skin || "#E2B48C"
       + `<rect x="-42" y="-38" width="84" height="34" rx="16" fill="#1F2B33" ${OL(5)}/><rect x="-36" y="-33" width="32" height="24" rx="10" fill="#3D5563"/><rect x="4" y="-33" width="32" height="24" rx="10" fill="#3D5563"/><path d="M-30 -27 l10 -3 M10 -27 l10 -3" stroke="#BFE6FF" stroke-width="4" stroke-linecap="round" opacity=".8"/>`
       + `<path d="M-24 0 H24 L18 30 H-18 Z" fill="#8A949C" ${OL(5)}/><circle cx="-34" cy="16" r="14" fill="#5A636B" ${OL(4)}/><circle cx="34" cy="16" r="14" fill="#5A636B" ${OL(4)}/>` + (talk ? `<path d="M-8 ${14 - m * 2} H8 M-8 ${20 + m * 2} H8" stroke="${INK4}" stroke-width="3"/>` : `<path d="M-8 14 H8 M-8 20 H8" stroke="${INK4}" stroke-width="3"/>`); }
   else { const ey = -18, mood = o.mood || "calm", old = o.old;
-    const hairBack = o.hairS === "long" ? `<path d="M-56 -30 Q-64 40 -44 62 L44 62 Q64 40 56 -30 Z" fill="${hc}" ${OL(5)}/>` : o.hairS === "bun" ? `<circle cx="0" cy="-74" r="24" fill="${hc}" ${OL(5)}/>` : o.hairS === "tail" ? `<path d="M40 -40 Q84 -30 70 30 Q58 10 46 -10 Z" fill="${hc}" ${OL(5)}/>` : "";
+    const hairBack = o.hairS === "long" ? `<path d="M-56 -30 Q-68 26 -52 60 L-30 54 Q-44 34 -40 6 L40 6 Q44 34 30 54 L52 60 Q68 26 56 -30 Z" fill="${hc}" ${OL(5)}/>` : o.hairS === "bun" ? `<circle cx="0" cy="-74" r="24" fill="${hc}" ${OL(5)}/>` : o.hairS === "tail" ? `<path d="M40 -40 Q84 -30 70 30 Q58 10 46 -10 Z" fill="${hc}" ${OL(5)}/>` : "";
     h += hairBack + `<ellipse cx="-50" cy="-8" rx="9" ry="14" fill="${sk}" ${OL(4)}/><ellipse cx="50" cy="-8" rx="9" ry="14" fill="${sk}" ${OL(4)}/><path d="M-50 -14 Q-52 -66 0 -68 Q52 -66 50 -14 Q48 34 0 44 Q-48 34 -50 -14 Z" fill="${sk}" ${OL(6)}/>`;
     if (o.flush) h += `<ellipse cx="-28" cy="6" rx="15" ry="9" fill="#D9534F" opacity=".45"/><ellipse cx="28" cy="6" rx="15" ry="9" fill="#D9534F" opacity=".45"/>`;
     // hair
@@ -37,6 +37,7 @@ function head6(t, o = {}) { const sk = o.grey ? "#B9AFA4" : (o.skin || "#E2B48C"
     if (old) h += `<path d="M-22 12 q-6 8 -2 16 M22 12 q6 8 2 16" stroke="${INK4}" stroke-width="3" fill="none" opacity=".45"/>`;
     // mouth
     const my = 24;
+    if (o.woman && !bl && mood !== "pain") h += `<path d="M-25 ${ey - 5} l-8 -5 M25 ${ey - 5} l8 -5" stroke="${INK4}" stroke-width="3.5" stroke-linecap="round"/>`;
     if (talk && m > 0) h += `<ellipse cx="0" cy="${my}" rx="${n2(9 + Math.min(m, 2) * 1.6)}" ry="${n2(2 + Math.min(m, 2) * 2.4)}" fill="#6B2B30" ${OL(3)}/>` + (o.gums ? `<path d="M-8 ${my - 2} h16" stroke="${BLOOD}" stroke-width="4"/>` : "");
     else if (o.grin) h += `<path d="M-16 ${my - 4} Q0 ${my + 12} 16 ${my - 4} Z" fill="#fff" ${OL(4)}/>` + (o.gums ? `<path d="M-13 ${my - 3} H13" stroke="${BLOOD}" stroke-width="5"/>` : "");
     else if (o.smile) h += `<path d="M-15 ${my - 2} Q0 ${my + 9} 15 ${my - 2}" stroke="${INK4}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
@@ -121,7 +122,7 @@ function person(t, o = {}) { SI(o.name || "the climbers");
   return `<g transform="scale(${o.flip ? -1 : 1} 1)">${s}</g>`; }
 // the cast (each a plain code stand-in)
 const PPL = {
-  guide: { name: "Guide Joanis", who: "guide", skin: "#B98058", hair: "#1F1B26", shirt: "#B5452E", pants: "#2E3440", sleeve: "long", glove: "#3A3F45", beanie: "#27406B", lamp: 1, mood: "stern", harness: 1, shoe: "#4A3628", armK: .9 },
+  guide: { name: "Guide Joanis", who: "guide", skin: "#B98058", hair: "#1F1B26", hairS: "long", woman: 1, shirt: "#B5452E", pants: "#2E3440", sleeve: "long", glove: "#3A3F45", beanie: "#27406B", lamp: 1, mood: "stern", harness: 1, shoe: "#4A3628", armK: .9 },
   ayu: { name: "Ayu", who: "ayu", skin: "#C98F68", hair: "#1F1B26", hairS: "tail", shirt: "#D8527A", pants: "#34394A", sleeve: "long", lamp: 1, armK: .85, shoe: "#4A3628" },
   siti: { name: "Siti", who: "siti", skin: "#D9A679", hair: "#2A2430", hairS: "long", shirt: "#7A6AB8", pants: "#3B4658", sleeve: "long", glove: "#59616B", beanie: "#5B4A8C", mood: "ill", armK: .82 },
   lee: { name: "Mr Lee", who: "lee", skin: "#E6BE98", hair: "#4A464E", hairS: "short", shirt: "#3F6E9E", pants: "#2F3A33", sleeve: "long", glove: "#3A3F45", lamp: 1, mood: "worry", armK: .85 },

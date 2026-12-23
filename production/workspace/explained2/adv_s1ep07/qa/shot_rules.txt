@@ -1,191 +1,191 @@
-STAGED-SHOT CHECK: 186 shots, 185 cuts, 137 voiced lines, 8040 samples, END 767.02 s
+STAGED-SHOT CHECK: 186 shots, 185 cuts, 137 voiced lines, 8434 samples, END 806.37 s
 
 (i) cuts inside voiced lines
   ok   shot  2 MED  : cut 2.68
   ok   shot  3 TWO  : gap c01 ends 5.64 | cut 6.00 | c02 starts 6.35
-  ok   shot  4 INS  : gap c02 ends 10.58 | cut 10.84 | c03 starts 11.11
-  ok   shot  5 TWO  : gap c03 ends 15.69 | cut 15.95 | c04 starts 16.22
-  ok   shot  6 CU   : gap c04 ends 18.96 | cut 19.15 | c05 starts 21.31
-  ok   shot  7 MED  : gap c04 ends 18.96 | cut 20.96 | c05 starts 21.31
-  ok   shot  8 WIDE : gap c05 ends 25.67 | cut 25.93 | c06 starts 26.19
-  ok   shot  9 WIDE : gap c06 ends 31.27 | cut 31.46 | c07 starts 36.68
-  ok   shot 10 INS  : gap c06 ends 31.27 | cut 34.46 | c07 starts 36.68
-  ok   shot 11 WIDE : gap c06 ends 31.27 | cut 36.33 | c07 starts 36.68
-  ok   shot 12 WIDE : gap c07 ends 38.85 | cut 39.38 | c08 starts 39.73
-  ok   shot 13 MED  : gap c08 ends 43.62 | cut 43.94 | c09 starts 44.26
-  ok   shot 14 WIDE : gap c09 ends 48.07 | cut 48.26 | c10 starts 54.02
-  ok   shot 15 INS  : gap c09 ends 48.07 | cut 51.86 | c10 starts 54.02
-  ok   shot 16 CU   : gap c09 ends 48.07 | cut 53.67 | c10 starts 54.02
-  ok   shot 17 CU   : gap c10 ends 57.48 | cut 57.75 | c11 starts 58.01
-  ok   shot 18 TWO  : gap c11 ends 61.01 | cut 61.33 | c12 starts 61.65
-  ok   shot 19 MED  : gap c12 ends 64.57 | cut 64.84 | c13 starts 65.10
-  ok   shot 20 INS  : gap c13 ends 69.06 | cut 69.57 | c14 starts 69.92
-  ok   shot 21 CU   : gap c14 ends 74.88 | cut 75.20 | c15 starts 75.52
-  ok   shot 22 WIDE : gap c15 ends 76.27 | cut 76.72 | c16 starts 78.75
-  ok   shot 23 TWO  : gap c15 ends 76.27 | cut 78.40 | c16 starts 78.75
-  ok   shot 24 MED  : gap c16 ends 85.42 | cut 85.98 | c17 starts 86.33
-  ok   shot 25 INS  : gap c17 ends 93.14 | cut 93.50 | c18 starts 93.85
-  ok   shot 26 WIDE : gap c18 ends 99.21 | cut 100.16 | c19 starts 100.51
-  ok   shot 27 CU   : gap c19 ends 106.84 | cut 107.03 | c20 starts 111.39
-  ok   shot 28 INS  : gap c19 ends 106.84 | cut 109.22 | c20 starts 111.39
-  ok   shot 29 MED  : gap c19 ends 106.84 | cut 111.04 | c20 starts 111.39
-  ok   shot 30 INS  : gap c20 ends 115.81 | cut 115.99 | c21 starts 119.15
-  ok   shot 31 WIDE : gap c20 ends 115.81 | cut 118.80 | c21 starts 119.15
-  ok   shot 32 INS  : gap c21 ends 123.70 | cut 123.96 | c22 starts 124.23
-  ok   shot 33 WIDE : gap c22 ends 128.23 | cut 128.55 | c23 starts 128.87
-  ok   shot 34 MED  : gap c23 ends 132.04 | cut 133.23 | c24 starts 133.58
-  ok   shot 35 TWO  : gap c24 ends 137.87 | cut 138.18 | c25 starts 138.50
-  ok   shot 36 MED  : gap c25 ends 141.00 | cut 141.32 | c26 starts 141.64
-  ok   shot 37 CU   : gap c26 ends 145.74 | cut 146.06 | c27 starts 146.38
-  ok   shot 38 INS  : gap c27 ends 147.42 | cut 147.68 | c28 starts 147.94
-  ok   shot 39 CARD : gap c28 ends 153.34 | cut 153.79 | a01 starts 161.84
-  ok   shot 40 CARD : gap c28 ends 153.34 | cut 156.79 | a01 starts 161.84
-  ok   shot 41 WIDE : gap c28 ends 153.34 | cut 161.49 | a01 starts 161.84
-  ok   shot 42 INS  : gap a01 ends 167.12 | cut 167.44 | a02 starts 167.76
-  ok   shot 43 TWO  : gap a02 ends 170.15 | cut 170.41 | a03 starts 170.67
-  ok   shot 44 INS  : gap a03 ends 176.60 | cut 176.79 | a04 starts 178.25
-  ok   shot 45 MED  : gap a03 ends 176.60 | cut 177.90 | a04 starts 178.25
-  ok   shot 46 INS  : gap a04 ends 183.33 | cut 183.59 | a05 starts 183.86
-  ok   shot 47 INS  : gap a05 ends 187.46 | cut 187.65 | a06 starts 189.81
-  ok   shot 48 CU   : gap a05 ends 187.46 | cut 189.46 | a06 starts 189.81
-  ok   shot 49 MED  : gap a06 ends 193.98 | cut 194.42 | a07 starts 194.77
-  ok   shot 50 INS  : gap a07 ends 200.65 | cut 200.91 | a08 starts 201.18
-  ok   shot 51 CU   : gap a08 ends 207.33 | cut 207.59 | a09 starts 207.86
-  ok   shot 52 TWO  : gap a09 ends 212.09 | cut 212.41 | a10 starts 212.73
-  ok   shot 53 INS  : gap a10 ends 213.70 | cut 213.96 | a11 starts 214.22
-  ok   shot 54 INS  : gap a11 ends 218.91 | cut 219.99 | a12 starts 220.34
-  ok   shot 55 INS  : gap a12 ends 222.86 | cut 223.05 | a13 starts 225.47
-  ok   shot 56 CU   : gap a12 ends 222.86 | cut 225.12 | a13 starts 225.47
-  ok   shot 57 TWO  : gap a13 ends 228.34 | cut 228.60 | a14 starts 228.86
-  ok   shot 58 WIDE : gap a14 ends 232.38 | cut 232.83 | s01 starts 235.06
-  ok   shot 59 CU   : gap a14 ends 232.38 | cut 234.71 | s01 starts 235.06
-  ok   shot 60 TWO  : gap s01 ends 240.22 | cut 240.48 | s02 starts 240.75
-  ok   shot 61 INS  : gap s02 ends 245.14 | cut 245.91 | r01 starts 246.26
-  ok   shot 62 MOVE : gap r01 ends 251.20 | cut 252.42 | r02 starts 255.64
-  ok   shot 63 WIDE : gap r01 ends 251.20 | cut 254.02 | r02 starts 255.64
-  ok   shot 64 WIDE : gap r02 ends 258.52 | cut 258.71 | r03 starts 261.27
-  ok   shot 65 MED  : gap r02 ends 258.52 | cut 260.92 | r03 starts 261.27
-  ok   shot 66 WIDE : gap r03 ends 265.97 | cut 266.34 | r04 starts 266.69
-  ok   shot 67 WIDE : gap r04 ends 270.49 | cut 270.76 | r05 starts 271.02
-  ok   shot 68 INS  : gap r05 ends 275.12 | cut 275.71 | r06 starts 276.06
-  ok   shot 69 INS  : gap r06 ends 279.13 | cut 279.51 | r07 starts 281.74
-  ok   shot 70 CU   : gap r06 ends 279.13 | cut 281.39 | r07 starts 281.74
-  ok   shot 71 WIDE : gap r07 ends 285.14 | cut 285.50 | r08 starts 285.85
-  ok   shot 72 INS  : gap r08 ends 290.58 | cut 290.85 | r09 starts 291.11
-  ok   shot 73 WIDE : gap r09 ends 294.37 | cut 295.12 | r10 starts 297.08
-  ok   shot 74 TWO  : gap r09 ends 294.37 | cut 296.73 | r10 starts 297.08
-  ok   shot 75 CU   : gap r10 ends 301.70 | cut 301.96 | r11 starts 302.22
-  ok   shot 76 MED  : gap r11 ends 305.66 | cut 306.40 | r12 starts 306.75
-  ok   shot 77 WIDE : gap r12 ends 312.59 | cut 313.21 | b01 starts 313.56
-  ok   shot 78 INS  : gap b01 ends 318.43 | cut 318.61 | b02 starts 320.97
-  ok   shot 79 CU   : gap b01 ends 318.43 | cut 320.62 | b02 starts 320.97
-  ok   shot 80 TWO  : gap b02 ends 327.08 | cut 327.35 | b03 starts 327.61
-  ok   shot 81 INS  : gap b03 ends 332.03 | cut 332.22 | b04 starts 333.98
-  ok   shot 82 MED  : gap b03 ends 332.03 | cut 333.63 | b04 starts 333.98
-  ok   shot 83 INS  : gap b04 ends 339.59 | cut 339.86 | b05 starts 340.12
-  ok   shot 84 MED  : gap b05 ends 345.34 | cut 345.66 | b06 starts 345.98
-  ok   shot 85 MED  : gap b06 ends 350.06 | cut 350.86 | b07 starts 351.21
-  ok   shot 86 INS  : gap b07 ends 356.30 | cut 356.58 | b08 starts 356.87
-  ok   shot 87 CU   : gap b08 ends 361.64 | cut 361.90 | b09 starts 362.17
-  ok   shot 88 INS  : gap b09 ends 365.77 | cut 366.21 | b10 starts 368.57
-  ok   shot 89 MED  : gap b09 ends 365.77 | cut 368.22 | b10 starts 368.57
-  ok   shot 90 CU   : gap b10 ends 371.73 | cut 371.99 | b11 starts 372.25
-  ok   shot 91 INS  : gap b11 ends 377.01 | cut 377.59 | b12 starts 377.94
-  ok   shot 92 INS  : gap b12 ends 381.51 | cut 382.10 | b13 starts 382.45
-  ok   shot 93 CU   : gap b13 ends 383.53 | cut 384.87 | b14 starts 385.22
-  ok   shot 94 MOVE : gap b14 ends 388.90 | cut 389.51 | d01 starts 392.67
-  ok   shot 95 WIDE : gap b14 ends 388.90 | cut 391.11 | d01 starts 392.67
-  ok   shot 96 WIDE : gap d01 ends 395.68 | cut 395.94 | d02 starts 396.21
-  ok   shot 97 INS  : gap d02 ends 400.80 | cut 400.99 | d03 starts 403.61
-  ok   shot 98 CU   : gap d02 ends 400.80 | cut 403.26 | d03 starts 403.61
-  ok   shot 99 WIDE : gap d03 ends 408.03 | cut 408.31 | d04 starts 408.59
-  ok   shot 100 INS  : gap d04 ends 410.31 | cut 411.21 | d05 starts 413.44
-  ok   shot 101 INS  : gap d04 ends 410.31 | cut 413.09 | d05 starts 413.44
-  ok   shot 102 INS  : gap d05 ends 415.66 | cut 415.84 | d06 starts 417.60
-  ok   shot 103 INS  : gap d05 ends 415.66 | cut 417.25 | d06 starts 417.60
-  ok   shot 104 INS  : gap d06 ends 422.39 | cut 422.58 | e01 starts 426.03
-  ok   shot 105 WIDE : gap d06 ends 422.39 | cut 425.68 | e01 starts 426.03
-  ok   shot 106 TWO  : gap e01 ends 431.51 | cut 431.77 | e02 starts 432.03
-  ok   shot 107 INS  : gap e02 ends 438.14 | cut 438.33 | e03 starts 440.69
-  ok   shot 108 MED  : gap e02 ends 438.14 | cut 440.34 | e03 starts 440.69
-  ok   shot 109 MED  : gap e03 ends 445.38 | cut 445.94 | e04 starts 446.29
-  ok   shot 110 INS  : gap e04 ends 450.88 | cut 451.14 | e05 starts 451.40
-  ok   shot 111 CU   : gap e05 ends 456.33 | cut 456.60 | e06 starts 456.86
-  ok   shot 112 MED  : gap e06 ends 461.36 | cut 461.80 | e07 starts 462.15
-  ok   shot 113 WIDE : gap e07 ends 466.15 | cut 466.52 | e08 starts 466.87
-  ok   shot 114 CU   : gap e08 ends 469.89 | cut 470.23 | e09 starts 470.58
-  ok   shot 115 WIDE : gap e09 ends 471.81 | cut 472.00 | e10 starts 475.30
-  ok   shot 116 CU   : gap e09 ends 471.81 | cut 474.95 | e10 starts 475.30
-  ok   shot 117 TWO  : gap e10 ends 477.84 | cut 478.51 | e11 starts 478.86
-  ok   shot 118 WIDE : gap e11 ends 481.05 | cut 481.24 | f01 starts 483.40
-  ok   shot 119 TWO  : gap e11 ends 481.05 | cut 483.05 | f01 starts 483.40
-  ok   shot 120 WIDE : gap f01 ends 487.42 | cut 487.68 | f02 starts 487.94
-  ok   shot 121 WIDE : gap f02 ends 492.94 | cut 493.62 | x01 starts 496.95
-  ok   shot 122 MED  : gap f02 ends 492.94 | cut 496.60 | x01 starts 496.95
-  ok   shot 123 WIDE : gap x01 ends 501.80 | cut 501.99 | x02 starts 504.75
-  ok   shot 124 CU   : gap x01 ends 501.80 | cut 504.40 | x02 starts 504.75
-  ok   shot 125 INS  : gap x02 ends 507.54 | cut 507.73 | x03 starts 510.43
-  ok   shot 126 MED  : gap x02 ends 507.54 | cut 510.08 | x03 starts 510.43
-  ok   shot 127 MED  : gap x03 ends 512.36 | cut 512.68 | x04 starts 513.00
-  ok   shot 128 CU   : gap x04 ends 516.61 | cut 517.36 | x05 starts 521.39
-  ok   shot 129 TWO  : gap x04 ends 516.61 | cut 521.04 | x05 starts 521.39
-  ok   shot 130 MED  : gap x05 ends 526.45 | cut 526.71 | x06 starts 526.97
-  ok   shot 131 WIDE : gap x06 ends 531.71 | cut 532.41 | x07 starts 532.76
-  ok   shot 132 CU   : gap x07 ends 534.72 | cut 534.99 | x08 starts 535.25
-  ok   shot 133 INS  : gap x08 ends 538.03 | cut 538.48 | x09 starts 540.71
-  ok   shot 134 CU   : gap x08 ends 538.03 | cut 540.36 | x09 starts 540.71
-  ok   shot 135 INS  : gap x09 ends 543.99 | cut 544.18 | x10 starts 546.34
-  ok   shot 136 INS  : gap x09 ends 543.99 | cut 545.99 | x10 starts 546.34
-  ok   shot 137 CU   : gap x10 ends 551.66 | cut 551.92 | x11 starts 552.18
-  ok   shot 138 INS  : gap x11 ends 555.40 | cut 556.30 | x12 starts 559.06
-  ok   shot 139 MED  : gap x11 ends 555.40 | cut 558.71 | x12 starts 559.06
-  ok   shot 140 MED  : gap x12 ends 560.57 | cut 560.84 | x13 starts 561.10
-  ok   shot 141 INS  : gap x13 ends 566.71 | cut 566.97 | x14 starts 567.24
-  ok   shot 142 CU   : gap x14 ends 570.61 | cut 572.87 | x15 starts 573.22
-  ok   shot 143 INS  : gap x15 ends 576.70 | cut 576.96 | x16 starts 577.23
-  ok   shot 144 WIDE : gap x16 ends 580.87 | cut 581.75 | x17 starts 582.11
-  ok   shot 145 INS  : gap x17 ends 587.04 | cut 587.97 | x18 starts 588.32
-  ok   shot 146 CU   : gap x18 ends 591.97 | cut 592.23 | x19 starts 592.49
-  ok   shot 147 INS  : gap x19 ends 596.95 | cut 597.22 | x20 starts 597.48
-  ok   shot 148 INS  : gap x20 ends 599.72 | cut 601.91 | x21 starts 604.07
-  ok   shot 149 WIDE : gap x20 ends 599.72 | cut 603.72 | x21 starts 604.07
-  ok   shot 150 WIDE : gap x21 ends 606.44 | cut 606.76 | x22 starts 607.08
-  ok   shot 151 MED  : gap x22 ends 609.53 | cut 609.85 | x23 starts 610.17
-  ok   shot 152 MED  : gap x23 ends 615.81 | cut 616.10 | x24 starts 616.38
-  ok   shot 153 TWO  : gap x24 ends 619.30 | cut 619.56 | x25 starts 619.83
-  ok   shot 154 CU   : gap x25 ends 623.36 | cut 623.67 | x26 starts 623.99
-  ok   shot 155 WIDE : gap x26 ends 625.74 | cut 626.12 | x27 starts 628.28
-  ok   shot 156 CU   : gap x26 ends 625.74 | cut 627.93 | x27 starts 628.28
-  ok   shot 157 WIDE : gap x27 ends 630.70 | cut 630.89 | x28 starts 633.51
-  ok   shot 158 MED  : gap x27 ends 630.70 | cut 633.16 | x28 starts 633.51
-  ok   shot 159 WIDE : gap x28 ends 635.85 | cut 636.04 | x29 starts 638.80
-  ok   shot 160 CU   : gap x28 ends 635.85 | cut 638.45 | x29 starts 638.80
-  ok   shot 161 WIDE : gap x29 ends 641.12 | cut 641.63 | x30 starts 641.98
-  ok   shot 162 WIDE : gap x30 ends 646.03 | cut 647.08 | z01 starts 652.84
-  ok   shot 163 WIDE : gap x30 ends 646.03 | cut 652.49 | z01 starts 652.84
-  ok   shot 164 WIDE : gap z01 ends 657.09 | cut 657.35 | z02 starts 657.61
-  ok   shot 165 MED  : gap z02 ends 660.97 | cut 661.76 | z03 starts 662.11
-  ok   shot 166 MED  : gap z03 ends 667.37 | cut 667.63 | z04 starts 667.89
-  ok   shot 167 WIDE : gap z04 ends 671.62 | cut 672.53 | z05 starts 675.29
-  ok   shot 168 CU   : gap z04 ends 671.62 | cut 674.94 | z05 starts 675.29
-  ok   shot 169 MED  : gap z05 ends 679.34 | cut 679.63 | z06 starts 679.91
-  ok   shot 170 CU   : gap z06 ends 682.11 | cut 682.37 | z07 starts 682.63
-  ok   shot 171 WIDE : gap z07 ends 686.77 | cut 687.13 | z08 starts 687.49
-  ok   shot 172 CU   : gap z08 ends 689.16 | cut 689.43 | z09 starts 689.70
-  ok   shot 173 MED  : gap z09 ends 694.81 | cut 695.49 | z10 starts 695.84
-  ok   shot 174 WIDE : gap z10 ends 701.69 | cut 702.84 | z11 starts 703.19
-  ok   shot 175 INS  : gap z11 ends 705.23 | cut 705.41 | z12 starts 707.77
-  ok   shot 176 MED  : gap z11 ends 705.23 | cut 707.42 | z12 starts 707.77
-  ok   shot 177 MED  : gap z12 ends 711.46 | cut 711.78 | z13 starts 712.10
-  ok   shot 178 CU   : gap z13 ends 717.80 | cut 718.06 | z14 starts 718.33
-  ok   shot 179 TWO  : gap z14 ends 727.67 | cut 727.82 | z15 starts 727.97
-  ok   shot 180 INS  : gap z15 ends 730.29 | cut 730.90 | z16 starts 733.32
-  ok   shot 181 CU   : gap z15 ends 730.29 | cut 732.97 | z16 starts 733.32
-  ok   shot 182 INS  : gap z16 ends 737.94 | cut 738.31 | z17 starts 738.66
-  ok   shot 183 CU   : gap z17 ends 743.19 | cut 743.86 | z18 starts 746.63
-  ok   shot 184 WIDE : gap z17 ends 743.19 | cut 746.28 | z18 starts 746.63
-  ok   shot 185 WIDE : cut 749.42
-  ok   shot 186 CARD : cut 757.02
+  ok   shot  4 INS  : gap c02 ends 11.60 | cut 11.86 | c03 starts 12.12
+  ok   shot  5 TWO  : gap c03 ends 18.20 | cut 18.47 | c04 starts 18.73
+  ok   shot  6 CU   : gap c04 ends 21.47 | cut 21.66 | c05 starts 23.82
+  ok   shot  7 MED  : gap c04 ends 21.47 | cut 23.47 | c05 starts 23.82
+  ok   shot  8 WIDE : gap c05 ends 28.18 | cut 28.44 | c06 starts 28.70
+  ok   shot  9 WIDE : gap c06 ends 35.36 | cut 35.55 | c07 starts 40.78
+  ok   shot 10 INS  : gap c06 ends 35.36 | cut 38.55 | c07 starts 40.78
+  ok   shot 11 WIDE : gap c06 ends 35.36 | cut 40.43 | c07 starts 40.78
+  ok   shot 12 WIDE : gap c07 ends 42.95 | cut 43.48 | c08 starts 43.83
+  ok   shot 13 MED  : gap c08 ends 47.72 | cut 48.04 | c09 starts 48.36
+  ok   shot 14 WIDE : gap c09 ends 53.09 | cut 53.28 | c10 starts 59.23
+  ok   shot 15 INS  : gap c09 ends 53.09 | cut 56.88 | c10 starts 59.23
+  ok   shot 16 CU   : gap c09 ends 53.09 | cut 58.88 | c10 starts 59.23
+  ok   shot 17 CU   : gap c10 ends 63.15 | cut 63.41 | c11 starts 63.67
+  ok   shot 18 TWO  : gap c11 ends 67.72 | cut 68.04 | c12 starts 68.36
+  ok   shot 19 MED  : gap c12 ends 71.28 | cut 71.54 | c13 starts 71.80
+  ok   shot 20 INS  : gap c13 ends 76.93 | cut 77.44 | c14 starts 77.79
+  ok   shot 21 CU   : gap c14 ends 82.75 | cut 83.07 | c15 starts 83.39
+  ok   shot 22 WIDE : gap c15 ends 84.16 | cut 84.61 | c16 starts 86.63
+  ok   shot 23 TWO  : gap c15 ends 84.16 | cut 86.28 | c16 starts 86.63
+  ok   shot 24 MED  : gap c16 ends 93.96 | cut 94.24 | c17 starts 94.53
+  ok   shot 25 INS  : gap c17 ends 102.36 | cut 102.62 | c18 starts 102.88
+  ok   shot 26 WIDE : gap c18 ends 109.11 | cut 109.73 | c19 starts 110.08
+  ok   shot 27 CU   : gap c19 ends 116.41 | cut 116.60 | c20 starts 120.96
+  ok   shot 28 INS  : gap c19 ends 116.41 | cut 118.80 | c20 starts 120.96
+  ok   shot 29 MED  : gap c19 ends 116.41 | cut 120.61 | c20 starts 120.96
+  ok   shot 30 INS  : gap c20 ends 126.59 | cut 126.77 | c21 starts 129.93
+  ok   shot 31 WIDE : gap c20 ends 126.59 | cut 129.58 | c21 starts 129.93
+  ok   shot 32 INS  : gap c21 ends 136.07 | cut 136.34 | c22 starts 136.60
+  ok   shot 33 WIDE : gap c22 ends 141.97 | cut 142.29 | c23 starts 142.61
+  ok   shot 34 MED  : gap c23 ends 145.78 | cut 146.97 | c24 starts 147.32
+  ok   shot 35 TWO  : gap c24 ends 152.64 | cut 152.96 | c25 starts 153.28
+  ok   shot 36 MED  : gap c25 ends 156.43 | cut 156.75 | c26 starts 157.07
+  ok   shot 37 CU   : gap c26 ends 162.00 | cut 162.32 | c27 starts 162.64
+  ok   shot 38 INS  : gap c27 ends 163.68 | cut 164.02 | c28 starts 164.37
+  ok   shot 39 CARD : gap c28 ends 170.94 | cut 171.38 | a01 starts 179.43
+  ok   shot 40 CARD : gap c28 ends 170.94 | cut 174.38 | a01 starts 179.43
+  ok   shot 41 WIDE : gap c28 ends 170.94 | cut 179.08 | a01 starts 179.43
+  ok   shot 42 INS  : gap a01 ends 186.17 | cut 186.49 | a02 starts 186.81
+  ok   shot 43 TWO  : gap a02 ends 189.18 | cut 189.45 | a03 starts 189.71
+  ok   shot 44 INS  : gap a03 ends 195.64 | cut 195.83 | a04 starts 197.29
+  ok   shot 45 MED  : gap a03 ends 195.64 | cut 196.94 | a04 starts 197.29
+  ok   shot 46 INS  : gap a04 ends 202.38 | cut 202.64 | a05 starts 202.91
+  ok   shot 47 INS  : gap a05 ends 206.51 | cut 206.70 | a06 starts 208.86
+  ok   shot 48 CU   : gap a05 ends 206.51 | cut 208.51 | a06 starts 208.86
+  ok   shot 49 MED  : gap a06 ends 213.03 | cut 213.46 | a07 starts 213.81
+  ok   shot 50 INS  : gap a07 ends 219.70 | cut 219.96 | a08 starts 220.22
+  ok   shot 51 CU   : gap a08 ends 226.37 | cut 226.64 | a09 starts 226.90
+  ok   shot 52 TWO  : gap a09 ends 231.12 | cut 231.44 | a10 starts 231.76
+  ok   shot 53 INS  : gap a10 ends 233.09 | cut 233.36 | a11 starts 233.62
+  ok   shot 54 INS  : gap a11 ends 238.30 | cut 239.38 | a12 starts 239.73
+  ok   shot 55 INS  : gap a12 ends 242.25 | cut 242.44 | a13 starts 244.87
+  ok   shot 56 CU   : gap a12 ends 242.25 | cut 244.52 | a13 starts 244.87
+  ok   shot 57 TWO  : gap a13 ends 247.74 | cut 248.00 | a14 starts 248.26
+  ok   shot 58 WIDE : gap a14 ends 251.79 | cut 252.24 | s01 starts 254.47
+  ok   shot 59 CU   : gap a14 ends 251.79 | cut 254.12 | s01 starts 254.47
+  ok   shot 60 TWO  : gap s01 ends 259.63 | cut 259.89 | s02 starts 260.15
+  ok   shot 61 INS  : gap s02 ends 264.64 | cut 265.42 | r01 starts 265.77
+  ok   shot 62 MOVE : gap r01 ends 270.71 | cut 271.93 | r02 starts 275.15
+  ok   shot 63 WIDE : gap r01 ends 270.71 | cut 273.53 | r02 starts 275.15
+  ok   shot 64 WIDE : gap r02 ends 278.03 | cut 278.22 | r03 starts 280.78
+  ok   shot 65 MED  : gap r02 ends 278.03 | cut 280.43 | r03 starts 280.78
+  ok   shot 66 WIDE : gap r03 ends 285.48 | cut 285.85 | r04 starts 286.20
+  ok   shot 67 WIDE : gap r04 ends 290.00 | cut 290.27 | r05 starts 290.54
+  ok   shot 68 INS  : gap r05 ends 294.62 | cut 295.22 | r06 starts 295.57
+  ok   shot 69 INS  : gap r06 ends 298.64 | cut 299.02 | r07 starts 301.24
+  ok   shot 70 CU   : gap r06 ends 298.64 | cut 300.89 | r07 starts 301.24
+  ok   shot 71 WIDE : gap r07 ends 304.64 | cut 305.01 | r08 starts 305.36
+  ok   shot 72 INS  : gap r08 ends 311.01 | cut 311.27 | r09 starts 311.53
+  ok   shot 73 WIDE : gap r09 ends 314.78 | cut 315.54 | r10 starts 317.50
+  ok   shot 74 TWO  : gap r09 ends 314.78 | cut 317.14 | r10 starts 317.50
+  ok   shot 75 CU   : gap r10 ends 322.12 | cut 322.38 | r11 starts 322.64
+  ok   shot 76 MED  : gap r11 ends 326.07 | cut 326.81 | r12 starts 327.16
+  ok   shot 77 WIDE : gap r12 ends 333.00 | cut 333.74 | b01 starts 334.09
+  ok   shot 78 INS  : gap b01 ends 340.54 | cut 340.73 | b02 starts 343.09
+  ok   shot 79 CU   : gap b01 ends 340.54 | cut 342.74 | b02 starts 343.09
+  ok   shot 80 TWO  : gap b02 ends 350.93 | cut 351.19 | b03 starts 351.46
+  ok   shot 81 INS  : gap b03 ends 355.88 | cut 356.07 | b04 starts 357.83
+  ok   shot 82 MED  : gap b03 ends 355.88 | cut 357.48 | b04 starts 357.83
+  ok   shot 83 INS  : gap b04 ends 363.45 | cut 363.71 | b05 starts 363.97
+  ok   shot 84 MED  : gap b05 ends 369.19 | cut 369.51 | b06 starts 369.83
+  ok   shot 85 MED  : gap b06 ends 373.91 | cut 374.72 | b07 starts 375.07
+  ok   shot 86 INS  : gap b07 ends 380.12 | cut 380.42 | b08 starts 380.73
+  ok   shot 87 CU   : gap b08 ends 385.50 | cut 385.76 | b09 starts 386.02
+  ok   shot 88 INS  : gap b09 ends 389.62 | cut 390.07 | b10 starts 392.43
+  ok   shot 89 MED  : gap b09 ends 389.62 | cut 392.08 | b10 starts 392.43
+  ok   shot 90 CU   : gap b10 ends 395.57 | cut 395.84 | b11 starts 396.10
+  ok   shot 91 INS  : gap b11 ends 400.86 | cut 401.44 | b12 starts 401.80
+  ok   shot 92 INS  : gap b12 ends 406.68 | cut 407.27 | b13 starts 407.62
+  ok   shot 93 CU   : gap b13 ends 408.71 | cut 410.04 | b14 starts 410.39
+  ok   shot 94 MOVE : gap b14 ends 414.07 | cut 414.69 | d01 starts 417.85
+  ok   shot 95 WIDE : gap b14 ends 414.07 | cut 416.29 | d01 starts 417.85
+  ok   shot 96 WIDE : gap d01 ends 420.86 | cut 421.12 | d02 starts 421.38
+  ok   shot 97 INS  : gap d02 ends 425.98 | cut 426.17 | d03 starts 428.79
+  ok   shot 98 CU   : gap d02 ends 425.98 | cut 428.44 | d03 starts 428.79
+  ok   shot 99 WIDE : gap d03 ends 433.20 | cut 433.48 | d04 starts 433.77
+  ok   shot 100 INS  : gap d04 ends 435.49 | cut 436.38 | d05 starts 438.61
+  ok   shot 101 INS  : gap d04 ends 435.49 | cut 438.26 | d05 starts 438.61
+  ok   shot 102 INS  : gap d05 ends 440.83 | cut 441.02 | d06 starts 442.78
+  ok   shot 103 INS  : gap d05 ends 440.83 | cut 442.43 | d06 starts 442.78
+  ok   shot 104 INS  : gap d06 ends 447.57 | cut 447.75 | e01 starts 451.20
+  ok   shot 105 WIDE : gap d06 ends 447.57 | cut 450.85 | e01 starts 451.20
+  ok   shot 106 TWO  : gap e01 ends 458.29 | cut 458.76 | e02 starts 459.11
+  ok   shot 107 INS  : gap e02 ends 467.35 | cut 467.53 | e03 starts 469.89
+  ok   shot 108 MED  : gap e02 ends 467.35 | cut 469.54 | e03 starts 469.89
+  ok   shot 109 MED  : gap e03 ends 474.58 | cut 475.14 | e04 starts 475.49
+  ok   shot 110 INS  : gap e04 ends 480.08 | cut 480.34 | e05 starts 480.60
+  ok   shot 111 CU   : gap e05 ends 485.54 | cut 485.81 | e06 starts 486.07
+  ok   shot 112 MED  : gap e06 ends 490.57 | cut 491.00 | e07 starts 491.35
+  ok   shot 113 WIDE : gap e07 ends 495.35 | cut 495.72 | e08 starts 496.07
+  ok   shot 114 CU   : gap e08 ends 499.91 | cut 500.31 | e09 starts 500.66
+  ok   shot 115 WIDE : gap e09 ends 501.90 | cut 502.08 | e10 starts 505.38
+  ok   shot 116 CU   : gap e09 ends 501.90 | cut 505.03 | e10 starts 505.38
+  ok   shot 117 TWO  : gap e10 ends 507.93 | cut 508.59 | e11 starts 508.94
+  ok   shot 118 WIDE : gap e11 ends 511.13 | cut 511.32 | f01 starts 513.48
+  ok   shot 119 TWO  : gap e11 ends 511.13 | cut 513.13 | f01 starts 513.48
+  ok   shot 120 WIDE : gap f01 ends 517.65 | cut 518.00 | f02 starts 518.34
+  ok   shot 121 WIDE : gap f02 ends 524.52 | cut 525.19 | x01 starts 528.53
+  ok   shot 122 MED  : gap f02 ends 524.52 | cut 528.18 | x01 starts 528.53
+  ok   shot 123 WIDE : gap x01 ends 533.37 | cut 533.56 | x02 starts 536.32
+  ok   shot 124 CU   : gap x01 ends 533.37 | cut 535.97 | x02 starts 536.32
+  ok   shot 125 INS  : gap x02 ends 539.12 | cut 539.31 | x03 starts 542.01
+  ok   shot 126 MED  : gap x02 ends 539.12 | cut 541.66 | x03 starts 542.01
+  ok   shot 127 MED  : gap x03 ends 543.94 | cut 544.26 | x04 starts 544.58
+  ok   shot 128 CU   : gap x04 ends 548.19 | cut 548.94 | x05 starts 552.97
+  ok   shot 129 TWO  : gap x04 ends 548.19 | cut 552.62 | x05 starts 552.97
+  ok   shot 130 MED  : gap x05 ends 558.03 | cut 558.29 | x06 starts 558.55
+  ok   shot 131 WIDE : gap x06 ends 563.28 | cut 563.98 | x07 starts 564.33
+  ok   shot 132 CU   : gap x07 ends 566.29 | cut 566.56 | x08 starts 566.82
+  ok   shot 133 INS  : gap x08 ends 569.60 | cut 570.06 | x09 starts 572.28
+  ok   shot 134 CU   : gap x08 ends 569.60 | cut 571.93 | x09 starts 572.28
+  ok   shot 135 INS  : gap x09 ends 575.56 | cut 575.75 | x10 starts 577.91
+  ok   shot 136 INS  : gap x09 ends 575.56 | cut 577.56 | x10 starts 577.91
+  ok   shot 137 CU   : gap x10 ends 583.24 | cut 583.50 | x11 starts 583.76
+  ok   shot 138 INS  : gap x11 ends 586.99 | cut 587.88 | x12 starts 590.64
+  ok   shot 139 MED  : gap x11 ends 586.99 | cut 590.29 | x12 starts 590.64
+  ok   shot 140 MED  : gap x12 ends 592.15 | cut 592.42 | x13 starts 592.68
+  ok   shot 141 INS  : gap x13 ends 598.29 | cut 598.55 | x14 starts 598.81
+  ok   shot 142 CU   : gap x14 ends 602.18 | cut 604.45 | x15 starts 604.80
+  ok   shot 143 INS  : gap x15 ends 608.28 | cut 608.54 | x16 starts 608.80
+  ok   shot 144 WIDE : gap x16 ends 612.44 | cut 613.33 | x17 starts 613.68
+  ok   shot 145 INS  : gap x17 ends 618.62 | cut 619.55 | x18 starts 619.90
+  ok   shot 146 CU   : gap x18 ends 623.54 | cut 623.80 | x19 starts 624.07
+  ok   shot 147 INS  : gap x19 ends 628.55 | cut 628.81 | x20 starts 629.08
+  ok   shot 148 INS  : gap x20 ends 631.30 | cut 633.51 | x21 starts 635.67
+  ok   shot 149 WIDE : gap x20 ends 631.30 | cut 635.32 | x21 starts 635.67
+  ok   shot 150 WIDE : gap x21 ends 638.04 | cut 638.36 | x22 starts 638.67
+  ok   shot 151 MED  : gap x22 ends 641.12 | cut 641.44 | x23 starts 641.76
+  ok   shot 152 MED  : gap x23 ends 649.08 | cut 649.36 | x24 starts 649.64
+  ok   shot 153 TWO  : gap x24 ends 652.57 | cut 652.83 | x25 starts 653.10
+  ok   shot 154 CU   : gap x25 ends 656.62 | cut 656.94 | x26 starts 657.26
+  ok   shot 155 WIDE : gap x26 ends 659.01 | cut 659.39 | x27 starts 661.55
+  ok   shot 156 CU   : gap x26 ends 659.01 | cut 661.20 | x27 starts 661.55
+  ok   shot 157 WIDE : gap x27 ends 663.97 | cut 664.16 | x28 starts 666.94
+  ok   shot 158 MED  : gap x27 ends 663.97 | cut 666.59 | x28 starts 666.94
+  ok   shot 159 WIDE : gap x28 ends 669.67 | cut 669.86 | x29 starts 672.62
+  ok   shot 160 CU   : gap x28 ends 669.67 | cut 672.27 | x29 starts 672.62
+  ok   shot 161 WIDE : gap x29 ends 675.68 | cut 676.19 | x30 starts 676.54
+  ok   shot 162 WIDE : gap x30 ends 680.59 | cut 681.65 | z01 starts 687.41
+  ok   shot 163 WIDE : gap x30 ends 680.59 | cut 687.06 | z01 starts 687.41
+  ok   shot 164 WIDE : gap z01 ends 691.66 | cut 691.92 | z02 starts 692.18
+  ok   shot 165 MED  : gap z02 ends 695.54 | cut 696.33 | z03 starts 696.68
+  ok   shot 166 MED  : gap z03 ends 703.51 | cut 703.77 | z04 starts 704.04
+  ok   shot 167 WIDE : gap z04 ends 709.12 | cut 710.22 | z05 starts 712.98
+  ok   shot 168 CU   : gap z04 ends 709.12 | cut 712.63 | z05 starts 712.98
+  ok   shot 169 MED  : gap z05 ends 717.02 | cut 717.30 | z06 starts 717.59
+  ok   shot 170 CU   : gap z06 ends 719.78 | cut 720.04 | z07 starts 720.30
+  ok   shot 171 WIDE : gap z07 ends 724.46 | cut 724.82 | z08 starts 725.17
+  ok   shot 172 CU   : gap z08 ends 726.85 | cut 727.12 | z09 starts 727.39
+  ok   shot 173 MED  : gap z09 ends 732.50 | cut 733.17 | z10 starts 733.52
+  ok   shot 174 WIDE : gap z10 ends 740.70 | cut 741.85 | z11 starts 742.20
+  ok   shot 175 INS  : gap z11 ends 744.24 | cut 744.42 | z12 starts 746.78
+  ok   shot 176 MED  : gap z11 ends 744.24 | cut 746.43 | z12 starts 746.78
+  ok   shot 177 MED  : gap z12 ends 750.47 | cut 750.79 | z13 starts 751.11
+  ok   shot 178 CU   : gap z13 ends 756.82 | cut 757.08 | z14 starts 757.35
+  ok   shot 179 TWO  : gap z14 ends 766.69 | cut 766.84 | z15 starts 767.00
+  ok   shot 180 INS  : gap z15 ends 769.32 | cut 769.92 | z16 starts 772.35
+  ok   shot 181 CU   : gap z15 ends 769.32 | cut 772.00 | z16 starts 772.35
+  ok   shot 182 INS  : gap z16 ends 777.31 | cut 777.57 | z17 starts 777.84
+  ok   shot 183 CU   : gap z17 ends 782.53 | cut 783.20 | z18 starts 785.98
+  ok   shot 184 WIDE : gap z17 ends 782.53 | cut 785.63 | z18 starts 785.98
+  ok   shot 185 WIDE : cut 788.77
+  ok   shot 186 CARD : cut 796.37
 
 (ii) consecutive framings
   ok    1 INS   red-eyes               ->  2 MED   climber+door+eyes     
@@ -375,166 +375,166 @@ STAGED-SHOT CHECK: 186 shots, 185 cuts, 137 voiced lines, 8040 samples, END 767.
   ok   185 WIDE  like-subscribe+pip+momo+basil -> 186 CARD  end-card              
 
 (iii) faces / hats / bubbles / sound-words inside the frame (every sample outside a MOVE)
-  entrance (allowed): shot 69 basil rolling / walking in, 280.30-280.40 s
-  entrance (allowed): shot 100 basil rolling / walking in, 412.00-412.10 s
+  entrance (allowed): shot 69 basil rolling / walking in, 299.80-300.00 s
+  entrance (allowed): shot 100 basil rolling / walking in, 437.20-437.30 s
   ok: no face, hat, bubble or sound-word cut by the frame edge
   close-up shot 16: headroom 11.5-12.5 % of the height (target about 8-12 %)
-  close-up shot 17: headroom 28.1-29.3 % of the height (target about 8-12 %)
-  close-up shot 21: headroom 28.8-31.1 % of the height (target about 8-12 %)
-  close-up shot 37: headroom 27.4-39.3 % of the height (target about 8-12 %)
-  close-up shot 48: headroom 22.2-24.9 % of the height (target about 8-12 %)
-  close-up shot 56: headroom 56.6-58.1 % of the height (target about 8-12 %)
-  close-up shot 59: headroom 33.4-34.6 % of the height (target about 8-12 %)
-  close-up shot 70: headroom 60.0-61.7 % of the height (target about 8-12 %)
-  close-up shot 79: headroom 19.5-20.6 % of the height (target about 8-12 %)
-  close-up shot 87: headroom 49.0-50.5 % of the height (target about 8-12 %)
-  close-up shot 90: headroom 49.0-50.6 % of the height (target about 8-12 %)
-  close-up shot 114: headroom 33.1-35.7 % of the height (target about 8-12 %)
-  close-up shot 116: headroom 0.8-4.0 % of the height (target about 8-12 %)
-  close-up shot 124: headroom 31.3-34.4 % of the height (target about 8-12 %)
-  close-up shot 128: headroom 19.7-22.8 % of the height (target about 8-12 %)
-  close-up shot 134: headroom 34.4-37.4 % of the height (target about 8-12 %)
-  close-up shot 142: headroom 34.6-37.8 % of the height (target about 8-12 %)
-  close-up shot 146: headroom 35.0-37.9 % of the height (target about 8-12 %)
+  close-up shot 17: headroom 28.0-29.4 % of the height (target about 8-12 %)
+  close-up shot 21: headroom 28.4-29.7 % of the height (target about 8-12 %)
+  close-up shot 37: headroom 31.6-45.3 % of the height (target about 8-12 %)
+  close-up shot 48: headroom 22.1-24.9 % of the height (target about 8-12 %)
+  close-up shot 56: headroom 56.5-58.1 % of the height (target about 8-12 %)
+  close-up shot 59: headroom 33.4-34.7 % of the height (target about 8-12 %)
+  close-up shot 70: headroom 60.0-61.8 % of the height (target about 8-12 %)
+  close-up shot 79: headroom 19.4-20.6 % of the height (target about 8-12 %)
+  close-up shot 87: headroom 48.9-50.5 % of the height (target about 8-12 %)
+  close-up shot 90: headroom 48.9-50.6 % of the height (target about 8-12 %)
+  close-up shot 114: headroom 33.0-35.7 % of the height (target about 8-12 %)
+  close-up shot 116: headroom 0.6-3.7 % of the height (target about 8-12 %)
+  close-up shot 124: headroom 31.2-34.4 % of the height (target about 8-12 %)
+  close-up shot 128: headroom 19.5-22.8 % of the height (target about 8-12 %)
+  close-up shot 134: headroom 34.5-37.6 % of the height (target about 8-12 %)
+  close-up shot 142: headroom 35.2-37.8 % of the height (target about 8-12 %)
+  close-up shot 146: headroom 35.1-38.0 % of the height (target about 8-12 %)
   close-up shot 160: headroom 9.0-36.9 % of the height (target about 8-12 %)
 
 (iv) the speaking character is in the shot
   ok   c01    climber 100.0 % of 29 samples
-  ok   c02    ayu     100.0 % of 42 samples
-  ok   c03    ayu     100.0 % of 45 samples
+  ok   c02    ayu     100.0 % of 52 samples
+  ok   c03    ayu     100.0 % of 61 samples
   ok   c04    momo    100.0 % of 27 samples
   ok   c05    pip     100.0 % of 43 samples
-  ok   c06    ayu     100.0 % of 51 samples
-  ok   c09    guide   100.0 % of 38 samples
-  ok   c10    ayu     100.0 % of 34 samples
-  ok   c11    ayu     100.0 % of 30 samples
+  ok   c06    ayu     100.0 % of 66 samples
+  ok   c09    guide   100.0 % of 47 samples
+  ok   c10    ayu     100.0 % of 39 samples
+  ok   c11    ayu     100.0 % of 41 samples
   ok   c12    pip     100.0 % of 29 samples
-  ok   c13    guide   100.0 % of 40 samples
-  FAIL c14    glitch    0.0 % of 49 samples
-  ok   c15    pip     100.0 % of 7 samples
-  ok   c16    fog     100.0 % of 67 samples
-  ok   c17    fog     100.0 % of 68 samples
-  FAIL c18    fog       0.0 % of 54 samples
-  ok   c19    glitch  100.0 % of 63 samples
-  ok   c20    guide   100.0 % of 45 samples
-  ok   c21    ayu     100.0 % of 46 samples
-  ok   c22    guide   100.0 % of 40 samples
-  ok   c23    momo    100.0 % of 32 samples
-  ok   c24    guide   100.0 % of 43 samples
-  ok   c25    guide   100.0 % of 25 samples
-  ok   c26    ayu     100.0 % of 41 samples
-  ok   c27    basil   100.0 % of 11 samples
-  ok   c28    ayu     100.0 % of 54 samples
-  ok   a01    ayu     100.0 % of 53 samples
-  ok   a02    momo    100.0 % of 24 samples
-  ok   a03    glitch  100.0 % of 60 samples
+  ok   c13    guide   100.0 % of 52 samples
+  FAIL c14    glitch    0.0 % of 50 samples
+  ok   c15    pip     100.0 % of 8 samples
+  ok   c16    fog     100.0 % of 73 samples
+  ok   c17    fog     100.0 % of 78 samples
+  FAIL c18    fog       0.0 % of 63 samples
+  ok   c19    glitch  100.0 % of 64 samples
+  ok   c20    guide   100.0 % of 56 samples
+  ok   c21    ayu     100.0 % of 61 samples
+  ok   c22    guide   100.0 % of 54 samples
+  ok   c23    momo    100.0 % of 31 samples
+  ok   c24    guide   100.0 % of 53 samples
+  ok   c25    guide   100.0 % of 32 samples
+  ok   c26    ayu     100.0 % of 50 samples
+  ok   c27    basil   100.0 % of 10 samples
+  ok   c28    ayu     100.0 % of 66 samples
+  ok   a01    ayu     100.0 % of 67 samples
+  ok   a02    momo    100.0 % of 23 samples
+  ok   a03    glitch  100.0 % of 59 samples
   ok   a04    momo    100.0 % of 51 samples
   ok   a05    momo    100.0 % of 36 samples
-  ok   a06    glitch  100.0 % of 41 samples
+  ok   a06    glitch  100.0 % of 42 samples
   ok   a07    pip     100.0 % of 59 samples
-  ok   a08    pip     100.0 % of 62 samples
+  ok   a08    pip     100.0 % of 61 samples
   ok   a09    pip     100.0 % of 42 samples
-  ok   a10    ayu     100.0 % of 9 samples
+  ok   a10    ayu     100.0 % of 13 samples
   ok   a11    pip     100.0 % of 47 samples
   ok   a12    basil   100.0 % of 25 samples
   ok   a13    momo    100.0 % of 29 samples
   ok   a14    pip     100.0 % of 35 samples
   ok   s01    siti    100.0 % of 52 samples
-  ok   s02    lee     100.0 % of 44 samples
+  ok   s02    lee     100.0 % of 45 samples
   ok   r02    basil   100.0 % of 29 samples
   ok   r03    pip     100.0 % of 47 samples
   ok   r06    momo    100.0 % of 31 samples
   ok   r07    pip     100.0 % of 34 samples
-  ok   r08    ayu     100.0 % of 47 samples
+  ok   r08    ayu     100.0 % of 57 samples
   ok   r09    pip     100.0 % of 32 samples
-  ok   r10    pip     100.0 % of 46 samples
+  ok   r10    pip     100.0 % of 47 samples
   ok   r11    basil   100.0 % of 34 samples
-  ok   r12    pip     100.0 % of 58 samples
-  ok   b01    guide   100.0 % of 49 samples
-  ok   b02    guide   100.0 % of 61 samples
+  ok   r12    pip     100.0 % of 59 samples
+  ok   b01    guide   100.0 % of 65 samples
+  ok   b02    guide   100.0 % of 79 samples
   ok   b03    glitch  100.0 % of 44 samples
   ok   b04    basil   100.0 % of 56 samples
   ok   b05    momo    100.0 % of 52 samples
   ok   b06    glitch  100.0 % of 41 samples
-  ok   b07    pip     100.0 % of 50 samples
+  ok   b07    pip     100.0 % of 51 samples
   ok   b08    pip     100.0 % of 48 samples
   ok   b09    pip     100.0 % of 36 samples
-  ok   b10    basil   100.0 % of 32 samples
-  ok   b11    pip     100.0 % of 48 samples
-  ok   b12    ayu     100.0 % of 36 samples
+  ok   b10    basil   100.0 % of 31 samples
+  ok   b11    pip     100.0 % of 47 samples
+  ok   b12    ayu     100.0 % of 49 samples
   ok   b13    pip     100.0 % of 11 samples
   ok   d01    momo    100.0 % of 30 samples
-  ok   d02    basil   100.0 % of 45 samples
-  ok   d03    momo    100.0 % of 44 samples
-  ok   d04    pip     100.0 % of 18 samples
+  ok   d02    basil   100.0 % of 46 samples
+  ok   d03    momo    100.0 % of 45 samples
+  ok   d04    pip     100.0 % of 17 samples
   ok   d05    pip     100.0 % of 22 samples
-  ok   d06    momo    100.0 % of 47 samples
-  ok   e01    guide   100.0 % of 55 samples
-  ok   e02    ayu     100.0 % of 61 samples
+  ok   d06    momo    100.0 % of 48 samples
+  ok   e01    guide   100.0 % of 71 samples
+  ok   e02    ayu     100.0 % of 82 samples
   ok   e03    glitch  100.0 % of 47 samples
   ok   e04    basil   100.0 % of 46 samples
   ok   e05    momo    100.0 % of 49 samples
   ok   e06    pip     100.0 % of 45 samples
   ok   e07    pip     100.0 % of 40 samples
-  ok   e08    ayu     100.0 % of 30 samples
-  ok   e09    momo    100.0 % of 13 samples
-  ok   e10    glitch  100.0 % of 25 samples
+  ok   e08    ayu     100.0 % of 39 samples
+  ok   e09    momo    100.0 % of 12 samples
+  ok   e10    glitch  100.0 % of 26 samples
   ok   e11    basil   100.0 % of 22 samples
-  ok   f01    lee     100.0 % of 41 samples
-  ok   f02    guide   100.0 % of 50 samples
-  ok   x01    pip     100.0 % of 49 samples
+  ok   f01    lee     100.0 % of 42 samples
+  ok   f02    guide   100.0 % of 62 samples
+  ok   x01    pip     100.0 % of 48 samples
   ok   x02    momo    100.0 % of 28 samples
   ok   x03    basil   100.0 % of 19 samples
   ok   x04    pip     100.0 % of 36 samples
   ok   x05    pip     100.0 % of 51 samples
-  ok   x06    basil   100.0 % of 48 samples
-  ok   x07    momo    100.0 % of 20 samples
+  ok   x06    basil   100.0 % of 47 samples
+  ok   x07    momo    100.0 % of 19 samples
   ok   x08    momo    100.0 % of 28 samples
-  ok   x09    momo    100.0 % of 32 samples
+  ok   x09    momo    100.0 % of 33 samples
   ok   x10    pip     100.0 % of 53 samples
-  ok   x11    basil   100.0 % of 33 samples
+  ok   x11    basil   100.0 % of 32 samples
   ok   x12    momo    100.0 % of 15 samples
-  ok   x13    pip     100.0 % of 57 samples
-  ok   x14    pip     100.0 % of 34 samples
+  ok   x13    pip     100.0 % of 56 samples
+  ok   x14    pip     100.0 % of 33 samples
   ok   x15    basil   100.0 % of 35 samples
   ok   x16    pip     100.0 % of 36 samples
-  ok   x17    pip     100.0 % of 49 samples
-  ok   x18    momo    100.0 % of 36 samples
+  ok   x17    pip     100.0 % of 50 samples
+  ok   x18    momo    100.0 % of 37 samples
   ok   x19    pip     100.0 % of 45 samples
   ok   x20    pip     100.0 % of 23 samples
   ok   x21    momo    100.0 % of 24 samples
   ok   x22    basil   100.0 % of 25 samples
-  ok   x23    ayu     100.0 % of 57 samples
+  ok   x23    ayu     100.0 % of 73 samples
   ok   x24    basil   100.0 % of 29 samples
-  ok   x25    pip     100.0 % of 35 samples
+  ok   x25    pip     100.0 % of 36 samples
   ok   x26    glitch  100.0 % of 18 samples
   ok   x27    basil   100.0 % of 24 samples
-  ok   x28    ayu     100.0 % of 23 samples
-  ok   x29    ayu     100.0 % of 23 samples
-  ok   x30    pip     100.0 % of 41 samples
-  ok   z03    guide   100.0 % of 52 samples
-  ok   z04    ayu     100.0 % of 38 samples
+  ok   x28    ayu     100.0 % of 27 samples
+  ok   x29    ayu     100.0 % of 30 samples
+  ok   x30    pip     100.0 % of 40 samples
+  ok   z03    guide   100.0 % of 69 samples
+  ok   z04    ayu     100.0 % of 51 samples
   ok   z05    climber 100.0 % of 41 samples
   ok   z06    basil   100.0 % of 22 samples
   ok   z07    momo    100.0 % of 41 samples
   ok   z08    pip     100.0 % of 17 samples
-  ok   z09    pip     100.0 % of 52 samples
-  ok   z10    ayu     100.0 % of 58 samples
+  ok   z09    pip     100.0 % of 51 samples
+  ok   z10    ayu     100.0 % of 71 samples
   ok   z11    momo    100.0 % of 21 samples
   ok   z12    pip     100.0 % of 37 samples
   ok   z13    glitch  100.0 % of 57 samples
   ok   z14    glitch  100.0 % of 93 samples
-  ok   z15    basil   100.0 % of 23 samples
-  FAIL z16    fog       0.0 % of 46 samples
-  FAIL z17    fog       0.0 % of 45 samples
-  ok   z18    momo    100.0 % of 20 samples
+  ok   z15    basil   100.0 % of 24 samples
+  FAIL z16    fog       0.0 % of 50 samples
+  FAIL z17    fog       0.0 % of 47 samples
+  ok   z18    momo    100.0 % of 21 samples
 
 (v) shot lengths (<= 10 s)
-  longest shot 10.00 s (shot 186, CARD (no line): the end card, with the small print: Climb Kinabalu only with a licensed guide. Turn back when the summit closes. Carry a real compass and a whistle. Make electromagnets with batteries only, never the mains.); mean 4.12 s
+  longest shot 10.00 s (shot 186, CARD (no line): the end card, with the small print: Climb Kinabalu only with a licensed guide. Turn back when the summit closes. Carry a real compass and a whistle. Make electromagnets with batteries only, never the mains.); mean 4.34 s
 
 (vi) camera moves (<= 2 in the episode)
-  MOVE shot 62 252.42-254.02: MOVE 1 (camera move 1 of 2): Sparkle Warp: the buddies shrink and drop onto the bottle cap like a raft on a lake (FWOOM!)
-  MOVE shot 94 389.51-391.11: MOVE 2 (camera move 2 of 2): Sparkle Warp: the buddies shrink onto the nail as it is lowered down the crack (FWOOM!)
+  MOVE shot 62 271.93-273.53: MOVE 1 (camera move 1 of 2): Sparkle Warp: the buddies shrink and drop onto the bottle cap like a raft on a lake (FWOOM!)
+  MOVE shot 94 414.69-416.29: MOVE 2 (camera move 2 of 2): Sparkle Warp: the buddies shrink onto the nail as it is lowered down the crack (FWOOM!)
   2 move(s)
 
 (+) GLITCH >= 60 px from every buddy (painted body boxes)
@@ -544,10 +544,10 @@ STAGED-SHOT CHECK: 186 shots, 185 cuts, 137 voiced lines, 8040 samples, END 767.
   ok: every character on screen keeps moving (no frozen pose over 1.0 s, no still raised arm over 1.5 s)
 
 (+) GLITCH's screen eyes never covered by his screen readout
-  ok: his eyes are clear in all 1024 samples where he is on screen
+  ok: his eyes are clear in all 1038 samples where he is on screen
 
 (+) art: Basil painted only (basil_*); no code hat; Pip's goggles whole
-  ok: all 1582 Basil sprite draws come from basil_*
+  ok: all 1594 Basil sprite draws come from basil_*
   ok: no code-drawn hat anywhere
   ok: Pip's goggles whole in all 0 samples where he is on screen
 

@@ -1,7 +1,7 @@
 """nudge_bubbles.py: after kit/bubble_layout.js, move the few bubble pages that the shot check finds a few px over the frame edge (run after every layout)."""
 import json, re
 s = open("bubplace_p1.js").read(); i = s.index("window.BUBPLACE = ") + len("window.BUBPLACE = "); d, n = json.JSONDecoder().raw_decode(s[i:])
-for k, dx in {"c21#1": 24, "e04#1": 22, "e04#2": 22, "x16#1": -18, "d02#1": 30}.items():
+for k, dx in {"c21#1": 24, "e04#1": 22, "e04#2": 22, "x16#1": -18, "d02#1": 30, "x14#1": 8, "z05#1": -12}.items():
     if k in d: d[k]["x"] = round(d[k]["x"] + dx, 1)
 open("bubplace_p1.js", "w").write(s[:i] + json.dumps(d, separators=(",", ":")) + s[i + n:])
 # stills pass: bubbles lifted off the thing the line is about (the needle, the treeshrew)

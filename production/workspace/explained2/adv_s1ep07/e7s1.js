@@ -23,7 +23,7 @@ const SH_COLD = () => [
   Ln("c05", "MED", ["pip", "rat", "inset"], "Pip, crouching by the rat; the inset label: SUMMIT RAT, ONLY ON KINABALU AND TAMBUYUKON",
     (t) => rest(t, cam6(1600, 850, 2.2), { blur: 4, dim: .25 }) + TF(1340, 900, 1.5, ratP(t, {})) + torchFX(960, 700, 1000, .7) + MD("pip", t, 520, { flip: false, y: 1140, h: 700 })
       + inset7(t, WA("c05", "rat"), 1420, 330, .9, TF(40, 130, 1.2, ratP(t, {}))) + smallTag(t, WA("c05", "lives"), 1400, 560, "SUMMIT RAT · ONLY ON KINABALU AND TAMBUYUKON", 34), { bx: 560, by: 190 }),
-  Ln("c06", "WIDE", ["guide", "prayer", "climbers", "ayu"], "Guide Joanis, Ayu's father, bows his head for a short silent prayer before the climb; the climbers wait in silence",
+  Ln("c06", "WIDE", ["guide", "prayer", "climbers", "ayu"], "Guide Joanis, Ayu's mother, bows her head for a short silent prayer before the climb; the climbers wait in silence",
     (t) => rest(t, cam6(760, 640, 1.12)) + [0, 1, 2, 3].map((i) => evac(t, i, 1150 + i * 175, 1010 + (i % 2) * 30, 450, { flip: true, lamp: 0, mood: "calm" })).join("") + pp(t, "guide", 560, 1050, 560, { tilt: 16, shut: 1, mood: "calm", lamp: 0, aL: [-12, -292], aR: [12, -292] }) + pp(t, "ayu", 300, 1060, 500, { mood: "calm" })),
   Mu(MK("boots"), "WIDE", ["eight-headlamps", "stars", "climb"], "cold", "eight headlamps leave the rest house and climb into the dark; above them, stars, no cloud",
     (t) => st("climbn", cam6(960, 540, 1)) + file8(t, MK("boots"), [220, 1100], [1360, 500], 8, 330, { v: .06 })),
@@ -50,7 +50,7 @@ const SH_COLD = () => [
     (t) => summit(t, cam6(500, 500, 1.8), { blur: 6 }) + `<rect width="1920" height="1080" fill="#E4E8EE" opacity=".45"/>` + (() => { const X = 760, Y = 1750, K = 1500 / 440, hw = L2W(X, Y, K, [88, -268]); return pp(t, "ayu", X, Y, 1500, { pose: "sit", mood: "pain", aR: [88, -268], aL: [20, -170] }) + ropeP([hw[0] + 20, hw[1]], [1780, 1130], 160, 26) + `<path d="M${n2(hw[0])} ${n2(hw[1])} l-30 -40 M${n2(hw[0])} ${n2(hw[1])} l-6 -52 M${n2(hw[0])} ${n2(hw[1])} l22 -44" stroke="#F7F8F4" stroke-width="9" stroke-linecap="round"/>`; })() + storm(t, { fog: .35 }), { bx: 1420, by: 280 }),
   Ln("c12", "TWO", ["pip", "momo", "glitch", "boulder"], "Pip and Momo crouched behind a boulder, GLITCH wedged between them",
     (t) => st("boulder", cam6(960, 660, 1.4)) + g3(t, 960, 1030, 440, { faces: [[0, "sad"]] }) + MD("pip", t, 440, { y: 1100, h: 600, flip: false }) + MD("momo", t, 1490, { y: 1100, h: 600, flip: true }) + storm(t, { fog: .3, n: 45 }), { bx: 520, by: 250 }),
-  Ln("c13", "MED", ["guide", "rain"], "the guide, wiping rain from his eyes",
+  Ln("c13", "MED", ["guide", "rain"], "the guide, wiping rain from her eyes",
     (t) => st("boulder", cam6(600, 560, 1.8), { blur: 4 }) + pMD(t, "guide", 1000, { aR: [34 + 12 * Math.sin(t * 4), -424], aL: [-70, -200] }) + storm(t, { fog: .3 })),
   Ln("c14", "INS", ["glitch-hatch", "batteries", "star-nav", "receipt"], "GLITCH opens his chest hatch: a bag of batteries, a cheap plastic box, STAR-NAV, and a receipt",
     (t) => { const u = eio(clamp((t - LA("c14") + .2) / .7)); return st("boulder", cam6(960, 600, 1.4), { blur: 8, dim: .3 }) + `<path d="M120 -40 Q60 560 200 1120 H1720 Q1860 560 1800 -40 Z" fill="#E9EEF2" ${OL(12)}/><rect x="300" y="120" width="1320" height="840" rx="60" fill="#0E1620" ${OL(10)}/>`
