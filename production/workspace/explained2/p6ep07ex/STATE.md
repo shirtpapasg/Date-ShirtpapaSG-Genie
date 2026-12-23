@@ -37,6 +37,14 @@ Trio walked partly out of frame at the left in the bench, ride and orchard wides
 chips) moved out; chips hidden under the key-word shelf on inserts (the shelf now slides away on every INS shot); LOCK IT IN! clipped (cards
 moved); a right-hand close-up's chips are kept between the logo and the bubble (`chipOver`/`chipOver2` in s1.js, long chips set smaller,
 two chips stacked above the picture); THUD! words moved down to the sand trays; the falling-durian bars spread so their labels do not touch.
+After the first render, the shot rules on the video failed one cut (shot 62 -> 63 at 273.51 s, the chemicals -> the FOOD/PETROL insert: 26 %
+picture change): the fuels insert now has its own teal ground (`shotFuels` in s2.js); re-rendered, ALL RULES PASS on the video.
 
-## Result
-See the bottom lines (added after the render and upload).
+## Result (23 Dec 2026)
+- Video: `/home/user/render_store/p6ep07ex_fix/p6ep07_ex.mp4`, 1920x1080, 60 fps, 637.93 s (10:38); decode errors 0; -16.1 LUFS, true peak
+  -3.6 dBTP; holds over 10 s: 0; camera motion PASS; shot rules on the video ALL RULES PASS. Captions `p6ep07_ex.srt` (263 cues), thumbnail
+  `p6ep07_thumb.jpg` (same folder).
+- YouTube: **s7ob8DCoAww**, private, publishAt 2027-01-02T00:00:00Z, madeForKids true (read back). P6 playlist PLLx5_NpB1UMI position 18
+  (right after P6 EP6 fbZhMyNVwgg at 17); Explained playlist PLPfEuT7l4KjI position 150 (right after P5 EP28 sCCBrZ_fCUM at 149).
+- Note: the container restarted twice during the renders; render.js keeps finished chunks, so the second render was resumed by running
+  render.js + finish.sh directly (not run_render.sh, which deletes the chunks first).
