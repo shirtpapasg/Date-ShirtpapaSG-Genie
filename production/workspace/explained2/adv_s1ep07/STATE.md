@@ -73,13 +73,18 @@ Node commands need `NODE_PATH=$(npm root -g)`.
 - **Re-rendering only some shots**: `render.js` keeps finished chunks (300 frames each) in `$RENDER_OUT/chunks_p1`; stop the run before the join, delete the chunks that cover the changed shots, and `./run_render.sh` renders only the missing ones.
 - **Chapters**: `python3 make_chapters.py [intro seconds]` writes `out/chapters.txt` in full-file times from the timeline.
 
-## The v2 people (23 Dec 2026): chunky, about 3.75 heads tall, NOT YET IN THE SHOTS
-The teacher: "Use this character body proportion". `person2()` / `cast2()` in e7art2.js draw every human from one build in head-diameters:
-big head straight on a big bean body (1.5 x 1.08 heads) whose lower third is the HIPS in the trousers' colour; each thigh grows out of the
-hips with no outline between; one tapered sleeve per arm, its outline open at the shoulder (no ring on the shirt), ending in a mitten with a
-thumb (`handN / handF: "point" | "pinch"`, `aimN / aimF`); short thick legs (1.43); big shoes; thin soft body outline (B2OL). Identities
-come from PPL and head6 / headSide as before. Poses: stand, standF, walk (ph, slope), sit, chair, sitF (legs out towards us, soles showing),
-kneel, carried; lying = stand with `rot: -90, lying: 1, on: "stretcher"`. The bandage (`strap`) turns with the shin.
+## The v2 people (23 Dec 2026): upright, about 4.15 heads tall, NOT YET IN THE SHOTS
+The teacher: "Use this character body proportion", then two crops as THE references (a man standing with a cup; a man kneeling, reaching
+down). Take the build only, never the look. `person2()` / `cast2()` in e7art2.js draw every human from one build in head-diameters:
+round head straight on the body (no neck); the body ONE soft trapezoid (the jacket: 1.5 tall, 0.6 wide at the shoulders to 0.84 at the hem,
+side view; 0.68 to 0.9 front), UPRIGHT (stand leans -3 degrees, walk +2) and bending only where the pose does (kneel tilts 40 degrees as one
+shape, the head stays nearly upright); under the hem a trouser-coloured seat (the hips, part "pelvis") that both legs grow from with no
+outline between: standing, the hem covers it; seated, kneeling and carried it shows. Legs 0.33 wide, one soft curve when straight, no knee
+mark; hem to sole 1.7; shoes 0.57 x 0.45. One sleeve per arm in the jacket's own flat colour, outline open at the shoulder (no ring), the
+elbow bends when the hand is near (the arm keeps its length), small mitten with a thumb (`handN / handF: "point" | "pinch"`, `aimN / aimF`).
+ONE thin line everywhere (B2OL 3.6; b2thin() thins the heads' ink to match). Do NOT go back to a bean, a belly, or a default hunch.
+Identities come from PPL and head6 / headSide as before. Poses: stand, standF, walk (ph, slope), sit, chair, sitF (legs out towards us,
+soles showing), kneel, carried; lying = stand with `rot: -90, lying: 1, on: "stretcher"`. The bandage (`strap`) turns with the shin.
 - AN ARM NEVER STRETCHES: shoulder to mitten centre is capped at B2ARM = 1.06 heads (sleeve + mitten = 1.2). A farther target is clamped and
   warned about in the console: move or lean the body. Carriers, helpers and rope hands must be staged within reach.
 - A figure not standing on the ground names what holds it up (`on: "seat" | "hands" | "stretcher"`). A thing that moves in a shot is declared

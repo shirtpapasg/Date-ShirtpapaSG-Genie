@@ -1,3 +1,3 @@
-(() => { const t = CB("s02") + 1, SX = 1240, SY = 1010, h = 900, H = 110 * B2K(h), LX = SX - 2.15 * H, LY = 1014;
+(() => { const t = CB("s02") + 1, SX = 1380, SY = 1010, h = 900, H = 110 * B2K(h), LX = SX - 2.5 * H, LY = 1012;
  return summit(t, cam6(960, 560, 1.3), { blur: 2 }) + cast2(t, "siti", SX, SY, h, { flip: 1, grey: 1, blueLip: 1, mood: "ill", tilt: 6, cape: "#2F5E8E", pose: "sit" })
-  + cast2(t, "lee", LX, LY, h, { pose: "kneel", lean: 20, shirt: "#8C9AA8", hN: B2W(LX, LY, h, [SX - .5 * H, SY - 1.1 * H]) }) + storm(t, { fog: .3 }); })()
+  + cast2(t, "lee", LX, LY, h, { pose: "kneel", lean: -12, shirt: "#8C9AA8", hN: B2W(LX, LY, h, [LX + 1.44 * H, LY - 1.66 * H]), hF: B2W(LX, LY, h, [LX + .74 * H, LY - 1.0 * H]) }) + storm(t, { fog: .3 }); })()
