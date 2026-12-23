@@ -108,7 +108,7 @@ function person(t, o = {}) { if (o.side) return personSide(t, o); SI(o.name || "
   const sk = o.grey ? "#B9AFA4" : (o.skin || "#E2B48C"), sh = o.shirt || "#5B7C99", pa = o.pants || "#3B4658", ph = o.ph || 0, shoe = o.shoe || "#2A2430";
   const pose = o.pose || "stand", bob = o.still ? 0 : 1.6 * Math.sin(t * 1.7 + ph), hipY = pose === "kneel" ? -128 : pose === "sit" ? -42 : pose === "crouch" ? -100 : -212, shY = hipY - 150 + bob + (o.slump ? 14 : 0) + (o.bow || 0), hy = shY - 56, lean = o.lean || 0, turn = o.turn || 0;
   const talk = o.who && speaking(o.who, t) && speaking(o.who, t).who === o.who;
-  let s = o.noShadow ? "" : `<ellipse cx="${pose === "sit" ? 40 : 0}" cy="2" rx="${pose === "stand" ? 92 : 130}" ry="14" fill="#120E1C" opacity=".28"/>`, ink = "", fill = "", back = "", shoes = "";
+  let s = o.noShadow ? "" : `<ellipse cx="0" cy="2" rx="${pose === "stand" ? 92 : 130}" ry="14" fill="#120E1C" opacity=".28"/>`, ink = "", fill = "", back = "", shoes = "", front = "";
   const add = (b) => { ink += b.ink; fill += b.fill; }, pel = (d) => { ink += `<path d="${d}" fill="${pa}" ${OL(9)}/>`; fill += `<path d="${d}" fill="${pa}"/>`; };
   // the pelvis and the legs: one joined trouser shape (all the outlines first, then all the colour), so the thighs grow out of the hips
   if (pose === "stand") { const f = o.foot || 0;
@@ -119,24 +119,31 @@ function person(t, o = {}) { if (o.side) return personSide(t, o); SI(o.name || "
   else if (pose === "kneel") { const b0 = bent([-20, hipY + 6], [-46, -22], [-124, -20], 40, pa, 10); back = b0.ink + b0.fill + `<path d="M-132 -2 h-6 q-8 0 -8 -14 v-16 h14 Z" fill="${shoe}" ${OL(4)}/>`;
     pel(`M-46 ${hipY - 16} H46 L50 ${hipY + 20} Q10 ${hipY + 44} -44 ${hipY + 28} Z`); add(bent([20, hipY + 8], [92, -98], [90, -16], 40, pa, 14)); shoes = shoeF(84, 1, shoe); }
   else if (pose === "crouch") { pel(`M-46 ${hipY - 16} H46 L52 ${hipY + 26} Q0 ${hipY + 44} -52 ${hipY + 26} Z`); add(bent([-26, hipY + 12], [-84, -116], [-52, -16], 40, pa, 14)); add(bent([26, hipY + 12], [84, -116], [52, -16], 40, pa, 14)); shoes = shoeF(-56, -1, shoe) + shoeF(56, 1, shoe); }   // a low squat, both feet flat, the knees out
-  else { const b0 = bent([22, hipY - 2], [108, -112], [154, -20], 38, pa, 14); back = b0.ink + b0.fill + shoeF(152, 1, shoe);   // sitting on the ground, the knees up
-    pel(`M-50 ${hipY - 18} H44 Q58 ${hipY + 8} 46 -3 H-34 Q-62 -4 -50 ${hipY - 18} Z`); add(bent([10, hipY + 6], [72, -120], [116, -20], 40, pa, 14)); shoes = shoeF(116, 1, shoe); }
-  if (!o.noLegs) s += back + ink + fill + shoes; else s = "";
+  else {   // sitting, FACING US: the hips rest on the ground (a wide pelvis under a shorter shirt); the thighs come forward out of the hips to the raised knees,
+    // the shins drop to the boots. The legs are nearer to us than the body, so they are drawn OVER the shirt (after it, before the arms). o.hang: carried on a seat, the shins hang down.
+    // (the rule: front view, legs over the body; side view (personSide), near leg over, far leg behind; a figure seen from behind would have its body over its legs)
+    pel(`M-56 ${hipY - 20} H56 Q68 ${hipY + 12} 54 -2 H-54 Q-68 ${hipY + 12} -56 ${hipY - 20} Z`);
+    const kx = o.hang ? 34 : 50, ky = o.hang ? hipY - 10 : -106, fx = o.hang ? 36 : 60, fy = o.hang ? 74 : -16; let fi = "", ff = "";
+    for (const g of [-1, 1]) { const b = bent([g * 26, hipY + 2], [g * kx, ky], [g * fx, fy], 40, pa, 14); fi += b.ink; ff += b.fill; }
+    if (!o.hang) for (const g of [-1, 1]) ff += `<path d="M${g * kx - 15} ${ky - 2} q15 -15 30 0" stroke="#fff" stroke-opacity=".3" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M${g * (kx - 22)} ${ky + 26} L${g * (fx - 21)} ${fy - 4}" stroke="#fff" stroke-opacity=".16" stroke-width="4" fill="none" stroke-linecap="round"/>`;   // a light on each knee and down the inside of each shin, so dark trousers still read as two legs
+    front = `<path d="M-30 ${hipY - 12} H30 L${fx - 22} -2 H${22 - fx} Z" fill="${pa}"/>` + fi + ff + shoeF(-fx - 4, -1, shoe, fy + 16) + shoeF(fx + 4, 1, shoe, fy + 16);
+    if (window._SEATS) window._SEATS.push({ name: o.name || "climber", pelvis: 1, thighs: 2, legsOver: 1 }); }
+  if (!o.noLegs) s += back + ink + fill + shoes; else { s = ""; front = ""; }
   if (o.labcoat && pose === "stand") { const sw = 7 * Math.sin(t * 1.9 + ph), sw2 = 6 * Math.sin(t * 2.3 + ph + 1.4), y0 = hipY - 16, hemY = -54, dk2 = o.dkcoat || "#26332B", W = "#F7F8F4";
     s += `<path d="M${-60 + lean * .5} ${y0} L${-5 + lean * .5} ${y0} L${-3 + sw * .5} ${hemY - 6} L${-8 + sw} ${hemY + 4} L${-74 + sw2} ${hemY + 8} Q${-66} ${hipY + 60} ${-60 + lean * .5} ${y0} Z" fill="${W}" ${OL(5)}/>`
       + `<path d="M${60 + lean * .5} ${y0} L${5 + lean * .5} ${y0} L${3 + sw * .5} ${hemY - 12} L${10 + sw} ${hemY - 2} L${76 + sw2} ${hemY + 2} Q${68} ${hipY + 60} ${60 + lean * .5} ${y0} Z" fill="${W}" ${OL(5)}/>`
       + `<path d="M${-66 + lean * .5} ${hipY + 4} Q${lean * .5} ${hipY + 70} ${66 + lean * .5} ${hipY + 4} L${60 + lean * .5} ${hipY + 56} Q${lean * .5} ${hipY + 84} ${-60 + lean * .5} ${hipY + 56} Z" fill="${dk2}" ${OL(5)}/>`; }
-  if (o.strap && !o.noLegs) { const [ax, ay] = o.foot ? [40, -36 - o.foot] : pose === "stand" ? [30, -36] : pose === "kneel" ? [90, -36] : pose === "crouch" ? [54, -36] : [118, -36], sw = o.strap > 1 ? 1.35 : 1; s += `<g transform="translate(${ax} ${ay}) scale(${sw} 1)">` + bandageP() + `</g>`; }
+  if (o.strap && !o.noLegs) { const [ax, ay] = o.foot ? [40, -36 - o.foot] : pose === "stand" ? [30, -36] : pose === "kneel" ? [90, -36] : pose === "crouch" ? [54, -36] : o.hang ? [38, 54] : [62, -36], sw = o.strap > 1 ? 1.35 : 1, bd = `<g transform="translate(${ax} ${ay}) scale(${sw} 1)">` + bandageP() + `</g>`; if (pose === "sit") front += bd; else s += bd; }
   // the hands' targets (a sitting figure's old targets were given for a higher seat: the upper ones come down with the body)
   const fixT = (p) => p && pose === "sit" && !o.newT && p[1] < -100 ? [p[0], p[1] + 108] : p;
-  const sL = [(turn < 0 ? -36 : -50) + lean, shY + 22], sR = [(turn > 0 ? 36 : 50) + lean, shY + 22]; let hL = fixT(o.aL) || (pose === "crouch" ? [-82, -124] : [-64 + lean * .6, hipY + 8]), hR = fixT(o.aR) || (pose === "crouch" ? [82, -124] : [64 + lean * .6, hipY + 8]);
+  const sL = [(turn < 0 ? -36 : -50) + lean, shY + 22], sR = [(turn > 0 ? 36 : 50) + lean, shY + 22]; let hL = fixT(o.aL) || (pose === "crouch" ? [-82, -124] : pose === "sit" ? [-52, -118] : [-64 + lean * .6, hipY + 8]), hR = fixT(o.aR) || (pose === "crouch" ? [82, -124] : pose === "sit" ? [52, -118] : [64 + lean * .6, hipY + 8]);
   const cuff = o.cuff || p7dk(sh, .82), hand = o.glove || sk, mk = (S, Hn, sgn, grip, noH, up) => armG(S, Hn, { armK: o.armK, sh, cuff, hand, grip, noHand: noH, labcoat: o.labcoat, up, pick: (c) => c[1] * .6 + sgn * c[0] * .5 });
   const none = (h) => ({ H: h, svg: "", hand: "", ang: 0 });
   const aLr = o.noArms ? none(hL) : mk(sL, hL, -1, o.pointL ? "point" : o.gripL, o.noHandL, o.upL), aRr = o.noArms ? none(hR) : mk(sR, hR, 1, o.pointR ? "point" : o.gripR, o.noHandR, o.upR); hL = aLr.H; hR = aRr.H;
   const hx = lean * 1.25 + turn * 9 + (talk ? .8 * Math.sin(t * 8) : 0), tilt = (o.tilt || 0) + (talk ? 1.2 * Math.sin(t * 5.3) : 0);
   s += `<rect x="${n2(hx - 15)}" y="${n2(shY - 30)}" width="30" height="46" rx="10" fill="${o.hood || o.seller ? "#1A2024" : sk}" ${OL(5)}/>`;
   // the shirt: its shoulders are rounded on the arms' roots, so a sleeve leaves it in any direction without a seam; the hem overlaps the trousers
-  const R = 18.5, wy = hipY - 4, hw = pose === "sit" ? 50 : 47;
+  const R = 18.5, wy = hipY - 4, hw = pose === "sit" ? 44 : 47;
   s += `<path d="M${n2(-24 + lean)} ${n2(shY - 10)} Q${n2(lean)} ${n2(shY + 2)} ${n2(24 + lean)} ${n2(shY - 10)} L${n2(sR[0] - 4)} ${n2(sR[1] - R)} A${R} ${R} 0 0 1 ${n2(sR[0] + 6)} ${n2(sR[1] + R - 1)} Q${n2(48 + lean * .7)} ${n2((shY + wy) / 2)} ${hw} ${wy} Q${hw + 2} ${hipY + 8} ${hw - 2} ${hipY + 12} Q0 ${hipY + 22} ${-hw + 2} ${hipY + 12} Q${-hw - 2} ${hipY + 8} ${-hw} ${wy} Q${n2(-48 + lean * .7)} ${n2((shY + wy) / 2)} ${n2(sL[0] - 6)} ${n2(sL[1] + R - 1)} A${R} ${R} 0 0 1 ${n2(sL[0] + 4)} ${n2(sL[1] - R)} Z" fill="${sh}" ${OL(5.5)}/>`;
   s += `<path d="M${n2(-17 + lean)} ${n2(shY - 9)} Q${n2(lean)} ${n2(shY + 12)} ${n2(17 + lean)} ${n2(shY - 9)}" stroke="${INK4}" stroke-width="4" fill="none" opacity=".45"/>`;
   if (o.scrubs) s += `<path d="M${-18 + lean} ${shY - 6} L${lean} ${shY + 30} L${18 + lean} ${shY - 6}" fill="${sk}" ${OL(5)}/>`;
@@ -148,6 +155,7 @@ function person(t, o = {}) { if (o.side) return personSide(t, o); SI(o.name || "
   if (o.hem) s += `<path d="M-50 ${hipY + 96} L50 ${hipY + 96} L58 ${hipY + 172} L4 ${hipY + 168} L0 ${hipY + 120} L-6 ${hipY + 170} L-60 ${hipY + 166} Z" fill="#FBFCF8" ${OL(5)}/>`;
   // the poncho: a cape over the shoulders; the two arms come out from under its edge (the sleeves are the poncho's own colour)
   if (o.poncho) s += `<path d="M${-30 + lean} ${shY - 12} Q${lean} ${shY + 8} ${30 + lean} ${shY - 12} Q${66 + lean} ${shY - 4} ${76 + lean * .7} ${shY + 60} L${88 + lean * .3} ${hipY + 96} Q${50} ${hipY + 80} ${26} ${hipY + 104} Q0 ${hipY + 84} ${-30} ${hipY + 106} Q${-58} ${hipY + 84} ${-88 + lean * .3} ${hipY + 96} L${-76 + lean * .7} ${shY + 60} Q${-66 + lean} ${shY - 4} ${-30 + lean} ${shY - 12} Z" fill="${o.poncho}" ${OL(6)}/><path d="M${-44 + lean * .6} ${shY + 56} L${-58} ${hipY + 70} M${40 + lean * .6} ${shY + 60} L${52} ${hipY + 72}" stroke="#000" stroke-opacity=".22" stroke-width="6" fill="none"/>`;
+  s += front;   // a seated figure's legs, over the body
   s += aLr.svg + aRr.svg + (o.band ? `<g transform="translate(${n2(sR[0] + 6)} ${n2(sR[1] + 34)})"><rect x="-20" y="-16" width="40" height="32" rx="5" fill="#2E9C62" ${OL(4)}/><path d="M0 -9 V9 M-9 0 H9" stroke="#fff" stroke-width="6"/></g>` : "");
   // held things sit in the hand: the thing first, then the hand again over it, so the fingers close round it
   if (o.heldR) s += `<g transform="translate(${n2(hR[0])} ${n2(hR[1])})">${o.heldR}</g>` + aRr.hand; if (o.heldL) s += `<g transform="translate(${n2(hL[0])} ${n2(hL[1])})">${o.heldL}</g>` + aLr.hand;
@@ -155,7 +163,7 @@ function person(t, o = {}) { if (o.side) return personSide(t, o); SI(o.name || "
   return `<g transform="scale(${o.flip ? -1 : 1} 1)">${s}</g>`; }
 // where a person's hand ends up, in the person's own coordinates (for laying a rope or a held thing into it): { H, ang }
 function handOf(o, side) { const pose = o.pose || "stand", hipY = pose === "kneel" ? -128 : pose === "sit" ? -42 : pose === "crouch" ? -100 : -212, shY = hipY - 150 + (o.slump ? 14 : 0) + (o.bow || 0), lean = o.lean || 0, sgn = side === "L" ? -1 : 1, turn = o.turn || 0, S = [sgn * (turn * sgn > 0 ? 36 : 50) + lean, shY + 22];
-  let T = side === "L" ? o.aL : o.aR; if (T && pose === "sit" && !o.newT && T[1] < -100) T = [T[0], T[1] + 108]; if (!T) T = [sgn * 64 + lean * .6, hipY + 8];
+  let T = side === "L" ? o.aL : o.aR; if (T && pose === "sit" && !o.newT && T[1] < -100) T = [T[0], T[1] + 108]; if (!T) T = pose === "sit" ? [sgn * 52, -118] : [sgn * 64 + lean * .6, hipY + 8];
   const K = o.armK || 1, r = ik7(S, T, 86 * K, 80 * K, (c) => c[1] * .6 + sgn * c[0] * .5); return { H: r.H, ang: Math.atan2(r.H[1] - r.E[1], r.H[0] - r.E[0]) * 180 / Math.PI }; }
 /* ---- the side view: someone travelling, facing +x (o.flip: facing -x). o.walkPh = the stride's phase (radians): 2 pi = two steps = 256 units of
    ground, so a shot that moves a walker by d (in the figure's own units) passes walkPh = d / 256 * 2 pi and the feet do not slide. o.slope = the
