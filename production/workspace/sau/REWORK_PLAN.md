@@ -86,3 +86,11 @@ From the YPP audit (production/youtube/CHANNEL_AUDIT_2026-12-23.md) and the perf
 - **Quality first:** every shot is checked before upload (arms, walking direction, maps). One good episode beats two rushed ones.
 
 - Playground scripts must be written by Opus (teacher, 23 Dec: "ensure is not written by sonnet"). Check the "model" field of every pasted Playground JSON; accept only claude-opus-*; reject and ask for a re-run if it says sonnet or haiku.
+
+## Pre-render stills gate (teacher, 23 Dec 2026: "i am having so much re-rendering due to all the wrong body design, positions, hands and other errors")
+No full render of any episode in any series until a stills sheet has been checked and passed:
+1. When the scenes are drawn, render one still per shot (mid-shot, plus the frame with the widest arm or walk pose) onto labelled contact sheets (12 a sheet, with time and scene name).
+2. Run the automatic checks first: facing_scan (movers face the way they travel), shot_rules, face_cover_scan.
+3. The main session looks at every still against this checklist: arm length and shape (no tubes or noodles), hands joined to arms (nothing floating), no extra or missing limbs, nothing through a body or prop, facing direction, bubbles clear of faces and headings, and correct science on screen.
+4. Fix, re-still only the changed shots, and pass. Only then start the full render.
+5. Every fault the teacher reports becomes a check on this list (and an automatic scan where possible), so it cannot come back.
