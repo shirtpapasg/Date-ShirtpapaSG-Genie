@@ -66,3 +66,5 @@ Storage (17 Dec): /dev/shm is wiped on every restart (lost the finished Monsoon 
 - Builds and fixes: Opus at high effort, not max.
 - Checkers: Sonnet, one contact sheet per scene plus the last 2 s of each file.
 - Queue: Nuclear EP24 final check, then the Sun EP26 and Dengue EP27 re-checks.
+
+- **No stretched arms, ever (teacher, 23 Dec 2026, on Adventure EP7 at 11:14: "do not ever build arms this way"):** never draw a limb as a long stretched tube or noodle to reach or hold something (Basil holding two magnets overhead on long rubbery arms; Glitch the robot with long pipe arms held out sideways). Arms keep the character's normal length and shape, joined at the shoulder, bending only at elbow and wrist. To reach, hold or point at something far away: move the character, bring the object close, change the camera, or use a tool or a second character. An object held overhead is small enough for normal-length arms. Applies to every series (Explained, Explored, Adventure) and every character, robots included. Check every still that has a reach, hold or point before rendering. See also the extra-arms fault in Adventure EP5.
