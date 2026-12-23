@@ -73,20 +73,25 @@ Node commands need `NODE_PATH=$(npm root -g)`.
 - **Re-rendering only some shots**: `render.js` keeps finished chunks (300 frames each) in `$RENDER_OUT/chunks_p1`; stop the run before the join, delete the chunks that cover the changed shots, and `./run_render.sh` renders only the missing ones.
 - **Chapters**: `python3 make_chapters.py [intro seconds]` writes `out/chapters.txt` in full-file times from the timeline.
 
-## The v2 people (23 Dec 2026): four heads tall, NOT YET IN THE SHOTS
-The teacher: "Use this character body proportion". `person2()` / `cast2()` in e7art2.js draw every human from one build in head-diameters
-(big head straight on a bean body, one tapered sleeve per arm ending in a mitten, thin legs from under the bean, big shoes; 4.0 heads crown
-to sole); identities come from PPL and head6 / headSide as before. Poses: stand, standF, walk (ph, slope), sit, chair, sitF (legs out
-towards us, soles showing), kneel, carried; lying = stand with `rot: -90, lying: 1, on: "stretcher"`.
+## The v2 people (23 Dec 2026): chunky, about 3.75 heads tall, NOT YET IN THE SHOTS
+The teacher: "Use this character body proportion". `person2()` / `cast2()` in e7art2.js draw every human from one build in head-diameters:
+big head straight on a big bean body (1.5 x 1.08 heads) whose lower third is the HIPS in the trousers' colour; each thigh grows out of the
+hips with no outline between; one tapered sleeve per arm, its outline open at the shoulder (no ring on the shirt), ending in a mitten with a
+thumb (`handN / handF: "point" | "pinch"`, `aimN / aimF`); short thick legs (1.43); big shoes; thin soft body outline (B2OL). Identities
+come from PPL and head6 / headSide as before. Poses: stand, standF, walk (ph, slope), sit, chair, sitF (legs out towards us, soles showing),
+kneel, carried; lying = stand with `rot: -90, lying: 1, on: "stretcher"`. The bandage (`strap`) turns with the shin.
 - AN ARM NEVER STRETCHES: shoulder to mitten centre is capped at B2ARM = 1.06 heads (sleeve + mitten = 1.2). A farther target is clamped and
   warned about in the console: move or lean the body. Carriers, helpers and rope hands must be staged within reach.
 - A figure not standing on the ground names what holds it up (`on: "seat" | "hands" | "stretcher"`). A thing that moves in a shot is declared
-  with `b2obj(name, x, y, r)` so the scan can ask for a mitten on it. Siti's grey skin is the summit cold tint only (`grey: 1`).
-- `B2K(h)` is the scale of a figure h px tall, `B2W(X, Y, h, p, flip)` turns a screen point into the figure's own coordinates for hN / hF.
-- `./mk_v2.sh [outdir]` draws the model sheet (msheet2.txt) and the four test stagings (v2tests/*.txt), then runs the scans on them.
-- `node b2scan.js exprs <files>` / `node b2scan.js shots`: ARM (cap), LIMBS (2 + 2, a named person once), SEAT (front-seated legs over the
-  body), PELVIS (bean overlaps the leg tops), SUPPORT (nobody floats), HOLD (a mitten on every declared thing), FACING (movers face the way
-  they travel; nobody travels sideways front-on), SLIDE (a traveller is in the walk pose). `shots` finds nothing until shots call cast2.
-  Still to write for step 3: the needle-turns-with-its-float scan, and the same rules for the painted buddies' paws.
+  with `b2obj(name, x, y, r)` so the scan can ask for a hand on it. Siti's grey skin is the summit cold tint only (`grey: 1`).
+- `B2K(h)` is the scale of a figure h px tall, `B2W(X, Y, h, p, flip)` turns a screen point into the figure's own coordinates.
+- `./mk_v2.sh [outdir]` draws the model sheet (msheet2.txt) and the four test stagings (v2tests/*.txt), runs the scans on them, then the
+  self-test.
+- b2scan.js measures from the record of what the rig DREW (every part goes through put(): kind, geometry, layer), not from flags:
+  ARM, LIMBS, PELVIS, SEAT, SUPPORT, HOLD, FACING, SLIDE (rules in the file's header). `node b2scan.js exprs <files>` / `shots` / `selftest`.
+  `selftest` draws v2tests/bad/<RULE>_*.txt, one deliberately broken figure each (via `_test` faults or bad staging), and every one must
+  fail its rule. `shots` finds nothing until shots call cast2. Still to write for step 3: needle-turns-with-its-float, the painted
+  buddies' paws, and the open-shoulder / thumb rules are by construction only (not measured).
+- The fix list for the re-staging is the independent review: secondbrain Plans/videos/Adventure/s1_ep07_art_review.md (sections A to H).
 The shots still call the old rig (pp / pw / evac / person): re-staging waits for the teacher's approval of the sheet, and after it the
 pre-render stills gate applies (House-Rules: contact sheets + scans handed over and passed before any run_render.sh).
