@@ -463,6 +463,14 @@ const P4 = {
     cuts: { ramp: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#FFF7E6"/><rect x="-430" y="170" width="1460" height="160" fill="#E8DCC8"/>' + TF(-690, -972, 1.2, rampSet606(0, { go: -.8, gate: 1 })) + T(930, 20, '?', 360, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
     layers: [{ cut: 'ramp', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
     words: W2('WHICH HAS', 'MORE?', { y1: 140, s1: 120, y2: 268, s2: 172 }) },
+  // P6 EP7 added 22 Dec (the new Explained P6 EP7, potential energy: elastic, gravitational, chemical; chip 'P6'): Pip big (his toy),
+  // a saturated TEAL burst (P6 EP6 before it is Basil on grape purple), WHAT IS HIDING? (the question, never the answer: no energy
+  // named), the subject: Pip's wound-up toy car, still, its clear back showing the coiled spring, on a cream panel, and a big ? (p6ep07ex/p6e07art.js)
+  p6ep07ex: { buddy: 'pip', chip: 'P6',
+    bg: { c: ['#DDFBF6', '#14B8A6', '#063B36'], at: [860, 430], rays: .22 },
+    cuts: { toy: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#FFF7E6"/><rect x="-430" y="170" width="1460" height="160" fill="#E8DCC8"/>' + TF(300, 190, 1.7, toy707(0, { wind: 1 })) + T(900, 60, '?', 360, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'toy', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('WHAT IS', 'HIDING?', { y1: 140, s1: 150, y2: 268, s2: 150 }) },
 };
 const OUT = (ep) => `${ep}/thumb_buddy.jpg`, OLD = (ep) => `${ep}/thumb_ex.jpg`;
 // register each entry with thumb_v2.js under its folder name
