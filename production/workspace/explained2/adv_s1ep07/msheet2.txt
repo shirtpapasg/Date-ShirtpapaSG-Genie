@@ -1,20 +1,20 @@
-(() => { const L = (x, y, s, z = 24) => T(x, y, s, z, "#F0E6D2", { a: "start", w: 900 }); const W = B2W;
+(() => { const L = (x, y, s, z = 24) => T(x, y, s, z, "#F0E6D2", { a: "start", w: 900 }), W = B2W, cap = (x, y, s) => T(x, y, s, 17, "#DCE3EA", { a: "middle", w: 320 });
  let s = `<rect width="1920" height="1080" fill="#5B6472"/><rect x="0" y="372" width="1920" height="6" fill="#4A525E"/><rect x="0" y="748" width="1920" height="6" fill="#4A525E"/>`;
- s += L(20, 30, "PEOPLE v2: about 4 heads tall. Each one side-on and front-on (the Gadget Seller's face is never shown)");
- const g = 350, h = 232, who = ["ayu", "guide", "lee", "siti", "climber", "ranger", "fog"], nm = ["Ayu", "Guide Joanis", "Mr Lee", "Siti", "a climber", "a ranger", "Gadget Seller"];
- who.forEach((w, i) => { const x = 95 + i * 262, ex = w === "siti" ? { grey: 1, blueLip: 1, mood: "ill" } : {}; s += cast2(0, w, x, g, h, { still: 1, ...ex }) + cast2(0, w, x + 125, g, h, { still: 1, pose: "standF", ...ex }) + T(x + 60, g + 16, nm[i], 17, "#DCE3EA", { a: "middle", w: 300 }); });
+ s += L(20, 30, "PEOPLE v2: 4 heads tall, crown to sole. Each one side-on and front-on (the Gadget Seller's face is never shown)");
+ const g = 350, h = 262, who = ["ayu", "guide", "lee", "siti", "climber", "ranger", "fog"], nm = ["Ayu", "Guide Joanis", "Mr Lee", "Siti", "a climber", "a ranger", "Gadget Seller"];
+ who.forEach((w, i) => { const x = 80 + i * 232; s += cast2(0, w, x, g, h, { still: 1 }) + cast2(0, w, x + 112, g, h, { still: 1, pose: "standF" }) + cap(x + 56, g + 16, nm[i]); });
+ s += cast2(0, "siti", 1790, g, 190, { still: 1, pose: "standF", grey: 1, blueLip: 1, mood: "ill" }) + cap(1790, g + 16, "Siti, cold (summit only)");
  s += L(20, 402, "POSES (one build for everyone): walking, seated on the ground, on a seat, seated facing us, kneeling, lying on the back, a hand on the rope, the seat carry", 22);
- const g2 = 720, h2 = 240, k2 = h2 / 440;
- s += [0, 1].map((i) => cast2(0, "ayu", 70 + i * 135, g2, h2, { still: 1, pose: "walk", ph: .9 + i * 2.2 })).join("");
- s += cast2(0, "ayu", 340, g2, h2, { still: 1, pose: "sit" }) + `<rect x="520" y="${g2 - 62}" width="96" height="62" rx="8" fill="#7A5A3A" ${OL(5)}/>` + cast2(0, "ayu", 570, g2, h2, { still: 1, pose: "chair", noShadow: 1 }) + cast2(0, "ayu", 790, g2, h2, { still: 1, pose: "sitF", strap: 1 }) + cast2(0, "lee", 990, g2, h2, { still: 1, pose: "kneel" });
- s += stretcher(1090, 1400, g2 - 60, 46) + cast2(0, "ayu", 1372, g2 - 62, h2 * .92, { still: 1, rot: -90, shut: 1, noShadow: 1, mood: "pain" });
- const rx = 1500, ry = g2 - 150; s += ropeP([1420, ry + 22], [1610, ry - 40], 4, 9) + cast2(0, "guide", rx, g2, h2, { still: 1, pose: "walk", ph: 2.4, slope: .2, hN: W(rx, g2, h2, [rx + 62, ry - 14]) });
- const cx = 1770, lift = 34, sy = g2 - lift, hA = h2 * .92, kA = B2K(hA), seatY = sy - 1.0 * 110 * kA;
- s += `<ellipse cx="${cx}" cy="${g2 + 2}" rx="150" ry="11" fill="#120E1C" opacity=".26"/>` + cast2(0, "guide", cx - 100, g2, h2, { still: 1, pose: "standF", noShadow: 1, hF: W(cx - 100, g2, h2, [cx - 40, seatY]) }) + cast2(0, 2, cx + 100, g2, h2, { still: 1, pose: "standF", noShadow: 1, hN: W(cx + 100, g2, h2, [cx + 40, seatY]) })
-  + cast2(0, "ayu", cx, sy, hA, { still: 1, pose: "carried", noShadow: 1, strap: 1, mood: "pain", hN: W(cx, sy, hA, [cx - 74, g2 - h2 * .6]), hF: W(cx, sy, hA, [cx + 74, g2 - h2 * .6]) });
+ const g2 = 722, h2 = 262, H2 = 110 * B2K(h2);
+ s += [0, 1].map((i) => cast2(0, "ayu", 70 + i * 140, g2, h2, { still: 1, pose: "walk", ph: .9 + i * 2.2 })).join("");
+ s += cast2(0, "ayu", 345, g2, h2, { still: 1, pose: "sit" }) + `<rect x="548" y="${n2(g2 - .93 * H2)}" width="100" height="${n2(.93 * H2)}" rx="8" fill="#7A5A3A" ${OL(5)}/>` + cast2(0, "ayu", 600, g2, h2, { still: 1, pose: "chair", noShadow: 1, on: "seat" }) + cast2(0, "ayu", 830, g2 - 14, h2, { still: 1, pose: "sitF", strap: 1 }) + cast2(0, "lee", 1010, g2, h2, { still: 1, pose: "kneel" });
+ s += stretcher(1090, 1400, g2 - 60, 46) + cast2(0, "ayu", 1368, g2 - 62, h2 * .88, { still: 1, rot: -90, shut: 1, noShadow: 1, mood: "pain", lying: 1, on: "stretcher" });
+ const rx = 1490, ry = g2 - .62 * h2; s += ropeP([1410, ry + 26], [1600, ry - 44], 4, 9) + cast2(0, "guide", rx, g2, h2, { still: 1, pose: "walk", ph: 2.4, slope: .2, hN: W(rx, g2, h2, [rx + 46, ry - 10]) });
+ const cx = 1740, sy = g2 - 2.25 * H2; s += `<ellipse cx="${cx}" cy="${g2 + 2}" rx="170" ry="11" fill="#120E1C" opacity=".26"/>` + cast2(0, "ayu", cx, g2, h2, { still: 1, pose: "carried", noShadow: 1, strap: 1, mood: "pain", on: "hands" })
+  + cast2(0, "guide", cx - 1.4 * H2, g2, h2, { still: 1, pose: "walk", ph: .5, noShadow: 1, hN: W(cx - 1.4 * H2, g2, h2, [cx - .45 * H2, sy]) }) + cast2(0, 2, cx + 1.4 * H2, g2, h2, { still: 1, pose: "walk", ph: 3.6, noShadow: 1, hF: W(cx + 1.4 * H2, g2, h2, [cx + .5 * H2, sy]) });
  s += L(20, 780, "THE GADGET SELLER: two arms; white lab-coat hem under the coat", 22) + L(760, 780, "SIZE: adult, child (0.8), Pip, Momo (paintings)", 22) + L(1400, 780, "HANDS: a mitten over the thing is the grip", 22);
- const g3y = 1060, h3 = 226; s += cast2(0, "fog", 110, g3y, h3, { still: 1 }) + cast2(0, "fog", 300, g3y, h3, { still: 1, pose: "standF" }) + cast2(0, "fog", 500, g3y, h3, { still: 1, pose: "walk", ph: 1.2, flip: 1 });
+ const g3y = 1062, h3 = 246; s += cast2(0, "fog", 110, g3y, h3, { still: 1 }) + cast2(0, "fog", 300, g3y, h3, { still: 1, pose: "standF" }) + cast2(0, "fog", 500, g3y, h3, { still: 1, pose: "walk", ph: 1.2, flip: 1 });
  s += cast2(0, "guide", 790, g3y, h3, { still: 1 }) + cast2(0, 3, 950, g3y, h3 * .8, { still: 1, pose: "standF" }) + bud("pip", 0, 1090, g3y + 6, 125, { flip: false }) + bud("momo", 0, 1240, g3y + 6, 135, { flip: true });
- const hx = 1560, hy = g3y - 118; s += cast2(0, "lee", 1480, g3y, h3, { still: 1, hN: W(1480, g3y, h3, [hx - 18, hy]), heldN: `<g transform="rotate(-8) scale(1.3)"><rect x="-10" y="-70" width="20" height="96" rx="8" fill="#3A3F45" ${OL(4)}/><rect x="-14" y="-92" width="28" height="30" rx="6" fill="#C9CED6" ${OL(4)}/></g>` });
- s += ropeP([1690, g3y - 230], [1700, g3y - 20], 0, 9) + cast2(0, 4, 1780, g3y, h3, { still: 1, flip: 1, hN: W(1780, g3y, h3, [1696, g3y - 120], 1), hF: W(1780, g3y, h3, [1694, g3y - 150], 1) });
+ const hx = 1532, hy = g3y - .6 * h3; s += cast2(0, "lee", 1480, g3y, h3, { still: 1, hN: W(1480, g3y, h3, [hx, hy]), heldN: `<g transform="rotate(-8) scale(1.3)"><rect x="-10" y="-70" width="20" height="96" rx="8" fill="#3A3F45" ${OL(4)}/><rect x="-14" y="-92" width="28" height="30" rx="6" fill="#C9CED6" ${OL(4)}/></g>` });
+ s += ropeP([1722, g3y - 240], [1724, g3y - 20], 0, 9) + cast2(0, 4, 1770, g3y, h3, { still: 1, flip: 1, hN: W(1770, g3y, h3, [1723, g3y - .58 * h3], 1), hF: W(1770, g3y, h3, [1723, g3y - .7 * h3], 1) });
  return s; })()
