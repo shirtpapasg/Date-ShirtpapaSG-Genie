@@ -83,6 +83,13 @@ outline between: standing, the hem covers it; seated, kneeling and carried it sh
 mark; hem to sole 1.7; shoes 0.57 x 0.45. One sleeve per arm in the jacket's own flat colour, outline open at the shoulder (no ring), the
 elbow bends when the hand is near (the arm keeps its length), small mitten with a thumb (`handN / handF: "point" | "pinch"`, `aimN / aimF`).
 ONE thin line everywhere (B2OL 3.6; b2thin() thins the heads' ink to match). Do NOT go back to a bean, a belly, or a default hunch.
+SIDE VIEW APPROVED by the teacher (23 Dec): do not change its proportions or look. Front view was rejected once ("missing shoulder
+joints": the arms were lines inside one slab). Front-on now: the body is the torso between the arms (0.68 to 0.8 wide); each sleeve leaves
+the body's top line, rounds the shoulder as one curve (no disc) and hangs OUTSIDE the torso; the inner sleeve line stops short of the armpit.
+Teacher's markup: shoulder pivots at the body's top outer corners, arms straight down OUTSIDE the body, an elbow pivot halfway down each
+arm (two equal bones, rounded corner; pivots are never drawn: `joints: 1` shows dots on the model sheet only, the scan flags it in a shot).
+`q: 1` on stand / walk = a three-quarter view (near shoulder outside the body, far arm mostly hidden; the head stays in profile). The scan's
+SHOULDER rule checks the front sleeves; sheet = model_sheet_v2_front.png (msheet2f.txt).
 Identities come from PPL and head6 / headSide as before. Poses: stand, standF, walk (ph, slope), sit, chair, sitF (legs out towards us,
 soles showing), kneel, carried; lying = stand with `rot: -90, lying: 1, on: "stretcher"`. The bandage (`strap`) turns with the shin.
 - AN ARM NEVER STRETCHES: shoulder to mitten centre is capped at B2ARM = 1.06 heads (sleeve + mitten = 1.2). A farther target is clamped and
