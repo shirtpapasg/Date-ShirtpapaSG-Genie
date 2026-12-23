@@ -471,6 +471,15 @@ const P4 = {
     cuts: { toy: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#FFF7E6"/><rect x="-430" y="170" width="1460" height="160" fill="#E8DCC8"/>' + TF(300, 190, 1.7, toy707(0, { wind: 1 })) + T(900, 60, '?', 360, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
     layers: [{ cut: 'toy', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
     words: W2('WHAT IS', 'HIDING?', { y1: 140, s1: 150, y2: 268, s2: 150 }) },
+  // P6 EP8 added 23 Dec (the new Explained P6 EP8, forms of energy: electrical, light, heat, sound; chip 'P6'): Momo big and surprised
+  // (momo_v2_surprised), a saturated ELECTRIC BLUE burst (P6 EP7 before it is Pip on teal), WHERE IS THE ENERGY? (the question, never the
+  // answer: no card picked), the subject: the three things on the table (a torch switched off, a torch switched on, a battery on its own),
+  // on a cream panel, and a big ? (p6ep08ex/p6e08art.js)
+  p6ep08ex: { buddy: 'momo_v2_surprised', chip: 'P6',
+    bg: { c: ['#E0EEFF', '#2563EB', '#0A1E4F'], at: [860, 430], rays: .22 },
+    cuts: { table: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#FFF7E6"/><rect x="-430" y="170" width="1460" height="160" fill="#E8DCC8"/>' + TF(-640, -620, .9, table808(0, { labels: false })) + T(920, 40, '?', 360, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'table', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('WHERE IS', 'THE ENERGY?', { y1: 140, s1: 150, y2: 268, s2: 124 }) },
 };
 const OUT = (ep) => `${ep}/thumb_buddy.jpg`, OLD = (ep) => `${ep}/thumb_ex.jpg`;
 // register each entry with thumb_v2.js under its folder name
