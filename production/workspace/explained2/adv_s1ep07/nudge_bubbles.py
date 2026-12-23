@@ -9,3 +9,7 @@ s = open("bubplace_p1.js").read(); i = s.index("window.BUBPLACE = ") + len("wind
 for k, y in {"a08#0": 430, "a08#1": 430, "a08#2": 430, "z08#0": 300}.items():
     if k in d: d[k]["y"] = y
 open("bubplace_p1.js", "w").write(s[:i] + json.dumps(d, separators=(",", ":")) + s[i + n:])
+# the seat carry: Ayu's bubble goes above all three heads on one line, not squeezed between the carriers' heads
+s = open("bubplace_p1.js").read(); i = s.index("window.BUBPLACE = ") + len("window.BUBPLACE = "); d, n = json.JSONDecoder().raw_decode(s[i:])
+if "x28#0" in d: d["x28#0"] = {"x": 960, "y": 170, "w": 470, "h": 102.8, "side": "b", "at": 0, "tip": [0, 190]}
+open("bubplace_p1.js", "w").write(s[:i] + json.dumps(d, separators=(",", ":")) + s[i + n:])
