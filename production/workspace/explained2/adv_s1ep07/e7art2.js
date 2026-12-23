@@ -26,7 +26,7 @@ const CU = (who, t, x = 640, o = {}) => bud(who, t, x, o.y || 1430, o.h || 1100,
 const MD = (who, t, x, o = {}) => bud(who, t, x, o.y || 1150, o.h || 700, o);
 const WD = (who, t, x, o = {}) => bud(who, t, x, o.y || 1040, o.h || 360, o);
 /* ---- the people */
-const pp = (t, who, x, y, h, o = {}) => cast6(t, who, x, y, h, o);
+const pp = (t, who, x, y, h, o = {}) => { const n = v2opts(o); if (n.walkT) n.ph = t * 7.5 * n.walkT * 1.207; return cast2(t, who, x, y, h, n); };   // every person is a v2 person (person2): the old options are translated by v2opts
 const pMD = (t, who, x, o = {}) => pp(t, who, x, o.y || 1480, o.h || 1100, o);
 const pCU = (t, who, x, o = {}) => pp(t, who, x, o.y || 1930, o.h || 1500, o);
 const L2W = (X, Y, K, [x, y], fl = 0) => [X + (fl ? -1 : 1) * x * K, Y + y * K];
@@ -160,7 +160,7 @@ function person2(t, o = {}) { SI(o.name || "the climbers"); const H = B2H, X = o
   // what is worn on the body: the guide's harness, a draped jacket, a pack; the Seller's long coat (the white lab-coat hem shows under it)
   let dress = "";
   if (o.harness) { const c1 = at(B2BODY - .12, -.36), c2 = at(.3, .4), c3 = at(B2BODY - .12, .36), c4 = at(.3, -.4), b1 = at(.3, -.5), b2 = at(.3, .5), f2 = (q) => `${n2(q[0])} ${n2(q[1])}`; dress += `<g clip-path="url(#${id}b)"><path d="M${f2(c1)} L${f2(c2)} M${f2(c3)} L${f2(c4)}" stroke="#E0812A" stroke-width="10" fill="none"/><path d="M${f2(b1)} L${f2(b2)}" stroke="#E0812A" stroke-width="11"/></g>`; }
-  let coat = ""; if (o.seller) { const q = (a, b) => { const v = at(a, b); return `${n2(v[0])} ${n2(v[1])}`; }; coat = `<path d="M${q(-.62, -.46)} L${q(-.8, -.5)} L${q(-.8, .5)} L${q(-.62, .46)} Z" fill="#F7F8F4" ${B2OL()}/><path d="M${q(.3, -.5)} L${q(-.68, -.56)} Q${q(-.74, 0)} ${q(-.68, .56)} L${q(.3, .5)} Z" fill="${sh}" ${B2OL()}/>`; }
+  let coat = ""; if (o.seller) { const q = (a, b) => { const v = at(a, b); return `${n2(v[0])} ${n2(v[1])}`; }; coat = (o.hem ? `<path d="M${q(-.62, -.46)} L${q(-.8, -.5)} L${q(-.8, .5)} L${q(-.62, .46)} Z" fill="#F7F8F4" ${B2OL()}/>` : "") + `<path d="M${q(.3, -.5)} L${q(-.68, -.56)} Q${q(-.74, 0)} ${q(-.68, .56)} L${q(.3, .5)} Z" fill="${sh}" ${B2OL()}/>`; }
   let cape = ""; if (o.cape) cape = `<path d="${b2cap(b2bow(at(B2BODY - .78, 0), at(B2BODY - .22, 0), -cv * .5), bw0 + .12 * H, bw1 + .12 * H, { e0: .05 * H, e1: .24 * H, pw: .42 })}" fill="${o.cape}" ${B2OL()}/>`;
   const pk = at(B2BODY - .32, -.42), pack = o.pack && !front ? `<path d="M${n2(pk[0])} ${n2(pk[1])} q${n2(-.3 * H)} 4 ${n2(-.28 * H)} ${n2(.44 * H)} q4 ${n2(.32 * H)} ${n2(.28 * H)} ${n2(.26 * H)} Z" fill="${o.pack}" ${B2OL()}/>` : "";
   const lieTail = o.lying && o.hairS === "tail" && !front, ho = lieTail ? { ...o, hairS: "short" } : o;   // lying on the back: the ponytail lies along the bed, it does not hang through it
@@ -175,6 +175,7 @@ function person2(t, o = {}) { SI(o.name || "the climbers"); const H = B2H, X = o
   if (A2) pArm(A2); put("head", head);
   if (o.joints) put("dots", [A0, A1].map((A) => `<circle cx="${n2(A.g.a[0])}" cy="${n2(A.g.a[1])}" r="9" fill="#2F6BFF" opacity=".75"/><circle cx="${n2(A.g.e[0])}" cy="${n2(A.g.e[1])}" r="9" fill="#FF9A2E" opacity=".8"/>`).join(""));   // the model sheet's joints diagram ONLY: pivots are never drawn in a shot
   const lift = (o.lift || 0) * H, sdw = o.noShadow ? "" : `<ellipse cx="${n2(front ? 0 : (P.over ? .55 * H : 0))}" cy="${P.sole ? 8 : 2}" rx="${n2((P.sole ? .95 : P.over && !front ? 1.15 : .62) * H)}" ry="${P.sole ? 20 : 12}" fill="#120E1C" opacity=".26"/>`;
+  window._B2LASTM = [A0.hand, A1.hand];
   if (window._B2) window._B2.push({ name: o.name || "climber", uid: o.uid, pose, H, joints: o.joints ? 1 : 0, front: front ? 1 : 0, seated: P.over ? 1 : 0, groundSeat: P.over && P.gnd ? 1 : 0, lift, slope: sl, armAsk: aLen, armOver: aOver, cap: B2ARM, on: o.on || (P.gnd && !o.lying ? "ground" : ""), parts: D.map((q, z) => { const { svg, ...g } = q; return { ...g, z }; }), hands: [A0.hg.tip, A1.hg.tip] });
   return `<g data-b2="${pose}">${sdw}<g${lift ? ` transform="translate(0 ${n2(-lift)})"` : ""}>${D.map((q) => q.svg).join("")}</g></g>`; }
 // B2K(h) = the scale of a person whose build is B2TALL units for h px (unchanged when the head shrank: the crown is now at 4.0 units, so a figure stands h * 4 / 4.15 px tall); B2W turns a point on the screen into the
@@ -182,6 +183,24 @@ function person2(t, o = {}) { SI(o.name || "the climbers"); const H = B2H, X = o
 const B2K = (h) => h / (B2TALL * B2H), B2W = (X, Y, h, p, flip) => [(p[0] - X) / B2K(h) * (flip ? -1 : 1), (p[1] - Y) / B2K(h)];
 // cast2(t, who | evacuee number, x, y, h, o): a v2 person h px tall standing, on the ground at (x, y); o.flip turns a side view to face -x
 const cast2 = (t, who, x, y, h, o = {}) => { const id = typeof who === "number" ? { name: "the climbers", skin: ["#E2B48C", "#C98F68", "#8F5F45", "#EBC9A6", "#B07A55"][who % 5], shirt: ["#6C7F8F", "#8F6C6C", "#6F8C6A", "#8C7F5A", "#5F6C8F", "#7A6A86", "#9A8F84"][(who * 3 + 1) % 7], pants: ["#3B4658", "#4A4038", "#2F3A33"][who % 3], hair: ["#2A2430", "#3A2A20", "#1F1B26", "#6E6A70"][(who * 5 + 2) % 4], hairS: ["short", "long", "bun", "tail", "short", "bald"][(who * 7 + 1) % 6], ph0: who * 1.7, mood: "worry", lamp: 1, glove: "#3A3F45", uid: who } : PPL[who];
-  const k = B2K(h), n0 = window._B2 ? window._B2.length : -1, svg = person2(t, { ...id, ...o });
+  const k = B2K(h), n0 = window._B2 ? window._B2.length : -1, svg = person2(t, { ...id, ...o }), wrap = (s) => `<g transform="translate(${n2(x)} ${n2(y)}) scale(${n2(o.flip ? -k : k)} ${n2(k)})${o.rot ? ` rotate(${o.rot})` : ""}">${s}</g>`;
+  (window._B2HANDS = window._B2HANDS || {})[typeof who === "number" ? "x" + who : who] = window._B2LASTM.map(wrap);   // the two mittens again, to lay over a thing held (handsOn)
   if (n0 >= 0 && window._B2[n0]) { const r = (o.rot || 0) * Math.PI / 180, fx = o.flip ? -1 : 1, F = window._B2[n0], W = (p) => [x + fx * k * (p[0] * Math.cos(r) - (p[1] - F.lift) * Math.sin(r)), y + k * (p[0] * Math.sin(r) + (p[1] - F.lift) * Math.cos(r))]; Object.assign(F, { key: typeof who === "number" ? "x" + who : who, x, y, k, face: F.front ? 0 : fx, rot: o.rot || 0, handsW: F.hands.map(W) }); }
   return `<g transform="translate(${n2(x)} ${n2(y)}) scale(${n2(o.flip ? -k : k)} ${n2(k)})${o.rot ? ` rotate(${o.rot})` : ""}">${svg}</g>`; };
+
+/* ---- the old calls (pp, pw, evac, fileW, pHold ...) drawn with the v2 people. v2opts turns an old person() option list into person2's:
+   side-on or three-quarter by default (the approved look); o.front = 1 for someone who faces us. Old hand targets aR / aL (own units of a
+   440-unit figure) become hN / hF; the rig clamps a reach to the arm's length, so a far target means: move the body in the shot. */
+const V2S = 456.5 / 440;
+function v2opts(o = {}) { const n = { ...o }, side = !!o.side, P = o.pose || "stand", fr = !!o.front, sc = (q) => [q[0] * V2S, q[1] * V2S];
+  if (!B2POSE[P] || P === "stand" || P === "sit" || P === "kneel") n.pose = side ? (o.walkPh !== undefined || o.walk ? "walk" : "stand") : P === "sit" ? (fr ? "sitF" : "sit") : P === "kneel" || P === "crouch" ? "kneel" : fr ? "standF" : "stand";
+  if (n.pose === "stand" && !side && o.q === undefined) n.q = 1;
+  n.ph0 = o.ph; n.ph = o.walkPh !== undefined ? o.walkPh * 1.207 : o.walk ? o.walk * 0 : 0; if (o.walk && o.walkPh === undefined) n.walkT = o.walk;
+  n.lean = o.v2lean !== undefined ? o.v2lean : n.pose === "kneel" || n.pose === "sit" || fr || side ? 0 : Math.max(-12, Math.min(16, (o.lean || 0) * .3));
+  let R = o.aR, L = o.aL; if (P === "sit" && !o.newT) { if (R && R[1] < -100) R = [R[0], R[1] + 108]; if (L && L[1] < -100) L = [L[0], L[1] + 108]; }
+  const N = fr ? L : R, F = fr ? R : L; if (N && !o.hN) n.hN = sc(N); if (F && !o.hF) n.hF = sc(F);
+  const gk = (g, pt) => pt || g === "point" ? "point" : g === "pinch" ? "pinch" : "mit", gN = fr ? o.gripL : o.gripR, gF = fr ? o.gripR : o.gripL;
+  if (!o.handN) n.handN = gk(gN, fr ? o.pointL : o.pointR); if (!o.handF) n.handF = gk(gF, fr ? o.pointR : o.pointL);
+  const hN = fr ? o.heldL : o.heldR, hF = fr ? o.heldR : o.heldL; if (hN && !o.heldN) n.heldN = hN; if (hF && !o.heldF) n.heldF = hF;
+  delete n.side; delete n.aR; delete n.aL; return n; }
+evac = function (t, i, x, y, h, o = {}) { const n = v2opts(o); if (n.walkT) n.ph = t * 7.5 * n.walkT * 1.207; return cast2(t, i, x, y, h, n); };
