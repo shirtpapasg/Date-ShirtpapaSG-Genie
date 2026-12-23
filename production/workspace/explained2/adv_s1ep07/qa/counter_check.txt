@@ -1,0 +1,10 @@
+COUNTER-EXAMPLE CHECK (every wrong idea answered within 5 s of the wrong statement)
+  ok   a03 (glitch,  170.67- 176.60) "Too small! GLITCH will make it stronger. More magnets make a compass stronger!"
+         -> counter a04 (momo) at  178.25: gap after the wrong line 1.65 s, start to start 7.58 s
+  ok   b03 (glitch,  327.61- 332.03) "GLITCH HAS MAGNET HANDS! A magnet picks up all metals!"
+         -> counter b04 (basil) at  333.98: gap after the wrong line 1.95 s, start to start 6.37 s
+  ok   e03 (glitch,  440.69- 445.38) "It stuck, so the spoon is a magnet! Spoon compass for Ayu!"
+         -> counter e04 (basil) at  446.29: gap after the wrong line 0.91 s, start to start 5.60 s
+  later c16 (fog,   78.75-  85.42) "A compass? Old news. Up there, the cold kills batteries. Batteries are what you need."
+         -> answered LATER, as the script has it, by z13 (glitch) at  712.10 (626.7 s after); its bubble carries the orange ? from its first frame
+SUMMARY: 3 wrong ideas answered at once, 1 answered later by the script, 0 over 5 s: PASS
