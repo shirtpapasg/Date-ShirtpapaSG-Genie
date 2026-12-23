@@ -20,7 +20,7 @@ const SH_COLD = () => [
   Ln("c03", "INS", ["mural", "dragon", "pearl"], "a faded mural on the rest-house wall: a dragon coiled round a pearl on a peak",
     (t) => `<rect width="1920" height="1080" fill="#5C422E"/>` + [...Array(12)].map((_, i) => `<path d="M0 ${i * 98} H1920" stroke="#4A3224" stroke-width="6"/>`).join("") + TF(860, 540, 1.3 + .002 * (t - LA("c03")), dragonMural()) + pp(t, "ayu", 1690, 1500, 1050, { flip: true, mood: "calm" }) + `<ellipse cx="960" cy="420" rx="760" ry="460" fill="#FFD98A" opacity=".07" filter="url(#b30)"/>`),
   Ln("c04", "INS", ["momo-paws", "torch", "bushes"], "PAWS-ONLY: Momo's two paws hold the torch and turn its beam on the bushes; her head in a small round portrait",
-    (t) => { const a = -8 + 5 * Math.sin(t * 1.3), q = pawIn("momo", [470, 870], a - 6, 2.5, "grip", { len: 700, split: 1 }), q2 = ["", ""];
+    (t) => { const a = -8 + 5 * Math.sin(t * 1.3), r = a * Math.PI / 180, at = (s2) => [640 + s2 * Math.cos(r), 850 + s2 * Math.sin(r)], g1 = at(-165), g2 = at(-5), q = pawAt("momo", g1[0], g1[1] + 10, -90, 2.2, "grip", { d: 56 }), q2 = pawAt("momo", g2[0], g2[1] + 10, -90, 2.2, "grip", { d: 56, up: 1 });
       return rest(t, cam6(1500, 800, 2.0)) + nightFX(.2) + q2[0] + q[0] + `<g transform="translate(640 850) rotate(${n2(a)}) scale(2.6)">${torchP(1)}</g>` + q[1] + q2[1] + budHead("momo", t, 250, 260, 130); }, { bx: 760, by: 200 }),
   Mu(MK("squeak"), "CU", ["summit-rat", "beam"], "cold", "squeak! in the beam a small furry rat with a long tail sits up and licks its whiskers",
     (t) => rest(t, cam6(1600, 850, 2.6), { blur: 6, dim: .35 }) + torchFX(1000, 640, 620, .9) + TF(940, 820, 2.5, ratP(t, { up: 1 })) + SFX(t, MK("squeak") + .15, 1520, 330, "squeak!", { size: 90 })),
@@ -51,11 +51,11 @@ const SH_COLD = () => [
       + `<path d="${b2cap(b2curve([520 + 200 * sk, -80], [760 + 330 * sk, 360], [ax - 10, ay - 70], 12), 300, 176)}" fill="#34394A" ${OL(10)}/>` + `<g transform="translate(${n2(ax)} ${n2(ay)}) rotate(${n2(fold)})"><path d="M-96 -90 H70 V-10 Q200 -6 230 60 V96 H-100 Q-118 20 -96 -90 Z" fill="#4A3628" ${OL(10)}/><path d="M-100 96 H230 V128 H-96 Z" fill="#23262E" ${OL(8)}/><path d="M-40 -60 l80 30 M-40 -20 l90 26" stroke="#E8E0D4" stroke-width="10"/><path d="M-104 -112 H78 V-70 H-104 Z" fill="#2A2E3C" ${OL(8)}/></g>` + storm(t, { fog: .25 })
       + SFX(t, MK("thud") + .3, 500, 420, "skrrt...", { size: 90 }) + SFX(t, MK("thud") + .75, 1420, 420, "THUD!", { size: 130 }); }),
   Ln("c10", "CU", ["ayu", "ankle"], "Ayu sits on the granite clutching her ankle with both hands, her eyes screwed shut, her teeth gritted",
-    (t) => summit(t, cam6(900, 760, 2.0), { blur: 4 }) + P2(t, "ayu", 700, 1030, 880, { pose: "sit", mood: "pain", strap: 0, lean: 30, tilt: 6, uN: [1.0, -.46], uF: [1.0, -.46] }) + storm(t, { fog: .25 }), { bx: 1350, by: 300 }),
+    (t) => summit(t, cam6(900, 760, 2.0), { blur: 4 }) + P2(t, "ayu", 640, 1030, 880, { pose: "sit", mood: "pain", strap: 0, lean: 24, tilt: -4, uN: [.9, -.6], uF: [.84, -.66] }) + storm(t, { fog: .25 }), { bx: 1350, by: 300 }),
   Ln("c11", "CU", ["ayu", "cut-rope"], "Ayu, still on the ground, her fist round the cut end of the rope (it runs through her fist, the frayed end above it); her eyes wide; her headlamp shows nothing but white",
-    (t) => { const X = 600, Y = 1040, h = 900, a = AT2(X, Y, h, [.84, -1.74]), fray = `M-12 -96 l-26 -34 M-12 -96 l-4 -46 M-12 -96 l20 -38`;
-      return summit(t, cam6(500, 500, 1.8), { blur: 6 }) + `<rect width="1920" height="1080" fill="#E4E8EE" opacity=".45"/>` + ropeP([a[0] + 30, a[1] + 150], [1960, 1010], 150, 24) + b2obj("rope end", a[0], a[1], 60)
-        + P2(t, "ayu", X, Y, h, { pose: "sit", mood: "alarm", strap: 0, wN: a, heldN: HELD(h, ropeP([-12, -96], [30, 150], 0, 24) + `<path d="${fray}" stroke="${INK4}" stroke-width="13" stroke-linecap="round"/><path d="${fray}" stroke="#F7F8F4" stroke-width="7" stroke-linecap="round"/>`) }) + storm(t, { fog: .35 }); }, { bx: 1420, by: 280 }),
+    (t) => { const X = 600, Y = 1040, h = 900, a = AT2(X, Y, h, [.84, -1.74]), fray = `M-30 62 l-16 8 M-30 62 l-8 16 M-30 62 l2 18`;
+      return summit(t, cam6(500, 500, 1.8), { blur: 6 }) + `<rect width="1920" height="1080" fill="#E4E8EE" opacity=".45"/>` + ropeP([a[0] + 78, a[1] + 6], [1960, 1010], 190, 24) + b2obj("rope end", a[0], a[1], 60)
+        + P2(t, "ayu", X, Y, h, { pose: "sit", mood: "alarm", strap: 0, wN: a, heldN: HELD(h, ropeP([-30, 62], [78, 6], 0, 24) + `<path d="${fray}" stroke="${INK4}" stroke-width="11" stroke-linecap="round"/><path d="${fray}" stroke="#F7F8F4" stroke-width="6" stroke-linecap="round"/>`) }) + storm(t, { fog: .35 }); }, { bx: 1420, by: 280 }),
   Ln("c12", "TWO", ["pip", "momo", "glitch", "boulder"], "Pip and Momo crouched behind a boulder, GLITCH wedged between them",
     (t) => st("boulder", cam6(960, 660, 1.4)) + g3(t, 960, 1030, 440, { faces: [[0, "sad"]] }) + MD("pip", t, 440, { y: 1100, h: 600, flip: false }) + MD("momo", t, 1490, { y: 1100, h: 600, flip: true }) + storm(t, { fog: .3, n: 45 }), { bx: 520, by: 250 }),
   Ln("c13", "MED", ["guide", "rain"], "the guide, wiping rain from her eyes with the back of her glove",
@@ -122,9 +122,9 @@ const SH_COLD2 = () => [
   Ln("c24", "MED", ["guide", "slab"], "the guide, grey-faced, looking up the slab",
     (t) => summit(t, cam6(1300, 520, 1.8), { blur: 3 }) + pMD(t, "guide", 760, { grey: 1, mood: "worry", tilt: -8 }) + storm(t, { fog: .3 }) + flashFX(t, WA("c24", "summit"), .3), { bx: 1350, by: 300 }),
   Ln("c25", "TWO", ["guide", "ayu", "ankle"], "Ayu sits on the rock; the guide kneels close beside her, bends over and presses the ankle with both gloved hands; Ayu winces",
-    (t) => { const AX = 520, AYy = 1040, h = 780, ank = AT2(AX, AYy, h, [1.15, -.4]), pr = 8 * pulse(t, WA("c25", "stand"), .2, .5), X = AX + 2.46 * U2(h), Y = 1044;
+    (t) => { const AX = 520, AYy = 1040, h = 780, ank = AT2(AX, AYy, h, [1.15, -.4]), pr = 8 * pulse(t, WA("c25", "stand"), .2, .5), X = AX + 2.86 * U2(h), Y = 1044;
       return summit(t, cam6(800, 760, 1.6), { blur: 3 }) + P2(t, "ayu", AX, AYy, h, AY({ pose: "sit", lean: -14, mood: t > WA("c25", "stand") - .2 ? "pain" : "worry", uN: [-.46, -.42] }))
-        + P2(t, "guide", X, Y, h, { pose: "kneel", flip: true, lean: 25, mood: "worry", wN: [ank[0] + 10, ank[1] - 30 + pr], wF: [ank[0] + 22, ank[1] + 4 + pr] }) + storm(t, { fog: .25, n: 40 }); }, { bx: 1300, by: 230 }),
+        + P2(t, "guide", X, Y, h, { pose: "kneel", flip: true, lean: 30, mood: "worry", wN: [ank[0] + 10, ank[1] - 30 + pr], wF: [ank[0] + 14, ank[1] - 12 + pr] }) + storm(t, { fog: .25, n: 40 }); }, { bx: 1300, by: 230 }),
   Ln("c26", "MED", ["ayu", "one-foot"], "Ayu stands on one foot, arms out for balance, then tests the other; her face goes white",
     (t) => { const u = eio(clamp((t - WA("c26", "walk")) / .5)), w = .05 * Math.sin(t * 5); return summit(t, cam6(700, 620, 1.6), { blur: 3 }) + P2(t, "ayu", 900, 1120, 1000, AY({ footUp: .3 * (1 - u), mood: "pain", skin: mix2(PPL.ayu.skin, "#B9AFA4", u), uN: [.86, -2.9 + w], uF: [-.9, -2.86 - w] })) + storm(t, { fog: .3 }); }, { bx: 1420, by: 280 }),
   Ln("c27", "CU", ["basil"], "Basil, flattened against the granite, rain running off his spines",

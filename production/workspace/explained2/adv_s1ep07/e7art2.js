@@ -107,6 +107,7 @@ function b2hand(c, u, kind, col, H, aim, inner) { const r = B2MIT * H, a = aim |
 const B2POSE = {
   stand: () => ({ hem: [0, -B2HEM], lean: -3, legs: [[null, [.1, 0]], [null, [-.12, 0]]], arms: [[-.02, -2.0], [-.12, -2.02]], gnd: 1 }),
   walk: (ph) => { const s = Math.sin(ph), c = Math.cos(ph), up = (v) => -.16 * Math.max(0, v); return { hem: [0, -B2HEM + .02 + .03 * Math.abs(s)], lean: 2, legs: [[[.08 + .3 * s, -.84 + up(c)], [.5 * s, up(c)]], [[.08 - .3 * s, -.84 + up(-c)], [-.5 * s, up(-c)]]], arms: [[-.36 * s + .06, -2.06], [.36 * s, -2.06]], gnd: 1 }; },
+  limp: () => ({ hem: [0, -B2HEM], lean: -1, legs: [[[.36, -.96], [.16, -.46]], [null, [-.06, 0]]], arms: [[-.02, -2.0], [-.12, -2.02]], gnd: 1 }),   // standing on the far leg, the near (strapped) foot held up off the ground: someone is holding her up
   sit: () => ({ hem: [0, -.23], lean: -5, legs: [[[.74, -.8], [1.18, 0]], [[.6, -.86], [.96, 0]]], arms: [[.6, -.88], [.46, -.94]], over: 1, gnd: 1 }),         // on the ground, side-on, knees up
   chair: () => ({ hem: [0, -.97], lean: -2, legs: [[[.84, -1.0], [.88, 0]], [[.72, -1.04], [.7, 0]]], arms: [[.4, -1.22], [.3, -1.26]], over: 1 }),          // on a seat .75 H high
   kneel: () => ({ hem: [0, -.85], lean: 40, legs: [[[.62, -.74], [.56, 0]], [[.2, -.17], [-.66, 0]]], arms: [[.9, -.9], [.8, -.96]], back: 1, backLeg: 1, gnd: 1 }),   // the body tilts forward as one shape; near thigh forward with the shoe flat under the knee, far shin back along the ground

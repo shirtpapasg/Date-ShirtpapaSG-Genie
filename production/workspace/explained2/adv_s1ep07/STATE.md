@@ -137,3 +137,7 @@ is waiting for a pass. Do not run `run_render.sh` before the gate sheets are pas
 - **Checklist**: `REVIEW_CHECKLIST.md` (every numbered item of the independent art review: done / partly / not done / disagreed).
 - Scan results at the gate: see the hand-over report; known flags are the paws-only "speaker not in shot" lines, the party entering
   frame in 167, clipped portrait boxes (74, 152), soft cuts on grey rock, GLITCH under his own readout (scripted).
+- **Round 2 of the gate** (coordinator's list): 163 is a support stance (pose `limp` in B2POSE: far leg stands, strapped near foot held up);
+  165 Ayu points; 79 the approved kneel at a small crack; 162 wider, a puller at the lip, climbers in the `chair` pose with feet on the wall;
+  `ropeFile` members may carry `armOver: [ux, uy]` (near arm round the one ahead, drawn last; the far fist keeps the rope);
+  nudge_bubbles.py keeps every bubble page at least 96 px from the top edge.
