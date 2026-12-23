@@ -100,7 +100,7 @@ function g3(t, x, y, h, o = {}) { window._G3ON = true;
   const k = h / 470, fl = o.flip ? -1 : 1;
   let lift = 0, rot = 0; if (!o.still) { lift = -7 * (.5 + .5 * Math.sin(t * 2.6)) * k * 2; rot = 1.4 * Math.sin(t * 1.7 + .6); }
   for (const th of o.hop || []) lift -= hop(t, th, .4) * 46 * k * 2;
-  if (m > 0) rot += .8 * Math.sin(t * 9);
+  { const sp = speaking("glitch", t); if (sp && sp.who === "glitch") rot += .8 * Math.sin(t * 9) * ss(sp.t - .04, sp.t + .3, t) * (1 - ss(sp.end - .25, sp.end + .05, t)); }   // the talking sway eases in and out over the whole line (it used to switch on and off with every open mouth: a sideways snap)
   const flick = o.bzzt !== undefined && g3Flick(t, o.bzzt);
   const scr = flick ? `<path d="M204 218 H296 A60 60 0 0 1 356 278 V310 A60 60 0 0 1 296 370 H204 A60 60 0 0 1 144 310 V278 A60 60 0 0 1 204 218 Z" fill="#E8FFF9"/><path d="M150 250 H350 M150 290 H350 M150 330 H350" stroke="#9FE9D8" stroke-width="10"/>` : g3Face(face, m, bl, t) + g3Header(o.head);
   const bulb = `<circle cx="${pose === "droop" ? 292 : 250}" cy="${pose === "droop" ? 122 : 100}" r="${n2(11 + 3 * Math.sin(t * 5))}" fill="${G3.led}" opacity="${n2(.55 + .35 * Math.sin(t * 5))}"/>`;

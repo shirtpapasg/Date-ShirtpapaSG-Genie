@@ -9,7 +9,7 @@ for b in blocks:
     if head[0] in "+-": mode, head = head[0], head[1:]
     f, id = head.split()[:2]; body = body.rstrip("\n") + "\n"
     L = open(f).read().split("\n")
-    isent = lambda l: l.startswith("  Ln(") or l.startswith("  Mu(") or l.startswith("];")
+    isent = lambda l: l.startswith("  Ln(") or l.startswith("  Mu(") or l.startswith("  trx(") or l.startswith("];")
     st = [i for i, l in enumerate(L) if l.startswith(f'  Ln("{id}"') or l.startswith(f'  Mu(MK("{id}")')]
     assert len(st) == 1, (f, id, len(st)); i = st[0]; j = i + 1
     while not isent(L[j]): j += 1

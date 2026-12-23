@@ -2,7 +2,7 @@
 
 Built line for line from the approved script (vault `Plans/videos/Adventure/s1_ep07_kinabalu_script.md`) on the EP6 2D code
 (`../adv_s1ep06/`, untouched). Rules: vault `Reference/Adventure-Rules.md`. **A preview: not uploaded, scheduled, merged or deployed.**
-137 spoken lines, word for word, in order, same speakers (`check_script.py`: 0 mismatches). Story body 13:26 (806.1 s); 18 s slate first.
+144 spoken lines, word for word, in order, same speakers (`check_script.py`: 0 mismatches). Story body 13:35 (814.7 s); 18 s slate first.
 
 The four matched voice recipes were approved by the teacher (23 Dec, "Voices are good").
 
@@ -73,7 +73,7 @@ Node commands need `NODE_PATH=$(npm root -g)`.
 - **Re-rendering only some shots**: `render.js` keeps finished chunks (300 frames each) in `$RENDER_OUT/chunks_p1`; stop the run before the join, delete the chunks that cover the changed shots, and `./run_render.sh` renders only the missing ones.
 - **Chapters**: `python3 make_chapters.py [intro seconds]` writes `out/chapters.txt` in full-file times from the timeline.
 
-## The v2 people (23 Dec 2026): upright, about 4.15 heads tall, NOT YET IN THE SHOTS
+## The v2 people (23 Dec 2026): upright, about 4.15 heads tall (IN EVERY SHOT since the re-staging, see the last section)
 The teacher: "Use this character body proportion", then two crops as THE references (a man standing with a cup; a man kneeling, reaching
 down). Take the build only, never the look. `person2()` / `cast2()` in e7art2.js draw every human from one build in head-diameters:
 round head straight on the body (no neck); the body ONE soft trapezoid (the jacket: 1.5 tall, 0.6 wide at the shoulders to 0.84 at the hem,
@@ -107,5 +107,33 @@ soles showing), kneel, carried; lying = stand with `rot: -90, lying: 1, on: "str
   fail its rule. `shots` finds nothing until shots call cast2. Still to write for step 3: needle-turns-with-its-float, the painted
   buddies' paws, and the open-shoulder / thumb rules are by construction only (not measured).
 - The fix list for the re-staging is the independent review: secondbrain Plans/videos/Adventure/s1_ep07_art_review.md (sections A to H).
-The shots still call the old rig (pp / pw / evac / person): re-staging waits for the teacher's approval of the sheet, and after it the
-pre-render stills gate applies (House-Rules: contact sheets + scans handed over and passed before any run_render.sh).
+(Superseded: the shots are re-staged, see the next section.)
+
+## Re-staging with the v2 people (23 Dec 2026): STILLS GATE, NOT RENDERED
+Every drawn human in all 191 shots is now `person2`. **No render has been made of this state**: the pre-render stills gate (House-Rules)
+is waiting for a pass. Do not run `run_render.sh` before the gate sheets are passed. Body 814.7 s, 144 lines.
+- **Helpers** (e7art2.js unless said): `P2(t, who | climber number, X, Y, h, o)` draws one v2 person (o: pose, lean, tilt, flip, mood,
+  shut, `wN / wF` hand targets in screen px, `uN / uF` in build units, `handN / handF`, `heldN / heldF` + `HELD()`, `strap`, `pack`, `on`,
+  `noArmN` then the same call with `onlyArm` to draw the near arm over someone in between). `U2(h)` = one build unit in px for a figure h
+  tall; `AT2(X, Y, h, [ux, uy])` = a screen point from build units. Old calls (`pp / pw / evac`) go through the adapter `v2opts`.
+  `handsOn()` redraws the mittens over a held thing. `OBS(svg)` marks a subject as an obstacle for the bubble layout (bubbles keep off it).
+  `CP(C, [x, y])` (e7s4.js) maps a set point to the screen for `C = cam6(cx, cy, z)`. `bearers()` (e7s4.js): two stretcher bearers facing
+  the way they walk, both fists on the poles; `ledgeCast()`: the fixed ledge group. `battInset()` (e7s3.js): the round "up on the rock"
+  inset that keeps the batteries in the picture while the nail is down the crack.
+- **Traps**: kneel `lean` is ADDED to the pose's own 40 degrees (use a negative lean for an upright helper). `framed()` (e7props.js)
+  re-frames insert shots automatically, so a prop near the frame edge can fall out of frame: look at a still. An arm target beyond 1.06
+  units is clamped and warned about: move the body. Painted buddies get no drawn limbs on a painted body: paws-only inserts + `budHead`.
+  Grave Basil is `keepPose` on his worried painting (he does not lip-sync there). The buddies' walk cycles only exist smiling.
+- **Cast**: climbers 1 to 4 are the roped party everywhere; 5 and 6 (green) are the stretcher bearers; Siti wears Mr Lee's blue jacket
+  from 61 on; Ayu's ankle is bare until the kit comes out (a01), bandaged after.
+- **Science rules in the pictures**: two touching batteries and two wires are in frame whenever the electromagnet works (inset in the
+  crack); the karabiner falls as the wire leaves the battery; the spoon compass hangs level; a needle on water always has its float.
+- **Gate tools**: `node gate.js <dir> [i0 i1]` writes one mid-shot still and the widest arm/walk frame per shot; `python3 gate_sheet.py
+  <dir>` tiles them 12 a sheet with shot number, time and scene (`mid_NN.jpg`, `wide_NN.jpg`). `COLS=n node shf.js <outdir>
+  <shot>@f1,f2 ...` = chosen fractions of chosen shots on one sheet. `python3 repshot.py <patch>` swaps a shot's code.
+- **New scan** `node rulescan.js`: PAW-COUNT (more than two limbs of one owner), PAW-BODY (a drawn paw with the same buddy's painted body),
+  PAW-LOOSE, NEEDLE (needle on water without its float); note-OWNER lists paw inserts with no portrait of the owner (not a failure).
+  Run it with `node b2scan.js shots`, `node limbcheck.js`, and (from explained2/) `node qa/facing_scan.js adv_s1ep07 1`.
+- **Checklist**: `REVIEW_CHECKLIST.md` (every numbered item of the independent art review: done / partly / not done / disagreed).
+- Scan results at the gate: see the hand-over report; known flags are the paws-only "speaker not in shot" lines, the party entering
+  frame in 167, clipped portrait boxes (74, 152), soft cuts on grey rock, GLITCH under his own readout (scripted).

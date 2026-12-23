@@ -21,7 +21,8 @@ window.SITSKIN = (who, t, name0) => { let name = name0; if (lightWin(who, t)) re
   const f = name.slice(who.length + 1); return GRAVEFR[who] && GRAVEFR[who].includes(f) ? `${who}_grave_${f.replace("sit_", "")}` : name; };
 const gv = (t, o) => { const g = t < SCN.sub.t0; return { nofx: o.nofx === undefined ? g : o.nofx, ...(o.noreact === undefined ? (g ? { noreact: 1 } : {}) : { noreact: o.noreact }) }; };
 /* ---- the buddies' framings: a buddy at (x, feet y), body h */
-const bud = (who, t, x, y, h, o = {}) => stageCast(who, x, y, h, t, { flip: o.flip === undefined ? x > 960 : o.flip, look: o.look === undefined ? (x > 960 ? -3 : 3) : o.look, poses: o.poses || [[0, "sit"]], eyes: o.eyes, held: o.held, rock: o.rock, ...gv(t, o) });
+const budNote = (who, o) => { if (typeof window !== "undefined" && window._BUDS) window._BUDS.push({ who, portrait: o.portrait ? 1 : 0 }); };   // the rule scan: which painted buddies are in the picture (portrait = head-only disc)
+const bud = (who, t, x, y, h, o = {}) => (budNote(who, o), "") + stageCast(who, x, y, h, t, { flip: o.flip === undefined ? x > 960 : o.flip, look: o.look === undefined ? (x > 960 ? -3 : 3) : o.look, poses: o.poses || [[0, "sit"]], keepPose: o.keepPose, eyes: o.eyes, held: o.held, rock: o.rock, ...gv(t, o) });
 const CU = (who, t, x = 640, o = {}) => bud(who, t, x, o.y || 1430, o.h || 1100, o);
 const MD = (who, t, x, o = {}) => bud(who, t, x, o.y || 1150, o.h || 700, o);
 const WD = (who, t, x, o = {}) => bud(who, t, x, o.y || 1040, o.h || 360, o);
@@ -131,7 +132,7 @@ function person2(t, o = {}) { SI(o.name || "the climbers"); const H = B2H, X = o
   const D = [], put = (k, svg, g = {}) => D.push({ k, svg, ...g });   // everything is drawn through put(): the record IS the drawing
   // the hips: the trousers' seat, under the hem; both legs grow out of it
   const pw_ = (o.seller ? .9 : front ? .8 : q3 ? .82 : .76) * H, pelP = b2poly([at(.2, 0), at(-.08, 0)], pw_, pw_ * .96, { e0: .1 * H, e1: .14 * H, pw: .6 }).pts, pelD = b2path(pelP), hasHips = !X.noHips;
-  const sl = o.slope || 0, leg = (i) => { let [kn, ft] = P.legs[i]; if (sl) { ft = [ft[0], ft[1] - sl * ft[0]]; if (kn) kn = [kn[0], kn[1] - sl * kn[0] * .6]; } if (q3) { const dq = i ? .2 : -.2; ft = [ft[0] + dq, ft[1]]; if (kn) kn = [kn[0] + dq, kn[1]]; } const sx = front ? (i ? .19 : -.19) : q3 ? (i ? .1 : -.12) : (i ? -.1 : .08), a0 = at(-.12, sx), a = [a0[0], a0[1] + (X.hipGap ? .9 * H : 0)], over = P.over && (front || i === 0) && !X.legsUnder, lw = .33 * H; let svg, f, sole = 0, towards, strip;
+  const sl = o.slope || 0, leg = (i) => { let [kn, ft] = P.legs[i]; if (o.footUp && i === 0 && !kn) { ft = [ft[0] + .16, ft[1] - o.footUp]; kn = [ft[0] + .12, ft[1] - .78 + o.footUp * .3]; } if (sl) { ft = [ft[0], ft[1] - sl * ft[0]]; if (kn) kn = [kn[0], kn[1] - sl * kn[0] * .6]; } if (q3) { const dq = i ? .2 : -.2; ft = [ft[0] + dq, ft[1]]; if (kn) kn = [kn[0] + dq, kn[1]]; } const sx = front ? (i ? .19 : -.19) : q3 ? (i ? .1 : -.12) : (i ? -.1 : .08), a0 = at(-.12, sx), a = [a0[0], a0[1] + (X.hipGap ? .9 * H : 0)], over = P.over && (front || i === 0) && !X.legsUnder, lw = .33 * H; let svg, f, sole = 0, towards, strip;
     const limb = (pts, w0, w1) => { const pl = b2poly(pts, w0, w1); return `<path d="${b2path(pl.pts)}" fill="${pa}"/><path d="${b2path(pl.open, 0)}" fill="none" ${B2OL()}/>`; };   // open at the hip: the thigh has no round end on the body
     if (P.sole) { f = [ft[0] * H, ft[1] * H]; const q = (u) => [a[0] + (f[0] - a[0]) * u, a[1] + (f[1] - a[1]) * u], ang = Math.atan2(f[1] - a[1], f[0] - a[0]) * 180 / Math.PI, w = (u) => (.33 + .06 * u) * H;   // a leg coming towards us: a short thigh-and-shin, then the sole
       const band = o.strap && i === 0 ? `<path d="${b2cap([q(.36), q(.76)], w(.36) + 8, w(.76) + 8)}" fill="#EFE6D0" ${B2OL()}/><g transform="translate(${n2(q(.56)[0])} ${n2(q(.56)[1])}) rotate(${n2(ang)})"><path d="M-22 -16 L-8 18 M-6 -19 L8 19 M10 -18 L22 16" stroke="#B9A77E" stroke-width="4" fill="none" stroke-linecap="round"/></g>` : "";
@@ -156,7 +157,8 @@ function person2(t, o = {}) { SI(o.name || "the climbers"); const H = B2H, X = o
     const dotU = (q) => q[0] * up[0] + q[1] * up[1], outL = dotU(pl.open[0]) >= dotU(pl.open[pl.open.length - 1]), keep = n + 17 + Math.round(n * .6), line = shd ? (outL ? pl.open.slice(0, keep) : pl.open.slice().reverse().slice(0, keep)) : pl.open, outer = shd ? (outL ? pl.open.slice(0, n) : pl.open.slice().reverse().slice(0, n)) : [];   // the outer edge runs body-top, shoulder, down the sleeve; the inner edge stops short of the armpit
     const held = extra ? "" : i ? o.heldF : o.heldN, kind = extra ? "mit" : (i ? o.handF : o.handN) || "mit", ap = extra ? null : i ? o.aimF : o.aimN, al = ap ? Math.hypot(ap[0] - T[0], ap[1] - T[1]) || 1 : 1, aim = ap ? [(ap[0] - T[0]) / al, (ap[1] - T[1]) / al] : null, hd = b2hand(T, uu, kind, mit, H, aim, front ? (i ? -1 : 1) : 1);
     return { sleeve: `<path d="${b2path(pl.pts)}" fill="${sh}"/><path d="${b2path(line, 0)}" fill="none" ${B2OL()}/>`, hand: (held ? `<g transform="translate(${n2(T[0])} ${n2(T[1])})">${held}</g>` : "") + hd[0], g: { i, a: S, b: T, e: E, len: +(dd / H).toFixed(3), w: .3, sg, outer: outer.filter((q, k) => k % 2 === 0) }, hg: { i, c: T, tip: hd[1], r: B2MIT, kind } }; };
-  const A0 = arm(0), A1 = arm(1), L0 = leg(0), L1 = X.dropLeg ? null : leg(1), A2 = X.extraArm ? arm(0, [B1[0] + .9 * H, B1[1] + .9 * H]) : null;
+  const A0 = arm(0); if (o.noArmN) { A0.sleeve = ""; A0.hand = ""; }   // noArmN: the near arm is drawn later, over whoever is in between (the same call again with onlyArm)
+  const A1 = arm(1), L0 = leg(0), L1 = X.dropLeg ? null : leg(1), A2 = X.extraArm ? arm(0, [B1[0] + .9 * H, B1[1] + .9 * H]) : null;
   // what is worn on the body: the guide's harness, a draped jacket, a pack; the Seller's long coat (the white lab-coat hem shows under it)
   let dress = "";
   if (o.harness) { const c1 = at(B2BODY - .12, -.36), c2 = at(.3, .4), c3 = at(B2BODY - .12, .36), c4 = at(.3, -.4), b1 = at(.3, -.5), b2 = at(.3, .5), f2 = (q) => `${n2(q[0])} ${n2(q[1])}`; dress += `<g clip-path="url(#${id}b)"><path d="M${f2(c1)} L${f2(c2)} M${f2(c3)} L${f2(c4)}" stroke="#E0812A" stroke-width="10" fill="none"/><path d="M${f2(b1)} L${f2(b2)}" stroke="#E0812A" stroke-width="11"/></g>`; }
@@ -170,13 +172,14 @@ function person2(t, o = {}) { SI(o.name || "the climbers"); const H = B2H, X = o
   const pArm = (A) => { put("arm", A.sleeve, A.g); put("mitten", A.hand, A.hg); }, pLeg = (Lg) => { if (Lg) { put("leg", Lg.svg, Lg.g); put("shoe", "", { i: Lg.g.i, sole: Lg.g.sole }); } }, pJoin = (Lg) => { if (Lg && Lg.join && hasHips) put("join", Lg.join, { i: Lg.g.i }); };
   const pHips = () => { if (hasHips) put("pelvis", `<path d="${pelD}" fill="${pa}" ${B2OL()}/>`, { poly: pelP.filter((q, k) => k % 2 === 0), fill: pa, bottom: pelY }); };
   const pBody = () => { if (coat) put("coat", coat); put("bean", `<clipPath id="${id}b"><path d="${body}"/></clipPath><path d="${body}" fill="${sh}" ${B2OL()}/>` + dress, { poly: bodyP.filter((q, k) => k % 2 === 0), fill: sh }); if (cape) put("cape", cape); };
-  if (!front) { pArm(A1); if (pack) put("pack", pack); pLeg(L1); if (!L0.over) pLeg(L0); pHips(); pJoin(L1); if (!L0.over) pJoin(L0); pBody(); if (L0.over) pLeg(L0); pArm(A0); }
+  if (!front) { pArm(A1); if (pack) put("pack", pack); pLeg(L1); if (!L0.over) pLeg(L0); pHips(); pJoin(L1); if (!L0.over) pJoin(L0); pBody(); if (L0.over) pLeg(L0); if (!o.armTop) pArm(A0); }
   else { const under = !L0.over; if (under) { pLeg(L0); pLeg(L1); } pHips(); if (under) { pJoin(L0); pJoin(L1); } pBody(); if (!under) { pLeg(L0); pLeg(L1); } pArm(A0); pArm(A1); }
-  if (A2) pArm(A2); put("head", head);
+  if (A2) pArm(A2); put("head", head); if (o.armTop && !front) pArm(A0);   // armTop: the near hand is at the face, in front of the head
   if (o.joints) put("dots", [A0, A1].map((A) => `<circle cx="${n2(A.g.a[0])}" cy="${n2(A.g.a[1])}" r="9" fill="#2F6BFF" opacity=".75"/><circle cx="${n2(A.g.e[0])}" cy="${n2(A.g.e[1])}" r="9" fill="#FF9A2E" opacity=".8"/>`).join(""));   // the model sheet's joints diagram ONLY: pivots are never drawn in a shot
+  if (o.onlyArm) { const keep = D.filter((q) => (q.k === "arm" || q.k === "mitten") && q.i === 0); D.length = 0; keep.forEach((q) => D.push(q)); o = { ...o, noShadow: 1 }; }
   const lift = (o.lift || 0) * H, sdw = o.noShadow ? "" : `<ellipse cx="${n2(front ? 0 : (P.over ? .55 * H : 0))}" cy="${P.sole ? 8 : 2}" rx="${n2((P.sole ? .95 : P.over && !front ? 1.15 : .62) * H)}" ry="${P.sole ? 20 : 12}" fill="#120E1C" opacity=".26"/>`;
   window._B2LASTM = [A0.hand, A1.hand];
-  if (window._B2) window._B2.push({ name: o.name || "climber", uid: o.uid, pose, H, joints: o.joints ? 1 : 0, front: front ? 1 : 0, seated: P.over ? 1 : 0, groundSeat: P.over && P.gnd ? 1 : 0, lift, slope: sl, armAsk: aLen, armOver: aOver, cap: B2ARM, on: o.on || (P.gnd && !o.lying ? "ground" : ""), parts: D.map((q, z) => { const { svg, ...g } = q; return { ...g, z }; }), hands: [A0.hg.tip, A1.hg.tip] });
+  if (window._B2 && !o.onlyArm) window._B2.push({ name: o.name || "climber", uid: o.uid, pose, H, joints: o.joints ? 1 : 0, front: front ? 1 : 0, seated: P.over ? 1 : 0, groundSeat: P.over && P.gnd ? 1 : 0, lift, slope: sl, armAsk: aLen, armOver: aOver, cap: B2ARM, on: o.on || (P.gnd && !o.lying ? "ground" : ""), parts: D.map((q, z) => { const { svg, ...g } = q; return { ...g, z }; }), hands: [A0.hg.tip, A1.hg.tip] });
   return `<g data-b2="${pose}">${sdw}<g${lift ? ` transform="translate(0 ${n2(-lift)})"` : ""}>${D.map((q) => q.svg).join("")}</g></g>`; }
 // B2K(h) = the scale of a person whose build is B2TALL units for h px (unchanged when the head shrank: the crown is now at 4.0 units, so a figure stands h * 4 / 4.15 px tall); B2W turns a point on the screen into the
 // figure's own coordinates (for hN / hF / aimN / aimF)
@@ -203,4 +206,21 @@ function v2opts(o = {}) { const n = { ...o }, side = !!o.side, P = o.pose || "st
   if (!o.handN) n.handN = gk(gN, fr ? o.pointL : o.pointR); if (!o.handF) n.handF = gk(gF, fr ? o.pointR : o.pointL);
   const hN = fr ? o.heldL : o.heldR, hF = fr ? o.heldR : o.heldL; if (hN && !o.heldN) n.heldN = hN; if (hF && !o.heldF) n.heldF = hF;
   delete n.side; delete n.aR; delete n.aL; return n; }
+/* ---- staging helpers for the v2 people. P2 = cast2 with hand targets given on the SCREEN (wN / wF, aims wAimN / wAimF) or in build units
+   of the figure (uN / uF, uAimN / uAimF); U2(h) = px per build unit; AT2 = a point of the figure (build units) on the screen; HELD = svg in
+   screen px laid in a hand (heldN / heldF), its origin at the hand's centre. */
+const U2 = (h) => B2H * B2K(h), AT2 = (X, Y, h, u, flip) => [X + (flip ? -1 : 1) * u[0] * U2(h), Y + u[1] * U2(h)];
+const HELD = (h, svg, flip) => `<g transform="scale(${n2((flip ? -1 : 1) / B2K(h))} ${n2(1 / B2K(h))})">${svg}</g>`;
+const P2 = (t, who, X, Y, h, o = {}) => { const n = { ...o }; for (const [w, k] of [["wN", "hN"], ["wF", "hF"], ["wAimN", "aimN"], ["wAimF", "aimF"]]) if (o[w]) { n[k] = B2W(X, Y, h, o[w], o.flip); delete n[w]; }
+  for (const [w, k] of [["uN", "hN"], ["uF", "hF"], ["uAimN", "aimN"], ["uAimF", "aimF"]]) if (o[w]) { n[k] = [o[w][0] * B2H, o[w][1] * B2H]; delete n[w]; } return cast2(t, who, X, Y, h, n); };
+// OBS(svg): the shot's subject, marked so the bubble layout keeps speech bubbles off it
+const OBS = (s) => `<g data-obst="prop">${s}</g>`;
+const mix2 = (a, b, u) => "#" + [1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - u) + parseInt(b.slice(i, i + 2), 16) * u).toString(16).padStart(2, "0")).join("");
 evac = function (t, i, x, y, h, o = {}) { const n = v2opts(o); if (n.walkT) n.ph = t * 7.5 * n.walkT * 1.207; return cast2(t, i, x, y, h, n); };
+
+/* the sound-word burst holds the whole word (review H51): a wide star whose INNER points lie outside the letters */
+comicWord = function (t, t0, x, y, txt, o = {}) { const d = o.d || .85, u = t - t0; if (u < 0 || u > d) return ""; const size = o.size || 92, col = o.col || P.sun, rot = o.rot === undefined ? -8 : o.rot;
+  const k = lerp(1.8, 1, eo(u / .12)) * (1 + .06 * wob(t, t0 + .12, .35)), a = 1 - ss(t0 + d - .25, t0 + d, t), sx = 1 + .18 * Math.max(0, 1 - u / .1);
+  let burst = ""; if (!o.tiny) { const hw = tw(txt, size, 700) * .56 + size * .7, hh = size * 1.2, n = 20, sq = (v) => Math.sign(v) * Math.sqrt(Math.abs(v)); for (let i = 0; i < n; i++) { const an = i * 2 * Math.PI / n + .16, r = i % 2 ? .88 : 1.07; burst += `${i ? "L" : "M"}${n2(sq(Math.cos(an)) * hw * r)} ${n2(sq(Math.sin(an)) * hh * r)} `; }
+    burst = `<path d="${burst}Z" fill="#fff" stroke="${P.ink}" stroke-width="7" stroke-linejoin="round" opacity=".95"/>`; }
+  return OP(a, TF(x, y, k, `<g transform="rotate(${rot}) scale(${n2(sx)} ${n2(2 - sx)})">${burst}<text x="0" y="${n2(size * .35)}" font-family="Fredoka" font-weight="700" font-size="${size}" text-anchor="middle" fill="${col}" stroke="${P.ink}" stroke-width="${o.tiny ? 6 : 12}" stroke-linejoin="round" paint-order="stroke" letter-spacing="2">${esc(txt)}</text></g>`)); };

@@ -123,10 +123,12 @@ E7SET.edge = () => { let s = skyG("esk7", [[0, "#4A5262"], [.55, "#AEB6C2"], [1,
   s += `<path d="M-192 700 Q300 660 700 700 Q960 690 1060 760 L1090 830 L1040 900 L1110 1000 L1060 1188 H-192 Z" fill="#8D939C" ${OL(9)}/><path d="M1060 760 L990 800 L1010 900 L960 1000 L1010 1188 H1060 L1110 1000 L1040 900 L1090 830 Z" fill="#565C66"/>` + cracks(-190, 960, 730, 1180, 20, 91);
   return s; };
 /* ---- 5. the cliff face with the ledge 3 m below the lip ---- */
-E7SET.ledge = () => { let s = skyG("lsk", [[0, "#3E4656"], [1, "#9AA3B0"]]) + cloudBand(900, "#E4E8EC", .8, 33) + cloudBand(1080, "#fff", .8, 34);
-  s += `<path d="M-192 250 Q500 210 1000 250 Q1500 290 2112 230 V1188 H-192 Z" fill="#6E747E" ${OL(9)}/><path d="M-192 250 Q500 210 1000 250 Q1500 290 2112 230 V300 Q1500 360 1000 320 Q500 280 -192 320 Z" fill="#9AA0A8" ${OL(6)}/>`;
-  for (let i = 0; i < 16; i++) s += `<path d="M${n2(-120 + i * 140 + 40 * rnd(i, 7))} ${n2(330 + 60 * rnd(i, 8))} q${n2(40 * (rnd(i, 9) - .5))} 200 ${n2(30 * (rnd(i, 10) - .5))} ${n2(420 + 300 * rnd(i, 11))}" stroke="#4A505A" stroke-width="${n2(4 + 6 * rnd(i, 12))}" fill="none" opacity=".55"/>`;
-  s += `<path d="M330 860 Q700 830 1100 852 Q1480 876 1660 850 L1620 940 Q1200 990 760 960 Q450 950 330 860 Z" fill="#9AA0A8" ${OL(9)}/><path d="M340 866 Q700 838 1100 858 Q1460 880 1650 856" stroke="#C9CED4" stroke-width="10" fill="none"/>`;
+E7SET.ledge = () => { let s = skyG("lsk", [[0, "#3E4656"], [1, "#9AA3B0"]]) + cloudBand(1040, "#E4E8EC", .8, 33) + cloudBand(1130, "#fff", .8, 34);
+  // the cliff in PROFILE: the slab's top (y 300) ends at the lip (x 900); the face drops 3 m to a ledge (y 880, out to x 1850) that is part of the same rock
+  const body = "M-192 300 L860 296 Q900 296 904 330 L892 520 L906 700 L884 850 Q884 880 930 880 L1800 878 Q1850 880 1846 930 L1820 1188 H-192 Z";
+  s += `<path d="${body}" fill="#6E747E" ${OL(9)}/>` + `<path d="M-192 300 L860 296 Q900 296 904 330 L-192 344 Z" fill="#9AA0A8" ${OL(6)}/>` + `<path d="M890 876 Q884 880 930 880 L1800 878 Q1850 880 1846 930 L1838 944 Q1400 930 900 934 Z" fill="#9AA0A8" ${OL(6)}/><path d="M930 888 L1790 886" stroke="#C9CED4" stroke-width="9" fill="none" stroke-linecap="round"/>`;
+  for (let i = 0; i < 12; i++) s += `<path d="M${n2(-120 + i * 86 + 30 * rnd(i, 7))} ${n2(370 + 60 * rnd(i, 8))} q${n2(40 * (rnd(i, 9) - .5))} 200 ${n2(30 * (rnd(i, 10) - .5))} ${n2(380 + 300 * rnd(i, 11))}" stroke="#4A505A" stroke-width="${n2(4 + 6 * rnd(i, 12))}" fill="none" opacity=".55"/>`;
+  for (let i = 0; i < 8; i++) s += `<path d="M${n2(960 + i * 112 + 30 * rnd(i, 17))} ${n2(960 + 20 * rnd(i, 18))} q${n2(30 * (rnd(i, 19) - .5))} 80 ${n2(20 * (rnd(i, 20) - .5))} ${n2(150 + 60 * rnd(i, 21))}" stroke="#4A505A" stroke-width="${n2(4 + 5 * rnd(i, 22))}" fill="none" opacity=".55"/>`;
   return s; };
 /* ---- 6. the crack's lip and a slab close up (the mug, the needle, the flat rock) ---- */
 E7SET.rock = () => { let s = `<defs>${LG6("rk7", [[0, "#7C828C"], [1, "#A4AAB2"]])}</defs>` + FULL("url(#rk7)") + cracks(-192, 2112, -100, 1180, 46, 121);
