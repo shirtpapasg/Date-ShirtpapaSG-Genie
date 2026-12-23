@@ -117,20 +117,56 @@ function pawG(who, kind = "open", up = -1, part = "all") { const c = PAW[who], o
   else if (kind === "point") { back = toe(48, -up * 12, 44 * L, 0, 9.5) + body; front = [up * 2, up * 15].map((y) => toe(40, y, 20 * L, 0, 8.6)).join("") + toe(16, up * 22, 26 * L, up * -24, 9.5); }
   else { back = toe(16, up * 24, 24 * L, up * -52, 10) + [-19, -6.5, 6.5, 19].map((y, i) => toe(48, y, (i === 0 || i === 3 ? 22 : 26) * L, (i - 1.5) * 10, 10)).join("") + body + (liz ? "" : `<ellipse cx="30" cy="2" rx="13" ry="11" fill="${c.pad}" opacity=".85"/>`); }
   return part === "back" ? back : part === "front" ? front : back + front; }
-function pawIn(who, b, ang, k = 1, kind = "open", o = {}) { const c = PAW[who], L = (o.len || 260) / k, up = o.up === undefined ? -1 : o.up, liz = who === "basil";
+// LIMB RULE (teacher, 23 Dec): in an insert only the paw / hand and a SHORT stub of forearm show: the visible forearm (wrist to the frame edge) is
+// at most 1.5 x the paw's width. limbNote records every forearm that breaks it (limbcheck.js lists them shot by shot).
+const LIMBF = 1.4;   // the visible forearm is at most this many paw-widths long (the teacher's rule says about 1.5: kept tighter)
+const limbVis = (x, y, ang) => { const r = ang * Math.PI / 180, dx = -Math.cos(r), dy = -Math.sin(r); if (!(x > 0 && x < 1920 && y > 0 && y < 1080)) return 0;
+  const tx = dx > 1e-6 ? (1920 - x) / dx : dx < -1e-6 ? -x / dx : 1e9, ty = dy > 1e-6 ? (1080 - y) / dy : dy < -1e-6 ? -y / dy : 1e9; return Math.min(tx, ty); };
+function limbNote(what, b, ang, k, w, loose) { if (typeof window === "undefined" || !window._LIMBON) return;
+  (window._LIMB = window._LIMB || []).push({ what, x: b[0], y: b[1], ang, k, w, loose: loose ? 1 : 0, vis: Math.round(limbVis(b[0], b[1], ang)), max: Math.round(LIMBF * w * k) }); }
+/* FRAME CLOSER (teacher, 23 Dec: no long forearms): a shot whose insert limbs break the rule is filmed closer, and slid so each paw sits by the
+   frame edge it comes in from. Worked out ONCE per shot (the shot is sampled over its length, so the framing never moves during it): the smallest
+   zoom z and shift (tx, ty) for which every forearm is short, every grip point stays in frame and the picture still fills the frame. Labels,
+   sound words and head portraits are not zoomed: a portrait (data-ov) stays where it was, a label or sound word moves with what it labels. */
+function frameSolve(samples) { const L = samples.filter((q) => q.x > 0 && q.x < 1920 && q.y > 0 && q.y < 1080 && !(q.loose && q.vis <= q.max)); if (!L.some((q) => q.vis > q.max)) return null; const c = .93;
+  for (let z = 1; z <= 3.6; z += .05) { let x0 = 1920 * (1 - z), x1 = 0, y0 = 1080 * (1 - z), y1 = 0, gx = 0, gy = 0;
+    for (const q of L) { const r = q.ang * Math.PI / 180, ux = -Math.cos(r), uy = -Math.sin(r), m = LIMBF * q.w * q.k * c, ex = q.x - ux * 48 * q.k, ey = q.y - uy * 48 * q.k; gx += ex / L.length; gy += ey / L.length;
+      const tX = ux > 1e-6 ? (1920 - q.x) / ux : ux < -1e-6 ? -q.x / ux : 1e9, tY = uy > 1e-6 ? (1080 - q.y) / uy : uy < -1e-6 ? -q.y / uy : 1e9;
+      if (tY <= tX) { if (uy > 0) { y0 = Math.max(y0, 1080 - z * q.y - z * m * uy); if (!q.loose) y1 = Math.min(y1, 1080 + 30 * q.k * z - z * q.y); } else { y1 = Math.min(y1, z * m * -uy - z * q.y); if (!q.loose) y0 = Math.max(y0, -30 * q.k * z - z * q.y); } }
+      else { if (ux > 0) { x0 = Math.max(x0, 1920 - z * q.x - z * m * ux); if (!q.loose) x1 = Math.min(x1, 1920 + 30 * q.k * z - z * q.x); } else { x1 = Math.min(x1, z * m * -ux - z * q.x); if (!q.loose) x0 = Math.max(x0, -30 * q.k * z - z * q.x); } }
+      if (!q.loose) { x0 = Math.max(x0, 70 - z * ex); x1 = Math.min(x1, 1850 - z * ex); y0 = Math.max(y0, 70 - z * ey); y1 = Math.min(y1, 1010 - z * ey); } }
+    if (x0 <= x1 + 1e-6 && y0 <= y1 + 1e-6) return { z: +z.toFixed(2), tx: Math.round(Math.min(x1, Math.max(x0, 960 - z * gx))), ty: Math.round(Math.min(y1, Math.max(y0, 540 - z * gy))) }; }
+  return { fail: 1 }; }
+function frameApply(s, F) { const inv = `scale(${+(1 / F.z).toFixed(6)}) translate(${-F.tx} ${-F.ty})`, re = /<g\b[^>]*>|<\/g>/g; let out = "", last = 0, depth = 0, m;
+  while ((m = re.exec(s))) { const tag = m[0]; if (tag === "</g>") { depth--; continue; } if (tag.endsWith("/>")) continue; const top = depth === 0; depth++;
+    if (!top || !/ data-(ov|lab|sfx)=/.test(tag)) continue;   // only a label / sound word / portrait that sits directly in the shot (one inside a prop, like a battery's own "1.5 V", stays part of the prop)
+    const own = (/ transform="([^"]*)"/.exec(tag) || [])[1] || "", a = / data-ov=/.test(tag) ? null : /translate\((-?[\d.]+)[ ,](-?[\d.]+)\)/.exec(own + s.slice(m.index + tag.length, m.index + tag.length + 200)); let mv = "";
+    if (a) { const ax = +a[1], ay = +a[2], nx = Math.min(1640, Math.max(280, F.z * ax + F.tx)), ny = Math.min(990, Math.max(100, F.z * ay + F.ty)); mv = ` translate(${n2(nx - ax)} ${n2(ny - ay)})`; }
+    const t2 = own ? tag.replace(/ transform="[^"]*"/, ` transform="${inv}${mv} ${own}"`) : tag.replace(/>$/, ` transform="${inv}${mv}">`);
+    out += s.slice(last, m.index) + t2; last = m.index + tag.length; }
+  return `<g transform="translate(${F.tx} ${F.ty}) scale(${F.z})">${out + s.slice(last)}</g>`; }
+function framed(render, t0, x = {}) { if (x.noFrame || typeof window === "undefined") return render; let F;
+  return (t) => { if (window._FRD) { const on = window._LIMBON; window._LIMBON = 0; try { const s = render(t); return F && !F.fail ? frameApply(s, F) : s; } finally { window._LIMBON = on; } }   // a render inside another render (a scene sampled for the buddies' places): no notes
+    window._FRD = 1; try { if (F === undefined) { F = null; const sh = (window.SHOTLIST ? SHOTLIST() : []).find((q) => Math.abs(q.t0 - t0) < 1e-3), t1 = sh ? sh.t1 : t0 + 3, on = window._LIMBON, keep = window._LIMB; window._LIMBON = 1; window._LIMB = [];
+        for (let i = 0; i <= 30; i++) { try { render(t0 + (t1 - t0) * (.005 + .033 * i)); } catch (e) {} } F = frameSolve(window._LIMB); window._LIMBON = on; window._LIMB = keep; window._BP = {}; window._SAID = {}; window._BUBAT = null;
+        (window._FRAMES = window._FRAMES || {})[t0.toFixed(2)] = F; }
+      const n0 = window._LIMBON && window._LIMB ? window._LIMB.length : -1, s = render(t); if (!F || F.fail) return s;
+      if (n0 >= 0) for (const q of window._LIMB.slice(n0)) { q.x = F.z * q.x + F.tx; q.y = F.z * q.y + F.ty; q.k *= F.z; q.vis = Math.round(limbVis(q.x, q.y, q.ang)); q.max = Math.round(LIMBF * q.w * q.k); }
+      return frameApply(s, F); } finally { window._FRD = 0; } }; }
+function pawIn(who, b, ang, k = 1, kind = "open", o = {}) { if (!o.inset) limbNote("paw " + who, b, ang, k, 62, o.loose); const c = PAW[who], L = (o.len || 260) / k, up = o.up === undefined ? -1 : o.up, liz = who === "basil";
   const hw = (x) => 25 + 15 * Math.min(1, -x / 110);   // the forearm's half-width: narrow at the wrist, fuller up the arm
-  let top = `M${-L} ${-hw(-L)}`, bot = ""; const n = Math.max(2, Math.floor(L / (liz ? 40 : 86)));
-  for (let i = 1; i <= n; i++) { const x0 = -L + (i - 1) * L / n, x1 = -L + i * L / n, xm = (x0 + x1) / 2; top += liz ? ` L${n2(xm - 6)} ${n2(-hw(xm))} L${n2(xm + 2)} ${n2(-hw(xm) - 6)} L${n2(xm + 9)} ${n2(-hw(xm))} L${n2(x1)} ${n2(-hw(x1))}` : ` Q${n2(xm - 8)} ${n2(-hw(xm) - 4)} ${n2(xm + 10)} ${n2(-hw(xm) - 5)} L${n2(xm + 4)} ${n2(-hw(xm) + 1)} L${n2(x1)} ${n2(-hw(x1))}`; }
-  for (let i = n; i >= 1; i--) { const x0 = -L + (i - 1) * L / n, x1 = -L + i * L / n, xm = (x0 + x1) / 2; bot += liz ? ` L${n2(x0)} ${n2(hw(x0))}` : ` L${n2(xm + 4)} ${n2(hw(xm) - 1)} L${n2(xm + 10)} ${n2(hw(xm) + 5)} Q${n2(xm - 8)} ${n2(hw(xm) + 4)} ${n2(x0)} ${n2(hw(x0))}`; }
+  // the outline: smooth sides with a few SOFT tufts near the wrist (23 Dec: the old zigzag read as a saw blade); the lizard: three low rounded scales
+  const tf = liz ? 5 : 8, tuft = (x, s, w = liz ? 16 : 22) => s < 0 ? ` L${n2(x - w)} ${n2(-hw(x - w))} Q${n2(x - w * .35)} ${n2(-hw(x) - tf)} ${n2(x)} ${n2(-hw(x) + 1)}` : ` L${n2(x)} ${n2(hw(x) - 1)} Q${n2(x - w * .65)} ${n2(hw(x) + tf)} ${n2(x - w)} ${n2(hw(x - w))}`;
+  const top = `M${-L} ${-hw(-L)}` + (liz ? tuft(-84, -1) + tuft(-54, -1) + tuft(-24, -1) : tuft(-70, -1) + tuft(-26, -1)), bot = (liz ? "" : tuft(-14, 1) + tuft(-58, 1)) + ` L${-L} ${hw(-L)}`;
   let arm = `<path d="${top} L2 -21 L2 21${bot} Z" fill="${c.fur}" stroke="${c.ink}" stroke-width="4.5" stroke-linejoin="round"/>`;
   arm += `<path d="M${-L + 6} ${n2(-hw(-L) * .55)} Q${-L / 2} ${n2(-hw(-L / 2) * .62)} -4 -13" stroke="${c.lite}" stroke-width="8" fill="none" stroke-linecap="round" opacity=".5"/><path d="M${-L + 6} ${n2(hw(-L) * .7)} Q${-L / 2} ${n2(hw(-L / 2) * .72)} -4 15" stroke="${c.dark}" stroke-width="7" fill="none" stroke-linecap="round" opacity=".35"/>`;
   if (who === "momo") for (let x = -34; x > -L + 20; x -= 50) arm += `<path d="M${x} ${n2(-hw(x) + 3)} q-10 ${n2(hw(x) * .6)} -2 ${n2(hw(x) * 1.05)}" stroke="${c.dark}" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M${x - 22} ${n2(hw(x) - 3)} q-8 -10 -3 -20" stroke="${c.dark}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
   else if (liz) for (let x = -20; x > -L + 16; x -= 26) arm += `<path d="M${x} ${n2(hw(x) * (Math.round(x / 26) % 2 ? -.45 : .3))} q8 -7 16 0" stroke="${c.dark}" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>`;
-  const cuff = liz ? "" : `<path d="M-10 -24 L4 -19 L0 -11 L7 -5 L1 2 L7 9 L0 15 L4 21 L-10 25 Z" fill="${c.fur}" stroke="${c.ink}" stroke-width="3.5" stroke-linejoin="round"/><path d="M-12 -21 V22" stroke="${c.fur}" stroke-width="6"/>`;
+  const cuff = liz ? "" : `<path d="M-10 -24 Q6 -22 2 -13 Q9 -8 3 0 Q9 8 2 13 Q6 22 -10 25 Z" fill="${c.fur}" stroke="${c.ink}" stroke-width="3.5" stroke-linejoin="round"/><path d="M-12 -21 V22" stroke="${c.fur}" stroke-width="6"/>`;
   const g = (inner) => `<g transform="translate(${n2(b[0])} ${n2(b[1])}) rotate(${n2(ang)}) scale(${n2(k)})">${inner}</g>`;
   return o.split ? [g(arm + pawG(who, kind, up, "back") + cuff), g(pawG(who, kind, up, "front"))] : g(arm + pawG(who, kind, up, "back") + cuff + pawG(who, kind, up, "front")); }
 // a person's sleeve, cuff and hand coming into an insert (the wrist at b, pointing along ang; k = scale: the sleeve is 28 * 1.18 * k across)
-function handIn(b, ang, k, sleeve, hand, kind = "open", o = {}) { const L = (o.len || 300) / k, up = o.up === undefined ? -1 : o.up;
+function handIn(b, ang, k, sleeve, hand, kind = "open", o = {}) { if (!o.inset) limbNote("hand", b, ang, k, 46); const L = (o.len || 300) / k, up = o.up === undefined ? -1 : o.up;
   const arm = `<path d="M${-L} -19 Q${-L / 2} -17 -8 -14 L-8 14 Q${-L / 2} 17 ${-L} 19 Z" fill="${sleeve}" stroke="${INK4}" stroke-width="3.6" stroke-linejoin="round"/><path d="M${n2(-L * .55)} -10 q8 10 0 20" stroke="${INK4}" stroke-width="2.4" fill="none" opacity=".35"/><rect x="-10" y="-14.5" width="11" height="29" rx="4" fill="${p7dk(sleeve, .82)}" stroke="${INK4}" stroke-width="3.2"/>`;
   const g = (inner) => `<g transform="translate(${n2(b[0])} ${n2(b[1])}) rotate(${n2(ang)}) scale(${n2(k * 1.18)})">${inner}</g>`;
   return o.split ? [g(arm), g(handG(hand, kind, up))] : g(arm + handG(hand, kind, up)); }
@@ -141,7 +177,7 @@ function g3Grip(gap = 6, part = "all") { const ink = "#203047", o5 = `stroke="${
   const back = `<rect x="-16" y="-17" width="14" height="34" rx="5" fill="#43C6A8" ${o5}/><rect x="-4" y="-21" width="32" height="42" rx="10" fill="#E9EEF2" ${o5}/><circle cx="12" cy="0" r="6" fill="#43C6A8" stroke="${ink}" stroke-width="3"/>`, front = fin(-1) + fin(1);
   return part === "back" ? back : part === "front" ? front : back + front; }
 // GLITCH's forearm and gripper coming into an insert (the wrist at b, pointing along ang; k = scale; the tube is 34 * k across)
-function gripIn(b, ang, k = 1, gap = 6, o = {}) { const L = (o.len || 300) / k, arm = `<path d="M${-L} -17 H-14 V17 H${-L} Z" fill="#D9E6EE" stroke="#203047" stroke-width="6" stroke-linejoin="round"/><path d="M${-L} -8 H-18" stroke="#fff" stroke-width="6" opacity=".7"/>` + [1, 2, 3].map((i) => `<path d="M${-30 * i - 14} -17 v34" stroke="#203047" stroke-width="3" opacity=".35"/>`).join("");
+function gripIn(b, ang, k = 1, gap = 6, o = {}) { if (!o.inset) limbNote("gripper", b, ang, k, 50); const L = (o.len || 300) / k, arm = `<path d="M${-L} -17 H-14 V17 H${-L} Z" fill="#D9E6EE" stroke="#203047" stroke-width="6" stroke-linejoin="round"/><path d="M${-L} -8 H-18" stroke="#fff" stroke-width="6" opacity=".7"/>` + [1, 2, 3].map((i) => `<path d="M${-30 * i - 14} -17 v34" stroke="#203047" stroke-width="3" opacity=".35"/>`).join("");
   const g = (inner) => `<g transform="translate(${n2(b[0])} ${n2(b[1])}) rotate(${n2(ang)}) scale(${n2(k)})">${inner}</g>`;
   return o.split ? [g(arm + g3Grip(gap, "back")), g(g3Grip(gap, "front"))] : g(arm + g3Grip(gap)); }
 // GLITCH's own two arms drawn live on the armless body pose ("bare"): from his shoulders to the targets (picture coordinates), each ending in a
@@ -153,7 +189,7 @@ function g3Arms(t, x, y, h, flip, TL, TR, gapL = 6, gapR = 6, still) { const k =
 // a buddy's head-only portrait (the painting cropped above the shoulders: no painted paws show), in a round frame: the speaker of a paws-only insert
 const HEADC = { pip: [.0, .70, .30], momo: [.02, .74, .27], basil: [.06, .76, .27] };
 function budHead(who, t, x, y, r = 120, o = {}) { const [dx, hy, hr] = HEADC[who], h = r / hr, id = "bh" + who + Math.round(x) + Math.round(y);
-  return `<g><circle cx="${x}" cy="${y}" r="${r + 9}" fill="#FFF8EA" stroke="${INK4}" stroke-width="6"/><clipPath id="${id}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath><g clip-path="url(#${id})"><circle cx="${x}" cy="${y}" r="${r}" fill="${o.bg || "#56607A"}"/>${bud(who, t, x - dx * h * (o.flip ? -1 : 1), y + hy * h, h, { flip: !!o.flip, poses: o.poses, eyes: o.eyes, look: o.look, nofx: 1, noreact: 1 })}</g><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${INK4}" stroke-width="5"/></g>`; }
+  return `<g data-ov="1"><circle cx="${x}" cy="${y}" r="${r + 9}" fill="#FFF8EA" stroke="${INK4}" stroke-width="6"/><clipPath id="${id}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath><g clip-path="url(#${id})"><circle cx="${x}" cy="${y}" r="${r}" fill="${o.bg || "#56607A"}"/>${bud(who, t, x - dx * h * (o.flip ? -1 : 1), y + hy * h, h, { flip: !!o.flip, poses: o.poses, eyes: o.eyes, look: o.look, nofx: 1, noreact: 1 })}</g><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${INK4}" stroke-width="5"/></g>`; }
 
 // a person whose hands are given in PICTURE coordinates (o.wL, o.wR); evw = the same for a numbered climber; hold = a split arm round a thing
 const pw = (t, who, X, Y, h, o = {}) => { const K = h / 440, c = (q) => W2L(X, Y, K, q, o.flip ? 1 : 0); return pp(t, who, X, Y, h, { newT: 1, ...o, aL: o.wL ? c(o.wL) : o.aL, aR: o.wR ? c(o.wR) : o.aR }); };
@@ -181,8 +217,8 @@ const foilDrape = (x0, x1, yT, yB) => { let top = `M${x0} ${yB} Q${x0 - 30} ${(y
 // PAWS-ONLY stroking: the thing lies from x0 to x1 at y; the LEFT paw pins its left end; the RIGHT paw (up from the frame's bottom edge) holds the
 // magnet (mag = its picture, drawn between the paw's back and its toes) and strokes left to right ON the thing, lifts, goes back high. Returns the svg.
 function strokeAt7(t, t0, per, x0, x1, y) { const u = ((t - t0) / per) % 1, v = u < 0 ? 0 : u;
-  if (v < .55) return [lerp(x0, x1, eio(v / .55)), y, 1]; const w = (v - .55) / .45; return [lerp(x1, x0, eio(w)), y - 170 * Math.sin(Math.PI * w), 0]; }
-function strokePaws(who, t, t0, per, x0, x1, y, mag, k = 2.1) { const [mx, my] = strokeAt7(t, t0, per, x0, x1, y), R = pawIn(who, [mx + 20, my + 44 * k + 26], -90, k, "grip", { len: 900, split: 1, up: -1 }), L = pawIn(who, [x0 - 250, y + 150], -32, k, "point", { len: 700, up: -1 });
+  if (v < .55) return [lerp(x0, x1, eio(v / .55)), y, 1]; const w = (v - .55) / .45; return [lerp(x1, x0, eio(w)), y - 120 * Math.sin(Math.PI * w), 0]; }
+function strokePaws(who, t, t0, per, x0, x1, y, mag, k = 2.1) { const [mx, my] = strokeAt7(t, t0, per, x0, x1, y), R = pawIn(who, [mx + 20, my + 44 * k + 26], -90, k, "grip", { len: 900, split: 1, up: -1 }), L = pawIn(who, [x0 - 80 - 58 * k, y + 24 + 12 * k], -12, k, "point", { len: 900, up: -1 });
   return L + R[0] + TF(mx, my - 30, 1, mag) + R[1]; }
 
 /* ---- holding helpers (23 Dec): a thing is always gripped by a hand / paw / gripper whose wrist is placed so the grip closes ON the thing.

@@ -3,8 +3,8 @@
 const SCOREWIN = () => [];
 const NAME6 = { heart: "Heart", pip: "Pip", momo: "Momo", basil: "Basil", glitch: "GLITCH", guide: "Guide Joanis", ayu: "Ayu", siti: "Siti", lee: "Mr Lee", climber: "Climber", fog: "Gadget Seller" };
 const KN = { INS: "INSERT", CU: "CLOSE-UP", MED: "MEDIUM", TWO: "TWO-SHOT", WIDE: "WIDE", CARD: "CARD", MOVE: "MOVE" };
-const Ln = (id, kind, subj, what, render, x = {}) => ({ t0: CB(id), kind, subj, scene: x.scene || TL.lines[id].scene, label: `${KN[kind]}: ${what} (${NAME6[TL.lines[id].who]}: ${TL.lines[id].text})`, render, ...x });
-const Mu = (t0, kind, subj, scene, what, render, x = {}) => ({ t0, kind, subj, scene, label: `${KN[kind]} (no line): ${what}`, render, ...x });
+const Ln = (id, kind, subj, what, render, x = {}) => ({ t0: CB(id), kind, subj, scene: x.scene || TL.lines[id].scene, label: `${KN[kind]}: ${what} (${NAME6[TL.lines[id].who]}: ${TL.lines[id].text})`, ...x, render: framed(render, CB(id), x) });
+const Mu = (t0, kind, subj, scene, what, render, x = {}) => ({ t0, kind, subj, scene, label: `${KN[kind]} (no line): ${what}`, ...x, render: framed(render, t0, x) });
 const M7 = (n) => MK(n);
 /* ---- serious faces: EP6's spr6 frames (the buddies' own paintings with only the mouth repainted), for the whole story; the one-off
    exceptions are the script's own small smiles: Pip's eyes opening (the "think" beat), Basil's joke (x06), Basil laughing (x15) */

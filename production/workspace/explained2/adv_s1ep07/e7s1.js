@@ -80,7 +80,7 @@ const SH_FLASH = () => [
   Ln("c17", "INS", ["seller-glove", "torch", "walkie-talkie", "glitch"], "CLOSE on the counter: the Seller's gloved hand (one short forearm in from the frame's corner) taps GLITCH's torch, then the guide's walkie-talkie, then GLITCH's chest; GLITCH's screen nods along",
     (t) => { const a = WA("c17", "torch"), b = WA("c17", "walkie-talkie"), c = WA("c17", "you"), A = [900, 742], B = [1200, 560], C = [560, 690], R0 = [1500, 300];
       const at = (p, q, t0) => { const u = eio(clamp((t - t0 + .4) / .4)); return [lerp(p[0], q[0], u), lerp(p[1], q[1], u)]; };
-      let p = t < b - .4 ? at(R0, A, a) : t < c - .4 ? at(A, B, b) : at(B, C, c); const tap = 26 * (pulse(t, a, .12, .25) + pulse(t, b, .12, .25) + pulse(t, c, .12, .25)), ang = 122, k = 5.6, r = 48 * 1.18 * k, ca = Math.cos(ang * Math.PI / 180), sa = Math.sin(ang * Math.PI / 180);
+      let p = t < b - .4 ? at(R0, A, a) : t < c - .4 ? at(A, B, b) : at(B, C, c); const tap = 26 * (pulse(t, a, .12, .25) + pulse(t, b, .12, .25) + pulse(t, c, .12, .25)), ang = 102, k = 6.4, r = 48 * 1.18 * k, ca = Math.cos(ang * Math.PI / 180), sa = Math.sin(ang * Math.PI / 180);
       const tip = [p[0] - ca * (26 - tap), p[1] - sa * (26 - tap)], w = [tip[0] - ca * r, tip[1] - sa * r];   // the finger tip hovers 26 off the thing and comes down on each tap
       const nod = 16 * (pulse(t, a + .25, .15, .4) + pulse(t, b + .25, .15, .4) + pulse(t, c + .3, .15, .4));
       return gate(t, cam6(900, 640, 1.5), { blur: 6 }) + `<path d="M-40 780 H1960 V1100 H-40 Z" fill="#A8824F" ${OL(8)}/><path d="M-40 800 H1960" stroke="#8A6238" stroke-width="8" opacity=".6"/>` + TF(880, 780, 1.7, torchP(0)) + TF(1220, 720, 1.25, radioP(3))
@@ -88,13 +88,13 @@ const SH_FLASH = () => [
         + SFX(t, a, 1040, 560, "tap", { size: 54 }) + SFX(t, b, 1420, 420, "tap", { size: 54 }) + SFX(t, c, 760, 470, "tap", { size: 54 }) + warm(t); }, { bx: 1300, by: 950 }),
   Ln("c18", "INS", ["glitch-gripper", "compass", "seller-glove", "box-of-compasses"], "GLITCH's gripper holds the group compass out and lets it go into the Seller's open glove; the glove carries it over a box already full of compasses and tips it in",
     (t) => { const t0 = LA("c18"), u = eio(clamp((t - t0) / 1.4)), rel = clamp((t - t0 - 1.5) / .25), tC = WA("c18", "one") - .2, d = eio(clamp((t - tC) / .9)), tD = WA("c18", "for") - .1, tip = eo(clamp((t - tD) / .3)), fall = clamp((t - tD - .15) / .35);
-      const sl = eio(clamp((t - t0 - 1.9) / .6)), gx = lerp(930, 1040, u) - 120 * sl, gy = lerp(880, 440, u) + 460 * sl;   // the gripper's finger tips
-      const hx = lerp(1090, 1420, d) + 520 * eio(clamp((t - tD - .5) / .6)), hy = lerp(560, 640, d) + 60 * tip;   // the glove's palm
-      const cx = rel <= 0 ? gx + 14 : fall > 0 ? 1420 - 40 * fall : hx - 30 * tip, cy = rel <= 0 ? gy - 52 : fall > 0 ? 610 + 190 * fall * fall : Math.min(hy - 52, gy - 52 + 500 * rel * rel);
-      const box = `<path d="M1090 700 H1760 L1720 1010 H1130 Z" fill="#7A5A36" ${OL(9)}/>`; let fill = ""; for (let i = 0; i < 22; i++) fill += TF(1160 + 540 * rnd(i, 3), 706 + 34 * rnd(i, 4), 1, compassP(-20 + 40 * rnd(i, 5), 56));
+      const sl = eio(clamp((t - t0 - 1.9) / .6)), gx = lerp(930, 1040, u) - 120 * sl + 260, gy = lerp(900, 520, u) + 460 * sl;   // the gripper's finger tips
+      const hx = lerp(1350, 1680, d) + 520 * eio(clamp((t - tD - .5) / .6)), hy = lerp(560, 640, d) + 60 * tip;   // the glove's palm
+      const cx = rel <= 0 ? gx + 14 : fall > 0 ? 1680 - 40 * fall : hx - 30 * tip, cy = rel <= 0 ? gy - 52 : fall > 0 ? 610 + 190 * fall * fall : Math.min(hy - 52, gy - 52 + 500 * rel * rel);
+      const box = `<path d="M1350 700 H2020 L1980 1010 H1390 Z" fill="#7A5A36" ${OL(9)}/>`; let fill = ""; for (let i = 0; i < 22; i++) fill += TF(1420 + 540 * rnd(i, 3), 706 + 34 * rnd(i, 4), 1, compassP(-20 + 40 * rnd(i, 5), 56));
       const comp = TF(cx, cy, 1, `<g transform="rotate(${n2(40 * fall + 12 * tip)})">${compassP(20 * Math.sin(t * 3) * (1 - d), 96, { rim: "#3F5A3A" })}</g>`);
-      const G = gripIn([gx - 72 * 3.6 * .259, gy + 72 * 3.6 * .966], -75, 3.6, 5 + 16 * rel, { len: 900, split: 1 }), H = handIn([hx + 190, hy + 6], 180 - 14 * tip, 6, "#4F6252", "#26292E", "flat", { len: 900, up: 1 });
-      return gate(t, cam6(960, 660, 2.0), { blur: 8 }) + `<rect x="1090" y="640" width="670" height="80" fill="#3A2C1E"/>` + fill + (fall > 0 ? comp : "") + box + H + G[0] + (fall > 0 ? "" : comp) + G[1]
+      const G = gripIn([gx - 72 * 4.2 * .259, gy + 72 * 4.2 * .966], -75, 4.2, 5 + 16 * rel, { len: 900, split: 1 }), H = handIn([hx + 190, hy + 6], 180 - 14 * tip, 6, "#4F6252", "#26292E", "flat", { len: 900, up: 1 });
+      return gate(t, cam6(960, 660, 2.0), { blur: 8 }) + `<rect x="1350" y="640" width="670" height="80" fill="#3A2C1E"/>` + fill + (fall > 0 ? comp : "") + box + H + G[0] + (fall > 0 ? "" : comp) + G[1]
         + smallTag(t, WA("c18", "star-nav"), 360, 780, "12 BATTERIES + STAR-NAV", 44) + warm(t); }, { bx: 560, by: 150 }),
 ];
 const SH_COLD2 = () => [
