@@ -480,6 +480,14 @@ const P4 = {
     cuts: { table: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#FFF7E6"/><rect x="-430" y="170" width="1460" height="160" fill="#E8DCC8"/>' + TF(-640, -620, .9, table808(0, { labels: false })) + T(920, 40, '?', 360, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
     layers: [{ cut: 'table', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
     words: W2('WHERE IS', 'THE ENERGY?', { y1: 140, s1: 150, y2: 268, s2: 124 }) },
+  // P6 EP9 added 23 Dec (the new Explained P6 EP9, energy conversion: chains, chemical potential, electrical; chip 'P6'): Basil big and
+  // surprised (basil_v2_surprised), a saturated AMBER burst (P6 EP8 before it is Momo on electric blue), TORCH ENERGY? (the question, never
+  // the answer: no chain shown), the subject: one battery torch switched on, its beam out, on a cream panel, and a big ? (p6ep08ex/p6e08art.js torch808)
+  p6ep09ex: { buddy: 'basil_v2_surprised', chip: 'P6',
+    bg: { c: ['#FFF1D6', '#F59E0B', '#5A3000'], at: [860, 430], rays: .22 },
+    cuts: { torch: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#FFF7E6"/><rect x="-430" y="170" width="1460" height="160" fill="#E8DCC8"/>' + TF(-60, 40, 1.1, torch808(0, { on: 1, beam: 520 })) + T(920, 40, '?', 360, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'torch', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('TORCH', 'ENERGY?', { y1: 140, s1: 150, y2: 268, s2: 150 }) },
 };
 const OUT = (ep) => `${ep}/thumb_buddy.jpg`, OLD = (ep) => `${ep}/thumb_ex.jpg`;
 // register each entry with thumb_v2.js under its folder name
