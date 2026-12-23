@@ -108,7 +108,7 @@ function person(t, o = {}) { if (o.side) return personSide(t, o); SI(o.name || "
   const sk = o.grey ? "#B9AFA4" : (o.skin || "#E2B48C"), sh = o.shirt || "#5B7C99", pa = o.pants || "#3B4658", ph = o.ph || 0, shoe = o.shoe || "#2A2430";
   const pose = o.pose || "stand", bob = o.still ? 0 : 1.6 * Math.sin(t * 1.7 + ph), hipY = pose === "kneel" ? -128 : pose === "sit" ? -42 : pose === "crouch" ? -100 : -212, shY = hipY - 150 + bob + (o.slump ? 14 : 0) + (o.bow || 0), hy = shY - 56, lean = o.lean || 0, turn = o.turn || 0;
   const talk = o.who && speaking(o.who, t) && speaking(o.who, t).who === o.who;
-  let s = `<ellipse cx="${pose === "sit" ? 40 : 0}" cy="2" rx="${pose === "stand" ? 92 : 130}" ry="14" fill="#120E1C" opacity=".28"/>`, ink = "", fill = "", back = "", shoes = "";
+  let s = o.noShadow ? "" : `<ellipse cx="${pose === "sit" ? 40 : 0}" cy="2" rx="${pose === "stand" ? 92 : 130}" ry="14" fill="#120E1C" opacity=".28"/>`, ink = "", fill = "", back = "", shoes = "";
   const add = (b) => { ink += b.ink; fill += b.fill; }, pel = (d) => { ink += `<path d="${d}" fill="${pa}" ${OL(9)}/>`; fill += `<path d="${d}" fill="${pa}"/>`; };
   // the pelvis and the legs: one joined trouser shape (all the outlines first, then all the colour), so the thighs grow out of the hips
   if (pose === "stand") { const f = o.foot || 0;

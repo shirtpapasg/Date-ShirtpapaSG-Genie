@@ -13,3 +13,6 @@ open("bubplace_p1.js", "w").write(s[:i] + json.dumps(d, separators=(",", ":")) +
 s = open("bubplace_p1.js").read(); i = s.index("window.BUBPLACE = ") + len("window.BUBPLACE = "); d, n = json.JSONDecoder().raw_decode(s[i:])
 if "x28#0" in d: d["x28#0"] = {"x": 960, "y": 170, "w": 470, "h": 102.8, "side": "b", "at": 0, "tip": [0, 190]}
 open("bubplace_p1.js", "w").write(s[:i] + json.dumps(d, separators=(",", ":")) + s[i + n:])
+s = open("bubplace_p1.js").read(); i = s.index("window.BUBPLACE = ") + len("window.BUBPLACE = "); d, n = json.JSONDecoder().raw_decode(s[i:])
+if "r12#2" in d: d["r12#2"]["x"] = round(d["r12#2"]["x"] - 30, 1)
+open("bubplace_p1.js", "w").write(s[:i] + json.dumps(d, separators=(",", ":")) + s[i + n:])
