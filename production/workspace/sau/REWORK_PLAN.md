@@ -84,3 +84,5 @@ From the YPP audit (production/youtube/CHANNEL_AUDIT_2026-12-23.md) and the perf
 - **Judging:** ignore the first 48 h. Compare at day 7 against the same pillar (Explained P-level, Explored, Adventure), not the channel average.
 - **Weak videos:** at most one cheap thumbnail test (Studio Test & compare), otherwise move on. Effort goes into the next upload.
 - **Quality first:** every shot is checked before upload (arms, walking direction, maps). One good episode beats two rushed ones.
+
+- Playground scripts must be written by Opus (teacher, 23 Dec: "ensure is not written by sonnet"). Check the "model" field of every pasted Playground JSON; accept only claude-opus-*; reject and ask for a re-run if it says sonnet or haiku.
