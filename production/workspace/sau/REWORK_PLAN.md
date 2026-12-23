@@ -70,3 +70,17 @@ Storage (17 Dec): /dev/shm is wiped on every restart (lost the finished Monsoon 
 - **No stretched arms, ever (teacher, 23 Dec 2026, on Adventure EP7 at 11:14: "do not ever build arms this way"):** never draw a limb as a long stretched tube or noodle to reach or hold something (Basil holding two magnets overhead on long rubbery arms; Glitch the robot with long pipe arms held out sideways). Arms keep the character's normal length and shape, joined at the shoulder, bending only at elbow and wrist. To reach, hold or point at something far away: move the character, bring the object close, change the camera, or use a tool or a second character. An object held overhead is small enough for normal-length arms. Applies to every series (Explained, Explored, Adventure) and every character, robots included. Check every still that has a reach, hold or point before rendering. See also the extra-arms fault in Adventure EP5.
 
 - **Face the way you walk (teacher, 23 Dec 2026, Adventure EP7 roped climbers: "walking backwards again"):** a moving character faces the direction of travel (body and feet turned that way); a line of walkers is drawn side-on or from behind, never facing the camera while sliding sideways. Face the camera only when walking toward it or standing still. Check every walk or run shot before rendering.
+
+## Channel strategy lessons for every new episode (teacher, 23 Dec 2026: "Learn from all these prompts when creating the new episodes")
+From the YPP audit (production/youtube/CHANNEL_AUDIT_2026-12-23.md) and the performance review of 23 Dec:
+- **Topic:** stay close to the syllabus and a child's own life (body, health, germs, Singapore weather, mould). Abstract adult topics (nuclear waste, trusting AI) drew the fewest views. Frame any such topic through a child's question.
+- **Distinct episodes:** every episode asks its own question and ends differently from the last (not the same "Heart explains, buddies cheer" close). No swapped-prop repeats.
+- **Titles:** lead with the specific hook in plain kid words. Series name and episode number go at the end. Never start several titles with the same two words.
+- **Thumbnails:** one object, one face, at most 3 words, readable on a phone.
+- **Descriptions:** 2-3 lines of episode-specific facts, the twist, a source line and "what is new in this episode". No hashtag dumps, no copied boilerplate on top.
+- **Human angle:** each episode includes one real, anonymised pupil misconception or a PSLE-style trap answer that the buddies work through. This is the thing an AI or search answer cannot give.
+- **Community posts:** each episode comes with 2-3 standalone posts (a quiz, a 3-slide carousel, or a one-slide hook) built from its facts. Never only "go watch".
+- **Shorts:** each Short is a standalone hook with its own answer. Do not spend build time on Shorts until they show views.
+- **Judging:** ignore the first 48 h. Compare at day 7 against the same pillar (Explained P-level, Explored, Adventure), not the channel average.
+- **Weak videos:** at most one cheap thumbnail test (Studio Test & compare), otherwise move on. Effort goes into the next upload.
+- **Quality first:** every shot is checked before upload (arms, walking direction, maps). One good episode beats two rushed ones.
