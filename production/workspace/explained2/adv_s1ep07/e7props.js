@@ -3,29 +3,9 @@
 const STEEL = "#6F7883", STEELD = "#454D57", ALU = "#D6E2EC", COPPER = "#C9783A", FUR = { pip: "#C4C3D6", momo: "#E8622F", basil: "#7FA398" };
 const stroke2 = (d, c, w) => `<path d="${d}" stroke="${INK4}" stroke-width="${w + 8}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
 const ropeP = (a, b, sag = 0, w = 12) => { const d = `M${n2(a[0])} ${n2(a[1])} Q${n2((a[0] + b[0]) / 2)} ${n2((a[1] + b[1]) / 2 + sag)} ${n2(b[0])} ${n2(b[1])}`; return `<path d="${d}" stroke="${INK4}" stroke-width="${w + 7}" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#F7F8F4" stroke-width="${w}" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#C3C8CC" stroke-width="3" fill="none" stroke-dasharray="14 12"/>`; };
-// a reaching limb from a (root) to b (wrist): tapered, with a soft bend at the elbow (the elbow drops); returns the svg and a point-at(u)
-function reachLimb(a, b, w, col) { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1; let px = -dy / L, py = dx / L; if (py < 0 || (py === 0 && px < 0)) { px = -px; py = -py; }
-  const bd = Math.min(L * .15, 120), c = [(a[0] + b[0]) / 2 + px * bd * 2, (a[1] + b[1]) / 2 + py * bd * 2], wa = w * (L > 260 ? 1.42 : 1.15), wm = w * 1.02, wb = w * .72;
-  const nor = (p, q) => { const x = q[0] - p[0], y = q[1] - p[1], l = Math.hypot(x, y) || 1; return [-y / l, x / l]; }, n0 = nor(a, c), n1 = nor(c, b), nm = nor(a, b);
-  const O = (p, n, hw, s) => `${n2(p[0] + s * n[0] * hw)} ${n2(p[1] + s * n[1] * hw)}`;
-  const d = `M${O(a, n0, wa / 2, 1)} Q${O(c, nm, wm / 2, 1)} ${O(b, n1, wb / 2, 1)} L${O(b, n1, wb / 2, -1)} Q${O(c, nm, wm / 2, -1)} ${O(a, n0, wa / 2, -1)} A${n2(wa / 2)} ${n2(wa / 2)} 0 0 1 ${O(a, n0, wa / 2, 1)} Z`;
-  const at = (u) => [(1 - u) * (1 - u) * a[0] + 2 * u * (1 - u) * c[0] + u * u * b[0], (1 - u) * (1 - u) * a[1] + 2 * u * (1 - u) * c[1] + u * u * b[1]];
-  return { svg: `<path d="${d}" fill="${col}" ${OL(6)}/>`, at, wm }; }
-// ---------- the hands of the buddies in inserts and over held things (the paintings are never redrawn: these are separate paws)
-// an arm from a (off frame, or the shoulder) to b, ending in a paw with toes pointing along the arm. w = arm width.
-function pawArm(who, a, b, w = 90) { const c = FUR[who], ang = Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI, k = w / 90;
-  const r = reachLimb(a, b, w, c), p = r.at(.46), q = r.at(.56);
-  return r.svg + (who === "momo" ? `<path d="M${n2(p[0])} ${n2(p[1])} L${n2(q[0])} ${n2(q[1])}" stroke="#B83F1E" stroke-width="${n2(r.wm - 5)}"/>` : "")
-    + `<g transform="translate(${n2(b[0])} ${n2(b[1])}) rotate(${n2(ang)}) scale(${n2(k)})"><ellipse cx="10" cy="0" rx="62" ry="54" fill="${c}" ${OL(6)}/>` + [-34, -11, 12, 35].map((y, i) => `<ellipse cx="${n2(58 - Math.abs(i - 1.5) * 9)}" cy="${y}" rx="21" ry="13" fill="${c}" ${OL(5)}/>`).join("") + `</g>`; }
-// two small paws laid over a thing a buddy holds (x, y = the middle of the thing's near side; s = the half distance between the paws)
-const pawsOn = (who, x, y, s, k = 1) => [-1, 1].map((g) => `<g transform="translate(${n2(x + g * s)} ${n2(y)}) scale(${n2(k * g)} ${n2(k)})"><ellipse cx="6" cy="0" rx="30" ry="24" fill="${FUR[who]}" ${OL(4)}/>` + [-13, 0, 13].map((dy) => `<ellipse cx="-18" cy="${dy}" rx="13" ry="7" fill="${FUR[who]}" ${OL(3)}/>`).join("") + `</g>`).join("");
-// GLITCH's clamp on an arm from a to b (the jaws close round b); open 0..1
-function clampArm(a, b, open = 0, w = 60) { const ang = Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI, g = 14 + 30 * open;
-  return stroke2(`M${n2(a[0])} ${n2(a[1])} L${n2(b[0])} ${n2(b[1])}`, "#E9EEF2", w) + `<g transform="translate(${n2(b[0])} ${n2(b[1])}) rotate(${n2(ang)}) scale(${n2(w / 60)})"><circle r="40" fill="#43C6A8" ${OL(6)}/>` + [-1, 1].map((s) => stroke2(`M22 ${s * 26} Q76 ${s * (30 + g)} 98 ${s * g}`, "#E9EEF2", 24)).join("") + `</g>`; }
-// a person's gloved hand reaching in from a to b (inserts)
-function gloveArm(a, b, sleeve, glove, w = 110) { const ang = Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI, k = w / 110;
-  const r = reachLimb(a, b, w, sleeve);
-  return r.svg + `<g transform="translate(${n2(b[0])} ${n2(b[1])}) rotate(${n2(ang)}) scale(${n2(k)})"><rect x="-34" y="-58" width="30" height="116" rx="10" fill="${glove}" ${OL(6)}/><ellipse cx="34" cy="0" rx="60" ry="48" fill="${glove}" ${OL(6)}/>` + [-30, -6, 18].map((y) => `<rect x="62" y="${y}" width="62" height="23" rx="11" fill="${glove}" ${OL(5)}/>`).join("") + `<ellipse cx="42" cy="48" rx="38" ry="17" fill="${glove}" ${OL(5)} transform="rotate(22 42 48)"/></g>`; }
+// (23 Dec: the old reaching-arm helpers (a tube arm from a far point to a wrist; a paw, clamp or glove on the end of one; loose paws laid on a painting)
+// were DELETED. The teacher: "do not ever build arms this way". Use pawIn / handIn / gripIn (a short forearm in from the frame edge), g3H (GLITCH's own
+// two arms) or a person's own rig arm.)
 // ---------- compasses, magnets, needle, pins, mug, cap
 function compassP(a, r = 60, o = {}) { return `<circle r="${r}" fill="${o.rim || "#C9A24A"}" ${OL(Math.max(3, r / 12))}/><circle r="${n2(r * .78)}" fill="#F4F1EA" ${OL(3)}/><g data-lab="1">${r > 45 ? T(0, -r * .48, "N", r * .26, "#26332B") : ""}</g><g transform="rotate(${n2(a)})"><path d="M0 ${n2(-r * .68)} L${n2(r * .16)} 0 L${n2(-r * .16)} 0 Z" fill="#E5484D" ${OL(2.5)}/><path d="M0 ${n2(r * .68)} L${n2(r * .16)} 0 L${n2(-r * .16)} 0 Z" fill="#AEB7C2" ${OL(2.5)}/></g><circle r="${n2(r * .09)}" fill="#C9A24A" ${OL(2)}/>`; }
 const keyringP = (a, r = 60) => `<path d="M0 ${-r - 8} v-24" stroke="${INK4}" stroke-width="9"/><circle cy="${-r - 56}" r="24" fill="none" stroke="${INK4}" stroke-width="13"/><circle cy="${-r - 56}" r="24" fill="none" stroke="#C9CED6" stroke-width="6"/>` + compassP(a, r, { rim: "#3E9A8C" });
@@ -41,9 +21,13 @@ const pinP = () => `<path d="M-60 0 Q-20 -30 56 -6 M-60 0 Q-20 26 60 6 M-60 0 a1
 const mugP = (t, o = {}) => `<path d="M124 -180 q80 0 80 60 q0 60 -88 64" stroke="${INK4}" stroke-width="36" fill="none"/><path d="M124 -180 q80 0 80 60 q0 60 -88 64" stroke="#E8883A" stroke-width="24" fill="none"/><path d="M-130 -220 L-112 0 Q0 22 112 0 L130 -220 Z" fill="#E8883A" opacity=".92" ${OL(7)}/>` + (o.empty ? "" : `<ellipse cx="0" cy="-200" rx="122" ry="24" fill="#6FA8BC" ${OL(4)}/><ellipse cx="-36" cy="-206" rx="40" ry="6" fill="#fff" opacity=".45"/>`) + `<ellipse cx="0" cy="-220" rx="130" ry="28" fill="none" stroke="${INK4}" stroke-width="7"/><path d="M-96 -180 L-84 -30" stroke="#FFD9B0" stroke-width="12" stroke-linecap="round" opacity=".7"/>`;
 const capTopP = (r = 70) => `<ellipse cx="0" cy="8" rx="${r}" ry="${n2(r * .42)}" fill="#2F6E9C" ${OL(5)}/><ellipse cx="0" cy="0" rx="${r}" ry="${n2(r * .4)}" fill="#4C9ACB" ${OL(5)}/>` + [...Array(16)].map((_, i) => { const a = i / 16 * 6.283; return `<circle cx="${n2(Math.cos(a) * r * .93)}" cy="${n2(Math.sin(a) * r * .36 + 4)}" r="${n2(r * .045)}" fill="#2F6E9C"/>`; }).join("");
 // ---------- karabiners: STEEL = dark, thick, with a knurled screw sleeve; ALUMINIUM = pale, shiny, a wire gate
-function karabP(kind, k = 1) { const st = kind === "steel", c = st ? STEEL : ALU, w = st ? 30 : 24;
-  const body = "M-46 -20 Q-60 -130 10 -130 Q76 -128 66 -40 L44 80 Q34 128 -12 124 Q-56 118 -52 60";
-  return `<g transform="scale(${n2(k)})">` + stroke2(body, c, w) + (st ? stroke2("M-52 60 L-46 -20", STEELD, 24) + stroke2("M-50 10 L-48 -4", "#8C96A2", 30) + [0, 1, 2, 3, 4].map((i) => `<path d="M-64 ${-12 + i * 7} h30" stroke="${INK4}" stroke-width="2.5"/>`).join("") : `<path d="M-52 60 L-46 -20 M-30 56 L-26 -14" stroke="${INK4}" stroke-width="9" stroke-linecap="round"/><path d="M-52 60 L-46 -20 M-30 56 L-26 -14" stroke="#EDF3F8" stroke-width="4" stroke-linecap="round"/><path d="M-18 -116 Q50 -124 52 -60" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>`) + `</g>`; }
+function karabP(kind, k = 1) { const st = kind === "steel", c = st ? STEEL : ALU, w = st ? 28 : 22;
+  // a D-shaped karabiner: the straight spine on the right, the round nose at the top, the basket at the bottom, the GATE on the left (hinged at
+  // the bottom, its nose under the hook at the top); the steel one has a screw-lock sleeve on the gate
+  const body = "M-44 -44 L-46 -84 Q-46 -132 6 -132 Q52 -132 54 -90 L50 84 Q48 126 6 126 L-10 126 Q-50 126 -50 86 L-50 70";
+  return `<g transform="scale(${n2(k)})">` + stroke2(body, c, w) + `<path d="M26 -112 Q42 -104 42 -84 L39 70" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".55"/>`
+    + stroke2("M-50 70 L-45 -44", st ? STEELD : "#C9D3DC", st ? 20 : 15) + `<circle cx="-50" cy="72" r="7" fill="${INK4}"/><path d="M-56 -46 h22" stroke="${INK4}" stroke-width="5" stroke-linecap="round"/>`
+    + (st ? `<rect x="-62" y="-22" width="29" height="58" rx="7" fill="#8C96A2" ${OL(4)} transform="rotate(-2.5)"/>` + [0, 1, 2, 3, 4, 5].map((i) => `<path d="M-60 ${-14 + i * 8.5} h25" stroke="${INK4}" stroke-width="2.5" transform="rotate(-2.5)"/>`).join("") : "") + `</g>`; }
 // ---------- the electromagnet: an iron nail along x (head left, point right), turns of copper wire; wires out to w1, w2 (nail coords)
 function nailMagP(turns = 50, o = {}) { let s = `<path d="M-210 -34 h26 v68 h-26 Z" fill="${STEEL}" ${OL(5)}/><path d="M-184 -16 H170 L214 0 L170 16 H-184 Z" fill="${STEEL}" ${OL(5)}/>`;
   const x0 = -158, x1 = 150, n = turns <= 12 ? turns : 30, step = (x1 - x0) / n;
@@ -113,3 +97,116 @@ const fogFX = (t, op = .5, n = 9, seed = 1, col = "#E4E8EE") => [...Array(n)].ma
 // a jagged lightning bolt from (x, y) down to (x2, y2), visible for .25 s from t0, then a fading wash
 const strikeFX = (t, t0, x, y, x2, y2, op = .5) => { const u = t - t0; if (u < 0 || u > .9) return ""; let pts = [[x, y]]; for (let i = 1; i < 8; i++) pts.push([lerp(x, x2, i / 8) + 80 * (rnd(i, Math.round(x)) - .5), lerp(y, y2, i / 8)]); pts.push([x2, y2]); const d = "M" + pts.map((p) => `${n2(p[0])} ${n2(p[1])}`).join(" L");
   return (u < .3 ? `<path d="${d}" stroke="#BFD4FF" stroke-width="30" fill="none" opacity=".5" filter="url(#b10)"/><path d="${d}" stroke="#fff" stroke-width="9" fill="none" stroke-linejoin="round"/>` : "") + flashFX(t, t0, op); };
+/* ================================================================ ROUND 7: THE PAW, GLOVE AND GRIPPER LIBRARY ================================================================
+   (teacher, 23 Dec: "there are 4 paws now", "this is really unacceptable": never a drawn arm on a full painted body.) A buddy's action is
+   filmed as a PAWS-ONLY insert: exactly two paws (or one) come in from the frame's edge on short furry forearms in the painting's colours,
+   the body out of frame, and a small head-only portrait (the painting cropped above the shoulders) shows who is speaking.
+   pawG(who, kind, up): a paw in its own frame, the wrist at (0, 0), the toes along +x, a forearm about 60 across. kind open / grip / pinch / point.
+   pawIn(who, b, ang, k, kind, o): the forearm and paw whose wrist is at b, pointing along ang (degrees), scale k; o.len = the forearm's length
+   (it should leave the frame), o.up = the thumb's side, o.split = return [forearm + back of the paw, toes] so a held thing can sit between. */
+const PAW = { pip: { fur: "#B7B8CE", lite: "#DCDCE9", dark: "#9395B2", ink: "#55516F", pad: "#E7A9B5", toe: "#D3D3E2" }, momo: { fur: "#EE6B36", lite: "#FBE3C4", dark: "#C9461F", ink: "#5E2C1C", pad: "#F3A0A0", toe: "#FBE3C4" }, basil: { fur: "#7FA398", lite: "#A8C6B8", dark: "#5C8377", ink: "#2F4A44", pad: "#C9DBC6", toe: "#8DB0A4" } };
+function pawG(who, kind = "open", up = -1, part = "all") { const c = PAW[who], o4 = `stroke="${c.ink}" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"`, liz = who === "basil";
+  // one toe: its root at (x, y), pointing along a degrees, l long
+  const toe = (x, y, l, a = 0, w = 10) => `<g transform="translate(${x} ${y}) rotate(${a})">` + (liz ? `<path d="M-8 ${-w * .72} L${l - 9} ${-w * .5} Q${l + 2} 0 ${l - 9} ${w * .5} L-8 ${w * .72} Z" fill="${c.fur}" ${o4}/><path d="M${l - 6} ${-w * .34} L${l + 9} 0 L${l - 6} ${w * .34} Z" fill="#EFE9D2" stroke="${c.ink}" stroke-width="2.5" stroke-linejoin="round"/><path d="M${l * .45} ${-w * .5} v${w}" stroke="${c.dark}" stroke-width="2" opacity=".6"/>`
+    : `<path d="M-8 ${-w} H${l - w} A${w} ${w} 0 0 1 ${l - w} ${w} H-8 Z" fill="${c.toe}" ${o4}/><path d="M${l - w * 1.5} ${-w * .5} q${w * .7} ${w * .5} 0 ${w}" stroke="${c.dark}" stroke-width="2" fill="none" opacity=".35"/>`) + `</g>`;
+  const body = `<path d="M-6 -23 C6 -33 36 -36 50 -24 C60 -14 60 14 50 24 C36 36 6 33 -6 23 Z" fill="${c.fur}" ${o4}/><path d="M2 -22 C14 -29 34 -29 44 -21" stroke="${c.lite}" stroke-width="6" fill="none" stroke-linecap="round" opacity=".65"/><path d="M2 24 C16 30 34 30 46 22" stroke="${c.dark}" stroke-width="5" fill="none" stroke-linecap="round" opacity=".45"/>`
+    + (who === "momo" ? `<path d="M10 -29 q7 9 3 19 M26 -31 q6 8 3 16" stroke="${c.dark}" stroke-width="5" fill="none" stroke-linecap="round"/>` : liz ? [[10, -10], [24, 4], [10, 12], [32, -12], [36, 10]].map(([x, y]) => `<path d="M${x - 5} ${y} q5 -5 10 0" stroke="${c.dark}" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".8"/>`).join("") : "");
+  const L = liz ? 1.25 : 1; let back = "", front = "";
+  if (kind === "grip") { back = body; front = [-19, -6.5, 6.5, 19].map((y, i) => toe(44, y, 17 * L, (i - 1.5) * 3, 8.2)).join("") + toe(20, up * 24, 22 * L, up * -18, 9.5); }
+  else if (kind === "pinch") { back = toe(40, -up * 15, 20 * L, 0, 8.6) + toe(42, -up * 3, 20 * L, 0, 8.6) + body; front = toe(46, up * 15, 30 * L, up * -24, 9.5) + toe(50, -up * 16, 30 * L, up * 26, 9.5); }
+  else if (kind === "point") { back = toe(48, -up * 12, 44 * L, 0, 9.5) + body; front = [up * 2, up * 15].map((y) => toe(40, y, 20 * L, 0, 8.6)).join("") + toe(16, up * 22, 26 * L, up * -24, 9.5); }
+  else { back = toe(16, up * 24, 24 * L, up * -52, 10) + [-19, -6.5, 6.5, 19].map((y, i) => toe(48, y, (i === 0 || i === 3 ? 22 : 26) * L, (i - 1.5) * 10, 10)).join("") + body + (liz ? "" : `<ellipse cx="30" cy="2" rx="13" ry="11" fill="${c.pad}" opacity=".85"/>`); }
+  return part === "back" ? back : part === "front" ? front : back + front; }
+function pawIn(who, b, ang, k = 1, kind = "open", o = {}) { const c = PAW[who], L = (o.len || 260) / k, up = o.up === undefined ? -1 : o.up, liz = who === "basil";
+  const hw = (x) => 25 + 15 * Math.min(1, -x / 110);   // the forearm's half-width: narrow at the wrist, fuller up the arm
+  let top = `M${-L} ${-hw(-L)}`, bot = ""; const n = Math.max(2, Math.floor(L / (liz ? 40 : 86)));
+  for (let i = 1; i <= n; i++) { const x0 = -L + (i - 1) * L / n, x1 = -L + i * L / n, xm = (x0 + x1) / 2; top += liz ? ` L${n2(xm - 6)} ${n2(-hw(xm))} L${n2(xm + 2)} ${n2(-hw(xm) - 6)} L${n2(xm + 9)} ${n2(-hw(xm))} L${n2(x1)} ${n2(-hw(x1))}` : ` Q${n2(xm - 8)} ${n2(-hw(xm) - 4)} ${n2(xm + 10)} ${n2(-hw(xm) - 5)} L${n2(xm + 4)} ${n2(-hw(xm) + 1)} L${n2(x1)} ${n2(-hw(x1))}`; }
+  for (let i = n; i >= 1; i--) { const x0 = -L + (i - 1) * L / n, x1 = -L + i * L / n, xm = (x0 + x1) / 2; bot += liz ? ` L${n2(x0)} ${n2(hw(x0))}` : ` L${n2(xm + 4)} ${n2(hw(xm) - 1)} L${n2(xm + 10)} ${n2(hw(xm) + 5)} Q${n2(xm - 8)} ${n2(hw(xm) + 4)} ${n2(x0)} ${n2(hw(x0))}`; }
+  let arm = `<path d="${top} L2 -21 L2 21${bot} Z" fill="${c.fur}" stroke="${c.ink}" stroke-width="4.5" stroke-linejoin="round"/>`;
+  arm += `<path d="M${-L + 6} ${n2(-hw(-L) * .55)} Q${-L / 2} ${n2(-hw(-L / 2) * .62)} -4 -13" stroke="${c.lite}" stroke-width="8" fill="none" stroke-linecap="round" opacity=".5"/><path d="M${-L + 6} ${n2(hw(-L) * .7)} Q${-L / 2} ${n2(hw(-L / 2) * .72)} -4 15" stroke="${c.dark}" stroke-width="7" fill="none" stroke-linecap="round" opacity=".35"/>`;
+  if (who === "momo") for (let x = -34; x > -L + 20; x -= 50) arm += `<path d="M${x} ${n2(-hw(x) + 3)} q-10 ${n2(hw(x) * .6)} -2 ${n2(hw(x) * 1.05)}" stroke="${c.dark}" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M${x - 22} ${n2(hw(x) - 3)} q-8 -10 -3 -20" stroke="${c.dark}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+  else if (liz) for (let x = -20; x > -L + 16; x -= 26) arm += `<path d="M${x} ${n2(hw(x) * (Math.round(x / 26) % 2 ? -.45 : .3))} q8 -7 16 0" stroke="${c.dark}" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>`;
+  const cuff = liz ? "" : `<path d="M-10 -24 L4 -19 L0 -11 L7 -5 L1 2 L7 9 L0 15 L4 21 L-10 25 Z" fill="${c.fur}" stroke="${c.ink}" stroke-width="3.5" stroke-linejoin="round"/><path d="M-12 -21 V22" stroke="${c.fur}" stroke-width="6"/>`;
+  const g = (inner) => `<g transform="translate(${n2(b[0])} ${n2(b[1])}) rotate(${n2(ang)}) scale(${n2(k)})">${inner}</g>`;
+  return o.split ? [g(arm + pawG(who, kind, up, "back") + cuff), g(pawG(who, kind, up, "front"))] : g(arm + pawG(who, kind, up, "back") + cuff + pawG(who, kind, up, "front")); }
+// a person's sleeve, cuff and hand coming into an insert (the wrist at b, pointing along ang; k = scale: the sleeve is 28 * 1.18 * k across)
+function handIn(b, ang, k, sleeve, hand, kind = "open", o = {}) { const L = (o.len || 300) / k, up = o.up === undefined ? -1 : o.up;
+  const arm = `<path d="M${-L} -19 Q${-L / 2} -17 -8 -14 L-8 14 Q${-L / 2} 17 ${-L} 19 Z" fill="${sleeve}" stroke="${INK4}" stroke-width="3.6" stroke-linejoin="round"/><path d="M${n2(-L * .55)} -10 q8 10 0 20" stroke="${INK4}" stroke-width="2.4" fill="none" opacity=".35"/><rect x="-10" y="-14.5" width="11" height="29" rx="4" fill="${p7dk(sleeve, .82)}" stroke="${INK4}" stroke-width="3.2"/>`;
+  const g = (inner) => `<g transform="translate(${n2(b[0])} ${n2(b[1])}) rotate(${n2(ang)}) scale(${n2(k * 1.18)})">${inner}</g>`;
+  return o.split ? [g(arm), g(handG(hand, kind, up))] : g(arm + handG(hand, kind, up)); }
+// GLITCH's gripper in its own frame (the wrist at (0, 0), the jaws along +x): a collar, a palm block, two sturdy jointed fingers with rubber pads;
+// gap = half the opening at the finger tips (the half-width of the thing it holds)
+function g3Grip(gap = 6, part = "all") { const ink = "#203047", o5 = `stroke="${ink}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"`;
+  const fin = (s) => { const d = `M22 ${s * 14} L48 ${s * (20 + gap * .5)} L72 ${s * (gap + 5)}`; return `<path d="${d}" stroke="${ink}" stroke-width="21" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="#43C6A8" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="${s * (20 + gap * .5)}" r="4.5" fill="#E9EEF2" stroke="${ink}" stroke-width="2.5"/><path d="M58 ${s * (gap * .7 + 6)} L72 ${s * (gap + .5)}" stroke="#203047" stroke-width="7" stroke-linecap="round"/>`; };
+  const back = `<rect x="-16" y="-17" width="14" height="34" rx="5" fill="#43C6A8" ${o5}/><rect x="-4" y="-21" width="32" height="42" rx="10" fill="#E9EEF2" ${o5}/><circle cx="12" cy="0" r="6" fill="#43C6A8" stroke="${ink}" stroke-width="3"/>`, front = fin(-1) + fin(1);
+  return part === "back" ? back : part === "front" ? front : back + front; }
+// GLITCH's forearm and gripper coming into an insert (the wrist at b, pointing along ang; k = scale; the tube is 34 * k across)
+function gripIn(b, ang, k = 1, gap = 6, o = {}) { const L = (o.len || 300) / k, arm = `<path d="M${-L} -17 H-14 V17 H${-L} Z" fill="#D9E6EE" stroke="#203047" stroke-width="6" stroke-linejoin="round"/><path d="M${-L} -8 H-18" stroke="#fff" stroke-width="6" opacity=".7"/>` + [1, 2, 3].map((i) => `<path d="M${-30 * i - 14} -17 v34" stroke="#203047" stroke-width="3" opacity=".35"/>`).join("");
+  const g = (inner) => `<g transform="translate(${n2(b[0])} ${n2(b[1])}) rotate(${n2(ang)}) scale(${n2(k)})">${inner}</g>`;
+  return o.split ? [g(arm + g3Grip(gap, "back")), g(g3Grip(gap, "front"))] : g(arm + g3Grip(gap)); }
+// GLITCH's own two arms drawn live on the armless body pose ("bare"): from his shoulders to the targets (picture coordinates), each ending in a
+// gripper closed to gap. Returns [arms and palms, fingers]: lay the held thing between them.
+function g3Arms(t, x, y, h, flip, TL, TR, gapL = 6, gapR = 6, still) { const k = h / 470, lift = still ? 0 : -7 * (.5 + .5 * Math.sin(t * 2.6)) * k * 2, fl = flip ? -1 : 1; let a = "", f = "";
+  [[112, TL, gapL, -1], [388, TR, gapR, 1]].forEach(([sx, T, gap, sg]) => { if (!T) return; const S = [x + fl * k * (sx - 250), y + lift + k * (356 - 590)], r = ik7(S, T, 78 * k, 74 * k, (c) => c[1] + sg * fl * c[0] * .4), d = `M${n2(S[0])} ${n2(S[1])} Q${n2(r.E[0])} ${n2(r.E[1])} ${n2(r.H[0])} ${n2(r.H[1])}`, ang = Math.atan2(r.H[1] - r.E[1], r.H[0] - r.E[0]) * 180 / Math.PI;
+    a += `<path d="${d}" stroke="#203047" stroke-width="${n2(34 * k)}" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#D9E6EE" stroke-width="${n2(22 * k)}" fill="none" stroke-linecap="round"/><g transform="translate(${n2(r.H[0])} ${n2(r.H[1])}) rotate(${n2(ang)}) scale(${n2(k * .95)})">${g3Grip(gap, "back")}</g>`; f += `<g transform="translate(${n2(r.H[0])} ${n2(r.H[1])}) rotate(${n2(ang)}) scale(${n2(k * .95)})">${g3Grip(gap, "front")}</g>`; });
+  return [a, f]; }
+// a buddy's head-only portrait (the painting cropped above the shoulders: no painted paws show), in a round frame: the speaker of a paws-only insert
+const HEADC = { pip: [.0, .70, .30], momo: [.02, .74, .27], basil: [.06, .76, .27] };
+function budHead(who, t, x, y, r = 120, o = {}) { const [dx, hy, hr] = HEADC[who], h = r / hr, id = "bh" + who + Math.round(x) + Math.round(y);
+  return `<g><circle cx="${x}" cy="${y}" r="${r + 9}" fill="#FFF8EA" stroke="${INK4}" stroke-width="6"/><clipPath id="${id}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath><g clip-path="url(#${id})"><circle cx="${x}" cy="${y}" r="${r}" fill="${o.bg || "#56607A"}"/>${bud(who, t, x - dx * h * (o.flip ? -1 : 1), y + hy * h, h, { flip: !!o.flip, poses: o.poses, eyes: o.eyes, look: o.look, nofx: 1, noreact: 1 })}</g><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${INK4}" stroke-width="5"/></g>`; }
+
+// a person whose hands are given in PICTURE coordinates (o.wL, o.wR); evw = the same for a numbered climber; hold = a split arm round a thing
+const pw = (t, who, X, Y, h, o = {}) => { const K = h / 440, c = (q) => W2L(X, Y, K, q, o.flip ? 1 : 0); return pp(t, who, X, Y, h, { newT: 1, ...o, aL: o.wL ? c(o.wL) : o.aL, aR: o.wR ? c(o.wR) : o.aR }); };
+const evw = (t, i, X, Y, h, o = {}) => { const K = h / 440, c = (q) => W2L(X, Y, K, q, o.flip ? 1 : 0); return evac(t, i, X, Y, h, { newT: 1, ...o, aL: o.wL ? c(o.wL) : o.aL, aR: o.wR ? c(o.wR) : o.aR }); };
+const hold = (pr, thing) => pr[0] + thing + pr[1];
+const PACKS = ["#8A5A3A", "#6A7A4A", "#5A6A8A", "#8A4A4A", "#4A7A7A", "#7A6A3A", "#6A5A7A", "#4A5A4A"];
+// a file of n walkers from a to b in the picture: each in SIDE VIEW, facing the way the file goes, stepping as far as it has moved
+// (no sliding: the step's phase comes from the distance covered). o.v = speed (of the whole path per second), o.gap = spacing (of the path),
+// o.hide(i) = fade, o.rope = [a, b] a fixed rope each walker's near hand holds (the hand follows the rope's line at the walker's x)
+function fileW(t, t0, a, b, n, h, o = {}) { const len = Math.hypot(b[0] - a[0], b[1] - a[1]), dir = b[0] >= a[0] ? 1 : -1, sl = -(b[1] - a[1]) / Math.max(1, Math.abs(b[0] - a[0])) * dir; let s = "";
+  for (let i = 0; i < n; i++) { const u = clamp((t - t0) * (o.v || .045) + (n - 1 - i) * (o.gap || .1) + (o.u0 || 0)), x = lerp(a[0], b[0], u), y = lerp(a[1], b[1], u), k = lerp(1, o.k1 === undefined ? .55 : o.k1, u), hh = h * k, K = hh / 440, hid = o.hide ? o.hide(i) : 0; if (hid >= 1) continue;
+    const mv = u > 0 && u < 1, oo = { side: 1, flip: dir < 0, walkPh: mv ? strideP(u * len, K) : undefined, slope: sl * .6, pack: PACKS[i % 8], ...(o.who && o.who[i] ? o.who[i] : {}) };
+    if (o.rope) { const ry = lerp(o.rope[0][1], o.rope[1][1], clamp((x + dir * 34 * K - o.rope[0][0]) / (o.rope[1][0] - o.rope[0][0]))); oo.aR = [dir * (x + dir * 34 * K - x) / K, (ry - y) / K]; oo.gripR = "fist"; }
+    s += OP(1 - hid, evac(t, o.i0 === undefined ? i : o.i0 + i, x, y, hh, oo) + (o.glow === 0 ? "" : `<ellipse cx="${n2(x + dir * hh * .1)}" cy="${n2(y - hh * .93)}" rx="${n2(hh * .16)}" ry="${n2(hh * .1)}" fill="#FFF3B0" opacity=".35" filter="url(#b10)"/>`)); }
+  return s; }
+
+// a person's two hands drawn again OVER a thing they hold (the same hands person() drew, from handOf): lay the thing between
+const handsOn = (who, X, Y, h, o = {}, kind = "open", sides = ["L", "R"]) => { const K = h / 440, P = { ...(PPL[who] || {}), ...o }, f = o.flip ? -1 : 1, col = P.glove || (P.grey ? "#B9AFA4" : P.skin);
+  return sides.map((sd) => { const q = handOf(P, sd), up = Math.cos(q.ang * Math.PI / 180) >= 0 ? -1 : 1; return `<g transform="translate(${n2(X + f * q.H[0] * K)} ${n2(Y + q.H[1] * K)}) scale(${n2(f * K)} ${n2(K)}) rotate(${n2(q.ang)}) scale(1.18)">${handG(col, kind, up)}</g>`; }).join(""); };
+// half of the split keyring compass (g = -1 the left half, 1 the right): the teal case, the white dial with its marks, the broken edge; r = 72
+const halfComp = (g) => `<g transform="scale(${g} 1)"><path d="M0 -72 A72 72 0 0 1 0 72 L14 34 L-10 4 L12 -32 Z" fill="#3E9A8C" ${OL(4)}/><path d="M6 -55 A56 56 0 0 1 6 55 L18 30 L-2 4 L17 -28 Z" fill="#F4F1EA" ${OL(2.5)}/>` + [20, 55, 90, 125, 160].map((a) => `<path d="M${n2(Math.sin(a * Math.PI / 180) * 44)} ${n2(-Math.cos(a * Math.PI / 180) * 44)} L${n2(Math.sin(a * Math.PI / 180) * 53)} ${n2(-Math.cos(a * Math.PI / 180) * 53)}" stroke="${INK4}" stroke-width="3"/>`).join("") + `</g>` + (g < 0 ? `<path d="M-8 -78 v-22" stroke="${INK4}" stroke-width="8"/><circle cx="-8" cy="-122" r="22" fill="none" stroke="${INK4}" stroke-width="12"/><circle cx="-8" cy="-122" r="22" fill="none" stroke="#C9CED6" stroke-width="6"/>` : `<g data-lab="1">${T(30, 10, "E", 22, "#26332B")}</g>`);
+// a gold space blanket held up behind a huddle (x0..x1, its top edge at yT over the heads, down to the ground at yB): folds and a crinkled edge
+const foilDrape = (x0, x1, yT, yB) => { let top = `M${x0} ${yB} Q${x0 - 30} ${(yT + yB) / 2} ${x0 + 50} ${yT + 70}`; const n = 9; for (let i = 1; i <= n; i++) { const x = lerp(x0 + 50, x1 - 50, i / n); top += ` Q${n2(x - (x1 - x0) / n / 2)} ${n2(yT - 26 + 30 * rnd(i, 7))} ${n2(x)} ${n2(yT + 40 * rnd(i, 9) + (i === n ? 70 : 0))}`; }
+  return `<path d="${top} Q${x1 + 30} ${(yT + yB) / 2} ${x1} ${yB} Z" fill="#D9B24A" ${OL(7)}/>` + [...Array(11)].map((_, i) => { const x = lerp(x0 + 90, x1 - 90, i / 10); return `<path d="M${n2(x)} ${n2(yT + 60 + 30 * rnd(i, 3))} Q${n2(x + 30 * (rnd(i, 4) - .5))} ${n2((yT + yB) / 2)} ${n2(x + 60 * (rnd(i, 5) - .5))} ${yB - 10}" stroke="${i % 2 ? "#F4DC8A" : "#A8842E"}" stroke-width="${i % 2 ? 9 : 5}" fill="none" stroke-linecap="round" opacity=".7"/>`; }).join(""); };
+// PAWS-ONLY stroking: the thing lies from x0 to x1 at y; the LEFT paw pins its left end; the RIGHT paw (up from the frame's bottom edge) holds the
+// magnet (mag = its picture, drawn between the paw's back and its toes) and strokes left to right ON the thing, lifts, goes back high. Returns the svg.
+function strokeAt7(t, t0, per, x0, x1, y) { const u = ((t - t0) / per) % 1, v = u < 0 ? 0 : u;
+  if (v < .55) return [lerp(x0, x1, eio(v / .55)), y, 1]; const w = (v - .55) / .45; return [lerp(x1, x0, eio(w)), y - 170 * Math.sin(Math.PI * w), 0]; }
+function strokePaws(who, t, t0, per, x0, x1, y, mag, k = 2.1) { const [mx, my] = strokeAt7(t, t0, per, x0, x1, y), R = pawIn(who, [mx + 20, my + 44 * k + 26], -90, k, "grip", { len: 900, split: 1, up: -1 }), L = pawIn(who, [x0 - 250, y + 150], -32, k, "point", { len: 700, up: -1 });
+  return L + R[0] + TF(mx, my - 30, 1, mag) + R[1]; }
+
+/* ---- holding helpers (23 Dec): a thing is always gripped by a hand / paw / gripper whose wrist is placed so the grip closes ON the thing.
+   Each returns [behind, in front]: draw behind + the thing + in front. ang = the way the limb points (0 = to the right, 90 = down). ---- */
+const pawAt = (who, x, y, ang, k, kind = "grip", o = {}) => { const r = ang * Math.PI / 180, d = (o.d === undefined ? 48 : o.d) * k; return pawIn(who, [x - Math.cos(r) * d, y - Math.sin(r) * d], ang, k, kind, { len: 900, split: 1, ...o }); };
+const handAt = (x, y, ang, k, sleeve, hand, kind = "fist", o = {}) => { const r = ang * Math.PI / 180, d = (o.d === undefined ? 60 : o.d) * k; return handIn([x - Math.cos(r) * d, y - Math.sin(r) * d], ang, k, sleeve, hand, kind, { len: 900, split: 1, ...o }); };
+const gripAt = (x, y, ang, k, gap = 10, o = {}) => { const r = ang * Math.PI / 180, d = (o.d === undefined ? 60 : o.d) * k; return gripIn([x - Math.cos(r) * d, y - Math.sin(r) * d], ang, k, gap, { len: 900, split: 1, ...o }); };
+const GLV = ["#B5452E", "#3A3F45"];   // the guide's sleeve and glove
+// a person holding a thing: o.wL / o.wR = the hands' places in the picture; the thing is drawn, then the hands again over it
+const pHold = (t, who, X, Y, h, o, thing, kind = "fist", sides = ["R"]) => { const K = h / 440, c = (q) => W2L(X, Y, K, q, o.flip ? 1 : 0), oo = { newT: 1, ...o, aL: o.wL ? c(o.wL) : o.aL, aR: o.wR ? c(o.wR) : o.aR }; return pp(t, who, X, Y, h, oo) + thing + handsOn(who, X, Y, h, oo, kind, sides); };
+// GLITCH with his OWN two arms (normal length, shoulder + elbow): SL / SR = where his screen-left / screen-right gripper closes (null = that arm hangs at rest)
+function g3H(t, x, y, h, o = {}, SL, SR, things = "", gL = 6, gR = 6) { const k = h / 470, fl = o.flip ? -1 : 1, rest = (sx, sg) => [x + fl * k * (sx - 250) + sg * fl * 24 * k, y + k * (356 - 590) + 132 * k];
+  const TL = o.flip ? SR : SL, TR = o.flip ? SL : SR, A = g3Arms(t, x, y, h, !!o.flip, TL || rest(112, -1), TR || rest(388, 1), o.flip ? gR : gL, o.flip ? gL : gR, 1), oo = { ...o, pose: "bare", still: 1 }; delete oo.poses;
+  return g3(t, x, y, h, oo) + A[0] + things + A[1]; }
+// a walking buddy (the approved cut-out walk) crossing from x0 at t0; o.held is drawn in the walker's own frame (712 x 662, the chest near 420, 440)
+const wk = (who, t, t0, x0, y, h, o = {}) => walker(who, x0, y, h, t, t0, { speed: .6, ...o });
+
+/* THE EARTH (teacher, 23 Dec: "this is not how earth looks like"): real coastlines (e7earth.js, Natural Earth, orthographic, centred on 108 E 6 N:
+   Asia with India, South-East Asia, Borneo, the Indonesian islands, Australia lower right, Africa and Arabia at the left rim), Antarctica
+   white, an Arctic ice cap, cloud swirls, a soft blue rim, night shading on one side. R = 360. Behind it: faint magnetic field lines, pole to pole. */
+function earthP(t = 0, o = {}) { const R = E7EARTH.R, K = E7EARTH.kinabalu, id = "eaC";
+  const field = [1.5, 2.3, 3.4].map((k) => [-1, 1].map((sg) => `<path d="M0 ${-R * .96} C${sg * R * k} ${-R * 1.7} ${sg * R * k} ${R * 1.7} 0 ${R * .96}" stroke="#9FC4FF" stroke-width="5" fill="none" opacity=".3" stroke-dasharray="4 16" stroke-linecap="round"/>`).join("")).join("");
+  const cl = [[-200, -120, 150, 26, -18], [60, -210, 120, 20, 12], [150, 60, 170, 24, -24], [-120, 150, 130, 22, 20], [-40, 250, 150, 20, -8], [220, -90, 90, 16, 30], [-250, 30, 90, 16, -30]].map(([x, y, rx, ry, a], i) => `<g transform="translate(${n2(x + 5 * Math.sin(t * .2 + i))} ${y}) rotate(${a})"><path d="M${-rx} 0 Q${-rx * .5} ${-ry * 1.6} 0 ${-ry * .5} Q${rx * .5} ${-ry * 1.8} ${rx} ${-ry * .2} Q${rx * .4} ${ry} 0 ${ry * .6} Q${-rx * .5} ${ry * 1.4} ${-rx} 0 Z" fill="#fff" opacity=".62"/></g>`).join("");
+  return `<defs><radialGradient id="eaO" cx=".4" cy=".36" r=".75"><stop offset="0" stop-color="#4E9BE0"/><stop offset=".7" stop-color="#2F6FB8"/><stop offset="1" stop-color="#1E4C8C"/></radialGradient><radialGradient id="eaN" cx=".3" cy=".3" r=".9"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#020818" stop-opacity=".62"/></radialGradient><clipPath id="${id}"><circle r="${R}"/></clipPath></defs>`
+    + field + `<circle r="${R + 16}" fill="#7FC0FF" opacity=".22" filter="url(#b10)"/><circle r="${R}" fill="url(#eaO)"/><g clip-path="url(#${id})"><path d="${E7EARTH.land}" fill="#5E9A4E" stroke="#3E7238" stroke-width="1.6" stroke-linejoin="round"/><path d="${E7EARTH.ice}" fill="#F2F7FA" stroke="#C9D8E2" stroke-width="1.6"/><ellipse cx="0" cy="${-R + 10}" rx="${R * .34}" ry="34" fill="#F2F7FA" opacity=".95"/>${cl}<circle r="${R}" fill="url(#eaN)"/></g><circle r="${R}" fill="none" stroke="${INK4}" stroke-width="6"/><circle r="${R - 5}" fill="none" stroke="#BFE0FF" stroke-width="7" opacity=".45"/>`
+    + `<path d="M0 ${-R - 84} V${-R + 14} M0 ${R - 14} V${R + 84}" stroke="#FFF3B0" stroke-width="6" stroke-dasharray="20 14" opacity=".85"/>`
+    + (o.dot === 0 ? "" : `<circle cx="${K[0]}" cy="${K[1]}" r="${n2(13 + 5 * Math.sin(t * 4))}" fill="none" stroke="#FF6B5E" stroke-width="4"/><circle cx="${K[0]}" cy="${K[1]}" r="6" fill="#FF6B5E" stroke="#fff" stroke-width="2"/>`); }

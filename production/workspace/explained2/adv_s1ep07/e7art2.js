@@ -53,8 +53,11 @@ const darkWord = (t, t0, x, y, txt) => { const u = t - t0; if (u < 0 || u > .85)
 const trx = (kind, t0, o, wx = 1500, wy = 250) => { const word = o.word || (kind === "pop" ? "POP!" : "FWOOM!"), s = TRX.shot(kind, TRS, t0, o), r0 = s.render, wt = t0 + (kind === "pop" ? .35 : .08);
   s.render = (t) => { let out = r0(t); const i = out.lastIndexOf('<g data-sfx="'); if (i >= 0 && out.slice(-4) === "</g>") out = out.slice(0, i); return out + darkWord(t, wt, wx, wy, word); }; return s; };
 /* ---- the storm clock (top right) */
+// THE STORM COUNTDOWN BAR (top right). One switch: "always" = on screen all through the storm; "onchange" = it appears for about 4 s each time the number drops, then fades; "off" = never.
+const STORM_CLOCK = "onchange";
 const CLK = () => [[MK("card") + 1.2, "90 MIN"], [WA("a12", "eighty"), "80 MIN"], [LB("b06") + .1, "60 MIN"], [MK("clack") + .8, "45 MIN"], [MK("roar") + .6, "20 MIN"]];
-window.HUDCLOCK = (t, s) => { if (["cold", "climb", "flash", "title", "ride1", "ride2", "close", "forest", "gate", "sting", "last", "sub", "endc"].includes(s.scene)) return ""; let d = null; for (const D of (window._CLK = window._CLK || CLK())) if (t >= D[0]) d = D; return d ? dayPill(t, "STORM ON THE SUMMIT IN: " + d[1], "") : ""; };
+window.HUDCLOCK = (t, s) => { if (["cold", "climb", "flash", "title", "ride1", "ride2", "close", "forest", "gate", "sting", "last", "sub", "endc"].includes(s.scene)) return ""; if (STORM_CLOCK === "off") return ""; let d = null; for (const D of (window._CLK = window._CLK || CLK())) if (t >= D[0]) d = D; if (!d) return ""; const pill = dayPill(t, "STORM ON THE SUMMIT IN: " + d[1], "");
+  if (STORM_CLOCK === "always") return pill; const u = t - d[0]; return u > 4.6 ? "" : OP(clamp(u / .3) * clamp((4.6 - u) / .6), pill); };
 /* ---- the three wrong rules */
 window.DEFSET = "gd";
 const R1TXT = "MORE MAGNETS = A STRONGER COMPASS", R2TXT = "A MAGNET PICKS UP ALL METALS", R3TXT = "IT STUCK, SO IT'S A MAGNET";

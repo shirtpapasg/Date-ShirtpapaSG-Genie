@@ -9,12 +9,15 @@
 // art/glitch_v3<pose>.png) so that the checks (kit/shot_check.js) see him like a painted sprite ("glitch_*": his body box, the frozen-pose
 // signature); the screen face is drawn live on top in the same units. Canvas 500 x 600 units, the feet (wheel bottom) at (250, 590).
 const G3 = { W: 500, H: 600, AX: 250, AY: 590, shell: "#F6FAFC", shell2: "#D9E6EE", trim: "#43C6A8", trim2: "#2E9C86", ink: "#203047", glass: "#14363F", glass2: "#1F5560", led: "#B8FFF0" };
-const G3POSES = ["idle", "up", "out", "proud", "droop", "point", "hold"];
+const G3POSES = ["idle", "up", "out", "proud", "droop", "point", "hold", "bare"];   // bare = no arms (they are drawn live: e7props.js g3Arms)
+// his hand: a collar, a palm block and two sturdy jointed fingers with rubber pads (the same gripper e7props.js g3Grip draws live)
+const G3GRIP = (() => { const ink = "#203047", o5 = `stroke="${ink}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"`, gap = 5, fin = (s) => { const d = `M22 ${s * 14} L48 ${s * (20 + gap * .5)} L72 ${s * (gap + 5)}`; return `<path d="${d}" stroke="${ink}" stroke-width="21" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="#43C6A8" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="${s * (20 + gap * .5)}" r="4.5" fill="#E9EEF2" stroke="${ink}" stroke-width="2.5"/>`; };
+  return `<rect x="-16" y="-17" width="14" height="34" rx="5" fill="#43C6A8" ${o5}/><rect x="-4" y="-21" width="32" height="42" rx="10" fill="#E9EEF2" ${o5}/><circle cx="12" cy="0" r="6" fill="#43C6A8" stroke="${ink}" stroke-width="3"/>` + fin(-1) + fin(1); })();
 // the arm (a short tube from the shoulder s through an elbow e to the hand h) and its round mitten hand
 function g3Arm(s, e, h) { const d = `M${s[0]} ${s[1]} Q${e[0]} ${e[1]} ${h[0]} ${h[1]}`;
   return `<path d="${d}" stroke="${G3.ink}" stroke-width="34" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${G3.shell2}" stroke-width="22" fill="none" stroke-linecap="round"/>`
     + `<path d="${d}" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".7" transform="translate(-3 -4)"/>`
-    + `<circle cx="${h[0]}" cy="${h[1]}" r="27" fill="${G3.trim}" stroke="${G3.ink}" stroke-width="7"/><circle cx="${h[0] - 8}" cy="${h[1] - 9}" r="8" fill="#fff" opacity=".55"/>`; }
+    + `<g transform="translate(${h[0]} ${h[1]}) rotate(${Math.round(Math.atan2(h[1] - e[1], h[0] - e[0]) * 180 / Math.PI)}) scale(.9)">${G3GRIP}</g>`; }   // round 7 (EP7): a gripper, not a ball (the teacher: nothing was really held)
 // the arms of each pose: [shoulder, elbow, hand] for the arm at the picture's left (L) and right (R)
 const G3ARMS = {
   idle: [[[112, 360], [70, 400], [74, 448]], [[388, 360], [430, 400], [426, 448]]],
@@ -29,7 +32,7 @@ const G3ARMS = {
 function g3Body(pose) { const [aL, aR] = G3ARMS[pose] || G3ARMS.idle, droop = pose === "droop";
   const ant = droop ? `<path d="M250 168 Q256 128 284 120" stroke="${G3.ink}" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M250 168 Q256 128 284 120" stroke="${G3.shell2}" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="292" cy="122" r="17" fill="${G3.trim}" stroke="${G3.ink}" stroke-width="6"/>`
     : `<path d="M250 168 V112" stroke="${G3.ink}" stroke-width="16" stroke-linecap="round"/><path d="M250 168 V112" stroke="${G3.shell2}" stroke-width="7" stroke-linecap="round"/><circle cx="250" cy="100" r="19" fill="${G3.trim}" stroke="${G3.ink}" stroke-width="6"/><circle cx="244" cy="94" r="6" fill="#fff" opacity=".8"/>`;
-  const behind = pose === "hold" ? "" : g3Arm(...aL) + g3Arm(...aR);
+  const behind = pose === "hold" || pose === "bare" ? "" : g3Arm(...aL) + g3Arm(...aR);
   return `<defs><radialGradient id="g3sh" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="${G3.shell}"/><stop offset="1" stop-color="${G3.shell2}"/></radialGradient>`
     + `<radialGradient id="g3wh" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#7E8C9C"/><stop offset="1" stop-color="#3C4756"/></radialGradient></defs>`
     // the ball wheel and its little fork

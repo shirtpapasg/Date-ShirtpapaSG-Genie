@@ -76,7 +76,7 @@ vm.CHARACTERS["officer"] = dict(desc="the estate's environment Officer: steady, 
 vm.CHARACTERS["fog"] = dict(desc="the Fog Man (Dr Shortcut undercover): a smooth salesman behind a mask", mix={"am_puck": .5, "bm_fable": .5}, speed=1.06, formant=1.0, median=126, range=1.3)
 # S1 EP7 guests (Siti, climber: stand-ins nobody has heard; the other four are provisional matches to the teacher's clips). Guide Joanis, Ayu, Mr Lee and the Gadget Seller: recipes_ep07.py (swap there).
 from recipes_ep07 import SWAP
-for _w, _c in SWAP.items(): vm.CHARACTERS[_w] = dict(_c)
+for _w, _c in SWAP.items(): vm.CHARACTERS[_w] = {k: v for k, v in _c.items() if k != "eq"}
 vm.CHARACTERS["siti"] = dict(desc="Siti, a climber with hypothermia: weak, slow, breathy", mix={"af_nicole": .6, "bf_isabella": .4}, speed=.86, formant=1.0, median=196, range=.8)
 vm.CHARACTERS["climber"] = dict(desc="a nervous climber: a young man, hushed", mix={"am_liam": .55, "am_echo": .45}, speed=1.02, formant=1.02, median=142, range=1.2)
 def glitch_fx(x, sr, step=1.0, comb=.28, ring=.10):
@@ -145,6 +145,65 @@ def buddy(who, text, gap=.16):   # gap: silence between sentences (a Mark Senten
     x, sr = vm.speak(K(), pron(text), c, gap=gap + .06, para_gap=0)
     idx = np.where(np.abs(x) > .01)[0]; x = x[max(0, idx[0] - 240): idx[-1] + 2400].astype(np.float64)
     sp = x[np.abs(x) > .003]; return np.clip(x * (10 ** (-18 / 20) / np.sqrt(np.mean(sp ** 2))), -.98, .98), sr
+
+# ---- S1 EP7 (teacher, 23 Dec: "the speech has no emotions ... she speaks like a robot with no pain"): FEELING, built per sentence.
+# The TTS has no emotion control, so a line's script opts "emo" (one dict, or a list with one dict per sentence; the last repeats) shapes each
+# sentence: say = the text fed to the TTS (the bubble and the srt keep the script's words), spd / med / rng = factors on the recipe's speed,
+# pitch median and pitch range, gain = dB on top of the usual -18 dB RMS, gasp = s of a sharp breath in before it, sigh = s of a shaky breath
+# out after it, trem = (Hz, semitones, amplitude depth) a shake in the voice, fall = semitones the pitch sinks across the sentence,
+# breathy = 0..1 air mixed into the voice, gap = s of silence after the sentence.
+_rng = np.random.default_rng(7)
+def breath(sr, dur, kind="in", level=.05):
+    n = int(sr * dur); w = _rng.standard_normal(n); X = np.fft.rfft(w); f = np.fft.rfftfreq(n, 1 / sr)
+    shape = (f / 700) ** 2 / (1 + (f / 700) ** 2) / (1 + (f / (5200 if kind == "in" else 3200)) ** 4) * (1 + 1.6 * np.exp(-((f - (2300 if kind == "in" else 1500)) / 700) ** 2))
+    y = np.fft.irfft(X * shape, n); u = np.linspace(0, 1, n)
+    env = (u ** 1.6) * np.clip((1 - u) / .08, 0, 1) if kind == "in" else np.clip(u / .1, 0, 1) * (1 - u) ** 1.3 * (1 + .35 * np.sin(2 * np.pi * 9 * u * dur))
+    y = y * env; return y * (level / max(1e-6, np.sqrt(np.mean(y ** 2))))
+def emo_fx(x, sr, e):
+    x = np.asarray(x, np.float64); D_ = len(x) / sr
+    tr = e.get("trem"); fall = e.get("fall", 0)
+    if tr or fall:
+        snd = parselmouth.Sound(x, sr); m = call(snd, "To Manipulation", 0.01, 75, 700); pt = call(m, "Extract pitch tier")
+        f = "self"
+        if tr: f += f" * 2 ^ (({tr[1]} / 12) * sin(2 * pi * {tr[0]} * x))"
+        if fall: f += f" * 2 ^ (-({fall} / 12) * x / {D_})"
+        call(pt, "Formula", f); call([pt, m], "Replace pitch tier"); x = call(m, "Get resynthesis (overlap-add)").values[0]
+        if tr and tr[2]: tt = np.arange(len(x)) / sr; x = x * (1 + tr[2] * np.sin(2 * np.pi * tr[0] * tt + 1.1))
+    if e.get("breathy"):
+        n = len(x); w = _rng.standard_normal(n); X = np.fft.rfft(w); f = np.fft.rfftfreq(n, 1 / sr); w = np.fft.irfft(X * (f / 2200) ** 2 / (1 + (f / 2200) ** 2), n)
+        k = int(sr * .02); env = np.sqrt(np.convolve(x ** 2, np.ones(k) / k, mode="same")); x = x + e["breathy"] * 1.2 * env * w / max(1e-6, np.sqrt(np.mean(w ** 2)))
+    return x
+def emo_buddy(who, text, emo, gap=.16):
+    es = emo if isinstance(emo, list) else [emo]; ss = sents(text); parts = []; sr = SR
+    for i, s0 in enumerate(ss):
+        e = es[min(i, len(es) - 1)]; c = dict(vm.CHARACTERS[who]); c["speed"] = c["speed"] * c.pop("slow", .88) * e.get("spd", 1); c["median"] = c["median"] * e.get("med", 1); c["range"] = c["range"] * e.get("rng", 1)
+        x, sr = vm.speak(K(), pron(e.get("say", s0)), c, gap=0, para_gap=0); x = x.astype(np.float64)
+        idx = np.where(np.abs(x) > .01)[0]; x = x[max(0, idx[0] - 240): idx[-1] + 1200]
+        x = emo_fx(x, sr, e); sp = x[np.abs(x) > .003]; x = x * (10 ** ((-18 + e.get("gain", 0)) / 20) / np.sqrt(np.mean(sp ** 2)))
+        if e.get("gasp"): parts += [breath(sr, e["gasp"], "in", e.get("gaspl", .05)), np.zeros(int(sr * .05))]
+        parts.append(x)
+        if e.get("sigh"): parts += [np.zeros(int(sr * .06)), breath(sr, e["sigh"], "out", e.get("sighl", .035))]
+        if i < len(ss) - 1: parts.append(np.zeros(int(sr * e.get("gap", gap + .06))))
+    x = np.concatenate(parts + [np.zeros(1200)]); pk = np.abs(x).max()
+    if pk > .9: x = np.tanh(x / pk * 1.6) / np.tanh(1.6) * .9   # a soft limit on a cry, never a hard clip
+    return x, sr
+# ---- S1 EP7: EXTERNAL RECORDINGS. If voice_ext/<line id>.wav (or .mp3 / .m4a / .flac / .ogg) exists, that recording is the line: made mono at
+# 48 kHz, the silence at both ends trimmed, levelled to the other voices (-18 dB RMS of the speech; Heart -21.7), never synthesised. The
+# timeline takes its real length; the words are aligned to it as usual. Replace or remove the file and only that line is made again.
+EXT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "voice_ext")
+def ext_file(id):
+    for e in (".wav", ".mp3", ".m4a", ".flac", ".ogg"):
+        p = os.path.join(EXT_DIR, id + e)
+        if os.path.exists(p): return p
+    return None
+def ext_load(p, who):
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", p, "-ac", "1", "-ar", "48000", "-f", "f32le", "-"], check=True, capture_output=True).stdout
+    x = np.frombuffer(raw, np.float32).astype(np.float64); x = x / max(1e-6, np.abs(x).max()) * .7
+    k = 480; env = np.sqrt(np.convolve(x ** 2, np.ones(k) / k, mode="same")); idx = np.where(env > .02 * env.max() + 1e-4)[0]
+    x = x[max(0, idx[0] - 1200): idx[-1] + 4800]; n = min(480, len(x) // 4); x[:n] *= np.linspace(0, 1, n); x[-n:] *= np.linspace(1, 0, n)
+    sp = x[np.abs(x) > .003]; x = x * (10 ** ((-21.7 if who == "heart" else -18) / 20) / np.sqrt(np.mean(sp ** 2))); pk = np.abs(x).max()
+    if pk > .9: x = np.tanh(x / pk * 1.6) / np.tanh(1.6) * .9
+    return x, 48000
 
 def stretch(x, sr, dur):
     snd = parselmouth.Sound(x, sr); f = dur / (len(x) / sr)
@@ -338,8 +397,11 @@ for it in SEQ:
         continue
     if it[0] != "say": continue
     _, id, who, text, o = it; f = f"{V}/{id}.wav"; j = f"{V}/{id}.json"
-    vo = {k: o[k] for k in ("speed", "gap", "term", "soft", "excited", "pron", "slowof", "trailer", "sting", "far") if k in o}
+    vo = {k: o[k] for k in ("speed", "gap", "term", "soft", "excited", "pron", "slowof", "trailer", "sting", "far", "emo") if k in o}
     if who in SWAP: vo["recipe"] = json.loads(json.dumps(SWAP[who]))   # a swapped recipe re-voices only that speaker's lines
+    xf = ext_file(id)
+    if xf: vo = {"ext": os.path.basename(xf), "size": os.path.getsize(xf), "mtime": int(os.path.getmtime(xf)), **({"far": True} if o.get("far") else {})}
+    vo = json.loads(json.dumps(vo))
     if os.path.exists(j) and json.load(open(j)).get("text") == text and json.load(open(j)).get("vo", {}) == vo and os.path.exists(f) and (not o.get("shout") or "know" in json.load(open(j))): continue
     kn = None; LINE_PRON.clear(); LINE_PRON.update(o.get("pron", {}))
     if o.get("slowof"):   # EP27: the slow-motion replay: another line's recording, slowed (stretch x) and pitched down (semitones)
@@ -351,9 +413,14 @@ for it in SEQ:
         op, lv = tv.envelope(x, 48000); lvl = tv.level(x, 48000, op)
         json.dump({"who": who, "text": text, "vo": vo, "dur": round(len(x) / 48000, 3), "words": words, "aligned": True, "fps": 30, "open": [round(float(v), 2) for v in op], "mouth": tv.mouth_track(lvl), "stress": tv.stresses(lv)}, open(j, "w"))
         print(id, who, "slow-motion copy of", src); continue
-    if o.get("shout"): x, kn, sw = shout(text); sr = SR
+    if xf: x, sr = ext_load(xf, who); print("   external recording:", os.path.basename(xf))
+    elif o.get("shout"): x, kn, sw = shout(text); sr = SR
+    elif o.get("emo") and who != "heart": x, sr = emo_buddy(who, text, o["emo"], **({"gap": o["gap"]} if "gap" in o else {}))
     else: x, sr = heart(text, o.get("excited", False), o.get("gap", .5), o.get("speed", .90), o.get("term", ()), o.get("soft", False)) if who == "heart" else buddy("glitch_sting" if o.get("sting") else who, text, **({"gap": o["gap"]} if "gap" in o else {}))
-    if who == "glitch": x = glitch_fx(x, sr)
+    if who == "glitch" and not xf: x = glitch_fx(x, sr)
+    if who in SWAP and SWAP[who].get("eq") and not xf:   # a recipe's own EQ (an ffmpeg filter chain), on that speaker's lines only; the level is put back to what it was
+        x0 = np.asarray(x, np.float64); r0 = np.sqrt(np.mean(x0 ** 2)); raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "f64le", "-ar", str(sr), "-ac", "1", "-i", "-", "-af", SWAP[who]["eq"], "-f", "f64le", "-ar", str(sr), "-ac", "1", "-"], input=x0.tobytes(), check=True, capture_output=True).stdout
+        x = np.frombuffer(raw, np.float64).copy(); x *= r0 / max(1e-9, np.sqrt(np.mean(x ** 2))); pk = np.abs(x).max(); x = x * min(1, .95 / pk)
     if o.get("far"): x = far_fx(np.asarray(x, np.float64), sr)
     if o.get("trailer"): x = trailer_fx(x, sr)
     x = up48(np.asarray(x, np.float64), sr); sf.write(f, x.astype(np.float32), 48000, subtype="PCM_16")
