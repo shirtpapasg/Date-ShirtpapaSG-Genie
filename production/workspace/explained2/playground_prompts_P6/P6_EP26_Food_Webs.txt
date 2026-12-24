@@ -1,0 +1,971 @@
+You are writing the script of ONE NEW episode of "TheOneApp, Explained", a YouTube science series for Singapore Primary 6 pupils (age 11-12): P6 EP26, full title "Food Webs: Population, Increase, Decrease | What Happens When More Birds Arrive? | P6 EP26". It has not been built yet. You get two things at the end of this message:
+(A) "=== THE PLAN: p6_ep26_explained_script.md ===": the teacher-approved plan (beats, timings, key words, cards, spot-the-mistake, payoff, close). It was written the OLD way, with Heart explaining. Keep its content, order, key words, cards, spot-the-mistake, payoff and close, but turn every explanation into a Socratic exchange.
+(B) "=== FORMAT TEMPLATE: P6 EP6 script.py ===": a built P6 episode, already written the Socratic way. Your output must be a script.py in EXACTLY this Python format.
+
+THE TEACHER'S RULE (follow exactly):
+"ALL scientific concepts are to be self-realised instead of told directly by Heart. It must have 2-3 ways of conversations between the buddies or Heart herself. Include the Socratic way of learning by the buddies instead. If episodes require being 1-2 minutes longer, it is OK."
+
+CHARACTERS:
+- Heart (she): the host. She ONLY asks questions, points at things ("Look at...", "What do you notice?"), and names the textbook word AFTER a buddy has worked the idea out. She never explains a concept herself.
+- Pip (he, grey chinchilla): careful and curious, often starts with "Um...".
+- Momo (she, orange kitten): excited, notices details, says "Ooh!".
+- Basil (he, teal bearded dragon): confident, often wrong first ("Obviously."), and changes his mind when he sees the evidence.
+
+STEP 1 (do it silently before writing): read the plan and list every science concept it teaches (each card, each comparison, the spot-the-mistake, the answer, the payoff).
+STEP 2: FOR EVERY CONCEPT use this pattern: (1) a buddy guesses, often wrongly; (2) Heart asks them to look at or test something on screen; (3) another buddy notices what it shows; (4) a buddy says the idea in their own words; (5) only then Heart names the textbook word. Spread the "aha" moments across all three buddies.
+
+FORMAT (copy the P6 EP6 template):
+- The same Python structure: docstring, constants, SEQ lists, item formats ("scene", name), ("say", id, who, text, {opts}), ("wait", s), ("mark", name), and the same helper functions. Change the episode number, title, key words and shelf data to EP26's from the plan.
+- SCENE NAMES: reuse EP6's scene names for the shared parts (pick, lock, picks, spot, answer, home, kwrecap, nyk). For each NEW setting in the plan, make up a clear new scene name in the same style, and list it in output block 3 so the art can be drawn.
+- Keep the plan's mark-sentence cards (same wording, same readers, never back to back), the spot-the-mistake (whose notes, which line is wrong; use THREE statements with one wrong, as the teacher asked on 1 Dec), the payoff, the key-word read-along and the like-and-subscribe line. KEYWORDS and the shelf order exactly as the plan: POPULATION, DECREASE, INCREASE, FOOD WEB, INTERDEPENDENCE.
+- Textbook wording from the plan word for word. P6 Environment words (binding): organism, population, community, habitat, environment, food chain and food web exactly as the textbook uses them; arrows in a food chain point to the eater (they show the direction energy and food are passed); producer, consumer, decomposer; adaptations are structural or behavioural; never particles, molecules or atoms; nothing above the P6 syllabus. Correct science for the Singapore P6 syllabus.
+- Safety: keep every safety note in the plan (nobody near danger, adults present where needed, animals and plants left unharmed in the wild).
+- Line ids like a010, a010b; every id unique. No spoken line longer than about 8 seconds (about 20 words).
+- No sound words spoken by a character (never "beep", "whoosh", "click", "bang" as a sound effect). No GLITCH, no new characters, no costumes.
+- Docstring: start with a paragraph "v2 SOCRATIC (22 Dec 2026): new episode written the Socratic way from the 30 Nov plan."
+- Length: about 6-7 minutes; about 140-180 spoken lines.
+
+=== EXTRA RULES FROM THE TEACHER'S NOTES (follow all of them) ===
+From House-Rules.md (the series rules):
+- Explored (teacher, 17 Dec 2026): micro-journeys about 3 min; every concept self-realised by the buddies in 2-3 way Socratic exchanges, Heart only asks and names; episodes may run 1-2 min longer. Micro-world visuals and sound effects must "wow" (depth, light, slow motion, layered sound). Pilot: Genie sau/ep21m/SCRIPT_v2_socratic.md.
+- Socratic method for ALL videos (teacher, 17 Dec 2026: "rewrite P6 EP5 and EP6 too. and all future videos"): every new script in every series has the buddies work out each concept in 2-3 way exchanges; Heart only asks, points and names.
+
+From the P5/P6 style guide (the parts a script controls):
+- Text boxes on screen are point form (3-6 words a bullet, one idea each); the full definition is spoken. Only the exam corner uses full sentences.
+- When a line compares sizes, distances or amounts, say what the pupils SEE on screen at that moment (measured lines, numbers), so audio and picture teach together.
+- Every person and animal moves with purpose and faces the way it moves; scenes have life and action. New settings get a new scene name, listed in block 3.
+- No emoji as people or objects; no new characters.
+- Line lengths: no spoken line over about 8 seconds (about 20 words).
+- Heart never explains. Check every Heart line: if it states a fact, rewrite it as a question or move the fact to a buddy.
+- Keep the science exactly right for the Singapore syllabus at this level. Never make a buddy end on a wrong idea that is not corrected on screen.
+- Most viewers are in India, the USA and Singapore: keep examples clear to all three.
+
+
+SELF-CHECK BEFORE YOU ANSWER (do it silently, then fix anything that fails):
+1. Every scene name is either in the P6 EP6 template or listed in block 3.
+2. Every concept has a wrong guess, a look or test, a buddy who works it out, and only then Heart naming the word.
+3. Cards, spot-the-mistake, payoff, key words and the ending match the plan.
+4. No line id is repeated; no "..." placeholders; the Python is complete and valid.
+5. No spoken sound words; no line over about 20 words; none of the banned P6 words.
+
+OUTPUT exactly three code blocks and nothing else:
+1. ```python  the whole new script.py, complete and ready to save, with nothing left out and no "..."  ```
+2. ```markdown  SCRIPT_v2_socratic.md: a table with the columns Concept | Wrong guess (who) | What they look at or test | Who works it out | Line ids  ```
+3. ```markdown  NEW_SCENES.md: a table with the columns Scene name | What it shows (setting, objects, what moves) | Line ids that use it  ```
+
+A worked example of a finished Socratic rewrite of another episode (P5 EP18) is below. Copy its style of dialogue.
+
+=== EXAMPLE: P5 EP18 v2 script.py ===
+"""script.py (v2 SOCRATIC REWRITE, 19 Dec 2026: from the zoom to the answer every concept is worked out by the buddies, a guess tested against what they see, then a buddy says it; Heart asks, points and names; see SCRIPT_v2_socratic.md). v1: P5 EP18 "Plants, Fish and Humans: Tiny Openings, Gills, Lungs | How Does a Fish Breathe Underwater? | P5 EP18", the NEW
+TheOneApp, Explained episode for P5 EP18 (3 Dec 2026). There is NO old P5 video on this topic (no old P5 no. 18): a NEW upload, and in the
+app a NEW entry no: 18 right after no. 17 on the 'Respiratory System' shelf (never an 'NB' entry). Built line for line from the build-ready
+script (vault Plans/videos/P5-new/p5_ep18_explained_script.md, v3-v6: cold open, cards spread out, like-and-subscribe end, cards never back
+to back): the cold open at a kitchen counter at home (Momo tips another small bag of goldfish into her crowded goldfish bowl, no bubbler
+(SPLOOSH!): "More friends for Goldie! Water is water, so there's plenty for everyone."; Basil and Pip have come in; Heart: "Hello, I'm Heart!
+Hmm... how does a fish breathe underwater? Let's investigate!"); TWO Mark Sentence cards, each ALONE (card 1 in the side by side, straight
+after "All three take in oxygen and give out carbon dioxide."; card 2 after the side by side); the spot the mistake on BASIL's notes, THREE
+statements (teacher, 1 Dec), the wrong one on LINE 2 (EP15 line 3, EP16 line 2, EP17 line 3): "Plants take in only carbon dioxide." ->
+"Plants also take in oxygen and give out carbon dioxide."; the third (correct) line written at build time, as line 3: "We take in oxygen
+from the air through our lungs." (the episode's own words: s104, "We take in oxygen from the air", and s102 "You use your lungs"); Pip reads
+the mark sentence strip (4.7, as the script); THE PAYOFF (a short WIDE in the kitchen: Momo's goldfish now in a big tank with a bubbler
+(BLUB-BLUB!), only two left in the bowl; then the MEDIUM: "So THAT's how! A bigger tank, a bubbler and fewer fish each. Happy gills!"); the
+like and subscribe line after "Now you know!". No GLITCH; no costumes; no guest (the goldfish, the tank, the leaf and the beaker are code
+art; the fish never talk); the buddies wear no items. The ride uses the shared SHRINK / POP! transition kit (../transitions.js), style "flow"
+(Flow Rush: the theme map's style for plant and human systems, P5 EP15-21; the script names none), tint "water" (a fish's water).
+CARD READERS (teacher, 1 Dec: the buddy who LEARNT that fact in the beat just before reads it; the script had Momo read both): card 1 (4.7,
+"Plants, fish and humans take in oxygen and give out carbon dioxide differently.") PIP (the ride just before: "Um... the oxygen was hiding in
+the water!": he found out that a fish takes in oxygen too, from the water; he had thought more fish make more bubbles); card 2 ("Plants use
+tiny openings on their leaves, fish use gills, and humans use lungs.") BASIL (just before the card: "Different parts. Same job. Noted.").
+Never Heart. Pip also reads the spot-the-mistake strip (4.7 again, as the script: said twice on purpose).
+THE SHELF, THE READ-ALONG AND THE COMB are the new P5 list 18 (TheOneApp spell-words.js), in the order first said (the shelf pops in that
+order and the read-along reads it in the same order): TINY OPENINGS (z103), CARBON DIOXIDE (z104), GILLS (z106), DISSOLVED OXYGEN (r104),
+LUNGS (s102). No key word is said in the cold open, the pick or the payoff (the script's rule).
+NO KEEPPOSE ON A SPEAKER (teacher, 3 Dec): a buddy who speaks in a shot is never drawn with keepPose, so lib.js always swaps to the talking
+sprite (lip-sync) for the line.
+Long lines are voiced as two lines at a sentence break where needed (no line over 8 s): r104 / r104b (the gills take in dissolved oxygen /
+carbon dioxide passes out), a102 / a102b.
+SEQ items as P4 EP3: ("scene", name) · ("say", id, who, text, {opts}) · ("wait", s) · ("mark", name)."""
+import re
+H, P, B, M, G = "heart", "pip", "basil", "momo", "glitch"
+CUTS = set()
+CHANT = [("System!", "Function!")]; CHANT_CAPS = ([1.0], [1.2])   # not used; make_voice imports them
+PRON = {}
+D = {"pre": .45, "post": .35}
+def o(**k): return {**D, **k}
+
+RIDE = {"speed": .88, "soft": True, "gap": .6}
+slug = lambda w: re.sub(r"[^a-z]+", "_", w.lower()).strip("_")
+def kwrecap(words):
+    out = [("scene", "kwrecap"), ("say", "h860", H, "Let's read today's key words together! Ready?", {"pre": .7, "post": .5})]
+    for w in words:
+        k = slug(w)
+        out += [("say", "hk_" + k, H, w + ".", {"pre": 0}), ("unison", "uk_" + k, w + ".", {"pre": .25, "post": .4, "quiet": True})]
+    return out + [("say", "h864", H, "Well done!", {"pre": .2, "post": .7})]
+NYK = [("scene", "nyk"),
+ ("unison", "u1300", "Say it with us!", {"pre": .7}), ("wait", .8),
+ ("say", "h1304a", H, "Ready?", {"pre": 0}),
+ ("say", "h1304o", H, "One!", {"pre": .45}),
+ ("say", "h1304t", H, "two!", {"after": ["h1304o", 1.0]}),
+ ("say", "h1305", H, "Now you know!", {"after": ["h1304t", 1.0], "shout": True}),
+ ("unison", "u1305", "Now you know!", {"sync": True, "crowd": "h1305"}),
+ # the teacher, 30 Nov ("yes, add the subscribe line", then "do some amazing animation for the like and subscribe line too"): one Heart line to
+ #   the grown-ups under the shared LIKE / bell / SUBSCRIBE beat (../subscribe_end.js, ../SUBSCRIBE.md)
+ ("say", "h1306", H, "Grown-ups, if this helped, like and subscribe for the next adventure!", {"pre": 2.0, "post": .3, "kw": [["klike", "like"], ["ksub", "subscribe"]]}),
+ ("wait", 2.6)]
+KEYWORDS = ["Tiny openings", "Carbon dioxide", "Gills", "Dissolved oxygen", "Lungs"]   # = the P5 spelling list 18 (TheOneApp spell-words.js), in the order first said (= the pop order)
+
+def card(n, line_id, text, who, pron=None):   # a Mark Sentence card (v6): the reader's own "Say it with me!", then the card read by that buddy, held about 2.5 s
+    # the teacher, 1 Dec: each card is read by the buddy who LEARNT that fact in the beat just before it
+    po = {"pron": pron} if pron else {}
+    return [("mark", f"card{n}"), ("wait", .2), ("say", f"m{n}s", who, "Say it with me!", o(pre=.5)), ("wait", .6), ("say", line_id, who, text, o(pre=.2, post=3.0, **po))]
+
+SEQ1 = [
+ # ---- 0:00 THE COLD OPEN: a kitchen counter at home; Momo tips another small bag of goldfish into her crowded goldfish bowl (no bubbler;
+ #      SPLOOSH!); HOW DOES A FISH BREATHE UNDERWATER? from the first frame; Basil and Pip have come in (a cut); Heart arrives. No key word.
+ ("scene", "hook"), ("wait", .9),
+ ("say", "o001", M, "More friends for Goldie! Water is water, so there's plenty for everyone.", {"pre": .2, "post": .9, "kw": [["ofriends", "friends"], ["owater", "water"], ["oplenty", "plenty"]]}),
+ ("say", "o002", B, "Momo, what are you doing?", o(pre=.5)),
+ ("say", "o003", P, "Um... more fish, more bubbles. That helps, right?", o(pre=.45, kw=[["obub", "bubbles"]])),
+ ("say", "o004", B, "Hmm. That bowl is getting crowded.", o(pre=.45, post=.3, kw=[["ocrowd", "crowded"]])),
+ ("scene", "welcome"), ("wait", .2),
+ ("say", "h005", H, "Hello, I'm Heart! Hmm... how does a fish breathe underwater? Let's investigate!", o(pre=.3, post=.6, kw=[["hfish", "fish"], ["hinv", "investigate"]])),
+ # ---- the one pick: more goldfish in the same water, no bubbler: the oxygen in the water?
+ ("scene", "pick"), ("wait", .2),
+ ("say", "l101", H, "Here's the big question.", o(pre=.2, post=.2)),
+ ("say", "l102", H, "Like Momo's bowl: more and more goldfish go into the same water, with no bubbler.", o(pre=.5, post=.4, kw=[["lmore", "more"], ["lsame", "same"], ["lnobub", "bubbler"]])),
+ ("say", "l103", H, "Over time, what happens to the oxygen in the water?", o(pre=.5, post=.3, kw=[["loxy", "oxygen"]])),
+ ("say", "l104", H, "It increases, it stays the same, or it decreases?", o(pre=.5, post=.3, kw=[["c1", "increases"], ["c2", "stays"], ["c3", "decreases"]])),
+ ("say", "l105", H, "Show me one, two or three fingers!", o(pre=.6, post=.3, kw=[["f1", "one"], ["f2", "two"], ["f3", "three"]])),
+ # ---- the lock-in (6.5 s: the ring, the ticks, the bell, LOCKED IN!)
+ ("scene", "lock"), ("wait", .3), ("mark", "ring0"), ("wait", 6.0), ("mark", "bell"), ("wait", .9),
+ # ---- the picks (Pip 1, Momo 2, Basil 3)
+ ("scene", "picks"), ("wait", .4),
+ ("say", "p101", P, "One. Um... more fish, more bubbles?", o(pre=.2)),
+ ("say", "p102", M, "Two! Water is water. The fish just swim in it!", o(pre=.45)),
+ ("say", "p103", B, "Three. It decreases. Every fish takes some. Obviously.", o(pre=.45, post=.4)),
+ # ---- v2 SOCRATIC (19 Dec 2026; the teacher, 17 Dec: every concept is worked out by the buddies, a guess tested against what they SEE, then
+ #      a buddy says the idea; Heart only asks, points and names the textbook word afterwards). ZOOM IN! (camera move 1): CONCEPT tiny
+ #      openings: the bubbles on a leaf in warm water -> Basil's guess (holes: broken) -> Pip (lots of them, all alike, the bubbles come out of
+ #      them) -> Momo (not broken: gases go in and out) -> Heart names TINY OPENINGS. CONCEPT which gas: Basil's guess (only carbon dioxide
+ #      goes in) -> the arrows -> Pip (the green arrow in: oxygen) -> Momo (carbon dioxide out). CONCEPT gills (the name only): Basil's guess (a
+ #      fish gulps air at the top) -> the gill cover lifted -> Momo sees red, feathery parts -> Heart names GILLS and asks what they do.
+ ("scene", "zoom"), ("wait", .25),
+ ("say", "z101", H, "Let's find out. First, a plant. Pip, drop a leaf into warm water. Watch closely.", o(pre=.2, post=.3, kw=[["zplant", "plant"], ["zdrop", "drop"], ["zwarm", "warm"]])),
+ ("say", "z102", M, "Ooh! Tiny bubbles on the leaf! Mostly underneath.", o(pre=.45, post=.3, kw=[["zbub", "bubbles"], ["zunder", "underneath"]])),
+ ("say", "z102b", H, "Where do the bubbles come from? ZOOM IN!", o(pre=.45, post=.1, kw=[["zwhere", "where"], ["zoomin", "zoom"]])),
+ ("mark", "move"), ("wait", .75),                                   # CAMERA MOVE 1 of 2: the dive onto the leaf
+ ("say", "z103", H, "Look closely at the leaf. What do you see?", o(pre=.6, post=.3, kw=[["zlook", "look"]])),
+ ("say", "z103b", B, "Hmm. Little holes. The leaf is broken. Obviously.", o(pre=.45, post=.3, kw=[["zholes", "holes"]])),
+ ("say", "z103c", P, "Um... but there are lots of them, all the same. And the bubbles come out of them!", o(pre=.45, post=.3, kw=[["zsame", "same"], ["zcome", "come"]])),
+ ("say", "z103d", M, "So the leaf is not broken! Gases go in and out through those tiny openings!", o(pre=.45, post=.3, kw=[["zgases", "gases"], ["zin", "in"]])),
+ ("say", "z103e", H, "Well spotted! Your textbook calls them tiny openings.", o(pre=.5, post=2.0, term=["openings"], kw=[["kwto", "tiny"]])),
+ ("say", "z104", H, "Which gas goes in, and which comes out? Watch the arrows.", o(pre=.5, post=.3, kw=[["zarrows", "arrows"]])),
+ ("say", "z104b", B, "Carbon dioxide goes in. Plants only take in carbon dioxide. Obviously.", o(pre=.45, post=.3, kw=[["zonly", "only"]])),
+ ("say", "z104c", P, "Um... look! The green arrow goes in, and it says oxygen.", o(pre=.45, post=.3, kw=[["zgreen", "green"], ["zoxy", "oxygen"]])),
+ ("say", "z104d", M, "And carbon dioxide comes out! A plant takes in oxygen and gives out carbon dioxide, through its tiny openings!", o(pre=.45, post=2.0, kw=[["kwco2", "carbon"], ["zthrough", "through"]])),
+ ("say", "z106", H, "Now a fish. A fish has no lungs. So how does it take in oxygen underwater?", o(pre=.5, post=.3, kw=[["zfish", "fish"], ["zhow", "how"]])),
+ ("say", "z106b", B, "It swims up and gulps air at the top. Obviously.", o(pre=.45, post=.3, kw=[["zgulp", "gulps"]])),
+ ("say", "z106c", H, "Let's lift the gill cover and look.", o(pre=.5, post=.4, kw=[["zcover", "cover"]])),
+ ("say", "z106d", M, "Ooh! Red, feathery things underneath!", o(pre=.45, post=.3, kw=[["zred", "feathery"]])),
+ ("say", "z106e", H, "Those are its gills. What do they do?", o(pre=.5, post=1.0, term=["gills"], kw=[["kwgills", "gills"]])),
+ # ---- THE RIDE THROUGH A FISH (camera move 2). CONCEPT the water's path: Momo sees it flow over the gills. CONCEPT dissolved oxygen: Heart
+ #      points (the green arrow) -> Basil (no air in here, only water) -> Pip (the oxygen was hiding in the water; the gills take it in) ->
+ #      Heart names DISSOLVED OXYGEN. CONCEPT carbon dioxide out: Heart points (the purple arrow) -> Momo. Basil drops his guess.
+ ("scene", "ride"), ("wait", .25),
+ ("say", "r101", H, "Shrink down, everyone, and ride the water through a fish!", o(pre=.2, post=.4, kw=[["shrink", "shrink"], ["rride", "ride"]])),
+ ("mark", "shrinkmove"), ("wait", 1.95),                             # CAMERA MOVE 2 of 2: the SHRINK IN of the transition kit
+ ("say", "r102", B, "In through the mouth. Politely.", o(pre=.4, kw=[["rmouth", "mouth"], ["rpol", "politely"]])),
+ ("say", "r103", H, "Where does the water go next?", o(pre=.5, post=.3, kw=[["rnext", "next"]])),
+ ("say", "r103b", M, "Over the red, feathery gills! The water flows right over them.", o(pre=.45, post=.3, kw=[["rgills", "gills"], ["rflows", "flows"]])),
+ ("say", "r104", H, "Watch the green arrow. Where does it start?", o(pre=.5, post=.3, kw=[["rgreen", "green"], ["rstart", "start"]])),
+ ("say", "r104b", B, "In the water. But there is no air in here. Only water.", o(pre=.45, post=.3, kw=[["rwater", "water"], ["rnoair", "air"]])),
+ ("say", "r105", P, "Um... so the oxygen was hiding in the water! The gills take it in!", o(pre=.45, post=.3, kw=[["rhide", "hiding"]])),
+ ("say", "r105b", H, "Yes! Oxygen mixed in water is called dissolved oxygen.", o(pre=.5, post=2.0, term=["dissolved"], kw=[["kwdo", "dissolved"]])),
+ ("say", "r105c", H, "And the purple arrow?", o(pre=.4, post=.3, kw=[["rpurple", "purple"]])),
+ ("say", "r105d", M, "Carbon dioxide! It passes out of the gills, into the water.", o(pre=.45, post=.3, kw=[["rco2", "carbon"], ["rinto", "into"]])),
+ ("say", "r105e", B, "So a fish never gulps air at the top. Hmm. Noted.", o(pre=.45, post=.3)),
+ ("say", "r106", H, "Then out we go, under the gill cover!", o(pre=.45, post=.3, kw=[["rgo", "go"], ["rcover", "cover"]])),
+ ("say", "r107", M, "Bubbly! Time to go!", o(pre=.45, post=.4, kw=[["rbub", "bubbly"]])),
+ ("mark", "popmove"), ("wait", 1.75 + 1.0),                         # the POP! BACK (the kit; not a camera move), then the trio at full size
+ # ---- SIDE BY SIDE: CONCEPT the parts: Heart asks; Momo (tiny openings), Pip (gills), Basil (lungs: LUNGS pops). CONCEPT the same job: Heart
+ #      asks; Pip (all three take in oxygen and give out carbon dioxide); card 1 (Pip); Basil: same job. CONCEPT water vs air: Heart asks;
+ #      Momo (the fish, from the water), Basil (we, from the air); card 2 (Basil)
+ ("scene", "side"), ("wait", .25),
+ ("say", "s101", H, "Now, side by side: a plant, a fish and you.", o(pre=.2, post=.3, kw=[["sside", "side"], ["splant", "plant"], ["sfish", "fish"], ["syou", "you"]])),
+ ("say", "s102", H, "Which part does each one use?", o(pre=.5, post=.3, kw=[["spart", "part"]])),
+ ("say", "s102b", M, "The plant uses tiny openings on its leaves.", o(pre=.45, post=.3, kw=[["sto", "tiny"]])),
+ ("say", "s102c", P, "Um... the fish uses its gills.", o(pre=.45, post=.3, kw=[["sgills", "gills"]])),
+ ("say", "s102d", B, "And I use my lungs. Obviously.", o(pre=.45, post=2.0, term=["lungs"], kw=[["kwlungs", "lungs"]])),
+ ("say", "s103", H, "So what do all three take in, and what do they give out?", o(pre=.5, post=.3, kw=[["sall", "all"]])),
+ ("say", "s103b", P, "Um... all three take in oxygen and give out carbon dioxide!", o(pre=.45, post=.4, kw=[["soxy", "oxygen"], ["sco2", "carbon"]])),
+ *card(1, "m101", "Plants, fish and humans take in oxygen and give out carbon dioxide differently.", P),
+  ("say", "s104", B, "Different parts. Same job. Noted.", o(pre=.3, post=.3, kw=[["sjob", "job"]])),
+ ("say", "s105", H, "But where does each one get its oxygen from?", o(pre=.5, post=.3, kw=[["swhere", "where"]])),
+ ("say", "s105b", M, "The fish gets it from the water.", o(pre=.45, post=.3, kw=[["swater", "water"]])),
+ ("say", "s105c", B, "And we get ours from the air.", o(pre=.45, post=.4, kw=[["sair", "air"]])),
+ *card(2, "m102", "Plants use tiny openings on their leaves, fish use gills, and humans use lungs.", B),
+ # ---- SPOT THE MISTAKE: Basil's MY NOTES easel (written before the trip), THREE statements, one wrong, LINE 2: "Plants take in only carbon
+ #      dioxide."; v2: Momo fixes it from what they saw at the leaf (Heart no longer says the fix)
+ ("scene", "spot"), ("wait", .25),
+ ("say", "n101", B, "My notes. One: a fish takes in oxygen through its gills.", o(pre=.2, kw=[["l1", "one"]])),
+ ("say", "n102", B, "Two: plants take in only carbon dioxide.", o(pre=.6, kw=[["l2", "two"]])),
+ ("say", "n102b", B, "Three: we take in oxygen from the air through our lungs.", o(pre=.6, kw=[["l3", "three"]])),
+ ("say", "n103", H, "One of these is wrong. Spot the mistake? Cross your arms!", o(pre=.5, post=.1, kw=[["wrong", "wrong"], ["cross", "cross"]])),
+ ("wait", .3), ("mark", "ring0s"), ("wait", 5.0), ("mark", "bells"), ("wait", .9),
+ ("say", "n104", M, "Line two! We saw the leaf take in oxygen and give out carbon dioxide, through its tiny openings!", o(pre=.2, kw=[["strike", "two"], ["fixw", "oxygen"]])),
+ ("say", "n105", B, "Hmm. Plants too. Noted.", o(pre=.5)),
+ ("say", "n106", P, "Plants, fish and humans take in oxygen and give out carbon dioxide differently.", o(pre=.5, post=.8)),
+ ("say", "n107", H, "Crossed your arms? You win a point!", o(pre=.5, post=.4, kw=[["coin1", "point"]])),
+ # ---- THE ANSWER: CONCEPT more fish, less oxygen: Heart points (the line, the tank of 8) -> Momo (it goes down; every goldfish takes some
+ #      through its gills) -> Pip (more fish take in more: it decreases) -> Heart gives the answer card and the score; Momo: sharing
+ ("scene", "answer"), ("wait", .25),
+ ("say", "a101", H, "So, what happens to the oxygen in the water? Watch the line.", o(pre=.2, post=.4, kw=[["aline", "line"]])),
+ ("say", "a102", M, "It goes down! Every goldfish takes in oxygen through its gills.", o(pre=.45, post=.3, kw=[["adown", "down"], ["aevery", "every"], ["agills", "gills"]])),
+ ("say", "a102b", P, "Um... so more fish take in more. The oxygen decreases!", o(pre=.45, post=.4, kw=[["amore", "more"], ["adec", "decreases"]])),
+ ("say", "a103", H, "Number three: it decreases!", o(pre=.4, post=.3, kw=[["anumber", "number"], ["a3", "decreases"]])),
+ ("say", "a103b", H, "Picked three? You win a point, and so does Basil!", o(pre=.5, kw=[["coin", "point"]])),
+ ("say", "a104", M, "Ooh. The water was sharing its oxygen.", o(pre=.5, post=.3)),
+ # ---- THE PAYOFF: a short WIDE in the kitchen: most of Momo's goldfish now in a big tank with a bubbler (BLUB-BLUB!), two left in the
+ #      bowl; then the MEDIUM: Momo happy
+ # ---- THE PAYOFF: a short WIDE in the kitchen: most of Momo's goldfish now in a big tank with a bubbler (BLUB-BLUB!), two left in the
+ #      bowl; then the MEDIUM: Momo happy
+ ("scene", "payoff"), ("wait", .3), ("mark", "yta"), ("wait", 1.4),
+ ("say", "y101", M, "So THAT's how! A bigger tank, a bubbler and fewer fish each. Happy gills!", o(pre=.5, post=.9, kw=[["yhow", "how"], ["ytank", "tank"], ["ybub", "bubbler"], ["yfewer", "fewer"], ["yhappy", "happy"]])),
+ # ---- THE CLOSE (the P3 ritual)
+ ("scene", "home"), ("wait", .2),
+ ("say", "c901", H, "Tell someone at home!", o(pre=.2, post=.5)),
+ *kwrecap(KEYWORDS),
+ *NYK,
+]
+for _i, _it in enumerate(SEQ1):
+    if _it[0] == "say" and _it[2] in (P, B, M, G) and "gap" not in _it[4] and len(re.findall(r"[.!?:](?:\s|$)", _it[3].replace("...", "…"))) >= 2:
+        _it[4]["gap"] = .38
+SEQS = {1: SEQ1, 2: []}
+
+if __name__ == "__main__":
+    s = SEQ1; n = sum(len(it[3].split()) for it in s if it[0] == "say")
+    print(f"{n} words; lines", {w: sum(1 for it in s if it[0] == "say" and it[2] == w) for w in (H, P, B, M, G)})
+
+=== EXAMPLE: P5 EP18 SCRIPT_v2_socratic.md ===
+# P5 EP18 Explained, v2 SOCRATIC script (19 Dec 2026)
+
+"Plants, Fish and Humans: Tiny Openings, Gills, Lungs | How Does a Fish Breathe Underwater? | P5 EP18"
+
+Teacher's rule: "ALL scientific concepts are to be self-realised instead of told directly by hearts. It must have 2-3 ways of
+conversations between the buddies or heart herself. Include the socratic way of learning by the buddies instead. If episodes requires to be
+1-2 minutes longer, it is ok."
+
+How v2 follows it (same method as P5 EP16 v2): every concept comes out of a 2-3 way exchange: a guess, the guess tested against something the
+buddies SEE, then a buddy says the idea. Heart only asks, points ("Watch the arrows", "Let's lift the gill cover and look", "Watch the line")
+and gives the textbook word AFTER a buddy has reached the idea in plain words. The textbook definitions stay on screen (key-word pops, chips,
+the Mark Sentence cards, the MY NOTES strip, the key-word read-along). Cold open, picks, payoff, close and end are kept from v1.
+The source of truth for the lines is script.py (this file is written from the built timeline, tl_p1.json). Length: 6:09.3 (v1: 4:39.4).
+
+## How each concept is reached
+
+| Concept | Guess | Tested against | Who says the idea | Heart names |
+|---|---|---|---|---|
+| Tiny openings on a leaf | Basil: "Little holes. The leaf is broken. Obviously." | the bubbles on the leaf in warm water (Momo sees them, mostly underneath); the close-up of the leaf | Pip: "lots of them, all the same, and the bubbles come out of them"; Momo: "the leaf is not broken! Gases go in and out through those tiny openings" | TINY OPENINGS |
+| Which gases a plant takes in and gives out | Basil: "Carbon dioxide goes in. Plants only take in carbon dioxide." | the green and purple arrows at one opening | Pip: "the green arrow goes in, and it says oxygen"; Momo: "carbon dioxide comes out! A plant takes in oxygen and gives out carbon dioxide, through its tiny openings" | (key word CARBON DIOXIDE on screen) |
+| A fish takes in oxygen with gills | Basil: "It swims up and gulps air at the top." | lifting the gill cover | Momo: "red, feathery things underneath!" | GILLS (then asks what they do) |
+| The water's path | (Heart: "Where does the water go next?") | the ride: mouth, then gills | Momo: "over the red, feathery gills" | |
+| Dissolved oxygen | Basil: "there is no air in here. Only water." | the green arrow starts in the water | Pip: "the oxygen was hiding in the water! The gills take it in!" | DISSOLVED OXYGEN |
+| Carbon dioxide leaves through the gills | | the purple arrow | Momo: "it passes out of the gills, into the water"; Basil drops his guess ("a fish never gulps air at the top. Noted.") | |
+| Three parts, one job | | the three columns: leaf, fish, Basil | Momo (tiny openings), Pip (gills), Basil (lungs); Pip: "all three take in oxygen and give out carbon dioxide!" | LUNGS; Mark Sentence card 1 |
+| Where each gets its oxygen | | water and air side by side | Momo: the fish gets it from the water; Basil: we get ours from the air | Mark Sentence card 2 |
+| Spot the mistake (MY NOTES) | Basil's line two: "plants take in only carbon dioxide" | what they saw at the leaf | Momo: "Line two! We saw the leaf take in oxygen and give out carbon dioxide, through its tiny openings!" | |
+| The answer: the oxygen decreases | (the pick: 1, 2 or 3) | the oxygen line on the graph as more goldfish go in | Momo: "It goes down! Every goldfish takes in oxygen through its gills"; Pip: "more fish take in more. The oxygen decreases!" | the answer card: number three |
+
+Science (Singapore Primary 5, Systems): plants, fish and humans all take in oxygen and give out carbon dioxide (respiration), through tiny
+openings on leaves, gills and lungs; fish take in oxygen dissolved in water. Photosynthesis (plants taking in carbon dioxide in light) is
+Primary 6 and is not taught here; Basil's "only carbon dioxide" guess is corrected for respiration only.
+
+## The lines
+
+### COLD OPEN (Momo tips more goldfish into a small bowl) (0:00.0)
+
+- `o001` 0:01.1 **MOMO**: More friends for Goldie! Water is water, so there's plenty for everyone.
+- `o002` 0:06.7 **BASIL**: Momo, what are you doing?
+- `o003` 0:08.6 **PIP**: Um... more fish, more bubbles. That helps, right?
+- `o004` 0:13.6 **BASIL**: Hmm. That bowl is getting crowded.
+
+### WELCOME (0:16.2)
+
+- `h005` 0:16.6 **HEART**: Hello, I'm Heart! Hmm... how does a fish breathe underwater? Let's investigate!
+
+### THE BIG QUESTION (0:23.1)
+
+- `l101` 0:23.4 **HEART**: Here's the big question.
+- `l102` 0:25.2 **HEART**: Like Momo's bowl: more and more goldfish go into the same water, with no bubbler.
+- `l103` 0:30.8 **HEART**: Over time, what happens to the oxygen in the water?
+- `l104` 0:34.4 **HEART**: It increases, it stays the same, or it decreases?
+- `l105` 0:38.2 **HEART**: Show me one, two or three fingers!
+
+### LOCK IN (countdown 1) (0:40.3)
+
+
+### THE BUDDIES PICK (0:47.5)
+
+- `p101` 0:48.1 **PIP**: One. Um... more fish, more bubbles?
+- `p102` 0:52.7 **MOMO**: Two! Water is water. The fish just swim in it!
+- `p103` 0:57.4 **BASIL**: Three. It decreases. Every fish takes some. Obviously.
+
+### ZOOM IN: a leaf in warm water, then a fish under its gill cover (1:02.7)
+
+- `z101` 1:03.1 **HEART**: Let's find out. First, a plant. Pip, drop a leaf into warm water. Watch closely.
+- `z102` 1:10.0 **MOMO**: Ooh! Tiny bubbles on the leaf! Mostly underneath.
+- `z102b` 1:15.0 **HEART**: Where do the bubbles come from? ZOOM IN!
+- `z103` 1:18.8 **HEART**: Look closely at the leaf. What do you see?
+- `z103b` 1:22.0 **BASIL**: Hmm. Little holes. The leaf is broken. Obviously.
+- `z103c` 1:27.3 **PIP**: Um... but there are lots of them, all the same. And the bubbles come out of them!
+- `z103d` 1:33.6 **MOMO**: So the leaf is not broken! Gases go in and out through those tiny openings!
+- `z103e` 1:39.0 **HEART**: Well spotted! Your textbook calls them tiny openings.
+- `z104` 1:44.7 **HEART**: Which gas goes in, and which comes out? Watch the arrows.
+- `z104b` 1:48.9 **BASIL**: Carbon dioxide goes in. Plants only take in carbon dioxide. Obviously.
+- `z104c` 1:55.2 **PIP**: Um... look! The green arrow goes in, and it says oxygen.
+- `z104d` 2:00.8 **MOMO**: And carbon dioxide comes out! A plant takes in oxygen and gives out carbon dioxide, through its tiny openings!
+- `z106` 2:10.2 **HEART**: Now a fish. A fish has no lungs. So how does it take in oxygen underwater?
+- `z106b` 2:16.2 **BASIL**: It swims up and gulps air at the top. Obviously.
+- `z106c` 2:20.0 **HEART**: Let's lift the gill cover and look.
+- `z106d` 2:22.4 **MOMO**: Ooh! Red, feathery things underneath!
+- `z106e` 2:25.8 **HEART**: Those are its gills. What do they do?
+
+### THE RIDE: in through the mouth, over the gills, out under the gill cover (2:29.3)
+
+- `r101` 2:29.7 **HEART**: Shrink down, everyone, and ride the water through a fish!
+- `r102` 2:35.3 **BASIL**: In through the mouth. Politely.
+- `r103` 2:38.1 **HEART**: Where does the water go next?
+- `r103b` 2:40.1 **MOMO**: Over the red, feathery gills! The water flows right over them.
+- `r104` 2:44.6 **HEART**: Watch the green arrow. Where does it start?
+- `r104b` 2:47.9 **BASIL**: In the water. But there is no air in here. Only water.
+- `r105` 2:52.3 **PIP**: Um... so the oxygen was hiding in the water! The gills take it in!
+- `r105b` 2:58.4 **HEART**: Yes! Oxygen mixed in water is called dissolved oxygen.
+- `r105c` 3:04.9 **HEART**: And the purple arrow?
+- `r105d` 3:06.5 **MOMO**: Carbon dioxide! It passes out of the gills, into the water.
+- `r105e` 3:11.1 **BASIL**: So a fish never gulps air at the top. Hmm. Noted.
+- `r106` 3:15.8 **HEART**: Then out we go, under the gill cover!
+- `r107` 3:18.4 **MOMO**: Bubbly! Time to go!
+
+### SIDE BY SIDE: a plant, a fish and you (3:23.6)
+
+- `s101` 3:24.1 **HEART**: Now, side by side: a plant, a fish and you.
+- `s102` 3:27.6 **HEART**: Which part does each one use?
+- `s102b` 3:29.7 **MOMO**: The plant uses tiny openings on its leaves.
+- `s102c` 3:32.8 **PIP**: Um... the fish uses its gills.
+- `s102d` 3:36.1 **BASIL**: And I use my lungs. Obviously.
+- `s103` 3:40.4 **HEART**: So what do all three take in, and what do they give out?
+- `s103b` 3:43.9 **PIP**: Um... all three take in oxygen and give out carbon dioxide!
+- `m1s` 3:49.2 **PIP**: Say it with me!
+- `m101` 3:51.2 **PIP**: Plants, fish and humans take in oxygen and give out carbon dioxide differently.
+- `s104` 3:58.7 **BASIL**: Different parts. Same job. Noted.
+- `s105` 4:02.6 **HEART**: But where does each one get its oxygen from?
+- `s105b` 4:05.5 **MOMO**: The fish gets it from the water.
+- `s105c` 4:07.8 **BASIL**: And we get ours from the air.
+- `m2s` 4:10.0 **BASIL**: Say it with me!
+- `m102` 4:12.0 **BASIL**: Plants use tiny openings on their leaves, fish use gills, and humans use lungs.
+
+### MY NOTES: spot the mistake (countdown 2) (4:18.8)
+
+- `n101` 4:19.2 **BASIL**: My notes. One: a fish takes in oxygen through its gills.
+- `n102` 4:23.6 **BASIL**: Two: plants take in only carbon dioxide.
+- `n102b` 4:26.7 **BASIL**: Three: we take in oxygen from the air through our lungs.
+- `n103` 4:30.2 **HEART**: One of these is wrong. Spot the mistake? Cross your arms!
+- `n104` 4:40.8 **MOMO**: Line two! We saw the leaf take in oxygen and give out carbon dioxide, through its tiny openings!
+- `n105` 4:48.3 **BASIL**: Hmm. Plants too. Noted.
+- `n106` 4:51.8 **PIP**: Plants, fish and humans take in oxygen and give out carbon dioxide differently.
+- `n107` 4:57.8 **HEART**: Crossed your arms? You win a point!
+
+### THE ANSWER: the oxygen decreases (5:00.5)
+
+- `a101` 5:00.9 **HEART**: So, what happens to the oxygen in the water? Watch the line.
+- `a102` 5:05.5 **MOMO**: It goes down! Every goldfish takes in oxygen through its gills.
+- `a102b` 5:10.3 **PIP**: Um... so more fish take in more. The oxygen decreases!
+- `a103` 5:16.0 **HEART**: Number three: it decreases!
+- `a103b` 5:18.2 **HEART**: Picked three? You win a point, and so does Basil!
+- `a104` 5:22.1 **MOMO**: Ooh. The water was sharing its oxygen.
+
+### THE PAYOFF (5:25.2)
+
+- `y101` 5:27.3 **MOMO**: So THAT's how! A bigger tank, a bubbler and fewer fish each. Happy gills!
+
+### THE CLOSE (5:33.4)
+
+- `c901` 5:33.7 **HEART**: Tell someone at home!
+
+### KEY WORDS READ-ALONG (5:35.1)
+
+- `h860` 5:35.7 **HEART**: Let's read today's key words together! Ready?
+- `hk_tiny_openings` 5:39.2 **HEART**: Tiny openings.
+- `uk_tiny_openings` 5:40.5 **CHANT**: Tiny openings.
+- `hk_carbon_dioxide` 5:42.2 **HEART**: Carbon dioxide.
+- `uk_carbon_dioxide` 5:43.7 **CHANT**: Carbon dioxide.
+- `hk_gills` 5:45.6 **HEART**: Gills.
+- `uk_gills` 5:46.5 **CHANT**: Gills.
+- `hk_dissolved_oxygen` 5:47.7 **HEART**: Dissolved oxygen.
+- `uk_dissolved_oxygen` 5:49.2 **CHANT**: Dissolved oxygen.
+- `hk_lungs` 5:51.1 **HEART**: Lungs.
+- `uk_lungs` 5:52.0 **CHANT**: Lungs.
+- `h864` 5:53.2 **HEART**: Well done!
+
+### NOW YOU KNOW + like and subscribe (5:54.4)
+
+- `u1300` 5:55.1 **CHANT**: Say it with us!
+- `h1304a` 5:57.1 **HEART**: Ready?
+- `h1304o` 5:57.9 **HEART**: One!
+- `h1304t` 5:58.9 **HEART**: two!
+- `h1305` 5:59.9 **HEART**: Now you know!
+- `u1305` 5:59.9 **CHANT**: Now you know!
+- `h1306` 6:02.5 **HEART**: Grown-ups, if this helped, like and subscribe for the next adventure!
+
+
+
+=== FORMAT TEMPLATE: P6 EP6 script.py ===
+"""script.py: P6 EP6, v2 SOCRATIC REWRITE (19 Dec 2026): from the ZOOM IN! to the answer, every concept is now worked out by the buddies in 2-3 way
+exchanges (the teacher, 17 Dec): a buddy guesses, Heart asks them to look at or test something on screen, another buddy notices what it shows,
+a buddy says the idea in plain words, and only then Heart gives the textbook word. Heart no longer explains anything: v1's Heart lines on
+energy, moving objects, standing still, speed, mass, the bowling ball, the marble and the braking are now questions, and the facts have moved
+to Pip, Momo and Basil. Pip and Basil now fix Momo's notes. Kept from v1: the cold open, the pick, the buddies' picks, the four Mark Sentence
+cards (same words, same readers), Momo's three statements, the payoff, KEYWORDS, the shelf order, the close and the like-and-subscribe end.
+No new scenes, and every v1 cue name (kw and mark) is still used once, in the v1 order, so the art keeps its timing. About 150 spoken lines
+(unisons counted). The table of concepts is in SCRIPT_v2_socratic.md.
+
+v1: P6 EP6 "Kinetic Energy: Speed, Mass | Same Speed, More Passengers: Which Has More Energy? | P6 EP6", the NEW TheOneApp,
+Explained episode for P6 EP6 (10 Dec 2026). Built line for line from the build-ready script (vault
+Plans/videos/P6-new/p6_ep06_explained_script.md, 30 Nov 2026, v6 format) on the template ../p6ep03ex/ (copied; never edited). There is NO old
+P6 film on this topic (the P6-new README: EP6 is a new entry, no. 6 in TheOneApp): nothing old is touched, no `was`.
+The cold open in the void deck (Basil has set two identical toy trucks at the top of a short plank ramp, one loaded with marbles, one empty, a
+paper cup at the foot of each lane; SAME SPEED, WHICH HAS MORE ENERGY? and RUMBLE! from the first frame; Momo and Pip have come in; Heart:
+"Hello, I'm Heart! Hmm... same speed, but which has more energy? Let's investigate!"); the pick (two MRT trains at the same speed, one packed,
+one empty: which has more kinetic energy? 1 the packed train (right: Momo), 2 the same (Basil, the cold open's wrong idea), 3 the empty train
+(Pip)); ZOOM IN! (energy is needed for things to work; we see what it does; a moving object has kinetic energy: the turning wheels; a train
+standing still has none); the ride on the train (Spark Zap, the README's P6 Ch 2 style: speeding up, slowing down, stopped); SIDE BY SIDE (the
+same speed, a different mass; the bowling ball and the football); the spot the mistake on MOMO's notes, THREE statements (teacher, 1 Dec), the
+wrong one on LINE 2 ("Only big things like trains have kinetic energy, not a little rolling marble." -> "All moving objects have kinetic
+energy, even a marble."); line 1 the script's ("a moving object has kinetic energy"), line 3 written at build time from the ride ("a faster
+train has more kinetic energy"; correct, and it gives nothing of the mass answer away); Basil reads the mark sentence strip (2.3's first line,
+as the script); THE PAYOFF (the same void deck: Basil lifts the ruler, both trucks roll, the full one knocks its cup much further: "So THAT's
+how! Same speed, more mass, more kinetic energy. The full truck wins!"); the like and subscribe line after "Now you know!". No GLITCH; no
+costumes; no guest; the buddies wear no items and never run.
+CARD READERS (teacher, 1 Dec: the buddy who LEARNT that fact reads it; unchanged in v2, and each reader now says the idea in his or her own
+words before the card): card 1 (2.1, "Energy is required for things to work.") PIP (z102h: "so things need energy to work. All of them!");
+card 2 (2.2, "Kinetic energy is a form of energy that a moving object has.") PIP (he asked about the standing train, z105, and worked it out,
+z106c); card 3 (2.3, "The kinetic energy of an object increases when its speed increases.") MOMO (she found it on the ride: r103d, and "Speed
+up, more energy. Slow down, less!"); card 4 (2.3, "The kinetic energy of an object increases when its mass increases.") PIP (his pick was the
+empty train; he works out that it is the mass, s103d, s106e). Never Heart, never back to back.
+THE SHELF, THE READ-ALONG AND THE COMB are the episode's KEY WORDS (the script's spell-words.js comb no. 6). Each pops where it is first said
+(the shelf in view): SPEED and MASS (Basil's cold-open lines o001, o001b), ENERGY (Heart's welcome h005), KINETIC ENERGY (the pick, l103),
+MOVING OBJECT (the ZOOM IN!, now z104f). The read-along reads the script's order (energy, kinetic energy, speed, mass, moving object): lib.js
+stands the pills in the order Heart reads them.
+Basil's first line is said in two breaths (o001, o001b) so the SPEED pop lands on the shelf before MASS pops (a "hold" between them).
+NO KEEPPOSE ON A SPEAKER (teacher, 3 Dec): a buddy who speaks in a shot is never drawn with keepPose, so lib.js always swaps to the talking
+sprite (lip-sync) for the line.
+P6 words (README, binding): "kinetic energy", never "moving energy"; mass, never weight; no Newtons; no "air resistance".
+SEQ items as P4 EP3: ("scene", name) · ("say", id, who, text, {opts}) · ("wait", s) · ("mark", name) · ("hold", mark, s, gap)."""
+import re
+H, P, B, M, G = "heart", "pip", "basil", "momo", "glitch"
+CUTS = set()
+CHANT = [("System!", "Function!")]; CHANT_CAPS = ([1.0], [1.2])   # not used; make_voice imports them
+PRON = {}
+D = {"pre": .45, "post": .35}
+def o(**k): return {**D, **k}
+
+RIDE = {"speed": .88, "soft": True, "gap": .6}
+slug = lambda w: re.sub(r"[^a-z]+", "_", w.lower()).strip("_")
+def kwrecap(words):
+    out = [("scene", "kwrecap"), ("say", "h860", H, "Let's read today's key words together! Ready?", {"pre": .7, "post": .5})]
+    for w in words:
+        k = slug(w)
+        out += [("say", "hk_" + k, H, w + ".", {"pre": 0}), ("unison", "uk_" + k, w + ".", {"pre": .25, "post": .4, "quiet": True})]
+    return out + [("say", "h864", H, "Well done!", {"pre": .2, "post": .7})]
+NYK = [("scene", "nyk"),
+ ("unison", "u1300", "Say it with us!", {"pre": .7}), ("wait", .8),
+ ("say", "h1304a", H, "Ready?", {"pre": 0}),
+ ("say", "h1304o", H, "One!", {"pre": .45}),
+ ("say", "h1304t", H, "two!", {"after": ["h1304o", 1.0]}),
+ ("say", "h1305", H, "Now you know!", {"after": ["h1304t", 1.0], "shout": True}),
+ ("unison", "u1305", "Now you know!", {"sync": True, "crowd": "h1305"}),
+ # the teacher, 30 Nov ("yes, add the subscribe line", then "do some amazing animation for the like and subscribe line too"): one Heart line to
+ #   the grown-ups under the shared LIKE / bell / SUBSCRIBE beat (../subscribe_end.js, ../SUBSCRIBE.md)
+ ("say", "h1306", H, "Grown-ups, if this helped, like and subscribe for the next adventure!", {"pre": 2.0, "post": .3, "kw": [["klike", "like"], ["ksub", "subscribe"]]}),
+ ("wait", 2.6)]
+KEYWORDS = ["Energy", "Kinetic energy", "Speed", "Mass", "Moving object"]   # = the episode's KEY WORDS comb (spell-words.js P6 no. 6), in the script's read-along order
+
+def card(n, line_id, text, who, text2=None):   # a Mark Sentence card (v6): the reader's own "Say it with me!", then the card read by that buddy, held about 2.5 s
+    # the teacher, 1 Dec: each card is read by the buddy who LEARNT that fact. text2: the sentence's second breath (its own voice line, <id>b)
+    out = [("mark", f"card{n}"), ("wait", .2), ("say", f"m{n}s", who, "Say it with me!", o(pre=.5)), ("wait", .6)]
+    if text2: return out + [("say", line_id, who, text, o(pre=.2, post=.25)), ("say", line_id + "b", who, text2, o(pre=.1, post=3.0))]
+    return out + [("say", line_id, who, text, o(pre=.2, post=3.0))]
+
+SEQ1 = [
+ # ---- 0:00 THE COLD OPEN: the void deck: Basil has set two identical toy trucks at the top of a short plank ramp (one loaded with marbles,
+ #      one empty), a paper cup at the foot of each lane; SAME SPEED, WHICH HAS MORE ENERGY? and RUMBLE! from the first frame; Momo and Pip
+ #      have come in (a cut); Heart arrives. Key words said here: SPEED, MASS (Basil), ENERGY (Heart).
+ ("scene", "hook"), ("wait", .9),
+ ("say", "o001", B, "Same ramp, same speed, same push on the cups.", {"pre": .2, "post": .1, "kw": [["oramp", "ramp"], ["kwspeed", "speed"], ["opush", "push"], ["ocups", "cups"]]}),
+ ("hold", "kwspeed", 2.75, .35),                                    # the SPEED pop lands on the shelf before Basil says "Mass"
+ ("say", "o001b", B, "Mass does not matter. Obviously.", {"pre": .1, "post": .5, "kw": [["kwmass", "mass"], ["oobv", "obviously"]]}),
+ ("say", "o002", M, "Basil, what are you doing?", o(pre=.5)),
+ ("say", "o003", P, "Um... the empty one is lighter. Maybe it pushes harder?", o(pre=.45, kw=[["olight", "lighter"], ["oharder", "harder"]])),
+ ("say", "o004", M, "Ooh, the full one looks so heavy!", o(pre=.45, post=.3, kw=[["oheavy", "heavy"]])),
+ ("scene", "welcome"), ("wait", .2),
+ ("say", "h005", H, "Hello, I'm Heart! Hmm... same speed, but which has more energy? Let's investigate!", o(pre=.3, post=1.2, kw=[["hspeed", "speed"], ["kwenergy", "energy"], ["hinv", "investigate"]])),
+ # ---- the one pick: two MRT trains at the same speed, one packed, one empty: which has more kinetic energy?
+ ("scene", "pick"), ("wait", .2),
+ ("say", "l101", H, "Here's the big question.", o(pre=.2, post=.2)),
+ ("say", "l102", H, "Two MRT trains move at the same speed. One is packed with passengers. One is empty.", o(pre=.5, post=.4, kw=[["lsame", "same"], ["lpacked", "packed"], ["lempty", "empty"]])),
+ ("say", "l103", H, "Which has more kinetic energy?", o(pre=.5, post=2.4, term=["kinetic"], kw=[["kwke", "kinetic"]])),
+ ("say", "l104", H, "The packed train, they are the same, or the empty train?", o(pre=.5, post=.4, kw=[["c1", "packed"], ["c2", "same"], ["c3", "empty"]])),
+ ("say", "l105", H, "Show me one, two or three fingers!", o(pre=.6, post=.3, kw=[["f1", "one"], ["f2", "two"], ["f3", "three"]])),
+ # ---- the lock-in (6.5 s: the ring, the ticks, the bell, LOCKED IN!)
+ ("scene", "lock"), ("wait", .3), ("mark", "ring0"), ("wait", 6.0), ("mark", "bell"), ("wait", .9),
+ # ---- the picks (Basil 2, Pip 3, Momo 1: the script's order)
+ ("scene", "picks"), ("wait", .4),
+ ("say", "p101", B, "Two. The same. Same speed, same energy. Obviously.", o(pre=.2)),
+ ("say", "p102", P, "Three. Um... the empty one? Lighter things zoom.", o(pre=.45)),
+ ("say", "p103", M, "One! More passengers, more mass, more energy!", o(pre=.45, post=.4)),
+ # ---- v2 SOCRATIC (19 Dec 2026). ZOOM IN! (camera move 1): the trio on the MRT platform; the dive towards a moving train's wheels.
+ #      CONCEPT energy is needed: Basil's guess (batteries) -> the four chips (A TRAIN, A PUPIL, A BIRD, A FAN) -> Momo (food), Pip
+ #      (electricity) -> Basil (energy) -> Pip says it -> Heart names REQUIRED; card 1 (Pip).
+ #      CONCEPT we see what energy does: Momo's guess (sparkles) -> the fan spinning, the bird flapping -> Basil, Pip -> Momo says it.
+ #      CONCEPT kinetic energy: Basil's guess (the wheels have none) -> the turning wheels -> Momo, Basil -> Heart names MOVING OBJECT and
+ #      KINETIC ENERGY. CONCEPT standing still: Pip asks, Momo's guess (big, so lots) -> the still wheels -> Basil, Pip; card 2 (Pip).
+ ("scene", "zoom"), ("wait", .25),
+ ("say", "z101", H, "Let's find out. ZOOM IN!", o(pre=.2, post=.1, kw=[["zoomin", "zoom"]])),
+ ("mark", "move"), ("wait", .75),                                   # CAMERA MOVE 1 of 2: the dive towards the moving train's wheels
+ ("say", "z102", H, "First, what do things need to work?", o(pre=.4, post=.3, kw=[["zwork", "work"]])),
+ ("say", "z102b", B, "Batteries. Everything runs on batteries. Obviously.", o(pre=.45, post=.3, kw=[["zbatt", "batteries"]])),
+ ("say", "z102c", H, "Look: a train, a pupil, a bird and a fan. Do they all have batteries?", o(pre=.5, post=.3, kw=[["ztrain", "train"], ["zpeople", "pupil"], ["zanimals", "bird"], ["zmach", "fan"]])),
+ ("say", "z102d", M, "Ooh, no! The pupil eats food. So does the bird!", o(pre=.45, post=.3, kw=[["zfood", "food"]])),
+ ("say", "z102e", P, "Um... and the train and the fan use electricity.", o(pre=.45, post=.3, kw=[["zelec", "electricity"]])),
+ ("say", "z102f", H, "So what do food and electricity both give them?", o(pre=.5, post=.3, kw=[["zboth", "both"]])),
+ ("say", "z102g", B, "Hmm. Energy. A battery is only one way to get it.", o(pre=.45, post=.3, kw=[["zenergy", "energy"]])),
+ ("say", "z102h", P, "Um... so things need energy to work. All of them!", o(pre=.45, post=.3, kw=[["zneed", "need"]])),
+ ("say", "z102i", H, "Yes! Your textbook word for needed is required.", o(pre=.5, post=.4, kw=[["zreq", "required"]])),
+ *card(1, "m101", "Energy is required for things to work.", P),
+ ("say", "z103", M, "Ooh! I bet energy looks like sparkles!", o(pre=.4, post=.3, kw=[["zspark", "sparkles"]])),
+ ("say", "z103b", H, "Can we see any? Look at the fan and the bird.", o(pre=.5, post=.4, kw=[["zsee", "see"]])),
+ ("say", "z103c", B, "No sparkles. Just a fan spinning and a bird flapping.", o(pre=.45, post=.3, kw=[["zspin", "spinning"], ["zflap", "flapping"]])),
+ ("say", "z103d", P, "Um... but they need energy to do that. So it must be there.", o(pre=.45, post=.3, kw=[["zthere", "there"]])),
+ ("say", "z103e", M, "So we cannot see energy, but we can see what it does!", o(pre=.45, post=.4, kw=[["zdoes", "does"]])),
+ ("say", "z103f", H, "Well spotted! Scientists call what it does its effects.", o(pre=.5, post=.4, kw=[["zeff", "effects"]])),
+ ("say", "z104", H, "Now look at the train's wheels. What are they doing?", o(pre=.5, post=.3, kw=[["zdoing", "doing"]])),
+ ("say", "z104b", B, "Turning. But the energy stays in the power rail. The wheels have none. Obviously.", o(pre=.45, post=.3, kw=[["zrail", "rail"]])),
+ ("say", "z104c", H, "Could the wheels turn with no energy?", o(pre=.5, post=.3, kw=[["zcould", "could"]])),
+ ("say", "z104d", M, "No! Things need energy to work. So moving wheels have energy!", o(pre=.45, post=.3, kw=[["zhave", "have"]])),
+ ("say", "z104e", B, "Hmm. Then the bird has it too. Anything that moves has energy.", o(pre=.45, post=.3, kw=[["zany", "anything"]])),
+ ("say", "z104f", H, "Well reasoned! Your textbook calls each one a moving object.", o(pre=.5, post=2.4, term=["moving object"], kw=[["kwmo", "moving"]])),
+ ("say", "z104g", H, "And what these turning wheels have is called kinetic energy.", o(pre=.45, post=.5, term=["kinetic"], kw=[["zwheels", "wheels"], ["zke", "kinetic"]])),
+ ("say", "z105", P, "Um... and a train standing at the station?", o(pre=.45, post=.3, kw=[["zstand", "standing"]])),
+ ("say", "z105b", M, "It is so big! It must have lots of kinetic energy!", o(pre=.45, post=.3, kw=[["zbig", "big"]])),
+ ("say", "z106", H, "Look at its wheels now. Are they turning, or still?", o(pre=.5, post=.3, kw=[["zstill", "still"]])),
+ ("say", "z106b", B, "Still. The train is big, but it is not moving.", o(pre=.45, post=.3, kw=[["znot", "not"]])),
+ ("say", "z106c", P, "Um... so it has no kinetic energy! Only moving objects have it!", o(pre=.45, post=.3, kw=[["zonly", "only"]])),
+ ("say", "z106d", H, "Yes! A science word for standing still is stationary.", o(pre=.5, post=.4, kw=[["zstat", "stationary"]])),
+ *card(2, "m102", "Kinetic energy is a form of energy that a moving object has.", P),
+ # ---- THE RIDE ON THE TRAIN (camera move 2): the Spark Zap shrink along the power rail into the cab; the trio tiny at the cab window; the
+ #      speed meter and the KINETIC ENERGY bar rising, falling, empty at the next platform.
+ #      CONCEPT more speed: Basil's guess (nothing changes) -> the meter and the bar -> Momo -> Heart names INCREASES.
+ #      CONCEPT less speed, no speed: Pip's guess (the bar stays full) -> the bar falls -> Basil, Pip -> Heart names DECREASES; the empty bar
+ #      -> Pip, Basil (no kinetic energy at all); Momo says the rule; the Spark Zap POP! back; card 3 (Momo)
+ ("scene", "ride"), ("wait", .25),
+ ("say", "r101", H, "Shrink down, everyone, and ride the train as it speeds up!", o(pre=.2, post=.4, kw=[["shrink", "shrink"], ["rspeeds", "speeds"]])),
+ ("mark", "shrinkmove"), ("wait", 1.95),                             # CAMERA MOVE 2 of 2: the SHRINK IN of the transition kit
+ ("say", "r102", B, "Whoa! The track is flying past!", o(pre=.4, kw=[["rtrack", "track"]])),
+ ("say", "r102b", H, "As the train speeds up, what will happen to its kinetic energy?", o(pre=.5, post=.3, kw=[["rwhat", "what"]])),
+ ("say", "r102c", B, "Nothing. Same train, same energy. Obviously.", o(pre=.45, post=.3, kw=[["rnothing", "nothing"]])),
+ ("say", "r103", H, "Faster and faster! Watch the speed meter and the kinetic energy bar.", o(pre=.5, post=.5, kw=[["rfaster", "faster"], ["rspeed", "speed"], ["rke", "kinetic"]])),
+ ("say", "r103b", M, "Ooh! The speed goes up, and the bar goes up too!", o(pre=.45, post=.3, kw=[["rbar", "bar"]])),
+ ("say", "r103c", B, "Hmm. It is still the same train. So what changed?", o(pre=.45, post=.3, kw=[["rchanged", "changed"]])),
+ ("say", "r103d", M, "Its speed! More speed, more kinetic energy!", o(pre=.45, post=.3, kw=[["rmore", "more"]])),
+ ("say", "r103e", H, "Yes! Your textbook word for going up is increases.", o(pre=.5, post=.4, kw=[["rinc", "increases"]])),
+ ("say", "r104", H, "Now it slows down for the next station. What will the bar do?", o(pre=.45, post=.3, kw=[["rslows", "slows"]])),
+ ("say", "r104b", P, "Um... stay full? The energy is already in there.", o(pre=.45, post=.3, kw=[["rfull", "full"]])),
+ ("say", "r104c", H, "Watch the bar. Is Pip right?", o(pre=.5, post=.4, kw=[["rwatch", "watch"]])),
+ ("say", "r104d", B, "No. Less speed, and the bar is falling. Less kinetic energy!", o(pre=.45, post=.3, kw=[["rless", "less"], ["rfall", "falling"]])),
+ ("say", "r104e", P, "Oh! So the bar follows the speed, down as well as up.", o(pre=.45, post=.3, kw=[["rfollow", "follows"]])),
+ ("say", "r104f", H, "Yes! And the word for going down is decreases.", o(pre=.5, post=.4, kw=[["rdec", "decreases"]])),
+ ("say", "r105", H, "Stopped at the platform. What do you notice now?", o(pre=.45, post=.3, kw=[["rstop", "stopped"]])),
+ ("say", "r105b", P, "Um... no speed. And the bar is empty!", o(pre=.45, post=.3, kw=[["rnone", "no"], ["rempty", "empty"]])),
+ ("say", "r105c", B, "So no kinetic energy at all. Like the train standing at the station.", o(pre=.45, post=.3, kw=[["rlike", "like"]])),
+ ("say", "r105d", H, "So what is the rule, Momo?", o(pre=.5, post=.3, kw=[["rrule", "rule"]])),
+ ("say", "r106", M, "Ooh! Speed up, more energy. Slow down, less!", o(pre=.45, post=.3, kw=[["rup", "up"], ["rdown", "down"]])),
+ ("say", "r107", P, "Um... phew! Time to go!", o(pre=.45, post=.4, kw=[["rgo", "go"]])),
+ ("mark", "popmove"), ("wait", 1.5 + 1.0),                          # the POP! BACK (the kit; not a camera move), then the trio at full size
+ *card(3, "m103", "The kinetic energy of an object increases when its speed increases.", M),
+ # ---- SIDE BY SIDE: the packed train and the empty train (MORE MASS; two KINETIC ENERGY bars); the bowling ball and the football, CRASH!
+ #      CONCEPT more mass: Basil's guess (passengers change nothing), Pip's guess (lighter things zoom) -> the two speeds, the two bars ->
+ #      Momo sees the taller bar -> Pip (it must be the mass) -> Basil changes his mind. TESTED AGAIN with the two balls: Pip's guess (the
+ #      bouncy football) -> the pins -> Momo, Basil -> Heart gives the word INCREASES, Pip says the rule; card 4 (Pip)
+ ("scene", "side"), ("wait", .25),
+ ("say", "s101", H, "Now, side by side. What is the same, and what is different?", o(pre=.2, post=.3, kw=[["sside", "side"]])),
+ ("say", "s101b", B, "Both trains have the same speed.", o(pre=.45, post=.3, kw=[["ssame", "same"]])),
+ ("say", "s101c", P, "Um... one is full, and one is empty. So their mass is different!", o(pre=.45, post=.3, kw=[["smass", "mass"]])),
+ ("say", "s102", H, "Which train has more mass?", o(pre=.5, post=.3, kw=[["swhich", "which"]])),
+ ("say", "s102b", M, "The packed train has more mass, with all those passengers on board!", o(pre=.45, post=.3, kw=[["spacked", "packed"], ["smore", "more"], ["spass", "passengers"]])),
+ ("say", "s102c", B, "Passengers just sit there. They change nothing. Obviously.", o(pre=.45, post=.3, kw=[["ssit", "sit"]])),
+ ("say", "s102d", P, "Um... I still say the empty one. Lighter things zoom!", o(pre=.45, post=.3, kw=[["slight", "lighter"]])),
+ ("say", "s102e", H, "Is the empty train zooming faster? Look at both speeds.", o(pre=.5, post=.4, kw=[["sspeeds", "speeds"]])),
+ ("say", "s102f", P, "Oh. No. They have the same speed.", o(pre=.45, post=.3)),
+ ("say", "s103", H, "Now look at the two bars. Which is taller?", o(pre=.5, post=.4, kw=[["sbar", "bars"]])),
+ ("say", "s103b", M, "The packed train's bar! It has more kinetic energy!", o(pre=.45, post=.3, kw=[["ske", "kinetic"]])),
+ ("say", "s103c", B, "Hmm. But the speed is the same. So why?", o(pre=.45, post=.3, kw=[["swhy", "why"]])),
+ ("say", "s103d", P, "Um... it must be the mass! That is the only thing that is different.", o(pre=.45, post=.3, kw=[["smust", "must"]])),
+ ("say", "s104", P, "Um... so the empty train has less, at the same speed?", o(pre=.45, post=.3)),
+ ("say", "s104b", B, "Less mass, so less kinetic energy. Hmm. Passengers do count.", o(pre=.45, post=.3, kw=[["scount", "count"]])),
+ ("say", "s105", M, "Like a bowling ball and a football, rolling at the same speed!", o(pre=.45, post=.3, kw=[["sbowl", "bowling"], ["sfoot", "football"]])),
+ ("say", "s105b", H, "Which ball will knock over more pins?", o(pre=.5, post=.3, kw=[["spins", "pins"]])),
+ ("say", "s105c", P, "Um... the football? It is so bouncy.", o(pre=.45, post=.3, kw=[["sbouncy", "bouncy"]])),
+ ("say", "s105d", H, "Same speed, yes. So which ball has more mass?", o(pre=.5, post=.3, kw=[["syes", "yes"], ["sbmass", "mass"]])),
+ ("say", "s105e", B, "The bowling ball. Just try to lift one.", o(pre=.45, post=.3, kw=[["slift", "lift"]])),
+ ("say", "s106", H, "Let's test it. Watch which ball knocks down more pins.", o(pre=.5, post=1.0, kw=[["stest", "test"], ["sknock", "knocks"]])),
+ ("say", "s106b", M, "Ooh! The bowling ball! Look at all those pins!", o(pre=.45, post=.3)),
+ ("say", "s106c", B, "Same speed, more mass, more kinetic energy. So it knocks down more pins.", o(pre=.45, post=.3)),
+ ("say", "s106d", H, "Pip, can you say the rule with the word increases?", o(pre=.5, post=.3, kw=[["srule", "rule"]])),
+ ("say", "s106e", P, "Um... when its mass increases, its kinetic energy increases!", o(pre=.45, post=.4, kw=[["sinc", "increases"]])),
+ *card(4, "m104", "The kinetic energy of an object increases when its mass increases.", P),
+ # ---- SPOT THE MISTAKE: Momo's MY NOTES easel, THREE statements (teacher, 1 Dec: "revert 'My notes' to 3 options so this reduces 50%
+ #      guessing"), one wrong, on LINE 2: "Only big things like trains have kinetic energy, not a little rolling marble."; v2: Pip spots it and
+ #      Basil fixes it (Heart no longer says the fix). CONCEPT speed AND mass: Momo's guess (the size) -> looking back at the ride and the two
+ #      trains -> Basil (speed), Pip (mass) -> Heart names DEPENDS ON; Basil reads the strip
+ ("scene", "spot"), ("wait", .25),
+ ("say", "n101", M, "My notes. One: a moving object has kinetic energy.", o(pre=.2, kw=[["l1", "one"]])),
+ ("say", "n102", M, "Two: only big things like trains have kinetic energy, not a little rolling marble.", o(pre=.6, kw=[["l2", "two"]])),
+ ("say", "n102b", M, "Three: a faster train has more kinetic energy.", o(pre=.6, kw=[["l3", "three"]])),
+ ("say", "n103", H, "One of these is wrong. Spot the mistake? Cross your arms!", o(pre=.5, post=.1, kw=[["wrong", "wrong"], ["cross", "cross"]])),
+ ("wait", .3), ("mark", "ring0s"), ("wait", 5.0), ("mark", "bells"), ("wait", .9),
+ ("say", "n104", P, "Um... line two! A rolling marble is little, but it moves!", o(pre=.2, kw=[["strike", "two"]])),
+ ("say", "n104b", B, "Big or small, if it is moving, it has kinetic energy. Even a marble!", o(pre=.45, kw=[["fixw", "moving"], ["fixm", "marble"]])),
+ ("say", "n105", M, "Ooh... even a marble. Got it.", o(pre=.5)),
+ ("say", "n105b", H, "So what changes how much kinetic energy an object has?", o(pre=.5, post=.3, kw=[["nhow", "how"]])),
+ ("say", "n105c", M, "Ooh, is it the size?", o(pre=.45, post=.3, kw=[["nsize", "size"]])),
+ ("say", "n105d", H, "Look back. What changed on the ride? And with the two trains?", o(pre=.5, post=.3, kw=[["nride", "ride"], ["ntrains", "trains"]])),
+ ("say", "n105e", B, "On the ride, the speed changed.", o(pre=.45, post=.3, kw=[["nspeed", "speed"]])),
+ ("say", "n105f", P, "Um... with the two trains, the mass. They were the same size!", o(pre=.45, post=.3, kw=[["nmass", "mass"]])),
+ ("say", "n105g", H, "Yes! The textbook words are depends on. Basil, read it for us?", o(pre=.5, post=.3, kw=[["ndep", "depends"]])),
+ ("say", "n106", B, "The kinetic energy of an object depends on its speed and mass.", o(pre=.5, post=.8)),
+ ("say", "n107", H, "Crossed your arms? You win a point!", o(pre=.5, post=.4, kw=[["coin1", "point"]])),
+ # ---- THE ANSWER: Pip changes his pick; card 1 lights; the two trains again (the packed one's bar taller): Basil and Momo say why.
+ #      CONCEPT braking: Pip's guess (the same) -> the longer brake line -> Momo sees it -> Basil says why. SPEED, MASS (Momo, Pip); YOU +1,
+ #      Momo +1; Basil: mass matters too
+ ("scene", "answer"), ("wait", .25),
+ ("say", "a101", H, "So, which train has more kinetic energy?", o(pre=.2, post=.3)),
+ ("say", "a101b", P, "Um... not the empty one. I change my answer. The packed train!", o(pre=.45, post=.3, kw=[["achange", "change"]])),
+ ("say", "a101c", H, "Number one: the packed train!", o(pre=.4, kw=[["anumber", "number"], ["a1", "one"], ["apacked", "packed"]])),
+ ("say", "a102", H, "Why? Look at the two trains again.", o(pre=.6, post=.3, kw=[["awhy", "why"]])),
+ ("say", "a102b", B, "The same speed. But the packed train has more mass.", o(pre=.45, post=.3, kw=[["asame", "same"], ["amass", "mass"]])),
+ ("say", "a102c", M, "So it has more kinetic energy!", o(pre=.45, post=.3, kw=[["ake", "kinetic"]])),
+ ("say", "a103", H, "Now, which train needs more braking to stop?", o(pre=.5, post=.3, kw=[["abrake", "braking"], ["astop", "stop"]])),
+ ("say", "a103b", P, "Um... the same? They go at the same speed.", o(pre=.45, post=.3)),
+ ("say", "a103c", H, "Look at the brake lines. Which is longer?", o(pre=.5, post=.4, kw=[["alines", "lines"]])),
+ ("say", "a103d", M, "Ooh! The packed train's line is longer!", o(pre=.45, post=.3, kw=[["alonger", "longer"]])),
+ ("say", "a103e", B, "It has more kinetic energy, so it needs more braking to stop.", o(pre=.45, post=.3, kw=[["aneeds", "needs"]])),
+ ("say", "a104", H, "So, what two things does kinetic energy depend on?", o(pre=.5, post=.3, kw=[["atwo", "two"]])),
+ ("say", "a104b", M, "Speed!", o(pre=.4, post=.2, kw=[["aspeed", "speed"]])),
+ ("say", "a104c", P, "And mass!", o(pre=.3, post=.4, kw=[["amass2", "mass"]])),
+ ("say", "a105", H, "Picked one? You win a point, and so does Momo!", o(pre=.5, kw=[["coin", "point"]])),
+ ("say", "a106", B, "Hmm. Mass matters too. Noted.", o(pre=.5, post=.3)),
+ # ---- THE PAYOFF: back in the void deck (a cut): Basil lifts the ruler, both trucks roll down the ramp; the full truck knocks its cup much
+ #      further (CRASH!) than the empty one
+ ("scene", "payoff"), ("wait", .3), ("mark", "yta"), ("wait", 2.6),
+ ("say", "y101", B, "So THAT's how! Same speed, more mass, more kinetic energy. The full truck wins!", o(pre=.5, post=.9, kw=[["yhow", "how"], ["yspeed", "speed"], ["ymass", "mass"], ["yke", "kinetic"], ["yfull", "full"]])),
+ # ---- THE CLOSE (the P3 ritual)
+ ("scene", "home"), ("wait", .2),
+ ("say", "c901", H, "Tell someone at home!", o(pre=.2, post=.5)),
+ *kwrecap(KEYWORDS),
+ *NYK,
+]
+for _i, _it in enumerate(SEQ1):
+    if _it[0] == "say" and _it[2] in (P, B, M, G) and "gap" not in _it[4] and len(re.findall(r"[.!?:](?:\s|$)", _it[3].replace("...", "…"))) >= 2:
+        _it[4]["gap"] = .38
+SEQS = {1: SEQ1, 2: []}
+
+if __name__ == "__main__":
+    s = SEQ1; n = sum(len(it[3].split()) for it in s if it[0] == "say")
+    print(f"{n} words; lines", {w: sum(1 for it in s if it[0] == "say" and it[2] == w) for w in (H, P, B, M, G)})
+
+=== THE PLAN: p6_ep26_explained_script.md ===
+# P6 EP26 "What Happens When More Birds Arrive?": the build-ready script (TheOneApp, Explained)
+**30 Nov 2026. Written for the build (the teacher, 30 Nov: "i need a full replacement of all the primary 5 and 6 videos"), so there is no separate outline round: the one-page outline is the first section below. Scripts only: nothing here is voiced, built or uploaded.** P6 EP26 (Ch 4 Interactions Within the Environment, section 4 with Let's Apply and WIHL: food webs and changing populations; Standard only). Written in the current (v6) Explained format, the layout of the P5 scripts line for line ([[p5_ep22_explained_script]]: the cold open, pick, ZOOM IN!, ride, side by side, spot the mistake, answer, the spread-out P3 Mark Sentence cards, the payoff and the close). Times are the series model calibrated on P4 3B (Heart 2.9 words a second, 2.6 in ZOOM IN! and the ride; buddies 2.7; all three 2.2; +0.35 s a sentence; 0.5 s between lines, 1.0 s between scenes); "Shot" is the staged shot each line is filmed in (62 shots; cuts only between lines; **2 camera moves**, marked MOVE). **Length about 4:37** (555 spoken words: Heart 352, Momo 80, Basil 60, Pip 50, All three 13). The times carry no key-word pop holds: the build adds about 2 s per first-said key word.
+**The format (v6; the teacher's points, all 30 Nov):** the **cold open** with a buddy's mistake ("do you think the current video format, instead of going straight into what to talk about, we have one or two of the pet buddy(ies) doing something. Then the other one/ two coming in to find out what happen. Let the current pet buddy do something that might be wrong, and that's where the investigation take place to find out about the science behind it."); the **title** ends with the level and episode, "| P6 EP26" ("so far there's no mention of the episodes in the YouTube titles. Can you rename them so audiences know what they are looking and what they have missed", then "'P4 Science EP16' change to 'P4 EP16'"); the **Say it with me cards** spread out ("Do you think is better to spread out 'Say it with me' instead of squeezing all examples together? This makes learning difficult." Then: "Yes") and **never back to back** ("the 'say it with me' is once again all 3 back to back. Anyway to split them?"): each card alone, straight after the line or beat that shows its idea, each with Momo's own "Say it with me!"; the **like-and-subscribe end beat** for grown-ups ("yes, add the subscribe line", then "do some amazing animation for the like and subscribe line too"); the **buddies wear no items** ("you can return back to the pet buddies not wearing any items").
+**Title (lesson first, the episode at the end):** `Food Webs: Population, Increase, Decrease | What Happens When More Birds Arrive? | P6 EP26`. **Key words:** POPULATION · DECREASE · INCREASE · FOOD WEB · INTERDEPENDENCE. **Score:** YOU +1 and Basil +1 for card 1 (it decreases); Momo picked 2 (all gone), Pip picked 3 (it increases). **Cold open:** Momo picks card 2 (all gone), the wrong idea from the cold open ("when predators increase, every one of the prey is eaten and the population is gone"). **Spot the mistake:** YOU +1 for crossed arms at Basil's notes ("removing the snakes always helps every animal in the web." → "Removing one population can affect many others in the web."); the buddies score nothing on a buddy's mistake (the P3 rule). Best score YOU 2 : Buddies 1.
+**Old P6 video on this topic (replaced in the app, stays live on YouTube, never deleted):** old P6 no. 10 "What Happens When More Birds Arrive? Food Webs" (3:51, https://www.youtube.com/watch?v=D-UW4qc8oww). In TheOneApp this episode takes over that entry in place (`was: 'D-UW4qc8oww'`; the new P6 numbering makes it no. 26: see the old→new table in the P6-new README). On YouTube the old film leaves the playlists and gets a "▶ NEW VERSION" first line pointing here (the teacher's OK before any change of visibility).
+**Cast:** Heart (host), Pip, Momo, Basil. **No GLITCH.** No guest, no costumes. The school field, the birds, the grasshoppers, the caterpillars, the snake and the counting frame are code art (no new paintings); no animal is shown being eaten. Topic: Interactions, Ch 4 Interactions Within the Environment (section 4, Let's Apply, WIHL; SYL p. 66; Standard): food chains join into a food web; different populations in a habitat depend on one another (interdependence); more food can make a population increase, more predators can make a prey population decrease; a population that decreases is still there. Benches 4.4 Food Web Energy (Watch the Birds, Watch the Grasshoppers) and 1.5 (Joining the Chains).
+**Thumbnail (THUMBNAIL_V2):** Momo big at the left, the teacher's plain painting (no items), a surprised face; a saturated electric blue burst; the words **MORE BIRDS?** (they never give the answer). Buddy and colour differ from EP25 (Pip, sun yellow).
+**Transition (the SHRINK / POP!, both moments):** Sparkle Warp (`"warp"`): the living-things style (life cycles, P5 EP1-8), for habitats, food chains and food webs. The P6 chapters have no entry in Genie `explained2/TRANSITIONS.md` yet: this is the proposed map (README, FLAG).
+
+## The one-page outline
+
+| Time | Beat | What the viewer sees and hears |
+|---|---|---|
+| 0:00-0:21 | **THE COLD OPEN (no GLITCH)** | First frame (0:00): the school field: a flock of birds has just landed; Momo holds up a card GOODBYE, ALL GRASSHOPPERS! and waves sadly at the grass (FLAP-FLAP!); big words **WHAT HAPPENS WHEN MORE BIRDS ARRIVE?**, FLAP-FLAP! in the air (Heart is not heard until 0:15: the hook is the picture + the big words). Momo: "More birds are here! Every grasshopper will be eaten. Goodbye, grasshoppers!" The others come in. Pip: "Momo, what are you doing?" Pip: "Um... more birds might mean more grasshoppers?" Basil: "Fewer, yes. All gone? Hmm. I doubt it." Heart arrives: "Hello, I'm Heart! Hmm... what happens when more birds arrive? Let's investigate!" Then the pick (Momo picks card 2 (all gone), the wrong idea from the cold open). |
+| 0:21-1:01 | **THE PICK (the score bar appears)** | "In a field, birds eat grasshoppers, and grasshoppers eat grass." "More birds arrive. After a while, what happens to the grasshopper **POPULATION**?" "It decreases, they are all gone, or it increases?" "Show me one, two or three fingers!" The 6.5 s ring; picks: Momo 2 ("Two! All gone! The birds will eat every one!"), Pip 3 ("Three. Um... it increases? More birds, more... grasshoppers?"), Basil 1 ("One. It decreases. Fewer, but still some. Obviously."). |
+| 1:01-1:47 | **ZOOM IN! (camera move 1)** | "Let's find out. ZOOM IN on the field!" "A field has many food chains. Grass, to grasshopper, to bird. Grass, to caterpillar, to bird." "The bird eats grasshoppers and caterpillars. The grass feeds both of them." Basil: "One bird, two dinners. Noted." "Joined together, they make a **FOOD WEB**." Pip: "Um... like a spider's web of arrows!" "Yes! The populations in a food web depend on one another. This is **INTERDEPENDENCE**." Momo: "Ooh! So nobody lives alone!" · **SAY IT WITH ME** (one card alone, straight after Heart's "Yes! The populations in a food web..."): Momo reads Mark Sentence card 1 of 1: *Different populations of organisms in a habitat depend on one another. This interdependence allows organisms to meet their energy needs.* |
+| 1:47-2:22 | **THE RIDE ALONG THE FOOD WEB** | "Shrink down, everyone, and ride the arrows of the food web!" Momo: "Ooh! Arrows going everywhere!" "More birds eat more grasshoppers. The grasshopper population decreases." "With fewer grasshoppers, less grass is eaten. The grass increases." "Later, with less food, the bird population may **DECREASE** too." "Every arrow is a link. Change one population, and the change travels along the links." Basil: "Pull one thread, and the whole web wobbles. Noted." Pip: "Um... phew! Time to go!" |
+| 2:22-2:51 | **SIDE BY SIDE: more food and more predators** | "Now, side by side: more food, and more predators." "More grass to eat: the grasshopper population can **INCREASE**." "More birds hunting them: the grasshopper population decreases." "Bar charts like these often come up in exams. Read the trend first." Pip: "Um... so populations go up and down together?" Momo: "Ooh! Say increase or decrease first, then why!" "Yes! And a population that decreases is still there. Some grasshoppers are left." |
+| 2:51-3:30 | **SPOT THE MISTAKE: Basil's notes** | Basil's easel MY NOTES, two lines, ONE mistake: "Removing the snakes always helps every animal in the web." Heart: "Spot the mistake? Cross your arms!" The 5.5 s ring (ticks, BELL). Struck through in red, the fix in green: *Removing one population can affect many others in the web.* Pip reads the mark sentence (*Interactions within the environment can have positive or negative impacts.*). YOU +1 (the buddies score nothing). Basil shy through the whole fix ("Hmm. It affects many others. Noted."). |
+| 3:30-4:00 | **THE ANSWER: the pick and the score** | "So, what happens to the grasshopper population? Number one: it decreases!" "More predators eat more prey. But a decrease is not all gone: some grasshoppers are left." "In a food web, a change in one population can change many others." "And at each link, some energy is given out as heat, so less passes on." "Picked one? You win a point, and so does Basil!" Momo: "Ooh. Fewer, but not all gone. Got it." |
+| 4:00-4:06 | **THE PAYOFF: Momo's grasshopper count, the right way** | Back on the field, Momo counts the grasshoppers in a frame: fewer, but still some. Momo: "So THAT's how! Fewer grasshoppers, but still some. The population decreased!" |
+| 4:06-4:37 | **THE CLOSE** | "Tell someone at home!" · the key-word read-along (population, decrease, increase, food web, interdependence) · "Now you know!" (no blooper, no GLITCH sting) · then the like-and-subscribe end beat for grown-ups: Heart: "Grown-ups, if this helped, like and subscribe for the next adventure!" (Pip's thumbs-up LIKE, Momo's bell, Basil's SUBSCRIBE → SUBSCRIBED ✓, confetti stars) |
+
+**New to build (code art only):** the school field with grass, grasshoppers, caterpillars and birds, Momo's GOODBYE card and a counting frame, two food chains joining into a web, the ride along the web's arrows (meters for the grasshoppers, the grass and the birds), two bar charts (more food, more predators: never to zero), a snake for the spot the mistake, Basil's easel lines. **Reused from the P4 and P5 Explained builds:** the open and close kit, the score bar, the lock-in, the two moves, the red-trace and label kit, the easel MY NOTES, the SPOT THE MISTAKE? prompt card, the arms-crossed ring, the cream MARK SENTENCE strip, the P3 Mark Sentence card, the key-word shelf, the read-along and the like-and-subscribe end beat (`explained2/subscribe_end.js`); the theme transition `warp` from `explained2/transitions.js`.
+
+## Staging rules for this episode (checked by `qa/shot_rules.py` and `qa/hold_check.py` at build)
+- Staged shots (WIDE / TWO / MED / CU / INS / CARD), drawn at their own scale; a cut only between lines; consecutive shots clearly differ;
+  no shot over 10 s; every line under 8 s; at most 2 camera moves (the ZOOM IN! dive and the shrink into the ride).
+- Nothing frozen: waves swing 2-3 times and come down; every character on screen breathes and blinks through holds; no raised arm held still.
+- **The buddies wear no items** (the teacher, 30 Nov: "you can return back to the pet buddies not wearing any items"): Pip with no goggles,
+  Momo with no scarf or medal, Basil plain; only the teacher's plain paintings (Genie `explained2/p4ep02/spr/`, loaded with
+  `p4ep17ex/noitems.js`), never redrawn in code, no item cut from one painting onto another. **No costumes, no bike helmets; the buddies never
+  run** (every painted run pose wears an item). **No guest character.**
+- No GLITCH in this episode (if one is ever added: at least 60 px from every buddy; nothing on his screen covers his eyes).
+- Comic sound-words in the air, timed to their sound, thick dark outline, never on a face, a key word or the frame edge: FLAP-FLAP!, SPARKLE!, BOING!, TICK-TICK... DING!, POP!.
+- Comparisons: a full-frame zoom on the real thing, a red line along its real outline, a short dark-ink label on a cream chip joined by a
+  plain line (no arrowheads), then the two side by side.
+- Words on screen: dark ink on cream or white/yellow with a thick dark outline, cap height about 40 px or more; never mirrored. A wrong line on
+  screen outside the spot-the-mistake easel starts with a ✗ (house rule); the easel's red strike-through is the teacher's OK'd exception (30 Nov).
+- **P6 words (the P6 plan and handoff, binding):** never particles, molecules or atoms; no Newtons ("the reading on the force meter");
+  "kinetic energy", never "moving energy"; always name the kind of potential energy (gravitational, elastic or chemical); "gains heat from /
+  loses heat to"; mass and weight kept apart, masses in grams; "tiny openings", never stomata; no "air resistance" or "water resistance" and
+  no direction of friction on rolling objects (SYL p. 63); nothing above the P6 syllabus (no "energy is never made or destroyed").
+- **The transition:** both moments of the ride use **warp** (Sparkle Warp (`"warp"`): the living-things style (life cycles, P5 EP1-8), for habitats, food chains and food webs); the SHRINK IN is camera move 2, the POP! BACK is no move; SHRINK! /
+  POP! words at the spot furthest from every face (`TRX.wordSpot`); the key-word shelf slides aside for the ride and back after the POP!.
+- **The cold open:** the first frame is readable as a still (Momo already doing it, the big words WHAT HAPPENS WHEN MORE BIRDS ARRIVE? and FLAP-FLAP!); Heart is not heard until his welcome line. The others arrive by a cut, already standing there (no walk or run poses). Plain painted poses only; no costumes, no code-drawn hats or badges. The payoff uses the same place and props, so it reads as the same thing done right. No key word is said in the cold open.
+- **The like-and-subscribe end beat:** after "Now you know!", one WIDE shot of Heart and the trio (the shared kit `explained2/subscribe_end.js`, about 4.5 s): Pip boops a giant thumbs-up LIKE, Momo rings a big bell, Basil presses the red SUBSCRIBE button (white text, a bell icon), which turns to SUBSCRIBED ✓ with confetti stars and a soft click. Heart speaks to the grown-ups only ("Grown-ups, ..."); no buddy asks the kids to like or subscribe (the videos are Made for Kids).
+- **The key-word shelf:** top right, under the score pill. When a key word is first said it pops LARGE with a chime (about 2 s), then flies to a sun-yellow pill on the shelf before the next cut: POPULATION · DECREASE · INCREASE · FOOD WEB · INTERDEPENDENCE. These are exactly the episode's spelling-comb words (`spell-words.js` below), spelled identically. The shelf slides aside for the ride, the full-screen cards and the countdowns (the lock-in, the spot-the-mistake ring), and becomes the read-along at the end. POPULATION and DECREASE and INCREASE in the pick, FOOD WEB and INTERDEPENDENCE in the ZOOM IN! (first said; the pop holds are the build's).
+- **The P3 Mark Sentence card, never a white sheet:** one sentence per card, big type, an "n of N" tag, a yellow ✔ MARK SENTENCE tab, a highlighter on the key words, the footer (*Primary 6 Science · Interactions · Interactions Within the Environment: food webs*) and "Write it this way in your exam."; the reading buddy (Momo) big in her coral disc with a "Say it with me!" bubble; read by the buddy (never Heart), the words lighting as they are read; about 2.5 s still after each card (SERIES_FORMAT; the build sets the hold). Reference: Genie `explained2/frames/e_mark_sentence.png`, ep14/common.js `markCard`. **Never two cards back to back:** each card sits alone, straight after the line or beat that shows its idea (card 1 in the ZOOM IN!, straight after Heart's "Yes! The populations in a food web..."); each opens with the card flying in over the set (not yet lit) and Momo saying "Say it with me!", then the lit card; never a card between a lead-in line and what it leads into, never straight after the spot-the-mistake strip that says the same; no end block.
+- *One card, from `P6/definitions.md` 4.9 (TB p. 84, the book's interdependence lines; their first words to be checked against the printed page, FLAG 1), read in two breaths; the spot-the-mistake strip is the monograph's I0 line (MONO p. 6), word for word.*
+
+## 0:00.3 THE COLD OPEN: Momo's goodbye card (replaces the hook, the trio beat and the welcome)
+
+| Time | Who | Words | Shot |
+|---|---|---|---|
+| 0:00.3 | Momo | More birds are here! Every grasshopper will be eaten. Goodbye, grasshoppers! | 1 INS: the first frame: the school field: a flock of birds has just landed; Momo holds up a card GOODBYE, ALL GRASSHOPPERS! and waves sadly at the grass (FLAP-FLAP!); big words WHAT HAPPENS WHEN MORE BIRDS ARRIVE? (FLAP-FLAP! in the air); Momo in a plain painted pose (no items) |
+| 0:05.6 | Pip | Momo, what are you doing? | 2 WIDE: Pip and Basil have come in (a cut, already standing there; no walk or run poses); Momo holding up her card |
+| 0:07.9 | Pip | Um... more birds might mean more grasshoppers? | 3 CU: Pip: more grasshoppers? (thinking) |
+| 0:11.4 | Basil | Fewer, yes. All gone? Hmm. I doubt it. | 4 CU: Basil: I doubt it (a claw on his chin) |
+| 0:15.9 | Heart | Hello, I'm Heart! Hmm... what happens when more birds arrive? Let's investigate! | 5 WIDE: welcome: the trio on the school field, the birds on the grass (Heart's welcome) |
+
+## 0:21.7 THE PICK (the score bar appears)
+
+| Time | Who | Words | Shot |
+|---|---|---|---|
+| 0:22.1 | Heart | Here's the big question. | 6 WIDE: the game stage, the trio (the score bar appears) |
+| 0:23.9 | Heart | In a field, birds eat grasshoppers, and grasshoppers eat grass. | 7 INS: the field: grass, grasshoppers on the blades, birds on the fence |
+| 0:27.9 | Heart | More birds arrive. After a while, what happens to the grasshopper population? | 8 INS: more birds landing (FLAP-FLAP!); WHAT HAPPENS TO THE GRASSHOPPERS? (the question on screen) |
+| 0:32.9 | Heart | It decreases, they are all gone, or it increases? | 9 INS: the three cards (1 IT DECREASES, 2 ALL GONE, 3 IT INCREASES) |
+| 0:36.5 | Heart | Show me one, two or three fingers! | 10 MED: the trio to the viewer; the YOU hand counts |
+
+## 0:39.5 THE LOCK-IN (6.5 s)
+
+| Time | Who | Words | Shot |
+|---|---|---|---|
+| 0:39.5 | — | *the 6.5 s ring; the three numbered cards (it decreases, all gone, it increases) glow in turn; tick-tick, BELL, LOCKED IN!* | 11 INS: the lock-in ring and the three cards |
+
+## 0:46.6 THE PICKS
+
+| Time | Who | Words | Shot |
+|---|---|---|---|
+| 0:47.0 | Momo | Two! All gone! The birds will eat every one! | 12 WIDE: the picks (Momo 2, Pip 3, Basil 1) |
+| 0:51.5 | Pip | Three. Um... it increases? More birds, more... grasshoppers? | 13 CU: Pip picks 3 (it increases) |
+| 0:56.4 | Basil | One. It decreases. Fewer, but still some. Obviously. | 14 CU: Basil picks 1 (it decreases) |
+
+## 1:01.0 ZOOM IN! (camera move 1)
+
+| Time | Who | Words | Shot |
+|---|---|---|---|
+| 1:01.4 | Heart | Let's find out. ZOOM IN on the field! | 15 WIDE: the trio by the field; Heart: ZOOM IN! (MOVE 1: the dive into the grass) |
+| 1:05.3 | Heart | A field has many food chains. Grass, to grasshopper, to bird. Grass, to caterpillar, to bird. | 16 INS: two food chains drawn over the field, side by side, the arrows red-traced |
+| 1:12.7 | Heart | The bird eats grasshoppers and caterpillars. The grass feeds both of them. | 17 INS: the bird joined by two arrows to the grasshopper and the caterpillar; both joined to the grass |
+| 1:18.2 | Basil | One bird, two dinners. Noted. | 18 CU: Basil: two dinners (two claws up) |
+| 1:20.9 | Heart | Joined together, they make a food web. | 19 INS: the two chains joining at the grass and the bird into a web; FOOD WEB (label) |
+| 1:24.1 | Pip | Um... like a spider's web of arrows! | 20 CU: Pip: a web of arrows! (tracing in the air) |
+| 1:27.5 | Heart | Yes! The populations in a food web depend on one another. This is interdependence. | 21 INS: the web glowing, each population joined to the others; INTERDEPENDENCE (label) |
+| 1:34.1 | Momo | Say it with me! | 22 CARD: the cream Mark Sentence card flies in over the set (1 of 1, not yet lit); Momo pops big into her coral disc at the left, a "Say it with me!" bubble |
+| 1:36.1 | Momo | Different populations of organisms in a habitat depend on one another. | 23 CARD: MARK SENTENCE 1 of 1 (✔ tab; highlighter on DEPEND ON ONE ANOTHER · INTERDEPENDENCE; footer, "Write it this way in your exam."); Momo big in her disc reads it, the words lighting; one sentence read in two breaths, the card held whole |
+| 1:40.6 | Momo | This interdependence allows organisms to meet their energy needs. | 24 CU: Momo big in her coral disc, finishing the sentence (the lit card 1 of 1 held whole beside her) |
+| 1:44.5 | Momo | Ooh! So nobody lives alone! | 25 CU: Momo: nobody alone! (paws together) |
+
+## 1:47.3 THE RIDE ALONG THE FOOD WEB (camera move 2)
+
+| Time | Who | Words | Shot |
+|---|---|---|---|
+| 1:47.7 | Heart | Shrink down, everyone, and ride the arrows of the food web! | 26 WIDE: the food web over the field (MOVE 2: the Sparkle Warp shrink onto an arrow) |
+| 1:52.4 | Momo | Ooh! Arrows going everywhere! | 27 MED: the trio tiny on a glowing arrow, other arrows branching off (SPARKLE!) |
+| 1:54.7 | Heart | More birds eat more grasshoppers. The grasshopper population decreases. | 28 WIDE: the grasshopper count on a meter going down |
+| 1:59.0 | Heart | With fewer grasshoppers, less grass is eaten. The grass increases. | 29 WIDE: the grass growing taller, its meter going up |
+| 2:03.7 | Heart | Later, with less food, the bird population may decrease too. | 30 WIDE: a few birds flying off to another field (FLAP-FLAP!), the bird meter dipping |
+| 2:08.1 | Heart | Every arrow is a link. Change one population, and the change travels along the links. | 31 WIDE: a ripple running along the arrows from the birds to the grasshoppers to the grass |
+| 2:14.7 | Basil | Pull one thread, and the whole web wobbles. Noted. | 32 TWO: Basil and Pip on a wobbling arrow (BOING!), Basil steadying himself |
+| 2:18.9 | Pip | Um... phew! Time to go! | 33 MED: the trio wave goodbye from the web (2-3 swings) (POP! back to size) |
+
+## 2:22.0 SIDE BY SIDE: more food and more predators
+
+| Time | Who | Words | Shot |
+|---|---|---|---|
+| 2:22.4 | Heart | Now, side by side: more food, and more predators. | 34 INS: side by side: two bar charts of the grasshopper population, joined by plain lines to their labels |
+| 2:26.0 | Heart | More grass to eat: the grasshopper population can increase. | 35 INS: the left chart: the bars rising; MORE FOOD (label) |
+| 2:29.6 | Heart | More birds hunting them: the grasshopper population decreases. | 36 INS: the right chart: the bars falling, but never to zero; MORE PREDATORS (label) |
+| 2:32.9 | Heart | Bar charts like these often come up in exams. Read the trend first. | 37 INS: both charts, a red arrow along each trend: UP · DOWN |
+| 2:38.2 | Pip | Um... so populations go up and down together? | 38 CU: Pip: up and down? (thinking) |
+| 2:42.1 | Momo | Ooh! Say increase or decrease first, then why! | 39 CU: Momo: first, then why! (a paw raised, then down) |
+| 2:45.9 | Heart | Yes! And a population that decreases is still there. Some grasshoppers are left. | 40 INS: the lowest bar of the right chart, red-traced: SOME LEFT (chip) |
+
+## 2:51.6 SPOT THE MISTAKE: Basil's notes
+
+| Time | Who | Words | Shot |
+|---|---|---|---|
+| 2:52.0 | Basil | My notes. One: a food web is made of food chains joined together. | 41 CU: the easel MY NOTES beside Basil (a small wooden easel on the floor in the free space by the buddies; two ruled lines in his hand, a small drawing by each: a small food web · a food web with the snake removed); line 1 lights as he reads |
+| 2:57.7 | Basil | Two: removing the snakes always helps every animal in the web. | 42 INS: the easel close: line 2 lit: *Removing the snakes always helps every animal in the web.* (a food web with the snake removed) |
+| 3:02.3 | Heart | One of these is wrong. Spot the mistake? Cross your arms! | 43 INS: the prompt card SPOT THE MISTAKE? CROSS YOUR ARMS! (the YOU hands crossed; the easel small behind it; the shelf slides aside) |
+| 3:07.3 | — | *the 5.5 s ring with crossed arms (a 5 s count plus the bell); both lines of the notes big inside it, kept through the whole countdown; tick-tick speeding up, BELL, LOCKED IN!* | 44 INS: the arms-crossed ring, big and central (about half the frame), the two lines in it (Basil small at the side, worried) |
+| 3:13.3 | Heart | Not always! With no snakes, the birds may increase, and then eat even more grasshoppers. | 45 INS: the strike and rewrite: *always helps every animal in the web* struck through in red; *Removing one population can affect many others in the web.* written under it in green (a scribble, then a soft chime) |
+| 3:19.3 | Basil | Hmm. It affects many others. Noted. | 46 CU: Basil shy (oops: a sheepish smile, paws together), the green line beside him |
+| 3:22.7 | Pip | Interactions within the environment can have positive or negative impacts. | 47 MED: the easel, a cream MARK SENTENCE strip under the green line; Pip reads it (confident), Momo arms crossed, Basil still shy |
+| 3:26.9 | Heart | Crossed your arms? You win a point! | 48 WIDE: the score: YOU +1 (an arms-crossed coin; the buddies score nothing on a buddy's mistake); Basil still shy, the other two arms crossed |
+
+*Basil shows oops (shy) from the strike to the end of the score: no cheer, no confident pose (SERIES_FORMAT: the corrected buddy stays shy through the WHOLE fix). Pip and Momo show arms crossed (confident) through the fix. The red strike and the green rewrite stay on the easel to the end of the beat. No camera move (still 2). The buddies score nothing (the P3 rule: nothing on a buddy's mistake); YOU +1 for crossed arms. The beat comes after the side by side, so it gives away nothing of the pick.*
+
+## 3:30.3 THE ANSWER: the pick and the score
+
+| Time | Who | Words | Shot |
+|---|---|---|---|
+| 3:30.7 | Heart | So, what happens to the grasshopper population? Number one: it decreases! | 49 INS: the answer: card 1 (it decreases) lights up |
+| 3:35.3 | Heart | More predators eat more prey. But a decrease is not all gone: some grasshoppers are left. | 50 INS: the field after a while: fewer grasshoppers, but some, each red-traced |
+| 3:41.7 | Heart | In a food web, a change in one population can change many others. | 51 WIDE: the trio by the field, the web faintly over the grass |
+| 3:46.7 | Heart | And at each link, some energy is given out as heat, so less passes on. | 52 INS: the chain GRASS → GRASSHOPPER → BIRD, the energy bar getting smaller at each arrow, wiggly heat arrows spreading out |
+| 3:52.4 | Heart | Picked one? You win a point, and so does Basil! | 53 WIDE: the score: YOU +1, Basil +1 |
+| 3:56.7 | Momo | Ooh. Fewer, but not all gone. Got it. | 54 CU: Momo: got it (oops, then a small smile) |
+
+## 4:00.9 THE PAYOFF: Momo's grasshopper count, the right way
+
+| Time | Who | Words | Shot |
+|---|---|---|---|
+| 4:01.3 | Momo | So THAT's how! Fewer grasshoppers, but still some. The population decreased! | 55 MED: the school field: Momo drops a counting frame on the grass, counts the grasshoppers inside (fewer, but some), and swaps her card for FEWER, NOT GONE!; Momo happy |
+
+## 4:06.7 THE CLOSE
+
+| Time | Who | Words | Shot |
+|---|---|---|---|
+| 4:07.1 | Heart | Tell someone at home! | 56 WIDE: tell someone at home! (the trio wave: 2-3 swings, then paws down) |
+
+## 4:09.1 the key-word read-along
+
+| Time | Who | Words | Shot |
+|---|---|---|---|
+| 4:09.5 | Heart | Let's read today's key words together! Ready? | 57 CARD: the key-word read-along (1, 2) |
+| 4:12.7 | Heart | Population. | 57 CARD: the key-word read-along (1, 2) |
+| 4:13.6 | All three | Population. | 57 CARD: the key-word read-along (1, 2) |
+| 4:14.5 | Heart | Decrease. | 57 CARD: the key-word read-along (1, 2) |
+| 4:15.4 | All three | Decrease. | 57 CARD: the key-word read-along (1, 2) |
+| 4:16.3 | Heart | Increase. | 58 MED: the trio read along (3, 4, 5, Well done!) |
+| 4:17.2 | All three | Increase. | 58 MED: the trio read along (3, 4, 5, Well done!) |
+| 4:18.1 | Heart | Food web. | 58 MED: the trio read along (3, 4, 5, Well done!) |
+| 4:19.3 | All three | Food web. | 58 MED: the trio read along (3, 4, 5, Well done!) |
+| 4:20.7 | Heart | Interdependence. | 58 MED: the trio read along (3, 4, 5, Well done!) |
+| 4:21.6 | All three | Interdependence. | 58 MED: the trio read along (3, 4, 5, Well done!) |
+| 4:22.5 | Heart | Well done! | 58 MED: the trio read along (3, 4, 5, Well done!) |
+
+## 4:23.8 "Now you know!", the like-and-subscribe end beat and the end-screen time
+
+| Time | Who | Words | Shot |
+|---|---|---|---|
+| 4:24.2 | All three | Say it with us! | 59 WIDE: Say it with us! Ready? One! Two! |
+| 4:26.5 | Heart | Ready? | 59 WIDE: Say it with us! Ready? One! Two! |
+| 4:27.4 | Heart | One! | 59 WIDE: Say it with us! Ready? One! Two! |
+| 4:28.2 | Heart | two! | 60 CARD: two! |
+| 4:29.1 | Heart | Now you know! | 61 CARD: NOW YOU KNOW! (the trio cheer in bursts, then wave) |
+| 4:29.1 | All three | Now you know! | 61 CARD: NOW YOU KNOW! (the trio cheer in bursts, then wave) |
+| 4:30.9 | Heart | Grown-ups, if this helped, like and subscribe for the next adventure! | 62 WIDE: the like-and-subscribe end beat (the shared kit `explained2/subscribe_end.js`, built with P4 EP17; about 4.5 s, one shot): Heart and the trio at the end; Pip boops a giant thumbs-up LIKE, Momo rings a big bell, Basil presses a red SUBSCRIBE button (white text, a bell icon), which turns to SUBSCRIBED ✓ with confetti stars (a soft click) |
+
+## Science checks (every sentence; the MOE and book wording)
+- **The syllabus (SYL p. 66; Standard: food webs) and the book (TB p. 84):** food chains join into a food web; different populations in a habitat depend on one another, and this interdependence allows organisms to meet their energy needs (4.9, the card).
+- **The pick** (bench 4.4, Watch the Grasshoppers): more predators (birds) make the prey (grasshopper) population decrease; a decrease is not "all gone" (the bench trap); mix-up 74: say increase or decrease first, then why.
+- **The ride:** fewer grasshoppers, so less grass is eaten and the grass increases; later, with less food, the bird population may decrease (populations rise and fall together, the plan's big idea).
+- **The spot the mistake** (M-40, "removing a predator always helps the prey population"): removing one population can affect many others in the web.
+- **The cold open and the payoff:** Momo's idea, "more predators means every one of the prey is eaten", is her pick (card 2: all gone), the bench 4.4 trap (a population that decreases is still there). More predators make the prey population decrease (the answer); the payoff counts fewer but some. Nothing about removing a population helping every animal is used (that stays the spot the mistake).
+
+## FLAGS (for the teacher; science and wording I am not sure of, with what the script does now)
+1. **The card's first words** ("Different populations of organisms in a habitat depend on one another.") are cut off in the text `definitions.md` was read from (4.9: "check the first words against the printed page"). Please check them before the build.
+2. **Standard only:** food webs are not in the Foundation syllabus (no Foundation version).
+3. **"Less energy at each link"** (the plan's third goal) is one line in the answer ("At each link, some energy is given out as heat, so less passes on."), the content map's idea; there is no book line for it yet (Ch 4 unread).
+4. **The transition** `warp` is a proposal: Genie `TRANSITIONS.md` has no P6 theme yet (README: Ch 1 `flow`, Ch 2 `zap`, Ch 3 `ray`, Ch 4-5 `warp`).
+
+## YouTube (a NEW video; the P6 playlists after the previous Explained episode)
+**Title (the episode at the end, 90 characters, limit 100):** Food Webs: Population, Increase, Decrease | What Happens When More Birds Arrive? | P6 EP26
+
+**Description:**
+```
+More birds land on the school field, and Momo waves goodbye to every grasshopper: they will all be eaten, right? Zoom in with Heart, Pip, Momo and Basil on a school field where food chains join into a food web. Then shrink down and ride the web's arrows to see what one change does to everything else. Plus more food and more predators, side by side.
+
+👍 Grown-ups: if this helped, please like and subscribe for the next adventure! 🔔
+
+In this video:
+0:00 What is Momo doing?
+0:21 The big question: pick 1, 2 or 3
+1:01 ZOOM IN! Food chains join into a food web
+1:47 Ride the arrows of the food web
+2:22 More food vs more predators
+2:51 Spot the mistake: Basil's notes
+3:30 The answer: the grasshoppers decrease
+4:00 Momo's grasshopper count, key words and Now you know!
+
+Key words: population, decrease, increase, food web, interdependence.
+The words that earn marks: Different populations of organisms in a habitat depend on one another. This interdependence allows organisms to meet their energy needs.
+
+For parents: children pick an answer with their fingers before it is explained. Primary 6 Science (Singapore Primary Science Syllabus 2023, Standard), Interactions: food chains join into a food web; populations in a habitat depend on one another (interdependence); more food can make a population increase, more predators can make a prey population decrease, and a population that decreases is still there. Wolves and elk in Yellowstone show the same links. Also fits US NGSS 5-LS2-1.
+Try it: draw a small food web of a garden with at least two food chains joined together. What happens if one animal disappears?
+
+TheOneApp, Explained: Singapore primary science, made fun. Play along with Pip, Basil and Momo: show fingers to lock in and see whose score is highest at the end!
+
+#PrimaryScience #Singapore #FoodWeb #TheOneAppExplained
+```
+**Tags:** food web, interdependence, population increase decrease, predator and prey populations, what happens when predators increase, food chains joined, primary 6 science environment, P6 science interactions within the environment, PSLE science, grade 5 science, science for kids, singapore science, theoneapp explained
+
+**Chapters** (in the description above; re-time from the built timeline; every chapter at least 10 s): 0:00 What is Momo doing? · 0:21 The big question: pick 1, 2 or 3 · 1:01 ZOOM IN! Food chains join into a food web · 1:47 Ride the arrows of the food web · 2:22 More food vs more predators · 2:51 Spot the mistake: Basil's notes · 3:30 The answer: the grasshoppers decrease · 4:00 Momo's grasshopper count, key words and Now you know!
+
+## TheOneApp (the new episode replaces the old P6 film in place; the old film stays on YouTube)
+`videos.js`, P6 list: **an IN-PLACE edit of the old no. 10 entry** ("What Happens When More Birds Arrive? Food Webs", `D-UW4qc8oww`), as the house rule says ("Replace the old ones with the new pet buddies one"): the entry keeps its place on the Interactions Within The Environment shelf and becomes **no. 26** in the new P6 numbering (the old→new table is in the P6-new README), with the new title, art, len, url and moments and `was: 'D-UW4qc8oww'`. The old moments' keys move to the new moments that teach the same idea (O.foodWeb, 'lab:p6-1-5', 'lab:p6-4-4' and 'mix:environment:74' all stay here). Fill in NEW_ID and re-time the moments from the built timeline (1.5 s before each line):
+```js
+      { no: 26, art: '🐦', topic: 'Interactions Within The Environment', title: 'Food Webs: What Happens When More Birds Arrive?', len: '4:37', url: 'https://www.youtube.com/watch?v=NEW_ID', was: 'D-UW4qc8oww', moments: [
+        { at: '0:22', what: 'Pick: more birds arrive. What happens to the grasshoppers?', keys: [O.foodWeb, 'lab:p6-4-4'] },
+        { at: '1:19', what: 'A food web: food chains joined together', keys: [O.foodWeb, 'lab:p6-1-5'] },
+        { at: '1:25', what: 'Populations depend on one another: interdependence', keys: [O.foodWeb, 'lab:p6-4-4'] },
+        { at: '1:46', what: 'Ride the food web: more birds, fewer grasshoppers', keys: [O.foodWeb, 'mix:environment:74', 'lab:p6-4-4'] },
+        { at: '2:20', what: 'More food and more predators, side by side', keys: [O.foodWeb, 'mix:environment:74', 'lab:p6-4-4'] },
+        { at: '2:50', what: 'Fix the notes: removing one population affects many', keys: [O.foodWeb, 'M-40'] },
+        { at: '3:29', what: 'The grasshopper population decreases, but some remain', keys: [O.foodWeb, 'mix:environment:74', 'lab:p6-4-4'] },
+        { at: '3:59', what: 'Momo\'s count: fewer grasshoppers, but still some', keys: [O.foodWeb, 'lab:p6-4-4'] }
+      ] },
+```
+`spell-words.js`, P6 (topic Interactions Within The Environment): **comb no. 26**, the episode's KEY WORDS (= the shelf = the read-along), with the new title; it takes the place of the old no. 10 comb "What Happens When More Birds Arrive? Food Webs", whose words retire with the old film (renumbered with the list: README).
+A pair marked **NEEDS CLIP** is new: its sentence is proposed here and Heart's clip is made before the build (`add_spell_clips.py`); every other pair is copied verbatim from an existing comb or from the cloud-made pairs (`tools/kits/heart-spell-clips/new_pairs.json`), so its clip already exists (population, decrease, increase and food web from the old P6 no. 10 comb). Each sentence holds the word once and no other form of it (the app's rule, `tests/spell-complete.test.mjs`):
+```js
+        { no: 26, title: 'Food Webs: What Happens When More Birds Arrive?', words: [   /* KEY WORDS of the Explained-format P6 EP26 (30 Nov 2026): the same words are the video's key-word shelf and read-along; 4 pairs already have Heart clips; interdependence NEED CLIPS */
+          { w: 'population', c: 'pop·u·la·tion', s: 'With more food, the bird population grew.' },
+          { w: 'decrease', c: 'de·crease', s: 'More predators make the prey population decrease.' },
+          { w: 'increase', c: 'in·crease', s: 'More food lets a population increase.' },
+          { w: 'food web', c: 'food·web', s: 'Many chains of who eats whom, linked together, make a food web.' },
+          { w: 'interdependence', c: 'in·ter·de·pend·ence', s: 'Populations in a habitat depend on one another, and this is called interdependence.' } /* NEEDS CLIP: new sentence, Heart's clip to be made before the build */
+        ] },
+```
+**Needs Heart clips (NEEDS CLIP above: in the comb and on the shelf; the clips are made before the build):** 'interdependence' ("Populations in a habitat depend on one another, and this is called interdependence.").
+
+=== EXTRA RULES ADDED 23 DEC 2026 (follow these too; they override anything above that disagrees) ===
+Drawing rules (write NEW_SCENES.md so the artist cannot get these wrong):
+- NO STRETCHED ARMS, ever. Arms keep each character's normal length and shape, joined at the shoulder, bending only at the elbow and wrist. Never a long tube or noodle arm to reach, hold, point or clasp. If a character must reach something, move the character, bring the object close, or change the camera. This applies to Heart, Pip, Momo, Basil, robots and every human.
+- FACE THE WAY YOU WALK. A moving character faces the direction they travel: side-on or from behind for a walk across the screen. Face the camera only when walking toward it or standing still.
+- No extra limbs, no limbs through bodies or props, no floating hands.
+Channel lessons (from the teacher's YouTube strategy review):
+- The episode asks its OWN question and ENDS DIFFERENTLY from the previous episode (not the same "Heart explains, buddies cheer" close).
+- Include ONE real-feeling pupil misconception or PSLE-style trap answer (for example a wrong answer a P6 pupil would write) that the buddies work through Socratically. This is the human angle an AI or search answer cannot give.
+- Keep the topic tied to a child's own life in Singapore (home, school, HDB, hawker centre, weather, body).
+- At the end of SCRIPT_v2_socratic.md add a short section "COMMUNITY POSTS" with 3 standalone post ideas built from this episode's facts: one quiz (question + 3 options + answer), one 3-slide carousel, one single-slide hook. Never just "go watch the video".
+- At the end of SCRIPT_v2_socratic.md also add "THUMBNAIL": one object, one face, at most 3 words, readable on a phone; and "DESCRIPTION TOP": 2-3 lines of episode-specific facts and the twist.
+
+=== EXTRA RULES ADDED 24 DEC 2026 (lessons from building P6 EP9; follow these too; they override anything above that disagrees) ===
+- YouTube text: in the title, DESCRIPTION TOP and COMMUNITY POSTS never type the characters < or >. YouTube refuses the upload. Write words instead of arrows, e.g. "kinetic energy is converted to electrical energy". (Arrows are fine on screen, inside chain chips.)
+- No loose hands or arm icons on screen: no counting fingers, no pointing hand, no crossed-arms sign. Use number badges (1, 2, 3), ticks and crosses instead.
+- Only things that really give out light may glow, sparkle or show light rays (a bulb, a torch beam, the Sun, a fire). Never a battery, wire, plug, magnet, spring, rock or plant.
+- Every shot must look clearly different from the one before it: a new place, a new object, or a much closer or wider view. Never two almost-identical pictures in a row (for example the same diagram with only a new question added).
+- Prefer a cut to a walk. If a character must walk, NEW_SCENES.md says for each walk which way they face (side-on or from behind). Nobody walks while carrying or reaching for something.
+- Hands stay away from plugs, sockets, flames and anything hot or sharp. A plug is already in its socket when the scene starts.

@@ -1,0 +1,68 @@
+P6 EXPLAINED: PLAYGROUND PROMPTS FOR EP12 TO EP30
+19 files, one per episode. Updated 24 Dec 2026.
+Each file is complete: the teacher's rules, the episode plan, two example scripts,
+the 23 Dec drawing and channel rules, and the 24 Dec rules from the EP9 build.
+
+BEFORE YOU RUN
+1. Model: Claude Opus 5.6. Check it says Opus before every Run.
+   An answer written by Sonnet cannot be used.
+2. Model settings (the small icon next to the model name):
+   Max tokens 128000, Speed Standard (not Fast), Effort High, Thinking Adaptive.
+
+FOR EACH EPISODE
+1. Click New, so every episode starts in a fresh chat.
+2. Open the episode's file, select all, copy, and paste it as the message.
+3. Click Run. It takes a few minutes. It is finished when the answer ends
+   with the last code block and there is no grey "max tokens" warning.
+4. Copy the whole answer the same way as for EP7 to EP11 (the JSON with
+   "model" near the top) and paste it into the Claude Code chat,
+   one episode per message.
+   Claude checks it was written by Opus, saves script.py,
+   SCRIPT_v2_socratic.md and NEW_SCENES.md, checks the words and lines,
+   and commits them.
+
+TIPS
+- You can run 2 or 3 episodes at the same time in separate browser tabs.
+- Any order works. The builds still go in episode order.
+- The free Playground credits end on 26 Dec.
+- If you already ran EP12 from the 23 Dec file, just paste that answer.
+
+THE EPISODES
+EP12  Conserving Energy: Efficiently, Wastage, Renewable | How Can We Save Energy at Home? | P6 EP12
+      file: P6_EP12_Conserving_Energy.txt
+EP13  Forces: Push, Pull, Contact | Can a Force Act Without Touching? | P6 EP13
+      file: P6_EP13_Forces.txt
+EP14  Effects of Forces: Shape, Stationary, Motion, Direction | What Can a Force Do? | P6 EP14
+      file: P6_EP14_Effects_of_Forces.txt
+EP15  Magnetic Force: Attract, Repel, Types of Forces | Can a Magnet Pull Through Paper? | P6 EP15
+      file: P6_EP15_Magnetic_Force.txt
+EP16  Frictional Force: Rough, Smooth, Opposes Motion | Wet or Dry: Where Does It Slide Further? | P6 EP16
+      file: P6_EP16_Frictional_Force.txt
+EP17  Useful Friction: Grip, Wear and Tear, Lubricant | Which Slippers Grip a Wet Floor? | P6 EP17
+      file: P6_EP17_Useful_Friction.txt
+EP18  Gravitational Force: Pull, Earth, Tides | Does Gravity Ever Take a Break? | P6 EP18
+      file: P6_EP18_Gravitational_Force.txt
+EP19  Mass and Weight: Matter, Location | Lighter on the Moon: Does Your Mass Change? | P6 EP19
+      file: P6_EP19_Mass_and_Weight.txt
+EP20  Elastic Spring Force: Stretched, Compressed, Original Shape | Why Does a Spring Push Back? | P6 EP20
+      file: P6_EP20_Elastic_Spring_Force.txt
+EP21  Forces Together: Gravitational, Frictional, Fair Test | How Many Forces Hold a Curry Puff? | P6 EP21
+      file: P6_EP21_Forces_Together.txt
+EP22  The Environment: Living Things, Non-Living Factors | What Makes Up a School Garden? | P6 EP22
+      file: P6_EP22_The_Environment.txt
+EP23  Survival: Temperature, Producer, Consumer, Decomposer | Where Will the Snails Gather? | P6 EP23
+      file: P6_EP23_Survival.txt
+EP24  Population, Community: Organism, Habitat | How Many Populations Live in a Mangrove? | P6 EP24
+      file: P6_EP24_Population_Community.txt
+EP25  Food Chains: Producer, Consumer, Predator, Prey | Which Way Does the Arrow Point? | P6 EP25
+      file: P6_EP25_Food_Chains.txt
+EP26  Food Webs: Population, Increase, Decrease | What Happens When More Birds Arrive? | P6 EP26
+      file: P6_EP26_Food_Webs.txt
+EP27  Adaptations: Structural, Behavioural, Beak | Which Beak Catches a Fish? | P6 EP27
+      file: P6_EP27_Adaptations_Structural.txt
+EP28  Adaptations: Waxy, Cope, Unfavourable | Why Does This Leaf Have a Waxy Coat? | P6 EP28
+      file: P6_EP28_Adaptations_Waxy.txt
+EP29  Human Impact: Pollution, Deforestation, Global Warming | Where Does Litter in a Drain Go? | P6 EP29
+      file: P6_EP29_Human_Impact.txt
+EP30  Conservation: Positive Impact, Recycle | Can We Help Baby Turtles Reach the Sea? | P6 EP30
+      file: P6_EP30_Conservation.txt
