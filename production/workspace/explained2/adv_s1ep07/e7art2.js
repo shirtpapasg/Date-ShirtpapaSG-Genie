@@ -11,7 +11,7 @@ const M7 = (n) => MK(n);
 for (const s of ["closed", "half", "wide", "blink", "half_blink", "wide_blink"]) SPR["pip_grave_" + s] = { ...SPR["pip_sit_" + s], file: `spr6/pip_grave_${s}.png` };
 const GRAVEFR = { momo: ["sit_closed", "sit_blink", "pointing", "thinking"], basil: ["sit_closed", "sit_half", "sit_wide", "sit_blink", "sit_half_blink", "sit_wide_blink", "pointing", "arms_crossed"] };
 for (const who of ["momo", "basil"]) for (const f of GRAVEFR[who]) SPR[`${who}_grave_${f.replace("sit_", "")}`] = { ...SPR[`${who}_${f}`], file: `spr6/${who}_grave_${f.replace("sit_", "")}.png` };
-const lightWin = (who, t) => t >= SCN.last.t0 - .05 || (who === "pip" && t >= MK("think") + 1.6 && t < CB("x05")) || (who === "basil" && ((t >= CB("x06") && t < CB("x07")) || (t >= CB("x15") && t < CB("x16"))));
+const lightWin = (who, t) => t >= SCN.sub.t0 - .05 || (t >= SCN.forest.t0 - .05 && t < SCN.sting.t0) || (who === "pip" && t >= MK("think") + 1.6 && t < CB("x05")) || (who === "basil" && ((t >= CB("x06") && t < CB("x07")) || (t >= CB("x15") && t < CB("x16"))));
 window.MOUTHMIN = () => 0;
 const PIPSHUT = () => [CB("x04"), MK("think") + 1.6];
 window.SITSKIN = (who, t, name0) => { let name = name0; if (lightWin(who, t)) return name;
@@ -213,7 +213,7 @@ function v2opts(o = {}) { const n = { ...o }, side = !!o.side, P = o.pose || "st
    screen px laid in a hand (heldN / heldF), its origin at the hand's centre. */
 const U2 = (h) => B2H * B2K(h), AT2 = (X, Y, h, u, flip) => [X + (flip ? -1 : 1) * u[0] * U2(h), Y + u[1] * U2(h)];
 const HELD = (h, svg, flip) => `<g transform="scale(${n2((flip ? -1 : 1) / B2K(h))} ${n2(1 / B2K(h))})">${svg}</g>`;
-const P2 = (t, who, X, Y, h, o = {}) => { const n = { ...o }; for (const [w, k] of [["wN", "hN"], ["wF", "hF"], ["wAimN", "aimN"], ["wAimF", "aimF"]]) if (o[w]) { n[k] = B2W(X, Y, h, o[w], o.flip); delete n[w]; }
+const P2 = (t, who, X, Y, h, o = {}) => { const n = { ...o }; if (typeof SCN !== "undefined" && SCN.forest && t >= SCN.forest.t0 - .05 && t < SCN.sting.t0 && who !== "fog" && !o.nosmile) { n.smile = 1; if (!n.mood || /^(worry|alarm|stern|ill)$/.test(n.mood)) n.mood = "calm"; }   // teacher 24 Dec: "when already down from the summit, during the earthworm saga, let the pet buddies and others smile as the danger is already over" for (const [w, k] of [["wN", "hN"], ["wF", "hF"], ["wAimN", "aimN"], ["wAimF", "aimF"]]) if (o[w]) { n[k] = B2W(X, Y, h, o[w], o.flip); delete n[w]; }
   for (const [w, k] of [["uN", "hN"], ["uF", "hF"], ["uAimN", "aimN"], ["uAimF", "aimF"]]) if (o[w]) { n[k] = [o[w][0] * B2H, o[w][1] * B2H]; delete n[w]; } return cast2(t, who, X, Y, h, n); };
 // OBS(svg): the shot's subject, marked so the bubble layout keeps speech bubbles off it
 const OBS = (s) => `<g data-obst="prop">${s}</g>`;

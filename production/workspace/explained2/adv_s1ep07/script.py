@@ -208,9 +208,9 @@ SEQ1 = [
  say("z16", FG, "A needle, a spoon and my own batteries got them down. Careless of me.", pre=.3),
  say("z17", FG, "No matter. My invention needs every compass needle I can get.", post=.9),
  *mus("bzzt", 2.4),
- ("scene", "last"),
- say("z18", M, "If this helped you, like and subscribe.", pre=.5, post=1.0),
- ("scene", "sub"), *mus("klike", 7.6),
+ # the like-and-subscribe beat for grown-ups: Heart's series line, as every episode (teacher 24 Dec: "use what Heart has been saying every time. Remove the one mentioned by the pet buddies")
+ ("scene", "sub"), ("wait", .2),
+ say("z18", H, "Grown-ups, if this helped, like and subscribe for the next adventure!", pre=.5, post=.3, kw=[["klike", "like"], ["ksub", "subscribe"]]), ("wait", 2.4),
  ("scene", "endc"), *mus("endcard", 9.0),
  ("mark", "black"), ("wait", 1.0),
 ]

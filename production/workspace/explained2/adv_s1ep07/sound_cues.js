@@ -10,13 +10,13 @@ window.CUES = (() => { const ev = [], bad = [], E = (t, k, v) => { if (!isFinite
   // ---- the music beds, in order (each [bed, from]; a bed runs to the next one's start)
   const SEQ = [["tense", 0], ["calm", C0("c02")], ["tense", C0("c04")], ["calm", C0("c06")], ["tense", mk("boots")], ["action", mk("rumble")], ["tense", C0("c10")], ["noir", mk("flashin")], ["tense", C0("c19")], ["action", S.title.t0 - .2], ["tense", S.a1.t0], ["calm", C0("a08")], ["tense", C0("a12")], ["calm", C0("a14")], ["noir", mk("howl")],
     ["wonder", mk("shrinkr1")], ["calm", mk("popr1") + 1.0], ["tense", S.a2.t0], ["calm", C0("b14")], ["wonder", mk("shrinkr2")], ["calm", mk("popr2") + 1.0], ["tense", S.a3.t0], ["action", mk("scream")], ["tense", S.slab2.t0], ["action", S.clim.t0], ["tense", C0("x03")], ["calm", mk("think")], ["tense", mk("fwip") + 3], ["action", C0("x18")], ["tense", C0("x21")], ["action", mk("claws")], ["calm", mk("answer")],
-    ["calm", S.close.t0], ["lite", S.forest.t0], ["calm", S.gate.t0], ["noir", S.sting.t0], ["lite", S.last.t0], ["lite", S.sub.t0], ["calm", S.endc.t0], [null, mk("black") + .4]];
+    ["calm", S.close.t0], ["lite", S.forest.t0], ["calm", S.gate.t0], ["noir", S.sting.t0], ["lite", S.sub.t0], ["calm", S.endc.t0], [null, mk("black") + .4]];
   for (let i = 0; i + 1 < SEQ.length; i++) if (SEQ[i][0]) add(SEQ[i][0], SEQ[i][1], SEQ[i + 1][1]);
   for (const k of Object.keys(R)) { R[k].sort((a, b) => a[0] - b[0]); const o = []; for (const s of R[k]) { if (o.length && s[0] <= o[o.length - 1][1] + .05) o[o.length - 1][1] = Math.max(o[o.length - 1][1], s[1]); else o.push(s); } R[k] = o; }
   // ---- ambiences: wind and rain on the mountain, birds at dawn and by the gate
-  add("wind", 0, mk("boots")); add("wind", mk("boots"), mk("flashin")); add("wind", C0("c19"), mk("shrinkr1")); add("wind", mk("popr1"), mk("shrinkr2")); add("wind", mk("popr2"), S.close.t0 + 1); add("wind", S.last.t0, S.sub.t0);
+  add("wind", 0, mk("boots")); add("wind", mk("boots"), mk("flashin")); add("wind", C0("c19"), mk("shrinkr1")); add("wind", mk("popr1"), mk("shrinkr2")); add("wind", mk("popr2"), S.close.t0 + 1);
   add("rain", mk("boots") + 6, mk("flashin") - .2); add("rain", C0("c19"), S.close.t0); add("rain", S.forest.t0, S.gate.t0);
-  add("park", mk("flashin"), C0("c19")); add("park", S.close.t0 + 2, S.forest.t0); add("park", S.gate.t0, S.sting.t0); add("park", S.last.t0, S.sub.t0);
+  add("park", mk("flashin"), C0("c19")); add("park", S.close.t0 + 2, S.forest.t0); add("park", S.gate.t0, S.sting.t0);
   // ---- the cold open, the climb
   [.25, 1.0, 1.7].forEach((d, i) => E(d, "softpop", i)); E(.3, "heartbeat"); E(C0("c01") + .1, "uhoh"); E(C0("c02") + .5, "cloth"); E(C0("c04") + .2, "click"); E(mk("squeak") + .15, "squeak"); E(mk("boots") + .3, "step", 1); for (let i = 1; i < 6; i++) E(mk("boots") + .3 + i * .45, "step", i % 2); E(mk("clink") + .35, "clink");
   E(mk("rumble") + .15, "crackbig"); E(mk("rumble") + .7, "collapse"); E(mk("rumble") + 1.9, "snap"); E(mk("thud") + .25, "skid"); E(mk("thud") + .75, "thump"); E(C0("c14") + .2, "clunk", 0);
@@ -42,7 +42,7 @@ window.CUES = (() => { const ev = [], bad = [], E = (t, k, v) => { if (!isFinite
   // ---- the close, the forest, the gate, the sting, the end
   E(mk("dawn") + .2, "warmchord"); for (const d of [.2, 1.0, 1.9, 2.7]) E(LA("z02") + d + .1, "thunder"); E(mk("leaves") + .2, "leafflutter"); E(LA("z05") + .3, "rustle"); E(mk("crate") + .2, "clink"); E(mk("crate") + .6, "clink"); E(mk("crate") + 1.0, "clink"); E(mk("vandoor") + 1.15, "clunk", 0); E(mk("vandoor") + 1.2, "click");
   E(C0("z17") + .4, "paper"); E(C0("z16") + .2, "paper"); E(mk("bzzt") + .8, "bzzt"); E(mk("bzzt") + 1.1, "cello");
-  for (const c of SUBX.cues({ like: mk("klike") + .5, bell: mk("klike") + 1.75, sub: mk("klike") + 3.0 })) E(c.t, c.k, c.v);
+  for (const c of SUBX.cues({ like: mk("klike") - .55, bell: mk("klike") + .7, sub: mk("klike") + 1.95 })) E(c.t, c.k, c.v);
   E(S.endc.t0 + .2, "whoosh"); E(S.endc.t0 + .6, "warmchord");
   // ---- the counter-examples: the orange ? pops as each lands; a soft pop when a rule is beaten
   for (const r of RULES()) { E(r.q, "tagpop", 2); E(r.beat + .15, "softpop", 0); }

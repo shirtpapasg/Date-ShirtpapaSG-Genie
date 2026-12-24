@@ -179,7 +179,7 @@ function headSide(t, o = {}) { const sk = o.grey ? "#B9AFA4" : (o.skin || "#E2B4
   const bi = mood === "worry" || mood === "pain" || mood === "alarm" ? -5 : mood === "stern" ? 4 : 0;
   h += `<path d="M19 ${-25 + bi} L38 ${-27 - bi * .6}" stroke="${INK4}" stroke-width="4.5" stroke-linecap="round"/>`;
   h += bl || mood === "pain" ? `<path d="M22 -13 q8 5 15 0" stroke="${INK4}" stroke-width="4" fill="none" stroke-linecap="round"/>` : `<ellipse cx="30" cy="-13" rx="5" ry="7" fill="${INK4}"/><circle cx="31.5" cy="-16" r="1.8" fill="#fff"/>`;
-  h += talk && m > 0 ? `<ellipse cx="44" cy="28" rx="${n2(3.5 + Math.min(m, 2) * 1.2)}" ry="${n2(3 + Math.min(m, 2) * 2.2)}" fill="#6B2B30" ${OL(2.5)}/>` : `<path d="M48 ${mood === "calm" ? 27 : 29} Q41 ${mood === "calm" ? 30 : 27} 34 28" stroke="${INK4}" stroke-width="3.6" fill="none" stroke-linecap="round"/>`;
+  h += talk && m > 0 ? `<ellipse cx="44" cy="28" rx="${n2(3.5 + Math.min(m, 2) * 1.2)}" ry="${n2(3 + Math.min(m, 2) * 2.2)}" fill="#6B2B30" ${OL(2.5)}/>` : `<path d="M${o.smile ? 49 : 48} ${o.smile ? 25 : mood === "calm" ? 27 : 29} Q41 ${o.smile ? 34 : mood === "calm" ? 30 : 27} 34 ${o.smile ? 27 : 28}" stroke="${INK4}" stroke-width="${o.smile ? 4.2 : 3.6}" fill="none" stroke-linecap="round"/>`;
   if (o.temple) h += `<path d="M10 -44 l16 10" stroke="${BLOOD}" stroke-width="6" stroke-linecap="round"/>`;
   if (o.capm) h += `<path d="M-52 -18 Q-54 -62 -8 -64 Q34 -64 42 -30 L72 -22 Q74 -14 60 -14 L-52 -18 Z" fill="${o.capm}" ${OL(5)}/>`;
   if (o.beanie) h += `<path d="M-53 -12 Q-58 -66 -8 -68 Q38 -68 44 -28 Q0 -38 -53 -12 Z" fill="${o.beanie}" ${OL(5)}/><path d="M-52 -16 Q0 -40 43 -31" stroke="#000" stroke-opacity=".25" stroke-width="9" fill="none"/>`;
