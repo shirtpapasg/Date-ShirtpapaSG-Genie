@@ -1,0 +1,955 @@
+You are rewriting the SCRIPT (not the video) of one episode of "TheOneApp, Explored", a YouTube science series for Singapore primary-school children (ages 9-12), made by a primary science teacher. The video is built later by code from your script, so follow the format exactly.
+
+=== THE TEACHER'S RULES FOR THIS REWRITE (verbatim) ===
+Socratic rule: "ALL scientific concepts are to be self-realised instead of told directly by hearts. It must have 2-3 ways of conversations between the buddies or heart herself. Include the socratic way of learning by the buddies instead. If episodes requires to be 1-2 minutes longer, it is ok."
+Visuals: "improve on the quality of the animation and design process of the microscopic landscape. Wow me with good visuals, sound effects moving forward."
+Micro-view rule (21 Dec 2026): "i love the atomic scale of things (zoom in). Make the zoomed in micro-view of all these microscopic animals 50% longer. Name a few, show how it feeds. Develop the model of these creatures and write the script first before making the video. Ensure the model uses scientifically accurate facts. ALways start from the human size and the environment before zooming in. Talk about the good and the bad, what the good and the bad (damage to a human). Also mention the importance of how these small microscopic creature contribute to the magnificent scale of things (to an environment/ ecosystem or even the life cycle)"
+(The micro-view rule was given for tiny creatures; below is how it applies to this machine.)
+
+=== WHAT TO MAKE ===
+Rewrite Explored EP28 "ERP" (folder sau/ep27erp) as SCRIPT_v2_socratic.md. The CURRENT v1 SCRIPT is at the end of this prompt. Keep its science, its sources, its neutral line and its drawing rules. Change how the ideas are reached (Socratic), the micro-journey (longer, zoomed in from human size), the numbering and the ending.
+
+Numbering and the "Think about it" chain (the release order changed after v1 was written):
+- This is now EP28, not EP27. The episode before it is EP27 Dengue, which ended: "How does an ERP gantry know a car has paid?" The cold open recalls that question and the buddies try to answer it.
+- This episode's own Think about it (asked, not answered; EP29 answers it): "How can you keep food cold without electricity?"
+- No relative dates: never "in ten days", "next week", "this Christmas" or "today". Say "from 1 January 2027" for ERP 2. The episode airs in late December 2026 and must stay true after it airs.
+
+The misconception (the human angle no search answer gives): keep Basil's wrong idea from v1, "Easy! A camera takes a photo of every car!" Do not fix it at once. Let the buddies test it in a 2-3 way exchange (for example: if cameras did all the work, why would every car carry a unit?) until they see for themselves that the cameras are only the back-up.
+
+The micro-journey (the teacher's micro-view rule, applied to a machine):
+- START AT HUMAN SIZE in the real place: the family car on a Singapore expressway at a busy time, the pupil in the back seat, an ERP gantry ahead. Show the whole scene before any zoom.
+- ZOOM IN step by step with a scale bar at each step (for example: the car about 4 m, the unit near the windscreen about 10 cm, its circuit board about 1 cm, the chip and antenna about 1 mm). Give a real size only where the v1 sources support it; otherwise say "about" and mark it (CHECK).
+- MICRO-VIEW about 3 minutes 20 seconds in total (50% longer than our usual 2 minutes 15 seconds): slow motion, depth, light, and layered NATURAL sound (teacher, 26 Nov 2026: natural sound only, no music, during the journey).
+- Radio waves are invisible: draw them as soft rings and say so on screen once ("Radio waves are invisible. We drew them as rings.").
+- "How it feeds" becomes WHERE EACH PART GETS ITS ENERGY: the car's battery powers the unit; a pet's microchip has no battery, and the scanner's radio signal powers it (both in the v1 sources).
+- "The good and the bad" becomes WHAT ERP IS FOR AND WHAT IT ASKS OF DRIVERS, on v1's neutral line: it charges at busy times to manage traffic; drivers pay; cameras are the back-up for cars that do not pay. No rates, fines, prices, and no verdict on whether it is good or fair (v1 rule).
+- "The big picture": one tiny radio exchange, repeated car after car, helps a whole city's roads keep moving; the same trick in India, the USA and Canada; and its cousins in a child's own life, the MRT card tap and a pet's microchip.
+
+Keep from v1: the gentle rule (no crash, no siren, no police, no one in trouble); own drawings only (no footage, no photos of real gantries, tags or logos); Made for Kids; the world tour and its maps (Singapore from our shared detailed outline; India drawn with the official outline as India shows it); the cousins; the ERP 2 turn with the satellite drawn far away and calm, labelled "NOT TO SCALE"; the gantry game as Try this (improve it if you can); the textbook links.
+
+A DIFFERENT ENDING: recent episodes ended with Heart explaining and the buddies cheering. End this one another way, for example the pupil spots a gantry on the way home and explains it to a younger cousin in their own words, or the buddies play the gantry game and Basil is the gantry. Then the Think about it.
+
+The two Shorts: cut-downs of shots from the main episode (no new scenes), each a standalone hook with its own answer, Socratic too (Heart asks, points and names; the buddies say the ideas), under 60 s, ending as in the example.
+
+Length: about 7-8 minutes in total, with the journey about 3:20.
+
+Title: lead with the hook in plain kid words. Do not start with "How Does" or "Why Would" (recent titles start that way). End with "| TheOneApp, Explored EP28".
+
+=== HOW TO WRITE IT (standing rules; these must all be followed) ===
+
+--- House rules (extract) ---
+# House rules (the teacher's standing instructions)
+
+- **Before every upload:** fill in [[Explained-Checklist]] (every item PASS with evidence) in the episode STATE.md (teacher, 30 Nov: "please ensure such issues are not made").
+
+## Every reply
+- No review-board links in replies any more (teacher, 2026-12-12: "can remove the review board"). The boards were
+  Videos Review Board 4LdsCNE87uai78ZDNHTPss and P5 Videos Review Board FeGFA7mVV2UL34ZhqR3kcJ (still published).
+- Short, clear, positive. Phone-friendly.
+
+## Content (videos, app, worksheets)
+- **Positive language only** (avoid words with negative connotations; "Coming soon", not "locked").
+- **Definitions must be full and correct** (MOE syllabus wording; check the Primary Science Monograph).
+- **Only syllabus terms** (e.g. "femur" was removed from P4 EP05).
+- **P5 circuit symbol: the long-and-short-line symbol is a "battery"**, never "cell" (as in the textbook; two batteries = two symbols joined long line to short line; the long line is the positive terminal). Teacher, 30 Nov 2026 (P5 EP24, open question Q17).
+- A wrong statement is shown with a **✗ at the start**, never a strikeout.
+- **Diagram labels: plain lines only** — no arrowheads, no numbered markers.
+- **Objects must be realistic** (real lab equipment, correct food in the stomach, etc.).
+- Losing heat to the surroundings: wiggly lines with arrowheads pointing outward in all directions (no flame emojis).
+- Mind-map wording must match TheOneApp's Mind Lab posters.
+- Videos: the **quiz question stays on screen during the 4-second "Think!" countdown**, in ALL videos.
+- Textbooks are a topic map only: paraphrase, never copy text or pictures.
+- Videos: **no still frame and no same shot/scene for more than 10 seconds** (teacher, 28 Nov 2026, P4 EP3): every ≤ 10 s the picture
+  changes meaningfully (a cut to a new angle or set, a close-up, a camera move, or a full-frame insert); a held wide shot with only
+  bubbles changing does not count. Checked with `explained2/qa/hold_check.py` (longest hold must be ≤ 10 s). See [[Video-Pipeline]]. Two inserts in a row on similar pale grounds with similar props
+  (P5 EP14: the fair-test jars, then the jars after one day) count as ONE hold even across a cut: give the next insert a clearly
+  different ground (dark vs light) so the picture changes (3 Dec 2026, P5 EP14 needed a second render for a 10.75 s hold).
+- Videos: **costume hats replace the bike helmet (never stacked); bike helmets only while the buddies cycle**; GLITCH never overlaps a
+  buddy (≥ 60 px clear); a guest (Uncle Lim) is on screen only for their own line; big words get a thick dark ink outline; words on
+  props never read mirrored; comparisons are shown (zoom in, trace the feature in red, a short description). (28 Nov 2026, P4 EP3.)
+
+## YouTube
+- **The episode number ends every title (teacher, 2026-11-30: "so far there's no mention of the episodes in the YouTube titles. Can
+  you rename them so audiences know what they are looking and what they have missed", then "'P4 Science EP16' change to 'P4 EP16'").**
+  New titles: "<Topic>: <key terms> | <hook question> | P4 EPnn" (P5: "| P5 EPnn"), at most 100 characters; if too long, shorten the
+  key terms, never the hook question or the ending.
+- **Never delete old videos** that new episodes replace: their views count towards monetising the channel (2026-11-20).
+  Take them out of the main playlist and point them to the new episode; ask before making one unlisted or private.
+
+- **Made for Kids (teacher, 17 Dec 2026: "Same channel per video"):** the channel moves from "made for kids" to "review this setting for every video" (the teacher changes it in YouTube Studio). Explained videos and Adventure EP1–EP5 stay Made for Kids. Adventure EP6 onward (16+ audience) upload with `selfDeclaredMadeForKids: false`. Every upload must set this field explicitly; read it back after upload.
+
+## Tools and files
+- **Free tools only** (Kokoro TTS, Praat, ffmpeg, Playwright, GitHub, Vercel free plan).
+- Split any file over ~14 MB into parts for the boards; the chat file limit is 30 MB (shrink with HEVC).
+- Vercel free plan: 100 deployments/day — batch changes, don't push many tiny commits.
+- Never ask the teacher to paste secrets into chat. YouTube client secret lives only in the
+  environment's protected secret store.
+
+## Apps (TheOneApp)
+- The app is used on phones by P3–P6 pupils: tap targets ≥ 44 px, no horizontal scroll, works at 360×640.
+- Respect Sounds off and Focus mode everywhere (silent, calm).
+- Study buddy must not talk over Heart's tour; nothing may cover what Heart is pointing at.
+- Work on a branch → PR → check tests and the preview → **Claude merges** (teacher, 27 Nov 2026). Never push to main directly.
+- **A new Explained episode replaces the old one in the app, in place** (the teacher, 30 Nov 2026: "why is the old video still
+  shown on TheOneApp? Replace the old ones with the new pet buddies one"). For P4 EP17–22 and P5 EP1–28: in `videos.js`
+  edit the old no. N entry itself (keep `no: N`, a number; put in the new title, art, len, url and moments; add
+  `was: '<old video id>'`); in `spell-words.js` spelling list N becomes the episode's KEY WORDS comb (same number, new
+  title). Move the old film's moment keys to the new moments that teach the same idea. **Never add an `'NB'` entry or comb**
+  beside the old one (`tests/videos.test.mjs` fails on it). Never delete or change the old video on YouTube. P3's own
+  `'NA'/'NB'` two-part episodes are a different thing: leave them alone. P4 3–16 were switched this way in PR #307.
+
+## Working with the teacher (collected from the video sessions, 18–27 Nov 2026)
+**Messages**
+- Lead with the answer or the outcome; use bullets and tables; plain words, no code talk. The teacher reads on a phone.
+- Say what changed, what is live and what is still waiting on them, every time. If something went wrong (e.g. a video went public too
+  early), say so plainly and say what was done.
+- When asking for a decision, give a clear reply phrase ("Reply 'OK to upload EP13'") and a recommendation.
+- A bare "ok" answers only the main question asked; don't stretch it to cover other pending questions (ask again).
+
+**Approvals (never skip)**
+- Upload to YouTube only after the teacher's OK for that video, unless they pre-approved ("make it live once done render").
+- Ask before making any video private or unlisted (the views matter). Never delete a video. A replaced video gets a "▶ NEW VERSION" first
+  line pointing to the new one and leaves the playlists.
+- Scripts are OK'd before any build. New characters and their look are OK'd before rendering.
+- Never deploy the website theoneapp.sg (another window owns it).
+- **The app (TheOneApp): Claude merges its own PRs** (teacher, 27 Nov 2026: "no you merge"): branch → PR → `npm test` shows no new failures
+  (compare with `main`) → merge it yourself, then tell the teacher what went live.
+- **Standing OK for episode app PRs** (teacher, 30 Nov 2026: "you may merge each episode's app PR once its tests pass"): when a
+  helper's merge is refused by the permission check, the main session merges that episode's PR (gh api) once `npm test` shows no new
+  failures, without asking again. Never deploy.
+
+**Review pages (Artifacts)**
+- Every review goes on a page with the clips, stills and the exact ask at the top. Check the page's published file list before sending
+  the link ("please be more mindful"). Check pages at phone width (no sideways scroll).
+- Before showing anything, look at stills yourself (every 2.5 s for a new build) and fix what you find first.
+
+**Videos: the standing rules** (details in `explained2/SERIES_FORMAT.md` and [[P4-new-direction]])
+- Length: P3 parts about 3–5 min; **P4 at most 8:00; P5 at most 10:00**. **SUPERSEDED for the new series (29 Nov / 1 Dec 2026): Explained about 5 min;
+  Adventure about 5:00, at most 6:00 (finale at most 7:00), "Decided 1 Dec" above. The 8:00 cap held for the old P4 story videos.**
+  **[1 Dec 2026, later: Adventure episodes are now a whole topic, about 12-13 min, at most 15:00: "Re-planned 1 Dec" below.]**
+- Music: the original series music at the EP1–10 rhythm; **never Kampong Walk** for new episodes. Explored "BE THE THING" journeys: **no
+  music**, natural sound only.
+- **Keep the comic sound-words in the air (teacher, 2026-11-28: "I like the joke with the special words in the air. You can continue
+  that").** Big, bold comic words that pop up in the scene on a funny moment (SPROING!, CLANG!, WHOOSH!, FLOP!, SKRITCH!, CLAP!, KOO!,
+  BZZT!, SQUELCH!): keep them in every episode, timed to the sound effect, readable (thick dark outline), never over a face or a key word.
+- **The mock-epic moment (teacher, 2026-11-28, about P4 EP1's race set-up — cinema black bars, a solemn inset of the "KING OF THE VOID
+  DECK" crown on a stool, big serious caption "ONE CROWN.": "this scene where it sets an entirely serious tone, one something comical is
+  also well done. You may do once at most per episode when necessary").** A deadly serious, movie-trailer treatment of something small and
+  silly (letterbox bars, slow solemn caption words, a dramatic sting) is a good joke: use it **at most once per episode**, only where it
+  fits the story.
+- **Camera: CUT, don't pan (teacher, 2026-11-28: "I do not like the panning camera shots. They are terrible... either zoom in immediately to
+  show the characters speaking, or at most, 2 scene doing the panning camera shots... Stop doing that.").** Change shots with a clean, instant
+  CUT to a still framing of whoever is speaking (close-up or medium), or to the thing being talked about. No slow pans, drifts, push-ins or
+  camera "racks" between characters as the default; **at most 2 deliberate camera moves (pans) in a whole episode**, each with a clear purpose
+  (e.g. revealing a set). The 10-second rule is met with cuts, not moves.
+- **The SHRINK / POP! transition, by theme (teacher, 2026-11-30: "I love all three transitions. Mix and match depending on the theme.
+  For light, I will choose shrink ray. For water cycle, I will choose bubble pop. For life cycles, I will choose Sparkle warp. If there's
+  more depending on the theme, do it!").** The shared kit (Genie `explained2/transitions.js`, `TRANSITIONS.md`; one call per moment
+  with a style name; the shrink in is the episode's camera move 2, the POP! back is not a move): Light incl. shadows (P4 EP13-17) ->
+  `ray` Shrink Ray; water cycle (P5 EP9-14) -> `bubble` Bubble Pop; life cycles / reproduction (P5 EP1-8; P4 EP3-4 plants) -> `warp`
+  Sparkle Warp; matter (P4 EP8-12) -> `bubble`; and the new theme styles: heat (P4 EP18-22) -> `heat` Heat Wave; electrical systems
+  (P5 EP22-28) -> `zap` Spark Zap; plant and human systems (P5 EP15-21) -> `flow` Flow Rush (water tint for plants, blood tint for
+  circulatory). One style for both moments of an episode.
+- **Cut only between lines (teacher, 2026-11-29: "Do not change the scenes midway when the character is still speaking. Do the
+  transition only when the speech is complete by the character, and before the next character speaks.").** Never cut inside a voiced
+
+## Countdown sound (teacher, 2026-12-01)
+"For the countdown, remember to lower background music to 10%, focusing on the timer and the sound before resuming after it counted to zero." In every Explained countdown ring (the pick's 6.5 s ring, the spot-the-mistake arms-crossed ring) the music ducks to 10% of its level (gain 0.1, about −20 dB, ~0.2 s fade down), the ticks and the bell / LOCKED IN! are clearly heard, and the music fades back up (~0.3 s) only after zero. Music stays present (never silent). From P5 EP6 on; EP1-EP5 were built before this rule.
+
+## Who reads a "Say it with me" card (teacher, 2026-12-01)
+"also write into the rule, whichever pet buddies learn the fact, it will be the one reading the 'Say it with me' to demonstrate learning, modelling for the viewers."
+Each Mark Sentence card is read by the buddy who LEARNT that fact in the beat just before it (the one who had it wrong, asked about it, or discovered it), never by rotation alone and never by Heart; it models the learning for the viewers. Applies from P5 EP6 on, and to every script not yet built (P5 EP7-EP28 and all P6 scripts: re-assign readers at build time and note it in the build's STATE.md).
+
+## Spot the mistake: three notes (teacher, 2026-12-01)
+"revert 'My notes' to 3 options so this reduces 50% guessing."
+The MY NOTES easel always shows THREE numbered statements, two correct and one wrong (one real misconception, different from the cold open's), so viewers cannot guess 50/50. Vary which line is wrong (not always the last). The two correct lines use syllabus wording from the episode. From P5 EP6 on; P5 EP7-EP28 and the P6 scripts get a third line written at build time (noted in STATE.md).
+
+- **Like and subscribe at the end of EVERY video (the teacher, 5 Dec 2026: "for ALL videos, add in the "click like and subscribe" word at the end of the video").** Heart says it to grown-ups (Made for Kids), e.g. "Grown-ups, if you liked this, click like and subscribe for more science from your world!", with the LIKE / bell / SUBSCRIBE beat (Genie `production/workspace/explained2/subscribe_end.js`), episodes and Shorts, every series.
+
+## YouTube release pace (teacher, 2026-12-06)
+- "1 upload per day ... 1 episode per day ... schedule daily at 8am": at most ONE episode goes public per day, at 8 am SGT (00:00 UTC), so the channel does not look like a mass-produced AI channel.
+- "if they are already made, go ahead and upload. 1 video and 1 shorts daily": Shorts already made go out one a day, also at 8 am.
+- "but do not make any new ones for now": no new episodes or Shorts are built until the teacher says so.
+- Like and subscribe (teacher, 2026-12-08): "Yes if it requires re-rendering the entire video": the like-and-subscribe ending goes on NEW videos only. Videos already uploaded or scheduled are not re-rendered or replaced for it.
+
+## Decisions (teacher, 2026-12-10)
+- The old compost-bin upload isq1RcHdBcU stays PUBLIC, next to the fixed 5qYFvo33xVc. Leave both as they are.
+- The P4 60 fps re-renders are dropped. Uploaded videos are not replaced for frame rate; every NEW episode is 60 fps.
+- Release pace raised (teacher, 2026-12-10): "2 episodes a day would be good". Two slots a day: 8 am SGT (00:00 UTC) and 6 pm SGT (10:00 UTC, after school). New episodes take the next free slot once rendered and checked; the episodes already scheduled at 8 am keep their dates.
+- Explored release pace (teacher, 2026-12-11): one Explored video a day (an episode or a Short), from 11 Dec. Episodes keep their order (each answers the last one's Think-about-it).
+- Explored Shorts (teacher, 2026-12-11): both Shorts go out the SAME DAY as their episode (episode 8 am SGT, Shorts 12 pm and 4 pm), and one episode a day.
+- Helpers: use at most ONE subagent at a time (teacher, 12 Dec: "use 1 agent at a time. you are burning through the credits"). Do checks and uploads in the main session.
+
+- Explored (teacher, 17 Dec 2026): micro-journeys about 3 min; every concept self-realised by the buddies in 2-3 way Socratic exchanges, Heart only asks and names; episodes may run 1-2 min longer. Micro-world visuals and sound effects must "wow" (depth, light, slow motion, layered sound). Pilot: Genie sau/ep21m/SCRIPT_v2_socratic.md.
+- Helper models (teacher, 17 Dec 2026): "I prefer quality over quantity. When work requires writing, coding, use fable." Writing and coding helpers run on Fable; quick lookups may use Haiku. Still one helper at a time.
+- Socratic method for ALL videos (teacher, 17 Dec 2026: "rewrite P6 EP5 and EP6 too. and all future videos"): every new script in every series has the buddies work out each concept in 2-3 way exchanges; Heart only asks, points and names.
+
+## Helper models (teacher, 17 Dec 2026, updated same day: "yes, switch from the next episode, starting now")
+- At most 3 helpers at once. The main session picks each helper's model itself; the teacher does not need to switch models.
+- **Build** (writing scripts, coding, voicing, rendering videos, building app games): **Fable** helpers. They build, self-check, commit code only, and report back. They never upload, schedule, merge or deploy.
+- **Quality check** of each finished video or game against the full quality checklist: a separate **Opus** helper at **max** effort (fresh eyes, a different model from the builder). Faults go back to the builder to fix before release.
+- **Execute** (YouTube upload and scheduling, read-back checks, deleting old copies, opening the draft PR): the **main session** itself, using the scripted tools. Never deploys theoneapp.sg; never merges without the teacher.
+- **Small lookups** (view counts, schedule checks, title checks): Haiku helper or the main session, low effort.
+- **Model line (teacher, 17 Dec):** "always include the model used for each task at the start of the conversation". Every reply to the teacher opens with a short "Models now:" line naming the main session's model and each running helper's task and model (and effort where set).
+- Builds already running on 17 Dec (P4 game, Explored EP22 Geminids, EP25 Christmas) finish on Opus at max; the new setup starts with the next episode.
+
+## Daily release times (teacher, 17 Dec 2026: "yes every day")
+- Explained: 8 am SGT (00:00Z), one a day.
+- Explored episode: 6 pm SGT (10:00Z); its two Shorts the same evening, 8 pm (12:00Z) and 10 pm (14:00Z).
+- Replaces the old slots (Explored 00:00Z with Shorts 04:00Z/08:00Z; Explained 00:00Z and 10:00Z).
+- Release times changed (teacher, 19 Dec: "shift the 6pm release to 8am. shorts put them at 6pm"): Explored episode 8 am SGT (00:00Z), both its Shorts 6 pm (10:00Z) the same day. Explained stays 8 am.
+- Explained 8 am gaps (teacher, 19 Dec: "Wait for rewrites"): do not date the 13 held old P5/P6 Explained uploads; leave the slots empty until the Socratic rewrites are ready.
+
+--- Socratic rule (teacher, 17 Dec, verbatim) ---
+"ALL scientific concepts are to be self-realised instead of told directly by hearts. It must have 2-3 ways of conversations between the buddies or heart herself. Include the socratic way of learning by the buddies instead. If episodes requires to be 1-2 minutes longer, it is ok."
+So: Heart only ASKS, POINTS and NAMES. The buddies notice, guess, get it wrong, test the guess against what they SEE, and say the idea themselves. Every key word pops on a buddy's own line.
+
+--- Characters ---
+Heart: the host (she). Pip: a grey chinchilla (he), careful and reads things. Momo: an orange kitten (she), curious, notices details. Basil: a teal bearded dragon (he), confident, often guesses wrong first and then corrects himself.
+
+--- Language ---
+Singapore primary level, British spelling, short sentences, no sound words spoken by characters (sound effects stay in the picture and mix). Metric units. No scary or gross-out framing: honest but calm about harm.
+
+
+=== EXTRA RULES ADDED 23 DEC 2026 (follow these too; they override anything above that disagrees) ===
+Drawing rules (write every on-screen note and the "Look and sound" section so the artist cannot get these wrong):
+- NO STRETCHED ARMS, ever. Arms keep each character's normal length and shape, joined at the shoulder, bending only at the elbow and wrist. Never a long tube or noodle arm to reach, hold, point or clasp. If a character must reach something, move the character, bring the object close, or change the camera. This applies to Heart, Pip, Momo, Basil, robots and every human.
+- FACE THE WAY YOU WALK. A moving character faces the direction they travel: side-on or from behind for a walk across the screen. Face the camera only when walking toward it or standing still.
+- No extra limbs, no limbs through bodies or props, no floating hands.
+Channel lessons (from the teacher's YouTube strategy review):
+- The episode asks its OWN question and ENDS DIFFERENTLY from the previous episode (not the same "Heart explains, buddies cheer" close).
+- Include ONE real-feeling pupil misconception or PSLE-style trap answer (for example a wrong answer a pupil would give) that the buddies work through Socratically. This is the human angle an AI or search answer cannot give.
+- Keep the topic tied to a child's own life in Singapore (home, school, HDB, hawker centre, weather, body).
+- At the end of SCRIPT_v2_socratic.md add a short section "COMMUNITY POSTS" with 3 standalone post ideas built from this episode's facts: one quiz (question + 3 options + answer), one 3-slide carousel, one single-slide hook. Never just "go watch the video".
+- At the end of SCRIPT_v2_socratic.md also add "THUMBNAIL": one object, one face, at most 3 words, readable on a phone; and "DESCRIPTION TOP": 2-3 lines of episode-specific facts and the twist.
+
+=== OUTPUT FORMAT ===
+Reply with exactly ONE fenced ```markdown block and nothing else. It holds the full SCRIPT_v2_socratic.md for sau/ep27erp, in the SAME structure as the example below:
+ 1. Title line: # Explored EP28 ERP: v2 (Socratic micro-journey) "<the episode's question>"
+ 2. Intro notes, including the length plan (episode about 7-8 minutes, journey about 3:20) and a short "What changed from v1" list (5-10 bullets) for the builder.
+ 3. "## How each concept is reached" table: the concept, which buddy reaches it, the 2-3 way exchange that gets there, and what is on screen.
+ 4. "## Cold open and last time's question", "## The journey (...)", "## After the journey: ...", "## Textbook links, Try this, Think about it, the close", "## The Shorts", "## Look and sound", "## Sources". Give line ids, time, scene, speaker, the exact words, and what is seen and heard, as in the example. Every zoom step names its scale bar.
+ 5. At the end: "## TITLE", "## DESCRIPTION TOP", "## THUMBNAIL", "## COMMUNITY POSTS".
+You cannot browse. Use only the sources in the v1 script (copy its sources section, which was checked in December 2026), never invent numbers, quotes or sources, and mark any fact you are less than sure of with "(CHECK)".
+
+=== EXAMPLE OF THE FORMAT (a finished Explored v2 script, EP27 Dengue; copy its structure, not its content) ===
+# Explored EP27 Dengue: v2 (Socratic micro-journey) "How does a mosquito find you? Be a mosquito!"
+
+The folder is `ep26` (the v1 draft called it EP26); the episode goes out as **EP27**, public on **24 December 2026, 10:00Z**, the
+Shorts at 12:00Z and 14:00Z (upload_ep26.json, all on hold). v1 is `SCRIPT.md` (11 Dec); its checked sources are reused below.
+
+Teacher, 17 Dec 2026: "ALL scientific concepts are to be self-realised instead of told directly by hearts. It must have 2-3 ways of
+conversations between the buddies or heart herself. Include the socratic way of learning by the buddies." And: "Wow me with good
+visuals, sound effects."
+
+Heart only **asks, points and names** (in the Shorts too). The buddies **notice, guess, get it wrong, test the guess against something
+they see, and say the idea themselves**. Every idea on screen pops on a buddy's own word. `make_segments.py` fails the build if a Heart
+line in a Short tells a fact.
+
+What changed from v1: Basil's "only at night" is tested in the cold open (the clock reads 3:30 in the afternoon, a mosquito flies past,
+Pip reads the poster); last time's question is worked out by the buddies (Momo's idea: it follows our breath), then tested on the
+journey instead of being told; the journey is a first-person life cycle (you are one egg) with the buddies in bubbles; the population
+idea (Project Wolbachia) is worked out by Momo watching the eggs fail to hatch; India and the USA each get a card read by a buddy; the
+Try this is a water hunt. The Think about it sets up the ERP episode.
+
+Length: **6:56.2** (416.2 s; 7:19.6 before the checker's fixes); the journey 2:14.0 (87.0 s to 221.0 s). v1 was planned at about 5:24: the brief
+allowed 1-2 minutes more for the worked-out exchanges.
+
+18 Dec, later (an independent checker's NOT READY list, all fixed): the five lines where Heart still told a fact are questions now, and a buddy
+finds each answer (hook/hookP, j1/j1p, j7/j7m, j8/j8a/j8r, sg2/basil2); the pupa hangs just under the surface by its trumpets and the
+adult stands on the water before it flies; the "About 100 eggs" label is gone (not in the sources, and it covered the eggs); India is
+shorter, and the USA keeps only the Florida Keys release (the CDC card and Pip's "three countries" repeated the weekly rule); Basil's
+"Like me!" (j8b) is cut; the plate is tipped twice, not four times; captions say "more than 9 m" (never "(30 ft)", which is not said).
+
+## How each concept is reached
+
+| Concept | Who asks | How the buddies reach it |
+|---|---|---|
+| Mosquitoes grow up in a little water | Heart: "See that little bit of water in the flowerpot plate? What's growing in there?" | Pip sees baby mosquitoes wriggling in it, and one flying out. |
+| Aedes bites mostly in the daytime | Heart: "Are you sure, Basil? What time does that clock say? And what just flew past your nose?" | Basil guesses "only at night"; he reads the clock himself (3:30 in the afternoon) and sees the mosquito; Pip reads the poster: Aedes can spread dengue and bites mostly in the daytime. |
+| A mosquito senses your breath (last time's question) | Heart: "Breathe out onto your hand. What do you feel? And what's in that breath?" | Basil guesses "it sees me"; Pip tests it: in the dark nobody sees much, so it must sense something else; Momo feels her breath, warm and damp, remembers we breathe out carbon dioxide and makes a guess: it follows our breath (Momo's idea card, tested on the journey). |
+| Eggs are laid on the wall, above the water | Heart: "Pip, where are we? And what are those little black things beside you?" | Pip: the wet wall of a flowerpot plate, and a row of eggs stuck like glue, just above the water. |
+| Eggs hatch when water covers them | Heart: "Why aren't they hatching? What are they waiting for?" | Basil guesses water; the plate floods (the splash) and the eggs hatch: "I was right!" |
+| A larva breathes air at the surface | Heart names "larva, or wriggler" and asks why it keeps swimming up | Momo spots the tube on its tail poking through the surface: it breathes air. |
+| Larva about four days; the pupa does not eat | Heart: "Read the calendar"; names "pupa"; "Is it eating?" | Pip counts about four days and sees the new shape; Momo watches: it does not eat, it floats near the surface and changes. |
+| Four stages; egg to adult in about a week | Heart: "What's it doing now, Momo?" | Momo sees the adult standing on the water, then flying; Basil counts egg, larva, pupa, adult; Pip adds two more days: about a week. |
+| Only the female bites; she needs blood for her eggs | Heart: "Basil, what's that one doing on the flower?", then "Pip, read NEA's card. What does she need?" | Basil sees it sipping, and asks why ours flies straight past; Pip reads that males drink only plant juices, the female needs blood to make eggs. |
+| She follows carbon dioxide, from more than 9 m | Heart: "Momo, it's your idea. Where is she flying now?" | Momo sees the blue curls and says it is the carbon dioxide someone breathed out: "My idea was right!"; Pip reads the card (more than nine metres). |
+| Then smell, then warmth | Heart: "Closer now. What else is she sensing?" | Basil: she smells the skin and feels the warmth; Momo puts the chain together: breath, then smell, then warmth. |
+| Stagnant water, as little as a 20-cent coin | Heart: "What did every egg need, before it could hatch?", "How much water?" | Basil: water; Pip reads NEA's card (clean, stagnant water, as little as a 20-cent coin); Momo: stop the water, no new mosquitoes. |
+| The Mozzie Wipeout (B-L-O-C-K) | Heart names it and asks them to read | Basil, Momo and Pip each read the letters as jobs; Pip: at least once a week. |
+| Wolbachia males cut the population | Heart: "Look at that box: what's coming out?", "Are these males, or females?", "What happens to the eggs? Watch!" | Basil fears more bites; Pip reads the box (males carrying Wolbachia, males don't bite); Momo watches the eggs fail to hatch: fewer and fewer grow up; Basil reads the results (more than half of homes, dengue risk down by more than 70 %). |
+| India: coolers and tanks, every week | Heart: "Momo, read the card: where do mosquitoes breed there?" | Momo reads India's dengue experts: once a week, empty, scrub and dry the coolers, and cover the tanks. |
+| USA: Wolbachia in the Florida Keys | Heart: "Pip, read the news from the Florida Keys!" | Pip reads the June 2025 release of male Wolbachia mosquitoes at Marathon. |
+| Life cycle (P3) and population (P6) | Heart asks (textbook links) | Basil names the four stages and "round again"; Momo: fewer eggs hatching, a smaller population. |
+| Water hunt (Try this) | Heart: "How many hiding places for water can you find?" | Basil guesses none; Pip finds three; Momo: tip out and scrub the sides, where eggs stick, every week, high places to grown-ups. |
+
+## Cold open and last time's question
+
+| ID | Who | Exact words | What we see and hear |
+|---|---|---|---|
+| c0 | - | (no words, 4.0 s) | 📍 AN HDB CORRIDOR, SINGAPORE: the pupil waters a flowerpot; water runs down into its plate (drops fall with gravity). SOUND: room tone, drips, a faint whine. |
+| hook | HEART | See that little bit of water in the flowerpot plate? What's growing in there? | The camera moves in; the plate cut open: wrigglers hanging head-down from the surface, and a pupa just under it; a big "?". SOUND: drip, pings. |
+| hookP | PIP | Baby mosquitoes, wriggling in the water! And look, one just flew out! | The "?" goes; on "look" an adult stands on the water by the pupa, on "flew" it flies up. SOUND: a squeeze, wings, a buzz. |
+| basil1 | BASIL | Easy! Mosquitoes only come out at night. In the daytime, I'm safe! | Basil's close-up: a night card (moon) and a day card ("safe?"). |
+| heartC | HEART | Are you sure, Basil? What time does that clock say? And what just flew past your nose? | The corridor in afternoon sunlight; the wall clock; a mosquito flies past Basil's nose (facing the way it flies). SOUND: tick, buzz, whoosh. |
+| basilC | BASIL | Half past three in the afternoon. And that's a mosquito! In the daytime?! | "3:30 in the afternoon" chip; the clock glows. |
+| heartD | HEART | Pip, read the poster on the wall! | The poster: AEDES MOSQUITO (sources: NEA Singapore, US CDC). |
+| pipC | PIP | The Aedes mosquito can spread a disease called dengue. And it bites mostly in the daytime! | Each line of the poster lights on his word. |
+| basilE | BASIL | Uh-oh. So how does it find me? | |
+| last | HEART | That was last time's question too! Even in the dark, a tiny mosquito knows where you are. How does a mosquito find you? | LAST TIME'S QUESTION; night, crickets; a small mosquito, a "?". |
+| basilL | BASIL | It sees me! It has big eyes! | His guess as a note. |
+| pipL | PIP | In the dark? Nobody can see much in the dark. It must sense something else! | The lamp clicks off; the guess is stamped "?". |
+| heartL | HEART | Here's a clue. Breathe out onto your hand. What do you feel? And what's in that breath? | The boy raises a whole hand (palm, thumb, fingers); the blue breath curls land on it. |
+| momoL | MOMO | It's warm and damp! And we breathe out carbon dioxide. Maybe the mosquito follows our breath! | Momo's idea card: "the mosquito follows our breath?" (tested on the journey). SOUND: breath, a sparkle chime. |
+| welcome | HEART | Welcome to TheOneApp, Explored! Today, we'll shrink as small as a mosquito egg, test Momo's idea, and see Singapore, India and the USA fight back! | The title card. |
+| ready | HEART | Are you ready? Three! Two! One! Go! | The countdown (the sounds are effects; Heart never says them). |
+
+## The journey (you are one Aedes egg on the wall of the flowerpot plate; the buddies ride along in bubbles)
+
+| ID | Who | Exact words | What we see and hear |
+|---|---|---|---|
+| j0 | - | (no words, 3.0 s) | The dive: we shrink down to the plate's wall. SOUND: a swell, a warp, a drip. |
+| j1 | HEART | You're one tiny mosquito egg! Pip, where are we? And what are those little black things beside you? | First person: a giant wet wall, the water below. |
+| j1p | PIP | We're on the wet wall of a flowerpot plate! And look, more eggs, a whole row, stuck to the wall like glue, just above the water! | An inset shows the flowerpot plate; the row of eggs; "the water". |
+| j1q | HEART | So why aren't they hatching? What are they waiting for? | A "?"; the days card. |
+| j1b | BASIL | Water! Maybe they're waiting for the water to reach them! | Basil's idea card. |
+| j2 | - | (no words, 2.4 s) | Water pours down into the plate from above (falling with gravity) and rises over the eggs; bubbles. SOUND: splash, rush, gulp, underwater. |
+| j2b | BASIL | The water covered the eggs, and look, they hatch! I was right! | The eggs split; tick on Basil's card. |
+| j3 | HEART | Look at it wriggle! This is called a larva, or a wriggler. Momo, why does it keep swimming up to the surface? | LARVA (key word); the larva wriggles, then hangs head-down from the surface. |
+| j3m | MOMO | Look at its tail! A little tube pokes up through the surface. It's breathing air! | A close-up of the tube at the surface; bubbles. |
+| j4 | HEART | Pip, read the calendar. How many days has it been a larva? | A calendar. |
+| j4p | PIP | About four days! And look, it's changed shape! | The pages turn to about 4 days; the larva becomes a pupa. |
+| j5 | HEART | This new shape is called a pupa. Momo, is it eating? | PUPA (key word). |
+| j5m | MOMO | No! It doesn't eat. It just seems to float near the surface, and change. | "doesn't eat" card; the pupa floats and bobs. |
+| j6 | - | (no words, 2.6 s) | Slow motion: the pupa hangs just under the surface by its two breathing trumpets, its comma-shaped body curled down in the water; the case splits and the adult climbs out onto the surface. SOUND: crack, squeeze, wings. |
+| j7 | HEART | What's it doing now, Momo? | The adult stands on the water, its old case below it. |
+| j7m | MOMO | It's standing on the water! And now, it flies! | On "flies" it lifts off; we fly up out of the plate. |
+| j7b | BASIL | Egg, larva, pupa, adult! Four stages! | The four stages pop on his words. |
+| j7p | PIP | Two more days: about a week! | The calendar: about a week. |
+| j8 | HEART | Basil, what's that one doing on the flower? | A male at a flower; ours flies past (each faces the way it flies). |
+| j8a | BASIL | Sipping from it! But ours flies straight past. Why? | |
+| j8r | HEART | Pip, read NEA's card. What does she need? | NEA's card. |
+| j8p | PIP | Males drink only plant juices. But the female bites! She needs blood, to make her eggs. | NEA's card. SOUND: a slurp. |
+| j9 | - | (no words, 2.0 s) | Out into the corridor. SOUND: buzz, breeze. |
+| j10 | HEART | Momo, it's your idea. Where is she flying now? | Blue curls drift from a person nearby. |
+| j10m | MOMO | Along those blue curls! It's carbon dioxide, breathed out by someone nearby. She's going to follow it! My idea was right! | CARBON DIOXIDE (key word); Momo's idea card gets its tick. SOUND: an exhale, a chime. |
+| j10p | PIP | The card says a mosquito can sense it from more than nine metres away! | The far card (more than 9 m; NIH MedlinePlus). |
+| j11 | - | (no words, 1.6 s) | Closer: an arm fills the screen. SOUND: rumble, riser. |
+| j12 | HEART | Closer now. What else is she sensing? | "You: a female mosquito"; the arm. |
+| j12b | BASIL | She can smell the skin! And it's warm. She can feel the warmth! | The card: smell, then warmth; warm waves from the skin. SOUND: a sniff, a heartbeat, a warm swell. |
+| j12m | MOMO | First our breath, then our smell, then our warmth. That's how she finds us! | The chain card: breath → smell → warmth. |
+| j13 | - | (no words, 1.6 s) | The pop back to full size in the corridor. |
+
+## After the journey: stop the water, Singapore, India, the USA
+
+| ID | Who | Exact words | What we see and hear |
+|---|---|---|---|
+| pip1 | PIP | Phew, no bite! And it all started in one little flowerpot plate! | The corridor; the plate. |
+| turnQ | HEART | So, buddies: what did every egg need, before it could hatch? | |
+| basilT | BASIL | Water! No water, no hatching! | |
+| turnR | HEART | How much water? Pip, read NEA's card! | |
+| pipT | PIP | Aedes mosquitoes breed in clean, stagnant water, even as little as a twenty-cent coin! | A 20-cent coin with a drop of water; STAGNANT WATER (key word). |
+| momo1 | MOMO | Then let's stop the water! No water, no new mosquitoes! | |
+| sg1 | HEART | In Singapore, NEA, the National Environment Agency, calls this the Mozzie Wipeout. Basil, read the first two letters! | MOZZIE WIPEOUT: B-L-O-C-K. Every walker faces the way they walk. |
+| wB, wO, wK | BASIL, MOMO, PIP | B: break up hardened soil in plant pots. L: lift and empty flowerpot plates. / O: overturn pails. C: change the water in vases. / K: keep roof gutters clear. And do it all at least once a week! | Each job acted out (the gutter by a grown-up on a ladder); water pours out with gravity. |
+| sg2 | HEART | And Singapore has a second trick. Look at that box: what's coming out? | An HDB estate; the box opens and a swarm comes out. SOUND: a swarm. |
+| basil2 | BASIL | More mosquitoes?! They'll bite everyone! | |
+| sgQ | HEART | Pip, read the box. Are these males, or females? | The release box. |
+| sg3 | PIP | Males! Project Wolbachia males, carrying a natural bacterium called Wolbachia. And males don't bite! | The box: males; "males don't bite" (WOLBACHIA is Short 2's key word). |
+| sgM | HEART | When these males meet wild females, what happens to the eggs? Momo, watch! | A male meets a wild female; her eggs. |
+| momoW | MOMO | The eggs don't hatch! So fewer and fewer mosquitoes grow up! | The eggs stay shut (crossed); fewer and fewer mosquitoes. |
+| sgR | HEART | Did it work? Basil, read the results! | |
+| basilW | BASIL | By October twenty twenty-six, it covered more than half of Singapore's homes. In release areas, the risk of dengue fell by more than seventy per cent! | Results card (NEA): more than half of homes; more than 70 %. |
+| in0, in1 | HEART, MOMO | And in India? Momo, read the card: where do mosquitoes breed there? / In water coolers and tanks! India's dengue experts say: once a week, empty, scrub and dry the coolers, and cover the tanks. | India's map with its official borders; a desert cooler and a water tank; the NCVBDC card. |
+| us1, pipU | HEART, PIP | And in the USA? Pip, read the news from the Florida Keys! / In June twenty twenty-five, the Florida Keys released male Wolbachia mosquitoes too! | The US map; the Florida Keys; the release box at the Marathon pin. |
+
+## Textbook links, Try this, Think about it, the close
+
+| ID | Who | Exact words | What we see and hear |
+|---|---|---|---|
+| tb | HEART | Textbook links! In Primary Three, you learn about life cycles. Basil, what were the mosquito's stages? | The P3 book; LIFE CYCLE (key word). |
+| tbB | BASIL | An egg, a larva, a pupa, and an adult. And round again! | The cycle (no first or last stage, never numbered). |
+| tbS | HEART | In Primary Six, you learn about populations. Momo, what happens to a population when fewer eggs hatch? | The P6 book; POPULATION (key word). |
+| tbM | MOMO | It gets smaller! Fewer eggs hatching, fewer mosquitoes! | The population shrinks. |
+| try | HEART | Try this, with a grown-up: a water hunt at home! How many hiding places for water can you find? | The corridor; a magnifier; a grown-up with the pupil. |
+| tryB | BASIL | None! Our home is dry! | |
+| tryP | PIP | Not so fast! I found three: flowerpot plates, pails and vases! | "Pip found three" card, ticks on his words. |
+| tryM | MOMO | So tip out the water, and scrub the sides, where eggs stick. Leave anything up high to grown-ups. Every week! | WATER HUNT checklist, ticked as each is done: the plate lifted and tipped over the drain (its pool runs to the low rim and out in a falling stream), the pail turned over onto its rim (its water falls out), then the brush scrubs the empty plate. SOUND: a splash as each stream lands, a soft thud as the pail lands, a scrub. |
+| think | HEART | Think about it! A car drives under an ERP gantry without stopping. How does an ERP gantry know a car has paid? Answer next time! | A car (facing the way it drives) passes under an ERP gantry; "?". SOUND: a pass-by, light traffic. |
+| close | HEART | So, buddies: how does a mosquito find you? | The summary card. |
+| closeB | BASIL | She follows the carbon dioxide we breathe out! | Row 1. |
+| closeM | MOMO | Then she smells our skin, and feels our warmth! | Row 2. |
+| closeP | PIP | And she grows up in a little water. So from today, every week, stop the water! | Row 3 (on "grows"). |
+| nyk | HEART | Now you know! | |
+| sub | HEART | Grown-ups, if you liked this, click like and subscribe for more science from your world! | The end card; a warm pad. |
+
+## The Shorts (Socratic too: Heart asks, points and names; the buddies say the ideas)
+
+**Short 1, "How does a mosquito find you?"** (54.6 s; povEmerge, povNeed, povHunt, povClose, framed for 9:16)
+
+| ID | Who | Exact words |
+|---|---|---|
+| q1 | HEART | How does a mosquito find you? Let's follow one! |
+| j6 | - | (the pupa hangs under the surface; the adult climbs out and stands on the water) |
+| j8s | HEART | Why does ours fly straight past the flower? Pip, read the card: what does she need? |
+| j8p | PIP | Males drink only plant juices. But the female bites! She needs blood, to make her eggs. |
+| j10s | HEART | Where is she flying now? |
+| j10ms | MOMO | Along those blue curls! It's carbon dioxide, breathed out by someone nearby. She's going to follow it! |
+| j10p | PIP | The card says a mosquito can sense it from more than nine metres away! |
+| j12 | HEART | Closer now. What else is she sensing? |
+| j12b | BASIL | She can smell the skin! And it's warm. She can feel the warmth! |
+| j12ms | MOMO | First our breath, then our smell, then our warmth! |
+| watch / nyk / sub | HEART | Watch the full episode on TheOneApp, Explored. / Now you know! / Grown-ups, click like and subscribe! |
+
+**Short 2, "Why let out MORE mosquitoes?"** (49.4 s; the wolbachia scene, framed for 9:16)
+
+| ID | Who | Exact words |
+|---|---|---|
+| q2 | HEART | Why would Singapore let out more mosquitoes? |
+| basil2 | BASIL | More mosquitoes?! They'll bite everyone! |
+| sgQ | HEART | Pip, read the box. Are these males, or females? |
+| sg3 | PIP | Males! Project Wolbachia males, carrying a natural bacterium called Wolbachia. And males don't bite! |
+| sgM | HEART | When these males meet wild females, what happens to the eggs? Momo, watch! |
+| momoW | MOMO | The eggs don't hatch! So fewer and fewer mosquitoes grow up! |
+| sgR | HEART | Did it work? Basil, read the results! |
+| basilW | BASIL | By October twenty twenty-six, it covered more than half of Singapore's homes. In release areas, the risk of dengue fell by more than seventy per cent! |
+| watch / nyk / sub | HEART | Watch the full episode on TheOneApp, Explored. / Now you know! / Grown-ups, click like and subscribe! |
+
+In both Shorts, key words, cards and captions stay out of YouTube's buttons (top 220, bottom 420, right 160 px). The question is
+set left (x 60, 62 px type): its first line starts below y 220 and every line ends left of x 860, clear of the search and menu buttons.
+(18 Dec, later: the buddies on the "Watch the full episode" and "Now you know!" cards moved in too: their feet stay above
+the bottom 420 px and Basil ends left of the right 160 px.)
+
+## Look and sound
+
+- **Scale:** the journey is first person at egg size: the plate's wall is a cliff, the water a lake, drops fall like boulders (with
+  gravity), the buddies ride along in bubbles and move in the Explained style (buddy_motion.js), never a still pose with only the mouth moving.
+- **True to the science:** eggs on the wall just above the waterline; larvae hang head-down from the surface by the breathing tube on
+  the tail; the pupa is comma-shaped, hangs just under the surface by its two breathing trumpets and does not eat; the adult climbs out
+  onto the surface and stands on the water before it flies; the female (not the male)
+  hunts; carbon dioxide shown as blue curls, then smell, then warmth; the life cycle has no first or last stage and is never numbered.
+- **Motion:** important objects grow, slide or unfold in (never pop in); mosquitoes, walkers and the car face the way they move; people
+  have natural skin tones, with arms and hands joined; India's map uses India's official borders.
+- **Sound (amb26.py; no music under the cards):** the corridor's room tone and birds, the clock's tick, the mosquito's whine; last
+  time's night with crickets; on the journey water lapping and echoing drips, the splash and bubbles, a murky hum under the water, a
+  slowed swoop and soft boom as the adult climbs out, breeze and birds outside, slow giant breaths under the blue curls, a heartbeat and
+  warm shimmer at the arm; a sparkle chime on each buddy's "aha"; a swarm for the Wolbachia release; light traffic under the ERP question;
+  a warm pad under the end card. The layer ducks 6 dB under the voices.
+- **Checked on the contact sheets (18 Dec):** a key word pops where it covers no face or card (LARVA and PUPA at the right of the
+  journey's frame, clear of the bubbles; POPULATION left of its number card); Momo's idea card sits right of the boy's head; Pip's
+  card goes before the WATER HUNT list comes; the small buddies leave the close before the big three come; in Short 2 "males don't
+  bite" sits in the sky (not behind the buddies), the 70% arrow ends above their heads, and every card stays inside the safe area.
+- **Checked again (18 Dec, every item on the checker's list):** "So remember!" shows row 3 as Pip says it; every larva and pupa in
+  all three files hangs from the surface; the walkers face the way they walk; the trowel arm and the plate-lifting arms run off the
+  frame edge; the poster hangs on the wall above the plant; the bed has a leg at its foot; the thought card clears the boy's head, and
+  its eggs sit on the plate's walls; no label touches the watering can or the gutter man; the Wolbachia inset sits left of the MALES
+  box; India's top clears the series chip; the US release box sits at the Marathon pin; the vase is emptied before its tick; the ERP
+  gantry has its ERP signs and rate display, the buddies stand on the pavement, and the Key Words panel clears the gantry.
+
+## Sources (as SCRIPT.md section 3, opened 11 Dec 2026; rechecked 18 Dec where marked)
+
+- Breeds in clean stagnant water as small as a 20-cent coin; egg hatches in less than a day, larva to pupa in about four days, adult
+  two days later, a new generation within about a week; only the female bites (blood protein for her eggs); Mozzie Wipeout B-L-O-C-K,
+  at least once a week: NEA, Prevent Aedes mosquito breeding, https://www.nea.gov.sg/dengue-zika/prevent-aedes-mosquito-breeding ;
+  gov.sg, Stop Dengue Now, https://www.gov.sg/explainers/stop-dengue-now/
+- "The Aedes mosquito is primarily a daytime biter": NEA, https://www.nea.gov.sg/ways-to-get-involved/protect-yourself-from-mosquito-bites ;
+  "The mosquitoes that spread dengue are active during the day": WHO, https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue
+- Project Wolbachia: male Wolbachia-Aedes released; eggs from wild females do not hatch; males feed only on plant juices; "more than
+  840,000 households, or 53 per cent" (October 2026); "a reduction of more than 70 per cent in dengue risk in release areas" (NEJM 2026);
+  egg to adult 7 to 10 days in Singapore: NEA, https://www.nea.gov.sg/research/project-wolbachia-aedes-mosquito-suppression-strategy/
+- Carbon dioxide sensed "from more than 30 feet away" (more than 9 m); "After detecting exhaled carbon dioxide, a mosquito follows the
+  odor and begins to sense body heat": NIH MedlinePlus Magazine, 26 Sep 2022,
+  https://magazine.medlineplus.gov/article/how-mosquitoes-tell-the-difference-between-animal-and-human-hosts-and-why-it-matters
+- Eggs on the inner walls above the waterline, stuck "like glue"; they hatch when water covers them; larvae and pupae live in water;
+  "A pupa lives in water and does not eat" (rechecked 18 Dec): US CDC, Life Cycle of Aedes Mosquitoes,
+  https://www.cdc.gov/mosquitoes/about/life-cycle-of-aedes-mosquitoes.html
+- Larvae "breathe by extending a siphon tube through the surface" (rechecked 18 Dec): US CDC Public Health Image Library, ID 30234,
+  https://wwwn.cdc.gov/phil/Details.aspx?pid=30234 ; "most species surface to breathe air": US EPA,
+  https://www.epa.gov/mosquitocontrol/mosquito-life-cycle
+- (no longer read in the episode since the checker's fixes) "Once a week, empty and scrub, turn over, cover, or throw out any items that hold water": US CDC, Mosquito Control at Home,
+  https://www.cdc.gov/mosquitoes/mosquito-control/mosquito-control-at-home.html ; dengue spread by Aedes bites: CDC, About Dengue,
+  https://www.cdc.gov/dengue/about/index.html
+- India: empty, scrub and dry water coolers at least once a week; cover water containers and tanks: NCVBDC (Ministry of Health and
+  Family Welfare), https://ncvbdc.mohfw.gov.in/WriteReadData/l892s/dengue_1_Director_Desk_DGHS_meeting_OCT06.pdf and
+  https://ncvbdc.mohfw.gov.in/Doc/Guidelines/Guidelines-Prevention-Control-of-Dengue-in-School-2019.pdf ; (not in the episode since 18 Dec: its card only flashed) National Dengue Day 2026
+  ("Check, Clean and Cover"): All India Radio,
+  https://newsonair.gov.in/national-dengue-day-2026-community-participation-for-dengue-control-check-clean-and-cover/
+- USA: male Wolbachia Aedes aegypti released from June 2025; they do not bite: Florida Keys Mosquito Control District,
+  https://keysmosquito.org/fkmcd-wolbachia-male-mosquito-project-summer-2025
+- Textbook links: MOE Primary Science (P3 life cycles, vault `Plans/videos/P3-definitions.md` 5.10, 5.10a, 5.16; P5 we give out carbon
+  dioxide, `P5/definitions.md` 4.4-4.5; P6 population, `P6/definitions.md` 4.3); NGSS 3-LS1-1; NCERT Class 5 EVS, Ch 8 "A Treat for
+  Mosquitoes".
+- The ERP question (answered in the next episode): LTA OneMotoring, Electronic Road Pricing,
+  https://onemotoring.lta.gov.sg/content/onemotoring/home/driving/ERP/ERP.html ("The IU in each vehicle communicates with the ERP gantry
+  to deduct the ERP charge").
+
+=== THE CURRENT v1 SCRIPT OF THIS EPISODE (sau/ep27erp/SCRIPT.md, written 11 Dec 2026 when it was numbered EP27; keep its science and sources) ===
+# TheOneApp, Explored · EP27 · "How Does ERP Work? Cars That Pay Without Stopping!"
+
+**DRAFT 1, 11 Dec 2026. BUILD-READY: the teacher chose this topic and its date (Mon 21 Dec 2026), so it is built straight after this
+script, with no review round. SCRIPT BREAKDOWN ONLY: nothing voiced, built, rendered or uploaded.**
+Every open point is settled in this draft with the safest, best-sourced choice; a fact that could not be confirmed from an official or
+reputable source was dropped, not marked "to confirm". Section 8 lists every choice the teacher may want to know about.
+
+The teacher (11 Dec 2026): "how does ERP in Singapore works, and some other devices that uses the same technology in USA, india and canada".
+Numbering (journal, 11 Dec): EP27 ERP airs Mon 21 Dec, after EP26 (dengue mosquitoes, 20 Dec), which ends on the ERP question; EP28 is
+Christmas (22 Dec, re-cut in `sau/ep28xmas`), which answers this episode's Think-about-it; EP29 is New Year fireworks (27 Dec).
+Folder: `sau/ep27erp/` (`sau/ep27/` holds the earlier Christmas build and is not touched). EP12, EP14 and EP18 are unused numbers.
+Copy of this draft: `production/workspace/sau/ep27erp/SCRIPT.md` (Genie) and `Plans/videos/Explored-EP27-erp-road-pricing.md` (vault), kept identical.
+
+Narrator Heart (normal voice; HEART soft for the journey). Buddies:
+- **Pip** (he, grey chinchilla) is the careful one and the safety voice: "cross only at crossings, never play near roads, and never take
+  apart a gadget or its battery!"
+- **Momo** (she, orange kitten) is the curious one: "Will the gantries always be there?", "So it's like tapping my card at the MRT gate?"
+- **Basil** (he, teal bearded dragon) is the bold one, with the episode's one wrong idea: "Easy! A camera takes a photo of every car!",
+  answered in the very next line.
+
+Plain paintings, no items, no discs. Own drawings only, no footage, no photos of real gantries, tags or logos (rule 6). Made for Kids.
+
+**The one question:** *How does a car pay at an ERP gantry without stopping?*
+In one sentence afterwards: "The gantry sends invisible radio waves, a small unit in the car answers with its own number, and the charge is
+paid from a card or an account, all without stopping; India's FASTag, the USA's E-ZPass and Canada's 407 ETR use the same idea, and from
+2027 Singapore's new units use satellites."
+
+**Why this spine (one beep, one radio message, then the world):** the episode opens on the sound every Singapore child knows from the back
+seat: BEEP! as the family car glides under an ERP gantry. Basil's wrong idea ("a camera photographs every car") is fixed at once, and the
+"Last time" answer gives the short version. Then the viewer IS one tiny radio message: it leaves the gantry's antenna, crosses to the car
+at the speed of light, is caught by the unit's antenna, wakes a closed circuit powered by the car's battery, and comes back as the unit's
+answer, its number; the charge is paid, BEEP!, and the car never slows down. Back in the back seat: the cameras (the back-up), why ERP
+charges at all (to manage traffic, neutrally), and **the turn: in ten days Singapore switches to ERP 2**, where the unit uses radio
+signals from satellites and the big gantries are no longer needed (LTA, 7 Dec 2026). Then the world uses the same trick (India, the USA,
+New York City, Canada), and the cousins every child has met: the MRT card tap and a pet's microchip, which has no battery at all.
+
+| Country | The real moment | Said and shown (sourced) |
+|---|---|---|
+| **Singapore** | ERP since 1998 (MOT); a gantry and a small unit in the car talk by short-range radio; the charge comes off a card or an account; cameras photograph the number plate of cars that don't pay (LTA). From 1 Jan 2027, ERP 2: the On-Board Unit uses satellites (GNSS); 99% of eligible vehicles fitted as of 1 Dec 2026; ERP 1 decommissioned the same day (LTA 7 Dec 2026; MOT) | A generic gantry over an expressway; a family car; the unit near the windscreen; real Singapore map (geo_map.js) with a few pins on the city; blue oval road markings for ERP 2 charging spots |
+| **India** | FASTag: an RFID sticker on the windscreen; RFID readers at the toll lanes; the toll comes off the linked account; "near non-stop motion" (IHMCL / NHAI FAQ; NPCI clears the payment) | Real India map (Natural Earth); a drawn National Highway toll plaza (generic, no logo); the barrier lifts as the car rolls through |
+| **USA** | E-ZPass: a transponder inside the windshield, read by an antenna at the toll, toll debited from a prepaid account (E-ZPass Delaware); toll agencies across 20 states, over 64 million devices (E-ZPass Group). New York City: since 5 Jan 2025, a toll to enter Manhattan at and below 60th Street; E-ZPass the most convenient way to pay (MTA, NYC311) | Real US map (Natural Earth), pin on New York City (40.7°N, 74.0°W); a toll lane with an overhead antenna; then a Manhattan street grid with a "60 ST" line |
+| **Canada** | Highway 407 ETR, 108 km across the Greater Toronto Area, no toll booths; sensors read a transponder; with no transponder, a photo of the licence plate (407 ETR) | Real map of southern Ontario (Natural Earth, Lake Ontario's shore), the two named ends "Burlington (QEW)" and "Brock Road" |
+
+Left out on purpose: how many ERP gantries there are or when the last will come down (sources disagree; see 8.4), every dollar figure
+(rates, the $70 penalty, OBU prices, fines), distance-based charging, any verdict on whether ERP or congestion pricing is good or fair
+(rule 4), New York's court cases (rule 4), library books with RFID tags (NLB's pages would not open from the cloud, 8.9), and the
+foil-and-phone "Try this" (8.10).
+
+**Textbook links said aloud (rule 2), checked against the vault's content maps (Singapore syllabus 2023):**
+- **Primary Five, Electrical Systems** (Ch 5, AB pp. 137-152; `Plans/videos/P5/definitions.md` 5.1, 5.4; SYL p. 58): "an electric circuit
+  consisting of an energy source (battery) and other circuit components forms an electrical system"; "a closed circuit allows current to
+  flow". Spoken: "In Primary Five, you learn that current flows in a closed circuit, with a battery as the energy source." House rule
+  (30 Nov 2026): the energy source is a **battery**, never "cell".
+- **Primary Six, Energy Conversion** (Ch 2, pp. 18-45; content map items 4-6): "Energy can be converted from one form to another";
+  chemical potential energy (batteries), electrical energy (in a closed circuit), sound energy. Spoken: "Chemical potential energy in the
+  car's battery becomes electrical energy, and the beep is sound energy." (The book's own example: battery and bulb, chemical potential →
+  electrical → light and heat; radio, electrical → sound.)
+- **Extra ideas, beyond P3-P6, said as such:** radio waves ("Here's an extra idea: radio waves are invisible, and travel as fast as
+  light!"), antenna, satellites. **Bonus word on screen only:** RFID (radio frequency identification). No level is claimed for any of them.
+- **For US and Indian viewers (description only, not spoken; checked 11 Dec 2026):**
+  - **NGSS:** 4-PS3-2 (energy is transferred by sound, light, heat and electric currents), 4-PS3-4 (devices that use stored energy to
+    produce light or sound: the battery and the beep), 4-PS4-3 (solutions that use patterns to transfer information: a coded number sent
+    and answered; the Try this). **Not** 4-PS4-1: its assessment boundary excludes electromagnetic waves (8.12).
+  - **India (NCERT "Curiosity", the new books):** Class 7 Ch 3 "Electricity: Circuits and their Components" (circuits, cells and
+    batteries, switches).
+
+**Gentle (rule 3):** no crash, no siren, no police, no one in trouble. The cameras are "the back-up": the picture is a calm flash on a
+number plate and a letter in a letterbox, no fine shown. Every child drawn in a car wears a seatbelt; no child stands near a road or a
+gantry: the buddies watch from the back seat. Pip says the road-safety and battery rules aloud. The Try this is played indoors, walking.
+The satellite is drawn far away and calm.
+
+**True to the science (rule 9):**
+- **Radio waves** are drawn as expanding arcs from the antenna (never as balls or bullets), invisible in real life: a small card
+  "RADIO WAVES ARE INVISIBLE: we draw them so you can see them". They travel as fast as light (NASA), so the trip itself is instant.
+- **The gantry** (LTA, PIARC paper): an overhead frame across the lanes with antennae, vehicle detectors and enforcement cameras; generic,
+  no real gantry location, no rate display numbers.
+- **The unit**: a small box near the windscreen (the IU, or the new OBU, which LTA says works with existing gantries during the
+  transition). Its parts drawn simply: an antenna, a circuit board, a wire to the car's battery. The car's battery powers it (LTA OBU
+  Starter Kit). No real IU number format: the "number" is a row of dots "ID ●●●●●●".
+- **The payment** is a coin icon leaving a card slot (stored-value card) or a phone/bank-card icon (account): LTA lists both.
+- **The car never slows**: a speedometer needle stays steady through the gantry.
+- **ERP 2**: the OBU knows where it is from satellite radio signals and works out the charge itself (LTA, gps.gov). Satellites drawn
+  small and far, with a card "NOT TO SCALE". Charging spots marked by blue ovals on the road (LTA, 7 Dec 2026).
+- **One kind of label per row (rule 10):** the recap board has one row of things (car's battery · the unit's circuit · the beeper) and one
+  row of energy forms (chemical potential energy · electrical energy · sound energy).
+- **Maps**: geo_map.js for Singapore; Natural Earth for India, the USA (New York City pin) and southern Ontario. The 407 ETR line is drawn
+  only between its two named ends (QEW at Burlington, about 43.34°N, 79.83°W; Brock Road, Pickering, about 43.88°N, 79.08°W), traced from
+  Natural Earth's 10 m roads layer if Highway 407 is in it; otherwise only the two named pins and a label, never a made-up line.
+- **The pet microchip**: a glass capsule the size of a grain of rice, no battery; the scanner's signal powers it, and it answers with its
+  ID number; it is NOT a GPS tracker (AVMA).
+
+## 1. The breakdown (ESTIMATE about 5:29 with the like-and-subscribe line and the end card; 700 spoken words; timed with the EP23 model: Heart 2.9 words a second, 2.6 soft, buddies 2.7, +0.35 s a sentence, 0.4 s between lines, 1.3 s into a new scene)
+
+Journey = from the countdown to the POP back in the back seat: **natural sound only, no music** (teacher, 26 Nov 2026): traffic hum, the
+tick of the indicator, a soft radio "whoosh" for each wave, the hum of the circuit, the unit's BEEP. Music returns, softly, for the
+world tour, and drops out under the turn (ERP 2) and the Think-about-it.
+Shrink style: **Spark Zap** (the electrical-systems theme style, house rule 30 Nov 2026), in and out.
+
+| Time | Part | Who | What is said (short) | On screen |
+|---|---|---|---|---|
+| 0:00 | Cold open (silent 3.4 s) | | | Evening on a Singapore expressway; the family car, the series pupil buckled in the back seat; the car glides under an ERP gantry: BEEP! from the unit near the windscreen. Card "📍 AN ERP GANTRY, SINGAPORE" |
+| 0:03 | Hook | HEART | The car paid without stopping; no toll booth, no coins. So how? The same trick works in India, the USA and Canada | The gantry passing overhead; chips 📡 · 🚗 · ❓ |
+| 0:15 | Basil's wrong idea | BASIL | "Easy! A camera takes a photo of every car!" | Basil points up (two jabs, then down); card "✗ A camera photographs every car" |
+| 0:21 | Last time's answer | HEART | Cameras are only the back-up. EP26's question: how does the gantry know? Radio waves; the unit answers with its own number | Card "LAST TIME"; EP26's question card; arcs from the gantry; the unit answers; "ID ●●●●●●"; key word RADIO WAVES |
+| 0:37 | Today you'll learn | HEART | Become a tiny radio message; visit India, the USA and Canada | Series board: 📡 Be a radio message · 🌏 India, USA, Canada |
+| 0:47 | Countdown | HEART | "Are you ready? Three! Two! One! Go!" | Series countdown |
+| 0:53 | **BE THE THING: be a tiny radio message** (no music) | (silent 3.0 s) | | Outside: the gantry from below; Spark Zap dive into its antenna. Tag "You: a tiny radio message 📡" |
+| 0:57 | Leaving the antenna | HEART soft | You're a radio message; extra idea: invisible, as fast as light | First person: we burst out of the antenna as a widening arc; the road far below; card "EXTRA IDEA" |
+| 1:08 | (silent 2.0 s) | | | First person: the car's windscreen rushing up to meet us |
+| 1:10 | The antenna | HEART soft | The unit catches you with its antenna, a metal part that sends and receives radio waves | We hit a small metal antenna; it glows; key word ANTENNA |
+| 1:21 | (silent 2.0 s) | | | First person: zipping along a copper track on a circuit board |
+| 1:24 | **The closed circuit** | HEART soft | Current flows in a closed circuit; the energy comes from the car's battery | The whole loop lights up: battery → wire → board → back; key word CLOSED CIRCUIT |
+| 1:35 | (silent 1.8 s) | | | A new arc pulses OUT of the unit carrying "ID ●●●●●●" |
+| 1:37 | The answer | HEART soft | The unit answers with its own number; the charge is paid from a card or an account. Beep! | The answer arc reaches the gantry; a coin leaves a card slot / an account icon ticks; BEEP! with the comic word "BEEP!" |
+| 1:49 | (silent 1.6 s) | | | Outside wide: the car rolls on under the gantry; its speedometer needle never moves |
+| 1:51 | **No stopping** | HEART soft | The car never slowed; all over while it was still under the gantry | Replay in slow motion: wave out, answer back, all inside the gantry's shadow; card "NO STOPPING" |
+| 2:00 | (silent 1.6 s) | | | Spark Zap POP! Back to normal size in the back seat: the pupil and the three buddies, all buckled |
+| 2:03 | The cameras | HEART | No working unit or not enough money: the cameras photograph the plate; the owner pays later | Basil's ✗ card replaced by "Cameras: only the back-up"; a calm flash on a rear plate; an envelope into a letterbox |
+| 2:14 | Why ERP | HEART | To manage traffic: higher charge at the busiest times and places; some drivers pick another time or road | A clock and a map: two roads, one busy; some cars shift to the other road and a later clock time; card "SINCE 1998" |
+| 2:26 | Momo | MOMO | "Will the gantries always be there?" | Momo looks up through the window at the gantry |
+| 2:29 | **The turn: ERP 2** (music out) | HEART | From 1 January 2027: ERP 2; satellites; the unit works out the charge itself; no big gantries needed | A satellite far above (card "NOT TO SCALE"); faint signal lines to the car; a blue oval on the road; the gantry fades away; key word SATELLITE |
+| 2:45 | 99% | HEART | By 1 December 2026, 99% of vehicles that need one had it | A row of 100 small cars, 99 lit with a new unit; card "99% · 1 DEC 2026 · LTA" |
+| 2:53 | **India** | HEART | FASTag sticker; reader at the toll plaza; toll from the linked account; barely a stop | Real India map; a National Highway toll plaza; a reader above the lane; a sticker on the windscreen; card "BONUS WORD: RFID = radio frequency identification" |
+| 3:08 | **USA** | HEART | E-ZPass transponder; antenna reads it; toll off the account; 20 states | Real US map; a toll lane with an overhead antenna; card "E-ZPass · 20 STATES · 64 MILLION+ DEVICES" |
+| 3:21 | New York City | HEART | Since January 2025, a toll to drive into the busiest part of Manhattan | Pin on New York City; Manhattan's grid with a line at 60th Street; card "SINCE JAN 2025 · AT AND BELOW 60TH STREET" |
+| 3:30 | **Canada** | HEART | 407 ETR near Toronto: no toll booths; sensors read a transponder; or cameras photograph the plate | Southern Ontario map; the highway between its two named ends; card "HIGHWAY 407 ETR · 108 km" |
+| 3:42 | Momo | MOMO | "So it's like tapping my card at the MRT gate?" | Momo mimes a tap |
+| 3:47 | The cousins | HEART | The card's chip and antenna talk to the reader by radio; a pet's microchip has no battery: the scanner's signal wakes it | An MRT fare gate and a tap (generic card, no logo); then a vet scanning a calm cat; a rice-grain-size capsule; card "NO BATTERY · NOT A GPS TRACKER" |
+| 4:06 | Textbook links | HEART | P5: closed circuit, battery; P6: chemical potential → electrical → sound | Recap board lights up on her words; rule 10 rows; chips "PRIMARY 5", "PRIMARY 6"; key word ELECTRICAL ENERGY |
+| 4:25 | Safety | PIP | "Cross only at crossings, never play near roads, never take apart a gadget or its battery!" | Pip with a raised paw; cards: a green man at a crossing · a closed device with a ✗ screwdriver |
+| 4:33 | Try this at home | HEART | The gantry game, indoors: a gantry, cars with secret numbers, answer only when asked | A living room: the pupil as the gantry, buddies walking past with number cards; "Who's there?" bubbles |
+| 4:51 | Think about it | HEART | Christmas Day: hot in Singapore, cold in New York; how can the same day be so different? | Think scene: a sunny Singapore street / a snowy New York street, side by side; chip "Answer next time!" |
+| 5:03 | Close | HEART | Radio waves, the unit's number, paid without stopping; same trick in India, the USA and Canada | Back to the opening: the car glides under the gantry, BEEP!; `CFG.close` rows |
+| 5:15 | Now you know! | HEART (excited) | "Now you know!" | |
+| 5:19 | Like and subscribe | HEART | "Grown-ups, if you liked this, click like and subscribe for more science from your world!" | The LIKE / bell / SUBSCRIBE beat |
+| 5:24 | End card | | Next time | The NEXT TIME card shows: "On Christmas Day, it's hot in Singapore but cold in New York. How can the same day be so different?" |
+
+## 2. The script, line by line (exact words)
+
+Key words (shelf, spelled the same everywhere): RADIO WAVES, ANTENNA, CLOSED CIRCUIT, SATELLITE, ELECTRICAL ENERGY.
+(RADIO WAVES, ANTENNA and SATELLITE carry a small "EXTRA IDEA" tag on the shelf: beyond the P3-P6 syllabus. RFID is a bonus word on a
+card only, never on the shelf.)
+
+Spoken forms (captions in brackets):
+- "E-R-P" (ERP), "E-R-P two" (ERP 2), "on-board unit" (On-Board Unit).
+- "the first of January twenty twenty-seven" (1 January 2027), "the first of December twenty twenty-six" (1 December 2026),
+  "January twenty twenty-five" (January 2025), "ninety-nine percent" (99%), "twenty states" (20 states).
+- "Highway four-oh-seven E-T-R" (Highway 407 ETR). "windscreen" for Singapore and India, "windshield" for the USA (as their own agencies
+  write it); "licence plate" for Canada (as 407 ETR writes it), "number plate" for Singapore.
+- "Primary Five", "Primary Six" in full.
+
+Names not yet in `explained2/sg_pron.py`, to try with Kokoro before voicing:
+- FASTag ("FAST-tag", one word), E-ZPass ("EE-zee pass"), ERP (letters: "E-R-P"), Manhattan, Toronto (should be fine)
+- "four-oh-seven E-T-R" (write it out in the voice text so it is not read "four hundred and seven")
+
+| ID | At | Scene | Voice | Exact words | On screen and sound | Why it is written this way |
+|---|---|---|---|---|---|---|
+| c0 | 0:00 | coldOpen | (silent 3.4 s) | | Evening on a Singapore expressway, street lights coming on. Inside the family car: a grown-up driving, the series pupil (blue school shirt, navy shorts, red bag on the seat) buckled in the back. The car glides under an ERP gantry without slowing: BEEP! from the small unit near the windscreen. Card "📍 AN ERP GANTRY, SINGAPORE". Sound: traffic hum, the BEEP. No music | Handbook: picture first, a moment Singapore pupils know from the back seat. PIARC/LTA: "There would be a short beep to signify a successful transaction" (source 8) |
+| hook | 0:03 | coldOpen | HEART | Beep! That car just paid to use this road, without stopping. No toll booth, no coins. So how? And the same trick works in India, the USA and Canada! | The gantry sliding overhead; the unit's small screen; chips 📡 · 🚗 · ❓ | The one question inside 15 s; India and the USA named in the first 15 s for most viewers |
+| basil1 | 0:15 | coldOpen | BASIL | Easy! A camera takes a photo of every car! | Basil points up at the gantry (two jabs, then down); card "✗ A camera photographs every car" | The common wrong idea, said by the bold buddy and answered in the very next line (✗ at the start, house rule) |
+| answer | 0:21 | answer | HEART | Not quite, Basil! The cameras are only the back-up. Last time, I asked: how does the gantry know? It sends out invisible radio waves. A small unit in the car picks them up and answers with its own number! | Card "LAST TIME" with EP26's question; arcs spread from the gantry; the unit near the windscreen answers with an arc carrying "ID ●●●●●●"; a ✓ on the gantry. Key word RADIO WAVES | Answers EP26's Think-about-it in about 15 s (section 4). PIARC/LTA: the ERP scheme "is a Dedicated Short-Range Communication (DSRC) system"; cameras only for "insufficient cash", "no smart-card" or "no IU" (source 8). OneMotoring: the IU deducts the charges (source 4) |
+| welcome | 0:37 | welcome | HEART | Welcome to TheOneApp, Explored! Today, you'll become a tiny radio message, then visit India, the USA and Canada. Let's go! | 📡 Be a tiny radio message · 🌏 India, USA, Canada | Running order (19 Nov). The three countries named aloud early |
+| ready | 0:47 | countdown | HEART (excited) | Are you ready? Three! Two! One! Go! | Series countdown | Running order |
+| j0 | 0:53 | povDive | (silent 3.0 s) | | Outside: the gantry from below against the evening sky; Spark Zap: we shrink and dive into one of its antennae. Tag "You: a tiny radio message 📡". Sound: the shrink zap, a hum | One outside shot that dives into the character |
+| j1 | 0:57 | povLaunch | HEART soft | You're a tiny radio message, leaving the gantry's antenna. Here's an extra idea: radio waves are invisible, and travel as fast as light! | First person: we burst out of the antenna as a widening arc, the road and car roofs far below. Card "EXTRA IDEA · we draw radio waves so you can see them" | NASA: radio waves are part of the electromagnetic spectrum; "The human eye can only detect only a small portion of this spectrum called visible light"; "the velocity of radio waves was equal to the velocity of light" (source 10). Said as an extra (no syllabus claim) |
+| j2 | 1:08 | povRush | (silent 2.0 s) | | First person: the car's windscreen rushes up; the small unit behind the glass looms. Sound: a soft whoosh | Picture first |
+| j3 | 1:10 | povRush | HEART soft | In a flash, you reach the car. A small unit catches you with its antenna, a metal part that sends and receives radio waves. | We meet a small metal antenna; it glows as it catches us. Key word ANTENNA (EXTRA IDEA tag) | LTA: the OBU has "a processing unit, an antenna, and a touchscreen display" (source 5); PIARC: gantries have "antennae" (source 8) |
+| j4 | 1:21 | povCircuit | (silent 2.0 s) | | First person: we zip along a copper track on a green circuit board; components loom past. Sound: an electric hum | Picture first |
+| j5 | 1:24 | povCircuit | HEART soft | Inside the unit, electric current flows through a closed circuit. The energy comes from the car's battery. Now the unit can answer! | Outside cut-away: the whole loop lights up, the car's battery → wire → the unit's board → back, with no gap. Key word CLOSED CIRCUIT | P5 (definitions 5.4): "A closed circuit does not have any gaps in the circuit. Electric current flows through the circuit". LTA OBU Starter Kit: "The OBU needs continuous power to operate"; asleep it draws "even lower power than the IU today" from the vehicle's battery (source 7) |
+| j6 | 1:35 | povAnswer | (silent 1.8 s) | | A new arc pulses OUT of the unit with "ID ●●●●●●" riding on it, back up towards the gantry. Sound: a rising whoosh | Picture first |
+| j7 | 1:37 | povAnswer | HEART soft | It sends back a new radio message: its own number. Then the charge is paid, from a card in the unit, or from the family's account. Beep! | The answer reaches the gantry; a coin icon leaves the card slot (or an account icon ticks); BEEP! with the comic word "BEEP!" in the air | OneMotoring: "The In-vehicle Unit (IU) in your vehicle deducts the ERP charges based on your chosen mode of payment": stored-value card or backend payment (source 4). LTA brochure: CEPAS cards, or backend payment by credit or debit card (source 6) |
+| j8 | 1:49 | povPass | (silent 1.6 s) | | Outside wide: the car rolls on under the gantry and away; an inset speedometer needle stays steady. Sound: tyres, traffic hum | Picture first |
+| j9 | 1:51 | povPass | HEART soft | The car never slowed down. It was all over while it was still passing under the gantry! | A slow-motion replay: wave out, answer back, coin, BEEP, all while the car is inside the gantry's shadow. Card "NO STOPPING". Hold 0.4 s | PIARC/LTA: the charge "would be automatically deducted whenever the vehicle passes through the ERP gantry" (source 8). Radio travels as fast as light (source 10). No time in milliseconds is said (8.5) |
+| j10 | 2:00 | povPop | (silent 1.6 s) | | Spark Zap POP! Back to normal size in the back seat: the pupil and the three buddies, all buckled in. Journey ends. Sound: POP!, indicator tick | Close the journey where it began |
+| cam | 2:03 | gantryOut | HEART | And the cameras? If a car has no working unit, or not enough money on its card, they photograph its number plate, and the owner pays later. | Basil's ✗ card is replaced in green: "Cameras: only the back-up"; a calm flash on a rear number plate; an envelope drops into a letterbox | PIARC/LTA: with insufficient cash or no card, "the enforcement cameras located there will take a picture of the rear of the vehicle", also for "any vehicle that had no IU installed"; owners get letters asking for payment (source 8). OneMotoring (Dec 2026): missed payments are notified and paid via OneMotoring or AXS (source 4) |
+| why | 2:14 | gantryOut | HEART | Why charge at all? To manage traffic. At the busiest times and places, the charge is higher, so some drivers pick another time or road, and traffic keeps moving. | A small map of two roads and a clock: one road jammed at 8 am; some cars move to the other road, some to a later clock time; both roads flow. Card "ERP · SINCE 1998" | OneMotoring: ERP "is a system used to manage road congestion in Singapore" (source 4). MOT: gantries at "roads prone to congestion"; rates vary with traffic conditions; installed in 1998 (source 1). PIARC/LTA: "Traffic re-distributed to other roads and other time periods" (source 8). Rule 4: no word on whether it is fair or costly |
+| momo1 | 2:26 | erp2 | MOMO | Will the gantries always be there? | Momo looks up through the window at the gantry | The curious buddy opens the turn |
+| erp2 | 2:29 | erp2 | HEART | Not for long! From the first of January twenty twenty-seven, Singapore switches to ERP 2. A new on-board unit uses radio signals from satellites to know where the car is, and works out the charge itself. No big gantries needed! | Music out. A satellite small and far above (card "NOT TO SCALE"); thin signal lines down to the car; the car passes a blue oval painted on the road; the new unit's screen shows a charge; the gantry fades away. Key word SATELLITE (EXTRA IDEA tag). Hold 0.4 s | The turn. MOT: "On 1 January 2027, LTA will complete the roll out to the ERP 2 system and decommission the ERP 1 system" (source 1). LTA (7 Dec 2026): "From 1 January 2027, Singapore will transition to the ERP 2 system"; it "uses Global Navigation Satellite System technology"; the OBU "detects when a vehicle passes an ERP charging location and calculates the applicable ERP charge", "eliminating the need for physical gantries"; "oval blue markings and road signs" (source 2). gps.gov: satellites "broadcast radio signals" (source 11) |
+| erp2b | 2:45 | erp2 | HEART | By the first of December twenty twenty-six, ninety-nine percent of the vehicles that need one had it. | A row of 100 small vehicles; 99 light up with a new unit, one waits. Card "99% · AS OF 1 DEC 2026 · LTA" | LTA (7 Dec 2026): "99% of eligible Singapore-registered vehicles have been fitted with an on-board unit (OBU) as of 1 December 2026" (source 2). Dated, not "now" (rule 7) |
+| in1 | 2:53 | worldIN | HEART | Other countries use the same trick! In India, cars, buses and trucks carry a FASTag sticker on the windscreen. At the toll plaza, a reader detects it, and the toll comes off the linked account, with barely a stop! | Real India map (Natural Earth); then a drawn National Highway toll plaza (generic, no logo); a reader above the lane; the windscreen sticker; the barrier lifts as the car rolls through. Card "BONUS WORD: RFID = radio frequency identification" | IHMCL/NHAI FAQ: "FASTag is a device that employs Radio Frequency Identification (RFID) technology for making toll payments directly while the vehicle is in motion"; "affixed on the windscreen"; paid "from the account which is linked to FASTag"; "Near non-stop motion through toll plazas"; mandatory for class M and N vehicles ("four wheelers and above, carrying goods and/or passengers"); "The tag is detected by the RFID readers installed at the toll lanes" (source 12) |
+| us1 | 3:08 | worldUS | HEART | In the USA, millions of drivers use an E-ZPass transponder inside the windshield. An antenna at the toll reads it, and the toll comes off their account. It works in twenty states! | Real US map (Natural Earth); a toll lane with an overhead antenna; a small transponder behind the mirror. Card "E-ZPass · 20 STATES · OVER 64 MILLION DEVICES" | E-ZPass Delaware: "a small electronic transponder that attaches to the front windshield"; "an antenna at the toll plaza reads the vehicle and account information"; "The appropriate toll is then electronically debited from your prepaid account". E-ZPass Group: "toll entities stretching across 20 states"; "over 64 million E-ZPass devices in circulation" (source 13) |
+| us2 | 3:21 | worldUS | HEART | And since January twenty twenty-five, drivers in New York City pay a toll to drive into the busiest part of Manhattan. | Pin on New York City (40.7°N, 74.0°W); Manhattan's street grid with a line at 60th Street; card "SINCE JAN 2025 · MANHATTAN, AT AND BELOW 60TH STREET · MTA" | MTA: tolling launched Jan. 5, 2025; the Congestion Relief Zone is "local streets and avenues in Manhattan south of and including 60 Street"; tolls still collected (MTA FAQ). NYC311: "Congestion pricing remains in effect"; "E-ZPass is the most convenient way to pay the toll" (source 14). Neutral: no result, no verdict, no court case (rule 4). Sets up the New York half of the Think-about-it |
+| ca1 | 3:30 | worldCA | HEART | In Canada, Highway 407 ETR near Toronto has no toll booths at all. Sensors read a transponder. No transponder? Cameras photograph the licence plate, just like ERP's back-up! | Map of southern Ontario and Lake Ontario's shore; the highway between "Burlington (QEW)" and "Brock Road"; an overhead gantry; a transponder blinks; then a car with no transponder: a calm flash on its plate. Card "HIGHWAY 407 ETR · 108 km · NO TOLL BOOTHS" | 407 ETR: "Highway 407 ETR spans 108 kilometres, from QEW in Burlington in the west, to Brock Road in the east"; "no toll booths"; "We detect your vehicle by transponder signal or licence plate photo"; each transponder's signal is "picked up by sensors at entry and exit" (source 15) |
+| momo2 | 3:42 | cousins | MOMO | So it's like tapping my card at the MRT gate? | Momo mimes a tap | Real life, always: the MRT |
+| cous | 3:47 | cousins | HEART | Yes, Momo! Your card has a tiny chip and an antenna, and it talks to the gate's reader by radio. And a pet's microchip has no battery at all! The vet's scanner sends a radio signal that wakes it up, and the chip answers with its number. | An MRT fare gate (generic card, no logo); a cut-away of the card: a tiny chip and a loop antenna. Then a vet passes a scanner over a calm cat; a glass capsule the size of a grain of rice; the scanner screen shows "ID ●●●●●●". Cards "NO BATTERY" · "NOT A GPS TRACKER". Hold 0.4 s | NLB Infopedia: the card "is embedded with a chip microprocessor and antenna that enables it to communicate with the card reader via wireless communication"; Wikipedia: "a rechargeable contactless smart card", "radio frequency (RF) interface of 13.56 MHz" (source 16). AVMA: "about the size of a grain of rice"; "There is no battery or other power source"; the scanner's "low-power radiofrequency signal ... activates the chip"; it "transmits its unique identification number"; "not a GPS device" (source 17) |
+| tb | 4:06 | recap | HEART | Textbook links! In Primary Five, you learn that current flows in a closed circuit, with a battery as the energy source. In Primary Six, energy can be converted from one form to another: chemical potential energy in the car's battery becomes electrical energy, and the beep is sound energy. | Board lights up on her words. P5 row: battery · wire · the unit · back to battery, "CLOSED CIRCUIT ✓". P6, row of things: car's battery · the unit's circuit · the beeper; row of energy forms: chemical potential energy · electrical energy · sound energy. Chips "PRIMARY 5", "PRIMARY 6". Key word ELECTRICAL ENERGY | Rule 2: levels aloud. P5 SYL p. 58 and definitions 5.1, 5.4; house rule: "battery", never "cell". P6 Ch 2 items 4-6: chemical potential energy in batteries; electrical energy in a closed circuit; "radio: electrical → sound". LTA: the OBU's "notification sound" and audio alerts (source 7). Rule 10: one kind of label per row |
+| pip2 | 4:25 | try | PIP | And remember: cross only at crossings, never play near roads, and never take apart a gadget or its battery! | Pip raises a paw; cards: a green man at a pedestrian crossing · a closed gadget with "✗ never take apart" | The brief's safety rules, said by the careful buddy so children remember them |
+| try | 4:33 | try | HEART | Great rule, Pip! Try the gantry game, indoors. One person is the gantry; everyone else is a car with a secret number. As you walk past, the gantry asks, 'Who's there?', and you answer with your number, but only when asked, like a pet's microchip! | An HDB living room: the pupil stands as the "gantry" with a notebook; Momo, Basil and a grown-up walk past slowly holding number cards; speech bubbles "Who's there?" / "4-2-7!"; the gantry writes the numbers down. Card "INDOORS · WALK, DON'T RUN" | Safe, free, any home; models a reader asking and a tag answering (NGSS 4-PS4-3: patterns that transfer information). "Only when asked" models the passive pet microchip (source 17) |
+| think | 4:51 | think | HEART | Think about it! On Christmas Day, it's hot in Singapore but cold in New York. How can the same day be so different? Answer next time! | Think scene: split screen, a sunny Singapore street with a Christmas tree / a snowy New York street; a "?"; chip "Answer next time!" | Exactly the question asked for EP28 (Christmas, 22 Dec), which answers it (section 4). No fact is stated, so nothing needs a source here |
+| close | 5:03 | close | HEART | So remember. The gantry sends radio waves, the unit answers with its number, and the charge is paid, without stopping. India, the USA and Canada use the same trick! | Back to the opening: the family car glides under the gantry, BEEP!; `CFG.close` rows: 📡 The gantry sends radio waves · 🔢 The unit answers with its number · 🌏 Same trick: India, USA, Canada | Returns to the opening image; the one sentence |
+| nyk | 5:15 | nyk | HEART (excited) | Now you know! | | Rule 1 |
+| sub | 5:19 | subx | HEART | Grown-ups, if you liked this, click like and subscribe for more science from your world! | The LIKE / bell / SUBSCRIBE beat | House rule (5 Dec 2026), as EP23 and EP24 |
+
+End card (5:24, 4.2 s): NEXT TIME, showing this episode's Think-about-it: "On Christmas Day, it's hot in Singapore but cold in New York. How can
+the same day be so different?"
+
+**Length:** about 5:29 estimated (5:24 of picture + the 4.2 s end card; 700 spoken words). Heart's real pace has run about 10% slower than
+the model, so expect about 5:55-6:00 rendered. To bring the estimate to about 5:15, or if the render runs over 6:00, cut in this order
+(none of it changes the science):
+1. `us2`, New York City (-8 s; it stays in the description, and the Think-about-it still names New York).
+2. "Here's an extra idea: " becomes a card only (j1, -1 s; the EXTRA IDEA card stays).
+3. "with barely a stop!" (in1, -1.2 s).
+4. The silent `j8` (-1.6 s; j9's replay still shows the car not slowing).
+
+## 3. Sources
+
+**Opened from this cloud session on 11 Dec 2026, unless marked.**
+1. **Ministry of Transport, "Electronic Road Pricing (ERP)"** (last updated 2 Nov 2026):
+   https://www.mot.gov.sg/what-we-do/motoring-road-network-and-infrastructure/electronic-road-pricing/
+   - "Managing congestion in high-traffic areas"; ERP is "another lever in our strategy to manage road traffic"; gantries at "roads prone
+     to congestion"; rates vary with traffic conditions; the system was "installed in 1998".
+   - LTA will "replace the current ERP system with the new ERP 2 system based on Global Navigation Satellite Systems (GNSS) technology".
+   - "On 1 January 2027, LTA will complete the roll out to the ERP 2 system and decommission the ERP 1 system"; the OBU "will be mandatory
+     for all Singapore-registered vehicles".
+2. **LTA news release, "Singapore to Transition to ERP 2 from 1 January 2027", 7 Dec 2026**:
+   https://www.lta.gov.sg/content/ltagov/en/newsroom/2026/12/news-releases/erp-2-transition-from-1-jan-27.html
+   - "From 1 January 2027, Singapore will transition to the ERP 2 system and the installation of the OBU will be mandatory by law."
+   - "99% of eligible Singapore-registered vehicles have been fitted with an on-board unit (OBU) as of 1 December 2026"; "The remaining
+     8,000 vehicles should do so as soon as possible."
+   - "The ERP 2 system uses Global Navigation Satellite System technology"; the OBU "detects when a vehicle passes an ERP charging location
+     and calculates the applicable ERP charge", "eliminating the need for physical gantries on Singapore's roads".
+   - "LTA has introduced the oval blue markings and road signs to help motorists identify ERP charging locations."
+   - (Not said: the penalty of up to $20,000 and 12 months' jail for not installing an OBU.)
+3. **LTA news release, amendments to the Road Traffic Act for the ERP 2 transition, 3 Feb 2026**:
+   https://www.lta.gov.sg/content/ltagov/en/newsroom/2026/2/news-releases/amendments-rta-facilitate-erp2-transition-enhance-penalties.html :
+   "From 1 January 2027, the Land Transport Authority (LTA) will transition to use the ERP 2 system"; "about 930,000 vehicles, or more
+   than 93% of vehicles in Singapore, have been installed with an OBU" as of 31 Jan 2026. Background, agrees with source 2.
+   Also **LTA, 6 Feb 2026, foreign-registered vehicles**: https://www.lta.gov.sg/content/ltagov/en/newsroom/2026/2/news-releases/updates-foreign-registered-vehicles-entering-singapore.html :
+   "the use of ERP2 system for road charging from 1 January 2027".
+4. **LTA OneMotoring, "Electronic Road Pricing (ERP)"** (last updated 7 Dec 2026): https://onemotoring.lta.gov.sg/content/onemotoring/home/driving/ERP/ERP.html
+   - "Electronic Road Pricing (ERP) is a system used to manage road congestion in Singapore."
+   - "The In-vehicle Unit (IU) in your vehicle deducts the ERP charges based on your chosen mode of payment": stored-value card, Auto
+     Top-Up, or backend payment; "The ERP fee is immediately deducted from the card".
+   - "As LTA is transiting to ERP 2.0, the use of IU will be phased out by end 2026." (The $70 penalty per gantry without an IU or OBU is
+     not said.)
+5. **LTA news release, "ERP 2.0 On-Board Unit Installation Starting in November with Fleet Vehicles", 23 Oct 2023**:
+   https://www.lta.gov.sg/content/ltagov/en/newsroom/2023/10/news-releases/erp-2-0-on-board-unit-installation-starting-in-november-with-fle.html
+   - The OBU "comprises three components – a processing unit, an antenna, and a touchscreen display".
+   - "The OBU is designed to work with existing systems, including ERP and parking gantries"; "there will be no change to how motorists
+     are currently charged for ERP during the transition period". (So in December 2026 the gantry-and-unit radio talk is how ERP still
+     charges, whichever unit the car has.)
+   - "LTA has no immediate plans to introduce distance-based charging" (2023; not said).
+6. **LTA brochure, "All you need to know about switching from IU to ERP 2.0's On-Board-Unit"** (H257688, PDF):
+   https://onemotoring.lta.gov.sg/content/dam/onemotoring/Driving/ERP/ERP_2/H257688_LTA_TR150_10ppBrochure_FA_ENG.pdf :
+   motorists "replace their In-vehicle Unit (IU) with LTA's new On-Board Unit (OBU)"; ERP payment "via valid CEPAS cards"; "sign up for
+   backend payment to pay ERP charges using credit or debit cards"; "CashCards and SimplyGo EZ-link cards are incompatible with the OBU"
+   (why the MRT card is a cousin, not the ERP card, in the script).
+7. **LTA, "OBU Starter Kit"** (PDF): https://onemotoring.lta.gov.sg/content/dam/onemotoring/Driving/ERP/ERP_2/LTA_OBU_Starter_Kit_ENG.pdf :
+   "Will the OBU drain my vehicle's battery? The OBU needs continuous power to operate. However, when the ignition of the vehicle is turned
+   off, the OBU will switch to sleep mode and draw even lower power than the IU today"; "You will also hear a notification sound"; audio
+   alerts.
+8. **Chin Kian-Keong and Chandrasekar Palanisamy (Land Transport Authority), "Road Pricing for Managing Traffic in Singapore", PIARC
+   World Road Congress, Mexico 2011**: https://proceedings-mexico2011.piarc.org/ressources/files/8/SP11-Chin-E.pdf
+   - "The ERP scheme is a Dedicated Short-Range Communication (DSRC) system"; the in-vehicle Unit (IU) and the stored-value smart-card;
+     at the gantries, "the antennae, the vehicle detectors and the enforcement camera system".
+   - "With the smart-card inserted into the IU, the appropriate ERP charge would be automatically deducted whenever the vehicle passes
+     through the ERP gantry. There would be a short beep to signify a successful transaction."
+   - With insufficient cash or no card, "the enforcement cameras located there will take a picture of the rear of the vehicle"; also "any
+     vehicle that had no IU installed"; owners get "letters asking for payments".
+   - Road pricing since the Area Licensing Scheme of June 1975, electronic from 1998; charges set "based on travel speeds that are used as
+     a proxy for traffic conditions"; after a new gantry, "Traffic re-distributed to other roads and other time periods".
+   (Written by LTA engineers; the camera details are from 2011, and the 2026 OneMotoring page agrees that missed payments are followed up.)
+9. **Gantry numbers (NOT used, 8.4):** a search summary of LTA's ERP 2 pages says LTA expects all 95 gantries to be removed or modified by
+   June 2027; Wikipedia, "Electronic Road Pricing", says 33 gantries were in operation in September 2026. The two disagree and no LTA page
+   with either figure was opened, so no number of gantries and no removal date is said or shown.
+10. **NASA Science, "Tour of the Electromagnetic Spectrum"**: https://science.nasa.gov/ems/01_intro/ : "The human eye can only detect only a
+    small portion of this spectrum called visible light"; "When you tune your radio, watch TV, send a text message ... you are using
+    electromagnetic energy." https://science.nasa.gov/ems/05_radiowaves/ : "Radio waves have the longest wavelengths in the electromagnetic
+    spectrum." https://science.nasa.gov/ems/02_anatomy/ : Hertz showed "the velocity of radio waves was equal to the velocity of light!"
+11. **GPS.gov, "How GPS Works" educational poster** (search summary; https://www.gps.gov/sites/default/files/2025-08/Educational_Poster.pdf):
+    "GPS satellites broadcast radio signals providing their locations, status, and precise time". GPS is one of the GNSS systems, so
+    "radio signals from satellites" is true for the OBU.
+12. **IHMCL (a company of the National Highways Authority of India), "Frequently Asked Questions on FASTag"** (PDF, on NHAI's site):
+    https://nhai.gov.in/nhai/sites/default/files/mix_file/FAQ-FASTag.pdf and https://ihmcl.co.in/wp-content/uploads/2022/01/FAQ-FASTag-1-24-Jan-2022-2.pdf :
+    "FASTag is a device that employs Radio Frequency Identification (RFID) technology for making toll payments directly while the vehicle
+    is in motion. FASTag (RFID Tag) is affixed on the windscreen of the vehicle and enables a customer to make the toll payments directly
+    from the account which is linked to FASTag"; "Near non-stop motion through toll plazas"; mandatory "for all class M & N vehicles (four
+    wheelers and above, carrying goods and/or passengers) w.e.f. 1st January 2021"; "The tag is detected by the RFID readers installed at
+    the toll lanes"; the payment passes through "the CCH service provider (NPCI)". (The FAQ's "over 750 toll plazas" is old and not said;
+    the NHAI and NPCI web pages answered 403 or empty to the cloud.)
+13. **E-ZPass:** E-ZPass Delaware, "How it works": https://ezpassde.com/pages/howItWorks.shtml : "a small electronic transponder that
+    attaches to the front windshield inside your car"; "an antenna at the toll plaza reads the vehicle and account information contained in
+    your transponder"; "The appropriate toll is then electronically debited from your prepaid account"; "drive through the marked toll lanes
+    at the posted speed limit". **E-ZPass InterAgency Group**: https://www.e-zpassgroup.org/ (© 2026): "toll entities stretching across 20
+    states"; "over 64 million E‑ZPass devices in circulation".
+14. **New York City congestion pricing:** MTA, "About the Congestion Relief Zone toll": https://www.mta.info/fares-tolls/tolls/congestion-relief-zone/about :
+    the zone "includes local streets and avenues in Manhattan south of and including 60 Street"; phased in, $9 peak for cars with E-ZPass
+    (not said). MTA launch release (search summary), https://www.mta.info/press-release/new-york-joins-world-cities-launch-of-first-nation-program-deliver-cleaner-air-less :
+    launched "Sunday morning, Jan. 5, at 12:00:01 a.m." MTA FAQ (search summary), https://www.mta.info/fares-tolls/tolls/congestion-relief-zone/faq :
+    tolls still being collected. NYC311, https://portal.311.nyc.gov/article/?kanumber=KA-03612 : "Congestion pricing remains in effect";
+    "E-ZPass is the most convenient way to pay the toll". Background, not said (rule 4): a federal judge ruled on 3 Mar 2026 that the
+    program can continue (NBC New York, ABC7, New Jersey Monitor).
+15. **407 ETR:** https://www.407etr.com/en/travel-with-us : "Highway 407 ETR spans 108 kilometres, from QEW in Burlington in the west, to
+    Brock Road in the east"; "Our all-electronic tolling system means there are no toll booths"; "We detect your vehicle by transponder
+    signal or licence plate photo". FAQ, https://407etr.com/en/faq : "A transponder is a small electronic device that you attach to your
+    windshield behind the rear-view mirror. Each transponder has an individual signal that's picked up by sensors at entry and exit";
+    serving the GTA "since 1999" (not said).
+16. **The MRT card:** NLB Infopedia, "Ez-link card" (search summary; https://eresources.nlb.gov.sg/infopedia/articles/SIP_1566_2009-09-09.html
+    would not load from the cloud): "The ez-link card is embedded with a chip microprocessor and antenna that enables it to communicate
+    with the card reader via wireless communication." Agreeing: Wikipedia, "EZ-Link" (opened): "a rechargeable contactless smart card";
+    "operates on a radio frequency (RF) interface of 13.56 MHz". SimplyGo FAQ (opened), https://www.simplygo.com.sg/faqs/cards-and-charms/simplygo/simplygo-ez-link-cards-and-charms/ :
+    tap at fare gates; "If the reader is unable to detect the charm, simply move the charm around ... the reader's area".
+17. **American Veterinary Medical Association, "Microchipping your pet" client brochure, © 2022** (PDF):
+    https://ebusiness.avma.org/files/productdownloads/mcm-client-brochures-microchips-2022.pdf : "a tiny, electronic chip enclosed in a
+    cylinder that is about the size of a grain of rice"; "four components: a capacitor, antenna, connecting wire, and covering. There is no
+    battery or other power source. When a scanner is passed over the area ... the low-power radiofrequency signal put out by the scanner
+    activates the chip. The chip then transmits its unique identification number to the scanner"; "The microchip is not a GPS device".
+    Agreeing: WSAVA microchip FAQ: animal RFID devices "are passive in nature. They have no battery".
+18. **Textbook wording (vault):** `Plans/videos/P5/content_map.md` and `Plans/videos/P5/definitions.md` (Ch 5 Electrical Systems, SYL p. 58;
+    5.1 electrical system with an energy source (battery); 5.4 closed circuit); `Plans/videos/P6/content_map.md` (Ch 2 Energy Conversion,
+    items 4-6: chemical potential energy in batteries, electrical energy, sound energy, "radio: electrical → sound").
+    House rule (30 Nov 2026): "battery", never "cell".
+19. **NGSS (California Department of Education, Grade 4 DCI arrangement; same text as nextgenscience.org)**:
+    https://www.cde.ca.gov/CI/pl/documents/cangssgr4-dci.pdf : 4-PS3-2 ("energy can be transferred from place to place by sound, light,
+    heat, and electric currents"); 4-PS3-4 (assessment boundary: devices "that ... use stored energy to cause motion or produce light or
+    sound"); 4-PS4-3 ("Generate and compare multiple solutions that use patterns to transfer information"; examples: drums sending coded
+    information, Morse code); 4-PS4-1's assessment boundary "does not include ... electromagnetic waves" (so not used).
+20. **NCERT "Curiosity" Class 7, Ch 3 "Electricity: Circuits and their Components"**: https://www.ncert.nic.in/textbook/pdf/gecu103.pdf
+    (listed by search; chapter title agreed by teachoo.com and other study sites).
+
+**Nothing in the spoken script is "to confirm".** Dropped because sources disagree or no official page could be opened: how many ERP
+gantries there are and when the last will be removed (a search summary says LTA expects 95 gantries removed or modified by June 2027;
+Wikipedia says 33 in operation in September 2026; neither was opened as an LTA page), the radio frequency ERP uses (one secondary source
+only), library books with RFID tags (NLB's pages answered empty to the cloud), whether FASTag tags have a battery (no official statement
+found), how long a gantry-and-unit exchange takes (no official figure: "while it was still passing under the gantry" is said instead).
+
+## 4. EP26's "Think about it" and EP27's own
+
+**EP26 (dengue mosquitoes, 20 Dec) ends with exactly this Think-about-it:** *A car drives under an ERP gantry without stopping, but it
+still pays. How does the gantry know?* EP27's `answer` line answers it (about 15 s, with Basil's camera idea fixed first): "Last time, I
+asked: how does the gantry know? It sends out invisible radio waves. A small unit in the car picks them up and answers with its own
+number!" The journey then shows it step by step.
+
+**EP27's Think-about-it (answered at the start of EP28, Christmas, 22 Dec):** *On Christmas Day, it's hot in Singapore but cold in New
+York. How can the same day be so different?* (chip "Answer next time!"; the final NEXT TIME card shows the same question). Exactly as
+asked. EP27 states no fact about it, so EP28 carries the answer and its sources (the Earth's tilt; Singapore near the equator, New York in
+the northern half of the Earth tilted away from the Sun in December).
+
+## 5. Title, description, thumbnail
+
+- **Title (Explored question style, 77 characters):** "How Does ERP Work? Cars That Pay Without Stopping! | TheOneApp, Explored EP27"
+  Options:
+  - "How Does A Car Pay Without Stopping? ERP, FASTag And E-ZPass | TheOneApp, Explored EP27" (87)
+  - "Become A Radio Message! How Singapore's ERP Gantry Knows Your Car | TheOneApp, Explored EP27" (92)
+- **Description draft:** "BEEP! A car drives under an ERP gantry in Singapore without stopping, and it still pays. How? Shrink down with Pip,
+  Momo and Basil and BE a tiny radio message: leave the gantry's antenna as fast as light, get caught by the antenna of the small unit
+  in the car, wake its closed circuit, and come back as the car's own number. The charge is paid, BEEP!, and the car never slows down.
+  Then find out why the cameras are only the back-up, why ERP charges more at the busiest times, and what changes on 1 January 2027, when
+  Singapore switches to ERP 2 and satellites take over from the big gantries (LTA). Then see the same radio trick around the world:
+  FASTag in India, E-ZPass in the USA, New York City's Manhattan toll, and Highway 407 ETR in Canada. Plus your MRT card and a pet's
+  microchip, which has no battery at all! Textbook links:
+  - Singapore: Primary 5 (electrical systems: a closed circuit, a battery as the energy source), Primary 6 (energy conversion: chemical
+    potential, electrical and sound energy). Radio waves, antennas and satellites are extra ideas.
+  - USA, NGSS: 4-PS3-2, 4-PS3-4, 4-PS4-3.
+  - India, NCERT Curiosity: Class 7 'Electricity: Circuits and their Components'.
+
+  Try this: play the gantry game indoors. One person is the gantry; everyone else answers 'Who's there?' with a secret number, but only
+  when asked!
+  Road safety: cross only at crossings and never play near roads. Never take apart a gadget or its battery."
+  Then: chapters from the timeline; Sources (section 3).
+- **Thumbnail (two ideas; A recommended). No logos, no real gantry photo, no fines or money amounts:**
+  - **A (RECOMMENDED), the episode's own frame (19 Nov "unique thumbnail per episode" rule):** `thumb_frame.py ep27erp` on the `povAnswer`
+    frame at about 60%: the family car under the gantry, bright radio-wave arcs between the gantry's antenna and the unit near the
+    windscreen, the comic word "BEEP!" in the air, Basil's surprised face cut in at the side (from `basil1`). On top: the series pill,
+    title "NO STOPPING" (white) "HOW DID IT PAY?!" (yellow), hook words with a yellow border "Radio magic?". Why: one car, one beep and one
+    face read at phone size, and it asks the question without answering it.
+  - **B, the world frame:** `thumb_frame.py ep27erp` on the `worldUS` frame at about 30%, with the four devices in a row (the ERP unit, a
+    FASTag sticker, an E-ZPass transponder, a 407 transponder, all drawn generic). Title "SAME TRICK" (white) "4 COUNTRIES!" (yellow); hook
+    words "Beep!". Better for the world tour, but four small objects are harder to read on a phone.
+  - The globe style is not used: Singapore, India, New York and Toronto cannot sit on one face of a true globe, and the story is one car.
+
+## 6. The two Shorts (1080x1920, under 60 s, one surprising fact each, ending "Now you know!" and the like-and-subscribe line)
+
+House rule (11 Dec 2026): both Shorts go out the same day as the episode (episode 8 am SGT, Shorts 12 pm and 4 pm).
+
+**Short 1 (the journey) "How does a car pay without stopping?"** about 54 s. Fact: the gantry and the car's unit talk by radio, faster
+than the car can pass under it, so the car pays without slowing down.
+YouTube title idea: "How Does A Car Pay Without Stopping? #Shorts"
+
+| Seg | Scene | Words |
+|---|---|---|
+| q1 | qcard | **NEW:** "A car drives under a gantry without stopping, and still pays. How?" |
+| j0 | povDive | silent, shortened to 2.0 s |
+| j1s | povLaunch | CUT: "You're a tiny radio message, leaving the gantry's antenna." |
+| j3 | povRush | the episode's line, word for word |
+| j7 | povAnswer | the episode's line |
+| j9 | povPass | the episode's line |
+| watch | povPass | "Watch the full episode on TheOneApp, Explored." (series line) |
+| nyk, sub | nyk, subx | as the episode |
+
+**Short 2 (the world) "Is ERP only in Singapore?"** about 55 s. Fact: India's FASTag, the USA's E-ZPass and Canada's 407 ETR use the same
+radio trick, and Canada even has the same camera back-up.
+YouTube title idea: "FASTag, E-ZPass, 407 ETR: The Same Radio Trick As ERP! #Shorts"
+
+| Seg | Scene | Words |
+|---|---|---|
+| q2 | qcard | **NEW:** "Do other countries have cars that pay without stopping?" |
+| in1s | worldIN | CUT: "In India, cars, buses and trucks carry a FASTag sticker on the windscreen. At the toll plaza, a reader detects it, and the toll comes off the linked account, with barely a stop!" |
+| us1 | worldUS | the episode's line |
+| ca1s | worldCA | CUT, one word changed: "In Canada, Highway 407 ETR near Toronto has no toll booths at all. Sensors read a transponder. No transponder? Cameras photograph the licence plate, just like **Singapore's** ERP!" |
+| watch, nyk, sub | | as Short 1 |
+
+The two Shorts share no content line (only the series lines "Watch the full episode...", "Now you know!" and the like-and-subscribe line,
+as every Explored Short). Spare (not built): "ERP 2: satellites from 1 January 2027" from `erp2`-`erp2b`, or "A pet's microchip has no
+battery!" from `cous`.
+
+## 7. Schedule (as asked)
+
+- **Episode:** Mon 21 Dec 2026, 8 am SGT (2026-12-21T00:00:00Z), the day after EP26 (dengue, 20 Dec).
+- **Short 1:** 21 Dec, 12 pm SGT (04:00 UTC). **Short 2:** 21 Dec, 4 pm SGT (08:00 UTC) (house rule 11 Dec 2026).
+- **Playlists:** the episode only in "TheOneApp, Explored"; Shorts ONLY in "TheOneApp Shorts" (rule 8).
+- 60 fps. Made for Kids.
+
+## 8. Choices made in this draft (settled, for the teacher to know; no reply needed)
+
+1. **The one question is "how does a car pay without stopping?"**: the teacher's own question, and the natural follow-on from EP26's
+   Think-about-it. The world (India, the USA, Canada) is "the same trick", so the viewer can still say the episode in one sentence.
+2. **ERP 2.0, only what LTA and MOT say officially as of December 2026:** switch on 1 January 2027 (MOT: ERP 1 decommissioned that day);
+   the OBU uses GNSS (satellites), detects a charging location and calculates the charge; "eliminating the need for physical gantries";
+   blue oval road markings; 99% of eligible vehicles fitted as of 1 Dec 2026 (LTA, 7 Dec 2026). Not said: the number of gantries, the
+   removal timeline, penalties, prices, and distance-based charging (LTA said in 2023 it had "no immediate plans"). Because the episode
+   airs on 21 Dec, the gantry-and-unit system in the journey is still how ERP charges that day: LTA said the OBU works "with existing ...
+   ERP ... gantries" and charging does not change during the transition. The script says "a small unit in the car", true for the old IU
+   and the new OBU.
+3. **"Answers with its own number"** is the simple, true picture of the radio talk (DSRC between the gantry and the unit, LTA/PIARC); how
+   the charge is then deducted (by the unit from the card, or by backend payment) is said as "the charge is paid, from a card in the unit,
+   or from the family's account", which is what OneMotoring and the LTA brochure say. No technical protocol is claimed.
+4. **Gantry numbers dropped:** sources disagree (95 to be removed or modified by June 2027, from a search summary of an LTA page; 33 in
+   operation in September 2026, Wikipedia), and neither LTA page could be confirmed from the cloud. The spoken line is LTA's own "No big
+   gantries needed!".
+5. **"In a flash" and "while it was still passing under the gantry"**, not a number of milliseconds: radio travels as fast as light (NASA),
+   but no official figure for the whole exchange was found.
+6. **Why ERP, said neutrally (rule 4):** "To manage traffic. At the busiest times and places, the charge is higher, so some drivers pick
+   another time or road, and traffic keeps moving" (OneMotoring, MOT, LTA's PIARC paper). No word on cost, fairness or revenue. The same
+   for New York: one dated fact, no result, no court case.
+7. **Basil's wrong idea ("a camera takes a photo of every car")** is the common misconception the cameras invite; it is answered in the
+   very next line ("The cameras are only the back-up"), shown with a ✗ card at the start (house rule), and the green fix comes with `cam`.
+8. **New York City** is in (the brief's optional US example) because it is official (MTA, NYC311) and current (tolls collected; NYC311
+   "remains in effect"), and it sets up the Think-about-it's New York. It is the first cut if the render runs long (section 2).
+9. **Everyday cousins: the MRT card and a pet's microchip.** Library books with RFID tags were dropped: NLB's own pages would not load
+   from the cloud (one search summary only). The MRT card is called "your card" (the episode never says EZ-Link or SimplyGo, and LTA says
+   SimplyGo EZ-Link cards do not work in the OBU, so the MRT card is shown only at the fare gate). The pet microchip carries the brief's
+   "some get their power from the reader's radio wave" idea, in AVMA's own words, and says "NOT A GPS TRACKER" on screen.
+10. **Try this: the gantry game, not the foil test.** Blocking a contactless card with foil needs a phone that can read cards with an app;
+    it is not reliable from phone to phone and invites children to read bank cards. The game is free, safe, indoors and walking, and
+    models a reader asking and a tag answering "only when asked" (the passive microchip).
+11. **Safety:** Pip's line covers road safety ("cross only at crossings, never play near roads") and devices ("never take apart a gadget
+    or its battery"). Every child in a car wears a seatbelt; nobody stands near a road or a gantry in any picture; the buddies watch from
+    the back seat.
+12. **NGSS:** 4-PS3-2, 4-PS3-4 and 4-PS4-3 fit; **4-PS4-1 is not used** because its assessment boundary excludes electromagnetic waves.
+    NCERT Class 7 Ch 3 (circuits) fits the closed-circuit idea. Radio waves, antennas and satellites are said as extra ideas, with no
+    level claimed; RFID is a bonus word on a card only.
+13. **P5 wording:** "a battery as the energy source" (house rule 30 Nov 2026: battery, never cell). The P6 chain is honest: the car's
+    battery (chemical potential energy) powers the unit's circuit (electrical energy), and its beep is sound energy (LTA: the unit's
+    notification sound; PIARC: the short beep). Radio waves are not given a P6 energy-form label.
+14. **Canada:** only 407 ETR's own facts (108 km, no toll booths, transponder signal or licence plate photo). Its opening year is not said
+    (the site says "since 1999"; other sources give 1997).
+15. **India:** FASTag in IHMCL/NHAI's own FAQ words; no toll-plaza count (the FAQ's "over 750" is old) and no claim about batteries.
+16. **USA:** "millions of drivers" and "twenty states" from the E-ZPass Group's own site (over 64 million devices; 20 states, on a card).
+17. **The Think-about-it** is word for word as asked, with "Answer next time!"; EP28 (Christmas, 22 Dec) answers it.
+18. **Length:** about 5:29 estimated (about 5:55-6:00 once voiced); section 2 lists safe trims to about 5:15.
+19. **Thumbnail A** (the car, the radio arcs, "BEEP!", Basil's face, "NO STOPPING / HOW DID IT PAY?!") is recommended; B is the four
+    devices.
+20. **Pronunciation:** FASTag, E-ZPass, "E-R-P", "four-oh-seven E-T-R". Check with Kokoro before voicing.
+21. **No mock-epic moment** this time (house rule: at most once, only where it fits). The turn (ERP 2) is played straight, music out.
+
+=== NOW WRITE IT ===
+Write the full SCRIPT_v2_socratic.md for Explored EP28 ERP (folder sau/ep27erp) as ONE ```markdown block, following every rule above: every concept reached by the buddies in 2-3 way exchanges (Heart only asks, points and names), the journey starting at human size and zooming in with scale bars for about 3:20, Basil's camera idea tested and dropped by the buddies, no relative dates, a different ending, and the Think about it "How can you keep food cold without electricity?"
