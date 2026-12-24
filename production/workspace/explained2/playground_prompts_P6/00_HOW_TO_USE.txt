@@ -1,9 +1,9 @@
 P6 EXPLAINED: PLAYGROUND PROMPTS FOR EP12 TO EP30
 19 files, one per episode. Updated 24 Dec 2026.
 
-*** SPLIT (teacher, 24 Dec: "Write here for first half. The remaining leave it to playground") ***
-EP12 to EP21: Claude Code is writing these. Do NOT run them in the Playground.
-EP22 to EP30: run these 9 in the Playground.
+*** CHANGE (teacher, 24 Dec: "just make all episodes created through playground") ***
+EP12 is already written in Claude Code. Skip it.
+EP13 to EP30: run these 18 in the Playground.
 Each file is complete: the teacher's rules, the episode plan, two example scripts,
 the 23 Dec drawing and channel rules, and the 24 Dec rules from the EP9 build.
 
@@ -31,7 +31,7 @@ TIPS
 - The free Playground credits end on 26 Dec.
 
 THE EPISODES
-(EP12 to EP21 are being written in Claude Code; their files stay here as the briefs.)
+(EP12 is done in Claude Code; its file stays here. Run EP13 to EP30.)
 EP12  Conserving Energy: Efficiently, Wastage, Renewable | How Can We Save Energy at Home? | P6 EP12
       file: P6_EP12_Conserving_Energy.txt
 EP13  Forces: Push, Pull, Contact | Can a Force Act Without Touching? | P6 EP13
