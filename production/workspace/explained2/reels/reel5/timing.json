@@ -1,0 +1,3 @@
+{"start": {"g1": 2.0, "p1": 7.8, "b1": 10.55, "p2": 13.4},
+ "beats": {"cover": 0, "ask": 0.35, "many": 1.85, "cross": 6.2, "buddies": 7.7, "why": 7.7, "exam": 17.7, "teaser": 22.3, "END": 25.0},
+ "note": "table: hook 0-3, wrong 3-7, cross 7-9, buddies 9-17, exam 17-22, teaser 22-25; here GLITCH from 2.0, cross 6.2, buddies 7.7-17.54 (the three buddy lines need 9.4 s of voice), exam 17.7, teaser 22.3"}
