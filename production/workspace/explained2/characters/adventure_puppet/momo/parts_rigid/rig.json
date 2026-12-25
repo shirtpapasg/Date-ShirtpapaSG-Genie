@@ -1,0 +1,92 @@
+{
+ "name": "momo",
+ "pad": 110,
+ "src_scale": 0.55,
+ "size": [
+  658,
+  750
+ ],
+ "order": [
+  "tail",
+  "far_arm",
+  "far_leg",
+  "near_leg",
+  "body",
+  "near_arm"
+ ],
+ "pivot": {
+  "root": [
+   240,
+   420
+  ],
+  "hip": [
+   250,
+   373
+  ],
+  "far_hip_offset": [
+   14,
+   0
+  ],
+  "far_floor_offset": -5,
+  "ankle": [
+   392,
+   486
+  ],
+  "near_shoulder": [
+   252,
+   298
+  ],
+  "far_shoulder": [
+   177,
+   270
+  ],
+  "tail_root": [
+   124,
+   402
+  ]
+ },
+ "tail_line": [
+  [
+   124,
+   402
+  ],
+  [
+   100,
+   398
+  ],
+  [
+   75,
+   385
+  ],
+  [
+   55,
+   360
+  ],
+  [
+   45,
+   330
+  ],
+  [
+   45,
+   295
+  ],
+  [
+   50,
+   265
+  ],
+  [
+   45,
+   235
+  ],
+  [
+   40,
+   212
+  ]
+ ],
+ "outline_bgr": [
+  42.06169891357422,
+  20.240604400634766,
+  29.616857528686523
+ ],
+ "note": "part PNGs share one canvas = (source picture * src_scale) + pad px margin; pivots are in scaled source picture pixels"
+}

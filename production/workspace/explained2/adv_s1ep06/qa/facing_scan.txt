@@ -1,0 +1,10 @@
+facing_scan adv_s1ep06 part 1: 6563 samples 0-656.2 s every 0.1 s; 24 FACES notes; 45 functions watched
+EYE REVIEW   180.6-182.1   ride1            mosquitoP      moves RIGHT   521 px    from e6s1.js:148<stage.js:29<advbase.js:127  [no FACES note]
+EYE REVIEW   362.7-366.1   ride2            walker         moves RIGHT  2386 px    from e6s2.js:115<stage.js:29<advbase.js:127  [no FACES note]
+EYE REVIEW   366.5-372.2   ride2            buddy0         moves RIGHT  1841 px    from lib.js:218<adv1v2.js:10<transitions.js:34  [buddy travels]
+EYE REVIEW   403.9-407.3   a3b              walker         moves LEFT   1526 px    from e6s2.js:140<stage.js:29<advbase.js:127  [no FACES note]
+EYE REVIEW   506.3-509.7   clim             walker         moves RIGHT  1357 px    from e6s3.js:51<stage.js:29<advbase.js:127  [no FACES note]
+EYE REVIEW   509.8-513.0   clim             walker         moves RIGHT  1146 px    from e6s3.js:54<stage.js:29<advbase.js:127  [no FACES note]
+EYE REVIEW   589.2-590.1   day7             limeFly        moves RIGHT   126 px    from e6s3.js:118<stage.js:29<advbase.js:127  [no FACES note]
+EYE REVIEW   606.3-611.8   close            limeFly        moves RIGHT  1100 px    from e6s3.js:139<stage.js:29<advbase.js:127  [no FACES note]
+no backwards movers (1 annotated movers face the right way, 8 for eye review)

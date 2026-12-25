@@ -1,0 +1,104 @@
+{
+ "name": "pip",
+ "pad": 60,
+ "src_scale": 1.0,
+ "size": [
+  604,
+  641
+ ],
+ "order": [
+  "tail",
+  "far_arm",
+  "far_leg",
+  "near_leg",
+  "body",
+  "near_arm"
+ ],
+ "pivot": {
+  "root": [
+   283,
+   400
+  ],
+  "hip": [
+   283,
+   345
+  ],
+  "far_hip_offset": [
+   14,
+   0
+  ],
+  "far_floor_offset": -5,
+  "ankle": [
+   311,
+   482
+  ],
+  "near_shoulder": [
+   268,
+   299
+  ],
+  "far_shoulder": [
+   416,
+   297
+  ],
+  "tail_root": [
+   172,
+   390
+  ]
+ },
+ "tail_line": [
+  [
+   172,
+   390
+  ],
+  [
+   140,
+   399
+  ],
+  [
+   105,
+   396
+  ],
+  [
+   70,
+   376
+  ],
+  [
+   45,
+   336
+  ],
+  [
+   38,
+   290
+  ],
+  [
+   50,
+   245
+  ],
+  [
+   80,
+   211
+  ],
+  [
+   115,
+   199
+  ],
+  [
+   145,
+   215
+  ],
+  [
+   158,
+   245
+  ],
+  [
+   150,
+   270
+  ]
+ ],
+ "outline_bgr": [
+  77.0,
+  51.0,
+  48.0
+ ],
+ "note": "part PNGs share one canvas = (source picture * src_scale) + pad px margin; pivots are in scaled source picture pixels"
+}

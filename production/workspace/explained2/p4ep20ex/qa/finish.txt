@@ -1,0 +1,7 @@
+p4ep20_ex.mp4 293.383333 s
+    I:         -16.1 LUFS
+decode check:
+decode errors: 0
+    Peak:       -3.6 dBFS
+1920,1080,60/1,17603
+FINISHED

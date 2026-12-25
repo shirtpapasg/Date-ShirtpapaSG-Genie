@@ -1,0 +1,18 @@
+(() => { const L = (x, y, s, z = 26) => T(x, y, s, z, "#F0E6D2", { a: "start", w: 600 }); let s = `<rect width="1920" height="1080" fill="#5B6472"/><rect x="0" y="470" width="1920" height="8" fill="#4A525E"/><rect x="0" y="800" width="1920" height="8" fill="#4A525E"/>`;
+ const g = 450, h = 330;
+ s += L(20, 34, "PEOPLE: front, three-quarter, kneel, sit, crouch, the Gadget Seller (face never shown)");
+ s += pp(0, "ayu", 130, g, h, { still: 1 }) + pp(0, "guide", 400, g, h, { still: 1, turn: 1, aR: [150, -330], pointR: 1 }) + pp(0, "lee", 700, g, h, { still: 1, pose: "kneel", aR: [120, -210], gripR: "flat" })
+  + pp(0, "siti", 990, g, h, { still: 1, pose: "sit", grey: 1, blueLip: 1, mood: "ill", newT: 1, aL: [40, -120], aR: [-30, -110] }) + pp(0, "climber", 1290, g, h, { still: 1, pose: "crouch" }) + pp(0, "fog", 1560, g, h, { still: 1, aR: [110, -300], gripR: "point" }) + pp(0, "ayu", 1780, g, 300, { still: 1, pose: "sit", mood: "pain", newT: 1, aL: [96, -50], aR: [130, -60], gripL: "fist", gripR: "fist", strap: 1 });
+ s += L(20, 510, "SIDE VIEW (they face the way they go): four frames of the step, a hand on the rope uphill, a limp, lying", 24);
+ const g2 = 780, h2 = 250;
+ s += ropeP([800, 640], [1270, 568], 10, 7);
+ s += [0, 1, 2, 3].map((i) => evac(0, 2, 110 + i * 170, g2, h2, { side: 1, walkPh: i * Math.PI / 2, pack: "#8A5A3A", ph: 0 })).join("") + [0, 1].map((i) => evac(0, i + 3, 880 + i * 200, g2 - i * 30, h2, { side: 1, walkPh: 1 + i * 2, slope: .18, pack: "#6A7A4A", ph: 0, aR: [78, -250], gripR: "fist" })).join("") + pp(0, "ayu", 1330, g2, h2, { side: 1, walkPh: 2.4, flip: true, strap: 1, limp: 1 })
+  + stretcher(1480, 1900, g2 - 60, 60) + lyOn(0, AYL({ who: undefined }), 1700, g2 - 60, .78);
+ s += L(20, 842, "HANDS: open, flat, fist, grip, pinch, point; gloves") + L(700, 842, "PAWS (inserts only): open, grip, pinch, point") + L(1500, 842, "GLITCH: gripper");
+ const hk = ["open", "flat", "fist", "fist", "pinch", "point"];
+ s += ropeP([395, 862], [395, 1070], 0, 8) + TF(520, 930, 1, needleP(120, { w: 5 })) + TF(520, 1020, 1, needleP(120, { w: 5 }));
+ hk.forEach((k, i) => { if (i === 3) { s += HANDW(395, 960, -90, 1.5, "#C98F68", "fist", 1, "#B0425F") + HANDW(395, 1058, -90, 1.5, "#3A3F45", "fist", 1, "#8C3524"); return; } const x = 40 + i * 118; s += HANDW(x, 930, 0, 1.5, "#C98F68", k, -1, "#B0425F") + HANDW(x, 1020, 0, 1.5, "#3A3F45", k, -1, "#8C3524"); });
+ ["pip", "momo", "basil"].forEach((w, r) => ["open", "grip", "pinch", "point"].forEach((k, i) => { s += pawIn(w, [790 + i * 185, 892 + r * 70], 0, .72, k, { len: 70 }); }));
+ s += `<g transform="translate(1500 900) scale(.9)">${g3Grip(22)}</g><g transform="translate(1500 1000) scale(.9)">${g3Grip(4)}</g>`;
+ const A = g3Arms(0, 1790, 1060, 250, false, [1738, 1004], [1842, 1004], 14, 14, 1); s += g3(0, 1790, 1060, 250, { pose: "bare", still: 1, face: "happy" }) + A[0] + TF(1790, 1004, .34, magnetP(120)) + A[1];
+ return s; })()

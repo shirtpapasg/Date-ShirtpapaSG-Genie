@@ -1,0 +1,1 @@
+cast2(0, "siti", 400, 700, 400, { still: 1, pose: "sit", _test: { noHips: 1 } })

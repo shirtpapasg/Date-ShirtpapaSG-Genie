@@ -1,0 +1,211 @@
+// thumb_p4ex.js: the P4 "TheOneApp, Explained" thumbnails in the proven P3 v2 buddy style (THUMBNAIL_V2.md, "P4 Explained thumbnails").
+//   NODE_PATH=$(npm root -g) node thumb_p4ex.js all | p4ep05ex [p4ep06ex ...]   writes p4epNNex/thumb_buddy.jpg (1280x720; thumb_ex.jpg is kept)
+//   NODE_PATH=$(npm root -g) node thumb_p4ex.js sheet                            qa/thumb_p4ex_sheet.jpg: old thumb_ex.jpg vs new, 640 px + 320 px
+// It reuses thumb_v2.js (make(): the cut-outs from the episode's own engine page, the burst, the sticker outline, the words, the tag).
+// Nothing here uploads anything: putting a thumbnail on YouTube is a separate, deliberate step after the teacher's OK.
+// Buddies: the P4 episodes use the v2 paintings of Momo and Basil (p4ep02/spr = characters/sprites/poses/*_v2_* at x.75), Basil's painted
+// detective set (basil_det_*) only in P4 EP3, and Pip's plain painting with his P4 goggles (items_options.js option C), which the engine
+// draws on the painting: so Pip is cut out of the episode's own page with buddy0() (the painting + goggles, nothing redrawn).
+process.env.TMPDIR = '/dev/shm';   // scratch cut-outs in RAM, not on the (nearly full) disk
+const path = require('path'), fs = require('fs');
+const { chromium } = require('playwright');
+const V2 = require('./thumb_v2.js');
+const ROOT = __dirname, INK = '#1E1638';
+
+// Pip as the episode draws him: the painting plus his goggles (item C), still, no shadow, no name tag, no rim light
+const PIP = `buddy0("pip", 960, 1040, 680, -5, { pose: "surprised", keepPose: true, still: true, shadow: false, tag: false, notag: true, rim: false, nofx: true })`;
+// the buddy at the left, as in every P3 v2 thumbnail
+const BUD = { line: '#fff', lw: 9, glow: INK };
+const buddy = (name) => name === 'pip' ? { cut: '_pip', x: -24, y: 128, h: 630, ...BUD } : { buddy: name, x: name.startsWith('basil') ? -40 : -30, y: 128, h: 630, ...BUD };
+const W2 = (a, b, o = {}) => [{ t: a, x: 1250, y: o.y1 || 112, size: o.s1 || 116, fill: '#FFFFFF', rot: -3, anchor: 'end' }, { t: b, x: 1256, y: o.y2 || 240, size: o.s2 || 146, fill: '#FFD60A', rot: -3, anchor: 'end' }];
+
+/* One entry per episode (EP15 added 30 Nov: Momo surprised, a lime burst, WHICH SHADOW?, the torch and the three objects, no shadows shown;
+   EP16 added 30 Nov: Basil surprised, a coral burst, GIANT SHADOW?, the torch and Basil's tiny paw-shadow dragon on the lit wall;
+   EP18 added 30 Nov: Momo surprised (plain painting), an orange-red burst, HOW HOT?, an iced and a warm bowl and a thermometer;
+   EP19 added 30 Nov: Basil surprised (plain painting), a violet-purple burst, WHICH IS HOTTER?, the big mug and the small cup with heat lines and a ?;
+   EP20 added 30 Nov: Pip surprised (plain painting, no goggles), an icy teal burst, DOES COLD FLOW?, a big ice cube on a paw and a ?;
+   EP21 added 30 Nov: Momo surprised (plain painting), a lime burst, WHY PLASTIC?, a metal pot with its long plastic handle and a ?;
+   EP22 added 30 Nov: Basil surprised (plain painting), a hot magenta burst, STUCK LID?, the kaya jar with its metal lid and a ?;
+   EP1 (the new Explained P4 EP1) added 30 Nov: Momo surprised (plain painting), a cyan burst, EVERY PART?, her bike upside down with its chain off and a ?;
+   EP2 (the new Explained P4 EP2) added 30 Nov: Pip surprised (plain painting, no goggles), a purple burst, WHERE'S ITS FOOD?, the basil plant with the biscuit in its soil and a ?;
+   EP17 added 30 Nov: Pip surprised (goggles whole), a sky-blue burst, WHICH SHAPE?, the party hat in the torch beam, tip to the torch, a ? where
+   its shadow would be: nothing of the answer):
+   ep        the episode folder (its page.html draws the cuts: every drawing function of that episode is available; see its s3.js window.THUMB)
+   buddy     a pose file in characters/sprites/poses/ without .png (basil_v2_surprised, momo_v2_surprised, basil_det_shocked) or 'pip'
+   bg        the burst: { c: [centre, middle, edge], at: [x, y], rays }: a different colour from the episode before
+   cuts      name -> SVG expression run in the episode page (world 1920x1080; the cut is clipped to that frame)
+   layers    the subject cut-outs (back to front); the buddy is added on top
+   words     1-3 words, a question that never gives the answer */
+const P4 = {
+  p4ep03ex: { buddy: 'basil_det_shocked',
+    bg: { c: ['#FFF3A6', '#FFB21F', '#D9480F'], at: [860, 430], rays: .22 },
+    cuts: { leaf: `TF(960, 540, 2.9, '<g transform="rotate(-14) translate(-150 0)">' + hibLeaf({ id: "th", glow: 1 }) + '</g>')` },
+    layers: [{ cut: 'leaf', x: 470, y: 250, w: 730, line: '#fff', lw: 8, glow: INK }],
+    words: W2('WHOSE', 'LEAF?') },
+  p4ep04ex: { buddy: 'pip',
+    bg: { c: ['#EBD9FF', '#8B4DF0', '#3F1C96'], at: [860, 430], rays: .22 },
+    cuts: { cactus: `TF(960, 1060, 1.55, cactusE4(0, { spineHi: .7 }))` },
+    layers: [{ cut: 'cactus', x: 630, y: 262, h: 540, line: '#fff', lw: 8, glow: INK }],
+    words: W2('CACTUS', 'LEAVES?!', { s1: 112, s2: 136 }) },
+  p4ep05ex: { buddy: 'momo_v2_surprised',
+    bg: { c: ['#D8F6FF', '#38B6FF', '#1B3FA0'], at: [860, 430], rays: .22 },
+    cuts: { body: `TF(960, 2272, 2.3, bodyE5(1.3, { lit: { resp: 1, circ: 1, skel: .25, musc: .3, dig: 1 }, base: .2, flow: 1, food: 1 }))` },
+    layers: [{ cut: 'body', x: 530, y: 252, h: 480, line: '#fff', lw: 8, glow: INK }],
+    words: W2('HOW MANY', 'SYSTEMS?', { s1: 104, s2: 128, y1: 106, y2: 226 }) },
+  p4ep06ex: { buddy: 'basil_v2_surprised',
+    bg: { c: ['#FFE6F2', '#FF6FA8', '#7A1E5A'], at: [860, 430], rays: .22 },
+    cuts: { side: `TF(1000, 1180, 1.5, sideE6(1.3, { lit: { mouth: .7, teeth: .6, saliva: .8, gullet: 1, stomach: 1 }, base: .6, open: 1 })) + TF(1000 + 1.5 * 250, 1180 - 1.5 * 476, .95, '<g transform="rotate(-8)">' + spoonE6(1) + '</g>')` },
+    layers: [{ cut: 'side', x: 600, y: 240, h: 490, line: '#fff', lw: 8, glow: INK }],
+    words: W2('STARTS', 'WHERE?') },
+  p4ep07ex: { buddy: 'momo_v2_surprised',
+    bg: { c: ['#EFFFD2', '#7CCB2E', '#1F5A1E'], at: [860, 430], rays: .22 },
+    cuts: { gut: `'<defs><clipPath id="thz"><circle cx="1330" cy="560" r="470"/></clipPath></defs><circle cx="1330" cy="560" r="470" fill="#FFF1DA"/><g clip-path="url(#thz)">' + TF(1360, 500 + 2.5 * 520, 2.5, frontE7(1.3, { lit: { small: 1, large: .8, stomach: .3 }, base: .7, food: .4 })) + '</g>'` },
+    layers: [{ cut: 'gut', x: 570, y: 244, h: 470, line: '#fff', lw: 8, glow: INK }],
+    words: W2('WHERE', 'NEXT?') },
+  p4ep08ex: { buddy: 'pip',
+    bg: { c: ['#FFF27A', '#FF9A1F', '#D9480F'], at: [860, 430], rays: .22 },
+    cuts: { tank: `TF(960, 1000, 1.25, tankE8(1.3, { cup: true, airLit: .55, stand: false }))` },
+    layers: [{ cut: 'tank', x: 545, y: 266, h: 458, line: '#fff', lw: 8, glow: INK }],
+    words: W2('IS AIR', 'MATTER?', { s2: 140 }) },
+  p4ep09ex: { buddy: 'basil_v2_surprised',
+    bg: { c: ['#FFE1E1', '#FF3B3B', '#7A0F1C'], at: [860, 430], rays: .22 },
+    cuts: { syr: `syrHand(1.3, 1000, 380, 1.2, 0) + syrHand(1.3, 1000, 720, 1.2, 0, { water: true })` },
+    layers: [{ cut: 'syr', x: 520, y: 300, w: 740, line: '#fff', lw: 8, glow: INK }],
+    words: W2('WHICH ONE', 'SQUASHES?', { s1: 108, s2: 128 }) },
+  p4ep10ex: { buddy: 'momo_v2_surprised',
+    bg: { c: ['#D9FFF6', '#1FC9B0', '#0B4F57'], at: [860, 430], rays: .22 },
+    cuts: { rig: `TF(880, 980, 1.25, rigE10(1.3, { read: "?", soft: .3, pumpX: 430 }))` },
+    layers: [{ cut: 'rig', x: 480, y: 300, w: 600, line: '#fff', lw: 8, glow: INK }],
+    words: W2('CAN YOU', 'WEIGH AIR?', { s1: 112, s2: 132 }) },
+  p4ep11ex: { buddy: 'pip',
+    bg: { c: ['#D8F6FF', '#38B6FF', '#1B3FA0'], at: [860, 430], rays: .22 },
+    cuts: { cyl: `TF(960, 1075, 1.55, cylE11(1.3, { v: 50, rock: { y: -430 }, strTop: -700 }))` },
+    layers: [{ cut: 'cyl', x: 640, y: 236, h: 476, line: '#fff', lw: 8, glow: INK }],
+    words: W2('HOW MUCH', 'SPACE?', { s1: 116, s2: 150 }) },
+  p4ep12ex: { buddy: 'momo_v2_surprised',
+    bg: { c: ['#FFE0F6', '#E8259B', '#5E0B4A'], at: [860, 430], rays: .22 },
+    cuts: { pair: `TF(600, 960, 1.05, ebalE10(1.3, { read: "50", on: ballP(1.3, { r: 92 }) })) + TF(1330, 960, 1.05, ebalE10(1.3, { read: "?", on: pancakeP(1.3, { r: 92, id: "th" }) }))` },
+    layers: [{ cut: 'pair', x: 470, y: 330, w: 770, line: '#fff', lw: 8, glow: INK }],
+    words: W2('SAME', 'MASS?', { s1: 124, s2: 160 }) },
+  p4ep13ex: { buddy: 'basil_v2_surprised',
+    bg: { c: ['#FFF6C2', '#FFB000', '#A8430A'], at: [860, 430], rays: .22 },
+    cuts: { pair: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#16205A"/>' + TF(0, 0, 1, moonP(190)) + TF(640, 120, 1.25, '<g transform="rotate(-8)">' + leafP(460) + '</g>') + TF(650, 30, 1.0, fireflyP(1.3, { lit: 1 })))` },
+    layers: [{ cut: 'pair', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('OWN', 'LIGHT?', { s1: 124, s2: 160 }) },
+  p4ep14ex: { buddy: 'pip',
+    bg: { c: ['#F1E2FF', '#9B4DFF', '#3A0E7A'], at: [860, 430], rays: .22 },
+    cuts: { pair: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#16205A"/>' + TF(60, 300, 1.55, bookP(1.3)) + TF(700, -10, 1.75, eyeP(1.3, { look: -30, ph: 2 })) + T(390, 40, '?', 240, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'pair', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('SEE', 'HOW?', { s1: 130, s2: 170 }) },
+  p4ep15ex: { buddy: 'momo_v2_surprised',
+    bg: { c: ['#F4FFD9', '#8BD62A', '#2F6B0E'], at: [860, 430], rays: .22 },
+    cuts: { trio: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#232A5A"/><ellipse cx="330" cy="-40" rx="640" ry="300" fill="url(#e15Spot)"/><path d="M-130 40 L1000 -250 L1000 330 L-130 80Z" fill="#FFF3C0" opacity=".22"/>' + TF(-290, 60, 1.05, torchP(1.3, { on: 1 })) + TF(90, 300, .66, boardP(1.3, "wood")) + TF(380, 300, .66, boardP(1.3, "paper")) + TF(670, 300, .66, boardP(1.3, "glass")) + T(380, -110, '?', 230, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'trio', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('WHICH', 'SHADOW?', { s1: 122, s2: 140 }) },
+  p4ep16ex: { buddy: 'basil_v2_surprised',
+    bg: { c: ['#FFE6DC', '#FF5A36', '#8A1A0E'], at: [860, 430], rays: .22 },
+    cuts: { wall: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#232A5A"/><ellipse cx="520" cy="0" rx="430" ry="290" fill="url(#e15Spot)"/><path d="M-160 40 L1000 -250 L1000 330 L-160 80Z" fill="#FFF3C0" opacity=".16"/><clipPath id="thw16"><ellipse cx="520" cy="0" rx="410" ry="270"/></clipPath><g clip-path="url(#thw16)">' + TF(540, 10, .3, shDragon(1.3, SHC, .5)) + '</g>' + TF(-300, 60, 1.05, torchP(1.3, { on: 1 })) + T(150, -120, '?', 220, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'wall', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('GIANT', 'SHADOW?', { s1: 124, s2: 140 }) },
+  p4ep17ex: { buddy: 'pip',
+    bg: { c: ['#E0F4FF', '#3BA9F5', '#123E8C'], at: [860, 430], rays: .22 },
+    cuts: { hat: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#232A5A"/><ellipse cx="560" cy="0" rx="420" ry="290" fill="url(#e15Spot)"/><path d="M-160 40 L1000 -250 L1000 330 L-160 80Z" fill="#FFF3C0" opacity=".18"/>' + TF(-300, 60, 1.05, torchP(1.3, { on: 1 })) + hatP(1.3, coneG([300, 40, 0], [-1, -.12, -.5], 150, 330), {}) + T(820, 110, '?', 340, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'hat', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('WHICH', 'SHAPE?', { s1: 124, s2: 150 }) },
+  // EP18 added 30 Nov: Momo surprised (momo_v2_surprised: her plain orange painting, = p4ep02/spr/momo_surprised; the buddies wear no items), a warm orange-red burst (EP17 sky-blue), HOW HOT?,
+  // an ICED bowl and a WARM bowl with a laboratory thermometer between them: nothing of the answer (one warm, one cool)
+  p4ep18ex: { buddy: 'momo_v2_surprised',
+    bg: { c: ['#FFF0D6', '#FF6A1A', '#9A2208'], at: [860, 430], rays: .22 },
+    cuts: { bowls: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#23305E"/>' + bowlAt(1.3, -90, 280, 1.2, { kind: "iced", tag: "ICED", tagX: 0 }) + bowlAt(1.3, 640, 280, 1.2, { kind: "warm", tag: "WARM", tagX: 0 }) + TF(275, 250, .62, thermoE18(1.3, { T: 30, numSize: 24 })) + T(940, -40, '?', 300, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'bowls', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('HOW', 'HOT?', { s1: 130, s2: 170 }) },
+  // EP19 added 30 Nov: Basil surprised (basil_v2_surprised: his plain painting, no items), a violet-purple burst (EP18 orange-red), WHICH IS
+  // HOTTER?, the big mug and the small cup of cocoa with wiggly heat lines (as in the video; no steam) and a ?: nothing of the answer (the same)
+  p4ep19ex: { buddy: 'basil_v2_surprised',
+    bg: { c: ['#F3E6FF', '#9B4DFF', '#3A0F8C'], at: [860, 430], rays: .22 },
+    cuts: { cups: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#2A1F5E"/>' + heatOut19(1.3, -40, -40, [-150, -115, -80, -45, -15], 190, 330, { w: 16, amp: 16 }) + heatOut19(1.3, 640, 90, [-150, -115, -80, -45, -15], 130, 250, { w: 14, amp: 14 }) + vesAt(mugE19(1.3), -40, 290, 1.45) + vesAt(cupE19(1.3, { hs: -1 }), 640, 290, 1.45) + T(320, 40, '?', 300, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'cups', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('WHICH IS', 'HOTTER?', { s1: 118, s2: 160 }) },
+  // EP20 added 30 Nov: Pip surprised (his plain painting: noitems.js, no goggles), an icy teal burst (EP19 violet-purple), DOES COLD FLOW?, a big ice
+  // cube held in Basil's paw (the episode's paw, palm up), drops falling, and a ?: no heat lines and no arrows, so nothing of the answer
+  p4ep20ex: { buddy: 'pip',
+    bg: { c: ['#E3FFFC', '#19C3C8', '#0B4F66'], at: [860, 430], rays: .22 },
+    cuts: { ice: `TF(620, 540, 1, '<defs><clipPath id="th20c"><rect x="-430" y="-330" width="1460" height="660" rx="60"/></clipPath></defs><rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#163A5E"/><g clip-path="url(#th20c)">' + TF(330, 180, 1.05, pawUp20()) + TF(342, 180 - 160, 1, iceCube20(1.3, 310)) + TF(330, 180, 1.05, pawUp20({ front: 1 })) + drop20(250, 270, 20) + drop20(420, 300, 16) + '</g>' + T(820, 40, '?', 320, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'ice', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('DOES COLD', 'FLOW?', { s1: 112, s2: 170 }) },
+  // EP21 added 30 Nov: Momo surprised (momo_v2_surprised: her plain orange painting, no items), a lime burst (EP20 icy teal), WHY PLASTIC?, a metal pot
+  // with its long plastic handle close up (no flame, no heat lines) and a ?: nothing of the answer
+  p4ep21ex: { buddy: 'momo_v2_surprised',
+    bg: { c: ['#F6FFD9', '#8CD42A', '#2C6A10'], at: [860, 430], rays: .22 },
+    cuts: { pot: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#22304F"/>' + TF(20, 280, 1.35, potStove21(1.3, { flame: false })) + T(560, -110, '?', 260, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'pot', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('WHY', 'PLASTIC?', { s1: 140, s2: 150 }) },
+  // EP22 added 30 Nov: Basil surprised (basil_v2_surprised: his plain painting, no items), a hot magenta burst (EP21 lime), STUCK LID?, the kaya
+  // jar close up with its metal lid on (no water, no heat lines, no arrows) and a ?: nothing of the answer
+  p4ep22ex: { buddy: 'basil_v2_surprised',
+    bg: { c: ['#FFE3F6', '#F0289A', '#6E0A4A'], at: [860, 430], rays: .22 },
+    cuts: { jar: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#3A1F4F"/>' + TF(330, 320, 2.25, jarE22(1.3, {})) + T(800, 0, '?', 320, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'jar', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('STUCK', 'LID?', { s1: 140, s2: 176 }) },
+  // EP1 added 30 Nov (the new Explained P4 EP1, the systems opener): Momo surprised (momo_v2_surprised: her plain orange painting, no scarf), a cyan
+  // burst (3B, the next in the playlists, is Basil on orange; EP22 Basil on hot magenta), EVERY PART?, Momo's bike upside down on its mat with its
+  // chain hanging loose off the gears, and a ?: nothing of the answer (no wheel spinning, no motion lines)
+  p4ep01ex: { buddy: 'momo_v2_surprised',
+    bg: { c: ['#E0FBFF', '#1FC8E8', '#0B5A7A'], at: [860, 430], rays: .22 },
+    cuts: { bike: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#EAF6FF"/>' + TF(280, 270, 1.4, matE01(900) + bikeUD01(1.3, { chain: 0 })) + T(880, 40, '?', 300, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'bike', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('EVERY', 'PART?', { s1: 140, s2: 176 }) },
+  // EP2 added 30 Nov (the new Explained P4 EP2, the plant system): Pip surprised (his plain painting from the episode's page: no goggles), a
+  // saturated purple burst (EP1 before it is Momo on cyan, 3B after it Basil on orange), WHERE'S ITS FOOD?, the potted sweet basil plant with
+  // the biscuit pressed into its soil, and a ?: nothing of the answer (no light, no leaf glow)
+  p4ep02ex: { buddy: 'pip',
+    bg: { c: ['#F3E4FF', '#9B3DF0', '#3E0E7A'], at: [860, 430], rays: .22 },
+    cuts: { plant: `TF(620, 540, 1, '<rect x="-200" y="-300" width="1000" height="600" rx="60" fill="#FFF3DC"/>' + TF(250, 285, .8, potPlant02(1.3, { biscuit: [-96, 1.55] })) + T(640, 60, '?', 260, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'plant', x: 480, y: 262, w: 740, line: '#fff', lw: 8, glow: INK }],
+    words: W2("WHERE'S", 'ITS FOOD?', { s1: 136, s2: 150 }) },
+  // P5 EP1 added 30 Nov (the new Explained P5 EP1, reproduction; chip 'P5'): Basil surprised (basil_v2_surprised: his plain painting, no items),
+  // a saturated orange burst (the video before it in both playlists, the old P5 "Why Does Ice Stay At 0 °C" Lfl_1J8Wgjo, has no buddy and a
+  // grey-lavender picture), MORE GUPPIES?, the class guppy tank with a thick cloud of fish food on the water and a ?: nothing of the answer
+  // (no newborns, no parents)
+  p5ep01ex: { buddy: 'basil_v2_surprised', chip: 'P5',
+    bg: { c: ['#FFF0D6', '#FF8A1F', '#9A3A06'], at: [860, 430], rays: .22 },
+    cuts: { tank: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#FFF3DC"/>' + TF(300, 300, 2.0, tank51(1.3, { flakes: 1 })) + T(860, 40, '?', 300, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'tank', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('MORE', 'GUPPIES?', { s1: 150, s2: 150 }) },
+  // P5 EP3 added 1 Dec (the new Explained P5 EP3, flower parts and pollination; chip 'P5'): Momo surprised (momo_v2_surprised: her plain orange
+  // painting, no items), a saturated lime burst (P5 EP1 before it is Basil on orange; P5 EP2 will be Pip on teal), WHAT JOB?, the honeybee dusted
+  // with pollen on a pink lily and a ?: nothing of the answer (no arrow, no stigma close-up, no word "pollination")
+  p5ep03ex: { buddy: 'momo_v2_surprised', chip: 'P5',
+    bg: { c: ['#F6FFD9', '#8CD42A', '#2C6A10'], at: [860, 430], rays: .22 },
+    cuts: { bee: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#E4F5FF"/>' + TF(200, 120, .68, lily53(1.3, { stem: false, dust: 1 })) + TF(330, -40, 1.75, bee53(1.3, { legs: "land", dust: 14, dustR: 9 }), -8) + T(880, 40, '?', 300, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'bee', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('WHAT', 'JOB?', { s1: 150, s2: 170 }) },
+  // P5 EP4 added 1 Dec (the new Explained P5 EP4, fertilisation in plants; chip 'P5'): Basil surprised (basil_v2_surprised: his plain painting,
+  // no items), a saturated magenta burst (P5 EP3 before it is Momo on lime), SEEDS FIRST? (Basil's wrong idea as a question), a white chilli
+  // flower on its branch, the little SEEDS bag and a ?: nothing of the answer (no fruit, no withering, no cells)
+  p5ep04ex: { buddy: 'basil_v2_surprised', chip: 'P5',
+    bg: { c: ['#FFE3F6', '#E8249A', '#650A48'], at: [860, 430], rays: .22 },
+    cuts: { flower: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#FFF3DC"/>' + '<path d="M-420 -250 Q100 -300 560 -230" stroke="#3E7A2A" stroke-width="40" fill="none" stroke-linecap="round"/><path d="M-420 -250 Q100 -300 560 -230" stroke="#6FB04A" stroke-width="24" fill="none" stroke-linecap="round"/>' + TF(-250, -268, 2.4, leaf54(120), 25) + TF(430, -236, 2.2, leaf54(110), -30) + '<path d="M180 -262 Q220 -240 210 -200" stroke="#4E8A35" stroke-width="16" fill="none" stroke-linecap="round"/>' + TF(210, -200, 4.6, flowerHang54(1.3, { grains: 3 })) + TF(660, 70, 1.5, seedsBag54(), 6) + T(900, 40, '?', 300, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'flower', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('SEEDS', 'FIRST?', { s1: 150, s2: 160 }) },
+};
+const OUT = (ep) => `${ep}/thumb_buddy.jpg`, OLD = (ep) => `${ep}/thumb_ex.jpg`;
+// register each entry with thumb_v2.js under its folder name
+for (const [ep, e] of Object.entries(P4)) {
+  const cuts = { ...e.cuts }; if (e.buddy === 'pip') cuts._pip = PIP;
+  V2.THUMBS[ep] = { ep, part: 1, chip: e.chip || 'P4', out: OUT(ep), old: OLD(ep), bg: e.bg, cuts, layers: [...e.layers, buddy(e.buddy)], words: e.words };
+}
+
+// the sheet: one row per episode: OLD (thumb_ex.jpg) and NEW (thumb_buddy.jpg) at 640 px, then a row of every NEW at 320 px
+async function sheet(b) { const eps = Object.keys(P4).filter((ep) => fs.existsSync(path.join(ROOT, OUT(ep)))), u = (f) => 'file://' + path.join(ROOT, f) + '?' + Date.now();
+  const rows = eps.map((ep) => `<div class="r"><div><p>${ep}: OLD (thumb_ex.jpg)</p><img src="${u(OLD(ep))}" width="640" height="360"></div><div><p>NEW: ${P4[ep].words.map((w) => w.t).join(' ')} · ${P4[ep].buddy.replace(/_/g, ' ')}</p><img src="${u(OUT(ep))}" width="640" height="360"></div></div>`).join('');
+  const small = `<p style="padding:0 25px">at 320 px (a phone feed)</p><div class="r" style="flex-wrap:wrap">${eps.map((ep) => `<div><img src="${u(OUT(ep))}" width="320" height="180"><p style="font-size:16px">${ep}</p></div>`).join('')}</div>`;
+  const W = 1360, html = `<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#0F0F0F;font:700 20px sans-serif;color:#fff;width:${W}px}.r{display:flex;gap:25px;padding:10px 25px}p{margin:8px 0 6px}img{display:block;border-radius:10px}</style>${rows}${small}`;
+  const tmp = path.join(process.env.TMPDIR, 'thumb_p4ex_sheet.html'); fs.writeFileSync(tmp, html);
+  const p = await b.newPage({ viewport: { width: W, height: 300 } }); await p.goto('file://' + tmp); await p.waitForLoadState('networkidle');
+  fs.mkdirSync(path.join(ROOT, 'qa'), { recursive: true }); await p.screenshot({ path: path.join(ROOT, 'qa/thumb_p4ex_sheet.jpg'), type: 'jpeg', quality: 85, fullPage: true }); await p.close(); console.log('qa/thumb_p4ex_sheet.jpg'); }
+
+if (require.main === module) (async () => { let a = process.argv.slice(2); if (!a.length) { console.log('node thumb_p4ex.js <' + Object.keys(P4).join('|') + '|all|sheet> ...'); return; }
+  if (a.includes('all')) a = [...Object.keys(P4), 'sheet']; const b = await chromium.launch();
+  try { for (const k of a) if (k === 'sheet') await sheet(b); else { if (!P4[k]) throw new Error('no entry: ' + k); await V2.make(b, k); } } finally { await b.close(); } })();
+module.exports = { P4, sheet };
