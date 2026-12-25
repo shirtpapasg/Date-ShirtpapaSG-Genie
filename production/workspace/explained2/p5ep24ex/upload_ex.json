@@ -1,0 +1,41 @@
+{
+ "key": "explained-p5-ep24-circuit-diagrams",
+ "parts": [
+  {
+   "key": "explained-p5-ep24-circuit-diagrams",
+   "file": "/dev/shm/p5ep24ex/p5ep24_ex.mp4",
+   "thumb": "/home/user/Date-ShirtpapaSG-Genie/production/workspace/explained2/p5ep24ex/thumb_buddy.jpg",
+   "title": "Circuit Diagrams: Circuit Symbols, Open Switch | Can You Build a Circuit From a Map? | P5 EP24",
+   "description": "Momo builds a circuit from her worksheet's drawing and waits for the bulb to light. Can you build a circuit from a map? Zoom in with Heart, Pip, Momo and Basil on the circuit symbols: a battery, a bulb, a wire and a switch. Then shrink down and ride along a circuit diagram, round its neat corners. Plus a real circuit and its circuit diagram side by side, and how to build one from the other.\n\n👍 Grown-ups: if this helped, please like and subscribe for the next adventure! 🔔\n\nIn this video:\n0:00 What is Momo doing?\n0:21 The big question: pick 1, 2 or 3\n1:04 ZOOM IN! Circuit symbols\n1:41 Ride along a circuit diagram\n2:17 A real circuit and its diagram\n2:57 Spot the mistake: Basil's notes\n3:38 The answer: the open switch is a gap\n4:16 Momo closes the switch, key words and Now you know!\n\nKey words: circuit symbol, battery, closed circuit, circuit diagram, open switch.\nThe words that earn marks: The different parts of an electric circuit can be represented by different circuit symbols. A circuit diagram makes use of circuit symbols to represent an electric circuit. An open circuit has a gap in the circuit.\n\nFor parents: children pick an answer with their fingers before it is explained, then compare a real circuit and its circuit diagram side by side. Primary 5 Science (Singapore Primary Science Syllabus 2023), Systems: the different parts of an electric circuit can be represented by different circuit symbols, and a circuit diagram makes use of circuit symbols to represent an electric circuit; simple circuits can be built from circuit diagrams. In the United States, a builder follows a blueprint for a treehouse: not a photo, but a plan anyone can read. Safety: build circuits with batteries only, never the power socket. Also fits US NGSS 3-5-ETS1-2.\nTry it: draw the circuit of a torch for someone at home with a ruler, and explain each symbol.\n\nTheOneApp, Explained: Singapore primary science, made fun. Play along with Pip, Basil and Momo: show fingers to lock in and see whose score is highest at the end!\n\n#PrimaryScience #Singapore #CircuitDiagram #TheOneAppExplained",
+   "tags": [
+    "circuit diagrams",
+    "circuit symbols",
+    "battery symbol",
+    "closed circuit",
+    "bulb symbol",
+    "switch symbol",
+    "open switch",
+    "how to draw a circuit diagram",
+    "build a circuit from a diagram",
+    "primary 5 science electrical systems",
+    "P5 science circuit diagram",
+    "grade 5 science",
+    "science for kids",
+    "singapore science",
+    "theoneapp explained"
+   ],
+   "publishAt": "2026-12-23T10:00:00Z"
+  }
+ ],
+ "playlists": [
+  {
+   "id": "PLNNQRWTNOoB8",
+   "after": "GGdxpg2kZfg"
+  },
+  {
+   "id": "PLPfEuT7l4KjI",
+   "after": "GGdxpg2kZfg"
+  }
+ ],
+ "_note": "P5 EP24 'Circuit Diagrams: can you build a circuit from a map?', the new TheOneApp, Explained episode for P5 EP24 (built 10 Dec 2026 from the vault script Plans/videos/P5-new/p5_ep24_explained_script.md v6: the cold open (Momo has built a circuit from the diagram on her worksheet, the switch left open just as drawn, sure that the batteries are there so it will light) and its payoff (Momo closes the switch: 'Close the switch, close the gap. It lights!'); three Mark Sentence cards (Pip, Momo, Pip: each read by the buddy who learnt it; never Heart); three MY NOTES statements on Basil's easel (the wrong one, line 2: a circuit diagram must look like a picture of the real parts, fixed to: uses circuit symbols, not pictures); the SAFE HANDS badge after card 3; the music at 10% under both countdown rings; every buddy line in its talking painting; the Spark Zap shrink onto the diagram's battery symbol; standard circuit symbols (a battery is a long thin line and a short thick line, the word 'cell' never used); the like and subscribe end beat; the title ends '| P5 EP24'). A NEW upload: there is no old P5 no. 24 video, so nothing on YouTube is touched: no 'replaces', no 'retire_old', no edit, no visibility change, no playlist move. Made for Kids and containsSyntheticMedia false are set by explained_upload.py. Playlists: right AFTER the new P5 EP23 in both 'TheOneApp, Explained · Primary 5' PLNNQRWTNOoB8 and 'TheOneApp, Explained' PLPfEuT7l4KjI; EP23's video id is not known at build time, so 'after' is the placeholder SET_P5EP23_VIDEO_ID: put EP23's id in before the upload (EP23's own file uses SET_P5EP22_VIDEO_ID the same way). Chapters re-timed from the built timeline (tl_p1.json scene starts, rounded up; SAFE HANDS sits inside the answer chapter). The key words are TheOneApp spelling list 24 (five), in the order of the read-along. NGSS 3-5-ETS1-2 cited in the description only, as the script; tag 'grade 5 science'. Thumbnail: the buddy style (THUMBNAIL_V2.md, ../thumb_p4ex.js entry p5ep24ex, chip P5: Momo big and surprised, FROM A MAP?, a line map with a lightbulb). Rendered at 60 fps. SCHEDULED: publishAt 2026-12-22T01:30:00Z (the series goes public one a day; EP23 is 2026-12-21T01:30Z); it uploads private and YouTube makes it public then, still Made for Kids. NOT YET RENDERED OR UPLOADED. UPDATE 10 Dec (parent): two-a-day plan: publishAt 2026-12-23T10:00:00Z (6 pm SGT), after P5 EP23 GGdxpg2kZfg (23 Dec 00:00Z) in both playlists."
+}

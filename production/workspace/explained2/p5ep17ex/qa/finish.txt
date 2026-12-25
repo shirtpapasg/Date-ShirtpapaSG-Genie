@@ -1,0 +1,7 @@
+p5ep17_ex.mp4 286.750000 s
+    I:         -16.1 LUFS
+decode check:
+decode errors: 0
+    Peak:       -3.8 dBFS
+1920,1080,60/1,17205
+FINISHED

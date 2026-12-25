@@ -1,0 +1,187 @@
+{
+ "episode": "SAU EP23 short2",
+ "title": "Ice is a solid. So why does it float?",
+ "tag": "🌏 TheOneApp, Explored",
+ "outro": 1.6,
+ "kws": [
+  [
+   "d1",
+   "density",
+   "DENSITY",
+   "#7b2cbf"
+  ],
+  [
+   "d4",
+   "less",
+   "LESS DENSE",
+   "#9d4edd"
+  ]
+ ],
+ "gaps": [
+  0.45,
+  0.6
+ ],
+ "segments": [
+  {
+   "id": "q2",
+   "scene": "qcard",
+   "text": "Ice is a solid. So why does it float?",
+   "new": true
+  },
+  {
+   "id": "c0",
+   "scene": "coldOpen",
+   "silent": 2.0,
+   "sfx": [
+    [
+     "ep05_kids@-16",
+     0.0
+    ],
+    [
+     "ep06_clink@-2",
+     0.3
+    ],
+    [
+     "ep03_clink@-6",
+     0.35
+    ],
+    [
+     "ep06_plop@-8",
+     0.55
+    ],
+    [
+     "bubble@-14",
+     1.2
+    ]
+   ]
+  },
+  {
+   "id": "basil1",
+   "scene": "shore",
+   "who": "basil",
+   "text": "Wait! Ice is a solid. And solids sink, don't they?",
+   "sfx": [
+    [
+     "wind@-16",
+     0.0
+    ],
+    [
+     "ep03_stamp@-6",
+     "sink+0.3"
+    ]
+   ]
+  },
+  {
+   "id": "pip1",
+   "scene": "shore",
+   "who": "pip",
+   "text": "Then why does it float in my iced Milo?",
+   "sfx": [
+    [
+     "ep03_clink",
+     "iced"
+    ],
+    [
+     "ep06_plop@-8",
+     "milo"
+    ]
+   ]
+  },
+  {
+   "id": "d2",
+   "scene": "density",
+   "text": "Let's test it! Two blocks, the same size: water and ice. Which has more mass?",
+   "sfx": [
+    [
+     "pop",
+     "two"
+    ],
+    [
+     "pop",
+     "water"
+    ],
+    [
+     "ep03_clink",
+     "ice"
+    ]
+   ]
+  },
+  {
+   "id": "d2b",
+   "scene": "density",
+   "who": "momo",
+   "text": "The water! It's the same size, but more mass is packed in.",
+   "sfx": [
+    [
+     "thud@-6",
+     "water"
+    ],
+    [
+     "ding",
+     "more"
+    ]
+   ]
+  },
+  {
+   "id": "d1",
+   "scene": "density",
+   "text": "Scientists call that density. So what can you say about ice?",
+   "sfx": [
+    [
+     "reveal",
+     "density"
+    ]
+   ]
+  },
+  {
+   "id": "d4",
+   "scene": "density",
+   "who": "basil",
+   "text": "Ice is less dense than water. That's why it floats!",
+   "sfx": [
+    [
+     "ep03_stamp",
+     "less"
+    ],
+    [
+     "chime@-6",
+     "floats"
+    ]
+   ]
+  },
+  {
+   "id": "d4b",
+   "scene": "density",
+   "who": "pip",
+   "text": "For most things, the solid is denser, so it sinks. Water is unusual!",
+   "sfx": [
+    [
+     "pop",
+     "denser"
+    ],
+    [
+     "sparkle",
+     "unusual"
+    ]
+   ]
+  },
+  {
+   "id": "watch",
+   "scene": "watchS",
+   "text": "Watch the full episode on TheOneApp, Explored.",
+   "hold": 0.2
+  },
+  {
+   "id": "nyk",
+   "scene": "nyk",
+   "excited": true,
+   "text": "Now you know!",
+   "hold": 0.6
+  },
+  {
+   "id": "sub",
+   "scene": "subx",
+   "text": "Grown-ups, click like and subscribe!"
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+[
+ {
+  "id": "sau-ep20",
+  "hold": true,
+  "made_for_kids": true,
+  "at": "2026-12-14T00:00:00Z",
+  "file": "/dev/shm/ep20/ep20.mp4",
+  "thumb": "/home/user/Date-ShirtpapaSG-Genie/production/workspace/sau/ep20/thumb_ep20.jpg",
+  "captions": "/home/user/Date-ShirtpapaSG-Genie/production/workspace/sau/ep20/ep20.srt",
+  "playlist": "TheOneApp, Explored",
+  "title": "True Or Fake?! Can You Trust An AI Science Channel? | TheOneApp, Explored EP20",
+  "desc": "Pip, Momo and Basil follow Sure-O-Matic Science, a made-up AI channel that posts a new video every few minutes. One tip keeps their picnic drinks cold. Two tips cost them a whole afternoon! Shrink down and BE a made-up fact: see how an AI guesses likely words, sounds sure, and never checks. Then learn how scientists check a claim, with a fair test and a trusted source, and see how AI really helps people in Singapore (dengue forecasts), India (monsoon forecasts for 38 million farmers) and the USA (NOAA's AI weather models), and how old myths still spread. Would YOU keep following it? Textbook links:\n- Singapore: Primary 3 (the fair test; magnets), Primary 4 (heat: poor conductors).\n- USA, NGSS: 3-5-ETS1-3, 5-PS1-3, 4-PS3-2.\n- India, NCERT Curiosity: Class 6 'The Wonderful World of Science' and 'Exploring Magnets'; Class 7 'Heat Transfer in Nature'.\n\nSure-O-Matic Science is made up for this video. It is not a real channel.\n\nTry this with a grown-up: a fridge magnet, a paper clip, some foil and a pencil. Guess which will stick, then test!\n\n0:00 Sure-O-Matic Science: a new video every few minutes\n0:20 Last time's answer: why no snow in Singapore?\n0:33 Who checked it?\n0:53 Be a made-up fact: inside the AI\n1:07 Guessing the next word\n1:26 Posted! Copied again and again\n1:40 Tip 1: wrap the ice in a cloth? A fair test\n2:07 Why: trapped air, a poor conductor of heat\n2:19 Tip 2: magnets stick to all metals?\n2:33 A fair test with a magnet\n2:54 Tip 3: the equinox heat alert\n3:07 What the equinox really is\n3:22 India: a fake 55 °C alert\n3:32 Why AI can sound sure and still be wrong\n3:48 Singapore: forecasting dengue early\n4:01 India: monsoon forecasts for 38 million farmers\n4:15 USA: AI weather models, and a lightning myth\n4:41 The textbook link\n4:52 Try this, and think about it\n\nSources:\n- US National Weather Service, Lightning myths (weather.gov)\n- NOAA National Severe Storms Laboratory, Lightning FAQ (nssl.noaa.gov)\n- NOAA news release, NOAA deploys new generation of AI-driven global weather models, 17 Dec 2025 (noaa.gov)\n- University of Chicago, Institute for Climate and Sustainable Growth, AI forecasts for 38 million farmers in India, 2025 (climate.uchicago.edu)\n- Google, How AI is helping 38 million farmers with advance weather predictions, 15 Sep 2025 (blog.google)\n- Seltenrich, Singapore Success: New Model Helps Forecast Dengue Outbreaks, Environmental Health Perspectives 124(9), 2016 (NEA's model)\n- Meteorological Service Singapore, Historical extremes (temperature) and Climate of Singapore (weather.gov.sg)\n- TODAY, NEA denies claims that temperature can hit 40 C, 17 Mar 2016; Mothership, 28 Apr 2023\n- NOAA NESDIS, the equinox; NASA, Embracing the Equinox (science.nasa.gov)\n- IANS via Free Press Journal, PIB debunks viral fake alert on 55 C heatwave, 21 May 2025; LatestLY and Inshorts, same day\n- OpenAI Help Center, Does ChatGPT tell the truth? (help.openai.com)\n- Google for Developers, Introduction to Large Language Models (developers.google.com)\n- Last time's answer: Tan et al. (University of Leeds and MSS), Royal Meteorological Society, 2019; Meteorological Service Singapore\n- MOE Primary Science syllabus: the fair test and magnets (P3), heat (P4); NGSS 3-5-ETS1-3, 5-PS1-3, 4-PS3-2; NCERT Curiosity, Class 6 and 7\n\nTheOneApp, Explored: one real news story every week, and the science from your textbook (Primary 3 to Primary 6, Singapore). The sister series of TheOneApp, Explained.\n\n#TheOneAppExplored #PrimaryScience #Singapore",
+  "tags": [
+   "fair test",
+   "artificial intelligence",
+   "ai for kids",
+   "fake news",
+   "fact check",
+   "magnets",
+   "iron and steel",
+   "heat",
+   "poor conductor of heat",
+   "ice melting",
+   "equinox",
+   "dengue",
+   "monsoon",
+   "lightning myth",
+   "primary 3 science",
+   "primary 4 science",
+   "singapore",
+   "theoneapp explored"
+  ],
+  "_ok": "Teacher 10 Dec 2026 (relayed by the coordinator): 'go' for EP20. Dates are set by the coordinator (at: SET_BY_PARENT). Not uploaded here: the coordinator uploads."
+ },
+ {
+  "id": "sau-ep20-s1",
+  "hold": true,
+  "made_for_kids": true,
+  "at": "2026-12-14T04:00:00Z",
+  "file": "/dev/shm/ep20/short1.mp4",
+  "thumb": "/home/user/Date-ShirtpapaSG-Genie/production/workspace/sau/ep20/thumb_short1.jpg",
+  "captions": "/home/user/Date-ShirtpapaSG-Genie/production/workspace/sau/ep20/short1.srt",
+  "playlist": "TheOneApp Shorts",
+  "title": "Can AI Sound Totally Sure... And Be Totally Wrong? #Shorts",
+  "desc": "An AI writes by guessing the most likely next word. It does not look anything up, so 'Magnets stick to all metals!' can sound right and still be false. A fair test shows the truth: magnets attract iron and steel, and aluminium is non-magnetic. Sure-O-Matic Science is made up for this video. It is not a real channel. (OpenAI Help Center; Google for Developers, Introduction to Large Language Models; MOE Primary 3 Science) Watch the full episode: True Or Fake?! Can You Trust An AI Science Channel? (TheOneApp, Explored EP20)\n\nTheOneApp, Explored: one real news story every week, and the science from your textbook (Primary 3 to Primary 6, Singapore). The sister series of TheOneApp, Explained.\n\n#TheOneAppExplored #PrimaryScience #Singapore",
+  "tags": [
+   "artificial intelligence",
+   "ai for kids",
+   "magnets",
+   "fair test",
+   "iron and steel",
+   "shorts",
+   "theoneapp explored"
+  ],
+  "_ok": "Teacher 10 Dec 2026 (relayed by the coordinator): 'go' for EP20. Dates are set by the coordinator (at: SET_BY_PARENT). Not uploaded here: the coordinator uploads."
+ },
+ {
+  "id": "sau-ep20-s2",
+  "hold": true,
+  "made_for_kids": true,
+  "at": "2026-12-14T08:00:00Z",
+  "file": "/dev/shm/ep20/short2.mp4",
+  "thumb": "/home/user/Date-ShirtpapaSG-Genie/production/workspace/sau/ep20/thumb_short2.jpg",
+  "captions": "/home/user/Date-ShirtpapaSG-Genie/production/workspace/sau/ep20/short2.srt",
+  "playlist": "TheOneApp Shorts",
+  "title": "Wrap Ice In A Cloth: Faster Or Slower? #Shorts",
+  "desc": "Does a cloth make your ice melt faster, or slower? A fair test with two ice cubes gives the answer: the wrapped one is still ice! The cloth traps air, and air is a poor conductor of heat, so heat from the warm room flows in slowly. Sure-O-Matic Science is made up for this video. It is not a real channel. (MOE Primary 4 Science: heat) Watch the full episode: True Or Fake?! Can You Trust An AI Science Channel? (TheOneApp, Explored EP20)\n\nTheOneApp, Explored: one real news story every week, and the science from your textbook (Primary 3 to Primary 6, Singapore). The sister series of TheOneApp, Explained.\n\n#TheOneAppExplored #PrimaryScience #Singapore",
+  "tags": [
+   "ice",
+   "melting",
+   "fair test",
+   "heat",
+   "poor conductor of heat",
+   "shorts",
+   "theoneapp explored"
+  ],
+  "_ok": "Teacher 10 Dec 2026 (relayed by the coordinator): 'go' for EP20. Dates are set by the coordinator (at: SET_BY_PARENT). Not uploaded here: the coordinator uploads."
+ }
+]

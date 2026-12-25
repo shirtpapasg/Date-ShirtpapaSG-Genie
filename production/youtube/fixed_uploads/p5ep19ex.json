@@ -1,0 +1,40 @@
+{
+  "key": "explained-p5-ep19-circulatory-heart-socratic1219",
+  "parts": [
+    {
+      "key": "explained-p5-ep19-circulatory-heart-socratic1219",
+      "file": "/home/user/render_store/p5ep19ex_fix/p5ep19_ex.mp4",
+      "thumb": "/home/user/render_store/p5ep19ex_fix/p5ep19_thumb.jpg",
+      "title": "The Circulatory System: Heart, Blood Vessels, Blood | What Is Your Heart Pumping? | P5 EP19",
+      "description": "Basil pushes away his water and lunch before PE: blood carries only oxygen, so deep breaths are enough? What is your heart pumping? Zoom in with Heart, Pip, Momo and Basil on a body and a beating heart: the buddies guess, look and work out for themselves what the heart does, where the blood vessels go and what flows inside them. Then shrink down and ride a drop of blood from the lungs to the heart, out to a leg muscle and back again, watching which riders hop off and which hop on. Plus blood from the lungs and blood from the body, side by side.\n\n👍 Grown-ups: if this helped, please like and subscribe for the next adventure! 🔔\n\nIn this video:\n0:00 What is Basil doing?\n0:25 The big question: pick 1, 2 or 3\n1:04 ZOOM IN! Heart, blood vessels, blood\n3:31 Ride a drop of blood round the body\n6:18 Blood from the lungs, and from the body\n7:14 Spot the mistake: Pip's notes\n7:58 The answer: oxygen, digested food and water\n8:49 Basil's water and lunch, key words and Now you know!\n\nKey words: blood, heart, digested food, circulatory system, blood vessels, pumps.\nThe words that earn marks: The human circulatory system is made up of heart, blood vessels and blood. Blood flows from the lungs to the heart. Blood is then pumped by the heart to the rest of the body through the blood vessels. From these body parts, the blood then flows back to the heart.\n\nFor parents: children pick an answer with their fingers before it is explained. Heart asks and the buddies work each idea out from what they see: a guess, a look, then the idea in their own words, before the textbook word is given. Then they compare blood leaving the lungs and blood coming back from the body, side by side. Primary 5 Science (Singapore Primary Science Syllabus 2023), Systems: the human circulatory system (heart, blood vessels, blood), what blood carries (oxygen, digested food and water to the body parts; carbon dioxide away) and the loop from the lungs to the heart, to the body, and back. At Bloodbank@HSA in Singapore, donors give blood that helps others; in US schools, the school nurse listens to your heart with a stethoscope. Also fits US NGSS MS-LS1-3 (body systems) and 4-LS1-1.\nTry it: trace the loop on someone's arm at home (lungs, heart, body, heart, lungs) and tell them what the blood picks up and drops off.\n\nTheOneApp, Explained: Singapore primary science, made fun. Play along with Pip, Basil and Momo: show fingers to lock in and see whose score is highest at the end!\n\n#PrimaryScience #Singapore #CirculatorySystem #TheOneAppExplained",
+      "tags": [
+        "circulatory system",
+        "heart blood vessels blood",
+        "what does blood carry",
+        "the heart pumps blood",
+        "journey of a drop of blood",
+        "blood flows from the lungs to the heart",
+        "digested food in blood",
+        "oxygen not air",
+        "primary 5 science circulatory system",
+        "P5 science systems",
+        "grade 5 science",
+        "science for kids",
+        "singapore science",
+        "theoneapp explained"
+      ],
+      "publishAt": "2026-12-22T00:00:00Z"
+    }
+  ],
+  "playlists": [
+    {
+      "id": "PLNNQRWTNOoB8",
+      "after": "kJaI3XrBcQg"
+    },
+    {
+      "id": "PLPfEuT7l4KjI",
+      "after": "kJaI3XrBcQg"
+    }
+  ],
+  "_note": "Socratic rewrite (19 Dec 2026) of P5 EP19 Explained (teacher's rule: every concept is worked out by the buddies in a 2-3 way exchange; Heart only asks, points and names). Script: workspace/explained2/p5ep19ex/SCRIPT_v2_socratic.md. Re-voiced and re-rendered at 1920x1080, 60 fps; captions: /home/user/render_store/p5ep19ex_fix/p5ep19_ex.srt. A NEW upload: the v1 build was never uploaded (no entry in explained_uploaded.json); no old video is touched. 'after' follows upload_ex.json (after the EP18 v1 copy YOfStnn1MbY, now paused): it should point at the EP18 v2 upload once that exists; check against the live playlists before upload. Chapters re-timed from tl_p1.json. publishAt is null: the teacher chooses the date. BUILD ONLY: nothing was uploaded or scheduled by the build."
+}

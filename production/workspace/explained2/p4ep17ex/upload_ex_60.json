@@ -1,0 +1,44 @@
+{
+ "key": "explained-p4-ep17-chantfix",
+ "parts": [
+  {
+   "key": "explained-p4-ep17-chantfix",
+   "file": "/dev/shm/p4ep17ex/p4ep17_ex.mp4",
+   "thumb": "/home/user/Date-ShirtpapaSG-Genie/production/workspace/explained2/p4ep17ex/thumb_buddy.jpg",
+   "title": "Shape of Shadows: Triangular, Circular, Sundial | Can a Cone Make a Circle? | P4 EP17",
+   "description": "Basil is putting on a shadow show: his party hat makes a triangle mountain, and he is sure a cone only makes triangle shadows. So how will he make a round moon? Can a cone make a circle? Zoom in with Heart, Pip, Momo and Basil: the shape of a shadow depends on the part of the object that light shines onto. Then shrink down and ride the light to the tip of the hat, and head outdoors, where our shadows grow long and short as the Sun moves across the sky!\n\n👍 Grown-ups: if this helped, please like and subscribe for the next adventure! 🔔\n\nIn this video:\n0:00 What is Basil doing?\n0:23 The big question: pick 1, 2 or 3\n0:59 ZOOM IN! The part that light shines onto\n1:41 Ride the light to the tip of the hat\n2:16 One hat, three ways; shadows outdoors and the sundial\n3:17 Spot the mistake: Momo's notes\n3:51 The answer: triangle, circle or dot?\n4:11 Basil's moon, key words and Now you know!\n\nKey words: shape, triangular, circular, opposite, sundial.\nThe words that earn marks: The shape of a shadow depends on the part of the object that light shines onto. A cone can form a triangular shadow or a circular shadow. Our shadows are longest in the morning and late afternoon, when the Sun is low. Our shadows are shortest around noon, when the Sun is high in the sky.\n\nFor parents: children pick an answer with their fingers before it is explained, compare shadows side by side, then spot the mistake in a buddy's notes. Primary 4 Science (Singapore Primary Science Syllabus 2023), Energy (Light): the shape of a shadow, and how shadows change outdoors. Also fits US NGSS 5-ESS1-2 (Grade 5: patterns in shadows during the day).\nTry it: with a torch in a dark room, shine it at a paper cone from the side, then at its tip. What shapes do you see? On a sunny day, look at your shadow in the morning and again around lunchtime. Which is longer?\n\nTheOneApp, Explained: Singapore primary science, made fun. Play along with Pip, Basil and Momo: show fingers to lock in and see whose score is highest at the end!\n\n#PrimaryScience #Singapore #Shadows #TheOneAppExplained",
+   "tags": [
+    "P4 science light",
+    "can a cone make a circle",
+    "circular shadow",
+    "grade 4 science",
+    "primary 4 science shadows",
+    "science for kids",
+    "shadow show",
+    "shadows during the day",
+    "shape of shadows",
+    "singapore science",
+    "sundial for kids",
+    "theoneapp explained",
+    "triangular shadow",
+    "why is my shadow longest in the morning"
+   ]
+  }
+ ],
+ "playlists": [
+  {
+   "id": "PLK9BW3T6kXx4",
+   "after": "QfiVqBOuTdk"
+  },
+  {
+   "id": "PLPfEuT7l4KjI",
+   "after": "QfiVqBOuTdk"
+  }
+ ],
+ "replaces": [
+  "QfiVqBOuTdk"
+ ],
+ "retire_old": true,
+ "new_version_line": "▶ NEW VERSION: https://youtu.be/{P1}",
+ "_note": "P4 EP17 re-rendered at 60 fps (3 Dec 2026; the teacher: 'all should be render at 60fps') for the Now-you-know chant fix (4 Dec: the trio say it with moving mouths). The SAME episode; title, description (chapters), tags and category read back from the live QfiVqBOuTdk and reused exactly; the buddy thumbnail. Each playlist: right after the old one, which then leaves (so the new one takes its exact position); the old one gets the NEW VERSION first line, then Unlisted (set_unlisted.py). Made by rerender60.sh."
+}

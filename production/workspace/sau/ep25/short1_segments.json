@@ -1,0 +1,135 @@
+{
+ "episode": "SAU EP26 short1",
+ "title": "Why does the Sun shine?",
+ "tag": "🌏 TheOneApp, Explored",
+ "outro": 1.6,
+ "kws": [
+  [
+   "s2e",
+   "fusion",
+   "FUSION",
+   "#e85d04"
+  ],
+  [
+   "s2g",
+   "helium",
+   "HELIUM",
+   "#3a86ff"
+  ]
+ ],
+ "gaps": [
+  0.45,
+  0.6
+ ],
+ "segments": [
+  {
+   "id": "q1",
+   "scene": "qcard",
+   "text": "Why does the Sun shine? Let's shrink into its core and see!",
+   "new": true
+  },
+  {
+   "id": "j0",
+   "scene": "povDive",
+   "silent": 1.6,
+   "sfx": [
+    [
+     "sun_whoosh@-6",
+     0.0
+    ],
+    [
+     "space_warp@-6",
+     0.4
+    ],
+    [
+     "sparkle",
+     1.1
+    ]
+   ]
+  },
+  {
+   "id": "j2",
+   "scene": "mwFuse",
+   "silent": 2.8
+  },
+  {
+   "id": "s2a",
+   "scene": "mwFuse",
+   "soft": true,
+   "text": "We're in the Sun's core, in slow motion. What happened to those two hydrogen nuclei?",
+   "new_cut": true
+  },
+  {
+   "id": "s2b",
+   "scene": "mwFuse",
+   "who": "basil",
+   "text": "They crashed so hard that they stuck together!",
+   "new_cut": true
+  },
+  {
+   "id": "s2e",
+   "scene": "mwFuse",
+   "soft": true,
+   "text": "Joining is called fusion. Count: how many hydrogen go in?",
+   "new_cut": true
+  },
+  {
+   "id": "j2f",
+   "scene": "mwFuse",
+   "silent": 2.2
+  },
+  {
+   "id": "s2g",
+   "scene": "mwFuse",
+   "who": "pip",
+   "text": "Four go in. One helium comes out!",
+   "new_cut": true
+  },
+  {
+   "id": "s3a",
+   "scene": "mwMass",
+   "soft": true,
+   "text": "Now weigh them. Which is heavier?",
+   "new_cut": true
+  },
+  {
+   "id": "s3c",
+   "scene": "mwMass",
+   "who": "pip",
+   "text": "The helium is a tiny bit lighter. Some mass is missing!",
+   "new_cut": true
+  },
+  {
+   "id": "s3d",
+   "scene": "mwMass",
+   "soft": true,
+   "text": "So where did it go?",
+   "new_cut": true
+  },
+  {
+   "id": "s3e",
+   "scene": "mwMass",
+   "who": "momo",
+   "text": "It turned into energy! That's why the Sun shines!",
+   "new_cut": true
+  },
+  {
+   "id": "watch",
+   "scene": "watchS",
+   "text": "Watch the full episode on TheOneApp, Explored.",
+   "hold": 0.2
+  },
+  {
+   "id": "nyk",
+   "scene": "nyk",
+   "excited": true,
+   "text": "Now you know!",
+   "hold": 0.6
+  },
+  {
+   "id": "sub",
+   "scene": "subx",
+   "text": "Grown-ups, click like and subscribe!"
+  }
+ ]
+}

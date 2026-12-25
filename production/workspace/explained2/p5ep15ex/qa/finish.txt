@@ -1,0 +1,7 @@
+p5ep15_ex.mp4 304.250000 s
+    I:         -16.1 LUFS
+decode check:
+decode errors: 0
+    Peak:       -3.9 dBFS
+1920,1080,60/1,18255
+FINISHED

@@ -1,0 +1,487 @@
+{
+ "episode": "SAU EP15",
+ "title": "Virus vs bacteria! Why won't the doctor give antibiotics for a cold?",
+ "tag": "🌏 TheOneApp, Explored · EP 15 · Virus vs bacteria",
+ "intro": {
+  "goals": [
+   [
+    "🔬",
+    "Bacterium or virus?",
+    "first"
+   ],
+   [
+    "📏",
+    "How big are they?",
+    "second"
+   ],
+   [
+    "💊",
+    "Why it matters when you're sick",
+    "third"
+   ]
+  ]
+ },
+ "next": [
+  "NEXT TIME",
+  "More science from",
+  "your world! 🌏"
+ ],
+ "endChip": "🌏 TheOneApp, Explored · a new episode every Thursday",
+ "close": {
+  "rows": [
+   [
+    "🦠",
+    "A bacterium grows and splits in two",
+    "bacterium",
+    0.12,
+    "#2a9d8f"
+   ],
+   [
+    "🔬",
+    "A virus copies only inside a cell",
+    "virus",
+    0.3,
+    "#7209b7"
+   ],
+   [
+    "💊",
+    "Antibiotics work on bacteria, not viruses",
+    "antibiotics",
+    0.5,
+    "#e63946"
+   ]
+  ],
+  "tease": "🌏 Next time: more science from your world!",
+  "teaseWord": "next"
+ },
+ "kws": [
+  [
+   "j1",
+   "air",
+   "AIR SAC",
+   "#ef476f"
+  ],
+  [
+   "j5",
+   "bacterium",
+   "BACTERIUM",
+   "#2a9d8f"
+  ],
+  [
+   "j6",
+   "reproduce",
+   "REPRODUCE",
+   "#3a86ff"
+  ],
+  [
+   "j8",
+   "viruses",
+   "VIRUS",
+   "#7209b7"
+  ],
+  [
+   "why1",
+   "antibiotics",
+   "ANTIBIOTICS",
+   "#e63946"
+  ],
+  [
+   "sg1",
+   "vaccine",
+   "VACCINE",
+   "#06a77d"
+  ]
+ ],
+ "segments": [
+  {
+   "id": "c0",
+   "scene": "schoolField",
+   "silent": 3.0,
+   "sfx": [
+    [
+     "ep07_birds",
+     0.0
+    ],
+    [
+     "ep07_whistle",
+     0.4
+    ],
+    [
+     "footsteps",
+     1.4
+    ]
+   ]
+  },
+  {
+   "id": "hook",
+   "scene": "schoolField",
+   "text": "Many of you have a small mark like this on your arm. It's from a vaccine against T B, a disease caused by a bacterium. Another vaccine protects you from measles, caused by a virus. So what's the difference? And why does it matter when you're sick?"
+  },
+  {
+   "id": "basil1",
+   "scene": "schoolField",
+   "who": "basil",
+   "text": "Aren't they both just germs?"
+  },
+  {
+   "id": "answer",
+   "scene": "answer",
+   "text": "First, last time's question. Which cup lost more water: the one in the sun, or the one in the shade? The cup in the sun. It gained more heat, so more of its water evaporated. Today, let's look at things far too small to see: germs!",
+   "sfx": [
+    [
+     "sun_whoosh",
+     4.6
+    ],
+    [
+     "ding",
+     7.0
+    ]
+   ],
+   "new_bridge": "Today, let's look at things far too small to see: germs!"
+  },
+  {
+   "id": "welcome",
+   "scene": "welcome",
+   "text": "Welcome to TheOneApp, Explored! Today, you'll learn three things. First, what a bacterium is, and what a virus is. Second, how big they are. And third, why it matters when you're sick. Let's go!"
+  },
+  {
+   "id": "ready",
+   "scene": "countdown",
+   "excited": true,
+   "text": "Are you ready? Three! Two! One! Go!"
+  },
+  {
+   "id": "j0",
+   "scene": "povShrink",
+   "silent": 3.4,
+   "sfx": [
+    [
+     "breath",
+     0.0
+    ],
+    [
+     "space_warp",
+     0.7
+    ],
+    [
+     "sparkle",
+     2.7
+    ]
+   ]
+  },
+  {
+   "id": "j1",
+   "scene": "povSac",
+   "soft": true,
+   "text": "You are a white blood cell, one of your body's defenders. You're on patrol in a tiny air sac, deep in the lungs.",
+   "sfx": [
+    [
+     "ep07_heart",
+     0.3
+    ],
+    [
+     "hum",
+     2.0
+    ]
+   ]
+  },
+  {
+   "id": "j2",
+   "scene": "povBreath",
+   "silent": 2.6,
+   "sfx": [
+    [
+     "breath",
+     0.0
+    ],
+    [
+     "ep07_heart",
+     1.4
+    ]
+   ]
+  },
+  {
+   "id": "j3",
+   "scene": "povDrop",
+   "soft": true,
+   "text": "Imagine someone nearby has T B. They cough, and a tiny droplet drifts all the way down here.",
+   "sfx": [
+    [
+     "breath",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "j4",
+   "scene": "povDrop",
+   "silent": 2.4,
+   "sfx": [
+    [
+     "drip",
+     0.2
+    ],
+    [
+     "hum",
+     0.6
+    ]
+   ]
+  },
+  {
+   "id": "j5",
+   "scene": "povRod",
+   "soft": true,
+   "text": "Inside it is a tiny rod. This is a T B bacterium, a living thing made of just one cell.",
+   "sfx": [
+    [
+     "sparkle",
+     0.4
+    ]
+   ]
+  },
+  {
+   "id": "j6",
+   "scene": "povSplit",
+   "soft": true,
+   "text": "Watch. Slowly, it grows longer. Then it splits into two. A bacterium can grow and reproduce, all by itself.",
+   "sfx": [
+    [
+     "ep09_tick",
+     1.0
+    ],
+    [
+     "ep09_tick",
+     1.6
+    ],
+    [
+     "ep09_tick",
+     2.2
+    ],
+    [
+     "ep08_snap",
+     4.5
+    ]
+   ]
+  },
+  {
+   "id": "basil2",
+   "scene": "povSplit",
+   "who": "basil",
+   "text": "It made a copy of itself!"
+  },
+  {
+   "id": "j7",
+   "scene": "povAsleep",
+   "soft": true,
+   "text": "But your body's defenders gather round it and hold it still. In most people who breathe in T B bacteria, the bacteria just stay asleep, and the person doesn't get sick.",
+   "sfx": [
+    [
+     "hum",
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "jd",
+   "scene": "povDrop2",
+   "silent": 2.4,
+   "sfx": [
+    [
+     "drip",
+     0.3
+    ],
+    [
+     "sparkle",
+     1.6
+    ]
+   ]
+  },
+  {
+   "id": "j8",
+   "scene": "povVirus",
+   "soft": true,
+   "text": "Now, a different droplet. These tiny balls are measles viruses. More than ten of them could line up along one T B bacterium.",
+   "sfx": [
+    [
+     "pop",
+     6.0
+    ]
+   ]
+  },
+  {
+   "id": "j9",
+   "scene": "povVirus",
+   "soft": true,
+   "text": "A virus can't grow. It can't make copies by itself. It drifts, until it gets inside a body cell."
+  },
+  {
+   "id": "j10",
+   "scene": "povCopy",
+   "soft": true,
+   "text": "Inside, the virus uses the cell's own parts to make many new viruses. Then they come out, ready to spread.",
+   "sfx": [
+    [
+     "bubble",
+     4.5
+    ],
+    [
+     "bubble",
+     5.3
+    ],
+    [
+     "bubble",
+     6.1
+    ]
+   ]
+  },
+  {
+   "id": "momo1",
+   "scene": "povCopy",
+   "who": "momo",
+   "text": "So a virus needs a cell to make more of itself!"
+  },
+  {
+   "id": "j11",
+   "scene": "povTrain",
+   "soft": true,
+   "text": "But if a vaccine has trained your body's defenders, they know these germs quickly, and can stop them before they make you very sick.",
+   "sfx": [
+    [
+     "chime",
+     2.6
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "id": "j12",
+   "scene": "povGrow",
+   "silent": 2.4,
+   "sfx": [
+    [
+     "space_warp",
+     0.0
+    ],
+    [
+     "pop",
+     0.5
+    ],
+    [
+     "ep07_birds",
+     0.9
+    ]
+   ]
+  },
+  {
+   "id": "news",
+   "scene": "news",
+   "text": "Now, the news. In December twenty twenty-six, a Singapore documentary called Outbreak showed how doctors and scientists here keep familiar germs, like T B and measles, in check. Nurses from Singapore's Communicable Diseases Agency even went to a hawker centre, to check hundreds of people for T B, so anyone with sleeping bacteria could get medicine early. And Singapore's Communicable Diseases Agency says measles cases dropped a lot after measles vaccines became compulsory for children, in nineteen eighty-five.",
+   "hold": 0.4
+  },
+  {
+   "id": "sci1",
+   "scene": "textbook",
+   "text": "Now for the textbook link! In Primary Three, you learn that bacteria are one of the four main groups of living things. Like other living things, they grow and reproduce. Some bacteria are harmful, but others are useful, like the ones in your body that help to break down food."
+  },
+  {
+   "id": "basil3",
+   "scene": "textbook",
+   "who": "basil",
+   "text": "So where do viruses go?"
+  },
+  {
+   "id": "sci2",
+   "scene": "textbook",
+   "text": "Not in the four groups! A virus can't grow or reproduce on its own, so scientists don't count it as a living thing in the same way.",
+   "hold": 0.2
+  },
+  {
+   "id": "pip2",
+   "scene": "clinic",
+   "who": "pip",
+   "text": "So when I have a cold, I need antibiotics, right?"
+  },
+  {
+   "id": "why1",
+   "scene": "clinic",
+   "text": "Not quite, Pip! Antibiotics work on bacteria, not on viruses. Colds and flu are caused by viruses, so antibiotics won't help you get better faster."
+  },
+  {
+   "id": "why2",
+   "scene": "clinic",
+   "text": "T B is caused by a bacterium, so it's treated with antibiotics, taken for many months. For measles, there's no medicine that stops the virus. That's why the vaccine is the best protection."
+  },
+  {
+   "id": "sg1",
+   "scene": "sgVaccine",
+   "text": "That little mark is from the B C G vaccine. In Singapore, babies get it soon after birth, to help protect them from T B. Measles vaccines come at one year old, and a few months later. Ask a grown-up to show you your Child Health Booklet."
+  },
+  {
+   "id": "sg2",
+   "scene": "sgCanteen",
+   "text": "And here's what you can do. Cover your cough with a tissue. Wash your hands with soap before you eat. And if you feel unwell, wear a mask and see a doctor.",
+   "sfx": [
+    [
+     "cough",
+     1.2
+    ],
+    [
+     "ep07_flow",
+     3.9
+    ],
+    [
+     "ep06_squish",
+     4.78
+    ],
+    [
+     "ep06_squish",
+     5.3
+    ]
+   ]
+  },
+  {
+   "id": "momo2",
+   "scene": "sgCanteen",
+   "who": "momo",
+   "text": "Soap before recess!",
+   "hold": 0.2
+  },
+  {
+   "id": "try",
+   "scene": "try",
+   "text": "Try this at home! If a measles virus were as big as a peppercorn, a T B bacterium would be as long as a stick of chalk. And a white blood cell? As big as a beach ball! Line them up, and see the difference.",
+   "hold": 0.5,
+   "sfx": [
+    [
+     "ep08_hop",
+     10.66
+    ]
+   ]
+  },
+  {
+   "id": "think",
+   "scene": "think",
+   "text": "Think about it! T B medicine is taken for many months. So why must a person keep taking it, even after they feel better? I'll tell you the answer next time.",
+   "hold": 0.2
+  },
+  {
+   "id": "close",
+   "scene": "close",
+   "text": "So remember. A bacterium is a living thing: it grows and splits in two by itself. A virus is much smaller, and can only make copies inside a body cell. Antibiotics work on bacteria, not viruses. From one little mark on your arm, to the tiniest germs inside you! Next time: more science from your world!",
+   "hold": 0.2,
+   "sfx": [
+    [
+     "ep08_snap",
+     4.11
+    ]
+   ]
+  },
+  {
+   "id": "nyk",
+   "scene": "nyk",
+   "excited": true,
+   "text": "Now you know!"
+  }
+ ],
+ "outro": 4.2
+}

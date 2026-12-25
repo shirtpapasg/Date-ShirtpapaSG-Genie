@@ -1,0 +1,137 @@
+{
+ "_note": "P5 EP25 'Batteries in Series: Why Does the Fan Need Two Batteries?': the nine app moments for TheOneApp videos.js (P5 list, the first entry on a new Series and Parallel Circuits shelf, entry no. 25 right after no. 24; no 'was': it replaces no old video), re-timed from the built timeline (tl_p1.json, 1.5 s before each line; the payoff 1.5 s before its scene, which opens on the torch's CLICK!). The what and keys are the vault script's, word for word (keys: the chapter name 'Series and Parallel Circuits' and 'lab:p5-6-1'). spell_words_js: the vault script's spell-words.js block (four NEEDS CLIP pairs: series, positive terminal, negative terminal, brightness). NOT yet in the app: TheOneApp is not touched by the build; fill in NEW_ID after the upload. len is the built length.",
+ "videos_js": {
+  "no": 25,
+  "art": "🔋",
+  "topic": "Series and Parallel Circuits",
+  "title": "Batteries in Series: Why Does the Fan Need Two Batteries?",
+  "len": "5:09",
+  "url": "https://www.youtube.com/watch?v=NEW_ID",
+  "moments": [
+   {
+    "at": "0:22",
+    "what": "Pick: one torch battery swapped for a wire: the bulb?",
+    "keys": [
+     "Series and Parallel Circuits",
+     "lab:p5-6-1"
+    ]
+   },
+   {
+    "at": "1:00",
+    "what": "Batteries in series: joined in a line",
+    "keys": [
+     "Series and Parallel Circuits",
+     "lab:p5-6-1"
+    ]
+   },
+   {
+    "at": "1:10",
+    "what": "The positive terminal and the negative terminal",
+    "keys": [
+     "Series and Parallel Circuits",
+     "lab:p5-6-1"
+    ]
+   },
+   {
+    "at": "1:25",
+    "what": "A fair test: one, two, three batteries; brightness 2, 5, 8",
+    "keys": [
+     "Series and Parallel Circuits",
+     "lab:p5-6-1"
+    ]
+   },
+   {
+    "at": "1:55",
+    "what": "Ride through the battery train: more current, brighter bulb",
+    "keys": [
+     "Series and Parallel Circuits",
+     "lab:p5-6-1"
+    ]
+   },
+   {
+    "at": "2:24",
+    "what": "A torch and a TV remote: both in series; repeat and average",
+    "keys": [
+     "Series and Parallel Circuits",
+     "lab:p5-6-1"
+    ]
+   },
+   {
+    "at": "2:56",
+    "what": "Fix the notes: join batteries positive to negative",
+    "keys": [
+     "Series and Parallel Circuits",
+     "lab:p5-6-1"
+    ]
+   },
+   {
+    "at": "3:39",
+    "what": "Fewer batteries in series, so the bulb is dimmer",
+    "keys": [
+     "Series and Parallel Circuits",
+     "lab:p5-6-1"
+    ]
+   },
+   {
+    "at": "4:23",
+    "what": "Momo's torch: two batteries in series, bright",
+    "keys": [
+     "Series and Parallel Circuits",
+     "lab:p5-6-1"
+    ]
+   }
+  ]
+ },
+ "moment_lines": {
+  "0:22": "l102",
+  "1:00": "z101",
+  "1:10": "z103",
+  "1:25": "z106",
+  "1:55": "r101",
+  "2:24": "s101",
+  "2:56": "n101",
+  "3:39": "a101",
+  "4:23": "y101"
+ },
+ "spell_words_js": {
+  "no": 25,
+  "title": "Batteries in Series: Why Does the Fan Need Two Batteries?",
+  "topic": "Series and Parallel Circuits",
+  "words": [
+   {
+    "w": "series",
+    "c": "se·ries",
+    "s": "Parts joined one after another, on a single path, are in series.",
+    "needs_clip": true
+   },
+   {
+    "w": "positive terminal",
+    "c": "pos·i·tive·ter·mi·nal",
+    "s": "The bump at the top of a battery is its positive terminal.",
+    "needs_clip": true
+   },
+   {
+    "w": "negative terminal",
+    "c": "neg·a·tive·ter·mi·nal",
+    "s": "The flat end of a battery is its negative terminal.",
+    "needs_clip": true
+   },
+   {
+    "w": "brightness",
+    "c": "bright·ness",
+    "s": "Adding a battery in series increases the brightness of the bulb.",
+    "needs_clip": true
+   },
+   {
+    "w": "reliable",
+    "c": "re·li·a·ble",
+    "s": "Repeating a test and finding the average makes the result reliable."
+   },
+   {
+    "w": "average",
+    "c": "av·er·age",
+    "s": "Repeat the experiment three times and find the average, so the result is more reliable."
+   }
+  ]
+ }
+}

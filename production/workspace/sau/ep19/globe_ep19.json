@@ -1,0 +1,139 @@
+{
+ "centre": [
+  95,
+  15
+ ],
+ "R": 950,
+ "cx": 1450,
+ "cy": 660,
+ "disk": 440,
+ "near": 40,
+ "nearc": [
+  95,
+  15
+ ],
+ "borders": [
+  "India",
+  "Bangladesh",
+  "Myanmar",
+  "Thailand",
+  "Malaysia",
+  "Indonesia",
+  "Nepal",
+  "Bhutan",
+  "Sri Lanka",
+  "Pakistan",
+  "China",
+  "Laos",
+  "Vietnam",
+  "Cambodia"
+ ],
+ "titleLines": true,
+ "white": "WILD WEATHER",
+ "yellow": "AROUND THE WORLD?!",
+ "titleSize": 128,
+ "ty": 250,
+ "banner": "Waterspout · Hail · Lightning",
+ "bannerSize": 104,
+ "labels": [
+  [
+   "INDIA",
+   [
+    78,
+    19
+   ],
+   48
+  ]
+ ],
+ "icons": [
+  {
+   "at": [
+    103.8,
+    6.4
+   ],
+   "e": "⛈️",
+   "size": 92
+  },
+  {
+   "at": [
+    88.4,
+    27.6
+   ],
+   "e": "⛈️",
+   "size": 92
+  },
+  {
+   "at": [
+    92.2,
+    25.4
+   ],
+   "e": "🧊",
+   "size": 56
+  }
+ ],
+ "dots": [
+  [
+   88.36,
+   22.57,
+   "Kolkata"
+  ]
+ ],
+ "inset": {
+  "box": [
+   50,
+   430,
+   780,
+   450
+  ],
+  "title": "the USA",
+  "states": "/dev/shm/ep19/geo_dl/states50.geojson",
+  "lit": [
+   "Oklahoma",
+   "Kansas"
+  ],
+  "marks": [
+   {
+    "at": [
+     -100.28,
+     43.89
+    ],
+    "e": "🧊",
+    "size": 62,
+    "ex": 0,
+    "ey": -42,
+    "label": "Vivian",
+    "lx": -20,
+    "ly": 12,
+    "anchor": "end"
+   },
+   {
+    "at": [
+     -97.5,
+     36.8
+    ],
+    "e": "🌪️",
+    "size": 58,
+    "ex": 70,
+    "ey": -6,
+    "label": "Great Plains",
+    "lx": -30,
+    "ly": 12,
+    "anchor": "end"
+   },
+   {
+    "at": [
+     -81.78,
+     24.56
+    ],
+    "spout": true,
+    "size": 64,
+    "ex": 64,
+    "ey": -34,
+    "label": "Florida Keys",
+    "lx": -18,
+    "ly": 10,
+    "anchor": "end"
+   }
+  ]
+ }
+}

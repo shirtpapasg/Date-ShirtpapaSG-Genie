@@ -1,0 +1,4 @@
+/dev/shm/p5ep20ex/p5ep20_ex.mp4: 1147 frames at 4 fps; 53 shots (cuts found in the picture)
+moving shots (camera travel > 24 px on 3+ frames in a row): 0 (allowed: 2)
+still shots: 53; the largest travel in a still shot: 35 px (single frames: shakes, animation)
+RESULT: PASS

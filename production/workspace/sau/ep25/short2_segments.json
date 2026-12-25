@@ -1,0 +1,153 @@
+{
+ "episode": "SAU EP26 short2",
+ "title": "Can you look at the Sun?",
+ "tag": "🌏 TheOneApp, Explored",
+ "outro": 1.6,
+ "kws": [],
+ "gaps": [
+  0.45,
+  0.6
+ ],
+ "segments": [
+  {
+   "id": "q2",
+   "scene": "qcard",
+   "text": "Can you look at the Sun if you wear sunglasses?",
+   "new": true
+  },
+  {
+   "id": "b2s",
+   "scene": "playground",
+   "who": "basil",
+   "text": "Sure! And binoculars make it bigger!",
+   "sfx": [
+    [
+     "ep03_clink@-6",
+     0.4
+    ]
+   ],
+   "new_cut": true
+  },
+  {
+   "id": "pip1",
+   "scene": "playground",
+   "who": "pip",
+   "text": "No, Basil! Never look straight at the Sun. Not even with sunglasses, and never through binoculars!",
+   "sfx": [
+    [
+     "ep09_slap@-10",
+     0.25
+    ],
+    [
+     "ep03_stamp@-8",
+     "never"
+    ]
+   ]
+  },
+  {
+   "id": "sQs",
+   "scene": "eyes",
+   "text": "Pip's right! How much energy is in that light?",
+   "sfx": [
+    [
+     "ding",
+     "right"
+    ],
+    [
+     "sun_whoosh@-10",
+     "energy"
+    ]
+   ],
+   "new_cut": true
+  },
+  {
+   "id": "safeM",
+   "scene": "eyes",
+   "who": "momo",
+   "text": "Enough to warm the whole Earth! It could burn your eyes. And binoculars gather even more light.",
+   "sfx": [
+    [
+     "ep03_stamp@-6",
+     "burn"
+    ],
+    [
+     "ep03_stamp@-6",
+     "binoculars"
+    ]
+   ]
+  },
+  {
+   "id": "momo1",
+   "scene": "eyes",
+   "who": "momo",
+   "text": "So how do scientists study the Sun?"
+  },
+  {
+   "id": "usA",
+   "scene": "eyes",
+   "who": "basil",
+   "text": "Not with sunglasses! With special Sun filters? Or by sending a spacecraft?",
+   "sfx": [
+    [
+     "pop",
+     "filters"
+    ],
+    [
+     "whoosh@-6",
+     "spacecraft"
+    ]
+   ]
+  },
+  {
+   "id": "us1s",
+   "scene": "worldUS",
+   "text": "Look! This is NASA's Parker Solar Probe. Pip, read its record!",
+   "sfx": [
+    [
+     "whoosh",
+     0.0
+    ],
+    [
+     "ping",
+     "nasa's"
+    ],
+    [
+     "sun_whoosh@-6",
+     "probe"
+    ]
+   ],
+   "new_cut": true
+  },
+  {
+   "id": "us2s",
+   "scene": "worldUS",
+   "who": "pip",
+   "text": "December twenty twenty-four: about six million kilometres from the Sun's surface!",
+   "sfx": [
+    [
+     "ding",
+     "six"
+    ]
+   ],
+   "new_cut": true
+  },
+  {
+   "id": "watch",
+   "scene": "watchS",
+   "text": "Watch the full episode on TheOneApp, Explored.",
+   "hold": 0.2
+  },
+  {
+   "id": "nyk",
+   "scene": "nyk",
+   "excited": true,
+   "text": "Now you know!",
+   "hold": 0.6
+  },
+  {
+   "id": "sub",
+   "scene": "subx",
+   "text": "Grown-ups, click like and subscribe!"
+  }
+ ]
+}
