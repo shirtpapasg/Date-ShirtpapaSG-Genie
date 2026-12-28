@@ -1,0 +1,4 @@
+(() => { const t = WA("c16", "batteries") + 1.4, X = 1190, Y = 1070, h = 800, bx = 960;
+ return gate(t, cam6(900, 640, 1.5), { blur: 3 }) + g3(t, 450, 1060, 620, { faces: [[0, "curious"]] }) + b2obj("battery bag", bx, 600, 110)
+  + cast2(t, "fog", X, Y, h, { pose: "standF", hN: B2W(X, Y, h, [bx + 44, 606]), hF: B2W(X, Y, h, [1330, 640]), heldN: `<g transform="translate(${n2(-44 / B2K(h))} ${n2(-14 / B2K(h))}) scale(${n2(.5 / B2K(h))})">${bagBattP()}</g>` })
+  + `<rect x="600" y="700" width="920" height="400" fill="#7A5230" ${OL(6)}/><path d="M830 716 V1080 M1060 716 V1080 M1290 716 V1080" stroke="#5E3E22" stroke-width="5"/>` + table7(660, 560, 1560) + warm(t); })()

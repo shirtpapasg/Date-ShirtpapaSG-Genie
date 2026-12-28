@@ -1,0 +1,9 @@
+voice
+voice_ext
+out
+walk
+old7
+__pycache__/
+*.wav
+*.mp4
+*.m4a

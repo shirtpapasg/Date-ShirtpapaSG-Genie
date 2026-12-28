@@ -1,0 +1,14 @@
+(() => { const L = (x, y, s, z = 24) => T(x, y, s, z, "#F0E6D2", { a: "start", w: 1800 }), cap = (x, y, s) => T(x, y, s, 17, "#DCE3EA", { a: "middle", w: 320 });
+ let s = `<rect width="1920" height="1080" fill="#5B6472"/><rect x="0" y="372" width="1920" height="6" fill="#4A525E"/><rect x="0" y="748" width="1920" height="6" fill="#4A525E"/>`;
+ s += L(20, 30, "S1 EP8 NEW PEOPLE (v2 build, head 15% smaller): each one side-on and front-on. Row 1: Kerala. Row 2: Manila and Houston. Row 3: the Stranger, poses, sizes");
+ const row = (g, list, hs) => list.forEach(([w, nm, k], i) => { const x = 70 + i * (1840 / list.length), h = 262 * k; s += cast2(0, w, x, g, h, { still: 1 }) + cast2(0, w, x + 110, g, h, { still: 1, pose: "standF" }) + cap(x + 55, g + 16, nm); });
+ row(350, [["arun", "Arun, 12", .86], ["lakshmi", "Ms Lakshmi", 1], ["kidA", "pupil", .62], ["kidB", "pupil", .62], ["kidC", "pupil", .62], ["kidD", "pupil", .62], ["fisher", "fisherman", 1], ["fisher2", "fisherman / boat crew", 1]]);
+ row(726, [["jun", "Kuya Jun, 17", .96], ["lola", "Lola Nena", .9], ["bea", "Bea, 10", .74], ["paolo", "Paolo, 5", .52], ["okafor", "Ms Okafor", 1], ["diaz", "Mrs Diaz", .96], ["leo", "Leo, 8", .68]]);
+ const g = 1062, h = 250;
+ s += L(20, 780, "THE STRANGER (Dr Shortcut; the EP7 figure): poncho, wide hat, face never drawn; 2 arms; the white lab-coat hem (one frame only in the film)", 20);
+ s += cast2(0, "fog", 90, g, h, { still: 1 }) + cast2(0, "fog", 260, g, h, { still: 1, pose: "standF" }) + cast2(0, "fog", 440, g, h, { still: 1, hem: 1 }) + cast2(0, "fog", 610, g, h, { still: 1, pose: "walk", ph: 1.2 });
+ s += cap(90, g + 14, "side") + cap(260, g + 14, "front") + cap(440, g + 14, "coat hem") + cap(610, g + 14, "walking");
+ s += cast2(0, "bea", 800, g, h * .74, { still: 1, pose: "kneel" }) + cast2(0, "lola", 960, g, h * .9, { still: 1, pose: "sit" }) + cast2(0, "okafor", 1130, g, h, { still: 1, pose: "kneel" }) + cast2(0, "arun", 1290, g, h * .86, { still: 1, pose: "walk", ph: 1 });
+ s += cast2(0, "okafor", 1450, g, h, { still: 1 }) + cast2(0, "leo", 1540, g, h * .68, { still: 1, pose: "standF" }) + bud("pip", 0, 1640, g + 6, 125, { flip: false }) + bud("momo", 0, 1740, g + 6, 135, { flip: true }) + bud("basil", 0, 1850, g + 6, 150, { flip: true });
+ s += cap(1640, 800, "SIZE: adult, child, Pip, Momo, Basil");
+ return s; })()
