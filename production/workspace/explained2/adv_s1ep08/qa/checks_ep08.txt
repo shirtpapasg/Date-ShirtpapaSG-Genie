@@ -25,3 +25,17 @@ BUDDY POSE CHECK: 3968 buddy draws in 88 shots; not an official picture or somet
       1 Mrs Diaz face under word
 113 face-cover run(s)
 cutcheck: not run (needs the render)
+
+==== 29 Dec 2026, fourth pass (talking mouths; guests from the teacher's pictures) ====
+check_script: script lines 111, built lines 111, mismatches 0
+shot census: 6759 samples, 150 shots, 0 page errors
+shot_rules SUMMARY: FAILS: (iii) 1; (+) 6   ((iii) shot 11 bubble c08#0 outside the frame in 1 sample at 40.20 s, as before this pass; GLITCH frozen 4; ride1, ride2 open on MOVE)
+textbox_check: PASS
+limbcheck: 150 shots, 0 with an insert limb, 0 break
+rulescan: 900 pictures, all 0
+bud8check: 3967 buddy draws in 88 shots; not an official picture or something drawn over it: 0
+gst8check: 19 shots show only pictures; 57 shots still have a code figure (qa/guest_pictures_ep08.txt)
+b2scan shots: 346 pictures with v2 people, all 0; selftest 13 of 13 caught
+dupcheck: 0
+face_cover_scan 0-647: 111 runs (glitch 41, Kuya Jun 65, Mrs Diaz 2, the pupils 1, Ms Lakshmi 1, plus none on a buddy)
+cutcheck: not run (needs the render)

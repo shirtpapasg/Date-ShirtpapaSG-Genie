@@ -6,6 +6,42 @@ EP7 2D code (`../adv_s1ep07/`, untouched). Rules: vault `Reference/Adventure-Rul
 111 spoken lines, word for word, in order, same speakers (`check_script.py`: 0 mismatches). Story body 10:50.7 (650.7 s); the 18 s
 slate goes in front at the render. 150 shots, 2 camera moves (the two shrinks).
 
+## 29 Dec 2026, fourth pass: talking mouths and the guests' pictures (read this first)
+The teacher failed the render: "I need Basil, Momo and Pip's mouth to move as they speak, like the previous series. Also, why are
+the other characters not using the rendered images?" Both are answered here. **No render was started in this pass.**
+- **Buddy mouths.** Each of the 18 official pictures has talking frames: the same picture with only the mouth repainted
+  (`make_mouths8.py`, mouth positions read off each picture, table `MOUTHS`): `bud8/<pose>_m1.png` half open, `_m2.png` open; the
+  three pictures that are already open-mouthed (pip_gasp, momo_gasp, basil_laugh) have `_m0.png` closed and `_m1.png` half, and are
+  themselves the open frame. `mouth8()` in `e8art2.js` picks the frame from `mouthOf(who, t)` (the words' timing, as EP1 to EP7 did),
+  only while that buddy speaks; the round portraits (`budHead`) too. The small squash stays. Nothing is drawn over a picture.
+  `bud8/mouths.json` + the `m` / `open` fields of `bud8/manifest.js` list the frames. Run order: `make_bud8.py`, `bud8_anchors.py`,
+  `make_bud8.py`, then `make_gst8.py`, then `make_mouths8.py` (it patches both manifests; run it last).
+- **Guests from the teacher's pictures.** `make_gst8.py` cuts `ref/higgsfield_2026-12-29/*.webp` into `gst8/<name>_front.png` and
+  `_side.png` (grey and ground shadow keyed out, outlines kept, every side view facing right) + `gst8/manifest.js` (`window.GST8`,
+  loaded in `page.html`). `gst8()` in `e8art2.js` (called first thing in `cast2`) draws the picture instead of the code figure when
+  the figure only stands or walks with nothing in its hands: side view for side-on / walking (mirrored by `flip`), front view for
+  `standF`; same height on screen as the code figure (crown to sole), own proportions. A walk is the side picture with a small bob.
+  Speaking guests have mouth frames (arun_side, kuya_jun_side and _front, okafor_side and _front, lakshmi_side and _front).
+  A picture carries no stand-in tag (it has `data-picface`, which `qa/face_cover_scan.js` now also reads, not `data-qaface`).
+  Tables in `e8art2.js`: `G8PIC` (who -> picture; pupil D and pupils E to H share pupils A, B, C's pictures; the Kerala
+  fishermen -> fisherman), `G8HANDOK` (shots where the code figure only pointed or touched and the standing picture is used: a03,
+  m03, h05, k02, [cheer1] Ms Lakshmi, z06), `G8HIDE` (k01: the three on the far bank were cut by the frame edge).
+- **Still code figures (the pictures have no such pose):** every shot where a guest sits, kneels, holds, pulls, pushes or carries.
+  `qa/guest_pictures_ep08.txt` (written by `gst8check.js`) lists every shot: PICTURE or CODE. 19 shots show only pictures, 57 still
+  have a code figure (they keep the stand-in tag). When the teacher sends a new pose picture, add it to `ref/`, cut it with
+  `make_gst8.py` and teach `gst8()` the pose. The Houston / Manila boat crews have no picture at all.
+- **Known differences:** the Stranger's picture shows the white coat hem always (the script shows it for one frame); each picture
+  has one expression (Arun's front is sad, his side smiles; Kuya Jun smiles while he says sorry in n08); s09 keeps code Arun
+  because of the blue glove.
+- `/dev/shm/adv_s1ep08` had gone after a restart: it is again a link to `/home/user/ep8work`.
+- Checks (`qa/checks_ep08.txt`, fourth pass): check_script 0; census 6759 samples, 0 page errors; shot_rules (iii) 1 (the c08
+  bubble's pop-in touches the left frame edge for one sample at 40.2 s: it did so before this pass too), (+) 6 (GLITCH frozen 4,
+  ride1 / ride2 open on MOVE); textbox PASS; limbcheck 0; rulescan 0; bud8check 0 (3967 draws); b2scan shots 346 pictures all 0,
+  selftest 13 of 13; dupcheck 0; face cover 111 runs (GLITCH's red screen, Kuya Jun's pole 65, Mrs Diaz 2, the far-off pupils and
+  Ms Lakshmi behind CRACK! as before). cutcheck not run (needs the render).
+- Sheets (scratchpad `adv_ep08/fix/`, not committed): `mouths_pip.jpg`, `mouths_momo.jpg`, `mouths_basil.jpg`, `mouths_guests.jpg`,
+  `scene_mouths_*.jpg`, `guest_mouths_in_scene.jpg`, `guests_in_scene_1.jpg`, `_2.jpg`.
+
 ## 29 Dec 2026, third pass: buddy poses (read this first for anything about Pip, Momo and Basil)
 - **Pip, Momo and Basil are now ONLY the teacher's 18 official flat pictures** (`ref/higgsfield_2026-12-29b/*.webp`), cut out to
   `bud8/<who>_<pose>.png` + `bud8/manifest.js` (`window.BUD8`, loaded in `page.html` after `spr/manifest.js`). The old paintings
@@ -29,8 +65,7 @@ slate goes in front at the render. 150 shots, 2 camera moves (the two shrinks).
   pile on the floor beside Momo in e01 (nothing in e02 / e03). h03: Basil 55 px to the right (his tail was off the frame).
   [splash2]: Momo 42 units further from Kuya Jun's pole. [splash1]: Pip moved up so his feet are on the bank, in frame.
   Bubbles were laid out again (`bubplace_p1.js`). Guests, sets, props and GLITCH are untouched.
-- **Not done / to ask the teacher**: no mouth-open talking pictures (the buddies talk with the bob only; the pictures' mouths do not
-  move); no blink; Basil has no gasp; Pip has no wave. x01: Basil's safety rope is still a drawn band across his middle.
+- **Not done / to ask the teacher** (the mouths are done, see the fourth pass): no blink; Basil has no gasp; Pip has no wave. x01: Basil's safety rope is still a drawn band across his middle.
 - Sheets (scratchpad `adv_ep08/`, not committed): `stills_ep08_v3_01..07.jpg`.
 - Checks (`qa/checks_ep08.txt`): check_script 0; cue_check 156 pass; census 6805 samples, 0 page errors; shot_rules (+) 6 (GLITCH
   frozen 4, ride1 / ride2 open on MOVE; the six buddy cheer holds are gone), nothing cropped; b2scan shots all 0, selftest 13 of

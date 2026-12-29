@@ -32,7 +32,7 @@ const FACEFN = { limHead: 'uncle lim', limHeadBox: 'uncle lim', snailV2: 'snail'
           const B = { l: R.left + R.width * .1, r: R.right - R.width * .1, t: R.top + R.height * .08, b: R.bottom };
           obs.push({ k: 'buddy', id: m[1], ...B, el: u });
           if (!/_back/.test(hr)) faces.push({ who: m[1], l: B.l, r: B.r, t: B.t, b: B.t + (B.b - B.t) * .45, el: u }); }
-        for (const g of dyn.querySelectorAll('[data-qaface]')) { if (vis(g) < .3) continue; const B = box(g.getBoundingClientRect()); if (B.r - B.l < 8 || !onScreen(B)) continue; faces.push({ who: g.getAttribute('data-qaface'), ...B, el: g }); }
+        for (const g of dyn.querySelectorAll('[data-qaface],[data-picface]')) { if (vis(g) < .3) continue; const B = box(g.getBoundingClientRect()); if (B.r - B.l < 8 || !onScreen(B)) continue; faces.push({ who: g.getAttribute('data-qaface') || g.getAttribute('data-picface'), ...B, el: g }); }   /* data-picface = a guest drawn from a picture (ADV S1 EP8 gst8): its head box, no stand-in tag */
         for (const e of dyn.querySelectorAll('text')) { const tx = (e.textContent || '').trim(); if (!tx || vis(e) < .3) continue; const R = e.getBoundingClientRect(); if (R.width < 4) continue; obs.push({ k: 'word', id: tx.slice(0, 40), ...box(R), el: e }); }
         for (const e of dyn.querySelectorAll('rect[rx]')) { if (vis(e) < .3) continue; const fl = e.getAttribute('fill'); if (fl === 'none') continue; const R = e.getBoundingClientRect(); if (R.width < 40 || R.width > 1500 || R.height < 30 || R.height > 900) continue;
           const pt = [e.parentNode, e.parentNode && e.parentNode.parentNode].map((g) => g && g.querySelector && g.querySelector(':scope > text')).find((x) => x);

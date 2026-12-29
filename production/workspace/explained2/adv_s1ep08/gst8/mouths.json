@@ -1,0 +1,51 @@
+{
+"arun_side": {
+"frames": [
+"m1",
+"m2"
+],
+"open": 0
+},
+"kuya_jun_front": {
+"frames": [
+"m1",
+"m2"
+],
+"open": 0
+},
+"kuya_jun_side": {
+"frames": [
+"m1",
+"m2"
+],
+"open": 0
+},
+"lakshmi_front": {
+"frames": [
+"m1",
+"m2"
+],
+"open": 0
+},
+"lakshmi_side": {
+"frames": [
+"m1",
+"m2"
+],
+"open": 0
+},
+"okafor_front": {
+"frames": [
+"m1",
+"m2"
+],
+"open": 0
+},
+"okafor_side": {
+"frames": [
+"m1",
+"m2"
+],
+"open": 0
+}
+}

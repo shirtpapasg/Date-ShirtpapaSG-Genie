@@ -11,7 +11,12 @@ const M7 = (n) => MK(n);
    painting, no folded arms. One pose per buddy per shot, picked for the line the shot is on (POSE8, by shot id = the line or the [mark]
    the shot starts on). Speaking = a small squash-and-stretch from the feet in time with the words; a wave rocks gently. Feet stay on
    the ground (no hops). A shot that is not in POSE8 falls back on the calm pose (or on OLD8, from the pose the shot asks for). */
-for (const [k, v] of Object.entries(window.BUD8 || {})) SPR[k] = v;
+for (const [k, v] of Object.entries(window.BUD8 || {})) { SPR[k] = v; for (const m of v.m || []) SPR[`${k}_${m}`] = window.BUD8[`${k}_${m}`] = { ...v, file: v.file.replace(".png", `_${m}.png`), m: [] }; }
+/* THE TALKING FRAMES (teacher, 29 Dec 2026: "I need Basil, Momo and Pip's mouth to move as they speak, like the previous series"): every
+   official picture has two more frames, the SAME picture with only the mouth repainted (make_mouths8.py): _m1 half open, _m2 open; a
+   picture whose mouth is already open (the gasps, the laugh) has _m0 closed and _m1 half, and is itself the open frame. While the buddy
+   speaks, mouthOf(who, t) (the words' timing, as in EP1 to EP7) picks the frame; not speaking = the picture as painted. */
+const mouth8 = (who, t, key) => { const S = SPR[key]; if (window.NOMOUTH8 || !S || !S.m || !S.m.length || !speaking(who, t)) return ""; const m = mouthOf(who, t); return S.open ? (m >= 2 ? "" : "_m" + m) : (m ? "_m" + m : ""); };
 const CALM8 = { pip: "smile", momo: "stand", basil: "smile" };
 const OLD8 = { pip: { surprised: "gasp", worried: "worried", oops: "worried", cheer: "thumbsup", pointing: "present", waving: "reach" }, momo: { surprised: "gasp", worried: "worried", oops: "worried", cheer: "thumbsup", pointing: "wave", waving: "wave2" }, basil: { surprised: "worried", worried: "worried", oops: "worried", cheer: "thumbsup", pointing: "explain", waving: "wave", laughing: "laugh", laugh: "laugh" } };
 const P8 = (p, m, b) => ({ ...(p ? { pip: p } : {}), ...(m ? { momo: m } : {}), ...(b ? { basil: b } : {}) });
@@ -50,7 +55,7 @@ const talk8 = (who, t) => (mouthOf(who, t - .05) + mouthOf(who, t) + mouthOf(who
 /* ---- the buddies' framings: a buddy at (x, feet y), body h */
 const budNote = (who, o) => { if (typeof window !== "undefined" && window._BUDS) window._BUDS.push({ who, portrait: o.portrait ? 1 : 0 }); };   // the rule scan: which painted buddies are in the picture (portrait = head-only disc)
 const bud = (who, t, x, y, h, o = {}) => { budNote(who, o); const asked = o.poses && o.poses.length ? o.poses.filter((q) => q[0] <= t).map((q) => q[1].split("/")[0]).pop() : null, ps = pose8(who, t, asked), sway = /wave|reach/.test(ps) && !o.portrait ? 2.4 * Math.sin(2 * Math.PI * t / 1.4) : 0;
-  const s = stageCast(who, x, y, h, t, { flip: o.flip === undefined ? x > 960 : o.flip, look: (o.look === undefined ? (x > 960 ? -3 : 3) : o.look) + sway, poses: [[0, "o_" + ps]], keepPose: 1, noreact: 1, nofx: 1, items: false, rock: o.rock });
+  const s = stageCast(who, x, y, h, t, { flip: o.flip === undefined ? x > 960 : o.flip, look: (o.look === undefined ? (x > 960 ? -3 : 3) : o.look) + sway, poses: [[0, "o_" + ps + mouth8(who, t, `${who}_o_${ps}`)]], keepPose: 1, noreact: 1, nofx: 1, items: false, rock: o.rock });
   const q = talk8(who, t); return q > .01 ? `<g transform="translate(${n2(x)} ${n2(y)}) scale(${n2(1000 * (1 - .012 * q)) / 1000} ${n2(1000 * (1 + .026 * q)) / 1000}) translate(${n2(-x)} ${n2(-y)})">${s}</g>` : s; };
 const CU = (who, t, x = 640, o = {}) => bud(who, t, x, o.y || 1430, o.h || 1100, o);
 const MD = (who, t, x, o = {}) => bud(who, t, x, o.y || 1150, o.h || 700, o);
@@ -221,11 +226,34 @@ function person2(t, o = {}) { SI(o.name || "the climbers"); const H = B2H, X = o
   window._B2LASTM = [A0.hand, A1.hand];
   if (window._B2 && !o.onlyArm) window._B2.push({ name: o.name || "climber", uid: o.uid, pose, H, joints: o.joints ? 1 : 0, front: front ? 1 : 0, seated: P.over ? 1 : 0, groundSeat: P.over && P.gnd ? 1 : 0, lift, slope: sl, armAsk: aLen, armOver: aOver, cap: B2ARM, on: o.on || (P.gnd && !o.lying ? "ground" : ""), parts: D.map((q, z) => { const { svg, ...g } = q; return { ...g, z }; }), hands: [A0.hg.tip, A1.hg.tip], handsC: [A0.hg.c, A1.hg.c] });
   return `<g data-b2="${pose}">${sdw}<g${lift ? ` transform="translate(0 ${n2(-lift)})"` : ""}>${D.map((q) => q.svg).join("")}</g></g>`; }
+/* ---- THE GUESTS' PICTURES (teacher, 29 Dec 2026, "why are the other characters not using the rendered images?"): a guest who has a
+   picture (ref/higgsfield_2026-12-29/, cut out by make_gst8.py to gst8/<name>_front.png / _side.png; window.GST8 = gst8/manifest.js) is
+   drawn from it wherever the picture can do the shot: standing or walking, nothing in the hands. The side view where the code figure
+   stood side-on or walked (mirrored for the other way), the front view where it faced us. The picture keeps its own proportions and
+   stands exactly as tall as the code figure did (crown to sole). Speaking = the picture's own mouth frames (gst8_mouths.py), swapped by
+   the words. Nothing is drawn over a picture, and a picture carries no stand-in tag. A shot that needs a pose the pictures do not have
+   (sitting, kneeling, holding, pulling, pushing) keeps the code figure for now: qa/guest_pictures_ep08.txt lists them (gst8check.js).
+   G8HANDOK = shots where the code figure only gestured or touched and the standing picture reads fine. */
+for (const [k, v] of Object.entries(window.GST8 || {})) { SPR["g8_" + k] = v; for (const m of v.m || []) SPR[`g8_${k}_${m}`] = { ...v, file: v.file.replace(".png", `_${m}.png`) }; }
+const G8PIC = { arun: "arun", lakshmi: "lakshmi", jun: "kuya_jun", lola: "lola_nena", bea: "bea", paolo: "paolo", okafor: "okafor", diaz: "mrs_diaz", leo: "leo", fog: "stranger", fisher: "fisherman", fisher3: "fisherman",
+  kidA: "pupilA", kidB: "pupilB", kidC: "pupilC", kidD: "pupilA", kidE: "pupilC", kidF: "pupilA", kidG: "pupilB", kidH: "pupilC" };   // pupil D and pupils E to H have no picture of their own: they share A, B and C's
+const G8HANDOK = { a03: ["arun"], m03: ["jun"], h05: ["okafor"], k02: ["lakshmi", "kidA", "kidC"], "[cheer1]": ["lakshmi"], z06: ["fog"] };
+const G8HIDE = { k01: ["kidA", "lakshmi", "kidB"] };   // k01: the far bank slides out of the frame behind the raft: the three on it were half cut by the frame edge
+const G8TALL = { stranger: 1.07 };   // the hat stands above the crown
+function gst8(t, who, x, y, h, o = {}) { const nm = typeof who === "string" && !o.nopic && !o.shirt && G8PIC[who]; if (!nm || !window.GST8 || o._test || window._T !== t) return "";   /* only inside a shot of the episode (window.render sets _T): the model sheet and the scans' test figures stay code figures */ const s = shot8(t); if (s && (G8HIDE[s.id] || []).includes(who)) return "<g/>"; const ok = s && (G8HANDOK[s.id] || []).includes(who), P = B2POSE[o.pose] ? o.pose : "stand";
+  if (!ok && (!/^(stand|standF|walk)$/.test(P) || o.hN || o.hF || o.heldN || o.heldF || o.rot || o.lying)) { if (window._G8) window._G8.push({ who, pic: 0, pose: P, x, y, h }); return ""; }
+  const view = P === "standF" ? "front" : "side", key = `${nm}_${view}`, S = GST8[key], sp = typeof speaking === "function" && speaking(who, t) && speaking(who, t).who === who, m = sp ? mouthOf(who, t) : 0, fr = m && S.m.includes("m" + m) ? `_m${m}` : (sp && !m && S.m.includes("m0") ? "_m0" : "");
+  const k = h * 4 / 4.15 / S.fh * (G8TALL[nm] || 1), fl = view === "side" && o.flip ? -1 : 1, wk = P === "walk" ? (o.ph || 0) : null, dy = wk === null ? 0 : -Math.abs(Math.sin(wk)) * .012 * h, rot = wk === null ? 0 : 1.6 * Math.sin(wk), q = sp ? talk8(who, t) : 0;
+  if (window._G8) window._G8.push({ who, pic: 1, key, fr, x, y, h, sp: sp ? 1 : 0 });
+  (window._B2HANDS = window._B2HANDS || {})[who] = ["", ""];
+  const hd = S.head, face = `<rect data-face="${(PPL[who] || {}).who || who}" data-picface="${(PPL[who] || {}).name || who}" data-pic8="${key}" x="${hd[0]}" y="${hd[1]}" width="${hd[2] - hd[0]}" height="${hd[3] - hd[1]}" fill="none" stroke="none"/>`;
+  return `<g data-gst8="${who}" transform="translate(${n2(x)} ${n2(y + dy)}) rotate(${n2(rot)}) scale(${n2(1e4 * k * fl) / 1e4} ${n2(1e4 * k * (1 + .012 * q)) / 1e4}) translate(${-S.ax} ${-S.ay})"><use href="#s_g8_${key}${fr}"/>${face}</g>`; }
 // B2K(h) = the scale of a person whose build is B2TALL units for h px (unchanged when the head shrank: the crown is now at 4.0 units, so a figure stands h * 4 / 4.15 px tall); B2W turns a point on the screen into the
 // figure's own coordinates (for hN / hF / aimN / aimF)
 const B2K = (h) => h / (B2TALL * B2H), B2W = (X, Y, h, p, flip) => [(p[0] - X) / B2K(h) * (flip ? -1 : 1), (p[1] - Y) / B2K(h)];
 // cast2(t, who | evacuee number, x, y, h, o): a v2 person h px tall standing, on the ground at (x, y); o.flip turns a side view to face -x
 const cast2 = (t, who, x, y, h, o = {}) => { const id = typeof who === "number" ? { name: "the climbers", skin: ["#E2B48C", "#C98F68", "#8F5F45", "#EBC9A6", "#B07A55"][who % 5], shirt: ["#6C7F8F", "#8F6C6C", "#6F8C6A", "#8C7F5A", "#5F6C8F", "#7A6A86", "#9A8F84"][(who * 3 + 1) % 7], pants: ["#3B4658", "#4A4038", "#2F3A33"][who % 3], hair: ["#2A2430", "#3A2A20", "#1F1B26", "#6E6A70"][(who * 5 + 2) % 4], hairS: ["short", "long", "bun", "tail", "short", "bald"][(who * 7 + 1) % 6], ph0: who * 1.7, mood: "worry", lamp: 1, glove: "#3A3F45", uid: who } : PPL[who];
+  const pic8 = gst8(t, who, x, y, h, o); if (pic8) return pic8;
   const k = B2K(h), n0 = window._B2 ? window._B2.length : -1, svg = person2(t, { ...id, ...o }), wrap = (s) => `<g transform="translate(${n2(x)} ${n2(y)}) scale(${n2(o.flip ? -k : k)} ${n2(k)})${o.rot ? ` rotate(${o.rot})` : ""}">${s}</g>`;
   (window._B2HANDS = window._B2HANDS || {})[typeof who === "number" ? "x" + who : who] = window._B2LASTM.map(wrap);   // the two mittens again, to lay over a thing held (handsOn)
   if (n0 >= 0 && window._B2[n0]) { const r = (o.rot || 0) * Math.PI / 180, fx = o.flip ? -1 : 1, F = window._B2[n0], W = (p) => [x + fx * k * (p[0] * Math.cos(r) - (p[1] - F.lift) * Math.sin(r)), y + k * (p[0] * Math.sin(r) + (p[1] - F.lift) * Math.cos(r))]; Object.assign(F, { key: typeof who === "number" ? "x" + who : who, x, y, k, face: F.front ? 0 : fx, rot: o.rot || 0, handsW: F.hands.map(W), handsCW: (F.handsC || []).map(W) }); }
