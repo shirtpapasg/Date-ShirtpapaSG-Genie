@@ -33,7 +33,7 @@ const PLACE = { pip: "PIP · KERALA, INDIA", momo: "MOMO · MANILA, PHILIPPINES"
 const CALLSET = { pip: ["canal", [620, 800, 1.6]], momo: ["balcony", [1000, 760, 1.35]], basil: ["dock", [1500, 700, 1.3]] };
 const callBg = (t, who, o = {}) => { const [set, c] = o.cam || CALLSET[who]; return st(set, cam6(...c), { blur: o.blur === undefined ? 4 : o.blur }) + (who === "basil" ? NIGHT8(.1) : ""); };
 const callPic = (t, who, o = {}) => callBg(t, who, o) + (o.mid || "") + MD(who, t, o.x || 620, { flip: false, poses: o.poses, y: o.y, h: o.h, keepPose: o.poses ? 1 : undefined }) + RAIN(t, 45, .4);
-const callUI = (t, who) => { const txt = PLACE[who], w = tw(txt, 34, 700) + 70; return `<rect x="16" y="16" width="1888" height="1048" rx="46" fill="none" stroke="#12161F" stroke-width="36"/><rect x="36" y="36" width="1848" height="1008" rx="30" fill="none" stroke="#43C6A8" stroke-width="5"/>` + chip(t, -9, 80 + w / 2, 96, txt, 34, "#12161F", "#9FE9D8") + chip(t, -9, 1700, 990, "● GLITCH LINK", 30, "#12161F", "#7CF0B8"); };
+const callUI = (t, who) => { const txt = PLACE[who], w = tw(txt, 34, 700) + 70; return `<rect x="16" y="16" width="1888" height="1048" rx="46" fill="none" stroke="#12161F" stroke-width="36"/><rect x="36" y="36" width="1848" height="1008" rx="30" fill="none" stroke="#43C6A8" stroke-width="5"/>` + chip(t, -9, 80 + w / 2, 128, txt, 34, "#12161F", "#9FE9D8") + chip(t, -9, 1700, 990, "● GLITCH LINK", 30, "#12161F", "#7CF0B8"); };
 const CALL = (t, who, o = {}) => callPic(t, who, o) + (o.over || "") + callUI(t, who);
 // the small still of each buddy's call, for GLITCH's three windows (each buddy is drawn once per frame)
 const callMini = (t, who) => callBg(t, who, { blur: 2 }) + MD(who, t, 960, { flip: false, y: 1250, h: 900 });
