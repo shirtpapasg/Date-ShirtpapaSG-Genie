@@ -1,10 +1,9 @@
-S1 EP8 checks, 2026-12-29 (after the guest looks and the restaged inserts; no voices or render in this run)
+S1 EP8 checks, 2026-12-29, second pass (whole Stranger in 137 and 148, shot 73 fixed; no voices or render in this run)
 script lines 111, built lines 111, mismatches 0
 156 cues, 38 bed spans; all finite, every valued sound has its value
 6805 samples, 150 shots, 0 page errors
-SUMMARY: FAILS: (iv) 1; (+) 12
+SUMMARY: FAILS: (+) 12
   cuts inside lines: 0 · cropped faces/hats/bubbles/sound-words: 0 runs · longest shot 10.00 s · moves 2
-  (iv) e06 (stranger): in the shot in 0 % of its samples
   (+) shot 134: glitch frozen 5.3 s (569.60-574.87, glitch_v3idle)
   (+) shot 137: glitch frozen 2.4 s (583.07-585.50, glitch_v3idle)
   (+) shot 139: glitch frozen 3.3 s (594.33-597.63, glitch_v3idle)
@@ -17,13 +16,11 @@ SUMMARY: FAILS: (iv) 1; (+) 12
   (+) shot 144: basil raised arm still 2.0 s (basil_cheer)
   (+) scene ride1 opens on MOVE
   (+) scene ride2 opens on MOVE
-LIMBS    shot 73 at 317.18 s (MOVE 2 (camera move 2 of 2): Sparkle War) · Arun (stand): drawn twice in one picture
-B2 SCAN (shots): 442 pictures with v2 people; ARM 0, LIMBS 1, PELVIS 0, SEAT 0, SHOULDER 0, SUPPORT 0, HOLD 0, FACING 0, SLIDE 0, ERR 0
+B2 SCAN (shots): 454 pictures with v2 people; ARM 0, LIMBS 0, PELVIS 0, SEAT 0, SHOULDER 0, SUPPORT 0, HOLD 0, FACING 0, SLIDE 0, ERR 0
 B2 SELFTEST: 13 broken figures, 13 caught, 0 missed
-B2 SCAN (exprs): 1 pictures with v2 people, 42 figures; ARM 0, LIMBS 0, PELVIS 0, SEAT 0, SHOULDER 0, SUPPORT 0, HOLD 0, FACING 0, SLIDE 0, ERR 0
 SEAT CHECK: 0 shots with a seated figure (0 figures), 0 without a pelvis joined to two thighs and legs over the body
-LIMB CHECK: 150 shots, 2 with an insert limb, 0 break the short-forearm rule
-RULE SCAN: 900 pictures, 10 with an insert limb, 0 with a needle on water; PAW-COUNT 0, PAW-BODY 0, PAW-LOOSE 0, NEEDLE 0, ERR 0, note-OWNER 0
+LIMB CHECK: 150 shots, 0 with an insert limb, 0 break the short-forearm rule
+RULE SCAN: 900 pictures, 0 with an insert limb, 0 with a needle on water; PAW-COUNT 0, PAW-BODY 0, PAW-LOOSE 0, NEEDLE 0, ERR 0, note-OWNER 0
 RESULT: PASS (no text crosses its own box)
 duplicates: 0
       1     
@@ -31,8 +28,6 @@ duplicates: 0
       1 Mrs Diaz face under word
       1 Ms Lakshmi face under word
       1 basil face under card "It
-      5 the Stranger face under card
-      3 the Stranger face under word
       1 the pupils face under word
-122 face-cover run(s)
+114 face-cover run(s)
 cutcheck: not run (needs the render)

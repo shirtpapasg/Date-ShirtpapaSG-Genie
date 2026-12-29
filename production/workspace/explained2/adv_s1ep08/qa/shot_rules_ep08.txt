@@ -136,7 +136,7 @@ STAGED-SHOT CHECK: 150 shots, 149 cuts, 111 voiced lines, 6805 samples, END 650.
   ok   shot 134 TWO  : gap z05 ends 565.86 | cut 569.58 | z06 starts 569.93
   ok   shot 135 MED  : gap z06 ends 574.61 | cut 574.88 | z07 starts 575.15
   ok   shot 136 CU   : gap z07 ends 580.73 | cut 581.02 | z08 starts 581.31
-  ok   shot 137 CU   : gap z08 ends 582.76 | cut 583.05 | z09 starts 585.88
+  ok   shot 137 TWO  : gap z08 ends 582.76 | cut 583.05 | z09 starts 585.88
   ok   shot 138 INS  : gap z08 ends 582.76 | cut 585.53 | z09 starts 585.88
   ok   shot 139 WIDE : gap z09 ends 593.67 | cut 594.32 | e01 starts 601.34
   ok   shot 140 CARD : gap z09 ends 593.67 | cut 597.67 | e01 starts 601.34
@@ -147,7 +147,7 @@ STAGED-SHOT CHECK: 150 shots, 149 cuts, 111 voiced lines, 6805 samples, END 650.
   ok   shot 145 CARD : gap e04 ends 614.74 | cut 615.28 | e05 starts 619.24
   ok   shot 146 INS  : gap e04 ends 614.74 | cut 618.89 | e05 starts 619.24
   ok   shot 147 MED  : gap e05 ends 623.47 | cut 624.07 | e06 starts 628.50
-  ok   shot 148 CU   : gap e05 ends 623.47 | cut 628.14 | e06 starts 628.50
+  ok   shot 148 MED  : gap e05 ends 623.47 | cut 628.14 | e06 starts 628.50
   ok   shot 149 WIDE : gap e06 ends 632.83 | cut 633.50 | e07 starts 634.07
   ok   shot 150 CARD : cut 640.68
 
@@ -287,8 +287,8 @@ STAGED-SHOT CHECK: 150 shots, 149 cuts, 111 voiced lines, 6805 samples, END 650.
   ok   133 WIDE  stranger+poncho+wide-hat+void-deck+glitch+coat-hem -> 134 TWO   stranger+glitch+gloved-hand+shoulder
   ok   134 TWO   stranger+glitch+gloved-hand+shoulder -> 135 MED   stranger+chip+bolt    
   ok   135 MED   stranger+chip+bolt     -> 136 CU    glitch-screen+chip-reflected
-  ok   136 CU    glitch-screen+chip-reflected -> 137 CU    chip+port+gloved-hand+red-flicker
-  ok   137 CU    chip+port+gloved-hand+red-flicker -> 138 INS   glitch-log+red-static 
+  ok   136 CU    glitch-screen+chip-reflected -> 137 TWO   stranger+chip+port+glitch+red-flicker
+  ok   137 TWO   stranger+chip+port+glitch+red-flicker -> 138 INS   glitch-log+red-static 
   ok   138 INS   glitch-log+red-static  -> 139 WIDE  stranger+walks-off+glitch+red-screen+rain
   ok   139 WIDE  stranger+walks-off+glitch+red-screen+rain -> 140 CARD  mission-stamp         
   ok   140 CARD  mission-stamp          -> 141 WIDE  trio+void-deck+towels 
@@ -298,8 +298,8 @@ STAGED-SHOT CHECK: 150 shots, 149 cuts, 111 voiced lines, 6805 samples, END 650.
   ok   144 WIDE  trio+glitch-red-screen+cheer -> 145 CARD  exam-card+watch-next  
   ok   145 CARD  exam-card+watch-next   -> 146 INS   teaser+red-screen+no-more-testing
   ok   146 INS   teaser+red-screen+no-more-testing -> 147 MED   blooper+basil+jar-bounce
-  ok   147 MED   blooper+basil+jar-bounce -> 148 CU    notebook-page+gloved-hand+needles+bolt-logo
-  ok   148 CU    notebook-page+gloved-hand+needles+bolt-logo -> 149 WIDE  like-subscribe+pip+momo+basil
+  ok   147 MED   blooper+basil+jar-bounce -> 148 MED   stranger+notebook+notebook-page+needles+bolt-logo
+  ok   148 MED   stranger+notebook+notebook-page+needles+bolt-logo -> 149 WIDE  like-subscribe+pip+momo+basil
   ok   149 WIDE  like-subscribe+pip+momo+basil -> 150 CARD  end-card              
 
 (iii) faces / hats / bubbles / sound-words inside the frame (every sample outside a MOVE)
@@ -418,7 +418,7 @@ STAGED-SHOT CHECK: 150 shots, 149 cuts, 111 voiced lines, 6805 samples, END 650.
   ok   e02    momo    100.0 % of 29 samples
   ok   e03    basil   100.0 % of 11 samples
   ok   e05    glitch  100.0 % of 42 samples
-  FAIL e06    stranger   0.0 % of 44 samples
+  ok   e06    stranger 100.0 % of 44 samples
 
 (v) shot lengths (<= 10 s)
   longest shot 10.00 s (shot 150, CARD (no line): the end card, with the small print: Never walk, play or drive in flood water. Don't drink it. Wash with soap and clean water after touching it. See a doctor if a cut gets red or you feel ill after a flood.); mean 4.34 s
@@ -472,9 +472,8 @@ STAGED-SHOT CHECK: 150 shots, 149 cuts, 111 voiced lines, 6805 samples, END 650.
   ok   sub: opens on shot 149 WIDE
   ok   endc: opens on shot 150 CARD
 
-SUMMARY: FAILS: (iv) 1; (+) 12
+SUMMARY: FAILS: (+) 12
   cuts inside lines: 0 · cropped faces/hats/bubbles/sound-words: 0 runs · longest shot 10.00 s · moves 2
-  (iv) e06 (stranger): in the shot in 0 % of its samples
   (+) shot 134: glitch frozen 5.3 s (569.60-574.87, glitch_v3idle)
   (+) shot 137: glitch frozen 2.4 s (583.07-585.50, glitch_v3idle)
   (+) shot 139: glitch frozen 3.3 s (594.33-597.63, glitch_v3idle)

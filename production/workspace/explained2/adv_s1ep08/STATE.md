@@ -32,6 +32,22 @@ slate goes in front at the render. 150 shots, 2 camera moves (the two shrinks).
   0 break; rulescan 900 pictures, all 0; textbox PASS; dupcheck 0; face cover 122 runs (was 126: GLITCH's red screen, the Stranger,
   Kuya Jun's pole across his face in the raft shots). cutcheck was not run (it needs the render).
 
+## 29 Dec 2026, second pass: the whole Stranger, and shot 73 (the teacher chose "Show whole Stranger")
+- 137 [chipin] is now a TWO shot: the Stranger whole (hat, black face, poncho, gloved arms, feet on the void-deck floor) leans in beside
+  GLITCH and slides the chip into the port with his own hand; the chip shows large in a close view at the top right. GLITCH's
+  faces, port and red flicker are as before (he is only drawn smaller).
+- 148 e06 is now a MED shot: the Stranger whole on a wet pavement in the rain, the open notebook in his own two hands; the page
+  (GLITCH: UPGRADED, NEEDLES: 400 / 400, the bolt) is the close view beside him. He is in the shot for his line now.
+- z06, z07: the Stranger is drawn a little smaller so his bubbles sit above the hat, off the hidden face.
+- Shot 73: the warp asked for its source picture twice a frame, so Arun was counted twice (one was never shown). `once8` in
+  `e8s3.js` draws it once a frame.
+- No hand-only insert is left in the episode.
+- Checks (`qa/checks_ep08.txt`): check_script 0; cue_check 156 pass; census 6805 samples, 0 page errors; shot_rules (iv) 0, (+) 12
+  (GLITCH frozen 4, buddy cheer holds 6, ride1/ride2 open on MOVE: none touched, by instruction); b2scan shots 454 pictures, all 0;
+  selftest 13 of 13; limbcheck 150 shots, 0 with an insert limb, 0 break; rulescan all 0; textbox PASS; dupcheck 0; face cover 114
+  runs, none on the Stranger (GLITCH's red screen 40, Kuya Jun's pole 69, 5 single ones). cutcheck not run (needs the render).
+- Seen side-on, the Stranger's far arm is behind the poncho in 137 (both hands show in 148).
+
 ## What there is to look at (session scratchpad `adv_ep08/`; not committed)
 `model_sheet_ep08.jpg` (every new person side-on and front-on, the Stranger with and without the coat hem, poses, sizes),
 `sets_sheet_ep08.jpg` (the 14 sets), `stills_ep08_01.jpg` ... `_07.jpg` (one still per shot, 24 to a sheet, each numbered with
@@ -109,5 +125,5 @@ Node commands need `NODE_PATH=$(npm root -g)`. `make_world.js` needs the npm pac
 7. (fixed 29 Dec: the guests wear the reference looks.) Still open: pupil D, the boat crew and pupils E to H have no picture.
 8. `e8props.js` still holds EP7's unused props; `earthP` there points at EP7's globe data, which is not loaded (never called).
 9. Scene name is empty for the e04 chant shot in the census (no effect on the picture).
-10. 137 [chipin] and 148 e06 show only the Stranger's gloved hand (the script asks for it; the body rules ban a hand with no owner).
+10. (fixed 29 Dec, second pass: 137 and 148 show the whole Stranger.)
 11. x08: after the torch is in the jug Ms Okafor's hand stays raised and empty. 113 k04: the spare jug goes behind the deck, not visibly under it.

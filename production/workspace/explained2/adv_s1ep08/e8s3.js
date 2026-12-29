@@ -1,5 +1,8 @@
 // e8s3.js: S1 EP8: Act 2 (the cut), Ride 2 (into the towel), Manila (clear is not clean), Act Break 2 and Act 3 (the same test, three times).
 const SCH = cam6(980, 570, 1.45);
+// the warp asks for its source picture twice in one frame and uses one: draw it once per frame (so Arun is one figure, not two on top of each other)
+const once8 = (f) => { let on = -1, lv; return (t) => { if (!window._R8 && window.render) { const r = window.render; window._R8 = 1; window._F8 = 0; window.render = (...a) => { window._F8++; return r(...a); }; }
+  if (on !== (window._F8 || 0)) { on = window._F8 || 0; lv = f(t); Promise.resolve().then(() => { on = -1; }); } return lv; }; };
 const shedTwo = (t, o = {}) => { const X = wp6(SHC, 900, 0)[0], Y = wp6(SHC, 0, 950)[1], h = 440 * 1.3, w = RH(X, Y, h, .22, -.58, 1); return shed(t, SHC) + wB(SHC, "pip", t, 520, 950, 300, { flip: false }) + P2(t, "arun", X, Y, h, AR({ flip: true, wN: w, mood: o.mood || "worry" })) + (o.glove ? gloveOn(HN("arun", w), .034 * h) : towelOn(HN("arun", w), .036 * h)) + RAIN(t, 40, .35); };
 const TWH = () => RH(wp6(SHC, 900, 0)[0], wp6(SHC, 0, 950)[1], 440 * 1.3, .22, -.58, 1);
 /* ---- ride 2: inside the wet towel ---- */
@@ -36,7 +39,7 @@ const SH_A2 = () => [
     (t) => shed(t, cam6(500, 700, 2.2), { blur: 6 }) + CU("pip", t, 900, { flip: false }) + RAIN(t, 30, .3), { bx: 1480, by: 300 }),
 ];
 const SH_RIDE2 = () => [
-  trx("shrink", MK("shrinkr2"), { src: (t) => shedTwo(t), dst: (t) => towelRide(t), at: TWH(), scene: "ride2", hud: false, label: "MOVE 2 (camera move 2 of 2): Sparkle Warp: Pip shrinks onto the wet towel round Arun's hand (FWOOM!)" }),
+  trx("shrink", MK("shrinkr2"), { src: once8((t) => shedTwo(t)), dst: (t) => towelRide(t), at: TWH(), scene: "ride2", hud: false, label: "MOVE 2 (camera move 2 of 2): Sparkle Warp: Pip shrinks onto the wet towel round Arun's hand (FWOOM!)" }),
   Ln("s01", "WIDE", ["inside-towel", "pip", "threads", "brown-water"], "INSIDE: a forest of twisted cotton threads; brown flood water creeps along every thread towards the skin below; Pip on a thick thread. Card: FABRIC ABSORBS WATER · NOT WATERPROOF (P3 3.18a)",
     (t) => towelRide(t) + card8(t, WA("s01", "absorbs") - .3, 1300, 330, "FABRIC ABSORBS WATER", ["NOT WATERPROOF"], { col: "#8A5A2A", hs: 60 }), { bx: 640, by: 330 }),
   Ln("s02", "MED", ["pip", "specks", "brown-water"], "INSIDE: in the brown water, specks drift between the threads",
