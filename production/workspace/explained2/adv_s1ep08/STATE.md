@@ -6,7 +6,38 @@ EP7 2D code (`../adv_s1ep07/`, untouched). Rules: vault `Reference/Adventure-Rul
 111 spoken lines, word for word, in order, same speakers (`check_script.py`: 0 mismatches). Story body 10:50.7 (650.7 s); the 18 s
 slate goes in front at the render. 150 shots, 2 camera moves (the two shrinks).
 
-## 29 Dec 2026: guest looks v2 and the restaged inserts (read this first; it replaces what the older sections say on these points)
+## 29 Dec 2026, third pass: buddy poses (read this first for anything about Pip, Momo and Basil)
+- **Pip, Momo and Basil are now ONLY the teacher's 18 official flat pictures** (`ref/higgsfield_2026-12-29b/*.webp`), cut out to
+  `bud8/<who>_<pose>.png` + `bud8/manifest.js` (`window.BUD8`, loaded in `page.html` after `spr/manifest.js`). The old paintings
+  (`spr/`, `spr6/` serious faces, the blink and mouth frames, `arms_crossed`) are no longer drawn in any EP8 shot. No folded arms.
+- **The cut** (`make_bud8.py`, then `bud8_anchors.py`, then `make_bud8.py` again): the flat grey the border can reach is removed; the
+  3 px rim is un-mixed from the grey (alpha + the inside colour), so there is no halo on any background; Pip's light whiskers and
+  Momo's dark ones are kept. `anchors.json` = the ground point under the body and the head disc for the round portraits;
+  `oldk.json` = the old paintings' height, so every pose stands exactly as tall on screen as the old buddy did (same `h` in the shots).
+- **The engine** (`e8art2.js`, "THE OFFICIAL BUDDY POSES"): `POSE8` gives one pose per buddy per shot, by shot id (the line or the
+  [mark] the shot starts on); `bud()` draws that picture alone (`poses: [[0, "o_<pose>"]]`, `keepPose`, no reactions, no pop FX, no
+  items); `SITSKIN` swaps any other painting name for an official picture, so an old painting cannot appear. Nothing is drawn over
+  a picture. Speaking = a small squash-and-stretch from the feet in time with the words (`talk8`); a wave or reach rocks gently
+  (2.4 degrees); feet stay on the ground (`lib.js`: no nod lift for `o_*` poses; no hops). `budHead` (the round portraits) reads
+  the head disc from the manifest. To change a pose, edit `POSE8`; a shot not listed there shows the calm pose (smile / stand).
+- **Which pose when**: calm or talking = smile / stand; greeting or "wait!" = wave2 (Momo), wave (Basil); explaining = present (Pip),
+  wave (Momo, paw out), explain (Basil); good news = thumbs-up; surprise = gasp; danger = worried; the blooper = basil_laugh;
+  spotting or directing = pip_reach. Basil has no gasp picture: worried stands in (c03, [carloss]). The full table per shot is
+  `qa/buddy_poses_ep08.txt` (written by `bud8check.js`, which also fails any buddy draw that is not an official picture or has
+  anything drawn in its group: 0).
+- **Restaged for the new pictures**: the dry towels of e01 to e03 were drawn across the buddies' shoulders; they are now a folded
+  pile on the floor beside Momo in e01 (nothing in e02 / e03). h03: Basil 55 px to the right (his tail was off the frame).
+  [splash2]: Momo 42 units further from Kuya Jun's pole. [splash1]: Pip moved up so his feet are on the bank, in frame.
+  Bubbles were laid out again (`bubplace_p1.js`). Guests, sets, props and GLITCH are untouched.
+- **Not done / to ask the teacher**: no mouth-open talking pictures (the buddies talk with the bob only; the pictures' mouths do not
+  move); no blink; Basil has no gasp; Pip has no wave. x01: Basil's safety rope is still a drawn band across his middle.
+- Sheets (scratchpad `adv_ep08/`, not committed): `stills_ep08_v3_01..07.jpg`.
+- Checks (`qa/checks_ep08.txt`): check_script 0; cue_check 156 pass; census 6805 samples, 0 page errors; shot_rules (+) 6 (GLITCH
+  frozen 4, ride1 / ride2 open on MOVE; the six buddy cheer holds are gone), nothing cropped; b2scan shots all 0, selftest 13 of
+  13; limbcheck 0; rulescan all 0; textbox PASS; dupcheck 0; face cover 113 runs (Kuya Jun's pole 69, GLITCH's red screen 41, 3
+  single guest ones; none on a buddy); bud8check 0. cutcheck not run (needs the render). Still no render.
+
+## 29 Dec 2026: guest looks v2 and the restaged inserts (it replaces what the older sections say on these points)
 - **Looks.** Every guest now wears the look of the teacher's reference pictures (`ref/higgsfield_2026-12-29/`) on our own v2 build
   (about 4.15 heads, head 15% smaller; the rig's build is unchanged). All of it is in the new file `e8look.js` (loaded after
   `e8art2.js`): hair styles `HAIR8` (front and side), moustache, feet `b2foot` (bare, sandal, flip-flop, sock, sneaker), outfits
@@ -57,7 +88,7 @@ shot number, shot id = the line or the [mark] it starts on, shot size, body time
 - Every person is a code figure on the v2 rig (`e8art.js` PPL, `e8art2.js` person2 / cast2): Arun, Ms Lakshmi, eight pupils, three
   fishermen / boat crew, Kuya Jun, Lola Nena, Bea, Paolo, Ms Okafor, Mrs Diaz, Leo, and the Stranger (the EP7 figure: poncho, wide
   hat, face never drawn; the white lab-coat hem shows for one frame in the [steps] shot). Every set and prop is code art
-  (`e8sets.js` -> `bg8/`, `e8props.js`). Pip, Momo and Basil are the teacher's paintings; GLITCH is the code stand-in.
+  (`e8sets.js` -> `bg8/`, `e8props.js`). Pip, Momo and Basil are the teacher's 18 official pose pictures (`bud8/`, see the third pass above); GLITCH is the code stand-in.
 - Voices. Pip, Momo, Basil, Heart, GLITCH: as before. The guests are in `recipes_ep08.py`, every one a **stand-in, waiting for the
   teacher's OK**: Arun, Ms Lakshmi, Kuya Jun, Lola Nena, Bea, Ms Okafor, Mrs Diaz, Leo (Paolo does not speak). Change an entry and
   only that speaker's lines are recorded again.

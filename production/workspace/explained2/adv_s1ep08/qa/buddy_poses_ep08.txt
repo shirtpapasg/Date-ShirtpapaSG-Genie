@@ -1,0 +1,91 @@
+S1 EP8 buddy poses (bud8check.js): shot, id, Pip, Momo, Basil (blank = not in the shot)
+  2  c01          gasp                  
+  4  c02                     gasp       
+  6  c03                                worried
+  9  c06          worried    worried    worried
+ 10  c07          worried               
+ 11  c08                     worried    
+ 12  c09                                worried
+ 14  c11          reach                 
+ 19  a02          smile                 
+ 22  a05                     wave2      
+ 23  a06                                explain
+ 25  [smash]      gasp                  
+ 27  a09          smile                 
+ 28  a10          present               
+ 29  a11          present               
+ 30  [rip]        worried               
+ 33  a13          present               
+ 35  a15          smile                 
+ 36  m01                     worried    
+ 37  m02                     stand      
+ 40  m05                                explain
+ 41  m06          present               
+ 42  m07                     gasp       
+ 43  [glug]                  gasp       
+ 45  m09                     stand      
+ 47  [plop]                  stand      
+ 48  m11                     wave       
+ 49  [shrinkr1]              stand      
+ 50  r01                     wave       
+ 51  r02                     wave       
+ 52  [hiss]                  gasp       
+ 53  r03                     worried    
+ 54  [popr1]                 stand      
+ 55  r04                     wave       
+ 56  h01                                wave
+ 58  h03                                explain
+ 59  h04                                smile
+ 60  h05                                smile
+ 61  h06                                smile
+ 62  h07                                explain
+ 63  h08                                thumbsup
+ 67  b02          reach                 
+ 69  b04                                explain
+ 70  b05                     wave       
+ 72  b07          smile                 
+ 73  [shrinkr2]   smile                 
+ 74  s01          present               
+ 75  s02          worried               
+ 76  s03          present               
+ 77  s04          worried               
+ 78  [whoosh2]    smile                 
+ 79  s05          thumbsup              
+ 80  [popr2]      smile                 
+ 81  s06          smile                 
+ 82  s07          smile                 
+ 84  s09          smile                 
+ 87  n03                     wave2      
+ 88  n04          present               
+ 89  n05                     wave       
+ 90  n06                     worried    
+ 93  n09                     stand      
+ 96  x01                                worried
+ 97  x02                                smile
+ 98  x03          present               
+ 99  x04                     thumbsup   
+100  x05                                explain
+102  x07                                smile
+103  x08                                smile
+106  [splash1]    reach                 
+107  k01          reach                 
+110  [splash2]               stand      
+113  k04                     stand      
+114  k05                     stand      
+115  [alarm]                            worried
+116  k06                                smile
+118  k07                                explain
+121  [carloss]                          worried
+122  k10                                wave
+123  [boat]                             wave
+124  [cheer1]     thumbsup              
+126  [cheer2]                thumbsup   
+130  z03          thumbsup   wave2      wave
+141  e01          present    stand      smile
+142  e02                     wave       
+143  e03                                thumbsup
+144  e04          thumbsup   thumbsup   thumbsup
+147  [blooper]                          laugh
+149  [sub]        thumbsup   wave2      wave
+uses per picture: basil_explain 7, basil_laugh 1, basil_smile 8, basil_thumbsup 3, basil_wave 5, basil_worried 6, momo_gasp 4, momo_stand 10, momo_thumbsup 3, momo_wave 7, momo_wave2 4, momo_worried 5, pip_gasp 2, pip_present 9, pip_reach 4, pip_smile 10, pip_thumbsup 5, pip_worried 5
+BUDDY POSE CHECK: 3968 buddy draws in 88 shots; not an official picture or something drawn over it: 0

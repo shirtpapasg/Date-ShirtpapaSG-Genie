@@ -101,7 +101,7 @@ const SH_HOU1 = () => [
   Ln("h02", "MED", ["diaz", "leo", "car-roof"], "Mrs Diaz on the car roof, holding Leo, 12, close",
     (t) => { const c = cam6(1500, 640, 2.5); return st("hou", c, { blur: 2 }) + carFolk(t, c) + RAIN(t, 70, .45); }, { bx: 560, by: 260 }),
   Ln("h03", "INS", ["card-moving-water", "basil"], "card: 15 CM OF MOVING WATER CAN KNOCK YOU DOWN · 30 CM CAN CARRY AWAY MOST CARS (US National Weather Service)",
-    (t) => st("hou", cam6(1300, 700, 1.5), { blur: 8, dim: .4 }) + MD("basil", t, 330, { flip: false, y: 1160, h: 620 }) + card8(t, LA("h03") + .3, 1240, 330, "15 CM OF MOVING WATER", ["CAN KNOCK YOU DOWN"], { col: "#B5452E", hs: 64 }) + card8(t, WA("h03", "thirty") - .2, 1240, 640, "30 CM", ["CAN CARRY AWAY MOST CARS"], { col: "#B5452E", hs: 64, note: "US National Weather Service" })
+    (t) => st("hou", cam6(1300, 700, 1.5), { blur: 8, dim: .4 }) + MD("basil", t, 385, { flip: false, y: 1160, h: 620 }) + card8(t, LA("h03") + .3, 1240, 330, "15 CM OF MOVING WATER", ["CAN KNOCK YOU DOWN"], { col: "#B5452E", hs: 64 }) + card8(t, WA("h03", "thirty") - .2, 1240, 640, "30 CM", ["CAN CARRY AWAY MOST CARS"], { col: "#B5452E", hs: 64, note: "US National Weather Service" })
       + (t >= WA("h03", "thirty") ? TF(1240, 1010, .62, carP({})) + `<path d="M960 972 q70 -14 140 0 t140 0 t140 0 t140 0" stroke="#BFD9E8" stroke-width="12" fill="none" stroke-linecap="round"/>` : ""), { bx: 620, by: 880 }),
   Ln("h04", "CU", ["basil", "steady"], "Basil, steady",
     (t) => dock(t, cam6(1500, 700, 2.0), { blur: 6 }) + CU("basil", t, 860, { flip: false }) + RAIN(t, 60, .45) + chip(t, WA("h04", "turn") - .1, 1420, 880, "TURN AROUND, DON'T DROWN", 46, "#FFF8EA", INK4), { bx: 1450, by: 280 }),

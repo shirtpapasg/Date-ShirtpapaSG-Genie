@@ -1,19 +1,13 @@
-S1 EP8 checks, 2026-12-29, second pass (whole Stranger in 137 and 148, shot 73 fixed; no voices or render in this run)
+S1 EP8 checks, 2026-12-29, third pass (the buddies are the teacher's 18 official pose pictures; no voices or render in this run)
 script lines 111, built lines 111, mismatches 0
 156 cues, 38 bed spans; all finite, every valued sound has its value
 6805 samples, 150 shots, 0 page errors
-SUMMARY: FAILS: (+) 12
+SUMMARY: FAILS: (+) 6
   cuts inside lines: 0 · cropped faces/hats/bubbles/sound-words: 0 runs · longest shot 10.00 s · moves 2
   (+) shot 134: glitch frozen 5.3 s (569.60-574.87, glitch_v3idle)
   (+) shot 137: glitch frozen 2.4 s (583.07-585.50, glitch_v3idle)
   (+) shot 139: glitch frozen 3.3 s (594.33-597.63, glitch_v3idle)
   (+) shot 144: glitch frozen 2.0 s (613.27-615.27, glitch_v3idle)
-  (+) shot 124: pip raised arm still 2.8 s (pip_cheer)
-  (+) shot 126: momo raised arm still 2.8 s (momo_cheer)
-  (+) shot 143: basil raised arm still 1.6 s (basil_cheer)
-  (+) shot 144: momo raised arm still 2.0 s (momo_cheer)
-  (+) shot 144: pip raised arm still 2.0 s (pip_cheer)
-  (+) shot 144: basil raised arm still 2.0 s (basil_cheer)
   (+) scene ride1 opens on MOVE
   (+) scene ride2 opens on MOVE
 B2 SCAN (shots): 454 pictures with v2 people; ARM 0, LIMBS 0, PELVIS 0, SEAT 0, SHOULDER 0, SUPPORT 0, HOLD 0, FACING 0, SLIDE 0, ERR 0
@@ -23,11 +17,11 @@ LIMB CHECK: 150 shots, 0 with an insert limb, 0 break the short-forearm rule
 RULE SCAN: 900 pictures, 0 with an insert limb, 0 with a needle on water; PAW-COUNT 0, PAW-BODY 0, PAW-LOOSE 0, NEEDLE 0, ERR 0, note-OWNER 0
 RESULT: PASS (no text crosses its own box)
 duplicates: 0
-      1     
+BUDDY POSE CHECK: 3968 buddy draws in 88 shots; not an official picture or something drawn over it: 0
      69 Kuya Jun face under card
-      1 Mrs Diaz face under word
-      1 Ms Lakshmi face under word
-      1 basil face under card "It
+     41 glitch face under card
       1 the pupils face under word
-114 face-cover run(s)
+      1 Ms Lakshmi face under word
+      1 Mrs Diaz face under word
+113 face-cover run(s)
 cutcheck: not run (needs the render)

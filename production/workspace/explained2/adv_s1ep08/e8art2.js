@@ -6,24 +6,52 @@ const KN = { INS: "INSERT", CU: "CLOSE-UP", MED: "MEDIUM", TWO: "TWO-SHOT", WIDE
 const Ln = (id, kind, subj, what, render, x = {}) => ({ t0: CB(id), kind, subj, scene: x.scene || TL.lines[id].scene, label: `${KN[kind]}: ${what} (${NAME6[TL.lines[id].who]}: ${TL.lines[id].text})`, ...x, render: framed(render, CB(id), x) });
 const Mu = (t0, kind, subj, scene, what, render, x = {}) => ({ t0, kind, subj, scene, label: `${KN[kind]} (no line): ${what}`, ...x, render: framed(render, t0, x) });
 const M7 = (n) => MK(n);
-/* ---- serious faces: EP6's spr6 frames (the buddies' own paintings with only the mouth repainted), for the whole story; the one-off
-   exceptions are the script's own small smiles: Pip's eyes opening (the "think" beat), Basil's joke (x06), Basil laughing (x15) */
-for (const s of ["closed", "half", "wide", "blink", "half_blink", "wide_blink"]) SPR["pip_grave_" + s] = { ...SPR["pip_sit_" + s], file: `spr6/pip_grave_${s}.png` };
-const GRAVEFR = { momo: ["sit_closed", "sit_blink", "pointing", "thinking"], basil: ["sit_closed", "sit_half", "sit_wide", "sit_blink", "sit_half_blink", "sit_wide_blink", "pointing", "arms_crossed"] };
-for (const who of ["momo", "basil"]) for (const f of GRAVEFR[who]) SPR[`${who}_grave_${f.replace("sit_", "")}`] = { ...SPR[`${who}_${f}`], file: `spr6/${who}_grave_${f.replace("sit_", "")}.png` };
-const SAFE8 = () => MK("cheer1") - .05;   // the danger is over from the first cheer: smiles from there (teacher, 24 Dec)
-const lightWin = (who, t) => t >= SAFE8();
+/* ---- THE OFFICIAL BUDDY POSES (teacher, 29 Dec 2026): Pip, Momo and Basil are ONLY the teacher's 18 flat pictures (bud8/, cut out by
+   make_bud8.py; window.BUD8 = bud8/manifest.js). The picture is shown as it is: no code face, mouth, blink, arm or item on top, no old
+   painting, no folded arms. One pose per buddy per shot, picked for the line the shot is on (POSE8, by shot id = the line or the [mark]
+   the shot starts on). Speaking = a small squash-and-stretch from the feet in time with the words; a wave rocks gently. Feet stay on
+   the ground (no hops). A shot that is not in POSE8 falls back on the calm pose (or on OLD8, from the pose the shot asks for). */
+for (const [k, v] of Object.entries(window.BUD8 || {})) SPR[k] = v;
+const CALM8 = { pip: "smile", momo: "stand", basil: "smile" };
+const OLD8 = { pip: { surprised: "gasp", worried: "worried", oops: "worried", cheer: "thumbsup", pointing: "present", waving: "reach" }, momo: { surprised: "gasp", worried: "worried", oops: "worried", cheer: "thumbsup", pointing: "wave", waving: "wave2" }, basil: { surprised: "worried", worried: "worried", oops: "worried", cheer: "thumbsup", pointing: "explain", waving: "wave", laughing: "laugh", laugh: "laugh" } };
+const P8 = (p, m, b) => ({ ...(p ? { pip: p } : {}), ...(m ? { momo: m } : {}), ...(b ? { basil: b } : {}) });
+const POSE8 = {
+  // cold open: the three floods, the three calls
+  c01: P8("gasp"), c02: P8(0, "gasp"), c03: P8(0, 0, "worried"), c06: P8("worried", "worried", "worried"), c07: P8("worried"), c08: P8(0, "worried"), c09: P8(0, 0, "worried"), c11: P8("reach"),
+  // Act 1 Kerala
+  a02: P8("smile"), a05: P8(0, "wave2"), a06: P8(0, 0, "explain"), "[smash]": P8("gasp"), a09: P8("smile"), a10: P8("present"), a11: P8("present"), "[rip]": P8("worried"), a13: P8("present"), a15: P8("smile"),
+  // Manila
+  m01: P8(0, "worried"), m02: P8(0, "stand"), m05: P8(0, 0, "explain"), m06: P8("present"), m07: P8(0, "gasp"), "[glug]": P8(0, "gasp"), m09: P8(0, "stand"), "[plop]": P8(0, "stand"), m11: P8(0, "wave"),
+  // ride 1: inside the jug
+  "[shrinkr1]": P8(0, "stand"), r01: P8(0, "wave"), r02: P8(0, "wave"), "[hiss]": P8(0, "gasp"), r03: P8(0, "worried"), "[popr1]": P8(0, "stand"), r04: P8(0, "wave"),
+  // Houston
+  h01: P8(0, 0, "wave"), h03: P8(0, 0, "explain"), h04: P8(0, 0, "smile"), h05: P8(0, 0, "smile"), h06: P8(0, 0, "smile"), h07: P8(0, 0, "explain"), h08: P8(0, 0, "thumbsup"),
+  // Act 2
+  b02: P8("reach"), b04: P8(0, 0, "explain"), b05: P8(0, "wave"), b07: P8("smile"), "[shrinkr2]": P8("smile"), s01: P8("present"), s02: P8("worried"), s03: P8("present"), s04: P8("worried"), "[whoosh2]": P8("smile"), s05: P8("thumbsup"), "[popr2]": P8("smile"),
+  s06: P8("smile"), s07: P8("smile"), s09: P8("smile"), n03: P8(0, "wave2"), n04: P8("present"), n05: P8(0, "wave"), n06: P8(0, "worried"), n09: P8(0, "stand"),
+  // Act 3
+  x01: P8(0, 0, "worried"), x02: P8(0, 0, "smile"), x03: P8("present"), x04: P8(0, "thumbsup"), x05: P8(0, 0, "explain"), x07: P8(0, 0, "smile"), x08: P8(0, 0, "smile"),
+  // the three crossings
+  "[splash1]": P8("reach"), k01: P8("reach"), "[splash2]": P8(0, "stand"), k04: P8(0, "stand"), k05: P8(0, "stand"), "[alarm]": P8(0, 0, "worried"), k06: P8(0, 0, "smile"), k07: P8(0, 0, "explain"), "[carloss]": P8(0, 0, "worried"), k10: P8(0, 0, "wave"), "[boat]": P8(0, 0, "wave"),
+  "[cheer1]": P8("thumbsup"), "[cheer2]": P8(0, "thumbsup"),
+  // the close and the ending
+  z03: P8("thumbsup", "wave2", "wave"), e01: P8("present", "stand", "smile"), e02: P8(0, "wave"), e03: P8(0, 0, "thumbsup"), e04: P8("thumbsup", "thumbsup", "thumbsup"), "[blooper]": P8(0, 0, "laugh"), "[sub]": P8("thumbsup", "wave2", "wave") };
+let _SH8 = null;
+const shots8 = () => { if (_SH8) return _SH8; if (!window.SHOTLIST) return []; const L = SHOTLIST().map((s) => { let id = TL.order.find((k) => Math.abs(CB(k) - s.t0) < .02); if (!id) { const m = Object.keys(TL.marks).filter((k) => Math.abs(TL.marks[k] - s.t0) < .3).sort((a, b) => Math.abs(TL.marks[a] - s.t0) - Math.abs(TL.marks[b] - s.t0))[0]; id = m ? "[" + m + "]" : "[" + (s.scene || "") + "]"; } return { i: s.i, t0: s.t0, t1: s.t1, id }; }); if (L.length) _SH8 = L; return L; };
+const shot8 = (t) => { const L = shots8(); let r = null; for (const s of L) { if (s.t0 <= t + 1e-6) r = s; else break; } return r; };
+// the pose picture's name for a buddy at t (asked = the old pose name the shot's code asks for, used only when the shot is not in POSE8)
+const pose8 = (who, t, asked) => { const s = shot8(t), p = s && POSE8[s.id] && POSE8[s.id][who]; let ps = p || (asked && OLD8[who][asked]) || CALM8[who]; if (!SPR[`${who}_o_${ps}`]) ps = CALM8[who]; return ps; };
+window.SHOTPOSE8 = () => shots8().map((s) => ({ ...s, pose: POSE8[s.id] || null }));   // for the pose table (qa)
+const SAFE8 = () => MK("cheer1") - .05;   // the danger is over from the first cheer
 window.MOUTHMIN = () => 0;
-const PIPSHUT = () => [-9, -9];
-window.SITSKIN = (who, t, name0) => { let name = name0; if (lightWin(who, t)) return name;
-  const shut = who === "pip" && t >= PIPSHUT()[0] && t < PIPSHUT()[1];
-  if (/_blink$/.test(name) && !shut) name = name.replace(/_blink$/, "").replace(/^(\w+)_sit$/, "$1_sit_closed");
-  if (who === "pip") { if (/^pip_(thinking|oops|pointing)$/.test(name)) name = "pip_sit_closed"; return /^pip_sit_/.test(name) && SPR["pip_grave_" + name.slice(8)] ? "pip_grave_" + name.slice(8) : name; }
-  const f = name.slice(who.length + 1); return GRAVEFR[who] && GRAVEFR[who].includes(f) ? `${who}_grave_${f.replace("sit_", "")}` : name; };
-const gv = (t, o) => { const g = t < SAFE8(); return { nofx: o.nofx === undefined ? g : o.nofx, ...(o.noreact === undefined ? (g ? { noreact: 1 } : {}) : { noreact: o.noreact }) }; };
+// nothing but an official picture is ever drawn for a buddy: any other painting name that reaches the engine is swapped for one
+window.SITSKIN = (who, t, name) => { if (!CALM8[who] || name.startsWith(who + "_o_")) return name; const old = name.slice(who.length + 1).replace(/^grave_/, ""); return `${who}_o_${pose8(who, t, old)}`; };
+const talk8 = (who, t) => (mouthOf(who, t - .05) + mouthOf(who, t) + mouthOf(who, t + .05)) / 6;   // 0..1, the words' rhythm, smoothed
 /* ---- the buddies' framings: a buddy at (x, feet y), body h */
 const budNote = (who, o) => { if (typeof window !== "undefined" && window._BUDS) window._BUDS.push({ who, portrait: o.portrait ? 1 : 0 }); };   // the rule scan: which painted buddies are in the picture (portrait = head-only disc)
-const bud = (who, t, x, y, h, o = {}) => (budNote(who, o), "") + stageCast(who, x, y, h, t, { flip: o.flip === undefined ? x > 960 : o.flip, look: o.look === undefined ? (x > 960 ? -3 : 3) : o.look, poses: o.poses || [[0, "sit"]], keepPose: o.keepPose, eyes: o.eyes, held: o.held, rock: o.rock, ...gv(t, o) });
+const bud = (who, t, x, y, h, o = {}) => { budNote(who, o); const asked = o.poses && o.poses.length ? o.poses.filter((q) => q[0] <= t).map((q) => q[1].split("/")[0]).pop() : null, ps = pose8(who, t, asked), sway = /wave|reach/.test(ps) && !o.portrait ? 2.4 * Math.sin(2 * Math.PI * t / 1.4) : 0;
+  const s = stageCast(who, x, y, h, t, { flip: o.flip === undefined ? x > 960 : o.flip, look: (o.look === undefined ? (x > 960 ? -3 : 3) : o.look) + sway, poses: [[0, "o_" + ps]], keepPose: 1, noreact: 1, nofx: 1, items: false, rock: o.rock });
+  const q = talk8(who, t); return q > .01 ? `<g transform="translate(${n2(x)} ${n2(y)}) scale(${n2(1000 * (1 - .012 * q)) / 1000} ${n2(1000 * (1 + .026 * q)) / 1000}) translate(${n2(-x)} ${n2(-y)})">${s}</g>` : s; };
 const CU = (who, t, x = 640, o = {}) => bud(who, t, x, o.y || 1430, o.h || 1100, o);
 const MD = (who, t, x, o = {}) => bud(who, t, x, o.y || 1150, o.h || 700, o);
 const WD = (who, t, x, o = {}) => bud(who, t, x, o.y || 1040, o.h || 360, o);

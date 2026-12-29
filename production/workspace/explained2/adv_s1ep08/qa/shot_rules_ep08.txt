@@ -308,13 +308,13 @@ STAGED-SHOT CHECK: 150 shots, 149 cuts, 111 voiced lines, 6805 samples, END 650.
   entrance (allowed): shot 133 stranger rolling / walking in, 566.80-567.10 s
   entrance (allowed): shot 139 stranger rolling / walking in, 596.70-596.90 s
   ok: no face, hat, bubble or sound-word cut by the frame edge
-  close-up shot 14: headroom 28.3-31.9 % of the height (target about 8-12 %)
-  close-up shot 59: headroom 33.7-36.0 % of the height (target about 8-12 %)
-  close-up shot 72: headroom 28.7-31.6 % of the height (target about 8-12 %)
-  close-up shot 82: headroom 28.4-31.5 % of the height (target about 8-12 %)
+  close-up shot 14: headroom 25.1-31.7 % of the height (target about 8-12 %)
+  close-up shot 59: headroom 31.6-36.0 % of the height (target about 8-12 %)
+  close-up shot 72: headroom 26.9-30.6 % of the height (target about 8-12 %)
+  close-up shot 82: headroom 27.1-29.8 % of the height (target about 8-12 %)
   close-up shot 86: headroom 23.2-23.5 % of the height (target about 8-12 %)
-  close-up shot 90: headroom 29.0-32.1 % of the height (target about 8-12 %)
-  close-up shot 97: headroom 33.5-36.4 % of the height (target about 8-12 %)
+  close-up shot 90: headroom 27.1-31.0 % of the height (target about 8-12 %)
+  close-up shot 97: headroom 31.1-35.3 % of the height (target about 8-12 %)
   close-up shot 127: headroom 47.0-47.5 % of the height (target about 8-12 %)
 
 (iv) the speaking character is in the shot
@@ -436,12 +436,6 @@ STAGED-SHOT CHECK: 150 shots, 149 cuts, 111 voiced lines, 6805 samples, END 650.
   FAIL shot 137: glitch frozen (same pixels) 2.4 s, 583.07-585.50 (glitch_v3idle)
   FAIL shot 139: glitch frozen (same pixels) 3.3 s, 594.33-597.63 (glitch_v3idle)
   FAIL shot 144: glitch frozen (same pixels) 2.0 s, 613.27-615.27 (glitch_v3idle)
-  FAIL shot 124: pip raised arm without motion 2.8 s, 524.87-527.63 (pip_cheer)
-  FAIL shot 126: momo raised arm without motion 2.8 s, 532.70-535.47 (momo_cheer)
-  FAIL shot 143: basil raised arm without motion 1.6 s, 611.63-613.23 (basil_cheer)
-  FAIL shot 144: momo raised arm without motion 2.0 s, 613.27-615.27 (momo_cheer)
-  FAIL shot 144: pip raised arm without motion 2.0 s, 613.27-615.27 (pip_cheer)
-  FAIL shot 144: basil raised arm without motion 2.0 s, 613.27-615.27 (basil_cheer)
 
 (+) GLITCH's screen eyes never covered by his screen readout
   ok: his eyes are clear in all 1112 samples where he is on screen
@@ -472,17 +466,11 @@ STAGED-SHOT CHECK: 150 shots, 149 cuts, 111 voiced lines, 6805 samples, END 650.
   ok   sub: opens on shot 149 WIDE
   ok   endc: opens on shot 150 CARD
 
-SUMMARY: FAILS: (+) 12
+SUMMARY: FAILS: (+) 6
   cuts inside lines: 0 · cropped faces/hats/bubbles/sound-words: 0 runs · longest shot 10.00 s · moves 2
   (+) shot 134: glitch frozen 5.3 s (569.60-574.87, glitch_v3idle)
   (+) shot 137: glitch frozen 2.4 s (583.07-585.50, glitch_v3idle)
   (+) shot 139: glitch frozen 3.3 s (594.33-597.63, glitch_v3idle)
   (+) shot 144: glitch frozen 2.0 s (613.27-615.27, glitch_v3idle)
-  (+) shot 124: pip raised arm still 2.8 s (pip_cheer)
-  (+) shot 126: momo raised arm still 2.8 s (momo_cheer)
-  (+) shot 143: basil raised arm still 1.6 s (basil_cheer)
-  (+) shot 144: momo raised arm still 2.0 s (momo_cheer)
-  (+) shot 144: pip raised arm still 2.0 s (pip_cheer)
-  (+) shot 144: basil raised arm still 2.0 s (basil_cheer)
   (+) scene ride1 opens on MOVE
   (+) scene ride2 opens on MOVE
