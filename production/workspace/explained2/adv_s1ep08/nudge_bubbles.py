@@ -2,7 +2,7 @@
 No bubble page closer than 96 px to the top edge (the tail keeps pointing at the same spot)."""
 import json
 s = open("bubplace_p1.js").read(); i = s.index("window.BUBPLACE = ") + len("window.BUBPLACE = "); d, n = json.JSONDecoder().raw_decode(s[i:])
-NUDGE_X = {"a13#0": 30}   # "id#page": dx
+NUDGE_X = {"a13#0": 30, "b01#0": 400, "b01#1": 400, "b01#2": 400}   # b01: off Ms Lakshmi's hair and jasmine   # "id#page": dx
 for k, dx in NUDGE_X.items():
     if k in d: d[k]["x"] = round(d[k]["x"] + dx, 1)
 for k, b in d.items():

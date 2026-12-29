@@ -18,18 +18,18 @@ function head6(t, o = {}) { const sk = o.grey ? "#B9AFA4" : (o.skin || "#E2B48C"
   const m = o.who ? mouthOf(o.who, t) : 0, talk = o.who && speaking(o.who, t) && speaking(o.who, t).who === o.who, bl = ((t + ph * 1.3 + 1.1) % 3.7) < .13 || o.shut;
   let h = "";
   if (o.seller) { // Dr Shortcut undercover: a wide hat, the whole face in black shadow; no features, ever
-    h += `<ellipse cx="0" cy="-4" rx="52" ry="54" fill="#0C0F13" ${OL(5)}/><path d="M-44 6 Q0 62 44 6 Q30 44 0 48 Q-30 44 -44 6 Z" fill="#141A20"/>`
-      + `<path d="M-132 -22 Q-70 -52 0 -52 Q70 -52 132 -22 Q70 -2 0 -6 Q-70 -2 -132 -22 Z" fill="#4A4232" ${OL(6)}/><path d="M-58 -44 Q-54 -104 0 -106 Q54 -104 58 -44 Q0 -58 -58 -44 Z" fill="#564C39" ${OL(6)}/><path d="M-57 -52 Q0 -66 57 -52" stroke="#2A251B" stroke-width="12" fill="none"/>`; }
+    h += `<ellipse cx="0" cy="-4" rx="52" ry="54" fill="#0C0F13" ${OL(5)}/>`
+      + `<path d="M-132 -22 Q-70 -52 0 -52 Q70 -52 132 -22 Q70 -2 0 -6 Q-70 -2 -132 -22 Z" fill="#8A6B4C" ${OL(6)}/><path d="M-58 -44 Q-54 -104 0 -106 Q54 -104 58 -44 Q0 -58 -58 -44 Z" fill="#96755A" ${OL(6)}/><path d="M-57 -52 Q0 -66 57 -52" stroke="#5E4630" stroke-width="12" fill="none"/>`; }
   else if (o.hood) { // the Fog Man: hood, goggles, respirator: no face at all
     h += `<path d="M-66 14 Q-78 -70 0 -84 Q78 -70 66 14 Q40 44 0 46 Q-40 44 -66 14 Z" fill="#26332B" ${OL(6)}/><path d="M-46 4 Q-52 -54 0 -62 Q52 -54 46 4 Q28 30 0 32 Q-28 30 -46 4 Z" fill="#141A17"/>`
       + `<rect x="-42" y="-38" width="84" height="34" rx="16" fill="#1F2B33" ${OL(5)}/><rect x="-36" y="-33" width="32" height="24" rx="10" fill="#3D5563"/><rect x="4" y="-33" width="32" height="24" rx="10" fill="#3D5563"/><path d="M-30 -27 l10 -3 M10 -27 l10 -3" stroke="#BFE6FF" stroke-width="4" stroke-linecap="round" opacity=".8"/>`
       + `<path d="M-24 0 H24 L18 30 H-18 Z" fill="#8A949C" ${OL(5)}/><circle cx="-34" cy="16" r="14" fill="#5A636B" ${OL(4)}/><circle cx="34" cy="16" r="14" fill="#5A636B" ${OL(4)}/>` + (talk ? `<path d="M-8 ${14 - m * 2} H8 M-8 ${20 + m * 2} H8" stroke="${INK4}" stroke-width="3"/>` : `<path d="M-8 14 H8 M-8 20 H8" stroke="${INK4}" stroke-width="3"/>`); }
   else { const ey = -18, mood = o.mood || "calm", old = o.old;
-    const hairBack = o.hairS === "long" ? `<path d="M-56 -30 Q-68 26 -52 60 L-30 54 Q-44 34 -40 6 L40 6 Q44 34 30 54 L52 60 Q68 26 56 -30 Z" fill="${hc}" ${OL(5)}/>` : o.hairS === "bun" ? `<circle cx="0" cy="-74" r="24" fill="${hc}" ${OL(5)}/>` : o.hairS === "tail" ? `<path d="M40 -40 Q84 -30 70 30 Q58 10 46 -10 Z" fill="${hc}" ${OL(5)}/>` : "";
+    const H8 = o.h8 && typeof HAIR8 !== "undefined" && HAIR8[o.h8], hairBack = H8 ? (H8.fb ? H8.fb(hc, o) : "") : o.hairS === "long" ? `<path d="M-56 -30 Q-68 26 -52 60 L-30 54 Q-44 34 -40 6 L40 6 Q44 34 30 54 L52 60 Q68 26 56 -30 Z" fill="${hc}" ${OL(5)}/>` : o.hairS === "bun" ? `<circle cx="0" cy="-74" r="24" fill="${hc}" ${OL(5)}/>` : o.hairS === "tail" ? `<path d="M40 -40 Q84 -30 70 30 Q58 10 46 -10 Z" fill="${hc}" ${OL(5)}/>` : "";
     h += hairBack + `<ellipse cx="-50" cy="-8" rx="9" ry="14" fill="${sk}" ${OL(4)}/><ellipse cx="50" cy="-8" rx="9" ry="14" fill="${sk}" ${OL(4)}/><path d="M-50 -14 Q-52 -66 0 -68 Q52 -66 50 -14 Q48 34 0 44 Q-48 34 -50 -14 Z" fill="${sk}" ${OL(6)}/>`;
     if (o.flush) h += `<ellipse cx="-28" cy="6" rx="15" ry="9" fill="#D9534F" opacity=".45"/><ellipse cx="28" cy="6" rx="15" ry="9" fill="#D9534F" opacity=".45"/>`;
     // hair
-    if (o.hairS !== "bald") h += `<path d="M-52 -18 Q-58 -74 0 -76 Q58 -74 52 -18 Q${o.hairS === "short" || !o.hairS ? "30 -50 0 -48 Q-30 -50" : "34 -44 6 -50 Q-20 -40"} -52 -18 Z" fill="${hc}" ${OL(5)}/>`;
+    if (H8) h += H8.ft(hc, o); else if (o.hairS !== "bald") h += `<path d="M-52 -18 Q-58 -74 0 -76 Q58 -74 52 -18 Q${o.hairS === "short" || !o.hairS ? "30 -50 0 -48 Q-30 -50" : "34 -44 6 -50 Q-20 -40"} -52 -18 Z" fill="${hc}" ${OL(5)}/>`;
     else h += `<path d="M-48 -34 Q-40 -42 -30 -38 M48 -34 Q40 -42 30 -38" stroke="${hc}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
     // brows, eyes
     const bi = mood === "pain" ? -11 : mood === "alarm" ? -8 : mood === "worry" || mood === "ill" ? -5 : mood === "stern" ? 5 : 0;
@@ -52,6 +52,7 @@ function head6(t, o = {}) { const sk = o.grey ? "#B9AFA4" : (o.skin || "#E2B48C"
     else if (o.smile) h += `<path d="M-15 ${my - 2} Q0 ${my + 9} 15 ${my - 2}" stroke="${INK4}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
     else h += `<path d="M-13 ${my} Q0 ${my + (mood === "calm" ? 3 : mood === "stern" ? 0 : -5)} 13 ${my}" stroke="${INK4}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
     if (o.beard) h += `<path d="M-47 2 Q-46 36 0 46 Q46 36 47 2 Q34 26 14 28 Q0 22 -14 28 Q-34 26 -47 2 Z" fill="${hc}" opacity=".6"/><path d="M-15 17 Q0 9 15 17" stroke="${hc}" stroke-width="6" fill="none" stroke-linecap="round"/>`;   // QA round 1: a man (stubble and a moustache)
+    if (o.tache) h += tacheF8(o.tache); if (H8 && H8.fa) h += H8.fa(hc, o);
     if (o.nose) { const k = clamp(o.nose); h += `<path d="M3 6 Q9 ${6 + 10 * k} 6 ${6 + 24 * k}" stroke="${INK4}" stroke-width="11" fill="none" stroke-linecap="round" opacity=".55"/><path d="M3 6 Q9 ${6 + 10 * k} 6 ${6 + 24 * k}" stroke="${BLOOD}" stroke-width="7" fill="none" stroke-linecap="round"/>`; }
     if (o.lipBlood) h += `<path d="M12 ${my} q5 6 4 ${14 * clamp(o.lipBlood)}" stroke="${BLOOD}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
     if (o.tube) h += `<path d="M-50 -2 Q-20 10 -4 6 M50 -2 Q20 10 4 6" stroke="#BFE6FF" stroke-width="4" fill="none"/><path d="M-4 6 v6 M4 6 v6" stroke="#BFE6FF" stroke-width="4"/>`;
@@ -170,16 +171,17 @@ function handOf(o, side) { const pose = o.pose || "stand", hipY = pose === "knee
    ground's rise per unit forward (the feet follow it). o.aR / o.aL = the near / far hand's target (a rope); o.pack = a rucksack's colour. */
 function headSide(t, o = {}) { const sk = o.grey ? "#B9AFA4" : (o.skin || "#E2B48C"), hc = o.hair || "#2A2430", m = o.who ? mouthOf(o.who, t) : 0, talk = o.who && speaking(o.who, t) && speaking(o.who, t).who === o.who, ph = o.ph || 0, bl = ((t + ph * 1.3 + 1.1) % 3.7) < .13 || o.shut, mood = o.mood || "calm";
   const skull = "M-34 44 Q-52 24 -50 -6 Q-50 -46 -12 -54 Q24 -58 38 -38 Q44 -30 42 -22 Q41 -16 41 -12 L56 4 Q58 9 48 10 Q47 15 50 18 Q51 22 46 24 Q49 27 46 31 Q48 40 42 46 Q36 54 22 54 Q2 52 -14 50 Z"; let h = "";
-  if (o.seller) return `<g data-qaface="${o.name || "the climbers"}"><path d="${skull}" fill="#0C0F13" ${OL(5)}/><path d="M-118 -30 Q-40 -56 20 -52 Q90 -46 128 -20 Q60 -12 0 -16 Q-60 -12 -118 -30 Z" fill="#4A4232" ${OL(6)}/><path d="M-52 -46 Q-50 -104 0 -106 Q50 -104 54 -44 Q0 -58 -52 -46 Z" fill="#564C39" ${OL(6)}/><path d="M-51 -54 Q0 -68 53 -52" stroke="#2A251B" stroke-width="12" fill="none"/><rect data-face="${o.who || "evacuee"}" x="-50" y="-66" width="100" height="108" fill="none" stroke="none"/></g>`;
-  if (o.hairS === "long") h += `<path d="M-50 -20 Q-66 30 -48 66 L-18 60 Q-30 30 -24 0 Z" fill="${hc}" ${OL(5)}/>`; else if (o.hairS === "bun") h += `<circle cx="-46" cy="-34" r="22" fill="${hc}" ${OL(5)}/>`; else if (o.hairS === "tail") h += `<path d="M-44 -30 Q-92 -20 -78 40 Q-64 16 -48 -4 Z" fill="${hc}" ${OL(5)}/>`;
+  if (o.seller) return `<g data-qaface="${o.name || "the climbers"}"><path d="${skull}" fill="#0C0F13" ${OL(5)}/><path d="M-118 -30 Q-40 -56 20 -52 Q90 -46 128 -20 Q60 -12 0 -16 Q-60 -12 -118 -30 Z" fill="#8A6B4C" ${OL(6)}/><path d="M-52 -46 Q-50 -104 0 -106 Q50 -104 54 -44 Q0 -58 -52 -46 Z" fill="#96755A" ${OL(6)}/><path d="M-51 -54 Q0 -68 53 -52" stroke="#5E4630" stroke-width="12" fill="none"/><rect data-face="${o.who || "evacuee"}" x="-50" y="-66" width="100" height="108" fill="none" stroke="none"/></g>`;
+  const H8 = o.h8 && typeof HAIR8 !== "undefined" && HAIR8[o.h8]; if (H8) h += H8.sb ? H8.sb(hc, o) : ""; else if (o.hairS === "long") h += `<path d="M-50 -20 Q-66 30 -48 66 L-18 60 Q-30 30 -24 0 Z" fill="${hc}" ${OL(5)}/>`; else if (o.hairS === "bun") h += `<circle cx="-46" cy="-34" r="22" fill="${hc}" ${OL(5)}/>`; else if (o.hairS === "tail") h += `<path d="M-44 -30 Q-92 -20 -78 40 Q-64 16 -48 -4 Z" fill="${hc}" ${OL(5)}/>`;
   h += `<path d="${skull}" fill="${sk}" ${OL(6)}/>`;
   if (o.beard) h += `<path d="M42 24 Q50 36 42 48 Q36 54 22 54 Q2 52 -14 50 Q10 40 24 24 Z" fill="${hc}" opacity=".55"/>`;
-  if (o.hairS !== "bald") h += `<path d="M-50 -6 Q-50 -46 -12 -54 Q24 -58 38 -38 Q30 -32 24 -38 Q0 -40 -14 -24 Q-28 -6 -28 18 Q-40 20 -50 -6 Z" fill="${hc}" ${OL(4)}/>`;
-  h += `<path d="M-12 2 Q-20 10 -12 20 Q-4 14 -8 4" fill="${p7dk(sk, .86)}" stroke="${INK4}" stroke-width="2.5"/>`;
+  if (H8) h += H8.st(hc, o); else if (o.hairS !== "bald") h += `<path d="M-50 -6 Q-50 -46 -12 -54 Q24 -58 38 -38 Q30 -32 24 -38 Q0 -40 -14 -24 Q-28 -6 -28 18 Q-40 20 -50 -6 Z" fill="${hc}" ${OL(4)}/>`;
+  if (!(H8 && H8.noEar)) h += `<path d="M-12 2 Q-20 10 -12 20 Q-4 14 -8 4" fill="${p7dk(sk, .86)}" stroke="${INK4}" stroke-width="2.5"/>`;
   const bi = mood === "worry" || mood === "pain" || mood === "alarm" ? -5 : mood === "stern" ? 4 : 0;
   h += `<path d="M19 ${-25 + bi} L38 ${-27 - bi * .6}" stroke="${INK4}" stroke-width="4.5" stroke-linecap="round"/>`;
   h += bl || mood === "pain" ? `<path d="M22 -13 q8 5 15 0" stroke="${INK4}" stroke-width="4" fill="none" stroke-linecap="round"/>` : `<ellipse cx="30" cy="-13" rx="5" ry="7" fill="${INK4}"/><circle cx="31.5" cy="-16" r="1.8" fill="#fff"/>`;
   h += talk && m > 0 ? `<ellipse cx="44" cy="28" rx="${n2(3.5 + Math.min(m, 2) * 1.2)}" ry="${n2(3 + Math.min(m, 2) * 2.2)}" fill="#6B2B30" ${OL(2.5)}/>` : `<path d="M${o.smile ? 49 : 48} ${o.smile ? 25 : mood === "calm" ? 27 : 29} Q41 ${o.smile ? 34 : mood === "calm" ? 30 : 27} 34 ${o.smile ? 27 : 28}" stroke="${INK4}" stroke-width="${o.smile ? 4.2 : 3.6}" fill="none" stroke-linecap="round"/>`;
+  if (o.tache) h += tacheS8(o.tache); if (H8 && H8.sa) h += H8.sa(hc, o);
   if (o.temple) h += `<path d="M10 -44 l16 10" stroke="${BLOOD}" stroke-width="6" stroke-linecap="round"/>`;
   if (o.capm) h += `<path d="M-52 -18 Q-54 -62 -8 -64 Q34 -64 42 -30 L72 -22 Q74 -14 60 -14 L-52 -18 Z" fill="${o.capm}" ${OL(5)}/>`;
   if (o.beanie) h += `<path d="M-53 -12 Q-58 -66 -8 -68 Q38 -68 44 -28 Q0 -38 -53 -12 Z" fill="${o.beanie}" ${OL(5)}/><path d="M-52 -16 Q0 -40 43 -31" stroke="#000" stroke-opacity=".25" stroke-width="9" fill="none"/>`;
@@ -220,7 +222,7 @@ const PPL = {
   lee: { name: "Mr Lee", who: "lee", skin: "#E6BE98", hair: "#4A464E", hairS: "short", shirt: "#3F6E9E", pants: "#2F3A33", sleeve: "long", glove: "#3A3F45", lamp: 1, mood: "worry", armK: .85 },
   climber: { name: "a climber", who: "climber", skin: "#E2B48C", hair: "#2A2430", hairS: "short", shirt: "#5F8C4A", pants: "#4A4038", sleeve: "long", glove: "#3A3F45", lamp: 1, mood: "worry", beard: 1, armK: .85 },
   fog: { name: "the Stranger", who: "stranger", seller: 1, poncho: "#4F6252", shirt: "#3E4E42", pants: "#22272B", sleeve: "long", glove: "#26292E", shoe: "#15181A", armK: .9 },
-  // ---- EP8 guests (stand-ins): Kuttanad
+  // ---- EP8 guests: Kuttanad. THESE PLAIN ENTRIES ARE REPLACED in e8look.js (SET8) by the looks of the teacher's reference pictures; only name / who / mood are kept from here
   arun: { name: "Arun", who: "arun", skin: "#9C6B48", hair: "#1B1820", hairS: "short", shirt: "#F2F0E6", pants: "#2E3A5A", shoe: "#3A2C2A", mood: "worry" },
   lakshmi: { name: "Ms Lakshmi", who: "lakshmi", skin: "#A87550", hair: "#1B1820", hairS: "bun", woman: 1, shirt: "#C2456E", pants: "#7E2E52", shoe: "#4A3628", mood: "worry" },
   kidA: { name: "the pupils", who: "kidA", skin: "#9C6B48", hair: "#1B1820", hairS: "tail", shirt: "#F2F0E6", pants: "#2E3A5A", shoe: "#3A2C2A", mood: "worry", uid: "kidA" },

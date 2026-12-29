@@ -6,6 +6,32 @@ EP7 2D code (`../adv_s1ep07/`, untouched). Rules: vault `Reference/Adventure-Rul
 111 spoken lines, word for word, in order, same speakers (`check_script.py`: 0 mismatches). Story body 10:50.7 (650.7 s); the 18 s
 slate goes in front at the render. 150 shots, 2 camera moves (the two shrinks).
 
+## 29 Dec 2026: guest looks v2 and the restaged inserts (read this first; it replaces what the older sections say on these points)
+- **Looks.** Every guest now wears the look of the teacher's reference pictures (`ref/higgsfield_2026-12-29/`) on our own v2 build
+  (about 4.15 heads, head 15% smaller; the rig's build is unchanged). All of it is in the new file `e8look.js` (loaded after
+  `e8art2.js`): hair styles `HAIR8` (front and side), moustache, feet `b2foot` (bare, sandal, flip-flop, sock, sneaker), outfits
+  `OUTFIT8` (shirt, tee, pinafore, vest, cardigan, raincoat, hoodie, blouse, kameez with dupatta, fisherman's shirt and towel), Paolo's
+  toy truck, and the identities set with `SET8`. `e8art.js` (head6, headSide) and `e8art2.js` (person2) only gained hooks: `h8`,
+  `fit`, `slv` (short sleeve), `cut` (how far down the leg the garment goes), `skirt`/`shorts`/`pleat`/`check`, `shin`, `foot`,
+  `stoop`, `tache`. Faces stay friendly; expressions follow the scene. Sizes in the shots were already right for the script's ages
+  and were not changed. Pupil D (4th design), the boat crew and pupils E to H have no reference picture: they follow the others.
+- **The Stranger**: wide brown hat, the face fully black, long dark-green poncho, grey gloves. The white lab-coat hem still shows
+  only where the script says (the `hem` option, [steps]); the model sheet shows it. Setting `hem: 1` in `PPL.fog` would show it always.
+- **No loose buddy paws any more.** The seven paws-only inserts were restaged with a whole person doing the handling and the buddy
+  whole or in his round portrait: 30 [rip] Arun tears the foil, Pip sits by him; 35 a15 Arun presses the bamboo pole; 47 [plop]
+  Kuya Jun nudges the four pieces off a plank into the tub with a cane; 61 h06 Ms Okafor leans on the ladder across two crates;
+  81 s06 Arun rinses his own hand, then wears the taped glove; 103 x08 Ms Okafor lowers the torch into the jug; 113 k04 Kuya Jun
+  kneels on the raft and pushes the spare jug under the corner. 108 [creak3] (two loose human hands) is now Arun whole, hauling
+  the rope. Still hand-only, as the script asks: 137 [chipin] and 148 e06 (the Stranger's gloved hand).
+- b01: Ms Lakshmi's bubble moved off her hair (`nudge_bubbles.py`).
+- Sheets (scratchpad `adv_ep08/`, not committed): `model_sheet_ep08_v2.jpg`, `stills_ep08_v2_01..07.jpg`.
+- Checks, 29 Dec (`qa/checks_ep08.txt`; no voices, no render in this run): check_script 0 mismatches; cue_check 156 cues pass;
+  shot census 6805 samples, 0 page errors; shot_rules (iv) 1 and (+) 12, all the same as before (e06 Stranger not in shot; GLITCH
+  and buddy cheer holds; ride1/ride2 open on MOVE); b2scan shots 442 pictures, LIMBS 1 (shot 73, Arun drawn twice in the shrink
+  move, as before), all else 0; b2scan selftest 13 of 13; model sheet 42 figures, all 0; limbcheck 150 shots, 2 with an insert limb,
+  0 break; rulescan 900 pictures, all 0; textbox PASS; dupcheck 0; face cover 122 runs (was 126: GLITCH's red screen, the Stranger,
+  Kuya Jun's pole across his face in the raft shots). cutcheck was not run (it needs the render).
+
 ## What there is to look at (session scratchpad `adv_ep08/`; not committed)
 `model_sheet_ep08.jpg` (every new person side-on and front-on, the Stranger with and without the coat hem, poses, sizes),
 `sets_sheet_ep08.jpg` (the 14 sets), `stills_ep08_01.jpg` ... `_07.jpg` (one still per shot, 24 to a sheet, each numbered with
@@ -76,10 +102,12 @@ Node commands need `NODE_PATH=$(npm root -g)`. `make_world.js` needs the npm pac
    safety rope is a drawn band round his middle with Ms Okafor holding the other end. Bea's cup only tips towards the water (a
    kneeling arm cannot reach below the roof edge). Leo and Mrs Diaz cross the ladder on their knees, upright, hands just above the
    rails, not on all fours. Ms Okafor pushes the walkway by a rope loop on its end.
-3. k04: Momo's two paws come in from the right as one thick block; it passes the limb check but reads poorly.
+3. (fixed 29 Dec: k04 restaged with Kuya Jun whole; see the 29 Dec section. In item 2, the "paws-only inserts" are gone too.)
 4. [chipin]: the chip is small and half hidden by the gloved hand at the port. z04: the bubble is squeezed beside the small GLITCH.
 5. The pupils: eight drawn (four designs, varied hair); "twenty" is carried by the 20 / 20 tag, not by twenty figures.
 6. The jug lantern (a torch in a clear jug of water) is drawn as glowing; it has not been tried in real life.
-7. The guests' faces are the plain stand-in faces; local dress is only colour (no sari, no uniform details).
+7. (fixed 29 Dec: the guests wear the reference looks.) Still open: pupil D, the boat crew and pupils E to H have no picture.
 8. `e8props.js` still holds EP7's unused props; `earthP` there points at EP7's globe data, which is not loaded (never called).
 9. Scene name is empty for the e04 chant shot in the census (no effect on the picture).
+10. 137 [chipin] and 148 e06 show only the Stranger's gloved hand (the script asks for it; the body rules ban a hand with no owner).
+11. x08: after the torch is in the jug Ms Okafor's hand stays raised and empty. 113 k04: the spare jug goes behind the deck, not visibly under it.

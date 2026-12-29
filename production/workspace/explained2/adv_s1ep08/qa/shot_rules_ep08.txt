@@ -29,12 +29,12 @@ STAGED-SHOT CHECK: 150 shots, 149 cuts, 111 voiced lines, 6805 samples, END 650.
   ok   shot 27 TWO  : gap a08 ends 109.67 | cut 109.95 | a09 starts 110.23
   ok   shot 28 INS  : gap a09 ends 114.50 | cut 114.77 | a10 starts 115.03
   ok   shot 29 CARD : gap a10 ends 119.15 | cut 119.47 | a11 starts 119.79
-  ok   shot 30 CU   : gap a11 ends 125.06 | cut 125.24 | a12 starts 130.78
+  ok   shot 30 MED  : gap a11 ends 125.06 | cut 125.24 | a12 starts 130.78
   ok   shot 31 MED  : gap a11 ends 125.06 | cut 127.64 | a12 starts 130.78
   ok   shot 32 MED  : gap a11 ends 125.06 | cut 130.43 | a12 starts 130.78
   ok   shot 33 INS  : gap a12 ends 135.67 | cut 135.93 | a13 starts 136.19
   ok   shot 34 MED  : gap a13 ends 141.20 | cut 141.47 | a14 starts 141.73
-  ok   shot 35 CU   : gap a14 ends 144.81 | cut 145.07 | a15 starts 145.33
+  ok   shot 35 MED  : gap a14 ends 144.81 | cut 145.07 | a15 starts 145.33
   ok   shot 36 WIDE : gap a15 ends 150.10 | cut 150.61 | m01 starts 150.96
   ok   shot 37 MED  : gap m01 ends 155.85 | cut 156.12 | m02 starts 156.38
   ok   shot 38 INS  : gap m02 ends 159.13 | cut 159.39 | m03 starts 159.66
@@ -46,7 +46,7 @@ STAGED-SHOT CHECK: 150 shots, 149 cuts, 111 voiced lines, 6805 samples, END 650.
   ok   shot 44 MED  : gap m07 ends 187.16 | cut 190.29 | m08 starts 190.64
   ok   shot 45 TWO  : gap m08 ends 193.64 | cut 193.90 | m09 starts 194.17
   ok   shot 46 INS  : gap m09 ends 198.18 | cut 198.54 | m10 starts 198.89
-  ok   shot 47 CU   : gap m10 ends 204.85 | cut 206.06 | m11 starts 209.82
+  ok   shot 47 MED  : gap m10 ends 204.85 | cut 206.06 | m11 starts 209.82
   ok   shot 48 INS  : gap m10 ends 204.85 | cut 209.47 | m11 starts 209.82
   ok   shot 49 MOVE : gap m11 ends 215.89 | cut 216.34 | r01 starts 218.91
   ok   shot 50 WIDE : gap m11 ends 215.89 | cut 218.56 | r01 starts 218.91
@@ -60,7 +60,7 @@ STAGED-SHOT CHECK: 150 shots, 149 cuts, 111 voiced lines, 6805 samples, END 650.
   ok   shot 58 INS  : gap h02 ends 247.51 | cut 247.77 | h03 starts 248.03
   ok   shot 59 CU   : gap h03 ends 252.66 | cut 252.93 | h04 starts 253.19
   ok   shot 60 TWO  : gap h04 ends 257.06 | cut 257.33 | h05 starts 257.59
-  ok   shot 61 CU   : gap h05 ends 261.61 | cut 261.87 | h06 starts 262.13
+  ok   shot 61 MED  : gap h05 ends 261.61 | cut 261.87 | h06 starts 262.13
   ok   shot 62 MED  : gap h06 ends 265.67 | cut 266.03 | h07 starts 266.38
   ok   shot 63 WIDE : gap h07 ends 270.40 | cut 270.66 | h08 starts 270.92
   ok   shot 64 CARD : gap h08 ends 274.96 | cut 275.63 | b01 starts 282.18
@@ -80,7 +80,7 @@ STAGED-SHOT CHECK: 150 shots, 149 cuts, 111 voiced lines, 6805 samples, END 650.
   ok   shot 78 WIDE : gap s04 ends 339.77 | cut 339.95 | s05 starts 342.89
   ok   shot 79 MED  : gap s04 ends 339.77 | cut 342.54 | s05 starts 342.89
   ok   shot 80 INS  : gap s05 ends 347.64 | cut 348.94 | s06 starts 350.48
-  ok   shot 81 INS  : gap s05 ends 347.64 | cut 350.13 | s06 starts 350.48
+  ok   shot 81 MED  : gap s05 ends 347.64 | cut 350.13 | s06 starts 350.48
   ok   shot 82 CU   : gap s06 ends 354.40 | cut 354.66 | s07 starts 354.92
   ok   shot 83 MED  : gap s07 ends 359.41 | cut 359.67 | s08 starts 359.93
   ok   shot 84 TWO  : gap s08 ends 362.46 | cut 362.72 | s09 starts 362.99
@@ -102,17 +102,17 @@ STAGED-SHOT CHECK: 150 shots, 149 cuts, 111 voiced lines, 6805 samples, END 650.
   ok   shot 100 MED  : gap x04 ends 428.22 | cut 428.48 | x05 starts 428.74
   ok   shot 101 MED  : gap x05 ends 433.56 | cut 433.82 | x06 starts 434.08
   ok   shot 102 TWO  : gap x06 ends 438.70 | cut 438.97 | x07 starts 439.23
-  ok   shot 103 CU   : gap x07 ends 444.05 | cut 444.31 | x08 starts 444.58
+  ok   shot 103 MED  : gap x07 ends 444.05 | cut 444.31 | x08 starts 444.58
   ok   shot 104 WIDE : gap x08 ends 449.49 | cut 449.80 | x09 starts 450.12
   ok   shot 105 CARD : gap x09 ends 454.39 | cut 455.00 | k01 starts 461.36
   ok   shot 106 WIDE : gap x09 ends 454.39 | cut 458.20 | k01 starts 461.36
   ok   shot 107 MED  : gap x09 ends 454.39 | cut 461.01 | k01 starts 461.36
-  ok   shot 108 CU   : gap k01 ends 464.68 | cut 464.87 | k02 starts 467.81
+  ok   shot 108 MED  : gap k01 ends 464.68 | cut 464.87 | k02 starts 467.81
   ok   shot 109 TWO  : gap k01 ends 464.68 | cut 467.46 | k02 starts 467.81
   ok   shot 110 WIDE : gap k02 ends 473.93 | cut 474.12 | k03 starts 479.75
   ok   shot 111 CU   : gap k02 ends 473.93 | cut 477.12 | k03 starts 479.75
   ok   shot 112 MED  : gap k02 ends 473.93 | cut 479.40 | k03 starts 479.75
-  ok   shot 113 INS  : gap k03 ends 482.37 | cut 482.63 | k04 starts 482.89
+  ok   shot 113 MED  : gap k03 ends 482.37 | cut 482.63 | k04 starts 482.89
   ok   shot 114 WIDE : gap k04 ends 487.05 | cut 487.31 | k05 starts 487.57
   ok   shot 115 WIDE : gap k05 ends 495.06 | cut 495.25 | k06 starts 498.21
   ok   shot 116 INS  : gap k05 ends 495.06 | cut 497.86 | k06 starts 498.21
@@ -180,13 +180,13 @@ STAGED-SHOT CHECK: 150 shots, 149 cuts, 111 voiced lines, 6805 samples, END 650.
   ok   26 MED   arun+palm+cut          -> 27 TWO   pip+arun+wrist        
   ok   27 TWO   pip+arun+wrist         -> 28 INS   card-fragile+pip+shards
   ok   28 INS   card-fragile+pip+shards -> 29 CARD  card-strength+pip     
-  ok   29 CARD  card-strength+pip      -> 30 CU    pip-paws+foil-strip+tear
-  ok   30 CU    pip-paws+foil-strip+tear -> 31 MED   arun+coir-rope+post   
+  ok   29 CARD  card-strength+pip      -> 30 MED   arun+foil-roll+tear+pip
+  ok   30 MED   arun+foil-roll+tear+pip -> 31 MED   arun+coir-rope+post   
   ok   31 MED   arun+coir-rope+post    -> 32 MED   arun+coil             
   ok   32 MED   arun+coil              -> 33 INS   card-flexible+pip+rope-bend
   ok   33 INS   card-flexible+pip+rope-bend -> 34 MED   glitch+bamboo-question
-  ok   34 MED   glitch+bamboo-question -> 35 CU    pip-paws+bamboo-pole+step
-  ok   35 CU    pip-paws+bamboo-pole+step -> 36 WIDE  momo+jun+balcony      
+  ok   34 MED   glitch+bamboo-question -> 35 MED   arun+bamboo-pole+bend+pip
+  ok   35 MED   arun+bamboo-pole+bend+pip -> 36 WIDE  momo+jun+balcony      
   ok   36 WIDE  momo+jun+balcony       -> 37 MED   momo                  
   ok   37 MED   momo                   -> 38 INS   balcony-store+bamboo+jugs+steel-sheet+water-sack+jun
   ok   38 INS   balcony-store+bamboo+jugs+steel-sheet+water-sack+jun -> 39 MED   glitch+rule-heavy     
@@ -197,8 +197,8 @@ STAGED-SHOT CHECK: 150 shots, 149 cuts, 111 voiced lines, 6805 samples, END 650.
   ok   43 WIDE  steel-sheet+sinking+water-sack+street-water -> 44 MED   jun+hands-on-head     
   ok   44 MED   jun+hands-on-head      -> 45 TWO   momo+jun+close        
   ok   45 TWO   momo+jun+close         -> 46 INS   four-pieces+predict   
-  ok   46 INS   four-pieces+predict    -> 47 CU    momo-paw+tub+four-pieces
-  ok   47 CU    momo-paw+tub+four-pieces -> 48 INS   tub-results+momo      
+  ok   46 INS   four-pieces+predict    -> 47 MED   jun+stick+tub+four-pieces+momo
+  ok   47 MED   jun+stick+tub+four-pieces+momo -> 48 INS   tub-results+momo      
   ok   48 INS   tub-results+momo       -> 49 MOVE  shrink-in             
   ok   49 MOVE  shrink-in              -> 50 WIDE  inside-jug+momo+trapped-air
   ok   50 WIDE  inside-jug+momo+trapped-air -> 51 INS   card-trapped-air+ship+momo
@@ -211,8 +211,8 @@ STAGED-SHOT CHECK: 150 shots, 149 cuts, 111 voiced lines, 6805 samples, END 650.
   ok   57 MED   diaz+leo+car-roof      -> 58 INS   card-moving-water+basil
   ok   58 INS   card-moving-water+basil -> 59 CU    basil+steady          
   ok   59 CU    basil+steady           -> 60 TWO   basil+okafor+gym-store
-  ok   60 TWO   basil+okafor+gym-store -> 61 CU    basil-paws+ladder+metal-strong
-  ok   61 CU    basil-paws+ladder+metal-strong -> 62 MED   basil+cooler+puddle   
+  ok   60 TWO   basil+okafor+gym-store -> 61 MED   okafor+ladder+metal-strong+basil
+  ok   61 MED   okafor+ladder+metal-strong+basil -> 62 MED   basil+cooler+puddle   
   ok   62 MED   basil+cooler+puddle    -> 63 WIDE  basil+okafor+walkway-build+ladder-on-coolers
   ok   63 WIDE  basil+okafor+walkway-build+ladder-on-coolers -> 64 CARD  clock-card+three-panels
   ok   64 CARD  clock-card+three-panels -> 65 WIDE  school-steps+water+children+lakshmi
@@ -231,8 +231,8 @@ STAGED-SHOT CHECK: 150 shots, 149 cuts, 111 voiced lines, 6805 samples, END 650.
   ok   77 INS   cut-edge+brown-water+card-harmful -> 78 WIDE  pip+plastic-glove+beads
   ok   78 WIDE  pip+plastic-glove+beads -> 79 MED   pip+glove+card-waterproof
   ok   79 MED   pip+glove+card-waterproof -> 80 INS   pop-back              
-  ok   80 INS   pop-back               -> 81 INS   pip-paw+bottle+soap+arun-hand+glove+tape
-  ok   81 INS   pip-paw+bottle+soap+arun-hand+glove+tape -> 82 CU    pip+serious           
+  ok   80 INS   pop-back               -> 81 MED   arun+bottle+soap+glove+tape+pip
+  ok   81 MED   arun+bottle+soap+glove+tape+pip -> 82 CU    pip+serious           
   ok   82 CU    pip+serious            -> 83 MED   arun+gloved-hand      
   ok   83 MED   arun+gloved-hand       -> 84 TWO   pip+arun+duckboard    
   ok   84 TWO   pip+arun+duckboard     -> 85 WIDE  bea+lola+paolo+tin-roof+cup
@@ -253,18 +253,18 @@ STAGED-SHOT CHECK: 150 shots, 149 cuts, 111 voiced lines, 6805 samples, END 650.
   ok   99 MED   call-momo+trapped-air-steel -> 100 MED   call-basil+coolers-ladder
   ok   100 MED   call-basil+coolers-ladder -> 101 MED   glitch+rule-bucket    
   ok   101 MED   glitch+rule-bucket     -> 102 TWO   okafor+bucket+torch+dark+basil
-  ok   102 TWO   okafor+bucket+torch+dark+basil -> 103 CU    basil-paw+torch+clear-jug+lantern
-  ok   103 CU    basil-paw+torch+clear-jug+lantern -> 104 WIDE  three-builds+three-panels+card-materials
+  ok   102 TWO   okafor+bucket+torch+dark+basil -> 103 MED   okafor+torch+clear-jug+lantern+basil
+  ok   103 MED   okafor+torch+clear-jug+lantern+basil -> 104 WIDE  three-builds+three-panels+card-materials
   ok   104 WIDE  three-builds+three-panels+card-materials -> 105 CARD  clock-card+three-panels
   ok   105 CARD  clock-card+three-panels -> 106 WIDE  kerala-raft+arun+pip+coir-rope+canal
   ok   106 WIDE  kerala-raft+arun+pip+coir-rope+canal -> 107 MED   pip+arun+raft+rope-pull
-  ok   107 MED   pip+arun+raft+rope-pull -> 108 CU    coir-rope+hands+bends 
-  ok   108 CU    coir-rope+hands+bends  -> 109 TWO   lakshmi+pupils+raft+school-steps
+  ok   107 MED   pip+arun+raft+rope-pull -> 108 MED   arun+coir-rope+bends  
+  ok   108 MED   arun+coir-rope+bends   -> 109 TWO   lakshmi+pupils+raft+school-steps
   ok   109 TWO   lakshmi+pupils+raft+school-steps -> 110 WIDE  manila-raft+momo+jun+pole+street
   ok   110 WIDE  manila-raft+momo+jun+pole+street -> 111 CU    jug-splits+fence-post+raft-corner
   ok   111 CU    jug-splits+fence-post+raft-corner -> 112 MED   jun+raft+alarm        
-  ok   112 MED   jun+raft+alarm         -> 113 INS   momo-paws+spare-jug+raft-corner
-  ok   113 INS   momo-paws+spare-jug+raft-corner -> 114 WIDE  lola+bea+momo+jun+paolo+roof-edge+raft
+  ok   112 MED   jun+raft+alarm         -> 113 MED   jun+spare-jug+raft-corner+momo
+  ok   113 MED   jun+spare-jug+raft-corner+momo -> 114 WIDE  lola+bea+momo+jun+paolo+roof-edge+raft
   ok   114 WIDE  lola+bea+momo+jun+paolo+roof-edge+raft -> 115 WIDE  houston-walkway+okafor+basil+rope+lamp-post+car-alarm
   ok   115 WIDE  houston-walkway+okafor+basil+rope+lamp-post+car-alarm -> 116 INS   rope+lamp-post+wrap+basil
   ok   116 INS   rope+lamp-post+wrap+basil -> 117 WIDE  walkway+car+bump+diaz+leo
