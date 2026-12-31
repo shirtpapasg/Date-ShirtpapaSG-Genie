@@ -6,6 +6,11 @@ EP7 2D code (`../adv_s1ep07/`, untouched). Rules: vault `Reference/Adventure-Rul
 111 spoken lines, word for word, in order, same speakers (`check_script.py`: 0 mismatches). Story body 10:50.7 (650.7 s); the 18 s
 slate goes in front at the render. 150 shots, 2 camera moves (the two shrinks).
 
+## 31 Dec 2026, eighth pass: Basil's mouths follow the teacher's green line
+
+- Basil only (explain, smile, thumbsup, wave, worried; half and open). `lens_mouth` rewritten: top edge = his own closed smile line as painted, bottom edge = one smooth U hung from the left corner to the right corner, meeting the smile line in a point at each corner (a lens, "a slice of melon"). `d` is now the depth under the straight line between the corners: smile (75, 110), measured off the teacher's drawing; the other poses scaled by mouth width. `u0`/`q` are gone.
+- Pip, Momo, guests and all closed frames untouched. bud8check PASS, rulescan PASS. Not rendered.
+
 ## 31 Dec 2026, seventh pass: Basil and Pip mouths again (teacher: "2 mouths fail", "Pip too small")
 
 - Basil (explain, smile, thumbsup, wave, worried; half AND open): `lens` now uses a symmetric deep U (`u0=.5`, superellipse `q`), so both corners open and the jaw drops along the whole line, no taper on the viewer's right. Open depth 80-90 px = the painted mouth of `basil_laugh`; half is about 58% of it. Spans end just inside the face.
