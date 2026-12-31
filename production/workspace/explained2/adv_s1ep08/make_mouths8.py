@@ -19,11 +19,11 @@ HERE = os.path.dirname(os.path.abspath(__file__)); SS = 4
 RED, TONGUE = {"pip": (108, 54, 68), "momo": (92, 42, 56), "basil": (112, 54, 62), "g": (106, 40, 44)}, {"pip": (230, 150, 158), "momo": (226, 122, 120), "basil": (226, 146, 140), "g": (224, 122, 114)}   # the insides and the tongues of the pictures' own open mouths (the gasps, the laugh)
 MOUTHS = {
   # Pip
-  "bud8/pip_present": dict(k="w", J=(227.8, 380.2), L=(210, 382.5), R=(248, 382.5), d=(19, 38), lw=4.2),
-  "bud8/pip_reach": dict(k="w", J=(643.5, 410.8), L=(622, 418.5), R=(659, 406), d=(19, 38), lw=4.2),
-  "bud8/pip_smile": dict(k="w", J=(683.5, 412.5), L=(661, 424.5), R=(701, 405), d=(19, 38), lw=4.2),
-  "bud8/pip_thumbsup": dict(k="w", J=(612.2, 391.5), L=(592, 402), R=(633, 388.5), d=(19, 38), lw=4.2),
-  "bud8/pip_worried": dict(k="w", J=(636.5, 405.5), L=(606, 428.5), R=(651.5, 419), d=(10, 22), f=(.8, 1), bow=0, lw=4.2),
+  "bud8/pip_present": dict(k="w", J=(227.8, 380.2), L=(210, 382.5), R=(248, 382.5), d=(34, 62), bulge=1.0, lw=4.2),
+  "bud8/pip_reach": dict(k="w", J=(643.5, 410.8), L=(622, 418.5), R=(659, 406), d=(34, 62), bulge=1.0, lw=4.2),
+  "bud8/pip_smile": dict(k="w", J=(683.5, 412.5), L=(661, 424.5), R=(701, 405), d=(34, 62), bulge=1.0, lw=4.2),
+  "bud8/pip_thumbsup": dict(k="w", J=(612.2, 391.5), L=(592, 402), R=(633, 388.5), d=(34, 62), bulge=1.0, lw=4.2),
+  "bud8/pip_worried": dict(k="w", J=(636.5, 405.5), L=(606, 428.5), R=(651.5, 419), d=(20, 38), f=(.9, 1), bulge=.5, bow=0, lw=4.2),
   "bud8/pip_gasp": dict(k="squeeze", poly=[(580, 378), (584, 373), (592, 370), (600, 368), (608, 368), (614, 371), (619, 376), (620, 386), (617, 396), (612, 403), (604, 408), (597, 410), (590, 407), (584, 402), (580, 395)], lw=4, f=(.3, .62), under=10),
   # Momo
   "bud8/momo_stand": dict(k="w", J=(503, 315), L=(481, 340), R=(516, 333.5), d=(15, 30), bow=5, lw=5),
@@ -33,11 +33,11 @@ MOUTHS = {
   "bud8/momo_worried": dict(k="w", J=(476, 355), L=(449, 379), R=(499, 368), d=(10, 22), f=(.8, 1), bow=0, lw=5),
   "bud8/momo_gasp": dict(k="squeeze", poly=[(396, 288), (410, 292), (424, 281), (428, 268), (440, 272), (454, 270), (452, 290), (447, 314), (441, 328), (428, 338), (412, 334), (401, 318), (397, 300)], top_min=285, lw=6, f=(.3, .62)),
   # Basil: span = his mouth line from one corner to the other (the curl at each end left out), u0 = where under the snout the jaw drops most
-  "bud8/basil_explain": dict(k="lens", seed=(510, 240), span=(434, 694), d=(27, 54), u0=.56, lw=5),
-  "bud8/basil_smile": dict(k="lens", seed=(480, 251), span=(398, 688), d=(27, 54), u0=.56, lw=5),
-  "bud8/basil_thumbsup": dict(k="lens", seed=(350, 238), span=(220, 438), d=(27, 54), u0=.44, lw=5),
-  "bud8/basil_wave": dict(k="lens", seed=(370, 244), span=(308, 592), d=(27, 54), u0=.56, lw=5),
-  "bud8/basil_worried": dict(k="lens", seed=(560, 248), span=(512, 732), d=(22, 44), u0=.56, lw=5),
+  "bud8/basil_explain": dict(k="lens", seed=(510, 240), span=(436, 676), d=(50, 86), u0=.5, lw=5),
+  "bud8/basil_smile": dict(k="lens", seed=(480, 251), span=(400, 672), d=(52, 90), u0=.5, lw=5),
+  "bud8/basil_thumbsup": dict(k="lens", seed=(350, 238), span=(226, 438), d=(50, 86), u0=.5, lw=5),
+  "bud8/basil_wave": dict(k="lens", seed=(370, 244), span=(310, 576), d=(50, 86), u0=.5, lw=5),
+  "bud8/basil_worried": dict(k="lens", seed=(560, 248), span=(484, 718), d=(46, 80), u0=.5, lw=5),
   # the guests who speak in a picture
   "gst8/arun_side": dict(k="smile", A=(222, 239.4), B=(241, 243), d=(6.5, 12), lw=2.8),
   "gst8/kuya_jun_side": dict(k="smile", A=(230, 211), B=(249, 217), d=(6.5, 12), lw=2.8),
@@ -87,8 +87,9 @@ def w_mouth(im, who, S, i):
     n = norm((-(R[1] - L[1]), R[0] - L[0])); n = n if n[1] > 0 else (-n[0], -n[1])   # down, square to the mouth
     def edge(a, b):   # a bowed edge from the join out to an arc's low point
         m = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); o = norm((m[0] - mid[0], m[1] - mid[1] + 1e-3)); return bez(a, (m[0] + o[0] * bow + n[0] * bow * .6, m[1] + o[1] * bow + n[1] * bow * .6), b, 12)
-    N = 32; pr = lambda u: math.sin(math.pi * u) ** .62; bot = [(L[0] + (R[0] - L[0]) * k / N + n[0] * d * pr(k / N), L[1] + (R[1] - L[1]) * k / N + n[1] * d * pr(k / N)) for k in range(N + 1)]; shape = edge(J, L) + bot + edge(J, R)[::-1]
-    hw = math.hypot(R[0] - L[0], R[1] - L[1]) / 2; tc = (mid[0] + n[0] * d * .86, mid[1] + n[1] * d * .86); tr = (hw * .7, d * .46); ang = math.atan2(R[1] - L[1], R[0] - L[0])
+    N = 32; pr = lambda u: math.sin(math.pi * u) ** .62; bg = S.get("bulge", 0)   # bulge: the sides swell out under the arcs (Pip: his arcs are narrow, the mouth is as wide as Momo's)
+    bot = [(L[0] + (R[0] - L[0]) * (k / N - bg * math.sin(math.pi * k / N) * math.cos(math.pi * k / N) / 2) + n[0] * d * pr(k / N), L[1] + (R[1] - L[1]) * (k / N - bg * math.sin(math.pi * k / N) * math.cos(math.pi * k / N) / 2) + n[1] * d * pr(k / N)) for k in range(N + 1)]; shape = edge(J, L) + bot + edge(J, R)[::-1]
+    hw = math.hypot(R[0] - L[0], R[1] - L[1]) / 2 * (1 + bg * .3); tc = (mid[0] + n[0] * d * .86, mid[1] + n[1] * d * .86); tr = (hw * .7, d * .46); ang = math.atan2(R[1] - L[1], R[0] - L[0])
     tong = [(tc[0] + math.cos(a) * tr[0] * math.cos(ang) - math.sin(a) * tr[1] * math.sin(ang), tc[1] + math.cos(a) * tr[0] * math.sin(ang) + math.sin(a) * tr[1] * math.cos(ang)) for a in [k * math.pi / 18 for k in range(36)]]
     paint(im, [("fill", shape, RED[who]), ("clipfill", (tong, shape), TONGUE[who]), ("line", shape + [shape[0]], col, S["lw"])])
 def trace(rgb, seed, x0, x1):
@@ -102,10 +103,10 @@ def trace(rgb, seed, x0, x1):
 def lens_mouth(im, who, S, i):
     """Basil's wide lizard mouth: his own mouth line, traced in the picture from corner to corner, stays as the upper lip; the lower jaw drops under it along the whole line (deepest under the snout, u0), dark inside, the tongue lying on the lower lip."""
     xa, xb = S["span"]; d = S["d"][i]; u0 = S.get("u0", .5); top = trace(im[..., :3], S["seed"], xa - 6, xb + 6); top = [p for p in top if xa <= p[0] <= xb]; col = linecol(im[..., :3], im[..., 3], top[len(top) // 2], 4); n = len(top) - 1
-    wp = lambda u: u / (2 * u0) if u < u0 else .5 + (u - u0) / (2 * (1 - u0)); prof = lambda u, p=.6: math.sin(math.pi * wp(u)) ** p
-    bot = [(x, y + d * prof(k / n)) for k, (x, y) in enumerate(top)]; shape = top + bot[::-1]; ta, tb = u0 - .27, u0 + .25
-    tong = [(x, y + d * prof(k / n) - .52 * d * math.sin(math.pi * (k / n - ta) / (tb - ta)) ** .55) for k, (x, y) in enumerate(top) if ta <= k / n <= tb]; tongs = tong + [b for k, b in enumerate(bot) if ta <= k / n <= tb][::-1]
-    shade = top + [(x, y + .3 * d * prof(k / n)) for k, (x, y) in enumerate(top)][::-1]   # the roof of the mouth, in the upper lip's shadow
+    wp = lambda u: u / (2 * u0) if u < u0 else .5 + (u - u0) / (2 * (1 - u0)); q = S.get("q", 2.3); prof = lambda u, p=0: max(0, 1 - abs(2 * wp(u) - 1) ** q) ** (1 / q)   # a deep U with steep sides: both corners open, as his painted laugh
+    bot = [(x, y + d * prof(k / n)) for k, (x, y) in enumerate(top)]; shape = top + bot[::-1]; ta, tb = u0 - .3, u0 + .3
+    tong = [(x, y + d * prof(k / n) - .46 * d * math.sin(math.pi * (k / n - ta) / (tb - ta)) ** .5) for k, (x, y) in enumerate(top) if ta <= k / n <= tb]; tongs = tong + [b for k, b in enumerate(bot) if ta <= k / n <= tb][::-1]
+    shade = top + [(x, y + .22 * d * prof(k / n)) for k, (x, y) in enumerate(top)][::-1]   # the roof of the mouth, in the upper lip's shadow
     paint(im, [("fill", shape, RED[who]), ("clipfill", (shade, shape), mixc(RED[who], (40, 20, 30), .35)), ("clipfill", (tongs, shape), TONGUE[who]), ("line", tong, mixc(TONGUE[who], RED[who], .45), 1.6), ("line", bot, col, S["lw"]), ("line", top, col, S["lw"])])
 def squeeze_mouth(im, who, S, f):
     """a mouth that is painted open is made less tall: every column is closed towards its upper line; the upper and the lower outline keep their weight, the inside and the tongue between them shrink, and the fur just under the mouth is drawn out upwards into the room that is left (no flat patch). Worked 4x and laid back, so the lines stay smooth."""

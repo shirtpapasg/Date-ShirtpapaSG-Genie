@@ -6,6 +6,12 @@ EP7 2D code (`../adv_s1ep07/`, untouched). Rules: vault `Reference/Adventure-Rul
 111 spoken lines, word for word, in order, same speakers (`check_script.py`: 0 mismatches). Story body 10:50.7 (650.7 s); the 18 s
 slate goes in front at the render. 150 shots, 2 camera moves (the two shrinks).
 
+## 31 Dec 2026, seventh pass: Basil and Pip mouths again (teacher: "2 mouths fail", "Pip too small")
+
+- Basil (explain, smile, thumbsup, wave, worried; half AND open): `lens` now uses a symmetric deep U (`u0=.5`, superellipse `q`), so both corners open and the jaw drops along the whole line, no taper on the viewer's right. Open depth 80-90 px = the painted mouth of `basil_laugh`; half is about 58% of it. Spans end just inside the face.
+- Pip: `w` mouths `d=(34, 62)` with `bulge=1.0` (sides swell out under the arcs); worried `d=(20, 38)`. On screen his open mouth is now at least Momo's size (width/body height .06-.07, height .07 against Momo's .05-.06 and .06).
+- Momo and the guests untouched. Only `make_mouths8.py` and the basil/pip `_m1/_m2` frames changed. bud8check PASS, rulescan PASS. Not rendered.
+
 ## 31 Dec 2026, sixth pass: the talking mouths redone (read this first for anything about mouths)
 
 The teacher watched the full render and failed the mouths: "the pet buddies open way too small. at 6:09, wrong figure reference from the previous
