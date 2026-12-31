@@ -24,7 +24,7 @@ const POSE8 = {
   // cold open: the three floods, the three calls
   c01: P8("gasp"), c02: P8(0, "gasp"), c03: P8(0, 0, "worried"), c06: P8("worried", "worried", "worried"), c07: P8("worried"), c08: P8(0, "worried"), c09: P8(0, 0, "worried"), c11: P8("reach"),
   // Act 1 Kerala
-  a02: P8("smile"), a05: P8(0, "wave2"), a06: P8(0, 0, "explain"), "[smash]": P8("gasp"), a09: P8("smile"), a10: P8("present"), a11: P8("present"), "[rip]": P8("worried"), a13: P8("present"), a15: P8("smile"),
+  a02: P8("smile"), a05: P8(0, "wave2"), a06: P8(0, 0, "explain"), "[smash]": P8("gasp"), a09: P8("worried"), a10: P8("worried"), a11: P8("worried"), "[rip]": P8("worried"), a13: P8("smile"), a15: P8("smile"),
   // Manila
   m01: P8(0, "worried"), m02: P8(0, "stand"), m05: P8(0, 0, "explain"), m06: P8("present"), m07: P8(0, "gasp"), "[glug]": P8(0, "gasp"), m09: P8(0, "stand"), "[plop]": P8(0, "stand"), m11: P8(0, "wave"),
   // ride 1: inside the jug
@@ -32,7 +32,7 @@ const POSE8 = {
   // Houston
   h01: P8(0, 0, "wave"), h03: P8(0, 0, "explain"), h04: P8(0, 0, "smile"), h05: P8(0, 0, "smile"), h06: P8(0, 0, "smile"), h07: P8(0, 0, "explain"), h08: P8(0, 0, "thumbsup"),
   // Act 2
-  b02: P8("reach"), b04: P8(0, 0, "explain"), b05: P8(0, "wave"), b07: P8("smile"), "[shrinkr2]": P8("smile"), s01: P8("present"), s02: P8("worried"), s03: P8("present"), s04: P8("worried"), "[whoosh2]": P8("smile"), s05: P8("thumbsup"), "[popr2]": P8("smile"),
+  b02: P8("reach"), b04: P8(0, 0, "explain"), b05: P8(0, "wave"), b07: P8("smile"), "[shrinkr2]": P8("smile"), s01: P8("worried"), s02: P8("worried"), s03: P8("worried"), s04: P8("worried"), "[whoosh2]": P8("smile"), s05: P8("thumbsup"), "[popr2]": P8("smile"),
   s06: P8("smile"), s07: P8("smile"), s09: P8("smile"), n03: P8(0, "wave2"), n04: P8("present"), n05: P8(0, "wave"), n06: P8(0, "worried"), n09: P8(0, "stand"),
   // Act 3
   x01: P8(0, 0, "worried"), x02: P8(0, 0, "smile"), x03: P8("present"), x04: P8(0, "thumbsup"), x05: P8(0, 0, "explain"), x07: P8(0, 0, "smile"), x08: P8(0, 0, "smile"),
