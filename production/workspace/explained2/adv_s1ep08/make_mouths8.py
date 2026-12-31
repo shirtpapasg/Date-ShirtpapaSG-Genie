@@ -33,11 +33,11 @@ MOUTHS = {
   "bud8/momo_worried": dict(k="w", J=(476, 355), L=(449, 379), R=(499, 368), d=(10, 22), f=(.8, 1), bow=0, lw=5),
   "bud8/momo_gasp": dict(k="squeeze", poly=[(396, 288), (410, 292), (424, 281), (428, 268), (440, 272), (454, 270), (452, 290), (447, 314), (441, 328), (428, 338), (412, 334), (401, 318), (397, 300)], top_min=285, lw=6, f=(.3, .62)),
   # Basil: span = his mouth line from one corner to the other (the curl at each end left out), u0 = where under the snout the jaw drops most
-  "bud8/basil_explain": dict(k="lens", seed=(510, 240), span=(430, 678), d=(66, 97), lw=5),
+  "bud8/basil_explain": dict(k="lens", seed=(510, 240), span=(426, 680), d=(67, 99), lw=5),
   "bud8/basil_smile": dict(k="lens", seed=(480, 251), span=(391, 673), d=(75, 110), lw=5),
-  "bud8/basil_thumbsup": dict(k="lens", seed=(350, 238), span=(222, 438), d=(60, 88), lw=5),
+  "bud8/basil_thumbsup": dict(k="lens", seed=(350, 238), span=(116, 440), d=(72, 108), lw=5),
   "bud8/basil_wave": dict(k="lens", seed=(370, 244), span=(308, 578), d=(72, 105), lw=5),
-  "bud8/basil_worried": dict(k="lens", seed=(560, 248), span=(484, 714), d=(60, 88), lw=5),
+  "bud8/basil_worried": dict(k="lens", seed=(560, 248), span=(452, 702), d=(66, 97), lw=5),
   # the guests who speak in a picture
   "gst8/arun_side": dict(k="smile", A=(222, 239.4), B=(241, 243), d=(6.5, 12), lw=2.8),
   "gst8/kuya_jun_side": dict(k="smile", A=(230, 211), B=(249, 217), d=(6.5, 12), lw=2.8),

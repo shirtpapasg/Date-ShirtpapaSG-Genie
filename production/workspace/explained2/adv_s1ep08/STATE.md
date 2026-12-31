@@ -6,6 +6,12 @@ EP7 2D code (`../adv_s1ep07/`, untouched). Rules: vault `Reference/Adventure-Rul
 111 spoken lines, word for word, in order, same speakers (`check_script.py`: 0 mismatches). Story body 10:50.7 (650.7 s); the 18 s
 slate goes in front at the render. 150 shots, 2 camera moves (the two shrinks).
 
+## 31 Dec 2026, ninth pass: Basil's lens runs the whole smile line (thumbsup failed: "two mouths")
+
+- basil_thumbsup's opening started partway along his very wide smile, leaving the old line sticking out. Span is now (116, 440), the whole line; only the short upturned curl at the viewer's left stays, as a cheek dimple. `d=(72, 108)` (a little under the smile ratio so the jaw stays on the beard).
+- Same fault, smaller, fixed on worried (452, 702) and explain (426, 680). smile and wave unchanged. Rule for any new Basil pose: the span is the whole closed smile line, ends inset only where the line turns up into a curl.
+- bud8check PASS, rulescan PASS. Not rendered.
+
 ## 31 Dec 2026, eighth pass: Basil's mouths follow the teacher's green line
 
 - Basil only (explain, smile, thumbsup, wave, worried; half and open). `lens_mouth` rewritten: top edge = his own closed smile line as painted, bottom edge = one smooth U hung from the left corner to the right corner, meeting the smile line in a point at each corner (a lens, "a slice of melon"). `d` is now the depth under the straight line between the corners: smile (75, 110), measured off the teacher's drawing; the other poses scaled by mouth width. `u0`/`q` are gone.
