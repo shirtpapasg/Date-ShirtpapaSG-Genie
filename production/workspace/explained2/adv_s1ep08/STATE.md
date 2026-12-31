@@ -6,6 +6,31 @@ EP7 2D code (`../adv_s1ep07/`, untouched). Rules: vault `Reference/Adventure-Rul
 111 spoken lines, word for word, in order, same speakers (`check_script.py`: 0 mismatches). Story body 10:50.7 (650.7 s); the 18 s
 slate goes in front at the render. 150 shots, 2 camera moves (the two shrinks).
 
+## 31 Dec 2026, sixth pass: the talking mouths redone (read this first for anything about mouths)
+
+The teacher watched the full render and failed the mouths: "the pet buddies open way too small. at 6:09, wrong figure reference from the previous
+mouth movement for the pet buddies. Basil's mouth is the worst. The lady is the worst." Only `make_mouths8.py` and the frames it writes changed
+(no engine, script, voice or timing change). **No render was started.**
+- **Buddies.** The open frames are modelled on the old series' open mouths (`spr/<who>_sit_half / _wide`): dark inside, a tongue, the picture's own
+  line colour. Pip and Momo (`k="w"`): a round mouth hangs from the join of the two arcs, 34 to 38 px deep (was 13 to 17). Basil (`k="lens"`): his
+  whole mouth line, corner to corner (`span`), is the upper lip and the lower jaw drops 54 px under it, deepest under the snout (`u0`) (was a 27 px
+  sliver on part of the line). The two gasps (`k="squeeze"`): the painted mouth is the open frame; `_m1` / `_m0` are the same mouth made 62 % / 30 % as
+  tall inside a hand-drawn outline (`poly`), the fur under it drawn up (the old `_m0` left a smudge and loose teeth). `basil_laugh` has no talking
+  frames now (a hand is in front of the mouth; he never speaks in that picture): it shows as painted.
+- **6:09 (body 351 s, s06, Pip's round portrait).** Checked on the page for every 0.1 s of the episode: a buddy is only ever drawn from the 18 official
+  pictures, and inside one spoken line the picture never changes; the portrait at 351 s is `bud8/pip_smile.png` and its talking frames are
+  `pip_smile_m1 / _m2`, the same picture. What looked wrong there was the old open frame (a small red wedge to one side of the mouth). Not changed
+  and worth knowing: Arun in that shot is still the code figure (s06 is one of the two CODE shots in `qa/guest_pictures_ep08.txt`).
+- **Guests** (`k="smile"`): the old mouth line is inpainted out of the skin (no skin-coloured patch, nothing left of the old line), the open mouth is
+  drawn in the picture's own line colour, thinner (2.8 px), a little larger; in a side view nothing is painted on the face's outline. All 18
+  speaking guest pictures redone (Ms Okafor's three, Arun's five, Kuya Jun's three, Ms Lakshmi's two, Mrs Diaz, Bea, Lola Nena, Leo).
+- Sheets and stills (scratchpad `mouths/`, not committed): `sheet_pip_1/2.jpg`, `sheet_momo_1/2.jpg`, `sheet_basil_1/2.jpg`, `sheet_guests_1..5.jpg`
+  (closed / half / open), `still_<body time>_*.jpg` (19 stills, among them 262.0 and 351.0).
+- Checks after the change: bud8check 0 (3967 draws); gst8check 74 picture shots, 2 code; rulescan 0; limbcheck 0; face cover 44 runs (GLITCH's red
+  screen, CRACK! on the pupils, one sample on Momo at the m07 cut: as before). Not run: the render, cutcheck.
+- Still open: no blink; Pip's mouth is small in the pictures themselves, so in a wide shot it is a few pixels even fully open; the guests' side-view
+  mouths are small for the same reason.
+
 ## 31 Dec 2026, fifth pass: the guests' pose pictures
 
 - The teacher's 28 pose pictures (`ref/higgsfield_2026-12-31_poses/NN_<guest>_<pose>`) are cut by `make_gst8.py` (the `POSES`

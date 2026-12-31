@@ -13,14 +13,14 @@ S1 EP8 buddy poses (bud8check.js): shot, id, Pip, Momo, Basil (blank = not in th
  25  [smash]      gasp                  
  27  a09          smile+smile_m2+smile_m1            
  28  a10          present+present_m2+present_m1            
- 29  a11          present+present_m2+present_m1            
+ 29  a11          present+present_m1+present_m2            
  30  [rip]        worried               
  33  a13          present+present_m2+present_m1            
  35  a15          smile+smile_m2+smile_m1            
  36  m01                     worried    
  37  m02                     stand+stand_m2+stand_m1 
  40  m05                                explain+explain_m1+explain_m2
- 41  m06          present+present_m1+present_m2            
+ 41  m06          present+present_m2+present_m1            
  42  m07                     gasp+gasp_m1+gasp_m0 
  43  [glug]                  gasp       
  45  m09                     stand+stand_m1+stand_m2 
@@ -35,7 +35,7 @@ S1 EP8 buddy poses (bud8check.js): shot, id, Pip, Momo, Basil (blank = not in th
  55  r04                     wave+wave_m1+wave_m2 
  56  h01                                wave+wave_m1+wave_m2
  58  h03                                explain+explain_m2+explain_m1
- 59  h04                                smile+smile_m1+smile_m2
+ 59  h04                                smile+smile_m2+smile_m1
  60  h05                                smile
  61  h06                                smile+smile_m1+smile_m2
  62  h07                                explain+explain_m2+explain_m1
@@ -58,7 +58,7 @@ S1 EP8 buddy poses (bud8check.js): shot, id, Pip, Momo, Basil (blank = not in th
  87  n03                     wave2+wave2_m2+wave2_m1 
  88  n04          present+present_m2+present_m1            
  89  n05                     wave+wave_m1+wave_m2 
- 90  n06                     worried+worried_m2+worried_m1 
+ 90  n06                     worried+worried_m1+worried_m2 
  93  n09                     stand+stand_m2+stand_m1 
  96  x01                                worried+worried_m1+worried_m2
  97  x02                                smile+smile_m2+smile_m1
@@ -76,7 +76,7 @@ S1 EP8 buddy poses (bud8check.js): shot, id, Pip, Momo, Basil (blank = not in th
 116  k06                                smile+smile_m1+smile_m2
 118  k07                                explain+explain_m2+explain_m1
 121  [carloss]                          worried
-122  k10                                wave+wave_m2+wave_m1
+122  k10                                wave+wave_m1+wave_m2
 123  [boat]                             wave
 124  [cheer1]     thumbsup              
 126  [cheer2]                thumbsup   
