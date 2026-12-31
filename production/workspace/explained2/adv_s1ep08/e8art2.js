@@ -45,7 +45,10 @@ let _SH8 = null;
 const shots8 = () => { if (_SH8) return _SH8; if (!window.SHOTLIST) return []; const L = SHOTLIST().map((s) => { let id = TL.order.find((k) => Math.abs(CB(k) - s.t0) < .02); if (!id) { const m = Object.keys(TL.marks).filter((k) => Math.abs(TL.marks[k] - s.t0) < .3).sort((a, b) => Math.abs(TL.marks[a] - s.t0) - Math.abs(TL.marks[b] - s.t0))[0]; id = m ? "[" + m + "]" : "[" + (s.scene || "") + "]"; } return { i: s.i, t0: s.t0, t1: s.t1, id }; }); if (L.length) _SH8 = L; return L; };
 const shot8 = (t) => { const L = shots8(); let r = null; for (const s of L) { if (s.t0 <= t + 1e-6) r = s; else break; } return r; };
 // the pose picture's name for a buddy at t (asked = the old pose name the shot's code asks for, used only when the shot is not in POSE8)
-const pose8 = (who, t, asked) => { const s = shot8(t), p = s && POSE8[s.id] && POSE8[s.id][who]; let ps = p || (asked && OLD8[who][asked]) || CALM8[who]; if (!SPR[`${who}_o_${ps}`]) ps = CALM8[who]; return ps; };
+// teacher 31 Dec 2026: no happy faces while the flood danger is on. Until each buddy's own rescue is done (Pip: cheer1, Momo: cheer2,
+// Basil: the boat arrives), any smiling picture becomes the worried, eyes-open one; gasp and reach stay (they are actions, not happy)
+const BSAFE8 = { pip: 520.5, momo: 527.5, basil: 517.3 }, HAPPY8 = /^(present|smile|thumbsup|stand|wave|wave2|explain|laugh)$/;
+const pose8 = (who, t, asked) => { const s = shot8(t), p = s && POSE8[s.id] && POSE8[s.id][who]; let ps = p || (asked && OLD8[who][asked]) || CALM8[who]; if (!SPR[`${who}_o_${ps}`]) ps = CALM8[who]; if (t < (BSAFE8[who] || 0) && HAPPY8.test(ps) && SPR[`${who}_o_worried`]) ps = "worried"; return ps; };
 window.SHOTPOSE8 = () => shots8().map((s) => ({ ...s, pose: POSE8[s.id] || null }));   // for the pose table (qa)
 const SAFE8 = () => MK("cheer1") - .05;   // the danger is over from the first cheer
 window.MOUTHMIN = () => 0;
