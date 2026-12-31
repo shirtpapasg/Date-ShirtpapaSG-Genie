@@ -6,6 +6,36 @@ EP7 2D code (`../adv_s1ep07/`, untouched). Rules: vault `Reference/Adventure-Rul
 111 spoken lines, word for word, in order, same speakers (`check_script.py`: 0 mismatches). Story body 10:50.7 (650.7 s); the 18 s
 slate goes in front at the render. 150 shots, 2 camera moves (the two shrinks).
 
+## 31 Dec 2026, fifth pass: the guests' pose pictures
+
+- The teacher's 28 pose pictures (`ref/higgsfield_2026-12-31_poses/NN_<guest>_<pose>`) are cut by `make_gst8.py` (the `POSES`
+  table: `_cutout.png` / transparent `.png` used as they are, else the grey `.webp` is keyed; all stored facing right) into
+  `gst8/<guest>_<pose>.png`, with `pose:1`, the hand points `hN` / `hF` and an `fh` that gives the same scale as the guest's
+  standing picture. Run order, every time: `python3 make_gst8.py` then `python3 make_mouths8.py`.
+- `gst8()` in `e8art2.js` draws them: `G8POSE` (shot -> guest -> picture, with `snap` = put the picture's hand where the scene's
+  hand was, `mir`, `dx`, `nohold`, `glove`), `G8SIT` (the car-roof pair sit further back), the default rule (pose "sit" with
+  empty hands -> `<guest>_sit`), and `G8IS(t, who)` for scene code that must know a picture is in use. Held props are drawn at
+  the picture's hand; `HN()` / `HF()` return the picture's hand, so ropes, frames and the lantern follow it.
+- Arun's glove: `arun_arm_forward_g`, `arun_push_g` are the same pictures with the blue glove painted on (`GLOVED`); `gloveOn`
+  draws nothing when one is in use. `arun_arm_forward` had no mouth in the picture: `mouthline` paints a small closed one.
+- Kuya Jun's and the fisherman's pole are in their pictures: the code pole is left out in [splash2], k03, k05 and z01 (the third,
+  far fisherman has no picture and keeps the code figure and pole).
+- Mouth frames for the pose pictures that speak (`make_mouths8.py`); `kuya_jun_hands_head` is an open mouth made less tall
+  (`k="shrink"`). Bea's k12 has none: the bottle is at her mouth.
+- Still code (`qa/guest_pictures_ep08.txt`: 74 picture shots, 2 code): 81 s06 (Arun pours a bottle over his hand: no picture
+  shows that) and 137 [chipin] (the Stranger's gloved hand goes to GLITCH's port near the ground; picture 26's hand is at
+  shoulder height).
+- Compromises to know: Leo's lantern sits on one raised hand (k10, [boat]); [smash] Arun kneels still, the frame does not sink;
+  the picture poles end at the deck; z06 the Stranger's hand lands on the top of GLITCH's head; x08 the torch is already in the jug.
+- Bubbles re-laid (`bubble_layout.js`, `nudge_bubbles.py`) for the new figures; the BEEP and thunk words moved off Mrs Diaz.
+- Checks (`qa/checks_ep08.txt`, fifth pass): check_script 0; census 6759 samples, 0 page errors; shot_rules (+) 6 only (GLITCH
+  frozen 4, ride1 / ride2 open on MOVE); textbox PASS; limbcheck 0; rulescan 0; bud8check 0; b2scan all 0, selftest 13 of 13;
+  dupcheck 0; face cover 45 runs (GLITCH's red screen 42, CRACK! 2, one sample on Momo at the m07 cut; Kuya Jun's pole 0).
+  Not run: cue_check, counter_check, cutcheck (voices / render). No render.
+- New container: besides `/home/user/ep8work` and the `/dev/shm/adv_s1ep08` link, the page needs `walk/` (`python3
+  ../adv_s1ep02/make_walk_cycles.py /home/user/ep8work/advwalk`, link `/dev/shm/advwalk` to it and `walk` to that) and
+  `npm install` in `../fonts`; `pip install opencv-python-headless numpy pillow` for the cutters.
+
 ## 29 Dec 2026, fourth pass: talking mouths and the guests' pictures (read this first)
 The teacher failed the render: "I need Basil, Momo and Pip's mouth to move as they speak, like the previous series. Also, why are
 the other characters not using the rendered images?" Both are answered here. **No render was started in this pass.**

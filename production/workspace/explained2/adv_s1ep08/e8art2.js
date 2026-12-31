@@ -240,14 +240,50 @@ const G8PIC = { arun: "arun", lakshmi: "lakshmi", jun: "kuya_jun", lola: "lola_n
 const G8HANDOK = { a03: ["arun"], m03: ["jun"], h05: ["okafor"], k02: ["lakshmi", "kidA", "kidC"], "[cheer1]": ["lakshmi"], z06: ["fog"] };
 const G8HIDE = { k01: ["kidA", "lakshmi", "kidB"] };   // k01: the far bank slides out of the frame behind the raft: the three on it were half cut by the frame edge
 const G8TALL = { stranger: 1.07 };   // the hat stands above the crown
-function gst8(t, who, x, y, h, o = {}) { const nm = typeof who === "string" && !o.nopic && !o.shirt && G8PIC[who]; if (!nm || !window.GST8 || o._test || window._T !== t) return "";   /* only inside a shot of the episode (window.render sets _T): the model sheet and the scans' test figures stay code figures */ const s = shot8(t); if (s && (G8HIDE[s.id] || []).includes(who)) return "<g/>"; const ok = s && (G8HANDOK[s.id] || []).includes(who), P = B2POSE[o.pose] ? o.pose : "stand";
-  if (!ok && (!/^(stand|standF|walk)$/.test(P) || o.hN || o.hF || o.heldN || o.heldF || o.rot || o.lying)) { if (window._G8) window._G8.push({ who, pic: 0, pose: P, x, y, h }); return ""; }
-  const view = P === "standF" ? "front" : "side", key = `${nm}_${view}`, S = GST8[key], sp = typeof speaking === "function" && speaking(who, t) && speaking(who, t).who === who, m = sp ? mouthOf(who, t) : 0, fr = m && S.m.includes("m" + m) ? `_m${m}` : (sp && !m && S.m.includes("m0") ? "_m0" : "");
-  const k = h * 4 / 4.15 / S.fh * (G8TALL[nm] || 1), fl = view === "side" && o.flip ? -1 : 1, wk = P === "walk" ? (o.ph || 0) : null, dy = wk === null ? 0 : -Math.abs(Math.sin(wk)) * .012 * h, rot = wk === null ? 0 : 1.6 * Math.sin(wk), q = sp ? talk8(who, t) : 0;
-  if (window._G8) window._G8.push({ who, pic: 1, key, fr, x, y, h, sp: sp ? 1 : 0 });
+/* THE POSE PICTURES (teacher, 31 Dec 2026: ref/higgsfield_2026-12-31_poses/, cut by make_gst8.py: gst8/<guest>_<pose>.png, manifest
+   entries with pose: 1). G8POSE: shot id -> who -> the picture to draw in that shot instead of the code figure:
+   { p: the pose, dx / dy: a shift in the figure's own heights (dx > 0 = the way the shot's x grows), flip: true = faces left (default:
+   as the code figure faced), mir: 1 = a front picture mirrored, snap: 1 = slide the picture along the ground until its hand is over
+   the point the shot asked the code hand to go to, k: a size factor (1 = the same scale as the guest's standing picture; leave it),
+   nohold: 1 = the picture already holds the thing (the cup, the bottle, the notebook): what the shot laid in the code hand is not drawn,
+   holdF: 1 = a thing the code figure held is laid in the far hand point }.
+   A sitting guest (pose "sit", empty hands) is the <guest>_sit picture in every shot, without an entry. The picture stands, sits,
+   kneels or crawls on the shot's own ground point (its lowest drawn pixel is on y). The picture's hand points (manifest hN / hF)
+   become HN(who) / HF(who), so whatever the shot lays in or ties to the hand (the frame, the rope, the towel, the glove, the
+   lantern) is drawn at the picture's hand. No code arm, hand or body is drawn with a picture. An entry whose picture is not in the
+   manifest is ignored (the code figure stays), so a picture can be added later with the file and its line in make_gst8.py alone. */
+const G8POSE = {
+  a07: { arun: { p: "tray", snap: 1 } }, "[smash]": { arun: { p: "kneel_work", snap: 1 } }, a08: { arun: { p: "palm", mir: 1 } }, a09: { arun: { p: "arm_forward", snap: 1 } },
+  "[rip]": { arun: { p: "arm_forward" } }, "[creak1]": { arun: { p: "push" } }, a12: { arun: { p: "arm_forward" } }, a15: { arun: { p: "arm_forward", snap: 1 } },
+  b06: { arun: { p: "palm", mir: 1 } }, "[shrinkr2]": { arun: { p: "arm_forward" } }, "[popr2]": { arun: { p: "arm_forward" } }, s08: { arun: { p: "arm_forward", glove: 1 } }, s09: { arun: { p: "arm_forward", glove: 1 } },
+  "[splash1]": { arun: { p: "push", snap: 1, glove: 1 } }, k01: { arun: { p: "push", snap: 1, glove: 1 } }, "[creak3]": { arun: { p: "push", snap: 1, glove: 1 } },
+  m07: { jun: { p: "push", snap: 1 } }, m08: { jun: { p: "hands_head" } }, "[plop]": { jun: { p: "push" } }, "[popr1]": { jun: { p: "kneel_work" } }, r04: { jun: { p: "kneel_work", dx: .13 } }, k04: { jun: { p: "kneel_work", snap: 1 } },
+  "[splash2]": { jun: { p: "pole" } }, k03: { jun: { p: "pole" } }, k05: { jun: { p: "pole" }, bea: { p: "hand_up" }, lola: { p: "kneel_reach" } },
+  h06: { okafor: { p: "push", snap: 1 } }, h08: { okafor: { p: "kneel_work" } }, x01: { okafor: { p: "push" } }, x07: { okafor: { p: "arm_forward", snap: 1 } }, x08: { okafor: { p: "arm_forward", snap: 1 } },
+  "[alarm]": { okafor: { p: "kneel_work", snap: 1 } }, k07: { okafor: { p: "kneel_work", snap: 1 } },
+  n01: { bea: { p: "kneel_cup", nohold: 1 } }, n02: { bea: { p: "kneel_cup", nohold: 1 } }, n07: { bea: { p: "kneel_cup", nohold: 1 }, lola: { p: "kneel_reach", snap: 1, dx: .07 } }, k12: { bea: { p: "drink", nohold: 1 } },
+  k08: { leo: { p: "crawl" } }, k09: { leo: { p: "crawl" }, diaz: { p: "crawl" } }, k10: { leo: { p: "arms_up" } }, "[boat]": { leo: { p: "arms_up" } },
+  "[cheer1]": { arun: { p: "arm_forward", glove: 1 } },
+  z01: { fisher: { p: "pole" }, fisher3: { p: "pole" } },
+  z06: { fog: { p: "shoulder_hand" } }, z07: { fog: { p: "arm_forward" } }, e06: { fog: { p: "notebook", nohold: 1 } },
+};
+const G8SIT = { diaz: { p: "sit", dx: -.19 }, leo: { p: "sit", dx: -.1 } };   // on the car roof (it is short): further back and huddled together, so that the feet are on the roof and not out over the windscreen
+const g8pose = (s, who, nm, P, o) => { let E = s && (G8POSE[s.id] || {})[who]; if (!E && P === "sit" && !o.hN && !o.hF && !o.heldN) E = G8SIT[who] || { p: "sit" }; return E && GST8[`${nm}_${E.p}`] ? E : null; };
+const G8IS = (t, who) => { const s = shot8(t), E = s && (G8POSE[s.id] || {})[who], nm = G8PIC[who]; return !!(E && nm && window.GST8 && GST8[`${nm}_${E.p}`] && window._T === t); };   // is who a pose picture in this shot? (a shot asks, to leave out a thing the picture already holds: the pole)
+function gst8(t, who, x, y, h, o = {}) { const nm = typeof who === "string" && !o.nopic && !o.shirt && G8PIC[who]; if (!nm || !window.GST8 || o._test || window._T !== t) return "";   /* only inside a shot of the episode (window.render sets _T): the model sheet and the scans' test figures stay code figures */ const s = shot8(t); if (s && (G8HIDE[s.id] || []).includes(who)) return "<g/>"; const ok = s && (G8HANDOK[s.id] || []).includes(who), P = B2POSE[o.pose] ? o.pose : "stand", E = g8pose(s, who, nm, P, o);
+  if (who === "arun") window._G8GLOVED = false;
+  if (!E && !ok && (!/^(stand|standF|walk)$/.test(P) || o.hN || o.hF || o.heldN || o.heldF || o.rot || o.lying)) { if (window._G8) window._G8.push({ who, pic: 0, pose: P, x, y, h, o }); return ""; }
+  const view = E ? E.p + (E.glove && GST8[`${nm}_${E.p}_g`] ? "_g" : "") : P === "standF" ? "front" : "side", key = `${nm}_${view}`, S = GST8[key], sp = typeof speaking === "function" && speaking(who, t) && speaking(who, t).who === who, m = sp ? mouthOf(who, t) : 0, fr = m && S.m.includes("m" + m) ? `_m${m}` : (sp && !m && S.m.includes("m0") ? "_m0" : "");
+  const k = h * 4 / 4.15 / S.fh * (G8TALL[nm] || 1) * (E && E.k || 1), fl = E ? (S.front ? (E.mir ? -1 : 1) : ((E.flip !== undefined ? E.flip : o.flip) ? -1 : 1)) : (view === "side" && o.flip ? -1 : 1), wk = P === "walk" && !E ? (o.ph || 0) : null, dy = wk === null ? 0 : -Math.abs(Math.sin(wk)) * .012 * h, rot = wk === null ? 0 : 1.6 * Math.sin(wk), q = sp ? talk8(who, t) : 0;
+  let held = ""; if (who === "arun") window._G8GLOVED = !!(E && E.glove && GST8[`${nm}_${E.p}_g`]);   // the picture wears the glove itself: gloveOn() draws nothing over it
+  if (E) { const cf = o.flip ? -1 : 1, bk = B2K(h), x0 = x; x += cf * (E.dx || 0) * h; y += (E.dy || 0) * h; const W = (p) => [x + fl * k * (p[0] - S.ax), y + k * (p[1] - S.ay)];
+    if (E.snap && S.hN && (o.hN || o.hF)) { const a = o.hN || o.hF; x += x0 + cf * a[0] * bk + cf * (E.dx || 0) * h - W(S.hN)[0]; }
+    const N = S.hN ? W(S.hN) : null, F = S.hF ? W(S.hF) : N; if (N) (window._H8 = window._H8 || {})[o.uid || who] = [N, F];
+    if (!E.nohold && N) for (const [hk, pt] of [["heldF", E.holdN ? N : F], ["heldN", E.holdF ? F : N]]) if (o[hk]) held += `<g transform="translate(${n2(pt[0])} ${n2(pt[1])}) scale(${n2(1e4 * cf * bk) / 1e4} ${n2(1e4 * bk) / 1e4})">${o[hk]}</g>`; }
+  if (window._G8) window._G8.push({ who, pic: 1, key, fr, x, y, h, sp: sp ? 1 : 0, pose: E ? 1 : 0 });
   (window._B2HANDS = window._B2HANDS || {})[who] = ["", ""];
   const hd = S.head, face = `<rect data-face="${(PPL[who] || {}).who || who}" data-picface="${(PPL[who] || {}).name || who}" data-pic8="${key}" x="${hd[0]}" y="${hd[1]}" width="${hd[2] - hd[0]}" height="${hd[3] - hd[1]}" fill="none" stroke="none"/>`;
-  return `<g data-gst8="${who}" transform="translate(${n2(x)} ${n2(y + dy)}) rotate(${n2(rot)}) scale(${n2(1e4 * k * fl) / 1e4} ${n2(1e4 * k * (1 + .012 * q)) / 1e4}) translate(${-S.ax} ${-S.ay})"><use href="#s_g8_${key}${fr}"/>${face}</g>`; }
+  return `<g data-gst8="${who}" transform="translate(${n2(x)} ${n2(y + dy)}) rotate(${n2(rot)}) scale(${n2(1e4 * k * fl) / 1e4} ${n2(1e4 * k * (1 + .012 * q)) / 1e4}) translate(${-S.ax} ${-S.ay})"><use href="#s_g8_${key}${fr}"/>${face}</g>` + held; }
 // B2K(h) = the scale of a person whose build is B2TALL units for h px (unchanged when the head shrank: the crown is now at 4.0 units, so a figure stands h * 4 / 4.15 px tall); B2W turns a point on the screen into the
 // figure's own coordinates (for hN / hF / aimN / aimF)
 const B2K = (h) => h / (B2TALL * B2H), B2W = (X, Y, h, p, flip) => [(p[0] - X) / B2K(h) * (flip ? -1 : 1), (p[1] - Y) / B2K(h)];

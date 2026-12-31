@@ -43,6 +43,19 @@ MOUTHS = {
   "gst8/lakshmi_front": dict(k="smile", A=(143, 178), B=(189, 178), d=(11, 17), sag=7, lw=3.4),
   "gst8/kuya_jun_front": dict(k="smile", A=(194, 218), B=(248, 218), d=(12, 19), sag=8, lw=3.4),
   "gst8/okafor_front": dict(k="smile", A=(132, 192), B=(178, 192), d=(10, 16), sag=6, lw=3.4),
+  # the pose pictures (31 Dec 2026) in which the guest speaks
+  "gst8/arun_tray": dict(k="smile", A=(269.5, 277.5), B=(285, 278.5), d=(5.5, 10), lw=3.4),
+  "gst8/arun_palm": dict(k="smile", A=(188, 300), B=(220, 298), d=(9, 14), sag=-7.5, lw=3.4),
+  "gst8/arun_arm_forward": dict(k="smile", A=(243, 251.5), B=(259, 254.5), d=(5.5, 10), lw=3.4),
+  "gst8/arun_arm_forward_g": dict(k="smile", A=(243, 251.5), B=(259, 254.5), d=(5.5, 10), lw=3.4),
+  "gst8/mrs_diaz_sit": dict(k="smile", A=(240, 265.5), B=(259.5, 263), d=(5.5, 10), lw=3.4),
+  "gst8/mrs_diaz_crawl": dict(k="smile", A=(517, 272.5), B=(540, 277), d=(5.5, 10), lw=3.4),
+  "gst8/bea_kneel_cup": dict(k="smile", A=(359.5, 264), B=(375, 266.5), d=(5, 9), lw=3.4),
+  "gst8/okafor_arm_forward": dict(k="smile", A=(228, 203), B=(249, 210), d=(5.5, 10), lw=3.4),
+  "gst8/kuya_jun_pole": dict(k="smile", A=(231, 292.5), B=(259, 303), d=(6, 11), lw=3.8),
+  "gst8/lola_nena_kneel_reach": dict(k="smile", A=(287, 232), B=(309.5, 239), d=(5.5, 10), lw=3.4),
+  "gst8/leo_crawl": dict(k="smile", A=(512, 247.5), B=(533, 253), d=(5.5, 10), lw=3.4),
+  "gst8/kuya_jun_hands_head": dict(k="shrink", box=(186, 231, 304, 297), fill=(250, 302), f=(.42, .72)),   # an open mouth with plain skin all round: the whole mouth is made less tall, from its upper lip
 }
 def bez(a, c, b, n=24): return [((1 - u) ** 2 * a[0] + 2 * (1 - u) * u * c[0] + u * u * b[0], (1 - u) ** 2 * a[1] + 2 * (1 - u) * u * c[1] + u * u * b[1]) for u in [i / n for i in range(n + 1)]]
 def linecol(rgb, al, p, r=7):
@@ -98,6 +111,10 @@ def squeeze_mouth(im, who, S, f):
         if free and f > 0: new = np.concatenate([new, seg[n:]])
         col = np.concatenate([new, np.repeat(fill[None], max(0, (end - yt) - len(new)), 0)])[:end - yt]; out[yt:end, x] = col; touched[yt:end, x] = 1
     soft = cv2.GaussianBlur(out, (0, 0), .8); edge = cv2.dilate(touched, np.ones((3, 3), np.uint8)) > 0; out[edge] = soft[edge]; im[..., :3] = out.clip(0, 255).astype(np.uint8)
+def shrink_mouth(im, S, f):
+    x0, y0, x1, y1 = S["box"]; rgb = im[..., :3].astype(np.float32); fx, fy = S["fill"]; fill = np.median(rgb[fy - 3:fy + 4, fx - 3:fx + 4].reshape(-1, 3), 0); reg = rgb[y0:y1, x0:x1]; h = y1 - y0; h2 = max(2, int(round(h * f)))
+    small = cv2.resize(reg, (x1 - x0, h2), interpolation=cv2.INTER_AREA); out = np.zeros_like(reg) + fill; out[:h2] = small
+    m = np.zeros((h, x1 - x0), np.float32); m[2:-2, 2:-2] = 1; m = cv2.GaussianBlur(m, (0, 0), 1.2)[..., None]; rgb[y0:y1, x0:x1] = reg * (1 - m) + out * m; im[..., :3] = rgb.clip(0, 255).astype(np.uint8)
 def erase_open(im, who, S):
     """an open mouth is painted out with the fur colour under it: the inside, the teeth, the tongue and the lower line go; the upper line stays (it is the closed mouth)."""
     rgb = im[..., :3].astype(np.float32); H, W = rgb.shape[:2]; pm = np.zeros((H, W), np.uint8); cv2.fillPoly(pm, [np.array(S["poly"], np.float32).round().astype(np.int32)], 1)
@@ -126,7 +143,10 @@ if __name__ == "__main__":
     dbg = sys.argv[1] if len(sys.argv) > 1 else None; frames = {"bud8": {}, "gst8": {}}; tiles = {}
     for key, S in MOUTHS.items():
         folder, name = key.split("/"); who = name.split("_")[0] if folder == "bud8" else "g"; base = np.array(Image.open(os.path.join(HERE, key + ".png")).convert("RGBA")); outs = []
-        if S["k"] == "squeeze":
+        if S["k"] == "shrink":
+            for tag, f in zip(("m0", "m1"), S["f"]): im = base.copy(); shrink_mouth(im, S, f); outs.append((tag, im))
+            frames[folder][name] = {"frames": ["m0", "m1"], "open": 1}
+        elif S["k"] == "squeeze":
             for tag, f in (("m0", 0.0), ("m1", .5)):
                 im = base.copy()
                 if "half" in S:
@@ -141,8 +161,8 @@ if __name__ == "__main__":
         for tag, im in outs:
             assert (im[..., 3] == base[..., 3]).all(); Image.fromarray(im, "RGBA").save(os.path.join(HERE, f"{key}_{tag}.png"), optimize=True)
         if dbg:
-            P = [S["J"]] if "J" in S else [S["A"], S["B"]] if "A" in S else [((S["span"][0] + S["span"][1]) / 2, S["seed"][1])] if "span" in S else S["poly"]; cx = int(sum(p[0] for p in P) / len(P)); cy = int(sum(p[1] for p in P) / len(P)); r = 150 if folder == "bud8" else 70; Z = 2 if folder == "bud8" else 4
-            seq = [("as painted", base)] + outs if S["k"] != "squeeze" else outs + [("as painted (open)", base)]; row = []
+            P = [(S["box"][0], S["box"][1]), (S["box"][2], S["box"][3])] if "box" in S else [S["J"]] if "J" in S else [S["A"], S["B"]] if "A" in S else [((S["span"][0] + S["span"][1]) / 2, S["seed"][1])] if "span" in S else S["poly"]; cx = int(sum(p[0] for p in P) / len(P)); cy = int(sum(p[1] for p in P) / len(P)); r = 150 if folder == "bud8" else 70; Z = 2 if folder == "bud8" else 4
+            seq = [("as painted", base)] + outs if S["k"] not in ("squeeze", "shrink") else outs + [("as painted (open)", base)]; row = []
             for tag, im in seq:
                 bgc = Image.new("RGBA", (im.shape[1], im.shape[0]), (112, 142, 200, 255)); bgc.alpha_composite(Image.fromarray(im, "RGBA")); c = bgc.crop((cx - r, cy - r, cx + r, cy + r)).resize((2 * r * Z, 2 * r * Z), Image.LANCZOS).convert("RGB"); ImageDraw.Draw(c).text((6, 4), f"{name} {tag}", fill=(255, 255, 255)); row.append(c)
             sh = Image.new("RGB", (sum(c.width for c in row), row[0].height)); x = 0

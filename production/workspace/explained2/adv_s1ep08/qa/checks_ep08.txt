@@ -39,3 +39,17 @@ b2scan shots: 346 pictures with v2 people, all 0; selftest 13 of 13 caught
 dupcheck: 0
 face_cover_scan 0-647: 111 runs (glitch 41, Kuya Jun 65, Mrs Diaz 2, the pupils 1, Ms Lakshmi 1, plus none on a buddy)
 cutcheck: not run (needs the render)
+
+==== 31 Dec 2026, fifth pass (the guests' 28 pose pictures; no voices, no render in this run) ====
+check_script: script lines 111, built lines 111, mismatches 0
+gst8check: 74 shots show only pictures; 2 shots still have a code figure (81 s06 Arun pours the bottle over his hand; 137 [chipin] the Stranger at GLITCH's port)
+shot census: 6759 samples, 150 shots, 0 page errors
+shot_rules SUMMARY: FAILS: (+) 6   (GLITCH frozen 4; ride1, ride2 open on MOVE; the old (iii) c08 bubble is gone, nothing cropped)
+textbox_check: PASS
+limbcheck: 150 shots, 0 with an insert limb, 0 break; SEAT CHECK 0
+rulescan: 900 pictures, all 0
+bud8check: 3967 buddy draws in 88 shots; not an official picture or something drawn over it: 0
+b2scan shots: 30 pictures with v2 people, all 0; selftest 13 of 13 caught
+dupcheck: 0
+face_cover_scan 0-647: 45 runs (glitch 42 = his red screen; the pupils 1 and Ms Lakshmi 1 under CRACK!; momo 1 single sample at 186.00 s on the cut out of m07). Kuya Jun's pole: 0 (was 65). Mrs Diaz: 0.
+not run: cue_check, counter_check, cutcheck (need the voice wavs / the render)
