@@ -135,7 +135,7 @@ function advWrap() { const r0 = stageRender; stageRender = function (t) { if (wi
     if (t >= MK("black")) out += `<rect width="1920" height="1080" fill="#000" opacity="${n2(clamp((t - MK("black")) / .8))}"/>`;
     return out; }; }
 // S1 EP6: the corner tag on every frame with a code stand-in (GLITCH v0.3 and the people of e6art.js: window._SI collects their names)
-const siTag = (out) => { const n = out.includes('data-g3="1"') ? ["GLITCH v0.3"] : []; for (const m of out.matchAll(/data-qaface="([^"]+)"/g)) if (m[1] !== "glitch" && !n.includes(m[1])) n.push(m[1]); if (!n.length) return ""; const txt = "Stand-in art until the paintings arrive: " + n.join(", ");
+const siTag = (out) => { return ""; /* teacher 2026-12-31: no stand-in tag */ const n = out.includes('data-g3="1"') ? ["GLITCH v0.3"] : []; for (const m of out.matchAll(/data-qaface="([^"]+)"/g)) if (m[1] !== "glitch" && !n.includes(m[1])) n.push(m[1]); if (!n.length) return ""; const txt = "Stand-in art until the paintings arrive: " + n.join(", ");
   return DHUD(`<g data-lab="1" transform="translate(30 1036)"><rect x="0" y="-22" width="${n2(tw(txt, 22, 600) + 32)}" height="38" rx="19" fill="#FFF8EA" stroke="${INK4}" stroke-width="3" opacity=".94"/>${T(16, 5, txt, 22, INK4, { w: 600, a: "start" })}</g>`); };
 // the small print (a safety line, bottom centre, above the stand-in tag)
 const advSmall = (t, txt) => DHUD(`<g transform="translate(960 1046)"><rect x="${n2(-tw(txt, 28, 600) / 2 - 20)}" y="-22" width="${n2(tw(txt, 28, 600) + 40)}" height="40" rx="20" fill="#FFF8EA" stroke="${INK4}" stroke-width="3" opacity=".94"/>${T(0, 8, txt, 28, INK4)}</g>`);
