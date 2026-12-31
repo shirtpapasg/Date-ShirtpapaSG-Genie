@@ -6,6 +6,11 @@ EP7 2D code (`../adv_s1ep07/`, untouched). Rules: vault `Reference/Adventure-Rul
 111 spoken lines, word for word, in order, same speakers (`check_script.py`: 0 mismatches). Story body 10:50.7 (650.7 s); the 18 s
 slate goes in front at the render. 150 shots, 2 camera moves (the two shrinks).
 
+## 31 Dec 2026, tenth pass: basil_thumbsup shallower, on the teacher's second green line
+
+- basil_thumbsup half and open only: the bottom edge (lower jaw) is now the green curve the teacher drew over the ninth-pass frames, measured off their picture and stored as `bot=(half points, open points)` in the MOUTHS entry (picture coordinates; `lens_mouth` joins it to the two corners, tongue re-fitted). Top edge and corners (116, 440) unchanged. Lowest point about y 279 (half) and y 303 (open).
+- Nothing else changed. bud8check PASS, rulescan PASS. Not rendered.
+
 ## 31 Dec 2026, ninth pass: Basil's lens runs the whole smile line (thumbsup failed: "two mouths")
 
 - basil_thumbsup's opening started partway along his very wide smile, leaving the old line sticking out. Span is now (116, 440), the whole line; only the short upturned curl at the viewer's left stays, as a cheek dimple. `d=(72, 108)` (a little under the smile ratio so the jaw stays on the beard).

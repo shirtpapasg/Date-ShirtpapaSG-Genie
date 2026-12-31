@@ -35,7 +35,7 @@ MOUTHS = {
   # Basil: span = his mouth line from one corner to the other (the curl at each end left out), u0 = where under the snout the jaw drops most
   "bud8/basil_explain": dict(k="lens", seed=(510, 240), span=(426, 680), d=(67, 99), lw=5),
   "bud8/basil_smile": dict(k="lens", seed=(480, 251), span=(391, 673), d=(75, 110), lw=5),
-  "bud8/basil_thumbsup": dict(k="lens", seed=(350, 238), span=(116, 440), d=(72, 108), lw=5),
+  "bud8/basil_thumbsup": dict(k="lens", seed=(350, 238), span=(116, 440), d=(72, 108), bot=([(137, 217), (154, 235), (172, 251), (189, 262), (206, 270), (224, 275), (241, 278), (258, 279), (276, 278), (293, 276), (311, 273), (328, 268), (345, 262), (363, 256), (380, 249), (398, 240), (415, 232)], [(132, 217), (150, 239), (167, 259), (185, 275), (202, 287), (219, 296), (237, 301), (254, 303), (272, 303), (289, 301), (306, 296), (324, 290), (341, 282), (358, 272), (376, 262), (393, 249), (411, 236)]), lw=5),
   "bud8/basil_wave": dict(k="lens", seed=(370, 244), span=(308, 578), d=(72, 105), lw=5),
   "bud8/basil_worried": dict(k="lens", seed=(560, 248), span=(452, 702), d=(66, 97), lw=5),
   # the guests who speak in a picture
@@ -104,7 +104,10 @@ def lens_mouth(im, who, S, i):
     """Basil's wide lizard mouth, the teacher's green line: his own closed smile line, traced from corner to corner, is the top edge and stays as painted; the bottom edge is one smooth U hung from the left corner to the right corner (depth d under the straight line between the corners), meeting the smile line in a point at each corner: one lens, a slice of melon. Dark inside, the tongue lying in the bottom."""
     xa, xb = S["span"]; d = S["d"][i]; top = trace(im[..., :3], S["seed"], xa - 6, xb + 6); top = [p for p in top if xa <= p[0] <= xb]; col = linecol(im[..., :3], im[..., 3], top[len(top) // 2], 4); n = len(top) - 1
     (x0, y0), (x1, y1) = top[0], top[-1]; prof = lambda u: math.sin(math.pi * u) ** (1 - .35 * u)   # a little fuller on the far side, as drawn
-    bot = [(x, max(y, y0 + (y1 - y0) * k / n + d * prof(k / n))) for k, (x, y) in enumerate(top)]; shape = top + bot[::-1]; ta, tb = .2, .82
+    bot = [(x, max(y, y0 + (y1 - y0) * k / n + d * prof(k / n))) for k, (x, y) in enumerate(top)]
+    if "bot" in S:   # the lower jaw line measured off the teacher's drawing (picture coordinates), joined to the two corners
+        g = [(x0, y0)] + list(S["bot"][i]) + [(x1, y1)]; yb = np.interp([p[0] for p in top], [p[0] for p in g], [p[1] for p in g]); yb = np.convolve(np.pad(yb, 6, mode="edge"), np.ones(13) / 13, "valid"); bot = [(x, max(y, float(b))) for (x, y), b in zip(top, yb)]; bot[0], bot[-1] = top[0], top[-1]; d = 1.25 * max(b[1] - t[1] for b, t in zip(bot, top))
+    shape = top + bot[::-1]; ta, tb = .2, .82
     tong = [(x, bot[k][1] - .4 * d * math.sin(math.pi * (k / n - ta) / (tb - ta)) ** .5) for k, (x, y) in enumerate(top) if ta <= k / n <= tb]; tongs = tong + [b for k, b in enumerate(bot) if ta <= k / n <= tb][::-1]
     shade = top + [(x, y + .25 * (bot[k][1] - y)) for k, (x, y) in enumerate(top)][::-1]   # the roof of the mouth, in the upper lip's shadow
     paint(im, [("fill", shape, RED[who]), ("clipfill", (shade, shape), mixc(RED[who], (40, 20, 30), .35)), ("clipfill", (tongs, shape), TONGUE[who]), ("line", tong, mixc(TONGUE[who], RED[who], .45), 1.6), ("line", bot, col, S["lw"]), ("line", top, col, S["lw"])])
