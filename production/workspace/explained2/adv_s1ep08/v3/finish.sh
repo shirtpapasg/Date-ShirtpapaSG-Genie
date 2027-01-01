@@ -2,6 +2,7 @@
 # EP8 v3: render 3 parts in parallel, join, add audio, put the series intro after the hook.
 set -e; cd /home/user/ep8work/v3
 exec 9>/tmp/explained_render.lock; flock 9
+[ -f /home/user/ep8work/adv_s1ep08_v3_full.mp4 ] && cp /home/user/ep8work/adv_s1ep08_v3_full.mp4 /home/user/ep8work/adv_s1ep08_v3_prev.mp4
 python3 build3.py plan
 python3 build3.py audio
 for p in 0 1 2; do python3 build3.py render $p 3 > render$p.log 2>&1 & done; wait
