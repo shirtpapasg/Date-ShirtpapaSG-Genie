@@ -1,0 +1,6 @@
+P5 Explained rebuilds (EP1-15, EP17, EP25), 1 Jan 2027
+1. Open the Claude Playground. Choose an OPUS model (never Sonnet). Turn thinking on.
+2. Paste ONE whole file (e.g. P5_EP01_...txt) as the user message and run it.
+3. Copy the whole JSON answer (Get code / View JSON) and paste it into the Claude Code chat.
+4. Do them in episode order: EP01, EP02 ... EP15, EP17, EP25.
+Claude Code checks that the model is Opus, saves script.py and SCRIPT_v2_socratic.md, checks the words, then builds one episode at a time (stills sheet first).
