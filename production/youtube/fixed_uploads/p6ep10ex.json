@@ -1,0 +1,41 @@
+{
+  "key": "explained-p6-ep10-energy-on-a-ramp-socratic0102",
+  "parts": [
+    {
+      "key": "explained-p6-ep10-energy-on-a-ramp-socratic0102",
+      "file": "/home/user/render_store/p6ep10ex_fix/p6ep10_ex.mp4",
+      "thumb": "/home/user/render_store/p6ep10ex_fix/p6ep10_thumb.jpg",
+      "title": "How High Can the Skateboarder Go? Energy on a Ramp: Gravitational, Kinetic, Heat, Sound | P6 EP10",
+      "description": "A skateboarder starts at the top of a U-shaped ramp at 200 cm with no push. She reaches 6 metres per second at the bottom, then stops at 180 cm on the far side: not as high as the start.\nOn the way down her gravitational potential energy is converted to kinetic energy; on the way up it is converted back. Some of it is converted to heat energy and sound energy, so less is left to turn back into height.\nThe twist: Pip is sure \"same height in, same height out\". A common P6 trap answer says a rolling ball stops because its energy is \"used up\".\n\nNew in this episode: gravitational potential energy and kinetic energy on a ramp, shown as two bars that change as she rides; two marbles dropped into sand from 10 cm and 40 cm; a toy car from a low ramp and from a high ramp; a short slide and a tall slide.\nSource: Singapore Primary Science Syllabus 2023 (Standard), Primary 6, Energy Conversion.\n\nIn this video:\n0:00 Pip's marble: how high can it go?\n0:22 The big question: pick 1, 2 or 3\n1:05 ZOOM IN! The top of the ramp\n1:58 Two marbles and a tray of sand\n2:35 The two bars on the way down\n3:46 The two bars on the way up\n4:27 SHRINK! Ride a skateboard wheel\n6:10 Side by side: two toy cars\n7:22 A short slide and a tall slide\n7:56 Spot the mistake: Basil's notes\n9:01 The answer: card 2\n10:00 Pip tries again, key words and Now you know!\n\nKey words: potential energy, gravitational, kinetic energy, converted, speed.\nThe words that earn marks: The higher an object is above the ground, the more potential energy it has. The kinetic energy of an object increases when its speed increases. Energy can be converted from one form to another.\n\nFor parents: children pick an answer with their fingers before it is explained. Heart only asks and points; the buddies guess, look and work each step out in their own words before the textbook word is given. Also fits US NGSS 4-PS3-1 and 4-PS3-2.\nStay safe: the skateboarder wears a helmet and knee pads in every shot. On a slide, sit down and go feet first with a grown-up watching. Keep paws and fingers clear when a marble is dropped into sand.\nTry it: with a grown-up, roll a marble down one side of a curved track or a bowl and mark how high it gets on the other side. Is it as high as the start?\n\n👍 Grown-ups: if this helped, please like and subscribe for the next adventure! 🔔\nTheOneApp, Explained: Singapore primary science, made fun. Play along with Pip, Basil and Momo and see whose score is highest at the end!",
+      "tags": [
+        "energy on a ramp",
+        "gravitational potential energy",
+        "kinetic energy",
+        "energy conversion",
+        "energy conversion for kids",
+        "heat energy",
+        "sound energy",
+        "skateboard ramp science",
+        "forms of energy",
+        "P6 science energy",
+        "PSLE science",
+        "grade 4 science",
+        "science for kids",
+        "singapore science",
+        "theoneapp explained"
+      ],
+      "publishAt": "2027-01-05T00:00:00Z"
+    }
+  ],
+  "playlists": [
+    {
+      "id": "PLLx5_NpB1UMI",
+      "after": "Vs-WOSmMH2I"
+    },
+    {
+      "id": "PLPfEuT7l4KjI",
+      "after": "Vs-WOSmMH2I"
+    }
+  ],
+  "_note": "NEW episode (2 Jan 2027), P6 EP10 Explained, written the Socratic way. Script: workspace/explained2/p6ep10ex/script.py and SCRIPT_v2_socratic.md. Voiced, rendered at 1920x1080, 60 fps; captions: /home/user/render_store/p6ep10ex_fix/p6ep10_ex.srt. No older P6 EP10 film exists. 'after' = P6 EP9 Vs-WOSmMH2I in both playlists. Chapters from tl_p1.json scene starts (rounded up). Stills gate (13 contact sheets) passed by the main session before the render."
+}

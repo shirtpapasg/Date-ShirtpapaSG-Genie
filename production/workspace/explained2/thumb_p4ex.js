@@ -488,6 +488,14 @@ const P4 = {
     cuts: { torch: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#FFF7E6"/><rect x="-430" y="170" width="1460" height="160" fill="#E8DCC8"/>' + TF(-60, 40, 1.1, torch808(0, { on: 1, beam: 520 })) + T(920, 40, '?', 360, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
     layers: [{ cut: 'torch', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
     words: W2('TORCH', 'ENERGY?', { y1: 140, s1: 150, y2: 268, s2: 150 }) },
+  // P6 EP10 added 2 Jan 2027 (the new Explained P6 EP10, energy on a ramp: gravitational potential, kinetic, heat, sound; chip 'P6'): Pip
+  // big and surprised on a saturated VIOLET burst (P6 EP9 before it is Basil on amber), HOW HIGH? (the question, never the answer: no
+  // height line shown), the subject: the toy ramp with the marble at the top of one side, on a cream panel, and a big ? (p6ep10ex/p6e10art.js toy910)
+  p6ep10ex: { buddy: 'pip', chip: 'P6',
+    bg: { c: ['#F1E6FF', '#7C3AED', '#2A0F5C'], at: [860, 430], rays: .22 },
+    cuts: { ramp: `TF(620, 540, 1, '<rect x="-430" y="-330" width="1460" height="660" rx="60" fill="#FFF7E6"/><rect x="-430" y="170" width="1460" height="160" fill="#E8DCC8"/>' + TF(170, 210, 1.5, toy910(0, { u: 0 })) + T(920, 40, '?', 360, '#FFD60A', { x: 'stroke="#1E1638" stroke-width="18" stroke-linejoin="round" paint-order="stroke"' }))` },
+    layers: [{ cut: 'ramp', x: 470, y: 300, w: 760, line: '#fff', lw: 8, glow: INK }],
+    words: W2('HOW', 'HIGH?', { y1: 140, s1: 150, y2: 268, s2: 150 }) },
 };
 const OUT = (ep) => `${ep}/thumb_buddy.jpg`, OLD = (ep) => `${ep}/thumb_ex.jpg`;
 // register each entry with thumb_v2.js under its folder name
