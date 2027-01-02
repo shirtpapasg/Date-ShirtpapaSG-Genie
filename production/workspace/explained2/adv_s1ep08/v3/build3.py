@@ -1,7 +1,8 @@
+import random
 """EP8 v3 "Shipwreck!" builder: timeline, audio mix, and frames (painted backgrounds + cut-outs with moving mouths,
 Kling clips, cards, captions). Usage: python3 build3.py plan | audio | render N K (worker N of K) | all"""
 import os, sys, json, math, subprocess, re
-import numpy as np
+import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from shots import SHOT, WHO_SPRITE
@@ -9,7 +10,7 @@ E = "/home/user/Date-ShirtpapaSG-Genie/production/workspace/explained2/adv_s1ep0
 sys.path.insert(0, E)
 VO = "/dev/shm/adv_s1ep08/voice"; BG = E + "/shipwreck/bg/"; CL = "/home/user/ep8work/clips/out/"; OUT = "/home/user/ep8work/v3/"
 STILL = "/home/user/secondbrain/Plans/videos/Adventure/ep08_remake_inputs/"
-FPS = 30; W, H = 1920, 1080
+FPS = 60; W, H = 1920, 1080
 FONT = "/home/user/Date-ShirtpapaSG-Genie/production/workspace/explained2/short1/engine/fonts/"
 def F(n, s): return ImageFont.truetype(FONT + n, s)
 NAMES = {"pip": "Pip", "momo": "Momo", "basil": "Basil", "heart": "Heart", "glitch": "GLITCH", "jun": "Kuya Jun", "arun": "Arun", "lakshmi": "Ms Lakshmi",
@@ -24,6 +25,7 @@ FACTS = [("Super Typhoon Odette (Rai) strengthened very fast before landfall", "
 
 # ------------------------------------------------------------------ timeline
 def OP(spec): return spec[3] if spec[0] == "talk" else spec[2]
+def speaker_of(name, who): return who in WHO_SPRITE and name.startswith(WHO_SPRITE[who])
 def plan():
     import importlib; script = importlib.import_module("script")
     seq = [it for it in script.SEQS[1] if it[0] == "say"]
@@ -34,7 +36,7 @@ def plan():
         shots.append([start, None, spec, []])
     # pre-hook: the wave slams the boat
     newshot(("clip", "K0", {"trim": 1.0}), 0.0); t = 3.4
-    intro_at = None; cur = None
+    intro_at = None
     for _, id, who, text, o in seq:
         v = json.load(open(f"{VO}/{id}.json")); dur = float(v["dur"])
         spec = SHOT.get(id)
@@ -51,17 +53,26 @@ def plan():
         t = start + dur + (1.0 if id in ("k07", "o06", "z09", "c04", "e06") else .25)
         if id == "a08": t += .6
     t += 3.5; shots[-1][1] = t
-    # staged close-ups: alternate wide / close on runs of talk lines on the same set (a clear cut between lines)
-    prev = None; k = 0
-    for L in T:
-        sp = SHOT[L["id"]]
-        cur = (sp[1], tuple(c[0] for c in sp[2])) if sp[0] == "talk" and sp[3].get("cam") != "w" else None
-        k = k + 1 if cur and cur == prev else 0
-        L["close"] = bool(cur) and k % 2 == 1; prev = cur
-    plan = dict(lines=T, shots=[dict(a=s[0], b=s[1], spec=s[2], ids=s[3]) for s in shots], intro_at=intro_at, end=t)
-    json.dump(plan, open(OUT + "plan.json", "w"), indent=0)
-    print("story length %.1f s + intro 18 s; %d lines, %d shots" % (t, len(T), len(shots)))
-    return plan
+    # STAGING (teacher, 2 Jan 2027: "after 1:20 shots stop focusing on the speaker"). One opening WIDE per scene (a new set); after it EVERY
+    # spoken line cuts to a staged close-up of its speaker, drawn at close-up scale. Two close stagings (A = close-up, B = medium close-up,
+    # the speaker to one side) alternate, so two shots in a row always differ. Heart (the narrator) plays over the wide, or over a close-up
+    # of a listener (on=). GLITCH is far away: his lines cut to a close-up of him in his room (the GLITCH LINK). Cuts lie between lines only.
+    who_of = {L["id"]: L["who"] for L in T}; scene = None; alt = 0; galt = 1; out = []
+    for s in shots:
+        spec = s[2]; d = dict(a=s[0], b=s[1], spec=spec, ids=s[3]); out.append(d)
+        if spec[0] != "talk": continue
+        who = who_of[s[3][0]]; o = spec[3]; chars = spec[2]
+        if o.get("gl") and who == "glitch":
+            galt += 1; d["spec"] = ("talk", "B8_glitch_room", [("glitch_v3idle", 960, 1000, 520, False)], {"link": True}); d["stage"] = dict(k="AB"[galt % 2], who="glitch"); continue
+        new = spec[1] != scene; scene = spec[1]
+        spk = any(speaker_of(c[0], who) for c in chars)
+        if o.get("frame"): d["stage"] = dict(k="F", frame=o["frame"])
+        elif o.get("cam") == "w" or (new and not o.get("cam") == "c") or not (spk or o.get("on")): d["stage"] = dict(k="w")
+        else: alt += 1; d["stage"] = dict(k="AB"[alt % 2], who=o.get("on") or who)
+    pl = dict(lines=T, shots=out, intro_at=intro_at, end=t)
+    json.dump(pl, open(OUT + "plan.json", "w"), indent=0)
+    print("story length %.1f s + intro 18 s; %d lines, %d shots" % (t, len(T), len(out)))
+    return pl
 
 # ------------------------------------------------------------------ audio
 SR = 48000
@@ -148,7 +159,7 @@ def audio(pl):
         x = load_wav(E + "/../advsfx/splash.wav") if os.path.exists(E + "/../advsfx/splash.wav") else load_wav("/home/user/ep8work/advsfx/splash.wav")
         i = int(at * SR); sfx[i:i + len(x)] += x[:n - i] * .5 * v
     boom(0.05, 1.3); crack(.15, 1.4); splash(.5, 1.0)
-    glass(ids["a08"]["a"] - .6); splash(ids["m08"]["a"] - .9, .8); splash(ids["k07"]["a"] - .3, 1.2); boom(ids["k07"]["a"] - .2, .6)
+    glass(ids["a08"]["a"] - .1); splash(ids["m08"]["a"] - .9, .8); splash(ids["k07"]["a"] - .3, 1.2); boom(ids["k07"]["a"] - .2, .6)
     splash(ids["k03"]["a"] - .5, .6)
     mix = vo + (amb + calm) * duck + mus * duck + sfx
     # GLITCH sting
@@ -156,6 +167,7 @@ def audio(pl):
     st = np.stack([mix, mix], 1).astype(np.float32)
     import wave; wf = wave.open(OUT + "story.wav", "wb"); wf.setnchannels(2); wf.setsampwidth(2); wf.setframerate(SR); wf.writeframes((np.clip(st, -1, 1) * 32767).astype(np.int16).tobytes()); wf.close()
     print("audio written", len(mix) / SR)
+
 
 # ------------------------------------------------------------------ pictures
 SPR = {}
@@ -173,8 +185,9 @@ def sprite(name, h, flip, m=0):
         else: alt = {1: "_m1", 2: "_m2"}[m]
     elif m == 0 and has0: alt = "_m0"
     im = Image.open(f[:-4] + alt + ".png").convert("RGBA") if alt else base
-    im = im.crop(bb); w = int(im.width * h / im.height); im = im.resize((w, h), Image.LANCZOS)
+    im = im.crop(bb); w = int(round(base.crop(bb).width * h / (bb[3] - bb[1]))); im = im.resize((w, h), Image.LANCZOS)
     if flip: im = im.transpose(Image.FLIP_LEFT_RIGHT)
+    if len(SPR) > 400: SPR.clear()
     SPR[key] = im; return im
 BGC = {}
 def bgimg(n):
@@ -183,11 +196,90 @@ def bgimg(n):
     if th <= h: im = im.crop((0, (h - th) // 2, w, (h - th) // 2 + th))
     else: tw = int(h * 16 / 9); im = im.crop(((w - tw) // 2, 0, (w - tw) // 2 + tw, h))
     im = im.resize((int(W * 1.06), int(H * 1.06)), Image.LANCZOS); BGC[n] = im; return im
-def speaker_of(name, who): return who in WHO_SPRITE and name.startswith(WHO_SPRITE[who])
 def mouth_at(L, t):
     if not L or t < L["a"] or t > L["b"]: return 0
     k = int((t - L["a"]) * 30); mt = L["mouth"]
     return mt[k] if k < len(mt) else 0
+
+# ---- moving backgrounds (teacher, 2 Jan 2027: "background ALL not moving"). The CAMERA never moves: the framing of a shot is fixed, and
+# only the water (a small wobble inside a water mask), the rain (streaks in front of everything) and GLITCH's screens (flicker) move.
+G2W = lambda x, y: ((x - 960) * 1.06 + 960, (y - 540) * 1.06 + 540)      # a point read off the painting (1920x1080) -> the builder's wide frame
+def _poly(pts):
+    m = Image.new("L", (W, H), 0); ImageDraw.Draw(m).polygon([G2W(*p) for p in pts], fill=255); return np.asarray(m) > 0
+def _water_mask(n, a):
+    r, g, b = [a[..., i].astype(np.int16) for i in range(3)]; Y, X = np.mgrid[0:H, 0:W]; gy = (Y - 540) / 1.06 + 540; gx = (X - 960) / 1.06 + 960
+    notwood = ~(r > b + 8)
+    if n == "B1_boat_deck": return _poly([(250, 292), (1920, 292), (1920, 650), (1215, 432), (1010, 345), (800, 442), (250, 565)]) & notwood
+    if n == "B2_cabin": return (b > r + 6) & (gy > 150)
+    if n == "B3_open_sea": return (gy > 338) & notwood
+    if n == "B4_raft_crossing": return (gy > 392) & notwood & ~(g > b + 14) & ~_poly([(940, 1080), (1120, 905), (1250, 868), (1640, 868), (1790, 950), (1920, 1040), (1920, 1080)])
+    if n == "B5_beach_rain": return _poly([(1040, 765), (1700, 765), (1700, 905), (1040, 905)]) & (b > r + 10)
+    if n == "B6_open_sand": return (gy > 362) & (gy < 600) & (b > r + 10) & (b > g - 25)
+    if n == "B7_beach_night": return (gy > 884) & (b > r + 12)
+    return None
+WATER = {"B1_boat_deck": (5.0, .55, 90, 150), "B2_cabin": (4.0, .33, 80, 170), "B3_open_sea": (6.0, .5, 100, 170), "B4_raft_crossing": (5.0, .45, 90, 160),
+         "B5_beach_rain": (2.2, .6, 40, 60), "B6_open_sand": (2.6, .22, 60, 140), "B7_beach_night": (2.8, .2, 60, 140)}   # amplitude px, Hz, wavelengths
+RAINY = {"B1_boat_deck": 1.0, "B3_open_sea": 1.0, "B4_raft_crossing": .85, "B5_beach_rain": .7}
+FXC = {}
+def bg_fx(n):
+    if n in FXC: return FXC[n]
+    bg = bgimg(n); bx, by = (bg.width - W) // 2, (bg.height - H) // 2; a = np.ascontiguousarray(np.asarray(bg.crop((bx, by, bx + W, by + H))))
+    fx = dict(base=a)
+    if n in WATER:
+        m = _water_mask(n, a); ys, xs = np.nonzero(m); y0, y1, x0, x1 = max(0, ys.min() - 12), min(H, ys.max() + 13), max(0, xs.min() - 12), min(W, xs.max() + 13)
+        M = cv2.GaussianBlur(m[y0:y1, x0:x1].astype(np.float32), (0, 0), 5); amp, hz, l1, l2 = WATER[n]
+        Yg, Xg = np.mgrid[y0:y1, x0:x1].astype(np.float32); p1 = 2 * np.pi * (Yg / l1 + Xg / (l2 * 4)); p2 = 2 * np.pi * (Xg / l2 + Yg / (l1 * 3))
+        fx.update(box=(x0, y0, x1, y1), X=Xg - x0, Y=Yg - y0, s1=np.sin(p1) * M * amp, c1=np.cos(p1) * M * amp, s2=np.sin(p2) * M * amp * .6, c2=np.cos(p2) * M * amp * .6, hz=hz, mask=m)
+    if n == "B8_glitch_room":
+        lum = a.astype(np.float32).mean(2); fx["screen"] = cv2.GaussianBlur((lum > 72).astype(np.float32), (0, 0), 3)[..., None]; fx["mask"] = lum > 60
+    FXC[n] = fx; return fx
+def bg_wide(n, t):
+    """the whole set at time t (numpy RGB, W x H): the painting, with its water wobbling / its screens flickering. Nothing else changes."""
+    fx = bg_fx(n); a = fx["base"]
+    if "box" in fx:
+        x0, y0, x1, y1 = fx["box"]; w = 2 * np.pi * fx["hz"] * t; sw, cw_ = math.sin(w), math.cos(w); sw2, cw2 = math.sin(w * .8 + 1), math.cos(w * .8 + 1)
+        mx = (fx["X"] + fx["s1"] * cw_ + fx["c1"] * sw).astype(np.float32); my = (fx["Y"] + fx["s2"] * cw2 + fx["c2"] * sw2).astype(np.float32)
+        a = a.copy(); a[y0:y1, x0:x1] = cv2.remap(np.ascontiguousarray(fx["base"][y0:y1, x0:x1]), mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    if "screen" in fx:
+        rnd = random.Random(int(t * 12)); fl = .05 * math.sin(t * 9.1) + (rnd.uniform(-.07, .07) if rnd.random() < .5 else 0)
+        band = np.exp(-(((np.arange(H) - (t * 260) % (H + 300) + 150) / 38.0) ** 2))[:, None, None] * .22
+        a = np.clip(a.astype(np.float32) * (1 + fx["screen"] * (fl + band)), 0, 255).astype(np.uint8)
+    return a
+def rain_fx(img, amount, t, seed=0):
+    """slanted rain streaks in front of the whole picture (screen space; two depths)"""
+    d = ImageDraw.Draw(img, "RGBA"); rnd = random.Random(77 + seed)
+    for i in range(int(150 * amount)):
+        far = i % 3 == 0; sp = rnd.uniform(1.5, 2.1) * (.7 if far else 1); ph = rnd.random(); x = rnd.uniform(-200, W + 500); ln = rnd.uniform(38, 70) * (.6 if far else 1.25)
+        u = (t * sp + ph) % 1.0; y = -120 + u * (H + 240); xx = x - (y + 120) * .28
+        d.line([(xx, y), (xx - ln * .28, y + ln)], fill=(225, 238, 245, 55 if far else 95), width=2 if far else 3)
+
+# ---- staging: where the head of each picture is (fractions of the sprite box: x0, y0, x1, y1, before any flip)
+HEADS = {"arun_kneel_work": (.12, 0, .78, .50), "bea_kneel_cup": (.44, 0, 1, .60), "bea_sit": (0, 0, .78, .52), "lola_nena_kneel_reach": (0, 0, .62, .46),
+         "lola_nena_sit": (0, 0, .66, .46), "kuya_jun_hands_head": (0, 0, 1, .40), "arun_palm": (0, 0, .66, .32), "kuya_jun_front": (.1, 0, .9, .34), "bea_front": (0, 0, 1, .42),
+         "paolo_front": (0, 0, .8, .40), "leo_front": (0, 0, 1, .40), "lakshmi_front": (0, 0, 1, .34), "okafor_front": (0, 0, 1, .34), "kuya_jun_side": (0, 0, 1, .33), "arun_side": (0, 0, 1, .36)}
+def head_box(c):
+    name, x, foot, h, fl = c; base = name[:-2] if name.endswith("_w") else name; w = sprite(name, h, fl).width
+    f = HEADS.get(base) or ((0, 0, 1, .62) if name.startswith("glitch_") else (0, 0, 1, .32) if name.startswith("stranger_") else (.02, 0, .98, .56) if base.split("_")[0] in ("pip", "momo", "basil") else (0, 0, 1, .34))
+    if fl: f = (1 - f[2], f[1], 1 - f[0], f[3])
+    return (x - w / 2 + f[0] * w, foot - h + f[1] * h, x - w / 2 + f[2] * w, foot - h + f[3] * h)
+CAPTOP = 840      # captions live under this line: no face below it
+def framing(spec, stage):
+    """-> (z, x0, y0, [characters drawn]). Fixed for the whole shot: the camera never moves."""
+    chars = spec[2]; k = stage["k"] if stage else "w"
+    if k == "w": return 1.0, 0.0, 0.0, list(chars)
+    if k == "F": x0, y0, z = stage["frame"]; return z, x0, y0, list(chars)
+    spk = [c for c in chars if c[0].startswith(WHO_SPRITE[stage["who"]])][0]; hb = head_box(spk); hh = hb[3] - hb[1]; hx, hy = (hb[0] + hb[2]) / 2, (hb[1] + hb[3]) / 2
+    zb = min(2.0, max(1.2, .27 * H / hh)); za = max(min(2.7, .42 * H / hh), zb + .35)
+    if k == "A": z = za; fx_, fy_ = .5, .40
+    else:
+        z = zb; others = [c[1] for c in chars if c is not spk]; fx_ = .34 if (others and sum(others) / len(others) > spk[1]) or (not others and spk[1] <= W / 2) else .66; fy_ = .38
+    cw, ch = W / z, H / z; x0 = min(max(0, hx - cw * fx_), W - cw); y0 = min(max(0, hy - ch * fy_), H - ch)
+    vis = []
+    for c in chars:
+        if c is spk: vis.append(c); continue
+        b = head_box(c); sx0, sy0, sx1, sy1 = (b[0] - x0) * z, (b[1] - y0) * z, (b[2] - x0) * z, (b[3] - y0) * z
+        if k == "B" and sx0 >= 10 and sx1 <= W - 10 and sy0 >= 10 and sy1 <= CAPTOP: vis.append(c)      # a listener is in the shot only with the whole head in frame, clear of the captions
+    return z, x0, y0, vis
 
 def wrap(d, text, font, maxw):
     words = text.split(); lines = []; cur = ""
@@ -230,7 +322,7 @@ def term_box(img, term, age):
     d.rounded_rectangle((0, 0, bw - 1, bh - 1), 26, fill=(255, 214, 70, 240), outline=(60, 40, 0, 255), width=5)
     d.text((bw // 2, bh // 2 + 2), term, font=TERMF, fill=(40, 30, 10), anchor="mm")
     if s != 1: box = box.resize((int(bw * s), int(bh * s)), Image.LANCZOS)
-    img.alpha_composite(box, (W // 2 - box.width // 2, 60 - (box.height - bh) // 2))
+    img.alpha_composite(box, (W // 2 - box.width // 2, 40 - (box.height - bh) // 2))
 
 def glitch_face(im, t, talk, red=False):
     """draw GLITCH's screen face onto a glitch sprite copy (eyes + mouth bar)"""
@@ -245,38 +337,116 @@ def glitch_face(im, t, talk, red=False):
     mo = [4, 14, 26][talk]; d.rounded_rectangle((cx - sw * .25, cy + sw * .32, cx + sw * .25, cy + sw * .32 + mo * w / 500), 4, fill=c)
     return im
 
-def draw_talk(spec, t, L, sh):
-    """Still camera. Wide = whole set. Close = a fixed closer framing with the sprites DRAWN at close-up scale (staged, not a crop)."""
-    _, bgn, chars, o = spec
-    bg = bgimg(bgn)
-    spk = None
-    for (name, x, foot, h, fl) in chars:
-        if L and speaker_of(name, L["who"]): spk = (x, foot, h)
-    close = bool(L and L.get("close") and spk and len(chars) >= 2 and L["id"] in sh["ids"])
-    z = 1.42 if close else 1.0
-    if close:
-        cx, cy = spk[0], spk[1] - spk[2] * .62 + 90
-        cw, chh = W / z, H / z; x0 = min(max(0, cx - cw / 2), W - cw); y0 = min(max(0, cy - chh / 2), H - chh)
-    else: x0 = y0 = 0
-    # background: fixed framing (the painted set is 6% larger than the frame; take its centre)
-    bx, by = (bg.width - W) // 2, (bg.height - H) // 2
-    key = (bgn, int(x0), int(y0), z)
-    if key not in BGC:
-        base = bg.crop((bx, by, bx + W, by + H))
-        if close: base = base.crop((int(x0), int(y0), int(x0 + W / z), int(y0 + H / z))).resize((W, H), Image.LANCZOS)
-        BGC[key] = base.convert("RGBA")
-    img = BGC[key].copy()
-    for (name, x, foot, h, fl) in chars:
-        talk = speaker_of(name, L["who"]) if L else False
+# ---- the glass bottles (teacher, 2 Jan 2027, 2:02: the broken bottle came from nowhere). Physics: nothing appears from nowhere, things keep
+# their size, gravity applies. FOUR glass bottles stand in a row on the deck, tied together with two rope bands, in EVERY deck shot from the
+# first one. At a08 the boat lurches: the end bottle tips, knocks its neighbour and smashes; its pieces fall, slide a little and STAY there
+# (with the broken base) in every later deck shot. Drawn in deck (wide-frame) coordinates, so a close-up shows them at its own scale.
+BOTX = [262, 310, 358, 406]; BOTY = 906; BH, BW = 108, 36          # the bottles' feet (x, y), their height and width
+GLASS, GLINE, GHI = (196, 232, 218, 170), (34, 78, 72, 255), (255, 255, 255, 215)
+def _rot(p, c, a): s, co = math.sin(a), math.cos(a); x, y = p[0] - c[0], p[1] - c[1]; return (c[0] + x * co - y * s, c[1] + x * s + y * co)
+def _bottle(d, S, bx, by, ang=0.0, h=BH, cut=None):
+    """one upright bottle with a neck and a cap, foot at (bx, by), leaning `ang` radians about its foot. cut = a jagged top at that height (the broken base)."""
+    w2 = BW / 2; T_ = lambda pts: [S(_rot(p, (bx + (w2 if ang > 0 else -w2), by), ang)) if ang else S(p) for p in pts]
+    if cut:
+        pts = [(bx - w2, by), (bx - w2, by - cut)] + [(bx - w2 + BW * k / 6, by - cut - (16 if k % 2 else 2) - (6 if k == 3 else 0)) for k in range(1, 6)] + [(bx + w2, by - cut), (bx + w2, by)]
+        d.polygon(T_(pts), fill=GLASS, outline=GLINE); d.line(T_(pts) + [T_(pts)[0]], fill=GLINE, width=S.lw); return
+    body = [(bx - w2 + 4, by), (bx - w2, by - 5), (bx - w2, by - h * .56), (bx - w2 + 3, by - h * .64), (bx - 7, by - h * .76), (bx - 7, by - h * .93),
+            (bx + 7, by - h * .93), (bx + 7, by - h * .76), (bx + w2 - 3, by - h * .64), (bx + w2, by - h * .56), (bx + w2, by - 5), (bx + w2 - 4, by)]
+    d.polygon(T_(body), fill=GLASS); d.line(T_(body) + [T_(body)[0]], fill=GLINE, width=S.lw, joint="curve")
+    d.line(T_([(bx - w2 + 7, by - 12), (bx - w2 + 7, by - h * .54)]), fill=GHI, width=max(2, int(S.k * 4)))                       # the shine down one side
+    d.line(T_([(bx + w2 - 8, by - h * .30), (bx + w2 - 8, by - h * .50)]), fill=GHI[:3] + (130,), width=max(1, int(S.k * 2.5)))
+    cap = [(bx - 9, by - h * .93), (bx - 9, by - h), (bx + 9, by - h), (bx + 9, by - h * .93)]
+    d.polygon(T_(cap), fill=(196, 64, 52, 255)); d.line(T_(cap) + [T_(cap)[0]], fill=GLINE, width=S.lw)
+def _rope(d, S, pts, w=7):
+    d.line([S(p) for p in pts], fill=(92, 62, 30, 255), width=int(S.k * (w + 3)), joint="curve"); d.line([S(p) for p in pts], fill=(214, 174, 106, 255), width=int(S.k * w), joint="curve")
+    n = int(sum(math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]) for i in range(len(pts) - 1)) / 7)      # the twist of the rope
+    for k in range(1, n):
+        u = k / n * (len(pts) - 1); i = min(int(u), len(pts) - 2); f = u - i; x = pts[i][0] + (pts[i + 1][0] - pts[i][0]) * f; y = pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f
+        d.line([S((x - 2, y + w / 2 - .5)), S((x + 2, y - w / 2 + .5))], fill=(140, 100, 52, 255), width=max(1, int(S.k * 1.6)))
+def _shards(end=10.0):
+    """the pieces of the smashed bottle: (polygon, ...) at `end` seconds after the hit. They fly up and out, fall back (gravity) and lie still."""
+    rnd = random.Random(8); out = []; x4 = BOTX[3]
+    for k in range(13):
+        tx = x4 + rnd.uniform(-40, 130); ty = BOTY + rnd.uniform(12, 64); sz = rnd.uniform(20, 36); r0 = rnd.uniform(0, 6.28); n = rnd.choice((3, 3, 4))
+        tf = rnd.uniform(.30, .55); u = min(1, end / tf)                       # time of flight
+        sx, sy = x4 - 12, BOTY - BH * .55; x = sx + (tx - sx) * u; y = sy + (ty - sy) * u - 90 * math.sin(math.pi * u) * (1 if u < 1 else 0)
+        rot = r0 + (1 - u) * 6 * (1 if k % 2 else -1); sq = .55 if u >= 1 else 1.0        # lying flat on the deck: seen at an angle
+        out.append([(x + sz * math.cos(rot + q * 6.28 / n + (.5 if q == 1 else 0)), y + sq * sz * math.sin(rot + q * 6.28 / n + (.5 if q == 1 else 0))) for q in range(n)])
+    return out
+BOTC = {}
+def bottles_fx(img, z, x0, y0, state, t, hit):
+    """state 'whole' = the four tied bottles; 'break' = the end bottle tips at `hit`-0.4 s, knocks its neighbour at `hit` and smashes;
+    'broken' = three bottles, the broken base and the pieces where they stopped."""
+    gx0, gy0, gx1, gy1 = 200, 740, 640, 1020                                   # the part of the deck the bottles and the pieces ever touch
+    if (gx1 - x0) * z < 0 or (gx0 - x0) * z > W or (gy1 - y0) * z < 0 or (gy0 - y0) * z > H: return
+    dt = None if state == "whole" else 10.0 if state == "broken" else t - hit
+    key = (state, z) if state != "break" else None
+    if key and key in BOTC: lay = BOTC[key]
+    else:
+        SS = 2; k = z * SS; lay = Image.new("RGBA", (int((gx1 - gx0) * k), int((gy1 - gy0) * k)), (0, 0, 0, 0)); d = ImageDraw.Draw(lay, "RGBA")
+        class S_:
+            def __call__(self, p): return ((p[0] - gx0) * k, (p[1] - gy0) * k)
+        S = S_(); S.k = k; S.lw = max(2, int(round(k * 3)))
+        smashed = dt is not None and dt >= 0; tip = 0.0 if dt is None else min(1, max(0, (dt + .4) / .4)) ** 2 * -.42      # the lurch tips the end bottle towards its neighbour
+        sh = Image.new("RGBA", lay.size, (0, 0, 0, 0)); ds = ImageDraw.Draw(sh)
+        ds.ellipse([S((BOTX[0] - 34, BOTY - 9)), S((BOTX[3 if not smashed else 2] + 40, BOTY + 13))], fill=(20, 24, 30, 90)); lay.alpha_composite(sh.filter(ImageFilter.GaussianBlur(3 * k)))
+        d = ImageDraw.Draw(lay, "RGBA")
+        wob = 0.0 if not smashed else -.10 * math.exp(-dt * 5) * math.cos(dt * 22)                                      # the neighbour rocks from the knock, then stands
+        for i in (0, 1, 2): _bottle(d, S, BOTX[i], BOTY, wob if i == 2 else 0.0)
+        if not smashed: _bottle(d, S, BOTX[3], BOTY, tip)
+        else: _bottle(d, S, BOTX[3] + 4, BOTY + 2, 0.0, cut=20)
+        last = 3 if dt is None else 2                                                                                 # the lurch has pulled the end bottle out of the bands
+        xe = BOTX[last] + BW / 2 + 4
+        for yy in (BOTY - BH * .22, BOTY - BH * .46): _rope(d, S, [(BOTX[0] - BW / 2 - 4, yy), (xe, yy)])            # two rope bands round the row
+        _rope(d, S, [(xe, BOTY - BH * .22), (xe + 14, BOTY - BH * .14), (xe + 20, BOTY - 4), (xe + 56, BOTY + 7), (xe + 92, BOTY + 3)], 6)   # the loose end lies on the deck
+        if smashed:
+            for P_ in _shards(dt):
+                d.polygon([S(p) for p in P_], fill=(206, 240, 228, 215)); d.line([S(p) for p in P_] + [S(P_[0])], fill=GLINE, width=max(2, int(k * 2.2)))
+                d.line([S(((P_[0][0] * 2 + P_[1][0]) / 3, (P_[0][1] * 2 + P_[1][1]) / 3)), S(((P_[0][0] + P_[2][0]) / 2, (P_[0][1] + P_[2][1]) / 2))], fill=GHI, width=max(1, int(k * 1.5)))
+            if dt < .22:                                                                                                  # the crack of the hit
+                c = S((BOTX[3] - 14, BOTY - BH * .55))
+                for q in range(9):
+                    a_ = q * .7 + .2; r1, r2 = (26 + dt * 220) * k, (50 + dt * 330) * k
+                    d.line([(c[0] + r1 * math.cos(a_), c[1] + r1 * math.sin(a_) * .7), (c[0] + r2 * math.cos(a_), c[1] + r2 * math.sin(a_) * .7)], fill=(255, 255, 255, int(255 * (1 - dt / .22))), width=max(2, int(k * 3)))
+        lay = lay.resize((lay.width // SS, lay.height // SS), Image.LANCZOS)
+        if key: BOTC[key] = lay
+    px, py = int(round((gx0 - x0) * z)), int(round((gy0 - y0) * z)); tmp = Image.new("RGBA", (W, H), (0, 0, 0, 0)); tmp.paste(lay, (px, py)); img.alpha_composite(tmp)
+
+def comp(img, im, x, y):
+    """lay a sprite on the frame at (x, y), cut at the frame edge"""
+    x, y = int(x), int(y); sx, sy = max(0, -x), max(0, -y); ex, ey = min(im.width, W - x), min(im.height, H - y)
+    if ex > sx and ey > sy: img.alpha_composite(im, (x + sx, y + sy), (sx, sy, ex, ey))
+def placed(spec, t, L, sh):
+    """-> (z, x0, y0, [(character, its picture at this shot's scale, (left, top))]) for the characters drawn in this shot at time t"""
+    _, bgn, chars, o = spec; z, x0, y0, vis = framing(spec, sh.get("stage")); out = []
+    for c in chars:
+        if c not in vis: continue
+        name, x, foot, h, fl = c
+        talk = speaker_of(name, L["who"]) if L and L["id"] in sh["ids"] else False
         m = mouth_at(L, t) if talk else 0
-        hh = int(h * z); xx = (x - x0) * z; ff = (foot - y0) * z
-        bob = int(3 * z * math.sin(2 * math.pi * (t * .45 + x / 700)))
+        br = 1 + .006 * math.sin(2 * math.pi * (t * .3 + x / 500))                    # breathing
+        hh = int(round(h * z * br / 2)) * 2; xx = (x - x0) * z; ff = (foot - y0) * z
+        bob = int(round(2.5 * z * math.sin(2 * math.pi * (t * .45 + x / 700))))
         if name.startswith("glitch_"):
-            im = glitch_face(sprite(name, hh, fl), t, m if talk else 0, o.get("red"))
+            im = glitch_face(sprite(name, int(h * z), fl), t, m if talk else 0, o.get("red"))
             bob = int(10 * z * math.sin(2 * math.pi * t * .5))
         else: im = sprite(name, hh, fl, m)
         if xx + im.width / 2 < 0 or xx - im.width / 2 > W: continue
-        img.alpha_composite(im, (int(xx - im.width / 2), int(ff - im.height + bob)))
+        out.append((c, im, (int(xx - im.width / 2), int(ff - im.height + bob))))
+    return z, x0, y0, out
+def draw_talk(spec, t, L, sh, layers=None):
+    """A STILL camera: the framing (z, x0, y0) of a shot never changes. Wide = the whole set. Close = the speaker staged and DRAWN at close-up
+    scale (the sprites are drawn from the paintings at that size; the set behind is the same set, seen closer and a little soft)."""
+    _, bgn, chars, o = spec
+    z, x0, y0, sprs = placed(spec, t, L, sh)
+    a = bg_wide(bgn, t)
+    if z != 1.0:
+        a = a[int(y0):int(y0 + H / z), int(x0):int(x0 + W / z)]; a = cv2.resize(a, (W, H), interpolation=cv2.INTER_CUBIC); a = cv2.GaussianBlur(a, (0, 0), .9 + .8 * (z - 1))
+    img = Image.fromarray(a).convert("RGBA")
+    if layers == "bg": return img
+    if o.get("bottles"): bottles_fx(img, z, x0, y0, o["bottles"], t, sh["a"] + o.get("hit", .45))
+    for c, im, (px, py) in sprs: comp(img, im, px, py)
+    if bgn in RAINY: rain_fx(img, RAINY[bgn], t)
     return img
 
 RECAP = ["Shiny isn't strong.", "Heavy isn't sinking.", "Thick isn't waterproof.", "Clear isn't clean."]
@@ -291,30 +461,26 @@ def overlays(img, spec, t, L, sh, pl):
             w0 = [w_ for w_ in e01["words"]][min(len(e01["words"]) - 1, [0, 3, 6, 9][i])]
             if t >= e01["a"] + w0["a"]:
                 d.text((W // 2, 120 + 72 * i), s, font=f, fill=(255, 230, 90), anchor="mm", stroke_width=5, stroke_fill=(0, 0, 0))
+    if o.get("link"):
+        d = ImageDraw.Draw(img); d.rounded_rectangle((40, 40, 330, 104), 14, fill=(8, 20, 30, 215), outline=(90, 240, 235), width=4)
+        d.text((58, 52), "GLITCH LINK", font=F("Inter-800.ttf", 30), fill=(90, 240, 235)); bars = 1 + int(2 * (.5 + .5 * math.sin(t * 2.3)))
+        for i in range(3): d.rectangle((262 + i * 20, 84 - i * 10, 276 + i * 20, 90), fill=(90, 240, 235) if i < bars else (60, 70, 80))
     if o.get("sub"):
         d = ImageDraw.Draw(img); f = F("Bungee-Regular.ttf", 96); k = (t - sh["a"])
         if k > .5: d.text((W // 2, 170), "LIKE  &  SUBSCRIBE", font=f, fill=(255, 80, 80), anchor="mm", stroke_width=8, stroke_fill=(255, 255, 255))
-    if o.get("gl") and L and L["who"] == "glitch": inset(img, t, L)
 
-def inset(img, t, L):
-    iw, ih = 560, 340; x0, y0 = W - iw - 40, 40
-    room = bgimg("B8_glitch_room").resize((iw, ih)).convert("RGBA")
-    g = glitch_face(sprite("glitch_v3idle", 280, False), t, mouth_at(L, t))
-    room.alpha_composite(g, (iw // 2 - g.width // 2, ih - g.height + 20 + int(6 * math.sin(t * 3))))
-    a = np.asarray(room).copy()
-    if int(t * 8) % 7 == 0: a[:, :, :3] = np.clip(a[:, :, :3].astype(int) + np.random.randint(-40, 40, a[:, :, :3].shape), 0, 255)
-    a[::4, :, :3] = (a[::4, :, :3] * .8).astype(np.uint8)
-    room = Image.fromarray(a.astype(np.uint8)); d = ImageDraw.Draw(room)
-    d.rectangle((0, 0, iw - 1, ih - 1), outline=(90, 240, 235), width=6)
-    d.text((16, 12), "GLITCH LINK", font=F("Inter-800.ttf", 30), fill=(90, 240, 235), stroke_width=3, stroke_fill=(0, 0, 0))
-    bars = 1 + int(2 * (.5 + .5 * math.sin(t * 2.3)))
-    for i in range(3): d.rectangle((iw - 80 + i * 20, 40 - i * 10, iw - 66 + i * 20, 44), fill=(90, 240, 235) if i < bars else (60, 60, 60))
-    img.alpha_composite(room, (x0, y0))
-
+BACK = {}
+def backdrop(n, dim):
+    """a soft, dimmed picture of a place, behind a card"""
+    if (n, dim) not in BACK:
+        bg = bgimg(n); im = bg.crop(((bg.width - W) // 2, (bg.height - H) // 2, (bg.width - W) // 2 + W, (bg.height - H) // 2 + H)).filter(ImageFilter.GaussianBlur(14)).convert("RGBA")
+        BACK[(n, dim)] = Image.blend(im, Image.new("RGBA", (W, H), (6, 12, 26, 255)), dim)
+    return BACK[(n, dim)].copy()
+PAGES = [("B3_open_sea", .55), ("B1_boat_deck", .30), ("B7_beach_night", .45), ("B5_beach_rain", .25), ("B6_open_sand", .42), ("B2_cabin", .5), ("B7_beach_night", .2)]
 def draw_card(spec, t, L, sh, pl):
     kind = spec[1]; img = Image.new("RGBA", (W, H), (12, 24, 48, 255)); d = ImageDraw.Draw(img)
     if kind == "predict":
-        bg = bgimg("B3_open_sea").crop((0, 0, W, H)).convert("RGBA"); img = Image.blend(bg, Image.new("RGBA", (W, H), (0, 0, 0, 255)), .55); d = ImageDraw.Draw(img)
+        img = backdrop("B3_open_sea", .55); d = ImageDraw.Draw(img)
         d.text((W // 2, 170), "PAUSE  AND  PREDICT", font=F("Bungee-Regular.ttf", 92), fill=(255, 214, 70), anchor="mm", stroke_width=6, stroke_fill=(0, 0, 0))
         items = ["Wooden plank", "Metal cover", "Closed jug", "Cracked jug"]
         for i, s in enumerate(items):
@@ -323,30 +489,36 @@ def draw_card(spec, t, L, sh, pl):
             d.text((x, 555), "float or sink?", font=F("Inter-700.ttf", 32), fill=(90, 90, 90), anchor="mm")
         return img
     if kind == "storm":
-        d.text((W // 2, 110), "THE REAL STORM", font=F("Bungee-Regular.ttf", 90), fill=(255, 214, 70), anchor="mm")
-        d.text((W // 2, 190), "Super Typhoon Odette (Rai), Philippines, December 2021", font=F("Inter-700.ttf", 40), fill=(220, 230, 255), anchor="mm")
-        e06b = [x for x in pl["lines"] if x["id"] == "e06b"][0]; t0 = e06b["b"] + .3
-        for i, (fact, src) in enumerate(FACTS):
-            k = t - (t0 + 3.6 * i)
-            if k < 0: break
-            a = min(1, k / .4); y = 270 + 128 * i
-            col = tuple(int(c * a) for c in (255, 255, 255)); col2 = tuple(int(c * a) for c in (150, 170, 210))
-            d.text((180, y), "%d." % (i + 1), font=F("Inter-800.ttf", 46), fill=(int(255 * a), int(214 * a), int(70 * a)))
-            d.text((250, y), fact, font=F("Inter-800.ttf", 42), fill=col)
-            d.text((250, y + 56), src, font=F("Inter-400.ttf", 32), fill=col2)
-        d.text((W // 2, H - 22), "Our boat, island, families and buddies are made up. The storm was real.", font=F("Inter-400.ttf", 30), fill=(150, 170, 210), anchor="mm")
+        # one page per fact, each on its own soft backdrop (no page is held longer than 10 s)
+        e06b = [x for x in pl["lines"] if x["id"] == "e06b"][0]; e06d = [x for x in pl["lines"] if x["id"] == "e06d"][0]; t0 = e06b["b"] + .3
+        i = -1 if t < t0 else min(len(FACTS) - 1, int((t - t0) / 3.6))
+        if t >= e06d["a"] - .3: i = len(FACTS)
+        img = backdrop(*PAGES[i + 1]); d = ImageDraw.Draw(img)
+        d.text((W // 2, 120), "THE REAL STORM", font=F("Bungee-Regular.ttf", 90), fill=(255, 214, 70), anchor="mm", stroke_width=6, stroke_fill=(0, 0, 0))
+        d.text((W // 2, 205), "Super Typhoon Odette (Rai), Philippines, December 2021", font=F("Inter-700.ttf", 40), fill=(235, 240, 255), anchor="mm", stroke_width=4, stroke_fill=(0, 0, 0))
+        if 0 <= i < len(FACTS):
+            fact, src = FACTS[i]; a = min(1, (t - (t0 + 3.6 * i)) / .3); f = F("Inter-800.ttf", 62); lines = wrap(d, fact, f, 1500); y = 500 - 40 * len(lines)
+            d.rounded_rectangle((150, y - 120, W - 150, y + 80 * len(lines) + 130), 36, fill=(8, 16, 34, 215), outline=(255, 214, 70), width=5)
+            d.text((W // 2, y - 62), "%d of %d" % (i + 1, len(FACTS)), font=F("Inter-800.ttf", 40), fill=(255, 214, 70), anchor="mm")
+            for k, s in enumerate(lines): d.text((W // 2, y + 80 * k + 30), s, font=f, fill=(255, 255, 255), anchor="mm")
+            d.text((W // 2, y + 80 * len(lines) + 62), src, font=F("Inter-400.ttf", 38), fill=(170, 190, 230), anchor="mm")
+        elif i == len(FACTS):
+            for k, (fact, src) in enumerate(FACTS):
+                d.text((190, 300 + 104 * k), "%d.  %s" % (k + 1, fact), font=F("Inter-800.ttf", 38), fill=(255, 255, 255), stroke_width=3, stroke_fill=(0, 0, 0))
+                d.text((250, 300 + 104 * k + 50), src, font=F("Inter-400.ttf", 30), fill=(190, 205, 235), stroke_width=2, stroke_fill=(0, 0, 0))
+        d.text((W // 2, H - 22), "Our boat, island, families and buddies are made up. The storm was real.", font=F("Inter-400.ttf", 30), fill=(200, 210, 235), anchor="mm", stroke_width=2, stroke_fill=(0, 0, 0))
         return img
     return img
 
 class ClipReader:
-    def __init__(self, name, offset, trim=0):
-        p = CL + name + ".mp4"; self.still = None
+    def __init__(self, name, offset, trim=0, fps=None):
+        p = CL + name + ".mp4"; self.still = None; self.fps = fps or FPS
         if not os.path.exists(p) or name in os.environ.get("EP8_USE_STILL", "").split(","):
             s = {"K2": "S2", "K3": "S3", "K4": "S4", "K5": "S5", "K6": "S6", "K12": "S12", "K13": "S13"}.get(name)
             self.still = Image.open(STILL + s + "_in.jpg").convert("RGB").resize((W, H)); self.offset = offset; return
         dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p], capture_output=True, text=True).stdout)
         self.dur = dur - trim - .05; ss = trim + min(offset, self.dur)
-        self.p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-ss", "%.3f" % ss, "-i", p, "-vf", f"fps={FPS},scale={W}:{H}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+        self.p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-ss", "%.3f" % ss, "-i", p, "-vf", f"fps={self.fps},scale={W}:{H}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
         self.last = None; self.t = offset
     def frame(self, rel):
         if self.still is not None:
@@ -357,41 +529,54 @@ class ClipReader:
         im = self.last
         return im
 
-def render(part, parts):
-    pl = json.load(open(OUT + "plan.json")); N = int(pl["end"] * FPS)
-    a, b = N * part // parts, N * (part + 1) // parts
-    lines = pl["lines"]; shots = pl["shots"]
-    def line_at(t):
+class Frames:
+    """draws the frame at any time t (used by the render, the stills and the checks)"""
+    def __init__(self, pl, fps=None): self.pl = pl; self.reader = None; self.rkey = None; self.fps = fps or FPS
+    def shot_at(self, t):
+        shots = self.pl["shots"]; si = max(i for i, s in enumerate(shots) if s["a"] <= t + 1e-6); return si, shots[si]
+    def line_at(self, t):
         best = None
-        for L in lines:
+        for L in self.pl["lines"]:
             if L["a"] - .45 <= t <= L["b"] + .3: best = L
         return best
-    os.makedirs("/dev/shm/ep8v3", exist_ok=True); out = f"/dev/shm/ep8v3/part{part}.mp4"
-    enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                            "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
-    reader = None; rkey = None
-    for fi in range(a, b):
-        t = fi / FPS
-        si = max(i for i, s in enumerate(shots) if s["a"] <= t + 1e-6); sh = shots[si]; spec = sh["spec"]
-        L = line_at(t)
-        if L and L["id"] not in sh["ids"] and not (spec[0] == "clip"): L2 = L
+    def frame(self, t):
+        pl = self.pl; si, sh = self.shot_at(t); spec = sh["spec"]; L = self.line_at(t)
+        if L and L["id"] not in sh["ids"]: L = None                     # a caption never crosses a cut
         if spec[0] == "clip":
-            # a clip shot spans its lines and any "cont" lines after it
-            if rkey != si:
-                if reader and getattr(reader, "p", None): reader.p.kill()
-                reader = ClipReader(spec[1], t - sh["a"], spec[2].get("trim", 0)); rkey = si
-            fr = reader.frame(t - sh["a"]); img = (fr if fr is not None else Image.new("RGB", (W, H))).convert("RGBA")
+            if self.rkey != si:
+                if self.reader and getattr(self.reader, "p", None): self.reader.p.kill()
+                self.reader = ClipReader(spec[1], t - sh["a"], spec[2].get("trim", 0), self.fps); self.rkey = si
+            fr = self.reader.frame(t - sh["a"]); img = (fr if fr is not None else Image.new("RGB", (W, H))).convert("RGBA")
         elif spec[0] == "card": img = draw_card(spec, t, L, sh, pl)
         else: img = draw_talk(spec, t, L, sh)
         overlays(img, spec, t, L, sh, pl)
         if t < 4.0 and t > .3:   # fictional caption in the hook
             d = ImageDraw.Draw(img); d.text((W - 40, H - 30), "Inspired by a real storm. The characters and story are fictional.", font=F("Inter-700.ttf", 30), fill=(255, 255, 255), anchor="rs", stroke_width=3, stroke_fill=(0, 0, 0))
         else: caption(img, L, t)
-        # fade to black at the very end
-        if t > pl["end"] - 1.2:
+        if t > pl["end"] - 1.2:   # fade to black at the very end
             img = Image.blend(img, Image.new("RGBA", (W, H), (0, 0, 0, 255)), min(1, (t - (pl["end"] - 1.2)) / 1.0))
-        enc.stdin.write(img.convert("RGB").tobytes())
+        return img
+
+def render(part, parts):
+    pl = json.load(open(OUT + "plan.json")); N = int(pl["end"] * FPS)
+    a, b = N * part // parts, N * (part + 1) // parts
+    os.makedirs("/dev/shm/ep8v3", exist_ok=True); out = f"/dev/shm/ep8v3/part{part}.mp4"
+    enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+                            "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
+    fr = Frames(pl)
+    for fi in range(a, b):
+        enc.stdin.write(fr.frame(fi / FPS).convert("RGB").tobytes())
         if fi % 300 == 0: print(part, fi, b, flush=True)
+    enc.stdin.close(); enc.wait()
+
+def proxy(out, fps=4, size=(480, 270)):
+    """a small, low-frame-rate copy of the whole story for the hold and camera checks (NOT the episode render)"""
+    pl = json.load(open(OUT + "plan.json")); N = int(pl["end"] * fps); fr = Frames(pl, fps)
+    enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "%dx%d" % size, "-r", str(fps), "-i", "-",
+                            "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
+    for fi in range(N):
+        enc.stdin.write(fr.frame(fi / fps).convert("RGB").resize(size, Image.BILINEAR).tobytes())
+        if fi % 200 == 0: print("proxy", fi, N, flush=True)
     enc.stdin.close(); enc.wait()
 
 if __name__ == "__main__":
@@ -399,16 +584,6 @@ if __name__ == "__main__":
     if c == "plan": plan()
     elif c == "audio": audio(json.load(open(OUT + "plan.json")))
     elif c == "render": render(int(sys.argv[2]), int(sys.argv[3]))
-    elif c == "still":
-        pl = json.load(open(OUT + "plan.json")); t = float(sys.argv[2])
-        import types
-        # render one frame for a check
-        N = 1; lines = pl["lines"]; shots = pl["shots"]
-        si = max(i for i, s in enumerate(shots) if s["a"] <= t); sh = shots[si]; spec = sh["spec"]
-        L = None
-        for x in lines:
-            if x["a"] - .45 <= t <= x["b"] + .3: L = x
-        if spec[0] == "clip": img = ClipReader(spec[1], t - sh["a"], spec[2].get("trim", 0)).frame(0).convert("RGBA")
-        elif spec[0] == "card": img = draw_card(spec, t, L, sh, pl)
-        else: img = draw_talk(spec, t, L, sh)
-        overlays(img, spec, t, L, sh, pl); caption(img, L, t); img.convert("RGB").save(sys.argv[3], quality=85)
+    elif c == "proxy": proxy(sys.argv[2], float(sys.argv[3]) if len(sys.argv) > 3 else 4)
+    elif c == "still":     # one frame for a check
+        pl = json.load(open(OUT + "plan.json")); Frames(pl).frame(float(sys.argv[2])).convert("RGB").save(sys.argv[3], quality=85)

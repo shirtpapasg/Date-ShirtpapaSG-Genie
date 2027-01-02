@@ -1,9 +1,13 @@
-EP8 v3 "Shipwreck!" rebuild (free, no credits)
-- Shot plan: shots.py (which picture/clip/card sits under each line). Builder: build3.py.
-- Clips live in /home/user/ep8work/clips/out/K<n>.mp4. A missing clip uses its still
-  (Plans/videos/Adventure/ep08_remake_inputs/S<n>_in.jpg in the vault) with a slow zoom.
-  Rejected first tries are in /home/user/ep8work/clips/rejected/ (never use them).
-- When a remake clip passes the physics check (every 0.5 s), save it as clips/out/K<n>.mp4 and rebuild.
-- Rebuild everything: cd /home/user/ep8work/v3 && nohup ./finish.sh > finish.log 2>&1 &
-  (takes ~25 min; holds /tmp/explained_render.lock). Output: /home/user/ep8work/adv_s1ep08_v3_full.mp4
-- Check a single frame: python3 build3.py still <seconds> out.jpg
+EP8 v3 "Shipwreck!" builder (free, code only, no credits)
+- Shot plan: shots.py (one shot per spoken line: set, who stands where, bottles state). Builder: build3.py, 1920x1080, 60 fps.
+- Commands (working copy /home/user/ep8work/v3): python3 build3.py plan | audio | render N K | proxy out.mp4 [fps] | still <seconds> out.jpg
+- Staging: the first line on a new set is the wide; every later line is a staged close-up or medium close-up of the speaker
+  (drawn at that scale, never a crop of the wide). GLITCH lines cut to his room. The camera never moves inside a shot.
+- Set motion, all code: rain streaks (deck, sea, raft, rain beach), water wobble (sea, cabin, rock pool, night sea), screen flicker (GLITCH's room).
+- Bottles: four tied glass bottles on the deck from the first deck shot; at a08 the end bottle tips, knocks its neighbour and breaks;
+  the base and shards stay in every later deck shot.
+- Worried faces: ../make_worried8.py writes gst8/<pose>_w*.png (9 human poses) and bud8/basil_worry*.png. shots.py swaps them in (WORRIED).
+- Real clips still used: K0, K1, K8, K9, K10, K14 in /home/user/ep8work/clips/out. The S<n> stills are no longer used.
+- Gate before any render (House Rules 8): python3 gate3.py sheets <dir> | census <dir> | cover | facing | camera, then the kit's own
+  qa/hold_check.py and qa/camera_motion_check.py on a 4 fps proxy, and qa/shot_rules.py <dir>/ep <dir>/census.json --video proxy.mp4.
+- Full render: ./finish.sh (holds /tmp/explained_render.lock). Not yet run at 60 fps; expect about twice the old 25 min.
