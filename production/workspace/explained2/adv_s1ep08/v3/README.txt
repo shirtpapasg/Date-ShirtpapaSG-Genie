@@ -40,3 +40,9 @@ ROUND 5 (teacher, 2 Jan 2027, after the third render)
   his eyes turn red inside a shot. audio(): click, pulse, and the eerie bed (EERIE_GAIN) from the plug-in to the end of z09. plan.json "wire".
 - "Eight people": z01 re-made with make_heart8.py (Heart's own free local recipe); the old take is voice/z01_twelve.*. o05 (Kuya Jun) is a paid
   recording and still says "Twelve" until the teacher decides.
+
+ROUND 6 (teacher, 2 Jan 2027)
+- The SOS call (o05, o06) is the painted picture shipwreck/bg/NB_phone_sand.png, brought to life by paint8.py (spec: C(name, paint=..., frame=...);
+  Frames.frame draws it). o05 = the whole picture, o06 = one fixed closer view (195, 400, 1.6x). No camera move, no bobbing: Kuya Jun's mouth follows
+  his voice and he blinks; Pip and Basil blink and glance; the sea shimmers; the palm leaves sway a few pixels. His painted smile is painted out.
+- "Twelve people" is cut out of o05 (cut_o05.py; the first take is voice/o05_twelve.*): "...sank on a reef. Safe on a small island...".

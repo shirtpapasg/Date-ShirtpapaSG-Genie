@@ -105,7 +105,7 @@ SEQ1 = [
  say("o02", JN, "Not under the trees! It needs a clear view of the sky to reach the satellite."),
  say("o03", P, "Out on the open sand, then. Battery?"),
  say("o04", B, "Eight percent. One call."),
- say("o05", JN, "Coast Guard, Coast Guard. SOS. Boat Tala sank on a reef. Twelve people safe on a small island..."),
+ say("o05", JN, "Coast Guard, Coast Guard. SOS. Boat Tala sank on a reef. Safe on a small island..."),
  say("o06", JN, "...west of... Hello? Hello?"),
  say("o07", B, "Battery's dead."),
  say("o08", LK, "Did they hear us?"),

@@ -745,7 +745,9 @@ class Frames:
     def frame(self, t):
         pl = self.pl; si, sh = self.shot_at(t); spec = sh["spec"]; L = self.line_at(t)
         if L and L["id"] not in sh["ids"]: L = None                     # a caption never crosses a cut
-        if spec[0] == "clip":
+        if spec[0] == "clip" and spec[2].get("paint"):      # a painted picture brought to life in code (paint8.py): one fixed framing, no camera move
+            import paint8; img = paint8.draw(BG + spec[2]["paint"] + ".png", t, mouth_at(L, t) if L and L["who"] == "jun" else 0, spec[2].get("frame"))
+        elif spec[0] == "clip":
             if self.rkey != si:
                 if self.reader and getattr(self.reader, "p", None): self.reader.p.kill()
                 self.reader = ClipReader(spec[1], t - sh["a"], spec[2].get("trim", 0), self.fps, spec[2].get("cut"), sh["b"] - sh["a"]); self.rkey = si

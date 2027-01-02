@@ -138,8 +138,11 @@ SHOT = {
  "o02b": T(SAND, [P("smile", 430), B("smile", 760, fl=False), OK("front+torch", 1110), JN("side+phone", 1480, fl=True)]),                       # relief: "Finally, clear sky!"
  "o03": T(SAND, [P("worried", 430), B("worried", 760, fl=False), OK("front+torch", 1110), JN("side+phone", 1480, fl=True)]),
  "o04": T(SAND, [P("worried", 430), B("worried", 760, fl=False), OK("front+torch", 1110), JN("side+phone", 1480, fl=True)]),
- "o05": T(SAND, [P("worried", 430), B("worried", 760, fl=False), OK("front+torch", 1110), JN("side+call", 1480, fl=True)], lead=0.5),
- "o06": T(SAND, [P("worried", 430), B("worried", 760, fl=False), OK("front+torch", 1110), JN("side+call", 1480, fl=True)]),
+ # (teacher, 2 Jan 2027: "we have this scene with satelite phone. Why dont use it?") the SOS call is the painted picture NB_phone_sand, brought to
+ # life in code (paint8.py: Kuya Jun's mouth and blink, the buddies' eyes, sea shimmer, leaf sway). o05 = the whole picture; o06 = one fixed closer
+ # view of the same picture (so no picture is held over 10 s). The camera never moves inside either shot.
+ "o05": C("NBphone", paint="NB_phone_sand", lead=0.5),
+ "o06": C("NBphone2", paint="NB_phone_sand", frame=(195, 400, 1.6)),
  "o07": T(SAND, [P("worried", 430), B("worried", 760, fl=False), OK("front+torch", 1110), JN("side+phone", 1480, fl=True)]),
  "o08": T(SAND, [M("worried", 600), B("worried", 950, fl=False), LK("front", 1450)]),
  "o09": T(SAND, [M("calm", 600), B("worried", 950, fl=False), LK("front", 1450)]),

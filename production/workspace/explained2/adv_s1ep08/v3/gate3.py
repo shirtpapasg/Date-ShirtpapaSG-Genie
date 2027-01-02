@@ -74,7 +74,7 @@ def screen_head(c, z, x0, y0):
 
 def census(out):
     os.makedirs(os.path.join(out, "ep"), exist_ok=True); shots = []; idx = {}
-    CLIPWHO = {"K0": ["pip", "momo", "basil"], "K1": ["jun", "pip", "momo", "basil"], "K8": ["pip", "momo", "basil"], "K9": [], "K14": ["pip", "momo", "basil"]}   # who is in each Kling clip (seen on its frames)
+    CLIPWHO = {"K0": ["pip", "momo", "basil"], "K1": ["jun", "pip", "momo", "basil"], "K8": ["pip", "momo", "basil"], "K9": [], "K14": ["pip", "momo", "basil"], "NBphone": ["jun", "pip", "basil"], "NBphone2": ["jun", "pip", "basil"]}   # who is in each Kling clip (seen on its frames)
     for i, sh in enumerate(pl["shots"]):
         sp = sh["spec"]; st = sh.get("stage") or {}
         if sp[0] == "card" and sp[1] == "storm":
