@@ -37,168 +37,187 @@ Title: lead with the hook in plain kid words. Do not start with "How Does" or "W
 
 === HOW TO WRITE IT (standing rules; these must all be followed) ===
 
---- House rules (extract) ---
+--- House rules (the current set, 2 Jan 2027) ---
 # House rules (the teacher's standing instructions)
 
-- **Before every upload:** fill in [[Explained-Checklist]] (every item PASS with evidence) in the episode STATE.md (teacher, 30 Nov: "please ensure such issues are not made").
+**How this file works (cleaned up 2 Jan 2027).** There is ONE version of each rule here. When the teacher changes a rule,
+the old line is **replaced in this file** and the old wording is moved to [[House-Rules-history]]. Never add a second,
+different line next to an old one. New rules are added only when the teacher asks for one. Adventure details are in
+[[Adventure-Rules]]; if that note disagrees with this one, this one wins.
 
-## Every reply
-- No review-board links in replies any more (teacher, 2026-12-12: "can remove the review board"). The boards were
-  Videos Review Board 4LdsCNE87uai78ZDNHTPss and P5 Videos Review Board FeGFA7mVV2UL34ZhqR3kcJ (still published).
-- Short, clear, positive. Phone-friendly.
+## 1. Every reply
+- Open with a short **"Models now:"** line: the main chat's model and each running helper's task and model.
+- Short, clear, positive, phone-friendly. Lead with the answer; say what changed, what is live and what waits on the teacher.
+- If something went wrong, say so plainly and say what was done.
+- When asking for a decision, give a clear reply phrase and a recommendation. A bare "ok" answers only the main question.
+- No review-board links in replies.
 
-## Content (videos, app, worksheets)
-- **Positive language only** (avoid words with negative connotations; "Coming soon", not "locked").
-- **Definitions must be full and correct** (MOE syllabus wording; check the Primary Science Monograph).
-- **Only syllabus terms** (e.g. "femur" was removed from P4 EP05).
-- **P5 circuit symbol: the long-and-short-line symbol is a "battery"**, never "cell" (as in the textbook; two batteries = two symbols joined long line to short line; the long line is the positive terminal). Teacher, 30 Nov 2026 (P5 EP24, open question Q17).
-- A wrong statement is shown with a **✗ at the start**, never a strikeout.
-- **Diagram labels: plain lines only** — no arrowheads, no numbered markers.
-- **Objects must be realistic** (real lab equipment, correct food in the stomach, etc.).
-- Losing heat to the surroundings: wiggly lines with arrowheads pointing outward in all directions (no flame emojis).
-- Mind-map wording must match TheOneApp's Mind Lab posters.
-- Videos: the **quiz question stays on screen during the 4-second "Think!" countdown**, in ALL videos.
-- Textbooks are a topic map only: paraphrase, never copy text or pictures.
-- Videos: **no still frame and no same shot/scene for more than 10 seconds** (teacher, 28 Nov 2026, P4 EP3): every ≤ 10 s the picture
-  changes meaningfully (a cut to a new angle or set, a close-up, a camera move, or a full-frame insert); a held wide shot with only
-  bubbles changing does not count. Checked with `explained2/qa/hold_check.py` (longest hold must be ≤ 10 s). See [[Video-Pipeline]]. Two inserts in a row on similar pale grounds with similar props
-  (P5 EP14: the fair-test jars, then the jars after one day) count as ONE hold even across a cut: give the next insert a clearly
-  different ground (dark vs light) so the picture changes (3 Dec 2026, P5 EP14 needed a second render for a 10.75 s hold).
-- Videos: **costume hats replace the bike helmet (never stacked); bike helmets only while the buddies cycle**; GLITCH never overlaps a
-  buddy (≥ 60 px clear); a guest (Uncle Lim) is on screen only for their own line; big words get a thick dark ink outline; words on
-  props never read mirrored; comparisons are shown (zoom in, trace the feature in red, a short description). (28 Nov 2026, P4 EP3.)
-
-## YouTube
-- **The episode number ends every title (teacher, 2026-11-30: "so far there's no mention of the episodes in the YouTube titles. Can
-  you rename them so audiences know what they are looking and what they have missed", then "'P4 Science EP16' change to 'P4 EP16'").**
-  New titles: "<Topic>: <key terms> | <hook question> | P4 EPnn" (P5: "| P5 EPnn"), at most 100 characters; if too long, shorten the
-  key terms, never the hook question or the ending.
-- **Never delete old videos** that new episodes replace: their views count towards monetising the channel (2026-11-20).
-  Take them out of the main playlist and point them to the new episode; ask before making one unlisted or private.
-
-- **Made for Kids (teacher, 17 Dec 2026: "Same channel per video"):** the channel moves from "made for kids" to "review this setting for every video" (the teacher changes it in YouTube Studio). Explained videos and Adventure EP1–EP5 stay Made for Kids. Adventure EP6 onward (16+ audience) upload with `selfDeclaredMadeForKids: false`. Every upload must set this field explicitly; read it back after upload.
-
-## Tools and files
-- **Free tools only** (Kokoro TTS, Praat, ffmpeg, Playwright, GitHub, Vercel free plan).
-- Split any file over ~14 MB into parts for the boards; the chat file limit is 30 MB (shrink with HEVC).
-- Vercel free plan: 100 deployments/day — batch changes, don't push many tiny commits.
-- Never ask the teacher to paste secrets into chat. YouTube client secret lives only in the
-  environment's protected secret store.
-
-## Apps (TheOneApp)
-- The app is used on phones by P3–P6 pupils: tap targets ≥ 44 px, no horizontal scroll, works at 360×640.
-- Respect Sounds off and Focus mode everywhere (silent, calm).
-- Study buddy must not talk over Heart's tour; nothing may cover what Heart is pointing at.
-- Work on a branch → PR → check tests and the preview → **Claude merges** (teacher, 27 Nov 2026). Never push to main directly.
-- **A new Explained episode replaces the old one in the app, in place** (the teacher, 30 Nov 2026: "why is the old video still
-  shown on TheOneApp? Replace the old ones with the new pet buddies one"). For P4 EP17–22 and P5 EP1–28: in `videos.js`
-  edit the old no. N entry itself (keep `no: N`, a number; put in the new title, art, len, url and moments; add
-  `was: '<old video id>'`); in `spell-words.js` spelling list N becomes the episode's KEY WORDS comb (same number, new
-  title). Move the old film's moment keys to the new moments that teach the same idea. **Never add an `'NB'` entry or comb**
-  beside the old one (`tests/videos.test.mjs` fails on it). Never delete or change the old video on YouTube. P3's own
-  `'NA'/'NB'` two-part episodes are a different thing: leave them alone. P4 3–16 were switched this way in PR #307.
-
-## Working with the teacher (collected from the video sessions, 18–27 Nov 2026)
-**Messages**
-- Lead with the answer or the outcome; use bullets and tables; plain words, no code talk. The teacher reads on a phone.
-- Say what changed, what is live and what is still waiting on them, every time. If something went wrong (e.g. a video went public too
-  early), say so plainly and say what was done.
-- When asking for a decision, give a clear reply phrase ("Reply 'OK to upload EP13'") and a recommendation.
-- A bare "ok" answers only the main question asked; don't stretch it to cover other pending questions (ask again).
-
-**Approvals (never skip)**
-- Upload to YouTube only after the teacher's OK for that video, unless they pre-approved ("make it live once done render").
-- Ask before making any video private or unlisted (the views matter). Never delete a video. A replaced video gets a "▶ NEW VERSION" first
-  line pointing to the new one and leaves the playlists.
+## 2. Approvals (never skip)
+- Upload to YouTube only after the teacher's OK for that video.
+- Before every upload, fill in [[Explained-Checklist]] (every item PASS with evidence) in the episode STATE.md.
+- Never change a video's visibility (public, unlisted, private) or Made for Kids without the teacher's OK in chat.
+- Never delete a video that has views. Delete an old private copy only on the teacher's OK, and only if it has 0 views and no release date.
 - Scripts are OK'd before any build. New characters and their look are OK'd before rendering.
-- Never deploy the website theoneapp.sg (another window owns it).
-- **The app (TheOneApp): Claude merges its own PRs** (teacher, 27 Nov 2026: "no you merge"): branch → PR → `npm test` shows no new failures
-  (compare with `main`) → merge it yourself, then tell the teacher what went live.
-- **Standing OK for episode app PRs** (teacher, 30 Nov 2026: "you may merge each episode's app PR once its tests pass"): when a
-  helper's merge is refused by the permission check, the main session merges that episode's PR (gh api) once `npm test` shows no new
-  failures, without asking again. Never deploy.
+- Never deploy the website theoneapp.sg.
+- No rules are added to this file unless the teacher asks.
 
-**Review pages (Artifacts)**
-- Every review goes on a page with the clips, stills and the exact ask at the top. Check the page's published file list before sending
-  the link ("please be more mindful"). Check pages at phone width (no sideways scroll).
-- Before showing anything, look at stills yourself (every 2.5 s for a new build) and fix what you find first.
+## 3. Helpers, models and usage
+- At most **one** helper (subagent) at a time. Checks, uploads and scheduling are done in the main chat.
+- **Fable builds and draws** (teacher, 2 Jan 2027: "Fable builds to prioritise quality, unless otherwise. Check with owner").
+  Scripts, code, voicing, rendering and all drawing go to Fable. Using any other model for a build (even Opus) needs the
+  teacher's OK first. Never Sonnet or Haiku for building or drawing.
+- Playground scripts must be written by Opus ("ensure is not written by sonnet"): check the `"model"` field in pasted JSON.
+- Be frugal with usage. Stop work at 96% of the weekly limit.
 
-**Videos: the standing rules** (details in `explained2/SERIES_FORMAT.md` and [[P4-new-direction]])
-- Length: P3 parts about 3–5 min; **P4 at most 8:00; P5 at most 10:00**. **SUPERSEDED for the new series (29 Nov / 1 Dec 2026): Explained about 5 min;
-  Adventure about 5:00, at most 6:00 (finale at most 7:00), "Decided 1 Dec" above. The 8:00 cap held for the old P4 story videos.**
-  **[1 Dec 2026, later: Adventure episodes are now a whole topic, about 12-13 min, at most 15:00: "Re-planned 1 Dec" below.]**
-- Music: the original series music at the EP1–10 rhythm; **never Kampong Walk** for new episodes. Explored "BE THE THING" journeys: **no
-  music**, natural sound only.
-- **Keep the comic sound-words in the air (teacher, 2026-11-28: "I like the joke with the special words in the air. You can continue
-  that").** Big, bold comic words that pop up in the scene on a funny moment (SPROING!, CLANG!, WHOOSH!, FLOP!, SKRITCH!, CLAP!, KOO!,
-  BZZT!, SQUELCH!): keep them in every episode, timed to the sound effect, readable (thick dark outline), never over a face or a key word.
-- **The mock-epic moment (teacher, 2026-11-28, about P4 EP1's race set-up — cinema black bars, a solemn inset of the "KING OF THE VOID
-  DECK" crown on a stool, big serious caption "ONE CROWN.": "this scene where it sets an entirely serious tone, one something comical is
-  also well done. You may do once at most per episode when necessary").** A deadly serious, movie-trailer treatment of something small and
-  silly (letterbox bars, slow solemn caption words, a dramatic sting) is a good joke: use it **at most once per episode**, only where it
-  fits the story.
-- **Camera: CUT, don't pan (teacher, 2026-11-28: "I do not like the panning camera shots. They are terrible... either zoom in immediately to
-  show the characters speaking, or at most, 2 scene doing the panning camera shots... Stop doing that.").** Change shots with a clean, instant
-  CUT to a still framing of whoever is speaking (close-up or medium), or to the thing being talked about. No slow pans, drifts, push-ins or
-  camera "racks" between characters as the default; **at most 2 deliberate camera moves (pans) in a whole episode**, each with a clear purpose
-  (e.g. revealing a set). The 10-second rule is met with cuts, not moves.
-- **The SHRINK / POP! transition, by theme (teacher, 2026-11-30: "I love all three transitions. Mix and match depending on the theme.
-  For light, I will choose shrink ray. For water cycle, I will choose bubble pop. For life cycles, I will choose Sparkle warp. If there's
-  more depending on the theme, do it!").** The shared kit (Genie `explained2/transitions.js`, `TRANSITIONS.md`; one call per moment
-  with a style name; the shrink in is the episode's camera move 2, the POP! back is not a move): Light incl. shadows (P4 EP13-17) ->
-  `ray` Shrink Ray; water cycle (P5 EP9-14) -> `bubble` Bubble Pop; life cycles / reproduction (P5 EP1-8; P4 EP3-4 plants) -> `warp`
-  Sparkle Warp; matter (P4 EP8-12) -> `bubble`; and the new theme styles: heat (P4 EP18-22) -> `heat` Heat Wave; electrical systems
-  (P5 EP22-28) -> `zap` Spark Zap; plant and human systems (P5 EP15-21) -> `flow` Flow Rush (water tint for plants, blood tint for
-  circulatory). One style for both moments of an episode.
-- **Cut only between lines (teacher, 2026-11-29: "Do not change the scenes midway when the character is still speaking. Do the
-  transition only when the speech is complete by the character, and before the next character speaks.").** Never cut inside a voiced
+## 4. Higgsfield credits (2 Jan 2027)
+- Before any batch, run ONE test generation and check it. Only then run the rest.
+- If a generation fails or comes out wrong, stop and tell the teacher. Never retry the same prompt over and over.
+- Say the credit cost before spending more than 5 credits.
+- Other tools: free ones (Kokoro TTS, Praat, ffmpeg, Playwright, GitHub).
 
-## Countdown sound (teacher, 2026-12-01)
-"For the countdown, remember to lower background music to 10%, focusing on the timer and the sound before resuming after it counted to zero." In every Explained countdown ring (the pick's 6.5 s ring, the spot-the-mistake arms-crossed ring) the music ducks to 10% of its level (gain 0.1, about −20 dB, ~0.2 s fade down), the ticks and the bell / LOCKED IN! are clearly heard, and the music fades back up (~0.3 s) only after zero. Music stays present (never silent). From P5 EP6 on; EP1-EP5 were built before this rule.
+## 5. Science content (all series)
+- **Positive language only** ("Coming soon", not "locked").
+- **Definitions full and correct** (MOE syllabus 2023 wording; check the Primary Science Monograph). **Only syllabus terms.**
+- Check every fact against sources and list them.
+- P5 circuit symbol: the long-and-short-line symbol is a **"battery"**, never "cell"; the long line is the positive terminal.
+- A wrong statement is shown with a **✗ at the start**, never a strikeout.
+- Diagram labels: plain lines only, no arrowheads or numbered markers. Arrows that show flow point the right way.
+- Objects are realistic (real lab equipment, correct food in the stomach).
+- Heat lost to the surroundings: wiggly lines with arrowheads pointing outward all round (no flame emojis).
+- Mind-map wording matches TheOneApp's Mind Lab posters.
+- Textbooks are a topic map only: paraphrase, never copy text or pictures.
+- **Socratic method, every series:** every concept is worked out by the buddies in 2-3 way exchanges; Heart only asks,
+  points and names. Episodes may run 1-2 minutes longer for this.
+- **Micro-view rule (21 Dec):** start at human size in the real environment, zoom in step by step with a scale bar; the
+  micro-view runs about 50% longer; name a few creatures, show how each feeds, the good, the harm to humans, and its role in the
+  ecosystem or life cycle. Creature model sheet (facts with sources) and script first; the teacher OKs the script before the build.
+- Side characters may speak Singlish (warm, never mocking), e.g. Uncle Lim: "Slowly, slowly lah."
 
-## Who reads a "Say it with me" card (teacher, 2026-12-01)
-"also write into the rule, whichever pet buddies learn the fact, it will be the one reading the 'Say it with me' to demonstrate learning, modelling for the viewers."
-Each Mark Sentence card is read by the buddy who LEARNT that fact in the beat just before it (the one who had it wrong, asked about it, or discovered it), never by rotation alone and never by Heart; it models the learning for the viewers. Applies from P5 EP6 on, and to every script not yet built (P5 EP7-EP28 and all P6 scripts: re-assign readers at build time and note it in the build's STATE.md).
+## 6. Drawing and animation (all series)
+- **No stretched arms, ever.** Arms keep the character's normal length and shape, joined at the shoulder, bending only at
+  elbow and wrist. To reach something far away: move the character, bring the object close, change the camera, or use a tool.
+  Applies to every character, robots included.
+- **Face the way you move.** Every moving thing (characters, bikes, fish, arrows) faces its direction of travel. A line of walkers
+  is drawn side-on or from behind. Face the camera only when walking toward it or standing still.
+- No extra or missing limbs; hands joined to arms; nothing through a body or prop.
+- **Nothing frozen:** a wave swings 2-3 times then comes down; no raised arm held still over 1.5 s; no pose frozen over 1 s;
+  everyone on screen keeps small life (breathing, blinks, ear or tail flick).
+- **No covered faces, no overlaps:** no bubble, card, sound-word or sprite on a face; no text over text. GLITCH's screen
+  eyes are never covered. GLITCH stays at least 60 px clear of a buddy.
+- No flicker: buddies arrive once and stay.
+- No coloured circles or discs behind buddies, except the reader's disc on the Mark Sentence card.
+- **Buddies wear no items** (no scarf, medal, goggles, hat, helmet, badge, costume). Use the teacher's plain paintings
+  (Genie `explained2/p4ep02/spr/`); never the run poses that wear items; never paste an item from one painting onto another.
+- Use the teacher's newest paintings wherever a pose exists; anything drawn in code is a stand-in and is said so.
+- Running: two alternating painted poses with swapped arms; never run with folded arms.
+- Words on props never read mirrored. Big words get a thick dark outline.
+- Comparisons are shown: zoom in, trace the feature in red, a short description.
 
-## Spot the mistake: three notes (teacher, 2026-12-01)
-"revert 'My notes' to 3 options so this reduces 50% guessing."
-The MY NOTES easel always shows THREE numbered statements, two correct and one wrong (one real misconception, different from the cold open's), so viewers cannot guess 50/50. Vary which line is wrong (not always the last). The two correct lines use syllabus wording from the episode. From P5 EP6 on; P5 EP7-EP28 and the P6 scripts get a third line written at build time (noted in STATE.md).
+## 7. Shots and camera (all series)
+- **No still frame or same shot over 10 seconds** (checked with `explained2/qa/hold_check.py`). Two similar inserts in a row
+  on similar grounds count as one hold: give the next one a clearly different ground.
+- **Cut, don't pan.** Change shots with a clean cut to whoever is speaking or the thing talked about.
+- **Code-built shots never move the camera** (2 Jan 2027): no drift, no slow zoom, no push-in. The only camera motion is what
+  a Higgsfield clip does on its own.
+- **Stage shots, don't crop them:** close-ups are drawn at close-up scale with the whole head, ears and bubble in frame;
+  shots in a row differ clearly.
+- **Cut only between lines**, never while a character is speaking.
+- Transitions by theme (Genie `explained2/transitions.js`): light -> Shrink Ray; water cycle and matter -> Bubble Pop;
+  life cycles and reproduction -> Sparkle Warp; heat -> Heat Wave; electrical -> Spark Zap; plant and human systems -> Flow Rush.
+- Comic sound-words in the air (SPROING!, CLANG!, WHOOSH!) on funny moments, timed to the sound, never over a face or key word.
+- One mock-epic moment (letterbox bars, solemn caption) at most per episode, only where it fits.
 
-- **Like and subscribe at the end of EVERY video (the teacher, 5 Dec 2026: "for ALL videos, add in the "click like and subscribe" word at the end of the video").** Heart says it to grown-ups (Made for Kids), e.g. "Grown-ups, if you liked this, click like and subscribe for more science from your world!", with the LIKE / bell / SUBSCRIBE beat (Genie `production/workspace/explained2/subscribe_end.js`), episodes and Shorts, every series.
+## 8. Pre-render stills gate (23 Dec)
+No full render of any episode until a stills sheet has passed:
+1. One still per shot (mid-shot, plus the widest arm or walk pose), 12 per labelled sheet with time and scene name.
+2. Automatic checks: `facing_scan`, `shot_rules`, `face_cover_scan`.
+3. The main chat checks every still: arm length and shape, hands joined, limbs, nothing through bodies, facing direction,
+   bubbles clear of faces and headings, correct science.
+4. Fix, re-still only the changed shots, pass. Then render.
+5. Every fault the teacher reports becomes a check on this list.
 
-## YouTube release pace (teacher, 2026-12-06)
-- "1 upload per day ... 1 episode per day ... schedule daily at 8am": at most ONE episode goes public per day, at 8 am SGT (00:00 UTC), so the channel does not look like a mass-produced AI channel.
-- "if they are already made, go ahead and upload. 1 video and 1 shorts daily": Shorts already made go out one a day, also at 8 am.
-- "but do not make any new ones for now": no new episodes or Shorts are built until the teacher says so.
-- Like and subscribe (teacher, 2026-12-08): "Yes if it requires re-rendering the entire video": the like-and-subscribe ending goes on NEW videos only. Videos already uploaded or scheduled are not re-rendered or replaced for it.
+## 9. Sound and render
+- **Every video renders at 1920x1080, 60 fps.** Never copy a 30 fps template; confirm `60/1` with ffprobe before upload.
+- QA on every build: ghost, facing, flicker, overlap, face_cover_scan, full decode, -16 LUFS, true peak at most -1.5 dBTP.
+- Music: the original series music; never Kampong Walk for new episodes. Explored "BE THE THING" journeys: no music, natural sound only.
+- Countdown: music ducks to 10% (about -20 dB, 0.2 s fade) during every countdown ring so the ticks and bell are heard,
+  and fades back (0.3 s) only after zero. Never silent.
+- Explored micro-world visuals and sound must "wow" (depth, light, slow motion, layered sound).
+- Fixes to a live video: re-render only the changed spans and splice; check the rest is identical.
+- One render at a time (`flock /tmp/explained_render.lock`); keep at least 3 GB of disk free; never delete finished mp4s unless the teacher gives permission.
 
-## Decisions (teacher, 2026-12-10)
-- The old compost-bin upload isq1RcHdBcU stays PUBLIC, next to the fixed 5qYFvo33xVc. Leave both as they are.
-- The P4 60 fps re-renders are dropped. Uploaded videos are not replaced for frame rate; every NEW episode is 60 fps.
-- Release pace raised (teacher, 2026-12-10): "2 episodes a day would be good". Two slots a day: 8 am SGT (00:00 UTC) and 6 pm SGT (10:00 UTC, after school). New episodes take the next free slot once rendered and checked; the episodes already scheduled at 8 am keep their dates.
-- Explored release pace (teacher, 2026-12-11): one Explored video a day (an episode or a Short), from 11 Dec. Episodes keep their order (each answers the last one's Think-about-it).
-- Explored Shorts (teacher, 2026-12-11): both Shorts go out the SAME DAY as their episode (episode 8 am SGT, Shorts 12 pm and 4 pm), and one episode a day.
-- Helpers: use at most ONE subagent at a time (teacher, 12 Dec: "use 1 agent at a time. you are burning through the credits"). Do checks and uploads in the main session.
+## 10. TheOneApp, Explained (episode format)
+- Length about 5 minutes, plus 1-2 minutes when the Socratic exchanges need it.
+- **Cold open:** a buddy is already doing something based on a common misconception; the others come in; Heart: "Hello, I'm
+  Heart! ... Let's investigate!"; then the pick (that buddy picks the wrong idea). The payoff near the end: the same buddy does
+  it the right way ("So THAT's how!").
+- The quiz question stays on screen during the 4-second "Think!" countdown.
+- **Spot the mistake:** the MY NOTES easel shows THREE numbered statements, two correct and one wrong (a real misconception,
+  different from the cold open's); vary which line is wrong.
+- **"Say it with me" = the Mark Sentence card** (never a white sheet): one sentence per card, "n of N", the yellow ✔ MARK
+  SENTENCE tab, highlighted key words, footer, "Write it this way in your exam.", the reading buddy in a coloured disc. Each card
+  comes right after the beat that shows its idea; never two cards back to back; no end block. The card is read by the buddy who
+  **learnt** that fact, never Heart.
+- **Key words, top right:** each spelling word pops large with a chime when first said, then flies to a sun-yellow pill on
+  the shelf; spelled exactly as in the app's spelling comb.
+- GLITCH is at most one quick gag in Explained. "Now you know!" belongs to Explained only.
+- **Like and subscribe on every NEW video** (episodes and Shorts, every series): Heart says it to grown-ups, with the LIKE /
+  bell / SUBSCRIBE beat (`explained2/subscribe_end.js`). Kids are never asked directly. Videos already uploaded are not re-rendered for it.
+- **Live P5 Explained videos are not remade** (2 Jan 2027: "Retitle the live P5 episodes, do not remake the videos"). They are
+  improved only by title, thumbnail and description. The P5 Playground prompts in Genie are not used unless the teacher asks.
 
-- Explored (teacher, 17 Dec 2026): micro-journeys about 3 min; every concept self-realised by the buddies in 2-3 way Socratic exchanges, Heart only asks and names; episodes may run 1-2 min longer. Micro-world visuals and sound effects must "wow" (depth, light, slow motion, layered sound). Pilot: Genie sau/ep21m/SCRIPT_v2_socratic.md.
-- Helper models (teacher, 17 Dec 2026): "I prefer quality over quantity. When work requires writing, coding, use fable." Writing and coding helpers run on Fable; quick lookups may use Haiku. Still one helper at a time.
-- Socratic method for ALL videos (teacher, 17 Dec 2026: "rewrite P6 EP5 and EP6 too. and all future videos"): every new script in every series has the buddies work out each concept in 2-3 way exchanges; Heart only asks, points and names.
+## 11. TheOneApp, Explored and Adventure
+- **Explored:** science from the news; micro-journeys about 3 minutes (may run 1-2 minutes longer); the micro-view rule applies.
+  Each episode asks its own question, following on from the last one's Think-about-it.
+- **Adventure:** all its rules are in [[Adventure-Rules]] and [[Adventure-Drawing-Library]]. In short: one whole topic per
+  episode, about 10-15 minutes; seasons follow school levels (S1 P3 and S2 P4 villain GLITCH, S3 P5 Dr Shortcut, S4 P6 Dr Hoax);
+  every wrong idea is answered by a buddy's counter-example within about 5 s; no "Now you know!" (it ends with MISSION COMPLETE!,
+  "Science wins again!" and "Adventure complete!"); plain buddies, no costumes.
+- Characters: Heart (host, she), Pip (grey chinchilla, he, careful), Momo (orange kitten, she, curious), Basil (teal bearded
+  dragon, he, bold), GLITCH (robot), Dr Shortcut (face hidden, white lab-coat hem, two arms, voice Higgsfield "John").
 
-## Helper models (teacher, 17 Dec 2026, updated same day: "yes, switch from the next episode, starting now")
-- At most 3 helpers at once. The main session picks each helper's model itself; the teacher does not need to switch models.
-- **Build** (writing scripts, coding, voicing, rendering videos, building app games): **Fable** helpers. They build, self-check, commit code only, and report back. They never upload, schedule, merge or deploy.
-- **Quality check** of each finished video or game against the full quality checklist: a separate **Opus** helper at **max** effort (fresh eyes, a different model from the builder). Faults go back to the builder to fix before release.
-- **Execute** (YouTube upload and scheduling, read-back checks, deleting old copies, opening the draft PR): the **main session** itself, using the scripted tools. Never deploys theoneapp.sg; never merges without the teacher.
-- **Small lookups** (view counts, schedule checks, title checks): Haiku helper or the main session, low effort.
-- **Model line (teacher, 17 Dec):** "always include the model used for each task at the start of the conversation". Every reply to the teacher opens with a short "Models now:" line naming the main session's model and each running helper's task and model (and effort where set).
-- Builds already running on 17 Dec (P4 game, Explored EP22 Geminids, EP25 Christmas) finish on Opus at max; the new setup starts with the next episode.
+## 12. YouTube
+- **Titles:** the hook question first, in plain kid words; the series and episode number at the end ("| P5 EP7"); at most
+  100 characters; no "<" or ">"; never start several titles with the same two words.
+- **Thumbnails:** one object, one face, at most 3 words, readable on a phone; never give away the answer.
+- **Descriptions:** open with 2-3 lines of this episode's facts, the twist, a source line and what is new. No hashtag dumps.
+- **Made for Kids:** Explained, Explored and Adventure EP1-EP5 are Made for Kids. Adventure EP6 onward upload with
+  `selfDeclaredMadeForKids: false`. Set it on every upload and read it back.
+- **Release times (Singapore time):** Explained 8 am, one a day. Explored episode 8 am, its Shorts 6 pm the same day.
+  Adventure Wednesday and Saturday 8 am. Held old P5/P6 uploads get no release date.
+- **Old videos:** never re-upload a live video except for a science error (fix forward). A replaced video gets a
+  "▶ NEW VERSION" first line pointing to the new one and leaves the playlists; it is never deleted. The compost videos
+  isq1RcHdBcU and 5qYFvo33xVc both stay public.
+- **Channel strategy (23 Dec):** topics close to the syllabus and a child's own life; each episode its own question and its
+  own ending; one real (anonymised) pupil misconception or PSLE trap per episode; 2-3 community posts per episode; Shorts are
+  standalone hooks, and no build time goes to Shorts until they show views.
+- **Judging a video:** ignore the first 48 hours; compare at day 7 against the same series. At most one thumbnail test, then move on.
+- The YouTube quota resets at 4 pm Singapore time.
 
-## Daily release times (teacher, 17 Dec 2026: "yes every day")
-- Explained: 8 am SGT (00:00Z), one a day.
-- Explored episode: 6 pm SGT (10:00Z); its two Shorts the same evening, 8 pm (12:00Z) and 10 pm (14:00Z).
-- Replaces the old slots (Explored 00:00Z with Shorts 04:00Z/08:00Z; Explained 00:00Z and 10:00Z).
-- Release times changed (teacher, 19 Dec: "shift the 6pm release to 8am. shorts put them at 6pm"): Explored episode 8 am SGT (00:00Z), both its Shorts 6 pm (10:00Z) the same day. Explained stays 8 am.
-- Explained 8 am gaps (teacher, 19 Dec: "Wait for rewrites"): do not date the 13 held old P5/P6 Explained uploads; leave the slots empty until the Socratic rewrites are ready.
+## 13. Apps (TheOneApp)
+- Used on phones by P3-P6 pupils: tap targets at least 44 px, no sideways scroll, works at 360x640.
+- Respect Sounds off and Focus mode everywhere. The study buddy never talks over Heart's tour or covers what Heart points at.
+- Work on a branch, open a PR, check tests and the preview. Never push to main directly.
+- **Merging app PRs: ask the teacher first**, every time (teacher, 2 Jan 2027).
+- **Do not change other features and code that are working well without permission** (teacher, 2 Jan 2027: "DO NOT CHANGE
+  OTHER FEATURES AND CODES THAT ARE WORKING WELL without permission"). This covers the app, the video kits and every tool. A change
+  touches only what it is for. If something that works would need changing, stop and ask first.
+- A new Explained episode replaces the old one in the app **in place** (edit the old entry in `videos.js`, same number,
+  add `was:`; the spelling list keeps its number). Never add an `'NB'` entry beside the old one. P3's own two-part episodes stay as they are.
+
+## 14. Files, privacy and git
+- **No self-sabotaging actions** (teacher, 2 Jan 2027): never change working code or features without permission, in any
+  repository, kit or tool. Same rule as in section 13; if a change would touch something that works, stop and ask first.
+- Never ask for or commit passwords, API keys or secrets. The YouTube client secret lives only in the environment's secret store.
+- `Reports/` holds pupil notes: the repositories stay private.
+- Never commit mp4, wav or m4a files, or anything over 50 MB. Commit and push work as you go.
+- Chat files: at most 30 MB (shrink with HEVC).
+- Record decisions in the vault the same day (journal, and here only if the teacher made it a rule).
+
+## 15. Paintings from Gemini
+- Give prompts with a reference picture; describe poses by body parts, never "left/right". Ask for sets in one wide picture
+  so they match. If Gemini repeats a picture, start a new chat.
+- Check each painting against the brief and say what works and what doesn't.
 
 --- Socratic rule (teacher, 17 Dec, verbatim) ---
 "ALL scientific concepts are to be self-realised instead of told directly by hearts. It must have 2-3 ways of conversations between the buddies or heart herself. Include the socratic way of learning by the buddies instead. If episodes requires to be 1-2 minutes longer, it is ok."

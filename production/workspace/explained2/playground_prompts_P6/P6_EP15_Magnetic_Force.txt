@@ -1,4 +1,4 @@
-You are writing the script of ONE NEW episode of "TheOneApp, Explained", a YouTube science series for Singapore Primary 6 pupils (age 11-12): P6 EP15, full title "Magnetic Force: Attract, Repel, Types of Forces | Can a Magnet Pull Through Paper? | P6 EP15". It has not been built yet. You get two things at the end of this message:
+You are writing the script of ONE NEW episode of "TheOneApp, Explained", a YouTube science series for Singapore Primary 6 pupils (age 11-12): Can a Magnet Pull Through Paper? P6 EP15, full title "Magnetic Force: Attract, Repel, Types of Forces | P6 EP15". It has not been built yet. You get two things at the end of this message:
 (A) "=== THE PLAN: p6_ep15_explained_script.md ===": the teacher-approved plan (beats, timings, key words, cards, spot-the-mistake, payoff, close). It was written the OLD way, with Heart explaining. Keep its content, order, key words, cards, spot-the-mistake, payoff and close, but turn every explanation into a Socratic exchange.
 (B) "=== FORMAT TEMPLATE: P6 EP6 script.py ===": a built P6 episode, already written the Socratic way. Your output must be a script.py in EXACTLY this Python format.
 
@@ -429,7 +429,7 @@ cards (same words, same readers), Momo's three statements, the payoff, KEYWORDS,
 No new scenes, and every v1 cue name (kw and mark) is still used once, in the v1 order, so the art keeps its timing. About 150 spoken lines
 (unisons counted). The table of concepts is in SCRIPT_v2_socratic.md.
 
-v1: P6 EP6 "Kinetic Energy: Speed, Mass | Same Speed, More Passengers: Which Has More Energy? | P6 EP6", the NEW TheOneApp,
+v1: Same Speed, More Passengers: Which Has More Energy? P6 EP6 "Kinetic Energy: Speed, Mass | P6 EP6", the NEW TheOneApp,
 Explained episode for P6 EP6 (10 Dec 2026). Built line for line from the build-ready script (vault
 Plans/videos/P6-new/p6_ep06_explained_script.md, 30 Nov 2026, v6 format) on the template ../p6ep03ex/ (copied; never edited). There is NO old
 P6 film on this topic (the P6-new README: EP6 is a new entry, no. 6 in TheOneApp): nothing old is touched, no `was`.
@@ -687,7 +687,7 @@ if __name__ == "__main__":
 # P6 EP15 "Can a Magnet Pull Through Paper?": the build-ready script (TheOneApp, Explained)
 **30 Nov 2026. Written for the build (the teacher, 30 Nov: "i need a full replacement of all the primary 5 and 6 videos"), so there is no separate outline round: the one-page outline is the first section below. Scripts only: nothing here is voiced, built or uploaded.** P6 EP15 (Ch 3 Interaction of Forces, TB p. 53: the types of forces and magnetic force). Written in the current (v6) Explained format, the layout of the P5 scripts line for line ([[p5_ep22_explained_script]]: the cold open, pick, ZOOM IN!, ride, side by side, spot the mistake, answer, the spread-out P3 Mark Sentence cards, the payoff and the close). Times are the series model calibrated on P4 3B (Heart 2.9 words a second, 2.6 in ZOOM IN! and the ride; buddies 2.7; all three 2.2; +0.35 s a sentence; 0.5 s between lines, 1.0 s between scenes); "Shot" is the staged shot each line is filmed in (62 shots; cuts only between lines; **2 camera moves**, marked MOVE). **Length about 4:35** (557 spoken words: Heart 324, Basil 108, Pip 65, Momo 45, All three 15). The times carry no key-word pop holds: the build adds about 2 s per first-said key word.
 **The format (v6; the teacher's points, all 30 Nov):** the **cold open** with a buddy's mistake ("do you think the current video format, instead of going straight into what to talk about, we have one or two of the pet buddy(ies) doing something. Then the other one/ two coming in to find out what happen. Let the current pet buddy do something that might be wrong, and that's where the investigation take place to find out about the science behind it."); the **title** ends with the level and episode, "| P6 EP15" ("so far there's no mention of the episodes in the YouTube titles. Can you rename them so audiences know what they are looking and what they have missed", then "'P4 Science EP16' change to 'P4 EP16'"); the **Say it with me cards** spread out ("Do you think is better to spread out 'Say it with me' instead of squeezing all examples together? This makes learning difficult." Then: "Yes") and **never back to back** ("the 'say it with me' is once again all 3 back to back. Anyway to split them?"): each card alone, straight after the line or beat that shows its idea, each with Basil's own "Say it with me!"; the **like-and-subscribe end beat** for grown-ups ("yes, add the subscribe line", then "do some amazing animation for the like and subscribe line too"); the **buddies wear no items** ("you can return back to the pet buddies not wearing any items").
-**Title (lesson first, the episode at the end):** `Magnetic Force: Attract, Repel, Types of Forces | Can a Magnet Pull Through Paper? | P6 EP15`. **Key words:** MAGNETIC FORCE · MAGNETIC MATERIALS · ATTRACT · REPEL · FRICTIONAL FORCE. **Score:** YOU +1 and Pip +1 for card 2 (still attracted); Basil picked 1 (the paper blocks it), Momo picked 3 (repelled). **Cold open:** Basil picks card 1 (the paper blocks it), the wrong idea from the cold open ("paper blocks magnetic force"). **Spot the mistake:** YOU +1 for crossed arms at Pip's notes ("magnetic force acts on all metals." → "Magnetic force acts on magnetic materials, such as iron and steel."); the buddies score nothing on a buddy's mistake (the P3 rule). Best score YOU 2 : Buddies 1.
+**Title (lesson first, the episode at the end):** `Can a Magnet Pull Through Paper? Magnetic Force: Attract, Repel, Types of Forces | P6 EP15`. **Key words:** MAGNETIC FORCE · MAGNETIC MATERIALS · ATTRACT · REPEL · FRICTIONAL FORCE. **Score:** YOU +1 and Pip +1 for card 2 (still attracted); Basil picked 1 (the paper blocks it), Momo picked 3 (repelled). **Cold open:** Basil picks card 1 (the paper blocks it), the wrong idea from the cold open ("paper blocks magnetic force"). **Spot the mistake:** YOU +1 for crossed arms at Pip's notes ("magnetic force acts on all metals." → "Magnetic force acts on magnetic materials, such as iron and steel."); the buddies score nothing on a buddy's mistake (the P3 rule). Best score YOU 2 : Buddies 1.
 **Old P6 video on this topic:** none (the twelve old P6 films cover other topics; the old no. 7, now EP17, opened with a magnet pulling across a gap; its key for bench 3.3 is used here too). In TheOneApp this is a new entry, no. 15 in order (see the old→new table in the P6-new README).
 **Cast:** Heart (host), Pip, Momo, Basil. **No GLITCH.** No guest, no costumes. The whiteboard, the magnets, the steel clip on a thread, the drink can and the force pictures are code art (no new paintings). Topic: Interactions, Ch 3 Interaction of Forces (TB p. 53; SYL p. 62): there are different types of forces: magnetic force, frictional force, gravitational force and elastic spring force; magnetic force is exerted by magnets on magnetic materials and other magnets, it can attract or repel, and it acts without contact, through non-magnetic materials such as paper. Bench 3.3 Forces Around Us (The Pull With No Touch).
 **Thumbnail (THUMBNAIL_V2):** Basil big at the left, the teacher's plain painting (no items), a surprised face; a saturated cyan burst; the words **THROUGH PAPER?** (they never give the answer). Buddy and colour differ from EP14 (Momo, purple).
@@ -893,7 +893,7 @@ if __name__ == "__main__":
 4. **The transition** `ray` is a proposal: Genie `TRANSITIONS.md` has no P6 theme yet (README: Ch 1 `flow`, Ch 2 `zap`, Ch 3 `ray`, Ch 4-5 `warp`).
 
 ## YouTube (a NEW video; the P6 playlists after the previous Explained episode)
-**Title (the episode at the end, 92 characters, limit 100):** Magnetic Force: Attract, Repel, Types of Forces | Can a Magnet Pull Through Paper? | P6 EP15
+**Title (the episode at the end, 92 characters, limit 100):** Can a Magnet Pull Through Paper? Magnetic Force: Attract, Repel, Types of Forces | P6 EP15
 
 **Description:**
 ```
@@ -971,3 +971,188 @@ Channel lessons (from the teacher's YouTube strategy review):
 - Every shot must look clearly different from the one before it: a new place, a new object, or a much closer or wider view. Never two almost-identical pictures in a row (for example the same diagram with only a new question added).
 - Prefer a cut to a walk. If a character must walk, NEW_SCENES.md says for each walk which way they face (side-on or from behind). Nobody walks while carrying or reaching for something.
 - Hands stay away from plugs, sockets, flames and anything hot or sharp. A plug is already in its socket when the scene starts.
+
+
+=== CURRENT HOUSE RULES (2 Jan 2027; these override anything above that disagrees) ===
+Titles: the hook question first, then the topic, then the episode number at the end, e.g. "Can a Force Act Without Touching? Forces: Push, Pull, Contact | P6 EP13" (at most 100 characters, no < or >). Any title above in the old order (topic first) must be written in this order instead.
+
+# House rules (the teacher's standing instructions)
+
+**How this file works (cleaned up 2 Jan 2027).** There is ONE version of each rule here. When the teacher changes a rule,
+the old line is **replaced in this file** and the old wording is moved to [[House-Rules-history]]. Never add a second,
+different line next to an old one. New rules are added only when the teacher asks for one. Adventure details are in
+[[Adventure-Rules]]; if that note disagrees with this one, this one wins.
+
+## 1. Every reply
+- Open with a short **"Models now:"** line: the main chat's model and each running helper's task and model.
+- Short, clear, positive, phone-friendly. Lead with the answer; say what changed, what is live and what waits on the teacher.
+- If something went wrong, say so plainly and say what was done.
+- When asking for a decision, give a clear reply phrase and a recommendation. A bare "ok" answers only the main question.
+- No review-board links in replies.
+
+## 2. Approvals (never skip)
+- Upload to YouTube only after the teacher's OK for that video.
+- Before every upload, fill in [[Explained-Checklist]] (every item PASS with evidence) in the episode STATE.md.
+- Never change a video's visibility (public, unlisted, private) or Made for Kids without the teacher's OK in chat.
+- Never delete a video that has views. Delete an old private copy only on the teacher's OK, and only if it has 0 views and no release date.
+- Scripts are OK'd before any build. New characters and their look are OK'd before rendering.
+- Never deploy the website theoneapp.sg.
+- No rules are added to this file unless the teacher asks.
+
+## 3. Helpers, models and usage
+- At most **one** helper (subagent) at a time. Checks, uploads and scheduling are done in the main chat.
+- **Fable builds and draws** (teacher, 2 Jan 2027: "Fable builds to prioritise quality, unless otherwise. Check with owner").
+  Scripts, code, voicing, rendering and all drawing go to Fable. Using any other model for a build (even Opus) needs the
+  teacher's OK first. Never Sonnet or Haiku for building or drawing.
+- Playground scripts must be written by Opus ("ensure is not written by sonnet"): check the `"model"` field in pasted JSON.
+- Be frugal with usage. Stop work at 96% of the weekly limit.
+
+## 4. Higgsfield credits (2 Jan 2027)
+- Before any batch, run ONE test generation and check it. Only then run the rest.
+- If a generation fails or comes out wrong, stop and tell the teacher. Never retry the same prompt over and over.
+- Say the credit cost before spending more than 5 credits.
+- Other tools: free ones (Kokoro TTS, Praat, ffmpeg, Playwright, GitHub).
+
+## 5. Science content (all series)
+- **Positive language only** ("Coming soon", not "locked").
+- **Definitions full and correct** (MOE syllabus 2023 wording; check the Primary Science Monograph). **Only syllabus terms.**
+- Check every fact against sources and list them.
+- P5 circuit symbol: the long-and-short-line symbol is a **"battery"**, never "cell"; the long line is the positive terminal.
+- A wrong statement is shown with a **✗ at the start**, never a strikeout.
+- Diagram labels: plain lines only, no arrowheads or numbered markers. Arrows that show flow point the right way.
+- Objects are realistic (real lab equipment, correct food in the stomach).
+- Heat lost to the surroundings: wiggly lines with arrowheads pointing outward all round (no flame emojis).
+- Mind-map wording matches TheOneApp's Mind Lab posters.
+- Textbooks are a topic map only: paraphrase, never copy text or pictures.
+- **Socratic method, every series:** every concept is worked out by the buddies in 2-3 way exchanges; Heart only asks,
+  points and names. Episodes may run 1-2 minutes longer for this.
+- **Micro-view rule (21 Dec):** start at human size in the real environment, zoom in step by step with a scale bar; the
+  micro-view runs about 50% longer; name a few creatures, show how each feeds, the good, the harm to humans, and its role in the
+  ecosystem or life cycle. Creature model sheet (facts with sources) and script first; the teacher OKs the script before the build.
+- Side characters may speak Singlish (warm, never mocking), e.g. Uncle Lim: "Slowly, slowly lah."
+
+## 6. Drawing and animation (all series)
+- **No stretched arms, ever.** Arms keep the character's normal length and shape, joined at the shoulder, bending only at
+  elbow and wrist. To reach something far away: move the character, bring the object close, change the camera, or use a tool.
+  Applies to every character, robots included.
+- **Face the way you move.** Every moving thing (characters, bikes, fish, arrows) faces its direction of travel. A line of walkers
+  is drawn side-on or from behind. Face the camera only when walking toward it or standing still.
+- No extra or missing limbs; hands joined to arms; nothing through a body or prop.
+- **Nothing frozen:** a wave swings 2-3 times then comes down; no raised arm held still over 1.5 s; no pose frozen over 1 s;
+  everyone on screen keeps small life (breathing, blinks, ear or tail flick).
+- **No covered faces, no overlaps:** no bubble, card, sound-word or sprite on a face; no text over text. GLITCH's screen
+  eyes are never covered. GLITCH stays at least 60 px clear of a buddy.
+- No flicker: buddies arrive once and stay.
+- No coloured circles or discs behind buddies, except the reader's disc on the Mark Sentence card.
+- **Buddies wear no items** (no scarf, medal, goggles, hat, helmet, badge, costume). Use the teacher's plain paintings
+  (Genie `explained2/p4ep02/spr/`); never the run poses that wear items; never paste an item from one painting onto another.
+- Use the teacher's newest paintings wherever a pose exists; anything drawn in code is a stand-in and is said so.
+- Running: two alternating painted poses with swapped arms; never run with folded arms.
+- Words on props never read mirrored. Big words get a thick dark outline.
+- Comparisons are shown: zoom in, trace the feature in red, a short description.
+
+## 7. Shots and camera (all series)
+- **No still frame or same shot over 10 seconds** (checked with `explained2/qa/hold_check.py`). Two similar inserts in a row
+  on similar grounds count as one hold: give the next one a clearly different ground.
+- **Cut, don't pan.** Change shots with a clean cut to whoever is speaking or the thing talked about.
+- **Code-built shots never move the camera** (2 Jan 2027): no drift, no slow zoom, no push-in. The only camera motion is what
+  a Higgsfield clip does on its own.
+- **Stage shots, don't crop them:** close-ups are drawn at close-up scale with the whole head, ears and bubble in frame;
+  shots in a row differ clearly.
+- **Cut only between lines**, never while a character is speaking.
+- Transitions by theme (Genie `explained2/transitions.js`): light -> Shrink Ray; water cycle and matter -> Bubble Pop;
+  life cycles and reproduction -> Sparkle Warp; heat -> Heat Wave; electrical -> Spark Zap; plant and human systems -> Flow Rush.
+- Comic sound-words in the air (SPROING!, CLANG!, WHOOSH!) on funny moments, timed to the sound, never over a face or key word.
+- One mock-epic moment (letterbox bars, solemn caption) at most per episode, only where it fits.
+
+## 8. Pre-render stills gate (23 Dec)
+No full render of any episode until a stills sheet has passed:
+1. One still per shot (mid-shot, plus the widest arm or walk pose), 12 per labelled sheet with time and scene name.
+2. Automatic checks: `facing_scan`, `shot_rules`, `face_cover_scan`.
+3. The main chat checks every still: arm length and shape, hands joined, limbs, nothing through bodies, facing direction,
+   bubbles clear of faces and headings, correct science.
+4. Fix, re-still only the changed shots, pass. Then render.
+5. Every fault the teacher reports becomes a check on this list.
+
+## 9. Sound and render
+- **Every video renders at 1920x1080, 60 fps.** Never copy a 30 fps template; confirm `60/1` with ffprobe before upload.
+- QA on every build: ghost, facing, flicker, overlap, face_cover_scan, full decode, -16 LUFS, true peak at most -1.5 dBTP.
+- Music: the original series music; never Kampong Walk for new episodes. Explored "BE THE THING" journeys: no music, natural sound only.
+- Countdown: music ducks to 10% (about -20 dB, 0.2 s fade) during every countdown ring so the ticks and bell are heard,
+  and fades back (0.3 s) only after zero. Never silent.
+- Explored micro-world visuals and sound must "wow" (depth, light, slow motion, layered sound).
+- Fixes to a live video: re-render only the changed spans and splice; check the rest is identical.
+- One render at a time (`flock /tmp/explained_render.lock`); keep at least 3 GB of disk free; never delete finished mp4s unless the teacher gives permission.
+
+## 10. TheOneApp, Explained (episode format)
+- Length about 5 minutes, plus 1-2 minutes when the Socratic exchanges need it.
+- **Cold open:** a buddy is already doing something based on a common misconception; the others come in; Heart: "Hello, I'm
+  Heart! ... Let's investigate!"; then the pick (that buddy picks the wrong idea). The payoff near the end: the same buddy does
+  it the right way ("So THAT's how!").
+- The quiz question stays on screen during the 4-second "Think!" countdown.
+- **Spot the mistake:** the MY NOTES easel shows THREE numbered statements, two correct and one wrong (a real misconception,
+  different from the cold open's); vary which line is wrong.
+- **"Say it with me" = the Mark Sentence card** (never a white sheet): one sentence per card, "n of N", the yellow ✔ MARK
+  SENTENCE tab, highlighted key words, footer, "Write it this way in your exam.", the reading buddy in a coloured disc. Each card
+  comes right after the beat that shows its idea; never two cards back to back; no end block. The card is read by the buddy who
+  **learnt** that fact, never Heart.
+- **Key words, top right:** each spelling word pops large with a chime when first said, then flies to a sun-yellow pill on
+  the shelf; spelled exactly as in the app's spelling comb.
+- GLITCH is at most one quick gag in Explained. "Now you know!" belongs to Explained only.
+- **Like and subscribe on every NEW video** (episodes and Shorts, every series): Heart says it to grown-ups, with the LIKE /
+  bell / SUBSCRIBE beat (`explained2/subscribe_end.js`). Kids are never asked directly. Videos already uploaded are not re-rendered for it.
+- **Live P5 Explained videos are not remade** (2 Jan 2027: "Retitle the live P5 episodes, do not remake the videos"). They are
+  improved only by title, thumbnail and description. The P5 Playground prompts in Genie are not used unless the teacher asks.
+
+## 11. TheOneApp, Explored and Adventure
+- **Explored:** science from the news; micro-journeys about 3 minutes (may run 1-2 minutes longer); the micro-view rule applies.
+  Each episode asks its own question, following on from the last one's Think-about-it.
+- **Adventure:** all its rules are in [[Adventure-Rules]] and [[Adventure-Drawing-Library]]. In short: one whole topic per
+  episode, about 10-15 minutes; seasons follow school levels (S1 P3 and S2 P4 villain GLITCH, S3 P5 Dr Shortcut, S4 P6 Dr Hoax);
+  every wrong idea is answered by a buddy's counter-example within about 5 s; no "Now you know!" (it ends with MISSION COMPLETE!,
+  "Science wins again!" and "Adventure complete!"); plain buddies, no costumes.
+- Characters: Heart (host, she), Pip (grey chinchilla, he, careful), Momo (orange kitten, she, curious), Basil (teal bearded
+  dragon, he, bold), GLITCH (robot), Dr Shortcut (face hidden, white lab-coat hem, two arms, voice Higgsfield "John").
+
+## 12. YouTube
+- **Titles:** the hook question first, in plain kid words; the series and episode number at the end ("| P5 EP7"); at most
+  100 characters; no "<" or ">"; never start several titles with the same two words.
+- **Thumbnails:** one object, one face, at most 3 words, readable on a phone; never give away the answer.
+- **Descriptions:** open with 2-3 lines of this episode's facts, the twist, a source line and what is new. No hashtag dumps.
+- **Made for Kids:** Explained, Explored and Adventure EP1-EP5 are Made for Kids. Adventure EP6 onward upload with
+  `selfDeclaredMadeForKids: false`. Set it on every upload and read it back.
+- **Release times (Singapore time):** Explained 8 am, one a day. Explored episode 8 am, its Shorts 6 pm the same day.
+  Adventure Wednesday and Saturday 8 am. Held old P5/P6 uploads get no release date.
+- **Old videos:** never re-upload a live video except for a science error (fix forward). A replaced video gets a
+  "▶ NEW VERSION" first line pointing to the new one and leaves the playlists; it is never deleted. The compost videos
+  isq1RcHdBcU and 5qYFvo33xVc both stay public.
+- **Channel strategy (23 Dec):** topics close to the syllabus and a child's own life; each episode its own question and its
+  own ending; one real (anonymised) pupil misconception or PSLE trap per episode; 2-3 community posts per episode; Shorts are
+  standalone hooks, and no build time goes to Shorts until they show views.
+- **Judging a video:** ignore the first 48 hours; compare at day 7 against the same series. At most one thumbnail test, then move on.
+- The YouTube quota resets at 4 pm Singapore time.
+
+## 13. Apps (TheOneApp)
+- Used on phones by P3-P6 pupils: tap targets at least 44 px, no sideways scroll, works at 360x640.
+- Respect Sounds off and Focus mode everywhere. The study buddy never talks over Heart's tour or covers what Heart points at.
+- Work on a branch, open a PR, check tests and the preview. Never push to main directly.
+- **Merging app PRs: ask the teacher first**, every time (teacher, 2 Jan 2027).
+- **Do not change other features and code that are working well without permission** (teacher, 2 Jan 2027: "DO NOT CHANGE
+  OTHER FEATURES AND CODES THAT ARE WORKING WELL without permission"). This covers the app, the video kits and every tool. A change
+  touches only what it is for. If something that works would need changing, stop and ask first.
+- A new Explained episode replaces the old one in the app **in place** (edit the old entry in `videos.js`, same number,
+  add `was:`; the spelling list keeps its number). Never add an `'NB'` entry beside the old one. P3's own two-part episodes stay as they are.
+
+## 14. Files, privacy and git
+- **No self-sabotaging actions** (teacher, 2 Jan 2027): never change working code or features without permission, in any
+  repository, kit or tool. Same rule as in section 13; if a change would touch something that works, stop and ask first.
+- Never ask for or commit passwords, API keys or secrets. The YouTube client secret lives only in the environment's secret store.
+- `Reports/` holds pupil notes: the repositories stay private.
+- Never commit mp4, wav or m4a files, or anything over 50 MB. Commit and push work as you go.
+- Chat files: at most 30 MB (shrink with HEVC).
+- Record decisions in the vault the same day (journal, and here only if the teacher made it a rule).
+
+## 15. Paintings from Gemini
+- Give prompts with a reference picture; describe poses by body parts, never "left/right". Ask for sets in one wide picture
+  so they match. If Gemini repeats a picture, start a new chat.
+- Check each painting against the brief and say what works and what doesn't.
