@@ -44,7 +44,7 @@ def plan():
         if id == "w01":      # the series intro goes here
             intro_at = t + .3; t = intro_at
         lead = OP(spec).get("lead", 0)
-        pre = .35 if OP(spec).get("cont") else .45
+        pre = OP(spec).get("pre", .35 if OP(spec).get("cont") else .45)
         if not OP(spec).get("cont"): newshot(spec, t)
         start = t + max(pre, lead)
         if id == "e06d": start = t + 3.6 * len(FACTS) + .6
@@ -87,6 +87,7 @@ def smooth(x, k):
     c = np.cumsum(np.concatenate([[0], x])); k = int(k); h = k // 2
     i = np.clip(np.arange(len(x)) - h, 0, len(x)); j = np.clip(np.arange(len(x)) + h, 0, len(x))
     return (c[j] - c[i]) / np.maximum(1, j - i)
+MUSIC_GAIN = 0.63   # matched to the series-engine mix of EP8 v1 (music between lines against the voice level)
 def audio(pl):
     n = int((pl["end"] + 1) * SR); vo = np.zeros(n); rng = np.random.default_rng(8)
     for L in pl["lines"]:
@@ -117,29 +118,32 @@ def audio(pl):
     calm = np.zeros(n); i0 = int(ids["x06"]["a"] * SR - SR)
     calm[i0:] = .05 * lp(rng.standard_normal(n - i0), .999) * 30 * (.5 + .5 * np.sin(2 * np.pi * tt[i0:] / 7) ** 2)
     calm[int(ids["z03"]["a"] * SR):int(ids["z10"]["a"] * SR)] = 0; calm[int(ids["e01"]["a"] * SR):] = 0
-    # music: soft pads; minor and pulsing in the storm, warm at the end
-    def pad(freqs, a, b, vol, pulse=0):
-        i, j = int(a * SR), min(int(b * SR), n)
-        if j - i < SR: return
-        t2 = np.arange(j - i) / SR; y = np.zeros(j - i)
-        for f in freqs:
-            for d in (-.6, .6): y += np.sin(2 * np.pi * (f + d) * t2) + .3 * np.sin(4 * np.pi * (f + d) * t2)
-        y /= len(freqs) * 2.6; fade = np.minimum(1, np.minimum(t2 / 1.5, (t2[-1] - t2) / 1.5 + 1e-9))
-        if pulse: y *= .65 + .35 * (np.sin(2 * np.pi * pulse * t2) > 0)
-        mus[i:j] += y * fade * vol
-    mus = np.zeros(n)
-    Am, F_, C_, G_, Dm, E_ = [110, 164.8, 220, 261.6], [87.3, 174.6, 220, 261.6], [130.8, 196, 261.6, 329.6], [98, 196, 246.9, 293.7], [146.8, 220, 293.7, 349.2], [82.4, 164.8, 246.9, 329.6]
-    prog_storm = [Am, F_, Dm, E_]; prog_calm = [C_, G_, Am, F_]
-    def run(prog, a, b, vol, bar=4.0, pulse=0):
-        k = 0; t0 = a
-        while t0 < b - .5:
-            pad(prog[k % len(prog)], t0, min(b, t0 + bar + 1.0), vol, pulse); t0 += bar; k += 1
-    run(prog_storm, 0, ids["c04"]["b"] + 1, .05, 2.0, 4)
-    run(prog_storm, ids["w01"]["a"] - .5, ids["k08"]["a"], .035, 4.0, 2)
-    run(prog_calm, ids["k08"]["a"], ids["z03"]["a"], .03, 5.0)
-    run([Dm, Am, E_, Am], ids["z03"]["a"], ids["e01"]["a"], .035, 4.0)
-    run(prog_calm, ids["e01"]["a"], ids["e06b"]["a"] - 1, .04, 3.0)
-    run([F_, C_, G_, Am], ids["e06b"]["a"] - .5, pl["end"] + 1, .03, 5.0)
+    # MUSIC (teacher, 2 Jan 2027: "there is also missing background music ... there's always a music at the background"): the score is made by
+    # score8.js with the Adventure series' own music engine (music box, pizzicato, pads). It plays under the WHOLE episode; it only ducks
+    # under the voices. Beds: storm (tense, driving) to the island, island (calmer, uneasy) to the ending, warm for the ending, and the
+    # series calm bed under each run of explanation lines.
+    EXPL = "a10 a11 a12 a13 m05 m06 m11 r01 r02 r03 r04 b04 b05 s01 s02 s03 s04 s05 x03 x04 n04 n04b n05 n06 n09 x07 x08".split()
+    calm_r = []; order = [L["id"] for L in pl["lines"]]
+    for k, id in enumerate(order):
+        if id not in EXPL: continue
+        a, b = ids[id]["a"] - .3, ids[id]["b"] + .3
+        if calm_r and k and order[k - 1] in EXPL: calm_r[-1][1] = b
+        else: calm_r.append([a, b])
+    calm_r = [r for r in calm_r if r[1] - r[0] >= 5.0]; endt = pl["end"] + 1
+    def minus(a, b):
+        out = []; t0 = a
+        for c, d in calm_r:
+            if d <= a or c >= b: continue
+            if c > t0: out.append([t0, c])
+            t0 = max(t0, d)
+        if t0 < b: out.append([t0, b])
+        return out
+    beds = dict(storm=minus(0, ids["k08"]["a"] - .4), island=minus(ids["k08"]["a"] - .4, ids["e01"]["a"] - .4), warm=[[ids["e01"]["a"] - .4, endt]], calm=calm_r)
+    json.dump(dict(end=endt, beds=beds), open(OUT + "music_regions.json", "w"))
+    r = subprocess.run(["node", os.path.join(os.path.dirname(os.path.abspath(__file__)), "score8.js"), OUT + "music_regions.json", OUT + "music.wav"], capture_output=True, text=True)
+    print(r.stdout.strip()); assert r.returncode == 0, r.stderr
+    mus = load_wav(OUT + "music.wav"); mus = np.pad(mus, (0, max(0, n - len(mus))))[:n] * MUSIC_GAIN
+    mduck = smooth(1 - .62 * np.clip(env / .03, 0, 1), 7200)          # the series' ducking depth (song.js: depth .62)
     # sound effects
     sfx = np.zeros(n)
     def boom(at, v=1.0, dur=2.5):
@@ -162,7 +166,7 @@ def audio(pl):
     boom(0.05, 1.3); crack(.15, 1.4); splash(.5, 1.0)
     glass(ids["a08"]["a"] - .1); splash(ids["m08"]["a"] - .9, .8); splash(ids["k07"]["a"] - .3, 1.2); boom(ids["k07"]["a"] - .2, .6)
     splash(ids["k03"]["a"] - .5, .6)
-    mix = vo + (amb + calm) * duck + mus * duck + sfx
+    mix = vo + (amb + calm) * duck + mus * mduck + sfx
     # GLITCH sting
     pk = np.abs(mix).max(); mix = np.tanh(mix / max(pk, 1e-6) * 1.2) / np.tanh(1.2) * .89 if pk > .89 else mix
     st = np.stack([mix, mix], 1).astype(np.float32)
@@ -257,7 +261,7 @@ def rain_fx(img, amount, t, seed=0):
 # ---- staging: where the head of each picture is (fractions of the sprite box: x0, y0, x1, y1, before any flip)
 HEADS = {"arun_kneel_work": (.12, 0, .78, .50), "bea_kneel_cup": (.44, 0, 1, .60), "bea_sit": (0, 0, .78, .52), "lola_nena_kneel_reach": (0, 0, .62, .46),
          "lola_nena_sit": (0, 0, .66, .46), "kuya_jun_hands_head": (0, 0, 1, .40), "arun_palm": (0, 0, .66, .32), "kuya_jun_front": (.1, 0, .9, .34), "bea_front": (0, 0, 1, .42),
-         "paolo_front": (0, 0, .8, .40), "leo_front": (0, 0, 1, .40), "lakshmi_front": (0, 0, 1, .34), "okafor_front": (0, 0, 1, .34), "kuya_jun_side": (0, 0, 1, .33), "arun_side": (0, 0, 1, .36)}
+         "paolo_front": (0, 0, .8, .40), "leo_front": (0, 0, 1, .40), "lakshmi_front": (0, 0, 1, .34), "okafor_front": (0, 0, 1, .34), "kuya_jun_side": (0, 0, 1, .33), "kuya_jun_push": (.26, 0, .76, .37), "arun_side": (0, 0, 1, .36)}
 def head_box(c):
     name, x, foot, h, fl = c; base = name.split("+")[0]; base = base[:-2] if base.endswith("_w") else base; w = sprite(name.split("+")[0], h, fl).width   # a held thing (+prop) does not move the head
     f = HEADS.get(base) or ((0, 0, 1, .62) if name.startswith("glitch_") else (0, 0, 1, .32) if name.startswith("stranger_") else (.02, 0, .98, .56) if base.split("_")[0] in ("pip", "momo", "basil") else (0, 0, 1, .34))
@@ -541,14 +545,16 @@ def draw_card(spec, t, L, sh, pl):
     return img
 
 class ClipReader:
-    def __init__(self, name, offset, trim=0, fps=None):
+    def __init__(self, name, offset, trim=0, fps=None, cut=None, length=None):
         p = CL + name + ".mp4"; self.still = None; self.fps = fps or FPS
         if not os.path.exists(p) or name in os.environ.get("EP8_USE_STILL", "").split(","):
             s = {"K2": "S2", "K3": "S3", "K4": "S4", "K5": "S5", "K6": "S6", "K12": "S12", "K13": "S13"}.get(name)
             self.still = Image.open(STILL + s + "_in.jpg").convert("RGB").resize((W, H)); self.offset = offset; return
         dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p], capture_output=True, text=True).stdout)
-        self.dur = dur - trim - .05; ss = trim + min(offset, self.dur)
-        self.p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-ss", "%.3f" % ss, "-i", p, "-vf", f"fps={self.fps},scale={W}:{H}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+        self.dur = dur - trim - .05; ss = trim + min(offset, self.dur); vf = f"fps={self.fps},scale={W}:{H}"; pre = []
+        if cut:        # only the first `cut` seconds of the clip are used, played a little slower so that they last the whole shot (the cut stays between lines)
+            slow = max(1.0, length / cut); self.dur = cut * slow - .02; ss = trim + min(offset, self.dur) / slow; pre = ["-t", "%.3f" % (trim + cut - ss)]; vf = "setpts=%.4f*PTS," % slow + vf
+        self.p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-ss", "%.3f" % ss] + pre + ["-i", p, "-vf", vf, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
         self.last = None; self.t = offset
     def frame(self, rel):
         if self.still is not None:
@@ -576,7 +582,7 @@ class Frames:
         if spec[0] == "clip":
             if self.rkey != si:
                 if self.reader and getattr(self.reader, "p", None): self.reader.p.kill()
-                self.reader = ClipReader(spec[1], t - sh["a"], spec[2].get("trim", 0), self.fps); self.rkey = si
+                self.reader = ClipReader(spec[1], t - sh["a"], spec[2].get("trim", 0), self.fps, spec[2].get("cut"), sh["b"] - sh["a"]); self.rkey = si
             fr = self.reader.frame(t - sh["a"]); img = (fr if fr is not None else Image.new("RGB", (W, H))).convert("RGBA")
         elif spec[0] == "card": img = draw_card(spec, t, L, sh, pl)
         else: img = draw_talk(spec, t, L, sh)

@@ -9,7 +9,7 @@ FACES (teacher, 2 Jan 2027: "why are the human so happy during crisis"): every h
 (gst8/<pose>_w.png, made by make_worried8.py) through the whole story: nobody is safe until the rescue, which is not in this episode.
 Buddies use only the painted worried and gasp pictures (eyes open) until the ending recap: their other pictures all smile.
 No thumbs-up, smile or wave before the ending recap. pip_present is never used."""
-WORRIED = {"kuya_jun_front", "kuya_jun_side", "lakshmi_front", "okafor_front", "paolo_front", "leo_front", "arun_side", "arun_kneel_work", "lola_nena_kneel_reach"}
+WORRIED = {"kuya_jun_push", "kuya_jun_front", "kuya_jun_side", "lakshmi_front", "okafor_front", "paolo_front", "leo_front", "arun_side", "arun_kneel_work", "lola_nena_kneel_reach"}
 def hw(n): b, _, p = n.partition("+"); return (b + "_w" if b in WORRIED else b) + ("+" + p if p else "")      # "+thing" = the copy of the picture that holds it (make_props8.py)
 # character groups (x, foot, height)
 def P(p="worried", x=560, f=1010, h=330, fl=False): return ("pip_" + p, x, f, h, fl)
@@ -31,24 +31,25 @@ def C(k, **o): return ("clip", k, o)
 def I(ins, bg, frame, **o): return ("talk", bg, [], dict(o, ins=ins, frame=frame))      # an object / effect shot (inserts.py) on a fixed closer view of the set
 DECKF, SEAF = (560, 640, 2.6), (500, 430, 2.2)
 D, CAB, SEA, RAFT, RAIN, SAND, NIGHT, ROOM = "B1_boat_deck", "B2_cabin", "B3_open_sea", "B4_raft_crossing", "B5_beach_rain", "B6_open_sand", "B7_beach_night", "B8_glitch_room"
-deck = lambda p="worried", q="worried", r="worried", extra=(), **o: T(D, [P(p, 640), M(q, 900), B(r, 1160)] + list(extra), **o)
+deck = lambda p="worried", q="worried", r="worried", extra=(), bf=True, **o: T(D, [P(p, 640), M(q, 900), B(r, 1160, fl=bf)] + list(extra), **o)     # bf=False: Basil looks right (at Kuya Jun)
 KIT = (("kit", 330, 1048),); KITO = (("kit_open", 330, 1048),)          # the first-aid kit stands on the deck from the first deck shot
 W_, K_ = dict(bottles="whole", dress=KIT), dict(bottles="broken", dress=KIT); KO_ = dict(bottles="broken", dress=KITO); CASE = dict(dress=(("case_open", 1090, 257),))
 ARW = [AR("side", 590), P("worried", 1000), M("worried", 1300), B("worried", 1600)]          # Arun and the buddies by the bottles
-def arw(pp="worried", mm="worried", bb="worried"): return [AR("side", 590), P(pp, 1000), M(mm, 1300), B(bb, 1600)]
+def arw(pp="worried", mm="worried", bb="worried"): return [AR("side", 590), P(pp, 1000, fl=True), M(mm, 1300, fl=True), B(bb, 1600)]      # the buddies face Arun (the paintings look right; flipped they look left)
 SHOT = {
  # HOOK
- "c01": C("K1", lead=0.3), "c02": C("K1", cont=True),
+ "c01": C("K1", pre=.12, cut=1.62),          # K1 only up to 1.62 s: after that Kling grows Kuya Jun an extra hand on the rail (teacher, 2 Jan 2027)
+ "c02": T(D, [P("gasp", 1020), JN("push", 1560, 900, 500)], frame=(620, 330, 1.5), **W_),       # Kuya Jun grips the rail, Pip calls for life jackets
  "c03": T(SEA, [], lead=0.2),
  "c04": T(ROOM, [GL("droop", 960)]),
  # THE WRECK
- "w01": deck(extra=[JN("front")], gl=True, **W_),
- "w02": deck(extra=[JN("front")], **W_),
+ "w01": deck(extra=[JN("front")], gl=True, **W_, bf=False),
+ "w02": deck(extra=[JN("front")], **W_, bf=False),
  "w03": T(D, [P("worried", 540), M("worried", 820), LK("front", 1150), JN("front", 1560)], **W_),
  "w04": T(D, [P("worried", 540), M("worried", 820), LK("front", 1150), JN("front", 1560)], **W_),
- "w05": deck("worried", "worried", "worried", [JN("front")], **W_),
- "w06": deck("worried", "worried", "worried", [JN("front")], **W_),
- "w07": deck("worried", "worried", "worried", [JN("front")], **W_),
+ "w05": deck("worried", "worried", "worried", [JN("front")], **W_, bf=False),
+ "w06": deck("worried", "worried", "worried", [JN("front")], **W_, bf=False),
+ "w07": deck("worried", "worried", "worried", [JN("front")], **W_, bf=False),
  "w08": T(D, BUD(), cam="w", **W_),
  # ACT 1
  "a02": T(D, arw("worried"), cam="c", **W_),
@@ -58,7 +59,7 @@ SHOT = {
  "a06": T(D, arw(bb="worried"), **W_),
  "a07": I("knot_bottles", D, DECKF),
  "a08": I("knot_bottles", D, DECKF, cont=True, lead=.55),
- "a09": T(D, [AR("kneel_work", 575, 1045, 420, True), P("worried", 1000), M("gasp", 1290)], frame=(40, 280, 1.35), **K_),
+ "a09": T(D, [AR("kneel_work", 575, 1045, 420, True), P("worried", 940, fl=True)], frame=(90, 400, 1.6), **K_),       # Pip faces Arun; Momo is not in this shot (teacher)
  "a10": T(D, [AR("palm+cut", 620), P("worried", 1000, fl=True), M("worried", 1300)], term="FRAGILE", **K_),
  "a11": I("pull", D, DECKF, term="STRENGTH"),
  "a12": T(D, [AR("side", 620), P("worried", 1000, fl=True), M("worried", 1300)], **K_),
@@ -110,14 +111,14 @@ SHOT = {
  "k07": C("K9", lead=0.6),
  "k08": T(RAIN, [("leo_crawl", 760, 1010, 250, False), LN("kneel_reach", 1330, 1020, 470, True)], lead=0.5),
  # ACT 4
- "n01": T(RAIN, [LN("sit", 520, h=400), BE("kneel_cup", 1050, h=380), M("worried", 1480)]),
- "n02": T(RAIN, [LN("sit", 520, h=400), BE("kneel_cup", 1050, h=380), M("worried", 1480)]),
- "n03": T(RAIN, [LN("sit", 520, h=400), BE("kneel_cup", 1050, h=380), M("gasp", 1480)]),
+ "n01": T(RAIN, [LN("sit", 520, h=400), BE("kneel_cup", 1050, h=380), M("worried", 1480, fl=True)]),
+ "n02": T(RAIN, [LN("sit", 520, h=400), BE("kneel_cup", 1050, h=380), M("worried", 1480, fl=True)]),
+ "n03": T(RAIN, [LN("sit", 520, h=400), BE("kneel_cup", 1050, h=380), M("gasp", 1480, fl=True)]),
  "n04": I("pool", RAIN, (940, 530, 2.0), term="BACTERIA"),
- "n04b": T(RAIN, [BE("kneel_cup", 1050, h=380), M("worried", 1480), B("worried", 560, fl=False)], term="SALT WATER"),
- "n05": T(RAIN, [BE("kneel_cup", 1050, h=380), M("worried", 1480)]),
- "n06": T(RAIN, [BE("kneel_cup", 1050, h=380), M("worried", 1480)]),
- "n07": T(RAIN, [BE("kneel_cup", 1050, h=380), M("worried", 1480)]),
+ "n04b": T(RAIN, [BE("kneel_cup", 1050, h=380), M("worried", 1480, fl=True), B("worried", 560, fl=False)], term="SALT WATER"),
+ "n05": T(RAIN, [BE("kneel_cup", 1050, h=380), M("worried", 1480, fl=True)]),
+ "n06": T(RAIN, [BE("kneel_cup", 1050, h=380), M("worried", 1480, fl=True)]),
+ "n07": T(RAIN, [BE("kneel_cup", 1050, h=380), M("worried", 1480, fl=True)]),
  "n08": T(RAIN, [BE("sit", 700, h=340), JN("front", 1300)]),
  "n09": I("tarp", RAIN, (430, 270, 1.7), geo=((459, 255), (969, 561), (952, 790)), term="WATERPROOF SHEET"),
  # ACT 5

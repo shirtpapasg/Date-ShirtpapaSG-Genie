@@ -15,3 +15,9 @@ EP8 v3 "Shipwreck!" builder (free, code only, no credits)
   the speaker is heard over the object, the next shot is always faces). qa/shot_rules.py rule (iv) therefore reports exactly the 16 insert lines: expected.
   Held things are sprite copies "<pose>+<thing>" made by ../make_props8.py; things standing in the set (first-aid kit, open phone case) are the
   dress= option (dress_fx in build3.py). strip.py out.jpg n id... shows n frames of a shot to look at an effect moving.
+- Music (2 Jan 2027): score8.js makes the score with the Adventure series music engine (explained2/adv_s1ep07: audio/dsp, instruments, mix,
+  music.js; read only, needs node). build3.py audio writes music_regions.json, runs score8.js -> music.wav, ducks it under the voices
+  (depth .62, as the series) and mixes story.wav. Beds: storm (A minor, driving pizzicato) to k08, island (D minor) to e01, warm (C major)
+  to the end, and the series calm bed under each run of explanation lines. Music under the whole episode, no silent gap. MUSIC_GAIN .63.
+  Audio only: the picture needs no re-render for a music change (finish.sh muxes story.wav).
+- K1 (2 Jan 2027): c01 uses K1 only up to 1.62 s (an extra hand appears from about 1.78 s), slowed to fill the line; c02 is a code shot.

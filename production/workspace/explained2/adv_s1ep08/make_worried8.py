@@ -22,6 +22,7 @@ FACES = {
   "leo_front": dict(box=(72, 140, 242, 250)),
   "kuya_jun_side": dict(box=(170, 105, 262, 200), A=(230, 211), B=(249, 217), face=1),
   "arun_side": dict(box=(165, 130, 262, 225), A=(222, 239.4), B=(241, 243), face=1),
+  "kuya_jun_push": dict(box=(268, 122, 335, 200), A=(314, 225), B=(333, 235), face=1),      # arms out, fists closed: he grips the rail (c02)
   "arun_kneel_work": dict(box=(270, 150, 360, 240), A=(303, 257), B=(333, 270), face=1),
   "lola_nena_kneel_reach": dict(box=(225, 135, 330, 215), A=(287, 232), B=(309.5, 239), face=1, brow=(259, 136, 38, 22)),   # her brow is grey: its box is given
 }
