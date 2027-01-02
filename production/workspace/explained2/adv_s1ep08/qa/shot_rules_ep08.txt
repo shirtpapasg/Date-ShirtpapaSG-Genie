@@ -1,0 +1,476 @@
+STAGED-SHOT CHECK: 150 shots, 149 cuts, 111 voiced lines, 6805 samples, END 650.68 s
+
+(i) cuts inside voiced lines
+  ok   shot  2 MED  : cut 2.68
+  ok   shot  3 WIDE : gap c01 ends 5.95 | cut 6.13 | c02 starts 9.27
+  ok   shot  4 MED  : gap c01 ends 5.95 | cut 8.92 | c02 starts 9.27
+  ok   shot  5 WIDE : gap c02 ends 12.96 | cut 13.15 | c03 starts 15.88
+  ok   shot  6 MED  : gap c02 ends 12.96 | cut 15.53 | c03 starts 15.88
+  ok   shot  7 INS  : gap c03 ends 19.18 | cut 19.50 | c04 starts 19.82
+  ok   shot  8 CARD : gap c04 ends 25.31 | cut 25.58 | c05 starts 25.85
+  ok   shot  9 MED  : gap c05 ends 29.75 | cut 30.07 | c06 starts 30.39
+  ok   shot 10 MED  : gap c06 ends 35.47 | cut 35.74 | c07 starts 36.00
+  ok   shot 11 MED  : gap c07 ends 39.53 | cut 39.79 | c08 starts 40.05
+  ok   shot 12 MED  : gap c08 ends 43.91 | cut 44.17 | c09 starts 44.44
+  ok   shot 13 WIDE : gap c09 ends 48.18 | cut 48.46 | c10 starts 48.74
+  ok   shot 14 CU   : gap c10 ends 55.27 | cut 55.53 | c11 starts 55.80
+  ok   shot 15 CARD : gap c11 ends 59.15 | cut 59.75 | a01 starts 68.57
+  ok   shot 16 CARD : gap c11 ends 59.15 | cut 62.15 | a01 starts 68.57
+  ok   shot 17 CARD : gap c11 ends 59.15 | cut 64.95 | a01 starts 68.57
+  ok   shot 18 INS  : gap c11 ends 59.15 | cut 68.22 | a01 starts 68.57
+  ok   shot 19 WIDE : gap a01 ends 75.24 | cut 75.51 | a02 starts 75.77
+  ok   shot 20 INS  : gap a02 ends 78.09 | cut 78.35 | a03 starts 78.61
+  ok   shot 21 MED  : gap a03 ends 83.43 | cut 83.69 | a04 starts 83.96
+  ok   shot 22 MED  : gap a04 ends 92.09 | cut 92.35 | a05 starts 92.61
+  ok   shot 23 MED  : gap a05 ends 97.24 | cut 97.51 | a06 starts 97.77
+  ok   shot 24 MED  : gap a06 ends 101.63 | cut 101.89 | a07 starts 102.15
+  ok   shot 25 WIDE : gap a07 ends 105.05 | cut 105.24 | a08 starts 107.80
+  ok   shot 26 MED  : gap a07 ends 105.05 | cut 107.45 | a08 starts 107.80
+  ok   shot 27 TWO  : gap a08 ends 109.67 | cut 109.95 | a09 starts 110.23
+  ok   shot 28 INS  : gap a09 ends 114.50 | cut 114.77 | a10 starts 115.03
+  ok   shot 29 CARD : gap a10 ends 119.15 | cut 119.47 | a11 starts 119.79
+  ok   shot 30 MED  : gap a11 ends 125.06 | cut 125.24 | a12 starts 130.78
+  ok   shot 31 MED  : gap a11 ends 125.06 | cut 127.64 | a12 starts 130.78
+  ok   shot 32 MED  : gap a11 ends 125.06 | cut 130.43 | a12 starts 130.78
+  ok   shot 33 INS  : gap a12 ends 135.67 | cut 135.93 | a13 starts 136.19
+  ok   shot 34 MED  : gap a13 ends 141.20 | cut 141.47 | a14 starts 141.73
+  ok   shot 35 MED  : gap a14 ends 144.81 | cut 145.07 | a15 starts 145.33
+  ok   shot 36 WIDE : gap a15 ends 150.10 | cut 150.61 | m01 starts 150.96
+  ok   shot 37 MED  : gap m01 ends 155.85 | cut 156.12 | m02 starts 156.38
+  ok   shot 38 INS  : gap m02 ends 159.13 | cut 159.39 | m03 starts 159.66
+  ok   shot 39 MED  : gap m03 ends 164.70 | cut 164.96 | m04 starts 165.23
+  ok   shot 40 MED  : gap m04 ends 172.01 | cut 172.27 | m05 starts 172.54
+  ok   shot 41 MED  : gap m05 ends 177.77 | cut 178.03 | m06 starts 178.29
+  ok   shot 42 TWO  : gap m06 ends 183.76 | cut 184.04 | m07 starts 184.33
+  ok   shot 43 WIDE : gap m07 ends 187.16 | cut 187.35 | m08 starts 190.64
+  ok   shot 44 MED  : gap m07 ends 187.16 | cut 190.29 | m08 starts 190.64
+  ok   shot 45 TWO  : gap m08 ends 193.64 | cut 193.90 | m09 starts 194.17
+  ok   shot 46 INS  : gap m09 ends 198.18 | cut 198.54 | m10 starts 198.89
+  ok   shot 47 MED  : gap m10 ends 204.85 | cut 206.06 | m11 starts 209.82
+  ok   shot 48 INS  : gap m10 ends 204.85 | cut 209.47 | m11 starts 209.82
+  ok   shot 49 MOVE : gap m11 ends 215.89 | cut 216.34 | r01 starts 218.91
+  ok   shot 50 WIDE : gap m11 ends 215.89 | cut 218.56 | r01 starts 218.91
+  ok   shot 51 INS  : gap r01 ends 222.97 | cut 223.24 | r02 starts 223.50
+  ok   shot 52 WIDE : gap r02 ends 226.78 | cut 226.97 | r03 starts 229.90
+  ok   shot 53 MED  : gap r02 ends 226.78 | cut 229.55 | r03 starts 229.90
+  ok   shot 54 INS  : gap r03 ends 234.25 | cut 234.44 | r04 starts 235.94
+  ok   shot 55 WIDE : gap r03 ends 234.25 | cut 235.59 | r04 starts 235.94
+  ok   shot 56 WIDE : gap r04 ends 239.78 | cut 240.71 | h01 starts 241.06
+  ok   shot 57 MED  : gap h01 ends 242.05 | cut 242.31 | h02 starts 242.58
+  ok   shot 58 INS  : gap h02 ends 247.51 | cut 247.77 | h03 starts 248.03
+  ok   shot 59 CU   : gap h03 ends 252.66 | cut 252.93 | h04 starts 253.19
+  ok   shot 60 TWO  : gap h04 ends 257.06 | cut 257.33 | h05 starts 257.59
+  ok   shot 61 MED  : gap h05 ends 261.61 | cut 261.87 | h06 starts 262.13
+  ok   shot 62 MED  : gap h06 ends 265.67 | cut 266.03 | h07 starts 266.38
+  ok   shot 63 WIDE : gap h07 ends 270.40 | cut 270.66 | h08 starts 270.92
+  ok   shot 64 CARD : gap h08 ends 274.96 | cut 275.63 | b01 starts 282.18
+  ok   shot 65 WIDE : gap h08 ends 274.96 | cut 278.83 | b01 starts 282.18
+  ok   shot 66 WIDE : gap h08 ends 274.96 | cut 281.83 | b01 starts 282.18
+  ok   shot 67 MED  : gap b01 ends 287.56 | cut 287.82 | b02 starts 288.08
+  ok   shot 68 MED  : gap b02 ends 291.14 | cut 291.40 | b03 starts 291.66
+  ok   shot 69 MED  : gap b03 ends 298.96 | cut 299.22 | b04 starts 299.49
+  ok   shot 70 MED  : gap b04 ends 304.00 | cut 304.27 | b05 starts 304.53
+  ok   shot 71 MED  : gap b05 ends 309.51 | cut 309.78 | b06 starts 310.04
+  ok   shot 72 CU   : gap b06 ends 314.77 | cut 315.04 | b07 starts 315.30
+  ok   shot 73 MOVE : gap b07 ends 316.71 | cut 317.09 | s01 starts 319.85
+  ok   shot 74 WIDE : gap b07 ends 316.71 | cut 319.50 | s01 starts 319.85
+  ok   shot 75 MED  : gap s01 ends 324.05 | cut 324.31 | s02 starts 324.57
+  ok   shot 76 INS  : gap s02 ends 329.49 | cut 329.75 | s03 starts 330.01
+  ok   shot 77 INS  : gap s03 ends 335.07 | cut 335.33 | s04 starts 335.59
+  ok   shot 78 WIDE : gap s04 ends 339.77 | cut 339.95 | s05 starts 342.89
+  ok   shot 79 MED  : gap s04 ends 339.77 | cut 342.54 | s05 starts 342.89
+  ok   shot 80 INS  : gap s05 ends 347.64 | cut 348.94 | s06 starts 350.48
+  ok   shot 81 MED  : gap s05 ends 347.64 | cut 350.13 | s06 starts 350.48
+  ok   shot 82 CU   : gap s06 ends 354.40 | cut 354.66 | s07 starts 354.92
+  ok   shot 83 MED  : gap s07 ends 359.41 | cut 359.67 | s08 starts 359.93
+  ok   shot 84 TWO  : gap s08 ends 362.46 | cut 362.72 | s09 starts 362.99
+  ok   shot 85 WIDE : gap s09 ends 365.73 | cut 366.73 | n01 starts 367.08
+  ok   shot 86 CU   : gap n01 ends 371.20 | cut 371.46 | n02 starts 371.72
+  ok   shot 87 MED  : gap n02 ends 373.38 | cut 373.65 | n03 starts 373.91
+  ok   shot 88 MED  : gap n03 ends 379.05 | cut 379.31 | n04 starts 379.58
+  ok   shot 89 INS  : gap n04 ends 384.60 | cut 384.86 | n05 starts 385.12
+  ok   shot 90 CU   : gap n05 ends 389.75 | cut 390.01 | n06 starts 390.28
+  ok   shot 91 TWO  : gap n06 ends 394.26 | cut 394.52 | n07 starts 394.78
+  ok   shot 92 MED  : gap n07 ends 398.18 | cut 398.44 | n08 starts 398.71
+  ok   shot 93 MED  : gap n08 ends 402.90 | cut 403.16 | n09 starts 403.42
+  ok   shot 94 CARD : gap n09 ends 406.16 | cut 406.76 | x01 starts 413.18
+  ok   shot 95 WIDE : gap n09 ends 406.16 | cut 409.96 | x01 starts 413.18
+  ok   shot 96 WIDE : gap n09 ends 406.16 | cut 412.83 | x01 starts 413.18
+  ok   shot 97 CU   : gap x01 ends 415.25 | cut 415.51 | x02 starts 415.78
+  ok   shot 98 MED  : gap x02 ends 418.10 | cut 418.46 | x03 starts 418.81
+  ok   shot 99 MED  : gap x03 ends 422.92 | cut 423.24 | x04 starts 423.56
+  ok   shot 100 MED  : gap x04 ends 428.22 | cut 428.48 | x05 starts 428.74
+  ok   shot 101 MED  : gap x05 ends 433.56 | cut 433.82 | x06 starts 434.08
+  ok   shot 102 TWO  : gap x06 ends 438.70 | cut 438.97 | x07 starts 439.23
+  ok   shot 103 MED  : gap x07 ends 444.05 | cut 444.31 | x08 starts 444.58
+  ok   shot 104 WIDE : gap x08 ends 449.49 | cut 449.80 | x09 starts 450.12
+  ok   shot 105 CARD : gap x09 ends 454.39 | cut 455.00 | k01 starts 461.36
+  ok   shot 106 WIDE : gap x09 ends 454.39 | cut 458.20 | k01 starts 461.36
+  ok   shot 107 MED  : gap x09 ends 454.39 | cut 461.01 | k01 starts 461.36
+  ok   shot 108 MED  : gap k01 ends 464.68 | cut 464.87 | k02 starts 467.81
+  ok   shot 109 TWO  : gap k01 ends 464.68 | cut 467.46 | k02 starts 467.81
+  ok   shot 110 WIDE : gap k02 ends 473.93 | cut 474.12 | k03 starts 479.75
+  ok   shot 111 CU   : gap k02 ends 473.93 | cut 477.12 | k03 starts 479.75
+  ok   shot 112 MED  : gap k02 ends 473.93 | cut 479.40 | k03 starts 479.75
+  ok   shot 113 MED  : gap k03 ends 482.37 | cut 482.63 | k04 starts 482.89
+  ok   shot 114 WIDE : gap k04 ends 487.05 | cut 487.31 | k05 starts 487.57
+  ok   shot 115 WIDE : gap k05 ends 495.06 | cut 495.25 | k06 starts 498.21
+  ok   shot 116 INS  : gap k05 ends 495.06 | cut 497.86 | k06 starts 498.21
+  ok   shot 117 WIDE : gap k06 ends 502.67 | cut 502.86 | k07 starts 505.60
+  ok   shot 118 MED  : gap k06 ends 502.67 | cut 505.25 | k07 starts 505.60
+  ok   shot 119 MED  : gap k07 ends 509.21 | cut 509.47 | k08 starts 509.73
+  ok   shot 120 WIDE : gap k08 ends 512.49 | cut 512.75 | k09 starts 513.01
+  ok   shot 121 WIDE : gap k09 ends 515.16 | cut 515.35 | k10 starts 518.93
+  ok   shot 122 TWO  : gap k09 ends 515.16 | cut 518.58 | k10 starts 518.93
+  ok   shot 123 WIDE : gap k10 ends 521.47 | cut 521.65 | k11 starts 528.01
+  ok   shot 124 WIDE : gap k10 ends 521.47 | cut 524.85 | k11 starts 528.01
+  ok   shot 125 MED  : gap k10 ends 521.47 | cut 527.66 | k11 starts 528.01
+  ok   shot 126 WIDE : gap k11 ends 532.49 | cut 532.68 | k12 starts 535.85
+  ok   shot 127 CU   : gap k11 ends 532.49 | cut 535.50 | k12 starts 535.85
+  ok   shot 128 WIDE : gap k12 ends 538.64 | cut 539.57 | z01 starts 539.92
+  ok   shot 129 INS  : gap z01 ends 544.35 | cut 544.62 | z02 starts 544.88
+  ok   shot 130 WIDE : gap z02 ends 549.77 | cut 550.22 | z03 starts 550.57
+  ok   shot 131 INS  : gap z03 ends 554.26 | cut 554.52 | z04 starts 554.78
+  ok   shot 132 MED  : gap z04 ends 560.52 | cut 560.78 | z05 starts 561.04
+  ok   shot 133 WIDE : gap z05 ends 565.86 | cut 566.31 | z06 starts 569.93
+  ok   shot 134 TWO  : gap z05 ends 565.86 | cut 569.58 | z06 starts 569.93
+  ok   shot 135 MED  : gap z06 ends 574.61 | cut 574.88 | z07 starts 575.15
+  ok   shot 136 CU   : gap z07 ends 580.73 | cut 581.02 | z08 starts 581.31
+  ok   shot 137 TWO  : gap z08 ends 582.76 | cut 583.05 | z09 starts 585.88
+  ok   shot 138 INS  : gap z08 ends 582.76 | cut 585.53 | z09 starts 585.88
+  ok   shot 139 WIDE : gap z09 ends 593.67 | cut 594.32 | e01 starts 601.34
+  ok   shot 140 CARD : gap z09 ends 593.67 | cut 597.67 | e01 starts 601.34
+  ok   shot 141 WIDE : gap z09 ends 593.67 | cut 600.99 | e01 starts 601.34
+  ok   shot 142 MED  : gap e01 ends 607.92 | cut 608.18 | e02 starts 608.44
+  ok   shot 143 MED  : gap e02 ends 611.38 | cut 611.63 | e03 starts 611.87
+  ok   shot 144 WIDE : gap e03 ends 612.97 | cut 613.25 | e04 starts 613.52
+  ok   shot 145 CARD : gap e04 ends 614.74 | cut 615.28 | e05 starts 619.24
+  ok   shot 146 INS  : gap e04 ends 614.74 | cut 618.89 | e05 starts 619.24
+  ok   shot 147 MED  : gap e05 ends 623.47 | cut 624.07 | e06 starts 628.50
+  ok   shot 148 MED  : gap e05 ends 623.47 | cut 628.14 | e06 starts 628.50
+  ok   shot 149 WIDE : gap e06 ends 632.83 | cut 633.50 | e07 starts 634.07
+  ok   shot 150 CARD : cut 640.68
+
+(ii) consecutive framings
+  ok    1 WIDE  footbridge+canal+school ->  2 MED   pip+near-bank         
+  ok    2 MED   pip+near-bank          ->  3 WIDE  marikina-street+tin-roof+lola+bea+paolo
+  ok    3 WIDE  marikina-street+tin-roof+lola+bea+paolo ->  4 MED   momo+balcony          
+  ok    4 MED   momo+balcony           ->  5 WIDE  houston-road+car+diaz+leo+night
+  ok    5 WIDE  houston-road+car+diaz+leo+night ->  6 MED   basil+loading-dock    
+  ok    6 MED   basil+loading-dock     ->  7 INS   three-panels+canal+roof+car
+  ok    7 INS   three-panels+canal+roof+car ->  8 CARD  three-windows+same-hour
+  ok    8 CARD  three-windows+same-hour ->  9 MED   glitch+void-deck+three-calls
+  ok    9 MED   glitch+void-deck+three-calls -> 10 MED   call-pip+school+children
+  ok   10 MED   call-pip+school+children -> 11 MED   call-momo+roof+lola+bea+paolo
+  ok   11 MED   call-momo+roof+lola+bea+paolo -> 12 MED   call-basil+car+diaz+leo
+  ok   12 MED   call-basil+car+diaz+leo -> 13 WIDE  glitch+three-windows+three-rivers
+  ok   13 WIDE  glitch+three-windows+three-rivers -> 14 CU    pip+rain              
+  ok   14 CU    pip+rain               -> 15 CARD  title-stamp           
+  ok   15 CARD  title-stamp            -> 16 CARD  series-card           
+  ok   16 CARD  series-card            -> 17 CARD  clock-card+three-panels
+  ok   17 CARD  clock-card+three-panels -> 18 INS   map+glitch-screen+three-lines
+  ok   18 INS   map+glitch-screen+three-lines -> 19 WIDE  pip+arun+tin-shed     
+  ok   19 WIDE  pip+arun+tin-shed      -> 20 INS   shed-store+drums+coir+bamboo+jars+foil+arun
+  ok   20 INS   shed-store+drums+coir+bamboo+jars+foil+arun -> 21 MED   glitch+rule-shiny     
+  ok   21 MED   glitch+rule-shiny      -> 22 MED   call-momo+glass-cup-pieces
+  ok   22 MED   call-momo+glass-cup-pieces -> 23 MED   call-basil+test-it    
+  ok   23 MED   call-basil+test-it     -> 24 MED   arun+jar-frame        
+  ok   24 MED   arun+jar-frame         -> 25 WIDE  arun+jar-frame+smash+duckboard
+  ok   25 WIDE  arun+jar-frame+smash+duckboard -> 26 MED   arun+palm+cut         
+  ok   26 MED   arun+palm+cut          -> 27 TWO   pip+arun+wrist        
+  ok   27 TWO   pip+arun+wrist         -> 28 INS   card-fragile+pip+shards
+  ok   28 INS   card-fragile+pip+shards -> 29 CARD  card-strength+pip     
+  ok   29 CARD  card-strength+pip      -> 30 MED   arun+foil-roll+tear+pip
+  ok   30 MED   arun+foil-roll+tear+pip -> 31 MED   arun+coir-rope+post   
+  ok   31 MED   arun+coir-rope+post    -> 32 MED   arun+coil             
+  ok   32 MED   arun+coil              -> 33 INS   card-flexible+pip+rope-bend
+  ok   33 INS   card-flexible+pip+rope-bend -> 34 MED   glitch+bamboo-question
+  ok   34 MED   glitch+bamboo-question -> 35 MED   arun+bamboo-pole+bend+pip
+  ok   35 MED   arun+bamboo-pole+bend+pip -> 36 WIDE  momo+jun+balcony      
+  ok   36 WIDE  momo+jun+balcony       -> 37 MED   momo                  
+  ok   37 MED   momo                   -> 38 INS   balcony-store+bamboo+jugs+steel-sheet+water-sack+jun
+  ok   38 INS   balcony-store+bamboo+jugs+steel-sheet+water-sack+jun -> 39 MED   glitch+rule-heavy     
+  ok   39 MED   glitch+rule-heavy      -> 40 MED   call-basil+log+key    
+  ok   40 MED   call-basil+log+key     -> 41 MED   call-pip+wood-metal   
+  ok   41 MED   call-pip+wood-metal    -> 42 TWO   momo+jun+steel-sheet+water-sack+rail
+  ok   42 TWO   momo+jun+steel-sheet+water-sack+rail -> 43 WIDE  steel-sheet+sinking+water-sack+street-water
+  ok   43 WIDE  steel-sheet+sinking+water-sack+street-water -> 44 MED   jun+hands-on-head     
+  ok   44 MED   jun+hands-on-head      -> 45 TWO   momo+jun+close        
+  ok   45 TWO   momo+jun+close         -> 46 INS   four-pieces+predict   
+  ok   46 INS   four-pieces+predict    -> 47 MED   jun+stick+tub+four-pieces+momo
+  ok   47 MED   jun+stick+tub+four-pieces+momo -> 48 INS   tub-results+momo      
+  ok   48 INS   tub-results+momo       -> 49 MOVE  shrink-in             
+  ok   49 MOVE  shrink-in              -> 50 WIDE  inside-jug+momo+trapped-air
+  ok   50 WIDE  inside-jug+momo+trapped-air -> 51 INS   card-trapped-air+ship+momo
+  ok   51 INS   card-trapped-air+ship+momo -> 52 WIDE  inside-cracked-jug+water-spurts+air-out
+  ok   52 WIDE  inside-cracked-jug+water-spurts+air-out -> 53 MED   momo+cracked-jug+sinking
+  ok   53 MED   momo+cracked-jug+sinking -> 54 INS   pop-back              
+  ok   54 INS   pop-back               -> 55 WIDE  momo+jun+raft-build+jugs-under-bamboo
+  ok   55 WIDE  momo+jun+raft-build+jugs-under-bamboo -> 56 WIDE  basil+loading-dock+car+diaz+leo+night
+  ok   56 WIDE  basil+loading-dock+car+diaz+leo+night -> 57 MED   diaz+leo+car-roof     
+  ok   57 MED   diaz+leo+car-roof      -> 58 INS   card-moving-water+basil
+  ok   58 INS   card-moving-water+basil -> 59 CU    basil+steady          
+  ok   59 CU    basil+steady           -> 60 TWO   basil+okafor+gym-store
+  ok   60 TWO   basil+okafor+gym-store -> 61 MED   okafor+ladder+metal-strong+basil
+  ok   61 MED   okafor+ladder+metal-strong+basil -> 62 MED   basil+cooler+puddle   
+  ok   62 MED   basil+cooler+puddle    -> 63 WIDE  basil+okafor+walkway-build+ladder-on-coolers
+  ok   63 WIDE  basil+okafor+walkway-build+ladder-on-coolers -> 64 CARD  clock-card+three-panels
+  ok   64 CARD  clock-card+three-panels -> 65 WIDE  school-steps+water+children+lakshmi
+  ok   65 WIDE  school-steps+water+children+lakshmi -> 66 WIDE  lakshmi+children+school-door+water-step
+  ok   66 WIDE  lakshmi+children+school-door+water-step -> 67 MED   pip+near-bank+shout   
+  ok   67 MED   pip+near-bank+shout    -> 68 MED   glitch+rule-thick     
+  ok   68 MED   glitch+rule-thick      -> 69 MED   call-basil+hoodie     
+  ok   69 MED   call-basil+hoodie      -> 70 MED   call-momo+plastic-glove
+  ok   70 MED   call-momo+plastic-glove -> 71 MED   arun+towel-hand       
+  ok   71 MED   arun+towel-hand        -> 72 CU    pip+look-closer       
+  ok   72 CU    pip+look-closer        -> 73 MOVE  shrink-in             
+  ok   73 MOVE  shrink-in              -> 74 WIDE  inside-towel+pip+threads+brown-water
+  ok   74 WIDE  inside-towel+pip+threads+brown-water -> 75 MED   pip+specks+brown-water
+  ok   75 MED   pip+specks+brown-water -> 76 INS   microscope+bacteria+card-bacteria
+  ok   76 INS   microscope+bacteria+card-bacteria -> 77 INS   cut-edge+brown-water+card-harmful
+  ok   77 INS   cut-edge+brown-water+card-harmful -> 78 WIDE  pip+plastic-glove+beads
+  ok   78 WIDE  pip+plastic-glove+beads -> 79 MED   pip+glove+card-waterproof
+  ok   79 MED   pip+glove+card-waterproof -> 80 INS   pop-back              
+  ok   80 INS   pop-back               -> 81 MED   arun+bottle+soap+glove+tape+pip
+  ok   81 MED   arun+bottle+soap+glove+tape+pip -> 82 CU    pip+serious           
+  ok   82 CU    pip+serious            -> 83 MED   arun+gloved-hand      
+  ok   83 MED   arun+gloved-hand       -> 84 TWO   pip+arun+duckboard    
+  ok   84 TWO   pip+arun+duckboard     -> 85 WIDE  bea+lola+paolo+tin-roof+cup
+  ok   85 WIDE  bea+lola+paolo+tin-roof+cup -> 86 CU    bea+cup+orange-q      
+  ok   86 CU    bea+cup+orange-q       -> 87 MED   momo+fish-tank        
+  ok   87 MED   momo+fish-tank         -> 88 MED   call-pip+clear-water+magnifier
+  ok   88 MED   call-pip+clear-water+magnifier -> 89 INS   gut-drawing+cup+momo  
+  ok   89 INS   gut-drawing+cup+momo   -> 90 CU    momo+serious          
+  ok   90 CU    momo+serious           -> 91 TWO   bea+lola+pour-back    
+  ok   91 TWO   bea+lola+pour-back     -> 92 MED   jun+sorry             
+  ok   92 MED   jun+sorry              -> 93 MED   momo+raft+last-jug    
+  ok   93 MED   momo+raft+last-jug     -> 94 CARD  clock-card+three-panels
+  ok   94 CARD  clock-card+three-panels -> 95 WIDE  car+shifts+diaz+leo+night
+  ok   95 WIDE  car+shifts+diaz+leo+night -> 96 WIDE  basil+okafor+rope+dock+walkway
+  ok   96 WIDE  basil+okafor+rope+dock+walkway -> 97 CU    basil+glitch-call     
+  ok   97 CU    basil+glitch-call      -> 98 MED   call-pip+rope-glass   
+  ok   98 MED   call-pip+rope-glass    -> 99 MED   call-momo+trapped-air-steel
+  ok   99 MED   call-momo+trapped-air-steel -> 100 MED   call-basil+coolers-ladder
+  ok   100 MED   call-basil+coolers-ladder -> 101 MED   glitch+rule-bucket    
+  ok   101 MED   glitch+rule-bucket     -> 102 TWO   okafor+bucket+torch+dark+basil
+  ok   102 TWO   okafor+bucket+torch+dark+basil -> 103 MED   okafor+torch+clear-jug+lantern+basil
+  ok   103 MED   okafor+torch+clear-jug+lantern+basil -> 104 WIDE  three-builds+three-panels+card-materials
+  ok   104 WIDE  three-builds+three-panels+card-materials -> 105 CARD  clock-card+three-panels
+  ok   105 CARD  clock-card+three-panels -> 106 WIDE  kerala-raft+arun+pip+coir-rope+canal
+  ok   106 WIDE  kerala-raft+arun+pip+coir-rope+canal -> 107 MED   pip+arun+raft+rope-pull
+  ok   107 MED   pip+arun+raft+rope-pull -> 108 MED   arun+coir-rope+bends  
+  ok   108 MED   arun+coir-rope+bends   -> 109 TWO   lakshmi+pupils+raft+school-steps
+  ok   109 TWO   lakshmi+pupils+raft+school-steps -> 110 WIDE  manila-raft+momo+jun+pole+street
+  ok   110 WIDE  manila-raft+momo+jun+pole+street -> 111 CU    jug-splits+fence-post+raft-corner
+  ok   111 CU    jug-splits+fence-post+raft-corner -> 112 MED   jun+raft+alarm        
+  ok   112 MED   jun+raft+alarm         -> 113 MED   jun+spare-jug+raft-corner+momo
+  ok   113 MED   jun+spare-jug+raft-corner+momo -> 114 WIDE  lola+bea+momo+jun+paolo+roof-edge+raft
+  ok   114 WIDE  lola+bea+momo+jun+paolo+roof-edge+raft -> 115 WIDE  houston-walkway+okafor+basil+rope+lamp-post+car-alarm
+  ok   115 WIDE  houston-walkway+okafor+basil+rope+lamp-post+car-alarm -> 116 INS   rope+lamp-post+wrap+basil
+  ok   116 INS   rope+lamp-post+wrap+basil -> 117 WIDE  walkway+car+bump+diaz+leo
+  ok   117 WIDE  walkway+car+bump+diaz+leo -> 118 MED   basil+okafor+ladder-end
+  ok   118 MED   basil+okafor+ladder-end -> 119 MED   leo+ladder+crawl      
+  ok   119 MED   leo+ladder+crawl       -> 120 WIDE  diaz+leo+walkway+car  
+  ok   120 WIDE  diaz+leo+walkway+car   -> 121 WIDE  car+floats-away+empty+dock
+  ok   121 WIDE  car+floats-away+empty+dock -> 122 TWO   basil+leo+lantern     
+  ok   122 TWO   basil+leo+lantern      -> 123 WIDE  fire-boat+spotlight+lantern+dock
+  ok   123 WIDE  fire-boat+spotlight+lantern+dock -> 124 WIDE  kerala-bank+pupils+lakshmi+arun+pip+raft
+  ok   124 WIDE  kerala-bank+pupils+lakshmi+arun+pip+raft -> 125 MED   lakshmi+pupils+counting
+  ok   125 MED   lakshmi+pupils+counting -> 126 WIDE  manila-balcony+lola+rubber-boat+clean-water
+  ok   126 WIDE  manila-balcony+lola+rubber-boat+clean-water -> 127 CU    bea+bottle+clean-water
+  ok   127 CU    bea+bottle+clean-water -> 128 WIDE  fields+fishermen+country-boats+noon
+  ok   128 WIDE  fields+fishermen+country-boats+noon -> 129 INS   card-after-flood      
+  ok   129 INS   card-after-flood       -> 130 WIDE  glitch+void-deck+windows-closing
+  ok   130 WIDE  glitch+void-deck+windows-closing -> 131 INS   glitch-screen+cost-of-errors
+  ok   131 INS   glitch-screen+cost-of-errors -> 132 MED   glitch+alone+rain     
+  ok   132 MED   glitch+alone+rain      -> 133 WIDE  stranger+poncho+wide-hat+void-deck+glitch+coat-hem
+  ok   133 WIDE  stranger+poncho+wide-hat+void-deck+glitch+coat-hem -> 134 TWO   stranger+glitch+gloved-hand+shoulder
+  ok   134 TWO   stranger+glitch+gloved-hand+shoulder -> 135 MED   stranger+chip+bolt    
+  ok   135 MED   stranger+chip+bolt     -> 136 CU    glitch-screen+chip-reflected
+  ok   136 CU    glitch-screen+chip-reflected -> 137 TWO   stranger+chip+port+glitch+red-flicker
+  ok   137 TWO   stranger+chip+port+glitch+red-flicker -> 138 INS   glitch-log+red-static 
+  ok   138 INS   glitch-log+red-static  -> 139 WIDE  stranger+walks-off+glitch+red-screen+rain
+  ok   139 WIDE  stranger+walks-off+glitch+red-screen+rain -> 140 CARD  mission-stamp         
+  ok   140 CARD  mission-stamp          -> 141 WIDE  trio+void-deck+towels 
+  ok   141 WIDE  trio+void-deck+towels  -> 142 MED   momo+towel            
+  ok   142 MED   momo+towel             -> 143 MED   basil+towel+cheer     
+  ok   143 MED   basil+towel+cheer      -> 144 WIDE  trio+glitch-red-screen+cheer
+  ok   144 WIDE  trio+glitch-red-screen+cheer -> 145 CARD  exam-card+watch-next  
+  ok   145 CARD  exam-card+watch-next   -> 146 INS   teaser+red-screen+no-more-testing
+  ok   146 INS   teaser+red-screen+no-more-testing -> 147 MED   blooper+basil+jar-bounce
+  ok   147 MED   blooper+basil+jar-bounce -> 148 MED   stranger+notebook+notebook-page+needles+bolt-logo
+  ok   148 MED   stranger+notebook+notebook-page+needles+bolt-logo -> 149 WIDE  like-subscribe+pip+momo+basil
+  ok   149 WIDE  like-subscribe+pip+momo+basil -> 150 CARD  end-card              
+
+(iii) faces / hats / bubbles / sound-words inside the frame (every sample outside a MOVE)
+  entrance (allowed): shot 123 fisher2 rolling / walking in, 522.40-522.40 s
+  entrance (allowed): shot 126 fisher2 rolling / walking in, 533.60-533.60 s
+  entrance (allowed): shot 133 stranger rolling / walking in, 566.80-567.10 s
+  entrance (allowed): shot 139 stranger rolling / walking in, 596.70-596.90 s
+  ok: no face, hat, bubble or sound-word cut by the frame edge
+  close-up shot 14: headroom 25.1-31.7 % of the height (target about 8-12 %)
+  close-up shot 59: headroom 31.6-36.0 % of the height (target about 8-12 %)
+  close-up shot 72: headroom 26.9-30.6 % of the height (target about 8-12 %)
+  close-up shot 82: headroom 27.1-29.8 % of the height (target about 8-12 %)
+  close-up shot 86: headroom 23.2-23.5 % of the height (target about 8-12 %)
+  close-up shot 90: headroom 27.1-31.0 % of the height (target about 8-12 %)
+  close-up shot 97: headroom 31.1-35.3 % of the height (target about 8-12 %)
+  close-up shot 127: headroom 47.0-47.5 % of the height (target about 8-12 %)
+
+(iv) the speaking character is in the shot
+  ok   c01    pip     100.0 % of 32 samples
+  ok   c02    momo    100.0 % of 37 samples
+  ok   c03    basil   100.0 % of 33 samples
+  ok   c06    glitch  100.0 % of 51 samples
+  ok   c07    pip     100.0 % of 36 samples
+  ok   c08    momo    100.0 % of 39 samples
+  ok   c09    basil   100.0 % of 37 samples
+  ok   c11    pip     100.0 % of 34 samples
+  ok   a02    pip     100.0 % of 23 samples
+  ok   a03    arun    100.0 % of 48 samples
+  ok   a04    glitch  100.0 % of 81 samples
+  ok   a05    momo    100.0 % of 46 samples
+  ok   a06    basil   100.0 % of 39 samples
+  ok   a07    arun    100.0 % of 29 samples
+  ok   a08    arun    100.0 % of 19 samples
+  ok   a09    pip     100.0 % of 43 samples
+  ok   a10    pip     100.0 % of 41 samples
+  ok   a11    pip     100.0 % of 53 samples
+  ok   a12    arun    100.0 % of 49 samples
+  ok   a13    pip     100.0 % of 51 samples
+  ok   a14    glitch  100.0 % of 31 samples
+  ok   a15    pip     100.0 % of 47 samples
+  ok   m01    jun     100.0 % of 49 samples
+  ok   m02    momo    100.0 % of 28 samples
+  ok   m03    jun     100.0 % of 50 samples
+  ok   m04    glitch  100.0 % of 68 samples
+  ok   m05    basil   100.0 % of 52 samples
+  ok   m06    pip     100.0 % of 55 samples
+  ok   m07    momo    100.0 % of 28 samples
+  ok   m08    jun     100.0 % of 30 samples
+  ok   m09    momo    100.0 % of 40 samples
+  ok   m11    momo    100.0 % of 60 samples
+  ok   r01    momo    100.0 % of 40 samples
+  ok   r02    momo    100.0 % of 32 samples
+  ok   r03    momo    100.0 % of 43 samples
+  ok   r04    momo    100.0 % of 38 samples
+  ok   h01    basil   100.0 % of 10 samples
+  ok   h02    diaz    100.0 % of 50 samples
+  ok   h03    basil   100.0 % of 46 samples
+  ok   h04    basil   100.0 % of 39 samples
+  ok   h05    okafor  100.0 % of 41 samples
+  ok   h06    basil   100.0 % of 35 samples
+  ok   h07    basil   100.0 % of 40 samples
+  ok   h08    basil   100.0 % of 40 samples
+  ok   b01    lakshmi 100.0 % of 54 samples
+  ok   b02    pip     100.0 % of 31 samples
+  ok   b03    glitch  100.0 % of 73 samples
+  ok   b04    basil   100.0 % of 46 samples
+  ok   b05    momo    100.0 % of 50 samples
+  ok   b06    arun    100.0 % of 47 samples
+  ok   b07    pip     100.0 % of 14 samples
+  ok   s01    pip     100.0 % of 42 samples
+  ok   s02    pip     100.0 % of 49 samples
+  ok   s03    pip     100.0 % of 50 samples
+  ok   s04    pip     100.0 % of 42 samples
+  ok   s05    pip     100.0 % of 48 samples
+  ok   s06    pip     100.0 % of 39 samples
+  ok   s07    pip     100.0 % of 45 samples
+  ok   s08    arun    100.0 % of 25 samples
+  ok   s09    pip     100.0 % of 28 samples
+  ok   n01    bea     100.0 % of 41 samples
+  ok   n02    bea     100.0 % of 16 samples
+  ok   n03    momo    100.0 % of 51 samples
+  ok   n04    pip     100.0 % of 50 samples
+  ok   n05    momo    100.0 % of 46 samples
+  ok   n06    momo    100.0 % of 40 samples
+  ok   n07    bea     100.0 % of 34 samples
+  ok   n08    jun     100.0 % of 41 samples
+  ok   n09    momo    100.0 % of 27 samples
+  ok   x01    basil   100.0 % of 21 samples
+  ok   x02    basil   100.0 % of 23 samples
+  ok   x03    pip     100.0 % of 41 samples
+  ok   x04    momo    100.0 % of 47 samples
+  ok   x05    basil   100.0 % of 48 samples
+  ok   x06    glitch  100.0 % of 47 samples
+  ok   x07    okafor  100.0 % of 48 samples
+  ok   x08    basil   100.0 % of 49 samples
+  ok   k01    pip     100.0 % of 33 samples
+  ok   k02    lakshmi 100.0 % of 61 samples
+  ok   k03    jun     100.0 % of 26 samples
+  ok   k04    momo    100.0 % of 42 samples
+  ok   k05    lola    100.0 % of 75 samples
+  ok   k06    basil   100.0 % of 44 samples
+  ok   k07    basil   100.0 % of 37 samples
+  ok   k08    leo     100.0 % of 27 samples
+  ok   k09    diaz    100.0 % of 21 samples
+  ok   k10    basil   100.0 % of 25 samples
+  ok   k11    lakshmi 100.0 % of 44 samples
+  ok   k12    bea     100.0 % of 28 samples
+  ok   z03    glitch  100.0 % of 37 samples
+  ok   z04    glitch  100.0 % of 58 samples
+  ok   z05    glitch  100.0 % of 48 samples
+  ok   z06    stranger 100.0 % of 47 samples
+  ok   z07    stranger 100.0 % of 56 samples
+  ok   z08    glitch  100.0 % of 14 samples
+  ok   z09    glitch  100.0 % of 78 samples
+  ok   e01    pip     100.0 % of 66 samples
+  ok   e02    momo    100.0 % of 29 samples
+  ok   e03    basil   100.0 % of 11 samples
+  ok   e05    glitch  100.0 % of 42 samples
+  ok   e06    stranger 100.0 % of 44 samples
+
+(v) shot lengths (<= 10 s)
+  longest shot 10.00 s (shot 150, CARD (no line): the end card, with the small print: Never walk, play or drive in flood water. Don't drink it. Wash with soap and clean water after touching it. See a doctor if a cut gets red or you feel ill after a flood.); mean 4.34 s
+
+(vi) camera moves (<= 2 in the episode)
+  MOVE shot 49 216.34-218.56: MOVE 1 (camera move 1 of 2): Sparkle Warp: Momo shrinks and drops inside the closed plastic jug bobbing in the tub (FWOOM!)
+  MOVE shot 73 317.09-319.50: MOVE 2 (camera move 2 of 2): Sparkle Warp: Pip shrinks onto the wet towel round Arun's hand (FWOOM!)
+  2 move(s)
+
+(+) GLITCH >= 60 px from every buddy (painted body boxes)
+  ok: GLITCH is never within 60 px of a buddy
+
+(+) no frozen pose (same pixels > 1.0 s) and no still raised arm (> 1.5 s)
+  FAIL shot 134: glitch frozen (same pixels) 5.3 s, 569.60-574.87 (glitch_v3idle)
+  FAIL shot 137: glitch frozen (same pixels) 2.4 s, 583.07-585.50 (glitch_v3idle)
+  FAIL shot 139: glitch frozen (same pixels) 3.3 s, 594.33-597.63 (glitch_v3idle)
+  FAIL shot 144: glitch frozen (same pixels) 2.0 s, 613.27-615.27 (glitch_v3idle)
+
+(+) GLITCH's screen eyes never covered by his screen readout
+  ok: his eyes are clear in all 1112 samples where he is on screen
+
+(+) art: Basil painted only (basil_*); no code hat; Pip's goggles whole
+  ok: all 1315 Basil sprite draws come from basil_*
+  ok: no code-drawn hat anywhere
+  ok: Pip's goggles whole in all 0 samples where he is on screen
+
+(+) every scene opens on its WIDE (or a full-frame INS / CARD)
+  ok   cold: opens on shot 1 WIDE
+  ok   title: opens on shot 15 CARD
+  ok   a1: opens on shot 17 CARD
+  ok   man1: opens on shot 36 WIDE
+  FAIL ride1: opens on shot 49 MOVE
+  ok   hou1: opens on shot 56 WIDE
+  ok   brk1: opens on shot 64 CARD
+  ok   a2: opens on shot 66 WIDE
+  FAIL ride2: opens on shot 73 MOVE
+  ok   man2: opens on shot 85 WIDE
+  ok   brk2: opens on shot 94 CARD
+  ok   a3: opens on shot 96 WIDE
+  ok   clim: opens on shot 105 CARD
+  ok   close: opens on shot 128 WIDE
+  ok   void: opens on shot 130 WIDE
+  ok   end: opens on shot 140 CARD
+  ok   : opens on shot 144 WIDE
+  ok   sub: opens on shot 149 WIDE
+  ok   endc: opens on shot 150 CARD
+
+SUMMARY: FAILS: (+) 6
+  cuts inside lines: 0 · cropped faces/hats/bubbles/sound-words: 0 runs · longest shot 10.00 s · moves 2
+  (+) shot 134: glitch frozen 5.3 s (569.60-574.87, glitch_v3idle)
+  (+) shot 137: glitch frozen 2.4 s (583.07-585.50, glitch_v3idle)
+  (+) shot 139: glitch frozen 3.3 s (594.33-597.63, glitch_v3idle)
+  (+) shot 144: glitch frozen 2.0 s (613.27-615.27, glitch_v3idle)
+  (+) scene ride1 opens on MOVE
+  (+) scene ride2 opens on MOVE

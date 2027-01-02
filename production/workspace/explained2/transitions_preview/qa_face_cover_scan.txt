@@ -1,0 +1,2 @@
+faces wrapped: buddies + limHead, limHeadBox, snailV2, chilliFaceBox, glitchFaceBox; 10 fps; a face counts as covered at 12 %
+no face covered

@@ -1,0 +1,1 @@
+cast2(0, "fog", 400, 700, 400, { still: 1, pose: "standF", _test: { extraArm: 1 } })

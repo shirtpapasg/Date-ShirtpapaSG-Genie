@@ -1,0 +1,8 @@
+// dupcheck.js: every top-level const / let / function name of the scripts page.html loads; prints names declared twice (a second const stops the page)
+const fs = require('fs'), path = require('path'); const html = fs.readFileSync(path.join(__dirname, 'page.html'), 'utf8'); const seen = {}; let bad = 0;
+for (const m of html.matchAll(/<script src="([^"]+)"/g)) { const f = path.join(__dirname, m[1]); if (!fs.existsSync(f)) continue; const src = fs.readFileSync(f, 'utf8');
+  for (const d of src.matchAll(/^(const|let|function|var)\s+([A-Za-z0-9_$]+)/gm)) { if (d[1] === 'function' || d[1] === 'var') { if (seen[d[2]] && seen[d[2]].k !== 'function' && seen[d[2]].k !== 'var') { console.log('DUP', d[2], seen[d[2]].f, m[1]); bad++; } seen[d[2]] = seen[d[2]] || { k: d[1], f: m[1] }; continue; }
+    if (seen[d[2]]) { console.log('DUP', d[2], seen[d[2]].f, m[1]); bad++; } else seen[d[2]] = { k: d[1], f: m[1] }; }
+  for (const ln of src.split('\n')) { if (!/^const\s/.test(ln)) continue; const flat = ln.replace(/`(?:[^`\\]|\\.)*`|"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/g, 'S'); let depth = 0, cur = '', first = true; const parts = []; for (const ch of flat) { if ('([{'.includes(ch)) depth++; if (')]}'.includes(ch)) depth--; if (ch === ',' && depth === 0) { parts.push(cur); cur = ''; } else if (ch === ';' && depth === 0) break; else cur += ch; } parts.push(cur);
+    for (const q of parts.slice(1)) { const mm = q.match(/^\s*([A-Za-z0-9_$]+)\s*=[^=>]/); if (!mm) continue; if (seen[mm[1]]) { console.log('DUP', mm[1], seen[mm[1]].f, m[1]); bad++; } else seen[mm[1]] = { k: 'const', f: m[1] }; } } }
+console.log('duplicates:', bad);

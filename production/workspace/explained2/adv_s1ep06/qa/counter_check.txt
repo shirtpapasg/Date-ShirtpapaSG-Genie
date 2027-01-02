@@ -1,0 +1,14 @@
+COUNTER-EXAMPLE CHECK (every wrong idea answered within 5 s of the wrong statement)
+  ok   c07 (fog,   44.51-  49.73) "One puff, pests gone! Thirty dollars a bed. No chores, no checking!"
+         -> counter c08 (basil) at   53.37: gap after the wrong line 3.64 s, start to start 8.86 s
+  ok   a102 (glitch,   74.59-  80.26) "Upgrade accepted! All bugs are mosquitoes. Fogging all bugs!"
+         -> counter a103 (pip) at   80.64: gap after the wrong line 0.39 s, start to start 6.06 s
+  ok   a202 (glitch,  203.63- 210.62) "Attention, hall! The fog killed the flying ones. It is over. Stop the checks!"
+         -> counter a203 (momo) at  211.01: gap after the wrong line 0.38 s, start to start 7.37 s
+  ok   a215 (fog,  282.23- 288.24) "Why work? You've lost enough. I fog again on Friday. Thirty a bed."
+         -> counter a216 (momo) at  291.69: gap after the wrong line 3.45 s, start to start 9.46 s
+  ok   a303 (glitch,  320.41- 326.36) "All still water is bad. Draining the pond. This time I am helping!"
+         -> counter a304 (momo) at  326.75: gap after the wrong line 0.39 s, start to start 6.34 s
+  later a217 (fog,  294.99- 300.68) "You want still water? That filthy pond goes next. Still water is still water."
+         -> answered LATER, as the script has it, by a304 (momo) at  326.75 (26.1 s after); its bubble carries the orange ? from its first frame
+SUMMARY: 5 wrong ideas answered at once, 1 answered later by the script, 0 over 5 s: PASS

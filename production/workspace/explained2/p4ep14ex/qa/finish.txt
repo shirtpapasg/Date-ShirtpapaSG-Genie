@@ -1,0 +1,7 @@
+p4ep14_ex.mp4 265.666667 s
+    I:         -16.1 LUFS
+decode check:
+decode errors: 0
+    Peak:       -3.8 dBFS
+1920,1080,30/1,7970
+FINISHED

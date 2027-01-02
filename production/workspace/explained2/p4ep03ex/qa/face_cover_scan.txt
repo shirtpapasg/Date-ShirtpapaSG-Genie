@@ -1,0 +1,3 @@
+faces wrapped: buddies + limHead, limHeadBox, snailV2, chilliFaceBox, glitchFaceBox; 5 fps; a face counts as covered at 12 %
+195.80-195.80 s answer     basil     face under card  "1" (30 %)
+1 face-cover run(s)

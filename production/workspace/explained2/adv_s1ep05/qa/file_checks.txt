@@ -1,0 +1,18 @@
+== adv_s1ep05_body.mp4
+630.683333,166939396
+h264,1920,1080,yuv420p,60/1,37841
+aac,48000,2
+    I:         -16.0 LUFS
+    Peak:       -3.6 dBFS
+decode errors: 0
+silence over 2 s (below -50 dB):
+black over 2 s:
+== adv_s1ep05_full.mp4
+648.704362,167591384
+h264,1920,1080,yuv420p,60/1,38921
+aac,48000,2
+    I:         -16.0 LUFS
+    Peak:       -3.6 dBFS
+decode errors: 0
+silence over 2 s (below -50 dB):
+black over 2 s:

@@ -1,0 +1,5 @@
+/dev/shm/adv_s1ep05/adv_s1ep05_body.mp4: 2523 frames at 4 fps; 157 shots (cuts found in the picture)
+moving shots (camera travel > 24 px on 3+ frames in a row): 1 (allowed: 2)
+   600.25 -  604.25  travel up to     28 px
+still shots: 156; the largest travel in a still shot: 43 px (single frames: shakes, animation)
+RESULT: PASS

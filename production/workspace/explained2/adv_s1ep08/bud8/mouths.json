@@ -1,0 +1,121 @@
+{
+"basil_explain": {
+"frames": [
+"m1",
+"m2"
+],
+"open": 0
+},
+"basil_smile": {
+"frames": [
+"m1",
+"m2"
+],
+"open": 0
+},
+"basil_thumbsup": {
+"frames": [
+"m1",
+"m2"
+],
+"open": 0
+},
+"basil_wave": {
+"frames": [
+"m1",
+"m2"
+],
+"open": 0
+},
+"basil_worried": {
+"frames": [
+"m1",
+"m2"
+],
+"open": 0
+},
+"momo_gasp": {
+"frames": [
+"m0",
+"m1"
+],
+"open": 1
+},
+"momo_stand": {
+"frames": [
+"m1",
+"m2"
+],
+"open": 0
+},
+"momo_thumbsup": {
+"frames": [
+"m1",
+"m2"
+],
+"open": 0
+},
+"momo_wave": {
+"frames": [
+"m1",
+"m2"
+],
+"open": 0
+},
+"momo_wave2": {
+"frames": [
+"m1",
+"m2"
+],
+"open": 0
+},
+"momo_worried": {
+"frames": [
+"m1",
+"m2"
+],
+"open": 0
+},
+"pip_gasp": {
+"frames": [
+"m0",
+"m1"
+],
+"open": 1
+},
+"pip_present": {
+"frames": [
+"m1",
+"m2"
+],
+"open": 0
+},
+"pip_reach": {
+"frames": [
+"m1",
+"m2"
+],
+"open": 0
+},
+"pip_smile": {
+"frames": [
+"m1",
+"m2"
+],
+"open": 0
+},
+"pip_thumbsup": {
+"frames": [
+"m1",
+"m2"
+],
+"open": 0
+},
+"pip_worried": {
+"frames": [
+"m1",
+"m2"
+],
+"open": 0
+}
+}

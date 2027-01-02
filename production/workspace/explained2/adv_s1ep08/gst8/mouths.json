@@ -1,0 +1,135 @@
+{
+"arun_arm_forward": {
+"frames": [
+"m1",
+"m2"
+],
+"open": 0
+},
+"arun_arm_forward_g": {
+"frames": [
+"m1",
+"m2"
+],
+"open": 0
+},
+"arun_palm": {
+"frames": [
+"m1",
+"m2"
+],
+"open": 0
+},
+"arun_side": {
+"frames": [
+"m1",
+"m2"
+],
+"open": 0
+},
+"arun_tray": {
+"frames": [
+"m1",
+"m2"
+],
+"open": 0
+},
+"bea_kneel_cup": {
+"frames": [
+"m1",
+"m2"
+],
+"open": 0
+},
+"kuya_jun_front": {
+"frames": [
+"m1",
+"m2"
+],
+"open": 0
+},
+"kuya_jun_hands_head": {
+"frames": [
+"m0",
+"m1"
+],
+"open": 1
+},
+"kuya_jun_pole": {
+"frames": [
+"m1",
+"m2"
+],
+"open": 0
+},
+"kuya_jun_side": {
+"frames": [
+"m1",
+"m2"
+],
+"open": 0
+},
+"lakshmi_front": {
+"frames": [
+"m1",
+"m2"
+],
+"open": 0
+},
+"lakshmi_side": {
+"frames": [
+"m1",
+"m2"
+],
+"open": 0
+},
+"leo_crawl": {
+"frames": [
+"m1",
+"m2"
+],
+"open": 0
+},
+"lola_nena_kneel_reach": {
+"frames": [
+"m1",
+"m2"
+],
+"open": 0
+},
+"mrs_diaz_crawl": {
+"frames": [
+"m1",
+"m2"
+],
+"open": 0
+},
+"mrs_diaz_sit": {
+"frames": [
+"m1",
+"m2"
+],
+"open": 0
+},
+"okafor_arm_forward": {
+"frames": [
+"m1",
+"m2"
+],
+"open": 0
+},
+"okafor_front": {
+"frames": [
+"m1",
+"m2"
+],
+"open": 0
+},
+"okafor_side": {
+"frames": [
+"m1",
+"m2"
+],
+"open": 0
+}
+}

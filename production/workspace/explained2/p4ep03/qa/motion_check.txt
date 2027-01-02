@@ -1,0 +1,5 @@
+/dev/shm/p4ep03v3/camprobe_final.json: 105 shots; camera travel inside a shot > 2 px = a MOVING shot
+moving shots: 1 (allowed: 2, each one of the listed MOVES)
+   186.07 -  188.50  travel 7342.5 px  listed MOVE  MOVE: the dive into the leaf (the journey starts)
+still shots: 104; the largest travel in a still shot: 0.00 px
+RESULT: PASS

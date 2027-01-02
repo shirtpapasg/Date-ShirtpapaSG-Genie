@@ -1,0 +1,4 @@
+(() => { const t = MK("boots") + 3, ry = (x) => 1040 - .49 * (x - 200); let s = st("climbn", cam6(960, 540, 1)), F = "";
+ for (let i = 0; i < 8; i++) { const u = (7 - i) / 7, x = lerp(400, 1080, u), hh = lerp(250, 168, u), hx = x + .22 * hh, y = ry(hx) + .56 * hh + .42 * .22 * hh;
+  F += cast2(t, i, x, y, hh, { pose: "walk", ph: i * 2.3 + .6, slope: .42, lean: 6, pack: PACKS[i % 8], hN: B2W(x, y, hh, [hx, ry(hx)]) }); }
+ return s + F; })()

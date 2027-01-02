@@ -1,0 +1,91 @@
+S1 EP8 buddy poses (bud8check.js): shot, id, Pip, Momo, Basil (blank = not in the shot)
+  2  c01          gasp+gasp_m1+gasp_m0            
+  4  c02                     gasp+gasp_m1+gasp_m0 
+  6  c03                                worried+worried_m2+worried_m1
+  9  c06          worried    worried    worried
+ 10  c07          worried+worried_m2+worried_m1            
+ 11  c08                     worried+worried_m1+worried_m2 
+ 12  c09                                worried+worried_m2+worried_m1
+ 14  c11          reach+reach_m2+reach_m1            
+ 19  a02          smile+smile_m2+smile_m1            
+ 22  a05                     wave2+wave2_m2+wave2_m1 
+ 23  a06                                explain+explain_m2+explain_m1
+ 25  [smash]      gasp                  
+ 27  a09          smile+smile_m2+smile_m1            
+ 28  a10          present+present_m2+present_m1            
+ 29  a11          present+present_m1+present_m2            
+ 30  [rip]        worried               
+ 33  a13          present+present_m2+present_m1            
+ 35  a15          smile+smile_m2+smile_m1            
+ 36  m01                     worried    
+ 37  m02                     stand+stand_m2+stand_m1 
+ 40  m05                                explain+explain_m1+explain_m2
+ 41  m06          present+present_m2+present_m1            
+ 42  m07                     gasp+gasp_m1+gasp_m0 
+ 43  [glug]                  gasp       
+ 45  m09                     stand+stand_m1+stand_m2 
+ 47  [plop]                  stand      
+ 48  m11                     wave+wave_m2+wave_m1 
+ 49  [shrinkr1]              stand      
+ 50  r01                     wave+wave_m2+wave_m1 
+ 51  r02                     wave+wave_m1+wave_m2 
+ 52  [hiss]                  gasp       
+ 53  r03                     worried+worried_m2+worried_m1 
+ 54  [popr1]                 stand      
+ 55  r04                     wave+wave_m1+wave_m2 
+ 56  h01                                wave+wave_m1+wave_m2
+ 58  h03                                explain+explain_m2+explain_m1
+ 59  h04                                smile+smile_m2+smile_m1
+ 60  h05                                smile
+ 61  h06                                smile+smile_m1+smile_m2
+ 62  h07                                explain+explain_m2+explain_m1
+ 63  h08                                thumbsup+thumbsup_m2+thumbsup_m1
+ 67  b02          reach+reach_m1+reach_m2            
+ 69  b04                                explain+explain_m2+explain_m1
+ 70  b05                     wave+wave_m2+wave_m1 
+ 72  b07          smile+smile_m1+smile_m2            
+ 73  [shrinkr2]   smile                 
+ 74  s01          present+present_m2+present_m1            
+ 75  s02          worried+worried_m1+worried_m2            
+ 76  s03          present+present_m1+present_m2            
+ 77  s04          worried+worried_m1+worried_m2            
+ 78  [whoosh2]    smile                 
+ 79  s05          thumbsup+thumbsup_m2+thumbsup_m1            
+ 80  [popr2]      smile                 
+ 81  s06          smile+smile_m2+smile_m1            
+ 82  s07          smile+smile_m2+smile_m1            
+ 84  s09          smile+smile_m1+smile_m2            
+ 87  n03                     wave2+wave2_m2+wave2_m1 
+ 88  n04          present+present_m2+present_m1            
+ 89  n05                     wave+wave_m1+wave_m2 
+ 90  n06                     worried+worried_m1+worried_m2 
+ 93  n09                     stand+stand_m2+stand_m1 
+ 96  x01                                worried+worried_m1+worried_m2
+ 97  x02                                smile+smile_m2+smile_m1
+ 98  x03          present+present_m2+present_m1            
+ 99  x04                     thumbsup+thumbsup_m1+thumbsup_m2 
+100  x05                                explain+explain_m2+explain_m1
+102  x07                                smile
+103  x08                                smile+smile_m1+smile_m2
+106  [splash1]    reach                 
+107  k01          reach+reach_m1+reach_m2            
+110  [splash2]               stand      
+113  k04                     stand+stand_m1+stand_m2 
+114  k05                     stand      
+115  [alarm]                            worried
+116  k06                                smile+smile_m1+smile_m2
+118  k07                                explain+explain_m2+explain_m1
+121  [carloss]                          worried
+122  k10                                wave+wave_m1+wave_m2
+123  [boat]                             wave
+124  [cheer1]     thumbsup              
+126  [cheer2]                thumbsup   
+130  z03          thumbsup   wave2      wave
+141  e01          present+present_m2+present_m1 stand      smile
+142  e02                     wave+wave_m2+wave_m1 
+143  e03                                thumbsup+thumbsup_m1+thumbsup_m2
+144  e04          thumbsup+thumbsup_m2+thumbsup_m1 thumbsup+thumbsup_m2+thumbsup_m1 thumbsup+thumbsup_m1+thumbsup_m2
+147  [blooper]                          laugh
+149  [sub]        thumbsup   wave2      wave
+uses per picture: basil_explain 7, basil_explain_m1 7, basil_explain_m2 7, basil_laugh 1, basil_smile 8, basil_smile_m1 5, basil_smile_m2 5, basil_thumbsup 3, basil_thumbsup_m1 3, basil_thumbsup_m2 3, basil_wave 5, basil_wave_m1 2, basil_wave_m2 2, basil_worried 6, basil_worried_m1 3, basil_worried_m2 3, momo_gasp 4, momo_gasp_m0 2, momo_gasp_m1 2, momo_stand 10, momo_stand_m1 4, momo_stand_m2 4, momo_thumbsup 3, momo_thumbsup_m1 2, momo_thumbsup_m2 2, momo_wave 7, momo_wave2 4, momo_wave2_m1 2, momo_wave2_m2 2, momo_wave_m1 7, momo_wave_m2 7, momo_worried 5, momo_worried_m1 3, momo_worried_m2 3, pip_gasp 2, pip_gasp_m0 1, pip_gasp_m1 1, pip_present 9, pip_present_m1 9, pip_present_m2 9, pip_reach 4, pip_reach_m1 3, pip_reach_m2 3, pip_smile 10, pip_smile_m1 7, pip_smile_m2 7, pip_thumbsup 5, pip_thumbsup_m1 2, pip_thumbsup_m2 2, pip_worried 5, pip_worried_m1 3, pip_worried_m2 3
+BUDDY POSE CHECK: 3967 buddy draws in 88 shots; not an official picture or something drawn over it: 0

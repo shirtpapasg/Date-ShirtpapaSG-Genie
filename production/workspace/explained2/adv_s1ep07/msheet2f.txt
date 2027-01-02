@@ -1,0 +1,20 @@
+(() => { const L = (x, y, s, z = 22) => T(x, y, s, z, "#F0E6D2", { a: "start", w: 1500 }), W = B2W, cap = (x, y, s) => T(x, y, s, 16, "#DCE3EA", { a: "middle", w: 300 });
+ let s = `<rect width="1920" height="1080" fill="#5B6472"/><rect x="0" y="372" width="1920" height="6" fill="#4A525E"/><rect x="0" y="748" width="1920" height="6" fill="#4A525E"/>`;
+ s += L(20, 30, "FRONT VIEW: shoulders. Each sleeve starts at the shoulder corner and hangs outside the body. No disc, no ring.");
+ const g = 350, h = 268, who = ["ayu", "guide", "lee", "siti", "climber", "ranger", "fog"], nm = ["Ayu", "Guide Joanis", "Mr Lee", "Siti", "a climber", "a ranger", "Gadget Seller"];
+ who.forEach((w, i) => { const x = 110 + i * 262; s += cast2(0, w, x, g, h, { still: 1, pose: "standF" }) + cap(x, g + 16, nm[i]); });
+ s += L(20, 402, "THREE-QUARTER VIEW (q): near shoulder outside the body, far arm mostly hidden; standing and walking");
+ const g2 = 728; who.forEach((w, i) => { const x = 100 + i * 180; s += cast2(0, w, x, g2, h, { still: 1, q: 1 }); });
+ s += cast2(0, "ayu", 1400, g2, h, { still: 1, q: 1, pose: "walk", ph: 1 }) + cast2(0, "guide", 1570, g2, h, { still: 1, q: 1, pose: "walk", ph: 2.6, pack: "#8A5A3A" }) + cast2(0, "lee", 1760, g2, h, { still: 1, q: 1, flip: 1 });
+ s += L(20, 780, "FRONT POSES: arms down (side view for scale), waving, pointing, mug, hand on hip, rope, seated; JOINTS diagram");
+ const g3 = 1062, h3 = 250, H3 = 110 * B2K(h3), fx = (i) => 250 + i * 200;
+ s += cast2(0, "lee", 90, g3, h3, { still: 1 }) + cast2(0, "lee", fx(0), g3, h3, { still: 1, pose: "standF" });
+ s += cast2(0, "ayu", fx(1), g3, h3, { still: 1, pose: "standF", mood: "calm", hF: W(fx(1), g3, h3, [fx(1) + .95 * H3, g3 - 3.75 * H3]) });
+ s += cast2(0, "guide", fx(2), g3, h3, { still: 1, pose: "standF", handF: "point", hF: W(fx(2), g3, h3, [fx(2) + 1.25 * H3, g3 - 3.1 * H3]), aimF: W(fx(2), g3, h3, [fx(2) + 3 * H3, g3 - 3.3 * H3]) });
+ const mug = `<g transform="translate(0 4) scale(${n2(1 / B2K(h3))})"><path d="M10 -6 q12 2 10 12 q-2 8 -12 6" fill="none" stroke="${INK4}" stroke-width="3"/><rect x="-11" y="-13" width="22" height="26" rx="4" fill="#F4F1EA" stroke="${INK4}" stroke-width="2.5"/></g>`;
+ s += cast2(0, "lee", fx(3), g3, h3, { still: 1, pose: "standF", hN: W(fx(3), g3, h3, [fx(3) - .1 * H3, g3 - 2.35 * H3]), heldN: mug });
+ s += ropeP([fx(4) - 130, g3 - 2.35 * H3], [fx(4) + 130, g3 - 2.35 * H3], 0, 9) + cast2(0, "climber", fx(4), g3, h3, { still: 1, pose: "standF", hN: W(fx(4), g3, h3, [fx(4) - .3 * H3, g3 - 2.35 * H3]), hF: W(fx(4), g3, h3, [fx(4) + .3 * H3, g3 - 2.35 * H3]) });
+ s += cast2(0, "siti", fx(6) + 20, g3, h3, { still: 1, pose: "standF", hN: W(fx(6) + 20, g3, h3, [fx(6) + 20 - .43 * H3, g3 - 2.2 * H3]) });
+ const jx = 1810, jh = 250; s += cast2(0, "guide", jx, g3, jh, { still: 1, pose: "standF", joints: 1, hF: W(jx, g3, jh, [jx + .95 * 110 * B2K(jh), g3 - 2.5 * 110 * B2K(jh)]) }) + `<circle cx="1590" cy="${g3 - 190}" r="7" fill="#2F6BFF"/><circle cx="1590" cy="${g3 - 160}" r="7" fill="#FF9A2E"/>` + T(1604, g3 - 184, "shoulder pivot", 15, "#DCE3EA", { a: "start", w: 200 }) + T(1604, g3 - 154, "elbow pivot", 15, "#DCE3EA", { a: "start", w: 200 }) + T(1582, g3 - 124, "dots: this diagram only", 13, "#B9C2CC", { a: "start", w: 200 });
+ s += cast2(0, "ayu", fx(5) + 40, g3 - .9 * H3, h3, { still: 1, pose: "sitF", strap: 1 });
+ return s; })()

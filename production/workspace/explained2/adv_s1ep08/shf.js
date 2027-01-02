@@ -1,0 +1,8 @@
+// shf.js <outdir> <shot>@<f1>,<f2>... [...]: stills of chosen shots at chosen fractions of their length (s<shot>_<pct>.jpg, 960 wide), then one tiled sheet (sheet.jpg via tile.py)
+const { chromium } = require('playwright'); const path = require('path'), fs = require('fs'), { execSync } = require('child_process');
+(async () => { const [out, ...specs] = process.argv.slice(2); const br = await chromium.launch({ ignoreDefaultArgs: ['--disable-dev-shm-usage'] }); const p = await br.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: .5 });
+  p.on('pageerror', e => console.log('PAGEERR', e.message)); p.on('console', m => { if (m.type() === 'warning') console.log('WARN', m.text()); }); await p.goto('file://' + path.resolve(__dirname, 'page.html') + '?part=1'); await p.waitForFunction(() => window.READY === true, null, { timeout: 90000 }); fs.mkdirSync(out, { recursive: true });
+  const shots = await p.evaluate(() => SHOTLIST().map((s) => ({ i: s.i, t0: s.t0, t1: s.t1 }))), files = [];
+  for (const sp of specs) { const [i, fs_ = '.5'] = sp.split('@'), s = shots.find((q) => q.i === +i); for (const f of fs_.split(',')) { const t = s.t0 + (s.t1 - s.t0) * +f, e = await p.evaluate(t => { try { window.render(t); return null; } catch (x) { return x.message + ' ' + String(x.stack).split('\n').slice(1, 4).join(' | '); } }, t); if (e) console.log('ERR shot', i, e);
+      const fn = path.join(out, `s${i}_${Math.round(+f * 100)}.jpg`); await p.screenshot({ path: fn, type: 'jpeg', quality: 80 }); files.push(fn); } }
+  await br.close(); execSync(`python3 ${path.join(__dirname, 'tile.py')} ${path.join(out, 'sheet.jpg')} ${process.env.COLS || 3} ${files.join(' ')}`); })();

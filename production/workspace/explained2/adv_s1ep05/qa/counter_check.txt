@@ -1,0 +1,12 @@
+COUNTER-EXAMPLE CHECK (every wrong idea answered within 5 s of the wrong statement)
+  ok   a101 (glitch,   53.25-  57.95) "Fuzz is just dirt! Wipe it off, and the bread is fine!"
+         -> counter a102 (pip) at   58.38: gap after the wrong line 0.43 s, start to start 5.13 s
+  ok   a118 (glitch,  143.81- 148.61) "But warm and sealed keeps food safe! The Supplier said so!"
+         -> counter a119 (momo) at  149.04: gap after the wrong line 0.42 s, start to start 5.22 s
+  ok   b03 (glitch,  191.41- 195.54) "That's clear water. Clear water is clean water!"
+         -> counter b04 (pip) at  195.97: gap after the wrong line 0.42 s, start to start 4.56 s
+  ok   d05 (glitch,  350.92- 356.10) "Upgrade accepted! All germs are bad. Zap them all!"
+         -> counter d06 (ahma) at  357.84: gap after the wrong line 1.74 s, start to start 6.92 s
+  ok   d19 (basil,  430.34- 433.74) "Mouldy means bin! Like the bread! Throw it all away!"
+         -> counter d20 (ahma) at  434.16: gap after the wrong line 0.42 s, start to start 3.82 s
+SUMMARY: 5 wrong ideas, 0 over 5 s: PASS

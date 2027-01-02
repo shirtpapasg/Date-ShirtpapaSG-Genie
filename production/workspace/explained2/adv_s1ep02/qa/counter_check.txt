@@ -1,0 +1,10 @@
+COUNTER-EXAMPLE CHECK (every wrong idea answered within 5 s of the wrong statement)
+  ok   c09 (glitch,   39.13-  46.94) "Easy! Green things are plants. Basil is green. So Basil is a plant!"
+         -> counter c10 (momo) at   47.36: gap after the wrong line 0.42 s, start to start 8.22 s
+  ok   a101 (glitch,   72.47-  79.17) "But I did compare! The grasshopper and the leaf are both green. Same group!"
+         -> counter a102 (basil) at   79.59: gap after the wrong line 0.42 s, start to start 7.12 s
+  ok   b02 (glitch,  272.26- 277.59) "They grow out of the ground, so they're plants. Plants need light to make food!"
+         -> counter b03 (basil) at  278.01: gap after the wrong line 0.43 s, start to start 5.76 s
+  ok   d01 (glitch,  470.13- 475.23) "Nobody can see a bacterium. If I can't see it, it isn't there!"
+         -> counter d02 (pip) at  475.66: gap after the wrong line 0.42 s, start to start 5.52 s
+SUMMARY: 4 wrong ideas, 0 over 5 s: PASS

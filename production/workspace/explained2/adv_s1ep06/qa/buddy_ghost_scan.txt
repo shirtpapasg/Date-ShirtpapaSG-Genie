@@ -1,0 +1,14 @@
+cold>title                   61.83 s  ok
+title>a1                     65.63 s  ok
+a1>ride1                    135.78 s  ok
+ride1>a1b                   183.60 s  ok
+a1b>a2                      194.84 s  ok
+a2>a3                       303.95 s  ok
+a3>ride2                    344.39 s  ok
+ride2>a3b                   381.64 s  ok
+a3b>clim                    443.40 s  ok
+clim>day7                   557.41 s  ok
+day7>close                  606.30 s  ok
+close>sub                   641.65 s  ok
+sub>endc                    649.25 s  ok
+no buddy ghosting
