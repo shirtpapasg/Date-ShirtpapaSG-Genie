@@ -1,4 +1,4 @@
-You are writing the script of ONE NEW episode of "TheOneApp, Explained", a YouTube science series for Singapore Primary 6 pupils (age 11-12): What Happens When More Birds Arrive? P6 EP26, full title "Food Webs: Population, Increase, Decrease | P6 EP26". It has not been built yet. You get two things at the end of this message:
+You are writing the script of ONE NEW episode of "TheOneApp, Explained", a YouTube science series for Singapore Primary 6 pupils (age 11-12): P6 EP26, full title "What Happens When More Birds Arrive? Food Webs: Population, Increase, Decrease | P6 EP26". It has not been built yet. You get two things at the end of this message:
 (A) "=== THE PLAN: p6_ep26_explained_script.md ===": the teacher-approved plan (beats, timings, key words, cards, spot-the-mistake, payoff, close). It was written the OLD way, with Heart explaining. Keep its content, order, key words, cards, spot-the-mistake, payoff and close, but turn every explanation into a Socratic exchange.
 (B) "=== FORMAT TEMPLATE: P6 EP6 script.py ===": a built P6 episode, already written the Socratic way. Your output must be a script.py in EXACTLY this Python format.
 
@@ -429,7 +429,7 @@ cards (same words, same readers), Momo's three statements, the payoff, KEYWORDS,
 No new scenes, and every v1 cue name (kw and mark) is still used once, in the v1 order, so the art keeps its timing. About 150 spoken lines
 (unisons counted). The table of concepts is in SCRIPT_v2_socratic.md.
 
-v1: Same Speed, More Passengers: Which Has More Energy? P6 EP6 "Kinetic Energy: Speed, Mass | P6 EP6", the NEW TheOneApp,
+v1: P6 EP6 "Same Speed, More Passengers: Which Has More Energy? Kinetic Energy: Speed, Mass | P6 EP6", the NEW TheOneApp,
 Explained episode for P6 EP6 (10 Dec 2026). Built line for line from the build-ready script (vault
 Plans/videos/P6-new/p6_ep06_explained_script.md, 30 Nov 2026, v6 format) on the template ../p6ep03ex/ (copied; never edited). There is NO old
 P6 film on this topic (the P6-new README: EP6 is a new entry, no. 6 in TheOneApp): nothing old is touched, no `was`.
