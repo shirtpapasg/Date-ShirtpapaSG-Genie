@@ -106,16 +106,40 @@ def worried(name, frame=0):
         mo = max([c for c in C if c["cy"] > ey + 30 and c["w"] > c["h"] * 2], key=lambda c: c["w"]); front_mouth(a, mo, frame)
     a[..., 3] = src[..., 3]; return src, a, (eyes, brows)
 
-def basil_worry():
-    """Basil's worried picture with SMALL talking mouths (bud8/basil_worry*.png). The series' own talking frames of basil_worried open the whole
-    mouth line into a wide grin, which reads as happy in a storm; here only the middle of his own mouth line opens, a little, so the worried
-    corners stay as painted. basil_worried*.png are not touched."""
+BASIL_NOSE = {"basil_worried": ((606, 178), (680, 169)), "basil_explain": ((592, 161), (655, 144)), "basil_smile": None}   # his two nostrils (picture pixels, read off the paintings)
+def basil_lip(top, xm, drop):
+    """The teacher's Basil mouth rule: the lower lip is ONE round smooth U from the painted line's left corner to its right corner, and its LOWEST
+    point sits straight under the point midway between his nostrils (x = xm), `drop` pixels under the lower corner. Both sides are level at the bottom,
+    so they join without a bend."""
+    (x0, y0), (x1, y1) = top[0], top[-1]; yb = max(y0, y1) + drop; out = []
+    for x, y in top:
+        u = min(1, max(0, (x - x0) / (xm - x0) if x <= xm else (x1 - x) / (x1 - xm))); yc = y0 if x <= xm else y1
+        out.append((x, yc + (yb - yc) * (math.sin(math.pi / 2 * u) ** .8 if x <= xm else (1 - (1 - u) ** 2.4) ** (1 / 2.4))))   # the short side is a round quarter, as the right side of his approved open mouth
+    return out
+def basil_worry(sheet=None):
+    """bud8/basil_worry*.png: Basil's worried painting with talking mouths made to the teacher's rule (see basil_lip). The corners are the ends of
+    his painted worried mouth line, the brows stay worried, and the mouth is kept shallow (8 px and 24 px under the lower corner; the series'
+    own frames of this pose hang 66 and 97 px and read as a grin). basil_worried*.png are not touched."""
     import make_mouths8 as mm; Bd = os.path.join(HERE, "bud8"); base = np.array(Image.open(os.path.join(Bd, "basil_worried.png")).convert("RGBA"))
-    Image.fromarray(base, "RGBA").save(os.path.join(Bd, "basil_worry.png"), optimize=True); S = dict(mm.MOUTHS["bud8/basil_worried"]); S.update(span=(520, 668), d=(24, 42)); outs = [base]
+    Image.fromarray(base, "RGBA").save(os.path.join(Bd, "basil_worry.png"), optimize=True); S0 = mm.MOUTHS["bud8/basil_worried"]; xa, xb = S0["span"]
+    top = [p for p in mm.trace(base[..., :3], S0["seed"], xa - 6, xb + 6) if xa <= p[0] <= xb]; n1, n2 = BASIL_NOSE["basil_worried"]; xm = (n1[0] + n2[0]) / 2
+    S = dict(S0); S["bot"] = tuple(basil_lip(top, xm, d)[1:-1] for d in (8, 24)); outs = [base]; low = []
     for i, tag in enumerate(("m1", "m2")):
         im = base.copy(); mm.lens_mouth(im, "basil", S, i); im[..., 3] = base[..., 3]; Image.fromarray(im, "RGBA").save(os.path.join(Bd, "basil_worry_%s.png" % tag), optimize=True); outs.append(im)
+        g = [top[0]] + list(S["bot"][i]) + [top[-1]]; yb = np.interp([p[0] for p in top], [p[0] for p in g], [p[1] for p in g]); yb = np.convolve(np.pad(yb, 6, mode="edge"), np.ones(13) / 13, "valid")   # the lip as lens_mouth lays it
+        k = int(np.argmax(yb)); low.append((top[k][0], float(yb[k]), float(yb[k] - top[k][1])))
+    print("basil_worry: nostrils", n1, n2, "midpoint x = %.0f; lowest point of the lower lip: half-open x = %.0f (opening %.0f px), open x = %.0f (opening %.0f px)" % (xm, low[0][0], low[0][2], low[1][0], low[1][2]))
+    if sheet:
+        ref = np.array(Image.open(os.path.join(Bd, "basil_explain_m2.png")).convert("RGBA")); r1, r2 = BASIL_NOSE["basil_explain"]; cells = []
+        for lab, im, nose in (("basil_explain_m2: the approved reference", ref, (r1, r2)), ("basil_worried: as painted", base, (n1, n2)), ("basil_worry_m1: new, half open", outs[1], (n1, n2)), ("basil_worry_m2: new, open", outs[2], (n1, n2))):
+            b = Image.new("RGBA", (im.shape[1], im.shape[0]), (196, 214, 232, 255)); b.alpha_composite(Image.fromarray(im, "RGBA")); cx = (nose[0][0] + nose[1][0]) / 2; cy = (nose[0][1] + nose[1][1]) / 2
+            x0, y0 = int(cx - 300), int(cy - 150); t = b.crop((x0, y0, x0 + 460, y0 + 400)).resize((690, 600), Image.LANCZOS).convert("RGB"); d = ImageDraw.Draw(t); gx = (cx - x0) * 1.5
+            d.line((gx, 24, gx, 600), fill=(255, 40, 40), width=1)
+            for p in nose: d.ellipse(((p[0] - x0) * 1.5 - 9, (p[1] - y0) * 1.5 - 9, (p[0] - x0) * 1.5 + 9, (p[1] - y0) * 1.5 + 9), outline=(255, 40, 40), width=1)
+            d.rectangle((0, 0, 690, 24), fill=(20, 30, 50)); d.text((8, 6), lab + "   (red line: midway between the nostrils)", fill=(255, 255, 255)); cells.append(t)
+        sh = Image.new("RGB", (4 * 690, 600)); [sh.paste(c, (i * 690, 0)) for i, c in enumerate(cells)]; sh.save(sheet, quality=92); print(sheet)
     row = []
-    for lab, im in zip(("worried (as painted)", "talking 1 (new, small)", "talking 2 (new, small)"), outs):
+    for lab, im in zip(("worried (as painted)", "talking 1 (new)", "talking 2 (new)"), outs):
         b = Image.new("RGBA", (im.shape[1], im.shape[0]), (196, 214, 232, 255)); b.alpha_composite(Image.fromarray(im, "RGBA"))
         t = b.crop((340, 40, 760, 460)).resize((300, 300), Image.LANCZOS).convert("RGB"); d = ImageDraw.Draw(t); d.rectangle((0, 0, 300, 20), fill=(20, 30, 50)); d.text((6, 4), "Basil: " + lab, fill=(255, 255, 255)); row.append(t)
     old = np.array(Image.open(os.path.join(Bd, "basil_worried_m2.png")).convert("RGBA")); b = Image.new("RGBA", (old.shape[1], old.shape[0]), (196, 214, 232, 255)); b.alpha_composite(Image.fromarray(old, "RGBA"))
@@ -123,7 +147,7 @@ def basil_worry():
     return [t] + row
 
 if __name__ == "__main__":
-    rows = [basil_worry()]
+    rows = [basil_worry(os.path.join(os.path.dirname(sys.argv[1]), "basil_worry_v2.jpg") if len(sys.argv) > 1 else None)]
     for name, S in FACES.items():
         outs = []
         for fr, tag in enumerate(("_w", "_w_m1", "_w_m2")):
