@@ -1,0 +1,18 @@
+file                                   raw minified  gzipped
+------------------------------------------------------------
+src/index.html                        2427     2388     1137
+src/engine.js                        26296    12645     6675
+CORE BUNDLE  dist/index.html         28723    15023     7782
+   brotli (for reference)                               6905
+------------------------------------------------------------
+assets/audio/patches.json             2733     1393      418
+assets/manifest.json                   808      545      307
+assets/maps/charging-bay.json          990      845      334
+assets/maps/supply-loop.json          1003      868      347
+assets/sprites/bots.png               1557     1557     1557
+assets/sprites/walls.png              3764     3764     3764
+ASSETS TOTAL (not in the budget)               8972     6727
+------------------------------------------------------------
+core bundle gzipped: 7782 bytes
+  budget  12 KB (12288): PASS  63.3% used, 4506 bytes left
+  stretch  8 KB (8192):  PASS  95.0% used, 410 bytes left

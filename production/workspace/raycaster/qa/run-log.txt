@@ -1,0 +1,29 @@
+PASS title shows both map buttons 
+PASS the small button toggles the frame graph 
+PASS map 0: W moves the player moved 2.18 cells
+PASS map 0: ArrowRight turns 
+PASS map 0: playing with robots spawned state 1, 5 entities, buffer 640x360
+PASS F shows the frame graph with stats 60 fps avg · 1% low 59.52 · worst 16.8 ms · >16.7ms 0 · >33ms 0 · last 240 frames · 640x360 q0 · cpu 1.9 ms
+PASS R restarts the map 
+PASS map 1: W moves the player moved 2.22 cells
+PASS map 1: ArrowRight turns 
+PASS map 1: playing with robots spawned state 1, 6 entities, buffer 640x360
+PASS pointer lock: losing it pauses lock granted: true; frames delivered in 2 s while locked: 48 (headless artefact, expected about 120)
+PASS pointer lock: Resume continues the same game wave 0 -> 0
+PASS touch: left thumb moves moved 2.24 cells
+PASS touch: right thumb turns angle 0.00 -> 0.49
+PASS touch: releasing stops the player 
+PASS lose: idle player ends with SHIELD DOWN shield 0 after 16 s standing still
+PASS restart from the end screen 
+PASS win: demo bot clears map 0 score 4300 after 57 s
+PASS win: demo bot clears map 1 score 5200 after 67 s
+BENCH ?bench=1&secs=10&map=0 {"frames":601,"avgFps":60,"low1Fps":59.52,"worstMs":16.8,"p99Ms":16.8,"p95Ms":16.7,"p50Ms":16.7,"over16_7":0,"over33":0,"cpuAvgMs":0.86,"cpuP99Ms":2.9,"cpuWorstMs":5.3,"width":640,"height":360,"quality":0,"scaleChanges":1,"seconds":10,"map":"Charging Bay","dpr":1,"simTime":10.5}
+BENCH ?bench=1&secs=10&map=1 {"frames":602,"avgFps":60,"low1Fps":59.52,"worstMs":16.8,"p99Ms":16.8,"p95Ms":16.7,"p50Ms":16.7,"over16_7":0,"over33":0,"cpuAvgMs":0.87,"cpuP99Ms":1.6,"cpuWorstMs":4.9,"width":640,"height":360,"quality":0,"scaleChanges":1,"seconds":10,"map":"Supply Loop","dpr":1,"simTime":10.5}
+BENCH ?bench=1&secs=10&map=0&q=0 {"frames":602,"avgFps":60,"low1Fps":59.52,"worstMs":16.8,"p99Ms":16.8,"p95Ms":16.7,"p50Ms":16.7,"over16_7":0,"over33":0,"cpuAvgMs":0.86,"cpuP99Ms":2.8,"cpuWorstMs":5,"width":640,"height":360,"quality":0,"scaleChanges":0,"seconds":10,"map":"Charging Bay","dpr":1,"simTime":10.5}
+BENCH ?bench=1&secs=10&map=1&q=0 {"frames":601,"avgFps":60,"low1Fps":59.52,"worstMs":16.8,"p99Ms":16.8,"p95Ms":16.7,"p50Ms":16.7,"over16_7":0,"over33":0,"cpuAvgMs":0.9,"cpuP99Ms":1.6,"cpuWorstMs":4.1,"width":640,"height":360,"quality":0,"scaleChanges":0,"seconds":10,"map":"Supply Loop","dpr":1,"simTime":10.5}
+BENCH ?bench=1&secs=10&map=0&q=1 {"frames":601,"avgFps":60,"low1Fps":59.52,"worstMs":16.8,"p99Ms":16.8,"p95Ms":16.8,"p50Ms":16.7,"over16_7":0,"over33":0,"cpuAvgMs":0.55,"cpuP99Ms":2.2,"cpuWorstMs":3.1,"width":480,"height":270,"quality":1,"scaleChanges":0,"seconds":10,"map":"Charging Bay","dpr":1,"simTime":10.5}
+BENCH ?bench=1&secs=10&map=1&q=1 {"frames":601,"avgFps":60,"low1Fps":59.52,"worstMs":16.8,"p99Ms":16.8,"p95Ms":16.7,"p50Ms":16.7,"over16_7":0,"over33":0,"cpuAvgMs":0.56,"cpuP99Ms":1.3,"cpuWorstMs":2.5,"width":480,"height":270,"quality":1,"scaleChanges":0,"seconds":10,"map":"Supply Loop","dpr":1,"simTime":10.5}
+BENCH ?bench=1&secs=10&map=0&q=3 {"frames":602,"avgFps":60,"low1Fps":59.52,"worstMs":16.8,"p99Ms":16.8,"p95Ms":16.7,"p50Ms":16.7,"over16_7":0,"over33":0,"cpuAvgMs":0.28,"cpuP99Ms":0.7,"cpuWorstMs":1,"width":320,"height":180,"quality":3,"scaleChanges":0,"seconds":10,"map":"Charging Bay","dpr":1,"simTime":10.5}
+BENCH ?bench=1&secs=10&map=1&q=3 {"frames":601,"avgFps":60,"low1Fps":59.52,"worstMs":16.8,"p99Ms":16.8,"p95Ms":16.7,"p50Ms":16.7,"over16_7":0,"over33":0,"cpuAvgMs":0.33,"cpuP99Ms":1,"cpuWorstMs":2,"width":320,"height":180,"quality":3,"scaleChanges":0,"seconds":10,"map":"Supply Loop","dpr":1,"simTime":10.5}
+PASS no console errors, page errors or failed requests 
+exit 0
