@@ -2,7 +2,7 @@
 # EP8 v3: render 3 parts in parallel, join, add audio, put the series intro after the hook.
 set -e; cd /home/user/ep8work/v3
 exec 9>/tmp/explained_render.lock; flock 9
-[ -f /home/user/ep8work/adv_s1ep08_v3_full.mp4 ] && cp /home/user/ep8work/adv_s1ep08_v3_full.mp4 /home/user/ep8work/adv_s1ep08_v3_prev.mp4
+[ -f /home/user/ep8work/adv_s1ep08_v3_full.mp4 ] && cp -n /home/user/ep8work/adv_s1ep08_v3_full.mp4 /home/user/ep8work/adv_s1ep08_v3_full_before_$(date -u +%m%d_%H%M).mp4   # never overwrites an older copy
 mkdir -p /dev/shm/ep8v3
 python3 build3.py plan
 python3 build3.py audio
