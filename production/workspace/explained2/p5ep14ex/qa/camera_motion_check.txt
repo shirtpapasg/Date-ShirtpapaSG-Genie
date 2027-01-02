@@ -1,0 +1,4 @@
+/dev/shm/p5ep14ex/p5ep14_ex.mp4: 1217 frames at 4 fps; 65 shots (cuts found in the picture)
+moving shots (camera travel > 24 px on 3+ frames in a row): 0 (allowed: 2)
+still shots: 65; the largest travel in a still shot: 37 px (single frames: shakes, animation)
+RESULT: PASS

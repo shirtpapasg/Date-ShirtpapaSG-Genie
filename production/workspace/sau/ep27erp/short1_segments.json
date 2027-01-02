@@ -1,0 +1,183 @@
+{
+ "episode": "SAU EP27 short1",
+ "title": "How does a car pay without stopping?",
+ "tag": "🌏 TheOneApp, Explored",
+ "outro": 1.6,
+ "kws": [
+  [
+   "j3",
+   "antenna",
+   "ANTENNA",
+   "#7b2cbf"
+  ]
+ ],
+ "gaps": [
+  0.45,
+  0.6
+ ],
+ "segments": [
+  {
+   "id": "q1",
+   "scene": "qcard",
+   "text": "A car drives under a gantry without stopping, and still pays. How?",
+   "new": true,
+   "sfx": [
+    [
+     "erp_beep@-6",
+     "pays"
+    ],
+    [
+     "pop",
+     "how"
+    ]
+   ]
+  },
+  {
+   "id": "j0",
+   "scene": "povDive",
+   "silent": 2.0,
+   "sfx": [
+    [
+     "hum@-10",
+     0.0
+    ],
+    [
+     "cable_zip@-4",
+     0.2
+    ],
+    [
+     "zap",
+     0.8
+    ],
+    [
+     "sparkle@-6",
+     1.5
+    ]
+   ]
+  },
+  {
+   "id": "j1s",
+   "scene": "povLaunch",
+   "soft": true,
+   "text": "You're a tiny radio message, leaving the gantry's antenna.",
+   "sfx": [
+    [
+     "radio_whoosh",
+     0.0
+    ],
+    [
+     "radio_whoosh@-6",
+     "leaving"
+    ]
+   ],
+   "new_cut": true
+  },
+  {
+   "id": "j3",
+   "scene": "povRush",
+   "soft": true,
+   "text": "In a flash, you reach the car. A small unit catches you with its antenna, a metal part that sends and receives radio waves.",
+   "sfx": [
+    [
+     "pass_by@-4",
+     "flash"
+    ],
+    [
+     "ep03_clink",
+     "catches"
+    ],
+    [
+     "sparkle@-6",
+     "antenna"
+    ],
+    [
+     "radio_whoosh@-8",
+     "sends"
+    ],
+    [
+     "radio_whoosh@-8",
+     "receives"
+    ]
+   ]
+  },
+  {
+   "id": "j7",
+   "scene": "povAnswer",
+   "soft": true,
+   "text": "It sends back a new radio message: its own number. Then the charge is paid, from a card in the unit, or from the family's account.",
+   "sfx": [
+    [
+     "radio_whoosh",
+     "sends"
+    ],
+    [
+     "ep09_tick",
+     "own"
+    ],
+    [
+     "ep09_tick",
+     "number"
+    ],
+    [
+     "ep03_coin@-4",
+     "paid"
+    ],
+    [
+     "ep03_slide@-6",
+     "card"
+    ],
+    [
+     "ding@-6",
+     "account"
+    ],
+    [
+     "erp_beep",
+     "end+0.25"
+    ]
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "j9",
+   "scene": "povPass",
+   "soft": true,
+   "text": "The car never slowed down. It was all over while it was still passing under the gantry!",
+   "sfx": [
+    [
+     "traffic@-12",
+     0.0
+    ],
+    [
+     "radio_whoosh@-8",
+     "over"
+    ],
+    [
+     "erp_beep@-6",
+     "passing"
+    ],
+    [
+     "pass_by@-8",
+     "gantry"
+    ]
+   ]
+  },
+  {
+   "id": "watch",
+   "scene": "watchS",
+   "text": "Watch the full episode on TheOneApp, Explored.",
+   "hold": 0.2
+  },
+  {
+   "id": "nyk",
+   "scene": "nyk",
+   "excited": true,
+   "text": "Now you know!",
+   "hold": 0.6
+  },
+  {
+   "id": "sub",
+   "scene": "subx",
+   "text": "Grown-ups, if you liked this, click like and subscribe for more science from your world!"
+  }
+ ]
+}

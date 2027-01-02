@@ -1,0 +1,39 @@
+{
+  "key": "explained-p5-ep26-series-parallel-socratic1222",
+  "parts": [
+    {
+      "key": "explained-p5-ep26-series-parallel-socratic1222",
+      "file": "/home/user/render_store/p5ep26ex_fix/p5ep26_ex.mp4",
+      "thumb": "/home/user/render_store/p5ep26ex_fix/p5ep26_thumb.jpg",
+      "title": "Bulbs in Series and Parallel: Dimmer, Separate Paths | Why Are These Bulbs Dim? | P5 EP26",
+      "description": "Pip won't add a third lamp to his model house: they'd all have to share and go dim, right? Why are these bulbs dim? Zoom in with Heart, Pip, Momo and Basil: the buddies guess, look and work out for themselves what happens as bulbs are added in series, one at a time. Then shrink down and ride into a parallel circuit, where the path splits and each bulb gets its own. Plus the series graph and the parallel graph side by side: one goes down, one stays flat.\n\n👍 Grown-ups: if this helped, please like and subscribe for the next adventure! 🔔\n\nIn this video:\n0:00 What is Pip doing?\n0:24 The big question: pick 1, 2 or 3\n1:07 ZOOM IN! Bulbs in series\n3:19 Ride into a parallel circuit\n5:08 The series graph and the parallel graph\n6:15 Spot the mistake: Momo's notes\n7:11 The answer: just as bright\n8:20 Pip's third lamp, key words and Now you know!\n\nKey words: series, dimmer, parallel, separate path, remains the same.\nThe words that earn marks: In a series circuit, there is only one path for the electric current to flow. The greater the number of bulbs connected in series, the dimmer each bulb will be. When more bulbs are added in parallel, the brightness of each bulb remains the same.\n\nFor parents: children pick an answer with their fingers before it is explained. Heart asks and the buddies work each idea out from what they see: a guess, a look, then the idea in their own words, before the textbook word is given. Then they compare the series and parallel graphs side by side. Primary 5 Science (Singapore Primary Science Syllabus 2023), Systems: the greater the number of bulbs connected in series, the dimmer each bulb will be; when more bulbs are added in parallel, the brightness of each bulb remains the same. In an exam answer, say where a new bulb goes: in parallel with the first bulb. Real batteries run down faster when more bulbs are added in parallel. The lights along Orchard Road at Christmas, and string lights on a porch in the United States, use these ideas. Safety: try circuits with batteries only, never the power socket. Also fits US NGSS 4-PS3-2.\nTry it: tell someone at home whether the lights in your rooms are more likely in series or in parallel, and why.\n\nTheOneApp, Explained: Singapore primary science, made fun. Play along with Pip, Basil and Momo: show fingers to lock in and see whose score is highest at the end!\n\n#PrimaryScience #Singapore #SeriesAndParallel #TheOneAppExplained",
+      "tags": [
+        "series and parallel circuits",
+        "bulbs in series dimmer",
+        "bulbs in parallel brightness remains the same",
+        "separate path",
+        "why are bulbs dimmer in series",
+        "parallel circuit",
+        "series circuit",
+        "primary 5 science series and parallel",
+        "P5 science circuits",
+        "grade 5 science",
+        "science for kids",
+        "singapore science",
+        "theoneapp explained"
+      ],
+      "publishAt": "2026-12-28T00:00:00Z"
+    }
+  ],
+  "playlists": [
+    {
+      "id": "PLNNQRWTNOoB8",
+      "after": "boJZCg6khww"
+    },
+    {
+      "id": "PLPfEuT7l4KjI",
+      "after": "boJZCg6khww"
+    }
+  ],
+  "_note": "Socratic rewrite (22 Dec 2026) of P5 EP26 Explained (teacher's rule: every concept is worked out by the buddies in a 2-3 way exchange; Heart only asks, points and names). Script: workspace/explained2/p5ep26ex/SCRIPT_v2_socratic.md. Re-voiced and re-rendered at 1920x1080, 60 fps; captions: /home/user/render_store/p5ep26ex_fix/p5ep26_ex.srt. A NEW upload; 'after' = the P5 EP24 v2 upload boJZCg6khww. The v1 build was uploaded earlier as Jpw_uX2DzsM (key explained-p5-ep26-series-parallel, private, publishAt 2026-12-24T10:00:00Z): it has a publishAt, so it was left untouched. Chapters timed from tl_p1.json scene starts (rounded up)."
+}

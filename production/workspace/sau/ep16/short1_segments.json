@@ -1,0 +1,154 @@
+{
+ "episode": "SAU EP16 short1",
+ "title": "From a bat to a pig, on a mango!",
+ "tag": "🌏 TheOneApp, Explored",
+ "outro": 2.4,
+ "kws": [
+  [
+   "j5",
+   "nipah",
+   "NIPAH VIRUS",
+   "#6d597a"
+  ]
+ ],
+ "segments": [
+  {
+   "id": "q1",
+   "scene": "qcard",
+   "text": "How can a virus get from a bat to a pig?",
+   "new": true
+  },
+  {
+   "id": "j0",
+   "scene": "povShrink",
+   "silent": 1.6,
+   "sfx": [
+    [
+     "space_warp",
+     0.1
+    ],
+    [
+     "sparkle",
+     1.2
+    ]
+   ]
+  },
+  {
+   "id": "j1",
+   "scene": "povTree",
+   "soft": true,
+   "text": "Imagine you are a ripe mango, on a tree at a pig farm in Malaysia, in nineteen ninety-eight. It's night. Below you, pigs sleep in their pens.",
+   "sfx": [
+    [
+     "wind",
+     0.0
+    ],
+    [
+     "ep08_ff",
+     4.0
+    ]
+   ]
+  },
+  {
+   "id": "j2",
+   "scene": "povBat",
+   "silent": 1.8,
+   "sfx": [
+    [
+     "blade_whoosh",
+     0.1
+    ],
+    [
+     "whoosh",
+     0.7
+    ],
+    [
+     "ep05_leaf",
+     1.4
+    ]
+   ]
+  },
+  {
+   "id": "j3",
+   "scene": "povBat",
+   "soft": true,
+   "text": "A fruit bat lands beside you. It's a big bat called a flying fox. It nibbles you, and lets you drop!",
+   "sfx": [
+    [
+     "ep08_nibble",
+     5.85
+    ]
+   ]
+  },
+  {
+   "id": "j4",
+   "scene": "povFall",
+   "silent": 1.3,
+   "sfx": [
+    [
+     "whoosh",
+     0.1
+    ],
+    [
+     "thud",
+     0.9
+    ]
+   ]
+  },
+  {
+   "id": "j5",
+   "scene": "povLook",
+   "soft": true,
+   "text": "Look closer. Where the bat nibbled you, its spit has left tiny viruses. Nipah viruses. They are far too small to see.",
+   "sfx": [
+    [
+     "sparkle",
+     2.3
+    ],
+    [
+     "reveal",
+     6.3
+    ]
+   ]
+  },
+  {
+   "id": "j6",
+   "scene": "povPig",
+   "silent": 1.3,
+   "sfx": [
+    [
+     "ep07_sniff",
+     0.2
+    ],
+    [
+     "ep07_sniff",
+     0.8
+    ]
+   ]
+  },
+  {
+   "id": "j7",
+   "scene": "povPig",
+   "soft": true,
+   "text": "A pig sniffs you, and gobbles you up! Now the virus is inside the pig. Pigs live close together, so it spreads from pig to pig.",
+   "sfx": [
+    [
+     "ep06_chomp",
+     1.4
+    ]
+   ]
+  },
+  {
+   "id": "watch",
+   "scene": "povGrow",
+   "text": "Watch the full episode on TheOneApp, Explored.",
+   "hold": 0.3
+  },
+  {
+   "id": "nyk",
+   "scene": "nyk",
+   "excited": true,
+   "text": "Now you know!"
+  }
+ ]
+}

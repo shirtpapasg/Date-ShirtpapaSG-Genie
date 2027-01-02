@@ -1,0 +1,222 @@
+{
+ "episode": "SAU EP27 short1",
+ "title": "How does a mosquito find you?",
+ "tag": "🌏 TheOneApp, Explored",
+ "outro": 1.6,
+ "kws": [
+  [
+   "j10ms",
+   "carbon",
+   "CARBON DIOXIDE",
+   "#0077b6"
+  ]
+ ],
+ "gaps": [
+  0.45,
+  0.6
+ ],
+ "segments": [
+  {
+   "id": "q1",
+   "scene": "qcard",
+   "text": "How does a mosquito find you? Let's follow one!",
+   "new": true
+  },
+  {
+   "id": "j6",
+   "scene": "povEmerge",
+   "silent": 2.0,
+   "sfx": [
+    [
+     "ep05_crack",
+     0.15
+    ],
+    [
+     "squeeze@-6",
+     0.5
+    ],
+    [
+     "ep09_wings@-6",
+     1.2
+    ]
+   ]
+  },
+  {
+   "id": "j8s",
+   "scene": "povNeed",
+   "soft": true,
+   "text": "Why does ours fly straight past the flower? Pip, read the card: what does she need?",
+   "sfx": [
+    [
+     "ep09_buzz@-14",
+     0.0
+    ],
+    [
+     "whoosh@-8",
+     "past"
+    ],
+    [
+     "ping",
+     "need"
+    ]
+   ],
+   "new_cut": true
+  },
+  {
+   "id": "j8p",
+   "scene": "povNeed",
+   "who": "pip",
+   "text": "Males drink only plant juices. But the female bites! She needs blood, to make her eggs.",
+   "sfx": [
+    [
+     "ep06_slurp@-10",
+     "juices"
+    ],
+    [
+     "pop",
+     "female"
+    ],
+    [
+     "pop",
+     "eggs"
+    ]
+   ]
+  },
+  {
+   "id": "j10s",
+   "scene": "povHunt",
+   "soft": true,
+   "text": "Where is she flying now?",
+   "sfx": [
+    [
+     "ep09_buzz@-12",
+     0.0
+    ],
+    [
+     "ping",
+     "where"
+    ]
+   ],
+   "new_cut": true
+  },
+  {
+   "id": "j10ms",
+   "scene": "povHunt",
+   "who": "momo",
+   "text": "Along those blue curls! It's carbon dioxide, breathed out by someone nearby. She's going to follow it!",
+   "sfx": [
+    [
+     "ep07_exhale@-6",
+     "carbon"
+    ],
+    [
+     "sparkle@-8",
+     "breathed"
+    ],
+    [
+     "whoosh",
+     "follow"
+    ]
+   ],
+   "new_cut": true
+  },
+  {
+   "id": "j10p",
+   "scene": "povHunt",
+   "who": "pip",
+   "text": "The card says a mosquito can sense it from more than nine metres away!",
+   "sfx": [
+    [
+     "pop",
+     "nine"
+    ]
+   ]
+  },
+  {
+   "id": "j12",
+   "scene": "povClose",
+   "soft": true,
+   "text": "Closer now. What else is she sensing?",
+   "sfx": [
+    [
+     "ep09_buzz@-8",
+     0.0
+    ],
+    [
+     "ping",
+     "else"
+    ]
+   ]
+  },
+  {
+   "id": "j12b",
+   "scene": "povClose",
+   "who": "basil",
+   "text": "She can smell the skin! And it's warm. She can feel the warmth!",
+   "sfx": [
+    [
+     "ep07_sniff@-4",
+     "smell"
+    ],
+    [
+     "sun_whoosh@-8",
+     "warmth"
+    ]
+   ]
+  },
+  {
+   "id": "j12ms",
+   "scene": "povClose",
+   "who": "momo",
+   "text": "First our breath, then our smell, then our warmth!",
+   "sfx": [
+    [
+     "ep09_buzz@-4",
+     "warmth"
+    ]
+   ],
+   "new_cut": true
+  },
+  {
+   "id": "j13",
+   "scene": "povPop",
+   "silent": 1.6,
+   "sfx": [
+    [
+     "space_warp@-6",
+     0.0
+    ],
+    [
+     "pop",
+     0.55
+    ],
+    [
+     "hum@-16",
+     0.7
+    ],
+    [
+     "ep09_buzz@-18",
+     0.9
+    ]
+   ]
+  },
+  {
+   "id": "watch",
+   "scene": "watchS",
+   "text": "Watch the full episode on TheOneApp, Explored.",
+   "hold": 0.2
+  },
+  {
+   "id": "nyk",
+   "scene": "nyk",
+   "excited": true,
+   "text": "Now you know!",
+   "hold": 0.6
+  },
+  {
+   "id": "sub",
+   "scene": "subx",
+   "text": "Grown-ups, click like and subscribe!"
+  }
+ ]
+}

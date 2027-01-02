@@ -1,0 +1,179 @@
+{
+ "episode": "SAU EP22 short2",
+ "title": "Want to see a shooting star? Here's how!",
+ "tag": "🌏 TheOneApp, Explored",
+ "outro": 1.6,
+ "kws": [
+  [
+   "sg1b",
+   "light-polluted",
+   "LIGHT POLLUTION",
+   "#2d6a4f"
+  ]
+ ],
+ "gaps": [
+  0.45,
+  0.6
+ ],
+ "segments": [
+  {
+   "id": "q2",
+   "scene": "qcard",
+   "text": "Want to see a shooting star? Here's how!",
+   "new": true
+  },
+  {
+   "id": "c0",
+   "scene": "coldOpen",
+   "silent": 2.2,
+   "sfx": [
+    [
+     "sea_wash@-8",
+     0.0
+    ],
+    [
+     "crickets@-6",
+     0.0
+    ],
+    [
+     "gasp",
+     1.5
+    ]
+   ]
+  },
+  {
+   "id": "sg1b",
+   "scene": "worldSG",
+   "text": "In twenty sixteen, scientists found Singapore the most light-polluted country in the world.",
+   "sfx": [
+    [
+     "whoosh",
+     "twenty"
+    ],
+    [
+     "ping",
+     "singapore"
+    ],
+    [
+     "ep03_stamp@-4",
+     "light-polluted"
+    ]
+   ],
+   "new_cut": true
+  },
+  {
+   "id": "sgM",
+   "scene": "worldSG",
+   "who": "momo",
+   "text": "It's like looking for a torch in a room with all the lights on. The city lights hide the faint ones!",
+   "sfx": [
+    [
+     "click",
+     "torch"
+    ],
+    [
+     "click@-4",
+     "lights"
+    ],
+    [
+     "sparkle@-8",
+     "faint"
+    ]
+   ]
+  },
+  {
+   "id": "sg2",
+   "scene": "worldSG",
+   "text": "So to watch shooting stars, go with a grown-up to a dark, open place, like a beach park, late at night.",
+   "sfx": [
+    [
+     "sea_wash@-10",
+     "beach"
+    ],
+    [
+     "crickets@-8",
+     "night"
+    ]
+   ],
+   "new_cut": true
+  },
+  {
+   "id": "us1",
+   "scene": "worldUS",
+   "text": "NASA's tips: give your eyes thirty minutes to get used to the dark, stay away from phone screens, and wrap up warm.",
+   "sfx": [
+    [
+     "ping",
+     "nasa's"
+    ],
+    [
+     "ep09_tick",
+     "thirty"
+    ],
+    [
+     "click",
+     "phone"
+    ],
+    [
+     "wind@-12",
+     "warm"
+    ]
+   ],
+   "new_cut": true
+  },
+  {
+   "id": "pip1",
+   "scene": "worldUS",
+   "who": "pip",
+   "text": "And I'll watch with a grown-up, never alone at night!",
+   "sfx": [
+    [
+     "pop",
+     0.1
+    ]
+   ]
+  },
+  {
+   "id": "safe",
+   "scene": "worldUS",
+   "text": "Watching the sky is safe, and you only need your eyes. The Geminids come back every December!",
+   "sfx": [
+    [
+     "ding",
+     "watching"
+    ],
+    [
+     "pop",
+     "eyes"
+    ],
+    [
+     "sparkle",
+     "back"
+    ],
+    [
+     "ding@-4",
+     "december"
+    ]
+   ],
+   "new_cut": true
+  },
+  {
+   "id": "watch",
+   "scene": "watchS",
+   "text": "Watch the full episode on TheOneApp, Explored.",
+   "hold": 0.2
+  },
+  {
+   "id": "nyk",
+   "scene": "nyk",
+   "excited": true,
+   "text": "Now you know!",
+   "hold": 0.6
+  },
+  {
+   "id": "sub",
+   "scene": "subx",
+   "text": "Grown-ups, click like and subscribe!"
+  }
+ ]
+}

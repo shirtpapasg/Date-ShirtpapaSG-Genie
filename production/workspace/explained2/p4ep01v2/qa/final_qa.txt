@@ -1,0 +1,10 @@
+file: /dev/shm/p4ep01v4/p4ep01v4.mp4 (180853879 bytes)
+video (w,h,fps,frames): 1920,1080,30/1,13086
+duration: 436.200000 s
+decode errors: 0
+audio md5 (packets), this file: 732ed80971ee808d71dee27d6d643bcd
+audio md5 (packets), live source p4ep01v2_fix.mp4: 732ed80971ee808d71dee27d6d643bcd
+loudness:  I: -16.0 LUFS  Peak: -2.4 dBFS 
+blackdetect (>= .3 s): 0 runs
+hold_check exit 0
+camera_motion_check exit 0

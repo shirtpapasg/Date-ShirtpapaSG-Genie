@@ -1,0 +1,1166 @@
+{
+ "episode": "SAU EP20",
+ "title": "True or fake?! Can you trust an AI science channel?",
+ "tag": "🌏 TheOneApp, Explored · EP 20 · True or fake?",
+ "intro": {
+  "goals": [
+   [
+    "🤖",
+    "How an AI video is made",
+    "made"
+   ],
+   [
+    "🔬",
+    "How scientists check a claim",
+    "check"
+   ],
+   [
+    "🌏",
+    "Singapore, India and the USA",
+    "singapore"
+   ]
+  ]
+ },
+ "next": [
+  "NEXT TIME",
+  "More science from",
+  "your world! 🌏"
+ ],
+ "endChip": "🌏 TheOneApp, Explored · a new episode every week",
+ "close": {
+  "rows": [
+   [
+    "🤖",
+    "Who made it?",
+    "who",
+    0,
+    "#7b2cbf"
+   ],
+   [
+    "🔎",
+    "Where's the evidence?",
+    "where's",
+    0,
+    "#3a86ff"
+   ],
+   [
+    "🧪",
+    "Does a fair test agree?",
+    "fair",
+    0,
+    "#2d6a4f"
+   ]
+  ]
+ },
+ "kws": [
+  [
+   "h1",
+   "fair",
+   "FAIR TEST",
+   "#3a86ff"
+  ],
+  [
+   "h3",
+   "poor",
+   "POOR CONDUCTOR OF HEAT",
+   "#e85d04"
+  ],
+  [
+   "h5",
+   "non-magnetic",
+   "NON-MAGNETIC",
+   "#7b2cbf"
+  ],
+  [
+   "momo4",
+   "trusted",
+   "TRUSTED SOURCE",
+   "#2d6a4f"
+  ],
+  [
+   "h6",
+   "equinox",
+   "EQUINOX",
+   "#f4a261"
+  ],
+  [
+   "close",
+   "evidence",
+   "EVIDENCE",
+   "#06d6a0"
+  ]
+ ],
+ "beds": [
+  [
+   "pad_wonder",
+   "momo2",
+   "basil1",
+   -15
+  ],
+  [
+   "pad_tension",
+   "basil5",
+   "h8",
+   -15
+  ],
+  [
+   "pad_wonder",
+   "w1",
+   "close",
+   -12
+  ]
+ ],
+ "segments": [
+  {
+   "id": "c0",
+   "scene": "coldOpen",
+   "silent": 3.6,
+   "sfx": [
+    [
+     "hum@-12",
+     0.0
+    ],
+    [
+     "whirr@-16",
+     0.0
+    ],
+    [
+     "ding@-4",
+     0.45
+    ],
+    [
+     "ding@-4",
+     1.55
+    ],
+    [
+     "ding@-4",
+     2.65
+    ],
+    [
+     "pop",
+     2.8
+    ]
+   ]
+  },
+  {
+   "id": "hook",
+   "scene": "coldOpen",
+   "text": "Pip, Momo and Basil love a new channel: Sure-O-Matic Science! A new video every few minutes! Some of its tips help. Some are totally wrong. And it always sounds sure! So how can you tell?",
+   "sfx": [
+    [
+     "whoosh",
+     "channel"
+    ],
+    [
+     "reveal",
+     "sure-o-matic"
+    ],
+    [
+     "ep03_slide",
+     "video"
+    ],
+    [
+     "ding@-6",
+     "minutes"
+    ],
+    [
+     "pop",
+     "help"
+    ],
+    [
+     "sad_trombone_quick@-6",
+     "wrong"
+    ],
+    [
+     "ep03_stamp",
+     "sure"
+    ],
+    [
+     "whoosh",
+     "tell"
+    ]
+   ]
+  },
+  {
+   "id": "momo1",
+   "scene": "coldOpen",
+   "who": "momo",
+   "text": "Ooh! Another new video!",
+   "sfx": [
+    [
+     "ding",
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "answer",
+   "scene": "answer",
+   "text": "First, last time's question! Why don't we get snow in Singapore? Snow does form high up in our storm clouds. But it falls through several kilometres of warm air, gains heat, and melts into rain!",
+   "sfx": [
+    [
+     "sparkle",
+     "snow#2"
+    ],
+    [
+     "wind@-6",
+     "falls"
+    ],
+    [
+     "sun_whoosh@-4",
+     "heat"
+    ],
+    [
+     "drip",
+     "melts"
+    ],
+    [
+     "rain@-4",
+     "rain"
+    ]
+   ]
+  },
+  {
+   "id": "welcome",
+   "scene": "welcome",
+   "text": "Welcome to TheOneApp, Explored! Today: how an AI video is made in seconds, how scientists check a claim, and how AI helps, and fools, people in Singapore, India and the USA. Let's go!"
+  },
+  {
+   "id": "ready",
+   "scene": "countdown",
+   "excited": true,
+   "text": "Are you ready? Three! Two! One! Go!"
+  },
+  {
+   "id": "j0",
+   "scene": "povDive",
+   "silent": 2.6,
+   "sfx": [
+    [
+     "whoosh",
+     0.1
+    ],
+    [
+     "space_warp",
+     0.6
+    ],
+    [
+     "sparkle",
+     1.3
+    ],
+    [
+     "hum@-6",
+     1.7
+    ]
+   ]
+  },
+  {
+   "id": "j1",
+   "scene": "povInside",
+   "soft": true,
+   "text": "You're a tiny word, inside the AI that makes Sure-O-Matic's videos. It has read millions of sentences. But it doesn't look anything up.",
+   "sfx": [
+    [
+     "hum@-10",
+     0.0
+    ],
+    [
+     "pass_by",
+     "tiny"
+    ],
+    [
+     "pass_by",
+     "read"
+    ],
+    [
+     "sparkle",
+     "millions"
+    ],
+    [
+     "thud@-4",
+     "doesn't"
+    ]
+   ]
+  },
+  {
+   "id": "j2",
+   "scene": "povGuess",
+   "soft": true,
+   "text": "It guesses which word most likely comes next. Like: twinkle, twinkle, little... star!",
+   "sfx": [
+    [
+     "ep09_tick",
+     "guesses"
+    ],
+    [
+     "ep09_tick",
+     "next"
+    ],
+    [
+     "pop",
+     "twinkle"
+    ],
+    [
+     "pop",
+     "twinkle#2"
+    ],
+    [
+     "pop",
+     "little"
+    ],
+    [
+     "sparkle",
+     "star"
+    ],
+    [
+     "ding",
+     "star+0.1"
+    ]
+   ]
+  },
+  {
+   "id": "j3",
+   "scene": "povGuess",
+   "silent": 2.2,
+   "sfx": [
+    [
+     "click",
+     0.1
+    ],
+    [
+     "click",
+     0.5
+    ],
+    [
+     "click",
+     0.9
+    ],
+    [
+     "click",
+     1.3
+    ],
+    [
+     "ding",
+     1.7
+    ]
+   ]
+  },
+  {
+   "id": "j4",
+   "scene": "povGuess",
+   "soft": true,
+   "text": "Magnets stick to all metals! It sounds right: lots of metal things do stick to magnets. But nobody checked.",
+   "sfx": [
+    [
+     "ep03_clink",
+     "lots"
+    ],
+    [
+     "ep03_clink",
+     "things"
+    ],
+    [
+     "ep03_clink",
+     "stick#2"
+    ],
+    [
+     "thud",
+     "nobody"
+    ]
+   ]
+  },
+  {
+   "id": "j5",
+   "scene": "povPost",
+   "silent": 2.0,
+   "sfx": [
+    [
+     "ep09_zip",
+     0.15
+    ],
+    [
+     "pop",
+     0.6
+    ],
+    [
+     "ep03_stamp",
+     1.2
+    ]
+   ]
+  },
+  {
+   "id": "j6",
+   "scene": "povPost",
+   "soft": true,
+   "text": "In seconds, a computer voice and pictures are added. Other channels copy it, again and again. Off you go!",
+   "sfx": [
+    [
+     "zap",
+     "voice"
+    ],
+    [
+     "pop",
+     "pictures"
+    ],
+    [
+     "ep03_press",
+     "copy"
+    ],
+    [
+     "pop",
+     "again"
+    ],
+    [
+     "pop",
+     "again#2"
+    ],
+    [
+     "whoosh",
+     "off"
+    ]
+   ]
+  },
+  {
+   "id": "j7",
+   "scene": "povCable",
+   "silent": 2.2,
+   "sfx": [
+    [
+     "cable_zip",
+     0.05
+    ],
+    [
+     "ding",
+     1.45
+    ],
+    [
+     "sparkle",
+     1.55
+    ],
+    [
+     "pop",
+     1.7
+    ]
+   ]
+  },
+  {
+   "id": "momo2",
+   "scene": "picnic",
+   "who": "momo",
+   "text": "New tip! Wrap your ice in a cloth, and it stays frozen longer!",
+   "sfx": [
+    [
+     "ding",
+     0.0
+    ],
+    [
+     "ep03_clink@-4",
+     "ice"
+    ]
+   ]
+  },
+  {
+   "id": "basil1",
+   "scene": "picnic",
+   "who": "basil",
+   "text": "But cloths keep things warm! It'll melt faster!",
+   "sfx": [
+    [
+     "drip@-4",
+     "melt"
+    ]
+   ]
+  },
+  {
+   "id": "h1",
+   "scene": "iceTest",
+   "text": "Let's do a fair test! Two ice cubes, the same size, in the same room. Change only one thing: wrap one in a cloth.",
+   "sfx": [
+    [
+     "ep03_clink",
+     "two"
+    ],
+    [
+     "ep03_clink",
+     "cubes"
+    ],
+    [
+     "pop",
+     "size"
+    ],
+    [
+     "pop",
+     "room"
+    ],
+    [
+     "whoosh",
+     "wrap"
+    ]
+   ]
+  },
+  {
+   "id": "tl",
+   "scene": "iceTest",
+   "silent": 2.0,
+   "sfx": [
+    [
+     "ep09_tick",
+     0.05
+    ],
+    [
+     "ep09_tick",
+     0.4
+    ],
+    [
+     "ep09_tick",
+     0.75
+    ],
+    [
+     "drip",
+     1.0
+    ],
+    [
+     "drip",
+     1.5
+    ]
+   ]
+  },
+  {
+   "id": "h2",
+   "scene": "iceTest",
+   "text": "The bare one is nearly all water. The wrapped one is still ice! We repeat it: the same result. The tip was true!",
+   "sfx": [
+    [
+     "drip",
+     "water"
+    ],
+    [
+     "ep03_clink",
+     "ice"
+    ],
+    [
+     "pop",
+     "repeat"
+    ],
+    [
+     "pop",
+     "same"
+    ],
+    [
+     "ep03_stamp",
+     "true"
+    ],
+    [
+     "tada",
+     "true+0.25"
+    ]
+   ]
+  },
+  {
+   "id": "h3",
+   "scene": "iceWhy",
+   "text": "The cloth traps air, and air is a poor conductor of heat. So heat from the warm room flows into the ice more slowly.",
+   "sfx": [
+    [
+     "whoosh",
+     "cloth"
+    ],
+    [
+     "pop",
+     "air"
+    ],
+    [
+     "pop",
+     "poor"
+    ],
+    [
+     "wind@-12",
+     "flows"
+    ]
+   ]
+  },
+  {
+   "id": "pip1",
+   "scene": "ecp",
+   "who": "pip",
+   "text": "Cold drinks all picnic! Thanks, Sure-O-Matic!",
+   "sfx": [
+    [
+     "sea_wash@-6",
+     0.0
+    ],
+    [
+     "ep08_birds@-8",
+     0.2
+    ],
+    [
+     "ep03_clink",
+     0.4
+    ]
+   ]
+  },
+  {
+   "id": "pip2",
+   "scene": "voidDeck",
+   "who": "pip",
+   "text": "New tip! Magnets attract all metals. My magnet will pick up every can for recycling!",
+   "sfx": [
+    [
+     "ding",
+     0.0
+    ],
+    [
+     "footsteps@-8",
+     0.6
+    ]
+   ]
+  },
+  {
+   "id": "mont",
+   "scene": "voidDeck",
+   "silent": 3.0,
+   "sfx": [
+    [
+     "ep03_clank",
+     0.3
+    ],
+    [
+     "ep03_slide@-6",
+     0.95
+    ],
+    [
+     "jiggle@-4",
+     1.25
+    ],
+    [
+     "breath@-4",
+     1.75
+    ],
+    [
+     "sad_trombone_quick",
+     2.2
+    ]
+   ]
+  },
+  {
+   "id": "pip3",
+   "scene": "voidDeck",
+   "who": "pip",
+   "text": "My magnet is broken!"
+  },
+  {
+   "id": "momo3",
+   "scene": "voidDeck",
+   "who": "momo",
+   "text": "Or the tip is wrong!",
+   "sfx": [
+    [
+     "click",
+     "tip"
+    ]
+   ]
+  },
+  {
+   "id": "h4",
+   "scene": "magnetTest",
+   "text": "Fair test! The same magnet, held the same way. Change only one thing: what the object is made of.",
+   "sfx": [
+    [
+     "pop",
+     "magnet"
+    ],
+    [
+     "pop",
+     "way"
+    ],
+    [
+     "whoosh",
+     "change"
+    ],
+    [
+     "pop",
+     "made"
+    ]
+   ]
+  },
+  {
+   "id": "tests",
+   "scene": "magnetTest",
+   "silent": 2.2,
+   "sfx": [
+    [
+     "click",
+     0.2
+    ],
+    [
+     "ep03_clank",
+     0.75
+    ],
+    [
+     "thud@-10",
+     1.3
+    ],
+    [
+     "thud@-10",
+     1.85
+    ]
+   ]
+  },
+  {
+   "id": "h5",
+   "scene": "magnetTest",
+   "text": "Steel sticks. Aluminium and copper don't! They're metals, but they're non-magnetic. The tip was false.",
+   "sfx": [
+    [
+     "ep03_clank",
+     "steel"
+    ],
+    [
+     "pop",
+     "aluminium"
+    ],
+    [
+     "pop",
+     "copper"
+    ],
+    [
+     "ep03_stamp",
+     "false"
+    ]
+   ]
+  },
+  {
+   "id": "pip4",
+   "scene": "voidFlop",
+   "who": "pip",
+   "text": "I wasted a whole afternoon!",
+   "sfx": [
+    [
+     "thud",
+     "afternoon+0.5"
+    ]
+   ]
+  },
+  {
+   "id": "basil3",
+   "scene": "flat",
+   "who": "basil",
+   "text": "Sure-O-Matic says: on the equinox, Singapore hits forty degrees! Stay indoors!",
+   "sfx": [
+    [
+     "ding",
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "hide",
+   "scene": "flat",
+   "silent": 2.8,
+   "sfx": [
+    [
+     "stinger",
+     0.05
+    ],
+    [
+     "whirr@-6",
+     0.9
+    ],
+    [
+     "ep05_kids@-10",
+     1.1
+    ]
+   ]
+  },
+  {
+   "id": "momo4",
+   "scene": "flat",
+   "who": "momo",
+   "text": "Let's check a trusted source: Singapore's weather service!",
+   "sfx": [
+    [
+     "click",
+     "check"
+    ],
+    [
+     "ding@-6",
+     "weather"
+    ]
+   ]
+  },
+  {
+   "id": "h6",
+   "scene": "equinox",
+   "text": "The equinox comes every March and September. Singapore's highest reading ever is thirty-seven degrees. And in twenty sixteen, NEA said a message just like this was not true.",
+   "sfx": [
+    [
+     "pop",
+     "march"
+    ],
+    [
+     "pop",
+     "september"
+    ],
+    [
+     "whoosh",
+     "highest"
+    ],
+    [
+     "ding",
+     "thirty-seven"
+    ],
+    [
+     "whoosh",
+     "twenty"
+    ],
+    [
+     "ep03_stamp",
+     "true"
+    ]
+   ]
+  },
+  {
+   "id": "basil4",
+   "scene": "flatBack",
+   "who": "basil",
+   "text": "I hid indoors... for nothing?!",
+   "sfx": [
+    [
+     "whirr@-10",
+     0.0
+    ],
+    [
+     "ep05_kids@-14",
+     0.2
+    ]
+   ]
+  },
+  {
+   "id": "h7",
+   "scene": "indiaFake",
+   "text": "Rumours like this spread in India too. In May twenty twenty-five, posts claimed an alert for fifty-five degrees. PIB Fact Check said: fake!",
+   "sfx": [
+    [
+     "whoosh",
+     "india"
+    ],
+    [
+     "ping",
+     "india+0.4"
+    ],
+    [
+     "ding",
+     "posts"
+    ],
+    [
+     "ep03_beep",
+     "alert"
+    ],
+    [
+     "ep03_stamp",
+     "fake"
+    ]
+   ]
+  },
+  {
+   "id": "basil5",
+   "scene": "turn",
+   "who": "basil",
+   "text": "One tip right, two tips wrong. I'm unfollowing!",
+   "sfx": [
+    [
+     "click",
+     "unfollowing+0.4"
+    ]
+   ]
+  },
+  {
+   "id": "pip5",
+   "scene": "turn",
+   "who": "pip",
+   "text": "But the ice tip was great. And it's so fast!"
+  },
+  {
+   "id": "h8",
+   "scene": "turn",
+   "text": "AI tools can sound very sure, and still be wrong. They guess; they don't check. But when people check them, AI can really help!",
+   "hold": 0.3,
+   "sfx": [
+    [
+     "ep03_stamp@-4",
+     "wrong"
+    ],
+    [
+     "ep09_tick",
+     "guess"
+    ],
+    [
+     "thud@-6",
+     "check"
+    ],
+    [
+     "sparkle",
+     "people"
+    ],
+    [
+     "reveal",
+     "help"
+    ]
+   ]
+  },
+  {
+   "id": "w1",
+   "scene": "worldSG",
+   "text": "In Singapore, in twenty thirteen, NEA began using a computer program that learns from past data. It warned of big dengue outbreaks more than ten weeks early, so people could act sooner.",
+   "sfx": [
+    [
+     "whoosh",
+     "singapore"
+    ],
+    [
+     "ping",
+     "singapore+0.4"
+    ],
+    [
+     "click",
+     "computer"
+    ],
+    [
+     "whoosh",
+     "warned"
+    ],
+    [
+     "ding",
+     "ten"
+    ],
+    [
+     "splash@-6",
+     "act"
+    ]
+   ]
+  },
+  {
+   "id": "w2",
+   "scene": "worldIN",
+   "text": "In India, in twenty twenty-five, AI forecasts told thirty-eight million farmers, by text message, when the monsoon rains would start, up to four weeks ahead. They even warned that the rains would pause, and they did!",
+   "sfx": [
+    [
+     "whoosh",
+     "india"
+    ],
+    [
+     "ping",
+     "india+0.4"
+    ],
+    [
+     "ep03_beep",
+     "message"
+    ],
+    [
+     "rain@-8",
+     "monsoon"
+    ],
+    [
+     "ding",
+     "pause"
+    ],
+    [
+     "tada@-4",
+     "did"
+    ]
+   ]
+  },
+  {
+   "id": "w3",
+   "scene": "worldUS",
+   "text": "In the USA, in December twenty twenty-five, NOAA, the US weather agency, started using AI weather models. And in tests, mixing AI with the older way did better than either one alone!",
+   "sfx": [
+    [
+     "whoosh",
+     "usa"
+    ],
+    [
+     "ping",
+     "noaa"
+    ],
+    [
+     "whoosh",
+     "mixing"
+    ],
+    [
+     "pop",
+     "older"
+    ],
+    [
+     "tada",
+     "better"
+    ]
+   ]
+  },
+  {
+   "id": "w4",
+   "scene": "worldUS",
+   "text": "And a famous myth: lightning never strikes the same place twice. False! The US National Weather Service says the Empire State Building is hit about twenty-three times a year!",
+   "hold": 0.3,
+   "sfx": [
+    [
+     "ping",
+     "myth"
+    ],
+    [
+     "ep03_stamp",
+     "false"
+    ],
+    [
+     "whoosh",
+     "empire"
+    ],
+    [
+     "zap",
+     "hit"
+    ],
+    [
+     "thunder@-12",
+     "hit+0.3"
+    ],
+    [
+     "ding",
+     "twenty-three"
+    ]
+   ]
+  },
+  {
+   "id": "tb",
+   "scene": "recap",
+   "text": "Now for the textbook links! In Primary Three: the fair test, and magnets attract iron and steel. In Primary Four: air is a poor conductor of heat.",
+   "hold": 0.3,
+   "sfx": [
+    [
+     "ding",
+     "three"
+    ],
+    [
+     "pop",
+     "fair"
+    ],
+    [
+     "ep03_clank",
+     "iron"
+    ],
+    [
+     "ding",
+     "four"
+    ],
+    [
+     "pop",
+     "poor"
+    ]
+   ]
+  },
+  {
+   "id": "try",
+   "scene": "try",
+   "text": "Try this with a grown-up! A fridge magnet, a paper clip, some foil and a pencil. Guess which will stick, then test!",
+   "hold": 0.6,
+   "sfx": [
+    [
+     "pop",
+     "magnet"
+    ],
+    [
+     "pop",
+     "clip"
+    ],
+    [
+     "pop",
+     "foil"
+    ],
+    [
+     "pop",
+     "pencil"
+    ],
+    [
+     "ep09_tick",
+     "guess"
+    ],
+    [
+     "click",
+     "test"
+    ],
+    [
+     "ep03_clink",
+     "test+0.6"
+    ]
+   ]
+  },
+  {
+   "id": "think",
+   "scene": "think",
+   "text": "Think about it! Basil wants to unfollow. Pip wants to keep watching. Momo says: keep watching, but check every tip. What would you do?",
+   "hold": 0.4,
+   "sfx": [
+    [
+     "chime",
+     0.2
+    ],
+    [
+     "pop",
+     "basil"
+    ],
+    [
+     "pop",
+     "pip"
+    ],
+    [
+     "pop",
+     "momo"
+    ],
+    [
+     "sparkle",
+     "you"
+    ]
+   ]
+  },
+  {
+   "id": "close",
+   "scene": "close",
+   "text": "So remember. A video can sound very sure, and still be wrong. So ask: Who made it? Where's the evidence? And does a fair test agree?",
+   "hold": 0.4,
+   "sfx": [
+    [
+     "ding",
+     "remember"
+    ],
+    [
+     "sparkle",
+     "wrong"
+    ],
+    [
+     "pop",
+     "who"
+    ],
+    [
+     "pop",
+     "where's"
+    ],
+    [
+     "pop",
+     "fair"
+    ]
+   ]
+  },
+  {
+   "id": "nyk",
+   "scene": "nyk",
+   "excited": true,
+   "text": "Now you know!",
+   "hold": 1.4
+  },
+  {
+   "id": "sub",
+   "scene": "subx",
+   "text": "Grown-ups, if you liked this, click like and subscribe for more science from your world!"
+  }
+ ],
+ "outro": 4.2
+}

@@ -1,0 +1,130 @@
+{
+ "episode": "SAU EP22 short1",
+ "title": "A shooting star isn't a star. So what is it?",
+ "tag": "🌏 TheOneApp, Explored",
+ "outro": 1.6,
+ "kws": [
+  [
+   "j7e",
+   "squashed",
+   "SQUASHED AIR GLOWS",
+   "#e85d04"
+  ]
+ ],
+ "gaps": [
+  0.35,
+  0.5
+ ],
+ "segments": [
+  {
+   "id": "q1",
+   "scene": "qcard",
+   "text": "A shooting star isn't a star. So what is it?",
+   "new": true
+  },
+  {
+   "id": "j0",
+   "scene": "povDive",
+   "silent": 1.6,
+   "sfx": [
+    [
+     "space_warp",
+     0.2
+    ],
+    [
+     "whoosh",
+     0.8
+    ],
+    [
+     "sparkle",
+     1.3
+    ]
+   ]
+  },
+  {
+   "id": "j1a",
+   "scene": "mwTrail",
+   "soft": true,
+   "text": "We've shrunk down. What are we riding on?",
+   "new_cut": true
+  },
+  {
+   "id": "j1b",
+   "scene": "mwTrail",
+   "who": "basil",
+   "text": "A star! We're riding a baby star!"
+  },
+  {
+   "id": "j1c",
+   "scene": "mwTrail",
+   "who": "momo",
+   "text": "But stars glow, Basil. This is dark and bumpy. And it's tiny, like a grain of sand!"
+  },
+  {
+   "id": "j6",
+   "scene": "mwEntry",
+   "silent": 1.6
+  },
+  {
+   "id": "j7as",
+   "scene": "mwEntry",
+   "who": "basil",
+   "text": "Whoa! It's getting hot!",
+   "new_cut": true
+  },
+  {
+   "id": "j7c",
+   "scene": "mwEntry",
+   "soft": true,
+   "text": "Here's a clue. When you pump up a bicycle tyre fast, what happens to the pump?"
+  },
+  {
+   "id": "j7d",
+   "scene": "mwEntry",
+   "who": "pip",
+   "text": "It gets warm, because the air inside gets squashed!"
+  },
+  {
+   "id": "j7e",
+   "scene": "mwEntry",
+   "who": "momo",
+   "text": "So we're squashing the air in front of us. And squashed air heats up, so hot that it glows!"
+  },
+  {
+   "id": "j10",
+   "scene": "mwStreak",
+   "silent": 1.2
+  },
+  {
+   "id": "j11a",
+   "scene": "mwStreak",
+   "soft": true,
+   "text": "Look from far away. Is all that light our grain?",
+   "new_cut": true
+  },
+  {
+   "id": "j11c",
+   "scene": "mwStreak",
+   "who": "pip",
+   "text": "So most of that bright light isn't the grain at all. It's the glowing hot air around it!"
+  },
+  {
+   "id": "watch",
+   "scene": "watchS",
+   "text": "Watch the full episode on TheOneApp, Explored.",
+   "hold": 0.2
+  },
+  {
+   "id": "nyk",
+   "scene": "nyk",
+   "excited": true,
+   "text": "Now you know!",
+   "hold": 0.6
+  },
+  {
+   "id": "sub",
+   "scene": "subx",
+   "text": "Grown-ups, click like and subscribe!"
+  }
+ ]
+}

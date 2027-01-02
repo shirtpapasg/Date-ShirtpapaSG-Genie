@@ -1,0 +1,104 @@
+{
+ "episode": "SAU EP24 short1",
+ "title": "Is nuclear waste really waste?",
+ "tag": "🌏 TheOneApp, Explored",
+ "outro": 1.6,
+ "kws": [
+  [
+   "j4f",
+   "chain",
+   "CHAIN REACTION",
+   "#d00000"
+  ]
+ ],
+ "gaps": [
+  0.4,
+  0.5
+ ],
+ "segments": [
+  {
+   "id": "q1",
+   "scene": "qcard",
+   "text": "Is nuclear waste really waste?",
+   "new": true
+  },
+  {
+   "id": "j4",
+   "scene": "mwUsed",
+   "silent": 1.6
+  },
+  {
+   "id": "j4a",
+   "scene": "mwUsed",
+   "soft": true,
+   "text": "Look at the calendar: five years in a reactor! Here's a used fuel pellet, drawn as one hundred squares. How many have turned into leftover bits?",
+   "new_cut": true
+  },
+  {
+   "id": "j4b",
+   "scene": "mwUsed",
+   "who": "pip",
+   "text": "One, two, three, four. Only about four in a hundred!"
+  },
+  {
+   "id": "j4c",
+   "scene": "mwUsed",
+   "who": "momo",
+   "text": "So nearly all the fuel is still here! The meter says more than ninety percent of its energy is still inside!",
+   "new_cut": true
+  },
+  {
+   "id": "j4d",
+   "scene": "mwUsed",
+   "soft": true,
+   "text": "So why can't the reactor keep using it? Watch that neutron.",
+   "new_cut": true
+  },
+  {
+   "id": "j4e",
+   "scene": "mwUsed",
+   "who": "basil",
+   "text": "A leftover bit swallowed it. Gulp! Nothing split.",
+   "new_cut": true
+  },
+  {
+   "id": "j4f",
+   "scene": "mwUsed",
+   "who": "pip",
+   "text": "So the leftover bits get in the way, and the chain can't keep going!",
+   "new_cut": true
+  },
+  {
+   "id": "j4g",
+   "scene": "mwUsed",
+   "who": "momo",
+   "text": "But look at the yellow squares: the easy-to-split uranium. New fuel had about four. Now only one is left!",
+   "new_cut": true
+  },
+  {
+   "id": "j4h",
+   "scene": "mwUsed",
+   "who": "basil",
+   "text": "So it's running out! And most of the rest, only special fast reactors can use.",
+   "new_cut": true
+  },
+  {
+   "id": "watch",
+   "scene": "watchS",
+   "text": "Watch the full episode on TheOneApp, Explored.",
+   "hold": 0.2
+  },
+  {
+   "id": "nyk",
+   "scene": "nyk",
+   "excited": true,
+   "text": "Now you know!",
+   "hold": 0.6
+  },
+  {
+   "id": "sub",
+   "scene": "subx",
+   "text": "Grown-ups, click like and subscribe!"
+  }
+ ]
+}

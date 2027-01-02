@@ -1,0 +1,106 @@
+{
+ "_note": "P5 EP24 'Circuit Diagrams: Can You Build a Circuit From a Map?': the nine app moments for TheOneApp videos.js (P5 list, Electrical Systems shelf, entry no. 24 right after no. 23), re-timed from the built timeline (tl_p1.json, 1.5 s before each line; the payoff 1.5 s before its scene, which opens on the board's CLICK!). The what and keys are the vault script's, word for word. NOT yet in the app: TheOneApp is not touched by the build; fill in NEW_ID after the upload. len is the built length.",
+ "videos_js": {
+  "no": 24,
+  "art": "🔣",
+  "topic": "Electrical Systems",
+  "title": "Circuit Diagrams: Can You Build a Circuit From a Map?",
+  "len": "4:58",
+  "url": "https://www.youtube.com/watch?v=NEW_ID",
+  "moments": [
+   {
+    "at": "0:21",
+    "what": "Pick: two batteries, a bulb and an open switch: will it light?",
+    "keys": [
+     "Identify the components of a simple circuit",
+     "Electrical Systems",
+     "lab:p5-5-4"
+    ]
+   },
+   {
+    "at": "1:02",
+    "what": "Why scientists use circuit symbols",
+    "keys": [
+     "Identify the components of a simple circuit",
+     "Electrical Systems",
+     "lab:p5-5-4"
+    ]
+   },
+   {
+    "at": "1:14",
+    "what": "The symbols for a battery, a bulb and a wire",
+    "keys": [
+     "Identify the components of a simple circuit",
+     "Electrical Systems",
+     "lab:p5-5-4"
+    ]
+   },
+   {
+    "at": "1:33",
+    "what": "The switch symbol: closed, and open with a gap",
+    "keys": [
+     "Identify the components of a simple circuit",
+     "mix:electrical:22",
+     "lab:p5-5-4"
+    ]
+   },
+   {
+    "at": "1:39",
+    "what": "Ride along a circuit diagram, round the neat corners",
+    "keys": [
+     "Identify the components of a simple circuit",
+     "Electrical Systems",
+     "lab:p5-5-4"
+    ]
+   },
+   {
+    "at": "2:15",
+    "what": "A real circuit and its circuit diagram, part by part",
+    "keys": [
+     "Identify the components of a simple circuit",
+     "Electrical Systems",
+     "lab:p5-5-4"
+    ]
+   },
+   {
+    "at": "2:55",
+    "what": "Fix the notes: a circuit diagram uses symbols, like a map",
+    "keys": [
+     "Identify the components of a simple circuit",
+     "Electrical Systems",
+     "lab:p5-5-4"
+    ]
+   },
+   {
+    "at": "3:36",
+    "what": "An open switch is a gap, so the bulb stays dark",
+    "keys": [
+     "Identify the components of a simple circuit",
+     "M-37",
+     "mix:electrical:22",
+     "lab:p5-5-4"
+    ]
+   },
+   {
+    "at": "4:13",
+    "what": "Momo closes the switch and the bulb lights",
+    "keys": [
+     "Identify the components of a simple circuit",
+     "Electrical Systems",
+     "lab:p5-5-4"
+    ]
+   }
+  ]
+ },
+ "moment_lines": {
+  "0:21": "l102",
+  "1:02": "z101",
+  "1:14": "z103",
+  "1:33": "z107",
+  "1:39": "r101",
+  "2:15": "s101",
+  "2:55": "n101",
+  "3:36": "a101",
+  "4:13": "y101"
+ }
+}

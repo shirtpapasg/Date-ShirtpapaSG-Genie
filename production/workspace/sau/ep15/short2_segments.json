@@ -1,0 +1,81 @@
+{
+ "episode": "SAU EP15 short2",
+ "title": "Why no antibiotics for a cold?",
+ "tag": "🌏 TheOneApp, Explored",
+ "outro": 2.4,
+ "kws": [
+  [
+   "why1",
+   "antibiotics",
+   "ANTIBIOTICS",
+   "#e63946"
+  ]
+ ],
+ "segments": [
+  {
+   "id": "q2",
+   "scene": "qcard",
+   "text": "Why won't the doctor give you antibiotics for a cold?",
+   "new": true
+  },
+  {
+   "id": "pip2",
+   "scene": "clinic",
+   "who": "pip",
+   "text": "So when I have a cold, I need antibiotics, right?"
+  },
+  {
+   "id": "why1",
+   "scene": "clinic",
+   "text": "Not quite, Pip! Antibiotics work on bacteria, not on viruses. Colds and flu are caused by viruses, so antibiotics won't help you get better faster."
+  },
+  {
+   "id": "why2",
+   "scene": "clinic",
+   "text": "T B is caused by a bacterium, so it's treated with antibiotics, taken for many months. For measles, there's no medicine that stops the virus. That's why the vaccine is the best protection.",
+   "hold": 0.3
+  },
+  {
+   "id": "sg2",
+   "scene": "sgCanteen",
+   "text": "And here's what you can do. Cover your cough with a tissue. Wash your hands with soap before you eat. And if you feel unwell, wear a mask and see a doctor.",
+   "sfx": [
+    [
+     "cough",
+     1.2
+    ],
+    [
+     "ep07_flow",
+     3.9
+    ],
+    [
+     "ep06_squish",
+     4.78
+    ],
+    [
+     "ep06_squish",
+     5.3
+    ]
+   ]
+  },
+  {
+   "id": "momo2",
+   "scene": "sgCanteen",
+   "who": "momo",
+   "text": "Soap before recess!",
+   "hold": 0.3
+  },
+  {
+   "id": "watch",
+   "scene": "povGrow",
+   "text": "Watch the full episode on TheOneApp, Explored.",
+   "hold": 0.3
+  },
+  {
+   "id": "nyk",
+   "scene": "nyk",
+   "excited": true,
+   "text": "Now you know!"
+  }
+ ]
+}

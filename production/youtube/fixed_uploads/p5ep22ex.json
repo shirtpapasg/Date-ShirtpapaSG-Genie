@@ -1,0 +1,41 @@
+{
+  "key": "explained-p5-ep22-closed-circuits-socratic1220",
+  "parts": [
+    {
+      "key": "explained-p5-ep22-closed-circuits-socratic1220",
+      "file": "/home/user/render_store/p5ep22ex_fix/p5ep22_ex.mp4",
+      "thumb": "/home/user/render_store/p5ep22ex_fix/p5ep22_thumb.jpg",
+      "title": "Closed Circuits: Battery, Bulb, Switch, Electric Current | Why Won't the Torch Light? | P5 EP22",
+      "description": "Momo screws a third new bulb into the torch: the old ones drank all the electricity, right? Why won't the torch light? Zoom in with Heart, Pip, Momo and Basil on the parts of an electric circuit and inside a bulb: the buddies guess, look and work out for themselves what the battery does, why the parts must make a loop, and where the wires must touch the bulb. Then shrink down and ride the electricity all the way round a circuit, as the buddies puzzle out whether the bulb uses it up. Plus a closed circuit and an open circuit side by side, and what a switch really does.\n\n👍 Grown-ups: if this helped, please like and subscribe for the next adventure! 🔔\n\nIn this video:\n0:00 What is Momo doing?\n0:22 The big question: pick 1, 2 or 3\n1:03 ZOOM IN! The parts of a circuit and the bulb\n3:49 Ride the electricity round the circuit\n5:12 Closed circuit vs open circuit\n7:12 Spot the mistake: Pip's notes\n7:56 The answer: a gap somewhere\n8:50 Momo's torch shines, key words and Now you know!\n\nKey words: electric circuit, battery, switch, filament, closed circuit, electric current, open circuit.\nThe words that earn marks: A closed circuit does not have any gaps in the circuit. Electric current flows through the circuit and the bulb lights up. An open circuit has a gap in the circuit.\n\nFor parents: children pick an answer with their fingers before it is explained. Heart asks and the buddies work each idea out from what they see: a guess, a look, then the idea in their own words, before the textbook word is given. Then they compare a closed and an open circuit side by side. Primary 5 Science (Singapore Primary Science Syllabus 2023), Systems: an electric circuit consisting of an energy source (battery) and other circuit components (wire, bulb, switch) forms an electrical system; only a closed circuit, with no gaps, lets electric current flow and the bulb light up. A blown bulb has a broken filament: that is a gap too. On a camping trip in a US national park, a flashlight works the same way. Safety: only use batteries for experiments, never the power socket at home. Also fits US NGSS 4-PS3-2.\nTry it: with an adult, look inside a torch and point out the battery, the bulb and the switch. Then hunt for the gap: what opens when you switch it off?\n\nTheOneApp, Explained: Singapore primary science, made fun. Play along with Pip, Basil and Momo: show fingers to lock in and see whose score is highest at the end!\n\n#PrimaryScience #Singapore #ElectricCircuit #TheOneAppExplained",
+      "tags": [
+        "closed circuit",
+        "open circuit",
+        "electric circuit",
+        "why won't my torch light",
+        "parts of a circuit",
+        "battery bulb switch wire",
+        "filament",
+        "electric current",
+        "how does a switch work",
+        "primary 5 science electrical systems",
+        "P5 science electricity",
+        "grade 5 science",
+        "science for kids",
+        "singapore science",
+        "theoneapp explained"
+      ],
+      "publishAt": "2026-12-25T00:00:00Z"
+    }
+  ],
+  "playlists": [
+    {
+      "id": "PLNNQRWTNOoB8",
+      "after": "FikNXJ-WriY"
+    },
+    {
+      "id": "PLPfEuT7l4KjI",
+      "after": "FikNXJ-WriY"
+    }
+  ],
+  "_note": "Socratic rewrite (20 Dec 2026) of P5 EP22 Explained (teacher's rule: every concept is worked out by the buddies in a 2-3 way exchange; Heart only asks, points and names). Script: workspace/explained2/p5ep22ex/SCRIPT_v2_socratic.md. Re-voiced and re-rendered at 1920x1080, 60 fps; captions: /home/user/render_store/p5ep22ex_fix/p5ep22_ex.srt. A NEW upload; 'after' = the EP21 v2 upload FikNXJ-WriY. The v1 build was uploaded once as 6dOsLt0GiT4 (key explained-p5-ep22-closed-circuits, listed in youtube/paused_2026-12-12.json). Chapters timed from tl_p1.json scene starts (rounded up)."
+}

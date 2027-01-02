@@ -1,0 +1,179 @@
+{
+ "episode": "SAU EP20 short2",
+ "title": "Does a cloth make ice melt faster?",
+ "tag": "🌏 TheOneApp, Explored",
+ "outro": 1.6,
+ "kws": [
+  [
+   "h1",
+   "fair",
+   "FAIR TEST",
+   "#3a86ff"
+  ],
+  [
+   "h3",
+   "poor",
+   "POOR CONDUCTOR OF HEAT",
+   "#e85d04"
+  ]
+ ],
+ "gaps": [
+  0.45,
+  0.6
+ ],
+ "segments": [
+  {
+   "id": "q2",
+   "scene": "qcard",
+   "text": "Does a cloth make your ice melt faster, or slower?",
+   "new": true
+  },
+  {
+   "id": "momo2",
+   "scene": "picnic",
+   "who": "momo",
+   "text": "New tip! Wrap your ice in a cloth, and it stays frozen longer!",
+   "sfx": [
+    [
+     "ding",
+     0.0
+    ],
+    [
+     "ep03_clink@-4",
+     "ice"
+    ]
+   ]
+  },
+  {
+   "id": "basil1",
+   "scene": "picnic",
+   "who": "basil",
+   "text": "But cloths keep things warm! It'll melt faster!",
+   "sfx": [
+    [
+     "drip@-4",
+     "melt"
+    ]
+   ]
+  },
+  {
+   "id": "h1",
+   "scene": "iceTest",
+   "text": "Let's do a fair test! Two ice cubes, the same size, in the same room. Change only one thing: wrap one in a cloth.",
+   "sfx": [
+    [
+     "ep03_clink",
+     "two"
+    ],
+    [
+     "ep03_clink",
+     "cubes"
+    ],
+    [
+     "pop",
+     "size"
+    ],
+    [
+     "pop",
+     "room"
+    ],
+    [
+     "whoosh",
+     "wrap"
+    ]
+   ]
+  },
+  {
+   "id": "tl",
+   "scene": "iceTest",
+   "silent": 2.0,
+   "sfx": [
+    [
+     "ep09_tick",
+     0.05
+    ],
+    [
+     "ep09_tick",
+     0.4
+    ],
+    [
+     "ep09_tick",
+     0.75
+    ],
+    [
+     "drip",
+     1.0
+    ],
+    [
+     "drip",
+     1.5
+    ]
+   ]
+  },
+  {
+   "id": "h2",
+   "scene": "iceTest",
+   "text": "The bare one is nearly all water. The wrapped one is still ice! The tip was true!",
+   "sfx": [
+    [
+     "drip",
+     "water"
+    ],
+    [
+     "ep03_clink",
+     "ice"
+    ],
+    [
+     "ep03_stamp",
+     "true"
+    ],
+    [
+     "tada",
+     "true+0.25"
+    ]
+   ],
+   "new_cut": true
+  },
+  {
+   "id": "h3",
+   "scene": "iceWhy",
+   "text": "The cloth traps air, and air is a poor conductor of heat. So heat from the warm room flows into the ice more slowly.",
+   "sfx": [
+    [
+     "whoosh",
+     "cloth"
+    ],
+    [
+     "pop",
+     "air"
+    ],
+    [
+     "pop",
+     "poor"
+    ],
+    [
+     "wind@-12",
+     "flows"
+    ]
+   ]
+  },
+  {
+   "id": "watch",
+   "scene": "watchS",
+   "text": "Watch the full episode on TheOneApp, Explored.",
+   "hold": 0.2
+  },
+  {
+   "id": "nyk",
+   "scene": "nyk",
+   "excited": true,
+   "text": "Now you know!",
+   "hold": 0.6
+  },
+  {
+   "id": "sub",
+   "scene": "subx",
+   "text": "Grown-ups, click like and subscribe!"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "key": "explained-p4-ep19-chantfix",
+ "parts": [
+  {
+   "key": "explained-p4-ep19-chantfix",
+   "file": "/dev/shm/p4ep19ex/p4ep19_ex.mp4",
+   "thumb": "/home/user/Date-ShirtpapaSG-Genie/production/workspace/explained2/p4ep19ex/thumb_buddy.jpg",
+   "title": "Heat and Temperature: Form of Energy, Gains Heat, Loses Heat | Which Cup Is Hotter? | P4 EP19",
+   "description": "Momo picks the big mug of cocoa: the small cup has all the heat squeezed in, so it must be hotter! Which cup is hotter? Zoom in with Heart, Pip, Momo and Basil: temperature is a measure of how hot or cold an object is, and heat is a form of energy that makes temperature change. Then shrink down and ride the heat out of the cocoa into its surroundings!\n\n👍 Grown-ups: if this helped, please like and subscribe for the next adventure! 🔔\n\nIn this video:\n0:00 What is Momo doing?\n0:22 The big question: pick 1, 2 or 3\n0:57 ZOOM IN! Heat is a form of energy\n1:51 Ride the heat out of the cocoa\n2:38 The two cups; cooling and warming graphs\n3:09 Spot the mistake: Pip's notes\n3:42 The answer: which is hotter?\n4:03 Momo's cocoa, key words and Now you know!\n\nKey words: temperature, form of energy, gains heat, loses heat, surroundings.\nThe words that earn marks: Temperature is a measure of how hot or cold an object is. Heat is a form of energy that causes temperature to change. When an object gains heat, its temperature increases. When an object loses heat, its temperature decreases.\n\nFor parents: children pick an answer with their fingers before it is explained, compare readings and graphs side by side, then spot the mistake in a buddy's notes. Primary 4 Science (Singapore Primary Science Syllabus 2023), Energy (Heat): heat is a form of energy; the difference between heat and temperature; gaining and losing heat. Also fits US NGSS 4-PS3-2 (Grade 4).\nTry it: pour warm water from one jug into a big cup and a small cup. With an adult, measure both with a thermometer. Are the readings the same? Leave them on the table for 20 minutes and measure again.\n\nTheOneApp, Explained: Singapore primary science, made fun. Play along with Pip, Basil and Momo: show fingers to lock in and see whose score is highest at the end!\n\n#PrimaryScience #Singapore #Heat #TheOneAppExplained",
+   "tags": [
+    "P4 science heat and temperature",
+    "cooling to room temperature",
+    "gains heat loses heat",
+    "grade 4 science",
+    "heat and temperature",
+    "heat is a form of energy",
+    "heat is not temperature",
+    "primary 4 science heat",
+    "science for kids",
+    "singapore science",
+    "theoneapp explained",
+    "what is heat"
+   ]
+  }
+ ],
+ "playlists": [
+  {
+   "id": "PLK9BW3T6kXx4",
+   "after": "dWJTNBBCf08"
+  },
+  {
+   "id": "PLPfEuT7l4KjI",
+   "after": "dWJTNBBCf08"
+  }
+ ],
+ "replaces": [
+  "dWJTNBBCf08"
+ ],
+ "retire_old": true,
+ "new_version_line": "▶ NEW VERSION: https://youtu.be/{P1}",
+ "_note": "P4 EP19 re-rendered at 60 fps (3 Dec 2026; the teacher: 'all should be render at 60fps') for the Now-you-know chant fix (4 Dec: the trio say it with moving mouths). The SAME episode; title, description (chapters), tags and category read back from the live dWJTNBBCf08 and reused exactly; the buddy thumbnail. Each playlist: right after the old one, which then leaves (so the new one takes its exact position); the old one gets the NEW VERSION first line, then Unlisted (set_unlisted.py). Made by rerender60.sh."
+}

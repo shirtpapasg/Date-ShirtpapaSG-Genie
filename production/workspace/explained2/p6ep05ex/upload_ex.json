@@ -1,0 +1,45 @@
+{
+ "key": "explained-p6-ep05-respiration",
+ "parts": [
+  {
+   "key": "explained-p6-ep05-respiration",
+   "file": "/dev/shm/p6ep05ex/p6ep05_ex.mp4",
+   "thumb": "/home/user/Date-ShirtpapaSG-Genie/production/workspace/explained2/p6ep05ex/thumb_buddy.jpg",
+   "title": "Respiration: Energy From Food, Oxygen, Carbon Dioxide | Do Plants Rest at Night? | P6 EP5",
+   "description": "Momo tucks her plant in for the night: no sun, no work, so a plant just rests in the dark, right? Zoom in with Heart, Pip, Momo and Basil on respiration, the process that releases energy from food in every living thing. Then shrink down and ride into a leaf at night, when there is no light at all. Plus photosynthesis and respiration side by side: who, when, and which gases.\n\n👍 Grown-ups: if this helped, please like and subscribe for the next adventure! 🔔\n\nIn this video:\n0:00 What is Momo doing?\n0:23 The big question: pick 1, 2 or 3\n1:03 ZOOM IN! Respiration releases energy\n1:55 Ride into a leaf at night\n2:44 Photosynthesis vs respiration\n3:24 Spot the mistake: Pip's notes\n4:05 The answer: the starch decreases\n4:33 Momo's plant in the morning, key words and Now you know!\n\nKey words: life processes, respiration, oxygen, carbon dioxide, starch.\nThe words that earn marks: The energy needed by plants and animals for their life processes is released from food during a process called respiration. This process requires oxygen and releases energy together with carbon dioxide and water. Plants respire all the time, just like us.\n\nFor parents: children pick an answer with their fingers before it is explained. Primary 6 Science (Singapore Primary Science Syllabus 2023, Standard), Energy: the energy needed by plants and animals for their life processes is released from food during respiration, which requires oxygen and releases energy together with carbon dioxide and water; plants respire all the time, just like us, while photosynthesis happens only in light. A hamster on its wheel at night in a US classroom is respiring too. Also fits US NGSS 5-LS1-1.\nTry it: at home, list three things you do at night that need energy, even in bed.\n\nTheOneApp, Explained: Singapore primary science, made fun. Play along with Pip, Basil and Momo: show fingers to lock in and see whose score is highest at the end!\n\n#PrimaryScience #Singapore #Respiration #TheOneAppExplained",
+   "tags": [
+    "respiration",
+    "do plants respire at night",
+    "photosynthesis and respiration difference",
+    "energy released from food",
+    "plants respire all the time",
+    "oxygen and carbon dioxide",
+    "primary 6 science photosynthesis",
+    "P6 science respiration",
+    "PSLE science",
+    "grade 5 science",
+    "science for kids",
+    "singapore science",
+    "theoneapp explained"
+   ],
+   "publishAt": "2026-12-15T10:00:00Z"
+  }
+ ],
+ "playlists": [
+  {
+   "id": "PLLx5_NpB1UMI",
+   "after": "GJVrXZWW0nc"
+  },
+  {
+   "id": "PLPfEuT7l4KjI",
+   "after": "GJVrXZWW0nc"
+  }
+ ],
+ "app": {
+  "level": "P6",
+  "no": 5,
+  "moments": "app_moments.js",
+  "_note": "for TheOneApp only (videos.js P6: a NEW entry, no. 5; there is no old P6 film on this topic, so no 'was'); explained_upload.py does not read this block"
+ },
+ "_note": "P6 EP5 'Respiration: Energy From Food, Oxygen, Carbon Dioxide | Do Plants Rest at Night?', the new TheOneApp, Explained episode for P6 EP5 (10 Dec 2026; built from the vault script Plans/videos/P6-new/p6_ep05_explained_script.md: the cold open (Momo tucks a blanket round her potted plant at night: no sun, no work, so it can rest) and its payoff (the next morning, the blanket folded away, the plant on the sunny sill: 'So THAT's how! You respire all night long. Here's your sunshine for the day!'); three Mark Sentence cards (Pip, Basil, Momo: each read by the buddy who learnt it; never Heart); three MY NOTES statements on Pip's easel (the wrong one, line 2: respiration is just breathing in and out, fixed to 'Respiration releases energy from food.'); the music at 10% under both countdown rings; every buddy line in its talking painting; the Flow Rush shrink (tint water) into a leaf of Momo's tucked-in plant at night (the README's P6 Ch 1 style; TRANSITIONS.md has no P6 entry yet); the like and subscribe end beat; the title ends '| P6 EP5'). A NEW upload and a NEW TheOneApp entry: there is NO old P6 film on this topic, so no 'was', no 'replaces', no 'retire_old'; nothing on YouTube changes. PLACEHOLDERS (SET_BY_PARENT, fill in before any upload): the part's publishAt, and each playlist's 'after' (the previous Explained episode's key or video ID; 'TheOneApp, Explained · Primary 6' PLLx5_NpB1UMI and 'TheOneApp, Explained' PLPfEuT7l4KjI); explained_upload.py does not look for them, so fill them in before any run (YouTube refuses a publishAt that is not a date; an 'after' not in the playlist stops the playlist step). Made for Kids and containsSyntheticMedia false are set by explained_upload.py. Chapters re-timed from the built timeline (tl_p1.json scene starts, rounded up; every chapter at least 10 s). Key words = the TheOneApp spelling comb P6 no. 5 (five); 'respiration' needs a Heart spell clip. NGSS 5-LS1-1 cited and tag 'grade 5 science', as the script. Standard only (no Foundation version, as the plan). Thumbnail: the buddy style (THUMBNAIL_V2.md, ../thumb_p4ex.js entry p6ep05ex, chip P6). Rendered at 60 fps. Planned length 5:16. Not rendered yet, not uploaded. UPDATE 10 Dec: publishAt 2026-12-15T10:00Z (6 pm SGT, two-a-day plan); playlists after P6 EP4 GJVrXZWW0nc."
+}

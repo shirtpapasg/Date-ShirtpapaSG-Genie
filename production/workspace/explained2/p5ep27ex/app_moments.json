@@ -1,0 +1,95 @@
+{
+ "_note": "P5 EP27 'One Bulb Goes Out: Why Didn't the Whole Flat Go Dark?': the nine app moments for TheOneApp videos.js (P5 list, Series and Parallel Circuits shelf, entry no. 27 right after no. 26), re-timed from the built timeline (tl_p1.json, 1.5 s before each line; the payoff 1.5 s before its scene, which opens on the new bulb's TWIST!). The what and keys are the vault script's, word for word. NOT yet in the app: TheOneApp is not touched by the build; fill in NEW_ID after the upload. len is the built length.",
+ "videos_js": {
+  "no": 27,
+  "art": "🏠",
+  "topic": "Series and Parallel Circuits",
+  "title": "One Bulb Goes Out: Why Didn't the Whole Flat Go Dark?",
+  "len": "5:11",
+  "url": "https://www.youtube.com/watch?v=NEW_ID",
+  "moments": [
+   {
+    "at": "0:20",
+    "what": "Pick: a robot eye bulb fuses: the other eye?",
+    "keys": [
+     "Compare series and parallel circuits",
+     "Series and Parallel Circuits",
+     "lab:p5-6-4"
+    ]
+   },
+   {
+    "at": "1:04",
+    "what": "Two bulbs in series: one path through both",
+    "keys": [
+     "Compare series and parallel circuits",
+     "Series and Parallel Circuits",
+     "lab:p5-6-4"
+    ]
+   },
+   {
+    "at": "1:13",
+    "what": "Unscrew one bulb in series: an open circuit, all dark",
+    "keys": [
+     "Compare series and parallel circuits",
+     "Series and Parallel Circuits",
+     "lab:p5-6-4"
+    ]
+   },
+   {
+    "at": "1:30",
+    "what": "A fused bulb has a broken filament: a gap",
+    "keys": [
+     "Compare series and parallel circuits",
+     "Series and Parallel Circuits",
+     "lab:p5-6-4"
+    ]
+   },
+   {
+    "at": "1:35",
+    "what": "Ride a parallel circuit: the other path stays closed",
+    "keys": [
+     "Compare series and parallel circuits",
+     "Series and Parallel Circuits",
+     "lab:p5-6-4"
+    ]
+   },
+   {
+    "at": "2:10",
+    "what": "Household circuits are usually connected in parallel",
+    "keys": [
+     "Compare series and parallel circuits",
+     "Series and Parallel Circuits",
+     "lab:p5-6-4"
+    ]
+   },
+   {
+    "at": "2:34",
+    "what": "A toy switch in series with the bulb it controls",
+    "keys": [
+     "Compare series and parallel circuits",
+     "Series and Parallel Circuits",
+     "mix:electrical:22",
+     "lab:p5-6-6"
+    ]
+   },
+   {
+    "at": "2:49",
+    "what": "Fix the notes: in parallel, the other bulbs stay lit",
+    "keys": [
+     "Compare series and parallel circuits",
+     "Series and Parallel Circuits",
+     "lab:p5-6-4"
+    ]
+   },
+   {
+    "at": "4:23",
+    "what": "Momo's robot: a new bulb closes the series circuit",
+    "keys": [
+     "Compare series and parallel circuits",
+     "Series and Parallel Circuits",
+     "lab:p5-6-4"
+    ]
+   }
+  ]
+ }
+}

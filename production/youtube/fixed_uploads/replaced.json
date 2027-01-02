@@ -1,0 +1,149 @@
+[
+ {
+  "episode": "P5 EP17",
+  "old": "1q5LMMAw6Ug",
+  "new": "Du6JIVDY_iI",
+  "publishAt": "2026-12-17T00:00:00Z",
+  "deleted_old": "2026-12-12"
+ },
+ {
+  "episode": "P5 EP25",
+  "old": "ZW4MNC2Xu6A",
+  "new": "Sa32mAUUx2Q",
+  "publishAt": "2026-12-18T00:00:00Z",
+  "deleted_old": "2026-12-12"
+ },
+ {
+  "episode": "P5 EP13",
+  "old": "p0Rzhp6wjjY",
+  "new": "4iuQipDmnhk",
+  "publishAt": "2026-12-13T00:00:00Z",
+  "deleted_old": "2026-12-12"
+ },
+ {
+  "episode": "P6 EP2",
+  "old": "EH0eR7rRxb4",
+  "new": "E76EX2SbApA",
+  "publishAt": "2026-12-13T10:00:00Z",
+  "deleted_old": "2026-12-12"
+ },
+ {
+  "ep": "explored-ep19",
+  "old": "5q4KcznSyXk",
+  "new": "vrzSiRythT4",
+  "publishAt": "2026-12-13T00:00:00Z",
+  "old_kept": "private, 1 view, removed from Explored playlist; not deleted because it has a view"
+ },
+ {
+  "ep": "explored-ep19-s1",
+  "old": "Exw9PBXavag",
+  "new": "3sIDmtPko4Y",
+  "publishAt": "2026-12-13T04:00:00Z",
+  "old_deleted": true
+ },
+ {
+  "ep": "explored-ep19-s2",
+  "old": "mdmMxlrWXQI",
+  "new": "hJR5lul_0tM",
+  "publishAt": "2026-12-13T08:00:00Z",
+  "old_deleted": true
+ },
+ {
+  "ep": "p5ep14",
+  "old": "dsPk_46l_Po",
+  "new": "Qd1yLPtmNh0",
+  "publishAt": "2026-12-14T00:00:00Z",
+  "old_deleted": true
+ },
+ {
+  "ep": "p6ep03",
+  "old": "h5en7WMx7sk",
+  "new": "FBoLGEzw7yM",
+  "publishAt": "2026-12-14T10:00:00Z",
+  "old_deleted": true
+ },
+ {
+  "ep": "explored-ep20",
+  "old": "oAyQkvxQNrY",
+  "new": "9I-KrIiMg3Y",
+  "publishAt": "2026-12-14T00:00:00Z",
+  "old_kept": "private, 1 view, removed from Explored playlist; not deleted because it has a view"
+ },
+ {
+  "ep": "explored-ep20-s1",
+  "old": "iM8rk2m-Tuw",
+  "new": "_ABwqvp66SI",
+  "publishAt": "2026-12-14T04:00:00Z",
+  "old_deleted": true
+ },
+ {
+  "ep": "explored-ep20-s2",
+  "old": "1gchLIbsP4s",
+  "new": "ylcRbubSwLI",
+  "publishAt": "2026-12-14T08:00:00Z",
+  "old_deleted": true
+ },
+ {
+  "ep": "p5ep15",
+  "old": "7yF3D6EaH-0",
+  "new": "GRKQT-8Po5o",
+  "publishAt": "2026-12-15T00:00:00Z",
+  "old_deleted": true
+ },
+ {
+  "ep": "explored-ep20-s1 (floor strip fix)",
+  "old": "_ABwqvp66SI",
+  "new": "WQNO5HHEz_M",
+  "publishAt": "2026-12-14T04:00:00Z",
+  "old_deleted": true
+ },
+ {
+  "ep": "p6ep04",
+  "old": "GJVrXZWW0nc",
+  "new": "HEB3ZYGhp1E",
+  "publishAt": "2026-12-15T10:00:00Z",
+  "old_deleted": true
+ },
+ {
+  "ep": "Explored EP21 Monsoon",
+  "old": "1fvKsf3y2Mg",
+  "new": "BUXyVhVnc2Q",
+  "at": "2026-12-18T00:00:00Z",
+  "old_deleted": true
+ },
+ {
+  "ep": "EP21 Short 1",
+  "old": "rBWZYnu3H2c",
+  "new": "fZblWsAq26Q",
+  "at": "2026-12-18T04:00:00Z",
+  "old_deleted": true
+ },
+ {
+  "ep": "EP21 Short 2",
+  "old": "Xa8b71_uiBY",
+  "new": "vVDiO7hv2Hw",
+  "at": "2026-12-18T08:00:00Z",
+  "old_deleted": true
+ },
+ {
+  "ep": "sau-ep22",
+  "old": "PdRJXUtzAuw",
+  "new": "Ao01DJnw39s",
+  "publishAt": "2026-12-19T10:00:00Z",
+  "old_deleted": true
+ },
+ {
+  "ep": "sau-ep22-s1",
+  "old": "uaFSa_sgZvE",
+  "new": "lygQZmllmX8",
+  "publishAt": "2026-12-19T12:00:00Z",
+  "old_deleted": true
+ },
+ {
+  "ep": "sau-ep22-s2",
+  "old": "rZ44UIY9oL8",
+  "new": "euBUNzqRnj8",
+  "publishAt": "2026-12-19T14:00:00Z",
+  "old_deleted": true
+ }
+]

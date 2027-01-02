@@ -1,0 +1,73 @@
+MOUTH SCAN (census only, 3 Dec 2026): qa/shot_rules.py's new rule 'a buddy never speaks without a moving mouth' on fresh kit/shot_check.js censuses (no renders); the episodes NOT changed
+== p4ep19ex
+  FAIL u1305    pip     278.09- 279.01: no moving mouth 278.40-279.00 s in 7 samples (shot 67; pip_cheer)
+  FAIL u1305    basil   278.09- 279.01: no moving mouth 278.60-279.00 s in 5 samples (shot 67; basil_cheer)
+  FAIL u1305    momo    278.09- 279.01: no moving mouth 278.10-279.00 s in 10 samples (shot 67; momo_cheer)
+== p4ep20ex
+  FAIL u1305    pip     284.04- 284.96: no moving mouth 284.30-284.90 s in 7 samples (shot 68; pip_cheer)
+  FAIL u1305    basil   284.04- 284.96: no moving mouth 284.60-284.90 s in 4 samples (shot 68; basil_cheer)
+  FAIL u1305    momo    284.04- 284.96: no moving mouth 284.10-284.90 s in 9 samples (shot 68; momo_cheer)
+== p4ep21ex
+  FAIL u1305    pip     281.70- 282.63: no moving mouth 282.00-282.60 s in 7 samples (shot 67; pip_cheer)
+  FAIL u1305    basil   281.70- 282.63: no moving mouth 282.30-282.60 s in 4 samples (shot 67; basil_cheer)
+  FAIL u1305    momo    281.70- 282.63: no moving mouth 281.80-282.60 s in 9 samples (shot 67; momo_cheer)
+== p4ep22ex
+  FAIL u1305    pip     272.19- 273.12: no moving mouth 272.50-273.10 s in 7 samples (shot 69; pip_cheer)
+  FAIL u1305    basil   272.19- 273.12: no moving mouth 272.70-273.10 s in 5 samples (shot 69; basil_cheer)
+  FAIL u1305    momo    272.19- 273.12: no moving mouth 272.20-273.10 s in 10 samples (shot 69; momo_cheer)
+== p4ep01ex
+  FAIL o001     momo      0.96-   7.59: no moving mouth 1.00-7.50 s in 66 samples (shot 1; momo_pointing)
+  FAIL u1305    pip     280.06- 280.98: no moving mouth 280.40-280.90 s in 6 samples (shot 69; pip_cheer)
+  FAIL u1305    basil   280.06- 280.98: no moving mouth 280.60-280.90 s in 4 samples (shot 69; basil_cheer)
+  FAIL u1305    momo    280.06- 280.98: no moving mouth 280.10-280.90 s in 9 samples (shot 69; momo_cheer)
+== p4ep02ex
+  FAIL o001     basil     0.96-   5.72: no moving mouth 1.00-5.70 s in 48 samples (shot 1; basil_pointing)
+  FAIL n105     momo    202.16- 204.87: no moving mouth 202.20-204.80 s in 27 samples (shot 51; momo_oops)
+  FAIL y101     basil   247.20- 251.98: no moving mouth 247.20-251.90 s in 48 samples (shot 62; basil_laughing, basil_pointing)
+  FAIL u1305    pip     279.21- 280.13: no moving mouth 279.50-280.10 s in 7 samples (shot 69; pip_cheer)
+  FAIL u1305    basil   279.21- 280.13: no moving mouth 279.80-280.10 s in 4 samples (shot 69; basil_cheer)
+  FAIL u1305    momo    279.21- 280.13: no moving mouth 279.30-280.10 s in 9 samples (shot 69; momo_cheer)
+== p5ep01ex
+  FAIL o001     basil     0.96-   5.42: no moving mouth 1.00-5.40 s in 45 samples (shot 1; basil_pointing)
+  FAIL n105     pip     230.18- 234.02: no moving mouth 230.20-234.00 s in 39 samples (shot 56; pip_oops)
+  FAIL a105     basil   258.94- 261.32: no moving mouth 259.00-261.30 s in 24 samples (shot 63; basil_oops, basil_thinking)
+  FAIL y101     basil   263.62- 268.54: no moving mouth 263.70-267.90 s in 14 samples (shot 65; basil_cheer, basil_pointing)
+  FAIL u1305    pip     300.24- 301.17: no moving mouth 300.50-301.10 s in 7 samples (shot 72; pip_cheer)
+  FAIL u1305    basil   300.24- 301.17: no moving mouth 300.80-301.10 s in 4 samples (shot 72; basil_cheer)
+  FAIL u1305    momo    300.24- 301.17: no moving mouth 300.30-301.10 s in 9 samples (shot 72; momo_cheer)
+== p5ep02ex
+  FAIL o001     pip       0.96-   5.11: no moving mouth 1.00-5.10 s in 42 samples (shot 1; pip_pointing)
+  FAIL n105     momo    219.78- 222.26: no moving mouth 219.80-222.20 s in 25 samples (shot 54; momo_oops)
+  FAIL u1305    pip     291.87- 292.79: no moving mouth 292.20-292.70 s in 6 samples (shot 72; pip_cheer)
+  FAIL u1305    basil   291.87- 292.79: no moving mouth 292.40-292.70 s in 4 samples (shot 72; basil_cheer)
+  FAIL u1305    momo    291.87- 292.79: no moving mouth 291.90-292.70 s in 9 samples (shot 72; momo_cheer)
+== p5ep03ex
+  FAIL o001     momo      0.96-   5.67: no moving mouth 1.00-5.60 s in 47 samples (shot 1; momo_pointing)
+  FAIL n105     basil   225.07- 228.35: no moving mouth 225.10-228.30 s in 33 samples (shot 52; basil_oops)
+  FAIL a105     basil   262.04- 265.85: no moving mouth 262.10-265.80 s in 38 samples (shot 61; basil_arms_crossed, basil_oops)
+  FAIL y101     momo    268.15- 273.81: no moving mouth 268.20-273.80 s in 57 samples (shot 63; momo_pointing)
+  FAIL u1305    pip     301.34- 302.26: no moving mouth 301.60-302.20 s in 7 samples (shot 70; pip_cheer)
+  FAIL u1305    basil   301.34- 302.26: no moving mouth 301.90-302.20 s in 4 samples (shot 70; basil_cheer)
+  FAIL u1305    momo    301.34- 302.26: no moving mouth 301.40-302.20 s in 9 samples (shot 70; momo_cheer)
+== p5ep04ex
+  FAIL o001     basil     0.96-   5.88: no moving mouth 1.00-5.80 s in 49 samples (shot 1; basil_pointing)
+  FAIL n105     pip     227.93- 232.07: no moving mouth 228.00-232.00 s in 41 samples (shot 51; pip_oops)
+  FAIL a105     basil   260.21- 264.03: no moving mouth 260.30-264.00 s in 38 samples (shot 58; basil_oops, basil_thinking)
+  FAIL y101     basil   266.34- 271.44: no moving mouth 266.40-271.40 s in 51 samples (shot 60; basil_pointing)
+  FAIL u1305    pip     303.58- 304.51: no moving mouth 303.90-304.50 s in 7 samples (shot 68; pip_cheer)
+  FAIL u1305    basil   303.58- 304.51: no moving mouth 304.10-304.50 s in 5 samples (shot 68; basil_cheer)
+  FAIL u1305    momo    303.58- 304.51: no moving mouth 303.60-304.50 s in 10 samples (shot 68; momo_cheer)
+== p5ep05ex
+  FAIL o001     pip       0.96-   5.86: no moving mouth 1.00-5.80 s in 49 samples (shot 1; pip_thinking)
+  FAIL s105     basil   194.63- 196.53: no moving mouth 194.70-196.50 s in 19 samples (shot 45; basil_oops, basil_thinking)
+  FAIL n105     momo    235.39- 238.65: no moving mouth 235.40-238.60 s in 33 samples (shot 53; momo_oops)
+  FAIL a105     basil   266.05- 268.35: no moving mouth 266.10-268.30 s in 23 samples (shot 60; basil_oops, basil_thinking)
+  FAIL u1305    pip     307.27- 308.20: no moving mouth 307.60-308.10 s in 6 samples (shot 70; pip_cheer)
+  FAIL u1305    basil   307.27- 308.20: no moving mouth 307.80-308.10 s in 4 samples (shot 70; basil_cheer)
+  FAIL u1305    momo    307.27- 308.20: no moving mouth 307.30-308.10 s in 9 samples (shot 70; momo_cheer)
+== p5ep06ex
+  FAIL o001     momo      0.96-   5.90: no moving mouth 1.00-5.90 s in 50 samples (shot 1; momo_pointing)
+  FAIL n105     basil   212.32- 216.11: no moving mouth 212.40-216.10 s in 38 samples (shot 50; basil_oops)
+  FAIL u1305    pip     291.97- 292.90: no moving mouth 292.30-292.80 s in 6 samples (shot 68; pip_cheer)
+  FAIL u1305    basil   291.97- 292.90: no moving mouth 292.50-292.80 s in 4 samples (shot 68; basil_cheer)
+  FAIL u1305    momo    291.97- 292.90: no moving mouth 292.00-292.80 s in 9 samples (shot 68; momo_cheer)

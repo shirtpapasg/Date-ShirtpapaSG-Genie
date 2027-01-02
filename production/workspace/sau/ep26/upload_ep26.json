@@ -1,0 +1,77 @@
+[
+ {
+  "id": "sau-ep26",
+  "hold": true,
+  "made_for_kids": true,
+  "at": "2026-12-24T10:00:00Z",
+  "file": "/home/user/render_store/ep26_fix/ep26.mp4",
+  "thumb": "/home/user/Date-ShirtpapaSG-Genie/production/workspace/sau/ep26/thumb_ep26.jpg",
+  "captions": "/home/user/Date-ShirtpapaSG-Genie/production/workspace/sau/ep26/ep26.srt",
+  "playlist": "TheOneApp, Explored",
+  "title": "How Does A Mosquito Find You? Be A Mosquito! | TheOneApp, Explored EP27",
+  "desc": "Basil thinks mosquitoes only come out at night. But the clock says half past three in the afternoon, a mosquito flies past his nose, and Pip reads the poster: the Aedes mosquito, which can spread dengue, bites mostly in the daytime (NEA). So how does it find you? Momo has an idea: maybe it follows our breath. Shrink down with Pip, Momo and Basil and BE a mosquito egg, stuck to the wall of a flowerpot plate, and work it out together. Water covers the eggs and they hatch into wrigglers that breathe through a tube on the tail; about four days later each one becomes a pupa that doesn't eat; two days after that it flies out as an adult. Only the female bites: she needs blood to make her eggs. She follows the carbon dioxide we breathe out (Momo was right!), then our smell, then our warmth. So how do we stop her? Stop the water! See Singapore's Mozzie Wipeout (B-L-O-C-K) and Project Wolbachia, India's weekly cooler clean-up, and the Florida Keys' Wolbachia mosquitoes in the USA. Heart only asks, points and names: the buddies work out every idea themselves. Textbook links:\n- Singapore: Primary 3 (life cycles of animals: egg, larva, pupa, adult), Primary 6 (populations). Primary 5 link: we breathe out carbon dioxide. Extra idea: when Wolbachia males mate with wild females, the eggs don't hatch (NEA).\n- USA, NGSS: 3-LS1-1, 4-LS1-2.\n- India, NCERT: Class 5 EVS 'A Treat for Mosquitoes'.\n\nTry this, with a grown-up: go on a water hunt at home. Tip out water from flowerpot plates, pails and vases, and scrub the sides, where eggs stick. Leave anything up high to grown-ups. Every week!\n\nThink about it: a car drives under an ERP gantry without stopping. How does the gantry know the car has paid? Answer next time!\n\n0:00 Only at night? A flowerpot plate in an HDB corridor\n0:41 Last time's question: how does a mosquito find you?\n1:10 Today: shrink as small as a mosquito egg\n1:26 Become a mosquito egg\n1:53 Water covers the eggs: hatch!\n2:14 From larva to pupa\n2:32 Fly out as an adult\n2:46 Only the female bites\n3:04 Follow the carbon dioxide: Momo's idea\n3:24 Then smell and warmth\n3:41 Stop the water\n4:06 Singapore's Mozzie Wipeout: B-L-O-C-K\n4:28 Project Wolbachia: why let out MORE mosquitoes?\n5:10 India: coolers and tanks\n5:24 The USA: the Florida Keys\n5:34 Textbook links: Primary 3 and Primary 6\n5:56 Try this: a water hunt at home\n6:18 Think about it: the ERP gantry\n6:29 So how does a mosquito find you?\n\nSources:\n- NEA, Prevent Aedes mosquito breeding; Mozzie Wipeout B-L-O-C-K (nea.gov.sg); gov.sg, Stop Dengue Now with B-L-O-C-K\n- NEA, Project Wolbachia - Singapore: how it works, species targeted, safety; coverage as of Oct 2026; NEJM 2026 result (nea.gov.sg)\n- NEA, Protect yourself from mosquito bites (nea.gov.sg)\n- NIH MedlinePlus Magazine, How mosquitoes tell the difference between animal and human hosts, 26 Sep 2022\n- US CDC, Life Cycle of Aedes Mosquitoes; About Dengue (cdc.gov); CDC Public Health Image Library, ID 30234 (larvae breathe through a siphon tube)\n- India: National Center for Vector Borne Diseases Control (Ministry of Health and Family Welfare), dengue vector control guidelines\n- WHO, Dengue and severe dengue fact sheet (who.int)\n- Florida Keys Mosquito Control District, Wolbachia Male Mosquito Project, Summer 2025 (keysmosquito.org)\n- MOE Primary Science syllabus: life cycles (P3), populations (P6); NGSS 3-LS1-1, 4-LS1-2; NCERT Class 5 EVS Ch 8\n- The ERP question: LTA OneMotoring, Electronic Road Pricing (onemotoring.lta.gov.sg)\n\nTheOneApp, Explored: one real news story every week, and the science from your textbook (Primary 3 to Primary 6, Singapore). The sister series of TheOneApp, Explained.\n\n#TheOneAppExplored #PrimaryScience #Singapore",
+  "tags": [
+   "mosquito",
+   "dengue",
+   "aedes",
+   "life cycle",
+   "larva",
+   "pupa",
+   "carbon dioxide",
+   "wolbachia",
+   "stagnant water",
+   "mozzie wipeout",
+   "primary 3 science",
+   "primary 6 science",
+   "singapore",
+   "india",
+   "florida keys",
+   "science for kids",
+   "theoneapp explored"
+  ],
+  "_ok": "v2, 18 Dec 2026, then fixed the same day (the checker's NOT READY list): the Socratic rework for the teacher's rule of 17 Dec 2026 (ep26/SCRIPT_v2_socratic.md); renders checked with ep26/check.sh (full decode, frames, 60 fps, loudness). Schedule as briefed: the episode public Thu 24 Dec 2026 10:00Z (6 pm SGT), the Shorts 12:00Z and 14:00Z (8 pm and 10 pm SGT). Every entry is held. Not uploaded here: the coordinator uploads."
+ },
+ {
+  "id": "sau-ep26-s1",
+  "hold": true,
+  "made_for_kids": true,
+  "at": "2026-12-24T12:00:00Z",
+  "file": "/home/user/render_store/ep26_fix/short1.mp4",
+  "thumb": "/home/user/Date-ShirtpapaSG-Genie/production/workspace/sau/ep26/thumb_short1.jpg",
+  "captions": "/home/user/Date-ShirtpapaSG-Genie/production/workspace/sau/ep26/short1.srt",
+  "playlist": "TheOneApp Shorts",
+  "title": "How Does A Mosquito Find You? Follow One! | Explored EP27 #Shorts",
+  "desc": "How does a mosquito find you? Follow one with Pip, Momo and Basil! Pip reads the card: males drink only plant juices, but a female needs blood to make her eggs. Momo spots the blue curls: carbon dioxide, breathed out by someone nearby, which a mosquito can sense from more than 9 metres away. Closer up, Basil works out the rest: she smells our skin and feels our warmth. First our breath, then our smell, then our warmth! (NIH MedlinePlus Magazine, 2022; NEA; US CDC) Watch the full episode: How Does A Mosquito Find You? Be A Mosquito! (TheOneApp, Explored EP27)\n\nTheOneApp, Explored: one real news story every week, and the science from your textbook (Primary 3 to Primary 6, Singapore). The sister series of TheOneApp, Explained.\n\n#TheOneAppExplored #PrimaryScience #Singapore",
+  "tags": [
+   "mosquito",
+   "carbon dioxide",
+   "dengue",
+   "aedes",
+   "shorts",
+   "theoneapp explored"
+  ],
+  "_ok": "v2, 18 Dec 2026, then fixed the same day (the checker's NOT READY list): the Socratic rework for the teacher's rule of 17 Dec 2026 (ep26/SCRIPT_v2_socratic.md); renders checked with ep26/check.sh (full decode, frames, 60 fps, loudness). Schedule as briefed: the episode public Thu 24 Dec 2026 10:00Z (6 pm SGT), the Shorts 12:00Z and 14:00Z (8 pm and 10 pm SGT). Every entry is held. Not uploaded here: the coordinator uploads."
+ },
+ {
+  "id": "sau-ep26-s2",
+  "hold": true,
+  "made_for_kids": true,
+  "at": "2026-12-24T14:00:00Z",
+  "file": "/home/user/render_store/ep26_fix/short2.mp4",
+  "thumb": "/home/user/Date-ShirtpapaSG-Genie/production/workspace/sau/ep26/thumb_short2.jpg",
+  "captions": "/home/user/Date-ShirtpapaSG-Genie/production/workspace/sau/ep26/short2.srt",
+  "playlist": "TheOneApp Shorts",
+  "title": "Why Would Singapore Let Out MORE Mosquitoes? | Explored EP27 #Shorts",
+  "desc": "Why would Singapore let out more mosquitoes? Basil thinks they'll bite everyone, but Pip reads the box: they are males carrying a natural bacterium called Wolbachia, and males don't bite. Momo watches what happens when they meet wild females: the eggs don't hatch, so fewer and fewer mosquitoes grow up. Basil reads the results: by October 2026 Project Wolbachia covered more than half of Singapore's homes, and in release areas the risk of dengue fell by more than 70 per cent. (NEA, Project Wolbachia - Singapore) Watch the full episode: How Does A Mosquito Find You? Be A Mosquito! (TheOneApp, Explored EP27)\n\nTheOneApp, Explored: one real news story every week, and the science from your textbook (Primary 3 to Primary 6, Singapore). The sister series of TheOneApp, Explained.\n\n#TheOneAppExplored #PrimaryScience #Singapore",
+  "tags": [
+   "mosquito",
+   "wolbachia",
+   "dengue",
+   "singapore",
+   "florida keys",
+   "shorts",
+   "theoneapp explored"
+  ],
+  "_ok": "v2, 18 Dec 2026, then fixed the same day (the checker's NOT READY list): the Socratic rework for the teacher's rule of 17 Dec 2026 (ep26/SCRIPT_v2_socratic.md); renders checked with ep26/check.sh (full decode, frames, 60 fps, loudness). Schedule as briefed: the episode public Thu 24 Dec 2026 10:00Z (6 pm SGT), the Shorts 12:00Z and 14:00Z (8 pm and 10 pm SGT). Every entry is held. Not uploaded here: the coordinator uploads."
+ }
+]

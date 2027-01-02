@@ -1,0 +1,232 @@
+{
+ "episode": "SAU EP25 short2",
+ "title": "Who gets Christmas Day first?",
+ "tag": "🌏 TheOneApp, Explored",
+ "outro": 1.6,
+ "kws": [
+  [
+   "spin4",
+   "spinning",
+   "ROTATION",
+   "#e85d04"
+  ]
+ ],
+ "gaps": [
+  0.45,
+  0.6
+ ],
+ "segments": [
+  {
+   "id": "q2",
+   "scene": "qcard",
+   "text": "Which place gets Christmas Day first?",
+   "new": true
+  },
+  {
+   "id": "spin0",
+   "scene": "spin",
+   "silent": 2.2,
+   "sfx": [
+    [
+     "whoosh",
+     0.05
+    ],
+    [
+     "coil_spin@-6",
+     0.3
+    ],
+    [
+     "ep09_tick",
+     1.2
+    ],
+    [
+     "ep09_tick",
+     1.6
+    ],
+    [
+     "ding",
+     2.0
+    ]
+   ]
+  },
+  {
+   "id": "spin2",
+   "scene": "spin",
+   "who": "momo",
+   "text": "Everyone at the same time? It's the same date!",
+   "sfx": [
+    [
+     "ep09_tick",
+     "same"
+    ]
+   ]
+  },
+  {
+   "id": "spin3",
+   "scene": "spin",
+   "who": "pip",
+   "text": "No, look! As the Earth spins, midnight sweeps around the world, one place after another.",
+   "sfx": [
+    [
+     "coil_spin@-6",
+     "spins"
+    ],
+    [
+     "whoosh",
+     "sweeps"
+    ],
+    [
+     "ep09_tick",
+     "one"
+    ],
+    [
+     "ep09_tick",
+     "another"
+    ]
+   ]
+  },
+  {
+   "id": "spin4",
+   "scene": "spin",
+   "who": "basil",
+   "text": "So day and night come from the Earth spinning! One whole spin takes twenty-four hours.",
+   "sfx": [
+    [
+     "sparkle",
+     "day"
+    ],
+    [
+     "ep09_tick",
+     "twenty-four"
+    ]
+   ]
+  },
+  {
+   "id": "kir1",
+   "scene": "kiribati",
+   "text": "So, which place did midnight reach first?",
+   "sfx": [
+    [
+     "whoosh",
+     "which"
+    ],
+    [
+     "ep09_tick",
+     "midnight"
+    ]
+   ]
+  },
+  {
+   "id": "kir1b",
+   "scene": "kiribati",
+   "who": "momo",
+   "text": "Kiritimati, in Kiribati! Hey, that sounds like Christmas!",
+   "sfx": [
+    [
+     "ping",
+     "kiritimati"
+    ],
+    [
+     "sea_wash@-10",
+     "kiribati"
+    ],
+    [
+     "jiggle@-6",
+     "sounds"
+    ]
+   ]
+  },
+  {
+   "id": "kir1c",
+   "scene": "kiribati",
+   "text": "It is! Its name means Christmas.",
+   "sfx": [
+    [
+     "tada@-4",
+     "means"
+    ]
+   ]
+  },
+  {
+   "id": "kir2",
+   "scene": "kiribati",
+   "text": "At that moment, what time is it in Singapore and New York?",
+   "sfx": [
+    [
+     "ep09_tick",
+     "time"
+    ],
+    [
+     "pop",
+     "singapore"
+    ],
+    [
+     "pop",
+     "york"
+    ]
+   ]
+  },
+  {
+   "id": "kir3",
+   "scene": "kiribati",
+   "who": "pip",
+   "text": "Singapore's clock says six in the evening. Six more hours to midnight!",
+   "sfx": [
+    [
+     "ep09_tick",
+     "evening"
+    ],
+    [
+     "coil_spin@-8",
+     "hours"
+    ],
+    [
+     "ding",
+     "midnight"
+    ]
+   ]
+  },
+  {
+   "id": "kir4",
+   "scene": "kiribati",
+   "who": "basil",
+   "text": "New York's says five in the morning. Seven hours to noon, then twelve more. Nineteen hours!",
+   "sfx": [
+    [
+     "ep09_tick",
+     "morning"
+    ],
+    [
+     "coil_spin@-8",
+     "seven"
+    ],
+    [
+     "coil_spin@-8",
+     "twelve"
+    ],
+    [
+     "ding",
+     "nineteen"
+    ]
+   ]
+  },
+  {
+   "id": "watch",
+   "scene": "watchS",
+   "text": "Watch the full episode on TheOneApp, Explored.",
+   "hold": 0.2
+  },
+  {
+   "id": "nyk",
+   "scene": "nyk",
+   "excited": true,
+   "text": "Now you know!",
+   "hold": 0.6
+  },
+  {
+   "id": "subs",
+   "scene": "subx",
+   "text": "Grown-ups, click like and subscribe!"
+  }
+ ]
+}

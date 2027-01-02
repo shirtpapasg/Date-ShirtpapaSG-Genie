@@ -1,0 +1,1004 @@
+{
+ "episode": "SAU EP27",
+ "title": "How does ERP work? Cars that pay without stopping!",
+ "tag": "🌏 TheOneApp, Explored · EP 27 · How ERP works",
+ "intro": {
+  "goals": [
+   [
+    "📡",
+    "Be a tiny radio message",
+    "become"
+   ],
+   [
+    "🌏",
+    "India, USA, Canada",
+    "india"
+   ]
+  ]
+ },
+ "next": [
+  "NEXT TIME",
+  "On Christmas Day, it's hot in Singapore",
+  "but cold in New York.",
+  "How can the same day be so different?"
+ ],
+ "endChip": "🌏 TheOneApp, Explored · a new episode every week",
+ "close": {
+  "rows": [
+   [
+    "📡",
+    "The gantry sends radio waves",
+    "sends",
+    0,
+    "#3a86ff"
+   ],
+   [
+    "🔢",
+    "The unit answers with its number",
+    "answers",
+    0,
+    "#2d6a4f"
+   ],
+   [
+    "🌏",
+    "Same trick: India, USA, Canada",
+    "india",
+    0,
+    "#e85d04"
+   ]
+  ]
+ },
+ "kws": [
+  [
+   "answer",
+   "radio",
+   "RADIO WAVES",
+   "#3a86ff"
+  ],
+  [
+   "j3",
+   "antenna",
+   "ANTENNA",
+   "#7b2cbf"
+  ],
+  [
+   "j5",
+   "closed",
+   "CLOSED CIRCUIT",
+   "#e85d04"
+  ],
+  [
+   "erp2",
+   "satellites",
+   "SATELLITE",
+   "#0077b6"
+  ],
+  [
+   "tb",
+   "electrical",
+   "ELECTRICAL ENERGY",
+   "#2d6a4f"
+  ]
+ ],
+ "beds": [
+  [
+   "pad_wonder",
+   "in1",
+   "cous",
+   -17
+  ],
+  [
+   "pad_wonder",
+   "tb",
+   "try",
+   -16
+  ],
+  [
+   "pad_wonder",
+   "close",
+   "close",
+   -15
+  ]
+ ],
+ "segments": [
+  {
+   "id": "c0",
+   "scene": "coldOpen",
+   "silent": 3.4,
+   "sfx": [
+    [
+     "traffic@-6",
+     0.0
+    ],
+    [
+     "ep09_tick@-12",
+     0.5
+    ],
+    [
+     "ep09_tick@-12",
+     0.9
+    ],
+    [
+     "pass_by@-10",
+     1.9
+    ],
+    [
+     "erp_beep",
+     2.55
+    ]
+   ]
+  },
+  {
+   "id": "hook",
+   "scene": "coldOpen",
+   "lead": 0.85,
+   "text": "That car just paid to use this road, without stopping. No toll booth, no coins. So how? And the same trick works in India, the USA and Canada!",
+   "sfx": [
+    [
+     "traffic@-10",
+     0.0
+    ],
+    [
+     "erp_beep",
+     0.1
+    ],
+    [
+     "ep03_coin@-6",
+     "paid"
+    ],
+    [
+     "ep03_stamp@-8",
+     "booth"
+    ],
+    [
+     "ep03_coin@-8",
+     "coins"
+    ],
+    [
+     "pop",
+     "how"
+    ],
+    [
+     "ping",
+     "india"
+    ],
+    [
+     "ping",
+     "usa"
+    ],
+    [
+     "ping",
+     "canada"
+    ]
+   ]
+  },
+  {
+   "id": "basil1",
+   "scene": "coldOpen",
+   "who": "basil",
+   "text": "Easy! A camera takes a photo of every car!",
+   "sfx": [
+    [
+     "jiggle@-6",
+     0.2
+    ],
+    [
+     "click",
+     "photo"
+    ]
+   ]
+  },
+  {
+   "id": "answer",
+   "scene": "answer",
+   "text": "Not quite, Basil! The cameras are only the back-up. Last time, I asked: how does the gantry know? It sends out invisible radio waves. A small unit in the car picks them up and answers with its own number!",
+   "sfx": [
+    [
+     "ep03_stamp@-4",
+     "quite"
+    ],
+    [
+     "ding",
+     "asked"
+    ],
+    [
+     "radio_whoosh",
+     "sends"
+    ],
+    [
+     "radio_whoosh@-4",
+     "waves"
+    ],
+    [
+     "pop",
+     "unit"
+    ],
+    [
+     "radio_whoosh",
+     "answers"
+    ],
+    [
+     "sparkle",
+     "number"
+    ]
+   ]
+  },
+  {
+   "id": "welcome",
+   "scene": "welcome",
+   "text": "Welcome to TheOneApp, Explored! Today, you'll become a tiny radio message, then visit India, the USA and Canada. Let's go!"
+  },
+  {
+   "id": "ready",
+   "scene": "countdown",
+   "excited": true,
+   "text": "Are you ready? Three! Two! One! Go!"
+  },
+  {
+   "id": "j0",
+   "scene": "povDive",
+   "silent": 3.0,
+   "sfx": [
+    [
+     "traffic@-12",
+     0.0
+    ],
+    [
+     "hum@-10",
+     0.0
+    ],
+    [
+     "cable_zip@-4",
+     0.6
+    ],
+    [
+     "zap",
+     1.3
+    ],
+    [
+     "spark@-4",
+     1.8
+    ],
+    [
+     "sparkle@-6",
+     2.4
+    ]
+   ]
+  },
+  {
+   "id": "j1",
+   "scene": "povLaunch",
+   "soft": true,
+   "text": "You're a tiny radio message, leaving the gantry's antenna. Here's an extra idea: radio waves are invisible, and travel as fast as light!",
+   "sfx": [
+    [
+     "radio_whoosh",
+     0.0
+    ],
+    [
+     "radio_whoosh@-6",
+     "leaving"
+    ],
+    [
+     "sparkle@-6",
+     "extra"
+    ],
+    [
+     "radio_whoosh@-6",
+     "invisible"
+    ],
+    [
+     "sun_whoosh@-6",
+     "fast"
+    ]
+   ]
+  },
+  {
+   "id": "j2",
+   "scene": "povRush",
+   "silent": 2.0,
+   "sfx": [
+    [
+     "rush@-6",
+     0.0
+    ],
+    [
+     "pass_by",
+     1.3
+    ]
+   ]
+  },
+  {
+   "id": "j3",
+   "scene": "povRush",
+   "soft": true,
+   "text": "In a flash, you reach the car. A small unit catches you with its antenna, a metal part that sends and receives radio waves.",
+   "sfx": [
+    [
+     "pass_by@-4",
+     "flash"
+    ],
+    [
+     "ep03_clink",
+     "catches"
+    ],
+    [
+     "sparkle@-6",
+     "antenna"
+    ],
+    [
+     "radio_whoosh@-8",
+     "sends"
+    ],
+    [
+     "radio_whoosh@-8",
+     "receives"
+    ]
+   ]
+  },
+  {
+   "id": "j4",
+   "scene": "povCircuit",
+   "silent": 2.0,
+   "sfx": [
+    [
+     "cable_zip@-4",
+     0.1
+    ],
+    [
+     "buzz@-14",
+     0.4
+    ]
+   ]
+  },
+  {
+   "id": "j5",
+   "scene": "povCircuit",
+   "soft": true,
+   "text": "Inside the unit, electric current flows through a closed circuit. The energy comes from the car's battery. Now the unit can answer!",
+   "sfx": [
+    [
+     "hum@-14",
+     0.0
+    ],
+    [
+     "cable_zip@-6",
+     "current"
+    ],
+    [
+     "click",
+     "closed"
+    ],
+    [
+     "power_up@-8",
+     "battery"
+    ],
+    [
+     "ping",
+     "answer"
+    ]
+   ]
+  },
+  {
+   "id": "j6",
+   "scene": "povAnswer",
+   "silent": 1.8,
+   "sfx": [
+    [
+     "riser@-8",
+     0.0
+    ],
+    [
+     "radio_whoosh",
+     0.7
+    ]
+   ]
+  },
+  {
+   "id": "j7",
+   "scene": "povAnswer",
+   "soft": true,
+   "text": "It sends back a new radio message: its own number. Then the charge is paid, from a card in the unit, or from the family's account.",
+   "hold": 0.7,
+   "sfx": [
+    [
+     "radio_whoosh",
+     "sends"
+    ],
+    [
+     "ep09_tick",
+     "own"
+    ],
+    [
+     "ep09_tick",
+     "number"
+    ],
+    [
+     "ep03_coin@-4",
+     "paid"
+    ],
+    [
+     "ep03_slide@-6",
+     "card"
+    ],
+    [
+     "ding@-6",
+     "account"
+    ],
+    [
+     "erp_beep",
+     "end+0.25"
+    ]
+   ]
+  },
+  {
+   "id": "j8",
+   "scene": "povPass",
+   "silent": 1.6,
+   "sfx": [
+    [
+     "traffic@-8",
+     0.0
+    ],
+    [
+     "pass_by@-6",
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "j9",
+   "scene": "povPass",
+   "soft": true,
+   "text": "The car never slowed down. It was all over while it was still passing under the gantry!",
+   "hold": 0.4,
+   "sfx": [
+    [
+     "traffic@-12",
+     0.0
+    ],
+    [
+     "radio_whoosh@-8",
+     "over"
+    ],
+    [
+     "erp_beep@-6",
+     "passing"
+    ],
+    [
+     "pass_by@-8",
+     "gantry"
+    ]
+   ]
+  },
+  {
+   "id": "j10",
+   "scene": "povPop",
+   "silent": 1.6,
+   "sfx": [
+    [
+     "spark@-4",
+     0.0
+    ],
+    [
+     "zap@-4",
+     0.35
+    ],
+    [
+     "pop",
+     0.6
+    ],
+    [
+     "ep09_tick@-12",
+     1.0
+    ],
+    [
+     "ep09_tick@-12",
+     1.4
+    ]
+   ]
+  },
+  {
+   "id": "cam",
+   "scene": "gantryOut",
+   "text": "And the cameras? If a car has no working unit, or not enough money on its card, they photograph its number plate, and the owner pays later.",
+   "sfx": [
+    [
+     "ep03_stamp@-6",
+     "cameras"
+    ],
+    [
+     "pop",
+     "unit"
+    ],
+    [
+     "pop",
+     "money"
+    ],
+    [
+     "click",
+     "photograph"
+    ],
+    [
+     "flash@-14",
+     "photograph+0.05"
+    ],
+    [
+     "ep03_slide",
+     "later"
+    ]
+   ]
+  },
+  {
+   "id": "why",
+   "scene": "gantryOut",
+   "text": "Why charge at all? To manage traffic. At the busiest times and places, the charge is higher, so some drivers pick another time or road, and traffic keeps moving.",
+   "sfx": [
+    [
+     "ding",
+     "why"
+    ],
+    [
+     "ep09_tick",
+     "busiest"
+    ],
+    [
+     "ep09_tick",
+     "places"
+    ],
+    [
+     "pop",
+     "higher"
+    ],
+    [
+     "whoosh",
+     "another"
+    ],
+    [
+     "sparkle",
+     "moving"
+    ]
+   ]
+  },
+  {
+   "id": "momo1",
+   "scene": "erp2",
+   "who": "momo",
+   "text": "Will the gantries always be there?",
+   "sfx": [
+    [
+     "pop",
+     0.2
+    ]
+   ]
+  },
+  {
+   "id": "erp2",
+   "scene": "erp2",
+   "text": "Not for long! From the first of January twenty twenty-seven, Singapore switches to ERP two. A new on-board unit uses radio signals from satellites to know where the car is, and works out the charge itself. No big gantries needed!",
+   "hold": 0.4,
+   "sfx": [
+    [
+     "stinger@-8",
+     "long"
+    ],
+    [
+     "ding",
+     "january"
+    ],
+    [
+     "reveal@-6",
+     "switches"
+    ],
+    [
+     "pop",
+     "on-board"
+    ],
+    [
+     "sparkle",
+     "satellites"
+    ],
+    [
+     "radio_whoosh@-6",
+     "know"
+    ],
+    [
+     "ep09_tick",
+     "works"
+    ],
+    [
+     "ep09_tick",
+     "charge"
+    ],
+    [
+     "whoosh",
+     "needed"
+    ]
+   ]
+  },
+  {
+   "id": "erp2b",
+   "scene": "erp2",
+   "text": "By the first of December twenty twenty-six, ninety-nine percent of the vehicles that need one had it.",
+   "sfx": [
+    [
+     "ding",
+     "december"
+    ],
+    [
+     "sparkle",
+     "ninety-nine"
+    ],
+    [
+     "pop",
+     "had"
+    ]
+   ]
+  },
+  {
+   "id": "in1",
+   "scene": "worldIN",
+   "text": "Other countries use the same trick! In India, cars, buses and trucks carry a FASTag sticker on the windscreen. At the toll plaza, a reader detects it, and the toll comes off the linked account, with barely a stop!",
+   "sfx": [
+    [
+     "whoosh",
+     "other"
+    ],
+    [
+     "ping",
+     "india"
+    ],
+    [
+     "pop",
+     "cars"
+    ],
+    [
+     "pop",
+     "buses"
+    ],
+    [
+     "pop",
+     "trucks"
+    ],
+    [
+     "ep03_press",
+     "sticker"
+    ],
+    [
+     "radio_whoosh@-6",
+     "reader"
+    ],
+    [
+     "erp_beep@-6",
+     "detects"
+    ],
+    [
+     "ep03_coin@-6",
+     "account"
+    ],
+    [
+     "whoosh",
+     "barely"
+    ]
+   ]
+  },
+  {
+   "id": "us1",
+   "scene": "worldUS",
+   "text": "In the USA, millions of drivers use an E-ZPass transponder inside the windshield. An antenna at the toll reads it, and the toll comes off their account. It works in twenty states!",
+   "sfx": [
+    [
+     "whoosh",
+     "usa"
+    ],
+    [
+     "ping",
+     "usa+0.3"
+    ],
+    [
+     "pop",
+     "transponder"
+    ],
+    [
+     "radio_whoosh@-6",
+     "reads"
+    ],
+    [
+     "erp_beep@-6",
+     "reads+0.4"
+    ],
+    [
+     "ep03_coin@-6",
+     "account"
+    ],
+    [
+     "sparkle",
+     "twenty"
+    ]
+   ]
+  },
+  {
+   "id": "us2",
+   "scene": "worldUS",
+   "text": "And since January twenty twenty-five, drivers in New York City pay a toll to drive into the busiest part of Manhattan.",
+   "sfx": [
+    [
+     "ding",
+     "january"
+    ],
+    [
+     "ping",
+     "york"
+    ],
+    [
+     "whoosh",
+     "manhattan"
+    ]
+   ]
+  },
+  {
+   "id": "ca1",
+   "scene": "worldCA",
+   "text": "In Canada, Highway four-oh-seven ETR near Toronto has no toll booths at all. Sensors read a transponder. No transponder? Cameras photograph the licence plate, just like ERP's back-up!",
+   "sfx": [
+    [
+     "whoosh",
+     "canada"
+    ],
+    [
+     "ping",
+     "toronto"
+    ],
+    [
+     "ep03_stamp@-8",
+     "booths"
+    ],
+    [
+     "radio_whoosh@-6",
+     "sensors"
+    ],
+    [
+     "erp_beep@-6",
+     "transponder"
+    ],
+    [
+     "click",
+     "photograph"
+    ],
+    [
+     "flash@-14",
+     "photograph+0.05"
+    ],
+    [
+     "ding",
+     "back-up"
+    ]
+   ]
+  },
+  {
+   "id": "momo2",
+   "scene": "cousins",
+   "who": "momo",
+   "text": "So it's like tapping my card at the MRT gate?",
+   "sfx": [
+    [
+     "erp_beep@-6",
+     "tapping+0.3"
+    ]
+   ]
+  },
+  {
+   "id": "cous",
+   "scene": "cousins",
+   "text": "Yes, Momo! Your card has a tiny chip and an antenna, and it talks to the gate's reader by radio. And a pet's microchip has no battery at all! The vet's scanner sends a radio signal that wakes it up, and the chip answers with its number.",
+   "hold": 0.4,
+   "sfx": [
+    [
+     "ding",
+     "yes"
+    ],
+    [
+     "pop",
+     "chip"
+    ],
+    [
+     "sparkle@-6",
+     "antenna"
+    ],
+    [
+     "radio_whoosh@-6",
+     "radio"
+    ],
+    [
+     "erp_beep@-8",
+     "radio+0.4"
+    ],
+    [
+     "pop",
+     "microchip"
+    ],
+    [
+     "ep03_stamp@-8",
+     "battery"
+    ],
+    [
+     "radio_whoosh@-6",
+     "sends"
+    ],
+    [
+     "sparkle",
+     "wakes"
+    ],
+    [
+     "erp_beep@-6",
+     "number"
+    ]
+   ]
+  },
+  {
+   "id": "tb",
+   "scene": "recap",
+   "text": "Textbook links! In Primary Five, you learn that current flows in a closed circuit, with a battery as the energy source. In Primary Six, energy can be converted from one form to another: chemical potential energy in the car's battery becomes electrical energy, and the beep is sound energy.",
+   "hold": 0.3,
+   "sfx": [
+    [
+     "ding",
+     "five"
+    ],
+    [
+     "cable_zip@-8",
+     "current"
+    ],
+    [
+     "click",
+     "closed"
+    ],
+    [
+     "ding",
+     "six"
+    ],
+    [
+     "pop",
+     "chemical"
+    ],
+    [
+     "pop",
+     "electrical"
+    ],
+    [
+     "erp_beep",
+     "beep"
+    ],
+    [
+     "pop",
+     "sound"
+    ]
+   ]
+  },
+  {
+   "id": "pip2",
+   "scene": "try",
+   "who": "pip",
+   "text": "And remember: cross only at crossings, never play near roads, and never take apart a gadget or its battery!",
+   "sfx": [
+    [
+     "ep09_tick",
+     "crossings"
+    ],
+    [
+     "pop",
+     "roads"
+    ],
+    [
+     "ep03_stamp@-6",
+     "apart"
+    ]
+   ]
+  },
+  {
+   "id": "try",
+   "scene": "try",
+   "text": "Great rule, Pip! Try the gantry game, indoors. One person is the gantry; everyone else is a car with a secret number. As you walk past, the gantry asks, ‘Who's there?’, and you answer with your number, but only when asked, like a pet's microchip!",
+   "hold": 0.5,
+   "sfx": [
+    [
+     "ding",
+     "great"
+    ],
+    [
+     "pop",
+     "gantry"
+    ],
+    [
+     "pop",
+     "secret"
+    ],
+    [
+     "footsteps@-10",
+     "walk"
+    ],
+    [
+     "ping",
+     "who's"
+    ],
+    [
+     "pop",
+     "answer"
+    ],
+    [
+     "sparkle",
+     "microchip"
+    ]
+   ]
+  },
+  {
+   "id": "think",
+   "scene": "think",
+   "text": "Think about it! On Christmas Day, it's hot in Singapore but cold in New York. How can the same day be so different? Answer next time!",
+   "hold": 0.4,
+   "sfx": [
+    [
+     "chime",
+     0.2
+    ],
+    [
+     "sun_whoosh@-8",
+     "hot"
+    ],
+    [
+     "wind@-12",
+     "cold"
+    ],
+    [
+     "sparkle",
+     "different"
+    ]
+   ]
+  },
+  {
+   "id": "close",
+   "scene": "close",
+   "text": "So remember. The gantry sends radio waves, the unit answers with its number, and the charge is paid, without stopping. India, the USA and Canada use the same trick!",
+   "hold": 0.4,
+   "sfx": [
+    [
+     "ding",
+     "remember"
+    ],
+    [
+     "radio_whoosh@-6",
+     "waves"
+    ],
+    [
+     "radio_whoosh@-6",
+     "answers"
+    ],
+    [
+     "erp_beep",
+     "paid"
+    ],
+    [
+     "pop",
+     "india"
+    ],
+    [
+     "sparkle",
+     "trick"
+    ]
+   ]
+  },
+  {
+   "id": "nyk",
+   "scene": "nyk",
+   "excited": true,
+   "text": "Now you know!",
+   "hold": 1.4
+  },
+  {
+   "id": "sub",
+   "scene": "subx",
+   "text": "Grown-ups, if you liked this, click like and subscribe for more science from your world!"
+  }
+ ],
+ "outro": 4.2
+}

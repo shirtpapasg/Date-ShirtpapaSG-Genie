@@ -1,0 +1,4 @@
+/dev/shm/p4ep16ex/p4ep16_ex.mp4: 1080 frames at 4 fps; 63 shots (cuts found in the picture)
+moving shots (camera travel > 24 px on 3+ frames in a row): 0 (allowed: 2)
+still shots: 63; the largest travel in a still shot: 27 px (single frames: shakes, animation)
+RESULT: PASS

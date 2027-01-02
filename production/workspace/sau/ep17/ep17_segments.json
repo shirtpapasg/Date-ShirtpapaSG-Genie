@@ -1,0 +1,543 @@
+{
+ "episode": "SAU EP17",
+ "title": "Water bears! Could this tiny animal survive on Mars?",
+ "tag": "🌏 TheOneApp, Explored · EP 17 · Water bears",
+ "intro": {
+  "goals": [
+   [
+    "🔬",
+    "What a water bear is",
+    "first"
+   ],
+   [
+    "💧",
+    "How it survives drying out",
+    "second"
+   ],
+   [
+    "🔴",
+    "The Mars test",
+    "third"
+   ]
+  ]
+ },
+ "next": [
+  "NEXT TIME",
+  "More science from",
+  "your world! 🌏"
+ ],
+ "endChip": "🌏 TheOneApp, Explored · a new episode every Thursday",
+ "close": {
+  "rows": [
+   [
+    "🐻",
+    "A water bear dries into a tun",
+    "tun",
+    0.12,
+    "#2d6a4f"
+   ],
+   [
+    "💧",
+    "Rain wakes it up again",
+    "rain",
+    0.3,
+    "#3a86ff"
+   ],
+   [
+    "🔴",
+    "A shielded tun may last 1,000+ years on Mars",
+    "mars",
+    0.55,
+    "#e63946"
+   ]
+  ],
+  "tease": "🌏 Next time: more science from your world!",
+  "teaseWord": "next"
+ },
+ "kws": [
+  [
+   "j1",
+   "bear",
+   "WATER BEAR",
+   "#2d6a4f"
+  ],
+  [
+   "j4",
+   "evaporates",
+   "EVAPORATION",
+   "#ef476f"
+  ],
+  [
+   "j5",
+   "tun",
+   "TUN",
+   "#bc6c25"
+  ],
+  [
+   "news2",
+   "ultraviolet",
+   "ULTRAVIOLET LIGHT",
+   "#7b2cbf"
+  ],
+  [
+   "sci1",
+   "respond",
+   "RESPOND TO CHANGES",
+   "#3a86ff"
+  ],
+  [
+   "sci2",
+   "adaptations",
+   "ADAPTATIONS",
+   "#06d6a0"
+  ]
+ ],
+ "segments": [
+  {
+   "id": "c0",
+   "scene": "voidDeck",
+   "silent": 3.6,
+   "sfx": [
+    [
+     "rain",
+     0.0
+    ],
+    [
+     "drip",
+     1.2
+    ],
+    [
+     "ep07_birds",
+     1.6
+    ],
+    [
+     "drip",
+     2.4
+    ],
+    [
+     "footsteps",
+     2.6
+    ]
+   ]
+  },
+  {
+   "id": "hook",
+   "scene": "voidDeck",
+   "text": "After the rain, this moss on a void deck wall looks empty. But tiny animals may be living inside it. They are called water bears, some of the toughest animals on Earth. Could they even survive on Mars?",
+   "hold": 0.6
+  },
+  {
+   "id": "pip1",
+   "scene": "voidDeck",
+   "who": "pip",
+   "text": "Bears? At our void deck?"
+  },
+  {
+   "id": "basil1",
+   "scene": "voidDeck",
+   "who": "basil",
+   "text": "Maybe they're very, very small.",
+   "hold": 0.3
+  },
+  {
+   "id": "answer",
+   "scene": "answer",
+   "text": "First, last time's question. Why can't a mosquito pass on the dengue virus straight away? The virus first has to make copies inside the mosquito's cells, and travel to its spit. That takes about a week. Only then can it pass the virus on. Today: an animal that survives when water dries up.",
+   "sfx": [
+    [
+     "ep09_buzz",
+     1.0
+    ],
+    [
+     "ep09_tick",
+     7.0
+    ],
+    [
+     "ep09_tick",
+     7.6
+    ],
+    [
+     "ding",
+     12.5
+    ]
+   ]
+  },
+  {
+   "id": "welcome",
+   "scene": "welcome",
+   "text": "Welcome to TheOneApp, Explored! Today, you'll learn three things. First, what a water bear is. Second, how it survives when its home dries out. And third, what happened when scientists tested it in Mars-like conditions. Let's go!"
+  },
+  {
+   "id": "ready",
+   "scene": "countdown",
+   "excited": true,
+   "text": "Are you ready? Three! Two! One! Go!"
+  },
+  {
+   "id": "j0",
+   "scene": "povShrink",
+   "silent": 3.4,
+   "sfx": [
+    [
+     "space_warp",
+     0.2
+    ],
+    [
+     "sparkle",
+     2.2
+    ],
+    [
+     "drip",
+     2.9
+    ]
+   ]
+  },
+  {
+   "id": "j1",
+   "scene": "povMoss",
+   "soft": true,
+   "text": "You are a water bear. You are no bigger than a full stop. This moss is your forest, and each drop of water is bigger than you.",
+   "sfx": [
+    [
+     "drip",
+     0.4
+    ],
+    [
+     "drip",
+     3.4
+    ],
+    [
+     "drip",
+     6.0
+    ]
+   ]
+  },
+  {
+   "id": "j2",
+   "scene": "povWalk",
+   "soft": true,
+   "text": "You walk on eight stubby legs with tiny claws, through a thin layer of water between the leaves.",
+   "sfx": [
+    [
+     "ep08_scuttle",
+     0.6
+    ],
+    [
+     "bubble",
+     3.2
+    ]
+   ]
+  },
+  {
+   "id": "j3",
+   "scene": "povSun",
+   "silent": 4.0,
+   "sfx": [
+    [
+     "sun_whoosh",
+     0.1
+    ],
+    [
+     "wind",
+     1.2
+    ],
+    [
+     "ep07_birds",
+     2.0
+    ]
+   ]
+  },
+  {
+   "id": "j4",
+   "scene": "povDry",
+   "soft": true,
+   "text": "Day after day, there is no rain. The water around you evaporates. The moss leaves curl up and turn dry.",
+   "sfx": [
+    [
+     "wind",
+     0.0
+    ],
+    [
+     "crackle",
+     4.6
+    ]
+   ]
+  },
+  {
+   "id": "momo2",
+   "scene": "povDry",
+   "who": "momo",
+   "text": "I'm thirsty just watching!"
+  },
+  {
+   "id": "j5",
+   "scene": "povTun",
+   "soft": true,
+   "text": "So you do something amazing. You pull in your legs, curl up into a little ball, and dry out. Now you are a tun.",
+   "sfx": [
+    [
+     "squeeze",
+     2.8
+    ],
+    [
+     "pop",
+     6.2
+    ]
+   ]
+  },
+  {
+   "id": "j6",
+   "scene": "povTun",
+   "soft": true,
+   "text": "Inside a tun, your body slows down almost to a stop. You can wait like this for years.",
+   "hold": 0.8
+  },
+  {
+   "id": "pip3",
+   "scene": "povTun",
+   "who": "pip",
+   "text": "Wake us up when it rains!"
+  },
+  {
+   "id": "j7",
+   "scene": "povWait",
+   "silent": 3.0,
+   "sfx": [
+    [
+     "wind",
+     0.0
+    ],
+    [
+     "ep09_tick",
+     0.5
+    ],
+    [
+     "ep09_tick",
+     1.2
+    ],
+    [
+     "ep09_tick",
+     1.9
+    ],
+    [
+     "ep09_tick",
+     2.6
+    ]
+   ]
+  },
+  {
+   "id": "j8",
+   "scene": "povRain",
+   "silent": 4.0,
+   "sfx": [
+    [
+     "thunder",
+     0.3
+    ],
+    [
+     "rain",
+     0.8
+    ],
+    [
+     "splash",
+     2.0
+    ],
+    [
+     "drip",
+     3.0
+    ]
+   ]
+  },
+  {
+   "id": "j9",
+   "scene": "povWake",
+   "soft": true,
+   "text": "Then, rain! Water soaks into the moss, and into you. In a few hours, you swell up, uncurl, stretch your eight legs, and walk away.",
+   "sfx": [
+    [
+     "drip",
+     0.0
+    ],
+    [
+     "bubble",
+     3.0
+    ],
+    [
+     "sparkle",
+     6.4
+    ]
+   ]
+  },
+  {
+   "id": "basil2",
+   "scene": "povWake",
+   "who": "basil",
+   "text": "Best nap ever!"
+  },
+  {
+   "id": "j10",
+   "scene": "povGrow",
+   "silent": 2.8,
+   "sfx": [
+    [
+     "space_warp",
+     0.1
+    ],
+    [
+     "reveal",
+     1.6
+    ],
+    [
+     "sparkle",
+     2.2
+    ]
+   ]
+  },
+  {
+   "id": "news1",
+   "scene": "news",
+   "text": "Now, the news. In December twenty twenty-six, scientists at Penn State University in the USA and in Europe shared a new test. Could a water bear, dried into a tun, survive on Mars?",
+   "hold": 0.5
+  },
+  {
+   "id": "news2",
+   "scene": "mars",
+   "text": "Mars is cold and dry. Its air is very thin, and mostly carbon dioxide. And strong ultraviolet light from the Sun reaches the ground.",
+   "sfx": [
+    [
+     "wind",
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "news3",
+   "scene": "lab",
+   "text": "In a lab on Earth, they packed nearly six thousand tuns into small boxes. For twenty-eight days, some got Mars-like air, some got strong ultraviolet light, and some got both. They also tested radiation. Then they added water, and waited a day to see who woke up.",
+   "sfx": [
+    [
+     "ep03_slide",
+     1.0
+    ],
+    [
+     "click",
+     3.0
+    ],
+    [
+     "ep09_tick",
+     8.0
+    ],
+    [
+     "drip",
+     17.0
+    ]
+   ]
+  },
+  {
+   "id": "news4",
+   "scene": "results",
+   "text": "The Mars-like air did not harm them. Strong radiation did: the more they got, the fewer woke up.",
+   "hold": 0.6,
+   "sfx": [
+    [
+     "ding",
+     1.4
+    ],
+    [
+     "pop",
+     4.0
+    ]
+   ]
+  },
+  {
+   "id": "momo3",
+   "scene": "results",
+   "who": "momo",
+   "text": "So can water bears live on Mars?"
+  },
+  {
+   "id": "news5",
+   "scene": "thousand",
+   "text": "Not quite. From their results, the scientists worked out that a tun kept out of the ultraviolet light could last more than a thousand years on Mars. But that is an estimate, from a test on Earth. No water bear has been to Mars. And to wake up, a tun still needs water.",
+   "hold": 0.8
+  },
+  {
+   "id": "sci1",
+   "scene": "textbook",
+   "text": "Now for the textbook link! In Primary Three, you learn that living things need water, food and air. Living things also respond to changes in the environment. When its moss dries out, a water bear responds: it curls into a tun.",
+   "hold": 0.5
+  },
+  {
+   "id": "sci2",
+   "scene": "adapt",
+   "text": "In Primary Six, you learn about adaptations. Adaptations help living things survive. When their environment becomes unfavourable, living things may adapt and survive, move to other places, or die. A water bear can't go far to find water, so it survives as a tun.",
+   "hold": 0.5
+  },
+  {
+   "id": "basil3",
+   "scene": "adapt",
+   "who": "basil",
+   "text": "Like me, hiding in the shade at noon!"
+  },
+  {
+   "id": "sci3",
+   "scene": "adapt",
+   "text": "Yes, Basil! The shade helps you cope with the heat. A tun helps a water bear cope with the dry.",
+   "hold": 0.5
+  },
+  {
+   "id": "sg",
+   "scene": "sgMoss",
+   "text": "Water bears live all over the world, even in moss in parks and gardens. So after it rains, look closely at the moss on a void deck wall or a raintree trunk. A hand lens shows you a tiny green forest. To spot a water bear, you need a microscope.",
+   "hold": 0.4
+  },
+  {
+   "id": "try",
+   "scene": "try",
+   "text": "Try this at home! Draw a few raisins. Put them in a cup of water overnight, then draw them again. What changed? A raisin is a dried grape, and it can take in water again. But a raisin is not alive. A water bear is!",
+   "hold": 0.6,
+   "sfx": [
+    [
+     "pop",
+     3.0
+    ],
+    [
+     "ep06_plop",
+     6.5
+    ],
+    [
+     "ep09_tick",
+     9.0
+    ],
+    [
+     "sparkle",
+     13.0
+    ]
+   ]
+  },
+  {
+   "id": "think",
+   "scene": "think",
+   "text": "Think about it! A tun can wait for years. So why can't a water bear just stay a tun forever? I'll tell you the answer next time."
+  },
+  {
+   "id": "close",
+   "scene": "close",
+   "text": "So remember. When a water bear's moss dries out, it curls into a tun and waits for the rain. And a tun kept out of ultraviolet light may last more than a thousand years on Mars. From your void deck wall, all the way to Mars! Next time: more science from your world!",
+   "hold": 0.4
+  },
+  {
+   "id": "nyk",
+   "scene": "nyk",
+   "excited": true,
+   "text": "Now you know!",
+   "hold": 1.4
+  },
+  {
+   "id": "sub",
+   "scene": "subx",
+   "text": "Grown-ups, if you liked this, click like and subscribe for more science from your world!"
+  }
+ ],
+ "outro": 4.2
+}

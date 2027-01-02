@@ -1,0 +1,15 @@
+hook>welcome                 15.53 s  ok
+welcome>pick                 22.43 s  ok
+pick>lock                    42.76 s  ok
+lock>picks                   49.96 s  ok
+picks>zoom                   63.65 s  ok
+zoom>ride                   101.83 s  ok
+ride>side                   136.23 s  ok
+side>spot                   178.03 s  ok
+spot>answer                 220.10 s  ok
+answer>safe                 249.61 s  ok
+safe>payoff                 258.84 s  ok
+payoff>home                 267.52 s  ok
+home>kwrecap                269.29 s  ok
+kwrecap>nyk                 292.94 s  ok
+no buddy ghosting

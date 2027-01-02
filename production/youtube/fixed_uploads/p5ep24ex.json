@@ -1,0 +1,41 @@
+{
+  "key": "explained-p5-ep24-circuit-diagrams-socratic1222",
+  "parts": [
+    {
+      "key": "explained-p5-ep24-circuit-diagrams-socratic1222",
+      "file": "/home/user/render_store/p5ep24ex_fix/p5ep24_ex.mp4",
+      "thumb": "/home/user/render_store/p5ep24ex_fix/p5ep24_thumb.jpg",
+      "title": "Circuit Diagrams: Circuit Symbols, Open Switch | Can You Build a Circuit From a Map? | P5 EP24",
+      "description": "Momo builds a circuit from her worksheet's drawing and waits for the bulb to light. Can you build a circuit from a map? Zoom in with Heart, Pip, Momo and Basil on the circuit symbols: the buddies guess, look and work out for themselves why a battery, a bulb, a wire and a switch each get their own symbol. Then shrink down and ride along a circuit diagram, round its neat corners. Plus a real circuit and its circuit diagram side by side, and how to build one from the other.\n\n👍 Grown-ups: if this helped, please like and subscribe for the next adventure! 🔔\n\nIn this video:\n0:00 What is Momo doing?\n0:21 The big question: pick 1, 2 or 3\n1:04 ZOOM IN! Circuit symbols\n3:46 Ride along a circuit diagram\n4:58 A real circuit and its diagram\n6:46 Spot the mistake: Basil's notes\n7:28 The answer: the open switch is a gap\n8:42 Momo closes the switch, key words and Now you know!\n\nKey words: circuit symbol, battery, closed circuit, circuit diagram, open switch.\nThe words that earn marks: The different parts of an electric circuit can be represented by different circuit symbols. A circuit diagram makes use of circuit symbols to represent an electric circuit. An open circuit has a gap in the circuit.\n\nFor parents: children pick an answer with their fingers before it is explained. Heart asks and the buddies work each idea out from what they see: a guess, a look, then the idea in their own words, before the textbook word is given. Then they compare a real circuit and its circuit diagram side by side. Primary 5 Science (Singapore Primary Science Syllabus 2023), Systems: the different parts of an electric circuit can be represented by different circuit symbols, and a circuit diagram makes use of circuit symbols to represent an electric circuit; simple circuits can be built from circuit diagrams. In the United States, a builder follows a blueprint for a treehouse: not a photo, but a plan anyone can read. Safety: build circuits with batteries only, never the power socket. Also fits US NGSS 3-5-ETS1-2.\nTry it: draw the circuit of a torch for someone at home with a ruler, and explain each symbol.\n\nTheOneApp, Explained: Singapore primary science, made fun. Play along with Pip, Basil and Momo: show fingers to lock in and see whose score is highest at the end!\n\n#PrimaryScience #Singapore #CircuitDiagram #TheOneAppExplained",
+      "tags": [
+        "circuit diagrams",
+        "circuit symbols",
+        "battery symbol",
+        "closed circuit",
+        "bulb symbol",
+        "switch symbol",
+        "open switch",
+        "how to draw a circuit diagram",
+        "build a circuit from a diagram",
+        "primary 5 science electrical systems",
+        "P5 science circuit diagram",
+        "grade 5 science",
+        "science for kids",
+        "singapore science",
+        "theoneapp explained"
+      ],
+      "publishAt": "2026-12-27T00:00:00Z"
+    }
+  ],
+  "playlists": [
+    {
+      "id": "PLNNQRWTNOoB8",
+      "after": "pwYS5Klf2FU"
+    },
+    {
+      "id": "PLPfEuT7l4KjI",
+      "after": "pwYS5Klf2FU"
+    }
+  ],
+  "_note": "Socratic rewrite (22 Dec 2026) of P5 EP24 Explained (teacher's rule: every concept is worked out by the buddies in a 2-3 way exchange; Heart only asks, points and names). Script: workspace/explained2/p5ep24ex/SCRIPT_v2_socratic.md. Re-voiced and re-rendered at 1920x1080, 60 fps; captions: /home/user/render_store/p5ep24ex_fix/p5ep24_ex.srt. A NEW upload; 'after' = the EP22 v2 upload pwYS5Klf2FU (EP23 slots in between later). The v1 build was uploaded on 10 Dec as UB1NuVuhOGs (key explained-p5-ep24-circuit-diagrams, private, publishAt 2026-12-23T10:00:00Z): it has a publishAt, so it was left untouched. Chapters timed from tl_p1.json scene starts (rounded up)."
+}

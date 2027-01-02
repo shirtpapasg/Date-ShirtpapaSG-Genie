@@ -1,0 +1,97 @@
+{
+ "episode": "SAU EP24 short2",
+ "title": "Why is used fuel kept under water?",
+ "tag": "🌏 TheOneApp, Explored",
+ "outro": 1.6,
+ "kws": [
+  [
+   "j5e",
+   "radiation",
+   "RADIATION",
+   "#7b2cbf"
+  ]
+ ],
+ "gaps": [
+  0.4,
+  0.5
+ ],
+ "segments": [
+  {
+   "id": "q2",
+   "scene": "qcard",
+   "text": "Why is used nuclear fuel kept under water?",
+   "new": true
+  },
+  {
+   "id": "j5",
+   "scene": "mwPool",
+   "silent": 1.8
+  },
+  {
+   "id": "j5a",
+   "scene": "mwPool",
+   "soft": true,
+   "text": "This is used nuclear fuel, at the bottom of a deep pool. Read the thermometer. Is it cold?",
+   "new_cut": true
+  },
+  {
+   "id": "j5b",
+   "scene": "mwPool",
+   "who": "basil",
+   "text": "No, it's still hot! So the water is here to cool it down.",
+   "new_cut": true
+  },
+  {
+   "id": "j5h",
+   "scene": "mwPool",
+   "who": "basil",
+   "text": "Whoa, look! The water right next to it is glowing blue!",
+   "new_cut": true
+  },
+  {
+   "id": "j5c",
+   "scene": "mwPool",
+   "soft": true,
+   "text": "It's called Cherenkov light. Now listen to the meter, down here, and up at the top. What do you notice?"
+  },
+  {
+   "id": "j5d",
+   "scene": "mwPool",
+   "who": "pip",
+   "text": "Down here it clicks like mad. Up at the top, it's almost quiet! The water blocks something.",
+   "new_cut": true
+  },
+  {
+   "id": "j5e",
+   "scene": "mwPool",
+   "soft": true,
+   "text": "It's called radiation. Read the sign. Why must workers stay up there?",
+   "new_cut": true
+  },
+  {
+   "id": "j5f",
+   "scene": "mwPool",
+   "who": "momo",
+   "text": "It can harm living things, and nobody can see or feel it. So the water keeps them safe!",
+   "new_cut": true
+  },
+  {
+   "id": "watch",
+   "scene": "watchS",
+   "text": "Watch the full episode on TheOneApp, Explored.",
+   "hold": 0.2
+  },
+  {
+   "id": "nyk",
+   "scene": "nyk",
+   "excited": true,
+   "text": "Now you know!",
+   "hold": 0.6
+  },
+  {
+   "id": "sub",
+   "scene": "subx",
+   "text": "Grown-ups, click like and subscribe!"
+  }
+ ]
+}

@@ -1,0 +1,575 @@
+You are rewriting the script of ONE episode of "TheOneApp, Explained", a YouTube science series for Singapore Primary 5 pupils (age 10-11), as a Socratic version. The file is a Python file, script.py, that a video build reads line by line. Its current version is at the END of this message, under "=== CURRENT script.py (P5 EP2) ===".
+
+THE TEACHER'S RULE (follow exactly):
+"ALL scientific concepts are to be self-realised instead of told directly by Heart. It must have 2-3 ways of conversations between the buddies or Heart herself. Include the Socratic way of learning by the buddies instead. If episodes require being 1-2 minutes longer, it is OK."
+
+CHARACTERS:
+- Heart (she): the host. She ONLY asks questions, points at things ("Look at...", "What do you notice?"), and names the textbook word AFTER a buddy has worked the idea out. She never explains a concept herself.
+- Pip (he, grey chinchilla): careful and curious, often starts with "Um...".
+- Momo (she, orange kitten): excited, notices details, says "Ooh!".
+- Basil (he, teal bearded dragon): confident, often wrong first ("Obviously."), and changes his mind when he sees the evidence.
+
+FOR EVERY CONCEPT use this pattern: (1) a buddy guesses, often wrongly; (2) Heart asks them to look at or test something on screen; (3) another buddy notices what it shows; (4) a buddy says the idea in their own words; (5) only then Heart names the textbook word. Spread the "aha" moments across all three buddies.
+
+KEEP EXACTLY:
+- The same Python structure: the docstring, the constants, the SEQ lists, and the item formats ("scene", name), ("say", id, who, text, {opts}), ("wait", s) and ("mark", name). Use the same helper functions.
+- ONLY scene names that already appear in the current script. The art for each scene already exists; a new scene name would break the build. You may use a scene more than once.
+- The cold open, the mark-sentence cards (same wording and same readers), the spot-the-mistake, the payoff and the like-and-subscribe ending. KEYWORDS and the shelf order must stay the same.
+- Textbook definitions shown on screen word for word. The science must be correct for the Singapore Primary 5 syllabus.
+- A new line id for every new line (e.g. a120, a120b). No spoken line may be longer than about 8 seconds (about 20 words); split longer ones with a "b" id.
+- No sound words spoken by a character (never "beep", "whoosh" and so on).
+
+ALSO:
+- Update the docstring: add a first paragraph "v2 SOCRATIC REWRITE (1 Jan 2027)" that says what changed.
+- The episode may grow by 1-2 minutes. Aim for about 140-180 spoken lines in total.
+
+OUTPUT exactly two code blocks and nothing else:
+1. ```python  the whole new script.py, complete and ready to save, with nothing left out and no "..."  ```
+2. ```markdown  SCRIPT_v2_socratic.md: a table with the columns Concept | Wrong guess (who) | What they look at or test | Who works it out | Line ids  ```
+
+A worked example of a finished v2 rewrite of another episode (P5 EP18) is below. Copy its style.
+
+=== EXTRA RULES FROM THE TEACHER'S NOTES (follow all of them) ===
+From House-Rules.md (the series rules):
+- Explored (teacher, 17 Dec 2026): micro-journeys about 3 min; every concept self-realised by the buddies in 2-3 way Socratic exchanges, Heart only asks and names; episodes may run 1-2 min longer. Micro-world visuals and sound effects must "wow" (depth, light, slow motion, layered sound). Pilot: Genie sau/ep21m/SCRIPT_v2_socratic.md.
+- Helper models (teacher, 17 Dec 2026): "I prefer quality over quantity. When work requires writing, coding, use fable." Writing and coding helpers run on Fable; quick lookups may use Haiku. Still one helper at a time.
+- Socratic method for ALL videos (teacher, 17 Dec 2026: "rewrite P6 EP5 and EP6 too. and all future videos"): every new script in every series has the buddies work out each concept in 2-3 way exchanges; Heart only asks, points and names.
+
+From the P5/P6 style guide (the parts a script controls):
+- Text boxes on screen are point form (3-6 words a bullet, one idea each); the full definition is spoken. Only the exam corner uses full sentences.
+- When a line compares sizes, distances or amounts, say what the pupils SEE on screen at that moment (measured lines, numbers), so audio and picture teach together.
+- Every person and animal moves with purpose and faces the way it moves; scenes have life and action. Do not write stage notes that ask for a new drawing: only existing scene names may be used.
+- No emoji as people or objects; no new characters.
+- Line lengths: no spoken line over about 8 seconds (about 20 words).
+- Heart never explains. Check every Heart line: if it states a fact, rewrite it as a question or move the fact to a buddy.
+- Keep the science exactly right for the Singapore syllabus at this level. Never make a buddy end on a wrong idea that is not corrected on screen.
+- Most viewers are in India, the USA and Singapore: keep examples clear to all three.
+
+SELF-CHECK BEFORE YOU ANSWER (do it silently, then fix anything that fails):
+1. Every scene name in your script appears in the CURRENT script below.
+2. Every concept has a wrong guess, a look or test, a buddy who works it out, and only then Heart naming the word.
+3. Cards, spot-the-mistake, payoff, KEYWORDS, shelf order and the ending are unchanged.
+4. No line id is repeated; no "..." placeholders; the Python is complete and valid.
+5. No spoken sound words; no line over about 20 words.
+
+=== EXAMPLE: P5 EP18 v2 script.py ===
+"""script.py (v2 SOCRATIC REWRITE, 1 Jan 2027: from the zoom to the answer every concept is worked out by the buddies, a guess tested against what they see, then a buddy says it; Heart asks, points and names; see SCRIPT_v2_socratic.md). v1: P5 EP18 "Plants, Fish and Humans: Tiny Openings, Gills, Lungs | How Does a Fish Breathe Underwater? | P5 EP18", the NEW
+TheOneApp, Explained episode for P5 EP18 (3 Dec 2026). There is NO old P5 video on this topic (no old P5 no. 18): a NEW upload, and in the
+app a NEW entry no: 18 right after no. 17 on the 'Respiratory System' shelf (never an 'NB' entry). Built line for line from the build-ready
+script (vault Plans/videos/P5-new/p5_ep18_explained_script.md, v3-v6: cold open, cards spread out, like-and-subscribe end, cards never back
+to back): the cold open at a kitchen counter at home (Momo tips another small bag of goldfish into her crowded goldfish bowl, no bubbler
+(SPLOOSH!): "More friends for Goldie! Water is water, so there's plenty for everyone."; Basil and Pip have come in; Heart: "Hello, I'm Heart!
+Hmm... how does a fish breathe underwater? Let's investigate!"); TWO Mark Sentence cards, each ALONE (card 1 in the side by side, straight
+after "All three take in oxygen and give out carbon dioxide."; card 2 after the side by side); the spot the mistake on BASIL's notes, THREE
+statements (teacher, 1 Dec), the wrong one on LINE 2 (EP15 line 3, EP16 line 2, EP17 line 3): "Plants take in only carbon dioxide." ->
+"Plants also take in oxygen and give out carbon dioxide."; the third (correct) line written at build time, as line 3: "We take in oxygen
+from the air through our lungs." (the episode's own words: s104, "We take in oxygen from the air", and s102 "You use your lungs"); Pip reads
+the mark sentence strip (4.7, as the script); THE PAYOFF (a short WIDE in the kitchen: Momo's goldfish now in a big tank with a bubbler
+(BLUB-BLUB!), only two left in the bowl; then the MEDIUM: "So THAT's how! A bigger tank, a bubbler and fewer fish each. Happy gills!"); the
+like and subscribe line after "Now you know!". No GLITCH; no costumes; no guest (the goldfish, the tank, the leaf and the beaker are code
+art; the fish never talk); the buddies wear no items. The ride uses the shared SHRINK / POP! transition kit (../transitions.js), style "flow"
+(Flow Rush: the theme map's style for plant and human systems, P5 EP15-21; the script names none), tint "water" (a fish's water).
+CARD READERS (teacher, 1 Dec: the buddy who LEARNT that fact in the beat just before reads it; the script had Momo read both): card 1 (4.7,
+"Plants, fish and humans take in oxygen and give out carbon dioxide differently.") PIP (the ride just before: "Um... the oxygen was hiding in
+the water!": he found out that a fish takes in oxygen too, from the water; he had thought more fish make more bubbles); card 2 ("Plants use
+tiny openings on their leaves, fish use gills, and humans use lungs.") BASIL (just before the card: "Different parts. Same job. Noted.").
+Never Heart. Pip also reads the spot-the-mistake strip (4.7 again, as the script: said twice on purpose).
+THE SHELF, THE READ-ALONG AND THE COMB are the new P5 list 18 (TheOneApp spell-words.js), in the order first said (the shelf pops in that
+order and the read-along reads it in the same order): TINY OPENINGS (z103), CARBON DIOXIDE (z104), GILLS (z106), DISSOLVED OXYGEN (r104),
+LUNGS (s102). No key word is said in the cold open, the pick or the payoff (the script's rule).
+NO KEEPPOSE ON A SPEAKER (teacher, 3 Dec): a buddy who speaks in a shot is never drawn with keepPose, so lib.js always swaps to the talking
+sprite (lip-sync) for the line.
+Long lines are voiced as two lines at a sentence break where needed (no line over 8 s): r104 / r104b (the gills take in dissolved oxygen /
+carbon dioxide passes out), a102 / a102b.
+SEQ items as P4 EP3: ("scene", name) · ("say", id, who, text, {opts}) · ("wait", s) · ("mark", name)."""
+import re
+H, P, B, M, G = "heart", "pip", "basil", "momo", "glitch"
+CUTS = set()
+CHANT = [("System!", "Function!")]; CHANT_CAPS = ([1.0], [1.2])   # not used; make_voice imports them
+PRON = {}
+D = {"pre": .45, "post": .35}
+def o(**k): return {**D, **k}
+
+RIDE = {"speed": .88, "soft": True, "gap": .6}
+slug = lambda w: re.sub(r"[^a-z]+", "_", w.lower()).strip("_")
+def kwrecap(words):
+    out = [("scene", "kwrecap"), ("say", "h860", H, "Let's read today's key words together! Ready?", {"pre": .7, "post": .5})]
+    for w in words:
+        k = slug(w)
+        out += [("say", "hk_" + k, H, w + ".", {"pre": 0}), ("unison", "uk_" + k, w + ".", {"pre": .25, "post": .4, "quiet": True})]
+    return out + [("say", "h864", H, "Well done!", {"pre": .2, "post": .7})]
+NYK = [("scene", "nyk"),
+ ("unison", "u1300", "Say it with us!", {"pre": .7}), ("wait", .8),
+ ("say", "h1304a", H, "Ready?", {"pre": 0}),
+ ("say", "h1304o", H, "One!", {"pre": .45}),
+ ("say", "h1304t", H, "two!", {"after": ["h1304o", 1.0]}),
+ ("say", "h1305", H, "Now you know!", {"after": ["h1304t", 1.0], "shout": True}),
+ ("unison", "u1305", "Now you know!", {"sync": True, "crowd": "h1305"}),
+ # the teacher, 30 Nov ("yes, add the subscribe line", then "do some amazing animation for the like and subscribe line too"): one Heart line to
+ #   the grown-ups under the shared LIKE / bell / SUBSCRIBE beat (../subscribe_end.js, ../SUBSCRIBE.md)
+ ("say", "h1306", H, "Grown-ups, if this helped, like and subscribe for the next adventure!", {"pre": 2.0, "post": .3, "kw": [["klike", "like"], ["ksub", "subscribe"]]}),
+ ("wait", 2.6)]
+KEYWORDS = ["Tiny openings", "Carbon dioxide", "Gills", "Dissolved oxygen", "Lungs"]   # = the P5 spelling list 18 (TheOneApp spell-words.js), in the order first said (= the pop order)
+
+def card(n, line_id, text, who, pron=None):   # a Mark Sentence card (v6): the reader's own "Say it with me!", then the card read by that buddy, held about 2.5 s
+    # the teacher, 1 Dec: each card is read by the buddy who LEARNT that fact in the beat just before it
+    po = {"pron": pron} if pron else {}
+    return [("mark", f"card{n}"), ("wait", .2), ("say", f"m{n}s", who, "Say it with me!", o(pre=.5)), ("wait", .6), ("say", line_id, who, text, o(pre=.2, post=3.0, **po))]
+
+SEQ1 = [
+ # ---- 0:00 THE COLD OPEN: a kitchen counter at home; Momo tips another small bag of goldfish into her crowded goldfish bowl (no bubbler;
+ #      SPLOOSH!); HOW DOES A FISH BREATHE UNDERWATER? from the first frame; Basil and Pip have come in (a cut); Heart arrives. No key word.
+ ("scene", "hook"), ("wait", .9),
+ ("say", "o001", M, "More friends for Goldie! Water is water, so there's plenty for everyone.", {"pre": .2, "post": .9, "kw": [["ofriends", "friends"], ["owater", "water"], ["oplenty", "plenty"]]}),
+ ("say", "o002", B, "Momo, what are you doing?", o(pre=.5)),
+ ("say", "o003", P, "Um... more fish, more bubbles. That helps, right?", o(pre=.45, kw=[["obub", "bubbles"]])),
+ ("say", "o004", B, "Hmm. That bowl is getting crowded.", o(pre=.45, post=.3, kw=[["ocrowd", "crowded"]])),
+ ("scene", "welcome"), ("wait", .2),
+ ("say", "h005", H, "Hello, I'm Heart! Hmm... how does a fish breathe underwater? Let's investigate!", o(pre=.3, post=.6, kw=[["hfish", "fish"], ["hinv", "investigate"]])),
+ # ---- the one pick: more goldfish in the same water, no bubbler: the oxygen in the water?
+ ("scene", "pick"), ("wait", .2),
+ ("say", "l101", H, "Here's the big question.", o(pre=.2, post=.2)),
+ ("say", "l102", H, "Like Momo's bowl: more and more goldfish go into the same water, with no bubbler.", o(pre=.5, post=.4, kw=[["lmore", "more"], ["lsame", "same"], ["lnobub", "bubbler"]])),
+ ("say", "l103", H, "Over time, what happens to the oxygen in the water?", o(pre=.5, post=.3, kw=[["loxy", "oxygen"]])),
+ ("say", "l104", H, "It increases, it stays the same, or it decreases?", o(pre=.5, post=.3, kw=[["c1", "increases"], ["c2", "stays"], ["c3", "decreases"]])),
+ ("say", "l105", H, "Show me one, two or three fingers!", o(pre=.6, post=.3, kw=[["f1", "one"], ["f2", "two"], ["f3", "three"]])),
+ # ---- the lock-in (6.5 s: the ring, the ticks, the bell, LOCKED IN!)
+ ("scene", "lock"), ("wait", .3), ("mark", "ring0"), ("wait", 6.0), ("mark", "bell"), ("wait", .9),
+ # ---- the picks (Pip 1, Momo 2, Basil 3)
+ ("scene", "picks"), ("wait", .4),
+ ("say", "p101", P, "One. Um... more fish, more bubbles?", o(pre=.2)),
+ ("say", "p102", M, "Two! Water is water. The fish just swim in it!", o(pre=.45)),
+ ("say", "p103", B, "Three. It decreases. Every fish takes some. Obviously.", o(pre=.45, post=.4)),
+ # ---- v2 SOCRATIC (1 Jan 2027; the teacher, 17 Dec: every concept is worked out by the buddies, a guess tested against what they SEE, then
+ #      a buddy says the idea; Heart only asks, points and names the textbook word afterwards). ZOOM IN! (camera move 1): CONCEPT tiny
+ #      openings: the bubbles on a leaf in warm water -> Basil's guess (holes: broken) -> Pip (lots of them, all alike, the bubbles come out of
+ #      them) -> Momo (not broken: gases go in and out) -> Heart names TINY OPENINGS. CONCEPT which gas: Basil's guess (only carbon dioxide
+ #      goes in) -> the arrows -> Pip (the green arrow in: oxygen) -> Momo (carbon dioxide out). CONCEPT gills (the name only): Basil's guess (a
+ #      fish gulps air at the top) -> the gill cover lifted -> Momo sees red, feathery parts -> Heart names GILLS and asks what they do.
+ ("scene", "zoom"), ("wait", .25),
+ ("say", "z101", H, "Let's find out. First, a plant. Pip, drop a leaf into warm water. Watch closely.", o(pre=.2, post=.3, kw=[["zplant", "plant"], ["zdrop", "drop"], ["zwarm", "warm"]])),
+ ("say", "z102", M, "Ooh! Tiny bubbles on the leaf! Mostly underneath.", o(pre=.45, post=.3, kw=[["zbub", "bubbles"], ["zunder", "underneath"]])),
+ ("say", "z102b", H, "Where do the bubbles come from? ZOOM IN!", o(pre=.45, post=.1, kw=[["zwhere", "where"], ["zoomin", "zoom"]])),
+ ("mark", "move"), ("wait", .75),                                   # CAMERA MOVE 1 of 2: the dive onto the leaf
+ ("say", "z103", H, "Look closely at the leaf. What do you see?", o(pre=.6, post=.3, kw=[["zlook", "look"]])),
+ ("say", "z103b", B, "Hmm. Little holes. The leaf is broken. Obviously.", o(pre=.45, post=.3, kw=[["zholes", "holes"]])),
+ ("say", "z103c", P, "Um... but there are lots of them, all the same. And the bubbles come out of them!", o(pre=.45, post=.3, kw=[["zsame", "same"], ["zcome", "come"]])),
+ ("say", "z103d", M, "So the leaf is not broken! Gases go in and out through those tiny openings!", o(pre=.45, post=.3, kw=[["zgases", "gases"], ["zin", "in"]])),
+ ("say", "z103e", H, "Well spotted! Your textbook calls them tiny openings.", o(pre=.5, post=2.0, term=["openings"], kw=[["kwto", "tiny"]])),
+ ("say", "z104", H, "Which gas goes in, and which comes out? Watch the arrows.", o(pre=.5, post=.3, kw=[["zarrows", "arrows"]])),
+ ("say", "z104b", B, "Carbon dioxide goes in. Plants only take in carbon dioxide. Obviously.", o(pre=.45, post=.3, kw=[["zonly", "only"]])),
+ ("say", "z104c", P, "Um... look! The green arrow goes in, and it says oxygen.", o(pre=.45, post=.3, kw=[["zgreen", "green"], ["zoxy", "oxygen"]])),
+ ("say", "z104d", M, "And carbon dioxide comes out! A plant takes in oxygen and gives out carbon dioxide, through its tiny openings!", o(pre=.45, post=2.0, kw=[["kwco2", "carbon"], ["zthrough", "through"]])),
+ ("say", "z106", H, "Now a fish. A fish has no lungs. So how does it take in oxygen underwater?", o(pre=.5, post=.3, kw=[["zfish", "fish"], ["zhow", "how"]])),
+ ("say", "z106b", B, "It swims up and gulps air at the top. Obviously.", o(pre=.45, post=.3, kw=[["zgulp", "gulps"]])),
+ ("say", "z106c", H, "Let's lift the gill cover and look.", o(pre=.5, post=.4, kw=[["zcover", "cover"]])),
+ ("say", "z106d", M, "Ooh! Red, feathery things underneath!", o(pre=.45, post=.3, kw=[["zred", "feathery"]])),
+ ("say", "z106e", H, "Those are its gills. What do they do?", o(pre=.5, post=1.0, term=["gills"], kw=[["kwgills", "gills"]])),
+ # ---- THE RIDE THROUGH A FISH (camera move 2). CONCEPT the water's path: Momo sees it flow over the gills. CONCEPT dissolved oxygen: Heart
+ #      points (the green arrow) -> Basil (no air in here, only water) -> Pip (the oxygen was hiding in the water; the gills take it in) ->
+ #      Heart names DISSOLVED OXYGEN. CONCEPT carbon dioxide out: Heart points (the purple arrow) -> Momo. Basil drops his guess.
+ ("scene", "ride"), ("wait", .25),
+ ("say", "r101", H, "Shrink down, everyone, and ride the water through a fish!", o(pre=.2, post=.4, kw=[["shrink", "shrink"], ["rride", "ride"]])),
+ ("mark", "shrinkmove"), ("wait", 1.95),                             # CAMERA MOVE 2 of 2: the SHRINK IN of the transition kit
+ ("say", "r102", B, "In through the mouth. Politely.", o(pre=.4, kw=[["rmouth", "mouth"], ["rpol", "politely"]])),
+ ("say", "r103", H, "Where does the water go next?", o(pre=.5, post=.3, kw=[["rnext", "next"]])),
+ ("say", "r103b", M, "Over the red, feathery gills! The water flows right over them.", o(pre=.45, post=.3, kw=[["rgills", "gills"], ["rflows", "flows"]])),
+ ("say", "r104", H, "Watch the green arrow. Where does it start?", o(pre=.5, post=.3, kw=[["rgreen", "green"], ["rstart", "start"]])),
+ ("say", "r104b", B, "In the water. But there is no air in here. Only water.", o(pre=.45, post=.3, kw=[["rwater", "water"], ["rnoair", "air"]])),
+ ("say", "r105", P, "Um... so the oxygen was hiding in the water! The gills take it in!", o(pre=.45, post=.3, kw=[["rhide", "hiding"]])),
+ ("say", "r105b", H, "Yes! Oxygen mixed in water is called dissolved oxygen.", o(pre=.5, post=2.0, term=["dissolved"], kw=[["kwdo", "dissolved"]])),
+ ("say", "r105c", H, "And the purple arrow?", o(pre=.4, post=.3, kw=[["rpurple", "purple"]])),
+ ("say", "r105d", M, "Carbon dioxide! It passes out of the gills, into the water.", o(pre=.45, post=.3, kw=[["rco2", "carbon"], ["rinto", "into"]])),
+ ("say", "r105e", B, "So a fish never gulps air at the top. Hmm. Noted.", o(pre=.45, post=.3)),
+ ("say", "r106", H, "Then out we go, under the gill cover!", o(pre=.45, post=.3, kw=[["rgo", "go"], ["rcover", "cover"]])),
+ ("say", "r107", M, "Bubbly! Time to go!", o(pre=.45, post=.4, kw=[["rbub", "bubbly"]])),
+ ("mark", "popmove"), ("wait", 1.75 + 1.0),                         # the POP! BACK (the kit; not a camera move), then the trio at full size
+ # ---- SIDE BY SIDE: CONCEPT the parts: Heart asks; Momo (tiny openings), Pip (gills), Basil (lungs: LUNGS pops). CONCEPT the same job: Heart
+ #      asks; Pip (all three take in oxygen and give out carbon dioxide); card 1 (Pip); Basil: same job. CONCEPT water vs air: Heart asks;
+ #      Momo (the fish, from the water), Basil (we, from the air); card 2 (Basil)
+ ("scene", "side"), ("wait", .25),
+ ("say", "s101", H, "Now, side by side: a plant, a fish and you.", o(pre=.2, post=.3, kw=[["sside", "side"], ["splant", "plant"], ["sfish", "fish"], ["syou", "you"]])),
+ ("say", "s102", H, "Which part does each one use?", o(pre=.5, post=.3, kw=[["spart", "part"]])),
+ ("say", "s102b", M, "The plant uses tiny openings on its leaves.", o(pre=.45, post=.3, kw=[["sto", "tiny"]])),
+ ("say", "s102c", P, "Um... the fish uses its gills.", o(pre=.45, post=.3, kw=[["sgills", "gills"]])),
+ ("say", "s102d", B, "And I use my lungs. Obviously.", o(pre=.45, post=2.0, term=["lungs"], kw=[["kwlungs", "lungs"]])),
+ ("say", "s103", H, "So what do all three take in, and what do they give out?", o(pre=.5, post=.3, kw=[["sall", "all"]])),
+ ("say", "s103b", P, "Um... all three take in oxygen and give out carbon dioxide!", o(pre=.45, post=.4, kw=[["soxy", "oxygen"], ["sco2", "carbon"]])),
+ *card(1, "m101", "Plants, fish and humans take in oxygen and give out carbon dioxide differently.", P),
+  ("say", "s104", B, "Different parts. Same job. Noted.", o(pre=.3, post=.3, kw=[["sjob", "job"]])),
+ ("say", "s105", H, "But where does each one get its oxygen from?", o(pre=.5, post=.3, kw=[["swhere", "where"]])),
+ ("say", "s105b", M, "The fish gets it from the water.", o(pre=.45, post=.3, kw=[["swater", "water"]])),
+ ("say", "s105c", B, "And we get ours from the air.", o(pre=.45, post=.4, kw=[["sair", "air"]])),
+ *card(2, "m102", "Plants use tiny openings on their leaves, fish use gills, and humans use lungs.", B),
+ # ---- SPOT THE MISTAKE: Basil's MY NOTES easel (written before the trip), THREE statements, one wrong, LINE 2: "Plants take in only carbon
+ #      dioxide."; v2: Momo fixes it from what they saw at the leaf (Heart no longer says the fix)
+ ("scene", "spot"), ("wait", .25),
+ ("say", "n101", B, "My notes. One: a fish takes in oxygen through its gills.", o(pre=.2, kw=[["l1", "one"]])),
+ ("say", "n102", B, "Two: plants take in only carbon dioxide.", o(pre=.6, kw=[["l2", "two"]])),
+ ("say", "n102b", B, "Three: we take in oxygen from the air through our lungs.", o(pre=.6, kw=[["l3", "three"]])),
+ ("say", "n103", H, "One of these is wrong. Spot the mistake? Cross your arms!", o(pre=.5, post=.1, kw=[["wrong", "wrong"], ["cross", "cross"]])),
+ ("wait", .3), ("mark", "ring0s"), ("wait", 5.0), ("mark", "bells"), ("wait", .9),
+ ("say", "n104", M, "Line two! We saw the leaf take in oxygen and give out carbon dioxide, through its tiny openings!", o(pre=.2, kw=[["strike", "two"], ["fixw", "oxygen"]])),
+ ("say", "n105", B, "Hmm. Plants too. Noted.", o(pre=.5)),
+ ("say", "n106", P, "Plants, fish and humans take in oxygen and give out carbon dioxide differently.", o(pre=.5, post=.8)),
+ ("say", "n107", H, "Crossed your arms? You win a point!", o(pre=.5, post=.4, kw=[["coin1", "point"]])),
+ # ---- THE ANSWER: CONCEPT more fish, less oxygen: Heart points (the line, the tank of 8) -> Momo (it goes down; every goldfish takes some
+ #      through its gills) -> Pip (more fish take in more: it decreases) -> Heart gives the answer card and the score; Momo: sharing
+ ("scene", "answer"), ("wait", .25),
+ ("say", "a101", H, "So, what happens to the oxygen in the water? Watch the line.", o(pre=.2, post=.4, kw=[["aline", "line"]])),
+ ("say", "a102", M, "It goes down! Every goldfish takes in oxygen through its gills.", o(pre=.45, post=.3, kw=[["adown", "down"], ["aevery", "every"], ["agills", "gills"]])),
+ ("say", "a102b", P, "Um... so more fish take in more. The oxygen decreases!", o(pre=.45, post=.4, kw=[["amore", "more"], ["adec", "decreases"]])),
+ ("say", "a103", H, "Number three: it decreases!", o(pre=.4, post=.3, kw=[["anumber", "number"], ["a3", "decreases"]])),
+ ("say", "a103b", H, "Picked three? You win a point, and so does Basil!", o(pre=.5, kw=[["coin", "point"]])),
+ ("say", "a104", M, "Ooh. The water was sharing its oxygen.", o(pre=.5, post=.3)),
+ # ---- THE PAYOFF: a short WIDE in the kitchen: most of Momo's goldfish now in a big tank with a bubbler (BLUB-BLUB!), two left in the
+ #      bowl; then the MEDIUM: Momo happy
+ # ---- THE PAYOFF: a short WIDE in the kitchen: most of Momo's goldfish now in a big tank with a bubbler (BLUB-BLUB!), two left in the
+ #      bowl; then the MEDIUM: Momo happy
+ ("scene", "payoff"), ("wait", .3), ("mark", "yta"), ("wait", 1.4),
+ ("say", "y101", M, "So THAT's how! A bigger tank, a bubbler and fewer fish each. Happy gills!", o(pre=.5, post=.9, kw=[["yhow", "how"], ["ytank", "tank"], ["ybub", "bubbler"], ["yfewer", "fewer"], ["yhappy", "happy"]])),
+ # ---- THE CLOSE (the P3 ritual)
+ ("scene", "home"), ("wait", .2),
+ ("say", "c901", H, "Tell someone at home!", o(pre=.2, post=.5)),
+ *kwrecap(KEYWORDS),
+ *NYK,
+]
+for _i, _it in enumerate(SEQ1):
+    if _it[0] == "say" and _it[2] in (P, B, M, G) and "gap" not in _it[4] and len(re.findall(r"[.!?:](?:\s|$)", _it[3].replace("...", "…"))) >= 2:
+        _it[4]["gap"] = .38
+SEQS = {1: SEQ1, 2: []}
+
+if __name__ == "__main__":
+    s = SEQ1; n = sum(len(it[3].split()) for it in s if it[0] == "say")
+    print(f"{n} words; lines", {w: sum(1 for it in s if it[0] == "say" and it[2] == w) for w in (H, P, B, M, G)})
+
+=== EXAMPLE: P5 EP18 SCRIPT_v2_socratic.md ===
+# P5 EP18 Explained, v2 SOCRATIC script (1 Jan 2027)
+
+"Plants, Fish and Humans: Tiny Openings, Gills, Lungs | How Does a Fish Breathe Underwater? | P5 EP18"
+
+Teacher's rule: "ALL scientific concepts are to be self-realised instead of told directly by hearts. It must have 2-3 ways of
+conversations between the buddies or heart herself. Include the socratic way of learning by the buddies instead. If episodes requires to be
+1-2 minutes longer, it is ok."
+
+How v2 follows it (same method as P5 EP16 v2): every concept comes out of a 2-3 way exchange: a guess, the guess tested against something the
+buddies SEE, then a buddy says the idea. Heart only asks, points ("Watch the arrows", "Let's lift the gill cover and look", "Watch the line")
+and gives the textbook word AFTER a buddy has reached the idea in plain words. The textbook definitions stay on screen (key-word pops, chips,
+the Mark Sentence cards, the MY NOTES strip, the key-word read-along). Cold open, picks, payoff, close and end are kept from v1.
+The source of truth for the lines is script.py (this file is written from the built timeline, tl_p1.json). Length: 6:09.3 (v1: 4:39.4).
+
+## How each concept is reached
+
+| Concept | Guess | Tested against | Who says the idea | Heart names |
+|---|---|---|---|---|
+| Tiny openings on a leaf | Basil: "Little holes. The leaf is broken. Obviously." | the bubbles on the leaf in warm water (Momo sees them, mostly underneath); the close-up of the leaf | Pip: "lots of them, all the same, and the bubbles come out of them"; Momo: "the leaf is not broken! Gases go in and out through those tiny openings" | TINY OPENINGS |
+| Which gases a plant takes in and gives out | Basil: "Carbon dioxide goes in. Plants only take in carbon dioxide." | the green and purple arrows at one opening | Pip: "the green arrow goes in, and it says oxygen"; Momo: "carbon dioxide comes out! A plant takes in oxygen and gives out carbon dioxide, through its tiny openings" | (key word CARBON DIOXIDE on screen) |
+| A fish takes in oxygen with gills | Basil: "It swims up and gulps air at the top." | lifting the gill cover | Momo: "red, feathery things underneath!" | GILLS (then asks what they do) |
+| The water's path | (Heart: "Where does the water go next?") | the ride: mouth, then gills | Momo: "over the red, feathery gills" | |
+| Dissolved oxygen | Basil: "there is no air in here. Only water." | the green arrow starts in the water | Pip: "the oxygen was hiding in the water! The gills take it in!" | DISSOLVED OXYGEN |
+| Carbon dioxide leaves through the gills | | the purple arrow | Momo: "it passes out of the gills, into the water"; Basil drops his guess ("a fish never gulps air at the top. Noted.") | |
+| Three parts, one job | | the three columns: leaf, fish, Basil | Momo (tiny openings), Pip (gills), Basil (lungs); Pip: "all three take in oxygen and give out carbon dioxide!" | LUNGS; Mark Sentence card 1 |
+| Where each gets its oxygen | | water and air side by side | Momo: the fish gets it from the water; Basil: we get ours from the air | Mark Sentence card 2 |
+| Spot the mistake (MY NOTES) | Basil's line two: "plants take in only carbon dioxide" | what they saw at the leaf | Momo: "Line two! We saw the leaf take in oxygen and give out carbon dioxide, through its tiny openings!" | |
+| The answer: the oxygen decreases | (the pick: 1, 2 or 3) | the oxygen line on the graph as more goldfish go in | Momo: "It goes down! Every goldfish takes in oxygen through its gills"; Pip: "more fish take in more. The oxygen decreases!" | the answer card: number three |
+
+Science (Singapore Primary 5, Systems): plants, fish and humans all take in oxygen and give out carbon dioxide (respiration), through tiny
+openings on leaves, gills and lungs; fish take in oxygen dissolved in water. Photosynthesis (plants taking in carbon dioxide in light) is
+Primary 6 and is not taught here; Basil's "only carbon dioxide" guess is corrected for respiration only.
+
+## The lines
+
+### COLD OPEN (Momo tips more goldfish into a small bowl) (0:00.0)
+
+- `o001` 0:01.1 **MOMO**: More friends for Goldie! Water is water, so there's plenty for everyone.
+- `o002` 0:06.7 **BASIL**: Momo, what are you doing?
+- `o003` 0:08.6 **PIP**: Um... more fish, more bubbles. That helps, right?
+- `o004` 0:13.6 **BASIL**: Hmm. That bowl is getting crowded.
+
+### WELCOME (0:16.2)
+
+- `h005` 0:16.6 **HEART**: Hello, I'm Heart! Hmm... how does a fish breathe underwater? Let's investigate!
+
+### THE BIG QUESTION (0:23.1)
+
+- `l101` 0:23.4 **HEART**: Here's the big question.
+- `l102` 0:25.2 **HEART**: Like Momo's bowl: more and more goldfish go into the same water, with no bubbler.
+- `l103` 0:30.8 **HEART**: Over time, what happens to the oxygen in the water?
+- `l104` 0:34.4 **HEART**: It increases, it stays the same, or it decreases?
+- `l105` 0:38.2 **HEART**: Show me one, two or three fingers!
+
+### LOCK IN (countdown 1) (0:40.3)
+
+
+### THE BUDDIES PICK (0:47.5)
+
+- `p101` 0:48.1 **PIP**: One. Um... more fish, more bubbles?
+- `p102` 0:52.7 **MOMO**: Two! Water is water. The fish just swim in it!
+- `p103` 0:57.4 **BASIL**: Three. It decreases. Every fish takes some. Obviously.
+
+### ZOOM IN: a leaf in warm water, then a fish under its gill cover (1:02.7)
+
+- `z101` 1:03.1 **HEART**: Let's find out. First, a plant. Pip, drop a leaf into warm water. Watch closely.
+- `z102` 1:10.0 **MOMO**: Ooh! Tiny bubbles on the leaf! Mostly underneath.
+- `z102b` 1:15.0 **HEART**: Where do the bubbles come from? ZOOM IN!
+- `z103` 1:18.8 **HEART**: Look closely at the leaf. What do you see?
+- `z103b` 1:22.0 **BASIL**: Hmm. Little holes. The leaf is broken. Obviously.
+- `z103c` 1:27.3 **PIP**: Um... but there are lots of them, all the same. And the bubbles come out of them!
+- `z103d` 1:33.6 **MOMO**: So the leaf is not broken! Gases go in and out through those tiny openings!
+- `z103e` 1:39.0 **HEART**: Well spotted! Your textbook calls them tiny openings.
+- `z104` 1:44.7 **HEART**: Which gas goes in, and which comes out? Watch the arrows.
+- `z104b` 1:48.9 **BASIL**: Carbon dioxide goes in. Plants only take in carbon dioxide. Obviously.
+- `z104c` 1:55.2 **PIP**: Um... look! The green arrow goes in, and it says oxygen.
+- `z104d` 2:00.8 **MOMO**: And carbon dioxide comes out! A plant takes in oxygen and gives out carbon dioxide, through its tiny openings!
+- `z106` 2:10.2 **HEART**: Now a fish. A fish has no lungs. So how does it take in oxygen underwater?
+- `z106b` 2:16.2 **BASIL**: It swims up and gulps air at the top. Obviously.
+- `z106c` 2:20.0 **HEART**: Let's lift the gill cover and look.
+- `z106d` 2:22.4 **MOMO**: Ooh! Red, feathery things underneath!
+- `z106e` 2:25.8 **HEART**: Those are its gills. What do they do?
+
+### THE RIDE: in through the mouth, over the gills, out under the gill cover (2:29.3)
+
+- `r101` 2:29.7 **HEART**: Shrink down, everyone, and ride the water through a fish!
+- `r102` 2:35.3 **BASIL**: In through the mouth. Politely.
+- `r103` 2:38.1 **HEART**: Where does the water go next?
+- `r103b` 2:40.1 **MOMO**: Over the red, feathery gills! The water flows right over them.
+- `r104` 2:44.6 **HEART**: Watch the green arrow. Where does it start?
+- `r104b` 2:47.9 **BASIL**: In the water. But there is no air in here. Only water.
+- `r105` 2:52.3 **PIP**: Um... so the oxygen was hiding in the water! The gills take it in!
+- `r105b` 2:58.4 **HEART**: Yes! Oxygen mixed in water is called dissolved oxygen.
+- `r105c` 3:04.9 **HEART**: And the purple arrow?
+- `r105d` 3:06.5 **MOMO**: Carbon dioxide! It passes out of the gills, into the water.
+- `r105e` 3:11.1 **BASIL**: So a fish never gulps air at the top. Hmm. Noted.
+- `r106` 3:15.8 **HEART**: Then out we go, under the gill cover!
+- `r107` 3:18.4 **MOMO**: Bubbly! Time to go!
+
+### SIDE BY SIDE: a plant, a fish and you (3:23.6)
+
+- `s101` 3:24.1 **HEART**: Now, side by side: a plant, a fish and you.
+- `s102` 3:27.6 **HEART**: Which part does each one use?
+- `s102b` 3:29.7 **MOMO**: The plant uses tiny openings on its leaves.
+- `s102c` 3:32.8 **PIP**: Um... the fish uses its gills.
+- `s102d` 3:36.1 **BASIL**: And I use my lungs. Obviously.
+- `s103` 3:40.4 **HEART**: So what do all three take in, and what do they give out?
+- `s103b` 3:43.9 **PIP**: Um... all three take in oxygen and give out carbon dioxide!
+- `m1s` 3:49.2 **PIP**: Say it with me!
+- `m101` 3:51.2 **PIP**: Plants, fish and humans take in oxygen and give out carbon dioxide differently.
+- `s104` 3:58.7 **BASIL**: Different parts. Same job. Noted.
+- `s105` 4:02.6 **HEART**: But where does each one get its oxygen from?
+- `s105b` 4:05.5 **MOMO**: The fish gets it from the water.
+- `s105c` 4:07.8 **BASIL**: And we get ours from the air.
+- `m2s` 4:10.0 **BASIL**: Say it with me!
+- `m102` 4:12.0 **BASIL**: Plants use tiny openings on their leaves, fish use gills, and humans use lungs.
+
+### MY NOTES: spot the mistake (countdown 2) (4:18.8)
+
+- `n101` 4:19.2 **BASIL**: My notes. One: a fish takes in oxygen through its gills.
+- `n102` 4:23.6 **BASIL**: Two: plants take in only carbon dioxide.
+- `n102b` 4:26.7 **BASIL**: Three: we take in oxygen from the air through our lungs.
+- `n103` 4:30.2 **HEART**: One of these is wrong. Spot the mistake? Cross your arms!
+- `n104` 4:40.8 **MOMO**: Line two! We saw the leaf take in oxygen and give out carbon dioxide, through its tiny openings!
+- `n105` 4:48.3 **BASIL**: Hmm. Plants too. Noted.
+- `n106` 4:51.8 **PIP**: Plants, fish and humans take in oxygen and give out carbon dioxide differently.
+- `n107` 4:57.8 **HEART**: Crossed your arms? You win a point!
+
+### THE ANSWER: the oxygen decreases (5:00.5)
+
+- `a101` 5:00.9 **HEART**: So, what happens to the oxygen in the water? Watch the line.
+- `a102` 5:05.5 **MOMO**: It goes down! Every goldfish takes in oxygen through its gills.
+- `a102b` 5:10.3 **PIP**: Um... so more fish take in more. The oxygen decreases!
+- `a103` 5:16.0 **HEART**: Number three: it decreases!
+- `a103b` 5:18.2 **HEART**: Picked three? You win a point, and so does Basil!
+- `a104` 5:22.1 **MOMO**: Ooh. The water was sharing its oxygen.
+
+### THE PAYOFF (5:25.2)
+
+- `y101` 5:27.3 **MOMO**: So THAT's how! A bigger tank, a bubbler and fewer fish each. Happy gills!
+
+### THE CLOSE (5:33.4)
+
+- `c901` 5:33.7 **HEART**: Tell someone at home!
+
+### KEY WORDS READ-ALONG (5:35.1)
+
+- `h860` 5:35.7 **HEART**: Let's read today's key words together! Ready?
+- `hk_tiny_openings` 5:39.2 **HEART**: Tiny openings.
+- `uk_tiny_openings` 5:40.5 **CHANT**: Tiny openings.
+- `hk_carbon_dioxide` 5:42.2 **HEART**: Carbon dioxide.
+- `uk_carbon_dioxide` 5:43.7 **CHANT**: Carbon dioxide.
+- `hk_gills` 5:45.6 **HEART**: Gills.
+- `uk_gills` 5:46.5 **CHANT**: Gills.
+- `hk_dissolved_oxygen` 5:47.7 **HEART**: Dissolved oxygen.
+- `uk_dissolved_oxygen` 5:49.2 **CHANT**: Dissolved oxygen.
+- `hk_lungs` 5:51.1 **HEART**: Lungs.
+- `uk_lungs` 5:52.0 **CHANT**: Lungs.
+- `h864` 5:53.2 **HEART**: Well done!
+
+### NOW YOU KNOW + like and subscribe (5:54.4)
+
+- `u1300` 5:55.1 **CHANT**: Say it with us!
+- `h1304a` 5:57.1 **HEART**: Ready?
+- `h1304o` 5:57.9 **HEART**: One!
+- `h1304t` 5:58.9 **HEART**: two!
+- `h1305` 5:59.9 **HEART**: Now you know!
+- `u1305` 5:59.9 **CHANT**: Now you know!
+- `h1306` 6:02.5 **HEART**: Grown-ups, if this helped, like and subscribe for the next adventure!
+
+
+=== CURRENT script.py (P5 EP2) ===
+"""script.py: P5 EP2 "Human Reproduction: Sperm, Egg, Fertilisation, Womb | How Does a Human Life Begin? | P5 EP2", a NEW TheOneApp,
+Explained episode for P5 EP2 (1 Dec 2026; the old video aAmlnce-j1s "1 Sperm, 1 Egg: How A Human Life Begins" stays live). Built line for line
+from the build-ready script (vault Plans/videos/P5-new/p5_ep02_explained_script.md, v6, approved by the teacher 30 Nov; the two outline
+diagrams approved 1 Dec, round 2): the cold open at a home kitchen counter (Pip keeps a tray of shop eggs warm under a desk lamp: "Warm eggs
+hatch!"; Momo and Basil come in; Heart: "Hello, I'm Heart! Hmm... how does a new life begin? Let's investigate!"); the five Mark Sentence
+cards each ALONE (card 1 after Heart's "The testes produce sperms...", card 2 after Basil's "Testes produce sperms. Ovaries produce eggs.",
+card 3 in the ride after "But only one sperm fuses with the egg.", card 4 after the ride, card 5 after the spot the mistake), read by Pip; the
+spot the mistake on Momo's notes ("develops in the mother's stomach" -> "develops in the womb"); THE PAYOFF (Pip switches off the lamp and
+puts the eggs back in the fridge); the like and subscribe line after "Now you know!". No GLITCH; no costumes; no guest (the hens and the
+diagrams are code art); the buddies wear no items. SENSITIVE TOPIC: no jokes, no comic sound-words, no rimshot or sad trombone anywhere.
+The ride uses the shared SHRINK / POP! transition kit (../transitions.js), style "warp" (Sparkle Warp, the theme map's P5 EP1-8 style),
+into a plain soft micro-world (no body drawn).
+THE SHELF AND THE READ-ALONG are P5 list 2 (TheOneApp spell-words.js): TESTES, SPERM, OVARIES, EGG, FERTILISATION, WOMB (the read-along in
+that order; the shelf fills in the order first said: TESTES and SPERM (z104), OVARIES and EGG (z106), WOMB (z108), FERTILISATION (r106)).
+SEQ items as P4 EP3: ("scene", name) · ("say", id, who, text, {opts}) · ("wait", s) · ("mark", name)."""
+import re
+H, P, B, M, G = "heart", "pip", "basil", "momo", "glitch"
+CUTS = set()
+CHANT = [("System!", "Function!")]; CHANT_CAPS = ([1.0], [1.2])   # not used; make_voice imports them
+PRON = {}
+D = {"pre": .45, "post": .35}
+def o(**k): return {**D, **k}
+
+RIDE = {"speed": .88, "soft": True, "gap": .6}
+slug = lambda w: re.sub(r"[^a-z]+", "_", w.lower()).strip("_")
+def kwrecap(words):
+    out = [("scene", "kwrecap"), ("say", "h860", H, "Let's read today's key words together! Ready?", {"pre": .7, "post": .5})]
+    for w in words:
+        k = slug(w)
+        out += [("say", "hk_" + k, H, w + ".", {"pre": 0}), ("unison", "uk_" + k, w + ".", {"pre": .25, "post": .4, "quiet": True})]
+    return out + [("say", "h864", H, "Well done!", {"pre": .2, "post": .7})]
+NYK = [("scene", "nyk"),
+ ("unison", "u1300", "Say it with us!", {"pre": .7}), ("wait", .8),
+ ("say", "h1304a", H, "Ready?", {"pre": 0}),
+ ("say", "h1304o", H, "One!", {"pre": .45}),
+ ("say", "h1304t", H, "two!", {"after": ["h1304o", 1.0]}),
+ ("say", "h1305", H, "Now you know!", {"after": ["h1304t", 1.0], "shout": True}),
+ ("unison", "u1305", "Now you know!", {"sync": True, "crowd": "h1305"}),
+ # the teacher, 30 Nov ("yes, add the subscribe line", then "do some amazing animation for the like and subscribe line too"): one Heart line to
+ #   the grown-ups under the shared LIKE / bell / SUBSCRIBE beat (../subscribe_end.js, ../SUBSCRIBE.md)
+ ("say", "h1306", H, "Grown-ups, if this helped, like and subscribe for the next adventure!", {"pre": 2.0, "post": .3, "kw": [["klike", "like"], ["ksub", "subscribe"]]}),
+ ("wait", 2.6)]
+KEYWORDS = ["Testes", "Sperm", "Ovaries", "Egg", "Fertilisation", "Womb"]   # = P5 spelling list 2 (TheOneApp spell-words.js), the script's read-along order
+
+def card(n, line_id, text):   # a Mark Sentence card (v6): Pip's own "Say it with me!", then the card read by Pip, held about 2.5 s
+    return [("mark", f"card{n}"), ("wait", .2), ("say", f"m{n}s", P, "Say it with me!", o(pre=.5)), ("wait", .6), ("say", line_id, P, text, o(pre=.2, post=3.0))]
+
+SEQ1 = [
+ # ---- 0:00 THE COLD OPEN: a home kitchen counter; Pip keeps a tray of shop eggs warm under a desk lamp (a small towel round them, a chick
+ #      doodle in his notebook); HOW DOES A HUMAN LIFE BEGIN? and CLICK! (the lamp) from the first frame; Momo and Basil have come in (a cut);
+ #      Heart arrives (no key word in the cold open: EGG pops at the first human egg, z106)
+ ("scene", "hook"), ("wait", .8),
+ ("say", "o001", P, "Warm eggs hatch! Ten days under my lamp, and I'll have chicks.", {"pre": .2, "post": .3, "kw": [["owarm", "warm"], ["olamp", "lamp"], ["ochicks", "chicks"]]}),
+ ("say", "o002", M, "Pip, what are you doing?", o(pre=.5)),
+ ("say", "o003", B, "Pick the big ones, Pip. Big eggs, big chicks.", o(pre=.45, kw=[["obig", "big"]])),
+ ("say", "o004", M, "Hmm. Are you sure any will hatch?", o(pre=.45, post=.3, kw=[["osure", "sure"]])),
+ ("scene", "welcome"), ("wait", .2),
+ ("say", "h005", H, "Hello, I'm Heart! Hmm... how does a new life begin? Let's investigate!", o(pre=.3, post=.6, kw=[["hlife", "life"], ["hinv", "investigate"]])),
+ # ---- the one pick: hens with no rooster, the eggs kept warm: will any chicks hatch?
+ ("scene", "pick"), ("wait", .2),
+ ("say", "l101", H, "Here's the big question.", o(pre=.2, post=.2)),
+ ("say", "l102", H, "Pip's eggs come from a farm with hens, but no rooster. The hens lay eggs every day.", o(pre=.5, post=.3, kw=[["lhens", "hens"], ["lrooster", "rooster"], ["lday", "day"]])),
+ ("say", "l103", H, "The eggs are kept warm under a lamp. Will any chicks hatch?", o(pre=.5, post=.3, kw=[["lwarm", "warm"], ["lhatch", "hatch"]])),
+ ("say", "l104", H, "No chicks, yes because they're warm, or yes, but only the big ones?", o(pre=.5, post=.3, kw=[["c1", "no"], ["c2", "yes"], ["c3", "yes", 1]])),
+ ("say", "l105", H, "Show me one, two or three fingers!", o(pre=.6, post=.3, kw=[["f1", "one"], ["f2", "two"], ["f3", "three"]])),
+ # ---- the lock-in (the ring, the ticks, the bell, LOCKED IN!)
+ ("scene", "lock"), ("wait", .3), ("mark", "ring0"), ("wait", 6.0), ("mark", "bell"), ("wait", .9),
+ # ---- the picks (Momo 1, Pip 2, Basil 3)
+ ("scene", "picks"), ("wait", .4),
+ ("say", "p101", M, "One! No chicks! No rooster, so something is missing.", o(pre=.2)),
+ ("say", "p102", P, "Two. Um... warm eggs hatch, don't they?", o(pre=.45, kw=[["p2um", "um"]])),
+ ("say", "p103", B, "Three. The big ones. Big eggs, big chicks. Obviously.", o(pre=.45, post=.4, kw=[["p3big", "big", 1]])),
+ # ---- ZOOM IN! (camera move 1): the dive onto the science board; two special cells; the male system (TESTES, SPERM); card 1; the female
+ #      system (OVARIES, EGG); Basil; card 2; the WOMB
+ ("scene", "zoom"), ("wait", .25),
+ ("say", "z101", H, "Let's find out. ZOOM IN!", o(pre=.2, post=.1, kw=[["zoomin", "zoom"]])),
+ ("mark", "move"), ("wait", .75),                                   # CAMERA MOVE 1 of 2: the dive onto the science board
+ ("say", "z102", H, "Humans reproduce too. A new life needs two special cells.", o(pre=.4, kw=[["zhumans", "humans"], ["ztwo", "two"]])),
+ ("say", "z103", H, "This is a simple diagram of the male reproductive system.", o(pre=.5, kw=[["zmale", "male"]])),
+ ("say", "z104", H, "The testes produce sperms. A sperm is the male reproductive cell.", o(pre=.5, post=2.2, term=["testes", "sperm"], kw=[["kwtestes", "testes"], ["kwsperm", "sperm"]])),
+ *card(1, "m101", "Testes produce sperms."),
+ ("say", "z105", H, "This is a simple diagram of the female reproductive system.", o(pre=.5, kw=[["zfemale", "female"]])),
+ ("say", "z106", H, "The ovaries produce eggs. An egg is the female reproductive cell.", o(pre=.5, post=2.2, term=["ovaries", "egg"], kw=[["kwovaries", "ovaries"], ["kwegg", "egg"]])),
+ ("say", "z107", B, "Testes produce sperms. Ovaries produce eggs.", o(pre=.45, kw=[["zb1", "testes"], ["zb2", "ovaries"]])),
+ *card(2, "m102", "Ovaries produce eggs."),
+ ("say", "z108", H, "And this part is the womb. We'll come back to it.", o(pre=.5, post=2.3, term=["womb"], kw=[["kwwomb", "womb"]])),
+ # ---- THE RIDE (camera move 2): the Sparkle Warp shrink into a plain soft micro-world (no body drawn); the big egg; the sperms swim in;
+ #      only one fuses (a gentle glow ring); card 3; FERTILISATION; Basil; Pip: let's go back (POP! back); card 4
+ ("scene", "ride"), ("wait", .25),
+ ("say", "r101", H, "Shrink down, everyone, and watch two tiny cells meet.", o(pre=.2, post=.4, kw=[["shrink", "shrink"], ["rmeet", "meet"]])),
+ ("mark", "shrinkmove"), ("wait", 1.85),                             # CAMERA MOVE 2 of 2: the SHRINK IN of the transition kit
+ ("say", "r102", M, "Look! Is that the egg? It's huge!", o(pre=.4, kw=[["rhuge", "huge"]])),
+ ("say", "r103", H, "An egg is much bigger than a sperm. Here come the sperms, swimming with their tails.", o(pre=.5, kw=[["rbigger", "bigger"], ["rcome", "come"], ["rtails", "tails"]], **RIDE)),
+ ("say", "r104", P, "Um... there are so many of them.", o(pre=.45, kw=[["rmany", "many"]])),
+ ("say", "r105", H, "But only one sperm fuses with the egg.", o(pre=.5, post=.8, kw=[["rone", "one"], ["rfuses", "fuses"]], **RIDE)),
+ *card(3, "m103", "Sexual reproduction in humans requires the fusion of the sperm and the egg."),
+ ("say", "r106", H, "This joining is called fertilisation. One sperm, one egg.", o(pre=.5, post=2.2, term=["fertilisation"], kw=[["kwfert", "fertilisation"], ["rone2", "one"]], **RIDE)),
+ ("say", "r107", B, "Only one. Got it.", o(pre=.45, kw=[["rgot", "got"]])),
+ ("say", "r108", P, "Let's go back!", o(pre=.45, post=.5, kw=[["rback", "back"]])),
+ ("mark", "popmove"), ("wait", 1.75 + 1.0),                         # the POP! BACK (the kit; not a camera move), then the trio at full size
+ *card(4, "m104", "This process is called fertilisation."),
+ # ---- SIDE BY SIDE: sperm vs egg; stomach vs womb (about nine months); not fertilised vs fertilised (the hens)
+ ("scene", "side"), ("wait", .25),
+ ("say", "s101", H, "Now, side by side. A sperm and an egg.", o(pre=.2, kw=[["sside", "side"], ["ssperm", "sperm"], ["segg", "egg"]])),
+ ("say", "s102", M, "The sperm has a tail to swim. The egg doesn't.", o(pre=.45, kw=[["stail", "tail"], ["sdoesnt", "doesn't"]])),
+ ("say", "s103", H, "Where does the fertilised egg develop? Not in the stomach. The stomach digests food.", o(pre=.5, kw=[["swhere", "where"], ["sstomach", "stomach"], ["sdigests", "digests"]])),
+ ("say", "s104", H, "The fertilised egg develops in the womb, into a baby, in about nine months.", o(pre=.5, kw=[["swomb", "womb"], ["smonths", "months"]])),
+ ("say", "s105", H, "And the hens' eggs? With no rooster, no male reproductive cell. They are never fertilised.", o(pre=.5, kw=[["shens", "eggs"], ["smale", "male"], ["snever", "never"]])),
+ ("say", "s106", B, "So warmth alone can't make a chick. Size neither.", o(pre=.45, post=.3, kw=[["ssize", "size"]])),
+ # ---- SPOT THE MISTAKE: Momo's MY NOTES easel, one mistake ("The fertilised egg develops in the mother's stomach."); cross your arms
+ #      (the ring); struck through in red, rewritten in green; Momo shy; Basil reads the mark sentence; YOU +1
+ ("scene", "spot"), ("wait", .25),
+ ("say", "n101", M, "My notes! One: testes produce sperms, and ovaries produce eggs.", o(pre=.2, kw=[["l1", "one"]])),
+ ("say", "n102", M, "Two: the fertilised egg develops in the mother's stomach.", o(pre=.6, kw=[["l2", "two"], ["nstomach", "stomach"]])),
+ ("say", "n103", H, "One of these is wrong. Spot the mistake? Cross your arms!", o(pre=.5, post=.1, kw=[["wrong", "wrong"], ["cross", "cross"]])),
+ ("wait", .3), ("mark", "ring0s"), ("wait", 5.0), ("mark", "bells"), ("wait", .9),
+ ("say", "n104", H, "The stomach digests food. The fertilised egg develops in the womb.", o(pre=.2, kw=[["strike", "stomach"], ["fixw", "womb"]])),
+ ("say", "n105", M, "Oops. The womb, not the stomach.", o(pre=.5)),
+ ("say", "n106", B, "Fertilisation occurs when a sperm fuses with an egg.", o(pre=.5, post=.8)),
+ ("say", "n107", H, "Crossed your arms? You win a point!", o(pre=.5, post=.4, kw=[["coin1", "point"]])),
+ *card(5, "m105", "The fertilised egg develops in the womb."),
+ # ---- THE ANSWER: card 1 lights; the tray NOT FERTILISED; YOU +1, Momo +1; Pip; Basil
+ ("scene", "answer"), ("wait", .25),
+ ("say", "a101", H, "So, will any chicks hatch? Number one: no chicks!", o(pre=.2, kw=[["anumber", "number"], ["a1", "one"]])),
+ ("say", "a102", H, "The eggs were never fertilised. No fertilisation, no chick, however warm.", o(pre=.6, kw=[["anever", "never"], ["awarm", "warm"]])),
+ ("say", "a103", H, "Picked one? You win a point, and so does Momo!", o(pre=.6, kw=[["coin", "point"]])),
+ ("say", "a104", P, "Warm isn't enough. The egg must be fertilised first.", o(pre=.5, kw=[["afirst", "first"]])),
+ ("say", "a105", B, "And big isn't enough either. Fair.", o(pre=.5, post=.3, kw=[["afair", "fair"]])),
+ # ---- THE PAYOFF: back in the kitchen: Pip switches off the lamp (CLICK!) and puts the tray back in the fridge
+ ("scene", "payoff"), ("wait", .3), ("mark", "yoff"), ("wait", 1.3),
+ ("say", "y101", P, "So THAT's how! No rooster, no fertilisation, no chick. Back in the fridge!", o(pre=.5, post=.9, kw=[["yno", "rooster"], ["yfridge", "fridge"]])),
+ # ---- THE CLOSE (the P3 ritual)
+ ("scene", "home"), ("wait", .2),
+ ("say", "c901", H, "Tell someone at home!", o(pre=.2, post=.5)),
+ *kwrecap(KEYWORDS),
+ *NYK,
+]
+for _i, _it in enumerate(SEQ1):
+    if _it[0] == "say" and _it[2] in (P, B, M, G) and "gap" not in _it[4] and len(re.findall(r"[.!?:](?:\s|$)", _it[3].replace("...", "…"))) >= 2:
+        _it[4]["gap"] = .38
+SEQS = {1: SEQ1, 2: []}
+
+if __name__ == "__main__":
+    s = SEQ1; n = sum(len(it[3].split()) for it in s if it[0] == "say")
+    print(f"{n} words; lines", {w: sum(1 for it in s if it[0] == "say" and it[2] == w) for w in (H, P, B, M, G)})
+
+=== EXTRA RULES ADDED 23 DEC 2026 (follow these too; they override anything above that disagrees) ===
+Drawing rules (write NEW_SCENES.md so the artist cannot get these wrong):
+- NO STRETCHED ARMS, ever. Arms keep each character's normal length and shape, joined at the shoulder, bending only at the elbow and wrist. Never a long tube or noodle arm to reach, hold, point or clasp. If a character must reach something, move the character, bring the object close, or change the camera. This applies to Heart, Pip, Momo, Basil, robots and every human.
+- FACE THE WAY YOU WALK. A moving character faces the direction they travel: side-on or from behind for a walk across the screen. Face the camera only when walking toward it or standing still.
+- No extra limbs, no limbs through bodies or props, no floating hands.
+Channel lessons (from the teacher's YouTube strategy review):
+- The episode asks its OWN question and ENDS DIFFERENTLY from the previous episode (not the same "Heart explains, buddies cheer" close).
+- Include ONE real-feeling pupil misconception or PSLE-style trap answer (for example a wrong answer a P6 pupil would write) that the buddies work through Socratically. This is the human angle an AI or search answer cannot give.
+- Keep the topic tied to a child's own life in Singapore (home, school, HDB, hawker centre, weather, body).
+- At the end of SCRIPT_v2_socratic.md add a short section "COMMUNITY POSTS" with 3 standalone post ideas built from this episode's facts: one quiz (question + 3 options + answer), one 3-slide carousel, one single-slide hook. Never just "go watch the video".
+- At the end of SCRIPT_v2_socratic.md also add "THUMBNAIL": one object, one face, at most 3 words, readable on a phone; and "DESCRIPTION TOP": 2-3 lines of episode-specific facts and the twist.

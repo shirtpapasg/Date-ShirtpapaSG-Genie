@@ -1,0 +1,40 @@
+{
+  "key": "explained-p6-ep09-energy-conversion-socratic1223",
+  "parts": [
+    {
+      "key": "explained-p6-ep09-energy-conversion-socratic1223",
+      "file": "/home/user/render_store/p6ep09ex_fix/p6ep09_ex.mp4",
+      "thumb": "/home/user/render_store/p6ep09ex_fix/p6ep09_thumb.jpg",
+      "title": "Energy Conversion: Chains, Chemical, Electrical | What Happens to the Energy in a Torch? | P6 EP9",
+      "description": "A torch does not turn its battery straight into light. The battery stores chemical potential energy, which is converted to electrical energy in the wires, then to light energy and heat energy at the bulb.\nA hand-crank torch needs no battery at all: the turning handle's kinetic energy is converted to electrical energy, and the light fades as soon as the handle stops.\nThe twist: Basil writes \"battery to light\" in one step and is sure he is right. A common P6 trap answer starts the chain at electrical energy, as if a battery were \"full of electricity\".\n\nNew in this episode: energy conversion chains, step by step with arrows (battery torch, hand-crank torch, a radio plugged in at the wall, a desk fan), and what each arrow means: \"is converted to\".\nSource: Singapore Primary Science Syllabus 2023 (Standard), Primary 6, Energy Conversion.\n\nIn this video:\n0:00 Basil's one-step torch chain\n0:25 The big question: pick 1, 2 or 3\n1:10 ZOOM IN! Inside a battery torch\n3:39 SHRINK! Ride a hand-crank torch\n5:00 Four chains: two torches, a radio and a desk fan\n6:55 Spot the mistake: Pip's notes\n8:10 The answer: card 3\n9:03 Basil fixes the board, key words and Now you know!\n\nKey words: electrical energy, energy conversion, chemical potential energy, converted, light energy.\nThe words that earn marks: There are different forms of energy, such as kinetic energy, potential energy, light energy, electrical energy, sound energy and heat energy. In a battery torch, chemical potential energy is converted to electrical energy, which is converted to light energy and heat energy.\n\nFor parents: children pick an answer with their fingers before it is explained. Heart only asks and points; the buddies guess, look and work each step out in their own words before the textbook word is given. Also fits US NGSS 4-PS3-2 and 4-PS3-4.\nStay safe: never open a battery (the battery inside is a drawing only). The radio's plug is already in the wall socket; children should leave plugs and sockets to a grown-up. The slingshot test fires a soft pom-pom at a paper target with nobody in the way.\nTry it: with a grown-up, switch a torch on for a few minutes, then touch near the bulb end. Is it warmer? Write the torch's chain with arrows.\n\n👍 Grown-ups: if this helped, please like and subscribe for the next adventure! 🔔\nTheOneApp, Explained: Singapore primary science, made fun. Play along with Pip, Basil and Momo and see whose score is highest at the end!",
+      "tags": [
+        "energy conversion",
+        "energy conversion for kids",
+        "chemical potential energy",
+        "electrical energy",
+        "light energy",
+        "heat energy",
+        "hand-crank torch",
+        "forms of energy",
+        "P6 science energy",
+        "PSLE science",
+        "grade 4 science",
+        "science for kids",
+        "singapore science",
+        "theoneapp explained"
+      ],
+      "publishAt": "2027-01-04T00:00:00Z"
+    }
+  ],
+  "playlists": [
+    {
+      "id": "PLLx5_NpB1UMI",
+      "after": "GCjr7s_kF3c"
+    },
+    {
+      "id": "PLPfEuT7l4KjI",
+      "after": "GCjr7s_kF3c"
+    }
+  ],
+  "_note": "NEW episode (23 Dec 2026), P6 EP9 Explained, written the Socratic way (every concept worked out by the buddies; Heart only asks, points and names). Script: workspace/explained2/p6ep09ex/script.py and SCRIPT_v2_socratic.md. Voiced, rendered at 1920x1080, 60 fps; captions: /home/user/render_store/p6ep09ex_fix/p6ep09_ex.srt. No older P6 EP9 film exists. 'after' = P6 EP8 GCjr7s_kF3c in both playlists. Chapters from tl_p1.json scene starts (rounded up). Stills gate passed by the main session before the render."
+}

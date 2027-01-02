@@ -1,0 +1,45 @@
+{
+ "key": "explained-p6-ep06-kinetic-energy",
+ "parts": [
+  {
+   "key": "explained-p6-ep06-kinetic-energy",
+   "file": "/dev/shm/p6ep06ex/p6ep06_ex.mp4",
+   "thumb": "/home/user/Date-ShirtpapaSG-Genie/production/workspace/explained2/p6ep06ex/thumb_buddy.jpg",
+   "title": "Kinetic Energy: Speed, Mass | Same Speed, More Passengers: Which Has More Energy? | P6 EP6",
+   "description": "Basil races two toy trucks down a ramp, one full of marbles, one empty: at the same speed, mass does not matter, right? Zoom in with Heart, Pip, Momo and Basil on what energy is and on kinetic energy, the energy of a moving object. Then shrink down and ride an MRT train as it speeds up and slows down. Plus the same speed with a different mass, side by side, from trains to bowling balls.\n\n👍 Grown-ups: if this helped, please like and subscribe for the next adventure! 🔔\n\nIn this video:\n0:00 What is Basil doing?\n0:26 The big question: pick 1, 2 or 3\n1:08 ZOOM IN! What energy and kinetic energy are\n1:52 Ride the train: speed up, slow down\n2:37 The same speed, a different mass\n3:14 Spot the mistake: Momo's notes\n3:56 The answer: the packed train\n4:20 Basil's truck race, key words and Now you know!\n\nKey words: energy, kinetic energy, speed, mass, moving object.\nThe words that earn marks: Energy is required for things to work. Kinetic energy is a form of energy that a moving object has. The kinetic energy of an object increases when its speed increases. The kinetic energy of an object increases when its mass increases.\n\nFor parents: children pick an answer with their fingers before it is explained. Primary 6 Science (Singapore Primary Science Syllabus 2023, Standard), Energy: energy is required for things to work; kinetic energy is a form of energy that a moving object has, and it increases when the object's speed increases or its mass increases. A full yellow school bus has more kinetic energy than an empty one at the same speed. Also fits US NGSS 4-PS3-1.\nTry it: roll an empty toy car and the same car carrying a few coins down a book ramp. Which one pushes a paper cup further?\n\nTheOneApp, Explained: Singapore primary science, made fun. Play along with Pip, Basil and Momo: show fingers to lock in and see whose score is highest at the end!\n\n#PrimaryScience #Singapore #KineticEnergy #TheOneAppExplained",
+   "tags": [
+    "kinetic energy",
+    "what is kinetic energy",
+    "kinetic energy speed and mass",
+    "energy is required for things to work",
+    "moving object energy",
+    "same speed more mass",
+    "primary 6 science energy conversion",
+    "P6 science energy",
+    "PSLE science",
+    "grade 4 science",
+    "science for kids",
+    "singapore science",
+    "theoneapp explained"
+   ],
+   "publishAt": "2026-12-16T10:00:00Z"
+  }
+ ],
+ "playlists": [
+  {
+   "id": "PLLx5_NpB1UMI",
+   "after": "r0ivBhoD5qA"
+  },
+  {
+   "id": "PLPfEuT7l4KjI",
+   "after": "r0ivBhoD5qA"
+  }
+ ],
+ "app": {
+  "level": "P6",
+  "no": 6,
+  "moments": "app_moments.js",
+  "_note": "for TheOneApp only (videos.js P6: a NEW entry no. 6 on the Energy Conversion shelf; no old P6 film on this topic, so no 'was'); explained_upload.py does not read this block"
+ },
+ "_note": "P6 EP6 'Kinetic Energy: Speed, Mass | Same Speed, More Passengers: Which Has More Energy?', the new TheOneApp, Explained episode for P6 EP6 (10 Dec 2026; built from the vault script Plans/videos/P6-new/p6_ep06_explained_script.md: the cold open (Basil's two toy trucks on a ramp, one full of marbles, one empty: 'Same ramp, same speed, same push on the cups. Mass does not matter. Obviously.') and its payoff (the trucks race: the full one knocks its cup much further: 'So THAT's how! Same speed, more mass, more kinetic energy. The full truck wins!'); four Mark Sentence cards (Pip, Pip, Momo, Pip: each read by the buddy who learnt it; never Heart, never back to back); three MY NOTES statements on Momo's easel (the wrong one, line 2: only big things like trains have kinetic energy, not a little rolling marble, fixed to 'All moving objects have kinetic energy, even a marble.'); the music at 10% under both countdown rings; every buddy line in its talking painting; the Spark Zap shrink into an MRT train's cab (a proposed P6 transition: TRANSITIONS.md has no P6 entry yet); the like and subscribe end beat; the title ends '| P6 EP6'). A NEW upload: nothing on YouTube is changed: no 'replaces', no 'retire_old', no edit, no visibility change, no playlist move; there is no old P6 film on this topic (no 'was'). PLAYLISTS: the P6 playlist PLLx5_NpB1UMI and 'TheOneApp, Explained' PLPfEuT7l4KjI, each right after the previous Explained episode: both 'after' values and the part's 'publishAt' are PLACEHOLDERS (SET_BY_PARENT) for the parent to fill in before any upload (as they stand explained_upload.py --check reports them and a real run STOPS). Made for Kids and containsSyntheticMedia false are set by explained_upload.py. Chapters re-timed from the built timeline (tl_p1.json scene starts, rounded up; every chapter at least 10 s). The key words are the TheOneApp spelling comb P6 no. 6 (five); 'speed' and 'moving object' need Heart spell clips. NGSS 4-PS3-1 cited and tag 'grade 4 science', as the script. Thumbnail: the buddy style (THUMBNAIL_V2.md, ../thumb_p4ex.js entry p6ep06ex, chip P6). Rendered at 60 fps. Not rendered yet, not uploaded. UPDATE 10 Dec: publishAt 2026-12-16T10:00Z (6 pm SGT, two-a-day plan); playlists after P6 EP5 r0ivBhoD5qA."
+}

@@ -1,0 +1,44 @@
+{
+ "key": "explained-p4-ep03-60fps",
+ "parts": [
+  {
+   "key": "explained-p4-ep03-60fps",
+   "file": "/dev/shm/p4ep03ex/p4ep03_ex.mp4",
+   "thumb": "/home/user/Date-ShirtpapaSG-Genie/production/workspace/explained2/p4ep03ex/thumb_buddy.jpg",
+   "title": "Parts of a Leaf: Blade, Stalk, Veins, Edge | P4 EP3",
+   "description": "A leaf fell on the Science Help Desk. Which plant did it come from? GLITCH the robot says \"Green. Big. Mango tree.\" and tapes it on, but colour and size are weak clues. Zoom in with Heart, Pip, Momo and Basil and read the leaf like a scientist: the leaf blade, the leaf stalk, the main vein, the smaller veins and the edge. Then shrink down and ride a drop of water through the leaf's veins!\n\n👍 Grown-ups: if this helped, please like and subscribe for the next adventure! 🔔\n\nIn this video:\n0:00 Whose leaf is this?\n0:23 The big question: pick 1, 2 or 3\n0:50 ZOOM IN! Leaf blade, leaf stalk, main vein, edge\n1:33 Ride a drop of water through a leaf\n2:14 Parallel veins or net veins?\n2:28 Straight edge or jagged edge?\n2:48 Whose leaf? The answer\n3:22 The words that earn marks\n3:42 Key words and Now you know!\n\nKey words: leaf blade, leaf stalk, net veins, parallel veins.\nThe words that earn marks: The main parts of a leaf are the leaf blade, the leaf stalk, the main vein and the smaller veins. The leaf stalk attaches the leaf to the stem. The veins can be arranged in a parallel pattern or a net pattern.\n\nFor parents: children pick an answer with their fingers before it is explained, then compare leaves part by part, side by side. Primary 4 Science (Singapore Primary Science Syllabus 2023), Plant System: the parts of a leaf and how leaves differ. In the US, maple and oak leaves have net veins, while grass and corn have parallel veins. Also fits US NGSS 4-LS1-1 (Grade 4).\nTry it: collect three fallen leaves on your way home. Find the leaf blade, the leaf stalk and the main vein. Net veins or parallel veins? Straight edge or jagged edge?\n\nTheOneApp, Explained: Singapore primary science, made fun. Play along with Pip, Basil and Momo: show fingers to lock in and see whose score is highest at the end!\n\n#PrimaryScience #Singapore #Plants #TheOneAppExplained",
+   "tags": [
+    "P4 science leaves",
+    "grade 4 science",
+    "jagged edge straight edge",
+    "leaf blade",
+    "leaf stalk",
+    "leaf stalk vs stem",
+    "leaf veins for kids",
+    "main vein",
+    "net veins parallel veins",
+    "parts of a leaf",
+    "primary 4 science plant system",
+    "science for kids",
+    "singapore science",
+    "theoneapp explained"
+   ]
+  }
+ ],
+ "playlists": [
+  {
+   "id": "PLK9BW3T6kXx4",
+   "after": "4DpzX-8Jmxk"
+  },
+  {
+   "id": "PLPfEuT7l4KjI",
+   "after": "4DpzX-8Jmxk"
+  }
+ ],
+ "replaces": [
+  "4DpzX-8Jmxk"
+ ],
+ "retire_old": true,
+ "new_version_line": "▶ NEW VERSION: https://youtu.be/{P1}",
+ "_note": "P4 EP3 re-rendered at 60 fps (3 Dec 2026; the teacher: 'all should be render at 60fps'). The SAME episode; title, description (chapters), tags and category read back from the live 4DpzX-8Jmxk and reused exactly; the buddy thumbnail. Each playlist: right after the old one, which then leaves (so the new one takes its exact position); the old one gets the NEW VERSION first line, then Unlisted (set_unlisted.py). Made by rerender60.sh."
+}

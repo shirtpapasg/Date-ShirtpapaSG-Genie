@@ -1,0 +1,41 @@
+{
+ "key": "explained-p5-ep25-batteries-in-series",
+ "parts": [
+  {
+   "key": "explained-p5-ep25-batteries-in-series",
+   "file": "/dev/shm/p5ep25ex/p5ep25_ex.mp4",
+   "thumb": "/home/user/Date-ShirtpapaSG-Genie/production/workspace/explained2/p5ep25ex/thumb_buddy.jpg",
+   "title": "Batteries in Series: Terminals, Brightness | Why Does the Fan Need Two Batteries? | P5 EP25",
+   "description": "Momo swaps one of her torch batteries for a wire: a lighter torch is a brighter torch? Why does the fan need two batteries? Zoom in with Heart, Pip, Momo and Basil on batteries in series: the positive terminal, the negative terminal and the battery train. Then shrink down and ride through the batteries as the bulb glows brighter. Plus a torch and a TV remote side by side, and why you repeat a test and find the average.\n\n👍 Grown-ups: if this helped, please like and subscribe for the next adventure! 🔔\n\nIn this video:\n0:00 What is Momo doing?\n0:22 The big question: pick 1, 2 or 3\n1:02 ZOOM IN! Batteries in series\n1:56 Ride through the battery train\n2:25 A torch and a TV remote\n2:57 Spot the mistake: Pip's notes\n3:40 The answer: the bulb gets dimmer\n4:25 Momo's torch, two batteries, key words and Now you know!\n\nKey words: series, positive terminal, negative terminal, brightness, reliable, average.\nThe words that earn marks: The greater the number of batteries connected in an electric circuit, the brighter the bulb. Repeating and finding the average makes the result more reliable. When the number of batteries arranged in series in a circuit increases, the brightness of the bulb increases.\n\nFor parents: children pick an answer with their fingers before it is explained, then compare a torch and a TV remote side by side. Primary 5 Science (Singapore Primary Science Syllabus 2023), Systems: the greater the number of batteries connected in series in a circuit, the brighter the bulb; batteries in series are joined positive terminal to negative terminal; repeating the test and finding the average makes the result more reliable. The Activity Book calls this the 'battery train'. In the US, a TV remote's two AA batteries are in series too, joined by a small metal strip. Safety: batteries only, never the power socket, and never join a wire straight across a battery's ends. Also fits US NGSS 4-PS3-2.\nTry it: with an adult, open the battery cover of a remote or a torch at home and check that the batteries are joined positive to negative.\n\nTheOneApp, Explained: Singapore primary science, made fun. Play along with Pip, Basil and Momo: show fingers to lock in and see whose score is highest at the end!\n\n#PrimaryScience #Singapore #BatteriesInSeries #TheOneAppExplained",
+   "tags": [
+    "batteries in series",
+    "more batteries brighter bulb",
+    "positive terminal",
+    "negative terminal",
+    "battery train",
+    "brightness of a bulb",
+    "fair test",
+    "reliable results",
+    "repeat and average",
+    "primary 5 science series circuits",
+    "P5 science batteries in series",
+    "grade 5 science",
+    "science for kids",
+    "singapore science",
+    "theoneapp explained"
+   ],
+   "publishAt": "2026-12-24T00:00:00Z"
+  }
+ ],
+ "playlists": [
+  {
+   "id": "PLNNQRWTNOoB8",
+   "after": "UB1NuVuhOGs"
+  },
+  {
+   "id": "PLPfEuT7l4KjI",
+   "after": "UB1NuVuhOGs"
+  }
+ ],
+ "_note": "P5 EP25 'Batteries in Series: Why Does the Fan Need Two Batteries?', the new TheOneApp, Explained episode for P5 EP25 (built 10 Dec 2026 from the vault script Plans/videos/P5-new/p5_ep25_explained_script.md v4). A NEW video: it replaces no old video (P3 no. 23B stays as it is), so there is no retire_old. publishAt and each playlist's 'after' (the P5 EP24 Explained video id) are SET_BY_PARENT placeholders: the parent session sets them before the upload (rebuild_and_upload.sh stops while any SET_BY_PARENT is left). Chapters are the built scene starts (tl_p1.json). NOT rendered, NOT uploaded (checkpoint before the render). UPDATE 10 Dec: publishAt 2026-12-24T00:00Z (8 am SGT); playlists after P5 EP24 UB1NuVuhOGs (before EP26 Jpw_uX2DzsM)."
+}

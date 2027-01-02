@@ -1,0 +1,8 @@
+p5ep18_ex.mp4 279.333333 s
+    I:         -16.1 LUFS
+decode check:
+decode errors: 0
+    Peak:       -3.7 dBFS
+1920,1080,60/1,16760
+FINISHED
+loudness -16.1 LUFS, true peak -3.7 dBTP (ebur128 peak=true); probe 1920,1080,60/1,16760; decode errors 0

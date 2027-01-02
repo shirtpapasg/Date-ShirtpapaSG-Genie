@@ -1,0 +1,1 @@
+out/mix_p1.wav: 2 ch, 48000 Hz, 32 bit, 310.88 s; NaN 0; peak 0.66

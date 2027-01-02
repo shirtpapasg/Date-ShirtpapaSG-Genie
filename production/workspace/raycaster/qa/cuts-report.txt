@@ -1,0 +1,14 @@
+full core bundle: 7782 bytes gzipped
+
+cut                                           saves  result
+without every optional feature                 1359    6423   floor of this code base
+without graph + bench (all debug tools)         871    6911
+without the <style> block (unstyled!)           682    7100   shows what the CSS costs
+without bench                                   385    7397
+without graph                                   307    7475
+without touch                                   241    7541
+without the help paragraph in index.html        177    7605
+without music                                    88    7694
+without autoscale                                84    7698
+without separation                               60    7722
+identifier renaming OFF                        -612    8394   negative = what renaming buys

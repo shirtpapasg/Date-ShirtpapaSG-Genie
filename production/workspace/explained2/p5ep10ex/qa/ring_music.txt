@@ -1,0 +1,2 @@
+ring 1 (40.71-46.71 s): music bus -43.3 dB (would be -23.3 dB at full level: -20.0 dB = x0.10); music just before the ring -25.4 dB, after the bell -22.3 dB; ticks + bell (sfx bus) -22.0 dB
+ring 2 (201.22-206.22 s): music bus -43.5 dB (would be -23.5 dB at full level: -20.0 dB = x0.10); music just before the ring -31.0 dB, after the bell -28.7 dB; ticks + bell (sfx bus) -21.4 dB

@@ -1,0 +1,224 @@
+STAGED-SHOT CHECK: 68 shots, 67 cuts, 74 voiced lines, 3113 samples, END 297.84 s
+
+(i) cuts inside voiced lines
+  ok   shot  2 WIDE : gap o001 ends 5.47 | cut 5.85 | o002 starts 6.22
+  ok   shot  3 CU   : gap o002 ends 7.49 | cut 7.79 | o003 starts 8.08
+  ok   shot  4 CU   : gap o003 ends 11.11 | cut 11.41 | o004 starts 11.71
+  ok   shot  5 WIDE : gap o004 ends 12.60 | cut 13.78 | h005 starts 14.21
+  ok   shot  6 WIDE : gap h005 ends 20.10 | cut 20.99 | l101 starts 21.35
+  ok   shot  7 INS  : gap l101 ends 22.60 | cut 22.86 | l102 starts 23.13
+  ok   shot  8 INS  : gap l102 ends 27.18 | cut 27.51 | l103 starts 27.85
+  ok   shot  9 INS  : gap l103 ends 28.91 | cut 29.25 | l104 starts 29.58
+  ok   shot 10 MED  : gap l104 ends 36.14 | cut 37.28 | l105 starts 38.39
+  ok   shot 11 CARD : gap l105 ends 40.28 | cut 40.53 | p101 starts 48.28
+  ok   shot 12 WIDE : gap l105 ends 40.28 | cut 47.73 | p101 starts 48.28
+  ok   shot 13 CU   : gap p101 ends 53.76 | cut 54.05 | p102 starts 54.35
+  ok   shot 14 CU   : gap p102 ends 58.03 | cut 58.34 | p103 starts 58.63
+  ok   shot 15 INS  : gap p103 ends 63.32 | cut 63.62 | z101 starts 64.03
+  ok   shot 16 WIDE : gap z101 ends 69.99 | cut 71.64 | z102 starts 72.18
+  ok   shot 17 MOVE : gap z102 ends 74.97 | cut 75.01 | z103 starts 76.10
+  ok   shot 18 INS  : gap z102 ends 74.97 | cut 75.76 | z103 starts 76.10
+  ok   shot 19 INS  : gap z103 ends 81.62 | cut 82.71 | z104 starts 83.81
+  ok   shot 20 INS  : gap z104 ends 86.61 | cut 86.96 | z105 starts 87.29
+  ok   shot 21 CU   : gap z105 ends 91.64 | cut 91.96 | z106 starts 92.27
+  ok   shot 22 INS  : gap z106 ends 94.89 | cut 95.17 | z107 starts 95.45
+  ok   shot 23 WIDE : gap z107 ends 100.22 | cut 100.51 | r101 starts 100.92
+  ok   shot 24 MOVE : gap r101 ends 104.68 | cut 105.00 | r102 starts 107.14
+  ok   shot 25 MED  : gap r101 ends 104.68 | cut 106.59 | r102 starts 107.14
+  ok   shot 26 WIDE : gap r102 ends 109.84 | cut 110.16 | r103 starts 110.48
+  ok   shot 27 WIDE : gap r103 ends 114.76 | cut 115.09 | r104 starts 115.41
+  ok   shot 28 INS  : gap r104 ends 119.20 | cut 119.52 | r105 starts 119.84
+  ok   shot 29 TWO  : gap r105 ends 125.12 | cut 126.19 | r106 starts 127.27
+  ok   shot 30 MED  : gap r106 ends 129.63 | cut 129.91 | r107 starts 130.19
+  ok   shot 31 INS  : gap r107 ends 133.73 | cut 134.03 | s101 starts 136.94
+  ok   shot 32 WIDE : gap r107 ends 133.73 | cut 135.53 | s101 starts 136.94
+  ok   shot 33 INS  : gap r107 ends 133.73 | cut 136.53 | s101 starts 136.94
+  ok   shot 34 INS  : gap s101 ends 141.16 | cut 142.73 | s102 starts 143.34
+  ok   shot 35 CARD : gap s102 ends 146.86 | cut 147.21 | m1s starts 147.74
+  ok   shot 36 CARD : gap m1s ends 148.74 | cut 149.25 | m101 starts 149.76
+  ok   shot 37 INS  : gap m101 ends 154.44 | cut 155.75 | s103 starts 157.07
+  ok   shot 38 INS  : gap s103 ends 159.92 | cut 160.26 | s104 starts 160.61
+  ok   shot 39 CU   : gap s104 ends 164.94 | cut 165.24 | s105 starts 165.54
+  ok   shot 40 CARD : gap s105 ends 166.76 | cut 167.04 | m2s starts 167.56
+  ok   shot 41 CARD : gap m2s ends 168.60 | cut 169.11 | m102 starts 169.63
+  ok   shot 42 INS  : gap m102 ends 174.27 | cut 176.52 | n101 starts 176.93
+  ok   shot 43 INS  : gap n101 ends 180.65 | cut 181.00 | n102 starts 181.36
+  ok   shot 44 INS  : gap n102b ends 189.55 | cut 189.87 | n103 starts 190.19
+  ok   shot 45 CARD : gap n103 ends 194.34 | cut 194.54 | n104 starts 200.78
+  ok   shot 46 INS  : gap n103 ends 194.34 | cut 200.62 | n104 starts 200.78
+  ok   shot 47 CU   : gap n104 ends 204.88 | cut 205.21 | n105 starts 205.53
+  ok   shot 48 MED  : gap n105 ends 208.89 | cut 209.21 | n106 starts 209.53
+  ok   shot 49 WIDE : gap n106 ends 214.28 | cut 214.78 | n107 starts 215.26
+  ok   shot 50 INS  : gap n107 ends 217.63 | cut 217.92 | a101 starts 218.33
+  ok   shot 51 INS  : gap a101 ends 221.79 | cut 222.15 | a102 starts 222.51
+  ok   shot 52 INS  : gap a102 ends 227.73 | cut 228.06 | a103 starts 228.38
+  ok   shot 53 WIDE : gap a103 ends 230.44 | cut 230.78 | a104 starts 231.09
+  ok   shot 54 CU   : gap a104 ends 234.27 | cut 234.59 | a105 starts 234.91
+  ok   shot 55 CARD : gap a105 ends 239.21 | cut 239.48 | m3s starts 240.00
+  ok   shot 56 CARD : gap m3s ends 240.97 | cut 241.49 | m103 starts 242.00
+  ok   shot 57 INS  : gap m103 ends 244.59 | cut 246.84 | f101 starts 247.25
+  ok   shot 58 CU   : gap f101 ends 252.21 | cut 252.53 | f102 starts 252.86
+  ok   shot 59 INS  : gap f102 ends 254.90 | cut 255.21 | y101 starts 257.37
+  ok   shot 60 MED  : gap f102 ends 254.90 | cut 257.07 | y101 starts 257.37
+  ok   shot 61 WIDE : gap y101 ends 261.77 | cut 262.44 | c901 starts 262.81
+  ok   shot 62 CARD : gap c901 ends 263.83 | cut 264.21 | h860 starts 264.74
+  ok   shot 63 MED  : gap uk_battery ends 272.46 | cut 272.79 | hk_closed_circuit starts 273.11
+  ok   shot 64 WIDE : gap uk_circuit_diagram ends 278.36 | cut 278.69 | hk_open_switch starts 279.01
+  ok   shot 65 WIDE : gap h864 ends 282.49 | cut 283.02 | u1300 starts 283.73
+  ok   shot 66 CARD : gap h1304o ends 286.91 | cut 287.25 | h1304t starts 287.50
+  ok   shot 67 CARD : gap h1304t ends 287.95 | cut 288.38 | h1305 starts 288.51
+  ok   shot 68 WIDE : gap u1305 ends 289.43 | cut 290.54 | h1306 starts 291.03
+
+(ii) consecutive framings
+  ok    1 INS   momo+circuit-board     ->  2 WIDE  momo+pip+basil+help-desk
+  ok    2 WIDE  momo+pip+basil+help-desk ->  3 CU    pip+dim-bulb          
+  ok    3 CU    pip+dim-bulb           ->  4 CU    basil+circuit-board   
+  ok    4 CU    basil+circuit-board    ->  5 WIDE  pip+basil+momo+help-desk
+  ok    5 WIDE  pip+basil+momo+help-desk ->  6 WIDE  pip+momo+basil        
+  ok    6 WIDE  pip+momo+basil         ->  7 INS   pick-diagram          
+  ok    7 INS   pick-diagram           ->  8 INS   bulb-q                
+  ok    8 INS   bulb-q                 ->  9 INS   cards                 
+  ok    9 INS   cards                  -> 10 MED   pip+momo+basil        
+  ok   10 MED   pip+momo+basil         -> 11 CARD  lock                  
+  ok   11 CARD  lock                   -> 12 WIDE  pip+basil+momo        
+  ok   12 WIDE  pip+basil+momo         -> 13 CU    momo                  
+  ok   13 CU    momo                   -> 14 CU    basil                 
+  ok   14 CU    basil                  -> 15 INS   shaded-vs-symbols     
+  ok   15 INS   shaded-vs-symbols      -> 16 WIDE  pip+momo+basil+tray   
+  ok   16 WIDE  pip+momo+basil+tray    -> 17 MOVE  tray-parts            
+  ok   17 MOVE  tray-parts             -> 18 INS   battery-symbol        
+  ok   18 INS   battery-symbol         -> 19 INS   two-batteries         
+  ok   19 INS   two-batteries          -> 20 INS   bulb-wire             
+  ok   20 INS   bulb-wire              -> 21 CU    pip+symbols           
+  ok   21 CU    pip+symbols            -> 22 INS   switch-symbol         
+  ok   22 INS   switch-symbol          -> 23 WIDE  diagram-board+pip+momo+basil
+  ok   23 WIDE  diagram-board+pip+momo+basil -> 24 MOVE  shrink-in             
+  ok   24 MOVE  shrink-in              -> 25 MED   pip+momo+basil+dash   
+  ok   25 MED   pip+momo+basil+dash    -> 26 WIDE  diagram-bulb          
+  ok   26 WIDE  diagram-bulb           -> 27 WIDE  diagram-corners       
+  ok   27 WIDE  diagram-corners        -> 28 INS   diagram-lit           
+  ok   28 INS   diagram-lit            -> 29 TWO   basil+pip+corner      
+  ok   29 TWO   basil+pip+corner       -> 30 MED   pip+momo+basil+dash   
+  ok   30 MED   pip+momo+basil+dash    -> 31 INS   pop-back              
+  ok   31 INS   pop-back               -> 32 WIDE  pip+momo+basil+stage-back
+  ok   32 WIDE  pip+momo+basil+stage-back -> 33 INS   real-and-diagram      
+  ok   33 INS   real-and-diagram       -> 34 INS   match-parts           
+  ok   34 INS   match-parts            -> 35 CARD  mark-intro-1+pip      
+  ok   35 CARD  mark-intro-1+pip       -> 36 CARD  mark-1+pip            
+  ok   36 CARD  mark-1+pip             -> 37 INS   curly-wire            
+  ok   37 INS   curly-wire             -> 38 INS   build-board           
+  ok   38 INS   build-board            -> 39 CU    momo+map              
+  ok   39 CU    momo+map               -> 40 CARD  mark-intro-2+momo     
+  ok   40 CARD  mark-intro-2+momo      -> 41 CARD  mark-2+momo           
+  ok   41 CARD  mark-2+momo            -> 42 INS   easel+basil           
+  ok   42 INS   easel+basil            -> 43 INS   easel-lines+basil     
+  ok   43 INS   easel-lines+basil      -> 44 INS   prompt                
+  ok   44 INS   prompt                 -> 45 CARD  spot-ring             
+  ok   45 CARD  spot-ring              -> 46 INS   easel-fix+basil       
+  ok   46 INS   easel-fix+basil        -> 47 CU    basil                 
+  ok   47 CU    basil                  -> 48 MED   pip+momo+basil+easel  
+  ok   48 MED   pip+momo+basil+easel   -> 49 WIDE  score+pip+momo+basil  
+  ok   49 WIDE  score+pip+momo+basil   -> 50 INS   cards-answer          
+  ok   50 INS   cards-answer           -> 51 INS   open-diagram          
+  ok   51 INS   open-diagram           -> 52 INS   close-diagram         
+  ok   52 INS   close-diagram          -> 53 WIDE  score+basil           
+  ok   53 WIDE  score+basil            -> 54 CU    pip+open-switch       
+  ok   54 CU    pip+open-switch        -> 55 CARD  mark-intro-3+pip      
+  ok   55 CARD  mark-intro-3+pip       -> 56 CARD  mark-3+pip            
+  ok   56 CARD  mark-3+pip             -> 57 INS   safe-hands            
+  ok   57 INS   safe-hands             -> 58 CU    momo+tap              
+  ok   58 CU    momo+tap               -> 59 INS   circuit-board+payoff  
+  ok   59 INS   circuit-board+payoff   -> 60 MED   momo+circuit-board    
+  ok   60 MED   momo+circuit-board     -> 61 WIDE  basil+momo+pip+stage  
+  ok   61 WIDE  basil+momo+pip+stage   -> 62 CARD  kw-1                  
+  ok   62 CARD  kw-1                   -> 63 MED   kw-2+pip+basil        
+  ok   63 MED   kw-2+pip+basil         -> 64 WIDE  kw-3+momo+pip+basil   
+  ok   64 WIDE  kw-3+momo+pip+basil    -> 65 WIDE  momo+pip+basil        
+  ok   65 WIDE  momo+pip+basil         -> 66 CARD  two                   
+  ok   66 CARD  two                    -> 67 CARD  nyk                   
+  ok   67 CARD  nyk                    -> 68 WIDE  like-subscribe+pip+momo+basil
+
+(iii) faces / hats / bubbles / sound-words inside the frame (every sample outside a MOVE)
+  ok: no face, hat, bubble or sound-word cut by the frame edge
+  close-up shot 3: headroom 22.4-35.6 % of the height (target about 8-12 %)
+  close-up shot 4: headroom 28.1-44.1 % of the height (target about 8-12 %)
+  close-up shot 13: headroom 15.7-31.2 % of the height (target about 8-12 %)
+  close-up shot 14: headroom 18.2-37.0 % of the height (target about 8-12 %)
+  close-up shot 21: headroom 11.9-32.5 % of the height (target about 8-12 %)
+  close-up shot 39: headroom 13.1-27.1 % of the height (target about 8-12 %)
+  close-up shot 47: headroom 20.1-32.6 % of the height (target about 8-12 %)
+  close-up shot 54: headroom 16.0-27.9 % of the height (target about 8-12 %)
+  close-up shot 58: headroom 11.8-35.1 % of the height (target about 8-12 %)
+
+(iv) the speaking character is in the shot
+  ok   o001   momo    100.0 % of 44 samples
+  ok   o002   basil   100.0 % of 12 samples
+  ok   o003   pip     100.0 % of 31 samples
+  ok   o004   basil   100.0 % of 9 samples
+  ok   p101   pip     100.0 % of 55 samples
+  ok   p102   momo    100.0 % of 37 samples
+  ok   p103   basil   100.0 % of 47 samples
+  ok   z106   pip     100.0 % of 26 samples
+  ok   r102   momo    100.0 % of 27 samples
+  ok   r106   basil   100.0 % of 24 samples
+  ok   r107   pip     100.0 % of 36 samples
+  ok   m1s    pip     100.0 % of 10 samples
+  ok   m101   pip     100.0 % of 47 samples
+  ok   s105   momo    100.0 % of 12 samples
+  ok   m2s    momo    100.0 % of 11 samples
+  ok   m102   momo    100.0 % of 46 samples
+  ok   n101   basil   100.0 % of 37 samples
+  ok   n102   basil   100.0 % of 38 samples
+  ok   n102b  basil   100.0 % of 37 samples
+  ok   n105   basil   100.0 % of 33 samples
+  ok   n106   pip     100.0 % of 47 samples
+  ok   a105   pip     100.0 % of 43 samples
+  ok   m3s    pip     100.0 % of 9 samples
+  ok   m103   pip     100.0 % of 26 samples
+  ok   f102   momo    100.0 % of 20 samples
+  ok   y101   momo    100.0 % of 44 samples
+
+(v) shot lengths (<= 10 s)
+  longest shot 8.87 s (shot 43, INSERT: the easel close: line 2 lit (a circuit diagram must look like a picture of the real parts; the shaded drawing), then line 3 lit (the long line of a battery symbol is its positive terminal); Basil small at the side, reading); mean 4.38 s
+
+(vi) camera moves (<= 2 in the episode)
+  MOVE shot 17 75.01-75.76: MOVE 1/2: ZOOM IN! onto the tray's parts and their symbols
+  MOVE shot 24 105.00-106.59: MOVE 2/2: SHRINK! in (Spark Zap): the trio onto the diagram's battery symbol
+  2 move(s)
+
+(+) GLITCH >= 60 px from every buddy (painted body boxes)
+  ok: GLITCH is never within 60 px of a buddy
+
+(+) no frozen pose (same pixels > 1.0 s) and no still raised arm (> 1.5 s)
+  ok: every character on screen keeps moving (no frozen pose over 1.0 s, no still raised arm over 1.5 s)
+
+(+) GLITCH's screen eyes never covered by his screen readout
+  ok: his eyes are clear in all 0 samples where he is on screen
+
+(+) art: Basil painted only (basil_*); no code hat; Pip's goggles whole
+  ok: all 1607 Basil sprite draws come from basil_*
+  ok: no code-drawn hat anywhere
+  ok: Pip's goggles whole in all 0 samples where he is on screen
+
+(+) a buddy never speaks without a moving mouth (the talking painting on screen through every own line)
+  ok: every buddy line shows the talking painting (956 speaking samples on screen checked)
+
+(+) every scene opens on its WIDE (or a full-frame INS / CARD)
+  ok   hook: opens on shot 1 INS
+  ok   welcome: opens on shot 5 WIDE
+  ok   pick: opens on shot 6 WIDE
+  ok   lock: opens on shot 11 CARD
+  ok   picks: opens on shot 12 WIDE
+  ok   zoom: opens on shot 15 INS
+  ok   ride: opens on shot 23 WIDE
+  ok   side: opens on shot 33 INS
+  ok   spot: opens on shot 42 INS
+  ok   answer: opens on shot 50 INS
+  ok   safe: opens on shot 57 INS
+  ok   payoff: opens on shot 59 INS
+  ok   home: opens on shot 61 WIDE
+  ok   kwrecap: opens on shot 62 CARD
+  ok   nyk: opens on shot 65 WIDE
+
+SUMMARY: ALL RULES PASS
+  cuts inside lines: 0 · cropped faces/hats/bubbles/sound-words: 0 runs · longest shot 8.87 s · moves 2
