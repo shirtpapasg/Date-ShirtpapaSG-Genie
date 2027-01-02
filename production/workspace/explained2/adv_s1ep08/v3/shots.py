@@ -62,7 +62,7 @@ SHOT = {
  "r01": T(D, [M("wave2", 960, h=360)], term="TRAPPED AIR"),
  "r02": T(D, [M("wave2", 960, h=360)], term="TRAPPED AIR"),
  "r03": T(D, [M("gasp", 960, h=360)]),
- "r04": T(D, [M("thumbsup", 700), P("smile", 1000), B("smile", 1300)]),
+ "r04": T(D, [M("thumbsup", 700), P("worried", 1000), B("explain", 1300)]),
  # ACT 2
  "p01": C("K2", lead=0.8),
  "p02": T(CAB, [B("worried", 700, fl=False), OK("front", 1300)]),
@@ -79,8 +79,8 @@ SHOT = {
  "s05": T(D, [P("thumbsup", 960, h=360)], term="WATERPROOF"),
  "s06": T(D, [P("reach", 700), AR("palm", 1300, fl=True)]),
  "s07": T(D, [P("reach", 700), AR("palm", 1300, fl=True)]),
- "s08": T(D, [P("smile", 700), AR("side", 1300, fl=True)]),
- "s09": T(D, [P("smile", 700), AR("side", 1300, fl=True)]),
+ "s08": T(D, [P("reach", 700), AR("side", 1300, fl=True)]),
+ "s09": T(D, [P("reach", 700), AR("side", 1300, fl=True)]),
  # ACT 3
  "x02": deck("worried", "worried", "worried", gl=True),
  "x03": deck("reach", "worried", "worried", term="STRONG + FLEXIBLE"),

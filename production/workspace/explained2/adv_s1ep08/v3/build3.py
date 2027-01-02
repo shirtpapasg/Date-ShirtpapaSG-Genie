@@ -51,6 +51,13 @@ def plan():
         t = start + dur + (1.0 if id in ("k07", "o06", "z09", "c04", "e06") else .25)
         if id == "a08": t += .6
     t += 3.5; shots[-1][1] = t
+    # staged close-ups: alternate wide / close on runs of talk lines on the same set (a clear cut between lines)
+    prev = None; k = 0
+    for L in T:
+        sp = SHOT[L["id"]]
+        cur = (sp[1], tuple(c[0] for c in sp[2])) if sp[0] == "talk" and sp[3].get("cam") != "w" else None
+        k = k + 1 if cur and cur == prev else 0
+        L["close"] = bool(cur) and k % 2 == 1; prev = cur
     plan = dict(lines=T, shots=[dict(a=s[0], b=s[1], spec=s[2], ids=s[3]) for s in shots], intro_at=intro_at, end=t)
     json.dump(plan, open(OUT + "plan.json", "w"), indent=0)
     print("story length %.1f s + intro 18 s; %d lines, %d shots" % (t, len(T), len(shots)))
@@ -239,29 +246,37 @@ def glitch_face(im, t, talk, red=False):
     return im
 
 def draw_talk(spec, t, L, sh):
+    """Still camera. Wide = whole set. Close = a fixed closer framing with the sprites DRAWN at close-up scale (staged, not a crop)."""
     _, bgn, chars, o = spec
-    bg = bgimg(bgn); z = (t - sh["a"]) / max(1, sh["b"] - sh["a"])
-    ox = int((bg.width - W) * (.5 + .3 * (z - .5))); oy = int((bg.height - H) * .5)
-    img = bg.crop((ox, oy, ox + W, oy + H)).convert("RGBA")
+    bg = bgimg(bgn)
     spk = None
+    for (name, x, foot, h, fl) in chars:
+        if L and speaker_of(name, L["who"]): spk = (x, foot, h)
+    close = bool(L and L.get("close") and spk and len(chars) >= 2 and L["id"] in sh["ids"])
+    z = 1.42 if close else 1.0
+    if close:
+        cx, cy = spk[0], spk[1] - spk[2] * .62 + 90
+        cw, chh = W / z, H / z; x0 = min(max(0, cx - cw / 2), W - cw); y0 = min(max(0, cy - chh / 2), H - chh)
+    else: x0 = y0 = 0
+    # background: fixed framing (the painted set is 6% larger than the frame; take its centre)
+    bx, by = (bg.width - W) // 2, (bg.height - H) // 2
+    key = (bgn, int(x0), int(y0), z)
+    if key not in BGC:
+        base = bg.crop((bx, by, bx + W, by + H))
+        if close: base = base.crop((int(x0), int(y0), int(x0 + W / z), int(y0 + H / z))).resize((W, H), Image.LANCZOS)
+        BGC[key] = base.convert("RGBA")
+    img = BGC[key].copy()
     for (name, x, foot, h, fl) in chars:
         talk = speaker_of(name, L["who"]) if L else False
         m = mouth_at(L, t) if talk else 0
-        bob = int(3 * math.sin(2 * math.pi * (t * .45 + x / 700)))
+        hh = int(h * z); xx = (x - x0) * z; ff = (foot - y0) * z
+        bob = int(3 * z * math.sin(2 * math.pi * (t * .45 + x / 700)))
         if name.startswith("glitch_"):
-            im = glitch_face(sprite(name, h, fl), t, m if talk else 0, o.get("red"))
-            bob = int(10 * math.sin(2 * math.pi * t * .5))
-        else: im = sprite(name, h, fl, m)
-        img.alpha_composite(im, (int(x - im.width / 2), int(foot - im.height + bob)))
-        if talk: spk = (x, foot - h * .62, h)
-    # camera: wide, or closer on the speaker on alternate lines
-    idx = sh["ids"].index(L["id"]) if L and L["id"] in sh["ids"] else 0
-    close = o.get("cam") != "w" and spk and len(chars) >= 2 and idx % 2 == 1
-    zoom = 1.0 + .03 * z
-    if close: zoom = 1.42
-    cx, cy = (spk[0], spk[1] + 90) if close else (W / 2, H / 2)
-    cw, chh = W / zoom, H / zoom; x0 = min(max(0, cx - cw / 2), W - cw); y0 = min(max(0, cy - chh / 2), H - chh)
-    if zoom != 1.0: img = img.crop((int(x0), int(y0), int(x0 + cw), int(y0 + chh))).resize((W, H), Image.BILINEAR)
+            im = glitch_face(sprite(name, hh, fl), t, m if talk else 0, o.get("red"))
+            bob = int(10 * z * math.sin(2 * math.pi * t * .5))
+        else: im = sprite(name, hh, fl, m)
+        if xx + im.width / 2 < 0 or xx - im.width / 2 > W: continue
+        img.alpha_composite(im, (int(xx - im.width / 2), int(ff - im.height + bob)))
     return img
 
 RECAP = ["Shiny isn't strong.", "Heavy isn't sinking.", "Thick isn't waterproof.", "Clear isn't clean."]
@@ -335,15 +350,11 @@ class ClipReader:
         self.last = None; self.t = offset
     def frame(self, rel):
         if self.still is not None:
-            z = 1 + .06 * min(1, rel / 12); cw, ch = W / z, H / z
-            return self.still.crop((int((W - cw) / 2), int((H - ch) / 2), int((W + cw) / 2), int((H + ch) / 2))).resize((W, H), Image.BILINEAR)
+            return self.still
         if rel <= self.dur:
             b = self.p.stdout.read(W * H * 3)
             if len(b) == W * H * 3: self.last = Image.frombytes("RGB", (W, H), b)
         im = self.last
-        if rel > self.dur and im is not None:   # held last frame, slow push in
-            z = 1 + .05 * min(1, (rel - self.dur) / 8); cw, ch = W / z, H / z
-            im = im.crop((int((W - cw) / 2), int((H - ch) / 2), int((W + cw) / 2), int((H + ch) / 2))).resize((W, H), Image.BILINEAR)
         return im
 
 def render(part, parts):
@@ -355,7 +366,7 @@ def render(part, parts):
         for L in lines:
             if L["a"] - .45 <= t <= L["b"] + .3: best = L
         return best
-    out = OUT + f"part{part}.mp4"
+    os.makedirs("/dev/shm/ep8v3", exist_ok=True); out = f"/dev/shm/ep8v3/part{part}.mp4"
     enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                             "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
     reader = None; rkey = None
