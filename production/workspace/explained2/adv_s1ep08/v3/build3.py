@@ -64,6 +64,7 @@ def plan():
         who = who_of[s[3][0]]; o = spec[3]; chars = spec[2]
         if o.get("gl") and who == "glitch":
             galt += 1; d["spec"] = ("talk", "B8_glitch_room", [("glitch_v3idle", 960, 1000, 520, False)], {"link": True}); d["stage"] = dict(k="AB"[galt % 2], who="glitch"); continue
+        if o.get("ins"): d["stage"] = dict(k="F", frame=o.get("frame", (0, 0, 1.0)), ins=o["ins"]); continue      # an object shot: it does not change the set we are on
         new = spec[1] != scene; scene = spec[1]
         spk = any(speaker_of(c[0], who) for c in chars)
         if o.get("frame"): d["stage"] = dict(k="F", frame=o["frame"])
@@ -258,7 +259,7 @@ HEADS = {"arun_kneel_work": (.12, 0, .78, .50), "bea_kneel_cup": (.44, 0, 1, .60
          "lola_nena_sit": (0, 0, .66, .46), "kuya_jun_hands_head": (0, 0, 1, .40), "arun_palm": (0, 0, .66, .32), "kuya_jun_front": (.1, 0, .9, .34), "bea_front": (0, 0, 1, .42),
          "paolo_front": (0, 0, .8, .40), "leo_front": (0, 0, 1, .40), "lakshmi_front": (0, 0, 1, .34), "okafor_front": (0, 0, 1, .34), "kuya_jun_side": (0, 0, 1, .33), "arun_side": (0, 0, 1, .36)}
 def head_box(c):
-    name, x, foot, h, fl = c; base = name[:-2] if name.endswith("_w") else name; w = sprite(name, h, fl).width
+    name, x, foot, h, fl = c; base = name.split("+")[0]; base = base[:-2] if base.endswith("_w") else base; w = sprite(name.split("+")[0], h, fl).width   # a held thing (+prop) does not move the head
     f = HEADS.get(base) or ((0, 0, 1, .62) if name.startswith("glitch_") else (0, 0, 1, .32) if name.startswith("stranger_") else (.02, 0, .98, .56) if base.split("_")[0] in ("pip", "momo", "basil") else (0, 0, 1, .34))
     if fl: f = (1 - f[2], f[1], 1 - f[0], f[3])
     return (x - w / 2 + f[0] * w, foot - h + f[1] * h, x - w / 2 + f[2] * w, foot - h + f[3] * h)
@@ -412,6 +413,31 @@ def bottles_fx(img, z, x0, y0, state, t, hit):
         if key: BOTC[key] = lay
     px, py = int(round((gx0 - x0) * z)), int(round((gy0 - y0) * z)); tmp = Image.new("RGBA", (W, H), (0, 0, 0, 0)); tmp.paste(lay, (px, py)); img.alpha_composite(tmp)
 
+DRC = {}
+def dress_fx(img, z, x0, y0, items):
+    """things that stand in the set (wide-frame coordinates, drawn at this shot's scale): the first-aid kit on the deck (closed / open), the
+    open case on the cabin shelf the satellite phone and the torch came out of. They are there from the first shot of the set."""
+    items = [tuple(i) for i in items]; key = (z, x0, y0, tuple(items))
+    if key not in DRC:
+        SS = 2; lay = Image.new("RGBA", (W * SS, H * SS), (0, 0, 0, 0)); d = ImageDraw.Draw(lay, "RGBA"); INK = (30, 42, 52, 255); lw = max(3, int(2.6 * z * SS))
+        T = lambda pts: [((p[0] - x0) * z * SS, (p[1] - y0) * z * SS) for p in pts]
+        def box(pts, fill): d.polygon(T(pts), fill=fill); d.line(T(pts + [pts[0], pts[1]]), fill=INK, width=lw, joint="curve")
+        for kind, x, y in items:
+            if kind in ("kit", "kit_open"):
+                w, h = 112, 64; d.ellipse(T([(x - w * .6, y - 8)]) + T([(x + w * .6, y + 10)]), fill=(20, 24, 30, 80))
+                if kind == "kit_open":
+                    box([(x - w / 2 + 6, y - h), (x - w / 2 + 22, y - h - 58), (x + w / 2 + 22, y - h - 58), (x + w / 2 + 6, y - h)], (236, 240, 236, 255))      # the lid, up
+                    for k in range(3): xx = x - 28 + k * 30; d.line(T([(xx, y - h - 40), (xx + 18, y - h - 40)]), fill=(236, 200, 160, 255), width=int(7 * z * SS))   # plasters in the lid
+                box([(x - w / 2, y), (x - w / 2, y - h), (x + w / 2, y - h), (x + w / 2, y)], (52, 150, 96, 255))
+                if kind == "kit_open": box([(x - w / 2 + 8, y - h + 4), (x + w / 2 - 8, y - h + 4), (x + w / 2 - 8, y - h + 16), (x - w / 2 + 8, y - h + 16)], (24, 60, 44, 255))
+                d.rectangle(T([(x - 7, y - h * .78)]) + T([(x + 7, y - h * .22)]), fill=(255, 255, 255, 255)); d.rectangle(T([(x - 20, y - h * .5 - 7)]) + T([(x + 20, y - h * .5 + 7)]), fill=(255, 255, 255, 255))   # the white cross
+                if kind == "kit": d.line(T([(x - 18, y - h), (x - 18, y - h - 12), (x + 18, y - h - 12), (x + 18, y - h)]), fill=INK, width=lw)
+            if kind == "case_open":                                                       # the orange case on the cabin shelf, lid up, empty
+                box([(x - 70, y - 92), (x - 62, y - 168), (x + 62, y - 168), (x + 70, y - 92)], (214, 110, 44, 255)); box([(x - 56, y - 100), (x - 50, y - 158), (x + 50, y - 158), (x + 56, y - 100)], (60, 40, 32, 255))
+                box([(x - 72, y - 92), (x + 72, y - 92), (x + 72, y - 76), (x - 72, y - 76)], (40, 28, 24, 255))
+        DRC[key] = lay.resize((W, H), Image.LANCZOS)
+        if len(DRC) > 60: DRC.pop(next(iter(DRC)))
+    img.alpha_composite(DRC[key])
 def comp(img, im, x, y):
     """lay a sprite on the frame at (x, y), cut at the frame edge"""
     x, y = int(x), int(y); sx, sy = max(0, -x), max(0, -y); ex, ey = min(im.width, W - x), min(im.height, H - y)
@@ -445,6 +471,10 @@ def draw_talk(spec, t, L, sh, layers=None):
     img = Image.fromarray(a).convert("RGBA")
     if layers == "bg": return img
     if o.get("bottles"): bottles_fx(img, z, x0, y0, o["bottles"], t, sh["a"] + o.get("hit", .45))
+    if o.get("dress"): dress_fx(img, z, x0, y0, o["dress"])
+    if o.get("ins"):                                                            # an object / effect shot (inserts.py), drawn over the set
+        if o.get("dim"): img.alpha_composite(Image.new("RGBA", (W, H), (8, 14, 24, o["dim"])))
+        import inserts; inserts.draw(o["ins"], img, t - sh["a"], sh["b"] - sh["a"], t, sys.modules[__name__], o, PL[0], sh)
     for c, im, (px, py) in sprs: comp(img, im, px, py)
     if bgn in RAINY: rain_fx(img, RAINY[bgn], t)
     return img
@@ -529,9 +559,10 @@ class ClipReader:
         im = self.last
         return im
 
+PL = [None]
 class Frames:
     """draws the frame at any time t (used by the render, the stills and the checks)"""
-    def __init__(self, pl, fps=None): self.pl = pl; self.reader = None; self.rkey = None; self.fps = fps or FPS
+    def __init__(self, pl, fps=None): PL[0] = pl; self.pl = pl; self.reader = None; self.rkey = None; self.fps = fps or FPS
     def shot_at(self, t):
         shots = self.pl["shots"]; si = max(i for i, s in enumerate(shots) if s["a"] <= t + 1e-6); return si, shots[si]
     def line_at(self, t):

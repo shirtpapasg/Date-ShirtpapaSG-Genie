@@ -11,3 +11,7 @@ EP8 v3 "Shipwreck!" builder (free, code only, no credits)
 - Gate before any render (House Rules 8): python3 gate3.py sheets <dir> | census <dir> | cover | facing | camera, then the kit's own
   qa/hold_check.py and qa/camera_motion_check.py on a 4 fps proxy, and qa/shot_rules.py <dir>/ep <dir>/census.json --video proxy.mp4.
 - Full render: ./finish.sh (holds /tmp/explained_render.lock). Not yet run at 60 fps; expect about twice the old 25 min.
+- Round 3 (2 Jan 2027, House Rules 7 "show the science, then the faces"): inserts.py draws the object / effect shots (shot helper I(ins, bg, frame) in shots.py;
+  the speaker is heard over the object, the next shot is always faces). qa/shot_rules.py rule (iv) therefore reports exactly the 16 insert lines: expected.
+  Held things are sprite copies "<pose>+<thing>" made by ../make_props8.py; things standing in the set (first-aid kit, open phone case) are the
+  dress= option (dress_fx in build3.py). strip.py out.jpg n id... shows n frames of a shot to look at an effect moving.

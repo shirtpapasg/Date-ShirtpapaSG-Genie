@@ -36,6 +36,7 @@ def label(sh, i):
     sp = sh["spec"]; st = sh.get("stage") or {}
     if sp[0] == "clip": return "clip " + sp[1]
     if sp[0] == "card": return "card " + sp[1]
+    if st.get("ins"): import inserts; return "INSERT " + inserts.NAMES[st["ins"]]
     k = st.get("k", "w"); nm = {"w": "WIDE", "A": "CLOSE-UP", "B": "MED CLOSE", "F": "ACTION"}[k]
     return SCENE[sp[1]] + " · " + nm + (" " + B.NAMES.get(st.get("who"), "") if st.get("who") else "")
 
@@ -43,7 +44,9 @@ def sheets(out):
     os.makedirs(out, exist_ok=True); fr = B.Frames(pl); items = []
     for i, sh in enumerate(pl["shots"]):
         if sh["spec"][0] == "card" and sh["spec"][1] == "storm": ts = [((a + min(b, a + 6)) / 2, lab) for a, b, lab in pages(sh)]
-        elif "a08" in sh["ids"]: ts = [(sh["a"] + .30, "the end bottle tips"), (sh["a"] + .62, "it smashes"), (still_time(sh), "the pieces lie still")]
+        elif "a08" in sh["ids"]: h = LINES["a08"]["a"] - .35; ts = [(sh["a"] + .8, "1 the rope comes in"), (sh["a"] + 1.6, "2 it winds round the bottles"), (sh["a"] + 2.4, "3 pulled tight"), (h - .12, "4 the end bottle tips"), (h + .12, "5 it smashes"), (sh["b"] - .5, "6 the pieces lie still")]
+        elif (sh.get("stage") or {}).get("ins") == "knot": ts = [(sh["a"] + (sh["b"] - sh["a"]) * f, "%d of 5" % (n_ + 1)) for n_, f in enumerate((.12, .3, .5, .68, .9))]
+        elif (sh.get("stage") or {}).get("ins"): ts = [(sh["a"] + (sh["b"] - sh["a"]) * .3, "early"), (sh["a"] + (sh["b"] - sh["a"]) * .8, "late")]
         else: ts = [(still_time(sh), "")]
         for t, extra in ts:
             if sh["spec"][0] == "clip": fr.rkey = None
@@ -71,7 +74,7 @@ def screen_head(c, z, x0, y0):
 
 def census(out):
     os.makedirs(os.path.join(out, "ep"), exist_ok=True); shots = []; idx = {}
-    CLIPWHO = {"K0": ["pip", "momo", "basil"], "K1": ["jun", "pip", "momo", "basil"], "K8": ["pip", "momo", "basil"], "K9": [], "K10": ["leo", "lola"], "K14": ["pip", "momo", "basil"]}   # who is in each Kling clip (seen on its frames)
+    CLIPWHO = {"K0": ["pip", "momo", "basil"], "K1": ["jun", "pip", "momo", "basil"], "K8": ["pip", "momo", "basil"], "K9": [], "K14": ["pip", "momo", "basil"]}   # who is in each Kling clip (seen on its frames)
     for i, sh in enumerate(pl["shots"]):
         sp = sh["spec"]; st = sh.get("stage") or {}
         if sp[0] == "card" and sp[1] == "storm":
@@ -81,7 +84,8 @@ def census(out):
         elif sp[0] == "card": d = dict(kind="CARD", subj=["card " + sp[1]], scene="card " + sp[1], label="card " + sp[1])
         else:
             z, x0, y0, vis = B.framing(sp, st); k = st.get("k", "w")
-            d = dict(kind={"w": "WIDE", "A": "CU", "B": "MED", "F": "MED" if z > 1.5 else "WIDE"}[k], subj=sorted({who_key(c[0]) for c in vis}) if k in ("w", "F") else [st["who"]], scene=sp[1], label=label(sh, i))
+            if st.get("ins"): d = dict(kind="INS", subj=["insert " + st["ins"]], scene=sp[1], label=label(sh, i))
+            else: d = dict(kind={"w": "WIDE", "A": "CU", "B": "MED", "F": "MED" if z > 1.5 else "WIDE"}[k], subj=sorted({who_key(c[0]) for c in vis}) if k in ("w", "F") else [st["who"]], scene=sp[1], label=label(sh, i))
         d.update(t0=sh["a"], t1=sh["b"], src=i); shots.append(d)
     for n, s in enumerate(shots): s["i"] = n + 1; idx.setdefault(s["src"], n + 1)
     S = []
