@@ -118,7 +118,7 @@ SEQ1 = [
  say("x09", H, "One object, many materials. Each part chosen for what it can do."),
  ("scene", "z00"),
  say("z00", H, "By night, the typhoon has passed. The wind drops. The sea is still rough."),
- say("z01", H, "Twelve people. All safe. Arun's cut was cleaned and covered. Rain in the sheet. A light on the beach."),
+ say("z01", H, "Eight people. All safe. Arun's cut was cleaned and covered. Rain in the sheet. A light on the beach."),
  say("z02", H, "But the call only got halfway. And nobody knows where they are."),
  say("z03", G, "GLITCH LINK: signal... weak... lost."),
  say("z04", G, "Cost of my errors: a cut hand, the drinking water. Nearly Bea."),

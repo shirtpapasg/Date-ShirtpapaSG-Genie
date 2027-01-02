@@ -92,7 +92,7 @@ def census(out):
     for t, i, sh, L, z, x0, y0, sprs in samples():
         chars = {}
         for c, im, (px, py) in sprs:
-            chars[who_key(c[0])] = dict(head=screen_head(c, z, x0, y0), body=[px, py, px + im.width, py + im.height], sig="%s|%d|%d|%d|%s|%s" % (c[0], px, py, im.height, B.mouth_at(L, t) if L else 0, "" if c[0].split("_")[0] in ("pip", "momo", "basil", "glitch") else __import__("eyes8").state(c[0], c[1], t, bool(sh["spec"][3].get("look")) if sh["spec"][0] == "talk" else False)), pose=c[0], rot=0, tx=px, ty=py)
+            chars[who_key(c[0])] = dict(head=screen_head(c, z, x0, y0), body=[px, py, px + im.width, py + im.height], sig="%s|%d|%d|%d|%s|%s" % (c[0], px, py, im.height, B.mouth_at(L, t) if L else 0, "" if c[0].split("_")[0] in ("pip", "momo", "basil", "glitch") else "sway%.4f" % B.stranger_sway(c[1], t) if c[0].startswith("stranger_") else __import__("eyes8").state(c[0], c[1], t, bool(sh["spec"][3].get("look")) if sh["spec"][0] == "talk" else False)), pose=c[0], rot=0, tx=px, ty=py)
         S.append(dict(t=t, shot=idx[i], kind=shots[idx[i] - 1]["kind"], chars=chars, bub=[], sfx=[], geyes=[]))
     for i, sh in enumerate(pl["shots"]):          # the clips: the speaker is in the clip (checked by eye on its frames); whole-frame boxes
         if sh["spec"][0] != "clip": continue
@@ -147,6 +147,8 @@ def camera():
         else: crop = lambda a: a
         d = max(int(np.abs(crop(wides[0]).astype(int) - crop(w_).astype(int))[crop(still)].max()) if crop(still).any() else 0 for w_ in wides[1:])
         if len(set(fr_)) != 1 or d != 0: bad += 1; print("  FAIL shot %d %s: framing %s, still-set pixel change %d" % (i + 1, sh["ids"], set(fr_), d))
+    rk = [(i, sh) for i, sh in enumerate(pl["shots"]) if sh["spec"][0] == "talk" and sh["spec"][1] in B.ROCK_SETS and not sh["spec"][3].get("norock")]
+    print("ROCKING SET (the teacher's request, 2 Jan 2027: the cabin rolls with the swell; reported apart, not a camera move): %d shots: %s; roll up to %.1f degrees, heave up to 9 px" % (len(rk), ", ".join("#%d %s" % (i + 1, "/".join(sh["ids"])) for i, sh in rk), max(abs(B.rock(k / 20)[0]) for k in range(4000))))
     print("CAMERA CHECK: %d talk shots; each has ONE fixed framing (zoom, x, y) and its painted set, outside the moving water / screens, is pixel-identical at start, middle and end" % n)
     print("  " + ("PASS: no talk shot moves its background crop (0 of %d)" % n if not bad else "FAILS: %d" % bad)); return not bad
 

@@ -28,3 +28,15 @@ EP8 v3 "Shipwreck!" builder (free, code only, no credits)
   Humans never bob: eyes8.py (kids glance, everyone blinks; look=True lets grown-ups glance in a shot). Buddies' bob is sub-pixel.
   Kling clips at real 60 fps: mk60.sh (minterpolate) -> /home/user/ep8work/clips/out60, used by ClipReader when present.
   qa60.py <final.mp4>: unique frames per second in every shot span. span.py: render one span for a test.
+
+ROUND 5 (teacher, 2 Jan 2027, after the third render)
+- Water crate: dress "crate" on the deck (shots.py CRATE) until m07; plan() adds two shots with no line before m08 (_sink1 sea, _sink2 under water;
+  inserts.ins_sink_top / ins_sink_deep, the same crate() drawing); audio(): splash, dull storm under water, bubbles, thud. plan.json "sink".
+- Rope shot a07/a08: frame ROPEF (5.6x), ins_knot_bottles scales from the frame.
+- Momo: momo_gasp is not used. New speaking pictures momo_tell / momo_halt / momo_calm (adv_s1ep08/make_momo8.py).
+- Cabin: build3.rock / rock_fx roll the whole B2 cabin set (ROCK_SETS) about 2 degrees with a little heave; the flood water sloshes the other way
+  (bg_fx "SH"). camera_check8.py runs the kit's camera_motion_check.py and lists the rocking cabin apart; gate3.py camera prints it apart too.
+- GLITCH's wire: build3.wire_fx (shot option wire = idle | hand | in | pulse | live); plan() adds the shot _wire (no line) before z09; red_at = when
+  his eyes turn red inside a shot. audio(): click, pulse, and the eerie bed (EERIE_GAIN) from the plug-in to the end of z09. plan.json "wire".
+- "Eight people": z01 re-made with make_heart8.py (Heart's own free local recipe); the old take is voice/z01_twelve.*. o05 (Kuya Jun) is a paid
+  recording and still says "Twelve" until the teacher decides.

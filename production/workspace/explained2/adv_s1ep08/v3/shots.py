@@ -8,7 +8,13 @@ term = a key word box at the top. bottles = the glass bottles on the deck: "whol
 FACES (teacher, 2 Jan 2027: "why are the human so happy during crisis"): every human picture that smiles is swapped for its worried copy
 (gst8/<pose>_w.png, made by make_worried8.py) through the whole story: nobody is safe until the rescue, which is not in this episode.
 Buddies use only the painted worried and gasp pictures (eyes open) until the ending recap: their other pictures all smile.
-No thumbs-up, smile or wave before the ending recap. pip_present is never used."""
+No thumbs-up, smile or wave before the ending recap. pip_present is never used.
+MOMO (teacher, 2 Jan 2027: "Momo should not be speaking (shouting pose) in this pose all the time ... I really dislike this momo's speaking pose"):
+the paws-at-face gasp (momo_gasp) is not used any more. Her speaking pictures in the wreck are worried (paws together), tell (one paw held out,
+explaining), halt (one paw up: "wait!") and calm (arms down): the last three are her painted wave / wave2 / stand pictures with the smile
+repainted as her worried mouth (make_momo8.py).
+The WATER CRATE (teacher: "show the water drop and sank to the bottom of the ocean"): the crate of drinking-water bottles stands on the deck
+(dress "crate") in every deck shot until m07; two shots with no line (_sink1, _sink2) show it go over the side on the metal cover and sink."""
 WORRIED = {"kuya_jun_push", "kuya_jun_front", "kuya_jun_side", "lakshmi_front", "okafor_front", "paolo_front", "leo_front", "arun_side", "arun_kneel_work", "lola_nena_kneel_reach"}
 def hw(n): b, _, p = n.partition("+"); return (b + "_w" if b in WORRIED else b) + ("+" + p if p else "")      # "+thing" = the copy of the picture that holds it (make_props8.py)
 # character groups (x, foot, height)
@@ -29,11 +35,12 @@ BUD = lambda p="worried", q="worried", r="worried": [P(p, 640), M(q, 960), B(r, 
 def T(bg, chars, **o): return ("talk", bg, chars, o)
 def C(k, **o): return ("clip", k, o)
 def I(ins, bg, frame, **o): return ("talk", bg, [], dict(o, ins=ins, frame=frame))      # an object / effect shot (inserts.py) on a fixed closer view of the set
-DECKF, SEAF = (560, 640, 2.6), (500, 430, 2.2)
+DECKF, SEAF = (560, 640, 2.6), (500, 430, 2.2); ROPEF = (150, 742, 5.6); WIREF = (380, 383, 1.55)      # ROPEF: the row of bottles on the deck, seen very close
 D, CAB, SEA, RAFT, RAIN, SAND, NIGHT, ROOM = "B1_boat_deck", "B2_cabin", "B3_open_sea", "B4_raft_crossing", "B5_beach_rain", "B6_open_sand", "B7_beach_night", "B8_glitch_room"
 deck = lambda p="worried", q="worried", r="worried", extra=(), bf=True, **o: T(D, [P(p, 640), M(q, 900), B(r, 1160, fl=bf)] + list(extra), **o)     # bf=False: Basil looks right (at Kuya Jun)
 KIT = (("kit", 330, 1048),); KITO = (("kit_open", 330, 1048),)          # the first-aid kit stands on the deck from the first deck shot
-W_, K_ = dict(bottles="whole", dress=KIT), dict(bottles="broken", dress=KIT); KO_ = dict(bottles="broken", dress=KITO); CASE = dict(dress=(("case_open", 1090, 257),))
+CRATE = (("crate", 1090, 624),)      # the crate of drinking water, on the deck behind the hatch until it goes over the side (m08)
+W_, K_ = dict(bottles="whole", dress=KIT + CRATE), dict(bottles="broken", dress=KIT); KC_ = dict(bottles="broken", dress=KIT + CRATE); KO_ = dict(bottles="broken", dress=KITO); CASE = dict(dress=(("case_open", 1090, 257),))
 ARW = [AR("side", 590), P("worried", 1000), M("worried", 1300), B("worried", 1600)]          # Arun and the buddies by the bottles
 def arw(pp="worried", mm="worried", bb="worried"): return [AR("side", 590), P(pp, 1000, fl=True), M(mm, 1300, fl=True), B(bb, 1600)]      # the buddies face Arun (the paintings look right; flipped they look left)
 SHOT = {
@@ -55,36 +62,38 @@ SHOT = {
  "a02": T(D, arw("worried"), cam="c", **W_),
  "a03": T(D, arw(), **W_),
  "a04": T(D, arw(), gl=True, **W_),
- "a05": T(D, arw(mm="gasp"), **W_),
+ "a05": T(D, arw(mm="halt"), **W_),
  "a06": T(D, arw(bb="worried"), **W_),
- "a07": I("knot_bottles", D, DECKF),
- "a08": I("knot_bottles", D, DECKF, cont=True, lead=.55),
- "a09": T(D, [AR("kneel_work", 575, 1045, 420, True), P("worried", 940, fl=True)], frame=(90, 400, 1.6), **K_),       # Pip faces Arun; Momo is not in this shot (teacher)
- "a10": T(D, [AR("palm+cut", 620), P("worried", 1000, fl=True), M("worried", 1300)], term="FRAGILE", **K_),
+ "a07": I("knot_bottles", D, ROPEF),                       # much closer (teacher: "zoom in more to this scene of tying the rope, showing the rope"): the rope and the bottles fill the screen
+ "a08": I("knot_bottles", D, ROPEF, cont=True, lead=.55),
+ "a09": T(D, [AR("kneel_work", 575, 1045, 420, True), P("worried", 940, fl=True)], frame=(90, 400, 1.6), **KC_),       # Pip faces Arun; Momo is not in this shot (teacher)
+ "a10": T(D, [AR("palm+cut", 620), P("worried", 1000, fl=True), M("worried", 1300)], term="FRAGILE", **KC_),
  "a11": I("pull", D, DECKF, term="STRENGTH"),
- "a12": T(D, [AR("side", 620), P("worried", 1000, fl=True), M("worried", 1300)], **K_),
+ "a12": T(D, [AR("side", 620), P("worried", 1000, fl=True), M("worried", 1300)], **KC_),
  "a13": I("knot", D, DECKF, term="FLEXIBLE"),
  # ACT 1b
- "m03": T(D, [M("worried", 640), P("worried", 930), JN("front", 1450)], **K_),
- "m04": T(D, [M("worried", 640), P("worried", 930), JN("front", 1450)], gl=True, **K_),
- "m05": T(D, [M("worried", 640), P("worried", 930), B("worried", 1200), JN("front", 1570)], **K_),
+ "m03": T(D, [M("worried", 640), P("worried", 930), JN("front", 1450)], **KC_),
+ "m04": T(D, [M("worried", 640), P("worried", 930), JN("front", 1450)], gl=True, **KC_),
+ "m05": T(D, [M("worried", 640), P("worried", 930), B("worried", 1200), JN("front", 1570)], **KC_),
  "m06": I("woodmetal", SEA, SEAF, term="WHAT IT'S MADE OF"),
- "m07": T(D, [M("gasp", 760), JN("front", 1350)], **K_),
- "m08": T(D, [M("gasp", 760), JN("hands_head", 1350)], lead=1.2, **K_),
- "m09": T(D, [M("worried", 760), JN("hands_head", 1350)], **K_),
+ "m07": T(D, [M("tell", 760), JN("front", 1350)], **KC_),
+ "_sink1": I("sink_top", SEA, SEAF),                           # no line: the cover with the water crate on it drops into the sea and goes under
+ "_sink2": I("sink_deep", SEA, (0, 0, 1.0), norain=True),      # no line: under water, it sinks to the sea floor and settles
+ "m08": T(D, [M("worried", 760), JN("hands_head", 1350)], lead=.5, **K_),
+ "m09": T(D, [M("calm", 760), JN("hands_head", 1350)], **K_),
  "m10": ("card", "predict", {}),
  "m11": I("four", SEA, SEAF, term="FLOAT OR SINK?"),
  # RIDE 1
- "r01": T(D, [M("worried", 960, h=360)], term="TRAPPED AIR", **K_),
- "r02": T(D, [M("worried", 960, h=360)], term="TRAPPED AIR", **K_),
+ "r01": T(D, [M("tell", 960, h=360)], term="TRAPPED AIR", **K_),
+ "r02": T(D, [M("calm", 960, h=360)], term="TRAPPED AIR", **K_),
  "r03": I("crack", SEA, SEAF),
- "r04": T(D, [M("worried", 760), P("worried", 1060), B("worried", 1360)], **K_),
+ "r04": T(D, [M("tell", 760), P("worried", 1060), B("worried", 1360)], **K_),
  # ACT 2
  "p01": T(CAB, [B("worried", 700, fl=False), OK("front+phonetorch", 1300)], lead=0.8, **CASE),
  "p02": T(CAB, [B("worried", 700, fl=False), OK("front+phonetorch", 1300)], **CASE),
  "b03": T(CAB, [B("worried", 700, fl=False), OK("front+phonetorch", 1300)], gl=True, **CASE),
  "b04": I("soak", D, DECKF, term="THICK IS NOT WATERPROOF"),
- "b05": T(D, [M("worried", 760), AR("palm+cut", 1300, fl=True)], term="PLASTIC", cam="c", **K_),
+ "b05": T(D, [M("tell", 760), AR("palm+cut", 1300, fl=True)], term="PLASTIC", cam="c", **K_),
  "b06": T(D, [M("worried", 760), AR("palm+cut", 1300, fl=True)], **K_),
  "b07": T(D, [P("worried", 760), AR("palm+cut", 1300, fl=True)], **K_),
  # RIDE 2
@@ -113,10 +122,10 @@ SHOT = {
  # ACT 4
  "n01": T(RAIN, [LN("sit", 520, h=400), BE("kneel_cup", 1050, h=380), M("worried", 1480, fl=True)]),
  "n02": T(RAIN, [LN("sit", 520, h=400), BE("kneel_cup", 1050, h=380), M("worried", 1480, fl=True)]),
- "n03": T(RAIN, [LN("sit", 520, h=400), BE("kneel_cup", 1050, h=380), M("gasp", 1480, fl=True)]),
+ "n03": T(RAIN, [LN("sit", 520, h=400), BE("kneel_cup", 1050, h=380), M("halt", 1480, fl=True)]),
  "n04": I("pool", RAIN, (940, 530, 2.0), term="BACTERIA"),
  "n04b": T(RAIN, [BE("kneel_cup", 1050, h=380), M("worried", 1480, fl=True), B("worried", 560, fl=False)], term="SALT WATER"),
- "n05": T(RAIN, [BE("kneel_cup", 1050, h=380), M("worried", 1480, fl=True)]),
+ "n05": T(RAIN, [BE("kneel_cup", 1050, h=380), M("tell", 1480, fl=True)]),
  "n06": T(RAIN, [BE("kneel_cup", 1050, h=380), M("worried", 1480, fl=True)]),
  "n07": T(RAIN, [BE("kneel_cup", 1050, h=380), M("worried", 1480, fl=True)]),
  "n08": T(RAIN, [BE("sit", 700, h=340), JN("front", 1300)]),
@@ -133,7 +142,7 @@ SHOT = {
  "o06": T(SAND, [P("worried", 430), B("worried", 760, fl=False), OK("front+torch", 1110), JN("side+call", 1480, fl=True)]),
  "o07": T(SAND, [P("worried", 430), B("worried", 760, fl=False), OK("front+torch", 1110), JN("side+phone", 1480, fl=True)]),
  "o08": T(SAND, [M("worried", 600), B("worried", 950, fl=False), LK("front", 1450)]),
- "o09": T(SAND, [M("worried", 600), B("worried", 950, fl=False), LK("front", 1450)]),
+ "o09": T(SAND, [M("calm", 600), B("worried", 950, fl=False), LK("front", 1450)]),
  # ACT 6
  "x06": T(NIGHT, [OK("front+torch", 1300), B("worried", 700, fl=False)], gl=True),
  "x07": T(NIGHT, [OK("front+torch", 1300), B("worried", 700, fl=False)], term="OPAQUE"),
@@ -147,17 +156,21 @@ SHOT = {
  "z03": T(ROOM, [GL("droop", 960)]),
  "z04": T(ROOM, [GL("droop", 960)]),
  "z05": T(ROOM, [GL("droop", 960)]),
- "z06": T(ROOM, [GL("droop", 620), ST("shoulder_hand", 1350)]),
- "z07": T(ROOM, [GL("droop", 620), ST("arm_forward", 1350)]),
- "z08": T(ROOM, [GL("up", 620), ST("front", 1350)]),
- "z09": T(ROOM, [GL("hold", 620), ST("side", 1350)], red=True),
+ # the WIRE (teacher, 2 Jan 2027): the Stranger stands on GLITCH's right and FACES him (his pictures look right, so they are flipped). A data cable
+ # hangs from the console in every room shot; in z07 he pushes its plug into the port in GLITCH's ear piece; in _wire (no line) a pulse runs down
+ # the wire, and only then GLITCH's eyes turn red; the wire stays in to the end (z09, e05, e06).
+ "z06": T(ROOM, [GL("droop", 620, 965), ST("shoulder_hand", 1010, 1085, fl=True)], gbob=.3),
+ "z07": T(ROOM, [GL("droop", 620, 965), ST("arm_forward", 996, 1085, fl=True)], frame=WIREF, wire="hand", plug_at=.75, gbob=.3),
+ "z08": T(ROOM, [GL("up", 620, 965), ST("front", 1150, 1085)], wire="in"),
+ "_wire": T(ROOM, [GL("up", 620, 965), ST("side", 1150, 1085, fl=True)], frame=WIREF, wire="pulse", red=True, pulse_at=.35, red_at=1.6),
+ "z09": T(ROOM, [GL("hold", 620, 965), ST("side", 1150, 1085, fl=True)], red=True, wire="live"),
  "z10": T(NIGHT, [P("worried", 960, h=380)], cam="w"),
  # ENDING (the recap, outside the story: the buddies may smile again)
  "e01": I("recap", RAIN, (0, 0, 1.0)),
  "e02": T(RAIN, BUD("thumbsup", "stand", "smile")),
  "e03": T(RAIN, BUD("thumbsup", "stand", "smile")),
- "e05": T(ROOM, [GL("proud", 960)], red=True, cam="w"),
- "e06": T(ROOM, [GL("proud", 620), ST("notebook", 1350)], red=True),
+ "e05": T(ROOM, [GL("proud", 960)], red=True, cam="w", wire="live"),
+ "e06": T(ROOM, [GL("proud", 620), ST("notebook", 1350)], red=True, wire="live"),
  "e06b": ("card", "storm", {}), "e06d": ("card", "storm", {"cont": True}),
  "e07": T(RAIN, BUD("thumbsup", "stand", "smile"), cam="w", sub=True),
 }

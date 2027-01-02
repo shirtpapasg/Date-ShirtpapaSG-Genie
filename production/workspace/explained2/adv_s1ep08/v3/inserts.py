@@ -67,18 +67,18 @@ def sag(a, b, d, n=24): return [(a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[
 def rope(cv, pts, w=18, depth=None, cap=True):
     """a thick twisted rope along a dense polyline: dark outline, tan body, the lay of its strands. With depth (one number per point) the
     low parts are drawn first, so where the rope crosses itself the right part lies on top."""
-    n = len(pts)
+    n = len(pts); g = max(1.0, w / 20.0); ol = 7 * g      # a thicker rope (seen closer) keeps its proportions: outline and strand marks grow with it
     if n < 2: return
     def strands(i):
         if i % 2 or i < 1 or i >= n - 1: return
         (x0, y0), (x1, y1) = pts[i - 1], pts[i + 1]; L = math.hypot(x1 - x0, y1 - y0) or 1; tx, ty = (x1 - x0) / L, (y1 - y0) / L; x, y = pts[i]; r = w * .36
-        cv.line([(x - ty * r - tx * 3.5, y + tx * r - ty * 3.5), (x + ty * r + tx * 3.5, y - tx * r + ty * 3.5)], ROPE_T, 2.6)
+        cv.line([(x - ty * r - tx * 3.5 * g, y + tx * r - ty * 3.5 * g), (x + ty * r + tx * 3.5 * g, y - tx * r + ty * 3.5 * g)], ROPE_T, 2.6 * g)
     if depth is None:
-        cv.line(pts, ROPE_D, w + 7); cv.line(pts, ROPE_L, w)
+        cv.line(pts, ROPE_D, w + ol); cv.line(pts, ROPE_L, w)
         for i in range(n): strands(i)
     else:
         for i in sorted(range(n - 1), key=lambda i: depth[i]):
-            q = pts[max(0, i - 1):i + 3]; cv.line(q, ROPE_D, w + 7); cv.line(q, ROPE_L, w); strands(i); strands(i + 1)
+            q = pts[max(0, i - 1):i + 3]; cv.line(q, ROPE_D, w + ol); cv.line(q, ROPE_L, w); strands(i); strands(i + 1)
     if cap: p = pts[-1]; cv.ell(p[0], p[1], w * .5 + 2, w * .5 + 2, ROPE_T, ROPE_D, 3)       # the cut end
 def take(pts, L):
     """how many points make the first L pixels of the path (the rope is fed along its path, end first)"""
@@ -126,17 +126,18 @@ def rope_runs(cv, pts, flags, want, w):
             if len(run) > 1: rope(cv, run, w, cap=False)
             run = []
     if len(run) > 1: rope(cv, run, w, cap=False)
-def ins_knot_bottles(cv, u, dur, t, B, hit):
+def ins_knot_bottles(cv, u, dur, t, B, hit, frame=(560, 640, 2.6)):
     """a07 'I've already tied the bottles on' + a08 'Oh no!': the rope is wound twice round the row of glass bottles and pulled tight; then the
     boat lurches (hit = seconds into the shot), the end bottle tips, knocks its neighbour and smashes, and the pieces fall and lie still"""
-    k = 3.0; ox, oy = 500, 700; xs = [0, 48, 96, 144]; BH = B.BH
+    # the row stands where the deck's own bottles stand (B.BOTX, B.BOTY), at this shot's scale: seen very close, the rope fills the screen
+    k = frame[2] * 1.0; ox, oy = (B.BOTX[0] - frame[0]) * frame[2], (B.BOTY - frame[1]) * frame[2]; xs = [0, 48, 96, 144]; BH = B.BH; q_ = k / 3.0; RW = 20 * q_
     feed = ease(seg(u, .15, hit * .55)); tight = ease(seg(u, hit * .58, hit * .80)); rx = (72 + 20 + 26 * (1 - tight)) * k; ry = (9 + 12 * (1 - tight)) * k; xc = ox + 72 * k; y0 = oy - 24 * k
-    pts = sag((W + 60, oy + 30), (xc + rx, y0), 60 * (1 - tight) + 4, 30); fl = [True] * len(pts)
+    pts = sag((W + 60, oy + 30 * q_), (xc + rx, y0), (60 * (1 - tight) + 4) * q_, 30); fl = [True] * len(pts)
     for q in range(2 * 48 + 1): ph = 2 * math.pi * q / 48; pts.append((xc + rx * math.cos(ph), y0 - 26 * k * ph / (2 * math.pi) + ry * math.sin(ph))); fl.append(math.sin(ph) >= -.05)
     x, y = pts[-1]
-    for q in range(1, 9): pts.append((x + 8 + 50 * q / 8, y + 120 * (q / 8) ** 1.6)); fl.append(True)          # the short end hangs down in front
-    pts, fl = dense2(pts, fl); n = take(pts, 120 + (plen(pts) - 120) * feed); vis, vf = pts[:n], fl[:n]
-    cv.ell(xc, oy + 6, 100 * k, 9 * k, (20, 24, 30, 80), None); rope_runs(cv, vis, vf, False, 20)
+    for q in range(1, 9): pts.append((x + (8 + 50 * q / 8) * q_, y + 120 * q_ * (q / 8) ** 1.6)); fl.append(True)          # the short end hangs down in front
+    pts, fl = dense2(pts, fl, 6.0 * q_); n = take(pts, 120 * q_ + (plen(pts) - 120 * q_) * feed); vis, vf = pts[:n], fl[:n]
+    cv.ell(xc, oy + 6, 100 * k, 9 * k, (20, 24, 30, 80), None); rope_runs(cv, vis, vf, False, RW)
     class S_:
         def __call__(self, p): return ((ox + p[0] * k) * SS, (oy + p[1] * k) * SS)
     S = S_(); S.k = k * SS; S.lw = int(round(k * SS * 1.6)); dt = u - hit; smashed = dt >= 0
@@ -145,7 +146,7 @@ def ins_knot_bottles(cv, u, dur, t, B, hit):
     B._bottle(cv.d, S, xs[2], 0, wob)
     if not smashed: B._bottle(cv.d, S, xs[3], 0, tip)
     else: B._bottle(cv.d, S, xs[3] + 4, 2, 0.0, cut=20)
-    rope_runs(cv, vis, vf, True, 20); p = vis[-1]; cv.ell(p[0], p[1], 12, 12, ROPE_T, ROPE_D, 3)
+    rope_runs(cv, vis, vf, True, RW); p = vis[-1]; cv.ell(p[0], p[1], 12 * q_, 12 * q_, ROPE_T, ROPE_D, 3 * q_)
     if smashed:
         for P_ in B._shards(dt):
             mx = sum(p[0] for p in P_) / len(P_); my = sum(p[1] for p in P_) / len(P_); P_ = [(mx + (p[0] - mx) * .5, my + (p[1] - my) * .5) for p in P_]      # seen close, a piece is the size of a piece of that bottle
@@ -368,13 +369,110 @@ def ins_recap(cv, u, dur, t, B, cues):
         if i == 3: lens(cv, cx - 290, cy - 15, 100, t, (160, 214, 226, 240))
         cv.text(cx + 150, cy, words[i], 42, (255, 230, 90, 255), stroke=5)
 
+
+# ------------------------------------------------------------------ the crate of drinking water (teacher, 2 Jan 2027: "before this, show the water
+# drop and sank to the bottom of the ocean"). ONE drawing of the crate is used on the deck (build3.dress_fx, from the first deck shot), in the shot
+# where it goes over the side and in the shot under water, so it is the same thing every time. Physics: it falls, it splashes, the heavy metal
+# cover it is tied to takes it down at a steady speed (water slows it), bubbles rise, it settles on the sand and stays there.
+class Map(Cv):
+    """the same pen in another coordinate system: f maps a point, k scales a line width (used to draw the crate into the deck set)"""
+    def __init__(s, d, f, k): s.d, s.f, s.k = d, f, k
+    def P(s, pts): return [s.f(p) for p in pts]
+    def line(s, pts, fill, w): s.d.line(s.P(pts), fill=fill, width=max(1, int(round(w * s.k))), joint="curve")
+class Lay(Cv):
+    """a clear layer the size of the canvas (for a thing that is cut at the water line)"""
+    def __init__(s): s.im = Image.new("RGBA", (W * SS, H * SS), (0, 0, 0, 0)); s.d = ImageDraw.Draw(s.im, "RGBA")
+def circ(cx, cy, r, n=20): return [(cx + r * math.cos(6.2832 * k / n), cy + r * math.sin(6.2832 * k / n)) for k in range(n)]
+CRATE_C, CRATE_D, BOT_C, CAP_C = (226, 120, 52, 255), (176, 84, 36, 255), (190, 226, 244, 235), (44, 112, 206, 255)
+def crate(cv, cx, cy, s=1.0, a=0.0, cover=False):
+    """an open plastic crate with four big bottles of drinking water (clear, blue caps); (cx, cy) = the middle of its foot. cover = it stands
+    on the metal hatch cover, tied down with rope"""
+    T = lambda pts: rot([(cx + x * s, cy + y * s) for x, y in pts], (cx, cy), a); lw = 4.5 * s
+    if cover:
+        cv.poly(T([(-165, 0), (165, 0), (165, 24), (-165, 24)]), (150, 160, 170, 255), INK, lw); cv.line(T([(-140, 8), (40, 8)]), (214, 222, 228, 255), 4 * s)
+        for f in (-148, 148): cv.poly(T(circ(f, 12, 5, 10)), (96, 104, 114, 255), INK, 2 * s)
+    for i in range(4):                                                   # the bottles stand in the crate: bodies, shoulders, necks, caps
+        bx = -69 + i * 46; b = [(bx - 18, -6), (bx - 18, -98), (bx - 8, -116), (bx - 8, -128), (bx + 8, -128), (bx + 8, -116), (bx + 18, -98), (bx + 18, -6)]
+        cv.poly(T(b), BOT_C, INK, lw * .8); cv.line(T([(bx - 11, -30), (bx - 11, -92)]), (255, 255, 255, 220), 4 * s)
+        cv.poly(T([(bx - 10, -128), (bx - 10, -142), (bx + 10, -142), (bx + 10, -128)]), CAP_C, INK, lw * .8)
+    cv.poly(T([(-100, 0), (-100, -76), (100, -76), (100, 0)]), CRATE_C, INK, lw)                                     # the crate's front wall
+    cv.poly(T([(-106, -76), (-106, -88), (106, -88), (106, -76)]), CRATE_D, INK, lw)                                 # its rim
+    for x0 in (-84, 40): cv.poly(T([(x0, -58), (x0 + 44, -58), (x0 + 44, -42), (x0, -42)]), (120, 56, 28, 255), INK, lw * .6)   # the hand slots
+    cv.poly(T(circ(0, -36, 24, 24)), (255, 255, 255, 255), INK, lw * .7)                                              # the label: a drop of water
+    cv.poly(T([(0, -56), (11, -34), (8, -24), (0, -20), (-8, -24), (-11, -34)]), (52, 140, 222, 255), None)
+    if cover:
+        for f in (-62, 62): rope(cv, dense(T([(f, 2), (f, -88), (f * .45, -150), (0, -160)]), 5 * s), 9 * s, cap=False)
+        cv.poly(T(circ(0, -160, 10, 14)), ROPE_L, ROPE_D, 3 * s)
+_SINK = {}
+def ins_sink_top(cv, u, dur, t):
+    """no line: the hatch cover with the water crate tied on it drops into the sea by the boat, a crown of spray goes up and falls back, and it
+    goes under (metal sinks and takes the crate with it). The sea is the painted sea; the thing is cut at the water line as it goes down."""
+    ti = .50; cx = 960; yw = 660; s = 2.3
+    y = -230 + 700 * u + 2200 * u * u if u < ti else yw + 40 + 330 * (u - ti) - 70 * (1 - math.exp(-(u - ti) * 4))
+    a = .10 - .05 * u if u < ti else .10 * math.exp(-(u - ti) * 3) * math.cos((u - ti) * 9)
+    lay = Lay(); crate(lay, cx, y, s, a, cover=True)
+    if u >= ti:                                                            # under the water line nothing is seen (a wavy cut)
+        m = Image.new("L", lay.im.size, 0); top = [(x, yw + 7 * math.sin(x / 60 + t * 5) + 4 * math.sin(x / 23 - t * 7)) for x in range(0, W + 1, 12)]
+        ImageDraw.Draw(m).polygon(lay.P(top + [(W, H), (0, H)]), fill=255); lay.im.paste((0, 0, 0, 0), (0, 0), m)
+    cv.im.paste(lay.im, (0, 0), lay.im)
+    if u >= ti:
+        v = u - ti; r = random.Random(3)
+        for k in range(3):                                                 # rings run out from where it went in
+            q = v - k * .22
+            if q > 0: al = int(230 * max(0, 1 - q / 1.3)); rx = 260 + 520 * q; cv.d.ellipse(((cx - rx) * SS, (yw - rx * .26) * SS, (cx + rx) * SS, (yw + rx * .26) * SS), outline=(240, 250, 252, al), width=int((9 - 3 * min(1, q)) * SS))
+        f = max(0, 1 - v / .9)                                             # the foam where it broke the water
+        if f > 0: cv.d.ellipse(((cx - 400 * (1.2 - f * .3)) * SS, (yw - 60 * f) * SS, (cx + 400 * (1.2 - f * .3)) * SS, (yw + 56) * SS), fill=(240, 250, 252, int(215 * f)))
+        for k in range(38):                                                # the crown of spray: thrown up and out, pulled back down by gravity
+            vx = r.uniform(-1, 1) * 700; vy = -r.uniform(600, 1400); x = cx + r.uniform(-240, 240) + vx * v; yy = yw - 10 + vy * v + 1500 * v * v; sz = r.uniform(1.1, 2.3)
+            if yy < yw + 6: ang = math.atan2(vy + 3000 * v, vx); cv.poly(rot([(x - 15 * sz, yy), (x, yy - 8 * sz), (x + 12 * sz, yy), (x, yy + 8 * sz)], (x, yy), ang), (236, 248, 252, 245), (60, 110, 140, 255), 2.5)
+        if v > .55: bubbles(cv, cx, yw + 4, yw - 26, t, 9, 4)
+def ins_sink_deep(cv, u, dur, t):
+    """no line: under the water. Blue light from above, the crate on its cover comes down (bubbles run up from it), touches the sand, a puff of
+    sand rises, it settles a little tilted and lies still; only the bubbles, the weed and the light keep moving."""
+    if "bg" not in _SINK:
+        g = Image.new("RGB", (1, 256)); g.putdata([(int(96 - 78 * (k / 255) ** .8), int(176 - 118 * (k / 255) ** .8), int(206 - 112 * (k / 255) ** .8)) for k in range(256)]); _SINK["bg"] = g.resize((W * SS, H * SS), Image.BILINEAR)
+    cv.im.paste(_SINK["bg"]); d = cv.d; r = random.Random(11)
+    top = [(x, 34 + 14 * math.sin(x / 110 + t * 1.3) + 8 * math.sin(x / 47 - t * 2.1)) for x in range(0, W + 1, 24)]                    # the surface, from below
+    d.polygon(cv.P([(0, 0)] + top + [(W, 0)]), fill=(206, 236, 240, 255)); cv.line(top, (244, 252, 252, 255), 5)
+    for k in range(6):                                                    # shafts of light
+        x = 140 + k * 330 + 40 * math.sin(t * .5 + k); wd = 90 + 30 * math.sin(t * .8 + k * 2); al = int(26 + 14 * math.sin(t * 1.1 + k * 1.7))
+        d.polygon(cv.P([(x, 30), (x + wd, 30), (x + wd - 260, 900), (x - 330, 900)]), fill=(220, 244, 240, al))
+    bed = [(x, 905 + 16 * math.sin(x / 210 + 1) + 7 * math.sin(x / 61)) for x in range(0, W + 1, 24)]
+    for (rx_, ry_, rw, rh) in ((250, 905, 150, 80), (1650, 915, 200, 110), (1330, 925, 90, 46)):                                       # rocks
+        cv.poly([(rx_ - rw, ry_ + 20), (rx_ - rw * .8, ry_ - rh * .6), (rx_ - rw * .2, ry_ - rh), (rx_ + rw * .5, ry_ - rh * .8), (rx_ + rw, ry_ + 20)], (56, 84, 98, 255), INK, 5)
+    for k, (wx, wh) in enumerate(((150, 250), (420, 170), (1560, 230), (1800, 190))):                                                  # weed, swaying
+        pts = [(wx + (24 * math.sin(t * 1.3 + k * 1.9 + q * .5) + 10 * math.sin(t * 2.3 + q)) * (q / 8) ** 1.3, 925 - wh * q / 8) for q in range(9)]
+        cv.line(pts, INK, 19); cv.line(pts, (38, 128, 104, 255), 11)
+    d.polygon(cv.P(bed + [(W, H), (0, H)]), fill=(150, 166, 140, 255)); cv.line(bed, INK, 5)
+    for k in range(14): x = r.uniform(40, W - 40); yy = r.uniform(940, 1060); cv.line([(x - 16, yy), (x + 16, yy)], (116, 134, 116, 255), 4)          # ripples in the sand
+    tl = 2.9; x_ = min(1, u / tl); yl = 918; y = -60 + (yl + 60) * (1 - (1 - x_) ** 1.35) if x_ < 1 else yl
+    a = .17 * math.sin(u * 2.4) * (1 - x_) if x_ < 1 else -.045 * (1 - math.exp(-(u - tl) * 5)); cx = 960 + 46 * math.sin(u * 1.5 + .6) * (1 - x_)
+    def ypos(q): xq = min(1, q / tl); return -60 + (yl + 60) * (1 - (1 - xq) ** 1.35)
+    d.ellipse(((cx - 340) * SS, (yl + 6) * SS, (cx + 340) * SS, (yl + 36) * SS), fill=(20, 40, 50, int(90 * x_ ** 3)))                     # its shadow on the sand grows as it nears
+    crate(cv, cx, y - 48, 2.0, a, cover=True)
+    d.rectangle((0, 0, W * SS, H * SS), fill=(24, 84, 120, 44))                                                                         # everything is seen through the water
+    if u > tl:                                                            # the puff of sand where it lands
+        v = u - tl
+        for k in range(9):
+            ph = r.uniform(0, 3.14); sp = r.uniform(60, 190); xx = cx + (r.uniform(-320, 320)) + math.cos(ph) * sp * (1 - math.exp(-v * 2)) * (1 if k % 2 else -1); yy = yl + 22 - r.uniform(20, 110) * (1 - math.exp(-v * 2.2)); rr = r.uniform(28, 60) * (1 + v * .9); al = int(170 * max(0, 1 - v / 1.4))
+            if al > 0: d.ellipse(((xx - rr) * SS, (yy - rr * .6) * SS, (xx + rr) * SS, (yy + rr * .6) * SS), fill=(176, 184, 150, al))
+    for k in range(70):                                                   # specks drifting in the water
+        x = (r.uniform(0, W) + 14 * math.sin(t * .7 + k)) % W; yy = (r.uniform(60, 900) - t * r.uniform(6, 18)) % 840 + 60; rr = r.uniform(1.5, 3.5); d.ellipse(((x - rr) * SS, (yy - rr) * SS, (x + rr) * SS, (yy + rr) * SS), fill=(220, 240, 240, 110))
+    k = 0; b = .03
+    while b < u:                                                          # bubbles are let go all the way down (and a few after it has landed); each one rises
+        rk = random.Random(100 + k); bx = 960 + 46 * math.sin(b * 1.5 + .6) * (1 - min(1, b / tl)) + rk.uniform(-170, 170); by = ypos(b) - rk.uniform(230, 340) - (250 + rk.uniform(-40, 60)) * (u - b); rr = rk.uniform(6, 15) * (1 + .25 * (u - b))
+        if by > 46: bx += 10 * math.sin(t * 4 + k); cv.ell(bx, by, rr, rr, (255, 255, 255, 50), (236, 250, 252, 235), 3); d.ellipse(((bx - rr * .5) * SS, (by - rr * .55) * SS, (bx - rr * .1) * SS, (by - rr * .15) * SS), fill=(255, 255, 255, 220))
+        b += .075 if b < tl else .34; k += 1
+
 def draw(name, img, u, dur, t, B, o, pl, sh):
     cv = Cv(img)
     if name == "island": pass      # the painted island itself is the picture (rain and sea motion come from the set)
     elif name == "knot": ins_knot(cv, u, dur, t)
     elif name == "pull": ins_pull(cv, u, dur, t)
     elif name == "knot_bottles":
-        a08 = [x for x in pl["lines"] if x["id"] == "a08"][0]; ins_knot_bottles(cv, u, dur, t, B, a08["a"] - sh["a"] - .35)
+        a08 = [x for x in pl["lines"] if x["id"] == "a08"][0]; ins_knot_bottles(cv, u, dur, t, B, a08["a"] - sh["a"] - .35, o.get("frame", (560, 640, 2.6)))
+    elif name == "sink_top": ins_sink_top(cv, u, dur, t)
+    elif name == "sink_deep": ins_sink_deep(cv, u, dur, t)
     elif name == "woodmetal": ins_woodmetal(cv, u, dur, t)
     elif name == "four": ins_four(cv, u, dur, t)
     elif name == "crack": ins_crack(cv, u, dur, t)
@@ -390,7 +488,7 @@ def draw(name, img, u, dur, t, B, o, pl, sh):
         e01 = [x for x in pl["lines"] if x["id"] == "e01"][0]; ins_recap(cv, u, dur, t, B, [e01["a"] + e01["words"][min(len(e01["words"]) - 1, k)]["a"] - sh["a"] - .15 for k in (0, 3, 6, 9)])
     else: raise SystemExit("no insert " + name)
     cv.onto(img)
-NAMES = {"island": "the island across the sea", "knot": "rope: an overhand knot forms and pulls tight", "pull": "rope pulled from both ends", "knot_bottles": "rope round bottles, smash",
+NAMES = {"sink_top": "the water crate on the metal cover drops into the sea", "sink_deep": "under water: it sinks to the sea floor", "island": "the island across the sea", "knot": "rope: an overhand knot forms and pulls tight", "pull": "rope pulled from both ends", "knot_bottles": "rope round bottles, smash",
          "woodmetal": "wood floats, metal sinks", "four": "plank, closed jug, metal cover, cracked jug", "crack": "cracked jug fills and sinks", "floaters": "jugs, cooler and plank afloat",
          "soak": "thick fabric soaks up rain", "absorb": "towel from the side: water passes through", "bacteria": "a drop of water, bacteria seen bigger", "compare_wp": "fabric and plastic under rain",
          "light": "metal tin and clear bottle over a torch", "pool": "rock pool water, bacteria seen bigger", "tarp": "rain runs off the plastic sheet into the bucket", "recap": "the four wrong rules"}
