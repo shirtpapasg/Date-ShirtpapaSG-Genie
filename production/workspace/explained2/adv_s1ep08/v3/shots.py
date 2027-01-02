@@ -106,7 +106,7 @@ SHOT = {
  "k02": T(D, [P("worried", 640), LK("front", 1000), BE("front", 1320), PA("front", 1480), LE("front", 1640)], **K_),
  "k03": T(D, [JN("front", 1300)], cam="c", lead=0.6, **K_),          # Jun shouts from the deck; the raft is seen in the clip that follows
  "k04": C("K8", lead=0.2),
- "k05": T(RAFT, [LN("kneel_reach", 700, h=480), B("worried", 1200, fl=True)], frame=(0, 230, 1.3)),   # the raft set opens here, wide
+ "k05": T(RAFT, [LN("kneel_reach", 700, h=480), B("worried", 1200, fl=True)], frame=(0, 230, 1.3), look=True),   # the raft set opens here, wide
  "k06": T(RAFT, [LN("kneel_reach", 700, h=480), B("worried", 1200, fl=True)], term="STRONG + FLEXIBLE"),
  "k07": C("K9", lead=0.6),
  "k08": T(RAIN, [("leo_crawl", 760, 1010, 250, False), LN("kneel_reach", 1330, 1020, 470, True)], lead=0.5, look=True),

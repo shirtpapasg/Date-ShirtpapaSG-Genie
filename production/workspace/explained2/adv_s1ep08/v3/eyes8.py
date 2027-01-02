@@ -46,7 +46,7 @@ def state(name, who_x, t, look=False):
     if kid:
         r = random.Random(seed); tt = r.uniform(0, 1.2); cur = 0.0
         while True:
-            hold = r.uniform(.5, .95 if look else 1.5); nxt = r.choice([-1, 1, 0, -1, 1] if cur == 0 else [0, 0, -cur])
+            hold = r.uniform(.45, .8) if look else r.uniform(.5, 1.5); nxt = r.choice(([-1, 1] if look else [-1, 1, 0, -1, 1]) if cur == 0 else [0, 0, -cur])      # look: never still for over a second
             if t < tt + hold: g = cur; break                       # holding this glance (or the middle)
             if t < tt + hold + .16: g = cur + (nxt - cur) * _sm((t - tt - hold) / .16); break
             tt += hold + .16; cur = nxt
