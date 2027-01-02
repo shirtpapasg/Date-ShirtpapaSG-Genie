@@ -21,3 +21,10 @@ EP8 v3 "Shipwreck!" builder (free, code only, no credits)
   to the end, and the series calm bed under each run of explanation lines. Music under the whole episode, no silent gap. MUSIC_GAIN .63.
   Audio only: the picture needs no re-render for a music change (finish.sh muxes story.wav).
 - K1 (2 Jan 2027): c01 uses K1 only up to 1.62 s (an extra hand appears from about 1.78 s), slowed to fill the line; c02 is a code shot.
+- Round of 2 Jan 2027 (late): the film opens on c01 (K1 from 0.82 to 1.62 s, slow motion from the 240 fps copy), then the wave K0, then c02.
+  w06 = the island (B4 seen closer, the raft outside the view). After o02: card "One hour later...", a clearing shot (rain stops, light lifts),
+  new line o02b (Pip, "Finally, clear sky!": make_line8.py with the heart-tts venv; the wav lives in /home/user/ep8work/voice, not in git).
+  o05/o06: Kuya Jun lifts the phone (gst8/kuya_jun_side_w+call, make_props8.py callarm); o06 has the breaking-up phone sound (audio()).
+  Humans never bob: eyes8.py (kids glance, everyone blinks; look=True lets grown-ups glance in a shot). Buddies' bob is sub-pixel.
+  Kling clips at real 60 fps: mk60.sh (minterpolate) -> /home/user/ep8work/clips/out60, used by ClipReader when present.
+  qa60.py <final.mp4>: unique frames per second in every shot span. span.py: render one span for a test.

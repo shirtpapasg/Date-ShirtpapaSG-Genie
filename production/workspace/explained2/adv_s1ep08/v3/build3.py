@@ -29,13 +29,17 @@ def speaker_of(name, who): return who in WHO_SPRITE and name.startswith(WHO_SPRI
 def plan():
     import importlib; script = importlib.import_module("script")
     seq = [it for it in script.SEQS[1] if it[0] == "say"]
+    # (teacher, 2 Jan 2027) after o02: a card "One hour later...", the rain stops, and Pip's new line (its voice: make_line8.py)
+    k = [i for i, it in enumerate(seq) if it[1] == "o02"][0]; seq.insert(k + 1, ("say", "o02b", "pip", "Finally, clear sky!", {}))
     T = []; t = 0.0
     shots = []   # (start, end, spec, line ids)
     def newshot(spec, start):
         if shots: shots[-1][1] = start
         shots.append([start, None, spec, []])
     # pre-hook: the wave slams the boat
-    newshot(("clip", "K0", {"trim": 1.0}), 0.0); t = 3.4
+    # (teacher, 2 Jan 2027: the wave clip "should be after the person shouted hold on": the film now OPENS on Kuya Jun's shout, c01, and
+    #  the wave K0 hits right after it; see below)
+    wave_at = 0.0; later = None
     intro_at = None
     for _, id, who, text, o in seq:
         v = json.load(open(f"{VO}/{id}.json")); dur = float(v["dur"])
@@ -45,6 +49,8 @@ def plan():
             intro_at = t + .3; t = intro_at
         lead = OP(spec).get("lead", 0)
         pre = OP(spec).get("pre", .35 if OP(spec).get("cont") else .45)
+        if id == "o02b":     # the card, then the rain stopping (no line over either)
+            later = [t]; newshot(SHOT["_later"], t); t += 2.4; later.append(t); newshot(SHOT["_clear"], t); t += 3.4; later.append(t)
         if not OP(spec).get("cont"): newshot(spec, t)
         start = t + max(pre, lead)
         if id == "e06d": start = t + 3.6 * len(FACTS) + .6
@@ -52,6 +58,8 @@ def plan():
         shots[-1][3].append(id)
         t = start + dur + (1.0 if id in ("k07", "o06", "z09", "c04", "e06") else .25)
         if id == "a08": t += .6
+        if id == "c01":      # the wave slams the boat right after the shout (no line over it: boom, crack and splash)
+            wave_at = t; newshot(("clip", "K0", {"trim": 1.0}), t); t += 3.0
     t += 3.5; shots[-1][1] = t
     # STAGING (teacher, 2 Jan 2027: "after 1:20 shots stop focusing on the speaker"). One opening WIDE per scene (a new set); after it EVERY
     # spoken line cuts to a staged close-up of its speaker, drawn at close-up scale. Two close stagings (A = close-up, B = medium close-up,
@@ -61,7 +69,7 @@ def plan():
     for s in shots:
         spec = s[2]; d = dict(a=s[0], b=s[1], spec=spec, ids=s[3]); out.append(d)
         if spec[0] != "talk": continue
-        who = who_of[s[3][0]]; o = spec[3]; chars = spec[2]
+        who = who_of[s[3][0]] if s[3] else None; o = spec[3]; chars = spec[2]
         if o.get("gl") and who == "glitch":
             galt += 1; d["spec"] = ("talk", "B8_glitch_room", [("glitch_v3idle", 960, 1000, 520, False)], {"link": True}); d["stage"] = dict(k="AB"[galt % 2], who="glitch"); continue
         if o.get("ins"): d["stage"] = dict(k="F", frame=o.get("frame", (0, 0, 1.0)), ins=o["ins"]); continue      # an object shot: it does not change the set we are on
@@ -70,7 +78,7 @@ def plan():
         if o.get("frame"): d["stage"] = dict(k="F", frame=o["frame"])
         elif o.get("cam") == "w" or (new and not o.get("cam") == "c") or not (spk or o.get("on")): d["stage"] = dict(k="w")
         else: alt += 1; d["stage"] = dict(k="AB"[alt % 2], who=o.get("on") or who)
-    pl = dict(lines=T, shots=out, intro_at=intro_at, end=t)
+    pl = dict(lines=T, shots=out, intro_at=intro_at, end=t, wave_at=wave_at, later=later)
     json.dump(pl, open(OUT + "plan.json", "w"), indent=0)
     print("story length %.1f s + intro 18 s; %d lines, %d shots" % (t, len(T), len(out)))
     return pl
@@ -87,12 +95,22 @@ def smooth(x, k):
     c = np.cumsum(np.concatenate([[0], x])); k = int(k); h = k // 2
     i = np.clip(np.arange(len(x)) - h, 0, len(x)); j = np.clip(np.arange(len(x)) + h, 0, len(x))
     return (c[j] - c[i]) / np.maximum(1, j - i)
+def phone_break(x, L, rng):
+    """Kuya Jun's "...west of...": the words as the failing line sends them (a narrow phone band, a little grit, short drop-outs that get longer).
+    His "Hello? Hello?" after it is left as it is."""
+    from scipy.signal import butter, lfilter
+    e = int((L["words"][1]["b"] + .18) * SR); y = x[:e].copy(); b, a = butter(2, [420 / (SR / 2), 2900 / (SR / 2)], "band"); y = lfilter(b, a, y) * 1.6
+    y = np.round(y * 14) / 14 * .6 + y * .4; t = 0
+    while t < e:
+        on = int(rng.uniform(.05, .11) * SR * (1 - .5 * t / e)); off = int(rng.uniform(.02, .05) * SR * (.6 + 1.2 * t / e)); y[t + on:t + on + off] *= .08; t += on + off
+    f = int(.03 * SR); y[-f:] *= np.linspace(1, 0, f); out = x.copy(); out[:e] = y; out[e - f:e] += x[e - f:e] * np.linspace(0, 1, f) * 0; return out
 MUSIC_GAIN = 0.63   # matched to the series-engine mix of EP8 v1 (music between lines against the voice level)
 def audio(pl):
     n = int((pl["end"] + 1) * SR); vo = np.zeros(n); rng = np.random.default_rng(8)
     for L in pl["lines"]:
         x = load_wav(f"{VO}/{L['id']}.wav")
         if L["who"] == "glitch": x = x * .95
+        if L["id"] == "o06": x = phone_break(x, L, rng)
         i = int(L["a"] * SR); vo[i:i + len(x)] += x[:n - i]
     # voice envelope for ducking
     env = np.sqrt(smooth(vo ** 2, 4800)); duck = 1 - .55 * np.clip(env / .03, 0, 1)
@@ -106,7 +124,8 @@ def audio(pl):
         lvl[i:j] = np.linspace(v0, v1, j - i)
     ids = {L["id"]: L for L in pl["lines"]}
     seg(0, ids["k07"]["b"] + 2, .9); seg(ids["k07"]["b"] + 2, ids["k08"]["a"], .9, .45)
-    seg(ids["k08"]["a"], ids["x06"]["a"] - 1, .45); seg(ids["x06"]["a"] - 1, ids["z00"]["a"], .2)
+    la = pl.get("later") or [ids["x06"]["a"] - 1] * 3       # the rain dies away under the "One hour later..." card and the clearing shot
+    seg(ids["k08"]["a"], la[0], .45); seg(la[0], la[2], .45, .16); seg(la[2], ids["x06"]["a"] - 1, .16); seg(ids["x06"]["a"] - 1, ids["z00"]["a"], .2)
     seg(ids["z00"]["a"], ids["z03"]["a"], .14); seg(ids["z03"]["a"], ids["z10"]["a"], 0); seg(ids["z10"]["a"], ids["e01"]["a"], .14)
     seg(ids["e01"]["a"], pl["end"] + 1, 0)
     lvl = smooth(lvl, SR)
@@ -163,9 +182,17 @@ def audio(pl):
     def splash(at, v=1.0):
         x = load_wav(E + "/../advsfx/splash.wav") if os.path.exists(E + "/../advsfx/splash.wav") else load_wav("/home/user/ep8work/advsfx/splash.wav")
         i = int(at * SR); sfx[i:i + len(x)] += x[:n - i] * .5 * v
-    boom(0.05, 1.3); crack(.15, 1.4); splash(.5, 1.0)
+    wv = pl.get("wave_at", 0.0); boom(wv + .05, 1.3); crack(wv + .15, 1.4); splash(wv + .5, 1.0)      # the wave hit, with its picture (K0)
     glass(ids["a08"]["a"] - .1); splash(ids["m08"]["a"] - .9, .8); splash(ids["k07"]["a"] - .3, 1.2); boom(ids["k07"]["a"] - .2, .6)
     splash(ids["k03"]["a"] - .5, .6)
+    # the satellite call breaks up (teacher, 2 Jan 2027: "add a distorted sound, leading to him saying Hello, hello"): static and crackle creep in
+    # under the end of o05, a broken digital stutter over "...west of...", then the line drops with a click; "Hello? Hello?" is clean
+    o5, o6 = ids["o05"], ids["o06"]; h0 = o6["a"] + o6["words"][2]["a"]; s0 = o5["b"] - 1.6; s1 = h0 - .22; i, j = int(s0 * SR), int(s1 * SR); m = j - i; u = np.arange(m) / m
+    st = rng.standard_normal(m); st = st - lp(st, .85); crk = (rng.random(m) < .0009 + .004 * u) * rng.uniform(-1, 1, m) * 6; crk = lp(crk, .55)
+    gate = (np.sin(2 * np.pi * (7 + 9 * u) * np.arange(m) / SR) > (.55 - .9 * u)).astype(float); gate = smooth(gate, 90)
+    tone = np.sin(2 * np.pi * 1180 * np.arange(m) / SR) * (np.sin(2 * np.pi * 13 * np.arange(m) / SR) > .72) * np.clip((u - .55) * 3, 0, 1)
+    sfx[i:j] += (st * gate * .05 + crk * .10 + tone * .03) * (.12 + .88 * u ** 1.6)
+    k = int(.09 * SR); t2 = np.arange(k) / SR; sfx[j:j + k] += (rng.standard_normal(k) * np.exp(-t2 * 70) * .22 + np.sin(2 * np.pi * 620 * t2) * np.exp(-t2 * 45) * .10)      # the line drops
     mix = vo + (amb + calm) * duck + mus * mduck + sfx
     # GLITCH sting
     pk = np.abs(mix).max(); mix = np.tanh(mix / max(pk, 1e-6) * 1.2) / np.tanh(1.2) * .89 if pk > .89 else mix
@@ -179,8 +206,8 @@ SPR = {}
 def sprite_file(name):
     if name.startswith("glitch_"): return E + "/../adv_s1ep02/art/" + name + ".png"
     return E + ("/bud8/" if name.split("_")[0] in ("pip", "momo", "basil") else "/gst8/") + name + ".png"
-def sprite(name, h, flip, m=0):
-    key = (name, h, flip, m)
+def sprite(name, h, flip, m=0, eye=(0, 0)):
+    key = (name, h, flip, m, eye)
     if key in SPR: return SPR[key]
     base = Image.open(sprite_file(name)).convert("RGBA"); bb = base.getbbox()
     f = sprite_file(name); alt = None
@@ -190,6 +217,8 @@ def sprite(name, h, flip, m=0):
         else: alt = {1: "_m1", 2: "_m2"}[m]
     elif m == 0 and has0: alt = "_m0"
     im = Image.open(f[:-4] + alt + ".png").convert("RGBA") if alt else base
+    if eye != (0, 0):
+        import eyes8; im = Image.fromarray(eyes8.apply(name + (alt or ""), np.array(im), eye[0], eye[1]))
     im = im.crop(bb); w = int(round(base.crop(bb).width * h / (bb[3] - bb[1]))); im = im.resize((w, h), Image.LANCZOS)
     if flip: im = im.transpose(Image.FLIP_LEFT_RIGHT)
     if len(SPR) > 400: SPR.clear()
@@ -456,11 +485,15 @@ def placed(spec, t, L, sh):
         m = mouth_at(L, t) if talk else 0
         br = 1 + .006 * math.sin(2 * math.pi * (t * .3 + x / 500))                    # breathing
         hh = int(round(h * z * br / 2)) * 2; xx = (x - x0) * z; ff = (foot - y0) * z
-        bob = int(round(2.5 * z * math.sin(2 * math.pi * (t * .45 + x / 700))))
+        bobf = 2.5 * z * math.sin(2 * math.pi * (t * .45 + x / 700)); bob = math.floor(bobf)
         if name.startswith("glitch_"):
             im = glitch_face(sprite(name, int(h * z), fl), t, m if talk else 0, o.get("red"))
             bob = int(10 * z * math.sin(2 * math.pi * t * .5))
-        else: im = sprite(name, hh, fl, m)
+        elif name.split("_")[0] in ("pip", "momo", "basil"):
+            im = sprite(name, hh, fl, m); fr_ = bobf - bob      # the bob is drawn to a fraction of a pixel, so it moves on every one of the 60 frames a second (not in whole-pixel steps)
+            if fr_ > .02: im = im.transform(im.size, Image.AFFINE, (1, 0, 0, 0, 1, -fr_), resample=Image.BICUBIC)
+        else:      # a HUMAN never bobs or breathes up and down (teacher, 2 Jan 2027): the kids' eyes glance, everyone blinks, each on its own clock (eyes8.py)
+            import eyes8; bob = 0; im = sprite(name, int(round(h * z / 2)) * 2, fl, m, eyes8.state(name, x, t, bool(o.get("look"))))
         if xx + im.width / 2 < 0 or xx - im.width / 2 > W: continue
         out.append((c, im, (int(xx - im.width / 2), int(ff - im.height + bob))))
     return z, x0, y0, out
@@ -480,7 +513,12 @@ def draw_talk(spec, t, L, sh, layers=None):
         if o.get("dim"): img.alpha_composite(Image.new("RGBA", (W, H), (8, 14, 24, o["dim"])))
         import inserts; inserts.draw(o["ins"], img, t - sh["a"], sh["b"] - sh["a"], t, sys.modules[__name__], o, PL[0], sh)
     for c, im, (px, py) in sprs: comp(img, im, px, py)
-    if bgn in RAINY: rain_fx(img, RAINY[bgn], t)
+    if bgn in RAINY and not o.get("norain"): rain_fx(img, RAINY[bgn], t)
+    if o.get("clearing"):      # the storm passes: the grey light lifts and the rain thins out and stops (the light changes; the camera does not move)
+        u = min(1, max(0, (t - sh["a"]) / max(.1, sh["b"] - sh["a"] - .5))); g = (1 - u * u * (3 - 2 * u)) * .55
+        if g > 0: img = Image.blend(img, Image.new("RGBA", (W, H), (72, 86, 102, 255)), g)
+        r = max(0, 1 - u * 1.7)
+        if r > 0: rain_fx(img, .75 * r, t)
     return img
 
 RECAP = ["Shiny isn't strong.", "Heavy isn't sinking.", "Thick isn't waterproof.", "Clear isn't clean."]
@@ -513,6 +551,10 @@ def backdrop(n, dim):
 PAGES = [("B3_open_sea", .55), ("B1_boat_deck", .30), ("B7_beach_night", .45), ("B5_beach_rain", .25), ("B6_open_sand", .42), ("B2_cabin", .5), ("B7_beach_night", .2)]
 def draw_card(spec, t, L, sh, pl):
     kind = spec[1]; img = Image.new("RGBA", (W, H), (12, 24, 48, 255)); d = ImageDraw.Draw(img)
+    if kind == "later":      # a plain dark card: only the words
+        img = Image.new("RGBA", (W, H), (8, 12, 22, 255)); a = min(1, (t - sh["a"]) / .35, (sh["b"] - t) / .3); lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        ImageDraw.Draw(lay).text((W // 2, H // 2), "One hour later...", font=F("Inter-800.ttf", 84), fill=(255, 255, 255, int(255 * max(0, a))), anchor="mm")
+        img.alpha_composite(lay); return img
     if kind == "predict":
         img = backdrop("B3_open_sea", .55); d = ImageDraw.Draw(img)
         d.text((W // 2, 170), "PAUSE  AND  PREDICT", font=F("Bungee-Regular.ttf", 92), fill=(255, 214, 70), anchor="mm", stroke_width=6, stroke_fill=(0, 0, 0))
@@ -546,14 +588,19 @@ def draw_card(spec, t, L, sh, pl):
 
 class ClipReader:
     def __init__(self, name, offset, trim=0, fps=None, cut=None, length=None):
-        p = CL + name + ".mp4"; self.still = None; self.fps = fps or FPS
+        p = CL + name + ".mp4"; self.still = None; self.fps = fps or FPS; p60 = CL.rstrip("/") + "60/" + name + ".mp4"; hi = CL.rstrip("/") + "60/" + name + "_hi.mp4"; pre = []
+        if os.path.exists(p60) and not os.environ.get("EP8_CLIPS24"): p = p60      # the 60 fps copy (motion-interpolated, clips/mk60.sh): real 60 fps motion
         if not os.path.exists(p) or name in os.environ.get("EP8_USE_STILL", "").split(","):
             s = {"K2": "S2", "K3": "S3", "K4": "S4", "K5": "S5", "K6": "S6", "K12": "S12", "K13": "S13"}.get(name)
             self.still = Image.open(STILL + s + "_in.jpg").convert("RGB").resize((W, H)); self.offset = offset; return
         dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p], capture_output=True, text=True).stdout)
-        self.dur = dur - trim - .05; ss = trim + min(offset, self.dur); vf = f"fps={self.fps},scale={W}:{H}"; pre = []
-        if cut:        # only the first `cut` seconds of the clip are used, played a little slower so that they last the whole shot (the cut stays between lines)
-            slow = max(1.0, length / cut); self.dur = cut * slow - .02; ss = trim + min(offset, self.dur) / slow; pre = ["-t", "%.3f" % (trim + cut - ss)]; vf = "setpts=%.4f*PTS," % slow + vf
+        self.dur = dur - trim - .05; ss = trim + min(offset, self.dur); vf = f"fps={self.fps},scale={W}:{H}"
+        if cut:        # only `cut` seconds of the clip (from trim) are used, played slower so that they last the whole shot (the cut stays between lines)
+            slow = max(1.0, length / cut); self.dur = cut * slow - .02; ss = trim + min(offset, self.dur) / slow; end = trim + cut
+            if slow > 1.8 and os.path.exists(hi) and not os.environ.get("EP8_CLIPS24"): p = hi; ss -= HI_AT; end -= HI_AT; smooth60 = True      # slow motion: the 240 fps copy of that part
+            else: smooth60 = False
+            pre = ["-t", "%.3f" % (end - ss)]
+            vf = "setpts=%.4f*PTS," % slow + (vf.replace("fps=%s," % self.fps, "framerate=fps=%s:interp_start=0:interp_end=255:scene=100," % self.fps) if slow > 1.8 and not smooth60 else vf)
         self.p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-ss", "%.3f" % ss] + pre + ["-i", p, "-vf", vf, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
         self.last = None; self.t = offset
     def frame(self, rel):
@@ -566,6 +613,7 @@ class ClipReader:
         return im
 
 PL = [None]
+HI_AT = 0.5      # where K1_hi.mp4 starts inside K1 (clips/mk60.sh)
 class Frames:
     """draws the frame at any time t (used by the render, the stills and the checks)"""
     def __init__(self, pl, fps=None): PL[0] = pl; self.pl = pl; self.reader = None; self.rkey = None; self.fps = fps or FPS
@@ -587,7 +635,7 @@ class Frames:
         elif spec[0] == "card": img = draw_card(spec, t, L, sh, pl)
         else: img = draw_talk(spec, t, L, sh)
         overlays(img, spec, t, L, sh, pl)
-        if t < 4.0 and t > .3:   # fictional caption in the hook
+        if pl.get("wave_at", 0) + .2 < t < pl.get("wave_at", 0) + 3.0:   # fictional caption in the hook, over the wave (no line there)
             d = ImageDraw.Draw(img); d.text((W - 40, H - 30), "Inspired by a real storm. The characters and story are fictional.", font=F("Inter-700.ttf", 30), fill=(255, 255, 255), anchor="rs", stroke_width=3, stroke_fill=(0, 0, 0))
         else: caption(img, L, t)
         if t > pl["end"] - 1.2:   # fade to black at the very end

@@ -92,7 +92,7 @@ def census(out):
     for t, i, sh, L, z, x0, y0, sprs in samples():
         chars = {}
         for c, im, (px, py) in sprs:
-            chars[who_key(c[0])] = dict(head=screen_head(c, z, x0, y0), body=[px, py, px + im.width, py + im.height], sig="%s|%d|%d|%d|%s" % (c[0], px, py, im.height, B.mouth_at(L, t) if L else 0), pose=c[0], rot=0, tx=px, ty=py)
+            chars[who_key(c[0])] = dict(head=screen_head(c, z, x0, y0), body=[px, py, px + im.width, py + im.height], sig="%s|%d|%d|%d|%s|%s" % (c[0], px, py, im.height, B.mouth_at(L, t) if L else 0, "" if c[0].split("_")[0] in ("pip", "momo", "basil", "glitch") else __import__("eyes8").state(c[0], c[1], t, bool(sh["spec"][3].get("look")) if sh["spec"][0] == "talk" else False)), pose=c[0], rot=0, tx=px, ty=py)
         S.append(dict(t=t, shot=idx[i], kind=shots[idx[i] - 1]["kind"], chars=chars, bub=[], sfx=[], geyes=[]))
     for i, sh in enumerate(pl["shots"]):          # the clips: the speaker is in the clip (checked by eye on its frames); whole-frame boxes
         if sh["spec"][0] != "clip": continue

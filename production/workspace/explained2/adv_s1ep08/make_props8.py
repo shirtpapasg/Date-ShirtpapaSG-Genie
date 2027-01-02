@@ -42,12 +42,28 @@ def plaster(d, cx, cy, a, s=1.0):
     d.line(P([R(-20 * s, 0), R(20 * s, 0)]), fill=INK, width=int(17 * s * SS)); d.line(P([R(-19 * s, 0), R(19 * s, 0)]), fill=(236, 200, 160, 255), width=int(13 * s * SS)); d.line(P([R(-7 * s, 0), R(7 * s, 0)]), fill=(250, 238, 220, 255), width=int(13 * s * SS))
 def cut(d, cx, cy, a, s=1.0):
     co, si = math.cos(a), math.sin(a); d.line(P([(cx - 11 * s * co, cy - 11 * s * si), (cx + 11 * s * co, cy + 11 * s * si)]), fill=(196, 40, 44, 255), width=int(4 * s * SS))
+def callarm(d, ox):
+    """Kuya Jun (side view) lifts the satellite phone to his mouth and speaks into it (teacher, 2 Jan 2027: "Show the hands holding a satelite
+    phone and he speaks into it"). His OWN hanging forearm and hand are painted out (vest above the hem, trousers below), then the same
+    forearm is drawn bent up from the elbow under his sleeve (same length as the hanging one, about 185 px), the phone in front of his chin
+    (aerial up, clear of his face) and his fingers round it. One arm, one hand. ox = the pad added on the left of the picture."""
+    O = lambda pts: [(x + ox, y) for x, y in pts]; SKIN = (231, 188, 145, 255); VEST = (231, 130, 50, 255); TR = (92, 80, 72, 255)
+    d.polygon(P(O([(60, 399), (140, 399), (136, 500), (150, 512), (62, 508)])), fill=VEST)                         # the hanging forearm, over the vest
+    d.polygon(P(O([(80, 512), (152, 514), (166, 545), (150, 592), (92, 592)])), fill=TR)                           # the hanging hand, over the trousers
+    d.line(P(O([(56, 506), (152, 513)])), fill=INK, width=int(2.6 * SS))                                           # the vest's hem goes on across
+    d.line(P(O([(150, 513), (150, 592)])), fill=TR, width=int(5 * SS))
+    arm = [(66, 399), (70, 424), (92, 446), (122, 446), (270, 322), (250, 290), (138, 399)]
+    d.polygon(P(O(arm)), fill=SKIN); d.line(P(O(arm)), fill=INK, width=int(2.6 * SS), joint="curve")               # elbow under the sleeve, forearm up to the phone
+    cx, cy = 292 + ox, 262; phone(d, cx, cy, 1.15, True)
+    hx, hy = 278 + ox, 300; d.ellipse(((hx - 21) * SS, (hy - 17) * SS, (hx + 19) * SS, (hy + 21) * SS), fill=SKIN, outline=INK, width=int(2.6 * SS))      # the palm behind the phone's foot
+    for k in range(3): thumb(d, cx + 2, cy + 6 + k * 11, cx + 19, cy + 3 + k * 11, SKIN, 8)                        # fingers round the front of the phone
+    thumb(d, cx - 20, cy + 22, cx - 12, cy + 4, SKIN, 9)                                                           # thumb
 # pose -> {prop name: [(what, x, y, ...)]}: the hand coordinates are read off each picture (its own pixels)
 HOLD = {
  "okafor_front_w": {"phonetorch": [("phone", 292, 506, 1.15), ("thumb", 280, 500, 304, 496), ("torch", 19, 500, 1.1), ("thumb", 8, 498, 30, 502)],
                     "bagtorch": [("bag", 294, 574, 1.15), ("thumb", 280, 506, 306, 502), ("torch", 19, 500, 1.1), ("thumb", 8, 498, 30, 502)],
                     "torch": [("torchlit", 19, 500, 1.1), ("thumb", 8, 498, 30, 502)]},
- "kuya_jun_side_w": {"phone": [("phoneon", 128, 566, 1.2), ("thumb", 114, 560, 142, 556)]},
+ "kuya_jun_side_w": {"phone": [("phoneon", 128, 566, 1.2), ("thumb", 114, 560, 142, 556)], "call": [("callarm",)]},
  "kuya_jun_front_w": {"phone": [("phoneon", 410, 548, 1.2), ("thumb", 396, 542, 424, 538)]},
  "leo_front_w": {"lantern": [("lantern", 284, 536, 1.25), ("thumb", 272, 532, 296, 528)]},
  "arun_palm": {"cut": [("cut", 348, 318, .9)], "plaster": [("plaster", 348, 318, .9, 1.25)]},
@@ -59,11 +75,12 @@ def make(pose, prop, items0):
     for sfx in ("", "_m1", "_m2"):
         f = os.path.join(G, pose + sfx + ".png")
         if not os.path.exists(f): continue
-        src = Image.open(f).convert("RGBA"); im = Image.new("RGBA", (src.width + 2 * PAD, src.height), (0, 0, 0, 0)); im.paste(src, (PAD, 0)); items = [(it[0], it[1] + PAD) + tuple(it[2:]) if it[0] != "thumb" else (it[0], it[1] + PAD, it[2], it[3] + PAD, it[4]) for it in items0]   # room at the sides for what the hand holds
+        src = Image.open(f).convert("RGBA"); im = Image.new("RGBA", (src.width + 2 * PAD, src.height), (0, 0, 0, 0)); im.paste(src, (PAD, 0)); items = [it if it[0] == "callarm" else (it[0], it[1] + PAD) + tuple(it[2:]) if it[0] != "thumb" else (it[0], it[1] + PAD, it[2], it[3] + PAD, it[4]) for it in items0]   # room at the sides for what the hand holds
         a = np.array(im); lay = Image.new("RGBA", (im.width * SS, im.height * SS), (0, 0, 0, 0)); d = ImageDraw.Draw(lay, "RGBA")
         for it in items:
             k = it[0]
-            if k == "phone": phone(d, it[1], it[2], it[3])
+            if k == "callarm": callarm(d, PAD)
+            elif k == "phone": phone(d, it[1], it[2], it[3])
             elif k == "phoneon": phone(d, it[1], it[2], it[3], True)
             elif k == "bag": bag(d, it[1], it[2], it[3])
             elif k == "torch": torch(d, it[1], it[2], it[3])

@@ -370,7 +370,8 @@ def ins_recap(cv, u, dur, t, B, cues):
 
 def draw(name, img, u, dur, t, B, o, pl, sh):
     cv = Cv(img)
-    if name == "knot": ins_knot(cv, u, dur, t)
+    if name == "island": pass      # the painted island itself is the picture (rain and sea motion come from the set)
+    elif name == "knot": ins_knot(cv, u, dur, t)
     elif name == "pull": ins_pull(cv, u, dur, t)
     elif name == "knot_bottles":
         a08 = [x for x in pl["lines"] if x["id"] == "a08"][0]; ins_knot_bottles(cv, u, dur, t, B, a08["a"] - sh["a"] - .35)
@@ -389,7 +390,7 @@ def draw(name, img, u, dur, t, B, o, pl, sh):
         e01 = [x for x in pl["lines"] if x["id"] == "e01"][0]; ins_recap(cv, u, dur, t, B, [e01["a"] + e01["words"][min(len(e01["words"]) - 1, k)]["a"] - sh["a"] - .15 for k in (0, 3, 6, 9)])
     else: raise SystemExit("no insert " + name)
     cv.onto(img)
-NAMES = {"knot": "rope: an overhand knot forms and pulls tight", "pull": "rope pulled from both ends", "knot_bottles": "rope round bottles, smash",
+NAMES = {"island": "the island across the sea", "knot": "rope: an overhand knot forms and pulls tight", "pull": "rope pulled from both ends", "knot_bottles": "rope round bottles, smash",
          "woodmetal": "wood floats, metal sinks", "four": "plank, closed jug, metal cover, cracked jug", "crack": "cracked jug fills and sinks", "floaters": "jugs, cooler and plank afloat",
          "soak": "thick fabric soaks up rain", "absorb": "towel from the side: water passes through", "bacteria": "a drop of water, bacteria seen bigger", "compare_wp": "fabric and plastic under rain",
          "light": "metal tin and clear bottle over a torch", "pool": "rock pool water, bacteria seen bigger", "tarp": "rain runs off the plastic sheet into the bucket", "recap": "the four wrong rules"}

@@ -38,7 +38,7 @@ ARW = [AR("side", 590), P("worried", 1000), M("worried", 1300), B("worried", 160
 def arw(pp="worried", mm="worried", bb="worried"): return [AR("side", 590), P(pp, 1000, fl=True), M(mm, 1300, fl=True), B(bb, 1600)]      # the buddies face Arun (the paintings look right; flipped they look left)
 SHOT = {
  # HOOK
- "c01": C("K1", pre=.12, cut=1.62),          # K1 only up to 1.62 s: after that Kling grows Kuya Jun an extra hand on the rail (teacher, 2 Jan 2027)
+ "c01": C("K1", pre=.15, trim=.82, cut=.80),      # the film OPENS here: K1 from 0.82 s (he starts to shout; before that he smiles) to 1.62 s (extra hand after), in slow motion;          # K1 only up to 1.62 s: after that Kling grows Kuya Jun an extra hand on the rail (teacher, 2 Jan 2027)
  "c02": T(D, [P("gasp", 1020), JN("push", 1560, 900, 500)], frame=(620, 330, 1.5), **W_),       # Kuya Jun grips the rail, Pip calls for life jackets
  "c03": T(SEA, [], lead=0.2),
  "c04": T(ROOM, [GL("droop", 960)]),
@@ -48,7 +48,7 @@ SHOT = {
  "w03": T(D, [P("worried", 540), M("worried", 820), LK("front", 1150), JN("front", 1560)], **W_),
  "w04": T(D, [P("worried", 540), M("worried", 820), LK("front", 1150), JN("front", 1560)], **W_),
  "w05": deck("worried", "worried", "worried", [JN("front")], **W_, bf=False),
- "w06": deck("worried", "worried", "worried", [JN("front")], **W_, bf=False),
+ "w06": I("island", RAFT, (363, 10, 1.65)),      # "That island, over there": the island across the stormy sea (the raft of B4 is outside this view; teacher, 2 Jan 2027); w07 is the reaction
  "w07": deck("worried", "worried", "worried", [JN("front")], **W_, bf=False),
  "w08": T(D, BUD(), cam="w", **W_),
  # ACT 1
@@ -109,7 +109,7 @@ SHOT = {
  "k05": T(RAFT, [LN("kneel_reach", 700, h=480), B("worried", 1200, fl=True)], frame=(0, 230, 1.3)),   # the raft set opens here, wide
  "k06": T(RAFT, [LN("kneel_reach", 700, h=480), B("worried", 1200, fl=True)], term="STRONG + FLEXIBLE"),
  "k07": C("K9", lead=0.6),
- "k08": T(RAIN, [("leo_crawl", 760, 1010, 250, False), LN("kneel_reach", 1330, 1020, 470, True)], lead=0.5),
+ "k08": T(RAIN, [("leo_crawl", 760, 1010, 250, False), LN("kneel_reach", 1330, 1020, 470, True)], lead=0.5, look=True),
  # ACT 4
  "n01": T(RAIN, [LN("sit", 520, h=400), BE("kneel_cup", 1050, h=380), M("worried", 1480, fl=True)]),
  "n02": T(RAIN, [LN("sit", 520, h=400), BE("kneel_cup", 1050, h=380), M("worried", 1480, fl=True)]),
@@ -124,10 +124,13 @@ SHOT = {
  # ACT 5
  "o01": T(RAIN, [B("worried", 700, fl=False), OK("front+phonetorch", 1300)]),
  "o02": T(RAIN, [OK("front+phonetorch", 620), JN("front", 1300)], term="CLEAR VIEW OF THE SKY"),
+ "_later": ("card", "later", {}),                                  # "One hour later..." on a plain dark screen (teacher, 2 Jan 2027)
+ "_clear": T(SAND, [P("worried", 430), B("worried", 760, fl=False), OK("front+torch", 1110), JN("side+phone", 1480, fl=True)], cam="w", clearing=True, look=True),   # the rain thins and stops, the light lifts
+ "o02b": T(SAND, [P("smile", 430), B("smile", 760, fl=False), OK("front+torch", 1110), JN("side+phone", 1480, fl=True)]),                       # relief: "Finally, clear sky!"
  "o03": T(SAND, [P("worried", 430), B("worried", 760, fl=False), OK("front+torch", 1110), JN("side+phone", 1480, fl=True)]),
  "o04": T(SAND, [P("worried", 430), B("worried", 760, fl=False), OK("front+torch", 1110), JN("side+phone", 1480, fl=True)]),
- "o05": T(SAND, [P("worried", 430), B("worried", 760, fl=False), OK("front+torch", 1110), JN("side+phone", 1480, fl=True)], lead=0.5),
- "o06": T(SAND, [P("worried", 430), B("worried", 760, fl=False), OK("front+torch", 1110), JN("side+phone", 1480, fl=True)]),
+ "o05": T(SAND, [P("worried", 430), B("worried", 760, fl=False), OK("front+torch", 1110), JN("side+call", 1480, fl=True)], lead=0.5),
+ "o06": T(SAND, [P("worried", 430), B("worried", 760, fl=False), OK("front+torch", 1110), JN("side+call", 1480, fl=True)]),
  "o07": T(SAND, [P("worried", 430), B("worried", 760, fl=False), OK("front+torch", 1110), JN("side+phone", 1480, fl=True)]),
  "o08": T(SAND, [M("worried", 600), B("worried", 950, fl=False), LK("front", 1450)]),
  "o09": T(SAND, [M("worried", 600), B("worried", 950, fl=False), LK("front", 1450)]),
